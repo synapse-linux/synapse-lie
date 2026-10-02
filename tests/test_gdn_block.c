@@ -8,7 +8,10 @@ static lie_status step(unsigned id) { assert(++calls==id);return calls==fail_at?
 lie_status lie_cuda_gdn_device(const lie_cuda_gdn_args *a,lie_error *e) { (void)a;(void)e;return step(1); }
 lie_status lie_cuda_qmm_enqueue(const lie_cuda_qmm_args *a,lie_error *e) { (void)e;assert(a->n==16480 && a->k==2560);return step(2); }
 lie_status lie_cuda_gdn_enqueue(const lie_cuda_gdn_args *a,lie_error *e) { (void)e;assert(a->rows==33);return step(3); }
-lie_status lie_cuda_qmm_enqueue_summed(const lie_cuda_qmm_args *a,lie_error *e) { (void)e;assert(a->n==2560 && a->k==6144);return step(4); }
+lie_status lie_cuda_qmm_enqueue_summed(const lie_cuda_qmm_args *a,lie_error *e) {
+    (void)e;if (calls==1) { assert(a->n==16480 && a->k==2560);return step(2); }
+    assert(a->n==2560 && a->k==6144);return step(4);
+}
 static uintptr_t address;
 static lie_cuda_span span(size_t n) { address+=0x10000000000ull;return n?(lie_cuda_span){(void*)address,n}:(lie_cuda_span){0}; }
 int main(void) {
@@ -29,6 +32,7 @@ int main(void) {
         }
         a.input.output=a.gdn.buffers[LIE_GDN_PROJECTION];a.output.x=a.gdn.buffers[LIE_GDN_OUTPUT];a.output.sums=a.gdn.buffers[LIE_GDN_SUMS];
         calls=fail_at=0;assert(lie_cuda_gdn_block_enqueue(&a,&e)==LIE_OK && calls==4);
+        calls=fail_at=0;assert(lie_cuda_gdn_block_enqueue_summed(&a,&e)==LIE_OK && calls==4);
         for (unsigned n=1;n<=4;++n) { calls=0;fail_at=n;assert(lie_cuda_gdn_block_enqueue(&a,&e)==LIE_BACKEND_FAILED && calls==n); }
         lie_cuda_gdn_block_args b=a;b.output.output.data=b.gdn.buffers[LIE_GDN_STATE_IN].data;
         calls=0;assert(lie_cuda_gdn_block_enqueue(&b,&e)==LIE_INVALID && !calls);

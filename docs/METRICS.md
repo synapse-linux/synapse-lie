@@ -46,6 +46,14 @@ The aggregate bound ratio includes projection and synthetic writeback/reduction
 checks; it is not a per-projection statistic. Repeated calibration reads count
 as I/O even when cached by the OS, not as additional unique weights or residency.
 
+The [linear-layer fixture](CUDA-LINEAR-LAYER.md) reports original weight reads,
+normalization calibration reads, explicit CUDA allocation bytes, output
+amplitude, conditional router error/bound ratio and candidate/chunk/graph/fault
+invariants. Allocation bytes exclude driver, graph and sanitizer overhead;
+they are not total process residency. Rows are synthetic activations, not
+context tokens or independent serving requests. Removing two intermediate
+kernels is a structural change; no reactive or PP/TG speedup is inferred.
+
 This is a C registry and an Actuator v3 JSON shape, not a JVM or a full Spring
 implementation. The official Actuator reference and Micrometer timer source
 were retrieved; URLs, hashes and timestamps are in local evidence. Default

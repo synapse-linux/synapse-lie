@@ -20,6 +20,8 @@ typedef struct {
  * Pre/post hyper-connections and the full model graph are outside this block. */
 lie_status lie_cuda_gdn_block_validate(const lie_cuda_gdn_block_args *,lie_error *);
 lie_status lie_cuda_gdn_block_enqueue(const lie_cuda_gdn_block_args *,lie_error *);
+/* Same branch with input.sums supplied by upstream BF16 input production. */
+lie_status lie_cuda_gdn_block_enqueue_summed(const lie_cuda_gdn_block_args *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

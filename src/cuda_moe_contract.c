@@ -22,8 +22,15 @@ lie_status lie_cuda_moe_layout(const lie_cuda_moe_args *a,lie_cuda_moe_sizes *s,
         (uint64_t)p.pairs*4,(uint64_t)p.pairs*w*2,(uint64_t)p.pairs*d*(a->plan.prefill?2:4),rows*d*2};
     return LIE_OK;
 }
-lie_status lie_cuda_moe_validate(const lie_cuda_moe_args *a,lie_cuda_moe_sizes *s,lie_error *e) {
+lie_status lie_cuda_moe_pairs_layout(const lie_cuda_moe_args *a,lie_cuda_moe_sizes *s,lie_error *e) {
+    lie_status status=lie_cuda_moe_layout(a,s,e);if (status==LIE_OK) s->output=0;return status;
+}
+static lie_status validate(const lie_cuda_moe_args *a,lie_cuda_moe_sizes *s,int pairs,lie_error *e) {
     lie_status status=lie_cuda_moe_layout(a,s,e);if (status!=LIE_OK) return status;
+    if (pairs) {
+        if (a->output.data || a->output.bytes) return bad(e,"Deferred MoE output must be zero");
+        s->output=0;
+    }
     lie_cuda_expert_args gate={.plan=a->plan,.launch=a->launch,.k=a->dims,.n=a->width,
         .input_stride=a->input_stride,.epilogue=2,.limit=a->limit,.x=a->x,.weights=a->gate_up,.output=a->act};
     lie_cuda_expert_sizes sizes;status=lie_cuda_expert_validate(&gate,&sizes,e);if (status!=LIE_OK) return status;
@@ -46,3 +53,5 @@ lie_status lie_cuda_moe_validate(const lie_cuda_moe_args *a,lie_cuda_moe_sizes *
     }
     return LIE_OK;
 }
+lie_status lie_cuda_moe_validate(const lie_cuda_moe_args *a,lie_cuda_moe_sizes *s,lie_error *e) { return validate(a,s,0,e); }
+lie_status lie_cuda_moe_pairs_validate(const lie_cuda_moe_args *a,lie_cuda_moe_sizes *s,lie_error *e) { return validate(a,s,1,e); }

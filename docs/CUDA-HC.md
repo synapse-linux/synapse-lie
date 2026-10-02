@@ -5,7 +5,8 @@ per-stream RMS normalization → down projection → SiLU/injection → up proje
 → stream mixing. A separate writeback accepts a BF16 branch, ordered MoE slots,
 ordered F32 partials, or no branch. This supplies operators for the future Qwen
 graph. Its C17 weight binding now verifies original attention/MLP HC and final
-mixer operators; a complete transformer layer remains work.
+mixer operators. The [linear-layer composition](CUDA-LINEAR-LAYER.md) now
+connects these operators to projected GDN and MoE with guarded writeback.
 
 ## Ownership and shapes
 

@@ -50,6 +50,10 @@ int main(void) {
         lie_cuda_hc_writeback_sizes z;assert(lie_cuda_hc_writeback_layout(&w,&z,&e)==LIE_OK);
         w.h=span(z.h);w.hout=span(z.h);w.pss=span(z.pss);w.branch=span(z.branch);w.inject=span(z.inject);w.y=span(z.y);w.weights=span(z.weights);
         assert(lie_cuda_hc_writeback_validate(&w,&z,&e)==LIE_OK);w.hout=w.h;assert(lie_cuda_hc_writeback_validate(&w,&z,&e)==LIE_OK);
+        lie_cuda_span fault=span(4);assert(lie_cuda_hc_writeback_guard_validate(&w,fault,&e)==LIE_OK);
+        fault.bytes=3;assert(lie_cuda_hc_writeback_guard_validate(&w,fault,&e)==LIE_INVALID);
+        fault=w.h;assert(lie_cuda_hc_writeback_guard_validate(&w,fault,&e)==LIE_INVALID);
+        assert(lie_cuda_hc_writeback_guard_validate(&w,(lie_cuda_span){0},&e)==LIE_INVALID);
         w.hout.data=(char*)w.h.data+16;assert(lie_cuda_hc_writeback_validate(&w,&z,&e)==LIE_INVALID);w.hout=w.h;
         w.pss.data=w.h.data;assert(lie_cuda_hc_writeback_validate(&w,&z,&e)==LIE_INVALID);w.pss=span(z.pss);
         w.hout.bytes--;assert(lie_cuda_hc_writeback_validate(&w,&z,&e)==LIE_INVALID);w.hout=w.h;

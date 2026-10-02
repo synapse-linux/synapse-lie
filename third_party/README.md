@@ -64,6 +64,12 @@ and scale/delta thresholds derived from `reader.py`. Both hashes were verified.
 Bounded calibration, conservative reduction-interval ambiguity checks, view
 ownership and scale staging are LIE-owned. The exact selected derivation and
 retained MIT notice are recorded in `tensorfold-audit.json`.
+The C MoE weight binding and linear-layer composition use the same pinned
+`weights.py`/`forward.py` tensor and ordering facts. View ownership, cross-stage
+span validation, deferred combination, candidate status and fault guards are
+first-party. The affine4 loading expansion and its scalar GPU test are also
+first-party; experts retain their packed quantized representation. Existing
+HC/GDN/MoE numerical kernels retain their recorded TensorFold ancestry.
 The external Vontra model remains under its own Qwen Community License terms;
 container/NVIDIA dependencies retain their terms. See
 [the extraction audit](../docs/TENSORFOLD-EXTRACTION.md).

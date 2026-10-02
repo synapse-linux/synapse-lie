@@ -27,6 +27,11 @@ int main(void) {
     for (unsigned mode=0;mode<2;++mode) { a.plan.prefill=mode;
         calls=fail_at=0;assert(lie_cuda_moe_enqueue(&a,&e)==LIE_OK && calls==6);
         for (unsigned stop=1;stop<=6;++stop) { calls=0;fail_at=stop;assert(lie_cuda_moe_enqueue(&a,&e)==LIE_BACKEND_FAILED && calls==stop); }
+        lie_cuda_moe_args pairs=a;pairs.output=(lie_cuda_span){0};
+        calls=fail_at=0;assert(lie_cuda_moe_pairs_enqueue(&pairs,&e)==LIE_OK && calls==5);
+        assert(lie_cuda_moe_pairs_layout(&pairs,&s,&e)==LIE_OK && !s.output);
+        for (unsigned stop=1;stop<=5;++stop) { calls=0;fail_at=stop;assert(lie_cuda_moe_pairs_enqueue(&pairs,&e)==LIE_BACKEND_FAILED && calls==stop); }
+        calls=0;assert(lie_cuda_moe_pairs_enqueue(&a,&e)==LIE_INVALID && !calls);
     }
     calls=0;lie_cuda_moe_args b=a;b.output.data=a.x.data;assert(lie_cuda_moe_enqueue(&b,&e)==LIE_INVALID && !calls);
     b=a;b.router.bytes=s.router-1;assert(lie_cuda_moe_validate(&b,&s,&e)==LIE_INVALID);

@@ -71,3 +71,10 @@ lie_status lie_cuda_hc_writeback_validate(const lie_cuda_hc_writeback_args *a,li
     const uint64_t n[]={s->h,s->h,s->pss,s->branch,s->inject,s->y,s->weights};const unsigned alignment[]={16,16,4,a->mode==1?2u:4u,2,a->y_f32?4u:2u,4};
     return spans(b,n,7,1,alignment,e);
 }
+lie_status lie_cuda_hc_writeback_guard_validate(const lie_cuda_hc_writeback_args *a,lie_cuda_span fault,lie_error *e) {
+    lie_cuda_hc_writeback_sizes s;lie_status status=lie_cuda_hc_writeback_validate(a,&s,e);if (status!=LIE_OK) return status;
+    const lie_cuda_span b[]={a->h,a->hout,a->pss,a->branch,a->inject,a->y,a->weights,fault};
+    const uint64_t n[]={s.h,s.h,s.pss,s.branch,s.inject,s.y,s.weights,4};
+    const unsigned alignment[]={16,16,4,a->mode==1?2u:4u,2,a->y_f32?4u:2u,4,4};
+    return spans(b,n,8,1,alignment,e);
+}

@@ -41,6 +41,11 @@ typedef struct { uint64_t h,pss,branch,inject,y,weights; } lie_cuda_hc_writeback
 lie_status lie_cuda_hc_writeback_layout(const lie_cuda_hc_writeback_args *,lie_cuda_hc_writeback_sizes *,lie_error *);
 lie_status lie_cuda_hc_writeback_validate(const lie_cuda_hc_writeback_args *,lie_cuda_hc_writeback_sizes *,lie_error *);
 lie_status lie_cuda_hc_writeback_enqueue(const lie_cuda_hc_writeback_args *,lie_error *);
+/* Additive guarded submission. fault is a disjoint, aligned device U32 span:
+ * nonzero suppresses every output write and branch read. The same stream must
+ * order the fault producer before this call. Success still means submitted. */
+lie_status lie_cuda_hc_writeback_guard_validate(const lie_cuda_hc_writeback_args *,lie_cuda_span fault,lie_error *);
+lie_status lie_cuda_hc_writeback_guard_enqueue(const lie_cuda_hc_writeback_args *,lie_cuda_span fault,lie_error *);
 /* Success means submitted, not complete. Owner validates completed numerical/
  * fault state before publishing. Even cancelled/failed calls retain all spans. */
 #ifdef __cplusplus

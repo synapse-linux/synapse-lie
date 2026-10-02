@@ -1,5 +1,23 @@
 # DS4 / synapse-lie coordination
 
+## DGX Spark complete linear-layer window completed — 2026-10-02
+
+The dedicated `.158` assignment admitted 23 sequential native arms, each with
+fresh preflight and the own EX|NB lease; all exit zero. Original layer cases
+read 1623123968 layer bytes plus 983040 calibration bytes. GPU tests include
+33-row PP/TG memcheck/racecheck; ARM64 Debug/ASan CTest and focused regressions
+also pass. Admission estimates are 4096 MiB for ordinary arms and 8192 MiB for
+extended checks, not reservations or caps.
+
+Postflight at **13:26:49.371986 UTC** verifies all 46 recorded supervisor/child
+identities absent, the 164-file capsule unchanged and the same lease free.
+All 95 collected files verify by hash. GPU/platform peaks are 55/79.2 C and
+minimum sampled MemAvailable is 4904964096 bytes. ACPI limitations and the
+loaded reference's coexistence remain explicit; its admitted identity is still
+present. No main/Q2 acknowledgement was needed, and no `.157` action, foreign
+termination, installation, tuning, deployment or publication occurred. See
+[the complete-layer receipt](benchmarks/2026-10-02/dgx-linear-layer/verification.json).
+
 ## DGX Spark original HC window completed — 2026-10-02
 
 Under the dedicated `.158` assignment, 36 sequential native arms acquired the own

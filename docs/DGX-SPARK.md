@@ -9,6 +9,11 @@ slice adds [C17 shard reads and affine4 packing](WEIGHTS.md), followed by
 provide a CUDA model executor. Source remains in persistent linked worktree
 and isolated remote source capsules.
 
+The [first complete linear layer](CUDA-LINEAR-LAYER.md) now runs original
+layer-zero HC/GDN/MoE weights behind C17 contracts. Composition, immutable-state,
+chunk/graph and numerical-fault checks remain distinct from a complete CUDA
+model, model quality and measured target performance parity.
+
 ## Platform facts and consequences
 
 NVIDIA lists GB10 with a 20-core Arm CPU, 128 GB unified LPDDR5x and 273 GB/s

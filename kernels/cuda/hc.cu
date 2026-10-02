@@ -17,7 +17,8 @@ lie_status result(cudaError_t r,lie_error *e) {
     if (r==cudaSuccess) return LIE_OK;
     if (e) std::snprintf(e->message,sizeof(e->message),"CUDA HC failed: %s; drain stream",cudaGetErrorString(r));return LIE_BACKEND_FAILED;
 }
-__global__ void writeback(lie_cuda_hc_writeback_args a) {
+__global__ void writeback(lie_cuda_hc_writeback_args a,const unsigned *fault) {
+    if (fault && *fault) return;
     unsigned row=blockIdx.x,chunk=blockIdx.y,t=threadIdx.x,d=chunk*256+t;
     const B *h=(const B*)a.h.data,*inj=(const B*)a.inject.data;B *hout=(B*)a.hout.data;
     float branch=0;size_t at=(size_t)row*a.dims+d;
@@ -84,7 +85,11 @@ __global__ void mix(const B *up,const B *normed,B *out,float *xs,unsigned dims,u
 }
 extern "C" lie_status lie_cuda_hc_writeback_enqueue(const lie_cuda_hc_writeback_args *a,lie_error *e) {
     lie_cuda_hc_writeback_sizes s;lie_status status=lie_cuda_hc_writeback_validate(a,&s,e);if (status!=LIE_OK) return status;
-    writeback<<<dim3(a->rows,a->dims/256),256,0,(cudaStream_t)a->stream>>>(*a);return result(cudaGetLastError(),e);
+    writeback<<<dim3(a->rows,a->dims/256),256,0,(cudaStream_t)a->stream>>>(*a,nullptr);return result(cudaGetLastError(),e);
+}
+extern "C" lie_status lie_cuda_hc_writeback_guard_enqueue(const lie_cuda_hc_writeback_args *a,lie_cuda_span fault,lie_error *e) {
+    lie_status s=lie_cuda_hc_writeback_guard_validate(a,fault,e);if (s!=LIE_OK) return s;
+    writeback<<<dim3(a->rows,a->dims/256),256,0,(cudaStream_t)a->stream>>>(*a,(const unsigned*)fault.data);return result(cudaGetLastError(),e);
 }
 extern "C" lie_status lie_cuda_hc_norm(const lie_cuda_hc_args *a,lie_error *e) {
     norm<<<dim3(a->rows,a->dims*a->streams/256),256,0,(cudaStream_t)a->stream>>>(ptr<B>(a,LIE_HC_H),ptr<float>(a,LIE_HC_PSS),ptr<float>(a,LIE_HC_SCALE),ptr<B>(a,LIE_HC_NORMED),ptr<float>(a,LIE_HC_NORM_SUMS),a->dims,a->streams,a->epsilon);

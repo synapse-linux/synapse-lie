@@ -241,8 +241,12 @@ and executes both original affine32 projections and the recurrence parameters.
 The [hyper-connection operators](CUDA-HC.md) now pass native synthetic readout,
 writeback, 32-slice down projection and graph/chunk checks. Original HC binding
 and normalization-convention loading now pass ten native cases across layer-zero
-attention/MLP HC and the final mixer. Full first-layer composition is next;
-the reference's fused small-row HC path remains a performance gate.
+attention/MLP HC and the final mixer. The [first linear layer](CUDA-LINEAR-LAYER.md)
+now connects both HCs, projected DeltaNet and all 513 MoE entries with C17
+orchestration, shared sums and deferred combination. Original-weight PP/TG
+composition, chunk/graph and candidate-fault checks pass on synthetic inputs.
+The reference's fused small-row HC path remains a performance gate; attention/
+QSA, PLE and the complete model/reactive owner are still required.
 
 1. **Same-format input and numerical primitive**: bounded C17 Safetensors/model
    metadata and affine32 loader/packing; C CUDA boundary; one raw-pointer qmm

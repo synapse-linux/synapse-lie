@@ -1,5 +1,11 @@
 # C17 Safetensors and affine4 staging
 
+The [linear-layer loading path](CUDA-LINEAR-LAYER.md#weight-loading) now adds
+metadata-only MoE binding for all routed/shared planes and router rows. The C
+API reads one raw matrix at a time; packing preserves quantized expert bits.
+Only the small shared gate is expanded by the separate CUDA affine4 loading
+operator. Existing HC/GDN loaders supply the other layer-zero weights.
+
 `lie_weights` is a shared, protocol-independent C17 library. It builds in the
 headless core composition and has no JSON, Python, PyTorch, CUDA or HIP runtime
 dependency. It is the first weight-input component for the Spark port, not a

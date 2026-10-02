@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "cuda_moe_internal.h"
-lie_status lie_cuda_moe_enqueue(const lie_cuda_moe_args *a,lie_error *e) {
-    lie_cuda_moe_sizes sizes;lie_status s=lie_cuda_moe_validate(a,&sizes,e);if (s!=LIE_OK) return s;
+static lie_status enqueue(const lie_cuda_moe_args *a,int pairs,lie_error *e) {
+    lie_cuda_moe_sizes sizes;lie_status s=pairs?lie_cuda_moe_pairs_validate(a,&sizes,e):lie_cuda_moe_validate(a,&sizes,e);if (s!=LIE_OK) return s;
     s=lie_cuda_moe_router(a,e);if (s!=LIE_OK) return s;
     s=lie_cuda_moe_select(a,e);if (s!=LIE_OK) return s;
     s=lie_cuda_experts_route_enqueue(&a->plan,e);if (s!=LIE_OK) return s;
@@ -10,5 +10,7 @@ lie_status lie_cuda_moe_enqueue(const lie_cuda_moe_args *a,lie_error *e) {
     s=lie_cuda_experts_enqueue(&v,e);if (s!=LIE_OK) return s;
     v.k=a->width;v.n=a->dims;v.input_stride=a->width;v.epilogue=a->plan.prefill?3:0;v.limit=0;
     v.x=a->act;v.weights=a->down;v.output=a->pair_output;
-    s=lie_cuda_experts_enqueue(&v,e);return s==LIE_OK?lie_cuda_moe_combine(a,e):s;
+    s=lie_cuda_experts_enqueue(&v,e);return s==LIE_OK && !pairs?lie_cuda_moe_combine(a,e):s;
 }
+lie_status lie_cuda_moe_enqueue(const lie_cuda_moe_args *a,lie_error *e) { return enqueue(a,0,e); }
+lie_status lie_cuda_moe_pairs_enqueue(const lie_cuda_moe_args *a,lie_error *e) { return enqueue(a,1,e); }

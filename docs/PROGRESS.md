@@ -1,5 +1,39 @@
 # Isolated OpenAI reactive API increment
 
+## Complete first linear layer in C17 — 2026-10-02
+
+The [linear-layer composition](CUDA-LINEAR-LAYER.md) now connects original
+layer-zero HC → projected DeltaNet → HC → MoE under one C17 span/lifetime
+contract. GDN reuses HC group sums and MoE combination moves into residual
+writeback. A device fault guard suppresses invalid output; a separate candidate
+check covers recurrent/convolution states, residuals and PSS before owner use.
+Input states/residuals remain immutable, with no enqueue allocation, host wait,
+new thread or implicit state publication. The MoE weight binding owns validated
+routed/shared views; experts remain quantized and only the small shared gate
+expands on the GPU.
+
+All **six original-weight layer cases** pass at 1/7/33 rows PP/TG, reading
+1623123968 layer bytes plus 983040 calibration bytes per case. Decomposed
+operator equivalence, uneven chunks, two graph replays, immutable inputs and
+all five candidate-fault conditions pass. Conditional router error/bound ratio
+is at most 0.00956404. These are synthetic layer inputs, not full-model quality,
+context coverage or a target throughput result.
+
+**16/16 Debug and ASan/UBSan CTest** pass locally and on ARM64. Original 33-row
+PP/TG memcheck/racecheck report zero errors/warnings; focused HC/GDN/MoE
+regressions pass. All 23 native arms exit zero. A local receipt-format assertion
+failure is retained and corrected without changing test criteria. The
+[receipt](benchmarks/2026-10-02/dgx-linear-layer/verification.json) binds 164 source
+files and 95 verified evidence files. At **13:26:49 UTC**, all 46 recorded owned
+identities are absent and the lease is free. GPU/platform peaks are 55/79.2 C,
+minimum sampled MemAvailable 4904964096 bytes; reference coexistence and ACPI/
+admission-estimate limitations remain explicit.
+
+Next: attention/QSA and PLE complete the missing layer kinds, then model
+embedding/head and shared reactive completion/state ownership. Fused HC, int8
+KV, MTP/vision, full-model quality and matched performance remain required.
+
+
 ## Original HC weights and normalization convention — 2026-10-02
 
 The [C17 HC loader](CUDA-HC.md#original-weight-binding-and-native-result--2026-10-02)

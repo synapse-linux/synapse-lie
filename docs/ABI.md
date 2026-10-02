@@ -53,6 +53,14 @@ normalization-convention detector publishes output only on successful calibratio
 These are loading APIs; no new provider or asynchronous executor capability is
 advertised by their availability.
 
+The separate [linear-layer ABI 1](CUDA-LINEAR-LAYER.md) composes both HCs, GDN
+and MoE with explicit cross-stage connections and disjoint candidate states.
+It adds deferred MoE combination, GDN input-sum reuse and guarded HC writeback
+without changing existing structs or completed executor semantics. Its device
+status must be zero after successful completion before any candidate is used.
+The C MoE binding and CUDA affine4 expansion are loading interfaces, not new
+provider capabilities. Shared completion-ticket integration remains pending.
+
 The adapter delegates to Gufo Model/Session. **This is permitted for bootstrap,
 not proof of an autonomous LIE backend.** [BACKEND.md](BACKEND.md) defines the
 subsequent requirement-driven replacement gates. It now links into the optional

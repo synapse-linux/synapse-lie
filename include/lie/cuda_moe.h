@@ -28,6 +28,12 @@ lie_status lie_cuda_moe_validate(const lie_cuda_moe_args *,lie_cuda_moe_sizes *,
  * output. Inspect counts[2] AFTER completion, before publishing output.
  * Every buffer stays pinned through completion even after partial failure. */
 lie_status lie_cuda_moe_enqueue(const lie_cuda_moe_args *,lie_error *);
+/* Deferred-combination variant for HC consumers. output must be zero; the
+ * caller consumes pair_output/weights only behind the completed plan fault
+ * guard. All other shapes, arithmetic, lifetime and validation rules remain. */
+lie_status lie_cuda_moe_pairs_layout(const lie_cuda_moe_args *,lie_cuda_moe_sizes *,lie_error *);
+lie_status lie_cuda_moe_pairs_validate(const lie_cuda_moe_args *,lie_cuda_moe_sizes *,lie_error *);
+lie_status lie_cuda_moe_pairs_enqueue(const lie_cuda_moe_args *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

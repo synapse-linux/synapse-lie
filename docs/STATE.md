@@ -42,6 +42,14 @@ HC convention detection and F32 scale staging describe immutable model inputs.
 The future CUDA model's numerical identity must include its chosen scale/delta
 convention; this loading API adds no prefix-state format or restore capability.
 
+The [linear layer](CUDA-LINEAR-LAYER.md) makes the original residual and GDN
+input states immutable across the complete composition. Output residual/PSS and
+GDN states are candidates: successful device completion and status zero are both
+required before any use/publication. A cancelled/failed submission still retains
+all storage. Numeric rejection never authorizes committing just one candidate
+component. The status word, residuals and expert plans are execution data, not
+persisted state. Shared cache/transaction integration remains pending.
+
 RAM prefix retention is **enabled by default**, with a lazy 4 GiB budget shared
 by consumers of each core instance. HTTP and `synapse-lie-bench --suite core`
 use the same implementation; separate processes do not share a RAM store.
