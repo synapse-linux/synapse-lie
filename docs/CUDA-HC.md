@@ -4,7 +4,8 @@ The optional `lie_cuda_hc` library composes hyper-connection readout from C17:
 per-stream RMS normalization → down projection → SiLU/injection → up projection
 → stream mixing. A separate writeback accepts a BF16 branch, ordered MoE slots,
 ordered F32 partials, or no branch. This supplies operators for the future Qwen
-graph; original HC weight binding and a complete transformer layer remain work.
+graph. Its C17 weight binding now verifies original attention/MLP HC and final
+mixer operators; a complete transformer layer remains work.
 
 ## Ownership and shapes
 
@@ -26,7 +27,7 @@ Captured graphs also borrow their fixed pointers and shapes.
 H is BF16 `[rows,streams,dims]`. Writeback computes F32 partial sums of squares
 `[rows,dims/256,streams]` and can copy H to a distinct HOUT even with no branch.
 Scale is caller-prepared F32 `[streams*dims]`; converting checkpoint scale-versus-
-delta normalization conventions remains a model-loading responsibility. PSS,
+delta normalization conventions is handled by the loading API below. PSS,
 mixed activations and projection scratch are dispatch data, not prefix state.
 
 ## Arithmetic
@@ -62,7 +63,8 @@ but do not establish a reactive speedup or target throughput.
 `test-cuda-hc` runs only through explicit leased GPU admission. It uses synthetic
 activations, scales and raw affine4 weights, including the model's 2560/4/320
 geometry, a final mixer without injection, and smaller/wider stream variants.
-There is no original-weight HC forward or CPU model forward in this campaign.
+The later original-weight campaign below reuses those GPU checks with checkpoint
+weights and scales. Neither campaign performs a CPU model forward.
 
 Independent GPU scalar oracles check writeback exactly and each nonlinear stage
 conditionally on that stage's actual inputs. The nonlinear oracle uses double
@@ -78,7 +80,7 @@ uneven row chunks, in-place/out-of-place writeback, repeated CUDA Graph replay
 and immutable inputs have separate exact checks. No numerical CPU fallback or
 full model token generation is part of these tests.
 
-## Native result — 2026-10-02
+## Synthetic native result — 2026-10-02
 
 All **14 final cases** pass on GB10: model geometry at 1/7/17/33 rows and
 mixer/small/wide geometries at seven rows, each in decode and prefill. Each case
@@ -111,6 +113,58 @@ the dedicated `.158`; the loaded reference process remains present. No weights
 are loaded in this synthetic campaign and no clean throughput measurement is
 claimed.
 
+## Original-weight binding and native result — 2026-10-02
+
+`include/lie/qwen_hc_weights.h` adds a C17 loading component without a CUDA or HTTP
+dependency. It binds an explicit tensor stem, borrows the checkpoint index and
+owns two or three affine4 views. Down/injection rows are stacked without changing
+their quantized bits; up is read independently. Norm is required to be a finite
+BF16 vector of `streams*dims` elements. Binding/layout read metadata only;
+matrix/scale reads are blocking operations for the loading owner. Any failed
+read invalidates its complete staging destination. Close bindings before index.
+
+`lie_qwen_norm_detect` calibrates **all configured attention HC norm vectors**
+with at most 16 MiB of payload and bounded stack scratch. It preserves the
+pinned classifier thresholds: direct scales require at least 90% of layer means
+above 0.5 and median in [0.75,1.5]; deltas require at most 10% above 0.5 and median
+in [-0.5,0.25]. The C reader computes FP64 means/magnitudes and surrounds each
+mean by a conservative F32-reduction interval using
+`gamma_(wide+2) * mean(abs(values)) + 2^-120`, with `u=2^-24`. Classification
+requires every possible mean within those intervals to produce the same result.
+This deliberately refuses uncertain boundary cases rather than selecting a
+convention from floating-point reduction order. Missing vectors, nonfinite
+weights or ambiguous classification fail with the convention output unchanged.
+
+Scale staging expands BF16 exactly to F32 and adds one only for the delta
+convention. It accepts an unaligned destination and stores little-endian F32
+bytes. This is loading/calibration, not CPU model forward or per-step overhead.
+The actual checkpoint uses **direct scales**: 48 vectors, 983040 payload bytes,
+median **1.04090347**, with median interval **[1.04026764,1.04153930]**.
+
+All **ten original-weight cases** pass: layer-zero attention HC at 1/7/33 rows,
+layer-zero MLP HC and final mixer at seven rows, each PP/TG. Attention/MLP read
+4142080 HC bytes per arm, the mixer 4116480; each arm additionally reads the
+983040 calibration bytes. Scale staging is 40960 bytes. The observed mixed-output
+amplitudes are nonzero. The maximum aggregate projection/reduction error/bound
+ratio is 0.294312; the maximum conditional nonlinear difference is one BF16 step,
+within its declared tolerance. This aggregate ratio includes synthetic writeback
+checks and must not be described as a per-projection or full-layer error.
+Chunk, graph, in-place and immutable-input checks remain exact.
+
+The 14 synthetic regression cases pass. **14/14 Debug and ASan/UBSan CTest** pass
+locally and on ARM64 with leak detection, covering byte stacks, scale conversion,
+scale/delta/ambiguous/nonfinite calibration, bounds and read failures. Original
+attention HC at 33 rows passes PP/TG memcheck and racecheck with zero errors or
+warnings. This does not independently qualify MLP/final-mixer instrumentation,
+complete transformer-layer quality or target throughput.
+
+The [original-weight receipt](benchmarks/2026-10-02/dgx-hc-weights/verification.json)
+binds the 149-file capsule, all 36 native arms (exit 0), 147 hash-verified evidence
+files and model identities. Postflight at **12:39:15 UTC** verifies 72 recorded
+owned identities absent and the same lease free. GPU/platform peaks are 50/61 C;
+minimum sampled MemAvailable is 11995750400 bytes. ACPI limitations, estimated
+admission budgets and loaded-reference coexistence remain explicit.
+
 ## Provenance
 
 CUDA HC arithmetic derives from family `qwen4_exp/cuda/glue.py` and the split-K
@@ -121,3 +175,6 @@ the retained audit. The full MIT contributors' notice remains in
 `third_party/tensorfold-audit.json`. C17 contracts/composition and independent
 GPU test oracles are first-party. No Python, PyTorch, Triton or TensorFold serving
 runtime is linked into LIE.
+The loading classifier derives its thresholds from the same pin's family
+`reader.py`, with tensor names/shapes from `weights.py`. Both hashes were checked;
+bounded I/O, interval ambiguity checks, ownership and byte staging are LIE-owned.

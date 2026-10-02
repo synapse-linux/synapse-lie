@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
-/* Synthetic GPU operator qualification only; not model quality/performance. */
+/* GPU operators on synthetic activations, optional original HC weights. */
 #include "lie/cuda_hc.h"
-#include "lie/weights.h"
+#include "lie/qwen_hc_weights.h"
 #include <cuda_runtime_api.h>
 #include <math.h>
 #include <stdio.h>
@@ -69,13 +69,16 @@ static void bf_check(lie_cuda_span a,lie_cuda_span b) {
     }
     free(x);free(y);
 }
-static lie_cuda_span matrix(lie_cuda_hc_args *a,unsigned up) {
+static lie_cuda_span matrix(lie_cuda_hc_args *a,unsigned up,lie_qwen_hc_weights *weights) {
     unsigned n=up?a->dims*a->streams:a->low+a->has_inject*a->streams,k=up?a->low:a->dims*a->streams;
     lie_affine4_layout raw,frag;lie_error e={0};ok(lie_affine4_plan(n,k,0,&raw,&e),&e);ok(lie_affine4_plan(n,k,1,&frag,&e),&e);
     unsigned char *host=malloc(raw.bytes),*packed=malloc(frag.bytes);CHECK(host&&packed);
-    for (size_t i=0;i<raw.words_bytes;++i) host[i]=(unsigned char)((i*73+i/7+31*up)%256);
-    uint16_t *scale=(uint16_t*)(host+raw.scales_offset),*bias=(uint16_t*)(host+raw.biases_offset);
-    for (size_t i=0;i<(size_t)n*(k/32);++i) { scale[i]=bf16((float)(1+i%5)/1024);bias[i]=bf16(-((float)(i%7)+4)/1024); }
+    if (weights) ok(lie_qwen_hc_weights_matrix(weights,up,host,raw.bytes,&e),&e);
+    else {
+        for (size_t i=0;i<raw.words_bytes;++i) host[i]=(unsigned char)((i*73+i/7+31*up)%256);
+        uint16_t *scale=(uint16_t*)(host+raw.scales_offset),*bias=(uint16_t*)(host+raw.biases_offset);
+        for (size_t i=0;i<(size_t)n*(k/32);++i) { scale[i]=bf16((float)(1+i%5)/1024);bias[i]=bf16(-((float)(i%7)+4)/1024); }
+    }
     ok(lie_affine4_pack(n,k,host,raw.bytes,packed,frag.bytes,&e),&e);
     unsigned id=up?LIE_HC_UP_WORDS:LIE_HC_DOWN_WORDS;
     upload(a->buffers[id],packed,frag.words_bytes);upload(a->buffers[id+1],packed+frag.scales_offset,frag.biases_offset-frag.scales_offset);
@@ -155,17 +158,33 @@ static void chunks(lie_cuda_hc_args *a) {
     }
 }
 int main(int argc,char **argv) {
-    CHECK(argc==4 && (!strcmp(argv[1],"decode") || !strcmp(argv[1],"prefill")));
+    CHECK((argc==4 || argc==5) && (!strcmp(argv[1],"decode") || !strcmp(argv[1],"prefill")));
     unsigned rows=0;const unsigned allowed[]={1,7,17,33};for (unsigned i=0;i<4;++i) { char v[8];snprintf(v,sizeof(v),"%u",allowed[i]);if (!strcmp(argv[2],v)) rows=allowed[i]; }CHECK(rows);
-    unsigned geometry=0;if (!strcmp(argv[3],"model")) geometry=1;else if (!strcmp(argv[3],"mixer")) geometry=2;else if (!strcmp(argv[3],"small")) geometry=3;else if (!strcmp(argv[3],"wide")) geometry=4;CHECK(geometry);
+    unsigned geometry=0;
+    if (argc==5) { if (!strcmp(argv[3],"attn") || !strcmp(argv[3],"mlp")) geometry=1;else if (!strcmp(argv[3],"mixer")) geometry=2; }
+    else { if (!strcmp(argv[3],"model")) geometry=1;else if (!strcmp(argv[3],"mixer")) geometry=2;else if (!strcmp(argv[3],"small")) geometry=3;else if (!strcmp(argv[3],"wide")) geometry=4; }
+    CHECK(geometry);
+    lie_error e={0};lie_weight_index *idx=NULL;lie_qwen_hc_weights *weights=NULL;lie_qwen_hc_weight_layout wl={0};lie_qwen_mlx_config c={0};lie_qwen_norm_convention convention={0};
+    if (argc==5) {
+        ok(lie_weight_index_open(argv[4],&idx,&e),&e);ok(lie_qwen_mlx_config_load(idx,&c,&e),&e);
+        CHECK(c.hidden==2560 && c.hc_streams==4 && c.hc_lowrank==320);ok(lie_qwen_norm_detect(idx,&c,&convention,&e),&e);
+        char name[160];if (geometry==2) snprintf(name,sizeof(name),"language_model.model.hyper_connection_mixer");
+        else snprintf(name,sizeof(name),"language_model.model.layers.0.%s_hyper_connection",argv[3]);
+        ok(lie_qwen_hc_weights_open(idx,&c,name,geometry!=2,&weights,&e),&e);ok(lie_qwen_hc_weights_layout(weights,&wl,&e),&e);
+    }
     cudaStream_t stream;CUDA(cudaStreamCreateWithFlags(&stream,cudaStreamNonBlocking));
     test_stream=stream;
     lie_cuda_hc_args a={.abi_version=1,.struct_bytes=sizeof(a),.rows=rows,.dims=geometry<3?2560:512,.streams=geometry<3?4:geometry==3?1:8,
         .low=geometry<3?320:geometry==3?32:96,.has_inject=geometry!=2&&geometry!=3,.prefill=!strcmp(argv[1],"prefill"),.epsilon=1e-6f,.stream=stream};
-    allocate(&a);lie_cuda_hc_sizes s=layout(&a);lie_error e={0};fill(a.buffers[LIE_HC_H],0,7);fill(a.buffers[LIE_HC_SCALE],1,8);
+    if (weights) a.epsilon=(float)c.rms_epsilon;
+    allocate(&a);lie_cuda_hc_sizes s=layout(&a);fill(a.buffers[LIE_HC_H],0,7);
+    if (weights) {
+        CHECK(wl.scale_bytes==s.bytes[LIE_HC_SCALE]);void *scale=malloc(wl.scale_bytes);CHECK(scale);
+        ok(lie_qwen_hc_weights_scale(weights,convention.mode,scale,wl.scale_bytes,&e),&e);upload(a.buffers[LIE_HC_SCALE],scale,wl.scale_bytes);free(scale);
+    } else fill(a.buffers[LIE_HC_SCALE],1,8);
     lie_cuda_hc_writeback_args init={.abi_version=1,.struct_bytes=sizeof(init),.rows=rows,.dims=a.dims,.streams=a.streams,.stream=stream,
         .h=a.buffers[LIE_HC_H],.hout=a.buffers[LIE_HC_H],.pss=a.buffers[LIE_HC_PSS]};
-    ok(lie_cuda_hc_writeback_enqueue(&init,&e),&e);lie_cuda_span down=matrix(&a,0),up=matrix(&a,1);
+    ok(lie_cuda_hc_writeback_enqueue(&init,&e),&e);lie_cuda_span down=matrix(&a,0,weights),up=matrix(&a,1,weights);
     CUDA(cudaStreamSynchronize(stream));void *immutable[LIE_HC_BUFFER_COUNT]={0};
     for (unsigned i=0;i<LIE_HC_BUFFER_COUNT;++i) if (i<=LIE_HC_SCALE || i>=LIE_HC_DOWN_WORDS) immutable[i]=readback(a.buffers[i],s.bytes[i]);
     submit(&a);CUDA(cudaStreamSynchronize(stream));
@@ -185,7 +204,10 @@ int main(int argc,char **argv) {
     for (unsigned i=0;i<LIE_HC_BUFFER_COUNT;++i) if (s.bytes[i]) {
         void *actual=readback(a.buffers[i],s.bytes[i]);CHECK(!memcmp(actual,immutable[i]?immutable[i]:outputs[i],s.bytes[i]));free(actual);free(immutable[i]);free(outputs[i]);
     }
+    uint16_t *mixed=readback(a.buffers[LIE_HC_MIXED],s.bytes[LIE_HC_MIXED]);double amplitude=0;
+    for (size_t i=0;i<s.bytes[LIE_HC_MIXED]/2;++i) { CHECK(isfinite(f32(mixed[i])));if (fabs(f32(mixed[i]))>amplitude) amplitude=fabs(f32(mixed[i])); }free(mixed);CHECK(amplitude>0);
     writebacks(rows,a.dims,a.streams,stream);CHECK(max_amplitude>0);
-    printf("{\"scope\":\"synthetic-hc-operators\",\"geometry\":\"%s\",\"rows\":%u,\"prefill\":%u,\"down_parts\":%u,\"fp64_max_bound_ratio\":%.9g,\"bf16_max_steps\":%u,\"max_observed_abs\":%.9g,\"writeback_cases\":6,\"inplace_exact\":true,\"chunk_exact\":true,\"graph_exact\":true,\"inputs_immutable\":true}\n",argv[3],rows,a.prefill,s.down_parts,max_envelope,max_bf16_steps,max_amplitude);
-    CUDA(cudaGraphExecDestroy(exec));CUDA(cudaGraphDestroy(graph));drop(down);drop(up);release(&a);CUDA(cudaStreamDestroy(stream));return 0;
+    printf("{\"scope\":\"%s\",\"geometry\":\"%s\",\"rows\":%u,\"prefill\":%u,\"down_parts\":%u,\"fp64_max_bound_ratio\":%.9g,\"bf16_max_steps\":%u,\"max_observed_abs\":%.9g,\"mixed_max_abs\":%.9g,\"norm_mode\":%u,\"calibration_bytes\":%llu,\"calibration_median\":%.9g,\"calibration_lower\":%.9g,\"calibration_upper\":%.9g,\"payload_bytes\":%llu,\"writeback_cases\":6,\"inplace_exact\":true,\"chunk_exact\":true,\"graph_exact\":true,\"inputs_immutable\":true}\n",weights?"original-hc-synthetic-activations":"synthetic-hc-operators",argv[3],rows,a.prefill,s.down_parts,max_envelope,max_bf16_steps,max_amplitude,amplitude,(unsigned)convention.mode,(unsigned long long)convention.payload_bytes,convention.median,convention.median_lower,convention.median_upper,(unsigned long long)wl.payload_bytes);
+    CUDA(cudaGraphExecDestroy(exec));CUDA(cudaGraphDestroy(graph));drop(down);drop(up);release(&a);CUDA(cudaStreamDestroy(stream));
+    lie_qwen_hc_weights_close(&weights);lie_weight_index_close(&idx);return 0;
 }

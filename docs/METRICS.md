@@ -40,6 +40,11 @@ operator checks, not accumulated full-layer error or original-weight quality.
 The observed maximum amplitude mixes sum/projection diagnostics and is not a
 model logit. Five readout submissions and CUDA Graph replay imply no measured
 PP/TG or reactive speedup.
+Original HC tests separately report checkpoint HC payload, calibration payload,
+the detected norm convention/median interval and nonzero mixed-output amplitude.
+The aggregate bound ratio includes projection and synthetic writeback/reduction
+checks; it is not a per-projection statistic. Repeated calibration reads count
+as I/O even when cached by the OS, not as additional unique weights or residency.
 
 This is a C registry and an Actuator v3 JSON shape, not a JVM or a full Spring
 implementation. The official Actuator reference and Micrometer timer source

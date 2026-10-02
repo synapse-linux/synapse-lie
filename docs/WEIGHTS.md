@@ -174,3 +174,19 @@ parameter offsets. BF16 A_log/dt_bias expand exactly to F32; convolution and nor
 remain BF16. This loading component has no CUDA/HTTP dependency and is not a
 model executor. [The original-weight DeltaNet branch](CUDA-GDN-BLOCK.md) records
 native use of these APIs and precise payload versus staging sizes.
+
+## Qwen HC binding and normalization convention
+
+`lie_qwen_hc_weights` binds an explicit HC stem against typed hidden/stream/low
+geometry, owns down/injection/up views and borrows the index. It uses the same
+byte-preserving stack/fragment staging; final mixers omit injection. Finite BF16
+normalization weights expand to little-endian F32, with an explicit scale/delta
+convention. Invalid capacity is refused before reads, and any failed read
+invalidates the entire output. No CUDA or HTTP dependency is introduced.
+
+`lie_qwen_norm_detect` scans all configured attention HC normalization vectors,
+up to 16 MiB of read-only payload, with bounded stack storage. Its conservative
+F32-reduction intervals must unambiguously satisfy the pinned scale/delta
+thresholds; missing/nonfinite/uncertain inputs fail without changing the output.
+Calibration and scale conversion belong to loading, not model forward. See
+[the precise contract and original-weight result](CUDA-HC.md#original-weight-binding-and-native-result--2026-10-02).

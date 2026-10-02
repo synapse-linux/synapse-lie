@@ -231,6 +231,14 @@
       "source_sha256": "772123811351485844054504ecd27c3398cef8d043420c000b16b26d3a986e11",
       "scope": "Qwen family shape-only split-K policy up to 32; C17 checked spans and allocation-free descriptors are LIE-owned",
       "notice": "third_party/TensorFold-LICENSE"
+    },
+    {
+      "target": "src/models/qwen_hc_weights.c",
+      "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+      "source_path": "src/tensorfold/families/qwen4_exp/cuda/reader.py",
+      "source_sha256": "b8dc3ddb72b8a7bea302f0cf0ec9cda76dc138fd7d83112fb29cf7ec1ee8c4dc",
+      "scope": "Normalization scale/delta classification thresholds; bounded C17 reads and conservative reduction-interval ambiguity refusal are LIE-owned",
+      "notice": "third_party/TensorFold-LICENSE"
     }
   ],
   "runtime_copy_scope": "Opt-in CUDA numerical library only; no TensorFold serving runtime",

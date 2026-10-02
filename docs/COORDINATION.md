@@ -1,5 +1,21 @@
 # DS4 / synapse-lie coordination
 
+## DGX Spark original HC window completed — 2026-10-02
+
+Under the dedicated `.158` assignment, 36 sequential native arms acquired the own
+EX|NB lease with fresh admission; all exit 0. Original arms read 983040 norm
+calibration bytes and either 4142080 attention/MLP HC bytes or 4116480 final-mixer
+bytes. Source weights remain read-only; there is no full-model load. Ordinary
+admission estimates are 4096 MiB, extended checks 8192 MiB, not memory caps.
+
+Postflight at **12:39:15.713627 UTC** verifies all 72 recorded supervisor/child
+identities absent, the 149-file capsule unchanged and the same lease free.
+All 147 collected files verify by hash. GPU/platform peaks are 50/61 C and
+minimum sampled MemAvailable is 11995750400 bytes. ACPI limits and loaded-reference
+coexistence remain explicit; its admitted identity remains present. No `.157`
+work, foreign termination, install, tuning, deployment or publication occurred.
+See [the original HC receipt](benchmarks/2026-10-02/dgx-hc-weights/verification.json).
+
 ## DGX Spark hyper-connection window completed — 2026-10-02
 
 The dedicated `.158` assignment admitted 38 sequential native arms with fresh

@@ -59,6 +59,11 @@ pin. C17 span contracts/composition and scalar GPU test oracles are first-party;
 the upstream MIT contributors' notice covers the numerical derivation. See
 [HC ownership and qualification](../docs/CUDA-HC.md). The small-row fused readout
 remains separate work; this port does not import the TensorFold serving runtime.
+The C HC loader uses tensor naming/shape facts from pinned family `weights.py`
+and scale/delta thresholds derived from `reader.py`. Both hashes were verified.
+Bounded calibration, conservative reduction-interval ambiguity checks, view
+ownership and scale staging are LIE-owned. The exact selected derivation and
+retained MIT notice are recorded in `tensorfold-audit.json`.
 The external Vontra model remains under its own Qwen Community License terms;
 container/NVIDIA dependencies retain their terms. See
 [the extraction audit](../docs/TENSORFOLD-EXTRACTION.md).

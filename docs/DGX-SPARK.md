@@ -147,7 +147,9 @@ C17 asynchronous composition. Its [original-weight branch](CUDA-GDN-BLOCK.md)
 now includes both projections and model-specific loading with native numerical,
 chunk/graph and memory/race checks. The [HC primitives](CUDA-HC.md) add C17-owned
 normalization/readout/writeback with native synthetic numerical, chunk/graph and
-memory/race checks. Original HC weight binding, fused readout and complete
+memory/race checks. Its original HC weight binding and normalization-convention
+detector now pass native first-layer attention/MLP and final-mixer tests. Fused
+readout and complete
 dense/expert graph binding and full-model execution remain,
 as described in [the extraction order](TENSORFOLD-EXTRACTION.md#implementation-order-and-acceptance).
 The full recipe performance target additionally requires PLE overlap, long-context

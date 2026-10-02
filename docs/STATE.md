@@ -38,6 +38,9 @@ projection scratch and mixed activations. These are temporary graph data, not
 KV/recurrent prefix payloads. Exact in-place residual writeback is explicit and
 does not authorize mutation of a published checkpoint. Retain all borrowed
 storage until completion, even after a failed or cancelled submission.
+HC convention detection and F32 scale staging describe immutable model inputs.
+The future CUDA model's numerical identity must include its chosen scale/delta
+convention; this loading API adds no prefix-state format or restore capability.
 
 RAM prefix retention is **enabled by default**, with a lazy 4 GiB budget shared
 by consumers of each core instance. HTTP and `synapse-lie-bench --suite core`

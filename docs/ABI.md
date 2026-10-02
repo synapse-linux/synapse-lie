@@ -47,6 +47,11 @@ caller-owned stream. Writeback permits exact H/HOUT aliasing only. The additive
 qmm partial API returns F32 `[parts,rows,columns]` slices without final reduction,
 borrowing group sums and checking the full output extent. Neither changes the
 completed-call executor contract or introduces implicit allocation/publication.
+The [HC weight binding](CUDA-HC.md#original-weight-binding-and-native-result--2026-10-02)
+owns two/three affine views while borrowing the index. Its separate bounded
+normalization-convention detector publishes output only on successful calibration.
+These are loading APIs; no new provider or asynchronous executor capability is
+advertised by their availability.
 
 The adapter delegates to Gufo Model/Session. **This is permitted for bootstrap,
 not proof of an autonomous LIE backend.** [BACKEND.md](BACKEND.md) defines the

@@ -1,5 +1,37 @@
 # Isolated OpenAI reactive API increment
 
+## Original HC weights and normalization convention — 2026-10-02
+
+The [C17 HC loader](CUDA-HC.md#original-weight-binding-and-native-result--2026-10-02)
+now owns validated down/injection/up bindings, exact quantized row stacks and
+finite BF16-to-F32 scale staging. A bounded detector checks all configured
+attention HC normalization vectors and refuses missing/ambiguous data. It uses
+the pinned scale/delta thresholds with conservative F32-reduction intervals.
+The actual 48-layer checkpoint uses **direct scales**: calibration reads
+983040 bytes and reports median 1.04090347 with interval [1.04026764,1.04153930].
+This occurs during loading, without adding per-step GPU work or CPU forward.
+
+All **ten original-weight cases** pass: first-layer attention HC at 1/7/33 rows,
+MLP HC and final mixer at seven rows, each PP/TG. Attention/MLP each read 4142080
+HC payload bytes, the mixer 4116480, plus the calibration bytes per arm. GPU
+projection/reduction envelopes pass; conditional nonlinear difference is at
+most one BF16 step. Exact chunk, graph, alias and input-immutability checks pass,
+and all mixed outputs have nonzero amplitude. These are HC operators on synthetic
+activations, not a complete transformer layer or model-quality/performance result.
+
+All 14 synthetic regressions pass. **14/14 Debug and ASan/UBSan CTest** pass
+locally and on ARM64 with leak detection. Original attention HC at 33 rows passes
+PP/TG memcheck and racecheck with zero errors/warnings. All 36 native arms exit 0.
+The [receipt](benchmarks/2026-10-02/dgx-hc-weights/verification.json) binds the
+149-file capsule and 147 hash-verified files. Postflight at **12:39:15 UTC**
+verifies all 72 recorded owned identities absent and the same lease free.
+GPU/platform peaks are 50/61 C; minimum sampled MemAvailable is 11995750400 bytes.
+Reference coexistence, ACPI limitations and admission estimates remain explicit.
+
+Next: complete first-layer C17 graph/weight ownership and guarded output/state
+publication. Fused HC, attention/QSA, PLE overlap, int8 KV, MTP/vision, full shared
+reactive completion, model quality and matched performance remain required.
+
 ## C17 hyper-connection operators — 2026-10-02
 
 The [HC composition](CUDA-HC.md) now owns normalization → down projection →
