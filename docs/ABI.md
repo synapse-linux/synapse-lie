@@ -1,5 +1,12 @@
 # Experimental transitional execution ABI 2
 
+The additive [embedding/head ABI 1](CUDA-MODEL-IO.md) exposes checked token
+lookup and C17 final HC/projection submission on borrowed streams. Head validates
+24 canonical spans and consumes the producer's immutable residual/PSS. Both
+operators require device completion and zero status before output use; they add
+no executor capability or sampling guarantee. Independent embedding/head weight
+bindings borrow the pinned index and preserve affine4 quantization.
+
 The additive [complete attention-layer ABI 1](CUDA-ATTN-LAYER.md) connects
 HC, the projected attention branch and deferred MoE through one C17 submission
 contract. It validates 96 canonical spans and the current device before enqueue.

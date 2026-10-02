@@ -262,8 +262,10 @@ composition, chunk/graph and candidate-fault checks pass on synthetic inputs.
 The [original-weight attention branch](CUDA-ATTN-BLOCK.md) now connects its
 projections and complete int8 QSA path on one stream. The reference's fused
 small-row HC path remains a performance gate. The [complete attention layer](CUDA-ATTN-LAYER.md)
-now connects HC/attention/MoE and propagates faults without CPU waits. PLE,
-embedding/head and the model/reactive owner are still required.
+now connects HC/attention/MoE and propagates faults without CPU waits.
+[Token embedding and the final HC/head](CUDA-MODEL-IO.md) now preserve separate
+quantized input/output matrices and pass native full-vocabulary projection
+checks. PLE, sampling and the model/reactive owner are still required.
 
 1. **Same-format input and numerical primitive**: bounded C17 Safetensors/model
    metadata and affine32 loader/packing; C CUDA boundary; one raw-pointer qmm

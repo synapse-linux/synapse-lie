@@ -1,8 +1,9 @@
 # synapse-lie — Local Inference Engine
 
-The native CUDA work now includes a [complete original-weight attention layer](docs/CUDA-ATTN-LAYER.md)
-with C17 HC/attention/MoE composition and guarded GPU dependencies; full model
-integration and matched throughput qualification remain in progress.
+The native CUDA work now includes [token embedding and the final vocabulary
+projection](docs/CUDA-MODEL-IO.md), alongside the complete original-weight
+attention and linear layers. C17 owns their contracts and composition;
+full model integration and matched throughput qualification remain in progress.
 
 Primarily C17, initially targeting Qwen3.8 Flash Next on AMD Strix Halo. An
 **explicit embedded Gufo adapter** bootstraps inference; it is subsequently
@@ -51,7 +52,7 @@ H32/int8 cache writes, with the producer status guarding QSA on the device.
 The [native attention and output gate](docs/CUDA-ATTENTION.md) now consume
 selected BF16/int8 cache rows with device fault propagation and no host wait.
 Int8 partials, merged output and gate match the compiled reference; original
-attention projections and complete layer composition remain work.
+attention projections and complete layer composition also pass their GPU checks.
 LIE has no CUDA model executor yet, and no Spark
 performance parity has been measured.
 

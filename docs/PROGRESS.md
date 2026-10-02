@@ -1,5 +1,46 @@
 # Isolated OpenAI reactive API increment
 
+## Original token embedding and final vocabulary head — 2026-10-02
+
+The [C17 embedding/head contracts](CUDA-MODEL-IO.md) now bind independent
+original affine4 input/output matrices and compose the final HC mixer with
+the full-vocabulary BF16 projection. Lookup dequantizes only selected token
+rows; head reuses producer group sums. Device status guards suppress downstream
+numerical reads/writes without CPU waits, extra inference threads or publication.
+The weight binding retains original quantization and borrows the pinned index.
+
+All **six original cases** pass: PP/TG with 1/7/33 rows and all **248320**
+vocabulary outputs. Embedding matches an independent GPU FP64 byte/nibble
+reference exactly; head matches decomposed composition and independent GPU
+FP64 projection envelopes on produced mixed activations. Maximum error/bound
+ratio is **0.00527743972**, not a model quality error. Eight synthetic arms
+cover 1/2/4/8 stream copies and additional 32/64/96/160-dimensional embeddings.
+Chunk/graph equality, boundary IDs, numerical faults, uninitialized guards,
+same-graph recovery and unchanged weights/residual/PSS all pass.
+
+**25/25 native Debug and ASan/UBSan CTests** pass with leak detection. GPU
+memcheck passes original 33-row PP/TG; racecheck/initcheck pass original one-row
+PP/TG over the full vocabulary. Synthetic 33-row cases pass all three tools.
+The [receipt](benchmarks/2026-10-02/dgx-model-io/verification.json) retains
+40 native attempts: 36 pass, one CPU fixture expectation failure, two racecheck
+thermal stops and one racecheck timeout. Only the CPU fixture changed between
+the two immutable 225-file capsules. Final original racecheck uses one decode
+and two prefill analysis workers; these are sanitizer workers, not inference
+threads. Numerical code and thermal thresholds were unchanged.
+
+At **18:52:30 UTC**, all 83 recorded owned identities are absent and the same
+lease is free; all 169 collected files verify by hash. Checkpoint metadata and
+shard stats match the preceding qualification. GPU/platform peaks across all
+attempts are 57/85.2 C, including the retained thermal stops; minimum sampled
+MemAvailable is 8144764928 bytes. The reference remains loaded. Each original
+arm reads 798740480 embedding/head/mixer bytes plus 983040 calibration bytes.
+
+These are component checks with synthetic final residuals, not complete model
+generation, sampling, context support or throughput. Next: PLE sparse row I/O,
+GPU gating/convolution and accepted-prefix history, then the shared C CUDA
+model/session/completion owner. MTP, vision, model-state RAM/optional SSD,
+full quality and matched C1/concurrent performance remain required.
+
 ## Complete original-weight attention layer — 2026-10-02
 
 The [C17 attention layer](CUDA-ATTN-LAYER.md) now connects both HC readouts,

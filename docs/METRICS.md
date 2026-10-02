@@ -1,5 +1,12 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The [embedding/head fixture](CUDA-MODEL-IO.md) reports exact lookup/composition,
+full-vocabulary GPU FP64 projection error/bound ratios, faults and replay/row
+invariants. Residuals are synthetic even with original weights. Its cumulative
+device-allocation bytes include freed fixture scratch and are not peak residency
+or total process usage. No component timing is reported as PP/TG throughput;
+no new host inference threads or reactive speedup are inferred.
+
 The [complete attention-layer fixture](CUDA-ATTN-LAYER.md) distinguishes
 original-weight layer correctness from full-model quality or tokens/s. It
 records complete output/intermediate equality, router FP64 bounds, candidate

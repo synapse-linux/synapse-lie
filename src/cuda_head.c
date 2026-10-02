@@ -1,0 +1,8 @@
+/* SPDX-License-Identifier: MIT */
+#include "cuda_head_internal.h"
+lie_status lie_cuda_head_enqueue(const lie_cuda_head_args *a,lie_error *e) {
+    lie_status s=lie_cuda_head_validate(a,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_hc_guard_enqueue(&a->mixer,a->upstream_status,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_qmm_guarded_enqueue_summed(&a->projection,a->upstream_status,e);if(s!=LIE_OK)return s;
+    return lie_cuda_head_check(a,e);
+}

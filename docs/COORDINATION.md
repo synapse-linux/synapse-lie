@@ -1,5 +1,30 @@
 # DS4 / synapse-lie coordination
 
+## DGX Spark embedding/head window completed — 2026-10-02
+
+The dedicated `.158` assignment admits 40 sequential native attempts with
+fresh preflight and the own EX|NB lease. Thirty-six pass. Four stopped attempts
+remain retained: one incorrect CPU fixture expectation (exit 8), two original
+racecheck platform thermal stops (exit 125 / child SIGTERM), and a cool
+one-worker prefill racecheck timeout at 600 seconds (exit 125 / child SIGTERM).
+The CPU fixture alone changes between the two immutable source capsules.
+Final original racecheck uses one decode/two prefill analysis workers; the
+prefill budget is 1200 seconds. No model, numerical threshold, device or service
+configuration is changed. Full-vocabulary numerical checks and final sanitizer
+coverage pass with the distinct row scopes recorded in the
+[receipt](benchmarks/2026-10-02/dgx-model-io/verification.json).
+
+Postflight at **18:52:30.094916 UTC** verifies all 83 recorded supervisor/child/
+retiring-descendant identities absent, both 225-file source snapshots unchanged,
+the same lease free and all 169 collected files hash-verified. GPU/platform
+peaks across attempts are 57/85.2 C, including thermal stops; minimum sampled
+MemAvailable is 8144764928 bytes. Reference identity, checkpoint metadata and
+shard stats remain unchanged. Original arms read 798740480 I/O/mixer payload
+bytes plus 983040 calibration bytes, not the full checkpoint. ACPI, reference
+coexistence and 8192 MiB admission-estimate limitations remain explicit.
+No main/Q2 ACK, `.157` action, foreign termination, installation, tuning,
+deployment or publication occurs. Only owned test process groups are retired.
+
 ## DGX Spark complete attention-layer window completed — 2026-10-02
 
 The dedicated `.158` assignment admits 44 sequential native arms with fresh

@@ -1,5 +1,12 @@
 # C17 prefix state and RAM cache
 
+[Embedding and final head](CUDA-MODEL-IO.md) produce temporary candidate
+activations/logits; neither commits tokens nor mutates prefix/KV state. Their
+weights are immutable model data. Head borrows residual/PSS from one matching
+completed producer row range. Graphs and cancellation retain all borrowed
+storage until drained; numerical faults invalidate the whole candidate.
+This introduces no CUDA model serialization or optional SSD persistence.
+
 The [complete attention layer](CUDA-ATTN-LAYER.md) treats residual/PSS output
 and appended attention cache rows as one invalid-until-completed candidate.
 Attention faults suppress downstream HC/MoE numerical reads and final writes;
