@@ -7,6 +7,9 @@ must remain distinct from prefix-cache restore and committed output. Published
 TensorFold rates are external reference values, not LIE metrics or evidence.
 The [GB10 operator qualification](CUDA-QMM.md) reports numerical cases and
 sanitizer findings, not PP/TG throughput, model tokens or a reactive speedup.
+Checkpoint `index_bytes`/`header_bytes` describe metadata I/O; `payload_bytes`
+is the declared tensor extent, not bytes loaded or resident model memory.
+Qwen configuration fields do not become advertised inference capabilities.
 
 This is a C registry and an Actuator v3 JSON shape, not a JVM or a full Spring
 implementation. The official Actuator reference and Micrometer timer source

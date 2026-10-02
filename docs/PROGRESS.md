@@ -1,5 +1,38 @@
 # Isolated OpenAI reactive API increment
 
+## Complete index and typed Qwen MLX configuration — 2026-10-02
+
+The C17 weight library now opens a complete Safetensors index, pins its directory
+and shard FDs, validates bidirectional tensor membership/total extents, applies
+aggregate metadata/file limits, and resolves affine triplets across shards.
+The [typed Qwen config reader](QWEN-MLX-CONFIG.md) preserves attention/RoPE,
+DeltaNet, MoE/hyper-connections, QSA, PLE, EOS, MTP and vision geometry behind
+a bounded, locale-neutral C parser. These are model facts, not runtime capabilities.
+
+Native `.158` ASan/UBSan execution opens the actual downloaded checkpoint:
+**22 shards, 3747 tensors, 953983 metadata bytes read**, 113209155128 declared
+tensor bytes. No payload read or GPU context was requested. Header accounting
+includes all 22 eight-byte length prefixes; it agrees with the earlier Python
+audit's 527431 JSON header bytes. The checkpoint's 262144 context, 64 rotary
+dimensions, one MTP layer and 27 vision layers parse successfully.
+
+Debug and ASan/UBSan CTest pass **7/7 on x86 and ARM64**, with leak detection.
+New tests cover wrong/missing/unlisted tensors, decoded duplicate keys, paths,
+physical aliases, pinned directory/symlinks, mutation, short reads/EINTR, FD
+cleanup, aggregate-byte refusal, typed geometry and unchanged failed outputs.
+The initial local build refusal at 87.375 C is retained (no child, exit 125).
+The [receipt](benchmarks/2026-10-02/dgx-index/verification.json) binds the 99-file
+source capsule, native binaries, actual exits and 29 hash-verified collected files.
+
+All seven remote arms exit 0 under fresh own lease/admission. Postflight finds
+all 14 recorded supervisor/child identities absent and the same lease free;
+TensorFold remains loaded. Source/build/evidence remain in persistent isolated
+LIE paths. No install, tuning, foreign termination, deployment or inference.
+
+Next: bind dense/expert model tensors, validate original-weight numerical
+operators, then wire the C-owned Qwen graph/state. PLE overlap, QSA/KV, MTP,
+vision, model quality and the matched performance target remain open.
+
 ## First native GB10 numerical port — 2026-10-02
 
 The [CUDA affine32 slice](CUDA-QMM.md) exposes the selected TensorFold PP/TG

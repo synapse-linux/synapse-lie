@@ -91,7 +91,8 @@ spawning; its exit 125 and thermal observations remain in `evidence/dgx-cuda-r1`
 
 ## Next acceptance gates
 
-Bind the full checkpoint's index/config in C, validate small original-weight
+The full checkpoint's index/config can now be opened in C with
+[native metadata verification](QWEN-MLX-CONFIG.md). Next validate small original-weight
 operators against the pinned reference, then construct the owned Qwen graph.
 DeltaNet, MoE, PLE, QSA, int8 KV, MTP, vision and the matched long-context campaign
 remain required for the full requested model/performance target. This checkpoint

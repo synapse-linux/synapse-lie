@@ -2,7 +2,10 @@
 
 The DGX Spark fork makes no executor ABI change. The additive
 [`lie_weights` input API](WEIGHTS.md) owns bounded shard metadata/FD reads and
-affine4 byte staging, with no executor/provider capability or state-format change. Its
+affine4 byte staging. It now owns a complete checkpoint index, pinned directory
+and shard FDs, with additive lookup/read/sidecar/binding entry points.
+The separate [Qwen MLX configuration API](QWEN-MLX-CONFIG.md) returns typed model
+facts; neither changes executor/provider capability or state formats. Its
 [TensorFold extraction](TENSORFOLD-EXTRACTION.md) requires a future committed-token
 vector extension for MTP and explicit CUDA affine32/int8-H32 state identities.
 The current scalar ABI and live-process prefix domain must not advertise those

@@ -1,0 +1,147 @@
+/* SPDX-License-Identifier: MIT */
+/* Qwen4-exp MLX configuration; pinned format mapping in TENSORFOLD-EXTRACTION.md. */
+#include "lie/qwen_mlx.h"
+#include "../model_json.h"
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+static int text(const mj_value *v,const char *s) { return v && v->kind==MJ_STRING && !strcmp(v->text,s); }
+static int uint32(const mj_value *v,uint32_t lo,uint32_t hi,uint32_t *out) {
+    if (!v || v->kind!=MJ_NUMBER || !v->is_uint || v->integer<lo || v->integer>hi) return 0;
+    *out=(uint32_t)v->integer;return 1;
+}
+static int real(const mj_value *v,double lo,double hi,double *out) {
+    if (!v || v->kind!=MJ_NUMBER || v->number<lo || v->number>hi) return 0;
+    *out=v->number;return 1;
+}
+static int boolean(const mj_value *v,unsigned b) { return v && v->kind==MJ_BOOL && v->integer==b; }
+static int quant(const mj_document *d,const mj_value *v) {
+    uint32_t n;
+    if (!v || v->kind!=MJ_OBJECT || !uint32(mj_member(d,v,"bits"),4,4,&n) ||
+        !uint32(mj_member(d,v,"group_size"),32,32,&n) || !text(mj_member(d,v,"mode"),"affine")) return 0;
+    const mj_value *method=mj_member(d,v,"quant_method");
+    return !method || text(method,"mlx");
+}
+static int stops(const mj_document *d,const mj_value *v,lie_qwen_mlx_config *c) {
+    if (!v || v->kind==MJ_NULL) return 1;
+    uint32_t count=v->kind==MJ_ARRAY?v->count:1;
+    if (count>LIE_QWEN_MLX_STOP_IDS) return 0;
+    for (uint32_t i=0;i<count;++i) {
+        uint32_t token;
+        if (!uint32(v->kind==MJ_ARRAY?mj_at(d,v,i):v,0,c->vocab-1,&token)) return 0;
+        uint32_t n=0;while (n<c->eos_count && c->eos[n]!=token) ++n;
+        if (n==c->eos_count) {
+            if (n==LIE_QWEN_MLX_STOP_IDS) return 0;
+            c->eos[c->eos_count++]=token;
+        }
+    }
+    return 1;
+}
+lie_status lie_qwen_mlx_config_parse(const void *raw,size_t bytes,const void *generation,size_t gen_bytes,
+                                    lie_qwen_mlx_config *out,lie_error *e) {
+    if (!out || (!generation && gen_bytes) || (generation && !gen_bytes)) return LIE_INVALID;
+    mj_document d={0},g={0};lie_qwen_mlx_config c={0};
+    lie_status status=mj_parse(raw,bytes,&d,e);
+    if (status!=LIE_OK) return status;
+    if (generation && (status=mj_parse(generation,gen_bytes,&g,e))!=LIE_OK) goto done;
+    const mj_value *root=&d.values[0],*t=mj_member(&d,root,"text_config"),*v;
+    const char *field="model type";
+#define REQUIRE(x,label) do { if (!(x)) { field=label;goto invalid; } } while (0)
+#define U(obj,key,member,lo,hi) REQUIRE(uint32(mj_member(&d,obj,key),lo,hi,&c.member),key)
+#define R(obj,key,member,lo,hi) REQUIRE(real(mj_member(&d,obj,key),lo,hi,&c.member),key)
+#define S(obj,key,expected) REQUIRE(text(mj_member(&d,obj,key),expected),key)
+    S(root,"model_type","qwen4_exp");S(t,"model_type","qwen4_exp_text");
+    S(t,"dtype","bfloat16");S(t,"mamba_ssm_dtype","float32");S(t,"hidden_act","silu");S(t,"output_gate_type","sigmoid");
+    REQUIRE(boolean(mj_member(&d,t,"attention_bias"),0),"attention_bias");
+    REQUIRE(boolean(mj_member(&d,t,"tie_word_embeddings"),0),"tie_word_embeddings");
+    v=mj_member(&d,root,"quantization");const mj_value *other=mj_member(&d,root,"quantization_config");
+    REQUIRE(quant(&d,v?v:other) && (!other || quant(&d,other)),"affine4/group32 quantization");
+    c.bits=4;c.group_size=32;
+    U(t,"hidden_size",hidden,32,65536);U(t,"num_hidden_layers",layers,1,LIE_QWEN_MLX_LAYERS);
+    U(t,"vocab_size",vocab,1,1048576);U(t,"max_position_embeddings",context,1,16777216);
+    U(t,"num_attention_heads",heads,1,512);U(t,"num_key_value_heads",kv_heads,1,512);U(t,"head_dim",head_dim,2,4096);
+    R(t,"rms_norm_eps",rms_epsilon,1e-12,0.01);
+    U(t,"linear_num_key_heads",key_heads,1,512);U(t,"linear_num_value_heads",value_heads,1,512);
+    U(t,"linear_key_head_dim",key_dim,1,4096);U(t,"linear_value_head_dim",value_dim,1,4096);U(t,"linear_conv_kernel_dim",conv_kernel,1,32);
+    U(t,"num_experts",experts,1,4096);U(t,"num_experts_per_tok",top_k,1,c.experts);
+    U(t,"moe_intermediate_size",moe_width,32,65536);U(t,"shared_expert_intermediate_size",shared_width,32,65536);
+    U(t,"hc_count",hc_streams,1,64);U(t,"hc_lowrank",hc_lowrank,32,65536);
+    U(t,"indexer_n_heads",index_heads,1,512);U(t,"indexer_kv_heads",index_kv_heads,1,512);
+    U(t,"indexer_head_dim",index_dim,1,4096);U(t,"indexer_budget",index_budget,1,c.context);U(t,"indexer_compress_ratio",index_ratio,1,128);
+    U(t,"ple_embed_dim",ple_dim,32,65536);U(t,"ple_conv_kernel_size",ple_kernel,1,32);
+    U(t,"ngram_size",ngram_size,2,8);U(t,"heads_per_ngram",ngram_heads,1,64);
+    U(t,"ngram_vocab_size_base",ngram_vocab_base,1,UINT32_MAX);U(t,"make_ngram_vocab_size_divisible_by",ngram_divisor,1,65536);
+    U(t,"split_ngram_parts",ngram_shards,1,4096);
+    c.ngram_seed=1234;v=mj_member(&d,t,"seed");REQUIRE(!v || uint32(v,0,UINT32_MAX,&c.ngram_seed),"seed");
+    REQUIRE(c.hidden%32==0 && c.moe_width%32==0 && c.shared_width%32==0 && c.hc_lowrank%32==0 && c.ple_dim%32==0,"affine matrix dimensions");
+    REQUIRE(c.heads%c.kv_heads==0 && c.value_heads%c.key_heads==0 && c.index_heads%c.index_kv_heads==0 && c.index_budget%c.index_ratio==0,"head/group ratios");
+    v=mj_member(&d,t,"layer_types");REQUIRE(v && v->kind==MJ_ARRAY && v->count==c.layers,"layer_types");
+    for (uint32_t i=0;i<c.layers;++i) {
+        const mj_value *kind=mj_at(&d,v,i);
+        if (text(kind,"linear_attention")) c.layer_types[i]=LIE_QWEN_LINEAR;
+        else if (text(kind,"full_attention")) c.layer_types[i]=LIE_QWEN_ATTENTION;
+        else REQUIRE(0,"layer_types entry");
+    }
+    v=mj_member(&d,t,"ple_layer_ids");REQUIRE(v && v->kind==MJ_ARRAY && v->count<=LIE_QWEN_MLX_PLE_LAYERS,"ple_layer_ids");
+    unsigned selected[LIE_QWEN_MLX_LAYERS]={0};
+    for (uint32_t i=0;i<v->count;++i) { uint32_t n;REQUIRE(uint32(mj_at(&d,v,i),1,c.layers,&n) && !selected[n-1],"ple_layer_ids entry");selected[n-1]=1; }
+    for (uint32_t i=0;i<c.layers;++i) if (selected[i]) c.ple_layers[c.ple_count++]=i;
+    const mj_value *rope=mj_member(&d,t,"rope_parameters");S(rope,"type","default");
+    R(rope,"rope_theta",rope_theta,1,1e12);R(rope,"partial_rotary_factor",rotary_factor,1e-6,1);
+    double rotary=c.head_dim*c.rotary_factor;
+    REQUIRE(floor(rotary)==rotary && rotary>=2 && (uint32_t)rotary%2==0,"rotary dimension");c.rotary_dim=(uint32_t)rotary;
+    v=mj_member(&d,t,"partial_rotary_factor");REQUIRE(!v || (v->kind==MJ_NUMBER && v->number==c.rotary_factor),"conflicting rotary factors");
+    v=mj_member(&d,rope,"mrope_interleaved");REQUIRE(v && v->kind==MJ_BOOL,"mrope_interleaved");c.mrope_interleaved=(uint32_t)v->integer;
+    v=mj_member(&d,rope,"mrope_section");REQUIRE(v && v->kind==MJ_ARRAY && v->count==3,"mrope_section");
+    uint32_t sum=0;
+    for (uint32_t i=0;i<3;++i) { REQUIRE(uint32(mj_at(&d,v,i),0,c.rotary_dim/2,&c.mrope_sections[i]),"mrope_section entry");sum+=c.mrope_sections[i]; }
+    REQUIRE(sum==c.rotary_dim/2,"mrope section sum");
+    v=mj_member(&d,t,"eos_token_id");if (v && v->kind==MJ_ARRAY) v=mj_at(&d,v,0);
+    REQUIRE(uint32(v,0,c.vocab-1,&c.ple_eos),"PLE end token");
+    v=mj_member(&d,root,"eos_token_id");REQUIRE(stops(&d,v?v:mj_member(&d,t,"eos_token_id"),&c),"end tokens");
+    if (generation) REQUIRE(stops(&g,mj_member(&g,&g.values[0],"eos_token_id"),&c),"generation end tokens");
+    REQUIRE(c.eos_count,"empty end tokens");
+    U(t,"mtp_num_hidden_layers",mtp_layers,1,4);
+    REQUIRE(boolean(mj_member(&d,t,"mtp_use_dedicated_embeddings"),0),"MTP dedicated embeddings");
+    const mj_value *mtp=mj_member(&d,t,"mtp");uint32_t count;
+    REQUIRE(uint32(mj_member(&d,mtp,"num_hidden_layers"),c.mtp_layers,c.mtp_layers,&count),"MTP layer count");
+    REQUIRE(boolean(mj_member(&d,mtp,"hybrid"),1),"MTP hybrid");R(mtp,"rope_theta",mtp_rope_theta,1,1e12);
+    v=mj_member(&d,mtp,"layer_types");REQUIRE(v && v->kind==MJ_ARRAY && v->count==c.mtp_layers,"MTP layer types");
+    for (uint32_t i=0;i<c.mtp_layers;++i) REQUIRE(text(mj_at(&d,v,i),"full_attention"),"MTP attention type");
+    const mj_value *vision=mj_member(&d,root,"vision_config");
+    if (vision) {
+        c.has_vision=1;S(vision,"model_type","qwen4_exp");S(vision,"hidden_act","gelu_pytorch_tanh");
+        U(vision,"depth",vision_depth,1,128);U(vision,"hidden_size",vision_hidden,1,65536);
+        U(vision,"num_heads",vision_heads,1,512);U(vision,"intermediate_size",vision_width,1,65536);
+        U(vision,"num_position_embeddings",vision_positions,1,1048576);
+        U(vision,"in_channels",vision_channels,1,16);U(vision,"patch_size",vision_patch,1,128);
+        U(vision,"temporal_patch_size",vision_temporal_patch,1,128);U(vision,"spatial_merge_size",vision_merge,1,16);
+        REQUIRE(c.vision_hidden%c.vision_heads==0 && uint32(mj_member(&d,vision,"out_hidden_size"),c.hidden,c.hidden,&count),"vision dimensions");
+        v=mj_member(&d,vision,"deepstack_visual_indexes");REQUIRE(v && v->kind==MJ_ARRAY && !v->count,"vision deepstack");
+        U(root,"image_token_id",image_token,0,c.vocab-1);U(root,"video_token_id",video_token,0,c.vocab-1);
+        U(root,"vision_start_token_id",vision_start,0,c.vocab-1);U(root,"vision_end_token_id",vision_end,0,c.vocab-1);
+    }
+    *out=c;status=LIE_OK;goto done;
+invalid:
+    status=LIE_INVALID;if (e) snprintf(e->message,sizeof(e->message),"Invalid or unsupported Qwen MLX configuration: %s",field);
+done:
+    mj_close(&g);mj_close(&d);return status;
+#undef REQUIRE
+#undef U
+#undef R
+#undef S
+}
+lie_status lie_qwen_mlx_config_load(const lie_weight_index *idx,lie_qwen_mlx_config *out,lie_error *e) {
+    const size_t limit=1024u*1024u;size_t config_bytes=0,generation_bytes=0;
+    char *config=malloc(limit),*generation=malloc(limit);
+    lie_status status=LIE_RESOURCE_LIMIT;
+    if (!config || !generation) goto done;
+    status=lie_weight_index_metadata(idx,"config.json",config,limit,&config_bytes,e);
+    if (status!=LIE_OK) goto done;
+    status=lie_weight_index_metadata(idx,"generation_config.json",generation,limit,&generation_bytes,e);
+    if (status==LIE_OK) status=lie_qwen_mlx_config_parse(config,config_bytes,generation,generation_bytes,out,e);
+done:
+    free(config);free(generation);return status;
+}

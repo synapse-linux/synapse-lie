@@ -1,0 +1,787 @@
+{
+  "schema": "synapse-lie.checkpoint-metadata-verification.v1",
+  "scope": "Native whole-index/config metadata only; no weight payload, model inference or performance",
+  "host": "192.168.5.158",
+  "capsule": "6c2e2837114dc255",
+  "source_manifest_sha256": "6c2e2837114dc255643f59b5eff966a7fb647dd5db7d2dd67bb60feb367fb52d",
+  "sources": {
+    "CMakeLists.txt": "13dc6ad0bc2fe7a7e6e90bfac1c438aede2a0f6fab191cf1680b42aa6292b8e6",
+    "CMakePresets.json": "ecb32be0a18e3d24e776f46875e66e33365ab79cf838fe7b9823a10c8127e58b",
+    "LICENSE": "7ea461cf01583ff889f2c0705702f4e97bc1751fd96d5381895754638dc1263d",
+    "cmake/LiePlatform.cmake": "f3ddd06c930bfe8bc0958cc4df8921b1dba3cd7474a65554e47751f13bc67d15",
+    "cmake/gufo-runtime/CMakeLists.txt": "0e61c0be387b84998d548427b554616227291699f7f42a53a369f5bae877699a",
+    "include/lie/chat.h": "be84f7685ea0e6e0323c8b953abb9f7ac1b547c004a552ded638fcc109ce17cb",
+    "include/lie/core.h": "3e7be849ede29ab5578dc4277b8ac5e043c88b948b0eb94869602a6653fd92f6",
+    "include/lie/cuda_qmm.h": "7a938bd1250e46d170661a1c19c8e0bc138735f2c68817ba7c4349ce528a1c4e",
+    "include/lie/executor.h": "b899e6d8334c466adb81bc5bbe6bd3c3696c32cce25046f57ddda828527ddfb7",
+    "include/lie/flow.h": "1cd547bf3d553d2b4ecf4edb428728fc0f68661506a8609253ae0154ece4afc5",
+    "include/lie/inference.h": "bf3a10a914f2f499586a8ab58a8d71ea06f0add4a19b773bebb38c59b5718b5c",
+    "include/lie/metrics.h": "9140e38d94f25b3dae4584da15ebf70adc060cdbc0638f0194baa1fbd2e692ba",
+    "include/lie/prometheus.h": "5a113cc99376dcf9c5d7540b5424cb48f315dc1cd5b59e58f5227d60c5ca272a",
+    "include/lie/qwen_mlx.h": "c175d17e5b82a45958c49ae02cf0dfedf6b2af1553474d19f1826df02b9f9dd4",
+    "include/lie/qwen_state.h": "193d29e270e2d39437e213fe75aad345eeeb21de50618e73aa537e73e5b569ae",
+    "include/lie/responses.h": "08a1aa5cb03fb1607cb41c2cdc400e730d4cae6176993a1256a220e328750643",
+    "include/lie/state.h": "db7f2b956025dabf1e723ea7426c54f435056fa03788bafdd91762d4aa54da47",
+    "include/lie/text.h": "0bc8e7bbf0aeff85ddc9632963fab4e88e94fc34a8789f406b85d0b53d9e806b",
+    "include/lie/tools.h": "493ba51cf04e8e18d173de0e30545a4c3fe1a47db0d2b0ce57a4f08016398316",
+    "include/lie/weights.h": "0eba4856315e3335989d11863abd1b8ce458422288bac045dc0b455ff9a98cc8",
+    "include/lie/wire.h": "63dc3cba8d66150ed338411045c1cfa72deb49f271cff023c22648a1397bc005",
+    "include/lie/worker.h": "49839ba31e97d278f25a5a3bc616aa176d04875363be61e30c600dfede5ac1ef",
+    "kernels/cuda/qmm_api.cu": "18319938d156034e98621d5591f6231b6426733df6747ad68eac905ebc3ab577",
+    "kernels/cuda/qmm_decode.cu": "c4f10bfdc6447b9c50ffd22cb30bc5862e5d00b2fdb3e6d3ef2cc0379a6b8384",
+    "kernels/cuda/qmm_frag.cuh": "16c37727edab718f268e3991f59211b1b93cc6cb024cc3e08977506bc8a43d45",
+    "kernels/cuda/qmm_internal.cuh": "66347240ef7584e45e0539bafb5057cda60d127a4def6c9ec9202aa82bcfa427",
+    "kernels/cuda/qmm_prefill.cu": "f8e45ef98db70907e99aecc72b72666a067ca0d476a5038df25de0bd30c4c266",
+    "src/affine4.c": "4e05c7817fee1ac44c85fd61ceeaccb3801cd73e5dad22054f4e94fda802fc22",
+    "src/chat.c": "df077445a40abacfbfc8a643285029981d6b17201d2fa51a1aef2c49e1830102",
+    "src/chat_tools.c": "3db1abdd27a65ea86fdddde8f456fd9faf95636fb6b5cc4d0fa7db69cbd8eecd",
+    "src/core_input.c": "1ab2f981a0d7103712d8af982c728dd0e8a7a0ad18b2b03b90031021f84e0eaa",
+    "src/core_input.h": "0c6eedac2cd679dfb836fc22cbbd19e373e7acd2be6870d3283e5f99cf9b3793",
+    "src/cuda_qmm_contract.c": "35a057b4784e01d481ad3fa3e4920190df214bdd33e97701a5ac22d9149a6701",
+    "src/executor_unavailable.c": "20914ba9feccfb16c416eb04369ebc2a1442acbe0127d9ce02b298e4847e3962",
+    "src/flow.c": "b636727e479a7e97aeafc3bea22f8a14641fbaa93ce6f2c80e45192ebb10be90",
+    "src/inference.c": "c05418baa2add3ea2ff76695b7969f5579146b4189fb62e0cd1f7f484a8e7293",
+    "src/metrics.c": "b0c2c84c608301d3784b478bf597fe0110c3dc018b21dfcdb1d22976046dff6c",
+    "src/model_json.c": "14187e85200266f9afca333f783a59a6d804c13a38a052778fc4da36a81066f8",
+    "src/model_json.h": "8a8c987e662ca03f75df7eba1946f01c366ae189e6f0b3341a2858d167100baf",
+    "src/models/qwen_flash_state.c": "9725ea5f7c205712d863a069e6a03a0ba5e3a76385c3fe94e031cbf867894d5c",
+    "src/models/qwen_mlx_config.c": "6bbdfd0cc3c26d0a28af809da09c90a183178f050d35b4041cab7d93c9b2b580",
+    "src/monitor.c": "9720d133ce15043b4307305ea97cea8a9a70f0fb92f3ff620d8a4d964ec9467b",
+    "src/prefix_cache.c": "bd36b8c57b8bdb44fcca2d5ce36f8aabf8f03af0f12aa61fd07714e95b20e50f",
+    "src/prefix_cache.h": "115916c3bb8e81b1ad7769ce4b92de637155d69c84a174f29d119213e1a7623c",
+    "src/prometheus.c": "62f880f1e3d635ec8767fc61d78ddc2751ad34996d46e1a454e9a1b158d70234",
+    "src/responses.c": "7a2f7e663d091056cb2914f8c928413d54c93603688030f44a513b665e5a14a1",
+    "src/server.c": "625b5618bb1845614a74309a7a7906028ab85ee16938c072a4c7c238cb97da61",
+    "src/state.c": "ed58e1dd78203533c0b2189ad7376a2dee8857c0dcabb1a44234eb0ec9c2c338",
+    "src/text.c": "8f1068d91df3378cdbcfa880f4b5ca0e66c9649a9455101ed920bb191c2b7b4d",
+    "src/tools.c": "2dfb7eada235f515151ecd9e5acf0df2dfa3e62c4032b4d4a1ae06c9574e43f9",
+    "src/weight_json.h": "4ddc168b7eac428b0e8204b736997f9b3ea22d8a60ef6ded3f585b32690bbf06",
+    "src/weights.c": "8c44486d929dde436d6c314269e5d6388cc8400a9972a5fd42d68da14a19b56a",
+    "src/wire.c": "54fa9f0bb5dc93da4c81e531b211bba49f6933a287543e07e7dd6e5c74e86716",
+    "src/worker.c": "ec211035558ac70f149ecb5f210090b93dc96b60f35760572e9289d928cc0604",
+    "src/worker_http.c": "0f7d51fa82a1eace1bb121c905918d197ead198b8473beb4d3711a7c47c4d9cf",
+    "tests/bench_executor.c": "871aa90ec3015a00c762d791a3715dcb9ef743a317ee4737dc5b92845fab6cb9",
+    "tests/check_weight_index.c": "1cc2d5316e8164c07f1493296cad774c7b14f188216d4c43187a9d769bf38cd8",
+    "tests/fake_executor.c": "4f6288e758ef740338dc516408e3d9b8a27f109afa82e87e8fa24d66e3561812",
+    "tests/fake_executor.h": "d3087bcd93f8970c5bfe2ccdce1f402ae32246a40f672982d082dbb3b89a6615",
+    "tests/fixtures/qwen-mlx-config.json": "765ebb4450586bf29e4b514c72865ca1367dde4f9675444d261f47430a403919",
+    "tests/test_bench_http.py": "337d525e3f0d6270d351695baa57828c2045d34c1848e76140034b999d3da9f9",
+    "tests/test_cache_http.py": "3148611481cf23b779d28dd7ae4fc522c8f3ebda8272fb54daceecc4178f8cad",
+    "tests/test_chat.c": "5111ef5cd186003a50bb163c1ad3ead4aaaf0f855fe011b871afaef406e25eae",
+    "tests/test_context_http.py": "073d578cbbfc0fe2920f6089a9f99fa305ab3b1f818f2b9fce86472b567b5082",
+    "tests/test_core.c": "f955693375de90413953e55ac890f6954a19d86ca2139e915ba7bec3fa552cd3",
+    "tests/test_core_bench.py": "2c2301f1559ed00659f0fa8ad9fef2e59b3356c3dd7577cacb72447bfc4556a7",
+    "tests/test_cuda_qmm.c": "1fda65e155bd3a6b117f32dca38e47232756080e967b7981c0a8d74496db8d7b",
+    "tests/test_cuda_qmm_contract.c": "ef096b05f045c5a42679363c715ddc82465f1759e413dfa00a5af4b5ee7513b2",
+    "tests/test_executor_abi.c": "63786a9009a351e0af277e70cb644ea2a138925e977e63b3dff97c447ca4182a",
+    "tests/test_executor_bench.py": "0ec3a6c09029de5b39d9114856c04a376c640c01d149273bbc9efc7bba650429",
+    "tests/test_flow.c": "3634474676a50f96ec9236eae7b38c045e9cc40f4335ede48384afc61e2c1cb9",
+    "tests/test_gufo_chat.cpp": "1dc63f1ebaedfcab259eed3c9a60f22e965ce0e9c8d38c03c96f77733e9cf785",
+    "tests/test_http.py": "4b205127d79af982224453793949b9859a4c9e3f7855fb20e88e6d1bb184aa12",
+    "tests/test_inference.c": "86ae9f79653dc199b70f0283be2c478e9f661d5ffd7a7b19a904fb50c172495d",
+    "tests/test_lie_bench.py": "f799832196d6dd898baaeb64f3fbe13c6cec1c693f257daa373b39fc19224879",
+    "tests/test_metrics.c": "686265fb7d194320956fac445a023426906883885757032e346b4813b748115d",
+    "tests/test_performance.py": "23503e925e6ba9abc721d4b19eca324fadb1ca9521143e1fb80e4578ed84aa85",
+    "tests/test_pi_tools.py": "e37e75d0c2d7e56f1b064d3be121d99d29d96879c78d29c722449b85396552a6",
+    "tests/test_platform_config.py": "c627f8c69f902cc90ed2a3e11f8005d980071ed6d7e3a1115647d4ce058cc8a6",
+    "tests/test_prefix_cache.c": "02cc1a407785430fc2521215daaf9343a779af7be0cee19728eb8a286c79ec30",
+    "tests/test_prometheus.c": "0ca46c735be356855b1111987200dcf37324c4e7b12782de58c4d8268fb6d856",
+    "tests/test_qwen_mlx_config.c": "13b5e2ee2c61e82807e9adce69a5e2026e344a6ce3b91a5c04929748b67328ce",
+    "tests/test_responses_http.py": "ca633531d15691fa8b07dc2e59430997da58bcc2c10d275b3484dceaae83148e",
+    "tests/test_safetensors_inventory.py": "a9a8c90b7b7a1caeeaf6ac9659be9d676f1017201e9853b98ca94fae8e11103a",
+    "tests/test_serving.py": "854260e62a207a8e0903fd5630dc8b4d129248c725dd07052dc3c93300c9fe29",
+    "tests/test_serving_checks.py": "5b27f9e87db4e17ab0cd20eeaa324388c1fc25162bb5ef4c1f7f5c4376a98089",
+    "tests/test_smoke_model.py": "1680bf88576e1a70e975a43853f4a1c100fea6af7a8db366a5989d533bbe37cc",
+    "tests/test_spark_runner.py": "8016cc18c539060a1df50df1b3ee31e9a38242781f3041541cf9322cb55f2b10",
+    "tests/test_state.c": "652b81082efa1b18a84682606b74eab4c450ab6f5964853b5e7a46ffcd44c57c",
+    "tests/test_tools.c": "d858f7dfcb671844877562ade53fb05ba0c69c358a1aec3527c71b8b0ced11b5",
+    "tests/test_tools_http.py": "00407dc8db7b7fb3c378029a46497b4f480af989b8d1cb35b2ba549ebf511e31",
+    "tests/test_weight_index.c": "0e681bdbded52150d7fa5aa198676dfddcee79ddfef4b94ec9dfc5aa954db835",
+    "tests/test_weights.c": "ab0e68bb2fca5e397bac908c4c5b5ad1c4843845d6fb27a0d53aeb23dcab9755",
+    "tests/test_worker.c": "3b8304e69e4efb5c6a0af7a63f09691985de7a3f7f2b3c87e3ffba696de1cacd",
+    "tests/test_worker_contract.c": "398f4b7e758bac00954e09f4a151908f6a160cccc51ef1c196bb45e29114c2c5",
+    "tests/test_worker_timings.c": "1cd481f742a0cddbe175b947887a0e12f5241b877663ebe045a6a8df05f7b225",
+    "third_party/TensorFold-LICENSE": "be6a9ee4462784a762b21790954b8e76c4dcacc9fb6da2a40d03a8a9bddec93e",
+    "third_party/tensorfold-audit.json": "f6fe966a4f1d1bd6fb3a579ec3b1b1d3e61b6c0efd63cb75c41ed036321e20e4",
+    "tools/spark-run.py": "c6f92036b44fad725752e912db155b96e36ca5f9bb1e36c612a91fb29869e555"
+  },
+  "source_archive": {
+    "capsule": "6c2e2837114dc255",
+    "archive": "evidence/dgx-index-r3/source-6c2e2837114dc255.tar.gz",
+    "sha256": "aded30c9a3e17b44b674c143c7aee80711ae2b1c93162da346e70b065006f2c3",
+    "files": 99,
+    "bytes": 175814
+  },
+  "runtime_linkage": "\tlinux-vdso.so.1 (0x0000e6821ae6c000)\n\tlibasan.so.8 => /lib/aarch64-linux-gnu/libasan.so.8 (0x0000e6821a660000)\n\tlibm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000e6821a5b0000)\n\tlibubsan.so.1 => /lib/aarch64-linux-gnu/libubsan.so.1 (0x0000e68219f40000)\n\tlibc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000e68219d80000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000e6821ae30000)\n\tlibgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000e68219d40000)\n\tlibstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000e68219ab0000)\n",
+  "binaries": {
+    "build/dgx-spark-core/check-weight-index": {
+      "sha256": "c047ab93ccd8998a6b398660bbcb53e3c80a884b0e43aae3c41c3b4819d578c4",
+      "bytes": 119240
+    },
+    "build/dgx-spark-core/liblie_core.a": {
+      "sha256": "bf5bdce8b3ab53090b3cfc9ca9bcb3ae71e0bae6c7355280ee74eca14f175b32",
+      "bytes": 114336
+    },
+    "build/dgx-spark-core/liblie_cuda_qmm_contract.a": {
+      "sha256": "57917099b767126f4aa9f21828f7bee7d994fd0b819e4626afcf237960210b61",
+      "bytes": 12880
+    },
+    "build/dgx-spark-core/liblie_flow.a": {
+      "sha256": "edb4e093c1c2d882580f21989fc05fdf94b76a25fb3c4a45ba424611e180cda2",
+      "bytes": 27912
+    },
+    "build/dgx-spark-core/liblie_inference.a": {
+      "sha256": "3ac24a6719f72adc0ea5088a85c87335579903aa2de061227185e01a83b1d3e5",
+      "bytes": 14076
+    },
+    "build/dgx-spark-core/liblie_qwen_mlx_config.a": {
+      "sha256": "99c3baf8769229a87c4909e5af03dda0a0bcf8c540fc6b9a83c34bab0c7a9bec",
+      "bytes": 68152
+    },
+    "build/dgx-spark-core/liblie_qwen_state.a": {
+      "sha256": "5cfeea6b9118bcbc93c1ba461f5cfcc26298ba922c1890629f73c98b25451df8",
+      "bytes": 10968
+    },
+    "build/dgx-spark-core/liblie_state.a": {
+      "sha256": "2863d1c97cbf9e188568d7aee492e4e4110f31709b52c0ad4e73ff6f3f632f22",
+      "bytes": 21352
+    },
+    "build/dgx-spark-core/liblie_weights.a": {
+      "sha256": "864b0675d0c6a7ebc6bdadf110baec71330e5f4764a4f14136bfb432baddfd5d",
+      "bytes": 77712
+    },
+    "build/dgx-spark-core/test-core": {
+      "sha256": "8cf0948db1a9d126905f50b3ef62f28d0b81b1f05c7ec0b8a396fbcbaf6726fd",
+      "bytes": 221288
+    },
+    "build/dgx-spark-core/test-cuda-qmm-contract": {
+      "sha256": "7d8b925e8a5166b88da350d432bf8c33857e059a28b9f32b3f8c3ee742635c3b",
+      "bytes": 78072
+    },
+    "build/dgx-spark-core/test-prefix-cache": {
+      "sha256": "ec1b302d535b11421f29ab8af9beb71730cb8b31173b1f3bcc8087622910f70a",
+      "bytes": 221040
+    },
+    "build/dgx-spark-core/test-qwen-mlx-config": {
+      "sha256": "4e6cda2e86b01dff9216dfbbe7760ee7ff1b6bf2389d78caf597bfab85a78709",
+      "bytes": 121608
+    },
+    "build/dgx-spark-core/test-state": {
+      "sha256": "8f6a1b3462884c48cb3ce7bad57588a004645ab4d224b7f21bfa643165c52462",
+      "bytes": 106872
+    },
+    "build/dgx-spark-core/test-weight-index": {
+      "sha256": "4c3dd8d8089acd9c6f231fb4d050fdd869b6d7c52d82c9cb7ef98be4822c5ce5",
+      "bytes": 106840
+    },
+    "build/dgx-spark-core/test-weights": {
+      "sha256": "3158fb011954c6015091261e4b43964087109475046f69f2b4c338be0ae83661",
+      "bytes": 108176
+    },
+    "build/dgx-spark-core-asan/check-weight-index": {
+      "sha256": "53ca9a9fad69c601a024ac2d9210da9df08a3da0789cb591d36d76e193c336a8",
+      "bytes": 641448
+    },
+    "build/dgx-spark-core-asan/liblie_core.a": {
+      "sha256": "ee65903ca9f9174c0047f4f531589ed5bb8be1598770a88c7b98e8186cafb99a",
+      "bytes": 831288
+    },
+    "build/dgx-spark-core-asan/liblie_cuda_qmm_contract.a": {
+      "sha256": "01ecd8ce2f4025c2ae4c1883661d6f4f0d60dfedede25528623ad0a6c2b48a8e",
+      "bytes": 88192
+    },
+    "build/dgx-spark-core-asan/liblie_flow.a": {
+      "sha256": "65c2c819f7be53c7c0e7bfa7cdb750ae81df6304db448c3378a499fbfe2b5419",
+      "bytes": 230744
+    },
+    "build/dgx-spark-core-asan/liblie_inference.a": {
+      "sha256": "5ed27f65f686000189987e1f6ede68c610c62df7484d487d43e57ec81882177e",
+      "bytes": 80916
+    },
+    "build/dgx-spark-core-asan/liblie_qwen_mlx_config.a": {
+      "sha256": "2cf5d62375c1f4b973176de6aa862be56cd2f4f165b2245e30a4907d6f1ffa91",
+      "bytes": 304992
+    },
+    "build/dgx-spark-core-asan/liblie_qwen_state.a": {
+      "sha256": "5ce84b06b9887c6e60516b8e3c4c4f591fef8a2e9cd3894ceb0452db8fa9e7be",
+      "bytes": 54160
+    },
+    "build/dgx-spark-core-asan/liblie_state.a": {
+      "sha256": "2eb61bfa87e453b42a8c4b8bf06223f5efda5bd941b31ccd8914b21fd14082fe",
+      "bytes": 126456
+    },
+    "build/dgx-spark-core-asan/liblie_weights.a": {
+      "sha256": "1831c90ce050db2df78115fb16d9525fa964e8863554c241bd0fb8450e5f353e",
+      "bytes": 440560
+    },
+    "build/dgx-spark-core-asan/test-core": {
+      "sha256": "41ff34cc3e1be7d938c52f4356b016da9c75954d36b6852bf0efa77edea5c151",
+      "bytes": 1320192
+    },
+    "build/dgx-spark-core-asan/test-cuda-qmm-contract": {
+      "sha256": "4b44352a538a1a837991aace999c1a6518d4cd16405320a4c63cd0931123c686",
+      "bytes": 112016
+    },
+    "build/dgx-spark-core-asan/test-prefix-cache": {
+      "sha256": "6fd1d3e28ba12ce4642df15163af36a89d5f10d18c7455416e9140643a6abba7",
+      "bytes": 1319336
+    },
+    "build/dgx-spark-core-asan/test-qwen-mlx-config": {
+      "sha256": "c5e8dbb4cde3402ca6d2ad9c3a236e5af96d018ec59dc41a3d1f0d2e85d15d0b",
+      "bytes": 655200
+    },
+    "build/dgx-spark-core-asan/test-state": {
+      "sha256": "82806e8e4fa100ac958091af55d8922304c172a698395f29ea6275091925b00c",
+      "bytes": 446448
+    },
+    "build/dgx-spark-core-asan/test-weight-index": {
+      "sha256": "ab9ade83bdd36939ba8719e7ff5bc3321026e28ea1b2872710e658cf615ef1ab",
+      "bytes": 438520
+    },
+    "build/dgx-spark-core-asan/test-weights": {
+      "sha256": "f4c2a82e1234fd4677c370dc531fc827b883d9c27329514c235a4b311828e43e",
+      "bytes": 518864
+    }
+  },
+  "remote_root": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark",
+  "local_raw": "evidence/dgx-index-r3/remote/unpacked/evidence/index-r1",
+  "collected_sha256": {
+    "asan-build/command.log": "3977751f5e25e6a92e2936a094da3aec8003861d5a079c23b6df2e7eb3ade9cf",
+    "asan-build/observations.jsonl": "7f63b4b088cff95e98bfae55c40bb40be4fa4ea8b917d5f32e227b197f2f1a11",
+    "asan-build/result.json": "7da4e1e157781e79910865c37a8549f40a49586875fa4dc1ed8b9acaf16f9ddc",
+    "asan-build/start.json": "a36d7a4f8d37e5462ddbe960965e1d7c3e74ed12d3a197ea867503f29d80b63e",
+    "asan-configure/command.log": "8eaf78f553cb739158645aec74197c43ea7dde44dd0bb789cc9198278a313c37",
+    "asan-configure/observations.jsonl": "d0a72d6488d970fc54f487acd33be57f53335849392ba766453bd4c2c04992dd",
+    "asan-configure/result.json": "de32baf15ddcd936ccae97995a581c8e2346d262ea852ce69ccd9f39550045c2",
+    "asan-configure/start.json": "aaef08c807858da9245136b451413269c2c510c5b25c85390d0ec206c3b9259b",
+    "asan-test/command.log": "c380a76510ae521746821a4181a6be64972fe5b6ba2559a01f032ec195f6ce31",
+    "asan-test/observations.jsonl": "46525855c91e18b2392d50e68ffc90a78370dfdfbf1e68c1c1c09fde9d6909ac",
+    "asan-test/result.json": "765c94d0a63678a184453073bf61d16efaf452a12d1088e511a8e77581debdfd",
+    "asan-test/start.json": "781733a67d95d1be491d439a741db747b2861c0cbb4d5aebc0f55701f1a4efdf",
+    "build/command.log": "ad597bed220613b264ca3076252e9a5d6d825b2473cc1f24b9ae29f9c3eac0d7",
+    "build/observations.jsonl": "2370fc2107f88e97af7a5447814a660b89374293cc14bfdea578dc1f6b2e9848",
+    "build/result.json": "7f63ccd60a5cab6b6875fe20d49c507c8bceaa927f02d28ad29c60157e60c041",
+    "build/start.json": "d13026e1d2c912046bd78596b82ad68bd30616b7d0324e993370d6d723b2f0b0",
+    "checkpoint-metadata/command.log": "b75179f2a8fa4bdceaeadf2db63dff69302edbf1c9169515a919d8a070109ade",
+    "checkpoint-metadata/observations.jsonl": "c5508cdd77cc417b99a2aceea398d091c379c268982b74126f105594b0dd7fdc",
+    "checkpoint-metadata/result.json": "3d8b92f5caf0d872c811a6570132592a5467769b28df7accfb262bc1af7d6405",
+    "checkpoint-metadata/start.json": "84de4fed4461960707ab60f45975c1b7295b9e4a9f35a3e3a3437cd28fd8b7f4",
+    "configure/command.log": "8528eedf6c3cd0e9463f5eabe9dac63809dd7a2c8f4a0d5feff2e0451208b590",
+    "configure/observations.jsonl": "073f2a7b9ce12d3fc74af21fe1cc79612ac7643b24d60abfbd5c7a44d643438a",
+    "configure/result.json": "0ee68f57d06379d6465f9456f7be7e8bb4d0b95e9226a78173a277f1467bc424",
+    "configure/start.json": "b075ae4fecf1fcdf33cc18dd5055d4c68c2f4082742d05fc68fea4be342ae931",
+    "postflight.json": "dd63ef2916f8a65aee2eaf38a253a2de8844e4bfc164a03d6cae4d03d330f3e7",
+    "test/command.log": "76808047827c60b26fe4999397bfd5dc0c5b9734111656ad2eb7913335b0dbc6",
+    "test/observations.jsonl": "edb7bb36bd6bf7a1640cc5371992ec611e9f0e44f9528aca0455f56e72c4b230",
+    "test/result.json": "7c9d73244e6f0839e9eeb8af526d7aa0cd6b93c2e4fe65249ef14db33098d1ac",
+    "test/start.json": "109b01b5361eb66c09e9d75727c8e8ce8b38abc2499ecdff3535a196f06bcce4"
+  },
+  "checkpoint_metadata_result": {
+    "shards": 22,
+    "tensors": 3747,
+    "index_bytes": 420813,
+    "header_bytes": 527607,
+    "tensor_bytes": 113209155128,
+    "payload_read": false,
+    "hidden": 2560,
+    "layers": 48,
+    "context": 262144,
+    "rotary_dim": 64,
+    "mtp_layers": 1,
+    "vision_depth": 27,
+    "eos_count": 2
+  },
+  "checkpoint_json": {
+    "config.json": {
+      "bytes": 5361,
+      "sha256": "4efd5f41c47e8de9f55c678df4a237cbbc78e4d517dad42a906889f7d94f79a2",
+      "device": 66306,
+      "inode": 3441024,
+      "mtime_ns": 1790740438939163479,
+      "ctime_ns": 1790740438940753611
+    },
+    "generation_config.json": {
+      "bytes": 202,
+      "sha256": "e70c136c1b78ddc1fb0905bac8e733a4dc448d4f852a5dd75143fffc70be550e",
+      "device": 66306,
+      "inode": 3441039,
+      "mtime_ns": 1790740439688165383,
+      "ctime_ns": 1790740439690789966
+    },
+    "model.safetensors.index.json": {
+      "bytes": 420813,
+      "sha256": "8848503860c7da8619fdc8d5e65201868f8f1d21d69d2e21166c95522379ff77",
+      "device": 66306,
+      "inode": 3441106,
+      "mtime_ns": 1790753024105989787,
+      "ctime_ns": 1790753024107414142
+    }
+  },
+  "remote_runs": {
+    "asan-build": {
+      "argv": [
+        "cmake",
+        "--build",
+        "--preset",
+        "dgx-spark-core-asan"
+      ],
+      "started_ns": 1790931204205560677,
+      "ended_ns": 1790931206404659999,
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "child_absent": true,
+      "remaining_owned_identities": []
+    },
+    "asan-configure": {
+      "argv": [
+        "cmake",
+        "--preset",
+        "dgx-spark-core-asan"
+      ],
+      "started_ns": 1790931203013413332,
+      "ended_ns": 1790931204182083335,
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "child_absent": true,
+      "remaining_owned_identities": []
+    },
+    "asan-test": {
+      "argv": [
+        "ctest",
+        "--preset",
+        "dgx-spark-core-asan"
+      ],
+      "started_ns": 1790931206425116405,
+      "ended_ns": 1790931207580462693,
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "child_absent": true,
+      "remaining_owned_identities": []
+    },
+    "build": {
+      "argv": [
+        "cmake",
+        "--build",
+        "--preset",
+        "dgx-spark-core"
+      ],
+      "started_ns": 1790931200599415702,
+      "ended_ns": 1790931201776638559,
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "child_absent": true,
+      "remaining_owned_identities": []
+    },
+    "checkpoint-metadata": {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "./build/dgx-spark-core-asan/check-weight-index",
+        "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534"
+      ],
+      "started_ns": 1790931207601083963,
+      "ended_ns": 1790931208765216787,
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "child_absent": true,
+      "remaining_owned_identities": []
+    },
+    "configure": {
+      "argv": [
+        "cmake",
+        "--preset",
+        "dgx-spark-core"
+      ],
+      "started_ns": 1790931199403848525,
+      "ended_ns": 1790931200577157116,
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "child_absent": true,
+      "remaining_owned_identities": []
+    },
+    "test": {
+      "argv": [
+        "ctest",
+        "--preset",
+        "dgx-spark-core"
+      ],
+      "started_ns": 1790931201810922073,
+      "ended_ns": 1790931202991122218,
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "child_absent": true,
+      "remaining_owned_identities": []
+    }
+  },
+  "postflight": {
+    "time_ns": 1790931306298278870,
+    "lease": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+      "device": 66306,
+      "inode": 35395086
+    },
+    "lease_free": true,
+    "owned_processes": [
+      {
+        "pid": 3466109,
+        "start_ticks": 62775297,
+        "group": 3465584,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 3466114,
+        "start_ticks": 62775303,
+        "group": 3466114,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 3466034,
+        "start_ticks": 62775178,
+        "group": 3465584,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 3466039,
+        "start_ticks": 62775186,
+        "group": 3466039,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 3466454,
+        "start_ticks": 62775519,
+        "group": 3465584,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 3466459,
+        "start_ticks": 62775526,
+        "group": 3466459,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 3465661,
+        "start_ticks": 62774936,
+        "group": 3465584,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 3465666,
+        "start_ticks": 62774944,
+        "group": 3465666,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 3466495,
+        "start_ticks": 62775636,
+        "group": 3465584,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 3466500,
+        "start_ticks": 62775644,
+        "group": 3466500,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 3465586,
+        "start_ticks": 62774817,
+        "group": 3465584,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 3465591,
+        "start_ticks": 62774825,
+        "group": 3465591,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 3466001,
+        "start_ticks": 62775056,
+        "group": 3465584,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 3466006,
+        "start_ticks": 62775065,
+        "group": 3466006,
+        "state": "D",
+        "absent": true
+      }
+    ],
+    "observation": {
+      "time_ns": 1790931306335055543,
+      "gpu_uuid": "GPU-3c776c03-84d7-ca7e-5851-643dbf837f3c",
+      "gpu_c": 44.0,
+      "gpu_utilization": 0,
+      "temperatures": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 46.8
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 44.4
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 44.9
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 44.0
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 44.4
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 46.8
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 45.5
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite",
+          "value_c": 42.85
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1",
+          "value_c": 44.85
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2",
+          "value_c": 42.85
+        }
+      ],
+      "clients": [
+        {
+          "pid": 2423815,
+          "start_ticks": 49904449,
+          "group": 2423815,
+          "state": "S",
+          "memory_mib": "105353",
+          "reference": true,
+          "owned": false
+        }
+      ],
+      "violations": [],
+      "available_bytes": 12653150208
+    }
+  },
+  "telemetry": {
+    "samples": 22,
+    "gpu_max_c": 45.0,
+    "observed_sensor_max_c": 47.2,
+    "minimum_available_bytes": 12442398720,
+    "violations": []
+  },
+  "local_runs": {
+    "evidence/dgx-index-r1/build/result.json": {
+      "argv": [
+        "cmake",
+        "--build",
+        "--preset",
+        "host-core"
+      ],
+      "child_exit_code": null,
+      "exit_code": 125,
+      "reason": "thermal_limit",
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 65.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 87.375
+      },
+      "elapsed_s": 0.08496296871453524
+    },
+    "evidence/dgx-index-r2/build/result.json": {
+      "argv": [
+        "cmake",
+        "--build",
+        "--preset",
+        "host-core"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 36.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 36.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 55.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 66.75
+      },
+      "elapsed_s": 1.043601507321
+    },
+    "evidence/dgx-index-r2/test/result.json": {
+      "argv": [
+        "ctest",
+        "--preset",
+        "host-core"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 37.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 37.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 55.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 65.375
+      },
+      "elapsed_s": 1.0436296500265598
+    },
+    "evidence/dgx-index-r3/asan-build/result.json": {
+      "argv": [
+        "cmake",
+        "--build",
+        "--preset",
+        "host-core-asan"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 52.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 63.875
+      },
+      "elapsed_s": 1.1228554770350456
+    },
+    "evidence/dgx-index-r3/asan-test/result.json": {
+      "argv": [
+        "ctest",
+        "--preset",
+        "host-core-asan"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 52.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 61.875
+      },
+      "elapsed_s": 1.139574239961803
+    },
+    "evidence/dgx-index-r3/build/result.json": {
+      "argv": [
+        "cmake",
+        "--build",
+        "--preset",
+        "host-core"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 52.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 60.75
+      },
+      "elapsed_s": 1.0947879767045379
+    },
+    "evidence/dgx-index-r3/test/result.json": {
+      "argv": [
+        "ctest",
+        "--preset",
+        "host-core"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 52.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 60.875
+      },
+      "elapsed_s": 1.134390971623361
+    }
+  },
+  "local_evidence_sha256": {
+    "evidence/dgx-index-r1/build/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/dgx-index-r1/build/plan.json": "f1e47756f2dee769d471b464000aa12c0dc9e549730c41b3f6183ad467b24a85",
+    "evidence/dgx-index-r1/build/result.json": "8a738821075da58240da974173d75f7ebb71bf422b2b4e049c2ef8b9f2243a19",
+    "evidence/dgx-index-r1/build/temperatures.jsonl": "6b17945600f14599e9f7de1572ea40a8c9bc92e272395d628cae086eaee0edd9",
+    "evidence/dgx-index-r2/build/command.log": "4cd23a0c4eb3f008e87f1d7875043c86b4d3faf972868adc7518d2650bcfb1a7",
+    "evidence/dgx-index-r2/build/plan.json": "f1e47756f2dee769d471b464000aa12c0dc9e549730c41b3f6183ad467b24a85",
+    "evidence/dgx-index-r2/build/result.json": "5744cb59d1072cea3f496ec92ec2b432f2f7b77993851eec6e34a245336a7639",
+    "evidence/dgx-index-r2/build/temperatures.jsonl": "810d5cb4bd6e74b8566ce6da1d17222c1983f5b46d8490493340355c39202fc0",
+    "evidence/dgx-index-r2/test/command.log": "a3cc629fd5b1722e6a06e00fe8c35a7b33a5561042135c4b85a6c9068d309fa8",
+    "evidence/dgx-index-r2/test/plan.json": "a8eb11da2716ef3f3976fcfcef212c5bb52a4ea73b221063a4efeb262afe2beb",
+    "evidence/dgx-index-r2/test/result.json": "21b9560fbe459230cbe29cde19e4c232aa35f3ff13d1eefc1caa212875c33bd1",
+    "evidence/dgx-index-r2/test/temperatures.jsonl": "046de05ce8f9ea8c756cc11d1ccff97a7afcf3f5bc87537e60257f03aefc1814",
+    "evidence/dgx-index-r3/asan-build/command.log": "debe546b5c9333e44128f697c871af98ef30061094fab751ff55656aeb7e0505",
+    "evidence/dgx-index-r3/asan-build/plan.json": "ec75184fd6b3a8b97b8a86da695e0e8b20e695add7125d261b0461d4f2c134c8",
+    "evidence/dgx-index-r3/asan-build/result.json": "9c6d11f35980d0e544df505a31b6a796e09bab3d5541d245695da4dc1db111bf",
+    "evidence/dgx-index-r3/asan-build/temperatures.jsonl": "b8186960b83d9f0cff951141a9e8eae693452b564b576a3af747caa66d86943f",
+    "evidence/dgx-index-r3/asan-test/command.log": "e03e998695b8996bb6d54235e142915d0eba64f6b81d35ca5e9de65464cf61fd",
+    "evidence/dgx-index-r3/asan-test/plan.json": "bccd1ad28a8bb5b51336279f79f0c252c78e4555d0ff9c1b8c4d777e0b1700b2",
+    "evidence/dgx-index-r3/asan-test/result.json": "b1d5ce56c80ea6d6eccd2c3fcd1fbcee396e55871114f7f8488199dad2985280",
+    "evidence/dgx-index-r3/asan-test/temperatures.jsonl": "41261d5b5fca856f821f01a3d6a9d117b2194f9ace5ea510bc630aa6ece517d9",
+    "evidence/dgx-index-r3/build/command.log": "47073961ce32b6e626eaac55d21a1b5b6e783d899a3cb163193ad243a18a9008",
+    "evidence/dgx-index-r3/build/plan.json": "f1e47756f2dee769d471b464000aa12c0dc9e549730c41b3f6183ad467b24a85",
+    "evidence/dgx-index-r3/build/result.json": "97521bc7092a0f13bbae18c395477359d788e8f6f88b28efb3b67331f5414bcc",
+    "evidence/dgx-index-r3/build/temperatures.jsonl": "0bc64f3d25025d181b75fd359e355b38159fa6aaffc9a072cbfa4fe9df185a36",
+    "evidence/dgx-index-r3/remote/collection-result.jsonl": "34db3f3a1cc3a1d855503a96a308c1071f65788e69de8cf07877bc61bda9bf62",
+    "evidence/dgx-index-r3/test/command.log": "5727de33ccba1686d40ab9537a76997f9ef546dc51e77faeee1004710db720d2",
+    "evidence/dgx-index-r3/test/plan.json": "a8eb11da2716ef3f3976fcfcef212c5bb52a4ea73b221063a4efeb262afe2beb",
+    "evidence/dgx-index-r3/test/result.json": "9dccefee3cd1fd493af8d0a8bba04959f047c20b3041be62b84fe22e0bfb9491",
+    "evidence/dgx-index-r3/test/temperatures.jsonl": "50bf25470459f58284fcc98d97b6c2077bdc774e9246ac0f9d68f50887ee8f89"
+  }
+}

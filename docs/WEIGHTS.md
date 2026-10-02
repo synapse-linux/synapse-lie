@@ -3,7 +3,44 @@
 `lie_weights` is a shared, protocol-independent C17 library. It builds in the
 headless core composition and has no JSON, Python, PyTorch, CUDA or HIP runtime
 dependency. It is the first weight-input component for the Spark port, not a
-model executor. The serving provider remains unchanged.
+model executor. The serving provider remains unchanged. The companion
+`lie_qwen_mlx_config` library reads typed model facts in C17 using a private,
+bounded configuration parser; it also has no protocol or GPU dependency.
+
+## Whole-checkpoint index and model metadata
+
+`lie_weight_index_open` pins the model directory and `model.safetensors.index.json`,
+then opens every referenced shard with `openat`. It validates the complete
+bidirectional tensor-to-shard mapping, duplicate decoded names, payload totals
+when declared, and unchanged source identities before publishing the handle.
+Unlisted/absent tensors, wrong shard assignment and physical file aliases are
+refused. The index grammar accepts `weight_map` plus optional `metadata` with
+an optional integer `total_size`; other index fields are not silently ignored.
+Shard names are bounded ASCII basenames ending in `.safetensors`, with no
+leading dot or path separator. Hugging Face shard symlinks remain supported.
+
+Limits are 4 MiB index input, 256 shards, 65536 indexed tensors, and **16 MiB
+aggregate shard headers including their eight-byte length prefixes**. The budget
+is checked before each header read/allocation. The index owns all shard FDs,
+names and metadata. Sorted name lookup and explicit range reads never re-open a
+path. `lie_weight_index_affine4` resolves a matrix's weight/scale/bias triplet
+across shards; the binding borrows the index and must retire before its close.
+Directory rename and shard symlink replacement after open do not redirect reads.
+Ordinary source mutation is checked through the retained shard FD on payload I/O.
+
+`lie_weight_index_metadata` reads a regular JSON sidecar relative to the same
+pinned directory, up to 1 MiB and the caller's buffer capacity. Missing files and
+short/changed reads are errors. The companion
+[Qwen MLX configuration reader](QWEN-MLX-CONFIG.md) consumes `config.json` and
+`generation_config.json` without tensor payloads or runtime provider activation.
+
+On `.158`, the native C reader (with ASan/UBSan and leak detection) accepts the
+existing checkpoint's **22 shards / 3747 tensors / 113209155128 declared payload
+bytes**. It reads 420813 index bytes and 527607 shard-header bytes (527431 JSON
+bytes plus 176 length-prefix bytes), then 5361 config and 202 generation bytes.
+The total is **953983 metadata bytes**, not 113 GB of weight reads. This establishes
+bounded structural access to the actual checkpoint; it does not hash or validate
+every weight value, establish numerical parity, or execute the model.
 
 ## Shard ownership and reads
 
@@ -54,10 +91,10 @@ fragment output matches TensorFold's group32 `qmm.py` layout:
 - Nibble slot order within a lane is `0,8,16,24,1,9,17,25`, plus twice its
   four-lane subgroup index. Input and output may be unaligned but must not overlap.
 
-This concrete byte layout is the input contract for the future raw-pointer CUDA
-qmm port. Device allocation, upload stream, event/lifetime completion and the
-numerical launch boundary remain to be implemented and GPU-qualified. No unused
-device vtable or provider capability is advertised by this slice. The selected
+This concrete byte layout is the input contract for the
+[qualified raw-pointer CUDA qmm port](CUDA-QMM.md). Its caller owns device
+allocation, upload stream and completion lifetime; the model-level owner is
+still pending. No unused device vtable or provider capability is advertised. The selected
 host packing algorithm is linear preprocessing, not a throughput measurement.
 It retains TensorFold's MIT notice in `third_party/TensorFold-LICENSE`.
 
@@ -69,17 +106,19 @@ admission, retain files and staging through completion, and return completions
 to the device owner. It must not be called from the HTTP loop or inserted as
 blocking I/O on the inference owner during overlapped work. Cancellation must
 retire in-flight reads before freeing their buffers. This slice does not claim
-that overlap, cancellation or a GPU path is implemented.
+that overlap or model-level cancellation is implemented. The separate numerical
+GPU primitive does not yet wire those I/O lifetimes into a model graph.
 
 Gufo on Strix Halo already reads PLE rows on demand and overlaps the current
 chunk's reads with GPU work before the PLE layer. TensorFold's recipe adds
 next-chunk read-ahead. The [source comparison](TENSORFOLD-EXTRACTION.md#ple-io-overlap-the-first-prefill-target)
 records that distinction; neither behavior is KV-cache persistence.
 
-Pending: checkpoint index/config/tokenizer binding and aggregate metadata/file
-budgets, dense/expert model mapping, async PLE row gathering/dedup/coalescing,
-CUDA qmm and its PP/TG arithmetic checks, remaining model graph and MTP/vision.
-Reading one validated shard does not establish complete-checkpoint identity.
+Index/config parsing and aggregate metadata/file bounds are now implemented.
+Pending: tokenizer and dense/expert graph mapping, original-weight numerical
+operator parity, async PLE row gathering/dedup/coalescing, the remaining model
+graph and MTP/vision execution. Metadata checks do not establish complete
+weight-content identity.
 The new library has no effect on executor ABI 2, state ABI 1, RAM-cache defaults,
 HTTP metrics or existing HIP behavior. The concurrent main-thread SSD increment
 is not rewritten or imported into this isolated fork.
@@ -94,7 +133,16 @@ during reads (including an earlier shard changed during the final shard read),
 buffer capacities/overlap, a literal fragment golden vector and 24 ragged/aligned
 shape permutations with independent inverse nibble/BF16-bit checks.
 
-Debug and ASan/UBSan checks are local CPU fixtures under the fork's explicit
+`weight-index-synthetic` adds cross-shard binding, complete membership, duplicate
+decoded keys, path rejection, alias rejection, pinned directory/symlinks, index
+and earlier-shard mutation, sidecar reads, aggregate header-budget refusal before
+oversized I/O, and FD cleanup across failures. `qwen-mlx-config-cpu` checks typed
+geometry and strict/duplicate JSON behavior with unchanged output on failure.
+
+The latest Debug and ASan/UBSan CTest pass **7/7 on x86 and ARM64**, with leak
+detection. The [tracked index/config receipt](benchmarks/2026-10-02/dgx-index/verification.json)
+records both fixtures and the separate native metadata-only checkpoint probe.
+Earlier Debug and ASan/UBSan checks were local CPU fixtures under the fork's explicit
 exception and thermal guard, with at most two build jobs. Actual command exits
 and telemetry remain in `evidence/dgx-weights-*`; the tracked verification
 receipt is linked from `PROGRESS.md`. These are not ARM execution, numerical

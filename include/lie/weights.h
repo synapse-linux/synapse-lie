@@ -65,6 +65,34 @@ lie_status lie_affine4_read_rows(const lie_affine4 *, uint32_t first, uint32_t c
 lie_status lie_affine4_pack(uint32_t rows, uint32_t columns,
                            const void *src, size_t src_bytes,
                            void *dst, size_t dst_bytes, lie_error *);
+
+/* Complete Safetensors index: metadata-only open of a pinned directory and
+ * every referenced shard. No tokenizer, configuration or model is inferred.
+ * The index owns all shard FDs; affine bindings borrow them and must retire
+ * before index close. Independent range reads may run concurrently. */
+#define LIE_WEIGHT_INDEX_LIMIT (4u * 1024u * 1024u)
+#define LIE_WEIGHT_TOTAL_HEADER_LIMIT (16u * 1024u * 1024u)
+#define LIE_WEIGHT_SHARD_LIMIT 256u
+#define LIE_WEIGHT_INDEX_TENSOR_LIMIT 65536u
+typedef struct lie_weight_index lie_weight_index;
+typedef struct {
+    uint32_t shards, tensors;
+    uint64_t index_bytes, header_bytes, payload_bytes;
+} lie_weight_index_stats;
+lie_status lie_weight_index_open(const char *directory, lie_weight_index **, lie_error *);
+void lie_weight_index_close(lie_weight_index **);
+lie_weight_index_stats lie_weight_index_get_stats(const lie_weight_index *);
+size_t lie_weight_index_find(const lie_weight_index *, const char *name);
+const lie_weight_info *lie_weight_index_at(const lie_weight_index *, size_t);
+lie_status lie_weight_index_read(const lie_weight_index *, size_t, uint64_t offset,
+                                void *out, size_t bytes, lie_error *);
+/* Resolve stem.weight, stem.scales and stem.biases across indexed shards. */
+lie_status lie_weight_index_affine4(const lie_weight_index *, const char *stem,
+                                   lie_affine4 **, lie_error *);
+/* Read a bounded JSON sidecar relative to the pinned directory. No path
+ * separators, max 1 MiB. Missing files are errors; no silent defaults. */
+lie_status lie_weight_index_metadata(const lie_weight_index *,const char *name,
+                                    void *,size_t capacity,size_t *bytes,lie_error *);
 #ifdef __cplusplus
 }
 #endif

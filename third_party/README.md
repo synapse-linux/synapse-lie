@@ -19,9 +19,16 @@ fragment transformation in `src/affine4.c` is now a selected C17 derivation of
 `src/tensorfold/cuda/kernels/qmm.py` at that pin; the original SHA-256 is
 `d4ce2f2ae6ed9b9e247a1edfc5dfbada77617c60aa02977d60b47317c0191810`.
 [`TensorFold-LICENSE`](TensorFold-LICENSE) preserves its full MIT notice and
-copyright. The C Safetensors reader, ownership/bounds API and fixtures are
-first-party. No TensorFold serving, PyTorch or Triton runtime is installed or
-executed. Future numerical ports must retain applicable ancestry notices too.
+copyright. The opt-in `kernels/cuda/qmm_{decode,prefill}.cu` and `qmm_frag.cuh`
+now retain selected numerical kernels from that same pin behind first-party C
+launchers, with original hashes/notices in the audit. These run in the separate
+native GB10 operator qualification; no TensorFold serving, PyTorch or Triton
+runtime is linked into LIE. The C Safetensors/index readers, bounded JSON helper,
+typed configuration validation and ownership APIs are first-party.
+The config field meanings/default seed are informed by the audited `Config.read`;
+`tests/fixtures/qwen-mlx-config.json` contains reserialized factual metadata from
+the existing read-only snapshot, whose identity is in [the config contract](../docs/QWEN-MLX-CONFIG.md).
+Future numerical ports must retain applicable ancestry notices too.
 The external Vontra model remains under its own Qwen Community License terms;
 container/NVIDIA dependencies retain their terms. See
 [the extraction audit](../docs/TENSORFOLD-EXTRACTION.md).

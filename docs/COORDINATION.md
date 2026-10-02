@@ -1,5 +1,19 @@
 # DS4 / synapse-lie coordination
 
+## DGX Spark index/config window completed — 2026-10-02
+
+Seven sequential native CPU arms under the dedicated `.158` assignment built
+and checked the C readers, including ASan/UBSan and the actual checkpoint's
+bounded metadata. Each reacquired the own persistent lease EX|NB with fresh
+admission and observed identities. All exits are 0; no weight payload or GPU
+context was requested. The pre-existing TensorFold reference remains loaded.
+
+Postflight verifies all 14 recorded supervisor/child identities absent, the same
+lease free and all 99 capsule sources unchanged. All 29 collected evidence files
+verify by hash. Maximum observed GPU/platform temperatures are 45/47.2 C;
+ACPI sensor limitations remain. No foreign termination, installation, tuning,
+deployment or `.157` action occurred. See the [index/config receipt](benchmarks/2026-10-02/dgx-index/verification.json).
+
 ## DGX Spark numerical window completed — 2026-10-02
 
 The exclusive `.158` handover below admitted the first isolated native CUDA

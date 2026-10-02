@@ -134,9 +134,10 @@ endpoint; that communication fault is independent of `.158` ownership and does
 not block offline development or properly admitted target work. Shared-core API
 integration still needs compatible contracts and isolated changes.
 
-The same-format shard reader, affine32 host staging/packing and first CUDA
-numerical primitive are implemented and qualified within their synthetic scope.
-Checkpoint index/config binding and original-weight/full-model execution remain,
+The same-format index/shard reader, typed Qwen configuration, affine32 host
+staging/packing and first CUDA primitive are implemented. The native metadata
+probe accepts all 3747 tensors in the real 22-shard snapshot; numerical coverage
+is still synthetic. Dense/expert model binding and original-weight/full-model execution remain,
 as described in [the extraction order](TENSORFOLD-EXTRACTION.md#implementation-order-and-acceptance).
 The full recipe performance target additionally requires PLE overlap, long-context
 selection, KV quantization, MTP and concurrent verification.

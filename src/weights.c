@@ -19,113 +19,11 @@ struct lie_weight_file {
     size_t count, capacity;
     tensor *tensors;
 };
-typedef struct { const unsigned char *p, *end; } json;
+#include "weight_json.h"
 
 static lie_status fail(lie_error *e, lie_status s, const char *message) {
     if (e) snprintf(e->message, sizeof(e->message), "%s", message);
     return s;
-}
-static void space(json *j) {
-    while (j->p < j->end && (*j->p == ' ' || *j->p == '\n' || *j->p == '\r' || *j->p == '\t')) ++j->p;
-}
-static bool take(json *j, unsigned char c) {
-    space(j);
-    if (j->p == j->end || *j->p != c) return false;
-    ++j->p;
-    return true;
-}
-static bool hex4(json *j, uint32_t *out) {
-    uint32_t n=0;
-    for (unsigned i=0; i<4; ++i) {
-        if (j->p == j->end) return false;
-        unsigned char c=*j->p++;
-        unsigned v=c>='0'&&c<='9' ? c-'0' : c>='a'&&c<='f' ? c-'a'+10 : c>='A'&&c<='F' ? c-'A'+10 : 16;
-        if (v==16) return false;
-        n=(n<<4)|v;
-    }
-    *out=n;
-    return true;
-}
-/* Decode strings before duplicate-key comparison; reject embedded NUL, invalid
- * UTF-8, lone surrogates and oversized decoded names. Metadata values may use
- * the whole bounded header and are validated without retaining their bytes. */
-static bool string(json *j, char *out, size_t cap) {
-    if (!take(j, '"')) return false;
-    size_t used=0;
-    while (j->p<j->end) {
-        uint32_t c=*j->p++;
-        if (c=='"') { if (out) out[used]=0; return true; }
-        if (c<32) return false;
-        if (c=='\\') {
-            if (j->p==j->end) return false;
-            c=*j->p++;
-            switch (c) {
-            case '"': case '\\': case '/': break;
-            case 'b': c=8; break;
-            case 'f': c=12; break;
-            case 'n': c=10; break;
-            case 'r': c=13; break;
-            case 't': c=9; break;
-            case 'u': {
-                if (!hex4(j,&c)) return false;
-                if (c>=0xd800 && c<=0xdbff) {
-                    uint32_t lo;
-                    if (j->end-j->p<2 || j->p[0]!='\\' || j->p[1]!='u') return false;
-                    j->p+=2;
-                    if (!hex4(j,&lo) || lo<0xdc00 || lo>0xdfff) return false;
-                    c=0x10000+((c-0xd800)<<10)+(lo-0xdc00);
-                } else if (c>=0xdc00 && c<=0xdfff) return false;
-                break;
-            }
-            default: return false;
-            }
-        } else if (c>=128) {
-            unsigned extra; uint32_t minimum;
-            if (c>=0xc2 && c<=0xdf) { extra=1; minimum=0x80; c&=31; }
-            else if (c>=0xe0 && c<=0xef) { extra=2; minimum=0x800; c&=15; }
-            else if (c>=0xf0 && c<=0xf4) { extra=3; minimum=0x10000; c&=7; }
-            else return false;
-            for (unsigned i=0;i<extra;++i) {
-                if (j->p==j->end || (*j->p&0xc0)!=0x80) return false;
-                c=(c<<6)|(*j->p++&63);
-            }
-            if (c<minimum || c>0x10ffff || (c>=0xd800 && c<=0xdfff)) return false;
-        }
-        if (!c) return false;
-        unsigned char bytes[4]; size_t n;
-        if (c<0x80) { bytes[0]=(unsigned char)c; n=1; }
-        else if (c<0x800) { bytes[0]=0xc0|(c>>6); bytes[1]=0x80|(c&63); n=2; }
-        else if (c<0x10000) { bytes[0]=0xe0|(c>>12); bytes[1]=0x80|((c>>6)&63); bytes[2]=0x80|(c&63); n=3; }
-        else { bytes[0]=0xf0|(c>>18); bytes[1]=0x80|((c>>12)&63); bytes[2]=0x80|((c>>6)&63); bytes[3]=0x80|(c&63); n=4; }
-        if (out) {
-            if (n>=cap-used) return false;
-            memcpy(out+used,bytes,n); used+=n;
-        }
-    }
-    return false;
-}
-static bool number(json *j, uint64_t *out) {
-    space(j);
-    if (j->p==j->end || *j->p<'0' || *j->p>'9') return false;
-    uint64_t n=*j->p++-'0';
-    if (!n && j->p<j->end && *j->p>='0' && *j->p<='9') return false;
-    while (j->p<j->end && *j->p>='0' && *j->p<='9') {
-        unsigned d=*j->p++-'0';
-        if (n>(UINT64_MAX-d)/10) return false;
-        n=n*10+d;
-    }
-    *out=n;
-    return true;
-}
-static bool array(json *j, uint64_t *values, uint32_t cap, uint32_t *n) {
-    if (!take(j,'[')) return false;
-    *n=0;
-    if (take(j,']')) return true;
-    do {
-        if (*n==cap || !number(j,&values[(*n)++])) return false;
-        if (take(j,']')) return true;
-    } while (take(j,','));
-    return false;
 }
 static unsigned dtype(const char *s, lie_weight_dtype *out) {
     static const char *const names[]={"BOOL","U8","I8","U16","I16","F16","BF16","U32","I32","F32","U64","I64","F64"};
@@ -250,13 +148,14 @@ static bool header(lie_weight_file *f, const unsigned char *raw, size_t bytes) {
         if (!strcmp(f->tensors[i-1].info.name,f->tensors[i].info.name)) return false;
     return true;
 }
-static bool unchanged(const lie_weight_file *f) {
+static bool same_file(int fd, const struct stat *identity) {
     struct stat s;
-    return fstat(f->fd,&s)==0 && S_ISREG(s.st_mode) &&
-        s.st_dev==f->identity.st_dev && s.st_ino==f->identity.st_ino && s.st_size==f->identity.st_size &&
-        s.st_mtim.tv_sec==f->identity.st_mtim.tv_sec && s.st_mtim.tv_nsec==f->identity.st_mtim.tv_nsec &&
-        s.st_ctim.tv_sec==f->identity.st_ctim.tv_sec && s.st_ctim.tv_nsec==f->identity.st_ctim.tv_nsec;
+    return fstat(fd,&s)==0 && S_ISREG(s.st_mode) &&
+        s.st_dev==identity->st_dev && s.st_ino==identity->st_ino && s.st_size==identity->st_size &&
+        s.st_mtim.tv_sec==identity->st_mtim.tv_sec && s.st_mtim.tv_nsec==identity->st_mtim.tv_nsec &&
+        s.st_ctim.tv_sec==identity->st_ctim.tv_sec && s.st_ctim.tv_nsec==identity->st_ctim.tv_nsec;
 }
+static bool unchanged(const lie_weight_file *f) { return same_file(f->fd,&f->identity); }
 static bool read_all(int fd, uint64_t offset, void *dst, size_t bytes) {
     unsigned char *p=dst;
     while (bytes) {
@@ -275,21 +174,26 @@ void lie_weight_close(lie_weight_file **p) {
     for (size_t i=0;i<f->count;++i) free((void *)f->tensors[i].info.name);
     free(f->tensors); free(f);
 }
-lie_status lie_weight_open(const char *path, lie_weight_file **out, lie_error *e) {
+static lie_status open_shard(int directory, const char *path, uint64_t *budget,
+                            lie_weight_file **out, lie_error *e) {
     if (!out || *out || !path || !*path) return fail(e,LIE_INVALID,"Expected an empty shard handle and a path");
     if (sizeof(off_t)<8) return fail(e,LIE_UNSUPPORTED,"Safetensors requires 64-bit file offsets");
     lie_weight_file *f=calloc(1,sizeof(*f));
     if (!f) return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate shard handle");
-    f->fd=open(path,O_RDONLY|O_CLOEXEC|O_NONBLOCK);
+    f->fd=openat(directory,path,O_RDONLY|O_CLOEXEC|O_NONBLOCK);
     lie_status s=LIE_INVALID; const char *message="Invalid Safetensors header or tensor extents";
     unsigned char *raw=NULL, prefix[8];
     if (f->fd<0 || fstat(f->fd,&f->identity)) { s=LIE_BACKEND_FAILED; message="Cannot open or stat shard"; goto done; }
     if (!S_ISREG(f->identity.st_mode) || f->identity.st_size<8) goto done;
+    if (*budget<8) { s=LIE_RESOURCE_LIMIT; message="Aggregate shard header byte limit"; goto done; }
+    *budget-=8;
     if (!read_all(f->fd,0,prefix,sizeof(prefix))) { s=LIE_BACKEND_FAILED; message="Cannot read header length"; goto done; }
     uint64_t n=0;
     for (unsigned i=0;i<8;++i) n|=(uint64_t)prefix[i]<<(8*i);
     if (n>LIE_WEIGHT_HEADER_LIMIT) { s=LIE_RESOURCE_LIMIT; message="Safetensors header exceeds byte limit"; goto done; }
+    if (n>*budget) { s=LIE_RESOURCE_LIMIT; message="Aggregate shard header byte limit"; goto done; }
     if (!n || n>(uint64_t)f->identity.st_size-8) goto done;
+    *budget-=n;
     f->data_offset=n+8; raw=malloc((size_t)n);
     if (!raw) { s=LIE_RESOURCE_LIMIT; message="Cannot allocate bounded header"; goto done; }
     if (!read_all(f->fd,8,raw,(size_t)n)) { s=LIE_BACKEND_FAILED; message="Cannot read header"; goto done; }
@@ -300,6 +204,10 @@ done:
     free(raw); lie_weight_close(&f);
     if (s!=LIE_OK) return fail(e,s,message);
     return LIE_OK;
+}
+lie_status lie_weight_open(const char *path, lie_weight_file **out, lie_error *e) {
+    uint64_t budget=LIE_WEIGHT_HEADER_LIMIT+8u;
+    return open_shard(AT_FDCWD,path,&budget,out,e);
 }
 size_t lie_weight_count(const lie_weight_file *f) { return f?f->count:0; }
 const lie_weight_info *lie_weight_at(const lie_weight_file *f, size_t i) { return f && i<f->count?&f->tensors[i].info:NULL; }
@@ -321,4 +229,206 @@ lie_status lie_weight_read(const lie_weight_file *f, size_t i, uint64_t offset,
     if (!unchanged(f) || !read_all(f->fd,f->data_offset+t->offset+offset,out,bytes) || !unchanged(f))
         return fail(e,LIE_BACKEND_FAILED,"Shard changed or tensor read failed; discard output");
     return LIE_OK;
+}
+
+typedef struct { char *name; size_t tensor_index; uint32_t shard; } index_entry;
+typedef struct { char *name; lie_weight_file *file; } index_shard;
+struct lie_weight_index {
+    int directory, fd;
+    struct stat identity;
+    index_entry *entries;
+    size_t count, capacity;
+    index_shard shards[LIE_WEIGHT_SHARD_LIMIT];
+    uint32_t shard_count;
+    bool declared_total;
+    uint64_t total;
+    lie_weight_index_stats stats;
+};
+static int entry_compare(const void *a,const void *b) {
+    return strcmp(((const index_entry *)a)->name,((const index_entry *)b)->name);
+}
+static bool shard_name(const char *name) {
+    size_t n=strlen(name);
+    if (n<13 || strcmp(name+n-12,".safetensors")) return false;
+    for (size_t i=0;i<n;++i) {
+        unsigned char c=(unsigned char)name[i];
+        if (!((c>='a'&&c<='z') || (c>='A'&&c<='Z') || (c>='0'&&c<='9') || c=='_' || c=='-' || c=='.')) return false;
+    }
+    return name[0]!='.';
+}
+static bool index_map(lie_weight_index *idx,json *j) {
+    if (!take(j,'{') || take(j,'}')) return false;
+    do {
+        char name[LIE_WEIGHT_NAME_LIMIT+1],file[256];
+        if (idx->count==LIE_WEIGHT_INDEX_TENSOR_LIMIT || !string(j,name,sizeof(name)) ||
+            !*name || !take(j,':') || !string(j,file,sizeof(file)) || !shard_name(file)) return false;
+        uint32_t shard=0;
+        while (shard<idx->shard_count && strcmp(file,idx->shards[shard].name)) ++shard;
+        if (shard==idx->shard_count) {
+            if (shard==LIE_WEIGHT_SHARD_LIMIT) return false;
+            idx->shards[shard].name=strdup(file);
+            if (!idx->shards[shard].name) return false;
+            ++idx->shard_count;
+        }
+        if (idx->count==idx->capacity) {
+            size_t capacity=idx->capacity?idx->capacity*2:64;
+            index_entry *entries=realloc(idx->entries,capacity*sizeof(*entries));
+            if (!entries) return false;
+            idx->entries=entries;idx->capacity=capacity;
+        }
+        char *copy=strdup(name);
+        if (!copy) return false;
+        idx->entries[idx->count++]=(index_entry){copy,SIZE_MAX,shard};
+        if (take(j,'}')) return true;
+    } while (take(j,','));
+    return false;
+}
+static bool index_metadata(lie_weight_index *idx,json *j) {
+    if (!take(j,'{')) return false;
+    if (take(j,'}')) return true;
+    char key[32];
+    if (!string(j,key,sizeof(key)) || strcmp(key,"total_size") || !take(j,':') ||
+        !number(j,&idx->total) || !take(j,'}')) return false;
+    idx->declared_total=true;
+    return true;
+}
+static bool index_json(lie_weight_index *idx,const unsigned char *raw,size_t n) {
+    json j={raw,raw+n};unsigned fields=0;
+    if (!take(&j,'{') || take(&j,'}')) return false;
+    do {
+        char key[32];unsigned bit;
+        if (!string(&j,key,sizeof(key)) || !take(&j,':')) return false;
+        if (!strcmp(key,"metadata")) bit=1;
+        else if (!strcmp(key,"weight_map")) bit=2;
+        else return false;
+        if (fields&bit) return false;
+        fields|=bit;
+        if (!(bit==1?index_metadata(idx,&j):index_map(idx,&j))) return false;
+        if (take(&j,'}')) break;
+        if (!take(&j,',')) return false;
+    } while (true);
+    space(&j);
+    if (j.p!=j.end || !(fields&2)) return false;
+    qsort(idx->entries,idx->count,sizeof(*idx->entries),entry_compare);
+    for (size_t i=1;i<idx->count;++i)
+        if (!strcmp(idx->entries[i-1].name,idx->entries[i].name)) return false;
+    return true;
+}
+void lie_weight_index_close(lie_weight_index **p) {
+    if (!p || !*p) return;
+    lie_weight_index *idx=*p;*p=NULL;
+    if (idx->directory>=0) close(idx->directory);
+    if (idx->fd>=0) close(idx->fd);
+    for (size_t i=0;i<idx->count;++i) free(idx->entries[i].name);
+    free(idx->entries);
+    for (uint32_t i=0;i<idx->shard_count;++i) {
+        free(idx->shards[i].name);lie_weight_close(&idx->shards[i].file);
+    }
+    free(idx);
+}
+size_t lie_weight_index_find(const lie_weight_index *idx,const char *name) {
+    if (!idx || !name) return SIZE_MAX;
+    size_t lo=0,hi=idx->count;
+    while (lo<hi) {
+        size_t mid=lo+(hi-lo)/2;int order=strcmp(name,idx->entries[mid].name);
+        if (!order) return mid;
+        if (order<0) hi=mid;else lo=mid+1;
+    }
+    return SIZE_MAX;
+}
+lie_status lie_weight_index_open(const char *directory,lie_weight_index **out,lie_error *e) {
+    if (!directory || !*directory || !out || *out) return fail(e,LIE_INVALID,"Expected model directory and empty index handle");
+    lie_weight_index *idx=calloc(1,sizeof(*idx));
+    if (!idx) return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate checkpoint index");
+    idx->directory=idx->fd=-1;
+    lie_status status=LIE_INVALID;const char *message="Invalid Safetensors index or shard membership";
+    unsigned char *raw=NULL;
+    idx->directory=open(directory,O_RDONLY|O_DIRECTORY|O_CLOEXEC);
+    if (idx->directory>=0) idx->fd=openat(idx->directory,"model.safetensors.index.json",O_RDONLY|O_CLOEXEC|O_NONBLOCK);
+    if (idx->fd<0 || fstat(idx->fd,&idx->identity)) { status=LIE_BACKEND_FAILED;message="Cannot open checkpoint directory/index";goto done; }
+    if (!S_ISREG(idx->identity.st_mode) || idx->identity.st_size<=0) goto done;
+    if (idx->identity.st_size>LIE_WEIGHT_INDEX_LIMIT) { status=LIE_RESOURCE_LIMIT;message="Checkpoint index byte limit";goto done; }
+    size_t bytes=(size_t)idx->identity.st_size;
+    raw=malloc(bytes);
+    if (!raw) { status=LIE_RESOURCE_LIMIT;message="Cannot allocate bounded index input";goto done; }
+    if (!read_all(idx->fd,0,raw,bytes)) { status=LIE_BACKEND_FAILED;message="Cannot read checkpoint index";goto done; }
+    if (!index_json(idx,raw,bytes)) goto done;
+    free(raw);raw=NULL;
+    uint64_t budget=LIE_WEIGHT_TOTAL_HEADER_LIMIT,total=0;size_t count=0;
+    for (uint32_t s=0;s<idx->shard_count;++s) {
+        lie_weight_file *f=NULL;
+        status=open_shard(idx->directory,idx->shards[s].name,&budget,&f,e);
+        if (status!=LIE_OK) { message=NULL;goto done; }
+        idx->shards[s].file=f;status=LIE_INVALID;
+        for (uint32_t t=0;t<s;++t) {
+            const struct stat *old=&idx->shards[t].file->identity;
+            if (old->st_dev==f->identity.st_dev && old->st_ino==f->identity.st_ino) goto done;
+        }
+        if (!f->count || f->count>idx->count-count) goto done;
+        count+=f->count;
+        uint64_t payload=(uint64_t)f->identity.st_size-f->data_offset;
+        if (payload>UINT64_MAX-total) goto done;
+        total+=payload;
+        for (size_t t=0;t<f->count;++t) {
+            size_t pos=lie_weight_index_find(idx,f->tensors[t].info.name);
+            if (pos==SIZE_MAX || idx->entries[pos].shard!=s) goto done;
+            idx->entries[pos].tensor_index=t;
+        }
+    }
+    if (count!=idx->count || (idx->declared_total && total!=idx->total)) goto done;
+    for (uint32_t s=0;s<idx->shard_count;++s)
+        if (!unchanged(idx->shards[s].file)) { status=LIE_BACKEND_FAILED;message="Shard changed during index open";goto done; }
+    if (!same_file(idx->fd,&idx->identity)) { status=LIE_BACKEND_FAILED;message="Checkpoint index changed during open";goto done; }
+    idx->stats=(lie_weight_index_stats){idx->shard_count,(uint32_t)idx->count,bytes,LIE_WEIGHT_TOTAL_HEADER_LIMIT-budget,total};
+    *out=idx;idx=NULL;status=LIE_OK;
+done:
+    free(raw);lie_weight_index_close(&idx);
+    return status!=LIE_OK && message?fail(e,status,message):status;
+}
+lie_weight_index_stats lie_weight_index_get_stats(const lie_weight_index *idx) {
+    return idx?idx->stats:(lie_weight_index_stats){0};
+}
+const lie_weight_info *lie_weight_index_at(const lie_weight_index *idx,size_t i) {
+    if (!idx || i>=idx->count) return NULL;
+    const index_entry *entry=&idx->entries[i];
+    return lie_weight_at(idx->shards[entry->shard].file,entry->tensor_index);
+}
+lie_status lie_weight_index_read(const lie_weight_index *idx,size_t i,uint64_t offset,void *out,size_t bytes,lie_error *e) {
+    if (!idx || i>=idx->count) return fail(e,LIE_INVALID,"Invalid checkpoint tensor index");
+    const index_entry *entry=&idx->entries[i];
+    return lie_weight_read(idx->shards[entry->shard].file,entry->tensor_index,offset,out,bytes,e);
+}
+lie_status lie_weight_index_affine4(const lie_weight_index *idx,const char *stem,lie_affine4 **out,lie_error *e) {
+    if (!idx || !stem || !*stem || !out || *out) return fail(e,LIE_INVALID,"Expected tensor stem and empty affine binding");
+    const char *suffix[]={".weight",".scales",".biases"};
+    lie_weight_file *files[3];size_t slots[3];
+    for (unsigned i=0;i<3;++i) {
+        char name[LIE_WEIGHT_NAME_LIMIT+1];
+        int n=snprintf(name,sizeof(name),"%s%s",stem,suffix[i]);
+        if (n<0 || (size_t)n>=sizeof(name)) return fail(e,LIE_INVALID,"Affine tensor name exceeds limit");
+        size_t at=lie_weight_index_find(idx,name);
+        if (at==SIZE_MAX) return fail(e,LIE_INVALID,"Affine tensor is absent from checkpoint index");
+        files[i]=idx->shards[idx->entries[at].shard].file;slots[i]=idx->entries[at].tensor_index;
+    }
+    return lie_affine4_bind(files[0],slots[0],files[1],slots[1],files[2],slots[2],out,e);
+}
+lie_status lie_weight_index_metadata(const lie_weight_index *idx,const char *name,
+                                    void *out,size_t capacity,size_t *bytes,lie_error *e) {
+    if (!idx || !name || !out || !bytes || name[0]=='.' || strlen(name)>255 || strlen(name)<6 ||
+        strcmp(name+strlen(name)-5,".json") || strchr(name,'/') || strchr(name,'\\'))
+        return fail(e,LIE_INVALID,"Expected bounded JSON sidecar name and destination");
+    *bytes=0;
+    int fd=openat(idx->directory,name,O_RDONLY|O_CLOEXEC|O_NONBLOCK);
+    if (fd<0) return fail(e,LIE_BACKEND_FAILED,"Cannot open checkpoint sidecar");
+    struct stat identity;lie_status status=LIE_INVALID;const char *message="Invalid checkpoint sidecar";
+    if (fstat(fd,&identity)) { status=LIE_BACKEND_FAILED;goto done; }
+    if (!S_ISREG(identity.st_mode) || identity.st_size<=0) goto done;
+    if (identity.st_size>1024*1024) { status=LIE_RESOURCE_LIMIT;message="Checkpoint sidecar byte limit";goto done; }
+    if ((uint64_t)identity.st_size>capacity) { status=LIE_BUFFER_SMALL;message="Checkpoint sidecar destination too small";goto done; }
+    if (!read_all(fd,0,out,(size_t)identity.st_size) || !same_file(fd,&identity)) {
+        status=LIE_BACKEND_FAILED;message="Sidecar changed or read failed; discard output";goto done;
+    }
+    *bytes=(size_t)identity.st_size;status=LIE_OK;
+done:
+    close(fd);return status==LIE_OK?LIE_OK:fail(e,status,message);
 }

@@ -228,7 +228,9 @@ The first slice now implements [C17 shard metadata/row reads and affine32
 packing](WEIGHTS.md), preserving quantized bits and the TensorFold fragment
 layout. The [raw-pointer CUDA primitive](CUDA-QMM.md) now passes 30 synthetic
 PP/TG cases on native GB10, memory/race checks and ARM64 core sanitizers.
-Whole-checkpoint index/config binding and original-weight operator parity remain.
+Whole-checkpoint index and [typed config parsing](QWEN-MLX-CONFIG.md) now pass
+native ARM64 checks against all 3747 indexed tensors in the actual snapshot.
+Original-weight operator parity and dense/expert graph binding remain.
 
 1. **Same-format input and numerical primitive**: bounded C17 Safetensors/model
    metadata and affine32 loader/packing; C CUDA boundary; one raw-pointer qmm

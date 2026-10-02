@@ -6,6 +6,9 @@ the cache defaults below are unchanged. PLE file access remains separate from
 optional SSD persistence of inference state.
 The [CUDA affine32 operator](CUDA-QMM.md) owns no model/session or prefix state;
 its temporary group sums and outputs remain caller-owned until stream completion.
+The checkpoint index and typed model configuration likewise describe immutable
+inputs; file stat checks and metadata hashes do not supply stable whole-weight
+identity for persisted prefix-state compatibility.
 
 RAM prefix retention is **enabled by default**, with a lazy 4 GiB budget shared
 by consumers of each core instance. HTTP and `synapse-lie-bench --suite core`
