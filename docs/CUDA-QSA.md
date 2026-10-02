@@ -3,8 +3,10 @@
 The optional `lie_cuda_qsa` library implements the sparse indexer's pooling,
 scoring and selection behind C17 buffer contracts. It pools newly completed
 blocks, computes sparse-row scores, selects complete blocks and appends the
-incomplete token tail. Query/key projection and preparation, quantized KV and
-attention itself remain separate ports; this is not a complete attention layer.
+incomplete token tail. Query/key projection and attention reduction remain
+separate ports; [Q/K/V preparation](CUDA-ATTENTION-PREP.md)
+now supplies BF16/int8 cache candidates and indexer inputs. A complete attention
+layer remains work.
 
 ## Geometry and ownership
 
@@ -141,7 +143,10 @@ The original unguarded selector entry remains available with its unchanged ABI.
 The new guarded validator also refuses status aliases with selection storage.
 
 Pool status bits are: 1 invalid position window, 2 nonfinite consumed input or
-intermediate/output, 4 rotary coordinate outside [0,16777215]. Score status bit
+intermediate/output, 4 rotary coordinate outside [0,16777215], 16 a nonzero
+upstream preparation status supplied to the additive guarded score entry.
+That entry checks the immutable upstream U32 extent/alignment/disjointness;
+it suppresses pool and score reads/writes on failure without a CPU wait. Score status bit
 8 indicates nonfinite consumed key/query, dot product or total. Invalid pool
 status suppresses every score read/write; score blocks atomically aggregate only
 into their row's separate status. Other valid candidate blocks may already have
@@ -158,6 +163,10 @@ uses `j%3` and section_h/section_w bounds (model 11/10). The axes API deliberate
 uses **absolute history**, so a block starting in a previous unaligned chunk
 never accesses a negative chunk-local row. The eventual owner must retain that
 history and its partial block across chunk boundaries and prefix restore.
+A valid current token coordinate does not imply that the first completed
+block's earlier anchor is valid: offset -2053 at cache position 2053 makes that
+anchor -1. QSA refuses it with pool bit4, even if Q/K/V preparation succeeded.
+Use consistent history/offset policy across the partial block.
 
 Pooling follows ordered four-key F32 additions, BF16 mean, F32 RMS reduction,
 BF16 normalized values and BF16 rotate-half output. Native reduction and FMA

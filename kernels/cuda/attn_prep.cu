@@ -1,0 +1,90 @@
+// SPDX-License-Identifier: MIT
+// Numerical preparation translated from TensorFold glue.py (_attn_prep),
+// 191188075bca56a7c71074a79375eb4c1cb22e1c; rotary image/text modes from MiaAI
+// recipe c506d4c1498a32be7f8f9bd5555a2105caea9c10 patch 0008.
+// Copyright (c) 2026 TensorFold contributors; Copyright (c) 2026 MiaAI-Lab.
+// See third_party/TensorFold-LICENSE and third_party/MiaAI-TensorFold-LICENSE.
+// C contracts, candidate ownership and numerical guards are LIE-owned.
+#include "lie/cuda_attn_prep.h"
+#include "kv_math.cuh"
+#include <cuda_bf16.h>
+#include <cstdio>
+namespace {
+__device__ float bf(float x) { return __bfloat162float(__float2bfloat16_rn(x)); }
+__device__ float div_full(float x,float y) { float z;asm("div.full.f32 %0, %1, %2;":"=f"(z):"f"(x),"f"(y));return z; }
+__device__ float root(float x) { float y;asm("sqrt.approx.ftz.f32 %0, %1;":"=f"(y):"f"(x));return y; }
+__global__ void prep(lie_cuda_attn_prep_args a) {
+    unsigned t=threadIdx.x,h=blockIdx.y,r=blockIdx.x,p0=*(const unsigned*)a.position.data,*status=(unsigned*)a.status.data;
+    if (p0>a.context || a.rows>a.context-p0) { if (!t) atomicOr(status,LIE_ATTN_PREP_POSITION);return; }
+    unsigned pos=p0+r;const __nv_bfloat16 *p=(const __nv_bfloat16*)a.projected.data+(size_t)r*13952;
+    if (h==30) {
+        float raw[4]={};bool bad=false;
+#pragma unroll
+        for (unsigned i=0;i<4;++i) if (t<32) { raw[i]=__bfloat162float(p[13824+t*4+i]);bad|=!isfinite(raw[i]); }
+        if (__syncthreads_or(bad)) { if (!t) atomicOr(status,LIE_ATTN_PREP_NUMERIC);return; }
+#pragma unroll
+        for (unsigned i=0;i<4;++i) if (t<32) ((__nv_bfloat16*)a.index_keys.data)[(size_t)pos*128+t*4+i]=__float2bfloat16_rn(raw[i]);
+        return;
+    }
+    unsigned width=h<26?256:128,src=h<24?h*512:h<26?12288+(h-24)*256:13312+(h-26)*128;
+    const float *w=(const float*)(h<24?a.q_scale.data:h<26?a.k_scale.data:a.i_scale.data);
+    float x[4],n[4];bool bad=false;
+#pragma unroll
+    for (unsigned i=0;i<4;++i) { unsigned d=t*4+i;x[i]=d<width?__bfloat162float(p[src+d]):0;bad|=!isfinite(x[i]); }
+    float sum=__fadd_rn(__fmaf_rn(x[2],x[2],__fmaf_rn(x[0],x[0],__fmul_rn(x[1],x[1]))),__fmul_rn(x[3],x[3]));
+    for (unsigned step=16;step;step/=2) sum=__fadd_rn(sum,__shfl_xor_sync(0xffffffffu,sum,step));
+    __shared__ float sums[2];if (!(t%32)) sums[t/32]=sum;__syncthreads();sum=__fadd_rn(sums[0],sums[1]);
+    float inv=div_full(1.0f,root(__fadd_rn(div_full(sum,(float)width),a.epsilon)));bad|=!isfinite(sum) || !isfinite(inv);
+#pragma unroll
+    for (unsigned i=0;i<4;++i) { unsigned d=t*4+i;float weight=d<width?w[d]:0;bad|=!isfinite(weight);n[i]=bf(__fmul_rn(__fmul_rn(x[i],inv),weight));bad|=!isfinite(n[i]); }
+    long long positions[3]={(long long)pos,(long long)pos,(long long)pos};
+    if (a.rope_mode==1) { long long v=(long long)pos+*(const int*)a.delta.data;positions[0]=positions[1]=positions[2]=v; }
+    else if (a.rope_mode==2) for (unsigned i=0;i<3;++i) positions[i]=((const int*)a.rope.data)[(size_t)pos*3+i];
+    bool rotary_bad=false;for (unsigned i=0;i<3;++i) rotary_bad|=positions[i]<0 || positions[i]>16777215;
+    float rotated[4];
+#pragma unroll
+    for (unsigned i=0;i<4;++i) {
+        unsigned d=t*4+i,j=d%32,partner=t<8?t+8:t<16?t-8:t%32;float other=__shfl_sync(0xffffffffu,n[i],partner);
+        float value=n[i];
+        if (d<64) {
+            unsigned axis=j%3==1 && j<3*a.section_h?1:j%3==2 && j<3*a.section_w?2:0;
+            float f=((const float*)a.inv_freq.data)[j];bad|=!isfinite(f);float angle=__fmul_rn((float)positions[axis],f);
+            float term=__fmul_rn(other,sinf(angle));value=__fmaf_rn(n[i],cosf(angle),d<32?-term:term);
+        }
+        rotated[i]=bf(value);bad|=!isfinite(rotated[i]);
+    }
+    float values[4]={};signed char kc[4],vc[4];__half ks=__float2half_rn(0),vs=ks;bool scale_bad=false;
+    if (h<24 && a.bits) {
+        lie_kv::h32(rotated);
+#pragma unroll
+        for (unsigned i=0;i<4;++i) { rotated[i]=bf(rotated[i]);bad|=!isfinite(rotated[i]); }
+    } else if (h>=24 && h<26) {
+#pragma unroll
+        for (unsigned i=0;i<4;++i) { values[i]=__bfloat162float(p[12800+(h-24)*256+t*4+i]);bad|=!isfinite(values[i]); }
+        if (a.bits) { ks=lie_kv::quant8(rotated,kc,bad);vs=lie_kv::quant8(values,vc,bad);scale_bad=!isfinite(__half2float(ks)) || !isfinite(__half2float(vs)); }
+    }
+    unsigned fault=(bad?LIE_ATTN_PREP_NUMERIC:0)|(rotary_bad?LIE_ATTN_PREP_ROTARY:0)|(scale_bad?LIE_ATTN_PREP_SCALE:0);
+    __shared__ unsigned errors[2];unsigned mask=__ballot_sync(0xffffffffu,fault!=0);
+    unsigned merged=0;for (unsigned step=16;step;step/=2) fault|=__shfl_xor_sync(0xffffffffu,fault,step);
+    if (!(t%32)) errors[t/32]=mask?fault:0;__syncthreads();merged=errors[0]|errors[1];
+    if (merged) { if (!t) atomicOr(status,merged);return; }
+#pragma unroll
+    for (unsigned i=0;i<4;++i) {
+        unsigned d=t*4+i;
+        if (h<24) ((__nv_bfloat16*)a.q.data)[((size_t)r*24+h)*256+d]=__float2bfloat16_rn(rotated[i]);
+        else if (h<26) {
+            size_t at=((size_t)pos*2+h-24)*256+d;
+            if (a.bits) { ((signed char*)a.k.data)[at]=kc[i];((signed char*)a.v.data)[at]=vc[i]; }
+            else { ((__nv_bfloat16*)a.k.data)[at]=__float2bfloat16_rn(rotated[i]);((__nv_bfloat16*)a.v.data)[at]=__float2bfloat16_rn(values[i]); }
+        } else if (d<128) ((__nv_bfloat16*)a.iq.data)[((size_t)r*4+h-26)*128+d]=__float2bfloat16_rn(rotated[i]);
+    }
+    if (h>=24 && h<26 && a.bits && !(t%8)) { size_t at=((size_t)pos*2+h-24)*8+t/8;((__half*)a.k_scales.data)[at]=ks;((__half*)a.v_scales.data)[at]=vs; }
+}
+}
+extern "C" lie_status lie_cuda_attn_prep_enqueue(const lie_cuda_attn_prep_args *a,lie_error *e) {
+    lie_cuda_attn_prep_sizes s;lie_status st=lie_cuda_attn_prep_validate(a,&s,e);if (st!=LIE_OK) return st;
+    cudaStream_t stream=(cudaStream_t)a->stream;cudaError_t r=cudaMemsetAsync(a->status.data,0,4,stream);
+    if (r==cudaSuccess) { prep<<<dim3(a->rows,31),64,0,stream>>>(*a);r=cudaGetLastError(); }
+    if (r==cudaSuccess) return LIE_OK;
+    if (e) std::snprintf(e->message,sizeof(e->message),"CUDA attention preparation failed: %s; drain stream",cudaGetErrorString(r));return LIE_BACKEND_FAILED;
+}

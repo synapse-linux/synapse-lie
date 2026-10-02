@@ -41,8 +41,10 @@ the fused small-row HC fast path remain work.
 The [native QSA selector](docs/CUDA-QSA.md) preserves stable block IDs and tails
 through synthetic 256K/1M-position tests, with the recipe's tiled radix path.
 Its pooling/scoring path now includes text offsets and image-axis rotary history,
-with same-stream fault propagation into selection. Projection/KV preparation
-and the complete attention path remain work.
+with same-stream fault propagation into selection.
+The [Q/K/V preparation](docs/CUDA-ATTENTION-PREP.md) now adds RMS/RoPE and
+H32/int8 cache writes, with the producer status guarding QSA on the device.
+Projection and the complete attention reduction/output path remain work.
 LIE has no CUDA model executor yet, and no Spark
 performance parity has been measured.
 

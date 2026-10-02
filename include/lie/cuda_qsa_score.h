@@ -7,7 +7,7 @@ extern "C" {
 #endif
 #define LIE_CUDA_QSA_SCORE_ABI 1u
 enum { LIE_QSA_ROPE_TEXT=0, LIE_QSA_ROPE_OFFSET=1, LIE_QSA_ROPE_AXES=2 };
-enum { LIE_QSA_POOL_POSITION=1, LIE_QSA_POOL_NUMERIC=2, LIE_QSA_POOL_ROTARY=4, LIE_QSA_DOT_NUMERIC=8 };
+enum { LIE_QSA_POOL_POSITION=1, LIE_QSA_POOL_NUMERIC=2, LIE_QSA_POOL_ROTARY=4, LIE_QSA_DOT_NUMERIC=8, LIE_QSA_POOL_UPSTREAM=16 };
 typedef struct {
     uint32_t abi_version,struct_bytes,rows,capacity,context,budget,rope_mode,section_h,section_w;
     float epsilon;
@@ -37,6 +37,10 @@ lie_status lie_cuda_qsa_score_validate(const lie_cuda_qsa_score_args *,lie_cuda_
  * and ALL row_status[rows]==0 before use/commit. No host wait is necessary
  * before guarded selection on the same stream. Replay resets these statuses. */
 lie_status lie_cuda_qsa_score_enqueue(const lie_cuda_qsa_score_args *,lie_error *);
+/* A nonzero immutable upstream U32[1] sets pool bit16 and prevents every
+ * key/query/pool/score read or write. Span must be disjoint from all used spans. */
+lie_status lie_cuda_qsa_score_guard_validate(const lie_cuda_qsa_score_args *,lie_cuda_span,lie_error *);
+lie_status lie_cuda_qsa_score_guarded_enqueue(const lie_cuda_qsa_score_args *,lie_cuda_span,lie_error *);
 #ifdef __cplusplus
 }
 #endif

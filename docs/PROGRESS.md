@@ -1,6 +1,40 @@
 # Isolated OpenAI reactive API increment
 
 
+## Native Q/K/V preparation and H32/int8 cache writes — 2026-10-02
+
+The [C17 preparation contract](CUDA-ATTENTION-PREP.md) now owns checked projected
+row/cache spans, RMS/RoPE and BF16/int8 candidate writes. H32 and the midpoint
+int8 quantizer are reusable numerical helpers outside model orchestration.
+The prep status guards QSA pooling/scoring on the same CUDA stream, completing
+an allocation-free, no-host-wait chain into selection. Cache prefix/suffix and
+projected inputs stay unchanged; no thread or frontier commit is added.
+
+All **18 native cases** pass, including 256K/1M positions, three rotary modes,
+negative offsets, zero/impulse groups and variable-exponent inputs. The **14
+int8 cases** match all compiled-reference output bytes; four BF16 cases pass
+FP64 bounds with maximum absolute difference 0.001953125. Chunk/graph replay,
+quantization-scale overflow, producer faults and the negative pooled-block
+anchor are checked. This remains synthetic operator evidence: no complete
+attention/model, full vision, context extension or performance result.
+
+**19/19 Debug and ASan/UBSan CTests** pass locally and on ARM64; all 17 QSA
+regressions pass. GPU memcheck/racecheck/initcheck pass every suite with zero
+errors/warnings. The [receipt](benchmarks/2026-10-02/dgx-attn-prep/verification.json)
+binds five 184-file snapshots, 34 attempts (31 pass, three retained test
+expectation failures) and 153 verified files. Production kernels are unchanged
+between the initial and final attempts; the final addition changes only the
+GPU harness. At **15:19:04 UTC**, all 68 recorded owned identities are absent
+and the same lease is free. GPU/platform peaks are 54/62.8 C; minimum sampled
+MemAvailable is 9412501504 bytes. Reference coexistence and ACPI/admission
+estimate limits remain explicit.
+
+Next: quantized KV reads and attention reduction, gating/output projection and
+the complete original-weight attention layer. PLE, embedding/head, shared
+reactive completion/state ownership, MTP/vision, quality and matched target
+performance remain required.
+
+
 ## QSA pooling, scoring and device fault propagation — 2026-10-02
 
 The [QSA C17/CUDA path](CUDA-QSA.md#pool-and-score-contract--2026-10-02) now adds

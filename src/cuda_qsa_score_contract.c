@@ -29,3 +29,13 @@ lie_status lie_cuda_qsa_score_validate(const lie_cuda_qsa_score_args *a,lie_cuda
     }
     return LIE_OK;
 }
+
+lie_status lie_cuda_qsa_score_guard_validate(const lie_cuda_qsa_score_args *a,lie_cuda_span guard,lie_error *e) {
+    lie_cuda_qsa_score_sizes s;lie_status st=lie_cuda_qsa_score_validate(a,&s,e);if (st!=LIE_OK) return st;
+    uintptr_t p=(uintptr_t)guard.data;
+    if (!p || p%4 || guard.bytes<4 || p>UINTPTR_MAX-4) return bad(e,"Invalid QSA scoring upstream status span");
+    const lie_cuda_span spans[]={a->position,a->keys,a->pooled,a->queries,a->scale,a->inv_freq,a->rope,a->delta,a->scores,a->pool_status,a->row_status};
+    const uint64_t bytes[]={s.position,s.keys,s.pooled,s.queries,s.scale,s.inv_freq,s.rope,s.delta,s.scores,s.pool_status,s.row_status};
+    for (unsigned i=0;i<11;++i) { uintptr_t q=(uintptr_t)spans[i].data;if (bytes[i] && p<q+bytes[i] && q<p+4) return bad(e,"QSA scoring upstream status overlaps"); }
+    return LIE_OK;
+}

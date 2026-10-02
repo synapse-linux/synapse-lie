@@ -73,6 +73,14 @@ returns upstream-fault bit 4 without reading scores or writing IDs. Existing
 selector structs and the unguarded entry remain unchanged. Neither ABI adds
 completed model execution or long-context provider capability.
 
+The [attention preparation ABI 1](CUDA-ATTENTION-PREP.md) borrows projected
+BF16 rows, norm/rotary inputs and disjoint candidate Q/K/V/indexer caches.
+It supports BF16/int8 with explicit scale spans and an aggregate device status.
+An additive guarded score entry validates an immutable upstream status, then
+suppresses reads/writes and sets pool bit16 when preparation fails. Existing
+scoring and selection structs/unguarded entry points remain unchanged.
+No completed model execution or serving capability is advertised by these APIs.
+
 The adapter delegates to Gufo Model/Session. **This is permitted for bootstrap,
 not proof of an autonomous LIE backend.** [BACKEND.md](BACKEND.md) defines the
 subsequent requirement-driven replacement gates. It now links into the optional

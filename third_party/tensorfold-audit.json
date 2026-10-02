@@ -271,6 +271,30 @@
       "source_sha256": "493f7676340b53bfa0843099bf92829b2ce3a20e9638f82694256b47abb3093a",
       "scope": "Rotary text offset and interleaved image axes; LIE uses absolute history to support unaligned chunks safely",
       "notice": "third_party/MiaAI-TensorFold-LICENSE"
+    },
+    {
+      "target": "kernels/cuda/attn_prep.cu",
+      "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+      "source_path": "src/tensorfold/families/qwen4_exp/cuda/glue.py",
+      "source_sha256": "07bd7abe5cd7cdcd934d8d6c9907f61b8b3d115436894a73ea69e8c9d8d37bf6",
+      "scope": "Normalized/rotary Q/K/index queries and raw V/index cache preparation; CUDA translation with C17 bounds and candidate faults",
+      "notice": "third_party/TensorFold-LICENSE"
+    },
+    {
+      "target": "kernels/cuda/kv_math.cuh",
+      "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+      "source_path": "src/tensorfold/families/qwen4_exp/cuda/kvquant.py",
+      "source_sha256": "b893b9841117629f3e6f37eb9e3c3994242bf8d3476657f7cc6885d3bb6c8123",
+      "scope": "H32 bit-zero-first butterflies and int8 midpoint quantization with per-group FP16 scales; reusable CUDA register/warp mapping",
+      "notice": "third_party/TensorFold-LICENSE"
+    },
+    {
+      "target": "kernels/cuda/attn_prep.cu",
+      "source_commit": "c506d4c1498a32be7f8f9bd5555a2105caea9c10",
+      "source_path": "patches/0008-flash-next-vision.patch",
+      "source_sha256": "493f7676340b53bfa0843099bf92829b2ce3a20e9638f82694256b47abb3093a",
+      "scope": "Text offset and interleaved t/h/w rotary modes; C API borrows absolute cache-token rotary history",
+      "notice": "third_party/MiaAI-TensorFold-LICENSE"
     }
   ],
   "runtime_copy_scope": "Opt-in CUDA numerical library only; no TensorFold serving runtime",

@@ -13,9 +13,10 @@ namespace {
 __device__ float bf(float x) { return __bfloat162float(__float2bfloat16_rn(x)); }
 __device__ float full_div(float x,float y) { float z;asm("div.full.f32 %0, %1, %2;":"=f"(z):"f"(x),"f"(y));return z; }
 __device__ float root(float x) { float y;asm("sqrt.approx.ftz.f32 %0, %1;":"=f"(y):"f"(x));return y; }
-__global__ void pool(lie_cuda_qsa_score_args a) {
+__global__ void pool(lie_cuda_qsa_score_args a,const unsigned *upstream) {
     unsigned lane=threadIdx.x,p0=*(const unsigned*)a.position.data;
     unsigned *status=(unsigned*)a.pool_status.data;
+    if (upstream && *upstream) { if (!lane) atomicOr(status,LIE_QSA_POOL_UPSTREAM);return; }
     if (p0>a.context || a.rows>a.context-p0) { if (!lane) atomicOr(status,LIE_QSA_POOL_POSITION);return; }
     unsigned b=p0/4+blockIdx.x,first=b*4;if (first+4>p0+a.rows) return;
     float x[4],n[4];bool bad=false;const __nv_bfloat16 *keys=(const __nv_bfloat16*)a.keys.data;
@@ -88,12 +89,18 @@ __global__ void scores(lie_cuda_qsa_score_args a,unsigned stride) {
     }
 }
 }
-extern "C" lie_status lie_cuda_qsa_score_enqueue(const lie_cuda_qsa_score_args *a,lie_error *e) {
+static lie_status enqueue(const lie_cuda_qsa_score_args *a,const unsigned *upstream,lie_error *e) {
     lie_cuda_qsa_score_sizes s;lie_status st=lie_cuda_qsa_score_validate(a,&s,e);if (st!=LIE_OK) return st;
     cudaStream_t stream=(cudaStream_t)a->stream;cudaError_t r=cudaMemsetAsync(a->pool_status.data,0,s.pool_status,stream);
     if (r==cudaSuccess) r=cudaMemsetAsync(a->row_status.data,0,s.row_status,stream);
-    if (r==cudaSuccess) { pool<<<a->rows/4+2,32,0,stream>>>(*a);r=cudaGetLastError(); }
+    if (r==cudaSuccess) { pool<<<a->rows/4+2,32,0,stream>>>(*a,upstream);r=cudaGetLastError(); }
     if (r==cudaSuccess) { scores<<<dim3(a->rows,(s.launch_blocks+7)/8),128,0,stream>>>(*a,s.blocks);r=cudaGetLastError(); }
     if (r==cudaSuccess) return LIE_OK;
     if (e) std::snprintf(e->message,sizeof(e->message),"CUDA QSA scoring failed: %s; drain stream",cudaGetErrorString(r));return LIE_BACKEND_FAILED;
+}
+
+extern "C" lie_status lie_cuda_qsa_score_enqueue(const lie_cuda_qsa_score_args *a,lie_error *e) { return enqueue(a,nullptr,e); }
+extern "C" lie_status lie_cuda_qsa_score_guarded_enqueue(const lie_cuda_qsa_score_args *a,lie_cuda_span upstream,lie_error *e) {
+    lie_status st=lie_cuda_qsa_score_guard_validate(a,upstream,e);if (st!=LIE_OK) return st;
+    return enqueue(a,(const unsigned*)upstream.data,e);
 }

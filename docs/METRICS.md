@@ -66,6 +66,13 @@ not include pooling quantization. A null compiled-pool comparison for image axes
 means that specialization was not captured, not that full vision was qualified.
 No PP/TG, fresh-prefill, cache-hit, SSD or reactive timing is inferred.
 
+The [attention preparation fixture](CUDA-ATTENTION-PREP.md) records synthetic
+projected rows, cache capacity/position, rotary mode, cache bit width and exact
+compiled-reference or FP64-bound comparison. Its BF16 error statistic covers
+normalized/rotary outputs, not int8 quality loss or model logits. Cache extent
+and immutable prefix/suffix checks do not prove full-model memory fit. Device
+status propagation and graph capture imply no measured reactive speedup.
+
 This is a C registry and an Actuator v3 JSON shape, not a JVM or a full Spring
 implementation. The official Actuator reference and Micrometer timer source
 were retrieved; URLs, hashes and timestamps are in local evidence. Default

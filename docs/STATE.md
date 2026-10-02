@@ -64,6 +64,14 @@ back dirty candidates or commit a frontier. Pool and every score/selection statu
 must be zero after completion before use; the guarded selector propagates
 producer faults entirely on the GPU. SSD/state serialization is not added here.
 
+The [attention preparation operator](CUDA-ATTENTION-PREP.md) writes only its
+new Q/K/V/indexer candidate rows. Int8 KV storage requires the per-32 FP16 scales
+and H32 basis identity as part of future CUDA cache state; raw indexer keys remain
+BF16. A zero scale is valid, an infinite stored scale faults. The upstream-status
+chain prevents partially valid heads from reaching QSA, but does not itself own
+completion, cancellation retirement or cache commit. No RAM/SSD serialization
+or policy changes are implied by this numerical cache writer.
+
 RAM prefix retention is **enabled by default**, with a lazy 4 GiB budget shared
 by consumers of each core instance. HTTP and `synapse-lie-bench --suite core`
 use the same implementation; separate processes do not share a RAM store.

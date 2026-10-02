@@ -162,8 +162,9 @@ with exact synthetic GPU heap-oracle checks through 1M positions, ordered ties,
 tail handling and the launch-bound threshold. Pooling/scoring now also have
 native C contracts and GPU implementations, including text offsets and absolute
 image rotary history. Their fault words feed guarded selection on the same
-stream. Complete attention/KV preparation remains work; no model context or
-speed claim follows.
+stream. [Q/K/V preparation](CUDA-ATTENTION-PREP.md) now supports BF16/int8 candidate
+caches, H32 and all rotary modes. Complete attention reduction remains work;
+no model context or speed claim follows.
 
 ### CUDA kernels and arithmetic identity
 
@@ -253,8 +254,8 @@ attention/MLP HC and the final mixer. The [first linear layer](CUDA-LINEAR-LAYER
 now connects both HCs, projected DeltaNet and all 513 MoE entries with C17
 orchestration, shared sums and deferred combination. Original-weight PP/TG
 composition, chunk/graph and candidate-fault checks pass on synthetic inputs.
-The reference's fused small-row HC path remains a performance gate. KV
-preparation/attention, PLE and the complete model/reactive owner are still required.
+The reference's fused small-row HC path remains a performance gate. Attention
+reduction/output, PLE and the complete model/reactive owner are still required.
 
 1. **Same-format input and numerical primitive**: bounded C17 Safetensors/model
    metadata and affine32 loader/packing; C CUDA boundary; one raw-pointer qmm

@@ -1,6 +1,26 @@
 # DS4 / synapse-lie coordination
 
 
+## DGX Spark Q/K/V preparation window completed — 2026-10-02
+
+The dedicated `.158` assignment admitted 34 native attempts, each independently
+holding the own EX|NB lease after fresh preflight. Thirty-one pass; three
+exit-2 test expectation failures remain retained with their immutable snapshots.
+Corrected numerical/graph/fault suites, ARM64 Debug/ASan and all GPU memory/race/
+initialization checks pass. No original weight payload is read. Three cached
+reference specializations are copied read-only, hash-recorded and loaded only
+inside the owned test process; the service and cache are not changed.
+
+At **15:19:04.131104 UTC**, postflight verifies all 68 supervisor/child identities
+absent, five 184-file snapshots unchanged and the same lease free. All 153
+collected files verify by hash. GPU/platform peaks are 54/62.8 C; minimum sampled
+MemAvailable is 9412501504 bytes. The reference remains admitted and loaded.
+ACPI and 8192 MiB admission-estimate limitations remain explicit; there is no
+clean performance isolation or memory cap. No main/Q2 ACK, `.157` action,
+foreign termination, install, tuning, deployment or publication occurs. See the
+[preparation receipt](benchmarks/2026-10-02/dgx-attn-prep/verification.json).
+
+
 ## DGX Spark QSA pool/score window completed — 2026-10-02
 
 Under the dedicated `.158` assignment, 26 native attempts independently acquire

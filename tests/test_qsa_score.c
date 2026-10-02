@@ -11,6 +11,10 @@ int main(void) {
     uint64_t n[]={s.position,s.keys,s.pooled,s.queries,s.scale,s.inv_freq,s.rope,s.delta,s.scores,s.pool_status,s.row_status};
     uintptr_t at=0x1000;for (unsigned i=0;i<11;++i) if (n[i]) { *p[i]=(lie_cuda_span){(void*)at,n[i]};at+=n[i]+16; }
     assert(lie_cuda_qsa_score_validate(&a,&s,&e)==LIE_OK);
+    lie_cuda_span guard={(void*)at,4};
+    assert(lie_cuda_qsa_score_guard_validate(&a,guard,&e)==LIE_OK);
+    assert(lie_cuda_qsa_score_guard_validate(&a,a.pool_status,&e)==LIE_INVALID);
+    assert(lie_cuda_qsa_score_guard_validate(&a,(lie_cuda_span){0},&e)==LIE_INVALID);
     lie_cuda_qsa_score_args b=a;b.queries.bytes--;assert(lie_cuda_qsa_score_validate(&b,&s,&e)==LIE_INVALID);
     b=a;b.row_status.data=b.pool_status.data;assert(lie_cuda_qsa_score_validate(&b,&s,&e)==LIE_INVALID);
     b=a;b.keys.data=(void*)(UINTPTR_MAX-3);assert(lie_cuda_qsa_score_validate(&b,&s,&e)==LIE_INVALID);
