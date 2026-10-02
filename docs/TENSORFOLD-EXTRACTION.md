@@ -1,7 +1,8 @@
 # TensorFold execution path to extract for LIE on DGX Spark
 
-Status: **source audit and metadata verification, not a CUDA executor or a new
-performance result**. Date: 2026-10-02. Worktree: `feature/dgx-spark`, based on
+Status: **source audit, C17 weight input and qualified GB10 affine32 operators;
+no CUDA model executor or performance result yet**. Date: 2026-10-02.
+Worktree: `feature/dgx-spark`, based on
 the qualified AMD checkpoint `07427b1`. The owner's target is the same checkpoint
 and comparable performance on `.158`, preserving the shared C17 reactive engine.
 
@@ -225,7 +226,9 @@ backpressure implementation.
 
 The first slice now implements [C17 shard metadata/row reads and affine32
 packing](WEIGHTS.md), preserving quantized bits and the TensorFold fragment
-layout. It does not yet bind the whole checkpoint or launch a CUDA primitive.
+layout. The [raw-pointer CUDA primitive](CUDA-QMM.md) now passes 30 synthetic
+PP/TG cases on native GB10, memory/race checks and ARM64 core sanitizers.
+Whole-checkpoint index/config binding and original-weight operator parity remain.
 
 1. **Same-format input and numerical primitive**: bounded C17 Safetensors/model
    metadata and affine32 loader/packing; C CUDA boundary; one raw-pointer qmm

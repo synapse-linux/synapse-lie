@@ -1,5 +1,30 @@
 # Isolated OpenAI reactive API increment
 
+## First native GB10 numerical port — 2026-10-02
+
+The [CUDA affine32 slice](CUDA-QMM.md) exposes the selected TensorFold PP/TG
+numerical kernels through a validated C17 ABI, with caller-owned streams and
+buffer lifetimes. CUDA/C++ remains inside the opt-in numerical library; there
+is no upstream serving runtime, HTTP dependency or CPU model fallback.
+
+Native `.158` qualification passes 30/30 synthetic operators, including ragged
+shapes, exact selected-row batch/C1 invariance, both output dtypes and split-K 8.
+Compute Sanitizer reports zero memory errors and zero race errors/warnings.
+Core CTest passes 5/5 Debug and 5/5 ASan/UBSan on both x86 and ARM64; the runner's
+eight CPU failure fixtures pass on both. The local initial thermal refusal is
+retained. See the [source/binary/result receipt](benchmarks/2026-10-02/dgx-cuda/verification.json).
+
+All ten native arms use an independent own nonblocking lease and observed
+admission. Postflight confirms 20 owned supervisor/child identities absent and
+the unchanged lease free. The TensorFold reference stayed loaded; source/build/
+evidence live in a persistent LIE-owned remote capsule. There was no install,
+tuning, deployment, foreign termination, model-payload read or model benchmark.
+
+Next: checkpoint index/config binding and original-weight operator comparison,
+then the C-owned Qwen CUDA graph/state. The full port and matched performance
+target remain open, including PLE/QSA/int8 KV, MTP, vision and concurrency.
+The operator enqueue contract alone is not reactive inference or a speedup.
+
 ## Spark host ownership clarified — 2026-10-02
 
 The operator dedicates `.158` exclusively to this worktree. Main/Q2 messaging

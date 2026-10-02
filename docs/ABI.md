@@ -8,6 +8,12 @@ vector extension for MTP and explicit CUDA affine32/int8-H32 state identities.
 The current scalar ABI and live-process prefix domain must not advertise those
 capabilities, asynchronous completion, or cross-provider restore.
 
+The separate [CUDA affine32 operator ABI 1](CUDA-QMM.md) accepts C dimensions,
+bounded buffer spans and an opaque caller-owned stream. `enqueue` success means
+submission, requiring an event or stream drain before buffer reuse. It does not
+change the executor's completed-call semantics. C17 validation is independently
+available without CUDA; CUDA/C++ types stay inside the selected numerical port.
+
 The adapter delegates to Gufo Model/Session. **This is permitted for bootstrap,
 not proof of an autonomous LIE backend.** [BACKEND.md](BACKEND.md) defines the
 subsequent requirement-driven replacement gates. It now links into the optional

@@ -3,8 +3,10 @@
 `feature/dgx-spark` starts from `develop` and fast-forwards to the qualified
 LIE checkpoint `07427b1`. This slice prepares target checks, a metadata inspector
 and the [TensorFold execution extraction](TENSORFOLD-EXTRACTION.md). The next
-slice adds [C17 shard reads and affine4 packing](WEIGHTS.md). It does not
-provide a CUDA model executor. Source remains in the persistent linked worktree.
+slice adds [C17 shard reads and affine4 packing](WEIGHTS.md), followed by
+[native GB10 affine32 operator qualification](CUDA-QMM.md). It does not
+provide a CUDA model executor. Source remains in persistent linked worktree
+and isolated remote source capsules.
 
 ## Platform facts and consequences
 
@@ -78,9 +80,11 @@ ctest --preset dgx-spark-core
 ```
 
 The protocol preset additionally requires the existing libuv/json-c/llhttp/curl
-and crypto development packages. These commands are preparation instructions;
-they were not run against the occupied `.158` server. They qualify synthetic
-contracts only, even when run on the actual Spark.
+and crypto development packages. Native headless core checks now pass on `.158`,
+including ASan/UBSan; the protocol preset has not been exercised there.
+These qualify synthetic contracts only. The additional `dgx-spark-cuda` preset
+builds selected numerical kernels with the existing CUDA 13 compiler and `-O3`,
+SM 12.1, at most two build jobs. Ordinary CTest never launches GPU operators.
 
 `tests/test_platform_config.py` checks wrong platform/provider combinations and
 rejects a toolchain that merely labels the x86 compiler as ARM. It retains actual
@@ -130,8 +134,9 @@ endpoint; that communication fault is independent of `.158` ownership and does
 not block offline development or properly admitted target work. Shared-core API
 integration still needs compatible contracts and isolated changes.
 
-The same-format shard reader and affine32 host staging/packing are implemented.
-Checkpoint index/config binding and the first CUDA numerical primitive remain,
+The same-format shard reader, affine32 host staging/packing and first CUDA
+numerical primitive are implemented and qualified within their synthetic scope.
+Checkpoint index/config binding and original-weight/full-model execution remain,
 as described in [the extraction order](TENSORFOLD-EXTRACTION.md#implementation-order-and-acceptance).
 The full recipe performance target additionally requires PLE overlap, long-context
 selection, KV quantization, MTP and concurrent verification.

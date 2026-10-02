@@ -1,0 +1,6 @@
+// SPDX-License-Identifier: MIT
+#pragma once
+#include "lie/cuda_qmm.h"
+#include <cuda_runtime.h>
+cudaError_t lie_qmm_decode_launch(const lie_cuda_qmm_args&, const lie_cuda_qmm_sizes&);
+cudaError_t lie_qmm_prefill_launch(const lie_cuda_qmm_args&, const lie_cuda_qmm_sizes&);

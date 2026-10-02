@@ -1,0 +1,35 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_CUDA_QMM_H
+#define LIE_CUDA_QMM_H
+#include "lie/executor.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* Selected CUDA numerical port, not a model executor. No CUDA/C++ types leak
+ * into C clients. All allocations and the non-default stream belong to the
+ * caller's current CUDA device. Calls enqueue; success is NOT completion.
+ * One device owner keeps buffers/stream alive through an event or stream drain,
+ * including on a failed/partially submitted call. No allocation or CPU fallback. */
+#define LIE_CUDA_QMM_ABI 1u
+typedef enum { LIE_CUDA_QMM_DECODE=0, LIE_CUDA_QMM_PREFILL=1 } lie_cuda_qmm_mode;
+typedef struct { void *data; uint64_t bytes; } lie_cuda_span;
+typedef struct {
+    uint32_t abi_version, struct_bytes;
+    uint32_t m, n, k, input_stride, mode, output_f32, tile;
+    void *stream;
+    lie_cuda_span x, words, scales, biases, sums, output;
+} lie_cuda_qmm_args;
+typedef struct {
+    uint32_t padded_n, split_k, row_tile;
+    uint64_t input_bytes, words_bytes, parameter_bytes, sums_bytes, output_bytes;
+} lie_cuda_qmm_sizes;
+/* C17 shape/buffer validation: no CUDA calls and no device dereference.
+ * Decode uses group32 sums and the reference's shape-only split-K policy;
+ * prefill uses BF16-rounded weights and its own arithmetic. */
+lie_status lie_cuda_qmm_plan(const lie_cuda_qmm_args *, lie_cuda_qmm_sizes *, lie_error *);
+lie_status lie_cuda_qmm_validate(const lie_cuda_qmm_args *, lie_cuda_qmm_sizes *, lie_error *);
+lie_status lie_cuda_qmm_enqueue(const lie_cuda_qmm_args *, lie_error *);
+#ifdef __cplusplus
+}
+#endif
+#endif

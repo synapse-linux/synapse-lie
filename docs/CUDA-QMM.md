@@ -1,0 +1,98 @@
+# CUDA affine32 operator slice
+
+The first selected CUDA port is callable from C17 and passes **30/30 synthetic
+operator cases on native GB10**. It is not a CUDA model executor or performance
+qualification. No original model payload was read by this campaign.
+
+## Boundary and arithmetic
+
+`include/lie/cuda_qmm.h` defines operator ABI 1. `lie_cuda_qmm_contract` is C17
+and validates shape, ABI/struct size, stride, alignment, capacities, pointer
+overflow and writable overlap before any launch. It computes bounded allocation
+sizes without a device dependency. `row_tile` describes the decode row bucket;
+prefill selects one of five explicit `tile` variants. Group size is fixed at 32.
+Decode has at most 65535 rows, matching its group-sum grid's y bound.
+
+The caller owns the current device, non-default stream and all buffers. It must
+retain them through completion, including after a partially failed enqueue.
+`LIE_OK` means enqueued; a CUDA event or stream drain establishes completion.
+There is no allocation, hidden synchronization, CPU fallback, ATen, PyTorch or
+Triton runtime inside the operator. Launch and asynchronous errors are separate;
+the caller checks the drain/event result as well as enqueue status.
+
+The port retains TensorFold's native numerical kernels at
+`191188075bca56a7c71074a79375eb4c1cb22e1c`, replacing ATen launch wrappers with
+bounded raw-pointer launches. The full MIT notice and source hashes are in
+`third_party/TensorFold-LICENSE` and `third_party/tensorfold-audit.json`.
+The selected numerical implementation still uses CUDA C++ templates; core
+ownership/orchestration remain C17. There is no claim of complete C++ removal.
+
+- **Decode:** BF16 inputs, unchanged affine4 fragments, FP32 group32 sums,
+  shape-only split-K (1/2/4/8), ordered per-group fused arithmetic and cluster
+  shared-memory reduction. A native warp reduction replaces the small Triton
+  input-sum kernel. General bitwise parity with that Triton reduction is pending.
+- **Prefill:** BF16-rounded dequantized weights, tensor-core accumulation and
+  five preserved tile variants. Its arithmetic is intentionally distinct from
+  decode. No silent substitution of a different quantization scheme occurs.
+- **Outputs:** FP32 or one final BF16 rounding. Each enqueue sets dynamic shared
+  memory attributes on the selected function, avoiding a process-global static
+  initialization race; the per-call overhead still needs measurement.
+
+The existing executor ABI remains synchronous/completed-call. These numerical
+submissions do not yet implement a model graph, I/O scheduling or an inference
+reactive gain. Future model integration belongs below `lie_core`, shared by
+HTTP, benchmark and future clients; HTTP must not become the CUDA owner.
+
+## Native verification, 2026-10-02
+
+Source capsule `0c3e1cc3a9345954`, 90 verified files, was compiled with existing
+CUDA 13.0.88 for SM 12.1 on `.158` (GB10, driver 580.178.04). The persistent
+remote root is `/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark`.
+The source capsule, build and raw `evidence/cuda-r1` remain there. Local collected
+evidence is `evidence/dgx-cuda-r2/remote`; all 41 collected files verify by hash.
+The compact tracked [verification receipt](benchmarks/2026-10-02/dgx-cuda/verification.json)
+binds sources, binaries, actual exits and retained logs.
+
+| Check | Result and scope |
+| --- | --- |
+| GB10 numerical fixture | 30/30: five shapes × decode plus five PP variants |
+| Tested shapes `(M,N,K)` | `(1,1,32)`, `(7,65,512)`, `(17,129,2048)`, `(33,63,64)`, `(129,128,256)` |
+| Synthetic scalar oracle | Maximum observed FP32 error 0 on these inputs |
+| Batch row vs C1 | Exact FP32 bits for the selected row in all cases |
+| BF16 result | Exact final rounding of the corresponding FP32 GPU output |
+| Output boundary | 64-byte sentinel intact; invalid capacity refused |
+| Compute Sanitizer memcheck | 0 errors, actual exit 0 |
+| Compute Sanitizer racecheck | 0 errors, 0 warnings, actual exit 0 |
+| Native ARM64 core CTest | 5/5 Debug; 5/5 ASan/UBSan with leak detection |
+| Editing host core CTest | 5/5 Debug; 5/5 ASan/UBSan with leak detection |
+| Supervisor CPU fixtures | 8/8 on both hosts; mocked hardware observations |
+
+The small synthetic values make the scalar reference useful for packing,
+padding, indexing and operator arithmetic; this is not full-distribution,
+original-weight, tokenizer, model-quality or Triton-parity evidence.
+Tests use an explicit nonblocking stream, ragged output columns, padded input
+strides, multiple row buckets, split-K 1/2/8 and both output dtypes. No CUDA graph
+capture or performance claim follows from these tests.
+
+Each remote arm independently acquired the own host-local nonblocking lease,
+recorded process identities, fresh GPU/memory/thermal admission, telemetry and
+actual child/supervisor exits. All ten arms exited 0. Postflight verifies all
+20 recorded supervisor/child identities absent and the same lease free. Maximum
+observed GPU temperature was 45 C; maximum observed platform/storage sensor was
+54.8 C. ACPI observations are platform sensors, not proven per-core temperatures.
+
+The existing TensorFold reference remained loaded throughout. Only its pinned
+identity and this run's own GPU group were admitted; no unknown GPU client was
+observed. This coexistence excludes clean performance evidence. No service
+restart, package installation, tuning, deployment or foreign termination ran.
+Declared memory budgets are admission estimates, not enforced memory limits or
+model-fit proof. The first local runner test was refused at 87.125 C before
+spawning; its exit 125 and thermal observations remain in `evidence/dgx-cuda-r1`.
+
+## Next acceptance gates
+
+Bind the full checkpoint's index/config in C, validate small original-weight
+operators against the pinned reference, then construct the owned Qwen graph.
+DeltaNet, MoE, PLE, QSA, int8 KV, MTP, vision and the matched long-context campaign
+remain required for the full requested model/performance target. This checkpoint
+does not satisfy those later gates.

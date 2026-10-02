@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Lease/observe an owned Spark build or synthetic operator process group.
+
+The operator dedicated .158 to this worktree. Existing TensorFold is observed,
+never signalled. Reference coexistence excludes clean performance evidence.
+"""
+import argparse
+import fcntl
+import json
+import os
+from pathlib import Path
+import signal
+import stat
+import subprocess
+import time
+
+GPU = 'GPU-3c776c03-84d7-ca7e-5851-643dbf837f3c'
+REFERENCE = {2423815: 49904449}
+
+
+def identity(pid):
+    try:
+        fields = Path(f'/proc/{pid}/stat').read_text().rsplit(')', 1)[1].split()
+        return {'pid': pid, 'start_ticks': int(fields[19]), 'group': int(fields[2]), 'state': fields[0]}
+    except FileNotFoundError:
+        return None
+
+
+def query(argv):
+    p = subprocess.run(argv, capture_output=True, text=True, timeout=8)
+    if p.returncode:
+        raise RuntimeError(f'{argv[0]} observation failed with exit {p.returncode}')
+    return p.stdout
+
+
+def sensors():
+    out = []
+    for directory in sorted(Path('/sys/class/hwmon').glob('hwmon*')):
+        name = (directory / 'name').read_text().strip()
+        if name not in ('acpitz', 'nvme', 'k10temp', 'coretemp'):
+            continue
+        for path in sorted(directory.glob('temp*_input')):
+            limit = 85.0
+            for suffix in ('max', 'crit'):
+                bound = path.with_name(path.name[:-6] + '_' + suffix)
+                if bound.exists():
+                    value = int(bound.read_text()) / 1000
+                    if 30 <= value <= 150:
+                        limit = min(limit, value)
+            label = path.with_name(path.name[:-6] + '_label')
+            out.append({'name': name, 'path': str(path), 'limit_c': limit,
+                        'label': label.read_text().strip() if label.exists() else None})
+    if not any(s['name'] in ('acpitz', 'k10temp', 'coretemp') for s in out):
+        raise RuntimeError('No platform CPU/ACPI thermal observations')
+    return out
+
+
+def observe(thermal, owned_group=None):
+    gpu = query(['nvidia-smi', '--query-gpu=uuid,temperature.gpu,utilization.gpu', '--format=csv,noheader,nounits'])
+    fields = [s.strip() for s in gpu.strip().split(',')]
+    if len(fields) != 3 or fields[0] != GPU:
+        raise RuntimeError('Unexpected GPU identity/count')
+    row = {'time_ns': time.time_ns(), 'gpu_uuid': fields[0], 'gpu_c': float(fields[1]),
+           'gpu_utilization': int(fields[2]), 'temperatures': [], 'clients': [], 'violations': []}
+    if not 0 <= row['gpu_c'] < 85:
+        row['violations'].append('GPU thermal limit or invalid reading')
+    for sensor in thermal:
+        value = int(Path(sensor['path']).read_text()) / 1000
+        row['temperatures'].append({**sensor, 'value_c': value})
+        if not -40 <= value < sensor['limit_c']:
+            row['violations'].append('Platform thermal limit or invalid reading')
+    clients = query(['nvidia-smi', '--query-compute-apps=pid,used_gpu_memory', '--format=csv,noheader,nounits'])
+    for line in clients.splitlines():
+        pid, memory = [s.strip() for s in line.split(',', 1)]
+        process = identity(int(pid))
+        if process is None:  # Record an exiting observer race, not ownership.
+            row['clients'].append({'pid': int(pid), 'exited_during_observation': True})
+            continue
+        reference = REFERENCE.get(process['pid']) == process['start_ticks']
+        own = owned_group is not None and process['group'] == owned_group
+        row['clients'].append({**process, 'memory_mib': memory, 'reference': reference, 'owned': own})
+        if not reference and not own:
+            row['violations'].append('Unadmitted GPU process observed')
+    mem = dict(line.split(':', 1) for line in Path('/proc/meminfo').read_text().splitlines())
+    row['available_bytes'] = int(mem['MemAvailable'].split()[0]) * 1024
+    return row
+
+
+def sample(log, thermal, owned_group=None):
+    try:
+        row = observe(thermal, owned_group)
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+        row = {'time_ns': time.time_ns(), 'violations': [str(exc)], 'observation_failed': True}
+    log.write(json.dumps(row) + '\n')
+    log.flush()
+    if row['violations']:
+        raise RuntimeError('; '.join(row['violations']))
+    return row
+
+
+def check_lease(fd, path):
+    opened, current = os.fstat(fd), path.lstat()
+    if not stat.S_ISREG(opened.st_mode) or (opened.st_dev, opened.st_ino) != (current.st_dev, current.st_ino):
+        raise RuntimeError('Lease path identity changed or is not a regular file')
+    return {'path': str(path), 'device': opened.st_dev, 'inode': opened.st_ino}
+
+
+def exited(child):
+    # WNOWAIT pins the process leader/PGID until all owned group work is retired.
+    return os.waitid(os.P_PID, child.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT) is not None
+
+
+def members(group):
+    out = []
+    for path in Path('/proc').iterdir():
+        if path.name.isdecimal():
+            process = identity(int(path.name))
+            if process and process['group'] == group:
+                out.append(process)
+    return out
+
+
+def retire(child):
+    # Caller has not reaped the child. Its pinned PGID belongs to our new session.
+    before = members(child.pid)
+    if any(p['state'] != 'Z' for p in before):
+        os.killpg(child.pid, signal.SIGTERM)
+        deadline = time.monotonic() + 5
+        while any(p['state'] != 'Z' for p in members(child.pid)) and time.monotonic() < deadline:
+            time.sleep(0.05)
+        if any(p['state'] != 'Z' for p in members(child.pid)):
+            os.killpg(child.pid, signal.SIGKILL)
+            deadline = time.monotonic() + 2
+            while any(p['state'] != 'Z' for p in members(child.pid)) and time.monotonic() < deadline:
+                time.sleep(0.05)
+    child.wait()
+    # Retain identities for any orphan zombies; no signal after leader reaping.
+    remaining = [now for p in before if (now := identity(p['pid'])) and now['start_ticks'] == p['start_ticks']]
+    return remaining
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--root', required=True, type=Path)
+    p.add_argument('--output', required=True, type=Path)
+    p.add_argument('--memory-budget-mib', required=True, type=int)
+    p.add_argument('--timeout', type=int, default=600)
+    p.add_argument('command', nargs=argparse.REMAINDER)
+    args = p.parse_args()
+    argv = args.command[1:] if args.command[:1] == ['--'] else args.command
+    if not argv or not 1 <= args.memory_budget_mib <= 8192 or not 1 <= args.timeout <= 7200:
+        p.error('Expected a bounded memory budget, timeout and command')
+    args.root = args.root.resolve()
+    args.output = args.output.resolve()
+    if not args.output.is_relative_to(args.root):
+        p.error('Evidence must be inside the owned root')
+    args.output.mkdir(parents=True, exist_ok=False)
+    child = None
+    lease = None
+    code = 125
+    reason = None
+    stop_signal = None
+    started = time.monotonic()
+    record = {'argv': argv, 'cwd': os.getcwd(), 'supervisor': identity(os.getpid()), 'started_ns': time.time_ns(),
+              'memory_budget_mib': args.memory_budget_mib, 'scope': 'Build or synthetic operators; reference coexistence; NOT PERFORMANCE'}
+    def interrupt(signum, _frame):
+        nonlocal stop_signal
+        stop_signal = signum
+    signal.signal(signal.SIGINT, interrupt)
+    signal.signal(signal.SIGTERM, interrupt)
+    with (args.output / 'command.log').open('x') as log, (args.output / 'observations.jsonl').open('x') as telemetry:
+        try:
+            ssh = os.environ.get('SSH_CONNECTION', '').split()
+            if os.uname().machine != 'aarch64' or len(ssh) != 4 or ssh[2] != '192.168.5.158':
+                raise RuntimeError('Expected the dedicated .158 SSH/AArch64 host')
+            coordination = args.root / 'coordination'
+            coordination.mkdir(exist_ok=True)
+            lock = coordination / 'gpu.lock'
+            lease = os.open(lock, os.O_RDWR | os.O_CREAT | os.O_CLOEXEC | os.O_NOFOLLOW, 0o600)
+            fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            record['lease'] = check_lease(lease, lock)
+            thermal = sensors()
+            record['sensors'] = thermal
+            first = sample(telemetry, thermal)
+            if first['available_bytes'] < args.memory_budget_mib * 1024**2:
+                raise RuntimeError('Declared job memory budget exceeds observed available memory')
+            env = dict(os.environ, LC_ALL='C', OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1')
+            child = subprocess.Popen(argv, stdout=log, stderr=subprocess.STDOUT, env=env, start_new_session=True)
+            record['child'] = identity(child.pid)
+            (args.output / 'start.json').write_text(json.dumps(record, indent=2) + '\n')
+            with (coordination / 'runs.jsonl').open('a') as register:
+                register.write(json.dumps(dict(record, event='start')) + '\n')
+            while not exited(child):
+                if stop_signal or time.monotonic() - started > args.timeout:
+                    raise RuntimeError('Interrupted' if stop_signal else 'Timeout')
+                check_lease(lease, lock)
+                sample(telemetry, thermal, child.pid)
+                time.sleep(1)
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+            reason = str(exc)
+        finally:
+            remaining = []
+            if child is not None:
+                try:
+                    remaining = retire(child)
+                    code = child.returncode
+                    if any(p['state'] != 'Z' for p in remaining):
+                        raise RuntimeError('Owned live descendants remain')
+                    check_lease(lease, lock)
+                    sample(telemetry, thermal)
+                except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+                    reason = reason or str(exc)
+            result = {**record, 'exit_code': 125 if reason else code,
+                      'child_exit_code': child.returncode if child else None,
+                      'reason': reason, 'elapsed_s': time.monotonic()-started,
+                      'child_absent': child is None or identity(child.pid) is None,
+                      'remaining_owned_identities': remaining, 'ended_ns': time.time_ns()}
+            (args.output / 'result.json').write_text(json.dumps(result, indent=2) + '\n')
+            if lease is not None:
+                if 'lease' in record:
+                    with (coordination / 'runs.jsonl').open('a') as register:
+                        register.write(json.dumps(dict(result, event='end')) + '\n')
+                os.close(lease)
+    print(json.dumps(result), flush=True)
+    return result['exit_code']
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

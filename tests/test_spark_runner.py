@@ -1,0 +1,107 @@
+# SPDX-License-Identifier: MIT
+"""CPU-only supervisor failure fixtures. Hardware observers are mocked."""
+import contextlib
+import fcntl
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import signal
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+spec = importlib.util.spec_from_file_location('spark_run', Path(__file__).resolve().parents[1] / 'tools/spark-run.py')
+runner = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(runner)
+
+
+class RunnerTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix='lie-runner-fixture-')
+        self.root = Path(self.temp.name)
+        self.output = self.root / 'evidence'
+        self.old_signals = {s: signal.getsignal(s) for s in (signal.SIGINT, signal.SIGTERM)}
+
+    def tearDown(self):
+        for s, handler in self.old_signals.items():
+            signal.signal(s, handler)
+        self.temp.cleanup()
+
+    def execute(self, code='pass', observations=None, host=True):
+        argv = ['spark-run', '--root', str(self.root), '--output', str(self.output),
+                '--memory-budget-mib', '1', '--timeout', '10', '--', sys.executable, '-c', code]
+        normal = {'violations': [], 'available_bytes': 32 * 1024**2}
+        uname = os.uname_result(('Linux', 'fixture', '1', '1', 'aarch64' if host else 'x86_64'))
+        with patch.object(sys, 'argv', argv), patch.object(runner.os, 'uname', return_value=uname), \
+                patch.dict(os.environ, SSH_CONNECTION='127.0.0.1 1234 192.168.5.158 22'), \
+                patch.object(runner, 'sensors', return_value=[]), \
+                patch.object(runner, 'observe', side_effect=observations, return_value=normal), \
+                contextlib.redirect_stdout(io.StringIO()):
+            result = runner.main()
+        receipt = json.loads((self.output / 'result.json').read_text())
+        self.assertEqual(result, receipt['exit_code'])
+        return receipt
+
+    def test_exit_code_and_release(self):
+        r = self.execute('raise SystemExit(7)')
+        self.assertEqual(r['child_exit_code'], 7)
+        self.assertEqual(r['exit_code'], 7)
+        self.assertTrue(r['child_absent'])
+        with (self.root / 'coordination/gpu.lock').open() as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        events = [json.loads(s)['event'] for s in (self.root / 'coordination/runs.jsonl').read_text().splitlines()]
+        self.assertEqual(events, ['start', 'end'])
+
+    def test_wrong_host_never_spawns(self):
+        r = self.execute(host=False)
+        self.assertEqual(r['exit_code'], 125)
+        self.assertIsNone(r['child_exit_code'])
+
+    def test_busy_lease_never_spawns(self):
+        (self.root / 'coordination').mkdir()
+        with (self.root / 'coordination/gpu.lock').open('w') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            self.assertIsNone(self.execute()['child_exit_code'])
+
+    def test_symlink_never_spawns(self):
+        (self.root / 'coordination').mkdir()
+        target = self.root / 'foreign'
+        target.write_text('untouched')
+        (self.root / 'coordination/gpu.lock').symlink_to(target)
+        self.assertIsNone(self.execute()['child_exit_code'])
+        self.assertEqual(target.read_text(), 'untouched')
+
+    def test_failure_observation_retained(self):
+        bad = {'violations': ['GPU thermal limit'], 'gpu_c': 86}
+        r = self.execute(observations=[bad])
+        self.assertIsNone(r['child_exit_code'])
+        self.assertEqual(json.loads((self.output / 'observations.jsonl').read_text())['gpu_c'], 86)
+
+    def test_memory_refusal(self):
+        r = self.execute(observations=[{'violations': [], 'available_bytes': 0}])
+        self.assertIsNone(r['child_exit_code'])
+        self.assertIn('memory budget', r['reason'])
+
+    def test_own_child_stopped_on_observer_failure(self):
+        normal = {'violations': [], 'available_bytes': 32 * 1024**2}
+        r = self.execute('import time; time.sleep(30)', [normal, RuntimeError('sensor failed'), normal])
+        self.assertEqual(r['exit_code'], 125)
+        self.assertEqual(r['child_exit_code'], -signal.SIGTERM)
+        self.assertTrue(r['child_absent'])
+        self.assertFalse(r['remaining_owned_identities'])
+
+    def test_lease_replacement_detected(self):
+        lock = self.root / 'lock'
+        with lock.open('w') as opened:
+            runner.check_lease(opened.fileno(), lock)
+            lock.rename(self.root / 'old')
+            lock.touch()
+            with self.assertRaises(RuntimeError):
+                runner.check_lease(opened.fileno(), lock)
+
+
+if __name__ == '__main__':
+    unittest.main()

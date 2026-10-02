@@ -5,6 +5,8 @@ The [DGX Spark/TensorFold audit](TENSORFOLD-EXTRACTION.md) and
 implemented schema. Future PLE read/staging/overlap and MTP draft/accept counters
 must remain distinct from prefix-cache restore and committed output. Published
 TensorFold rates are external reference values, not LIE metrics or evidence.
+The [GB10 operator qualification](CUDA-QMM.md) reports numerical cases and
+sanitizer findings, not PP/TG throughput, model tokens or a reactive speedup.
 
 This is a C registry and an Actuator v3 JSON shape, not a JVM or a full Spring
 implementation. The official Actuator reference and Micrometer timer source

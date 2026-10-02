@@ -1,0 +1,32 @@
+// SPDX-License-Identifier: MIT
+#include "qmm_internal.cuh"
+#include <cuda_bf16.h>
+#include <cstdio>
+
+// One warp per group32: butterfly reduction of BF16 inputs in FP32.
+__global__ void group_sums(const __nv_bfloat16 *x, float *sums, unsigned m, unsigned k, unsigned stride) {
+    unsigned group=blockIdx.x*4+threadIdx.x/32, lane=threadIdx.x%32;
+    unsigned row=blockIdx.y, groups=k/32;
+    if (row>=m || group>=groups) return;
+    float value=__bfloat162float(x[static_cast<size_t>(row)*stride+group*32+lane]);
+    for (int offset=16;offset;offset/=2) value+=__shfl_xor_sync(0xffffffffu,value,offset);
+    if (!lane) sums[static_cast<size_t>(row)*groups+group]=value;
+}
+extern "C" lie_status lie_cuda_qmm_enqueue(const lie_cuda_qmm_args *a, lie_error *e) {
+    lie_cuda_qmm_sizes sizes;
+    lie_status status=lie_cuda_qmm_validate(a,&sizes,e);
+    if (status!=LIE_OK) return status;
+    cudaError_t result;
+    if (a->mode==LIE_CUDA_QMM_PREFILL) result=lie_qmm_prefill_launch(*a,sizes);
+    else {
+        group_sums<<<dim3((a->k/32+3)/4,a->m),128,0,static_cast<cudaStream_t>(a->stream)>>>(
+            static_cast<const __nv_bfloat16*>(a->x.data),static_cast<float*>(a->sums.data),a->m,a->k,a->input_stride);
+        result=cudaGetLastError();
+        if (result==cudaSuccess) result=lie_qmm_decode_launch(*a,sizes);
+    }
+    if (result!=cudaSuccess) {
+        if (e) std::snprintf(e->message,sizeof(e->message),"CUDA affine32 enqueue failed: %s; drain stream",cudaGetErrorString(result));
+        return LIE_BACKEND_FAILED;
+    }
+    return LIE_OK;
+}

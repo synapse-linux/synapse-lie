@@ -1,7 +1,7 @@
 {
   "schema": "synapse-lie.source-audit.v1",
   "audited_at": "2026-10-02T06:49:55.045895+00:00",
-  "use": "Pinned upstream audit; selected C17 fragment-packing derivation recorded separately; no upstream serving runtime linked",
+  "use": "Pinned upstream audit and selected C17/CUDA numerical derivations; no upstream serving runtime linked",
   "sources": [
     {
       "repository": "https://github.com/ashhart/TensorFold",
@@ -106,8 +106,8 @@
     "patches": "0001..0008",
     "concatenated_sha256": "5f313914582debc3ce8c54649a6e379ecb263cab7ab02c58c0702d27bcb7d1af"
   },
-  "copied_into_runtime": false,
-  "gpu_execution": false,
+  "copied_into_runtime": true,
+  "gpu_execution": true,
   "selected_derivations": [
     {
       "target": "src/affine4.c",
@@ -116,6 +116,41 @@
       "source_sha256": "d4ce2f2ae6ed9b9e247a1edfc5dfbada77617c60aa02977d60b47317c0191810",
       "scope": "Group32 fragment permutation and zero padding; C17 byte staging, not the qmm numerical kernels",
       "notice": "third_party/TensorFold-LICENSE"
+    },
+    {
+      "target": "kernels/cuda/qmm_frag.cuh",
+      "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+      "source_path": "src/tensorfold/cuda/kernels/qmm_frag.cuh",
+      "source_sha256": "d1d3e1f4bc67a25ff336b3c38f4050eae36c08d247e8da7b3e0dbcd6ca79f318",
+      "scope": "Numerical helper copied unchanged except provenance notice",
+      "notice": "third_party/TensorFold-LICENSE"
+    },
+    {
+      "target": "kernels/cuda/qmm_decode.cu",
+      "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+      "source_path": "src/tensorfold/cuda/kernels/qmm.cu",
+      "source_sha256": "c38e4d2e50abca9ccae690028e075c76417d59fbcc9bd940e459a7f7a96e44dc",
+      "scope": "Decode numerical kernels retained; ATen includes/launcher replaced by raw C ABI launcher",
+      "notice": "third_party/TensorFold-LICENSE"
+    },
+    {
+      "target": "kernels/cuda/qmm_prefill.cu",
+      "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+      "source_path": "src/tensorfold/cuda/kernels/qmm_prefill.cu",
+      "source_sha256": "9c0a57faeade06d0bf1c1f6f6313043feefb464534bd0c54898bd8c6566b7b87",
+      "scope": "Prefill numerical kernels retained; ATen includes/launcher replaced by raw C ABI launcher",
+      "notice": "third_party/TensorFold-LICENSE"
+    },
+    {
+      "target": "src/cuda_qmm_contract.c",
+      "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+      "source_path": "src/tensorfold/cuda/kernels/qmm.py",
+      "source_sha256": "d4ce2f2ae6ed9b9e247a1edfc5dfbada77617c60aa02977d60b47317c0191810",
+      "scope": "Shape-only split-K and row-tile policy; C17 bounds and lifetime contract are LIE-owned",
+      "notice": "third_party/TensorFold-LICENSE"
     }
-  ]
+  ],
+  "runtime_copy_scope": "Opt-in CUDA numerical library only; no TensorFold serving runtime",
+  "gpu_execution_scope": "Synthetic GB10 affine32 operator qualification; no model weights/inference/performance",
+  "verification": "docs/benchmarks/2026-10-02/dgx-cuda/verification.json"
 }

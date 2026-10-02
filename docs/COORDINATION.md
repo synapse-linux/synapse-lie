@@ -1,5 +1,22 @@
 # DS4 / synapse-lie coordination
 
+## DGX Spark numerical window completed — 2026-10-02
+
+The exclusive `.158` handover below admitted the first isolated native CUDA
+build and synthetic operator campaign. Ten sequential arms independently acquired
+the own persistent `dgx-spark/coordination/gpu.lock` EX|NB, verifying FD/path
+identity with fresh GPU/client/memory/thermal observations and recorded exits.
+All arms exit 0; no original model payload was read. Postflight verifies all 20
+recorded supervisor/child identities absent, the unchanged lease free and all
+90 source files unchanged. All 41 collected evidence files verify by SHA-256.
+
+The existing TensorFold process remains present and unchanged in observed
+PID/start identity. Coexistence is recorded, not performance qualification or
+universal hardware exclusivity. No foreign termination, install, tuning or
+deployment occurred. Read [the operator result](CUDA-QMM.md) and its tracked
+receipt for exact scope, commands, identities and thermal limitations. This
+completed campaign retains no lease; future jobs reacquire with fresh preflight.
+
 ## DGX Spark fork — dedicated `.158` assignment, 2026-10-02
 
 The operator explicitly states that `.158` is dedicated exclusively to the

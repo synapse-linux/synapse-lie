@@ -11,7 +11,9 @@ for the already downloaded MLX affine32 checkpoint on `.158`. It includes pinned
 source/settings, PLE SSD overlap, long-context QSA selection, quantized KV and
 MTP requirements. The first [C17 weight-input library](docs/WEIGHTS.md) now provides
 bounded Safetensors shard reads, affine4 row staging and TensorFold fragment
-packing without requantization. LIE has no CUDA model executor yet, and no Spark
+packing without requantization. The opt-in [CUDA affine32 operators](docs/CUDA-QMM.md)
+now pass native GB10 numerical and memory/race checks behind a C ABI.
+LIE has no CUDA model executor yet, and no Spark
 performance parity has been measured.
 
 ## Current implementation: reactive OpenAI text/function API

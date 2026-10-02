@@ -1,0 +1,31 @@
+/* SPDX-License-Identifier: MIT */
+/* Address arithmetic only; fake addresses are never dereferenced. */
+#include "lie/cuda_qmm.h"
+#include <assert.h>
+#include <stdio.h>
+static lie_cuda_span span(uintptr_t p) { return (lie_cuda_span){(void *)p,16u*1024u*1024u}; }
+int main(void) {
+    lie_cuda_qmm_args a={.abi_version=LIE_CUDA_QMM_ABI,.struct_bytes=sizeof(a),
+        .m=7,.n=65,.k=512,.input_stride=520,.output_f32=1,.stream=(void *)1,
+        .x=span(0x10000000),.words=span(0x20000000),.scales=span(0x30000000),
+        .biases=span(0x40000000),.sums=span(0x50000000),.output=span(0x60000000)};
+    lie_error e; lie_cuda_qmm_sizes s;
+    assert(lie_cuda_qmm_validate(&a,&s,&e)==LIE_OK && s.split_k==2 && s.padded_n==128 && s.row_tile==16);
+    assert(s.input_bytes==(6*520+512)*2 && s.output_bytes==7*65*4 && s.sums_bytes==7*16*4);
+    lie_cuda_qmm_args b=a; b.output.bytes=s.output_bytes-1; assert(lie_cuda_qmm_validate(&b,&s,&e)==LIE_INVALID);
+    b=a;b.output.data=b.x.data;assert(lie_cuda_qmm_validate(&b,&s,&e)==LIE_INVALID);
+    b=a;b.sums.data=b.words.data;assert(lie_cuda_qmm_validate(&b,&s,&e)==LIE_INVALID);
+    b=a;b.x.data=(void *)((uintptr_t)b.x.data+2);assert(lie_cuda_qmm_validate(&b,&s,&e)==LIE_INVALID);
+    b=a;b.x.data=(void *)(UINTPTR_MAX-15);assert(lie_cuda_qmm_validate(&b,&s,&e)==LIE_INVALID);
+    b=a;b.input_stride=513;assert(lie_cuda_qmm_plan(&b,&s,&e)==LIE_INVALID);
+    b=a;b.k=511;assert(lie_cuda_qmm_plan(&b,&s,&e)==LIE_INVALID);
+    b=a;b.n=UINT32_MAX;assert(lie_cuda_qmm_plan(&b,&s,&e)==LIE_INVALID);
+    b=a;b.m=65536;assert(lie_cuda_qmm_plan(&b,&s,&e)==LIE_INVALID);
+    b=a;b.struct_bytes--;assert(lie_cuda_qmm_plan(&b,&s,&e)==LIE_INVALID);
+    b=a;b.stream=NULL;assert(lie_cuda_qmm_validate(&b,&s,&e)==LIE_INVALID);
+    b=a;b.mode=LIE_CUDA_QMM_PREFILL;b.tile=4;b.sums=(lie_cuda_span){0};
+    assert(lie_cuda_qmm_validate(&b,&s,&e)==LIE_OK && !s.sums_bytes && s.split_k==1);
+    b.tile=5;assert(lie_cuda_qmm_plan(&b,&s,&e)==LIE_INVALID);
+    puts("CUDA affine32 C contract: PASS (CPU ONLY, NO GPU)");
+    return 0;
+}
