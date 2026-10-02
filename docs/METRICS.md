@@ -1,5 +1,10 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The [DGX Spark/TensorFold audit](TENSORFOLD-EXTRACTION.md) does not change this
+implemented schema. Future PLE read/staging/overlap and MTP draft/accept counters
+must remain distinct from prefix-cache restore and committed output. Published
+TensorFold rates are external reference values, not LIE metrics or evidence.
+
 This is a C registry and an Actuator v3 JSON shape, not a JVM or a full Spring
 implementation. The official Actuator reference and Micrometer timer source
 were retrieved; URLs, hashes and timestamps are in local evidence. Default

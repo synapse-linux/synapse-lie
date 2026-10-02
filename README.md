@@ -5,6 +5,13 @@ Primarily C17, initially targeting Qwen3.8 Flash Next on AMD Strix Halo. An
 refactored toward LIE-owned model/session/memory/execution. Delegation is not
 reimplementation. See the [backend evolution contract](docs/BACKEND.md).
 
+The isolated [DGX Spark preparation](docs/DGX-SPARK.md) records ARM64 build
+checks and the [TensorFold execution path to extract](docs/TENSORFOLD-EXTRACTION.md)
+for the already downloaded MLX affine32 checkpoint on `.158`. It includes pinned
+source/settings, PLE SSD overlap, long-context QSA selection, quantized KV and
+MTP requirements. This is an audit and preparation branch: LIE has no CUDA model
+executor yet, and no Spark performance parity has been measured.
+
 ## Current implementation: reactive OpenAI text/function API
 
 The isolated `feature/openai-reactive-api` increment adds stateless Responses

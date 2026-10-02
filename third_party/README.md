@@ -8,6 +8,20 @@ under their publisher's terms. A C API wrapper does not relicense its dependenci
 
 ## Actual external dependencies
 
+The DGX Spark fork separately audits official TensorFold v0.3.6.3
+(`191188075bca56a7c71074a79375eb4c1cb22e1c`) and MiaAI-Lab's recipe
+(`c506d4c1498a32be7f8f9bd5555a2105caea9c10`) at the owner's explicit request.
+These are ignored `.deps/` research checkouts fetched directly from their
+official GitHub repositories, not runtime dependencies or code taken from DS4.
+[`tensorfold-audit.json`](tensorfold-audit.json) records relevant source hashes,
+MIT license identities and the reference's eight-patch digest. No TensorFold,
+PyTorch or Triton runtime is installed, compiled, vendored into LIE, or executed
+by this increment. Numerical ports must retain the TensorFold and MiaAI notices
+and any per-component ancestry notices when they are actually introduced.
+The external Vontra model remains under its own Qwen Community License terms;
+container/NVIDIA dependencies retain their terms. See
+[the extraction audit](../docs/TENSORFOLD-EXTRACTION.md).
+
 | Component | Observed version/pin | License / use |
 |---|---|---|
 | libuv | 1.52.1 | MIT and component notices; event loop/network lifecycle |

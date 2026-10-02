@@ -1,0 +1,274 @@
+# TensorFold execution path to extract for LIE on DGX Spark
+
+Status: **source audit and metadata verification, not a CUDA executor or a new
+performance result**. Date: 2026-10-02. Worktree: `feature/dgx-spark`, based on
+the qualified AMD checkpoint `07427b1`. The owner's target is the same checkpoint
+and comparable performance on `.158`, preserving the shared C17 reactive engine.
+
+## Exact reference, including the existing server
+
+The owner's [Mia AI page](https://mia-ai.net/models/Qwen3.8-Flash-Next-Single-DGX-Spark-TensorFold)
+could not be fetched by the browser. Its official
+[recipe repository](https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark-TensorFold)
+was fetched independently; no start, preparation, installation, or publication
+script was executed. The following identities are deliberately distinct:
+
+| Input | Audited identity |
+| --- | --- |
+| TensorFold v0.3.6.3 | `191188075bca56a7c71074a79375eb4c1cb22e1c` (annotated tag object `ffa3202c7966e724b4d6e22cb10ab46db6204060`) |
+| Current official recipe | `c506d4c1498a32be7f8f9bd5555a2105caea9c10` |
+| Recipe checkout observed on `.158` | `856bb6be4b58ce6a6727e6d071fb1c52f3f80e6e`; local banner/config edits retained |
+| Existing image ID | `sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a` |
+| Existing image patch label | `5f313914582d`: patches 0001–0008 |
+| Those eight patches, concatenated SHA-256 | `5f313914582debc3ce8c54649a6e379ecb263cab7ab02c58c0702d27bcb7d1af` |
+| Current recipe's nine default patches | `c1f5d72f8d160bd36f910338cbfdd9cfe68206849c6240bdf7914644cb31f847` |
+| Checkpoint | `Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP`, HF revision `dadefa8066e3be900a0d148d0f5a2f4eb1cf6534` |
+
+All eight local recipe patch hashes match the corresponding independently fetched
+official files. The image label and checkout are observations, not a byte audit
+of every installed container module. The additional current patches (many-image
+support and opt-in language draft vocabularies) are not part of this observed
+baseline. Never update the running reference as part of an LIE comparison.
+
+The existing `qwen38-flash-next-tf` container has served on **port 8000** since
+2026-09-30T21:08:15Z. Read-only inspection found GB10, ARM64, NVIDIA driver
+580.178.04, host CUDA compiler 13.0.88 under `/usr/local/cuda/bin` (not in PATH),
+and approximately 103 GiB attributed to its GPU process. The process was not
+stopped, restarted, reconfigured, or sent inference requests. This is an occupied
+reference server, not an idle test lease.
+
+Observed settings: five slots, 262144 prompt/reply tokens, int8 KV, six MTP drafts,
+confidence 0.60, PLE from SSD, vision and thinking enabled, temperature 1.0,
+top-p 0.95, top-k 20, prompt chunks 2048, prompt-copy drafts enabled. The explicit
+configuration is also retained in
+[`config/dgx-spark-tensorfold-baseline.json`](../config/dgx-spark-tensorfold-baseline.json).
+
+## Same checkpoint means MLX affine quantization
+
+The metadata-only inspector read **527431 header bytes** across **22 Safetensors
+shards**, checked **3747 indexed tensors** and their declared shapes/extents, and
+did not read or hash tensor payloads. Tensor bytes total **113209155128**.
+This is structural/identity evidence, not whole-weight integrity qualification.
+
+| Tensor group | Payload bytes from headers | Consequence |
+| --- | ---: | --- |
+| PLE embedding tables | 32000153600 | About 29.80 GiB; candidate for sparse SSD reads |
+| MTP | 1631332416 | Draft weights already present; predictor execution still has to be ported |
+| Vision | 897862112 | Tower already present; not evidence of LIE vision support |
+| Other | 78679807000 | Includes main model and non-table state/parameters |
+
+The model uses packed **U32 words holding eight 4-bit values**, with BF16 scale
+and bias per group of 32: `w = q * scale + bias`. This is neither LIE's existing
+GGUF UD-Q4_K_XL layout nor NVIDIA NVFP4. Renaming the format or converting it to
+another 4-bit scheme would invalidate the same-checkpoint comparison.
+TensorFold repacks the same nibbles for its CUDA lane layout; a faithful LIE
+loader must preserve every code, scale and bias. Sources:
+[model qmm](https://github.com/ashhart/TensorFold/blob/191188075bca56a7c71074a79375eb4c1cb22e1c/src/tensorfold/families/qwen4_exp/cuda/qmm.py),
+[shared packing and dispatch](https://github.com/ashhart/TensorFold/blob/191188075bca56a7c71074a79375eb4c1cb22e1c/src/tensorfold/cuda/kernels/qmm.py).
+
+## Actual execution sequence
+
+```mermaid
+flowchart TD
+    A[Same checkpoint, tokenizer, template and sampling] --> B[C core admission and prefix lookup]
+    B --> C[Chunk: token IDs and PLE row IDs]
+    C --> D[Consume completed PLE reads and stage GPU input]
+    D --> E[GPU forward for chunk N]
+    D --> F[Read PLE rows for chunk N+1 from SSD]
+    F --> D
+    E --> G[Commit complete hybrid frontier]
+    G --> C
+    G --> H[Last prompt row: target sample]
+    H --> I[MTP or prompt-copy proposals]
+    I --> J[Batch pending tokens and proposals across ready requests]
+    J --> K[Target forward and position-keyed verification]
+    K --> L[Commit accepted prefix; retire rejected state]
+    L --> M[Publish only committed tokens through reserved credit]
+    L --> I
+```
+
+In LIE, completion of F must wake the existing owner through a bounded completion
+queue; it must not own a model session or invoke HTTP. The current completed-call
+executor contract remains completed: a future asynchronous submission must have
+an explicit completion/lifetime contract, rather than returning `LIE_OK` early.
+
+### PLE I/O overlap: the first prefill target
+
+Patch 0002 splits `forward` into host `stage` and GPU `compute`. After staging
+chunk N, it computes the ngram history for N+1 and requests those rows before
+executing N. The existing read-ahead helper has a single background executor and
+a two-entry lookup map. Its map eviction does **not** establish a bounded work
+queue or cancel an already submitted future: LIE must implement its own strict
+request/byte limits and retirement. Source:
+[read-ahead patch](https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark-TensorFold/blob/c506d4c1498a32be7f8f9bd5555a2105caea9c10/patches/0002-flash-next-ssd-read-ahead.patch),
+[upstream helper](https://github.com/ashhart/TensorFold/blob/191188075bca56a7c71074a79375eb4c1cb22e1c/src/tensorfold/families/qwen4_exp/host_table.py).
+
+Patch 0003 removes the Python/GIL cost of row reads. It deduplicates row IDs,
+coalesces adjacent file spans up to 1 MiB, reads packed words/scales/biases and
+scatters them back in the requested order. The native path requests up to 64
+workers (caller participates); this is an I/O policy, not 64 inference owners.
+The `pread` loop handles EINTR and short reads. LIE should retain the algorithm
+with a bounded C17 I/O pool, pinned file/buffer ownership and explicit shutdown,
+without the upstream process-lifetime singleton or a hidden Python fallback.
+Source: [native reader patch](https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark-TensorFold/blob/c506d4c1498a32be7f8f9bd5555a2105caea9c10/patches/0003-flash-next-ssd-native-reader.patch).
+
+The measured hypothesis is overlap: a chunk's critical path can approach
+`max(read_next, gpu_current)` rather than their sum, after pipeline startup.
+That is a concrete use for reactive inference. It does not predict a speedup
+when I/O is already hidden or when all PLE tables are resident.
+
+**PLE storage, active quantized KV, RAM prefix checkpoints and SSD checkpoint
+persistence are four different resources.** The recipe's `--ple-on-ssd` is
+read-only sparse weight access, not KV paging. Preserve separate options and
+metrics; the owner's RAM-on / SSD-opt-in cache policy is unchanged. Matching
+this reference explicitly selects PLE SSD access in the comparison profile.
+
+### Long-context sparse selection
+
+Patch 0004 avoids holding the entire sparse-index score row in registers. When
+the rounded block count exceeds 32768 (compression ratio four), selection uses
+4096-element tiles and four 8-bit radix histogram passes, followed by an ordered
+write of chosen block IDs and the incomplete tail. Ties choose lower block IDs.
+The cutoff is based on the launch/context bound, not simply the currently used
+token count. The port must preserve score ordering, ties, tails and selected
+IDs before any timing claim. This changes selection overhead; it does not make
+every component of fresh prefill independent of context length. Source:
+[tiled selection patch](https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark-TensorFold/blob/c506d4c1498a32be7f8f9bd5555a2105caea9c10/patches/0004-flash-next-qsa-tiled-select.patch).
+
+### CUDA kernels and arithmetic identity
+
+TensorFold's model orchestration is Python/PyTorch with both native CUDA and
+Triton kernels. A C wrapper around its HTTP server would retain that engine;
+it would not meet LIE's ownership requirement. The extraction boundary is a C
+buffer/shape/stride/workspace API to selected numerical kernels, with the layer
+graph and resource policy owned by LIE.
+
+| Source family | What LIE needs |
+| --- | --- |
+| `cuda/kernels/qmm*.cu`, `qmm_frag.cuh`, model `qmm.py` | Exact affine32 packing; separate PP/TG arithmetic; shape-based split-K and ordered reduction; ragged rows/alignment |
+| `cuda/experts.py`, `experts.cu`; model `forward.py` | MoE routing, gather/scatter, fused projections and hyper-connections; avoid host dequantization or dense expansion |
+| model `gdn.cu`, `gdn_io.cu`, `gdn.py`, `gdn_io.py` | DeltaNet chunked prefill, decode state, accepted-prefix replay and convolution history |
+| model `attention.py`, `kvquant.py`, `kvcache.py` | QSA scoring/selection, rotary positions, quantized cache writes/reads and scales |
+| model `glue.py`, `ngram.py`, `mtp.py` | Norm/gates/residuals, PLE identity/staging, draft-head forward |
+
+The PP matmul rounds dequantized weights to BF16 and uses one FP32 accumulation
+chain; TG uses ordered affine group arithmetic and fixed split-K. The upstream
+code explicitly distinguishes them. Do not demand or advertise PP-vs-TG bit
+identity where the reference does not. Check row/chunk invariance within each
+path, numerical error versus its matching reference, and end-to-end output.
+Source: [native qmm](https://github.com/ashhart/TensorFold/blob/191188075bca56a7c71074a79375eb4c1cb22e1c/src/tensorfold/cuda/kernels/qmm.cu).
+
+KV int8 is not a raw integer cast: it uses H32 rotation, groups of 32, FP16
+absmax scales and a midpoint quantizer. The attention path consumes that
+representation. It needs a distinct state dtype/packing/codec identity; it
+cannot restore the current HIP attention buffers by byte reinterpretation.
+It is a lossy cache representation. Speed-patch output equality with the same
+int8 reference does not establish equivalence to BF16 KV or another checkpoint.
+Source: [KV representation](https://github.com/ashhart/TensorFold/blob/191188075bca56a7c71074a79375eb4c1cb22e1c/src/tensorfold/families/qwen4_exp/cuda/kvcache.py).
+
+### MTP and concurrent rounds
+
+For five slots and six drafts, the verification buffer admits up to **35 rows**
+(one pending token plus up to six proposals per request). Target verification
+accepts the matching prefix, commits/replays recurrent state at that frontier,
+and handles MTP cache rollback separately. The next proposals are generated
+across active streams. Patch 0007 may instead propose copied text after an
+eight-token match, still verified by the target. Sources:
+[multi-request decoder](https://github.com/ashhart/TensorFold/blob/191188075bca56a7c71074a79375eb4c1cb22e1c/src/tensorfold/families/qwen4_exp/cuda/multi.py),
+[copy drafts](https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark-TensorFold/blob/c506d4c1498a32be7f8f9bd5555a2105caea9c10/patches/0007-flash-next-copy-drafts.patch).
+
+The source uses Gumbel draws keyed by seed, absolute position and token ID,
+including deterministic candidate ordering. This lets its speculation match
+its own serial sampler. LIE's current Gufo sampler has a different RNG contract:
+the same seed is not sufficient for cross-engine sampled equality. First compare
+greedy paths and captured logits; port/qualify the keyed sampler as a separate
+identity before claiming the reference's sampled equality. Source:
+[exact sampling](https://github.com/ashhart/TensorFold/blob/191188075bca56a7c71074a79375eb4c1cb22e1c/src/tensorfold/engine/exact_sampling.py).
+
+**The observed five-slot path is eager, without CUDA Graphs**, even for a single
+active request. `FlashNextEngine` chooses `MultiDecoder` when configured slots
+exceed one; `_slot` explicitly sets `graphs=None`. The one-slot `Engine` has
+separate graph capture by row count, context bucket and recurrent-buffer parity.
+Do not attribute five-slot recipe performance to the graph path, or mix these
+two baselines. Source:
+[engine selection](https://github.com/ashhart/TensorFold/blob/191188075bca56a7c71074a79375eb4c1cb22e1c/src/tensorfold/families/qwen4_exp/cuda/engine.py).
+
+LIE executor ABI 2 currently publishes at most one AR token per row. MTP requires
+a new versioned committed-token vector contract, reserved output credit for the
+maximum burst, verified positions and per-row cancellation. Keep one inference
+owner. I/O helpers and GPU batching must not become one owner/thread per request.
+The upstream unbounded Python queues and full-prompt admission are not LIE's
+backpressure implementation.
+
+## Implementation order and acceptance
+
+1. **Same-format input and numerical primitive**: bounded C17 Safetensors/model
+   metadata and affine32 loader/packing; C CUDA boundary; one raw-pointer qmm
+   primitive stripped of ATen wrappers. Validate packed bytes and PP/TG operators
+   on ragged/aligned shapes before full-model integration. No CPU forward.
+2. **One-session CUDA AR**: LIE-owned Qwen graph/state over selected kernels,
+   including DeltaNet, hyper-connections, MoE, PLE and QSA; explicit PLE read-only
+   SSD mode and int8 KV. Compare same physical tokens/weights to serial TensorFold.
+3. **Bounded overlap and long-context kernels**: stage/compute split, owned I/O
+   completions, tiled selection, cache accounting. Verify cancellation/drain,
+   late completions, failed/short reads and 8K through 256K frontiers.
+4. **MTP and native concurrent verification**: keyed sampler, predictor identity,
+   accepted-prefix rollback, output reservations and draft/accept counters; C1,
+   C2, C4 and C5 under the same admitted slot count. This is required for a fair
+   comparison to the recipe's headline TG, not a later optional speed claim.
+5. **Vision and remaining features**: the same checkpoint tower, bounded inputs
+   and 3-D rotary positions through shared model events; then optional one-slot
+   graph optimizations, each compared to its own control.
+
+C17 owns orchestration, scheduling, memory and I/O policy. Native CUDA selected
+numerical ports may remain CUDA/C++ initially, with TensorFold's MIT notice;
+this is not complete C++ removal. Triton kernel translation is a separate
+numerical port, not an import of the Python serving engine. No new unused public
+device-vtable framework has been added by this audit.
+
+## Performance comparison that can support parity
+
+The recipe publishes 62.4 tok/s for one prose request, 119.3 aggregate for five,
+and 2200 prefill tok/s at 131110 prompt tokens. Those are **author results**,
+not measurements made here. Its PP table used four configured slots and 4096-row
+text chunks, while the observed server has five slots, vision and 2048-row chunks.
+Source: [published measurements](https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark-TensorFold/blob/c506d4c1498a32be7f8f9bd5555a2105caea9c10/README.md#performance).
+
+Use the existing server identity as the first reference, then an isolated,
+coordinated matched reference if a launch change is needed. Save exact physical
+prompts and request bodies, template/tokenizer identities, full output hashes,
+termination, sampling, cache hits and draft counters. Separate:
+
+- Fresh random-prompt PP at 8192/16384/32768/65536/131072/195000 and near-native
+  256K, reserving output and speculative space; three measured repeats after
+  warm-up. Report actual token counts, not requested labels.
+- TG with C1/C2/C4/C5, prose/code/repetition workloads, AR and MTP; same configured
+  slots for every matched pair. Report per-job TG and aggregate total-wall rate.
+- RAM-prefix reuse and PLE SSD read locality separately; a cache hit must not
+  appear as faster fresh prefill. Cold filesystem state needs its own isolated
+  protocol; do not drop system caches or perturb the live service.
+- Server PP/decode wall times versus client TTFT, first reasoning/content
+  separately, inter-token percentiles, total wall, memory headroom, I/O bytes,
+  page faults and observed threads. Account for compilation/load/warm-up outside
+  steady-state metrics, while reporting them separately.
+
+The recipe's `tools/bench.py` generates new time-seeded random prompts per run
+and does not reproduce every published context/concurrency row. Replaying its
+generator independently for two engines would compare different inputs. Save a
+corpus once, then replay both; extend LIE bench with explicit physical replay and
+TensorFold stats before calling the comparison matched. LIE already has those
+core workload inputs, but cannot execute this checkpoint yet.
+
+Predeclare numerical/quality checks before promotion and a paired performance
+bound (initial proposal: no median regression beyond 5%, with per-sample ranges
+and enough repeats for observed variance). Speculation versus its own AR target,
+MLX versus GGUF quality, C1 kernel throughput, multi-request throughput and HTTP
+responsiveness are distinct gates. A source port or ARM build alone passes none
+of the CUDA inference/performance gates.
+
+No model run, weight conversion, heavyweight hash, install, tuning, container
+change, service deployment or benchmark request occurred during this extraction.
+Raw read-only observations are retained under local `evidence/dgx-158-*`; pinned
+research source stays under this worktree's `.deps/`, outside `/tmp`.
+Selected metadata and source-bound verification receipts are tracked in the
+[audit bundle](benchmarks/2026-10-02/dgx-spark-audit/verification.json).

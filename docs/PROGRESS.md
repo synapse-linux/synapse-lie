@@ -1,5 +1,43 @@
 # Isolated OpenAI reactive API increment
 
+## DGX Spark / TensorFold extraction fork — 2026-10-02
+
+`feature/dgx-spark` is isolated from the SSD/core worktree at checkpoint
+`07427b1`. The [platform audit](DGX-SPARK.md) and
+[execution extraction](TENSORFOLD-EXTRACTION.md) pin TensorFold v0.3.6.3 and the
+official Mia AI patches, distinguish the live `.158` eight-patch reference from
+the current nine-patch recipe, and map the C17/model/CUDA boundaries. The existing
+`.158:8000` service and its local edits are untouched. No benchmark request,
+GPU build/run, model conversion, tensor payload hash/read, install or tuning.
+
+Bounded metadata inspection verifies the declared shapes/extents/index of 3747
+tensors in 22 existing Vontra MLX affine32 shards, reading 527431 header bytes.
+PLE tables account for 32000153600 payload bytes. MTP and vision tensors exist;
+their presence does not make them LIE capabilities. Header/stat checks are not
+whole-weight integrity checks. Raw observations remain in `evidence/dgx-158-*`.
+
+Prepared CMake profiles reject a false ARM compiler label and incompatible HIP
+selection before archive/dependency discovery. `tools/inspect-safetensors.py`
+provides a bounded metadata-only audit; no numerical library or public unused
+device abstraction is added. C17 core/executor/state/metrics code is unchanged.
+
+With the fork's explicit authorization for local non-performance checks,
+`dgx-local-r1` passes 8 metadata fixtures, 7 configure checks and 3/3 headless CTest.
+Debug and ASan/UBSan builds use at most two jobs. Initial sanitizer CTest exits 8:
+all three tests encounter LeakSanitizer's ptrace restriction in the sandbox.
+The unchanged binaries rerun outside sandbox tracing in `dgx-local-r2` pass
+3/3 with leak detection still enabled. Every command and the failure are retained;
+sampled CPU peaks stay below 69 C under the 85 C/lower-sensor-limit guard.
+These local x86 synthetic checks are neither ARM execution nor CUDA inference.
+The [tracked receipt](benchmarks/2026-10-02/dgx-spark-audit/verification.json)
+includes source hashes, real exits and thermal samples' peaks; the same audit
+directory retains the bounded model metadata and observed reference identity.
+
+Next implementation: same-format C loader/packing and one C-boundary CUDA affine32
+primitive, then the AR graph with PLE staging/QSA/KV, followed by MTP concurrent
+verification and vision. Performance parity requires matched physical input,
+configured slots, cache policy, MTP and sampling; it is not established here.
+
 
 ## C17 component state and default RAM retention — 2026-10-02
 
