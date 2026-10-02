@@ -163,7 +163,10 @@ tail handling and the launch-bound threshold. Pooling/scoring now also have
 native C contracts and GPU implementations, including text offsets and absolute
 image rotary history. Their fault words feed guarded selection on the same
 stream. [Q/K/V preparation](CUDA-ATTENTION-PREP.md) now supports BF16/int8 candidate
-caches, H32 and all rotary modes. Complete attention reduction remains work;
+caches, H32 and all rotary modes. [Native attention/gating](CUDA-ATTENTION.md)
+now reads selected BF16/int8 keys, preserves the compiled softmax/MMA/H32
+arithmetic and propagates faults without a host wait. Original-weight attention
+projections and complete layer composition remain work;
 no model context or speed claim follows.
 
 ### CUDA kernels and arithmetic identity

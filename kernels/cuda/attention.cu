@@ -1,0 +1,248 @@
+// SPDX-License-Identifier: MIT
+// Numerical algorithm translated from TensorFold attention.py/glue.py at
+// 191188075bca56a7c71074a79375eb4c1cb22e1c (MIT).
+// Copyright (c) 2026 TensorFold contributors; third_party/TensorFold-LICENSE.
+// CUDA mapping, C ABI, validation and fault propagation are LIE-owned.
+#include "lie/cuda_attention.h"
+#include "kv_math.cuh"
+#include <cuda_bf16.h>
+#include <math_constants.h>
+#include <cstdio>
+namespace {
+using bf16=__nv_bfloat16;
+__device__ __forceinline__ float exponential(float x) {
+    float y=__fmul_rn(x,1.4426950408889634074f),z;asm("ex2.approx.f32 %0,%1;":"=f"(z):"f"(y));return z;
+}
+__device__ __forceinline__ float divide(float x,float y) { float z;asm("div.full.f32 %0,%1,%2;":"=f"(z):"f"(x),"f"(y));return z; }
+__device__ __forceinline__ void normalize_h32(float (&x)[4],float l) {
+    // Softmax denominator is normal and in [1,2051]. The captured reference
+    // assembler fuses div.full's reciprocal multiply into H32's bit0 stage.
+    float inv;asm("rcp.approx.f32 %0,%1;":"=f"(inv):"f"(l));
+    float b=__fmul_rn(x[1],inv),d=__fmul_rn(x[3],inv);
+    float a[4]={__fmaf_rn(x[0],inv,b),__fmaf_rn(x[0],inv,-b),__fmaf_rn(x[2],inv,d),__fmaf_rn(x[2],inv,-d)};
+    x[0]=__fadd_rn(a[0],a[2]);x[1]=__fadd_rn(a[1],a[3]);x[2]=__fsub_rn(a[0],a[2]);x[3]=__fsub_rn(a[1],a[3]);
+#pragma unroll
+    for (unsigned bit=1;bit<=4;bit*=2) {
+#pragma unroll
+        for (unsigned i=0;i<4;++i) { float other=__shfl_xor_sync(0xffffffffu,x[i],bit,8);x[i]=threadIdx.x&bit?__fsub_rn(other,x[i]):__fadd_rn(x[i],other); }
+    }
+#pragma unroll
+    for (unsigned i=0;i<4;++i) x[i]=__fmul_rn(x[i],0.17677669529663688110f);
+}
+__device__ __forceinline__ unsigned pair(bf16 a,bf16 b) { return (unsigned)__bfloat16_as_ushort(a)|((unsigned)__bfloat16_as_ushort(b)<<16); }
+__device__ __forceinline__ void mma(float (&d)[4],unsigned a0,unsigned a1,unsigned a2,unsigned a3,unsigned b0,unsigned b1) {
+    asm("mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32 {%0,%1,%2,%3},{%4,%5,%6,%7},{%8,%9},{%0,%1,%2,%3};"
+        :"+f"(d[0]),"+f"(d[1]),"+f"(d[2]),"+f"(d[3]):"r"(a0),"r"(a1),"r"(a2),"r"(a3),"r"(b0),"r"(b1));
+}
+__global__ void plan(lie_cuda_attention_args a) {
+    unsigned r=blockIdx.x,t=threadIdx.x,flag=0;int p=*(const int*)a.position.data;
+    if (p<0 || (uint64_t)(unsigned)p+a.rows>a.context) flag|=LIE_ATTENTION_POSITION;
+    if (*(const unsigned*)a.prep_status.data || ((const unsigned*)a.selection_status.data)[r]) flag|=LIE_ATTENTION_UPSTREAM;
+    if (!flag) {
+        unsigned end=(unsigned)p+r+1,sp=end/4>512,n=sp?2048+end%4:end;
+        if (((const int*)a.counts.data)[r]!=(int)n || ((const int*)a.sparse.data)[r]!=(int)sp) flag|=LIE_ATTENTION_SELECTION;
+        if (sp && !flag) {
+            const int *id=(const int*)a.ids.data+(size_t)r*2052;
+            for (unsigned i=t;i<n;i+=blockDim.x) {
+                int v=id[i];bool invalid=v<0 || (unsigned)v>=end;
+                if (i<2048) invalid|=v%4!=(int)(i%4) || (unsigned)v>=end-end%4;
+                else invalid|=(unsigned)v!=end-end%4+i-2048;
+                if (i) invalid|=v<=id[i-1] || (i%4 && (int64_t)v!=(int64_t)id[i-1]+1);
+                if (invalid) flag|=LIE_ATTENTION_SELECTION;
+            }
+        }
+    }
+    // Non-selection errors are uniform. The only distributed flag is selection.
+    if (__syncthreads_or((flag&LIE_ATTENTION_SELECTION)!=0)) flag|=LIE_ATTENTION_SELECTION;
+    if (!t) {
+        ((unsigned*)a.plan_status.data)[r]=flag;((unsigned*)a.chunk_status.data)[r]=0;
+        if (flag) atomicOr((unsigned*)a.status.data,flag);
+    }
+}
+__device__ __forceinline__ bool fault(lie_cuda_attention_args a,bool bad) {
+    if (!__syncthreads_or(bad)) return false;
+    if (!threadIdx.x) { atomicOr((unsigned*)a.chunk_status.data+blockIdx.x,(unsigned)LIE_ATTENTION_NUMERIC);atomicOr((unsigned*)a.status.data,(unsigned)LIE_ATTENTION_NUMERIC); }
+    return true;
+}
+template<bool quantized> __device__ __forceinline__ bf16 cache(lie_cuda_span data,lie_cuda_span scales,size_t i,bool &bad) {
+    float f;
+    if constexpr (quantized) {
+        float sc=__half2float(((const __half*)scales.data)[i/32]);bad|=!isfinite(sc) || sc<0;
+        f=__fmul_rn(__fmul_rn((float)((const signed char*)data.data)[i]+0.5f,sc),0.0078125f);
+    } else f=__bfloat162float(((const bf16*)data.data)[i]);
+    bf16 b=__float2bfloat16_rn(f);bad|=!isfinite(__bfloat162float(b));return b;
+}
+template<bool quantized> __global__ __launch_bounds__(128) void chunks(lie_cuda_attention_args a) {
+    unsigned r=blockIdx.x,hk=blockIdx.y,c=blockIdx.z,t=threadIdx.x,w=t/32,lane=t%32,g=lane/4,u=lane%4;
+    if (((const unsigned*)a.plan_status.data)[r]) return;
+    unsigned n=((const int*)a.counts.data)[r],start=c*512;if (start>=n) return;
+    bool sparse=((const int*)a.sparse.data)[r]!=0;
+    __shared__ bf16 q[16*256],kv[64*256],prob[16*64];
+    __shared__ float reduce[4*16],m[16],denom[16],alpha[16];
+    bool bad=false;
+    for (unsigned i=t;i<16*256;i+=128) {
+        bf16 b=i/256<12?((const bf16*)a.q.data)[((size_t)r*24+hk*12)*256+i]:__float2bfloat16_rn(0);
+        q[i]=b;bad|=!isfinite(__bfloat162float(b));
+    }
+    if (t<16) { m[t]=-CUDART_INF_F;denom[t]=0; }
+    if (fault(a,bad)) return;
+    float acc[8][4]={};
+    unsigned tiles=(min(n-start,512u)+63)/64;
+    for (unsigned tile=0;tile<tiles;++tile) {
+        unsigned base=start+tile*64;bad=false;
+        for (unsigned i=t;i<64*256;i+=128) {
+            unsigned ki=base+i/256;bf16 v=__float2bfloat16_rn(0);
+            if (ki<n) {
+                unsigned token=sparse?((const int*)a.ids.data)[(size_t)r*2052+ki]:ki;
+                v=cache<quantized>(a.k,a.k_scales,((size_t)token*2+hk)*256+i%256,bad);
+            }
+            kv[i]=v;
+        }
+        if (fault(a,bad)) return;
+        float s[2][4]={};
+        // Four warps span N, as in the reference: columns w*8 and w*8+32.
+#pragma unroll
+        for (unsigned step=0;step<256;step+=16) {
+            // Triton kWidth4 visits even pairs of each K32 group, then odd pairs.
+            unsigned k=(step/32)*32+(step%32)/8+u*4;
+            unsigned a0=pair(q[g*256+k],q[g*256+k+1]);
+            unsigned a1=pair(q[(g+8)*256+k],q[(g+8)*256+k+1]);
+            unsigned a2=pair(q[g*256+k+16],q[g*256+k+17]);
+            unsigned a3=pair(q[(g+8)*256+k+16],q[(g+8)*256+k+17]);
+#pragma unroll
+            for (unsigned j=0;j<2;++j) {
+                unsigned col=w*8+j*32+g;
+                mma(s[j],a0,a1,a2,a3,pair(kv[col*256+k],kv[col*256+k+1]),pair(kv[col*256+k+16],kv[col*256+k+17]));
+            }
+        }
+#pragma unroll
+        for (unsigned j=0;j<2;++j) for (unsigned i=0;i<4;++i) {
+            bool valid=base+w*8+j*32+u*2+i%2<n;s[j][i]=valid?__fmul_rn(s[j][i],0.0625f):-CUDART_INF_F;
+            bad|=valid && !isfinite(s[j][i]);
+        }
+        if (fault(a,bad)) return;
+#pragma unroll
+        for (unsigned h=0;h<2;++h) {
+            float mx=fmaxf(fmaxf(s[0][h*2],s[0][h*2+1]),fmaxf(s[1][h*2],s[1][h*2+1]));
+            mx=fmaxf(mx,__shfl_xor_sync(0xffffffffu,mx,2));mx=fmaxf(mx,__shfl_xor_sync(0xffffffffu,mx,1));
+            if (!u) reduce[w*16+g+h*8]=mx;
+        }
+        __syncthreads();
+        if (t<16) {
+            float next=fmaxf(m[t],fmaxf(fmaxf(reduce[t],reduce[t+32]),fmaxf(reduce[t+16],reduce[t+48])));
+            alpha[t]=m[t]==-CUDART_INF_F?0:exponential(__fsub_rn(m[t],next));m[t]=next;
+        }
+        __syncthreads();
+#pragma unroll
+        for (unsigned j=0;j<2;++j) for (unsigned i=0;i<4;++i) {
+            unsigned head=g+(i/2)*8,col=w*8+j*32+u*2+i%2;
+            s[j][i]=base+col<n?exponential(__fsub_rn(s[j][i],m[head])):0;
+            prob[head*64+col]=__float2bfloat16_rn(s[j][i]);
+        }
+#pragma unroll
+        for (unsigned h=0;h<2;++h) {
+            float sum=__fadd_rn(__fadd_rn(__fadd_rn(s[0][2*h],s[0][2*h+1]),s[1][2*h]),s[1][2*h+1]);
+            sum=__fadd_rn(sum,__shfl_xor_sync(0xffffffffu,sum,2));sum=__fadd_rn(sum,__shfl_xor_sync(0xffffffffu,sum,1));
+            if (!u) reduce[w*16+g+h*8]=sum;
+        }
+        __syncthreads();
+        if (t<16) denom[t]=__fmaf_rn(denom[t],alpha[t],__fadd_rn(__fadd_rn(reduce[t],reduce[t+32]),__fadd_rn(reduce[t+16],reduce[t+48])));
+        // QK is complete; reuse shared K storage for V.
+        bad=false;
+        for (unsigned i=t;i<64*256;i+=128) {
+            unsigned ki=base+i/256;bf16 v=__float2bfloat16_rn(0);
+            if (ki<n) {
+                unsigned token=sparse?((const int*)a.ids.data)[(size_t)r*2052+ki]:ki;
+                v=cache<quantized>(a.v,a.v_scales,((size_t)token*2+hk)*256+i%256,bad);
+            }
+            kv[i]=v;
+        }
+        if (fault(a,bad)) return;
+#pragma unroll
+        for (unsigned j=0;j<8;++j) for (unsigned i=0;i<4;++i) acc[j][i]=__fmul_rn(acc[j][i],alpha[g+(i/2)*8]);
+#pragma unroll
+        for (unsigned step=0;step<64;step+=16) {
+            unsigned k=(step/32)*32+(step%32)/8+u*4;
+            unsigned a0=pair(prob[g*64+k],prob[g*64+k+1]);
+            unsigned a1=pair(prob[(g+8)*64+k],prob[(g+8)*64+k+1]);
+            unsigned a2=pair(prob[g*64+k+16],prob[g*64+k+17]);
+            unsigned a3=pair(prob[(g+8)*64+k+16],prob[(g+8)*64+k+17]);
+#pragma unroll
+            for (unsigned j=0;j<8;++j) {
+                unsigned col=w*8+j*32+g;
+                mma(acc[j],a0,a1,a2,a3,pair(kv[(k)*256+col],kv[(k+1)*256+col]),pair(kv[(k+16)*256+col],kv[(k+17)*256+col]));
+            }
+        }
+        // The following tile must not overwrite shared inputs before peers finish.
+        __syncthreads();
+    }
+    bad=false;
+#pragma unroll
+    for (unsigned j=0;j<8;++j) for (unsigned i=0;i<4;++i) bad|=!isfinite(acc[j][i]);
+    if (t<16) bad|=!isfinite(m[t]) || !isfinite(denom[t]) || denom[t]<=0;
+    if (fault(a,bad)) return;
+#pragma unroll
+    for (unsigned j=0;j<8;++j) for (unsigned i=0;i<4;++i) {
+        unsigned h=g+(i/2)*8,d=w*8+j*32+u*2+i%2;
+        if (h<12) ((float*)a.partial_o.data)[(((size_t)r*5+c)*24+hk*12+h)*256+d]=acc[j][i];
+    }
+    if (t<12) { size_t at=((size_t)r*5+c)*24+hk*12+t;((float*)a.partial_m.data)[at]=m[t];((float*)a.partial_l.data)[at]=denom[t]; }
+}
+template<bool quantized> __global__ void merge(lie_cuda_attention_args a) {
+    unsigned r=blockIdx.x,h=blockIdx.y,t=threadIdx.x;
+    if (((const unsigned*)a.plan_status.data)[r] || ((const unsigned*)a.chunk_status.data)[r]) return;
+    unsigned n=((const int*)a.counts.data)[r];float m=-CUDART_INF_F,l=0,o[4]={};bool bad=false;
+    for (unsigned c=0;c<(n+511)/512;++c) {
+        size_t at=((size_t)r*5+c)*24+h;float cm=((const float*)a.partial_m.data)[at],cl=((const float*)a.partial_l.data)[at];
+        bad|=!isfinite(cm) || !isfinite(cl) || cl<=0;float next=fmaxf(m,cm),x=m==-CUDART_INF_F?0:exponential(__fsub_rn(m,next)),y=exponential(__fsub_rn(cm,next));
+#pragma unroll
+        for (unsigned i=0;i<4;++i) { float co=((const float*)a.partial_o.data)[at*256+t*4+i];bad|=!isfinite(co);o[i]=__fmaf_rn(o[i],x,__fmul_rn(co,y)); }
+        l=__fmaf_rn(l,x,__fmul_rn(cl,y));m=next;
+    }
+    bad|=!isfinite(l) || l<=0;
+    if constexpr (quantized) normalize_h32(o,l);
+    else {
+#pragma unroll
+        for (unsigned i=0;i<4;++i) o[i]=divide(o[i],l);
+    }
+    bf16 out[4];
+#pragma unroll
+    for (unsigned i=0;i<4;++i) { out[i]=__float2bfloat16_rn(o[i]);bad|=!isfinite(__bfloat162float(out[i])); }
+    if (__syncthreads_or(bad)) { if (!t) atomicOr((unsigned*)a.status.data,(unsigned)LIE_ATTENTION_NUMERIC);return; }
+#pragma unroll
+    for (unsigned i=0;i<4;++i) ((bf16*)a.out.data)[((size_t)r*24+h)*256+t*4+i]=out[i];
+}
+__global__ void gate(lie_cuda_attn_gate_args a) {
+    unsigned r=blockIdx.x,h=blockIdx.y,t=threadIdx.x;
+    if (*(const unsigned*)a.upstream_status.data) { if (!t) atomicOr((unsigned*)a.status.data,(unsigned)LIE_ATTN_GATE_UPSTREAM);return; }
+    bf16 out[4];float sum=0;bool bad=false;
+#pragma unroll
+    for (unsigned i=0;i<4;++i) {
+        float x=__bfloat162float(((const bf16*)a.input.data)[((size_t)r*24+h)*256+t*4+i]);
+        float g=__bfloat162float(((const bf16*)a.projected.data)[(size_t)r*13952+h*512+256+t*4+i]);bad|=!isfinite(x) || !isfinite(g);
+        out[i]=__float2bfloat16_rn(divide(x,__fadd_rn(1.0f,exponential(-g))));float f=__bfloat162float(out[i]);bad|=!isfinite(f);sum=__fadd_rn(sum,f);
+    }
+    for (unsigned bit=4;bit;bit/=2) sum=__fadd_rn(sum,__shfl_xor_sync(0xffffffffu,sum,bit,8));
+    bad|=!isfinite(sum);
+    if (__syncthreads_or(bad)) { if (!t) atomicOr((unsigned*)a.status.data,(unsigned)LIE_ATTN_GATE_NUMERIC);return; }
+#pragma unroll
+    for (unsigned i=0;i<4;++i) ((bf16*)a.out.data)[((size_t)r*24+h)*256+t*4+i]=out[i];
+    if (!(t%8)) ((float*)a.sums.data)[(size_t)r*192+h*8+t/8]=sum;
+}
+lie_status result(cudaError_t c,lie_error *e) { if (c==cudaSuccess) return LIE_OK;if (e) std::snprintf(e->message,sizeof(e->message),"CUDA attention: %s; drain stream",cudaGetErrorString(c));return LIE_BACKEND_FAILED; }
+}
+extern "C" lie_status lie_cuda_attention_enqueue(const lie_cuda_attention_args *a,lie_error *e) {
+    lie_cuda_attention_sizes s;lie_status st=lie_cuda_attention_validate(a,&s,e);if (st!=LIE_OK) return st;cudaStream_t stream=(cudaStream_t)a->stream;
+    cudaError_t c=cudaMemsetAsync(a->status.data,0,4,stream);if (c!=cudaSuccess) return result(c,e);
+    plan<<<a->rows,128,0,stream>>>(*a);if ((c=cudaGetLastError())!=cudaSuccess) return result(c,e);
+    unsigned count=((a->context<2051?a->context:2051)+511)/512;dim3 grid(a->rows,2,count);
+    if (a->bits) chunks<true><<<grid,128,0,stream>>>(*a);else chunks<false><<<grid,128,0,stream>>>(*a);
+    if ((c=cudaGetLastError())!=cudaSuccess) return result(c,e);
+    if (a->bits) merge<true><<<dim3(a->rows,24),64,0,stream>>>(*a);else merge<false><<<dim3(a->rows,24),64,0,stream>>>(*a);
+    return result(cudaGetLastError(),e);
+}
+extern "C" lie_status lie_cuda_attn_gate_enqueue(const lie_cuda_attn_gate_args *a,lie_error *e) {
+    lie_cuda_attn_gate_sizes s;lie_status st=lie_cuda_attn_gate_validate(a,&s,e);if (st!=LIE_OK) return st;cudaStream_t stream=(cudaStream_t)a->stream;
+    cudaError_t c=cudaMemsetAsync(a->status.data,0,4,stream);if (c!=cudaSuccess) return result(c,e);
+    gate<<<dim3(a->rows,24),64,0,stream>>>(*a);return result(cudaGetLastError(),e);
+}

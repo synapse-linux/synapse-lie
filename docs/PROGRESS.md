@@ -1,6 +1,44 @@
 # Isolated OpenAI reactive API increment
 
 
+## Native selected-key attention and gate — 2026-10-02
+
+The [C17 attention/gate contracts](CUDA-ATTENTION.md) now own checked spans,
+read-only BF16/int8 KV access, Tensor Core QK/PV, ordered chunk softmax/merge,
+H32 output and gated group sums. Preparation/selection faults propagate to
+attention and gate on the same stream. There is no new thread, host wait,
+allocation or frontier commit. Captured selection -> attention -> gate also
+passes injected score-fault suppression and recovery.
+
+All **17 synthetic GPU cases** pass: 12 int8 cases match every compiled-reference
+partial/output byte, while five BF16 cases pass an independent GPU FP64 oracle
+(maximum absolute difference 0.000122070312). Gate/output group sums match the
+compiled reference exactly in every case. Coverage includes 1/7/33 rows,
+small/dense/sparse boundaries, 256K/1M capacity, graph/partition invariants,
+read-only cache and ignored future/unselected poisoned slots.
+
+**20/20 native Debug and ASan/UBSan CTests** pass, with leak detection enabled.
+GPU memcheck/racecheck/initcheck pass both suites with zero errors/warnings.
+The local build was refused before spawning a child at 94.125 C; no local CPU
+qualification is claimed. The [receipt](benchmarks/2026-10-02/dgx-attention/verification.json)
+binds six 190-file snapshots, 31 native attempts (27 pass, four retained failures)
+and 147 verified files. Failures identified a missing CUDA include, the K32
+MMA pair order and assembler fusion of normalization with H32; thresholds were
+not relaxed. The diagnostic repeat and all failed source snapshots are retained.
+
+At **16:11:04 UTC**, all 62 recorded owned identities are absent and the same
+lease is free. GPU/platform peaks are 54/68.3 C; minimum sampled MemAvailable is
+10521853952 bytes. The loaded reference remains unchanged. The chunk kernel
+uses 44480 shared bytes versus 24576 in the captured reference; this is a future
+performance concern, not a measured throughput result. No stack/local spills
+are reported by the resource dump.
+
+Next: original-weight attention projection/binding and complete attention layer,
+then PLE, embedding/head and the shared reactive model/state/completion owner.
+MTP, vision, RAM/optional SSD state, full quality and matched performance remain
+required. Synthetic 1M cache addressing is not full-model 1M context support.
+
+
 ## Native Q/K/V preparation and H32/int8 cache writes — 2026-10-02
 
 The [C17 preparation contract](CUDA-ATTENTION-PREP.md) now owns checked projected

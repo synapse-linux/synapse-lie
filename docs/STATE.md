@@ -72,6 +72,15 @@ chain prevents partially valid heads from reaching QSA, but does not itself own
 completion, cancellation retirement or cache commit. No RAM/SSD serialization
 or policy changes are implied by this numerical cache writer.
 
+The [attention reader and output gate](CUDA-ATTENTION.md) keep Q, cache values
+and scales immutable. Selected IDs, partials, planner/chunk/aggregate statuses
+and gated group sums are temporary execution data. A failing plan/chunk row
+suppresses its output; merge/gate numeric rejection is per head and other
+candidates can be dirty. The aggregate downstream gate prevents their use on
+the same stream. Completion plus zero statuses remain mandatory for publication;
+graph replay does not own buffers or roll back/commit a state frontier. No
+change to RAM defaults or optional SSD persistence follows from this reader.
+
 RAM prefix retention is **enabled by default**, with a lazy 4 GiB budget shared
 by consumers of each core instance. HTTP and `synapse-lie-bench --suite core`
 use the same implementation; separate processes do not share a RAM store.

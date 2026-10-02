@@ -73,6 +73,15 @@ normalized/rotary outputs, not int8 quality loss or model logits. Cache extent
 and immutable prefix/suffix checks do not prove full-model memory fit. Device
 status propagation and graph capture imply no measured reactive speedup.
 
+The [attention/gate fixture](CUDA-ATTENTION.md) reports synthetic cache capacity,
+position, row count, bit width, exact compiled-reference comparisons and a
+separate BF16 FP64 maximum error. Its empirical tolerance does not bound model
+logit drift. A 1M capacity case consumes at most 2051 selected keys per row; it
+is not a 1M prompt prefill measurement. CUDA register/shared-memory counts and
+zero spills are resource diagnostics, not completed PP/TG rates or concurrency
+gains. Same-stream status propagation and graph capture add no performance
+claim. Original attention projections and the complete model remain required.
+
 This is a C registry and an Actuator v3 JSON shape, not a JVM or a full Spring
 implementation. The official Actuator reference and Micrometer timer source
 were retrieved; URLs, hashes and timestamps are in local evidence. Default

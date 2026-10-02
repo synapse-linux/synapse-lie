@@ -44,7 +44,10 @@ Its pooling/scoring path now includes text offsets and image-axis rotary history
 with same-stream fault propagation into selection.
 The [Q/K/V preparation](docs/CUDA-ATTENTION-PREP.md) now adds RMS/RoPE and
 H32/int8 cache writes, with the producer status guarding QSA on the device.
-Projection and the complete attention reduction/output path remain work.
+The [native attention and output gate](docs/CUDA-ATTENTION.md) now consume
+selected BF16/int8 cache rows with device fault propagation and no host wait.
+Int8 partials, merged output and gate match the compiled reference; original
+attention projections and complete layer composition remain work.
 LIE has no CUDA model executor yet, and no Spark
 performance parity has been measured.
 

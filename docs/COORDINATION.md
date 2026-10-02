@@ -1,6 +1,26 @@
 # DS4 / synapse-lie coordination
 
 
+## DGX Spark attention/gate window completed — 2026-10-02
+
+The dedicated `.158` assignment admits 31 native attempts, each with a fresh
+preflight and own EX|NB lease: 27 pass, four retained build/numerical failures.
+The final 17 GPU cases, native 20/20 Debug/ASan suites and all memory/race/
+initialization checks pass. Cached reference cubins are copied read-only for
+owned fixture use. No original model payload is read or service/cache changed.
+The local build was separately refused before child launch by thermal preflight
+(94.125 C); all CPU qualification in this increment is native ARM64.
+
+At **16:11:04.123458 UTC**, all 62 recorded supervisor/child identities are
+absent, all six 190-file source snapshots unchanged, and the same lease free.
+All 147 collected files verify by hash. GPU/platform peaks are 54/68.3 C;
+minimum sampled MemAvailable is 10521853952 bytes. The reference remains loaded
+with the same PID/start identity. ACPI, reference coexistence and the 8192 MiB
+admission-estimate limitations remain explicit. No main/Q2 ACK, `.157` action,
+foreign termination, installation, tuning, deployment or publication occurs.
+See the [attention receipt](benchmarks/2026-10-02/dgx-attention/verification.json).
+
+
 ## DGX Spark Q/K/V preparation window completed — 2026-10-02
 
 The dedicated `.158` assignment admitted 34 native attempts, each independently

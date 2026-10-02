@@ -81,6 +81,16 @@ suppresses reads/writes and sets pool bit16 when preparation fails. Existing
 scoring and selection structs/unguarded entry points remain unchanged.
 No completed model execution or serving capability is advertised by these APIs.
 
+The [attention and gate ABIs 1](CUDA-ATTENTION.md) borrow selected cache rows,
+upstream statuses, five-chunk scratch and separate candidate outputs. All used
+spans are aligned/disjoint. The planner guards preparation and selection;
+chunk status is separate from immutable plan status, and the gate consumes the
+completed aggregate attention status. The calls enqueue on one borrowed stream
+without allocation, thread creation, host wait or frontier commit. Successful
+completion and zero device status are required before use; partial failures
+retain every submitted buffer. Executor ABI 2 and provider capabilities remain
+unchanged.
+
 The adapter delegates to Gufo Model/Session. **This is permitted for bootstrap,
 not proof of an autonomous LIE backend.** [BACKEND.md](BACKEND.md) defines the
 subsequent requirement-driven replacement gates. It now links into the optional
