@@ -1,5 +1,9 @@
 # synapse-lie — Local Inference Engine
 
+The native CUDA work now includes an [original-weight attention branch](docs/CUDA-ATTN-BLOCK.md)
+with C17 composition and guarded GPU dependencies; full model integration and
+matched throughput qualification remain in progress.
+
 Primarily C17, initially targeting Qwen3.8 Flash Next on AMD Strix Halo. An
 **explicit embedded Gufo adapter** bootstraps inference; it is subsequently
 refactored toward LIE-owned model/session/memory/execution. Delegation is not

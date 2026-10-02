@@ -1,0 +1,37 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_CUDA_ATTN_BLOCK_H
+#define LIE_CUDA_ATTN_BLOCK_H
+#include "lie/cuda_attn_prep.h"
+#include "lie/cuda_attention.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+#define LIE_CUDA_ATTN_BLOCK_ABI 1u
+enum { LIE_ATTN_BLOCK_PREP=1,LIE_ATTN_BLOCK_INDEX=2,LIE_ATTN_BLOCK_ATTENTION=4,
+       LIE_ATTN_BLOCK_GATE=8,LIE_ATTN_BLOCK_PROJECTION=16 };
+typedef struct {
+    uint32_t abi_version,struct_bytes;
+    lie_cuda_qmm_args input,output;
+    lie_cuda_attn_prep_args prep;
+    lie_cuda_qsa_score_args index;
+    lie_cuda_qsa_select_args selection;
+    lie_cuda_attention_args attention;
+    lie_cuda_attn_gate_args gate;
+    lie_cuda_span status;
+} lie_cuda_attn_block_args;
+/* One sequence's projected attention branch, with fixed Q24/KV2/D256,
+ * index Q4/D128/budget2048/ratio4. Both projections produce BF16, same row
+ * count/mode/stream; output returns input.k columns. Connections are explicit
+ * and validated across every stage; all other used spans must be disjoint.
+ * Prep/index append candidate cache rows; committed prefix is immutable.
+ * Only successful GPU completion and scalar status==0 authorize any use or
+ * publication. Cancellation/partial enqueue failure retains every span.
+ * No allocation, host wait, thread or state-frontier mutation. */
+lie_status lie_cuda_attn_block_validate(const lie_cuda_attn_block_args *,lie_error *);
+lie_status lie_cuda_attn_block_enqueue(const lie_cuda_attn_block_args *,lie_error *);
+/* Input group32 sums already produced by an upstream HC/readout stage. */
+lie_status lie_cuda_attn_block_enqueue_summed(const lie_cuda_attn_block_args *,lie_error *);
+#ifdef __cplusplus
+}
+#endif
+#endif

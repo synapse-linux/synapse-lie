@@ -38,6 +38,13 @@ int main(void) {
     assert(lie_cuda_qmm_partials_validate(&b,1,&s,&e)==LIE_OK && s.split_k==1);
     b.output_f32=0;assert(lie_cuda_qmm_partials_validate(&b,2,&s,&e)==LIE_INVALID);
     b=a;b.mode=LIE_CUDA_QMM_PREFILL;assert(lie_cuda_qmm_partials_validate(&b,2,&s,&e)==LIE_INVALID);
+    lie_cuda_span guard={.data=(void*)0x70000000,.bytes=4};
+    assert(lie_cuda_qmm_guard_validate(&a,guard,&e)==LIE_OK);
+    lie_cuda_span invalid=guard;invalid.bytes=3;assert(lie_cuda_qmm_guard_validate(&a,invalid,&e)==LIE_INVALID);
+    invalid=guard;invalid.data=(void*)0x70000001;assert(lie_cuda_qmm_guard_validate(&a,invalid,&e)==LIE_INVALID);
+    lie_cuda_span used[]={a.x,a.words,a.scales,a.biases,a.sums,a.output};
+    for(unsigned i=0;i<6;++i) { invalid=used[i];invalid.bytes=4;assert(lie_cuda_qmm_guard_validate(&a,invalid,&e)==LIE_INVALID); }
+    b=a;b.mode=LIE_CUDA_QMM_PREFILL;b.sums=(lie_cuda_span){0};assert(lie_cuda_qmm_guard_validate(&b,guard,&e)==LIE_OK);
     puts("CUDA affine32 C contract: PASS (CPU ONLY, NO GPU)");
     return 0;
 }

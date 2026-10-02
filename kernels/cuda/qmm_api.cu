@@ -33,6 +33,14 @@ static lie_status enqueue(const lie_cuda_qmm_args *a, lie_error *e,bool ready) {
 }
 extern "C" lie_status lie_cuda_qmm_enqueue(const lie_cuda_qmm_args *a,lie_error *e) { return enqueue(a,e,false); }
 extern "C" lie_status lie_cuda_qmm_enqueue_summed(const lie_cuda_qmm_args *a,lie_error *e) { return enqueue(a,e,true); }
+extern "C" lie_status lie_cuda_qmm_guarded_enqueue_summed(const lie_cuda_qmm_args *a,lie_cuda_span guard,lie_error *e) {
+    lie_status st=lie_cuda_qmm_guard_validate(a,guard,e);if (st!=LIE_OK) return st;
+    lie_cuda_qmm_sizes s;lie_cuda_qmm_plan(a,&s,e);const unsigned *status=(const unsigned*)guard.data;
+    cudaError_t r=a->mode?lie_qmm_prefill_guarded_launch(*a,s,status):lie_qmm_decode_guarded_launch(*a,s,status);
+    if (r==cudaSuccess) return LIE_OK;
+    if (e) std::snprintf(e->message,sizeof(e->message),"CUDA guarded affine32 enqueue failed: %s; drain stream",cudaGetErrorString(r));
+    return LIE_BACKEND_FAILED;
+}
 extern "C" lie_status lie_cuda_qmm_partials_enqueue(const lie_cuda_qmm_args *a,uint32_t parts,lie_error *e) {
     lie_cuda_qmm_sizes sizes;lie_status s=lie_cuda_qmm_partials_validate(a,parts,&sizes,e);if (s!=LIE_OK) return s;
     cudaError_t r=lie_qmm_partials_launch(*a,sizes);

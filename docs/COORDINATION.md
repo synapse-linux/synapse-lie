@@ -1,5 +1,24 @@
 # DS4 / synapse-lie coordination
 
+## DGX Spark original attention-branch window completed — 2026-10-02
+
+The dedicated `.158` assignment admits 50 sequential native arms, each with
+fresh preflight and the own EX|NB lease. Forty-nine pass; one test-oracle exit 2
+is retained and corrected without a production change. Twelve original-weight
+branch cases, 22/22 native Debug/ASan suites and all GPU memory/race/initialization
+checks pass. Per original arm, reads are limited to 32155136 attention payload
+bytes and 983040 norm-calibration bytes. Existing reference cubins are reused
+read only by the owned fixture; the source checkpoint and service are preserved.
+
+Postflight at **16:58:27.253425 UTC** finds all 100 recorded supervisor/child
+identities absent, all three source capsules unchanged and the same lease free.
+All 211 collected files verify by hash. GPU/platform peaks are 56/75.9 C;
+minimum sampled MemAvailable is 11162796032 bytes. The loaded reference's
+admitted identity remains present. ACPI, reference coexistence and 8192 MiB
+admission-estimate limitations remain explicit. No main/Q2 ACK, `.157` action,
+foreign termination, installation, tuning, deployment or publication occurs.
+See the [attention-branch receipt](benchmarks/2026-10-02/dgx-attn-block/verification.json).
+
 
 ## DGX Spark attention/gate window completed — 2026-10-02
 

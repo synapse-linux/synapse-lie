@@ -55,6 +55,14 @@ static lie_status validate_spans(const lie_cuda_qmm_args *a,const lie_cuda_qmm_s
 lie_status lie_cuda_qmm_validate(const lie_cuda_qmm_args *a,lie_cuda_qmm_sizes *out,lie_error *e) {
     lie_status s=lie_cuda_qmm_plan(a,out,e);return s==LIE_OK?validate_spans(a,out,e):s;
 }
+lie_status lie_cuda_qmm_guard_validate(const lie_cuda_qmm_args *a,lie_cuda_span guard,lie_error *e) {
+    lie_cuda_qmm_sizes s;lie_status r=lie_cuda_qmm_validate(a,&s,e);if (r!=LIE_OK) return r;
+    if (!span(guard,4,4)) return invalid(e,"Invalid CUDA affine32 upstream status");
+    const lie_cuda_span p[]={a->x,a->words,a->scales,a->biases,a->sums,a->output};
+    const uint64_t n[]={s.input_bytes,s.words_bytes,s.parameter_bytes,s.parameter_bytes,s.sums_bytes,s.output_bytes};
+    for (unsigned i=0;i<6;++i) if (overlap(guard,4,p[i],n[i])) return invalid(e,"CUDA affine32 upstream status overlaps operands");
+    return LIE_OK;
+}
 lie_status lie_cuda_qmm_partials_validate(const lie_cuda_qmm_args *a,uint32_t parts,lie_cuda_qmm_sizes *out,lie_error *e) {
     lie_status s=lie_cuda_qmm_plan(a,out,e);if (s!=LIE_OK) return s;
     if (a->mode || !a->output_f32 || !parts || parts>32 || (parts&(parts-1)) || (a->k/32)%parts)

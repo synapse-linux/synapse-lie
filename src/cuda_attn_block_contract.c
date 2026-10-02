@@ -1,0 +1,49 @@
+/* SPDX-License-Identifier: MIT */
+#include "lie/cuda_attn_block.h"
+#include <stdio.h>
+static lie_status bad(lie_error *e,const char *m) { if (e) snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID; }
+lie_status lie_cuda_attn_block_validate(const lie_cuda_attn_block_args *a,lie_error *e) {
+    if (!a || a->abi_version!=LIE_CUDA_ATTN_BLOCK_ABI || a->struct_bytes!=sizeof(*a)) return bad(e,"Invalid attention block ABI");
+    const lie_cuda_attn_prep_args *p=&a->prep;const lie_cuda_qsa_score_args *q=&a->index;const lie_cuda_qsa_select_args *s=&a->selection;
+    const lie_cuda_attention_args *t=&a->attention;const lie_cuda_attn_gate_args *g=&a->gate;const lie_cuda_qmm_args *in=&a->input,*out=&a->output;
+    lie_cuda_attn_prep_sizes ps;lie_status r=lie_cuda_attn_prep_validate(p,&ps,e);if (r!=LIE_OK) return r;
+    lie_cuda_qsa_score_sizes qs;r=lie_cuda_qsa_score_validate(q,&qs,e);if (r!=LIE_OK) return r;
+    lie_cuda_qsa_select_sizes ss;r=lie_cuda_qsa_select_validate(s,&ss,e);if (r!=LIE_OK) return r;
+    lie_cuda_attention_sizes ts;r=lie_cuda_attention_validate(t,&ts,e);if (r!=LIE_OK) return r;
+    lie_cuda_attn_gate_sizes gs;r=lie_cuda_attn_gate_validate(g,&gs,e);if (r!=LIE_OK) return r;
+    lie_cuda_qmm_sizes si,so;r=lie_cuda_qmm_validate(in,&si,e);if (r!=LIE_OK) return r;r=lie_cuda_qmm_validate(out,&so,e);if (r!=LIE_OK) return r;
+    if (p->rows!=q->rows || p->rows!=s->rows || p->rows!=t->rows || p->rows!=g->rows || p->rows!=in->m || p->rows!=out->m ||
+        p->capacity!=q->capacity || p->capacity!=s->capacity || p->capacity!=t->capacity || p->context!=q->context || p->context!=s->context || p->context!=t->context ||
+        p->stream!=q->stream || p->stream!=s->stream || p->stream!=t->stream || p->stream!=g->stream || p->stream!=in->stream || p->stream!=out->stream ||
+        p->epsilon!=q->epsilon || p->rope_mode!=q->rope_mode || p->section_h!=q->section_h || p->section_w!=q->section_w || p->bits!=t->bits ||
+        q->budget!=2048 || s->budget!=2048 || s->ratio!=4 || in->mode!=out->mode || in->k>1048576 || in->n!=13952 || out->k!=6144 ||
+        out->n!=in->k || out->input_stride!=6144 || in->output_f32 || out->output_f32)
+        return bad(e,"Attention block geometry, mode or streams differ");
+    if (in->output.data!=p->projected.data || out->x.data!=g->out.data || out->sums.data!=g->sums.data ||
+        q->position.data!=p->position.data || s->position.data!=p->position.data || t->position.data!=p->position.data ||
+        q->keys.data!=p->index_keys.data || q->queries.data!=p->iq.data || q->inv_freq.data!=p->inv_freq.data || q->rope.data!=p->rope.data || q->delta.data!=p->delta.data ||
+        s->scores.data!=q->scores.data || t->q.data!=p->q.data || t->k.data!=p->k.data || t->v.data!=p->v.data ||
+        t->k_scales.data!=p->k_scales.data || t->v_scales.data!=p->v_scales.data || t->prep_status.data!=p->status.data ||
+        t->ids.data!=s->ids.data || t->counts.data!=s->counts.data || t->sparse.data!=s->sparse.data || t->selection_status.data!=s->status.data ||
+        g->input.data!=t->out.data || g->projected.data!=p->projected.data || g->upstream_status.data!=t->status.data)
+        return bad(e,"Attention block stage connections differ");
+    r=lie_cuda_qsa_score_guard_validate(q,p->status,e);if (r!=LIE_OK) return r;
+    r=lie_cuda_qsa_select_guard_validate(s,q->pool_status,q->row_status,e);if (r!=LIE_OK) return r;
+    r=lie_cuda_qmm_guard_validate(out,g->status,e);if (r!=LIE_OK) return r;
+    uintptr_t flag=(uintptr_t)a->status.data;
+    if (!flag || flag%4 || a->status.bytes<4 || flag>UINTPTR_MAX-4) return bad(e,"Invalid attention block status span");
+    const lie_cuda_span spans[]={p->position,p->projected,p->q_scale,p->k_scale,p->i_scale,p->inv_freq,p->rope,p->delta,p->q,p->k,p->v,p->k_scales,p->v_scales,p->iq,p->index_keys,p->status,
+        q->pooled,q->scale,q->scores,q->pool_status,q->row_status,s->ids,s->counts,s->sparse,s->status,
+        t->partial_o,t->partial_m,t->partial_l,t->out,t->plan_status,t->chunk_status,t->status,g->out,g->sums,g->status,
+        in->x,in->words,in->scales,in->biases,in->sums,out->words,out->scales,out->biases,out->output,a->status};
+    const uint64_t n[]={ps.position,ps.projected,ps.q_scale,ps.k_scale,ps.i_scale,ps.inv_freq,ps.rope,ps.delta,ps.q,ps.k,ps.v,ps.k_scales,ps.v_scales,ps.iq,ps.index_keys,ps.status,
+        qs.pooled,qs.scale,qs.scores,qs.pool_status,qs.row_status,ss.ids,ss.counts,ss.sparse,ss.status,
+        ts.partial_o,ts.partial_m,ts.partial_l,ts.out,ts.plan_status,ts.chunk_status,ts.status,gs.out,gs.sums,gs.status,
+        si.input_bytes,si.words_bytes,si.parameter_bytes,si.parameter_bytes,si.sums_bytes,so.words_bytes,so.parameter_bytes,so.parameter_bytes,so.output_bytes,4};
+    _Static_assert(sizeof(spans)/sizeof(*spans)==45 && sizeof(n)/sizeof(*n)==45,"Canonical attention block span count");
+    for (unsigned i=0;i<45;++i) for (unsigned j=0;j<i;++j) {
+        uintptr_t x=(uintptr_t)spans[i].data,y=(uintptr_t)spans[j].data;
+        if (n[i] && n[j] && x<y+n[j] && y<x+n[i]) return bad(e,"Attention block canonical spans overlap");
+    }
+    return LIE_OK;
+}

@@ -1,5 +1,39 @@
 # Isolated OpenAI reactive API increment
 
+## Original-weight native attention branch — 2026-10-02
+
+The [C17 attention branch](CUDA-ATTN-BLOCK.md) now binds the original layer-3
+matrices and norms, preserves affine4 quantization and submits both projections,
+preparation, QSA, attention, gate and final candidate check on one borrowed
+stream. All 45 canonical spans and connections are checked before enqueue.
+The reusable qmm guard suppresses all operand reads/output writes on an upstream
+fault; the output projection reuses the gate's group sums. No new thread, host
+wait, allocation or state-frontier commit is introduced.
+
+All **12 original-weight GPU cases** pass: PP/TG, 1/7/33 rows, dense/sparse
+history. Six captured intermediate reference kernels, an independent selection
+oracle and GPU FP64 projection envelopes qualify the numerical chain. Exact
+partition/graph results, unchanged committed cache prefix, fault propagation and
+same-graph recovery pass. Inputs/history remain synthetic; this is a branch
+qualification, not complete model generation or performance.
+
+**22/22 native Debug and ASan/UBSan CTests** pass with leak detection. GPU
+memcheck/racecheck/initcheck pass both 33-row modes/history cases and all 30 qmm
+guard cases with zero errors/warnings. The [receipt](benchmarks/2026-10-02/dgx-attn-block/verification.json)
+retains 50 native arms, including one corrected test-oracle failure, three source
+capsules and 211 verified files. No production arithmetic changed after that
+failure; the test now preserves producer sums instead of recomputing them.
+
+At 16:58:27 UTC all 100 recorded owned identities are absent and the same lease
+is free. GPU/platform peaks are 56/75.9 C; minimum sampled MemAvailable is
+11162796032 bytes. The loaded reference is preserved. Each original case reads
+32155136 branch bytes plus 983040 norm-calibration bytes, not the full checkpoint.
+
+Next: complete the attention layer with HC/MoE, then PLE, embedding/head and the
+shared C reactive model/state/completion owner. MTP, vision, RAM/optional SSD
+state, full quality and matched performance remain required. Enqueue ordering
+alone does not establish reactive throughput gains or full-model 1M support.
+
 
 ## Native selected-key attention and gate — 2026-10-02
 

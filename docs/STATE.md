@@ -1,5 +1,12 @@
 # C17 prefix state and RAM cache
 
+The [original-weight attention branch](CUDA-ATTN-BLOCK.md) appends candidate
+KV/raw-index rows and newly complete pooled blocks while preserving the
+committed prefix. It changes no token frontier and performs no rollback.
+Completion plus zero aggregate status is required before publication; cancelled
+or failed submissions retain all buffers until drained. This is not yet a CUDA
+model session format or RAM/SSD serialization implementation.
+
 The DGX fork's [weight-input library](WEIGHTS.md) reads immutable model tensors;
 its affine4 packing is not a KV/prefix-state representation. State ABI 1 and
 the cache defaults below are unchanged. PLE file access remains separate from

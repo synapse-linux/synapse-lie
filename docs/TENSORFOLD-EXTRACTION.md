@@ -165,9 +165,11 @@ image rotary history. Their fault words feed guarded selection on the same
 stream. [Q/K/V preparation](CUDA-ATTENTION-PREP.md) now supports BF16/int8 candidate
 caches, H32 and all rotary modes. [Native attention/gating](CUDA-ATTENTION.md)
 now reads selected BF16/int8 keys, preserves the compiled softmax/MMA/H32
-arithmetic and propagates faults without a host wait. Original-weight attention
-projections and complete layer composition remain work;
-no model context or speed claim follows.
+arithmetic and propagates faults without a host wait. The [original-weight
+attention branch](CUDA-ATTN-BLOCK.md) now binds both projections and four norms,
+composes the entire branch from C17 and suppresses output projection on upstream
+failure. HC/MoE layer composition remains work; no model context or speed claim
+follows.
 
 ### CUDA kernels and arithmetic identity
 
@@ -257,8 +259,10 @@ attention/MLP HC and the final mixer. The [first linear layer](CUDA-LINEAR-LAYER
 now connects both HCs, projected DeltaNet and all 513 MoE entries with C17
 orchestration, shared sums and deferred combination. Original-weight PP/TG
 composition, chunk/graph and candidate-fault checks pass on synthetic inputs.
-The reference's fused small-row HC path remains a performance gate. Attention
-reduction/output, PLE and the complete model/reactive owner are still required.
+The [original-weight attention branch](CUDA-ATTN-BLOCK.md) now connects its
+projections and complete int8 QSA path on one stream. The reference's fused
+small-row HC path remains a performance gate. Complete attention-layer HC/MoE
+composition, PLE and the model/reactive owner are still required.
 
 1. **Same-format input and numerical primitive**: bounded C17 Safetensors/model
    metadata and affine32 loader/packing; C CUDA boundary; one raw-pointer qmm

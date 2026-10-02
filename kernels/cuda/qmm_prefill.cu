@@ -36,11 +36,12 @@ __device__ __forceinline__ uint32_t fma2(uint32_t a, uint32_t b, uint32_t c) {
     return d;
 }
 
-template <int GS, int BM, int BN, int WM, int WN, int STAGES, bool F32>
+template <int GS, int BM, int BN, int WM, int WN, int STAGES, bool F32, bool GUARDED=false>
 __global__ void __launch_bounds__(WM * WN * 32) prefill_kernel(
         const __nv_bfloat16* __restrict__ x, const uint32_t* __restrict__ w, const __nv_bfloat16* __restrict__ scales,
         const __nv_bfloat16* __restrict__ biases, void* __restrict__ out, int M, int N, int K, int npad, int ldx,
-        int group) {
+        int group, const unsigned *guard) {
+    if constexpr (GUARDED) { if (*guard) return; }
     using T = Tile<GS, BM, BN, WM, WN, STAGES>;
     extern __shared__ __align__(128) unsigned char buf[];
     const int tid = threadIdx.x, lane = tid & 31, warp = tid >> 5;
@@ -151,10 +152,10 @@ __global__ void __launch_bounds__(WM * WN * 32) prefill_kernel(
         }
 }
 
-template <int BM,int BN,int WM,int WN,int STAGES,bool F32>
-cudaError_t launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s) {
+template <int BM,int BN,int WM,int WN,int STAGES,bool F32,bool GUARDED=false>
+cudaError_t launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,const unsigned *guard=nullptr) {
     using T=Tile<32,BM,BN,WM,WN,STAGES>;
-    auto kernel=prefill_kernel<32,BM,BN,WM,WN,STAGES,F32>;
+    auto kernel=prefill_kernel<32,BM,BN,WM,WN,STAGES,F32,GUARDED>;
     cudaError_t result=cudaFuncSetAttribute(kernel,cudaFuncAttributeMaxDynamicSharedMemorySize,T::SMEM);
     if (result!=cudaSuccess) return result;
     const int M=a.m,N=a.n,K=a.k;
@@ -163,20 +164,24 @@ cudaError_t launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s) {
     kernel<<<row_tiles*((N+BN-1)/BN),T::THREADS,T::SMEM,static_cast<cudaStream_t>(a.stream)>>>(
         static_cast<const __nv_bfloat16*>(a.x.data),static_cast<const uint32_t*>(a.words.data),
         static_cast<const __nv_bfloat16*>(a.scales.data),static_cast<const __nv_bfloat16*>(a.biases.data),
-        a.output.data,M,N,K,static_cast<int>(s.padded_n),static_cast<int>(a.input_stride),group);
+        a.output.data,M,N,K,static_cast<int>(s.padded_n),static_cast<int>(a.input_stride),group,guard);
     return cudaGetLastError();
 }
-template <bool F32>
-cudaError_t dispatch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s) {
+template <bool F32, bool GUARDED=false>
+cudaError_t dispatch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,const unsigned *guard=nullptr) {
     switch (a.tile) {
-    case 0:return launch<128,128,2,4,3,F32>(a,s);
-    case 1:return launch<64,128,1,4,4,F32>(a,s);
-    case 2:return launch<128,64,2,2,4,F32>(a,s);
-    case 3:return launch<64,64,1,4,4,F32>(a,s);
-    default:return launch<128,128,2,4,4,F32>(a,s);
+    case 0:return launch<128,128,2,4,3,F32,GUARDED>(a,s,guard);
+    case 1:return launch<64,128,1,4,4,F32,GUARDED>(a,s,guard);
+    case 2:return launch<128,64,2,2,4,F32,GUARDED>(a,s,guard);
+    case 3:return launch<64,64,1,4,4,F32,GUARDED>(a,s,guard);
+    default:return launch<128,128,2,4,4,F32,GUARDED>(a,s,guard);
     }
 }
 } // namespace
 cudaError_t lie_qmm_prefill_launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s) {
     return a.output_f32?dispatch<true>(a,s):dispatch<false>(a,s);
+}
+
+cudaError_t lie_qmm_prefill_guarded_launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,const unsigned *guard) {
+    return a.output_f32?dispatch<true,true>(a,s,guard):dispatch<false,true>(a,s,guard);
 }

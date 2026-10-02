@@ -1,5 +1,12 @@
 # Experimental transitional execution ABI 2
 
+The additive [attention-block ABI 1](CUDA-ATTN-BLOCK.md) validates and submits
+both affine4 projections, preparation, QSA, attention, gate and final candidate
+check from C17. Its scalar status is valid only after device completion; it
+adds no executor capability. A guarded qmm entry suppresses operand reads and
+output writes on a nonzero immutable device status. The weight-binding handle
+borrows the index and requires an explicit checkpoint norm convention.
+
 The DGX Spark fork makes no executor ABI change. The additive
 [`lie_weights` input API](WEIGHTS.md) owns bounded shard metadata/FD reads and
 affine4 byte staging. It now owns a complete checkpoint index, pinned directory

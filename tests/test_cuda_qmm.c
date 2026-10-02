@@ -65,6 +65,8 @@ static void run(unsigned m,unsigned n,unsigned k,cudaStream_t stream,unsigned *c
         .input_stride=stride,.stream=stream,.x=dx,.words={weights.data,frag.words_bytes},
         .scales={(unsigned char *)weights.data+frag.scales_offset,frag.biases_offset-frag.scales_offset},
         .biases={(unsigned char *)weights.data+frag.biases_offset,frag.bytes-frag.biases_offset},.sums=sums,.output=dy};
+    lie_cuda_span gate=device(4),uninit_weights=device(frag.bytes),uninit_x=device(input_bytes),uninit_sums=device(sums.bytes);
+    CUDA(cudaMemset(gate.data,0,4));
     for (unsigned mode=0;mode<2;++mode) for (unsigned tile=0;tile<(mode?5:1);++tile) {
         a.mode=mode;a.tile=tile;a.output_f32=1;
         lie_cuda_qmm_sizes sizes;CHECK(lie_cuda_qmm_plan(&a,&sizes,&error)==LIE_OK);
@@ -83,9 +85,25 @@ static void run(unsigned m,unsigned n,unsigned k,cudaStream_t stream,unsigned *c
                 fprintf(stderr,"Mismatch row=%u column=%u got=%.9g expected=%.9g\n",r,c,got,want);exit(4);
             }
         }
+        CUDA(cudaMemset(dy.data,0xa5,dy.bytes));
+        CHECK(lie_cuda_qmm_guarded_enqueue_summed(&a,gate,&error)==LIE_OK);CUDA(cudaStreamSynchronize(stream));
+        float *guarded=malloc(count*4);CHECK(guarded);CUDA(cudaMemcpy(guarded,dy.data,count*4,cudaMemcpyDeviceToHost));CHECK(!memcmp(guarded,out,count*4));free(guarded);
         a.output_f32=0;CHECK(lie_cuda_qmm_enqueue(&a,&error)==LIE_OK);CUDA(cudaStreamSynchronize(stream));
         CUDA(cudaMemcpy(bits,dy.data,count*2,cudaMemcpyDeviceToHost));
         for (size_t i=0;i<count;++i) CHECK(bits[i]==bf16(out[i]));
+        CUDA(cudaMemset(dy.data,0xa5,dy.bytes));CHECK(lie_cuda_qmm_guarded_enqueue_summed(&a,gate,&error)==LIE_OK);CUDA(cudaStreamSynchronize(stream));
+        uint16_t *gbits=malloc(count*2);CHECK(gbits);CUDA(cudaMemcpy(gbits,dy.data,count*2,cudaMemcpyDeviceToHost));CHECK(!memcmp(gbits,bits,count*2));free(gbits);
+        /* Nonzero immutable guard suppresses even uninitialized operand reads. */
+        unsigned stop=1;CUDA(cudaMemcpy(gate.data,&stop,4,cudaMemcpyHostToDevice));lie_cuda_qmm_args blocked=a;
+        blocked.x=uninit_x;blocked.sums=uninit_sums;blocked.words.data=uninit_weights.data;
+        blocked.scales.data=(char*)uninit_weights.data+frag.scales_offset;blocked.biases.data=(char*)uninit_weights.data+frag.biases_offset;
+        for(unsigned format=0;format<2;++format) {
+            blocked.output_f32=format;CUDA(cudaMemset(dy.data,0xa5,dy.bytes));CHECK(lie_cuda_qmm_guarded_enqueue_summed(&blocked,gate,&error)==LIE_OK);CUDA(cudaStreamSynchronize(stream));
+            unsigned char *untouched=malloc(dy.bytes);CHECK(untouched);CUDA(cudaMemcpy(untouched,dy.data,dy.bytes,cudaMemcpyDeviceToHost));
+            for(size_t i=0;i<dy.bytes;++i) CHECK(untouched[i]==0xa5);
+            free(untouched);
+        }
+        CUDA(cudaMemset(gate.data,0,4));
         a.output_f32=1;
         // Batch/row-tile changes must preserve each row's exact FP32 bits.
         unsigned row=m/2;a.m=1;
@@ -94,10 +112,11 @@ static void run(unsigned m,unsigned n,unsigned k,cudaStream_t stream,unsigned *c
         CUDA(cudaMemcpy(single,dy.data,n*4,cudaMemcpyDeviceToHost));CHECK(!memcmp(single,out+(size_t)row*n,n*4));
         a.m=m;a.x=dx;
         ++*cases;
-        printf("{\"m\":%u,\"n\":%u,\"k\":%u,\"mode\":%u,\"tile\":%u,\"split_k\":%u,\"max_error\":%.9g,\"row_exact\":true}\n",m,n,k,mode,tile,sizes.split_k,max_error);
+        printf("{\"m\":%u,\"n\":%u,\"k\":%u,\"mode\":%u,\"tile\":%u,\"split_k\":%u,\"max_error\":%.9g,\"row_exact\":true,\"guard_exact\":true,\"guard_suppresses_reads\":true}\n",m,n,k,mode,tile,sizes.split_k,max_error);
     }
     lie_cuda_qmm_args bad=a;bad.words.bytes=0;
     CHECK(lie_cuda_qmm_enqueue(&bad,&error)==LIE_INVALID);
+    CUDA(cudaFree(gate.data));CUDA(cudaFree(uninit_weights.data));CUDA(cudaFree(uninit_x.data));CUDA(cudaFree(uninit_sums.data));
     CUDA(cudaFree(sums.data));CUDA(cudaFree(dy.data));CUDA(cudaFree(dx.data));CUDA(cudaFree(weights.data));
     free(single);free(out);free(bits);free(x);free(packed);free(w);
 }

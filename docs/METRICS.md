@@ -1,5 +1,12 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The [attention-block qualification](CUDA-ATTN-BLOCK.md) reports projection
+FP64 bound ratios, nonzero amplitudes, reference equality and fault/replay
+invariants. These are original-weight branch checks with synthetic activations
+and history, not tokens/s, full-model quality, context support or reactive gains.
+Its enqueue calls create no additional inference threads; CUDA CTA counts are
+not host-thread concurrency metrics.
+
 The [DGX Spark/TensorFold audit](TENSORFOLD-EXTRACTION.md) and
 [C17 weight-input library](WEIGHTS.md) do not change this
 implemented schema. Future PLE read/staging/overlap and MTP draft/accept counters

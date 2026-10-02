@@ -117,3 +117,20 @@ pinned through completion. The original enqueue entry point still computes its
 own sums. [The projected DeltaNet branch](CUDA-GDN-BLOCK.md) qualifies reuse
 against exact recomputation on original weights and reruns all 30 synthetic
 qmm cases. No full-model speedup is inferred from the removed kernel.
+
+## Guarded producer-sum entry
+
+`lie_cuda_qmm_guarded_enqueue_summed` adds an immutable device U32 guard,
+aligned to four bytes and disjoint from all used operand/output spans. It
+preserves the ordinary summed entry's producer-sum contract and does not reset
+the guard. A nonzero value suppresses every operand read and output write,
+including all CTAs of a decode cluster, before any cluster barrier. The caller
+retains the guard and every other allocation through completion. Enqueue success
+is not completion or permission to consume an output skipped by the guard.
+
+Separate compile-time instantiations preserve the existing unguarded entry.
+The [attention-branch campaign](CUDA-ATTN-BLOCK.md) checks exact zero-guard output,
+unchanged nonzero-guard output and no reads from uninitialized guarded operands
+under memcheck, racecheck and initcheck, across the 30 existing shape/tile cases
+and both BF16/F32 outputs. No guard overhead or full-model throughput claim is
+made from those correctness results.
