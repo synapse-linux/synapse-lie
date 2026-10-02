@@ -29,6 +29,10 @@ typedef struct {
 lie_status lie_cuda_qmm_plan(const lie_cuda_qmm_args *, lie_cuda_qmm_sizes *, lie_error *);
 lie_status lie_cuda_qmm_validate(const lie_cuda_qmm_args *, lie_cuda_qmm_sizes *, lie_error *);
 lie_status lie_cuda_qmm_enqueue(const lie_cuda_qmm_args *, lie_error *);
+/* Decode variant borrowing precomputed F32 group32 sums from an upstream
+ * stage. It never rewrites sums; their values/row identity are caller-owned.
+ * Prefill has no sums operand and otherwise behaves identically to enqueue. */
+lie_status lie_cuda_qmm_enqueue_summed(const lie_cuda_qmm_args *, lie_error *);
 #ifdef __cplusplus
 }
 #endif

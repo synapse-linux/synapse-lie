@@ -48,6 +48,11 @@ The C17 orchestration/validation, direct single-chain window binding and candida
 convolution-tail management are LIE-owned. Numerical kernels keep explicit
 rounding order and the upstream no-FMA-contraction setting. See the
 [DeltaNet contract and qualification](../docs/CUDA-GDN.md).
+The C Qwen DeltaNet weight binding follows tensor naming/order and shape facts
+from the audited family `weights.py` and `forward.py`; it uses first-party
+bounded stack reads and exact parameter-bit expansion. The C17 projected block
+and independent FP64 projection oracle are first-party. Numerical qmm/GDN
+kernels keep their previously recorded ancestry.
 The external Vontra model remains under its own Qwen Community License terms;
 container/NVIDIA dependencies retain their terms. See
 [the extraction audit](../docs/TENSORFOLD-EXTRACTION.md).

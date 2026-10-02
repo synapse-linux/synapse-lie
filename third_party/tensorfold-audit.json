@@ -218,9 +218,10 @@
     }
   ],
   "runtime_copy_scope": "Opt-in CUDA numerical library only; no TensorFold serving runtime",
-  "gpu_execution_scope": "Synthetic GB10 dense/grouped-expert operators and complete original-weight first-layer MoE branch with synthetic activations; not full-model inference/performance; synthetic DeltaNet front/recurrence/back and accepted-prefix state reconstruction",
+  "gpu_execution_scope": "Synthetic GB10 dense/grouped-expert operators and complete original-weight first-layer MoE branch with synthetic activations; not full-model inference/performance; synthetic DeltaNet front/recurrence/back and accepted-prefix state reconstruction; original-weight complete first-layer DeltaNet branch with synthetic activations and states",
   "verification": "docs/benchmarks/2026-10-02/dgx-cuda/verification.json",
   "expert_verification": "docs/benchmarks/2026-10-02/dgx-experts/verification.json",
   "moe_verification": "docs/benchmarks/2026-10-02/dgx-moe/verification.json",
-  "gdn_verification": "docs/benchmarks/2026-10-02/dgx-gdn/verification.json"
+  "gdn_verification": "docs/benchmarks/2026-10-02/dgx-gdn/verification.json",
+  "gdn_block_verification": "docs/benchmarks/2026-10-02/dgx-gdn-block/verification.json"
 }

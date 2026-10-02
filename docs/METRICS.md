@@ -27,6 +27,12 @@ reference. Its tolerances are empirical test thresholds, not mathematical error
 bounds. Saved or replayed draft rows are not committed output tokens. No PP/TG
 rate, reactive speedup or original-weight model-quality score is inferred.
 
+The [original-weight DeltaNet branch](CUDA-GDN-BLOCK.md) adds per-projection
+FP64 error/bound ratios and nonzero amplitude diagnostics. GDN state/output
+ratios retain their distinct empirical tolerances. Payload bytes count original
+reads (36280768 per arm), not total GPU residency or context tokens. Avoiding a
+redundant sum kernel does not itself establish a serving throughput gain.
+
 This is a C registry and an Actuator v3 JSON shape, not a JVM or a full Spring
 implementation. The official Actuator reference and Micrometer timer source
 were retrieved; URLs, hashes and timestamps are in local evidence. Default

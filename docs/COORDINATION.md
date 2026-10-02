@@ -1,5 +1,22 @@
 # DS4 / synapse-lie coordination
 
+## DGX Spark projected DeltaNet window completed — 2026-10-02
+
+Under the dedicated `.158` assignment, 27 sequential native arms independently
+acquired the own EX|NB lease with fresh host/GPU/client/memory/thermal admission.
+All exit 0. Original-weight arms read 36280768 payload bytes each, from the
+immutable layer-zero DeltaNet matrices and parameters. Ordinary admission budgets
+are 4096 MiB and the instrumented/core campaign uses 8192 MiB; these are estimates,
+not reservations or process memory limits. There is no full-model load.
+
+Postflight at **11:25:21.967325 UTC** verifies all 54 recorded supervisor/child
+identities absent, two 138-file capsules unchanged and the same lease free. All
+112 collected evidence files verify by hash. GPU/platform peaks are 53/72.3 C;
+minimum sampled MemAvailable is 9422884864 bytes, with ACPI sensor limitations.
+The reference's admitted PID/start identity remains present. No `.157` work,
+foreign termination, install, tuning, deployment or publication occurred. See
+[the projected DeltaNet receipt](benchmarks/2026-10-02/dgx-gdn-block/verification.json).
+
 ## DGX Spark DeltaNet window completed — 2026-10-02
 
 The dedicated `.158` assignment admitted this fork's own native DeltaNet work

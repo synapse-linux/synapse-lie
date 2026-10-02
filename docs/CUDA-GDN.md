@@ -2,8 +2,9 @@
 
 The optional `lie_cuda_gdn` library composes one sequence's DeltaNet operations
 through a C17 API. It is a selected numerical port, not a Qwen model executor.
-Input/output projections, hyper-connections, the complete model graph, MTP
-sampling and the shared-owner completion integration remain separate work.
+The subsequent [original-weight branch](CUDA-GDN-BLOCK.md) now binds and
+composes its input/output projections. Hyper-connections, the complete model
+graph, MTP sampling and shared-owner completion integration remain separate work.
 
 ## Execution and numerical contract
 
@@ -83,8 +84,9 @@ GPU/platform peaks are 51/64.3 C. Minimum sampled MemAvailable in racecheck
 was 937652224 bytes, so the 2048 MiB admission estimate must not be reused as
 a sizing guarantee for larger instrumented tests. Reference TensorFold remained
 loaded; this is not a clean performance campaign.
-Original-parameter/projection integration and a complete first layer are still
-required before extending these claims to original-weight inference.
+The subsequent [branch campaign](CUDA-GDN-BLOCK.md) extends qualification to
+original parameters and both projections. A complete first layer and model
+quality/performance remain separate gates.
 
 ## Provenance
 

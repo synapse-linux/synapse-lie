@@ -62,6 +62,36 @@ lie_status lie_affine4_bind_plane(lie_weight_file *wf,size_t wi,lie_weight_file 
 void lie_affine4_close(lie_affine4 **a) { if (a) { free(*a); *a=NULL; } }
 uint32_t lie_affine4_rows(const lie_affine4 *a) { return a?a->rows:0; }
 uint32_t lie_affine4_columns(const lie_affine4 *a) { return a?a->columns:0; }
+lie_status lie_affine4_stack_plan(const lie_affine4 *const *a,size_t count,lie_affine4_layout *out,lie_error *e) {
+    if (!a || !count || count>64 || !out || !a[0]) return fail(e,LIE_INVALID,"Invalid affine4 stack");
+    uint64_t rows=0;uint32_t k=a[0]->columns;
+    for (size_t i=0;i<count;++i) {
+        if (!a[i] || a[i]->columns!=k) return fail(e,LIE_INVALID,"Affine4 stack widths differ");
+        rows+=a[i]->rows;
+    }
+    if (rows>UINT32_MAX-127) return fail(e,LIE_RESOURCE_LIMIT,"Affine4 stack has too many rows");
+    return lie_affine4_plan((uint32_t)rows,k,0,out,e);
+}
+lie_status lie_affine4_stack_read(const lie_affine4 *const *a,size_t count,void *out,size_t bytes,lie_error *e) {
+    lie_affine4_layout l;lie_status s=lie_affine4_stack_plan(a,count,&l,e);if (s!=LIE_OK) return s;
+    if (!out || l.bytes>UINTPTR_MAX-(uintptr_t)out) return fail(e,LIE_INVALID,"Invalid affine4 stack destination");
+    if (bytes<l.bytes) return fail(e,LIE_BUFFER_SMALL,"Affine4 stack destination is too small");
+    const size_t offsets[]={0,l.scales_offset,l.biases_offset};size_t row0=0;
+    for (size_t i=0;i<count;++i) {
+        for (unsigned j=0;j<3;++j) {
+            size_t rb=l.columns/(j?16:2);
+            s=lie_weight_read(a[i]->files[j],a[i]->indices[j],a[i]->first_row*rb,
+                (unsigned char*)out+offsets[j]+row0*rb,(size_t)a[i]->rows*rb,e);
+            if (s!=LIE_OK) return s;
+        }
+        row0+=a[i]->rows;
+    }
+    /* A shard used by an earlier matrix may change during a later read. */
+    for (size_t i=0;i<count;++i) for (unsigned j=0;j<3;++j) {
+        s=lie_weight_read(a[i]->files[j],a[i]->indices[j],0,NULL,0,e);if (s!=LIE_OK) return s;
+    }
+    return LIE_OK;
+}
 lie_status lie_affine4_read_rows(const lie_affine4 *a, uint32_t first, uint32_t count,
                                 void *out, size_t bytes, lie_error *e) {
     if (!a || !out || !count || first>a->rows || count>a->rows-first)

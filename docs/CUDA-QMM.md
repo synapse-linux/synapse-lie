@@ -97,3 +97,14 @@ operators against the pinned reference, then construct the owned Qwen graph.
 DeltaNet, MoE, PLE, QSA, int8 KV, MTP, vision and the matched long-context campaign
 remain required for the full requested model/performance target. This checkpoint
 does not satisfy those later gates.
+
+## Borrowed group sums
+
+The additive `lie_cuda_qmm_enqueue_summed` entry point uses already computed
+F32 group32 sums in decode without rewriting that span. Prefill continues to
+ignore sums. Shapes, split-K policy and numerical kernels are unchanged; the
+caller must provide sums for exactly the supplied input rows and keep them
+pinned through completion. The original enqueue entry point still computes its
+own sums. [The projected DeltaNet branch](CUDA-GDN-BLOCK.md) qualifies reuse
+against exact recomputation on original weights and reruns all 30 synthetic
+qmm cases. No full-model speedup is inferred from the removed kernel.

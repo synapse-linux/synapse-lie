@@ -64,6 +64,11 @@ lie_status lie_affine4_plan(uint32_t rows, uint32_t columns, int frag,
                            lie_affine4_layout *, lie_error *);
 lie_status lie_affine4_read_rows(const lie_affine4 *, uint32_t first, uint32_t count,
                                 void *out, size_t bytes, lie_error *);
+/* Stack 1..64 same-width matrices in the supplied row order, keeping one raw
+ * words/scales/biases layout. Bindings remain borrowed; no allocation or
+ * dequantization. A failed read invalidates the complete destination. */
+lie_status lie_affine4_stack_plan(const lie_affine4 *const *,size_t,lie_affine4_layout *,lie_error *);
+lie_status lie_affine4_stack_read(const lie_affine4 *const *,size_t,void *,size_t,lie_error *);
 /* Caller owns non-overlapping buffers. Buffers may be unaligned. Invalid
  * dimensions/capacity/overlap are rejected before writing any destination. */
 lie_status lie_affine4_pack(uint32_t rows, uint32_t columns,

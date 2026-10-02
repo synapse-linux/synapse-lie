@@ -28,6 +28,11 @@ Publish candidates only after completion and caller fault/numerical validation;
 cancellation or failed submission cannot retire in-flight storage early. This
 is not yet connected to the C17 RAM cache or full-model MTP rollback.
 
+The [projected DeltaNet branch](CUDA-GDN-BLOCK.md) keeps those state rules
+while connecting original matrix weights. Stacked/packed projection weights and
+expanded immutable gate parameters are model input, not prefix-state payloads.
+The complete branch still leaves candidate validation/publication to its owner.
+
 RAM prefix retention is **enabled by default**, with a lazy 4 GiB budget shared
 by consumers of each core instance. HTTP and `synapse-lie-bench --suite core`
 use the same implementation; separate processes do not share a RAM store.

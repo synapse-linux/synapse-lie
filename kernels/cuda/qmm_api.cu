@@ -12,12 +12,13 @@ __global__ void group_sums(const __nv_bfloat16 *x, float *sums, unsigned m, unsi
     for (int offset=16;offset;offset/=2) value+=__shfl_xor_sync(0xffffffffu,value,offset);
     if (!lane) sums[static_cast<size_t>(row)*groups+group]=value;
 }
-extern "C" lie_status lie_cuda_qmm_enqueue(const lie_cuda_qmm_args *a, lie_error *e) {
+static lie_status enqueue(const lie_cuda_qmm_args *a, lie_error *e,bool ready) {
     lie_cuda_qmm_sizes sizes;
     lie_status status=lie_cuda_qmm_validate(a,&sizes,e);
     if (status!=LIE_OK) return status;
     cudaError_t result;
     if (a->mode==LIE_CUDA_QMM_PREFILL) result=lie_qmm_prefill_launch(*a,sizes);
+    else if (ready) result=lie_qmm_decode_launch(*a,sizes);
     else {
         group_sums<<<dim3((a->k/32+3)/4,a->m),128,0,static_cast<cudaStream_t>(a->stream)>>>(
             static_cast<const __nv_bfloat16*>(a->x.data),static_cast<float*>(a->sums.data),a->m,a->k,a->input_stride);
@@ -30,3 +31,5 @@ extern "C" lie_status lie_cuda_qmm_enqueue(const lie_cuda_qmm_args *a, lie_error
     }
     return LIE_OK;
 }
+extern "C" lie_status lie_cuda_qmm_enqueue(const lie_cuda_qmm_args *a,lie_error *e) { return enqueue(a,e,false); }
+extern "C" lie_status lie_cuda_qmm_enqueue_summed(const lie_cuda_qmm_args *a,lie_error *e) { return enqueue(a,e,true); }

@@ -25,7 +25,9 @@ passes the complete first-layer MoE branch with the original 513-entry table,
 including native batch/C1 and CUDA Graph replay checks.
 The [C17 DeltaNet composition](docs/CUDA-GDN.md) adds asynchronous prefill,
 decode and accepted-prefix state reconstruction, with explicit immutable input
-states and caller-owned candidate buffers.
+states and caller-owned candidate buffers. Its [original-weight branch](docs/CUDA-GDN-BLOCK.md)
+now includes both affine32 projections and a C model-weight binding, with native
+chunk/graph invariants and reuse of DeltaNet group sums.
 LIE has no CUDA model executor yet, and no Spark
 performance parity has been measured.
 

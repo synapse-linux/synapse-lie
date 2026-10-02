@@ -1,5 +1,43 @@
 # Isolated OpenAI reactive API increment
 
+## Original-weight DeltaNet branch in C17 — 2026-10-02
+
+The [projected DeltaNet branch](CUDA-GDN-BLOCK.md) now owns input projection →
+recurrence/normalization → output projection in C17. Its model binding validates
+and stacks QKV/Z/b/a directly from the read-only MLX checkpoint, preserving
+quantized bits and fragment layout. Gate parameters widen BF16 to F32 exactly;
+there is no CPU forward. The output projection reuses the GDN group sums instead
+of launching a redundant sum kernel. Submission retains explicit spans, one
+stream, immutable initial states and unpublished candidates, without allocation,
+threads or host waits. Full executor completion integration remains pending.
+
+All **six original-weight GPU cases** pass: PP/TG at 1/7/33 rows, using the complete
+layer-zero DeltaNet branch with synthetic activations/nonzero initial states.
+Each arm reads **36280768 payload bytes**. Independent GPU FP64 projection checks
+pass, and the BF16 branch projections exactly round validated native FP32 output.
+Maximum output-projection error/bound ratio is 0.003264; the input projection has
+observed exact agreement for these nonzero test inputs. Maximum GDN state/output
+error-to-tolerance ratios are 0.002214 / 0.1897. Uneven chunks, repeated full-branch
+CUDA Graph replay, reused sums and initial-state immutability pass exact checks.
+This is still not a complete transformer layer, token generation or performance.
+
+The 30 synthetic qmm regression cases pass. **12/12 Debug and ASan/UBSan CTest**
+pass locally and on ARM64 with leak detection. Full 33-row original PP/TG
+memcheck and racecheck report zero errors/warnings. The final test capsule adds
+nonzero amplitude diagnostics/assertions only; production sources and GPU
+oracles are identical to the sanitizer-qualified capsule. All 27 native arms
+exit 0. The [receipt](benchmarks/2026-10-02/dgx-gdn-block/verification.json) binds
+two 138-file capsules and 112 hash-verified evidence files. Postflight at
+**11:25:21 UTC** verifies all 54 recorded supervisor/child identities absent and
+the same lease free. GPU/platform peaks are 53/72.3 C; minimum sampled
+MemAvailable is 9422884864 bytes. ACPI limits and reference coexistence remain
+explicit; admission budgets are estimates. No deployment or publication.
+
+Next: hyper-connection normalization/readout/writeback and complete first-layer
+composition, followed by attention/QSA and the full C-owned graph. PLE overlap,
+int8 KV, MTP/vision, shared completion, model quality and matched performance
+remain required to complete the port.
+
 ## C17 DeltaNet and candidate-state reconstruction — 2026-10-02
 
 The [DeltaNet composition](CUDA-GDN.md) now submits native CUDA decode,

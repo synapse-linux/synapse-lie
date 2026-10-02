@@ -35,6 +35,12 @@ CUDA types remain private. Decode, prefill and prefix replay share the same
 submission/lifetime contract, with distinct input/candidate states and zero-row
 replay support. It adds neither model execution nor MTP capability to executor ABI 2.
 
+The additive [DeltaNet block ABI 1](CUDA-GDN-BLOCK.md) connects both qmm
+projections to the recurrent primitive, validates the complete borrowed-buffer
+graph before enqueue and reuses output group sums. The new qmm summed entry
+point consumes caller-provided sums without recomputing them. The C model-weight
+binding is an independent loading API, not a provider capability.
+
 The adapter delegates to Gufo Model/Session. **This is permitted for bootstrap,
 not proof of an autonomous LIE backend.** [BACKEND.md](BACKEND.md) defines the
 subsequent requirement-driven replacement gates. It now links into the optional

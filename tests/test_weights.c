@@ -163,6 +163,17 @@ static void rows(void) {
     assert(lie_affine4_read_rows(a,UINT32_MAX,1,out,80,&error)==LIE_INVALID);
     assert(lie_affine4_read_rows(a,3,1,out,80,&error)==LIE_INVALID);
     assert(lie_affine4_read_rows(a,0,0,out,80,&error)==LIE_INVALID);
+    const lie_affine4 *stack[]={a,a};lie_affine4_layout joined;
+    assert(lie_affine4_stack_plan(stack,2,&joined,&error)==LIE_OK && joined.rows==6 && joined.bytes==240);
+    unsigned char combined[241];memset(combined,0xa5,sizeof(combined));before=read_calls;
+    assert(lie_affine4_stack_read(stack,2,combined,239,&error)==LIE_BUFFER_SMALL && read_calls==before);
+    assert(lie_affine4_stack_read(stack,2,combined,sizeof(combined),&error)==LIE_OK);
+    assert(!memcmp(combined,words,96) && !memcmp(combined+96,words,96));
+    assert(!memcmp(combined+192,scales,12) && !memcmp(combined+204,scales,12));
+    assert(!memcmp(combined+216,biases,12) && !memcmp(combined+228,biases,12) && combined[240]==0xa5);
+    assert(lie_affine4_stack_plan(stack,0,&joined,&error)==LIE_INVALID);
+    assert(lie_affine4_stack_plan(stack,65,&joined,&error)==LIE_INVALID);
+    const lie_affine4 *missing[]={a,NULL};assert(lie_affine4_stack_plan(missing,2,&joined,&error)==LIE_INVALID);
     change_fd=f[0].fd; change_after=2;
     assert(lie_affine4_read_rows(a,0,1,out,80,&error)==LIE_BACKEND_FAILED); /* Earlier shard changed during third read. */
     lie_affine4_close(&a); lie_affine4_close(&a);

@@ -143,7 +143,9 @@ MoE gate/up/down also pass selected original-weight operator tests; the
 with the original router and all 513 expert entries. The
 [DeltaNet state/operator port](CUDA-GDN.md) also passes native synthetic
 continuation, accepted-prefix reconstruction and memory/race checks through a
-C17 asynchronous composition. Complete
+C17 asynchronous composition. Its [original-weight branch](CUDA-GDN-BLOCK.md)
+now includes both projections and model-specific loading with native numerical,
+chunk/graph and memory/race checks. Complete
 dense/expert graph binding and full-model execution remain,
 as described in [the extraction order](TENSORFOLD-EXTRACTION.md#implementation-order-and-acceptance).
 The full recipe performance target additionally requires PLE overlap, long-context

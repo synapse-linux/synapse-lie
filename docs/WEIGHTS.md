@@ -159,3 +159,18 @@ exception and thermal guard, with at most two build jobs. Actual command exits
 and telemetry remain in `evidence/dgx-weights-*`; the tracked verification
 receipt is linked from `PROGRESS.md`. These are not ARM execution, numerical
 inference, CUDA performance or original-checkpoint tensor-payload evidence.
+
+## Stacked projections and Qwen DeltaNet binding
+
+`lie_affine4_stack_plan/read` stages up to 64 same-width matrix views in supplied
+row order into one raw words/scales/biases layout. It allocates no read-time
+storage, performs no floating-point conversion and rechecks every contributing
+shard after all reads. Failure invalidates the entire destination. The views and
+their index/shards remain borrowed through completion of blocking reads.
+
+`lie_qwen_gdn_weights` owns five validated matrix views for a selected linear
+layer, stacks QKV/Z/b/a, and returns input/output fragment geometry and aligned
+parameter offsets. BF16 A_log/dt_bias expand exactly to F32; convolution and norm
+remain BF16. This loading component has no CUDA/HTTP dependency and is not a
+model executor. [The original-weight DeltaNet branch](CUDA-GDN-BLOCK.md) records
+native use of these APIs and precise payload versus staging sizes.
