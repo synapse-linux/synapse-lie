@@ -1,0 +1,57 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_CUDA_QWEN_WEIGHTS_H
+#define LIE_CUDA_QWEN_WEIGHTS_H
+#include "lie/qwen_model_weights.h"
+#include "lie/cuda_qmm.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+typedef struct lie_cuda_qwen_weights lie_cuda_qwen_weights;
+typedef struct { lie_affine4_layout layout;lie_cuda_span words,scales,biases; } lie_cuda_qwen_matrix;
+typedef struct { lie_cuda_qwen_matrix down,up;lie_cuda_span scale; } lie_cuda_qwen_hc_weights;
+typedef struct { lie_cuda_qwen_matrix input,output;lie_cuda_span parameters; } lie_cuda_qwen_branch_weights;
+typedef struct {
+    lie_cuda_qwen_hc_weights hc[2];lie_cuda_qwen_branch_weights branch;
+    lie_cuda_span router,gate_up,down;
+} lie_cuda_qwen_layer_weights;
+typedef struct { lie_cuda_qwen_matrix embedding,head;lie_cuda_qwen_hc_weights mixer; } lie_cuda_qwen_global_weights;
+typedef struct { lie_cuda_qwen_matrix key,value;lie_cuda_span parameters; } lie_cuda_qwen_ple_weights;
+typedef struct { uint64_t device_budget_bytes,staging_budget_bytes; } lie_cuda_qwen_weight_options;
+/* Requested allocations, not total CUDA context/process memory. Source bytes
+ * count successful loads cumulatively (reloads count again), excluding metadata,
+ * calibration/constants and failed/partial attempts. Failed stores retain their
+ * allocations for close; failed drains retain host staging too. */
+typedef struct { uint64_t device_bytes,peak_device_bytes,peak_staging_bytes,source_bytes;uint32_t loaded_groups,total_groups,pins,failed,ready; } lie_cuda_qwen_weight_state;
+/* Loading-owner store for the text-backbone catalogue. Borrows verified host
+ * catalogue until close; creates a private nondefault transfer stream on the
+ * caller's current device. All calls, pins and queries belong to that thread
+ * and device. No HTTP types, extra threads, model forward or CPU dequantization.
+ * Explicit load groups permit bounded preparation/testing. READY means every
+ * catalogue group is resident; it does not advertise MTP/vision/full inference. */
+lie_status lie_cuda_qwen_weights_create(const lie_qwen_model_weights *,const lie_cuda_qwen_weight_options *,lie_cuda_qwen_weights **,lie_error *);
+/* Blocking initialization only: uploads drain before staging reuse/publication.
+ * Full packed matrices remain bit-preserving; shared router row expands only
+ * on GPU. Table rows stay on disk. Budget/pin/already-loaded refusals precede
+ * mutation; source/CUDA execution failure poisons the store (no retry).
+ * Group 0 = embedding/head/mixer; 1..layers = decoder; layers+1.. = PLE ordinal. */
+lie_status lie_cuda_qwen_weights_load(lie_cuda_qwen_weights *,uint32_t group,lie_error *);
+lie_status lie_cuda_qwen_weights_unload(lie_cuda_qwen_weights *,uint32_t group,lie_error *);
+lie_status lie_cuda_qwen_weights_snapshot(lie_cuda_qwen_weights *,lie_cuda_qwen_weight_state *,lie_error *);
+/* A pin prevents load/unload/close. Release only after every consuming GPU
+ * stream/event has completed, including cancellation/failure. CUDA Graphs do
+ * not own these spans. Queries return immutable loans until unpin; no ownership
+ * of individual allocations is transferred. Multiple sessions may share a pin
+ * count, but their model/device owner serializes these calls. */
+lie_status lie_cuda_qwen_weights_pin(lie_cuda_qwen_weights *,lie_error *);
+lie_status lie_cuda_qwen_weights_unpin(lie_cuda_qwen_weights *,lie_error *);
+const lie_cuda_qwen_global_weights *lie_cuda_qwen_weights_global(const lie_cuda_qwen_weights *);
+const lie_cuda_qwen_layer_weights *lie_cuda_qwen_weights_layer(const lie_cuda_qwen_weights *,uint32_t layer);
+const lie_cuda_qwen_ple_weights *lie_cuda_qwen_weights_ple(const lie_cuda_qwen_weights *,uint32_t ordinal);
+/* Refuses pinned users. Drains own transfers even after failed initialization.
+ * Failed drain/free retains the handle and remaining allocations for retirement;
+ * it must not release possibly in-flight host storage or silently retry work. */
+lie_status lie_cuda_qwen_weights_close(lie_cuda_qwen_weights **,lie_error *);
+#ifdef __cplusplus
+}
+#endif
+#endif

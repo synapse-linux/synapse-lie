@@ -1,0 +1,59 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_QWEN_MODEL_WEIGHTS_H
+#define LIE_QWEN_MODEL_WEIGHTS_H
+#include "lie/qwen_io_weights.h"
+#include "lie/qwen_gdn_weights.h"
+#include "lie/qwen_attn_weights.h"
+#include "lie/qwen_moe_weights.h"
+#include "lie/qwen_ple_weights.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+typedef struct lie_qwen_model_weights lie_qwen_model_weights;
+typedef struct {
+    lie_qwen_hc_weights *hc[2];
+    lie_qwen_gdn_weights *gdn;
+    lie_qwen_attn_weights *attention;
+    lie_qwen_moe_weights *moe;
+    lie_qwen_hc_weight_layout hc_layout[2];
+    lie_qwen_gdn_weight_layout gdn_layout;
+    lie_qwen_attn_weight_layout attention_layout;
+    lie_qwen_moe_weight_layout moe_layout;
+    uint64_t payload_bytes,packed_bytes,staging_bytes;
+} lie_qwen_layer_weights;
+typedef struct {
+    uint64_t payload_bytes,packed_bytes,staging_bytes,deferred_table_bytes,hash_constant_bytes;
+    uint64_t global_payload_bytes,global_packed_bytes;
+    uint32_t decoder_layers,ple_count;
+} lie_qwen_model_weight_info;
+typedef struct {
+    uint64_t payload_bytes,packed_bytes,staging_bytes,temporary_device_bytes;
+} lie_qwen_model_weight_group;
+/* Complete text-backbone catalogue, including every decoder layer and PLE,
+ * embedding and final mixer/head. MTP/vision weights are separate, still pending.
+ * Binding is metadata-only: no norm calibration, table payload, GPU allocation
+ * or forward. Borrows the pinned index and copies configuration; all returned
+ * layer/component pointers are immutable loans, never close them individually.
+ * Exclusive close follows every loader/session user, before index close. */
+lie_status lie_qwen_model_weights_bind(const lie_weight_index *,const lie_qwen_mlx_config *,lie_qwen_model_weights **,lie_error *);
+void lie_qwen_model_weights_close(lie_qwen_model_weights **);
+const lie_qwen_mlx_config *lie_qwen_model_weights_config(const lie_qwen_model_weights *);
+lie_status lie_qwen_model_weights_info(const lie_qwen_model_weights *,lie_qwen_model_weight_info *,lie_error *);
+/* Arena bytes include 16-byte alignment between objects. Staging is the peak
+ * requested host allocation; temporary_device_bytes is additional to the arena.
+ * Group 0 is global, 1..layers decoder, then PLE ordinals. */
+lie_status lie_qwen_model_weights_group(const lie_qwen_model_weights *,uint32_t,lie_qwen_model_weight_group *,lie_error *);
+const lie_qwen_layer_weights *lie_qwen_model_weights_layer(const lie_qwen_model_weights *,uint32_t);
+const lie_qwen_io_weights *lie_qwen_model_weights_io(const lie_qwen_model_weights *);
+const lie_qwen_hc_weights *lie_qwen_model_weights_mixer(const lie_qwen_model_weights *);
+const lie_qwen_ple_weights *lie_qwen_model_weights_ple(const lie_qwen_model_weights *,uint32_t ordinal);
+/* Exclusive loading-owner calibration/check. Reads bounded normalization and
+ * shipped PLE constants only; verification failure revokes the prior result.
+ * A copy of the verified norm convention is required before any device load.
+ * Do not reverify while a device loader/session borrows this catalogue. */
+lie_status lie_qwen_model_weights_verify(lie_qwen_model_weights *,lie_error *);
+lie_status lie_qwen_model_weights_norm(const lie_qwen_model_weights *,lie_qwen_norm_convention *,lie_error *);
+#ifdef __cplusplus
+}
+#endif
+#endif

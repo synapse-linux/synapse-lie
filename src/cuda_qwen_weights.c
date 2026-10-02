@@ -1,0 +1,227 @@
+/* SPDX-License-Identifier: MIT */
+/* C17 loading/ownership. Numerical expansion stays in the selected CUDA port. */
+#include "lie/cuda_qwen_weights.h"
+#include "lie/cuda_affine4.h"
+#include <cuda_runtime_api.h>
+#include <pthread.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+struct lie_cuda_qwen_weights {
+    const lie_qwen_model_weights *host;const lie_qwen_mlx_config *config;
+    lie_qwen_norm_convention norm;lie_cuda_qwen_weight_options options;lie_cuda_qwen_weight_state state;
+    pthread_t owner;int device;cudaStream_t stream;
+    lie_cuda_span groups[1+LIE_QWEN_MLX_LAYERS+LIE_QWEN_MLX_PLE_LAYERS];
+    unsigned ready[1+LIE_QWEN_MLX_LAYERS+LIE_QWEN_MLX_PLE_LAYERS];
+    lie_cuda_span temporary;
+    lie_cuda_qwen_global_weights global;lie_cuda_qwen_layer_weights layer[LIE_QWEN_MLX_LAYERS];
+    lie_cuda_qwen_ple_weights ple[LIE_QWEN_MLX_PLE_LAYERS];
+    unsigned char *staging;size_t staging_bytes,cursor;uint32_t current;
+};
+static lie_status fail(lie_error *e,lie_status s,const char *m) { if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s; }
+static lie_status cuda_error(cudaError_t c,lie_error *e) { if(c==cudaSuccess)return LIE_OK;if(e)snprintf(e->message,sizeof(e->message),"CUDA weight operation failed: %s",cudaGetErrorString(c));return LIE_BACKEND_FAILED; }
+static int owner(const lie_cuda_qwen_weights *w) { return w && pthread_equal(w->owner,pthread_self()); }
+static lie_status check(const lie_cuda_qwen_weights *w,int allow_failed,lie_error *e) {
+    if(!w)return fail(e,LIE_INVALID,"Missing CUDA weight store");
+    if(!owner(w))return fail(e,LIE_WRONG_OWNER,"CUDA weights belong to another thread");
+    int device;lie_status s=cuda_error(cudaGetDevice(&device),e);if(s!=LIE_OK)return s;
+    if(device!=w->device)return fail(e,LIE_WRONG_OWNER,"CUDA weights belong to another device");
+    if(w->state.failed && !allow_failed)return fail(e,LIE_BACKEND_FAILED,"CUDA weight store is poisoned");
+    return LIE_OK;
+}
+static lie_status reserve(lie_cuda_qwen_weights *w,size_t n,lie_cuda_span *out,lie_error *e) {
+    lie_cuda_span group=w->groups[w->current];
+    if(w->cursor>SIZE_MAX-15u)return fail(e,LIE_INVALID,"CUDA weight arena offset overflows");
+    size_t at=(w->cursor+15u)&~(size_t)15u;
+    if(at>group.bytes || n>group.bytes-at)return fail(e,LIE_INVALID,"CUDA weight arena accounting differs from catalogue");
+    *out=(lie_cuda_span){(char*)group.data+at,n};w->cursor=at+n;return LIE_OK;
+}
+static lie_cuda_span slice(lie_cuda_span s,size_t at,size_t n) { return (lie_cuda_span){(char*)s.data+at,n}; }
+static lie_status upload(lie_cuda_qwen_weights *w,lie_cuda_span out,const void *p,size_t n,lie_error *e) {
+    if(n>out.bytes)return fail(e,LIE_INVALID,"CUDA weight upload exceeds destination");
+    lie_status s=cuda_error(cudaMemcpyAsync(out.data,p,n,cudaMemcpyHostToDevice,w->stream),e);if(s!=LIE_OK)return s;
+    return cuda_error(cudaStreamSynchronize(w->stream),e);
+}
+/* Reader kinds keep model bindings typed; no incompatible function-pointer casts. */
+enum { READ_HC,READ_GDN,READ_ATTN,READ_PLE,READ_IO };
+static lie_status matrix(lie_cuda_qwen_weights *w,unsigned kind,const void *binding,unsigned which,
+                         lie_affine4_layout raw,lie_affine4_layout packed,int fragment,lie_cuda_qwen_matrix *out,lie_error *e) {
+    if(raw.bytes>w->staging_bytes || (fragment && packed.bytes>w->staging_bytes-raw.bytes))return fail(e,LIE_INVALID,"Insufficient matrix staging accounting");
+    lie_status s;
+    if(kind==READ_HC)s=lie_qwen_hc_weights_matrix(binding,which,w->staging,raw.bytes,e);
+    else if(kind==READ_GDN)s=lie_qwen_gdn_weights_matrix(binding,which,w->staging,raw.bytes,e);
+    else if(kind==READ_ATTN)s=lie_qwen_attn_weights_matrix(binding,which,w->staging,raw.bytes,e);
+    else if(kind==READ_PLE)s=lie_qwen_ple_weights_matrix(binding,which,w->staging,raw.bytes,e);
+    else s=lie_qwen_io_weights_read(binding,which,0,raw.rows,w->staging,raw.bytes,e);
+    if(s!=LIE_OK)return s;
+    void *data=w->staging;
+    if(fragment) { data=w->staging+raw.bytes;s=lie_affine4_pack(raw.rows,raw.columns,w->staging,raw.bytes,data,packed.bytes,e);if(s!=LIE_OK)return s; }
+    else packed=raw;
+    lie_cuda_span all;s=reserve(w,packed.bytes,&all,e);if(s!=LIE_OK)return s;s=upload(w,all,data,packed.bytes,e);if(s!=LIE_OK)return s;
+    *out=(lie_cuda_qwen_matrix){packed,slice(all,0,packed.words_bytes),slice(all,packed.scales_offset,packed.biases_offset-packed.scales_offset),slice(all,packed.biases_offset,packed.bytes-packed.biases_offset)};
+    return LIE_OK;
+}
+static lie_status hc(lie_cuda_qwen_weights *w,const lie_qwen_hc_weights *host,lie_cuda_qwen_hc_weights *out,lie_error *e) {
+    lie_qwen_hc_weight_layout l;lie_status s=lie_qwen_hc_weights_layout(host,&l,e);if(s!=LIE_OK)return s;
+    s=matrix(w,READ_HC,host,0,l.down_raw,l.down_frag,1,&out->down,e);if(s!=LIE_OK)return s;
+    s=matrix(w,READ_HC,host,1,l.up_raw,l.up_frag,1,&out->up,e);if(s!=LIE_OK)return s;
+    s=lie_qwen_hc_weights_scale(host,w->norm.mode,w->staging,w->staging_bytes,e);if(s!=LIE_OK)return s;
+    s=reserve(w,l.scale_bytes,&out->scale,e);return s==LIE_OK?upload(w,out->scale,w->staging,l.scale_bytes,e):s;
+}
+static lie_status global(lie_cuda_qwen_weights *w,lie_error *e) {
+    const lie_qwen_io_weights *host=lie_qwen_model_weights_io(w->host);lie_qwen_io_weight_layout l;lie_status s=lie_qwen_io_weights_layout(host,&l,e);if(s!=LIE_OK)return s;
+    s=matrix(w,READ_IO,host,0,l.embedding_raw,l.embedding_raw,0,&w->global.embedding,e);if(s!=LIE_OK)return s;
+    s=matrix(w,READ_IO,host,1,l.head_raw,l.head_frag,1,&w->global.head,e);if(s!=LIE_OK)return s;
+    return hc(w,lie_qwen_model_weights_mixer(w->host),&w->global.mixer,e);
+}
+static lie_status moe(lie_cuda_qwen_weights *w,const lie_qwen_layer_weights *host,lie_cuda_qwen_layer_weights *out,lie_error *e) {
+    const lie_qwen_moe_weight_layout *l=&host->moe_layout;
+    lie_status s=reserve(w,l->gate_up_expert_bytes*l->experts,&out->gate_up,e);if(s!=LIE_OK)return s;
+    s=reserve(w,l->down_expert_bytes*l->experts,&out->down,e);if(s!=LIE_OK)return s;
+    s=reserve(w,l->router_bytes,&out->router,e);if(s!=LIE_OK)return s;
+    for(unsigned down=0;down<2;++down) {
+        lie_affine4_layout raw=down?l->down_raw:l->gate_raw;size_t packed_n=down?l->down_expert_bytes:l->gate_up_expert_bytes;unsigned matrices=down?1:2;
+        if(raw.bytes>w->staging_bytes || packed_n>w->staging_bytes-raw.bytes)return fail(e,LIE_INVALID,"Insufficient expert staging accounting");
+        unsigned char *packed=w->staging+raw.bytes;
+        for(unsigned expert=0;expert<l->experts;++expert) {
+            memset(packed,0,packed_n);
+            for(unsigned mat=0;mat<matrices;++mat) {
+                s=lie_qwen_moe_weights_expert(host->moe,expert,down?2:mat,w->staging,raw.bytes,e);if(s!=LIE_OK)return s;
+                s=lie_expert4_pack(raw.rows,raw.columns,matrices,mat,w->staging,raw.bytes,packed,packed_n,e);if(s!=LIE_OK)return s;
+            }
+            s=upload(w,slice(down?out->down:out->gate_up,expert*packed_n,packed_n),packed,packed_n,e);if(s!=LIE_OK)return s;
+        }
+    }
+    s=lie_qwen_moe_weights_router(host->moe,w->staging,w->staging_bytes,e);if(s!=LIE_OK)return s;
+    s=upload(w,out->router,w->staging,l->router_source_bytes,e);if(s!=LIE_OK)return s;
+    s=lie_qwen_moe_weights_shared_gate(host->moe,w->staging,w->staging_bytes,e);if(s!=LIE_OK)return s;
+    /* Temporary storage was admitted and allocated before any source read. */
+    lie_cuda_span input=w->temporary;s=upload(w,input,w->staging,l->shared_gate_raw.bytes,e);
+    if(s==LIE_OK) {
+        lie_affine4_layout r=l->shared_gate_raw;lie_cuda_affine4_expand_args a={.abi_version=1,.struct_bytes=sizeof(a),.rows=1,.columns=l->dims,.stream=w->stream,
+            .words=slice(input,0,r.words_bytes),.scales=slice(input,r.scales_offset,r.biases_offset-r.scales_offset),.biases=slice(input,r.biases_offset,r.bytes-r.biases_offset),
+            .output=slice(out->router,l->router_source_bytes,(size_t)l->dims*2)};
+        s=lie_cuda_affine4_expand_enqueue(&a,e);
+    }
+    return s;
+}
+static lie_status layer(lie_cuda_qwen_weights *w,unsigned index,lie_error *e) {
+    const lie_qwen_layer_weights *host=lie_qwen_model_weights_layer(w->host,index);lie_cuda_qwen_layer_weights *out=&w->layer[index];
+    lie_status s=hc(w,host->hc[0],&out->hc[0],e);if(s!=LIE_OK)return s;s=hc(w,host->hc[1],&out->hc[1],e);if(s!=LIE_OK)return s;
+    lie_affine4_layout ir,ifr,orr,of;size_t params;
+    if(host->gdn) { ir=host->gdn_layout.input_raw;ifr=host->gdn_layout.input_frag;orr=host->gdn_layout.output_raw;of=host->gdn_layout.output_frag;params=host->gdn_layout.parameter_bytes; }
+    else { ir=host->attention_layout.input_raw;ifr=host->attention_layout.input_frag;orr=host->attention_layout.output_raw;of=host->attention_layout.output_frag;params=host->attention_layout.parameter_bytes; }
+    const void *binding=host->gdn?(const void*)host->gdn:(const void*)host->attention;unsigned kind=host->gdn?READ_GDN:READ_ATTN;
+    s=matrix(w,kind,binding,0,ir,ifr,1,&out->branch.input,e);if(s!=LIE_OK)return s;
+    s=matrix(w,kind,binding,1,orr,of,1,&out->branch.output,e);if(s!=LIE_OK)return s;
+    s=host->gdn?lie_qwen_gdn_weights_parameters(host->gdn,w->staging,w->staging_bytes,e):lie_qwen_attn_weights_parameters(host->attention,w->norm.mode,w->staging,w->staging_bytes,e);if(s!=LIE_OK)return s;
+    s=reserve(w,params,&out->branch.parameters,e);if(s!=LIE_OK)return s;s=upload(w,out->branch.parameters,w->staging,params,e);if(s!=LIE_OK)return s;
+    return moe(w,host,out,e);
+}
+static lie_status ple(lie_cuda_qwen_weights *w,unsigned ordinal,lie_error *e) {
+    const lie_qwen_ple_weights *host=lie_qwen_model_weights_ple(w->host,ordinal);lie_qwen_ple_weight_layout l;
+    lie_status s=lie_qwen_ple_weights_layout(host,&l,e);if(s!=LIE_OK)return s;lie_cuda_qwen_ple_weights *out=&w->ple[ordinal];
+    s=matrix(w,READ_PLE,host,0,l.key_raw,l.key_frag,1,&out->key,e);if(s!=LIE_OK)return s;s=matrix(w,READ_PLE,host,1,l.value_raw,l.value_frag,1,&out->value,e);if(s!=LIE_OK)return s;
+    s=lie_qwen_ple_weights_parameters(host,w->norm.mode,w->staging,w->staging_bytes,e);if(s!=LIE_OK)return s;
+    s=reserve(w,l.parameter_bytes,&out->parameters,e);return s==LIE_OK?upload(w,out->parameters,w->staging,l.parameter_bytes,e):s;
+}
+static lie_status allocate(lie_cuda_qwen_weights *w,lie_cuda_span *out,size_t bytes,lie_error *e) {
+    void *p=NULL;cudaError_t c=cudaMalloc(&p,bytes);if(c!=cudaSuccess)return cuda_error(c,e);
+    *out=(lie_cuda_span){p,bytes};w->state.device_bytes+=bytes;
+    if(w->state.device_bytes>w->state.peak_device_bytes)w->state.peak_device_bytes=w->state.device_bytes;
+    return LIE_OK;
+}
+static lie_status release(lie_cuda_qwen_weights *w,lie_cuda_span *p,lie_error *e) {
+    if(!p->data)return LIE_OK;
+    lie_status s=cuda_error(cudaFree(p->data),e);if(s!=LIE_OK)return s;
+    w->state.device_bytes-=p->bytes;*p=(lie_cuda_span){0};return LIE_OK;
+}
+static void forget(lie_cuda_qwen_weights *w,unsigned group) {
+    if(w->ready[group]) { --w->state.loaded_groups;w->ready[group]=0; }
+    w->state.ready=0;
+    if(!group)memset(&w->global,0,sizeof(w->global));
+    else if(group<=w->config->layers)memset(&w->layer[group-1],0,sizeof(w->layer[0]));
+    else memset(&w->ple[group-1-w->config->layers],0,sizeof(w->ple[0]));
+}
+lie_status lie_cuda_qwen_weights_create(const lie_qwen_model_weights *host,const lie_cuda_qwen_weight_options *options,lie_cuda_qwen_weights **out,lie_error *e) {
+    if(!host || !options || !out || *out || !options->device_budget_bytes || !options->staging_budget_bytes)
+        return fail(e,LIE_INVALID,"Invalid CUDA weight store request");
+    lie_qwen_norm_convention norm;lie_status s=lie_qwen_model_weights_norm(host,&norm,e);if(s!=LIE_OK)return s;
+    lie_cuda_qwen_weights *w=calloc(1,sizeof(*w));if(!w)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate CUDA weight store");
+    w->host=host;w->config=lie_qwen_model_weights_config(host);w->norm=norm;w->options=*options;w->owner=pthread_self();
+    w->state.total_groups=1+w->config->layers+w->config->ple_count;
+    s=cuda_error(cudaGetDevice(&w->device),e);if(s!=LIE_OK) { free(w);return s; }
+    s=cuda_error(cudaStreamCreateWithFlags(&w->stream,cudaStreamNonBlocking),e);if(s!=LIE_OK) { free(w);return s; }
+    *out=w;return LIE_OK;
+}
+lie_status lie_cuda_qwen_weights_load(lie_cuda_qwen_weights *w,uint32_t group,lie_error *e) {
+    lie_status s=check(w,0,e);if(s!=LIE_OK)return s;
+    if(group>=w->state.total_groups || w->ready[group])return fail(e,LIE_INVALID,"Invalid or already loaded CUDA weight group");
+    if(w->state.pins)return fail(e,LIE_INVALID,"CUDA weights have active consumers");
+    lie_qwen_model_weight_group g;s=lie_qwen_model_weights_group(w->host,group,&g,e);if(s!=LIE_OK)return s;
+    uint64_t room=w->options.device_budget_bytes-w->state.device_bytes;
+    if(g.packed_bytes>room || g.temporary_device_bytes>room-g.packed_bytes || g.staging_bytes>w->options.staging_budget_bytes ||
+       g.payload_bytes>UINT64_MAX-w->state.source_bytes)return fail(e,LIE_RESOURCE_LIMIT,"CUDA weight group exceeds loading budget");
+    w->staging=malloc((size_t)g.staging_bytes);if(!w->staging)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate weight staging");
+    w->staging_bytes=(size_t)g.staging_bytes;
+    if(g.staging_bytes>w->state.peak_staging_bytes)w->state.peak_staging_bytes=g.staging_bytes;
+    w->current=group;w->cursor=0;
+    s=allocate(w,&w->groups[group],(size_t)g.packed_bytes,e);if(s!=LIE_OK)goto failed;
+    if(g.temporary_device_bytes) { s=allocate(w,&w->temporary,(size_t)g.temporary_device_bytes,e);if(s!=LIE_OK)goto failed; }
+    s=!group?global(w,e):group<=w->config->layers?layer(w,group-1,e):ple(w,group-1-w->config->layers,e);if(s!=LIE_OK)goto failed;
+    if(w->cursor!=g.packed_bytes) { s=fail(e,LIE_INVALID,"CUDA weight arena does not match planned size");goto failed; }
+    s=cuda_error(cudaStreamSynchronize(w->stream),e);if(s!=LIE_OK)goto failed;
+    s=release(w,&w->temporary,e);if(s!=LIE_OK)goto failed;
+    free(w->staging);w->staging=NULL;w->staging_bytes=0;
+    w->ready[group]=1;++w->state.loaded_groups;w->state.source_bytes+=g.payload_bytes;
+    w->state.ready=w->state.loaded_groups==w->state.total_groups;return LIE_OK;
+failed:
+    /* No partial group publication. Keep all storage until close has proved the
+     * transfer stream drained, including failed copies/launches/drains. */
+    w->state.failed=1;w->state.ready=0;return s;
+}
+lie_status lie_cuda_qwen_weights_unload(lie_cuda_qwen_weights *w,uint32_t group,lie_error *e) {
+    lie_status s=check(w,0,e);if(s!=LIE_OK)return s;
+    if(group>=w->state.total_groups || !w->ready[group])return fail(e,LIE_INVALID,"CUDA weight group is not loaded");
+    if(w->state.pins)return fail(e,LIE_INVALID,"CUDA weights have active consumers");
+    s=release(w,&w->groups[group],e);
+    if(s!=LIE_OK) { w->state.failed=1;w->state.ready=0;return s; }
+    forget(w,group);return LIE_OK;
+}
+lie_status lie_cuda_qwen_weights_snapshot(lie_cuda_qwen_weights *w,lie_cuda_qwen_weight_state *out,lie_error *e) {
+    lie_status s=check(w,1,e);if(s!=LIE_OK)return s;
+    if(!out)return fail(e,LIE_INVALID,"Missing CUDA weight state output");
+    *out=w->state;return LIE_OK;
+}
+lie_status lie_cuda_qwen_weights_pin(lie_cuda_qwen_weights *w,lie_error *e) {
+    lie_status s=check(w,0,e);if(s!=LIE_OK)return s;
+    if(w->state.pins==UINT32_MAX)return fail(e,LIE_RESOURCE_LIMIT,"CUDA weight pin counter exhausted");
+    ++w->state.pins;return LIE_OK;
+}
+lie_status lie_cuda_qwen_weights_unpin(lie_cuda_qwen_weights *w,lie_error *e) {
+    lie_status s=check(w,1,e);if(s!=LIE_OK)return s;
+    if(!w->state.pins)return fail(e,LIE_INVALID,"CUDA weight store has no consumer pin");
+    --w->state.pins;return LIE_OK;
+}
+const lie_cuda_qwen_global_weights *lie_cuda_qwen_weights_global(const lie_cuda_qwen_weights *w) {
+    return check(w,0,NULL)==LIE_OK && w->state.pins && w->ready[0]?&w->global:NULL;
+}
+const lie_cuda_qwen_layer_weights *lie_cuda_qwen_weights_layer(const lie_cuda_qwen_weights *w,uint32_t i) {
+    return check(w,0,NULL)==LIE_OK && w->state.pins && i<w->config->layers && w->ready[i+1]?&w->layer[i]:NULL;
+}
+const lie_cuda_qwen_ple_weights *lie_cuda_qwen_weights_ple(const lie_cuda_qwen_weights *w,uint32_t i) {
+    return check(w,0,NULL)==LIE_OK && w->state.pins && i<w->config->ple_count && w->ready[1+w->config->layers+i]?&w->ple[i]:NULL;
+}
+lie_status lie_cuda_qwen_weights_close(lie_cuda_qwen_weights **out,lie_error *e) {
+    if(!out)return fail(e,LIE_INVALID,"Missing CUDA weight store handle");
+    if(!*out)return LIE_OK;
+    lie_cuda_qwen_weights *w=*out;lie_status s=check(w,1,e);if(s!=LIE_OK)return s;
+    if(w->state.pins)return fail(e,LIE_INVALID,"CUDA weights have active consumers");
+    s=cuda_error(cudaStreamSynchronize(w->stream),e);if(s!=LIE_OK)goto failed;
+    free(w->staging);w->staging=NULL;w->staging_bytes=0;
+    s=release(w,&w->temporary,e);if(s!=LIE_OK)goto failed;
+    for(unsigned i=0;i<w->state.total_groups;++i) { s=release(w,&w->groups[i],e);if(s!=LIE_OK)goto failed;forget(w,i); }
+    s=cuda_error(cudaStreamDestroy(w->stream),e);if(s!=LIE_OK)goto failed;
+    free(w);*out=NULL;return LIE_OK;
+failed:w->state.failed=1;w->state.ready=0;return s;
+}

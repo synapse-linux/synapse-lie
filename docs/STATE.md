@@ -1,5 +1,12 @@
 # C17 prefix state and RAM cache
 
+The [shared CUDA weight owner](CUDA-MODEL-WEIGHTS.md) manages immutable model
+inputs, not KV/recurrent prefix state. Consumer pins retain its arenas through
+all stream/event completion, including cancellation; captured graphs do not own
+their pointers. A poisoned load retains partial storage for explicit drained
+retirement. Catalogue verification and packed arena identity do not establish
+a portable persisted-state identity or a complete CUDA session format.
+
 [PLE](CUDA-PLE.md) keeps raw token history and normalized convolution tail
 immutable while preparing candidates. Explicit accepted-prefix calls materialize
 both histories, including rollback with `keep=0`; the model owner must publish

@@ -3,6 +3,7 @@
  * not a full-model quality or performance measurement. All copies use stream. */
 #include "lie/cuda_linear_layer.h"
 #include "lie/cuda_affine4.h"
+#include "lie/cuda_qwen_weights.h"
 #include "lie/qwen_hc_weights.h"
 #include "lie/qwen_gdn_weights.h"
 #include "lie/qwen_moe_weights.h"
@@ -181,7 +182,7 @@ static void faults(lie_cuda_linear_layer_args *a) {
     }
 }
 int main(int argc,char **argv) {
-    CHECK(argc==4 && (!strcmp(argv[2],"decode") || !strcmp(argv[2],"prefill")));unsigned mode=!strcmp(argv[2],"prefill"),rows=0;
+    CHECK((argc==4 || (argc==5 && !strcmp(argv[4],"core"))) && (!strcmp(argv[2],"decode") || !strcmp(argv[2],"prefill")));unsigned mode=!strcmp(argv[2],"prefill"),rows=0;
     if (!strcmp(argv[3],"1")) rows=1;else if (!strcmp(argv[3],"7")) rows=7;else if (!strcmp(argv[3],"33")) rows=33;CHECK(rows);
     lie_weight_index *idx=NULL;lie_qwen_mlx_config c;ok(lie_weight_index_open(argv[1],&idx,&error));ok(lie_qwen_mlx_config_load(idx,&c,&error));
     CHECK(c.hidden==2560 && c.experts==512 && c.top_k==10 && c.layer_types[0]==LIE_QWEN_LINEAR);
@@ -195,8 +196,28 @@ int main(int argc,char **argv) {
     a.gdn.output=a.gdn.input;a.gdn.output.n=c.hidden;a.gdn.output.k=a.gdn.output.input_stride=c.value_heads*128;
     a.moe=(lie_cuda_moe_args){.abi_version=1,.struct_bytes=sizeof(a.moe),.dims=c.hidden,.width=c.moe_width,.input_stride=c.hidden,
         .plan={.abi_version=1,.struct_bytes=sizeof(lie_cuda_expert_plan),.rows=rows,.slots=c.top_k+1,.experts=c.experts+1,.prefill=mode,.stream=stream}};ok(lie_cuda_experts_prepare(&a.moe.launch,&error));
-    uint64_t payload=hc_weights(idx,&c,norm.mode,"language_model.model.layers.0.attn_hyper_connection",&a.attention_hc);
-    payload+=hc_weights(idx,&c,norm.mode,"language_model.model.layers.0.mlp_hyper_connection",&a.mlp_hc);payload+=gdn_weights(idx,&c,&a.gdn);payload+=moe_weights(idx,&c,&a.moe);runtime(&a,rows);
+    lie_qwen_model_weights *catalogue=NULL;lie_cuda_qwen_weights *store=NULL;uint64_t payload=0;
+    if(argc==5) {
+        ok(lie_qwen_model_weights_bind(idx,&c,&catalogue,&error));ok(lie_qwen_model_weights_verify(catalogue,&error));
+        const lie_cuda_qwen_weight_options budget={3ull*1024*1024*1024,1024ull*1024*1024};
+        ok(lie_cuda_qwen_weights_create(catalogue,&budget,&store,&error));ok(lie_cuda_qwen_weights_load(store,1,&error));ok(lie_cuda_qwen_weights_pin(store,&error));
+        const lie_cuda_qwen_layer_weights *w=lie_cuda_qwen_weights_layer(store,0);CHECK(w);
+        lie_cuda_hc_args *h[]={&a.attention_hc,&a.mlp_hc};
+        for(unsigned i=0;i<2;++i) {
+            h[i]->buffers[LIE_HC_DOWN_WORDS]=w->hc[i].down.words;h[i]->buffers[LIE_HC_DOWN_SCALES]=w->hc[i].down.scales;h[i]->buffers[LIE_HC_DOWN_BIASES]=w->hc[i].down.biases;
+            h[i]->buffers[LIE_HC_UP_WORDS]=w->hc[i].up.words;h[i]->buffers[LIE_HC_UP_SCALES]=w->hc[i].up.scales;h[i]->buffers[LIE_HC_UP_BIASES]=w->hc[i].up.biases;h[i]->buffers[LIE_HC_SCALE]=w->hc[i].scale;
+        }
+        a.gdn.input.words=w->branch.input.words;a.gdn.input.scales=w->branch.input.scales;a.gdn.input.biases=w->branch.input.biases;
+        a.gdn.output.words=w->branch.output.words;a.gdn.output.scales=w->branch.output.scales;a.gdn.output.biases=w->branch.output.biases;
+        const lie_qwen_layer_weights *l=lie_qwen_model_weights_layer(catalogue,0);const lie_qwen_gdn_weight_layout *g=&l->gdn_layout;
+        unsigned ids[]={LIE_GDN_CONV_WEIGHT,LIE_GDN_A_LOG,LIE_GDN_DT_BIAS,LIE_GDN_NORM};size_t offsets[]={0,g->a_log_offset,g->dt_bias_offset,g->norm_offset};
+        for(unsigned i=0;i<4;++i)a.gdn.gdn.buffers[ids[i]]=slice(w->branch.parameters,offsets[i],gs.bytes[ids[i]]);
+        a.moe.router=w->router;a.moe.gate_up=w->gate_up;a.moe.down=w->down;payload=l->payload_bytes;
+    } else {
+        payload=hc_weights(idx,&c,norm.mode,"language_model.model.layers.0.attn_hyper_connection",&a.attention_hc);
+        payload+=hc_weights(idx,&c,norm.mode,"language_model.model.layers.0.mlp_hyper_connection",&a.mlp_hc);payload+=gdn_weights(idx,&c,&a.gdn);payload+=moe_weights(idx,&c,&a.moe);
+    }
+    runtime(&a,rows);
     uint16_t *input=malloc(a.input.bytes),*conv=malloc(gs.bytes[LIE_GDN_CONV_IN]);float *state=malloc(gs.bytes[LIE_GDN_STATE_IN]);CHECK(input&&conv&&state);
     for (size_t i=0;i<a.input.bytes/2;++i) input[i]=bf16(((int)((i*73+i/2560*31)%251)-125)/64.0f);
     for (size_t i=0;i<gs.bytes[LIE_GDN_CONV_IN]/2;++i) conv[i]=bf16(((int)((i*23)%101)-50)/4096.0f);
@@ -211,5 +232,10 @@ int main(int argc,char **argv) {
     faults(&a);phase="fault recovery equivalence";candidates(&a,&b);preserved(a.input,input,a.input.bytes);preserved(a.gdn.gdn.buffers[LIE_GDN_STATE_IN],state,gs.bytes[LIE_GDN_STATE_IN]);preserved(a.gdn.gdn.buffers[LIE_GDN_CONV_IN],conv,gs.bytes[LIE_GDN_CONV_IN]);
     printf("{\"scope\":\"original-layer0-linear-synthetic-activations\",\"rows\":%u,\"prefill\":%u,\"payload_bytes\":%llu,\"norm_payload_bytes\":%llu,\"device_allocation_bytes\":%llu,\"output_max_abs\":%.9g,\"router_bound_ratio\":%.9g,\"decomposed_exact\":true,\"chunk_exact\":true,\"graph_replays\":2,\"inputs_immutable\":true,\"fault_bits_checked\":31,\"fault_output_preserved\":true,\"affine4_expand_exact\":true}\n",rows,mode,(unsigned long long)payload,(unsigned long long)norm.payload_bytes,(unsigned long long)allocated_bytes,amplitude,ratio);
     CUDA(cudaGraphExecDestroy(executable));CUDA(cudaGraphDestroy(graph));CUDA(cudaStreamSynchronize(stream));while (allocated) CUDA(cudaFree(allocations[--allocated]));CUDA(cudaStreamDestroy(stream));
+    if(store) {
+        lie_cuda_qwen_weight_state st;ok(lie_cuda_qwen_weights_snapshot(store,&st,&error));
+        printf("{\"weight_owner\":\"shared-c17-core\",\"source_bytes\":%llu,\"peak_weight_device_bytes\":%llu,\"peak_staging_bytes\":%llu,\"additional_norm_bytes\":%llu,\"constant_bytes\":280}\n",(unsigned long long)st.source_bytes,(unsigned long long)st.peak_device_bytes,(unsigned long long)st.peak_staging_bytes,(unsigned long long)norm.payload_bytes);
+        ok(lie_cuda_qwen_weights_unpin(store,&error));ok(lie_cuda_qwen_weights_close(&store,&error));lie_qwen_model_weights_close(&catalogue);
+    }
     free(state);free(conv);free(input);lie_weight_index_close(&idx);return 0;
 }

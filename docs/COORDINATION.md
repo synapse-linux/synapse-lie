@@ -1,5 +1,23 @@
 # DS4 / synapse-lie coordination
 
+## DGX Spark shared model-weight window completed — 2026-10-02
+
+Under the dedicated `.158` assignment, all 17 native attempts independently
+acquire the own EX|NB lease and fresh preflight, and all pass. Native Debug/ASan
+30/30 suites, selected original-group byte verification, complete original
+layer-zero PP/TG through the shared owner and focused GPU sanitizer checks pass.
+Only selected groups are resident serially; no full-model fit or performance
+claim is made. The 32 GB PLE table stays on disk without payload reads here.
+
+At **20:45:57.545412 UTC**, postflight verifies all 34 recorded owned identities
+absent, both capsules unchanged, the same lease free and 74 collected files
+hash-verified. GPU/platform peaks are 49/63.2 C; minimum sampled MemAvailable
+is 11088760832 bytes. Reference identity and model metadata/shard stats remain
+unchanged. ACPI, coexistence and 8192 MiB admission-estimate limitations remain
+explicit. No main/Q2 ACK, `.157` action, foreign termination, install, tuning,
+deployment or publication occurs. See the
+[weight-owner receipt](benchmarks/2026-10-02/dgx-model-weights/verification.json).
+
 ## DGX Spark PLE window completed — 2026-10-02
 
 Under the dedicated `.158` assignment, 40 native attempts independently acquired

@@ -271,6 +271,15 @@ table stays on disk; a bounded asynchronous I/O owner, sampling and the complete
 model/reactive owner are still required. Component graph replay does not yet
 establish end-to-end overlap or throughput parity.
 
+The [shared C17 catalogue and CUDA loading owner](CUDA-MODEL-WEIGHTS.md) now
+unify all text-backbone bindings, preserve quantized packing and enforce budgets,
+pins and drained failure retirement. Selected original groups compare byte-exactly
+and the complete original linear layer runs through the shared store in PP/TG.
+The metadata plan declares 78721167360 resident packed weight bytes, excluding
+the 32000153600-byte disk table, MTP/vision and all session/runtime overhead.
+This advances model ownership but does not yet integrate a complete session,
+asynchronous PLE I/O, sampling or the comparative performance matrix.
+
 1. **Same-format input and numerical primitive**: bounded C17 Safetensors/model
    metadata and affine32 loader/packing; C CUDA boundary; one raw-pointer qmm
    primitive stripped of ATen wrappers. Validate packed bytes and PP/TG operators

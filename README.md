@@ -6,6 +6,11 @@ alongside the complete original-weight attention and linear layers.
 C17 owns their contracts and composition;
 full model integration and matched throughput qualification remain in progress.
 
+The [shared C17 model catalogue and CUDA loading owner](docs/CUDA-MODEL-WEIGHTS.md)
+now collect these text-backbone weights with bounded staging, explicit memory
+budgets and consumer pins. PLE tables remain on disk. Session completion and
+full-model execution remain the next integration step.
+
 Primarily C17, initially targeting Qwen3.8 Flash Next on AMD Strix Halo. An
 **explicit embedded Gufo adapter** bootstraps inference; it is subsequently
 refactored toward LIE-owned model/session/memory/execution. Delegation is not

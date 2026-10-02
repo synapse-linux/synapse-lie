@@ -1,5 +1,51 @@
 # Isolated OpenAI reactive API increment
 
+## Shared C17 model weights and CUDA loading ownership — 2026-10-02
+
+The [shared catalogue/loading owner](CUDA-MODEL-WEIGHTS.md) now collects every
+text-backbone binding outside HTTP: embedding/head/final mixer, all 48 decoder
+layers and PLE. Metadata-only binding produces checked per-group memory plans;
+normalization and shipped hash verification are separate. CUDA loading retains
+original quantization with bounded staging, budgets, immutable consumer loans,
+pins and poisoned-store retirement after completion. No inference thread is added.
+
+**30/30 native Debug and ASan/UBSan CTests** pass with leak detection. A small
+complete two-layer fixture covers metadata-only binding, exact accounting,
+verification revocation and late missing-tensor cleanup. A deferred-copy CUDA
+stub verifies load failures and retained retirement without pretending to execute
+numerics. Both device/host budgets refuse before source reads or allocation.
+
+On GPU, six original groups (global; layers 0, 1, 3, 47; PLE) compare **7307456000
+bytes exactly**, including every routed/shared expert. Shared gate expansion
+matches an independent GPU FP64 reference. Each arm reads 7303608448 payload
+bytes twice (load and comparison), plus 983040 norm and 280 constant bytes.
+Peak loader allocations are 1623989440 device bytes and 794624000 host staging
+bytes; these exclude context/runtime/catalogue/fixture allocations.
+
+The complete original layer-zero PP/TG checks with 33 rows now also use this
+shared store. Decomposed/chunk/graph equivalence, fault recovery and immutable
+input state pass. This is one original-weight layer with synthetic activations,
+not a complete model or a throughput result.
+
+All **17 native attempts pass**, including original-load CUDA memcheck,
+racecheck and initcheck and complete-layer PP/TG memcheck. The CPU runtime fixture
+injects **42 failure boundaries**. The
+[receipt](benchmarks/2026-10-02/dgx-model-weights/verification.json) retains two
+immutable capsules and 74 hash-verified collected files. At **20:45:57 UTC**,
+all 34 recorded owned identities are absent and the same lease is free. GPU/
+platform peaks are 49/63.2 C; minimum sampled MemAvailable is 11088760832 bytes.
+Reference identity, checkpoint metadata and shard stats are unchanged. ACPI,
+coexistence and the 8192 MiB admission-estimate limitations remain explicit.
+
+The text-backbone plan declares **78721167360 packed resident weight bytes**,
+with **32000153600 table bytes on disk**. This is not a full-model memory-fit
+claim: MTP, vision, sessions and runtime overhead are excluded. Loading is blocking
+initialization; pins require completion enforced by the future session owner.
+Next: whole-model/session/completion ownership, cross-layer device guards and
+PLE read-ahead, followed by sampling, MTP/vision, RAM/optional SSD state, quality,
+long contexts and matched reactive/concurrent performance.
+
+
 ## Original PLE sparse I/O and GPU branch — 2026-10-02
 
 The [C17 PLE path](CUDA-PLE.md) now owns immutable n-gram indexing, shipped hash

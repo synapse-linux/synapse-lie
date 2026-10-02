@@ -153,6 +153,14 @@ retirement receipts are in [REACTIVE-INFERENCE-RESULT.md](REACTIVE-INFERENCE-RES
 
 ## Implementation audit: how far the reactive flow reaches
 
+On the separate DGX Spark port, the [C17 CUDA weight owner](CUDA-MODEL-WEIGHTS.md)
+now supplies bounded initialization and consumer pins independent of HTTP.
+Loading uses blocking transfer drains; it is outside steady-state inference.
+Pins prevent early resource retirement, but the session owner must still connect
+them to device/I/O completion and cancellation. This change adds no inference
+thread and establishes no reactive throughput improvement. The measured `.157`
+results below retain their original adapter/batching scope.
+
 The implemented flow reaches **selection and execution of ready decode rows**,
 inside pure inference as well as the HTTP worker. It does not yet reach the
 operator dependency graph inside a forward. Spring-style responsibilities are

@@ -1,5 +1,13 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The [shared loading owner](CUDA-MODEL-WEIGHTS.md) reports requested arena and
+temporary device bytes, peak requested device/host staging, resident group/pin
+counts and poisoned/ready state. Successful-load source bytes are cumulative
+(reloads count again), excluding failed partial reads, metadata and verification.
+They are not CUDA context/process residency, page-cache usage, served tokens or
+performance. The model catalogue reports declared table bytes separately from
+packed resident weights; table extent is not table I/O.
+
 The [PLE gather](CUDA-PLE.md) returns per-call selected rows, unique rows,
 coalesced plane-read calls, source bytes and staged bytes only on success.
 Read calls count logical range reads, excluding stat checks and retry syscalls;

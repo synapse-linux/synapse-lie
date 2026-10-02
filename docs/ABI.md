@@ -1,5 +1,13 @@
 # Experimental transitional execution ABI 2
 
+The [shared C17 weight catalogue/loading owner](CUDA-MODEL-WEIGHTS.md) adds
+opaque host/device ownership handles, explicit group budgets, typed immutable
+loans and consumer pins. Loading publishes whole completed groups; failures
+poison the store and retain resources for drained retirement. Pins require
+caller-proven completion and add no asynchronous executor/provider capability.
+The catalogue/index must outlive all device users. MTP/vision are not included
+in the text-backbone resident-ready flag.
+
 The additive [PLE ABI 1](CUDA-PLE.md) validates 27 canonical device spans,
 separate key/value projections and explicit producer-sum aliases. C17 submits
 the ordered branch and separate accepted-prefix tail materialization. Its final
