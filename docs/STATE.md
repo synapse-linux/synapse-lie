@@ -50,6 +50,12 @@ all storage. Numeric rejection never authorizes committing just one candidate
 component. The status word, residuals and expert plans are execution data, not
 persisted state. Shared cache/transaction integration remains pending.
 
+[QSA selection](CUDA-QSA.md) produces temporary score-derived token lists,
+lengths, sparse flags and status words. They are dispatch data, not persisted
+KV/indexer state. A CUDA graph borrows their storage and reads the current
+device position; it does not capture or commit a sequence frontier. Invalid
+position/nonfinite score status must prevent downstream use and state commit.
+
 RAM prefix retention is **enabled by default**, with a lazy 4 GiB budget shared
 by consumers of each core instance. HTTP and `synapse-lie-bench --suite core`
 use the same implementation; separate processes do not share a RAM store.

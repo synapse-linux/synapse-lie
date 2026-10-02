@@ -157,6 +157,11 @@ IDs before any timing claim. This changes selection overhead; it does not make
 every component of fresh prefill independent of context length. Source:
 [tiled selection patch](https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark-TensorFold/blob/c506d4c1498a32be7f8f9bd5555a2105caea9c10/patches/0004-flash-next-qsa-tiled-select.patch).
 
+The [native C17/CUDA selector](CUDA-QSA.md) now implements both selection paths,
+with exact synthetic GPU heap-oracle checks through 1M positions, ordered ties,
+tail handling and the launch-bound threshold. Pooling/scoring and the complete
+attention path remain separate ports; no model context or speed claim follows.
+
 ### CUDA kernels and arithmetic identity
 
 TensorFold's model orchestration is Python/PyTorch with both native CUDA and

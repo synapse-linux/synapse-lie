@@ -1,5 +1,37 @@
 # Isolated OpenAI reactive API increment
 
+## Native QSA selection through 1M positions — 2026-10-02
+
+The [C17/CUDA QSA selector](CUDA-QSA.md) now implements stable top-block
+selection and incomplete tails, including the MiaAI recipe's tiled radix path.
+The launch bound selects the algorithm independently of cache capacity and
+current position. Device position remains dynamic under graphs; invalid windows
+or consumed nonfinite scores refuse before any ID is written. Its enqueue API
+has no allocation, host wait, extra thread or state publication.
+
+All **18 native synthetic cases** pass exact independent GPU heap-oracle,
+chunk, graph, fault and input-immutability comparisons. They include 256K/1M
+positions, signed-zero/tie ordering, threshold crossing, tails and ignored score
+padding. This qualifies selection only, not original-weight attention, context
+quality or fresh-prefill throughput. Pooling/scoring and rotary/KV preparation
+remain necessary before connecting the full attention layer.
+
+**17/17 Debug and ASan/UBSan CTest** pass locally and on ARM64. Both suites pass
+GPU memcheck/racecheck/initcheck with zero errors/warnings. An initial long-suite
+launch failure is retained: 255 registers/thread prevented a 512-thread block.
+The corrected capsule uses explicit launch bounds and narrow key comparisons;
+its largest short variant reports 128 registers/16-byte stack, tiled 40/zero.
+No performance claim is inferred from these resource counts.
+
+The [receipt](benchmarks/2026-10-02/dgx-qsa-select/verification.json) binds two
+171-file capsules, 20 attempts (19 pass, one retained failure) and 84 verified
+evidence files. At **13:55:51 UTC** all 40 recorded owned identities are absent
+and the lease is free. GPU/platform peaks are 48/63.4 C; minimum sampled
+MemAvailable is 13179252736 bytes. Reference coexistence, ACPI limitations and
+admission-estimate scope remain explicit. Full model/reactive ownership, PLE,
+int8 KV, MTP/vision, quality and matched performance gates remain open.
+
+
 ## Complete first linear layer in C17 — 2026-10-02
 
 The [linear-layer composition](CUDA-LINEAR-LAYER.md) now connects original

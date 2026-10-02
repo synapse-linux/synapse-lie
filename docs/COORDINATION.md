@@ -1,5 +1,23 @@
 # DS4 / synapse-lie coordination
 
+## DGX Spark QSA selection window completed — 2026-10-02
+
+Under the dedicated `.158` assignment, all 20 native attempts independently
+acquired the own EX|NB lease with fresh admission. Nineteen exit zero; the first
+long-suite launch exits 2 because its compiled register demand exceeds the
+512-thread launch resources. That attempt and capsule remain preserved. The
+corrected complete suites, ARM64 Debug/ASan and GPU memory/race/initialization
+checks pass. These runs use synthetic scores and read no model tensor payload.
+
+At **13:55:51.614659 UTC**, postflight verifies all 40 recorded supervisor/child
+identities absent, both 171-file source capsules unchanged and the same lease
+free. All 84 collected files verify by hash. GPU/platform peaks are 48/63.4 C;
+minimum sampled MemAvailable is 13179252736 bytes. The admitted reference remains
+loaded, so no clean performance isolation is claimed. ACPI and admission-estimate
+(4096/8192 MiB) limitations remain explicit. No main/Q2 ACK, `.157` action,
+foreign termination, install, tuning, deployment or publication occurred. See
+[the QSA selection receipt](benchmarks/2026-10-02/dgx-qsa-select/verification.json).
+
 ## DGX Spark complete linear-layer window completed — 2026-10-02
 
 The dedicated `.158` assignment admitted 23 sequential native arms, each with

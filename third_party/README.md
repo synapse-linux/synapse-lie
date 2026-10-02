@@ -70,6 +70,12 @@ span validation, deferred combination, candidate status and fault guards are
 first-party. The affine4 loading expansion and its scalar GPU test are also
 first-party; experts retain their packed quantized representation. Existing
 HC/GDN/MoE numerical kernels retain their recorded TensorFold ancestry.
+The native QSA selector derives ordered keys/cut/IDs from the pinned
+`attention.py` and the launch threshold/tiled radix path from recipe patch 0004
+at `c506d4c1498a32be7f8f9bd5555a2105caea9c10`. Both source hashes are verified in
+the audit. [`MiaAI-TensorFold-LICENSE`](MiaAI-TensorFold-LICENSE) preserves the
+recipe's complete MIT notices. C17 span ownership, CUDA native reductions/scans,
+fault guards and the independent scalar GPU heap oracle are first-party.
 The external Vontra model remains under its own Qwen Community License terms;
 container/NVIDIA dependencies retain their terms. See
 [the extraction audit](../docs/TENSORFOLD-EXTRACTION.md).

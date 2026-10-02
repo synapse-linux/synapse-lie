@@ -54,6 +54,12 @@ they are not total process residency. Rows are synthetic activations, not
 context tokens or independent serving requests. Removing two intermediate
 kernels is a structural change; no reactive or PP/TG speedup is inferred.
 
+The [QSA selector](CUDA-QSA.md) reports synthetic score rows, capacity and launch
+bounds in token positions, ratio/budget, selected algorithm and exact ID/status
+invariants. Its 256K/1M-position tests are not fresh-prefill, attention-output or
+language-quality measurements. Register/stack usage describes compiled kernels,
+not measured latency, occupancy, throughput or model memory fit.
+
 This is a C registry and an Actuator v3 JSON shape, not a JVM or a full Spring
 implementation. The official Actuator reference and Micrometer timer source
 were retrieved; URLs, hashes and timestamps are in local evidence. Default

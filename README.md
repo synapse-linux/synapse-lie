@@ -38,6 +38,9 @@ both HCs, projected DeltaNet and the entire MoE table. Original layer-zero
 PP/TG cases at 1/7/33 rows pass exact decomposed, chunk and graph comparisons,
 with immutable inputs and guarded numerical candidates. Shared completion and
 the fused small-row HC fast path remain work.
+The [native QSA selector](docs/CUDA-QSA.md) preserves stable block IDs and tails
+through synthetic 256K/1M-position tests, with the recipe's tiled radix path.
+Indexer pooling/scoring and the complete attention path remain work.
 LIE has no CUDA model executor yet, and no Spark
 performance parity has been measured.
 

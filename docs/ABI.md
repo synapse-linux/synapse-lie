@@ -61,6 +61,12 @@ status must be zero after successful completion before any candidate is used.
 The C MoE binding and CUDA affine4 expansion are loading interfaces, not new
 provider capabilities. Shared completion-ticket integration remains pending.
 
+The [QSA selector ABI 1](CUDA-QSA.md) accepts explicit score/ID/metadata spans
+and a device position that can change between captured graph replays. Its C17
+contract separates cache capacity from the current launch bound. Enqueue is
+asynchronous; every row's completed status must be zero before IDs are used.
+This does not add completed model execution or long-context provider capability.
+
 The adapter delegates to Gufo Model/Session. **This is permitted for bootstrap,
 not proof of an autonomous LIE backend.** [BACKEND.md](BACKEND.md) defines the
 subsequent requirement-driven replacement gates. It now links into the optional
