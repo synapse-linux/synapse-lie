@@ -34,6 +34,11 @@ lie_status lie_cuda_moe_enqueue(const lie_cuda_moe_args *,lie_error *);
 lie_status lie_cuda_moe_pairs_layout(const lie_cuda_moe_args *,lie_cuda_moe_sizes *,lie_error *);
 lie_status lie_cuda_moe_pairs_validate(const lie_cuda_moe_args *,lie_cuda_moe_sizes *,lie_error *);
 lie_status lie_cuda_moe_pairs_enqueue(const lie_cuda_moe_args *,lie_error *);
+/* Immutable, aligned4/disjoint device U32 guard. Nonzero skips router reads,
+ * writes invalid picks/zero weights, and propagates plan.counts[2]!=0 before
+ * expert kernels. Logits/activations/pair outputs remain untouched. */
+lie_status lie_cuda_moe_pairs_guard_validate(const lie_cuda_moe_args *,lie_cuda_span,lie_error *);
+lie_status lie_cuda_moe_pairs_guard_enqueue(const lie_cuda_moe_args *,lie_cuda_span,lie_error *);
 #ifdef __cplusplus
 }
 #endif

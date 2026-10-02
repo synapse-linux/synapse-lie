@@ -45,6 +45,12 @@ int main(void) {
     lie_cuda_span used[]={a.x,a.words,a.scales,a.biases,a.sums,a.output};
     for(unsigned i=0;i<6;++i) { invalid=used[i];invalid.bytes=4;assert(lie_cuda_qmm_guard_validate(&a,invalid,&e)==LIE_INVALID); }
     b=a;b.mode=LIE_CUDA_QMM_PREFILL;b.sums=(lie_cuda_span){0};assert(lie_cuda_qmm_guard_validate(&b,guard,&e)==LIE_OK);
+    b=a;b.k=b.input_stride=10240;b.n=324;
+    assert(lie_cuda_qmm_partials_guard_validate(&b,32,guard,&e)==LIE_OK);
+    invalid=(lie_cuda_span){(char*)b.output.data+31*7*324*4,4};
+    assert(lie_cuda_qmm_guard_validate(&b,invalid,&e)==LIE_OK);
+    assert(lie_cuda_qmm_partials_guard_validate(&b,32,invalid,&e)==LIE_INVALID);
+    assert(lie_cuda_qmm_partials_guard_validate(&b,3,guard,&e)==LIE_INVALID);
     puts("CUDA affine32 C contract: PASS (CPU ONLY, NO GPU)");
     return 0;
 }

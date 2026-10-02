@@ -1,5 +1,42 @@
 # Isolated OpenAI reactive API increment
 
+## Complete original-weight attention layer — 2026-10-02
+
+The [C17 attention layer](CUDA-ATTN-LAYER.md) now connects both HC readouts,
+the complete attention branch and all 513 routed/shared MoE entries. The final
+ordered MoE combination is fused into residual/PSS writeback. Validation checks
+96 canonical spans and the current device before submitting. Shared HC readout,
+qmm explicit partials and deferred MoE now accept immutable device fault guards;
+attention failure suppresses downstream numerical reads and final writes without
+CPU waits, new threads or state-frontier publication.
+
+All **12 original layer-3 cases** pass across PP/TG, 1/7/33 rows and dense/sparse
+history. Complete output/PSS, attention intermediates and cache candidates match
+the decomposed reference path using six captured attention kernels and an
+independent selector. Router FP64/routing and final residual reference checks,
+uneven chunks, graph replay, device rejection, faults/recovery and immutable
+input/prefix checks pass. Activations/history remain synthetic; this is one
+complete layer, not full-model generation or throughput evidence.
+
+**23/23 native Debug and ASan/UBSan CTests** pass with leak detection. GPU
+memcheck/racecheck/initcheck pass all 16 uninitialized HC/MoE guard cases and the
+33-row original layer in both modes/history cases, with zero errors/warnings.
+Existing qmm, HC and MoE regressions and original 33-row linear PP/TG checks pass.
+The [receipt](benchmarks/2026-10-02/dgx-attn-layer/verification.json) retains
+44 native arms, including one test-only compiler warning failure, two immutable
+capsules and 186 verified files. Each original layer arm reads 1618998336 payload
+bytes plus 983040 norm-calibration bytes, not the full model.
+
+At 17:38:36 UTC, all 88 recorded owned identities are absent and the same lease
+is free. GPU/platform peaks are 55/80.7 C; minimum sampled MemAvailable is
+4490387456 bytes. The loaded reference and original checkpoint are preserved.
+
+Next: embedding/head and PLE, then the shared C model/session/completion owner.
+MTP, vision, RAM/optional SSD model state, full quality, long-context and matched
+C1/concurrent performance remain required. The separate-kernel HC path retains
+the reference's fused small-row path as a performance gate. GPU stream ordering
+alone is not a measured reactive improvement.
+
 ## Original-weight native attention branch — 2026-10-02
 
 The [C17 attention branch](CUDA-ATTN-BLOCK.md) now binds the original layer-3

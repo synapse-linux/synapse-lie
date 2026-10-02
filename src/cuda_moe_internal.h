@@ -9,6 +9,8 @@ extern "C" {
 lie_status lie_cuda_moe_router(const lie_cuda_moe_args *,lie_error *);
 lie_status lie_cuda_moe_select(const lie_cuda_moe_args *,lie_error *);
 lie_status lie_cuda_moe_combine(const lie_cuda_moe_args *,lie_error *);
+lie_status lie_cuda_moe_router_guard(const lie_cuda_moe_args *,lie_cuda_span,lie_error *);
+lie_status lie_cuda_moe_select_guard(const lie_cuda_moe_args *,lie_cuda_span,lie_error *);
 #ifdef __cplusplus
 }
 #endif

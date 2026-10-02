@@ -134,3 +134,9 @@ unchanged nonzero-guard output and no reads from uninitialized guarded operands
 under memcheck, racecheck and initcheck, across the 30 existing shape/tile cases
 and both BF16/F32 outputs. No guard overhead or full-model throughput claim is
 made from those correctness results.
+
+The additive explicit-partial guard extends this rule to the complete
+`[parts,rows,columns]` output, including slices beyond the ordinary split-K
+plan. It is used by guarded HC decode in the [complete attention layer](CUDA-ATTN-LAYER.md).
+The C guard validator rejects aliases in the last output slice as well as the
+first. Existing unguarded partial and summed APIs are unchanged.

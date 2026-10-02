@@ -44,6 +44,10 @@ lie_status lie_cuda_qmm_guarded_enqueue_summed(const lie_cuda_qmm_args *,lie_cud
  * BF16 rounding: the downstream fused consumer owns those operations. */
 lie_status lie_cuda_qmm_partials_validate(const lie_cuda_qmm_args *,uint32_t parts,lie_cuda_qmm_sizes *,lie_error *);
 lie_status lie_cuda_qmm_partials_enqueue(const lie_cuda_qmm_args *,uint32_t parts,lie_error *);
+/* Guarded explicit-partial decode: the same immutable guard also protects
+ * every output slice, including parts beyond ordinary split-K. */
+lie_status lie_cuda_qmm_partials_guard_validate(const lie_cuda_qmm_args *,uint32_t parts,lie_cuda_span,lie_error *);
+lie_status lie_cuda_qmm_partials_guard_enqueue(const lie_cuda_qmm_args *,uint32_t parts,lie_cuda_span,lie_error *);
 #ifdef __cplusplus
 }
 #endif

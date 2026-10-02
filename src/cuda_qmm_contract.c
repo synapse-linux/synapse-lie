@@ -55,13 +55,15 @@ static lie_status validate_spans(const lie_cuda_qmm_args *a,const lie_cuda_qmm_s
 lie_status lie_cuda_qmm_validate(const lie_cuda_qmm_args *a,lie_cuda_qmm_sizes *out,lie_error *e) {
     lie_status s=lie_cuda_qmm_plan(a,out,e);return s==LIE_OK?validate_spans(a,out,e):s;
 }
-lie_status lie_cuda_qmm_guard_validate(const lie_cuda_qmm_args *a,lie_cuda_span guard,lie_error *e) {
-    lie_cuda_qmm_sizes s;lie_status r=lie_cuda_qmm_validate(a,&s,e);if (r!=LIE_OK) return r;
+static lie_status guard_spans(const lie_cuda_qmm_args *a,const lie_cuda_qmm_sizes *s,lie_cuda_span guard,lie_error *e) {
     if (!span(guard,4,4)) return invalid(e,"Invalid CUDA affine32 upstream status");
     const lie_cuda_span p[]={a->x,a->words,a->scales,a->biases,a->sums,a->output};
-    const uint64_t n[]={s.input_bytes,s.words_bytes,s.parameter_bytes,s.parameter_bytes,s.sums_bytes,s.output_bytes};
+    const uint64_t n[]={s->input_bytes,s->words_bytes,s->parameter_bytes,s->parameter_bytes,s->sums_bytes,s->output_bytes};
     for (unsigned i=0;i<6;++i) if (overlap(guard,4,p[i],n[i])) return invalid(e,"CUDA affine32 upstream status overlaps operands");
     return LIE_OK;
+}
+lie_status lie_cuda_qmm_guard_validate(const lie_cuda_qmm_args *a,lie_cuda_span guard,lie_error *e) {
+    lie_cuda_qmm_sizes s;lie_status r=lie_cuda_qmm_validate(a,&s,e);return r==LIE_OK?guard_spans(a,&s,guard,e):r;
 }
 lie_status lie_cuda_qmm_partials_validate(const lie_cuda_qmm_args *a,uint32_t parts,lie_cuda_qmm_sizes *out,lie_error *e) {
     lie_status s=lie_cuda_qmm_plan(a,out,e);if (s!=LIE_OK) return s;
@@ -70,4 +72,7 @@ lie_status lie_cuda_qmm_partials_validate(const lie_cuda_qmm_args *a,uint32_t pa
     /* Decode m<=65535 and n<=INT_MAX-127 bound the product below UINT64_MAX. */
     out->split_k=parts;out->output_bytes*=parts;
     return validate_spans(a,out,e);
+}
+lie_status lie_cuda_qmm_partials_guard_validate(const lie_cuda_qmm_args *a,uint32_t parts,lie_cuda_span guard,lie_error *e) {
+    lie_cuda_qmm_sizes s;lie_status r=lie_cuda_qmm_partials_validate(a,parts,&s,e);return r==LIE_OK?guard_spans(a,&s,guard,e):r;
 }

@@ -116,3 +116,14 @@ identities absent and the unchanged own lease free. Observed GPU/platform
 peaks are 51/74 C; minimum observed available memory is about 6385 MiB. Memory
 budgets are admission estimates, not hard limits; ACPI sensors are not proven
 per-core readings. TensorFold remains loaded; no clean performance claim is made.
+
+## Guarded deferred composition
+
+`lie_cuda_moe_pairs_guard_enqueue` borrows an immutable, aligned/disjoint U32
+guard. Nonzero skips router reads and creates invalid picks with zero weights
+without reading logits. Existing routing then sets `counts[2]`, suppressing
+expert work and any guarded HC consumer. It does not reset the upstream guard.
+The [attention-layer qualification](CUDA-ATTN-LAYER.md) checks original-weight
+valid paths and uninitialized blocked operands across all router launch sizes.
+Logits, activations and pair outputs remain untouched after an upstream fault;
+bookkeeping is invalidated. Ordinary MoE entry points retain their behavior.

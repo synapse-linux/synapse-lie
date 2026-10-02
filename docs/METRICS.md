@@ -1,5 +1,12 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The [complete attention-layer fixture](CUDA-ATTN-LAYER.md) distinguishes
+original-weight layer correctness from full-model quality or tokens/s. It
+records complete output/intermediate equality, router FP64 bounds, candidate
+fault bits, device rejection, partition/replay and unchanged-prefix checks.
+Guard fixtures with uninitialized operands establish suppressed data access,
+not a measured reactive speedup. No extra host inference threads are created.
+
 The [attention-block qualification](CUDA-ATTN-BLOCK.md) reports projection
 FP64 bound ratios, nonzero amplitudes, reference equality and fault/replay
 invariants. These are original-weight branch checks with synthetic activations

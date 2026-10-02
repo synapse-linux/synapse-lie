@@ -168,8 +168,8 @@ now reads selected BF16/int8 keys, preserves the compiled softmax/MMA/H32
 arithmetic and propagates faults without a host wait. The [original-weight
 attention branch](CUDA-ATTN-BLOCK.md) now binds both projections and four norms,
 composes the entire branch from C17 and suppresses output projection on upstream
-failure. HC/MoE layer composition remains work; no model context or speed claim
-follows.
+failure. The [complete attention layer](CUDA-ATTN-LAYER.md) now joins both HCs
+and MoE with shared guards; no full-model context or speed claim follows.
 
 ### CUDA kernels and arithmetic identity
 
@@ -261,8 +261,9 @@ orchestration, shared sums and deferred combination. Original-weight PP/TG
 composition, chunk/graph and candidate-fault checks pass on synthetic inputs.
 The [original-weight attention branch](CUDA-ATTN-BLOCK.md) now connects its
 projections and complete int8 QSA path on one stream. The reference's fused
-small-row HC path remains a performance gate. Complete attention-layer HC/MoE
-composition, PLE and the model/reactive owner are still required.
+small-row HC path remains a performance gate. The [complete attention layer](CUDA-ATTN-LAYER.md)
+now connects HC/attention/MoE and propagates faults without CPU waits. PLE,
+embedding/head and the model/reactive owner are still required.
 
 1. **Same-format input and numerical primitive**: bounded C17 Safetensors/model
    metadata and affine32 loader/packing; C CUDA boundary; one raw-pointer qmm

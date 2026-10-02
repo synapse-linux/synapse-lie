@@ -78,3 +78,10 @@ lie_status lie_cuda_hc_writeback_guard_validate(const lie_cuda_hc_writeback_args
     const unsigned alignment[]={16,16,4,a->mode==1?2u:4u,2,a->y_f32?4u:2u,4,4};
     return spans(b,n,8,1,alignment,e);
 }
+
+lie_status lie_cuda_hc_guard_validate(const lie_cuda_hc_args *a,lie_cuda_span guard,lie_error *e) {
+    lie_cuda_hc_sizes s;lie_status st=lie_cuda_hc_validate(a,&s,e);if (st!=LIE_OK) return st;
+    uintptr_t g=(uintptr_t)guard.data;if (!g || g%4 || guard.bytes<4 || g>UINTPTR_MAX-4) return bad(e,"Invalid HC upstream guard");
+    for (unsigned i=0;i<LIE_HC_BUFFER_COUNT;++i) { uintptr_t p=(uintptr_t)a->buffers[i].data;if (s.bytes[i] && g<p+s.bytes[i] && p<g+4) return bad(e,"HC upstream guard overlaps a buffer"); }
+    return LIE_OK;
+}

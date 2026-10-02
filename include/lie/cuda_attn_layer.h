@@ -1,0 +1,36 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_CUDA_ATTN_LAYER_H
+#define LIE_CUDA_ATTN_LAYER_H
+#include "lie/cuda_hc.h"
+#include "lie/cuda_attn_block.h"
+#include "lie/cuda_moe.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+#define LIE_CUDA_ATTN_LAYER_ABI 1u
+enum { LIE_ATTN_LAYER_BRANCH=1u,LIE_ATTN_LAYER_MOE=2u,LIE_ATTN_LAYER_OUTPUT=4u,LIE_ATTN_LAYER_PSS=8u };
+typedef struct {
+    uint32_t abi_version,struct_bytes;
+    lie_cuda_hc_args attention_hc,mlp_hc;
+    lie_cuda_attn_block_args attention;
+    lie_cuda_moe_args moe;
+    lie_cuda_span input,output,output_pss,status;
+} lie_cuda_attn_layer_args;
+/* Complete one-sequence attention decoder layer, without PLE. HCs require
+ * injection/common geometry, mode, epsilon and stream. Attention input consumes
+ * first HC mixed/sums; MoE consumes second HC mixed and defers combination.
+ * Input residual and committed cache prefix are immutable; append/cache/output
+ * are candidates. All other used spans (96 canonical) must be disjoint.
+ * Status is aligned U32[1]; output_pss F32[rows,dims/256,streams]. */
+lie_status lie_cuda_attn_layer_validate(const lie_cuda_attn_layer_args *,lie_error *);
+/* C17 submission: copy/PSS -> HC -> attention -> guarded residual/PSS ->
+ * guarded HC -> guarded MoE pairs -> guarded residual/PSS -> candidate check.
+ * Upstream failure suppresses all downstream numerical reads/writes; MoE
+ * bookkeeping is invalidated. Require successful completion AND zero status
+ * before any publication. Even cancelled/failed submissions retain all spans.
+ * No allocation, host wait, extra thread or token-frontier mutation. */
+lie_status lie_cuda_attn_layer_enqueue(const lie_cuda_attn_layer_args *,lie_error *);
+#ifdef __cplusplus
+}
+#endif
+#endif

@@ -1,5 +1,11 @@
 # C17 prefix state and RAM cache
 
+The [complete attention layer](CUDA-ATTN-LAYER.md) treats residual/PSS output
+and appended attention cache rows as one invalid-until-completed candidate.
+Attention faults suppress downstream HC/MoE numerical reads and final writes;
+MoE bookkeeping becomes invalid. Input residual and committed cache prefix stay
+immutable. No frontier is committed, and no rollback/serialization is supplied.
+
 The [original-weight attention branch](CUDA-ATTN-BLOCK.md) appends candidate
 KV/raw-index rows and newly complete pooled blocks while preserving the
 committed prefix. It changes no token frontier and performs no rollback.

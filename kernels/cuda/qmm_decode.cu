@@ -293,3 +293,9 @@ cudaError_t lie_qmm_decode_guarded_launch(const lie_cuda_qmm_args& a,const lie_c
     if (a.output_f32) return s.split_k>1?dispatch<true,true,true>(a,s,guard):dispatch<true,false,true>(a,s,guard);
     return s.split_k>1?dispatch<false,true,true>(a,s,guard):dispatch<false,false,true>(a,s,guard);
 }
+
+cudaError_t lie_qmm_partials_guarded_launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,const unsigned *guard) {
+    if (s.row_tile==16) return launch<16,true,false,true>(a,s,true,guard);
+    if (s.row_tile==32) return launch<32,true,false,true>(a,s,true,guard);
+    return launch<64,true,false,true>(a,s,true,guard);
+}

@@ -55,3 +55,12 @@ static lie_status validate(const lie_cuda_moe_args *a,lie_cuda_moe_sizes *s,int 
 }
 lie_status lie_cuda_moe_validate(const lie_cuda_moe_args *a,lie_cuda_moe_sizes *s,lie_error *e) { return validate(a,s,0,e); }
 lie_status lie_cuda_moe_pairs_validate(const lie_cuda_moe_args *a,lie_cuda_moe_sizes *s,lie_error *e) { return validate(a,s,1,e); }
+
+lie_status lie_cuda_moe_pairs_guard_validate(const lie_cuda_moe_args *a,lie_cuda_span guard,lie_error *e) {
+    lie_cuda_moe_sizes s;lie_status st=lie_cuda_moe_pairs_validate(a,&s,e);if (st!=LIE_OK) return st;
+    uintptr_t g=(uintptr_t)guard.data;if (!g || g%4 || guard.bytes<4 || g>UINTPTR_MAX-4) return bad(e,"Invalid MoE upstream guard");
+    const lie_cuda_span p[]={a->x,a->router,a->gate_up,a->down,a->logits,a->weights,a->act,a->pair_output,a->plan.picks,a->plan.members,a->plan.items,a->plan.counts,a->plan.rank,a->plan.hist};
+    const uint64_t n[]={s.x,s.router,s.gate_up,s.down,s.logits,s.weights,s.act,s.pair_output,s.plan.picks_bytes,s.plan.members_bytes,s.plan.items_bytes,s.plan.counts_bytes,s.plan.rank_bytes,s.plan.hist_bytes};
+    for (unsigned i=0;i<14;++i) { uintptr_t x=(uintptr_t)p[i].data;if(n[i] && g<x+n[i] && x<g+4) return bad(e,"MoE upstream guard overlaps a buffer"); }
+    return LIE_OK;
+}

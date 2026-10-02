@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT */
-#include "lie/cuda_attn_block.h"
+#include "cuda_attn_internal.h"
 #include <stdio.h>
 static lie_status bad(lie_error *e,const char *m) { if (e) snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID; }
 lie_status lie_cuda_attn_block_validate(const lie_cuda_attn_block_args *a,lie_error *e) {
@@ -32,6 +32,21 @@ lie_status lie_cuda_attn_block_validate(const lie_cuda_attn_block_args *a,lie_er
     r=lie_cuda_qmm_guard_validate(out,g->status,e);if (r!=LIE_OK) return r;
     uintptr_t flag=(uintptr_t)a->status.data;
     if (!flag || flag%4 || a->status.bytes<4 || flag>UINTPTR_MAX-4) return bad(e,"Invalid attention block status span");
+    lie_cuda_span spans[45];uint64_t n[45];lie_cuda_attn_block_spans(a,spans,n);
+    for (unsigned i=0;i<45;++i) for (unsigned j=0;j<i;++j) {
+        uintptr_t x=(uintptr_t)spans[i].data,y=(uintptr_t)spans[j].data;
+        if (n[i] && n[j] && x<y+n[j] && y<x+n[i]) return bad(e,"Attention block canonical spans overlap");
+    }
+    return LIE_OK;
+}
+
+/* Validated descriptors only; canonical order shared by block/layer checks. */
+void lie_cuda_attn_block_spans(const lie_cuda_attn_block_args *a,lie_cuda_span out_spans[45],uint64_t out_bytes[45]) {
+    const lie_cuda_attn_prep_args *p=&a->prep;const lie_cuda_qsa_score_args *q=&a->index;const lie_cuda_qsa_select_args *s=&a->selection;
+    const lie_cuda_attention_args *t=&a->attention;const lie_cuda_attn_gate_args *g=&a->gate;const lie_cuda_qmm_args *in=&a->input,*out=&a->output;
+    lie_cuda_attn_prep_sizes ps;lie_cuda_attn_prep_layout(p,&ps,NULL);lie_cuda_qsa_score_sizes qs;lie_cuda_qsa_score_layout(q,&qs,NULL);
+    lie_cuda_qsa_select_sizes ss;lie_cuda_qsa_select_layout(s,&ss,NULL);lie_cuda_attention_sizes ts;lie_cuda_attention_layout(t,&ts,NULL);
+    lie_cuda_attn_gate_sizes gs;lie_cuda_attn_gate_layout(g,&gs,NULL);lie_cuda_qmm_sizes si,so;lie_cuda_qmm_plan(in,&si,NULL);lie_cuda_qmm_plan(out,&so,NULL);
     const lie_cuda_span spans[]={p->position,p->projected,p->q_scale,p->k_scale,p->i_scale,p->inv_freq,p->rope,p->delta,p->q,p->k,p->v,p->k_scales,p->v_scales,p->iq,p->index_keys,p->status,
         q->pooled,q->scale,q->scores,q->pool_status,q->row_status,s->ids,s->counts,s->sparse,s->status,
         t->partial_o,t->partial_m,t->partial_l,t->out,t->plan_status,t->chunk_status,t->status,g->out,g->sums,g->status,
@@ -41,9 +56,5 @@ lie_status lie_cuda_attn_block_validate(const lie_cuda_attn_block_args *a,lie_er
         ts.partial_o,ts.partial_m,ts.partial_l,ts.out,ts.plan_status,ts.chunk_status,ts.status,gs.out,gs.sums,gs.status,
         si.input_bytes,si.words_bytes,si.parameter_bytes,si.parameter_bytes,si.sums_bytes,so.words_bytes,so.parameter_bytes,so.parameter_bytes,so.output_bytes,4};
     _Static_assert(sizeof(spans)/sizeof(*spans)==45 && sizeof(n)/sizeof(*n)==45,"Canonical attention block span count");
-    for (unsigned i=0;i<45;++i) for (unsigned j=0;j<i;++j) {
-        uintptr_t x=(uintptr_t)spans[i].data,y=(uintptr_t)spans[j].data;
-        if (n[i] && n[j] && x<y+n[j] && y<x+n[i]) return bad(e,"Attention block canonical spans overlap");
-    }
-    return LIE_OK;
+    for (unsigned i=0;i<45;++i) { out_spans[i]=spans[i];out_bytes[i]=n[i]; }
 }

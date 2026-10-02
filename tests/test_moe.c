@@ -15,6 +15,8 @@ lie_status lie_cuda_experts_enqueue(const lie_cuda_expert_args *a,lie_error *e) 
     assert(a->epilogue==(a->plan.prefill?3u:0u) && a->k==640 && a->n==2560);return step(5);
 }
 lie_status lie_cuda_moe_combine(const lie_cuda_moe_args *a,lie_error *e) { (void)a;(void)e;return step(6); }
+lie_status lie_cuda_moe_router_guard(const lie_cuda_moe_args *a,lie_cuda_span g,lie_error *e) { assert(g.data);return lie_cuda_moe_router(a,e); }
+lie_status lie_cuda_moe_select_guard(const lie_cuda_moe_args *a,lie_cuda_span g,lie_error *e) { assert(g.data);return lie_cuda_moe_select(a,e); }
 int main(void) {
     lie_cuda_moe_args a={.abi_version=1,.struct_bytes=sizeof(a),.dims=2560,.width=640,.input_stride=2568,
         .plan={.abi_version=1,.struct_bytes=sizeof(lie_cuda_expert_plan),.rows=129,.slots=11,.experts=513,.stream=(void*)1},
@@ -31,6 +33,11 @@ int main(void) {
         calls=fail_at=0;assert(lie_cuda_moe_pairs_enqueue(&pairs,&e)==LIE_OK && calls==5);
         assert(lie_cuda_moe_pairs_layout(&pairs,&s,&e)==LIE_OK && !s.output);
         for (unsigned stop=1;stop<=5;++stop) { calls=0;fail_at=stop;assert(lie_cuda_moe_pairs_enqueue(&pairs,&e)==LIE_BACKEND_FAILED && calls==stop); }
+        lie_cuda_span guard={(void*)0x70000000000ull,4};calls=fail_at=0;
+        assert(lie_cuda_moe_pairs_guard_enqueue(&pairs,guard,&e)==LIE_OK && calls==5);
+        for(unsigned stop=1;stop<=5;++stop) { calls=0;fail_at=stop;assert(lie_cuda_moe_pairs_guard_enqueue(&pairs,guard,&e)==LIE_BACKEND_FAILED && calls==stop); }
+        for(unsigned i=0;i<15;++i) if(i!=8) assert(lie_cuda_moe_pairs_guard_validate(&pairs,*spans[i],&e)==LIE_INVALID);
+        guard.bytes=3;calls=0;assert(lie_cuda_moe_pairs_guard_enqueue(&pairs,guard,&e)==LIE_INVALID && !calls);
         calls=0;assert(lie_cuda_moe_pairs_enqueue(&a,&e)==LIE_INVALID && !calls);
     }
     calls=0;lie_cuda_moe_args b=a;b.output.data=a.x.data;assert(lie_cuda_moe_enqueue(&b,&e)==LIE_INVALID && !calls);

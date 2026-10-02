@@ -1,0 +1,35 @@
+/* SPDX-License-Identifier: MIT */
+/* Whole-layer wiring and ordering only; no model arithmetic/device access. */
+#include "attn_layer_fixture.h"
+#include <stdio.h>
+static unsigned calls,fail_at;
+static lie_status step(unsigned n) { assert(++calls==n);return calls==fail_at?LIE_BACKEND_FAILED:LIE_OK; }
+lie_status lie_cuda_attn_layer_device(const lie_cuda_attn_layer_args *a,lie_error *e) { (void)a;(void)e;return step(1); }
+lie_status lie_cuda_hc_writeback_enqueue(const lie_cuda_hc_writeback_args *a,lie_error *e) { (void)e;assert(!a->mode);return step(2); }
+lie_status lie_cuda_hc_enqueue(const lie_cuda_hc_args *a,lie_error *e) { (void)a;(void)e;return step(3); }
+lie_status lie_cuda_attn_block_enqueue_summed(const lie_cuda_attn_block_args *a,lie_error *e) { (void)a;(void)e;return step(4); }
+lie_status lie_cuda_hc_writeback_guard_enqueue(const lie_cuda_hc_writeback_args *a,lie_cuda_span g,lie_error *e) { (void)e;assert(g.bytes>=4);return step(a->mode==1?5:8); }
+lie_status lie_cuda_hc_guard_enqueue(const lie_cuda_hc_args *a,lie_cuda_span g,lie_error *e) { (void)a;(void)e;assert(g.bytes>=4);return step(6); }
+lie_status lie_cuda_moe_pairs_guard_enqueue(const lie_cuda_moe_args *a,lie_cuda_span g,lie_error *e) { (void)a;(void)e;assert(g.bytes>=4);return step(7); }
+lie_status lie_cuda_attn_layer_check(const lie_cuda_attn_layer_args *a,lie_error *e) { (void)a;(void)e;return step(9); }
+static uintptr_t address=0x10000;
+static lie_cuda_span fake(size_t bytes) { if(!bytes)return (lie_cuda_span){0};uintptr_t at=address;address+=(bytes+255)/256*256+256;return (lie_cuda_span){(void*)at,bytes}; }
+int main(void) {
+    lie_error e={0};
+    for(unsigned mode=0;mode<2;++mode) for(unsigned bits=0;bits<=8;bits+=8) for(unsigned rope=0;rope<3;++rope) {
+        lie_cuda_attn_layer_args a=lie_test_attn_layer_make(33,1048576,mode,bits,rope,(void*)1,fake);
+        calls=fail_at=0;assert(lie_cuda_attn_layer_enqueue(&a,&e)==LIE_OK&&calls==9);
+        for(unsigned stop=1;stop<=9;++stop) { calls=0;fail_at=stop;assert(lie_cuda_attn_layer_enqueue(&a,&e)==LIE_BACKEND_FAILED&&calls==stop); }
+        lie_cuda_span *spans[96];lie_test_attn_layer_spans(&a,spans);
+        for(unsigned i=0;i<96;++i) if(spans[i]->bytes) {
+            lie_cuda_span old=*spans[i];--spans[i]->bytes;calls=0;assert(lie_cuda_attn_layer_enqueue(&a,&e)==LIE_INVALID&&!calls);*spans[i]=old;
+            for(unsigned j=0;j<i;++j) if(spans[j]->bytes) { spans[i]->data=spans[j]->data;calls=0;assert(lie_cuda_attn_layer_enqueue(&a,&e)==LIE_INVALID&&!calls);*spans[i]=old; }
+        }
+        lie_cuda_attn_layer_args b=a;b.mlp_hc.epsilon*=2;assert(lie_cuda_attn_layer_validate(&b,&e)==LIE_INVALID);
+        b=a;b.attention.input.input_stride+=8;assert(lie_cuda_attn_layer_validate(&b,&e)==LIE_INVALID);
+        b=a;b.moe.x=fake(b.moe.x.bytes);assert(lie_cuda_attn_layer_validate(&b,&e)==LIE_INVALID);
+        b=a;b.attention.input.sums=fake(b.attention.input.sums.bytes);assert(lie_cuda_attn_layer_validate(&b,&e)==LIE_INVALID);
+        b=a;b.moe.plan.stream=(void*)2;assert(lie_cuda_attn_layer_validate(&b,&e)==LIE_INVALID);
+    }
+    puts("C17 attention layer connections, extents, aliases and stopping order: PASS (CPU ONLY)");return 0;
+}

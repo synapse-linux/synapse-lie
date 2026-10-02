@@ -18,6 +18,11 @@ lie_status lie_cuda_qmm_enqueue_summed(const lie_cuda_qmm_args *a,lie_error *e) 
 }
 lie_status lie_cuda_hc_act(const lie_cuda_hc_args *a,uint32_t p,lie_error *e) { (void)a;(void)e;assert(p==(mode?1:32));return step(3); }
 lie_status lie_cuda_hc_mix(const lie_cuda_hc_args *a,lie_error *e) { (void)a;(void)e;return step(5); }
+lie_status lie_cuda_hc_norm_guard(const lie_cuda_hc_args *a,lie_cuda_span g,lie_error *e) { assert(g.data);return lie_cuda_hc_norm(a,e); }
+lie_status lie_cuda_hc_act_guard(const lie_cuda_hc_args *a,uint32_t parts,lie_cuda_span g,lie_error *e) { assert(g.data);return lie_cuda_hc_act(a,parts,e); }
+lie_status lie_cuda_hc_mix_guard(const lie_cuda_hc_args *a,lie_cuda_span g,lie_error *e) { assert(g.data);return lie_cuda_hc_mix(a,e); }
+lie_status lie_cuda_qmm_guarded_enqueue_summed(const lie_cuda_qmm_args *a,lie_cuda_span g,lie_error *e) { assert(g.data);return lie_cuda_qmm_enqueue_summed(a,e); }
+lie_status lie_cuda_qmm_partials_guard_enqueue(const lie_cuda_qmm_args *a,uint32_t parts,lie_cuda_span g,lie_error *e) { assert(g.data);return lie_cuda_qmm_partials_enqueue(a,parts,e); }
 static uintptr_t address;
 static lie_cuda_span span(uint64_t n) { address+=0x10000000000ull;return n?(lie_cuda_span){(void*)address,n}:(lie_cuda_span){0}; }
 int main(void) {
@@ -29,6 +34,10 @@ int main(void) {
         for (unsigned i=0;i<LIE_HC_BUFFER_COUNT;++i) a.buffers[i]=span(s.bytes[i]);
         calls=fail_at=0;assert(lie_cuda_hc_enqueue(&a,&e)==LIE_OK && calls==5);
         for (unsigned n=1;n<=5;++n) { calls=0;fail_at=n;assert(lie_cuda_hc_enqueue(&a,&e)==LIE_BACKEND_FAILED && calls==n); }
+        lie_cuda_span guard=span(4);calls=fail_at=0;assert(lie_cuda_hc_guard_enqueue(&a,guard,&e)==LIE_OK && calls==5);
+        for(unsigned n=1;n<=5;++n) { calls=0;fail_at=n;assert(lie_cuda_hc_guard_enqueue(&a,guard,&e)==LIE_BACKEND_FAILED && calls==n); }
+        for(unsigned i=0;i<LIE_HC_BUFFER_COUNT;++i) assert(lie_cuda_hc_guard_validate(&a,a.buffers[i],&e)==LIE_INVALID);
+        guard.bytes=3;calls=0;assert(lie_cuda_hc_guard_enqueue(&a,guard,&e)==LIE_INVALID && !calls);
         for (unsigned i=0;i<LIE_HC_BUFFER_COUNT;++i) {
             lie_cuda_hc_args b=a;b.buffers[i].bytes--;calls=0;
             assert(lie_cuda_hc_enqueue(&b,&e)==LIE_INVALID && calls==0);

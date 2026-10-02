@@ -128,3 +128,7 @@ The numerical components and loading order derive from MIT TensorFold at
 `families/qwen4_exp/cuda/weights.py`, attention/glue/QSA kernels and affine32
 kernels. Required TensorFold and MiaAI notices remain in `third_party/` and
 source identities in `third_party/tensorfold-audit.json`.
+
+The branch is now consumed by the [complete attention layer](CUDA-ATTN-LAYER.md),
+which supplies HC input sums, guards downstream HC/MoE work and treats all
+appended cache/residual state as a joint candidate. The block ABI is unchanged.

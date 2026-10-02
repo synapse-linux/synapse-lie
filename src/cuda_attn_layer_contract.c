@@ -1,0 +1,45 @@
+/* SPDX-License-Identifier: MIT */
+#include "cuda_attn_layer_internal.h"
+#include "cuda_attn_internal.h"
+#include <stdio.h>
+static lie_status bad(lie_error *e,const char *m) { if (e) snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID; }
+void lie_cuda_attn_layer_writebacks(const lie_cuda_attn_layer_args *a,lie_cuda_hc_writeback_args w[3]) {
+    const lie_cuda_hc_args *h=&a->attention_hc,*m=&a->mlp_hc;
+    w[0]=(lie_cuda_hc_writeback_args){.abi_version=1,.struct_bytes=sizeof(w[0]),.rows=h->rows,.dims=h->dims,.streams=h->streams,.stream=h->stream,
+        .h=a->input,.hout=h->buffers[LIE_HC_H],.pss=h->buffers[LIE_HC_PSS]};
+    w[1]=w[0];w[1].mode=1;w[1].h=w[0].hout;w[1].hout=m->buffers[LIE_HC_H];w[1].pss=m->buffers[LIE_HC_PSS];
+    w[1].branch=a->attention.output.output;w[1].inject=h->buffers[LIE_HC_INJECT];
+    w[2]=w[0];w[2].mode=2;w[2].h=w[1].hout;w[2].hout=a->output;w[2].pss=a->output_pss;
+    w[2].inject=m->buffers[LIE_HC_INJECT];w[2].slots=a->moe.plan.slots;w[2].y_f32=!a->moe.plan.prefill;w[2].y=a->moe.pair_output;w[2].weights=a->moe.weights;
+}
+lie_status lie_cuda_attn_layer_validate(const lie_cuda_attn_layer_args *a,lie_error *e) {
+    if (!a || a->abi_version!=LIE_CUDA_ATTN_LAYER_ABI || a->struct_bytes!=sizeof(*a)) return bad(e,"Invalid attention-layer ABI");
+    const lie_cuda_hc_args *h=&a->attention_hc,*m=&a->mlp_hc;const lie_cuda_attn_block_args *b=&a->attention;const lie_cuda_moe_args *v=&a->moe;
+    lie_cuda_hc_sizes hs,ms;lie_status s=lie_cuda_hc_validate(h,&hs,e);if (s!=LIE_OK) return s;
+    s=lie_cuda_hc_validate(m,&ms,e);if (s!=LIE_OK) return s;s=lie_cuda_attn_block_validate(b,e);if (s!=LIE_OK) return s;
+    lie_cuda_moe_sizes vs;s=lie_cuda_moe_pairs_validate(v,&vs,e);if (s!=LIE_OK) return s;
+    if (!h->has_inject || !m->has_inject || h->rows!=m->rows || h->dims!=m->dims || h->streams!=m->streams || h->low!=m->low ||
+        h->epsilon!=m->epsilon || h->epsilon!=b->prep.epsilon || h->prefill!=m->prefill || h->stream!=m->stream ||
+        h->rows!=b->prep.rows || h->rows!=v->plan.rows || h->prefill!=b->input.mode || h->prefill!=v->plan.prefill ||
+        h->stream!=b->prep.stream || h->stream!=v->plan.stream || h->dims!=b->input.k || b->input.input_stride!=h->dims ||
+        h->dims!=v->dims || v->input_stride!=h->dims || b->input.x.data!=h->buffers[LIE_HC_MIXED].data ||
+        b->input.sums.data!=h->buffers[LIE_HC_MIX_SUMS].data || v->x.data!=m->buffers[LIE_HC_MIXED].data)
+        return bad(e,"Attention-layer geometry, streams or connections differ");
+    lie_cuda_hc_writeback_args w[3];lie_cuda_attn_layer_writebacks(a,w);lie_cuda_hc_writeback_sizes ws;
+    s=lie_cuda_hc_writeback_validate(&w[0],&ws,e);if (s!=LIE_OK) return s;
+    s=lie_cuda_hc_writeback_guard_validate(&w[1],b->status,e);if (s!=LIE_OK) return s;
+    s=lie_cuda_hc_guard_validate(m,b->status,e);if (s!=LIE_OK) return s;s=lie_cuda_moe_pairs_guard_validate(v,b->status,e);if (s!=LIE_OK) return s;
+    lie_cuda_span fault={(char*)v->plan.counts.data+8,4};s=lie_cuda_hc_writeback_guard_validate(&w[2],fault,e);if (s!=LIE_OK) return s;
+    uintptr_t flag=(uintptr_t)a->status.data;if (!flag || flag%4 || a->status.bytes<4 || flag>UINTPTR_MAX-4) return bad(e,"Invalid attention-layer status");
+    lie_cuda_span spans[96],as[45];uint64_t bytes[96],ab[45];unsigned count=0;
+    for(unsigned i=0;i<LIE_HC_BUFFER_COUNT;++i) { spans[count]=h->buffers[i];bytes[count++]=hs.bytes[i];spans[count]=m->buffers[i];bytes[count++]=ms.bytes[i]; }
+    lie_cuda_attn_block_spans(b,as,ab);
+    for(unsigned i=0;i<45;++i) if(i!=35 && i!=39) { spans[count]=as[i];bytes[count++]=ab[i]; } /* Connected HC mixed/sums already present. */
+    const lie_cuda_span extra[]={v->router,v->gate_up,v->down,v->logits,v->weights,v->act,v->pair_output,v->plan.picks,v->plan.members,v->plan.items,v->plan.counts,v->plan.rank,v->plan.hist,a->input,a->output,a->output_pss,a->status};
+    const uint64_t n[]={vs.router,vs.gate_up,vs.down,vs.logits,vs.weights,vs.act,vs.pair_output,vs.plan.picks_bytes,vs.plan.members_bytes,vs.plan.items_bytes,vs.plan.counts_bytes,vs.plan.rank_bytes,vs.plan.hist_bytes,hs.bytes[LIE_HC_H],hs.bytes[LIE_HC_H],hs.bytes[LIE_HC_PSS],4};
+    _Static_assert(2*LIE_HC_BUFFER_COUNT+45-2+sizeof(extra)/sizeof(*extra)==96,"Canonical attention layer span count");
+    for(unsigned i=0;i<17;++i) { spans[count]=extra[i];bytes[count++]=n[i]; }
+    for(unsigned i=0;i<count;++i) for(unsigned j=0;j<i;++j) { uintptr_t x=(uintptr_t)spans[i].data,y=(uintptr_t)spans[j].data;
+        if(bytes[i] && bytes[j] && x<y+bytes[j] && y<x+bytes[i]) return bad(e,"Attention-layer canonical spans overlap"); }
+    return LIE_OK;
+}

@@ -1,5 +1,24 @@
 # DS4 / synapse-lie coordination
 
+## DGX Spark complete attention-layer window completed — 2026-10-02
+
+The dedicated `.158` assignment admits 44 sequential native arms with fresh
+preflight and the own EX|NB lease. Forty-three pass; the first CPU build's
+fixture indentation warning exits 2 and remains retained with its source
+capsule. Corrected CPU/sanitizer, original-layer, shared guard and regression
+checks all pass. Original attention-layer arms read 1618998336 layer bytes plus
+983040 calibration bytes; original linear regression arms retain their earlier
+payload scope. No full-model load or reference inference request is made.
+
+At **17:38:36.354529 UTC**, all 88 recorded supervisor/child identities are
+absent, both source capsules unchanged and the same lease free. All 186
+collected files verify by hash. GPU/platform peaks are 55/80.7 C; minimum sampled
+MemAvailable is 4490387456 bytes. The reference's admitted identity remains
+present. ACPI, coexistence and 8192 MiB admission-estimate limitations remain
+explicit; no reservation/cap or performance isolation is claimed. No main/Q2 ACK,
+`.157` work, foreign termination, install, tuning, deployment or publication
+occurs. See the [complete-layer receipt](benchmarks/2026-10-02/dgx-attn-layer/verification.json).
+
 ## DGX Spark original attention-branch window completed — 2026-10-02
 
 The dedicated `.158` assignment admits 50 sequential native arms, each with

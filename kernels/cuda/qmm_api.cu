@@ -48,3 +48,12 @@ extern "C" lie_status lie_cuda_qmm_partials_enqueue(const lie_cuda_qmm_args *a,u
     if (e) std::snprintf(e->message,sizeof(e->message),"CUDA affine32 partials failed: %s; drain stream",cudaGetErrorString(r));
     return LIE_BACKEND_FAILED;
 }
+
+extern "C" lie_status lie_cuda_qmm_partials_guard_enqueue(const lie_cuda_qmm_args *a,uint32_t parts,lie_cuda_span guard,lie_error *e) {
+    lie_status st=lie_cuda_qmm_partials_guard_validate(a,parts,guard,e);if (st!=LIE_OK) return st;
+    lie_cuda_qmm_sizes s;lie_cuda_qmm_partials_validate(a,parts,&s,e);
+    cudaError_t r=lie_qmm_partials_guarded_launch(*a,s,(const unsigned*)guard.data);
+    if (r==cudaSuccess) return LIE_OK;
+    if (e) std::snprintf(e->message,sizeof(e->message),"CUDA guarded affine32 partials failed: %s; drain stream",cudaGetErrorString(r));
+    return LIE_BACKEND_FAILED;
+}

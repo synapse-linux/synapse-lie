@@ -9,6 +9,9 @@ void lie_cuda_hc_projections(const lie_cuda_hc_args *,lie_cuda_qmm_args *,lie_cu
 lie_status lie_cuda_hc_norm(const lie_cuda_hc_args *,lie_error *);
 lie_status lie_cuda_hc_act(const lie_cuda_hc_args *,uint32_t parts,lie_error *);
 lie_status lie_cuda_hc_mix(const lie_cuda_hc_args *,lie_error *);
+lie_status lie_cuda_hc_norm_guard(const lie_cuda_hc_args *,lie_cuda_span,lie_error *);
+lie_status lie_cuda_hc_act_guard(const lie_cuda_hc_args *,uint32_t parts,lie_cuda_span,lie_error *);
+lie_status lie_cuda_hc_mix_guard(const lie_cuda_hc_args *,lie_cuda_span,lie_error *);
 #ifdef __cplusplus
 }
 #endif

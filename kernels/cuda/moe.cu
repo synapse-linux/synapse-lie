@@ -21,9 +21,10 @@ __device__ void mma(float (&c)[4],unsigned a0,unsigned a1,unsigned a2,unsigned a
     asm("mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32 {%0,%1,%2,%3}, {%4,%5,%6,%7}, {%8,%9}, {%0,%1,%2,%3};"
         : "+f"(c[0]),"+f"(c[1]),"+f"(c[2]),"+f"(c[3]) : "r"(a0),"r"(a1),"r"(a2),"r"(a3),"r"(b0),"r"(b1));
 }
-template<int BM,int BN,int BK>
+template<int BM,int BN,int BK,bool GUARDED=false>
 __global__ __launch_bounds__(128) void router(const __nv_bfloat16 *x,const __nv_bfloat16 *w,float *out,
-                                            unsigned rows,unsigned n,unsigned k,unsigned stride) {
+                                            unsigned rows,unsigned n,unsigned k,unsigned stride,const unsigned *guard) {
+    if constexpr (GUARDED) { if (*guard) return; }
     __shared__ __align__(16) __nv_bfloat16 tiles[2][(BM+BN)*BK];
     const unsigned tid=threadIdx.x,lane=tid%32,warp=tid/32,g=lane/4,t=lane%4;
     const unsigned row0=blockIdx.x*BM,col0=blockIdx.y*BN;
@@ -80,7 +81,9 @@ __device__ void warp_max(float &v,int &id) {
         if (other>v || (other==v && oi<id)) { v=other;id=oi; }
     }
 }
-__global__ __launch_bounds__(128) void select(const float *logits,int *picks,float *weights,unsigned experts,unsigned slots) {
+template<bool GUARDED=false>
+__global__ __launch_bounds__(128) void select(const float *logits,int *picks,float *weights,unsigned experts,unsigned slots,const unsigned *guard) {
+    if constexpr (GUARDED) { if (*guard) { if (threadIdx.x<slots) { picks[(size_t)blockIdx.x*slots+threadIdx.x]=-1;weights[(size_t)blockIdx.x*slots+threadIdx.x]=0; }return; } }
     __shared__ float values[4],selected[32],best;__shared__ int indices[4],chosen;
     unsigned row=blockIdx.x,tid=threadIdx.x,ne=experts-1;
     float candidates[8];bool invalid=false;
@@ -138,11 +141,11 @@ lie_status result(cudaError_t r,lie_error *e) {
     if (e) std::snprintf(e->message,sizeof(e->message),"CUDA MoE failed: %s; drain stream",cudaGetErrorString(r));
     return LIE_BACKEND_FAILED;
 }
-template<int BM,int BN,int BK> void launch_router(const lie_cuda_moe_args &a) {
+template<int BM,int BN,int BK,bool GUARDED=false> void launch_router(const lie_cuda_moe_args &a,const unsigned *guard=nullptr) {
     dim3 grid((a.plan.rows+BM-1)/BM,(a.plan.experts+BN-1)/BN);
-    router<BM,BN,BK><<<grid,128,0,static_cast<cudaStream_t>(a.plan.stream)>>>(
+    router<BM,BN,BK,GUARDED><<<grid,128,0,static_cast<cudaStream_t>(a.plan.stream)>>>(
         static_cast<const __nv_bfloat16*>(a.x.data),static_cast<const __nv_bfloat16*>(a.router.data),
-        static_cast<float*>(a.logits.data),a.plan.rows,a.plan.experts,a.dims,a.input_stride);
+        static_cast<float*>(a.logits.data),a.plan.rows,a.plan.experts,a.dims,a.input_stride,guard);
 }
 }
 extern "C" lie_status lie_cuda_moe_router(const lie_cuda_moe_args *a,lie_error *e) {
@@ -155,8 +158,8 @@ extern "C" lie_status lie_cuda_moe_router(const lie_cuda_moe_args *a,lie_error *
     return result(cudaGetLastError(),e);
 }
 extern "C" lie_status lie_cuda_moe_select(const lie_cuda_moe_args *a,lie_error *e) {
-    select<<<a->plan.rows,128,0,static_cast<cudaStream_t>(a->plan.stream)>>>(static_cast<const float*>(a->logits.data),
-        static_cast<int*>(a->plan.picks.data),static_cast<float*>(a->weights.data),a->plan.experts,a->plan.slots);
+    select<false><<<a->plan.rows,128,0,static_cast<cudaStream_t>(a->plan.stream)>>>(static_cast<const float*>(a->logits.data),
+        static_cast<int*>(a->plan.picks.data),static_cast<float*>(a->weights.data),a->plan.experts,a->plan.slots,nullptr);
     return result(cudaGetLastError(),e);
 }
 extern "C" lie_status lie_cuda_moe_combine(const lie_cuda_moe_args *a,lie_error *e) {
@@ -165,5 +168,21 @@ extern "C" lie_status lie_cuda_moe_combine(const lie_cuda_moe_args *a,lie_error 
         static_cast<const int*>(a->plan.counts.data),static_cast<__nv_bfloat16*>(a->output.data),a->dims,a->plan.slots);
     else combine<false><<<grid,256,0,stream>>>(a->pair_output.data,static_cast<const float*>(a->weights.data),
         static_cast<const int*>(a->plan.counts.data),static_cast<__nv_bfloat16*>(a->output.data),a->dims,a->plan.slots);
+    return result(cudaGetLastError(),e);
+}
+
+extern "C" lie_status lie_cuda_moe_router_guard(const lie_cuda_moe_args *a,lie_cuda_span guard,lie_error *e) {
+    int device=-1;cudaError_t r=cudaGetDevice(&device);if (r!=cudaSuccess) return result(r,e);
+    if (device!=a->launch.device) { if (e) std::snprintf(e->message,sizeof(e->message),"MoE belongs to another CUDA device");return LIE_WRONG_OWNER; }
+    if (a->plan.rows<=16) launch_router<16,32,256,true>(*a,(const unsigned*)guard.data);
+    else if (a->plan.rows<=32) launch_router<32,64,64,true>(*a,(const unsigned*)guard.data);
+    else if (a->plan.rows<=64) launch_router<64,64,64,true>(*a,(const unsigned*)guard.data);
+    else launch_router<128,64,64,true>(*a,(const unsigned*)guard.data);
+    return result(cudaGetLastError(),e);
+}
+
+extern "C" lie_status lie_cuda_moe_select_guard(const lie_cuda_moe_args *a,lie_cuda_span guard,lie_error *e) {
+    select<true><<<a->plan.rows,128,0,static_cast<cudaStream_t>(a->plan.stream)>>>(static_cast<const float*>(a->logits.data),
+        static_cast<int*>(a->plan.picks.data),static_cast<float*>(a->weights.data),a->plan.experts,a->plan.slots,(const unsigned*)guard.data);
     return result(cudaGetLastError(),e);
 }

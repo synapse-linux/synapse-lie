@@ -28,6 +28,11 @@ lie_status lie_cuda_hc_validate(const lie_cuda_hc_args *,lie_cuda_hc_sizes *,lie
  * creation, host wait or publication. All buffers are borrowed and disjoint.
  * This is the separate-kernel path; fused small-row readout remains separate. */
 lie_status lie_cuda_hc_enqueue(const lie_cuda_hc_args *,lie_error *);
+/* Immutable device U32 guard, aligned4/disjoint from every used HC span.
+ * Nonzero suppresses all reads/writes, including both projections/partials.
+ * Guard and operands stay pinned and ordered on the borrowed stream. */
+lie_status lie_cuda_hc_guard_validate(const lie_cuda_hc_args *,lie_cuda_span,lie_error *);
+lie_status lie_cuda_hc_guard_enqueue(const lie_cuda_hc_args *,lie_cuda_span,lie_error *);
 /* Apply none (0), BF16 branch (1), ordered MoE slots (2), or F32 partials (3).
  * H/HOUT may be exactly equal (mutable working activation), otherwise disjoint.
  * All other spans must be disjoint. mode 0 copies H if needed and computes PSS.

@@ -179,3 +179,14 @@ runtime is linked into LIE.
 The loading classifier derives its thresholds from the same pin's family
 `reader.py`, with tensor names/shapes from `weights.py`. Both hashes were checked;
 bounded I/O, interval ambiguity checks, ownership and byte staging are LIE-owned.
+
+## Guarded HC readout
+
+The additive `lie_cuda_hc_guard_enqueue` validates an immutable aligned U32
+device guard against every used HC span. A nonzero guard suppresses all operand
+reads and output writes in normalization, both qmm projections, activation and
+mixing. TG uses the new explicit-partial qmm guard through all 32 slices.
+The [complete attention-layer campaign](CUDA-ATTN-LAYER.md) checks the guarded
+valid path with original weights and uninitialized blocked operands through
+129 rows, with/without injection and in both modes. Completion/lifetime rules
+are unchanged; a skipped readout has no valid new output.

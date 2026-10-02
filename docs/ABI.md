@@ -1,5 +1,11 @@
 # Experimental transitional execution ABI 2
 
+The additive [complete attention-layer ABI 1](CUDA-ATTN-LAYER.md) connects
+HC, the projected attention branch and deferred MoE through one C17 submission
+contract. It validates 96 canonical spans and the current device before enqueue.
+Reusable guards extend HC readout, qmm explicit partials and deferred MoE; they
+do not alter executor capabilities or imply completed-call semantics.
+
 The additive [attention-block ABI 1](CUDA-ATTN-BLOCK.md) validates and submits
 both affine4 projections, preparation, QSA, attention, gate and final candidate
 check from C17. Its scalar status is valid only after device completion; it
