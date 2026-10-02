@@ -1,5 +1,12 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The [cross-layer guard fixture](CUDA-LAYER-GUARDS.md) reports geometry, graph
+replays, candidate preservation and immutable upstream status. Original layer
+fixtures separately report zero-guard equivalence and graph failure/recovery.
+These are correctness observations, not generated token counts, accepted
+frontiers or performance metrics. No inference thread is added; CUDA sanitizer
+analysis workers are outside the inference scheduler.
+
 The [shared loading owner](CUDA-MODEL-WEIGHTS.md) reports requested arena and
 temporary device bytes, peak requested device/host staging, resident group/pin
 counts and poisoned/ready state. Successful-load source bytes are cumulative

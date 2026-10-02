@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 #define LIE_CUDA_LINEAR_LAYER_ABI 1u
-enum { LIE_LINEAR_MOE_FAULT=1u,LIE_LINEAR_STATE_NONFINITE=2u,LIE_LINEAR_CONV_NONFINITE=4u,LIE_LINEAR_OUTPUT_NONFINITE=8u,LIE_LINEAR_PSS_NONFINITE=16u };
+enum { LIE_LINEAR_MOE_FAULT=1u,LIE_LINEAR_STATE_NONFINITE=2u,LIE_LINEAR_CONV_NONFINITE=4u,LIE_LINEAR_OUTPUT_NONFINITE=8u,LIE_LINEAR_PSS_NONFINITE=16u,LIE_LINEAR_UPSTREAM=32u };
 typedef struct {
     uint32_t abi_version,struct_bytes;
     lie_cuda_hc_args attention_hc,mlp_hc;
@@ -33,6 +33,12 @@ lie_status lie_cuda_linear_layer_validate(const lie_cuda_linear_layer_args *,lie
  * may be written but is invalid. Failed/cancelled enqueue still pins all spans.
  * This is not yet a model executor/shared completion-ticket implementation. */
 lie_status lie_cuda_linear_layer_enqueue(const lie_cuda_linear_layer_args *,lie_error *);
+/* Immutable aligned upstream U32, disjoint from all canonical spans. Nonzero
+ * suppresses numerical operand reads/writes; guard is never reset.
+ * Keep guard and operands alive/immutable through device completion.
+ * A nonzero guard publishes LIE_LINEAR_UPSTREAM as the final layer status. */
+lie_status lie_cuda_linear_layer_guard_validate(const lie_cuda_linear_layer_args *,lie_cuda_span,lie_error *);
+lie_status lie_cuda_linear_layer_guard_enqueue(const lie_cuda_linear_layer_args *,lie_cuda_span,lie_error *);
 #ifdef __cplusplus
 }
 #endif

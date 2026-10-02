@@ -212,6 +212,17 @@ static void faults(cudaGraphExec_t exec,lie_cuda_attn_layer_args *a) {
     for(unsigned i=0;i<2;++i) { lie_cuda_span tail=slice(spans[i],spans[i].bytes-bytes[i],bytes[i]);void *saved=readback(tail,bytes[i]);upload(tail,nan+i,bytes[i]);ok(lie_cuda_attn_layer_check(a,&error));CHECK(status(a)==bits[i]);upload(tail,saved,bytes[i]);free(saved); }
     ok(lie_cuda_attn_layer_check(a,&error));CHECK(!status(a));
 }
+static void upstream_graph(lie_cuda_attn_layer_args *a,const lie_cuda_attn_layer_args *reference) {
+    lie_cuda_span guard=device(4);unsigned zero=0,failed=1;upload(guard,&zero,4);initial_history(a);
+    CUDA(cudaStreamSynchronize(stream));cudaGraph_t graph;cudaGraphExec_t exec;CUDA(cudaStreamBeginCapture(stream,cudaStreamCaptureModeThreadLocal));
+    ok(lie_cuda_attn_layer_guard_enqueue(a,guard,&error));CUDA(cudaStreamEndCapture(stream,&graph));CUDA(cudaGraphInstantiate(&exec,graph,0));
+    CUDA(cudaGraphLaunch(exec,stream));phase="zero upstream attention guard";candidates(a,reference);
+    upload(guard,&failed,4);fill(a->output,0xa5);fill(a->output_pss,0xa5);initial_history(a);
+    CUDA(cudaGraphLaunch(exec,stream));CHECK(status(a)==LIE_ATTN_LAYER_UPSTREAM);sentinel(a->output);sentinel(a->output_pss);preserved(guard,&failed,4);
+    lie_cuda_span cache[6];cache_spans(a,cache);for(unsigned i=0;i<6;++i)exact(cache[i],original_cache[i],cache[i].bytes);
+    upload(guard,&zero,4);CUDA(cudaGraphLaunch(exec,stream));phase="upstream attention graph recovery";candidates(a,reference);
+    CUDA(cudaGraphExecDestroy(exec));CUDA(cudaGraphDestroy(graph));
+}
 int main(int argc,char **argv) {
     CHECK(argc==11&&(!strcmp(argv[2],"decode")||!strcmp(argv[2],"prefill")));unsigned mode=!strcmp(argv[2],"prefill"),rows=0;
     if(!strcmp(argv[3],"1"))rows=1;else if(!strcmp(argv[3],"7"))rows=7;else if(!strcmp(argv[3],"33"))rows=33;
@@ -234,7 +245,7 @@ int main(int argc,char **argv) {
     lie_cuda_attn_layer_args wrong=a;wrong.moe.launch.device=127;fill(a.status,0xa5);CHECK(lie_cuda_attn_layer_enqueue(&wrong,&error)==LIE_WRONG_OWNER);sentinel(a.status);
     submit(&a);CHECK(!status(&a));uint16_t *out=readback(a.output,a.output.bytes);double amplitude=0;unsigned changed=0;
     for(size_t i=0;i<a.output.bytes/2;++i) { CHECK(isfinite(f32(out[i])));if(fabs(f32(out[i]))>amplitude)amplitude=fabs(f32(out[i]));changed|=out[i]!=input[i]; }CHECK(amplitude>0&&changed);free(out);
-    double ratio=router_check(&a);lie_cuda_attn_layer_args b=a;runtime(&b,rows);initial_copy(&b,&a);decomposed(&b);phase="decomposed reference layer";candidates(&a,&b);chunks(&a);
+    double ratio=router_check(&a);lie_cuda_attn_layer_args b=a;runtime(&b,rows);initial_copy(&b,&a);decomposed(&b);phase="decomposed reference layer";candidates(&a,&b);chunks(&a);upstream_graph(&a,&b);
     cudaGraph_t graph;cudaGraphExec_t exec;CUDA(cudaStreamSynchronize(stream));CUDA(cudaStreamBeginCapture(stream,cudaStreamCaptureModeThreadLocal));submit(&a);CUDA(cudaStreamEndCapture(stream,&graph));CUDA(cudaGraphInstantiate(&exec,graph,0));
     initial_history(&a);CUDA(cudaGraphLaunch(exec,stream));CUDA(cudaGraphLaunch(exec,stream));phase="graph replay";candidates(&a,&b);preserved(a.input,input,a.input.bytes);
     faults(exec,&a);phase="fault recovery";candidates(&a,&b);preserved(a.input,input,a.input.bytes);
@@ -243,6 +254,6 @@ int main(int argc,char **argv) {
         size_t hi=i==5?(size_t)((position+rows)/4)*256:(size_t)(position+rows)*cache[i].bytes/capacity;
         exact(cache[i],original_cache[i],lo);exact(slice(cache[i],hi,cache[i].bytes-hi),slice(original_cache[i],hi,original_cache[i].bytes-hi),cache[i].bytes-hi);
     }
-    printf("{\"scope\":\"original-layer3-attention-synthetic-activations-history\",\"rows\":%u,\"prefill\":%u,\"capacity\":%u,\"position\":%u,\"payload_bytes\":%llu,\"norm_payload_bytes\":%llu,\"device_allocation_bytes\":%llu,\"output_max_abs\":%.9g,\"router_bound_ratio\":%.9g,\"compiled_attention_reference_exact\":true,\"decomposed_exact\":true,\"chunk_exact\":true,\"graph_replays\":2,\"inputs_prefix_immutable\":true,\"fault_bits_checked\":15,\"fault_output_preserved\":true}\n",rows,mode,capacity,position,(unsigned long long)payload,(unsigned long long)norm.payload_bytes,(unsigned long long)allocated_bytes,amplitude,ratio);
+    printf("{\"scope\":\"original-layer3-attention-synthetic-activations-history\",\"rows\":%u,\"prefill\":%u,\"capacity\":%u,\"position\":%u,\"payload_bytes\":%llu,\"norm_payload_bytes\":%llu,\"device_allocation_bytes\":%llu,\"output_max_abs\":%.9g,\"router_bound_ratio\":%.9g,\"compiled_attention_reference_exact\":true,\"decomposed_exact\":true,\"chunk_exact\":true,\"graph_replays\":2,\"inputs_prefix_immutable\":true,\"fault_bits_checked\":31,\"fault_output_preserved\":true,\"upstream_guard_graph_exact\":true}\n",rows,mode,capacity,position,(unsigned long long)payload,(unsigned long long)norm.payload_bytes,(unsigned long long)allocated_bytes,amplitude,ratio);
     CUDA(cudaGraphExecDestroy(exec));CUDA(cudaGraphDestroy(graph));CUDA(cudaStreamSynchronize(stream));while(allocated)CUDA(cudaFree(allocations[--allocated]));for(unsigned i=0;i<6;++i)DRIVER(cuModuleUnload(modules[i]));CUDA(cudaStreamDestroy(stream));free(input);lie_weight_index_close(&idx);return 0;
 }

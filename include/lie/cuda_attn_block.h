@@ -31,6 +31,13 @@ lie_status lie_cuda_attn_block_validate(const lie_cuda_attn_block_args *,lie_err
 lie_status lie_cuda_attn_block_enqueue(const lie_cuda_attn_block_args *,lie_error *);
 /* Input group32 sums already produced by an upstream HC/readout stage. */
 lie_status lie_cuda_attn_block_enqueue_summed(const lie_cuda_attn_block_args *,lie_error *);
+/* Immutable aligned upstream U32, disjoint from all canonical spans. Nonzero
+ * suppresses numerical operand reads/writes; guard is never reset. Attention
+ * control position remains a valid initialized frontier, even on upstream fault.
+ * Keep guard and operands alive/immutable through device completion. */
+lie_status lie_cuda_attn_block_guard_validate(const lie_cuda_attn_block_args *,lie_cuda_span,lie_error *);
+lie_status lie_cuda_attn_block_guard_enqueue(const lie_cuda_attn_block_args *,lie_cuda_span,lie_error *);
+lie_status lie_cuda_attn_block_guard_enqueue_summed(const lie_cuda_attn_block_args *,lie_cuda_span,lie_error *);
 #ifdef __cplusplus
 }
 #endif

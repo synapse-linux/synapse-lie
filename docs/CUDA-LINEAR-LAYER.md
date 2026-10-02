@@ -3,8 +3,9 @@
 `lie_cuda_linear` composes one sequence through input residual/PSS → attention HC
 → projected DeltaNet → residual/PSS → MLP HC → MoE pairs → guarded residual/PSS
 → candidate validation. The original checkpoint's layer zero has this geometry
-and no PLE. Layers with PLE, attention/QSA, the embedding/head, tokenizer and
-full model owner remain separate work.
+and no PLE. [PLE](CUDA-PLE.md), the [attention layer](CUDA-ATTN-LAYER.md) and
+[embedding/head](CUDA-MODEL-IO.md) have separate component qualification.
+Their full-model/session integration and tokenizer remain work.
 
 ## Ownership and arithmetic
 
@@ -42,6 +43,11 @@ The following asynchronous check resets and fills a separate device status:
 | 4 | Nonfinite candidate convolution state |
 | 8 | Nonfinite output residual |
 | 16 | Nonfinite output sum of squares |
+| 32 | Upstream failure in the additive guarded entry point |
+
+The [cross-layer guarded entry point](CUDA-LAYER-GUARDS.md) suppresses numerical
+reads/writes throughout the layer and reports only bit 32 on upstream failure.
+The ordinary entry point retains its preceding status semantics.
 
 Only successful device completion **and status zero** permit use of any
 candidate. On MoE fault the checker skips suppressed output; on another numeric
@@ -89,7 +95,7 @@ an independent propagated whole-layer error bound, full upstream parity, model
 quality, context coverage or PP/TG throughput.
 
 The shared C reactive executor, completion-ticket/state commit, multisequence
-batch policy, fused small-row HC, PLE/SSD overlap, attention/QSA, int8 KV,
+batch policy, fused small-row HC, PLE/SSD overlap, complete model integration,
 MTP/vision and matched full-model quality/performance gates remain required.
 
 ## Native result — 2026-10-02

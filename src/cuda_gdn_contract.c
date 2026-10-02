@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/cuda_gdn.h"
+#include "cuda_guard.h"
 #include <math.h>
 #include <stdio.h>
 static lie_status bad(lie_error *e,const char *m) {
@@ -47,4 +48,8 @@ lie_status lie_cuda_gdn_validate(const lie_cuda_gdn_args *a,lie_cuda_gdn_sizes *
         }
     }
     return LIE_OK;
+}
+lie_status lie_cuda_gdn_guard_validate(const lie_cuda_gdn_args *a,lie_cuda_span guard,lie_error *e) {
+    lie_cuda_gdn_sizes s;lie_status st=lie_cuda_gdn_validate(a,&s,e);if(st!=LIE_OK)return st;
+    return lie_cuda_guard_spans(guard,a->buffers,s.bytes,LIE_GDN_BUFFER_COUNT,e);
 }

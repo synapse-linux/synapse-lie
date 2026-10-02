@@ -1,8 +1,9 @@
 /* SPDX-License-Identifier: MIT */
+#include "cuda_guard.h"
 #include "cuda_attn_internal.h"
 #include <stdio.h>
 static lie_status bad(lie_error *e,const char *m) { if (e) snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID; }
-lie_status lie_cuda_attn_block_validate(const lie_cuda_attn_block_args *a,lie_error *e) {
+static lie_status validate(const lie_cuda_attn_block_args *a,const lie_cuda_span *guard,lie_error *e) {
     if (!a || a->abi_version!=LIE_CUDA_ATTN_BLOCK_ABI || a->struct_bytes!=sizeof(*a)) return bad(e,"Invalid attention block ABI");
     const lie_cuda_attn_prep_args *p=&a->prep;const lie_cuda_qsa_score_args *q=&a->index;const lie_cuda_qsa_select_args *s=&a->selection;
     const lie_cuda_attention_args *t=&a->attention;const lie_cuda_attn_gate_args *g=&a->gate;const lie_cuda_qmm_args *in=&a->input,*out=&a->output;
@@ -37,7 +38,7 @@ lie_status lie_cuda_attn_block_validate(const lie_cuda_attn_block_args *a,lie_er
         uintptr_t x=(uintptr_t)spans[i].data,y=(uintptr_t)spans[j].data;
         if (n[i] && n[j] && x<y+n[j] && y<x+n[i]) return bad(e,"Attention block canonical spans overlap");
     }
-    return LIE_OK;
+    return guard?lie_cuda_guard_spans(*guard,spans,n,45,e):LIE_OK;
 }
 
 /* Validated descriptors only; canonical order shared by block/layer checks. */
@@ -58,3 +59,6 @@ void lie_cuda_attn_block_spans(const lie_cuda_attn_block_args *a,lie_cuda_span o
     _Static_assert(sizeof(spans)/sizeof(*spans)==45 && sizeof(n)/sizeof(*n)==45,"Canonical attention block span count");
     for (unsigned i=0;i<45;++i) { out_spans[i]=spans[i];out_bytes[i]=n[i]; }
 }
+
+lie_status lie_cuda_attn_block_validate(const lie_cuda_attn_block_args *a,lie_error *e) { return validate(a,NULL,e); }
+lie_status lie_cuda_attn_block_guard_validate(const lie_cuda_attn_block_args *a,lie_cuda_span guard,lie_error *e) { return validate(a,&guard,e); }

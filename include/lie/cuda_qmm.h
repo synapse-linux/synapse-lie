@@ -39,6 +39,9 @@ lie_status lie_cuda_qmm_enqueue_summed(const lie_cuda_qmm_args *, lie_error *);
  * owner retains/inspects status; this entry does not reset or overwrite it. */
 lie_status lie_cuda_qmm_guard_validate(const lie_cuda_qmm_args *,lie_cuda_span,lie_error *);
 lie_status lie_cuda_qmm_guarded_enqueue_summed(const lie_cuda_qmm_args *,lie_cuda_span,lie_error *);
+/* Same guard, with group sums produced from input for decode. A nonzero guard
+ * protects the sum producer too and leaves its destination untouched. */
+lie_status lie_cuda_qmm_guarded_enqueue(const lie_cuda_qmm_args *,lie_cuda_span,lie_error *);
 /* Decode-only F32 partials [parts,m,n], borrowing precomputed group sums.
  * parts is an explicit power of two <=32 dividing k/32. No cross-slice sum or
  * BF16 rounding: the downstream fused consumer owns those operations. */

@@ -134,6 +134,17 @@ static void candidates(const lie_cuda_linear_layer_args *a,const lie_cuda_linear
     CHECK(!status(a) && !status(b));exact(a->output,b->output,a->output.bytes);exact(a->output_pss,b->output_pss,a->output_pss.bytes);
     const unsigned ids[]={LIE_GDN_STATE_OUT,LIE_GDN_CONV_OUT};for (unsigned i=0;i<2;++i) exact(a->gdn.gdn.buffers[ids[i]],b->gdn.gdn.buffers[ids[i]],a->gdn.gdn.buffers[ids[i]].bytes);
 }
+static void upstream_graph(lie_cuda_linear_layer_args *a,const lie_cuda_linear_layer_args *reference) {
+    lie_cuda_span guard=device(4);unsigned zero=0,failed=1;upload(guard,&zero,4);
+    cudaGraph_t graph;cudaGraphExec_t exec;CUDA(cudaStreamBeginCapture(stream,cudaStreamCaptureModeThreadLocal));
+    ok(lie_cuda_linear_layer_guard_enqueue(a,guard,&error));CUDA(cudaStreamEndCapture(stream,&graph));CUDA(cudaGraphInstantiate(&exec,graph,0));
+    CUDA(cudaGraphLaunch(exec,stream));phase="zero upstream guard";candidates(a,reference);
+    upload(guard,&failed,4);lie_cuda_span spans[]={a->output,a->output_pss,a->gdn.gdn.buffers[LIE_GDN_STATE_OUT],a->gdn.gdn.buffers[LIE_GDN_CONV_OUT]};
+    for(unsigned i=0;i<4;++i)CUDA(cudaMemsetAsync(spans[i].data,0xa5,spans[i].bytes,stream));
+    CUDA(cudaGraphLaunch(exec,stream));CHECK(status(a)==LIE_LINEAR_UPSTREAM);for(unsigned i=0;i<4;++i)sentinel(spans[i]);
+    preserved(guard,&failed,4);upload(guard,&zero,4);CUDA(cudaGraphLaunch(exec,stream));phase="upstream guard graph recovery";candidates(a,reference);
+    CUDA(cudaGraphExecDestroy(exec));CUDA(cudaGraphDestroy(graph));
+}
 static void decomposed(lie_cuda_linear_layer_args *a) {
     lie_cuda_hc_writeback_args w={.abi_version=1,.struct_bytes=sizeof(w),.rows=a->attention_hc.rows,.dims=a->attention_hc.dims,.streams=a->attention_hc.streams,.stream=stream,
         .h=a->input,.hout=a->attention_hc.buffers[LIE_HC_H],.pss=a->attention_hc.buffers[LIE_HC_PSS]};
@@ -225,12 +236,12 @@ int main(int argc,char **argv) {
     upload(a.input,input,a.input.bytes);upload(a.gdn.gdn.buffers[LIE_GDN_CONV_IN],conv,gs.bytes[LIE_GDN_CONV_IN]);upload(a.gdn.gdn.buffers[LIE_GDN_STATE_IN],state,gs.bytes[LIE_GDN_STATE_IN]);
     submit(&a);CHECK(!status(&a));uint16_t *output=readback(a.output,a.output.bytes);double amplitude=0;int changed=0;
     for (size_t i=0;i<a.output.bytes/2;++i) { CHECK(isfinite(f32(output[i])));if (fabs(f32(output[i]))>amplitude) amplitude=fabs(f32(output[i]));changed|=output[i]!=input[i]; }CHECK(amplitude>0 && changed);free(output);
-    double ratio=router_check(&a);lie_cuda_linear_layer_args b=a;runtime(&b,rows);initial_copy(&b,&a);decomposed(&b);phase="decomposed candidate equivalence";candidates(&a,&b);chunks(&a);
+    double ratio=router_check(&a);lie_cuda_linear_layer_args b=a;runtime(&b,rows);initial_copy(&b,&a);decomposed(&b);phase="decomposed candidate equivalence";candidates(&a,&b);chunks(&a);upstream_graph(&a,&b);
     cudaGraph_t graph;cudaGraphExec_t executable;CUDA(cudaStreamSynchronize(stream));CUDA(cudaStreamBeginCapture(stream,cudaStreamCaptureModeThreadLocal));submit(&a);CUDA(cudaStreamEndCapture(stream,&graph));
     CUDA(cudaGraphInstantiate(&executable,graph,0));CUDA(cudaGraphLaunch(executable,stream));CUDA(cudaGraphLaunch(executable,stream));phase="graph candidate equivalence";candidates(&a,&b);
     preserved(a.input,input,a.input.bytes);preserved(a.gdn.gdn.buffers[LIE_GDN_STATE_IN],state,gs.bytes[LIE_GDN_STATE_IN]);preserved(a.gdn.gdn.buffers[LIE_GDN_CONV_IN],conv,gs.bytes[LIE_GDN_CONV_IN]);
     faults(&a);phase="fault recovery equivalence";candidates(&a,&b);preserved(a.input,input,a.input.bytes);preserved(a.gdn.gdn.buffers[LIE_GDN_STATE_IN],state,gs.bytes[LIE_GDN_STATE_IN]);preserved(a.gdn.gdn.buffers[LIE_GDN_CONV_IN],conv,gs.bytes[LIE_GDN_CONV_IN]);
-    printf("{\"scope\":\"original-layer0-linear-synthetic-activations\",\"rows\":%u,\"prefill\":%u,\"payload_bytes\":%llu,\"norm_payload_bytes\":%llu,\"device_allocation_bytes\":%llu,\"output_max_abs\":%.9g,\"router_bound_ratio\":%.9g,\"decomposed_exact\":true,\"chunk_exact\":true,\"graph_replays\":2,\"inputs_immutable\":true,\"fault_bits_checked\":31,\"fault_output_preserved\":true,\"affine4_expand_exact\":true}\n",rows,mode,(unsigned long long)payload,(unsigned long long)norm.payload_bytes,(unsigned long long)allocated_bytes,amplitude,ratio);
+    printf("{\"scope\":\"original-layer0-linear-synthetic-activations\",\"rows\":%u,\"prefill\":%u,\"payload_bytes\":%llu,\"norm_payload_bytes\":%llu,\"device_allocation_bytes\":%llu,\"output_max_abs\":%.9g,\"router_bound_ratio\":%.9g,\"decomposed_exact\":true,\"chunk_exact\":true,\"graph_replays\":2,\"inputs_immutable\":true,\"fault_bits_checked\":63,\"fault_output_preserved\":true,\"upstream_guard_graph_exact\":true,\"affine4_expand_exact\":true}\n",rows,mode,(unsigned long long)payload,(unsigned long long)norm.payload_bytes,(unsigned long long)allocated_bytes,amplitude,ratio);
     CUDA(cudaGraphExecDestroy(executable));CUDA(cudaGraphDestroy(graph));CUDA(cudaStreamSynchronize(stream));while (allocated) CUDA(cudaFree(allocations[--allocated]));CUDA(cudaStreamDestroy(stream));
     if(store) {
         lie_cuda_qwen_weight_state st;ok(lie_cuda_qwen_weights_snapshot(store,&st,&error));

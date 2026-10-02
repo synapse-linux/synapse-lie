@@ -1,4 +1,5 @@
 /* SPDX-License-Identifier: MIT */
+#include "cuda_guard.h"
 #include "cuda_attn_layer_internal.h"
 #include "cuda_attn_internal.h"
 #include <stdio.h>
@@ -12,7 +13,7 @@ void lie_cuda_attn_layer_writebacks(const lie_cuda_attn_layer_args *a,lie_cuda_h
     w[2]=w[0];w[2].mode=2;w[2].h=w[1].hout;w[2].hout=a->output;w[2].pss=a->output_pss;
     w[2].inject=m->buffers[LIE_HC_INJECT];w[2].slots=a->moe.plan.slots;w[2].y_f32=!a->moe.plan.prefill;w[2].y=a->moe.pair_output;w[2].weights=a->moe.weights;
 }
-lie_status lie_cuda_attn_layer_validate(const lie_cuda_attn_layer_args *a,lie_error *e) {
+static lie_status validate(const lie_cuda_attn_layer_args *a,const lie_cuda_span *guard,lie_error *e) {
     if (!a || a->abi_version!=LIE_CUDA_ATTN_LAYER_ABI || a->struct_bytes!=sizeof(*a)) return bad(e,"Invalid attention-layer ABI");
     const lie_cuda_hc_args *h=&a->attention_hc,*m=&a->mlp_hc;const lie_cuda_attn_block_args *b=&a->attention;const lie_cuda_moe_args *v=&a->moe;
     lie_cuda_hc_sizes hs,ms;lie_status s=lie_cuda_hc_validate(h,&hs,e);if (s!=LIE_OK) return s;
@@ -41,5 +42,8 @@ lie_status lie_cuda_attn_layer_validate(const lie_cuda_attn_layer_args *a,lie_er
     for(unsigned i=0;i<17;++i) { spans[count]=extra[i];bytes[count++]=n[i]; }
     for(unsigned i=0;i<count;++i) for(unsigned j=0;j<i;++j) { uintptr_t x=(uintptr_t)spans[i].data,y=(uintptr_t)spans[j].data;
         if(bytes[i] && bytes[j] && x<y+bytes[j] && y<x+bytes[i]) return bad(e,"Attention-layer canonical spans overlap"); }
-    return LIE_OK;
+    return guard?lie_cuda_guard_spans(*guard,spans,bytes,count,e):LIE_OK;
 }
+
+lie_status lie_cuda_attn_layer_validate(const lie_cuda_attn_layer_args *a,lie_error *e) { return validate(a,NULL,e); }
+lie_status lie_cuda_attn_layer_guard_validate(const lie_cuda_attn_layer_args *a,lie_cuda_span guard,lie_error *e) { return validate(a,&guard,e); }

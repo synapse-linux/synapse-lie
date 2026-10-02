@@ -280,6 +280,11 @@ the 32000153600-byte disk table, MTP/vision and all session/runtime overhead.
 This advances model ownership but does not yet integrate a complete session,
 asynchronous PLE I/O, sampling or the comparative performance matrix.
 
+[Cross-layer device guards](CUDA-LAYER-GUARDS.md) now connect incoming status
+through DeltaNet and complete linear/attention layers without a CPU wait.
+Original-weight zero-guard equivalence and fault propagation are qualified
+separately; this adds no throughput claim or complete-model capability.
+
 1. **Same-format input and numerical primitive**: bounded C17 Safetensors/model
    metadata and affine32 loader/packing; C CUDA boundary; one raw-pointer qmm
    primitive stripped of ATen wrappers. Validate packed bytes and PP/TG operators

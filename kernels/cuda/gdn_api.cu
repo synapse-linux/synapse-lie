@@ -15,16 +15,18 @@ extern "C" lie_status lie_cuda_gdn_device(const lie_cuda_gdn_args *a,lie_error *
 }
 // Last three qkv projection rows after accepting rows tokens; zero copies input.
 // Out-of-place by contract, so candidate publication stays outside the kernels.
-__global__ static void conv_tail(const __nv_bfloat16 *p,const __nv_bfloat16 *in,
-                                __nv_bfloat16 *out,unsigned rows,unsigned c,unsigned pw) {
+template<bool GUARDED> __global__ static void conv_tail(const __nv_bfloat16 *p,const __nv_bfloat16 *in,
+                                __nv_bfloat16 *out,unsigned rows,unsigned c,unsigned pw,const unsigned *guard) {
+    if constexpr(GUARDED) { if(*guard)return; }
     unsigned i=blockIdx.x*blockDim.x+threadIdx.x;
     if (i>=3*c) return;
     unsigned src=rows+i/c,col=i%c;
     out[i]=src<3?in[src*c+col]:p[(size_t)(src-3)*pw+col];
 }
-extern "C" lie_status lie_cuda_gdn_tail(const lie_cuda_gdn_args *a,lie_error *e) {
+extern "C" lie_status lie_cuda_gdn_tail(const lie_cuda_gdn_args *a,lie_cuda_span guard,lie_error *e) {
     unsigned c=(2*a->nk+a->nv)*128,pw=c+a->nv*128+2*a->nv;
-    conv_tail<<<(3*c+255)/256,256,0,gs(a)>>>(gp<__nv_bfloat16>(a,LIE_GDN_PROJECTION),
-        gp<__nv_bfloat16>(a,LIE_GDN_CONV_IN),gp<__nv_bfloat16>(a,LIE_GDN_CONV_OUT),a->rows,c,pw);
+    auto launch=[&](auto kernel) { kernel<<<(3*c+255)/256,256,0,gs(a)>>>(gp<__nv_bfloat16>(a,LIE_GDN_PROJECTION),
+        gp<__nv_bfloat16>(a,LIE_GDN_CONV_IN),gp<__nv_bfloat16>(a,LIE_GDN_CONV_OUT),a->rows,c,pw,(const unsigned*)guard.data); };
+    if(guard.data)launch(conv_tail<true>);else launch(conv_tail<false>);
     return gr(cudaGetLastError(),e);
 }

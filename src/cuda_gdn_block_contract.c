@@ -1,8 +1,9 @@
 /* SPDX-License-Identifier: MIT */
+#include "cuda_guard.h"
 #include "lie/cuda_gdn_block.h"
 #include <stdio.h>
 static lie_status bad(lie_error *e,const char *m) { if (e) snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID; }
-lie_status lie_cuda_gdn_block_validate(const lie_cuda_gdn_block_args *a,lie_error *e) {
+static lie_status validate(const lie_cuda_gdn_block_args *a,const lie_cuda_span *guard,lie_error *e) {
     if (!a || a->abi_version!=1 || a->struct_bytes!=sizeof(*a)) return bad(e,"Invalid DeltaNet block ABI");
     const lie_cuda_gdn_args *g=&a->gdn;const lie_cuda_qmm_args *in=&a->input,*out=&a->output;
     lie_cuda_gdn_sizes s;lie_status r=lie_cuda_gdn_validate(g,&s,e);if (r!=LIE_OK) return r;
@@ -25,5 +26,8 @@ lie_status lie_cuda_gdn_block_validate(const lie_cuda_gdn_block_args *a,lie_erro
         uintptr_t p=(uintptr_t)spans[i].data,q=(uintptr_t)spans[j].data;
         if (bytes[i] && bytes[j] && p<q+bytes[j] && q<p+bytes[i]) return bad(e,"DeltaNet block buffers overlap");
     }
-    return LIE_OK;
+    return guard?lie_cuda_guard_spans(*guard,spans,bytes,LIE_GDN_BUFFER_COUNT+9,e):LIE_OK;
 }
+
+lie_status lie_cuda_gdn_block_validate(const lie_cuda_gdn_block_args *a,lie_error *e) { return validate(a,NULL,e); }
+lie_status lie_cuda_gdn_block_guard_validate(const lie_cuda_gdn_block_args *a,lie_cuda_span guard,lie_error *e) { return validate(a,&guard,e); }

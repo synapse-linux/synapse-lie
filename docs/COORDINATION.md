@@ -1,5 +1,24 @@
 # DS4 / synapse-lie coordination
 
+## DGX Spark cross-layer guard window completed — 2026-10-02
+
+The dedicated `.158` assignment admits 55 native attempts, each with the own
+EX|NB lease and fresh preflight. 52 pass. Two corrected compilation failures
+and one controlled interruption remain retained. The interrupted attention
+prefill racecheck is retired by its verified owned supervisor, then passes with
+two analysis workers within the unchanged 1200-second limit; all other final
+racechecks use one worker. No inference thread or numerical setting is changed.
+
+At **22:05:22.335297 UTC**, postflight verifies all 111 recorded owned identities absent,
+five source capsules unchanged, the same lease free and 230 collected files
+hash-verified. GPU/platform peaks are 50/70.6 C; minimum sampled
+MemAvailable is 525959168 bytes. The admitted reference identity,
+six captured cubins, checkpoint metadata and shard stats remain unchanged.
+ACPI, reference coexistence and the 8192 MiB admission-estimate limitations remain
+explicit. No main/Q2 ACK, `.157` work, foreign termination, installation, device/service tuning,
+deployment or publication occurs. See the
+[guard receipt](benchmarks/2026-10-02/dgx-layer-guards/verification.json).
+
 ## DGX Spark shared model-weight window completed — 2026-10-02
 
 Under the dedicated `.158` assignment, all 17 native attempts independently

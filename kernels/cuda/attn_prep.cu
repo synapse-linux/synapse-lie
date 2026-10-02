@@ -13,7 +13,8 @@ namespace {
 __device__ float bf(float x) { return __bfloat162float(__float2bfloat16_rn(x)); }
 __device__ float div_full(float x,float y) { float z;asm("div.full.f32 %0, %1, %2;":"=f"(z):"f"(x),"f"(y));return z; }
 __device__ float root(float x) { float y;asm("sqrt.approx.ftz.f32 %0, %1;":"=f"(y):"f"(x));return y; }
-__global__ void prep(lie_cuda_attn_prep_args a) {
+template<bool GUARDED> __global__ void prep(lie_cuda_attn_prep_args a,const unsigned *guard) {
+    if constexpr(GUARDED) { if(*guard) { if(!threadIdx.x)atomicOr((unsigned*)a.status.data,(unsigned)LIE_ATTN_PREP_UPSTREAM);return; } }
     unsigned t=threadIdx.x,h=blockIdx.y,r=blockIdx.x,p0=*(const unsigned*)a.position.data,*status=(unsigned*)a.status.data;
     if (p0>a.context || a.rows>a.context-p0) { if (!t) atomicOr(status,LIE_ATTN_PREP_POSITION);return; }
     unsigned pos=p0+r;const __nv_bfloat16 *p=(const __nv_bfloat16*)a.projected.data+(size_t)r*13952;
@@ -81,10 +82,18 @@ __global__ void prep(lie_cuda_attn_prep_args a) {
     if (h>=24 && h<26 && a.bits && !(t%8)) { size_t at=((size_t)pos*2+h-24)*8+t/8;((__half*)a.k_scales.data)[at]=ks;((__half*)a.v_scales.data)[at]=vs; }
 }
 }
-extern "C" lie_status lie_cuda_attn_prep_enqueue(const lie_cuda_attn_prep_args *a,lie_error *e) {
-    lie_cuda_attn_prep_sizes s;lie_status st=lie_cuda_attn_prep_validate(a,&s,e);if (st!=LIE_OK) return st;
+static lie_status enqueue(const lie_cuda_attn_prep_args *a,lie_cuda_span guard,lie_error *e) {
+    lie_cuda_attn_prep_sizes s;lie_status st=guard.data?lie_cuda_attn_prep_guard_validate(a,guard,e):lie_cuda_attn_prep_validate(a,&s,e);if (st!=LIE_OK) return st;
     cudaStream_t stream=(cudaStream_t)a->stream;cudaError_t r=cudaMemsetAsync(a->status.data,0,4,stream);
-    if (r==cudaSuccess) { prep<<<dim3(a->rows,31),64,0,stream>>>(*a);r=cudaGetLastError(); }
+    if (r==cudaSuccess) {
+        if(guard.data)prep<true><<<dim3(a->rows,31),64,0,stream>>>(*a,(const unsigned*)guard.data);
+        else prep<false><<<dim3(a->rows,31),64,0,stream>>>(*a,nullptr);
+        r=cudaGetLastError();
+    }
     if (r==cudaSuccess) return LIE_OK;
     if (e) std::snprintf(e->message,sizeof(e->message),"CUDA attention preparation failed: %s; drain stream",cudaGetErrorString(r));return LIE_BACKEND_FAILED;
+}
+extern "C" lie_status lie_cuda_attn_prep_enqueue(const lie_cuda_attn_prep_args *a,lie_error *e) { return enqueue(a,{},e); }
+extern "C" lie_status lie_cuda_attn_prep_guard_enqueue(const lie_cuda_attn_prep_args *a,lie_cuda_span g,lie_error *e) {
+    lie_status s=lie_cuda_attn_prep_guard_validate(a,g,e);return s==LIE_OK?enqueue(a,g,e):s;
 }

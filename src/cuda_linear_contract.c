@@ -1,4 +1,5 @@
 /* SPDX-License-Identifier: MIT */
+#include "cuda_guard.h"
 #include "cuda_linear_internal.h"
 #include <stdio.h>
 static lie_status bad(lie_error *e,const char *m) { if (e) snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID; }
@@ -11,7 +12,7 @@ void lie_cuda_linear_writebacks(const lie_cuda_linear_layer_args *a,lie_cuda_hc_
     w[2]=w[0];w[2].mode=2;w[2].h=w[1].hout;w[2].hout=a->output;w[2].pss=a->output_pss;
     w[2].inject=m->buffers[LIE_HC_INJECT];w[2].slots=a->moe.plan.slots;w[2].y_f32=!a->moe.plan.prefill;w[2].y=a->moe.pair_output;w[2].weights=a->moe.weights;
 }
-lie_status lie_cuda_linear_layer_validate(const lie_cuda_linear_layer_args *a,lie_error *e) {
+static lie_status validate(const lie_cuda_linear_layer_args *a,const lie_cuda_span *guard,lie_error *e) {
     if (!a || a->abi_version!=1 || a->struct_bytes!=sizeof(*a)) return bad(e,"Invalid linear-layer ABI");
     const lie_cuda_hc_args *h=&a->attention_hc,*m=&a->mlp_hc;const lie_cuda_gdn_block_args *g=&a->gdn;const lie_cuda_moe_args *v=&a->moe;
     lie_cuda_hc_sizes hs,ms;lie_status s=lie_cuda_hc_validate(h,&hs,e);if (s!=LIE_OK) return s;
@@ -48,5 +49,8 @@ lie_status lie_cuda_linear_layer_validate(const lie_cuda_linear_layer_args *a,li
         uintptr_t p=(uintptr_t)spans[i].data,q=(uintptr_t)spans[j].data;
         if (bytes[i] && bytes[j] && p<q+bytes[j] && q<p+bytes[i]) return bad(e,"Linear-layer canonical buffers overlap");
     }
-    return LIE_OK;
+    return guard?lie_cuda_guard_spans(*guard,spans,bytes,count,e):LIE_OK;
 }
+
+lie_status lie_cuda_linear_layer_validate(const lie_cuda_linear_layer_args *a,lie_error *e) { return validate(a,NULL,e); }
+lie_status lie_cuda_linear_layer_guard_validate(const lie_cuda_linear_layer_args *a,lie_cuda_span guard,lie_error *e) { return validate(a,&guard,e); }

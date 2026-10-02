@@ -1,5 +1,12 @@
 # C17 prefix state and RAM cache
 
+[Cross-layer guards](CUDA-LAYER-GUARDS.md) are temporary immutable device status
+loans. A failed preceding layer suppresses later numerical reads and candidate
+writes while allowing fault bookkeeping. Attention control positions remain
+valid and initialized. This neither commits nor rolls back the accepted token
+frontier; all candidates and guards remain pinned through device completion,
+including cancellation. Status zero alone, before completion, proves nothing.
+
 The [shared CUDA weight owner](CUDA-MODEL-WEIGHTS.md) manages immutable model
 inputs, not KV/recurrent prefix state. Consumer pins retain its arenas through
 all stream/event completion, including cancellation; captured graphs do not own

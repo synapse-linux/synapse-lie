@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 #define LIE_CUDA_ATTN_LAYER_ABI 1u
-enum { LIE_ATTN_LAYER_BRANCH=1u,LIE_ATTN_LAYER_MOE=2u,LIE_ATTN_LAYER_OUTPUT=4u,LIE_ATTN_LAYER_PSS=8u };
+enum { LIE_ATTN_LAYER_BRANCH=1u,LIE_ATTN_LAYER_MOE=2u,LIE_ATTN_LAYER_OUTPUT=4u,LIE_ATTN_LAYER_PSS=8u,LIE_ATTN_LAYER_UPSTREAM=16u };
 typedef struct {
     uint32_t abi_version,struct_bytes;
     lie_cuda_hc_args attention_hc,mlp_hc;
@@ -30,6 +30,13 @@ lie_status lie_cuda_attn_layer_validate(const lie_cuda_attn_layer_args *,lie_err
  * before any publication. Even cancelled/failed submissions retain all spans.
  * No allocation, host wait, extra thread or token-frontier mutation. */
 lie_status lie_cuda_attn_layer_enqueue(const lie_cuda_attn_layer_args *,lie_error *);
+/* Immutable aligned upstream U32, disjoint from all canonical spans. Nonzero
+ * suppresses numerical operand reads/writes; guard is never reset. Attention
+ * control position remains a valid initialized frontier, even on upstream fault.
+ * Keep guard and operands alive/immutable through device completion.
+ * A nonzero guard publishes LIE_ATTN_LAYER_UPSTREAM as the final layer status. */
+lie_status lie_cuda_attn_layer_guard_validate(const lie_cuda_attn_layer_args *,lie_cuda_span,lie_error *);
+lie_status lie_cuda_attn_layer_guard_enqueue(const lie_cuda_attn_layer_args *,lie_cuda_span,lie_error *);
 #ifdef __cplusplus
 }
 #endif

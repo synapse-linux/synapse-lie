@@ -12,9 +12,13 @@ lie_status lie_cuda_hc_enqueue(const lie_cuda_hc_args *a,lie_error *e) { (void)a
 lie_status lie_cuda_gdn_block_enqueue_summed(const lie_cuda_gdn_block_args *a,lie_error *e) { (void)a;(void)e;return step(4); }
 lie_status lie_cuda_moe_pairs_enqueue(const lie_cuda_moe_args *a,lie_error *e) { (void)e;assert(!a->output.data && !a->output.bytes);return step(7); }
 lie_status lie_cuda_hc_writeback_guard_enqueue(const lie_cuda_hc_writeback_args *a,lie_cuda_span fault,lie_error *e) {
-    assert(a->mode==2 && a->slots==11 && fault.bytes==4 && lie_cuda_hc_writeback_guard_validate(a,fault,e)==LIE_OK);return step(8);
+    assert(fault.bytes==4 && lie_cuda_hc_writeback_guard_validate(a,fault,e)==LIE_OK);return step(a->mode==2?8:a->mode==1?5:2);
 }
 lie_status lie_cuda_linear_check(const lie_cuda_linear_layer_args *a,lie_error *e) { (void)e;assert(a->status.bytes==4);return step(9); }
+lie_status lie_cuda_hc_guard_enqueue(const lie_cuda_hc_args *a,lie_cuda_span g,lie_error *e) { assert(g.data);return lie_cuda_hc_enqueue(a,e); }
+lie_status lie_cuda_gdn_block_guard_enqueue_summed(const lie_cuda_gdn_block_args *a,lie_cuda_span g,lie_error *e) { assert(g.data);return lie_cuda_gdn_block_enqueue_summed(a,e); }
+lie_status lie_cuda_moe_pairs_guard_enqueue(const lie_cuda_moe_args *a,lie_cuda_span g,lie_error *e) { assert(g.data);return lie_cuda_moe_pairs_enqueue(a,e); }
+lie_status lie_cuda_linear_guard_check(const lie_cuda_linear_layer_args *a,lie_cuda_span g,lie_error *e) { assert(g.data);return lie_cuda_linear_check(a,e); }
 static lie_cuda_span span(uint64_t n) { address+=0x10000000000ull;return n?(lie_cuda_span){(void*)address,n}:(lie_cuda_span){0}; }
 static void hc(lie_cuda_hc_args *a) {
     lie_error e;lie_cuda_hc_sizes s;assert(lie_cuda_hc_layout(a,&s,&e)==LIE_OK);
@@ -47,6 +51,11 @@ int main(void) {
         a.input=span(33*2560*4*2);a.output=span(a.input.bytes);a.output_pss=span(33*10*4*4);a.status=span(4);
         calls=fail_at=0;assert(lie_cuda_linear_layer_enqueue(&a,&e)==LIE_OK && calls==9);
         for (unsigned n=1;n<=9;++n) { calls=0;fail_at=n;assert(lie_cuda_linear_layer_enqueue(&a,&e)==LIE_BACKEND_FAILED && calls==n); }
+        lie_cuda_span guard=span(4);calls=fail_at=0;assert(lie_cuda_linear_layer_guard_enqueue(&a,guard,&e)==LIE_OK && calls==9);
+        for(unsigned n=1;n<=9;++n) { calls=0;fail_at=n;assert(lie_cuda_linear_layer_guard_enqueue(&a,guard,&e)==LIE_BACKEND_FAILED && calls==n); }
+        for(unsigned i=0;i<LIE_GDN_BUFFER_COUNT;++i) if(a.gdn.gdn.buffers[i].bytes)assert(lie_cuda_linear_layer_guard_validate(&a,a.gdn.gdn.buffers[i],&e)==LIE_INVALID);
+        for(unsigned i=0;i<LIE_HC_BUFFER_COUNT;++i) { assert(lie_cuda_linear_layer_guard_validate(&a,a.attention_hc.buffers[i],&e)==LIE_INVALID);assert(lie_cuda_linear_layer_guard_validate(&a,a.mlp_hc.buffers[i],&e)==LIE_INVALID); }
+        assert(lie_cuda_linear_layer_guard_validate(&a,a.status,&e)==LIE_INVALID);calls=0;assert(lie_cuda_linear_layer_guard_enqueue(&a,(lie_cuda_span){0},&e)==LIE_INVALID && !calls);
         lie_cuda_linear_layer_args b=a;b.output=a.input;calls=0;assert(lie_cuda_linear_layer_enqueue(&b,&e)==LIE_INVALID && !calls);
         b=a;b.input=a.attention_hc.buffers[LIE_HC_H];assert(lie_cuda_linear_layer_validate(&b,&e)==LIE_INVALID);
         b=a;b.gdn.input.sums=span(a.gdn.input.sums.bytes);assert(lie_cuda_linear_layer_validate(&b,&e)==LIE_INVALID);

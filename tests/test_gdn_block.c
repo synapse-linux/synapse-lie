@@ -12,6 +12,9 @@ lie_status lie_cuda_qmm_enqueue_summed(const lie_cuda_qmm_args *a,lie_error *e) 
     (void)e;if (calls==1) { assert(a->n==16480 && a->k==2560);return step(2); }
     assert(a->n==2560 && a->k==6144);return step(4);
 }
+lie_status lie_cuda_qmm_guarded_enqueue(const lie_cuda_qmm_args *a,lie_cuda_span g,lie_error *e) { assert(g.data);return lie_cuda_qmm_enqueue(a,e); }
+lie_status lie_cuda_qmm_guarded_enqueue_summed(const lie_cuda_qmm_args *a,lie_cuda_span g,lie_error *e) { assert(g.data);return lie_cuda_qmm_enqueue_summed(a,e); }
+lie_status lie_cuda_gdn_guard_enqueue(const lie_cuda_gdn_args *a,lie_cuda_span g,lie_error *e) { assert(g.data);return lie_cuda_gdn_enqueue(a,e); }
 static uintptr_t address;
 static lie_cuda_span span(size_t n) { address+=0x10000000000ull;return n?(lie_cuda_span){(void*)address,n}:(lie_cuda_span){0}; }
 int main(void) {
@@ -34,6 +37,11 @@ int main(void) {
         calls=fail_at=0;assert(lie_cuda_gdn_block_enqueue(&a,&e)==LIE_OK && calls==4);
         calls=fail_at=0;assert(lie_cuda_gdn_block_enqueue_summed(&a,&e)==LIE_OK && calls==4);
         for (unsigned n=1;n<=4;++n) { calls=0;fail_at=n;assert(lie_cuda_gdn_block_enqueue(&a,&e)==LIE_BACKEND_FAILED && calls==n); }
+        lie_cuda_span guard=span(4);calls=fail_at=0;assert(lie_cuda_gdn_block_guard_enqueue(&a,guard,&e)==LIE_OK && calls==4);
+        calls=0;assert(lie_cuda_gdn_block_guard_enqueue_summed(&a,guard,&e)==LIE_OK && calls==4);
+        for(unsigned n=1;n<=4;++n) { calls=0;fail_at=n;assert(lie_cuda_gdn_block_guard_enqueue_summed(&a,guard,&e)==LIE_BACKEND_FAILED && calls==n); }
+        calls=0;assert(lie_cuda_gdn_block_guard_enqueue(&a,a.output.output,&e)==LIE_INVALID && !calls);
+        assert(lie_cuda_gdn_block_guard_enqueue(&a,(lie_cuda_span){0},&e)==LIE_INVALID && !calls);
         lie_cuda_gdn_block_args b=a;b.output.output.data=b.gdn.buffers[LIE_GDN_STATE_IN].data;
         calls=0;assert(lie_cuda_gdn_block_enqueue(&b,&e)==LIE_INVALID && !calls);
         b=a;b.input.output=span(a.input.output.bytes);assert(lie_cuda_gdn_block_validate(&b,&e)==LIE_INVALID);

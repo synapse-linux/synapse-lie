@@ -153,6 +153,14 @@ retirement receipts are in [REACTIVE-INFERENCE-RESULT.md](REACTIVE-INFERENCE-RES
 
 ## Implementation audit: how far the reactive flow reaches
 
+The DGX path now has [cross-layer device guards](CUDA-LAYER-GUARDS.md): a linear
+or attention layer can consume the preceding layer's outcome on its CUDA stream,
+without a CPU status read between layers. Nonzero suppresses numerical work;
+zero preserves qualified arithmetic. This is an operator dependency mechanism,
+with no new inference thread. Device completion, bounded PLE I/O, cancellation
+and accepted-frontier publication still need a shared session owner. Guard and
+status-scan overhead has not yet been measured in full-model throughput.
+
 On the separate DGX Spark port, the [C17 CUDA weight owner](CUDA-MODEL-WEIGHTS.md)
 now supplies bounded initialization and consumer pins independent of HTTP.
 Loading uses blocking transfer drains; it is outside steady-state inference.
@@ -161,8 +169,8 @@ them to device/I/O completion and cancellation. This change adds no inference
 thread and establishes no reactive throughput improvement. The measured `.157`
 results below retain their original adapter/batching scope.
 
-The implemented flow reaches **selection and execution of ready decode rows**,
-inside pure inference as well as the HTTP worker. It does not yet reach the
+In the measured Gufo-backed path, the flow reaches **selection and execution of
+ready decode rows**, inside pure inference as well as the HTTP worker. It does not yet reach the
 operator dependency graph inside a forward. Spring-style responsibilities are
 implemented in C17; there is no Spring/JVM runtime or Reactive Streams TCK claim.
 

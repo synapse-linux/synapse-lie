@@ -1,5 +1,44 @@
 # Isolated OpenAI reactive API increment
 
+## Device fault propagation between decoder layers — 2026-10-02
+
+[Cross-layer guards](CUDA-LAYER-GUARDS.md) now carry an immutable device status
+through DeltaNet, input projection/preparation and complete linear/attention
+layers. A failed preceding layer suppresses downstream numerical reads and
+candidate writes without a CPU status wait. Status/plan bookkeeping remains
+explicit, and composed attention requires a valid initialized control frontier.
+Existing ABI 1 structures and ordinary entry points remain unchanged.
+
+**30/30 native Debug and ASan/UBSan CTests** pass with leak detection, plus the
+expanded preparation fixture in both builds. GPU checks pass all **12 original
+layer cases**, **12 uninitialized fault-chain cases**, **30 qmm cases** and
+**20 DeltaNet cases**. Zero guards preserve exact arithmetic; nonzero guards
+preserve candidates, with same-graph recovery. Linear weights use the shared
+C17 loading owner. These are component checks with synthetic activations.
+
+Memcheck, racecheck and initcheck all pass the primitive/fault-chain suites and
+original 33-row linear/attention PP/TG; attention sanitizer history is sparse.
+Racecheck uses one analysis worker except final attention prefill, which uses
+two. After the one-worker linear prefill took 936.965 seconds, the first attention
+prefill racecheck was deliberately interrupted through its verified owned
+supervisor and rerun with two workers. Its real exit 125/child SIGTERM is retained,
+alongside two corrected build failures; code and numerical checks are unchanged.
+
+The [receipt](benchmarks/2026-10-02/dgx-layer-guards/verification.json) records
+**55 native attempts (52 pass)**, five immutable capsules and **230 hash-verified
+files**. At **22:05:22.335297 UTC**, all 111 recorded owned identities are absent and the
+same lease is free. GPU/platform peaks are 50/70.6 C; minimum sampled
+MemAvailable is 525959168 bytes during DeltaNet racecheck; no memory-headroom
+or full-model-fit qualification is implied. Reference identity, six captured
+reference kernels, checkpoint metadata and shard stats remain unchanged.
+The final capsule differs from the GPU-qualified one only by two API comments.
+
+This adds no inference thread or measured throughput gain. Next: full model/
+session ownership, explicit completion, bounded PLE read-ahead and atomic state
+publication; then complete generation, MTP/vision, RAM/optional SSD state,
+quality, long contexts and matched performance. The existing executor ABI's
+completed-call semantics must remain explicit at the asynchronous boundary.
+
 ## Shared C17 model weights and CUDA loading ownership — 2026-10-02
 
 The [shared catalogue/loading owner](CUDA-MODEL-WEIGHTS.md) now collects every

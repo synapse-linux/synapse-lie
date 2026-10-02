@@ -1,15 +1,19 @@
 /* SPDX-License-Identifier: MIT */
 #include "cuda_gdn_internal.h"
-lie_status lie_cuda_gdn_enqueue(const lie_cuda_gdn_args *a,lie_error *e) {
-    lie_cuda_gdn_sizes sizes;lie_status s=lie_cuda_gdn_validate(a,&sizes,e);
+static lie_status enqueue(const lie_cuda_gdn_args *a,lie_cuda_span guard,lie_error *e) {
+    lie_cuda_gdn_sizes sizes;lie_status s=guard.data?lie_cuda_gdn_guard_validate(a,guard,e):lie_cuda_gdn_validate(a,&sizes,e);
     if (s!=LIE_OK) return s;
     s=lie_cuda_gdn_device(a,e);if (s!=LIE_OK) return s;
-    if (a->mode==LIE_GDN_DECODE) s=lie_cuda_gdn_decode(a,e);
-    else if (a->mode==LIE_GDN_REPLAY) s=lie_cuda_gdn_replay(a,e);
+    if (a->mode==LIE_GDN_DECODE) s=lie_cuda_gdn_decode(a,guard,e);
+    else if (a->mode==LIE_GDN_REPLAY) s=lie_cuda_gdn_replay(a,guard,e);
     else {
-        s=lie_cuda_gdn_front(a,e);if (s!=LIE_OK) return s;
-        s=lie_cuda_gdn_prefill(a,e);if (s!=LIE_OK) return s;
-        s=lie_cuda_gdn_back(a,e);
+        s=lie_cuda_gdn_front(a,guard,e);if (s!=LIE_OK) return s;
+        s=lie_cuda_gdn_prefill(a,guard,e);if (s!=LIE_OK) return s;
+        s=lie_cuda_gdn_back(a,guard,e);
     }
-    return s==LIE_OK?lie_cuda_gdn_tail(a,e):s;
+    return s==LIE_OK?lie_cuda_gdn_tail(a,guard,e):s;
+}
+lie_status lie_cuda_gdn_enqueue(const lie_cuda_gdn_args *a,lie_error *e) { return enqueue(a,(lie_cuda_span){0},e); }
+lie_status lie_cuda_gdn_guard_enqueue(const lie_cuda_gdn_args *a,lie_cuda_span g,lie_error *e) {
+    lie_status s=lie_cuda_gdn_guard_validate(a,g,e);return s==LIE_OK?enqueue(a,g,e):s;
 }

@@ -4,10 +4,11 @@
 #include <assert.h>
 #include <math.h>
 #include <stdio.h>
-static unsigned calls,fail_at,trace[5];
+static unsigned calls,fail_at,trace[5];static lie_cuda_span last_guard;
 static lie_status step(unsigned id) { trace[calls++]=id;return calls==fail_at?LIE_BACKEND_FAILED:LIE_OK; }
-#define STEP(name,id) lie_status lie_cuda_gdn_##name(const lie_cuda_gdn_args *a,lie_error *e) { (void)a;(void)e;return step(id); }
-STEP(device,0) STEP(decode,1) STEP(front,2) STEP(prefill,3) STEP(back,4) STEP(replay,5) STEP(tail,6)
+lie_status lie_cuda_gdn_device(const lie_cuda_gdn_args *a,lie_error *e) { (void)a;(void)e;return step(0); }
+#define STEP(name,id) lie_status lie_cuda_gdn_##name(const lie_cuda_gdn_args *a,lie_cuda_span g,lie_error *e) { (void)a;(void)e;last_guard=g;return step(id); }
+STEP(decode,1) STEP(front,2) STEP(prefill,3) STEP(back,4) STEP(replay,5) STEP(tail,6)
 static void spans(lie_cuda_gdn_args *a) {
     lie_cuda_gdn_sizes s;assert(lie_cuda_gdn_layout(a,&s,NULL)==LIE_OK);
     for (unsigned i=0;i<LIE_GDN_BUFFER_COUNT;++i)
@@ -24,6 +25,15 @@ int main(void) {
         assert(trace[0]==0 && trace[n-1]==6);
         if (mode==1) assert(trace[1]==2 && trace[2]==3 && trace[3]==4);else assert(trace[1]==(mode?5u:1u));
         for (unsigned k=1;k<=n;++k) { calls=0;fail_at=k;assert(lie_cuda_gdn_enqueue(&a,&e)==LIE_BACKEND_FAILED && calls==k); }
+        lie_cuda_span guard={(void*)0x700000000000ull,4};calls=fail_at=0;
+        assert(lie_cuda_gdn_guard_enqueue(&a,guard,&e)==LIE_OK && calls==n && last_guard.data==guard.data);
+        for(unsigned k=1;k<=n;++k) { calls=0;fail_at=k;assert(lie_cuda_gdn_guard_enqueue(&a,guard,&e)==LIE_BACKEND_FAILED && calls==k); }
+        for(unsigned i=0;i<LIE_GDN_BUFFER_COUNT;++i) if(s.bytes[i]) {
+            lie_cuda_span alias={a.buffers[i].data,4};calls=0;assert(lie_cuda_gdn_guard_enqueue(&a,alias,&e)==LIE_INVALID && !calls);
+            alias.data=(char*)a.buffers[i].data+s.bytes[i]-4;assert(lie_cuda_gdn_guard_validate(&a,alias,&e)==LIE_INVALID);
+        }
+        calls=0;assert(lie_cuda_gdn_guard_enqueue(&a,(lie_cuda_span){0},&e)==LIE_INVALID && !calls);
+        guard.bytes=3;assert(lie_cuda_gdn_guard_validate(&a,guard,&e)==LIE_INVALID);guard.bytes=4;guard.data=(void*)17;assert(lie_cuda_gdn_guard_validate(&a,guard,&e)==LIE_INVALID);
         for (unsigned i=0;i<LIE_GDN_BUFFER_COUNT;++i) {
             lie_cuda_gdn_args b=a;
             if (s.bytes[i]) { --b.buffers[i].bytes;assert(lie_cuda_gdn_validate(&b,&s,&e)==LIE_INVALID); }

@@ -1,5 +1,13 @@
 # Experimental transitional execution ABI 2
 
+Additive [cross-layer device guard APIs](CUDA-LAYER-GUARDS.md) preserve operator
+ABI 1 structures and ordinary entry points. They require an immutable aligned
+U32 disjoint from all canonical operands. Nonzero suppresses numerical work;
+complete linear/attention status becomes upstream bit 32/16 respectively.
+Attention preparation uses upstream bit 16. Control frontiers remain initialized
+for composed attention. Status is valid only after device completion; no
+executor capability or completed-call semantic changes.
+
 The [shared C17 weight catalogue/loading owner](CUDA-MODEL-WEIGHTS.md) adds
 opaque host/device ownership handles, explicit group budgets, typed immutable
 loans and consumer pins. Loading publishes whole completed groups; failures

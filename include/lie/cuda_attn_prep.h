@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 #define LIE_CUDA_ATTN_PREP_ABI 1u
-enum { LIE_ATTN_PREP_POSITION=1,LIE_ATTN_PREP_NUMERIC=2,LIE_ATTN_PREP_ROTARY=4,LIE_ATTN_PREP_SCALE=8 };
+enum { LIE_ATTN_PREP_POSITION=1,LIE_ATTN_PREP_NUMERIC=2,LIE_ATTN_PREP_ROTARY=4,LIE_ATTN_PREP_SCALE=8,LIE_ATTN_PREP_UPSTREAM=16 };
 typedef struct {
     uint32_t abi_version,struct_bytes,rows,capacity,context,bits,rope_mode,section_h,section_w;
     float epsilon;
@@ -36,6 +36,10 @@ lie_status lie_cuda_attn_prep_validate(const lie_cuda_attn_prep_args *,lie_cuda_
  * all spans through completion even after cancellation/partial enqueue error.
  * Pass status to guarded QSA scoring on the same stream; no CPU wait required. */
 lie_status lie_cuda_attn_prep_enqueue(const lie_cuda_attn_prep_args *,lie_error *);
+/* Immutable disjoint aligned U32. Nonzero skips all operand reads and candidate
+ * writes and publishes LIE_ATTN_PREP_UPSTREAM. Zero preserves ordinary numerics. */
+lie_status lie_cuda_attn_prep_guard_validate(const lie_cuda_attn_prep_args *,lie_cuda_span,lie_error *);
+lie_status lie_cuda_attn_prep_guard_enqueue(const lie_cuda_attn_prep_args *,lie_cuda_span,lie_error *);
 #ifdef __cplusplus
 }
 #endif

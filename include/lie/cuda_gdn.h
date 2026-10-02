@@ -55,6 +55,12 @@ lie_status lie_cuda_gdn_validate(const lie_cuda_gdn_args *,lie_cuda_gdn_sizes *,
  * partial enqueue failure, keep every span/stream pinned until completion.
  * Finite-value validation and multi-sequence scheduling belong to the caller. */
 lie_status lie_cuda_gdn_enqueue(const lie_cuda_gdn_args *,lie_error *);
+/* Immutable aligned U32, disjoint from every used operand. Nonzero suppresses
+ * all numerical reads and writes, including replay/tail; it is never reset.
+ * No implicit status output: caller retains/propagates the upstream outcome.
+ * Zero follows the same arithmetic as the ordinary call. */
+lie_status lie_cuda_gdn_guard_validate(const lie_cuda_gdn_args *,lie_cuda_span,lie_error *);
+lie_status lie_cuda_gdn_guard_enqueue(const lie_cuda_gdn_args *,lie_cuda_span,lie_error *);
 #ifdef __cplusplus
 }
 #endif

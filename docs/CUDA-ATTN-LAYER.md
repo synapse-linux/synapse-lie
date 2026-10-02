@@ -63,6 +63,11 @@ them until consumers finish.
 | 2 | MoE plan invalid, including propagated attention failure |
 | 4 | Candidate residual output is nonfinite |
 | 8 | Candidate PSS is nonfinite |
+| 16 | Upstream failure in the additive guarded entry point |
+
+The [cross-layer guarded entry point](CUDA-LAYER-GUARDS.md) protects the first
+HC and attention input as well as the downstream stages. Nonzero upstream status
+reports only bit 16. The ordinary entry point retains the bit accumulation below.
 
 Bits can accumulate. Attention failure normally produces bits 1 and 2 and
 suppresses both final output buffers. A later HC/router failure produces bit 2.
@@ -105,8 +110,9 @@ MemAvailable is 4490387456 bytes. The existing reference remains loaded. ACPI
 telemetry and the 8192 MiB admission estimate are not per-core temperature proof
 or a memory reservation/cap; coexistence is not clean performance isolation.
 
-This is one decoder layer without PLE. Full-model execution still needs the
-embedding/head path, PLE, the model/session/completion owner and complete quality
+This is one decoder layer without PLE. Full-model execution still needs integration
+with the separately qualified [embedding/head](CUDA-MODEL-IO.md) and
+[PLE](CUDA-PLE.md), the model/session/completion owner and complete quality
 checks. MTP, vision, RAM/optional SSD state and matched throughput remain part of
 the port. The stream dependency chain and guards do not by themselves establish
 reactive scheduling gains. The reference's fused small-row HC path remains a

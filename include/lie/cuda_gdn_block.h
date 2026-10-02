@@ -22,6 +22,12 @@ lie_status lie_cuda_gdn_block_validate(const lie_cuda_gdn_block_args *,lie_error
 lie_status lie_cuda_gdn_block_enqueue(const lie_cuda_gdn_block_args *,lie_error *);
 /* Same branch with input.sums supplied by upstream BF16 input production. */
 lie_status lie_cuda_gdn_block_enqueue_summed(const lie_cuda_gdn_block_args *,lie_error *);
+/* Immutable aligned upstream U32, disjoint from all canonical spans. Nonzero
+ * suppresses numerical operand reads/writes; guard is never reset.
+ * Keep guard and operands alive/immutable through device completion. */
+lie_status lie_cuda_gdn_block_guard_validate(const lie_cuda_gdn_block_args *,lie_cuda_span,lie_error *);
+lie_status lie_cuda_gdn_block_guard_enqueue(const lie_cuda_gdn_block_args *,lie_cuda_span,lie_error *);
+lie_status lie_cuda_gdn_block_guard_enqueue_summed(const lie_cuda_gdn_block_args *,lie_cuda_span,lie_error *);
 #ifdef __cplusplus
 }
 #endif

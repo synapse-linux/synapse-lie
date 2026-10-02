@@ -88,6 +88,8 @@ static void run(unsigned m,unsigned n,unsigned k,cudaStream_t stream,unsigned *c
         CUDA(cudaMemset(dy.data,0xa5,dy.bytes));
         CHECK(lie_cuda_qmm_guarded_enqueue_summed(&a,gate,&error)==LIE_OK);CUDA(cudaStreamSynchronize(stream));
         float *guarded=malloc(count*4);CHECK(guarded);CUDA(cudaMemcpy(guarded,dy.data,count*4,cudaMemcpyDeviceToHost));CHECK(!memcmp(guarded,out,count*4));free(guarded);
+        CUDA(cudaMemset(dy.data,0xa5,dy.bytes));CHECK(lie_cuda_qmm_guarded_enqueue(&a,gate,&error)==LIE_OK);CUDA(cudaStreamSynchronize(stream));
+        guarded=malloc(count*4);CHECK(guarded);CUDA(cudaMemcpy(guarded,dy.data,count*4,cudaMemcpyDeviceToHost));CHECK(!memcmp(guarded,out,count*4));free(guarded);
         a.output_f32=0;CHECK(lie_cuda_qmm_enqueue(&a,&error)==LIE_OK);CUDA(cudaStreamSynchronize(stream));
         CUDA(cudaMemcpy(bits,dy.data,count*2,cudaMemcpyDeviceToHost));
         for (size_t i=0;i<count;++i) CHECK(bits[i]==bf16(out[i]));
@@ -98,7 +100,7 @@ static void run(unsigned m,unsigned n,unsigned k,cudaStream_t stream,unsigned *c
         blocked.x=uninit_x;blocked.sums=uninit_sums;blocked.words.data=uninit_weights.data;
         blocked.scales.data=(char*)uninit_weights.data+frag.scales_offset;blocked.biases.data=(char*)uninit_weights.data+frag.biases_offset;
         for(unsigned format=0;format<2;++format) {
-            blocked.output_f32=format;CUDA(cudaMemset(dy.data,0xa5,dy.bytes));CHECK(lie_cuda_qmm_guarded_enqueue_summed(&blocked,gate,&error)==LIE_OK);CUDA(cudaStreamSynchronize(stream));
+            blocked.output_f32=format;CUDA(cudaMemset(dy.data,0xa5,dy.bytes));CHECK(lie_cuda_qmm_guarded_enqueue_summed(&blocked,gate,&error)==LIE_OK);CHECK(lie_cuda_qmm_guarded_enqueue(&blocked,gate,&error)==LIE_OK);CUDA(cudaStreamSynchronize(stream));
             unsigned char *untouched=malloc(dy.bytes);CHECK(untouched);CUDA(cudaMemcpy(untouched,dy.data,dy.bytes,cudaMemcpyDeviceToHost));
             for(size_t i=0;i<dy.bytes;++i) CHECK(untouched[i]==0xa5);
             free(untouched);

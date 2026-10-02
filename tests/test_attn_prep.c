@@ -11,6 +11,14 @@ int main(void) {
     uint64_t n[]={s.position,s.projected,s.q_scale,s.k_scale,s.i_scale,s.inv_freq,s.rope,s.delta,s.q,s.k,s.v,s.k_scales,s.v_scales,s.iq,s.index_keys,s.status};
     uintptr_t at=0x1000;for (unsigned i=0;i<16;++i) if (n[i]) { *p[i]=(lie_cuda_span){(void*)at,n[i]};at+=n[i]+16; }
     assert(lie_cuda_attn_prep_validate(&a,&s,&e)==LIE_OK);
+    lie_cuda_span guard={(void*)at,4};assert(lie_cuda_attn_prep_guard_validate(&a,guard,&e)==LIE_OK);
+    for(unsigned i=0;i<16;++i)if(n[i]) {
+        assert(lie_cuda_attn_prep_guard_validate(&a,*p[i],&e)==LIE_INVALID);
+        lie_cuda_span end={(char*)p[i]->data+n[i]-4,4};assert(lie_cuda_attn_prep_guard_validate(&a,end,&e)==LIE_INVALID);
+    }
+    assert(lie_cuda_attn_prep_guard_validate(&a,(lie_cuda_span){0},&e)==LIE_INVALID);
+    guard.bytes=3;assert(lie_cuda_attn_prep_guard_validate(&a,guard,&e)==LIE_INVALID);guard.bytes=4;guard.data=(void*)(UINTPTR_MAX-3);
+    assert(lie_cuda_attn_prep_guard_validate(&a,guard,&e)==LIE_INVALID);
     lie_cuda_attn_prep_args b=a;b.k.bytes--;assert(lie_cuda_attn_prep_validate(&b,&s,&e)==LIE_INVALID);
     b=a;b.v.data=b.k.data;assert(lie_cuda_attn_prep_validate(&b,&s,&e)==LIE_INVALID);
     b=a;b.projected.data=(void*)(UINTPTR_MAX-3);assert(lie_cuda_attn_prep_validate(&b,&s,&e)==LIE_INVALID);
