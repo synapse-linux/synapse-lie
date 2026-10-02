@@ -97,8 +97,10 @@ and attribution in `third_party/tensorfold-audit.json`, `TensorFold-LICENSE` and
 the component documentation. No new upstream numerical port or dependency is
 introduced here.
 
-Remaining integration: full model/session buffers, cross-layer device fault
-propagation, completion tickets, atomic accepted-frontier publication, PLE
+The [session-state owner](CUDA-QWEN-STATE.md) now owns text state banks/cache,
+transaction tickets and explicit whole-window frontier publication after event
+completion. Cross-layer device guards are also qualified separately. Remaining
+integration: full model/scratch composition, reactor completion, bounded PLE
 read-ahead, tokenizer/sampling, MTP, vision, RAM/optional SSD model state and
 matched quality/context/performance tests. This loading boundary does not alter
 executor ABI 2's completed-call semantics.

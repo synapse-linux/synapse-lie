@@ -1,5 +1,22 @@
 # DS4 / synapse-lie coordination
 
+## DGX Spark session-state window completed — 2026-10-03
+
+Under the dedicated `.158` assignment, 15 attempts independently acquire the
+own EX|NB lease and fresh preflight. 13 pass: final native Debug/ASan 33/33
+suites, CUDA byte-state lifecycle and memcheck. Two corrected failures remain:
+compiler indentation errors (exit 2) and control-padding accounting assertion
+(CTest exit 8). No original model payload is read and no numerical model runs.
+
+At **2026-10-02 23:13:58.606210 UTC**, postflight verifies all 30 recorded owned
+identities absent, three source capsules unchanged, the same lease free and
+67 collected files hash-verified. GPU/platform peaks are 47/61.9 C; minimum
+sampled MemAvailable is 13966110720 bytes. Reference identity and checkpoint
+metadata/shard stats remain unchanged. ACPI, loaded-reference coexistence and
+the 2048 MiB admission estimate retain their limitations. No main/Q2 ACK,
+`.157` work, foreign termination, installation, tuning, deployment or publication
+occurs. See the [state receipt](benchmarks/2026-10-03/dgx-session-state/verification.json).
+
 ## DGX Spark bounded I/O window completed — 2026-10-03
 
 The dedicated `.158` assignment admits 26 native attempts, each with the own

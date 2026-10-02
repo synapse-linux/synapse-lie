@@ -1,5 +1,43 @@
 # Isolated OpenAI reactive API increment
 
+## C17 CUDA text-session state and accepted frontier — 2026-10-03
+
+The [session-state owner](CUDA-QWEN-STATE.md) now owns double recurrent,
+convolution and PLE banks, append-only KV/index state, pinned IDs/control,
+compute stream and completion event. Pure C17 planning checks device/pinned
+budgets before resource creation. Begin/seal/event observation do not wait for
+the GPU; explicit acceptance advances every bank, raw PLE history and the host
+frontier together. Cancellation, failed numerics and external holds prevent
+publication. Failed CUDA operations retain poisoned resources for retirement.
+
+**33/33 native Debug and ASan/UBSan CTests** pass with leak detection. The
+deferred-operation CPU fixture injects **30 failure boundaries**. Real CUDA and
+memcheck pass the same three-layer byte-state lifecycle: capacity 64, window 33,
+int8 KV and two PLE tails. Accepted prefixes/banks survive cancelled and failed
+candidates, followed by recovery. There is no numerical model forward here.
+
+Sixteen pure accounting cases cover 8K..1M capacity with BF16/int8 KV and rotary
+axes. At 256K the planned device state is 7683514528/4663615648 bytes; at 1M it
+is 30040203424/17960607904 bytes. These exclude weights, scratch and runtime,
+and establish neither context quality nor memory fit. Only the small int8
+fixture is allocated on GPU.
+
+The [receipt](benchmarks/2026-10-03/dgx-session-state/verification.json) retains
+**15 attempts (13 pass)**, three immutable capsules and **67 hash-verified files**.
+Two failures remain recorded: compiler-rejected fixture indentation and an
+accounting assertion corrected by assigning alignment padding to control bytes.
+Postflight at **2026-10-02 23:13:58.606210 UTC** finds all 30 owned identities
+absent and the same lease free. GPU/platform peaks are 47/61.9 C; minimum sampled
+MemAvailable is 13966110720 bytes. Reference identity and checkpoint metadata/
+shard stats remain unchanged. ACPI, coexistence and the 2048 MiB admission
+estimate retain their telemetry/resource/performance limitations.
+
+Next: compose the full graph with shared scratch, integrate device completion
+with the reactor and schedule bounded PLE I/O. Tokenizer/sampling, MTP prefix
+replay/caches, vision, RAM/optional SSD persistence, full quality/context tests
+and matched performance remain required. No inference thread or throughput
+claim is added; ABI 2 completed-call semantics remain unchanged.
+
 ## Shared bounded C17 I/O and asynchronous sparse PLE — 2026-10-03
 
 The [shared I/O queue](IO.md) now provides fixed-capacity dispatch, completion

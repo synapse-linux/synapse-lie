@@ -1,5 +1,11 @@
 # Experimental transitional execution ABI 2
 
+The [CUDA session-state owner](CUDA-QWEN-STATE.md) adds an opaque C17 handle,
+borrowed views and monotonic transaction tickets. Enqueue, event completion and
+explicit acceptance are separate operations. Successful begin/seal do not
+satisfy ABI 2's completed-call promise or advertise a CUDA model executor.
+Only whole-window acceptance is supported by this new state interface.
+
 The [shared I/O queue](IO.md) exposes opaque C17 queue/task handles, monotonic
 tickets and copied descriptors. Completion and consumer release are distinct;
 callbacks return their actual status independently of cancellation. This adds

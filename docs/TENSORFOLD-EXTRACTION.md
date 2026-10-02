@@ -290,6 +290,12 @@ for sparse PLE gather, with copied descriptors, cancellation and consumer loans
 through H2D completion. Original table rows compare exactly on host and device.
 Full-model scheduling of this read-ahead and its overlap benefit remain unproven.
 
+The [C17 CUDA session-state owner](CUDA-QWEN-STATE.md) now owns double
+recurrent/conv/PLE banks, append-only KV/index storage, staged IDs and explicit
+whole-window acceptance after event completion. Native CPU failure injection
+and GPU byte fixtures qualify those lifetimes. Full graph/scratch composition,
+reactor completion and numerical generation are still required.
+
 1. **Same-format input and numerical primitive**: bounded C17 Safetensors/model
    metadata and affine32 loader/packing; C CUDA boundary; one raw-pointer qmm
    primitive stripped of ATen wrappers. Validate packed bytes and PP/TG operators

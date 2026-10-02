@@ -1,0 +1,55 @@
+/* SPDX-License-Identifier: MIT */
+#include "cuda_qwen_state_internal.h"
+#include <stdio.h>
+#include <string.h>
+static lie_status invalid(lie_error *e) { if(e)snprintf(e->message,sizeof(e->message),"Unsupported CUDA text-state geometry or capacity");return LIE_INVALID; }
+static lie_qwen_region region(lie_qwen_state_layout *p,uint64_t bytes) {
+    if(!bytes)return (lie_qwen_region){0};
+    uint64_t at=(p->sizes.device_bytes+15u)&~UINT64_C(15);
+    p->sizes.device_bytes=at+bytes;return (lie_qwen_region){at,bytes};
+}
+lie_status lie_cuda_qwen_state_layout(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,lie_qwen_state_layout *out,lie_error *e) {
+    if(!c || !o || !out || !c->layers || c->layers>LIE_QWEN_MLX_LAYERS || !c->hidden || c->hidden>65536 || c->hidden%512 ||
+       !(c->hc_streams==1 || c->hc_streams==2 || c->hc_streams==4 || c->hc_streams==8) || !c->vocab || c->vocab>INT32_MAX ||
+       !o->capacity || o->capacity>1048576 || !o->max_rows || o->max_rows>65535 || o->max_rows>o->capacity ||
+       !(o->kv_bits==0 || o->kv_bits==8) || o->rope_axes>1 || c->ple_count>LIE_QWEN_MLX_PLE_LAYERS)return invalid(e);
+    lie_qwen_state_layout p={0};
+    p.position=region(&p,4);p.ids=region(&p,(uint64_t)o->max_rows*4);
+    p.rope=region(&p,o->rope_axes?(uint64_t)o->capacity*12:0);
+    p.sizes.device_bytes=(p.sizes.device_bytes+15u)&~UINT64_C(15);
+    p.sizes.control_bytes=p.sizes.device_bytes;
+    for(unsigned i=0;i<c->layers;++i) {
+        lie_qwen_state_layer_layout *l=&p.layer[i];uint64_t before=p.sizes.device_bytes;
+        if(c->layer_types[i]==LIE_QWEN_LINEAR) {
+            if(!((c->key_heads==8 && c->value_heads==24) || (c->key_heads==16 && c->value_heads==48)) ||
+               c->key_dim!=128 || c->value_dim!=128 || c->conv_kernel!=4)return invalid(e);
+            for(unsigned j=0;j<2;++j) { l->recurrent[j]=region(&p,(uint64_t)c->value_heads*128*128*4);l->convolution[j]=region(&p,(uint64_t)3*(2*c->key_heads+c->value_heads)*128*2); }
+            p.sizes.recurrent_bytes+=p.sizes.device_bytes-before;++p.sizes.linear_layers;
+        } else if(c->layer_types[i]==LIE_QWEN_ATTENTION) {
+            if(c->heads!=24 || c->kv_heads!=2 || c->head_dim!=256 || c->index_heads!=4 || c->index_kv_heads!=1 ||
+               c->index_dim!=128 || c->index_ratio!=4 || c->index_budget!=2048 || c->rotary_dim!=64)return invalid(e);
+            l->k=region(&p,(uint64_t)o->capacity*512*(o->kv_bits?1:2));l->v=region(&p,l->k.bytes);
+            l->k_scales=region(&p,o->kv_bits?(uint64_t)o->capacity*32:0);l->v_scales=region(&p,l->k_scales.bytes);
+            l->index_keys=region(&p,(uint64_t)o->capacity*256);l->pooled=region(&p,((uint64_t)o->capacity+3)/4*256);
+            p.sizes.cache_bytes+=p.sizes.device_bytes-before;++p.sizes.attention_layers;
+        } else return invalid(e);
+    }
+    if(c->ple_count) {
+        if(c->ngram_size<2 || c->ngram_size>LIE_QWEN_NGRAM_MAX || c->ple_eos>=c->vocab || !c->ple_kernel || c->ple_kernel>32)return invalid(e);
+        for(unsigned i=0;i<c->ple_count;++i) {
+            if(c->ple_layers[i]>=c->layers || (i && c->ple_layers[i]<=c->ple_layers[i-1]))return invalid(e);
+            uint64_t before=p.sizes.device_bytes,n=(uint64_t)(c->ple_kernel-1)*c->ngram_size*c->hc_streams*c->hidden*2;
+            for(unsigned j=0;j<2;++j)p.tail[i][j]=region(&p,n);
+            p.sizes.ple_bytes+=p.sizes.device_bytes-before;
+        }
+    }
+    p.sizes.ple_layers=c->ple_count;p.sizes.pinned_bytes=8+(uint64_t)o->max_rows*4;
+    /* Bounded geometry above keeps every product and sum below UINT64_MAX. */
+    if(p.sizes.device_bytes>SIZE_MAX || p.sizes.pinned_bytes>SIZE_MAX)return invalid(e);
+    *out=p;return LIE_OK;
+}
+lie_status lie_cuda_qwen_state_plan(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,lie_cuda_qwen_state_sizes *out,lie_error *e) {
+    if(!out)return invalid(e);
+    lie_qwen_state_layout p;lie_status s=lie_cuda_qwen_state_layout(c,o,&p,e);
+    if(s==LIE_OK) { p.sizes.metadata_bytes=sizeof(lie_cuda_qwen_state);*out=p.sizes; }return s;
+}

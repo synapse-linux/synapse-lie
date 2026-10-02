@@ -1,5 +1,12 @@
 # C17 prefix state and RAM cache
 
+The [CUDA text-session owner](CUDA-QWEN-STATE.md) now keeps recurrent/conv/PLE
+candidates in separate banks and accepted KV/index prefixes immutable by the
+producer contract. Completion precedes explicit all-window acceptance; failed
+or cancelled windows retain the accepted frontier/history. External holds cover
+PLE I/O and other-stream consumers. This adds no portable snapshot encoding,
+RAM prefix reuse or optional SSD persistence for the new CUDA executor.
+
 The [bounded I/O queue](IO.md) owns dispatch metadata, never model or token
 state. PLE read descriptors borrow weights, IDs and staging; cancelled/failed
 jobs retain those loans until taken and released. A borrowed result can survive

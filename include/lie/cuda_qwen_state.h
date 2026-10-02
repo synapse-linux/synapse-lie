@@ -1,0 +1,89 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_CUDA_QWEN_STATE_H
+#define LIE_CUDA_QWEN_STATE_H
+#include "lie/qwen_mlx.h"
+#include "lie/qwen_ngram.h"
+#include "lie/cuda_qmm.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+typedef struct lie_cuda_qwen_state lie_cuda_qwen_state;
+typedef struct {
+    uint32_t capacity,max_rows,kv_bits,rope_axes;
+    uint64_t device_budget_bytes,pinned_budget_bytes;
+} lie_cuda_qwen_state_options;
+typedef struct {
+    uint64_t device_bytes,pinned_bytes,metadata_bytes;
+    uint64_t recurrent_bytes,cache_bytes,ple_bytes,control_bytes;
+    uint32_t linear_layers,attention_layers,ple_layers;
+} lie_cuda_qwen_state_sizes;
+typedef struct { lie_cuda_span recurrent[2],convolution[2],k,v,k_scales,v_scales,index_keys,pooled; } lie_cuda_qwen_layer_state;
+typedef struct { lie_cuda_span tail[2]; } lie_cuda_qwen_ple_state;
+typedef enum { LIE_QWEN_STATE_IDLE,LIE_QWEN_STATE_ACTIVE,LIE_QWEN_STATE_SEALED,LIE_QWEN_STATE_READY,LIE_QWEN_STATE_FAILED } lie_cuda_qwen_state_phase;
+typedef struct { const lie_cuda_qwen_state *owner;uint64_t generation; } lie_cuda_qwen_state_ticket;
+typedef struct {
+    uint32_t position,rows,current,holds,cancelled,numerical_status;
+    uint64_t generation;
+    lie_cuda_qwen_state_phase phase;
+} lie_cuda_qwen_state_status;
+/* Borrowed views, valid only until resolve/close. The caller's same-stream
+ * kernels may read current recurrent/conv/PLE banks and write bank 1-current.
+ * KV/index/pooled writes are append-only above the committed frontier (pooled:
+ * above floor(position/4)); never change the accepted prefix. Unused cache
+ * rows are deliberately uninitialized. This is text state, not MTP/vision.
+ * Device IDs/position are staged by begin. Host tokens/history are immutable.
+ * Consumer work on another stream/thread (including PLE I/O) requires hold;
+ * release only after that consumer completes. Raw CUDA spans are not owned
+ * allocations and must never be freed or used after the loan ends. */
+typedef struct {
+    void *stream;
+    lie_cuda_span position,ids,rope;
+    const lie_cuda_qwen_layer_state *layers;
+    const lie_cuda_qwen_ple_state *ple;
+    const int32_t *tokens,*history;
+    uint32_t rows,current,history_tokens;
+} lie_cuda_qwen_state_view;
+/* Pure C17 size calculation; no allocation, payload read or CUDA call. These
+ * requested allocations exclude weights, scratch, CUDA context/runtime and
+ * allocator overhead. Capacity through 1M is accounting, not context quality.
+ * Budgets are checked by create before host/CUDA resource creation. */
+lie_status lie_cuda_qwen_state_plan(const lie_qwen_mlx_config *,const lie_cuda_qwen_state_options *,lie_cuda_qwen_state_sizes *,lie_error *);
+/* All methods are creator-thread/current-device only. Private nondefault
+ * compute stream, one device arena and one pinned control/token allocation.
+ * Initialization zeros recurrent/conv/PLE banks and drains before returning.
+ * On partial creation failure, a nonnull poisoned handle must be closed.
+ * No inference worker or completion thread is created. */
+lie_status lie_cuda_qwen_state_create(const lie_qwen_mlx_config *,const lie_cuda_qwen_state_options *,lie_cuda_qwen_state **,lie_error *);
+lie_status lie_cuda_qwen_state_snapshot(lie_cuda_qwen_state *,lie_cuda_qwen_state_status *,lie_error *);
+lie_status lie_cuda_qwen_state_borrow(lie_cuda_qwen_state *,lie_cuda_qwen_state_view *,lie_error *);
+lie_status lie_cuda_qwen_state_hold(lie_cuda_qwen_state *,lie_error *);
+lie_status lie_cuda_qwen_state_release(lie_cuda_qwen_state *,lie_error *);
+/* Copies/validates IDs, forms private raw PLE history, then stages IDs/frontier
+ * asynchronously. No allocation or publication. The ticket never wraps.
+ * Success means submitted; all state and external work remain pinned. */
+lie_status lie_cuda_qwen_state_begin(lie_cuda_qwen_state *,const int32_t *,uint32_t,lie_cuda_qwen_state_ticket *,lie_error *);
+lie_status lie_cuda_qwen_state_cancel(lie_cuda_qwen_state *,lie_cuda_qwen_state_ticket,lie_error *);
+/* After the full graph and candidate PLE tails have been enqueued on the
+ * borrowed stream, copy its final propagated U32 status and record completion.
+ * Empty status explicitly seals an aborted submission without reading status.
+ * The scalar loan lasts through completion. No commit or synchronous wait.
+ * The model owner must ensure this status covers every candidate producer. */
+lie_status lie_cuda_qwen_state_seal(lie_cuda_qwen_state *,lie_cuda_qwen_state_ticket,lie_cuda_span,lie_error *);
+/* Nonblocking device-event observation. Not an eventfd/reactor bridge: the
+ * future model reactor must arrange notification and error observation.
+ * Numerical failure and cancellation retain READY candidates for discard;
+ * CUDA failures poison the owner and retain allocations for close. */
+lie_status lie_cuda_qwen_state_poll(lie_cuda_qwen_state *,lie_cuda_qwen_state_ticket,uint32_t *done,lie_error *);
+/* READY only, no external holds. accept=1 publishes the whole window, swapping
+ * every recurrent/conv/PLE bank and advancing history/frontier together.
+ * accept=0 discards it. Prefix acceptance/MTP replay is a separate operation,
+ * not implemented by treating a partial window as fully accepted. */
+lie_status lie_cuda_qwen_state_resolve(lie_cuda_qwen_state *,lie_cuda_qwen_state_ticket,uint32_t accept,lie_error *);
+/* IDLE or FAILED, without external holds. Drain before freeing resources;
+ * failed drain/free/destroy retains the handle for retirement. No implicit
+ * cancellation of live I/O, stream destruction or device reset. */
+lie_status lie_cuda_qwen_state_close(lie_cuda_qwen_state **,lie_error *);
+#ifdef __cplusplus
+}
+#endif
+#endif

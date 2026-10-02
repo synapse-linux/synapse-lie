@@ -1,5 +1,12 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The [CUDA state planner](CUDA-QWEN-STATE.md) reports requested device, pinned and
+metadata bytes, with device categories for control, recurrent, cache and PLE
+storage. Snapshot reports accepted position, candidate rows, bank, generation,
+phase, holds, cancellation and completed numerical status. These are ownership/
+accounting fields, not generated tokens or model-performance evidence. Plans
+through 1M context exclude weights/scratch/runtime and are not memory-fit tests.
+
 The [I/O snapshot](IO.md) reports queued/running/ready/borrowed slots, requested
 queue heap bytes, submitted jobs, invoked callbacks, completed jobs and first
 cancellation latches. Completed includes skipped queued jobs; cancellation does

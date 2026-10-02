@@ -153,6 +153,13 @@ retirement receipts are in [REACTIVE-INFERENCE-RESULT.md](REACTIVE-INFERENCE-RES
 
 ## Implementation audit: how far the reactive flow reaches
 
+The [CUDA session-state owner](CUDA-QWEN-STATE.md) separates asynchronous staging,
+sealed device completion and explicit accepted-frontier publication. It creates
+no inference/completion thread. Event query does not block, while initialization
+and final retirement drain the stream. The eventfd/reactor bridge and full graph
+composition remain pending; byte-state lifecycle checks establish no serving
+responsiveness, overlap or throughput gain.
+
 The shared [C17 I/O queue](IO.md) now supplies bounded off-owner dispatch and
 eventfd completion for sparse PLE reads. One I/O worker serves a fixed-capacity
 queue; it is not a new inference worker per request. Cancel/stop preserve loans,

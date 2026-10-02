@@ -16,6 +16,11 @@ linear and attention layers consume the preceding device status without a CPU
 wait. Zero-status numerical equivalence and failure suppression are qualified
 separately from the pending complete-model performance measurements.
 
+The [C17 CUDA session-state owner](docs/CUDA-QWEN-STATE.md) now keeps accepted
+and candidate recurrent/PLE state separate and advances the shared frontier only
+after checked device completion. Native lifecycle/sanitizer checks pass; full
+graph composition and model-level reactive performance remain pending.
+
 The [shared bounded I/O queue](docs/IO.md) now runs sparse PLE reads on one
 dedicated I/O worker, with completion notifications and consumer-held buffer
 loans. Original-row and GPU staging checks preserve exact bytes; scheduling
