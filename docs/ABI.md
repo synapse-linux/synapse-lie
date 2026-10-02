@@ -29,6 +29,12 @@ projections and combination from C17 after validating the entire composition.
 It adds no executor capability or completed-call guarantee. A captured graph
 retains its fixed shapes/pointers; the owner must keep every allocation alive.
 
+The additive [DeltaNet ABI 1](CUDA-GDN.md) composes one sequence using explicit
+state, projection and scratch spans. C17 validates the whole call before enqueue;
+CUDA types remain private. Decode, prefill and prefix replay share the same
+submission/lifetime contract, with distinct input/candidate states and zero-row
+replay support. It adds neither model execution nor MTP capability to executor ABI 2.
+
 The adapter delegates to Gufo Model/Session. **This is permitted for bootstrap,
 not proof of an autonomous LIE backend.** [BACKEND.md](BACKEND.md) defines the
 subsequent requirement-driven replacement gates. It now links into the optional

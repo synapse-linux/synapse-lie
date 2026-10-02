@@ -42,6 +42,12 @@ top-k and ordered combination to native CUDA. Its original source SHA-256 is
 This is numerical derivation, with the MIT notice retained; it does not import
 Triton or Python orchestration. `src/cuda_moe*.c` composition/contracts and the
 independent GPU scalar checks are first-party C17/CUDA code.
+The selected DeltaNet decode/replay, front/back and prefill recurrence kernels
+retain the pinned family `gdn.cu`, `gdn_io.cu` and shared `gdn_prefill.cu` ancestry.
+The C17 orchestration/validation, direct single-chain window binding and candidate
+convolution-tail management are LIE-owned. Numerical kernels keep explicit
+rounding order and the upstream no-FMA-contraction setting. See the
+[DeltaNet contract and qualification](../docs/CUDA-GDN.md).
 The external Vontra model remains under its own Qwen Community License terms;
 container/NVIDIA dependencies retain their terms. See
 [the extraction audit](../docs/TENSORFOLD-EXTRACTION.md).

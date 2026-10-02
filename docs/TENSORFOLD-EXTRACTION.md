@@ -234,6 +234,9 @@ The [grouped expert port](CUDA-EXPERTS.md) and [C17 MoE composition](CUDA-MOE.md
 now execute the complete first-layer expert branch with original weights,
 synthetic activations, deterministic routing and graph/batch checks. Broader
 original-weight parity, the full tensor graph and model quality/performance remain.
+The [DeltaNet primitive](CUDA-GDN.md) now supplies C17-owned submission of
+prefill/decode and candidate-state reconstruction, with synthetic native
+chunk/replay/graph invariants; original projection binding is the next step.
 
 1. **Same-format input and numerical primitive**: bounded C17 Safetensors/model
    metadata and affine32 loader/packing; C CUDA boundary; one raw-pointer qmm

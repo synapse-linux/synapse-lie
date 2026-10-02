@@ -1,5 +1,25 @@
 # DS4 / synapse-lie coordination
 
+## DGX Spark DeltaNet window completed — 2026-10-02
+
+The dedicated `.158` assignment admitted this fork's own native DeltaNet work
+without main/Q2 acknowledgement. Fourteen attempts are retained: twelve exit 0,
+the first test build exits 2, and one premature CPU configure is refused EX|NB
+with exit 125 before child launch while the own racecheck runs. The corrected
+CPU sequence starts only after that GPU controller completes. No overlapping
+workload was launched by the refused attempt.
+
+Postflight at **10:53:50.014716 UTC** verifies all 27 recorded supervisor/child
+identities absent, two 130-file capsules unchanged and the same lease free.
+All 60 collected evidence files verify by hash. GPU/platform peaks are 51/64.3 C.
+Minimum sampled MemAvailable during racecheck is 937652224 bytes; the declared
+2048 MiB budget is an admission estimate, not a limit or future sanitizer sizing
+guarantee. ACPI readings do not prove per-core CPU temperatures. TensorFold's
+admitted PID/start identity remains present. The campaign reads no original
+weight payload; postflight reads only bounded metadata and shard stats. No
+`.157` action, foreign termination, install, tuning or deployment occurred.
+See the [DeltaNet receipt](benchmarks/2026-10-02/dgx-gdn/verification.json).
+
 ## DGX Spark complete MoE branch window completed — 2026-10-02
 
 Nineteen sequential native arms independently acquired the own EX|NB lease

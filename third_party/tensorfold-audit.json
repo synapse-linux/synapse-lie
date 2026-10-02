@@ -191,11 +191,36 @@
       "source_sha256": "104d013d9efe2a425e028a48ca212980dfecffda8359fee4640f45b22721c9b0",
       "scope": "CUDA translation of BF16 router, stable top-k, BF16 probabilities/shared gate and ordered combination; C17 orchestration and checked spans are LIE-owned",
       "notice": "third_party/TensorFold-LICENSE"
+    },
+    {
+      "target": "kernels/cuda/gdn_decode.cu",
+      "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+      "source_path": "src/tensorfold/families/qwen4_exp/cuda/gdn.cu",
+      "source_sha256": "9c280d8389c8732d709e2786e99c44d70b66621f95a23909f28a3c0439314bbd",
+      "scope": "DeltaNet numerical kernels retained; C17 spans and enqueue composition replace ATen; front uses a direct single-chain convolution window",
+      "notice": "third_party/TensorFold-LICENSE"
+    },
+    {
+      "target": "kernels/cuda/gdn_io.cu",
+      "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+      "source_path": "src/tensorfold/families/qwen4_exp/cuda/gdn_io.cu",
+      "source_sha256": "fd834e01a4cb181290312bdc02c753518044ce8cf419ac603beb5b13d1e2f63c",
+      "scope": "DeltaNet numerical kernels retained; C17 spans and enqueue composition replace ATen; front uses a direct single-chain convolution window",
+      "notice": "third_party/TensorFold-LICENSE"
+    },
+    {
+      "target": "kernels/cuda/gdn_prefill.cu",
+      "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+      "source_path": "src/tensorfold/cuda/kernels/gdn_prefill.cu",
+      "source_sha256": "618a7ab9b7f56083b455a02b1a90a6ce9cc6400355a72fd03e032fe4b9492ec0",
+      "scope": "DeltaNet numerical kernels retained; C17 spans and enqueue composition replace ATen; front uses a direct single-chain convolution window",
+      "notice": "third_party/TensorFold-LICENSE"
     }
   ],
   "runtime_copy_scope": "Opt-in CUDA numerical library only; no TensorFold serving runtime",
-  "gpu_execution_scope": "Synthetic GB10 dense/grouped-expert operators and complete original-weight first-layer MoE branch with synthetic activations; not full-model inference/performance",
+  "gpu_execution_scope": "Synthetic GB10 dense/grouped-expert operators and complete original-weight first-layer MoE branch with synthetic activations; not full-model inference/performance; synthetic DeltaNet front/recurrence/back and accepted-prefix state reconstruction",
   "verification": "docs/benchmarks/2026-10-02/dgx-cuda/verification.json",
   "expert_verification": "docs/benchmarks/2026-10-02/dgx-experts/verification.json",
-  "moe_verification": "docs/benchmarks/2026-10-02/dgx-moe/verification.json"
+  "moe_verification": "docs/benchmarks/2026-10-02/dgx-moe/verification.json",
+  "gdn_verification": "docs/benchmarks/2026-10-02/dgx-gdn/verification.json"
 }

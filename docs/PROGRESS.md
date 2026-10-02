@@ -1,5 +1,41 @@
 # Isolated OpenAI reactive API increment
 
+## C17 DeltaNet and candidate-state reconstruction — 2026-10-02
+
+The [DeltaNet composition](CUDA-GDN.md) now submits native CUDA decode,
+prefill and accepted-prefix replay through bounded C17 spans. Input recurrent
+and convolution states remain immutable; separate candidates are published by
+the future owner only after completion and numerical/fault checks. No per-call
+allocation, thread creation or host wait is introduced. The selected numerical
+kernels retain the pinned arithmetic; no TensorFold serving runtime is linked.
+
+All **20 synthetic GPU cases** pass on GB10 (both head configurations, PP/TG,
+1/2/7/33/65 rows). A scalar GPU front matches exactly; an independent FP64
+recurrence stays within the declared test tolerances. Maximum state/output
+error-to-tolerance ratios are 0.001546 / 0.4645, not mathematical error bounds.
+Uneven chunks, decode-prefix reconstruction, original-state immutability and
+CUDA Graph replay pass exact checks. Memory/race sanitizers report zero errors
+and warnings. **10/10 Debug and ASan/UBSan CTest** pass locally and on ARM64,
+with leak detection. Original weights, full-model inference, MTP quality and
+performance parity are not covered by this increment.
+
+The [receipt](benchmarks/2026-10-02/dgx-gdn/verification.json) binds two 130-file
+capsules, 14 native admission attempts and 60 hash-verified evidence files.
+Twelve attempts complete with exit 0. The first test build's outdated CUDA graph
+signature exits 2 and is corrected; a premature CPU admission exits 125 before
+child launch because the own racecheck lease is held. Both are retained. At
+**10:53:50 UTC**, all 27 recorded supervisor/child identities are absent and the
+same own lease is free. GPU/platform peaks are 51/64.3 C, with ACPI limitations.
+Minimum sampled MemAvailable during racecheck is 937652224 bytes; the 2048 MiB
+admission estimate is not a memory cap or sufficient sizing evidence for future
+larger sanitizer workloads. The reference service remains present, with its
+recorded identity. Source/evidence are persistent; no deployment/publication.
+
+Next: bind original DeltaNet projections/parameters, hyper-connections and
+normalization; then attention/QSA and the full C-owned graph. MTP sampling,
+int8 KV, PLE overlap, vision, shared-owner completion integration, model quality
+and the matched throughput target remain required.
+
 ## Complete C17 MoE branch on original first-layer weights — 2026-10-02
 
 The [MoE composition](CUDA-MOE.md) now owns router → top-k → grouping → gate/up

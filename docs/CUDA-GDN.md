@@ -1,0 +1,99 @@
+# CUDA DeltaNet and recurrent state
+
+The optional `lie_cuda_gdn` library composes one sequence's DeltaNet operations
+through a C17 API. It is a selected numerical port, not a Qwen model executor.
+Input/output projections, hyper-connections, the complete model graph, MTP
+sampling and the shared-owner completion integration remain separate work.
+
+## Execution and numerical contract
+
+`include/lie/cuda_gdn.h` declares ABI 1. The owner prepares a device descriptor
+once, then supplies a non-default stream and explicit bounded device spans.
+`lie_cuda_gdn_layout` reports exact required extents without initializing CUDA;
+`validate` checks ABI, dimensions, epsilon, prepared fields, alignment, overflow,
+capacities and pairwise non-overlap before any enqueue. Unused spans must be zero.
+Supported head counts are 16 key / 48 value or 8 / 24, with 128 channels per
+head and four convolution taps. Projection rows are BF16 `qkv | z | b | a`;
+convolution state is BF16 `[3,C]`, recurrent state F32 `[nv,128,128]`.
+
+- Decode fuses convolution, activation, Q/K normalization, gating, recurrence,
+  readout and gated RMS normalization. It saves K/V/decay/beta for prefix replay.
+- Prefill submits front → recurrence → back. Front uses a direct single-sequence
+  convolution window, avoiding a borrowed GPU table of raw state pointers.
+  Value-row tiles are 128 when value heads cover the prepared SM count and 64
+  otherwise, following the pinned reference policy.
+- Replay consumes the original states and a prefix of **decode** scratch. It
+  reconstructs the accepted recurrent state. Every mode also writes the last
+  three accepted convolution inputs into a separate candidate buffer. Zero-row
+  replay copies both original states, representing acceptance of no draft rows.
+
+Decode and prefill intentionally retain different accumulation orders, as does
+upstream. Both are compiled with `--fmad=false`; the prefill recurrence retains
+its explicit `__fmaf_rn` operations. Equality between prefill and decode is not
+promised. Chunk partition invariance is checked within each mode. Decode replay
+must not consume prefill scratch. The caller is responsible for scratch/state
+identity and accepted-prefix association; the low-level span API cannot prove it.
+
+The C17 composition allocates no storage, waits for no GPU event and creates no
+thread. It stops on the first submission error. The initial states are immutable;
+the candidate state and convolution history become publishable only after device
+completion and caller numerical/fault checks. Nonfinite-value detection is not
+implemented by this primitive. A partially submitted or cancelled invocation
+still pins every span and stream until retirement. CUDA Graphs also retain fixed
+pointer/shape lifetimes. No completed-call executor capability is added here.
+
+## Verification scope
+
+The native synthetic campaign covers both head configurations, decode and
+prefill, at 1, 2, 7, 33 and 65 rows: **20 cases**. It includes both prefill tile
+branches on GB10, crossing the 32-step internal prefill tile, and nonzero initial
+state/convolution history. These are synthetic projections and parameters;
+no original model weights or token generation are part of this campaign.
+
+An independent scalar GPU specification implements the front directly and
+checks its saved K/V/decay/beta exactly (also Q in prefill). It then computes the
+recurrence with serial FP64 dot products, rather than either production FP32
+layout. The final state must satisfy `abs(error) <= 2e-6 + 2e-5*abs(reference)`;
+the BF16-normalized output uses `5e-4 + 0.025*abs(reference)` to allow different
+rounding around BF16 boundaries. These are **test tolerances**, not proven
+roundoff bounds or model-quality scores. Raw results report error/tolerance
+ratios. The independent oracle runs only on the GPU; there is no CPU forward.
+
+Separate exact checks cover every output/scratch buffer and final state across
+uneven chunks, convolution-tail indexing, initial-state immutability and repeated
+CUDA Graph replay. Decode prefix reconstruction covers zero, one, half and all
+rows. It checks both recurrent and convolution state against direct prefix
+execution. This supplies a rollback primitive; it does not establish MTP output
+quality, full-session rollback or complete prefix-cache compatibility.
+
+The first native build failure (CUDA 13 graph-instantiation API in the test) is
+preserved. The corrected source also removes an unused upstream BF16-Q/K helper
+and corrects the inline copyright to the full retained contributors' notice.
+No production recurrence arithmetic changed between those capsules. A premature
+CPU configure admission was refused by the held local lease before child launch;
+that result is retained separately from executed checks.
+
+See the [verification receipt](benchmarks/2026-10-02/dgx-gdn/verification.json)
+for actual exits, sanitizer results, capsule/binary hashes and postflight.
+Debug and ASan/UBSan CTest pass 10/10 locally and on ARM64; memcheck reports
+zero errors and racecheck zero hazards/warnings. Maximum state/output ratios
+are 0.001546 / 0.4645. Postflight at 10:53:50 UTC verifies all 27 recorded owned
+identities absent and the lease free; all 60 collected files verify by hash.
+GPU/platform peaks are 51/64.3 C. Minimum sampled MemAvailable in racecheck
+was 937652224 bytes, so the 2048 MiB admission estimate must not be reused as
+a sizing guarantee for larger instrumented tests. Reference TensorFold remained
+loaded; this is not a clean performance campaign.
+Original-parameter/projection integration and a complete first layer are still
+required before extending these claims to original-weight inference.
+
+## Provenance
+
+The selected numerical kernels derive from official TensorFold v0.3.6.3,
+commit `191188075bca56a7c71074a79375eb4c1cb22e1c`: family `gdn.cu`, `gdn_io.cu`
+and shared `gdn_prefill.cu`. ATen launchers are replaced by private raw-pointer
+CUDA launchers behind first-party C17 contracts/composition. The prefill port
+selects float Q/K, the type emitted by this model's front. Generic tree scheduling
+and tensor-parallel transport are not imported. Original SHA-256 identities,
+derivation scope and the full MIT notice are in `third_party/tensorfold-audit.json`
+and `third_party/TensorFold-LICENSE`. PyTorch, Triton and TensorFold serving are
+not linked into this library. Tests and convolution-tail ownership are first-party.

@@ -23,6 +23,9 @@ The subsequent [C17 MoE composition](docs/CUDA-MOE.md) now adds
 the CUDA router, deterministic top-k, shared gate and ordered combination. It
 passes the complete first-layer MoE branch with the original 513-entry table,
 including native batch/C1 and CUDA Graph replay checks.
+The [C17 DeltaNet composition](docs/CUDA-GDN.md) adds asynchronous prefill,
+decode and accepted-prefix state reconstruction, with explicit immutable input
+states and caller-owned candidate buffers.
 LIE has no CUDA model executor yet, and no Spark
 performance parity has been measured.
 

@@ -21,6 +21,12 @@ error/bound ratios and exact selection/combination/graph invariants. Its 17
 rows are synthetic layer inputs, not 17 served requests or generated tokens.
 Operator correctness, full-model quality and target throughput remain separate.
 
+The [DeltaNet test](CUDA-GDN.md) reports synthetic projection rows, exact state/
+chunk/graph invariants and error/tolerance ratios against an independent GPU
+reference. Its tolerances are empirical test thresholds, not mathematical error
+bounds. Saved or replayed draft rows are not committed output tokens. No PP/TG
+rate, reactive speedup or original-weight model-quality score is inferred.
+
 This is a C registry and an Actuator v3 JSON shape, not a JVM or a full Spring
 implementation. The official Actuator reference and Micrometer timer source
 were retrieved; URLs, hashes and timestamps are in local evidence. Default

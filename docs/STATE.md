@@ -20,6 +20,14 @@ probabilities and output. These are model weights or dispatch scratch, never
 prefix state. CUDA Graph capture/replay does not capture ownership of their
 allocations and does not create a resumable sequence checkpoint.
 
+The [DeltaNet primitive](CUDA-GDN.md) keeps F32 recurrent and BF16 convolution
+input states immutable and produces separate candidate buffers. A decode prefix
+replay restores both from the same original state and saved K/V/decay/beta. Saved
+projection/scratch is temporary execution data, not a portable prefix snapshot.
+Publish candidates only after completion and caller fault/numerical validation;
+cancellation or failed submission cannot retire in-flight storage early. This
+is not yet connected to the C17 RAM cache or full-model MTP rollback.
+
 RAM prefix retention is **enabled by default**, with a lazy 4 GiB budget shared
 by consumers of each core instance. HTTP and `synapse-lie-bench --suite core`
 use the same implementation; separate processes do not share a RAM store.
