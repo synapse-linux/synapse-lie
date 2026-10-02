@@ -1,6 +1,8 @@
 # Experimental transitional execution ABI 2
 
-The DGX Spark fork makes no executor ABI change. Its
+The DGX Spark fork makes no executor ABI change. The additive
+[`lie_weights` input API](WEIGHTS.md) owns bounded shard metadata/FD reads and
+affine4 byte staging, with no executor/provider capability or state-format change. Its
 [TensorFold extraction](TENSORFOLD-EXTRACTION.md) requires a future committed-token
 vector extension for MTP and explicit CUDA affine32/int8-H32 state identities.
 The current scalar ABI and live-process prefix domain must not advertise those

@@ -1,5 +1,37 @@
 # Isolated OpenAI reactive API increment
 
+## C17 Safetensors/affine4 input slice — 2026-10-02
+
+The DGX fork now has `lie_weights`: a dependency-free C17 shard reader and
+affine4/group32 binding, row-range staging and TensorFold fragment packing.
+Open reads bounded metadata only; payload reads are explicit. The packing keeps
+quantized nibbles and BF16 scales/biases unchanged. The selected TensorFold
+derivation retains its MIT notice. This library is available in the headless
+composition and adds no HTTP behavior, thread, device launch, model forward or
+executor/state capability. [API, ownership and remaining work](WEIGHTS.md).
+
+The user's Strix clarification is confirmed against pinned Gufo source: ngram
+tables already use on-demand `pread`, attempted `O_DIRECT`, an 8 MiB cache budget,
+up to 32 I/O workers, and overlap with GPU layers before PLE. TensorFold's recipe
+adds next-chunk read-ahead. C17 extraction must preserve the existing benefit;
+any incremental speedup needs a matched comparison. The
+[corrected analysis](TENSORFOLD-EXTRACTION.md#ple-io-overlap-the-first-prefill-target)
+does not attribute the existing behavior to a new reactive feature.
+
+Local Debug and ASan/UBSan CTest both pass **4/4** in `dgx-weights-r5`, including
+the new parser/read/packing fixture and existing core/state regression tests.
+Leak detection remains enabled; sanitizer execution uses the already qualified
+outside-ptrace path. Build parallelism is capped at two. Thermal refusals are
+retained in R2/R3/R4 (exit 125, child not launched; CPU 88.375/90.125/95.5 C).
+Final successful builds/tests run below 85 C, with the existing lower per-sensor
+limits unchanged. [Tracked verification](benchmarks/2026-10-02/dgx-weights/verification.json)
+binds source/binaries, actual exits and evidence digests. No `.157` or `.158`
+execution, original-weight payload access, CUDA build/run or performance claim.
+
+Next: whole-checkpoint index/config binding and the raw-pointer CUDA affine32
+primitive; then bounded PLE read-ahead and the rest of the Qwen graph. The main
+thread's separate SSD qualification is not changed or merged by this fork.
+
 ## DGX Spark / TensorFold extraction fork — 2026-10-02
 
 `feature/dgx-spark` is isolated from the SSD/core worktree at checkpoint

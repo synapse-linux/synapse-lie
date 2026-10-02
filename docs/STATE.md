@@ -1,5 +1,10 @@
 # C17 prefix state and RAM cache
 
+The DGX fork's [weight-input library](WEIGHTS.md) reads immutable model tensors;
+its affine4 packing is not a KV/prefix-state representation. State ABI 1 and
+the cache defaults below are unchanged. PLE file access remains separate from
+optional SSD persistence of inference state.
+
 RAM prefix retention is **enabled by default**, with a lazy 4 GiB budget shared
 by consumers of each core instance. HTTP and `synapse-lie-bench --suite core`
 use the same implementation; separate processes do not share a RAM store.

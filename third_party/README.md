@@ -1,7 +1,7 @@
 # Provenance and dependency boundaries
 
-First-party runtime, tools, tests, ABI and adapter: independently written for
-synapse-lie, MIT (`../LICENSE`). No sibling DS4/CachyOS project sources, recipes,
+First-party runtime, tools, tests, ABI and adapter are MIT (`../LICENSE`), with
+derived components identified below and their notices preserved. No sibling DS4/CachyOS project sources, recipes,
 configs or binaries were imported. Read-only inventory/qualification observations are
 historical evidence, not a copied backend. Model files remain external/read-only
 under their publisher's terms. A C API wrapper does not relicense its dependencies.
@@ -14,10 +14,14 @@ The DGX Spark fork separately audits official TensorFold v0.3.6.3
 These are ignored `.deps/` research checkouts fetched directly from their
 official GitHub repositories, not runtime dependencies or code taken from DS4.
 [`tensorfold-audit.json`](tensorfold-audit.json) records relevant source hashes,
-MIT license identities and the reference's eight-patch digest. No TensorFold,
-PyTorch or Triton runtime is installed, compiled, vendored into LIE, or executed
-by this increment. Numerical ports must retain the TensorFold and MiaAI notices
-and any per-component ancestry notices when they are actually introduced.
+MIT license identities and the reference's eight-patch digest. The affine32
+fragment transformation in `src/affine4.c` is now a selected C17 derivation of
+`src/tensorfold/cuda/kernels/qmm.py` at that pin; the original SHA-256 is
+`d4ce2f2ae6ed9b9e247a1edfc5dfbada77617c60aa02977d60b47317c0191810`.
+[`TensorFold-LICENSE`](TensorFold-LICENSE) preserves its full MIT notice and
+copyright. The C Safetensors reader, ownership/bounds API and fixtures are
+first-party. No TensorFold serving, PyTorch or Triton runtime is installed or
+executed. Future numerical ports must retain applicable ancestry notices too.
 The external Vontra model remains under its own Qwen Community License terms;
 container/NVIDIA dependencies retain their terms. See
 [the extraction audit](../docs/TENSORFOLD-EXTRACTION.md).

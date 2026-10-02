@@ -2,7 +2,8 @@
 
 `feature/dgx-spark` starts from `develop` and fast-forwards to the qualified
 LIE checkpoint `07427b1`. This slice prepares target checks, a metadata inspector
-and the [TensorFold execution extraction](TENSORFOLD-EXTRACTION.md). It does not
+and the [TensorFold execution extraction](TENSORFOLD-EXTRACTION.md). The next
+slice adds [C17 shard reads and affine4 packing](WEIGHTS.md). It does not
 provide a CUDA model executor. Source remains in the persistent linked worktree.
 
 ## Platform facts and consequences
@@ -117,7 +118,8 @@ model. Before target GPU/operator/performance work establish a `.158` owner
 handover, host-specific nonblocking lease, read-only model input and isolated
 LIE build/cache/evidence roots. Never infer availability from a gap in requests.
 
-Current next implementation is the same-format loader and first CUDA affine32
-primitive described in [the extraction order](TENSORFOLD-EXTRACTION.md#implementation-order-and-acceptance).
+The same-format shard reader and affine32 host staging/packing are implemented.
+Checkpoint index/config binding and the first CUDA numerical primitive remain,
+as described in [the extraction order](TENSORFOLD-EXTRACTION.md#implementation-order-and-acceptance).
 The full recipe performance target additionally requires PLE overlap, long-context
 selection, KV quantization, MTP and concurrent verification.

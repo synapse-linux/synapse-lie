@@ -1,6 +1,7 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
-The [DGX Spark/TensorFold audit](TENSORFOLD-EXTRACTION.md) does not change this
+The [DGX Spark/TensorFold audit](TENSORFOLD-EXTRACTION.md) and
+[C17 weight-input library](WEIGHTS.md) do not change this
 implemented schema. Future PLE read/staging/overlap and MTP draft/accept counters
 must remain distinct from prefix-cache restore and committed output. Published
 TensorFold rates are external reference values, not LIE metrics or evidence.

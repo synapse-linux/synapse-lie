@@ -1,7 +1,7 @@
 {
   "schema": "synapse-lie.source-audit.v1",
   "audited_at": "2026-10-02T06:49:55.045895+00:00",
-  "use": "source research only; not built or linked",
+  "use": "Pinned upstream audit; selected C17 fragment-packing derivation recorded separately; no upstream serving runtime linked",
   "sources": [
     {
       "repository": "https://github.com/ashhart/TensorFold",
@@ -107,5 +107,15 @@
     "concatenated_sha256": "5f313914582debc3ce8c54649a6e379ecb263cab7ab02c58c0702d27bcb7d1af"
   },
   "copied_into_runtime": false,
-  "gpu_execution": false
+  "gpu_execution": false,
+  "selected_derivations": [
+    {
+      "target": "src/affine4.c",
+      "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+      "source_path": "src/tensorfold/cuda/kernels/qmm.py",
+      "source_sha256": "d4ce2f2ae6ed9b9e247a1edfc5dfbada77617c60aa02977d60b47317c0191810",
+      "scope": "Group32 fragment permutation and zero padding; C17 byte staging, not the qmm numerical kernels",
+      "notice": "third_party/TensorFold-LICENSE"
+    }
+  ]
 }

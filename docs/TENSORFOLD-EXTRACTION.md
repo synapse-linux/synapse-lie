@@ -94,6 +94,27 @@ an explicit completion/lifetime contract, rather than returning `LIE_OK` early.
 
 ### PLE I/O overlap: the first prefill target
 
+The pinned Gufo path on Strix Halo **already keeps ngram tables on disk** and
+overlaps their reads with preceding GPU layers. `NgramTable::Open` opens an owned
+FD with `O_DIRECT` when available (buffered fallback), allocates a quantized-row
+cache with an 8 MiB budget, and starts up to 32 resident I/O workers. `StartRead`
+deduplicates rows and sorts larger gathers; `ReadOne` reads the requested row's
+aligned file window with `pread`. It does not populate the whole table from the
+GGUF mapping. `PleFetch` starts the current chunk's gather before forward;
+`Ple`/`WaitPle` consume it at the PLE layer. Decode graph replay is split at that
+layer to preserve the overlap; the native batch path also starts reads early.
+Sources at LIE's existing pin:
+[ngram reader](https://github.com/gufo-org/gufo/blob/f783fedb9bea2ec7de941f6da4e02f4a4596b29e/src/models/qwen38_flash_next/ngram.cpp),
+[HIP executor](https://github.com/gufo-org/gufo/blob/f783fedb9bea2ec7de941f6da4e02f4a4596b29e/src/models/qwen38_flash_next/kernels/rocm/executor.cpp),
+[batch path](https://github.com/gufo-org/gufo/blob/f783fedb9bea2ec7de941f6da4e02f4a4596b29e/src/models/qwen38_flash_next/kernels/rocm/batch.cpp).
+
+The TensorFold patch's additional scheduling distinction is **next-chunk**
+read-ahead, not the existence of on-demand SSD reads or I/O/GPU overlap. LIE's
+Gufo adapter already inherits the latter. Extracting that mechanism into C17
+preserves existing behavior; only a matched incremental comparison can establish
+an improvement. The two paths also use different weight encodings and row
+conversion/staging, so their raw rates cannot isolate a scheduling benefit.
+
 Patch 0002 splits `forward` into host `stage` and GPU `compute`. After staging
 chunk N, it computes the ngram history for N+1 and requests those rows before
 executing N. The existing read-ahead helper has a single background executor and
@@ -201,6 +222,10 @@ The upstream unbounded Python queues and full-prompt admission are not LIE's
 backpressure implementation.
 
 ## Implementation order and acceptance
+
+The first slice now implements [C17 shard metadata/row reads and affine32
+packing](WEIGHTS.md), preserving quantized bits and the TensorFold fragment
+layout. It does not yet bind the whole checkpoint or launch a CUDA primitive.
 
 1. **Same-format input and numerical primitive**: bounded C17 Safetensors/model
    metadata and affine32 loader/packing; C CUDA boundary; one raw-pointer qmm
