@@ -1,5 +1,22 @@
 # DS4 / synapse-lie coordination
 
+## DGX Spark fork — dedicated `.158` assignment, 2026-10-02
+
+The operator explicitly states that `.158` is dedicated exclusively to the
+`dgx-spark` worktree (`feature/dgx-spark`). The ownership handover for this host
+is therefore established; an acknowledgement from the main/Q2 threads is not
+required before this fork can prepare or admit target work. This does not extend
+to `.157` or change any historical DS4/Q2 lease.
+
+Keep fresh host/GPU/process/memory preflight and a nonblocking host-local lease
+for this fork's own builds, heavyweight I/O and GPU jobs. Keep original weights
+read-only and all source/build/cache/evidence in isolated persistent LIE paths.
+Preserve the existing TensorFold reference service/configuration; concurrent
+reference work must be recorded and excluded from clean performance claims.
+No foreign termination, installation, tuning or deployment is implied. See
+[the Spark host policy](DGX-SPARK.md#hardware-coordination). This documentation
+update performs no remote action and does not claim a lease has been acquired.
+
 ## Ownership and observed isolation
 
 Editing host `.155`, target `paperboy@192.168.5.157`, SSH port 22, recovered from

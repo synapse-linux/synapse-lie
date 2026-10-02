@@ -1,5 +1,13 @@
 # Isolated OpenAI reactive API increment
 
+## Spark host ownership clarified — 2026-10-02
+
+The operator dedicates `.158` exclusively to this worktree. Main/Q2 messaging
+is no longer an ownership prerequisite for Spark work; fresh run admission and
+the existing reference-service boundary remain. The local messaging connector
+failure does not block development. [Recorded assignment](COORDINATION.md#dgx-spark-fork--dedicated-158-assignment-2026-10-02).
+No remote operation, code change or new test run occurs in this policy update.
+
 ## C17 Safetensors/affine4 input slice — 2026-10-02
 
 The DGX fork now has `lie_weights`: a dependency-free C17 shard reader and

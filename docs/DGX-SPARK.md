@@ -110,13 +110,25 @@ and direct benchmark/chat/eval must consume the same core.
 
 ## Hardware coordination
 
-The existing `.157` leases are host-specific and do not grant a `.158` window.
-The observed `.158:8000` TensorFold service is occupied, with user-owned local
-recipe edits. This audit performs only bounded metadata/system queries. Do not
-stop it, reuse its writable cache, install into its image, or start a second
-model. Before target GPU/operator/performance work establish a `.158` owner
-handover, host-specific nonblocking lease, read-only model input and isolated
-LIE build/cache/evidence roots. Never infer availability from a gap in requests.
+On 2026-10-02 the operator explicitly dedicated `.158` to this worktree only.
+This assignment supersedes the earlier pending ownership handover: main/Q2
+thread acknowledgement is not a prerequisite for this fork's target work.
+The existing `.157` leases remain host-specific and are not used on `.158`.
+
+Fresh host/process/GPU/memory observations and a host-local nonblocking lease
+still precede GPU execution, heavy I/O or remote GPU builds, preventing this
+fork's own jobs from overlapping. Keep read-only model input and isolated,
+persistent LIE source/build/cache/evidence roots. The existing TensorFold service
+on port 8000 is the reference; preserve its configuration, local recipe edits
+and writable cache. Dedicated hardware does not make its active workload a clean
+performance baseline for a simultaneous LIE run, or authorize foreign process
+termination, installation, tuning or deployment. Record coexistence or an
+explicit reference lifecycle before attributing any performance result.
+
+The inter-thread connector in this session currently fails at its saved local
+endpoint; that communication fault is independent of `.158` ownership and does
+not block offline development or properly admitted target work. Shared-core API
+integration still needs compatible contracts and isolated changes.
 
 The same-format shard reader and affine32 host staging/packing are implemented.
 Checkpoint index/config binding and the first CUDA numerical primitive remain,
