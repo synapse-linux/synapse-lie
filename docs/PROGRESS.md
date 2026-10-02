@@ -1,5 +1,43 @@
 # Isolated OpenAI reactive API increment
 
+## C17 hyper-connection operators — 2026-10-02
+
+The [HC composition](CUDA-HC.md) now owns normalization → down projection →
+activation/injection → up projection → stream mixing in C17. Native writeback
+supports no branch, a BF16 branch, ordered MoE slots and ordered F32 partials.
+All spans are checked before enqueue; exact H/HOUT aliasing is explicit, with
+no new thread, allocation, host wait or early publication. The additive qmm
+partial API supplies the model's 32-slice down projection and borrows group sums.
+Readout currently uses five submissions; small-row fusion and shared executor
+completion integration remain work.
+
+All **14 synthetic GPU cases** pass: model geometry at 1/7/17/33 rows plus final
+mixer, one-stream and eight-stream variants in PP/TG. Each also exercises six
+writeback modes/layouts. GPU FP64 projection/reduction checks pass with maximum
+aggregate error/bound ratio **0.294312**. Conditional nonlinear scalar GPU checks
+observe zero BF16-step difference (allowed one). Chunk partitioning, in-place
+writeback, immutable inputs and repeated graphs are exact. The 30 qmm regression
+cases pass; no original-weight HC, full-model or throughput claim follows.
+
+**13/13 Debug and ASan/UBSan CTest** pass locally and on ARM64 with leak detection.
+Model-shaped 33-row PP/TG memcheck/racecheck report zero errors/warnings. Three
+failed attempts remain: two test indentation warnings in the first build, and
+two chunk-equality failures caused by fixture copies submitted on the default
+stream. The final fixture orders copies and kernels on the same nonblocking
+stream; production numerical kernels and exact equality criteria are unchanged.
+
+The [receipt](benchmarks/2026-10-02/dgx-hc/verification.json) binds four 146-file
+capsules, all 38 native attempts and 158 hash-verified evidence files. Postflight
+at **12:14:14 UTC** verifies all 76 recorded supervisor/child identities absent
+and the same lease free. GPU/platform peaks are 50/64.7 C; minimum sampled
+MemAvailable is 11930468352 bytes. ACPI limits, estimated admission budgets and
+reference coexistence remain explicit. No deployment or publication.
+
+Next: original HC weight binding and normalization-scale convention detection,
+then complete first-layer composition. Attention/QSA, PLE, int8 KV, MTP/vision,
+the full shared C reactive owner, model quality and matched performance remain
+required to complete the port.
+
 ## Original-weight DeltaNet branch in C17 — 2026-10-02
 
 The [projected DeltaNet branch](CUDA-GDN-BLOCK.md) now owns input projection →

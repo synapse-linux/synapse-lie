@@ -41,6 +41,13 @@ graph before enqueue and reuses output group sums. The new qmm summed entry
 point consumes caller-provided sums without recomputing them. The C model-weight
 binding is an independent loading API, not a provider capability.
 
+The separate [HC ABI 1](CUDA-HC.md) composes normalization, projection, activation
+and mixing from C17. It validates all readout spans before submitting on one
+caller-owned stream. Writeback permits exact H/HOUT aliasing only. The additive
+qmm partial API returns F32 `[parts,rows,columns]` slices without final reduction,
+borrowing group sums and checking the full output extent. Neither changes the
+completed-call executor contract or introduces implicit allocation/publication.
+
 The adapter delegates to Gufo Model/Session. **This is permitted for bootstrap,
 not proof of an autonomous LIE backend.** [BACKEND.md](BACKEND.md) defines the
 subsequent requirement-driven replacement gates. It now links into the optional

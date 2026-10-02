@@ -33,6 +33,14 @@ ratios retain their distinct empirical tolerances. Payload bytes count original
 reads (36280768 per arm), not total GPU residency or context tokens. Avoiding a
 redundant sum kernel does not itself establish a serving throughput gain.
 
+The [HC operator test](CUDA-HC.md) reports synthetic geometry, explicit down
+slice count, maximum FP64 error/bound ratio, BF16-step difference and exact
+chunk/graph/alias invariants. Its conditional nonlinear comparisons are local
+operator checks, not accumulated full-layer error or original-weight quality.
+The observed maximum amplitude mixes sum/projection diagnostics and is not a
+model logit. Five readout submissions and CUDA Graph replay imply no measured
+PP/TG or reactive speedup.
+
 This is a C registry and an Actuator v3 JSON shape, not a JVM or a full Spring
 implementation. The official Actuator reference and Micrometer timer source
 were retrieved; URLs, hashes and timestamps are in local evidence. Default

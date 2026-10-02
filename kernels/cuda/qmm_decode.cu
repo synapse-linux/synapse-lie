@@ -246,7 +246,7 @@ __global__ void reduce_kernel(const float* __restrict__ part, void* __restrict__
 }
 
 template <int BM, bool F32, bool CLUSTER>
-cudaError_t launch(const lie_cuda_qmm_args& a, const lie_cuda_qmm_sizes& s) {
+cudaError_t launch(const lie_cuda_qmm_args& a, const lie_cuda_qmm_sizes& s,bool partials=false) {
     using T = Tile<32, BM, 64, 1, 4, 4>;
     auto kernel = qmm_kernel<32, BM, 64, 1, 4, 4, F32, CLUSTER>;
     cudaError_t result=cudaFuncSetAttribute(kernel,cudaFuncAttributeMaxDynamicSharedMemorySize,T::SMEM);
@@ -268,7 +268,7 @@ cudaError_t launch(const lie_cuda_qmm_args& a, const lie_cuda_qmm_sizes& s) {
     return cudaLaunchKernelEx(&config,kernel,
         static_cast<const __nv_bfloat16*>(a.x.data),static_cast<const float*>(a.sums.data),
         static_cast<const uint32_t*>(a.words.data),static_cast<const __nv_bfloat16*>(a.scales.data),
-        static_cast<const __nv_bfloat16*>(a.biases.data),a.output.data,static_cast<float*>(nullptr),
+        static_cast<const __nv_bfloat16*>(a.biases.data),a.output.data,partials?static_cast<float*>(a.output.data):nullptr,
         M,N,K,SK,static_cast<int>(s.padded_n),static_cast<int>(a.input_stride),group);
 }
 template <bool F32, bool CLUSTER>
@@ -281,4 +281,9 @@ cudaError_t dispatch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s) {
 cudaError_t lie_qmm_decode_launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s) {
     if (a.output_f32) return s.split_k>1?dispatch<true,true>(a,s):dispatch<true,false>(a,s);
     return s.split_k>1?dispatch<false,true>(a,s):dispatch<false,false>(a,s);
+}
+cudaError_t lie_qmm_partials_launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s) {
+    if (s.row_tile==16) return launch<16,true,false>(a,s,true);
+    if (s.row_tile==32) return launch<32,true,false>(a,s,true);
+    return launch<64,true,false>(a,s,true);
 }

@@ -100,6 +100,15 @@ does not satisfy those later gates.
 
 ## Borrowed group sums
 
+The additive `lie_cuda_qmm_partials_enqueue` entry point likewise borrows those
+sums, but exposes decode F32 `[parts,m,n]` without combining the K slices. The
+explicit part count is a power of two up to 32 dividing K/32; output capacity,
+overflow and overlap validation cover every slice. This path uses separate
+blocks for the slices, without requesting a 32-block hardware cluster. The
+downstream consumer owns ordered reduction and BF16 rounding. The ordinary
+enqueue policy is unchanged. [HC qualification](CUDA-HC.md) verifies this path
+with independent FP64 bounds per slice and exact chunk/graph invariants.
+
 The additive `lie_cuda_qmm_enqueue_summed` entry point uses already computed
 F32 group32 sums in decode without rewriting that span. Prefill continues to
 ignore sums. Shapes, split-K policy and numerical kernels are unchanged; the

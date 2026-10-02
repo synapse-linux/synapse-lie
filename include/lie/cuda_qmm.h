@@ -33,6 +33,11 @@ lie_status lie_cuda_qmm_enqueue(const lie_cuda_qmm_args *, lie_error *);
  * stage. It never rewrites sums; their values/row identity are caller-owned.
  * Prefill has no sums operand and otherwise behaves identically to enqueue. */
 lie_status lie_cuda_qmm_enqueue_summed(const lie_cuda_qmm_args *, lie_error *);
+/* Decode-only F32 partials [parts,m,n], borrowing precomputed group sums.
+ * parts is an explicit power of two <=32 dividing k/32. No cross-slice sum or
+ * BF16 rounding: the downstream fused consumer owns those operations. */
+lie_status lie_cuda_qmm_partials_validate(const lie_cuda_qmm_args *,uint32_t parts,lie_cuda_qmm_sizes *,lie_error *);
+lie_status lie_cuda_qmm_partials_enqueue(const lie_cuda_qmm_args *,uint32_t parts,lie_error *);
 #ifdef __cplusplus
 }
 #endif

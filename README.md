@@ -28,6 +28,11 @@ decode and accepted-prefix state reconstruction, with explicit immutable input
 states and caller-owned candidate buffers. Its [original-weight branch](docs/CUDA-GDN-BLOCK.md)
 now includes both affine32 projections and a C model-weight binding, with native
 chunk/graph invariants and reuse of DeltaNet group sums.
+The [C17 hyper-connection operators](docs/CUDA-HC.md) add residual writeback,
+normalization, split-K readout and stream mixing. Fourteen native synthetic
+PP/TG cases pass independent GPU arithmetic checks and exact chunk/graph/alias
+invariants. Original HC weight binding and the fused small-row fast path remain
+separate work.
 LIE has no CUDA model executor yet, and no Spark
 performance parity has been measured.
 

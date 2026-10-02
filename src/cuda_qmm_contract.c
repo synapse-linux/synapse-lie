@@ -35,9 +35,7 @@ static int overlap(lie_cuda_span a, uint64_t na, lie_cuda_span b, uint64_t nb) {
     uintptr_t x=(uintptr_t)a.data,y=(uintptr_t)b.data;
     return na && nb && x<y+nb && y<x+na;
 }
-lie_status lie_cuda_qmm_validate(const lie_cuda_qmm_args *a, lie_cuda_qmm_sizes *out, lie_error *e) {
-    lie_status s=lie_cuda_qmm_plan(a,out,e);
-    if (s!=LIE_OK) return s;
+static lie_status validate_spans(const lie_cuda_qmm_args *a,const lie_cuda_qmm_sizes *out,lie_error *e) {
     if (!a->stream || !span(a->x,out->input_bytes,16) || !span(a->words,out->words_bytes,16) ||
         !span(a->scales,out->parameter_bytes,16) || !span(a->biases,out->parameter_bytes,16) ||
         !span(a->output,out->output_bytes,a->output_f32?4:2) ||
@@ -53,4 +51,15 @@ lie_status lie_cuda_qmm_validate(const lie_cuda_qmm_args *a, lie_cuda_qmm_sizes 
     if (out->sums_bytes && overlap(a->sums,out->sums_bytes,a->output,out->output_bytes))
         return invalid(e,"CUDA affine32 scratch overlaps output");
     return LIE_OK;
+}
+lie_status lie_cuda_qmm_validate(const lie_cuda_qmm_args *a,lie_cuda_qmm_sizes *out,lie_error *e) {
+    lie_status s=lie_cuda_qmm_plan(a,out,e);return s==LIE_OK?validate_spans(a,out,e):s;
+}
+lie_status lie_cuda_qmm_partials_validate(const lie_cuda_qmm_args *a,uint32_t parts,lie_cuda_qmm_sizes *out,lie_error *e) {
+    lie_status s=lie_cuda_qmm_plan(a,out,e);if (s!=LIE_OK) return s;
+    if (a->mode || !a->output_f32 || !parts || parts>32 || (parts&(parts-1)) || (a->k/32)%parts)
+        return invalid(e,"Invalid CUDA affine32 partial-slice request");
+    /* Decode m<=65535 and n<=INT_MAX-127 bound the product below UINT64_MAX. */
+    out->split_k=parts;out->output_bytes*=parts;
+    return validate_spans(a,out,e);
 }

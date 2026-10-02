@@ -215,6 +215,22 @@
       "source_sha256": "618a7ab9b7f56083b455a02b1a90a6ce9cc6400355a72fd03e032fe4b9492ec0",
       "scope": "DeltaNet numerical kernels retained; C17 spans and enqueue composition replace ATen; front uses a direct single-chain convolution window",
       "notice": "third_party/TensorFold-LICENSE"
+    },
+    {
+      "target": "kernels/cuda/hc.cu",
+      "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+      "source_path": "src/tensorfold/families/qwen4_exp/cuda/glue.py",
+      "source_sha256": "07bd7abe5cd7cdcd934d8d6c9907f61b8b3d115436894a73ea69e8c9d8d37bf6",
+      "scope": "CUDA translation of HC writeback, per-stream RMS, activation/injection and stream mixing; separate-kernel path; C17 ownership and enqueue composition",
+      "notice": "third_party/TensorFold-LICENSE"
+    },
+    {
+      "target": "src/cuda_hc_contract.c",
+      "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+      "source_path": "src/tensorfold/families/qwen4_exp/cuda/qmm.py",
+      "source_sha256": "772123811351485844054504ecd27c3398cef8d043420c000b16b26d3a986e11",
+      "scope": "Qwen family shape-only split-K policy up to 32; C17 checked spans and allocation-free descriptors are LIE-owned",
+      "notice": "third_party/TensorFold-LICENSE"
     }
   ],
   "runtime_copy_scope": "Opt-in CUDA numerical library only; no TensorFold serving runtime",

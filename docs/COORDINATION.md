@@ -1,5 +1,25 @@
 # DS4 / synapse-lie coordination
 
+## DGX Spark hyper-connection window completed — 2026-10-02
+
+The dedicated `.158` assignment admitted 38 sequential native arms with fresh
+host/GPU/client/memory/thermal checks and the own EX|NB lease; no main/Q2 ACK was
+required. Thirty-five arms exit 0 and three exit 2: the first test build and
+two retained fixture chunk comparisons. Corrected numerical/graph checks,
+ARM64 core sanitizers and GPU memory/race sanitizers all pass. Admission estimates
+are 4096 MiB for ordinary arms and 8192 MiB for the diagnostic/sanitizer campaign;
+these are neither reservations nor memory caps. No original weight payload is
+read in this synthetic operator campaign.
+
+Postflight at **12:14:14.925983 UTC** verifies all 76 recorded supervisor/child
+identities absent, four 146-file capsules unchanged and the same lease free.
+All 158 collected files verify by hash. GPU/platform peaks are 50/64.7 C;
+minimum sampled MemAvailable is 11930468352 bytes. ACPI limitations and the
+loaded reference coexistence remain explicit. The reference's admitted PID/start
+identity remains present. No `.157` action, foreign termination, install,
+tuning, deployment or publication. See the
+[HC receipt](benchmarks/2026-10-02/dgx-hc/verification.json).
+
 ## DGX Spark projected DeltaNet window completed — 2026-10-02
 
 Under the dedicated `.158` assignment, 27 sequential native arms independently

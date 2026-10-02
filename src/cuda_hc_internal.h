@@ -1,0 +1,15 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_CUDA_HC_INTERNAL_H
+#define LIE_CUDA_HC_INTERNAL_H
+#include "lie/cuda_hc.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+void lie_cuda_hc_projections(const lie_cuda_hc_args *,lie_cuda_qmm_args *,lie_cuda_qmm_args *);
+lie_status lie_cuda_hc_norm(const lie_cuda_hc_args *,lie_error *);
+lie_status lie_cuda_hc_act(const lie_cuda_hc_args *,uint32_t parts,lie_error *);
+lie_status lie_cuda_hc_mix(const lie_cuda_hc_args *,lie_error *);
+#ifdef __cplusplus
+}
+#endif
+#endif

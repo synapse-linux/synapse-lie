@@ -53,6 +53,12 @@ from the audited family `weights.py` and `forward.py`; it uses first-party
 bounded stack reads and exact parameter-bit expansion. The C17 projected block
 and independent FP64 projection oracle are first-party. Numerical qmm/GDN
 kernels keep their previously recorded ancestry.
+The native HC arithmetic translates family `glue.py`, with the explicit 32-slice
+down policy from family `qmm.py`. Both source hashes are checked against the same
+pin. C17 span contracts/composition and scalar GPU test oracles are first-party;
+the upstream MIT contributors' notice covers the numerical derivation. See
+[HC ownership and qualification](../docs/CUDA-HC.md). The small-row fused readout
+remains separate work; this port does not import the TensorFold serving runtime.
 The external Vontra model remains under its own Qwen Community License terms;
 container/NVIDIA dependencies retain their terms. See
 [the extraction audit](../docs/TENSORFOLD-EXTRACTION.md).

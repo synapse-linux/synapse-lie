@@ -3,8 +3,9 @@
 The optional `lie_cuda_gdn` library composes one sequence's DeltaNet operations
 through a C17 API. It is a selected numerical port, not a Qwen model executor.
 The subsequent [original-weight branch](CUDA-GDN-BLOCK.md) now binds and
-composes its input/output projections. Hyper-connections, the complete model
-graph, MTP sampling and shared-owner completion integration remain separate work.
+composes its input/output projections. [HC operators](CUDA-HC.md) are now available
+with synthetic qualification; original-weight integration, the complete model
+graph, MTP sampling and shared-owner completion remain separate work.
 
 ## Execution and numerical contract
 

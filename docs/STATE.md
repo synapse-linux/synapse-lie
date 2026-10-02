@@ -33,6 +33,12 @@ while connecting original matrix weights. Stacked/packed projection weights and
 expanded immutable gate parameters are model input, not prefix-state payloads.
 The complete branch still leaves candidate validation/publication to its owner.
 
+[HC writeback/readout](CUDA-HC.md) operates on working residual streams, PSS,
+projection scratch and mixed activations. These are temporary graph data, not
+KV/recurrent prefix payloads. Exact in-place residual writeback is explicit and
+does not authorize mutation of a published checkpoint. Retain all borrowed
+storage until completion, even after a failed or cancelled submission.
+
 RAM prefix retention is **enabled by default**, with a lazy 4 GiB budget shared
 by consumers of each core instance. HTTP and `synapse-lie-bench --suite core`
 use the same implementation; separate processes do not share a RAM store.

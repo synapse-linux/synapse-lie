@@ -1,0 +1,86 @@
+// SPDX-License-Identifier: MIT
+// Test-only scalar GPU specification, independent of production reductions.
+// Nonlinear stages use double exp/sqrt and conditional production inputs;
+// sum oracles use FP64 and a forward-error envelope, never a CPU forward.
+#include "lie/cuda_hc.h"
+#include <cuda_runtime.h>
+#include <cuda_bf16.h>
+namespace {
+using B=__nv_bfloat16;
+__device__ float val(const void *p,size_t i) { return __bfloat162float(((const B*)p)[i]); }
+__device__ float round_bf(double v) { return __bfloat162float(__float2bfloat16_rn((float)v)); }
+__device__ void save(void *p,size_t i,double v) { ((B*)p)[i]=__float2bfloat16_rn((float)v); }
+__global__ void wb(lie_cuda_hc_writeback_args a,void *out) {
+    size_t i=(size_t)blockIdx.x*blockDim.x+threadIdx.x;if (i>=(size_t)a.rows*a.streams*a.dims) return;
+    unsigned row=i/(a.streams*a.dims),stream=(i/a.dims)%a.streams,d=i%a.dims;size_t at=(size_t)row*a.dims+d;
+    float h=val(a.h.data,i),branch=0;
+    if (a.mode==1) branch=val(a.branch.data,at);
+    if (a.mode==2) for (unsigned k=0;k<a.slots;++k) {
+        size_t j=((size_t)row*a.slots+k)*a.dims+d;
+        float y=a.y_f32?((const float*)a.y.data)[j]:val(a.y.data,j);
+        branch=__fmaf_rn(y,((const float*)a.weights.data)[row*a.slots+k],branch);
+    }
+    if (a.mode==3) {
+        branch=((const float*)a.branch.data)[at];
+        for (unsigned k=1;k<a.parts;++k) branch=__fadd_rn(branch,((const float*)a.branch.data)[(size_t)k*a.rows*a.dims+at]);
+    }
+    if (a.mode) h=round_bf((double)h+round_bf((double)round_bf(branch)*val(a.inject.data,row*a.streams+stream)));
+    save(out,i,h);
+}
+__global__ void norm(lie_cuda_hc_args a,void *out) {
+    size_t i=(size_t)blockIdx.x*blockDim.x+threadIdx.x;if (i>=(size_t)a.rows*a.streams*a.dims) return;
+    unsigned row=i/(a.streams*a.dims),stream=(i/a.dims)%a.streams;double squares=0;
+    for (unsigned c=0;c<a.dims/256;++c) squares+=((const float*)a.buffers[LIE_HC_PSS].data)[((size_t)row*(a.dims/256)+c)*a.streams+stream];
+    double v=val(a.buffers[LIE_HC_H].data,i)/sqrt(squares/a.dims+(double)a.epsilon);
+    save(out,i,v*((const float*)a.buffers[LIE_HC_SCALE].data)[i%(a.streams*a.dims)]);
+}
+__global__ void act(lie_cuda_hc_args a,unsigned parts,void *out,void *inj) {
+    unsigned n=a.low+a.has_inject*a.streams;size_t i=(size_t)blockIdx.x*blockDim.x+threadIdx.x;
+    if (i>=(size_t)a.rows*n) return;unsigned row=i/n,col=i%n;float v;
+    if (a.prefill) v=val(a.buffers[LIE_HC_DOWN].data,i);
+    else {
+        v=((const float*)a.buffers[LIE_HC_DOWN].data)[i];
+        for (unsigned p=1;p<parts;++p) v=__fadd_rn(v,((const float*)a.buffers[LIE_HC_DOWN].data)[(size_t)p*a.rows*n+i]);
+        v=round_bf(v);
+    }
+    double x=round_bf((double)v/a.streams),sigmoid=1.0/(1.0+exp(-x));
+    if (col<a.low) save(out,(size_t)row*a.low+col,x*sigmoid);
+    else save(inj,(size_t)row*a.streams+col-a.low,2.0*round_bf(sigmoid));
+}
+__global__ void mix(lie_cuda_hc_args a,void *out) {
+    size_t i=(size_t)blockIdx.x*blockDim.x+threadIdx.x;if (i>=(size_t)a.rows*a.dims) return;
+    unsigned row=i/a.dims,d=i%a.dims;float total=0;
+    for (unsigned s=0;s<a.streams;++s) {
+        size_t j=((size_t)row*a.streams+s)*a.dims+d;
+        double sig=round_bf(1.0/(1.0+exp(-(double)val(a.buffers[LIE_HC_UP].data,j))));
+        total=__fadd_rn(total,round_bf(sig*val(a.buffers[LIE_HC_NORMED].data,j)));
+    }
+    save(out,i,(double)total/a.streams);
+}
+__global__ void sum(const void *x,unsigned rows,unsigned dims,unsigned streams,unsigned squares,double2 *out) {
+    unsigned width=squares?256:32;size_t at=(size_t)blockIdx.x*blockDim.x+threadIdx.x;
+    if (at>=(size_t)rows*streams*(dims/width)) return;
+    size_t start;
+    if (squares) {
+        unsigned s=at%streams,chunk=(at/streams)%(dims/width),row=at/(streams*(dims/width));
+        start=((size_t)row*streams+s)*dims+chunk*width;
+    } else start=at*width;
+    double v=0,mag=0;
+    for (unsigned d=0;d<width;++d) { double term=val(x,start+d);if (squares) term*=term;v+=term;mag+=fabs(term); }
+    double nu=(squares?8.0:5.0)*0x1p-24;out[at]=make_double2(v,nu/(1-nu)*mag+0x1p-120);
+}
+}
+extern "C" cudaError_t lie_test_hc_writeback(const lie_cuda_hc_writeback_args *a,void *out) {
+    size_t n=(size_t)a->rows*a->dims*a->streams;wb<<<(n+127)/128,128,0,(cudaStream_t)a->stream>>>(*a,out);return cudaGetLastError();
+}
+extern "C" cudaError_t lie_test_hc_stage(const lie_cuda_hc_args *a,unsigned stage,unsigned parts,void *out,void *inj) {
+    size_t n=(size_t)a->rows*a->dims*a->streams;cudaStream_t s=(cudaStream_t)a->stream;
+    if (stage==0) norm<<<(n+127)/128,128,0,s>>>(*a,out);
+    else if (stage==1) { n=(size_t)a->rows*(a->low+a->has_inject*a->streams);act<<<(n+127)/128,128,0,s>>>(*a,parts,out,inj); }
+    else { n=(size_t)a->rows*a->dims;mix<<<(n+127)/128,128,0,s>>>(*a,out); }
+    return cudaGetLastError();
+}
+extern "C" cudaError_t lie_test_hc_sum(const void *x,unsigned rows,unsigned dims,unsigned streams,unsigned squares,void *out,cudaStream_t s) {
+    size_t n=(size_t)rows*streams*(dims/(squares?256:32));
+    sum<<<(n+127)/128,128,0,s>>>(x,rows,dims,streams,squares,(double2*)out);return cudaGetLastError();
+}

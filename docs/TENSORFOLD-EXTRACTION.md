@@ -238,7 +238,10 @@ The [DeltaNet primitive](CUDA-GDN.md) now supplies C17-owned submission of
 prefill/decode and candidate-state reconstruction, with synthetic native
 chunk/replay/graph invariants. Its [projected branch](CUDA-GDN-BLOCK.md) now binds
 and executes both original affine32 projections and the recurrence parameters.
-Hyper-connection integration is the next step toward a complete first layer.
+The [hyper-connection operators](CUDA-HC.md) now pass native synthetic readout,
+writeback, 32-slice down projection and graph/chunk checks. Original HC binding,
+normalization convention loading and first-layer composition are next. The
+reference's fused small-row HC path remains a performance gate.
 
 1. **Same-format input and numerical primitive**: bounded C17 Safetensors/model
    metadata and affine32 loader/packing; C CUDA boundary; one raw-pointer qmm

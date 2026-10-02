@@ -1,0 +1,49 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_CUDA_HC_H
+#define LIE_CUDA_HC_H
+#include "lie/cuda_qmm.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+#define LIE_CUDA_HC_ABI 1u
+typedef enum {
+    LIE_HC_H,LIE_HC_PSS,LIE_HC_SCALE,LIE_HC_NORMED,LIE_HC_NORM_SUMS,
+    LIE_HC_DOWN,LIE_HC_ACT,LIE_HC_ACT_SUMS,LIE_HC_INJECT,LIE_HC_UP,
+    LIE_HC_MIXED,LIE_HC_MIX_SUMS,LIE_HC_DOWN_WORDS,LIE_HC_DOWN_SCALES,LIE_HC_DOWN_BIASES,
+    LIE_HC_UP_WORDS,LIE_HC_UP_SCALES,LIE_HC_UP_BIASES,LIE_HC_BUFFER_COUNT
+} lie_cuda_hc_buffer;
+typedef struct {
+    uint32_t abi_version,struct_bytes,rows,dims,streams,low,has_inject,prefill;
+    float epsilon;void *stream;
+    lie_cuda_span buffers[LIE_HC_BUFFER_COUNT];
+} lie_cuda_hc_args;
+typedef struct { uint32_t down_parts;uint64_t bytes[LIE_HC_BUFFER_COUNT]; } lie_cuda_hc_sizes;
+/* BF16 H/normed/act/inject/up/mixed; F32 scale, PSS [rows,dims/256,streams]
+ * and group32 sums. Decode DOWN is F32 [parts,rows,low+inject*streams];
+ * prefill DOWN is BF16 [rows,low+inject*streams]. Weights use affine4 frag.
+ * Stream count is 1,2,4,8; dims multiple 512, low multiple 32. */
+lie_status lie_cuda_hc_layout(const lie_cuda_hc_args *,lie_cuda_hc_sizes *,lie_error *);
+lie_status lie_cuda_hc_validate(const lie_cuda_hc_args *,lie_cuda_hc_sizes *,lie_error *);
+/* C17 norm -> down -> activation/injection -> up -> mix. No allocation, thread
+ * creation, host wait or publication. All buffers are borrowed and disjoint.
+ * This is the separate-kernel path; fused small-row readout remains separate. */
+lie_status lie_cuda_hc_enqueue(const lie_cuda_hc_args *,lie_error *);
+/* Apply none (0), BF16 branch (1), ordered MoE slots (2), or F32 partials (3).
+ * H/HOUT may be exactly equal (mutable working activation), otherwise disjoint.
+ * All other spans must be disjoint. mode 0 copies H if needed and computes PSS.
+ * INJECT is BF16 [rows,streams]; Y BF16/F32 [rows,slots,dims], WEIGHTS F32
+ * [rows,slots]; BRANCH BF16 [rows,dims] or F32 [parts,rows,dims]. */
+typedef struct {
+    uint32_t abi_version,struct_bytes,rows,dims,streams,mode,slots,parts,y_f32;
+    void *stream;lie_cuda_span h,hout,pss,branch,inject,y,weights;
+} lie_cuda_hc_writeback_args;
+typedef struct { uint64_t h,pss,branch,inject,y,weights; } lie_cuda_hc_writeback_sizes;
+lie_status lie_cuda_hc_writeback_layout(const lie_cuda_hc_writeback_args *,lie_cuda_hc_writeback_sizes *,lie_error *);
+lie_status lie_cuda_hc_writeback_validate(const lie_cuda_hc_writeback_args *,lie_cuda_hc_writeback_sizes *,lie_error *);
+lie_status lie_cuda_hc_writeback_enqueue(const lie_cuda_hc_writeback_args *,lie_error *);
+/* Success means submitted, not complete. Owner validates completed numerical/
+ * fault state before publishing. Even cancelled/failed calls retain all spans. */
+#ifdef __cplusplus
+}
+#endif
+#endif
