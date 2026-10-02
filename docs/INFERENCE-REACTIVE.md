@@ -153,6 +153,14 @@ retirement receipts are in [REACTIVE-INFERENCE-RESULT.md](REACTIVE-INFERENCE-RES
 
 ## Implementation audit: how far the reactive flow reaches
 
+The shared [C17 I/O queue](IO.md) now supplies bounded off-owner dispatch and
+eventfd completion for sparse PLE reads. One I/O worker serves a fixed-capacity
+queue; it is not a new inference worker per request. Cancel/stop preserve loans,
+including results borrowed by an H2D consumer. Barrier fixtures show that the
+creator continues while a read is blocked, and original-row/staging checks pass.
+The full model still must schedule read-ahead with its GPU work; no measured
+model overlap or throughput gain follows from this component alone.
+
 The DGX path now has [cross-layer device guards](CUDA-LAYER-GUARDS.md): a linear
 or attention layer can consume the preceding layer's outcome on its CUDA stream,
 without a CPU status read between layers. Nonzero suppresses numerical work;

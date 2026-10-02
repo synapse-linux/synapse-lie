@@ -1,5 +1,43 @@
 # Isolated OpenAI reactive API increment
 
+## Shared bounded C17 I/O and asynchronous sparse PLE — 2026-10-03
+
+The [shared I/O queue](IO.md) now provides fixed-capacity dispatch, completion
+notifications, cooperative cancellation and explicit result loans outside HTTP
+and CUDA. One blocking-I/O worker serves each queue; submission adds no thread
+or allocation. Capacity remains occupied until downstream consumers finish,
+including GPU transfers. Stop cancels admission/work but retains active reads
+and borrowed buffers; close refuses early retirement. Heap admission precedes
+resource creation, with thread stacks and caller buffers accounted separately.
+
+The PLE adapter reuses checked sparse gather and keeps the original 32 GB table
+on disk. **32/32 native Debug and ASan/UBSan CTests** pass with leak detection,
+covering six resource failure boundaries, 33 synthetic read failures, active/
+queued/ready cancellation and 2048 slot reuse cycles. Original synchronous and
+worker reads compare exactly on CPU, under ASan and through GPU staging. One
+token reads 16 unique rows/1600 bytes; 33 tokens read 280 unique rows/28000 bytes
+and stage 52800 bytes. These cases use synthetic token histories. Each original
+arm reads 59200 logical table bytes plus 280 shipped hash-constant bytes.
+
+CUDA memcheck passes synthetic and original staging. Of **26 native attempts,
+24 pass**; TSAN PIE and non-PIE both fail at startup with `unexpected memory
+mapping` (CTest exit 8). Those failures remain retained: there is no TSAN pass
+or race-detector coverage, and no ASLR or machine setting was changed. The
+[receipt](benchmarks/2026-10-03/dgx-io/verification.json) records both immutable
+capsules and **114 hash-verified collected files**. At **2026-10-02 22:40:10.758164
+UTC**, all 52 recorded owned identities are absent and the same lease is free.
+GPU/platform peaks are 46/61.3 C; minimum sampled MemAvailable is 14003666944
+bytes. Reference identity and checkpoint metadata/shard stats are unchanged.
+The 2048 MiB admission estimate is not a reservation or cap; ACPI and loaded
+reference coexistence retain their telemetry/performance limitations.
+
+The fixture proves off-owner reads and retained transfer ownership; it does not
+measure read/GPU overlap or throughput. Next: full model/session ownership,
+device completion and atomic accepted-frontier publication, scheduling this
+queue alongside GPU layers. Tokenizer/sampling, MTP/vision, RAM/optional SSD
+state, complete quality/context tests and matched performance remain required.
+Executor ABI 2 retains its completed-call semantics.
+
 ## Device fault propagation between decoder layers — 2026-10-02
 
 [Cross-layer guards](CUDA-LAYER-GUARDS.md) now carry an immutable device status

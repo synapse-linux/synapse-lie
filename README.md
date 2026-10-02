@@ -16,6 +16,11 @@ linear and attention layers consume the preceding device status without a CPU
 wait. Zero-status numerical equivalence and failure suppression are qualified
 separately from the pending complete-model performance measurements.
 
+The [shared bounded I/O queue](docs/IO.md) now runs sparse PLE reads on one
+dedicated I/O worker, with completion notifications and consumer-held buffer
+loans. Original-row and GPU staging checks preserve exact bytes; scheduling
+read-ahead within the full model remains the next integration step.
+
 Primarily C17, initially targeting Qwen3.8 Flash Next on AMD Strix Halo. An
 **explicit embedded Gufo adapter** bootstraps inference; it is subsequently
 refactored toward LIE-owned model/session/memory/execution. Delegation is not

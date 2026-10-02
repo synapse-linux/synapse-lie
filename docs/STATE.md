@@ -1,5 +1,12 @@
 # C17 prefix state and RAM cache
 
+The [bounded I/O queue](IO.md) owns dispatch metadata, never model or token
+state. PLE read descriptors borrow weights, IDs and staging; cancelled/failed
+jobs retain those loans until taken and released. A borrowed result can survive
+queue stop while an H2D consumer completes. Gather/history computation does not
+publish an accepted frontier or add a persisted-state format. Sparse table I/O
+is independent of optional, default-off SSD KV persistence.
+
 [Cross-layer guards](CUDA-LAYER-GUARDS.md) are temporary immutable device status
 loans. A failed preceding layer suppresses later numerical reads and candidate
 writes while allowing fault bookkeeping. Attention control positions remain

@@ -33,8 +33,10 @@ admits windows of up to 65536 tokens; normal prefill windows can be much smaller
 The workspace uses 24 bytes per selected row plus a 1 MiB read window for PLE
 (mapping, deterministic sort, read staging). No thread or cache is created.
 These blocking primitives belong to a bounded loading/I/O owner, never the HTTP
-loop or active device owner. Asynchronous read-ahead remains part of model-owner
-integration and has no measured overlap benefit yet.
+loop or active device owner. The [shared I/O queue and PLE adapter](IO.md) now
+provide bounded asynchronous reads and completion loans, including pinned host
+output consumed by a GPU transfer. Scheduling read-ahead within the complete
+model remains integration work and has no measured overlap benefit yet.
 
 Key/value projections remain separate, retaining the original affine4/group32
 weights and decode split-K policy. The key shape `[10240,2560]` uses a different

@@ -1,0 +1,118 @@
+# Bounded C17 I/O and sparse PLE reads
+
+`lie_io` is a shared engine component, independent of HTTP, CUDA and model
+geometry. A queue has one blocking-I/O worker, a fixed number of slots and a
+completion `eventfd`. The submitting/device owner can continue other work while
+the I/O worker reads. The queue does not create a thread per request, execute
+model numerics, retry failed reads, allocate during submission or manage a cache.
+
+## Ownership and demand
+
+Creation admits 1..256 slots and up to 4096 descriptor bytes per slot against an
+explicit requested-heap budget. It allocates one block before starting the worker.
+Thread stack, kernel resources and caller buffers are outside this byte count;
+the model owner must account for them separately. A full queue returns
+`LIE_IO_WOULD_BLOCK` immediately, preserving the caller's ticket.
+
+Submission copies the descriptor into aligned queue storage. Pointers inside
+that descriptor remain loans: bindings and input IDs must stay immutable, and
+mutable output/scratch buffers must remain exclusive, until explicit release.
+Jobs execute FIFO by a monotonic generation. The creator thread submits, takes,
+releases and drains; other threads may cancel, stop or inspect snapshots while
+the queue lifetime is pinned externally.
+
+The slot progresses through queued, running, ready and borrowed states. Taking
+a completed result borrows its descriptor and keeps the slot occupied. Release
+returns capacity only after every consumer has finished, including asynchronous
+host-to-device transfers. Old or foreign tickets cannot release a reused slot.
+
+The creator drains the borrowed eventfd **before** inspecting results and state,
+then takes available results until `WOULD_BLOCK` or `CLOSED`. Notifications
+coalesce; worker exit also notifies. No periodic polling is required in a client.
+Calls use a short mutex, and the worker runs the callback outside that mutex.
+This is bounded asynchronous dispatch, not a lock-free queue.
+
+## Cancellation and retirement
+
+Cancellation before dispatch suppresses the callback. Cancellation after dispatch
+is a cooperative latch: the callback may finish its current read, and ownership
+does not change. A ready cancellation is visible when the creator takes the
+result. Once a result is borrowed, queue cancellation returns `BUSY`; downstream
+cancellation and retirement belong to the consuming owner.
+
+A result preserves the callback's actual status and error independently of its
+cancellation flag. Use data only when status is `LIE_OK` **and** cancelled is zero.
+An I/O error affects its job; model poisoning or request policy belongs to the
+model owner. The queue never silently retries or treats errors as cache misses.
+
+`stop` closes admission, cancels queued/running/ready work and wakes the worker.
+Borrowed results stay pinned. `close` refuses until all callbacks finish, the
+worker signals retirement and every result has been released. It then joins
+the worker before freeing storage. A failed join retains the handle. There is
+no forced thread cancellation, abandoned blocking read or early buffer free.
+All external callers must be quiescent before destruction.
+
+## PLE integration
+
+`lie_qwen_ple_read_run` adapts the existing checked sparse gather to this queue.
+Submit a `lie_qwen_ple_read` descriptor containing verified weights, selected
+head-row IDs, output and scratch spans. The completion's copied descriptor
+contains gather statistics. Hash derivation and accepted token history remain
+separate; a read never commits model state.
+
+The PLE binding and its weight index must outlive every job and consumer.
+Verification/reverification is exclusive; do not mutate or close them while
+readers hold loans. Gather validates sizes, aliases and row IDs before reading.
+A cancellation observed before gather avoids it; once gather starts it may
+finish before cancellation is delivered. Its constituent reads retain their
+existing 1 MiB bound and duplicate/coalescing behavior. Failed data is invalid.
+
+The output can be caller-owned pinned host memory. After taking a successful
+result, a CUDA owner may submit H2D, record completion, and retain the result
+until that transfer completes. The I/O worker calls no CUDA API and cannot
+acquire device ownership accidentally. The original 32 GB table stays on disk;
+only selected quantized rows are read, with no CPU dequantization/forward.
+This table access is separate from optional, default-off SSD KV persistence.
+
+## Verification and remaining integration
+
+CPU fixtures use deterministic barriers to hold a callback/read while the creator
+continues submitting, cancelling and inspecting ownership. They cover saturation,
+FIFO, descriptor copying, stale tickets, owner rejection, coalesced notification,
+active/queued/ready cancellation, borrowed-result shutdown, join retention and
+2048 reuse cycles without new allocations or threads. Six creation/retirement
+resource failure boundaries and every observed synthetic PLE read boundary are
+injected. ASan/UBSan checks cover these C lifetimes, separately from GPU checks.
+
+The original-row fixture compares asynchronous results and stats with the
+previously qualified synchronous gather. Wrapped reads confirm that payload I/O
+runs off the creator thread. A CUDA variant uses pinned host output and checks
+exact H2D/D2H bytes while the result remains borrowed; shutdown refuses early
+retirement. A short transfer may finish before that refusal is observed: this
+tests explicit ownership, not a measured overlap interval.
+
+On the dedicated `.158`, **32/32 native Debug and ASan/UBSan CTests** pass with
+leak detection, including 33 injected synthetic read failures. Original CPU,
+ASan and GPU staging cases agree exactly: one token reads 16 unique rows/1600
+bytes; 33 tokens read 280 unique rows/28000 bytes and produce 52800 staging bytes.
+Each original arm reads both cases synchronously and asynchronously, totaling
+59200 logical table bytes plus 280 hash-constant bytes. CUDA memcheck passes both
+synthetic and original staging. No new numerical kernel is added.
+
+The [receipt](benchmarks/2026-10-03/dgx-io/verification.json) retains **26 native
+attempts (24 pass)** and two immutable source capsules. Both TSAN layouts, PIE
+and non-PIE, fail at startup with `unexpected memory mapping` (CTest exit 8).
+No TSAN coverage is claimed; ASan and deterministic barriers do not replace a
+race detector. No machine or ASLR setting was changed. Postflight at
+**2026-10-02 22:40:10.758164 UTC** verifies all 52 recorded owned identities
+absent, the same lease free and 114 collected files by hash. Reference identity
+and checkpoint metadata/shard stats remain unchanged. These checks do not
+establish a complete model forward, generation, physical cold-SSD traffic or
+throughput gains.
+
+The shared model/session owner still needs to schedule PLE read-ahead alongside
+GPU layers, bridge device completion to its reactor, and publish one accepted
+frontier. Full sampling, MTP, vision, RAM/optional SSD state, long-context quality
+and matched C1/concurrent performance remain part of the port. The existing
+executor ABI 2 still promises completed calls; queue submission is not such an
+outcome and adds no advertised executor capability.

@@ -285,6 +285,11 @@ through DeltaNet and complete linear/attention layers without a CPU wait.
 Original-weight zero-guard equivalence and fault propagation are qualified
 separately; this adds no throughput claim or complete-model capability.
 
+The [shared bounded I/O queue](IO.md) now provides a C17 worker/completion path
+for sparse PLE gather, with copied descriptors, cancellation and consumer loans
+through H2D completion. Original table rows compare exactly on host and device.
+Full-model scheduling of this read-ahead and its overlap benefit remain unproven.
+
 1. **Same-format input and numerical primitive**: bounded C17 Safetensors/model
    metadata and affine32 loader/packing; C CUDA boundary; one raw-pointer qmm
    primitive stripped of ATen wrappers. Validate packed bytes and PP/TG operators

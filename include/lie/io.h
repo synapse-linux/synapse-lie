@@ -1,0 +1,72 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_IO_H
+#define LIE_IO_H
+#include "lie/executor.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+typedef struct lie_io lie_io;
+typedef struct lie_io_task lie_io_task;
+typedef enum {
+    LIE_IO_OK, LIE_IO_WOULD_BLOCK, LIE_IO_BUSY, LIE_IO_CLOSED,
+    LIE_IO_INVALID, LIE_IO_NOMEM, LIE_IO_WRONG_OWNER, LIE_IO_FAILED
+} lie_io_status;
+typedef struct { uint32_t slots;size_t argument_bytes,memory_budget_bytes; } lie_io_options;
+typedef struct { const lie_io *owner;uint64_t generation;uint32_t slot; } lie_io_ticket;
+/* One bounded blocking-I/O worker. Arguments are an owned, max_align_t-aligned
+ * copy of the submitted descriptor, writable only inside the callback.
+ * Pointers inside it remain borrowed: retain bindings/inputs/destinations until
+ * release, and keep mutable buffers exclusive to this job. No GPU ownership,
+ * HTTP, implicit cache, retry, CPU model forward or per-request thread.
+ * Task/copy pointers are borrowed only for the callback; do not retain them.
+ * Cancellation is cooperative, never pthread_cancel or I/O preemption. */
+typedef lie_status (*lie_io_run)(const lie_io_task *,void *,size_t,lie_error *);
+typedef struct {
+    lie_io_ticket ticket;
+    lie_status status; /* Actual callback status; queued cancellation = CANCELLED. */
+    lie_error error;
+    uint32_t invoked,cancelled;
+    const void *arguments; /* Immutable loan until release. */
+    size_t argument_bytes;
+} lie_io_result;
+typedef struct {
+    size_t storage_bytes;
+    uint32_t capacity,queued,running,ready,borrowed,stopping,worker_done;
+    uint64_t submitted,invoked,completed,cancelled;
+} lie_io_state;
+/* Limits: 1..256 slots, 0..4096 descriptor bytes per slot. Storage counts the
+ * queue's requested heap bytes only, not pthread stacks or caller buffers.
+ * Budget refusal precedes allocation, eventfd or thread creation. */
+lie_io_status lie_io_storage(const lie_io_options *,size_t *);
+lie_io_status lie_io_create(const lie_io_options *,lie_io **);
+/* Creator-thread submission/consumption. Success pins one slot and its pointer
+ * loans until release, including failed/cancelled outcomes. Admission never
+ * waits for capacity or executes I/O inline; descriptor copying allocates nothing.
+ * A full queue returns WOULD_BLOCK. Tickets cannot wrap or match a reused slot. */
+lie_io_status lie_io_submit(lie_io *,lie_io_run,const void *,size_t,lie_io_ticket *);
+lie_io_status lie_io_take(lie_io *,lie_io_result *);
+/* Release only after all uses, including asynchronous H2D transfers, complete.
+ * Merely taking a result does not return capacity. */
+lie_io_status lie_io_release(lie_io *,lie_io_ticket);
+/* Thread-safe latches/snapshot, externally pinned queue lifetime. Cancellation
+ * before dispatch suppresses the callback; after dispatch it may finish. A
+ * ready cancellation is reflected by take. A borrowed result returns BUSY:
+ * downstream cancellation/retirement then belongs to its consuming owner.
+ * On take, use data only if status==OK AND cancelled==0. */
+lie_io_status lie_io_cancel(lie_io *,lie_io_ticket);
+lie_io_status lie_io_stop(lie_io *);
+lie_io_status lie_io_snapshot(lie_io *,lie_io_state *);
+int lie_io_task_cancelled(const lie_io_task *);
+/* Borrowed completion eventfd; never close/write externally. Creator drains
+ * BEFORE inspecting results/state. Notifications coalesce; no periodic polling.
+ * Worker exit also notifies, allowing nonblocking stopped-state observation. */
+int lie_io_fd(const lie_io *);
+lie_io_status lie_io_drain(lie_io *);
+/* Creator-only teardown after stop, worker_done and release of EVERY result.
+ * Otherwise BUSY with no mutation. Joins only after the worker signals retirement;
+ * never abandons a blocking read. External callers must be quiescent before close. */
+lie_io_status lie_io_close(lie_io **);
+#ifdef __cplusplus
+}
+#endif
+#endif

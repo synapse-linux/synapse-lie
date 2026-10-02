@@ -1,5 +1,25 @@
 # DS4 / synapse-lie coordination
 
+## DGX Spark bounded I/O window completed — 2026-10-03
+
+The dedicated `.158` assignment admits 26 native attempts, each with the own
+EX|NB lease and fresh preflight. 24 pass, including native Debug/ASan 32/32
+suites, original sparse reads, exact GPU staging and synthetic/original CUDA
+memcheck. Both TSAN diagnostic layouts fail before testing with `unexpected
+memory mapping` (CTest exit 8), and remain retained. No TSAN pass is claimed or
+machine/ASLR setting changed. Each original arm reads only 59200 logical table
+bytes and 280 constant bytes, with metadata reads recorded separately.
+
+At **2026-10-02 22:40:10.758164 UTC**, postflight verifies all 52 recorded owned
+identities absent, both source capsules unchanged, the same lease free and
+114 collected files hash-verified. GPU/platform peaks are 46/61.3 C; minimum
+sampled MemAvailable is 14003666944 bytes. Reference identity and checkpoint
+metadata/shard stats are unchanged. ACPI, reference coexistence and the 2048
+MiB admission-estimate limitations remain explicit. No main/Q2 ACK, `.157`
+work, foreign termination, installation, device/service tuning, deployment or
+publication occurs. See the
+[I/O receipt](benchmarks/2026-10-03/dgx-io/verification.json).
+
 ## DGX Spark cross-layer guard window completed — 2026-10-02
 
 The dedicated `.158` assignment admits 55 native attempts, each with the own

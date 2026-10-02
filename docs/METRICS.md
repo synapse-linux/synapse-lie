@@ -1,5 +1,13 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The [I/O snapshot](IO.md) reports queued/running/ready/borrowed slots, requested
+queue heap bytes, submitted jobs, invoked callbacks, completed jobs and first
+cancellation latches. Completed includes skipped queued jobs; cancellation does
+not mask the callback status. These are I/O work counters, not tokens, model
+latency or GPU occupancy. Heap bytes exclude the worker stack, kernel resources
+and caller-owned buffers. PLE source bytes remain logical successful gather
+bytes; failed partial reads and physical SSD traffic are not inferred.
+
 The [cross-layer guard fixture](CUDA-LAYER-GUARDS.md) reports geometry, graph
 replays, candidate preservation and immutable upstream status. Original layer
 fixtures separately report zero-guard equivalence and graph failure/recovery.

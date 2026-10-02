@@ -1,5 +1,12 @@
 # Experimental transitional execution ABI 2
 
+The [shared I/O queue](IO.md) exposes opaque C17 queue/task handles, monotonic
+tickets and copied descriptors. Completion and consumer release are distinct;
+callbacks return their actual status independently of cancellation. This adds
+no executor capability and does not change ABI 2's completed-call semantics.
+The PLE adapter borrows immutable bindings/IDs and exclusive staging buffers,
+retaining them through the consuming transfer, outside HTTP and CUDA types.
+
 Additive [cross-layer device guard APIs](CUDA-LAYER-GUARDS.md) preserve operator
 ABI 1 structures and ordinary entry points. They require an immutable aligned
 U32 disjoint from all canonical operands. Nonzero suppresses numerical work;
