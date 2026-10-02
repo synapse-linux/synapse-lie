@@ -1,5 +1,39 @@
 # Isolated OpenAI reactive API increment
 
+## Complete C17 MoE branch on original first-layer weights — 2026-10-02
+
+The [MoE composition](CUDA-MOE.md) now owns router → top-k → grouping → gate/up
+→ down → combination in C17. A native CUDA translation replaces the reference's
+Triton router/selection/combination, while preserving BF16 boundaries and
+ordered arithmetic. All storage/streams are explicit; submission allocates
+nothing and waits for no device. Nonfinite router input suppresses final output
+through the completed plan fault flag. HTTP and executor ABI are unchanged.
+
+Native tests pass **12 synthetic + 2 original-weight cases**. Original tests
+use the complete first-layer 513-entry expert table and real router/shared
+gate, with 17 synthetic activation rows and top-k 10. Each original arm reads
+1578559040 payload bytes. All entries are loaded; selection coverage is limited
+to the tested inputs. GPU scalar references independently check routing and
+projections, and exact combination, batch/C1 and CUDA Graph replay checks pass.
+The maximum original router error/bound ratio is 0.002559; prefill down's is
+0.01369. There is no complete transformer layer, model generation or performance
+result yet.
+
+Debug and ASan/UBSan CTest pass **9/9 locally and on ARM64**, with leak detection.
+Synthetic and original memcheck/racecheck report zero errors/warnings. The
+first native build's missing math-constants include is corrected; exit 2 and
+its source capsule remain retained. The [receipt](benchmarks/2026-10-02/dgx-moe/verification.json)
+binds three 118-file capsules, 19 native arms and 80 hash-verified collected files.
+The last capsule adds 2049-row synthetic graph coverage for wide grouped
+planning; all production source hashes are identical to the original-weight
+qualification capsule. At 10:25:21 UTC all 38 recorded supervisor/child identities are absent and the
+same own lease is free. GPU/platform peaks are 51/74 C, subject to the recorded
+ACPI limitation. TensorFold remains loaded and unchanged in observed identity.
+
+Next: hyper-connection normalization/injection and DeltaNet state/operations,
+then attention/QSA and the complete C-owned graph. PLE overlap, int8 KV, MTP,
+vision, full-model quality and the matched performance target remain required.
+
 ## Grouped MoE projections and original-weight GPU checks — 2026-10-02
 
 The [CUDA expert library](CUDA-EXPERTS.md) now provides native GPU grouping,

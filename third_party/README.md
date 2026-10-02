@@ -36,6 +36,12 @@ ATen launchers and adds bounds and an asynchronous invalid-expert fault guard.
 Every original source hash and retained notice is recorded in the audit.
 The independent scalar CUDA oracle is first-party test code, not a CPU model
 executor or an imported upstream reference implementation.
+`kernels/cuda/moe.cu` translates the pinned `cuda/moe.py` BF16 router, stable
+top-k and ordered combination to native CUDA. Its original source SHA-256 is
+`104d013d9efe2a425e028a48ca212980dfecffda8359fee4640f45b22721c9b0`.
+This is numerical derivation, with the MIT notice retained; it does not import
+Triton or Python orchestration. `src/cuda_moe*.c` composition/contracts and the
+independent GPU scalar checks are first-party C17/CUDA code.
 The external Vontra model remains under its own Qwen Community License terms;
 container/NVIDIA dependencies retain their terms. See
 [the extraction audit](../docs/TENSORFOLD-EXTRACTION.md).

@@ -1,0 +1,34 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_CUDA_MOE_H
+#define LIE_CUDA_MOE_H
+#include "lie/cuda_experts.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+#define LIE_CUDA_MOE_ABI 1u
+/* plan.experts includes the shared expert last; plan.slots = top_k + 1.
+ * Router rows are BF16 [experts,dims]. Picks/weights/logits and every other
+ * span are caller-owned. Gate/up and down use the expert4 layout. */
+typedef struct {
+    uint32_t abi_version,struct_bytes,dims,width,input_stride;
+    float limit;
+    lie_cuda_expert_plan plan;
+    lie_cuda_expert_launch launch;
+    lie_cuda_span x,router,gate_up,down,logits,weights,act,pair_output,output;
+} lie_cuda_moe_args;
+typedef struct {
+    lie_cuda_expert_plan_sizes plan;
+    uint64_t x,router,gate_up,down,logits,weights,act,pair_output,output;
+} lie_cuda_moe_sizes;
+lie_status lie_cuda_moe_layout(const lie_cuda_moe_args *,lie_cuda_moe_sizes *,lie_error *);
+lie_status lie_cuda_moe_validate(const lie_cuda_moe_args *,lie_cuda_moe_sizes *,lie_error *);
+/* C17 orchestration of router -> stable top-k -> grouping -> gate/up -> down
+ * -> ordered combination. Enqueue only, no allocation or synchronization.
+ * Nonfinite router logits invalidate the device plan and suppress all final
+ * output. Inspect counts[2] AFTER completion, before publishing output.
+ * Every buffer stays pinned through completion even after partial failure. */
+lie_status lie_cuda_moe_enqueue(const lie_cuda_moe_args *,lie_error *);
+#ifdef __cplusplus
+}
+#endif
+#endif

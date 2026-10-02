@@ -15,6 +15,10 @@ belongs in a prefix checkpoint. The owner must retain picks, members, items,
 counts, rank/hist and numerical buffers through completion/fault inspection;
 cancellation cannot free an in-flight plan. No model-state or MTP rollback
 capability is added by this operator port.
+The [complete MoE branch](CUDA-MOE.md) additionally borrows router rows, logits,
+probabilities and output. These are model weights or dispatch scratch, never
+prefix state. CUDA Graph capture/replay does not capture ownership of their
+allocations and does not create a resumable sequence checkpoint.
 
 RAM prefix retention is **enabled by default**, with a lazy 4 GiB budget shared
 by consumers of each core instance. HTTP and `synapse-lie-bench --suite core`

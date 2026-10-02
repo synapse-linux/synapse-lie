@@ -1,5 +1,22 @@
 # DS4 / synapse-lie coordination
 
+## DGX Spark complete MoE branch window completed — 2026-10-02
+
+Nineteen sequential native arms independently acquired the own EX|NB lease
+with fresh admission under the dedicated `.158` assignment. The first build
+exits 2 on a missing CUDA include; the corrected build and all subsequent
+synthetic/original/sanitizer arms exit 0. Original tests read 1578559040 bytes
+per arm from the immutable first-layer expert/router tensors. Declared admission
+budgets are 6144 MiB for the original test and 8192 MiB for its sanitizers;
+they are estimates, not process memory limits.
+
+Postflight at **10:25:21.098522 UTC** verifies all 38 recorded supervisor/child
+identities absent, three 118-file capsules unchanged and the same lease free.
+All 80 collected evidence files verify by hash. GPU/platform peaks are 51/74 C;
+the pre-existing TensorFold identity remains admitted and present. No `.157`
+work, installation, tuning, foreign termination or deployment occurred. See the
+[complete MoE branch receipt](benchmarks/2026-10-02/dgx-moe/verification.json).
+
 ## DGX Spark grouped-expert window completed — 2026-10-02
 
 Under the dedicated `.158` assignment, 24 sequential native arms independently

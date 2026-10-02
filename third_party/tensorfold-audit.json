@@ -63,7 +63,8 @@
         "src/tensorfold/families/qwen4_exp/host_table.py": "e1260d46312d65aea7196e46cf87da0b1f28dc26ab0881c72a405851aeb0e4b6",
         "src/tensorfold/families/qwen4_exp/ssd_table.py": "b3fabaee9cdfbb6ce5d69bf216f63afe98ae54abc88b222a0c8f1312dd6af45e",
         "src/tensorfold/cuda/experts.cuh": "8de734885943e6f547feae4796aa1d7bdacf119494c99c776e4d0cc165d1fec0",
-        "src/tensorfold/cuda/experts_prefill.cu": "b5457cbdd750edd93381eea8f5a09eef5a2882596525e6cf0850e17af615e3c3"
+        "src/tensorfold/cuda/experts_prefill.cu": "b5457cbdd750edd93381eea8f5a09eef5a2882596525e6cf0850e17af615e3c3",
+        "src/tensorfold/cuda/moe.py": "104d013d9efe2a425e028a48ca212980dfecffda8359fee4640f45b22721c9b0"
       }
     },
     {
@@ -182,10 +183,19 @@
       "source_sha256": "b5457cbdd750edd93381eea8f5a09eef5a2882596525e6cf0850e17af615e3c3",
       "scope": "Prefill numerical kernels retained; ATen launcher replaced by C ABI and asynchronous plan-fault guard",
       "notice": "third_party/TensorFold-LICENSE"
+    },
+    {
+      "target": "kernels/cuda/moe.cu",
+      "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+      "source_path": "src/tensorfold/cuda/moe.py",
+      "source_sha256": "104d013d9efe2a425e028a48ca212980dfecffda8359fee4640f45b22721c9b0",
+      "scope": "CUDA translation of BF16 router, stable top-k, BF16 probabilities/shared gate and ordered combination; C17 orchestration and checked spans are LIE-owned",
+      "notice": "third_party/TensorFold-LICENSE"
     }
   ],
   "runtime_copy_scope": "Opt-in CUDA numerical library only; no TensorFold serving runtime",
-  "gpu_execution_scope": "Synthetic GB10 dense and grouped-expert operators plus selected original-weight MoE projections; not full-model inference/performance",
+  "gpu_execution_scope": "Synthetic GB10 dense/grouped-expert operators and complete original-weight first-layer MoE branch with synthetic activations; not full-model inference/performance",
   "verification": "docs/benchmarks/2026-10-02/dgx-cuda/verification.json",
-  "expert_verification": "docs/benchmarks/2026-10-02/dgx-experts/verification.json"
+  "expert_verification": "docs/benchmarks/2026-10-02/dgx-experts/verification.json",
+  "moe_verification": "docs/benchmarks/2026-10-02/dgx-moe/verification.json"
 }

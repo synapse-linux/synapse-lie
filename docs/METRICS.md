@@ -16,6 +16,10 @@ token/expert pairs; it is not a generated-token counter. The reported maximum
 absolute errors and FP64 roundoff-bound ratio are test diagnostics, not model
 quality scores. Source payload bytes, GPU residency and checkpoint size remain
 distinct. No operator enqueue latency is published as completed PP/TG time.
+The [complete MoE branch test](CUDA-MOE.md) additionally reports router
+error/bound ratios and exact selection/combination/graph invariants. Its 17
+rows are synthetic layer inputs, not 17 served requests or generated tokens.
+Operator correctness, full-model quality and target throughput remain separate.
 
 This is a C registry and an Actuator v3 JSON shape, not a JVM or a full Spring
 implementation. The official Actuator reference and Micrometer timer source

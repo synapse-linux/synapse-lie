@@ -23,6 +23,11 @@ flag that must be checked after completion before any output is published.
 An enqueue return cannot replace that check or authorize early buffer reuse.
 Explicit affine plane bindings support rank-three expert weights; the earlier
 rank-two binding contract is unchanged.
+The separate [MoE composition ABI 1](CUDA-MOE.md) uses those same borrowed
+buffers and completion/fault rules. It submits router, selection, grouping,
+projections and combination from C17 after validating the entire composition.
+It adds no executor capability or completed-call guarantee. A captured graph
+retains its fixed shapes/pointers; the owner must keep every allocation alive.
 
 The adapter delegates to Gufo Model/Session. **This is permitted for bootstrap,
 not proof of an autonomous LIE backend.** [BACKEND.md](BACKEND.md) defines the

@@ -18,8 +18,11 @@ now pass native GB10 numerical and memory/race checks behind a C ABI.
 The [grouped MoE projections](docs/CUDA-EXPERTS.md) also pass synthetic and
 selected original-weight GPU checks for gate/up and down, with C17 expert-plane
 reads/packing and a reusable GPU grouping plan. This includes batch/C1 row
-invariance and memory/race checks; it does not yet include the full router or
-model graph.
+invariance and memory/race checks for the projections.
+The subsequent [C17 MoE composition](docs/CUDA-MOE.md) now adds
+the CUDA router, deterministic top-k, shared gate and ordered combination. It
+passes the complete first-layer MoE branch with the original 513-entry table,
+including native batch/C1 and CUDA Graph replay checks.
 LIE has no CUDA model executor yet, and no Spark
 performance parity has been measured.
 

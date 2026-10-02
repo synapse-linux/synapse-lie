@@ -138,7 +138,9 @@ integration still needs compatible contracts and isolated changes.
 The same-format index/shard reader, typed Qwen configuration, affine32 host
 staging/packing and dense/grouped-expert CUDA primitives are implemented. The
 native metadata probe accepts all 3747 tensors in the real 22-shard snapshot;
-MoE gate/up/down also pass selected original-weight operator tests. Complete
+MoE gate/up/down also pass selected original-weight operator tests; the
+[C17 composition](CUDA-MOE.md) now verifies the complete first-layer MoE branch
+with the original router and all 513 expert entries. Complete
 dense/expert graph binding and full-model execution remain,
 as described in [the extraction order](TENSORFOLD-EXTRACTION.md#implementation-order-and-acceptance).
 The full recipe performance target additionally requires PLE overlap, long-context

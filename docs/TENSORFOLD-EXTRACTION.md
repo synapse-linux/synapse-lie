@@ -230,7 +230,10 @@ layout. The [raw-pointer CUDA primitive](CUDA-QMM.md) now passes 30 synthetic
 PP/TG cases on native GB10, memory/race checks and ARM64 core sanitizers.
 Whole-checkpoint index and [typed config parsing](QWEN-MLX-CONFIG.md) now pass
 native ARM64 checks against all 3747 indexed tensors in the actual snapshot.
-Original-weight operator parity and dense/expert graph binding remain.
+The [grouped expert port](CUDA-EXPERTS.md) and [C17 MoE composition](CUDA-MOE.md)
+now execute the complete first-layer expert branch with original weights,
+synthetic activations, deterministic routing and graph/batch checks. Broader
+original-weight parity, the full tensor graph and model quality/performance remain.
 
 1. **Same-format input and numerical primitive**: bounded C17 Safetensors/model
    metadata and affine32 loader/packing; C CUDA boundary; one raw-pointer qmm
