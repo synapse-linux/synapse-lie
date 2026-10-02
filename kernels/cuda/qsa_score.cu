@@ -1,0 +1,99 @@
+// SPDX-License-Identifier: MIT
+// Translation of TensorFold families/qwen4_exp/cuda/attention.py _pool/_scores
+// at 191188075bca56a7c71074a79375eb4c1cb22e1c and MiaAI vision patch 0008
+// at c506d4c1498a32be7f8f9bd5555a2105caea9c10.
+// Copyright (c) 2026 TensorFold contributors; Copyright (c) 2026 MiaAI-Lab.
+// See third_party/TensorFold-LICENSE and third_party/MiaAI-TensorFold-LICENSE.
+// C ownership, absolute rotary history and fault guards are LIE's.
+#include "lie/cuda_qsa_score.h"
+#include <cuda_bf16.h>
+#include <cuda_runtime.h>
+#include <cstdio>
+namespace {
+__device__ float bf(float x) { return __bfloat162float(__float2bfloat16_rn(x)); }
+__device__ float full_div(float x,float y) { float z;asm("div.full.f32 %0, %1, %2;":"=f"(z):"f"(x),"f"(y));return z; }
+__device__ float root(float x) { float y;asm("sqrt.approx.ftz.f32 %0, %1;":"=f"(y):"f"(x));return y; }
+__global__ void pool(lie_cuda_qsa_score_args a) {
+    unsigned lane=threadIdx.x,p0=*(const unsigned*)a.position.data;
+    unsigned *status=(unsigned*)a.pool_status.data;
+    if (p0>a.context || a.rows>a.context-p0) { if (!lane) atomicOr(status,LIE_QSA_POOL_POSITION);return; }
+    unsigned b=p0/4+blockIdx.x,first=b*4;if (first+4>p0+a.rows) return;
+    float x[4],n[4];bool bad=false;const __nv_bfloat16 *keys=(const __nv_bfloat16*)a.keys.data;
+#pragma unroll
+    for (unsigned i=0;i<4;++i) {
+        unsigned d=lane*4+i;float sum=__bfloat162float(keys[(size_t)first*128+d]);bad|=!isfinite(sum);
+#pragma unroll
+        for (unsigned k=1;k<4;++k) { float v=__bfloat162float(keys[(size_t)(first+k)*128+d]);bad|=!isfinite(v);sum=__fadd_rn(sum,v); }
+        x[i]=bf(full_div(sum,4.0f));bad|=!isfinite(x[i]);
+    }
+    float ss=__fadd_rn(__fmaf_rn(x[2],x[2],__fmaf_rn(x[0],x[0],__fmul_rn(x[1],x[1]))),__fmul_rn(x[3],x[3]));
+    for (unsigned step=16;step;step/=2) ss=__fadd_rn(ss,__shfl_xor_sync(0xffffffffu,ss,step));
+    float inv=full_div(1.0f,root(__fadd_rn(full_div(ss,128.0f),a.epsilon)));bad|=!isfinite(ss) || !isfinite(inv);
+#pragma unroll
+    for (unsigned i=0;i<4;++i) { float w=((const float*)a.scale.data)[lane*4+i];bad|=!isfinite(w);n[i]=bf(__fmul_rn(__fmul_rn(x[i],inv),w));bad|=!isfinite(n[i]); }
+    long long positions[3]={(long long)first,(long long)first,(long long)first};
+    if (a.rope_mode==LIE_QSA_ROPE_OFFSET) {
+        long long p=(long long)first+*(const int*)a.delta.data;positions[0]=positions[1]=positions[2]=p;
+    } else if (a.rope_mode==LIE_QSA_ROPE_AXES) {
+        for (unsigned i=0;i<3;++i) positions[i]=((const int*)a.rope.data)[(size_t)first*3+i];
+    }
+    bool rotary_bad=false;for (unsigned i=0;i<3;++i) rotary_bad|=positions[i]<0 || positions[i]>16777215;
+    float out[4];
+#pragma unroll
+    for (unsigned i=0;i<4;++i) {
+        unsigned d=lane*4+i,j=d%32,partner=lane<8?lane+8:lane<16?lane-8:lane;
+        float other=__shfl_sync(0xffffffffu,n[i],partner),v=n[i];
+        if (d<64) {
+            unsigned axis=j%3==1 && j<3*a.section_h?1:j%3==2 && j<3*a.section_w?2:0;
+            float f=((const float*)a.inv_freq.data)[j];bad|=!isfinite(f);
+            float angle=__fmul_rn((float)positions[axis],f),sn=sinf(angle),cs=cosf(angle);
+            float term=__fmul_rn(other,sn);v=__fmaf_rn(n[i],cs,d<32?-term:term);
+        }
+        out[i]=bf(v);bad|=!isfinite(out[i]);
+    }
+    unsigned fault=__any_sync(0xffffffffu,bad)?LIE_QSA_POOL_NUMERIC:0;
+    if (rotary_bad) fault|=LIE_QSA_POOL_ROTARY;
+    if (fault) { if (!lane) atomicOr(status,fault);return; }
+#pragma unroll
+    for (unsigned i=0;i<4;++i) ((__nv_bfloat16*)a.pooled.data)[(size_t)b*128+lane*4+i]=__float2bfloat16_rn(out[i]);
+}
+__global__ void scores(lie_cuda_qsa_score_args a,unsigned stride) {
+    unsigned row=blockIdx.x,p0=*(const unsigned*)a.position.data;
+    if (*(const unsigned*)a.pool_status.data) return;
+    unsigned complete=(p0+row+1)/4;
+    if (complete<=a.budget/4) return;
+    unsigned t=threadIdx.x,b=blockIdx.y*8+t/16,lane=t%16;
+    if (b>=complete) return;
+    const __nv_bfloat16 *k=(const __nv_bfloat16*)a.pooled.data+(size_t)b*128+lane*8;
+    float key[8];bool bad=false;
+#pragma unroll
+    for (unsigned i=0;i<8;++i) { key[i]=__bfloat162float(k[i]);bad|=!isfinite(key[i]); }
+    float total=0;
+#pragma unroll
+    for (unsigned h=0;h<4;++h) {
+        const __nv_bfloat16 *q=(const __nv_bfloat16*)a.queries.data+((size_t)row*4+h)*128+lane*8;
+        float dot=0;
+#pragma unroll
+        for (unsigned i=0;i<8;++i) { float v=__bfloat162float(q[i]);bad|=!isfinite(v);dot=__fmaf_rn(key[i],v,dot); }
+        unsigned mask=(t%32<16)?0x0000ffffu:0xffff0000u;
+        for (unsigned d=8;d;d/=2) dot=__fadd_rn(dot,__shfl_xor_sync(mask,dot,d,16));
+        bad|=!isfinite(dot);total=__fadd_rn(total,fmaxf(dot,0.0f));
+    }
+    float result=full_div(total,11.31370830535888671875f);bad|=!isfinite(result);
+    unsigned mask=(t%32<16)?0x0000ffffu:0xffff0000u;
+    bool invalid=__any_sync(mask,bad);
+    if (!lane) {
+        if (invalid) atomicOr((unsigned*)a.row_status.data+row,LIE_QSA_DOT_NUMERIC);
+        else ((float*)a.scores.data)[(size_t)row*stride+b]=result;
+    }
+}
+}
+extern "C" lie_status lie_cuda_qsa_score_enqueue(const lie_cuda_qsa_score_args *a,lie_error *e) {
+    lie_cuda_qsa_score_sizes s;lie_status st=lie_cuda_qsa_score_validate(a,&s,e);if (st!=LIE_OK) return st;
+    cudaStream_t stream=(cudaStream_t)a->stream;cudaError_t r=cudaMemsetAsync(a->pool_status.data,0,s.pool_status,stream);
+    if (r==cudaSuccess) r=cudaMemsetAsync(a->row_status.data,0,s.row_status,stream);
+    if (r==cudaSuccess) { pool<<<a->rows/4+2,32,0,stream>>>(*a);r=cudaGetLastError(); }
+    if (r==cudaSuccess) { scores<<<dim3(a->rows,(s.launch_blocks+7)/8),128,0,stream>>>(*a,s.blocks);r=cudaGetLastError(); }
+    if (r==cudaSuccess) return LIE_OK;
+    if (e) std::snprintf(e->message,sizeof(e->message),"CUDA QSA scoring failed: %s; drain stream",cudaGetErrorString(r));return LIE_BACKEND_FAILED;
+}

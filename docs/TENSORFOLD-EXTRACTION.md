@@ -159,8 +159,11 @@ every component of fresh prefill independent of context length. Source:
 
 The [native C17/CUDA selector](CUDA-QSA.md) now implements both selection paths,
 with exact synthetic GPU heap-oracle checks through 1M positions, ordered ties,
-tail handling and the launch-bound threshold. Pooling/scoring and the complete
-attention path remain separate ports; no model context or speed claim follows.
+tail handling and the launch-bound threshold. Pooling/scoring now also have
+native C contracts and GPU implementations, including text offsets and absolute
+image rotary history. Their fault words feed guarded selection on the same
+stream. Complete attention/KV preparation remains work; no model context or
+speed claim follows.
 
 ### CUDA kernels and arithmetic identity
 
@@ -250,8 +253,8 @@ attention/MLP HC and the final mixer. The [first linear layer](CUDA-LINEAR-LAYER
 now connects both HCs, projected DeltaNet and all 513 MoE entries with C17
 orchestration, shared sums and deferred combination. Original-weight PP/TG
 composition, chunk/graph and candidate-fault checks pass on synthetic inputs.
-The reference's fused small-row HC path remains a performance gate; attention/
-QSA, PLE and the complete model/reactive owner are still required.
+The reference's fused small-row HC path remains a performance gate. KV
+preparation/attention, PLE and the complete model/reactive owner are still required.
 
 1. **Same-format input and numerical primitive**: bounded C17 Safetensors/model
    metadata and affine32 loader/packing; C CUDA boundary; one raw-pointer qmm

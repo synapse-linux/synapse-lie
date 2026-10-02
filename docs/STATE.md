@@ -55,6 +55,14 @@ lengths, sparse flags and status words. They are dispatch data, not persisted
 KV/indexer state. A CUDA graph borrows their storage and reads the current
 device position; it does not capture or commit a sequence frontier. Invalid
 position/nonfinite score status must prevent downstream use and state commit.
+The pool/score operator borrows raw indexer keys, a committed pooled prefix and
+a candidate pooled suffix; only newly complete blocks can be written. Its image
+rotary positions use absolute cache-token history, including the first token of
+a partial block inherited across chunks. That history and the text offset must
+be included in the eventual CUDA state owner. Status reset/replay does not roll
+back dirty candidates or commit a frontier. Pool and every score/selection status
+must be zero after completion before use; the guarded selector propagates
+producer faults entirely on the GPU. SSD/state serialization is not added here.
 
 RAM prefix retention is **enabled by default**, with a lazy 4 GiB budget shared
 by consumers of each core instance. HTTP and `synapse-lie-bench --suite core`

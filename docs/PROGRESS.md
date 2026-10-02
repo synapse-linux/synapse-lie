@@ -1,5 +1,38 @@
 # Isolated OpenAI reactive API increment
 
+
+## QSA pooling, scoring and device fault propagation — 2026-10-02
+
+The [QSA C17/CUDA path](CUDA-QSA.md#pool-and-score-contract--2026-10-02) now adds
+newly completed key pooling, RMS/RoPE and four-head scores. Its rotary modes
+cover text, text-after-image offsets and absolute t/h/w history, preserving a
+partial block across unaligned chunks. A guarded selector consumes pool/score
+faults on the same CUDA stream without a host wait. No allocation, thread or
+state publication is added; committed pooled prefix storage remains unchanged.
+
+All **17 native cases** pass, including 256K/1M positions and variable-exponent
+inputs. Scores and text/offset pooling match the captured compiled reference
+bit-for-bit; image-axis pooling has an independent GPU FP64 check. Observed
+FP64 pool error after BF16 boundaries is zero and maximum isolated score error
+is 7.62939453e-06. Chunk/graph replay, upstream faults, exact heap selection and
+restoration pass. This is synthetic operator qualification, not attention/model
+quality, full vision, context extension or PP/TG performance evidence.
+
+**18/18 Debug and ASan/UBSan CTests** pass locally and on ARM64, plus all 18
+selection regressions. Memcheck/racecheck/initcheck pass every small/long/stress
+suite with zero errors/warnings. The [receipt](benchmarks/2026-10-02/dgx-qsa-score/verification.json)
+binds three 177-file snapshots, 26 native attempts (25 pass, one retained test
+build failure) and 113 verified evidence files. The final snapshot differs from
+the base qualification only in two stress-test files; production/core sources
+are identical. At **14:34:58 UTC**, all 52 owned process identities are absent
+and the same lease is free. GPU/platform peaks are 54/69.4 C; minimum sampled
+MemAvailable is 11889721344 bytes. Reference coexistence and ACPI/admission
+estimate limitations remain explicit.
+
+Next: Q/K/V/indexer preparation with H32/int8 KV, attention and the original
+attention layer. PLE, embedding/head, shared reactive completion/state ownership,
+MTP/vision, full-model quality and matched target performance remain required.
+
 ## Native QSA selection through 1M positions — 2026-10-02
 
 The [C17/CUDA QSA selector](CUDA-QSA.md) now implements stable top-block

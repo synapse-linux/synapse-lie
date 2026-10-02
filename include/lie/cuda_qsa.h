@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 #define LIE_CUDA_QSA_ABI 1u
-enum { LIE_QSA_POSITION_FAULT=1u,LIE_QSA_SCORE_FAULT=2u };
+enum { LIE_QSA_POSITION_FAULT=1u,LIE_QSA_SCORE_FAULT=2u,LIE_QSA_UPSTREAM_FAULT=4u };
 typedef struct {
     uint32_t abi_version,struct_bytes,rows,capacity,context,budget,ratio;
     void *stream;
@@ -32,6 +32,12 @@ lie_status lie_cuda_qsa_select_validate(const lie_cuda_qsa_select_args *,lie_cud
  * required before use; retain all spans through completion even on failure.
  * Dense rows and unused score padding are not read/validated. */
 lie_status lie_cuda_qsa_select_enqueue(const lie_cuda_qsa_select_args *,lie_error *);
+/* Optional guarded entry: global_status U32[1], row_status U32[rows], both
+ * immutable until selection finishes, disjoint from every selection span.
+ * A nonzero upstream word suppresses all score reads and ID writes for the
+ * affected row, returns zero counts/sparse and LIE_QSA_UPSTREAM_FAULT. */
+lie_status lie_cuda_qsa_select_guard_validate(const lie_cuda_qsa_select_args *,lie_cuda_span,lie_cuda_span,lie_error *);
+lie_status lie_cuda_qsa_select_guarded_enqueue(const lie_cuda_qsa_select_args *,lie_cuda_span global_status,lie_cuda_span row_status,lie_error *);
 #ifdef __cplusplus
 }
 #endif

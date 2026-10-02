@@ -1,5 +1,25 @@
 # DS4 / synapse-lie coordination
 
+
+## DGX Spark QSA pool/score window completed — 2026-10-02
+
+Under the dedicated `.158` assignment, 26 native attempts independently acquire
+the own EX|NB lease and fresh admission. Twenty-five pass; the first build exits
+2 on three test-only misleading-indentation diagnostics, retained with its
+snapshot. Corrected GPU numerical/graph/fault suites, ARM64 Debug/ASan and GPU
+memory/race/initialization checks pass. Inputs are synthetic; there is no model
+payload read. Two small cached reference cubins are copied read-only for the
+owned test process, with recorded hashes; the service/cache is not changed.
+
+Postflight at **14:34:58.205441 UTC** verifies all 52 supervisor/child identities
+absent, three 177-file snapshots unchanged and the same lease free. All 113
+collected files verify by hash. GPU/platform peaks are 54/69.4 C; minimum sampled
+MemAvailable is 11889721344 bytes. The reference remains admitted and loaded;
+coexistence, ACPI limitations and admission estimates (4096/8192 MiB, not caps)
+remain explicit. No main/Q2 ACK, `.157` action, foreign termination, installation,
+tuning, deployment or publication occurs. See the
+[pool/score receipt](benchmarks/2026-10-02/dgx-qsa-score/verification.json).
+
 ## DGX Spark QSA selection window completed — 2026-10-02
 
 Under the dedicated `.158` assignment, all 20 native attempts independently

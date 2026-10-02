@@ -1,10 +1,10 @@
-# CUDA QSA block selection
+# CUDA QSA pooling, scoring and selection
 
-The optional `lie_cuda_qsa` library implements the sparse indexer's selection
-stage behind a C17 buffer contract. It consumes precomputed F32 block scores,
-selects complete blocks and appends the incomplete token tail. Pooling, indexer
-score computation, rotary/KV preparation and attention itself are separate
-ports; this selector does not yet implement a complete QSA attention layer.
+The optional `lie_cuda_qsa` library implements the sparse indexer's pooling,
+scoring and selection behind C17 buffer contracts. It pools newly completed
+blocks, computes sparse-row scores, selects complete blocks and appends the
+incomplete token tail. Query/key projection and preparation, quantized KV and
+attention itself remain separate ports; this is not a complete attention layer.
 
 ## Geometry and ownership
 
@@ -107,3 +107,128 @@ unchanged and the same lease free. GPU/platform peaks are 48/63.4 C, minimum
 sampled MemAvailable is 13179252736 bytes. The existing reference remains loaded;
 ACPI observations and 4096/8192 MiB admission estimates have their usual scope,
 not per-core CPU proof, memory reservations/caps or clean performance isolation.
+
+
+## Pool and score contract — 2026-10-02
+
+`include/lie/cuda_qsa_score.h` adds independent ABI 1 for the model's fixed
+geometry: ratio four, four query heads, index dimension 128 and rotary half 32.
+Rows are 1..65535; capacity is at most 1048576; `rows <= context <= capacity`.
+Budget is a positive multiple of four up to 65536. Epsilon must be finite in
+[1e-20,1]. This specialization refuses other geometry rather than silently
+changing a model. C17 validates full extents, alignment and all pairwise aliases
+before CUDA work. Optional unused rotary spans must be empty.
+
+| Span | Representation and role |
+|---|---|
+| position | Device U32 initial cache token |
+| keys | BF16 `[capacity,128]`, unnormalized indexer keys |
+| pooled | BF16 `[ceil(capacity/4),128]`, committed prefix plus candidate suffix |
+| queries | BF16 `[rows,4,128]`, prepared indexer queries |
+| scale, inv_freq | F32 `[128]` and `[32]`, immutable model inputs |
+| rope | Optional I32 `[capacity,3]` absolute cache-token t/h/w history |
+| delta | Optional I32 `[1]` signed text-after-image rotary offset |
+| scores | F32 `[rows,ceil(capacity/4)]`, sparse rows' complete blocks only |
+| pool_status | U32 `[1]`, aggregate pool/position/rotary fault |
+| row_status | U32 `[rows]`, per-row score fault |
+
+The enqueue call resets its two status arrays, pools and scores on the caller's
+stream. It adds no allocation, host wait, thread or frontier publication. A
+subsequent `lie_cuda_qsa_select_guarded_enqueue` reads the immutable pool and
+row statuses on the same stream. Any nonzero producer word sets selector bit 4,
+zeroes count/sparse and suppresses all score reads and ID writes for that row.
+The original unguarded selector entry remains available with its unchanged ABI.
+The new guarded validator also refuses status aliases with selection storage.
+
+Pool status bits are: 1 invalid position window, 2 nonfinite consumed input or
+intermediate/output, 4 rotary coordinate outside [0,16777215]. Score status bit
+8 indicates nonfinite consumed key/query, dot product or total. Invalid pool
+status suppresses every score read/write; score blocks atomically aggregate only
+into their row's separate status. Other valid candidate blocks may already have
+been written when a pool/score fault occurs. Completion **and every status zero**
+are required before any result is consumed or any state frontier is committed.
+Cancellation/partial enqueue failure still requires retaining all borrowed
+storage through device completion. Hardware fault recovery is not qualified.
+
+Only blocks `[floor(p0/4),floor((p0+rows)/4))` are rewritten. The committed pooled
+prefix stays byte-identical, and an incomplete final block is untouched. Its raw
+keys may include tokens preceding p0. Rotary modes are ordinary cache positions,
+cache positions plus a stream offset, or interleaved t/h/w axes. Axis selection
+uses `j%3` and section_h/section_w bounds (model 11/10). The axes API deliberately
+uses **absolute history**, so a block starting in a previous unaligned chunk
+never accesses a negative chunk-local row. The eventual owner must retain that
+history and its partial block across chunk boundaries and prefix restore.
+
+Pooling follows ordered four-key F32 additions, BF16 mean, F32 RMS reduction,
+BF16 normalized values and BF16 rotate-half output. Native reduction and FMA
+order follow the retained compiled reference geometry; square root/division use
+the corresponding CUDA instructions, sine/cosine the installed CUDA math library.
+Scoring has eight contiguous dimensions per lane, sixteen-lane reductions,
+ordered four-head ReLU sums and division by sqrt(128). Dense rows and score
+padding are untouched. These arithmetic choices establish a numerical target;
+they do not establish full-model quality or fused-kernel performance.
+
+## Pool and score qualification
+
+`test-cuda-qsa-score small|long|stress POOL_CUBIN SCORE_CUBIN` is an explicit leased GPU
+test, never an ordinary CPU CTest. The two arguments point to bounded,
+hash-recorded copies of kernels already compiled by the admitted reference.
+They are used only by the test process; production LIE does not load these
+artifacts or import the TensorFold runtime. The captured pool specialization is
+text-with-offset (zero offset also covers ordinary text); the score specialization
+has four heads, dimension 128, ratio four and budget 2048. Image-axis pooling is
+checked separately with the independent GPU formula, not called binary-parity
+qualification for vision.
+
+A scalar FP64 GPU pool/score formula supplies a second independent numerical
+check. Mean/norm/rotary BF16 boundaries remain explicit, and rotary angles are
+F32 as in the source. Pool tolerance is `0.0078125*max(abs(reference),0.001)+1e-6`;
+score tolerance is `2e-5+2e-6*abs(reference)`. Score error is checked with identical
+pooled inputs to isolate it from preceding BF16 quantization. Comparisons against
+the captured compiled kernels require bitwise equality, including untouched
+padding. Selected IDs/counts/flags/statuses also match the independent GPU heap
+oracle from the selection tests.
+
+Fourteen small/long cases cover 1/7/33 rows, no completed block, zero keys, a
+dense/sparse transition, unaligned chunks and 256K/1M positions in all three
+rotary modes. Three additional stress cases vary the keys' and queries' binary
+exponents, testing accumulation order outside common-scale fixed-point inputs.
+Chunk and repeated graph execution must preserve exact pool/scores and selected
+IDs; graphs also read a subsequently invalid device position. Nonfinite raw
+keys/scales/frequencies, overflowing rotary offsets, negative image axes,
+nonfinite queries and committed pooled keys are refused and propagated to the
+selector. Restoring inputs recovers the exact baseline. These are synthetic
+operator cases without checkpoint payload reads, serving, model quality, fresh
+prefill or throughput measurements.
+
+
+## Pool and score native result — 2026-10-02
+
+All **17 cases** pass on GB10: eight small, six long and three variable-exponent
+stress cases. Scores match the captured compiled reference bit-for-bit in every
+case. Pooling matches that reference for ordinary text and text-with-offset;
+image-axis pooling is checked against FP64. Maximum absolute FP64 pool error is
+zero after the required BF16 boundaries; maximum isolated score error is
+**7.62939453e-06**, within the declared bound. These are the observed cases, not
+an assertion of exact equality for every possible model activation.
+
+Both original selection regression suites pass (18 cases). **18/18 CTests** pass
+in local and ARM64 Debug and ASan/UBSan with leaks enabled. Small, long and stress
+GPU suites each pass memcheck, racecheck and initcheck with zero errors/warnings.
+The first native test build's three misleading-indentation diagnostics remain
+retained as exit 2; corrected statement layout leaves the production kernels
+unchanged. A final test-only capsule adds variable-exponent stress. Its only
+source differences from the base qualified capsule are the two GPU test files;
+CPU/core and production kernel identities remain identical.
+
+The [verification receipt](benchmarks/2026-10-02/dgx-qsa-score/verification.json)
+binds three 177-file snapshots, 26 native attempts (25 pass, one retained build
+failure), 113 hash-verified evidence files and both reference cubin identities.
+At **14:34:58.205441 UTC**, all 52 recorded supervisor/child identities are absent,
+all snapshots are unchanged and the same lease is free. GPU/platform peaks are
+54/69.4 C and minimum sampled MemAvailable is 11889721344 bytes. Admission
+estimates (4096/8192 MiB) are not reservations or caps. The reference remains
+loaded; coexistence and ACPI sensor limits exclude clean performance claims.
+No original weight payload, `.157` action, foreign termination, install, tuning,
+deployment or publication occurs. Complete attention/int8 KV, model ownership,
+vision/MTP, quality and matched end-to-end performance gates remain open.

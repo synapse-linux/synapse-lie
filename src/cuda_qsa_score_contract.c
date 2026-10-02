@@ -1,0 +1,31 @@
+/* SPDX-License-Identifier: MIT */
+#include "lie/cuda_qsa_score.h"
+#include <math.h>
+#include <stdio.h>
+static lie_status bad(lie_error *e,const char *m) { if (e) snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID; }
+lie_status lie_cuda_qsa_score_layout(const lie_cuda_qsa_score_args *a,lie_cuda_qsa_score_sizes *s,lie_error *e) {
+    if (!a || !s || a->abi_version!=LIE_CUDA_QSA_SCORE_ABI || a->struct_bytes!=sizeof(*a) ||
+        !a->rows || a->rows>65535 || !a->capacity || a->capacity>1048576 || a->context<a->rows || a->context>a->capacity ||
+        !a->budget || a->budget>65536 || a->budget%4 || a->rope_mode>LIE_QSA_ROPE_AXES ||
+        a->section_h>11 || a->section_w>11 || !isfinite(a->epsilon) || a->epsilon<1e-20f || a->epsilon>1.0f)
+        return bad(e,"Invalid QSA score ABI, context, geometry or normalization");
+    uint32_t blocks=(a->capacity+3)/4;
+    *s=(lie_cuda_qsa_score_sizes){.blocks=blocks,.launch_blocks=(a->context+3)/4,
+        .position=4,.keys=(uint64_t)a->capacity*128*2,.pooled=(uint64_t)blocks*128*2,.queries=(uint64_t)a->rows*4*128*2,
+        .scale=128*4,.inv_freq=32*4,.rope=a->rope_mode==LIE_QSA_ROPE_AXES?(uint64_t)a->capacity*3*4:0,
+        .delta=a->rope_mode==LIE_QSA_ROPE_OFFSET?4:0,.scores=(uint64_t)a->rows*blocks*4,.pool_status=4,.row_status=(uint64_t)a->rows*4};
+    return LIE_OK;
+}
+lie_status lie_cuda_qsa_score_validate(const lie_cuda_qsa_score_args *a,lie_cuda_qsa_score_sizes *s,lie_error *e) {
+    lie_status st=lie_cuda_qsa_score_layout(a,s,e);if (st!=LIE_OK) return st;
+    if (!a->stream) return bad(e,"Missing QSA score stream");
+    const lie_cuda_span spans[]={a->position,a->keys,a->pooled,a->queries,a->scale,a->inv_freq,a->rope,a->delta,a->scores,a->pool_status,a->row_status};
+    const uint64_t bytes[]={s->position,s->keys,s->pooled,s->queries,s->scale,s->inv_freq,s->rope,s->delta,s->scores,s->pool_status,s->row_status};
+    for (unsigned i=0;i<11;++i) {
+        uintptr_t p=(uintptr_t)spans[i].data;
+        if (!bytes[i]) { if (p || spans[i].bytes) return bad(e,"Unused QSA rotary span must be empty");continue; }
+        if (!p || p%4 || bytes[i]>spans[i].bytes || bytes[i]>SIZE_MAX || bytes[i]>UINTPTR_MAX-p) return bad(e,"Invalid QSA score span");
+        for (unsigned j=0;j<i;++j) { uintptr_t q=(uintptr_t)spans[j].data;if (bytes[j] && p<q+bytes[j] && q<p+bytes[i]) return bad(e,"QSA score spans overlap"); }
+    }
+    return LIE_OK;
+}

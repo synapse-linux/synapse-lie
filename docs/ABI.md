@@ -65,7 +65,13 @@ The [QSA selector ABI 1](CUDA-QSA.md) accepts explicit score/ID/metadata spans
 and a device position that can change between captured graph replays. Its C17
 contract separates cache capacity from the current launch bound. Enqueue is
 asynchronous; every row's completed status must be zero before IDs are used.
-This does not add completed model execution or long-context provider capability.
+The separate score ABI 1 fixes ratio4/dimension128/four query heads, borrows
+absolute rotary history or a device offset and validates all spans before enqueue.
+Its aggregate pool/per-row score statuses can feed the additive guarded selector
+entry without a host wait. The latter checks both status extents/aliases and
+returns upstream-fault bit 4 without reading scores or writing IDs. Existing
+selector structs and the unguarded entry remain unchanged. Neither ABI adds
+completed model execution or long-context provider capability.
 
 The adapter delegates to Gufo Model/Session. **This is permitted for bootstrap,
 not proof of an autonomous LIE backend.** [BACKEND.md](BACKEND.md) defines the

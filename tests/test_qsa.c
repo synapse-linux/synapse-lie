@@ -9,6 +9,11 @@ int main(void) {
     a.position=(lie_cuda_span){(void*)0x1000,4};a.scores=(lie_cuda_span){(void*)0x100000,s.scores};a.ids=(lie_cuda_span){(void*)0x4000000,s.ids};
     a.counts=(lie_cuda_span){(void*)0x5000000,s.counts};a.sparse=(lie_cuda_span){(void*)0x6000000,s.sparse};a.status=(lie_cuda_span){(void*)0x7000000,s.status};
     assert(lie_cuda_qsa_select_validate(&a,&s,&e)==LIE_OK);a.context++;assert(lie_cuda_qsa_select_validate(&a,&s,&e)==LIE_OK && s.tiled);
+    lie_cuda_span global={(void*)0x8000000,4},upstream={(void*)0x9000000,s.status};
+    assert(lie_cuda_qsa_select_guard_validate(&a,global,upstream,&e)==LIE_OK);
+    assert(lie_cuda_qsa_select_guard_validate(&a,a.status,upstream,&e)==LIE_INVALID);
+    assert(lie_cuda_qsa_select_guard_validate(&a,global,global,&e)==LIE_INVALID);
+    assert(lie_cuda_qsa_select_guard_validate(&a,(lie_cuda_span){0},upstream,&e)==LIE_INVALID);
     lie_cuda_qsa_select_args b=a;b.ids.bytes--;assert(lie_cuda_qsa_select_validate(&b,&s,&e)==LIE_INVALID);
     b=a;b.status.data=b.counts.data;assert(lie_cuda_qsa_select_validate(&b,&s,&e)==LIE_INVALID);
     b=a;b.scores.data=(void*)(UINTPTR_MAX-3);assert(lie_cuda_qsa_select_validate(&b,&s,&e)==LIE_INVALID);

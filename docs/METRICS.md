@@ -59,6 +59,12 @@ bounds in token positions, ratio/budget, selected algorithm and exact ID/status
 invariants. Its 256K/1M-position tests are not fresh-prefill, attention-output or
 language-quality measurements. Register/stack usage describes compiled kernels,
 not measured latency, occupancy, throughput or model memory fit.
+Pool/score cases additionally report rotary mode, synthetic seed, maximum absolute
+FP64 pool/score error, exact compiled-reference comparison and chunk/graph/fault
+invariants. FP64 score comparisons use identical pooled input; their error does
+not include pooling quantization. A null compiled-pool comparison for image axes
+means that specialization was not captured, not that full vision was qualified.
+No PP/TG, fresh-prefill, cache-hit, SSD or reactive timing is inferred.
 
 This is a C registry and an Actuator v3 JSON shape, not a JVM or a full Spring
 implementation. The official Actuator reference and Micrometer timer source
