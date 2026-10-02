@@ -1,5 +1,47 @@
 # Isolated OpenAI reactive API increment
 
+## Original PLE sparse I/O and GPU branch — 2026-10-02
+
+The [C17 PLE path](CUDA-PLE.md) now owns immutable n-gram indexing, shipped hash
+constant verification, lazy table bindings and allocation-free sparse affine4
+gather. Shared gather sorts/deduplicates selections, coalesces adjacent rows and
+scatters them into the caller's order with a 1 MiB read window. The original
+32000153600-byte table stays on disk. In the 33-token fixture, 528 selected head
+rows become 368 unique rows and **36800 source bytes**; these are logical bytes,
+not physical SSD traffic or a cold-cache performance result.
+
+The GPU branch connects embedding, separate key/value projections, gating and
+dilated convolution through a C17 contract with 27 canonical spans. All **six
+original-weight cases** pass, PP/TG with 1/7/33 rows. Produced embeddings, group
+sums, gated values, PSS, residuals and normalized rows match captured reference
+kernels exactly. Both projections pass independent GPU FP64 envelopes; maximum
+error/bound ratio is **0.00521740749**, not a model quality error. Two additional
+synthetic 33-row cases pass. Every accepted prefix, uneven chunks, graph replay,
+numerical faults/recovery, uninitialized guards and immutable inputs pass.
+
+**28/28 native Debug and ASan/UBSan CTests** pass with leak detection. GPU
+memcheck, racecheck and initcheck all pass original 33-row PP/TG cases without
+errors or warnings. Racecheck uses one CPU analysis worker; the implementation
+creates no new inference thread. Three failed exact comparisons remain retained:
+the reference compiler fuses normalization into FFMA, and separate arithmetic
+can move the later BF16 gate. The final kernel explicitly preserves that fused
+operation; tolerances are unchanged and diagnostic instrumentation is removed.
+
+The [receipt](benchmarks/2026-10-02/dgx-ple/verification.json) covers 40 native
+attempts (37 pass, three numerical failures), five immutable capsules and 187
+hash-verified files. At **19:57:20 UTC**, all 80 recorded owned process identities
+are absent and the same lease is free. GPU/platform peaks are 51/64.8 C; minimum
+sampled MemAvailable is 10710859776 bytes. Reference identity, checkpoint metadata
+and shard stats remain unchanged. Each original arm reads 20623360 branch bytes,
+280 hash-constant bytes, selected table rows and 983040 norm-calibration bytes.
+
+This is component qualification with synthetic residual/history, not a complete
+model forward, sampling, context support or matched throughput. Next: shared C
+CUDA model/session/completion ownership, including bounded PLE read-ahead and
+atomic accepted-frontier publication. MTP, vision, RAM/optional SSD model state,
+full quality, long-context tests and matched reactive/concurrent performance
+remain required. PLE disk access is separate from optional SSD KV persistence.
+
 ## Original token embedding and final vocabulary head — 2026-10-02
 
 The [C17 embedding/head contracts](CUDA-MODEL-IO.md) now bind independent

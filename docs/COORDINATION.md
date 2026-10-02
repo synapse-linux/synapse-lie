@@ -1,5 +1,26 @@
 # DS4 / synapse-lie coordination
 
+## DGX Spark PLE window completed — 2026-10-02
+
+Under the dedicated `.158` assignment, 40 native attempts independently acquired
+the own EX|NB lease and fresh preflight. Thirty-seven pass; three exact numerical
+comparison failures remain retained with their immutable source capsules. The
+final kernel preserves the reference compiler's fused normalization; no tolerance,
+device/service setting or model payload was changed. Native CPU/ASan, original
+PLE comparisons and original 33-row PP/TG GPU memory/race/initialization checks
+all pass. Racecheck uses one analysis worker. The original 32 GB table stays on
+disk; only selected rows, branch payload and norm-calibration vectors are read.
+
+At **19:57:20.237943 UTC**, postflight verifies all 80 recorded supervisor/child
+identities absent, all five capsules unchanged, the same lease free and 187
+collected files hash-verified. GPU/platform peaks are 51/64.8 C and minimum
+MemAvailable is 10710859776 bytes. The loaded reference retains its admitted
+PID/start identity; checkpoint metadata/shard stats match prior qualification.
+ACPI, coexistence and 4096/8192 MiB admission-estimate limitations remain explicit.
+No main/Q2 ACK, `.157` action, foreign termination, installation, tuning,
+deployment or publication occurs. See the
+[PLE receipt](benchmarks/2026-10-02/dgx-ple/verification.json).
+
 ## DGX Spark embedding/head window completed — 2026-10-02
 
 The dedicated `.158` assignment admits 40 sequential native attempts with

@@ -1,5 +1,13 @@
 # C17 prefix state and RAM cache
 
+[PLE](CUDA-PLE.md) keeps raw token history and normalized convolution tail
+immutable while preparing candidates. Explicit accepted-prefix calls materialize
+both histories, including rollback with `keep=0`; the model owner must publish
+them at one matching accepted frontier together with other layer states.
+Failure or cancellation retains buffers until device/I/O completion. The n-gram
+table is immutable model data on disk, distinct from optional SSD KV/state
+persistence. No CUDA session serialization is added by this component.
+
 [Embedding and final head](CUDA-MODEL-IO.md) produce temporary candidate
 activations/logits; neither commits tokens nor mutates prefix/KV state. Their
 weights are immutable model data. Head borrows residual/PSS from one matching

@@ -1,5 +1,12 @@
 # Experimental transitional execution ABI 2
 
+The additive [PLE ABI 1](CUDA-PLE.md) validates 27 canonical device spans,
+separate key/value projections and explicit producer-sum aliases. C17 submits
+the ordered branch and separate accepted-prefix tail materialization. Its final
+status requires device completion; no executor capability is added. Host
+n-gram plans and sparse weight views borrow a pinned index and do not own a
+session, I/O thread, cache or HTTP object.
+
 The additive [embedding/head ABI 1](CUDA-MODEL-IO.md) exposes checked token
 lookup and C17 final HC/projection submission on borrowed streams. Head validates
 24 canonical spans and consumes the producer's immutable residual/PSS. Both

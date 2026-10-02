@@ -265,7 +265,11 @@ small-row HC path remains a performance gate. The [complete attention layer](CUD
 now connects HC/attention/MoE and propagates faults without CPU waits.
 [Token embedding and the final HC/head](CUDA-MODEL-IO.md) now preserve separate
 quantized input/output matrices and pass native full-vocabulary projection
-checks. PLE, sampling and the model/reactive owner are still required.
+checks. [PLE](CUDA-PLE.md) now adds C17 n-gram indexing and sparse affine4 reads,
+GPU gating/convolution and explicit accepted-prefix candidates. The original
+table stays on disk; a bounded asynchronous I/O owner, sampling and the complete
+model/reactive owner are still required. Component graph replay does not yet
+establish end-to-end overlap or throughput parity.
 
 1. **Same-format input and numerical primitive**: bounded C17 Safetensors/model
    metadata and affine32 loader/packing; C CUDA boundary; one raw-pointer qmm

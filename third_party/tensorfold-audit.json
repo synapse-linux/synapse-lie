@@ -295,6 +295,30 @@
       "source_sha256": "493f7676340b53bfa0843099bf92829b2ce3a20e9638f82694256b47abb3093a",
       "scope": "Text offset and interleaved t/h/w rotary modes; C API borrows absolute cache-token rotary history",
       "notice": "third_party/MiaAI-TensorFold-LICENSE"
+    },
+    {
+      "target": "src/models/qwen_ngram.c; tests/ngram_golden.h",
+      "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+      "source_path": "src/tensorfold/families/qwen4_exp/cuda/ngram.py",
+      "source_sha256": "cf3c061978f1dc33ea2d714807763524c6498e30a2373123829af41fcf790736",
+      "scope": "SplitMix64 constants, prime offsets, EOS hash semantics; bounded immutable C17 ownership and accepted-prefix indexing",
+      "notice": "third_party/TensorFold-LICENSE"
+    },
+    {
+      "target": "src/models/qwen_ple_weights.c",
+      "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+      "source_path": "src/tensorfold/families/qwen4_exp/cuda/weights.py",
+      "source_sha256": "e31f56355470b501076130b7f885969dd228c12aeebe19acde7bbfeb8a088695",
+      "scope": "PLE tensor names and geometry; sparse allocation-free C17 gather and pinned loading-owner lifetime",
+      "notice": "third_party/TensorFold-LICENSE"
+    },
+    {
+      "target": "kernels/cuda/ple.cu",
+      "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+      "source_path": "src/tensorfold/families/qwen4_exp/cuda/glue.py",
+      "source_sha256": "07bd7abe5cd7cdcd934d8d6c9907f61b8b3d115436894a73ea69e8c9d8d37bf6",
+      "scope": "PLE embedding, gate and dilated convolution formulas/BF16 boundaries; native CUDA with separate projections, immutable faults and C17 accepted-prefix candidates",
+      "notice": "third_party/TensorFold-LICENSE"
     }
   ],
   "runtime_copy_scope": "Opt-in CUDA numerical library only; no TensorFold serving runtime",

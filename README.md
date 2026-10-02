@@ -1,8 +1,9 @@
 # synapse-lie — Local Inference Engine
 
-The native CUDA work now includes [token embedding and the final vocabulary
-projection](docs/CUDA-MODEL-IO.md), alongside the complete original-weight
-attention and linear layers. C17 owns their contracts and composition;
+The native CUDA work now includes [PLE sparse rows, gating and convolution](docs/CUDA-PLE.md),
+[token embedding and the final vocabulary projection](docs/CUDA-MODEL-IO.md),
+alongside the complete original-weight attention and linear layers.
+C17 owns their contracts and composition;
 full model integration and matched throughput qualification remain in progress.
 
 Primarily C17, initially targeting Qwen3.8 Flash Next on AMD Strix Halo. An

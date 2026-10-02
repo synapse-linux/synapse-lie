@@ -115,6 +115,71 @@ lie_status lie_affine4_read_rows(const lie_affine4 *a, uint32_t first, uint32_t 
     }
     return LIE_OK;
 }
+typedef struct { uint64_t key;uint32_t destination,padding; } gather_item;
+#define GATHER_WINDOW (1024u*1024u)
+lie_status lie_affine4_gather_layout(uint32_t count,uint32_t columns,lie_affine4_layout *out,size_t *scratch,lie_error *e) {
+    if(!count || count>1048576 || !scratch || !columns || columns>GATHER_WINDOW*2)
+        return fail(e,LIE_INVALID,"Invalid affine4 gather dimensions");
+    lie_affine4_layout l;lie_status s=lie_affine4_plan(count,columns,0,&l,e);if(s!=LIE_OK)return s;
+    if(!out)return fail(e,LIE_INVALID,"Missing affine4 gather layout");
+    *scratch=(size_t)count*sizeof(gather_item)+GATHER_WINDOW;*out=l;return LIE_OK;
+}
+static int gather_span(const void *p,size_t bytes,unsigned align) { uintptr_t n=(uintptr_t)p;return n && !(n%align) && bytes<=UINTPTR_MAX-n; }
+static int gather_overlap(const void *a,size_t na,const void *b,size_t nb) { uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;return na && nb && x<y+nb && y<x+na; }
+static int gather_less(gather_item a,gather_item b) { return a.key<b.key || (a.key==b.key && a.destination<b.destination); }
+static void gather_down(gather_item *a,size_t root,size_t count) {
+    for(;;) { size_t child=root*2+1;if(child>=count)return;
+        if(child+1<count && gather_less(a[child],a[child+1]))++child;
+        if(!gather_less(a[root],a[child]))return;
+        gather_item swap=a[root];a[root]=a[child];a[child]=swap;root=child;
+    }
+}
+lie_status lie_affine4_gather(const lie_affine4 *const *a,size_t matrices,const lie_affine4_row *rows,uint32_t count,
+                            void *out,size_t bytes,void *scratch,size_t scratch_bytes,lie_affine4_gather_stats *stats,lie_error *e) {
+    if(!a || !matrices || matrices>4096 || !gather_span(a,matrices*sizeof(*a),_Alignof(lie_affine4*)) || !a[0])
+        return fail(e,LIE_INVALID,"Invalid affine4 gather bindings");
+    lie_affine4_layout l;size_t need;lie_status s=lie_affine4_gather_layout(count,a[0]->columns,&l,&need,e);if(s!=LIE_OK)return s;
+    if(bytes<l.bytes || scratch_bytes<need)return fail(e,LIE_BUFFER_SMALL,"Affine4 gather storage is too small");
+    if(!gather_span(rows,(size_t)count*sizeof(*rows),_Alignof(lie_affine4_row)) || !gather_span(out,l.bytes,1) || !gather_span(scratch,need,8) ||
+       (stats && !gather_span(stats,sizeof(*stats),_Alignof(lie_affine4_gather_stats)))) return fail(e,LIE_INVALID,"Invalid affine4 gather spans");
+    const void *ptrs[]={a,rows,out,scratch,stats};const size_t sizes[]={matrices*sizeof(*a),(size_t)count*sizeof(*rows),l.bytes,need,stats?sizeof(*stats):0};
+    for(unsigned i=2;i<5;++i)for(unsigned j=0;j<i;++j)if(gather_overlap(ptrs[i],sizes[i],ptrs[j],sizes[j]))return fail(e,LIE_INVALID,"Affine4 gather spans overlap");
+    for(size_t i=0;i<matrices;++i) {
+        if(!a[i] || a[i]->columns!=l.columns)return fail(e,LIE_INVALID,"Affine4 gather widths differ");
+        for(unsigned j=2;j<5;++j)if(gather_overlap(ptrs[j],sizes[j],a[i],sizeof(*a[i])))return fail(e,LIE_INVALID,"Affine4 gather output overlaps binding");
+    }
+    for(uint32_t i=0;i<count;++i)if(rows[i].matrix>=matrices || rows[i].row>=a[rows[i].matrix]->rows)return fail(e,LIE_INVALID,"Affine4 gather row is out of range");
+    gather_item *plan=scratch;unsigned char *window=(unsigned char*)scratch+(size_t)count*sizeof(*plan);
+    for(uint32_t i=0;i<count;++i)plan[i]=(gather_item){((uint64_t)rows[i].matrix<<32)|rows[i].row,i,0};
+    for(size_t i=count/2;i;--i)gather_down(plan,i-1,count);
+    for(size_t end=count;end>1;--end) { gather_item swap=plan[0];plan[0]=plan[end-1];plan[end-1]=swap;gather_down(plan,0,end-1); }
+    lie_affine4_gather_stats result={.rows=count,.staged_bytes=l.bytes};const size_t offsets[]={0,l.scales_offset,l.biases_offset};
+    uint32_t maximum=GATHER_WINDOW/(l.columns/2);
+    for(size_t start=0;start<count;) {
+        uint32_t matrix=(uint32_t)(plan[start].key>>32),first=(uint32_t)plan[start].key,last=first;size_t end=start+1;
+        while(end<count && (plan[end].key>>32)==matrix) {
+            uint32_t next=(uint32_t)plan[end].key;
+            if((uint64_t)next>(uint64_t)last+1 || (uint64_t)next-first+1>maximum)break;
+            last=next;++end;
+        }
+        uint32_t run=last-first+1;result.unique_rows+=run;const lie_affine4 *view=a[matrix];
+        for(unsigned plane=0;plane<3;++plane) {
+            size_t row_bytes=l.columns/(plane?16:2),n=(size_t)run*row_bytes;
+            s=lie_weight_read(view->files[plane],view->indices[plane],(view->first_row+first)*row_bytes,window,n,e);if(s!=LIE_OK)return s;
+            ++result.read_calls;result.source_bytes+=n;
+            for(size_t j=start;j<end;++j)memcpy((unsigned char*)out+offsets[plane]+(size_t)plan[j].destination*row_bytes,
+                window+((uint32_t)plan[j].key-first)*row_bytes,row_bytes);
+        }
+        start=end;
+    }
+    for(size_t j=0;j<count;) {
+        uint32_t matrix=(uint32_t)(plan[j].key>>32);const lie_affine4 *view=a[matrix];
+        for(unsigned k=0;k<3;++k) { s=lie_weight_read(view->files[k],view->indices[k],0,NULL,0,e);if(s!=LIE_OK)return s; }
+        do { ++j; } while(j<count && (plan[j].key>>32)==matrix);
+    }
+    if(stats)*stats=result;
+    return LIE_OK;
+}
 lie_status lie_affine4_pack(uint32_t n, uint32_t k, const void *src, size_t src_bytes,
                            void *dst, size_t dst_bytes, lie_error *e) {
     lie_affine4_layout in,out;

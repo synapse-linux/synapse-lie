@@ -64,6 +64,18 @@ lie_status lie_affine4_plan(uint32_t rows, uint32_t columns, int frag,
                            lie_affine4_layout *, lie_error *);
 lie_status lie_affine4_read_rows(const lie_affine4 *, uint32_t first, uint32_t count,
                                 void *out, size_t bytes, lie_error *);
+typedef struct { uint32_t matrix,row; } lie_affine4_row;
+typedef struct { uint64_t rows,unique_rows,read_calls,source_bytes,staged_bytes; } lie_affine4_gather_stats;
+/* Bounded loading-owner sparse gather across 1..4096 same-width bindings.
+ * 1..1048576 selections; deterministic order, duplicates scattered back.
+ * Caller-owned aligned8 scratch contains a sort plan and <=1 MiB read window.
+ * No dequantization, allocation, thread creation or implicit cache. Reads of
+ * adjacent unique rows coalesce; each plane read <=1 MiB. Output is the raw
+ * words/scales/biases stack in selection order. Any failure invalidates output
+ * and scratch; stats publish only on success. Inputs/output/scratch disjoint. */
+lie_status lie_affine4_gather_layout(uint32_t count,uint32_t columns,lie_affine4_layout *,size_t *scratch_bytes,lie_error *);
+lie_status lie_affine4_gather(const lie_affine4 *const *,size_t,const lie_affine4_row *,uint32_t,
+                            void *,size_t,void *,size_t,lie_affine4_gather_stats *,lie_error *);
 /* Stack 1..64 same-width matrices in the supplied row order, keeping one raw
  * words/scales/biases layout. Bindings remain borrowed; no allocation or
  * dequantization. A failed read invalidates the complete destination. */

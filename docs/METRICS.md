@@ -1,5 +1,14 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The [PLE gather](CUDA-PLE.md) returns per-call selected rows, unique rows,
+coalesced plane-read calls, source bytes and staged bytes only on success.
+Read calls count logical range reads, excluding stat checks and retry syscalls;
+source bytes exclude duplicate scatter. They are not device residency, cache
+hit rates or asynchronous overlap counters. The GPU fixture separately records
+projection error/bound ratios, captured-reference equality, accepted prefixes,
+faults and replay invariants. It introduces no served-token or throughput metric,
+new inference threads or demonstrated reactive gain.
+
 The [embedding/head fixture](CUDA-MODEL-IO.md) reports exact lookup/composition,
 full-vocabulary GPU FP64 projection error/bound ratios, faults and replay/row
 invariants. Residuals are synthetic even with original weights. Its cumulative
