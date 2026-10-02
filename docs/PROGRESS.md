@@ -1,5 +1,47 @@
 # Isolated OpenAI reactive API increment
 
+## Grouped MoE projections and original-weight GPU checks — 2026-10-02
+
+The [CUDA expert library](CUDA-EXPERTS.md) now provides native GPU grouping,
+gate/up SwiGLU and down projections behind a checked C17 ABI. Explicit expert
+plane views read rank-three tensors, and C17 packing preserves their affine4
+words and BF16 parameters in the upstream expert layout. The owner supplies
+all buffers/stream, reuses one plan for both projections and must inspect the
+completed invalid-ID flag before publishing. No HTTP dependency, CPU forward,
+per-call allocation, thread creation or whole-model delegation is introduced.
+
+Native GB10 tests pass **12 synthetic PP/TG cases** and **2 original-weight
+PP/TG cases**. The latter use nine matrices from layer-zero routed experts
+0/511 and the shared expert: 9216000 raw payload bytes per arm, with synthetic
+activations/routing. Gate outputs match the independent GPU oracle exactly in
+the tested cases. Maximum original-weight down differences are 1.863e-9 for TG
+and 1.304e-8 for PP. PP also passes an independent FP64 GPU accumulation bound;
+the largest error/bound ratio is 0.01050. BF16 down exactly rounds the validated
+native FP32 output. Selected-row batch/C1 results are bit-identical.
+
+The first original attempt is retained with exit 2: a one-output-ULP BF16 check
+failed near a cancellation zero. Only the test oracle changed, adding the
+input-dependent FP64 check and exact conversion control; production kernels
+are unchanged across source capsules. Synthetic and original-weight memcheck
+report zero errors; racecheck reports zero errors/warnings. Debug and ASan/UBSan
+CTest pass **8/8 on x86 and ARM64**, including leak detection.
+
+The final review adds a C17 guard against signed loop-index overflow for an
+extreme prepared launch capacity, with a regression fixture. The final native
+build, CPU/sanitizer fixtures and GPU cases pass again; numerical kernels remain
+unchanged. The [receipt](benchmarks/2026-10-02/dgx-experts/verification.json) binds
+three 110-file source capsules, binaries, all 24 native attempts and 99 hash-verified
+collected files. Postflight at 09:50:06 UTC verifies all 48 recorded owned
+supervisor/child identities absent, unchanged source files and the same lease
+free. GPU/platform peaks are 46/57.9 C; ACPI observations are not per-core CPU
+qualification. TensorFold remains loaded. No `.157` action, foreign termination,
+installation, tuning or deployment occurred.
+
+Remaining: router selection/mixing, full tensor graph, DeltaNet/attention/QSA,
+PLE overlap, int8 KV, MTP/vision, shared-owner completion integration, model
+quality and matched performance. Operator batching and asynchronous enqueue are
+not a measured reactive speedup or complete-model inference.
+
 ## Complete index and typed Qwen MLX configuration — 2026-10-02
 
 The C17 weight library now opens a complete Safetensors index, pins its directory

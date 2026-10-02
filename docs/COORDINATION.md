@@ -1,5 +1,23 @@
 # DS4 / synapse-lie coordination
 
+## DGX Spark grouped-expert window completed — 2026-10-02
+
+Under the dedicated `.158` assignment, 24 sequential native arms independently
+acquired the same own lease EX|NB, with fresh host/GPU/client/memory/thermal
+admission. Twenty-three exit 0; the first original-weight comparison exits 2 on a
+test-oracle cancellation criterion and is retained. The corrected oracle passes
+without production-kernel changes. Read-only model payload access is limited to
+nine selected expert matrices (9216000 bytes per original arm). There is no
+full model load or performance campaign.
+
+Postflight at **09:50:06.110364 UTC** verifies all 48 recorded supervisor/child
+identities absent, three 110-file source capsules unchanged and the same lease
+free. All 99 collected evidence files verify by hash. TensorFold's observed
+PID/start identity remains the admitted reference. GPU/platform peaks are
+46/57.9 C, with the documented ACPI limitation. No foreign termination, install,
+tuning, deployment or `.157` action. See the
+[MoE receipt](benchmarks/2026-10-02/dgx-experts/verification.json).
+
 ## DGX Spark index/config window completed — 2026-10-02
 
 Seven sequential native CPU arms under the dedicated `.158` assignment built

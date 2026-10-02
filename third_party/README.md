@@ -29,6 +29,13 @@ The config field meanings/default seed are informed by the audited `Config.read`
 `tests/fixtures/qwen-mlx-config.json` contains reserialized factual metadata from
 the existing read-only snapshot, whose identity is in [the config contract](../docs/QWEN-MLX-CONFIG.md).
 Future numerical ports must retain applicable ancestry notices too.
+The grouped-expert port additionally derives `src/expert4.c` byte packing from
+the pinned `experts.py`, and retains numerical helpers/decode/prefill kernels
+from `experts.cuh`, `experts.cu` and `experts_prefill.cu`. The C ABI replaces
+ATen launchers and adds bounds and an asynchronous invalid-expert fault guard.
+Every original source hash and retained notice is recorded in the audit.
+The independent scalar CUDA oracle is first-party test code, not a CPU model
+executor or an imported upstream reference implementation.
 The external Vontra model remains under its own Qwen Community License terms;
 container/NVIDIA dependencies retain their terms. See
 [the extraction audit](../docs/TENSORFOLD-EXTRACTION.md).

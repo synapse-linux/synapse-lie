@@ -16,6 +16,13 @@ bounded buffer spans and an opaque caller-owned stream. `enqueue` success means
 submission, requiring an event or stream drain before buffer reuse. It does not
 change the executor's completed-call semantics. C17 validation is independently
 available without CUDA; CUDA/C++ types stay inside the selected numerical port.
+The additive [grouped-expert ABI 1](CUDA-EXPERTS.md) follows the same ownership
+rule, with explicit preparation on the current device, caller-owned picks and
+private plan scratch reused for gate/up and down. `counts[2]` is a device fault
+flag that must be checked after completion before any output is published.
+An enqueue return cannot replace that check or authorize early buffer reuse.
+Explicit affine plane bindings support rank-three expert weights; the earlier
+rank-two binding contract is unchanged.
 
 The adapter delegates to Gufo Model/Session. **This is permitted for bootstrap,
 not proof of an autonomous LIE backend.** [BACKEND.md](BACKEND.md) defines the

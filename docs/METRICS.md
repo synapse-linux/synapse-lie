@@ -10,6 +10,12 @@ sanitizer findings, not PP/TG throughput, model tokens or a reactive speedup.
 Checkpoint `index_bytes`/`header_bytes` describe metadata I/O; `payload_bytes`
 is the declared tensor extent, not bytes loaded or resident model memory.
 Qwen configuration fields do not become advertised inference capabilities.
+The [MoE qualification](CUDA-EXPERTS.md) records original-weight operator
+comparisons separately from synthetic cases. Pair count means selected
+token/expert pairs; it is not a generated-token counter. The reported maximum
+absolute errors and FP64 roundoff-bound ratio are test diagnostics, not model
+quality scores. Source payload bytes, GPU residency and checkpoint size remain
+distinct. No operator enqueue latency is published as completed PP/TG time.
 
 This is a C registry and an Actuator v3 JSON shape, not a JVM or a full Spring
 implementation. The official Actuator reference and Micrometer timer source

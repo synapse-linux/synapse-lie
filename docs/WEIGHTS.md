@@ -82,6 +82,14 @@ contiguous staging. It checks all three source identities again at completion.
 The loader preserves every quantized nibble and BF16 bit; no new quantization,
 floating-point conversion or CPU model forward is performed.
 
+The additive `lie_affine4_bind_plane`/`lie_weight_index_affine4_plane` APIs
+select one rank-three expert matrix explicitly. They also accept rank-two
+plane zero; ordinary rank-two bindings still reject rank-three input.
+`lie_expert4_pack` provides the distinct interleaved group32 layout used by
+[grouped MoE CUDA operators](CUDA-EXPERTS.md), without dense-fragment padding.
+These operators now have selected original-weight GPU coverage; nine matrices
+from layer-zero experts 0/511/shared require 9216000 raw payload bytes per arm.
+
 `lie_affine4_plan` gives explicit capacities/offsets before allocation. Packed
 fragment output matches TensorFold's group32 `qmm.py` layout:
 
@@ -115,7 +123,7 @@ next-chunk read-ahead. The [source comparison](TENSORFOLD-EXTRACTION.md#ple-io-o
 records that distinction; neither behavior is KV-cache persistence.
 
 Index/config parsing and aggregate metadata/file bounds are now implemented.
-Pending: tokenizer and dense/expert graph mapping, original-weight numerical
+Pending: tokenizer and complete dense/expert graph mapping, broader original-weight
 operator parity, async PLE row gathering/dedup/coalescing, the remaining model
 graph and MTP/vision execution. Metadata checks do not establish complete
 weight-content identity.
@@ -139,8 +147,12 @@ and earlier-shard mutation, sidecar reads, aggregate header-budget refusal befor
 oversized I/O, and FD cleanup across failures. `qwen-mlx-config-cpu` checks typed
 geometry and strict/duplicate JSON behavior with unchanged output on failure.
 
-The latest Debug and ASan/UBSan CTest pass **7/7 on x86 and ARM64**, with leak
-detection. The [tracked index/config receipt](benchmarks/2026-10-02/dgx-index/verification.json)
+The latest Debug and ASan/UBSan CTest pass **8/8 on x86 and ARM64**, with leak
+detection. The new expert fixture covers 30 packing geometries and scalar CUDA
+contract checks; explicit plane reads also extend `weights-synthetic`.
+The [MoE receipt](benchmarks/2026-10-02/dgx-experts/verification.json) separates
+those CPU fixtures from GPU comparisons. The earlier
+[tracked index/config receipt](benchmarks/2026-10-02/dgx-index/verification.json)
 records both fixtures and the separate native metadata-only checkpoint probe.
 Earlier Debug and ASan/UBSan checks were local CPU fixtures under the fork's explicit
 exception and thermal guard, with at most two build jobs. Actual command exits

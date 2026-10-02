@@ -15,6 +15,11 @@ packing without requantization. The C reader and [Qwen configuration mapping](do
 now open all 3747 tensors in the actual 22-shard checkpoint on `.158`, reading
 metadata only. The opt-in [CUDA affine32 operators](docs/CUDA-QMM.md)
 now pass native GB10 numerical and memory/race checks behind a C ABI.
+The [grouped MoE projections](docs/CUDA-EXPERTS.md) also pass synthetic and
+selected original-weight GPU checks for gate/up and down, with C17 expert-plane
+reads/packing and a reusable GPU grouping plan. This includes batch/C1 row
+invariance and memory/race checks; it does not yet include the full router or
+model graph.
 LIE has no CUDA model executor yet, and no Spark
 performance parity has been measured.
 

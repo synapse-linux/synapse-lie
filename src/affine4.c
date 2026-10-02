@@ -11,6 +11,7 @@ struct lie_affine4 {
     lie_weight_file *files[3];
     size_t indices[3];
     uint32_t rows, columns;
+    uint64_t first_row;
 };
 static lie_status fail(lie_error *e, lie_status s, const char *message) {
     if (e) snprintf(e->message,sizeof(e->message),"%s",message);
@@ -29,23 +30,34 @@ lie_status lie_affine4_plan(uint32_t n, uint32_t k, int frag,
                               (size_t)(words+params),(size_t)(words+2*params)};
     return LIE_OK;
 }
-lie_status lie_affine4_bind(lie_weight_file *wf, size_t wi,
+static lie_status bind_matrix(lie_weight_file *wf, size_t wi,
                            lie_weight_file *sf, size_t si,
                            lie_weight_file *bf, size_t bi,
-                           lie_affine4 **out, lie_error *e) {
+                           uint32_t plane,int allow_plane,lie_affine4 **out, lie_error *e) {
     if (!out || *out) return fail(e,LIE_INVALID,"Expected an empty affine4 handle");
     const lie_weight_info *w=lie_weight_at(wf,wi), *s=lie_weight_at(sf,si), *b=lie_weight_at(bf,bi);
+    unsigned axis=w && w->rank==3?1:0;
     if (!w || !s || !b || w->dtype!=LIE_WEIGHT_U32 || s->dtype!=LIE_WEIGHT_BF16 || b->dtype!=LIE_WEIGHT_BF16 ||
-        w->rank!=2 || s->rank!=2 || b->rank!=2 || !w->shape[0] || !w->shape[1] ||
-        w->shape[0]>UINT32_MAX-127 || w->shape[1]>UINT32_MAX/8 || w->shape[1]%4 ||
-        s->shape[0]!=w->shape[0] || b->shape[0]!=w->shape[0] ||
-        s->shape[1]!=w->shape[1]/4 || b->shape[1]!=s->shape[1])
+        (w->rank!=2 && !(allow_plane && w->rank==3)) || s->rank!=w->rank || b->rank!=w->rank ||
+        (axis && (w->shape[0]>UINT32_MAX || plane>=w->shape[0] || s->shape[0]!=w->shape[0] || b->shape[0]!=w->shape[0])) ||
+        (!axis && plane) || !w->shape[axis] || !w->shape[axis+1] ||
+        w->shape[axis]>UINT32_MAX-127 || w->shape[axis+1]>UINT32_MAX/8 || w->shape[axis+1]%4 ||
+        s->shape[axis]!=w->shape[axis] || b->shape[axis]!=w->shape[axis] ||
+        s->shape[axis+1]!=w->shape[axis+1]/4 || b->shape[axis+1]!=s->shape[axis+1])
         return fail(e,LIE_INVALID,"Expected U32[N,K/8] and BF16[N,K/32] scales and biases");
     lie_affine4 *a=malloc(sizeof(*a));
     if (!a) return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate affine4 binding");
-    *a=(lie_affine4){{wf,sf,bf},{wi,si,bi},(uint32_t)w->shape[0],(uint32_t)w->shape[1]*8};
+    *a=(lie_affine4){{wf,sf,bf},{wi,si,bi},(uint32_t)w->shape[axis],(uint32_t)w->shape[axis+1]*8,(uint64_t)plane*w->shape[axis]};
     *out=a;
     return LIE_OK;
+}
+lie_status lie_affine4_bind(lie_weight_file *wf,size_t wi,lie_weight_file *sf,size_t si,
+                           lie_weight_file *bf,size_t bi,lie_affine4 **out,lie_error *e) {
+    return bind_matrix(wf,wi,sf,si,bf,bi,0,0,out,e);
+}
+lie_status lie_affine4_bind_plane(lie_weight_file *wf,size_t wi,lie_weight_file *sf,size_t si,
+                                 lie_weight_file *bf,size_t bi,uint32_t plane,lie_affine4 **out,lie_error *e) {
+    return bind_matrix(wf,wi,sf,si,bf,bi,plane,1,out,e);
 }
 void lie_affine4_close(lie_affine4 **a) { if (a) { free(*a); *a=NULL; } }
 uint32_t lie_affine4_rows(const lie_affine4 *a) { return a?a->rows:0; }
@@ -61,7 +73,7 @@ lie_status lie_affine4_read_rows(const lie_affine4 *a, uint32_t first, uint32_t 
     const size_t offsets[]={0,layout.scales_offset,layout.biases_offset};
     for (unsigned i=0;i<3;++i) {
         size_t row=a->columns/(i?16:2);
-        status=lie_weight_read(a->files[i],a->indices[i],(uint64_t)first*row,
+        status=lie_weight_read(a->files[i],a->indices[i],(a->first_row+first)*row,
                                (unsigned char *)out+offsets[i],(size_t)count*row,e);
         if (status!=LIE_OK) return status;
     }

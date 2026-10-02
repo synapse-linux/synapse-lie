@@ -9,6 +9,12 @@ its temporary group sums and outputs remain caller-owned until stream completion
 The checkpoint index and typed model configuration likewise describe immutable
 inputs; file stat checks and metadata hashes do not supply stable whole-weight
 identity for persisted prefix-state compatibility.
+The [grouped-expert plan](CUDA-EXPERTS.md) and packed expert weights are likewise
+temporary dispatch scratch and immutable model input, respectively. Neither
+belongs in a prefix checkpoint. The owner must retain picks, members, items,
+counts, rank/hist and numerical buffers through completion/fault inspection;
+cancellation cannot free an in-flight plan. No model-state or MTP rollback
+capability is added by this operator port.
 
 RAM prefix retention is **enabled by default**, with a lazy 4 GiB budget shared
 by consumers of each core instance. HTTP and `synapse-lie-bench --suite core`

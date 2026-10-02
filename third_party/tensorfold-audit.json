@@ -61,7 +61,9 @@
         "src/tensorfold/families/qwen4_exp/cuda/state.py": "adeb3f1a1dc1b914c6216ba8e1f7959e1d30377b61a2b2af1b64cc23a294410f",
         "src/tensorfold/families/qwen4_exp/cuda/weights.py": "e31f56355470b501076130b7f885969dd228c12aeebe19acde7bbfeb8a088695",
         "src/tensorfold/families/qwen4_exp/host_table.py": "e1260d46312d65aea7196e46cf87da0b1f28dc26ab0881c72a405851aeb0e4b6",
-        "src/tensorfold/families/qwen4_exp/ssd_table.py": "b3fabaee9cdfbb6ce5d69bf216f63afe98ae54abc88b222a0c8f1312dd6af45e"
+        "src/tensorfold/families/qwen4_exp/ssd_table.py": "b3fabaee9cdfbb6ce5d69bf216f63afe98ae54abc88b222a0c8f1312dd6af45e",
+        "src/tensorfold/cuda/experts.cuh": "8de734885943e6f547feae4796aa1d7bdacf119494c99c776e4d0cc165d1fec0",
+        "src/tensorfold/cuda/experts_prefill.cu": "b5457cbdd750edd93381eea8f5a09eef5a2882596525e6cf0850e17af615e3c3"
       }
     },
     {
@@ -148,9 +150,42 @@
       "source_sha256": "d4ce2f2ae6ed9b9e247a1edfc5dfbada77617c60aa02977d60b47317c0191810",
       "scope": "Shape-only split-K and row-tile policy; C17 bounds and lifetime contract are LIE-owned",
       "notice": "third_party/TensorFold-LICENSE"
+    },
+    {
+      "target": "src/expert4.c",
+      "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+      "source_path": "src/tensorfold/cuda/experts.py",
+      "source_sha256": "bd232e38fcc85f1ff279f234074fb82d6501d96703d1fe748823be1614e04df6",
+      "scope": "Group32 expert word permutation and interleaved parameters; C17 byte staging only",
+      "notice": "third_party/TensorFold-LICENSE"
+    },
+    {
+      "target": "kernels/cuda/experts.cuh",
+      "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+      "source_path": "src/tensorfold/cuda/experts.cuh",
+      "source_sha256": "8de734885943e6f547feae4796aa1d7bdacf119494c99c776e4d0cc165d1fec0",
+      "scope": "Numerical helpers retained with provenance notice",
+      "notice": "third_party/TensorFold-LICENSE"
+    },
+    {
+      "target": "kernels/cuda/experts.cu",
+      "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+      "source_path": "src/tensorfold/cuda/experts.cu",
+      "source_sha256": "d59f7a410794a8a58ef9c7ebb4ba392dac2d4dffaed5d2ece83f872793f8530c",
+      "scope": "Decode numerical kernels and grouped GPU plan; ATen launcher replaced by C ABI, invalid expert IDs fault the plan",
+      "notice": "third_party/TensorFold-LICENSE"
+    },
+    {
+      "target": "kernels/cuda/experts_prefill.cu",
+      "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+      "source_path": "src/tensorfold/cuda/experts_prefill.cu",
+      "source_sha256": "b5457cbdd750edd93381eea8f5a09eef5a2882596525e6cf0850e17af615e3c3",
+      "scope": "Prefill numerical kernels retained; ATen launcher replaced by C ABI and asynchronous plan-fault guard",
+      "notice": "third_party/TensorFold-LICENSE"
     }
   ],
   "runtime_copy_scope": "Opt-in CUDA numerical library only; no TensorFold serving runtime",
-  "gpu_execution_scope": "Synthetic GB10 affine32 operator qualification; no model weights/inference/performance",
-  "verification": "docs/benchmarks/2026-10-02/dgx-cuda/verification.json"
+  "gpu_execution_scope": "Synthetic GB10 dense and grouped-expert operators plus selected original-weight MoE projections; not full-model inference/performance",
+  "verification": "docs/benchmarks/2026-10-02/dgx-cuda/verification.json",
+  "expert_verification": "docs/benchmarks/2026-10-02/dgx-experts/verification.json"
 }

@@ -398,7 +398,7 @@ lie_status lie_weight_index_read(const lie_weight_index *idx,size_t i,uint64_t o
     const index_entry *entry=&idx->entries[i];
     return lie_weight_read(idx->shards[entry->shard].file,entry->tensor_index,offset,out,bytes,e);
 }
-lie_status lie_weight_index_affine4(const lie_weight_index *idx,const char *stem,lie_affine4 **out,lie_error *e) {
+static lie_status index_affine(const lie_weight_index *idx,const char *stem,uint32_t plane,int batch,lie_affine4 **out,lie_error *e) {
     if (!idx || !stem || !*stem || !out || *out) return fail(e,LIE_INVALID,"Expected tensor stem and empty affine binding");
     const char *suffix[]={".weight",".scales",".biases"};
     lie_weight_file *files[3];size_t slots[3];
@@ -410,7 +410,14 @@ lie_status lie_weight_index_affine4(const lie_weight_index *idx,const char *stem
         if (at==SIZE_MAX) return fail(e,LIE_INVALID,"Affine tensor is absent from checkpoint index");
         files[i]=idx->shards[idx->entries[at].shard].file;slots[i]=idx->entries[at].tensor_index;
     }
-    return lie_affine4_bind(files[0],slots[0],files[1],slots[1],files[2],slots[2],out,e);
+    return batch?lie_affine4_bind_plane(files[0],slots[0],files[1],slots[1],files[2],slots[2],plane,out,e):
+        lie_affine4_bind(files[0],slots[0],files[1],slots[1],files[2],slots[2],out,e);
+}
+lie_status lie_weight_index_affine4(const lie_weight_index *idx,const char *stem,lie_affine4 **out,lie_error *e) {
+    return index_affine(idx,stem,0,0,out,e);
+}
+lie_status lie_weight_index_affine4_plane(const lie_weight_index *idx,const char *stem,uint32_t plane,lie_affine4 **out,lie_error *e) {
+    return index_affine(idx,stem,plane,1,out,e);
 }
 lie_status lie_weight_index_metadata(const lie_weight_index *idx,const char *name,
                                     void *out,size_t capacity,size_t *bytes,lie_error *e) {

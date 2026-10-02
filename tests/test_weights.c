@@ -216,8 +216,23 @@ static void packing(void) {
     assert(lie_affine4_plan(1,32,2,&plan,&error)==LIE_INVALID);
     puts("24 affine32 fragment shapes, inverse nibble identity, BF16 bits and bounds: PASS");
 }
+static void planes(void) {
+    unsigned char raw[192],params[24],out[80];
+    for (unsigned i=0;i<sizeof(raw);++i) raw[i]=(unsigned char)i;
+    for (unsigned i=0;i<sizeof(params);++i) params[i]=(unsigned char)(i+100);
+    fixture files[]={make("{\"t\":{\"dtype\":\"U32\",\"shape\":[2,3,8],\"data_offsets\":[0,192]}}",raw,192),
+        make("{\"t\":{\"dtype\":\"BF16\",\"shape\":[2,3,2],\"data_offsets\":[0,24]}}",params,24)};
+    lie_weight_file *w=open_fixture(&files[0]),*s=open_fixture(&files[1]);lie_affine4 *a=NULL;
+    assert(lie_affine4_bind(w,0,s,0,s,0,&a,&error)==LIE_INVALID && !a);
+    assert(lie_affine4_bind_plane(w,0,s,0,s,0,2,&a,&error)==LIE_INVALID && !a);
+    assert(lie_affine4_bind_plane(w,0,s,0,s,0,1,&a,&error)==LIE_OK);
+    assert(lie_affine4_rows(a)==3 && lie_affine4_columns(a)==64);
+    assert(lie_affine4_read_rows(a,1,2,out,sizeof(out),&error)==LIE_OK);
+    assert(!memcmp(out,raw+128,64) && !memcmp(out+64,params+16,8) && !memcmp(out+72,params+16,8));
+    lie_affine4_close(&a);lie_weight_close(&w);lie_weight_close(&s);drop(&files[0]);drop(&files[1]);
+}
 int main(void) {
-    headers(); io(); rows(); packing();
+    headers(); io(); rows(); packing();planes();
     puts("C17 weight loading/packing: PASS (NOT-INFERENCE)");
     return 0;
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Lease/observe an owned Spark build or synthetic operator process group.
+"""Lease/observe an owned Spark build or bounded CUDA operator process group.
 
 The operator dedicated .158 to this worktree. Existing TensorFold is observed,
 never signalled. Reference coexistence excludes clean performance evidence.
@@ -163,7 +163,7 @@ def main():
     stop_signal = None
     started = time.monotonic()
     record = {'argv': argv, 'cwd': os.getcwd(), 'supervisor': identity(os.getpid()), 'started_ns': time.time_ns(),
-              'memory_budget_mib': args.memory_budget_mib, 'scope': 'Build or synthetic operators; reference coexistence; NOT PERFORMANCE'}
+              'memory_budget_mib': args.memory_budget_mib, 'scope': 'Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE'}
     def interrupt(signum, _frame):
         nonlocal stop_signal
         stop_signal = signum

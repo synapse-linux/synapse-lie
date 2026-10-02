@@ -4,7 +4,8 @@
 LIE checkpoint `07427b1`. This slice prepares target checks, a metadata inspector
 and the [TensorFold execution extraction](TENSORFOLD-EXTRACTION.md). The next
 slice adds [C17 shard reads and affine4 packing](WEIGHTS.md), followed by
-[native GB10 affine32 operator qualification](CUDA-QMM.md). It does not
+[native GB10 affine32 operator qualification](CUDA-QMM.md) and
+[grouped MoE projections](CUDA-EXPERTS.md). It does not
 provide a CUDA model executor. Source remains in persistent linked worktree
 and isolated remote source capsules.
 
@@ -135,9 +136,10 @@ not block offline development or properly admitted target work. Shared-core API
 integration still needs compatible contracts and isolated changes.
 
 The same-format index/shard reader, typed Qwen configuration, affine32 host
-staging/packing and first CUDA primitive are implemented. The native metadata
-probe accepts all 3747 tensors in the real 22-shard snapshot; numerical coverage
-is still synthetic. Dense/expert model binding and original-weight/full-model execution remain,
+staging/packing and dense/grouped-expert CUDA primitives are implemented. The
+native metadata probe accepts all 3747 tensors in the real 22-shard snapshot;
+MoE gate/up/down also pass selected original-weight operator tests. Complete
+dense/expert graph binding and full-model execution remain,
 as described in [the extraction order](TENSORFOLD-EXTRACTION.md#implementation-order-and-acceptance).
 The full recipe performance target additionally requires PLE overlap, long-context
 selection, KV quantization, MTP and concurrent verification.

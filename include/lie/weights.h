@@ -46,6 +46,10 @@ lie_status lie_affine4_bind(lie_weight_file *words, size_t wi,
                            lie_weight_file *scales, size_t si,
                            lie_weight_file *biases, size_t bi,
                            lie_affine4 **out, lie_error *);
+/* Explicit matrix view of rank-3 [E,N,K/8] expert tensors (rank-2 permits only
+ * plane 0). No payload read; the resulting binding borrows the three shards. */
+lie_status lie_affine4_bind_plane(lie_weight_file *,size_t,lie_weight_file *,size_t,
+                                 lie_weight_file *,size_t,uint32_t plane,lie_affine4 **,lie_error *);
 void lie_affine4_close(lie_affine4 **);
 uint32_t lie_affine4_rows(const lie_affine4 *);
 uint32_t lie_affine4_columns(const lie_affine4 *);
@@ -89,10 +93,18 @@ lie_status lie_weight_index_read(const lie_weight_index *, size_t, uint64_t offs
 /* Resolve stem.weight, stem.scales and stem.biases across indexed shards. */
 lie_status lie_weight_index_affine4(const lie_weight_index *, const char *stem,
                                    lie_affine4 **, lie_error *);
+lie_status lie_weight_index_affine4_plane(const lie_weight_index *,const char *stem,
+                                         uint32_t plane,lie_affine4 **,lie_error *);
 /* Read a bounded JSON sidecar relative to the pinned directory. No path
  * separators, max 1 MiB. Missing files are errors; no silent defaults. */
 lie_status lie_weight_index_metadata(const lie_weight_index *,const char *name,
                                     void *,size_t capacity,size_t *bytes,lie_error *);
+/* Group32 expert layout [N/32,K/32,M,160] U32, M=1 or 2. Packing writes only
+ * the selected matrix slot; caller fills every slot before device upload.
+ * N/K must be multiples of 32. No dequantization or floating-point conversion. */
+lie_status lie_expert4_bytes(uint32_t n,uint32_t k,uint32_t matrices,size_t *,lie_error *);
+lie_status lie_expert4_pack(uint32_t n,uint32_t k,uint32_t matrices,uint32_t slot,
+                           const void *,size_t,void *,size_t,lie_error *);
 #ifdef __cplusplus
 }
 #endif
