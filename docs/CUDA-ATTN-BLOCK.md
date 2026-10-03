@@ -37,7 +37,7 @@ entire destination. Final FD identity checks follow reads.
 ## Submission, errors and cache ownership
 
 `lie_cuda_attn_block_validate` checks all stage ABIs, extents, dimensions, streams,
-explicit pointer connections and pairwise disjointness of 45 canonical spans.
+explicit pointer connections and pairwise disjointness of 46 canonical spans.
 It validates the entire composition before any work is submitted. Both
 projections use the same PP/TG mode, row count and borrowed non-default stream.
 Cache capacity and context can address up to 1M slots; this does not extend the
@@ -53,6 +53,17 @@ model's positional quality or establish a 1M full-model memory fit.
 6. Output gate and group32 sums.
 7. Guarded affine4 output projection, reusing gate sums.
 8. Candidate status aggregation and output-finiteness check.
+
+`tile_rows=0` retains the full-window path. A value from one through
+`min(256, rows)` bounds stages 3–5; their scratch is reused in stream order.
+The two-word `tile_control` contains the current tile's device position and a
+sticky fault mask. Each tile accumulates the preceding tile's status before
+reusing scratch, including a short final tile. It pools only newly complete
+index blocks, retaining earlier committed blocks. Preparation and both
+projections remain wide. The gate consumes the accumulated status, so an early
+fault cannot disappear when later tiles overwrite row status. All spans remain
+borrowed through completion; tiling neither publishes state nor waits on the
+host. The text graph selects 256-row tiles automatically above that size.
 
 `enqueue_summed` also reuses the input sums from an upstream HC/readout stage.
 It must receive sums computed from exactly those BF16 input rows. The output

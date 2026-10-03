@@ -88,24 +88,30 @@ static lie_status attention(lie_qwen_graph_build *b,uint32_t layer,const lie_cud
         a->prep.q_scale=sub(w->branch.parameters,l->q_offset,p.q_scale);a->prep.k_scale=sub(w->branch.parameters,l->k_offset,p.k_scale);
         a->prep.i_scale=sub(w->branch.parameters,l->iq_offset,p.i_scale);a->prep.inv_freq=sub(w->branch.parameters,l->inv_offset,p.inv_freq);
     }
-    a->index=(lie_cuda_qsa_score_args){.abi_version=1,.struct_bytes=sizeof(a->index),.rows=b->rows,.capacity=b->capacity,.context=b->context,.budget=c->index_budget,.epsilon=(float)c->rms_epsilon,.stream=b->stream,
-        .position=a->prep.position,.keys=a->prep.index_keys,.queries=a->prep.iq,.inv_freq=a->prep.inv_freq};
+    /* The full QKV projection and cache append stay wide. Only QSA scores,
+     * selection and attention partials reuse a 256-row arena, as upstream. */
+    uint32_t tile=b->rows>256?256:b->rows;
+    lie_cuda_span position=a->prep.position;
+    if(tile<b->rows) { a->tile_rows=tile;a->tile_control=take(b,8);position=(lie_cuda_span){a->tile_control.data,4}; }
+    a->index=(lie_cuda_qsa_score_args){.abi_version=1,.struct_bytes=sizeof(a->index),.rows=tile,.capacity=b->capacity,.context=b->context,.budget=c->index_budget,.epsilon=(float)c->rms_epsilon,.stream=b->stream,
+        .position=position,.keys=a->prep.index_keys,.queries=a->prep.iq,.inv_freq=a->prep.inv_freq};
     lie_cuda_qsa_score_sizes q;TRY(lie_cuda_qsa_score_layout(&a->index,&q,e));
     if(b->state.layers)a->index.pooled=b->state.layers[layer].pooled;
     if(w)a->index.scale=sub(w->branch.parameters,h->attention_layout.ik_offset,q.scale);
     a->index.scores=take(b,q.scores);a->index.pool_status=take(b,q.pool_status);a->index.row_status=take(b,q.row_status);
-    a->selection=(lie_cuda_qsa_select_args){.abi_version=1,.struct_bytes=sizeof(a->selection),.rows=b->rows,.capacity=b->capacity,.context=b->context,.budget=c->index_budget,.ratio=c->index_ratio,.stream=b->stream,.position=a->prep.position,.scores=a->index.scores};
+    a->selection=(lie_cuda_qsa_select_args){.abi_version=1,.struct_bytes=sizeof(a->selection),.rows=tile,.capacity=b->capacity,.context=b->context,.budget=c->index_budget,.ratio=c->index_ratio,.stream=b->stream,.position=position,.scores=a->index.scores};
     lie_cuda_qsa_select_sizes ss;TRY(lie_cuda_qsa_select_layout(&a->selection,&ss,e));
 #define S(name) a->selection.name=take(b,ss.name)
     S(ids);S(counts);S(sparse);S(status);
 #undef S
-    a->attention=(lie_cuda_attention_args){.abi_version=1,.struct_bytes=sizeof(a->attention),.rows=b->rows,.capacity=b->capacity,.context=b->context,.bits=b->bits,.stream=b->stream,
-        .position=a->prep.position,.q=a->prep.q,.k=a->prep.k,.v=a->prep.v,.k_scales=a->prep.k_scales,.v_scales=a->prep.v_scales,.ids=a->selection.ids,.counts=a->selection.counts,.sparse=a->selection.sparse,.prep_status=a->prep.status,.selection_status=a->selection.status};
+    a->attention=(lie_cuda_attention_args){.abi_version=1,.struct_bytes=sizeof(a->attention),.rows=tile,.capacity=b->capacity,.context=b->context,.bits=b->bits,.stream=b->stream,
+        .position=position,.q=a->prep.q,.k=a->prep.k,.v=a->prep.v,.k_scales=a->prep.k_scales,.v_scales=a->prep.v_scales,.ids=a->selection.ids,.counts=a->selection.counts,.sparse=a->selection.sparse,.prep_status=a->prep.status,.selection_status=a->selection.status};
     lie_cuda_attention_sizes t;TRY(lie_cuda_attention_layout(&a->attention,&t,e));
 #define A(name) a->attention.name=take(b,t.name)
-    A(partial_o);A(partial_m);A(partial_l);A(out);A(plan_status);A(chunk_status);A(status);
+    A(partial_o);A(partial_m);A(partial_l);A(plan_status);A(chunk_status);A(status);
+    a->attention.out=take(b,(uint64_t)b->rows*6144*2);
 #undef A
-    a->gate=(lie_cuda_attn_gate_args){.abi_version=1,.struct_bytes=sizeof(a->gate),.rows=b->rows,.stream=b->stream,.input=a->attention.out,.projected=a->prep.projected,.upstream_status=a->attention.status};
+    a->gate=(lie_cuda_attn_gate_args){.abi_version=1,.struct_bytes=sizeof(a->gate),.rows=b->rows,.stream=b->stream,.input=a->attention.out,.projected=a->prep.projected,.upstream_status=a->tile_rows?(lie_cuda_span){a->tile_control.data?(char*)a->tile_control.data+4:NULL,4}:a->attention.status};
     lie_cuda_attn_gate_sizes g;TRY(lie_cuda_attn_gate_layout(&a->gate,&g,e));a->gate.out=take(b,g.out);a->gate.sums=take(b,g.sums);a->gate.status=take(b,g.status);
     a->input=projection(b,13952,c->hidden,w?&w->branch.input:NULL,input,sums,a->prep.projected);
     a->output=projection(b,c->hidden,6144,w?&w->branch.output:NULL,a->gate.out,a->gate.sums,take(b,(uint64_t)b->rows*c->hidden*2));

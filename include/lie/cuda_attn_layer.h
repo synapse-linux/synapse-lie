@@ -20,7 +20,7 @@ typedef struct {
  * injection/common geometry, mode, epsilon and stream. Attention input consumes
  * first HC mixed/sums; MoE consumes second HC mixed and defers combination.
  * Input residual and committed cache prefix are immutable; append/cache/output
- * are candidates. All other used spans (96 canonical) must be disjoint.
+ * are candidates. All other used spans (97 canonical) must be disjoint.
  * Status is aligned U32[1]; output_pss F32[rows,dims/256,streams]. */
 lie_status lie_cuda_attn_layer_validate(const lie_cuda_attn_layer_args *,lie_error *);
 /* C17 submission: copy/PSS -> HC -> attention -> guarded residual/PSS ->

@@ -109,7 +109,7 @@ bindings borrow the pinned index and preserve affine4 quantization.
 
 The additive [complete attention-layer ABI 1](CUDA-ATTN-LAYER.md) connects
 HC, the projected attention branch and deferred MoE through one C17 submission
-contract. It validates 96 canonical spans and the current device before enqueue.
+contract. It validates 97 canonical spans and the current device before enqueue.
 Reusable guards extend HC readout, qmm explicit partials and deferred MoE; they
 do not alter executor capabilities or imply completed-call semantics.
 
@@ -119,6 +119,11 @@ check from C17. Its scalar status is valid only after device completion; it
 adds no executor capability. A guarded qmm entry suppresses operand reads and
 output writes on a nonzero immutable device status. The weight-binding handle
 borrows the index and requires an explicit checkpoint norm convention.
+Its internal descriptor now includes `tile_rows` and `tile_control` for bounded
+QSA/attention scratch. Zero selects the prior full-window behavior. The exact
+`struct_bytes` check rejects descriptors built against the old layout; rebuild
+all composed block/layer callers together. Executor ABI and persisted state
+formats are unchanged.
 
 The DGX Spark fork makes no executor ABI change. The additive
 [`lie_weights` input API](WEIGHTS.md) owns bounded shard metadata/FD reads and

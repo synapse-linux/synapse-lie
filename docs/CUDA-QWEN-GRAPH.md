@@ -30,8 +30,12 @@ own regions. Additional 16-byte alignment between regions means these three
 lengths need not sum to the total. Weights, session state, host I/O staging and
 CUDA/allocator overhead are excluded. The generic head builder conservatively
 reserves unused HC input/partial-sum scratch before aliasing the persistent
-producer outputs. Attention scratch currently spans the full window; the
-reference's 256-row tiling remains performance and memory work.
+producer outputs. Attention windows above 256 rows reuse a 256-row QSA score,
+selection and attention-partial arena. QKV preparation, cache append, output
+gating and both projections retain the full window. The planner includes the
+two-word device position/fault control and the full attention output. This
+follows the pinned reference's bounded attention workspace without adding a
+host wait or changing accepted-state publication.
 
 Creation requires every text weight group resident and ready. It checks the
 workspace budget before allocating metadata/resources, pins the weight store,

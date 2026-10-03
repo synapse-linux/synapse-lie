@@ -1,5 +1,23 @@
 # DS4 / synapse-lie coordination
 
+## Original 8K/128K attention comparison and reference thermal stop — 2026-10-03
+
+All four LIE arms pass under the authorized exclusive model window, with
+identical before/after output IDs. The pinned TensorFold container is restored
+healthy with configuration/image unchanged: PID 114358/start 69887139. At
+1791002473977665740 ns, postflight verifies 33 owned identities absent, the same
+lease free and 101 collected files by hash.
+
+A subsequent independently leased HTTP reference completes 8K with identical
+raw output IDs. During its 128K request, ACPI temp1/temp6 reaches85.2 C against
+the existing 85 C limit (GPU 72 C). The supervisor retires only its own client,
+exit 125/child signal 15; the reference subsequently becomes healthy/idle with
+zero requests running. At 1791002722387508393 ns, postflight verifies the client
+and supervisor absent and the lease free; 18 collected files verify. The
+incomplete reference supplies no 128K comparative performance result. No limit,
+service configuration, dependency or host tuning is changed. See the
+[results and receipts](DGX-ATTENTION-TILES.md).
+
 ## Authorized original-model window completed — 2026-10-03
 
 The pinned TensorFold container was stopped for the original LIE text AR smoke

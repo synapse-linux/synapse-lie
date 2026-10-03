@@ -1,5 +1,18 @@
 # synapse-lie — Local Inference Engine
 
+The original model now completes matched LIE before/after runs at **8K and
+128K physical input tokens**, with all 32 output IDs unchanged. Bounded
+attention scratch saves **673.7 MiB per session** at capacity262144/chunk2048.
+Prefill-to-sample is 7.801 → 7.623 s at 8K and 141.703 → 143.475 s at 128K:
+one observation per arm, with no established prefill speedup. See the
+[complete results](docs/DGX-ATTENTION-TILES.md). MTP and vision belong to another
+fork; native CUDA batching and shared-client integration remain this branch's
+next engine work.
+The exploratory 8K TensorFold reference returns the same raw IDs but takes
+3.154 s prefill and reaches 34.76 inter-output token/s with drafts off: LIE's
+performance target is not met. Its 128K reference client was stopped at the
+existing ACPI thermal limit; the service returned healthy/idle.
+
 The owned C17/CUDA path now executes the **original 48-layer model** on `.158`.
 The first 34-token prompt / 32-token greedy output agrees with the acquired
 TensorFold reference on every output ID. LIE measured 0.493 s prefill-to-sample
@@ -34,8 +47,8 @@ accepts physical token files, plans memory without loading weights, runs bounded
 C1/concurrent AR and records exact IDs plus separate loading/prefill-to-sample/
 output timings in JSONL. Native 40/40 Debug/ASan suites and synthetic GPU
 memcheck/initcheck pass. Original metadata plans cover 128K and 258000-token
-inputs; the short original-model smoke now passes, while long-context execution
-and matched performance remain unqualified.
+inputs. Original execution now passes through 128K on a controlled repetitive
+prompt; long-context quality and repeated matched performance remain unqualified.
 
 The optimized `dgx-spark-cuda-release` preset now passes focused native CPU,
 synthetic GPU and memcheck checks, with test assertions preserved. An original

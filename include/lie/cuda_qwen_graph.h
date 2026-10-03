@@ -20,8 +20,8 @@ typedef struct { lie_cuda_qwen_graph_progress progress;uint32_t layer,ple_ordina
  * PP/TG at max_rows (head at logits_rows), one shared arena, two residual/status
  * banks and logits. logits_rows must be <= max_rows; zero means max_rows.
  * Excludes weights, session state, I/O staging and CUDA/host runtime overhead.
- * This first complete graph uses full-window attention scratch; 256-row tiling
- * and fused small-row HC remain performance work. No payload/CUDA access. */
+ * QSA/attention scratch is bounded to 256 rows; projections remain wide.
+ * Fused small-row HC remains performance work. No payload/CUDA access. */
 lie_status lie_cuda_qwen_graph_plan(const lie_qwen_model_weights *,const lie_cuda_qwen_graph_options *,lie_cuda_qwen_graph_sizes *,lie_error *);
 /* All text groups must be resident. Owns a weight-store pin until close.
  * Creator thread/device only, no stream or inference thread is created.

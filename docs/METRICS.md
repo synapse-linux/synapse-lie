@@ -50,6 +50,12 @@ host staging and runtime overhead are excluded. Stage progress and PLE demand
 are scheduling facts. Synthetic fixture rows, fault/cancel flags and candidate
 fingerprints are correctness evidence, not generated tokens or performance.
 No graph latency, overlap or throughput metric is emitted as a fake zero.
+The attention tile fixture compares full-window and bounded-workspace outputs,
+KV/index cache bytes and sticky-fault recovery. Its row counts and exactness
+flags are synthetic correctness evidence. Original-model before/after JSONL
+records separately retain prefill-to-sample and inter-output timing, with
+loading/setup excluded from those rates. A lower workspace plan is an allocation
+reduction, not a measured reduction in total process memory.
 
 The [CUDA state planner](CUDA-QWEN-STATE.md) reports requested device, pinned and
 metadata bytes, with device categories for control, recurrent, cache and PLE

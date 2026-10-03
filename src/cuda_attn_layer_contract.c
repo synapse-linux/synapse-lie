@@ -32,13 +32,13 @@ static lie_status validate(const lie_cuda_attn_layer_args *a,const lie_cuda_span
     s=lie_cuda_hc_guard_validate(m,b->status,e);if (s!=LIE_OK) return s;s=lie_cuda_moe_pairs_guard_validate(v,b->status,e);if (s!=LIE_OK) return s;
     lie_cuda_span fault={(char*)v->plan.counts.data+8,4};s=lie_cuda_hc_writeback_guard_validate(&w[2],fault,e);if (s!=LIE_OK) return s;
     uintptr_t flag=(uintptr_t)a->status.data;if (!flag || flag%4 || a->status.bytes<4 || flag>UINTPTR_MAX-4) return bad(e,"Invalid attention-layer status");
-    lie_cuda_span spans[96],as[45];uint64_t bytes[96],ab[45];unsigned count=0;
+    lie_cuda_span spans[97],as[46];uint64_t bytes[97],ab[46];unsigned count=0;
     for(unsigned i=0;i<LIE_HC_BUFFER_COUNT;++i) { spans[count]=h->buffers[i];bytes[count++]=hs.bytes[i];spans[count]=m->buffers[i];bytes[count++]=ms.bytes[i]; }
     lie_cuda_attn_block_spans(b,as,ab);
-    for(unsigned i=0;i<45;++i) if(i!=35 && i!=39) { spans[count]=as[i];bytes[count++]=ab[i]; } /* Connected HC mixed/sums already present. */
+    for(unsigned i=0;i<46;++i) if(i!=35 && i!=39) { spans[count]=as[i];bytes[count++]=ab[i]; } /* Connected HC mixed/sums already present. */
     const lie_cuda_span extra[]={v->router,v->gate_up,v->down,v->logits,v->weights,v->act,v->pair_output,v->plan.picks,v->plan.members,v->plan.items,v->plan.counts,v->plan.rank,v->plan.hist,a->input,a->output,a->output_pss,a->status};
     const uint64_t n[]={vs.router,vs.gate_up,vs.down,vs.logits,vs.weights,vs.act,vs.pair_output,vs.plan.picks_bytes,vs.plan.members_bytes,vs.plan.items_bytes,vs.plan.counts_bytes,vs.plan.rank_bytes,vs.plan.hist_bytes,hs.bytes[LIE_HC_H],hs.bytes[LIE_HC_H],hs.bytes[LIE_HC_PSS],4};
-    _Static_assert(2*LIE_HC_BUFFER_COUNT+45-2+sizeof(extra)/sizeof(*extra)==96,"Canonical attention layer span count");
+    _Static_assert(2*LIE_HC_BUFFER_COUNT+46-2+sizeof(extra)/sizeof(*extra)==97,"Canonical attention layer span count");
     for(unsigned i=0;i<17;++i) { spans[count]=extra[i];bytes[count++]=n[i]; }
     for(unsigned i=0;i<count;++i) for(unsigned j=0;j<i;++j) { uintptr_t x=(uintptr_t)spans[i].data,y=(uintptr_t)spans[j].data;
         if(bytes[i] && bytes[j] && x<y+bytes[j] && y<x+bytes[i]) return bad(e,"Attention-layer canonical spans overlap"); }

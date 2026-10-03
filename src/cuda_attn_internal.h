@@ -5,8 +5,11 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void lie_cuda_attn_block_spans(const lie_cuda_attn_block_args *,lie_cuda_span [45],uint64_t [45]);
+void lie_cuda_attn_block_spans(const lie_cuda_attn_block_args *,lie_cuda_span [46],uint64_t [46]);
 lie_status lie_cuda_attn_block_check(const lie_cuda_attn_block_args *,lie_error *);
+/* Start the first tile or collect the previous tile's fault mask before reuse.
+ * finish collects the last tile without advancing its temporary position. */
+lie_status lie_cuda_attn_tile_control(const lie_cuda_attn_block_args *,uint32_t offset,uint32_t previous_rows,uint32_t finish,lie_error *);
 #ifdef __cplusplus
 }
 #endif

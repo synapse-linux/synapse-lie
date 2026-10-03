@@ -18,6 +18,11 @@ typedef struct {
     lie_cuda_attention_args attention;
     lie_cuda_attn_gate_args gate;
     lie_cuda_span status;
+    /* Optional bounded QSA/attention workspace. Zero preserves the full-window
+     * path. Projections/preparation/gating remain full-window. tile_control is
+     * device U32[2]: temporary position and sticky branch fault mask. */
+    uint32_t tile_rows;
+    lie_cuda_span tile_control;
 } lie_cuda_attn_block_args;
 /* One sequence's projected attention branch, with fixed Q24/KV2/D256,
  * index Q4/D128/budget2048/ratio4. Both projections produce BF16, same row

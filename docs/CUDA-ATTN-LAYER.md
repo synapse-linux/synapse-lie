@@ -15,7 +15,7 @@ width, epsilon, PP/TG mode and CUDA stream. The attention input consumes the fir
 HC's mixed BF16 rows and existing group32 sums. The second HC feeds the MoE.
 
 The validator checks every stage before submission, then checks all connections
-and all 96 canonical spans for forbidden overlap. It reuses the attention
+and all 97 canonical spans for forbidden overlap. It reuses the attention
 block's canonical span enumeration so nested validation and layer composition
 share the same extents. The current-device check precedes the first kernel.
 

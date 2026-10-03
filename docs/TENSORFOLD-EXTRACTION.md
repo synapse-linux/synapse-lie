@@ -20,6 +20,12 @@ scheduling, client binding and whole-model performance qualification. Integrate
 those paths as complete working increments, using focused regression checks
 plus original-model measurements rather than a new campaign per small component.
 
+The [8K/128K before/after campaign](DGX-ATTENTION-TILES.md) now runs the full
+original model at capacity262144/chunk2048 with identical greedy output IDs.
+Bounded attention scratch saves 673.7 MiB per session; its single-observation
+timings show no consistent prefill gain. Native batching, shared prefill
+workspace, next-chunk PLE reads and shared-client binding remain open.
+
 ## Exact reference, including the existing server
 
 The owner's [Mia AI page](https://mia-ai.net/models/Qwen3.8-Flash-Next-Single-DGX-Spark-TensorFold)

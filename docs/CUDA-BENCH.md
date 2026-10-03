@@ -8,7 +8,11 @@ HTTP. The existing AMD/Gufo build retains its existing CLI and report schema.
 
 This is an experimental AR driver. Synthetic C1/C2 GPU execution and native
 CPU ownership/parser tests are qualified. The [first original-model AR smoke](benchmarks/2026-10-03/dgx-original-ar/verification.json)
-passes with all 32 reference IDs; matched performance remains pending. MTP, vision and native GPU batching are not
+passes with all 32 reference IDs. Original before/after runs now also complete
+at 8K/128K, and an exploratory 8K TensorFold comparison agrees on raw IDs while
+showing a performance gap; the 128K reference is thermally interrupted. See
+[complete measurements](DGX-ATTENTION-TILES.md). Repeated matched performance
+remains pending. MTP, vision and native GPU batching are not
 enabled. Concurrent requests have independent streams/workspaces and share one
 bounded I/O worker. The CLI creates no inference thread.
 
@@ -204,7 +208,8 @@ Debug/ASan parser/lifetime tests, synthetic C1/C2 GPU runs, memory checks and
 these four plans to source and actual command exits. A separate original AR
 reference now records 34 physical prompt IDs and 32 output IDs, greedy sampling,
 MTP disabled and zero cached prefix tokens. The matching LIE plan at capacity512
-accounts for 79794587900 bytes; original LIE execution has not occurred. The
+accounts for 79794587900 bytes. These initial plans preceded the original LIE
+executions documented above. The
 reference output IDs are reconstructed from text and match its reported count
 and 48-bit token fingerprint; this is not a full-logit oracle.
 

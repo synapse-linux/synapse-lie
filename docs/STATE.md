@@ -100,6 +100,11 @@ Completion plus zero aggregate status is required before publication; cancelled
 or failed submissions retain all buffers until drained. This is not yet a CUDA
 model session format or RAM/SSD serialization implementation.
 
+Bounded attention tiles share temporary QSA/attention storage and retain a
+sticky device fault across reuse. Their temporary position never replaces the
+state owner's committed position. Tiling keeps the full-window cache candidate,
+completion and accept/discard boundary; no tile publishes an accepted prefix.
+
 The DGX fork's [weight-input library](WEIGHTS.md) reads immutable model tensors;
 its affine4 packing is not a KV/prefix-state representation. State ABI 1 and
 the cache defaults below are unchanged. PLE file access remains separate from

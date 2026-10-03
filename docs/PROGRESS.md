@@ -1,5 +1,38 @@
 # Isolated OpenAI reactive API increment
 
+## Bounded attention and original 8K/128K execution — 2026-10-03
+
+The shared C17 graph keeps wide QKV/gating/projections and reuses QSA, selection
+and attention scratch in 256-row tiles. Sticky device faults survive scratch
+reuse and suppress the final projection. State acceptance, output credits and
+thread counts are unchanged. Session device allocation falls by **706435056
+bytes** at capacity262144/chunk2048.
+
+Four focused CTests pass in native Debug and ASan/UBSan. Twelve synthetic GPU
+cases compare full/tiled output, KV/index cache bytes and fault recovery exactly;
+the existing 78-window graph regression and CUDA initcheck pass. An initial
+fixture failure from zero-valued output and a controller response-file error
+are retained; only fixture data/build orchestration needed correction.
+
+Four original-model C1 arms now finish at 8K/128K with the same 32 output IDs
+before/after. Prefill-to-sample is 7.801/7.623 s at 8K and 141.703/143.475 s at
+128K. These single observations establish memory reduction and output
+equivalence on this workload, not a prefill speedup or long-context quality.
+See [complete measurements and scope](DGX-ATTENTION-TILES.md).
+
+The 8K TensorFold reference agrees on all raw output IDs and is faster in this
+single comparison: prefill 3.1538 s and decode 34.76 token/s, drafts off/cache 0.
+The 128K HTTP client exits 125 (child signal 15) after ACPI sensors reach 85.2 C
+against the 85 C limit, with GPU 72 C. There is no completed 128K reference rate.
+The same container/configuration is restored and subsequently healthy/idle;
+reference PID 114358/start 69887139 is retained. All 101 model/qualification files
+and 18 reference files verify by hash; owned processes are absent and the lease
+is free. The base-engine performance target remains unmet.
+
+MTP/vision remain with the other fork. Native multisequence CUDA batching,
+shared prefill workspace, next-chunk PLE read-ahead and shared-client binding
+remain base-engine integration work here.
+
 ## Original model execution and integration scope — 2026-10-03
 
 The C17/CUDA client loads the original affine4 checkpoint and executes all 48
