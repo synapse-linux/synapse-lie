@@ -1,5 +1,24 @@
 # DS4 / synapse-lie coordination
 
+## Owned CUDA profile and attention-layout window — 2026-10-03
+
+Native runner/admission checks pass, followed by exact attention oracles,
+full/tiled block regression and CUDA memcheck/initcheck. The admitted original
+8K window completes baseline, candidate and candidate-profile arms with exit0
+and identical output IDs. The pinned TensorFold container is restored healthy
+with configuration/image/mounts unchanged: PID130147/start70163078.
+
+At **1791005235270605650 ns**, postflight verifies 44 recorded owned identities
+absent, the same lease free, all three source capsules unchanged and 147 collected
+files by hash. No `.157` operation, dependency installation, host tuning or
+publication occurs. The dedicated `.158` assignment and existing stop/restore
+authorization suffice; no inter-thread ACK is required.
+
+An initial profiler attempt is retained with exit125 because Nsight creates a
+new process group for inference. Independently tested opt-in ancestry/pidfd
+tracking admits and retires only proven owned descendants. Two build-controller
+failures are also retained. See the [measurements and receipt](DGX-ATTENTION-LAYOUT.md).
+
 ## Original 8K/128K attention comparison and reference thermal stop — 2026-10-03
 
 All four LIE arms pass under the authorized exclusive model window, with

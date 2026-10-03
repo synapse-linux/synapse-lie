@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import select
 import signal
 import stat
 import subprocess
@@ -26,9 +27,98 @@ REFERENCE_CONFIG = 'a4de4624a2ab3346504c48585a7dff773839b7e9804f07f4fad990922448
 def identity(pid):
     try:
         fields = Path(f'/proc/{pid}/stat').read_text().rsplit(')', 1)[1].split()
-        return {'pid': pid, 'start_ticks': int(fields[19]), 'group': int(fields[2]), 'state': fields[0]}
-    except FileNotFoundError:
+        return {'pid': pid, 'start_ticks': int(fields[19]), 'group': int(fields[2]),
+                'parent': int(fields[1]), 'state': fields[0]}
+    except (FileNotFoundError, ProcessLookupError):
         return None
+
+
+class OwnedTree:
+    """Opt-in profiler descendants, proven by ancestry and pinned with pidfds.
+
+    A new process group/session is not foreign if its live parent is already
+    ours. Unknown/reparented processes are never adopted merely by name or UID.
+    pidfds retain signal identity after a discovered child changes parents.
+    """
+    def __init__(self, root):
+        self.processes = {}
+        self.fds = {}
+        if not root or not self.add(root):
+            raise RuntimeError('Cannot pin owned process tree root')
+
+    def add(self, process):
+        key = (process['pid'], process['start_ticks'])
+        if key in self.fds:
+            return True
+        if len(self.fds) >= 1024:
+            raise RuntimeError('Owned process tree exceeds bound')
+        try:
+            fd = os.pidfd_open(process['pid'])
+        except ProcessLookupError:
+            return False
+        current = identity(process['pid'])
+        if not current or current['start_ticks'] != process['start_ticks'] or current['parent'] != process['parent']:
+            os.close(fd)
+            return False
+        self.fds[key] = fd
+        self.processes[key] = current
+        return True
+
+    def refresh(self):
+        snapshot = {}
+        for path in Path('/proc').iterdir():
+            if path.name.isdecimal():
+                process = identity(int(path.name))
+                if process:
+                    snapshot[process['pid']] = process
+        changed = True
+        while changed:
+            changed = False
+            for process in snapshot.values():
+                key = (process['pid'], process['start_ticks'])
+                parent = snapshot.get(process['parent'])
+                if key not in self.fds and parent and (parent['pid'], parent['start_ticks']) in self.fds and process['start_ticks'] >= parent['start_ticks']:
+                    changed |= self.add(process)
+
+    def owns(self, process):
+        key = (process['pid'], process['start_ticks'])
+        if key not in self.fds:
+            self.refresh()
+        return key in self.fds
+
+    def live(self):
+        out = []
+        for key, fd in self.fds.items():
+            poller = select.poll()
+            poller.register(fd, select.POLLIN)
+            if not poller.poll(0):
+                out.append(key)
+        return out
+
+    def stop(self, child):
+        self.refresh()
+        for sig, seconds in [(signal.SIGTERM, 5), (signal.SIGKILL, 2)]:
+            for key in reversed(self.live()):
+                try:
+                    signal.pidfd_send_signal(self.fds[key], sig)
+                except ProcessLookupError:
+                    pass
+            deadline = time.monotonic() + seconds
+            while self.live() and time.monotonic() < deadline:
+                time.sleep(0.05)
+                self.refresh()
+            if not self.live():
+                break
+        if self.live():
+            raise RuntimeError('Owned live process tree remains')
+        child.wait()
+        return [now for p in self.processes.values()
+                if (now := identity(p['pid'])) and now['start_ticks'] == p['start_ticks']]
+
+    def close(self):
+        for fd in self.fds.values():
+            os.close(fd)
+        self.fds.clear()
 
 
 def query(argv):
@@ -95,7 +185,7 @@ def sensors():
     return out
 
 
-def observe(thermal, owned_group=None, exclusive_model=False):
+def observe(thermal, owned_group=None, exclusive_model=False, owned_tree=None):
     gpu = query(['nvidia-smi', '--query-gpu=uuid,temperature.gpu,utilization.gpu', '--format=csv,noheader,nounits'])
     fields = [s.strip() for s in gpu.strip().split(',')]
     if len(fields) != 3 or fields[0] != GPU:
@@ -117,7 +207,8 @@ def observe(thermal, owned_group=None, exclusive_model=False):
             row['clients'].append({'pid': int(pid), 'exited_during_observation': True})
             continue
         reference = REFERENCE.get(process['pid']) == process['start_ticks']
-        own = owned_group is not None and process['group'] == owned_group
+        own = (owned_tree.owns(process) if owned_tree is not None else
+               owned_group is not None and process['group'] == owned_group)
         row['clients'].append({**process, 'memory_mib': memory, 'reference': reference, 'owned': own})
         if reference and exclusive_model:
             row['violations'].append('Reference process present in exclusive model window')
@@ -128,9 +219,9 @@ def observe(thermal, owned_group=None, exclusive_model=False):
     return row
 
 
-def sample(log, thermal, owned_group=None, exclusive_model=False):
+def sample(log, thermal, owned_group=None, exclusive_model=False, owned_tree=None):
     try:
-        row = observe(thermal, owned_group, exclusive_model)
+        row = observe(thermal, owned_group, exclusive_model, owned_tree)
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
         row = {'time_ns': time.time_ns(), 'violations': [str(exc)], 'observation_failed': True}
     log.write(json.dumps(row) + '\n')
@@ -200,6 +291,8 @@ def main(lease_fd=None):
     p.add_argument('--memory-budget-mib', required=True, type=int)
     p.add_argument('--exclusive-model', action='store_true',
                    help='Admit a full-model budget only with no reference GPU process; never stops services')
+    p.add_argument('--process-tree', action='store_true',
+                   help='Track profiler descendants across sessions using proven ancestry and pidfds')
     p.add_argument('--timeout', type=int, default=600)
     p.add_argument('command', nargs=argparse.REMAINDER)
     args = p.parse_args()
@@ -212,6 +305,7 @@ def main(lease_fd=None):
         p.error('Evidence must be inside the owned root')
     args.output.mkdir(parents=True, exist_ok=False)
     child = None
+    tree = None
     lease = None
     code = 125
     reason = None
@@ -219,6 +313,7 @@ def main(lease_fd=None):
     started = time.monotonic()
     record = {'argv': argv, 'cwd': os.getcwd(), 'supervisor': identity(os.getpid()), 'started_ns': time.time_ns(),
               'memory_budget_mib': args.memory_budget_mib, 'exclusive_model': args.exclusive_model,
+              'process_tree': args.process_tree,
               'scope': ('Exclusive model window; no reference co-residency; admission estimate, not reservation' if args.exclusive_model else 'Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE')}
     def interrupt(signum, _frame):
         nonlocal stop_signal
@@ -247,6 +342,8 @@ def main(lease_fd=None):
             env = dict(os.environ, LC_ALL='C', OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1')
             child = subprocess.Popen(argv, stdout=log, stderr=subprocess.STDOUT, env=env, start_new_session=True)
             record['child'] = identity(child.pid)
+            if args.process_tree:
+                tree = OwnedTree(record['child'])
             (args.output / 'start.json').write_text(json.dumps(record, indent=2) + '\n')
             with (coordination / 'runs.jsonl').open('a') as register:
                 register.write(json.dumps(dict(record, event='start')) + '\n')
@@ -254,7 +351,9 @@ def main(lease_fd=None):
                 if stop_signal or time.monotonic() - started > args.timeout:
                     raise RuntimeError('Interrupted' if stop_signal else 'Timeout')
                 check_lease(lease, lock)
-                sample(telemetry, thermal, child.pid, args.exclusive_model)
+                if tree is not None:
+                    tree.refresh()
+                sample(telemetry, thermal, child.pid, args.exclusive_model, tree)
                 time.sleep(1)
         except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
             reason = str(exc)
@@ -262,7 +361,7 @@ def main(lease_fd=None):
             remaining = []
             if child is not None:
                 try:
-                    remaining = retire(child)
+                    remaining = tree.stop(child) if tree is not None else retire(child)
                     code = child.returncode
                     if any(p['state'] != 'Z' for p in remaining):
                         raise RuntimeError('Owned live descendants remain')
@@ -270,6 +369,9 @@ def main(lease_fd=None):
                     sample(telemetry, thermal, exclusive_model=args.exclusive_model)
                 except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
                     reason = reason or str(exc)
+            if tree is not None:
+                record['owned_processes'] = list(tree.processes.values())
+                tree.close()
             result = {**record, 'exit_code': 125 if reason else code,
                       'child_exit_code': child.returncode if child else None,
                       'reason': reason, 'elapsed_s': time.monotonic()-started,

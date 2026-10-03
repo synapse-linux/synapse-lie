@@ -1,0 +1,366 @@
+{
+  "phase_definition": "First embedding GPU start -> first logits D2H end -> final logits D2H end; profiler overhead, not request latency",
+  "start_ns": 129197105376,
+  "first_logits_end_ns": 137046763680,
+  "last_logits_end_ns": 138720833216,
+  "logits_copies": 32,
+  "embedding_first": {
+    "start": 129197105376,
+    "end": 129197301856,
+    "gridX": 20,
+    "gridY": 2048,
+    "gridZ": 1,
+    "name": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)"
+  },
+  "phases": {
+    "prefill": {
+      "elapsed_ns": 7849658304,
+      "kernel_busy_ns": 7278886880,
+      "kernel_calls": 7907,
+      "kernels": [
+        {
+          "name": "void <unnamed>::chunks<(bool)1>(lie_cuda_attention_args)",
+          "calls": 384,
+          "total_ns": 3865600768
+        },
+        {
+          "name": "void <unnamed>::prefill_kernel<(int)32, (int)128, (int)128, (int)2, (int)4, (int)3, (bool)0, (bool)1>(const __nv_bfloat16 *, const unsigned int *, const __nv_bfloat16 *, const __nv_bfloat16 *, void *, int, int, int, int, int, int, const unsigned int *)",
+          "calls": 1163,
+          "total_ns": 834556000
+        },
+        {
+          "name": "void <unnamed>::prefill_kernel<(int)32, (int)2, (int)2, (int)2, (int)2, (int)4>(const __nv_bfloat16 *, int, int, const uint4 *, int, int, const int *, const int *, const int *, void *, int, float)",
+          "calls": 192,
+          "total_ns": 649117216
+        },
+        {
+          "name": "void <unnamed>::prefill_kernel<(int)32, (int)1, (int)3, (int)2, (int)2, (int)4>(const __nv_bfloat16 *, int, int, const uint4 *, int, int, const int *, const int *, const int *, void *, int, float)",
+          "calls": 192,
+          "total_ns": 439815360
+        },
+        {
+          "name": "<unnamed>::writeback(lie_cuda_hc_writeback_args, const unsigned int *)",
+          "calls": 576,
+          "total_ns": 416655040
+        },
+        {
+          "name": "void <unnamed>::mix<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *, float *, unsigned int, unsigned int, const unsigned int *)",
+          "calls": 385,
+          "total_ns": 254364768
+        },
+        {
+          "name": "void <unnamed>::norm<(bool)1>(const __nv_bfloat16 *, const float *, const float *, __nv_bfloat16 *, float *, unsigned int, unsigned int, float, const unsigned int *)",
+          "calls": 385,
+          "total_ns": 191569920
+        },
+        {
+          "name": "void <unnamed>::chain_kernel<float, (int)128, (int)32, (bool)1>(const T1 *, const T1 *, const __nv_bfloat16 *, const float *, const float *, const float *, float *, __nv_bfloat16 *, int, int, int, const unsigned int *)",
+          "calls": 144,
+          "total_ns": 190470080
+        },
+        {
+          "name": "void <unnamed>::front_kernel<(int)16, (int)48, (bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const float *, const float *, float *, float *, __nv_bfloat16 *, float *, float *, const unsigned int *)",
+          "calls": 144,
+          "total_ns": 87335104
+        },
+        {
+          "name": "void <unnamed>::back_kernel<(int)16, (int)48, (bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, float, __nv_bfloat16 *, float *, const unsigned int *)",
+          "calls": 144,
+          "total_ns": 63763808
+        },
+        {
+          "name": "<unnamed>::scores(lie_cuda_qsa_score_args, unsigned int)",
+          "calls": 384,
+          "total_ns": 57022624
+        },
+        {
+          "name": "void <unnamed>::router<(int)128, (int)64, (int)64, (bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, float *, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *)",
+          "calls": 192,
+          "total_ns": 54339712
+        },
+        {
+          "name": "void <unnamed>::merge<(bool)1>(lie_cuda_attention_args)",
+          "calls": 384,
+          "total_ns": 40782080
+        },
+        {
+          "name": "<unnamed>::check(const int *, const float *, unsigned long, const __nv_bfloat16 *, unsigned long, const __nv_bfloat16 *, unsigned long, const float *, unsigned long, unsigned int *, const unsigned int *)",
+          "calls": 144,
+          "total_ns": 35761888
+        },
+        {
+          "name": "<unnamed>::gate(lie_cuda_attn_gate_args)",
+          "calls": 48,
+          "total_ns": 18203008
+        },
+        {
+          "name": "void <unnamed>::prep<(bool)1>(lie_cuda_attn_prep_args, const unsigned int *)",
+          "calls": 48,
+          "total_ns": 16277248
+        },
+        {
+          "name": "<unnamed>::check(const unsigned int *, const int *, const __nv_bfloat16 *, const float *, unsigned long, unsigned long, unsigned int *, const unsigned int *)",
+          "calls": 48,
+          "total_ns": 10967488
+        },
+        {
+          "name": "void <unnamed>::small<(unsigned int)4>(lie_cuda_qsa_select_args, unsigned int, const unsigned int *, const unsigned int *)",
+          "calls": 192,
+          "total_ns": 10606304
+        },
+        {
+          "name": "<unnamed>::tile_control(lie_cuda_attn_block_args, unsigned int, unsigned int, unsigned int)",
+          "calls": 432,
+          "total_ns": 9823552
+        },
+        {
+          "name": "void <unnamed>::select<(bool)1>(const float *, int *, float *, unsigned int, unsigned int, const unsigned int *)",
+          "calls": 192,
+          "total_ns": 7314944
+        },
+        {
+          "name": "void <unnamed>::small<(unsigned int)2>(lie_cuda_qsa_select_args, unsigned int, const unsigned int *, const unsigned int *)",
+          "calls": 96,
+          "total_ns": 4623488
+        },
+        {
+          "name": "<unnamed>::conv(lie_cuda_ple_args)",
+          "calls": 4,
+          "total_ns": 3439328
+        },
+        {
+          "name": "void <unnamed>::act<(bool)1>(const void *, __nv_bfloat16 *, float *, __nv_bfloat16 *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *)",
+          "calls": 385,
+          "total_ns": 3278176
+        },
+        {
+          "name": "void <unnamed>::gate<(unsigned int)2560>(lie_cuda_ple_args)",
+          "calls": 4,
+          "total_ns": 2702944
+        },
+        {
+          "name": "<unnamed>::check(lie_cuda_attn_block_args, unsigned long)",
+          "calls": 48,
+          "total_ns": 2555776
+        },
+        {
+          "name": "<unnamed>::plan(lie_cuda_attention_args)",
+          "calls": 384,
+          "total_ns": 2029408
+        },
+        {
+          "name": "<unnamed>::plan_offsets(int, int, int, int *, int *, int *)",
+          "calls": 192,
+          "total_ns": 1544832
+        },
+        {
+          "name": "<unnamed>::pool(lie_cuda_qsa_score_args, const unsigned int *)",
+          "calls": 384,
+          "total_ns": 1423872
+        },
+        {
+          "name": "<unnamed>::plan_rank(const int *, int, int, int *, int *, int *)",
+          "calls": 192,
+          "total_ns": 813312
+        },
+        {
+          "name": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+          "calls": 4,
+          "total_ns": 719968
+        },
+        {
+          "name": "<unnamed>::plan_scatter(const int *, int, int, const int *, const int *, int *)",
+          "calls": 192,
+          "total_ns": 496992
+        },
+        {
+          "name": "void conv_tail<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *, unsigned int, unsigned int, unsigned int, const unsigned int *)",
+          "calls": 144,
+          "total_ns": 348096
+        },
+        {
+          "name": "void <unnamed>::small<(unsigned int)1>(lie_cuda_qsa_select_args, unsigned int, const unsigned int *, const unsigned int *)",
+          "calls": 96,
+          "total_ns": 282944
+        },
+        {
+          "name": "<unnamed>::embed(lie_cuda_ple_args)",
+          "calls": 4,
+          "total_ns": 258496
+        },
+        {
+          "name": "<unnamed>::prefix(lie_cuda_ple_args, unsigned int, __nv_bfloat16 *)",
+          "calls": 4,
+          "total_ns": 15136
+        },
+        {
+          "name": "<unnamed>::check(lie_cuda_head_args)",
+          "calls": 1,
+          "total_ns": 7200
+        }
+      ]
+    },
+    "decode": {
+      "elapsed_ns": 1674069536,
+      "kernel_busy_ns": 1241055104,
+      "kernel_calls": 37262,
+      "kernels": [
+        {
+          "name": "void <unnamed>::chunks<(bool)1>(lie_cuda_attention_args)",
+          "calls": 372,
+          "total_ns": 399745152
+        },
+        {
+          "name": "void <unnamed>::qmm_kernel<(int)32, (int)16, (int)64, (int)1, (int)4, (int)4, (bool)0, (bool)0, (bool)0, (bool)1>(const __nv_bfloat16 *, const float *, const unsigned int *, const __nv_bfloat16 *, const __nv_bfloat16 *, void *, float *, int, int, int, int, int, int, int, const unsigned int *)",
+          "calls": 4526,
+          "total_ns": 272746112
+        },
+        {
+          "name": "void <unnamed>::expert_kernel<(int)32, (int)2, (int)2, (int)2, (int)4>(const __nv_bfloat16 *, int, int, const uint4 *, int, int, const int *, const int *, const int *, void *, int, float)",
+          "calls": 1488,
+          "total_ns": 178631840
+        },
+        {
+          "name": "void <unnamed>::qmm_kernel<(int)32, (int)16, (int)64, (int)1, (int)4, (int)4, (bool)0, (bool)1, (bool)0, (bool)1>(const __nv_bfloat16 *, const float *, const unsigned int *, const __nv_bfloat16 *, const __nv_bfloat16 *, void *, float *, int, int, int, int, int, int, int, const unsigned int *)",
+          "calls": 1550,
+          "total_ns": 98686592
+        },
+        {
+          "name": "void <unnamed>::expert_kernel<(int)32, (int)1, (int)0, (int)2, (int)4>(const __nv_bfloat16 *, int, int, const uint4 *, int, int, const int *, const int *, const int *, void *, int, float)",
+          "calls": 1488,
+          "total_ns": 91715136
+        },
+        {
+          "name": "void <unnamed>::qmm_kernel<(int)32, (int)16, (int)64, (int)1, (int)4, (int)4, (bool)1, (bool)0, (bool)0, (bool)1>(const __nv_bfloat16 *, const float *, const unsigned int *, const __nv_bfloat16 *, const __nv_bfloat16 *, void *, float *, int, int, int, int, int, int, int, const unsigned int *)",
+          "calls": 3007,
+          "total_ns": 41902528
+        },
+        {
+          "name": "void <unnamed>::chain_kernel<(int)16, (int)48, (bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, const __nv_bfloat16 *, const float *, const float *, const float *, const __nv_bfloat16 *, float, int, __nv_bfloat16 *, float *, float *, float *, __nv_bfloat16 *, float *, float *, const unsigned int *)",
+          "calls": 1116,
+          "total_ns": 37874848
+        },
+        {
+          "name": "void <unnamed>::router<(int)16, (int)32, (int)256, (bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, float *, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *)",
+          "calls": 1488,
+          "total_ns": 29708544
+        },
+        {
+          "name": "void <unnamed>::act<(bool)1>(const void *, __nv_bfloat16 *, float *, __nv_bfloat16 *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *)",
+          "calls": 3007,
+          "total_ns": 16264384
+        },
+        {
+          "name": "<unnamed>::writeback(lie_cuda_hc_writeback_args, const unsigned int *)",
+          "calls": 4464,
+          "total_ns": 15863968
+        },
+        {
+          "name": "void <unnamed>::norm<(bool)1>(const __nv_bfloat16 *, const float *, const float *, __nv_bfloat16 *, float *, unsigned int, unsigned int, float, const unsigned int *)",
+          "calls": 3007,
+          "total_ns": 10476544
+        },
+        {
+          "name": "void <unnamed>::select<(bool)1>(const float *, int *, float *, unsigned int, unsigned int, const unsigned int *)",
+          "calls": 1488,
+          "total_ns": 9942656
+        },
+        {
+          "name": "<unnamed>::check(const int *, const float *, unsigned long, const __nv_bfloat16 *, unsigned long, const __nv_bfloat16 *, unsigned long, const float *, unsigned long, unsigned int *, const unsigned int *)",
+          "calls": 1116,
+          "total_ns": 7812192
+        },
+        {
+          "name": "void <unnamed>::mix<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *, float *, unsigned int, unsigned int, const unsigned int *)",
+          "calls": 3007,
+          "total_ns": 6548640
+        },
+        {
+          "name": "void <unnamed>::small<(unsigned int)8>(lie_cuda_qsa_select_args, unsigned int, const unsigned int *, const unsigned int *)",
+          "calls": 372,
+          "total_ns": 6460960
+        },
+        {
+          "name": "<unnamed>::plan_kernel(const int *, int, int, int, int *, int *, int *)",
+          "calls": 1488,
+          "total_ns": 3887744
+        },
+        {
+          "name": "void <unnamed>::prep<(bool)1>(lie_cuda_attn_prep_args, const unsigned int *)",
+          "calls": 372,
+          "total_ns": 2570784
+        },
+        {
+          "name": "<unnamed>::plan(lie_cuda_attention_args)",
+          "calls": 372,
+          "total_ns": 2274176
+        },
+        {
+          "name": "<unnamed>::scores(lie_cuda_qsa_score_args, unsigned int)",
+          "calls": 372,
+          "total_ns": 1928320
+        },
+        {
+          "name": "void conv_tail<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *, unsigned int, unsigned int, unsigned int, const unsigned int *)",
+          "calls": 1116,
+          "total_ns": 1437184
+        },
+        {
+          "name": "void <unnamed>::gate<(unsigned int)2560>(lie_cuda_ple_args)",
+          "calls": 31,
+          "total_ns": 909888
+        },
+        {
+          "name": "void <unnamed>::merge<(bool)1>(lie_cuda_attention_args)",
+          "calls": 372,
+          "total_ns": 901600
+        },
+        {
+          "name": "<unnamed>::pool(lie_cuda_qsa_score_args, const unsigned int *)",
+          "calls": 372,
+          "total_ns": 600768
+        },
+        {
+          "name": "<unnamed>::check(lie_cuda_attn_block_args, unsigned long)",
+          "calls": 372,
+          "total_ns": 586784
+        },
+        {
+          "name": "<unnamed>::gate(lie_cuda_attn_gate_args)",
+          "calls": 372,
+          "total_ns": 470784
+        },
+        {
+          "name": "<unnamed>::check(const unsigned int *, const int *, const __nv_bfloat16 *, const float *, unsigned long, unsigned long, unsigned int *, const unsigned int *)",
+          "calls": 372,
+          "total_ns": 455328
+        },
+        {
+          "name": "<unnamed>::conv(lie_cuda_ple_args)",
+          "calls": 31,
+          "total_ns": 215872
+        },
+        {
+          "name": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+          "calls": 31,
+          "total_ns": 135744
+        },
+        {
+          "name": "<unnamed>::check(lie_cuda_head_args)",
+          "calls": 31,
+          "total_ns": 127776
+        },
+        {
+          "name": "<unnamed>::prefix(lie_cuda_ple_args, unsigned int, __nv_bfloat16 *)",
+          "calls": 31,
+          "total_ns": 103584
+        },
+        {
+          "name": "<unnamed>::embed(lie_cuda_ple_args)",
+          "calls": 31,
+          "total_ns": 68672
+        }
+      ]
+    }
+  }
+}

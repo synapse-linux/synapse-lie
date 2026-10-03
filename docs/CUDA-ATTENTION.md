@@ -48,6 +48,15 @@ its own status reset and kernel. All operations use the same borrowed stream;
 there is no allocation, host synchronization, worker thread or frontier commit.
 The 128-thread chunk CTA uses native BF16 Tensor Core MMA for both QK and PV.
 
+Shared Q/K/V/probability tiles use a private bank-distributing permutation.
+Within K32, BF16 pairs are packed in the even/odd order consumed by kWidth4;
+the column address is XORed with three folded row bits. The fold also spreads
+transposed V reads. Aligned Q/K/probability pairs are loaded as one 32-bit word.
+This changes only shared-memory addressing, preserving global cache layout,
+all arithmetic/reduction order, guards and launch geometry. It creates no
+allocation, host wait or thread and changes no C17 ABI or persistent state.
+See the [original-model comparison](DGX-ATTENTION-LAYOUT.md).
+
 The planner consumes the immutable preparation scalar and selection row
 statuses before reading their dependent data. `plan_status` remains immutable
 during chunk execution; chunks atomically aggregate numerical faults into
@@ -75,8 +84,9 @@ completion and zero device status. Cancellation or a partial enqueue error
 still requires retaining all spans until the submitted work retires. Scratch
 and status buffers are invocation-owned, not persistent model state. Graphs
 borrow their fixed pointers/shapes and read the current device position.
-The completed-call model executor ABI is unchanged; a CUDA model owner and
-shared reactive completion integration are still required.
+The completed-call model executor ABI is unchanged. The owned CUDA graph and
+session provide state ownership and reactive completion; binding that native
+path into the production shared-client executor remains integration work.
 
 ## Arithmetic fidelity
 

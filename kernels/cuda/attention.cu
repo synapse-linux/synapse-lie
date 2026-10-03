@@ -30,6 +30,17 @@ __device__ __forceinline__ void normalize_h32(float (&x)[4],float l) {
     for (unsigned i=0;i<4;++i) x[i]=__fmul_rn(x[i],0.17677669529663688110f);
 }
 __device__ __forceinline__ unsigned pair(bf16 a,bf16 b) { return (unsigned)__bfloat16_as_ushort(a)|((unsigned)__bfloat16_as_ushort(b)<<16); }
+// Pack the even/odd K pairs in the order consumed by kWidth4 MMA, then
+// distribute rows across shared-memory banks. Folding row bit 3 also spreads
+// the transposed V reads (four key rows per lane group). This is a bijection
+// within each row: global/cache layout and floating-point order do not change.
+template<unsigned width> __device__ __forceinline__ unsigned tile_index(unsigned row,unsigned col) {
+    unsigned packed=(col&~31u)|((col&28u)>>1)|((col&2u)<<3)|(col&1u);
+    return row*width+(packed^(((row^(row>>3))&7u)<<3));
+}
+template<unsigned width> __device__ __forceinline__ unsigned tile_pair(const bf16 *tile,unsigned row,unsigned col) {
+    return *(const unsigned *)(tile+tile_index<width>(row,col));
+}
 __device__ __forceinline__ void mma(float (&d)[4],unsigned a0,unsigned a1,unsigned a2,unsigned a3,unsigned b0,unsigned b1) {
     asm("mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32 {%0,%1,%2,%3},{%4,%5,%6,%7},{%8,%9},{%0,%1,%2,%3};"
         :"+f"(d[0]),"+f"(d[1]),"+f"(d[2]),"+f"(d[3]):"r"(a0),"r"(a1),"r"(a2),"r"(a3),"r"(b0),"r"(b1));
@@ -77,12 +88,12 @@ template<bool quantized> __global__ __launch_bounds__(128) void chunks(lie_cuda_
     if (((const unsigned*)a.plan_status.data)[r]) return;
     unsigned n=((const int*)a.counts.data)[r],start=c*512;if (start>=n) return;
     bool sparse=((const int*)a.sparse.data)[r]!=0;
-    __shared__ bf16 q[16*256],kv[64*256],prob[16*64];
+    __shared__ __align__(16) bf16 q[16*256],kv[64*256],prob[16*64];
     __shared__ float reduce[4*16],m[16],denom[16],alpha[16];
     bool bad=false;
     for (unsigned i=t;i<16*256;i+=128) {
         bf16 b=i/256<12?((const bf16*)a.q.data)[((size_t)r*24+hk*12)*256+i]:__float2bfloat16_rn(0);
-        q[i]=b;bad|=!isfinite(__bfloat162float(b));
+        q[tile_index<256>(i/256,i%256)]=b;bad|=!isfinite(__bfloat162float(b));
     }
     if (t<16) { m[t]=-CUDART_INF_F;denom[t]=0; }
     if (fault(a,bad)) return;
@@ -96,7 +107,7 @@ template<bool quantized> __global__ __launch_bounds__(128) void chunks(lie_cuda_
                 unsigned token=sparse?((const int*)a.ids.data)[(size_t)r*2052+ki]:ki;
                 v=cache<quantized>(a.k,a.k_scales,((size_t)token*2+hk)*256+i%256,bad);
             }
-            kv[i]=v;
+            kv[tile_index<256>(i/256,i%256)]=v;
         }
         if (fault(a,bad)) return;
         float s[2][4]={};
@@ -105,14 +116,14 @@ template<bool quantized> __global__ __launch_bounds__(128) void chunks(lie_cuda_
         for (unsigned step=0;step<256;step+=16) {
             // Triton kWidth4 visits even pairs of each K32 group, then odd pairs.
             unsigned k=(step/32)*32+(step%32)/8+u*4;
-            unsigned a0=pair(q[g*256+k],q[g*256+k+1]);
-            unsigned a1=pair(q[(g+8)*256+k],q[(g+8)*256+k+1]);
-            unsigned a2=pair(q[g*256+k+16],q[g*256+k+17]);
-            unsigned a3=pair(q[(g+8)*256+k+16],q[(g+8)*256+k+17]);
+            unsigned a0=tile_pair<256>(q,g,k);
+            unsigned a1=tile_pair<256>(q,g+8,k);
+            unsigned a2=tile_pair<256>(q,g,k+16);
+            unsigned a3=tile_pair<256>(q,g+8,k+16);
 #pragma unroll
             for (unsigned j=0;j<2;++j) {
                 unsigned col=w*8+j*32+g;
-                mma(s[j],a0,a1,a2,a3,pair(kv[col*256+k],kv[col*256+k+1]),pair(kv[col*256+k+16],kv[col*256+k+17]));
+                mma(s[j],a0,a1,a2,a3,tile_pair<256>(kv,col,k),tile_pair<256>(kv,col,k+16));
             }
         }
 #pragma unroll
@@ -137,7 +148,7 @@ template<bool quantized> __global__ __launch_bounds__(128) void chunks(lie_cuda_
         for (unsigned j=0;j<2;++j) for (unsigned i=0;i<4;++i) {
             unsigned head=g+(i/2)*8,col=w*8+j*32+u*2+i%2;
             s[j][i]=base+col<n?exponential(__fsub_rn(s[j][i],m[head])):0;
-            prob[head*64+col]=__float2bfloat16_rn(s[j][i]);
+            prob[tile_index<64>(head,col)]=__float2bfloat16_rn(s[j][i]);
         }
 #pragma unroll
         for (unsigned h=0;h<2;++h) {
@@ -155,7 +166,7 @@ template<bool quantized> __global__ __launch_bounds__(128) void chunks(lie_cuda_
                 unsigned token=sparse?((const int*)a.ids.data)[(size_t)r*2052+ki]:ki;
                 v=cache<quantized>(a.v,a.v_scales,((size_t)token*2+hk)*256+i%256,bad);
             }
-            kv[i]=v;
+            kv[tile_index<256>(i/256,i%256)]=v;
         }
         if (fault(a,bad)) return;
 #pragma unroll
@@ -163,14 +174,16 @@ template<bool quantized> __global__ __launch_bounds__(128) void chunks(lie_cuda_
 #pragma unroll
         for (unsigned step=0;step<64;step+=16) {
             unsigned k=(step/32)*32+(step%32)/8+u*4;
-            unsigned a0=pair(prob[g*64+k],prob[g*64+k+1]);
-            unsigned a1=pair(prob[(g+8)*64+k],prob[(g+8)*64+k+1]);
-            unsigned a2=pair(prob[g*64+k+16],prob[g*64+k+17]);
-            unsigned a3=pair(prob[(g+8)*64+k+16],prob[(g+8)*64+k+17]);
+            unsigned a0=tile_pair<64>(prob,g,k);
+            unsigned a1=tile_pair<64>(prob,g+8,k);
+            unsigned a2=tile_pair<64>(prob,g,k+16);
+            unsigned a3=tile_pair<64>(prob,g+8,k+16);
 #pragma unroll
             for (unsigned j=0;j<8;++j) {
                 unsigned col=w*8+j*32+g;
-                mma(acc[j],a0,a1,a2,a3,pair(kv[(k)*256+col],kv[(k+1)*256+col]),pair(kv[(k+16)*256+col],kv[(k+17)*256+col]));
+                mma(acc[j],a0,a1,a2,a3,
+                    pair(kv[tile_index<256>(k,col)],kv[tile_index<256>(k+1,col)]),
+                    pair(kv[tile_index<256>(k+16,col)],kv[tile_index<256>(k+17,col)]));
             }
         }
         // The following tile must not overwrite shared inputs before peers finish.

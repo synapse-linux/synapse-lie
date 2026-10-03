@@ -1,5 +1,32 @@
 # Isolated OpenAI reactive API increment
 
+## Profiled whole-model attention layout — 2026-10-03
+
+The owned base engine's 8K/C1 CUDA trace identifies attention chunks as the
+largest kernel cost: 3.866 s in prefill and 0.400 s in decode. The CUDA port now
+permutes private shared-memory tiles and loads aligned BF16 pairs in one word,
+preserving every arithmetic operation, reduction order and C17 state contract.
+No inference thread, host wait or runtime dependency is added.
+
+Twelve int8 cases match the TensorFold compiled oracle byte-for-byte; five BF16
+cases pass the independent FP64 control. Twelve full/tiled block cases and CUDA
+memcheck/initcheck pass. The full 48-layer original model returns the same 32
+IDs in baseline, candidate and candidate-profile runs. Unprofiled prefill is
+7.733 → 7.462 s; decode is 18.78 → 19.09 token/s. Profiled attention prefill
+falls to 3.690 s and decode to 0.394 s. One pair establishes no variance or
+long-context gain; the TensorFold target remains unmet. See
+[values, profiles, charts and qualification](DGX-ATTENTION-LAYOUT.md).
+
+The profiler needs cross-session descendant tracking. An opt-in supervisor
+mode proves live ancestry and pins signal identities with pidfds, retaining
+the default process-group policy. Eleven native runner tests and nine admission
+tests pass. Initial profiler rejection and two build-controller failures are
+retained. No service configuration, dependency or host tuning is changed.
+
+MTP/vision remain with the other fork. Remaining base work includes faster
+attention operand loading, small-row HC fusion, decode graph replay, GPU sampling
+candidates, native batching/shared workspace, PLE read-ahead and client binding.
+
 ## Bounded attention and original 8K/128K execution — 2026-10-03
 
 The shared C17 graph keeps wide QKV/gating/projections and reuses QSA, selection

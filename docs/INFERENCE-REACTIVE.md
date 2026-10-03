@@ -9,6 +9,16 @@ from both worker and benchmark. Numerical kernels and their synchronization
 are unchanged; an internal-forward optimization or profiler-derived speedup
 is not established.
 
+The separate owned CUDA engine now has an original-model 8K/C1 trace on GB10.
+Before the attention memory-layout change, the prefill GPU interval is 7.850 s,
+with a 7.279 s union of kernel execution; attention chunks consume 3.866 s.
+Decode has 1.674 s over 31 intervals, 1.241 s of kernels and 0.400 s of attention
+chunks. These exclude weight loading and include profiling overhead. The
+non-kernel remainder includes copies, host work and instrumentation; it is not
+a measured scheduler penalty or achievable reactive speedup. This evidence
+prioritizes numerical-kernel work for C1 while preserving the existing bounded
+owner/I/O/completion path. See the [profile and comparison](DGX-ATTENTION-LAYOUT.md).
+
 ## Three different questions
 
 1. **C1 inference:** can the same completed prefill/decode work become faster or

@@ -26,6 +26,15 @@ Bounded attention scratch saves 673.7 MiB per session; its single-observation
 timings show no consistent prefill gain. Native batching, shared prefill
 workspace, next-chunk PLE reads and shared-client binding remain open.
 
+The [8K CUDA profile and attention layout comparison](DGX-ATTENTION-LAYOUT.md)
+identify attention chunks as the largest C1 kernel cost. The owned kernel now
+distributes shared-memory operands across banks while preserving TensorFold's
+arithmetic and all C17 state/completion contracts. Focused native oracle,
+fault/cache, tiled-block and CUDA sanitizer checks pass. This is integrated in
+the complete 48-layer path; the remaining performance gap still requires the
+other optimized engine paths, including small-row HC fusion, decode graph
+replay and GPU sampling candidates, alongside native batching/client work.
+
 ## Exact reference, including the existing server
 
 The owner's [Mia AI page](https://mia-ai.net/models/Qwen3.8-Flash-Next-Single-DGX-Spark-TensorFold)

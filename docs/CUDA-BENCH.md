@@ -16,6 +16,11 @@ remains pending. MTP, vision and native GPU batching are not
 enabled. Concurrent requests have independent streams/workspaces and share one
 bounded I/O worker. The CLI creates no inference thread.
 
+The [attention memory-layout comparison](DGX-ATTENTION-LAYOUT.md) adds a fresh
+8K whole-model before/after pair, exact output IDs, complete loading/prefill/
+decode values and separate CUDA phase profiles. Its observed improvement is
+modest; neither repeated performance nor a scheduler speedup is established.
+
 ## Build and invocation
 
 Use the persistent `.158` source capsule and the normal own lease/preflight

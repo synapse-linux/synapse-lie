@@ -8,8 +8,10 @@ import json
 import os
 from pathlib import Path
 import signal
+import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 
@@ -117,6 +119,48 @@ class RunnerTests(unittest.TestCase):
                     fcntl.flock(other, fcntl.LOCK_EX | fcntl.LOCK_NB)
         with path.open() as released:
             fcntl.flock(released, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+    def process_tree_case(self, orphan):
+        ready = self.root / 'ready'
+        source = ('import pathlib,subprocess,sys,time;'
+                  'p=subprocess.Popen([sys.executable,"-c","import time;time.sleep(30)"],start_new_session=True);'
+                  'pathlib.Path(sys.argv[1]).write_text(str(p.pid));time.sleep(30)')
+        parent = subprocess.Popen([sys.executable, '-c', source, str(ready)], start_new_session=True)
+        foreign = subprocess.Popen([sys.executable, '-c', 'import time;time.sleep(30)'], start_new_session=True)
+        tree = runner.OwnedTree(runner.identity(parent.pid))
+        try:
+            deadline = time.monotonic() + 5
+            while not ready.exists() and time.monotonic() < deadline:
+                time.sleep(0.02)
+            self.assertTrue(ready.exists())
+            descendant = runner.identity(int(ready.read_text()))
+            self.assertNotEqual(descendant['group'], parent.pid)
+            self.assertTrue(tree.owns(descendant))
+            self.assertFalse(tree.owns(runner.identity(foreign.pid)))
+            self.assertFalse(tree.owns(dict(descendant, start_ticks=descendant['start_ticks'] + 1)))
+            if orphan:
+                parent.terminate()
+                deadline = time.monotonic() + 5
+                while not runner.exited(parent) and time.monotonic() < deadline:
+                    time.sleep(0.02)
+                self.assertTrue(runner.exited(parent))
+                self.assertTrue(tree.owns(runner.identity(descendant['pid'])))
+            remaining = tree.stop(parent)
+            self.assertFalse(tree.live())
+            self.assertTrue(all(p['state'] == 'Z' for p in remaining))
+            self.assertIsNone(foreign.poll())
+        finally:
+            if tree.live():
+                tree.stop(parent)
+            tree.close()
+            foreign.terminate()
+            foreign.wait(timeout=5)
+
+    def test_profiler_process_tree_crosses_session_without_adopting_foreign(self):
+        self.process_tree_case(False)
+
+    def test_known_profiler_orphan_remains_owned_by_pidfd(self):
+        self.process_tree_case(True)
 
 
 if __name__ == '__main__':
