@@ -18,15 +18,20 @@ static int real(const char *s,double *out) {
 static int report(FILE *f,const char *s,size_t n) { return fwrite(s,1,n,f)==n && fputc('\n',f)!=EOF && fflush(f)==0; }
 int main(int argc,char **argv) {
     lie_tensorfold_path_options o={.context=262144,.slots=5,.depth=6,.confidence=.6,.kv="int8"};
-    lie_sampling sampling={1234,0,.95,20};const char *tokens=NULL,*output=NULL;uint32_t count=32,width=1,warmups=1,repetitions=5;
+    lie_sampling sampling={1234,0,.95,20};const char *tokens=NULL,*output=NULL;uint32_t count=32,width=1,warmups=1,repetitions=5;int drafts=0;
     for(int i=1;i<argc;++i) {
-        if(!strcmp(argv[i],"--help")) { puts("Usage: synapse-lie-bench --root PATH --model PATH --tokens FILE --output FILE [--context N --slots N --depth N --concurrency N --output-tokens N --warmups N --repetitions N --temperature T --top-k K --top-p P --seed N]");return 0; }
+        if(!strcmp(argv[i],"--help")) { puts("Usage: synapse-lie-bench --root PATH --model PATH --tokens FILE --output FILE [--context N --slots N --depth N --drafts on|off --concurrency N --output-tokens N --warmups N --repetitions N --temperature T --top-k K --top-p P --seed N]");return 0; }
         if(i+1==argc) { fputs("Missing option value\n",stderr);return 2; }
         const char *key=argv[i],*v=argv[++i];uint64_t n;
         if(!strcmp(key,"--root"))o.root=v;
         else if(!strcmp(key,"--model"))o.model=v;
         else if(!strcmp(key,"--tokens"))tokens=v;
         else if(!strcmp(key,"--output"))output=v;
+        else if(!strcmp(key,"--drafts")) {
+            if(!strcmp(v,"on"))drafts=1;
+            else if(!strcmp(v,"off"))drafts=0;
+            else { fputs("Drafts must be on or off\n",stderr);return 2; }
+        }
         else if(!strcmp(key,"--temperature")) { if(!real(v,&sampling.temperature))return 2; }
         else if(!strcmp(key,"--top-p")) { if(!real(v,&sampling.top_p) || sampling.top_p<0 || sampling.top_p>1)return 2; }
         else if(!strcmp(key,"--seed")) { if(!integer(v,UINT64_MAX,&sampling.seed))return 2; }
@@ -44,7 +49,7 @@ int main(int argc,char **argv) {
         }
     }
     if(!o.root || !o.model || !tokens || !output || !o.context || !o.slots || o.slots>8 || !width || width>o.slots ||
-       !count || !repetitions || repetitions>100 || warmups>100 || o.depth>15)return 2;
+       !count || !repetitions || repetitions>100 || warmups>100 || o.depth>15 || (drafts && !o.depth))return 2;
     FILE *input=fopen(tokens,"r");if(!input) { perror("Cannot open physical token file");return 2; }
     if((uint64_t)o.context*sizeof(int32_t)>SIZE_MAX) { fclose(input);return 2; }
     int32_t *ids=malloc((size_t)o.context*sizeof(*ids));if(!ids) { fclose(input);return 2; }uint32_t total=0;char word[64];
@@ -59,7 +64,7 @@ int main(int argc,char **argv) {
     if(status==LIE_OK && !report(log,text,bytes))status=LIE_BACKEND_FAILED;
     for(uint32_t trial=0;status==LIE_OK && trial<warmups+repetitions;++trial) {
         if(fprintf(log,"{\"event\":\"trial_begin\",\"trial\":%u,\"warmup\":%s,\"mode\":\"c17-embedded\"}\n",trial,trial<warmups?"true":"false")<0) { status=LIE_BACKEND_FAILED;break; }
-        status=lie_tensorfold_path_run(engine,ids,total,count,width,&sampling,0,&text,&bytes,&error);
+        status=lie_tensorfold_path_run(engine,ids,total,count,width,&sampling,drafts,&text,&bytes,&error);
         if(status==LIE_OK && !report(log,text,bytes))status=LIE_BACKEND_FAILED;
         if(status==LIE_OK)printf("Completed trial %u (%s)\n",trial,trial<warmups?"warmup":"measured");
         fflush(stdout);

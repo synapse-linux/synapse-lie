@@ -7,6 +7,14 @@ upstream path in one process through a small C17 boundary. This is upstream
 delegation and a performance reference, not a completed autonomous C17 executor.
 The previously qualified C17/CUDA implementation remains a separate build.
 
+The original speculative path is now measured as well: **55.58/55.66 decode
+token/s** on short prose and **102.73/102.87** on predictable counting at 128K,
+direct Python/C17 entry. The latter is a separate workload and one observation
+each, not prose parity. See [complete speculative values and counters](TENSORFOLD-DECODE.md).
+Both entries accept `--drafts on|off`; default off preserves this document's AR
+campaigns. The fast composition selects depth6/confidence0.6 and original prompt
+lookup with `TENSORFOLD_MTP_COPY=1`; its MTP implementation remains upstream.
+
 ## Source identity
 
 `third_party/tensorfold-path/` includes every upstream `src/` file, its original
@@ -72,7 +80,7 @@ upstream statistics.
 
 Native `.158` Debug, Release and ASan/UBSan builds each pass three focused
 CTest cases. These exercise the C lifetime/owner/loan boundary with a visibly
-fake CPU module, 14 CLI refusal cases and seven fan/firmware fixture tests;
+fake CPU module, 18 CLI refusal cases, four draft-mode transfers and seven fan/firmware fixture tests;
 they do not exercise GPU inference.
 The embedded-interpreter fixture disables LeakSanitizer because CPython and
 the engine have process-lifetime ownership. ASan/UBSan remain enabled; CLI

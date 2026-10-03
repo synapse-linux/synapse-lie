@@ -1,0 +1,39 @@
+-- The C compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Found Python3: /usr/bin/python3.12 (found suitable version "3.12.3", minimum required is "3.12") found components: Interpreter Development.Embed
+-- Found Python3: /usr/bin/python3.12 (found version "3.12.3") found components: Interpreter
+-- Configuring done (0.3s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-drafts-r1/asan
+{"command": ["cmake", "-S", "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/83a3df4992267f92", "-B", "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-drafts-r1/asan", "-DLIE_TENSORFOLD_PATH=ON", "-DLIE_CORE_ONLY=ON", "-DBUILD_TESTING=ON", "-DCMAKE_BUILD_TYPE=Debug", "-DLIE_SANITIZERS=ON"], "exit_code": 0}
+[ 50%] Building C object CMakeFiles/lie_tensorfold_path.dir/adapters/tensorfold/path.c.o
+[ 50%] Linking C static library liblie_tensorfold_path.a
+[ 50%] Built target lie_tensorfold_path
+[100%] Building C object CMakeFiles/synapse-lie-bench.dir/tools/tensorfold-path-bench.c.o
+[100%] Linking C executable synapse-lie-bench
+[100%] Built target synapse-lie-bench
+[ 50%] Built target lie_tensorfold_path
+[ 50%] Building C object CMakeFiles/test-tensorfold-path.dir/tests/test_tensorfold_path.c.o
+[100%] Linking C executable test-tensorfold-path
+[100%] Built target test-tensorfold-path
+{"command": ["cmake", "--build", "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-drafts-r1/asan", "--parallel", "2", "--target", "synapse-lie-bench", "test-tensorfold-path"], "exit_code": 0}
+Internal ctest changing into directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-drafts-r1/asan
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-drafts-r1/asan
+    Start 1: tensorfold-path-owner-cpu
+1/3 Test #1: tensorfold-path-owner-cpu ........   Passed    0.03 sec
+    Start 2: tensorfold-path-cli-cpu
+2/3 Test #2: tensorfold-path-cli-cpu ..........   Passed    0.19 sec
+    Start 3: spark-fan-thermal-cpu
+3/3 Test #3: spark-fan-thermal-cpu ............   Passed    0.04 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   0.27 sec
+{"command": ["ctest", "--test-dir", "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-drafts-r1/asan", "--output-on-failure", "-R", "^(tensorfold-path-(owner|cli)|spark-fan-thermal)-cpu$"], "exit_code": 0}

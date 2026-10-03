@@ -1,0 +1,113 @@
+{
+  "supervisor": {
+    "pid": 431941,
+    "start_ticks": 72368619,
+    "group": 431941,
+    "parent": 431940,
+    "state": "R"
+  },
+  "started_ns": 1791027142413538519,
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import json,subprocess,sys\ncommands=[['cmake', '-S', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/83a3df4992267f92', '-B', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-drafts-r1/release', '-DLIE_TENSORFOLD_PATH=ON', '-DLIE_CORE_ONLY=ON', '-DBUILD_TESTING=ON', '-DCMAKE_BUILD_TYPE=Release', '-DLIE_SANITIZERS=OFF'], ['cmake', '--build', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-drafts-r1/release', '--parallel', '2', '--target', 'synapse-lie-bench', 'test-tensorfold-path'], ['ctest', '--test-dir', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-drafts-r1/release', '--output-on-failure', '-R', '^(tensorfold-path-(owner|cli)|spark-fan-thermal)-cpu$']]\nfor argv in commands:\n r=subprocess.run(argv)\n print(json.dumps({\"command\":argv,\"exit_code\":r.returncode}),flush=True)\n if r.returncode:sys.exit(r.returncode)\n"
+  ],
+  "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+  "gpu": false,
+  "memory_budget_mib": 4096,
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "CUDA_VISIBLE_DEVICES": "",
+    "LC_ALL": "C",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "mounts": [
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/83a3df4992267f92",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/83a3df4992267f92",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-drafts-r1",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-drafts-r1",
+      true
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-drafts-build-r1",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-drafts-build-r1",
+      true
+    ]
+  ],
+  "thermal_profile": "conservative",
+  "exit_code": 0,
+  "errors": [],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "container": "af71589d94b6538e72ecc90ffb7b25c55dcdbc63299a91e2f0b91088f281d342",
+  "child": {
+    "pid": 433689,
+    "start_ticks": 72369138,
+    "group": 433689,
+    "parent": 433664,
+    "state": "R"
+  },
+  "state_after": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-10-03T11:32:22.574122941Z",
+    "FinishedAt": "2026-10-03T11:32:24.106530283Z"
+  },
+  "container_exit_code": 0,
+  "owned_processes": [
+    {
+      "pid": 433689,
+      "start_ticks": 72369138,
+      "group": 433689,
+      "parent": 433664,
+      "state": "R"
+    },
+    {
+      "pid": 433885,
+      "start_ticks": 72369198,
+      "group": 433689,
+      "parent": 433689,
+      "state": "S"
+    },
+    {
+      "pid": 433886,
+      "start_ticks": 72369204,
+      "group": 433689,
+      "parent": 433885,
+      "state": "S"
+    },
+    {
+      "pid": 434135,
+      "start_ticks": 72369244,
+      "group": 433689,
+      "parent": 433886,
+      "state": "S"
+    },
+    {
+      "pid": 434138,
+      "start_ticks": 72369244,
+      "group": 433689,
+      "parent": 434135,
+      "state": "S"
+    }
+  ],
+  "container_removed": true,
+  "ended_ns": 1791027144880511195,
+  "signals": []
+}

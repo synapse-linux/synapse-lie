@@ -1,5 +1,16 @@
 # synapse-lie — Local Inference Engine
 
+The complete imported speculative path now measures **55.58 / 55.66 decode
+token/s** on a 64-token prose prompt (direct Python / C17 entry, five measured
+256-output trials), and **102.73 / 102.87** on a predictable 128K counting input
+(one 256-output observation each). Long prefill is **2155.19 / 2152.72 token/s**.
+MTP6/confidence0.6 and original prompt lookup are active; all 14 sequences agree
+between entries, with no prefix-cache hits. `--drafts on|off` now exposes this
+choice in both benchmark entries. TensorFold HTTP remains stopped. See
+[full values, counters, graph and published-target limits](docs/TENSORFOLD-DECODE.md).
+This preserves the full upstream speculative baseline; autonomous C17 MTP and
+production reactive/shared-client binding remain open.
+
 The complete imported TensorFold path now also completes **128K physical prompt
 tokens and 32 greedy outputs at C1**. Direct Python measures **2246.81 prefill /
 30.85 decode token/s**; the C17 entry measures **2239.81 / 30.96**. Both output

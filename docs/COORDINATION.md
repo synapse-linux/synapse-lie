@@ -1,5 +1,24 @@
 # DS4 / synapse-lie coordination
 
+## Original speculative-path window with reference stopped — 2026-10-03
+
+The latest reference policy is honored: the pinned HTTP container stays stopped
+throughout CPU prompt preparation and all four imported-engine GPU arms. Its
+complete Config/HostConfig/Image/Id and canonical mounts are preserved.
+Corrected preparation, native Debug/ASan/Release and all four model arms/window
+exit0. The initial generic-tokenizer preparation is retained with child1 /
+controller125 and no model arm. No service restart occurs.
+
+At1791028417661891882 ns final postflight verifies140 recorded identities
+absent, both checked source capsules unchanged, the same lease free and61
+collected files by hash. No GPU compute client remains. The fan-aware profile
+records GPU/ACPI peaks77/87.7 C and minimum GPU headroom8 C, with no policy
+violations. Source `83a3df4992267f92` has1182 files; native benchmark and complete
+upstream identities are retained in the [speculative report](TENSORFOLD-DECODE.md).
+No .157 action, host tuning, dependency installation, deployment, publication or
+inter-thread ACK. These are original upstream MTP/lookup measurements, not the
+custom MTP port assigned to the other fork.
+
 ## Latest dedicated .158 reference policy — 2026-10-03
 
 The owner explicitly supersedes automatic TensorFold restoration: leave the

@@ -16,6 +16,13 @@ ownership, and does not replace the production generation/state/reactive API.
 The [baseline contract](TENSORFOLD-PATH.md) records these limits; final shared
 C17 ownership and reactive scheduling remain acceptance requirements.
 
+The original speculative path is now measured through both benchmark entries
+with `--drafts on`: 55.58/55.66 token/s on short prose and 102.73/102.87 on
+predictable counting at128K. MTP6/confidence0.6 and upstream prompt lookup are
+active; these are different workloads. This extends the imported performance
+reference without claiming a C17 reactive or custom MTP implementation. See
+[the complete decode contract and results](TENSORFOLD-DECODE.md).
+
 The complete imported path has fixed AR baselines at 8K and 128K on .158.
 These retain the original GPU kernels; they do not establish autonomous C17 or
 MTP-enabled throughput parity. Maximum fan power triggers closer telemetry,

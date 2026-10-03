@@ -1,5 +1,41 @@
 # Isolated OpenAI reactive API increment
 
+## Complete speculative baseline and explicit draft mode — 2026-10-03
+
+Both benchmark entries now accept `--drafts on|off`, passing the already
+supported request flag to the unchanged imported engine. Default off preserves
+the AR baseline. Native Debug/Release/ASan each pass three focused CTests,
+including 18 refusals and four successful CPU-fixture draft-mode transfers.
+The model/scheduler/numerical source is unchanged; no custom MTP implementation
+is introduced into this fork.
+
+Short prose (64 physical IDs, thinking on, temperature1, seed1234, C1, MTP6,
+confidence0.6, prompt lookup on) completes one warmup plus five measured
+256-output trials per entry. Decode medians are 55.578131 direct / 55.657664
+C17 entry token/s, with overlapping ranges. Each trial accepts149/263 drafts,
+106 rounds, 2.405660 outputs after first per round and zero cached-prefix tokens.
+The 128K predictable counting prompt completes256 outputs per entry in one
+observation: prefill2155.189137/2152.719996, decode102.730298/102.868931 token/s;
+217/227 accepted,38 rounds,6.710526 outputs after first per round, cached0.
+All14 complete sequences match between entries within each workload; the long
+greedy prefix also matches32 qualified AR IDs. The counting result is not
+long-context prose or an isolated MTP/lookup/context effect.
+
+The 31 token/s reported previously used AR/drafts off and32 outputs. This
+campaign exposes the original fast configuration, without equating differing
+workloads to the recipe's62.4 prose headline or the separate vLLM/NVFP4 recipe.
+See [all timings, counters, charts and limits](TENSORFOLD-DECODE.md).
+
+Initial generic-tokenizer preparation fails before any GPU model arm
+(container1/controller125); the original CUDA renderer/tokenizer correction and
+all four model arms/window exit0. Failures remain retained. Final postflight
+verifies140 identities absent, both checked capsules unchanged, the lease free
+and61 collected files by hash. GPU/ACPI peaks77/87.7 C, minimum GPU headroom8 C;
+all777 observations have no violations,182 record maximum fan power. TensorFold
+HTTP stays stopped throughout, with full identity/configuration/mounts preserved.
+The complete-path numerical baseline is fixed; autonomous C17/reactive ownership,
+native MTP/vision, repeated context/concurrency and shared clients remain open.
+
 ## Complete-path 128K baseline and fan telemetry — 2026-10-03
 
 Both unchanged imported-engine entries complete 131072 physical prompt tokens

@@ -8,6 +8,15 @@ original engine for the performance baseline. It is not a completed C17 port
 or production HTTP/reactive binding. See [source, API and test scope](TENSORFOLD-PATH.md).
 The qualified owned C17/CUDA work below remains a separate implementation.
 
+The [complete speculative campaign](TENSORFOLD-DECODE.md) now enables the
+unchanged upstream MTP6/confidence0.6 and prompt-lookup path. Direct/C17-entry
+decode is55.58/55.66 token/s on short prose, five measured trials, and
+102.73/102.87 on predictable128K counting, one observation each. Its long
+prefill is2155.19/2152.72 token/s. The CLI now selects `--drafts on|off` explicitly;
+defaultoff retains AR behavior. Numerical/model/scheduler source is unchanged,
+and the custom MTP/vision port remains with the other fork. Full native C17,
+reactive/shared-client and published-headline parity remain acceptance gates.
+
 The unchanged imported path now has complete 8K and 128K AR baselines. At 128K,
 direct/C17-entry prefill is2246.81/2239.81 and decode30.85/30.96 token/s, one
 observation each, with drafts off. These are not the recipe's speculative

@@ -365,6 +365,8 @@
     "verification": "docs/benchmarks/2026-10-03/tensorfold-path/verification.json",
     "long_context_verification": "docs/benchmarks/2026-10-03/tensorfold-path-128k/verification.json",
     "thermal_profile": "fan-controller-firmware-margin-v1",
-    "reference_policy": "test-only-no-automatic-restart"
+    "reference_policy": "test-only-no-automatic-restart",
+    "speculative_verification": "docs/benchmarks/2026-10-03/tensorfold-speculative/verification.json",
+    "speculative_performance": "Original upstream MTP6/confidence0.6 plus prompt lookup: short prose direct55.578/C17 entry55.658 token/s, five measured trials; predictable128K direct102.730/C17 entry102.869 decode and2155.189/2152.720 prefill, one observation each; not autonomous C17 MTP or prose-headline parity"
   }
 }
