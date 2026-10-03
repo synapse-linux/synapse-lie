@@ -58,7 +58,7 @@ cmake -S . -B build/tensorfold-path \
   -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release
 cmake --build build/tensorfold-path --parallel 2
 ctest --test-dir build/tensorfold-path --output-on-failure \
-  -R '^tensorfold-path-(owner|cli)-cpu$'
+  -R '^(tensorfold-path-(owner|cli)|spark-fan-thermal)-cpu$'
 ```
 
 The composition refuses simultaneous `LIE_CUDA_KERNELS` or `LIE_GUFO_RUNTIME`;
@@ -70,9 +70,10 @@ Benchmark output separates loading, warmups, fresh-prefix trial timing, time to
 first token and inter-output throughput, retaining exact output IDs and native
 upstream statistics.
 
-Native `.158` Debug, Release and ASan/UBSan builds each pass the two focused
+Native `.158` Debug, Release and ASan/UBSan builds each pass three focused
 CTest cases. These exercise the C lifetime/owner/loan boundary with a visibly
-fake CPU module and 14 CLI refusal cases; they do not exercise GPU inference.
+fake CPU module, 14 CLI refusal cases and seven fan/firmware fixture tests;
+they do not exercise GPU inference.
 The embedded-interpreter fixture disables LeakSanitizer because CPython and
 the engine have process-lifetime ownership. ASan/UBSan remain enabled; CLI
 refusals run with leak detection enabled. No leak-free reusable runtime is claimed.
@@ -169,7 +170,7 @@ controllers and native build logs are beside the report. No `.157`, deployment,
 publication, host tuning, installation or inter-thread ACK occurs.
 
 This closes the **8K/C1 complete-path baseline**, not the full port target.
-Long-context/concurrent measurements, tokenizer/shared HTTP clients, production
+Repeated long-context/concurrent measurements, tokenizer/shared HTTP clients, production
 cancellation/credit/retirement and owned C17 reactive inference remain open.
 The next conversion must preserve the original complete dispatch, GPU kernels,
 batching and PLE overlap against this reference rather than replacing numerical
@@ -184,3 +185,86 @@ python3 docs/benchmarks/2026-10-03/tensorfold-path/plot.py
 
 The analyzer requires the retained local evidence collection. Plotting uses the
 already available Matplotlib; no dependency installation is part of this recipe.
+
+## 128K complete-path baseline
+
+Both entries now complete **131072 physical prompt tokens**, 32 greedy output
+tokens and C1 on dedicated `.158`, using the same full imported engine and the
+8K campaign's capacity 262144, five slots, int8 KV, depth6 and prefill rows2048.
+Each entry has one load and one measured request, with no request warmup. Upstream
+startup still warms its kernels. This is a single observation per entry, not
+a repeated-performance result or a general long-context quality evaluation.
+
+| Entry | Load s | Prefill / first token s | Prefill token/s | Inter-output s | Decode token/s | Request wall s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Direct Python | 245.551432 | 58.336843 | 2246.813405 | 1.004723 | 30.854286 | 59.341689 |
+| In-process C17 entry | 131.616547 | 58.519353 | 2239.806041 | 1.001146 | 30.964514 | 59.520642 |
+
+The observed C-entry differences are −0.312% prefill and +0.357% decode. The
+two complete 32-token sequences agree with each other and with the earlier
+owned C17/CUDA 128K sequence. Native counters report zero reused-prefix and
+drafted tokens. Decode measures 31 inter-output intervals; loading, C prompt
+transfer and outer JSON/file work are excluded from these throughput values.
+Startup differs because extensions rebuild under the new source path in the
+first arm and are cached for the second; this is not a faster-C-startup result.
+
+The 8K medians above and the 128K observations here come from separate windows
+and have different repetition/warming protocols. They show the scale of the
+baseline, but cannot establish a causal context-length or thermal effect.
+The C entry still embeds Python/Torch/Triton. Native C17 performance parity,
+reactive benefits, batching, HTTP, MTP and vision are not established by this pair.
+
+![128K single observations](benchmarks/2026-10-03/tensorfold-path-128k/benchmark.svg)
+
+The owner directs observing the installed fan controller's power state instead
+of rejecting every ACPI sample above 85 C. The explicitly selected
+[fan/firmware profile](SPARK-THERMAL.md) continues inference at 12/12 and targets
+0.5-second polling there, retaining firmware margins and separate GPU/NVMe
+telemetry. It changes no fan curve, power setting or clock.
+
+| Entry | GPU peak C | ACPI peak C | Minimum GPU headroom C | Full-speed samples / total | Minimum MemAvailable bytes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Direct Python | 74 | 85.1 | 10 | 81 / 295 | 8126881792 |
+| In-process C17 entry | 75 | 87.8 | 9 | 91 / 198 | 14964232192 |
+
+These observations cover loading, request execution and retirement. None
+violates the selected profile. They are not timing intervals inside inference.
+
+![Complete-process thermal and fan telemetry](benchmarks/2026-10-03/tensorfold-path-128k/thermal.svg)
+
+The preceding 128K attempt remains excluded under its original 85 C policy:
+supervisor/window exit125 at ACPI85.4 C, but actual model exit0 with 32 completed
+outputs. Both codes are retained, correcting the earlier incomplete-output
+status. The new model arms and window all exit0; the historical failed attempt
+is never overwritten or counted in the new comparison.
+
+Source capsule `a8b94a2ec7105a01` contains 1135 files. Its archive SHA256 is
+`b28ec363bf8730a175783afe184e2920bf4cc61acefaac1f08a19a43f989c34c`; model/benchmark
+sources are byte-identical to the qualified 8K capsule. The same qualified
+Release executable is used. Postflight at1791026189853029263 ns verifies139
+recorded identities absent, both capsules unchanged, the lease free and63
+collected files by hash. The reference was restored healthy/idle, PID402417/
+start72218789, with full configuration and canonical mounts unchanged.
+
+**Subsequent owner direction:** leave TensorFold stopped between experiments;
+start it only when required for a test. This supersedes automatic restoration
+for future windows without changing the preceding restoration receipts. The
+idle-stop receipt is retained beside the report.
+
+The [CSV](benchmarks/2026-10-03/tensorfold-path-128k/measurements.csv),
+[complete IDs, module hashes and statistics](benchmarks/2026-10-03/tensorfold-path-128k/measurements.json),
+[verification](benchmarks/2026-10-03/tensorfold-path-128k/verification.json) and
+[telemetry CSV](benchmarks/2026-10-03/tensorfold-path-128k/telemetry.csv) retain the
+full values. Native CPU logs, executed controllers, model logs and rejected
+old-policy evidence are beside those artifacts.
+
+Rebuild the report offline, then plot with the existing Matplotlib installation:
+
+```sh
+python3 docs/benchmarks/2026-10-03/tensorfold-path-128k/analyze.py
+MPLCONFIGDIR=evidence/matplotlib-cache python3 docs/benchmarks/2026-10-03/tensorfold-path-128k/plot.py
+```
+
+This fixes the complete-path reference at 8K and 128K before further conversion.
+The autonomous C17 engine must preserve the complete optimized dispatch,
+native batch and SSD overlap against it; the full port/performance goal is open.

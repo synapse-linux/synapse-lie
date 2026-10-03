@@ -1,5 +1,28 @@
 # DS4 / synapse-lie coordination
 
+## Latest dedicated .158 reference policy — 2026-10-03
+
+The owner explicitly supersedes automatic TensorFold restoration: leave the
+pinned reference stopped between experiments and start it only when a test
+requires it. Do not spend every LIE window reloading the reference. This changes
+the desired running state, not its image/configuration/mount identity or GPU
+lease rules. Historical stop/restore receipts remain unchanged.
+
+The complete imported 128K/C1 AR direct/C17 pair and window exit0 under the
+explicit fan/firmware profile; maximum fan power does not stop inference.
+Postflight at1791026189853029263 ns verifies139 identities absent, both capsules
+unchanged, the lease free and63 files by hash. The reference was restored
+healthy/idle, PID402417/start72218789, under the preceding policy. Subsequently,
+the owner-directed idle controller stops that exact healthy/idle container,
+exits0, verifies its old identity absent and configuration/mounts unchanged,
+and observes no GPU compute clients. It performs no restart. Receipts are in
+`evidence/tensorfold-reference-idle-r1/` on .158 and beside the
+[128K report](TENSORFOLD-PATH.md#128k-complete-path-baseline).
+
+Source capsules, leases, persistent private build/cache paths, read-only model
+mounts and owned-process retirement still apply. No .157 action, host tuning,
+dependency installation, deployment, publication or inter-thread ACK occurs.
+
 ## Complete upstream TensorFold baseline — 2026-10-03
 
 The dedicated .158 assignment and existing pinned-container stop/restore

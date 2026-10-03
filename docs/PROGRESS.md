@@ -1,5 +1,38 @@
 # Isolated OpenAI reactive API increment
 
+## Complete-path 128K baseline and fan telemetry — 2026-10-03
+
+Both unchanged imported-engine entries complete 131072 physical prompt tokens
+and 32 greedy outputs at C1. Direct Python gives 58.336843 s prefill / 2246.813405
+token/s and 30.854286 decode token/s; the C17 entry gives 58.519353 s / 2239.806041
+and 30.964514 token/s. One observation per entry, no request warmup, drafts off,
+zero reused-prefix tokens. The two sequences and the earlier owned C17/CUDA
+128K sequence match. Native Debug/Release/ASan each pass three focused CTests.
+This is delegated AR evidence, not native C17 or MTP-enabled target parity.
+
+The owner directs observing installed dynamic fan power rather than rejecting
+every ACPI reading above 85 C. The explicit read-only fan/firmware profile
+continues at 12/12 with a 0.5-second polling target. GPU/ACPI peaks are 75/87.8 C,
+minimum GPU headroom 9 C and no recorded policy violations. The rejected old
+128K attempt preserves supervisor/window125 and actual model0 with32 outputs;
+the earlier incomplete-output status is corrected. Model sources are unchanged.
+See [all values and charts](TENSORFOLD-PATH.md#128k-complete-path-baseline) and
+[telemetry contract](SPARK-THERMAL.md).
+
+New window and model exits0. Final collection verifies139 recorded identities
+absent, both capsules unchanged, the lease free and63 files by hash. The reference
+was restored unchanged under the preceding policy. The owner then supersedes
+automatic restoration: TensorFold stays stopped between experiments and starts
+only when required for tests. The subsequent idle-stop receipt exits0 and
+verifies GPU free and reference configuration preserved.
+
+The additional owner-supplied Spark repository uses vLLM/NVFP4/MTP3, not the
+imported TensorFold MLX4/int8 path. Its decode figures and TensorFold's published
+62.4 token/s both use speculative generation and different workload protocols.
+Next baseline work exposes AR/MTP selection and measures the unchanged original
+speculative path. Custom MTP/vision porting remains with the other fork; final
+C17/reactive ownership, repeated context/concurrency and shared clients are open.
+
 ## Complete TensorFold path before conversion — 2026-10-03
 
 The owner explicitly requests importing and testing the complete path before

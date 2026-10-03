@@ -8,6 +8,16 @@ original engine for the performance baseline. It is not a completed C17 port
 or production HTTP/reactive binding. See [source, API and test scope](TENSORFOLD-PATH.md).
 The qualified owned C17/CUDA work below remains a separate implementation.
 
+The unchanged imported path now has complete 8K and 128K AR baselines. At 128K,
+direct/C17-entry prefill is2246.81/2239.81 and decode30.85/30.96 token/s, one
+observation each, with drafts off. These are not the recipe's speculative
+62.4 token/s short-context prose result. The additional owner-supplied
+[Spark recipe](https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark)
+uses vLLM and an NVFP4 checkpoint with MTP3/FP8 KV; it is a separate comparator,
+not the imported MLX4/int8 TensorFold engine. Benchmark protocols must retain
+context occupancy, draft mode, output length, sampling and workload identity.
+See [full values](TENSORFOLD-PATH.md#128k-complete-path-baseline).
+
 Status: **C17 weight ownership, numerical text stages and shared CUDA session
 qualified; shared generation and physical-token benchmark execute the original
 model; 32-token greedy reference smoke passes; matched performance pending**.

@@ -361,7 +361,10 @@
     "patches": "0001..0008",
     "selection": "LIE_TENSORFOLD_PATH=ON",
     "ownership": "upstream-delegated, process-lifetime-only",
-    "performance": "Qualified original8K/C1 delegated baseline: direct2575.953/34.419 versus C17 entry2569.499/34.328 token/s; full autonomous C17/performance target remains open",
-    "verification": "docs/benchmarks/2026-10-03/tensorfold-path/verification.json"
+    "performance": "Qualified delegated AR baselines: 8K medians direct2575.953/34.419 versus C17 entry2569.499/34.328 token/s; 128K single observations direct2246.813/30.854 versus C17 entry2239.806/30.965; full autonomous C17 and MTP-enabled targets remain open",
+    "verification": "docs/benchmarks/2026-10-03/tensorfold-path/verification.json",
+    "long_context_verification": "docs/benchmarks/2026-10-03/tensorfold-path-128k/verification.json",
+    "thermal_profile": "fan-controller-firmware-margin-v1",
+    "reference_policy": "test-only-no-automatic-restart"
   }
 }

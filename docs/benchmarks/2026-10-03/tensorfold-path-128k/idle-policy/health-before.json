@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "backend": "tensorfold",
+  "busy": false,
+  "requests_running": 0,
+  "prompt_tokens_total": 0,
+  "completion_tokens_total": 0,
+  "prefill_seconds_total": 0.0,
+  "context_length": 262144
+}

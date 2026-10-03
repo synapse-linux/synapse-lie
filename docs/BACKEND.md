@@ -16,6 +16,12 @@ ownership, and does not replace the production generation/state/reactive API.
 The [baseline contract](TENSORFOLD-PATH.md) records these limits; final shared
 C17 ownership and reactive scheduling remain acceptance requirements.
 
+The complete imported path has fixed AR baselines at 8K and 128K on .158.
+These retain the original GPU kernels; they do not establish autonomous C17 or
+MTP-enabled throughput parity. Maximum fan power triggers closer telemetry,
+not automatic inference retirement. TensorFold remains stopped between tests
+under the owner's latest direction. See [128K scope and complete values](TENSORFOLD-PATH.md#128k-complete-path-baseline).
+
 A C ABI over Gufo Model/Session is still delegation, not reimplementation. It is
 acceptable as an **explicit transitional implementation**, not something to
 rename and claim as an owned backend. Do not require a big-bang rewrite before

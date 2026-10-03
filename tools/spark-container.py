@@ -13,7 +13,8 @@ import time
 IMAGE = 'sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a'
 
 
-def run(root, source, output, argv, *, mounts, env, gpu=False, budget_mib=4096, timeout=1800, lease_fd=None):
+def run(root, source, output, argv, *, mounts, env, gpu=False, budget_mib=4096, timeout=1800, lease_fd=None,
+        thermal_profile='conservative'):
     root, source, output = [Path(p).resolve(strict=True) for p in (root, source, output)]
     if not source.is_relative_to(root) or not output.is_relative_to(root) or not argv:
         raise ValueError('Expected owned source/evidence paths and a command')
@@ -24,7 +25,8 @@ def run(root, source, output, argv, *, mounts, env, gpu=False, budget_mib=4096, 
     lease = os.dup(lease_fd) if lease_fd is not None else os.open(lock, os.O_RDWR | os.O_CLOEXEC | os.O_NOFOLLOW)
     record = {'supervisor': observer.identity(os.getpid()), 'started_ns': time.time_ns(),
               'argv': argv, 'image': IMAGE, 'gpu': gpu, 'memory_budget_mib': budget_mib,
-              'environment': env, 'mounts': mounts, 'exit_code': 125, 'errors': []}
+              'environment': env, 'mounts': mounts, 'thermal_profile': thermal_profile,
+              'exit_code': 125, 'errors': []}
     container = None
     tree = None
     interrupted = []
@@ -45,6 +47,13 @@ def run(root, source, output, argv, *, mounts, env, gpu=False, budget_mib=4096, 
         fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
         record['lease'] = observer.check_lease(lease, lock)
         observer.REFERENCE = observer.reference_processes()
+        if thermal_profile == 'fan-controller-firmware-margin-v1':
+            spec = importlib.util.spec_from_file_location('owned_fan_thermal', source / 'tools/spark-thermal.py')
+            monitor = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(monitor)
+            monitor.install(observer)
+        elif thermal_profile != 'conservative':
+            raise RuntimeError('Unknown thermal profile')
         thermal = observer.sensors()
         with (output / 'observations.jsonl').open('x') as telemetry:
             first = observer.sample(telemetry, thermal, exclusive_model=gpu)
@@ -83,10 +92,10 @@ def run(root, source, output, argv, *, mounts, env, gpu=False, budget_mib=4096, 
                     save('start.json', record)
                 tree.refresh()
                 observer.check_lease(lease, lock)
-                observer.sample(telemetry, thermal, exclusive_model=gpu, owned_tree=tree)
+                observation = observer.sample(telemetry, thermal, exclusive_model=gpu, owned_tree=tree)
                 if interrupted or time.monotonic() - started > timeout:
                     raise RuntimeError('Interrupted' if interrupted else 'Timeout')
-                time.sleep(1)
+                time.sleep(observation.get('telemetry_interval_s', 1.0))
     except BaseException as exc:
         record['errors'].append({'type': type(exc).__name__, 'message': str(exc)})
         record['exit_code'] = 125

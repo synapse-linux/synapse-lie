@@ -1,0 +1,3 @@
+arm,trial,warmup,prompt_tokens,outputs,single_load_s,prefill_to_sample_s,prefill_to_sample_tps,inter_output_s,inter_output_tps,request_wall_s,trial_wall_s,upstream_prefill_s_rounded,upstream_decode_s_rounded,upstream_rounds,cached_tokens,output_sha256_i32_le
+python-direct,0,False,131072,32,245.551432157,58.336842615,2246.813405124154,1.004722657,30.854285791228055,59.341688613,59.341698261,58.3352,1.0052,31,0,dc526bca085330bafecd54bd4852e71d055f9ad5aee6d2830d4910888d2921e6
+c17-embedded,0,False,131072,32,131.616546581,58.519352834,2239.8060411195556,1.001146025,30.964513892965815,59.520642345,59.520652104,58.5179,1.0015,31,0,dc526bca085330bafecd54bd4852e71d055f9ad5aee6d2830d4910888d2921e6

@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "docker",
+    "stop",
+    "--time",
+    "120",
+    "5917f7e59b320cd4a75ca30a31cc01f49987f3ccc1f59d811e0f65a10bb6660a"
+  ],
+  "exit_code": 0,
+  "stdout": "Flag --time has been deprecated, use --timeout instead\n5917f7e59b320cd4a75ca30a31cc01f49987f3ccc1f59d811e0f65a10bb6660a\n",
+  "stderr": ""
+}

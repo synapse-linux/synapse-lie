@@ -22,6 +22,7 @@ REFERENCE = {}
 REFERENCE_CONTAINER = '5917f7e59b320cd4a75ca30a31cc01f49987f3ccc1f59d811e0f65a10bb6660a'
 REFERENCE_IMAGE = 'sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a'
 REFERENCE_CONFIG = 'a4de4624a2ab3346504c48585a7dff773839b7e9804f07f4fad990922448c2a7'
+THERMAL_MONITOR = None  # Explicit dedicated-host profile; defaults stay conservative.
 
 
 def identity(pid):
@@ -182,7 +183,7 @@ def sensors():
                         'label': label.read_text().strip() if label.exists() else None})
     if not any(s['name'] in ('acpitz', 'k10temp', 'coretemp') for s in out):
         raise RuntimeError('No platform CPU/ACPI thermal observations')
-    return out
+    return THERMAL_MONITOR.configure(out) if THERMAL_MONITOR is not None else out
 
 
 def observe(thermal, owned_group=None, exclusive_model=False, owned_tree=None):
@@ -192,8 +193,11 @@ def observe(thermal, owned_group=None, exclusive_model=False, owned_tree=None):
         raise RuntimeError('Unexpected GPU identity/count')
     row = {'time_ns': time.time_ns(), 'gpu_uuid': fields[0], 'gpu_c': float(fields[1]),
            'gpu_utilization': int(fields[2]), 'temperatures': [], 'clients': [], 'violations': []}
-    if not 0 <= row['gpu_c'] < 85:
-        row['violations'].append('GPU thermal limit or invalid reading')
+    if THERMAL_MONITOR is None:
+        if not 0 <= row['gpu_c'] < 85:
+            row['violations'].append('GPU thermal limit or invalid reading')
+    else:
+        THERMAL_MONITOR.observe(row)
     for sensor in thermal:
         value = int(Path(sensor['path']).read_text()) / 1000
         row['temperatures'].append({**sensor, 'value_c': value})

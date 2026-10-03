@@ -1,5 +1,16 @@
 # synapse-lie — Local Inference Engine
 
+The complete imported TensorFold path now also completes **128K physical prompt
+tokens and 32 greedy outputs at C1**. Direct Python measures **2246.81 prefill /
+30.85 decode token/s**; the C17 entry measures **2239.81 / 30.96**. Both output
+sequences match the preceding owned C17/CUDA result. This is one observation per
+entry with drafts off, not the MTP-enabled recipe's headline decode. Native
+Debug/ASan/Release pass three focused CTests each. The fan-aware supervisor
+continues at 12/12 and records GPU/ACPI peaks 75/87.8 C without violations.
+TensorFold stays stopped between tests under the owner's latest direction.
+See [full timings and charts](docs/TENSORFOLD-PATH.md#128k-complete-path-baseline).
+The complete-path baseline is delegated; the autonomous C17 port remains open.
+
 The current TensorFold work now prioritizes the **complete unchanged engine
 path before conversion**, as requested by the owner. A separate opt-in
 `LIE_TENSORFOLD_PATH` composition embeds all independently fetched upstream

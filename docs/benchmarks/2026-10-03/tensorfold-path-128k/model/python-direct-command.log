@@ -1,0 +1,8 @@
+[tensorfold] CUDA rank 0 startup estimate 101.66 GiB within 105.12 GiB; native 262144, allocated prompt/reply window 262144, cache slots 262151
+[tensorfold] building CUDA extension tensorfold_qmm_v3 (first start after an install or update; later starts reuse it)
+[tensorfold] building CUDA extension tensorfold_qwen4_exp_gdn_io (first start after an install or update; later starts reuse it)
+[tensorfold] building CUDA extension tensorfold_gdn_v2 (first start after an install or update; later starts reuse it)
+[tensorfold] building CUDA extension tensorfold_experts_v6 (first start after an install or update; later starts reuse it)
+[tensorfold] building CUDA extension tensorfold_qwen4_exp_gdn (first start after an install or update; later starts reuse it)
+[tensorfold] Flash Next on CUDA: 1 to 6 MTP drafts a round, a chain stops before a later draft under 60%; 5 streams of 262144 prompt/reply tokens (4799 MiB a stream), eager; int8 KV cache (fp16 scale per 32 values); n-gram tables read from SSD at each lookup; 0 decode graphs captured; prompt kernels warmed in 105.2s
+Completed trial 0
