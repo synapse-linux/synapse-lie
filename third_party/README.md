@@ -1,5 +1,15 @@
 # Provenance and dependency boundaries
 
+The complete v0.6.1 reference in `tensorfold-v061-path/` imports all814 official
+files at `17c73e189f5e6a5304cda7ea37f086f9c49b4788`, then applies the sole default
+official recipe patch, yielding815 engine files. `tensorfold-v061-recipe/`
+contains all27 recipe files at `4c0dea8ebe93a1d445d6a716b5a38995ff6e9362`.
+Manifests preserve original blobs, hashes, patch bytes and application identity.
+The engine's Apache-2.0 LICENSE/NOTICE/LICENSES/THIRD_PARTY_NOTICES and prior MIT
+notices remain. The recipe keeps its MIT license; its historical statement about
+the engine's MIT license does not override v0.6.1's own notices. No first-party
+numerical rewrite occurs. [Source and baseline scope](../docs/TENSORFOLD-V061.md).
+
 First-party runtime, tools, tests, ABI and adapter are MIT (`../LICENSE`), with
 derived components identified below and their notices preserved. No sibling DS4/CachyOS project sources, recipes,
 configs or binaries were imported. Read-only inventory/qualification observations are

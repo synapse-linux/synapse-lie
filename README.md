@@ -1,5 +1,11 @@
 # synapse-lie — Local Inference Engine
 
+The current owner-directed gate is the **complete TensorFold v0.6.1 recipe
+baseline before conversion**. All814 original engine files and27 recipe files
+are imported; only the official default patch is applied. The original GPU/HTTP
+path is being tested on .158, with quality/performance acceptance pending.
+See [complete source, protocol and scope](docs/TENSORFOLD-V061.md).
+
 The owned C17/CUDA engine now samples completed logits on the GPU through the
 shared reactive generator, reducing the vocabulary D2H loan from 496640 to 8
 bytes. Native Debug/Release/ASan pass 7/7 focused tests; GPU vectors and bounded

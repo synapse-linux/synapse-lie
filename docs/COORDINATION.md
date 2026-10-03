@@ -1,5 +1,17 @@
 # DS4 / synapse-lie coordination
 
+## Complete TensorFold v0.6.1 baseline in progress — 2026-10-03
+
+The owner requires complete source import and original-path qualification before
+conversion resumes. On dedicated .158, source capsule78e78c898d4bf7c9 verifies
+849 files, with full engine/recipe identity retained. The existing exclusive
+lease and fan/firmware monitor cover the original v0.6.1 HTTP/GPU baseline,
+including private kernel compilation and requests. The pinned v0.3.6.3 reference
+stays stopped and retains its image/configuration/mounts. No dependency install,
+host tuning, service deployment, .157 action or publication. Source/readiness
+and upstream HC self-checks pass; numerical/performance acceptance is pending.
+See [full source and test gate](TENSORFOLD-V061.md).
+
 ## Native shared sampling window — 2026-10-03
 
 The dedicated .158 assignment admits native C17/CUDA sampling builds, focused

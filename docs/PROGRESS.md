@@ -1,5 +1,16 @@
 # Isolated OpenAI reactive API increment
 
+## Current complete TensorFold reference before conversion — 2026-10-03
+
+The corrected owner-supplied TensorFold recipe pins v0.6.1. All814 engine and27
+recipe files are independently imported; only the default official patch is
+applied without fuzz, yielding815 engine files. Original Apache/MIT/third-party
+notices are preserved. The complete original HTTP/GPU path is being tested on
+.158 before conversion resumes. Production numerical/runtime code is unchanged;
+the v0.3.6.3 reference remains preserved. See [source and qualification gate](TENSORFOLD-V061.md).
+The superseded uncommitted vLLM import is removed from active source and retained
+under ignored evidence; no vLLM runtime, GPU run, installation or commit occurs.
+
 ## Shared CUDA sampling and forward parity diagnostic — 2026-10-03
 
 Owned CUDA sampling is connected through asynchronous execution ABI3 and the
