@@ -58,10 +58,11 @@ int main(void) {
     out=fopen(path,"w+");assert(out && execute(&o,host,ids,15,out)==3);assert(!fclose(out));
     assert(!session_test_resources && !session_test_fault);
 #endif
-    for(unsigned users=1;users<=2;++users) {
-        o.users=users;out=fopen(path,"w+");assert(out && execute(&o,host,ids,15,out)==0);
+    for(unsigned keep=0;keep<2;++keep)for(unsigned users=1;users<=2;++users) {
+        o.keep_prefill_logits=keep;o.users=users;out=fopen(path,"w+");assert(out && execute(&o,host,ids,15,out)==0);
         text=read_output(out);assert(strstr(text,"\"status\":0") && strstr(text,"\"outputs\":5,\"position\":19") && strstr(text,"\"decode_windows\":4"));
         unsigned count=0;for(char *at=text;(at=strstr(at,"\"event\":\"request\""));++at)++count;
+        assert(strstr(text,keep?"\"prefill_logits\":\"each\"":"\"prefill_logits\":\"last\""));
         assert(count==users && strstr(text,"\"event\":\"complete\",\"exit_code\":0"));fputs(text,stdout);free(text);assert(!fclose(out));
 #ifdef LIE_SESSION_STUB
         assert(!session_test_resources);

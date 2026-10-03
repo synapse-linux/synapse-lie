@@ -34,7 +34,7 @@ static lie_status finish_failed(lie_generator *g,lie_error *e) {
 lie_status lie_generator_create(const lie_execution *x,const int32_t *ids,uint32_t n,const lie_generator_options *o,lie_flow *flow,lie_generator **out,lie_error *e) {
     if(!x || x->abi_version!=LIE_EXECUTION_ABI || x->struct_bytes!=sizeof(*x) || !x->context || !x->vocab || x->vocab>INT32_MAX || !x->max_rows || x->max_rows>x->capacity ||
        !x->snapshot || !x->begin || !x->advance || !x->cancel || !x->logits || !x->resolve || !x->retire || !x->fd ||
-       !ids || !n || n>x->capacity || !o || !o->max_tokens || o->max_tokens>x->capacity-n || o->stop_count>LIE_GENERATION_STOP_IDS || !out || *out || !flow)
+       !ids || !n || n>x->capacity || !o || !o->max_tokens || o->max_tokens>x->capacity-n || o->stop_count>LIE_GENERATION_STOP_IDS || o->keep_prefill_logits>1 || !out || *out || !flow)
         return fail(e,LIE_INVALID,"Invalid generation request or execution binding");
     for(uint32_t i=0;i<n;++i)if(ids[i]<0 || (uint32_t)ids[i]>=x->vocab)return fail(e,LIE_INVALID,"Invalid generation input token");
     for(uint32_t i=0;i<o->stop_count;++i)if(o->stop_ids[i]<0 || (uint32_t)o->stop_ids[i]>=x->vocab)return fail(e,LIE_INVALID,"Invalid generation stop token");
@@ -129,7 +129,9 @@ lie_status lie_generator_advance(lie_generator *g,lie_error *e) {
     }
     g->prefill=g->state.prefilled<g->state.prompt_tokens;g->rows=g->prefill?g->state.prompt_tokens-g->state.prefilled:1;if(g->rows>x->max_rows)g->rows=x->max_rows;
     const int32_t *ids=g->prefill?g->prompt+g->state.prefilled:&g->state.pending_token;
-    uint32_t accepted=0;uint64_t ticket=0;r=x->begin(x->context,ids,g->rows,g->prefill,&ticket,&accepted,e);if(r!=LIE_OK)return broken(g,r,e,NULL);
+    uint32_t mode=g->prefill?LIE_EXECUTION_PREFILL:LIE_EXECUTION_DECODE;
+    if(g->prefill && !g->options.keep_prefill_logits && g->state.prefilled+g->rows<g->state.prompt_tokens)mode=LIE_EXECUTION_PREFILL_STATE;
+    uint32_t accepted=0;uint64_t ticket=0;r=x->begin(x->context,ids,g->rows,mode,&ticket,&accepted,e);if(r!=LIE_OK)return broken(g,r,e,NULL);
     if(!accepted) { if(!x->io)return broken(g,LIE_BACKEND_FAILED,e,"Generation retry has no I/O notifier");g->state.phase=LIE_GENERATOR_WAIT_IO;return LIE_OK; }
     if(accepted!=1 || !ticket || ticket<=g->ticket)return broken(g,LIE_BACKEND_FAILED,e,"Invalid generation submission ticket");
     g->ticket=ticket;g->cancelled=0;g->state.active=1;g->state.phase=LIE_GENERATOR_RUNNABLE;return LIE_OK;

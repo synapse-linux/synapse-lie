@@ -51,13 +51,15 @@ and a stream; there is no shared workspace pool or native GPU batching here.
 
 ## Window lifecycle
 
-`begin` accepts copied physical token IDs and PP/TG mode. It checks input range,
+`begin` accepts copied physical token IDs and DECODE, PREFILL or PREFILL_STATE
+mode. It checks input range,
 remaining capacity, monotonic ticket space and enough free queue slots for every
 PLE before mutating state. A later submission failure can retain live work and
 poisons the session; it is not an admission refusal or an automatic retry.
 
 The state transaction copies the tokens. The session attaches the graph with
-`last_only=1`, takes an additional I/O hold, derives PLE IDs from the accepted raw
+head LAST for DECODE/PREFILL or NONE for PREFILL_STATE, takes an additional I/O
+hold, derives PLE IDs from the accepted raw
 history and new tokens, and submits all sparse reads before the first GPU graph
 stage. This permits reads to overlap earlier stages and other sessions. It is
 current-window read-ahead; the next-chunk pipeline from the reference recipe
@@ -80,14 +82,19 @@ One advance submits at most one graph stage or performs one completion
 transition. The normal path allocates nothing and waits for neither GPU nor I/O;
 the bounded queue still uses a short mutex.
 
-After the head seals state, the first completion stage establishes GPU status
+After the graph seals state, the first completion stage establishes GPU status
 readiness. The owner polls state and checks its numerical outcome. Only a valid,
-uncancelled window enqueues the last-row logits D2H into owned pinned memory.
-A second completion stage establishes host-logit readiness. The owner also waits
+uncancelled DECODE or PREFILL window enqueues last-row logits D2H into pinned
+memory. A second completion stage establishes host-logit readiness.
+PREFILL_STATE skips the vocabulary head, readback and second completion stage;
+it retains first-stage device/numerical validation. The owner also waits
 for any outstanding sparse reads, releases its I/O loans/hold, and enters READY.
-The two stages and full-vocabulary readback have unmeasured latency cost.
+For logits-producing windows, the two stages and full-vocabulary readback have
+unmeasured original-model latency cost.
 
-`logits` returns a loan only for READY with `outcome == LIE_OK`. The caller must
+`logits` returns a loan only for READY with `outcome == LIE_OK` and a
+logits-producing mode. Successful PREFILL_STATE returns `LIE_INVALID` without
+changing output arguments; failed/cancelled windows retain their outcome. The caller must
 finish consuming it before `resolve`. `resolve(1)` retires the graph and accepts
 the entire input window; `resolve(0)` discards it. Accepted position counts
 absorbed input tokens. A token subsequently sampled from the head is not yet
@@ -131,6 +138,16 @@ guarantee. No session/inference/completion thread is added. CUDA's internal
 callback threads are distinct from the one LIE shared I/O worker.
 
 ## Qualification
+
+The [state-only increment](benchmarks/2026-10-03/dgx-prefill-state/verification.json)
+passes six focused native Debug and ASan/UBSan CTests and a real GPU session
+fixture with **54 managed windows** and the existing 12 direct-graph controls.
+Seven added windows cover state-only discard/cancellation/acceptance, refused
+logits loans and bitwise-equal next-decode logits against a full-head prefix.
+Deferred stubs additionally verify zero head/readback calls and one completion
+arm for a successful state-only window. The increment's CUDA sanitizers cover
+the graph and generation fixtures; the session-specific sanitizer results below
+retain their initial 47-window scope.
 
 On dedicated `.158`, **36/36 native Debug and ASan/UBSan CTests** pass with leak
 detection. The new owner test compiles the actual session, planning, sparse

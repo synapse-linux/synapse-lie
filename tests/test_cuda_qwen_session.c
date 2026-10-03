@@ -57,6 +57,7 @@ static void run(lie_cuda_qwen_session *s,lie_io *q,unsigned rows,unsigned mode,u
     }
     pump(&s,&t,1,q);uint64_t hash=0;
     if(cancel) { const uint16_t *p;uint32_t n;assert(lie_cuda_qwen_session_logits(s,t,&p,&n,&error)==LIE_CANCELLED);assert(lie_cuda_qwen_session_resolve(s,t,1,&error)==LIE_CANCELLED); }
+    else if(mode==LIE_QWEN_SESSION_PREFILL_STATE) { const uint16_t *p=(const uint16_t*)1;uint32_t n=99;assert(lie_cuda_qwen_session_logits(s,t,&p,&n,&error)==LIE_INVALID && p==(const uint16_t*)1 && n==99); }
     else hash=logits(s,t,out);
     assert(state(s).position==before && !state(s).pending_io && !state(s).borrowed_io);
     ok(lie_cuda_qwen_session_resolve(s,t,accept,&error));assert(state(s).position==before+(accept?rows:0));++windows;
@@ -134,6 +135,28 @@ static void interleave(lie_cuda_qwen_weights *w,lie_io *q,uint16_t references[2]
     ok(lie_cuda_qwen_session_close(&third,&error));
     puts("Two sessions, one I/O worker, reverse completion consumption, admission pressure and independent cancellation: PASS");
 }
+static void state_only(lie_cuda_qwen_weights *w,lie_io *q) {
+    lie_cuda_qwen_session *s[2]={create(w,q),create(w,q)};uint16_t a[129],b[129];
+    int32_t ids[7];tokens(ids,7);lie_cuda_qwen_session_ticket invalid={0};
+    assert(lie_cuda_qwen_session_begin(s[1],ids,7,3,&invalid,&error)==LIE_INVALID && !invalid.owner && state(s[1]).phase==LIE_QWEN_SESSION_IDLE);
+    run(s[0],q,7,LIE_QWEN_SESSION_PREFILL,0,1,a);
+#ifdef LIE_SESSION_STUB
+    extern unsigned session_test_heads,session_test_copies,session_test_arms;
+    unsigned heads=session_test_heads,copies=session_test_copies,arms=session_test_arms;
+#endif
+    run(s[1],q,7,LIE_QWEN_SESSION_PREFILL_STATE,0,0,b);
+#ifdef LIE_SESSION_STUB
+    assert(session_test_heads==heads && session_test_copies==copies && session_test_arms==arms+1);
+#endif
+    run(s[1],q,7,LIE_QWEN_SESSION_PREFILL_STATE,1,0,b);
+    run(s[1],q,7,LIE_QWEN_SESSION_PREFILL_STATE,2,0,b);
+    run(s[1],q,7,LIE_QWEN_SESSION_PREFILL_STATE,0,1,b);
+    run(s[0],q,1,LIE_QWEN_SESSION_DECODE,0,1,a);
+    run(s[1],q,1,LIE_QWEN_SESSION_DECODE,0,1,b);
+    assert(!memcmp(a,b,sizeof(a)) && state(s[0]).position==8 && state(s[1]).position==8);
+    for(unsigned i=0;i<2;++i)ok(lie_cuda_qwen_session_close(&s[i],&error));
+    puts("State-only prefill: no logits loan, discard/cancel recovery and exact next-decode logits match: PASS");
+}
 static void io_failure(lie_cuda_qwen_weights *w,lie_io *q) {
     lie_cuda_qwen_session *s=create(w,q);int32_t id=1;lie_cuda_qwen_session_ticket t;atomic_store(&read_failure,1);ok(lie_cuda_qwen_session_begin(s,&id,1,0,&t,&error));pump(&s,&t,1,q);
     assert(state(s).outcome==LIE_BACKEND_FAILED && !state(s).position && !atomic_load(&read_failure));
@@ -179,7 +202,7 @@ int main(void) {
     lie_cuda_qwen_session_sizes plan;ok(lie_cuda_qwen_session_plan(host,&options,&plan,&error));
     for(unsigned i=0;i<3;++i) { lie_cuda_qwen_session_options o=options;lie_cuda_qwen_session *s=NULL;if(i==0)o.device_budget_bytes=plan.device_bytes-1;else if(i==1)o.pinned_budget_bytes=plan.pinned_bytes-1;else o.host_budget_bytes=plan.host_bytes-1;assert(lie_cuda_qwen_session_create(weights,q,&o,&s,&error)==LIE_RESOURCE_LIMIT && !s); }
     lie_cuda_qwen_session *s=create(weights,q);pthread_t peer;assert(!pthread_create(&peer,NULL,other,s) && !pthread_join(peer,NULL));ok(lie_cuda_qwen_session_close(&s,&error));
-    uint16_t reference[2][3][129];matrix(weights,q,host,reference);interleave(weights,q,reference);io_failure(weights,q);
+    uint16_t reference[2][3][129];matrix(weights,q,host,reference);interleave(weights,q,reference);state_only(weights,q);io_failure(weights,q);
 #ifdef LIE_SESSION_STUB
     faults(weights,q);
 #endif

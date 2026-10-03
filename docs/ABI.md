@@ -7,9 +7,15 @@ frames remain internal. CUDA and existing Gufo build variants currently have
 different benchmark CLI/schema coverage. This adds no HTTP/provider capability.
 
 The [asynchronous generation contract](GENERATION.md) adds internal
-`lie_execution` ABI 1 with copied descriptors, monotonic submission tickets,
+`lie_execution` ABI 2 with copied descriptors, monotonic submission tickets,
 explicit completion/logit loans, whole-window resolution and checked retirement.
 It is separate from executor ABI 2 and the existing generation-options ABI 1.
+Internal ABI 2 replaces the begin prefill boolean with DECODE, PREFILL or
+PREFILL_STATE. State-only readiness still requires completed device validation;
+the consumer does not request logits. Old ABI 1 descriptors are rejected.
+`lie_generator_options.keep_prefill_logits` defaults to zero; static consumers
+rebuild for this internal layout. Existing public generation-options ABI 1 is
+unchanged.
 `lie_generator` borrows the execution/flow and owns copied physical input plus
 sampler state. Output frames carry native C token/position/ordinal values,
 without wire or text encoding. The CUDA binding keeps Qwen session types outside
@@ -29,7 +35,9 @@ worker integration remains work.
 
 The [shared CUDA Qwen session](CUDA-QWEN-SESSION.md) adds opaque C17 ownership,
 budget planning, begin/advance tickets, explicit readiness phases, borrowed
-completion FDs and READY-only immutable host logits. Whole-window acceptance
+completion FDs and READY-only immutable host logits for logits-producing modes.
+Successful PREFILL_STATE windows refuse logits loans without changing outputs.
+Whole-window acceptance
 remains explicit and counts absorbed inputs, not published outputs. Its exact
 in-process weight-store binding is not a portable checkpoint identity. The
 shared I/O API adds creator-only `lie_io_take_ticket`, `lie_io_is_owner` and

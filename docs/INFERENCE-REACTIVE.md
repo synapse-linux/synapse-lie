@@ -160,8 +160,15 @@ their sparse reads. Held output blocks further dispatch despite demand; late
 cancelled results do not reach the consumer. There is no new inference thread,
 per-step allocation or normal GPU wait. The production threaded worker/HTTP path
 is still separate. Synthetic token equality and memory checks establish correct
-composition, not a speedup. Full-vocabulary CPU sampling/readback, intermediate
-prefill heads and notification costs still need original-model measurements.
+composition, not a speedup. Intermediate prefill now requests validated state
+without logits, preserving completion, resource loans and output demand. In the
+[synthetic qualification](benchmarks/2026-10-03/dgx-prefill-state/verification.json),
+two prompt15/chunk7 requests reduce vocabulary-head calls and vocabulary D2H
+copies from 14 to 10 each, with all output IDs unchanged. There is still one
+caller and one shared I/O worker. This is elimination of unused work enabled by
+an explicit execution mode, not measured scheduling overlap or reactive speedup.
+Full-vocabulary CPU sampling/readback and notification costs still need matched
+original-model measurements.
 
 The [shared C17 sampler](SAMPLING.md) now keys draws by absolute position and
 token ID without advancing RNG state. Reordered and repeated candidate positions
@@ -180,8 +187,11 @@ this is interleaving, not native GPU batching. No session/inference/completion
 thread or normal per-window wait/allocation is added. The synthetic GPU fixture
 validates lifetimes and exact final-row equality, not faster C1/concurrent
 inference. The generator now supplies keyed sampling and output credits;
-next-chunk read-ahead and production core dispatch remain integration work. Full-vocabulary readback, two completion
-stages, notification overhead and per-session memory cost must be measured.
+next-chunk read-ahead and production core dispatch remain integration work.
+Logits-producing windows use two completion stages; intermediate state-only
+prefill uses one while retaining decoder status validation. Full-vocabulary
+readback, completion/notification overhead and per-session memory cost must be
+measured.
 
 The reusable [CUDA completion bridge](CUDA-COMPLETION.md) now connects a stream
 to poll/epoll notice and watchdog FDs. A CUDA host function only signals the

@@ -8,6 +8,7 @@
 extern "C" {
 #endif
 typedef struct lie_cuda_qwen_session lie_cuda_qwen_session;
+typedef enum { LIE_QWEN_SESSION_DECODE,LIE_QWEN_SESSION_PREFILL,LIE_QWEN_SESSION_PREFILL_STATE } lie_cuda_qwen_session_mode;
 typedef struct {
     uint32_t capacity,max_rows,kv_bits,watchdog_ms;
     uint64_t device_budget_bytes,pinned_budget_bytes,host_budget_bytes;
@@ -32,14 +33,17 @@ lie_status lie_cuda_qwen_session_plan(const lie_qwen_model_weights *,const lie_c
 lie_status lie_cuda_qwen_session_create(lie_cuda_qwen_weights *,lie_io *,const lie_cuda_qwen_session_options *,lie_cuda_qwen_session **,lie_error *);
 /* Copies physical token IDs, derives/schedules every sparse PLE read, attaches
  * the graph. All admission/queue-capacity refusals precede mutation. No wait.
- * Mode0 TG/mode1 PP. Only the last-row vocabulary head is read back (AR).
+ * Modes DECODE/PREFILL return last-row vocabulary logits (AR). PREFILL_STATE
+ * updates candidate state without vocabulary projection/readback. It retains
+ * device completion/status validation and explicit whole-window resolution.
  * A failed submission may retain live I/O/GPU loans; close must retire them. */
 lie_status lie_cuda_qwen_session_begin(lie_cuda_qwen_session *,const int32_t *,uint32_t,uint32_t mode,lie_cuda_qwen_session_ticket *,lie_error *);
 /* One bounded graph stage or completion transition. The shared reactor drains
  * lie_io_fd BEFORE advancing every interested session, then waits on I/O plus
  * completion FDs of WAIT_GPU sessions when none is RUNNABLE. This call never drains shared I/O
  * notifications and never blocks for GPU/I/O. READY includes pinned host logits
- * only for outcome==OK; failed/cancelled windows have no publishable logits. */
+ * only for outcome==OK and a logits-producing mode; failed/cancelled or
+ * PREFILL_STATE windows have no publishable logits. */
 lie_status lie_cuda_qwen_session_advance(lie_cuda_qwen_session *,lie_cuda_qwen_session_ticket,lie_error *);
 int lie_cuda_qwen_session_fd(const lie_cuda_qwen_session *,unsigned kind);
 lie_status lie_cuda_qwen_session_snapshot(lie_cuda_qwen_session *,lie_cuda_qwen_session_status *,lie_error *);

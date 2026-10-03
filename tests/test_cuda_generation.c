@@ -2,6 +2,17 @@
 /* Shared generic controller against the owned CUDA text path. Synthetic weights. */
 #include "lie/cuda_qwen_execution.h"
 #include "qwen_model_fixture.h"
+#ifndef LIE_SESSION_STUB
+#include "lie/cuda_head.h"
+#include <cuda_runtime_api.h>
+static unsigned session_test_heads,session_test_copies;
+lie_status __real_lie_cuda_head_enqueue(const lie_cuda_head_args *,lie_error *);
+lie_status __wrap_lie_cuda_head_enqueue(const lie_cuda_head_args *a,lie_error *e) { ++session_test_heads;return __real_lie_cuda_head_enqueue(a,e); }
+cudaError_t __real_cudaMemcpyAsync(void *,const void *,size_t,enum cudaMemcpyKind,cudaStream_t);
+cudaError_t __wrap_cudaMemcpyAsync(void *d,const void *s,size_t n,enum cudaMemcpyKind k,cudaStream_t stream) { if(k==cudaMemcpyDeviceToHost && n==129*2)++session_test_copies;return __real_cudaMemcpyAsync(d,s,n,k,stream); }
+#else
+extern unsigned session_test_heads,session_test_copies;
+#endif
 #include <assert.h>
 #include <errno.h>
 #include <poll.h>
@@ -35,9 +46,10 @@ static void reference(lie_cuda_qwen_weights *weights,lie_io *io,const int32_t *p
     }
     lie_sampler_destroy(&sampler);ok(lie_cuda_qwen_session_close(&s,&error));
 }
-static void run(lie_cuda_qwen_weights *weights,lie_io *io,unsigned n,const int32_t expected[5],unsigned cancel) {
+static void run(lie_cuda_qwen_weights *weights,lie_io *io,unsigned n,const int32_t expected[5],unsigned cancel,unsigned keep) {
+    unsigned heads_before=session_test_heads,copies_before=session_test_copies;
     lie_execution x[2];lie_cuda_qwen_execution *owned[2]={0};lie_generator *g[2]={0};lie_flow *flow[2]={0};int32_t prompt[15];tokens(prompt,n);
-    lie_generator_options go={.sampling=sampling,.max_tokens=5,.memory_budget_bytes=8192};unsigned count[2]={0};
+    lie_generator_options go={.sampling=sampling,.max_tokens=5,.keep_prefill_logits=keep,.memory_budget_bytes=8192};unsigned count[2]={0};
     for(unsigned i=0;i<2;++i) {
         ok(lie_cuda_qwen_execution_create(weights,io,&options,&owned[i],&x[i],&error));lie_flow_options fo={1,sizeof(lie_generator_token),4096};assert(lie_flow_create(&fo,&flow[i])==LIE_FLOW_OK);
         ok(lie_generator_create(&x[i],prompt,n,&go,flow[i],&g[i],&error));ok(lie_generator_advance(g[i],&error));assert(state(g[i]).phase==LIE_GENERATOR_WAIT_CREDIT);
@@ -73,14 +85,16 @@ static void run(lie_cuda_qwen_weights *weights,lie_io *io,unsigned n,const int32
         else assert(count[i]==5 && s.output_tokens==5 && s.position==n+4 && s.prefilled==n && s.decode_windows==4 && s.pending_token==expected[4]);
         ok(lie_generator_close(&g[i],&error));assert(lie_flow_destroy(&flow[i])==LIE_FLOW_OK);ok(lie_cuda_qwen_execution_close(&owned[i],&error));++requests;
     }
-    printf("{\"prompt\":%u,\"concurrency\":2,\"cancel_first\":%u,\"output0\":%u,\"output1\":%u,\"reference_equal\":true}\n",n,cancel,count[0],count[1]);
+    unsigned heads=session_test_heads-heads_before,copies=session_test_copies-copies_before;
+    if(!cancel)assert(heads==2*(5+(keep?(n+6)/7-1:0)) && copies==heads);
+    printf("{\"prefill_heads\":%u,\"head_calls\":%u,\"logits_copies\":%u,\"prompt\":%u,\"concurrency\":2,\"cancel_first\":%u,\"output0\":%u,\"output1\":%u,\"reference_equal\":true}\n",keep,heads,copies,n,cancel,count[0],count[1]);
 }
 int main(void) {
     qwen_model_fixture fixture;qwen_model_fixture_create(&fixture);lie_weight_index *index=NULL;lie_qwen_model_weights *host=NULL;lie_cuda_qwen_weights *weights=NULL;
     ok(lie_weight_index_open(fixture.directory,&index,&error));ok(lie_qwen_model_weights_bind(index,&fixture.config,&host,&error));ok(lie_qwen_model_weights_verify(host,&error));
     lie_cuda_qwen_weight_options budget={128u*1024u*1024u,32u*1024u*1024u};ok(lie_cuda_qwen_weights_create(host,&budget,&weights,&error));for(unsigned i=0;i<4;++i)ok(lie_cuda_qwen_weights_load(weights,i,&error));
     lie_io *io=NULL;lie_io_options io_options={1,sizeof(lie_qwen_ple_read),65536};assert(lie_io_create(&io_options,&io)==LIE_IO_OK);
-    const unsigned lengths[]={1,7,15};for(unsigned i=0;i<3;++i) { int32_t prompt[15],expected[5];tokens(prompt,lengths[i]);reference(weights,io,prompt,lengths[i],expected);run(weights,io,lengths[i],expected,0);run(weights,io,lengths[i],expected,1); }
+    const unsigned lengths[]={1,7,15};for(unsigned i=0;i<3;++i) { int32_t prompt[15],expected[5];tokens(prompt,lengths[i]);reference(weights,io,prompt,lengths[i],expected);run(weights,io,lengths[i],expected,0,0);run(weights,io,lengths[i],expected,0,1);run(weights,io,lengths[i],expected,1,0); }
     assert(lie_io_stop(io)==LIE_IO_OK);for(;;) { assert(lie_io_drain(io)==LIE_IO_OK);lie_io_state s;assert(lie_io_snapshot(io,&s)==LIE_IO_OK);if(s.worker_done)break;struct pollfd f={lie_io_fd(io),POLLIN,0};poll_fds(&f,1); }
     assert(lie_io_close(&io)==LIE_IO_OK);ok(lie_cuda_qwen_weights_close(&weights,&error));lie_qwen_model_weights_close(&host);lie_weight_index_close(&index);qwen_model_fixture_close(&fixture);
 #ifdef LIE_SESSION_STUB

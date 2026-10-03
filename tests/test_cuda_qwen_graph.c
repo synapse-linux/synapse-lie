@@ -73,6 +73,7 @@ static outcome run(lie_cuda_qwen_graph *g,lie_cuda_qwen_state *s,lie_cuda_comple
     assert(lie_cuda_qwen_state_resolve(s,ticket,1,&error)==LIE_INVALID); /* Both graph and I/O consumers still hold state. */
     outcome out={0};lie_cuda_span logits;lie_status output=lie_cuda_qwen_graph_logits(g,&logits,&out.rows,&error);
     if(fault)assert(output==(fault==1?LIE_BACKEND_FAILED:LIE_CANCELLED));
+    else if(last==LIE_QWEN_HEAD_NONE) { assert(output==LIE_INVALID);out.state_hash=fingerprint(v,1-v.current,before.position+rows); }
     else {
         ok(output);out.logits=malloc(logits.bytes);assert(out.logits);CUDA(cudaMemcpyAsync(out.logits,logits.data,(size_t)logits.bytes,cudaMemcpyDeviceToHost,v.stream));CUDA(cudaStreamSynchronize(v.stream));
         unsigned nonzero=0;for(size_t i=0;i<logits.bytes/2;++i) { uint32_t u=(uint32_t)out.logits[i]<<16;float f;memcpy(&f,&u,4);assert(isfinite(f));nonzero|=(f!=0); }assert(nonzero);
@@ -84,7 +85,7 @@ static outcome run(lie_cuda_qwen_graph *g,lie_cuda_qwen_state *s,lie_cuda_comple
     ok(lie_cuda_qwen_state_resolve(s,ticket,accept,&error));assert(state(s).position==before.position+(accept?rows:0));
     if(accept)assert(fingerprint(view(s),state(s).current,state(s).position)==out.state_hash);
     CUDA(cudaFreeHost(host));free(scratch);free(ids);
-    printf("{\"scope\":\"synthetic-complete-GPU-graph\",\"rows\":%u,\"prefill\":%u,\"last_only\":%u,\"fault\":%u,\"accepted\":%u,\"position\":%u,\"steps\":%u,\"ple_waits\":%u,\"candidate_hash\":\"%016llx\"}\n",rows,mode,last,fault,accept,state(s).position,steps,waits,(unsigned long long)out.state_hash);
+    printf("{\"scope\":\"synthetic-complete-GPU-graph\",\"rows\":%u,\"prefill\":%u,\"head_mode\":%u,\"fault\":%u,\"accepted\":%u,\"position\":%u,\"steps\":%u,\"ple_waits\":%u,\"candidate_hash\":\"%016llx\"}\n",rows,mode,last,fault,accept,state(s).position,steps,waits,(unsigned long long)out.state_hash);
     return out;
 }
 static void suite(lie_cuda_qwen_weights *w,lie_io *q,const lie_qwen_model_weights *host,unsigned rows,unsigned mode) {
@@ -96,8 +97,13 @@ static void suite(lie_cuda_qwen_weights *w,lie_io *q,const lie_qwen_model_weight
     outcome a=run(g,s,completion,q,ple,rows,mode,0,0,0),b=run(g,s,completion,q,ple,rows,mode,0,0,0);
     assert(a.rows==rows && b.rows==rows && a.state_hash==b.state_hash && !memcmp(a.logits,b.logits,(size_t)rows*129*2));free(b.logits);
     b=run(g,s,completion,q,ple,rows,mode,1,0,0);assert(b.rows==1 && a.state_hash==b.state_hash && !memcmp(a.logits+(rows-1)*129,b.logits,129*2));free(b.logits);
+    if(mode) {
+        b=run(g,s,completion,q,ple,rows,mode,LIE_QWEN_HEAD_NONE,0,0);assert(!b.logits && b.state_hash==a.state_hash);
+        b=run(g,s,completion,q,ple,rows,mode,LIE_QWEN_HEAD_NONE,1,0);assert(!b.logits);
+        b=run(g,s,completion,q,ple,rows,mode,LIE_QWEN_HEAD_NONE,2,0);assert(!b.logits);
+    }
     b=run(g,s,completion,q,ple,rows,mode,0,1,0);assert(!b.logits);b=run(g,s,completion,q,ple,rows,mode,0,2,0);assert(!b.logits);
-    b=run(g,s,completion,q,ple,rows,mode,0,0,1);assert(a.state_hash==b.state_hash && !memcmp(a.logits,b.logits,(size_t)rows*129*2));free(a.logits);free(b.logits);
+    b=run(g,s,completion,q,ple,rows,mode,mode?LIE_QWEN_HEAD_NONE:LIE_QWEN_HEAD_ALL,0,1);assert(a.state_hash==b.state_hash);if(!mode)assert(!memcmp(a.logits,b.logits,(size_t)rows*129*2));free(a.logits);free(b.logits);
     a=run(g,s,completion,q,ple,1,0,0,0,0);b=run(g,s,completion,q,ple,1,0,0,1,0);assert(!b.logits);b=run(g,s,completion,q,ple,1,0,0,0,1);
     assert(a.state_hash==b.state_hash && !memcmp(a.logits,b.logits,129*2));free(a.logits);free(b.logits);
     ok(lie_cuda_completion_close(&completion,&error));ok(lie_cuda_qwen_graph_close(&g,&error));ok(lie_cuda_qwen_state_close(&s,&error));

@@ -98,7 +98,7 @@ class CudaReport(unittest.TestCase):
             (0, 'memory_budget_bytes', 999), (0, 'accounted_bytes', 1),
             (1, 'ids', [True, 2, 3, 4]), (1, 'ids', [1, 2, 3]), (1, 'ids', [1, 2, 3, 2**31]),
             (2, 'status', 3), (2, 'status', False), (2, 'mode', 'mtp'), (2, 'ignore_eos', 0),
-            (2, 'seed', 2**64), (2, 'top_k', -1), (2, 'temperature', float('nan')),
+            (2, 'prefill_logits', 'invalid'), (2, 'seed', 2**64), (2, 'top_k', -1), (2, 'temperature', float('nan')),
             (2, 'top_p', float('inf')), (2, 'top_p', 1.1), (2, 'load_ns', 0),
             (2, 'generation_ns', 3_000_000_000),
             (3, 'request', 1), (3, 'prompt_tokens', 3), (3, 'outputs', 2),
@@ -135,7 +135,8 @@ class CudaReport(unittest.TestCase):
         with self.assertRaises(ValueError):self.read(fixture() * 129)
 
     def test_csv_preserves_every_request_and_raw_values(self):
-        data = self.read(fixture() + fixture(2));out = self.root / 'report with spaces'
+        first = fixture();first[2]['prefill_logits'] = 'last'
+        data = self.read(first + fixture(2));out = self.root / 'report with spaces'
         REPORT['export_cuda'](data, out, 'CPU fabricated metrics', plots=False)
         summary = json.loads((out / 'summary.json').read_text())
         self.assertEqual(summary['primary'], data);self.assertIsNone(summary['comparison'])
@@ -148,6 +149,7 @@ class CudaReport(unittest.TestCase):
         self.assertEqual(int(requests[0]['prefill_to_sample_ns']), 1_000_000_000)
         self.assertEqual(int(runs[1]['generation_ns']), 4_000_000_000)
         self.assertEqual(runs[0]['seed'], str(2**64-1))
+        self.assertEqual([r['prefill_logits'] for r in runs], ['last', 'unspecified'])
         self.assertTrue(all('Unclassified' in r['scope'] for r in requests + runs))
         before = (out / 'summary.json').read_bytes()
         with self.assertRaises(ValueError):REPORT['export_cuda'](data, out, 'overwrite', plots=False)

@@ -1,5 +1,42 @@
 # Isolated OpenAI reactive API increment
 
+## State-only intermediate prefill — 2026-10-03
+
+Internal asynchronous execution ABI 2 distinguishes decode, prefill with logits
+and prefill requiring state only. The shared generator defaults to state-only
+intermediate prompt chunks; final prompt and decode windows retain sampling.
+CUDA skips the terminal vocabulary head, D2H logits and second completion stage
+while preserving decoder numerical validation, explicit acceptance, cancellation
+and I/O/resource loans. The controller adds no thread or per-step allocation.
+`--prefill-heads` retains the previous path; JSONL and CSV record the policy.
+Full-window head/logit memory is still reserved. Numerical kernels are unchanged.
+
+On `.158`, six focused native CTests pass in both Debug and ASan/UBSan with leak
+detection. They include 30 graph mode/geometry cases and 31 fault boundaries,
+54 session windows and 26 runtime boundaries, and 12 passing Python report
+cases with one optional Matplotlib skip. Real GPU checks cover 63 graph windows,
+54 session windows, 18 generation requests and four benchmark runs. All 75
+published generator IDs match 15 manual-session reference predictions. With two
+prompt15/chunk7 requests, actual head calls and logits copies each fall from
+**14 to 10**. State-only prefixes preserve candidate fingerprints and subsequent
+decode logits. Graph/generation memcheck and initcheck report zero errors.
+This establishes work elimination and correctness on synthetic weights; original
+model throughput and reactive overlap remain unmeasured.
+
+The [receipt](benchmarks/2026-10-03/dgx-prefill-state/verification.json) binds
+**18/18 native arms**, the immutable 600-file source capsule and **84 collected
+files**. At **2026-10-03 03:41:30.100722185 UTC**, all 36 owned identities are
+absent and the same lease is free. Reference/model identities remain unchanged.
+GPU/platform peaks are 48/62.4 C; minimum MemAvailable is 12854185984 bytes.
+The original 34-token metadata-only plan remains 79794587900 bytes. No original
+tensor payload is read or reference service changed.
+
+Next: original whole-model AR and matched performance once the existing service
+window approval arrives. Graph memory reduction, bounded attention tiling and
+GPU candidate extraction remain optimizations. Tokenizer/HTTP binding, native
+batching, MTP, vision, RAM/optional SSD prefix state and long-context qualification
+remain required to complete the port.
+
 ## CUDA raw reports and offline figures — 2026-10-03
 
 The shared Python report tool now reads CUDA-v1 JSONL separately from the older
@@ -149,8 +186,9 @@ Next: a concrete original-model driver over this shared controller, with physica
 IDs, preflight memory planning and separate load/prefill/decode timing. Tokenizer,
 production worker/HTTP binding, native batching, MTP, vision, CUDA RAM/optional
 SSD state, long-context qualification and matched performance remain required.
-Intermediate prompt chunks still compute/read back their head; skipping those
-heads and adding bounded attention tiling remain performance work.
+At that checkpoint intermediate prompt chunks still computed/read back their
+head. The later state-only increment above removes that work; bounded attention
+tiling remains pending.
 
 ## Shared C17 keyed sampling — 2026-10-03
 

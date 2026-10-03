@@ -1,5 +1,22 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark state-only prefill checks — 2026-10-03
+
+All **18 native arms** pass under the own EX|NB lease and fresh observations:
+focused Debug/ASan tests, optimized CUDA build, synthetic graph/session/generation/
+benchmark checks, graph/generation memcheck/initcheck, native report export and
+one metadata-only original-model plan. The exclusive `.158` assignment requires
+no main/Q2 message or ACK. No original tensor payload or service action occurs.
+
+Postflight at **2026-10-03 03:41:30.100722185 UTC** verifies all 36 owned identities
+absent, the same lease free, the 600-file source capsule unchanged and 84 collected
+files by hash. Reference container/image/configuration/PID/start and model
+metadata/shard stats match the previous checkpoint. GPU/platform peaks are
+48/62.4 C; minimum MemAvailable is 12854185984 bytes. Reference coexistence and
+admission estimates do not provide performance isolation. The pending stop/
+restore authorization remains separate from the removed inter-thread coordination.
+See the [receipt](benchmarks/2026-10-03/dgx-prefill-state/verification.json).
+
 ## Dedicated Spark offline-report checks — 2026-10-03
 
 No inter-thread communication or ACK is needed for the exclusive `.158`

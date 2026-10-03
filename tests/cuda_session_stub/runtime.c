@@ -8,7 +8,7 @@
 #include <sys/eventfd.h>
 #include <unistd.h>
 enum { GET=1,HEAP,PIN,GCREATE,SCREATE,BORROW,CCREATE,ALLOC,BEGIN,GBEGIN,HOLD,GSTEP,CARM,COBS,GLOGITS,COPY,RELEASE,GRETIRE,RESOLVE,DRAIN,CCLOSE,GCLOSE,SCLOSE,FREE,UNPIN };
-unsigned session_test_fault,session_test_skip,session_test_resources;int session_test_device;
+unsigned session_test_fault,session_test_skip,session_test_resources,session_test_heads,session_test_copies,session_test_arms;int session_test_device;
 static int reject(unsigned k) { if(session_test_fault!=k)return 0;if(session_test_skip) { --session_test_skip;return 0; }session_test_fault=0;return 1; }
 void *__real_calloc(size_t,size_t);
 void *__wrap_calloc(size_t n,size_t m) { return reject(HEAP)?NULL:__real_calloc(n,m); }
@@ -18,7 +18,7 @@ struct lie_cuda_qwen_state {
     void *dst;const void *src;size_t bytes;unsigned done;
     const unsigned char *ple;size_t ple_bytes;unsigned char ple_first,ple_last;
 };
-struct lie_cuda_qwen_graph { lie_cuda_qwen_weights *weights;lie_cuda_qwen_state *state;unsigned step;uint16_t logits[129]; };
+struct lie_cuda_qwen_graph { lie_cuda_qwen_weights *weights;lie_cuda_qwen_state *state;unsigned step,head;uint16_t logits[129]; };
 struct lie_cuda_completion { lie_cuda_qwen_state *state;lie_cuda_completion_state status;lie_wake *wake;unsigned polls; };
 static void *allocate(size_t n) { void *p=__real_calloc(1,n);assert(p);++session_test_resources;return p; }
 static void destroy(void *p) { assert(p && session_test_resources);free(p);--session_test_resources; }
@@ -27,7 +27,7 @@ const char *cudaGetErrorString(cudaError_t c) { (void)c;return "Injected session
 cudaError_t cudaMallocHost(void **p,size_t n) { if(reject(ALLOC))return cudaErrorUnknown;*p=allocate(n);return cudaSuccess; }
 cudaError_t cudaFreeHost(void *p) { if(reject(FREE))return cudaErrorUnknown;destroy(p);return cudaSuccess; }
 static void complete(lie_cuda_qwen_state *s) { if(s->ple_bytes) { assert(s->ple[0]==s->ple_first && s->ple[s->ple_bytes-1]==s->ple_last);s->ple_bytes=0; }if(s->bytes)memcpy(s->dst,s->src,s->bytes);s->bytes=0;s->done=1; }
-cudaError_t cudaMemcpyAsync(void *d,const void *p,size_t n,int kind,cudaStream_t stream) { assert(kind==cudaMemcpyDeviceToHost);if(reject(COPY))return cudaErrorUnknown;lie_cuda_qwen_state *s=stream;assert(!s->bytes);s->dst=d;s->src=p;s->bytes=n;s->done=0;return cudaSuccess; }
+cudaError_t cudaMemcpyAsync(void *d,const void *p,size_t n,int kind,cudaStream_t stream) { assert(kind==cudaMemcpyDeviceToHost);if(reject(COPY))return cudaErrorUnknown;lie_cuda_qwen_state *s=stream;assert(!s->bytes);s->dst=d;s->src=p;s->bytes=n;s->done=0;++session_test_copies;return cudaSuccess; }
 cudaError_t cudaStreamSynchronize(cudaStream_t p) { if(reject(DRAIN))return cudaErrorUnknown;complete(p);return cudaSuccess; }
 lie_status lie_cuda_qwen_weights_create(const lie_qwen_model_weights *h,const lie_cuda_qwen_weight_options *o,lie_cuda_qwen_weights **out,lie_error *e) { (void)o;(void)e;*out=allocate(sizeof(**out));(*out)->host=h;return LIE_OK; }
 lie_status lie_cuda_qwen_weights_load(lie_cuda_qwen_weights *w,uint32_t i,lie_error *e) { (void)w;(void)i;(void)e;return LIE_OK; }
@@ -49,7 +49,7 @@ lie_status lie_cuda_qwen_state_resolve(lie_cuda_qwen_state *s,lie_cuda_qwen_stat
 lie_status lie_cuda_qwen_state_close(lie_cuda_qwen_state **s,lie_error *e) { (void)e;if(!*s)return LIE_OK;if(reject(SCLOSE))return LIE_BACKEND_FAILED;assert(!(*s)->status.holds && (*s)->status.phase==LIE_QWEN_STATE_IDLE);destroy(*s);*s=NULL;return LIE_OK; }
 size_t lie_cuda_qwen_graph_storage(void) { return sizeof(lie_cuda_qwen_graph); }
 lie_status lie_cuda_qwen_graph_create(lie_cuda_qwen_weights *w,const lie_cuda_qwen_graph_options *o,lie_cuda_qwen_graph **out,lie_error *e) { (void)o;(void)e;if(reject(GCREATE))return LIE_BACKEND_FAILED;*out=allocate(sizeof(**out));(*out)->weights=w;++w->pins;for(unsigned i=0;i<129;++i)(*out)->logits[i]=0x3f80;return LIE_OK; }
-lie_status lie_cuda_qwen_graph_begin(lie_cuda_qwen_graph *g,lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,uint32_t m,uint32_t last,lie_error *e) { (void)t;(void)m;(void)e;assert(last==1);if(reject(GBEGIN))return LIE_BACKEND_FAILED;g->state=s;g->step=0;++s->status.holds;return LIE_OK; }
+lie_status lie_cuda_qwen_graph_begin(lie_cuda_qwen_graph *g,lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,uint32_t m,uint32_t last,lie_error *e) { (void)t;(void)m;(void)e;assert(last==LIE_QWEN_HEAD_LAST || (last==LIE_QWEN_HEAD_NONE && m==1));if(reject(GBEGIN))return LIE_BACKEND_FAILED;g->state=s;g->step=0;g->head=last;++s->status.holds;return LIE_OK; }
 lie_status lie_cuda_qwen_graph_step(lie_cuda_qwen_graph *g,const void *p,size_t n,lie_cuda_qwen_graph_next *out,lie_error *e) {
     if(reject(GSTEP))return LIE_BACKEND_FAILED;
     *out=(lie_cuda_qwen_graph_next){.progress=LIE_QWEN_GRAPH_MORE};
@@ -59,16 +59,16 @@ lie_status lie_cuda_qwen_graph_step(lie_cuda_qwen_graph *g,const void *p,size_t 
         out->progress=LIE_QWEN_GRAPH_PLE;out->ple_bytes=l.bytes;return LIE_OK;
     }
     if(g->step==1) { assert(p && n);g->state->ple=p;g->state->ple_bytes=n;g->state->ple_first=((const unsigned char*)p)[0];g->state->ple_last=((const unsigned char*)p)[n-1]; }
-    if(++g->step==5) { lie_cuda_qwen_state_seal(g->state,(lie_cuda_qwen_state_ticket){0},(lie_cuda_span){g->logits,4},e);out->progress=LIE_QWEN_GRAPH_SEALED; }
+    if(++g->step==5) { if(g->head!=LIE_QWEN_HEAD_NONE)++session_test_heads;lie_cuda_qwen_state_seal(g->state,(lie_cuda_qwen_state_ticket){0},(lie_cuda_span){g->logits,4},e);out->progress=LIE_QWEN_GRAPH_SEALED; }
     return LIE_OK;
 }
 lie_status lie_cuda_qwen_graph_abort(lie_cuda_qwen_graph *g,lie_error *e) { return lie_cuda_qwen_state_seal(g->state,(lie_cuda_qwen_state_ticket){0},(lie_cuda_span){0},e); }
-lie_status lie_cuda_qwen_graph_logits(lie_cuda_qwen_graph *g,lie_cuda_span *out,uint32_t *rows,lie_error *e) { (void)e;if(reject(GLOGITS))return LIE_BACKEND_FAILED;assert(g->state->status.phase==LIE_QWEN_STATE_READY);*out=(lie_cuda_span){g->logits,sizeof(g->logits)};*rows=1;return LIE_OK; }
+lie_status lie_cuda_qwen_graph_logits(lie_cuda_qwen_graph *g,lie_cuda_span *out,uint32_t *rows,lie_error *e) { (void)e;if(reject(GLOGITS))return LIE_BACKEND_FAILED;assert(g->state->status.phase==LIE_QWEN_STATE_READY && g->head!=LIE_QWEN_HEAD_NONE);*out=(lie_cuda_span){g->logits,sizeof(g->logits)};*rows=1;return LIE_OK; }
 lie_status lie_cuda_qwen_graph_retire(lie_cuda_qwen_graph *g,lie_error *e) { (void)e;if(reject(GRETIRE))return LIE_BACKEND_FAILED;assert(g->state->status.phase==LIE_QWEN_STATE_READY && g->state->status.holds);--g->state->status.holds;g->state=NULL;return LIE_OK; }
 lie_status lie_cuda_qwen_graph_close(lie_cuda_qwen_graph **g,lie_error *e) { (void)e;if(!*g)return LIE_OK;if(reject(GCLOSE))return LIE_BACKEND_FAILED;assert(!(*g)->state && (*g)->weights->pins);--(*g)->weights->pins;destroy(*g);*g=NULL;return LIE_OK; }
 size_t lie_cuda_completion_storage(void) { return sizeof(lie_cuda_completion)+lie_wake_storage(); }
 lie_status lie_cuda_completion_create(void *stream,const lie_wake_options *o,lie_cuda_completion **out,lie_error *e) { if(reject(CCREATE))return LIE_BACKEND_FAILED;*out=allocate(sizeof(**out));(*out)->state=stream;return lie_wake_create(o,&(*out)->wake,e); }
-lie_status lie_cuda_completion_arm(lie_cuda_completion *c,lie_cuda_completion_ticket *t,lie_error *e) { (void)e;if(reject(CARM))return LIE_BACKEND_FAILED;assert(c->status.phase==LIE_CUDA_COMPLETION_IDLE);c->status.phase=LIE_CUDA_COMPLETION_ARMED;++c->status.generation;c->polls=0;*t=(lie_cuda_completion_ticket){c,c->status.generation};lie_wake_signal(c->wake);return LIE_OK; }
+lie_status lie_cuda_completion_arm(lie_cuda_completion *c,lie_cuda_completion_ticket *t,lie_error *e) { (void)e;if(reject(CARM))return LIE_BACKEND_FAILED;assert(c->status.phase==LIE_CUDA_COMPLETION_IDLE);c->status.phase=LIE_CUDA_COMPLETION_ARMED;++c->status.generation;c->polls=0;++session_test_arms;*t=(lie_cuda_completion_ticket){c,c->status.generation};lie_wake_signal(c->wake);return LIE_OK; }
 int lie_cuda_completion_fd(const lie_cuda_completion *c,unsigned kind) { return c?lie_wake_fd(c->wake,kind):-1; }
 lie_status lie_cuda_completion_observe(lie_cuda_completion *c,lie_cuda_completion_ticket t,uint32_t *done,lie_error *e) { (void)t;if(reject(COBS)) { c->status.phase=LIE_CUDA_COMPLETION_FAILED;return LIE_BACKEND_FAILED; }lie_wake_events ev;assert(lie_wake_drain(c->wake,&ev,e)==LIE_OK);*done=++c->polls>1 || c->state->done;if(*done) { complete(c->state);c->status.phase=LIE_CUDA_COMPLETION_READY; }else lie_wake_signal(c->wake);return LIE_OK; }
 lie_status lie_cuda_completion_retire(lie_cuda_completion *c,lie_cuda_completion_ticket t,lie_error *e) { (void)t;(void)e;assert(c->status.phase==LIE_CUDA_COMPLETION_READY);c->status.phase=LIE_CUDA_COMPLETION_IDLE;return LIE_OK; }

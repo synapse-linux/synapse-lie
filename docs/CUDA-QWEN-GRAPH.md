@@ -43,8 +43,11 @@ working storage to be reused after the previous stage's final consumer/check.
 
 `begin` attaches one matching ACTIVE ticket and takes an external state hold.
 It validates geometry, capacity, KV representation and current row count,
-without submitting GPU work. Mode 0 selects TG, mode 1 PP. `last_only` restricts
-the head to the final row; decoder layers still process the entire window.
+without submitting GPU work. Mode 0 selects TG, mode 1 PP. Head modes are
+ALL (0), LAST (1) and NONE (2). LAST projects only the final row; NONE is allowed
+only for PP and skips the terminal head. Decoder layers process the whole window
+in all modes. NONE still seals with the final decoder's propagated status.
+The workspace plan continues to reserve full-window head/logit storage.
 Only text RoPE is admitted (`rope_axes=0`). Direct attachment checks geometry,
 not checkpoint identity. The [shared session](CUDA-QWEN-SESSION.md) now creates
 state and graph from the exact same store; portable checkpoint identity remains
@@ -57,7 +60,7 @@ Each `step` submits one ordered stage without allocation or a GPU wait:
 | Embedding | Stage token embeddings into the first residual bank and initialize its status. |
 | PLE | Yield a layer/ordinal/byte requirement until gathered rows are supplied; enqueue H2D, PLE and candidate-tail materialization. |
 | Decoder | Construct the complete linear or attention descriptor and propagate the preceding device guard; read accepted recurrent state and write the other bank. |
-| Head | Consume the final residual/partial sums, project BF16 logits, and seal the transaction with propagated status. |
+| Head | ALL/LAST consume final residual/partial sums and project BF16 logits. NONE skips projection. Both paths seal with propagated status. |
 
 PLE runs before its configured decoder layer. Successful submission returns
 MORE, PLE or SEALED progress; `LIE_OK` never means completed inference. Numeric
@@ -66,7 +69,10 @@ must retain the state's append-prefix invariant. A cancelled ticket seals an
 aborted outcome without submitting later stages.
 
 Logits can be borrowed only after the state reaches READY with zero numerical
-status, a completed head and no cancellation. Output transfers/consumers must
+status, a completed head and no cancellation. A valid NONE window returns
+`LIE_INVALID` from the
+logits accessor without changing its output arguments; numerical failure and
+cancellation retain their respective outcomes. Output transfers/consumers must
 finish before `retire` releases the graph's state hold. Retirement does not
 accept a candidate. The owner subsequently resolves the whole state window,
 after all other holds are released. Discard leaves accepted banks/history and
@@ -98,6 +104,15 @@ destroys the borrowed stream or resets the device. All external I/O and output
 consumers must be quiescent before close.
 
 ## Qualification
+
+The [state-only increment](benchmarks/2026-10-03/dgx-prefill-state/verification.json)
+passes six focused native Debug and ASan/UBSan CTests. The CPU graph owner now
+covers **30 mode/geometry cases** and the same **31 failure boundaries**. The
+real GPU graph has **63 windows**: 39 valid, 15 numerical faults and nine
+cancellations. PP NONE/full-head candidate fingerprints match at 1/7/33 rows;
+accepted state-only prefixes continue through exact TG recovery. Graph memcheck
+and initcheck pass with zero errors and identical emitted records. The following
+initial qualification retains its historical suite and racecheck scope.
 
 On dedicated `.158`, **34/34 native Debug and ASan/UBSan CTests** pass with leak
 detection. The graph fixture executes real C17 descriptor/alias validation with

@@ -15,7 +15,7 @@ struct lie_cuda_qwen_session {
     const lie_qwen_mlx_config *config;lie_cuda_qwen_session_options options;lie_cuda_qwen_session_status status;
     lie_cuda_qwen_state *state;lie_cuda_qwen_graph *graph;lie_cuda_completion *completion;
     lie_cuda_qwen_state_ticket state_ticket;lie_cuda_completion_ticket completion_ticket;
-    void *stream,*pinned;uint16_t *logits;uint32_t weight_pin,io_hold,graph_active,stage,waiting,ordinal,poisoned;
+    void *stream,*pinned;uint16_t *logits;uint32_t weight_pin,io_hold,graph_active,stage,waiting,ordinal,poisoned,mode;
     ple_job jobs[LIE_QWEN_MLX_PLE_LAYERS];
 };
 typedef struct {
@@ -131,15 +131,15 @@ static lie_status release_reads(lie_cuda_qwen_session *s,lie_error *e) {
 }
 lie_status lie_cuda_qwen_session_begin(lie_cuda_qwen_session *s,const int32_t *ids,uint32_t rows,uint32_t mode,lie_cuda_qwen_session_ticket *out,lie_error *e) {
     lie_status r=check(s,0,e);if(r!=LIE_OK)return r;
-    if(!out || !ids || !rows || rows>s->options.max_rows || rows>s->options.capacity-s->status.position || mode>1 || s->status.phase!=LIE_QWEN_SESSION_IDLE || s->status.generation==UINT64_MAX)return fail(e,LIE_INVALID,"Qwen session cannot begin this window");
+    if(!out || !ids || !rows || rows>s->options.max_rows || rows>s->options.capacity-s->status.position || mode>LIE_QWEN_SESSION_PREFILL_STATE || s->status.phase!=LIE_QWEN_SESSION_IDLE || s->status.generation==UINT64_MAX)return fail(e,LIE_INVALID,"Qwen session cannot begin this window");
     for(unsigned i=0;i<rows;++i)if(ids[i]<0 || (uint32_t)ids[i]>=s->config->vocab)return fail(e,LIE_INVALID,"Invalid Qwen session token ID");
     lie_io_state io;if(lie_io_snapshot(s->io,&io)!=LIE_IO_OK || io.stopping)return fail(e,LIE_INVALID,"Qwen session I/O queue is stopping");
     if(io.capacity-io.queued-io.running-io.ready-io.borrowed<s->config->ple_count)return fail(e,LIE_RESOURCE_LIMIT,"Qwen session I/O queue has no capacity");
     if(io.submitted>UINT64_MAX-s->config->ple_count)return fail(e,LIE_RESOURCE_LIMIT,"Qwen session I/O ticket space is exhausted");
-    s->status.outcome=LIE_OK;s->status.error=(lie_error){0};s->status.cancelled=0;s->status.rows=rows;s->stage=s->waiting=0;
+    s->status.outcome=LIE_OK;s->status.error=(lie_error){0};s->status.cancelled=0;s->status.rows=rows;s->mode=mode;s->stage=s->waiting=0;
     r=lie_cuda_qwen_state_begin(s->state,ids,rows,&s->state_ticket,e);if(r!=LIE_OK)return broken(s,e,NULL);
     s->status.generation=s->state_ticket.generation;*out=(lie_cuda_qwen_session_ticket){s,s->status.generation};
-    r=lie_cuda_qwen_graph_begin(s->graph,s->state,s->state_ticket,mode,1,e);if(r!=LIE_OK)return broken(s,e,NULL);s->graph_active=1;
+    r=lie_cuda_qwen_graph_begin(s->graph,s->state,s->state_ticket,mode!=LIE_QWEN_SESSION_DECODE,mode==LIE_QWEN_SESSION_PREFILL_STATE?LIE_QWEN_HEAD_NONE:LIE_QWEN_HEAD_LAST,e);if(r!=LIE_OK)return broken(s,e,NULL);s->graph_active=1;
     r=lie_cuda_qwen_state_hold(s->state,e);if(r!=LIE_OK)return broken(s,e,NULL);s->io_hold=1;
     lie_cuda_qwen_state_view v;r=lie_cuda_qwen_state_borrow(s->state,&v,e);if(r!=LIE_OK)return broken(s,e,NULL);
     for(unsigned i=0;i<s->config->ple_count;++i) {
@@ -181,7 +181,7 @@ lie_status lie_cuda_qwen_session_advance(lie_cuda_qwen_session *s,lie_cuda_qwen_
             r=lie_cuda_qwen_state_poll(s->state,s->state_ticket,&done,e);if(r!=LIE_OK || !done)return broken(s,e,"Qwen session state completion is inconsistent");
             lie_cuda_qwen_state_status st;r=lie_cuda_qwen_state_snapshot(s->state,&st,e);if(r!=LIE_OK)return broken(s,e,NULL);
             if(st.numerical_status && !st.cancelled) { lie_error ne={0};fail(&ne,LIE_BACKEND_FAILED,"Qwen session numerical validation failed");latch(s,LIE_BACKEND_FAILED,&ne); }
-            if(s->status.outcome==LIE_OK) {
+            if(s->status.outcome==LIE_OK && s->mode!=LIE_QWEN_SESSION_PREFILL_STATE) {
                 lie_cuda_span logits;uint32_t nr;r=lie_cuda_qwen_graph_logits(s->graph,&logits,&nr,e);if(r!=LIE_OK)return broken(s,e,NULL);
                 if(nr!=1 || logits.bytes!=(uint64_t)s->config->vocab*2)return broken(s,e,"Invalid Qwen session head shape");
                 r=cuda_result(s,cudaMemcpyAsync(s->logits,logits.data,(size_t)logits.bytes,cudaMemcpyDeviceToHost,s->stream),e);if(r!=LIE_OK)return r;return arm(s,2,e);
@@ -208,7 +208,9 @@ lie_status lie_cuda_qwen_session_cancel(lie_cuda_qwen_session *s,lie_cuda_qwen_s
 lie_status lie_cuda_qwen_session_logits(lie_cuda_qwen_session *s,lie_cuda_qwen_session_ticket t,const uint16_t **out,uint32_t *vocab,lie_error *e) {
     lie_status r=check(s,0,e);if(r!=LIE_OK)return r;
     if(!out || !vocab || !match(s,t) || s->status.phase!=LIE_QWEN_SESSION_READY)return fail(e,LIE_INVALID,"Qwen session logits are not complete");
-    if(s->status.outcome!=LIE_OK) { if(e)*e=s->status.error;return s->status.outcome; }*out=s->logits;*vocab=s->config->vocab;return LIE_OK;
+    if(s->status.outcome!=LIE_OK) { if(e)*e=s->status.error;return s->status.outcome; }
+    if(s->mode==LIE_QWEN_SESSION_PREFILL_STATE)return fail(e,LIE_INVALID,"Qwen session window requested no logits");
+    *out=s->logits;*vocab=s->config->vocab;return LIE_OK;
 }
 lie_status lie_cuda_qwen_session_resolve(lie_cuda_qwen_session *s,lie_cuda_qwen_session_ticket t,uint32_t accept,lie_error *e) {
     lie_status r=check(s,0,e);if(r!=LIE_OK)return r;

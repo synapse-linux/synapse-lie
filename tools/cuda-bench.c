@@ -29,7 +29,7 @@ static uint64_t now_ns(void) {
 }
 struct bench_options {
     const char *model,*tokens,*output;
-    uint32_t context,chunk,outputs,users,kv_bits,timeout,plan_only,ignore_eos;
+    uint32_t context,chunk,outputs,users,kv_bits,timeout,plan_only,ignore_eos,keep_prefill_logits;
     uint64_t budget;
     lie_sampling sampling;
 };
@@ -52,6 +52,7 @@ static int options(int argc,char **argv,struct bench_options *out) {
     struct bench_options o={.output="-",.context=8192,.chunk=256,.outputs=32,.users=1,.kv_bits=8,.timeout=600,.sampling={1234,1,.95,20}};
     for(int i=1;i<argc;++i) {
         const char *key=argv[i];
+        if(!strcmp(key,"--prefill-heads")) { o.keep_prefill_logits=1;continue; }
         if(!strcmp(key,"--plan-only")) { o.plan_only=1;continue; }
         if(!strcmp(key,"--ignore-eos")) { o.ignore_eos=1;continue; }
         if(++i==argc)return 0;
@@ -134,7 +135,7 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
      * includes output IDs/timestamps separately below. Not a runtime RSS cap. */
     uint64_t allowance=65536+(uint64_t)n*4;
     if(!add(&allowance,sampler) || allowance>SIZE_MAX)return LIE_RESOURCE_LIMIT;
-    p->generator=(lie_generator_options){.sampling=o->sampling,.max_tokens=o->outputs,.memory_budget_bytes=(size_t)allowance};
+    p->generator=(lie_generator_options){.sampling=o->sampling,.max_tokens=o->outputs,.keep_prefill_logits=o->keep_prefill_logits,.memory_budget_bytes=(size_t)allowance};
     if(!o->ignore_eos)for(uint32_t i=0;i<c->eos_count;++i)p->generator.stop_ids[p->generator.stop_count++]=(int32_t)c->eos[i];
     p->io=(lie_io_options){c->ple_count?c->ple_count*o->users:1,sizeof(lie_qwen_ple_read),SIZE_MAX};
     p->flow=(lie_flow_options){1,sizeof(lie_generator_token),SIZE_MAX};
@@ -274,7 +275,7 @@ cleanup:
     if(weights && lie_cuda_qwen_weights_close(&weights,&error)!=LIE_OK)return 4;
     if(start && !end)end=now_ns();
     fprintf(out,"{\"event\":\"input\",\"ids\":[");for(uint32_t i=0;i<n;++i)fprintf(out,"%s%d",i?",":"",ids[i]);fputs("]}\n",out);
-    fprintf(out,"{\"event\":\"run\",\"status\":%d,\"mode\":\"ar\",\"seed\":%"PRIu64",\"temperature\":%.17g,\"top_k\":%u,\"top_p\":%.17g,\"ignore_eos\":%s,\"load_ns\":%"PRIu64",\"setup_ns\":%"PRIu64",\"generation_ns\":%"PRIu64"}\n",status,o->sampling.seed,o->sampling.temperature,o->sampling.top_k,o->sampling.top_p,o->ignore_eos?"true":"false",load_end?load_end-load_start:0,setup_end?setup_end-load_end:0,start?end-start:0);
+    fprintf(out,"{\"event\":\"run\",\"status\":%d,\"mode\":\"ar\",\"prefill_logits\":\"%s\",\"seed\":%"PRIu64",\"temperature\":%.17g,\"top_k\":%u,\"top_p\":%.17g,\"ignore_eos\":%s,\"load_ns\":%"PRIu64",\"setup_ns\":%"PRIu64",\"generation_ns\":%"PRIu64"}\n",status,o->keep_prefill_logits?"each":"last",o->sampling.seed,o->sampling.temperature,o->sampling.top_k,o->sampling.top_p,o->ignore_eos?"true":"false",load_end?load_end-load_start:0,setup_end?setup_end-load_end:0,start?end-start:0);
     for(uint32_t i=0;i<o->users;++i) {
         struct bench_request *b=&q[i];
         fprintf(out,"{\"event\":\"request\",\"request\":%u,\"prompt_tokens\":%u,\"outputs\":%u,\"position\":%u,\"finish\":%u,\"outcome\":%u,\"decode_windows\":%u,\"prefill_to_sample_ns\":%"PRIu64",\"ttft_ns\":%"PRIu64",\"last_output_ns\":%"PRIu64",\"end_ns\":%"PRIu64",\"ids\":[",i,n,b->count,b->state.position,(unsigned)b->state.finish,(unsigned)b->state.outcome,b->state.decode_windows,b->prefill_ns,b->first_ns,b->last_ns,b->end_ns);
@@ -293,6 +294,7 @@ static void usage(void) {
           "  --output FILE         Exclusive JSONL file, or - for stdout\n"
           "  --context N --chunk N --output-tokens N --concurrency N --kv-bits 8|16\n"
           "  --seed N --temperature N --top-k N --top-p N --ignore-eos --timeout SECONDS\n"
+          "  --prefill-heads  Compute unused intermediate prompt logits for comparison\n"
           "Input: whitespace-separated physical token IDs. CUDA text AR; no tokenizer, MTP or vision.\n",stdout);
 }
 int main(int argc,char **argv) {

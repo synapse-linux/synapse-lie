@@ -22,12 +22,14 @@ static lie_status snapshot(void *ctx,lie_execution_state *out,lie_error *e) {
     *out=(lie_execution_state){map(s.phase),s.outcome,s.generation,s.position,s.rows,s.error};return LIE_OK;
 }
 static lie_cuda_qwen_session_ticket ticket(lie_cuda_qwen_execution *x,uint64_t t) { return (lie_cuda_qwen_session_ticket){x->session,t}; }
-static lie_status begin(void *ctx,const int32_t *ids,uint32_t rows,uint32_t prefill,uint64_t *out,uint32_t *accepted,lie_error *e) {
+static lie_status begin(void *ctx,const int32_t *ids,uint32_t rows,uint32_t mode,uint64_t *out,uint32_t *accepted,lie_error *e) {
     lie_cuda_qwen_execution *x=ctx;lie_io_state io;
+    if(mode>LIE_EXECUTION_PREFILL_STATE)return LIE_INVALID;
+    uint32_t session_mode=mode==LIE_EXECUTION_PREFILL_STATE?LIE_QWEN_SESSION_PREFILL_STATE:mode==LIE_EXECUTION_PREFILL?LIE_QWEN_SESSION_PREFILL:LIE_QWEN_SESSION_DECODE;
     if(lie_io_snapshot(x->io,&io)!=LIE_IO_OK || io.stopping)return fail(e,"Qwen generation I/O queue is stopping");
     if(io.submitted>UINT64_MAX-x->ple_count)return fail(e,"Qwen generation I/O ticket space is exhausted");
     if(io.capacity-io.queued-io.running-io.ready-io.borrowed<x->ple_count) { *accepted=0;return LIE_OK; }
-    lie_cuda_qwen_session_ticket t;lie_status r=lie_cuda_qwen_session_begin(x->session,ids,rows,prefill,&t,e);
+    lie_cuda_qwen_session_ticket t;lie_status r=lie_cuda_qwen_session_begin(x->session,ids,rows,session_mode,&t,e);
     if(r==LIE_OK) { *out=t.generation;*accepted=1; }return r;
 }
 static lie_status advance(void *ctx,uint64_t t,lie_error *e) { lie_cuda_qwen_execution *x=ctx;return lie_cuda_qwen_session_advance(x->session,ticket(x,t),e); }

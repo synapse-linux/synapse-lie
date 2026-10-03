@@ -58,6 +58,16 @@ All requests use the same copied physical input and sampling settings. EOS IDs
 come from model configuration; `--ignore-eos` explicitly requests fixed-length
 benchmark output. Greedy uses `--temperature 0`.
 
+Intermediate prompt chunks update state without vocabulary projection/readback
+by default. `--prefill-heads` retains a head on every chunk for a controlled
+comparison. Final prompt and decode windows always produce logits. Run records
+include `prefill_logits: "last"` or `"each"`; the reporter preserves it in
+`runs.csv` and labels older records `unspecified`. The graph still reserves
+full-window head/logit storage. The
+[state-only receipt](benchmarks/2026-10-03/dgx-prefill-state/verification.json)
+qualifies both policies with identical synthetic C1/C2 output IDs; it establishes
+no original-model speedup.
+
 Input is bounded to 16 MiB and `context - output_limit` IDs. Empty input,
 negative/out-of-vocabulary IDs, non-ASCII separators, overflow and excess tokens
 fail before GPU work. There is no hidden padding or repeat-to-length behavior.

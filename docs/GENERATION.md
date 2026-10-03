@@ -15,7 +15,7 @@ AR qualification and the production client/provider binding remain required.
 
 ## Ownership and execution
 
-`lie_execution` ABI 1 is an internal asynchronous contract, separate from
+`lie_execution` ABI 2 is an internal asynchronous contract, separate from
 executor ABI 2's completed-call guarantee. Its copied descriptor borrows one
 context and optional shared I/O queue. All callbacks and generator operations
 belong to the creator/device owner. Snapshots are owner-side state, not a
@@ -58,7 +58,12 @@ alive until explicitly closed after the generator.
 
 One output reservation covers all chunks needed for the next logical output.
 The first reservation spans the entire prompt prefill. Intermediate prompt
-chunks accept completed input without sampling. The final prompt chunk and
+chunks request `LIE_EXECUTION_PREFILL_STATE` and accept completed input without
+sampling or requiring logits. The CUDA provider skips the vocabulary head,
+logits readback and second completion stage, while preserving decoder numerical
+validation and retirement. Other providers may still compute an unused head.
+`keep_prefill_logits=1` requests the previous head-per-chunk path for comparison;
+its default is zero. The final prompt chunk and
 subsequent decode windows sample completed full-vocabulary BF16/F32 logits,
 then accept input and publish a native C token frame through `lie_flow`.
 
@@ -91,7 +96,7 @@ dispatch and around completion/acceptance/publication, and ten failure/retiremen
 boundaries. The CUDA composition fixture also builds against deferred runtime
 stubs to check ownership under ASan/UBSan.
 
-The real GPU fixture uses a synthetic two-layer checkpoint: D512, vocabulary129,
+The initial real GPU fixture uses a synthetic two-layer checkpoint: D512, vocabulary129,
 one linear plus one attention layer, HC1, two routed experts/top1 plus shared,
 PLE with two actual n-gram heads, int8 KV, capacity64 and max_rows7. Prompts of
 1, 7 and 15 tokens exercise chunking. Twelve requests run in pairs on a one-slot,
@@ -104,12 +109,23 @@ Final results and command/source bindings are recorded in the
 [qualification receipt](benchmarks/2026-10-03/dgx-generation/verification.json).
 No original checkpoint payload or original-model performance is measured here.
 
+The [state-only prefill qualification](benchmarks/2026-10-03/dgx-prefill-state/verification.json)
+extends this fixture to **18 requests**, three cancelled and 15 publishing five
+tokens. All **75 published IDs** match the same 15 manual-session predictions.
+Both prefill policies run on prompts1/7/15. For two requests with prompt15 and
+chunk7, actual vocabulary-head calls and vocabulary D2H copies each fall from
+**14 to 10**. Single-chunk prompts retain ten of each. No inference thread is
+added. Six focused native CTests pass in both Debug and ASan/UBSan; real GPU
+graph/session/generation/client checks and graph/generation memcheck/initcheck
+pass. This establishes work elimination and correct composition, not a measured
+original-model throughput gain.
+
 The [physical-token benchmark client](CUDA-BENCH.md) now uses this shared
 controller with exact input/output IDs, explicit budgets and separate timing
 intervals. Its original-model execution remains to qualify.
 Tokenizer/chat formatting and production worker/HTTP integration follow the same
 core contract. Native GPU batching, MTP, vision, portable RAM/optional SSD state
-and long-context quality/performance remain required. Current sessions still
-compute/read back the head on intermediate prompt chunks even though the
-controller does not sample them. Head skipping, bounded attention tiling, GPU
-candidate extraction and next-chunk PLE read-ahead are pending optimizations.
+and long-context quality/performance remain required. Graph memory still reserves
+full-window head/logit storage even when only the final row is needed. Reducing
+that storage, bounded attention tiling, GPU candidate extraction and next-chunk
+PLE read-ahead remain optimizations to implement and measure.

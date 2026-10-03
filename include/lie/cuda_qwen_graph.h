@@ -11,6 +11,7 @@ typedef struct lie_cuda_qwen_graph lie_cuda_qwen_graph;
 size_t lie_cuda_qwen_graph_storage(void);
 typedef struct { uint32_t max_rows,capacity,kv_bits;uint64_t device_budget_bytes; } lie_cuda_qwen_graph_options;
 typedef struct { uint64_t device_bytes,working_bytes,residual_bytes,logits_bytes; } lie_cuda_qwen_graph_sizes;
+typedef enum { LIE_QWEN_HEAD_ALL,LIE_QWEN_HEAD_LAST,LIE_QWEN_HEAD_NONE } lie_cuda_qwen_head_mode;
 typedef enum { LIE_QWEN_GRAPH_MORE,LIE_QWEN_GRAPH_PLE,LIE_QWEN_GRAPH_SEALED } lie_cuda_qwen_graph_progress;
 typedef struct { lie_cuda_qwen_graph_progress progress;uint32_t layer,ple_ordinal;uint64_t ple_bytes; } lie_cuda_qwen_graph_next;
 /* Pure C17 working-set plan from a bound catalogue. Maximum of each stage in
@@ -25,15 +26,17 @@ lie_status lie_cuda_qwen_graph_plan(const lie_qwen_model_weights *,const lie_cud
 lie_status lie_cuda_qwen_graph_create(lie_cuda_qwen_weights *,const lie_cuda_qwen_graph_options *,lie_cuda_qwen_graph **,lie_error *);
 /* Attach one ACTIVE state transaction, retaining an external state hold.
  * State geometry/capacity/KV must match. Text RoPE only; mode0 decode/mode1 PP.
- * last_only selects the final row for head projection, otherwise all rows.
+ * head selects all/last/no vocabulary rows. NONE is valid only for PP; it
+ * seals with the final decoder status and provides no logits loan.
  * No GPU work or publication at begin; caller must eventually seal/retire. */
-lie_status lie_cuda_qwen_graph_begin(lie_cuda_qwen_graph *,lie_cuda_qwen_state *,lie_cuda_qwen_state_ticket,uint32_t mode,uint32_t last_only,lie_error *);
+lie_status lie_cuda_qwen_graph_begin(lie_cuda_qwen_graph *,lie_cuda_qwen_state *,lie_cuda_qwen_state_ticket,uint32_t mode,uint32_t head,lie_error *);
 /* One ordered stage per call: embedding, optional PLE, decoder layer, head.
  * No GPU wait or allocation. A PLE stage with NULL/0 input returns PLE without
  * submitting it; resume with its raw gathered triplet in pinned host memory.
  * Keep this host loan immutable through state completion, including failure.
  * This permits caller-owned bounded I/O read-ahead while preceding GPU stages
- * run. Head seals the state transaction with the propagated final status.
+ * run. Head (or the no-head terminal step) seals the state transaction with
+ * the propagated final status. NONE does not bypass decoder error checks.
  * Success means submission/progress, never completed inference. */
 lie_status lie_cuda_qwen_graph_step(lie_cuda_qwen_graph *,const void *ple_host,size_t ple_bytes,lie_cuda_qwen_graph_next *,lie_error *);
 /* Stops future stages and seals an aborted transaction. Does not cancel or

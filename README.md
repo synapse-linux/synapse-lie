@@ -1,5 +1,14 @@
 # synapse-lie — Local Inference Engine
 
+The shared generator now skips unused vocabulary heads and readbacks on
+intermediate prefill chunks. Native `.158` qualification passes six focused
+Debug and ASan/UBSan CTests, synthetic GPU checks and graph/generation
+memcheck/initcheck. With two prompt15/chunk7 requests, head calls and logits
+copies each fall from 14 to 10 with identical generated IDs. No inference thread
+is added. `--prefill-heads` retains the previous path for comparison. See the
+[state-only prefill receipt](docs/benchmarks/2026-10-03/dgx-prefill-state/verification.json);
+original-model throughput gains remain to measure.
+
 The CUDA build now supplies an experimental C17
 [`synapse-lie-bench` client](docs/CUDA-BENCH.md) over the shared generator. It
 accepts physical token files, plans memory without loading weights, runs bounded

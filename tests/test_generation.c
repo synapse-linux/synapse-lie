@@ -9,7 +9,7 @@
 #include <string.h>
 typedef struct {
     lie_execution_state state;int32_t input[64],candidate[8];float logits[4];uint16_t bf16[4];
-    unsigned begins,advances,resolves,retired,gate,bits,fault,bad,late_cancel;
+    unsigned begins,advances,resolves,retired,gate,bits,fault,bad,late_cancel,mode,state_windows;
     lie_flow *flow;
 } model;
 static lie_error error;static unsigned fail_allocation,allocations;
@@ -18,8 +18,8 @@ void *__wrap_calloc(size_t n,size_t z) { ++allocations;if(fail_allocation && !--
 static int fault(model *m,unsigned f) { if(m->fault!=f)return 0;m->fault=0;return 1; }
 static void ok(lie_status r) { if(r!=LIE_OK)fprintf(stderr,"Generation: %u %s\n",(unsigned)r,error.message);assert(r==LIE_OK); }
 static lie_status snapshot(void *p,lie_execution_state *out,lie_error *e) { (void)e;model *m=p;if(fault(m,1))return LIE_BACKEND_FAILED;*out=m->state;if(m->bad==1 && out->phase==LIE_EXECUTION_READY)++out->position;return LIE_OK; }
-static lie_status begin(void *p,const int32_t *ids,uint32_t n,uint32_t prefill,uint64_t *ticket,uint32_t *accepted,lie_error *e) {
-    (void)e;model *m=p;assert(m->state.phase==LIE_EXECUTION_IDLE && n<=8);if(!prefill)assert(n==1);++m->begins;
+static lie_status begin(void *p,const int32_t *ids,uint32_t n,uint32_t mode,uint64_t *ticket,uint32_t *accepted,lie_error *e) {
+    (void)e;model *m=p;assert(m->state.phase==LIE_EXECUTION_IDLE && n<=8);assert(mode<=LIE_EXECUTION_PREFILL_STATE);if(mode==LIE_EXECUTION_DECODE)assert(n==1);m->mode=mode;m->state_windows+=mode==LIE_EXECUTION_PREFILL_STATE;++m->begins;
     memcpy(m->candidate,ids,n*4);m->state.rows=n;m->state.phase=LIE_EXECUTION_RUNNABLE;m->state.outcome=LIE_OK;
     *ticket=++m->state.ticket;*accepted=1;if(fault(m,2))return LIE_BACKEND_FAILED;return LIE_OK;
 }
@@ -31,7 +31,7 @@ static lie_status advance(void *p,uint64_t ticket,lie_error *e) {
 }
 static lie_status cancel(void *p,uint64_t ticket,lie_error *e) { (void)e;model *m=p;assert(ticket==m->state.ticket);m->state.outcome=LIE_CANCELLED;return LIE_OK; }
 static lie_status logits(void *p,uint64_t ticket,lie_execution_logits *out,lie_error *e) {
-    (void)e;model *m=p;assert(ticket==m->state.ticket && m->state.phase==LIE_EXECUTION_READY);if(fault(m,4))return LIE_BACKEND_FAILED;
+    (void)e;model *m=p;assert(ticket==m->state.ticket && m->state.phase==LIE_EXECUTION_READY && m->mode!=LIE_EXECUTION_PREFILL_STATE);if(fault(m,4))return LIE_BACKEND_FAILED;
     *out=(lie_execution_logits){m->bits?(const void*)m->bf16:m->logits,m->bad==2?3:4,m->bits?LIE_LOGITS_BF16:LIE_LOGITS_F32};return LIE_OK;
 }
 static lie_status resolve(void *p,uint64_t ticket,uint32_t accept,lie_error *e) {
@@ -58,8 +58,8 @@ static void step(lie_generator *g) { ok(lie_generator_advance(g,&error)); }
 static void pump(lie_generator *g,lie_generator_phase target) { for(unsigned i=0;i<128 && state(g).phase!=target;++i)step(g);assert(state(g).phase==target); }
 static void drop(lie_generator **g,lie_flow **f) { ok(lie_generator_close(g,&error));assert(!*g);lie_flow_event e;assert(lie_flow_next(*f,&e)==LIE_FLOW_OK && e.end!=LIE_FLOW_ACTIVE);assert(lie_flow_destroy(f)==LIE_FLOW_OK); }
 static void *foreign(void *arg) { lie_generator *g=arg;lie_generator_state s;assert(lie_generator_snapshot(g,&s,NULL)==LIE_WRONG_OWNER && lie_generator_advance(g,NULL)==LIE_WRONG_OWNER && lie_generator_close(&g,NULL)==LIE_WRONG_OWNER);return NULL; }
-static void success(unsigned bits,unsigned stop) {
-    model m=initial();m.bits=bits;lie_flow *f=flow();lie_generator_options o=options();if(stop) { o.stop_count=1;o.stop_ids[0]=1; }
+static void success(unsigned bits,unsigned stop,unsigned keep) {
+    model m=initial();m.bits=bits;lie_flow *f=flow();lie_generator_options o=options();o.keep_prefill_logits=keep;if(stop) { o.stop_count=1;o.stop_ids[0]=1; }
     lie_generator *g=create(&m,f,o);unsigned before=allocations;
     step(g);assert(!m.begins && state(g).phase==LIE_GENERATOR_WAIT_CREDIT);
     assert(lie_generator_close(&g,&error)==LIE_INVALID);pthread_t t;assert(!pthread_create(&t,NULL,foreign,g) && !pthread_join(t,NULL));
@@ -76,6 +76,7 @@ static void success(unsigned bits,unsigned stop) {
     }
     lie_generator_state s=state(g);assert(s.phase==LIE_GENERATOR_DONE && s.prefilled==7 && s.prefill_windows==3 && s.decode_windows==(stop?0:2) && s.position==(stop?7:9));
     assert(s.output_tokens==(stop?0:3) && s.sampled_tokens==(stop?1:3) && s.finish==(stop?LIE_GENERATOR_STOP:LIE_GENERATOR_LENGTH));
+    assert(m.state_windows==(keep?0:2));
     const int32_t expected[]={2,3,2,3,2,3,2,1,1};assert(!memcmp(m.input,expected,s.position*4));assert(allocations==before);drop(&g,&f);
 }
 static void cancellations(void) {
@@ -126,6 +127,8 @@ static void failures(void) {
 }
 static void validation(void) {
     model m=initial();lie_flow *f=flow();lie_generator_options o=options();lie_execution x=binding(&m);lie_generator *g=NULL;int32_t ids[]={2,3};
+    o.keep_prefill_logits=2;assert(lie_generator_create(&x,ids,2,&o,f,&g,&error)==LIE_INVALID && !g);o=options();
+    x.abi_version=1;assert(lie_generator_create(&x,ids,2,&o,f,&g,&error)==LIE_INVALID && !g);x.abi_version=LIE_EXECUTION_ABI;
     o.memory_budget_bytes=0;assert(lie_generator_create(&x,ids,2,&o,f,&g,&error)==LIE_RESOURCE_LIMIT && !g && !m.begins);o=options();
     for(unsigned i=1;i<=2;++i) { fail_allocation=i;assert(lie_generator_create(&x,ids,2,&o,f,&g,&error)==LIE_RESOURCE_LIMIT && !g && !fail_allocation); }
     ids[1]=4;assert(lie_generator_create(&x,ids,2,&o,f,&g,&error)==LIE_INVALID && !g);ids[1]=3;
@@ -135,4 +138,4 @@ static void validation(void) {
     lie_flow_options small={1,1,4096};assert(lie_flow_create(&small,&f)==LIE_FLOW_OK);assert(lie_generator_create(&x,ids,2,&o,f,&g,&error)==LIE_INVALID && !g);
     assert(lie_flow_cancel(f)==LIE_FLOW_OK && lie_flow_destroy(&f)==LIE_FLOW_OK);
 }
-int main(void) { validation();success(0,0);success(1,0);success(0,1);stop_after_output();cancellations();failures();puts("Shared AR generation: chunked input, demand, borrowed-output pressure, cancellation, stop/length, stateless sampling and accepted/published frontiers PASS (CPU SYNTHETIC EXECUTION ONLY)");return 0; }
+int main(void) { validation();for(unsigned keep=0;keep<2;++keep) { success(0,0,keep);success(1,0,keep);success(0,1,keep); }stop_after_output();cancellations();failures();puts("Shared AR generation: chunked input, demand, borrowed-output pressure, cancellation, stop/length, stateless sampling and accepted/published frontiers PASS (CPU SYNTHETIC EXECUTION ONLY)");return 0; }

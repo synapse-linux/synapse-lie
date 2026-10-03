@@ -372,6 +372,8 @@ def read_cuda_result(path):
             packed = b''.join(i.to_bytes(4, 'little') for i in inp['ids'])
             if cuda_int(timing['status']) != 0 or timing['mode'] != 'ar' or type(timing['ignore_eos']) is not bool:
                 raise ValueError('failed/unsupported CUDA run')
+            if timing.get('prefill_logits', 'unspecified') not in ('unspecified', 'last', 'each'):
+                raise ValueError('invalid CUDA prefill logits policy')
             cuda_int(timing['seed'])
             cuda_int(timing['top_k'], 0, 2**32-1)
             cuda_finite(timing['temperature'])
@@ -460,12 +462,12 @@ def export_cuda(result, out, label, reference=None, plots=True):
         w = csv.writer(f)
         w.writerow(['label', 'scope', 'run', 'prompt_tokens', 'concurrency', 'accounted_bytes',
                     'memory_budget_bytes', 'load_ns', 'setup_ns', 'generation_ns', 'output_tokens',
-                    'output_per_generation_wall_tps', 'seed', 'temperature', 'top_k', 'top_p', 'ignore_eos'])
+                    'output_per_generation_wall_tps', 'seed', 'temperature', 'top_k', 'top_p', 'ignore_eos', 'prefill_logits'])
         for run in result['runs']:
             w.writerow([label, CUDA_SCOPE, run['run'], *[run['plan'][k] for k in ('prompt_tokens', 'concurrency', 'accounted_bytes', 'memory_budget_bytes')],
                         *[run['timing'][k] for k in ('load_ns', 'setup_ns', 'generation_ns')],
                         sum(r['outputs'] for r in run['requests']), run['output_per_generation_wall_tps'],
-                        *[run['timing'][k] for k in ('seed', 'temperature', 'top_k', 'top_p', 'ignore_eos')]])
+                        *[run['timing'][k] for k in ('seed', 'temperature', 'top_k', 'top_p', 'ignore_eos')], run['timing'].get('prefill_logits', 'unspecified')])
     if plots:
         os.environ['MPLCONFIGDIR'] = str(out / 'matplotlib-cache')
         import matplotlib

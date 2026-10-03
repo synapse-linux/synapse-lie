@@ -10,7 +10,8 @@ extern "C" {
 /* Internal asynchronous execution contract. Separate from completed-call ABI 2.
  * Every callback belongs to the device owner. No HTTP or upstream model types.
  * The copied descriptor/context/shared I/O outlive the borrowing generator. */
-#define LIE_EXECUTION_ABI 1u
+#define LIE_EXECUTION_ABI 2u
+typedef enum { LIE_EXECUTION_DECODE,LIE_EXECUTION_PREFILL,LIE_EXECUTION_PREFILL_STATE } lie_execution_mode;
 typedef enum { LIE_EXECUTION_IDLE,LIE_EXECUTION_RUNNABLE,LIE_EXECUTION_WAIT_IO,LIE_EXECUTION_WAIT_DEVICE,LIE_EXECUTION_READY,LIE_EXECUTION_FAILED,LIE_EXECUTION_RETIRED } lie_execution_phase;
 typedef struct { lie_execution_phase phase;lie_status outcome;uint64_t ticket;uint32_t position,rows;lie_error error; } lie_execution_state;
 typedef enum { LIE_LOGITS_BF16,LIE_LOGITS_F32 } lie_logits_format;
@@ -21,8 +22,11 @@ typedef struct {
     lie_status (*snapshot)(void *,lie_execution_state *,lie_error *);
     /* accepted=0 means bounded I/O pressure, no mutation/borrow, retry after I/O
      * retirement. accepted=1 copies input and returns a nonzero monotonic ticket.
-     * An error may retain partial work; retire must establish quiescence. */
-    lie_status (*begin)(void *,const int32_t *,uint32_t rows,uint32_t prefill,uint64_t *ticket,uint32_t *accepted,lie_error *);
+     * An error may retain partial work; retire must establish quiescence.
+     * PREFILL_STATE requests only candidate state; no logits consumer follows.
+     * Providers may compute unnecessary logits, but must preserve state/error/
+     * cancellation semantics. READY still requires completed device validation. */
+    lie_status (*begin)(void *,const int32_t *,uint32_t rows,uint32_t mode,uint64_t *ticket,uint32_t *accepted,lie_error *);
     lie_status (*advance)(void *,uint64_t,lie_error *);
     lie_status (*cancel)(void *,uint64_t,lie_error *);
     lie_status (*logits)(void *,uint64_t,lie_execution_logits *,lie_error *);
@@ -36,7 +40,7 @@ typedef struct {
 #define LIE_GENERATION_STOP_IDS 16u
 typedef struct {
     lie_sampling sampling;
-    uint32_t max_tokens,stop_count;
+    uint32_t max_tokens,stop_count,keep_prefill_logits; /* 0: last prompt chunk only; 1: every chunk, for comparison */
     int32_t stop_ids[LIE_GENERATION_STOP_IDS];
     size_t memory_budget_bytes; /* generator metadata/prompt plus sampler */
 } lie_generator_options;

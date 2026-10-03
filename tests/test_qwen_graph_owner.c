@@ -8,7 +8,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-static int device,check_rejection=1;static unsigned pins,allocations,calls,fail_at,submitted;static uintptr_t address=UINT64_C(0x100000000);
+static int device,check_rejection=1;static unsigned pins,allocations,calls,fail_at,submitted,heads;static uintptr_t address=UINT64_C(0x100000000);
 static const lie_qwen_model_weights *catalogue;
 static lie_cuda_qwen_global_weights global;
 static lie_cuda_qwen_layer_weights layers[2];static lie_cuda_qwen_ple_weights ple;
@@ -59,7 +59,7 @@ lie_status lie_cuda_linear_layer_guard_enqueue(const lie_cuda_linear_layer_args 
 lie_status lie_cuda_attn_layer_guard_enqueue(const lie_cuda_attn_layer_args *a,lie_cuda_span g,lie_error *e) { return operation(lie_cuda_attn_layer_guard_validate(a,g,e)); }
 lie_status lie_cuda_ple_enqueue(const lie_cuda_ple_args *a,lie_error *e) { return operation(lie_cuda_ple_validate(a,e)); }
 lie_status lie_cuda_ple_prefix_enqueue(const lie_cuda_ple_args *a,uint32_t keep,lie_cuda_span out,lie_error *e) { return operation(lie_cuda_ple_prefix_validate(a,keep,out,e)); }
-lie_status lie_cuda_head_enqueue(const lie_cuda_head_args *a,lie_error *e) { return operation(lie_cuda_head_validate(a,e)); }
+lie_status lie_cuda_head_enqueue(const lie_cuda_head_args *a,lie_error *e) { ++heads;return operation(lie_cuda_head_validate(a,e)); }
 static void init_state(const lie_qwen_mlx_config *c,unsigned rows,unsigned bits) {
     state=(lie_cuda_qwen_state){.config=*c,.options={64,33,bits,0,0,0},.status={.rows=rows,.generation=1,.phase=LIE_QWEN_STATE_ACTIVE},.stream=(void*)(uintptr_t)0x2000};
     assert(lie_cuda_qwen_state_layout(c,&state.options,&state.layout,NULL)==LIE_OK);state.arena=fake(state.layout.sizes.device_bytes).data;
@@ -104,12 +104,14 @@ int main(void) {
     lie_cuda_qwen_graph_sizes z;ok(lie_cuda_qwen_graph_plan(host,&options,&z,&error));assert(z.device_bytes>z.working_bytes && z.logits_bytes==33*129*2);
     lie_cuda_qwen_graph_options small=options;small.device_budget_bytes=z.device_bytes-1;lie_cuda_qwen_graph *g=NULL;
     assert(lie_cuda_qwen_graph_create(store,&small,&g,&error)==LIE_RESOURCE_LIMIT && !g && !calls);
-    for(unsigned mode=0;mode<2;++mode)for(unsigned bits=0;bits<=8;bits+=8)for(unsigned last=0;last<2;++last)for(unsigned rows=1;rows<=33;rows+=16) {
+    for(unsigned mode=0;mode<2;++mode)for(unsigned bits=0;bits<=8;bits+=8)for(unsigned last=0;last<(mode?3u:2u);++last)for(unsigned rows=1;rows<=33;rows+=16) {
         lie_cuda_qwen_graph_options o=options;o.kv_bits=bits;ok(lie_cuda_qwen_graph_create(store,&o,&g,&error));init_state(&f.config,rows,bits);
-        lie_cuda_qwen_state_ticket t={&state,1};ok(lie_cuda_qwen_graph_begin(g,&state,t,mode,last,&error));assert(lie_cuda_qwen_graph_close(&g,&error)==LIE_INVALID);
-        void *input=NULL;ok(run(g,&input));assert(state.status.phase==LIE_QWEN_STATE_SEALED && state.status.holds==1);
+        lie_cuda_qwen_state_ticket t={&state,1};if(last==LIE_QWEN_HEAD_NONE)assert(lie_cuda_qwen_graph_begin(g,&state,t,0,last,&error)==LIE_INVALID && !state.status.holds);ok(lie_cuda_qwen_graph_begin(g,&state,t,mode,last,&error));assert(lie_cuda_qwen_graph_close(&g,&error)==LIE_INVALID);
+        unsigned heads_before=heads;void *input=NULL;ok(run(g,&input));assert(heads-heads_before==(last==LIE_QWEN_HEAD_NONE?0:1));assert(state.status.phase==LIE_QWEN_STATE_SEALED && state.status.holds==1);
         lie_cuda_span logits;uint32_t output_rows;assert(lie_cuda_qwen_graph_logits(g,&logits,&output_rows,&error)==LIE_INVALID);
-        assert(cudaStreamSynchronize(state.stream)==cudaSuccess);state.status.phase=LIE_QWEN_STATE_READY;ok(lie_cuda_qwen_graph_logits(g,&logits,&output_rows,&error));assert(output_rows==(last?1:rows) && logits.bytes==(uint64_t)output_rows*129*2);
+        assert(cudaStreamSynchronize(state.stream)==cudaSuccess);state.status.phase=LIE_QWEN_STATE_READY;
+        if(last==LIE_QWEN_HEAD_NONE) { logits=(lie_cuda_span){(void*)1,7};output_rows=99;assert(lie_cuda_qwen_graph_logits(g,&logits,&output_rows,&error)==LIE_INVALID && logits.data==(void*)1 && logits.bytes==7 && output_rows==99); }
+        else { ok(lie_cuda_qwen_graph_logits(g,&logits,&output_rows,&error));assert(output_rows==(last?1:rows) && logits.bytes==(uint64_t)output_rows*129*2); }
         ok(lie_cuda_qwen_graph_retire(g,&error));cleanup(&g,input);
     }
     check_rejection=0;calls=0;submitted=0;init_state(&f.config,3,8);ok(lie_cuda_qwen_graph_create(store,&options,&g,&error));ok(lie_cuda_qwen_graph_begin(g,&state,(lie_cuda_qwen_state_ticket){&state,1},0,0,&error));void *input=NULL;ok(run(g,&input));unsigned count=calls;
@@ -129,5 +131,5 @@ int main(void) {
         cleanup(&g,input);++tested;
     }
     lie_qwen_model_weights_close(&host);lie_weight_index_close(&idx);qwen_model_fixture_close(&f);
-    printf("Graph contracts: 24 PP/TG, BF16/int8, full/last-row cases; %u failure boundaries: PASS (CPU STUB ONLY)\n",tested);return 0;
+    printf("Graph contracts: 30 PP/TG, BF16/int8, full/last/no-head cases; %u failure boundaries: PASS (CPU STUB ONLY)\n",tested);return 0;
 }
