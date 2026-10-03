@@ -36,9 +36,16 @@ or asynchronous generation capability changes. New CUDA v1 benchmark plans
 add optional I/O worker/stack metadata, preserving historical report ingestion.
 
 The [asynchronous generation contract](GENERATION.md) adds internal
-`lie_execution` ABI 2 with copied descriptors, monotonic submission tickets,
+`lie_execution` ABI 3 with copied descriptors, monotonic submission tickets,
 explicit completion/logit loans, whole-window resolution and checked retirement.
 It is separate from executor ABI 2 and the existing generation-options ABI 1.
+Internal ABI3 adds an optional idle sampling configuration callback and an
+immutable sampled I32[1] TOKEN loan. It permits device selection inside the
+existing completion boundary; providers returning selected=0 retain BF16/F32
+host rows. ABI1/2 descriptors are rejected and static consumers rebuild. The
+generator validates token shape/range before whole-window acceptance and output
+publication. This does not change the completed-call executor ABI2. See
+[CUDA sampling selection and lifetime](CUDA-SAMPLING.md).
 Internal ABI 2 replaces the begin prefill boolean with DECODE, PREFILL or
 PREFILL_STATE. State-only readiness still requires completed device validation;
 the consumer does not request logits. Old ABI 1 descriptors are rejected.

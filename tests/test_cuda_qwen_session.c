@@ -165,7 +165,7 @@ static void io_failure(lie_cuda_qwen_weights *w,lie_io *q) {
 }
 static void *other(void *p) { lie_cuda_qwen_session *s=p;lie_cuda_qwen_session_status st;assert(lie_cuda_qwen_session_snapshot(s,&st,NULL)==LIE_WRONG_OWNER && lie_cuda_qwen_session_close(&s,NULL)==LIE_WRONG_OWNER);return NULL; }
 #ifdef LIE_SESSION_STUB
-extern unsigned session_test_fault,session_test_skip,session_test_resources;extern int session_test_device;
+extern unsigned session_test_fault,session_test_skip,session_test_resources,session_test_arms;extern int session_test_device;
 static void close_failed(lie_cuda_qwen_session **s,lie_io *q) {
     session_test_fault=0;session_test_skip=0;
     for(;;) { assert(lie_io_drain(q)==LIE_IO_OK);lie_status r=lie_cuda_qwen_session_close(s,&error);if(r==LIE_OK)return;assert(r==LIE_INVALID && *s);wait_io(q); }
@@ -193,6 +193,35 @@ static void faults(lie_cuda_qwen_weights *w,lie_io *q) {
     s=create(w,q);session_test_device=1;assert(lie_cuda_qwen_session_close(&s,&error)==LIE_WRONG_OWNER);session_test_device=0;close_failed(&s,q);
     printf("Session ownership: %u injected runtime boundaries retired without leaks: PASS (CPU STUB ONLY)\n",cases);
 }
+static void sampling_faults(lie_cuda_qwen_weights *w,lie_io *q) {
+    unsigned baseline=session_test_resources;lie_cuda_qwen_session *s=NULL;
+    session_test_fault=8;session_test_skip=1;
+    assert(lie_cuda_qwen_session_create(w,q,&options,&s,&error)==LIE_BACKEND_FAILED && !session_test_fault);
+    close_failed(&s,q);assert(session_test_resources==baseline);
+    s=create(w,q);session_test_fault=24;session_test_skip=1;
+    assert(lie_cuda_qwen_session_close(&s,&error)==LIE_BACKEND_FAILED && s && !session_test_fault);
+    close_failed(&s,q);assert(session_test_resources==baseline);
+    const lie_sampling sampling={1234,0,.95,20};int32_t id=1;uint32_t selected;
+    for(unsigned i=0;i<2;++i) {
+        s=create(w,q);ok(lie_cuda_qwen_session_sampling(s,&sampling,&selected,&error));assert(selected);
+        lie_cuda_qwen_session_ticket t;ok(lie_cuda_qwen_session_begin(s,&id,1,0,&t,&error));
+        session_test_fault=i?16:26;lie_status r=LIE_OK;
+        while(r==LIE_OK) { assert(lie_io_drain(q)==LIE_IO_OK);r=lie_cuda_qwen_session_advance(s,t,&error);if(r==LIE_OK && state(s).phase==LIE_QWEN_SESSION_WAIT_IO)wait_io(q); }
+        assert(r==LIE_BACKEND_FAILED && !session_test_fault);close_failed(&s,q);assert(session_test_resources==baseline);
+    }
+    s=create(w,q);ok(lie_cuda_qwen_session_sampling(s,&sampling,&selected,&error));
+    lie_cuda_qwen_session_ticket t;ok(lie_cuda_qwen_session_begin(s,&id,1,0,&t,&error));session_test_fault=27;pump(&s,&t,1,q);
+    const int32_t *token=(const int32_t*)1;
+    assert(state(s).outcome==LIE_BACKEND_FAILED && lie_cuda_qwen_session_token(s,t,&token,&error)==LIE_BACKEND_FAILED && token==(const int32_t*)1);
+    assert(lie_cuda_qwen_session_resolve(s,t,1,&error)==LIE_BACKEND_FAILED);ok(lie_cuda_qwen_session_resolve(s,t,0,&error));assert(state(s).phase==LIE_QWEN_SESSION_IDLE && !state(s).position);
+    ok(lie_cuda_qwen_session_begin(s,&id,1,0,&t,&error));pump(&s,&t,1,q);ok(lie_cuda_qwen_session_token(s,t,&token,&error));assert(*token==0);ok(lie_cuda_qwen_session_resolve(s,t,0,&error));
+    unsigned arms=session_test_arms;ok(lie_cuda_qwen_session_begin(s,&id,1,0,&t,&error));
+    while(session_test_arms<arms+2) { assert(lie_io_drain(q)==LIE_IO_OK);ok(lie_cuda_qwen_session_advance(s,t,&error));if(state(s).phase==LIE_QWEN_SESSION_WAIT_IO)wait_io(q); }
+    ok(lie_cuda_qwen_session_cancel(s,t,&error));pump(&s,&t,1,q);token=(const int32_t*)1;
+    assert(lie_cuda_qwen_session_token(s,t,&token,&error)==LIE_CANCELLED && token==(const int32_t*)1);ok(lie_cuda_qwen_session_resolve(s,t,0,&error));assert(!state(s).position);
+    close_failed(&s,q);assert(session_test_resources==baseline);
+    puts("Device sampling allocation/enqueue/readback/late-cancel and numerical discard/recovery boundaries PASS (CPU STUB ONLY)");
+}
 #endif
 int main(void) {
     qwen_model_fixture f;qwen_model_fixture_create(&f);lie_weight_index *index=NULL;lie_qwen_model_weights *host=NULL;lie_cuda_qwen_weights *weights=NULL;
@@ -202,12 +231,14 @@ int main(void) {
     lie_cuda_qwen_session_sizes plan;ok(lie_cuda_qwen_session_plan(host,&options,&plan,&error));
     lie_cuda_qwen_state_options so={options.capacity,options.max_rows,options.kv_bits,0,0,0};lie_cuda_qwen_state_sizes sz;ok(lie_cuda_qwen_state_plan(&f.config,&so,&sz,&error));
     lie_cuda_qwen_graph_options go={options.max_rows,options.capacity,options.kv_bits,1,0};lie_cuda_qwen_graph_sizes gz;ok(lie_cuda_qwen_graph_plan(host,&go,&gz,&error));
-    assert(plan.device_bytes==sz.device_bytes+gz.device_bytes && gz.logits_bytes==(uint64_t)f.config.vocab*2);
+    lie_cuda_sampling_sizes sampling;ok(lie_cuda_sampling_plan(f.config.vocab,&sampling,&error));
+    assert(plan.device_bytes==sz.device_bytes+gz.device_bytes+((sampling.scratch_bytes+7)&~UINT64_C(7))+sampling.output_bytes && gz.logits_bytes==(uint64_t)f.config.vocab*2);
     for(unsigned i=0;i<3;++i) { lie_cuda_qwen_session_options o=options;lie_cuda_qwen_session *s=NULL;if(i==0)o.device_budget_bytes=plan.device_bytes-1;else if(i==1)o.pinned_budget_bytes=plan.pinned_bytes-1;else o.host_budget_bytes=plan.host_bytes-1;assert(lie_cuda_qwen_session_create(weights,q,&o,&s,&error)==LIE_RESOURCE_LIMIT && !s); }
     lie_cuda_qwen_session *s=create(weights,q);pthread_t peer;assert(!pthread_create(&peer,NULL,other,s) && !pthread_join(peer,NULL));ok(lie_cuda_qwen_session_close(&s,&error));
     uint16_t reference[2][3][129];matrix(weights,q,host,reference);interleave(weights,q,reference);state_only(weights,q);io_failure(weights,q);
 #ifdef LIE_SESSION_STUB
     faults(weights,q);
+    sampling_faults(weights,q);
 #endif
     assert(lie_io_stop(q)==LIE_IO_OK);
     for(;;) { assert(lie_io_drain(q)==LIE_IO_OK);lie_io_state st;assert(lie_io_snapshot(q,&st)==LIE_IO_OK);if(st.worker_done)break;wait_io(q); }

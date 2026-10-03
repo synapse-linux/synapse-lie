@@ -7,7 +7,7 @@
 struct lie_generator {
     pthread_t owner;lie_execution execution;lie_generator_options options;
     lie_generator_state state;lie_sampler *sampler;lie_flow *flow;int32_t *prompt;
-    lie_flow_reservation reservation;uint64_t ticket;uint32_t rows,prefill,cancelled,draining;
+    lie_flow_reservation reservation;uint64_t ticket;uint32_t rows,prefill,cancelled,draining,device_sampling;
 };
 static lie_status fail(lie_error *e,lie_status r,const char *s) { if(e)snprintf(e->message,sizeof(e->message),"%s",s);return r; }
 static lie_status owner(lie_generator *g,lie_error *e) { if(!g)return fail(e,LIE_INVALID,"Missing generator");return pthread_equal(g->owner,pthread_self())?LIE_OK:fail(e,LIE_WRONG_OWNER,"Generator belongs to another thread"); }
@@ -49,6 +49,10 @@ lie_status lie_generator_create(const lie_execution *x,const int32_t *ids,uint32
     if(state.phase!=LIE_EXECUTION_IDLE || state.position || state.rows)return fail(e,LIE_INVALID,"Generation requires an idle empty model session");
     lie_generator *g=calloc(1,(size_t)own);if(!g)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate generation input");
     r=lie_sampler_create(x->vocab,&o->sampling,sampler_bytes,&g->sampler,e);if(r!=LIE_OK) { free(g);return r; }
+    if(x->sampling) {
+        r=x->sampling(x->context,&o->sampling,&g->device_sampling,e);
+        if(r!=LIE_OK || g->device_sampling>1) { lie_sampler_destroy(&g->sampler);free(g);return r!=LIE_OK?r:fail(e,LIE_BACKEND_FAILED,"Invalid execution sampling selection"); }
+    }
     g->owner=pthread_self();g->execution=*x;g->options=*o;g->flow=flow;g->prompt=(int32_t*)(g+1);memcpy(g->prompt,ids,(size_t)n*sizeof(*ids));
     g->state=(lie_generator_state){.phase=LIE_GENERATOR_WAIT_CREDIT,.prompt_tokens=n,.pending_token=-1};*out=g;return LIE_OK;
 }
@@ -63,10 +67,16 @@ static lie_status completed(lie_generator *g,const lie_execution_state *s,lie_er
     int final_prompt=g->prefill && g->state.prefilled+g->rows==g->state.prompt_tokens;
     if(!g->prefill || final_prompt) {
         lie_execution_logits logits;r=x->logits(x->context,g->ticket,&logits,e);if(r!=LIE_OK)return broken(g,r,e,NULL);
-        if(logits.count!=x->vocab || (logits.format!=LIE_LOGITS_BF16 && logits.format!=LIE_LOGITS_F32))return broken(g,LIE_BACKEND_FAILED,e,"Invalid generation logits format");
-        uint64_t position=(uint64_t)s->position+s->rows;
-        r=logits.format==LIE_LOGITS_BF16?lie_sampler_bf16(g->sampler,logits.data,logits.count,position,&token,e):lie_sampler_f32(g->sampler,logits.data,logits.count,position,&token,e);
-        if(r!=LIE_OK)return broken(g,r,e,NULL);
+        if(g->device_sampling) {
+            if(logits.format!=LIE_LOGITS_TOKEN || logits.count!=1 || !logits.data || (uintptr_t)logits.data%_Alignof(int32_t))return broken(g,LIE_BACKEND_FAILED,e,"Invalid execution token loan");
+            memcpy(&token,logits.data,sizeof(token));
+            if(token<0 || (uint32_t)token>=x->vocab)return broken(g,LIE_BACKEND_FAILED,e,"Execution sampled an invalid token");
+        } else {
+            if(logits.count!=x->vocab || (logits.format!=LIE_LOGITS_BF16 && logits.format!=LIE_LOGITS_F32))return broken(g,LIE_BACKEND_FAILED,e,"Invalid generation logits format");
+            uint64_t position=(uint64_t)s->position+s->rows;
+            r=logits.format==LIE_LOGITS_BF16?lie_sampler_bf16(g->sampler,logits.data,logits.count,position,&token,e):lie_sampler_f32(g->sampler,logits.data,logits.count,position,&token,e);
+            if(r!=LIE_OK)return broken(g,r,e,NULL);
+        }
     }
     r=x->resolve(x->context,g->ticket,1,e);if(r!=LIE_OK)return broken(g,r,e,NULL);
     lie_execution_state accepted;r=x->snapshot(x->context,&accepted,e);if(r!=LIE_OK)return broken(g,r,e,NULL);

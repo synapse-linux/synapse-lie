@@ -3,7 +3,7 @@
 #include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
-struct lie_cuda_qwen_execution { pthread_t owner;lie_cuda_qwen_session *session;lie_io *io;uint32_t ple_count; };
+struct lie_cuda_qwen_execution { pthread_t owner;lie_cuda_qwen_session *session;lie_io *io;uint32_t ple_count,device_sampling; };
 static lie_status fail(lie_error *e,const char *s) { if(e)snprintf(e->message,sizeof(e->message),"%s",s);return LIE_BACKEND_FAILED; }
 static lie_execution_phase map(lie_cuda_qwen_session_phase p) {
     switch(p) {
@@ -35,9 +35,19 @@ static lie_status begin(void *ctx,const int32_t *ids,uint32_t rows,uint32_t mode
 static lie_status advance(void *ctx,uint64_t t,lie_error *e) { lie_cuda_qwen_execution *x=ctx;return lie_cuda_qwen_session_advance(x->session,ticket(x,t),e); }
 static lie_status cancel(void *ctx,uint64_t t,lie_error *e) { lie_cuda_qwen_execution *x=ctx;return lie_cuda_qwen_session_cancel(x->session,ticket(x,t),e); }
 static lie_status logits(void *ctx,uint64_t t,lie_execution_logits *out,lie_error *e) {
-    lie_cuda_qwen_execution *x=ctx;const uint16_t *p;uint32_t n;lie_status r=lie_cuda_qwen_session_logits(x->session,ticket(x,t),&p,&n,e);
+    lie_cuda_qwen_execution *x=ctx;
+    if(x->device_sampling) {
+        const int32_t *p;lie_status r=lie_cuda_qwen_session_token(x->session,ticket(x,t),&p,e);
+        if(r==LIE_OK)*out=(lie_execution_logits){p,1,LIE_LOGITS_TOKEN};
+        return r;
+    }
+    const uint16_t *p;uint32_t n;lie_status r=lie_cuda_qwen_session_logits(x->session,ticket(x,t),&p,&n,e);
     if(r==LIE_OK)*out=(lie_execution_logits){p,n,LIE_LOGITS_BF16};
     return r;
+}
+static lie_status sampling(void *ctx,const lie_sampling *o,uint32_t *selected,lie_error *e) {
+    lie_cuda_qwen_execution *x=ctx;uint32_t device;lie_status r=lie_cuda_qwen_session_sampling(x->session,o,&device,e);
+    if(r==LIE_OK) { x->device_sampling=device;*selected=device; }return r;
 }
 static lie_status resolve(void *ctx,uint64_t t,uint32_t accept,lie_error *e) { lie_cuda_qwen_execution *x=ctx;return lie_cuda_qwen_session_resolve(x->session,ticket(x,t),accept,e); }
 static int descriptor(void *ctx,unsigned kind) { return lie_cuda_qwen_session_fd(((lie_cuda_qwen_execution*)ctx)->session,kind); }
@@ -63,7 +73,7 @@ lie_status lie_cuda_qwen_execution_create(lie_cuda_qwen_weights *weights,lie_io 
     const lie_qwen_model_weights *host=lie_cuda_qwen_weights_catalogue(weights);const lie_qwen_mlx_config *c=lie_qwen_model_weights_config(host);if(!c)return LIE_INVALID;
     lie_cuda_qwen_execution *x=calloc(1,sizeof(*x));if(!x)return LIE_RESOURCE_LIMIT;
     x->owner=pthread_self();x->io=io;x->ple_count=c->ple_count;*out=x;lie_status r=lie_cuda_qwen_session_create(weights,io,o,&x->session,e);if(r!=LIE_OK)return r;
-    *binding=(lie_execution){LIE_EXECUTION_ABI,sizeof(lie_execution),c->vocab,o->capacity,o->max_rows,x,io,snapshot,begin,advance,cancel,logits,resolve,retire,descriptor};return LIE_OK;
+    *binding=(lie_execution){LIE_EXECUTION_ABI,sizeof(lie_execution),c->vocab,o->capacity,o->max_rows,x,io,snapshot,begin,advance,cancel,logits,resolve,retire,descriptor,sampling};return LIE_OK;
 }
 lie_status lie_cuda_qwen_execution_close(lie_cuda_qwen_execution **handle,lie_error *e) {
     if(!handle)return LIE_INVALID;

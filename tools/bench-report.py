@@ -360,6 +360,8 @@ def validate_cuda_run(plan, inp, timing, request_rows, resident=False):
         raise ValueError('failed/unsupported CUDA run')
     if timing.get('prefill_logits', 'unspecified') not in ('unspecified', 'last', 'each'):
         raise ValueError('invalid CUDA prefill logits policy')
+    if timing.get('sampling_backend', 'host') not in ('host', 'device'):
+        raise ValueError('invalid CUDA sampling backend')
     cuda_int(timing['seed'])
     cuda_int(timing['top_k'], 0, 2**32-1)
     cuda_finite(timing['temperature'])
@@ -455,6 +457,7 @@ def read_cuda_result(path):
                 # input in every exported trial can multiply report memory/disk.
                 del run['input']
                 current = {k: timing[k] for k in ('mode', 'prefill_logits', 'seed', 'temperature', 'top_k', 'top_p', 'ignore_eos')}
+                current['sampling_backend'] = timing.get('sampling_backend', 'host')
                 if settings is not None and current != settings:
                     raise ValueError('resident sampling/prefill settings drift')
                 settings = current
@@ -523,25 +526,25 @@ def export_cuda(result, out, label, reference=None, plots=True):
     with (out / 'summary.csv').open('x', newline='') as f:
         w = csv.writer(f)
         w.writerow(['label', 'scope', 'run', 'context', 'chunk', 'concurrency', 'kv_bits',
-                    'output_limit', 'physical_ids_sha256', 'trial', 'warmup', *request_keys, 'output_ids', 'token_ns', 'inter_token_ns'])
+                    'output_limit', 'physical_ids_sha256', 'trial', 'warmup', 'sampling_backend', *request_keys, 'output_ids', 'token_ns', 'inter_token_ns'])
         for run in result['runs']:
             plan = run['plan']
             for row in run['requests']:
                 w.writerow([label, CUDA_SCOPE, run['run'], *[plan[k] for k in ('context', 'chunk', 'concurrency', 'kv_bits', 'output_limit')],
-                            run['physical_ids_sha256'], run.get('trial', 'unspecified'), run.get('warmup', 'unspecified'), *[row[k] for k in request_keys],
+                            run['physical_ids_sha256'], run.get('trial', 'unspecified'), run.get('warmup', 'unspecified'), run['timing'].get('sampling_backend', 'host'), *[row[k] for k in request_keys],
                             *[json.dumps(row[k]) for k in ('ids', 'token_ns', 'inter_token_ns')]])
     with (out / 'runs.csv').open('x', newline='') as f:
         w = csv.writer(f)
         w.writerow(['label', 'scope', 'run', 'prompt_tokens', 'concurrency', 'accounted_bytes',
                     'memory_budget_bytes', 'load_ns', 'setup_ns', 'generation_ns', 'output_tokens',
-                    'output_per_generation_wall_tps', 'seed', 'temperature', 'top_k', 'top_p', 'ignore_eos', 'prefill_logits', 'io_workers', 'io_worker_stack_bytes', 'trial', 'warmup', 'retirement_ns'])
+                    'output_per_generation_wall_tps', 'seed', 'temperature', 'top_k', 'top_p', 'ignore_eos', 'prefill_logits', 'io_workers', 'io_worker_stack_bytes', 'trial', 'warmup', 'retirement_ns', 'sampling_backend'])
         for run in result['runs']:
             w.writerow([label, CUDA_SCOPE, run['run'], *[run['plan'][k] for k in ('prompt_tokens', 'concurrency', 'accounted_bytes', 'memory_budget_bytes')],
                         *[run['timing'].get(k, 'shared-campaign') for k in ('load_ns', 'setup_ns', 'generation_ns')],
                         sum(r['outputs'] for r in run['requests']), run['output_per_generation_wall_tps'],
                         *[run['timing'][k] for k in ('seed', 'temperature', 'top_k', 'top_p', 'ignore_eos')], run['timing'].get('prefill_logits', 'unspecified'),
                         run['plan'].get('io_workers', 'unspecified'), run['plan'].get('io_worker_stack_bytes', 'unspecified'),
-                        run.get('trial', 'unspecified'), run.get('warmup', 'unspecified'), run['timing'].get('retirement_ns', 'unspecified')])
+                        run.get('trial', 'unspecified'), run.get('warmup', 'unspecified'), run['timing'].get('retirement_ns', 'unspecified'), run['timing'].get('sampling_backend', 'host')])
     if 'campaign' in result:
         with (out / 'campaign.csv').open('x', newline='') as f:
             w = csv.writer(f); w.writerow(['label', 'load_ns', 'shared_setup_ns', 'campaign_ns', 'warmups', 'repetitions', 'trials'])

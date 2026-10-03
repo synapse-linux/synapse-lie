@@ -1,5 +1,30 @@
 # DS4 / synapse-lie coordination
 
+## Native shared sampling window — 2026-10-03
+
+The dedicated .158 assignment admits native C17/CUDA sampling builds, focused
+Debug/Release/ASan checks, synthetic GPU/sanitizer checks and all six original
+model control arms under the same persistent lease. All 26 requests complete
+with native host/device token identity. Two read-only diagnostic arms capture
+the original/native first differing prose logit row; both exit0. They establish
+forward-logit drift, not sampling/performance parity.
+
+Postflight at1791035724779671775 ns verifies 151 collected files, 387 recorded
+owned identities absent and collector absent, all five capsules unchanged,
+compiled runtime paths unchanged across GPU/latest CPU sources, GPU free and
+lease device66306/inode35395086 available before acquisition. TensorFold stays
+stopped; full Config/HostConfig/Image/Id and canonical mounts are preserved.
+Model fan-aware telemetry peaks GPU75/platform86.4 C, minimum GPU headroom10 C,
+no violations; maximum fan power does not alone stop inference.
+
+Two earlier native CPU compile failures exit2. The expensive exhaustive
+racecheck is stopped with a pidfd bound to its own controller, supervisor125 /
+container137, then replaced by bounded full-vocabulary instrumentation. Skip3616
+covers T0/effectiveK1; skip3632 covers actual T1/K64. Both pass and all original
+failures remain retained. No reference restart, foreign signal, tuning,
+installation, deployment, publication, .157 action or inter-thread ACK occurs.
+See [complete controls and diagnostic](DGX-NATIVE-SAMPLING.md).
+
 ## Full-output AR controls — 2026-10-03
 
 The same source capsule and qualified executable require no new build for

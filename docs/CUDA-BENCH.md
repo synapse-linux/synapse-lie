@@ -170,7 +170,7 @@ or filesystem cache; this is not a cold-start or SSD-bandwidth experiment.
 For at least two outputs, direct inter-output throughput is
 `(outputs - 1) * 1e9 / (last_output_ns - ttft_ns)`. The first output belongs to
 the prefill interval. Prefill-to-sample rate is
-`prompt_tokens * 1e9 / prefill_to_sample_ns`, explicitly including host sampling
+`prompt_tokens * 1e9 / prefill_to_sample_ns`, explicitly including the selected host/device sampling path
 and scheduling; it is not isolated kernel throughput. In a concurrent run each
 request's wall time includes competition. Keep all values and aggregation choices
 explicit instead of labelling their sum a GPU batching speedup.
@@ -266,3 +266,8 @@ reads over a fixed pool, with one inference owner in every case. File identity,
 byte order, session state and completion loans are unchanged. The pool is shared
 core policy and can be reused by future clients. It is distinct from GPU batching
 and from optional SSD KV-cache persistence.
+
+The native benchmark defaults to [device sampling](CUDA-SAMPLING.md) for greedy
+or effective top-k at most64; `--sampling host` is an explicit comparison
+control. Every run records `sampling_backend`; other valid settings preserve
+the full-vocabulary host rule. Resident reports refuse backend drift.

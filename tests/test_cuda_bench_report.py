@@ -152,6 +152,18 @@ class CudaReport(unittest.TestCase):
         self.assertEqual(data['distributions']['requests'][0]['prefill_to_sample_tps']['all'], [4])
         self.assertEqual(len(self.read(resident_fixture(warmups=127, repetitions=1))['runs']), 128)
 
+    def test_sampling_backend_validation_and_resident_drift(self):
+        rows = resident_fixture()
+        for row in rows:
+            if row['event'] == 'run': row['sampling_backend'] = 'device'
+        self.assertTrue(all(r['timing']['sampling_backend'] == 'device' for r in self.read(rows)['runs']))
+        bad = copy.deepcopy(rows)
+        next(row for row in bad if row['event'] == 'run')['sampling_backend'] = 'host'
+        with self.assertRaises(ValueError): self.read(bad)
+        for value in ('auto', None, 1, False):
+            bad = fixture(); bad[2]['sampling_backend'] = value
+            with self.subTest(value=value), self.assertRaises(ValueError): self.read(bad)
+
     def test_resident_cli_and_artifacts(self):
         self.read(resident_fixture()); out = self.root/'resident-cli'
         r = subprocess.run([sys.executable, '-B', str(SOURCE), str(self.path), '--output', str(out), '--no-plots'], capture_output=True, text=True, timeout=10)
@@ -228,7 +240,7 @@ class CudaReport(unittest.TestCase):
         with self.assertRaises(ValueError):self.read(fixture() * 129)
 
     def test_csv_preserves_every_request_and_raw_values(self):
-        first = fixture();first[2]['prefill_logits'] = 'last'
+        first = fixture();first[2]['prefill_logits'] = 'last';first[2]['sampling_backend'] = 'device'
         data = self.read(first + fixture(2));out = self.root / 'report with spaces'
         REPORT['export_cuda'](data, out, 'CPU fabricated metrics', plots=False)
         summary = json.loads((out / 'summary.json').read_text())
@@ -243,6 +255,8 @@ class CudaReport(unittest.TestCase):
         self.assertEqual(int(runs[1]['generation_ns']), 4_000_000_000)
         self.assertEqual(runs[0]['seed'], str(2**64-1))
         self.assertEqual([r['prefill_logits'] for r in runs], ['last', 'unspecified'])
+        self.assertEqual([r['sampling_backend'] for r in runs], ['device', 'host'])
+        self.assertEqual([r['sampling_backend'] for r in requests], ['device', 'host', 'host'])
         self.assertTrue(all('Unclassified' in r['scope'] for r in requests + runs))
         before = (out / 'summary.json').read_bytes()
         with self.assertRaises(ValueError):REPORT['export_cuda'](data, out, 'overwrite', plots=False)

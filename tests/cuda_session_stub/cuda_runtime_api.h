@@ -8,6 +8,8 @@ enum { cudaSuccess=0,cudaErrorUnknown=1,cudaMemcpyDeviceToHost=2 };
 cudaError_t cudaGetDevice(int *);
 const char *cudaGetErrorString(cudaError_t);
 cudaError_t cudaMallocHost(void **,size_t);
+cudaError_t cudaMalloc(void **,size_t);
+cudaError_t cudaFree(void *);
 cudaError_t cudaFreeHost(void *);
 cudaError_t cudaMemcpyAsync(void *,const void *,size_t,int,cudaStream_t);
 cudaError_t cudaStreamSynchronize(cudaStream_t);

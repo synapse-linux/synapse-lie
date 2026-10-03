@@ -1,5 +1,14 @@
 # synapse-lie — Local Inference Engine
 
+The owned C17/CUDA engine now samples completed logits on the GPU through the
+shared reactive generator, reducing the vocabulary D2H loan from 496640 to 8
+bytes. Native Debug/Release/ASan pass 7/7 focused tests; GPU vectors and bounded
+sanitizers pass. All 26 native host/device requests through 128K preserve output
+IDs. Short-prose decode medians are 29.87/29.83 token/s; one 128K pair gives
+25.07/27.84, with prefill 1575.53/1585.22. A sampled-prose diagnostic finds a
+forward-logit difference from upstream at output 21, so numerical and performance
+parity remain open. See [complete values, chart and diagnostic](docs/DGX-NATIVE-SAMPLING.md).
+
 Full 256-output controls now verify the original speculative baseline against
 AR through the same C17 entry: **35.07 → 55.66 decode token/s** on short prose,
 and **31.81 → 102.87** on predictable counting at 128K. Every full output ID
@@ -46,7 +55,7 @@ three-kernel small-row HC decode path. All41 native arms pass, and all13 complet
 **1997.05 → 1991.58 prefill** and **28.54 → 28.16 decode token/s**: no speedup is
 established. The existing reactive flow, one inference owner and16 I/O workers
 remain. See [full values, chart, exactness and profile](docs/DGX-HC-FUSION.md).
-The full port/performance target is open: GPU sampling, graph replay, native
+The full port/performance target is open: numerical parity, graph replay, native
 batching and tokenizer/shared HTTP binding remain; MTP/vision belong to another fork.
 
 The complete original 48-layer CUDA engine now uses an exact warp tree for HC

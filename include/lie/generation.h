@@ -10,11 +10,11 @@ extern "C" {
 /* Internal asynchronous execution contract. Separate from completed-call ABI 2.
  * Every callback belongs to the device owner. No HTTP or upstream model types.
  * The copied descriptor/context/shared I/O outlive the borrowing generator. */
-#define LIE_EXECUTION_ABI 2u
+#define LIE_EXECUTION_ABI 3u
 typedef enum { LIE_EXECUTION_DECODE,LIE_EXECUTION_PREFILL,LIE_EXECUTION_PREFILL_STATE } lie_execution_mode;
 typedef enum { LIE_EXECUTION_IDLE,LIE_EXECUTION_RUNNABLE,LIE_EXECUTION_WAIT_IO,LIE_EXECUTION_WAIT_DEVICE,LIE_EXECUTION_READY,LIE_EXECUTION_FAILED,LIE_EXECUTION_RETIRED } lie_execution_phase;
 typedef struct { lie_execution_phase phase;lie_status outcome;uint64_t ticket;uint32_t position,rows;lie_error error; } lie_execution_state;
-typedef enum { LIE_LOGITS_BF16,LIE_LOGITS_F32 } lie_logits_format;
+typedef enum { LIE_LOGITS_BF16,LIE_LOGITS_F32,LIE_LOGITS_TOKEN } lie_logits_format;
 typedef struct { const void *data;uint32_t count;lie_logits_format format; } lie_execution_logits;
 typedef struct {
     uint32_t abi_version,struct_bytes,vocab,capacity,max_rows;
@@ -36,6 +36,12 @@ typedef struct {
      * done=0 returns RUNNABLE, WAIT_IO or WAIT_DEVICE as the next cleanup phase. */
     lie_status (*retire)(void *,uint32_t *done,lie_execution_phase *wait,lie_error *);
     int (*fd)(void *,unsigned); /* borrowed device notice/watchdog, kinds 0/1 */
+    /* Optional idle/zero-position configuration, no forward or publication.
+     * selected=1 permits READY to return an immutable int32[1] TOKEN loan
+     * sampled with these copied settings at position+rows. selected=0 retains
+     * the full host-row contract. Invalid/error leaves configuration unchanged.
+     * Numerical sampling completes inside the same device readiness boundary. */
+    lie_status (*sampling)(void *,const lie_sampling *,uint32_t *selected,lie_error *);
 } lie_execution;
 #define LIE_GENERATION_STOP_IDS 16u
 typedef struct {

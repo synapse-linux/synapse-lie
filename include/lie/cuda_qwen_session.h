@@ -4,6 +4,7 @@
 #include "lie/cuda_qwen_graph.h"
 #include "lie/cuda_completion.h"
 #include "lie/qwen_ple_io.h"
+#include "lie/cuda_sampling.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -50,6 +51,13 @@ lie_status lie_cuda_qwen_session_snapshot(lie_cuda_qwen_session *,lie_cuda_qwen_
 lie_status lie_cuda_qwen_session_cancel(lie_cuda_qwen_session *,lie_cuda_qwen_session_ticket,lie_error *);
 /* Immutable BF16[vocab] host loan through resolve. No sampling/CPU forward. */
 lie_status lie_cuda_qwen_session_logits(lie_cuda_qwen_session *,lie_cuda_qwen_session_ticket,const uint16_t **,uint32_t *,lie_error *);
+/* Idle/zero-position only, copies settings. selected=0 retains full host logits
+ * for valid configurations outside the device sampler's supported top-k range.
+ * No new threads, allocation, forward, RNG advance or model mutation. */
+lie_status lie_cuda_qwen_session_sampling(lie_cuda_qwen_session *,const lie_sampling *,uint32_t *,lie_error *);
+/* READY sampled-token loan, immutable through resolve; device-sampling only.
+ * Numerical failure/cancellation/no-head windows never expose a token. */
+lie_status lie_cuda_qwen_session_token(lie_cuda_qwen_session *,lie_cuda_qwen_session_ticket,const int32_t **,lie_error *);
 /* READY only. Explicit whole-window commit/discard, never token publication.
  * Cancellation/numerical failure can be discarded; I/O/CUDA failures poison
  * the session. Host logits must no longer have consumers before resolve. */

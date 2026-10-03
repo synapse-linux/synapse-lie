@@ -344,6 +344,14 @@
       "source_sha256": "ad538479ab0fbf5297487de1c78ed399e731e9746e58ed7068c6a7092bbe7291",
       "scope": "Decode fusion policy up to 16 rows; prefill remains separate. Generic shapes retain separate execution when down slices cross streams or up requires split-K. C17 guarded submission and ownership are LIE-owned",
       "notice": "third_party/TensorFold-LICENSE"
+    },
+    {
+      "target": "kernels/cuda/sampling.cu",
+      "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+      "source_path": "src/tensorfold/engine/exact_sampling.py",
+      "source_sha256": "46b16d5df2e06bebcff6570c98d24d69e3ed0cd8cb65f08bdb002298db0ad2ee",
+      "scope": "Keyed uniform/Gumbel sampling and stable nucleus order; first-party CUDA full-row validation and parallel deterministic top-k selection. Small pairwise order separately attributed to NumPy BSD-3-Clause. C17 owns configuration, buffers, readiness and token publication.",
+      "notice": "third_party/TensorFold-LICENSE; third_party/NumPy-LICENSE"
     }
   ],
   "runtime_copy_scope": "Selected C17/CUDA numerical/keyed sampling derivations in the owned build; complete upstream source plus eight recipe patches in separate opt-in LIE_TENSORFOLD_PATH. The latter is in-process delegation, not autonomous reimplementation.",
@@ -353,6 +361,8 @@
   "moe_verification": "docs/benchmarks/2026-10-02/dgx-moe/verification.json",
   "gdn_verification": "docs/benchmarks/2026-10-02/dgx-gdn/verification.json",
   "gdn_block_verification": "docs/benchmarks/2026-10-02/dgx-gdn-block/verification.json",
+  "native_sampling_verification": "docs/benchmarks/2026-10-03/dgx-native-sampling/verification.json",
+  "native_forward_parity_diagnostic": "docs/benchmarks/2026-10-03/dgx-native-sampling/logits-diagnostic.json",
   "complete_path_import": {
     "manifest": "third_party/tensorfold-path/manifest.json",
     "documentation": "docs/TENSORFOLD-PATH.md",

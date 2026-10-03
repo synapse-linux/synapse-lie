@@ -1,5 +1,44 @@
 # Isolated OpenAI reactive API increment
 
+## Shared CUDA sampling and forward parity diagnostic — 2026-10-03
+
+Owned CUDA sampling is connected through asynchronous execution ABI3 and the
+shared C17 generator. Eligible greedy/top-k1..64 requests copy an immutable
+eight-byte result instead of the 496640-byte vocabulary row. Full host fallback
+preserves other valid settings. Fixed budgets, same two completion stages,
+credits, cancellation, accept/discard and retirement remain in the core.
+Benchmark `--sampling host|device` and report backend continuity expose the
+control without HTTP-owned engine behavior.
+
+Native .158 Debug/Release/ASan each pass 7/7 focused CTests; fresh full CUDA build,
+2160 synthetic host/device vectors, generation/session GPU checks and bounded
+sanitizers pass. All 26 original-model requests through 128K preserve full
+native host/device IDs. Short prose medians give 29.87/29.83 decode token/s;
+8K gives 28.21/28.68. One 128K pair gives 25.07/27.84 decode and
+1575.53/1585.22 prefill. No stable short-context or causal reactive gain is
+established; the long observation needs repeats.
+
+Sampled prose differs from upstream at output21, already with host sampling.
+Capturing original/native GPU BF16 logits at absolute position84 after identical
+history gives max difference2.375/RMS0.333436. Applying the unchanged upstream
+draw offline to each row reproduces native2582/original1144. Forward numerical
+parity is therefore open, independently of the GPU sampler. Greedy counting
+matches all256 original 128K IDs but does not close prose quality acceptance.
+
+Two CPU compile failures exit2; exhaustive racecheck is stopped under owned
+process control, supervisor125/container137. Corrected native builds and actual
+T1/K64 bounded racecheck pass without rewriting prior receipts. Postflight at
+1791035724779671775 ns verifies 151 files, 387 owned identities absent, collector
+absent, all five capsules unchanged, lease available, GPU free and reference
+stopped/configuration preserved. Model GPU/ACPI peaks75/86.4 C, minimum GPU
+headroom10 C, no violations. No tuning, installation, deployment or .157 action.
+See [full values, chart, diagnostic and limits](DGX-NATIVE-SAMPLING.md).
+
+Next: locate the first forward activation/state difference, retain the complete
+original optimized path and close numerical/performance gates. Native shared
+batching/prefill, next-chunk PLE read-ahead, graph replay and tokenizer/shared
+HTTP binding remain; custom MTP/vision remain with the other fork.
+
 ## Full-output AR/speculative controls — 2026-10-03
 
 The same qualified source/executable/settings/prompt/seed and 256-output cap now

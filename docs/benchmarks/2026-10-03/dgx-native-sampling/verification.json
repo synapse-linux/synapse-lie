@@ -1,0 +1,275 @@
+{
+  "status": "NATIVE_GPU_SAMPLING_FUNCTIONAL_PASS_FORWARD_PARITY_AND_PERFORMANCE_OPEN",
+  "host": "192.168.5.158",
+  "gpu_uuid": "GPU-3c776c03-84d7-ca7e-5851-643dbf837f3c",
+  "gpu": "GB10 cc12.1",
+  "model": "Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP",
+  "model_revision": "dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+  "runtime_source_capsule": "c96f78d2659355ce",
+  "latest_cpu_source_capsule": "4bf53b550b682db8",
+  "compiled_runtime_paths_unchanged": 174,
+  "executable_sha256": "64c869e2eb333d0472d4b263dbaf1c0cce02651b1a94753dc28e539bed30261b",
+  "capsules": [
+    {
+      "id": "fdc0b38ba69f4c18",
+      "files": 1248,
+      "unchanged": true
+    },
+    {
+      "id": "c96f78d2659355ce",
+      "files": 1248,
+      "unchanged": true
+    },
+    {
+      "id": "9cb960fce77656b6",
+      "files": 1248,
+      "unchanged": true
+    },
+    {
+      "id": "7bb63eb5f36c6b09",
+      "files": 1249,
+      "unchanged": true
+    },
+    {
+      "id": "4bf53b550b682db8",
+      "files": 1249,
+      "unchanged": true
+    }
+  ],
+  "context_capacity": 262144,
+  "max_chunk": 2048,
+  "concurrency": 1,
+  "kv_bits": 8,
+  "io_workers": 16,
+  "inference_owners": 1,
+  "drafts": false,
+  "prefix_reuse": false,
+  "native_requests": 26,
+  "all_native_host_device_output_ids_equal": true,
+  "full_128k_256_ids_equal_upstream": true,
+  "sampled_prose_first_mismatch": 20,
+  "diagnostic_position": 84,
+  "native_debug_ctest": "7/7 PASS",
+  "native_release_ctest": "7/7 PASS",
+  "native_asan_ubsan_ctest": "7/7 PASS",
+  "synthetic_host_device_token_error_checks": 2160,
+  "racecheck_scope": "Two complete full-vocabulary kernel launches at T1/K64; additional T0/K1 pair",
+  "qualification": [
+    {
+      "path": "native-sampling-build-r4/debug",
+      "exit_code": 0,
+      "container_exit_code": 0,
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import json,subprocess,sys\ncommands=[['cmake', '-S', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/4bf53b550b682db8', '-B', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-r4/debug', '-DLIE_CORE_ONLY=ON', '-DBUILD_TESTING=ON', '-DCMAKE_BUILD_TYPE=Debug', '-DLIE_SANITIZERS=OFF'], ['cmake', '--build', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-r4/debug', '--parallel', '2', '--target', 'test-cuda-sampling-contract', 'test-generation', 'test-sampling', 'test-cuda-bench-owner', 'test-cuda-generation-owner', 'test-qwen-session-owner'], ['ctest', '--test-dir', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-r4/debug', '--output-on-failure', '-R', '^(cuda-sampling-contract|reactive-generation|keyed-sampling|cuda-bench-owner|cuda-generation-owner|qwen-session-owner)-cpu$|^cuda-bench-report-cpu$']]\nfor argv in commands:\n r=subprocess.run(argv)\n print(json.dumps({\"command\":argv,\"exit_code\":r.returncode}),flush=True)\n if r.returncode:sys.exit(r.returncode)\n"
+      ]
+    },
+    {
+      "path": "native-sampling-build-r4/release",
+      "exit_code": 0,
+      "container_exit_code": 0,
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import json,subprocess,sys\ncommands=[['cmake', '-S', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/4bf53b550b682db8', '-B', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-r4/release', '-DLIE_CORE_ONLY=ON', '-DBUILD_TESTING=ON', '-DCMAKE_BUILD_TYPE=Release', '-DLIE_SANITIZERS=OFF'], ['cmake', '--build', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-r4/release', '--parallel', '2', '--target', 'test-cuda-sampling-contract', 'test-generation', 'test-sampling', 'test-cuda-bench-owner', 'test-cuda-generation-owner', 'test-qwen-session-owner'], ['ctest', '--test-dir', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-r4/release', '--output-on-failure', '-R', '^(cuda-sampling-contract|reactive-generation|keyed-sampling|cuda-bench-owner|cuda-generation-owner|qwen-session-owner)-cpu$|^cuda-bench-report-cpu$']]\nfor argv in commands:\n r=subprocess.run(argv)\n print(json.dumps({\"command\":argv,\"exit_code\":r.returncode}),flush=True)\n if r.returncode:sys.exit(r.returncode)\n"
+      ]
+    },
+    {
+      "path": "native-sampling-build-r4/asan",
+      "exit_code": 0,
+      "container_exit_code": 0,
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import json,subprocess,sys\ncommands=[['cmake', '-S', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/4bf53b550b682db8', '-B', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-r4/asan', '-DLIE_CORE_ONLY=ON', '-DBUILD_TESTING=ON', '-DCMAKE_BUILD_TYPE=Debug', '-DLIE_SANITIZERS=ON'], ['cmake', '--build', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-r4/asan', '--parallel', '2', '--target', 'test-cuda-sampling-contract', 'test-generation', 'test-sampling', 'test-cuda-bench-owner', 'test-cuda-generation-owner', 'test-qwen-session-owner'], ['ctest', '--test-dir', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-r4/asan', '--output-on-failure', '-R', '^(cuda-sampling-contract|reactive-generation|keyed-sampling|cuda-bench-owner|cuda-generation-owner|qwen-session-owner)-cpu$|^cuda-bench-report-cpu$']]\nfor argv in commands:\n r=subprocess.run(argv)\n print(json.dumps({\"command\":argv,\"exit_code\":r.returncode}),flush=True)\n if r.returncode:sys.exit(r.returncode)\n"
+      ]
+    },
+    {
+      "path": "native-sampling-cuda-build-r1",
+      "exit_code": 0,
+      "container_exit_code": 0,
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import json,subprocess,sys\ncommands=[['cmake', '-S', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/c96f78d2659355ce', '-B', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-cuda-r1', '-DLIE_CORE_ONLY=ON', '-DLIE_TARGET_PLATFORM=dgx-spark', '-DLIE_CUDA_KERNELS=ON', '-DBUILD_TESTING=ON', '-DCMAKE_BUILD_TYPE=Release'], ['cmake', '--build', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-cuda-r1', '--parallel', '2', '--target', 'synapse-lie-bench', 'test-cuda-sampling', 'test-cuda-generation', 'test-cuda-qwen-session']]\nfor argv in commands:\n r=subprocess.run(argv)\n print(json.dumps({\"command\":argv,\"exit_code\":r.returncode}),flush=True)\n if r.returncode:sys.exit(r.returncode)\n"
+      ]
+    },
+    {
+      "path": "native-sampling-gpu-r1/sampler",
+      "exit_code": 0,
+      "container_exit_code": 0,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-cuda-r1/test-cuda-sampling"
+      ]
+    },
+    {
+      "path": "native-sampling-gpu-r1/generation",
+      "exit_code": 0,
+      "container_exit_code": 0,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-cuda-r1/test-cuda-generation"
+      ]
+    },
+    {
+      "path": "native-sampling-gpu-r1/session",
+      "exit_code": 0,
+      "container_exit_code": 0,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-cuda-r1/test-cuda-qwen-session"
+      ]
+    },
+    {
+      "path": "native-sampling-gpu-r1/sampling-memcheck",
+      "exit_code": 0,
+      "container_exit_code": 0,
+      "argv": [
+        "compute-sanitizer",
+        "--tool",
+        "memcheck",
+        "--error-exitcode",
+        "99",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-cuda-r1/test-cuda-sampling"
+      ]
+    },
+    {
+      "path": "native-sampling-gpu-r1/sampling-initcheck",
+      "exit_code": 0,
+      "container_exit_code": 0,
+      "argv": [
+        "compute-sanitizer",
+        "--tool",
+        "initcheck",
+        "--error-exitcode",
+        "99",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-cuda-r1/test-cuda-sampling"
+      ]
+    },
+    {
+      "path": "native-sampling-gpu-r2/generation-memcheck",
+      "exit_code": 0,
+      "container_exit_code": 0,
+      "argv": [
+        "compute-sanitizer",
+        "--tool",
+        "memcheck",
+        "--error-exitcode",
+        "99",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-cuda-r1/test-cuda-generation"
+      ]
+    },
+    {
+      "path": "native-sampling-gpu-r2/sampling-racecheck",
+      "exit_code": 0,
+      "container_exit_code": 0,
+      "argv": [
+        "compute-sanitizer",
+        "--tool",
+        "racecheck",
+        "--error-exitcode",
+        "99",
+        "--launch-skip",
+        "3616",
+        "--launch-count",
+        "2",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-cuda-r1/test-cuda-sampling"
+      ]
+    },
+    {
+      "path": "native-sampling-gpu-r3/sampling-racecheck",
+      "exit_code": 0,
+      "container_exit_code": 0,
+      "argv": [
+        "compute-sanitizer",
+        "--tool",
+        "racecheck",
+        "--error-exitcode",
+        "99",
+        "--launch-skip",
+        "3632",
+        "--launch-count",
+        "2",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-cuda-r1/test-cuda-sampling"
+      ]
+    }
+  ],
+  "retained_failures": [
+    {
+      "path": "native-sampling-build-r1/debug",
+      "exit_code": 2,
+      "container_exit_code": 2,
+      "errors": []
+    },
+    {
+      "path": "native-sampling-build-r3/debug",
+      "exit_code": 2,
+      "container_exit_code": 2,
+      "errors": []
+    },
+    {
+      "path": "native-sampling-gpu-r1/sampling-racecheck",
+      "exit_code": 125,
+      "container_exit_code": 137,
+      "errors": [
+        {
+          "type": "RuntimeError",
+          "message": "Interrupted"
+        }
+      ]
+    }
+  ],
+  "model_arms_exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "model_window_exit_code": 0,
+  "diagnostic_exit_code": 0,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "lease_free_before_postflight": true,
+  "owned_identities_absent": 387,
+  "collector_absent": true,
+  "postflight_time_ns": 1791035724779671775,
+  "collected_files_hash_verified": 151,
+  "archive": {
+    "archive": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-sampling-collection-r1/evidence.tar.gz",
+    "sha256": "f2e8bd83186fb139fbf8adf13b5419bf19ca99407f1e9dd4c3a746b0e905ba42",
+    "files": 151,
+    "identities_absent": 387,
+    "collector": {
+      "pid": 659831,
+      "start_ticks": 73214925,
+      "group": 659831,
+      "parent": 659830,
+      "state": "R"
+    },
+    "exit_code": 0
+  },
+  "gpu_peak_c": 75.0,
+  "platform_peak_c": 86.4,
+  "minimum_gpu_thermal_headroom_c": 10.0,
+  "minimum_mem_available_bytes": 39746445312,
+  "maximum_fan_level": 12,
+  "performance_target_met": false,
+  "forward_quality_parity_established": false,
+  "limitations": [
+    "Serial host then device arms; page cache, clocks and thermals uncontrolled",
+    "Short and 8K medians use five trials after one warmup; 128K uses one observation per arm",
+    "Original performance controls are in earlier windows, not an interleaved comparison",
+    "Greedy counting token identity does not close sampled-prose forward numerical parity",
+    "No causal reactive gain, native batching, graph replay, HTTP, MTP or vision result"
+  ]
+}

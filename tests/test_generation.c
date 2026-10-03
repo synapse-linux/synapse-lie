@@ -9,7 +9,7 @@
 #include <string.h>
 typedef struct {
     lie_execution_state state;int32_t input[64],candidate[8];float logits[4];uint16_t bf16[4];
-    unsigned begins,advances,resolves,retired,gate,bits,fault,bad,late_cancel,mode,state_windows;
+    unsigned begins,advances,resolves,retired,gate,bits,fault,bad,late_cancel,mode,state_windows,native;int32_t token;
     lie_flow *flow;
 } model;
 static lie_error error;static unsigned fail_allocation,allocations;
@@ -32,6 +32,7 @@ static lie_status advance(void *p,uint64_t ticket,lie_error *e) {
 static lie_status cancel(void *p,uint64_t ticket,lie_error *e) { (void)e;model *m=p;assert(ticket==m->state.ticket);m->state.outcome=LIE_CANCELLED;return LIE_OK; }
 static lie_status logits(void *p,uint64_t ticket,lie_execution_logits *out,lie_error *e) {
     (void)e;model *m=p;assert(ticket==m->state.ticket && m->state.phase==LIE_EXECUTION_READY && m->mode!=LIE_EXECUTION_PREFILL_STATE);if(fault(m,4))return LIE_BACKEND_FAILED;
+    if(m->native) { *out=(lie_execution_logits){&m->token,m->bad==2?2:1,LIE_LOGITS_TOKEN};return LIE_OK; }
     *out=(lie_execution_logits){m->bits?(const void*)m->bf16:m->logits,m->bad==2?3:4,m->bits?LIE_LOGITS_BF16:LIE_LOGITS_F32};return LIE_OK;
 }
 static lie_status resolve(void *p,uint64_t ticket,uint32_t accept,lie_error *e) {
@@ -45,7 +46,8 @@ static lie_status retire(void *p,uint32_t *done,lie_execution_phase *wait,lie_er
     ++m->retired;m->state.phase=LIE_EXECUTION_RETIRED;m->state.rows=0;*done=1;return LIE_OK;
 }
 static int descriptor(void *p,unsigned n) { (void)p;(void)n;return -1; }
-static lie_execution binding(model *m) { return (lie_execution){LIE_EXECUTION_ABI,sizeof(lie_execution),4,64,3,m,NULL,snapshot,begin,advance,cancel,logits,resolve,retire,descriptor}; }
+static lie_status configure(void *p,const lie_sampling *o,uint32_t *selected,lie_error *e) { (void)o;(void)e;model *m=p;if(m->native==3)return LIE_BACKEND_FAILED;*selected=m->native==2?2:1;return LIE_OK; }
+static lie_execution binding(model *m) { return (lie_execution){LIE_EXECUTION_ABI,sizeof(lie_execution),4,64,3,m,NULL,snapshot,begin,advance,cancel,logits,resolve,retire,descriptor,m->native?configure:NULL}; }
 static lie_flow *flow(void) { lie_flow *f=NULL;lie_flow_options o={1,sizeof(lie_generator_token),4096};assert(lie_flow_create(&o,&f)==LIE_FLOW_OK);return f; }
 static lie_generator_options options(void) { return (lie_generator_options){.sampling={0,0,1,0},.max_tokens=3,.memory_budget_bytes=8192}; }
 static model initial(void) { return (model){.logits={0,2,1,0},.bf16={0,0x4000,0x3f80,0},.gate=1}; }
@@ -138,4 +140,16 @@ static void validation(void) {
     lie_flow_options small={1,1,4096};assert(lie_flow_create(&small,&f)==LIE_FLOW_OK);assert(lie_generator_create(&x,ids,2,&o,f,&g,&error)==LIE_INVALID && !g);
     assert(lie_flow_cancel(f)==LIE_FLOW_OK && lie_flow_destroy(&f)==LIE_FLOW_OK);
 }
-int main(void) { validation();for(unsigned keep=0;keep<2;++keep) { success(0,0,keep);success(1,0,keep);success(0,1,keep); }stop_after_output();cancellations();failures();puts("Shared AR generation: chunked input, demand, borrowed-output pressure, cancellation, stop/length, stateless sampling and accepted/published frontiers PASS (CPU SYNTHETIC EXECUTION ONLY)");return 0; }
+static void device_tokens(void) {
+    for(unsigned kind=0;kind<5;++kind) {
+        model m=initial();m.native=1;m.token=kind==1?-1:kind==2?4:1;m.bad=kind==3?2:0;
+        lie_flow *f=flow();lie_generator_options o=options();lie_execution x=binding(&m);lie_generator *g=NULL;int32_t ids[]={2,3};
+        if(kind==4) { m.native=2;assert(lie_generator_create(&x,ids,2,&o,f,&g,&error)==LIE_BACKEND_FAILED && !g && !m.begins);m.native=3;assert(lie_generator_create(&x,ids,2,&o,f,&g,&error)==LIE_BACKEND_FAILED && !g && !m.begins);assert(lie_flow_cancel(f)==LIE_FLOW_OK && lie_flow_destroy(&f)==LIE_FLOW_OK);continue; }
+        ok(lie_generator_create(&x,ids,2,&o,f,&g,&error));assert(lie_flow_request(f,3)==LIE_FLOW_OK);
+        if(kind) { pump(g,LIE_GENERATOR_DONE);assert(!state(g).output_tokens && state(g).outcome==LIE_BACKEND_FAILED && m.retired); }
+        else for(unsigned n=0;n<3;++n) { step(g);pump(g,n==2?LIE_GENERATOR_DONE:LIE_GENERATOR_WAIT_CREDIT);lie_flow_event event;assert(lie_flow_next(f,&event)==LIE_FLOW_OK && event.tokens==1);lie_generator_token t;memcpy(&t,event.data,sizeof(t));assert(t.token==1 && t.ordinal==n);assert(lie_flow_release(f,event.ticket)==LIE_FLOW_OK); }
+        drop(&g,&f);
+    }
+    puts("Execution token loans: explicit configuration, credit/commit, invalid-token/shape refusal and retirement PASS (CPU SYNTHETIC ONLY)");
+}
+int main(void) { device_tokens();validation();for(unsigned keep=0;keep<2;++keep) { success(0,0,keep);success(1,0,keep);success(0,1,keep); }stop_after_output();cancellations();failures();puts("Shared AR generation: chunked input, demand, borrowed-output pressure, cancellation, stop/length, stateless sampling and accepted/published frontiers PASS (CPU SYNTHETIC EXECUTION ONLY)");return 0; }

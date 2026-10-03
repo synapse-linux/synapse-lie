@@ -27,8 +27,22 @@ cudaError_t cudaGetDevice(int *out) { if(reject(GET))return cudaErrorUnknown;*ou
 const char *cudaGetErrorString(cudaError_t c) { (void)c;return "Injected session runtime failure"; }
 cudaError_t cudaMallocHost(void **p,size_t n) { if(reject(ALLOC))return cudaErrorUnknown;*p=allocate(n);return cudaSuccess; }
 cudaError_t cudaFreeHost(void *p) { if(reject(FREE))return cudaErrorUnknown;destroy(p);return cudaSuccess; }
+cudaError_t cudaMalloc(void **p,size_t n) { if(reject(ALLOC))return cudaErrorUnknown;*p=allocate(n);return cudaSuccess; }
+cudaError_t cudaFree(void *p) { if(reject(FREE))return cudaErrorUnknown;destroy(p);return cudaSuccess; }
+/* CPU ownership fixture only. Uses the existing host sampler on fake logits;
+ * never forwards a model or qualifies CUDA numerics/performance. */
+lie_status lie_cuda_sampling_enqueue(const lie_cuda_sampling_args *a,lie_error *e) {
+    if(reject(26))return LIE_BACKEND_FAILED;
+    lie_cuda_sampling_sizes z;lie_status r=lie_cuda_sampling_validate(a,&z,e);if(r!=LIE_OK)return r;
+    if(reject(27)) { *(lie_cuda_sampling_result*)a->output.data=(lie_cuda_sampling_result){-1,1};return LIE_OK; }
+    lie_sampler *s=NULL;size_t n;assert(lie_sampler_plan(a->vocab,&a->sampling,&n,e)==LIE_OK);
+    r=lie_sampler_create(a->vocab,&a->sampling,n,&s,e);if(r!=LIE_OK)return r;
+    lie_cuda_sampling_result *out=a->output.data;int32_t token=-1;
+    r=lie_sampler_bf16(s,a->logits.data,a->vocab,a->position,&token,e);lie_sampler_destroy(&s);
+    *out=(lie_cuda_sampling_result){r==LIE_OK?token:-1,r==LIE_OK?0u:1u};return LIE_OK;
+}
 static void complete(lie_cuda_qwen_state *s) { if(s->ple_bytes) { assert(s->ple[0]==s->ple_first && s->ple[s->ple_bytes-1]==s->ple_last);s->ple_bytes=0; }if(s->bytes)memcpy(s->dst,s->src,s->bytes);s->bytes=0;s->done=1; }
-cudaError_t cudaMemcpyAsync(void *d,const void *p,size_t n,int kind,cudaStream_t stream) { assert(kind==cudaMemcpyDeviceToHost);if(reject(COPY))return cudaErrorUnknown;lie_cuda_qwen_state *s=stream;assert(!s->bytes);s->dst=d;s->src=p;s->bytes=n;s->done=0;++session_test_copies;return cudaSuccess; }
+cudaError_t cudaMemcpyAsync(void *d,const void *p,size_t n,int kind,cudaStream_t stream) { assert(kind==cudaMemcpyDeviceToHost);if(reject(COPY))return cudaErrorUnknown;lie_cuda_qwen_state *s=stream;assert(!s->bytes);s->dst=d;s->src=p;s->bytes=n;s->done=0;if(n==129*2)++session_test_copies;return cudaSuccess; }
 cudaError_t cudaStreamSynchronize(cudaStream_t p) { if(reject(DRAIN))return cudaErrorUnknown;complete(p);return cudaSuccess; }
 lie_status lie_cuda_qwen_weights_create(const lie_qwen_model_weights *h,const lie_cuda_qwen_weight_options *o,lie_cuda_qwen_weights **out,lie_error *e) { (void)o;(void)e;++session_test_weight_creates;*out=allocate(sizeof(**out));(*out)->host=h;return LIE_OK; }
 lie_status lie_cuda_qwen_weights_load(lie_cuda_qwen_weights *w,uint32_t i,lie_error *e) { (void)w;(void)i;(void)e;++session_test_weight_loads;return LIE_OK; }

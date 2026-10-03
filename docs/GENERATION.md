@@ -5,8 +5,8 @@
 It contains no HTTP, model-family or CUDA types. `lie_cuda_qwen_execution`
 binds the [owned Qwen session](CUDA-QWEN-SESSION.md) to that contract. Both are
 first-party MIT C17 composition; existing numerical ports and sampling helpers
-retain their recorded TensorFold/NumPy notices. No numerical kernel or dependency
-is added by this step.
+retain their recorded TensorFold/NumPy notices. [CUDA sampling](CUDA-SAMPLING.md) now replaces the full host-row transfer for
+supported settings; the portable host rule remains available.
 
 The libraries are available to shared-core clients. The existing threaded
 `lie_core` worker and HTTP server still use the completed-call Gufo executor;
@@ -15,7 +15,7 @@ and the production client/provider binding remain required.
 
 ## Ownership and execution
 
-`lie_execution` ABI 2 is an internal asynchronous contract, separate from
+`lie_execution` ABI 3 is an internal asynchronous contract, separate from
 executor ABI 2's completed-call guarantee. Its copied descriptor borrows one
 context and optional shared I/O queue. All callbacks and generator operations
 belong to the creator/device owner. Snapshots are owner-side state, not a
@@ -64,7 +64,8 @@ logits readback and second completion stage, while preserving decoder numerical
 validation and retirement. Other providers may still compute an unused head.
 `keep_prefill_logits=1` requests the previous head-per-chunk path for comparison;
 its default is zero. The final prompt chunk and
-subsequent decode windows sample completed full-vocabulary BF16/F32 logits,
+subsequent decode windows consume either completed full-vocabulary BF16/F32
+logits or an explicitly configured device-sampled TOKEN loan,
 then accept input and publish a native C token frame through `lie_flow`.
 
 `position` counts absorbed input. The newly selected/published token is

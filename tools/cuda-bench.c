@@ -31,7 +31,7 @@ static uint64_t now_ns(void) {
 struct bench_options {
     const char *model,*tokens,*output;
     uint32_t context,chunk,outputs,users,kv_bits,timeout,plan_only,ignore_eos,keep_prefill_logits,io_workers;
-    uint32_t resident,warmups,repetitions;
+    uint32_t resident,warmups,repetitions,host_sampling;
     uint64_t budget;
     lie_sampling sampling;
 };
@@ -65,6 +65,7 @@ static int options(int argc,char **argv,struct bench_options *out) {
         else if(!strcmp(key,"--temperature")) { if(!real(v,&o.sampling.temperature))return 0; }
         else if(!strcmp(key,"--top-p")) { if(!real(v,&o.sampling.top_p) || o.sampling.top_p<0 || o.sampling.top_p>1)return 0; }
         else if(!strcmp(key,"--seed")) { if(!integer(v,UINT64_MAX,&o.sampling.seed))return 0; }
+        else if(!strcmp(key,"--sampling")) { if(!strcmp(v,"host"))o.host_sampling=1;else if(!strcmp(v,"device"))o.host_sampling=0;else return 0; }
         else {
             if(!integer(v,UINT32_MAX,&n))return 0;
             if(!strcmp(key,"--context"))o.context=(uint32_t)n;
@@ -177,6 +178,7 @@ static int run_trial(const struct bench_options *o,const struct bench_plan *p,
         q[i].ids=calloc(o->outputs,sizeof(*q[i].ids));q[i].times=calloc(o->outputs,sizeof(*q[i].times));
         if(!q[i].ids || !q[i].times || lie_flow_create(&p->flow,&q[i].flow)!=LIE_FLOW_OK) { status=3;goto cleanup; }
         CHECK(lie_cuda_qwen_execution_create(weights,io,&p->session,&q[i].owner,&q[i].execution,&error),"session creation");
+        if(o->host_sampling)q[i].execution.sampling=NULL;
         CHECK(lie_generator_create(&q[i].execution,ids,n,&p->generator,q[i].flow,&q[i].generator,&error),"generator creation");
     }
     setup_end=now_ns();start=setup_end;
@@ -253,7 +255,8 @@ cleanup:
     }
     uint64_t retired=now_ns();
     if(!o->resident) { fprintf(out,"{\"event\":\"input\",\"ids\":[");for(uint32_t i=0;i<n;++i)fprintf(out,"%s%d",i?",":"",ids[i]);fputs("]}\n",out); }
-    fprintf(out,"{\"event\":\"run\",\"status\":%d,\"mode\":\"ar\",\"prefill_logits\":\"%s\",\"seed\":%"PRIu64",\"temperature\":%.17g,\"top_k\":%u,\"top_p\":%.17g,\"ignore_eos\":%s",status,o->keep_prefill_logits?"each":"last",o->sampling.seed,o->sampling.temperature,o->sampling.top_k,o->sampling.top_p,o->ignore_eos?"true":"false");
+    uint32_t device_sampling=0;(void)lie_cuda_sampling_supported(lie_qwen_model_weights_config(lie_cuda_qwen_weights_catalogue(weights))->vocab,&o->sampling,&device_sampling,NULL);
+    fprintf(out,"{\"event\":\"run\",\"status\":%d,\"mode\":\"ar\",\"sampling_backend\":\"%s\",\"prefill_logits\":\"%s\",\"seed\":%"PRIu64",\"temperature\":%.17g,\"top_k\":%u,\"top_p\":%.17g,\"ignore_eos\":%s",status,!o->host_sampling && device_sampling?"device":"host",o->keep_prefill_logits?"each":"last",o->sampling.seed,o->sampling.temperature,o->sampling.top_k,o->sampling.top_p,o->ignore_eos?"true":"false");
     if(!o->resident)fprintf(out,",\"load_ns\":%"PRIu64,load_ns);
     fprintf(out,",\"setup_ns\":%"PRIu64",\"generation_ns\":%"PRIu64,setup_end?setup_end-setup_start:0,start?end-start:0);
     if(o->resident)fprintf(out,",\"retirement_ns\":%"PRIu64,end?retired-end:0);
@@ -351,6 +354,7 @@ static void usage(void) {
           "  --context N --chunk N --output-tokens N --concurrency N --kv-bits 8|16\n"
           "  --seed N --temperature N --top-k N --top-p N --ignore-eos --timeout SECONDS\n"
           "  --io-workers N        Fixed I/O workers, 1..64 (default 16); one inference owner\n"
+          "  --sampling device|host  Device default; host is an explicit comparison control\n"
           "  --warmups N --repetitions N  Resident trials; fresh sessions, one weight load (total <=128)\n"
           "  --prefill-heads  Compute unused intermediate prompt logits for comparison\n"
           "Input: whitespace-separated physical token IDs. CUDA text AR; no tokenizer, MTP or vision.\n",stdout);

@@ -5,7 +5,8 @@ client code. It combines the [staged graph](CUDA-QWEN-GRAPH.md),
 [candidate state](CUDA-QWEN-STATE.md), [bounded sparse I/O](IO.md) and
 [device completion bridge](CUDA-COMPLETION.md). The creator advances bounded
 stages, waits through borrowed FDs and explicitly accepts or discards a completed
-window. Successful output is an immutable pinned BF16 last-row vocabulary loan.
+window. Successful output is an immutable pinned BF16 last-row vocabulary loan, or a
+[device-sampled token](CUDA-SAMPLING.md) configured by the shared generator.
 The [shared generator](GENERATION.md) now consumes that row through a C17
 execution binding, accepts input and publishes native token frames under demand.
 Production worker/HTTP dispatch remains separate integration work.
@@ -34,11 +35,11 @@ Metadata-only planning performs no CUDA calls or model payload reads:
 
 | Size | Requested storage included |
 | --- | --- |
-| `device_bytes` | Graph workspace plus state arena. |
+| `device_bytes` | Graph workspace, state arena and fixed sampling scratch/result. |
 | `pinned_bytes` | State token/control staging plus session logits and raw PLE gather staging. |
 | `host_bytes` | Session arena, graph/state metadata and completion metadata, including its wake owner. |
 | `own_host_bytes` | Session metadata, per-PLE row IDs and gather scratch. |
-| `own_pinned_bytes` | One BF16 vocabulary row and maximum-window raw PLE gather buffers. |
+| `own_pinned_bytes` | One BF16 vocabulary row, sampled result and maximum-window raw PLE gather buffers. |
 
 Each PLE uses its bound n-gram head count, including all n-gram orders; this is
 not necessarily the configuration's `ngram_heads` field. Alignment and overflow
@@ -86,8 +87,10 @@ the bounded queue still uses a short mutex.
 
 After the graph seals state, the first completion stage establishes GPU status
 readiness. The owner polls state and checks its numerical outcome. Only a valid,
-uncancelled DECODE or PREFILL window enqueues last-row logits D2H into pinned
-memory. A second completion stage establishes host-logit readiness.
+uncancelled DECODE or PREFILL window enqueues either last-row logits D2H or
+device sampling followed by its eight-byte result D2H into pinned memory. A
+second completion stage establishes host-result readiness and validates the
+sampling status before exposing a loan.
 PREFILL_STATE skips the vocabulary head, readback and second completion stage;
 it retains first-stage device/numerical validation. The owner also waits
 for any outstanding sparse reads, releases its I/O loans/hold, and enters READY.
