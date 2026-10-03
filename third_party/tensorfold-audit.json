@@ -64,7 +64,8 @@
         "src/tensorfold/families/qwen4_exp/ssd_table.py": "b3fabaee9cdfbb6ce5d69bf216f63afe98ae54abc88b222a0c8f1312dd6af45e",
         "src/tensorfold/cuda/experts.cuh": "8de734885943e6f547feae4796aa1d7bdacf119494c99c776e4d0cc165d1fec0",
         "src/tensorfold/cuda/experts_prefill.cu": "b5457cbdd750edd93381eea8f5a09eef5a2882596525e6cf0850e17af615e3c3",
-        "src/tensorfold/cuda/moe.py": "104d013d9efe2a425e028a48ca212980dfecffda8359fee4640f45b22721c9b0"
+        "src/tensorfold/cuda/moe.py": "104d013d9efe2a425e028a48ca212980dfecffda8359fee4640f45b22721c9b0",
+        "src/tensorfold/cuda/sampling.py": "6083dd07885bdc8f0239a1aa5e7e6f200d261e725cfdb9c2d4a13c9e68d3a3cd"
       }
     },
     {
@@ -319,9 +320,17 @@
       "source_sha256": "07bd7abe5cd7cdcd934d8d6c9907f61b8b3d115436894a73ea69e8c9d8d37bf6",
       "scope": "PLE embedding, gate and dilated convolution formulas/BF16 boundaries; native CUDA with separate projections, immutable faults and C17 accepted-prefix candidates",
       "notice": "third_party/TensorFold-LICENSE"
+    },
+    {
+      "target": "src/sampling.c; tests/sampling_golden.h",
+      "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+      "source_path": "src/tensorfold/engine/exact_sampling.py",
+      "source_sha256": "46b16d5df2e06bebcff6570c98d24d69e3ed0cd8cb65f08bdb002298db0ad2ee",
+      "scope": "Position-keyed SplitMix64 uniform/Gumbel rule, stable top-k/nucleus order and prompt-derived SHA256 seed; first-party bounded C17 workspace and full-vocabulary selection",
+      "notice": "third_party/TensorFold-LICENSE"
     }
   ],
-  "runtime_copy_scope": "Opt-in CUDA numerical library only; no TensorFold serving runtime",
+  "runtime_copy_scope": "Selected C17/CUDA numerical and keyed sampling derivations; no TensorFold serving runtime",
   "gpu_execution_scope": "Synthetic GB10 dense/grouped-expert operators and complete original-weight first-layer MoE branch with synthetic activations; not full-model inference/performance; synthetic DeltaNet front/recurrence/back and accepted-prefix state reconstruction; original-weight complete first-layer DeltaNet branch with synthetic activations and states",
   "verification": "docs/benchmarks/2026-10-02/dgx-cuda/verification.json",
   "expert_verification": "docs/benchmarks/2026-10-02/dgx-experts/verification.json",

@@ -1,5 +1,14 @@
 # Experimental transitional execution ABI 2
 
+The [shared keyed sampler](SAMPLING.md) adds a model-independent C17 handle with
+immutable configuration, workspace planning and completed-host-logit selection.
+BF16/F32 calls consume one exact vocabulary row at an explicit absolute position;
+there is no RNG advancement, model-state commit or output publication. Invalid
+input/failure preserves the output token. The handle requires exclusive use,
+without thread affinity. These internal interfaces do not change generation ABI
+1, executor ABI 2 or advertised model capabilities; penalties/logprobs remain
+separate processing and production CUDA dispatch remains integration work.
+
 The [shared CUDA Qwen session](CUDA-QWEN-SESSION.md) adds opaque C17 ownership,
 budget planning, begin/advance tickets, explicit readiness phases, borrowed
 completion FDs and READY-only immutable host logits. Whole-window acceptance

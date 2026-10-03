@@ -6,7 +6,8 @@ client code. It combines the [staged graph](CUDA-QWEN-GRAPH.md),
 [device completion bridge](CUDA-COMPLETION.md). The creator advances bounded
 stages, waits through borrowed FDs and explicitly accepts or discards a completed
 window. Successful output is an immutable pinned BF16 last-row vocabulary loan.
-Token sampling and publication remain separate integration work.
+The [shared keyed sampler](SAMPLING.md) can consume that row; connecting it to
+production core dispatch and publication remains separate integration work.
 
 This is first-party MIT C17 composition of existing components, with no new
 numerical source or dependency. The numerical ports retain TensorFold pin
@@ -173,8 +174,9 @@ limitations. This campaign reads no original model payload.
 
 ## Remaining integration and performance
 
-Next are keyed sampling, tokenizer/chat formatting and the shared model/core
-dispatcher, including cancellation and output-credit ownership through committed
+The [keyed sampler](SAMPLING.md) is now independently qualified against the
+reference host rule. Next are tokenizer/chat formatting and the shared model/core
+dispatcher connecting it to cancellation and output-credit ownership through committed
 publication. Executor ABI 2 continues to promise completed operations; session
 submission does not meet that promise or advertise a complete CUDA provider.
 

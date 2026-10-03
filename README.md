@@ -1,11 +1,18 @@
 # synapse-lie — Local Inference Engine
 
+The [shared C17 sampler](docs/SAMPLING.md) now implements position-keyed
+top-k/top-p/Gumbel choices and prompt-derived seeds. On `.158`, 436 reference
+choice vectors, 128 uniform bit patterns and 22 prompt seeds agree with the
+pinned TensorFold host rule; native Debug and ASan/UBSan suites pass 37/37.
+It adds no advancing RNG state, inference thread or per-choice allocation.
+Production CUDA generation and matched model performance remain work.
+
 The [shared C17 CUDA Qwen session](docs/CUDA-QWEN-SESSION.md) now binds the exact
 weight store, graph/state, sparse PLE reads and asynchronous logits completion
 outside HTTP. Two sessions share one bounded I/O worker with independent
 cancellation. Native Debug/ASan suites and the complete synthetic GPU fixture,
-including memcheck/initcheck, pass. Keyed sampling, production core integration
-and original-model generation/performance remain in progress.
+including memcheck/initcheck, pass. Connecting the sampler to production core
+dispatch and original-model generation/performance remains in progress.
 
 The [C17 staged CUDA text graph](docs/CUDA-QWEN-GRAPH.md) now connects embedding,
 PLE, complete linear/attention layers and the final vocabulary head with shared

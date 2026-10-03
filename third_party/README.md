@@ -8,6 +8,17 @@ under their publisher's terms. A C API wrapper does not relicense its dependenci
 
 ## Actual external dependencies
 
+The shared C17 sampler derives the keyed uniform/Gumbel, top-k/top-p and prompt
+seed rule from TensorFold `engine/exact_sampling.py` at the pin below. Its MIT
+notice and original hash are retained in `TensorFold-LICENSE` and
+`tensorfold-audit.json`. The separately marked `src/sampling_sum.h` adapts NumPy
+v2.4.3's binary64 pairwise reduction and retains its **BSD-3-Clause** notice in
+`NumPy-LICENSE`; `numpy-sampling-audit.json` records official source/license
+hashes. These selected derivations introduce no NumPy, Python or TensorFold
+runtime linkage. The reference-vector generator uses an existing local NumPy
+only as an offline fixture tool. First-party C17 ownership/heap/validation and
+streaming seed hashing remain MIT. See [sampling](../docs/SAMPLING.md).
+
 The DGX Spark fork separately audits official TensorFold v0.3.6.3
 (`191188075bca56a7c71074a79375eb4c1cb22e1c`) and MiaAI-Lab's recipe
 (`c506d4c1498a32be7f8f9bd5555a2105caea9c10`) at the owner's explicit request.

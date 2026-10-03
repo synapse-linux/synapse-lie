@@ -1,5 +1,43 @@
 # Isolated OpenAI reactive API increment
 
+## Shared C17 keyed sampling — 2026-10-03
+
+The [sampler](SAMPLING.md) now implements deterministic greedy or top-k/top-p
+Gumbel selection from completed BF16/F32 vocabulary rows, keyed by seed, absolute
+position and token ID. Reordering/repeating candidate positions cannot advance
+an RNG stream. Prompt-derived seeds use bounded streaming SHA-256. Creation
+budgets one workspace; selection allocates nothing and preserves inputs/output
+on refusal. The component contains no HTTP, model-family or CUDA types and is
+linked by the shared core. Production model/core dispatch still must connect it
+to accepted input state, cancellation and committed output credits.
+
+On `.158`, final **37/37 Debug and ASan/UBSan CTests** pass with leak detection.
+**436 choices, 128 uniform bit patterns and 22 prompt seeds** match the pinned
+TensorFold host rule, including full-vocabulary 248320, ties, nucleus boundaries,
+masks, temperature flooring and uint64 position extremes. Repeat-after-other-row
+checks establish stateless replay. They do not qualify upstream CUDA top-k
+truncation, original-model text or universal cross-math-library identity.
+
+The [receipt](benchmarks/2026-10-03/dgx-sampling/verification.json) retains
+**13 attempts (11 pass)**, two source capsules and **59 hash-verified files**.
+The initial slow ASan attempt is retired by its verified own supervisor; a timed
+debugger records fake-stack allocation through struct-value heap helpers.
+Pointer comparisons/scalar swaps remove that overhead; final identical fixtures
+finish in 0.43 seconds Debug/0.75 seconds ASan. Both nonzero attempts and the
+diagnosis remain evidence. No sanitizer suppression or machine setting changes
+are used for final qualification.
+
+At **2026-10-03 01:52:39.401867222 UTC**, all 27 recorded owned identities are
+absent and the same lease is free; reference/model metadata remain unchanged.
+This increment executes no GPU work or original payload reads. MIT TensorFold
+sampling ancestry and the isolated BSD-3-Clause NumPy reduction helper retain
+their source hashes/notices. No NumPy/Python runtime is linked into LIE.
+
+Next: tokenize/format original inputs and connect the shared CUDA session and
+sampler to asynchronous model/core dispatch, then qualify original AR output.
+GPU candidate extraction, MTP, vision, CUDA RAM/optional SSD state, long-context
+quality and matched C1/concurrent performance remain required.
+
 ## Shared C17 CUDA Qwen session — 2026-10-03
 
 The [session owner](CUDA-QWEN-SESSION.md) now binds one exact resident store to

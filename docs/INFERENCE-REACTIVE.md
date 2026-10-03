@@ -153,6 +153,13 @@ retirement receipts are in [REACTIVE-INFERENCE-RESULT.md](REACTIVE-INFERENCE-RES
 
 ## Implementation audit: how far the reactive flow reaches
 
+The [shared C17 sampler](SAMPLING.md) now keys draws by absolute position and
+token ID without advancing RNG state. Reordered and repeated candidate positions
+match the same reference choices; no thread or per-choice allocation is added.
+This supports future cancellation/MTP integration but establishes neither GPU
+overlap nor a throughput gain. Sampling still must be coupled to valid completed
+logits, accepted input and output credits by the production model/core dispatcher.
+
 The [shared C17 CUDA session](CUDA-QWEN-SESSION.md) now combines bounded graph
 advancement, PLE scheduling, completion/error observation and asynchronous
 host-logit readback under one owner. All current-window sparse reads are

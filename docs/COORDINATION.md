@@ -1,5 +1,25 @@
 # DS4 / synapse-lie coordination
 
+## DGX Spark keyed-sampler window completed — 2026-10-03
+
+The dedicated `.158` assignment requires no main/Q2 communication. Each of 13
+native arms acquires the own EX|NB lease and fresh preflight. Eleven pass,
+including final Debug/ASan 37/37 suites. The slow initial ASan arm is interrupted
+through its verified own supervisor (125/child SIGTERM); a deliberately timed
+parent-debugger arm (124) records the heap helper stack. Both remain retained.
+Only our test process group is retired; no foreign process is signalled. The
+final helper rewrite passes unchanged sanitizer/leak settings. A refused attach
+does not lead to any ptrace or host setting change.
+
+At **2026-10-03 01:52:39.401867222 UTC**, postflight verifies all 27 recorded
+owned identities absent, both 290-file capsules unchanged, the same lease free
+and 59 collected files by hash. Reference identity and model metadata/shard stats
+remain unchanged. GPU/platform peaks are 45/58.9 C; minimum MemAvailable is
+14186840064 bytes. CPU arms use a 2048 MiB admission estimate, not a reservation.
+No GPU computation, original payload read, `.157` work, dependency installation,
+machine tuning, deployment or publication occurs. See the
+[sampler receipt](benchmarks/2026-10-03/dgx-sampling/verification.json).
+
 ## DGX Spark shared-session window completed — 2026-10-03
 
 The owner's exclusive `.158` assignment applies to this worktree; no main/Q2

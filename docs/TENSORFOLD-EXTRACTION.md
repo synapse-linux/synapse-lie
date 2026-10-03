@@ -322,6 +322,15 @@ comparisons pass memcheck/initcheck. Original-model generation, keyed sampling,
 production core output/credit integration, portable checkpoint identity and the
 recipe's next-chunk read-ahead remain work. No performance parity is claimed.
 
+The [shared C17 keyed sampler](SAMPLING.md) now matches the pinned reference's
+host rule on 436 synthetic choice vectors, 128 exact uniform bit patterns and
+22 prompt-derived seeds, including full vocabulary 248320. Final native Debug
+and ASan/UBSan suites pass 37/37. It selects from completed host BF16/F32 logits
+without per-choice allocation or RNG advancement. Production CUDA dispatch and
+output-credit integration, GPU candidate extraction, penalties/logprobs and
+original-model sampled equality remain work. Full-vocabulary host-rule agreement
+does not qualify the reference CUDA top-k truncation under large boundary ties.
+
 1. **Same-format input and numerical primitive**: bounded C17 Safetensors/model
    metadata and affine32 loader/packing; C CUDA boundary; one raw-pointer qmm
    primitive stripped of ATen wrappers. Validate packed bytes and PP/TG operators

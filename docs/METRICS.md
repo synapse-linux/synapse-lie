@@ -1,5 +1,11 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The [sampler](SAMPLING.md) exposes requested workspace bytes, not a generated
+token metric. A selected candidate may still be cancelled or rejected before
+publication. Reference-vector counts and CTest durations describe correctness
+fixtures, not model prefill/decode speed, MTP acceptance or reactive gains.
+No metric schema or served-token count changes in this increment.
+
 The [shared CUDA session](CUDA-QWEN-SESSION.md) reports phase/outcome, generation,
 absorbed-input position, candidate rows, cancellation and pending/borrowed I/O.
 Its saturating source/staging byte counters accumulate successful uncancelled

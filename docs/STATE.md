@@ -1,5 +1,13 @@
 # C17 prefix state and RAM cache
 
+The [C17 keyed sampler](SAMPLING.md) has immutable seed/settings and reusable
+scratch, with no advancing RNG state. Its draw depends on completed logits,
+absolute position and token ID, so discarded positions cannot consume accepted
+draws. This does not serialize a resumable session: pending sampled input,
+committed output and future penalty history remain distinct caller-owned state.
+The prompt-derived SHA256 seed is not model/checkpoint identity. Selection alone
+neither resolves a CUDA state transaction nor publishes a client token.
+
 The [shared CUDA Qwen session](CUDA-QWEN-SESSION.md) constructs state from the
 exact borrowed weight store's immutable catalogue and forbids external state
 attachment. It owns graph, state, sparse staging and completion together. PLE
