@@ -1,5 +1,14 @@
 # synapse-lie — Local Inference Engine
 
+The complete original 48-layer CUDA engine now uses an exact warp tree for HC
+writeback, halving its four-stream block barriers. Original 8K/C1 repeated
+medians are **1986.80 → 1999.40 prefill** and **28.18 → 28.61 decode token/s**;
+the small difference does not establish stable improvement or TensorFold parity.
+All 13 output sequences agree, native exactness/sanitizer checks pass and the
+reference is restored unchanged. See [complete values, profile, chart and retained
+controller failures](docs/DGX-HC-WRITEBACK.md). Fused HC, GPU sampling, native
+batching and tokenizer/HTTP binding remain; MTP/vision belong to another fork.
+
 The CUDA bench now runs explicit resident warmups/repetitions after one weight
 load, with fresh KV/GDN/ngram/session state each trial. The original **8K/C1**
 campaign completes all18 trials with identical32 reference IDs. Five measured
@@ -195,8 +204,9 @@ The [native attention and output gate](docs/CUDA-ATTENTION.md) now consume
 selected BF16/int8 cache rows with device fault propagation and no host wait.
 Int8 partials, merged output and gate match the compiled reference; original
 attention projections and complete layer composition also pass their GPU checks.
-LIE has no CUDA model executor yet, and no Spark
-performance parity has been measured.
+The owned CUDA graph/session/generator now runs the complete original text
+model through the shared physical-token client. Binding it to the production
+HTTP executor remains pending, and Spark performance parity has not been measured.
 
 ## Current implementation: reactive OpenAI text/function API
 

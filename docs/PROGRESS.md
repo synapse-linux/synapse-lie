@@ -1,5 +1,30 @@
 # Isolated OpenAI reactive API increment
 
+## Exact HC writeback tree in the complete engine — 2026-10-03
+
+The last five PSS levels now use one warp with the same FP32 pair order;
+four-stream block barriers fall 40→20 without changing ABI, thread ownership,
+launch count or reactive flow. The same new test objects pass against old/new
+HC libraries at six geometries up to 2048 rows, including mixed exponents,
+exact PSS/output, guards, in-place and graph checks. Native focused Debug/ASan
+3/3, complete HC/guard/graph/resident fixtures and CUDA sanitizers pass.
+
+At original 8K/C1 with fixed 16 I/O workers, one warmup and five measured fresh
+sessions per arm give medians 1986.795→1999.399 prefill and 28.180→28.609 decode
+token/s. This is a small observed difference, not a stable gain or parity claim.
+All 13 sequences, including the separate single profile, match 32 reference IDs.
+The profile assigns writeback 0.409 s of 4.108 s prefill and 0.014 s of 1.088 s
+decode; dense/grouped projections remain larger costs. See
+[full results and chart](DGX-HC-WRITEBACK.md).
+
+Two relink-script failures and window exit 125 from v1-profile record reporting
+are retained. All original model arms exit 0; independent strict collection
+exits 0 without rerunning inference. TensorFold is restored healthy/idle and
+unchanged. Final postflight verifies 69 identities absent, two immutable
+capsules, the lease free and 192 collected files. MTP/vision remain with the
+other fork. Fused HC, GPU sampling, native batching/shared workspace and
+tokenizer/HTTP binding remain; the full port/performance target is still open.
+
 ## Resident whole-model trials — 2026-10-03
 
 `--warmups`/`--repetitions` now keep one loaded weight owner and fixed I/O pool,

@@ -27,6 +27,20 @@ __global__ void wb(lie_cuda_hc_writeback_args a,void *out) {
     if (a.mode) h=round_bf((double)h+round_bf((double)round_bf(branch)*val(a.inject.data,row*a.streams+stream)));
     save(out,i,h);
 }
+// Scalar GPU tree specification of the prior writeback's FP32 pair order.
+// This uses neither block synchronization nor warp collectives, and consumes
+// the independent writeback oracle's BF16 output, not production PSS values.
+__global__ void wb_tree(const void *out,float *pss,unsigned rows,unsigned dims,unsigned streams) {
+    size_t at=(size_t)blockIdx.x*blockDim.x+threadIdx.x;
+    if (at>=(size_t)rows*streams*(dims/256)) return;
+    unsigned s=at%streams,chunk=(at/streams)%(dims/256),row=at/(streams*(dims/256));
+    size_t start=((size_t)row*streams+s)*dims+chunk*256;
+    float tree[256];
+    for (unsigned i=0;i<256;++i) { float v=val(out,start+i);tree[i]=__fmul_rn(v,v); }
+    for (unsigned offset=128;offset;offset/=2)
+        for (unsigned i=0;i<offset;++i) tree[i]=__fadd_rn(tree[i],tree[i+offset]);
+    pss[at]=tree[0];
+}
 __global__ void norm(lie_cuda_hc_args a,void *out) {
     size_t i=(size_t)blockIdx.x*blockDim.x+threadIdx.x;if (i>=(size_t)a.rows*a.streams*a.dims) return;
     unsigned row=i/(a.streams*a.dims),stream=(i/a.dims)%a.streams;double squares=0;
@@ -72,6 +86,11 @@ __global__ void sum(const void *x,unsigned rows,unsigned dims,unsigned streams,u
 }
 extern "C" cudaError_t lie_test_hc_writeback(const lie_cuda_hc_writeback_args *a,void *out) {
     size_t n=(size_t)a->rows*a->dims*a->streams;wb<<<(n+127)/128,128,0,(cudaStream_t)a->stream>>>(*a,out);return cudaGetLastError();
+}
+extern "C" cudaError_t lie_test_hc_writeback_pss(const lie_cuda_hc_writeback_args *a,const void *out,void *pss) {
+    size_t n=(size_t)a->rows*a->streams*(a->dims/256);
+    wb_tree<<<(n+31)/32,32,0,(cudaStream_t)a->stream>>>(out,(float*)pss,a->rows,a->dims,a->streams);
+    return cudaGetLastError();
 }
 extern "C" cudaError_t lie_test_hc_stage(const lie_cuda_hc_args *a,unsigned stage,unsigned parts,void *out,void *inj) {
     size_t n=(size_t)a->rows*a->dims*a->streams;cudaStream_t s=(cudaStream_t)a->stream;

@@ -1,5 +1,22 @@
 # DS4 / synapse-lie coordination
 
+## HC writeback window — 2026-10-03
+
+The dedicated .158 assignment and existing pinned-container stop/restore
+authorization admit focused native C/CUDA tests and the original 8K comparison.
+Old/new HC libraries pass exact PSS tests; CUDA sanitizers, guards, graph and
+resident fixtures pass. Two relink-script failures are retained and corrected.
+All three original model arms exit 0; their controller exits 125 during v1
+profile record reporting. Independent strict record verification and collection
+exit 0 without rerunning inference, preserving the failed receipt.
+
+TensorFold is restored healthy/idle, PID268394/start71210539, with Config/
+HostConfig/Image/Id and canonical full mounts unchanged. At1791015939686556539 ns,
+final postflight verifies 69 recorded identities absent, both immutable source
+capsules intact, the same lease free and 192 collected files by hash. Model
+GPU/platform peaks are 67/76.7 C. No .157 action, host tuning, dependency
+installation, publication or inter-thread ACK. See [results](DGX-HC-WRITEBACK.md).
+
 ## Resident original-model campaign — 2026-10-03
 
 The dedicated .158 assignment and existing pinned-container stop/restore

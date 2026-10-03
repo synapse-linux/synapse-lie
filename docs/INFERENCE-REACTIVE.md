@@ -1,5 +1,14 @@
 # Reactive execution inside pure inference — investigation, not a speed claim
 
+The [exact HC writeback tree](DGX-HC-WRITEBACK.md) halves four-stream block
+barriers inside a numerical kernel, with no change to the C17 reactive flow,
+inference owner, fixed I/O pool or completion policy. Original 8K resident
+medians change 1986.80→1999.40 prefill and 28.18→28.61 decode token/s across
+five measured trials per arm. This small observed difference does not establish
+a stable gain, a reactive advantage or TensorFold parity. The profiled
+writeback cost is about 10% of prefill and 1.3% of decode; projections and
+grouped experts remain larger costs. No concurrent-serving result is added.
+
 The user asks whether reactive execution can improve **model inference itself**,
 not only networking, multi-agent scheduling or responsiveness. This is a separate
 experimental track feeding the requirement-driven [backend evolution](BACKEND.md).

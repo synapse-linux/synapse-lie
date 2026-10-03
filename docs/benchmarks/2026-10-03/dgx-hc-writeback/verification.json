@@ -1,0 +1,370 @@
+{
+  "status": "ORIGINAL_8K_HC_WRITEBACK_COMPARISON_PASS",
+  "host": "192.168.5.158",
+  "gpu": "GB10 cc12.1",
+  "model": "Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP",
+  "model_revision": "dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+  "tensorfold_pin": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+  "context_capacity": 262144,
+  "chunk": 2048,
+  "concurrency": 1,
+  "kv_bits": 8,
+  "io_workers": 16,
+  "inference_owners": 1,
+  "output_limit": 32,
+  "warmups_per_arm": 1,
+  "repetitions_per_arm": 5,
+  "state_policy": "fresh-session-per-trial",
+  "baseline_executable_sha256": "f4c98d8f03c7af028c30e0e8294df850a2ee29f844ea5382248e9ef6eb3e2a83",
+  "candidate_executable": {
+    "sha256": "c883d2466da43968fee9b7c2d8867bffa437233ca06129bfc35a1f4118cd3044",
+    "capsule": "60c9679c988b3d5d"
+  },
+  "baseline_operator_library": {
+    "library_sha256": "24c5e32bb428198a249d8e6874833c284acefaba108b9d028ec36b3ffa6aa632",
+    "source_capsule": "b3925015b57b9f01",
+    "unchanged_abi_files": 56,
+    "test_sha256": "8c9f1d5dfb4272cbd537207dd25d28a07c75ffbcf2902bb1cc72eb3331120aa7",
+    "argv": [
+      "/usr/bin/g++",
+      "CMakeFiles/test-cuda-hc.dir/tests/test_cuda_hc.c.o",
+      "CMakeFiles/test-cuda-hc.dir/tests/cuda_hc_reference.cu.o",
+      "CMakeFiles/test-cuda-hc.dir/tests/cuda_qmm_reference.cu.o",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/hc-writeback-r3/baseline-test-cuda-hc",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/b3925015b57b9f01/build/dgx-spark-cuda-release/liblie_cuda_hc.a",
+      "liblie_qwen_hc_weights.a",
+      "liblie_qwen_mlx_config.a",
+      "-lm",
+      "liblie_cuda_hc_contract.a",
+      "liblie_cuda_qmm.a",
+      "liblie_cuda_qmm_contract.a",
+      "/usr/local/cuda-13.0/targets/sbsa-linux/lib/libcudart.so",
+      "-lm",
+      "liblie_weights.a",
+      "-lcudadevrt",
+      "-lcudart_static",
+      "-lrt",
+      "-lpthread",
+      "-ldl",
+      "-L/usr/local/cuda/targets/sbsa-linux/lib/stubs",
+      "-L/usr/local/cuda/targets/sbsa-linux/lib"
+    ]
+  },
+  "model_window_exit_code": 125,
+  "independent_postprocessing": {
+    "status": "COMPLETE_RAW_RECORDS_AND_REFERENCE_VERIFIED",
+    "postprocessing_exit_code": 0,
+    "model_window_exit_code": 125,
+    "raw_model_arms_exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "output_sequences": 13,
+    "all_output_ids_equal": true,
+    "no_inference_rerun": true,
+    "retained_error": [
+      {
+        "phase": "prepare-or-run",
+        "type": "StopIteration",
+        "message": ""
+      }
+    ]
+  },
+  "original_arms_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "all_13_output_id_sequences_equal": true,
+  "expected_output_ids": [
+    16,
+    11,
+    220,
+    17,
+    11,
+    220,
+    18,
+    11,
+    220,
+    19,
+    11,
+    220,
+    20,
+    11,
+    220,
+    21,
+    11,
+    220,
+    22,
+    11,
+    220,
+    23,
+    11,
+    220,
+    24,
+    11,
+    220,
+    16,
+    15,
+    11,
+    220,
+    16
+  ],
+  "physical_input_sha256": "ff97f0763e54bfb9341f13a3864452f69d51aafa7b4e3f6f2131b780d9c122c7",
+  "reference_preserved": true,
+  "reference_after": {
+    "pid": 268394,
+    "start_ticks": 71210539,
+    "group": 268394,
+    "parent": 268370,
+    "state": "S"
+  },
+  "reference_health": {
+    "ok": true,
+    "backend": "tensorfold",
+    "busy": false,
+    "requests_running": 0,
+    "prompt_tokens_total": 0,
+    "completion_tokens_total": 0,
+    "prefill_seconds_total": 0.0,
+    "context_length": 262144
+  },
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "lease_free": true,
+  "owned_identities_absent": 69,
+  "collector_absent": true,
+  "postflight_time_ns": 1791015939686556539,
+  "capsules": [
+    {
+      "id": "b3925015b57b9f01",
+      "files": 658,
+      "unchanged": true
+    },
+    {
+      "id": "60c9679c988b3d5d",
+      "files": 681,
+      "unchanged": true
+    }
+  ],
+  "collected_files_hash_verified": 192,
+  "gpu_peak_c": 67.0,
+  "platform_peak_c": 76.7,
+  "minimum_mem_available_bytes": 39790940160,
+  "native_debug_focused_ctest": "3/3 PASS",
+  "native_asan_ubsan_focused_ctest": "3/3 PASS",
+  "cuda_writeback_baseline_and_candidate_geometries": 6,
+  "writeback_modes_per_case": 6,
+  "pss_tree_bit_exact": true,
+  "cuda_memcheck": "PASS",
+  "cuda_initcheck": "PASS",
+  "cuda_racecheck": "PASS",
+  "guards_graph_resident_bench": "PASS",
+  "qualification_receipts": [
+    {
+      "path": "hc-writeback-r1/cuda-configure/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r1/dgx-spark-core-asan-test/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r1/dgx-spark-core-build/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r1/dgx-spark-core-asan-build/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r1/cuda-build/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r1/dgx-spark-core-configure/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r1/dgx-spark-core-test/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r1/dgx-spark-core-asan-configure/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r1/link-baseline/result.json",
+      "exit_code": 1,
+      "child_exit_code": 1
+    },
+    {
+      "path": "hc-writeback-r2/link-baseline/result.json",
+      "exit_code": 1,
+      "child_exit_code": 1
+    },
+    {
+      "path": "hc-writeback-r3/hc-prefill/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r3/baseline-small-7/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r3/baseline-model-129/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r3/racecheck-writeback/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r3/candidate-model-2048/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r3/guards/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r3/baseline-small-257/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r3/candidate-model-129/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r3/hc-decode/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r3/candidate-wide-33/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r3/bench/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r3/baseline-wide-33/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r3/baseline-model-1/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r3/initcheck-guards/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r3/graph/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r3/candidate-small-7/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r3/baseline-model-2048/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r3/memcheck-writeback/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r3/candidate-model-1/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r3/candidate-small-257/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r3/initcheck-writeback/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-r3/link-baseline/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-model-r1/profile-8192/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-model-r1/candidate-8192/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    },
+    {
+      "path": "hc-writeback-model-r1/baseline-8192/result.json",
+      "exit_code": 0,
+      "child_exit_code": 0
+    }
+  ],
+  "retained_failures": [
+    {
+      "stage": "model-window profile record reporting",
+      "exit_code": 125,
+      "reason": "v1 profile has no resident loaded event; strict independent collection passes without inference rerun"
+    },
+    {
+      "stage": "r1 baseline relink driver",
+      "exit_code": 1,
+      "reason": "Embedded script newline escaping; corrected without changing compiled sources"
+    },
+    {
+      "stage": "r2 baseline relink driver",
+      "exit_code": 1,
+      "reason": "CMake library response file; expanded without changing compiled sources"
+    }
+  ],
+  "performance_target_met": false,
+  "limitations": [
+    "Same repetitive 8K prompt, serial baseline/candidate/profile order, uncontrolled filesystem/page cache and thermals",
+    "Fresh KV/GDN/ngram state; resident weights and I/O pool within each arm",
+    "Separate profiled single trial has overhead and is excluded from throughput medians",
+    "Five measured trials do not establish confidence intervals or significance",
+    "No new long-context, concurrency, HTTP, MTP/vision or matched TensorFold measurement"
+  ]
+}

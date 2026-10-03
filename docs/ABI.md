@@ -1,5 +1,10 @@
 # Experimental transitional execution ABI 2
 
+The [HC writeback warp tree](DGX-HC-WRITEBACK.md) changes only private numerical
+implementation. HC ABI 1, executor ABI 2, borrowed-span lifetimes and shared
+asynchronous generation contracts remain unchanged. It preserves the original
+FP32 reduction pairs and adds no thread, host synchronization or HTTP capability.
+
 The [CUDA benchmark client](CUDA-BENCH.md) consumes the shared generation API
 without altering it. Its separate `synapse-lie.cuda-bench.v1` JSONL schema contains
 plan, exact input, run, request and final completion records; native C token

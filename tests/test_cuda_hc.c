@@ -12,6 +12,7 @@
 extern cudaError_t lie_test_qmm_envelope(const void *,const void *,unsigned,unsigned,unsigned,unsigned,unsigned,void *,cudaStream_t);
 extern cudaError_t lie_test_qmm_partial_envelope(const void *,const void *,unsigned,unsigned,unsigned,unsigned,void *,cudaStream_t);
 extern cudaError_t lie_test_hc_writeback(const lie_cuda_hc_writeback_args *,void *);
+extern cudaError_t lie_test_hc_writeback_pss(const lie_cuda_hc_writeback_args *,const void *,void *);
 extern cudaError_t lie_test_hc_stage(const lie_cuda_hc_args *,unsigned,unsigned,void *,void *);
 extern cudaError_t lie_test_hc_sum(const void *,unsigned,unsigned,unsigned,unsigned,void *,cudaStream_t);
 static double max_envelope,max_amplitude;static unsigned max_bf16_steps;
@@ -37,6 +38,17 @@ static void fill(lie_cuda_span s,unsigned fp,unsigned seed) {
     for (size_t i=0;i<s.bytes/(fp?4:2);++i) {
         float v=((int)((i*73+seed*11)%251)-125)/64.0f;
         if (fp) ((float*)p)[i]=v;else ((uint16_t*)p)[i]=bf16(v);
+    }
+    upload(s,p,s.bytes);free(p);
+}
+static void mixed_exponents(lie_cuda_span s,unsigned seed) {
+    /* Finite BF16 values with normal FP32 squares over a wide exponent range.
+     * A short dyadic fixture can sum exactly in FP32 and miss pair-order changes. */
+    const unsigned exponents[]={94,98,108,115,120,124,126,127,129,134,139,145,151,158};
+    uint16_t *p=malloc(s.bytes);CHECK(p);
+    for (size_t i=0;i<s.bytes/2;++i) {
+        unsigned pick=(unsigned)((i*73+seed*11)%14);
+        p[i]=(uint16_t)((i%19?exponents[pick]*128+(i*31+seed)%128:0)|(i%3?0:0x8000));
     }
     upload(s,p,s.bytes);free(p);
 }
@@ -115,10 +127,11 @@ static void writebacks(unsigned rows,unsigned dims,unsigned streams,cudaStream_t
             .slots=mode==2?33:0,.parts=mode==3?(test==4?1:32):0,.y_f32=test==3,.stream=stream};
         lie_cuda_hc_writeback_sizes s;ok(lie_cuda_hc_writeback_layout(&a,&s,&e),&e);
         a.h=device(s.h);a.hout=device(s.h);a.pss=device(s.pss);a.branch=device(s.branch);a.inject=device(s.inject);a.y=device(s.y);a.weights=device(s.weights);
-        fill(a.h,0,1);fill(a.branch,mode==3,2);fill(a.inject,0,3);fill(a.y,a.y_f32,4);fill(a.weights,1,5);
+        mixed_exponents(a.h,test+1);fill(a.branch,mode==3,2);fill(a.inject,0,3);fill(a.y,a.y_f32,4);fill(a.weights,1,5);
         snprintf(phase,sizeof(phase),"writeback case %u oracle",test);
-        void *initial=readback(a.h,s.h);lie_cuda_span ref=device(s.h),pss_copy=device(s.pss);
-        CUDA(lie_test_hc_writeback(&a,ref.data));ok(lie_cuda_hc_writeback_enqueue(&a,&e),&e);CUDA(cudaStreamSynchronize(stream));exact(a.hout,ref,s.h);
+        void *initial=readback(a.h,s.h);lie_cuda_span ref=device(s.h),pss_copy=device(s.pss),pss_ref=device(s.pss);
+        CUDA(lie_test_hc_writeback(&a,ref.data));CUDA(lie_test_hc_writeback_pss(&a,ref.data,pss_ref.data));
+        ok(lie_cuda_hc_writeback_enqueue(&a,&e),&e);CUDA(cudaStreamSynchronize(stream));exact(a.hout,ref,s.h);exact(a.pss,pss_ref,s.pss);
         sum_check(a.hout,a.pss,rows,dims,streams,1,stream);CUDA(cudaMemcpyAsync(pss_copy.data,a.pss.data,s.pss,cudaMemcpyDeviceToDevice,stream));
         snprintf(phase,sizeof(phase),"writeback case %u inplace",test);
         lie_cuda_hc_writeback_args in=a;in.hout=in.h;ok(lie_cuda_hc_writeback_enqueue(&in,&e),&e);CUDA(cudaStreamSynchronize(stream));exact(a.h,a.hout,s.h);exact(a.pss,pss_copy,s.pss);
@@ -127,8 +140,16 @@ static void writebacks(unsigned rows,unsigned dims,unsigned streams,cudaStream_t
         cudaGraph_t graph;cudaGraphExec_t exec;CUDA(cudaStreamBeginCapture(stream,cudaStreamCaptureModeThreadLocal));
         ok(lie_cuda_hc_writeback_enqueue(&a,&e),&e);CUDA(cudaStreamEndCapture(stream,&graph));CUDA(cudaGraphInstantiate(&exec,graph,0));
         CUDA(cudaGraphLaunch(exec,stream));CUDA(cudaGraphLaunch(exec,stream));CUDA(cudaStreamSynchronize(stream));exact(a.hout,ref,s.h);exact(a.pss,pss_copy,s.pss);
+        lie_cuda_span fault=device(4);uint32_t clear=0,set=1;
+        upload(fault,&clear,4);ok(lie_cuda_hc_writeback_guard_enqueue(&a,fault,&e),&e);
+        CUDA(cudaStreamSynchronize(stream));exact(a.hout,ref,s.h);exact(a.pss,pss_ref,s.pss);
+        /* A blocked guard must not read an uninitialized input or alter output. */
+        upload(fault,&set,4);lie_cuda_span uninitialized=device(s.h);lie_cuda_hc_writeback_args blocked=a;blocked.h=uninitialized;
+        ok(lie_cuda_hc_writeback_guard_enqueue(&blocked,fault,&e),&e);
+        CUDA(cudaStreamSynchronize(stream));exact(a.hout,ref,s.h);exact(a.pss,pss_ref,s.pss);
+        drop(uninitialized);drop(fault);
         void *end=readback(a.h,s.h);CHECK(!memcmp(initial,end,s.h));free(end);free(initial);
-        CUDA(cudaGraphExecDestroy(exec));CUDA(cudaGraphDestroy(graph));drop(ref);drop(pss_copy);
+        CUDA(cudaGraphExecDestroy(exec));CUDA(cudaGraphDestroy(graph));drop(ref);drop(pss_copy);drop(pss_ref);
         drop(a.h);drop(a.hout);drop(a.pss);drop(a.branch);drop(a.inject);drop(a.y);drop(a.weights);
     }
 }
@@ -158,8 +179,10 @@ static void chunks(lie_cuda_hc_args *a) {
     }
 }
 int main(int argc,char **argv) {
-    CHECK((argc==4 || argc==5) && (!strcmp(argv[1],"decode") || !strcmp(argv[1],"prefill")));
-    unsigned rows=0;const unsigned allowed[]={1,7,17,33};for (unsigned i=0;i<4;++i) { char v[8];snprintf(v,sizeof(v),"%u",allowed[i]);if (!strcmp(argv[2],v)) rows=allowed[i]; }CHECK(rows);
+    CHECK((argc==4 || argc==5) && (!strcmp(argv[1],"decode") || !strcmp(argv[1],"prefill") || !strcmp(argv[1],"writeback")));
+    unsigned only_writeback=!strcmp(argv[1],"writeback");CHECK(!only_writeback || argc==4);
+    unsigned rows=0;const unsigned allowed[]={1,7,17,33,129,257,2048};
+    for (unsigned i=0;i<(only_writeback?7u:4u);++i) { char v[8];snprintf(v,sizeof(v),"%u",allowed[i]);if (!strcmp(argv[2],v)) rows=allowed[i]; }CHECK(rows);
     unsigned geometry=0;
     if (argc==5) { if (!strcmp(argv[3],"attn") || !strcmp(argv[3],"mlp")) geometry=1;else if (!strcmp(argv[3],"mixer")) geometry=2; }
     else { if (!strcmp(argv[3],"model")) geometry=1;else if (!strcmp(argv[3],"mixer")) geometry=2;else if (!strcmp(argv[3],"small")) geometry=3;else if (!strcmp(argv[3],"wide")) geometry=4; }
@@ -176,6 +199,11 @@ int main(int argc,char **argv) {
     test_stream=stream;
     lie_cuda_hc_args a={.abi_version=1,.struct_bytes=sizeof(a),.rows=rows,.dims=geometry<3?2560:512,.streams=geometry<3?4:geometry==3?1:8,
         .low=geometry<3?320:geometry==3?32:96,.has_inject=geometry!=2&&geometry!=3,.prefill=!strcmp(argv[1],"prefill"),.epsilon=1e-6f,.stream=stream};
+    if (only_writeback) {
+        writebacks(rows,a.dims,a.streams,stream);CHECK(max_amplitude>0);
+        printf("{\"scope\":\"synthetic-writeback-operators\",\"rows\":%u,\"dims\":%u,\"streams\":%u,\"writeback_cases\":6,\"pss_tree_exact\":true,\"mixed_exponents\":true,\"guard_exact\":true,\"inplace_exact\":true,\"graph_exact\":true,\"fp64_max_bound_ratio\":%.9g}\n",rows,a.dims,a.streams,max_envelope);
+        CUDA(cudaStreamDestroy(stream));return 0;
+    }
     if (weights) a.epsilon=(float)c.rms_epsilon;
     allocate(&a);lie_cuda_hc_sizes s=layout(&a);fill(a.buffers[LIE_HC_H],0,7);
     if (weights) {

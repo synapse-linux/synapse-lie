@@ -39,6 +39,13 @@ F32 FMA in slot order; partial-slice combination uses ordered F32 addition.
 The port compiles HC with `--fmad=false` and retains explicit FMA only where
 specified. It reduces each 256-element sum of squares through a balanced tree.
 
+The writeback keeps the original FP32 pairs at offsets 128/64/32 in shared
+memory, then performs offsets 16/8/4/2/1 inside the first warp. Every lane in
+that warp participates, and the final block barrier protects scratch reuse by
+the next stream. At four streams, block barriers fall from 40 to 20 per
+writeback without changing the summation order, launch count or C17 ABI. This
+does not fuse the five-submission HC readout described below.
+
 Normalization sums those chunks in order for each stream, applies RMS and the
 scale, and stores BF16 plus 32-element F32 group sums. Decode down uses explicit
 F32 `[parts,rows,low+injection*streams]` partials. The additive qmm partial API
@@ -80,6 +87,15 @@ magnitude envelopes, respectively, plus `2^-120`. Ordered BF16 operations,
 uneven row chunks, in-place/out-of-place writeback, repeated CUDA Graph replay
 and immutable inputs have separate exact checks. No numerical CPU fallback or
 full model token generation is part of these tests.
+
+Writeback also checks every FP32 PSS bit against an independent scalar GPU
+tree, using the independent BF16 writeback output. The scalar tree uses no
+warp collectives or block barriers. Finite mixed-exponent fixtures exercise
+rounding that short dyadic fixtures can miss. `test-cuda-hc writeback ROWS
+GEOMETRY` additionally admits 129/257/2048 rows for these six writeback modes;
+the complete readout fixture retains its existing 1/7/17/33-row bounds. Both
+clear and blocked device guards preserve exact output, and a blocked guard
+borrows an uninitialized H operand to check suppressed reads under initcheck.
 
 ## Synthetic native result — 2026-10-02
 

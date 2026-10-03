@@ -40,8 +40,18 @@ __global__ void writeback(lie_cuda_hc_writeback_args a,const unsigned *fault) {
         size_t pos=((size_t)row*a.streams+s)*a.dims+d;float v=__bfloat162float(h[pos]);
         if (a.mode) v=bf(v+bf(branch*__bfloat162float(inj[row*a.streams+s])));
         hout[pos]=__float2bfloat16_rn(v);squares[t]=v*v;__syncthreads();
-        for (unsigned offset=128;offset;offset/=2) { if (t<offset) squares[t]+=squares[t+offset];__syncthreads(); }
-        if (!t) ((float*)a.pss.data)[((size_t)row*(a.dims/256)+chunk)*a.streams+s]=squares[0];
+        for (unsigned offset=128;offset>=32;offset/=2) { if (t<offset) squares[t]+=squares[t+offset];__syncthreads(); }
+        // The remaining tree lies inside warp0. Preserve its original pair
+        // order while avoiding five block barriers per stream. All 32 lanes
+        // participate; lanes outside each active prefix have no consumers.
+        if (t<32) {
+            float total=squares[t];
+            for (unsigned offset=16;offset;offset/=2) {
+                float other=__shfl_down_sync(0xffffffffu,total,offset);
+                if (t<offset) total+=other;
+            }
+            if (!t) ((float*)a.pss.data)[((size_t)row*(a.dims/256)+chunk)*a.streams+s]=total;
+        }
         __syncthreads();
     }
 }
