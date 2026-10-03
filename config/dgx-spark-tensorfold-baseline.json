@@ -1,6 +1,6 @@
 {
   "schema": "synapse-lie.reference-plan.v1",
-  "status": "OWNED_CUDA_SYNTHETIC_QUALIFIED_ORIGINAL_AR_PENDING",
+  "status": "ORIGINAL_TEXT_AR_SMOKE_PASS_MATCHED_PERFORMANCE_PENDING",
   "reference": {
     "host": "192.168.5.158",
     "port": 8000,
@@ -17,7 +17,7 @@
     "service_window_authorization": {
       "date": "2026-10-03",
       "source": "Explicit owner instruction in this worktree session",
-      "quote": "tensorfold può essere stoppato senza problemi, la macchina è dedicata agli esperimenti",
+      "quote": "tensorfold pu\u00f2 essere stoppato senza problemi, la macchina \u00e8 dedicata agli esperimenti",
       "scope": "Temporary stop/start of the pinned TensorFold container for dedicated .158 LIE experiments; preserve configuration and own lease through retirement/restoration."
     }
   },
@@ -84,5 +84,9 @@
       "repeat_if_variance_exceeds_bound": true
     },
     "ssd_cache_persistence": false
+  },
+  "scope_ownership": {
+    "this_worktree": "TensorFold base text engine, CUDA performance, native batching and shared-client integration",
+    "mtp_and_vision": "Other fork, per owner instruction 2026-10-03"
   }
 }

@@ -10,8 +10,8 @@ is added by this step.
 
 The libraries are available to shared-core clients. The existing threaded
 `lie_core` worker and HTTP server still use the completed-call Gufo executor;
-linking `lie_generation` does not redirect those jobs to CUDA. Original-model
-AR qualification and the production client/provider binding remain required.
+linking `lie_generation` does not redirect those jobs to CUDA. The original-model AR smoke now passes; broader quality/performance qualification
+and the production client/provider binding remain required.
 
 ## Ownership and execution
 
@@ -122,7 +122,8 @@ original-model throughput gain.
 
 The [physical-token benchmark client](CUDA-BENCH.md) now uses this shared
 controller with exact input/output IDs, explicit budgets and separate timing
-intervals. Its original-model execution remains to qualify.
+intervals. Its [first original-model execution](benchmarks/2026-10-03/dgx-original-ar/verification.json)
+passes with the same 32 acquired-reference output IDs.
 Tokenizer/chat formatting and production worker/HTTP integration follow the same
 core contract. Native GPU batching, MTP, vision, portable RAM/optional SSD state
 and long-context quality/performance remain required. AR sessions now reserve

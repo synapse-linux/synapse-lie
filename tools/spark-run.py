@@ -7,6 +7,7 @@ never signalled. Reference coexistence excludes clean performance evidence.
 """
 import argparse
 import fcntl
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -16,7 +17,10 @@ import subprocess
 import time
 
 GPU = 'GPU-3c776c03-84d7-ca7e-5851-643dbf837f3c'
-REFERENCE = {2423815: 49904449}
+REFERENCE = {}
+REFERENCE_CONTAINER = '5917f7e59b320cd4a75ca30a31cc01f49987f3ccc1f59d811e0f65a10bb6660a'
+REFERENCE_IMAGE = 'sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a'
+REFERENCE_CONFIG = 'a4de4624a2ab3346504c48585a7dff773839b7e9804f07f4fad990922448c2a7'
 
 
 def identity(pid):
@@ -32,6 +36,41 @@ def query(argv):
     if p.returncode:
         raise RuntimeError(f'{argv[0]} observation failed with exit {p.returncode}')
     return p.stdout
+
+
+def reference_processes():
+    """Resolve the pinned container's current process after an authorized restart.
+
+    Read-only and fail closed; never adopt a different container/configuration.
+    The own lease serializes this observation with our service windows. Later
+    GPU samples still reject an unexpected PID/start pair or foreign client.
+    """
+    raw = query(['docker', 'inspect', REFERENCE_CONTAINER])
+    if len(raw) > 1024 * 1024:
+        raise RuntimeError('Reference container observation exceeds bound')
+    try:
+        objects = json.loads(raw)
+        if not isinstance(objects, list) or len(objects) != 1:
+            raise ValueError('Expected one reference container')
+        x = objects[0]
+        digest = hashlib.sha256(json.dumps(x['Config'], sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+        if x['Id'] != REFERENCE_CONTAINER or x['Image'] != REFERENCE_IMAGE or digest != REFERENCE_CONFIG:
+            raise ValueError('Reference container identity/configuration changed')
+        state = x['State']
+        if type(state['Running']) is not bool or type(state['Pid']) is not int:
+            raise ValueError('Invalid reference container state')
+        if not state['Running']:
+            if state['Pid'] != 0:
+                raise ValueError('Stopped reference has a live PID')
+            return {}
+        if state['Pid'] <= 0:
+            raise ValueError('Running reference has no PID')
+        process = identity(state['Pid'])
+        if not process or process['state'] == 'Z':
+            raise ValueError('Reference process disappeared')
+        return {process['pid']: process['start_ticks']}
+    except (KeyError, TypeError, ValueError) as exc:
+        raise RuntimeError('Invalid reference container observation: ' + str(exc)) from exc
 
 
 def sensors():
@@ -154,6 +193,7 @@ def main(lease_fd=None):
     close only the duplicate. The caller retains its descriptor through restore.
     This does not authorize service operations or alter ordinary CLI admission.
     """
+    global REFERENCE
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root', required=True, type=Path)
     p.add_argument('--output', required=True, type=Path)
@@ -197,6 +237,8 @@ def main(lease_fd=None):
                      os.open(lock, os.O_RDWR | os.O_CREAT | os.O_CLOEXEC | os.O_NOFOLLOW, 0o600))
             fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
             record['lease'] = check_lease(lease, lock)
+            REFERENCE = reference_processes()
+            record['reference_processes'] = REFERENCE
             thermal = sensors()
             record['sensors'] = thermal
             first = sample(telemetry, thermal, exclusive_model=args.exclusive_model)

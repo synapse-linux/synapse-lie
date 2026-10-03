@@ -4,6 +4,7 @@
 import contextlib
 import importlib.util
 import io
+import hashlib
 import json
 import os
 import sys
@@ -19,6 +20,11 @@ spec.loader.exec_module(runner)
 
 
 class Admission(unittest.TestCase):
+    def setUp(self):
+        self.reference = patch.object(runner, 'REFERENCE', {2423815: 49904449})
+        self.reference.start()
+        self.addCleanup(self.reference.stop)
+
     def query(self, argv):
         if '--query-gpu=uuid,temperature.gpu,utilization.gpu' in argv:
             return f'{runner.GPU}, 40, 0\n'
@@ -64,6 +70,7 @@ class Admission(unittest.TestCase):
             with (patch.object(sys, 'argv', argv),
                   patch.object(runner, 'query', self.query),
                   patch.object(runner, 'identity', self.identity),
+                  patch.object(runner, 'reference_processes', return_value={2423815: 49904449}),
                   patch.object(runner, 'sensors', return_value=[]),
                   patch.object(runner.os, 'uname', return_value=SimpleNamespace(machine='aarch64')),
                   patch.dict(os.environ, SSH_CONNECTION='192.168.5.155 1 192.168.5.158 22'),
@@ -77,6 +84,51 @@ class Admission(unittest.TestCase):
             self.assertIsNone(result['child_exit_code'])
             self.assertNotIn('child', result)
             self.assertIn('Reference process present', result['reason'])
+
+
+class ReferenceIdentity(unittest.TestCase):
+    def record(self):
+        return {'Id': runner.REFERENCE_CONTAINER, 'Image': runner.REFERENCE_IMAGE,
+                'Config': {}, 'State': {'Running': True, 'Pid': 70545}}
+
+    def resolve(self, record, process=None):
+        if process is None:
+            process = {'pid': 70545, 'start_ticks': 777, 'state': 'S', 'group': 70545}
+        with (patch.object(runner, 'query', return_value=json.dumps([record])) as query,
+              patch.object(runner, 'REFERENCE_CONFIG', hashlib.sha256(b'{}').hexdigest()),
+              patch.object(runner, 'identity', return_value=process)):
+            result = runner.reference_processes()
+            query.assert_called_once_with(['docker', 'inspect', runner.REFERENCE_CONTAINER])
+            return result
+
+    def test_authorized_restart_changes_pid(self):
+        self.assertEqual(self.resolve(self.record()), {70545: 777})
+
+    def test_stopped_reference(self):
+        r = self.record();r['State'] = {'Running': False, 'Pid': 0}
+        self.assertEqual(self.resolve(r), {})
+
+    def test_changed_identity_or_configuration(self):
+        for field, value in [('Id', 'other'), ('Image', 'other'), ('Config', {'changed': True})]:
+            with self.subTest(field=field):
+                r = self.record();r[field] = value
+                with self.assertRaisesRegex(RuntimeError, 'identity/configuration changed'):
+                    self.resolve(r)
+
+    def test_invalid_state_and_missing_process(self):
+        for state in [{'Running': 1, 'Pid': 70545}, {'Running': True, 'Pid': True},
+                      {'Running': False, 'Pid': 70545}, {'Running': True, 'Pid': 0}, {}]:
+            with self.subTest(state=state), self.assertRaises(RuntimeError):
+                r = self.record();r['State'] = state;self.resolve(r)
+        for process in [{}, {'pid': 70545, 'start_ticks': 777, 'state': 'Z'}]:
+            with self.assertRaisesRegex(RuntimeError, 'disappeared'):
+                self.resolve(self.record(), process)
+
+    def test_invalid_or_oversized_observation(self):
+        for raw in ['[', '{}', '[]', '[{}, {}]', '[{}]', ' ' * (1024 * 1024 + 1)]:
+            with self.subTest(size=len(raw)), patch.object(runner, 'query', return_value=raw):
+                with self.assertRaises(RuntimeError):
+                    runner.reference_processes()
 
 
 if __name__ == '__main__':

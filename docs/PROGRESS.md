@@ -1,5 +1,22 @@
 # Isolated OpenAI reactive API increment
 
+## Original model execution and integration scope — 2026-10-03
+
+The C17/CUDA client loads the original affine4 checkpoint and executes all 48
+text layers. Its 34-token prompt produces 32 greedy IDs identical to the
+acquired TensorFold reference: load 124.666 s, prefill-to-sample 0.493 s,
+31 decode intervals in 1.394 s (22.24 token/s). The successful window restores
+TensorFold with the same configuration. This is a short smoke, with different
+capacity and timing boundaries, not matched performance or long-context quality.
+See the [receipt](benchmarks/2026-10-03/dgx-original-ar/verification.json).
+
+The owner clarifies that **MTP and vision belong to another fork**. Continue
+base-engine integration, native CUDA batching, prefill/workspace scheduling and
+shared-client binding here. The mistakenly directed cache naming work is parked
+under `evidence/dgx-cache-cli-r1/parked/`, outside the source changes. Do not
+repeat or integrate that fork's cache task here.
+
+
 ## Bounded vocabulary-row memory — 2026-10-03
 
 The C17 graph now plans head scratch and vocabulary output for an explicit

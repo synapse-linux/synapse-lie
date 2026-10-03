@@ -1,13 +1,23 @@
 # synapse-lie — Local Inference Engine
 
+The owned C17/CUDA path now executes the **original 48-layer model** on `.158`.
+The first 34-token prompt / 32-token greedy output agrees with the acquired
+TensorFold reference on every output ID. LIE measured 0.493 s prefill-to-sample
+and 22.24 token/s over the 31 inter-output intervals, excluding 124.67 s loading.
+This is one short smoke, not matched performance: context/session capacity and
+measurement boundaries differ from the reference. See the
+[original-model receipt](docs/benchmarks/2026-10-03/dgx-original-ar/verification.json).
+MTP and vision are owned by another fork; this worktree continues the base
+engine, native batching and shared-client integration.
+
 AR sessions now reserve one vocabulary row independently of prefill chunk size.
 Matched metadata-only plans for the original model save **1016622080 bytes per
 session** at chunk2048, or **5083110400 bytes at C5**. Four focused native Debug/
 ASan tests and synthetic GPU graph/session memcheck/initcheck pass, with unchanged
 logits and generated IDs. See the
 [memory receipt](docs/benchmarks/2026-10-03/dgx-logits-memory/verification.json).
-Original full-model stop/restore testing is now owner-authorized and follows
-separately; these allocation plans do not establish runtime fit or performance.
+The authorized original-model stop/restore smoke passes as described above;
+these allocation plans remain separate from measured performance.
 
 The shared generator now skips unused vocabulary heads and readbacks on
 intermediate prefill chunks. Native `.158` qualification passes six focused
@@ -24,12 +34,13 @@ accepts physical token files, plans memory without loading weights, runs bounded
 C1/concurrent AR and records exact IDs plus separate loading/prefill-to-sample/
 output timings in JSONL. Native 40/40 Debug/ASan suites and synthetic GPU
 memcheck/initcheck pass. Original metadata plans cover 128K and 258000-token
-inputs; full-model execution and performance remain unqualified.
+inputs; the short original-model smoke now passes, while long-context execution
+and matched performance remain unqualified.
 
 The optimized `dgx-spark-cuda-release` preset now passes focused native CPU,
 synthetic GPU and memcheck checks, with test assertions preserved. An original
-34-token/32-output AR reference has been acquired; LIE whole-model execution
-still awaits the prepared exclusive service window. See the
+34-token/32-output AR reference has been acquired and LIE reproduces its IDs
+in the original-model smoke above. See the
 [Release/reference receipt](docs/benchmarks/2026-10-03/dgx-release-reference/verification.json).
 
 The [benchmark reporter](docs/CUDA-BENCH.md#offline-reports-and-figures) now reads
@@ -43,28 +54,27 @@ prefill, position-keyed sampling and output credits to the asynchronous CUDA
 session. Two requests share one I/O worker with independent cancellation and
 held-output pressure. Native Debug/ASan suites pass 39/39; synthetic GPU
 composition, memcheck and initcheck pass. No inference thread is added. Original
-model generation, the threaded worker/HTTP binding and measured performance
-remain in progress.
+threaded worker/HTTP binding and matched performance remain in progress.
 
 The [shared C17 sampler](docs/SAMPLING.md) now implements position-keyed
 top-k/top-p/Gumbel choices and prompt-derived seeds. On `.158`, 436 reference
 choice vectors, 128 uniform bit patterns and 22 prompt seeds agree with the
 pinned TensorFold host rule; native Debug and ASan/UBSan suites pass 37/37.
 It adds no advancing RNG state, inference thread or per-choice allocation.
-Production CUDA generation and matched model performance remain work.
+Production client binding and matched model performance remain work.
 
 The [shared C17 CUDA Qwen session](docs/CUDA-QWEN-SESSION.md) now binds the exact
 weight store, graph/state, sparse PLE reads and asynchronous logits completion
 outside HTTP. Two sessions share one bounded I/O worker with independent
 cancellation. Native Debug/ASan suites and the complete synthetic GPU fixture,
 including memcheck/initcheck, pass. The shared generator now connects sampling and output credits; production
-worker dispatch and original-model generation/performance remain in progress.
+worker dispatch and matched original-model performance remain in progress.
 
 The [C17 staged CUDA text graph](docs/CUDA-QWEN-GRAPH.md) now connects embedding,
 PLE, complete linear/attention layers and the final vocabulary head with shared
 workspace and explicit state completion. A complete synthetic GPU checkpoint
 passes PP/TG, asynchronous PLE and exact discard/recovery checks. Original
-whole-model generation and matched throughput qualification remain in progress.
+whole-model smoke passes; matched throughput qualification remains in progress.
 
 The reusable [C17 CUDA completion bridge](docs/CUDA-COMPLETION.md) now supplies
 reactor notifications with error observation and checked callback retirement.

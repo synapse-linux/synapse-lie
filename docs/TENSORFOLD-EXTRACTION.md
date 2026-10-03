@@ -1,12 +1,24 @@
 # TensorFold execution path to extract for LIE on DGX Spark
 
 Status: **C17 weight ownership, numerical text stages and shared CUDA session
-qualified; shared generation and physical-token benchmark added; original
-full-model generation and matched performance pending**.
+qualified; shared generation and physical-token benchmark execute the original
+model; 32-token greedy reference smoke passes; matched performance pending**.
 Date: 2026-10-03.
 Worktree: `feature/dgx-spark`, based on
 the qualified AMD checkpoint `07427b1`. The owner's target is the same checkpoint
 and comparable performance on `.158`, preserving the shared C17 reactive engine.
+
+## Current integration scope — 2026-10-03
+
+The original 48-layer text path executes without Python/PyTorch model forwarding.
+The [first whole-model smoke](benchmarks/2026-10-03/dgx-original-ar/verification.json)
+reproduces all 32 acquired-reference output IDs. Its 22.24 inter-output token/s
+is a single short observation, not a matched speedup or the final target.
+The owner assigns **MTP and vision to another fork**. This worktree owns base
+CUDA execution, native multisequence batching, shared workspace/reactive
+scheduling, client binding and whole-model performance qualification. Integrate
+those paths as complete working increments, using focused regression checks
+plus original-model measurements rather than a new campaign per small component.
 
 ## Exact reference, including the existing server
 
@@ -36,9 +48,10 @@ baseline. Never update the running reference as part of an LIE comparison.
 The existing `qwen38-flash-next-tf` container has served on **port 8000** since
 2026-09-30T21:08:15Z. Read-only inspection found GB10, ARM64, NVIDIA driver
 580.178.04, host CUDA compiler 13.0.88 under `/usr/local/cuda/bin` (not in PATH),
-and approximately 103 GiB attributed to its GPU process. The process was not
-stopped, restarted, reconfigured, or sent inference requests. This is an occupied
-reference server, not an idle test lease.
+and approximately 103 GiB attributed to its GPU process. That initial observation did not mutate the service. Subsequently, the owner
+authorized stopping TensorFold for experiments on the dedicated `.158`. The
+original-model smoke stopped and restored the same pinned container with its
+configuration preserved; its new PID/start identity is recorded in the receipt.
 
 Observed settings: five slots, 262144 prompt/reply tokens, int8 KV, six MTP drafts,
 confidence 0.60, PLE from SSD, vision and thinking enabled, temperature 1.0,

@@ -7,8 +7,8 @@ physical token IDs. It does not tokenize text, apply a chat template or call
 HTTP. The existing AMD/Gufo build retains its existing CLI and report schema.
 
 This is an experimental AR driver. Synthetic C1/C2 GPU execution and native
-CPU ownership/parser tests are qualified; original whole-model execution and
-matched performance remain pending. MTP, vision and native GPU batching are not
+CPU ownership/parser tests are qualified. The [first original-model AR smoke](benchmarks/2026-10-03/dgx-original-ar/verification.json)
+passes with all 32 reference IDs; matched performance remains pending. MTP, vision and native GPU batching are not
 enabled. Concurrent requests have independent streams/workspaces and share one
 bounded I/O worker. The CLI creates no inference thread.
 

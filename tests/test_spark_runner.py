@@ -38,6 +38,7 @@ class RunnerTests(unittest.TestCase):
         with patch.object(sys, 'argv', argv), patch.object(runner.os, 'uname', return_value=uname), \
                 patch.dict(os.environ, SSH_CONNECTION='127.0.0.1 1234 192.168.5.158 22'), \
                 patch.object(runner, 'sensors', return_value=[]), \
+                patch.object(runner, 'reference_processes', return_value={}), \
                 patch.object(runner, 'observe', side_effect=observations, return_value=normal), \
                 contextlib.redirect_stdout(io.StringIO()):
             result = runner.main(lease_fd=lease_fd)

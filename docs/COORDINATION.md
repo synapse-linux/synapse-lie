@@ -1,5 +1,18 @@
 # DS4 / synapse-lie coordination
 
+## Authorized original-model window completed — 2026-10-03
+
+The pinned TensorFold container was stopped for the original LIE text AR smoke
+and restored healthy with Config/HostConfig/Mounts/Image/Id unchanged. Window
+and model exit codes are zero. All 32 generated IDs match the acquired reference.
+The old reference PID2423815/start49904449 has been replaced by
+PID70545/start69629084. The supervisor now resolves the pinned container's live
+identity under the lease, verifying container/image/config before admitting it;
+subsequent observations still reject foreign processes and unexpected restarts.
+No main/Q2 ACK or additional stop/start permission is required on dedicated `.158`.
+See the [original-model receipt](benchmarks/2026-10-03/dgx-original-ar/verification.json).
+
+
 ## Dedicated Spark memory checks and service authorization — 2026-10-03
 
 All 24 native memory-qualification arms pass under the own EX|NB lease and fresh
