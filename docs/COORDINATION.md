@@ -1,5 +1,24 @@
 # DS4 / synapse-lie coordination
 
+## Complete upstream TensorFold baseline — 2026-10-03
+
+The dedicated .158 assignment and existing pinned-container stop/restore
+authorization admit the complete imported path and native Python-embedding
+Debug/ASan/Release qualification. The owner prioritizes complete unchanged path
+baseline before conversion. Both original8K/C1 arms and the corrected controller
+exit0, with all12 greedy sequences matching32 qualified IDs. The initial
+snapshot-only mount attempt exits1/controller125 and is retained, with reference
+restoration; the corrected model repository mount is read-only.
+
+TensorFold returns healthy/idle, PID350162/start71932520, with full Config/
+HostConfig/Image/Id and canonical mounts preserved. At1791023220024625859 ns,
+final postflight verifies140 recorded identities absent,1110 immutable source
+files, the same lease free and58 collected files by hash. GPU/platform peaks
+70/81.3C. Private sources, builds, caches and evidence remain persistent. No
+dependency installation, tuning, deployment, .157 action, publication or
+inter-thread ACK. This qualifies an in-process delegated baseline, not the
+completed C17/reactive port; see [complete values and limits](TENSORFOLD-PATH.md).
+
 ## HC decode fusion window — 2026-10-03
 
 The dedicated .158 assignment and existing pinned-container stop/restore

@@ -1,5 +1,33 @@
 # Isolated OpenAI reactive API increment
 
+## Complete TensorFold path before conversion — 2026-10-03
+
+The owner explicitly requests importing and testing the complete path before
+reordering it. Incremental numerical rewrites are paused. The independent
+official import contains all362 original source/license/project files and
+applies the recorded eight recipe patches, yielding373 hashed files. The
+separate opt-in C17 entry embeds that full engine; the unchanged GPU kernels,
+packing, native batching, scheduler, PLE SSD pipeline and sampler remain
+upstream-owned. This delegation does not complete C17 model/reactive ownership.
+
+Native Debug, Release and ASan/UBSan builds each pass two focused CPU CTests,
+including14 CLI refusals. Process-lifetime interpreter/daemon ownership and
+the embedded fixture's disabled leak detection are explicit. The original-model
+direct-Python/C17-entry comparison completes with all12 sequences matching32
+reference IDs. At8K/C1, five measured trials after one warmup give medians
+2575.953/34.419 and2569.499/34.328 token/s. Observed differences of−0.25%/−0.26%
+have overlapping ranges; the unchanged full path retains this baseline. First
+startup includes cold JIT and is not comparable to the warmed second startup.
+Internal timing excludes outer C argument/JSON transfers.
+
+All corrected model/window exits0; initial import-root and snapshot bind-mount
+failures remain preserved. The pinned reference returns healthy/idle and
+unchanged. Final postflight verifies140 recorded identities absent,1110 source
+files unchanged, the same lease free and58 collected files by hash. GPU/platform
+peaks70/81.3C. See [all values, chart and limits](TENSORFOLD-PATH.md).
+Long-context/concurrency, final C17/reactive ownership and shared-client binding
+remain open; MTP/vision custom implementation remains with the other fork.
+
 ## HC decode fusion in the complete engine — 2026-10-03
 
 The C17-owned dispatch now uses three kernels for eligible decode rows≤16,

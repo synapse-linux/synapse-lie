@@ -1,5 +1,15 @@
 # synapse-lie — Local Inference Engine
 
+The current TensorFold work now prioritizes the **complete unchanged engine
+path before conversion**, as requested by the owner. A separate opt-in
+`LIE_TENSORFOLD_PATH` composition embeds all independently fetched upstream
+sources with the reference recipe's eight patches behind a small C17 benchmark
+entry. Native Debug/Release/ASan boundary tests pass. At original8K/C1, direct
+Python and C17-entry medians are **2575.95/34.42** and **2569.50/34.33 token/s**
+(prefill/decode); all12 sequences match32 reference IDs. The complete path
+preserves this baseline. This is explicitly upstream delegation, not the
+completed autonomous C17 port. See [all values, graph and limits](docs/TENSORFOLD-PATH.md).
+
 The owned C17/CUDA engine executes all48 original text layers and now ports the
 three-kernel small-row HC decode path. All41 native arms pass, and all13 complete
 8K/C1 sequences match32 reference IDs. Five measured trials per arm give medians

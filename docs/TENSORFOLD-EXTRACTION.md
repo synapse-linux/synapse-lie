@@ -1,5 +1,13 @@
 # TensorFold execution path to extract for LIE on DGX Spark
 
+Current owner-directed order: import and test the **complete unchanged upstream
+path before further conversion or reordering**. The separate experimental
+`LIE_TENSORFOLD_PATH` build imports the entire pinned source tree and the
+reference recipe's eight patches; a small in-process C17 entry delegates to the
+original engine for the performance baseline. It is not a completed C17 port
+or production HTTP/reactive binding. See [source, API and test scope](TENSORFOLD-PATH.md).
+The qualified owned C17/CUDA work below remains a separate implementation.
+
 Status: **C17 weight ownership, numerical text stages and shared CUDA session
 qualified; shared generation and physical-token benchmark execute the original
 model; 32-token greedy reference smoke passes; matched performance pending**.

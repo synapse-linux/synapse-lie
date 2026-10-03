@@ -6,6 +6,16 @@ inference before completing that reimplementation. This supersedes the previous
 blanket exclusion of an in-process adapter, not the owned-backend objective.
 Historical source, failed checks and qualification receipts remain unchanged.
 
+For TensorFold, the owner subsequently directs **complete unchanged path
+import and performance baseline before conversion or reordering**. The explicit
+`LIE_TENSORFOLD_PATH` experimental build follows that order: all upstream sources
+and the eight reference recipe patches, in-process Python embedding through a
+small C17 benchmark API. It preserves the original inference scheduler and
+numerical path for measurement. It is delegation, has process-lifetime daemon
+ownership, and does not replace the production generation/state/reactive API.
+The [baseline contract](TENSORFOLD-PATH.md) records these limits; final shared
+C17 ownership and reactive scheduling remain acceptance requirements.
+
 A C ABI over Gufo Model/Session is still delegation, not reimplementation. It is
 acceptable as an **explicit transitional implementation**, not something to
 rename and claim as an owned backend. Do not require a big-bang rewrite before
