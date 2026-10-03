@@ -1,5 +1,40 @@
 # Isolated OpenAI reactive API increment
 
+## Shared C17 CUDA Qwen session — 2026-10-03
+
+The [session owner](CUDA-QWEN-SESSION.md) now binds one exact resident store to
+its own graph/state, pinned staging and completion bridge. It admits all PLE
+queue slots before mutation, submits reads before graph dispatch and advances
+one bounded stage without a normal GPU/I/O wait or per-window allocation.
+Graph status and asynchronous last-row logits use separate completion stages.
+READY permits explicit whole-window acceptance/discard; sampled/output tokens
+are not yet part of this contract. Shared I/O now supports named-ticket taking,
+so one session cannot consume another's results or notification ownership.
+
+**36/36 native Debug and ASan/UBSan CTests** pass with leak detection, including
+**26 injected runtime boundaries** in the deferred owner fixture. The real GPU
+fixture passes **47 managed windows** and **12 direct full-head comparisons**
+across PP/TG 1/7/33-row cases. Two sessions share one I/O worker, reverse result
+consumption and cancel independently; queue pressure refuses a third session
+before mutation. An injected sparse-read error forbids acceptance and preserves
+the accepted frontier. CUDA memcheck/initcheck report zero errors with identical
+42 emitted window records; the other five windows are assertion/footer checks.
+
+The [receipt](benchmarks/2026-10-03/dgx-session/verification.json) verifies
+**11/11 attempts**, two source capsules and **50 collected files**. Production
+code and the compiled CPU fixture are identical between capsules; only the GPU
+direct control's n-gram head count changes before GPU qualification. Postflight
+at **2026-10-03 01:13:49.716328386 UTC** finds all 22 owned identities absent and
+the same lease free. Reference identity and model metadata/shard stats are
+unchanged. GPU/platform peaks are 46/60.8 C; minimum sampled MemAvailable is
+12809105408 bytes. No original checkpoint payload is read in this increment.
+
+The session adds no inference/completion thread. Each session still has separate
+scratch and a stream; interleaving is not native GPU batching or a throughput
+result. Next: keyed sampling, tokenizer, asynchronous model/core integration and
+committed output. Original full-model generation, MTP, vision, CUDA RAM/optional
+SSD state, long-context qualification and matched performance remain required.
+
 ## Shared C17 CUDA completion notifications — 2026-10-03
 
 The model-independent [completion bridge](CUDA-COMPLETION.md) now records a

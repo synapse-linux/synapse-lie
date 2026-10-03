@@ -1,5 +1,15 @@
 # C17 prefix state and RAM cache
 
+The [shared CUDA Qwen session](CUDA-QWEN-SESSION.md) constructs state from the
+exact borrowed weight store's immutable catalogue and forbids external state
+attachment. It owns graph, state, sparse staging and completion together. PLE
+jobs and GPU consumers retain their loans through cancellation or failure;
+READY follows both status and host-logit completion. Resolution accepts or
+discards the entire input window. The accepted position is an absorbed-input
+frontier, separate from the next sampled token and committed client output.
+I/O/CUDA errors poison the session; checked close retains live resources.
+In-process store binding adds no portable identity or CUDA RAM/SSD serialization.
+
 The [CUDA completion bridge](CUDA-COMPLETION.md) owns notification/event
 resources only. A notice or timer tick never advances state or releases a loan;
 the creator queries actual device completion and handles failure. READY does
@@ -13,8 +23,8 @@ propagates status through the full text graph and seals after the head. Residual
 working storage and logits are temporary, outside accepted state. PLE tail and
 recurrent/conv candidates use the private bank; cache writes append. READY plus
 zero status permits output consumption, then graph retirement releases its hold
-for explicit whole-window acceptance. Attachment checks geometry, not checkpoint
-identity; the model/session facade must bind identity. Reused scratch does not
+for explicit whole-window acceptance. Direct graph attachment checks geometry;
+the shared session supplies the exact in-process store binding. Reused scratch does not
 preserve MTP replay intermediates or add a portable RAM/SSD snapshot format.
 
 The [CUDA text-session owner](CUDA-QWEN-STATE.md) now keeps recurrent/conv/PLE

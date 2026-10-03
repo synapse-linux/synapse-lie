@@ -31,6 +31,7 @@ typedef struct {
 } lie_io_result;
 typedef struct {
     size_t storage_bytes;
+    size_t argument_bytes;
     uint32_t capacity,queued,running,ready,borrowed,stopping,worker_done;
     uint64_t submitted,invoked,completed,cancelled;
 } lie_io_state;
@@ -45,6 +46,11 @@ lie_io_status lie_io_create(const lie_io_options *,lie_io **);
  * A full queue returns WOULD_BLOCK. Tickets cannot wrap or match a reused slot. */
 lie_io_status lie_io_submit(lie_io *,lie_io_run,const void *,size_t,lie_io_ticket *);
 lie_io_status lie_io_take(lie_io *,lie_io_result *);
+/* Claim only this ticket, leaving other READY slots untouched. Queued/running
+ * returns WOULD_BLOCK, already borrowed returns BUSY, stale returns INVALID.
+ * The shared reactor drains the queue FD once, then inspects every session;
+ * taking one named result does not drain notifications for other consumers. */
+lie_io_status lie_io_take_ticket(lie_io *,lie_io_ticket,lie_io_result *);
 /* Release only after all uses, including asynchronous H2D transfers, complete.
  * Merely taking a result does not return capacity. */
 lie_io_status lie_io_release(lie_io *,lie_io_ticket);
@@ -61,6 +67,7 @@ int lie_io_task_cancelled(const lie_io_task *);
  * BEFORE inspecting results/state. Notifications coalesce; no periodic polling.
  * Worker exit also notifies, allowing nonblocking stopped-state observation. */
 int lie_io_fd(const lie_io *);
+int lie_io_is_owner(const lie_io *);
 lie_io_status lie_io_drain(lie_io *);
 /* Creator-only teardown after stop, worker_done and release of EVERY result.
  * Otherwise BUSY with no mutation. Joins only after the worker signals retirement;

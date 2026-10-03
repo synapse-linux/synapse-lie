@@ -52,6 +52,7 @@ static void *other(void *arg) {
     foreign *f=arg;lie_io *q=f->q;request r={0};lie_io_ticket t;lie_io_result out;
     assert(lie_io_submit(q,run,&r,sizeof(r),&t)==LIE_IO_WRONG_OWNER);
     assert(lie_io_take(q,&out)==LIE_IO_WRONG_OWNER && lie_io_release(q,f->t)==LIE_IO_WRONG_OWNER);
+    assert(lie_io_take_ticket(q,f->t,&out)==LIE_IO_WRONG_OWNER);
     assert(lie_io_drain(q)==LIE_IO_WRONG_OWNER && lie_io_close(&q)==LIE_IO_WRONG_OWNER && q==f->q);
     assert(snapshot(q).running==1);assert(lie_io_cancel(q,f->t)==LIE_IO_OK);return NULL;
 }
@@ -99,6 +100,18 @@ int main(void) {
     assert(ra.invoked && ra.cancelled && ra.status==LIE_BACKEND_FAILED && !strcmp(ra.error.message,"Injected I/O failure"));
     assert(rb.cancelled && !rb.invoked && rb.status==LIE_CANCELLED && g.calls==1);
     assert(lie_io_release(q,ta)==LIE_IO_OK && lie_io_release(q,tb)==LIE_IO_OK && lie_io_close(&q)==LIE_IO_OK);gate_close(&g);
+
+    q=create(2);gate_init(&g);a=(request){&g,13,LIE_OK};b=(request){NULL,14,LIE_OK};
+    assert(snapshot(q).argument_bytes==sizeof(request));
+    assert(lie_io_submit(q,run,&a,sizeof(a),&ta)==LIE_IO_OK);gate_started(&g);
+    assert(lie_io_submit(q,run,&b,sizeof(b),&tb)==LIE_IO_OK);
+    assert(lie_io_take_ticket(q,tb,&rb)==LIE_IO_WOULD_BLOCK);gate_open(&g);
+    for(;;) { assert(lie_io_drain(q)==LIE_IO_OK);if(snapshot(q).ready==2)break;readable(lie_io_fd(q)); }
+    assert(lie_io_take_ticket(q,tb,&rb)==LIE_IO_OK && rb.ticket.generation==tb.generation && ((const request*)rb.arguments)->value==114);
+    assert(lie_io_take_ticket(q,tb,&ra)==LIE_IO_BUSY && snapshot(q).ready==1);
+    ra=take(q);assert(ra.ticket.generation==ta.generation && ((const request*)ra.arguments)->value==113);
+    assert(lie_io_release(q,tb)==LIE_IO_OK && lie_io_take_ticket(q,tb,&rb)==LIE_IO_INVALID);
+    assert(lie_io_release(q,ta)==LIE_IO_OK && lie_io_stop(q)==LIE_IO_OK);done(q);assert(lie_io_close(&q)==LIE_IO_OK);gate_close(&g);
 
     q=create(1);alloc=allocations;spawn=creates;
     for(unsigned i=0;i<2048;++i) {

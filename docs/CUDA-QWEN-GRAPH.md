@@ -45,8 +45,10 @@ working storage to be reused after the previous stage's final consumer/check.
 It validates geometry, capacity, KV representation and current row count,
 without submitting GPU work. Mode 0 selects TG, mode 1 PP. `last_only` restricts
 the head to the final row; decoder layers still process the entire window.
-Only text RoPE is admitted (`rope_axes=0`). Attachment checks geometry, not
-checkpoint identity; the future model/session facade must bind that identity.
+Only text RoPE is admitted (`rope_axes=0`). Direct attachment checks geometry,
+not checkpoint identity. The [shared session](CUDA-QWEN-SESSION.md) now creates
+state and graph from the exact same store; portable checkpoint identity remains
+separate work.
 
 Each `step` submits one ordered stage without allocation or a GPU wait:
 
@@ -150,9 +152,12 @@ whole-graph result, BF16 whole-graph numerical qualification, model fit or
 throughput result follows from it. Earlier original component and long-context
 selector checks retain their own narrower scopes.
 
-Next is a model/session facade binding checkpoint identity and connecting
-bounded PLE scheduling, the completion bridge, cancellation,
-tokenizer/sampling and committed output to the shared reactor/core. Executor
+The [shared session owner](CUDA-QWEN-SESSION.md) now binds one exact weight
+store, graph/state, bounded PLE reads and completion/readback. It advances the
+graph without normal stream waits and accepts/discards whole windows. Its
+synthetic GPU qualification includes 12 bitwise comparisons against direct
+full-head graph execution. Next are tokenizer/sampling, portable checkpoint
+identity and committed output through the production shared reactor/core. Executor
 ABI 2 still promises completed calls; enqueue cannot satisfy that promise.
 Native multi-sequence batching, MTP saved intermediates and accepted-prefix
 replay, vision, RAM prefix reuse and optional SSD state persistence remain open.

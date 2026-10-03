@@ -1,5 +1,25 @@
 # DS4 / synapse-lie coordination
 
+## DGX Spark shared-session window completed — 2026-10-03
+
+The owner's exclusive `.158` assignment applies to this worktree; no main/Q2
+ACK or inter-thread communication is required. Each of the 11 native attempts
+independently acquires the own EX|NB lease and fresh preflight, and all pass.
+Debug/ASan suites pass 36/36. The synthetic session's 47 managed windows and 12
+direct graph controls also pass CUDA memcheck/initcheck. No original checkpoint
+payload is read or actual GPU context fault induced.
+
+At **2026-10-03 01:13:49.716328386 UTC**, postflight verifies all 22 recorded
+owned identities absent, both 282-file source capsules unchanged, the same lease
+free and 50 collected files by hash. Production code is identical across
+capsules; only the GPU direct-control fixture changes before its first run.
+Reference identity and checkpoint metadata/shard stats remain unchanged.
+GPU/platform peaks are 46/60.8 C; minimum sampled MemAvailable is 12809105408
+bytes. ACPI, reference coexistence and 2048/4096/8192 MiB admission estimates
+retain their limitations. No `.157` work, foreign termination, installation,
+tuning, deployment or publication occurs. See the
+[session receipt](benchmarks/2026-10-03/dgx-session/verification.json).
+
 ## DGX Spark completion-notification window completed — 2026-10-03
 
 Under the dedicated `.158` assignment, all 25 native attempts independently

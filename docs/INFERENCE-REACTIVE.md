@@ -153,6 +153,19 @@ retirement receipts are in [REACTIVE-INFERENCE-RESULT.md](REACTIVE-INFERENCE-RES
 
 ## Implementation audit: how far the reactive flow reaches
 
+The [shared C17 CUDA session](CUDA-QWEN-SESSION.md) now combines bounded graph
+advancement, PLE scheduling, completion/error observation and asynchronous
+host-logit readback under one owner. All current-window sparse reads are
+submitted before graph work; the owner yields on I/O/device dependencies and
+retains buffers through cancellation. Two sessions share one I/O worker and
+consume only their own tickets. They have separate streams and graph scratch;
+this is interleaving, not native GPU batching. No session/inference/completion
+thread or normal per-window wait/allocation is added. The synthetic GPU fixture
+validates lifetimes and exact final-row equality, not faster C1/concurrent
+inference. Next-chunk read-ahead, keyed sampling, output credits and production
+core dispatch remain integration work. Full-vocabulary readback, two completion
+stages, notification overhead and per-session memory cost must be measured.
+
 The reusable [CUDA completion bridge](CUDA-COMPLETION.md) now connects a stream
 to poll/epoll notice and watchdog FDs. A CUDA host function only signals the
 generic C17 wake component; the creator observes the event. The timer covers
@@ -188,8 +201,9 @@ eventfd completion for sparse PLE reads. One I/O worker serves a fixed-capacity
 queue; it is not a new inference worker per request. Cancel/stop preserve loans,
 including results borrowed by an H2D consumer. Barrier fixtures show that the
 creator continues while a read is blocked, and original-row/staging checks pass.
-Production model scheduling still must connect this read-ahead with its GPU
-work; no measured model overlap or throughput gain follows from the fixture.
+The shared session connects current-window reads with its GPU work; next-chunk
+read-ahead and production core scheduling remain work. No measured model
+overlap or throughput gain follows from the fixture.
 
 The DGX path now has [cross-layer device guards](CUDA-LAYER-GUARDS.md): a linear
 or attention layer can consume the preceding layer's outcome on its CUDA stream,
@@ -202,8 +216,8 @@ status-scan overhead has not yet been measured in full-model throughput.
 On the separate DGX Spark port, the [C17 CUDA weight owner](CUDA-MODEL-WEIGHTS.md)
 now supplies bounded initialization and consumer pins independent of HTTP.
 Loading uses blocking transfer drains; it is outside steady-state inference.
-Pins prevent early resource retirement, but the session owner must still connect
-them to device/I/O completion and cancellation. This change adds no inference
+Pins prevent early resource retirement; the shared session now connects them
+to device/I/O completion and cancellation. This change adds no inference
 thread and establishes no reactive throughput improvement. The measured `.157`
 results below retain their original adapter/batching scope.
 

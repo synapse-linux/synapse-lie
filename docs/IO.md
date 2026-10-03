@@ -27,10 +27,20 @@ returns capacity only after every consumer has finished, including asynchronous
 host-to-device transfers. Old or foreign tickets cannot release a reused slot.
 
 The creator drains the borrowed eventfd **before** inspecting results and state,
-then takes available results until `WOULD_BLOCK` or `CLOSED`. Notifications
-coalesce; worker exit also notifies. No periodic polling is required in a client.
+then takes available results until `WOULD_BLOCK` or `CLOSED`. Alternatively,
+`lie_io_take_ticket` takes only a named ready result, preserving other sessions'
+results. Queued/running returns `WOULD_BLOCK`, borrowed returns `BUSY`, and stale,
+foreign or released tickets return `INVALID`. It never drains the FD or changes
+FIFO worker execution. A shared reactor drains once then inspects **every**
+interested session, even if another session already consumed its own results.
+Notifications coalesce; worker exit also notifies. No periodic polling is required in a client.
 Calls use a short mutex, and the worker runs the callback outside that mutex.
 This is bounded asynchronous dispatch, not a lock-free queue.
+
+`lie_io_is_owner` tests creator ownership without mutating the queue. Snapshot
+`argument_bytes` reports the configured per-slot descriptor capacity, allowing
+session compatibility checks before mutation. As with other borrowed getters,
+the queue must remain alive during the call.
 
 ## Cancellation and retirement
 
@@ -116,11 +126,14 @@ retains the I/O result and state hold until device consumption completes. One
 I/O worker serves all windows. The fixture checks those lifetimes with explicit
 GPU drains; it does not measure overlap or implement the production reactor.
 
-The reusable [CUDA completion bridge](CUDA-COMPLETION.md) now supplies device
-notice/error observation beside this I/O queue's completion FD. The synthetic
-graph waits on device FDs before releasing its I/O loan. The shared model/session
-owner still needs production read-ahead scheduling, reactor integration and
-committed output.
+The reusable [CUDA completion bridge](CUDA-COMPLETION.md) supplies device
+notice/error observation beside this I/O queue's completion FD. The
+[shared Qwen session](CUDA-QWEN-SESSION.md) now submits every current-window PLE
+read before graph stages and retains its result through GPU consumption. Two
+sessions interleave on one queue and consume only their own tickets. Its native
+36/36 Debug/ASan suites cover the new named-ticket API; CUDA memcheck/initcheck
+also cover session cancellation, admission pressure and an injected read error.
+Next-chunk read-ahead, production core dispatch and committed output remain work.
 Full sampling, MTP, vision, RAM/optional SSD state, long-context quality and
 matched C1/concurrent performance remain part of the port. The existing executor
 ABI 2 still promises completed calls; queue submission is not such an outcome

@@ -1,7 +1,8 @@
 # TensorFold execution path to extract for LIE on DGX Spark
 
-Status: **source audit, C17 weight input and qualified GB10 affine32 operators;
-no CUDA model executor or performance result yet**. Date: 2026-10-02.
+Status: **C17 weight ownership, numerical text stages and shared CUDA session
+qualified; original full-model generation and matched performance pending**.
+Date: 2026-10-03.
 Worktree: `feature/dgx-spark`, based on
 the qualified AMD checkpoint `07427b1`. The owner's target is the same checkpoint
 and comparable performance on `.158`, preserving the shared C17 reactive engine.
@@ -277,8 +278,8 @@ pins and drained failure retirement. Selected original groups compare byte-exact
 and the complete original linear layer runs through the shared store in PP/TG.
 The metadata plan declares 78721167360 resident packed weight bytes, excluding
 the 32000153600-byte disk table, MTP/vision and all session/runtime overhead.
-This advances model ownership but does not yet integrate a complete session,
-asynchronous PLE I/O, sampling or the comparative performance matrix.
+This advances model ownership; session composition is described below. Sampling
+and the comparative performance matrix remain pending.
 
 [Cross-layer device guards](CUDA-LAYER-GUARDS.md) now connect incoming status
 through DeltaNet and complete linear/attention layers without a CPU wait.
@@ -299,8 +300,8 @@ The [staged C17 text graph](CUDA-QWEN-GRAPH.md) now composes embedding, PLE,
 decoder layers and head with reusable scratch and explicit completion. A full
 synthetic GPU checkpoint passes PP/TG, asynchronous sparse reads, cancellation
 and exact discard/recovery. This establishes neither original-model generation
-nor measured overlap/throughput. Checkpoint-bound model/session integration,
-reactor completion, tokenizer/sampling and committed output remain required.
+nor measured overlap/throughput. The subsequent shared session composes these
+resources; tokenizer/sampling and committed output remain required.
 Attention still uses full-window scratch, small-row HC is unfused, and shared
 scratch does not preserve MTP replay intermediates; those are explicit remaining
 performance/feature differences, together with native batching and capture.
@@ -310,6 +311,16 @@ notice/watchdog FDs and owner-side CUDA event/error observation. The synthetic
 graph now waits on those FDs, with callback storage drained before stream
 destruction. Production model/core scheduling, sampling and output integration
 remain required; no original-model throughput gain is established by this step.
+
+The [shared C17 Qwen session](CUDA-QWEN-SESSION.md) now constructs graph/state
+from one exact weight store, admits bounded current-window PLE reads and advances
+GPU stages without normal waits or allocations. It returns host last-row logits
+after explicit completion/readback, then accepts or discards the input window.
+Two sessions interleave on one I/O worker with independent cancellation; this is
+not native GPU batching. The 47-window synthetic GPU fixture and 12 direct graph
+comparisons pass memcheck/initcheck. Original-model generation, keyed sampling,
+production core output/credit integration, portable checkpoint identity and the
+recipe's next-chunk read-ahead remain work. No performance parity is claimed.
 
 1. **Same-format input and numerical primitive**: bounded C17 Safetensors/model
    metadata and affine32 loader/packing; C CUDA boundary; one raw-pointer qmm

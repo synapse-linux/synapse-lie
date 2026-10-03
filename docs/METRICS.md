@@ -1,5 +1,15 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The [shared CUDA session](CUDA-QWEN-SESSION.md) reports phase/outcome, generation,
+absorbed-input position, candidate rows, cancellation and pending/borrowed I/O.
+Its saturating source/staging byte counters accumulate successful uncancelled
+read results across windows, including subsequently discarded windows. They
+exclude failed partial reads and do not measure physical SSD traffic. Session
+plans total owned graph/state/host/pinned storage; shared weights, queue/worker,
+external consumers and runtime overhead are excluded. Two interleaved sessions
+and synthetic correctness windows are not native batch counts or performance.
+No sampling, committed-token, prefill/decode timing or overlap metric is added.
+
 The [completion bridge](CUDA-COMPLETION.md) reports phase, generation, completed
 events, owner queries, drained notices and watchdog ticks. Notices can coalesce
 or arrive after numerical retirement; they do not count tokens or GPU jobs.
@@ -23,7 +33,7 @@ accounting fields, not generated tokens or model-performance evidence. Plans
 through 1M context exclude weights/scratch/runtime and are not memory-fit tests.
 
 The [I/O snapshot](IO.md) reports queued/running/ready/borrowed slots, requested
-queue heap bytes, submitted jobs, invoked callbacks, completed jobs and first
+queue heap bytes, descriptor-byte capacity, submitted jobs, invoked callbacks, completed jobs and first
 cancellation latches. Completed includes skipped queued jobs; cancellation does
 not mask the callback status. These are I/O work counters, not tokens, model
 latency or GPU occupancy. Heap bytes exclude the worker stack, kernel resources

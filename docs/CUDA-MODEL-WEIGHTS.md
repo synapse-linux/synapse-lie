@@ -36,8 +36,9 @@ One or more explicit consumer pins prevent load, unload and close. A pin also
 permits immutable typed weight loans. The caller releases its pin only after
 every consuming stream/event has completed, including cancelled or failed work.
 Graphs borrow pointers and do not own allocations. Pin bookkeeping creates no
-device completion guarantee on its own; the future session owner must enforce
-the completion contract. Partial residency supports preparation and bounded
+device completion guarantee on its own; the consuming owner must enforce
+the completion contract. The [shared session](CUDA-QWEN-SESSION.md) does so for
+its graph/I/O/readback consumers. Partial residency supports preparation and bounded
 qualification; `ready` means all text-backbone groups are resident, not that a
 complete model executor, tokenizer, MTP or vision is available.
 
@@ -105,8 +106,12 @@ GPU checkpoint passes; original full-model generation remains pending. The
 additive catalogue getter returns an immutable host metadata loan until store
 close, without requiring a device-allocation pin.
 
-Remaining integration: checkpoint-bound model/session ownership, core use of
-the [completion bridge](CUDA-COMPLETION.md), production PLE read-ahead,
-tokenizer/sampling, MTP, vision,
+The [shared session owner](CUDA-QWEN-SESSION.md) now pins this exact store and
+constructs its graph/state from the same immutable catalogue. It retains the
+pin through I/O/GPU completion and checked close, including partial failures.
+Catalogue/index lifetime remains the caller's responsibility.
+
+Remaining integration: production core dispatch, portable checkpoint identity,
+next-chunk PLE read-ahead, tokenizer/sampling, MTP, vision,
 RAM/optional SSD model state and matched quality/context/performance tests.
 This loading boundary does not alter executor ABI 2's completed-call semantics.

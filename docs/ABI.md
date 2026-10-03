@@ -1,5 +1,15 @@
 # Experimental transitional execution ABI 2
 
+The [shared CUDA Qwen session](CUDA-QWEN-SESSION.md) adds opaque C17 ownership,
+budget planning, begin/advance tickets, explicit readiness phases, borrowed
+completion FDs and READY-only immutable host logits. Whole-window acceptance
+remains explicit and counts absorbed inputs, not published outputs. Its exact
+in-process weight-store binding is not a portable checkpoint identity. The
+shared I/O API adds creator-only `lie_io_take_ticket`, `lie_io_is_owner` and
+descriptor capacity in `lie_io_state.argument_bytes`; static consumers rebuild
+for that snapshot layout. Graph metadata size is available for session budgeting.
+These internal APIs do not alter executor ABI 2 or add a complete CUDA provider.
+
 The [C17 completion bridge](CUDA-COMPLETION.md) adds creator/device-owned stream
 observation, monotonic tickets, borrowed notice/watchdog FDs and explicit READY
 retirement. Its generic wake component contains no model or CUDA types. Arm is

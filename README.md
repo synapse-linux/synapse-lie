@@ -1,5 +1,12 @@
 # synapse-lie — Local Inference Engine
 
+The [shared C17 CUDA Qwen session](docs/CUDA-QWEN-SESSION.md) now binds the exact
+weight store, graph/state, sparse PLE reads and asynchronous logits completion
+outside HTTP. Two sessions share one bounded I/O worker with independent
+cancellation. Native Debug/ASan suites and the complete synthetic GPU fixture,
+including memcheck/initcheck, pass. Keyed sampling, production core integration
+and original-model generation/performance remain in progress.
+
 The [C17 staged CUDA text graph](docs/CUDA-QWEN-GRAPH.md) now connects embedding,
 PLE, complete linear/attention layers and the final vocabulary head with shared
 workspace and explicit state completion. A complete synthetic GPU checkpoint
@@ -8,8 +15,8 @@ whole-model generation and matched throughput qualification remain in progress.
 
 The reusable [C17 CUDA completion bridge](docs/CUDA-COMPLETION.md) now supplies
 reactor notifications with error observation and checked callback retirement.
-The synthetic graph waits on completion FDs; production model/core scheduling
-and committed-token publication remain integration work.
+The session waits on completion FDs for graph status and host logits; production
+core scheduling and committed-token publication remain integration work.
 
 The [shared C17 model catalogue and CUDA loading owner](docs/CUDA-MODEL-WEIGHTS.md)
 now collect these text-backbone weights with bounded staging, explicit memory
@@ -29,8 +36,8 @@ model-level reactive performance remains unmeasured.
 The [shared bounded I/O queue](docs/IO.md) now runs sparse PLE reads on one
 dedicated I/O worker, with completion notifications and consumer-held buffer
 loans. Original-row and GPU staging checks preserve exact bytes. The synthetic
-graph fixture submits sparse reads before its GPU stages; production read-ahead
-scheduling and its measured overlap benefit remain pending.
+session submits current-window reads before its GPU stages. Next-chunk
+read-ahead and its measured overlap benefit remain pending.
 
 Primarily C17, initially targeting Qwen3.8 Flash Next on AMD Strix Halo. An
 **explicit embedded Gufo adapter** bootstraps inference; it is subsequently

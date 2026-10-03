@@ -129,8 +129,14 @@ synthetic GPU fixture schedules bounded PLE reads and checks exact failure/
 recovery across accepted windows. The additive configuration getter borrows
 immutable geometry/options under the same owner/lifetime rules.
 
-Remaining: checkpoint-bound model/session and core reactor integration,
-production PLE scheduling, tokenizer/sampling, MTP replay and caches, vision,
+The [shared session](CUDA-QWEN-SESSION.md) now constructs state from its exact
+weight-store catalogue, owns graph/PLE/completion lifetimes, and returns pinned
+last-row logits before explicit whole-window resolution. It closes the
+completion bridge before destroying this state's stream. Accepted input position
+and sampled/published tokens remain distinct.
+
+Remaining: production core reactor integration, portable checkpoint identity,
+next-chunk PLE read-ahead, tokenizer/sampling, MTP replay and caches, vision,
 RAM prefix reuse and optional SSD persistence, original whole-model quality/
 context tests and matched C1/concurrent performance. This owner adds no
 advertised model capability, persistence format or throughput result.

@@ -7,6 +7,8 @@
 extern "C" {
 #endif
 typedef struct lie_cuda_qwen_graph lie_cuda_qwen_graph;
+/* Requested fixed host metadata, excluding allocator/runtime overhead. */
+size_t lie_cuda_qwen_graph_storage(void);
 typedef struct { uint32_t max_rows,capacity,kv_bits;uint64_t device_budget_bytes; } lie_cuda_qwen_graph_options;
 typedef struct { uint64_t device_bytes,working_bytes,residual_bytes,logits_bytes; } lie_cuda_qwen_graph_sizes;
 typedef enum { LIE_QWEN_GRAPH_MORE,LIE_QWEN_GRAPH_PLE,LIE_QWEN_GRAPH_SEALED } lie_cuda_qwen_graph_progress;

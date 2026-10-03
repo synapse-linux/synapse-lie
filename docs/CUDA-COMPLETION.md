@@ -114,3 +114,12 @@ lease is free. Reference identity and checkpoint metadata/shard stats are
 unchanged. GPU/platform peaks are 45/61.8 C; minimum sampled MemAvailable is
 13013073920 bytes. ACPI, admission estimates and reference coexistence retain
 their telemetry/resource/performance limitations.
+
+The subsequent [shared Qwen session](CUDA-QWEN-SESSION.md) now owns this bridge
+beside its state/graph and bounded PLE loans. It uses one completion stage for
+graph status and a second after enqueuing asynchronous last-row logits D2H.
+Normal window execution has no stream drain; checked close still drains trailing
+callbacks before destroying the stream. A multi-session reactor polls these FDs
+only while that session is WAIT_GPU, avoiding a stale notice in a retired phase.
+The session's separate synthetic qualification adds no measured throughput gain
+or production core/provider capability.

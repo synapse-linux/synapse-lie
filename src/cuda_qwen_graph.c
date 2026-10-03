@@ -14,6 +14,7 @@ struct lie_cuda_qwen_graph {
     uint32_t rows,mode,last_only,layer,ple,embedded,hbank,flagbank,sealed,head_done;
 };
 static lie_status fail(lie_error *e,lie_status s,const char *m) { if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s; }
+size_t lie_cuda_qwen_graph_storage(void) { return sizeof(lie_cuda_qwen_graph); }
 static lie_status borrow_failed(lie_cuda_qwen_graph *g,lie_error *e) {
     g->failed=1;return fail(e,LIE_BACKEND_FAILED,"Cannot borrow pinned Qwen graph weights");
 }

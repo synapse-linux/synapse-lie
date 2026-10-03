@@ -129,6 +129,19 @@ lie_io_status lie_io_take(lie_io *q,lie_io_result *out) {
     }
     pthread_mutex_unlock(&q->mutex);return result;
 }
+lie_io_status lie_io_take_ticket(lie_io *q,lie_io_ticket t,lie_io_result *out) {
+    if(!q || !out)return LIE_IO_INVALID;
+    if(!owner(q))return LIE_IO_WRONG_OWNER;
+    pthread_mutex_lock(&q->mutex);slot *s=match(q,t);lie_io_status r=LIE_IO_INVALID;
+    if(s) {
+        r=s->state==BORROWED?LIE_IO_BUSY:LIE_IO_WOULD_BLOCK;
+        if(s->state==READY) {
+            s->state=BORROWED;*out=(lie_io_result){.ticket=t,.status=s->status,.error=s->error,.invoked=s->invoked,
+                .cancelled=atomic_load_explicit(&s->task.cancelled,memory_order_acquire),.arguments=s->arguments,.argument_bytes=s->bytes};r=LIE_IO_OK;
+        }
+    }
+    pthread_mutex_unlock(&q->mutex);return r;
+}
 lie_io_status lie_io_release(lie_io *q,lie_io_ticket t) {
     if(!q)return LIE_IO_INVALID;
     if(!owner(q))return LIE_IO_WRONG_OWNER;
@@ -151,7 +164,7 @@ lie_io_status lie_io_stop(lie_io *q) {
 lie_io_status lie_io_snapshot(lie_io *q,lie_io_state *out) {
     if(!q || !out)return LIE_IO_INVALID;
     pthread_mutex_lock(&q->mutex);
-    *out=(lie_io_state){.storage_bytes=q->bytes,.capacity=q->count,.stopping=q->stopping,.worker_done=q->done,
+    *out=(lie_io_state){.storage_bytes=q->bytes,.argument_bytes=q->argument_bytes,.capacity=q->count,.stopping=q->stopping,.worker_done=q->done,
         .submitted=q->submitted,.invoked=q->invoked,.completed=q->completed,.cancelled=q->cancelled};
     for(uint32_t i=0;i<q->count;++i)switch(at(q,i)->state) {
         case QUEUED:++out->queued;break;case RUNNING:++out->running;break;case READY:++out->ready;break;
@@ -161,6 +174,7 @@ lie_io_status lie_io_snapshot(lie_io *q,lie_io_state *out) {
 }
 int lie_io_task_cancelled(const lie_io_task *task) { return !task || atomic_load_explicit(&task->cancelled,memory_order_acquire); }
 int lie_io_fd(const lie_io *q) { return q?q->fd:-1; }
+int lie_io_is_owner(const lie_io *q) { return q && owner(q); }
 lie_io_status lie_io_drain(lie_io *q) {
     if(!q)return LIE_IO_INVALID;
     if(!owner(q))return LIE_IO_WRONG_OWNER;
