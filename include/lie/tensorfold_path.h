@@ -23,6 +23,10 @@ lie_status lie_tensorfold_path_open(const lie_tensorfold_path_options *,lie_tens
  * calls only; this baseline API is separate from executor/generation/state ABI.
  * No HTTP dependency or implicit production-provider selection. */
 lie_status lie_tensorfold_path_header(lie_tensorfold_path *,const char **,size_t *,lie_error *);
+/* Explicit measured core-window integration; original numerical methods stay
+ * inside the adapter. Library is an absolute qualified C17 build path. Call
+ * before inference; no automatic fallback or production-provider selection. */
+lie_status lie_tensorfold_path_enable_reactive(lie_tensorfold_path *,const char *,uint64_t,uint32_t,lie_error *);
 lie_status lie_tensorfold_path_run(lie_tensorfold_path *,const int32_t *,uint32_t,uint32_t,uint32_t,
                                   const lie_sampling *,uint32_t,const char **,size_t *,lie_error *);
 /* Releases C loans; interpreter/upstream daemon retirement is process exit.

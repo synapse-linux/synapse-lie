@@ -127,7 +127,7 @@ Archive SHA-256:
 `7089e9bc0ea51a54b5784cc0f326c9dfc558447cf40497f850e0e9cfde277df9`.
 Sources, builds, private caches and evidence are persistent outside `/tmp`.
 
-The repetition closes the complete-path C-entry baseline gate. The current C boundary returns
+The repetition closes the complete-path C-entry baseline gate. This C boundary returns
 completed JSON and preserves upstream scheduling. Its output callbacks do not
 apply owned C demand before GPU rounds. Genuine shared-core integration must
 own bounded admission, credit gating, cancellation, retirement and metrics,
@@ -137,9 +137,10 @@ additional callbacks nor this completed comparison qualify production reactive
 inference, HTTP serving,128K/256K physical inputs or the autonomous C17 port.
 
 Shared integration starts with the [C17 confirmed-window gate](ROUND.md).
-Its focused CPU lifetime/sanitizer qualification is complete; numerical
-TensorFold round hooks and the production shared-core client binding remain
-next. The original benchmark above did not use that new gate.
+Its numerical TensorFold admission/round hooks now pass a separate
+[original-weight demand/performance campaign](TENSORFOLD-REACTIVE.md).
+The production shared-core client binding remains open. The original benchmark
+above did not use that new gate.
 
 Final collection including the repetition and new core CPU qualification
 verifies158 raw files,130 recorded identities absent, all eight source capsules

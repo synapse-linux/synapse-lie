@@ -25,6 +25,9 @@ p.add_argument('--engine-version', choices=['v0.6.1', 'v0.3.6.3'], default='v0.6
 p.add_argument('--vision', choices=['on', 'off'], default='on')
 p.add_argument('--source-root')
 p.add_argument('--idle-ms', type=int, default=0)
+p.add_argument('--reactive-library')
+p.add_argument('--reactive-credit',type=int,default=8)
+p.add_argument('--reactive-hold-ms',type=int,default=0)
 a = p.parse_args()
 if a.drafts == 'on' and not 1 <= a.depth <= 15:
     p.error('Drafts require depth from 1 to 15')
@@ -32,6 +35,10 @@ if not 0 <= a.idle_ms <= 60000 or (a.vision == 'on' and a.slots < 2):
     p.error('Invalid complete-path profile or idle interval')
 if a.source_root and not a.source_root.startswith('/'):
     p.error('Source root must be absolute')
+if not 0<=a.reactive_credit<=64 or not 0<=a.reactive_hold_ms<=60000 or (a.reactive_library and
+        (not a.reactive_library.startswith('/') or a.engine_version!='v0.6.1' or a.slots<2 or
+         (not a.reactive_credit and not a.reactive_hold_ms))) or (not a.reactive_library and (a.reactive_credit!=8 or a.reactive_hold_ms)):
+    p.error('Invalid reactive core profile')
 sys.path.insert(0, str(Path(a.root).resolve() / 'adapters/tensorfold'))
 from lie_tensorfold_path import PathEngine
 jobs=[]
@@ -69,6 +76,7 @@ for j in jobs:
 with Path(a.output).open('x') as output:
     engine = PathEngine(a.root, a.model, a.context, a.slots, a.depth, .6, 'int8',
                         a.engine_version, a.vision == 'on', a.source_root or a.root)
+    if a.reactive_library:engine.enable_reactive(a.reactive_library,a.reactive_credit,a.reactive_hold_ms)
     output.write(engine.header + '\n')
     output.flush()
     for trial,j in enumerate(jobs):

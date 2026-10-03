@@ -1,7 +1,7 @@
 # synapse-lie — Local Inference Engine
 
-The current owner-directed gate is the **complete TensorFold v0.6.1 recipe
-baseline before conversion**. All814 original engine files and27 recipe files
+The complete TensorFold v0.6.1 recipe baseline is qualified, and its numerical
+conversion resumes against those controls. All814 original engine files and27 recipe files
 are imported; only the official default patch is applied. The original GPU/HTTP
 cycle passes on .158: 139 requests, full serial/MTP/concurrent token parity,
 tool/image checks and the original needle at 62.9K. Original C1 prose/code
@@ -20,11 +20,17 @@ completes100 requests per entry: all200 full sequences equal the original HTTP
 IDs. C/Python C1 prose decode is53.52/53.77 tok/s, code65.17/65.28, and64K
 fresh prefill2412.53/2414.92. The completed reverse-order8K repetition differs
 by0.022%, accepting tested baseline continuity while preserving the earlier
-variation and failed arms. The shared C17 confirmed-window gate now passes
-Debug/Release/ASan/UBSan lifetime fixtures; its numerical TensorFold hooks and
-production client binding remain next. The262144-token window is capacity; physical
+variation and failed arms. The shared C17 confirmed-window gate now controls
+original numerical admission/round calls: all122 full output sequences and14
+demand-control prefixes remain exact. Prose/code C1 decode medians are
+53.53/65.01 tok/s; fresh64K prefill2445.57 and occupied64K decode44.90.
+Observed rates remain close to the original control; a reactive speedup is not
+established. CPU lifetime/error checks pass Debug/Release/ASan/UBSan. The
+numerical engine remains Python/Torch/Triton, and the production shared-core
+job provider remains open. The262144-token window is capacity; physical
 prompt length, reply limit and2048-row prefill chunks are distinct.
-See [every value, distribution and graph](docs/TENSORFOLD-C-ENTRY.md).
+See the [complete C-entry baseline](docs/TENSORFOLD-C-ENTRY.md) and
+[reactive inference comparison](docs/TENSORFOLD-REACTIVE.md).
 
 The owned C17/CUDA engine now samples completed logits on the GPU through the
 shared reactive generator, reducing the vocabulary D2H loan from 496640 to 8
@@ -65,8 +71,8 @@ TensorFold stays stopped between tests under the owner's latest direction.
 See [full timings and charts](docs/TENSORFOLD-PATH.md#128k-complete-path-baseline).
 The complete-path baseline is delegated; the autonomous C17 port remains open.
 
-The current TensorFold work now prioritizes the **complete unchanged engine
-path before conversion**, as requested by the owner. A separate opt-in
+Historical v0.3.6.3 controls retain the **complete unchanged engine path**
+qualified before conversion. A separate opt-in
 `LIE_TENSORFOLD_PATH` composition embeds all independently fetched upstream
 sources with the reference recipe's eight patches behind a small C17 benchmark
 entry. Native Debug/Release/ASan boundary tests pass. At original8K/C1, direct

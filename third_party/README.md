@@ -294,3 +294,11 @@ parallelism policy is informed by MiaAI recipe patch 0003 at
 `c506d4c1498a32be7f8f9bd5555a2105caea9c10` (native SSD reader with a persistent
 pool); `MiaAI-TensorFold-LICENSE` retains the MIT notices. LIE does not import
 PyTorch extensions, a process-lifetime pool singleton or upstream thread handles.
+
+The complete v0.6.1 reactive adapter (`lie_tensorfold_reactive.py`) is first-party
+MIT and wraps the unchanged pinned upstream scheduler/numerical methods. It
+uses the MIT C17 `src/flow.c` and `src/round.c` through a shared-library bridge;
+public C contracts contain no upstream/Python types. Original numerical source
+files, the Apache2 engine notices and official MIT recipe patch remain unchanged.
+This is numerical delegation with C-owned demand/output, not an autonomous
+C17 forward or an upstream source relicensing.

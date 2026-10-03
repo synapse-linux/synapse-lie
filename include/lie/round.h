@@ -30,6 +30,15 @@ lie_flow_status lie_round_create(const lie_round_options *, lie_round **);
  * means no GPU work may begin. Drain the flow WORK_READY fd before retrying;
  * its single drain owner is the device producer, not a second reactor. */
 lie_flow_status lie_round_begin(lie_round *);
+/* Incremental confirmed output while a numerical window remains active.
+ * Preserves early first-token publication before subsequent draft work. The
+ * whole window's confirmed total remains bounded by quantum. Device lifetime
+ * stays pinned until complete; emit never waits for credits or shrinks MTP. */
+lie_flow_status lie_round_emit(lie_round *, const int32_t *, uint32_t);
+/* After the actual numerical window completed. Publishes already prepared
+ * terminal metadata, refunds a no-output reservation and retires the pin.
+ * Final staged confirmed tokens still require output credits. */
+lie_flow_status lie_round_complete(lie_round *, int finish);
 /* Only after the numerical window completed. All supplied IDs must already
  * be confirmed, not proposals. Validates the entire bounded span before any
  * publication. Invalid input retains the running loan; fail after completion.

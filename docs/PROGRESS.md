@@ -1,5 +1,52 @@
 # Isolated OpenAI reactive API increment
 
+## Shared C17 demand in complete numerical inference — 2026-10-03
+
+The shared C17 `lie_round` now gates the complete original TensorFold numerical
+admission/round calls, retains early confirmed first-token output and holds a
+separate lifetime pin until the provider window retires. Partial credit stages
+confirmed residual output without reducing MTP depth or truncating the model
+window. The upstream token-message queue is replaced by bounded C frames;
+original numerical, loading, memory and batching methods remain unchanged.
+No C thread is added; one original numerical worker remains. This experimental
+ABI2 adapter is distinct from the production shared-core job provider.
+
+Dedicated .158 completes37 groups/61 requests per resident arm. All122 full
+sequences equal original HTTP IDs through64K; zero/partial-demand controls add
+14 exact prefixes. All four arms/controller exit0. Checked zero-demand admission
+dispatches remain0. Original/reactive prose C1 decode53.63/53.53, code64.96/65.01,
+fresh64K prefill2404.78/2445.57 and occupied64K decode44.70/44.90 token/s.
+Observed differences are small, without an established reactive speedup.
+The read-only observer retains10 total-Linux-task snapshots, not GPU worker
+counts. C2/C4 original numerical batching and whole-batch head-of-line blocking
+remain distinct from a new reactive scheduling gain.
+
+CPU Debug/Release/ASan/UBSan each pass8 focused CTests. Latest eight integer-only
+cases use the actual original scheduler and cover full/partial/zero demand,
+concurrency, thrown/per-stream errors and refused admission. A preceding
+Release error-retirement race retains CTest8/controller125 while Debug/ASan
+pass. Refused or cancelled admissions never entered the decoder's live/drop
+lists; registrations now retire after all request futures are quiescent, before
+their C flows are freed. The original GPU numerical implementation is untouched.
+The first GPU controller's validator-key failure also retains125 separately.
+Actual upstream types remain adapter-local. [Results and limits](TENSORFOLD-REACTIVE.md).
+
+The corrected adapter's ten full-ID C1/8K/64K follow-up requests also pass,
+with both controller/container0. Final collection verifies299 raw files,
+211 recorded identities absent and13 immutable capsules; independent postflight
+verifies collector retirement, lease available, GPU free and the stopped
+reference preserved. Main GPU/ACPI peaks73/84.1 C and headroom11 C, no violations.
+CSV, all distributions, four exported SVG/PNG graphs and preserved failures
+are linked from the full comparison. Sources and evidence remain outside `/tmp`.
+
+Autonomous C17 numerical conversion resumes against the fixed complete-path
+baseline. Read-only analysis of saved native/original GPU captures identifies
+the first HC FP32 reduction-order difference on equal embeddings; all28,800
+conditional original partial/group sums reproduce exactly with the original
+adjacent-four accumulation. This diagnostic is not CPU model inference or a
+new GPU/performance qualification. Next is the numerical kernel GPU oracle and
+complete-forward parity/performance gate. Native MTP/vision belong to other forks.
+
 ## Complete v0.6.1 C entry and pinned original parameters — 2026-10-03
 
 The experimental complete-path C boundary is now ABI2 and selects the full
@@ -57,8 +104,10 @@ and exports through the headless core, independent of HTTP/model/platform.
 .158 Debug/Release/ASan/UBSan each pass7 focused CTests for windows, existing
 flow/generation and complete-boundary/metadata/thermal fixtures. Initial missing
 metadata fixture retains CTest8/controller125. Numerical round hooks and the
-production shared-core job binding are not yet connected; baseline GPU results
-above did not use this helper. No measured reactive speedup is claimed.
+production shared-core job binding were not yet connected at this checkpoint;
+the baseline GPU results above did not use this helper. The subsequent
+numerical-round integration is qualified separately at the top of this file.
+No measured reactive speedup is claimed.
 Final collection verifies158 raw files,130 owned identities absent, eight
 source capsules unchanged and collector retirement/lease/GPU/reference state.
 [Core window contract and CPU qualification](ROUND.md).

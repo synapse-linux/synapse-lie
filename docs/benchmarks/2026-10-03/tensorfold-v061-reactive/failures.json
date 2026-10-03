@@ -1,0 +1,131 @@
+{
+  "scope": "Preserved actual failed command/controller receipts; none are successful qualification",
+  "gpu_validator": {
+    "started_ns": 1791059553090619679,
+    "supervisor": {
+      "pid": 1113584,
+      "start_ticks": 75610185,
+      "group": 1113584,
+      "parent": 1113583,
+      "state": "R"
+    },
+    "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/8d9f258c22094f94",
+    "reactive_capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/f5831a6e60a3dcca",
+    "control_capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/297a3bccbb062d82",
+    "numerical_capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+    "exit_code": 125,
+    "errors": [
+      {
+        "type": "KeyError",
+        "message": "'workload'"
+      }
+    ],
+    "arms": [
+      {
+        "name": "zero-demand",
+        "exit_code": 0
+      }
+    ],
+    "scope": "C17 demand gates complete original numerical rounds; whole-batch selection; matched full-ID witnesses and CPU metadata separate from GPU evidence",
+    "lease": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+      "device": 66306,
+      "inode": 35395086
+    },
+    "source_files_verified": {
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/8d9f258c22094f94": 4,
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/f5831a6e60a3dcca": 328,
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/297a3bccbb062d82": 321,
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba": 849
+    },
+    "binary_sha256": "cf0c0cc390f2ff8920dc11a5313e5115a67976e4b09e753754a1d52ca5df44c8",
+    "bridge_sha256": "6e5140238a182d39718dd991265b9dfeb7decb7f546fadd883ed2da798dbeadd",
+    "control_binary_sha256": "929d59e009f988a1088aadc23af62b30de4ef8b78b289723739ab5366a7493f9",
+    "reference_stopped": true,
+    "reference_configuration_preserved": true,
+    "gpu_free": true,
+    "ended_ns": 1791059648362221401
+  },
+  "cpu_error_retirement": {
+    "started_ns": 1791063567568233475,
+    "supervisor": {
+      "pid": 1222537,
+      "start_ticks": 76011632,
+      "group": 1222537,
+      "parent": 1222536,
+      "state": "R"
+    },
+    "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/d5b27781c9a67d82",
+    "scope": "CPU-only shared confirmed-window and lifetime fixtures; no numerical model or GPU evidence",
+    "exit_code": 125,
+    "errors": [
+      {
+        "type": "RuntimeError",
+        "message": "Focused CPU qualification failed: release"
+      }
+    ],
+    "arms": [
+      {
+        "name": "debug",
+        "exit_code": 0
+      },
+      {
+        "name": "asan",
+        "exit_code": 0
+      },
+      {
+        "name": "release",
+        "exit_code": 8
+      }
+    ],
+    "lease": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+      "device": 66306,
+      "inode": 35395086
+    },
+    "source_files_verified": 331,
+    "original_source_files_verified": 849,
+    "reference_stopped": true,
+    "reference_configuration_preserved": true,
+    "gpu_free": true,
+    "ended_ns": 1791063581473993364
+  },
+  "empty_thread_observer": {
+    "supervisor": {
+      "pid": 1122413,
+      "start_ticks": 75651847,
+      "group": 1122413,
+      "parent": 1122398,
+      "state": "R"
+    },
+    "started_ns": 1791059969723770515,
+    "exit_code": 125,
+    "errors": [],
+    "scope": "Read-only Linux task snapshot of recorded owned container init; no inference worker or GPU client added"
+  },
+  "owned_observer_stop": {
+    "exit_code": 0,
+    "timestamp_ns": 1791060403656006081,
+    "supervisor": {
+      "pid": 1130772,
+      "start_ticks": 75695240,
+      "group": 1130772,
+      "parent": 1130771,
+      "state": "R"
+    },
+    "owned_process": {
+      "pid": 1122413,
+      "start_ticks": 75651847,
+      "group": 1122413,
+      "parent": 1122398,
+      "state": "R"
+    },
+    "signal": "SIGTERM",
+    "reason": "Begin record is buffered by original qualified benchmark; replace only owned read-only observer"
+  },
+  "collector_command": {
+    "exit_code": 2,
+    "remote_source": "capsules/a52f28d77a56e8b1/tools/tensorfold-v061/collect-c-entry.py",
+    "reason": "Collector was not included in the CPU-only capsule; no collector ran and no remote attempt directory was created"
+  }
+}

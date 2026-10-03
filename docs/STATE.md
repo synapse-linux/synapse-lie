@@ -1,5 +1,14 @@
 # C17 prefix state and RAM cache
 
+The complete TensorFold adapter uses a separate C17 confirmed-window gate.
+Early confirmed-token publication does not complete its numerical span: a
+matching flow pin survives consumer frame release until `lie_round_complete`.
+Cancellation drops queued output and prevents further dispatch, while terminal
+observation and destruction still wait for that span to retire. This does not
+transfer TensorFold model/cache state into LIE or add resumable serialization.
+Provider calls and request futures must be quiescent before adapter destruction.
+See [window and adapter ownership](ROUND.md).
+
 The [shared generator](GENERATION.md) distinguishes accepted input position,
 prefilled prompt IDs, sampled candidates, published output and the pending token
 for the next forward. Only completed valid input windows are accepted. Stop

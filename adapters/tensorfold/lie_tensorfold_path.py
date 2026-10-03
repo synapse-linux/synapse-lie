@@ -54,6 +54,8 @@ class PathEngine:
         self.Sampling = Sampling
         self.slots = slots
         self.failed = False
+        self.reactive = None
+        self.version = version
         started = time.monotonic_ns()
         self.engine = FlashNextEngine(Path(model), depth=depth, confidence=confidence,
                                       max_len=context, context_explicit=True, streams=slots,
@@ -86,6 +88,18 @@ class PathEngine:
                                  'graphs': bool(self.engine.e and self.engine.e.graphs),
                                  'capacity_plan': self.engine.capacity_plan, 'modules': modules}, separators=(',', ':'))
 
+    def enable_reactive(self, library, credit=8, hold_ms=0):
+        if self.reactive is not None or self.version != 'v0.6.1':
+            raise ValueError('Reactive numerical core requires a fresh v0.6.1 binding')
+        from lie_tensorfold_reactive import Reactive
+        self.reactive=Reactive(self.engine,library,credit,hold_ms)
+        header=json.loads(self.header)
+        header['reactive_core']={'library':self.reactive.binding.identity,'initial_credit':credit,
+                                 'hold_ms':hold_ms,'quantum':self.engine.depth+2,
+                                 'selection':'whole-upstream-batch','data_owner':'shared-c17-flow',
+                                 'numerical_owner':'complete-upstream'}
+        self.header=json.dumps(header,separators=(',',':'))
+
     def run(self, prompt, count, concurrency, temperature, top_k, top_p, seed, draft):
         if self.failed:
             raise RuntimeError('Imported engine failed; inference retry is prohibited')
@@ -94,6 +108,15 @@ class PathEngine:
         if not math.isfinite(temperature) or not math.isfinite(top_p) or not 0 <= top_p <= 1 or top_k < 0:
             raise ValueError('Invalid sampling configuration')
         sampling = None if temperature <= 0 else self.Sampling(seed, temperature, top_k, top_p)
+        if self.reactive is not None:
+            try:
+                rows,wall=self.reactive.run(prompt,count,concurrency,sampling,draft)
+                return json.dumps({'event':'trial','concurrency':concurrency,'draft':bool(draft),
+                                   'temperature':temperature,'top_k':top_k,'top_p':top_p,'seed':seed,
+                                   'wall_ns':wall,'requests':rows},separators=(',',':'))
+            except BaseException:
+                self.failed=True
+                raise
         barrier = threading.Barrier(concurrency) if concurrency > 1 else None
         def request(index):
             tokens, notices = [], []

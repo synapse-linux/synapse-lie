@@ -47,6 +47,7 @@ typedef struct {
     size_t dispatch_started; /* in_flight also includes pre-dispatch reservations. */
     lie_flow_end end;
     int terminal_observed;
+    size_t device_in_flight; /* Device span outlives early confirmed data loans. */
 } lie_flow_state;
 
 lie_flow_status lie_flow_storage(const lie_flow_options *, size_t *required);
@@ -62,6 +63,12 @@ lie_flow_status lie_flow_reserve(lie_flow *, uint64_t step_limit, lie_flow_reser
  * work, not a promise of instantaneous GPU preemption. On refusal the caller
  * must still abort its reservation (no worker may retain an abandoned loan). */
 lie_flow_status lie_flow_begin(lie_flow *, lie_flow_ticket);
+/* Optional device-span pin, attached to a matching RUNNING reservation before
+ * dispatch. One span per flow; confirmed data may be published before the span
+ * completes. Terminal observation/destruction wait for unhold. Cancel that
+ * wins hold refuses dispatch. Unhold ONLY after actual device completion. */
+lie_flow_status lie_flow_hold(lie_flow *, lie_flow_ticket);
+lie_flow_status lie_flow_unhold(lie_flow *, lie_flow_ticket);
 /* Producer asserts these tokens are confirmed. Data already lives in the loan.
  * Validation refusal keeps the reservation; abort it after work is finished.
  * Cancel/fail do not unpin a reservation. Matching commit/abort does, and a

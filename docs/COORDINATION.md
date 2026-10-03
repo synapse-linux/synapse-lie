@@ -1,5 +1,50 @@
 # DS4 / synapse-lie coordination
 
+## Complete-path C demand window — 2026-10-03
+
+The dedicated .158 ownership covers the shared C17 gate, complete original
+numerical admission/round hooks and matched demand/performance checks under
+the same persistent exclusive lease, device66306/inode35395086. Upstream source
+capsule801f56ba21ff5eba remains the complete immutable numerical engine; private
+compiler caches retain their original path. Adapter capsulef5831a6e60a3dcca
+passes all8 focused suites in native Debug/Release/ASan/UBSan. No GPU build or
+model forward occurs in these CPU fixtures.
+
+Corrected controller capsule028fa7ca6f4db4fc completes four original-weight
+GPU arms: zero and partial demand have seven exact prefix witnesses each;
+reactive and original C control have61 full original HTTP-ID witnesses each.
+All arms/controller exit0; the first validator-key failure retains125 in its
+own evidence. Complete numerical source/profile and physical inputs match.
+The read-only observer retains10 Linux-task snapshots and exit0; its initially
+empty observer and own-PID stop receipt remain separately preserved. No extra
+GPU inference worker is created, and no foreign process is signalled.
+
+Subsequent adapter error handling adds terminal-error and quiescent cleanup.
+Capsuled5b27781c9a67d82 retains Debug/ASan0 and Release CTest8/controller125:
+cancelled/refused admissions could leave a registration outside live/drop
+lists. Corrected capsulea52f28d77a56e8b1 verifies332 source files; all three
+native modes/controller exit0, with8 focused suites and eight original-scheduler
+integer cases. The bridge SHA remains identical to the GPU comparison's
+qualified library. A separate original-weight C1/8K/64K follow-up qualifies
+the corrected adapter without repeating the complete paired campaign: all ten
+full-ID witnesses match, controller/container exit0.
+
+Final leased collection verifies299 raw files,211 recorded owned identities
+absent and13 immutable capsules. Independent postflight verifies collector
+retirement, the same lease available, GPU free and the reference preserved.
+Main GPU/ACPI peaks73/84.1 C, minimum firmware headroom11 C, no violations;
+the corrected follow-up peaks73/83.7 C and headroom12 C, also no violations.
+Archive SHA-256f1b278c7694c7bd1af3debffc262f3780ff485e2d33ffac5d4bf63a52e5157cd,
+299 extracted-file hashes verified locally. The collector's first missing-source
+command retains SSH/Python exit2; no remote collector had run in that failed
+command. The actual immutable collector capsulea2eb81b21a996f7e and independent
+postflight complete normally. All source/build/cache/evidence stay persistent.
+
+The pinned reference stays stopped with configuration/image/mounts preserved.
+No .155/.157 action, DS4 change, dependency installation, tuning, deployment,
+publication or inter-thread confirmation occurs. Collection and independent
+retirement receipts accompany the [full comparison](TENSORFOLD-REACTIVE.md).
+
 ## Complete v0.6.1 C-entry window — 2026-10-03
 
 The dedicated .158 assignment admits the complete original-engine C/Python

@@ -53,6 +53,30 @@ static void demand_preserves_full_window(void) {
     assert(lie_round_accept(r,ids,1,1)==LIE_FLOW_OK);chunk(f,8,ids,1);
     retire(&r,&f,LIE_FLOW_COMPLETE);
 }
+static void early_output_keeps_device_alive(void) {
+    lie_flow *f=flow();lie_round *r=gate(f);int32_t ids[]={50,51,52,53,54,55,56,57};
+    assert(lie_flow_request(f,1)==LIE_FLOW_OK && lie_round_begin(r)==LIE_FLOW_OK);
+    assert(lie_round_emit(r,ids,1)==LIE_FLOW_OK);
+    chunk(f,0,ids,1); /* First token is observable before later draft work. */
+    lie_flow_state s;assert(lie_flow_snapshot(f,&s)==LIE_FLOW_OK);
+    assert(!s.in_flight && s.device_in_flight==1 && info(r).in_flight==1);
+    assert(lie_flow_finish(f)==LIE_FLOW_BUSY);
+    assert(lie_round_emit(r,ids+1,7)==LIE_FLOW_OK && info(r).staged_tokens==7);
+    assert(lie_round_emit(r,ids,1)==LIE_FLOW_INVALID); /* Whole-window bound. */
+    assert(lie_round_complete(r,1)==LIE_FLOW_WOULD_BLOCK);
+    assert(lie_flow_request(f,7)==LIE_FLOW_OK && lie_round_pump(r)==LIE_FLOW_CLOSED);
+    chunk(f,1,ids+1,7);retire(&r,&f,LIE_FLOW_COMPLETE);
+
+    f=flow();r=gate(f);
+    assert(lie_flow_request(f,8)==LIE_FLOW_OK && lie_round_begin(r)==LIE_FLOW_OK);
+    assert(lie_round_emit(r,ids,1)==LIE_FLOW_OK);chunk(f,0,ids,1);
+    assert(lie_flow_cancel(f)==LIE_FLOW_OK);
+    assert(lie_flow_next(f,&(lie_flow_event){0})==LIE_FLOW_WOULD_BLOCK);
+    assert(lie_flow_destroy(&f)==LIE_FLOW_BUSY && lie_round_destroy(&r)==LIE_FLOW_BUSY);
+    assert(lie_round_emit(r,ids+1,1)==LIE_FLOW_CLOSED);
+    assert(lie_round_complete(r,0)==LIE_FLOW_CLOSED);
+    retire(&r,&f,LIE_FLOW_CANCELLED);
+}
 static void staged_terminal_and_empty_prompt_piece(void) {
     lie_flow *f=flow();lie_round *r=gate(f);int32_t ids[]={20,21,22,23,24,25,26,27};
     assert(lie_flow_request(f,8)==LIE_FLOW_OK && lie_round_begin(r)==LIE_FLOW_OK);
@@ -127,6 +151,6 @@ int main(void) {
     assert(lie_round_create(&o,&r)==LIE_FLOW_INVALID && !r);
     r=gate(f);pthread_t t;assert(!pthread_create(&t,NULL,foreign,r) && !pthread_join(t,NULL));
     assert(lie_round_finish(r)==LIE_FLOW_CLOSED);retire(&r,&f,LIE_FLOW_COMPLETE);
-    demand_preserves_full_window();staged_terminal_and_empty_prompt_piece();capacity_and_isolation();cancel_and_invalid_output();
+    demand_preserves_full_window();early_output_keeps_device_alive();staged_terminal_and_empty_prompt_piece();capacity_and_isolation();cancel_and_invalid_output();
     puts("Shared C17 confirmed-window demand, capacity, empty steps, ownership and retirement PASS (CPU fixtures only)");return 0;
 }

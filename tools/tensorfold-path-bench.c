@@ -67,9 +67,9 @@ static int workload_plan(const char *path,bench_case *cases,uint32_t *total) {
 }
 int main(int argc,char **argv) {
     lie_tensorfold_path_options o={.context=262144,.slots=5,.depth=6,.confidence=.6,.kv="int8",.version="v0.6.1",.vision=1};
-    lie_sampling sampling={1234,1,.95,20};const char *tokens=NULL,*sequence=NULL,*plan=NULL,*output=NULL;uint32_t count=32,width=1,warmups=1,repetitions=5,idle_ms=0;int drafts=1;
+    lie_sampling sampling={1234,1,.95,20};const char *tokens=NULL,*sequence=NULL,*plan=NULL,*output=NULL,*reactive=NULL;uint32_t count=32,width=1,warmups=1,repetitions=5,idle_ms=0,credit=8,hold=0;int drafts=1;
     for(int i=1;i<argc;++i) {
-        if(!strcmp(argv[i],"--help")) { puts("Usage: synapse-lie-bench --root PATH --model PATH (--tokens FILE | --token-sequence FILE | --workload-plan FILE) --output FILE [--source-root PATH --engine-version v0.6.1|v0.3.6.3 --vision on|off --context N --slots N --depth N --drafts on|off --concurrency N --output-tokens N --warmups N --repetitions N --idle-ms N --temperature T --top-k K --top-p P --seed N]");return 0; }
+        if(!strcmp(argv[i],"--help")) { puts("Usage: synapse-lie-bench --root PATH --model PATH (--tokens FILE | --token-sequence FILE | --workload-plan FILE) --output FILE [--source-root PATH --engine-version v0.6.1|v0.3.6.3 --vision on|off --context N --slots N --depth N --drafts on|off --concurrency N --output-tokens N --warmups N --repetitions N --idle-ms N --temperature T --top-k K --top-p P --seed N --reactive-library PATH --reactive-credit N --reactive-hold-ms N]");return 0; }
         if(i+1==argc) { fputs("Missing option value\n",stderr);return 2; }
         const char *key=argv[i],*v=argv[++i];uint64_t n;
         if(!strcmp(key,"--root"))o.root=v;
@@ -88,6 +88,7 @@ int main(int argc,char **argv) {
         else if(!strcmp(key,"--token-sequence"))sequence=v;
         else if(!strcmp(key,"--workload-plan"))plan=v;
         else if(!strcmp(key,"--output"))output=v;
+        else if(!strcmp(key,"--reactive-library"))reactive=v;
         else if(!strcmp(key,"--drafts")) {
             if(!strcmp(v,"on"))drafts=1;
             else if(!strcmp(v,"off"))drafts=0;
@@ -107,12 +108,16 @@ int main(int argc,char **argv) {
             else if(!strcmp(key,"--repetitions"))repetitions=(uint32_t)n;
             else if(!strcmp(key,"--idle-ms"))idle_ms=(uint32_t)n;
             else if(!strcmp(key,"--top-k"))sampling.top_k=(uint32_t)n;
+            else if(!strcmp(key,"--reactive-credit"))credit=(uint32_t)n;
+            else if(!strcmp(key,"--reactive-hold-ms"))hold=(uint32_t)n;
             else { fputs("Unknown option\n",stderr);return 2; }
         }
     }
     if(!o.root || !o.model || ((!!tokens)+(!!sequence)+(!!plan)!=1) || !output || !o.context || !o.slots || o.slots>8 || !width || width>o.slots ||
        !count || !repetitions || repetitions>100 || warmups>100 || o.depth>15 || (drafts && !o.depth) ||
-       (o.vision && o.slots<2) || (o.source_root && o.source_root[0]!='/') || idle_ms>60000)return 2;
+       (o.vision && o.slots<2) || (o.source_root && o.source_root[0]!='/') || idle_ms>60000 || credit>64 || hold>60000 ||
+       (reactive && (reactive[0]!='/' || strcmp(o.version,"v0.6.1") || o.slots<2 || (!credit && !hold))) ||
+       (!reactive && (credit!=8 || hold)))return 2;
     if((uint64_t)o.context*sizeof(int32_t)>SIZE_MAX)return 2;
     char *paths[200]={0};bench_case cases[200]={0};uint32_t trials=warmups+repetitions;
     int result=2;int32_t *ids=malloc((size_t)o.context*sizeof(*ids));if(!ids)return 2;uint32_t total=0;
@@ -125,6 +130,7 @@ int main(int argc,char **argv) {
     }
     FILE *log=fopen(output,"wx");if(!log) { perror("Cannot create benchmark output");goto cleanup; }
     lie_tensorfold_path *engine=NULL;lie_error error={0};lie_status status=lie_tensorfold_path_open(&o,&engine,&error);
+    if(status==LIE_OK && reactive)status=lie_tensorfold_path_enable_reactive(engine,reactive,credit,hold,&error);
     const char *text=NULL;size_t bytes=0;
     if(status==LIE_OK)status=lie_tensorfold_path_header(engine,&text,&bytes,&error);
     if(status==LIE_OK && !report(log,text,bytes))status=LIE_BACKEND_FAILED;

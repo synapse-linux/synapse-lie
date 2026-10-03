@@ -8,6 +8,7 @@ static lie_tensorfold_path *engine;static lie_error error;
 static void *foreign(void *unused) {
     (void)unused;const char *s=NULL;size_t n=0;
     assert(lie_tensorfold_path_header(engine,&s,&n,&error)==LIE_WRONG_OWNER && !s);
+    assert(lie_tensorfold_path_enable_reactive(engine,"/fixture.so",8,0,&error)==LIE_WRONG_OWNER);
     lie_tensorfold_path *copy=engine;assert(lie_tensorfold_path_close(&copy,&error)==LIE_WRONG_OWNER && copy==engine);return NULL;
 }
 int main(void) {
@@ -18,6 +19,9 @@ int main(void) {
     bad=o;bad.source_root="relative";assert(lie_tensorfold_path_open(&bad,&engine,&error)==LIE_INVALID && !engine);
     bad=o;bad.vision=2;assert(lie_tensorfold_path_open(&bad,&engine,&error)==LIE_INVALID && !engine);
     assert(lie_tensorfold_path_open(&o,&engine,&error)==LIE_OK);
+    assert(lie_tensorfold_path_enable_reactive(engine,"relative",8,0,&error)==LIE_INVALID);
+    assert(lie_tensorfold_path_enable_reactive(engine,"/fixture.so",0,0,&error)==LIE_INVALID);
+    assert(lie_tensorfold_path_enable_reactive(engine,"/fixture.so",65,0,&error)==LIE_INVALID);
     const char *s=NULL;size_t n=0;assert(lie_tensorfold_path_header(engine,&s,&n,&error)==LIE_OK && n==strlen(s) && strstr(s,"CPU_ONLY_NO_MODEL"));
     assert(strstr(s,"v0.6.1") && strstr(s,"\"vision\": true"));
     assert(lie_tensorfold_path_header(engine,NULL,&n,&error)==LIE_INVALID);

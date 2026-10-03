@@ -50,6 +50,13 @@ lie_status lie_tensorfold_path_header(lie_tensorfold_path *p,const char **out,si
     lie_status r=owner(p,e);if(r!=LIE_OK)return r;if(!out || !n)return fail(e,LIE_INVALID,"Missing complete-path header destination");
     return loan(p,PyObject_GetAttrString(p->engine,"header"),out,n,e);
 }
+lie_status lie_tensorfold_path_enable_reactive(lie_tensorfold_path *p,const char *library,uint64_t credit,uint32_t hold,lie_error *e) {
+    lie_status r=owner(p,e);if(r!=LIE_OK)return r;
+    if(!library || library[0]!='/' || credit>64 || hold>60000 || (!credit && !hold))return fail(e,LIE_INVALID,"Invalid reactive core profile");
+    PyObject *result=PyObject_CallMethod(p->engine,"enable_reactive","sKI",library,(unsigned long long)credit,hold);
+    if(!result)return python_error(p,e);
+    Py_DECREF(result);return LIE_OK;
+}
 lie_status lie_tensorfold_path_run(lie_tensorfold_path *p,const int32_t *ids,uint32_t n,uint32_t count,uint32_t concurrency,
                                    const lie_sampling *s,uint32_t draft,const char **out,size_t *bytes,lie_error *e) {
     lie_status r=owner(p,e);if(r!=LIE_OK)return r;

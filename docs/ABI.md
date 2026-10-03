@@ -482,7 +482,7 @@ Language/build ownership and feature qualification remain separate; see the
 ## Shared confirmed-window gate
 
 `lie/round.h` adds a model/HTTP-independent C17 helper over the existing flow.
-Its creator owns numerical begin/accept/pump/fail/finish; output consumers use
+Its creator owns numerical begin/emit/complete/accept/pump/fail/finish; output consumers use
 the borrowed flow, and snapshots are mutex-protected cross-thread copies.
 The fixed budget and maximum quantum1–64 bound confirmed residual output.
 Another numerical window cannot begin until that residual drains. This does
@@ -494,6 +494,15 @@ ACTIVE flow. Cancelled in-flight work still retains its loan until completion.
 Existing zero-output/no-stop AR decode validation is unchanged. Terminal
 metadata precedes final output publication; staged final chunks delay completion.
 Confirmed/published/staged counters remain distinct from proposals and delivery.
+`lie_flow_hold` attaches an independent span to a matching RUNNING loan;
+`lie_flow_unhold` retires the same span only after actual device completion.
+Early confirmed output can be committed, consumed and released while this span
+remains held. Terminal observation, idle finish and destruction still refuse
+outstanding device spans. `lie_flow_state` appends `device_in_flight`; callers
+must rebuild for this experimental layout. This pin creates no CUDA event.
+`lie_round_emit` publishes incremental confirmed callbacks without completing
+the numerical span; `lie_round_complete` retires it. `accept` combines both for
+single-callback providers and preserves the prior completed-window semantics.
 [Full ownership, states, metrics and qualification](ROUND.md).
 
 ## Shared core client API 1
@@ -506,7 +515,12 @@ and Python types remain inside the adapter. It still permits one creator-thread,
 process-lifetime engine, completed-trial immutable JSON loans and failure
 latching. It does not implement the shared-core client API below or execution
 ABI3, and it cannot be substituted for their credit/cancellation/retirement
-contracts. Shared-core integration requires its own measured acceptance gate.
+contracts. The explicit creator-thread `lie_tensorfold_path_enable_reactive`
+addition gates original numerical admission and rounds through the same shared
+C17 flow/window source, with bounded confirmed-token loans. It must be enabled
+before inference; its numerical provider is still Python/Torch/Triton. This
+experimental completed-trial API has not become a streaming core-job or HTTP
+provider. Shared-core job integration requires its own measured acceptance gate.
 
 `lie/core.h` is an experimental C client contract, distinct from executor ABI 2.
 `lie_core_request_init` sets required version/size tags, greedy generation

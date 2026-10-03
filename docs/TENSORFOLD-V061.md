@@ -68,9 +68,11 @@ The full v0.6.1 source is now connected to the C entry. The
 [matched C/direct-Python comparison](TENSORFOLD-C-ENTRY.md) completes100 requests
 per entry, with all full IDs equal to these HTTP witnesses. The completed
 reverse-order8K repetition preserves prefill within0.022%, accepting tested
-baseline continuity. [Shared C17 window integration](ROUND.md) has begun with
-qualified CPU lifetime fixtures; numerical round hooks and autonomous
-numerical conversion remain subsequent gates.
+baseline continuity. [Shared C17 window integration](ROUND.md) now gates the
+complete original numerical admission/round calls. Its separate
+[matched GPU campaign](TENSORFOLD-REACTIVE.md) preserves122 full output witnesses
+and14 demand-control prefixes through64K. Autonomous numerical conversion and
+the production shared-core job provider remain subsequent gates.
 
 ### Workload provenance
 

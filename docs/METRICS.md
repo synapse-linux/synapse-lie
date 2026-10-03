@@ -1,5 +1,16 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The opt-in complete TensorFold adapter records the shared C17 window snapshot
+per completed request: `dispatched_steps`, `empty_steps`, `confirmed_tokens`,
+`published_tokens`, `staged_tokens`, `in_flight`, `finishing`, `storage_bytes`,
+plus test quantum/initial credits/hold/pregrant counts. Dispatches count original
+admission and numerical round gates; they are not CUDA kernel counts or the
+upstream decode `rounds` counter. Publication is a flow commit, distinct from
+consumer observation and HTTP delivery. The flow additionally reports
+`device_in_flight`, independent of a committed/released output loan. No new
+production Prometheus field or serving-speed claim follows from these records.
+See [shared window contract](ROUND.md).
+
 The [CUDA benchmark client](CUDA-BENCH.md) records monotonic wall timestamps
 outside HTTP: loading, setup, generation, prompt acceptance with first sampling,
 first/last/per-token observation and request completion. Successful output

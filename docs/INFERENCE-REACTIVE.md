@@ -5,11 +5,21 @@ full token witnesses through64K, and the reverse-order8K prefill repetition
 differs by0.022%. These are baseline continuity controls using the unchanged
 upstream scheduler, not measurements of the new C reactive gate.
 
-The shared [confirmed-window gate](ROUND.md) begins C core integration. Its CPU
-fixtures validate credit/capacity gating, bounded confirmed residual output,
-empty prompt pieces, cancellation and retirement without creating threads.
-Numerical round hooks and GPU demand/performance measurements remain next.
-No C1 throughput, concurrency or serving gain is inferred from these fixtures.
+The shared [confirmed-window gate](ROUND.md) now controls original TensorFold
+admission/round calls. The matched original-weight campaign completes61 requests
+per arm through64K, preserving all122 full original IDs and14 demand-control
+prefixes. No work dispatches during the checked zero-credit hold; partial
+credits preserve complete speculative windows. CPU fixtures cover bounded
+confirmed residuals, empty steps, cancellation, error retirement and lifetime
+pins without adding C threads. [Full measured values](TENSORFOLD-REACTIVE.md).
+
+Original/reactive prose C1 decode is53.63/53.53 token/s, code64.96/65.01,
+fresh64K prefill2404.78/2445.57 and occupied64K decode44.70/44.90. Observed
+median differences remain small; no reactive speedup or serving gain is
+established. Original numerical batching supplies the concurrency gain.
+The first integration gates the whole original batch, so a row without demand
+can still block ready peers. Independent ready-row selection, production core
+jobs and autonomous C17 numerical ownership remain subsequent gates.
 
 The [small-row HC fusion](DGX-HC-FUSION.md) preserves the C17 reactive flow,
 one inference owner and16 I/O workers. All41 native checks and13 original-model
