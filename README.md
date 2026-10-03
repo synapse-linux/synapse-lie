@@ -18,10 +18,11 @@ sampled chat are enabled by default. Native .158 Debug/Release/ASan each pass
 the three focused lifetime/parser/thermal cases. The matched GPU comparison
 completes100 requests per entry: all200 full sequences equal the original HTTP
 IDs. C/Python C1 prose decode is53.52/53.77 tok/s, code65.17/65.28, and64K
-fresh prefill2412.53/2414.92. The8K pure-prefill difference requires a separate
-reverse-order repetition before throughput acceptance. The earlier interrupted
-arm and status-read failure remain preserved. Production shared-core reactive
-integration is a subsequent gate. The262144-token window is capacity; physical
+fresh prefill2412.53/2414.92. The completed reverse-order8K repetition differs
+by0.022%, accepting tested baseline continuity while preserving the earlier
+variation and failed arms. The shared C17 confirmed-window gate now passes
+Debug/Release/ASan/UBSan lifetime fixtures; its numerical TensorFold hooks and
+production client binding remain next. The262144-token window is capacity; physical
 prompt length, reply limit and2048-row prefill chunks are distinct.
 See [every value, distribution and graph](docs/TENSORFOLD-C-ENTRY.md).
 

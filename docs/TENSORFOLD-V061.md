@@ -66,9 +66,11 @@ quality scripts, with controller/container/qualifier exit 0. The additional occu
 These are original TensorFold HTTP results, not the C entry or owned C17 port.
 The full v0.6.1 source is now connected to the C entry. The
 [matched C/direct-Python comparison](TENSORFOLD-C-ENTRY.md) completes100 requests
-per entry, with all full IDs equal to these HTTP witnesses. Performance
-acceptance awaits a separate8K prefill repetition; shared-core reactive
-integration and autonomous numerical conversion remain subsequent gates.
+per entry, with all full IDs equal to these HTTP witnesses. The completed
+reverse-order8K repetition preserves prefill within0.022%, accepting tested
+baseline continuity. [Shared C17 window integration](ROUND.md) has begun with
+qualified CPU lifetime fixtures; numerical round hooks and autonomous
+numerical conversion remain subsequent gates.
 
 ### Workload provenance
 

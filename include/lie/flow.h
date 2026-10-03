@@ -68,6 +68,11 @@ lie_flow_status lie_flow_begin(lie_flow *, lie_flow_ticket);
  * late completion after cancel/fail is discarded, never delivered as data. */
 lie_flow_status lie_flow_commit(lie_flow *, lie_flow_ticket, size_t bytes,
                                 uint64_t tokens, int finish);
+/* A completed numerical step with no confirmed output (e.g. a prompt piece).
+ * Requires a RUNNING loan and completed device work. Refunds all credits,
+ * preserves ACTIVE, and retires the loan after cancellation without output.
+ * It does not cancel a step or authorize freeing outstanding GPU inputs. */
+lie_flow_status lie_flow_return_empty(lie_flow *, lie_flow_ticket);
 /* Retire failed work ONLY after it completed or was never dispatched.
  * This does not interrupt/wait for a kernel. Never use it as async GPU abort. */
 lie_flow_status lie_flow_abort(lie_flow *, lie_flow_ticket, int error_code);

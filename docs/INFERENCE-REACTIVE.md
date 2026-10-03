@@ -1,5 +1,16 @@
 # Reactive execution inside pure inference — investigation, not a speed claim
 
+The complete TensorFold v0.6.1 C/Python baseline now preserves all200 original
+full token witnesses through64K, and the reverse-order8K prefill repetition
+differs by0.022%. These are baseline continuity controls using the unchanged
+upstream scheduler, not measurements of the new C reactive gate.
+
+The shared [confirmed-window gate](ROUND.md) begins C core integration. Its CPU
+fixtures validate credit/capacity gating, bounded confirmed residual output,
+empty prompt pieces, cancellation and retirement without creating threads.
+Numerical round hooks and GPU demand/performance measurements remain next.
+No C1 throughput, concurrency or serving gain is inferred from these fixtures.
+
 The [small-row HC fusion](DGX-HC-FUSION.md) preserves the C17 reactive flow,
 one inference owner and16 I/O workers. All41 native checks and13 original-model
 output sequences pass, but repeated8K/C1 medians change1997.05→1991.58 prefill

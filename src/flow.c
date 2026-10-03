@@ -167,6 +167,22 @@ done:
     pthread_mutex_unlock(&f->mutex);
     return status;
 }
+lie_flow_status lie_flow_return_empty(lie_flow *f, lie_flow_ticket ticket) {
+    if (!f) return LIE_FLOW_INVALID;
+    pthread_mutex_lock(&f->mutex);
+    lie_flow_status status = LIE_FLOW_INVALID;
+    if (matches(f, ticket, f->in_flight, SLOT_RUNNING)) {
+        slot *s = &f->slots[f->in_flight];
+        if (f->end == LIE_FLOW_ACTIVE) {
+            if (f->demand != UINT64_MAX) f->demand = add_demand(f->demand, s->grant);
+            status = LIE_FLOW_OK;
+        } else status = LIE_FLOW_CLOSED;
+        s->state = SLOT_FREE; f->in_flight = NO_SLOT;
+        notify(f, LIE_FLOW_WORK_READY); notify(f, LIE_FLOW_OUTPUT_READY);
+    }
+    pthread_mutex_unlock(&f->mutex);
+    return status;
+}
 lie_flow_status lie_flow_abort(lie_flow *f, lie_flow_ticket ticket, int error) {
     if (!f || !error) return LIE_FLOW_INVALID;
     pthread_mutex_lock(&f->mutex);

@@ -1,0 +1,1 @@
+{"time_ns": 1791056576434527065, "exit_code": 0, "collector_absent": true, "lease_free": true, "gpu_free": true, "reference_stopped": true, "reference_configuration_preserved": true, "lease": {"path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock", "device": 66306, "inode": 35395086}}

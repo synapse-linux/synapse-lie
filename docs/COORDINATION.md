@@ -29,8 +29,18 @@ identities absent and all five capsules unchanged. The independent postflight
 also verifies collector retirement, the same lease free and no GPU clients.
 GPU/ACPI peaks73/84.4 C, minimum headroom12 C, no policy violations.
 The reference remains stopped with configuration/image/mounts preserved. The
-next separately leased reverse-order8K repetition retains the same qualified
-executable and numerical source; performance acceptance awaits that control.
+separately leased reverse-order8K repetition retains the same qualified
+executable and numerical source, both arms/controller0 and14 exact generated
+sequences against the corresponding original witnesses/prefixes. Original
+summary prefill is4.5481/4.5471 s C/Python, accepting tested entry continuity.
+No thermal violation occurs. The subsequent shared C17 window core passes
+Debug/Release/ASan/UBSan CPU lifetime/flow/generation/boundary tests,7 per mode,
+with the initial missing-fixture CTest8/controller125 preserved. No GPU model
+or GPU build runs in this core fixture phase. Final collection at
+1791056398615870568 ns verifies158 files,130 recorded identities absent, all
+eight capsules unchanged and collector retirement in an independent postflight.
+The same lease is available, GPU free and the reference remains stopped with
+complete configuration/mounts preserved.
 [Full matched results](TENSORFOLD-C-ENTRY.md).
 No .155/.157 action, foreign signal, publication or inter-thread ACK is required.
 

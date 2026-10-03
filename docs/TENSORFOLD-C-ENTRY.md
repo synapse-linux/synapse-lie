@@ -46,13 +46,33 @@ request and group timing. C executes before Python in this campaign.
 | 32768 | 13.6798 | 2395.36 | 13.5745 | 2413.94 | -0.77% |
 | 65536 | 27.1648 | 2412.53 | 27.1380 | 2414.92 | -0.10% |
 
-The 8K difference requires a focused repetition before accepting performance
+The 8K difference prompted a focused repetition before accepting performance
 continuity. Its three C timings are4.1500/4.5525/4.5085 seconds; Python gives
 4.2175/4.0725/4.0461. No causal attribution to embedding, SSD, page cache or
 temperature is established by these observations. OS page cache is uncontrolled.
 The reverse-order control uses the same qualified executable and numerical
 source, with six distinct8K inputs and fresh model-prefix state,16 outputs each.
 The first campaign remains separate and is not overwritten or averaged away.
+
+The completed repetition has seven requests per entry (one excluded warmup),
+all14 generated sequences equal the corresponding original HTTP IDs, both
+arms/controller0. For the added tutorial instruction this checks the first16
+IDs of the original2048-token witness; it is not a second HTTP run at cap16.
+
+| Fresh8K instruction | C prefill s | Python prefill s | C tok/s | Python tok/s | C speed difference |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original summary | 4.5481 | 4.5471 | 1801.19 | 1801.59 | -0.022% |
+| Added long tutorial,16 outputs | 4.3090 | 4.3083 | 1901.14 | 1901.45 | -0.016% |
+
+Each row is three distinct inputs per entry. These short controls qualify
+prefill, not sustained decode. The earlier8K speed difference does not repeat
+as a fixed entry penalty; its cause remains unproven. The complete-path entry's
+performance continuity is accepted for these tested inputs and lengths, based
+on this repetition and the completed8K–64K campaign. This is not a statistical
+speedup claim or reproduction of the historical README headline workloads.
+[Repeat CSV](benchmarks/2026-10-03/tensorfold-v061-prefill-repeat/requests.csv),
+[all values and source continuity](benchmarks/2026-10-03/tensorfold-v061-prefill-repeat/summary.json),
+[repeat graph](benchmarks/2026-10-03/tensorfold-v061-prefill-repeat/prefill.svg).
 
 Five measured homogeneous groups per concurrency. Decode uses actual completed
 token count divided by upstream `decode_s`; aggregate group throughput also
@@ -107,7 +127,7 @@ Archive SHA-256:
 `7089e9bc0ea51a54b5784cc0f326c9dfc558447cf40497f850e0e9cfde277df9`.
 Sources, builds, private caches and evidence are persistent outside `/tmp`.
 
-Performance acceptance awaits the8K repetition. The current C boundary returns
+The repetition closes the complete-path C-entry baseline gate. The current C boundary returns
 completed JSON and preserves upstream scheduling. Its output callbacks do not
 apply owned C demand before GPU rounds. Genuine shared-core integration must
 own bounded admission, credit gating, cancellation, retirement and metrics,
@@ -115,3 +135,16 @@ while retaining the whole numerical MTP/vision path inside the adapter.
 Mapping it to the AR one-token executor ABI would change that path. Neither
 additional callbacks nor this completed comparison qualify production reactive
 inference, HTTP serving,128K/256K physical inputs or the autonomous C17 port.
+
+Shared integration starts with the [C17 confirmed-window gate](ROUND.md).
+Its focused CPU lifetime/sanitizer qualification is complete; numerical
+TensorFold round hooks and the production shared-core client binding remain
+next. The original benchmark above did not use that new gate.
+
+Final collection including the repetition and new core CPU qualification
+verifies158 raw files,130 recorded identities absent, all eight source capsules
+unchanged, GPU free and reference preserved. A fresh postflight additionally
+checks the collector absent and the same lease available. Final archive SHA-256:
+`373a2dea50002e03202fc5e048f27ed116ba52af1b75def1d0b1b2a733a9b7e2`.
+[Final verification](benchmarks/2026-10-03/tensorfold-v061-prefill-repeat/verification.json),
+[independent postflight](benchmarks/2026-10-03/tensorfold-v061-prefill-repeat/postflight.json).

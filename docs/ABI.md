@@ -479,6 +479,23 @@ Language/build ownership and feature qualification remain separate; see the
 [separation assessment](BACKEND.md#separation-assessment--2026-10-02).
 
 
+## Shared confirmed-window gate
+
+`lie/round.h` adds a model/HTTP-independent C17 helper over the existing flow.
+Its creator owns numerical begin/accept/pump/fail/finish; output consumers use
+the borrowed flow, and snapshots are mutex-protected cross-thread copies.
+The fixed budget and maximum quantum1–64 bound confirmed residual output.
+Another numerical window cannot begin until that residual drains. This does
+not change executor ABI2/3 or make their AR providers speculative-capable.
+
+`lie_flow_return_empty` retires a matching RUNNING reservation only after an
+actual completed no-output step, refunding its credits without terminating an
+ACTIVE flow. Cancelled in-flight work still retains its loan until completion.
+Existing zero-output/no-stop AR decode validation is unchanged. Terminal
+metadata precedes final output publication; staged final chunks delay completion.
+Confirmed/published/staged counters remain distinct from proposals and delivery.
+[Full ownership, states, metrics and qualification](ROUND.md).
+
 ## Shared core client API 1
 
 The separate experimental complete-path boundary in `lie/tensorfold_path.h`

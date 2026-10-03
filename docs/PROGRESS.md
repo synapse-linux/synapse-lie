@@ -36,14 +36,32 @@ the original short controls, separate16-output pure-prefill controls at
 controller now exit0; all200 full sequences equal the qualified original HTTP
 IDs. Imported modules, numerical source and profile values match. Decode median
 differences are -1.08% to +0.17%; pure16K/32K/64K prefill differences are
--2.33%/-0.77%/-0.10%. The8K prefill difference is -9.67%, requiring the separate
-reverse-order fresh8K repetition before performance acceptance. Only after
-this gate passes does integration into the shared core start. 262144 is the
+-2.33%/-0.77%/-0.10%. The first8K prefill difference is -9.67%; the completed
+reverse-order fresh8K repetition gives4.5481/4.5471 s and -0.022% for the original
+summary instruction, -0.016% for the added long instruction. All14 repetition
+IDs remain exact, source/profile unchanged, both arms/controller0. The first
+campaign remains separate; no cause of its8K variation is asserted. Complete
+C-entry baseline performance continuity is accepted at these tested points.
+Integration into the shared core now begins. 262144 is the
 prompt+reply window; the maximum completed physical prompt here is65536.
 Collection verifies114 raw files,65 owned identities absent, five capsules
 unchanged, lease free/GPU free/reference preserved and a separate collector
 retirement postflight. GPU/ACPI peaks73/84.4 C, minimum headroom12 C, no thermal
 violations. [Complete matched values and graphs](TENSORFOLD-C-ENTRY.md).
+
+The shared C17 `lie_round` component preserves complete numerical windows while
+crediting only confirmed output. At most quantum-1 confirmed IDs remain staged;
+another numerical step waits for their consumption. Empty completed prompt
+pieces refund credits without false termination. The helper creates no threads
+and exports through the headless core, independent of HTTP/model/platform.
+.158 Debug/Release/ASan/UBSan each pass7 focused CTests for windows, existing
+flow/generation and complete-boundary/metadata/thermal fixtures. Initial missing
+metadata fixture retains CTest8/controller125. Numerical round hooks and the
+production shared-core job binding are not yet connected; baseline GPU results
+above did not use this helper. No measured reactive speedup is claimed.
+Final collection verifies158 raw files,130 owned identities absent, eight
+source capsules unchanged and collector retirement/lease/GPU/reference state.
+[Core window contract and CPU qualification](ROUND.md).
 
 ## Current complete TensorFold reference before conversion — 2026-10-03
 

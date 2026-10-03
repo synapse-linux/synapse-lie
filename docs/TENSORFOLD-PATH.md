@@ -27,8 +27,10 @@ the larger allocated scratch (2083 for the converged five-slot configuration).
 The262144 window is capacity per stream, not the physical prompt length;
 prefill-table points are physical input lengths, reply limit is separate.
 The [matched v0.6.1 GPU campaign](TENSORFOLD-C-ENTRY.md) completes100 requests
-per entry, all full IDs exact. Performance acceptance awaits a separate8K
-fresh-prefill repetition; production shared-core integration remains subsequent.
+per entry, all full IDs exact. The completed reverse-order8K fresh-prefill
+repetition differs by0.022%, accepting baseline continuity at the tested points.
+The [shared confirmed-window C gate](ROUND.md) starts core integration; its
+numerical/production client binding and GPU qualification remain subsequent.
 
 The owner's current direction is to import and test the complete engine before
 reordering or converting its implementation. `LIE_TENSORFOLD_PATH=ON` explicitly
