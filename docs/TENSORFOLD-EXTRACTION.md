@@ -1,7 +1,8 @@
 # TensorFold execution path to extract for LIE on DGX Spark
 
 Status: **C17 weight ownership, numerical text stages and shared CUDA session
-qualified; original full-model generation and matched performance pending**.
+qualified; shared generation and physical-token benchmark added; original
+full-model generation and matched performance pending**.
 Date: 2026-10-03.
 Worktree: `feature/dgx-spark`, based on
 the qualified AMD checkpoint `07427b1`. The owner's target is the same checkpoint
@@ -339,6 +340,13 @@ cancellation and exact agreement to manually driven session/sampler predictions.
 Native 39/39 Debug/ASan suites plus GPU memcheck/initcheck pass. This completes
 the reusable controller composition; original-model AR, tokenizer and production
 worker/HTTP binding remain work. No speedup is inferred from the fixture.
+
+The [CUDA physical-token benchmark](CUDA-BENCH.md) now drives that shared
+controller with explicit budgets and separate loading/prefill-to-sample/output
+timings. Synthetic C1/C2 and memory checks pass. Actual original metadata plans
+include 131072 and 258000-token input and C5, without reading tensor payloads.
+Original-model AR, an optimized build and repeated matched performance remain
+pending; the new CUDA JSONL schema still needs chart export.
 
 1. **Same-format input and numerical primitive**: bounded C17 Safetensors/model
    metadata and affine32 loader/packing; C CUDA boundary; one raw-pointer qmm

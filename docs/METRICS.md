@@ -1,5 +1,15 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The [CUDA benchmark client](CUDA-BENCH.md) records monotonic wall timestamps
+outside HTTP: loading, setup, generation, prompt acceptance with first sampling,
+first/last/per-token observation and request completion. Successful output
+serialization and retirement are outside generation timing. A zero first-token
+time means no emitted token; stop can advance input without output. Prefill-to-
+sample includes host sampling/readback and scheduler contention; it is not a GPU
+kernel timer. Fixture timings are retained as contract checks, without a model
+performance claim. No production metric schema changes. Memory plans state
+accounted allocations/allowances and excluded runtime/catalogue overhead.
+
 The [shared generator](GENERATION.md) exposes owner-side snapshots for prompt
 length, absorbed input, prefilled rows, prefill/decode windows, sampled candidates,
 published tokens, pending token and finish/outcome. Sample counts include stop

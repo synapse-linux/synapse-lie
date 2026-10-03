@@ -1,5 +1,21 @@
 # DS4 / synapse-lie coordination
 
+## DGX Spark physical-token benchmark window completed — 2026-10-03
+
+The dedicated `.158` assignment admits **22 native arms**, each using the own
+EX|NB lease and fresh preflight; all pass. Debug/ASan suites pass 40/40, synthetic
+GPU client and memcheck/initcheck pass, and four CLI commands plan original model
+memory using metadata only. No original tensor payload is read or reference
+service changed. No main/Q2 communication or ACK is required.
+
+Postflight at **2026-10-03 02:32:45.639654454 UTC** verifies all **44** recorded
+owned identities absent, both 298-file capsules unchanged, the same lease free,
+and **99 collected files** by hash. Reference/model metadata and shard stats
+are unchanged. GPU/platform peaks are 46/59.8 C; minimum MemAvailable is
+12950450176 bytes. Admission estimates retain their limits. No `.157` work,
+foreign termination, installation, tuning, deployment or publication. See the
+[client receipt](benchmarks/2026-10-03/dgx-cuda-bench/verification.json).
+
 ## DGX Spark asynchronous-generation window completed — 2026-10-03
 
 The exclusive `.158` assignment requires no communication or ACK from main/Q2.

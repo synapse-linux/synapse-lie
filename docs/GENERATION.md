@@ -104,8 +104,9 @@ Final results and command/source bindings are recorded in the
 [qualification receipt](benchmarks/2026-10-03/dgx-generation/verification.json).
 No original checkpoint payload or original-model performance is measured here.
 
-Next is an original-model driver using this shared controller, with exact input
-and output IDs, explicit budgets, and separate load/prefill/decode timings.
+The [physical-token benchmark client](CUDA-BENCH.md) now uses this shared
+controller with exact input/output IDs, explicit budgets and separate timing
+intervals. Its original-model execution remains to qualify.
 Tokenizer/chat formatting and production worker/HTTP integration follow the same
 core contract. Native GPU batching, MTP, vision, portable RAM/optional SSD state
 and long-context quality/performance remain required. Current sessions still

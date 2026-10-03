@@ -1,0 +1,318 @@
+/* SPDX-License-Identifier: MIT */
+/* Physical-token CUDA benchmark client over the shared C17 generator. */
+#include "lie/cuda_qwen_execution.h"
+#include <errno.h>
+#include <fcntl.h>
+#include <inttypes.h>
+#include <math.h>
+#include <poll.h>
+#include <signal.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/stat.h>
+#include <time.h>
+#include <unistd.h>
+#ifndef LIE_SESSION_STUB
+#include <cuda_runtime_api.h>
+#endif
+#define BENCH_USERS 8u
+#define BENCH_CONTEXT 1048576u
+#define BENCH_OUTPUT 4096u
+#define MIB UINT64_C(1048576)
+static volatile sig_atomic_t interrupted;
+static void stop(int sig) { (void)sig; interrupted=1; }
+static uint64_t now_ns(void) {
+    struct timespec t;
+    if(clock_gettime(CLOCK_MONOTONIC,&t))return 0;
+    return (uint64_t)t.tv_sec*UINT64_C(1000000000)+(uint64_t)t.tv_nsec;
+}
+struct bench_options {
+    const char *model,*tokens,*output;
+    uint32_t context,chunk,outputs,users,kv_bits,timeout,plan_only,ignore_eos;
+    uint64_t budget;
+    lie_sampling sampling;
+};
+static int integer(const char *s,uint64_t maximum,uint64_t *out) {
+    if(!s || !*s)return 0;
+    uint64_t n=0;
+    for(;*s;++s) {
+        if(*s<'0' || *s>'9' || n>maximum/10 || (n==maximum/10 && (unsigned)(*s-'0')>maximum%10))return 0;
+        n=n*10+(unsigned)(*s-'0');
+    }
+    *out=n;return 1;
+}
+static int real(const char *s,double *out) {
+    if(!s || !*s || strspn(s,"0123456789+-.eE")!=strlen(s))return 0;
+    char *end;errno=0;double n=strtod(s,&end);
+    if(errno || *end || !isfinite(n))return 0;
+    *out=n;return 1;
+}
+static int options(int argc,char **argv,struct bench_options *out) {
+    struct bench_options o={.output="-",.context=8192,.chunk=256,.outputs=32,.users=1,.kv_bits=8,.timeout=600,.sampling={1234,1,.95,20}};
+    for(int i=1;i<argc;++i) {
+        const char *key=argv[i];
+        if(!strcmp(key,"--plan-only")) { o.plan_only=1;continue; }
+        if(!strcmp(key,"--ignore-eos")) { o.ignore_eos=1;continue; }
+        if(++i==argc)return 0;
+        const char *v=argv[i];uint64_t n;
+        if(!strcmp(key,"--model"))o.model=v;
+        else if(!strcmp(key,"--tokens"))o.tokens=v;
+        else if(!strcmp(key,"--output"))o.output=v;
+        else if(!strcmp(key,"--temperature")) { if(!real(v,&o.sampling.temperature))return 0; }
+        else if(!strcmp(key,"--top-p")) { if(!real(v,&o.sampling.top_p) || o.sampling.top_p<0 || o.sampling.top_p>1)return 0; }
+        else if(!strcmp(key,"--seed")) { if(!integer(v,UINT64_MAX,&o.sampling.seed))return 0; }
+        else {
+            if(!integer(v,UINT32_MAX,&n))return 0;
+            if(!strcmp(key,"--context"))o.context=(uint32_t)n;
+            else if(!strcmp(key,"--chunk"))o.chunk=(uint32_t)n;
+            else if(!strcmp(key,"--output-tokens"))o.outputs=(uint32_t)n;
+            else if(!strcmp(key,"--concurrency"))o.users=(uint32_t)n;
+            else if(!strcmp(key,"--kv-bits"))o.kv_bits=(uint32_t)n;
+            else if(!strcmp(key,"--timeout"))o.timeout=(uint32_t)n;
+            else if(!strcmp(key,"--top-k"))o.sampling.top_k=(uint32_t)n;
+            else if(!strcmp(key,"--memory-budget-mib"))o.budget=n*MIB;
+            else return 0;
+        }
+    }
+    if(!o.model || !*o.model || !o.tokens || !*o.tokens || !o.output || !*o.output ||
+       !o.context || o.context>BENCH_CONTEXT || !o.chunk || o.chunk>o.context ||
+       !o.outputs || o.outputs>BENCH_OUTPUT || o.outputs>=o.context || !o.users || o.users>BENCH_USERS ||
+       (o.kv_bits!=8 && o.kv_bits!=16) || !o.timeout || o.timeout>7200 || (!o.plan_only && !o.budget))return 0;
+    *out=o;return 1;
+}
+static int whitespace(int c) { return c==' ' || c=='\n' || c=='\r' || c=='\t' || c=='\v' || c=='\f'; }
+/* Regular, bounded ASCII input only. No implicit tokenizer or chat template. */
+static int read_tokens(const char *path,uint32_t limit,uint32_t vocab,int32_t **out,uint32_t *count) {
+    int fd=open(path,O_RDONLY|O_NONBLOCK);if(fd<0)return 0;
+    struct stat st;
+    if(fstat(fd,&st) || !S_ISREG(st.st_mode) || st.st_size<1 || (uint64_t)st.st_size>16*MIB) { close(fd);return 0; }
+    FILE *f=fdopen(fd,"rb");if(!f) { close(fd);return 0; }
+    int32_t *ids=malloc((size_t)limit*sizeof(*ids));if(!ids) { fclose(f);return 0; }
+    uint32_t n=0;uint64_t value=0,bytes=0;unsigned digits=0;int c,valid=1;
+    while((c=fgetc(f))!=EOF) {
+        if(++bytes>16*MIB) { valid=0;break; }
+        if(c>='0' && c<='9') {
+            if(++digits>10 || value>(UINT32_MAX-(unsigned)(c-'0'))/10) { valid=0;break; }
+            value=value*10+(unsigned)(c-'0');
+        } else if(whitespace(c)) {
+            if(digits) { if(n==limit || value>=vocab) { valid=0;break; }ids[n++]=(int32_t)value;value=0;digits=0; }
+        } else { valid=0;break; }
+    }
+    if(valid && digits) { if(n==limit || value>=vocab)valid=0;else ids[n++]=(int32_t)value; }
+    if(ferror(f) || !n)valid=0;
+    if(fclose(f))valid=0;
+    if(!valid) { free(ids);return 0; }
+    *out=ids;*count=n;return 1;
+}
+struct bench_plan {
+    lie_cuda_qwen_session_options session;
+    lie_cuda_qwen_session_sizes sizes;
+    lie_cuda_qwen_weight_options weights;
+    lie_generator_options generator;
+    lie_io_options io;
+    lie_flow_options flow;
+    uint64_t resident,accounted;
+};
+static int add(uint64_t *a,uint64_t b) { if(*a>UINT64_MAX-b)return 0;*a+=b;return 1; }
+static lie_status plan(const struct bench_options *o,const lie_qwen_model_weights *host,uint32_t n,struct bench_plan *p,lie_error *e) {
+    const lie_qwen_mlx_config *c=lie_qwen_model_weights_config(host);
+    if(!c || o->context>c->context || n>o->context-o->outputs)return LIE_INVALID;
+    *p=(struct bench_plan){0};
+    p->session=(lie_cuda_qwen_session_options){o->context,n<o->chunk?n:o->chunk,o->kv_bits,10,0,0,0};
+    lie_status r=lie_cuda_qwen_session_plan(host,&p->session,&p->sizes,e);if(r!=LIE_OK)return r;
+    p->session.device_budget_bytes=p->sizes.device_bytes;p->session.pinned_budget_bytes=p->sizes.pinned_bytes;p->session.host_budget_bytes=p->sizes.host_bytes;
+    for(uint32_t i=0;i<1+c->layers+c->ple_count;++i) {
+        lie_qwen_model_weight_group g;r=lie_qwen_model_weights_group(host,i,&g,e);if(r!=LIE_OK)return r;
+        if(!add(&p->resident,g.packed_bytes) || g.temporary_device_bytes>UINT64_MAX-p->resident)return LIE_RESOURCE_LIMIT;
+        uint64_t peak=p->resident+g.temporary_device_bytes;
+        if(peak>p->weights.device_budget_bytes)p->weights.device_budget_bytes=peak;
+        if(g.staging_bytes>p->weights.staging_budget_bytes)p->weights.staging_budget_bytes=g.staging_bytes;
+    }
+    size_t sampler;r=lie_sampler_plan(c->vocab,&o->sampling,&sampler,e);if(r!=LIE_OK)return r;
+    /* Explicit 64 KiB/request allowance for controller and client metadata;
+     * includes output IDs/timestamps separately below. Not a runtime RSS cap. */
+    uint64_t allowance=65536+(uint64_t)n*4;
+    if(!add(&allowance,sampler) || allowance>SIZE_MAX)return LIE_RESOURCE_LIMIT;
+    p->generator=(lie_generator_options){.sampling=o->sampling,.max_tokens=o->outputs,.memory_budget_bytes=(size_t)allowance};
+    if(!o->ignore_eos)for(uint32_t i=0;i<c->eos_count;++i)p->generator.stop_ids[p->generator.stop_count++]=(int32_t)c->eos[i];
+    p->io=(lie_io_options){c->ple_count?c->ple_count*o->users:1,sizeof(lie_qwen_ple_read),SIZE_MAX};
+    p->flow=(lie_flow_options){1,sizeof(lie_generator_token),SIZE_MAX};
+    size_t io,flow;
+    if(lie_io_storage(&p->io,&io)!=LIE_IO_OK || lie_flow_storage(&p->flow,&flow)!=LIE_FLOW_OK)return LIE_INVALID;
+    p->io.memory_budget_bytes=io;p->flow.memory_budget_bytes=flow;
+    uint64_t per=p->sizes.device_bytes;
+    if(!add(&per,p->sizes.pinned_bytes) || !add(&per,p->sizes.host_bytes) || !add(&per,allowance) ||
+       !add(&per,flow) || !add(&per,lie_cuda_qwen_execution_storage()) || !add(&per,(uint64_t)o->outputs*16) || per>UINT64_MAX/o->users)return LIE_RESOURCE_LIMIT;
+    p->accounted=per*o->users;
+    if(!add(&p->accounted,p->weights.device_budget_bytes) || !add(&p->accounted,p->weights.staging_budget_bytes) ||
+       !add(&p->accounted,io) || !add(&p->accounted,(uint64_t)(o->context-o->outputs)*4))return LIE_RESOURCE_LIMIT;
+    return LIE_OK;
+}
+struct bench_request {
+    lie_cuda_qwen_execution *owner;lie_execution execution;lie_generator *generator;lie_flow *flow;
+    lie_generator_state state;
+    int32_t *ids;uint64_t *times;uint32_t count;
+    uint64_t prefill_ns,first_ns,last_ns,end_ns;
+};
+static void diagnostic(const char *stage,lie_status s,const lie_error *e) { fprintf(stderr,"CUDA benchmark %s failed (%u): %s\n",stage,(unsigned)s,e->message); }
+static int wait_for(struct pollfd *fds,nfds_t count,int timeout) {
+    int r=poll(fds,count,timeout);
+    return r<0 && errno!=EINTR?-1:0;
+}
+static int execute(const struct bench_options *o,lie_qwen_model_weights *host,const int32_t *ids,uint32_t n,FILE *out) {
+    lie_error error={0};struct bench_plan p;lie_status r=plan(o,host,n,&p,&error);
+    if(r!=LIE_OK) { diagnostic("plan",r,&error);return 2; }
+    fprintf(out,"{\"event\":\"plan\",\"schema\":\"synapse-lie.cuda-bench.v1\",\"engine\":\"lie-owned-cuda\",\"prompt_tokens\":%u,\"output_limit\":%u,\"context\":%u,\"chunk\":%u,\"concurrency\":%u,\"kv_bits\":%u,\"weights_bytes\":%"PRIu64",\"loading_peak_device_bytes\":%"PRIu64",\"loading_staging_bytes\":%"PRIu64",\"session_device_bytes\":%"PRIu64",\"session_pinned_bytes\":%"PRIu64",\"session_host_bytes\":%"PRIu64",\"accounted_bytes\":%"PRIu64",\"memory_budget_bytes\":%"PRIu64",\"metadata_only\":%s}\n",n,o->outputs,o->context,p.session.max_rows,o->users,o->kv_bits,p.resident,p.weights.device_budget_bytes,p.weights.staging_budget_bytes,p.sizes.device_bytes,p.sizes.pinned_bytes,p.sizes.host_bytes,p.accounted,o->budget,o->plan_only?"true":"false");
+    if(fflush(out))return 3;
+    if(o->plan_only)return 0;
+    if(p.accounted>o->budget) { fputs("Declared memory budget is smaller than the accounted plan\n",stderr);return 2; }
+#ifndef LIE_SESSION_STUB
+    size_t available,total;cudaError_t ce=cudaMemGetInfo(&available,&total);
+    if(ce!=cudaSuccess || p.accounted>available) { fputs("CUDA memory observation refused the accounted plan\n",stderr);return 2; }
+#endif
+    struct bench_request q[BENCH_USERS]={0};lie_cuda_qwen_weights *weights=NULL;lie_io *io=NULL;
+    int status=0,retained=0;uint64_t load_start=now_ns(),load_end=0,setup_end=0,start=0,end=0;
+    if(!load_start)return 3;
+#define CHECK(call,label) do { r=(call);if(r!=LIE_OK) { diagnostic(label,r,&error);status=3;goto cleanup; } } while(0)
+    CHECK(lie_qwen_model_weights_verify(host,&error),"calibration");
+    CHECK(lie_cuda_qwen_weights_create(host,&p.weights,&weights,&error),"weight creation");
+    const lie_qwen_mlx_config *c=lie_qwen_model_weights_config(host);
+    for(uint32_t i=0;i<1+c->layers+c->ple_count;++i) {
+        if(interrupted || now_ns()-load_start>(uint64_t)o->timeout*1000000000) { status=interrupted?130:124;goto cleanup; }
+        CHECK(lie_cuda_qwen_weights_load(weights,i,&error),"weight loading");
+    }
+    load_end=now_ns();
+    if(lie_io_create(&p.io,&io)!=LIE_IO_OK) { status=3;goto cleanup; }
+    for(uint32_t i=0;i<o->users;++i) {
+        q[i].ids=calloc(o->outputs,sizeof(*q[i].ids));q[i].times=calloc(o->outputs,sizeof(*q[i].times));
+        if(!q[i].ids || !q[i].times || lie_flow_create(&p.flow,&q[i].flow)!=LIE_FLOW_OK) { status=3;goto cleanup; }
+        CHECK(lie_cuda_qwen_execution_create(weights,io,&p.session,&q[i].owner,&q[i].execution,&error),"session creation");
+        CHECK(lie_generator_create(&q[i].execution,ids,n,&p.generator,q[i].flow,&q[i].generator,&error),"generator creation");
+    }
+    setup_end=now_ns();start=setup_end;
+    for(uint32_t i=0;i<o->users;++i)if(lie_flow_request(q[i].flow,o->outputs)!=LIE_FLOW_OK) { status=3;goto cleanup; }
+    for(;;) {
+        uint32_t done=0,runnable=0;
+        if(interrupted || now_ns()-start>(uint64_t)o->timeout*1000000000) { status=interrupted?130:124;break; }
+        if(lie_io_drain(io)!=LIE_IO_OK) { status=3;break; }
+        for(uint32_t i=0;i<o->users;++i) {
+            struct bench_request *b=&q[i];
+            if(b->state.phase==LIE_GENERATOR_DONE && b->end_ns) { ++done;continue; }
+            CHECK(lie_generator_advance(b->generator,&error),"generation");
+            CHECK(lie_generator_snapshot(b->generator,&b->state,&error),"snapshot");
+            uint64_t at=now_ns();if(!b->prefill_ns && b->state.prefilled==n)b->prefill_ns=at-start;
+            if(lie_flow_drain(b->flow,LIE_FLOW_OUTPUT_READY)!=LIE_FLOW_OK) { status=3;goto cleanup; }
+            for(;;) {
+                lie_flow_event event;lie_flow_status f=lie_flow_next(b->flow,&event);
+                if(f==LIE_FLOW_WOULD_BLOCK)break;
+                if(f!=LIE_FLOW_OK) { status=3;goto cleanup; }
+                if(event.end!=LIE_FLOW_ACTIVE)break;
+                if(event.bytes!=sizeof(lie_generator_token) || event.tokens!=1 || b->count==o->outputs) { status=3;lie_flow_release(b->flow,event.ticket);goto cleanup; }
+                lie_generator_token token;memcpy(&token,event.data,sizeof(token));
+                if(token.ordinal!=b->count || token.position!=n+b->count) { status=3;lie_flow_release(b->flow,event.ticket);goto cleanup; }
+                b->ids[b->count]=token.token;b->times[b->count++]=at-start;
+                if(b->count==1)b->first_ns=at-start;
+                b->last_ns=at-start;
+                if(lie_flow_release(b->flow,event.ticket)!=LIE_FLOW_OK) { status=3;goto cleanup; }
+            }
+            if(b->state.phase==LIE_GENERATOR_DONE) {
+                if(!b->end_ns)b->end_ns=at-start;
+                if(b->state.outcome!=LIE_OK) { status=3;goto cleanup; }
+                ++done;
+            } else if(b->state.phase==LIE_GENERATOR_RUNNABLE || b->state.phase==LIE_GENERATOR_WAIT_CREDIT)runnable=1;
+        }
+        if(done==o->users)break;
+        if(runnable)continue;
+        struct pollfd fds[4*BENCH_USERS];nfds_t nfds=0;
+        for(uint32_t i=0;i<o->users;++i)if(q[i].state.phase!=LIE_GENERATOR_DONE)for(unsigned k=0;k<4;++k) {
+            int fd=lie_generator_fd(q[i].generator,k);if(fd>=0)fds[nfds++]=(struct pollfd){fd,POLLIN,0};
+        }
+        if(!nfds || wait_for(fds,nfds,100)) { status=3;break; }
+    }
+    end=now_ns();
+cleanup:
+    /* Cancel/drain all owned generators before freeing any execution or queue.
+     * Persistent retirement failure keeps borrowed parents alive to process exit. */
+    for(uint32_t i=0;i<o->users;++i)if(q[i].flow)lie_flow_cancel(q[i].flow);
+    uint64_t deadline=now_ns()+UINT64_C(30000000000);
+    for(;;) {
+        unsigned pending=0;
+        if(io && lie_io_drain(io)!=LIE_IO_OK) { retained=1;break; }
+        for(uint32_t i=0;i<o->users;++i)if(q[i].generator) {
+            r=lie_generator_snapshot(q[i].generator,&q[i].state,&error);
+            if(r==LIE_OK && q[i].state.phase!=LIE_GENERATOR_DONE)r=lie_generator_advance(q[i].generator,&error);
+            if(r!=LIE_OK) { diagnostic("retirement",r,&error);retained=1;break; }
+            r=lie_generator_snapshot(q[i].generator,&q[i].state,&error);
+            if(r!=LIE_OK) { retained=1;break; }
+            pending+=q[i].state.phase!=LIE_GENERATOR_DONE;
+        }
+        if(retained || !pending)break;
+        if(now_ns()>=deadline) { retained=1;break; }
+        struct pollfd fd={io?lie_io_fd(io):-1,POLLIN,0};if(wait_for(&fd,1,1)) { retained=1;break; }
+    }
+    if(retained) { fputs("Retirement failed; borrowed resources retained until process exit\n",stderr);return 4; }
+    for(uint32_t i=0;i<o->users;++i) {
+        if(q[i].generator && lie_generator_close(&q[i].generator,&error)!=LIE_OK)return 4;
+        if(q[i].flow) {
+            lie_flow_event event;
+            while(lie_flow_next(q[i].flow,&event)==LIE_FLOW_OK && event.end==LIE_FLOW_ACTIVE)if(lie_flow_release(q[i].flow,event.ticket)!=LIE_FLOW_OK)return 4;
+            if(lie_flow_destroy(&q[i].flow)!=LIE_FLOW_OK)return 4;
+        }
+        if(q[i].owner && lie_cuda_qwen_execution_close(&q[i].owner,&error)!=LIE_OK)return 4;
+    }
+    if(io) {
+        if(lie_io_stop(io)!=LIE_IO_OK)return 4;
+        for(;;) {
+            lie_io_state state;if(lie_io_drain(io)!=LIE_IO_OK || lie_io_snapshot(io,&state)!=LIE_IO_OK)return 4;
+            if(state.worker_done)break;
+            if(now_ns()>=deadline)return 4;
+            struct pollfd fd={lie_io_fd(io),POLLIN,0};if(wait_for(&fd,1,100))return 4;
+        }
+        if(lie_io_close(&io)!=LIE_IO_OK)return 4;
+    }
+    if(weights && lie_cuda_qwen_weights_close(&weights,&error)!=LIE_OK)return 4;
+    if(start && !end)end=now_ns();
+    fprintf(out,"{\"event\":\"input\",\"ids\":[");for(uint32_t i=0;i<n;++i)fprintf(out,"%s%d",i?",":"",ids[i]);fputs("]}\n",out);
+    fprintf(out,"{\"event\":\"run\",\"status\":%d,\"mode\":\"ar\",\"seed\":%"PRIu64",\"temperature\":%.17g,\"top_k\":%u,\"top_p\":%.17g,\"ignore_eos\":%s,\"load_ns\":%"PRIu64",\"setup_ns\":%"PRIu64",\"generation_ns\":%"PRIu64"}\n",status,o->sampling.seed,o->sampling.temperature,o->sampling.top_k,o->sampling.top_p,o->ignore_eos?"true":"false",load_end?load_end-load_start:0,setup_end?setup_end-load_end:0,start?end-start:0);
+    for(uint32_t i=0;i<o->users;++i) {
+        struct bench_request *b=&q[i];
+        fprintf(out,"{\"event\":\"request\",\"request\":%u,\"prompt_tokens\":%u,\"outputs\":%u,\"position\":%u,\"finish\":%u,\"outcome\":%u,\"decode_windows\":%u,\"prefill_to_sample_ns\":%"PRIu64",\"ttft_ns\":%"PRIu64",\"last_output_ns\":%"PRIu64",\"end_ns\":%"PRIu64",\"ids\":[",i,n,b->count,b->state.position,(unsigned)b->state.finish,(unsigned)b->state.outcome,b->state.decode_windows,b->prefill_ns,b->first_ns,b->last_ns,b->end_ns);
+        for(uint32_t j=0;j<b->count;++j)fprintf(out,"%s%d",j?",":"",b->ids[j]);
+        fputs("],\"token_ns\":[",out);for(uint32_t j=0;j<b->count;++j)fprintf(out,"%s%"PRIu64,j?",":"",b->times[j]);fputs("]}\n",out);
+        free(b->ids);free(b->times);
+    }
+    fprintf(out,"{\"event\":\"complete\",\"exit_code\":%d}\n",status);
+    if(fflush(out))status=3;
+    return status;
+#undef CHECK
+}
+static void usage(void) {
+    fputs("Usage: synapse-lie-bench --model DIR --tokens FILE [--plan-only]\n"
+          "  --memory-budget-mib N  Required for execution; accounted allocations only\n"
+          "  --output FILE         Exclusive JSONL file, or - for stdout\n"
+          "  --context N --chunk N --output-tokens N --concurrency N --kv-bits 8|16\n"
+          "  --seed N --temperature N --top-k N --top-p N --ignore-eos --timeout SECONDS\n"
+          "Input: whitespace-separated physical token IDs. CUDA text AR; no tokenizer, MTP or vision.\n",stdout);
+}
+int main(int argc,char **argv) {
+    if(argc==2 && !strcmp(argv[1],"--help")) { usage();return 0; }
+    struct bench_options o;if(!options(argc,argv,&o)) { usage();return 2; }
+    struct sigaction action={0};action.sa_handler=stop;sigemptyset(&action.sa_mask);
+    if(sigaction(SIGINT,&action,NULL) || sigaction(SIGTERM,&action,NULL))return 3;
+    signal(SIGPIPE,SIG_IGN);
+    lie_weight_index *index=NULL;lie_qwen_model_weights *host=NULL;lie_qwen_mlx_config config;lie_error error={0};
+    lie_status r=lie_weight_index_open(o.model,&index,&error);
+    if(r==LIE_OK)r=lie_qwen_mlx_config_load(index,&config,&error);
+    if(r==LIE_OK)r=lie_qwen_model_weights_bind(index,&config,&host,&error);
+    if(r!=LIE_OK) { diagnostic("metadata",r,&error);lie_weight_index_close(&index);return 2; }
+    int32_t *ids=NULL;uint32_t n=0;int status=2;
+    if(!read_tokens(o.tokens,o.context-o.outputs,config.vocab,&ids,&n))fputs("Invalid or oversized physical-token file\n",stderr);
+    else {
+        FILE *out=!strcmp(o.output,"-")?stdout:fopen(o.output,"wx");
+        if(!out)fputs("Cannot create exclusive benchmark output\n",stderr);
+        else { status=execute(&o,host,ids,n,out);if(out!=stdout && fclose(out))status=status?status:3; }
+    }
+    if(status==4)return 4; /* Failed retirement: do not invalidate borrowed metadata. */
+    free(ids);lie_qwen_model_weights_close(&host);lie_weight_index_close(&index);return status;
+}

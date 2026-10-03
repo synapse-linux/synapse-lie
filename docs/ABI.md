@@ -1,5 +1,11 @@
 # Experimental transitional execution ABI 2
 
+The [CUDA benchmark client](CUDA-BENCH.md) consumes the shared generation API
+without altering it. Its separate `synapse-lie.cuda-bench.v1` JSONL schema contains
+plan, exact input, run, request and final completion records; native C token
+frames remain internal. CUDA and existing Gufo build variants currently have
+different benchmark CLI/schema coverage. This adds no HTTP/provider capability.
+
 The [asynchronous generation contract](GENERATION.md) adds internal
 `lie_execution` ABI 1 with copied descriptors, monotonic submission tickets,
 explicit completion/logit loans, whole-window resolution and checked retirement.

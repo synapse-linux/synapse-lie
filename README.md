@@ -1,5 +1,13 @@
 # synapse-lie — Local Inference Engine
 
+The CUDA build now supplies an experimental C17
+[`synapse-lie-bench` client](docs/CUDA-BENCH.md) over the shared generator. It
+accepts physical token files, plans memory without loading weights, runs bounded
+C1/concurrent AR and records exact IDs plus separate loading/prefill-to-sample/
+output timings in JSONL. Native 40/40 Debug/ASan suites and synthetic GPU
+memcheck/initcheck pass. Original metadata plans cover 128K and 258000-token
+inputs; full-model execution and performance remain unqualified.
+
 The [shared C17 generation controller](docs/GENERATION.md) now connects chunked
 prefill, position-keyed sampling and output credits to the asynchronous CUDA
 session. Two requests share one I/O worker with independent cancellation and

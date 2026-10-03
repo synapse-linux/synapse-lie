@@ -1,0 +1,135 @@
+# CUDA physical-token benchmark client
+
+The CUDA build now produces `synapse-lie-bench` from `tools/cuda-bench.c`.
+It uses the [shared asynchronous generator](GENERATION.md), weight owner and
+Qwen session. It accepts a regular file containing ASCII whitespace-separated
+physical token IDs. It does not tokenize text, apply a chat template or call
+HTTP. The existing AMD/Gufo build retains its existing CLI and report schema.
+
+This is an experimental AR driver. Synthetic C1/C2 GPU execution and native
+CPU ownership/parser tests are qualified; original whole-model execution and
+matched performance remain pending. MTP, vision and native GPU batching are not
+enabled. Concurrent requests have independent streams/workspaces and share one
+bounded I/O worker. The CLI creates no inference thread.
+
+## Build and invocation
+
+Use the persistent `.158` source capsule and the normal own lease/preflight
+runner, as recorded in [coordination](COORDINATION.md):
+
+```sh
+cmake --preset dgx-spark-cuda
+cmake --build --preset dgx-spark-cuda --target synapse-lie-bench
+build/dgx-spark-cuda/synapse-lie-bench --help
+```
+
+The qualification preset compiles C17 with Debug settings and selected CUDA
+kernels with their recorded optimization flags. It is not yet the release build
+for final performance comparisons. Assertions in the qualification fixtures
+must remain enabled when preparing a separate optimized benchmark build.
+
+Planning reads only checkpoint metadata; it does not initialize CUDA or read
+tensor payloads:
+
+```sh
+build/dgx-spark-cuda/synapse-lie-bench \
+  --model /path/to/model --tokens prompt.tokens \
+  --context 262144 --chunk 2048 --output-tokens 256 \
+  --concurrency 1 --kv-bits 8 --plan-only --output plan.jsonl
+```
+
+Execution uses the same arguments without `--plan-only`, plus an explicit
+`--memory-budget-mib`. The output file is created exclusively; an existing file
+is never overwritten. `--output -` selects stdout. This command shape does not
+authorize stopping the currently loaded reference service. The complete original
+weights cannot coexist with that service on this host.
+
+Defaults are context8192, chunk256, output32, concurrency1, int8 KV, seed1234,
+temperature1, top-p0.95 and top-k20. Seed accepts the full uint64 range. Supported
+limits are eight concurrent requests and 4096 output tokens. Context is bounded
+by both 1048576 and the model's declared context; the original model currently
+declares 262144. A 1M CLI integer limit is not a qualified 1M model extension.
+All requests use the same copied physical input and sampling settings. EOS IDs
+come from model configuration; `--ignore-eos` explicitly requests fixed-length
+benchmark output. Greedy uses `--temperature 0`.
+
+Input is bounded to 16 MiB and `context - output_limit` IDs. Empty input,
+negative/out-of-vocabulary IDs, non-ASCII separators, overflow and excess tokens
+fail before GPU work. There is no hidden padding or repeat-to-length behavior.
+
+## Memory and lifecycle
+
+Planning sums aligned resident weight groups, the maximum sequential loading
+device requirement, peak raw/packed host staging, each session's device/pinned/
+host storage, the shared I/O queue, flow storage, copied prompts and output
+ID/timestamp buffers. An explicit 64 KiB per-request allowance covers controller
+and client metadata in addition to the sampler. Loading staging and session
+storage are conservatively counted together even though their peaks need not
+coincide. Catalogue/index allocations, weight-owner metadata, thread stacks,
+allocator, CUDA/OS overhead and filesystem page cache are outside this total.
+It is neither process RSS nor a reservation or complete host memory-fit proof.
+
+Before loading, execution rejects a plan above the declared budget and checks
+current CUDA free memory. It then verifies normalization/PLE constants, loads
+all text groups, constructs sessions and starts generation. PLE embedding tables
+stay on disk and supply sparse rows through the shared queue. Their 32 GB disk
+size is not resident weight storage or an SSD KV cache.
+
+The creator polls generation dependencies and consumes copied token frames;
+records are buffered in bounded arrays during generation and written afterward.
+Signals and the timeout cancel requests and retire owned work. `--timeout`
+applies separately to loading and generation; a blocking initialization upload
+can only observe cancellation at the next group boundary. Cleanup has a separate
+30-second observation limit. Failed retirement returns exit4 and retains borrowed
+resources until process exit; it never closes their metadata prematurely.
+
+## JSONL and timing meanings
+
+The versioned schema is `synapse-lie.cuda-bench.v1`. Planning emits one `plan`
+record. Execution adds exact `input` IDs, one `run`, one `request` per session
+and a final `complete` record. Nonzero exits and incomplete files must not be
+averaged as successful measurements. These records need the enclosing campaign's
+checkpoint/source/build identity and telemetry for a reproducible comparison.
+The existing Gufo chart reader does not yet consume this new CUDA schema.
+
+| Field | Meaning |
+| --- | --- |
+| `load_ns` | Verification, weight packing and loading; filesystem cache state is uncontrolled. |
+| `setup_ns` | I/O queue, output buffers, sessions and generators after weight loading. |
+| `generation_ns` | Shared wall interval, excluding successful setup/retirement and JSON serialization. |
+| `prefill_to_sample_ns` | Wall time until all prompt input is accepted, including completed logits, first sampling and scheduler contention. |
+| `ttft_ns` | First token observed by this direct client; zero means no output. This is not HTTP TTFT. |
+| `token_ns`, `last_output_ns` | Each token's observation offset and the last output offset. |
+| `end_ns` | Request completion offset, including a non-emitting stop step. |
+| `position`, `decode_windows` | Absorbed input and completed decode windows, distinct from published outputs. |
+
+For at least two outputs, direct inter-output throughput is
+`(outputs - 1) * 1e9 / (last_output_ns - ttft_ns)`. The first output belongs to
+the prefill interval. Prefill-to-sample rate is
+`prompt_tokens * 1e9 / prefill_to_sample_ns`, explicitly including host sampling
+and scheduling; it is not isolated kernel throughput. In a concurrent run each
+request's wall time includes competition. Keep all values and aggregation choices
+explicit instead of labelling their sum a GPU batching speedup.
+
+## Original metadata plans and qualification
+
+With original int8 KV, capacity262144 and max_rows2048, the metadata plans are:
+
+| Physical prompt | Requests | Accounted bytes | Session device bytes per request |
+| --- | ---: | ---: | ---: |
+| 15, capacity512/chunk7 | 1 | 79765046020 | 247579948 |
+| 131072 | 1 | 86956000952 | 7432645368 |
+| 131072 | 5 | 116712644376 | 7432645368 |
+| 258000 | 1 | 86956508664 | 7432645368 |
+
+All use output_limit8. Aligned resident text weights are 78721167360 bytes and
+peak host loading staging is 794624000 bytes. These four commands read metadata
+only, with the reference service unchanged. They do not prove runtime fit,
+original-model output quality, context coverage or speed.
+
+The [receipt](benchmarks/2026-10-03/dgx-cuda-bench/verification.json) binds native
+Debug/ASan parser/lifetime tests, synthetic C1/C2 GPU runs, memory checks and
+these four plans to source and actual command exits. Next steps are original AR
+numerical/text qualification, an optimized build, repeated matched workloads and
+CUDA-schema graph export; tokenizer/HTTP, MTP, vision, native batching and CUDA
+RAM/optional SSD state remain engine integration work.

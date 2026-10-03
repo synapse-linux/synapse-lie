@@ -1,5 +1,42 @@
 # Isolated OpenAI reactive API increment
 
+## CUDA physical-token benchmark client — 2026-10-03
+
+The CUDA profile now builds [`synapse-lie-bench`](CUDA-BENCH.md) on the shared
+C17 generation controller. It parses bounded physical-token files and immutable
+sampling settings, computes memory before payload access and requires an explicit
+execution budget. Metadata-only planning never initializes CUDA. Actual execution
+loads all text groups, creates independent sessions sharing one I/O worker and
+records exact input/output IDs plus load/setup/prefill-to-sample/first-token/
+per-token/completion times. Output files are exclusive and JSON writes follow
+the timed generation interval. Signals/timeouts use checked cancellation/retirement.
+
+**40/40 native Debug and ASan/UBSan CTests** pass with leak detection. Parser
+refusals, unchanged outputs on failure, budget admission, an injected calloc
+failure and pre-load cancellation retire correctly. Synthetic C1/C2 GPU runs
+produce the same five IDs in all three requests; CUDA memcheck/initcheck report
+zero errors. The qualification build remains Debug for C17, so fixture timings
+are not final performance measurements.
+
+Four original metadata-only plans report **79765046020 bytes** for a small
+capacity512/chunk7 run, **86956000952 bytes** for prompt131072/capacity262144,
+**116712644376 bytes** for that context at C5, and **86956508664 bytes** for
+prompt258000/C1. All use int8 KV and output_limit8. These are bounded allocation
+plans with explicit exclusions, not proof of runtime memory fit or context quality.
+No original model tensor payload is read, and the reference remains loaded.
+
+The [receipt](benchmarks/2026-10-03/dgx-cuda-bench/verification.json) verifies
+**22/22 native arms**, two 298-file capsules and **99 collected files**. At
+**2026-10-03 02:32:45.639654454 UTC**, all 44 recorded owned identities are absent
+and the same lease is free. Reference/model identities are unchanged.
+GPU/platform peaks are 46/59.8 C; minimum MemAvailable is 12950450176 bytes.
+No numerical kernel, dependency, public executor ABI or serving state is changed.
+
+Next: original-model AR qualification and a separate optimized benchmark build,
+then repeated matched contexts/concurrency and CUDA-schema plots. Tokenizer/chat,
+production worker/HTTP binding, MTP, vision, native batching, CUDA RAM/optional
+SSD prefix state and the 1M quality gate remain work.
+
 ## Shared asynchronous C17 generation — 2026-10-03
 
 The [generic controller and CUDA binding](GENERATION.md) now connect copied

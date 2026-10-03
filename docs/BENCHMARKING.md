@@ -1,5 +1,13 @@
 # Benchmark direction and server prerequisites
 
+The experimental [CUDA physical-token client](CUDA-BENCH.md) is now built as
+`synapse-lie-bench` in the CUDA profile. It uses the same shared generator as
+future clients, with metadata-only planning and separate load/prefill-to-sample/
+output timestamps. Its `synapse-lie.cuda-bench.v1` schema and limited CLI are
+separate from the qualified Gufo variant described below. Synthetic C1/C2 and
+memory checks pass; original AR, optimized-build performance, repeated campaigns
+and CUDA-schema graph export remain pending.
+
 The **`synapse-lie-bench` executable is C17**, like the server. A simplified
 direct-executor AR implementation is now available; see
 [CLI, graph exports and exact deviations](CONTEXT-COMPARISON.md).
