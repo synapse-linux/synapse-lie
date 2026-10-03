@@ -110,9 +110,15 @@ and checkpoint metadata/shard stats remain unchanged. These checks do not
 establish a complete model forward, generation, physical cold-SSD traffic or
 throughput gains.
 
-The shared model/session owner still needs to schedule PLE read-ahead alongside
-GPU layers, bridge device completion to its reactor, and publish one accepted
-frontier. Full sampling, MTP, vision, RAM/optional SSD state, long-context quality
-and matched C1/concurrent performance remain part of the port. The existing
-executor ABI 2 still promises completed calls; queue submission is not such an
-outcome and adds no advertised executor capability.
+The [staged text graph](CUDA-QWEN-GRAPH.md) now yields at each PLE requirement.
+Its synthetic GPU fixture submits a real sparse gather before graph stages and
+retains the I/O result and state hold until device consumption completes. One
+I/O worker serves all windows. The fixture checks those lifetimes with explicit
+GPU drains; it does not measure overlap or implement the production reactor.
+
+The shared model/session owner still needs production read-ahead scheduling,
+device completion/error notification to its reactor and committed output.
+Full sampling, MTP, vision, RAM/optional SSD state, long-context quality and
+matched C1/concurrent performance remain part of the port. The existing executor
+ABI 2 still promises completed calls; queue submission is not such an outcome
+and adds no advertised executor capability.

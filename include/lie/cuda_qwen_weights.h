@@ -45,6 +45,9 @@ lie_status lie_cuda_qwen_weights_snapshot(lie_cuda_qwen_weights *,lie_cuda_qwen_
 lie_status lie_cuda_qwen_weights_pin(lie_cuda_qwen_weights *,lie_error *);
 lie_status lie_cuda_qwen_weights_unpin(lie_cuda_qwen_weights *,lie_error *);
 const lie_cuda_qwen_global_weights *lie_cuda_qwen_weights_global(const lie_cuda_qwen_weights *);
+/* Immutable host catalogue loan, creator/device only, valid until store close.
+ * No resident allocation is borrowed; querying metadata does not require a pin. */
+const lie_qwen_model_weights *lie_cuda_qwen_weights_catalogue(const lie_cuda_qwen_weights *);
 const lie_cuda_qwen_layer_weights *lie_cuda_qwen_weights_layer(const lie_cuda_qwen_weights *,uint32_t layer);
 const lie_cuda_qwen_ple_weights *lie_cuda_qwen_weights_ple(const lie_cuda_qwen_weights *,uint32_t ordinal);
 /* Refuses pinned users. Drains own transfers even after failed initialization.

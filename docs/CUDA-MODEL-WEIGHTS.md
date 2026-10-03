@@ -99,8 +99,13 @@ introduced here.
 
 The [session-state owner](CUDA-QWEN-STATE.md) now owns text state banks/cache,
 transaction tickets and explicit whole-window frontier publication after event
-completion. Cross-layer device guards are also qualified separately. Remaining
-integration: full model/scratch composition, reactor completion, bounded PLE
-read-ahead, tokenizer/sampling, MTP, vision, RAM/optional SSD model state and
-matched quality/context/performance tests. This loading boundary does not alter
-executor ABI 2's completed-call semantics.
+completion. The [staged text graph](CUDA-QWEN-GRAPH.md) now pins this weight
+store and composes all text stages with shared scratch. Its complete synthetic
+GPU checkpoint passes; original full-model generation remains pending. The
+additive catalogue getter returns an immutable host metadata loan until store
+close, without requiring a device-allocation pin.
+
+Remaining integration: checkpoint-bound model/session ownership, reactor
+completion, production PLE read-ahead, tokenizer/sampling, MTP, vision,
+RAM/optional SSD model state and matched quality/context/performance tests.
+This loading boundary does not alter executor ABI 2's completed-call semantics.

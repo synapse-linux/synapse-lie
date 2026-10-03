@@ -1,5 +1,23 @@
 # DS4 / synapse-lie coordination
 
+## DGX Spark complete synthetic graph window completed — 2026-10-03
+
+Under the dedicated `.158` assignment, all 22 attempts independently acquire the
+own EX|NB lease and fresh preflight, and all pass. Native Debug/ASan 34/34 suites,
+the complete synthetic GPU graph, memcheck/initcheck and one-row PP/TG racechecks
+are retained. No original checkpoint payload is read. The final failed-borrow
+poison correction is covered by CPU/ASan injections and full GPU regression;
+GPU sanitizers use the preceding capsule with unchanged numerical wiring.
+
+At **2026-10-02 23:55:36.491524 UTC**, postflight verifies all 44 recorded owned
+identities absent, three source capsules unchanged, the same lease free and
+96 collected files hash-verified. GPU/platform peaks are 48/62.3 C; minimum
+sampled MemAvailable is 12710055936 bytes. Reference identity and checkpoint
+metadata/shard stats remain unchanged. ACPI, loaded-reference coexistence and
+2048/4096/8192 MiB admission estimates retain their limitations. No main/Q2 ACK,
+`.157` work, foreign termination, installation, tuning, deployment or publication
+occurs. See the [graph receipt](benchmarks/2026-10-03/dgx-graph/verification.json).
+
 ## DGX Spark session-state window completed — 2026-10-03
 
 Under the dedicated `.158` assignment, 15 attempts independently acquire the

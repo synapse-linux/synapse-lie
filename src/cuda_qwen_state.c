@@ -66,6 +66,11 @@ lie_status lie_cuda_qwen_state_hold(lie_cuda_qwen_state *s,lie_error *e) {
     if(s->status.holds==UINT32_MAX)return fail(e,LIE_RESOURCE_LIMIT,"CUDA session hold counter exhausted");
     ++s->status.holds;return LIE_OK;
 }
+lie_status lie_cuda_qwen_state_configuration(lie_cuda_qwen_state *s,const lie_qwen_mlx_config **c,const lie_cuda_qwen_state_options **o,lie_error *e) {
+    lie_status r=owner(s,0,e);if(r!=LIE_OK)return r;
+    if(!c || !o)return fail(e,LIE_INVALID,"Missing CUDA session configuration output");
+    *c=&s->config;*o=&s->options;return LIE_OK;
+}
 lie_status lie_cuda_qwen_state_release(lie_cuda_qwen_state *s,lie_error *e) {
     lie_status r=owner(s,1,e);if(r!=LIE_OK)return r;
     if(!s->status.holds)return fail(e,LIE_INVALID,"CUDA session has no external hold");

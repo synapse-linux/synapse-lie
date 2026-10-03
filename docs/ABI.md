@@ -1,5 +1,12 @@
 # Experimental transitional execution ABI 2
 
+The [staged CUDA text graph](CUDA-QWEN-GRAPH.md) adds an opaque C17 owner with
+workspace planning, state attachment, one-stage submission, PLE demand, checked
+logits loans and explicit retirement. It pins weights and holds state while
+attached. MORE/PLE/SEALED describe progress, never completed inference. No
+executor capability or completed-call promise changes. New state-configuration
+and weight-catalogue getters return immutable owner-lifetime loans.
+
 The [CUDA session-state owner](CUDA-QWEN-STATE.md) adds an opaque C17 handle,
 borrowed views and monotonic transaction tickets. Enqueue, event completion and
 explicit acceptance are separate operations. Successful begin/seal do not

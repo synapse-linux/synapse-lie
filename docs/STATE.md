@@ -1,5 +1,14 @@
 # C17 prefix state and RAM cache
 
+The [staged CUDA graph](CUDA-QWEN-GRAPH.md) holds one active state transaction,
+propagates status through the full text graph and seals after the head. Residuals,
+working storage and logits are temporary, outside accepted state. PLE tail and
+recurrent/conv candidates use the private bank; cache writes append. READY plus
+zero status permits output consumption, then graph retirement releases its hold
+for explicit whole-window acceptance. Attachment checks geometry, not checkpoint
+identity; the model/session facade must bind identity. Reused scratch does not
+preserve MTP replay intermediates or add a portable RAM/SSD snapshot format.
+
 The [CUDA text-session owner](CUDA-QWEN-STATE.md) now keeps recurrent/conv/PLE
 candidates in separate banks and accepted KV/index prefixes immutable by the
 producer contract. Completion precedes explicit all-window acceptance; failed

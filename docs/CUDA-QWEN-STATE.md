@@ -121,8 +121,14 @@ bytes. At **2026-10-02 23:13:58.606210 UTC**, all 30 recorded owned identities
 are absent and the same lease is free. Reference identity and checkpoint
 metadata/shard stats are unchanged.
 
-Remaining: full graph/scratch composition, reactor completion, scheduling
-[bounded PLE reads](IO.md), tokenizer/sampling, MTP replay and caches, vision,
-RAM prefix reuse and optional SSD persistence, whole-model quality/context tests
-and matched C1/concurrent performance. This owner adds no advertised model
-capability, persistence format or throughput result.
+The [staged graph](CUDA-QWEN-GRAPH.md) now attaches these transactions, holds
+state through graph/output use and seals after the complete text head. Its
+synthetic GPU fixture schedules bounded PLE reads and checks exact failure/
+recovery across accepted windows. The additive configuration getter borrows
+immutable geometry/options under the same owner/lifetime rules.
+
+Remaining: checkpoint-bound model/session integration, reactor completion,
+production PLE scheduling, tokenizer/sampling, MTP replay and caches, vision,
+RAM prefix reuse and optional SSD persistence, original whole-model quality/
+context tests and matched C1/concurrent performance. This owner adds no
+advertised model capability, persistence format or throughput result.

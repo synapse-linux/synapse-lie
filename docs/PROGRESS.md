@@ -1,5 +1,45 @@
 # Isolated OpenAI reactive API increment
 
+## Complete staged C17 CUDA text graph — 2026-10-03
+
+The [graph owner](CUDA-QWEN-GRAPH.md) now connects embedding, PLE, all decoder
+layers and the final head on the state's stream. It pins shared weights, reuses
+one budgeted workspace, holds the active state transaction and propagates device
+guards without intermediate CPU waits. PLE exposes a resumable input requirement;
+the caller retains sparse-read and pinned-host loans through GPU completion.
+Logits require READY/zero status, retirement releases the hold, and acceptance
+remains an explicit whole-window state operation. No inference thread is added.
+
+**34/34 native Debug and ASan/UBSan CTests** pass with leak detection. The CPU
+fixture validates 24 PP/TG, BF16/int8, full/last-row combinations at 1/17/33 rows
+and injects 31 creation/submission/retirement failures. Its deferred CUDA stub
+executes no numerical forward. The real GPU fixture loads a full synthetic
+two-layer checkpoint with embedding, PLE and head, capacity64/window33/int8 KV.
+Six PP/TG suites at 1/7/33 rows cover **54 windows**: 36 valid, 12 numerical faults
+and six cancellations. Repeated discard/recovery is bitwise exact for logits
+and candidate fingerprints; accepted prefixes survive failure, including after
+the PP-to-TG transition. One real bounded I/O worker handles sparse gathers.
+
+GPU memcheck/initcheck pass all windows; racecheck passes each one-row PP/TG
+suite with zero hazards and one analysis worker. Final graph poisoning on failed
+weight-view borrowing is covered by CPU/ASan injections and a full GPU regression;
+the earlier sanitizer capsule has identical numerical kernels/descriptor wiring.
+The [receipt](benchmarks/2026-10-03/dgx-graph/verification.json) verifies **22/22
+attempts**, three capsules and **96 collected files**. Postflight at
+**2026-10-02 23:55:36.491524 UTC** finds all 44 recorded owned identities absent
+and the same lease free. Reference identity and checkpoint metadata/shard stats
+are unchanged. GPU/platform peaks are 48/62.3 C; minimum sampled MemAvailable
+is 12710055936 bytes. ACPI, admission estimates and loaded-reference coexistence
+retain their telemetry/resource/performance limitations.
+
+This is a complete synthetic GPU graph, not original-model generation or a
+throughput result. The next integration is checkpoint-bound model/session
+ownership, CUDA completion/error notification to the reactor, production PLE
+read-ahead, tokenizer/sampling and committed output. Full-window attention
+scratch, fused small-row HC, capture/replay, native batching, MTP preservation/
+replay, vision, CUDA RAM/optional SSD state and matched long-context quality/
+performance remain work. Executor ABI 2's completed-call semantics are unchanged.
+
 ## C17 CUDA text-session state and accepted frontier — 2026-10-03
 
 The [session-state owner](CUDA-QWEN-STATE.md) now owns double recurrent,

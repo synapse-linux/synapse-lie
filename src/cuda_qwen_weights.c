@@ -206,6 +206,9 @@ lie_status lie_cuda_qwen_weights_unpin(lie_cuda_qwen_weights *w,lie_error *e) {
 const lie_cuda_qwen_global_weights *lie_cuda_qwen_weights_global(const lie_cuda_qwen_weights *w) {
     return check(w,0,NULL)==LIE_OK && w->state.pins && w->ready[0]?&w->global:NULL;
 }
+const lie_qwen_model_weights *lie_cuda_qwen_weights_catalogue(const lie_cuda_qwen_weights *w) {
+    return check(w,0,NULL)==LIE_OK?w->host:NULL;
+}
 const lie_cuda_qwen_layer_weights *lie_cuda_qwen_weights_layer(const lie_cuda_qwen_weights *w,uint32_t i) {
     return check(w,0,NULL)==LIE_OK && w->state.pins && i<w->config->layers && w->ready[i+1]?&w->layer[i]:NULL;
 }

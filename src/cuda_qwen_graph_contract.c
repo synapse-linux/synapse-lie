@@ -1,0 +1,173 @@
+/* SPDX-License-Identifier: MIT */
+/* Model composition and arena planning; no numerical CPU forward. */
+#include "cuda_qwen_graph_internal.h"
+#include <stdio.h>
+static lie_status bad(lie_error *e,const char *m) { if(e)snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID; }
+#define TRY(x) do { lie_status r_=(x);if(r_!=LIE_OK)return r_; } while(0)
+lie_cuda_span lie_qwen_graph_reserve(lie_qwen_graph_arena *a,uint64_t n) {
+    if(!n)return (lie_cuda_span){0};
+    if(a->used>UINT64_MAX-15) { a->failed=1;return (lie_cuda_span){0}; }
+    uint64_t at=(a->used+15)&~UINT64_C(15);
+    if(at>a->capacity || n>a->capacity-at || n>SIZE_MAX) { a->failed=1;return (lie_cuda_span){0}; }
+    a->used=at+n;return (lie_cuda_span){a->base?(char*)a->base+at:NULL,n};
+}
+static lie_cuda_span take(lie_qwen_graph_build *b,uint64_t n) { return lie_qwen_graph_reserve(&b->arena,n); }
+static lie_cuda_span sub(lie_cuda_span p,uint64_t at,uint64_t n) {
+    if(!n)return (lie_cuda_span){0};
+    if(at>p.bytes || n>p.bytes-at || !p.data)return (lie_cuda_span){0};
+    return (lie_cuda_span){(char*)p.data+at,n};
+}
+static lie_status finish(lie_qwen_graph_build *b,lie_error *e) { return b->arena.failed?bad(e,"Qwen graph arena capacity exceeded"):LIE_OK; }
+static lie_cuda_qmm_args projection(lie_qwen_graph_build *b,uint32_t n,uint32_t k,const lie_cuda_qwen_matrix *w,lie_cuda_span x,lie_cuda_span sums,lie_cuda_span out) {
+    lie_cuda_qmm_args a={.abi_version=1,.struct_bytes=sizeof(a),.m=b->rows,.n=n,.k=k,.input_stride=k,.mode=b->mode,.stream=b->stream,.x=x,.sums=sums,.output=out};
+    if(w) { a.words=w->words;a.scales=w->scales;a.biases=w->biases; }return a;
+}
+static lie_status hc(lie_qwen_graph_build *b,const lie_cuda_qwen_hc_weights *w,uint32_t inject,lie_cuda_hc_args *a,lie_error *e) {
+    const lie_qwen_mlx_config *c=b->c;
+    *a=(lie_cuda_hc_args){.abi_version=1,.struct_bytes=sizeof(*a),.rows=b->rows,.dims=c->hidden,.streams=c->hc_streams,.low=c->hc_lowrank,.has_inject=inject,.prefill=b->mode,.epsilon=(float)c->rms_epsilon,.stream=b->stream};
+    lie_cuda_hc_sizes z;TRY(lie_cuda_hc_layout(a,&z,e));
+    for(unsigned i=0;i<LIE_HC_DOWN_WORDS;++i)if(i!=LIE_HC_SCALE)a->buffers[i]=take(b,z.bytes[i]);
+    if(w) {
+        a->buffers[LIE_HC_SCALE]=w->scale;
+        a->buffers[LIE_HC_DOWN_WORDS]=w->down.words;a->buffers[LIE_HC_DOWN_SCALES]=w->down.scales;a->buffers[LIE_HC_DOWN_BIASES]=w->down.biases;
+        a->buffers[LIE_HC_UP_WORDS]=w->up.words;a->buffers[LIE_HC_UP_SCALES]=w->up.scales;a->buffers[LIE_HC_UP_BIASES]=w->up.biases;
+    }
+    return finish(b,e);
+}
+static lie_status moe(lie_qwen_graph_build *b,const lie_cuda_qwen_layer_weights *w,lie_cuda_span input,lie_cuda_moe_args *a,lie_error *e) {
+    const lie_qwen_mlx_config *c=b->c;
+    *a=(lie_cuda_moe_args){.abi_version=1,.struct_bytes=sizeof(*a),.dims=c->hidden,.width=c->moe_width,.input_stride=c->hidden,.x=input,.launch=b->expert_launch,
+        .plan={.abi_version=1,.struct_bytes=sizeof(lie_cuda_expert_plan),.rows=b->rows,.slots=c->top_k+1,.experts=c->experts+1,.prefill=b->mode,.stream=b->stream}};
+    lie_cuda_moe_sizes z;TRY(lie_cuda_moe_pairs_layout(a,&z,e));
+    if(w) { a->router=w->router;a->gate_up=w->gate_up;a->down=w->down; }
+#define M(name) a->name=take(b,z.name)
+    M(logits);M(weights);M(act);M(pair_output);
+#undef M
+#define P(name) a->plan.name=take(b,z.plan.name##_bytes)
+    P(picks);P(members);P(items);P(counts);P(rank);P(hist);
+#undef P
+    return finish(b,e);
+}
+lie_status lie_qwen_graph_linear(lie_qwen_graph_build *b,uint32_t layer,const lie_cuda_qwen_layer_weights *w,lie_cuda_linear_layer_args *a,lie_error *e) {
+    const lie_qwen_mlx_config *c=b->c;const lie_qwen_layer_weights *h=lie_qwen_model_weights_layer(b->host,layer);
+    if(!h || !h->gdn)return bad(e,"Missing linear graph binding");
+    *a=(lie_cuda_linear_layer_args){.abi_version=1,.struct_bytes=sizeof(*a),.input=b->input,.output=b->output,.output_pss=b->pss,.status=b->status};
+    TRY(hc(b,w?&w->hc[0]:NULL,1,&a->attention_hc,e));TRY(hc(b,w?&w->hc[1]:NULL,1,&a->mlp_hc,e));
+    a->gdn=(lie_cuda_gdn_block_args){.abi_version=1,.struct_bytes=sizeof(a->gdn),
+        .gdn={.abi_version=1,.struct_bytes=sizeof(lie_cuda_gdn_args),.mode=b->mode,.rows=b->rows,.nk=c->key_heads,.nv=c->value_heads,.epsilon=(float)c->rms_epsilon,.launch=b->gdn_launch,.stream=b->stream}};
+    lie_cuda_gdn_sizes z;TRY(lie_cuda_gdn_layout(&a->gdn.gdn,&z,e));lie_cuda_span *p=a->gdn.gdn.buffers;
+    for(unsigned i=0;i<LIE_GDN_BUFFER_COUNT;++i)if(i!=LIE_GDN_CONV_IN && i!=LIE_GDN_STATE_IN && i!=LIE_GDN_STATE_OUT && i!=LIE_GDN_CONV_OUT &&
+        i!=LIE_GDN_CONV_WEIGHT && i!=LIE_GDN_A_LOG && i!=LIE_GDN_DT_BIAS && i!=LIE_GDN_NORM)p[i]=take(b,z.bytes[i]);
+    if(b->state.layers) {
+        const lie_cuda_qwen_layer_state *s=&b->state.layers[layer];unsigned cur=b->state.current;
+        p[LIE_GDN_CONV_IN]=s->convolution[cur];p[LIE_GDN_CONV_OUT]=s->convolution[1-cur];p[LIE_GDN_STATE_IN]=s->recurrent[cur];p[LIE_GDN_STATE_OUT]=s->recurrent[1-cur];
+    }
+    if(w) {
+        unsigned ids[]={LIE_GDN_CONV_WEIGHT,LIE_GDN_A_LOG,LIE_GDN_DT_BIAS,LIE_GDN_NORM};
+        uint64_t offsets[]={h->gdn_layout.conv_offset,h->gdn_layout.a_log_offset,h->gdn_layout.dt_bias_offset,h->gdn_layout.norm_offset};
+        for(unsigned i=0;i<4;++i)p[ids[i]]=sub(w->branch.parameters,offsets[i],z.bytes[ids[i]]);
+    }
+    a->gdn.input=projection(b,z.projection_width,c->hidden,w?&w->branch.input:NULL,a->attention_hc.buffers[LIE_HC_MIXED],a->attention_hc.buffers[LIE_HC_MIX_SUMS],p[LIE_GDN_PROJECTION]);
+    a->gdn.output=projection(b,c->hidden,c->value_heads*128,w?&w->branch.output:NULL,p[LIE_GDN_OUTPUT],p[LIE_GDN_SUMS],take(b,(uint64_t)b->rows*c->hidden*2));
+    TRY(moe(b,w,a->mlp_hc.buffers[LIE_HC_MIXED],&a->moe,e));return finish(b,e);
+}
+static lie_status attention(lie_qwen_graph_build *b,uint32_t layer,const lie_cuda_qwen_layer_weights *w,lie_cuda_span input,lie_cuda_span sums,lie_cuda_attn_block_args *a,lie_error *e) {
+    const lie_qwen_mlx_config *c=b->c;const lie_qwen_layer_weights *h=lie_qwen_model_weights_layer(b->host,layer);
+    if(!h || !h->attention)return bad(e,"Missing attention graph binding");
+    *a=(lie_cuda_attn_block_args){.abi_version=1,.struct_bytes=sizeof(*a)};
+    a->prep=(lie_cuda_attn_prep_args){.abi_version=1,.struct_bytes=sizeof(a->prep),.rows=b->rows,.capacity=b->capacity,.context=b->context,.bits=b->bits,.epsilon=(float)c->rms_epsilon,.stream=b->stream,.position=b->state.position};
+    lie_cuda_attn_prep_sizes p;TRY(lie_cuda_attn_prep_layout(&a->prep,&p,e));
+#define P(name) a->prep.name=take(b,p.name)
+    P(projected);P(q);P(iq);P(status);
+#undef P
+    if(b->state.layers) {
+        const lie_cuda_qwen_layer_state *s=&b->state.layers[layer];a->prep.k=s->k;a->prep.v=s->v;a->prep.k_scales=s->k_scales;a->prep.v_scales=s->v_scales;a->prep.index_keys=s->index_keys;
+    }
+    if(w) {
+        const lie_qwen_attn_weight_layout *l=&h->attention_layout;
+        a->prep.q_scale=sub(w->branch.parameters,l->q_offset,p.q_scale);a->prep.k_scale=sub(w->branch.parameters,l->k_offset,p.k_scale);
+        a->prep.i_scale=sub(w->branch.parameters,l->iq_offset,p.i_scale);a->prep.inv_freq=sub(w->branch.parameters,l->inv_offset,p.inv_freq);
+    }
+    a->index=(lie_cuda_qsa_score_args){.abi_version=1,.struct_bytes=sizeof(a->index),.rows=b->rows,.capacity=b->capacity,.context=b->context,.budget=c->index_budget,.epsilon=(float)c->rms_epsilon,.stream=b->stream,
+        .position=a->prep.position,.keys=a->prep.index_keys,.queries=a->prep.iq,.inv_freq=a->prep.inv_freq};
+    lie_cuda_qsa_score_sizes q;TRY(lie_cuda_qsa_score_layout(&a->index,&q,e));
+    if(b->state.layers)a->index.pooled=b->state.layers[layer].pooled;
+    if(w)a->index.scale=sub(w->branch.parameters,h->attention_layout.ik_offset,q.scale);
+    a->index.scores=take(b,q.scores);a->index.pool_status=take(b,q.pool_status);a->index.row_status=take(b,q.row_status);
+    a->selection=(lie_cuda_qsa_select_args){.abi_version=1,.struct_bytes=sizeof(a->selection),.rows=b->rows,.capacity=b->capacity,.context=b->context,.budget=c->index_budget,.ratio=c->index_ratio,.stream=b->stream,.position=a->prep.position,.scores=a->index.scores};
+    lie_cuda_qsa_select_sizes ss;TRY(lie_cuda_qsa_select_layout(&a->selection,&ss,e));
+#define S(name) a->selection.name=take(b,ss.name)
+    S(ids);S(counts);S(sparse);S(status);
+#undef S
+    a->attention=(lie_cuda_attention_args){.abi_version=1,.struct_bytes=sizeof(a->attention),.rows=b->rows,.capacity=b->capacity,.context=b->context,.bits=b->bits,.stream=b->stream,
+        .position=a->prep.position,.q=a->prep.q,.k=a->prep.k,.v=a->prep.v,.k_scales=a->prep.k_scales,.v_scales=a->prep.v_scales,.ids=a->selection.ids,.counts=a->selection.counts,.sparse=a->selection.sparse,.prep_status=a->prep.status,.selection_status=a->selection.status};
+    lie_cuda_attention_sizes t;TRY(lie_cuda_attention_layout(&a->attention,&t,e));
+#define A(name) a->attention.name=take(b,t.name)
+    A(partial_o);A(partial_m);A(partial_l);A(out);A(plan_status);A(chunk_status);A(status);
+#undef A
+    a->gate=(lie_cuda_attn_gate_args){.abi_version=1,.struct_bytes=sizeof(a->gate),.rows=b->rows,.stream=b->stream,.input=a->attention.out,.projected=a->prep.projected,.upstream_status=a->attention.status};
+    lie_cuda_attn_gate_sizes g;TRY(lie_cuda_attn_gate_layout(&a->gate,&g,e));a->gate.out=take(b,g.out);a->gate.sums=take(b,g.sums);a->gate.status=take(b,g.status);
+    a->input=projection(b,13952,c->hidden,w?&w->branch.input:NULL,input,sums,a->prep.projected);
+    a->output=projection(b,c->hidden,6144,w?&w->branch.output:NULL,a->gate.out,a->gate.sums,take(b,(uint64_t)b->rows*c->hidden*2));
+    a->status=take(b,4);return finish(b,e);
+}
+lie_status lie_qwen_graph_attention(lie_qwen_graph_build *b,uint32_t layer,const lie_cuda_qwen_layer_weights *w,lie_cuda_attn_layer_args *a,lie_error *e) {
+    *a=(lie_cuda_attn_layer_args){.abi_version=1,.struct_bytes=sizeof(*a),.input=b->input,.output=b->output,.output_pss=b->pss,.status=b->status};
+    TRY(hc(b,w?&w->hc[0]:NULL,1,&a->attention_hc,e));TRY(hc(b,w?&w->hc[1]:NULL,1,&a->mlp_hc,e));
+    TRY(attention(b,layer,w,a->attention_hc.buffers[LIE_HC_MIXED],a->attention_hc.buffers[LIE_HC_MIX_SUMS],&a->attention,e));
+    return moe(b,w,a->mlp_hc.buffers[LIE_HC_MIXED],&a->moe,e);
+}
+lie_status lie_qwen_graph_ple(lie_qwen_graph_build *b,uint32_t ordinal,const lie_cuda_qwen_ple_weights *w,lie_cuda_ple_args *a,lie_cuda_span *raw,lie_affine4_layout *raw_layout,lie_error *e) {
+    const lie_qwen_mlx_config *c=b->c;const lie_qwen_ple_weights *host=lie_qwen_model_weights_ple(b->host,ordinal);
+    lie_qwen_ngram_info ni;TRY(lie_qwen_ngram_get_info(lie_qwen_ple_weights_ngram(host),&ni,e));
+    size_t scratch;TRY(lie_qwen_ple_weights_gather_layout(host,b->rows*ni.heads,raw_layout,&scratch,e));
+    *raw=take(b,raw_layout->bytes);
+    *a=(lie_cuda_ple_args){.abi_version=1,.struct_bytes=sizeof(*a),.rows=b->rows,.dims=c->hidden,.streams=c->hc_streams,.heads=ni.heads,.head_dim=ni.head_dim,
+        .taps=c->ple_kernel,.dilation=c->ngram_size,.mode=b->mode,.epsilon=(float)c->rms_epsilon,.stream=b->stream};
+    lie_cuda_ple_sizes z;TRY(lie_cuda_ple_layout(a,&z,e));lie_cuda_span *p=a->buffers;
+    p[LIE_PLE_WORDS]=sub(*raw,0,z.bytes[LIE_PLE_WORDS]);p[LIE_PLE_SCALES]=sub(*raw,raw_layout->scales_offset,z.bytes[LIE_PLE_SCALES]);p[LIE_PLE_BIASES]=sub(*raw,raw_layout->biases_offset,z.bytes[LIE_PLE_BIASES]);
+    const unsigned work[]={LIE_PLE_X,LIE_PLE_XS,LIE_PLE_KEYS,LIE_PLE_VALUES,LIE_PLE_GATED,LIE_PLE_PSS,LIE_PLE_NROW,LIE_PLE_EMBED_STATUS,LIE_PLE_GATE_STATUS};
+    for(unsigned i=0;i<sizeof(work)/sizeof(*work);++i)p[work[i]]=take(b,z.bytes[work[i]]);
+    p[LIE_PLE_H]=b->input;p[LIE_PLE_OUT]=b->output;p[LIE_PLE_UPSTREAM_STATUS]=b->upstream;p[LIE_PLE_STATUS]=b->status;
+    if(b->state.ple)p[LIE_PLE_TAIL]=b->state.ple[ordinal].tail[b->state.current];
+    if(w) {
+        lie_qwen_ple_weight_layout l;TRY(lie_qwen_ple_weights_layout(host,&l,e));
+        p[LIE_PLE_NK]=sub(w->parameters,0,z.bytes[LIE_PLE_NK]);p[LIE_PLE_NQ]=sub(w->parameters,l.query_norm_offset,z.bytes[LIE_PLE_NQ]);
+        p[LIE_PLE_NC]=sub(w->parameters,l.conv_norm_offset,z.bytes[LIE_PLE_NC]);p[LIE_PLE_CW]=sub(w->parameters,l.conv_offset,z.bytes[LIE_PLE_CW]);
+    }
+    a->key=projection(b,c->hidden*c->hc_streams,ni.heads*ni.head_dim,w?&w->key:NULL,p[LIE_PLE_X],p[LIE_PLE_XS],p[LIE_PLE_KEYS]);
+    a->value=projection(b,c->hidden,ni.heads*ni.head_dim,w?&w->value:NULL,p[LIE_PLE_X],p[LIE_PLE_XS],p[LIE_PLE_VALUES]);return finish(b,e);
+}
+lie_status lie_qwen_graph_head(lie_qwen_graph_build *b,const lie_cuda_qwen_global_weights *w,lie_cuda_head_args *a,lie_error *e) {
+    *a=(lie_cuda_head_args){.abi_version=1,.struct_bytes=sizeof(*a),.upstream_status=b->upstream,.status=b->status};
+    TRY(hc(b,w?&w->mixer:NULL,0,&a->mixer,e));
+    /* The generic HC builder reserves H/PSS too. Those unused bytes are kept
+     * in the admitted workspace so planning and binding remain identical. */
+    a->mixer.buffers[LIE_HC_H]=b->input;a->mixer.buffers[LIE_HC_PSS]=b->pss;
+    a->projection=projection(b,b->c->vocab,b->c->hidden,w?&w->head:NULL,a->mixer.buffers[LIE_HC_MIXED],a->mixer.buffers[LIE_HC_MIX_SUMS],b->logits);return finish(b,e);
+}
+lie_status lie_cuda_qwen_graph_plan(const lie_qwen_model_weights *host,const lie_cuda_qwen_graph_options *o,lie_cuda_qwen_graph_sizes *out,lie_error *e) {
+    const lie_qwen_mlx_config *c=lie_qwen_model_weights_config(host);
+    if(!c || !o || !out || c->vocab>1048576)return bad(e,"Invalid Qwen graph plan request");
+    lie_cuda_qwen_state_options so={o->capacity,o->max_rows,o->kv_bits,0,0,0};lie_cuda_qwen_state_sizes sz;
+    TRY(lie_cuda_qwen_state_plan(c,&so,&sz,e));lie_cuda_qwen_graph_sizes z={0};
+    for(unsigned mode=0;mode<2;++mode) {
+        lie_qwen_graph_build b={.host=host,.c=c,.rows=o->max_rows,.mode=mode,.capacity=o->capacity,.context=o->capacity,.bits=o->kv_bits,.arena={.capacity=SIZE_MAX}};
+        for(unsigned i=0;i<c->layers;++i) {
+            b.arena.used=0;
+            if(c->layer_types[i]==LIE_QWEN_LINEAR) { lie_cuda_linear_layer_args a;TRY(lie_qwen_graph_linear(&b,i,NULL,&a,e)); }
+            else { lie_cuda_attn_layer_args a;TRY(lie_qwen_graph_attention(&b,i,NULL,&a,e)); }
+            if(b.arena.used>z.working_bytes)z.working_bytes=b.arena.used;
+        }
+        for(unsigned i=0;i<c->ple_count;++i) {
+            b.arena.used=0;lie_cuda_ple_args a;lie_cuda_span raw;lie_affine4_layout layout;TRY(lie_qwen_graph_ple(&b,i,NULL,&a,&raw,&layout,e));
+            if(b.arena.used>z.working_bytes)z.working_bytes=b.arena.used;
+        }
+        b.arena.used=0;lie_cuda_head_args a;TRY(lie_qwen_graph_head(&b,NULL,&a,e));if(b.arena.used>z.working_bytes)z.working_bytes=b.arena.used;
+    }
+    lie_qwen_graph_arena p={.capacity=SIZE_MAX};uint64_t h=(uint64_t)o->max_rows*c->hidden*c->hc_streams*2,pss=(uint64_t)o->max_rows*(c->hidden/256)*c->hc_streams*4;
+    lie_qwen_graph_reserve(&p,h);lie_qwen_graph_reserve(&p,h);lie_qwen_graph_reserve(&p,pss);lie_qwen_graph_reserve(&p,4);lie_qwen_graph_reserve(&p,4);
+    z.residual_bytes=p.used;z.logits_bytes=(uint64_t)o->max_rows*c->vocab*2;lie_qwen_graph_reserve(&p,z.logits_bytes);lie_qwen_graph_reserve(&p,z.working_bytes);
+    if(p.failed)return bad(e,"Qwen graph size overflow");
+    z.device_bytes=p.used;*out=z;return LIE_OK;
+}

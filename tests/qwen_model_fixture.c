@@ -41,7 +41,7 @@ void qwen_model_fixture_create(qwen_model_fixture *f) {
     memset(f,0,sizeof(*f));strcpy(f->directory,"qwen-model-XXXXXX");assert(mkdtemp(f->directory));
     f->fd=open(f->directory,O_RDONLY|O_DIRECTORY);assert(f->fd>=0);
     f->config=(lie_qwen_mlx_config){.hidden=512,.layers=2,.vocab=129,.layer_types={LIE_QWEN_LINEAR,LIE_QWEN_ATTENTION},.heads=24,.kv_heads=2,.head_dim=256,.rotary_dim=64,.rope_theta=1e7,
-        .key_heads=8,.value_heads=24,.key_dim=128,.value_dim=128,.conv_kernel=4,.experts=2,.top_k=1,.moe_width=32,.shared_width=32,.hc_streams=1,.hc_lowrank=32,
+        .rms_epsilon=1e-6,.key_heads=8,.value_heads=24,.key_dim=128,.value_dim=128,.conv_kernel=4,.experts=2,.top_k=1,.moe_width=32,.shared_width=32,.hc_streams=1,.hc_lowrank=32,
         .index_heads=4,.index_kv_heads=1,.index_dim=128,.index_budget=2048,.index_ratio=4,.bits=4,.group_size=32,
         .ple_count=1,.ple_layers={0},.ple_eos=99,.ple_dim=64,.ple_kernel=4,.ngram_size=3,.ngram_heads=1,.ngram_vocab_base=17,.ngram_divisor=4,.ngram_seed=1234,.ngram_shards=2};
     builder *b=calloc(1,sizeof(*b));assert(b);append(b->header,&b->hlen,"{");append(b->index,&b->ilen,"{\"weight_map\":{");

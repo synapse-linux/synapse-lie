@@ -1,0 +1,54 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_CUDA_QWEN_GRAPH_H
+#define LIE_CUDA_QWEN_GRAPH_H
+#include "lie/cuda_qwen_weights.h"
+#include "lie/cuda_qwen_state.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+typedef struct lie_cuda_qwen_graph lie_cuda_qwen_graph;
+typedef struct { uint32_t max_rows,capacity,kv_bits;uint64_t device_budget_bytes; } lie_cuda_qwen_graph_options;
+typedef struct { uint64_t device_bytes,working_bytes,residual_bytes,logits_bytes; } lie_cuda_qwen_graph_sizes;
+typedef enum { LIE_QWEN_GRAPH_MORE,LIE_QWEN_GRAPH_PLE,LIE_QWEN_GRAPH_SEALED } lie_cuda_qwen_graph_progress;
+typedef struct { lie_cuda_qwen_graph_progress progress;uint32_t layer,ple_ordinal;uint64_t ple_bytes; } lie_cuda_qwen_graph_next;
+/* Pure C17 working-set plan from a bound catalogue. Maximum of each stage in
+ * PP/TG at max_rows, one shared arena, two residual/status banks and logits.
+ * Excludes weights, session state, I/O staging and CUDA/host runtime overhead.
+ * This first complete graph uses full-window attention scratch; 256-row tiling
+ * and fused small-row HC remain performance work. No payload/CUDA access. */
+lie_status lie_cuda_qwen_graph_plan(const lie_qwen_model_weights *,const lie_cuda_qwen_graph_options *,lie_cuda_qwen_graph_sizes *,lie_error *);
+/* All text groups must be resident. Owns a weight-store pin until close.
+ * Creator thread/device only, no stream or inference thread is created.
+ * Partial initialization failure may retain a poisoned handle for close. */
+lie_status lie_cuda_qwen_graph_create(lie_cuda_qwen_weights *,const lie_cuda_qwen_graph_options *,lie_cuda_qwen_graph **,lie_error *);
+/* Attach one ACTIVE state transaction, retaining an external state hold.
+ * State geometry/capacity/KV must match. Text RoPE only; mode0 decode/mode1 PP.
+ * last_only selects the final row for head projection, otherwise all rows.
+ * No GPU work or publication at begin; caller must eventually seal/retire. */
+lie_status lie_cuda_qwen_graph_begin(lie_cuda_qwen_graph *,lie_cuda_qwen_state *,lie_cuda_qwen_state_ticket,uint32_t mode,uint32_t last_only,lie_error *);
+/* One ordered stage per call: embedding, optional PLE, decoder layer, head.
+ * No GPU wait or allocation. A PLE stage with NULL/0 input returns PLE without
+ * submitting it; resume with its raw gathered triplet in pinned host memory.
+ * Keep this host loan immutable through state completion, including failure.
+ * This permits caller-owned bounded I/O read-ahead while preceding GPU stages
+ * run. Head seals the state transaction with the propagated final status.
+ * Success means submission/progress, never completed inference. */
+lie_status lie_cuda_qwen_graph_step(lie_cuda_qwen_graph *,const void *ple_host,size_t ple_bytes,lie_cuda_qwen_graph_next *,lie_error *);
+/* Stops future stages and seals an aborted transaction. Does not cancel or
+ * release external I/O loans. Can follow a partial stage-submission failure. */
+lie_status lie_cuda_qwen_graph_abort(lie_cuda_qwen_graph *,lie_error *);
+/* Logits loan only after READY, zero status and no cancellation. BF16 rows by
+ * vocabulary. Valid until retirement; consumer transfers must complete first. */
+lie_status lie_cuda_qwen_graph_logits(lie_cuda_qwen_graph *,lie_cuda_span *,uint32_t *rows,lie_error *);
+/* READY only: caller has finished all graph-output uses. Releases the graph's
+ * state hold, allowing explicit accept/discard. Does not commit by itself. */
+lie_status lie_cuda_qwen_graph_retire(lie_cuda_qwen_graph *,lie_error *);
+/* Normally inactive only. A poisoned graph with FAILED state may drain its
+ * borrowed stream before releasing the hold; failed drains retain everything.
+ * All PLE/input/output consumers must be quiescent. Free failure retains the
+ * handle/weight pin. Never destroys a borrowed stream or resets the device. */
+lie_status lie_cuda_qwen_graph_close(lie_cuda_qwen_graph **,lie_error *);
+#ifdef __cplusplus
+}
+#endif
+#endif

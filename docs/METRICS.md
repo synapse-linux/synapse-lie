@@ -1,5 +1,13 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The [CUDA graph planner](CUDA-QWEN-GRAPH.md) reports aligned total device bytes,
+working bytes, residual/control-region bytes and logits bytes. Alignment between
+regions means their lengths need not sum to the total. Weights, session state,
+host staging and runtime overhead are excluded. Stage progress and PLE demand
+are scheduling facts. Synthetic fixture rows, fault/cancel flags and candidate
+fingerprints are correctness evidence, not generated tokens or performance.
+No graph latency, overlap or throughput metric is emitted as a fake zero.
+
 The [CUDA state planner](CUDA-QWEN-STATE.md) reports requested device, pinned and
 metadata bytes, with device categories for control, recurrent, cache and PLE
 storage. Snapshot reports accepted position, candidate rows, bank, generation,

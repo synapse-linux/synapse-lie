@@ -1,15 +1,15 @@
 # synapse-lie — Local Inference Engine
 
-The native CUDA work now includes [PLE sparse rows, gating and convolution](docs/CUDA-PLE.md),
-[token embedding and the final vocabulary projection](docs/CUDA-MODEL-IO.md),
-alongside the complete original-weight attention and linear layers.
-C17 owns their contracts and composition;
-full model integration and matched throughput qualification remain in progress.
+The [C17 staged CUDA text graph](docs/CUDA-QWEN-GRAPH.md) now connects embedding,
+PLE, complete linear/attention layers and the final vocabulary head with shared
+workspace and explicit state completion. A complete synthetic GPU checkpoint
+passes PP/TG, asynchronous PLE and exact discard/recovery checks. Original
+whole-model generation and matched throughput qualification remain in progress.
 
 The [shared C17 model catalogue and CUDA loading owner](docs/CUDA-MODEL-WEIGHTS.md)
 now collect these text-backbone weights with bounded staging, explicit memory
-budgets and consumer pins. PLE tables remain on disk. Session completion and
-full-model execution remain the next integration step.
+budgets and consumer pins. PLE tables remain on disk. The staged graph pins this
+store; the model executor and reactor completion remain integration work.
 
 [Device fault propagation between layers](docs/CUDA-LAYER-GUARDS.md) now lets
 linear and attention layers consume the preceding device status without a CPU
@@ -18,13 +18,14 @@ separately from the pending complete-model performance measurements.
 
 The [C17 CUDA session-state owner](docs/CUDA-QWEN-STATE.md) now keeps accepted
 and candidate recurrent/PLE state separate and advances the shared frontier only
-after checked device completion. Native lifecycle/sanitizer checks pass; full
-graph composition and model-level reactive performance remain pending.
+after checked device completion. The staged graph now uses these transactions;
+model-level reactive performance remains unmeasured.
 
 The [shared bounded I/O queue](docs/IO.md) now runs sparse PLE reads on one
 dedicated I/O worker, with completion notifications and consumer-held buffer
-loans. Original-row and GPU staging checks preserve exact bytes; scheduling
-read-ahead within the full model remains the next integration step.
+loans. Original-row and GPU staging checks preserve exact bytes. The synthetic
+graph fixture submits sparse reads before its GPU stages; production read-ahead
+scheduling and its measured overlap benefit remain pending.
 
 Primarily C17, initially targeting Qwen3.8 Flash Next on AMD Strix Halo. An
 **explicit embedded Gufo adapter** bootstraps inference; it is subsequently

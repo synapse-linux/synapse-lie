@@ -153,11 +153,26 @@ retirement receipts are in [REACTIVE-INFERENCE-RESULT.md](REACTIVE-INFERENCE-RES
 
 ## Implementation audit: how far the reactive flow reaches
 
+The [C17 CUDA text graph](CUDA-QWEN-GRAPH.md) now reaches from embedding through
+PLE and every decoder layer to the final head. One-stage submission uses the
+state compute stream without a GPU wait or per-stage allocation. PLE yields
+until a caller-owned sparse read supplies its pinned rows; the synthetic GPU
+fixture submits that read before graph stages on one persistent I/O worker.
+Device guards cover the chain, and logits/retirement/acceptance follow checked
+state completion. Shared scratch is reused in stream order. There is no new
+inference thread, native multi-sequence batching or full-model capture/replay.
+
+The fixture explicitly drains for inspection; CUDA completion/error delivery
+to the production reactor and model/core output integration remain pending.
+Synthetic PP/TG and rollback checks establish neither actual I/O/GPU overlap
+nor a throughput gain. Full-window attention scratch and unfused small-row HC
+also remain performance differences to resolve before a matched comparison.
+
 The [CUDA session-state owner](CUDA-QWEN-STATE.md) separates asynchronous staging,
 sealed device completion and explicit accepted-frontier publication. It creates
 no inference/completion thread. Event query does not block, while initialization
-and final retirement drain the stream. The eventfd/reactor bridge and full graph
-composition remain pending; byte-state lifecycle checks establish no serving
+and final retirement drain the stream. The eventfd/reactor bridge remains
+pending; byte-state lifecycle checks alone establish no serving
 responsiveness, overlap or throughput gain.
 
 The shared [C17 I/O queue](IO.md) now supplies bounded off-owner dispatch and
@@ -165,15 +180,15 @@ eventfd completion for sparse PLE reads. One I/O worker serves a fixed-capacity
 queue; it is not a new inference worker per request. Cancel/stop preserve loans,
 including results borrowed by an H2D consumer. Barrier fixtures show that the
 creator continues while a read is blocked, and original-row/staging checks pass.
-The full model still must schedule read-ahead with its GPU work; no measured
-model overlap or throughput gain follows from this component alone.
+Production model scheduling still must connect this read-ahead with its GPU
+work; no measured model overlap or throughput gain follows from the fixture.
 
 The DGX path now has [cross-layer device guards](CUDA-LAYER-GUARDS.md): a linear
 or attention layer can consume the preceding layer's outcome on its CUDA stream,
 without a CPU status read between layers. Nonzero suppresses numerical work;
 zero preserves qualified arithmetic. This is an operator dependency mechanism,
-with no new inference thread. Device completion, bounded PLE I/O, cancellation
-and accepted-frontier publication still need a shared session owner. Guard and
+with no new inference thread. The graph now connects guards to the session
+owner; production reactor and output integration remain pending. Guard and
 status-scan overhead has not yet been measured in full-model throughput.
 
 On the separate DGX Spark port, the [C17 CUDA weight owner](CUDA-MODEL-WEIGHTS.md)

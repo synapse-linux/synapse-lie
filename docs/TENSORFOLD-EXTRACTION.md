@@ -293,8 +293,17 @@ Full-model scheduling of this read-ahead and its overlap benefit remain unproven
 The [C17 CUDA session-state owner](CUDA-QWEN-STATE.md) now owns double
 recurrent/conv/PLE banks, append-only KV/index storage, staged IDs and explicit
 whole-window acceptance after event completion. Native CPU failure injection
-and GPU byte fixtures qualify those lifetimes. Full graph/scratch composition,
-reactor completion and numerical generation are still required.
+and GPU byte fixtures qualify those lifetimes.
+
+The [staged C17 text graph](CUDA-QWEN-GRAPH.md) now composes embedding, PLE,
+decoder layers and head with reusable scratch and explicit completion. A full
+synthetic GPU checkpoint passes PP/TG, asynchronous sparse reads, cancellation
+and exact discard/recovery. This establishes neither original-model generation
+nor measured overlap/throughput. Checkpoint-bound model/session integration,
+reactor completion, tokenizer/sampling and committed output remain required.
+Attention still uses full-window scratch, small-row HC is unfused, and shared
+scratch does not preserve MTP replay intermediates; those are explicit remaining
+performance/feature differences, together with native batching and capture.
 
 1. **Same-format input and numerical primitive**: bounded C17 Safetensors/model
    metadata and affine32 loader/packing; C CUDA boundary; one raw-pointer qmm

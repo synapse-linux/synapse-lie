@@ -56,6 +56,8 @@ lie_status lie_cuda_qwen_state_plan(const lie_qwen_mlx_config *,const lie_cuda_q
 lie_status lie_cuda_qwen_state_create(const lie_qwen_mlx_config *,const lie_cuda_qwen_state_options *,lie_cuda_qwen_state **,lie_error *);
 lie_status lie_cuda_qwen_state_snapshot(lie_cuda_qwen_state *,lie_cuda_qwen_state_status *,lie_error *);
 lie_status lie_cuda_qwen_state_borrow(lie_cuda_qwen_state *,lie_cuda_qwen_state_view *,lie_error *);
+/* Immutable geometry/options loans under the same owner/lifetime contract. */
+lie_status lie_cuda_qwen_state_configuration(lie_cuda_qwen_state *,const lie_qwen_mlx_config **,const lie_cuda_qwen_state_options **,lie_error *);
 lie_status lie_cuda_qwen_state_hold(lie_cuda_qwen_state *,lie_error *);
 lie_status lie_cuda_qwen_state_release(lie_cuda_qwen_state *,lie_error *);
 /* Copies/validates IDs, forms private raw PLE history, then stages IDs/frontier
