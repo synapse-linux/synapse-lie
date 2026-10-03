@@ -21,7 +21,8 @@ static size_t tensor(builder *b,const char *name,const char *dtype,const char *s
 }
 static void matrix(builder *b,const char *stem,unsigned experts,unsigned rows,unsigned cols) {
     for(unsigned j=0;j<3;++j) {
-        char name[256],shape[64];snprintf(name,sizeof(name),"%s.%s",stem,j==0?"weight":j==1?"scales":"biases");
+        char name[320],shape[64];int written=snprintf(name,sizeof(name),"%s.%s",stem,j==0?"weight":j==1?"scales":"biases");
+        assert(written>0 && (size_t)written<sizeof(name));
         if(experts)snprintf(shape,sizeof(shape),"%u,%u,%u",experts,rows,cols/(j?32:8));
         else snprintf(shape,sizeof(shape),"%u,%u",rows,cols/(j?32:8));
         unsigned value=j==0?0x76543210u^(b->count*257u):j==1?0x3b803b80u:0xbc00bc00u;

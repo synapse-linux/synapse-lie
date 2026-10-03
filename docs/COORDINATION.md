@@ -1,5 +1,27 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark Release/reference preparation — 2026-10-03
+
+The owner confirms `.158` is dedicated exclusively to this worktree. No main/Q2
+message, ACK or communication confirmation is required. The own EX|NB lease and
+fresh observations continue to serialize this worktree's jobs.
+
+The Release/reference preparation has 20 native attempts: 18 passes, one initial
+fixture compile failure subsequently fixed, and one expected exclusive-mode
+refusal while the reference is resident. The refusal launches no child. Final
+supervisor fixtures and a native borrowed-lease check pass; the outer lease can
+span a future stop/run/restore window. A separate read-only preparation of that
+window passes. One original reference AR HTTP request completes with MTP off;
+no original full-model LIE execution or service stop/start occurs.
+
+Postflight at **2026-10-03 02:56:04.423655305 UTC** verifies all 40 recorded owned
+identities absent, the same lease free, four source capsules unchanged and 103
+collected files by hash. Reference container/PID/start and model metadata/shard
+stats are unchanged. The existing no-foreign-termination rule still applies to
+stopping the preexisting reference: that specific service action needs explicit
+authorization, independently of the removed inter-thread coordination. See the
+[receipt](benchmarks/2026-10-03/dgx-release-reference/verification.json).
+
 ## DGX Spark physical-token benchmark window completed — 2026-10-03
 
 The dedicated `.158` assignment admits **22 native arms**, each using the own

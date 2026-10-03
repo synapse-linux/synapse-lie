@@ -56,7 +56,7 @@ def sensors():
     return out
 
 
-def observe(thermal, owned_group=None):
+def observe(thermal, owned_group=None, exclusive_model=False):
     gpu = query(['nvidia-smi', '--query-gpu=uuid,temperature.gpu,utilization.gpu', '--format=csv,noheader,nounits'])
     fields = [s.strip() for s in gpu.strip().split(',')]
     if len(fields) != 3 or fields[0] != GPU:
@@ -80,6 +80,8 @@ def observe(thermal, owned_group=None):
         reference = REFERENCE.get(process['pid']) == process['start_ticks']
         own = owned_group is not None and process['group'] == owned_group
         row['clients'].append({**process, 'memory_mib': memory, 'reference': reference, 'owned': own})
+        if reference and exclusive_model:
+            row['violations'].append('Reference process present in exclusive model window')
         if not reference and not own:
             row['violations'].append('Unadmitted GPU process observed')
     mem = dict(line.split(':', 1) for line in Path('/proc/meminfo').read_text().splitlines())
@@ -87,9 +89,9 @@ def observe(thermal, owned_group=None):
     return row
 
 
-def sample(log, thermal, owned_group=None):
+def sample(log, thermal, owned_group=None, exclusive_model=False):
     try:
-        row = observe(thermal, owned_group)
+        row = observe(thermal, owned_group, exclusive_model)
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
         row = {'time_ns': time.time_ns(), 'violations': [str(exc)], 'observation_failed': True}
     log.write(json.dumps(row) + '\n')
@@ -140,16 +142,29 @@ def retire(child):
     return remaining
 
 
-def main():
+def valid_limits(memory_budget_mib, timeout, exclusive_model=False):
+    return (1 <= memory_budget_mib <= (131072 if exclusive_model else 8192)
+            and 1 <= timeout <= 7200)
+
+
+def main(lease_fd=None):
+    """Optional borrowed lease keeps an enclosing service window locked.
+
+    Duplicate the same open-file description; validate/lock it normally and
+    close only the duplicate. The caller retains its descriptor through restore.
+    This does not authorize service operations or alter ordinary CLI admission.
+    """
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root', required=True, type=Path)
     p.add_argument('--output', required=True, type=Path)
     p.add_argument('--memory-budget-mib', required=True, type=int)
+    p.add_argument('--exclusive-model', action='store_true',
+                   help='Admit a full-model budget only with no reference GPU process; never stops services')
     p.add_argument('--timeout', type=int, default=600)
     p.add_argument('command', nargs=argparse.REMAINDER)
     args = p.parse_args()
     argv = args.command[1:] if args.command[:1] == ['--'] else args.command
-    if not argv or not 1 <= args.memory_budget_mib <= 8192 or not 1 <= args.timeout <= 7200:
+    if not argv or not valid_limits(args.memory_budget_mib, args.timeout, args.exclusive_model):
         p.error('Expected a bounded memory budget, timeout and command')
     args.root = args.root.resolve()
     args.output = args.output.resolve()
@@ -163,7 +178,8 @@ def main():
     stop_signal = None
     started = time.monotonic()
     record = {'argv': argv, 'cwd': os.getcwd(), 'supervisor': identity(os.getpid()), 'started_ns': time.time_ns(),
-              'memory_budget_mib': args.memory_budget_mib, 'scope': 'Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE'}
+              'memory_budget_mib': args.memory_budget_mib, 'exclusive_model': args.exclusive_model,
+              'scope': ('Exclusive model window; no reference co-residency; admission estimate, not reservation' if args.exclusive_model else 'Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE')}
     def interrupt(signum, _frame):
         nonlocal stop_signal
         stop_signal = signum
@@ -177,12 +193,13 @@ def main():
             coordination = args.root / 'coordination'
             coordination.mkdir(exist_ok=True)
             lock = coordination / 'gpu.lock'
-            lease = os.open(lock, os.O_RDWR | os.O_CREAT | os.O_CLOEXEC | os.O_NOFOLLOW, 0o600)
+            lease = (os.dup(lease_fd) if lease_fd is not None else
+                     os.open(lock, os.O_RDWR | os.O_CREAT | os.O_CLOEXEC | os.O_NOFOLLOW, 0o600))
             fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
             record['lease'] = check_lease(lease, lock)
             thermal = sensors()
             record['sensors'] = thermal
-            first = sample(telemetry, thermal)
+            first = sample(telemetry, thermal, exclusive_model=args.exclusive_model)
             if first['available_bytes'] < args.memory_budget_mib * 1024**2:
                 raise RuntimeError('Declared job memory budget exceeds observed available memory')
             env = dict(os.environ, LC_ALL='C', OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1')
@@ -195,7 +212,7 @@ def main():
                 if stop_signal or time.monotonic() - started > args.timeout:
                     raise RuntimeError('Interrupted' if stop_signal else 'Timeout')
                 check_lease(lease, lock)
-                sample(telemetry, thermal, child.pid)
+                sample(telemetry, thermal, child.pid, args.exclusive_model)
                 time.sleep(1)
         except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
             reason = str(exc)
@@ -208,7 +225,7 @@ def main():
                     if any(p['state'] != 'Z' for p in remaining):
                         raise RuntimeError('Owned live descendants remain')
                     check_lease(lease, lock)
-                    sample(telemetry, thermal)
+                    sample(telemetry, thermal, exclusive_model=args.exclusive_model)
                 except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
                     reason = reason or str(exc)
             result = {**record, 'exit_code': 125 if reason else code,

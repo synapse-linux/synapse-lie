@@ -70,6 +70,14 @@
         "CMAKE_CUDA_COMPILER": "/usr/local/cuda/bin/nvcc",
         "LIE_CUDA_KERNELS": "ON"
       }
+    },
+    {
+      "name": "dgx-spark-cuda-release",
+      "displayName": "Optimized CUDA physical-token client (model qualification required)",
+      "inherits": "dgx-spark-cuda",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
     }
   ],
   "buildPresets": [
@@ -101,6 +109,11 @@
     {
       "name": "dgx-spark-cuda",
       "configurePreset": "dgx-spark-cuda",
+      "jobs": 2
+    },
+    {
+      "name": "dgx-spark-cuda-release",
+      "configurePreset": "dgx-spark-cuda-release",
       "jobs": 2
     }
   ],

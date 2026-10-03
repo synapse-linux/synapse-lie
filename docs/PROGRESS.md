@@ -1,5 +1,46 @@
 # Isolated OpenAI reactive API increment
 
+## Optimized CUDA client and original AR reference — 2026-10-03
+
+The separate `dgx-spark-cuda-release` preset retains optimized production C17
+flags and enables assertions in test targets. Five focused native Release
+CTests pass; synthetic GPU client C1/C2 and generation composition pass, as does
+CUDA memcheck. The changed benchmark-owner fixture also passes ASan/UBSan with
+leak detection. The first Release build failed on a fixture `snprintf` buffer
+warning; the checked larger buffer fixes it without numerical code changes.
+
+The supervisor now admits explicit full-model budgets only in an exclusive mode
+that rejects the resident reference before launching a child. It can borrow an
+outer lease without releasing that owner's lock, allowing a prepared service
+window to span model execution and restoration. Final nine lifecycle and four
+admission fixtures pass, plus a native borrowed-lease check. The prepared window
+pins container/image/configuration, executable and physical prompt; its read-only
+preflight passes. It has not stopped or restarted the reference service.
+
+One original TensorFold AR reference uses **34 physical prompt tokens and 32
+outputs**, temperature0, no MTP and no prefix reuse. Reported prefill/decode
+times are **0.8164/3.4669 seconds**. These are one short-prompt reference's own
+timings, not a matched LIE result or a repeated performance benchmark. Output
+text retokenization reproduces the server's count and 48-bit token fingerprint.
+The matching LIE metadata plan is **79794587900 bytes**; no original LIE model
+payload has been loaded by this increment.
+
+The [receipt](benchmarks/2026-10-03/dgx-release-reference/verification.json)
+binds **20 native attempts: 18 passes, one retained initial build failure and
+one expected exclusive-admission refusal**. Two controller coding errors are
+also retained; neither caused an inference rerun. A separate read-only service
+window preparation passes. At **2026-10-03 02:56:04.423655305 UTC**, all 40
+recorded owned identities are absent, the same lease is free, four capsules
+are unchanged and 103 collected files verify. GPU/platform peaks are 49/59.4 C;
+minimum MemAvailable is 12757135360 bytes. Reference and model identities remain
+unchanged. No `.157` activity, installation, tuning, deployment or publication.
+
+Next: explicit authorization to temporarily stop/restore the pinned existing
+reference, then actual full-model LIE AR qualification and matched performance.
+The exclusive `.158` assignment needs no inter-thread ACK. Tokenizer/HTTP, MTP,
+vision, native batching, RAM/optional SSD state and long-context quality remain
+required; this checkpoint does not complete the port.
+
 ## CUDA physical-token benchmark client — 2026-10-03
 
 The CUDA profile now builds [`synapse-lie-bench`](CUDA-BENCH.md) on the shared

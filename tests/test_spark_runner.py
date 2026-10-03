@@ -30,7 +30,7 @@ class RunnerTests(unittest.TestCase):
             signal.signal(s, handler)
         self.temp.cleanup()
 
-    def execute(self, code='pass', observations=None, host=True):
+    def execute(self, code='pass', observations=None, host=True, lease_fd=None):
         argv = ['spark-run', '--root', str(self.root), '--output', str(self.output),
                 '--memory-budget-mib', '1', '--timeout', '10', '--', sys.executable, '-c', code]
         normal = {'violations': [], 'available_bytes': 32 * 1024**2}
@@ -40,7 +40,7 @@ class RunnerTests(unittest.TestCase):
                 patch.object(runner, 'sensors', return_value=[]), \
                 patch.object(runner, 'observe', side_effect=observations, return_value=normal), \
                 contextlib.redirect_stdout(io.StringIO()):
-            result = runner.main()
+            result = runner.main(lease_fd=lease_fd)
         receipt = json.loads((self.output / 'result.json').read_text())
         self.assertEqual(result, receipt['exit_code'])
         return receipt
@@ -101,6 +101,21 @@ class RunnerTests(unittest.TestCase):
             lock.touch()
             with self.assertRaises(RuntimeError):
                 runner.check_lease(opened.fileno(), lock)
+
+    def test_borrowed_lease_remains_with_enclosing_owner(self):
+        (self.root / 'coordination').mkdir()
+        path = self.root / 'coordination/gpu.lock'
+        with path.open('w') as parent:
+            fcntl.flock(parent, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            result = self.execute(lease_fd=parent.fileno())
+            self.assertEqual(result['exit_code'], 0)
+            self.assertTrue(result['child_absent'])
+            self.assertEqual(os.fstat(parent.fileno()).st_ino, path.stat().st_ino)
+            with path.open() as other:
+                with self.assertRaises(BlockingIOError):
+                    fcntl.flock(other, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        with path.open() as released:
+            fcntl.flock(released, fcntl.LOCK_EX | fcntl.LOCK_NB)
 
 
 if __name__ == '__main__':

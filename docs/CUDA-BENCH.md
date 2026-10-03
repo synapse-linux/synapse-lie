@@ -23,10 +23,15 @@ cmake --build --preset dgx-spark-cuda --target synapse-lie-bench
 build/dgx-spark-cuda/synapse-lie-bench --help
 ```
 
-The qualification preset compiles C17 with Debug settings and selected CUDA
-kernels with their recorded optimization flags. It is not yet the release build
-for final performance comparisons. Assertions in the qualification fixtures
-must remain enabled when preparing a separate optimized benchmark build.
+The original qualification preset compiles C17 with Debug settings. The separate
+`dgx-spark-cuda-release` configure/build preset now builds the optimized client
+with `-O3 -DNDEBUG`; tests retain `-UNDEBUG` so assertions and calls inside them
+execute. Five focused Release CTests, synthetic client/generation GPU fixtures,
+CUDA memcheck and the changed benchmark-owner ASan/UBSan fixture pass. The first
+Release attempt exposed a fixture name-buffer warning, fixed and retained in
+the [receipt](benchmarks/2026-10-03/dgx-release-reference/verification.json).
+Numerical kernel flags are unchanged. An optimized build alone does not qualify
+original-model quality or performance.
 
 Planning reads only checkpoint metadata; it does not initialize CUDA or read
 tensor payloads:
@@ -129,7 +134,13 @@ original-model output quality, context coverage or speed.
 
 The [receipt](benchmarks/2026-10-03/dgx-cuda-bench/verification.json) binds native
 Debug/ASan parser/lifetime tests, synthetic C1/C2 GPU runs, memory checks and
-these four plans to source and actual command exits. Next steps are original AR
-numerical/text qualification, an optimized build, repeated matched workloads and
+these four plans to source and actual command exits. A separate original AR
+reference now records 34 physical prompt IDs and 32 output IDs, greedy sampling,
+MTP disabled and zero cached prefix tokens. The matching LIE plan at capacity512
+accounts for 79794587900 bytes; original LIE execution has not occurred. The
+reference output IDs are reconstructed from text and match its reported count
+and 48-bit token fingerprint; this is not a full-logit oracle.
+
+Next steps are original AR numerical/text qualification, repeated matched workloads and
 CUDA-schema graph export; tokenizer/HTTP, MTP, vision, native batching and CUDA
 RAM/optional SSD state remain engine integration work.

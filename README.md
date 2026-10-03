@@ -8,6 +8,12 @@ output timings in JSONL. Native 40/40 Debug/ASan suites and synthetic GPU
 memcheck/initcheck pass. Original metadata plans cover 128K and 258000-token
 inputs; full-model execution and performance remain unqualified.
 
+The optimized `dgx-spark-cuda-release` preset now passes focused native CPU,
+synthetic GPU and memcheck checks, with test assertions preserved. An original
+34-token/32-output AR reference has been acquired; LIE whole-model execution
+still awaits the prepared exclusive service window. See the
+[Release/reference receipt](docs/benchmarks/2026-10-03/dgx-release-reference/verification.json).
+
 The [shared C17 generation controller](docs/GENERATION.md) now connects chunked
 prefill, position-keyed sampling and output credits to the asynchronous CUDA
 session. Two requests share one I/O worker with independent cancellation and
