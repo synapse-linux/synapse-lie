@@ -6,6 +6,15 @@ plan, exact input, run, request and final completion records; native C token
 frames remain internal. CUDA and existing Gufo build variants currently have
 different benchmark CLI/schema coverage. This adds no HTTP/provider capability.
 
+The fixed I/O read pool extends internal `lie_io_options` with `workers`
+(0/1 means serial, 2..64 means a precreated pool), and `lie_io_state` with worker
+count and requested stack bytes. All static consumers must rebuild; these are
+not binary-compatible snapshot layouts. The standalone C17 `lie_io_batch`
+contract lets weight formats borrow a blocking, drain-before-return dispatcher
+without owning a scheduler or depending on HTTP/CUDA. No public executor ABI
+or asynchronous generation capability changes. New CUDA v1 benchmark plans
+add optional I/O worker/stack metadata, preserving historical report ingestion.
+
 The [asynchronous generation contract](GENERATION.md) adds internal
 `lie_execution` ABI 2 with copied descriptors, monotonic submission tickets,
 explicit completion/logit loans, whole-window resolution and checked retirement.

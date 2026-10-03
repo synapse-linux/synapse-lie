@@ -29,7 +29,7 @@ static uint64_t now_ns(void) {
 }
 struct bench_options {
     const char *model,*tokens,*output;
-    uint32_t context,chunk,outputs,users,kv_bits,timeout,plan_only,ignore_eos,keep_prefill_logits;
+    uint32_t context,chunk,outputs,users,kv_bits,timeout,plan_only,ignore_eos,keep_prefill_logits,io_workers;
     uint64_t budget;
     lie_sampling sampling;
 };
@@ -49,7 +49,7 @@ static int real(const char *s,double *out) {
     *out=n;return 1;
 }
 static int options(int argc,char **argv,struct bench_options *out) {
-    struct bench_options o={.output="-",.context=8192,.chunk=256,.outputs=32,.users=1,.kv_bits=8,.timeout=600,.sampling={1234,1,.95,20}};
+    struct bench_options o={.output="-",.context=8192,.chunk=256,.outputs=32,.users=1,.kv_bits=8,.timeout=600,.io_workers=16,.sampling={1234,1,.95,20}};
     for(int i=1;i<argc;++i) {
         const char *key=argv[i];
         if(!strcmp(key,"--prefill-heads")) { o.keep_prefill_logits=1;continue; }
@@ -70,6 +70,7 @@ static int options(int argc,char **argv,struct bench_options *out) {
             else if(!strcmp(key,"--output-tokens"))o.outputs=(uint32_t)n;
             else if(!strcmp(key,"--concurrency"))o.users=(uint32_t)n;
             else if(!strcmp(key,"--kv-bits"))o.kv_bits=(uint32_t)n;
+            else if(!strcmp(key,"--io-workers"))o.io_workers=(uint32_t)n;
             else if(!strcmp(key,"--timeout"))o.timeout=(uint32_t)n;
             else if(!strcmp(key,"--top-k"))o.sampling.top_k=(uint32_t)n;
             else if(!strcmp(key,"--memory-budget-mib"))o.budget=n*MIB;
@@ -77,7 +78,7 @@ static int options(int argc,char **argv,struct bench_options *out) {
         }
     }
     if(!o.model || !*o.model || !o.tokens || !*o.tokens || !o.output || !*o.output ||
-       !o.context || o.context>BENCH_CONTEXT || !o.chunk || o.chunk>o.context ||
+       !o.io_workers || o.io_workers>64 || !o.context || o.context>BENCH_CONTEXT || !o.chunk || o.chunk>o.context ||
        !o.outputs || o.outputs>BENCH_OUTPUT || o.outputs>=o.context || !o.users || o.users>BENCH_USERS ||
        (o.kv_bits!=8 && o.kv_bits!=16) || !o.timeout || o.timeout>7200 || (!o.plan_only && !o.budget))return 0;
     *out=o;return 1;
@@ -137,7 +138,7 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
     if(!add(&allowance,sampler) || allowance>SIZE_MAX)return LIE_RESOURCE_LIMIT;
     p->generator=(lie_generator_options){.sampling=o->sampling,.max_tokens=o->outputs,.keep_prefill_logits=o->keep_prefill_logits,.memory_budget_bytes=(size_t)allowance};
     if(!o->ignore_eos)for(uint32_t i=0;i<c->eos_count;++i)p->generator.stop_ids[p->generator.stop_count++]=(int32_t)c->eos[i];
-    p->io=(lie_io_options){c->ple_count?c->ple_count*o->users:1,sizeof(lie_qwen_ple_read),SIZE_MAX};
+    p->io=(lie_io_options){c->ple_count?c->ple_count*o->users:1,sizeof(lie_qwen_ple_read),SIZE_MAX,o->io_workers};
     p->flow=(lie_flow_options){1,sizeof(lie_generator_token),SIZE_MAX};
     size_t io,flow;
     if(lie_io_storage(&p->io,&io)!=LIE_IO_OK || lie_flow_storage(&p->flow,&flow)!=LIE_FLOW_OK)return LIE_INVALID;
@@ -147,7 +148,7 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
        !add(&per,flow) || !add(&per,lie_cuda_qwen_execution_storage()) || !add(&per,(uint64_t)o->outputs*16) || per>UINT64_MAX/o->users)return LIE_RESOURCE_LIMIT;
     p->accounted=per*o->users;
     if(!add(&p->accounted,p->weights.device_budget_bytes) || !add(&p->accounted,p->weights.staging_budget_bytes) ||
-       !add(&p->accounted,io) || !add(&p->accounted,(uint64_t)(o->context-o->outputs)*4))return LIE_RESOURCE_LIMIT;
+       !add(&p->accounted,io) || !add(&p->accounted,(uint64_t)o->io_workers*LIE_IO_WORKER_STACK_BYTES) || !add(&p->accounted,(uint64_t)(o->context-o->outputs)*4))return LIE_RESOURCE_LIMIT;
     return LIE_OK;
 }
 struct bench_request {
@@ -164,7 +165,7 @@ static int wait_for(struct pollfd *fds,nfds_t count,int timeout) {
 static int execute(const struct bench_options *o,lie_qwen_model_weights *host,const int32_t *ids,uint32_t n,FILE *out) {
     lie_error error={0};struct bench_plan p;lie_status r=plan(o,host,n,&p,&error);
     if(r!=LIE_OK) { diagnostic("plan",r,&error);return 2; }
-    fprintf(out,"{\"event\":\"plan\",\"schema\":\"synapse-lie.cuda-bench.v1\",\"engine\":\"lie-owned-cuda\",\"prompt_tokens\":%u,\"output_limit\":%u,\"context\":%u,\"chunk\":%u,\"concurrency\":%u,\"kv_bits\":%u,\"weights_bytes\":%"PRIu64",\"loading_peak_device_bytes\":%"PRIu64",\"loading_staging_bytes\":%"PRIu64",\"session_device_bytes\":%"PRIu64",\"session_pinned_bytes\":%"PRIu64",\"session_host_bytes\":%"PRIu64",\"accounted_bytes\":%"PRIu64",\"memory_budget_bytes\":%"PRIu64",\"metadata_only\":%s}\n",n,o->outputs,o->context,p.session.max_rows,o->users,o->kv_bits,p.resident,p.weights.device_budget_bytes,p.weights.staging_budget_bytes,p.sizes.device_bytes,p.sizes.pinned_bytes,p.sizes.host_bytes,p.accounted,o->budget,o->plan_only?"true":"false");
+    fprintf(out,"{\"event\":\"plan\",\"schema\":\"synapse-lie.cuda-bench.v1\",\"engine\":\"lie-owned-cuda\",\"prompt_tokens\":%u,\"output_limit\":%u,\"context\":%u,\"chunk\":%u,\"concurrency\":%u,\"kv_bits\":%u,\"weights_bytes\":%"PRIu64",\"loading_peak_device_bytes\":%"PRIu64",\"loading_staging_bytes\":%"PRIu64",\"session_device_bytes\":%"PRIu64",\"session_pinned_bytes\":%"PRIu64",\"session_host_bytes\":%"PRIu64",\"accounted_bytes\":%"PRIu64",\"memory_budget_bytes\":%"PRIu64",\"io_workers\":%u,\"io_worker_stack_bytes\":%"PRIu64",\"metadata_only\":%s}\n",n,o->outputs,o->context,p.session.max_rows,o->users,o->kv_bits,p.resident,p.weights.device_budget_bytes,p.weights.staging_budget_bytes,p.sizes.device_bytes,p.sizes.pinned_bytes,p.sizes.host_bytes,p.accounted,o->budget,o->io_workers,(uint64_t)o->io_workers*LIE_IO_WORKER_STACK_BYTES,o->plan_only?"true":"false");
     if(fflush(out))return 3;
     if(o->plan_only)return 0;
     if(p.accounted>o->budget) { fputs("Declared memory budget is smaller than the accounted plan\n",stderr);return 2; }
@@ -294,6 +295,7 @@ static void usage(void) {
           "  --output FILE         Exclusive JSONL file, or - for stdout\n"
           "  --context N --chunk N --output-tokens N --concurrency N --kv-bits 8|16\n"
           "  --seed N --temperature N --top-k N --top-p N --ignore-eos --timeout SECONDS\n"
+          "  --io-workers N        Fixed I/O workers, 1..64 (default 16); one inference owner\n"
           "  --prefill-heads  Compute unused intermediate prompt logits for comparison\n"
           "Input: whitespace-separated physical token IDs. CUDA text AR; no tokenizer, MTP or vision.\n",stdout);
 }

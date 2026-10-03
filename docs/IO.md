@@ -1,8 +1,9 @@
 # Bounded C17 I/O and sparse PLE reads
 
 `lie_io` is a shared engine component, independent of HTTP, CUDA and model
-geometry. A queue has one blocking-I/O worker, a fixed number of slots and a
-completion `eventfd`. The submitting/device owner can continue other work while
+geometry. A queue has one FIFO dispatch worker, a fixed number of slots and a
+completion `eventfd`. An optional fixed pool distributes independent reads
+within a running job; it does not reorder queue jobs. The submitting/device owner can continue other work while
 the I/O worker reads. The queue does not create a thread per request, execute
 model numerics, retry failed reads, allocate during submission or manage a cache.
 
@@ -10,8 +11,12 @@ model numerics, retry failed reads, allocate during submission or manage a cache
 
 Creation admits 1..256 slots and up to 4096 descriptor bytes per slot against an
 explicit requested-heap budget. It allocates one block before starting the worker.
-Thread stack, kernel resources and caller buffers are outside this byte count;
-the model owner must account for them separately. A full queue returns
+Each worker requests a 512 KiB stack. `workers=0` or `1` selects one worker;
+`2..64` creates that many workers at queue construction, including the FIFO
+worker. Snapshot `workers` and `worker_stack_bytes` report this cost. Stacks,
+guard/TLS, kernel resources and caller buffers are outside the queue heap budget;
+the model owner accounts for them separately. The CUDA benchmark includes the
+requested stack bytes in its total plan. A full queue returns
 `LIE_IO_WOULD_BLOCK` immediately, preserving the caller's ticket.
 
 Submission copies the descriptor into aligned queue storage. Pointers inside
@@ -62,6 +67,30 @@ the worker before freeing storage. A failed join retains the handle. There is
 no forced thread cancellation, abandoned blocking read or early buffer free.
 All external callers must be quiescent before destruction.
 
+## Fixed pool for independent reads
+
+Inside its running callback, `lie_io_task_batch` returns a borrowed dispatcher
+when the pool has more than one worker (otherwise NULL). It accepts 1..64 items,
+with disjoint writable spans and immutable shared bindings. The FIFO worker
+participates alongside the precreated helpers; dispatch allocates nothing and
+starts no threads. Nested dispatch and calls from helpers/foreign threads are
+rejected. It is a blocking barrier on the I/O owner, independent of the inference
+owner and HTTP reactor. It performs no CPU model forward.
+
+Every started item finishes before dispatch returns. Failures return the status
+and diagnostic of the lowest failing item index after all items drain; they do
+not release buffers while another read is running. Cancellation remains a latch
+on the enclosing job, without forced thread cancellation or read abandonment.
+Queue shutdown joins every worker, remembers successful joins across a failed
+join retry, and retains the handle on failure. A rollback join failure during
+creation also returns a stopped handle for explicit retirement.
+
+The policy is informed by the MIT TensorFold native SSD reader in recipe patch
+0003 at `c506d4c1498a32be7f8f9bd5555a2105caea9c10`. LIE owns this C17 queue,
+contracts and lifetimes; it has no process-lifetime singleton or Python fallback.
+More I/O workers are not additional inference owners, and their presence alone
+establishes no throughput or reactive speedup.
+
 ## PLE integration
 
 `lie_qwen_ple_read_run` adapts the existing checked sparse gather to this queue.
@@ -75,7 +104,11 @@ Verification/reverification is exclusive; do not mutate or close them while
 readers hold loans. Gather validates sizes, aliases and row IDs before reading.
 A cancellation observed before gather avoids it; once gather starts it may
 finish before cancellation is delivered. Its constituent reads retain their
-existing 1 MiB bound and duplicate/coalescing behavior. Failed data is invalid.
+existing 1 MiB bound and duplicate/coalescing behavior. The new optional gather
+dispatch groups up to 64 disjoint spans in that same 1 MiB scratch window. It
+finishes the group before reusing scratch and rechecks every participating file
+after all groups. Serial callers retain a NULL dispatcher; weight/model binding
+code does not create or own threads. Failed data is invalid.
 
 The output can be caller-owned pinned host memory. After taking a successful
 result, a CUDA owner may submit H2D, record completion, and retain the result

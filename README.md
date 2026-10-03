@@ -1,6 +1,16 @@
 # synapse-lie — Local Inference Engine
 
-The latest original-model **8K/C1** comparison adds vector KV-cache reads to
+The shared C17 engine now runs PLE reads through a fixed I/O pool, selected by
+`--io-workers 1..64` (default16), with one inference owner. In the new original
+**8K/C1** comparison, 1 → 16 workers raise prefill **1781.33 → 1983.58 token/s**
+and decode **21.75 → 26.95 token/s**, preserving all 32 output IDs. The trace
+confirms concurrent reads and GPU overlap; more I/O threads are not proof of a
+general reactive speedup. Native Debug/ASan 41/41 suites and GPU sanitizer checks
+pass. The reference restoration is independently verified after a retained
+controller mount-comparison failure. See [full values, limits and charts](docs/DGX-PLE-POOL.md).
+The TensorFold performance target remains open; MTP/vision remain with the other fork.
+
+The preceding original-model **8K/C1** comparison adds vector KV-cache reads to
 attention while preserving all 32 greedy output IDs. Prefill-to-sample is
 **7.547 → 4.421 s** (1085.49 → 1853.10 token/s), decode **18.84 → 24.12 token/s**
 in one unprofiled pair. The TensorFold performance target remains unmet. The

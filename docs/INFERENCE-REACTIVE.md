@@ -29,6 +29,16 @@ upstream SSD table uses bounded parallel read batches. This provides a concrete
 I/O hypothesis for the shared core. The five-slot TensorFold reference is eager,
 so its current advantage cannot be attributed to graph replay.
 
+The [fixed C17 PLE pool](DGX-PLE-POOL.md) now gives a measured I/O-policy
+increment: the same 8K executable raises observed prefill/decode rates from
+1781.33/21.75 to 1983.58/26.95 token/s at 1 → 16 I/O workers. The inference owner
+stays single; the fixed helpers perform file reads/scatter, with a completion
+barrier before buffer release. The trace directly records 16 simultaneous preads
+and overlap with kernels. Kernel time is nearly unchanged while the PLE boundary
+gap shrinks. This supports the read-concurrency mechanism within the existing
+reactive core; it does not establish an advantage over an equivalent nonreactive
+I/O pool. Repetitions and context/concurrency matrices remain required.
+
 ## Three different questions
 
 1. **C1 inference:** can the same completed prefill/decode work become faster or

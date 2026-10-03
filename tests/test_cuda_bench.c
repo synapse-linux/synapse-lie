@@ -41,7 +41,7 @@ int main(void) {
     assert(lie_weight_index_open(fixture.directory,&index,&error)==LIE_OK);
     assert(lie_qwen_model_weights_bind(index,&fixture.config,&host,&error)==LIE_OK);
     int32_t ids[15];for(unsigned i=0;i<15;++i)ids[i]=(int32_t)(i%7+1);
-    struct bench_options o={.context=64,.chunk=7,.outputs=5,.users=2,.kv_bits=8,.timeout=60,.plan_only=1,.sampling={1234,1,.95,20}};
+    struct bench_options o={.context=64,.chunk=7,.outputs=5,.users=2,.kv_bits=8,.timeout=60,.plan_only=1,.io_workers=4,.sampling={1234,1,.95,20}};
     struct bench_plan p;assert(plan(&o,host,15,&p,&error)==LIE_OK && p.resident && p.accounted>p.resident && p.io.slots==2);
     snprintf(path,sizeof(path),"%s/output",fixture.directory);
     FILE *out=fopen(path,"w+");assert(out && execute(&o,host,ids,15,out)==0);

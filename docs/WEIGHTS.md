@@ -114,14 +114,19 @@ It retains TensorFold's MIT notice in `third_party/TensorFold-LICENSE`.
 
 ## Reactive integration and remaining work
 
-The library performs **blocking bounded reads**; it creates no threads and adds
-no scheduler. Future PLE I/O workers will call it under the shared core's bounded
-admission, retain files and staging through completion, and return completions
-to the device owner. It must not be called from the HTTP loop or inserted as
-blocking I/O on the inference owner during overlapped work. Cancellation must
-retire in-flight reads before freeing their buffers. This slice does not claim
-that overlap or model-level cancellation is implemented. The separate numerical
-GPU primitive does not yet wire those I/O lifetimes into a model graph.
+The library performs **blocking bounded reads** and creates no threads. The
+shared C17 I/O owner now invokes `lie_affine4_gather_with_io` through an optional
+`lie_io_batch` dispatcher. Up to 64 disjoint read/scatter items share the existing
+1 MiB scratch window. Each group drains before scratch reuse; all file identity
+checks and failure invalidation remain in place. The serial API delegates with
+NULL dispatch and retains the same output bytes, coalescing and statistics.
+
+The shared CUDA session submits sparse reads before GPU stages and retains
+files, staging and result loans through device consumption. This belongs in the
+engine core, outside HTTP. The weight library must not execute blocking reads
+on an inference/device owner during overlapped work. See the [I/O contract](IO.md)
+for cancellation, fixed worker bounds and shutdown. Next-chunk read-ahead and
+measured whole-model performance remain separate gates.
 
 Gufo on Strix Halo already reads PLE rows on demand and overlaps the current
 chunk's reads with GPU work before the PLE layer. TensorFold's recipe adds

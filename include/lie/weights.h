@@ -2,6 +2,7 @@
 #ifndef LIE_WEIGHTS_H
 #define LIE_WEIGHTS_H
 #include "lie/executor.h"
+#include "lie/io_batch.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -76,6 +77,10 @@ typedef struct { uint64_t rows,unique_rows,read_calls,source_bytes,staged_bytes;
 lie_status lie_affine4_gather_layout(uint32_t count,uint32_t columns,lie_affine4_layout *,size_t *scratch_bytes,lie_error *);
 lie_status lie_affine4_gather(const lie_affine4 *const *,size_t,const lie_affine4_row *,uint32_t,
                             void *,size_t,void *,size_t,lie_affine4_gather_stats *,lie_error *);
+/* Same extents/order/stats. Optional dispatcher overlaps up to 64 disjoint
+ * reads within the existing 1 MiB window; all reads drain before return. */
+lie_status lie_affine4_gather_with_io(const lie_affine4 *const *,size_t,const lie_affine4_row *,uint32_t,
+                                    void *,size_t,void *,size_t,lie_affine4_gather_stats *,const lie_io_batch *,lie_error *);
 /* Stack 1..64 same-width matrices in the supplied row order, keeping one raw
  * words/scales/biases layout. Bindings remain borrowed; no allocation or
  * dequantization. A failed read invalidates the complete destination. */

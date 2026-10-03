@@ -14,7 +14,10 @@ showing a performance gap; the 128K reference is thermally interrupted. See
 [complete measurements](DGX-ATTENTION-TILES.md). Repeated matched performance
 remains pending. MTP, vision and native GPU batching are not
 enabled. Concurrent requests have independent streams/workspaces and share one
-bounded I/O worker. The CLI creates no inference thread.
+bounded I/O queue with a fixed read pool. `--io-workers 1..64` selects the
+number of I/O workers (default16), shared by all sessions. The CLI creates no
+inference thread. Pool creation is included in setup time; worker stack bytes
+are reported and accounted separately from queue heap.
 
 The [attention memory-layout comparison](DGX-ATTENTION-LAYOUT.md) adds a fresh
 8K whole-model before/after pair, exact output IDs, complete loading/prefill/
@@ -100,11 +103,12 @@ plans have the exclusions below and establish neither runtime fit nor speedup.
 
 Planning sums aligned resident weight groups, the maximum sequential loading
 device requirement, peak raw/packed host staging, each session's device/pinned/
-host storage, the shared I/O queue, flow storage, copied prompts and output
+host storage, the shared I/O queue and requested worker stacks (512 KiB each),
+flow storage, copied prompts and output
 ID/timestamp buffers. An explicit 64 KiB per-request allowance covers controller
 and client metadata in addition to the sampler. Loading staging and session
 storage are conservatively counted together even though their peaks need not
-coincide. Catalogue/index allocations, weight-owner metadata, thread stacks,
+coincide. Catalogue/index allocations, weight-owner metadata, other thread stacks, worker TLS/guard pages,
 allocator, CUDA/OS overhead and filesystem page cache are outside this total.
 It is neither process RSS nor a reservation or complete host memory-fit proof.
 
@@ -222,3 +226,14 @@ Next steps are original AR numerical/text qualification, repeated matched
 workloads and campaign/model identities for qualified comparisons;
 tokenizer/HTTP, MTP, vision, native batching and CUDA
 RAM/optional SSD state remain engine integration work.
+
+### I/O pool accounting
+
+New CUDA v1 plans include `io_workers` and `io_worker_stack_bytes`; these fields
+are also exported in `runs.csv`. Historical records remain readable with these
+columns labelled `unspecified`, without guessing the old stack allocation.
+`--io-workers 1` is the serial control; `16` and `64` distribute independent PLE
+reads over a fixed pool, with one inference owner in every case. File identity,
+byte order, session state and completion loans are unchanged. The pool is shared
+core policy and can be reused by future clients. It is distinct from GPU batching
+and from optional SSD KV-cache persistence.

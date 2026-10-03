@@ -2,16 +2,18 @@
 #ifndef LIE_IO_H
 #define LIE_IO_H
 #include "lie/executor.h"
+#include "lie/io_batch.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
+#define LIE_IO_WORKER_STACK_BYTES (512u*1024u)
 typedef struct lie_io lie_io;
 typedef struct lie_io_task lie_io_task;
 typedef enum {
     LIE_IO_OK, LIE_IO_WOULD_BLOCK, LIE_IO_BUSY, LIE_IO_CLOSED,
     LIE_IO_INVALID, LIE_IO_NOMEM, LIE_IO_WRONG_OWNER, LIE_IO_FAILED
 } lie_io_status;
-typedef struct { uint32_t slots;size_t argument_bytes,memory_budget_bytes; } lie_io_options;
+typedef struct { uint32_t slots;size_t argument_bytes,memory_budget_bytes;uint32_t workers; } lie_io_options;
 typedef struct { const lie_io *owner;uint64_t generation;uint32_t slot; } lie_io_ticket;
 /* One bounded blocking-I/O worker. Arguments are an owned, max_align_t-aligned
  * copy of the submitted descriptor, writable only inside the callback.
@@ -34,11 +36,17 @@ typedef struct {
     size_t argument_bytes;
     uint32_t capacity,queued,running,ready,borrowed,stopping,worker_done;
     uint64_t submitted,invoked,completed,cancelled;
+    uint32_t workers;
+    size_t worker_stack_bytes; /* Explicit requested stacks; excludes guards/TLS. */
 } lie_io_state;
 /* Limits: 1..256 slots, 0..4096 descriptor bytes per slot. Storage counts the
  * queue's requested heap bytes only, not pthread stacks or caller buffers.
+ * workers=0 or 1 keeps one FIFO worker; 2..64 precreates an I/O-only pool.
+ * Every worker requests a 512 KiB stack, reported separately in snapshots.
  * Budget refusal precedes allocation, eventfd or thread creation. */
 lie_io_status lie_io_storage(const lie_io_options *,size_t *);
+/* On a failed rollback join, returns FAILED with a stopped handle in *out;
+ * retain it and retry close. Other creation failures leave *out unchanged. */
 lie_io_status lie_io_create(const lie_io_options *,lie_io **);
 /* Creator-thread submission/consumption. Success pins one slot and its pointer
  * loans until release, including failed/cancelled outcomes. Admission never
@@ -63,6 +71,12 @@ lie_io_status lie_io_cancel(lie_io *,lie_io_ticket);
 lie_io_status lie_io_stop(lie_io *);
 lie_io_status lie_io_snapshot(lie_io *,lie_io_state *);
 int lie_io_task_cancelled(const lie_io_task *);
+/* Borrow only inside the running FIFO callback. run accepts 1..64 independent
+ * items and drains the fixed helper pool before returning. The FIFO worker
+ * participates; nested/helper-thread dispatch is rejected. No per-call thread
+ * or allocation, no preemption. Lowest-index failure is returned after all
+ * items finish. Queued-job cancellation behavior is unchanged. */
+const lie_io_batch *lie_io_task_batch(const lie_io_task *);
 /* Borrowed completion eventfd; never close/write externally. Creator drains
  * BEFORE inspecting results/state. Notifications coalesce; no periodic polling.
  * Worker exit also notifies, allowing nonblocking stopped-state observation. */

@@ -45,6 +45,14 @@ uses eager MultiDecoder execution (`graphs=None`); optional one-slot CUDA graphs
 are not the explanation for this comparator's measured advantage. MTP/vision
 remain assigned to the other fork.
 
+The [native PLE read pool](DGX-PLE-POOL.md) now ports the recipe's read
+parallelism into the shared C17 runtime, with bounded scratch and complete
+retirement. Original 8K output IDs match at 1/16/64 workers; default16 observes
+1983.58 prefill / 26.95 decode token/s versus the serial control's 1781.33/21.75.
+The OS/CUDA trace confirms parallel preads and overlap; this remains a single
+comparison, with target parity open. Next-chunk read-ahead, remaining fused
+numerics, native GPU batching and production shared-client binding remain work.
+
 ## Exact reference, including the existing server
 
 The owner's [Mia AI page](https://mia-ai.net/models/Qwen3.8-Flash-Next-Single-DGX-Spark-TensorFold)

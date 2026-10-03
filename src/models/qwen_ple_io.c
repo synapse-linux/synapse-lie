@@ -9,6 +9,6 @@ lie_status lie_qwen_ple_read_run(const lie_io_task *task,void *args,size_t bytes
     }
     lie_qwen_ple_read *r=args;memset(&r->stats,0,sizeof(r->stats));
     if(lie_io_task_cancelled(task))return LIE_CANCELLED;
-    return lie_qwen_ple_weights_gather(r->weights,r->ids,r->count,r->output,r->output_bytes,
-                                     r->scratch,r->scratch_bytes,&r->stats,e);
+    return lie_qwen_ple_weights_gather_with_io(r->weights,r->ids,r->count,r->output,r->output_bytes,
+                                     r->scratch,r->scratch_bytes,&r->stats,lie_io_task_batch(task),e);
 }

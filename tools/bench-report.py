@@ -356,7 +356,11 @@ def read_cuda_result(path):
                       'session_device_bytes', 'session_pinned_bytes', 'session_host_bytes',
                       'accounted_bytes', 'memory_budget_bytes'):
                 cuda_int(plan[k], 1)
+            if 'io_workers' in plan or 'io_worker_stack_bytes' in plan:
+                workers = cuda_int(plan['io_workers'], 1, 64)
+                cuda_int(plan['io_worker_stack_bytes'], workers * 524288, workers * 524288)
             minimum = max(plan['weights_bytes'], plan['loading_peak_device_bytes']) + plan['loading_staging_bytes'] + users * sum(plan[k] for k in ('session_device_bytes', 'session_pinned_bytes', 'session_host_bytes'))
+            minimum += plan.get('io_worker_stack_bytes', 0)
             if plan['accounted_bytes'] < minimum or plan['accounted_bytes'] > plan['memory_budget_bytes']:
                 raise ValueError('unadmitted CUDA memory plan')
             block = rows[offset:offset + users + 4]
@@ -462,12 +466,13 @@ def export_cuda(result, out, label, reference=None, plots=True):
         w = csv.writer(f)
         w.writerow(['label', 'scope', 'run', 'prompt_tokens', 'concurrency', 'accounted_bytes',
                     'memory_budget_bytes', 'load_ns', 'setup_ns', 'generation_ns', 'output_tokens',
-                    'output_per_generation_wall_tps', 'seed', 'temperature', 'top_k', 'top_p', 'ignore_eos', 'prefill_logits'])
+                    'output_per_generation_wall_tps', 'seed', 'temperature', 'top_k', 'top_p', 'ignore_eos', 'prefill_logits', 'io_workers', 'io_worker_stack_bytes'])
         for run in result['runs']:
             w.writerow([label, CUDA_SCOPE, run['run'], *[run['plan'][k] for k in ('prompt_tokens', 'concurrency', 'accounted_bytes', 'memory_budget_bytes')],
                         *[run['timing'][k] for k in ('load_ns', 'setup_ns', 'generation_ns')],
                         sum(r['outputs'] for r in run['requests']), run['output_per_generation_wall_tps'],
-                        *[run['timing'][k] for k in ('seed', 'temperature', 'top_k', 'top_p', 'ignore_eos')], run['timing'].get('prefill_logits', 'unspecified')])
+                        *[run['timing'][k] for k in ('seed', 'temperature', 'top_k', 'top_p', 'ignore_eos')], run['timing'].get('prefill_logits', 'unspecified'),
+                        run['plan'].get('io_workers', 'unspecified'), run['plan'].get('io_worker_stack_bytes', 'unspecified')])
     if plots:
         os.environ['MPLCONFIGDIR'] = str(out / 'matplotlib-cache')
         import matplotlib

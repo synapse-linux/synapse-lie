@@ -277,3 +277,10 @@ and snapshot implementation; the representation and cache policy are C17-owned.
 HIP field transfers remain platform-specific and active forward execution remains
 delegated. This variant is not the pristine upstream source/build. The RAM default
 requires an explicitly state-capable composition; pristine baselines use RAM off.
+
+The fixed C17 I/O pool (`src/io.c`, `include/lie/io_batch.h`) and optional affine
+sparse-gather dispatch implement LIE-owned lifetimes and bounds. Their read
+parallelism policy is informed by MiaAI recipe patch 0003 at
+`c506d4c1498a32be7f8f9bd5555a2105caea9c10` (native SSD reader with a persistent
+pool); `MiaAI-TensorFold-LICENSE` retains the MIT notices. LIE does not import
+PyTorch extensions, a process-lifetime pool singleton or upstream thread handles.

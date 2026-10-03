@@ -1,0 +1,463 @@
+{
+  "time_ns": 1791008850710074644,
+  "window_exit_code_preserved": 125,
+  "model_arms_exit_zero": true,
+  "reference_restored_observed": true,
+  "canonical_mounts_equal": true,
+  "configuration_image_preserved": true,
+  "reference_identity": {
+    "pid": 179774,
+    "start_ticks": 70506921,
+    "group": 179774,
+    "parent": 179750,
+    "state": "S"
+  },
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "owned_absent": [
+    {
+      "pid": 177389,
+      "start_ticks": 70454354,
+      "group": 177389,
+      "parent": 177307,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 177952,
+      "start_ticks": 70468028,
+      "group": 177952,
+      "parent": 177307,
+      "state": "D",
+      "absent": true
+    },
+    {
+      "pid": 178527,
+      "start_ticks": 70481391,
+      "group": 178527,
+      "parent": 177307,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 179095,
+      "start_ticks": 70493515,
+      "group": 179095,
+      "parent": 177307,
+      "state": "R",
+      "absent": true
+    },
+    {
+      "pid": 179126,
+      "start_ticks": 70493540,
+      "group": 179095,
+      "parent": 179095,
+      "state": "S",
+      "absent": true
+    },
+    {
+      "pid": 179127,
+      "start_ticks": 70493541,
+      "group": 179127,
+      "parent": 179126,
+      "state": "D",
+      "absent": true
+    },
+    {
+      "pid": 179128,
+      "start_ticks": 70493541,
+      "group": 179095,
+      "parent": 179126,
+      "state": "S",
+      "absent": true
+    }
+  ],
+  "inspections": [
+    {
+      "time_ns": 1791008850626088048,
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/home/paperboy/.cache/huggingface",
+          "Destination": "/root/.cache/huggingface",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/home/paperboy/.cache/tensorfold-qwen38",
+          "Destination": "/cache",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        }
+      ],
+      "same_order": true,
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 179774,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-10-03T06:22:00.392207091Z",
+        "FinishedAt": "2026-10-03T06:13:14.559996909Z"
+      }
+    },
+    {
+      "time_ns": 1791008850635464261,
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/home/paperboy/.cache/huggingface",
+          "Destination": "/root/.cache/huggingface",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/home/paperboy/.cache/tensorfold-qwen38",
+          "Destination": "/cache",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        }
+      ],
+      "same_order": true,
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 179774,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-10-03T06:22:00.392207091Z",
+        "FinishedAt": "2026-10-03T06:13:14.559996909Z"
+      }
+    },
+    {
+      "time_ns": 1791008850646792011,
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/home/paperboy/.cache/huggingface",
+          "Destination": "/root/.cache/huggingface",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/home/paperboy/.cache/tensorfold-qwen38",
+          "Destination": "/cache",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        }
+      ],
+      "same_order": true,
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 179774,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-10-03T06:22:00.392207091Z",
+        "FinishedAt": "2026-10-03T06:13:14.559996909Z"
+      }
+    },
+    {
+      "time_ns": 1791008850658350928,
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/home/paperboy/.cache/huggingface",
+          "Destination": "/root/.cache/huggingface",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/home/paperboy/.cache/tensorfold-qwen38",
+          "Destination": "/cache",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        }
+      ],
+      "same_order": true,
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 179774,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-10-03T06:22:00.392207091Z",
+        "FinishedAt": "2026-10-03T06:13:14.559996909Z"
+      }
+    },
+    {
+      "time_ns": 1791008850666586574,
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/home/paperboy/.cache/huggingface",
+          "Destination": "/root/.cache/huggingface",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/home/paperboy/.cache/tensorfold-qwen38",
+          "Destination": "/cache",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        }
+      ],
+      "same_order": true,
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 179774,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-10-03T06:22:00.392207091Z",
+        "FinishedAt": "2026-10-03T06:13:14.559996909Z"
+      }
+    },
+    {
+      "time_ns": 1791008850674738029,
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/home/paperboy/.cache/huggingface",
+          "Destination": "/root/.cache/huggingface",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/home/paperboy/.cache/tensorfold-qwen38",
+          "Destination": "/cache",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        }
+      ],
+      "same_order": true,
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 179774,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-10-03T06:22:00.392207091Z",
+        "FinishedAt": "2026-10-03T06:13:14.559996909Z"
+      }
+    },
+    {
+      "time_ns": 1791008850686136547,
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/home/paperboy/.cache/huggingface",
+          "Destination": "/root/.cache/huggingface",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/home/paperboy/.cache/tensorfold-qwen38",
+          "Destination": "/cache",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        }
+      ],
+      "same_order": true,
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 179774,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-10-03T06:22:00.392207091Z",
+        "FinishedAt": "2026-10-03T06:13:14.559996909Z"
+      }
+    },
+    {
+      "time_ns": 1791008850695399161,
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/home/paperboy/.cache/huggingface",
+          "Destination": "/root/.cache/huggingface",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/home/paperboy/.cache/tensorfold-qwen38",
+          "Destination": "/cache",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        }
+      ],
+      "same_order": true,
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 179774,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-10-03T06:22:00.392207091Z",
+        "FinishedAt": "2026-10-03T06:13:14.559996909Z"
+      }
+    }
+  ],
+  "health": {
+    "ok": true,
+    "backend": "tensorfold",
+    "busy": false,
+    "requests_running": 0,
+    "prompt_tokens_total": 0,
+    "completion_tokens_total": 0,
+    "prefill_seconds_total": 0.0,
+    "context_length": 262144
+  },
+  "observation": {
+    "time_ns": 1791008850735189773,
+    "gpu_uuid": "GPU-3c776c03-84d7-ca7e-5851-643dbf837f3c",
+    "gpu_c": 44.0,
+    "gpu_utilization": 0,
+    "temperatures": [
+      {
+        "name": "acpitz",
+        "path": "/sys/class/hwmon/hwmon0/temp1_input",
+        "limit_c": 85.0,
+        "label": null,
+        "value_c": 46.8
+      },
+      {
+        "name": "acpitz",
+        "path": "/sys/class/hwmon/hwmon0/temp2_input",
+        "limit_c": 85.0,
+        "label": null,
+        "value_c": 44.4
+      },
+      {
+        "name": "acpitz",
+        "path": "/sys/class/hwmon/hwmon0/temp3_input",
+        "limit_c": 85.0,
+        "label": null,
+        "value_c": 45.8
+      },
+      {
+        "name": "acpitz",
+        "path": "/sys/class/hwmon/hwmon0/temp4_input",
+        "limit_c": 85.0,
+        "label": null,
+        "value_c": 44.4
+      },
+      {
+        "name": "acpitz",
+        "path": "/sys/class/hwmon/hwmon0/temp5_input",
+        "limit_c": 85.0,
+        "label": null,
+        "value_c": 44.7
+      },
+      {
+        "name": "acpitz",
+        "path": "/sys/class/hwmon/hwmon0/temp6_input",
+        "limit_c": 85.0,
+        "label": null,
+        "value_c": 46.8
+      },
+      {
+        "name": "acpitz",
+        "path": "/sys/class/hwmon/hwmon0/temp7_input",
+        "limit_c": 85.0,
+        "label": null,
+        "value_c": 45.8
+      },
+      {
+        "name": "nvme",
+        "path": "/sys/class/hwmon/hwmon1/temp1_input",
+        "limit_c": 82.85,
+        "label": "Composite",
+        "value_c": 43.85
+      },
+      {
+        "name": "nvme",
+        "path": "/sys/class/hwmon/hwmon1/temp2_input",
+        "limit_c": 85.0,
+        "label": "Sensor 1",
+        "value_c": 46.85
+      },
+      {
+        "name": "nvme",
+        "path": "/sys/class/hwmon/hwmon1/temp3_input",
+        "limit_c": 85.0,
+        "label": "Sensor 2",
+        "value_c": 43.85
+      }
+    ],
+    "clients": [
+      {
+        "pid": 179774,
+        "start_ticks": 70506921,
+        "group": 179774,
+        "parent": 179750,
+        "state": "S",
+        "memory_mib": "104557",
+        "reference": true,
+        "owned": false
+      }
+    ],
+    "violations": [],
+    "available_bytes": 13306507264
+  },
+  "action": "Read-only reinspection; no second stop/start and no configuration mutation"
+}

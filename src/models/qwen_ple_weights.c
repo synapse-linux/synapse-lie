@@ -112,8 +112,8 @@ lie_status lie_qwen_ple_weights_gather_layout(const lie_qwen_ple_weights *w,uint
     size_t need;lie_status s=lie_affine4_gather_layout(count,w->head_dim,l,&need,e);if(s!=LIE_OK)return s;
     *scratch=need+(size_t)count*sizeof(lie_affine4_row);return LIE_OK;
 }
-lie_status lie_qwen_ple_weights_gather(const lie_qwen_ple_weights *w,const uint64_t *ids,uint32_t count,void *out,size_t bytes,
-                                      void *scratch,size_t scratch_bytes,lie_affine4_gather_stats *stats,lie_error *e) {
+lie_status lie_qwen_ple_weights_gather_with_io(const lie_qwen_ple_weights *w,const uint64_t *ids,uint32_t count,void *out,size_t bytes,
+                                      void *scratch,size_t scratch_bytes,lie_affine4_gather_stats *stats,const lie_io_batch *io,lie_error *e) {
     if(!w || !w->checked)return fail(e,LIE_INVALID,"PLE hash constants have not been verified");
     lie_affine4_layout l;size_t need;lie_status s=lie_qwen_ple_weights_gather_layout(w,count,&l,&need,e);if(s!=LIE_OK)return s;
     size_t id_bytes=(size_t)count*8,map_bytes=(size_t)count*sizeof(lie_affine4_row);
@@ -131,5 +131,9 @@ lie_status lie_qwen_ple_weights_gather(const lie_qwen_ple_weights *w,const uint6
         while(lo<hi) { unsigned mid=lo+(hi-lo)/2;if(ids[i]<w->ends[mid])hi=mid;else lo=mid+1; }
         selection[i]=(lie_affine4_row){lo,(uint32_t)(ids[i]-(lo?w->ends[lo-1]:0))};
     }
-    return lie_affine4_gather((const lie_affine4 *const*)w->table,w->shards,selection,count,out,bytes,(unsigned char*)scratch+map_bytes,scratch_bytes-map_bytes,stats,e);
+    return lie_affine4_gather_with_io((const lie_affine4 *const*)w->table,w->shards,selection,count,out,bytes,(unsigned char*)scratch+map_bytes,scratch_bytes-map_bytes,stats,io,e);
+}
+lie_status lie_qwen_ple_weights_gather(const lie_qwen_ple_weights *w,const uint64_t *ids,uint32_t count,void *out,size_t bytes,
+                                      void *scratch,size_t scratch_bytes,lie_affine4_gather_stats *stats,lie_error *e) {
+    return lie_qwen_ple_weights_gather_with_io(w,ids,count,out,bytes,scratch,scratch_bytes,stats,NULL,e);
 }

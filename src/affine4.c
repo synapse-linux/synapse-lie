@@ -134,8 +134,28 @@ static void gather_down(gather_item *a,size_t root,size_t count) {
         gather_item swap=a[root];a[root]=a[child];a[child]=swap;root=child;
     }
 }
-lie_status lie_affine4_gather(const lie_affine4 *const *a,size_t matrices,const lie_affine4_row *rows,uint32_t count,
-                            void *out,size_t bytes,void *scratch,size_t scratch_bytes,lie_affine4_gather_stats *stats,lie_error *e) {
+typedef struct {
+    const lie_affine4 *view;const gather_item *plan;
+    unsigned char *window,*out;size_t start,end,row_bytes;uint32_t first,run,plane;
+} gather_read;
+static lie_status gather_one(void *args,uint32_t i,lie_error *e) {
+    const gather_read *r=(const gather_read *)args+i;
+    lie_status s=lie_weight_read(r->view->files[r->plane],r->view->indices[r->plane],
+        (r->view->first_row+r->first)*r->row_bytes,r->window,(size_t)r->run*r->row_bytes,e);
+    if(s!=LIE_OK)return s;
+    for(size_t j=r->start;j<r->end;++j)memcpy(r->out+(size_t)r->plan[j].destination*r->row_bytes,
+        r->window+((uint32_t)r->plan[j].key-r->first)*r->row_bytes,r->row_bytes);
+    return LIE_OK;
+}
+static lie_status gather_dispatch(const lie_io_batch *io,gather_read *reads,uint32_t n,lie_error *e) {
+    if(!n)return LIE_OK;
+    if(io)return io->run(io->context,n,gather_one,reads,e);
+    for(uint32_t i=0;i<n;++i) { lie_status s=gather_one(reads,i,e);if(s!=LIE_OK)return s; }
+    return LIE_OK;
+}
+lie_status lie_affine4_gather_with_io(const lie_affine4 *const *a,size_t matrices,const lie_affine4_row *rows,uint32_t count,
+                            void *out,size_t bytes,void *scratch,size_t scratch_bytes,lie_affine4_gather_stats *stats,const lie_io_batch *io,lie_error *e) {
+    if(io && !io->run)return fail(e,LIE_INVALID,"Invalid affine4 I/O dispatcher");
     if(!a || !matrices || matrices>4096 || !gather_span(a,matrices*sizeof(*a),_Alignof(lie_affine4*)) || !a[0])
         return fail(e,LIE_INVALID,"Invalid affine4 gather bindings");
     lie_affine4_layout l;size_t need;lie_status s=lie_affine4_gather_layout(count,a[0]->columns,&l,&need,e);if(s!=LIE_OK)return s;
@@ -154,7 +174,7 @@ lie_status lie_affine4_gather(const lie_affine4 *const *a,size_t matrices,const 
     for(size_t i=count/2;i;--i)gather_down(plan,i-1,count);
     for(size_t end=count;end>1;--end) { gather_item swap=plan[0];plan[0]=plan[end-1];plan[end-1]=swap;gather_down(plan,0,end-1); }
     lie_affine4_gather_stats result={.rows=count,.staged_bytes=l.bytes};const size_t offsets[]={0,l.scales_offset,l.biases_offset};
-    uint32_t maximum=GATHER_WINDOW/(l.columns/2);
+    uint32_t maximum=GATHER_WINDOW/(l.columns/2),pending=0;size_t used=0;gather_read reads[64];
     for(size_t start=0;start<count;) {
         uint32_t matrix=(uint32_t)(plan[start].key>>32),first=(uint32_t)plan[start].key,last=first;size_t end=start+1;
         while(end<count && (plan[end].key>>32)==matrix) {
@@ -165,13 +185,15 @@ lie_status lie_affine4_gather(const lie_affine4 *const *a,size_t matrices,const 
         uint32_t run=last-first+1;result.unique_rows+=run;const lie_affine4 *view=a[matrix];
         for(unsigned plane=0;plane<3;++plane) {
             size_t row_bytes=l.columns/(plane?16:2),n=(size_t)run*row_bytes;
-            s=lie_weight_read(view->files[plane],view->indices[plane],(view->first_row+first)*row_bytes,window,n,e);if(s!=LIE_OK)return s;
-            ++result.read_calls;result.source_bytes+=n;
-            for(size_t j=start;j<end;++j)memcpy((unsigned char*)out+offsets[plane]+(size_t)plan[j].destination*row_bytes,
-                window+((uint32_t)plan[j].key-first)*row_bytes,row_bytes);
+            if(pending==64 || n>GATHER_WINDOW-used) {
+                s=gather_dispatch(io,reads,pending,e);if(s!=LIE_OK)return s;pending=0;used=0;
+            }
+            reads[pending++]=(gather_read){view,plan,window+used,(unsigned char*)out+offsets[plane],start,end,row_bytes,first,run,plane};
+            used+=n;++result.read_calls;result.source_bytes+=n;
         }
         start=end;
     }
+    s=gather_dispatch(io,reads,pending,e);if(s!=LIE_OK)return s;
     for(size_t j=0;j<count;) {
         uint32_t matrix=(uint32_t)(plan[j].key>>32);const lie_affine4 *view=a[matrix];
         for(unsigned k=0;k<3;++k) { s=lie_weight_read(view->files[k],view->indices[k],0,NULL,0,e);if(s!=LIE_OK)return s; }
@@ -179,6 +201,10 @@ lie_status lie_affine4_gather(const lie_affine4 *const *a,size_t matrices,const 
     }
     if(stats)*stats=result;
     return LIE_OK;
+}
+lie_status lie_affine4_gather(const lie_affine4 *const *a,size_t matrices,const lie_affine4_row *rows,uint32_t count,
+                            void *out,size_t bytes,void *scratch,size_t scratch_bytes,lie_affine4_gather_stats *stats,lie_error *e) {
+    return lie_affine4_gather_with_io(a,matrices,rows,count,out,bytes,scratch,scratch_bytes,stats,NULL,e);
 }
 lie_status lie_affine4_pack(uint32_t n, uint32_t k, const void *src, size_t src_bytes,
                            void *dst, size_t dst_bytes, lie_error *e) {

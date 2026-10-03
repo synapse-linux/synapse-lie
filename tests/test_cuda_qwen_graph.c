@@ -123,7 +123,7 @@ int main(int argc,char **argv) {
     ok(lie_weight_index_open(f.directory,&idx,&error));ok(lie_qwen_model_weights_bind(idx,&f.config,&host,&error));ok(lie_qwen_model_weights_verify(host,&error));
     const lie_cuda_qwen_weight_options budget={128u*1024u*1024u,32u*1024u*1024u};ok(lie_cuda_qwen_weights_create(host,&budget,&weights,&error));
     for(unsigned i=0;i<4;++i)ok(lie_cuda_qwen_weights_load(weights,i,&error));
-    lie_io *q=NULL;const lie_io_options io={2,sizeof(lie_qwen_ple_read),65536};assert(lie_io_create(&io,&q)==LIE_IO_OK);
+    lie_io *q=NULL;const lie_io_options io={2,sizeof(lie_qwen_ple_read),65536,0};assert(lie_io_create(&io,&q)==LIE_IO_OK);
     if(selected_rows)suite(weights,q,host,selected_rows,selected_mode);
     else { const unsigned rows[]={1,7,33};for(unsigned mode=0;mode<2;++mode)for(unsigned i=0;i<3;++i)suite(weights,q,host,rows[i],mode); }
     assert(lie_io_stop(q)==LIE_IO_OK);

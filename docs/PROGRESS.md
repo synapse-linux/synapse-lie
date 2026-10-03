@@ -1,5 +1,38 @@
 # Isolated OpenAI reactive API increment
 
+## Fixed C17 PLE pool and whole-model comparison — 2026-10-03
+
+A shared, precreated 1..64-worker I/O pool now dispatches bounded affine4 read/
+scatter batches while one inference owner continues the existing reactive flow.
+All started reads drain before result publication or scratch reuse, including
+failure/cancellation. The pool retains deterministic errors, join recovery and
+buffer loans; weight geometry owns no scheduler. `--io-workers` and JSONL/CSV
+metadata expose worker count and 512 KiB requested stacks, included in planning.
+
+Native Debug/ASan suites pass 41/41; focused follow-up tests pass in both modes
+(14 Python report cases, one optional plot skip). Original sparse PLE bytes and
+statistics match at 1/16/64 workers. Complete synthetic GPU session/generation/
+bench and session/generation memcheck/initcheck pass. The Release model is built
+afresh from capsule8b0544c96d013392; follow-up capsule56ed32e52a7d6742 changes only
+reporter/tests/docs, with production hashes unchanged.
+
+At 8K/C1, the same binary measures 1781.327289 / 1983.577219 / 1993.593645 prefill
+and 21.749929 / 26.952092 / 27.461912 decode token/s at 1 / 16 / 64 workers.
+All output IDs agree. One observation per configuration; default16 remains
+pending repeats. The separate trace confirms 16 concurrent preads and overlap;
+PLE decode gaps fall from the preceding trace's 229.806 to 67.005 ms, while kernel
+time is nearly unchanged. This measures I/O policy within the reactive engine,
+not a new inference thread or a general reactive speedup.
+
+All model arms exit0. Controller exit125 from the final Docker Mounts comparison
+is retained; eight subsequent read-only checks verify the unchanged reference
+healthy/idle. The missing failing inspect payload prevents reconstructing the
+transient difference. A separate analyzer path error is also retained and fixed
+without rerunning inference. Postflight verifies 144 files, 56 owned identities
+absent, two capsules intact and the lease free. See [results](DGX-PLE-POOL.md).
+MTP/vision stay with the other fork; complete fast paths, native batching, shared
+clients and repeated long-context performance remain open.
+
 ## Vector cache loads in the complete model — 2026-10-03
 
 The CUDA attention path now reads sixteen adjacent channels per thread, with

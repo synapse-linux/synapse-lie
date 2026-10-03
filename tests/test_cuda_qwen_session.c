@@ -198,7 +198,7 @@ int main(void) {
     qwen_model_fixture f;qwen_model_fixture_create(&f);lie_weight_index *index=NULL;lie_qwen_model_weights *host=NULL;lie_cuda_qwen_weights *weights=NULL;
     ok(lie_weight_index_open(f.directory,&index,&error));ok(lie_qwen_model_weights_bind(index,&f.config,&host,&error));ok(lie_qwen_model_weights_verify(host,&error));
     const lie_cuda_qwen_weight_options budget={128u*1024u*1024u,32u*1024u*1024u};ok(lie_cuda_qwen_weights_create(host,&budget,&weights,&error));for(unsigned i=0;i<4;++i)ok(lie_cuda_qwen_weights_load(weights,i,&error));
-    lie_io *q=NULL;lie_io_options io={2,sizeof(lie_qwen_ple_read),65536};assert(lie_io_create(&io,&q)==LIE_IO_OK);
+    lie_io *q=NULL;lie_io_options io={2,sizeof(lie_qwen_ple_read),65536,4};assert(lie_io_create(&io,&q)==LIE_IO_OK);
     lie_cuda_qwen_session_sizes plan;ok(lie_cuda_qwen_session_plan(host,&options,&plan,&error));
     lie_cuda_qwen_state_options so={options.capacity,options.max_rows,options.kv_bits,0,0,0};lie_cuda_qwen_state_sizes sz;ok(lie_cuda_qwen_state_plan(&f.config,&so,&sz,&error));
     lie_cuda_qwen_graph_options go={options.max_rows,options.capacity,options.kv_bits,1,0};lie_cuda_qwen_graph_sizes gz;ok(lie_cuda_qwen_graph_plan(host,&go,&gz,&error));

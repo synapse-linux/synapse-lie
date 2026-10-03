@@ -36,6 +36,8 @@ lie_status lie_qwen_ple_weights_parameters(const lie_qwen_ple_weights *,lie_qwen
 lie_status lie_qwen_ple_weights_gather_layout(const lie_qwen_ple_weights *,uint32_t count,lie_affine4_layout *,size_t *,lie_error *);
 lie_status lie_qwen_ple_weights_gather(const lie_qwen_ple_weights *,const uint64_t *ids,uint32_t count,
                                       void *,size_t,void *,size_t,lie_affine4_gather_stats *,lie_error *);
+lie_status lie_qwen_ple_weights_gather_with_io(const lie_qwen_ple_weights *,const uint64_t *,uint32_t,
+                                             void *,size_t,void *,size_t,lie_affine4_gather_stats *,const lie_io_batch *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

@@ -93,7 +93,7 @@ int main(void) {
     qwen_model_fixture fixture;qwen_model_fixture_create(&fixture);lie_weight_index *index=NULL;lie_qwen_model_weights *host=NULL;lie_cuda_qwen_weights *weights=NULL;
     ok(lie_weight_index_open(fixture.directory,&index,&error));ok(lie_qwen_model_weights_bind(index,&fixture.config,&host,&error));ok(lie_qwen_model_weights_verify(host,&error));
     lie_cuda_qwen_weight_options budget={128u*1024u*1024u,32u*1024u*1024u};ok(lie_cuda_qwen_weights_create(host,&budget,&weights,&error));for(unsigned i=0;i<4;++i)ok(lie_cuda_qwen_weights_load(weights,i,&error));
-    lie_io *io=NULL;lie_io_options io_options={1,sizeof(lie_qwen_ple_read),65536};assert(lie_io_create(&io_options,&io)==LIE_IO_OK);
+    lie_io *io=NULL;lie_io_options io_options={1,sizeof(lie_qwen_ple_read),65536,4};assert(lie_io_create(&io_options,&io)==LIE_IO_OK);
     const unsigned lengths[]={1,7,15};for(unsigned i=0;i<3;++i) { int32_t prompt[15],expected[5];tokens(prompt,lengths[i]);reference(weights,io,prompt,lengths[i],expected);run(weights,io,lengths[i],expected,0,0);run(weights,io,lengths[i],expected,0,1);run(weights,io,lengths[i],expected,1,0); }
     assert(lie_io_stop(io)==LIE_IO_OK);for(;;) { assert(lie_io_drain(io)==LIE_IO_OK);lie_io_state s;assert(lie_io_snapshot(io,&s)==LIE_IO_OK);if(s.worker_done)break;struct pollfd f={lie_io_fd(io),POLLIN,0};poll_fds(&f,1); }
     assert(lie_io_close(&io)==LIE_IO_OK);ok(lie_cuda_qwen_weights_close(&weights,&error));lie_qwen_model_weights_close(&host);lie_weight_index_close(&index);qwen_model_fixture_close(&fixture);

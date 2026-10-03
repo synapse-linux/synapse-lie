@@ -52,6 +52,23 @@ class CudaReport(unittest.TestCase):
         self.path.write_text(''.join(json.dumps(r) + '\n' for r in rows))
         return REPORT['read_result'](self.path)
 
+    def test_io_pool_accounting(self):
+        rows = fixture(); rows[0].update(io_workers=16, io_worker_stack_bytes=16*524288,
+                                        accounted_bytes=16*524288+1000, memory_budget_bytes=16*524288+1024)
+        result = self.read(rows)
+        self.assertEqual(result['runs'][0]['plan']['io_workers'], 16)
+        out = self.root / 'io-export'
+        REPORT['export_cuda'](result, out, 'Synthetic pool accounting', plots=False)
+        with (out/'runs.csv').open() as f: exported = list(csv.DictReader(f))
+        self.assertEqual(exported[0]['io_workers'], '16')
+        self.assertEqual(exported[0]['io_worker_stack_bytes'], str(16*524288))
+        for fields in [dict(io_workers=0), dict(io_workers=65), dict(io_workers=True),
+                       dict(io_worker_stack_bytes=1), dict(accounted_bytes=1000)]:
+            bad = copy.deepcopy(rows); bad[0].update(fields)
+            with self.assertRaises(ValueError): self.read(bad)
+        del rows[0]['io_workers']
+        with self.assertRaises(ValueError): self.read(rows)
+
     def test_exact_metrics_and_no_inferred_identity(self):
         r = self.read(fixture(2));run = r['runs'][0]
         self.assertIsNone(r['identity']['synthetic'])

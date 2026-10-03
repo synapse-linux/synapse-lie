@@ -58,7 +58,7 @@ static void output_free(void *p) {
     free(p);
 #endif
 }
-static void run(const lie_qwen_ple_weights *weights,unsigned rows,int original) {
+static void run(const lie_qwen_ple_weights *weights,unsigned rows,int original,unsigned workers) {
     lie_qwen_ngram_info ni;ok(lie_qwen_ngram_get_info(lie_qwen_ple_weights_ngram(weights),&ni,&error));
     uint32_t count=rows*ni.heads;uint64_t *ids=malloc((size_t)count*8);assert(ids);
     int32_t history[LIE_QWEN_NGRAM_MAX],tokens[33];for(unsigned i=0;i<ni.n-1;++i)history[i]=(int32_t)ni.eos;
@@ -67,7 +67,7 @@ static void run(const lie_qwen_ple_weights *weights,unsigned rows,int original) 
     lie_affine4_layout layout;size_t scratch_bytes;ok(lie_qwen_ple_weights_gather_layout(weights,count,&layout,&scratch_bytes,&error));
     void *expected=malloc(layout.bytes),*scratch=malloc(scratch_bytes);assert(expected && scratch);lie_affine4_gather_stats stats;
     ok(lie_qwen_ple_weights_gather(weights,ids,count,expected,layout.bytes,scratch,scratch_bytes,&stats,&error));
-    lie_io *q=NULL;lie_io_options options={2,sizeof(lie_qwen_ple_read),SIZE_MAX};assert(lie_io_create(&options,&q)==LIE_IO_OK);
+    lie_io *q=NULL;lie_io_options options={2,sizeof(lie_qwen_ple_read),SIZE_MAX,workers};assert(lie_io_create(&options,&q)==LIE_IO_OK);
     lie_qwen_ple_read req={.weights=weights,.ids=ids,.count=count,.output=output_alloc(layout.bytes),.scratch=scratch,.output_bytes=layout.bytes,.scratch_bytes=scratch_bytes};
     lie_io_ticket ticket;atomic_store(&reads,0);atomic_store(&track,1);
     assert(lie_io_submit(q,lie_qwen_ple_read_run,&req,sizeof(req),&ticket)==LIE_IO_OK);
@@ -114,7 +114,7 @@ static void run(const lie_qwen_ple_weights *weights,unsigned rows,int original) 
         assert(result.status==LIE_OK && !result.cancelled && !memcmp(req.output,expected,layout.bytes));assert(lie_io_release(q,ticket)==LIE_IO_OK);
         atomic_store(&track,0);stop(&q);
     }
-    printf("{\"scope\":\"%s-sparse-PLE-I/O\",\"tokens\":%u,\"head_rows\":%u,\"unique_rows\":%llu,\"source_bytes_per_gather\":%llu,\"staged_bytes\":%zu,\"worker_read_calls\":%u,\"exact\":true,\"gpu_transfer_exact\":%u,\"injected_read_failures\":%u}\n",original?"original":"synthetic",rows,count,(unsigned long long)stats.unique_rows,(unsigned long long)stats.source_bytes,layout.bytes,calls,staged,injected);
+    printf("{\"scope\":\"%s-sparse-PLE-I/O\",\"workers\":%u,\"tokens\":%u,\"head_rows\":%u,\"unique_rows\":%llu,\"source_bytes_per_gather\":%llu,\"staged_bytes\":%zu,\"worker_read_calls\":%u,\"exact\":true,\"gpu_transfer_exact\":%u,\"injected_read_failures\":%u}\n",original?"original":"synthetic",workers,rows,count,(unsigned long long)stats.unique_rows,(unsigned long long)stats.source_bytes,layout.bytes,calls,staged,injected);
     output_free(req.output);free(expected);free(scratch);free(ids);
 }
 int main(int argc,char **argv) {
@@ -123,6 +123,6 @@ int main(int argc,char **argv) {
     if(argc==1) { qwen_model_fixture_create(&fixture);config=fixture.config;ok(lie_weight_index_open(fixture.directory,&index,&error)); }
     else { ok(lie_weight_index_open(argv[1],&index,&error));ok(lie_qwen_mlx_config_load(index,&config,&error)); }
     ok(lie_qwen_ple_weights_open(index,&config,0,&weights,&error));ok(lie_qwen_ple_weights_check(weights,&error));
-    run(weights,1,argc==2);run(weights,33,argc==2);
+    const unsigned workers[]={1,16,64};for(unsigned i=0;i<3;++i) { run(weights,1,argc==2,workers[i]);run(weights,33,argc==2,workers[i]); }
     lie_qwen_ple_weights_close(&weights);lie_weight_index_close(&index);if(argc==1)qwen_model_fixture_close(&fixture);close(notice);return 0;
 }

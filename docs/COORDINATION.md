@@ -1,5 +1,23 @@
 # DS4 / synapse-lie coordination
 
+## PLE pool qualification and restoration recheck — 2026-10-03
+
+The dedicated `.158` window admits the native fixed-pool qualification and four
+original 8K arms (1/16/64 I/O workers, separate 16-worker profile). All build/test/
+model arms exit0. Model GPU/platform peaks are 62/70.2 C; no thermal limit changes.
+The controller exits125 because a final Docker Mounts list comparison differs;
+its failing payload was not saved. The original result remains unmodified.
+
+A fresh leased read-only check verifies all model children absent and eight
+identical complete mount/config/image inspections, with TensorFold healthy/idle,
+PID179774/start70506921. No second stop/start or configuration mutation occurs.
+An initial offline analyzer path failure is preserved; corrected postprocessing
+uses the existing trace. At **1791009040548511210 ns**, final postflight verifies
+all 56 owned identities absent, two immutable source capsules intact, the same
+lease free and 144 collected files by hash. No `.157`, dependency installation,
+host tuning, deployment, publication or inter-thread ACK. See
+[the results and independent restoration receipt](DGX-PLE-POOL.md).
+
 ## Vector attention model window and thermal stop — 2026-10-03
 
 The dedicated `.158` assignment admits native compilation/oracles/sanitizers,
