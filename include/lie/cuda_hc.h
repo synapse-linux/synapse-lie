@@ -38,7 +38,9 @@ lie_status lie_cuda_hc_guard_enqueue(const lie_cuda_hc_args *,lie_cuda_span,lie_
  * H/HOUT may be exactly equal (mutable working activation), otherwise disjoint.
  * All other spans must be disjoint. mode 0 copies H if needed and computes PSS.
  * INJECT is BF16 [rows,streams]; Y BF16/F32 [rows,slots,dims], WEIGHTS F32
- * [rows,slots]; BRANCH BF16 [rows,dims] or F32 [parts,rows,dims]. */
+ * [rows,slots]; BRANCH BF16 [rows,dims] or F32 [parts,rows,dims]. The combined
+ * branch rounds to BF16; blending uses one BF16 FMA(branch,inject,H), matching
+ * the original compiled instruction contract, then computes ordered PSS. */
 typedef struct {
     uint32_t abi_version,struct_bytes,rows,dims,streams,mode,slots,parts,y_f32;
     void *stream;lie_cuda_span h,hout,pss,branch,inject,y,weights;

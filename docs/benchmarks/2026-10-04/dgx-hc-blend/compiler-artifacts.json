@@ -1,0 +1,273 @@
+{
+  "scope": "Read-only analysis of retained original compiler artifacts; no GPU initialization, compilation or CPU model forward",
+  "source_capture": "evidence/native-hc-reduction-r1/existing-triton.json",
+  "source_sha256": "4c8b6be14da2d56e42f111573f3039a661dafb53805ed5aad5a55bd2b337bbf2",
+  "artifacts": [
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1/triton/F2XDPQ22ALVLJICHDDPF3DJC4IC5R2LNSZIE5MWJQTVRCEFOQW2Q/_hc_writeback.ptx",
+      "sha256": "ce58be60262f8eb8d7bac64ecae0602be52a1004770dc3fe5be8b6768009e163",
+      "branch_fma_instructions": [
+        "fma.rn.bf16 \t%rs13, %rs5, %rs1, %rs9;",
+        "fma.rn.bf16 \t%rs14, %rs6, %rs1, %rs10;",
+        "fma.rn.bf16 \t%rs15, %rs7, %rs1, %rs11;",
+        "fma.rn.bf16 \t%rs16, %rs8, %rs1, %rs12;",
+        "fma.rn.bf16 \t%rs21, %rs5, %rs2, %rs17;",
+        "fma.rn.bf16 \t%rs22, %rs6, %rs2, %rs18;",
+        "fma.rn.bf16 \t%rs23, %rs7, %rs2, %rs19;",
+        "fma.rn.bf16 \t%rs24, %rs8, %rs2, %rs20;",
+        "fma.rn.bf16 \t%rs29, %rs5, %rs3, %rs25;",
+        "fma.rn.bf16 \t%rs30, %rs6, %rs3, %rs26;",
+        "fma.rn.bf16 \t%rs31, %rs7, %rs3, %rs27;",
+        "fma.rn.bf16 \t%rs32, %rs8, %rs3, %rs28;",
+        "fma.rn.bf16 \t%rs37, %rs5, %rs4, %rs33;",
+        "fma.rn.bf16 \t%rs38, %rs6, %rs4, %rs34;",
+        "fma.rn.bf16 \t%rs39, %rs7, %rs4, %rs35;",
+        "fma.rn.bf16 \t%rs40, %rs8, %rs4, %rs36;"
+      ]
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1/triton/FWCERS4DFZNOADYWBYERRQPOZ5X4IWYWUMM5LAFZQLEMOIIWRVZQ/_hc_writeback.ptx",
+      "sha256": "3fc4d309222fd317fa173d762d78fb00830f7e66ba0f739e4d3e0290611354c5",
+      "branch_fma_instructions": [
+        "fma.rn.bf16x2 \t%r35, %r84, %r83, %r33;",
+        "fma.rn.bf16x2 \t%r36, %r84, %r87, %r34;",
+        "fma.rn.bf16 \t%rs17, %rs6, %rs2, %rs13;",
+        "fma.rn.bf16 \t%rs18, %rs5, %rs2, %rs14;",
+        "fma.rn.bf16 \t%rs19, %rs8, %rs2, %rs15;",
+        "fma.rn.bf16 \t%rs20, %rs7, %rs2, %rs16;",
+        "fma.rn.bf16 \t%rs25, %rs6, %rs3, %rs21;",
+        "fma.rn.bf16 \t%rs26, %rs5, %rs3, %rs22;",
+        "fma.rn.bf16 \t%rs27, %rs8, %rs3, %rs23;",
+        "fma.rn.bf16 \t%rs28, %rs7, %rs3, %rs24;",
+        "fma.rn.bf16 \t%rs33, %rs6, %rs4, %rs29;",
+        "fma.rn.bf16 \t%rs34, %rs5, %rs4, %rs30;",
+        "fma.rn.bf16 \t%rs35, %rs8, %rs4, %rs31;",
+        "fma.rn.bf16 \t%rs36, %rs7, %rs4, %rs32;"
+      ]
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1/triton/IW6XEKONFYT26SJ55IHESIILJ4JSG3PE6SGR5AQFS2EP7OQM2PUQ/_hc_writeback.ptx",
+      "sha256": "93e74345df2ff3f54fbc7b252fcc8b4942694c0de0faae79f5471cf9bbe2ede8",
+      "branch_fma_instructions": [
+        "fma.rn.bf16x2 \t%r36, %r122, %r121, %r34;",
+        "fma.rn.bf16x2 \t%r37, %r122, %r137, %r35;",
+        "fma.rn.bf16 \t%rs61, %rs38, %rs2, %rs57;",
+        "fma.rn.bf16 \t%rs62, %rs37, %rs2, %rs58;",
+        "fma.rn.bf16 \t%rs63, %rs52, %rs2, %rs59;",
+        "fma.rn.bf16 \t%rs64, %rs51, %rs2, %rs60;",
+        "fma.rn.bf16 \t%rs69, %rs38, %rs3, %rs65;",
+        "fma.rn.bf16 \t%rs70, %rs37, %rs3, %rs66;",
+        "fma.rn.bf16 \t%rs71, %rs52, %rs3, %rs67;",
+        "fma.rn.bf16 \t%rs72, %rs51, %rs3, %rs68;",
+        "fma.rn.bf16 \t%rs77, %rs38, %rs4, %rs73;",
+        "fma.rn.bf16 \t%rs78, %rs37, %rs4, %rs74;",
+        "fma.rn.bf16 \t%rs79, %rs52, %rs4, %rs75;",
+        "fma.rn.bf16 \t%rs80, %rs51, %rs4, %rs76;"
+      ]
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1/triton/W5D7LHCEYBNDQJ4ECW5QEW7IQIFC6YKVSU7H2B766RHGLWOQSNDQ/_hc_writeback.ptx",
+      "sha256": "f8605368f94ccada377c3d04c7d509f00bfc1987d87429985e78bd7ca6730a41",
+      "branch_fma_instructions": [
+        "fma.rn.bf16x2 \t%r58, %r112, %r111, %r56;",
+        "fma.rn.bf16x2 \t%r59, %r112, %r115, %r57;",
+        "fma.rn.bf16 \t%rs17, %rs6, %rs2, %rs13;",
+        "fma.rn.bf16 \t%rs18, %rs5, %rs2, %rs14;",
+        "fma.rn.bf16 \t%rs19, %rs8, %rs2, %rs15;",
+        "fma.rn.bf16 \t%rs20, %rs7, %rs2, %rs16;",
+        "fma.rn.bf16 \t%rs25, %rs6, %rs3, %rs21;",
+        "fma.rn.bf16 \t%rs26, %rs5, %rs3, %rs22;",
+        "fma.rn.bf16 \t%rs27, %rs8, %rs3, %rs23;",
+        "fma.rn.bf16 \t%rs28, %rs7, %rs3, %rs24;",
+        "fma.rn.bf16 \t%rs33, %rs6, %rs4, %rs29;",
+        "fma.rn.bf16 \t%rs34, %rs5, %rs4, %rs30;",
+        "fma.rn.bf16 \t%rs35, %rs8, %rs4, %rs31;",
+        "fma.rn.bf16 \t%rs36, %rs7, %rs4, %rs32;"
+      ]
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton/7GCMFZSILAS36PPM46FPY62ARFO7KAWRJROWZW2KKXKBAFPKDI7A/_hc_writeback.ptx",
+      "sha256": "560e41e574543066dad24a1e4c071db749651d81d14d17d837379961ca7dd6a2",
+      "branch_fma_instructions": [
+        "fma.rn.bf16x2 \t%r35, %r84, %r83, %r33;",
+        "fma.rn.bf16x2 \t%r36, %r84, %r87, %r34;",
+        "fma.rn.bf16 \t%rs17, %rs6, %rs2, %rs13;",
+        "fma.rn.bf16 \t%rs18, %rs5, %rs2, %rs14;",
+        "fma.rn.bf16 \t%rs19, %rs8, %rs2, %rs15;",
+        "fma.rn.bf16 \t%rs20, %rs7, %rs2, %rs16;",
+        "fma.rn.bf16 \t%rs25, %rs6, %rs3, %rs21;",
+        "fma.rn.bf16 \t%rs26, %rs5, %rs3, %rs22;",
+        "fma.rn.bf16 \t%rs27, %rs8, %rs3, %rs23;",
+        "fma.rn.bf16 \t%rs28, %rs7, %rs3, %rs24;",
+        "fma.rn.bf16 \t%rs33, %rs6, %rs4, %rs29;",
+        "fma.rn.bf16 \t%rs34, %rs5, %rs4, %rs30;",
+        "fma.rn.bf16 \t%rs35, %rs8, %rs4, %rs31;",
+        "fma.rn.bf16 \t%rs36, %rs7, %rs4, %rs32;"
+      ]
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton/7PQPZKLXVDLZVZPIB4DVCEZVCUWCDH73QKGOASO2RDWOX5YSIWAQ/_hc_writeback.ptx",
+      "sha256": "f479dfad1871fbb3dcedc3be9ae76fefa2943e7748d47d14a3fa2b5ff4971066",
+      "branch_fma_instructions": [
+        "fma.rn.bf16x2 \t%r15, %r64, %r63, %r13;",
+        "fma.rn.bf16x2 \t%r16, %r64, %r67, %r14;",
+        "fma.rn.bf16 \t%rs17, %rs6, %rs2, %rs13;",
+        "fma.rn.bf16 \t%rs18, %rs5, %rs2, %rs14;",
+        "fma.rn.bf16 \t%rs19, %rs8, %rs2, %rs15;",
+        "fma.rn.bf16 \t%rs20, %rs7, %rs2, %rs16;",
+        "fma.rn.bf16 \t%rs25, %rs6, %rs3, %rs21;",
+        "fma.rn.bf16 \t%rs26, %rs5, %rs3, %rs22;",
+        "fma.rn.bf16 \t%rs27, %rs8, %rs3, %rs23;",
+        "fma.rn.bf16 \t%rs28, %rs7, %rs3, %rs24;",
+        "fma.rn.bf16 \t%rs33, %rs6, %rs4, %rs29;",
+        "fma.rn.bf16 \t%rs34, %rs5, %rs4, %rs30;",
+        "fma.rn.bf16 \t%rs35, %rs8, %rs4, %rs31;",
+        "fma.rn.bf16 \t%rs36, %rs7, %rs4, %rs32;"
+      ]
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton/AKSIAAGN3UBSPXI4G3DYDKGTV3JVMMK2GKS63U2PEMXKGTPZ4FLQ/_hc_writeback.ptx",
+      "sha256": "9e82b88e36710650296cdb930ce2dcb22bd3931e8fddab7e39032edfc8aea44d",
+      "branch_fma_instructions": [
+        "fma.rn.bf16x2 \t%r30, %r108, %r107, %r28;",
+        "fma.rn.bf16x2 \t%r31, %r108, %r123, %r29;",
+        "fma.rn.bf16 \t%rs53, %rs30, %rs2, %rs49;",
+        "fma.rn.bf16 \t%rs54, %rs29, %rs2, %rs50;",
+        "fma.rn.bf16 \t%rs55, %rs44, %rs2, %rs51;",
+        "fma.rn.bf16 \t%rs56, %rs43, %rs2, %rs52;",
+        "fma.rn.bf16 \t%rs61, %rs30, %rs3, %rs57;",
+        "fma.rn.bf16 \t%rs62, %rs29, %rs3, %rs58;",
+        "fma.rn.bf16 \t%rs63, %rs44, %rs3, %rs59;",
+        "fma.rn.bf16 \t%rs64, %rs43, %rs3, %rs60;",
+        "fma.rn.bf16 \t%rs69, %rs30, %rs4, %rs65;",
+        "fma.rn.bf16 \t%rs70, %rs29, %rs4, %rs66;",
+        "fma.rn.bf16 \t%rs71, %rs44, %rs4, %rs67;",
+        "fma.rn.bf16 \t%rs72, %rs43, %rs4, %rs68;"
+      ]
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton/CC6JR5HDCA4RK66SSUXIT4PHMZEA73UJT73TCLSQU2PBN4ZS4CNA/_hc_writeback.ptx",
+      "sha256": "13c6ee05b4c7d418d6bcb110b655d1f599a2f0e45ffba1e055cbdc03917fed65",
+      "branch_fma_instructions": [
+        "fma.rn.bf16x2 \t%r58, %r112, %r111, %r56;",
+        "fma.rn.bf16x2 \t%r59, %r112, %r115, %r57;",
+        "fma.rn.bf16 \t%rs17, %rs6, %rs2, %rs13;",
+        "fma.rn.bf16 \t%rs18, %rs5, %rs2, %rs14;",
+        "fma.rn.bf16 \t%rs19, %rs8, %rs2, %rs15;",
+        "fma.rn.bf16 \t%rs20, %rs7, %rs2, %rs16;",
+        "fma.rn.bf16 \t%rs25, %rs6, %rs3, %rs21;",
+        "fma.rn.bf16 \t%rs26, %rs5, %rs3, %rs22;",
+        "fma.rn.bf16 \t%rs27, %rs8, %rs3, %rs23;",
+        "fma.rn.bf16 \t%rs28, %rs7, %rs3, %rs24;",
+        "fma.rn.bf16 \t%rs33, %rs6, %rs4, %rs29;",
+        "fma.rn.bf16 \t%rs34, %rs5, %rs4, %rs30;",
+        "fma.rn.bf16 \t%rs35, %rs8, %rs4, %rs31;",
+        "fma.rn.bf16 \t%rs36, %rs7, %rs4, %rs32;"
+      ]
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton/GWQFH4ZH5ISMVNBF6A35J3FAPG2JQO4RWGQW7HTG2ANWQ6YKFNVA/_hc_writeback.ptx",
+      "sha256": "fccaf20b6b83982fb83efaa0fcef6860fb39994e5fed2cc2fd2f20b957e0c259",
+      "branch_fma_instructions": [
+        "fma.rn.bf16 \t%rs13, %rs5, %rs1, %rs9;",
+        "fma.rn.bf16 \t%rs14, %rs6, %rs1, %rs10;",
+        "fma.rn.bf16 \t%rs15, %rs7, %rs1, %rs11;",
+        "fma.rn.bf16 \t%rs16, %rs8, %rs1, %rs12;",
+        "fma.rn.bf16 \t%rs21, %rs5, %rs2, %rs17;",
+        "fma.rn.bf16 \t%rs22, %rs6, %rs2, %rs18;",
+        "fma.rn.bf16 \t%rs23, %rs7, %rs2, %rs19;",
+        "fma.rn.bf16 \t%rs24, %rs8, %rs2, %rs20;",
+        "fma.rn.bf16 \t%rs29, %rs5, %rs3, %rs25;",
+        "fma.rn.bf16 \t%rs30, %rs6, %rs3, %rs26;",
+        "fma.rn.bf16 \t%rs31, %rs7, %rs3, %rs27;",
+        "fma.rn.bf16 \t%rs32, %rs8, %rs3, %rs28;",
+        "fma.rn.bf16 \t%rs37, %rs5, %rs4, %rs33;",
+        "fma.rn.bf16 \t%rs38, %rs6, %rs4, %rs34;",
+        "fma.rn.bf16 \t%rs39, %rs7, %rs4, %rs35;",
+        "fma.rn.bf16 \t%rs40, %rs8, %rs4, %rs36;"
+      ]
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton/MVRDQYT4UX3NVAJC7V5LBAPLDPCSCTEG2HKN4OVQCPVBV3NLT5UQ/_hc_writeback.ptx",
+      "sha256": "39ea87436ddf01bcb4dd9c78cb91468bbd8bc45ecbd584b22c892146ee86aa5d",
+      "branch_fma_instructions": [
+        "fma.rn.bf16x2 \t%r36, %r122, %r121, %r34;",
+        "fma.rn.bf16x2 \t%r37, %r122, %r137, %r35;",
+        "fma.rn.bf16 \t%rs61, %rs38, %rs2, %rs57;",
+        "fma.rn.bf16 \t%rs62, %rs37, %rs2, %rs58;",
+        "fma.rn.bf16 \t%rs63, %rs52, %rs2, %rs59;",
+        "fma.rn.bf16 \t%rs64, %rs51, %rs2, %rs60;",
+        "fma.rn.bf16 \t%rs69, %rs38, %rs3, %rs65;",
+        "fma.rn.bf16 \t%rs70, %rs37, %rs3, %rs66;",
+        "fma.rn.bf16 \t%rs71, %rs52, %rs3, %rs67;",
+        "fma.rn.bf16 \t%rs72, %rs51, %rs3, %rs68;",
+        "fma.rn.bf16 \t%rs77, %rs38, %rs4, %rs73;",
+        "fma.rn.bf16 \t%rs78, %rs37, %rs4, %rs74;",
+        "fma.rn.bf16 \t%rs79, %rs52, %rs4, %rs75;",
+        "fma.rn.bf16 \t%rs80, %rs51, %rs4, %rs76;"
+      ]
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton/R34FXYCHSI4DJ7GYZIZE6A3E4B2NEKJFNEK5HA5RSVLW6IMCPVSQ/_hc_writeback.ptx",
+      "sha256": "f479dfad1871fbb3dcedc3be9ae76fefa2943e7748d47d14a3fa2b5ff4971066",
+      "branch_fma_instructions": [
+        "fma.rn.bf16x2 \t%r15, %r64, %r63, %r13;",
+        "fma.rn.bf16x2 \t%r16, %r64, %r67, %r14;",
+        "fma.rn.bf16 \t%rs17, %rs6, %rs2, %rs13;",
+        "fma.rn.bf16 \t%rs18, %rs5, %rs2, %rs14;",
+        "fma.rn.bf16 \t%rs19, %rs8, %rs2, %rs15;",
+        "fma.rn.bf16 \t%rs20, %rs7, %rs2, %rs16;",
+        "fma.rn.bf16 \t%rs25, %rs6, %rs3, %rs21;",
+        "fma.rn.bf16 \t%rs26, %rs5, %rs3, %rs22;",
+        "fma.rn.bf16 \t%rs27, %rs8, %rs3, %rs23;",
+        "fma.rn.bf16 \t%rs28, %rs7, %rs3, %rs24;",
+        "fma.rn.bf16 \t%rs33, %rs6, %rs4, %rs29;",
+        "fma.rn.bf16 \t%rs34, %rs5, %rs4, %rs30;",
+        "fma.rn.bf16 \t%rs35, %rs8, %rs4, %rs31;",
+        "fma.rn.bf16 \t%rs36, %rs7, %rs4, %rs32;"
+      ]
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton/V3AN6H7JA47SBYMAAH7OW2CVGKOJFIZ6RLZ7Q5VMKJGXJ5NAIREA/_hc_writeback.ptx",
+      "sha256": "fccaf20b6b83982fb83efaa0fcef6860fb39994e5fed2cc2fd2f20b957e0c259",
+      "branch_fma_instructions": [
+        "fma.rn.bf16 \t%rs13, %rs5, %rs1, %rs9;",
+        "fma.rn.bf16 \t%rs14, %rs6, %rs1, %rs10;",
+        "fma.rn.bf16 \t%rs15, %rs7, %rs1, %rs11;",
+        "fma.rn.bf16 \t%rs16, %rs8, %rs1, %rs12;",
+        "fma.rn.bf16 \t%rs21, %rs5, %rs2, %rs17;",
+        "fma.rn.bf16 \t%rs22, %rs6, %rs2, %rs18;",
+        "fma.rn.bf16 \t%rs23, %rs7, %rs2, %rs19;",
+        "fma.rn.bf16 \t%rs24, %rs8, %rs2, %rs20;",
+        "fma.rn.bf16 \t%rs29, %rs5, %rs3, %rs25;",
+        "fma.rn.bf16 \t%rs30, %rs6, %rs3, %rs26;",
+        "fma.rn.bf16 \t%rs31, %rs7, %rs3, %rs27;",
+        "fma.rn.bf16 \t%rs32, %rs8, %rs3, %rs28;",
+        "fma.rn.bf16 \t%rs37, %rs5, %rs4, %rs33;",
+        "fma.rn.bf16 \t%rs38, %rs6, %rs4, %rs34;",
+        "fma.rn.bf16 \t%rs39, %rs7, %rs4, %rs35;",
+        "fma.rn.bf16 \t%rs40, %rs8, %rs4, %rs36;"
+      ]
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton/XOG7IEQKXPGNXOK6VUJVO3C5AHOGCKPIDGS3DM4AUKTAGKCNJ4FQ/_hc_writeback.ptx",
+      "sha256": "8d7dac99b622985e853dd0520e13f99e8d8fce0d88670cfda78f291bb62be9f5",
+      "branch_fma_instructions": [
+        "fma.rn.bf16x2 \t%r36, %r122, %r121, %r34;",
+        "fma.rn.bf16x2 \t%r37, %r122, %r137, %r35;",
+        "fma.rn.bf16 \t%rs61, %rs38, %rs2, %rs57;",
+        "fma.rn.bf16 \t%rs62, %rs37, %rs2, %rs58;",
+        "fma.rn.bf16 \t%rs63, %rs52, %rs2, %rs59;",
+        "fma.rn.bf16 \t%rs64, %rs51, %rs2, %rs60;",
+        "fma.rn.bf16 \t%rs69, %rs38, %rs3, %rs65;",
+        "fma.rn.bf16 \t%rs70, %rs37, %rs3, %rs66;",
+        "fma.rn.bf16 \t%rs71, %rs52, %rs3, %rs67;",
+        "fma.rn.bf16 \t%rs72, %rs51, %rs3, %rs68;",
+        "fma.rn.bf16 \t%rs77, %rs38, %rs4, %rs73;",
+        "fma.rn.bf16 \t%rs78, %rs37, %rs4, %rs74;",
+        "fma.rn.bf16 \t%rs79, %rs52, %rs4, %rs75;",
+        "fma.rn.bf16 \t%rs80, %rs51, %rs4, %rs76;"
+      ]
+    }
+  ]
+}

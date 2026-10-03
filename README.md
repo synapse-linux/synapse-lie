@@ -1,5 +1,13 @@
 # synapse-lie — Local Inference Engine
 
+The native first DeltaNet/output projection now matches both complete original
+GPU paths. HC branch writeback follows the original single BF16 FMA and
+preserves exact H/PSS, with focused operators and CUDA sanitizers passing.
+The complete 48-layer diagnostic still differs, beginning with one normalized
+value in the second HC. C17 reactive ownership is preserved; numerical output
+and matched native performance remain open.
+See [complete-forward values and scope](docs/DGX-HC-BLEND.md).
+
 The native first HC prefill now matches all11 retained original GPU fields
 bit for bit. Adjacent-four reductions and the original floating-point
 normalization instructions replace the preceding native arithmetic order.

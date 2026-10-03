@@ -108,3 +108,5 @@ foreign signal, .155/.157 action, deployment or publication occurs.
 
 Next is the complete48-layer capture against the fixed original path, locating
 any subsequent difference before sampled-output and matched performance gates.
+The subsequent [complete-forward/branch FMA checkpoint](DGX-HC-BLEND.md)
+records that capture and the next equal-input arithmetic difference separately.

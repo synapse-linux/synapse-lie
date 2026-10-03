@@ -1,5 +1,13 @@
 # Provenance and dependency boundaries
 
+The [native HC branch correction](../docs/DGX-HC-BLEND.md) translates the
+audited historical MIT engine's actual single BF16 FMA instruction, retaining
+its existing contributor notice in `kernels/cuda/hc.cu`. Original v0.6.1
+compiler inspection corroborates that contract; no modern Apache source is
+copied or relabelled. The independent FP64/BF16 GPU oracle, capture observers
+and control tools are first-party MIT. Full source imports remain unchanged;
+private raw activations/packed model bytes are not committed artifacts.
+
 The complete v0.6.1 reference in `tensorfold-v061-path/` imports all814 official
 files at `17c73e189f5e6a5304cda7ea37f086f9c49b4788`, then applies the sole default
 official recipe patch, yielding815 engine files. `tensorfold-v061-recipe/`

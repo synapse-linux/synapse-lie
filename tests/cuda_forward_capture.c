@@ -1,0 +1,85 @@
+/* SPDX-License-Identifier: MIT */
+/* Diagnostic observers only: synchronize/copy borrowed GPU rows without
+ * modifying operands, production objects, choices or model state. */
+#include "lie/cuda_hc.h"
+#include "lie/cuda_embedding.h"
+#include "lie/cuda_ple.h"
+#include "lie/cuda_gdn.h"
+#include "lie/sampling.h"
+#include <cuda_runtime_api.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+static unsigned hc_calls, ple_calls, gdn_calls;
+static int snapshot(const char *kind,unsigned ordinal,const char *field,
+                    const void *device,size_t row_bytes,unsigned rows,
+                    unsigned all,void *stream,const char *dtype) {
+    const char *root=getenv("LIE_ACTIVATIONS_DIR");if(!root)return 0;
+    size_t count=all?rows:1,n=row_bytes*count;
+    const char *src=device;if(!all)src+=(rows-1)*row_bytes;
+    void *host=malloc(n);if(!host)return 0;
+    cudaError_t r=cudaMemcpyAsync(host,src,n,cudaMemcpyDeviceToHost,(cudaStream_t)stream);
+    if(r==cudaSuccess)r=cudaStreamSynchronize((cudaStream_t)stream);
+    char path[1024];int z=snprintf(path,sizeof(path),"%s/%s-%03u-%s.%s",root,kind,ordinal,field,dtype);
+    if(r!=cudaSuccess || z<0 || (size_t)z>=sizeof(path)) { free(host);return 0; }
+    FILE *f=fopen(path,"wb");if(!f) { free(host);return 0; }
+    size_t written=fwrite(host,1,n,f);int code=fclose(f);free(host);
+    if(written!=n || code)return 0;
+    fprintf(stdout,"{\"event\":\"activation\",\"kind\":\"%s\",\"ordinal\":%u,\"field\":\"%s\",\"rows\":%u,\"captured_rows\":%zu,\"row_bytes\":%zu,\"dtype\":\"%s\"}\n",kind,ordinal,field,rows,count,row_bytes,dtype);
+    fflush(stdout);return 1;
+}
+lie_status __real_lie_cuda_hc_guard_enqueue(const lie_cuda_hc_args *,lie_cuda_span,lie_error *);
+lie_status __wrap_lie_cuda_hc_guard_enqueue(const lie_cuda_hc_args *a,lie_cuda_span g,lie_error *e) {
+    unsigned ordinal=hc_calls++,all=ordinal<2;
+    const lie_cuda_span *b=a->buffers;
+    if(!snapshot("hc",ordinal,"h",b[LIE_HC_H].data,a->dims*a->streams*2,a->rows,all,a->stream,"bf16") ||
+       !snapshot("hc",ordinal,"pss",b[LIE_HC_PSS].data,a->dims/256*a->streams*4,a->rows,all,a->stream,"f32"))return LIE_BACKEND_FAILED;
+    lie_status r=__real_lie_cuda_hc_guard_enqueue(a,g,e);if(r!=LIE_OK)return r;
+    const unsigned fields[]={LIE_HC_NORMED,LIE_HC_NORM_SUMS,LIE_HC_DOWN,LIE_HC_ACT,LIE_HC_ACT_SUMS,LIE_HC_UP,LIE_HC_MIXED,LIE_HC_MIX_SUMS};
+    const char *names[]={"normed","norm_sums","down","act","act_sums","up","mixed","mix_sums"};
+    const unsigned sizes[]={a->dims*a->streams*2,a->dims*a->streams/32*4,(a->low+a->has_inject*a->streams)*2,a->low*2,a->low/32*4,a->dims*a->streams*2,a->dims*2,a->dims/32*4};
+    for(unsigned i=0;i<8;++i)if(!snapshot("hc",ordinal,names[i],b[fields[i]].data,sizes[i],a->rows,all,a->stream,i==1 || i==4 || i==7?"f32":"bf16"))return LIE_BACKEND_FAILED;
+    if(a->has_inject && !snapshot("hc",ordinal,"inject",b[LIE_HC_INJECT].data,a->streams*2,a->rows,all,a->stream,"bf16"))return LIE_BACKEND_FAILED;
+    return r;
+}
+lie_status __real_lie_cuda_embedding_enqueue(const lie_cuda_embedding_args *,lie_error *);
+lie_status __wrap_lie_cuda_embedding_enqueue(const lie_cuda_embedding_args *a,lie_error *e) {
+    lie_status r=__real_lie_cuda_embedding_enqueue(a,e);if(r!=LIE_OK)return r;
+    return snapshot("embedding",0,"h",a->output.data,a->dims*a->copies*2,a->rows,1,a->stream,"bf16")?r:LIE_BACKEND_FAILED;
+}
+lie_status __real_lie_cuda_ple_enqueue(const lie_cuda_ple_args *,lie_error *);
+lie_status __wrap_lie_cuda_ple_enqueue(const lie_cuda_ple_args *a,lie_error *e) {
+    unsigned ordinal=ple_calls++;
+    if(!snapshot("ple",ordinal,"before",a->buffers[LIE_PLE_H].data,a->dims*a->streams*2,a->rows,ordinal==0,a->stream,"bf16"))return LIE_BACKEND_FAILED;
+    lie_status r=__real_lie_cuda_ple_enqueue(a,e);if(r!=LIE_OK)return r;
+    return snapshot("ple",ordinal,"after",a->buffers[LIE_PLE_OUT].data,a->dims*a->streams*2,a->rows,ordinal==0,a->stream,"bf16")?r:LIE_BACKEND_FAILED;
+}
+lie_status __real_lie_sampler_bf16(lie_sampler *,const uint16_t *,size_t,uint64_t,int32_t *,lie_error *);
+lie_status __wrap_lie_sampler_bf16(lie_sampler *s,const uint16_t *row,size_t n,uint64_t position,int32_t *token,lie_error *e) {
+    fprintf(stdout,"{\"event\":\"capture_counts\",\"hc\":%u,\"ple\":%u,\"gdn\":%u,\"position\":%llu,\"vocab\":%zu}\n",hc_calls,ple_calls,gdn_calls,(unsigned long long)position,n);
+    fflush(stdout);
+    /* This diagnostic has a fixed64-token prompt and the recorded48-layer
+     * checkpoint. Its model has one PLE layer, rather than the earlier
+     * observer's incorrect expectation of four. */
+    if(position!=64 || n!=248320 || hc_calls!=97 || ple_calls!=1 || gdn_calls!=36)return LIE_BACKEND_FAILED;
+    const char *root=getenv("LIE_ACTIVATIONS_DIR");if(!root)return LIE_INVALID;
+    char path[1024];int z=snprintf(path,sizeof(path),"%s/logits.bf16",root);
+    if(z<0 || (size_t)z>=sizeof(path))return LIE_INVALID;
+    FILE *f=fopen(path,"wb");if(!f)return LIE_BACKEND_FAILED;
+    size_t written=fwrite(row,2,n,f);int code=fclose(f);if(written!=n || code)return LIE_BACKEND_FAILED;
+    return __real_lie_sampler_bf16(s,row,n,position,token,e);
+}
+
+lie_status __real_lie_cuda_gdn_guard_enqueue(const lie_cuda_gdn_args *,lie_cuda_span,lie_error *);
+lie_status __wrap_lie_cuda_gdn_guard_enqueue(const lie_cuda_gdn_args *a,lie_cuda_span guard,lie_error *e) {
+    unsigned ordinal=gdn_calls++,all=ordinal==0;
+    lie_status r=__real_lie_cuda_gdn_guard_enqueue(a,guard,e);if(r!=LIE_OK)return r;
+    const unsigned fields[]={LIE_GDN_PROJECTION,LIE_GDN_Q,LIE_GDN_K,LIE_GDN_V,LIE_GDN_G,LIE_GDN_BETA,LIE_GDN_Y,LIE_GDN_OUTPUT,LIE_GDN_SUMS};
+    const char *names[]={"projection","q","k","v","g","beta","y","output","sums"};
+    const unsigned sizes[]={((2*a->nk+2*a->nv)*128+2*a->nv)*2,a->nk*128*4,a->nk*128*4,a->nv*128*2,a->nv*4,a->nv*4,a->nv*128*2,a->nv*128*2,a->nv*4*4};
+    for(unsigned i=0;i<9;++i) {
+        if(!a->buffers[fields[i]].data)return LIE_INVALID;
+        if(!snapshot("gdn",ordinal,names[i],a->buffers[fields[i]].data,sizes[i],a->rows,all,a->stream,i==1 || i==2 || i==4 || i==5 || i==8?"f32":"bf16"))return LIE_BACKEND_FAILED;
+    }
+    return r;
+}

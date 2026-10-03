@@ -1,0 +1,74 @@
+{
+  "scope": "Preserved actual failure exit codes; numerically nonidentical successful diagnostic runs remain explicitly unqualified",
+  "attempts": {
+    "original-forward-order-r1": {
+      "scope": "Original GPU64-token AR prefill capture with unchanged numerical functions; scalar/hash comparisons of GPU data only, no CPU model forward or performance qualification",
+      "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/3840bfaa1f325335",
+      "version": "v0.3.6.3",
+      "source_root": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/83a3df4992267f92",
+      "source_capsules": {
+        "3840bfaa1f325335": 373
+      },
+      "exit_code": 125,
+      "errors": [
+        {
+          "type": "FileNotFoundError",
+          "message": "[Errno 2] No such file or directory: '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/83a3df4992267f92/source-manifest.json'"
+        }
+      ],
+      "arms": [],
+      "started_ns": 1791067739187527535,
+      "ended_ns": 1791067739227749137,
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "reference_stopped": true,
+      "reference_configuration_preserved": true,
+      "gpu_free": true
+    },
+    "native-hc-blend-r1": {
+      "scope": "Native HC operators and first original-weight HC on retained original GPU activations; no CPU model forward, full-model numerical or performance qualification",
+      "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/067cd175e02a5c2a",
+      "source_files_verified": 376,
+      "exit_code": 125,
+      "errors": [
+        {
+          "type": "RuntimeError",
+          "message": "Native HC qualification failed: writeback-1-model"
+        }
+      ],
+      "arms": [
+        {
+          "name": "build",
+          "exit_code": 0
+        },
+        {
+          "name": "writeback-1-model",
+          "exit_code": 2
+        }
+      ],
+      "started_ns": 1791068889028913587,
+      "ended_ns": 1791068900937553098,
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "reference_stopped": true,
+      "reference_configuration_preserved": true,
+      "gpu_free": true
+    }
+  },
+  "explanations": {
+    "original-forward-order-r1": "Legacy source manifest has the recorded uppercase filename SOURCE-MANIFEST.json; preflight failed before GPU work. Corrected validator accepts its existing filename.",
+    "native-hc-blend-r1": "Mixed-exponent exact writeback detected double rounding in the independent FP64-to-BF16 oracle. Direct target RNE replaces the intermediate F32 conversion; no tolerance was loosened."
+  },
+  "preceding_native_observer_failure": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-forward-diagnostic-r1",
+    "controller": 125,
+    "native": 3,
+    "reason": "Observer expected four PLE calls but original model has one; all 97 HC captures completed before this injected sampler failure"
+  }
+}

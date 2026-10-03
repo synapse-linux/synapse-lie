@@ -1,5 +1,26 @@
 # DS4 / synapse-lie coordination
 
+## Native branch FMA and whole-forward diagnostic — 2026-10-04
+
+Dedicated .158 verifies source capsules90b377b4b2a0be67/d4eefc3f87f78135,
+376 files each, under the unchanged exclusive persistent lease
+device66306/inode35395086. Original complete-source captures, isolated
+projection/writeback and native 48-layer capture preserve read-only models
+and the stopped reference. The first DeltaNet/projection/H/PSS are exact;
+whole-forward equality remains incomplete and is recorded as such. Operators
+and three CUDA sanitizers pass. Failed preflight and independent-oracle
+attempts retain actual exits, without foreign signals or reference restart.
+
+Collection verifies5,826 raw files,434 recorded owned identities absent and13
+immutable capsules. Independent postflight verifies qualifier/collector
+retirement, GPU free, lease available and native artifacts. Archive SHA-256
+58d678e2069f2f65d6a634503ff5bcde54c56ad99e5fd6cc9bd32e732632e0fa;
+all archived/extracted hashes pass locally. Current diagnostic GPU/ACPI peaks
+61/60.2 C, minimum recorded firmware margin25 C, zero violations. Source,
+builds and evidence remain persistent. No DS4, .155/.157, installation,
+tuning, deployment or publication action occurs.
+[Scope and receipts](DGX-HC-BLEND.md).
+
 ## Native HC arithmetic qualification — 2026-10-04
 
 Dedicated .158 source capsuleff9f2a4b34632a2c verifies369 files and completes

@@ -1,0 +1,10 @@
+{
+  "scope": "Local archive and every extracted-file hash verification; no GPU work",
+  "exit_code": 0,
+  "archive_sha256": "58d678e2069f2f65d6a634503ff5bcde54c56ad99e5fd6cc9bd32e732632e0fa",
+  "archive_bytes": 166204179,
+  "verified_files": 5826,
+  "verified_capsules": 13,
+  "owned_identities_absent": 434,
+  "ended_ns": 1791070050431998459
+}

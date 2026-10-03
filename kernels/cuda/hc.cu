@@ -46,7 +46,11 @@ __global__ void writeback(lie_cuda_hc_writeback_args a,const unsigned *fault) {
         #pragma unroll
         for (unsigned j=0;j<4;++j) {
             size_t pos=((size_t)row*a.streams+s)*a.dims+d+j;v[j]=__bfloat162float(h[pos]);
-            if (a.mode) v[j]=bf(v[j]+bf(branch[j]*__bfloat162float(inj[row*a.streams+s])));
+            // The original Triton artifact contracts the BF16 branch blend
+            // into one BF16 FMA, despite its source's intermediate cast.
+            // Two explicit BF16 rounds produce different original weights'
+            // next-HC inputs even when the projection is bit-identical.
+            if (a.mode) v[j]=__bfloat162float(__hfma(__float2bfloat16_rn(branch[j]),inj[row*a.streams+s],h[pos]));
             hout[pos]=__float2bfloat16_rn(v[j]);
         }
         // Match the original two-warp, four-adjacent-elements layout. The

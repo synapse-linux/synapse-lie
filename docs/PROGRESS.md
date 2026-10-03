@@ -1,5 +1,33 @@
 # Isolated OpenAI reactive API increment
 
+## Native BF16 branch FMA and complete-forward capture — 2026-10-04
+
+Both unchanged complete originals reproduce all 1,297 comparable captured
+fields on the fixed 64-token AR prefill; the historical run also reproduces
+all 1,070 retained original fields. Nine first DeltaNet intermediates and
+the output projection/packed weights are exact. Cached original compiler
+artifacts identify one BF16 FMA where native writeback used two rounds.
+The corrected native H/PSS now match, including affine and borrowed-branch
+controls. One build plus 12 GPU operator/sanitizer arms and the isolated
+projection build plus three GPU arms pass. The independent oracle's initial
+FP64-to-FP32-to-BF16 double-round failure and an original manifest-case
+preflight failure remain recorded with their actual exit codes.
+
+The complete native 48-layer capture completes successfully but remains
+numerically nonidentical: the second HC has one differing normalized BF16
+value while H/PSS and its mixed output match. Further later-stage differences
+remain. Initial-position logit RMS 0.168051 is diagnostic, not sampled-output
+acceptance or performance evidence. No inference wait, allocation, thread or
+change to C17 reactive credit/completion ownership is introduced.
+
+Collection verifies 5,826 files, 434 retired recorded identities and 13
+immutable capsules; independent postflight and all local archive/file hashes
+pass. GPU/ACPI peaks 61/60.2 C, minimum firmware margin 25 C, no violations.
+GPU and lease are free, reference remains stopped, sources/evidence persistent.
+Next: equal-input normalization/later-stage diagnosis, full sampled-output
+parity, then matched native performance and production shared-client binding.
+[All values, qualification and failures](DGX-HC-BLEND.md).
+
 ## First native HC equals the original GPU capture — 2026-10-04
 
 The native original-weight64-row HC now matches all11 retained original GPU

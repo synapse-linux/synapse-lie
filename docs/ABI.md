@@ -6,10 +6,13 @@ asynchronous completion and state/metrics contracts remain unchanged. Eligible
 small decode rows use three submissions; other shapes/prefill use five.
 This adds no public capability, thread, allocation or host synchronization.
 
-The [HC writeback warp tree](DGX-HC-WRITEBACK.md) changes only private numerical
-implementation. HC ABI 1, executor ABI 2, borrowed-span lifetimes and shared
-asynchronous generation contracts remain unchanged. It preserves the original
-FP32 reduction pairs and adds no thread, host synchronization or HTTP capability.
+The historical [HC writeback warp tree](DGX-HC-WRITEBACK.md) preserved the
+preceding native implementation's FP32 pairs. Subsequent original GPU captures
+require adjacent-four reductions, explicit normalization instructions and one
+BF16 branch FMA. These private arithmetic corrections preserve HC ABI1,
+borrowed-span lifetimes, guards and shared asynchronous generation contracts.
+They add no thread, host synchronization or HTTP capability;
+[reduction scope](DGX-HC-ORDER.md) and [single-FMA/full-forward scope](DGX-HC-BLEND.md).
 
 The [CUDA benchmark client](CUDA-BENCH.md) consumes the shared generation API
 without altering it. Its separate `synapse-lie.cuda-bench.v1` JSONL schema contains

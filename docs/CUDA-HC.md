@@ -33,20 +33,29 @@ mixed activations and projection scratch are dispatch data, not prefix state.
 
 ## Arithmetic
 
-Writeback rounds the combined branch to BF16, rounds branch × injection to BF16,
-then rounds the residual addition to BF16. MoE slot combination uses explicit
-F32 FMA in slot order; partial-slice combination uses ordered F32 addition.
-The port compiles HC with `--fmad=false` and retains explicit FMA only where
-specified. It reduces each 256-element sum of squares through a balanced tree.
+Writeback rounds the combined branch to BF16 and blends it with injection and
+the residual through one BF16 FMA. Retained original Triton artifacts contract
+the apparent intermediate source cast into this instruction. The preceding
+native two-round expression differs on actual model inputs even with an exact
+projection. MoE slot combination uses explicit F32 FMA in slot order;
+partial-slice combination uses ordered F32 addition. The port compiles HC with
+`--fmad=false` and retains these explicit FMA operations. Public HC ABI1,
+borrowed spans, guards and completion ownership remain unchanged.
+[Original-weight branch and full-forward checks](DGX-HC-BLEND.md) distinguish
+the exact writeback from remaining whole-model differences.
 
-The writeback keeps the original FP32 pairs at offsets 128/64/32 in shared
-memory, then performs offsets 16/8/4/2/1 inside the first warp. Every lane in
-that warp participates, and the final block barrier protects scratch reuse by
-the next stream. At four streams, block barriers fall from 40 to 20 per
-writeback without changing its summation order, launch count or C17 ABI.
+PSS now matches the original adjacent-four order:64 CUDA threads each own four
+adjacent values, square element1 then add squares0/2/3 with FP32 FMA, reduce
+each32-lane warp and combine two warp totals. Block barriers protect reuse by
+the next stream. Group32 sums likewise use adjacent-four accumulation and an
+eight-lane reduction. The [preceding native-tree measurements](DGX-HC-WRITEBACK.md)
+remain historical results; [original GPU exactness](DGX-HC-ORDER.md) qualifies
+the subsequent arithmetic correction independently of throughput.
 
 Normalization sums those chunks in order for each stream, applies RMS and the
-scale, and stores BF16 plus 32-element F32 group sums. Decode down uses explicit
+scale, and stores BF16 plus32-element F32 group sums. Explicit div.full/epsilon
+addition/sqrt.approx/div.full instructions preserve the original compiled
+precision contract. Decode down uses explicit
 F32 `[parts,rows,low+injection*streams]` partials. The additive qmm partial API
 accepts powers of two up to 32 dividing K/32, validates the complete partial
 extent and borrows precomputed input sums. It does not perform the final slice

@@ -1,5 +1,12 @@
 # TensorFold execution path to extract for LIE on DGX Spark
 
+The [whole-forward diagnostic](DGX-HC-BLEND.md) now compares both complete
+originals on the fixed 64-token AR input: all 1,297 common captured fields
+match. The native first DeltaNet/projection and corrected single-BF16-FMA
+writeback are exact, with reactive contracts preserved. Complete native
+forward still differs and performance acceptance remains open. Original
+functions/source bytes remain unchanged; observers are diagnostic only.
+
 Current owner-directed order: import and test the **complete unchanged upstream
 path before further conversion or reordering**. The separate experimental
 `LIE_TENSORFOLD_PATH` build imports the entire pinned source tree and the

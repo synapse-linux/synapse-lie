@@ -9,6 +9,28 @@ namespace {
 using B=__nv_bfloat16;
 __device__ float val(const void *p,size_t i) { return __bfloat162float(((const B*)p)[i]); }
 __device__ float round_bf(double v) { return __bfloat162float(__float2bfloat16_rn((float)v)); }
+// Round the independent FP64 blend directly to BF16. An intermediate F32
+// conversion can erase a small residual next to a BF16 midpoint, exactly the
+// case exercised by the mixed-exponent writeback fixture.
+__device__ float blend_round(double v) {
+    unsigned long long bits=(unsigned long long)__double_as_longlong(v);
+    unsigned sign=(unsigned)(bits>>63)<<15,exponent=(unsigned)((bits>>52)&2047);
+    unsigned long long fraction=bits&((1ull<<52)-1);
+    unsigned result=sign;
+    if(exponent==2047)result|=0x7f80u|(fraction?0x40u:0u);
+    else if(exponent) {
+        int e=(int)exponent-1023;
+        if(e>127)result|=0x7f80u;
+        else if(e>=-134) {
+            unsigned shift=e>=-126?45u:(unsigned)(-e-81);
+            unsigned long long mantissa=fraction|(1ull<<52),half=1ull<<(shift-1);
+            unsigned long long rounded=mantissa>>shift,remainder=mantissa&((1ull<<shift)-1);
+            rounded+=remainder>half || (remainder==half && (rounded&1));
+            result|=e>=-126?(unsigned)(((e+127)<<7)+rounded-128):(unsigned)rounded;
+        }
+    }
+    __nv_bfloat16_raw raw;raw.x=(unsigned short)result;return __bfloat162float(B(raw));
+}
 __device__ void save(void *p,size_t i,double v) { ((B*)p)[i]=__float2bfloat16_rn((float)v); }
 __global__ void wb(lie_cuda_hc_writeback_args a,void *out) {
     size_t i=(size_t)blockIdx.x*blockDim.x+threadIdx.x;if (i>=(size_t)a.rows*a.streams*a.dims) return;
@@ -24,7 +46,8 @@ __global__ void wb(lie_cuda_hc_writeback_args a,void *out) {
         branch=((const float*)a.branch.data)[at];
         for (unsigned k=1;k<a.parts;++k) branch=__fadd_rn(branch,((const float*)a.branch.data)[(size_t)k*a.rows*a.dims+at]);
     }
-    if (a.mode) h=round_bf((double)h+round_bf((double)round_bf(branch)*val(a.inject.data,row*a.streams+stream)));
+    // Independent FP64 expression of the original single BF16 branch FMA.
+    if (a.mode) h=blend_round((double)h+(double)round_bf(branch)*val(a.inject.data,row*a.streams+stream));
     save(out,i,h);
 }
 // Scalar GPU specification of the original TensorFold adjacent-four order.
