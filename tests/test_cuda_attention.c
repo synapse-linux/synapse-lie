@@ -141,6 +141,13 @@ static void run(unsigned cap,unsigned rows,unsigned pos,unsigned bits,unsigned s
         untouched(sub(a.out,0,12288));untouched(g.out);upload(score,saved_score,4);free(saved_score);CUDA(cudaGraphLaunch(pipe,stream));CHECK(!status(a.status) && !status(g.status));equal_outputs(a,ref,bits!=0);
     }
     CUDA(cudaGraphExecDestroy(pipe));CUDA(cudaGraphDestroy(pipeline));
+    // Borrowed cache views need only the public four-byte alignment. Preserve
+    // the aligned reference inputs, and compare the vector-load fallback exactly.
+    lie_cuda_span ku=device(a.k.bytes+4),vu=device(a.v.bytes+4);
+    lie_cuda_attention_args unaligned=a;unaligned.k=sub(ku,4,a.k.bytes);unaligned.v=sub(vu,4,a.v.bytes);
+    copy(unaligned.k,a.k);copy(unaligned.v,a.v);clear(a,g);
+    ok(lie_cuda_attention_enqueue(&unaligned,&error));CHECK(!status(a.status));equal_outputs(a,ref,bits!=0);
+    drop(ku);drop(vu);
     for (unsigned i=0;i<6;++i) { equal(immutable[i],saved[i],"immutable input/cache");drop(saved[i]); }
     printf("PASS attention bits=%u cap=%u rows=%u position=%u seed=%u oracle_max_abs=%.9g graph/fault/cache\n",bits,cap,rows,pos,seed,peak);fflush(stdout);
     CUDA(cudaGraphExecDestroy(exec));CUDA(cudaGraphDestroy(graph));drop(partpos);drop(sel.scores);free_outputs(ref);drop(gr.out);drop(gr.sums);drop(gr.status);free_outputs(a);
@@ -155,6 +162,8 @@ int main(int argc,char **argv) {
         run(4096,1,0,0,0);run(4096,7,57,0,1);run(4096,7,2045,0,3);run(4096,1,4095,0,4);
     } else if (!strcmp(argv[1],"long")) {
         run(262144,1,131071,8,1);run(262144,7,262137,8,2);run(1048576,1,1048575,8,3);run(1048576,33,1048543,8,4);run(262144,1,262143,0,5);
+    } else if (!strcmp(argv[1],"profile")) {
+        run(16384,256,8192,8,7);
     } else CHECK(0);
     drop(comparison);for (unsigned i=0;i<3;++i) DRIVER(cuModuleUnload(modules[i]));CUDA(cudaStreamDestroy(stream));puts("CUDA attention synthetic suites: PASS");return 0;
 }

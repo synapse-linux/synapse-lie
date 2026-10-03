@@ -32,8 +32,18 @@ distributes shared-memory operands across banks while preserving TensorFold's
 arithmetic and all C17 state/completion contracts. Focused native oracle,
 fault/cache, tiled-block and CUDA sanitizer checks pass. This is integrated in
 the complete 48-layer path; the remaining performance gap still requires the
-other optimized engine paths, including small-row HC fusion, decode graph
-replay and GPU sampling candidates, alongside native batching/client work.
+other optimized engine paths, including small-row HC fusion and GPU sampling
+candidates, alongside native batching/client work.
+
+The subsequent [vector cache-read comparison](DGX-ATTENTION-VECTOR.md) increases
+observed 8K prefill from 1085.49 to 1853.10 token/s and decode from 18.84 to 24.12
+token/s with identical output IDs. One pair is complete; the 128K candidate is
+thermally interrupted with no rate. The trace now prioritizes PLE I/O alongside
+the remaining numerical paths: 0.230 s of decode gaps occur at the PLE boundary,
+without an isolated causal measurement yet. The configured five-slot reference
+uses eager MultiDecoder execution (`graphs=None`); optional one-slot CUDA graphs
+are not the explanation for this comparator's measured advantage. MTP/vision
+remain assigned to the other fork.
 
 ## Exact reference, including the existing server
 

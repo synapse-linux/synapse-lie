@@ -57,6 +57,12 @@ all arithmetic/reduction order, guards and launch geometry. It creates no
 allocation, host wait or thread and changes no C17 ABI or persistent state.
 See the [original-model comparison](DGX-ATTENTION-LAYOUT.md).
 
+K/V staging now reads sixteen adjacent channels per group and writes packed
+BF16 pairs to those tiles. Sixteen-byte aligned spans use vector loads; the
+public four-byte alignment remains supported through word loads. Every scale,
+causal mask, selected ID and numerical fault retains its previous meaning.
+See the [8K/128K vector-read comparison](DGX-ATTENTION-VECTOR.md).
+
 The planner consumes the immutable preparation scalar and selection row
 statuses before reading their dependent data. `plan_status` remains immutable
 during chunk execution; chunks atomically aggregate numerical faults into

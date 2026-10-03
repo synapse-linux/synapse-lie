@@ -75,13 +75,53 @@ __device__ __forceinline__ bool fault(lie_cuda_attention_args a,bool bad) {
     if (!threadIdx.x) { atomicOr((unsigned*)a.chunk_status.data+blockIdx.x,(unsigned)LIE_ATTENTION_NUMERIC);atomicOr((unsigned*)a.status.data,(unsigned)LIE_ATTENTION_NUMERIC); }
     return true;
 }
-template<bool quantized> __device__ __forceinline__ bf16 cache(lie_cuda_span data,lie_cuda_span scales,size_t i,bool &bad) {
-    float f;
-    if constexpr (quantized) {
-        float sc=__half2float(((const __half*)scales.data)[i/32]);bad|=!isfinite(sc) || sc<0;
-        f=__fmul_rn(__fmul_rn((float)((const signed char*)data.data)[i]+0.5f,sc),0.0078125f);
-    } else f=__bfloat162float(((const bf16*)data.data)[i]);
-    bf16 b=__float2bfloat16_rn(f);bad|=!isfinite(__bfloat162float(b));return b;
+// Public spans require only four-byte alignment. Use wide reads when possible,
+// retaining the same contract for callers borrowing an offset cache view.
+__device__ __forceinline__ uint4 load16(const void *p) {
+    if (!((uintptr_t)p&15u)) return *(const uint4 *)p;
+    const unsigned *v=(const unsigned *)p;return make_uint4(v[0],v[1],v[2],v[3]);
+}
+template<bool quantized> __device__ __forceinline__ void cache_tile(
+        bf16 *tile,lie_cuda_span data,lie_cuda_span scales,const int *ids,
+        unsigned hk,unsigned base,unsigned n,bool sparse,bool &bad) {
+    // Each thread owns sixteen consecutive channels, so one lookup/scale and
+    // one int8 vector load replace sixteen scalar cache/index/scale loads.
+    for (unsigned group=threadIdx.x;group<64*16;group+=128) {
+        unsigned row=group/16,d=(group%16)*16,ki=base+row;
+        unsigned values[8]={};
+        if (ki<n) {
+            unsigned token=sparse?ids[ki]:ki;
+            size_t at=((size_t)token*2+hk)*256+d;
+            if constexpr (quantized) {
+                uint4 codes=load16((const signed char*)data.data+at);
+                unsigned words[4]={codes.x,codes.y,codes.z,codes.w};
+                float sc=__half2float(((const __half*)scales.data)[at/32]);
+                bad|=!isfinite(sc) || sc<0;
+#pragma unroll
+                for (unsigned j=0;j<4;++j) {
+                    bf16 b[4];
+#pragma unroll
+                    for (unsigned k=0;k<4;++k) {
+                        int code=(int)(words[j]<<(24-k*8))>>24;
+                        float f=__fmul_rn(__fmul_rn((float)code+0.5f,sc),0.0078125f);
+                        b[k]=__float2bfloat16_rn(f);bad|=!isfinite(__bfloat162float(b[k]));
+                    }
+                    values[j*2]=pair(b[0],b[1]);values[j*2+1]=pair(b[2],b[3]);
+                }
+            } else {
+                uint4 lo=load16((const bf16*)data.data+at),hi=load16((const bf16*)data.data+at+8);
+                values[0]=lo.x;values[1]=lo.y;values[2]=lo.z;values[3]=lo.w;
+                values[4]=hi.x;values[5]=hi.y;values[6]=hi.z;values[7]=hi.w;
+#pragma unroll
+                for (unsigned j=0;j<8;++j) {
+                    bad|=!isfinite(__bfloat162float(__ushort_as_bfloat16((unsigned short)values[j]))) ||
+                          !isfinite(__bfloat162float(__ushort_as_bfloat16((unsigned short)(values[j]>>16))));
+                }
+            }
+        }
+#pragma unroll
+        for (unsigned j=0;j<8;++j) *(unsigned *)(tile+tile_index<256>(row,d+j*2))=values[j];
+    }
 }
 template<bool quantized> __global__ __launch_bounds__(128) void chunks(lie_cuda_attention_args a) {
     unsigned r=blockIdx.x,hk=blockIdx.y,c=blockIdx.z,t=threadIdx.x,w=t/32,lane=t%32,g=lane/4,u=lane%4;
@@ -101,14 +141,7 @@ template<bool quantized> __global__ __launch_bounds__(128) void chunks(lie_cuda_
     unsigned tiles=(min(n-start,512u)+63)/64;
     for (unsigned tile=0;tile<tiles;++tile) {
         unsigned base=start+tile*64;bad=false;
-        for (unsigned i=t;i<64*256;i+=128) {
-            unsigned ki=base+i/256;bf16 v=__float2bfloat16_rn(0);
-            if (ki<n) {
-                unsigned token=sparse?((const int*)a.ids.data)[(size_t)r*2052+ki]:ki;
-                v=cache<quantized>(a.k,a.k_scales,((size_t)token*2+hk)*256+i%256,bad);
-            }
-            kv[tile_index<256>(i/256,i%256)]=v;
-        }
+        cache_tile<quantized>(kv,a.k,a.k_scales,(const int*)a.ids.data+(size_t)r*2052,hk,base,n,sparse,bad);
         if (fault(a,bad)) return;
         float s[2][4]={};
         // Four warps span N, as in the reference: columns w*8 and w*8+32.
@@ -160,14 +193,7 @@ template<bool quantized> __global__ __launch_bounds__(128) void chunks(lie_cuda_
         if (t<16) denom[t]=__fmaf_rn(denom[t],alpha[t],__fadd_rn(__fadd_rn(reduce[t],reduce[t+32]),__fadd_rn(reduce[t+16],reduce[t+48])));
         // QK is complete; reuse shared K storage for V.
         bad=false;
-        for (unsigned i=t;i<64*256;i+=128) {
-            unsigned ki=base+i/256;bf16 v=__float2bfloat16_rn(0);
-            if (ki<n) {
-                unsigned token=sparse?((const int*)a.ids.data)[(size_t)r*2052+ki]:ki;
-                v=cache<quantized>(a.v,a.v_scales,((size_t)token*2+hk)*256+i%256,bad);
-            }
-            kv[tile_index<256>(i/256,i%256)]=v;
-        }
+        cache_tile<quantized>(kv,a.v,a.v_scales,(const int*)a.ids.data+(size_t)r*2052,hk,base,n,sparse,bad);
         if (fault(a,bad)) return;
 #pragma unroll
         for (unsigned j=0;j<8;++j) for (unsigned i=0;i<4;++i) acc[j][i]=__fmul_rn(acc[j][i],alpha[g+(i/2)*8]);

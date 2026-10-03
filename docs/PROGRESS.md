@@ -1,5 +1,41 @@
 # Isolated OpenAI reactive API increment
 
+## Vector cache loads in the complete model — 2026-10-03
+
+The CUDA attention path now reads sixteen adjacent channels per thread, with
+one int8 vector/scale or two BF16 vectors, and packs shared-memory writes.
+Four-byte borrowed views preserve their fallback. Numerical order, guards,
+C17 ABI, inference owner, I/O worker and asynchronous completion are unchanged.
+Native original-oracle checks pass 13 int8 cases exactly plus five independent
+BF16 controls; aligned/offset views, graph/fault/cache behavior, twelve tiled
+block cases and CUDA memcheck/initcheck pass. Optional Nsight Compute counters
+fail with ERR_NVGPUCTRPERM (exit1), retained without driver/privilege changes.
+
+The original 8K/C1 unprofiled pair increases prefill from **1085.493943 to
+1853.103281 token/s** (7.546795 to 4.420693 s) and decode from **18.838792 to
+24.123102 token/s**. All 32 output IDs match the baseline and earlier reference.
+One pair does not establish repeatability or performance parity. The baseline
+128K run completes at 938.561397 prefill / 18.029622 decode token/s. The candidate
+stops at ACPI85.0 C/GPU72 C, supervisor125 / child130, position110592 and zero
+outputs. No candidate 128K throughput is derived from partial work.
+
+The separate new trace reduces attention kernel totals from 3.689937 to
+0.643140 s in prefill and 0.394240 to 0.042938 s in decode; its baseline trace
+comes from the prior window with the same baseline binary. Decode has 0.230 s
+of gaps at the PLE boundary, not yet isolated as read latency or scheduler cost.
+Upstream SSDTable issues parallel read batches, whereas LIE currently serializes
+the gather on one bounded I/O worker. The five-slot reference is eager, without
+CUDA graph replay. Numerical gains do not establish a reactive speedup.
+
+Source capsule a190e50fbddd04e9 and verified unchanged engine objects produce
+the complete candidate. Postflight verifies 130 collected files, 52 owned
+identities absent, three source capsules intact and the lease free. TensorFold
+is restored with image/configuration/mounts preserved. See the
+[complete timings, qualification and charts](DGX-ATTENTION-VECTOR.md).
+MTP and vision remain with the other fork; PLE overlap, remaining fused paths,
+native GPU batching, shared prefill workspace and tokenizer/client integration
+remain base-engine work. The overall performance target is not met.
+
 ## Profiled whole-model attention layout — 2026-10-03
 
 The owned base engine's 8K/C1 CUDA trace identifies attention chunks as the

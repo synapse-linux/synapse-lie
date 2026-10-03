@@ -1,0 +1,449 @@
+{
+  "scope": "Decode GPU gaps; includes CPU work, copies, I/O and profiler overhead, not a measured reactive penalty",
+  "intervals": [
+    {
+      "interval": 1,
+      "total_ns": 57863136,
+      "before_first_kernel_ns": 980352,
+      "after_last_kernel_ns": 1937664,
+      "sum_kernel_ns": 29924160,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 2,
+      "total_ns": 43530848,
+      "before_first_kernel_ns": 2427296,
+      "after_last_kernel_ns": 1504320,
+      "sum_kernel_ns": 28770208,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 3,
+      "total_ns": 34848160,
+      "before_first_kernel_ns": 1928704,
+      "after_last_kernel_ns": 1559776,
+      "sum_kernel_ns": 28021760,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 4,
+      "total_ns": 34264608,
+      "before_first_kernel_ns": 1584896,
+      "after_last_kernel_ns": 882528,
+      "sum_kernel_ns": 28722880,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 5,
+      "total_ns": 35104160,
+      "before_first_kernel_ns": 1957184,
+      "after_last_kernel_ns": 1085504,
+      "sum_kernel_ns": 28622848,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 6,
+      "total_ns": 35912128,
+      "before_first_kernel_ns": 1337280,
+      "after_last_kernel_ns": 601728,
+      "sum_kernel_ns": 30703488,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 7,
+      "total_ns": 35147520,
+      "before_first_kernel_ns": 1333568,
+      "after_last_kernel_ns": 684512,
+      "sum_kernel_ns": 29957088,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 8,
+      "total_ns": 33592000,
+      "before_first_kernel_ns": 1080640,
+      "after_last_kernel_ns": 1811424,
+      "sum_kernel_ns": 27912544,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 9,
+      "total_ns": 34775008,
+      "before_first_kernel_ns": 1968896,
+      "after_last_kernel_ns": 1496192,
+      "sum_kernel_ns": 27910848,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 10,
+      "total_ns": 34780288,
+      "before_first_kernel_ns": 2334304,
+      "after_last_kernel_ns": 1036480,
+      "sum_kernel_ns": 28121504,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 11,
+      "total_ns": 34278080,
+      "before_first_kernel_ns": 1548288,
+      "after_last_kernel_ns": 1958784,
+      "sum_kernel_ns": 27915008,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 12,
+      "total_ns": 35305216,
+      "before_first_kernel_ns": 2325696,
+      "after_last_kernel_ns": 1845600,
+      "sum_kernel_ns": 27916864,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 13,
+      "total_ns": 59064448,
+      "before_first_kernel_ns": 2265728,
+      "after_last_kernel_ns": 1729984,
+      "sum_kernel_ns": 28538528,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 14,
+      "total_ns": 48125440,
+      "before_first_kernel_ns": 1542720,
+      "after_last_kernel_ns": 2293024,
+      "sum_kernel_ns": 29284128,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 15,
+      "total_ns": 43693984,
+      "before_first_kernel_ns": 2271456,
+      "after_last_kernel_ns": 2114720,
+      "sum_kernel_ns": 28843040,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 16,
+      "total_ns": 47817376,
+      "before_first_kernel_ns": 1954560,
+      "after_last_kernel_ns": 1921184,
+      "sum_kernel_ns": 28722080,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 17,
+      "total_ns": 47268864,
+      "before_first_kernel_ns": 1848224,
+      "after_last_kernel_ns": 1623712,
+      "sum_kernel_ns": 28716480,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 18,
+      "total_ns": 43726496,
+      "before_first_kernel_ns": 1958816,
+      "after_last_kernel_ns": 2034144,
+      "sum_kernel_ns": 29001952,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 19,
+      "total_ns": 46373408,
+      "before_first_kernel_ns": 1330432,
+      "after_last_kernel_ns": 1551200,
+      "sum_kernel_ns": 28630592,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 20,
+      "total_ns": 47814592,
+      "before_first_kernel_ns": 1247232,
+      "after_last_kernel_ns": 2137056,
+      "sum_kernel_ns": 29162496,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 21,
+      "total_ns": 40508576,
+      "before_first_kernel_ns": 1300096,
+      "after_last_kernel_ns": 807968,
+      "sum_kernel_ns": 29336384,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 22,
+      "total_ns": 48087008,
+      "before_first_kernel_ns": 1355136,
+      "after_last_kernel_ns": 2077632,
+      "sum_kernel_ns": 28608896,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 23,
+      "total_ns": 46797408,
+      "before_first_kernel_ns": 1956352,
+      "after_last_kernel_ns": 1907072,
+      "sum_kernel_ns": 27839616,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 24,
+      "total_ns": 41270560,
+      "before_first_kernel_ns": 1653760,
+      "after_last_kernel_ns": 1663808,
+      "sum_kernel_ns": 27889248,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 25,
+      "total_ns": 47339808,
+      "before_first_kernel_ns": 1889312,
+      "after_last_kernel_ns": 1995904,
+      "sum_kernel_ns": 28657952,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 26,
+      "total_ns": 48124736,
+      "before_first_kernel_ns": 2336832,
+      "after_last_kernel_ns": 1946688,
+      "sum_kernel_ns": 28556544,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 27,
+      "total_ns": 42914048,
+      "before_first_kernel_ns": 2103200,
+      "after_last_kernel_ns": 2122784,
+      "sum_kernel_ns": 28041728,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 28,
+      "total_ns": 36126624,
+      "before_first_kernel_ns": 1960384,
+      "after_last_kernel_ns": 2042208,
+      "sum_kernel_ns": 28694624,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 29,
+      "total_ns": 34953344,
+      "before_first_kernel_ns": 1916256,
+      "after_last_kernel_ns": 1368416,
+      "sum_kernel_ns": 28187904,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 30,
+      "total_ns": 52041888,
+      "before_first_kernel_ns": 1952096,
+      "after_last_kernel_ns": 1310208,
+      "sum_kernel_ns": 29184768,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    },
+    {
+      "interval": 31,
+      "total_ns": 44727552,
+      "before_first_kernel_ns": 1719136,
+      "after_last_kernel_ns": 450080,
+      "sum_kernel_ns": 31705600,
+      "first": "void <unnamed>::lookup<(bool)0>(lie_cuda_embedding_args)",
+      "last": "<unnamed>::check(lie_cuda_head_args)"
+    }
+  ],
+  "largest_gap_pairs": [
+    {
+      "before": "<unnamed>::check(const int *, const float *, unsigned long, const __nv_bfloat16 *, unsigned long, const __nv_bfloat16 *, unsigned long, const float *, unsigned long, unsigned int *, const unsigned int *)",
+      "after": "<unnamed>::embed(lie_cuda_ple_args)",
+      "calls": 31,
+      "ns": 229805984,
+      "max_ns": 23621696
+    },
+    {
+      "before": "void <unnamed>::act<(bool)1>(const void *, __nv_bfloat16 *, float *, __nv_bfloat16 *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *)",
+      "after": "void <unnamed>::qmm_kernel<(int)32, (int)16, (int)64, (int)1, (int)4, (int)4, (bool)0, (bool)0, (bool)0, (bool)1>(const __nv_bfloat16 *, const float *, const unsigned int *, const __nv_bfloat16 *, const __nv_bfloat16 *, void *, float *, int, int, int, int, int, int, int, const unsigned int *)",
+      "calls": 3007,
+      "ns": 8692832,
+      "max_ns": 27552
+    },
+    {
+      "before": "void <unnamed>::qmm_kernel<(int)32, (int)16, (int)64, (int)1, (int)4, (int)4, (bool)1, (bool)0, (bool)0, (bool)1>(const __nv_bfloat16 *, const float *, const unsigned int *, const __nv_bfloat16 *, const __nv_bfloat16 *, void *, float *, int, int, int, int, int, int, int, const unsigned int *)",
+      "after": "void <unnamed>::act<(bool)1>(const void *, __nv_bfloat16 *, float *, __nv_bfloat16 *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *)",
+      "calls": 3007,
+      "ns": 6492960,
+      "max_ns": 26624
+    },
+    {
+      "before": "void <unnamed>::qmm_kernel<(int)32, (int)16, (int)64, (int)1, (int)4, (int)4, (bool)0, (bool)0, (bool)0, (bool)1>(const __nv_bfloat16 *, const float *, const unsigned int *, const __nv_bfloat16 *, const __nv_bfloat16 *, void *, float *, int, int, int, int, int, int, int, const unsigned int *)",
+      "after": "void <unnamed>::mix<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *, float *, unsigned int, unsigned int, const unsigned int *)",
+      "calls": 3007,
+      "ns": 6457344,
+      "max_ns": 27616
+    },
+    {
+      "before": "void <unnamed>::norm<(bool)1>(const __nv_bfloat16 *, const float *, const float *, __nv_bfloat16 *, float *, unsigned int, unsigned int, float, const unsigned int *)",
+      "after": "void <unnamed>::qmm_kernel<(int)32, (int)16, (int)64, (int)1, (int)4, (int)4, (bool)1, (bool)0, (bool)0, (bool)1>(const __nv_bfloat16 *, const float *, const unsigned int *, const __nv_bfloat16 *, const __nv_bfloat16 *, void *, float *, int, int, int, int, int, int, int, const unsigned int *)",
+      "calls": 3007,
+      "ns": 6300864,
+      "max_ns": 483872
+    },
+    {
+      "before": "<unnamed>::writeback(lie_cuda_hc_writeback_args, const unsigned int *)",
+      "after": "void <unnamed>::norm<(bool)1>(const __nv_bfloat16 *, const float *, const float *, __nv_bfloat16 *, float *, unsigned int, unsigned int, float, const unsigned int *)",
+      "calls": 2976,
+      "ns": 5595488,
+      "max_ns": 27584
+    },
+    {
+      "before": "void <unnamed>::select<(bool)1>(const float *, int *, float *, unsigned int, unsigned int, const unsigned int *)",
+      "after": "<unnamed>::plan_kernel(const int *, int, int, int, int *, int *, int *)",
+      "calls": 1488,
+      "ns": 4737184,
+      "max_ns": 30752
+    },
+    {
+      "before": "<unnamed>::writeback(lie_cuda_hc_writeback_args, const unsigned int *)",
+      "after": "<unnamed>::check(const int *, const float *, unsigned long, const __nv_bfloat16 *, unsigned long, const __nv_bfloat16 *, unsigned long, const float *, unsigned long, unsigned int *, const unsigned int *)",
+      "calls": 1116,
+      "ns": 4132000,
+      "max_ns": 47328
+    },
+    {
+      "before": "<unnamed>::plan_kernel(const int *, int, int, int, int *, int *, int *)",
+      "after": "void <unnamed>::expert_kernel<(int)32, (int)2, (int)2, (int)2, (int)4>(const __nv_bfloat16 *, int, int, const uint4 *, int, int, const int *, const int *, const int *, void *, int, float)",
+      "calls": 1488,
+      "ns": 3746560,
+      "max_ns": 20480
+    },
+    {
+      "before": "void <unnamed>::expert_kernel<(int)32, (int)2, (int)2, (int)2, (int)4>(const __nv_bfloat16 *, int, int, const uint4 *, int, int, const int *, const int *, const int *, void *, int, float)",
+      "after": "void <unnamed>::expert_kernel<(int)32, (int)1, (int)0, (int)2, (int)4>(const __nv_bfloat16 *, int, int, const uint4 *, int, int, const int *, const int *, const int *, void *, int, float)",
+      "calls": 1488,
+      "ns": 3284160,
+      "max_ns": 29984
+    },
+    {
+      "before": "void <unnamed>::expert_kernel<(int)32, (int)1, (int)0, (int)2, (int)4>(const __nv_bfloat16 *, int, int, const uint4 *, int, int, const int *, const int *, const int *, void *, int, float)",
+      "after": "<unnamed>::writeback(lie_cuda_hc_writeback_args, const unsigned int *)",
+      "calls": 1488,
+      "ns": 3170784,
+      "max_ns": 12512
+    },
+    {
+      "before": "void conv_tail<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *, unsigned int, unsigned int, unsigned int, const unsigned int *)",
+      "after": "void <unnamed>::qmm_kernel<(int)32, (int)16, (int)64, (int)1, (int)4, (int)4, (bool)0, (bool)1, (bool)0, (bool)1>(const __nv_bfloat16 *, const float *, const unsigned int *, const __nv_bfloat16 *, const __nv_bfloat16 *, void *, float *, int, int, int, int, int, int, int, const unsigned int *)",
+      "calls": 1116,
+      "ns": 3157728,
+      "max_ns": 21984
+    },
+    {
+      "before": "void <unnamed>::mix<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *, float *, unsigned int, unsigned int, const unsigned int *)",
+      "after": "void <unnamed>::qmm_kernel<(int)32, (int)16, (int)64, (int)1, (int)4, (int)4, (bool)0, (bool)0, (bool)0, (bool)1>(const __nv_bfloat16 *, const float *, const unsigned int *, const __nv_bfloat16 *, const __nv_bfloat16 *, void *, float *, int, int, int, int, int, int, int, const unsigned int *)",
+      "calls": 1519,
+      "ns": 3143232,
+      "max_ns": 21184
+    },
+    {
+      "before": "void <unnamed>::mix<(bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *, float *, unsigned int, unsigned int, const unsigned int *)",
+      "after": "void <unnamed>::router<(int)16, (int)32, (int)256, (bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, float *, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *)",
+      "calls": 1488,
+      "ns": 3109536,
+      "max_ns": 13984
+    },
+    {
+      "before": "void <unnamed>::router<(int)16, (int)32, (int)256, (bool)1>(const __nv_bfloat16 *, const __nv_bfloat16 *, float *, unsigned int, unsigned int, unsigned int, unsigned int, const unsigned int *)",
+      "after": "void <unnamed>::select<(bool)1>(const float *, int *, float *, unsigned int, unsigned int, const unsigned int *)",
+      "calls": 1488,
+      "ns": 3050976,
+      "max_ns": 8960
+    }
+  ],
+  "totals": {
+    "total_ns": 1316177312,
+    "before_first_kernel_ns": 55368832,
+    "after_last_kernel_ns": 49502304,
+    "sum_kernel_ns": 892101760
+  },
+  "api": [
+    {
+      "name": "cudaLaunchKernel_v7000",
+      "calls": 28179,
+      "ns": 128774304
+    },
+    {
+      "name": "cudaLaunchKernelExC_v11060",
+      "calls": 9083,
+      "ns": 40184288
+    },
+    {
+      "name": "cudaMemsetAsync_v3020",
+      "calls": 5363,
+      "ns": 16992592
+    },
+    {
+      "name": "cudaMemcpyAsync_v3020",
+      "calls": 155,
+      "ns": 3012672
+    },
+    {
+      "name": "cudaEventQuery_v3020",
+      "calls": 156,
+      "ns": 1739344
+    },
+    {
+      "name": "cuKernelGetName",
+      "calls": 28179,
+      "ns": 1384816
+    },
+    {
+      "name": "cudaLaunchHostFunc_v10000",
+      "calls": 61,
+      "ns": 639888
+    },
+    {
+      "name": "cudaEventRecord_v3020",
+      "calls": 93,
+      "ns": 259872
+    },
+    {
+      "name": "cuLibraryLoadData",
+      "calls": 1,
+      "ns": 153696
+    },
+    {
+      "name": "cuLibraryGetKernel",
+      "calls": 4,
+      "ns": 2896
+    }
+  ]
+}

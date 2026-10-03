@@ -1,5 +1,23 @@
 # DS4 / synapse-lie coordination
 
+## Vector attention model window and thermal stop — 2026-10-03
+
+The dedicated `.158` assignment admits native compilation/oracles/sanitizers,
+synthetic traces and the exclusive original-model window under the own lease.
+8K baseline/candidate/profile and the 128K baseline complete with exit0. The
+128K candidate is stopped at ACPI temp1/temp6=85.0 C (existing limit85.0),
+GPU72 C: supervisor125 / child130, position110592, zero outputs. No complete
+candidate 128K rate is reported. Optional Nsight Compute counters separately
+return ERR_NVGPUCTRPERM (exit1). No limit, privilege or host setting is changed.
+
+The pinned TensorFold container is restored healthy with image/configuration/
+mounts unchanged: PID165482/start70318457. At **1791006821703477015 ns**, postflight
+verifies all 52 recorded owned identities absent, the same lease free, three
+source capsules unchanged and 130 collected files by hash. The thermal attempt
+and actual exit codes remain preserved. No `.157` action, dependency installation,
+host tuning, publication or inter-thread ACK occurs. See the
+[measurements and receipt](DGX-ATTENTION-VECTOR.md).
+
 ## Owned CUDA profile and attention-layout window — 2026-10-03
 
 Native runner/admission checks pass, followed by exact attention oracles,

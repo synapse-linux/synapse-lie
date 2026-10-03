@@ -19,6 +19,16 @@ a measured scheduler penalty or achievable reactive speedup. This evidence
 prioritizes numerical-kernel work for C1 while preserving the existing bounded
 owner/I/O/completion path. See the [profile and comparison](DGX-ATTENTION-LAYOUT.md).
 
+The later [vector cache reads](DGX-ATTENTION-VECTOR.md) raise observed 8K rates
+from 1085.49 to 1853.10 prefill token/s and 18.84 to 24.12 decode token/s, without
+changing that owner/I/O topology. This is a numerical-kernel improvement, not
+evidence of a reactive speedup. The new decode trace has 0.230 s of gaps at the
+PLE boundary across 31 intervals; read latency and scheduler contribution are
+not yet isolated. LIE reads gathered spans serially on one I/O worker; the
+upstream SSD table uses bounded parallel read batches. This provides a concrete
+I/O hypothesis for the shared core. The five-slot TensorFold reference is eager,
+so its current advantage cannot be attributed to graph replay.
+
 ## Three different questions
 
 1. **C1 inference:** can the same completed prefill/decode work become faster or

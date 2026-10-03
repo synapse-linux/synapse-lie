@@ -1,12 +1,13 @@
 # synapse-lie — Local Inference Engine
 
-The latest original-model **8K/C1** comparison changes the attention kernel's
-shared-memory layout while preserving all 32 greedy output IDs. Prefill-to-sample
-is **7.733 → 7.462 s**, decode **18.78 → 19.09 token/s** in one unprofiled pair.
-The separate trace shows attention prefill cost **3.866 → 3.690 s**: a modest
-improvement, with the TensorFold performance target still unmet. Exact native
+The latest original-model **8K/C1** comparison adds vector KV-cache reads to
+attention while preserving all 32 greedy output IDs. Prefill-to-sample is
+**7.547 → 4.421 s** (1085.49 → 1853.10 token/s), decode **18.84 → 24.12 token/s**
+in one unprofiled pair. The TensorFold performance target remains unmet. The
+new 128K candidate stops at the existing 85 C platform limit before producing
+output; it has no completed throughput result. Exact native
 int8 oracles, BF16 controls, tiled-block regression and CUDA memcheck/initcheck
-pass. See [complete values, profiles and charts](docs/DGX-ATTENTION-LAYOUT.md).
+pass. See [complete values, profiles and charts](docs/DGX-ATTENTION-VECTOR.md).
 No inference thread or host synchronization is added; C17 reactive ownership
 and completion remain unchanged. MTP and vision remain with the other fork.
 
