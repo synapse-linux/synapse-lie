@@ -16,9 +16,11 @@ execution plan; whole-model CUDA Graph capture/replay is not implemented here.
 ## Workspace and ownership
 
 The pure C17 planner uses a bound host catalogue, without CUDA calls or payload
-reads. It calculates the maximum stage workspace over every layer, PLE insertion
-and head in both PP/TG modes at `max_rows`. Two residual banks, final producer
-partial sums, two status scalars and full `[max_rows, vocabulary]` BF16 logits
+reads. It calculates the maximum stage workspace over every layer and PLE
+insertion in both PP/TG modes at `max_rows`, and the head at `logits_rows`.
+`logits_rows=0` preserves the full-window capacity; explicit values from one
+through `max_rows` bound simultaneous vocabulary rows. Two residual banks, final
+producer partial sums, two status scalars and `[logits_rows, vocabulary]` BF16 logits
 remain outside the shared working arena. The separate status banks prevent
 scratch reuse from overwriting the preceding stage's immutable guard.
 
@@ -47,7 +49,10 @@ without submitting GPU work. Mode 0 selects TG, mode 1 PP. Head modes are
 ALL (0), LAST (1) and NONE (2). LAST projects only the final row; NONE is allowed
 only for PP and skips the terminal head. Decoder layers process the whole window
 in all modes. NONE still seals with the final decoder's propagated status.
-The workspace plan continues to reserve full-window head/logit storage.
+ALL refuses an input window larger than its planned logits capacity before
+borrowing/holding state or submitting work. LAST admits any decoder window with
+one vocabulary row, and NONE uses no output rows. The session plans one logits
+row for AR; direct graph callers can retain full or bounded multi-row heads.
 Only text RoPE is admitted (`rope_axes=0`). Direct attachment checks geometry,
 not checkpoint identity. The [shared session](CUDA-QWEN-SESSION.md) now creates
 state and graph from the exact same store; portable checkpoint identity remains
@@ -104,6 +109,16 @@ destroys the borrowed stream or resets the device. All external I/O and output
 consumers must be quiescent before close.
 
 ## Qualification
+
+The [bounded-logits increment](benchmarks/2026-10-03/dgx-logits-memory/verification.json)
+passes four focused native Debug/ASan tests, including 78 CPU graph cases,
+12 capacity refusals and 31 failure boundaries. The GPU graph fixture runs
+78 windows: 48 valid, 18 numerical faults and 12 cancellations. A one-row graph
+agrees bitwise with full-storage last-row logits and candidate fingerprints for
+PP/TG at rows1/7/33; compact state-only recovery also passes. Graph and session
+memcheck/initcheck report zero errors. The original-model chunk2048 metadata
+plan saves 1016622080 device bytes per AR session; original payload/runtime fit
+are outside this qualification.
 
 The [state-only increment](benchmarks/2026-10-03/dgx-prefill-state/verification.json)
 passes six focused native Debug and ASan/UBSan CTests. The CPU graph owner now

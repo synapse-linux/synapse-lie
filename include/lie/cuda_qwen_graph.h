@@ -9,13 +9,16 @@ extern "C" {
 typedef struct lie_cuda_qwen_graph lie_cuda_qwen_graph;
 /* Requested fixed host metadata, excluding allocator/runtime overhead. */
 size_t lie_cuda_qwen_graph_storage(void);
-typedef struct { uint32_t max_rows,capacity,kv_bits;uint64_t device_budget_bytes; } lie_cuda_qwen_graph_options;
+/* logits_rows bounds simultaneous vocabulary rows, independently of decoder
+ * max_rows. Zero preserves full-window storage; AR sessions request one. */
+typedef struct { uint32_t max_rows,capacity,kv_bits,logits_rows;uint64_t device_budget_bytes; } lie_cuda_qwen_graph_options;
 typedef struct { uint64_t device_bytes,working_bytes,residual_bytes,logits_bytes; } lie_cuda_qwen_graph_sizes;
 typedef enum { LIE_QWEN_HEAD_ALL,LIE_QWEN_HEAD_LAST,LIE_QWEN_HEAD_NONE } lie_cuda_qwen_head_mode;
 typedef enum { LIE_QWEN_GRAPH_MORE,LIE_QWEN_GRAPH_PLE,LIE_QWEN_GRAPH_SEALED } lie_cuda_qwen_graph_progress;
 typedef struct { lie_cuda_qwen_graph_progress progress;uint32_t layer,ple_ordinal;uint64_t ple_bytes; } lie_cuda_qwen_graph_next;
 /* Pure C17 working-set plan from a bound catalogue. Maximum of each stage in
- * PP/TG at max_rows, one shared arena, two residual/status banks and logits.
+ * PP/TG at max_rows (head at logits_rows), one shared arena, two residual/status
+ * banks and logits. logits_rows must be <= max_rows; zero means max_rows.
  * Excludes weights, session state, I/O staging and CUDA/host runtime overhead.
  * This first complete graph uses full-window attention scratch; 256-row tiling
  * and fused small-row HC remain performance work. No payload/CUDA access. */
@@ -28,6 +31,8 @@ lie_status lie_cuda_qwen_graph_create(lie_cuda_qwen_weights *,const lie_cuda_qwe
  * State geometry/capacity/KV must match. Text RoPE only; mode0 decode/mode1 PP.
  * head selects all/last/no vocabulary rows. NONE is valid only for PP; it
  * seals with the final decoder status and provides no logits loan.
+ * ALL refuses a window larger than the admitted logits capacity before holding
+ * state. LAST supports the full decoder window with one vocabulary row.
  * No GPU work or publication at begin; caller must eventually seal/retire. */
 lie_status lie_cuda_qwen_graph_begin(lie_cuda_qwen_graph *,lie_cuda_qwen_state *,lie_cuda_qwen_state_ticket,uint32_t mode,uint32_t head,lie_error *);
 /* One ordered stage per call: embedding, optional PLE, decoder layer, head.

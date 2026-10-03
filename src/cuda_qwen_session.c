@@ -33,7 +33,7 @@ static lie_status layout(const lie_qwen_model_weights *host,const lie_cuda_qwen_
     const lie_qwen_mlx_config *c=lie_qwen_model_weights_config(host);
     if(!c || !o || !p || !o->watchdog_ms || o->watchdog_ms>1000)return fail(e,LIE_INVALID,"Invalid Qwen session plan");
     *p=(session_layout){0};lie_cuda_qwen_state_options so={o->capacity,o->max_rows,o->kv_bits,0,0,0};
-    lie_cuda_qwen_graph_options go={o->max_rows,o->capacity,o->kv_bits,0};
+    lie_cuda_qwen_graph_options go={o->max_rows,o->capacity,o->kv_bits,1,0};
     lie_status r=lie_cuda_qwen_state_plan(c,&so,&p->state,e);if(r!=LIE_OK)return r;
     r=lie_cuda_qwen_graph_plan(host,&go,&p->graph,e);if(r!=LIE_OK)return r;
     uint64_t h=sizeof(lie_cuda_qwen_session),pin=(uint64_t)c->vocab*2;
@@ -92,7 +92,7 @@ lie_status lie_cuda_qwen_session_create(lie_cuda_qwen_weights *w,lie_io *q,const
     lie_cuda_qwen_session *s=calloc(1,(size_t)p.sizes.own_host_bytes);if(!s)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate Qwen session staging");
     s->owner=pthread_self();s->device=device;s->weights=w;s->host=host;s->config=c;s->io=q;s->options=*o;s->status.phase=LIE_QWEN_SESSION_FAILED;*out=s;
     r=lie_cuda_qwen_weights_pin(w,e);if(r!=LIE_OK)return broken(s,e,NULL);s->weight_pin=1;
-    lie_cuda_qwen_graph_options go={o->max_rows,o->capacity,o->kv_bits,p.graph.device_bytes};r=lie_cuda_qwen_graph_create(w,&go,&s->graph,e);if(r!=LIE_OK)return broken(s,e,NULL);
+    lie_cuda_qwen_graph_options go={o->max_rows,o->capacity,o->kv_bits,1,p.graph.device_bytes};r=lie_cuda_qwen_graph_create(w,&go,&s->graph,e);if(r!=LIE_OK)return broken(s,e,NULL);
     lie_cuda_qwen_state_options so={o->capacity,o->max_rows,o->kv_bits,0,p.state.device_bytes,p.state.pinned_bytes};r=lie_cuda_qwen_state_create(c,&so,&s->state,e);if(r!=LIE_OK)return broken(s,e,NULL);
     lie_cuda_qwen_state_view v;r=lie_cuda_qwen_state_borrow(s->state,&v,e);if(r!=LIE_OK)return broken(s,e,NULL);s->stream=v.stream;
     lie_wake_options wo={o->watchdog_ms,lie_cuda_completion_storage()};r=lie_cuda_completion_create(s->stream,&wo,&s->completion,e);if(r!=LIE_OK)return broken(s,e,NULL);

@@ -58,6 +58,11 @@ logits loans and explicit retirement. It pins weights and holds state while
 attached. MORE/PLE/SEALED describe progress, never completed inference. No
 executor capability or completed-call promise changes. New state-configuration
 and weight-catalogue getters return immutable owner-lifetime loans.
+Internal graph options now include `logits_rows`: zero preserves full-window
+capacity; explicit one through `max_rows` bound head scratch and vocabulary
+output storage. ALL exceeding that capacity is refused before state borrowing.
+The AR session chooses one; static consumers must rebuild and initialize this
+field. This does not change numerical operator ABIs or add MTP acceptance.
 
 The [CUDA session-state owner](CUDA-QWEN-STATE.md) adds an opaque C17 handle,
 borrowed views and monotonic transaction tickets. Enqueue, event completion and

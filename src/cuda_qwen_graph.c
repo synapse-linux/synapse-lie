@@ -52,6 +52,7 @@ lie_status lie_cuda_qwen_graph_create(lie_cuda_qwen_weights *w,const lie_cuda_qw
     int device;if(cudaGetDevice(&device)!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,"Cannot determine Qwen graph device");
     lie_cuda_qwen_graph *g=calloc(1,sizeof(*g));if(!g)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate Qwen graph metadata");
     g->owner=pthread_self();g->device=device;g->weights=w;g->host=host;g->c=lie_qwen_model_weights_config(host);g->options=*o;g->sizes=sizes;g->failed=1;*out=g;
+    g->options.logits_rows=o->logits_rows?o->logits_rows:o->max_rows;
     r=lie_cuda_qwen_weights_pin(w,e);if(r!=LIE_OK)return r;g->pinned=1;
     r=lie_cuda_gdn_prepare(&g->gdn_launch,e);if(r!=LIE_OK)return r;r=lie_cuda_experts_prepare(&g->expert_launch,e);if(r!=LIE_OK)return r;
     r=cuda_result(g,cudaMalloc(&g->arena,(size_t)sizes.device_bytes),e);if(r!=LIE_OK)return r;
@@ -66,6 +67,7 @@ lie_status lie_cuda_qwen_graph_begin(lie_cuda_qwen_graph *g,lie_cuda_qwen_state 
     if(g->state || mode>1 || head>LIE_QWEN_HEAD_NONE || (head==LIE_QWEN_HEAD_NONE && mode!=1) || t.owner!=s)return fail(e,LIE_INVALID,"Qwen graph cannot attach this transaction");
     lie_cuda_qwen_state_status status;r=lie_cuda_qwen_state_snapshot(s,&status,e);if(r!=LIE_OK)return r;
     if(status.phase!=LIE_QWEN_STATE_ACTIVE || !t.generation || t.generation!=status.generation || status.rows>g->options.max_rows)return fail(e,LIE_INVALID,"Qwen graph requires an active matching window");
+    if(head==LIE_QWEN_HEAD_ALL && status.rows>g->options.logits_rows)return fail(e,LIE_INVALID,"Qwen graph window exceeds logits capacity");
     const lie_qwen_mlx_config *c;const lie_cuda_qwen_state_options *o;r=lie_cuda_qwen_state_configuration(s,&c,&o,e);if(r!=LIE_OK)return r;
     if(!geometry(g->c,c) || o->capacity!=g->options.capacity || o->kv_bits!=g->options.kv_bits || o->rope_axes)return fail(e,LIE_INVALID,"Qwen graph and text state geometry differ");
     lie_cuda_qwen_state_view v;r=lie_cuda_qwen_state_borrow(s,&v,e);if(r!=LIE_OK)return r;

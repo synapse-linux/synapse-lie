@@ -45,8 +45,10 @@ not necessarily the configuration's `ngram_heads` field. Alignment and overflow
 checks precede allocation. Shared weights, I/O queue/worker stack, external
 consumers and CUDA/OS/allocator overhead are outside these session totals.
 Creation checks all three budgets before owned allocation. Graph planning still
-reserves full-window attention and head scratch even though AR execution requests
-only the last head row. Each concurrent session currently owns separate scratch
+reserves full-window attention scratch. Head scratch and device logits are planned
+for one row because every logits-producing AR window requests only its last row.
+The independent graph API retains full/bounded multi-row head support. Each
+concurrent session currently owns separate scratch
 and a stream; there is no shared workspace pool or native GPU batching here.
 
 ## Window lifecycle
@@ -138,6 +140,12 @@ guarantee. No session/inference/completion thread is added. CUDA's internal
 callback threads are distinct from the one LIE shared I/O worker.
 
 ## Qualification
+
+The [bounded-logits increment](benchmarks/2026-10-03/dgx-logits-memory/verification.json)
+reruns the 54-window session fixture and its 12 full-head graph controls with
+one-row graph storage. Device planning is checked against state plus the compact
+graph. Four focused Debug/ASan CTests and GPU graph/session memcheck/initcheck
+pass. All final-row logits and generated IDs retain their reference equality.
 
 The [state-only increment](benchmarks/2026-10-03/dgx-prefill-state/verification.json)
 passes six focused native Debug and ASan/UBSan CTests and a real GPU session

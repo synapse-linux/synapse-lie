@@ -1,6 +1,6 @@
 {
   "schema": "synapse-lie.reference-plan.v1",
-  "status": "PREPARATION_ONLY_NO_LIE_CUDA_EXECUTOR",
+  "status": "OWNED_CUDA_SYNTHETIC_QUALIFIED_ORIGINAL_AR_PENDING",
   "reference": {
     "host": "192.168.5.158",
     "port": 8000,
@@ -13,7 +13,13 @@
     "patches_observed": "0001..0008",
     "patch_digest": "5f313914582debc3ce8c54649a6e379ecb263cab7ab02c58c0702d27bcb7d1af",
     "image_id": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
-    "running_service_mutation_authorized": false
+    "running_service_mutation_authorized": true,
+    "service_window_authorization": {
+      "date": "2026-10-03",
+      "source": "Explicit owner instruction in this worktree session",
+      "quote": "tensorfold può essere stoppato senza problemi, la macchina è dedicata agli esperimenti",
+      "scope": "Temporary stop/start of the pinned TensorFold container for dedicated .158 LIE experiments; preserve configuration and own lease through retirement/restoration."
+    }
   },
   "model": {
     "id": "Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP",

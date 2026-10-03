@@ -1,5 +1,14 @@
 # synapse-lie — Local Inference Engine
 
+AR sessions now reserve one vocabulary row independently of prefill chunk size.
+Matched metadata-only plans for the original model save **1016622080 bytes per
+session** at chunk2048, or **5083110400 bytes at C5**. Four focused native Debug/
+ASan tests and synthetic GPU graph/session memcheck/initcheck pass, with unchanged
+logits and generated IDs. See the
+[memory receipt](docs/benchmarks/2026-10-03/dgx-logits-memory/verification.json).
+Original full-model stop/restore testing is now owner-authorized and follows
+separately; these allocation plans do not establish runtime fit or performance.
+
 The shared generator now skips unused vocabulary heads and readbacks on
 intermediate prefill chunks. Native `.158` qualification passes six focused
 Debug and ASan/UBSan CTests, synthetic GPU checks and graph/generation

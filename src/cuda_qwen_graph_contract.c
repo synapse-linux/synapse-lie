@@ -148,7 +148,8 @@ lie_status lie_qwen_graph_head(lie_qwen_graph_build *b,const lie_cuda_qwen_globa
 }
 lie_status lie_cuda_qwen_graph_plan(const lie_qwen_model_weights *host,const lie_cuda_qwen_graph_options *o,lie_cuda_qwen_graph_sizes *out,lie_error *e) {
     const lie_qwen_mlx_config *c=lie_qwen_model_weights_config(host);
-    if(!c || !o || !out || c->vocab>1048576)return bad(e,"Invalid Qwen graph plan request");
+    if(!c || !o || !out || c->vocab>1048576 || o->logits_rows>o->max_rows)return bad(e,"Invalid Qwen graph plan request");
+    uint32_t head_rows=o->logits_rows?o->logits_rows:o->max_rows;
     lie_cuda_qwen_state_options so={o->capacity,o->max_rows,o->kv_bits,0,0,0};lie_cuda_qwen_state_sizes sz;
     TRY(lie_cuda_qwen_state_plan(c,&so,&sz,e));lie_cuda_qwen_graph_sizes z={0};
     for(unsigned mode=0;mode<2;++mode) {
@@ -163,11 +164,11 @@ lie_status lie_cuda_qwen_graph_plan(const lie_qwen_model_weights *host,const lie
             b.arena.used=0;lie_cuda_ple_args a;lie_cuda_span raw;lie_affine4_layout layout;TRY(lie_qwen_graph_ple(&b,i,NULL,&a,&raw,&layout,e));
             if(b.arena.used>z.working_bytes)z.working_bytes=b.arena.used;
         }
-        b.arena.used=0;lie_cuda_head_args a;TRY(lie_qwen_graph_head(&b,NULL,&a,e));if(b.arena.used>z.working_bytes)z.working_bytes=b.arena.used;
+        b.rows=head_rows;b.arena.used=0;lie_cuda_head_args a;TRY(lie_qwen_graph_head(&b,NULL,&a,e));if(b.arena.used>z.working_bytes)z.working_bytes=b.arena.used;
     }
     lie_qwen_graph_arena p={.capacity=SIZE_MAX};uint64_t h=(uint64_t)o->max_rows*c->hidden*c->hc_streams*2,pss=(uint64_t)o->max_rows*(c->hidden/256)*c->hc_streams*4;
     lie_qwen_graph_reserve(&p,h);lie_qwen_graph_reserve(&p,h);lie_qwen_graph_reserve(&p,pss);lie_qwen_graph_reserve(&p,4);lie_qwen_graph_reserve(&p,4);
-    z.residual_bytes=p.used;z.logits_bytes=(uint64_t)o->max_rows*c->vocab*2;lie_qwen_graph_reserve(&p,z.logits_bytes);lie_qwen_graph_reserve(&p,z.working_bytes);
+    z.residual_bytes=p.used;z.logits_bytes=(uint64_t)head_rows*c->vocab*2;lie_qwen_graph_reserve(&p,z.logits_bytes);lie_qwen_graph_reserve(&p,z.working_bytes);
     if(p.failed)return bad(e,"Qwen graph size overflow");
     z.device_bytes=p.used;*out=z;return LIE_OK;
 }

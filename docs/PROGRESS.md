@@ -1,5 +1,42 @@
 # Isolated OpenAI reactive API increment
 
+## Bounded vocabulary-row memory — 2026-10-03
+
+The C17 graph now plans head scratch and vocabulary output for an explicit
+`logits_rows` capacity, independently of decoder `max_rows`. Zero preserves the
+full-window path; AR sessions request one row. Oversized ALL windows are refused
+before borrowing state or submitting work. Numerical kernels, thread counts and
+the reactive lifecycle are unchanged. Direct full/multi-row heads remain usable.
+
+All **24 native arms** pass: four focused Debug/ASan CTests, synthetic GPU
+graph/session/generation/client checks, graph/session memcheck/initcheck and eight
+matched original-model metadata plans. CPU graph coverage has 78 mode/capacity
+cases, 12 admission refusals and 31 failure boundaries. GPU graph coverage has
+78 windows; compact/full final-row logits and candidate fingerprints agree.
+The 54-window session fixture agrees with 12 full-head controls, and all 75
+generator output IDs agree with the manual-session predictions.
+
+With the same physical prompts, int8 KV and temperature0, chunk2048 saves
+**1016622080 bytes per session** (969.526 MiB). The 128K/C1 accounted plan falls
+from 86956000472 to 85939378392 bytes; C5 falls from 116712641976 to
+111629531576 bytes. The short34/chunk34 plan saves 16389120 bytes. Only device
+session storage and the corresponding total change. These are metadata plans,
+not runtime RSS/fit, original-model generation or context quality measurements.
+
+The [receipt](benchmarks/2026-10-03/dgx-logits-memory/verification.json) verifies
+105 collected files and both immutable source capsules. At
+**2026-10-03 03:49:35.086330724 UTC**, all 48 owned identities are absent and the
+same lease is free. Reference/model identities remain unchanged. GPU/platform
+peaks are 48/57.7 C; minimum MemAvailable is 12850331648 bytes. One local plan
+controller syntax error is retained; it happened before SSH and was corrected.
+
+The owner now explicitly authorizes stopping TensorFold on dedicated `.158` for
+experiments. The pending service-window approval is satisfied. Next is the
+separate pinned original-model AR run and exact comparison against the acquired
+reference, retaining the lease through child retirement and service restoration.
+Tokenizer/HTTP, batching, MTP, vision, cache and matched long-context performance
+remain requirements for the complete port.
+
 ## State-only intermediate prefill — 2026-10-03
 
 Internal asynchronous execution ABI 2 distinguishes decode, prefill with logits

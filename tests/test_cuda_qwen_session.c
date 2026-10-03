@@ -74,7 +74,7 @@ static void run(lie_cuda_qwen_session *s,lie_io *q,unsigned rows,unsigned mode,u
  * It deliberately drains for comparison; production session pump never does. */
 typedef struct { lie_cuda_qwen_state *state;lie_cuda_qwen_graph *graph; } direct;
 static direct direct_create(lie_cuda_qwen_weights *w,const lie_qwen_mlx_config *c) {
-    direct d={0};lie_cuda_qwen_state_options so={64,33,8,0,128u*1024u*1024u,4096};lie_cuda_qwen_graph_options go={33,64,8,128u*1024u*1024u};
+    direct d={0};lie_cuda_qwen_state_options so={64,33,8,0,128u*1024u*1024u,4096};lie_cuda_qwen_graph_options go={33,64,8,0,128u*1024u*1024u};
     ok(lie_cuda_qwen_state_create(c,&so,&d.state,&error));ok(lie_cuda_qwen_graph_create(w,&go,&d.graph,&error));return d;
 }
 static void direct_run(direct *d,const lie_qwen_ple_weights *w,lie_io *q,unsigned rows,unsigned mode,unsigned accept,uint16_t *out) {
@@ -200,6 +200,9 @@ int main(void) {
     const lie_cuda_qwen_weight_options budget={128u*1024u*1024u,32u*1024u*1024u};ok(lie_cuda_qwen_weights_create(host,&budget,&weights,&error));for(unsigned i=0;i<4;++i)ok(lie_cuda_qwen_weights_load(weights,i,&error));
     lie_io *q=NULL;lie_io_options io={2,sizeof(lie_qwen_ple_read),65536};assert(lie_io_create(&io,&q)==LIE_IO_OK);
     lie_cuda_qwen_session_sizes plan;ok(lie_cuda_qwen_session_plan(host,&options,&plan,&error));
+    lie_cuda_qwen_state_options so={options.capacity,options.max_rows,options.kv_bits,0,0,0};lie_cuda_qwen_state_sizes sz;ok(lie_cuda_qwen_state_plan(&f.config,&so,&sz,&error));
+    lie_cuda_qwen_graph_options go={options.max_rows,options.capacity,options.kv_bits,1,0};lie_cuda_qwen_graph_sizes gz;ok(lie_cuda_qwen_graph_plan(host,&go,&gz,&error));
+    assert(plan.device_bytes==sz.device_bytes+gz.device_bytes && gz.logits_bytes==(uint64_t)f.config.vocab*2);
     for(unsigned i=0;i<3;++i) { lie_cuda_qwen_session_options o=options;lie_cuda_qwen_session *s=NULL;if(i==0)o.device_budget_bytes=plan.device_bytes-1;else if(i==1)o.pinned_budget_bytes=plan.pinned_bytes-1;else o.host_budget_bytes=plan.host_bytes-1;assert(lie_cuda_qwen_session_create(weights,q,&o,&s,&error)==LIE_RESOURCE_LIMIT && !s); }
     lie_cuda_qwen_session *s=create(weights,q);pthread_t peer;assert(!pthread_create(&peer,NULL,other,s) && !pthread_join(peer,NULL));ok(lie_cuda_qwen_session_close(&s,&error));
     uint16_t reference[2][3][129];matrix(weights,q,host,reference);interleave(weights,q,reference);state_only(weights,q);io_failure(weights,q);

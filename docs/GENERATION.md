@@ -125,7 +125,7 @@ controller with exact input/output IDs, explicit budgets and separate timing
 intervals. Its original-model execution remains to qualify.
 Tokenizer/chat formatting and production worker/HTTP integration follow the same
 core contract. Native GPU batching, MTP, vision, portable RAM/optional SSD state
-and long-context quality/performance remain required. Graph memory still reserves
-full-window head/logit storage even when only the final row is needed. Reducing
-that storage, bounded attention tiling, GPU candidate extraction and next-chunk
-PLE read-ahead remain optimizations to implement and measure.
+and long-context quality/performance remain required. AR sessions now reserve
+one vocabulary row and its head scratch, independently of the prefill chunk.
+Bounded attention tiling, GPU candidate extraction and next-chunk PLE read-ahead
+remain optimizations to implement and measure.

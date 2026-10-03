@@ -62,8 +62,9 @@ Intermediate prompt chunks update state without vocabulary projection/readback
 by default. `--prefill-heads` retains a head on every chunk for a controlled
 comparison. Final prompt and decode windows always produce logits. Run records
 include `prefill_logits: "last"` or `"each"`; the reporter preserves it in
-`runs.csv` and labels older records `unspecified`. The graph still reserves
-full-window head/logit storage. The
+`runs.csv` and labels older records `unspecified`. Both policies now reserve
+one vocabulary row and its head scratch per AR session: `--prefill-heads`
+controls which chunks execute a head, not simultaneous output-row capacity. The
 [state-only receipt](benchmarks/2026-10-03/dgx-prefill-state/verification.json)
 qualifies both policies with identical synthetic C1/C2 output IDs; it establishes
 no original-model speedup.
@@ -73,6 +74,20 @@ negative/out-of-vocabulary IDs, non-ASCII separators, overflow and excess tokens
 fail before GPU work. There is no hidden padding or repeat-to-length behavior.
 
 ## Memory and lifecycle
+
+The [bounded-logits qualification](benchmarks/2026-10-03/dgx-logits-memory/verification.json)
+compares the same metadata inputs before/after selecting one vocabulary row for
+AR. Both builds use temperature0 and int8 KV; no original weights are loaded.
+
+| Physical prompt / capacity / chunk | Concurrency | Previous accounted bytes | Current accounted bytes | Saved bytes |
+| --- | ---: | ---: | ---: | ---: |
+| 34 / 512 / 34 | 1 | 79794587900 | 79778198780 | 16389120 |
+| 131072 / 262144 / 2048 | 1 | 86956000472 | 85939378392 | 1016622080 |
+| 131072 / 262144 / 2048 | 5 | 116712641976 | 111629531576 | 5083110400 |
+| 258000 / 262144 / 2048 | 1 | 86956508184 | 85939886104 | 1016622080 |
+
+Short output_limit is 32; the longer cases use eight. These matched allocation
+plans have the exclusions below and establish neither runtime fit nor speedup.
 
 Planning sums aligned resident weight groups, the maximum sequential loading
 device requirement, peak raw/packed host staging, each session's device/pinned/

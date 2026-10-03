@@ -1,5 +1,23 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark memory checks and service authorization — 2026-10-03
+
+All 24 native memory-qualification arms pass under the own EX|NB lease and fresh
+observations. Four focused native Debug/ASan tests, synthetic GPU tests and
+graph/session memcheck/initcheck pass. Eight before/after plans read original
+metadata only. At **2026-10-03 03:49:35.086330724 UTC**, all 48 owned identities
+are absent, both capsules unchanged, the same lease free and 105 collected files
+verify by hash. Reference and model identities remain unchanged through these
+arms. See the [memory receipt](benchmarks/2026-10-03/dgx-logits-memory/verification.json).
+
+The owner subsequently states: “tensorfold può essere stoppato senza problemi,
+la macchina è dedicata agli esperimenti”. This explicitly authorizes the planned
+temporary stop/start of the pinned TensorFold container for this `.158` campaign;
+the earlier pending approval is satisfied. No additional confirmation or
+inter-thread ACK is required. Preserve the existing container/configuration and
+own lease through experiment retirement/restoration. This does not authorize
+unrelated service changes, dependency installation, host tuning or publication.
+
 ## Dedicated Spark state-only prefill checks — 2026-10-03
 
 All **18 native arms** pass under the own EX|NB lease and fresh observations:

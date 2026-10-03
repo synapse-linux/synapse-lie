@@ -89,24 +89,32 @@ static outcome run(lie_cuda_qwen_graph *g,lie_cuda_qwen_state *s,lie_cuda_comple
     return out;
 }
 static void suite(lie_cuda_qwen_weights *w,lie_io *q,const lie_qwen_model_weights *host,unsigned rows,unsigned mode) {
-    lie_cuda_qwen_state *s=NULL;lie_cuda_qwen_graph *g=NULL;
-    lie_cuda_qwen_state_options so={64,33,8,0,64u*1024u*1024u,4096};lie_cuda_qwen_graph_options go={33,64,8,128u*1024u*1024u};
+    lie_cuda_qwen_state *s=NULL;lie_cuda_qwen_graph *g=NULL,*compact=NULL;
+    lie_cuda_qwen_state_options so={64,33,8,0,64u*1024u*1024u,4096};lie_cuda_qwen_graph_options go={33,64,8,0,128u*1024u*1024u};
     ok(lie_cuda_qwen_state_create(lie_qwen_model_weights_config(host),&so,&s,&error));ok(lie_cuda_qwen_graph_create(w,&go,&g,&error));
+    lie_cuda_qwen_graph_sizes full_size,compact_size;ok(lie_cuda_qwen_graph_plan(host,&go,&full_size,&error));go.logits_rows=1;
+    ok(lie_cuda_qwen_graph_plan(host,&go,&compact_size,&error));assert(compact_size.logits_bytes==129*2 && compact_size.device_bytes<full_size.device_bytes);
+    go.device_budget_bytes=compact_size.device_bytes;ok(lie_cuda_qwen_graph_create(w,&go,&compact,&error));
+    printf("{\"scope\":\"synthetic-graph-memory\",\"full_device_bytes\":%llu,\"compact_device_bytes\":%llu,\"full_logits_bytes\":%llu,\"compact_logits_bytes\":%llu}\n",(unsigned long long)full_size.device_bytes,(unsigned long long)compact_size.device_bytes,(unsigned long long)full_size.logits_bytes,(unsigned long long)compact_size.logits_bytes);
     lie_cuda_completion *completion=NULL;const lie_wake_options wake={10,4096};ok(lie_cuda_completion_create(view(s).stream,&wake,&completion,&error));
     const lie_qwen_ple_weights *ple=lie_qwen_model_weights_ple(host,0);
     outcome a=run(g,s,completion,q,ple,rows,mode,0,0,0),b=run(g,s,completion,q,ple,rows,mode,0,0,0);
     assert(a.rows==rows && b.rows==rows && a.state_hash==b.state_hash && !memcmp(a.logits,b.logits,(size_t)rows*129*2));free(b.logits);
     b=run(g,s,completion,q,ple,rows,mode,1,0,0);assert(b.rows==1 && a.state_hash==b.state_hash && !memcmp(a.logits+(rows-1)*129,b.logits,129*2));free(b.logits);
+    b=run(compact,s,completion,q,ple,rows,mode,LIE_QWEN_HEAD_LAST,0,0);assert(b.rows==1 && a.state_hash==b.state_hash && !memcmp(a.logits+(rows-1)*129,b.logits,129*2));free(b.logits);
     if(mode) {
         b=run(g,s,completion,q,ple,rows,mode,LIE_QWEN_HEAD_NONE,0,0);assert(!b.logits && b.state_hash==a.state_hash);
         b=run(g,s,completion,q,ple,rows,mode,LIE_QWEN_HEAD_NONE,1,0);assert(!b.logits);
         b=run(g,s,completion,q,ple,rows,mode,LIE_QWEN_HEAD_NONE,2,0);assert(!b.logits);
+        b=run(compact,s,completion,q,ple,rows,mode,LIE_QWEN_HEAD_NONE,0,0);assert(!b.logits && b.state_hash==a.state_hash);
+        b=run(compact,s,completion,q,ple,rows,mode,LIE_QWEN_HEAD_NONE,1,0);assert(!b.logits);
+        b=run(compact,s,completion,q,ple,rows,mode,LIE_QWEN_HEAD_NONE,2,0);assert(!b.logits);
     }
     b=run(g,s,completion,q,ple,rows,mode,0,1,0);assert(!b.logits);b=run(g,s,completion,q,ple,rows,mode,0,2,0);assert(!b.logits);
     b=run(g,s,completion,q,ple,rows,mode,mode?LIE_QWEN_HEAD_NONE:LIE_QWEN_HEAD_ALL,0,1);assert(a.state_hash==b.state_hash);if(!mode)assert(!memcmp(a.logits,b.logits,(size_t)rows*129*2));free(a.logits);free(b.logits);
     a=run(g,s,completion,q,ple,1,0,0,0,0);b=run(g,s,completion,q,ple,1,0,0,1,0);assert(!b.logits);b=run(g,s,completion,q,ple,1,0,0,0,1);
     assert(a.state_hash==b.state_hash && !memcmp(a.logits,b.logits,129*2));free(a.logits);free(b.logits);
-    ok(lie_cuda_completion_close(&completion,&error));ok(lie_cuda_qwen_graph_close(&g,&error));ok(lie_cuda_qwen_state_close(&s,&error));
+    ok(lie_cuda_completion_close(&completion,&error));ok(lie_cuda_qwen_graph_close(&compact,&error));ok(lie_cuda_qwen_graph_close(&g,&error));ok(lie_cuda_qwen_state_close(&s,&error));
 }
 int main(int argc,char **argv) {
     assert(argc==1 || argc==3);unsigned selected_rows=argc==3?(unsigned)atoi(argv[1]):0,selected_mode=argc==3?(unsigned)atoi(argv[2]):0;
