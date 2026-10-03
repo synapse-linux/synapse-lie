@@ -29,3 +29,7 @@ for ax,title in zip(axes[1],['Measured prefill median and observed min–max','M
  axes_range=ax.get_ylim();ax.set_ylim(axes_range[0],axes_range[1]+(axes_range[1]-axes_range[0])*.3)
 fig.suptitle('LIE original 48-layer model · .158 GB10 · 8K physical input / C1 / 32 greedy outputs\nFresh KV/GDN/ngram state; one weight load per arm; no MTP/vision\nFive measured trials each; filesystem cache uncontrolled; intervals are not confidence bounds',fontsize=11)
 fig.savefig(root/'benchmark.svg');fig.savefig(root/'benchmark.png',dpi=160);plt.close(fig)
+
+# Keep generated SVG whitespace canonical without changing plot geometry.
+svg=root/'benchmark.svg'
+svg.write_text('\n'.join(line.rstrip() for line in svg.read_text().splitlines())+'\n')
