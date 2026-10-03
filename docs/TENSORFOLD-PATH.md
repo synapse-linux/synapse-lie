@@ -26,7 +26,9 @@ exclusive-create and no engine retry follows failure.
 the larger allocated scratch (2083 for the converged five-slot configuration).
 The262144 window is capacity per stream, not the physical prompt length;
 prefill-table points are physical input lengths, reply limit is separate.
-Completed C-entry performance acceptance is pending the matched GPU campaign.
+The [matched v0.6.1 GPU campaign](TENSORFOLD-C-ENTRY.md) completes100 requests
+per entry, all full IDs exact. Performance acceptance awaits a separate8K
+fresh-prefill repetition; production shared-core integration remains subsequent.
 
 The owner's current direction is to import and test the complete engine before
 reordering or converting its implementation. `LIE_TENSORFOLD_PATH=ON` explicitly

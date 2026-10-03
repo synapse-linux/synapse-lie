@@ -12,7 +12,12 @@ import time
 
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--output-name',required=True)
+p.add_argument('--extra-attempt',action='append',default=[])
+p.add_argument('--extra-capsule',action='append',default=[])
 a=p.parse_args()
+for name in [a.output_name,*a.extra_attempt,*a.extra_capsule]:
+    if not name or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-.' for c in name) or name in ('.','..'):
+        p.error('Expected a single owned evidence/capsule directory name')
 ROOT=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark')
 CAP=ROOT/'capsules/297a3bccbb062d82'
 OUT=ROOT/'evidence'/a.output_name
@@ -49,7 +54,7 @@ try:
         raise RuntimeError('GPU clients remain')
     record.update(reference_stopped=True,reference_configuration_preserved=True,gpu_free=True)
     record['capsules']={}
-    for name in ('801f56ba21ff5eba','961e0a8a7fa521a5','ea100c9563f2270e','297a3bccbb062d82','1b1407dca7d55a9e'):
+    for name in ('801f56ba21ff5eba','961e0a8a7fa521a5','ea100c9563f2270e','297a3bccbb062d82','1b1407dca7d55a9e',*a.extra_capsule):
         source=ROOT/'capsules'/name
         manifest=json.loads((source/'source-manifest.json').read_text())
         for path,digest in manifest.items():
@@ -58,7 +63,7 @@ try:
         record['capsules'][name]={'verified_files':len(manifest),
                                   'manifest_sha256':hashlib.sha256((source/'source-manifest.json').read_bytes()).hexdigest()}
     files={};identities={}
-    for name in ('tensorfold-v061-c-entry-r1','tensorfold-v061-c-entry-r2','tensorfold-v061-c-entry-r3','tensorfold-v061-metadata-r1'):
+    for name in ('tensorfold-v061-c-entry-r1','tensorfold-v061-c-entry-r2','tensorfold-v061-c-entry-r3','tensorfold-v061-metadata-r1',*a.extra_attempt):
         directory=ROOT/'evidence'/name
         for path in sorted(directory.rglob('*')):
             if path.is_symlink():raise RuntimeError('Evidence symlink refused')

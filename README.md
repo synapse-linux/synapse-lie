@@ -8,18 +8,22 @@ tool/image checks and the original needle at 62.9K. Original C1 prose/code
 reasoning decode medians are 53.83/65.31 tok/s; fresh 64K prefill is 2443.29
 tok/s. Additional original-path controls complete three actual 2048-output requests
 at every8K–64K point: 64K prefill/decode2425.78/44.07 tok/s. These results use
-TensorFold's original HTTP server; the new v0.6.1 C-entry binding is the next gate. Historical
+TensorFold's original HTTP server; the new v0.6.1 C-entry comparison follows below. Historical
 headline performance parity and owned C17 conversion remain open.
 See [complete source, protocol and scope](docs/TENSORFOLD-V061.md).
 
 The experimental C17 `synapse-lie-bench` now selects that complete v0.6.1 path
 with a [pinned recipe profile](adapters/tensorfold/profile-v061.json); MTP and
 sampled chat are enabled by default. Native .158 Debug/Release/ASan each pass
-the three focused lifetime/parser/thermal cases. The matched GPU comparison is
-in progress; the earlier interrupted arm retains 36 exact HTTP token witnesses
-and its failed status-read receipt. C-entry throughput acceptance and production
-shared-core integration remain separate gates. The 262144-token window is
-capacity; prompt length, reply limit and 2048-row prefill chunks are distinct.
+the three focused lifetime/parser/thermal cases. The matched GPU comparison
+completes100 requests per entry: all200 full sequences equal the original HTTP
+IDs. C/Python C1 prose decode is53.52/53.77 tok/s, code65.17/65.28, and64K
+fresh prefill2412.53/2414.92. The8K pure-prefill difference requires a separate
+reverse-order repetition before throughput acceptance. The earlier interrupted
+arm and status-read failure remain preserved. Production shared-core reactive
+integration is a subsequent gate. The262144-token window is capacity; physical
+prompt length, reply limit and2048-row prefill chunks are distinct.
+See [every value, distribution and graph](docs/TENSORFOLD-C-ENTRY.md).
 
 The owned C17/CUDA engine now samples completed logits on the GPU through the
 shared reactive generator, reducing the vocabulary D2H loan from 496640 to 8

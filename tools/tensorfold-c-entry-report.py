@@ -127,6 +127,13 @@ def main():
                                     'jsonl_sha256':hashlib.sha256((a.evidence/(entry+'.jsonl')).read_bytes()).hexdigest(),
                                     'groups':summarize(rows,groups),'thermal':thermal,'runner':proof}
         all_rows.extend(rows)
+    headers = [result['entries'][entry]['header'] for entry in ('c17','python')]
+    same = {key:headers[0][key]==headers[1][key] for key in
+            ('source_pin','recipe_pin','source_root','vision','prefill_rows','prefill_workspace_rows',
+             'depth','confidence','kv','context','slots','profile_id','profile_environment','patches','modules')}
+    if not all(same.values()):
+        raise ValueError('Matched entries differ in source/profile: '+','.join(key for key,value in same.items() if not value))
+    result['identical_source_and_profile'] = same
     result['all_http_ids_exact'] = not result['mismatches']
     fields = list(all_rows[0])
     with (a.output/'requests.csv').open('w',newline='') as f:

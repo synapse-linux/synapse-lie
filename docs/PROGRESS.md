@@ -32,10 +32,18 @@ both scopes without claiming GPU readiness.
 
 The repeated leased C/direct-Python campaign includes100 requests per entry:
 the original short controls, separate16-output pure-prefill controls at
-8K/16K/32K/64K and added2048-output occupied-context controls. Its complete GPU
-performance/identity gate is still pending. Only after this gate passes does
-integration into the shared core start. 262144 is the prompt+reply window;
-the maximum completed physical prompt in this campaign is65536.
+8K/16K/32K/64K and added2048-output occupied-context controls. Both arms and the
+controller now exit0; all200 full sequences equal the qualified original HTTP
+IDs. Imported modules, numerical source and profile values match. Decode median
+differences are -1.08% to +0.17%; pure16K/32K/64K prefill differences are
+-2.33%/-0.77%/-0.10%. The8K prefill difference is -9.67%, requiring the separate
+reverse-order fresh8K repetition before performance acceptance. Only after
+this gate passes does integration into the shared core start. 262144 is the
+prompt+reply window; the maximum completed physical prompt here is65536.
+Collection verifies114 raw files,65 owned identities absent, five capsules
+unchanged, lease free/GPU free/reference preserved and a separate collector
+retirement postflight. GPU/ACPI peaks73/84.4 C, minimum headroom12 C, no thermal
+violations. [Complete matched values and graphs](TENSORFOLD-C-ENTRY.md).
 
 ## Current complete TensorFold reference before conversion — 2026-10-03
 

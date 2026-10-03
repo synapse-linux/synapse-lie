@@ -21,9 +21,17 @@ commands, at most3 fresh reads with50 ms gaps and active-service rechecks.
 Unresolved, invalid or other failures still stop owned work. No thermal limit,
 fan control, power setting, installation or numerical source changes occur.
 
-The repeated C/direct control is active with60 groups/100 requests per entry;
-original pure-prefill and extended occupied-context controls remain distinct.
-The reference remains stopped with configuration/image/mounts preserved.
+The repeated C/direct control completes60 groups/100 requests per entry,
+both arms/controller exit0 and all200 complete original HTTP-ID witnesses exact.
+Original pure-prefill and extended occupied-context controls remain distinct.
+Collection at1791054859091096428 ns verifies114 raw files,65 recorded owned
+identities absent and all five capsules unchanged. The independent postflight
+also verifies collector retirement, the same lease free and no GPU clients.
+GPU/ACPI peaks73/84.4 C, minimum headroom12 C, no policy violations.
+The reference remains stopped with configuration/image/mounts preserved. The
+next separately leased reverse-order8K repetition retains the same qualified
+executable and numerical source; performance acceptance awaits that control.
+[Full matched results](TENSORFOLD-C-ENTRY.md).
 No .155/.157 action, foreign signal, publication or inter-thread ACK is required.
 
 ## Complete TensorFold v0.6.1 original baseline — 2026-10-03

@@ -64,7 +64,11 @@ Import, exact default patch application and the original GPU qualification pass.
 The resumed original cycle completes 139 requests and all three original
 quality scripts, with controller/container/qualifier exit 0. The additional occupied-context cycle also exits 0 with 23 requests.
 These are original TensorFold HTTP results, not the C entry or owned C17 port.
-Connecting this full v0.6.1 source to the C entry is the next separate gate.
+The full v0.6.1 source is now connected to the C entry. The
+[matched C/direct-Python comparison](TENSORFOLD-C-ENTRY.md) completes100 requests
+per entry, with all full IDs equal to these HTTP witnesses. Performance
+acceptance awaits a separate8K prefill repetition; shared-core reactive
+integration and autonomous numerical conversion remain subsequent gates.
 
 ### Workload provenance
 
