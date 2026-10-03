@@ -125,7 +125,9 @@ class OwnedTree:
 def query(argv):
     p = subprocess.run(argv, capture_output=True, text=True, timeout=8)
     if p.returncode:
-        raise RuntimeError(f'{argv[0]} observation failed with exit {p.returncode}')
+        error = RuntimeError(f'{argv[0]} observation failed with exit {p.returncode}')
+        error.observation_stderr = p.stderr[:4096]
+        raise error
     return p.stdout
 
 

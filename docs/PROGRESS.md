@@ -1,5 +1,42 @@
 # Isolated OpenAI reactive API increment
 
+## Complete v0.6.1 C entry and pinned original parameters — 2026-10-03
+
+The experimental complete-path C boundary is now ABI2 and selects the full
+v0.6.1 import by default, retaining v0.3.6.3 as an explicit historical control.
+The original engine/recipe pins and sole official patch are verified before
+weights. A checked first-party profile fixes the default five262144 windows,
+int8 KV, vision, MTP6/0.60, SSD PLE, copy lookup and2048-row prompt chunks;
+default CLI sampling is T1/top-k20/top-p0.95/seed1234 with drafts enabled.
+No upstream numerical, batching, scheduler, loading or cache implementation is
+rewritten. This remains delegation through C, not autonomous C17 inference or
+production reactive-provider integration.
+
+The benchmark supports a resident mixed workload plan and distinct physical
+input files per trial. All geometry is checked before model initialization.
+Native .158 Debug/Release/ASan/UBSan each pass3 focused CTests, including40 CLI
+refusals,8 version/vision/draft transfers,2 sequence transfers,2 plan transfers
+and10 fan/firmware fixture cases. An initial extra-field parser failure retains
+CTest8/controller125. The corrected initial GPU arm retains36 completed full
+HTTP token witnesses with MTP counters, then stops at a failed fan-status read
+(supervisor125/container137), with the GPU retired and pinned reference stopped.
+The latest profile corrects prefill-chunk versus allocated workspace reporting;
+bounded fresh status rereads apply only to identified busy/interrupted transport
+errors, retaining diagnostics and refusing unresolved/invalid/inactive readings.
+Neither firmware limits nor fan settings change.
+Four additional .158 metadata fixtures pass, distinguishing modern converged
+scratch from actual chunks and preserving the legacy source's different field
+layout. This follow-up changes metadata only, not the v0.6.1 numerical path.
+The [CPU receipt](benchmarks/2026-10-03/tensorfold-v061-c-entry/cpu.json) retains
+both scopes without claiming GPU readiness.
+
+The repeated leased C/direct-Python campaign includes100 requests per entry:
+the original short controls, separate16-output pure-prefill controls at
+8K/16K/32K/64K and added2048-output occupied-context controls. Its complete GPU
+performance/identity gate is still pending. Only after this gate passes does
+integration into the shared core start. 262144 is the prompt+reply window;
+the maximum completed physical prompt in this campaign is65536.
+
 ## Current complete TensorFold reference before conversion — 2026-10-03
 
 The corrected owner-supplied TensorFold recipe pins v0.6.1. All814 engine and27

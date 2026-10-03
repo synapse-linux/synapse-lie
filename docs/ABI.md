@@ -481,6 +481,16 @@ Language/build ownership and feature qualification remain separate; see the
 
 ## Shared core client API 1
 
+The separate experimental complete-path boundary in `lie/tensorfold_path.h`
+is now ABI2. Its appended version/source-root/vision options select the complete
+v0.6.1 import; a null version selects v0.6.1 and a null source root uses the
+binding root. Callers must rebuild for the new option layout. Original upstream
+and Python types remain inside the adapter. It still permits one creator-thread,
+process-lifetime engine, completed-trial immutable JSON loans and failure
+latching. It does not implement the shared-core client API below or execution
+ABI3, and it cannot be substituted for their credit/cancellation/retirement
+contracts. Shared-core integration requires its own measured acceptance gate.
+
 `lie/core.h` is an experimental C client contract, distinct from executor ABI 2.
 `lie_core_request_init` sets required version/size tags, greedy generation
 (`temperature=0`, `top_p=1`, `seed=-1`) and output limit 128. The caller chooses

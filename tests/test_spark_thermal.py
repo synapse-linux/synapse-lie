@@ -5,6 +5,7 @@ import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location('fan_thermal', Path(__file__).resolve().parents[1] / 'tools/spark-thermal.py')
 module = importlib.util.module_from_spec(spec)
@@ -70,6 +71,57 @@ class Thermal(unittest.TestCase):
         self.trip.write_text('99000')
         with self.assertRaises(RuntimeError):
             monitor.observe({'gpu_c': 73, 'violations': []})
+
+    def test_transient_busy_requires_fresh_status(self):
+        monitor = self.monitor()
+        attempts = []
+        def query(argv):
+            if argv[0] == 'dgx-fan-control':
+                attempts.append(1)
+                if len(attempts) < 3:
+                    error = RuntimeError('dgx-fan-control observation failed with exit 1')
+                    error.observation_stderr = 'ERROR [Errno 16] Device or resource busy\n'
+                    raise error
+            return self.query(argv)
+        monitor.query = query
+        row = {'gpu_c':73,'violations':[]}
+        with patch.object(module.time,'sleep') as wait:
+            monitor.observe(row)
+        self.assertEqual(len(attempts),3)
+        self.assertEqual(wait.call_count,2)
+        self.assertFalse(row['violations'])
+        self.assertEqual(len(row['fan_read_recoveries'][0]['failures']),2)
+        self.assertEqual(row['fan_read_recoveries'][0]['fresh_status'],self.status.strip())
+
+    def test_status_failure_is_bounded_and_fail_closed(self):
+        for diagnostic,expected in [('ERROR [Errno 16] Device or resource busy',3),
+                                     ('ERROR [Errno 5] Input/output error',1),('',1)]:
+            monitor = self.monitor();attempts=[]
+            def query(argv):
+                if argv[0] == 'dgx-fan-control':
+                    attempts.append(1)
+                    error = RuntimeError('dgx-fan-control observation failed with exit 1')
+                    error.observation_stderr = diagnostic
+                    raise error
+                return self.query(argv)
+            monitor.query = query
+            with patch.object(module.time,'sleep'),self.assertRaises(RuntimeError):
+                monitor.observe({'gpu_c':73,'violations':[]})
+            self.assertEqual(len(attempts),expected)
+
+    def test_status_retry_refuses_inactive_service(self):
+        monitor = self.monitor();attempts=[]
+        def query(argv):
+            if argv[0] == 'dgx-fan-control':
+                attempts.append(1);self.service='inactive'
+                error=RuntimeError('dgx-fan-control observation failed with exit 1')
+                error.observation_stderr='Interrupted system call'
+                raise error
+            return self.query(argv)
+        monitor.query=query
+        with patch.object(module.time,'sleep'),self.assertRaises(RuntimeError):
+            monitor.observe({'gpu_c':73,'violations':[]})
+        self.assertEqual(len(attempts),1)
 
 
 if __name__ == '__main__':

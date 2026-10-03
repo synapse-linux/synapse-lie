@@ -1,5 +1,33 @@
 # Complete TensorFold path baseline
 
+## Current version selection and fixed recipe parameters
+
+The C entry now defaults to the complete v0.6.1 source described in
+[TENSORFOLD-V061.md](TENSORFOLD-V061.md), with the checked
+[profile](../adapters/tensorfold/profile-v061.json). `--engine-version v0.3.6.3
+--vision off --drafts off --temperature 0` explicitly selects the historical
+AR composition below; historical evidence and its original commands are retained.
+Current defaults enable MTP6/0.60, prompt lookup, vision, int8 KV, SSD PLE,
+five262144-token windows, prefill2048, T1/top-k20/top-p0.95/seed1234. This is
+the complete upstream path delegated through C17, not the autonomous C17 port.
+
+`--source-root` separates the immutable upstream engine from the first-party
+binding, preserving its qualified numerical source paths and private compiler
+cache. `--token-sequence` supplies one absolute physical-token file per trial.
+`--workload-plan` instead runs mixed resident trials after one weight load,
+with eight tab-separated fields: label, absolute physical-token file, output
+limit, client count, temperature, seed, warmup0/1, external idle milliseconds.
+Both entries accept the same format. Maximum200 trials, labels at most63 ASCII
+letters/digits/underscore/dot/hyphen, idle at most60000 ms; all physical context
+and output geometry is checked before opening the engine. New CLI output is
+exclusive-create and no engine retry follows failure.
+
+`prefill_rows` now records the actual chunk2048. `prefill_workspace_rows` records
+the larger allocated scratch (2083 for the converged five-slot configuration).
+The262144 window is capacity per stream, not the physical prompt length;
+prefill-table points are physical input lengths, reply limit is separate.
+Completed C-entry performance acceptance is pending the matched GPU campaign.
+
 The owner's current direction is to import and test the complete engine before
 reordering or converting its implementation. `LIE_TENSORFOLD_PATH=ON` explicitly
 selects that experimental composition. It embeds the whole independently fetched
@@ -11,8 +39,8 @@ The original speculative path is now measured as well: **55.58/55.66 decode
 token/s** on short prose and **102.73/102.87** on predictable counting at 128K,
 direct Python/C17 entry. The latter is a separate workload and one observation
 each, not prose parity. See [complete speculative values and counters](TENSORFOLD-DECODE.md).
-Both entries accept `--drafts on|off`; default off preserves this document's AR
-campaigns. The fast composition selects depth6/confidence0.6 and original prompt
+Both entries accept `--drafts on|off`; the historical default was off for this
+document's AR campaigns. The fast composition selects depth6/confidence0.6 and original prompt
 lookup with `TENSORFOLD_MTP_COPY=1`; its MTP implementation remains upstream.
 
 ## Source identity

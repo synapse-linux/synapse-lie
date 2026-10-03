@@ -3,6 +3,7 @@
 import math
 from pathlib import Path
 import re
+import time
 
 PROFILE = 'fan-controller-firmware-margin-v1'
 ACPI_MARGIN_C = 10.0
@@ -23,6 +24,7 @@ def parse_status(text):
 class Monitor:
     def __init__(self, query, gpu, thermal_root=Path('/sys/class/thermal')):
         self.query, self.gpu = query, gpu
+        self.fan_read_recoveries = []
         self.trips = {}
         for directory in sorted(thermal_root.glob('thermal_zone*')):
             if (directory / 'type').read_text().strip() != 'acpitz':
@@ -46,7 +48,26 @@ class Monitor:
     def fan(self):
         if self.query(['systemctl', 'is-active', 'dgx-fan-control.service']).strip() != 'active':
             raise RuntimeError('Fan controller is not active')
-        return parse_status(self.query(['dgx-fan-control', 'status']))
+        failures = []
+        for attempt in range(3):
+            try:
+                text = self.query(['dgx-fan-control', 'status'])
+            except RuntimeError as error:
+                diagnostic = getattr(error, 'observation_stderr', '')
+                retryable = any(message in diagnostic for message in (
+                    'Device or resource busy', 'Resource temporarily unavailable', 'Interrupted system call'))
+                if not retryable or attempt == 2:
+                    raise RuntimeError(str(error)+'; '+diagnostic.strip()) from error
+                failures.append({'attempt':attempt+1,'error':str(error),'stderr':diagnostic})
+                time.sleep(.05)
+                if self.query(['systemctl', 'is-active', 'dgx-fan-control.service']).strip() != 'active':
+                    raise RuntimeError('Fan controller became inactive during status observation')
+                continue
+            fan = parse_status(text)  # Invalid data is never retried or reused.
+            if failures:
+                self.fan_read_recoveries.append({'failures':failures,'fresh_status':text.strip()})
+            return fan
+        raise AssertionError('Unreachable fan observation state')
 
     def configure(self, sensors):
         result = []
@@ -73,6 +94,7 @@ class Monitor:
             raise RuntimeError('Invalid GPU thermal telemetry')
         row.update(thermal_policy=PROFILE, fan=fan, gpu_thermal_sample_c=current,
                    gpu_thermal_margin_c=margin, gpu_thermal_guard_margin_c=GPU_MARGIN_C,
+                   fan_read_recoveries=list(self.fan_read_recoveries),
                    telemetry_interval_s=.5 if fan['full_speed'] else 1.0)
         if not math.isfinite(row['gpu_c']) or not 0 <= row['gpu_c'] <= 150 or margin <= GPU_MARGIN_C:
             row['violations'].append('GPU firmware thermal margin reached or invalid reading')

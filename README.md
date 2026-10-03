@@ -12,6 +12,15 @@ TensorFold's original HTTP server; the new v0.6.1 C-entry binding is the next ga
 headline performance parity and owned C17 conversion remain open.
 See [complete source, protocol and scope](docs/TENSORFOLD-V061.md).
 
+The experimental C17 `synapse-lie-bench` now selects that complete v0.6.1 path
+with a [pinned recipe profile](adapters/tensorfold/profile-v061.json); MTP and
+sampled chat are enabled by default. Native .158 Debug/Release/ASan each pass
+the three focused lifetime/parser/thermal cases. The matched GPU comparison is
+in progress; the earlier interrupted arm retains 36 exact HTTP token witnesses
+and its failed status-read receipt. C-entry throughput acceptance and production
+shared-core integration remain separate gates. The 262144-token window is
+capacity; prompt length, reply limit and 2048-row prefill chunks are distinct.
+
 The owned C17/CUDA engine now samples completed logits on the GPU through the
 shared reactive generator, reducing the vocabulary D2H loan from 496640 to 8
 bytes. Native Debug/Release/ASan pass 7/7 focused tests; GPU vectors and bounded

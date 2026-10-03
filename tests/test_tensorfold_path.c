@@ -11,10 +11,15 @@ static void *foreign(void *unused) {
     lie_tensorfold_path *copy=engine;assert(lie_tensorfold_path_close(&copy,&error)==LIE_WRONG_OWNER && copy==engine);return NULL;
 }
 int main(void) {
-    lie_tensorfold_path_options o={LIE_TF_FIXTURE_ROOT,"/fixture",64,2,0,.6,"int8"};
+    lie_tensorfold_path_options o={.root=LIE_TF_FIXTURE_ROOT,.model="/fixture",.context=64,.slots=2,.depth=0,
+                                   .confidence=.6,.kv="int8",.version="v0.6.1",.vision=1};
     lie_tensorfold_path_options bad=o;bad.slots=0;assert(lie_tensorfold_path_open(&bad,&engine,&error)==LIE_INVALID && !engine);
+    bad=o;bad.version="v0.6.0";assert(lie_tensorfold_path_open(&bad,&engine,&error)==LIE_INVALID && !engine);
+    bad=o;bad.source_root="relative";assert(lie_tensorfold_path_open(&bad,&engine,&error)==LIE_INVALID && !engine);
+    bad=o;bad.vision=2;assert(lie_tensorfold_path_open(&bad,&engine,&error)==LIE_INVALID && !engine);
     assert(lie_tensorfold_path_open(&o,&engine,&error)==LIE_OK);
     const char *s=NULL;size_t n=0;assert(lie_tensorfold_path_header(engine,&s,&n,&error)==LIE_OK && n==strlen(s) && strstr(s,"CPU_ONLY_NO_MODEL"));
+    assert(strstr(s,"v0.6.1") && strstr(s,"\"vision\": true"));
     assert(lie_tensorfold_path_header(engine,NULL,&n,&error)==LIE_INVALID);
     pthread_t t;assert(!pthread_create(&t,NULL,foreign,NULL));assert(!pthread_join(t,NULL));
     lie_sampling sample={UINT64_MAX,1,.95,20};int32_t ids[]={1,2};

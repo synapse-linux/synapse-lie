@@ -5,18 +5,45 @@ import concurrent.futures
 import hashlib
 import json
 import math
+import os
 import sys
 import threading
 import time
 
 
+def prefill_geometry(engine, version):
+    """Report chunk geometry without confusing converged scratch padding."""
+    workspace = engine.multi.pbuf.rows if engine.multi else engine.e.pbuf.rows
+    if version == 'v0.6.1':
+        rows = engine.prefill_rows
+    elif version == 'v0.3.6.3':
+        rows = workspace if engine.multi else engine.e.prefill_rows
+    else:
+        raise ValueError('Unknown prefill geometry version')
+    return rows, workspace
+
+
 class PathEngine:
-    def __init__(self, root, model, context, slots, depth, confidence, kv):
+    def __init__(self, root, model, context, slots, depth, confidence, kv,
+                 version='v0.6.1', vision=True, source_root=None):
         root = Path(root).resolve(strict=True)
-        vendor = root / 'third_party/tensorfold-path'
+        sources = {'v0.6.1': ('tensorfold-v061-path', '17c73e189f5e6a5304cda7ea37f086f9c49b4788'),
+                   'v0.3.6.3': ('tensorfold-path', '191188075bca56a7c71074a79375eb4c1cb22e1c')}
+        if version not in sources or vision not in (False, True):
+            raise ValueError('Invalid complete-path source/profile selection')
+        source_root = Path(source_root or root).resolve(strict=True)
+        directory, pin = sources[version]
+        vendor = (source_root / 'third_party' / directory).resolve(strict=True)
         manifest = json.loads((vendor / 'manifest.json').read_text())
-        if manifest['source_pin'] != '191188075bca56a7c71074a79375eb4c1cb22e1c':
+        if manifest['source_pin'] != pin:
             raise ValueError('Unexpected TensorFold source identity')
+        profile = None
+        if version == 'v0.6.1':
+            profile = json.loads((root/'adapters/tensorfold/profile-v061.json').read_text())
+            if profile['source_pin'] != pin or profile['recipe_pin'] != manifest['recipe_pin'] or profile['official_patch_sha256'] != manifest['patches'][0]['sha256']:
+                raise ValueError('Complete-path profile does not match imported engine/recipe')
+            for key,value in profile['environment'].items():
+                os.environ.setdefault(key,value)
         for name, digest in manifest['files'].items():
             if hashlib.sha256((vendor / name).read_bytes()).hexdigest() != digest:
                 raise ValueError('Imported source changed: ' + name)
@@ -30,7 +57,8 @@ class PathEngine:
         started = time.monotonic_ns()
         self.engine = FlashNextEngine(Path(model), depth=depth, confidence=confidence,
                                       max_len=context, context_explicit=True, streams=slots,
-                                      prefetch=False, graphs=True, ple_on_ssd=True, kv_dtype=kv)
+                                      prefetch=version == 'v0.6.1', graphs=True, ple_on_ssd=True, kv_dtype=kv,
+                                      vision=bool(vision))
         modules = {}
         for name, module in list(sys.modules.items()):
             filename = getattr(module, '__file__', None)
@@ -42,13 +70,19 @@ class PathEngine:
                     raise RuntimeError('Engine module escaped imported source: ' + name)
                 modules[name] = {'path': str(path.relative_to(vendor)),
                                  'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
+        prefill_rows, workspace_rows = prefill_geometry(self.engine, version)
         self.header = json.dumps({'event': 'loaded', 'schema': 'synapse-lie.tensorfold-path.v1',
                                  'backend': 'complete-upstream-in-process', 'load_ns': time.monotonic_ns() - started,
                                  'source_pin': manifest['source_pin'], 'recipe_pin': manifest['recipe_pin'],
+                                 'source_version': version, 'source_root': str(source_root),
+                                 'vision': bool(vision), 'c_boundary_abi': 2,
+                                 'profile_id': profile['id'] if profile else 'historical-v0363-explicit-control',
+                                 'profile_environment': {key:os.environ.get(key) for key in profile['environment']} if profile else {},
                                  'patches': [{'path': p['path'], 'sha256': p['sha256']} for p in manifest['patches']],
                                  'context': self.engine.context_window, 'cache_slots': self.engine.max_len,
                                  'slots': slots, 'depth': depth, 'confidence': confidence, 'kv': kv,
-                                 'prefill_rows': self.engine.multi.pbuf.rows if self.engine.multi else self.engine.e.prefill_rows,
+                                 'prefill_rows': prefill_rows,
+                                 'prefill_workspace_rows': workspace_rows,
                                  'graphs': bool(self.engine.e and self.engine.e.graphs),
                                  'capacity_plan': self.engine.capacity_plan, 'modules': modules}, separators=(',', ':'))
 
@@ -100,4 +134,3 @@ class PathEngine:
         # pools must remain alive until this experimental process terminates.
         # Reopening/interpreter finalization is deliberately unsupported here.
         self.failed = True
-

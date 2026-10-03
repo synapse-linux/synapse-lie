@@ -1,0 +1,32 @@
+{
+  "schema": "synapse-lie.complete-path-profile.v1",
+  "id": "qwen38-flash-next-v061-spark-recipe",
+  "source_version": "v0.6.1",
+  "source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "official_patch_sha256": "797af1d9df4dbee6e85f59fa2e5989cf9b1b645cdc6b739d17c0ccc064d058d8",
+  "defaults": {
+    "context": 262144,
+    "slots": 5,
+    "depth": 6,
+    "confidence": 0.6,
+    "kv": "int8",
+    "vision": true,
+    "drafts": true,
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95,
+    "seed": 1234
+  },
+  "environment": {
+    "TENSORFOLD_PREFILL_ROWS": "2048",
+    "TENSORFOLD_MTP_COPY": "1",
+    "TENSORFOLD_NO_UPDATE_CHECK": "1",
+    "TENSORFOLD_MEMORY_RESERVE_GIB": "2",
+    "TENSORFOLD_VISION_WORKSPACE_MIB": "0",
+    "TENSORFOLD_IMAGE_TOKENS": "16384",
+    "TENSORFOLD_VIDEO_TOKENS": "16384"
+  },
+  "window_definition": "context is the maximum prompt plus reply window per slot, not the occupied prompt length",
+  "test_scope": "Original smoke texts plus separately labeled occupied-context extension; historical headline identity is not claimed"
+}

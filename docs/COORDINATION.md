@@ -1,5 +1,31 @@
 # DS4 / synapse-lie coordination
 
+## Complete v0.6.1 C-entry window — 2026-10-03
+
+The dedicated .158 assignment admits the complete original-engine C/Python
+comparison and native Debug/Release/ASan checks under the persistent exclusive
+lease (device66306/inode35395086). Qualified source capsules retain the unchanged
+full upstream815 files and27 recipe files at the preceding source path. The
+new C-entry capsule297a3bccbb062d82 verifies321 first-party/control files; all
+three focused CTests pass in each native build. Its first-party profile verifies
+the upstream pin/recipe/patch and keeps the original full inference path.
+
+An initial CLI extra-field refusal failure retains CTest8/controller125. The
+corrected initial model arm completes36 exact token witnesses before a fan-status
+read fails; controller/supervisor125 and owned container137 are preserved.
+Fresh independent status is valid and the service journal retains normal fan
+transitions without a service restart. The exact lost stderr is unavailable;
+no specific errno is asserted for that failure. The new observer retains stderr
+and only rereads identified busy/temporarily-unavailable/interrupted status
+commands, at most3 fresh reads with50 ms gaps and active-service rechecks.
+Unresolved, invalid or other failures still stop owned work. No thermal limit,
+fan control, power setting, installation or numerical source changes occur.
+
+The repeated C/direct control is active with60 groups/100 requests per entry;
+original pure-prefill and extended occupied-context controls remain distinct.
+The reference remains stopped with configuration/image/mounts preserved.
+No .155/.157 action, foreign signal, publication or inter-thread ACK is required.
+
 ## Complete TensorFold v0.6.1 original baseline — 2026-10-03
 
 The owner requires complete source import and original-path qualification before

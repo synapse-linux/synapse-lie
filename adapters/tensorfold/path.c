@@ -5,6 +5,7 @@
 #include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 struct lie_tensorfold_path { pthread_t owner;PyObject *engine,*loan;unsigned failed; };
 static unsigned initialized;
 static lie_status fail(lie_error *e,lie_status r,const char *m) { if(e)snprintf(e->message,sizeof(e->message),"%s",m);return r; }
@@ -27,7 +28,9 @@ static lie_status loan(lie_tensorfold_path *p,PyObject *value,const char **out,s
 }
 lie_status lie_tensorfold_path_open(const lie_tensorfold_path_options *o,lie_tensorfold_path **out,lie_error *e) {
     if(!o || !out || *out || !o->root || o->root[0]!='/' || !o->model || o->model[0]!='/' || !o->context ||
-       !o->slots || o->slots>8 || o->depth>15 || !isfinite(o->confidence) || o->confidence<0 || o->confidence>1 || !o->kv)
+       !o->slots || o->slots>8 || o->depth>15 || !isfinite(o->confidence) || o->confidence<0 || o->confidence>1 || !o->kv ||
+       o->vision>1 || (o->vision && o->slots<2) || (o->source_root && o->source_root[0]!='/') ||
+       (o->version && strcmp(o->version,"v0.6.1") && strcmp(o->version,"v0.3.6.3")))
         return fail(e,LIE_INVALID,"Invalid complete-path options");
     if(initialized || Py_IsInitialized())return fail(e,LIE_UNSUPPORTED,"Complete-path engine is process-lifetime only");
     lie_tensorfold_path *p=calloc(1,sizeof(*p));if(!p)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate complete-path binding");
@@ -39,7 +42,8 @@ lie_status lie_tensorfold_path_open(const lie_tensorfold_path_options *o,lie_ten
     if(!directory || PyList_Insert(PySys_GetObject("path"),0,directory)<0) { Py_XDECREF(directory);return python_error(p,e); }Py_DECREF(directory);
     PyObject *module=PyImport_ImportModule("lie_tensorfold_path");if(!module)return python_error(p,e);
     PyObject *type=PyObject_GetAttrString(module,"PathEngine");Py_DECREF(module);if(!type)return python_error(p,e);
-    p->engine=PyObject_CallFunction(type,"ssIIIds",o->root,o->model,o->context,o->slots,o->depth,o->confidence,o->kv);Py_DECREF(type);
+    p->engine=PyObject_CallFunction(type,"ssIIIdssIs",o->root,o->model,o->context,o->slots,o->depth,o->confidence,o->kv,
+                                    o->version?o->version:"v0.6.1",o->vision,o->source_root?o->source_root:o->root);Py_DECREF(type);
     return p->engine?LIE_OK:python_error(p,e);
 }
 lie_status lie_tensorfold_path_header(lie_tensorfold_path *p,const char **out,size_t *n,lie_error *e) {

@@ -8,11 +8,15 @@
  * One creator thread, one process-lifetime engine. Failed work is never retried.
  * The imported runtime retains its original scheduler/batching and I/O policy. */
 typedef struct lie_tensorfold_path lie_tensorfold_path;
+#define LIE_TENSORFOLD_PATH_ABI_VERSION 2
 typedef struct {
     const char *root,*model;
     uint32_t context,slots,depth;
     double confidence;
     const char *kv;
+    /* NULL selects v0.6.1; v0.3.6.3 is an explicit historical control. */
+    const char *version,*source_root;
+    uint32_t vision;
 } lie_tensorfold_path_options;
 lie_status lie_tensorfold_path_open(const lie_tensorfold_path_options *,lie_tensorfold_path **,lie_error *);
 /* Immutable locale-neutral JSON loan, valid until next run/close. Completed
