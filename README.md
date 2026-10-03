@@ -1,5 +1,13 @@
 # synapse-lie — Local Inference Engine
 
+The [shared C17 generation controller](docs/GENERATION.md) now connects chunked
+prefill, position-keyed sampling and output credits to the asynchronous CUDA
+session. Two requests share one I/O worker with independent cancellation and
+held-output pressure. Native Debug/ASan suites pass 39/39; synthetic GPU
+composition, memcheck and initcheck pass. No inference thread is added. Original
+model generation, the threaded worker/HTTP binding and measured performance
+remain in progress.
+
 The [shared C17 sampler](docs/SAMPLING.md) now implements position-keyed
 top-k/top-p/Gumbel choices and prompt-derived seeds. On `.158`, 436 reference
 choice vectors, 128 uniform bit patterns and 22 prompt seeds agree with the
@@ -11,8 +19,8 @@ The [shared C17 CUDA Qwen session](docs/CUDA-QWEN-SESSION.md) now binds the exac
 weight store, graph/state, sparse PLE reads and asynchronous logits completion
 outside HTTP. Two sessions share one bounded I/O worker with independent
 cancellation. Native Debug/ASan suites and the complete synthetic GPU fixture,
-including memcheck/initcheck, pass. Connecting the sampler to production core
-dispatch and original-model generation/performance remains in progress.
+including memcheck/initcheck, pass. The shared generator now connects sampling and output credits; production
+worker dispatch and original-model generation/performance remain in progress.
 
 The [C17 staged CUDA text graph](docs/CUDA-QWEN-GRAPH.md) now connects embedding,
 PLE, complete linear/attention layers and the final vocabulary head with shared
@@ -23,7 +31,8 @@ whole-model generation and matched throughput qualification remain in progress.
 The reusable [C17 CUDA completion bridge](docs/CUDA-COMPLETION.md) now supplies
 reactor notifications with error observation and checked callback retirement.
 The session waits on completion FDs for graph status and host logits; production
-core scheduling and committed-token publication remain integration work.
+core scheduling remains integration work; the shared generator now publishes
+bounded native token frames.
 
 The [shared C17 model catalogue and CUDA loading owner](docs/CUDA-MODEL-WEIGHTS.md)
 now collect these text-backbone weights with bounded staging, explicit memory

@@ -1,0 +1,75 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_GENERATION_H
+#define LIE_GENERATION_H
+#include "lie/flow.h"
+#include "lie/io.h"
+#include "lie/sampling.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* Internal asynchronous execution contract. Separate from completed-call ABI 2.
+ * Every callback belongs to the device owner. No HTTP or upstream model types.
+ * The copied descriptor/context/shared I/O outlive the borrowing generator. */
+#define LIE_EXECUTION_ABI 1u
+typedef enum { LIE_EXECUTION_IDLE,LIE_EXECUTION_RUNNABLE,LIE_EXECUTION_WAIT_IO,LIE_EXECUTION_WAIT_DEVICE,LIE_EXECUTION_READY,LIE_EXECUTION_FAILED,LIE_EXECUTION_RETIRED } lie_execution_phase;
+typedef struct { lie_execution_phase phase;lie_status outcome;uint64_t ticket;uint32_t position,rows;lie_error error; } lie_execution_state;
+typedef enum { LIE_LOGITS_BF16,LIE_LOGITS_F32 } lie_logits_format;
+typedef struct { const void *data;uint32_t count;lie_logits_format format; } lie_execution_logits;
+typedef struct {
+    uint32_t abi_version,struct_bytes,vocab,capacity,max_rows;
+    void *context;lie_io *io;
+    lie_status (*snapshot)(void *,lie_execution_state *,lie_error *);
+    /* accepted=0 means bounded I/O pressure, no mutation/borrow, retry after I/O
+     * retirement. accepted=1 copies input and returns a nonzero monotonic ticket.
+     * An error may retain partial work; retire must establish quiescence. */
+    lie_status (*begin)(void *,const int32_t *,uint32_t rows,uint32_t prefill,uint64_t *ticket,uint32_t *accepted,lie_error *);
+    lie_status (*advance)(void *,uint64_t,lie_error *);
+    lie_status (*cancel)(void *,uint64_t,lie_error *);
+    lie_status (*logits)(void *,uint64_t,lie_execution_logits *,lie_error *);
+    lie_status (*resolve)(void *,uint64_t,uint32_t accept,lie_error *);
+    /* Failed work cleanup only, never inference retry. done=1 proves no live
+     * input/device/I/O consumer. May drain on failure; retained errors can retry.
+     * done=0 returns RUNNABLE, WAIT_IO or WAIT_DEVICE as the next cleanup phase. */
+    lie_status (*retire)(void *,uint32_t *done,lie_execution_phase *wait,lie_error *);
+    int (*fd)(void *,unsigned); /* borrowed device notice/watchdog, kinds 0/1 */
+} lie_execution;
+#define LIE_GENERATION_STOP_IDS 16u
+typedef struct {
+    lie_sampling sampling;
+    uint32_t max_tokens,stop_count;
+    int32_t stop_ids[LIE_GENERATION_STOP_IDS];
+    size_t memory_budget_bytes; /* generator metadata/prompt plus sampler */
+} lie_generator_options;
+typedef struct lie_generator lie_generator;
+typedef enum { LIE_GENERATOR_RUNNABLE,LIE_GENERATOR_WAIT_CREDIT,LIE_GENERATOR_WAIT_IO,LIE_GENERATOR_WAIT_DEVICE,LIE_GENERATOR_RETAINED,LIE_GENERATOR_DONE } lie_generator_phase;
+typedef enum { LIE_GENERATOR_NONE,LIE_GENERATOR_STOP,LIE_GENERATOR_LENGTH,LIE_GENERATOR_CANCEL,LIE_GENERATOR_ERROR } lie_generator_finish;
+/* Native C core frame, not text/wire bytes. position counts absorbed input;
+ * this sampled token is pending input for a subsequent forward. */
+typedef struct { int32_t token;uint32_t position;uint64_t ordinal; } lie_generator_token;
+typedef struct {
+    lie_generator_phase phase;lie_generator_finish finish;lie_status outcome;
+    uint32_t prompt_tokens,prefilled,position,output_tokens,sampled_tokens;
+    uint32_t prefill_windows,decode_windows,active,reserved;
+    int32_t pending_token;lie_error error;
+} lie_generator_state;
+/* Creator-only; copies physical prompt and options, borrows empty ACTIVE flow
+ * and idle zero-position execution. Flow frame capacity must fit the token type.
+ * Failure before success leaves flow/model untouched. No worker thread created. */
+lie_status lie_generator_create(const lie_execution *,const int32_t *,uint32_t,const lie_generator_options *,lie_flow *,lie_generator **,lie_error *);
+/* One bounded dispatch/completion/postprocessing transition. Drains this flow's
+ * WORK_READY notice only. Shared reactor drains each distinct lie_io BEFORE
+ * advancing all interested generators. Output consumer owns OUTPUT_READY drain.
+ * External cancellation uses lie_flow_cancel and its existing lifetime rules. */
+lie_status lie_generator_advance(lie_generator *,lie_error *);
+lie_status lie_generator_snapshot(lie_generator *,lie_generator_state *,lie_error *);
+lie_io *lie_generator_io(const lie_generator *);
+/* kind0 flow WORK_READY (always), kind1/2 device FDs only while WAIT_DEVICE;
+ * kind3 shared I/O FD only while WAIT_IO. Never close/write a borrowed FD. */
+int lie_generator_fd(const lie_generator *,unsigned);
+/* DONE and no reservation/window required; leaves borrowed flow/executor alive.
+ * RETAINED means cleanup failed; retry advance for retirement, never inference. */
+lie_status lie_generator_close(lie_generator **,lie_error *);
+#ifdef __cplusplus
+}
+#endif
+#endif

@@ -1,5 +1,14 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The [shared generator](GENERATION.md) exposes owner-side snapshots for prompt
+length, absorbed input, prefilled rows, prefill/decode windows, sampled candidates,
+published tokens, pending token and finish/outcome. Sample counts include stop
+candidates and candidates suppressed after state acceptance. Output counts advance
+only after successful flow publication. These are not yet wired to production
+worker/HTTP metrics. No PP/TG timer or throughput result is added. Controller
+budgets cover its metadata, copied prompt and sampler; flow, execution, shared
+weights/I/O and CUDA wrapper metadata are accounted separately.
+
 The [sampler](SAMPLING.md) exposes requested workspace bytes, not a generated
 token metric. A selected candidate may still be cancelled or rejected before
 publication. Reference-vector counts and CTest durations describe correctness
@@ -14,7 +23,8 @@ exclude failed partial reads and do not measure physical SSD traffic. Session
 plans total owned graph/state/host/pinned storage; shared weights, queue/worker,
 external consumers and runtime overhead are excluded. Two interleaved sessions
 and synthetic correctness windows are not native batch counts or performance.
-No sampling, committed-token, prefill/decode timing or overlap metric is added.
+Sampling/output counters belong to the generator above; the session itself
+adds no prefill/decode timing or overlap metric.
 
 The [completion bridge](CUDA-COMPLETION.md) reports phase, generation, completed
 events, owner queries, drained notices and watchdog ticks. Notices can coalesce

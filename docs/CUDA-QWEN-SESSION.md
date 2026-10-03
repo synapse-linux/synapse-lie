@@ -6,8 +6,9 @@ client code. It combines the [staged graph](CUDA-QWEN-GRAPH.md),
 [device completion bridge](CUDA-COMPLETION.md). The creator advances bounded
 stages, waits through borrowed FDs and explicitly accepts or discards a completed
 window. Successful output is an immutable pinned BF16 last-row vocabulary loan.
-The [shared keyed sampler](SAMPLING.md) can consume that row; connecting it to
-production core dispatch and publication remains separate integration work.
+The [shared generator](GENERATION.md) now consumes that row through a C17
+execution binding, accepts input and publishes native token frames under demand.
+Production worker/HTTP dispatch remains separate integration work.
 
 This is first-party MIT C17 composition of existing components, with no new
 numerical source or dependency. The numerical ports retain TensorFold pin

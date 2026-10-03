@@ -318,18 +318,27 @@ GPU stages without normal waits or allocations. It returns host last-row logits
 after explicit completion/readback, then accepts or discards the input window.
 Two sessions interleave on one I/O worker with independent cancellation; this is
 not native GPU batching. The 47-window synthetic GPU fixture and 12 direct graph
-comparisons pass memcheck/initcheck. Original-model generation, keyed sampling,
-production core output/credit integration, portable checkpoint identity and the
+comparisons pass memcheck/initcheck. The generator below adds sampling/output
+credits. Original-model generation, production worker integration, portable
+checkpoint identity and the
 recipe's next-chunk read-ahead remain work. No performance parity is claimed.
 
 The [shared C17 keyed sampler](SAMPLING.md) now matches the pinned reference's
 host rule on 436 synthetic choice vectors, 128 exact uniform bit patterns and
 22 prompt-derived seeds, including full vocabulary 248320. Final native Debug
 and ASan/UBSan suites pass 37/37. It selects from completed host BF16/F32 logits
-without per-choice allocation or RNG advancement. Production CUDA dispatch and
-output-credit integration, GPU candidate extraction, penalties/logprobs and
+without per-choice allocation or RNG advancement. Production worker dispatch,
+GPU candidate extraction, penalties/logprobs and
 original-model sampled equality remain work. Full-vocabulary host-rule agreement
 does not qualify the reference CUDA top-k truncation under large boundary ties.
+
+The [C17 asynchronous generator](GENERATION.md) now connects the CUDA session
+and sampler to physical prompt chunking, accepted input and bounded native token
+output. Twelve synthetic requests interleave over one I/O worker, with independent
+cancellation and exact agreement to manually driven session/sampler predictions.
+Native 39/39 Debug/ASan suites plus GPU memcheck/initcheck pass. This completes
+the reusable controller composition; original-model AR, tokenizer and production
+worker/HTTP binding remain work. No speedup is inferred from the fixture.
 
 1. **Same-format input and numerical primitive**: bounded C17 Safetensors/model
    metadata and affine32 loader/packing; C CUDA boundary; one raw-pointer qmm

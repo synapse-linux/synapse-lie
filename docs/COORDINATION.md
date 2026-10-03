@@ -1,5 +1,21 @@
 # DS4 / synapse-lie coordination
 
+## DGX Spark asynchronous-generation window completed — 2026-10-03
+
+The exclusive `.158` assignment requires no communication or ACK from main/Q2.
+All **17 native arms** independently acquire the own EX|NB lease with fresh
+preflight, and all pass. Final Debug/ASan suites pass 39/39; synthetic GPU
+composition, memcheck and initcheck pass. No original checkpoint payload is read.
+
+At **2026-10-03 02:20:21.610569692 UTC**, postflight verifies all **34** recorded
+owned identities absent, both 296-file source capsules unchanged, the same lease
+free and **75 collected files** by hash. Reference identity and model metadata/
+shard stats remain unchanged. GPU/platform peaks are 47/60.5 C and minimum
+MemAvailable is 12917846016 bytes. CPU/build-GPU/sanitizer admission estimates
+of 2048/4096/8192 MiB are not reservations or clean performance isolation.
+No `.157` work, foreign termination, installation, tuning, deployment or
+publication occurs. See the [generation receipt](benchmarks/2026-10-03/dgx-generation/verification.json).
+
 ## DGX Spark keyed-sampler window completed — 2026-10-03
 
 The dedicated `.158` assignment requires no main/Q2 communication. Each of 13

@@ -2,8 +2,9 @@
 
 `lie_sampling` and `lie_sampler` select a token from a completed host vocabulary
 row. They are shared engine components with no HTTP, model-family or CUDA types.
-The library is available through `lie_core`; the CUDA model/core dispatcher still
-has to connect its result to request output credits and state acceptance.
+The library is available through `lie_core`; the [shared generator](GENERATION.md)
+connects its result to output credits and state acceptance. Production threaded
+worker/HTTP integration remains separate.
 Sampling is host postprocessing of GPU logits, not a CPU model forward.
 
 The rule follows TensorFold `engine/exact_sampling.py` at

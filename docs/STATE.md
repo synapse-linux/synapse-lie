@@ -1,5 +1,14 @@
 # C17 prefix state and RAM cache
 
+The [shared generator](GENERATION.md) distinguishes accepted input position,
+prefilled prompt IDs, sampled candidates, published output and the pending token
+for the next forward. Only completed valid input windows are accepted. Stop
+candidates are sampled but not published. Cancellation between acceptance and
+publication suppresses output while the accepted input position can already have
+advanced; cancelled requests must not publish/cache that prefix. Failed cleanup
+retains execution and output reservations until quiescence. Native output frames
+are value copies. This adds no resumable CUDA serialization or prefix restore.
+
 The [C17 keyed sampler](SAMPLING.md) has immutable seed/settings and reusable
 scratch, with no advancing RNG state. Its draw depends on completed logits,
 absolute position and token ID, so discarded positions cannot consume accepted

@@ -153,12 +153,22 @@ retirement receipts are in [REACTIVE-INFERENCE-RESULT.md](REACTIVE-INFERENCE-RES
 
 ## Implementation audit: how far the reactive flow reaches
 
+The [shared C17 generator](GENERATION.md) now extends this chain through prompt
+chunking, completed-logit sampling, input acceptance and output-credit publication.
+One caller drives both requests in the GPU fixture, while one I/O worker serves
+their sparse reads. Held output blocks further dispatch despite demand; late
+cancelled results do not reach the consumer. There is no new inference thread,
+per-step allocation or normal GPU wait. The production threaded worker/HTTP path
+is still separate. Synthetic token equality and memory checks establish correct
+composition, not a speedup. Full-vocabulary CPU sampling/readback, intermediate
+prefill heads and notification costs still need original-model measurements.
+
 The [shared C17 sampler](SAMPLING.md) now keys draws by absolute position and
 token ID without advancing RNG state. Reordered and repeated candidate positions
 match the same reference choices; no thread or per-choice allocation is added.
 This supports future cancellation/MTP integration but establishes neither GPU
-overlap nor a throughput gain. Sampling still must be coupled to valid completed
-logits, accepted input and output credits by the production model/core dispatcher.
+overlap nor a throughput gain. The generator couples sampling to completed logits, accepted input and output
+credits; production worker integration remains work.
 
 The [shared C17 CUDA session](CUDA-QWEN-SESSION.md) now combines bounded graph
 advancement, PLE scheduling, completion/error observation and asynchronous
@@ -169,8 +179,8 @@ consume only their own tickets. They have separate streams and graph scratch;
 this is interleaving, not native GPU batching. No session/inference/completion
 thread or normal per-window wait/allocation is added. The synthetic GPU fixture
 validates lifetimes and exact final-row equality, not faster C1/concurrent
-inference. Next-chunk read-ahead, keyed sampling, output credits and production
-core dispatch remain integration work. Full-vocabulary readback, two completion
+inference. The generator now supplies keyed sampling and output credits;
+next-chunk read-ahead and production core dispatch remain integration work. Full-vocabulary readback, two completion
 stages, notification overhead and per-session memory cost must be measured.
 
 The reusable [CUDA completion bridge](CUDA-COMPLETION.md) now connects a stream

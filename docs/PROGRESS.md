@@ -1,5 +1,40 @@
 # Isolated OpenAI reactive API increment
 
+## Shared asynchronous C17 generation — 2026-10-03
+
+The [generic controller and CUDA binding](GENERATION.md) now connect copied
+physical prompts, chunked prefill, keyed sampling, accepted input and bounded
+native token publication. One output reservation spans all prompt chunks until
+the first sample. Stop, length, cancellation, held consumer buffers and partial
+submission failures preserve resource lifetimes. The last published token is
+explicit pending input, separate from the absorbed position. The controller
+adds no inference thread or per-step allocation. It is available through the
+shared library; existing threaded worker/HTTP jobs still use the Gufo executor.
+
+Final native **39/39 Debug and ASan/UBSan CTests** pass, including ten generic
+failure/retirement boundaries and the CUDA composition with deferred runtime
+stubs. The real GPU fixture runs **12 synthetic requests**, three cancelled and
+nine producing five tokens. All **45 published IDs** match **15 manual-session
+reference predictions** at prompts1/7/15, with two requests sharing one one-slot
+I/O queue and worker. **CUDA memcheck/initcheck report zero errors**. This is
+composition/lifetime qualification, not original-model quality or performance.
+
+The [receipt](benchmarks/2026-10-03/dgx-generation/verification.json) verifies
+**17/17 native attempts**, two 296-file source capsules and **75 collected files**.
+The final capsule adds provider-cancellation propagation and stop-after-output
+coverage; all final CPU/GPU checks use it. Postflight at
+**2026-10-03 02:20:21.610569692 UTC** finds all 34 recorded owned identities
+absent and the same lease free. Reference/model metadata remain unchanged.
+GPU/platform peaks are 47/60.5 C; minimum MemAvailable is 12917846016 bytes.
+No original checkpoint payload is read. No numerical kernel/dependency changes.
+
+Next: a concrete original-model driver over this shared controller, with physical
+IDs, preflight memory planning and separate load/prefill/decode timing. Tokenizer,
+production worker/HTTP binding, native batching, MTP, vision, CUDA RAM/optional
+SSD state, long-context qualification and matched performance remain required.
+Intermediate prompt chunks still compute/read back their head; skipping those
+heads and adding bounded attention tiling remain performance work.
+
 ## Shared C17 keyed sampling — 2026-10-03
 
 The [sampler](SAMPLING.md) now implements deterministic greedy or top-k/top-p

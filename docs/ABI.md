@@ -1,5 +1,16 @@
 # Experimental transitional execution ABI 2
 
+The [asynchronous generation contract](GENERATION.md) adds internal
+`lie_execution` ABI 1 with copied descriptors, monotonic submission tickets,
+explicit completion/logit loans, whole-window resolution and checked retirement.
+It is separate from executor ABI 2 and the existing generation-options ABI 1.
+`lie_generator` borrows the execution/flow and owns copied physical input plus
+sampler state. Output frames carry native C token/position/ordinal values,
+without wire or text encoding. The CUDA binding keeps Qwen session types outside
+the generic controller. `lie_flow_state.chunk_bytes` permits output admission;
+static consumers rebuild for this snapshot layout. Existing threaded core/HTTP
+jobs are not redirected by the new library linkage.
+
 The [shared keyed sampler](SAMPLING.md) adds a model-independent C17 handle with
 immutable configuration, workspace planning and completed-host-logit selection.
 BF16/F32 calls consume one exact vocabulary row at an explicit absolute position;
@@ -7,7 +18,8 @@ there is no RNG advancement, model-state commit or output publication. Invalid
 input/failure preserves the output token. The handle requires exclusive use,
 without thread affinity. These internal interfaces do not change generation ABI
 1, executor ABI 2 or advertised model capabilities; penalties/logprobs remain
-separate processing and production CUDA dispatch remains integration work.
+separate processing. The shared generator composes these calls; production
+worker integration remains work.
 
 The [shared CUDA Qwen session](CUDA-QWEN-SESSION.md) adds opaque C17 ownership,
 budget planning, begin/advance tickets, explicit readiness phases, borrowed

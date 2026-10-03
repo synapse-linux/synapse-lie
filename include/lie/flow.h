@@ -43,7 +43,7 @@ typedef struct {
 } lie_flow_event;
 typedef struct {
     uint64_t demand, published_tokens;
-    size_t queued, in_flight, borrowed, storage_bytes;
+    size_t queued, in_flight, borrowed, storage_bytes, chunk_bytes;
     size_t dispatch_started; /* in_flight also includes pre-dispatch reservations. */
     lie_flow_end end;
     int terminal_observed;

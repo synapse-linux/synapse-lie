@@ -240,7 +240,7 @@ lie_flow_status lie_flow_snapshot(lie_flow *f, lie_flow_state *out) {
     if (!f || !out) return LIE_FLOW_INVALID;
     pthread_mutex_lock(&f->mutex);
     *out = (lie_flow_state){ f->demand, f->published, f->queued,
-        f->in_flight != NO_SLOT, f->borrowed != NO_SLOT, f->storage,
+        f->in_flight != NO_SLOT, f->borrowed != NO_SLOT, f->storage, f->options.chunk_bytes,
         f->in_flight != NO_SLOT && f->slots[f->in_flight].state == SLOT_RUNNING,
         f->end, f->terminal_observed };
     pthread_mutex_unlock(&f->mutex);
