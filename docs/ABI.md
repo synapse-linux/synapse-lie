@@ -6,6 +6,15 @@ plan, exact input, run, request and final completion records; native C token
 frames remain internal. CUDA and existing Gufo build variants currently have
 different benchmark CLI/schema coverage. This adds no HTTP/provider capability.
 
+Explicit CUDA resident trials use the separate `synapse-lie.cuda-bench.v2`
+JSONL contract: one loaded weight/I/O owner, ordered fresh-session trials with
+warmup markers and per-trial completion, then campaign completion. Single loading
+and shared setup are separated from session setup/generation/retirement. The
+report preserves one shared input and excludes only declared warmups from
+measured distributions. Default single-run v1 remains available. This changes
+no native token frame, executor, generation or state ABI; see
+[record/lifetime details](CUDA-BENCH.md) and [qualification](DGX-RESIDENT-BENCH.md).
+
 The fixed I/O read pool extends internal `lie_io_options` with `workers`
 (0/1 means serial, 2..64 means a precreated pool), and `lie_io_state` with worker
 count and requested stack bytes. All static consumers must rebuild; these are

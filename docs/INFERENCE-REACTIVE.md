@@ -419,3 +419,16 @@ C8 complete-wall throughput rises 51.14→106.02 tok/s, while per-job TG stays
 avoided prefill with unchanged batching/forward, not evidence that callbacks or
 additional CPU threads accelerate the numerical kernel. At 128K TTFT falls
 98.384→0.225 s for a full hit; fresh PP remains about 1335 tok/s in the off arm.
+
+## Resident-trial interpretation — 2026-10-03
+
+The [original8K repeat campaign](DGX-RESIDENT-BENCH.md) keeps the same reactive
+generator/session path and one inference owner, with fresh state each trial.
+Five measured observations at1/16/64 I/O workers give prefill medians
+1997.920/1995.162/1991.177 and decode29.622/28.654/28.341 token/s. More read workers
+do not increase warm throughput on this repetitive C1 workload. The earlier
+single-run gain and actual profiled read concurrency remain scoped to that
+window; they are not a general reactive or inference-thread speedup. Warming
+includes filesystem, GPU and allocator effects, with no accepted-prefix reuse.
+No randomized order, cold-cache control, concurrency or nonreactive control is
+added. Keep I/O overlap, numerical C1 gains and serving responsiveness separate.

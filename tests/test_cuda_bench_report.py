@@ -39,6 +39,28 @@ def fixture(users=1, emitted=3, stop=False):
     return [plan, dict(event='input', ids=[1, 2, 3, 4]), timing, *requests, dict(event='complete', exit_code=0)]
 
 
+def resident_fixture(users=1, warmups=1, repetitions=3, emitted=3, stop=False):
+    base = fixture(users, emitted, stop)
+    base[0].update(schema='synapse-lie.cuda-bench.v2', warmups=warmups, repetitions=repetitions,
+                   state_policy='fresh-session-per-trial')
+    loaded = dict(event='loaded', status=0, load_ns=base[2].pop('load_ns'), shared_setup_ns=1000)
+    base[2].update(prefill_logits='last', retirement_ns=100)
+    rows = base[:2] + [loaded]
+    for trial in range(warmups + repetitions):
+        timing = copy.deepcopy(base[2]); requests = copy.deepcopy(base[3:-1])
+        if trial == 0 and warmups:
+            # A deliberately faster warmup must never bias measured medians.
+            for row in requests:
+                for k in ('prefill_to_sample_ns', 'ttft_ns', 'last_output_ns', 'end_ns'):
+                    row[k] //= 2
+                row['token_ns'] = [n // 2 for n in row['token_ns']]
+        rows += [dict(event='trial', trial=trial, warmup=trial < warmups), timing, *requests,
+                 dict(event='trial_complete', trial=trial, exit_code=0)]
+    elapsed = loaded['load_ns'] + loaded['shared_setup_ns'] + (warmups+repetitions)*sum(base[2][k] for k in ('setup_ns', 'generation_ns', 'retirement_ns'))
+    rows += [dict(event='complete', exit_code=0, trials=warmups+repetitions, campaign_ns=elapsed+1000)]
+    return rows
+
+
 class CudaReport(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix='lie-cuda-report-')
@@ -81,6 +103,60 @@ class CudaReport(unittest.TestCase):
         self.assertEqual(run['requests'][0]['inter_token_ns'], [1_000_000_000, 1_000_000_000])
         self.assertEqual(run['requests'][1]['ttft_ns'], 1_100_000_000)
         self.assertEqual(run['timing']['seed'], 2**64-1)
+
+    def test_resident_single_load_explicit_warmups_and_measured_distributions(self):
+        data = self.read(resident_fixture(2))
+        self.assertEqual(data['identity']['warmups'], 1)
+        self.assertEqual(data['identity']['repetitions'], 3)
+        self.assertEqual([r['trial'] for r in data['runs']], [0, 1, 2, 3])
+        self.assertEqual([r['warmup'] for r in data['runs']], [True, False, False, False])
+        self.assertEqual(data['campaign']['load_ns'], 5_000_000_000)
+        self.assertEqual(data['input']['ids'], [1, 2, 3, 4])
+        self.assertTrue(all('input' not in r for r in data['runs']))
+        self.assertTrue(all('load_ns' not in r['timing'] for r in data['runs']))
+        self.assertEqual(data['runs'][0]['requests'][0]['prefill_to_sample_tps'], 8)
+        dist = data['distributions']['requests'][0]['prefill_to_sample_tps']
+        self.assertEqual(dist, dict(median=4, min=4, max=4, all=[4, 4, 4]))
+        self.assertEqual(data['distributions']['output_per_generation_wall_tps']['all'], [1.5]*3)
+        out = self.root / 'resident'
+        REPORT['export_cuda'](data, out, 'Fabricated resident trials', plots=False)
+        with (out/'runs.csv').open() as f: runs = list(csv.DictReader(f))
+        self.assertEqual([r['load_ns'] for r in runs], ['shared-campaign']*4)
+        self.assertEqual([r['warmup'] for r in runs], ['True', 'False', 'False', 'False'])
+        with (out/'campaign.csv').open() as f: campaign = list(csv.DictReader(f))
+        self.assertEqual(len(campaign), 1);self.assertEqual(campaign[0]['load_ns'], '5000000000')
+        with (out/'distributions.csv').open() as f: distributions = list(csv.DictReader(f))
+        self.assertTrue(all(r['samples'] == '3' for r in distributions))
+
+    def test_resident_failed_partial_duplicate_or_drifting_trials_refused(self):
+        base = resident_fixture()
+        cases = [base[:-1], base[:-2]+base[-1:], base+fixture(), base+base,
+                 base[:3]+base[7:11]+base[3:7]+base[11:]]
+        changes = [(0, 'warmups', True), (0, 'warmups', 128), (0, 'repetitions', 0),
+                   (0, 'repetitions', 128), (0, 'state_policy', 'reuse'),
+                   (2, 'status', 3), (2, 'load_ns', 0), (2, 'shared_setup_ns', 0),
+                   (3, 'trial', 1), (3, 'warmup', 1), (3, 'warmup', False),
+                   (4, 'status', 3), (4, 'load_ns', 1), (4, 'retirement_ns', 0),
+                   (6, 'trial', 1), (6, 'exit_code', 3), (8, 'seed', 7),
+                   (-1, 'exit_code', 3), (-1, 'trials', 3), (-1, 'campaign_ns', 1)]
+        for index, key, value in changes:
+            bad = copy.deepcopy(base); bad[index][key] = value; cases.append(bad)
+        for rows in cases:
+            with self.subTest(rows=rows):
+                with self.assertRaises(ValueError): self.read(rows)
+
+    def test_resident_no_warmup_and_nonemitting_stops(self):
+        data = self.read(resident_fixture(warmups=0, repetitions=1, emitted=0, stop=True))
+        self.assertIsNone(data['distributions']['requests'][0]['inter_output_tps'])
+        self.assertIsNone(data['distributions']['requests'][0]['ttft_ns'])
+        self.assertEqual(data['distributions']['requests'][0]['prefill_to_sample_tps']['all'], [4])
+        self.assertEqual(len(self.read(resident_fixture(warmups=127, repetitions=1))['runs']), 128)
+
+    def test_resident_cli_and_artifacts(self):
+        self.read(resident_fixture()); out = self.root/'resident-cli'
+        r = subprocess.run([sys.executable, '-B', str(SOURCE), str(self.path), '--output', str(out), '--no-plots'], capture_output=True, text=True, timeout=10)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(json.loads(r.stdout)['artifacts'], ['summary.json','summary.csv','runs.csv','campaign.csv','distributions.csv'])
 
     def test_stop_zero_and_one_output_have_no_decode_rate(self):
         for n in (0, 1):
@@ -242,6 +318,15 @@ class CudaReport(unittest.TestCase):
         text = (out / 'benchmark.svg').read_text()
         for marker in ('NOT INFERENCE', 'Unclassified', 'Direct-client TTFT', 'Inter-output', 'includes prefill'):
             self.assertIn(marker, text)
+
+    @unittest.skipUnless(importlib.util.find_spec('matplotlib'), 'optional matplotlib unavailable')
+    def test_resident_figures_preserve_trial_policy(self):
+        data = self.read(resident_fixture());out = self.root/'resident-figures'
+        REPORT['export_cuda'](data, out, 'FABRICATED RESIDENT DATA')
+        text = (out/'benchmark.svg').read_text()
+        self.assertIn('Explicit resident trials', text)
+        self.assertIn('warmups retained', text)
+        self.assertEqual((out/'benchmark.png').read_bytes()[:8], b'\x89PNG\r\n\x1a\n')
 
 
 if __name__ == '__main__':

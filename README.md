@@ -1,7 +1,17 @@
 # synapse-lie — Local Inference Engine
 
+The CUDA bench now runs explicit resident warmups/repetitions after one weight
+load, with fresh KV/GDN/ngram/session state each trial. The original **8K/C1**
+campaign completes all18 trials with identical32 reference IDs. Five measured
+trials at1/16/64 I/O workers give prefill medians **1997.92 / 1995.16 / 1991.18**
+and decode medians **29.62 / 28.65 / 28.34 token/s**. Warm observations show no
+throughput gain from more workers on this workload. Native Debug/ASan41/41,
+synthetic CUDA and memcheck/initcheck pass; the reference is restored unchanged.
+See [complete timings, startup, limits and figures](docs/DGX-RESIDENT-BENCH.md).
+The full port/performance target remains open; MTP/vision belong to another fork.
+
 The shared C17 engine now runs PLE reads through a fixed I/O pool, selected by
-`--io-workers 1..64` (default16), with one inference owner. In the new original
+`--io-workers 1..64` (default16), with one inference owner. In the preceding single original
 **8K/C1** comparison, 1 → 16 workers raise prefill **1781.33 → 1983.58 token/s**
 and decode **21.75 → 26.95 token/s**, preserving all 32 output IDs. The trace
 confirms concurrent reads and GPU overlap; more I/O threads are not proof of a

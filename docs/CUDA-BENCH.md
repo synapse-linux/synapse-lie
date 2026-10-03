@@ -19,6 +19,12 @@ number of I/O workers (default16), shared by all sessions. The CLI creates no
 inference thread. Pool creation is included in setup time; worker stack bytes
 are reported and accounted separately from queue heap.
 
+`--warmups N --repetitions N` selects resident trials (total at most128).
+Weights and the fixed I/O pool are loaded once. Every trial creates fresh
+sessions, KV/recurrent/ngram state, flows and generators, then drains and closes
+them before the next trial. The sampling seed resets; no prefix state is reused.
+The default without either flag retains the single-run v1 contract.
+
 The [attention memory-layout comparison](DGX-ATTENTION-LAYOUT.md) adds a fresh
 8K whole-model before/after pair, exact output IDs, complete loading/prefill/
 decode values and separate CUDA phase profiles. Its observed improvement is
@@ -136,6 +142,20 @@ checkpoint/source/build identity and telemetry for a reproducible comparison.
 The shared report tool now consumes this CUDA schema separately from its
 existing Gufo/core/state formats; their timing definitions are not combined.
 
+Resident mode uses `synapse-lie.cuda-bench.v2`: `plan` declares `warmups`,
+`repetitions` and `state_policy: "fresh-session-per-trial"`; one `input` and
+`loaded` precede ordered `trial`, `run`, `request` records and `trial_complete`
+for each trial. Trial IDs start at0, with an explicit boolean `warmup`. The final
+`complete` declares the actual trial count, exit code and `campaign_ns`.
+`loaded.load_ns` is the single weight load; `loaded.shared_setup_ns` covers the
+one I/O pool creation. Each `run.setup_ns` covers fresh session construction,
+`generation_ns` covers generation and `retirement_ns` covers draining/closing
+that trial. There is no per-trial `load_ns`. Failure stops subsequent trials;
+an incomplete or failed campaign is rejected as a whole by the reporter.
+Campaign wall includes loading, all warmups/trials, cleanup and serialization;
+it cannot be treated as decode time. Fresh allocations may reuse CUDA allocator
+or filesystem cache; this is not a cold-start or SSD-bandwidth experiment.
+
 | Field | Meaning |
 | --- | --- |
 | `load_ns` | Verification, weight packing and loading; filesystem cache state is uncontrolled. |
@@ -164,6 +184,15 @@ as protocol builds. Export complete tables without plotting dependencies:
 python3 -B build/dgx-spark-cuda-release/synapse-lie-bench-report.py run.jsonl \
   --output reports/run --label 'LIE CUDA run' --no-plots
 ```
+
+Resident summary JSON retains the shared physical input once.
+Resident reports retain every trial/warmup in `runs.csv` and every peer in
+`summary.csv`, with loading labelled `shared-campaign` instead of a zero-time
+per-trial load. `campaign.csv` reports the one load and total wall;
+`distributions.csv` reports median/min/max and all measured values per peer,
+excluding only explicitly declared warmups. Peers are never pooled to inflate
+sample count, and aggregate output/generation-wall rate remains separate from
+decode. Automatic checkpoint/build performance ranking remains unavailable.
 
 Omit `--no-plots` on a reporting client with Matplotlib already available to
 also generate `benchmark.svg` and `benchmark.png`. This can happen offline

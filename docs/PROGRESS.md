@@ -1,5 +1,33 @@
 # Isolated OpenAI reactive API increment
 
+## Resident whole-model trials — 2026-10-03
+
+`--warmups`/`--repetitions` now keep one loaded weight owner and fixed I/O pool,
+recreating/draining every session's KV/GDN/ngram/generator/flow state between
+trials. The explicit CUDA v2 contract separates startup from trial timing and
+stops on failure. The reporter retains all samples and one shared prompt,
+validates complete ordered campaigns, and computes measured per-peer medians
+without counting warmups or conflating generation wall with decode.
+
+All18 original8K/C1 trial sequences match the reference. Five measured trials
+at1/16/64 I/O workers give prefill1997.920/1995.162/1991.177 and decode
+29.622/28.654/28.341 token/s medians. More workers show no warm-throughput gain
+on this repetitive workload; preceding single-observation gains cannot be
+generalized. Filesystem/GPU/allocator warming is uncontrolled, while KV state is
+fresh. Default16 is retained pending broader workloads.
+
+Native Debug/ASan41/41, synthetic CUDA and bench memcheck/initcheck pass. Final
+focused Debug/ASan checks pass2/2, including19 report cases with2 optional plot
+skips; actual CPU-stub/GPU-fixture records ingest correctly. Initial build exit2
+and collector exit1 remain preserved and corrected, without a model rerun.
+All model/window exits0; TensorFold returns healthy/idle with full configuration
+and canonical mounts preserved. Postflight verifies62 identities absent, four
+immutable capsules, the lease free and180 collected files by hash. See
+[all timing rows, startup, figures and limits](DGX-RESIDENT-BENCH.md).
+MTP/vision remain with the other fork. Numerical fast paths, GPU sampling,
+native batching/shared workspace and client binding remain; the overall target
+is unmet. No new long-context or matched TensorFold performance is qualified.
+
 ## Fixed C17 PLE pool and whole-model comparison — 2026-10-03
 
 A shared, precreated 1..64-worker I/O pool now dispatches bounded affine4 read/

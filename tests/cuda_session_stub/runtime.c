@@ -9,6 +9,7 @@
 #include <unistd.h>
 enum { GET=1,HEAP,PIN,GCREATE,SCREATE,BORROW,CCREATE,ALLOC,BEGIN,GBEGIN,HOLD,GSTEP,CARM,COBS,GLOGITS,COPY,RELEASE,GRETIRE,RESOLVE,DRAIN,CCLOSE,GCLOSE,SCLOSE,FREE,UNPIN };
 unsigned session_test_fault,session_test_skip,session_test_resources,session_test_heads,session_test_copies,session_test_arms;int session_test_device;
+unsigned session_test_weight_creates,session_test_weight_loads,session_test_state_creates;
 static int reject(unsigned k) { if(session_test_fault!=k)return 0;if(session_test_skip) { --session_test_skip;return 0; }session_test_fault=0;return 1; }
 void *__real_calloc(size_t,size_t);
 void *__wrap_calloc(size_t n,size_t m) { return reject(HEAP)?NULL:__real_calloc(n,m); }
@@ -29,14 +30,14 @@ cudaError_t cudaFreeHost(void *p) { if(reject(FREE))return cudaErrorUnknown;dest
 static void complete(lie_cuda_qwen_state *s) { if(s->ple_bytes) { assert(s->ple[0]==s->ple_first && s->ple[s->ple_bytes-1]==s->ple_last);s->ple_bytes=0; }if(s->bytes)memcpy(s->dst,s->src,s->bytes);s->bytes=0;s->done=1; }
 cudaError_t cudaMemcpyAsync(void *d,const void *p,size_t n,int kind,cudaStream_t stream) { assert(kind==cudaMemcpyDeviceToHost);if(reject(COPY))return cudaErrorUnknown;lie_cuda_qwen_state *s=stream;assert(!s->bytes);s->dst=d;s->src=p;s->bytes=n;s->done=0;++session_test_copies;return cudaSuccess; }
 cudaError_t cudaStreamSynchronize(cudaStream_t p) { if(reject(DRAIN))return cudaErrorUnknown;complete(p);return cudaSuccess; }
-lie_status lie_cuda_qwen_weights_create(const lie_qwen_model_weights *h,const lie_cuda_qwen_weight_options *o,lie_cuda_qwen_weights **out,lie_error *e) { (void)o;(void)e;*out=allocate(sizeof(**out));(*out)->host=h;return LIE_OK; }
-lie_status lie_cuda_qwen_weights_load(lie_cuda_qwen_weights *w,uint32_t i,lie_error *e) { (void)w;(void)i;(void)e;return LIE_OK; }
+lie_status lie_cuda_qwen_weights_create(const lie_qwen_model_weights *h,const lie_cuda_qwen_weight_options *o,lie_cuda_qwen_weights **out,lie_error *e) { (void)o;(void)e;++session_test_weight_creates;*out=allocate(sizeof(**out));(*out)->host=h;return LIE_OK; }
+lie_status lie_cuda_qwen_weights_load(lie_cuda_qwen_weights *w,uint32_t i,lie_error *e) { (void)w;(void)i;(void)e;++session_test_weight_loads;return LIE_OK; }
 lie_status lie_cuda_qwen_weights_snapshot(lie_cuda_qwen_weights *w,lie_cuda_qwen_weight_state *out,lie_error *e) { (void)e;*out=(lie_cuda_qwen_weight_state){.ready=1,.pins=w->pins};return LIE_OK; }
 const lie_qwen_model_weights *lie_cuda_qwen_weights_catalogue(const lie_cuda_qwen_weights *w) { return w->host; }
 lie_status lie_cuda_qwen_weights_pin(lie_cuda_qwen_weights *w,lie_error *e) { (void)e;if(reject(PIN))return LIE_BACKEND_FAILED;++w->pins;return LIE_OK; }
 lie_status lie_cuda_qwen_weights_unpin(lie_cuda_qwen_weights *w,lie_error *e) { (void)e;if(reject(UNPIN))return LIE_BACKEND_FAILED;assert(w->pins);--w->pins;return LIE_OK; }
 lie_status lie_cuda_qwen_weights_close(lie_cuda_qwen_weights **w,lie_error *e) { (void)e;assert(!(*w)->pins);destroy(*w);*w=NULL;return LIE_OK; }
-lie_status lie_cuda_qwen_state_create(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,lie_cuda_qwen_state **out,lie_error *e) { (void)o;(void)e;if(reject(SCREATE))return LIE_BACKEND_FAILED;*out=allocate(sizeof(**out));(*out)->c=*c;for(unsigned i=0;i<c->ngram_size-1;++i)(*out)->history[i]=(int32_t)c->ple_eos;return LIE_OK; }
+lie_status lie_cuda_qwen_state_create(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,lie_cuda_qwen_state **out,lie_error *e) { (void)o;(void)e;if(reject(SCREATE))return LIE_BACKEND_FAILED;++session_test_state_creates;*out=allocate(sizeof(**out));(*out)->c=*c;for(unsigned i=0;i<c->ngram_size-1;++i)(*out)->history[i]=(int32_t)c->ple_eos;return LIE_OK; }
 lie_status lie_cuda_qwen_state_snapshot(lie_cuda_qwen_state *s,lie_cuda_qwen_state_status *out,lie_error *e) { (void)e;*out=s->status;return LIE_OK; }
 lie_status lie_cuda_qwen_state_borrow(lie_cuda_qwen_state *s,lie_cuda_qwen_state_view *out,lie_error *e) { (void)e;if(reject(BORROW))return LIE_BACKEND_FAILED;*out=(lie_cuda_qwen_state_view){.stream=s,.tokens=s->tokens,.history=s->history,.rows=s->status.rows,.current=s->status.current};return LIE_OK; }
 lie_status lie_cuda_qwen_state_hold(lie_cuda_qwen_state *s,lie_error *e) { (void)e;if(reject(HOLD))return LIE_BACKEND_FAILED;++s->status.holds;return LIE_OK; }

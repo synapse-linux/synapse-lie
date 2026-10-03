@@ -1,5 +1,23 @@
 # DS4 / synapse-lie coordination
 
+## Resident original-model campaign — 2026-10-03
+
+The dedicated .158 assignment and existing pinned-container stop/restore
+authorization admit native Debug/ASan/CUDA checks and three original8K resident
+arms. Each arm performs one warmup and five fresh-state measurements with one
+weight load. All18 output sequences agree; model arms and window controller
+exit0. TensorFold is restored healthy/idle, PID228138/start70823736, with
+Config/HostConfig/Image/Id and canonical full mount entries preserved. The exact
+after-inspect payload is saved before validation. GPU/platform peaks67/77.3 C;
+no limits, service parameters or host settings change.
+
+Initial CUDA build exit2 and collector exit1 remain recorded. The name collision
+and buffered fixture logging are corrected; no original inference rerun occurs.
+At1791012411266629230 ns, final postflight verifies62 owned identities absent,
+four658-file source capsules unchanged, the same lease free and180 collected
+files by hash. No .157, dependency installation, publication or inter-thread ACK.
+MTP/vision remain with the other fork. See [receipt and complete rates](DGX-RESIDENT-BENCH.md).
+
 ## PLE pool qualification and restoration recheck — 2026-10-03
 
 The dedicated `.158` window admits the native fixed-pool qualification and four

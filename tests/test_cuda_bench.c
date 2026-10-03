@@ -1,10 +1,37 @@
 /* SPDX-License-Identifier: MIT */
 /* Exercise the actual benchmark client with a synthetic checkpoint. */
+#include "lie/cuda_qwen_execution.h"
+static unsigned io_creates,execution_creates,interrupt_after_closes;
+static lie_io *observed_io;
+static lie_io_status bench_io_create(const lie_io_options *,lie_io **);
+static lie_status bench_execution_create(lie_cuda_qwen_weights *,lie_io *,const lie_cuda_qwen_session_options *,lie_cuda_qwen_execution **,lie_execution *,lie_error *);
+static lie_status bench_execution_close(lie_cuda_qwen_execution **,lie_error *);
+#define lie_io_create bench_io_create
+#define lie_cuda_qwen_execution_create bench_execution_create
+#define lie_cuda_qwen_execution_close bench_execution_close
 #define main cuda_bench_main
 #include "../tools/cuda-bench.c"
 #undef main
+#undef lie_io_create
+#undef lie_cuda_qwen_execution_create
+#undef lie_cuda_qwen_execution_close
 #include "qwen_model_fixture.h"
 #include <assert.h>
+#include <sys/wait.h>
+
+static lie_io_status bench_io_create(const lie_io_options *o,lie_io **out) {
+    ++io_creates;lie_io_status r=lie_io_create(o,out);if(r==LIE_IO_OK)observed_io=*out;return r;
+}
+static lie_status bench_execution_create(lie_cuda_qwen_weights *w,lie_io *io,const lie_cuda_qwen_session_options *o,lie_cuda_qwen_execution **owner,lie_execution *execution,lie_error *e) {
+    assert(io==observed_io);lie_io_state s;assert(lie_io_snapshot(io,&s)==LIE_IO_OK);
+    assert(!s.queued && !s.running && !s.ready && !s.borrowed && !s.stopping);
+    ++execution_creates;return lie_cuda_qwen_execution_create(w,io,o,owner,execution,e);
+}
+static lie_status bench_execution_close(lie_cuda_qwen_execution **owner,lie_error *e) {
+    lie_status r=lie_cuda_qwen_execution_close(owner,e);
+    if(r==LIE_OK && interrupt_after_closes && !--interrupt_after_closes)interrupted=1;
+    return r;
+}
 
 static void token_file(const char *path,const char *text,size_t bytes) {
     FILE *f=fopen(path,"wb");assert(f);assert(fwrite(text,1,bytes,f)==bytes);assert(!fclose(f));
@@ -20,6 +47,11 @@ static void parsers(const char *path) {
     struct bench_options o;assert(options(10,argv,&o) && o.context==64 && o.plan_only);
     argv[9]="65";assert(!options(10,argv,&o));argv[9]="7";
     argv[5]="--unknown";assert(!options(10,argv,&o));
+    char *repeat[]={"bench","--model","model","--tokens","tokens","--plan-only","--warmups","1","--repetitions","3",NULL};
+    assert(options(10,repeat,&o) && o.resident && o.warmups==1 && o.repetitions==3);
+    repeat[9]="127";assert(options(10,repeat,&o));repeat[9]="128";assert(!options(10,repeat,&o));
+    repeat[7]="4294967295";repeat[9]="4294967295";assert(!options(10,repeat,&o));
+    repeat[7]="0";repeat[9]="0";assert(!options(10,repeat,&o));repeat[9]="1";assert(options(10,repeat,&o));
     int32_t *ids=NULL;uint32_t n=99;
     const char *valid=" 0\t128\r\n1\f2\v";token_file(path,valid,strlen(valid));
     assert(read_tokens(path,4,129,&ids,&n) && n==4 && ids[0]==0 && ids[1]==128 && ids[3]==2);free(ids);ids=NULL;
@@ -33,6 +65,9 @@ static void parsers(const char *path) {
 static char *read_output(FILE *f) {
     assert(!fflush(f) && !fseek(f,0,SEEK_END));long size=ftell(f);assert(size>0 && size<65536);
     rewind(f);char *text=malloc((size_t)size+1);assert(text && fread(text,1,(size_t)size,f)==(size_t)size);text[size]=0;return text;
+}
+static unsigned occurrences(const char *text,const char *pattern) {
+    unsigned count=0;for(const char *at=text;(at=strstr(at,pattern));++at)++count;return count;
 }
 int main(void) {
     qwen_model_fixture fixture;qwen_model_fixture_create(&fixture);fixture.config.context=2048;
@@ -63,12 +98,47 @@ int main(void) {
         text=read_output(out);assert(strstr(text,"\"status\":0") && strstr(text,"\"outputs\":5,\"position\":19") && strstr(text,"\"decode_windows\":4"));
         unsigned count=0;for(char *at=text;(at=strstr(at,"\"event\":\"request\""));++at)++count;
         assert(strstr(text,keep?"\"prefill_logits\":\"each\"":"\"prefill_logits\":\"last\""));
-        assert(count==users && strstr(text,"\"event\":\"complete\",\"exit_code\":0"));fputs(text,stdout);free(text);assert(!fclose(out));
+        assert(count==users && strstr(text,"\"event\":\"complete\",\"exit_code\":0"));fputs(text,stdout);assert(!fflush(stdout));free(text);assert(!fclose(out));
 #ifdef LIE_SESSION_STUB
         assert(!session_test_resources);
 #endif
     }
     interrupted=1;out=fopen(path,"w+");assert(out && execute(&o,host,ids,15,out)==130);interrupted=0;assert(!fclose(out));
+    o.resident=1;o.warmups=1;o.repetitions=3;o.keep_prefill_logits=0;
+    unsigned before_io=io_creates,before_exec=execution_creates;
+#ifdef LIE_SESSION_STUB
+    extern unsigned session_test_weight_creates,session_test_weight_loads,session_test_state_creates;
+    unsigned before_weights=session_test_weight_creates,before_loads=session_test_weight_loads,before_states=session_test_state_creates;
+#endif
+    out=fopen(path,"w+");assert(out && execute(&o,host,ids,15,out)==0);text=read_output(out);
+    assert(occurrences(text,"\"event\":\"loaded\"")==1 && occurrences(text,"\"event\":\"trial\"")==4);
+    assert(occurrences(text,"\"warmup\":true")==1 && occurrences(text,"\"load_ns\"")==1);
+    assert(occurrences(text,"\"outputs\":5,\"position\":19")==4*o.users);
+    assert(strstr(text,"\"trial\":3,\"exit_code\":0") && strstr(text,"\"trials\":4"));
+    assert(io_creates==before_io+1 && execution_creates==before_exec+4*o.users);
+    fputs(text,stdout);assert(!fflush(stdout));free(text);assert(!fclose(out));
+#ifdef LIE_SESSION_STUB
+    assert(session_test_weight_creates==before_weights+1 && session_test_weight_loads==before_loads+1+fixture.config.layers+fixture.config.ple_count);
+    assert(session_test_state_creates==before_states+4*o.users && !session_test_resources);
+    extern unsigned session_test_skip;
+    session_test_fault=5;session_test_skip=o.users; /* Fail the first session of the second trial. */
+    out=fopen(path,"w+");assert(out && execute(&o,host,ids,15,out)==3);text=read_output(out);
+    assert(occurrences(text,"\"event\":\"trial\"")==2 && strstr(text,"\"trials\":2") && !session_test_resources);
+    free(text);assert(!fclose(out));
+    pid_t child=fork();assert(child>=0);
+    if(!child) {
+        session_test_fault=22; /* Graph close failure must retain the pinned weight owner. */
+        FILE *failed=tmpfile();assert(failed && execute(&o,host,ids,15,failed)==4);
+        assert(session_test_resources);_exit(0);
+    }
+    int child_status;assert(waitpid(child,&child_status,0)==child && WIFEXITED(child_status) && WEXITSTATUS(child_status)==0);
+#endif
+    interrupt_after_closes=o.users;out=fopen(path,"w+");assert(out && execute(&o,host,ids,15,out)==130);text=read_output(out);
+    assert(occurrences(text,"\"event\":\"trial\"")==1 && strstr(text,"\"trials\":1"));
+    free(text);assert(!fclose(out));interrupted=0;
+#ifdef LIE_SESSION_STUB
+    assert(!session_test_resources);
+#endif
     assert(!unlink(path));lie_qwen_model_weights_close(&host);lie_weight_index_close(&index);qwen_model_fixture_close(&fixture);
 #ifdef LIE_SESSION_STUB
     assert(!session_test_resources);puts("CUDA benchmark input, planning, budget refusal, C1/C2 lifecycle and cancellation: PASS (CPU STUB ONLY)");
