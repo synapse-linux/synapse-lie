@@ -1,5 +1,13 @@
 # synapse-lie — Local Inference Engine
 
+Full 256-output controls now verify the original speculative baseline against
+AR through the same C17 entry: **35.07 → 55.66 decode token/s** on short prose,
+and **31.81 → 102.87** on predictable counting at 128K. Every full output ID
+matches in both modes. Long prefill is **2237.47 → 2152.72 token/s**, exposing
+the speculative path's first-token cost alongside its decode gain. Modes run in
+separate windows; this is upstream delegation, not autonomous C17 MTP. See
+[all values, charts and scope](docs/TENSORFOLD-DECODE.md#ar-controls-with-the-same-256-outputs).
+
 The complete imported speculative path now measures **55.58 / 55.66 decode
 token/s** on a 64-token prose prompt (direct Python / C17 entry, five measured
 256-output trials), and **102.73 / 102.87** on a predictable 128K counting input

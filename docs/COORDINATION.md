@@ -1,5 +1,18 @@
 # DS4 / synapse-lie coordination
 
+## Full-output AR controls — 2026-10-03
+
+The same source capsule and qualified executable require no new build for
+256-output AR controls against the preceding speculative campaign. Both model
+arms/window exit0, leaving the pinned reference stopped and its complete
+configuration/image/identity/mounts unchanged. At 1791029967593587484 ns,
+postflight verifies four recorded identities absent, the same lease free,
+no GPU compute clients,26 control files verified and 61 prior speculative
+records unchanged. GPU/ACPI peaks75/86.3 C, minimum GPU headroom 9 C, no policy
+violations. The complete 256 IDs agree with the original speculative outputs in
+both workloads. [Mode-control values and limits](TENSORFOLD-DECODE.md#ar-controls-with-the-same-256-outputs).
+No automatic restart, host tuning, installation, publication or .157 action.
+
 ## Original speculative-path window with reference stopped — 2026-10-03
 
 The latest reference policy is honored: the pinned HTTP container stays stopped

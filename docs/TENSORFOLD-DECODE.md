@@ -64,15 +64,56 @@ throughput even with a longer occupied context. The different workloads are not
 a causal context-length comparison.
 
 The preceding 31 token/s at 128K measured AR with drafts off and only 32 outputs.
-It did not measure the recipe's fast speculative configuration. This campaign
-uses 256 outputs, a different order/thermal window and no matched 256-output AR
-control, so it does not establish a causal percentage improvement from MTP.
+It did not measure the recipe's fast speculative configuration. Subsequent
+AR controls below keep the full 256-output length and verify all generated IDs.
 
 Timing ends prefill at the first callback and divides 255 later outputs by the
 interval to the last callback. A speculative callback can emit several tokens;
 its tokens share a timestamp, so the sequence is nondecreasing rather than
 strictly increasing. Raw counters and output timestamps are retained. C
 prompt-list transfer and outer JSON/file work remain outside internal timings.
+
+## AR controls with the same 256 outputs
+
+The follow-up controls use the same source capsule, native executable, image,
+settings, physical prompts, seed and 256-output cap. The only request setting
+changed is `--drafts off`. Depth 6 weights/state remain allocated and the prompt
+lookup environment stays enabled, but AR requests execute neither drafter nor
+lookup. Prose has one warmup plus five measured trials; counting at 128K has one
+observation. Every one of the full 256 IDs agrees with the speculative result in
+both workloads, including sampled prose. All 21 sequences across the original
+speculative campaign and AR controls retain the expected IDs within their workload.
+
+| Workload / summary | Mode | Prefill s | Prefill token/s | Decode s | Decode token/s | Request wall s |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Prose 64, median of five | AR | 0.172826 | 370.315110 | 7.271251 | 35.069621 | 7.444112 |
+| Prose 64, median of five | MTP + lookup | 0.182052 | 351.548197 | 4.581579 | 55.657664 | 4.768959 |
+| Counting 128K, single observation | AR | 58.580504 | 2237.467962 | 8.015932 | 31.811647 | 66.596766 |
+| Counting 128K, single observation | MTP + lookup | 60.886692 | 2152.719996 | 2.478883 | 102.868931 | 63.365751 |
+
+Observed decode differences are +58.706% on prose and +223.369% on predictable
+counting. AR takes 255 rounds; speculation takes 106 and 38 respectively. Enabling
+the speculative path also increases time to the first callback in these
+observations: long prefill throughput is 3.788% lower. The complete request's wall
+time makes that tradeoff visible rather than substituting decode throughput for
+end-to-end latency.
+
+The modes run in separate serial windows. Filesystem/JIT, temperature and clock
+conditions are not matched or randomized; these are observed mode differences,
+not isolated MTP-versus-lookup attribution or a general performance guarantee.
+The long workload remains predictable counting, not prose at 128K.
+
+![Full-output AR/speculative controls](benchmarks/2026-10-03/tensorfold-speculative/ar-vs-speculative.svg)
+
+The [mode-control CSV](benchmarks/2026-10-03/tensorfold-speculative/ar-controls.csv)
+retains every warmup and measured row. The
+[full control verification](benchmarks/2026-10-03/tensorfold-speculative/ar-controls.json)
+retains summaries, source/executable equivalence, full-output equality and
+postflight. Control window/model exits0. At 1791029967593587484 ns, postflight
+verifies four recorded identities absent, the lease free, reference stopped,
+GPU free and 26 collected files by hash; the 61 original speculative records also
+remain unchanged. Control GPU/ACPI peaks are 75/86.3 C, minimum driver headroom 9 C,
+with no policy violations. No source change or additional native build is needed.
 
 ## Published targets and the new Spark reference
 
@@ -85,7 +126,7 @@ predictable counting result for prose parity.
 
 The owner's additional [Single-DGX-Spark recipe](https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark#prefill-and-decode-measured-with-sparkdash)
 is a separate vLLM/NVFP4 checkpoint path with FP8 KV, MTP 3 and full decode graph
-coverage. It publishes 48.7 token/s on short prose and65.2 aggregate on a
+coverage. It publishes 48.7 token/s on short prose and 65.2 aggregate on a
 single structured stream. Its workload, quantization, draft depth and measurement
 protocol differ. No vLLM code, dependency or checkpoint is imported or installed
 for this comparison; its figures are author evidence, not measurements here.
@@ -118,7 +159,7 @@ Native Release executable SHA256 is
 `451bcef7daec491d2d71818195ae72a416beeb4288102706219bce550b9069d0`.
 The full upstream manifest remains unchanged. Final postflight at
 1791028417661891882 ns verifies 140 recorded identities absent, both checked
-capsules unchanged, the same lease free and61 collected files by hash. Model
+capsules unchanged, the same lease free and 61 collected files by hash. Model
 GPU/ACPI peaks are 77/87.7 C, minimum driver headroom 8 C and minimum
 MemAvailable 8114741248 bytes. All 777 model-arm observations have no policy
 violations;182 report maximum fan power. The fan/firmware profile changes no
@@ -147,6 +188,8 @@ without inference:
 ```sh
 python3 docs/benchmarks/2026-10-03/tensorfold-speculative/analyze.py
 MPLCONFIGDIR=evidence/matplotlib-cache python3 docs/benchmarks/2026-10-03/tensorfold-speculative/plot.py
+python3 docs/benchmarks/2026-10-03/tensorfold-speculative/analyze-ar.py
+MPLCONFIGDIR=evidence/matplotlib-cache python3 docs/benchmarks/2026-10-03/tensorfold-speculative/plot-ar.py
 ```
 
 Every retained warmup/measured row follows; load happens once per entry.

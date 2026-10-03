@@ -1,5 +1,25 @@
 # Isolated OpenAI reactive API increment
 
+## Full-output AR/speculative controls — 2026-10-03
+
+The same qualified source/executable/settings/prompt/seed and 256-output cap now
+have AR controls through the C17 entry, changing only the request's draft flag.
+Prose medians are 35.069621 AR /55.657664 speculative token/s, five measured
+trials after one warmup. Predictable counting at 131072 physical IDs gives
+31.811647/102.868931 decode and 2237.467962/2152.719996 prefill token/s in one
+observation each. Every full 256 output ID agrees between modes, including the
+sampled prose sequence. Across both campaigns all 21 sequences agree within
+their workload. Observed mode differences retain separate serial-window,
+temperature/JIT/filesystem and MTP-versus-lookup attribution limits.
+
+Both control models/window exit0; no rebuild/source change. At 1791029967593587484 ns,
+postflight verifies four owned identities absent, the same lease free, reference
+stopped and GPU free,26 control files verified and 61 earlier speculative records
+unchanged. GPU/ACPI peaks75/86.3 C with minimum driver headroom 9 C, no violations.
+See [full counters, times and mode-control plots](TENSORFOLD-DECODE.md#ar-controls-with-the-same-256-outputs).
+This fixes the original fast/serial baselines before conversion; final owned
+C17/reactive execution and custom MTP/vision remain open.
+
 ## Complete speculative baseline and explicit draft mode — 2026-10-03
 
 Both benchmark entries now accept `--drafts on|off`, passing the already
