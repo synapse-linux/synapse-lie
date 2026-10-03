@@ -95,7 +95,8 @@ record. Execution adds exact `input` IDs, one `run`, one `request` per session
 and a final `complete` record. Nonzero exits and incomplete files must not be
 averaged as successful measurements. These records need the enclosing campaign's
 checkpoint/source/build identity and telemetry for a reproducible comparison.
-The existing Gufo chart reader does not yet consume this new CUDA schema.
+The shared report tool now consumes this CUDA schema separately from its
+existing Gufo/core/state formats; their timing definitions are not combined.
 
 | Field | Meaning |
 | --- | --- |
@@ -115,6 +116,47 @@ the prefill interval. Prefill-to-sample rate is
 and scheduling; it is not isolated kernel throughput. In a concurrent run each
 request's wall time includes competition. Keep all values and aggregation choices
 explicit instead of labelling their sum a GPU batching speedup.
+
+## Offline reports and figures
+
+The report script is now copied into core-only/CUDA build directories as well
+as protocol builds. Export complete tables without plotting dependencies:
+
+```sh
+python3 -B build/dgx-spark-cuda-release/synapse-lie-bench-report.py run.jsonl \
+  --output reports/run --label 'LIE CUDA run' --no-plots
+```
+
+Omit `--no-plots` on a reporting client with Matplotlib already available to
+also generate `benchmark.svg` and `benchmark.png`. This can happen offline
+after collecting the GPU host's JSONL; no GPU, model or HTTP connection is
+needed. The `.158` environment currently lacks Matplotlib, so native report
+qualification covers tables and validation; the example figures were rendered
+and inspected locally. No dependency was installed on the GPU host.
+
+`summary.json` retains all input IDs, settings, plans, request outputs/timestamps
+and the source file SHA-256. `summary.csv` has one row per request, including
+prefill, TTFT, accepted input position, completion, exact output IDs, token times
+and inter-token intervals. `runs.csv` has one row per execution with loading,
+setup, generation wall time, memory plan, sampling settings and all-output rate.
+Zero or one emitted token has no inter-output throughput; the CSV field stays
+empty and the JSON value is null. EOS completion does not imply a full budget.
+
+One file may contain up to 128 complete runs in sequence, bounded to 128 MiB.
+All observations remain separate: the reader does not infer warmups, repeats,
+medians or shared measurement conditions. Missing/reordered/duplicate records,
+failed/incomplete runs, metadata-only plans, inconsistent counts/frontiers,
+invalid settings/timestamps or budget violations refuse export. A preexisting
+output directory is preserved and refused.
+
+CUDA v1 does not record checkpoint/build identity or distinguish a synthetic
+checkpoint from an original model. Every report therefore labels its input
+unclassified, and `--compare` refuses automatic performance ranking. A caller's
+label is presentation, not qualification. Source/model receipts remain necessary.
+The [fixture example](benchmarks/2026-10-03/dgx-cuda-report/fixture-example/benchmark.png)
+is explicitly synthetic, not a model speed result. The
+[receipt](benchmarks/2026-10-03/dgx-cuda-report/verification.json) binds native
+reader/CSV checks, CPU-stub ASan output and local figure rendering to their scopes.
 
 ## Original metadata plans and qualification
 
@@ -141,6 +183,7 @@ accounts for 79794587900 bytes; original LIE execution has not occurred. The
 reference output IDs are reconstructed from text and match its reported count
 and 48-bit token fingerprint; this is not a full-logit oracle.
 
-Next steps are original AR numerical/text qualification, repeated matched workloads and
-CUDA-schema graph export; tokenizer/HTTP, MTP, vision, native batching and CUDA
+Next steps are original AR numerical/text qualification, repeated matched
+workloads and campaign/model identities for qualified comparisons;
+tokenizer/HTTP, MTP, vision, native batching and CUDA
 RAM/optional SSD state remain engine integration work.

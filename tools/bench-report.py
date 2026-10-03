@@ -12,6 +12,14 @@ import statistics
 
 
 def read_result(path):
+    with Path(path).open() as f:
+        first = f.readline(4096)
+    try:
+        header = json.loads(first)
+    except ValueError:
+        header = None
+    if isinstance(header, dict) and header.get('schema') == 'synapse-lie.cuda-bench.v1':
+        return read_cuda_result(path)
     rows=[json.loads(x) for x in Path(path).read_text().splitlines()]
     if rows and rows[0].get('schema')=='synapse-lie.state-bench.v1':
         return read_state_result(path,rows)
@@ -73,6 +81,8 @@ def read_result(path):
 
 
 def compare(a,b):
+    if 'cuda' in (a['identity']['suite'], b['identity']['suite']):
+        raise ValueError('CUDA v1 lacks checkpoint/build qualification identity; automatic performance ranking is unavailable')
     if a['identity']['suite']=='state' or b['identity']['suite']=='state':
         raise ValueError('state qualification uses paired exact frontiers, not performance ranking')
     if a['identity']['suite']=='core' or b['identity']['suite']=='core':
@@ -98,6 +108,8 @@ def compare(a,b):
 
 
 def export(result,out,label,reference=None,reference_label='Gufo reference'):
+    if result['identity']['suite']=='cuda':
+        return export_cuda(result,out,label,reference)
     if result['identity']['suite']=='core':
         return export_core(result,out,label,reference,reference_label)
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
@@ -278,12 +290,225 @@ def export_core(result,out,label,reference,reference_label):
     return summary
 
 
+# CUDA v1 deliberately lacks a checkpoint/build/synthetic identity. Keep that
+# limitation visible in every artifact; raw statistics do not qualify a model.
+CUDA_SCOPE = 'Unclassified CUDA input; model identity and qualification not recorded'
+CUDA_SCHEMA = 'synapse-lie.cuda-bench.v1'
+CUDA_MAX_REPORT_BYTES = 128 * 1024**2
+
+
+def cuda_int(value, low=0, high=2**64-1):
+    if type(value) is not int or not low <= value <= high:
+        raise ValueError('invalid CUDA integer/count/timestamp')
+    return value
+
+
+def cuda_finite(value):
+    if type(value) not in (int, float):
+        raise ValueError('invalid CUDA numeric setting')
+    try:
+        if math.isfinite(value):
+            return value
+    except OverflowError:
+        pass
+    raise ValueError('nonfinite CUDA numeric setting')
+
+
+def cuda_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError('duplicate CUDA JSON key')
+        result[key] = value
+    return result
+
+
+def cuda_invalid_constant(_):
+    raise ValueError('nonfinite CUDA JSON constant')
+
+
+def read_cuda_result(path):
+    with Path(path).open('rb') as f:
+        raw = f.read(CUDA_MAX_REPORT_BYTES + 1)
+    if len(raw) > CUDA_MAX_REPORT_BYTES:
+        raise ValueError('CUDA report input exceeds 128 MiB')
+    try:
+        rows = [json.loads(x, object_pairs_hook=cuda_object,
+                           parse_constant=cuda_invalid_constant) for x in raw.splitlines()]
+        if not rows or any(type(r) is not dict for r in rows):
+            raise ValueError('invalid CUDA record')
+        runs = []
+        offset = 0
+        while offset < len(rows):
+            plan = rows[offset]
+            if plan['event'] != 'plan' or plan['schema'] != CUDA_SCHEMA or plan['engine'] != 'lie-owned-cuda':
+                raise ValueError('invalid CUDA plan identity')
+            if plan['metadata_only'] is not False:
+                raise ValueError('metadata-only plan is not a completed benchmark')
+            users = cuda_int(plan['concurrency'], 1, 8)
+            count = cuda_int(plan['prompt_tokens'], 1, 1048576)
+            limit = cuda_int(plan['output_limit'], 1, 4096)
+            capacity = cuda_int(plan['context'], 1, 1048576)
+            cuda_int(plan['chunk'], 1, count)
+            if count + limit > capacity or type(plan['kv_bits']) is not int or plan['kv_bits'] not in (8, 16):
+                raise ValueError('invalid CUDA context/KV configuration')
+            for k in ('weights_bytes', 'loading_peak_device_bytes', 'loading_staging_bytes',
+                      'session_device_bytes', 'session_pinned_bytes', 'session_host_bytes',
+                      'accounted_bytes', 'memory_budget_bytes'):
+                cuda_int(plan[k], 1)
+            minimum = max(plan['weights_bytes'], plan['loading_peak_device_bytes']) + plan['loading_staging_bytes'] + users * sum(plan[k] for k in ('session_device_bytes', 'session_pinned_bytes', 'session_host_bytes'))
+            if plan['accounted_bytes'] < minimum or plan['accounted_bytes'] > plan['memory_budget_bytes']:
+                raise ValueError('unadmitted CUDA memory plan')
+            block = rows[offset:offset + users + 4]
+            if [r.get('event') for r in block] != ['plan', 'input', 'run'] + ['request'] * users + ['complete']:
+                raise ValueError('incomplete/reordered CUDA run; no partial averaging')
+            if block[-1] != {'event': 'complete', 'exit_code': 0} or type(block[-1]['exit_code']) is not int:
+                raise ValueError('failed CUDA completion')
+            inp, timing = block[1:3]
+            if type(inp['ids']) is not list or len(inp['ids']) != count:
+                raise ValueError('CUDA physical input count')
+            for token in inp['ids']:
+                cuda_int(token, 0, 2147483647)
+            packed = b''.join(i.to_bytes(4, 'little') for i in inp['ids'])
+            if cuda_int(timing['status']) != 0 or timing['mode'] != 'ar' or type(timing['ignore_eos']) is not bool:
+                raise ValueError('failed/unsupported CUDA run')
+            cuda_int(timing['seed'])
+            cuda_int(timing['top_k'], 0, 2**32-1)
+            cuda_finite(timing['temperature'])
+            if not 0 <= cuda_finite(timing['top_p']) <= 1:
+                raise ValueError('invalid CUDA top-p')
+            for k in ('load_ns', 'setup_ns', 'generation_ns'):
+                cuda_int(timing[k], 1)
+            requests = []
+            for index, row in enumerate(block[3:-1]):
+                if cuda_int(row['request']) != index or cuda_int(row['prompt_tokens']) != count or cuda_int(row['outcome']) != 0:
+                    raise ValueError('CUDA request identity/count/outcome mismatch')
+                emitted = cuda_int(row['outputs'], 0, limit)
+                finish = cuda_int(row['finish'], 1, 2)
+                if (finish == 2 and emitted != limit) or (finish == 1 and (emitted >= limit or timing['ignore_eos'])):
+                    raise ValueError('CUDA output budget/stop mismatch')
+                windows = emitted - 1 if finish == 2 else emitted
+                if cuda_int(row['decode_windows']) != windows or cuda_int(row['position']) != count + windows:
+                    raise ValueError('CUDA accepted-input frontier mismatch')
+                if type(row['ids']) is not list or type(row['token_ns']) is not list or len(row['ids']) != emitted or len(row['token_ns']) != emitted:
+                    raise ValueError('CUDA confirmed output count')
+                for token in row['ids']:
+                    cuda_int(token, 0, 2147483647)
+                for k in ('prefill_to_sample_ns', 'ttft_ns', 'last_output_ns', 'end_ns'):
+                    cuda_int(row[k])
+                if not 0 < row['prefill_to_sample_ns'] <= row['end_ns'] <= timing['generation_ns']:
+                    raise ValueError('CUDA prefill/completion timing bound')
+                for at in row['token_ns']:
+                    cuda_int(at, 1, row['end_ns'])
+                if emitted:
+                    if not row['prefill_to_sample_ns'] <= row['ttft_ns'] == row['token_ns'][0] <= row['last_output_ns'] == row['token_ns'][-1] <= row['end_ns']:
+                        raise ValueError('CUDA token timing bounds')
+                    if any(a >= b for a, b in zip(row['token_ns'], row['token_ns'][1:])):
+                        raise ValueError('CUDA token times must increase')
+                elif row['ttft_ns'] or row['last_output_ns']:
+                    raise ValueError('CUDA empty output has token timing')
+                interval = row['last_output_ns'] - row['ttft_ns'] if emitted >= 2 else None
+                requests.append({**row, 'full_output_budget': emitted == limit,
+                                 'prefill_to_sample_tps': count * 1e9 / row['prefill_to_sample_ns'],
+                                 'inter_output_ns': interval,
+                                 'inter_output_tps': (emitted - 1) * 1e9 / interval if interval is not None else None,
+                                 'inter_token_ns': [b - a for a, b in zip(row['token_ns'], row['token_ns'][1:])]})
+            runs.append({'run': len(runs), 'plan': plan, 'input': inp,
+                         'physical_ids_sha256': hashlib.sha256(packed).hexdigest(),
+                         'timing': timing, 'requests': requests,
+                         'output_per_generation_wall_tps': sum(r['outputs'] for r in requests) * 1e9 / timing['generation_ns']})
+            if len(runs) > 128:
+                raise ValueError('CUDA report exceeds 128 runs')
+            offset += users + 4
+    except (KeyError, TypeError, IndexError, OverflowError) as exc:
+        raise ValueError('invalid CUDA record fields') from exc
+    return {'identity': {'schema': CUDA_SCHEMA, 'suite': 'cuda', 'scope': CUDA_SCOPE,
+                         'synthetic': None, 'repetitions': None, 'warmups': None},
+            'source': str(Path(path).resolve()), 'source_sha256': hashlib.sha256(raw).hexdigest(),
+            'runs': runs, 'aggregation': 'No repeat/warmup inference or sample averaging',
+            'timing_scope': 'Direct client; prefill includes sampling/readback/scheduling. Inter-output rate excludes first token. Generation-wall rate includes prefill; it is not decode throughput.'}
+
+
+def export_cuda(result, out, label, reference=None, plots=True):
+    if reference is not None:
+        raise ValueError('CUDA v1 lacks checkpoint/build qualification identity; automatic performance ranking is unavailable')
+    out = Path(out)
+    if out.exists():
+        raise ValueError('CUDA report output directory already exists; preserve prior artifacts')
+    # Validate plotting availability before creating any output artifacts.
+    if plots:
+        from importlib.util import find_spec
+        if find_spec('matplotlib') is None:
+            raise ModuleNotFoundError('Plot export requires installed matplotlib; use --no-plots for JSON/CSV')
+    out.mkdir(parents=True, exist_ok=False)
+    summary = {'primary': result, 'reference': None, 'comparison': None, 'label': label}
+    (out / 'summary.json').write_text(json.dumps(summary, indent=2, allow_nan=False) + '\n')
+    request_keys = ['request', 'prompt_tokens', 'outputs', 'full_output_budget', 'position', 'finish',
+                    'decode_windows', 'prefill_to_sample_ns', 'prefill_to_sample_tps', 'ttft_ns',
+                    'last_output_ns', 'end_ns', 'inter_output_ns', 'inter_output_tps']
+    with (out / 'summary.csv').open('x', newline='') as f:
+        w = csv.writer(f)
+        w.writerow(['label', 'scope', 'run', 'context', 'chunk', 'concurrency', 'kv_bits',
+                    'output_limit', 'physical_ids_sha256', *request_keys, 'output_ids', 'token_ns', 'inter_token_ns'])
+        for run in result['runs']:
+            plan = run['plan']
+            for row in run['requests']:
+                w.writerow([label, CUDA_SCOPE, run['run'], *[plan[k] for k in ('context', 'chunk', 'concurrency', 'kv_bits', 'output_limit')],
+                            run['physical_ids_sha256'], *[row[k] for k in request_keys],
+                            *[json.dumps(row[k]) for k in ('ids', 'token_ns', 'inter_token_ns')]])
+    with (out / 'runs.csv').open('x', newline='') as f:
+        w = csv.writer(f)
+        w.writerow(['label', 'scope', 'run', 'prompt_tokens', 'concurrency', 'accounted_bytes',
+                    'memory_budget_bytes', 'load_ns', 'setup_ns', 'generation_ns', 'output_tokens',
+                    'output_per_generation_wall_tps', 'seed', 'temperature', 'top_k', 'top_p', 'ignore_eos'])
+        for run in result['runs']:
+            w.writerow([label, CUDA_SCOPE, run['run'], *[run['plan'][k] for k in ('prompt_tokens', 'concurrency', 'accounted_bytes', 'memory_budget_bytes')],
+                        *[run['timing'][k] for k in ('load_ns', 'setup_ns', 'generation_ns')],
+                        sum(r['outputs'] for r in run['requests']), run['output_per_generation_wall_tps'],
+                        *[run['timing'][k] for k in ('seed', 'temperature', 'top_k', 'top_p', 'ignore_eos')]])
+    if plots:
+        os.environ['MPLCONFIGDIR'] = str(out / 'matplotlib-cache')
+        import matplotlib
+        matplotlib.use('Agg')
+        import matplotlib.pyplot as plt
+        fig, axes = plt.subplots(2, 2, figsize=(12, 8), layout='constrained')
+        for run in result['runs']:
+            name = f'run {run["run"]}, C{run["plan"]["concurrency"]}'
+            x = run['plan']['prompt_tokens']
+            for row in run['requests']:
+                for ax, value in [(axes[0, 0], row['prefill_to_sample_tps']),
+                                  (axes[0, 1], row['inter_output_tps']),
+                                  (axes[1, 0], row['ttft_ns'] / 1e9 if row['outputs'] else None)]:
+                    if value is not None:
+                        ax.scatter([x], [value], marker=('o', 's', '^', 'D', 'v', 'P', 'X', '*')[row['request']], facecolors='none', edgecolors=f'C{(run["run"] + row["request"]) % 10}', linewidths=1.4, s=55, label=name + f' request {row["request"]}')
+            axes[1, 1].scatter([x], [run['output_per_generation_wall_tps']], label=name)
+        labels = ['Prefill to sample tokens/s\n(includes host work)', 'Inter-output tokens/s\n(first token excluded)',
+                  'Direct-client TTFT (seconds)\n(emitting requests)', 'Output tokens/s over generation wall\n(includes prefill)']
+        for ax, ylabel in zip(axes.flat, labels):
+            ax.set_xlabel('Physical prompt tokens'); ax.set_ylabel(ylabel); ax.grid(alpha=.25)
+            sizes = sorted({r['plan']['prompt_tokens'] for r in result['runs']})
+            if len(sizes) <= 12:
+                ax.set_xticks(sizes)
+            if len(result['runs']) <= 4 and sum(len(r['requests']) for r in result['runs']) <= 12 and ax.collections:
+                ax.legend(fontsize=7)
+        fig.suptitle(f'{label}\n{CUDA_SCOPE}\nIndividual observations; no inferred warmups, repeats or speedup')
+        fig.savefig(out / 'benchmark.svg'); fig.savefig(out / 'benchmark.png', dpi=160); plt.close(fig)
+    return summary
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('input');parser.add_argument('--output',required=True);parser.add_argument('--label',default='LIE');parser.add_argument('--compare');parser.add_argument('--reference-label',default='Gufo reference')
+    parser.add_argument('--no-plots',action='store_true',help='CUDA JSON/CSV export without optional matplotlib')
     args=parser.parse_args()
     result=read_result(args.input);reference=read_result(args.compare) if args.compare else None
-    export(result,args.output,args.label,reference,args.reference_label)
-    print(json.dumps({'output':str(Path(args.output).resolve()),'artifacts':['summary.json','summary.csv','benchmark.svg','benchmark.png']}))
+    if result['identity']['suite']=='cuda':
+        export_cuda(result,args.output,args.label,reference,plots=not args.no_plots)
+        artifacts=['summary.json','summary.csv','runs.csv']+([] if args.no_plots else ['benchmark.svg','benchmark.png'])
+    else:
+        if args.no_plots:parser.error('--no-plots currently applies only to CUDA records')
+        export(result,args.output,args.label,reference,args.reference_label)
+        artifacts=['summary.json','summary.csv','benchmark.svg','benchmark.png']
+    print(json.dumps({'output':str(Path(args.output).resolve()),'artifacts':artifacts}))
 
 if __name__=='__main__':main()

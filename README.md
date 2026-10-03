@@ -14,6 +14,12 @@ synthetic GPU and memcheck checks, with test assertions preserved. An original
 still awaits the prepared exclusive service window. See the
 [Release/reference receipt](docs/benchmarks/2026-10-03/dgx-release-reference/verification.json).
 
+The [benchmark reporter](docs/CUDA-BENCH.md#offline-reports-and-figures) now reads
+CUDA JSONL and exports complete per-request/per-run CSV, JSON and optional
+SVG/PNG figures. It distinguishes prefill-to-sample, inter-output and total
+generation-wall rates. Raw observations retain their provenance limits;
+automatic model ranking requires identity metadata absent from CUDA v1.
+
 The [shared C17 generation controller](docs/GENERATION.md) now connects chunked
 prefill, position-keyed sampling and output credits to the asynchronous CUDA
 session. Two requests share one I/O worker with independent cancellation and

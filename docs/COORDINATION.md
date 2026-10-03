@@ -1,5 +1,23 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark offline-report checks — 2026-10-03
+
+No inter-thread communication or ACK is needed for the exclusive `.158`
+assignment. Eight native CPU/build/report arms use the own lease and fresh
+observations: seven pass; protocol configuration fails on missing libuv metadata.
+No installation follows. The final reporter test has 12 passing cases and one
+Matplotlib skip. An existing qualified ASan/UBSan CPU-stub client supplies new
+JSONL for parser/export integration; prior synthetic GPU records supply the
+separate example. There is no new GPU computation, original payload access or
+service action. Optional figures are rendered locally from collected data.
+
+Postflight at **2026-10-03 03:14:21.478639984 UTC** verifies all 16 owned identities
+absent, the same lease free, two 594-file capsules unchanged and 51 collected
+files by hash. Reference and model identities match the previous checkpoint.
+The pending approval for stopping/restoring the pinned reference has not been
+inferred from silence. See the
+[report receipt](benchmarks/2026-10-03/dgx-cuda-report/verification.json).
+
 ## Dedicated Spark Release/reference preparation — 2026-10-03
 
 The owner confirms `.158` is dedicated exclusively to this worktree. No main/Q2

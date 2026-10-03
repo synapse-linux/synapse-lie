@@ -1,5 +1,44 @@
 # Isolated OpenAI reactive API increment
 
+## CUDA raw reports and offline figures — 2026-10-03
+
+The shared Python report tool now reads CUDA-v1 JSONL separately from the older
+schemas. It validates completed ordered runs, physical input/output counts,
+accepted frontiers, finite settings, timing bounds and budget admission. It
+exports exact per-request/per-run CSV and JSON, with optional SVG/PNG scatter
+figures. Prefill-to-sample, inter-output and generation-wall rates stay distinct;
+no warmups/repetitions or averaging are inferred. Zero/one-output EOS has no
+inter-output rate. Existing report directories and unqualified comparisons fail.
+
+On `.158`, the focused CTest passes **12 Python cases, with one optional plot
+case skipped** because Matplotlib is unavailable. Data fixtures also cover the
+existing simplified/core/state reader dispatch. A previously qualified ASan/
+UBSan CPU-stub client runs successfully with leak detection, and its emitted
+C1/C2 records export through the new reader. Historical synthetic GPU records
+also export natively. No original payload or new GPU computation occurs.
+
+Figures are rendered and visually inspected locally from the collected GPU
+fixture records; their CSV values are byte-identical to native output. The
+final local styling fixes integer prompt ticks, labels and visible marker
+outlines. All parser/metrics/dispatch functions retain the native-tested ASTs.
+The figures explicitly say **NOT MODEL PERFORMANCE**, and CUDA-v1's missing
+checkpoint/build/synthetic identity is visible in every artifact. Qualified
+model comparisons still require a richer campaign identity.
+
+The [receipt](benchmarks/2026-10-03/dgx-cuda-report/verification.json) retains
+**eight native arms: seven pass and one protocol configure fails on unavailable
+libuv metadata**. No dependency is installed. The initial controller assumption
+about a prebuilt legacy fixture and two superseded visual drafts are also
+preserved. At **2026-10-03 03:14:21.478639984 UTC**, all 16 owned identities are
+absent, the same lease is free, both 594-file capsules are unchanged and 51
+collected files verify. GPU/platform peaks are 45/47.7 C and minimum
+MemAvailable is 14315552768 bytes. Reference/model identities remain unchanged.
+
+Next: actual full-model LIE qualification once the existing service-window
+approval arrives, then measured optimization, repeated workloads and qualified
+comparison metadata. The port, HTTP integration, MTP, vision, batching, prefix
+state and long-context gates remain incomplete.
+
 ## Optimized CUDA client and original AR reference — 2026-10-03
 
 The separate `dgx-spark-cuda-release` preset retains optimized production C17

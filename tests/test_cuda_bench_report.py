@@ -1,0 +1,229 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Fabricated timing/JSON fixtures only: no model, GPU, HTTP or performance run."""
+import copy
+import csv
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import runpy
+import subprocess
+import sys
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+
+SOURCE = Path(__file__).resolve().parents[1] / 'tools/bench-report.py'
+REPORT = runpy.run_path(str(SOURCE))
+
+
+def fixture(users=1, emitted=3, stop=False):
+    plan = dict(event='plan', schema='synapse-lie.cuda-bench.v1', engine='lie-owned-cuda',
+                prompt_tokens=4, output_limit=3, context=64, chunk=4, concurrency=users,
+                kv_bits=8, weights_bytes=100, loading_peak_device_bytes=100, loading_staging_bytes=20,
+                session_device_bytes=30, session_pinned_bytes=10, session_host_bytes=10,
+                accounted_bytes=1000, memory_budget_bytes=1024, metadata_only=False)
+    timing = dict(event='run', status=0, mode='ar', seed=2**64-1, temperature=0, top_k=20,
+                  top_p=.95, ignore_eos=False, load_ns=5_000_000_000, setup_ns=500_000_000,
+                  generation_ns=4_000_000_000)
+    requests = []
+    for i in range(users):
+        windows = emitted if stop else emitted - 1
+        times = [1_000_000_000 * (n + 1) + i * 100_000_000 for n in range(emitted)]
+        requests.append(dict(event='request', request=i, prompt_tokens=4, outputs=emitted,
+                             position=4 + windows, finish=1 if stop else 2, outcome=0,
+                             decode_windows=windows, prefill_to_sample_ns=1_000_000_000,
+                             ttft_ns=times[0] if times else 0, last_output_ns=times[-1] if times else 0,
+                             end_ns=3_500_000_000, ids=list(range(emitted)), token_ns=times))
+    return [plan, dict(event='input', ids=[1, 2, 3, 4]), timing, *requests, dict(event='complete', exit_code=0)]
+
+
+class CudaReport(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix='lie-cuda-report-')
+        self.root = Path(self.temp.name)
+        self.path = self.root / 'input.jsonl'
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def read(self, rows):
+        self.path.write_text(''.join(json.dumps(r) + '\n' for r in rows))
+        return REPORT['read_result'](self.path)
+
+    def test_exact_metrics_and_no_inferred_identity(self):
+        r = self.read(fixture(2));run = r['runs'][0]
+        self.assertIsNone(r['identity']['synthetic'])
+        self.assertIsNone(r['identity']['warmups']);self.assertIsNone(r['identity']['repetitions'])
+        self.assertEqual(run['physical_ids_sha256'], hashlib.sha256(b''.join(i.to_bytes(4, 'little') for i in [1, 2, 3, 4])).hexdigest())
+        self.assertEqual(r['source_sha256'], hashlib.sha256(self.path.read_bytes()).hexdigest())
+        self.assertEqual(run['output_per_generation_wall_tps'], 1.5)  # 6 / 4s, not sum of per-request rates.
+        self.assertEqual(run['requests'][0]['prefill_to_sample_tps'], 4)
+        self.assertEqual(run['requests'][0]['inter_output_tps'], 1)  # 2 / 2s, first output excluded.
+        self.assertEqual(run['requests'][0]['inter_token_ns'], [1_000_000_000, 1_000_000_000])
+        self.assertEqual(run['requests'][1]['ttft_ns'], 1_100_000_000)
+        self.assertEqual(run['timing']['seed'], 2**64-1)
+
+    def test_stop_zero_and_one_output_have_no_decode_rate(self):
+        for n in (0, 1):
+            r = self.read(fixture(emitted=n, stop=True))['runs'][0]['requests'][0]
+            self.assertIsNone(r['inter_output_tps']);self.assertIsNone(r['inter_output_ns'])
+            self.assertFalse(r['full_output_budget']);self.assertEqual(r['decode_windows'], n)
+            self.assertEqual(r['position'], 4 + n)
+
+    def test_concatenated_runs_kept_separate(self):
+        rows = fixture() + fixture(2)
+        r = self.read(rows)
+        self.assertEqual([x['run'] for x in r['runs']], [0, 1])
+        self.assertEqual([x['plan']['concurrency'] for x in r['runs']], [1, 2])
+        self.assertEqual(len(r['runs'][0]['requests']), 1)
+        self.assertEqual(len(r['runs'][1]['requests']), 2)
+
+    def test_failures_missing_reordered_or_duplicate_records_refused(self):
+        base = fixture(2)
+        cases = [base[:-1], base[:1], base[:-2] + base[-1:], base + base[:-1],
+                 [base[0], base[2], base[1], *base[3:]], base[:-1] + [base[-2], base[-1]],
+                 base[:-1] + [dict(event='complete', exit_code=1)],
+                 base[:-1] + [dict(event='complete', exit_code=False)]]
+        for rows in cases:
+            with self.subTest(events=[x['event'] for x in rows]):
+                with self.assertRaises(ValueError):self.read(rows)
+
+    def test_corrupt_settings_counts_frontiers_and_times_refused(self):
+        changes = [
+            (0, 'metadata_only', True), (0, 'metadata_only', 0), (0, 'concurrency', True),
+            (0, 'concurrency', 9), (0, 'prompt_tokens', 0), (0, 'output_limit', 4097),
+            (0, 'context', 6), (0, 'chunk', 5), (0, 'kv_bits', 4),
+            (0, 'memory_budget_bytes', 999), (0, 'accounted_bytes', 1),
+            (1, 'ids', [True, 2, 3, 4]), (1, 'ids', [1, 2, 3]), (1, 'ids', [1, 2, 3, 2**31]),
+            (2, 'status', 3), (2, 'status', False), (2, 'mode', 'mtp'), (2, 'ignore_eos', 0),
+            (2, 'seed', 2**64), (2, 'top_k', -1), (2, 'temperature', float('nan')),
+            (2, 'top_p', float('inf')), (2, 'top_p', 1.1), (2, 'load_ns', 0),
+            (2, 'generation_ns', 3_000_000_000),
+            (3, 'request', 1), (3, 'prompt_tokens', 3), (3, 'outputs', 2),
+            (3, 'outcome', 1), (3, 'finish', 3), (3, 'finish', 1), (3, 'position', 7),
+            (3, 'decode_windows', 3), (3, 'ids', [0, -1, 2]),
+            (3, 'prefill_to_sample_ns', 0), (3, 'prefill_to_sample_ns', 2_000_000_000),
+            (3, 'ttft_ns', 999), (3, 'last_output_ns', 4_000_000_000),
+            (3, 'end_ns', 2_000_000_000), (3, 'token_ns', [1_000_000_000, 1_000_000_000, 3_000_000_000]),
+            (3, 'token_ns', [1_000_000_000, 3_000_000_000, 2_000_000_000]),
+            (3, 'token_ns', [1_000_000_000, 2_000_000_000]), (3, 'token_ns', 'bad')]
+        for index, key, value in changes:
+            with self.subTest(index=index, key=key, value=value):
+                rows = fixture();rows[index][key] = value
+                with self.assertRaises(ValueError):self.read(rows)
+        for key in ('ids', 'position', 'end_ns'):
+            rows = fixture();del rows[3][key]
+            with self.assertRaises(ValueError):self.read(rows)
+
+    def test_nonemitting_eos_and_ignore_eos_consistency(self):
+        rows = fixture(emitted=0, stop=True);rows[3]['ttft_ns'] = 1
+        with self.assertRaises(ValueError):self.read(rows)
+        rows = fixture(emitted=1, stop=True);rows[2]['ignore_eos'] = True
+        with self.assertRaises(ValueError):self.read(rows)
+
+    def test_duplicate_json_keys_and_numeric_limits(self):
+        self.read(fixture())
+        text = self.path.read_text().replace('"status": 0', '"status": 1, "status": 0')
+        self.path.write_text(text)
+        with self.assertRaisesRegex(ValueError, 'duplicate'):REPORT['read_result'](self.path)
+        rows = fixture();rows[2]['temperature'] = 10**500
+        with self.assertRaises(ValueError):self.read(rows)
+        rows = fixture();rows[3]['end_ns'] = 2**64
+        with self.assertRaises(ValueError):self.read(rows)
+        with self.assertRaises(ValueError):self.read(fixture() * 129)
+
+    def test_csv_preserves_every_request_and_raw_values(self):
+        data = self.read(fixture() + fixture(2));out = self.root / 'report with spaces'
+        REPORT['export_cuda'](data, out, 'CPU fabricated metrics', plots=False)
+        summary = json.loads((out / 'summary.json').read_text())
+        self.assertEqual(summary['primary'], data);self.assertIsNone(summary['comparison'])
+        with (out / 'summary.csv').open() as f:requests = list(csv.DictReader(f))
+        with (out / 'runs.csv').open() as f:runs = list(csv.DictReader(f))
+        self.assertEqual(len(requests), 3);self.assertEqual(len(runs), 2)
+        self.assertEqual([r['run'] for r in requests], ['0', '1', '1'])
+        self.assertEqual(json.loads(requests[0]['output_ids']), [0, 1, 2])
+        self.assertEqual(float(requests[0]['inter_output_tps']), 1)
+        self.assertEqual(int(requests[0]['prefill_to_sample_ns']), 1_000_000_000)
+        self.assertEqual(int(runs[1]['generation_ns']), 4_000_000_000)
+        self.assertEqual(runs[0]['seed'], str(2**64-1))
+        self.assertTrue(all('Unclassified' in r['scope'] for r in requests + runs))
+        before = (out / 'summary.json').read_bytes()
+        with self.assertRaises(ValueError):REPORT['export_cuda'](data, out, 'overwrite', plots=False)
+        self.assertEqual((out / 'summary.json').read_bytes(), before)
+
+    def test_unqualified_comparison_rejected_before_export(self):
+        data = self.read(fixture());out = self.root / 'not-created'
+        for other in (data, {'identity': {'suite': 'core'}}):
+            with self.assertRaises(ValueError):REPORT['compare'](data, other)
+            with self.assertRaises(ValueError):REPORT['compare'](other, data)
+        with self.assertRaises(ValueError):REPORT['export_cuda'](data, out, 'fixture', data, plots=False)
+        self.assertFalse(out.exists())
+
+    def test_cli_tables_need_no_matplotlib(self):
+        self.read(fixture());out = self.root / 'cli csv'
+        r = subprocess.run([sys.executable, '-B', str(SOURCE), str(self.path), '--output', str(out), '--no-plots'], capture_output=True, text=True, timeout=10)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(json.loads(r.stdout)['artifacts'], ['summary.json', 'summary.csv', 'runs.csv'])
+        self.assertFalse((out / 'benchmark.png').exists())
+
+    def test_existing_simplified_schema_dispatch_and_comparison(self):
+        packed = b''.join(i.to_bytes(4, 'little') for i in [1, 2, 3, 4])
+        identity = dict(event='identity', schema='synapse-lie.bench.v1', suite='single',
+                        synthetic=True, output_limit=2, warmups=0, repetitions=1)
+        inp = dict(event='input', point=0, depth=0, users=1, context_capacity=64,
+                   prompt_tokens=4, physical_ids=[1, 2, 3, 4], physical_ids_sha256=hashlib.sha256(packed).hexdigest())
+        sample = dict(event='sample', point=0, rep=0, warmup=0, depth=0, users=1,
+                      prompt_tokens=4, cache_tokens=0, prefill_tokens_per_user=4,
+                      output_tokens=2, output_tokens_per_user=2, output_ids=[4, 5],
+                      full_output_budget=1, stop=0, finite_frontiers=1, identical_input_peers_verified=1,
+                      prefill_ns=100_000_000, decode_ns=200_000_000, prefill_tps=40, decode_tps=10,
+                      prefill_logits_sha256='0'*64, decode_logits_sha256='1'*64)
+        result = self.read([identity, inp, sample, dict(event='complete', exit_code=0)])
+        self.assertEqual(result['identity']['suite'], 'single')
+        self.assertEqual(result['configurations'][0]['prefill_tps']['all'], [40])
+        self.assertTrue(REPORT['compare'](result, result)[0]['eligible'])
+
+    def test_existing_core_and_state_schema_dispatch(self):
+        packed = b''.join(i.to_bytes(4, 'little') for i in [1, 2, 3, 4])
+        identity = dict(event='identity', schema='synapse-lie.core-bench.v1', suite='core',
+                        execution='shared-reactive-core', users=1, synthetic=True,
+                        output_limit=2, warmups=0, repetitions=1, context_capacity=64,
+                        prefill_chunk=4, input_kind='physical-tokens')
+        inp = dict(event='input', physical_ids=[1, 2, 3, 4], prompt_tokens=4,
+                   physical_ids_sha256=hashlib.sha256(packed).hexdigest())
+        sample = dict(event='sample', rep=0, users=1, warmup=0, wall_ns=1_000_000_000,
+                      output_tokens=2, output_per_total_wall_tps=2,
+                      decode_batches=0, decode_batch_rows=0, decode_single_calls=2)
+        job = dict(event='job', rep=0, user=0, warmup=0, prompt_tokens=4, prefill_tokens=4,
+                   output_tokens=2, output_bytes=2, prefill_ns=100_000_000, decode_ns=200_000_000,
+                   prefill_calls=1, decode_calls=2, total_ns=400_000_000, output_ids=[4, 5],
+                   finish='length', first_token_ns=200_000_000)
+        result = self.read([identity, inp, sample, job, dict(event='complete', exit_code=0)])
+        self.assertEqual(result['identity']['suite'], 'core')
+        self.assertEqual(result['configurations'][0]['job_prefill_tps']['median'], 40)
+        rows = [dict(event='identity', schema='synapse-lie.state-bench.v1', suite='state', state_abi=1),
+                dict(event='input', checkpoint_tokens=4, prompt_tokens=4, context=64, chunk=4),
+                dict(event='capture', retained_bytes=128, sections=1, capture_ns=1)]
+        rows += [dict(event='pair', pair=i, exact_logits_and_tokens=1, reused_tokens=4, new_tokens=0,
+                      decode_calls=2, output_ids=[4, 5], full_logits_sha256='0'*64,
+                      fresh_prefill_ns=10, restore_ns=1, tail_prefill_ns=0) for i in range(3)]
+        rows += [dict(event='complete', exit_code=0)]
+        self.assertEqual(self.read(rows)['identity']['suite'], 'state')
+
+    @unittest.skipUnless(importlib.util.find_spec('matplotlib'), 'optional matplotlib unavailable')
+    def test_actual_svg_and_png_and_dispatch(self):
+        data = self.read(fixture() + fixture(2) + fixture(emitted=0, stop=True))
+        out = self.root / 'scientific figures'
+        REPORT['export'](data, out, 'CPU fabricated metrics — NOT INFERENCE')
+        self.assertEqual((out / 'benchmark.png').read_bytes()[:8], b'\x89PNG\r\n\x1a\n')
+        svg = ET.parse(out / 'benchmark.svg').getroot()
+        self.assertTrue(svg.tag.endswith('svg'))
+        text = (out / 'benchmark.svg').read_text()
+        for marker in ('NOT INFERENCE', 'Unclassified', 'Direct-client TTFT', 'Inter-output', 'includes prefill'):
+            self.assertIn(marker, text)
+
+
+if __name__ == '__main__':
+    unittest.main()
