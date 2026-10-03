@@ -1,5 +1,17 @@
 # DS4 / synapse-lie coordination
 
+## HC decode fusion window — 2026-10-03
+
+The dedicated .158 assignment and existing pinned-container stop/restore
+authorization admit41 native build/test arms and the original8K/C1 resident
+comparison/profile. All44 qualification receipts and the model-window controller
+exit0. TensorFold is restored healthy/idle, PID305016/start71482305, with full
+configuration/image/canonical mounts unchanged. At1791018663642559841 ns,
+postflight verifies90 recorded identities absent, both immutable capsules,
+the same lease free and220 collected files by hash. GPU/platform peaks67/76.5 C.
+No host tuning, dependency installation, .157 action, publication or inter-thread
+ACK. Performance acceptance remains open; see [results](DGX-HC-FUSION.md).
+
 ## HC writeback window — 2026-10-03
 
 The dedicated .158 assignment and existing pinned-container stop/restore

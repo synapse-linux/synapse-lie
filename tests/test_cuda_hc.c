@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 /* GPU operators on synthetic activations, optional original HC weights. */
-#include "lie/cuda_hc.h"
+#include "../src/cuda_hc_internal.h"
 #include "lie/qwen_hc_weights.h"
 #include <cuda_runtime_api.h>
 #include <math.h>
@@ -56,6 +56,26 @@ static lie_cuda_hc_sizes layout(const lie_cuda_hc_args *a) { lie_cuda_hc_sizes s
 static void allocate(lie_cuda_hc_args *a) { lie_cuda_hc_sizes s=layout(a);for (unsigned i=0;i<LIE_HC_BUFFER_COUNT;++i) a->buffers[i]=device(s.bytes[i]); }
 static void release(lie_cuda_hc_args *a) { for (unsigned i=0;i<LIE_HC_BUFFER_COUNT;++i) drop(a->buffers[i]); }
 static void submit(lie_cuda_hc_args *a) { lie_error e={0};ok(lie_cuda_hc_enqueue(a,&e),&e); }
+static void separate(lie_cuda_hc_args *a) {
+    lie_error e={0};lie_cuda_hc_sizes s=layout(a);lie_cuda_qmm_args down,up;lie_cuda_hc_projections(a,&down,&up);
+    ok(lie_cuda_hc_norm(a,&e),&e);
+    ok(a->prefill?lie_cuda_qmm_enqueue_summed(&down,&e):lie_cuda_qmm_partials_enqueue(&down,s.down_parts,&e),&e);
+    ok(lie_cuda_hc_act(a,s.down_parts,&e),&e);ok(lie_cuda_qmm_enqueue_summed(&up,&e),&e);ok(lie_cuda_hc_mix(a,&e),&e);
+}
+static void compare_separate(lie_cuda_hc_args *a) {
+    lie_cuda_hc_sizes s=layout(a);void *out[LIE_HC_BUFFER_COUNT]={0};
+    for (unsigned i=LIE_HC_NORMED;i<LIE_HC_DOWN_WORDS;++i) if (s.bytes[i]) out[i]=readback(a->buffers[i],s.bytes[i]);
+    separate(a);CUDA(cudaStreamSynchronize(a->stream));
+    for (unsigned i=LIE_HC_NORMED;i<LIE_HC_DOWN_WORDS;++i) if (s.bytes[i]) {
+        void *actual=readback(a->buffers[i],s.bytes[i]);CHECK(!memcmp(actual,out[i],s.bytes[i]));free(actual);
+    }
+    lie_error e={0};lie_cuda_span guard=device(4);uint32_t clear=0;upload(guard,&clear,4);
+    ok(lie_cuda_hc_guard_enqueue(a,guard,&e),&e);CUDA(cudaStreamSynchronize(a->stream));
+    for (unsigned i=LIE_HC_NORMED;i<LIE_HC_DOWN_WORDS;++i) if (s.bytes[i]) {
+        void *actual=readback(a->buffers[i],s.bytes[i]);CHECK(!memcmp(actual,out[i],s.bytes[i]));free(actual);free(out[i]);
+    }
+    drop(guard);
+}
 static void envelope_check(lie_cuda_span values,lie_cuda_span envelope) {
     size_t n=values.bytes/4;float *x=readback(values,values.bytes);double *y=readback(envelope,n*16);
     for (size_t i=0;i<n;++i) {
@@ -181,8 +201,8 @@ static void chunks(lie_cuda_hc_args *a) {
 int main(int argc,char **argv) {
     CHECK((argc==4 || argc==5) && (!strcmp(argv[1],"decode") || !strcmp(argv[1],"prefill") || !strcmp(argv[1],"writeback")));
     unsigned only_writeback=!strcmp(argv[1],"writeback");CHECK(!only_writeback || argc==4);
-    unsigned rows=0;const unsigned allowed[]={1,7,17,33,129,257,2048};
-    for (unsigned i=0;i<(only_writeback?7u:4u);++i) { char v[8];snprintf(v,sizeof(v),"%u",allowed[i]);if (!strcmp(argv[2],v)) rows=allowed[i]; }CHECK(rows);
+    unsigned rows=0;const unsigned allowed[]={1,7,16,17,33,129,257,2048};
+    for (unsigned i=0;i<(only_writeback?8u:5u);++i) { char v[8];snprintf(v,sizeof(v),"%u",allowed[i]);if (!strcmp(argv[2],v)) rows=allowed[i]; }CHECK(rows);
     unsigned geometry=0;
     if (argc==5) { if (!strcmp(argv[3],"attn") || !strcmp(argv[3],"mlp")) geometry=1;else if (!strcmp(argv[3],"mixer")) geometry=2; }
     else { if (!strcmp(argv[3],"model")) geometry=1;else if (!strcmp(argv[3],"mixer")) geometry=2;else if (!strcmp(argv[3],"small")) geometry=3;else if (!strcmp(argv[3],"wide")) geometry=4; }
@@ -216,6 +236,7 @@ int main(int argc,char **argv) {
     CUDA(cudaStreamSynchronize(stream));void *immutable[LIE_HC_BUFFER_COUNT]={0};
     for (unsigned i=0;i<LIE_HC_BUFFER_COUNT;++i) if (i<=LIE_HC_SCALE || i>=LIE_HC_DOWN_WORDS) immutable[i]=readback(a.buffers[i],s.bytes[i]);
     submit(&a);CUDA(cudaStreamSynchronize(stream));
+    compare_separate(&a);
     sum_check(a.buffers[LIE_HC_H],a.buffers[LIE_HC_PSS],rows,a.dims,a.streams,1,stream);
     unsigned ids[]={LIE_HC_NORMED,LIE_HC_ACT,LIE_HC_MIXED},sums[]={LIE_HC_NORM_SUMS,LIE_HC_ACT_SUMS,LIE_HC_MIX_SUMS};
     unsigned dims[]={a.dims*a.streams,a.low,a.dims};
@@ -235,7 +256,7 @@ int main(int argc,char **argv) {
     uint16_t *mixed=readback(a.buffers[LIE_HC_MIXED],s.bytes[LIE_HC_MIXED]);double amplitude=0;
     for (size_t i=0;i<s.bytes[LIE_HC_MIXED]/2;++i) { CHECK(isfinite(f32(mixed[i])));if (fabs(f32(mixed[i]))>amplitude) amplitude=fabs(f32(mixed[i])); }free(mixed);CHECK(amplitude>0);
     writebacks(rows,a.dims,a.streams,stream);CHECK(max_amplitude>0);
-    printf("{\"scope\":\"%s\",\"geometry\":\"%s\",\"rows\":%u,\"prefill\":%u,\"down_parts\":%u,\"fp64_max_bound_ratio\":%.9g,\"bf16_max_steps\":%u,\"max_observed_abs\":%.9g,\"mixed_max_abs\":%.9g,\"norm_mode\":%u,\"calibration_bytes\":%llu,\"calibration_median\":%.9g,\"calibration_lower\":%.9g,\"calibration_upper\":%.9g,\"payload_bytes\":%llu,\"writeback_cases\":6,\"inplace_exact\":true,\"chunk_exact\":true,\"graph_exact\":true,\"inputs_immutable\":true}\n",weights?"original-hc-synthetic-activations":"synthetic-hc-operators",argv[3],rows,a.prefill,s.down_parts,max_envelope,max_bf16_steps,max_amplitude,amplitude,(unsigned)convention.mode,(unsigned long long)convention.payload_bytes,convention.median,convention.median_lower,convention.median_upper,(unsigned long long)wl.payload_bytes);
+    printf("{\"scope\":\"%s\",\"geometry\":\"%s\",\"rows\":%u,\"prefill\":%u,\"down_parts\":%u,\"fused\":%s,\"fp64_max_bound_ratio\":%.9g,\"bf16_max_steps\":%u,\"max_observed_abs\":%.9g,\"mixed_max_abs\":%.9g,\"norm_mode\":%u,\"calibration_bytes\":%llu,\"calibration_median\":%.9g,\"calibration_lower\":%.9g,\"calibration_upper\":%.9g,\"payload_bytes\":%llu,\"writeback_cases\":6,\"decomposed_exact\":true,\"clear_guard_exact\":true,\"inplace_exact\":true,\"chunk_exact\":true,\"graph_exact\":true,\"inputs_immutable\":true}\n",weights?"original-hc-synthetic-activations":"synthetic-hc-operators",argv[3],rows,a.prefill,s.down_parts,lie_cuda_hc_fused_eligible(&a,&s)?"true":"false",max_envelope,max_bf16_steps,max_amplitude,amplitude,(unsigned)convention.mode,(unsigned long long)convention.payload_bytes,convention.median,convention.median_lower,convention.median_upper,(unsigned long long)wl.payload_bytes);
     CUDA(cudaGraphExecDestroy(exec));CUDA(cudaGraphDestroy(graph));drop(down);drop(up);release(&a);CUDA(cudaStreamDestroy(stream));
     lie_qwen_hc_weights_close(&weights);lie_weight_index_close(&idx);return 0;
 }

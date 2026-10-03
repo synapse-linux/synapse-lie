@@ -1,5 +1,11 @@
 # Experimental transitional execution ABI 2
 
+The [HC decode fusion](DGX-HC-FUSION.md) changes private dispatch/kernels only.
+HC ABI1, executor ABI2, complete borrowed intermediates, guard behavior,
+asynchronous completion and state/metrics contracts remain unchanged. Eligible
+small decode rows use three submissions; other shapes/prefill use five.
+This adds no public capability, thread, allocation or host synchronization.
+
 The [HC writeback warp tree](DGX-HC-WRITEBACK.md) changes only private numerical
 implementation. HC ABI 1, executor ABI 2, borrowed-span lifetimes and shared
 asynchronous generation contracts remain unchanged. It preserves the original

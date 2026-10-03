@@ -1,12 +1,21 @@
 # synapse-lie — Local Inference Engine
 
+The owned C17/CUDA engine executes all48 original text layers and now ports the
+three-kernel small-row HC decode path. All41 native arms pass, and all13 complete
+8K/C1 sequences match32 reference IDs. Five measured trials per arm give medians
+**1997.05 → 1991.58 prefill** and **28.54 → 28.16 decode token/s**: no speedup is
+established. The existing reactive flow, one inference owner and16 I/O workers
+remain. See [full values, chart, exactness and profile](docs/DGX-HC-FUSION.md).
+The full port/performance target is open: GPU sampling, graph replay, native
+batching and tokenizer/shared HTTP binding remain; MTP/vision belong to another fork.
+
 The complete original 48-layer CUDA engine now uses an exact warp tree for HC
 writeback, halving its four-stream block barriers. Original 8K/C1 repeated
 medians are **1986.80 → 1999.40 prefill** and **28.18 → 28.61 decode token/s**;
 the small difference does not establish stable improvement or TensorFold parity.
 All 13 output sequences agree, native exactness/sanitizer checks pass and the
 reference is restored unchanged. See [complete values, profile, chart and retained
-controller failures](docs/DGX-HC-WRITEBACK.md). Fused HC, GPU sampling, native
+controller failures](docs/DGX-HC-WRITEBACK.md). GPU sampling, native
 batching and tokenizer/HTTP binding remain; MTP/vision belong to another fork.
 
 The CUDA bench now runs explicit resident warmups/repetitions after one weight

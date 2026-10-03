@@ -1,18 +1,18 @@
-# DGX Spark portability preparation
+# DGX Spark engine port
 
-`feature/dgx-spark` starts from `develop` and fast-forwards to the qualified
-LIE checkpoint `07427b1`. This slice prepares target checks, a metadata inspector
-and the [TensorFold execution extraction](TENSORFOLD-EXTRACTION.md). The next
-slice adds [C17 shard reads and affine4 packing](WEIGHTS.md), followed by
-[native GB10 affine32 operator qualification](CUDA-QMM.md) and
-[grouped MoE projections](CUDA-EXPERTS.md). It does not
-provide a CUDA model executor. Source remains in persistent linked worktree
-and isolated remote source capsules.
+`feature/dgx-spark` starts from `develop` and incorporates qualified checkpoint
+`07427b1`. The owned C17/CUDA text engine now executes all48 original layers
+through the shared session/generation/physical-token benchmark path. The
+[latest complete-model comparison](DGX-HC-FUSION.md) qualifies small-row HC
+fusion but establishes no throughput gain. GPU sampling, graph replay, native
+batching and tokenizer/production HTTP binding remain; HTTP still uses the
+transitional Gufo provider. MTP/vision belong to another fork. Source, builds and
+evidence remain in persistent linked worktree and isolated remote capsules.
 
-The [first complete linear layer](CUDA-LINEAR-LAYER.md) now runs original
-layer-zero HC/GDN/MoE weights behind C17 contracts. Composition, immutable-state,
-chunk/graph and numerical-fault checks remain distinct from a complete CUDA
-model, model quality and measured target performance parity.
+The [TensorFold extraction](TENSORFOLD-EXTRACTION.md), [C17 shard/affine4 loading](WEIGHTS.md)
+and [numerical qualification](CUDA-QMM.md) document earlier stages. The platform
+preparation records below describe those stages; they are separate from current
+complete-model generation evidence, general quality and performance acceptance.
 
 ## Platform facts and consequences
 
@@ -153,9 +153,10 @@ now includes both projections and model-specific loading with native numerical,
 chunk/graph and memory/race checks. The [HC primitives](CUDA-HC.md) add C17-owned
 normalization/readout/writeback with native synthetic numerical, chunk/graph and
 memory/race checks. Its original HC weight binding and normalization-convention
-detector now pass native first-layer attention/MLP and final-mixer tests. Fused
-readout and complete
-dense/expert graph binding and full-model execution remain,
-as described in [the extraction order](TENSORFOLD-EXTRACTION.md#implementation-order-and-acceptance).
-The full recipe performance target additionally requires PLE overlap, long-context
-selection, KV quantization, MTP and concurrent verification.
+detector pass native first-layer attention/MLP and final-mixer tests. The complete
+graph includes attention/QSA/RoPE, GDN, MoE, HC, PLE and vocabulary head; original
+text generation and small-row fusion are qualified separately from performance.
+PLE uses a fixed C17 read pool and sessions support int8 KV. The full recipe
+target still requires repeated matched long-context/concurrent measurements and
+the remaining base-engine fast paths/client integration; MTP/vision remain with
+the other fork.

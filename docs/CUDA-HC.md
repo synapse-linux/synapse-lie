@@ -3,8 +3,8 @@
 The optional `lie_cuda_hc` library composes hyper-connection readout from C17:
 per-stream RMS normalization → down projection → SiLU/injection → up projection
 → stream mixing. A separate writeback accepts a BF16 branch, ordered MoE slots,
-ordered F32 partials, or no branch. This supplies operators for the future Qwen
-graph. Its C17 weight binding now verifies original attention/MLP HC and final
+ordered F32 partials, or no branch. These operators are used by the complete
+48-layer Qwen text graph. Its C17 weight binding verifies original attention/MLP HC and final
 mixer operators. The [linear-layer composition](CUDA-LINEAR-LAYER.md) now
 connects these operators to projected GDN and MoE with guarded writeback.
 
@@ -43,8 +43,7 @@ The writeback keeps the original FP32 pairs at offsets 128/64/32 in shared
 memory, then performs offsets 16/8/4/2/1 inside the first warp. Every lane in
 that warp participates, and the final block barrier protects scratch reuse by
 the next stream. At four streams, block barriers fall from 40 to 20 per
-writeback without changing the summation order, launch count or C17 ABI. This
-does not fuse the five-submission HC readout described below.
+writeback without changing its summation order, launch count or C17 ABI.
 
 Normalization sums those chunks in order for each stream, applies RMS and the
 scale, and stores BF16 plus 32-element F32 group sums. Decode down uses explicit
@@ -61,8 +60,14 @@ the stored activation group sums in decode. Mixing rounds sigmoid and each gated
 stream product to BF16, adds streams in order, divides by stream count, rounds to
 BF16 and writes the mixed group sums.
 
-The current readout uses **five kernel submissions**. The pinned reference's
-small-row fused normalization/down and up/mix path remains a performance gate.
+Eligible decode rows≤16 now use **three kernel submissions**: fused
+normalization/down, activation/injection, then fused up/mix. A down slice must
+fit inside one stream and divide its dimensions; up projection must use one
+split. Prefill, larger rows and other valid generic geometries retain five
+submissions. Both paths preserve every borrowed intermediate, BF16 rounding,
+ordered FP32 partial and group sum. Guards suppress reads/writes uniformly.
+The [complete original-model fusion comparison](DGX-HC-FUSION.md) passes native
+exactness but establishes no throughput gain; performance acceptance remains open.
 An enqueue-only C interface and graph capture are useful integration primitives,
 but do not establish a reactive speedup or target throughput.
 
@@ -93,7 +98,8 @@ tree, using the independent BF16 writeback output. The scalar tree uses no
 warp collectives or block barriers. Finite mixed-exponent fixtures exercise
 rounding that short dyadic fixtures can miss. `test-cuda-hc writeback ROWS
 GEOMETRY` additionally admits 129/257/2048 rows for these six writeback modes;
-the complete readout fixture retains its existing 1/7/17/33-row bounds. Both
+the complete readout fixture admits 1/7/16/17/33 rows. It additionally checks all
+intermediates against the decomposed path and exact clear-guard execution. Both
 clear and blocked device guards preserve exact output, and a blocked guard
 borrows an uninitialized H operand to check suppressed reads under initcheck.
 

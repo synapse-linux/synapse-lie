@@ -26,7 +26,8 @@ lie_status lie_cuda_hc_layout(const lie_cuda_hc_args *,lie_cuda_hc_sizes *,lie_e
 lie_status lie_cuda_hc_validate(const lie_cuda_hc_args *,lie_cuda_hc_sizes *,lie_error *);
 /* C17 norm -> down -> activation/injection -> up -> mix. No allocation, thread
  * creation, host wait or publication. All buffers are borrowed and disjoint.
- * This is the separate-kernel path; fused small-row readout remains separate. */
+ * Eligible decode windows up to 16 rows fuse norm/down and up/mix; prefill
+ * and generic shapes retain the separate path. All intermediates stay valid. */
 lie_status lie_cuda_hc_enqueue(const lie_cuda_hc_args *,lie_error *);
 /* Immutable device U32 guard, aligned4/disjoint from every used HC span.
  * Nonzero suppresses all reads/writes, including both projections/partials.

@@ -28,6 +28,15 @@ void lie_cuda_hc_projections(const lie_cuda_hc_args *a,lie_cuda_qmm_args *down,l
         .input_stride=a->low,.mode=a->prefill,.stream=a->stream,.x=b[LIE_HC_ACT],.sums=b[LIE_HC_ACT_SUMS],.output=b[LIE_HC_UP],
         .words=b[LIE_HC_UP_WORDS],.scales=b[LIE_HC_UP_SCALES],.biases=b[LIE_HC_UP_BIASES]};
 }
+int lie_cuda_hc_fused_eligible(const lie_cuda_hc_args *a,const lie_cuda_hc_sizes *s) {
+    if (a->prefill || a->rows>16) return 0;
+    uint32_t slice=a->dims*a->streams/s->down_parts;
+    if (slice>a->dims || a->dims%slice) return 0;
+    /* Up/mix has one ordered accumulator. Preserve the separate path for
+     * generic shapes whose existing up projection uses multiple K slices. */
+    lie_cuda_qmm_args down,up;lie_cuda_qmm_sizes us;lie_cuda_hc_projections(a,&down,&up);
+    return lie_cuda_qmm_plan(&up,&us,NULL)==LIE_OK && us.split_k==1;
+}
 lie_status lie_cuda_hc_layout(const lie_cuda_hc_args *a,lie_cuda_hc_sizes *s,lie_error *e) {
     if (!a || !s || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) || !geometry(a->rows,a->dims,a->streams) ||
         !a->low || a->low>4096 || a->low%32 || a->has_inject>1 || a->prefill>1 || !isfinite(a->epsilon) || a->epsilon<=0)

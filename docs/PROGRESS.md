@@ -1,5 +1,27 @@
 # Isolated OpenAI reactive API increment
 
+## HC decode fusion in the complete engine — 2026-10-03
+
+The C17-owned dispatch now uses three kernels for eligible decode rows≤16,
+preserving five-stage prefill/larger/generic fallback and every intermediate.
+All41 native arms pass, including focused Debug/ASan3/3,16 synthetic/10 original
+HC-weight cases, guards, graphs, resident fixtures and CUDA sanitizers. Fused and
+decomposed intermediates match exactly; all13 full-model sequences match32 IDs.
+
+The original8K/C1 repeated medians are1997.050→1991.581 prefill and
+28.538→28.159 decode token/s. No throughput improvement is established.
+The candidate trace confirms fusion but shows substantial fused-kernel cost.
+The preceding baseline trace has6014 more calls; it is a different campaign,
+not matched causal performance evidence. Reactive ownership, ABI, state,
+metrics and thread counts remain unchanged. See [complete report](DGX-HC-FUSION.md).
+
+All model/window exits0; TensorFold is restored healthy/idle and unchanged.
+Postflight verifies90 owned identities absent, two immutable capsules, the lease
+free and220 collected files by hash. The full port/performance target is still
+open. Next work is profile-guided full-engine tuning, GPU sampling/graph replay,
+native batching/shared workspace and tokenizer/HTTP binding, followed by the
+repeated context/concurrency/client matrix. MTP/vision remain with the other fork.
+
 ## Exact HC writeback tree in the complete engine — 2026-10-03
 
 The last five PSS levels now use one warp with the same FP32 pair order;

@@ -1,5 +1,14 @@
 # Reactive execution inside pure inference — investigation, not a speed claim
 
+The [small-row HC fusion](DGX-HC-FUSION.md) preserves the C17 reactive flow,
+one inference owner and16 I/O workers. All41 native checks and13 original-model
+output sequences pass, but repeated8K/C1 medians change1997.05→1991.58 prefill
+and28.54→28.16 decode token/s, without an established speedup. The CUDA trace
+confirms fewer HC submissions and substantial fused-kernel cost. This is
+functional numerical-port evidence; it adds no reactive or concurrency gain.
+The earlier baseline profile comes from another campaign, so cost differences
+cannot isolate a scheduler penalty or causally explain the measured medians.
+
 The [exact HC writeback tree](DGX-HC-WRITEBACK.md) halves four-stream block
 barriers inside a numerical kernel, with no change to the C17 reactive flow,
 inference owner, fixed I/O pool or completion policy. Original 8K resident
