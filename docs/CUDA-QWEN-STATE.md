@@ -93,10 +93,12 @@ release retains the poisoned handle and remaining resources for retirement.
 It never abandons live I/O, resets the device or silently retries inference.
 Partial creation failure also returns a retained handle when resources exist.
 
-Begin, seal and event observation are asynchronous, but this component is not
-the reactor completion bridge. Device-error observation and notification to
-the model reactor remain integration work. Initialization/retirement drains
-are explicit. Executor ABI 2 still promises completed calls and is unchanged.
+Begin, seal and event observation are asynchronous. The separate reusable
+[CUDA completion bridge](CUDA-COMPLETION.md) now supplies notice/watchdog FDs
+and device-error observation; the graph fixture uses it on this state's stream.
+The bridge must close before that stream is destroyed. Production model/core
+integration remains work. Initialization/retirement drains are explicit.
+Executor ABI 2 still promises completed calls and is unchanged.
 
 ## Qualification and remaining work
 
@@ -127,7 +129,7 @@ synthetic GPU fixture schedules bounded PLE reads and checks exact failure/
 recovery across accepted windows. The additive configuration getter borrows
 immutable geometry/options under the same owner/lifetime rules.
 
-Remaining: checkpoint-bound model/session integration, reactor completion,
+Remaining: checkpoint-bound model/session and core reactor integration,
 production PLE scheduling, tokenizer/sampling, MTP replay and caches, vision,
 RAM prefix reuse and optional SSD persistence, original whole-model quality/
 context tests and matched C1/concurrent performance. This owner adds no

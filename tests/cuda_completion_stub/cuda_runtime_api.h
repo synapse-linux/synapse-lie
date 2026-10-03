@@ -1,0 +1,27 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_TEST_COMPLETION_CUDA_RUNTIME_API_H
+#define LIE_TEST_COMPLETION_CUDA_RUNTIME_API_H
+#include <stddef.h>
+typedef struct test_stream *cudaStream_t;
+typedef struct test_event *cudaEvent_t;
+typedef int cudaError_t;
+typedef void (*cudaHostFn_t)(void *);
+enum { cudaSuccess=0,cudaErrorUnknown=1,cudaErrorNotReady=2,cudaStreamNonBlocking=1,cudaEventDisableTiming=2,
+       cudaMemcpyHostToDevice=1,cudaMemcpyDeviceToHost=2 };
+cudaError_t cudaGetDevice(int *);
+const char *cudaGetErrorString(cudaError_t);
+cudaError_t cudaStreamCreateWithFlags(cudaStream_t *,unsigned);
+cudaError_t cudaStreamSynchronize(cudaStream_t);
+cudaError_t cudaStreamDestroy(cudaStream_t);
+cudaError_t cudaEventCreateWithFlags(cudaEvent_t *,unsigned);
+cudaError_t cudaEventRecord(cudaEvent_t,cudaStream_t);
+cudaError_t cudaEventQuery(cudaEvent_t);
+cudaError_t cudaEventDestroy(cudaEvent_t);
+cudaError_t cudaLaunchHostFunc(cudaStream_t,cudaHostFn_t,void *);
+cudaError_t cudaMalloc(void **,size_t);
+cudaError_t cudaMallocHost(void **,size_t);
+cudaError_t cudaFree(void *);
+cudaError_t cudaFreeHost(void *);
+cudaError_t cudaMemcpyAsync(void *,const void *,size_t,int,cudaStream_t);
+cudaError_t cudaMemsetAsync(void *,int,size_t,cudaStream_t);
+#endif

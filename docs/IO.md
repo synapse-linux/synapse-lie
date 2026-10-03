@@ -116,8 +116,11 @@ retains the I/O result and state hold until device consumption completes. One
 I/O worker serves all windows. The fixture checks those lifetimes with explicit
 GPU drains; it does not measure overlap or implement the production reactor.
 
-The shared model/session owner still needs production read-ahead scheduling,
-device completion/error notification to its reactor and committed output.
+The reusable [CUDA completion bridge](CUDA-COMPLETION.md) now supplies device
+notice/error observation beside this I/O queue's completion FD. The synthetic
+graph waits on device FDs before releasing its I/O loan. The shared model/session
+owner still needs production read-ahead scheduling, reactor integration and
+committed output.
 Full sampling, MTP, vision, RAM/optional SSD state, long-context quality and
 matched C1/concurrent performance remain part of the port. The existing executor
 ABI 2 still promises completed calls; queue submission is not such an outcome

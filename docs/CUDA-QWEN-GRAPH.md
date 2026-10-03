@@ -139,6 +139,11 @@ does not provide clean performance isolation.
 
 ## Remaining model and performance work
 
+The subsequent [completion bridge](CUDA-COMPLETION.md) replaces the fixture's
+initial graph-completion stream drain with pollable notice/watchdog FDs and
+owner event observation. Later inspection-transfer drains remain. This advances
+device notification without changing numerical kernels or state acceptance.
+
 The complete GPU fixture uses synthetic weights and dense short-context
 attention. No original whole-model forward, generated text, sparse/long-context
 whole-graph result, BF16 whole-graph numerical qualification, model fit or
@@ -146,7 +151,7 @@ throughput result follows from it. Earlier original component and long-context
 selector checks retain their own narrower scopes.
 
 Next is a model/session facade binding checkpoint identity and connecting
-bounded PLE scheduling, CUDA completion/error notification, cancellation,
+bounded PLE scheduling, the completion bridge, cancellation,
 tokenizer/sampling and committed output to the shared reactor/core. Executor
 ABI 2 still promises completed calls; enqueue cannot satisfy that promise.
 Native multi-sequence batching, MTP saved intermediates and accepted-prefix

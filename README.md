@@ -6,10 +6,15 @@ workspace and explicit state completion. A complete synthetic GPU checkpoint
 passes PP/TG, asynchronous PLE and exact discard/recovery checks. Original
 whole-model generation and matched throughput qualification remain in progress.
 
+The reusable [C17 CUDA completion bridge](docs/CUDA-COMPLETION.md) now supplies
+reactor notifications with error observation and checked callback retirement.
+The synthetic graph waits on completion FDs; production model/core scheduling
+and committed-token publication remain integration work.
+
 The [shared C17 model catalogue and CUDA loading owner](docs/CUDA-MODEL-WEIGHTS.md)
 now collect these text-backbone weights with bounded staging, explicit memory
 budgets and consumer pins. PLE tables remain on disk. The staged graph pins this
-store; the model executor and reactor completion remain integration work.
+store; the model executor and shared-core integration remain work.
 
 [Device fault propagation between layers](docs/CUDA-LAYER-GUARDS.md) now lets
 linear and attention layers consume the preceding device status without a CPU

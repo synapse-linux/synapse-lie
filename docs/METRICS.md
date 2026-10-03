@@ -1,5 +1,12 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The [completion bridge](CUDA-COMPLETION.md) reports phase, generation, completed
+events, owner queries, drained notices and watchdog ticks. Notices can coalesce
+or arrive after numerical retirement; they do not count tokens or GPU jobs.
+Ticks request error/completion observation and are not timeouts. Metadata bytes
+exclude CUDA/OS resources. No throughput, latency or overlap benefit is inferred
+from notification use or the absence of a LIE completion thread.
+
 The [CUDA graph planner](CUDA-QWEN-GRAPH.md) reports aligned total device bytes,
 working bytes, residual/control-region bytes and logits bytes. Alignment between
 regions means their lengths need not sum to the total. Weights, session state,

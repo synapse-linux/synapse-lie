@@ -1,5 +1,12 @@
 # Experimental transitional execution ABI 2
 
+The [C17 completion bridge](CUDA-COMPLETION.md) adds creator/device-owned stream
+observation, monotonic tickets, borrowed notice/watchdog FDs and explicit READY
+retirement. Its generic wake component contains no model or CUDA types. Arm is
+submission, never completed inference. The stream outlives the bridge; close
+drains even after retired generations before freeing callback data. No executor
+ABI or advertised model capability changes.
+
 The [staged CUDA text graph](CUDA-QWEN-GRAPH.md) adds an opaque C17 owner with
 workspace planning, state attachment, one-stage submission, PLE demand, checked
 logits loans and explicit retirement. It pins weights and holds state while

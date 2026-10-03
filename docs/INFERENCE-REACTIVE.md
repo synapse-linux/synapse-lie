@@ -153,6 +153,14 @@ retirement receipts are in [REACTIVE-INFERENCE-RESULT.md](REACTIVE-INFERENCE-RES
 
 ## Implementation audit: how far the reactive flow reaches
 
+The reusable [CUDA completion bridge](CUDA-COMPLETION.md) now connects a stream
+to poll/epoll notice and watchdog FDs. A CUDA host function only signals the
+generic C17 wake component; the creator observes the event. The timer covers
+context errors that suppress callbacks and is disarmed when work completes.
+The graph fixture now waits on these FDs before state/logit use. It adds no LIE
+completion worker, while CUDA may use runtime callback threads. Notice/timer
+syscalls and a second event have unmeasured cost; this is no throughput claim.
+
 The [C17 CUDA text graph](CUDA-QWEN-GRAPH.md) now reaches from embedding through
 PLE and every decoder layer to the final head. One-stage submission uses the
 state compute stream without a GPU wait or per-stage allocation. PLE yields
@@ -162,8 +170,8 @@ Device guards cover the chain, and logits/retirement/acceptance follow checked
 state completion. Shared scratch is reused in stream order. There is no new
 inference thread, native multi-sequence batching or full-model capture/replay.
 
-The fixture explicitly drains for inspection; CUDA completion/error delivery
-to the production reactor and model/core output integration remain pending.
+The fixture still drains its later inspection transfers. Production model/core
+scheduling and committed-output integration remain pending.
 Synthetic PP/TG and rollback checks establish neither actual I/O/GPU overlap
 nor a throughput gain. Full-window attention scratch and unfused small-row HC
 also remain performance differences to resolve before a matched comparison.
@@ -171,8 +179,8 @@ also remain performance differences to resolve before a matched comparison.
 The [CUDA session-state owner](CUDA-QWEN-STATE.md) separates asynchronous staging,
 sealed device completion and explicit accepted-frontier publication. It creates
 no inference/completion thread. Event query does not block, while initialization
-and final retirement drain the stream. The eventfd/reactor bridge remains
-pending; byte-state lifecycle checks alone establish no serving
+and final retirement drain the stream. The reusable completion bridge now
+supplies wake/error observation; byte-state lifecycle checks alone establish no serving
 responsiveness, overlap or throughput gain.
 
 The shared [C17 I/O queue](IO.md) now supplies bounded off-owner dispatch and

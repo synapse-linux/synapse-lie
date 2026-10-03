@@ -1,5 +1,45 @@
 # Isolated OpenAI reactive API increment
 
+## Shared C17 CUDA completion notifications — 2026-10-03
+
+The model-independent [completion bridge](CUDA-COMPLETION.md) now records a
+CUDA event followed by a callback that only signals a generic C17 wake owner.
+The owner polls notice/watchdog FDs and observes the event. Pending-only timer
+wakes cover context errors that suppress callbacks; ticks never imply completion
+or release. Tickets are monotonic. Late notices cannot complete newer work,
+and close drains callback data before the borrowed stream can be destroyed.
+No LIE inference/completion thread is added; CUDA runtime callback threads
+remain separate. The generic wake core contains no model, HTTP or CUDA types.
+
+The full synthetic graph now waits on completion FDs instead of synchronizing
+the stream at each graph-completion boundary. Subsequent inspection transfers
+still drain. All **54 window records and candidate fingerprints** match the
+previous graph receipt exactly, including cancelled/faulted windows and recovery.
+The real CUDA completion fixture passes **32 generations**, and memcheck passes
+both it and the graph; graph initcheck also passes with zero errors.
+
+**35/35 native Debug and ASan/UBSan CTests** pass with leak detection. A concurrent
+fixture counts **10000 notices**; CPU runtime/syscall injections cover **19
+failure/notification cases** (16 failures and three EINTR/EAGAIN controls).
+Suppressed callbacks, delayed generations, early retirement and retained failures
+are checked without inducing a real GPU context fault. No TSAN result is claimed.
+
+The [receipt](benchmarks/2026-10-03/dgx-completion/verification.json) verifies
+**25/25 attempts**, three capsules and **108 collected files**. Only the fixture
+changes between capsules; production code is identical. Postflight at
+**2026-10-03 00:32:26.969011 UTC** finds all 50 owned identities absent and the
+same lease free. Reference identity and checkpoint metadata/shard stats are
+unchanged. GPU/platform peaks are 45/61.8 C; minimum sampled MemAvailable is
+13013073920 bytes. ACPI, admission estimates and reference coexistence retain
+their telemetry/resource/performance limitations.
+
+Next: bind checkpoint identity and compose graph, PLE scheduling, completion,
+tokenizer/sampling and committed output in the shared model/core executor.
+Original generation, MTP, vision, CUDA RAM/optional SSD state, long-context
+quality and matched performance remain required. Event/callback/syscall cost,
+duplicate state/bridge events and watchdog settings are unmeasured; this change
+adds no throughput claim or completed-call executor capability.
+
 ## Complete staged C17 CUDA text graph — 2026-10-03
 
 The [graph owner](CUDA-QWEN-GRAPH.md) now connects embedding, PLE, all decoder

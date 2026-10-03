@@ -105,7 +105,8 @@ GPU checkpoint passes; original full-model generation remains pending. The
 additive catalogue getter returns an immutable host metadata loan until store
 close, without requiring a device-allocation pin.
 
-Remaining integration: checkpoint-bound model/session ownership, reactor
-completion, production PLE read-ahead, tokenizer/sampling, MTP, vision,
+Remaining integration: checkpoint-bound model/session ownership, core use of
+the [completion bridge](CUDA-COMPLETION.md), production PLE read-ahead,
+tokenizer/sampling, MTP, vision,
 RAM/optional SSD model state and matched quality/context/performance tests.
 This loading boundary does not alter executor ABI 2's completed-call semantics.

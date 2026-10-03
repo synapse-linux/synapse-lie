@@ -2,6 +2,7 @@
 /* Full synthetic text graph on GPU, with actual asynchronous sparse PLE I/O.
  * No original-weight quality, generated-text or throughput claim. */
 #include "lie/cuda_qwen_graph.h"
+#include "lie/cuda_completion.h"
 #include "lie/qwen_ple_io.h"
 #include "qwen_model_fixture.h"
 #include <cuda_runtime_api.h>
@@ -40,7 +41,7 @@ static uint64_t fingerprint(lie_cuda_qwen_state_view v,unsigned bank,unsigned po
     return hash_span(h,v,v.ple[0].tail[bank]);
 }
 typedef struct { uint16_t *logits;unsigned rows;uint64_t state_hash; } outcome;
-static outcome run(lie_cuda_qwen_graph *g,lie_cuda_qwen_state *s,lie_io *q,const lie_qwen_ple_weights *ple,unsigned rows,unsigned mode,unsigned last,unsigned fault,unsigned accept) {
+static outcome run(lie_cuda_qwen_graph *g,lie_cuda_qwen_state *s,lie_cuda_completion *completion,lie_io *q,const lie_qwen_ple_weights *ple,unsigned rows,unsigned mode,unsigned last,unsigned fault,unsigned accept) {
     int32_t tokens[33];for(unsigned i=0;i<rows;++i)tokens[i]=(i==3?99:(int32_t)((i%7)+1));
     lie_cuda_qwen_state_status before=state(s);lie_cuda_qwen_state_view v=view(s);uint64_t accepted=fingerprint(v,before.current,before.position);
     lie_cuda_qwen_state_ticket ticket;ok(lie_cuda_qwen_state_begin(s,tokens,rows,&ticket,&error));v=view(s);
@@ -63,7 +64,12 @@ static outcome run(lie_cuda_qwen_graph *g,lie_cuda_qwen_state *s,lie_io *q,const
         }
         if(next.progress==LIE_QWEN_GRAPH_SEALED)break;
     }
-    assert(took && waits==1);uint32_t done;ok(lie_cuda_qwen_state_poll(s,ticket,&done,&error));CUDA(cudaStreamSynchronize(v.stream));ok(lie_cuda_qwen_state_poll(s,ticket,&done,&error));assert(done);
+    assert(took && waits==1);lie_cuda_completion_ticket ct;ok(lie_cuda_completion_arm(completion,&ct,&error));uint32_t done=0;
+    while(!done) {
+        struct pollfd f[2]={{lie_cuda_completion_fd(completion,LIE_WAKE_NOTICE),POLLIN,0},{lie_cuda_completion_fd(completion,LIE_WAKE_WATCHDOG),POLLIN,0}};
+        int n;do { n=poll(f,2,10000); } while(n<0 && errno==EINTR);assert(n>0);ok(lie_cuda_completion_observe(completion,ct,&done,&error));
+    }
+    ok(lie_cuda_qwen_state_poll(s,ticket,&done,&error));assert(done);ok(lie_cuda_completion_retire(completion,ct,&error));
     assert(lie_cuda_qwen_state_resolve(s,ticket,1,&error)==LIE_INVALID); /* Both graph and I/O consumers still hold state. */
     outcome out={0};lie_cuda_span logits;lie_status output=lie_cuda_qwen_graph_logits(g,&logits,&out.rows,&error);
     if(fault)assert(output==(fault==1?LIE_BACKEND_FAILED:LIE_CANCELLED));
@@ -85,15 +91,16 @@ static void suite(lie_cuda_qwen_weights *w,lie_io *q,const lie_qwen_model_weight
     lie_cuda_qwen_state *s=NULL;lie_cuda_qwen_graph *g=NULL;
     lie_cuda_qwen_state_options so={64,33,8,0,64u*1024u*1024u,4096};lie_cuda_qwen_graph_options go={33,64,8,128u*1024u*1024u};
     ok(lie_cuda_qwen_state_create(lie_qwen_model_weights_config(host),&so,&s,&error));ok(lie_cuda_qwen_graph_create(w,&go,&g,&error));
+    lie_cuda_completion *completion=NULL;const lie_wake_options wake={10,4096};ok(lie_cuda_completion_create(view(s).stream,&wake,&completion,&error));
     const lie_qwen_ple_weights *ple=lie_qwen_model_weights_ple(host,0);
-    outcome a=run(g,s,q,ple,rows,mode,0,0,0),b=run(g,s,q,ple,rows,mode,0,0,0);
+    outcome a=run(g,s,completion,q,ple,rows,mode,0,0,0),b=run(g,s,completion,q,ple,rows,mode,0,0,0);
     assert(a.rows==rows && b.rows==rows && a.state_hash==b.state_hash && !memcmp(a.logits,b.logits,(size_t)rows*129*2));free(b.logits);
-    b=run(g,s,q,ple,rows,mode,1,0,0);assert(b.rows==1 && a.state_hash==b.state_hash && !memcmp(a.logits+(rows-1)*129,b.logits,129*2));free(b.logits);
-    b=run(g,s,q,ple,rows,mode,0,1,0);assert(!b.logits);b=run(g,s,q,ple,rows,mode,0,2,0);assert(!b.logits);
-    b=run(g,s,q,ple,rows,mode,0,0,1);assert(a.state_hash==b.state_hash && !memcmp(a.logits,b.logits,(size_t)rows*129*2));free(a.logits);free(b.logits);
-    a=run(g,s,q,ple,1,0,0,0,0);b=run(g,s,q,ple,1,0,0,1,0);assert(!b.logits);b=run(g,s,q,ple,1,0,0,0,1);
+    b=run(g,s,completion,q,ple,rows,mode,1,0,0);assert(b.rows==1 && a.state_hash==b.state_hash && !memcmp(a.logits+(rows-1)*129,b.logits,129*2));free(b.logits);
+    b=run(g,s,completion,q,ple,rows,mode,0,1,0);assert(!b.logits);b=run(g,s,completion,q,ple,rows,mode,0,2,0);assert(!b.logits);
+    b=run(g,s,completion,q,ple,rows,mode,0,0,1);assert(a.state_hash==b.state_hash && !memcmp(a.logits,b.logits,(size_t)rows*129*2));free(a.logits);free(b.logits);
+    a=run(g,s,completion,q,ple,1,0,0,0,0);b=run(g,s,completion,q,ple,1,0,0,1,0);assert(!b.logits);b=run(g,s,completion,q,ple,1,0,0,0,1);
     assert(a.state_hash==b.state_hash && !memcmp(a.logits,b.logits,129*2));free(a.logits);free(b.logits);
-    ok(lie_cuda_qwen_graph_close(&g,&error));ok(lie_cuda_qwen_state_close(&s,&error));
+    ok(lie_cuda_completion_close(&completion,&error));ok(lie_cuda_qwen_graph_close(&g,&error));ok(lie_cuda_qwen_state_close(&s,&error));
 }
 int main(int argc,char **argv) {
     assert(argc==1 || argc==3);unsigned selected_rows=argc==3?(unsigned)atoi(argv[1]):0,selected_mode=argc==3?(unsigned)atoi(argv[2]):0;

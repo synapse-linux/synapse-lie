@@ -305,6 +305,12 @@ Attention still uses full-window scratch, small-row HC is unfused, and shared
 scratch does not preserve MTP replay intermediates; those are explicit remaining
 performance/feature differences, together with native batching and capture.
 
+The subsequent [C17 completion bridge](CUDA-COMPLETION.md) supplies reusable
+notice/watchdog FDs and owner-side CUDA event/error observation. The synthetic
+graph now waits on those FDs, with callback storage drained before stream
+destruction. Production model/core scheduling, sampling and output integration
+remain required; no original-model throughput gain is established by this step.
+
 1. **Same-format input and numerical primitive**: bounded C17 Safetensors/model
    metadata and affine32 loader/packing; C CUDA boundary; one raw-pointer qmm
    primitive stripped of ATen wrappers. Validate packed bytes and PP/TG operators

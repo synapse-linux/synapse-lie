@@ -1,5 +1,13 @@
 # C17 prefix state and RAM cache
 
+The [CUDA completion bridge](CUDA-COMPLETION.md) owns notification/event
+resources only. A notice or timer tick never advances state or releases a loan;
+the creator queries actual device completion and handles failure. READY does
+not imply callback retirement, so bridge close drains before its borrowed
+state stream can be destroyed. The graph fixture now follows this order without
+synchronizing the stream at its initial graph-completion boundary. Explicit
+state acceptance and all output/I/O lifetime rules remain unchanged.
+
 The [staged CUDA graph](CUDA-QWEN-GRAPH.md) holds one active state transaction,
 propagates status through the full text graph and seals after the head. Residuals,
 working storage and logits are temporary, outside accepted state. PLE tail and
