@@ -1,0 +1,672 @@
+{
+  "schema": "synapse-lie.hc-order-qualification.v1",
+  "scope": "One native build plus twelve GPU component/capture/sanitizer arms; first HC original-weight prefill on retained original GPU activations; no full-forward or performance qualification",
+  "attempts": {
+    "native-hc-order-r1": {
+      "started_ns": 1791065319539328657,
+      "supervisor": {
+        "pid": 1275579,
+        "start_ticks": 76186830,
+        "group": 1275579,
+        "parent": 1275578,
+        "state": "R"
+      },
+      "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/dfec699310f87be5",
+      "scope": "Native HC operators and first original-weight HC on retained original GPU activations; no CPU model forward, full-model numerical or performance qualification",
+      "exit_code": 125,
+      "errors": [
+        {
+          "type": "RuntimeError",
+          "message": "Native HC qualification failed: build"
+        }
+      ],
+      "arms": [
+        {
+          "name": "build",
+          "exit_code": 1
+        }
+      ],
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "source_files_verified": 369,
+      "retained_native_capture_failure": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-forward-diagnostic-r1",
+        "controller": 125,
+        "native": 3,
+        "reason": "Observer expected four PLE calls but original model has one; all 97 HC captures completed before this injected sampler failure"
+      },
+      "capture_files_verified": {
+        "original-activations/hc-000-h.bf16": "7306db13a7f22dc356907747a063ee529bcd99d789995e28efe1b0c08ffb861d",
+        "original-activations/hc-000-pss.f32": "99705bd76f916c32866b1c6e8e26f5c148d20a2e812904679e1a5d11e23c1bc3",
+        "original-activations/hc-000-normed.bf16": "96d307f09ca8b0bd849727d6fc0d420d5674931113d43b39256e04c0d9abf67c",
+        "original-activations/hc-000-norm_sums.f32": "86c1819cbe1714d1be230a5fe8074fd3d652fb25d5d9d871340c4572ebd0dd9b",
+        "original-activations/hc-000-down.bf16": "22a582388ba79bb3965f8462e8d48f83e1dabd8d73e003722b3a80a407162c6c",
+        "original-activations/hc-000-act.bf16": "f3de42f255635f0bede31630a52ae693be282629bad570edc036694b8e1a0331",
+        "original-activations/hc-000-act_sums.f32": "ac34c0dc9c8b5c4d748f6411c8fb44308ac3268af01f24b09f8125854c909368",
+        "original-activations/hc-000-inject.bf16": "1b60d692ec30e96491d4b931cd11214a084987168406b9f06b8015fb4d4d75a0",
+        "original-activations/hc-000-up.bf16": "51b7aee4dbc7675b45575da4e5cfd4ef3417c124c9eda9d08f72a29573260bf9",
+        "original-activations/hc-000-mixed.bf16": "8bb125bf0624e776aeeef7c88183715a52bfecf8e866d1a6722011672bb6937c",
+        "original-activations/hc-000-mix_sums.f32": "77d955fd70405dc6364f8bc0f0950bb438bde0a0fed1bf1a7c656eff2be23a87"
+      },
+      "reference_stopped": true,
+      "reference_configuration_preserved": true,
+      "gpu_free": true,
+      "ended_ns": 1791065321076666918
+    },
+    "native-hc-order-r2": {
+      "started_ns": 1791065510272431758,
+      "supervisor": {
+        "pid": 1280106,
+        "start_ticks": 76205903,
+        "group": 1280106,
+        "parent": 1280105,
+        "state": "R"
+      },
+      "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/693ca07eea956f69",
+      "scope": "Native HC operators and first original-weight HC on retained original GPU activations; no CPU model forward, full-model numerical or performance qualification",
+      "exit_code": 0,
+      "errors": [],
+      "arms": [
+        {
+          "name": "build",
+          "exit_code": 0
+        },
+        {
+          "name": "writeback-1-model",
+          "exit_code": 0
+        },
+        {
+          "name": "writeback-7-small",
+          "exit_code": 0
+        },
+        {
+          "name": "writeback-33-wide",
+          "exit_code": 0
+        },
+        {
+          "name": "writeback-129-model",
+          "exit_code": 0
+        },
+        {
+          "name": "writeback-257-small",
+          "exit_code": 0
+        },
+        {
+          "name": "writeback-2048-model",
+          "exit_code": 0
+        },
+        {
+          "name": "hc-decode",
+          "exit_code": 0
+        },
+        {
+          "name": "hc-prefill",
+          "exit_code": 0
+        },
+        {
+          "name": "first-hc",
+          "exit_code": 0
+        },
+        {
+          "name": "memcheck",
+          "exit_code": 0
+        },
+        {
+          "name": "initcheck",
+          "exit_code": 0
+        },
+        {
+          "name": "racecheck",
+          "exit_code": 0
+        }
+      ],
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "source_files_verified": 369,
+      "retained_native_capture_failure": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-forward-diagnostic-r1",
+        "controller": 125,
+        "native": 3,
+        "reason": "Observer expected four PLE calls but original model has one; all 97 HC captures completed before this injected sampler failure"
+      },
+      "capture_files_verified": {
+        "original-activations/hc-000-h.bf16": "7306db13a7f22dc356907747a063ee529bcd99d789995e28efe1b0c08ffb861d",
+        "original-activations/hc-000-pss.f32": "99705bd76f916c32866b1c6e8e26f5c148d20a2e812904679e1a5d11e23c1bc3",
+        "original-activations/hc-000-normed.bf16": "96d307f09ca8b0bd849727d6fc0d420d5674931113d43b39256e04c0d9abf67c",
+        "original-activations/hc-000-norm_sums.f32": "86c1819cbe1714d1be230a5fe8074fd3d652fb25d5d9d871340c4572ebd0dd9b",
+        "original-activations/hc-000-down.bf16": "22a582388ba79bb3965f8462e8d48f83e1dabd8d73e003722b3a80a407162c6c",
+        "original-activations/hc-000-act.bf16": "f3de42f255635f0bede31630a52ae693be282629bad570edc036694b8e1a0331",
+        "original-activations/hc-000-act_sums.f32": "ac34c0dc9c8b5c4d748f6411c8fb44308ac3268af01f24b09f8125854c909368",
+        "original-activations/hc-000-inject.bf16": "1b60d692ec30e96491d4b931cd11214a084987168406b9f06b8015fb4d4d75a0",
+        "original-activations/hc-000-up.bf16": "51b7aee4dbc7675b45575da4e5cfd4ef3417c124c9eda9d08f72a29573260bf9",
+        "original-activations/hc-000-mixed.bf16": "8bb125bf0624e776aeeef7c88183715a52bfecf8e866d1a6722011672bb6937c",
+        "original-activations/hc-000-mix_sums.f32": "77d955fd70405dc6364f8bc0f0950bb438bde0a0fed1bf1a7c656eff2be23a87"
+      },
+      "capture_comparison": {
+        "hc-000-h.bf16": {
+          "actual_sha256": "7306db13a7f22dc356907747a063ee529bcd99d789995e28efe1b0c08ffb861d",
+          "expected_sha256": "7306db13a7f22dc356907747a063ee529bcd99d789995e28efe1b0c08ffb861d",
+          "exact": true
+        },
+        "hc-000-pss.f32": {
+          "actual_sha256": "99705bd76f916c32866b1c6e8e26f5c148d20a2e812904679e1a5d11e23c1bc3",
+          "expected_sha256": "99705bd76f916c32866b1c6e8e26f5c148d20a2e812904679e1a5d11e23c1bc3",
+          "exact": true
+        },
+        "hc-000-normed.bf16": {
+          "actual_sha256": "e1767e957569cec11ebca498274f02711cccd383d032134d97589e2e28afb9bf",
+          "expected_sha256": "96d307f09ca8b0bd849727d6fc0d420d5674931113d43b39256e04c0d9abf67c",
+          "exact": false
+        },
+        "hc-000-norm_sums.f32": {
+          "actual_sha256": "ae2c4258bfc609b2845e7665f88769767f0f3295536bbe0043346afb841e89d2",
+          "expected_sha256": "86c1819cbe1714d1be230a5fe8074fd3d652fb25d5d9d871340c4572ebd0dd9b",
+          "exact": false
+        },
+        "hc-000-down.bf16": {
+          "actual_sha256": "578178c868b8312937c9f0803969ff99fe965942729960693a0b618057146069",
+          "expected_sha256": "22a582388ba79bb3965f8462e8d48f83e1dabd8d73e003722b3a80a407162c6c",
+          "exact": false
+        },
+        "hc-000-act.bf16": {
+          "actual_sha256": "82881a6079cdf5eb5eb1de50c5e30c86f81c713dcd59cdc71551e369e522b2f1",
+          "expected_sha256": "f3de42f255635f0bede31630a52ae693be282629bad570edc036694b8e1a0331",
+          "exact": false
+        },
+        "hc-000-act_sums.f32": {
+          "actual_sha256": "7ea0f81c731bdb1c2de6ca79b38e59b3eb9f02330204b186d277b203dde8257c",
+          "expected_sha256": "ac34c0dc9c8b5c4d748f6411c8fb44308ac3268af01f24b09f8125854c909368",
+          "exact": false
+        },
+        "hc-000-inject.bf16": {
+          "actual_sha256": "1b60d692ec30e96491d4b931cd11214a084987168406b9f06b8015fb4d4d75a0",
+          "expected_sha256": "1b60d692ec30e96491d4b931cd11214a084987168406b9f06b8015fb4d4d75a0",
+          "exact": true
+        },
+        "hc-000-up.bf16": {
+          "actual_sha256": "9bdcd1f348e126049018fdf15545bde76903fe69f18e6a6749093d9ec8bc7248",
+          "expected_sha256": "51b7aee4dbc7675b45575da4e5cfd4ef3417c124c9eda9d08f72a29573260bf9",
+          "exact": false
+        },
+        "hc-000-mixed.bf16": {
+          "actual_sha256": "7dd38be8b5c9a0530b79fe459dc6b5ef7363a49ff149e41c2686bfea47209f57",
+          "expected_sha256": "8bb125bf0624e776aeeef7c88183715a52bfecf8e866d1a6722011672bb6937c",
+          "exact": false
+        },
+        "hc-000-mix_sums.f32": {
+          "actual_sha256": "7482f15d894d4560972bad70a13216687956531969484504b8910da64074de4f",
+          "expected_sha256": "77d955fd70405dc6364f8bc0f0950bb438bde0a0fed1bf1a7c656eff2be23a87",
+          "exact": false
+        }
+      },
+      "all_first_hc_fields_exact": false,
+      "reference_stopped": true,
+      "reference_configuration_preserved": true,
+      "gpu_free": true,
+      "ended_ns": 1791065546607435973,
+      "thermal": {
+        "samples": 28,
+        "gpu_max_c": 45.0,
+        "minimum_headroom_c": 51.0,
+        "acpi_max_c": 53.7,
+        "violations": 0
+      }
+    },
+    "native-hc-order-r3": {
+      "started_ns": 1791065883901220398,
+      "supervisor": {
+        "pid": 1291859,
+        "start_ticks": 76243266,
+        "group": 1291859,
+        "parent": 1291858,
+        "state": "R"
+      },
+      "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/ff9f2a4b34632a2c",
+      "scope": "Native HC operators and first original-weight HC on retained original GPU activations; no CPU model forward, full-model numerical or performance qualification",
+      "exit_code": 0,
+      "errors": [],
+      "arms": [
+        {
+          "name": "build",
+          "exit_code": 0
+        },
+        {
+          "name": "writeback-1-model",
+          "exit_code": 0
+        },
+        {
+          "name": "writeback-7-small",
+          "exit_code": 0
+        },
+        {
+          "name": "writeback-33-wide",
+          "exit_code": 0
+        },
+        {
+          "name": "writeback-129-model",
+          "exit_code": 0
+        },
+        {
+          "name": "writeback-257-small",
+          "exit_code": 0
+        },
+        {
+          "name": "writeback-2048-model",
+          "exit_code": 0
+        },
+        {
+          "name": "hc-decode",
+          "exit_code": 0
+        },
+        {
+          "name": "hc-prefill",
+          "exit_code": 0
+        },
+        {
+          "name": "first-hc",
+          "exit_code": 0
+        },
+        {
+          "name": "memcheck",
+          "exit_code": 0
+        },
+        {
+          "name": "initcheck",
+          "exit_code": 0
+        },
+        {
+          "name": "racecheck",
+          "exit_code": 0
+        }
+      ],
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "source_files_verified": 369,
+      "retained_native_capture_failure": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-forward-diagnostic-r1",
+        "controller": 125,
+        "native": 3,
+        "reason": "Observer expected four PLE calls but original model has one; all 97 HC captures completed before this injected sampler failure"
+      },
+      "capture_files_verified": {
+        "original-activations/hc-000-h.bf16": "7306db13a7f22dc356907747a063ee529bcd99d789995e28efe1b0c08ffb861d",
+        "original-activations/hc-000-pss.f32": "99705bd76f916c32866b1c6e8e26f5c148d20a2e812904679e1a5d11e23c1bc3",
+        "original-activations/hc-000-normed.bf16": "96d307f09ca8b0bd849727d6fc0d420d5674931113d43b39256e04c0d9abf67c",
+        "original-activations/hc-000-norm_sums.f32": "86c1819cbe1714d1be230a5fe8074fd3d652fb25d5d9d871340c4572ebd0dd9b",
+        "original-activations/hc-000-down.bf16": "22a582388ba79bb3965f8462e8d48f83e1dabd8d73e003722b3a80a407162c6c",
+        "original-activations/hc-000-act.bf16": "f3de42f255635f0bede31630a52ae693be282629bad570edc036694b8e1a0331",
+        "original-activations/hc-000-act_sums.f32": "ac34c0dc9c8b5c4d748f6411c8fb44308ac3268af01f24b09f8125854c909368",
+        "original-activations/hc-000-inject.bf16": "1b60d692ec30e96491d4b931cd11214a084987168406b9f06b8015fb4d4d75a0",
+        "original-activations/hc-000-up.bf16": "51b7aee4dbc7675b45575da4e5cfd4ef3417c124c9eda9d08f72a29573260bf9",
+        "original-activations/hc-000-mixed.bf16": "8bb125bf0624e776aeeef7c88183715a52bfecf8e866d1a6722011672bb6937c",
+        "original-activations/hc-000-mix_sums.f32": "77d955fd70405dc6364f8bc0f0950bb438bde0a0fed1bf1a7c656eff2be23a87"
+      },
+      "capture_comparison": {
+        "hc-000-h.bf16": {
+          "actual_sha256": "7306db13a7f22dc356907747a063ee529bcd99d789995e28efe1b0c08ffb861d",
+          "expected_sha256": "7306db13a7f22dc356907747a063ee529bcd99d789995e28efe1b0c08ffb861d",
+          "exact": true
+        },
+        "hc-000-pss.f32": {
+          "actual_sha256": "99705bd76f916c32866b1c6e8e26f5c148d20a2e812904679e1a5d11e23c1bc3",
+          "expected_sha256": "99705bd76f916c32866b1c6e8e26f5c148d20a2e812904679e1a5d11e23c1bc3",
+          "exact": true
+        },
+        "hc-000-normed.bf16": {
+          "actual_sha256": "96d307f09ca8b0bd849727d6fc0d420d5674931113d43b39256e04c0d9abf67c",
+          "expected_sha256": "96d307f09ca8b0bd849727d6fc0d420d5674931113d43b39256e04c0d9abf67c",
+          "exact": true
+        },
+        "hc-000-norm_sums.f32": {
+          "actual_sha256": "86c1819cbe1714d1be230a5fe8074fd3d652fb25d5d9d871340c4572ebd0dd9b",
+          "expected_sha256": "86c1819cbe1714d1be230a5fe8074fd3d652fb25d5d9d871340c4572ebd0dd9b",
+          "exact": true
+        },
+        "hc-000-down.bf16": {
+          "actual_sha256": "22a582388ba79bb3965f8462e8d48f83e1dabd8d73e003722b3a80a407162c6c",
+          "expected_sha256": "22a582388ba79bb3965f8462e8d48f83e1dabd8d73e003722b3a80a407162c6c",
+          "exact": true
+        },
+        "hc-000-act.bf16": {
+          "actual_sha256": "f3de42f255635f0bede31630a52ae693be282629bad570edc036694b8e1a0331",
+          "expected_sha256": "f3de42f255635f0bede31630a52ae693be282629bad570edc036694b8e1a0331",
+          "exact": true
+        },
+        "hc-000-act_sums.f32": {
+          "actual_sha256": "ac34c0dc9c8b5c4d748f6411c8fb44308ac3268af01f24b09f8125854c909368",
+          "expected_sha256": "ac34c0dc9c8b5c4d748f6411c8fb44308ac3268af01f24b09f8125854c909368",
+          "exact": true
+        },
+        "hc-000-inject.bf16": {
+          "actual_sha256": "1b60d692ec30e96491d4b931cd11214a084987168406b9f06b8015fb4d4d75a0",
+          "expected_sha256": "1b60d692ec30e96491d4b931cd11214a084987168406b9f06b8015fb4d4d75a0",
+          "exact": true
+        },
+        "hc-000-up.bf16": {
+          "actual_sha256": "51b7aee4dbc7675b45575da4e5cfd4ef3417c124c9eda9d08f72a29573260bf9",
+          "expected_sha256": "51b7aee4dbc7675b45575da4e5cfd4ef3417c124c9eda9d08f72a29573260bf9",
+          "exact": true
+        },
+        "hc-000-mixed.bf16": {
+          "actual_sha256": "8bb125bf0624e776aeeef7c88183715a52bfecf8e866d1a6722011672bb6937c",
+          "expected_sha256": "8bb125bf0624e776aeeef7c88183715a52bfecf8e866d1a6722011672bb6937c",
+          "exact": true
+        },
+        "hc-000-mix_sums.f32": {
+          "actual_sha256": "77d955fd70405dc6364f8bc0f0950bb438bde0a0fed1bf1a7c656eff2be23a87",
+          "expected_sha256": "77d955fd70405dc6364f8bc0f0950bb438bde0a0fed1bf1a7c656eff2be23a87",
+          "exact": true
+        }
+      },
+      "all_first_hc_fields_exact": true,
+      "reference_stopped": true,
+      "reference_configuration_preserved": true,
+      "gpu_free": true,
+      "ended_ns": 1791065927930637295,
+      "thermal": {
+        "samples": 35,
+        "gpu_max_c": 46.0,
+        "minimum_headroom_c": 50.0,
+        "acpi_max_c": 55.4,
+        "violations": 0
+      }
+    }
+  },
+  "captures": {
+    "native-hc-order-r2": [
+      {
+        "field": "hc-000-h.bf16",
+        "elements": 655360,
+        "exact_elements": 655360,
+        "all_exact": true
+      },
+      {
+        "field": "hc-000-pss.f32",
+        "elements": 2560,
+        "exact_elements": 2560,
+        "all_exact": true
+      },
+      {
+        "field": "hc-000-normed.bf16",
+        "elements": 655360,
+        "exact_elements": 655358,
+        "all_exact": false
+      },
+      {
+        "field": "hc-000-norm_sums.f32",
+        "elements": 20480,
+        "exact_elements": 20478,
+        "all_exact": false
+      },
+      {
+        "field": "hc-000-down.bf16",
+        "elements": 20736,
+        "exact_elements": 20732,
+        "all_exact": false
+      },
+      {
+        "field": "hc-000-act.bf16",
+        "elements": 20480,
+        "exact_elements": 20476,
+        "all_exact": false
+      },
+      {
+        "field": "hc-000-act_sums.f32",
+        "elements": 640,
+        "exact_elements": 636,
+        "all_exact": false
+      },
+      {
+        "field": "hc-000-inject.bf16",
+        "elements": 256,
+        "exact_elements": 256,
+        "all_exact": true
+      },
+      {
+        "field": "hc-000-up.bf16",
+        "elements": 655360,
+        "exact_elements": 654882,
+        "all_exact": false
+      },
+      {
+        "field": "hc-000-mixed.bf16",
+        "elements": 163840,
+        "exact_elements": 163820,
+        "all_exact": false
+      },
+      {
+        "field": "hc-000-mix_sums.f32",
+        "elements": 5120,
+        "exact_elements": 5102,
+        "all_exact": false
+      },
+      {
+        "scope": "first-original-weight-HC GPU diagnostic against retained original GPU captures; no complete forward or performance qualification",
+        "exact_fields": 3,
+        "fields": 11,
+        "all_exact": false
+      }
+    ],
+    "native-hc-order-r3": [
+      {
+        "field": "hc-000-h.bf16",
+        "elements": 655360,
+        "exact_elements": 655360,
+        "all_exact": true
+      },
+      {
+        "field": "hc-000-pss.f32",
+        "elements": 2560,
+        "exact_elements": 2560,
+        "all_exact": true
+      },
+      {
+        "field": "hc-000-normed.bf16",
+        "elements": 655360,
+        "exact_elements": 655360,
+        "all_exact": true
+      },
+      {
+        "field": "hc-000-norm_sums.f32",
+        "elements": 20480,
+        "exact_elements": 20480,
+        "all_exact": true
+      },
+      {
+        "field": "hc-000-down.bf16",
+        "elements": 20736,
+        "exact_elements": 20736,
+        "all_exact": true
+      },
+      {
+        "field": "hc-000-act.bf16",
+        "elements": 20480,
+        "exact_elements": 20480,
+        "all_exact": true
+      },
+      {
+        "field": "hc-000-act_sums.f32",
+        "elements": 640,
+        "exact_elements": 640,
+        "all_exact": true
+      },
+      {
+        "field": "hc-000-inject.bf16",
+        "elements": 256,
+        "exact_elements": 256,
+        "all_exact": true
+      },
+      {
+        "field": "hc-000-up.bf16",
+        "elements": 655360,
+        "exact_elements": 655360,
+        "all_exact": true
+      },
+      {
+        "field": "hc-000-mixed.bf16",
+        "elements": 163840,
+        "exact_elements": 163840,
+        "all_exact": true
+      },
+      {
+        "field": "hc-000-mix_sums.f32",
+        "elements": 5120,
+        "exact_elements": 5120,
+        "all_exact": true
+      },
+      {
+        "scope": "first-original-weight-HC GPU diagnostic against retained original GPU captures; no complete forward or performance qualification",
+        "exact_fields": 11,
+        "fields": 11,
+        "all_exact": true
+      }
+    ]
+  },
+  "operator_cases": [
+    {
+      "scope": "synthetic-writeback-operators",
+      "rows": 1,
+      "dims": 2560,
+      "streams": 4,
+      "writeback_cases": 6,
+      "pss_tree_exact": true,
+      "mixed_exponents": true,
+      "guard_exact": true,
+      "inplace_exact": true,
+      "graph_exact": true,
+      "fp64_max_bound_ratio": 0.23347851,
+      "arm": "writeback-1-model"
+    },
+    {
+      "scope": "synthetic-writeback-operators",
+      "rows": 7,
+      "dims": 512,
+      "streams": 1,
+      "writeback_cases": 6,
+      "pss_tree_exact": true,
+      "mixed_exponents": true,
+      "guard_exact": true,
+      "inplace_exact": true,
+      "graph_exact": true,
+      "fp64_max_bound_ratio": 0.195822858,
+      "arm": "writeback-7-small"
+    },
+    {
+      "scope": "synthetic-writeback-operators",
+      "rows": 33,
+      "dims": 512,
+      "streams": 8,
+      "writeback_cases": 6,
+      "pss_tree_exact": true,
+      "mixed_exponents": true,
+      "guard_exact": true,
+      "inplace_exact": true,
+      "graph_exact": true,
+      "fp64_max_bound_ratio": 0.23347851,
+      "arm": "writeback-33-wide"
+    },
+    {
+      "scope": "synthetic-writeback-operators",
+      "rows": 129,
+      "dims": 2560,
+      "streams": 4,
+      "writeback_cases": 6,
+      "pss_tree_exact": true,
+      "mixed_exponents": true,
+      "guard_exact": true,
+      "inplace_exact": true,
+      "graph_exact": true,
+      "fp64_max_bound_ratio": 0.23347851,
+      "arm": "writeback-129-model"
+    },
+    {
+      "scope": "synthetic-writeback-operators",
+      "rows": 257,
+      "dims": 512,
+      "streams": 1,
+      "writeback_cases": 6,
+      "pss_tree_exact": true,
+      "mixed_exponents": true,
+      "guard_exact": true,
+      "inplace_exact": true,
+      "graph_exact": true,
+      "fp64_max_bound_ratio": 0.23347851,
+      "arm": "writeback-257-small"
+    },
+    {
+      "scope": "synthetic-writeback-operators",
+      "rows": 2048,
+      "dims": 2560,
+      "streams": 4,
+      "writeback_cases": 6,
+      "pss_tree_exact": true,
+      "mixed_exponents": true,
+      "guard_exact": true,
+      "inplace_exact": true,
+      "graph_exact": true,
+      "fp64_max_bound_ratio": 0.23347851,
+      "arm": "writeback-2048-model"
+    },
+    {
+      "scope": "synthetic-hc-operators",
+      "geometry": "model",
+      "rows": 1,
+      "prefill": 0,
+      "down_parts": 32,
+      "fused": true,
+      "fp64_max_bound_ratio": 0.23347851,
+      "bf16_max_steps": 0,
+      "max_observed_abs": 2.03168497e+20,
+      "mixed_max_abs": 1.4609375,
+      "norm_mode": 0,
+      "calibration_bytes": 0,
+      "calibration_median": 0,
+      "calibration_lower": 0,
+      "calibration_upper": 0,
+      "payload_bytes": 0,
+      "writeback_cases": 6,
+      "decomposed_exact": true,
+      "clear_guard_exact": true,
+      "inplace_exact": true,
+      "chunk_exact": true,
+      "graph_exact": true,
+      "inputs_immutable": true,
+      "arm": "hc-decode"
+    },
+    {
+      "scope": "synthetic-hc-operators",
+      "geometry": "model",
+      "rows": 33,
+      "prefill": 1,
+      "down_parts": 1,
+      "fused": false,
+      "fp64_max_bound_ratio": 0.23347851,
+      "bf16_max_steps": 0,
+      "max_observed_abs": 2.04952064e+20,
+      "mixed_max_abs": 1.4765625,
+      "norm_mode": 0,
+      "calibration_bytes": 0,
+      "calibration_median": 0,
+      "calibration_lower": 0,
+      "calibration_upper": 0,
+      "payload_bytes": 0,
+      "writeback_cases": 6,
+      "decomposed_exact": true,
+      "clear_guard_exact": true,
+      "inplace_exact": true,
+      "chunk_exact": true,
+      "graph_exact": true,
+      "inputs_immutable": true,
+      "arm": "hc-prefill"
+    }
+  ]
+}

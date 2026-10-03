@@ -27,7 +27,7 @@ __global__ void wb(lie_cuda_hc_writeback_args a,void *out) {
     if (a.mode) h=round_bf((double)h+round_bf((double)round_bf(branch)*val(a.inject.data,row*a.streams+stream)));
     save(out,i,h);
 }
-// Scalar GPU tree specification of the prior writeback's FP32 pair order.
+// Scalar GPU specification of the original TensorFold adjacent-four order.
 // This uses neither block synchronization nor warp collectives, and consumes
 // the independent writeback oracle's BF16 output, not production PSS values.
 __global__ void wb_tree(const void *out,float *pss,unsigned rows,unsigned dims,unsigned streams) {
@@ -35,11 +35,18 @@ __global__ void wb_tree(const void *out,float *pss,unsigned rows,unsigned dims,u
     if (at>=(size_t)rows*streams*(dims/256)) return;
     unsigned s=at%streams,chunk=(at/streams)%(dims/256),row=at/(streams*(dims/256));
     size_t start=((size_t)row*streams+s)*dims+chunk*256;
-    float tree[256];
-    for (unsigned i=0;i<256;++i) { float v=val(out,start+i);tree[i]=__fmul_rn(v,v); }
-    for (unsigned offset=128;offset;offset/=2)
-        for (unsigned i=0;i<offset;++i) tree[i]=__fadd_rn(tree[i],tree[i+offset]);
-    pss[at]=tree[0];
+    float lanes[64];
+    const unsigned order[3]={0,2,3};
+    for (unsigned i=0;i<64;++i) {
+        float one=val(out,start+4*i+1);float v=__fmul_rn(one,one);
+        for (unsigned j=0;j<3;++j) { float x=val(out,start+4*i+order[j]);v=__fmaf_rn(x,x,v); }
+        lanes[i]=v;
+    }
+    for (unsigned warp=0;warp<2;++warp)
+        for (unsigned offset=16;offset;offset/=2)
+            for (unsigned i=0;i<offset;++i)
+                lanes[warp*32+i]=__fadd_rn(lanes[warp*32+i],lanes[warp*32+i+offset]);
+    pss[at]=__fadd_rn(lanes[0],lanes[32]);
 }
 __global__ void norm(lie_cuda_hc_args a,void *out) {
     size_t i=(size_t)blockIdx.x*blockDim.x+threadIdx.x;if (i>=(size_t)a.rows*a.streams*a.dims) return;
@@ -81,7 +88,9 @@ __global__ void sum(const void *x,unsigned rows,unsigned dims,unsigned streams,u
     } else start=at*width;
     double v=0,mag=0;
     for (unsigned d=0;d<width;++d) { double term=val(x,start+d);if (squares) term*=term;v+=term;mag+=fabs(term); }
-    double nu=(squares?8.0:5.0)*0x1p-24;out[at]=make_double2(v,nu/(1-nu)*mag+0x1p-120);
+    // Four-adjacent sequential accumulation adds one rounding level compared
+    // with a balanced tree: 3+5+1 for PSS, 3+3 for a group32 sum.
+    double nu=(squares?9.0:6.0)*0x1p-24;out[at]=make_double2(v,nu/(1-nu)*mag+0x1p-120);
 }
 }
 extern "C" cudaError_t lie_test_hc_writeback(const lie_cuda_hc_writeback_args *a,void *out) {

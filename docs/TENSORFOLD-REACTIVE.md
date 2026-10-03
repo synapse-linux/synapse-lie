@@ -21,6 +21,12 @@ cases. The corrected registration cleanup runs only after request futures are
 quiescent; cancelled/refused admissions are included even when they never
 entered the decoder's live/drop lists.
 
+The separate [native HC correction](DGX-HC-ORDER.md) now matches all11 first
+original-weight HC GPU fields and preserves the same C17 completion/credit
+contracts. It adds no host wait, allocation or inference thread. That component
+qualification does not replace this complete original-path comparison or
+establish48-layer native numerical/performance parity.
+
 ## Fixed geometry and definitions
 
 Source pin17c73e189f5e6a5304cda7ea37f086f9c49b4788, recipe

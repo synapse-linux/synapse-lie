@@ -1,5 +1,12 @@
 # HC writeback in the complete original model
 
+Historical native-tree qualification: "original FP32 pairs" below refers to
+the preceding native implementation's pairs. A subsequent retained original
+TensorFold GPU comparison found a different adjacent-four reduction order.
+The [2026-10-04 correction](DGX-HC-ORDER.md) now matches all11 first HC fields
+exactly. The historical measurements below remain unchanged and are not
+relabelled as performance measurements of that correction.
+
 The CUDA writeback now performs the last five levels of its sum-of-squares tree
 inside one warp, preserving the original FP32 pairs. With four streams, block
 barriers fall from 40 to 20 per writeback. The complete 48-layer engine, C17

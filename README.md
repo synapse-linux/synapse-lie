@@ -1,5 +1,13 @@
 # synapse-lie — Local Inference Engine
 
+The native first HC prefill now matches all11 retained original GPU fields
+bit for bit. Adjacent-four reductions and the original floating-point
+normalization instructions replace the preceding native arithmetic order.
+The native build and12 focused GPU arms pass, including three CUDA sanitizers.
+No inference host wait, allocation or thread is added; shared C17 reactive
+ownership remains unchanged. Complete48-layer numerical and native performance
+parity remain open. See [exactness, provenance and scope](docs/DGX-HC-ORDER.md).
+
 The complete TensorFold v0.6.1 recipe baseline is qualified, and its numerical
 conversion resumes against those controls. All814 original engine files and27 recipe files
 are imported; only the official default patch is applied. The original GPU/HTTP

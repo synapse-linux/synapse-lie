@@ -1,5 +1,29 @@
 # DS4 / synapse-lie coordination
 
+## Native HC arithmetic qualification — 2026-10-04
+
+Dedicated .158 source capsuleff9f2a4b34632a2c verifies369 files and completes
+one native CUDA build plus12 GPU arms under the unchanged persistent exclusive
+lease device66306/inode35395086. Model files and retained original GPU inputs
+remain read-only. All11 first HC fields match exactly; independent GPU
+writeback/HC checks and memcheck/initcheck/racecheck pass. Whole-model parity
+and native performance remain unqualified by this component campaign.
+
+The initial capsule's missing target-profile build1/controller125, the
+reduction-only intermediate result and host-only cache-inspection failure
+remain recorded separately. Successful original compiler inspection is
+read-only and initializes no GPU. No reference restart or foreign signal occurs.
+GPU/ACPI peaks46/55.4 C, minimum firmware margin50 C, no violations.
+
+Collection verifies253 raw files,192 recorded owned identities absent and9
+immutable capsules. Archive SHA-256
+d73b6504b51db15dc2d1b6b82f72b71e5f11931383b8fc4be4b6ebe2e9b786d3;
+all extracted-file hashes pass locally. Independent postflight verifies
+qualifier/collector retirement, lease available, GPU free, native binary/library
+hashes and reference STOP/configuration/image/mounts preserved. Source/build/cache/
+evidence remain persistent; no DS4, .155/.157, installation, tuning, deployment
+or publication action occurs. [Receipts and scope](DGX-HC-ORDER.md).
+
 ## Complete-path C demand window — 2026-10-03
 
 The dedicated .158 ownership covers the shared C17 gate, complete original

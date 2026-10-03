@@ -1,5 +1,12 @@
 # Reactive execution inside pure inference — investigation, not a speed claim
 
+The [native HC arithmetic correction](DGX-HC-ORDER.md) preserves the shared
+C17 stage/stream/guard, credit and completion ownership. All11 first original
+HC fields now match the retained original GPU capture exactly; one native
+build and12 GPU arms pass. No inference host wait, allocation or thread is
+added. This closes a numerical difference, not a reactive performance
+hypothesis or whole-model numerical/performance acceptance gate.
+
 The complete TensorFold v0.6.1 C/Python baseline now preserves all200 original
 full token witnesses through64K, and the reverse-order8K prefill repetition
 differs by0.022%. These are baseline continuity controls using the unchanged

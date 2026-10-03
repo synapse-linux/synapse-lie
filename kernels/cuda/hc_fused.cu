@@ -4,6 +4,7 @@
 // Copyright (c) 2026 TensorFold contributors; third_party/TensorFold-LICENSE.
 // C17 spans, preserved intermediate buffers and launch wrappers: Synapse.
 #include "cuda_hc_internal.h"
+#include "hc_reduce.cuh"
 #include "qmm_frag.cuh"
 #include <cstdio>
 namespace {
@@ -15,10 +16,7 @@ template<int BN> struct Stage {
     static constexpr int BYTES=X+W+2*S+XS;
 };
 __device__ __forceinline__ float bf(float x) { return __bfloat162float(__float2bfloat16_rn(x)); }
-__device__ __forceinline__ float sum32(float x) {
-    for (int d=16;d;d/=2) x+=__shfl_xor_sync(0xffffffffu,x,d);
-    return x;
-}
+using lie_hc_reduction::sum32_leader;
 template<typename T> __device__ T *buffer(const lie_cuda_hc_args &a,unsigned i) { return (T*)a.buffers[i].data; }
 
 // The weights stay in the already owned 64-column B-fragment layout. Down
@@ -37,7 +35,7 @@ fused_down(lie_cuda_hc_args a,unsigned parts,const unsigned *guard) {
         float total=0;
         if (tid<M) for (unsigned c=0;c<a.dims/256;++c)
             total+=buffer<float>(a,LIE_HC_PSS)[((size_t)tid*(a.dims/256)+c)*a.streams+st];
-        inv[tid]=tid<M?1.f/sqrtf(total/a.dims+a.epsilon):0.f;
+        inv[tid]=tid<M?lie_hc_reduction::inverse_rms(total,a.dims,a.epsilon):0.f;
     }
     __syncthreads();
     auto load=[&](int stage,int g) {
@@ -53,7 +51,7 @@ fused_down(lie_cuda_hc_args a,unsigned parts,const unsigned *guard) {
                 if (!n0) buffer<B>(a,LIE_HC_NORMED)[pos]=__float2bfloat16_rn(v);
             }
             px[row*32+swz<4>(row,ch)*8+lane%8]=__float2bfloat16_rn(v);
-            float sum=sum32(v);
+            float sum=sum32_leader(v);
             if (!lane) {
                 sums[row]=sum;
                 if (!n0 && row<M) buffer<float>(a,LIE_HC_NORM_SUMS)[(size_t)row*KG+g]=sum;
@@ -173,7 +171,7 @@ fused_upmix(lie_cuda_hc_args a,const unsigned *guard) {
     }
     __syncthreads();
     for (int row=warp;row<BM;row+=4) {
-        float sum=sum32(mixed[row*32+lane]);
+        float sum=sum32_leader(mixed[row*32+lane]);
         if (!lane && row<M) buffer<float>(a,LIE_HC_MIX_SUMS)[(size_t)row*(a.dims/32)+dim0/32]=sum;
     }
 }

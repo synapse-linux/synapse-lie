@@ -1,0 +1,37 @@
+{
+  "scope": "Read-only original norm compiler artifacts; no GPU initialization, compile or inference",
+  "files": [
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1/triton/YF2SWMDSQFUTEAIFCMVP7BAPEDFPGT2RC7AO7HWUKZQYHS6H4YHQ/_hc_normed.json",
+      "sha256": "54b7c676dd9efff9bec09c4b0e110de9adcd5cd10746db198d182af631869104"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1/triton/YF2SWMDSQFUTEAIFCMVP7BAPEDFPGT2RC7AO7HWUKZQYHS6H4YHQ/_hc_normed.llir",
+      "sha256": "3d0b13f88c25c0494d4cfea96adae389ef22600912161f6e0a46fd942b47c4c1"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1/triton/YF2SWMDSQFUTEAIFCMVP7BAPEDFPGT2RC7AO7HWUKZQYHS6H4YHQ/_hc_normed.ptx",
+      "sha256": "cd55b1ea06cbe1efad810781d8f36d6186f2f05448a3ddafcc133bf7119b677f"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1/triton/YF2SWMDSQFUTEAIFCMVP7BAPEDFPGT2RC7AO7HWUKZQYHS6H4YHQ/_hc_normed.ttgir",
+      "sha256": "6d83cc8a7f039a245f439eea64e2926bf7a800f35cdf1e511cd400e0d6921bc1"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton/IK32XPXAM7QVRIZ4JGYLUGBFPAZFJW4HJQE2B753OLTW357I5TWQ/_hc_normed.json",
+      "sha256": "a6d45fc2351c77f1a0070ddd835ead876d5993f5cd9aec91b031b3a68f8e027c"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton/IK32XPXAM7QVRIZ4JGYLUGBFPAZFJW4HJQE2B753OLTW357I5TWQ/_hc_normed.llir",
+      "sha256": "01aea626647b36b435a9afd5c3d64a5f58043256bb0383cf606f479c639ba70d"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton/IK32XPXAM7QVRIZ4JGYLUGBFPAZFJW4HJQE2B753OLTW357I5TWQ/_hc_normed.ptx",
+      "sha256": "fffd5867b60f2307e0e718ee95ded302f31f5ca88d7b1289e01a964adce337bf"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton/IK32XPXAM7QVRIZ4JGYLUGBFPAZFJW4HJQE2B753OLTW357I5TWQ/_hc_normed.ttgir",
+      "sha256": "0d43a5b62e72eec4dee5875bf07befe93bbf99e23efce2d31cbdf1968702a695"
+    }
+  ]
+}

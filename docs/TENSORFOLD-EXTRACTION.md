@@ -8,6 +8,15 @@ original engine for the performance baseline. It is not a completed C17 port
 or production HTTP/reactive binding. See [source, API and test scope](TENSORFOLD-PATH.md).
 The qualified owned C17/CUDA work below remains a separate implementation.
 
+The complete v0.6.1 [C-entry baseline](TENSORFOLD-C-ENTRY.md) and
+[shared C17 demand gate](TENSORFOLD-REACTIVE.md) now preserve original outputs
+and measured rates through64K. Numerical conversion resumes against those
+controls. The [native first HC correction](DGX-HC-ORDER.md) matches all11
+retained original GPU fields exactly and adds no host wait, allocation or
+thread. Full48-layer parity, native batching, production core jobs and matched
+native performance remain acceptance gates; the complete original numerical
+path is still available unchanged.
+
 The [complete speculative campaign](TENSORFOLD-DECODE.md) now enables the
 unchanged upstream MTP6/confidence0.6 and prompt-lookup path. Direct/C17-entry
 decode is55.58/55.66 token/s on short prose, five measured trials, and

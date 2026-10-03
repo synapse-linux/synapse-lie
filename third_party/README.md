@@ -88,6 +88,12 @@ pin. C17 span contracts/composition and scalar GPU test oracles are first-party;
 the upstream MIT contributors' notice covers the numerical derivation. See
 [HC ownership and qualification](../docs/CUDA-HC.md). The small-row fused readout
 remains separate work; this port does not import the TensorFold serving runtime.
+The [HC arithmetic-order correction](../docs/DGX-HC-ORDER.md) retains this MIT
+source ancestry. It follows the audited original adjacent-four reductions and
+floating-point instruction contract; read-only historical/v0.6.1 compiled
+artifact identities and source pins are recorded with the qualification.
+The new C17 capture client/controller and CUDA reduction helper retain their
+first-party MIT markers. No v0.6.1 Apache source is copied or relabelled.
 The C HC loader uses tensor naming/shape facts from pinned family `weights.py`
 and scale/delta thresholds derived from `reader.py`. Both hashes were verified.
 Bounded calibration, conservative reduction-interval ambiguity checks, view

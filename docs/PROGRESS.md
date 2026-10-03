@@ -1,5 +1,33 @@
 # Isolated OpenAI reactive API increment
 
+## First native HC equals the original GPU capture — 2026-10-04
+
+The native original-weight64-row HC now matches all11 retained original GPU
+fields bit for bit, including its2560 partial sums and655360 normalized
+values. The C17 input/weight loader is unchanged. CUDA now follows the
+original adjacent-four sequential accumulation and warp layout; standalone
+and fused normalization use the original explicit div.full/epsilon/sqrt.approx
+instructions. Both audited historical and v0.6.1 compiler artifacts show that
+instruction sequence. No host allocation, synchronization, thread or change
+to the shared reactive lifetime/credit contracts is introduced.
+
+Source capsuleff9f2a4b34632a2c verifies369 files. The native build and12 GPU
+arms pass, including exact independent writeback oracles, model decode/prefill,
+the actual first HC capture and memcheck/initcheck/racecheck. Original capture
+equality remains bit-exact; nonlinear BF16 criteria are unchanged. The FP64
+sum bound reflects the stated arithmetic depth. The initial missing-profile
+build failure, intermediate downstream mismatches and host inspection failure
+remain separate evidence. This is component qualification, not complete new
+model inference, performance parity or a reactive speedup.
+
+Final collection verifies253 raw files,192 recorded identities absent and9
+immutable capsules. Independent postflight verifies retired qualifier/collector,
+GPU free, persistent lease available and the stopped reference preserved.
+GPU/ACPI peaks46/55.4 C, minimum firmware margin50 C, no violations. Sources
+and evidence stay persistent. Next: complete48-layer capture, sampled-output
+parity and matched native performance. Native MTP/vision remain with other forks.
+[Exact values, source identities and failures](DGX-HC-ORDER.md).
+
 ## Shared C17 demand in complete numerical inference — 2026-10-03
 
 The shared C17 `lie_round` now gates the complete original TensorFold numerical
