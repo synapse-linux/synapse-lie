@@ -5,8 +5,13 @@
 The corrected owner-supplied TensorFold recipe pins v0.6.1. All814 engine and27
 recipe files are independently imported; only the default official patch is
 applied without fuzz, yielding815 engine files. Original Apache/MIT/third-party
-notices are preserved. The complete original HTTP/GPU path is being tested on
-.158 before conversion resumes. Production numerical/runtime code is unchanged;
+notices are preserved. The complete original HTTP/GPU cycle passes on
+.158 before conversion resumes: 139 requests, 56 full greedy ID comparisons,
+tool/image checks and the original 62.9K needle. Prose/code-reasoning C1 medians
+are 53.83/65.31 tok/s; fresh 64K prefill is 2443.29 tok/s. Additional
+2048-output occupied-context tests pass, three per point through64K; median
+64K prefill/decode2425.78/44.07 tok/s. These use original TensorFold HTTP, not
+the C entry or owned port. Original and added workloads are separated. Historical headline parity is not claimed. Production numerical/runtime code is unchanged;
 the v0.3.6.3 reference remains preserved. See [source and qualification gate](TENSORFOLD-V061.md).
 The superseded uncommitted vLLM import is removed from active source and retained
 under ignored evidence; no vLLM runtime, GPU run, installation or commit occurs.

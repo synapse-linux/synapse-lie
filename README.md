@@ -3,7 +3,13 @@
 The current owner-directed gate is the **complete TensorFold v0.6.1 recipe
 baseline before conversion**. All814 original engine files and27 recipe files
 are imported; only the official default patch is applied. The original GPU/HTTP
-path is being tested on .158, with quality/performance acceptance pending.
+cycle passes on .158: 139 requests, full serial/MTP/concurrent token parity,
+tool/image checks and the original needle at 62.9K. Original C1 prose/code
+reasoning decode medians are 53.83/65.31 tok/s; fresh 64K prefill is 2443.29
+tok/s. Additional original-path controls complete three actual 2048-output requests
+at every8K–64K point: 64K prefill/decode2425.78/44.07 tok/s. These results use
+TensorFold's original HTTP server; the new v0.6.1 C-entry binding is the next gate. Historical
+headline performance parity and owned C17 conversion remain open.
 See [complete source, protocol and scope](docs/TENSORFOLD-V061.md).
 
 The owned C17/CUDA engine now samples completed logits on the GPU through the

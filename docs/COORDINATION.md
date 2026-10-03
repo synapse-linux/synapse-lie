@@ -1,6 +1,6 @@
 # DS4 / synapse-lie coordination
 
-## Complete TensorFold v0.6.1 baseline in progress — 2026-10-03
+## Complete TensorFold v0.6.1 original baseline — 2026-10-03
 
 The owner requires complete source import and original-path qualification before
 conversion resumes. On dedicated .158, source capsule78e78c898d4bf7c9 verifies
@@ -8,8 +8,19 @@ conversion resumes. On dedicated .158, source capsule78e78c898d4bf7c9 verifies
 lease and fan/firmware monitor cover the original v0.6.1 HTTP/GPU baseline,
 including private kernel compilation and requests. The pinned v0.3.6.3 reference
 stays stopped and retains its image/configuration/mounts. No dependency install,
-host tuning, service deployment, .157 action or publication. Source/readiness
-and upstream HC self-checks pass; numerical/performance acceptance is pending.
+host tuning, service deployment, .157 action or publication. The resumed complete
+original cycle exits 0 with 139 requests, all 56 serial/MTP/concurrent full ID
+comparisons and the original tool/image/62.9K needle checks passing. The leased
+baseline collection verifies 25 files, 231 owned identities absent and both
+capsules unchanged. GPU/ACPI peaks 73/83.6 C, minimum firmware headroom 12 C,
+no thermal violations. The initial interrupted cycle preserves controller125 /
+container137 and 83 completed records. Additional 2048-output tests at occupied
+8K–64K contexts pass under the same exclusive lease, retaining all engine/recipe
+bytes and the stopped reference. Final postflight1791044701177306187 ns verifies
+39 files,238 owned identities absent plus collector absent, all three capsules
+unchanged, GPU free and lease free before acquisition. Extended GPU/ACPI peaks
+73/84.5 C, minimum headroom11 C, no thermal violations. These original HTTP
+results precede the new C-entry binding; they do not qualify that binding. Historical headline parity remains open.
 See [full source and test gate](TENSORFOLD-V061.md).
 
 ## Native shared sampling window — 2026-10-03

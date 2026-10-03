@@ -1,0 +1,58 @@
+{
+  "time_ns": 1791044701177306187,
+  "exit_code": 0,
+  "supervisor": {
+    "pid": 816039,
+    "start_ticks": 74124993,
+    "group": 816039,
+    "parent": 816038,
+    "state": "R"
+  },
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "lease_free_before_acquire": true,
+  "archive": {
+    "archive": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-v061-collection-final-r1/evidence.tar.gz",
+    "sha256": "9a6f3951a2e04106ae5d652ec05055c4824a02de061b555db99809a53f211ad8",
+    "files": 39,
+    "identities_absent": 238,
+    "collector": {
+      "pid": 815642,
+      "start_ticks": 74117019,
+      "group": 815642,
+      "parent": 815641,
+      "state": "R"
+    },
+    "exit_code": 0
+  },
+  "owned_identities_absent": 238,
+  "collector_absent": true,
+  "capsules": [
+    {
+      "id": "78e78c898d4bf7c9",
+      "files": 849,
+      "unchanged": true
+    },
+    {
+      "id": "801f56ba21ff5eba",
+      "files": 849,
+      "unchanged": true
+    },
+    {
+      "id": "a87530cbc12b4dd9",
+      "files": 5,
+      "unchanged": true
+    }
+  ],
+  "collected_files_verified": 39,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "reference_container": "5917f7e59b320cd4a75ca30a31cc01f49987f3ccc1f59d811e0f65a10bb6660a",
+  "reference_image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+  "gpu_free": true,
+  "gpu_uuid": "GPU-3c776c03-84d7-ca7e-5851-643dbf837f3c",
+  "ended_ns": 1791044701292196847
+}
