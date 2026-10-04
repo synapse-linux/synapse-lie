@@ -1,5 +1,10 @@
 # Restoring the original QSA score layout
 
+The subsequent [router rounding correction](DGX-ROUTER-ROUNDING.md) identifies
+the selected4K upstream counterexample and passes921 observed model fields
+after restoring the original instructions. Timings and the failed128K gate
+below remain the preserved pre-router baseline.
+
 The native scoring port now restores the original 64-block CTA tile, four
 warps and eight contiguous dimensions per lane. Its eight register row groups
 reuse each query head, preserving the per-score FMA, half-warp reduction,

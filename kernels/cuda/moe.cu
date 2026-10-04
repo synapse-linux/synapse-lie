@@ -74,6 +74,16 @@ __global__ __launch_bounds__(128) void router(const __nv_bfloat16 *x,const __nv_
     }
 }
 __device__ float bf(float x) { return __bfloat162float(__float2bfloat16_rn(x)); }
+// Preserve the current original _topk_rows PTX, including its division
+// rounding before the BF16 weight store. Ordinary CUDA division crosses
+// a BF16 midpoint on the retained actual layer35 row900 logits.
+__device__ float router_exp(float x) {
+    float y=x*0x1.715476p+0f,z;
+    asm("ex2.approx.f32 %0,%1;":"=f"(z):"f"(y));return z;
+}
+__device__ float router_divide(float x,float y) {
+    float z;asm("div.full.f32 %0,%1,%2;":"=f"(z):"f"(x),"f"(y));return z;
+}
 __device__ void warp_max(float &v,int &id) {
     #pragma unroll
     for (unsigned delta=16;delta;delta>>=1) {
@@ -111,7 +121,7 @@ __global__ __launch_bounds__(128) void select(const float *logits,int *picks,flo
         __syncthreads();
         if (!tid) {
             if (!j) top=best;
-            float ex=__expf(best-top);selected[j]=ex;total+=ex;
+            float ex=router_exp(best-top);selected[j]=ex;total+=ex;
             picks[static_cast<size_t>(row)*slots+j]=chosen;
         }
         #pragma unroll
@@ -119,9 +129,9 @@ __global__ __launch_bounds__(128) void select(const float *logits,int *picks,flo
         __syncthreads();
     }
     if (!tid) {
-        for (unsigned j=0;j<slots-1;++j) weights[static_cast<size_t>(row)*slots+j]=bf(selected[j]/total);
+        for (unsigned j=0;j<slots-1;++j) weights[static_cast<size_t>(row)*slots+j]=bf(router_divide(selected[j],total));
         picks[static_cast<size_t>(row)*slots+slots-1]=ne;
-        weights[static_cast<size_t>(row)*slots+slots-1]=bf(1.f/(1.f+__expf(-bf(shared))));
+        weights[static_cast<size_t>(row)*slots+slots-1]=bf(router_divide(1.f,1.f+router_exp(-bf(shared))));
     }
 }
 template<bool BF>

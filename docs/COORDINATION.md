@@ -1,5 +1,26 @@
 # DS4 / synapse-lie coordination
 
+## Original router instruction rounding — 2026-10-04
+
+Dedicated .158 uses the unchanged persistent exclusive lease device66306/inode
+35395086. Bounded three-file capsules preserve original849/native391 source
+bindings. The isolated correction changes only kernels/cuda/moe.cu among179
+production/build files, preserving shared C17 reactive contracts. All13 CPU/
+CUDA/sanitizer qualification arms/controller0 and subsequent921-field model4K
+recapture with three arms/controller0 pass. Fresh128K72-field recapture and the
+full256-output control also pass; prior strict failures remain125. All completed controllers verify GPU free and
+reference STOP with full configuration/image/mounts preserved. Raw activations
+remain persistent on .158, with SHA-verified metadata and command exit receipts
+also stored locally. No HTTP restart, .157 action, foreign signal, installation,
+tuning or model alteration occurs. The fixed dgx-parity-remote.py entry point
+reuses the approved prefix. [Witnesses and scope](DGX-ROUTER-ROUNDING.md).
+
+Final collection/postflight verify4865 files/12 capsules, corrected391-source
+identity/five CUDA artifacts and278/279 absent owned process identities.
+Archive SHA-256 eaac09fca7617931eb3c49792f84d3323f8274f524dae44c2f6b4b69b5b14be9,
+3329164926 bytes, and every archived member also verify locally. Initial
+collector bookkeeping125 stays preserved; corrected collection/postflight0.
+
 ## Original QSA64, complete controls and strict sparse diagnostics — 2026-10-04
 
 Dedicated .158 retains exclusive persistent lease device66306/inode35395086.

@@ -1,5 +1,32 @@
 # Isolated OpenAI reactive API increment
 
+## Original router instruction rounding — 2026-10-04
+
+The actual4K prefix investigation verifies layer35 attention and HC inputs
+exact, then finds a differing routed MoE weight at row900/slot1 of the second
+2048-row chunk. Router logits, expert picks, activations and slot outputs are
+exact. On equal actual logits, original div.full.f32 removes the single weight
+mismatch across22528 weights; ordinary CUDA division reproduces the failure.
+One CUDA file restores the original exponential/division instructions before
+BF16 weight rounding, preserving the other178 production hashes and shared
+C17 reactive contracts. Debug/Release/ASan/UBSan each pass8 focused CTests;
+CUDA build,12 synthetic MoE cases,24 GPU guard cases and actual-input exact
+replays in Release/ASan/UBSan/four CUDA sanitizers pass. All13 arms/controller0.
+Model4K recapture matches all921 observed fields including final logits, with
+all three arms/controller0. Fresh128K capture matches all72 fields across12
+attention layers and all36 native status words remain zero. A separate
+uninstrumented256-output control matches both complete witnesses; native/
+original prefill1720.745/2342.860,decode25.829/30.978 tok/s, one paired trial.
+Prior failures remain preserved; full execution/performance acceptance stays
+open. [Witnesses, rounding and scope](DGX-ROUTER-ROUNDING.md).
+
+Collection/postflight verify4865 files,12 capsules,391 corrected sources and
+278/279 absent identities, with the corrected five CUDA artifacts unchanged.
+The archive SHA-256 and every4865 member verify locally without extraction;
+raw proofs remain persistent on .158 too. Initial collection125 from a missing
+redundant capsule-path field remains preserved; corrected collection/postflight0.
+GPU/lease free, reference STOP/full configuration/image/mounts preserved.
+
 ## Original QSA64 and failed actual128K numerical gate — 2026-10-04
 
 The score kernel restores the original64-block/four-warp CTA with eight register

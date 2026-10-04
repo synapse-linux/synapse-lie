@@ -1,5 +1,11 @@
 # Experimental transitional execution ABI 2
 
+The [router rounding restoration](DGX-ROUTER-ROUNDING.md) changes only private
+CUDA exponential/division instructions before BF16 weight stores. Public ABI,
+spans, fault guards, state transactions, shared C17 reactive scheduling,
+resource accounting and metrics remain unchanged. Diagnostic captures are
+separate from production execution and performance evidence.
+
 The [original QSA64 restoration](DGX-QSA-LAYOUT.md) changes only private CUDA
 score layout. Score/selector ABI1, spans, fault bits, stream ordering, state
 transactions, accounting and public metrics remain unchanged. No inference

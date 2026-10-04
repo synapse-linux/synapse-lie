@@ -1,0 +1,187 @@
+{
+  "started_ns": 1791110027656348112,
+  "supervisor": {
+    "pid": 2388971,
+    "start_ticks": 80657640,
+    "group": 2388970,
+    "parent": 2388970,
+    "state": "R"
+  },
+  "exit_code": 0,
+  "errors": [],
+  "postflight": true,
+  "numerical_conversion_accepted": false,
+  "performance_accepted": false,
+  "scope": "Immutable evidence, artifact and process-retirement verification only",
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "lease_free_before_acquisition": true,
+  "qualified_artifacts_sha256": {
+    "synapse-lie-bench": "7c3ee215348a4e9da6e869032e46d5b4ed50cac58651bbfa76451b3eead66538",
+    "test-cuda-forward-capture": "5dacd0a419743177ac2fee7c4888a66336cbbd67a8b08b3cef484593b84344a1",
+    "test-cuda-layer-guards": "7244b218389307011dc73a7fcd71fe90fbe2383411f17bbffd166d3bf89923e3",
+    "test-cuda-qsa-score": "74884abcf2835e25ce3f29d8e1d0e9e290dbcaed8d61badea8fb92a0a8b2aee0"
+  },
+  "campaigns": {
+    "native-qsa-prefix-capture-r1": {
+      "exit_code": 125,
+      "fields_compared": 920,
+      "exact_fields": 818,
+      "activation_files_verified": 2080,
+      "observer_executable_sha256": "50c62643af39147077d01ddda638c36ae67d40d895d8ed3f15a70d6669494322",
+      "first_output_equal": null,
+      "errors": [
+        {
+          "type": "RuntimeError",
+          "message": "Observed model request failed"
+        }
+      ]
+    },
+    "native-gdn-prefix-capture-r1": {
+      "exit_code": 125,
+      "fields_compared": 44,
+      "exact_fields": 28,
+      "activation_files_verified": 89,
+      "observer_executable_sha256": "5f71e6adeb0c7b08f08dc26d05f6a721e3c47ed16b05a475a205d3e051c160c1",
+      "first_output_equal": true,
+      "errors": [
+        {
+          "type": "RuntimeError",
+          "message": "Actual4K prefix fields differ; numerical conversion gate remains open"
+        }
+      ]
+    },
+    "native-attn-hc-prefix-capture-r1": {
+      "exit_code": 125,
+      "fields_compared": 69,
+      "exact_fields": 64,
+      "activation_files_verified": 148,
+      "observer_executable_sha256": "1aa8150556ffc7e3bcc9eaf535fcb71a337194bcb2f15386f87a7d8b9628b4b2",
+      "first_output_equal": true,
+      "errors": [
+        {
+          "type": "RuntimeError",
+          "message": "Actual4K prefix fields differ; numerical conversion gate remains open"
+        }
+      ]
+    },
+    "native-moe-prefix-capture-r1": {
+      "exit_code": 125,
+      "fields_compared": 23,
+      "exact_fields": 15,
+      "activation_files_verified": 48,
+      "observer_executable_sha256": "8a613cfc0ceb1e03cfd54db6c7e4e94617d5c512d41361778cc4332edc174eca",
+      "first_output_equal": true,
+      "errors": [
+        {
+          "type": "RuntimeError",
+          "message": "Actual4K prefix fields differ; numerical conversion gate remains open"
+        }
+      ]
+    },
+    "native-router-weights-r1": {
+      "exit_code": 0,
+      "arms": 3,
+      "fields_compared": null,
+      "all_fields_exact": null,
+      "all_full_ids_equal": null
+    },
+    "native-router-qualification-r1": {
+      "exit_code": 0,
+      "arms": 13,
+      "fields_compared": null,
+      "all_fields_exact": null,
+      "all_full_ids_equal": null
+    },
+    "native-router-prefix-parity-r1": {
+      "exit_code": 0,
+      "arms": 3,
+      "fields_compared": 921,
+      "all_fields_exact": true,
+      "all_full_ids_equal": null
+    },
+    "native-router-128k-capture-r1": {
+      "exit_code": 0,
+      "arms": 3,
+      "fields_compared": 72,
+      "all_fields_exact": true,
+      "all_full_ids_equal": null
+    },
+    "native-router-128k-parity-r1": {
+      "exit_code": 0,
+      "arms": 2,
+      "fields_compared": null,
+      "all_fields_exact": null,
+      "all_full_ids_equal": true
+    }
+  },
+  "corrected_source_files_verified": 391,
+  "corrected_artifacts_sha256": {
+    "synapse-lie-bench": "63298ec25a50ee80f90205023fe075eaaf8ac48405aff1e7378792ad5a1c5b00",
+    "test-cuda-forward-capture": "91bce9bf429726f919435f15cedef96330f58f2293dd745d2da71977ef3403ab",
+    "test-cuda-layer-guards": "695f4948684daf8b82ee15915e5cf2a2251db4db740841218dfdfdafb170e1be",
+    "test-cuda-qsa-score": "4c9cd58900e252763d146d25305a73ed01201b607154b2ac4c7b27d9f83cab35",
+    "test-cuda-moe": "6ce1dfc0566cc9d66acd7931a42278820b7a2739388c1a996461f29491710d6d"
+  },
+  "capsules": {
+    "005df23249607a6a": {
+      "verified_files": 3,
+      "manifest_sha256": "826f2edc125afba6901574a600338ba5098daa320c05deed6cf71b2ba138763c"
+    },
+    "175d21b14ab2be06": {
+      "verified_files": 3,
+      "manifest_sha256": "6f1bccff3028bc43ba80f060aaf0535098b25a2ef6b2106e063531d22379c227"
+    },
+    "2b421679258769c1": {
+      "verified_files": 3,
+      "manifest_sha256": "108c34b92715249f062756fcb583ccae5cf1761142aefedea20368f88e0ac162"
+    },
+    "42381778dadb0ec0": {
+      "verified_files": 1,
+      "manifest_sha256": "863e0bcd90042583fa90df79c6ef9bb32d29e390388b0682fa6abc104a0fc576"
+    },
+    "657d9ba7ff90ede9": {
+      "verified_files": 3,
+      "manifest_sha256": "af31b815b134c77c491694c270fd245caa97ae9ccbf983b35aef85822aa9e8e3"
+    },
+    "6c592c7d38d9b314": {
+      "verified_files": 391,
+      "manifest_sha256": "dfcc2935672478f3c282a399c2171c82d3e8b4675285aabbecab2ea8cfd35d47"
+    },
+    "801f56ba21ff5eba": {
+      "verified_files": 849,
+      "manifest_sha256": "8185bc33ecd17b4434bb32f5653c8ab5e54605bbb832fa6290c3acbea745e285"
+    },
+    "9437d81c202e2d2f": {
+      "verified_files": 3,
+      "manifest_sha256": "343ffdbc1fc0c03e55bbfb219e3ccf4129cb60b3f2172ef73c92d27b956ee72c"
+    },
+    "966b541601ee9803": {
+      "verified_files": 3,
+      "manifest_sha256": "fb1d0e3073fd8f64acd7e9c1db90080f9122b96e80449d08fefb5fd5f0237106"
+    },
+    "d1144167a2a6f3d4": {
+      "verified_files": 3,
+      "manifest_sha256": "c38df354ff2cbdc089659238977510d1b2e709f1d9296992c7f011b09368a985"
+    },
+    "d2df036ac3128535": {
+      "verified_files": 1,
+      "manifest_sha256": "11c80bb32565b5852e4a62bc97968978912aa8f3c40671ed7dc2966fc053c5a4"
+    },
+    "f236d680bbf1b2cf": {
+      "verified_files": 3,
+      "manifest_sha256": "c1d9eee2844ed14598352103ec83baf69828ea619290d0f81a1b22bae6695abf"
+    }
+  },
+  "archive_sha256": "eaac09fca7617931eb3c49792f84d3323f8274f524dae44c2f6b4b69b5b14be9",
+  "archive_bytes": 3329164926,
+  "owned_identities_absent": 279,
+  "files_verified": 4865,
+  "ended_ns": 1791110033443232476
+}

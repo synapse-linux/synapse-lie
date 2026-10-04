@@ -1,5 +1,13 @@
 # C17 MoE block and native CUDA router
 
+The subsequent [router rounding qualification](DGX-ROUTER-ROUNDING.md)
+restores current-original ex2.approx.f32/div.full.f32 before BF16 weight
+rounding. All22528 actual-input weights/IDs match under Release, ASan/UBSan
+and four CUDA sanitizers. The corrected model4K recapture matches921 observed
+fields. Public operator ABI, guarded composition and C17 scheduling remain
+unchanged. The standalone qualification below is historical; the native
+Qwen graph now includes this block, with whole-model acceptance scoped separately.
+
 `lie_cuda_moe` composes the complete routed/shared expert branch from BF16
 input rows to BF16 combined output. The composition is C17 and has no HTTP,
 PyTorch or Triton dependency. It uses the [grouped projections](CUDA-EXPERTS.md)

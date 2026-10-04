@@ -1,12 +1,21 @@
 # synapse-lie — Local Inference Engine
 
+The [router rounding restoration](docs/DGX-ROUTER-ROUNDING.md) identifies the
+observed4K drift in one MoE weight and restores the original CUDA instructions.
+All22528 actual-input weights/IDs and CPU/CUDA sanitizer gates pass. The model4K
+recapture matches all921 observed fields, including final logits. Fresh128K
+recapture matches all72 attention fields and the full256-output control;
+native/original prefill1720.745/2342.860 and decode25.829/30.978 tok/s. Complete
+execution and performance acceptance remain open.
+
 The [original QSA64 restoration](docs/DGX-QSA-LAYOUT.md) passes byte-exact
 scoring on393216 actual original128K score values and24576 selected IDs,
 plus synthetic geometry
 through1M. Full model numerical parity remains open:128K queries, pooled keys
 and selected IDs differ, despite complete256-output equality. Current
 native/original128K prefill is1723.18/2346.69 and decode25.90/31.14 tok/s.
-Only the score kernel changes; shared C17 reactive inference remains unchanged.
+That saved baseline changes only the score kernel; shared C17 reactive inference
+also remains unchanged by the subsequent router arithmetic correction.
 
 The [complete-path execution audit](docs/DGX-EXECUTION-PATH.md) identifies two
 original prompt HC fusions still absent from the native prefill. Both saved

@@ -1,0 +1,189 @@
+# SPDX-License-Identifier: MIT
+"""Fixed SSH entry point for owned .158 parity evidence and source capsules."""
+from pathlib import Path
+import argparse
+import base64
+import hashlib
+import io
+import json
+import shlex
+import subprocess
+import tarfile
+
+ROOT=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark')
+HERE=Path(__file__).resolve().parents[1]
+CONTROLLERS=('run-qsa-prefix-capture.py','run-gdn-prefix-capture.py','run-attn-hc-prefix-capture.py','run-moe-prefix-capture.py','run-router-weights.py','run-router-qualification.py','run-router-prefix-parity.py','run-router-128k-capture.py','run-router-128k-parity.py','run-gdn-prefetch.py','collect-prefix-parity.py')
+
+# Data arrives as JSON on stdin, never as code or interpolated shell text.
+REMOTE=r'''
+from pathlib import Path
+import base64,hashlib,io,json,subprocess,sys,tarfile
+ROOT=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark')
+request=json.load(sys.stdin)
+def owned(name):
+    assert name and name not in ('.','..') and all(c in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-.' for c in name)
+    return name
+def capsule(name):
+    assert len(name)==16 and all(c in '0123456789abcdef' for c in name)
+    return ROOT/'capsules'/name
+action=request['action']
+if action=='download':
+    root=ROOT/'evidence'/owned(request['attempt']);assert root.is_dir() and not root.is_symlink()
+    proof=json.loads((root/'verification.json').read_text());assert proof['exit_code']==0
+    assert proof['scope']=='Immutable evidence, artifact and process-retirement verification only'
+    archive=root/'evidence.tar.gz';assert archive.is_file() and not archive.is_symlink()
+    assert archive.stat().st_size==proof['archive_bytes']<=4*1024*1024*1024
+    h=hashlib.sha256()
+    with archive.open('rb') as handle:
+        for block in iter(lambda:handle.read(1024*1024),b''):h.update(block)
+    assert h.hexdigest()==proof['archive_sha256']
+    header={'archive_bytes':proof['archive_bytes'],'archive_sha256':proof['archive_sha256'],'files_verified':proof['files_verified']}
+    sys.stdout.buffer.write((json.dumps(header)+'\n').encode());sys.stdout.buffer.flush()
+    with archive.open('rb') as handle:
+        for block in iter(lambda:handle.read(1024*1024),b''):sys.stdout.buffer.write(block)
+elif action=='read':
+    root=ROOT/'evidence'/owned(request['attempt']);assert root.is_dir() and not root.is_symlink()
+    result={};total=0
+    for p in sorted(root.rglob('*')):
+        if p.suffix not in ('.json','.jsonl','.log') or not p.is_file() or p.is_symlink():continue
+        assert p.resolve().is_relative_to(root.resolve())
+        n=p.stat().st_size;assert n<=16*1024*1024
+        total+=n;assert total<=64*1024*1024
+        raw=p.read_bytes();result[str(p.relative_to(root))]={'sha256':hashlib.sha256(raw).hexdigest(),'data':base64.b64encode(raw).decode()}
+    print(json.dumps({'exit_code':0,'attempt':request['attempt'],'files':result}))
+elif action=='upload':
+    name=request['capsule'];target=capsule(name);assert not target.exists()
+    raw=base64.b64decode(request['archive'],validate=True);assert len(raw)<=3*1024*1024
+    assert hashlib.sha256(raw).hexdigest()==request['archive_sha256']
+    members={}
+    with tarfile.open(fileobj=io.BytesIO(raw),mode='r:gz') as tf:
+        for m in tf.getmembers():
+            p=Path(m.name);assert m.isfile() and not p.is_absolute() and '..' not in p.parts and m.name not in members
+            assert m.name=='source-manifest.json' or (p.parts[0] in ('tools','tests','kernels','src','include') and p.suffix in ('.py','.c','.h','.cu','.cuh'))
+            assert m.size<=1024*1024;members[m.name]=tf.extractfile(m).read()
+    assert 2<=len(members)<=25
+    manifest=json.loads(members['source-manifest.json']);assert set(manifest)==set(members)-{'source-manifest.json'}
+    for p,h in manifest.items():assert hashlib.sha256(members[p]).hexdigest()==h,p
+    assert hashlib.sha256(json.dumps(manifest,sort_keys=True,separators=(',',':')).encode()).hexdigest()[:16]==name
+    target.mkdir()
+    for p,data in members.items():
+        path=target/p;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
+    archive=ROOT/'capsules'/(name+'.tar.gz');assert not archive.exists();archive.write_bytes(raw)
+    print(json.dumps({'exit_code':0,'capsule':name,'verified_files':len(manifest)}))
+elif action=='launch':
+    cap=capsule(request['capsule']);attempt=owned(request['attempt']);controller=request['controller']
+    assert controller in ('run-qsa-prefix-capture.py','run-gdn-prefix-capture.py','run-attn-hc-prefix-capture.py','run-moe-prefix-capture.py','run-router-weights.py','run-router-qualification.py','run-router-prefix-parity.py','run-router-128k-capture.py','run-router-128k-parity.py','run-gdn-prefetch.py','collect-prefix-parity.py')
+    manifest=json.loads((cap/'source-manifest.json').read_text())
+    for p,h in manifest.items():assert hashlib.sha256((cap/p).read_bytes()).hexdigest()==h,p
+    filename='tools/tensorfold-v061/'+controller;assert filename in manifest
+    argv=['python3','-B',str(cap/filename),'--capsule',cap.name,'--attempt',attempt]
+    if request.get('postflight'):
+        assert controller=='collect-prefix-parity.py'
+        argv.append('--postflight')
+    code=subprocess.run(argv).returncode
+    sys.exit(code)
+else:raise ValueError('Unsupported owned action')
+'''
+
+
+def name(value):
+    if not value or value in ('.','..') or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-.' for c in value):
+        raise argparse.ArgumentTypeError('Expected a single owned directory name')
+    return value
+
+
+p=argparse.ArgumentParser(description=__doc__)
+p.add_argument('action',choices=('read','upload','launch','download'))
+p.add_argument('--attempt',type=name)
+p.add_argument('--capsule',type=name)
+p.add_argument('--controller',choices=CONTROLLERS)
+p.add_argument('--postflight',action='store_true',help='Verify the existing owned prefix collection')
+p.add_argument('--source',action='append',default=[],help='Explicit first-party diagnostic source relative to this worktree')
+p.add_argument('--output',type=Path,required=True)
+a=p.parse_args()
+destination=a.output.resolve()
+if not destination.is_relative_to(HERE/'evidence'):p.error('Output must be inside this worktree evidence directory')
+destination.mkdir(parents=True,exist_ok=True)
+request={'action':a.action}
+if a.action=='upload':
+    if not 1<=len(a.source)<=24:p.error('Provide1..24 explicit source files, never a worktree export')
+    data={}
+    for relative in a.source:
+        path=Path(relative)
+        if path.is_absolute() or '..' in path.parts or path.parts[0] not in ('tools','tests','kernels','src','include') or path.suffix not in ('.py','.c','.h','.cu','.cuh'):
+            p.error('Unsupported source path')
+        source=(HERE/path).resolve()
+        if not source.is_relative_to(HERE) or source.is_symlink():p.error('Source must belong to this worktree')
+        raw=source.read_bytes()
+        if len(raw)>1024*1024 or b'SPDX-License-Identifier:' not in raw[:1024]:p.error('Expected bounded licensed source')
+        data[relative]=raw
+    manifest={path:hashlib.sha256(raw).hexdigest() for path,raw in data.items()}
+    cap=hashlib.sha256(json.dumps(manifest,sort_keys=True,separators=(',',':')).encode()).hexdigest()[:16]
+    data['source-manifest.json']=(json.dumps(manifest,sort_keys=True,indent=2)+'\n').encode()
+    buf=io.BytesIO()
+    with tarfile.open(fileobj=buf,mode='w:gz') as tf:
+        for path,raw in data.items():
+            entry=tarfile.TarInfo(path);entry.size=len(raw);entry.mode=0o644;tf.addfile(entry,io.BytesIO(raw))
+    raw=buf.getvalue();archive=destination/(cap+'.tar.gz')
+    if archive.exists():p.error('Preserve the existing local source archive')
+    archive.write_bytes(raw)
+    request.update(capsule=cap,archive=base64.b64encode(raw).decode(),archive_sha256=hashlib.sha256(raw).hexdigest())
+    (destination/'source.json').write_text(json.dumps({'capsule':cap,'manifest':manifest,'archive_bytes':len(raw),'archive_sha256':request['archive_sha256']},indent=2)+'\n')
+elif a.action=='launch':
+    if not a.capsule or not a.attempt or not a.controller:p.error('Launch requires capsule, attempt and known controller')
+    if a.postflight and a.controller!='collect-prefix-parity.py':p.error('Postflight requires the owned prefix collector')
+    request.update(capsule=a.capsule,attempt=a.attempt,controller=a.controller,postflight=a.postflight)
+else:
+    if not a.attempt:p.error('Read requires an existing owned attempt')
+    request['attempt']=a.attempt
+argv=['ssh','-F','/dev/null','-o','BatchMode=yes','-o','ConnectTimeout=8','paperboy@192.168.5.158','python3 -B -c '+shlex.quote(REMOTE)]
+if a.action=='download':
+    with (destination/'download-stderr.log').open('xb') as error:
+        process=subprocess.Popen(argv,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=error)
+        try:
+            process.stdin.write(json.dumps(request).encode());process.stdin.close()
+            line=process.stdout.readline(65536)
+            if not line or not line.endswith(b'\n'):raise RuntimeError('Missing bounded archive header')
+            header=json.loads(line);size=header['archive_bytes']
+            if type(size)!=int or not 0<size<=4*1024*1024*1024:raise RuntimeError('Unexpected evidence archive size')
+            digest=hashlib.sha256();total=0
+            with (destination/'evidence.tar.gz').open('xb') as handle:
+                for block in iter(lambda:process.stdout.read(1024*1024),b''):
+                    total+=len(block)
+                    if total>size:raise RuntimeError('Evidence stream exceeds verified size')
+                    digest.update(block);handle.write(block)
+            code=process.wait()
+        finally:
+            process.stdout.close()
+            if process.poll() is None:
+                # This is solely our SSH transport child, never a GPU worker.
+                process.terminate()
+                try:process.wait(timeout=5)
+                except subprocess.TimeoutExpired:process.kill();process.wait(timeout=5)
+            if not process.stdin.closed:process.stdin.close()
+    if code or total!=size or digest.hexdigest()!=header['archive_sha256']:
+        raise RuntimeError('Evidence archive transport verification failed')
+    proof=dict(header,exit_code=0,attempt=a.attempt)
+    (destination/'download-receipt.json').write_text(json.dumps(proof,indent=2)+'\n')
+    print(json.dumps(proof));raise SystemExit(0)
+result=subprocess.run(argv,input=json.dumps(request).encode(),capture_output=True)
+(destination/(a.action+'-stderr.log')).write_bytes(result.stderr)
+if a.action=='read' and result.returncode==0:
+    packet=json.loads(result.stdout)
+    for relative,item in packet['files'].items():
+        path=Path(relative)
+        if path.is_absolute() or '..' in path.parts:raise RuntimeError('Unexpected proof path')
+        raw=base64.b64decode(item['data'],validate=True)
+        if hashlib.sha256(raw).hexdigest()!=item['sha256']:raise RuntimeError('Proof transport hash differs')
+        target=destination/'raw'/relative;target.parent.mkdir(parents=True,exist_ok=True)
+        if target.exists() and target.read_bytes()!=raw:raise RuntimeError('Preserve the previous observation in a new output directory')
+        target.write_bytes(raw)
+    proof={'exit_code':0,'attempt':a.attempt,'files_verified':len(packet['files']),
+           'files_sha256':{path:item['sha256'] for path,item in packet['files'].items()}}
+else:
+    (destination/(a.action+'-stdout.log')).write_bytes(result.stdout)
+    proof={'exit_code':result.returncode,'action':a.action,'capsule':request.get('capsule'),'attempt':request.get('attempt')}
+(destination/(a.action+'-receipt.json')).write_text(json.dumps(proof,indent=2)+'\n')
+print(json.dumps({k:v for k,v in proof.items() if k!='files_sha256'}))
+if a.action!='read' and result.stdout:print(result.stdout.decode()[-2000:])
+raise SystemExit(result.returncode)

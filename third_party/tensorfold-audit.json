@@ -379,5 +379,45 @@
     "speculative_verification": "docs/benchmarks/2026-10-03/tensorfold-speculative/verification.json",
     "full_output_ar_controls": "docs/benchmarks/2026-10-03/tensorfold-speculative/ar-controls.json",
     "speculative_performance": "Original upstream MTP6/confidence0.6 plus prompt lookup: short prose direct55.578/C17 entry55.658 token/s, five measured trials; predictable128K direct102.730/C17 entry102.869 decode and2155.189/2152.720 prefill, one observation each; not autonomous C17 MTP or prose-headline parity"
+  },
+  "native_router_rounding_2026_10_04": {
+    "native_source": "kernels/cuda/moe.cu",
+    "native_sha256": "5486275152eeec12e0123abac5d70cc0f9867386b9d234cbbd745367c69afafa",
+    "current_original_topk_equals_mit_ancestry_ast": true,
+    "current_original_compiler_artifacts_sha256": {
+      "cubin": "6dd0314e0ea0ee852135daf432383d08d8008db4f76337d94b06d93d1c0e5443",
+      "ttir": "49801f6977a55e71441f4095f6229c51d9d9a440c08b22b7a3e057ed5ff7f1ba",
+      "ttgir": "5f816a33c683714f09f840aad0aba0fce909e43a60972e125f9b9a422ac23cf3",
+      "ptx": "dcf1e06a256e438ebca7653a9cd381452ce8a49d1dc483c3ff297c3cd9da19ae"
+    },
+    "changed_production_files": 1,
+    "unchanged_production_files": 178,
+    "actual_equal_input_weights_and_ids": 22528,
+    "actual_4k_fields_exact": 921,
+    "actual_128k_recapture": {
+      "exit_code": 0,
+      "fields_exact": 72,
+      "captured_attention_layers": 12,
+      "whole_execution_and_performance_accepted": false
+    },
+    "qualification_exit_code": 0,
+    "qualification_receipt": "docs/benchmarks/2026-10-04/dgx-router-rounding/qualification.json",
+    "conversion_one_to_one_accepted": false,
+    "performance_accepted": false,
+    "actual_128k_complete_output_control": {
+      "exit_code": 0,
+      "output_tokens": 256,
+      "full_witnesses_equal": 2,
+      "physical_prompt_tokens": 131072,
+      "prefill_token_s": {
+        "native": 1720.7446800117991,
+        "original": 2342.859627191679
+      },
+      "decode_token_s": {
+        "native": 25.82893322355229,
+        "original": 30.97763005707091
+      },
+      "stable_gain_accepted": false
+    }
   }
 }
