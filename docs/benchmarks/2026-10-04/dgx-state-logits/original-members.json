@@ -1,0 +1,18 @@
+{
+  "exit_code": 0,
+  "errors": [],
+  "started_ns": 1791112571549883274,
+  "command": [
+    "python3",
+    "-B",
+    "tools/tensorfold-v061/verify-state-logits-archive.py",
+    "--arm",
+    "original"
+  ],
+  "scope": "Every owned downloaded tar member SHA-256, size and name; no extraction or model inference",
+  "members_verified": 571,
+  "uncompressed_bytes": 2579691108,
+  "archive_sha256": "a46f432c1b40b8784c83f5fd7175e2642a39d997bb9c8d6cceeea2b1402cfe3d",
+  "archive_bytes": 2272223023,
+  "ended_ns": 1791112580104433421
+}

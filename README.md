@@ -1,5 +1,13 @@
 # synapse-lie — Local Inference Engine
 
+The [full logits and equivalent state comparison](docs/DGX-STATE-LOGITS.md)
+matches all548 observed128K fields, including all256 complete vocabulary
+logit vectors, committed prompt KV/PLE/recurrent states and every late linear-layer
+input at the same frontier. All GPU arms/controller exit0; production and shared
+C17 reactive contracts retain the router checkpoint. The final original pending
+recurrent candidate, broader quality and execution/performance acceptance remain
+open. Diagnostic timings are excluded from benchmarks.
+
 The [router rounding restoration](docs/DGX-ROUTER-ROUNDING.md) identifies the
 observed4K drift in one MoE weight and restores the original CUDA instructions.
 All22528 actual-input weights/IDs and CPU/CUDA sanitizer gates pass. The model4K

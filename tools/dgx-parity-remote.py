@@ -12,7 +12,7 @@ import tarfile
 
 ROOT=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark')
 HERE=Path(__file__).resolve().parents[1]
-CONTROLLERS=('run-qsa-prefix-capture.py','run-gdn-prefix-capture.py','run-attn-hc-prefix-capture.py','run-moe-prefix-capture.py','run-router-weights.py','run-router-qualification.py','run-router-prefix-parity.py','run-router-128k-capture.py','run-router-128k-parity.py','run-gdn-prefetch.py','collect-prefix-parity.py')
+CONTROLLERS=('run-qsa-prefix-capture.py','run-gdn-prefix-capture.py','run-attn-hc-prefix-capture.py','run-moe-prefix-capture.py','run-router-weights.py','run-router-qualification.py','run-router-prefix-parity.py','run-router-128k-capture.py','run-router-128k-parity.py','run-state-logits-parity.py','run-gdn-prefetch.py','collect-prefix-parity.py','collect-state-logits.py')
 
 # Data arrives as JSON on stdin, never as code or interpolated shell text.
 REMOTE=r'''
@@ -72,13 +72,13 @@ elif action=='upload':
     print(json.dumps({'exit_code':0,'capsule':name,'verified_files':len(manifest)}))
 elif action=='launch':
     cap=capsule(request['capsule']);attempt=owned(request['attempt']);controller=request['controller']
-    assert controller in ('run-qsa-prefix-capture.py','run-gdn-prefix-capture.py','run-attn-hc-prefix-capture.py','run-moe-prefix-capture.py','run-router-weights.py','run-router-qualification.py','run-router-prefix-parity.py','run-router-128k-capture.py','run-router-128k-parity.py','run-gdn-prefetch.py','collect-prefix-parity.py')
+    assert controller in ('run-qsa-prefix-capture.py','run-gdn-prefix-capture.py','run-attn-hc-prefix-capture.py','run-moe-prefix-capture.py','run-router-weights.py','run-router-qualification.py','run-router-prefix-parity.py','run-router-128k-capture.py','run-router-128k-parity.py','run-state-logits-parity.py','run-gdn-prefetch.py','collect-prefix-parity.py','collect-state-logits.py')
     manifest=json.loads((cap/'source-manifest.json').read_text())
     for p,h in manifest.items():assert hashlib.sha256((cap/p).read_bytes()).hexdigest()==h,p
     filename='tools/tensorfold-v061/'+controller;assert filename in manifest
     argv=['python3','-B',str(cap/filename),'--capsule',cap.name,'--attempt',attempt]
     if request.get('postflight'):
-        assert controller=='collect-prefix-parity.py'
+        assert controller in ('collect-prefix-parity.py','collect-state-logits.py')
         argv.append('--postflight')
     code=subprocess.run(argv).returncode
     sys.exit(code)
@@ -97,7 +97,7 @@ p.add_argument('action',choices=('read','upload','launch','download'))
 p.add_argument('--attempt',type=name)
 p.add_argument('--capsule',type=name)
 p.add_argument('--controller',choices=CONTROLLERS)
-p.add_argument('--postflight',action='store_true',help='Verify the existing owned prefix collection')
+p.add_argument('--postflight',action='store_true',help='Verify an existing owned evidence collection')
 p.add_argument('--source',action='append',default=[],help='Explicit first-party diagnostic source relative to this worktree')
 p.add_argument('--output',type=Path,required=True)
 a=p.parse_args()
@@ -131,7 +131,7 @@ if a.action=='upload':
     (destination/'source.json').write_text(json.dumps({'capsule':cap,'manifest':manifest,'archive_bytes':len(raw),'archive_sha256':request['archive_sha256']},indent=2)+'\n')
 elif a.action=='launch':
     if not a.capsule or not a.attempt or not a.controller:p.error('Launch requires capsule, attempt and known controller')
-    if a.postflight and a.controller!='collect-prefix-parity.py':p.error('Postflight requires the owned prefix collector')
+    if a.postflight and a.controller not in ('collect-prefix-parity.py','collect-state-logits.py'):p.error('Postflight requires an owned evidence collector')
     request.update(capsule=a.capsule,attempt=a.attempt,controller=a.controller,postflight=a.postflight)
 else:
     if not a.attempt:p.error('Read requires an existing owned attempt')

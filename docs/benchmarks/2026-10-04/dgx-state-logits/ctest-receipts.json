@@ -1,0 +1,26 @@
+[
+  {
+    "command": [
+      "ctest",
+      "--test-dir",
+      "build/host-core",
+      "--output-on-failure",
+      "-R",
+      "^(qwen-mlx-config-cpu|state-components|gdn-contract-cpu|qsa-contract-cpu|core-headless-lifecycle)$"
+    ],
+    "exit_code": 0,
+    "scope": "Focused CPU contract/lifecycle fixtures, separate from GPU inference"
+  },
+  {
+    "command": [
+      "ctest",
+      "--test-dir",
+      "build/host-core-asan",
+      "--output-on-failure",
+      "-R",
+      "^(qwen-mlx-config-cpu|state-components|gdn-contract-cpu|qsa-contract-cpu|core-headless-lifecycle)$"
+    ],
+    "exit_code": 8,
+    "scope": "Focused CPU contract/lifecycle fixtures, separate from GPU inference"
+  }
+]

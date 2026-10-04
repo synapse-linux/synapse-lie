@@ -1,5 +1,24 @@
 # Isolated OpenAI reactive API increment
 
+## Full256 logits and equivalent128K states — 2026-10-04
+
+All548 observed fields match byte-for-byte:146 committed prefill state fields,
+72 late linear-layer input states,74 committed decode cache/PLE/history fields
+and256 complete248320-value BF16 logits. All256 output witnesses also match.
+Build/native-ASan/UBSan/current-original arms and controller exit0; native
+LeakSanitizer is enabled. The179 production/build hashes and shared C17 reactive
+contracts retain the qualified router checkpoint. The original pending fold is
+observed at equivalent input frontier131326; its final pending candidate is
+explicitly excluded. Diagnostic waits/copies are not performance evidence.
+Broader quality, original execution branches and performance acceptance stay
+open. [Exact coverage and source-bound proofs](DGX-STATE-LOGITS.md).
+
+Both leased archival collections and independent postflights exit0, with1352
+activation files, stable391 sources/five artifacts and4/5 retired identities.
+Both per-arm archive downloads and all827/571 tar-member hashes verify locally
+without extraction. Reference STOP/full configuration/image/mounts preserved,
+GPU/lease free; raw sources/witnesses remain persistent on .158 too.
+
 ## Original router instruction rounding — 2026-10-04
 
 The actual4K prefix investigation verifies layer35 attention and HC inputs

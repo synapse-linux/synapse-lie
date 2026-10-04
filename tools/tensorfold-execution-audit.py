@@ -15,7 +15,9 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--qsa64', action='store_true', help='Audit the qualified QSA64 restoration and actual128K numerical failure gate')
     parser.add_argument('--router', action='store_true', help='Audit the subsequent original router rounding and actual4K recapture')
+    parser.add_argument('--state-logits', action='store_true', help='Audit full256 logits and equivalent128K state frontiers after router restoration')
     args = parser.parse_args()
+    args.router = args.router or args.state_logits
     args.qsa64 = args.qsa64 or args.router
     root = Path(__file__).resolve().parents[1]
     original = root / 'third_party/tensorfold-v061-path'
@@ -72,8 +74,72 @@ def main():
             raise RuntimeError('Fresh128K256-output control differs')
         current_gates.update(actual_128k_fields_exact=True, actual_128k_fields_compared=72,
                              actual_128k_model_capture_exit_code=0, actual_128k_all_256_output_ids_equal=True)
+    if args.state_logits:
+        state_root = root / 'docs/benchmarks/2026-10-04/dgx-state-logits'
+        bindings = json.loads((state_root / 'receipt-bindings.json').read_text())
+        if bindings['exit_code']:
+            raise RuntimeError('State/logits receipt bindings were not verified')
+        for name, expected in bindings['files_sha256'].items():
+            if digest(state_root / name) != expected:
+                raise RuntimeError('State/logits receipt changed: ' + name)
+        gate = json.loads((state_root / 'capture.json').read_text())
+        fields = json.loads((state_root / 'field-comparison.json').read_text())['fields']
+        activation_manifest = json.loads((state_root / 'activation-manifest.json').read_text())
+        source = json.loads((root / 'evidence/native-state-logits-upload-r1/source.json').read_text())
+        if gate['exit_code'] or len(gate['arms']) != 3 or any(v['exit_code'] for v in gate['arms']):
+            raise RuntimeError('Complete state/logits capture arms differ')
+        if gate['compiled_runtime_files_identical'] != 179 or gate['production_files_changed'] or not gate['sources_and_qualified_artifacts_preserved']:
+            raise RuntimeError('Read-only state/logits source binding differs')
+        if gate['source_files_verified'].get(source['capsule']) != 3:
+            raise RuntimeError('State/logits diagnostic capsule binding differs')
+        for name, expected in source['manifest'].items():
+            if digest(root / name) != expected:
+                raise RuntimeError('Captured diagnostic source differs: ' + name)
+        if gate['qualified_artifacts_sha256'] != router_gate['artifacts_sha256'] or gate['compiled_source_manifest_sha256'] != router_gate['compiled_source_manifest_sha256']:
+            raise RuntimeError('State/logits qualification differs')
+        if len(fields) != 548 or len(activation_manifest) != 1352 or not gate['all_fields_exact'] or not gate['all256_logits_equal'] or not gate['all256_outputs_equal']:
+            raise RuntimeError('Full state/logits exact gate differs')
+        expected_names = {f'logits-{i:03d}.bin' for i in range(256)}
+        for kind in ('prefill', 'decode-input'):
+            for layer in range(48):
+                if layer % 4 != 3:
+                    expected_names.update(f'{kind}-layer-{layer:02d}-{field}.bin' for field in ('recurrent', 'conv'))
+        for kind in ('prefill', 'decode'):
+            for layer in range(3, 48, 4):
+                expected_names.update(f'{kind}-layer-{layer:02d}-{field}.bin' for field in ('k', 'v', 'ks', 'vs', 'ikc', 'pooled'))
+            expected_names.update((kind + '-ple-tail.bin', kind + '-history.bin'))
+        if {row['name'] for row in fields} != expected_names:
+            raise RuntimeError('State/logits field coverage differs')
+        for row in fields:
+            if not row['exact'] or row['first_byte_mismatch'] is not None or row['native_sha256'] != row['original_sha256']:
+                raise RuntimeError('Captured field is not exact: ' + row['name'])
+            for side in ('native', 'original'):
+                if activation_manifest[side + '-activations/' + row['name']] != row[side + '_sha256']:
+                    raise RuntimeError('Captured field manifest binding differs')
+        if (gate['prefill_state_frontier'], gate['decode_input_frontier'], gate['decode_cache_frontier']) != (131072, 131326, 131327) or not gate['pending_last_recurrent_row_excluded'] or gate['timings_usable']:
+            raise RuntimeError('Equivalent state-frontier or timing scope differs')
+        for side in ('native', 'original'):
+            collection = json.loads((state_root / (side + '-collection.json')).read_text())
+            postflight = json.loads((state_root / (side + '-postflight.json')).read_text())
+            download = json.loads((state_root / (side + '-download.json')).read_text())
+            members = json.loads((state_root / (side + '-members.json')).read_text())
+            if any(value['exit_code'] for value in (collection, postflight, download, members)):
+                raise RuntimeError('State/logits archival verification differs')
+            if collection['arm'] != side or postflight['arm'] != side or collection['activation_files_verified'] != 1352 or postflight['owned_identities_absent'] != collection['owned_identities_absent'] + 1:
+                raise RuntimeError('State/logits archive scope or retirement differs')
+            if len({value['archive_sha256'] for value in (collection, postflight, download, members)}) != 1 or members['members_verified'] != collection['files_verified']:
+                raise RuntimeError('State/logits archive transport/member binding differs')
+            if collection['qualified_artifacts_sha256'] != gate['qualified_artifacts_sha256'] or not postflight['gpu_free'] or not postflight['reference_configuration_preserved']:
+                raise RuntimeError('State/logits artifact/reference postflight differs')
+        current_gates.update(actual_128k_full_logits_vectors_exact=256,
+                             actual_128k_state_logits_fields_exact=548,
+                             actual_128k_state_logits_bytes_compared=gate['captured_bytes'],
+                             state_frontiers=(131072, 131326, 131327),
+                             pending_last_original_recurrent_candidate_excluded=True)
     controls = {}
     receipt_hashes = {}
+    if args.state_logits:
+        receipt_hashes.update({str(path.relative_to(root)): digest(path) for path in state_root.glob('*.json') if path.name != 'execution-audit.json'})
     for workload in ('prose', '128k'):
         attempt = evidence / (('native-qsa-layout-' if args.qsa64 else 'native-qmm-parity-') + workload + '-r1')
         record = json.loads((attempt / 'result.json').read_text())
@@ -141,6 +207,11 @@ def main():
                      'Original64-block layout and original router instruction rounding restore all72 observed actual128K query/pooled/score/selection fields;256 AR outputs match. Complete attention/forward execution conversion and performance remain open.')
                     if name == 'prefill-qsa-and-attention-layout' else (name, upstream, native, status, description)
                     for name, upstream, native, status, description in bindings]
+    if args.state_logits:
+        bindings = [(name, upstream, native, 'full-logits-and-equivalent-state-qualified-execution-open',
+                     'All256 complete BF16 logits and548 observed128K fields are exact, including full committed prompt caches and every linear layer input at frontier131326. Final original pending recurrent candidate is excluded. Matching state values does not accept extra launches/copies or original multi dispatch replacement.')
+                    if name == 'state-and-completion' else (name, upstream, native, status, description)
+                    for name, upstream, native, status, description in bindings]
     entries = []
     for name, upstream_names, native_names, status, description in bindings:
         upstream = {prefix + name: manifest['files'][prefix + name] for name in upstream_names}
@@ -160,6 +231,7 @@ def main():
         'original_files_verified': len(manifest['files']),
         'native_compiled_source_files_unchanged': len(runtime) - int(args.router),
         'native_compiled_source_files_verified': len(runtime),
+        'native_diagnostic_production_files_unchanged_after_router': len(runtime) if args.state_logits else None,
         'runtime_changes_since_qsa64': ['kernels/cuda/moe.cu'] if args.router else [],
         'controls': controls, 'receipt_sha256': receipt_hashes,
         'native_qualification': 'qsa64-router' if args.router else 'qsa64' if args.qsa64 else 'preceding-qmm',

@@ -1,0 +1,10 @@
+{
+  "exit_code": 0,
+  "python_sources_parsed": [
+    "tools/dgx-parity-remote.py",
+    "tools/tensorfold-v061/run-state-logits-parity.py",
+    "tools/tensorfold-v061/capture-original-state-logits.py"
+  ],
+  "embedded_builder_parsed": true,
+  "scope": "Syntax and diagnostic command checks only; no GPU numerical evidence"
+}

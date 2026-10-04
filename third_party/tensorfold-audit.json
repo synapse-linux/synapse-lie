@@ -419,5 +419,44 @@
       },
       "stable_gain_accepted": false
     }
+  },
+  "native_state_logits_2026_10_04": {
+    "diagnostic_capsule": "0b18639916552b9d",
+    "production_files_changed": 0,
+    "production_files_identical_to_router_qualification": 179,
+    "fields_exact": 548,
+    "full_bf16_logit_vectors": 256,
+    "full_bf16_logit_values": 63569920,
+    "prefill_state_frontier": 131072,
+    "decode_input_frontier": 131326,
+    "decode_cache_frontier": 131327,
+    "captured_bytes": 5154648640,
+    "pending_last_original_recurrent_candidate_excluded": true,
+    "host_history_witness": "Lossless signed64 physical token IDs; original int64 and native int32 storage",
+    "capture_receipt": "docs/benchmarks/2026-10-04/dgx-state-logits/capture.json",
+    "diagnostic_sources_sha256": {
+      "tests/cuda_state_logits_capture.c": "38751dacfe4d2784c45b8205b0177c51b273c1c6834ca70bb1135b9b7d4e6132",
+      "tools/tensorfold-v061/capture-original-state-logits.py": "38d718285203d9b19a756c0cb4ea8b5ed50f211669584520bdae3a2649687520",
+      "tools/tensorfold-v061/run-state-logits-parity.py": "2860b903d0b30a9114cc7900048af499852ed6edc5d7504372a6e822c48daea1"
+    },
+    "capture_exit_code": 0,
+    "timings_usable": false,
+    "conversion_one_to_one_accepted": false,
+    "performance_accepted": false,
+    "archive_verification": {
+      "both_collection_and_postflight_exit_code": 0,
+      "activation_files_verified": 1352,
+      "native": {
+        "members_verified": 827,
+        "bytes": 2272232279,
+        "sha256": "b0782b02c93023d97a4718784bf2860d0b0c18e6f46396a20705284d7bdbe228"
+      },
+      "original": {
+        "members_verified": 571,
+        "bytes": 2272223023,
+        "sha256": "a46f432c1b40b8784c83f5fd7175e2642a39d997bb9c8d6cceeea2b1402cfe3d"
+      },
+      "local_transport_and_all_members_verified": true
+    }
   }
 }

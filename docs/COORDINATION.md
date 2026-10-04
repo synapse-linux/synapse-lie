@@ -1,5 +1,25 @@
 # DS4 / synapse-lie coordination
 
+## Full logits/state diagnostics — 2026-10-04
+
+Dedicated .158 retains exclusive persistent lease device66306/inode35395086.
+Diagnostic capsule0b18639916552b9d verifies three named sources, original849 and
+qualified native391 sources. All179 production/build files and five CUDA
+artifacts remain unchanged. Separately linked ASan/UBSan observer, native model
+and current original arms/controller exit0, all548 fields exact and full256
+outputs equal. Complete committed prompt caches/states and equivalent late
+linear input frontier are observed; final pending original recurrent candidate
+is excluded. GPU free, reference STOP/full configuration/image/mounts preserved.
+Sources and5.15 GB raw witnesses persist outside/tmp. No .157 action, foreign
+signal, installation, tuning, HTTP restart or publication occurs. The same
+approved helper prefix is reused. [Scope and evidence](DGX-STATE-LOGITS.md).
+
+Both per-arm collections and independent postflights exit0, verify1352 raw
+activations, qualified391-source/five-artifact bindings and4/5 retired owned
+identities. Native/original archives contain827/571 members and their transport
+and every-member hashes verify locally. GPU/lease remain free; reference STOP
+and its complete configuration/image/mounts are preserved.
+
 ## Original router instruction rounding — 2026-10-04
 
 Dedicated .158 uses the unchanged persistent exclusive lease device66306/inode

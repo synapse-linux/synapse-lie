@@ -606,3 +606,10 @@ freeing the parsed request after the core accepts its independent copy. The
 core and its public headers have no JSON, libuv, llhttp or socket dependency.
 `lie_flow` retains Linux eventfd/pthread dependencies; this extraction does not
 claim cross-platform portability. CPU acceptance is in [CORE-EXTRACTION.md](CORE-EXTRACTION.md).
+## Full state/logits diagnostics
+
+The [state/logits observers](DGX-STATE-LOGITS.md) are separately linked and
+read existing owner-thread state loans only after completion or at equivalent
+linear-layer input frontiers. No ABI, production lifetime, bank-publication,
+reactive scheduling or metric contract changes. Diagnostic waits are excluded
+from performance evidence; final original pending recurrent state is excluded.
