@@ -1,5 +1,17 @@
 # DS4 / synapse-lie coordination
 
+## Deferred-flow collector prepared during existing build — 2026-10-04
+
+The same admitted qualification-r2 supervisor/container remains live; the lease
+is neither replaced nor considered released. Two-file collector capsule
+08aeeecdb53b5436 is uploaded to its persistent dedicated path, without launching
+it or changing the compiled source. Nine CPU evidence-corruption fixtures and
+a read-only local replay of preceding frozen raw captures pass. The collector
+requires all28 terminal qualification arms and an independently checked source/
+artifact binding before fresh exclusive-lease collection/postflight. Current
+model and performance controls remain unlaunched. No .157/DS4 mutation, foreign
+signal, reference restart, install, tuning, conversion or publication occurs.
+
 ## Deferred-flow fresh qualification admission active — 2026-10-04
 
 Dedicated .158 reacquires the original persistent lease device66306/inode35395086

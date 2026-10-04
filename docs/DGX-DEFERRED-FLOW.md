@@ -109,6 +109,25 @@ prevent substituting preceding qualification. Local11 Debug/11 sanitizer fixture
 none establishes GPU numerical or model execution.
 [Source-bound preparation and live observation](benchmarks/2026-10-04/dgx-deferred-flow-preparation/preparation.json).
 
+The prepared collector independently binds the exact current-source manifest,
+28 completed arms and nine artifacts. It requires each of the15 additional GPU
+controls' actual output, including16 graph cases at each PLE placement. Model
+collection rereads all548 native/original byte pairs and256 actual eight-byte
+token/status records; performance collection recomputes PP/TG from raw request
+intervals. Every archive member/name/hash/size and independent process/reference/
+lease postflight remains required. Complete conversion/performance flags stay
+false; collection is not broader engine acceptance.
+
+Nine private CPU corruption fixtures pass, rejecting incomplete/stale campaigns,
+wrong actual dispatch counts, altered raw bytes, token/status failures, changed
+timings, unsafe/duplicate/missing archive members and mismatched postflights.
+A separate read-only replay of the preceding source-bound128K archives verifies
+1402 members,1352 raw files,548 pairs,256 full logits and256 actual sample records.
+That replay qualifies verifier behavior on preceding data only. It does not run
+or numerically qualify the current deferred candidate. Collector capsule
+08aeeecdb53b5436 is uploaded but unlaunched while the same CUDA build continues.
+[Collection preparation and historical replay](benchmarks/2026-10-04/dgx-deferred-flow-collection/preparation.json).
+
 The current admitted campaign must complete these gates:
 
 1. Frozen current-source CUDA build, complete graph/copy/in-place guards and

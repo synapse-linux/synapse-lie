@@ -1,5 +1,24 @@
 # Isolated OpenAI reactive API increment
 
+## Deferred-flow raw collection and independent verification prepared — 2026-10-04
+
+The new first-party collector/verifier freezes the current200-runtime source
+manifest, all28 required qualification arms and nine artifact names. It checks
+the15 actual additional GPU controls, including16 graph cases per PLE placement,
+and independently rereads every computed pair and all256 eight-byte device
+samples. Separate performance collection recomputes PP/TG from raw timestamps
+and complete IDs. Archive member/transport checks also bind an independent
+process/lease/reference postflight; they never declare full-engine acceptance.
+
+Nine private CPU corruption fixtures pass. Read-only local replay of the
+preceding frozen128K capture verifies1402 archive members and1352 raw files,
+548 byte-exact fields,256 full vocabulary logits and256 actual token/status
+records. This replay tests the new verifier on preceding GPU data; it does not
+qualify the changed candidate. Capsule08aeeecdb53b5436 is uploaded but unlaunched.
+The same .158 qualification-r2 job remains live in full CUDA compilation, with
+unchanged engine sources and no restart. Model/performance controls remain
+unlaunched until their source-bound prerequisites finish. [Evidence checks](DGX-DEFERRED-FLOW.md).
+
 ## Deferred-flow GPU preparation; complete CUDA build active — 2026-10-04
 
 Fresh dedicated .158 attempt `native-deferred-flow-qualification-r2` passes

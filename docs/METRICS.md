@@ -6,6 +6,10 @@ upmix observations still count successful enqueue selections, not completed
 kernels, reactive benefit or speedup. HEAD_NONE now performs final readout but
 exposes no logits or confirmed output. No new candidate timing is qualified;
 128K figures from2203a51 remain tied to its frozen source and binary.
+The prepared raw collector independently recomputes reported PP/TG using prompt-
+to-first-sample and255 inter-output intervals from uninstrumented request logs.
+It excludes diagnostic observer waits and treats the expected deferred/no-logits
+counts as workload selection evidence, not completed-kernel or reactive benefits.
 
 The opt-in complete TensorFold adapter records the shared C17 window snapshot
 per completed request: `dispatched_steps`, `empty_steps`, `confirmed_tokens`,

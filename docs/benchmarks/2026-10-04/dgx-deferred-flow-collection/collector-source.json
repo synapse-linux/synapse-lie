@@ -1,0 +1,9 @@
+{
+  "capsule": "08aeeecdb53b5436",
+  "manifest": {
+    "tools/tensorfold-v061/collect-deferred-flow.py": "e742e6ef3e2dabb11d5842b62be3c2fc9d2c1de2c1642f04d20766578613737c",
+    "tools/tensorfold-v061/deferred-flow-evidence.py": "111c58a2257c2238cc70499fbb10cd1a0b93cfe55cdec133b06522decb0ea422"
+  },
+  "archive_bytes": 9180,
+  "archive_sha256": "dd05e053b75d4a70b26c178c073ba2a45161f4b2887ca17773675438836c4e14"
+}

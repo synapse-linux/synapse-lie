@@ -12,6 +12,9 @@ GPU qualification drivers and source-bound model/performance observers are now
 prepared. All16 .158 CPU fixtures in three variants and early host/NVCC compilation
 pass, while the complete CUDA build remains active. The unchanged complete
 upstream import is the comparator; preparation does not extend prior proofs.
+The new raw-evidence collector, local archive verifier and corruption fixtures
+are first-party MIT; their replay reads only preceding qualified GPU witnesses.
+No upstream source, numerical port, license, model or qualified artifact changes.
 
 The [final HC readout preparation](../docs/DGX-HEAD-READOUT.md) follows the
 `finish(logits=False)` behavior in TensorFold v0.6.1 `qwen4_exp/cuda/forward.py`
