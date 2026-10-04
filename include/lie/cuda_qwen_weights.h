@@ -8,7 +8,10 @@ extern "C" {
 #endif
 typedef struct lie_cuda_qwen_weights lie_cuda_qwen_weights;
 typedef struct { lie_affine4_layout layout;lie_cuda_span words,scales,biases; } lie_cuda_qwen_matrix;
-typedef struct { lie_cuda_qwen_matrix down,up;lie_cuda_span scale; } lie_cuda_qwen_hc_weights;
+/* down/up retain fragment layout for the existing public HC operators.
+ * Separate original tiled loans are resident for original HC dispatch.
+ * All consuming objects must be rebuilt against this extended structure. */
+typedef struct { lie_cuda_qwen_matrix down,up;lie_cuda_span scale;lie_cuda_qwen_matrix down_tiled,up_tiled; } lie_cuda_qwen_hc_weights;
 typedef struct { lie_cuda_qwen_matrix input,output;lie_cuda_span parameters; } lie_cuda_qwen_branch_weights;
 typedef struct {
     lie_cuda_qwen_hc_weights hc[2];lie_cuda_qwen_branch_weights branch;

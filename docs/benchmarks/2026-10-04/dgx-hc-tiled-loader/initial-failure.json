@@ -1,0 +1,123 @@
+{
+  "started_ns": 1791117056035099921,
+  "supervisor": {
+    "pid": 2434739,
+    "start_ticks": 81360479,
+    "group": 2434738,
+    "parent": 2434738,
+    "state": "R"
+  },
+  "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/e04e09a3c0a36015",
+  "scope": "All97 original HC tiled/fragment packing and selected GPU weight-owner loads; no model numerical forward or performance acceptance",
+  "exit_code": 125,
+  "errors": [
+    {
+      "type": "RuntimeError",
+      "message": "HC tiled qualification failed: original-layouts"
+    }
+  ],
+  "arms": [
+    {
+      "name": "cpu-debug",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import json,subprocess,sys\ncommands=[['cmake', '-S', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-tiled-loader-r1/source', '-B', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-tiled-loader-r1/cpu-debug', '-DLIE_CORE_ONLY=ON', '-DLIE_TARGET_PLATFORM=dgx-spark', '-DBUILD_TESTING=ON', '-DCMAKE_BUILD_TYPE=Debug', '-DLIE_SANITIZERS=OFF'], ['cmake', '--build', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-tiled-loader-r1/cpu-debug', '--parallel', '2', '--target', 'test-affine4-tiled', 'test-cuda-weight-owner', 'test-qwen-model-weights', 'test-qwen-hc-weights', 'test-qwen-graph-owner', 'test-weights', 'test-hc', 'test-hc-prefill-upmix-contract', 'test-round', 'test-flow', 'test-generation'], ['ctest', '--test-dir', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-tiled-loader-r1/cpu-debug', '--output-on-failure', '-R', '^(affine4-tiled-contract-cpu|cuda-weight-owner-cpu-fixture|qwen-model-weight-catalogue-cpu|qwen-hc-weights-cpu|qwen-graph-owner-cpu|weights-synthetic|hc-contract-cpu|hc-prefill-upmix-contract-cpu|reactive-round-cpu|reactive-flow|reactive-generation-cpu)$']]\nfor argv in commands:\n code=subprocess.run(argv).returncode\n print(json.dumps({\"argv\":argv,\"exit_code\":code}),flush=True)\n if code:sys.exit(code)\n"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "cpu-release",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import json,subprocess,sys\ncommands=[['cmake', '-S', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-tiled-loader-r1/source', '-B', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-tiled-loader-r1/cpu-release', '-DLIE_CORE_ONLY=ON', '-DLIE_TARGET_PLATFORM=dgx-spark', '-DBUILD_TESTING=ON', '-DCMAKE_BUILD_TYPE=Release', '-DLIE_SANITIZERS=OFF'], ['cmake', '--build', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-tiled-loader-r1/cpu-release', '--parallel', '2', '--target', 'test-affine4-tiled', 'test-cuda-weight-owner', 'test-qwen-model-weights', 'test-qwen-hc-weights', 'test-qwen-graph-owner', 'test-weights', 'test-hc', 'test-hc-prefill-upmix-contract', 'test-round', 'test-flow', 'test-generation'], ['ctest', '--test-dir', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-tiled-loader-r1/cpu-release', '--output-on-failure', '-R', '^(affine4-tiled-contract-cpu|cuda-weight-owner-cpu-fixture|qwen-model-weight-catalogue-cpu|qwen-hc-weights-cpu|qwen-graph-owner-cpu|weights-synthetic|hc-contract-cpu|hc-prefill-upmix-contract-cpu|reactive-round-cpu|reactive-flow|reactive-generation-cpu)$']]\nfor argv in commands:\n code=subprocess.run(argv).returncode\n print(json.dumps({\"argv\":argv,\"exit_code\":code}),flush=True)\n if code:sys.exit(code)\n"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "cpu-asan",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import json,subprocess,sys\ncommands=[['cmake', '-S', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-tiled-loader-r1/source', '-B', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-tiled-loader-r1/cpu-asan', '-DLIE_CORE_ONLY=ON', '-DLIE_TARGET_PLATFORM=dgx-spark', '-DBUILD_TESTING=ON', '-DCMAKE_BUILD_TYPE=Debug', '-DLIE_SANITIZERS=ON'], ['cmake', '--build', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-tiled-loader-r1/cpu-asan', '--parallel', '2', '--target', 'test-affine4-tiled', 'test-cuda-weight-owner', 'test-qwen-model-weights', 'test-qwen-hc-weights', 'test-qwen-graph-owner', 'test-weights', 'test-hc', 'test-hc-prefill-upmix-contract', 'test-round', 'test-flow', 'test-generation'], ['ctest', '--test-dir', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-tiled-loader-r1/cpu-asan', '--output-on-failure', '-R', '^(affine4-tiled-contract-cpu|cuda-weight-owner-cpu-fixture|qwen-model-weight-catalogue-cpu|qwen-hc-weights-cpu|qwen-graph-owner-cpu|weights-synthetic|hc-contract-cpu|hc-prefill-upmix-contract-cpu|reactive-round-cpu|reactive-flow|reactive-generation-cpu)$']]\nfor argv in commands:\n code=subprocess.run(argv).returncode\n print(json.dumps({\"argv\":argv,\"exit_code\":code}),flush=True)\n if code:sys.exit(code)\n"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "cuda-build",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import json,subprocess,sys\ncommands=[['cmake', '-S', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-tiled-loader-r1/source', '-B', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-tiled-loader-r1/cuda', '-DLIE_CORE_ONLY=ON', '-DLIE_TARGET_PLATFORM=dgx-spark', '-DLIE_CUDA_KERNELS=ON', '-DCMAKE_CUDA_ARCHITECTURES=121', '-DBUILD_TESTING=ON', '-DCMAKE_BUILD_TYPE=Release'], ['cmake', '--build', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-tiled-loader-r1/cuda', '--parallel', '2', '--target', 'synapse-lie-bench', 'test-cuda-hc-tiled-weights', 'test-cuda-layer-guards', 'test-cuda-forward-capture', 'test-cuda-qsa-score', 'test-cuda-moe']]\nfor argv in commands:\n code=subprocess.run(argv).returncode\n print(json.dumps({\"argv\":argv,\"exit_code\":code}),flush=True)\n if code:sys.exit(code)\n"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "original-layouts",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/e04e09a3c0a36015/tools/tensorfold-v061/capture-original-hc-layouts.py",
+        "--source-root",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+        "--model",
+        "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-hc-tiled-loader-r1/original-layouts"
+      ],
+      "exit_code": 125
+    }
+  ],
+  "prefill_upmix_model_selected": false,
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "source_files_verified": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/e04e09a3c0a36015": 14,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba": 849,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/e9b64519004f7140": 7,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-router-qualification-r1/source": 391
+  },
+  "preceding_artifacts_sha256": {
+    "synapse-lie-bench": "63298ec25a50ee80f90205023fe075eaaf8ac48405aff1e7378792ad5a1c5b00",
+    "test-cuda-forward-capture": "91bce9bf429726f919435f15cedef96330f58f2293dd745d2da71977ef3403ab",
+    "test-cuda-layer-guards": "695f4948684daf8b82ee15915e5cf2a2251db4db740841218dfdfdafb170e1be",
+    "test-cuda-qsa-score": "4c9cd58900e252763d146d25305a73ed01201b607154b2ac4c7b27d9f83cab35",
+    "test-cuda-moe": "6ce1dfc0566cc9d66acd7931a42278820b7a2739388c1a996461f29491710d6d"
+  },
+  "compiled_source": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-tiled-loader-r1/source",
+  "compiled_source_manifest_sha256": "9e08d4c5c090f27218aaaaf25c046bcda7af4497b12c9c0c9b0ba4a3da646279",
+  "runtime_changes": [
+    "CMakeLists.txt",
+    "include/lie/cuda_qwen_weights.h",
+    "include/lie/qwen_hc_weights.h",
+    "include/lie/weights.h",
+    "src/cuda_qwen_weights.c",
+    "src/models/qwen_hc_weights.c",
+    "src/models/qwen_model_weights.c"
+  ],
+  "preceding_runtime_files_verified": 179,
+  "production_files_verified": 183,
+  "original_cuda_numerical_files_unchanged": true,
+  "reactive_runtime_preserved": true,
+  "artifacts_sha256": {
+    "synapse-lie-bench": "a783f58184129a7fbdc76a6e681b6fd3fc77762d07f5b0bfb027d530f1a3f33e",
+    "test-cuda-hc-tiled-weights": "0732ebb04321a9215fb6210b695836286fbd28931d1d76887805c2b185f7d5ca",
+    "test-cuda-layer-guards": "579a10668400f836fbbedc0ad70ba51ce53c83d3d98a424939d06a6c2c2768ad",
+    "test-cuda-forward-capture": "a8dd4670ddd9d890dc1e3fe1076f0bc8edf70c8e4bc73cb5f46667d454816273",
+    "test-cuda-qsa-score": "a3c886d697645247ae29cc02849af14b2d5357c41b237739b1d47091400aebdd",
+    "test-cuda-moe": "6223f83e580c8ec0e5926411a2fdf76d8172c00eacc28ca15f5bd50a3d9d19fa"
+  },
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "sources_and_artifacts_preserved": true,
+  "ended_ns": 1791117119715974392
+}

@@ -62,6 +62,17 @@ int main(void) {
     assert(lie_cuda_qwen_weights_snapshot(w,&st,&error)==LIE_OK && st.ready && st.loaded_groups==4 && st.device_bytes==info.packed_bytes && st.source_bytes==info.payload_bytes && st.peak_staging_bytes==info.staging_bytes);
     assert(!lie_cuda_qwen_weights_global(w));assert(lie_cuda_qwen_weights_pin(w,&error)==LIE_OK && lie_cuda_qwen_weights_pin(w,&error)==LIE_OK);
     assert(lie_cuda_qwen_weights_global(w) && lie_cuda_qwen_weights_layer(w,0) && lie_cuda_qwen_weights_layer(w,1) && lie_cuda_qwen_weights_ple(w,0));
+    const lie_cuda_qwen_hc_weights *mix=&lie_cuda_qwen_weights_global(w)->mixer;
+    assert(mix->down_tiled.words.data && mix->up_tiled.words.data);
+    assert(mix->down_tiled.words.data!=mix->down.words.data && mix->up_tiled.words.data!=mix->up.words.data);
+    assert(mix->up_tiled.layout.columns==mix->up.layout.columns && mix->up_tiled.layout.rows==mix->up.layout.rows);
+    assert(mix->down_tiled.layout.padded_rows==64 && mix->down.layout.padded_rows==128);
+    for(unsigned layer=0;layer<2;++layer)for(unsigned h=0;h<2;++h) {
+        const lie_cuda_qwen_hc_weights *pair=&lie_cuda_qwen_weights_layer(w,layer)->hc[h];
+        assert(pair->down_tiled.words.data && pair->up_tiled.words.data);
+        assert(pair->down_tiled.words.data!=pair->down.words.data && pair->up_tiled.words.data!=pair->up.words.data);
+        assert(pair->down_tiled.scales.bytes==pair->down_tiled.biases.bytes);
+    }
     assert(!lie_cuda_qwen_weights_layer(w,2) && !lie_cuda_qwen_weights_ple(w,1));
     assert(lie_cuda_qwen_weights_load(w,0,&error)==LIE_INVALID && lie_cuda_qwen_weights_unload(w,0,&error)==LIE_INVALID && lie_cuda_qwen_weights_close(&w,&error)==LIE_INVALID);
     assert(lie_cuda_qwen_weights_unpin(w,&error)==LIE_OK);assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_INVALID);assert(lie_cuda_qwen_weights_unpin(w,&error)==LIE_OK);

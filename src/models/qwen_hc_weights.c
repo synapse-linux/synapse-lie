@@ -89,6 +89,8 @@ lie_status lie_qwen_hc_weights_open(const lie_weight_index *idx,const lie_qwen_m
     s=lie_affine4_plan(c->hc_lowrank+inject*c->hc_streams,w->wide,1,&w->layout.down_frag,e);if (s!=LIE_OK) goto error;
     s=lie_affine4_plan(w->wide,c->hc_lowrank,0,&w->layout.up_raw,e);if (s!=LIE_OK) goto error;
     s=lie_affine4_plan(w->wide,c->hc_lowrank,1,&w->layout.up_frag,e);if (s!=LIE_OK) goto error;
+    s=lie_affine4_tiled_plan(w->layout.down_raw.rows,w->wide,&w->layout.down_tiled,e);if(s!=LIE_OK)goto error;
+    s=lie_affine4_tiled_plan(w->wide,c->hc_lowrank,&w->layout.up_tiled,e);if(s!=LIE_OK)goto error;
     w->layout.scale_bytes=(size_t)w->wide*4;
     w->layout.payload_bytes=w->layout.down_raw.bytes+w->layout.up_raw.bytes+(uint64_t)w->wide*2;
     *out=w;return LIE_OK;

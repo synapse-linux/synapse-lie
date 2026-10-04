@@ -91,6 +91,13 @@ lie_status lie_affine4_stack_read(const lie_affine4 *const *,size_t,void *,size_
 lie_status lie_affine4_pack(uint32_t rows, uint32_t columns,
                            const void *src, size_t src_bytes,
                            void *dst, size_t dst_bytes, lie_error *);
+/* Original HC tiled words [ceil(N/64),K/32,64,4] U32, scales/biases
+ * [K/32,N] BF16, without row padding. Byte rearrangement only, no numerical forward.
+ * Separate from fragment packing: every source nibble/BF16 bit is retained.
+ * Caller-owned, possibly unaligned, disjoint spans; word padding is zero. Invalid
+ * dimensions/capacity/overlap reject before changing destination/layout. */
+lie_status lie_affine4_tiled_plan(uint32_t rows,uint32_t columns,lie_affine4_layout *,lie_error *);
+lie_status lie_affine4_pack_tiled(uint32_t rows,uint32_t columns,const void *,size_t,void *,size_t,lie_error *);
 
 /* Complete Safetensors index: metadata-only open of a pinned directory and
  * every referenced shard. No tokenizer, configuration or model is inferred.

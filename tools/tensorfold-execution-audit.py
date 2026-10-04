@@ -17,7 +17,9 @@ def main():
     parser.add_argument('--router', action='store_true', help='Audit the subsequent original router rounding and actual4K recapture')
     parser.add_argument('--state-logits', action='store_true', help='Audit full256 logits and equivalent128K state frontiers after router restoration')
     parser.add_argument('--prefill-upmix', action='store_true', help='Also audit the independently qualified dormant prefill HC primitive and its explicit CMake additions')
+    parser.add_argument('--hc-tiled-loader', action='store_true', help='Also verify the qualified HC tiled/fragment loader and its complete rebuilt source binding')
     args = parser.parse_args()
+    args.prefill_upmix = args.prefill_upmix or args.hc_tiled_loader
     args.state_logits = args.state_logits or args.prefill_upmix
     args.router = args.router or args.state_logits
     args.qsa64 = args.qsa64 or args.router
@@ -43,6 +45,46 @@ def main():
         if router_gate['source_files_verified'].get(source['capsule']) != 3:
             raise RuntimeError('Router source capsule binding differs')
         qualified['kernels/cuda/moe.cu'] = source['manifest']['kernels/cuda/moe.cu']
+    preceding_runtime = [name for name in qualified if name.startswith(('src/', 'include/', 'kernels/'))
+                         or name in ('CMakeLists.txt', 'tools/cuda-bench.c')]
+    loader_changes = []
+    if args.hc_tiled_loader:
+        loader_root = root / 'docs/benchmarks/2026-10-04/dgx-hc-tiled-loader'
+        bindings = json.loads((loader_root / 'receipt-bindings.json').read_text())
+        if bindings['exit_code']:
+            raise RuntimeError('HC loader receipt bindings were not verified')
+        for name, expected in bindings['files_sha256'].items():
+            if digest(loader_root / name) != expected:
+                raise RuntimeError('HC loader receipt changed: ' + name)
+        loader = json.loads((loader_root / 'qualification.json').read_text())
+        loader_source = json.loads((loader_root / 'source.json').read_text())
+        candidate_source = json.loads((root / 'docs/benchmarks/2026-10-04/dgx-prefill-upmix/source.json').read_text())
+        loader_changes = sorted(('CMakeLists.txt', 'include/lie/weights.h', 'include/lie/qwen_hc_weights.h',
+                                 'include/lie/cuda_qwen_weights.h', 'src/models/qwen_hc_weights.c',
+                                 'src/models/qwen_model_weights.c', 'src/cuda_qwen_weights.c'))
+        if loader['exit_code'] or len(loader['arms']) != 14 or any(v['exit_code'] for v in loader['arms']):
+            raise RuntimeError('HC layout qualification arms differ')
+        if loader['runtime_changes'] != loader_changes or loader['preceding_runtime_files_verified'] != 179 or loader['production_files_verified'] != 183:
+            raise RuntimeError('HC loader runtime boundary differs')
+        if len(loader_source['manifest']) != 14 or not loader['capsule'].endswith('/' + loader_source['capsule']) or loader['source_files_verified'].get(loader['capsule']) != 14:
+            raise RuntimeError('HC loader source capsule differs')
+        if loader['preceding_artifacts_sha256'] != router_gate['artifacts_sha256'] or loader['prefill_upmix_model_selected'] or not loader['sources_and_artifacts_preserved']:
+            raise RuntimeError('HC loader artifact or selection binding differs')
+        compiled = dict(qualified)
+        compiled.update(candidate_source['manifest'])
+        compiled.update(loader_source['manifest'])
+        compiled_path = loader_root / 'compiled-source.json'
+        if compiled != json.loads(compiled_path.read_text()) or digest(compiled_path) != loader['compiled_source_manifest_sha256']:
+            raise RuntimeError('Full rebuilt HC loader source differs')
+        if sorted(name for name in preceding_runtime if compiled[name] != qualified[name]) != loader_changes:
+            raise RuntimeError('Unexpected preceding runtime modification')
+        added_runtime = {name for name in compiled if name not in qualified and name.startswith(('src/', 'include/', 'kernels/'))}
+        if added_runtime != {'src/affine4_tiled.c', 'src/cuda_hc_prefill_contract.c', 'include/lie/cuda_hc_prefill.h', 'kernels/cuda/hc_prefill_upmix.cu'}:
+            raise RuntimeError('Unexpected added runtime source')
+        for name, expected in loader_source['manifest'].items():
+            if digest(root / name) != expected:
+                raise RuntimeError('Qualified HC loader source differs: ' + name)
+        qualified = compiled
     runtime = [name for name in qualified if name.startswith(('src/', 'include/', 'kernels/'))
                or name in ('CMakeLists.txt', 'tools/cuda-bench.c')]
     reconstructed_build_files = []
@@ -218,6 +260,27 @@ def main():
         current_gates.update(prefill_upmix_primitive_fields_exact=count, prefill_upmix_original_selfcheck_passed=True,
                              prefill_upmix_model_selected=False, prefill_upmix_performance_measured=False)
         receipt_hashes.update({str(path.relative_to(root)): digest(path) for path in candidate_root.glob('*.json') if path.name != 'execution-audit.json'})
+    if args.hc_tiled_loader:
+        collection, postflight, download, members = [json.loads((loader_root / name).read_text())
+                                                    for name in ('collection.json', 'postflight.json', 'download.json', 'members.json')]
+        if any(v['exit_code'] for v in (collection, postflight, download, members)) or len({v['archive_sha256'] for v in (collection, postflight, download, members)}) != 1:
+            raise RuntimeError('HC loader archive verification differs')
+        if collection['original_layout_files_verified'] != 1164 or collection['files_verified'] != members['members_verified'] or postflight['owned_identities_absent'] != collection['owned_identities_absent'] + 1:
+            raise RuntimeError('HC loader archival coverage or retirement differs')
+        if postflight['artifacts_sha256'] != loader['artifacts_sha256'] or postflight['compiled_source_manifest_sha256'] != loader['compiled_source_manifest_sha256'] or not postflight['gpu_free'] or not postflight['reference_configuration_preserved']:
+            raise RuntimeError('HC loader source/artifact postflight differs')
+        reports = collection['comparison_reports']
+        expected_reports = {'all97-host-packing', 'all97-host-asan', 'selected-device-loads', 'selected-device-asan',
+                            'selected-device-memcheck', 'selected-device-initcheck', 'selected-device-racecheck', 'selected-device-synccheck'}
+        if set(reports) != expected_reports:
+            raise RuntimeError('HC loader actual comparison coverage differs')
+        for name, row in reports.items():
+            if row['exit_code'] or not row['all_fields_exact'] or row['fields'] != (1164 if name.startswith('all97-') else 108):
+                raise RuntimeError('HC loader comparison differs: ' + name)
+        current_gates.update(hc_layout_host_fields_exact=1164, hc_layout_selected_device_fields_exact=108,
+                             hc_layout_original_connections=97, rebuilt_loader_model_forward_qualified=False,
+                             rebuilt_loader_performance_measured=False)
+        receipt_hashes.update({str(path.relative_to(root)): digest(path) for path in loader_root.glob('*.json') if path.name != 'execution-audit.json'})
     if args.state_logits:
         receipt_hashes.update({str(path.relative_to(root)): digest(path) for path in state_root.glob('*.json') if path.name != 'execution-audit.json'})
     for workload in ('prose', '128k'):
@@ -292,6 +355,10 @@ def main():
                      'All256 complete BF16 logits and548 observed128K fields are exact, including full committed prompt caches and every linear layer input at frontier131326. Final original pending recurrent candidate is excluded. Matching state values does not accept extra launches/copies or original multi dispatch replacement.')
                     if name == 'state-and-completion' else (name, upstream, native, status, description)
                     for name, upstream, native, status, description in bindings]
+    if args.hc_tiled_loader:
+        bindings = [(name, upstream, native, status, 'Preceding router artifacts only; the loader rebuild has no new full model control. ' + description)
+                    if name == 'state-and-completion' else (name, upstream, native, status, description)
+                    for name, upstream, native, status, description in bindings]
     entries = []
     for name, upstream_names, native_names, status, description in bindings:
         upstream = {prefix + name: manifest['files'][prefix + name] for name in upstream_names}
@@ -304,20 +371,27 @@ def main():
                             native_sha256={'kernels/cuda/moe.cu': digest(root / 'kernels/cuda/moe.cu')},
                             status='actual-equal-input-and-4k-fields-qualified',
                             observation='Original ex2.approx.f32/div.full.f32 restored before BF16 weights;22528 actual weights/IDs and921 model4K fields exact. Full execution/performance and long-context acceptance remain separate.'))
+    if args.hc_tiled_loader:
+        entries.append(dict(component='hc-tiled-fragment-loading',
+                            original_sha256={prefix + name: manifest['files'][prefix + name] for name in ('weights.py', 'qmm.py')},
+                            native_sha256={name: digest(root / name) for name in ('src/affine4_tiled.c', 'src/cuda_qwen_weights.c', 'src/models/qwen_model_weights.c')},
+                            status='actual-weight-layout-and-selected-device-loading-qualified',
+                            observation='All97 HC connections/1164 planes and selected108 CUDA planes are exact. Original tiled words and unpadded group-major BF16 parameters coexist with fragment loans; admission includes both. Dormant fusion and new full model/performance controls remain open.'))
     result = {
         'schema': 'synapse-lie.tensorfold-execution-audit.v1',
         'scope': 'Static pinned source audit and saved GPU execution receipts; no new model forward or causal performance attribution',
         'source_pin': manifest['source_pin'], 'recipe_pin': manifest['recipe_pin'],
         'original_files_verified': len(manifest['files']),
-        'native_compiled_source_files_unchanged': len(runtime) - int(args.router),
+        'native_compiled_source_files_unchanged': len(preceding_runtime) - int(args.router) - len(loader_changes),
         'native_compiled_source_files_verified': len(runtime),
-        'native_diagnostic_production_files_unchanged_after_router': len(runtime) if args.state_logits else None,
+        'native_diagnostic_production_files_unchanged_after_router': len(preceding_runtime) if args.state_logits else None,
         'preceding_build_files_verified_by_exact_addition_removal': reconstructed_build_files,
         'independent_prefill_upmix_source_files_verified': 7 if args.prefill_upmix else 0,
-        'runtime_changes_since_qsa64': ['kernels/cuda/moe.cu'] if args.router else [],
+        'runtime_changes_since_qsa64': (['kernels/cuda/moe.cu'] if args.router else []) + loader_changes,
         'controls': controls, 'receipt_sha256': receipt_hashes,
         'native_qualification': 'qsa64-router' if args.router else 'qsa64' if args.qsa64 else 'preceding-qmm',
         'controls_are_preceding_router_baseline': args.router,
+        'model_controls_precede_hc_loader_rebuild': args.hc_tiled_loader,
         'current_numerical_gates': current_gates,
         'conversion_one_to_one_accepted': False,
         'performance_accepted': False,

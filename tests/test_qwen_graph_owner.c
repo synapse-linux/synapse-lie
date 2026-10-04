@@ -20,7 +20,7 @@ void *__real_calloc(size_t,size_t);
 void *__wrap_calloc(size_t n,size_t m) { return fault()?NULL:__real_calloc(n,m); }
 static lie_cuda_span fake(uint64_t n) { if(!n)return (lie_cuda_span){0};address=(address+15)&~(uintptr_t)15;lie_cuda_span s={(void*)address,n};address+=n;return s; }
 static lie_cuda_qwen_matrix matrix(lie_affine4_layout l) { return (lie_cuda_qwen_matrix){l,fake(l.words_bytes),fake(l.biases_offset-l.scales_offset),fake(l.bytes-l.biases_offset)}; }
-static lie_cuda_qwen_hc_weights hc(const lie_qwen_hc_weights *w) { lie_qwen_hc_weight_layout l;assert(lie_qwen_hc_weights_layout(w,&l,NULL)==LIE_OK);return (lie_cuda_qwen_hc_weights){matrix(l.down_frag),matrix(l.up_frag),fake(l.scale_bytes)}; }
+static lie_cuda_qwen_hc_weights hc(const lie_qwen_hc_weights *w) { lie_qwen_hc_weight_layout l;assert(lie_qwen_hc_weights_layout(w,&l,NULL)==LIE_OK);return (lie_cuda_qwen_hc_weights){.down=matrix(l.down_frag),.up=matrix(l.up_frag),.scale=fake(l.scale_bytes),.down_tiled=matrix(l.down_tiled),.up_tiled=matrix(l.up_tiled)}; }
 static void weights(const lie_qwen_model_weights *host) {
     catalogue=host;lie_qwen_io_weight_layout l;assert(lie_qwen_io_weights_layout(lie_qwen_model_weights_io(host),&l,NULL)==LIE_OK);
     global=(lie_cuda_qwen_global_weights){matrix(l.embedding_raw),matrix(l.head_frag),hc(lie_qwen_model_weights_mixer(host))};

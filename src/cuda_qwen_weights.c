@@ -44,6 +44,24 @@ static lie_status upload(lie_cuda_qwen_weights *w,lie_cuda_span out,const void *
 }
 /* Reader kinds keep model bindings typed; no incompatible function-pointer casts. */
 enum { READ_HC,READ_GDN,READ_ATTN,READ_PLE,READ_IO };
+static lie_status pack_upload(lie_cuda_qwen_weights *w,lie_affine4_layout raw,lie_affine4_layout packed,
+                              unsigned layout,lie_cuda_qwen_matrix *out,lie_error *e) {
+    if(layout>2 || raw.bytes>w->staging_bytes || (layout && packed.bytes>w->staging_bytes-raw.bytes))
+        return fail(e,LIE_INVALID,"Insufficient matrix staging accounting");
+    void *data=w->staging;lie_status s;
+    if(layout) {
+        data=w->staging+raw.bytes;
+        s=layout==2?lie_affine4_pack_tiled(raw.rows,raw.columns,w->staging,raw.bytes,data,packed.bytes,e):
+                    lie_affine4_pack(raw.rows,raw.columns,w->staging,raw.bytes,data,packed.bytes,e);
+        if(s!=LIE_OK)return s;
+    } else packed=raw;
+    lie_cuda_span all;s=reserve(w,packed.bytes,&all,e);if(s!=LIE_OK)return s;
+    s=upload(w,all,data,packed.bytes,e);if(s!=LIE_OK)return s;
+    *out=(lie_cuda_qwen_matrix){packed,slice(all,0,packed.words_bytes),
+        slice(all,packed.scales_offset,packed.biases_offset-packed.scales_offset),
+        slice(all,packed.biases_offset,packed.bytes-packed.biases_offset)};
+    return LIE_OK;
+}
 static lie_status matrix(lie_cuda_qwen_weights *w,unsigned kind,const void *binding,unsigned which,
                          lie_affine4_layout raw,lie_affine4_layout packed,int fragment,lie_cuda_qwen_matrix *out,lie_error *e) {
     if(raw.bytes>w->staging_bytes || (fragment && packed.bytes>w->staging_bytes-raw.bytes))return fail(e,LIE_INVALID,"Insufficient matrix staging accounting");
@@ -54,17 +72,18 @@ static lie_status matrix(lie_cuda_qwen_weights *w,unsigned kind,const void *bind
     else if(kind==READ_PLE)s=lie_qwen_ple_weights_matrix(binding,which,w->staging,raw.bytes,e);
     else s=lie_qwen_io_weights_read(binding,which,0,raw.rows,w->staging,raw.bytes,e);
     if(s!=LIE_OK)return s;
-    void *data=w->staging;
-    if(fragment) { data=w->staging+raw.bytes;s=lie_affine4_pack(raw.rows,raw.columns,w->staging,raw.bytes,data,packed.bytes,e);if(s!=LIE_OK)return s; }
-    else packed=raw;
-    lie_cuda_span all;s=reserve(w,packed.bytes,&all,e);if(s!=LIE_OK)return s;s=upload(w,all,data,packed.bytes,e);if(s!=LIE_OK)return s;
-    *out=(lie_cuda_qwen_matrix){packed,slice(all,0,packed.words_bytes),slice(all,packed.scales_offset,packed.biases_offset-packed.scales_offset),slice(all,packed.biases_offset,packed.bytes-packed.biases_offset)};
-    return LIE_OK;
+    return pack_upload(w,raw,packed,(unsigned)fragment,out,e);
 }
 static lie_status hc(lie_cuda_qwen_weights *w,const lie_qwen_hc_weights *host,lie_cuda_qwen_hc_weights *out,lie_error *e) {
     lie_qwen_hc_weight_layout l;lie_status s=lie_qwen_hc_weights_layout(host,&l,e);if(s!=LIE_OK)return s;
-    s=matrix(w,READ_HC,host,0,l.down_raw,l.down_frag,1,&out->down,e);if(s!=LIE_OK)return s;
-    s=matrix(w,READ_HC,host,1,l.up_raw,l.up_frag,1,&out->up,e);if(s!=LIE_OK)return s;
+    for(unsigned up=0;up<2;++up) {
+        lie_affine4_layout raw=up?l.up_raw:l.down_raw;
+        if(raw.bytes>w->staging_bytes)return fail(e,LIE_INVALID,"Insufficient HC raw staging accounting");
+        s=lie_qwen_hc_weights_matrix(host,up,w->staging,raw.bytes,e);if(s!=LIE_OK)return s;
+        s=pack_upload(w,raw,up?l.up_frag:l.down_frag,1,up?&out->up:&out->down,e);if(s!=LIE_OK)return s;
+        // Raw bytes stay intact; both layouts use one verified source read.
+        s=pack_upload(w,raw,up?l.up_tiled:l.down_tiled,2,up?&out->up_tiled:&out->down_tiled,e);if(s!=LIE_OK)return s;
+    }
     s=lie_qwen_hc_weights_scale(host,w->norm.mode,w->staging,w->staging_bytes,e);if(s!=LIE_OK)return s;
     s=reserve(w,l.scale_bytes,&out->scale,e);return s==LIE_OK?upload(w,out->scale,w->staging,l.scale_bytes,e):s;
 }

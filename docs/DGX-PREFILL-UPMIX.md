@@ -69,9 +69,9 @@ foreign signal or publication. The previously approved fixed helper is reused.
 [independent postflight](benchmarks/2026-10-04/dgx-prefill-upmix/postflight.json),
 [local member verification](benchmarks/2026-10-04/dgx-prefill-upmix/members.json).
 
-Integration remains open: the native weight owner currently retains fragment
-HC up weights, while the original retains tiled up plus fragment prefill-up.
-The loader/budget must preserve those layouts, then the owner must retain the
+At this primitive checkpoint the native owner retained only fragment HC up.
+The subsequent [tiled/fragment loader](DGX-HC-TILED-LOADER.md) now qualifies both
+original layouts and their accounting. Integration remains open: the owner must retain the
 original capability/shape eligibility, byte self-check and fallback. Existing
 public HC APIs promise every intermediate, so production `STORE_UP=false` must
 use an explicit contract rather than silently invalidating that promise.
@@ -92,3 +92,6 @@ This flag also checks the preceding128K state/logits proofs. The older audit
 flags correctly reject the changed CMake file unless this exact additive
 candidate qualification is included. Complete conversion and performance
 acceptance remain false.
+
+After the loader change, use `--hc-tiled-loader` to bind the full new compiled
+source; the above historical flag rejects that further source modification.

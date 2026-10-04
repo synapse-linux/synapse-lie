@@ -1,5 +1,25 @@
 # Isolated OpenAI reactive API increment
 
+## Original HC tiled/fragment loading — 2026-10-04
+
+The C17 weight owner keeps both original layouts from one checked source read,
+with exact admission/staging accounting. All97 actual HC connections yield1164
+byte-exact fields/866304000 bytes; selected GPU loads match108 fields/80076800
+bytes. All14 corrected qualification arms/controller pass, including three11-case
+CPU suites, full CUDA rebuild, actual host/device comparisons and four CUDA
+sanitizers. Local8+8 CTests pass. The actual-model ASan driver links release
+libraries; the separate CPU sanitizer suite instruments owner/packer lifetimes.
+Initial125 capture-directory failure remains preserved without numerical claims.
+
+All1224 archived members verify locally; collection/postflight0 verify250/251
+retired identities, stable original849/prior391/new403 sources and preceding
+five/new six artifacts. Reference STOP/configuration preserved, GPU/lease free.
+Weights/view sizes require consistent static rebuild; numerical kernels, shared
+C17 reactive scheduling, state and metrics retain their hashes. The fusion
+stays unselected. New whole-model controls, original owner self-check/fallback,
+complete execution and performance acceptance remain open.
+[Exact scope and receipts](DGX-HC-TILED-LOADER.md).
+
 ## Original HC prefill upmix primitive — 2026-10-04
 
 The separate C17/CUDA candidate reproduces the original tiled32×128/eight-warp

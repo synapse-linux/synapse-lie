@@ -25,7 +25,8 @@ static int matrix_plan(lie_qwen_model_weight_group *g,lie_affine4_layout raw,lie
 }
 static int hc_plan(lie_qwen_model_weight_group *g,const lie_qwen_hc_weight_layout *l) {
     return add(&g->payload_bytes,l->payload_bytes) && matrix_plan(g,l->down_raw,l->down_frag) &&
-        matrix_plan(g,l->up_raw,l->up_frag) && object(g,l->scale_bytes,l->scale_bytes);
+        matrix_plan(g,l->down_raw,l->down_tiled) && matrix_plan(g,l->up_raw,l->up_frag) &&
+        matrix_plan(g,l->up_raw,l->up_tiled) && object(g,l->scale_bytes,l->scale_bytes);
 }
 static lie_status plan(lie_qwen_model_weights *w,lie_error *e) {
     lie_qwen_io_weight_layout io;lie_qwen_hc_weight_layout mix;

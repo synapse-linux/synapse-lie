@@ -1,5 +1,21 @@
 # DS4 / synapse-lie coordination
 
+## Original HC tiled/fragment loader — 2026-10-04
+
+Dedicated .158 reacquires the existing lease device66306/inode35395086 for all14
+build/CPU/original/GPU/sanitizer arms and collection/postflight. Corrected capsule
+63938847657c4421 preserves14 named sources, original849 and prior391 files;
+fresh403-source/six-artifact binding verifies after all arms/controller0. The
+initial capsulee04e09a3c0a36015 retains capture-directory failure125; no packing
+comparison ran in that failed arm. All1164 actual host fields and108 selected
+device fields are byte exact. Collection/postflight0 and local archive/all1224
+member verification pass, with250/251 retired owned identities. GPU/ACPI peak
+46/59.1 C, fan max5/12, no violations. Reference STOP/full configuration/image/
+mounts preserved; GPU/lease free. Sources/builds/raw evidence persist outside
+`/tmp`. No .157 mutation, installation, tuning, foreign signal, HTTP restart or
+publication; stable approved helper reused. Fusion and new model forward remain
+unqualified. [Scope](DGX-HC-TILED-LOADER.md).
+
 ## Original HC prefill primitive — 2026-10-04
 
 The existing dedicated .158 lease device66306/inode35395086 is acquired afresh

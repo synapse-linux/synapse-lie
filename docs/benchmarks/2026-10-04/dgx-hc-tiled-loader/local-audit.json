@@ -1,0 +1,30 @@
+{
+  "exit_code": 0,
+  "cases": [
+    {
+      "changed_hash": "src/cuda_qwen_weights.c",
+      "rejected": true,
+      "reason": "Qualified HC loader source differs: src/cuda_qwen_weights.c"
+    },
+    {
+      "changed_hash": "src/affine4_tiled.c",
+      "rejected": true,
+      "reason": "Qualified HC loader source differs: src/affine4_tiled.c"
+    },
+    {
+      "changed_hash": "src/generation.c",
+      "rejected": true,
+      "reason": "Qualified native runtime differs: src/generation.c"
+    },
+    {
+      "changed_hash": "docs/benchmarks/2026-10-04/dgx-hc-tiled-loader/qualification.json",
+      "rejected": true,
+      "reason": "HC loader receipt changed: qualification.json"
+    },
+    {
+      "historical_flag": "--prefill-upmix",
+      "rejected": true,
+      "reason": "Preceding production build reconstruction differs"
+    }
+  ]
+}

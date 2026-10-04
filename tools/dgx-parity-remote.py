@@ -12,7 +12,7 @@ import tarfile
 
 ROOT=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark')
 HERE=Path(__file__).resolve().parents[1]
-CONTROLLERS=('run-qsa-prefix-capture.py','run-gdn-prefix-capture.py','run-attn-hc-prefix-capture.py','run-moe-prefix-capture.py','run-router-weights.py','run-router-qualification.py','run-router-prefix-parity.py','run-router-128k-capture.py','run-router-128k-parity.py','run-state-logits-parity.py','run-prefill-upmix-qualification.py','run-gdn-prefetch.py','collect-prefix-parity.py','collect-state-logits.py','collect-prefill-upmix.py')
+CONTROLLERS=('run-qsa-prefix-capture.py','run-gdn-prefix-capture.py','run-attn-hc-prefix-capture.py','run-moe-prefix-capture.py','run-router-weights.py','run-router-qualification.py','run-router-prefix-parity.py','run-router-128k-capture.py','run-router-128k-parity.py','run-state-logits-parity.py','run-prefill-upmix-qualification.py','run-hc-tiled-loader.py','run-gdn-prefetch.py','collect-prefix-parity.py','collect-state-logits.py','collect-prefill-upmix.py','collect-hc-tiled-loader.py')
 
 # Data arrives as JSON on stdin, never as code or interpolated shell text.
 REMOTE=r'''
@@ -59,7 +59,7 @@ elif action=='upload':
     with tarfile.open(fileobj=io.BytesIO(raw),mode='r:gz') as tf:
         for m in tf.getmembers():
             p=Path(m.name);assert m.isfile() and not p.is_absolute() and '..' not in p.parts and m.name not in members
-            assert m.name=='source-manifest.json' or (p.parts[0] in ('tools','tests','kernels','src','include') and p.suffix in ('.py','.c','.h','.cu','.cuh'))
+            assert m.name in ('source-manifest.json','CMakeLists.txt') or (p.parts[0] in ('tools','tests','kernels','src','include') and p.suffix in ('.py','.c','.h','.cu','.cuh'))
             assert m.size<=1024*1024;members[m.name]=tf.extractfile(m).read()
     assert 2<=len(members)<=25
     manifest=json.loads(members['source-manifest.json']);assert set(manifest)==set(members)-{'source-manifest.json'}
@@ -72,13 +72,13 @@ elif action=='upload':
     print(json.dumps({'exit_code':0,'capsule':name,'verified_files':len(manifest)}))
 elif action=='launch':
     cap=capsule(request['capsule']);attempt=owned(request['attempt']);controller=request['controller']
-    assert controller in ('run-qsa-prefix-capture.py','run-gdn-prefix-capture.py','run-attn-hc-prefix-capture.py','run-moe-prefix-capture.py','run-router-weights.py','run-router-qualification.py','run-router-prefix-parity.py','run-router-128k-capture.py','run-router-128k-parity.py','run-state-logits-parity.py','run-prefill-upmix-qualification.py','run-gdn-prefetch.py','collect-prefix-parity.py','collect-state-logits.py','collect-prefill-upmix.py')
+    assert controller in ('run-qsa-prefix-capture.py','run-gdn-prefix-capture.py','run-attn-hc-prefix-capture.py','run-moe-prefix-capture.py','run-router-weights.py','run-router-qualification.py','run-router-prefix-parity.py','run-router-128k-capture.py','run-router-128k-parity.py','run-state-logits-parity.py','run-prefill-upmix-qualification.py','run-hc-tiled-loader.py','run-gdn-prefetch.py','collect-prefix-parity.py','collect-state-logits.py','collect-prefill-upmix.py','collect-hc-tiled-loader.py')
     manifest=json.loads((cap/'source-manifest.json').read_text())
     for p,h in manifest.items():assert hashlib.sha256((cap/p).read_bytes()).hexdigest()==h,p
     filename='tools/tensorfold-v061/'+controller;assert filename in manifest
     argv=['python3','-B',str(cap/filename),'--capsule',cap.name,'--attempt',attempt]
     if request.get('postflight'):
-        assert controller in ('collect-prefix-parity.py','collect-state-logits.py','collect-prefill-upmix.py')
+        assert controller in ('collect-prefix-parity.py','collect-state-logits.py','collect-prefill-upmix.py','collect-hc-tiled-loader.py')
         argv.append('--postflight')
     code=subprocess.run(argv).returncode
     sys.exit(code)
@@ -110,7 +110,7 @@ if a.action=='upload':
     data={}
     for relative in a.source:
         path=Path(relative)
-        if path.is_absolute() or '..' in path.parts or path.parts[0] not in ('tools','tests','kernels','src','include') or path.suffix not in ('.py','.c','.h','.cu','.cuh'):
+        if path.is_absolute() or '..' in path.parts or (relative!='CMakeLists.txt' and (path.parts[0] not in ('tools','tests','kernels','src','include') or path.suffix not in ('.py','.c','.h','.cu','.cuh'))):
             p.error('Unsupported source path')
         source=(HERE/path).resolve()
         if not source.is_relative_to(HERE) or source.is_symlink():p.error('Source must belong to this worktree')
@@ -131,7 +131,7 @@ if a.action=='upload':
     (destination/'source.json').write_text(json.dumps({'capsule':cap,'manifest':manifest,'archive_bytes':len(raw),'archive_sha256':request['archive_sha256']},indent=2)+'\n')
 elif a.action=='launch':
     if not a.capsule or not a.attempt or not a.controller:p.error('Launch requires capsule, attempt and known controller')
-    if a.postflight and a.controller not in ('collect-prefix-parity.py','collect-state-logits.py','collect-prefill-upmix.py'):p.error('Postflight requires an owned evidence collector')
+    if a.postflight and a.controller not in ('collect-prefix-parity.py','collect-state-logits.py','collect-prefill-upmix.py','collect-hc-tiled-loader.py'):p.error('Postflight requires an owned evidence collector')
     request.update(capsule=a.capsule,attempt=a.attempt,controller=a.controller,postflight=a.postflight)
 else:
     if not a.attempt:p.error('Read requires an existing owned attempt')

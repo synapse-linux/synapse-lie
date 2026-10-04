@@ -1,0 +1,58 @@
+{
+  "all97-host-packing": {
+    "scope": "original-HC-host-byte-layout",
+    "fields": 1164,
+    "bytes_compared": 866304000,
+    "all_fields_exact": true,
+    "exit_code": 0
+  },
+  "all97-host-asan": {
+    "scope": "original-HC-host-byte-layout",
+    "fields": 1164,
+    "bytes_compared": 866304000,
+    "all_fields_exact": true,
+    "exit_code": 0
+  },
+  "selected-device-loads": {
+    "scope": "original-HC-device-byte-layout",
+    "fields": 108,
+    "bytes_compared": 80076800,
+    "all_fields_exact": true,
+    "exit_code": 0
+  },
+  "selected-device-asan": {
+    "scope": "original-HC-device-byte-layout",
+    "fields": 108,
+    "bytes_compared": 80076800,
+    "all_fields_exact": true,
+    "exit_code": 0
+  },
+  "selected-device-memcheck": {
+    "scope": "original-HC-device-byte-layout",
+    "fields": 108,
+    "bytes_compared": 80076800,
+    "all_fields_exact": true,
+    "exit_code": 0
+  },
+  "selected-device-initcheck": {
+    "scope": "original-HC-device-byte-layout",
+    "fields": 108,
+    "bytes_compared": 80076800,
+    "all_fields_exact": true,
+    "exit_code": 0
+  },
+  "selected-device-racecheck": {
+    "scope": "original-HC-device-byte-layout",
+    "fields": 108,
+    "bytes_compared": 80076800,
+    "all_fields_exact": true,
+    "exit_code": 0
+  },
+  "selected-device-synccheck": {
+    "scope": "original-HC-device-byte-layout",
+    "fields": 108,
+    "bytes_compared": 80076800,
+    "all_fields_exact": true,
+    "exit_code": 0
+  }
+}

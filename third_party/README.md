@@ -1,5 +1,13 @@
 # Provenance and dependency boundaries
 
+The [HC tiled/fragment loader](../docs/DGX-HC-TILED-LOADER.md) translates the
+original modern `qmm.py` tiled-word/group-major parameter layout at
+17c73e189f5e6a5304cda7ea37f086f9c49b4788. `src/affine4_tiled.c` therefore carries
+`MIT AND Apache-2.0`, with original LICENSE/NOTICE references and first-party
+checked C17 ownership attribution. Loader integration/contracts, fixtures and
+qualification/collection/audit tools are MIT. All upstream imports/notices stay
+unchanged; actual model-layout bytes stay private in local/remote evidence.
+
 The independent [HC prefill upmix candidate](../docs/DGX-PREFILL-UPMIX.md)
 translates modern v0.6.1 `hc_upmix.py` at17c73e189f5e6a5304cda7ea37f086f9c49b4788
 under its Apache-2.0 license, with numerical staging/MMA helpers from the earlier

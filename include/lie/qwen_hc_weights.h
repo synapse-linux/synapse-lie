@@ -23,6 +23,7 @@ typedef struct {
     lie_affine4_layout down_raw,down_frag,up_raw,up_frag;
     size_t scale_bytes;
     uint64_t payload_bytes;
+    lie_affine4_layout down_tiled,up_tiled;
 } lie_qwen_hc_weight_layout;
 /* Metadata-only binding of an explicit HC tensor stem. Borrows the index and
  * owns down/inject/up views. has_inject=0 binds a final mixer. Close before index.

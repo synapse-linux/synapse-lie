@@ -1,5 +1,14 @@
 # Experimental transitional execution ABI 2
 
+The [HC tiled/fragment loader](DGX-HC-TILED-LOADER.md) appends tiled layouts to
+the host HC metadata and tiled matrix loans to `lie_cuda_qwen_hc_weights`.
+Old field offsets remain, but structure/enclosing-view sizes change; rebuild
+every static consumer together. Existing `down`/`up` loans remain fragment,
+with separate `down_tiled`/`up_tiled` views. Both layouts are charged to group
+arena/staging admission and stay pinned through upload/drain. No public
+executor/state/metrics ABI or reactive contract changes. This weight-byte
+qualification does not qualify a new model forward or select the dormant fusion.
+
 The [router rounding restoration](DGX-ROUTER-ROUNDING.md) changes only private
 CUDA exponential/division instructions before BF16 weight stores. Public ABI,
 spans, fault guards, state transactions, shared C17 reactive scheduling,
