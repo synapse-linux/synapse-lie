@@ -1,5 +1,14 @@
 # Experimental transitional execution ABI 2
 
+The [private HC self-check generator](DGX-HC-CHECK-RNG.md) adds an independent
+ABI1 for checked private seed/offset/geometry, asynchronous CUDA output and
+original GPU weight packing. It changes no existing HC, model/state, reactive
+or metrics ABI. The C17 caller owns counter commits and drain-before-retirement;
+enqueue performs no allocation, host wait or process-global RNG mutation.
+The qualified candidate remains unlinked/unselected by the model. Existing HC
+APIs still promise every intermediate; future production omission of UP must
+use an explicit contract with original owner eligibility/self-check/fallback.
+
 The [rebuilt HC loader model controls](DGX-HC-TILED-MODEL.md) change no production
 ABI or contract. All183 runtime/build hashes and six qualified binaries stay
 identical while fresh full128K logits/equivalent-state and uninstrumented AR

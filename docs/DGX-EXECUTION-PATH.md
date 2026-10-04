@@ -119,6 +119,15 @@ GPU and lease are free. No installation, tuning, foreign signal or publication.
 
 ## Acceptance order
 
+The subsequent [tiled/fragment loader](DGX-HC-TILED-LOADER.md) now qualifies
+both actual weight layouts, and the [private HC generator](DGX-HC-CHECK-RNG.md)
+qualifies original self-check input bytes/counters without a PyTorch runtime.
+The native released projection/mix self-check, owner selection/fallback and
+production omission of UP remain open; none of these auxiliary gates enables
+model fusion or accepts the full execution path. For the current build file,
+use `--hc-check-rng` when regenerating the source audit below; it verifies
+the exact additional dormant targets and all preceding model controls.
+
 The [HC prefill upmix candidate](DGX-PREFILL-UPMIX.md) now passes the actual
 original self-check and all30 primitive output fields, with CPU/CUDA sanitizer
 coverage. The native model still selects its preceding separate projection/mix

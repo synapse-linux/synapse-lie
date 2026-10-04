@@ -1,0 +1,88 @@
+[
+  {
+    "label": "host-core",
+    "argv": [
+      "cmake",
+      "-S",
+      ".",
+      "-B",
+      "build/host-core",
+      "-DLIE_CORE_ONLY=ON",
+      "-DLIE_SANITIZERS=OFF"
+    ],
+    "exit_code": 0,
+    "asan_options": null
+  },
+  {
+    "label": "host-core",
+    "argv": [
+      "cmake",
+      "--build",
+      "build/host-core",
+      "--target",
+      "test-hc-check-rng-contract",
+      "test-hc-prefill-upmix-contract",
+      "test-hc",
+      "test-cuda-qmm-contract",
+      "-j2"
+    ],
+    "exit_code": 0,
+    "asan_options": null
+  },
+  {
+    "label": "host-core",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "build/host-core",
+      "-R",
+      "^(hc-check-rng-contract-cpu|hc-prefill-upmix-contract-cpu|hc-contract-cpu|cuda-qmm-contract-cpu)$",
+      "--output-on-failure"
+    ],
+    "exit_code": 0,
+    "asan_options": null
+  },
+  {
+    "label": "host-core-asan",
+    "argv": [
+      "cmake",
+      "-S",
+      ".",
+      "-B",
+      "build/host-core-asan",
+      "-DLIE_CORE_ONLY=ON",
+      "-DLIE_SANITIZERS=ON"
+    ],
+    "exit_code": 0,
+    "asan_options": "detect_leaks=0:halt_on_error=1"
+  },
+  {
+    "label": "host-core-asan",
+    "argv": [
+      "cmake",
+      "--build",
+      "build/host-core-asan",
+      "--target",
+      "test-hc-check-rng-contract",
+      "test-hc-prefill-upmix-contract",
+      "test-hc",
+      "test-cuda-qmm-contract",
+      "-j2"
+    ],
+    "exit_code": 0,
+    "asan_options": "detect_leaks=0:halt_on_error=1"
+  },
+  {
+    "label": "host-core-asan",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "build/host-core-asan",
+      "-R",
+      "^(hc-check-rng-contract-cpu|hc-prefill-upmix-contract-cpu|hc-contract-cpu|cuda-qmm-contract-cpu)$",
+      "--output-on-failure"
+    ],
+    "exit_code": 0,
+    "asan_options": "detect_leaks=0:halt_on_error=1"
+  }
+]

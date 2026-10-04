@@ -1,0 +1,51 @@
+{
+  "package_root": "/usr/local/lib/python3.12/dist-packages/torch",
+  "version": "2.13.0a0+9186a08b2c.nv26.7.59513937",
+  "torch_imported": false,
+  "gpu_initialized": false,
+  "files": {
+    "include/ATen/native/cuda/DistributionTemplates.h": {
+      "exists": true,
+      "sha256": "d554022b6e8b61880ca02c7b572d86ef266a649ca044c661384b89bc59bc9c78"
+    },
+    "include/ATen/core/DistributionsHelper.h": {
+      "exists": true,
+      "sha256": "51e4995b9780f828f47fb8d18346f73c10ade7e227fc06c730ff43b1e95e47ba"
+    },
+    "include/ATen/cuda/PhiloxCudaState.h": {
+      "exists": true,
+      "sha256": "c75298a4ada2e39b8c116b77ba275eb51f15ca9fb4bec1a472931076a104ff69"
+    },
+    "include/ATen/cuda/detail/PhiloxCudaStateRaw.cuh": {
+      "exists": true,
+      "sha256": "d5bc0f886293eb60fb56ce25944425e164d3ef96966b735f80d63b1c147236f5"
+    },
+    "include/ATen/cuda/CUDAGeneratorImpl.h": {
+      "exists": true,
+      "sha256": "c12b5250642b881ed1f20647d9d80b0efe822dfaf851d4245615d5c78999cb0f"
+    },
+    "include/ATen/native/cuda/Loops.cuh": {
+      "exists": true,
+      "sha256": "15947845884d7b6d1c1e70b4390088ba36f8f89da2a8e869d2d35b094e435045"
+    },
+    "include/ATen/core/TransformationHelper.h": {
+      "exists": true,
+      "sha256": "8eff8a994ada7b28c0f0ed8c6564d232160de78b211ba49e49145bc586259260"
+    },
+    "version.py": {
+      "exists": true,
+      "sha256": "b5c774056a0dfe20de189ef6ba4630b9a418bf9e038ec8a0a27a4177d20baf42"
+    },
+    "LICENSE": {
+      "exists": false
+    }
+  },
+  "licenses": {
+    "licenses/LICENSE": {
+      "sha256": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43",
+      "bytes": 3464
+    }
+  },
+  "inspection_log_sha256": "f013893e343cee1d14d76eb5e2747dbbfd84319bba474231cb6621697c23f03f",
+  "archive_inspection_log_name": "native-hc-rng-source-r2/installed-headers/command.log"
+}

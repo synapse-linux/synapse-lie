@@ -341,3 +341,26 @@ public C contracts contain no upstream/Python types. Original numerical source
 files, the Apache2 engine notices and official MIT recipe patch remain unchanged.
 This is numerical delegation with C-owned demand/output, not an autonomous
 C17 forward or an upstream source relicensing.
+
+## Installed PyTorch private HC generator translation
+
+`src/cuda_hc_check_rng_contract.c` and `kernels/cuda/hc_check_rng.cu` preserve
+the installed PyTorch CUDA Philox launch/counter mapping and normal/integer
+transforms used by the original HC private self-check. This is selected source
+translation with first-party checked C17 contracts, not a PyTorch runtime
+dependency or model-forward delegation. CUDA SDK curand remains an external
+header dependency; its source is not redistributed here.
+
+The installed package is2.13.0a0+9186a08b2c.nv26.7.59513937 and reports no git
+commit. `DistributionTemplates.h` SHA-256 is
+d554022b6e8b61880ca02c7b572d86ef266a649ca044c661384b89bc59bc9c78;
+`TransformationHelper.h` SHA-256 is
+8eff8a994ada7b28c0f0ed8c6564d232160de78b211ba49e49145bc586259260.
+The actual installed BSD3 copyrights/conditions are retained verbatim in
+`PyTorch-HC-RNG-LICENSE` (SHA-256
+bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43).
+Original GPU tiled/fragment packing derives from the complete Apache2 engine's
+qwen4_exp/cuda/qmm.py and cuda/kernels/qmm.py at17c73e189f5e6a5304cda7ea37f086f9c49b4788;
+its LICENSE/NOTICE remain intact. New C ABI and fixtures are MIT; translated
+files retain the applicable combined SPDX markers. See the
+[header/byte provenance and qualification](../docs/DGX-HC-CHECK-RNG.md).

@@ -1,5 +1,20 @@
 # DS4 / synapse-lie coordination
 
+## Private HC RNG qualification — 2026-10-04
+
+Dedicated .158 reacquires persistent lease device66306/inode35395086 for the
+installed-package CPU inspection, failed/corrected qualification, collection
+and independent postflight. Corrected seven-file capsule7336b51df651e5b0 verifies
+original849/current403 sources and six production artifacts before/after all
+ten arms/controller0. Initial capsule313713d49c5fd832 preserves125 FMA byte
+failure. All64 RNG fields/counters, six GPU layouts and ten frozen inputs are
+exact. Collectiond5c9d839286d57a6/postflight and all356 local members pass, with
+45/46 retired identities. GPU/lease free and reference STOP/full configuration/
+image/mounts are verified. Sources/builds/proofs persist outside`/tmp`.
+No .157 change, install, tuning, foreign signal, HTTP restart or publication;
+saved helper prefix reused. Model fusion selection remains open.
+[Evidence and scope](DGX-HC-CHECK-RNG.md).
+
 ## Rebuilt HC loader full128K controls — 2026-10-04
 
 Dedicated .158 retains exclusive persistent lease device66306/inode35395086.

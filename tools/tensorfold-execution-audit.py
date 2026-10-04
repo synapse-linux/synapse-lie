@@ -19,13 +19,25 @@ def main():
     parser.add_argument('--prefill-upmix', action='store_true', help='Also audit the independently qualified dormant prefill HC primitive and its explicit CMake additions')
     parser.add_argument('--hc-tiled-loader', action='store_true', help='Also verify the qualified HC tiled/fragment loader and its complete rebuilt source binding')
     parser.add_argument('--hc-tiled-model', action='store_true', help='Also verify fresh full128K model/state/logits and uninstrumented controls after the loader rebuild')
+    parser.add_argument('--hc-check-rng', action='store_true', help='Also verify original private CUDA RNG/counter and GPU layout qualification, without model activation')
     args = parser.parse_args()
+    args.hc_tiled_model = args.hc_tiled_model or args.hc_check_rng
     args.hc_tiled_loader = args.hc_tiled_loader or args.hc_tiled_model
     args.prefill_upmix = args.prefill_upmix or args.hc_tiled_loader
     args.state_logits = args.state_logits or args.prefill_upmix
     args.router = args.router or args.state_logits
     args.qsa64 = args.qsa64 or args.router
     root = Path(__file__).resolve().parents[1]
+    rng_proof = None
+    if args.hc_check_rng:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('hc_rng_proof', root / 'tools/tensorfold-v061/hc-check-rng-proof.py')
+        rng_proof = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(rng_proof)
+    def runtime_digest(name):
+        if args.hc_check_rng and name == 'CMakeLists.txt':
+            return hashlib.sha256(rng_proof.preceding_cmake((root / name).read_text()).encode()).hexdigest()
+        return digest(root / name)
     original = root / 'third_party/tensorfold-v061-path'
     manifest = json.loads((original / 'manifest.json').read_text())
     if manifest['source_pin'] != '17c73e189f5e6a5304cda7ea37f086f9c49b4788':
@@ -84,14 +96,14 @@ def main():
         if added_runtime != {'src/affine4_tiled.c', 'src/cuda_hc_prefill_contract.c', 'include/lie/cuda_hc_prefill.h', 'kernels/cuda/hc_prefill_upmix.cu'}:
             raise RuntimeError('Unexpected added runtime source')
         for name, expected in loader_source['manifest'].items():
-            if digest(root / name) != expected:
+            if runtime_digest(name) != expected:
                 raise RuntimeError('Qualified HC loader source differs: ' + name)
         qualified = compiled
     runtime = [name for name in qualified if name.startswith(('src/', 'include/', 'kernels/'))
                or name in ('CMakeLists.txt', 'tools/cuda-bench.c')]
     reconstructed_build_files = []
     for name in runtime:
-        if digest(root / name) != qualified[name]:
+        if runtime_digest(name) != qualified[name]:
             if not args.prefill_upmix or name != 'CMakeLists.txt':
                 raise RuntimeError('Qualified native runtime differs: ' + name)
             # Accept only these exact additive, unlinked candidate targets.
@@ -459,6 +471,17 @@ def main():
                             native_sha256={name: digest(root / name) for name in ('src/affine4_tiled.c', 'src/cuda_qwen_weights.c', 'src/models/qwen_model_weights.c')},
                             status='actual-weight-layout-and-selected-device-loading-qualified',
                             observation='All97 HC connections/1164 planes and selected108 CUDA planes are exact. Original tiled words and unpadded group-major BF16 parameters coexist with fragment loans; admission includes both. Dormant fusion remains open. ' + ('Fresh full128K model/performance controls pass; complete execution/performance acceptance remains open.' if args.hc_tiled_model else 'New full model/performance controls remain open.')))
+    rng_gate = None
+    if args.hc_check_rng:
+        rng_gate = rng_proof.verify(root)
+        receipt_hashes.update(rng_gate['receipt_sha256'])
+        current_gates['private_hc_check_rng'] = {k: v for k, v in rng_gate.items() if k != 'receipt_sha256'}
+        entries.append(dict(component='hc-private-selfcheck-inputs',
+                            original_sha256={prefix + 'hc_check.py': manifest['files'][prefix + 'hc_check.py']},
+                            native_sha256={name: digest(root / name) for name in ('src/cuda_hc_check_rng_contract.c', 'kernels/cuda/hc_check_rng.cu')},
+                            status='private-input-bytes-counters-and-packing-qualified-model-activation-open',
+                            observation='Original private seeds2639/1927 and64 CUDA RNG transitions, six GPU weight-layout fields and ten frozen unchanged self-check inputs are exact. No model fusion selection or new performance claim.'))
+        reconstructed_build_files.append('CMakeLists.txt:private-hc-check-rng-additions')
     result = {
         'schema': 'synapse-lie.tensorfold-execution-audit.v1',
         'scope': 'Static pinned source audit and saved GPU execution receipts; no new model forward or causal performance attribution',
@@ -469,6 +492,7 @@ def main():
         'native_diagnostic_production_files_unchanged_after_router': len(preceding_runtime) if args.state_logits else None,
         'preceding_build_files_verified_by_exact_addition_removal': reconstructed_build_files,
         'independent_prefill_upmix_source_files_verified': 7 if args.prefill_upmix else 0,
+        'independent_hc_check_rng_source_files_verified': 7 if args.hc_check_rng else 0,
         'runtime_changes_since_qsa64': (['kernels/cuda/moe.cu'] if args.router else []) + loader_changes,
         'controls': controls, 'receipt_sha256': receipt_hashes,
         'native_qualification': 'hc-tiled-loader-model128k' if args.hc_tiled_model else 'hc-tiled-loader' if args.hc_tiled_loader else 'qsa64-router' if args.router else 'qsa64' if args.qsa64 else 'preceding-qmm',

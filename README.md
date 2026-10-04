@@ -1,5 +1,12 @@
 # synapse-lie — Local Inference Engine
 
+The [original private HC self-check inputs](docs/DGX-HC-CHECK-RNG.md) now match
+all64 CUDA RNG fields/counter transitions, six GPU tiled/fragment weight planes
+and ten frozen unchanged self-check inputs. All ten corrected qualification
+arms pass, including host and CUDA sanitizers; the initial FMA failure is
+preserved. This prepares the native self-check without selecting the fusion
+or changing the qualified model benchmark. Complete conversion remains open.
+
 The [rebuilt HC loader model control](docs/DGX-HC-TILED-MODEL.md) now matches
 all548 fresh128K state/logits fields, all256 full logits and complete256 AR
 outputs. Separate uninstrumented native/original controls measure prefill

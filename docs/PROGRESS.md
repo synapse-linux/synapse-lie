@@ -1,5 +1,23 @@
 # Isolated OpenAI reactive API increment
 
+## Original private HC CUDA generator — 2026-10-04
+
+C17 planner/checked spans and CUDA Philox mapping reproduce the original private
+seeds2639/1927. All64 generated fields/counter transitions, six GPU weight-layout
+planes and ten frozen unchanged upmix input fields are byte exact. All ten
+corrected arms/controller pass, including leak-enabled dedicated ASan/UBSan and
+four CUDA tools; four local ordinary/four ASan CTests pass. Initial125 FMA byte
+failure and local ptrace LeakSanitizer failure remain preserved. Correcting only
+the private generator's SDK FMA compilation restores the complete byte gate.
+
+Collection/postflight and all356 local member hashes verify, with45/46 retired
+identities. Original849/current403 sources and six production artifacts remain
+unchanged; reference STOP/configuration and GPU/lease free are verified. Three
+exact independent CMake additions do not link the candidate into the model.
+BSD3/Apache2/MIT provenance remains explicit. Native self-check/output comparison,
+owner selection/fallback, full original execution and performance remain open.
+[Scope and source-bound proofs](DGX-HC-CHECK-RNG.md).
+
 ## Rebuilt HC loader model controls — 2026-10-04
 
 Fresh native/current-original128K diagnostic controls match all548 fields,
