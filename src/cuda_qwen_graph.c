@@ -1,4 +1,7 @@
 /* SPDX-License-Identifier: MIT */
+/* Stage/buffer flow follows TensorFold v0.6.1 forward.py at
+ * 17c73e189f5e6a5304cda7ea37f086f9c49b4788; independent C17 ownership.
+ * Existing numerical provenance/licenses are retained in third_party/. */
 #include "cuda_qwen_graph_internal.h"
 #include <cuda_runtime_api.h>
 #include <pthread.h>
@@ -13,7 +16,8 @@ struct lie_cuda_qwen_graph {
     void *arena;lie_cuda_span h[2],pss,flags[2],logits,working;
     lie_cuda_gdn_launch gdn_launch;lie_cuda_expert_launch expert_launch;
     lie_cuda_qwen_state *state;lie_cuda_qwen_state_ticket ticket;lie_cuda_qwen_state_view view;
-    uint32_t rows,mode,head_mode,layer,ple,embedded,hbank,flagbank,sealed,head_done;
+    uint32_t rows,mode,head_mode,layer,ple,embedded,flagbank,sealed,head_done,pending_active;
+    lie_cuda_hc_writeback_args pending;
 };
 static lie_status fail(lie_error *e,lie_status s,const char *m) { if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s; }
 size_t lie_cuda_qwen_graph_storage(void) { return sizeof(lie_cuda_qwen_graph); }
@@ -116,12 +120,21 @@ lie_status lie_cuda_qwen_graph_begin(lie_cuda_qwen_graph *g,lie_cuda_qwen_state 
     if(!geometry(g->c,c) || o->capacity!=g->options.capacity || o->kv_bits!=g->options.kv_bits || o->rope_axes)return fail(e,LIE_INVALID,"Qwen graph and text state geometry differ");
     lie_cuda_qwen_state_view v;r=lie_cuda_qwen_state_borrow(s,&v,e);if(r!=LIE_OK)return r;
     r=lie_cuda_qwen_state_hold(s,e);if(r!=LIE_OK)return r;
-    g->state=s;g->ticket=t;g->view=v;g->rows=status.rows;g->mode=mode;g->head_mode=head;g->layer=g->ple=g->embedded=g->hbank=g->flagbank=g->sealed=g->head_done=0;return LIE_OK;
+    g->state=s;g->ticket=t;g->view=v;g->rows=status.rows;g->mode=mode;g->head_mode=head;g->layer=g->ple=g->embedded=g->flagbank=g->sealed=g->head_done=g->pending_active=0;g->pending=(lie_cuda_hc_writeback_args){0};return LIE_OK;
 }
 static lie_qwen_graph_build build(lie_cuda_qwen_graph *g,uint32_t position) {
     return (lie_qwen_graph_build){.host=g->host,.c=g->c,.rows=g->rows,.mode=g->mode,.capacity=g->options.capacity,.context=position+g->rows,.bits=g->options.kv_bits,.stream=g->view.stream,
-        .gdn_launch=g->gdn_launch,.expert_launch=g->expert_launch,.state=g->view,.input=g->h[g->hbank],.output=g->h[1-g->hbank],.pss=g->pss,.upstream=g->flags[g->flagbank],.status=g->flags[1-g->flagbank],.logits=g->logits,
+        .gdn_launch=g->gdn_launch,.expert_launch=g->expert_launch,.state=g->view,.deferred=1,.input=g->h[0],.output=g->h[0],.pss=g->pss,.upstream=g->flags[g->flagbank],.status=g->flags[1-g->flagbank],.logits=g->logits,
         .arena={g->working.data,0,g->working.bytes,0}};
+}
+/* An explicit PLE/final boundary consumes the preceding MoE before any arena
+ * operand is overwritten. The stream owns every asynchronous loan until state
+ * completion, even when submission fails or cancellation discards metadata. */
+static lie_status flush_pending(lie_cuda_qwen_graph *g,lie_cuda_span residual,lie_error *e) {
+    if(!g->pending_active)return fail(e,LIE_INVALID,"Qwen graph has no pending boundary branch");
+    lie_cuda_hc_writeback_args w=g->pending;w.h=w.hout=residual;w.pss=g->pss;
+    lie_status s=lie_cuda_hc_writeback_guard_enqueue(&w,g->flags[g->flagbank],e);
+    if(s==LIE_OK) { g->pending_active=0;g->pending=(lie_cuda_hc_writeback_args){0}; }return s;
 }
 static lie_status seal(lie_cuda_qwen_graph *g,lie_cuda_span status,lie_error *e) {
     lie_status r=lie_cuda_qwen_state_seal(g->state,g->ticket,status,e);if(r==LIE_OK)g->sealed=1;else g->failed=1;return r;
@@ -150,44 +163,49 @@ lie_status lie_cuda_qwen_graph_step(lie_cuda_qwen_graph *g,const void *host,size
         lie_cuda_ple_args a;lie_cuda_span raw;lie_affine4_layout layout;r=lie_qwen_graph_ple(&b,g->ple,w,&a,&raw,&layout,e);if(r!=LIE_OK)goto failed;
         if(!host) { *next=(lie_cuda_qwen_graph_next){LIE_QWEN_GRAPH_PLE,g->layer,g->ple,layout.bytes};return LIE_OK; }
         if(bytes!=layout.bytes)return fail(e,LIE_INVALID,"PLE graph input size differs from gathered layout");
-        lie_cuda_span tail=g->view.ple[g->ple].tail[1-g->view.current];r=lie_cuda_ple_prefix_validate(&a,g->rows,tail,e);if(r!=LIE_OK)goto failed;
+        lie_cuda_span tail=g->view.ple[g->ple].tail[1-g->view.current];r=lie_cuda_ple_inplace_prefix_validate(&a,g->rows,tail,e);if(r!=LIE_OK)goto failed;
+        if(g->pending_active) { r=flush_pending(g,g->h[0],e);if(r!=LIE_OK)goto failed; }
         r=cuda_result(g,cudaMemcpyAsync(raw.data,host,bytes,cudaMemcpyHostToDevice,b.stream),e);if(r!=LIE_OK)goto failed;
-        r=lie_cuda_ple_enqueue(&a,e);if(r!=LIE_OK)goto failed;r=lie_cuda_ple_prefix_enqueue(&a,g->rows,tail,e);if(r!=LIE_OK)goto failed;
-        ++g->ple;g->hbank^=1;g->flagbank^=1;
+        r=lie_cuda_ple_inplace_enqueue(&a,e);if(r!=LIE_OK)goto failed;r=lie_cuda_ple_inplace_prefix_enqueue(&a,g->rows,tail,e);if(r!=LIE_OK)goto failed;
+        ++g->ple;g->flagbank^=1;
     } else if(g->layer<g->c->layers) {
         const lie_cuda_qwen_layer_weights *w=lie_cuda_qwen_weights_layer(g->weights,g->layer);if(!w)return borrow_failed(g,e);
-        lie_cuda_hc_prompt_profile profiles[2];
+        lie_cuda_hc_prompt_profile profiles[2];lie_cuda_hc_writeback_args pending={0};
+        const lie_cuda_hc_writeback_args *incoming=g->pending_active?&g->pending:NULL;
         if(g->c->layer_types[g->layer]==LIE_QWEN_LINEAR) {
             lie_cuda_linear_layer_args a;r=lie_qwen_graph_linear(&b,g->layer,w,&a,e);if(r!=LIE_OK)goto failed;
             profiles[0]=prompt_profile(g,&a.attention_hc,&w->hc[0]);profiles[1]=prompt_profile(g,&a.mlp_hc,&w->hc[1]);
             int fused=g->write_norm.passed && lie_cuda_hc_write_norm_prompt_eligible(&a.attention_hc);
-            r=fused?lie_cuda_linear_layer_write_norm_prompt_guard_enqueue(&a,profiles,1,b.upstream,e):
-                profiles[0].upmix?lie_cuda_linear_layer_prompt_guard_enqueue(&a,profiles,b.upstream,e):lie_cuda_linear_layer_guard_enqueue(&a,b.upstream,e);
+            r=lie_cuda_linear_layer_deferred_enqueue(&a,incoming,profiles,(uint32_t)fused,b.upstream,&pending,e);
             if(r==LIE_OK && fused)g->write_norm_submissions+=2;
         } else {
             lie_cuda_attn_layer_args a;r=lie_qwen_graph_attention(&b,g->layer,w,&a,e);if(r!=LIE_OK)goto failed;
             profiles[0]=prompt_profile(g,&a.attention_hc,&w->hc[0]);profiles[1]=prompt_profile(g,&a.mlp_hc,&w->hc[1]);
             int fused=g->write_norm.passed && lie_cuda_hc_write_norm_prompt_eligible(&a.attention_hc);
-            r=fused?lie_cuda_attn_layer_write_norm_prompt_guard_enqueue(&a,profiles,1,b.upstream,e):
-                profiles[0].upmix?lie_cuda_attn_layer_prompt_guard_enqueue(&a,profiles,b.upstream,e):lie_cuda_attn_layer_guard_enqueue(&a,b.upstream,e);
+            r=lie_cuda_attn_layer_deferred_enqueue(&a,incoming,profiles,(uint32_t)fused,b.upstream,&pending,e);
             if(r==LIE_OK && fused)g->write_norm_submissions+=2;
         }
         if(r==LIE_OK)g->hc_status.upmix_submissions+=profiles[0].upmix+profiles[1].upmix;
         if(r!=LIE_OK)goto failed;
-        ++g->layer;g->hbank^=1;g->flagbank^=1;
-    } else if(g->head_mode==LIE_QWEN_HEAD_NONE) {
-        r=seal(g,g->flags[g->flagbank],e);if(r!=LIE_OK)goto failed;
+        g->pending=pending;g->pending_active=1;++g->layer;g->flagbank^=1;
     } else {
         const lie_cuda_qwen_global_weights *w=lie_cuda_qwen_weights_global(g->weights);if(!w)return borrow_failed(g,e);
-        if(g->head_mode==LIE_QWEN_HEAD_LAST) {
+        uint64_t residual_bytes=(uint64_t)g->rows*g->c->hidden*g->c->hc_streams*2;
+        r=lie_qwen_graph_copy_enqueue(g->h[0],g->h[1],residual_bytes,b.upstream,b.stream,e);if(r!=LIE_OK)goto failed;
+        r=flush_pending(g,g->h[1],e);if(r!=LIE_OK)goto failed;b.input=g->h[1];
+        if(g->head_mode==LIE_QWEN_HEAD_LAST || g->head_mode==LIE_QWEN_HEAD_NONE) {
             uint64_t row=(uint64_t)g->c->hidden*g->c->hc_streams*2,pss=(uint64_t)(g->c->hidden/256)*g->c->hc_streams*4;
-            b.input=(lie_cuda_span){(char*)b.input.data+(g->rows-1)*row,row};b.pss=(lie_cuda_span){(char*)b.pss.data+(g->rows-1)*pss,pss};b.rows=1;
+            b.input=(lie_cuda_span){(char*)b.input.data+(g->rows-1)*row,row};
+            lie_cuda_span selected={(char*)b.pss.data+(g->rows-1)*pss,pss};
+            r=lie_qwen_graph_copy_enqueue(selected,b.pss,pss,b.upstream,b.stream,e);if(r!=LIE_OK)goto failed;
+            b.pss.bytes=pss;b.rows=1;
         }
         lie_cuda_head_args a;r=lie_qwen_graph_head(&b,w,&a,e);if(r!=LIE_OK)goto failed;
         lie_cuda_hc_prompt_profile profile=prompt_profile(g,&a.mixer,&w->mixer);
-        r=profile.upmix?lie_cuda_head_prompt_enqueue(&a,&profile,e):lie_cuda_head_enqueue(&a,e);if(r!=LIE_OK)goto failed;
+        r=g->head_mode==LIE_QWEN_HEAD_NONE?lie_cuda_head_readout_enqueue(&a,&profile,e):
+            profile.upmix?lie_cuda_head_prompt_enqueue(&a,&profile,e):lie_cuda_head_enqueue(&a,e);if(r!=LIE_OK)goto failed;
         g->hc_status.upmix_submissions+=profile.upmix;
-        g->flagbank^=1;g->head_done=1;r=seal(g,g->flags[g->flagbank],e);if(r!=LIE_OK)goto failed;
+        g->flagbank^=1;g->head_done=g->head_mode!=LIE_QWEN_HEAD_NONE;r=seal(g,g->flags[g->flagbank],e);if(r!=LIE_OK)goto failed;
     }
     *next=(lie_cuda_qwen_graph_next){g->sealed?LIE_QWEN_GRAPH_SEALED:LIE_QWEN_GRAPH_MORE,g->layer,g->ple,0};return LIE_OK;
 failed:g->failed=1;return r;
@@ -205,7 +223,7 @@ lie_status lie_cuda_qwen_graph_retire(lie_cuda_qwen_graph *g,lie_error *e) {
     lie_status r=check(g,1,e);if(r!=LIE_OK)return r;if(!g->state || !g->sealed)return fail(e,LIE_INVALID,"Qwen graph is not sealed");
     lie_cuda_qwen_state_status st;r=lie_cuda_qwen_state_snapshot(g->state,&st,e);if(r!=LIE_OK)return r;
     if(st.phase!=LIE_QWEN_STATE_READY)return fail(e,LIE_INVALID,"Qwen graph has not completed");
-    r=lie_cuda_qwen_state_release(g->state,e);if(r!=LIE_OK)return r;g->state=NULL;g->view=(lie_cuda_qwen_state_view){0};return LIE_OK;
+    r=lie_cuda_qwen_state_release(g->state,e);if(r!=LIE_OK)return r;g->state=NULL;g->view=(lie_cuda_qwen_state_view){0};g->pending_active=0;g->pending=(lie_cuda_hc_writeback_args){0};return LIE_OK;
 }
 lie_status lie_cuda_qwen_graph_close(lie_cuda_qwen_graph **handle,lie_error *e) {
     if(!handle)return fail(e,LIE_INVALID,"Missing Qwen graph handle");

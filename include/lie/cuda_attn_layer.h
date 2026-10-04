@@ -46,6 +46,19 @@ lie_status lie_cuda_attn_layer_prompt_guard_enqueue(const lie_cuda_attn_layer_ar
 /* Independent owner-qualified write/norm selection for both HC blocks.
  * Existing prompt/guard APIs retain released writeback/normalization. */
 lie_status lie_cuda_attn_layer_write_norm_prompt_guard_enqueue(const lie_cuda_attn_layer_args *,const lie_cuda_hc_prompt_profile [2],uint32_t,lie_cuda_span,lie_error *);
+/* Additive mutable/deferred flow. H/input/output and PSS are exact aliases;
+ * both HC stages share their mutable workspace except independent injections.
+ * Weights, branch scratch, guards and unrelated roles stay disjoint. incoming
+ * is NULL at the first layer/after PLE, otherwise a borrowed preceding branch.
+ * The first HC consumes it before shared scratch can be reused. The new MoE
+ * is NOT written back: pending receives its descriptor only after successful
+ * submission/check enqueue. On failure pending is unchanged, and all loans
+ * remain pinned through drain/retirement. Status refers to the recurrent/cache
+ * candidate, pre-MoE residual/PSS and branch/plan faults; no final residual is
+ * published by this API. No allocation, host wait, thread or state commit.
+ * The old immutable/full-layer APIs retain their original alias contracts. */
+lie_status lie_cuda_attn_layer_deferred_validate(const lie_cuda_attn_layer_args *,const lie_cuda_hc_writeback_args *,const lie_cuda_hc_prompt_profile [2],uint32_t,lie_cuda_span,lie_error *);
+lie_status lie_cuda_attn_layer_deferred_enqueue(const lie_cuda_attn_layer_args *,const lie_cuda_hc_writeback_args *,const lie_cuda_hc_prompt_profile [2],uint32_t,lie_cuda_span,lie_cuda_hc_writeback_args *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

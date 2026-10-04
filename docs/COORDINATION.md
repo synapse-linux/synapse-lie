@@ -1,5 +1,16 @@
 # DS4 / synapse-lie coordination
 
+## Deferred-flow local candidate; fresh GPU admission pending — 2026-10-04
+
+This increment changes only the dedicated feature/dgx-spark local worktree.
+Seven Debug/seven ASan/UBSan CPU fixtures pass; no .158/.157 remote action, model
+read/conversion/hash, GPU build/run, process signal, reference restart, install,
+tuning or publication occurs. Existing qualified sources/artifacts/evidence
+stay immutable. The deferred-flow candidate is not covered by the preceding
+GPU lease or128K controls. Its next remote qualification requires fresh
+persistent-lease admission and a new source/binary-bound campaign.
+[Candidate scope](DGX-DEFERRED-FLOW.md).
+
 ## HC write/norm qualification/control window released — 2026-10-04
 
 All original owned jobs complete: qualification12 arms0, full model3 arms0 and

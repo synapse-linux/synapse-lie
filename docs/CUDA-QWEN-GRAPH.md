@@ -1,5 +1,13 @@
 # C17 staged Qwen text graph
 
+The [deferred-flow candidate](DGX-DEFERRED-FLOW.md) updates stage ordering to
+the complete v0.6.1 reference: one mutable H, shared HC scratch, preceding MoE
+folded at HC1, in-place PLE after pending writeback, and separate final stream
+copy/readout. HEAD_NONE now runs the mixer and validates its selected candidate,
+then seals without vocabulary projection or an output loan. Reserved arena
+slack preserves the preceding admission plan. Seven Debug/seven sanitizer CPU
+fixtures pass; current GPU/model/performance acceptance remains open.
+
 Base-model MoE dispatch now follows complete v0.6.1 multi-decoder policy:
 grouped expert arithmetic and BF16 pairs for decode too. Other operators keep
 their own modes, and the planner sizes the corresponding validated buffers.

@@ -1,5 +1,12 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The [deferred-flow candidate](DGX-DEFERRED-FLOW.md) changes numerical stage
+placement, not public metrics or flow-counter semantics. HC write/norm and
+upmix observations still count successful enqueue selections, not completed
+kernels, reactive benefit or speedup. HEAD_NONE now performs final readout but
+exposes no logits or confirmed output. No new candidate timing is qualified;
+128K figures from2203a51 remain tied to its frozen source and binary.
+
 The opt-in complete TensorFold adapter records the shared C17 window snapshot
 per completed request: `dispatched_steps`, `empty_steps`, `confirmed_tokens`,
 `published_tokens`, `staged_tokens`, `in_flight`, `finishing`, `storage_bytes`,

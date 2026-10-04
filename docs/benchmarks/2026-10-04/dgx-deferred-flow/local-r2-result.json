@@ -1,0 +1,70 @@
+{
+  "scope": "Mutable/deferred C contracts and owner CPU fixtures only; no CPU model arithmetic or GPU qualification",
+  "started_ns": 1791143334358877510,
+  "commands": [
+    {
+      "variant": "debug",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-debug-r2",
+        "--parallel",
+        "2",
+        "--target",
+        "test-linear-layer",
+        "test-attn-layer",
+        "test-ple",
+        "test-qwen-graph-owner",
+        "test-model-io",
+        "test-hc-prompt",
+        "test-hc"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "debug",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-debug-r2",
+        "--output-on-failure",
+        "-R",
+        "^(linear-layer-contract-cpu|attn-layer-contract-cpu|ple-contract-cpu|qwen-graph-owner-cpu|model-io-contract-cpu|hc-prompt-contract-cpu|hc-contract-cpu)$"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "asan",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-asan-r1",
+        "--parallel",
+        "2",
+        "--target",
+        "test-linear-layer",
+        "test-attn-layer",
+        "test-ple",
+        "test-qwen-graph-owner",
+        "test-model-io",
+        "test-hc-prompt",
+        "test-hc"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "asan",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-asan-r1",
+        "--output-on-failure",
+        "-R",
+        "^(linear-layer-contract-cpu|attn-layer-contract-cpu|ple-contract-cpu|qwen-graph-owner-cpu|model-io-contract-cpu|hc-prompt-contract-cpu|hc-contract-cpu)$"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "ended_ns": 1791143339782189298,
+  "exit_code": 0
+}

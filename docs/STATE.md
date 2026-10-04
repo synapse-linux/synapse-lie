@@ -1,5 +1,12 @@
 # C17 prefix state and RAM cache
 
+The [deferred-flow graph candidate](DGX-DEFERRED-FLOW.md) owns preceding MoE
+metadata as a transient activation loan, separate from KV/recurrent/PLE prefix
+state. Waiting for PLE input preserves this loan; cancellation keeps the arena,
+weights and state hold alive until explicit completion/retirement. No pending
+branch is exported as committed state or resumable prefix-cache material.
+These are locally tested C17 lifetime contracts; new GPU qualification is open.
+
 The complete TensorFold adapter uses a separate C17 confirmed-window gate.
 Early confirmed-token publication does not complete its numerical span: a
 matching flow pin survives consumer frame release until `lie_round_complete`.

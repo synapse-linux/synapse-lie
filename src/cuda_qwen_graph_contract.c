@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Model composition and arena planning; no numerical CPU forward. */
 #include "cuda_qwen_graph_internal.h"
+#include "cuda_deferred_internal.h"
 #include <stdio.h>
 static lie_status bad(lie_error *e,const char *m) { if(e)snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID; }
 #define TRY(x) do { lie_status r_=(x);if(r_!=LIE_OK)return r_; } while(0)
@@ -34,6 +35,14 @@ static lie_status hc(lie_qwen_graph_build *b,const lie_cuda_qwen_hc_weights *w,u
     }
     return finish(b,e);
 }
+/* Keep the pre-existing admitted offsets while actually sharing mutable HC
+ * loans. Reserved slack is not a claimed memory saving. Separate injection
+ * regions survive the first HC until the preceding MoE has been consumed. */
+static void shared_hc(lie_qwen_graph_build *b,lie_cuda_hc_args *h,lie_cuda_hc_args *m) {
+    if(!b->deferred)return;
+    h->buffers[LIE_HC_H]=b->input;h->buffers[LIE_HC_PSS]=b->pss;
+    for(unsigned i=0;i<LIE_HC_BUFFER_COUNT;++i)if(lie_cuda_deferred_role(i))m->buffers[i]=h->buffers[i];
+}
 static lie_status moe(lie_qwen_graph_build *b,const lie_cuda_qwen_layer_weights *w,lie_cuda_span input,lie_cuda_moe_args *a,lie_error *e) {
     const lie_qwen_mlx_config *c=b->c;
     /* Complete v0.6.1 multi-dispatch uses grouped BF16 experts for base-model
@@ -55,6 +64,7 @@ lie_status lie_qwen_graph_linear(lie_qwen_graph_build *b,uint32_t layer,const li
     if(!h || !h->gdn)return bad(e,"Missing linear graph binding");
     *a=(lie_cuda_linear_layer_args){.abi_version=1,.struct_bytes=sizeof(*a),.input=b->input,.output=b->output,.output_pss=b->pss,.status=b->status};
     TRY(hc(b,w?&w->hc[0]:NULL,1,&a->attention_hc,e));TRY(hc(b,w?&w->hc[1]:NULL,1,&a->mlp_hc,e));
+    shared_hc(b,&a->attention_hc,&a->mlp_hc);
     a->gdn=(lie_cuda_gdn_block_args){.abi_version=1,.struct_bytes=sizeof(a->gdn),
         .gdn={.abi_version=1,.struct_bytes=sizeof(lie_cuda_gdn_args),.mode=b->mode,.rows=b->rows,.nk=c->key_heads,.nv=c->value_heads,.epsilon=(float)c->rms_epsilon,.launch=b->gdn_launch,.stream=b->stream}};
     lie_cuda_gdn_sizes z;TRY(lie_cuda_gdn_layout(&a->gdn.gdn,&z,e));lie_cuda_span *p=a->gdn.gdn.buffers;
@@ -122,6 +132,7 @@ static lie_status attention(lie_qwen_graph_build *b,uint32_t layer,const lie_cud
 lie_status lie_qwen_graph_attention(lie_qwen_graph_build *b,uint32_t layer,const lie_cuda_qwen_layer_weights *w,lie_cuda_attn_layer_args *a,lie_error *e) {
     *a=(lie_cuda_attn_layer_args){.abi_version=1,.struct_bytes=sizeof(*a),.input=b->input,.output=b->output,.output_pss=b->pss,.status=b->status};
     TRY(hc(b,w?&w->hc[0]:NULL,1,&a->attention_hc,e));TRY(hc(b,w?&w->hc[1]:NULL,1,&a->mlp_hc,e));
+    shared_hc(b,&a->attention_hc,&a->mlp_hc);
     TRY(attention(b,layer,w,a->attention_hc.buffers[LIE_HC_MIXED],a->attention_hc.buffers[LIE_HC_MIX_SUMS],&a->attention,e));
     return moe(b,w,a->mlp_hc.buffers[LIE_HC_MIXED],&a->moe,e);
 }

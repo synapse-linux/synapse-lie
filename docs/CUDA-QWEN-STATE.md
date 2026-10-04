@@ -1,5 +1,13 @@
 # C17 CUDA text-session state
 
+The [deferred-flow graph candidate](DGX-DEFERRED-FLOW.md) keeps its pending
+MoE metadata/activation loans separate from this owner's committed state. A
+PLE I/O wait retains the graph arena, weight pin and state hold. Cancellation
+seals/discards further work; it releases neither outstanding GPU operands nor
+caller I/O staging before completion and explicit retirement. State layouts,
+accept/discard, token-frontier and committed bank semantics remain unchanged.
+Local CPU fixtures qualify these lifetimes only; new GPU controls remain open.
+
 `lie_cuda_qwen_state` owns one sequence's CUDA state independently of HTTP,
 benchmark clients and numerical kernels. It copies model geometry, owns one
 device arena, one pinned control/token allocation, a private nondefault compute

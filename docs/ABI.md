@@ -1,5 +1,16 @@
 # Experimental transitional execution ABI 2
 
+The [deferred-flow candidate](DGX-DEFERRED-FLOW.md) adds explicit mutable
+linear/attention and in-place PLE entry points without changing their existing
+ABI1 structures. Exact same-role HC workspace aliases are required, injections
+remain independent, and unrelated/partial overlaps remain forbidden. Existing
+immutable/full-layer APIs retain their original contracts. Pending branch
+metadata is copied into the opaque graph owner only after successful submission;
+its device operands remain pinned until stream completion. Final readout now
+runs for HEAD_NONE while no logits loan is exposed. State/public metrics layouts
+and reactive completion/publication contracts stay unchanged. This wiring has
+CPU-contract/sanitizer evidence only; fresh GPU/model acceptance remains open.
+
 The [final HC readout preparation](DGX-HEAD-READOUT.md) adds
 `lie_cuda_head_readout_enqueue` without changing head/profile layouts. It
 validates the full canonical descriptor, submits guarded HC and checks the
@@ -7,7 +18,8 @@ mixed candidate while leaving vocabulary projection/output unconsumed. Its
 private copied check descriptor has zero projection geometry; the caller's
 descriptor and loans remain unchanged. Existing full-head entry points retain
 their semantics. No wait, allocation, thread, state or metrics change is added.
-The new API is CPU-contract qualified only and is not graph-selected yet.
+The new API is now graph-selected by the deferred-flow candidate above; its
+fresh GPU/model qualification remains open.
 
 The [private HC self-check generator](DGX-HC-CHECK-RNG.md) adds an independent
 ABI1 for checked private seed/offset/geometry, asynchronous CUDA output and

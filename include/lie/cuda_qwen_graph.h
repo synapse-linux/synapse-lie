@@ -42,7 +42,8 @@ lie_status lie_cuda_qwen_graph_write_norm_snapshot(lie_cuda_qwen_graph *,lie_cud
 /* Attach one ACTIVE state transaction, retaining an external state hold.
  * State geometry/capacity/KV must match. Text RoPE only; mode0 decode/mode1 PP.
  * head selects all/last/no vocabulary rows. NONE is valid only for PP; it
- * seals with the final decoder status and provides no logits loan.
+ * runs the final selected HC readout, seals its status and provides no logits
+ * loan; vocabulary projection is omitted.
  * ALL refuses a window larger than the admitted logits capacity before holding
  * state. LAST supports the full decoder window with one vocabulary row.
  * No GPU work or publication at begin; caller must eventually seal/retire. */
@@ -52,7 +53,11 @@ lie_status lie_cuda_qwen_graph_begin(lie_cuda_qwen_graph *,lie_cuda_qwen_state *
  * submitting it; resume with its raw gathered triplet in pinned host memory.
  * Keep this host loan immutable through state completion, including failure.
  * This permits caller-owned bounded I/O read-ahead while preceding GPU stages
- * run. Head (or the no-head terminal step) seals the state transaction with
+ * run. A preceding MoE branch stays pinned during PLE waits and is consumed
+ * before PLE scratch is overwritten. Decoder layers share mutable HC scratch
+ * and defer each new MoE to the next HC. The terminal step copies final streams,
+ * folds the last branch and always runs the mixer; requested vocabulary rows
+ * alone receive projection. The head/terminal step seals the transaction with
  * the propagated final status. NONE does not bypass decoder error checks.
  * Success means submission/progress, never completed inference. */
 lie_status lie_cuda_qwen_graph_step(lie_cuda_qwen_graph *,const void *ple_host,size_t ple_bytes,lie_cuda_qwen_graph_next *,lie_error *);

@@ -10,12 +10,20 @@
 typedef struct { void *base;uint64_t used,capacity;int failed; } lie_qwen_graph_arena;
 typedef struct {
     const lie_qwen_model_weights *host;const lie_qwen_mlx_config *c;
-    uint32_t rows,mode,capacity,context,bits;void *stream;
+    uint32_t rows,mode,capacity,context,bits,deferred;void *stream;
     lie_cuda_gdn_launch gdn_launch;lie_cuda_expert_launch expert_launch;
     lie_cuda_qwen_state_view state;
     lie_cuda_span input,output,pss,upstream,status,logits;
     lie_qwen_graph_arena arena;
 } lie_qwen_graph_build;
+#ifdef __cplusplus
+extern "C" {
+#endif
+lie_status lie_qwen_graph_copy_validate(lie_cuda_span,lie_cuda_span,uint64_t,lie_cuda_span,void *,lie_error *);
+lie_status lie_qwen_graph_copy_enqueue(lie_cuda_span,lie_cuda_span,uint64_t,lie_cuda_span,void *,lie_error *);
+#ifdef __cplusplus
+}
+#endif
 lie_cuda_span lie_qwen_graph_reserve(lie_qwen_graph_arena *,uint64_t);
 lie_status lie_qwen_graph_linear(lie_qwen_graph_build *,uint32_t,const lie_cuda_qwen_layer_weights *,lie_cuda_linear_layer_args *,lie_error *);
 lie_status lie_qwen_graph_attention(lie_qwen_graph_build *,uint32_t,const lie_cuda_qwen_layer_weights *,lie_cuda_attn_layer_args *,lie_error *);

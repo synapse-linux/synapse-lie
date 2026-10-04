@@ -1,9 +1,17 @@
 # synapse-lie — Local Inference Engine
 
+The [deferred TensorFold flow candidate](docs/DGX-DEFERRED-FLOW.md) now connects
+preceding MoE branches at the next HC, shares mutable HC scratch/in-place
+residuals, flushes before PLE, and performs the original final stream copy and
+readout even when logits are omitted. Seven focused Debug and seven ASan/UBSan
+CPU fixtures pass. Fresh CUDA, full-model and performance controls remain open;
+the qualified128K numbers below belong to checkpoint2203a51, not this candidate.
+
 The [final HC readout preparation](docs/DGX-HEAD-READOUT.md) adds a C17 API for
 the original `finish(logits=False)` branch, with three focused Debug and three
-ASan/UBSan CPU fixtures passing. Graph wiring and GPU/model qualification remain
-open; the active .158 write/norm build uses its unchanged preceding snapshot.
+ASan/UBSan CPU fixtures passing. The deferred-flow candidate above now selects
+it; its fresh GPU/model qualification remains open. The preceding qualified
+.158 write/norm build stays unchanged.
 
 The [HC writeback/normalization conversion](docs/DGX-HC-WRITE-NORM.md) now passes
 all12 frozen-build CPU/CUDA qualification arms on dedicated .158. All47 original
@@ -14,8 +22,9 @@ selections. Separate uninstrumented controls measure prefill1828.688/2345.349
 and decode26.095/31.002 tok/s, one paired AR trial without MTP. All1802 archived
 members/four independent postflights verify; complete conversion/performance
 acceptance remains open across four other original execution groups.
-The frozen build excludes the additive readout API above; its two runtime source
-differences are recorded explicitly. The other full-model values below belong to the
+At qualification the frozen build excluded two additive readout API runtime
+changes; the current deferred-flow candidate introduces further unqualified
+runtime differences. The other full-model values below belong to the
 preceding checkpoint; complete conversion remains open.
 
 The [C17 HC prompt integration](docs/DGX-HC-PROMPT.md) now passes a fresh CUDA

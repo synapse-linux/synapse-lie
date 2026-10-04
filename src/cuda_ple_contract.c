@@ -21,7 +21,7 @@ static void spans(const lie_cuda_ple_args *a,const lie_cuda_ple_sizes *z,lie_cud
     for(unsigned j=0;j<2;++j) { lie_cuda_qmm_sizes s;lie_cuda_qmm_plan(q[j],&s,NULL);unsigned i=LIE_PLE_BUFFER_COUNT+j*3;
         out[i]=q[j]->words;out[i+1]=q[j]->scales;out[i+2]=q[j]->biases;bytes[i]=s.words_bytes;bytes[i+1]=bytes[i+2]=s.parameter_bytes; }
 }
-lie_status lie_cuda_ple_validate(const lie_cuda_ple_args *a,lie_error *e) {
+static lie_status validate(const lie_cuda_ple_args *a,int inplace,lie_error *e) {
     lie_cuda_ple_sizes z;lie_status s=lie_cuda_ple_layout(a,&z,e);if(s!=LIE_OK)return s;
     if(!a->stream)return bad(e,"Missing PLE stream");
     const unsigned align[]={4,2,2,16,4,16,16,16,4,4,4,2,16,16,4,16,16,4,4,4,4};
@@ -41,11 +41,17 @@ lie_status lie_cuda_ple_validate(const lie_cuda_ple_args *a,lie_error *e) {
     }
     lie_cuda_span b[27];uint64_t n[27];_Static_assert(LIE_PLE_BUFFER_COUNT+6==27,"PLE canonical count");spans(a,&z,b,n);
     for(unsigned i=0;i<27;++i)for(unsigned j=0;j<i;++j) { uintptr_t p=(uintptr_t)b[i].data,qv=(uintptr_t)b[j].data;
-        if(n[i] && n[j] && p<qv+n[j] && qv<p+n[i])return bad(e,"PLE canonical spans overlap"); }
+        if(n[i] && n[j] && p<qv+n[j] && qv<p+n[i] &&
+           !(inplace && i==LIE_PLE_OUT && j==LIE_PLE_H && p==qv && n[i]==n[j]))return bad(e,"PLE canonical spans overlap"); }
     return LIE_OK;
 }
-lie_status lie_cuda_ple_prefix_validate(const lie_cuda_ple_args *a,uint32_t keep,lie_cuda_span candidate,lie_error *e) {
-    lie_status s=lie_cuda_ple_validate(a,e);if(s!=LIE_OK)return s;
+lie_status lie_cuda_ple_validate(const lie_cuda_ple_args *a,lie_error *e) { return validate(a,0,e); }
+lie_status lie_cuda_ple_inplace_validate(const lie_cuda_ple_args *a,lie_error *e) {
+    lie_status s=validate(a,1,e);if(s!=LIE_OK)return s;
+    return a->buffers[LIE_PLE_H].data==a->buffers[LIE_PLE_OUT].data?LIE_OK:bad(e,"In-place PLE requires one residual");
+}
+static lie_status prefix_validate(const lie_cuda_ple_args *a,uint32_t keep,lie_cuda_span candidate,int inplace,lie_error *e) {
+    lie_status s=inplace?lie_cuda_ple_inplace_validate(a,e):lie_cuda_ple_validate(a,e);if(s!=LIE_OK)return s;
     lie_cuda_ple_sizes z;lie_cuda_ple_layout(a,&z,e);uint64_t size=z.bytes[LIE_PLE_TAIL];uintptr_t p=(uintptr_t)candidate.data;
     if(keep>a->rows)return bad(e,"PLE accepted prefix exceeds candidate rows");
     if(!size)return p || candidate.bytes?bad(e,"Unused PLE prefix tail must be empty"):LIE_OK;
@@ -54,3 +60,6 @@ lie_status lie_cuda_ple_prefix_validate(const lie_cuda_ple_args *a,uint32_t keep
     for(unsigned i=0;i<27;++i) { uintptr_t q=(uintptr_t)b[i].data;if(n[i] && p<q+n[i] && q<p+size)return bad(e,"PLE prefix destination overlaps candidate inputs"); }
     return LIE_OK;
 }
+
+lie_status lie_cuda_ple_prefix_validate(const lie_cuda_ple_args *a,uint32_t keep,lie_cuda_span candidate,lie_error *e) { return prefix_validate(a,keep,candidate,0,e); }
+lie_status lie_cuda_ple_inplace_prefix_validate(const lie_cuda_ple_args *a,uint32_t keep,lie_cuda_span candidate,lie_error *e) { return prefix_validate(a,keep,candidate,1,e); }

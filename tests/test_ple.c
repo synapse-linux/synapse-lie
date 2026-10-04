@@ -4,11 +4,11 @@
 #include <stdio.h>
 static unsigned calls,fail_at;
 static lie_status step(unsigned n) { assert(++calls==n);return calls==fail_at?LIE_BACKEND_FAILED:LIE_OK; }
-lie_status lie_cuda_ple_embed(const lie_cuda_ple_args *a,lie_error *e) { assert(lie_cuda_ple_validate(a,e)==LIE_OK);return step(1); }
+lie_status lie_cuda_ple_embed(const lie_cuda_ple_args *a,lie_error *e) { assert((a->buffers[LIE_PLE_H].data==a->buffers[LIE_PLE_OUT].data?lie_cuda_ple_inplace_validate(a,e):lie_cuda_ple_validate(a,e))==LIE_OK);return step(1); }
 lie_status lie_cuda_qmm_guarded_enqueue_summed(const lie_cuda_qmm_args *a,lie_cuda_span g,lie_error *e) { assert(lie_cuda_qmm_guard_validate(a,g,e)==LIE_OK);return step(calls==1?2:3); }
-lie_status lie_cuda_ple_gate(const lie_cuda_ple_args *a,lie_error *e) { assert(lie_cuda_ple_validate(a,e)==LIE_OK);return step(4); }
-lie_status lie_cuda_ple_conv(const lie_cuda_ple_args *a,lie_error *e) { assert(lie_cuda_ple_validate(a,e)==LIE_OK);return step(5); }
-lie_status lie_cuda_ple_prefix(const lie_cuda_ple_args *a,uint32_t keep,lie_cuda_span out,lie_error *e) { assert(lie_cuda_ple_prefix_validate(a,keep,out,e)==LIE_OK);return step(1); }
+lie_status lie_cuda_ple_gate(const lie_cuda_ple_args *a,lie_error *e) { assert((a->buffers[LIE_PLE_H].data==a->buffers[LIE_PLE_OUT].data?lie_cuda_ple_inplace_validate(a,e):lie_cuda_ple_validate(a,e))==LIE_OK);return step(4); }
+lie_status lie_cuda_ple_conv(const lie_cuda_ple_args *a,lie_error *e) { assert((a->buffers[LIE_PLE_H].data==a->buffers[LIE_PLE_OUT].data?lie_cuda_ple_inplace_validate(a,e):lie_cuda_ple_validate(a,e))==LIE_OK);return step(5); }
+lie_status lie_cuda_ple_prefix(const lie_cuda_ple_args *a,uint32_t keep,lie_cuda_span out,lie_error *e) { assert((a->buffers[LIE_PLE_H].data==a->buffers[LIE_PLE_OUT].data?lie_cuda_ple_inplace_prefix_validate(a,keep,out,e):lie_cuda_ple_prefix_validate(a,keep,out,e))==LIE_OK);return step(1); }
 static uintptr_t address;
 static lie_cuda_span alloc(size_t n) { address+=UINT64_C(0x1000000000);return n?(lie_cuda_span){(void*)address,n}:(lie_cuda_span){0}; }
 int main(void) {
@@ -27,6 +27,14 @@ int main(void) {
             for(unsigned j=0;j<i;++j) { p[i]->data=p[j]->data;lie_test_ple_connect(&b);assert(lie_cuda_ple_validate(&b,&e)==LIE_INVALID);*p[i]=saved; }
             lie_cuda_span alias={saved.data,out.bytes};assert(lie_cuda_ple_prefix_validate(&a,0,alias,&e)==LIE_INVALID);
         }
+        lie_cuda_ple_args d=a;d.buffers[LIE_PLE_OUT]=d.buffers[LIE_PLE_H];
+        calls=fail_at=0;assert(lie_cuda_ple_enqueue(&d,&e)==LIE_INVALID && !calls);
+        assert(lie_cuda_ple_inplace_enqueue(&d,&e)==LIE_OK && calls==5);
+        for(unsigned stop=1;stop<=5;++stop) { calls=0;fail_at=stop;assert(lie_cuda_ple_inplace_enqueue(&d,&e)==LIE_BACKEND_FAILED && calls==stop); }
+        calls=fail_at=0;assert(lie_cuda_ple_inplace_prefix_enqueue(&d,33,out,&e)==LIE_OK && calls==1);
+        assert(lie_cuda_ple_inplace_prefix_validate(&d,0,d.buffers[LIE_PLE_H],&e)==LIE_INVALID);
+        d.buffers[LIE_PLE_OUT].data=(char*)d.buffers[LIE_PLE_H].data+16;calls=0;
+        assert(lie_cuda_ple_inplace_enqueue(&d,&e)==LIE_INVALID && !calls);
         lie_cuda_ple_args b=a;b.key.x=alloc(b.key.x.bytes);assert(lie_cuda_ple_validate(&b,&e)==LIE_INVALID);
         b=a;b.value.output_f32=1;assert(lie_cuda_ple_validate(&b,&e)==LIE_INVALID);
         b=a;b.epsilon=NAN;assert(lie_cuda_ple_validate(&b,&e)==LIE_INVALID);

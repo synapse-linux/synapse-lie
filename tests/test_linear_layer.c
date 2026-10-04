@@ -1,16 +1,19 @@
 /* SPDX-License-Identifier: MIT */
 /* Whole-layer contract/order fixtures only; no CPU model forward. */
 #include "lie/cuda_linear_layer.h"
+#include "../src/cuda_linear_internal.h"
 #include "lie/cuda_affine4.h"
 #include <assert.h>
 #include <stdio.h>
-static unsigned calls,fail_at,expert_prefill;lie_status lie_cuda_hc_prompt_guard_enqueue(const lie_cuda_hc_args *a,const lie_cuda_hc_prompt_profile *p,lie_cuda_span g,lie_error *e) {
+#include <string.h>
+#include "../src/cuda_deferred_internal.h"
+static unsigned calls,fail_at,expert_prefill;static int deferred;lie_status lie_cuda_hc_prompt_guard_enqueue(const lie_cuda_hc_args *a,const lie_cuda_hc_prompt_profile *p,lie_cuda_span g,lie_error *e) {
     assert(lie_cuda_hc_prompt_validate(a,p,g,e)==LIE_OK);
     return lie_cuda_hc_guard_enqueue(a,g,e);
 }
 lie_status lie_cuda_hc_prompt_block_guard_enqueue(const lie_cuda_hc_writeback_args *w,const lie_cuda_hc_args *a,
     const lie_cuda_hc_prompt_profile *p,uint32_t qualified,lie_cuda_span guard,lie_error *e) {
-    assert(qualified==1 && lie_cuda_hc_prompt_block_validate(w,a,p,qualified,guard,e)==LIE_OK);
+    assert(qualified<=1 && lie_cuda_hc_prompt_block_validate(w,a,p,qualified,guard,e)==LIE_OK);
     lie_status r=lie_cuda_hc_writeback_guard_enqueue(w,guard,e);
     return r==LIE_OK?lie_cuda_hc_prompt_guard_enqueue(a,p,guard,e):r;
 }
@@ -24,9 +27,9 @@ lie_status lie_cuda_moe_pairs_enqueue(const lie_cuda_moe_args *a,lie_error *e) {
 lie_status lie_cuda_hc_writeback_guard_enqueue(const lie_cuda_hc_writeback_args *a,lie_cuda_span fault,lie_error *e) {
     assert(fault.bytes==4 && lie_cuda_hc_writeback_guard_validate(a,fault,e)==LIE_OK);
     if(a->mode==2)assert(a->y_f32==!expert_prefill);
-    return step(a->mode==2?8:a->mode==1?5:2);
+    return step(deferred && calls==1?2:a->mode==2?8:a->mode==1?5:2);
 }
-lie_status lie_cuda_linear_check(const lie_cuda_linear_layer_args *a,lie_error *e) { (void)e;assert(a->status.bytes==4);return step(9); }
+lie_status lie_cuda_linear_check(const lie_cuda_linear_layer_args *a,lie_error *e) { (void)e;assert(a->status.bytes==4);return step(deferred?8:9); }
 lie_status lie_cuda_hc_guard_enqueue(const lie_cuda_hc_args *a,lie_cuda_span g,lie_error *e) { assert(g.data);return lie_cuda_hc_enqueue(a,e); }
 lie_status lie_cuda_gdn_block_guard_enqueue_summed(const lie_cuda_gdn_block_args *a,lie_cuda_span g,lie_error *e) { assert(g.data);return lie_cuda_gdn_block_enqueue_summed(a,e); }
 lie_status lie_cuda_moe_pairs_guard_enqueue(const lie_cuda_moe_args *a,lie_cuda_span g,lie_error *e) { assert(g.data);return lie_cuda_moe_pairs_enqueue(a,e); }
@@ -98,6 +101,50 @@ int main(void) {
             bad[1]=bad[0];calls=0;assert(lie_cuda_linear_layer_prompt_guard_enqueue(&a,bad,guard,&e)==LIE_INVALID && !calls);
         }
 
+        /* Mutable/deferred contract: prior MoE is folded at HC1; the new
+         * branch is returned without a third writeback. All failures leave
+         * the output descriptor and caller-owned incoming descriptor intact. */
+        lie_cuda_linear_layer_args d=a;
+        d.input=d.output=d.attention_hc.buffers[LIE_HC_H];d.output_pss=d.attention_hc.buffers[LIE_HC_PSS];
+        for(unsigned i=0;i<LIE_HC_BUFFER_COUNT;++i)if(lie_cuda_deferred_role(i))d.mlp_hc.buffers[i]=d.attention_hc.buffers[i];
+        d.moe.x=d.mlp_hc.buffers[LIE_HC_MIXED];
+        assert(lie_cuda_linear_layer_validate(&d,&e)==LIE_INVALID);
+        lie_cuda_hc_writeback_args incoming[3];lie_cuda_linear_writebacks(&d,incoming);
+        lie_cuda_hc_writeback_args saved=incoming[2],out,sentinel;
+        memset(&sentinel,0x5c,sizeof(sentinel));deferred=1;
+        for(unsigned with_incoming=0;with_incoming<2;++with_incoming) {
+            const lie_cuda_hc_writeback_args *prior=with_incoming?&incoming[2]:NULL;
+            calls=fail_at=0;out=sentinel;
+            assert(lie_cuda_linear_layer_deferred_enqueue(&d,prior,profiles,mode,guard,&out,&e)==LIE_OK && calls==8);
+            assert(out.mode==2 && out.y.data==d.moe.pair_output.data && out.inject.data==d.mlp_hc.buffers[LIE_HC_INJECT].data);
+            assert(!memcmp(&saved,&incoming[2],sizeof(saved)));
+            for(unsigned stop=1;stop<=8;++stop) {
+                calls=0;fail_at=stop;out=sentinel;
+                assert(lie_cuda_linear_layer_deferred_enqueue(&d,prior,profiles,mode,guard,&out,&e)==LIE_BACKEND_FAILED && calls==stop);
+                assert(!memcmp(&out,&sentinel,sizeof(out)) && !memcmp(&saved,&incoming[2],sizeof(saved)));
+            }
+        }
+        calls=fail_at=0;
+        assert(lie_cuda_linear_layer_deferred_enqueue(&d,NULL,profiles,2,guard,&out,&e)==LIE_INVALID && !calls);
+        assert(lie_cuda_linear_layer_deferred_enqueue(&d,NULL,profiles,mode,guard,NULL,&e)==LIE_INVALID && !calls);
+        lie_cuda_hc_writeback_args bad_prior=saved;bad_prior.inject=d.attention_hc.buffers[LIE_HC_INJECT];
+        assert(lie_cuda_linear_layer_deferred_enqueue(&d,&bad_prior,profiles,mode,guard,&out,&e)==LIE_INVALID && !calls);
+        bad_prior=saved;--bad_prior.y.bytes;
+        assert(lie_cuda_linear_layer_deferred_enqueue(&d,&bad_prior,profiles,mode,guard,&out,&e)==LIE_INVALID && !calls);
+        bad_prior=saved;++bad_prior.rows;
+        assert(lie_cuda_linear_layer_deferred_enqueue(&d,&bad_prior,profiles,mode,guard,&out,&e)==LIE_INVALID && !calls);
+        for(unsigned i=0;i<LIE_HC_BUFFER_COUNT;++i)if(lie_cuda_deferred_role(i)) {
+            lie_cuda_linear_layer_args bad=d;bad.mlp_hc.buffers[i]=span(bad.mlp_hc.buffers[i].bytes);
+            assert(lie_cuda_linear_layer_deferred_enqueue(&bad,NULL,profiles,mode,guard,&out,&e)==LIE_INVALID && !calls);
+        }
+        lie_cuda_linear_layer_args alias=d;alias.mlp_hc.buffers[LIE_HC_SCALE]=d.attention_hc.buffers[LIE_HC_SCALE];
+        assert(lie_cuda_linear_layer_deferred_enqueue(&alias,NULL,profiles,mode,guard,&out,&e)==LIE_INVALID && !calls);
+        alias=d;alias.mlp_hc.buffers[LIE_HC_INJECT]=d.attention_hc.buffers[LIE_HC_INJECT];
+        assert(lie_cuda_linear_layer_deferred_enqueue(&alias,NULL,profiles,mode,guard,&out,&e)==LIE_INVALID && !calls);
+        alias=d;alias.output.data=(char*)d.input.data+16;
+        assert(lie_cuda_linear_layer_deferred_enqueue(&alias,NULL,profiles,mode,guard,&out,&e)==LIE_INVALID && !calls);
+        assert(lie_cuda_linear_layer_deferred_enqueue(&d,NULL,profiles,mode,d.input,&out,&e)==LIE_INVALID && !calls);
+        deferred=0;
         for(unsigned i=0;i<LIE_GDN_BUFFER_COUNT;++i) if(a.gdn.gdn.buffers[i].bytes)assert(lie_cuda_linear_layer_guard_validate(&a,a.gdn.gdn.buffers[i],&e)==LIE_INVALID);
         for(unsigned i=0;i<LIE_HC_BUFFER_COUNT;++i) { assert(lie_cuda_linear_layer_guard_validate(&a,a.attention_hc.buffers[i],&e)==LIE_INVALID);assert(lie_cuda_linear_layer_guard_validate(&a,a.mlp_hc.buffers[i],&e)==LIE_INVALID); }
         assert(lie_cuda_linear_layer_guard_validate(&a,a.status,&e)==LIE_INVALID);calls=0;assert(lie_cuda_linear_layer_guard_enqueue(&a,(lie_cuda_span){0},&e)==LIE_INVALID && !calls);

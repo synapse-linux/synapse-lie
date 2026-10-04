@@ -1,0 +1,73 @@
+{
+  "scope": "Deferred pending/in-place/shared-HC/final-readout candidate; local CPU contract evidence only",
+  "previous_gpu_qualified_commit": "2203a51",
+  "worktree_branch": "feature/dgx-spark",
+  "original_engine_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "wiring_connected": true,
+  "debug_focused_tests_passed": 7,
+  "asan_ubsan_focused_tests_passed": 7,
+  "leak_detection": false,
+  "initial_fixture_ctest_exit_code": 8,
+  "final_command_exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "current_source_sha256": {
+    "CMakeLists.txt": "376de2b2acafb2c85794115bf2d308a13779dbffc67cb52af47abed39b538b40",
+    "include/lie/cuda_attn_layer.h": "35d78ac066ece7d7a8cc3f25113615bc8e7daed542fd27458ae549f38e06f739",
+    "include/lie/cuda_linear_layer.h": "f0b27fade2fbcd6b9717fb38d0de61e784360db1cff86d16d5717ffbaaac0b02",
+    "include/lie/cuda_ple.h": "326e243e29669c517f4c44275c3ae2396ec1662f1327cfbee53b6d3ea68d4d56",
+    "include/lie/cuda_qwen_graph.h": "439ac24c2171f4b70add9ada965d2cbc60c627963cdc32f1d7b8c3c0199de662",
+    "kernels/cuda/qwen_graph_copy.cu": "3e56bab7bec50664ba43abe0882f555d16ae0755babcede7d75119251dff0ae8",
+    "src/cuda_attn_layer.c": "9679b31118c819f0ac032d4ca74c83a17a92d7b323d7aeb39cb852cbcffdbaaf",
+    "src/cuda_attn_layer_contract.c": "4e46b1c31005ac7ffc270fb58c31acd7aeb4aa13eaf061c8d4c5966210bb1eca",
+    "src/cuda_deferred_internal.h": "8bce846a5e4781ed4210dc6fd8f06c493cb7d4d102a7c893fa8ae237e94c1643",
+    "src/cuda_linear_contract.c": "e6e2bddf1853dd297cffbd2f66861dca745b5b104bbcc89c6c001805cd8bfbf8",
+    "src/cuda_linear_layer.c": "150e0c69d5f74ce77b2bc40b1986e17ada76eb2065ab4585beddd2c81cff1c15",
+    "src/cuda_ple.c": "bf19cf7e2e415a3dfb068fc7fc15d8665a53ea5e7a65cd977211a55df565b41a",
+    "src/cuda_ple_contract.c": "eca165795bcf6ea1d256957d36c642ea86c8c05cd164f9dce8f4539b1de4ac56",
+    "src/cuda_qwen_graph.c": "e7d7d72437731b14bef202ca661f60f686422833e7ba5e90b07e59c1c486bcae",
+    "src/cuda_qwen_graph_contract.c": "834e10c8cfe2f7564668a6fef888145f3c1da287d41e37631bedaaa38bb6390b",
+    "src/cuda_qwen_graph_copy_contract.c": "ab9362f6f9a1b3acdc50502d124a2eccc07f02382555f3fbdb1413fddcae865e",
+    "src/cuda_qwen_graph_internal.h": "1e2bc2d40aec6fa245638f957d24c48b182d7e13fa10532b61562370a95a5f8a",
+    "tests/test_attn_layer.c": "460c3ef82561a30df62e0189081f1f41b6f743edf3c1dfb06a56adfa94315ba5",
+    "tests/test_linear_layer.c": "b47e6113dc3502f6ef8fe0a57ccf81c697b3ce26cb0763b8497a268c5215ef5a",
+    "tests/test_ple.c": "a34afcb6293b0c6ba705ae95bc0f7229a0801a3a9d6656fb5b398bbdca92967c",
+    "tests/test_qwen_graph_owner.c": "1212757941997dd337254590b38aa2d00b7045be4a8cf533257ad49f23dd78c0"
+  },
+  "cuda_source_compiled": false,
+  "gpu_guard_qualified": false,
+  "current_model_parity_qualified": false,
+  "current_performance_qualified": false,
+  "complete_conversion_accepted": false,
+  "performance_accepted": false,
+  "no_remote_action": true,
+  "no_memory_saving_claim": true,
+  "remaining_execution_groups": [
+    "Deferred branch/shared-buffer/finalization GPU/model/performance acceptance",
+    "GDN/attention multi/tree/prefill dispatch",
+    "Batched forward/context growth/PLE read-ahead",
+    "CUDA Graph preparation/selection/fallback"
+  ],
+  "remaining_final_acceptance": [
+    "Actual 256K/1M model/context admission",
+    "2048 output-token matrix",
+    "Concurrency",
+    "Broader quality",
+    "Performance acceptance"
+  ],
+  "mtp_vision_owned_by_other_forks": true,
+  "evidence_files_sha256": {
+    "initial-fixture-failure.stdout.log": "b28d9f7f28bd129e1447c5e1f9b9838af4baf736cbd14a690001531affb3ce93",
+    "local-r1-result.json": "522002ffa35718f82149ece5196d93fbc372600b8b7c6b6d69d8c04ec67e1016",
+    "local-r2-result.json": "24ae55994d2eac4d240de51ca4557dcf11f830a19d9909ad66afbdb601161926",
+    "local-r3-result.json": "f520307b65df092c6d499ef7ce22c52e3b66a2c042b3442ecc04ab64bf6accb6",
+    "local-r4-asan-0.stdout.log": "bb7aa4cba0ab5ed1bc3f0ecfc075fd91db4ae7ec95e87b04897eb8fada5e2166",
+    "local-r4-asan-1.stdout.log": "a3ab8f2ae243da2c225d671a53012a788c635654470108e42654d6e0c2bc10ca",
+    "local-r4-debug-0.stdout.log": "fc86bf7b98b0b7a2a3cfd7c7839eab774d12249e24b8d1ecf343c66435ba32ed",
+    "local-r4-debug-1.stdout.log": "777c3d29b2eb16cdc7f4a504bba97cbb2b1a98dca4e2397c8dab1aab406ec013",
+    "local-r4-result.json": "8edf161f2b5b0c261baee2bb756e9dede8a9894d73eb11165406161bfcf6fad9"
+  }
+}

@@ -37,6 +37,15 @@ lie_status lie_cuda_ple_enqueue(const lie_cuda_ple_args *,lie_error *);
  * all input reads/output writes. Does not commit token or model state. */
 lie_status lie_cuda_ple_prefix_validate(const lie_cuda_ple_args *,uint32_t keep,lie_cuda_span candidate,lie_error *);
 lie_status lie_cuda_ple_prefix_enqueue(const lie_cuda_ple_args *,uint32_t keep,lie_cuda_span candidate,lie_error *);
+/* Additive exact H/OUT alias for the original mutable residual flow. Gate
+ * consumes the old H before convolution; convolution reads/writes only its own
+ * residual elements and uses separate gated/normed operands for other rows.
+ * All other aliases remain forbidden; the prefix candidate remains separate.
+ * Legacy APIs still require all canonical spans to be disjoint. */
+lie_status lie_cuda_ple_inplace_validate(const lie_cuda_ple_args *,lie_error *);
+lie_status lie_cuda_ple_inplace_enqueue(const lie_cuda_ple_args *,lie_error *);
+lie_status lie_cuda_ple_inplace_prefix_validate(const lie_cuda_ple_args *,uint32_t,lie_cuda_span,lie_error *);
+lie_status lie_cuda_ple_inplace_prefix_enqueue(const lie_cuda_ple_args *,uint32_t,lie_cuda_span,lie_error *);
 #ifdef __cplusplus
 }
 #endif

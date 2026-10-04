@@ -1,5 +1,30 @@
 # Isolated OpenAI reactive API increment
 
+## Deferred MoE/shared buffers/finalization wired, GPU acceptance open — 2026-10-04
+
+The C17 graph candidate now preserves the original preceding-MoE fold into
+HC1, common mutable HC working buffers with separate injections, in-place
+residual/PLE, boundary writeback before PLE overwrite, and separate final
+stream copy/writeback/readout. HEAD_NONE runs the final mixer without vocabulary
+projection or any logits loan. No inference host wait/thread/allocation or
+HTTP dependency is added. Previously admitted unused offsets remain reserved;
+this is not a reduced-memory claim.
+
+Seven focused Debug and seven ASan/UBSan CPU fixtures pass, including all eight
+new layer failure boundaries, unchanged pending descriptors on failure, exact
+role alias rejection, PLE wait/resume/cancellation and HEAD_NONE output refusal.
+Local LSan is disabled for the existing ptrace environment. Initial fixture
+assumption of PLE at layer1 preserves CTest exit8; the fixture actually uses
+layer0, and corrected tests additionally exercise a layer1 placement.
+No GPU/remote action occurs in this phase. Checkpoint2203a51 and all its frozen
+128K source-bound receipts remain unchanged; they do not qualify the current
+candidate. The first of four remaining original execution groups is wired but
+not accepted. Fresh CUDA/guard/sanitizer, full548-field128K and uninstrumented
+paired controls precede GDN/attention dispatch, batching/context growth/PLE
+read-ahead and CUDA Graph preparation/selection/fallback. Larger contexts,
+2048 outputs, concurrency, quality/performance and other-fork MTP/vision remain.
+[Contracts, provenance and local receipts](DGX-DEFERRED-FLOW.md).
+
 ## HC write/norm uninstrumented controls and complete raw preservation — 2026-10-04
 
 Separate serial same-binary/current-original AR controls complete both arms/

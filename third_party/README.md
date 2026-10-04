@@ -1,12 +1,21 @@
 # Provenance and dependency boundaries
 
+The [deferred-flow candidate](../docs/DGX-DEFERRED-FLOW.md) independently
+implements stage/buffer ownership from TensorFold v0.6.1
+`qwen4_exp/cuda/forward.py` (`_pre_moe`, `layer_forward`, `_writeback`, `finish`)
+at17c73e189f5e6a5304cda7ea37f086f9c49b4788. New checked C17 orchestration,
+contracts/fixtures and a guarded exact-byte CUDA copy are first-party MIT.
+Existing numerical ports/imports, pins, MIT/Apache/BSD licenses and notices
+remain unchanged. Seven Debug/seven sanitizer CPU fixtures pass; this source
+candidate has no fresh GPU/model/performance qualification yet.
+
 The [final HC readout preparation](../docs/DGX-HEAD-READOUT.md) follows the
 `finish(logits=False)` behavior in TensorFold v0.6.1 `qwen4_exp/cuda/forward.py`
 at17c73e189f5e6a5304cda7ea37f086f9c49b4788. Its additive C17 orchestration,
 descriptor checks and CPU fixtures are first-party MIT. It introduces no
 numerical kernel or copied upstream source, and leaves every existing upstream
-import, license and notice unchanged. Graph integration and GPU qualification
-remain open.
+import, license and notice unchanged. The deferred-flow candidate now wires it;
+fresh GPU qualification remains open.
 
 The [HC writeback/normalization candidate](../docs/DGX-HC-WRITE-NORM.md)
 translates `qwen4_exp/cuda/hc_fused.py` and the private seed1927/modes0..4
