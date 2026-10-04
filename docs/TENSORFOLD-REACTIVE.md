@@ -1,5 +1,13 @@
 # Complete TensorFold path with shared C17 demand
 
+The [native decode/frontier diagnostics](DGX-DECODE-FRONTIER.md) preserve all179
+qualified production hashes. Credits still gate the shared native generator;
+readiness, cancellation and completed-state ownership remain in the C17
+inference path independently of HTTP. First/second decode observations are
+exact, while later incoming state differs. Full native numerical/performance
+acceptance and the final production core provider remain open; unchanged
+reactive contracts and diagnostic success do not demonstrate a speedup.
+
 The [native MoE dispatch correction](DGX-MOE-POLICY.md) preserves the shared
 C17 reactive contracts and adds no inference thread, host wait or submission
 allocation. All897 captured first-decode fields now match the complete

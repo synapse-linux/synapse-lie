@@ -1,5 +1,14 @@
 # synapse-lie — Local Inference Engine
 
+The first two native AR decode steps now match all1,513 observed fields of
+the unchanged complete original, including every48-layer MoE and all vocabulary
+logits. Observed committed states of the first two linear layers also match.
+At the retained98th-output mismatch, the second layer's incoming state already
+differs despite exact current projection/replay inputs. All179 qualified
+production source hashes, including C17 reactive inference, remain unchanged.
+Complete decode and native performance remain open.
+See [selected positions, state semantics and all evidence](docs/DGX-DECODE-FRONTIER.md).
+
 The native first AR decode now matches all897 captured fields and all248320
 BF16 logits of the unchanged v0.6.1 original. The base-model MoE uses grouped
 BF16 pairs independently of surrounding decode mode, matching original

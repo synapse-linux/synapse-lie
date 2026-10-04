@@ -1,5 +1,14 @@
 # CUDA DeltaNet and recurrent state
 
+The [selected complete-model decode observations](DGX-DECODE-FRONTIER.md) now
+compare committed input frontiers across the native immediate commit and
+v0.6.1 delayed accepted-row fold. Observed first/second linear-layer states
+are exact at the first two decode steps. Later the second layer's incoming
+state differs while current projection/K/V/decay/beta remain exact; its cause
+requires earlier-round isolation. These read-only diagnostic changes preserve
+the production ABI/state/guard/completion contracts and every runtime source.
+Synthetic operator tolerances do not replace complete-model full-ID parity.
+
 The optional `lie_cuda_gdn` library composes one sequence's DeltaNet operations
 through a C17 API. It is a selected numerical port, not a Qwen model executor.
 The subsequent [original-weight branch](CUDA-GDN-BLOCK.md) now binds and

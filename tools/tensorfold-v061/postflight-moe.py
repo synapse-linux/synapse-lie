@@ -11,9 +11,12 @@ import time
 
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--collection',required=True)
+p.add_argument('--observer-attempt',action='append',default=[],
+               help='Also verify a collected selected-decode observer executable and immutable compiled sources')
 a=p.parse_args()
-if not a.collection or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-.' for c in a.collection) or a.collection in ('.','..'):
-    p.error('Expected a single owned collection directory name')
+for name in (a.collection,*a.observer_attempt):
+    if not name or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-.' for c in name) or name in ('.','..'):
+        p.error('Expected a single owned collection or observer directory name')
 ROOT=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark')
 OUT=ROOT/'evidence'/a.collection
 CAP=ROOT/'capsules/40a0ef04e4f8f47d'
@@ -53,6 +56,34 @@ try:
     for name,digest in qualified['artifacts_sha256'].items():
         assert hashlib.sha256((ROOT/'builds/native-moe-policy-r2/cuda'/name).read_bytes()).hexdigest()==digest,name
     record['qualified_artifacts_sha256']=qualified['artifacts_sha256']
+    observers={}
+    for name in a.observer_attempt:
+        relative=name+'/result.json'
+        assert relative in v['files'],relative
+        observed=json.loads((ROOT/'evidence'/relative).read_text())
+        assert observed['exit_code']==0 and all(arm['exit_code']==0 for arm in observed['arms']),name
+        source=Path(observed['capsule']);assert source.parent==ROOT/'capsules',source
+        manifest=json.loads((source/'source-manifest.json').read_text())
+        assert source.name in v['capsules'],source.name
+        for path,digest in manifest.items():
+            assert hashlib.sha256((source/path).read_bytes()).hexdigest()==digest,path
+        build_name=observed.get('reused_build',{}).get('attempt',name)
+        assert build_name and all(c in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-.' for c in build_name) and build_name not in ('.','..')
+        executable=ROOT/'builds'/build_name/'release/test-cuda-forward-capture'
+        digest=hashlib.sha256(executable.read_bytes()).hexdigest()
+        assert digest==observed['artifacts_sha256']['test-cuda-forward-capture'],name
+        if 'reused_build' in observed:
+            assert digest==observed['reused_build']['executable_sha256'],name
+            build_source=Path(observed['reused_build']['capsule'])
+            assert build_source.parent==ROOT/'capsules' and build_source.name in v['capsules'],build_source
+            build_manifest=json.loads((build_source/'source-manifest.json').read_text())
+            compiled=[path for path in manifest if path.startswith(('src/','include/','kernels/')) or path in ('CMakeLists.txt','tools/cuda-bench.c','tests/cuda_forward_capture.c')]
+            for path in compiled:
+                assert manifest[path]==build_manifest[path],path
+                assert hashlib.sha256((build_source/path).read_bytes()).hexdigest()==manifest[path],path
+            assert len(compiled)==observed['reused_build']['compiled_files_identical'],name
+        observers[name]={'executable':str(executable),'sha256':digest,'source_files_verified':len(manifest)}
+    record['observer_artifacts_verified']=observers
     old=ROOT/'builds/native-forward-norm-r1/release/synapse-lie-bench'
     record['previous_native_executable_sha256']=hashlib.sha256(old.read_bytes()).hexdigest()
     assert record['previous_native_executable_sha256']=='7b96b3066cc8d8b3def86aa77d20f68320f5a128add114871bb93db7121ca63a'

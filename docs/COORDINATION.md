@@ -1,5 +1,26 @@
 # DS4 / synapse-lie coordination
 
+## Selected native decode and committed-state diagnostics — 2026-10-04
+
+Dedicated .158 retains the exclusive persistent lease device66306/inode35395086.
+Two observer builds and five native/original GPU pairs complete under it;
+three pairs reuse verified binaries with180 identical compiled source files.
+Observer capsules0f15d7ee658b26b8/20923b19cc178806/ae32b514d1ca2d0f each
+verify386 files; all179 qualified production hashes remain unchanged. Early
+first/second decode observations are exact; late recurrent-state differences
+are retained without whole-output or performance acceptance.
+
+Collection verifies15,359 raw files,12 capsules and285 absent owned identities.
+Independent postflight checks286 including collector retirement, all five
+observer executable bindings, qualified current and previous native artifacts,
+lease availability, GPU free and reference STOP/full configuration/image/mounts.
+Postflight source capsule8cc222f8cde486c0 verifies its one source. Archive SHA-256
+92ffaf908a1fea53b761878f5d2f71777ead2d625fbf718922c048c6efe2a099.
+Archive and every extracted file verify locally; current GPU/ACPI peaks
+64/62.3 C, minimum firmware headroom 22 C, no monitor violations.
+All paths persist outside`/tmp`; no .157 GPU action, install, tuning, foreign
+signal, deployment or publication occurs. [Values and scope](DGX-DECODE-FRONTIER.md).
+
 ## Independent native MoE policy and decode gates — 2026-10-04
 
 Dedicated .158 uses the same persistent exclusive lease device66306/inode35395086.

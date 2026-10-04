@@ -1,0 +1,870 @@
+{
+  "native-decode-followup-r2": {
+    "exit_code": 0,
+    "errors": [],
+    "started_ns": 1791078892428935965,
+    "ended_ns": 1791079086781312242,
+    "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0f15d7ee658b26b8",
+    "scope": "Native and unchanged original v0.6.1 selected AR decode plus committed GDN frontier; GPU diagnostic only, no full output/performance acceptance",
+    "position": 66,
+    "ordinal": 2,
+    "state_linear_layer": null,
+    "source_files_verified": {
+      "0f15d7ee658b26b8": 386,
+      "801f56ba21ff5eba": 849,
+      "40a0ef04e4f8f47d": 384
+    },
+    "compiled_runtime_files_identical": 179,
+    "artifacts_sha256": {
+      "test-cuda-forward-capture": "5b41ccc90b79b9526f882a765c8996bc86068111523076d74d27a68b9f145672"
+    },
+    "reused_build": null,
+    "build_change": "Selected-position/replay read-only observers in diagnostic target; production runtime unchanged",
+    "counts": {
+      "event": "capture_counts",
+      "hc": 291,
+      "ple": 3,
+      "gdn": 108,
+      "position": 66,
+      "vocab": 248320
+    },
+    "original_state_frontier": {
+      "event": "gdn_state_capture",
+      "position": 66,
+      "pending_fold": true,
+      "state_frontier": "Current row input after previous accepted rows"
+    },
+    "retained_jsonl_sha256": {
+      "native": "065c05547a4800eeea04300ec0cf20f31bf2733d129cb90e26054c9f4c24d96e",
+      "original": "e3a0ab170fd3f91f15e3ca728c846b8e933610301814d8709c4e780f668e1468"
+    },
+    "prompt_sha256": "57240133c192a5afb25d24ea6e5d701ef9a9188a6a2b59cbf954c33a2cc3395f",
+    "captured_prefixes_reproduce_current_controls": true,
+    "all_retained_first_decode_fields_preserved": null,
+    "computed_fields_compared": 1513,
+    "exact_fields": 1513,
+    "all_fields_exact": true,
+    "first_nonexact_gdn_field": null,
+    "first_nonexact_hc": null,
+    "first_nonexact_moe_field": null,
+    "logits_comparison": {
+      "elements": 248320,
+      "exact_elements": 248320,
+      "exact": true,
+      "max_abs": 0.0,
+      "rms": 0.0,
+      "native_sha256": "7ebacde6213d6c4d92f6db666ed1d96cd1570c366a7a8a931be39f6ebc0c03f5",
+      "original_sha256": "7ebacde6213d6c4d92f6db666ed1d96cd1570c366a7a8a931be39f6ebc0c03f5",
+      "selected_tokens": [
+        {
+          "token": 310,
+          "native": 22.75,
+          "original": 22.75
+        }
+      ],
+      "native_top20": [
+        310,
+        4087,
+        5707,
+        1144,
+        1156,
+        1965,
+        10033,
+        7936,
+        958,
+        18018,
+        29581,
+        635,
+        264,
+        9559,
+        34579,
+        1902,
+        15959,
+        8944,
+        97913,
+        25705
+      ],
+      "original_top20": [
+        310,
+        4087,
+        5707,
+        1144,
+        1156,
+        1965,
+        10033,
+        7936,
+        958,
+        18018,
+        29581,
+        635,
+        264,
+        9559,
+        34579,
+        1902,
+        15959,
+        8944,
+        97913,
+        25705
+      ]
+    },
+    "reference_stopped": true,
+    "reference_configuration_preserved": true,
+    "gpu_free": true,
+    "arms": [
+      {
+        "name": "build",
+        "exit_code": 0
+      },
+      {
+        "name": "native",
+        "exit_code": 0
+      },
+      {
+        "name": "original-v061",
+        "exit_code": 0
+      }
+    ],
+    "committed_frontier_comparison": {
+      "gdn-000-state-in.f32": {
+        "elements": 786432,
+        "exact_elements": 786432,
+        "exact": true,
+        "native_sha256": "586e80a202df3ea18829a32956b644a81b8513427b905c4d3ec45ee1c6d54493",
+        "original_sha256": "586e80a202df3ea18829a32956b644a81b8513427b905c4d3ec45ee1c6d54493"
+      },
+      "gdn-000-conv-in.bf16": {
+        "elements": 30720,
+        "exact_elements": 30720,
+        "exact": true,
+        "native_sha256": "5b28327bcb3063352ecb58743e98cdc9d136e17a8424caa716b5796c237d5025",
+        "original_sha256": "5b28327bcb3063352ecb58743e98cdc9d136e17a8424caa716b5796c237d5025"
+      },
+      "gdn-000-k.f32": {
+        "elements": 2048,
+        "exact_elements": 2048,
+        "exact": true,
+        "native_sha256": "82f996bac495df6d11e5b4d5047e2810e4767e152247184fc287d0bbc72b92ca",
+        "original_sha256": "82f996bac495df6d11e5b4d5047e2810e4767e152247184fc287d0bbc72b92ca"
+      },
+      "gdn-000-v.bf16": {
+        "elements": 6144,
+        "exact_elements": 6144,
+        "exact": true,
+        "native_sha256": "6e6ca6dd33dc083bb58a3fc3757805e4cba61d5e273c4f7fdba1be6ac0833854",
+        "original_sha256": "6e6ca6dd33dc083bb58a3fc3757805e4cba61d5e273c4f7fdba1be6ac0833854"
+      },
+      "gdn-000-g.f32": {
+        "elements": 48,
+        "exact_elements": 48,
+        "exact": true,
+        "native_sha256": "9d3ff00748b671f01be2202644d7f4c60a21602d3dff8afea4b5a4b8919e0f85",
+        "original_sha256": "9d3ff00748b671f01be2202644d7f4c60a21602d3dff8afea4b5a4b8919e0f85"
+      },
+      "gdn-000-beta.f32": {
+        "elements": 48,
+        "exact_elements": 48,
+        "exact": true,
+        "native_sha256": "55ea7b98f205216d1906bc7cd21876f007749dffea854b0accc460e92f5f6948",
+        "original_sha256": "55ea7b98f205216d1906bc7cd21876f007749dffea854b0accc460e92f5f6948"
+      }
+    }
+  },
+  "native-decode-late-r1": {
+    "exit_code": 0,
+    "errors": [],
+    "started_ns": 1791079293504052401,
+    "ended_ns": 1791079477065291398,
+    "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/20923b19cc178806",
+    "scope": "Native and unchanged original v0.6.1 selected AR decode plus committed GDN frontier; GPU diagnostic only, no full output/performance acceptance",
+    "position": 161,
+    "ordinal": 97,
+    "state_linear_layer": null,
+    "source_files_verified": {
+      "20923b19cc178806": 386,
+      "801f56ba21ff5eba": 849,
+      "40a0ef04e4f8f47d": 384
+    },
+    "compiled_runtime_files_identical": 179,
+    "artifacts_sha256": {
+      "test-cuda-forward-capture": "5b41ccc90b79b9526f882a765c8996bc86068111523076d74d27a68b9f145672"
+    },
+    "reused_build": {
+      "attempt": "native-decode-followup-r2",
+      "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0f15d7ee658b26b8",
+      "compiled_files_identical": 180,
+      "executable_sha256": "5b41ccc90b79b9526f882a765c8996bc86068111523076d74d27a68b9f145672"
+    },
+    "build_change": "Selected-position/replay read-only observers in diagnostic target; production runtime unchanged",
+    "counts": {
+      "event": "capture_counts",
+      "hc": 9506,
+      "ple": 98,
+      "gdn": 3528,
+      "position": 161,
+      "vocab": 248320
+    },
+    "original_state_frontier": {
+      "event": "gdn_state_capture",
+      "position": 161,
+      "pending_fold": true,
+      "state_frontier": "Current row input after previous accepted rows"
+    },
+    "retained_jsonl_sha256": {
+      "native": "065c05547a4800eeea04300ec0cf20f31bf2733d129cb90e26054c9f4c24d96e",
+      "original": "e3a0ab170fd3f91f15e3ca728c846b8e933610301814d8709c4e780f668e1468"
+    },
+    "prompt_sha256": "57240133c192a5afb25d24ea6e5d701ef9a9188a6a2b59cbf954c33a2cc3395f",
+    "captured_prefixes_reproduce_current_controls": true,
+    "all_retained_first_decode_fields_preserved": null,
+    "computed_fields_compared": 1513,
+    "exact_fields": 107,
+    "all_fields_exact": false,
+    "first_nonexact_gdn_field": "gdn-001-output.bf16",
+    "first_nonexact_hc": "hc-003-h.bf16",
+    "first_nonexact_moe_field": "moe-001-x.bf16",
+    "logits_comparison": {
+      "elements": 248320,
+      "exact_elements": 18044,
+      "exact": false,
+      "max_abs": 0.3125,
+      "rms": 0.0508238180908109,
+      "native_sha256": "f669bc5c617c18bc7679d974926bd9740566acc8f0d5167ed7374508c58152c9",
+      "original_sha256": "b17e0433b89354582490d63eb4b44616a6abfcb0a2107942b1e9166767c68b35",
+      "selected_tokens": [
+        {
+          "token": 466,
+          "native": 23.25,
+          "original": 23.25
+        },
+        {
+          "token": 1754,
+          "native": 25.875,
+          "original": 25.625
+        }
+      ],
+      "native_top20": [
+        1754,
+        466,
+        2583,
+        864,
+        1040,
+        440,
+        11811,
+        321,
+        1691,
+        494,
+        23245,
+        4283,
+        7063,
+        33041,
+        660,
+        1680,
+        3428,
+        10539,
+        16757,
+        20331
+      ],
+      "original_top20": [
+        1754,
+        466,
+        2583,
+        864,
+        1040,
+        440,
+        321,
+        11811,
+        1691,
+        494,
+        23245,
+        4283,
+        7063,
+        33041,
+        1680,
+        660,
+        3428,
+        10539,
+        16757,
+        20331
+      ]
+    },
+    "reference_stopped": true,
+    "reference_configuration_preserved": true,
+    "gpu_free": true,
+    "arms": [
+      {
+        "name": "native",
+        "exit_code": 0
+      },
+      {
+        "name": "original-v061",
+        "exit_code": 0
+      }
+    ],
+    "committed_frontier_comparison": {
+      "gdn-000-state-in.f32": {
+        "elements": 786432,
+        "exact_elements": 786432,
+        "exact": true,
+        "native_sha256": "f74d8da19caeeddbac220c36108e29188cc33d5ec5ca2d55c2adfdaaf5139763",
+        "original_sha256": "f74d8da19caeeddbac220c36108e29188cc33d5ec5ca2d55c2adfdaaf5139763"
+      },
+      "gdn-000-conv-in.bf16": {
+        "elements": 30720,
+        "exact_elements": 30720,
+        "exact": true,
+        "native_sha256": "feda163d0976c01dd5da08cd1ea122801ed88d87ba94fa29a7224504b3725292",
+        "original_sha256": "feda163d0976c01dd5da08cd1ea122801ed88d87ba94fa29a7224504b3725292"
+      },
+      "gdn-000-k.f32": {
+        "elements": 2048,
+        "exact_elements": 2048,
+        "exact": true,
+        "native_sha256": "73a62703bab8cd843c7854559c606282998b4247d0eb5c118a0e2c3807bab667",
+        "original_sha256": "73a62703bab8cd843c7854559c606282998b4247d0eb5c118a0e2c3807bab667"
+      },
+      "gdn-000-v.bf16": {
+        "elements": 6144,
+        "exact_elements": 6144,
+        "exact": true,
+        "native_sha256": "3f57bf5983feb72141d299d7231bc7cfe708eb42bb197c5a44ba9f896f787b20",
+        "original_sha256": "3f57bf5983feb72141d299d7231bc7cfe708eb42bb197c5a44ba9f896f787b20"
+      },
+      "gdn-000-g.f32": {
+        "elements": 48,
+        "exact_elements": 48,
+        "exact": true,
+        "native_sha256": "b82128e1ab55cc5d382835b54012550256c67e03e3d6088cf475fd83d4fd5534",
+        "original_sha256": "b82128e1ab55cc5d382835b54012550256c67e03e3d6088cf475fd83d4fd5534"
+      },
+      "gdn-000-beta.f32": {
+        "elements": 48,
+        "exact_elements": 48,
+        "exact": true,
+        "native_sha256": "872eceab41c66d10e2dad237306f4178058d6873d99cf731986fe9153aef9e62",
+        "original_sha256": "872eceab41c66d10e2dad237306f4178058d6873d99cf731986fe9153aef9e62"
+      }
+    }
+  },
+  "native-gdn1-state-r1": {
+    "exit_code": 0,
+    "errors": [],
+    "started_ns": 1791079879706197589,
+    "ended_ns": 1791080089754749113,
+    "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/ae32b514d1ca2d0f",
+    "scope": "Native and unchanged original v0.6.1 selected AR decode plus committed GDN frontier; GPU diagnostic only, no full output/performance acceptance",
+    "position": 161,
+    "ordinal": 97,
+    "state_linear_layer": 1,
+    "source_files_verified": {
+      "ae32b514d1ca2d0f": 386,
+      "801f56ba21ff5eba": 849,
+      "40a0ef04e4f8f47d": 384
+    },
+    "compiled_runtime_files_identical": 179,
+    "artifacts_sha256": {
+      "test-cuda-forward-capture": "785aa97ca23b53946085f60396407e559cffb55bcb7617f95e205de7cb00e2d6"
+    },
+    "reused_build": null,
+    "build_change": "Selected-position/replay read-only observers in diagnostic target; production runtime unchanged",
+    "counts": {
+      "event": "capture_counts",
+      "hc": 9506,
+      "ple": 98,
+      "gdn": 3528,
+      "position": 161,
+      "vocab": 248320
+    },
+    "original_state_frontier": {
+      "event": "gdn_state_capture",
+      "position": 161,
+      "linear_layer": 1,
+      "pending_fold": true,
+      "state_frontier": "Current row input after previous accepted rows"
+    },
+    "retained_jsonl_sha256": {
+      "native": "065c05547a4800eeea04300ec0cf20f31bf2733d129cb90e26054c9f4c24d96e",
+      "original": "e3a0ab170fd3f91f15e3ca728c846b8e933610301814d8709c4e780f668e1468"
+    },
+    "prompt_sha256": "57240133c192a5afb25d24ea6e5d701ef9a9188a6a2b59cbf954c33a2cc3395f",
+    "captured_prefixes_reproduce_current_controls": true,
+    "all_retained_first_decode_fields_preserved": null,
+    "computed_fields_compared": 1513,
+    "exact_fields": 106,
+    "all_fields_exact": false,
+    "first_nonexact_gdn_field": "gdn-001-output.bf16",
+    "first_nonexact_hc": "hc-003-h.bf16",
+    "first_nonexact_moe_field": "moe-001-x.bf16",
+    "logits_comparison": {
+      "elements": 248320,
+      "exact_elements": 18044,
+      "exact": false,
+      "max_abs": 0.3125,
+      "rms": 0.0508238180908109,
+      "native_sha256": "f669bc5c617c18bc7679d974926bd9740566acc8f0d5167ed7374508c58152c9",
+      "original_sha256": "b17e0433b89354582490d63eb4b44616a6abfcb0a2107942b1e9166767c68b35",
+      "selected_tokens": [
+        {
+          "token": 466,
+          "native": 23.25,
+          "original": 23.25
+        },
+        {
+          "token": 1754,
+          "native": 25.875,
+          "original": 25.625
+        }
+      ],
+      "native_top20": [
+        1754,
+        466,
+        2583,
+        864,
+        1040,
+        440,
+        11811,
+        321,
+        1691,
+        494,
+        23245,
+        4283,
+        7063,
+        33041,
+        660,
+        1680,
+        3428,
+        10539,
+        16757,
+        20331
+      ],
+      "original_top20": [
+        1754,
+        466,
+        2583,
+        864,
+        1040,
+        440,
+        321,
+        11811,
+        1691,
+        494,
+        23245,
+        4283,
+        7063,
+        33041,
+        1680,
+        660,
+        3428,
+        10539,
+        16757,
+        20331
+      ]
+    },
+    "reference_stopped": true,
+    "reference_configuration_preserved": true,
+    "gpu_free": true,
+    "arms": [
+      {
+        "name": "build",
+        "exit_code": 0
+      },
+      {
+        "name": "native",
+        "exit_code": 0
+      },
+      {
+        "name": "original-v061",
+        "exit_code": 0
+      }
+    ],
+    "committed_frontier_comparison": {
+      "gdn-001-state-in.f32": {
+        "elements": 786432,
+        "exact_elements": 394826,
+        "exact": false,
+        "native_sha256": "bb3fb801c991b69802c702f22e2c1cd5aa4080be55cd57f78b4c0a923413c88d",
+        "original_sha256": "4a146afa7c14c75efdf01de7207917bc110144e2be98d2ff8e3ca460604b7b1d",
+        "max_abs": 3.0562980100512505e-05,
+        "rms": 2.0323219808411e-07
+      },
+      "gdn-001-conv-in.bf16": {
+        "elements": 30720,
+        "exact_elements": 30720,
+        "exact": true,
+        "native_sha256": "f3a5e22a13763f269fc73120996112ee9f05d29c2a93fa25f2a0ff5914fe05ee",
+        "original_sha256": "f3a5e22a13763f269fc73120996112ee9f05d29c2a93fa25f2a0ff5914fe05ee"
+      },
+      "gdn-001-k.f32": {
+        "elements": 2048,
+        "exact_elements": 2048,
+        "exact": true,
+        "native_sha256": "fb522f48d5504070ccbdeb74420f172d4f72fcd06223c035bee143a3c464a56a",
+        "original_sha256": "fb522f48d5504070ccbdeb74420f172d4f72fcd06223c035bee143a3c464a56a"
+      },
+      "gdn-001-v.bf16": {
+        "elements": 6144,
+        "exact_elements": 6144,
+        "exact": true,
+        "native_sha256": "b1f92179d0aa89c3550076b313a03d6c2413ab58e9b614db54ae5e0be0b79cc6",
+        "original_sha256": "b1f92179d0aa89c3550076b313a03d6c2413ab58e9b614db54ae5e0be0b79cc6"
+      },
+      "gdn-001-g.f32": {
+        "elements": 48,
+        "exact_elements": 48,
+        "exact": true,
+        "native_sha256": "6a0579fe3120837603568bf681f33f3e59ea95ec2a02d4036d184eb5c978b8b7",
+        "original_sha256": "6a0579fe3120837603568bf681f33f3e59ea95ec2a02d4036d184eb5c978b8b7"
+      },
+      "gdn-001-beta.f32": {
+        "elements": 48,
+        "exact_elements": 48,
+        "exact": true,
+        "native_sha256": "7a06ef7c1e7b12c1ef2bdf22d4e14bf45c686562b09972f74377ccd3d5fe4b97",
+        "original_sha256": "7a06ef7c1e7b12c1ef2bdf22d4e14bf45c686562b09972f74377ccd3d5fe4b97"
+      }
+    }
+  },
+  "native-gdn1-first-r1": {
+    "exit_code": 0,
+    "errors": [],
+    "started_ns": 1791080187423243370,
+    "ended_ns": 1791080361952143160,
+    "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/ae32b514d1ca2d0f",
+    "scope": "Native and unchanged original v0.6.1 selected AR decode plus committed GDN frontier; GPU diagnostic only, no full output/performance acceptance",
+    "position": 65,
+    "ordinal": 1,
+    "state_linear_layer": 1,
+    "source_files_verified": {
+      "ae32b514d1ca2d0f": 386,
+      "801f56ba21ff5eba": 849,
+      "40a0ef04e4f8f47d": 384
+    },
+    "compiled_runtime_files_identical": 179,
+    "artifacts_sha256": {
+      "test-cuda-forward-capture": "785aa97ca23b53946085f60396407e559cffb55bcb7617f95e205de7cb00e2d6"
+    },
+    "reused_build": {
+      "attempt": "native-gdn1-state-r1",
+      "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/ae32b514d1ca2d0f",
+      "compiled_files_identical": 180,
+      "executable_sha256": "785aa97ca23b53946085f60396407e559cffb55bcb7617f95e205de7cb00e2d6"
+    },
+    "build_change": "Selected-position/replay read-only observers in diagnostic target; production runtime unchanged",
+    "counts": {
+      "event": "capture_counts",
+      "hc": 194,
+      "ple": 2,
+      "gdn": 72,
+      "position": 65,
+      "vocab": 248320
+    },
+    "original_state_frontier": {
+      "event": "gdn_state_capture",
+      "position": 65,
+      "linear_layer": 1,
+      "pending_fold": false,
+      "state_frontier": "Current row input after previous accepted rows"
+    },
+    "retained_jsonl_sha256": {
+      "native": "065c05547a4800eeea04300ec0cf20f31bf2733d129cb90e26054c9f4c24d96e",
+      "original": "e3a0ab170fd3f91f15e3ca728c846b8e933610301814d8709c4e780f668e1468"
+    },
+    "prompt_sha256": "57240133c192a5afb25d24ea6e5d701ef9a9188a6a2b59cbf954c33a2cc3395f",
+    "captured_prefixes_reproduce_current_controls": true,
+    "all_retained_first_decode_fields_preserved": true,
+    "computed_fields_compared": 1513,
+    "exact_fields": 1513,
+    "all_fields_exact": true,
+    "first_nonexact_gdn_field": null,
+    "first_nonexact_hc": null,
+    "first_nonexact_moe_field": null,
+    "logits_comparison": {
+      "elements": 248320,
+      "exact_elements": 248320,
+      "exact": true,
+      "max_abs": 0.0,
+      "rms": 0.0,
+      "native_sha256": "48a8d84e7105b4086605bc0b9597a5d934f2a21f55574953cd2dee18a26e0dbb",
+      "original_sha256": "48a8d84e7105b4086605bc0b9597a5d934f2a21f55574953cd2dee18a26e0dbb",
+      "selected_tokens": [
+        {
+          "token": 1144,
+          "native": 24.75,
+          "original": 24.75
+        }
+      ],
+      "native_top20": [
+        1144,
+        513,
+        599,
+        1902,
+        1220,
+        1132,
+        2582,
+        998,
+        628,
+        1467,
+        1066,
+        1381,
+        14235,
+        4221,
+        1318,
+        4021,
+        4777,
+        1156,
+        1990,
+        22916
+      ],
+      "original_top20": [
+        1144,
+        513,
+        599,
+        1902,
+        1220,
+        1132,
+        2582,
+        998,
+        628,
+        1467,
+        1066,
+        1381,
+        14235,
+        4221,
+        1318,
+        4021,
+        4777,
+        1156,
+        1990,
+        22916
+      ]
+    },
+    "reference_stopped": true,
+    "reference_configuration_preserved": true,
+    "gpu_free": true,
+    "arms": [
+      {
+        "name": "native",
+        "exit_code": 0
+      },
+      {
+        "name": "original-v061",
+        "exit_code": 0
+      }
+    ],
+    "committed_frontier_comparison": {
+      "gdn-001-state-in.f32": {
+        "elements": 786432,
+        "exact_elements": 786432,
+        "exact": true,
+        "native_sha256": "1592c54eed994d8e501aa8b1fa01cb73fd977a94e1f6fa6e03390f2d13c76d8a",
+        "original_sha256": "1592c54eed994d8e501aa8b1fa01cb73fd977a94e1f6fa6e03390f2d13c76d8a"
+      },
+      "gdn-001-conv-in.bf16": {
+        "elements": 30720,
+        "exact_elements": 30720,
+        "exact": true,
+        "native_sha256": "9590f5271e904f8b61d5a7db6ef6b14c25d22693acb1b194c5b9f6fc6784dc17",
+        "original_sha256": "9590f5271e904f8b61d5a7db6ef6b14c25d22693acb1b194c5b9f6fc6784dc17"
+      },
+      "gdn-001-k.f32": {
+        "elements": 2048,
+        "exact_elements": 2048,
+        "exact": true,
+        "native_sha256": "6802a0763bae981e8b73ea4da770930df3fb788d015f53c0cd10bd737c609727",
+        "original_sha256": "6802a0763bae981e8b73ea4da770930df3fb788d015f53c0cd10bd737c609727"
+      },
+      "gdn-001-v.bf16": {
+        "elements": 6144,
+        "exact_elements": 6144,
+        "exact": true,
+        "native_sha256": "2f3baabc8eec96579b5590fa969529230f9a2a4bc1219f3b770c2f5cb97d0c3f",
+        "original_sha256": "2f3baabc8eec96579b5590fa969529230f9a2a4bc1219f3b770c2f5cb97d0c3f"
+      },
+      "gdn-001-g.f32": {
+        "elements": 48,
+        "exact_elements": 48,
+        "exact": true,
+        "native_sha256": "b8e8a9932caab7453a20c3713b4d9e0442c2c0a3a1c4d3f0b10a5ecb39116488",
+        "original_sha256": "b8e8a9932caab7453a20c3713b4d9e0442c2c0a3a1c4d3f0b10a5ecb39116488"
+      },
+      "gdn-001-beta.f32": {
+        "elements": 48,
+        "exact_elements": 48,
+        "exact": true,
+        "native_sha256": "3a0463d940a22e5ac94631b22403267e3d5ef92c6c4257c07388f3954091aea9",
+        "original_sha256": "3a0463d940a22e5ac94631b22403267e3d5ef92c6c4257c07388f3954091aea9"
+      }
+    }
+  },
+  "native-gdn1-second-r1": {
+    "exit_code": 0,
+    "errors": [],
+    "started_ns": 1791080390059470730,
+    "ended_ns": 1791080564456320458,
+    "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/ae32b514d1ca2d0f",
+    "scope": "Native and unchanged original v0.6.1 selected AR decode plus committed GDN frontier; GPU diagnostic only, no full output/performance acceptance",
+    "position": 66,
+    "ordinal": 2,
+    "state_linear_layer": 1,
+    "source_files_verified": {
+      "ae32b514d1ca2d0f": 386,
+      "801f56ba21ff5eba": 849,
+      "40a0ef04e4f8f47d": 384
+    },
+    "compiled_runtime_files_identical": 179,
+    "artifacts_sha256": {
+      "test-cuda-forward-capture": "785aa97ca23b53946085f60396407e559cffb55bcb7617f95e205de7cb00e2d6"
+    },
+    "reused_build": {
+      "attempt": "native-gdn1-state-r1",
+      "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/ae32b514d1ca2d0f",
+      "compiled_files_identical": 180,
+      "executable_sha256": "785aa97ca23b53946085f60396407e559cffb55bcb7617f95e205de7cb00e2d6"
+    },
+    "build_change": "Selected-position/replay read-only observers in diagnostic target; production runtime unchanged",
+    "counts": {
+      "event": "capture_counts",
+      "hc": 291,
+      "ple": 3,
+      "gdn": 108,
+      "position": 66,
+      "vocab": 248320
+    },
+    "original_state_frontier": {
+      "event": "gdn_state_capture",
+      "position": 66,
+      "linear_layer": 1,
+      "pending_fold": true,
+      "state_frontier": "Current row input after previous accepted rows"
+    },
+    "retained_jsonl_sha256": {
+      "native": "065c05547a4800eeea04300ec0cf20f31bf2733d129cb90e26054c9f4c24d96e",
+      "original": "e3a0ab170fd3f91f15e3ca728c846b8e933610301814d8709c4e780f668e1468"
+    },
+    "prompt_sha256": "57240133c192a5afb25d24ea6e5d701ef9a9188a6a2b59cbf954c33a2cc3395f",
+    "captured_prefixes_reproduce_current_controls": true,
+    "all_retained_first_decode_fields_preserved": null,
+    "computed_fields_compared": 1513,
+    "exact_fields": 1513,
+    "all_fields_exact": true,
+    "first_nonexact_gdn_field": null,
+    "first_nonexact_hc": null,
+    "first_nonexact_moe_field": null,
+    "logits_comparison": {
+      "elements": 248320,
+      "exact_elements": 248320,
+      "exact": true,
+      "max_abs": 0.0,
+      "rms": 0.0,
+      "native_sha256": "7ebacde6213d6c4d92f6db666ed1d96cd1570c366a7a8a931be39f6ebc0c03f5",
+      "original_sha256": "7ebacde6213d6c4d92f6db666ed1d96cd1570c366a7a8a931be39f6ebc0c03f5",
+      "selected_tokens": [
+        {
+          "token": 310,
+          "native": 22.75,
+          "original": 22.75
+        }
+      ],
+      "native_top20": [
+        310,
+        4087,
+        5707,
+        1144,
+        1156,
+        1965,
+        10033,
+        7936,
+        958,
+        18018,
+        29581,
+        635,
+        264,
+        9559,
+        34579,
+        1902,
+        15959,
+        8944,
+        97913,
+        25705
+      ],
+      "original_top20": [
+        310,
+        4087,
+        5707,
+        1144,
+        1156,
+        1965,
+        10033,
+        7936,
+        958,
+        18018,
+        29581,
+        635,
+        264,
+        9559,
+        34579,
+        1902,
+        15959,
+        8944,
+        97913,
+        25705
+      ]
+    },
+    "reference_stopped": true,
+    "reference_configuration_preserved": true,
+    "gpu_free": true,
+    "arms": [
+      {
+        "name": "native",
+        "exit_code": 0
+      },
+      {
+        "name": "original-v061",
+        "exit_code": 0
+      }
+    ],
+    "committed_frontier_comparison": {
+      "gdn-001-state-in.f32": {
+        "elements": 786432,
+        "exact_elements": 786432,
+        "exact": true,
+        "native_sha256": "7a33a91a25cc87e3510842490f9f8eaa96a20bc78f8c2b55d0d71be2216da0c6",
+        "original_sha256": "7a33a91a25cc87e3510842490f9f8eaa96a20bc78f8c2b55d0d71be2216da0c6"
+      },
+      "gdn-001-conv-in.bf16": {
+        "elements": 30720,
+        "exact_elements": 30720,
+        "exact": true,
+        "native_sha256": "c5442dfc4befc5483a2ed229e23dc5c0186e420f740c403089c562963e58aa3c",
+        "original_sha256": "c5442dfc4befc5483a2ed229e23dc5c0186e420f740c403089c562963e58aa3c"
+      },
+      "gdn-001-k.f32": {
+        "elements": 2048,
+        "exact_elements": 2048,
+        "exact": true,
+        "native_sha256": "e9df646de4245d3046849975693242bd7a2e3d0468c4d8088803ad9f7a83a4bc",
+        "original_sha256": "e9df646de4245d3046849975693242bd7a2e3d0468c4d8088803ad9f7a83a4bc"
+      },
+      "gdn-001-v.bf16": {
+        "elements": 6144,
+        "exact_elements": 6144,
+        "exact": true,
+        "native_sha256": "51023c39f0b59c1a71b4eca5c92878b39b5e10f28010b7f0124e696b85ee761f",
+        "original_sha256": "51023c39f0b59c1a71b4eca5c92878b39b5e10f28010b7f0124e696b85ee761f"
+      },
+      "gdn-001-g.f32": {
+        "elements": 48,
+        "exact_elements": 48,
+        "exact": true,
+        "native_sha256": "5eb5d295918de57d3fbd1708e219ddf81c69f35733b43ddca6980d5987c6c560",
+        "original_sha256": "5eb5d295918de57d3fbd1708e219ddf81c69f35733b43ddca6980d5987c6c560"
+      },
+      "gdn-001-beta.f32": {
+        "elements": 48,
+        "exact_elements": 48,
+        "exact": true,
+        "native_sha256": "81a23fd5df6629c01a31e3ccca3d754d770d5e466ad079b2ff5aab1d1c68eeee",
+        "original_sha256": "81a23fd5df6629c01a31e3ccca3d754d770d5e466ad079b2ff5aab1d1c68eeee"
+      }
+    }
+  }
+}

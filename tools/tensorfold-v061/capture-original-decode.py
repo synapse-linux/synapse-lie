@@ -7,9 +7,15 @@ import sys
 
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--moe',action='store_true',help='Observe first decode MoE inputs, computed intermediates and writeback')
+p.add_argument('--position',type=int,default=65,choices=range(65,162),help='Position of selected decode logits for the fixed64-token prompt')
+p.add_argument('--recurrent',action='store_true',help='Observe computed K/V/G/beta and first layer committed input state after any pending fold')
+p.add_argument('--all-moe',action='store_true',help='Observe every layer MoE and its writeback at the selected position')
+p.add_argument('--second-state',action='store_true',help='Observe the second linear layer committed state instead of the first')
 for key in ('adapter-root','source-root','model','output'):
     p.add_argument('--'+key,type=Path,required=True)
 a=p.parse_args();OUT=a.output;DEST=OUT/'original-activations'
+selected=a.position-64
+if a.all_moe and not a.moe:p.error('--all-moe requires --moe')
 sys.path.insert(0,str(a.adapter_root/'adapters/tensorfold'))
 from lie_tensorfold_path import PathEngine
 engine=PathEngine(str(a.adapter_root),str(a.model),262144,5,6,.6,'int8',
@@ -19,7 +25,7 @@ from tensorfold.families.qwen4_exp.cuda import forward,glue
 counts={'hc':0,'ple':0,'gdn':0,'embedding':0,'finish':0}
 originals={name:getattr(forward,name) for name in ('_embed','hc_block','_readout','ple_block','gdn_block','finish','moe_block')}
 original_writeback=glue.hc_writeback
-moe_calls=0;writeback_captured=False
+moe_calls=0;writeback_captured=0
 
 
 def snapshot(kind,ordinal,field,tensor):
@@ -35,20 +41,20 @@ def snapshot(kind,ordinal,field,tensor):
 
 def capture_hc(b,h,inject):
     ordinal=counts['hc'];counts['hc']+=1
-    if not 97<=ordinal<194:return
+    if not selected*97<=ordinal<(selected+1)*97:return
     assert not b.prefill
     fields={'h':h[:1],'pss':b.pss[:1],'normed':b.normed[:1],'act':b.act[:1],
             'act_sums':b.xs_act[:1],'mixed':b.mixed[:1],'mix_sums':b.xs_mixed[:1]}
     if inject is not None:fields['inject']=inject[:1]
     # Fused decode produces neither b.up nor b.xs_normed nor b.dn. Their
     # untouched scratch is excluded; only computed fields are witnesses.
-    for name,tensor in fields.items():snapshot('hc',ordinal-97,name,tensor)
+    for name,tensor in fields.items():snapshot('hc',ordinal-selected*97,name,tensor)
 
 
 def embed(*args,**kwargs):
     ordinal=counts['embedding'];counts['embedding']+=1
     result=originals['_embed'](*args,**kwargs)
-    if ordinal==1:snapshot('embedding',0,'h',result)
+    if ordinal==selected:snapshot('embedding',0,'h',result)
     return result
 
 
@@ -66,27 +72,40 @@ def mixer(hc,b,h,rows,eps,streams,low,inject):
 
 def ple(layer,w,segs,b,rows):
     ordinal=counts['ple'];counts['ple']+=1
-    if ordinal==1:snapshot('ple',0,'before',b.h[:1])
+    if ordinal==selected:snapshot('ple',0,'before',b.h[:1])
     result=originals['ple_block'](layer,w,segs,b,rows)
-    if ordinal==1:snapshot('ple',0,'after',b.h[:1])
+    if ordinal==selected:snapshot('ple',0,'after',b.h[:1])
     return result
 
 
 def gdn(layer,w,segs,b,rows,*args,**kwargs):
     ordinal=counts['gdn'];counts['gdn']+=1
     result=originals['gdn_block'](layer,w,segs,b,rows,*args,**kwargs)
-    if 36<=ordinal<72:
+    if selected*36<=ordinal<(selected+1)*36:
         assert not b.prefill and rows==1
         li=segs[0][0].lin_index[layer.index]
         for field,tensor in (('projection',b.proj[li,:1]),('output',b.gout[:1]),('sums',b.gxs[:1])):
-            snapshot('gdn',ordinal-36,field,tensor)
+            snapshot('gdn',ordinal-selected*36,field,tensor)
+        if a.recurrent:
+            tables=b.gdn_tables;sc=tables.scratch;cur=tables.cur
+            for field,tensor in (('k',sc.k[cur,li,:1]),('v',sc.v[cur,li,:1]),('g',sc.g[cur,li,:1]),('beta',sc.beta[cur,li,:1])):
+                snapshot('gdn',ordinal-selected*36,field,tensor)
+            if ordinal==selected*36+(1 if a.second_state else 0):
+                st=segs[0][0]
+                # The original folds last round's accepted row into this state
+                # before computing the current row. Native already committed
+                # it at previous completion; these are the same input frontier.
+                snapshot('gdn',li,'state-in',st.rec[st.cur[li],li].unsqueeze(0))
+                snapshot('gdn',li,'conv-in',st.conv[li].unsqueeze(0))
+                print(json.dumps({'event':'gdn_state_capture','position':a.position,'linear_layer':li,'pending_fold':tables.folds,
+                                  'state_frontier':'Current row input after previous accepted rows'}),flush=True)
     return result
 
 
 def finish(*args,**kwargs):
     ordinal=counts['finish'];counts['finish']+=1
     result=originals['finish'](*args,**kwargs)
-    if ordinal==1:
+    if ordinal==selected:
         assert result.shape==(1,248320) and result.dtype==torch.bfloat16
         (DEST/'logits.bf16').write_bytes(result.detach().view(torch.int16).cpu().numpy().tobytes())
     return result
@@ -95,26 +114,27 @@ def finish(*args,**kwargs):
 def moe(layer,w,b,rows):
     global moe_calls
     ordinal=moe_calls;moe_calls+=1
-    if ordinal==48:snapshot('moe',0,'x',b.mixed[:1])
+    observe=selected*48<=ordinal<selected*48+(48 if a.all_moe else 1)
+    if observe:snapshot('moe',ordinal-selected*48,'x',b.mixed[:1])
     result=originals['moe_block'](layer,w,b,rows)
-    if ordinal==48:
+    if observe:
         assert rows==1 and not b.prefill and result[0]==2
         buf=b.moe
         assert buf.y.dtype==torch.bfloat16
         for field,tensor in (('logits',buf.logits[:1]),('picks',buf.pick[:1]),('weights',buf.wts[:1]),('act',buf.act[:1]),('y',buf.y[:1])):
-            snapshot('moe',0,field,tensor)
+            snapshot('moe',ordinal-selected*48,field,tensor)
     return result
 
 
 def writeback(h,hout,pss,streams,mode,branch=None,inject=None,y=None,wts=None,**kwargs):
     global writeback_captured
-    selected=moe_calls==49 and mode==2 and not writeback_captured
-    if selected:
+    observe=selected*48<moe_calls<=selected*48+(48 if a.all_moe else 1) and mode==2 and writeback_captured!=moe_calls
+    if observe:
         assert h.shape==(1,10240) and streams==4 and y.dtype==torch.bfloat16
-        snapshot('moe-wb',0,'h',h);snapshot('moe-wb',0,'inject',inject[:1]);writeback_captured=True
+        snapshot('moe-wb',moe_calls-selected*48-1,'h',h);snapshot('moe-wb',moe_calls-selected*48-1,'inject',inject[:1]);writeback_captured=moe_calls
     result=original_writeback(h,hout,pss,streams,mode,branch=branch,inject=inject,y=y,wts=wts,**kwargs)
-    if selected:
-        snapshot('moe-wb',0,'hout',hout[:1]);snapshot('moe-wb',0,'pss',pss[:1])
+    if observe:
+        snapshot('moe-wb',moe_calls-selected*48-1,'hout',hout[:1]);snapshot('moe-wb',moe_calls-selected*48-1,'pss',pss[:1])
     return result
 
 
@@ -123,9 +143,9 @@ for name,function in (('_embed',embed),('hc_block',hc_block),('_readout',mixer),
 if a.moe:forward.moe_block=moe;glue.hc_writeback=writeback
 try:
     ids=[int(t) for t in (OUT/'prose.tokens').read_text().split()];assert len(ids)==64
-    result=engine.run(ids,2,1,1,20,.95,1234,False)
-    assert counts=={'hc':194,'ple':2,'gdn':72,'embedding':2,'finish':2},counts
-    if a.moe:assert moe_calls==96 and writeback_captured
+    result=engine.run(ids,selected+1,1,1,20,.95,1234,False)
+    assert counts=={'hc':(selected+1)*97,'ple':selected+1,'gdn':(selected+1)*36,'embedding':selected+1,'finish':selected+1},counts
+    if a.moe:assert moe_calls==(selected+1)*48 and writeback_captured==selected*48+(48 if a.all_moe else 1)
     (OUT/'original.json').write_text(result+'\n');(OUT/'original-header.json').write_text(engine.header+'\n')
 finally:
     for name,function in originals.items():setattr(forward,name,function)

@@ -1,10 +1,20 @@
 # Reactive execution inside pure inference — investigation, not a speed claim
 
+The [selected decode/state follow-up](DGX-DECODE-FRONTIER.md) preserves all179
+qualified production source hashes, including shared C17 inference scheduling.
+Demand/credit still gates numerical submission, session advancement remains
+bounded and nonblocking for GPU/I/O, and cancellation retains submitted work
+through completion. Native first/second decode captures are exact; later
+second-layer incoming state differs. Complete decode/performance remains open.
+Read-only observer copies/waits are confined to diagnostic targets. The final
+production shared-core provider and a reactive speedup remain separate gates.
+
 The [RMS FMA correction](DGX-HC-NORM.md) now makes the captured64-token initial
 native prefill bit-exact against both originals, including full-vocabulary
 logits. It preserves C17 credits/demand, guards, pins and completion without
 adding inference waits, allocations or threads. Current-v0.6.1 full256-output
-AR quality still fails at ordinal20; selected decode logits differ despite
+AR quality then failed at ordinal20; the later MoE policy correction moves
+the retained complete-output mismatch to ordinal97. Selected logits differ despite
 identical input history. This numerical investigation remains separate from
 reactive gain and production shared-provider acceptance.
 

@@ -1,0 +1,52 @@
+{
+  "started_ns": 1791080631035546608,
+  "exit_code": 0,
+  "errors": [],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "lease_free_before_acquisition": true,
+  "owned_identities_absent_including_collector": 286,
+  "qualified_artifacts_sha256": {
+    "synapse-lie-bench": "310196d3ddf3f75374aa57e99e2efa8a1caa5629dd1cc5e13c56d1605813ae56",
+    "test-cuda-forward-capture": "011a8612c487d3bc53cc15e7019c01a4aad4db1ae4a3e6f29613523374c0724e",
+    "test-cuda-layer-guards": "149f481de435c2d9b313fa9d375f9079c74ddcb0a993d7039c1286c948a1dd4b"
+  },
+  "observer_artifacts_verified": {
+    "native-decode-followup-r2": {
+      "executable": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-decode-followup-r2/release/test-cuda-forward-capture",
+      "sha256": "5b41ccc90b79b9526f882a765c8996bc86068111523076d74d27a68b9f145672",
+      "source_files_verified": 386
+    },
+    "native-decode-late-r1": {
+      "executable": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-decode-followup-r2/release/test-cuda-forward-capture",
+      "sha256": "5b41ccc90b79b9526f882a765c8996bc86068111523076d74d27a68b9f145672",
+      "source_files_verified": 386
+    },
+    "native-gdn1-state-r1": {
+      "executable": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn1-state-r1/release/test-cuda-forward-capture",
+      "sha256": "785aa97ca23b53946085f60396407e559cffb55bcb7617f95e205de7cb00e2d6",
+      "source_files_verified": 386
+    },
+    "native-gdn1-first-r1": {
+      "executable": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn1-state-r1/release/test-cuda-forward-capture",
+      "sha256": "785aa97ca23b53946085f60396407e559cffb55bcb7617f95e205de7cb00e2d6",
+      "source_files_verified": 386
+    },
+    "native-gdn1-second-r1": {
+      "executable": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn1-state-r1/release/test-cuda-forward-capture",
+      "sha256": "785aa97ca23b53946085f60396407e559cffb55bcb7617f95e205de7cb00e2d6",
+      "source_files_verified": 386
+    }
+  },
+  "previous_native_executable_sha256": "7b96b3066cc8d8b3def86aa77d20f68320f5a128add114871bb93db7121ca63a",
+  "archive_sha256": "92ffaf908a1fea53b761878f5d2f71777ead2d625fbf718922c048c6efe2a099",
+  "gpu_free": true,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "files_verified": 15359,
+  "capsules_verified": 12,
+  "ended_ns": 1791080631511950729
+}

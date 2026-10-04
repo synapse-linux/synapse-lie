@@ -1,0 +1,75 @@
+{
+  "started_ns": 1791080597624831282,
+  "collector": {
+    "pid": 1734312,
+    "start_ticks": 77714635,
+    "group": 1734312,
+    "parent": 1734311,
+    "state": "R"
+  },
+  "exit_code": 0,
+  "errors": [],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "lease_free_before_acquisition": true,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "capsules": {
+    "801f56ba21ff5eba": {
+      "verified_files": 849,
+      "manifest_sha256": "8185bc33ecd17b4434bb32f5653c8ab5e54605bbb832fa6290c3acbea745e285"
+    },
+    "961e0a8a7fa521a5": {
+      "verified_files": 319,
+      "manifest_sha256": "961e0a8a7fa521a57f9a0d0c967ae8a77e8ba372921571c64cc36f1c7b58409d"
+    },
+    "ea100c9563f2270e": {
+      "verified_files": 319,
+      "manifest_sha256": "ea100c9563f2270e08c2186e50f06cfc8fd29d238b6c80bc18d0a8574b29c48a"
+    },
+    "297a3bccbb062d82": {
+      "verified_files": 321,
+      "manifest_sha256": "297a3bccbb062d823335dc2c2db822c47358c7b31d5686d21e3c90ca8fbb912d"
+    },
+    "1b1407dca7d55a9e": {
+      "verified_files": 3,
+      "manifest_sha256": "1b1407dca7d55a9e1e582dcecffb684a7fda2ad00803b62acabc28035f21b79a"
+    },
+    "0f15d7ee658b26b8": {
+      "verified_files": 386,
+      "manifest_sha256": "d6f2c08ba0ccb5f996d757cc966ab0cc2360d1c12670595db894068c18a853e0"
+    },
+    "20923b19cc178806": {
+      "verified_files": 386,
+      "manifest_sha256": "e09d4108025aa4c2355b10d17ca7905d4b144b151fcb372f5dae86a123a4112d"
+    },
+    "ae32b514d1ca2d0f": {
+      "verified_files": 386,
+      "manifest_sha256": "7ab0e321ba1525b222320904581adfdecdc0ce61ed7297dcadaf6100d4c85ecf"
+    },
+    "40a0ef04e4f8f47d": {
+      "verified_files": 384,
+      "manifest_sha256": "e2749e7a7139668306751d1474714996c0a6eaeab00fc6b75de41579be6e903f"
+    },
+    "db3ee4d96c5cdc83": {
+      "verified_files": 385,
+      "manifest_sha256": "8f86c4d581ab1d13fc15e49fe96c3bdd9cf26a16f331cce5f0794458ce8ba6a6"
+    },
+    "8cc222f8cde486c0": {
+      "verified_files": 1,
+      "manifest_sha256": "e00118fa4010992c1e696e8e4c562d9099addcd91341ef1600144899e94e44db"
+    },
+    "a2eb81b21a996f7e": {
+      "verified_files": 1,
+      "manifest_sha256": "a2eb81b21a996f7edf2c09e11cfb93fa278dab3c89a16bdaba6643e9fc6ab2a8"
+    }
+  },
+  "owned_identities_absent": 285,
+  "archive_sha256": "92ffaf908a1fea53b761878f5d2f71777ead2d625fbf718922c048c6efe2a099",
+  "archive_bytes": 141179259,
+  "ended_ns": 1791080609032625632
+}

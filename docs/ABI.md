@@ -1,5 +1,12 @@
 # Experimental transitional execution ABI 2
 
+The [selected decode/frontier observers](DGX-DECODE-FRONTIER.md) change no
+production ABI, numerical/runtime source, state transaction or metrics schema.
+All179 qualified production hashes remain identical. Diagnostic stage/position
+selection and GPU snapshots reside only in the dedicated capture target;
+their waits are excluded from inference performance evidence. Native credit,
+cancellation, borrowed-span lifetime and completion remain in shared C17 code.
+
 Native Qwen base-model composition now selects grouped BF16 MoE pairs in
 decode too, matching complete v0.6.1 multi-dispatch. Expert arithmetic and
 HC/GDN/attention modes are independently validated, with writeback dtype

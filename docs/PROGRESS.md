@@ -1,5 +1,36 @@
 # Isolated OpenAI reactive API increment
 
+## Exact second decode; late recurrent frontier localized — 2026-10-04
+
+Expanded diagnostic observers compare1,513 computed fields per native/current
+original step, including all48 MoEs/writebacks and all36 DeltaNet replay inputs.
+All179 qualified production hashes stay unchanged. At positions65/66 every
+observed field and all248,320 BF16 logits match. Observed committed recurrent
+states of the first two linear layers are exact; expanded position65 also
+preserves every prior first-decode captured file.
+
+At position161 the preceding97 output IDs match and both observers reproduce
+their complete controls. The first linear layer's state remains exact; the
+second's incoming state has394,826/786,432 exact values, RMS2.0323219808411e-7
+and maximum3.0562980100512505e-5, despite exact convolution/projection/current
+replay inputs. Its output, HC003 and MoE001 are the first differences in their
+respective observed categories. Selected logits RMS0.0508238180908109, max0.3125.
+This locates prior-round drift, not yet its initiating operation. Complete
+output quality-controller125 at ordinal97 and performance acceptance stay open.
+
+Two observer builds and five native/original GPU pairs pass, with three pairs
+reusing verified executables and identical compiled sources. Shared C17
+credit/readiness/cancellation/completion remains in inference, independent of
+HTTP. Observer waits are diagnostic only; no reactive speedup or production
+shared-provider completion is claimed. All paths stay persistent on dedicated
+.158, reference STOP; collection and independent artifact checks follow each
+retired controller. [All fields and source identities](DGX-DECODE-FRONTIER.md).
+Final collection/local hashes verify 15,359 files and 12 source capsules.
+Independent postflight verifies 286 absent owned identities including collector
+retirement and all five observer executable bindings. Reference configuration
+is preserved, GPU/lease free; GPU/ACPI peaks 64/62.3 C, minimum firmware margin
+22 C, no violations. No production numerical or reactive source changes.
+
 ## Independent native MoE policy; exact first decode — 2026-10-04
 
 Equal-input observation identifies the first decode difference in expert
