@@ -2,11 +2,17 @@
 /* Descriptor and submission contracts only; no GPU or CPU forward. */
 #include "model_io_fixture.h"
 #include <stdio.h>
-static unsigned calls,fail_at;
+#include <string.h>
+static unsigned calls,fail_at,readout_only;
 static lie_status step(unsigned n) { assert(++calls==n);return calls==fail_at?LIE_BACKEND_FAILED:LIE_OK; }
 lie_status lie_cuda_hc_guard_enqueue(const lie_cuda_hc_args *a,lie_cuda_span g,lie_error *e) { assert(!a->has_inject && lie_cuda_hc_guard_validate(a,g,e)==LIE_OK);return step(1); }
-lie_status lie_cuda_qmm_guarded_enqueue_summed(const lie_cuda_qmm_args *a,lie_cuda_span g,lie_error *e) { assert(!a->output_f32 && lie_cuda_qmm_guard_validate(a,g,e)==LIE_OK);return step(2); }
-lie_status lie_cuda_head_check(const lie_cuda_head_args *a,lie_error *e) { assert(lie_cuda_head_validate(a,e)==LIE_OK);return step(3); }
+lie_status lie_cuda_qmm_guarded_enqueue_summed(const lie_cuda_qmm_args *a,lie_cuda_span g,lie_error *e) { assert(!readout_only && !a->output_f32 && lie_cuda_qmm_guard_validate(a,g,e)==LIE_OK);return step(2); }
+lie_status lie_cuda_head_check(const lie_cuda_head_args *a,lie_error *e) {
+    if(!readout_only) { assert(lie_cuda_head_validate(a,e)==LIE_OK);return step(3); }
+    assert(!a->projection.abi_version && !a->projection.struct_bytes && !a->projection.m && !a->projection.n && !a->projection.stream && !a->projection.output.data && !a->projection.output.bytes);
+    assert(lie_cuda_hc_guard_validate(&a->mixer,a->upstream_status,e)==LIE_OK);
+    return step(2);
+}
 lie_status lie_cuda_hc_prompt_guard_enqueue(const lie_cuda_hc_args *a,const lie_cuda_hc_prompt_profile *p,lie_cuda_span g,lie_error *e) {
     assert(lie_cuda_hc_prompt_validate(a,p,g,e)==LIE_OK);
     return lie_cuda_hc_guard_enqueue(a,g,e);
@@ -38,6 +44,16 @@ int main(void) {
     for(unsigned mode=0;mode<2;++mode) {
         lie_cuda_head_args a=lie_test_head_make(33,2560,4,320,151937,mode,(void*)1,span);
         calls=fail_at=0;assert(lie_cuda_head_enqueue(&a,&e)==LIE_OK && calls==3);
+        lie_cuda_head_args saved;memcpy(&saved,&a,sizeof(a));readout_only=1;calls=fail_at=0;
+        assert(lie_cuda_head_readout_enqueue(&a,NULL,&e)==LIE_OK && calls==2 && !memcmp(&a,&saved,sizeof(a)));
+        for(unsigned stop=1;stop<=2;++stop) { calls=0;fail_at=stop;assert(lie_cuda_head_readout_enqueue(&a,NULL,&e)==LIE_BACKEND_FAILED && calls==stop && !memcmp(&a,&saved,sizeof(a))); }
+        fail_at=0;
+        for(unsigned i=0;i<24;++i) {
+            lie_cuda_head_args invalid=a;lie_cuda_span *loans[24];lie_test_head_spans(&invalid,loans);
+            if(!loans[i]->bytes)continue;
+            --loans[i]->bytes;calls=0;assert(lie_cuda_head_readout_enqueue(&invalid,NULL,&e)==LIE_INVALID && !calls);
+        }
+        readout_only=0;
         for(unsigned i=1;i<=3;++i) { calls=0;fail_at=i;assert(lie_cuda_head_enqueue(&a,&e)==LIE_BACKEND_FAILED && calls==i); }
         fail_at=0;
         for(unsigned i=0;i<24;++i) {
@@ -61,5 +77,15 @@ int main(void) {
         lie_cuda_hc_prompt_profile bad=p;bad.words.data=canon[i]->data;calls=0;
         assert(lie_cuda_head_prompt_enqueue(&a,&bad,&e)==LIE_INVALID && !calls);
     }
+    lie_cuda_head_args saved;lie_cuda_hc_prompt_profile saved_profile;memcpy(&saved,&a,sizeof(a));memcpy(&saved_profile,&p,sizeof(p));readout_only=1;calls=fail_at=0;
+    assert(lie_cuda_head_readout_enqueue(&a,&p,&e)==LIE_OK && calls==2);
+    assert(!memcmp(&a,&saved,sizeof(a)) && !memcmp(&p,&saved_profile,sizeof(p)));
+    for(unsigned stop=1;stop<=2;++stop) { calls=0;fail_at=stop;assert(lie_cuda_head_readout_enqueue(&a,&p,&e)==LIE_BACKEND_FAILED && calls==stop); }
+    fail_at=0;
+    for(unsigned i=0;i<24;++i)if(canon[i]->bytes) {
+        lie_cuda_hc_prompt_profile bad=p;bad.words.data=canon[i]->data;calls=0;
+        assert(lie_cuda_head_readout_enqueue(&a,&bad,&e)==LIE_INVALID && !calls);
+    }
+    readout_only=0;
     puts("Embedding/head spans, guards, connections and submission failures: PASS (CPU ONLY)");return 0;
 }

@@ -1,5 +1,14 @@
 # Experimental transitional execution ABI 2
 
+The [final HC readout preparation](DGX-HEAD-READOUT.md) adds
+`lie_cuda_head_readout_enqueue` without changing head/profile layouts. It
+validates the full canonical descriptor, submits guarded HC and checks the
+mixed candidate while leaving vocabulary projection/output unconsumed. Its
+private copied check descriptor has zero projection geometry; the caller's
+descriptor and loans remain unchanged. Existing full-head entry points retain
+their semantics. No wait, allocation, thread, state or metrics change is added.
+The new API is CPU-contract qualified only and is not graph-selected yet.
+
 The [private HC self-check generator](DGX-HC-CHECK-RNG.md) adds an independent
 ABI1 for checked private seed/offset/geometry, asynchronous CUDA output and
 original GPU weight packing. It changes no existing HC, model/state, reactive

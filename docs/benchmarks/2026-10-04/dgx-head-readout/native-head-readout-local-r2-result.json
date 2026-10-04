@@ -1,0 +1,62 @@
+{
+  "started_ns": 1791138645352795168,
+  "scope": "C17 readout-only head submission/contracts only; no CPU model arithmetic or GPU work",
+  "commands": [
+    {
+      "variant": "debug",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-debug-r2",
+        "--parallel",
+        "2",
+        "--target",
+        "test-model-io",
+        "test-hc-prompt",
+        "test-hc"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "debug",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-debug-r2",
+        "--output-on-failure",
+        "-R",
+        "^(model-io-contract-cpu|hc-prompt-contract-cpu|hc-contract-cpu)$"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "asan",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-asan-r1",
+        "--parallel",
+        "2",
+        "--target",
+        "test-model-io",
+        "test-hc-prompt",
+        "test-hc"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "asan",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-asan-r1",
+        "--output-on-failure",
+        "-R",
+        "^(model-io-contract-cpu|hc-prompt-contract-cpu|hc-contract-cpu)$"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "exit_code": 0,
+  "ended_ns": 1791138646324361768
+}

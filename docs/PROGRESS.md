@@ -1,5 +1,25 @@
 # Isolated OpenAI reactive API increment
 
+## Final HC readout preparation — 2026-10-04
+
+Pinned original `finish(logits=False)` still performs final HC readout before
+skipping vocabulary projection; native `HEAD_NONE` currently seals without
+either. The additive C17 readout-only head API prepares the original branch
+without changing graph execution yet. It validates all canonical/profile loans,
+submits guarded HC and mixed-only status validation, and preserves caller
+descriptors. Existing full-head APIs and layouts stay unchanged. No inference
+allocation, wait, thread or publication is added.
+
+Three focused Debug and three ASan/UBSan CPU fixtures pass, including submission
+failures, capacity/alias refusal, unchanged descriptors and no projection call.
+The initial missing test header build preserves exit2; corrected builds/tests
+all exit0. CPU fixtures perform no model arithmetic; local LSan stays off under
+ptrace. These sources are absent from the frozen running write/norm capsule.
+The same owned .158 compiler/container is verified live, with no terminal CUDA
+result; numerical/model/performance arms remain pending. Readout graph wiring,
+fresh GPU/model controls and all five remaining engine groups stay open.
+[Contracts and source-bound records](DGX-HEAD-READOUT.md).
+
 ## HC write/norm GPU qualification preparation — 2026-10-04
 
 Dedicated .158 now runs `native-hc-write-norm-qualification-r1` under the

@@ -1,0 +1,97 @@
+{
+  "schema": "synapse-lie.head-readout.cpu-preparation.v1",
+  "scope": "CPU descriptor/submission fixtures only; no CPU model arithmetic or GPU work",
+  "upstream_engine_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "preceding_checkpoint": "5677390",
+  "api": "lie_cuda_head_readout_enqueue",
+  "graph_selected": false,
+  "gpu_model_performance_qualified": false,
+  "source_sha256": {
+    "include/lie/cuda_head.h": "b65630f2c5bc8cc0395ff95d07a566b25078e31809b9aa00f71db98b36cd691c",
+    "src/cuda_head.c": "9e08840d17e3ce65cc6352208ed26f0cf6f918d78755135aea34bb26fed9d5aa",
+    "src/cuda_head_contract.c": "4f07891660af2cc394b9e901984a16434fadc31077e01d9a7cc900a06824729c",
+    "src/cuda_head_internal.h": "485c340eddb18f959c8c1877d7eff4cdccef2398e2f50514e79fd18878a85e48",
+    "kernels/cuda/head_check.cu": "79ec100f59947b9d5c50ffe67019d518b7e6083a5dc748072035b16c38fd46e2",
+    "tests/test_model_io.c": "5a6012ca52aed8a383da7c8d49b5c033f8600ab4358221c46f71b9ed53a8d7ab",
+    "tests/model_io_fixture.h": "4a6f338fe3371f2b0676fb38d608ac29287f5386d8a94eb1d844049ea61b69ba",
+    "src/cuda_hc_prompt_contract.c": "920b2a719d2fee87adca791b9a07f4ae63563d0035d2535f07a80915fa883d98",
+    "tests/test_hc_prompt.c": "0675f2730562ba47f8db8c5d5db5e98dc8834223b3f81763b66425ee82314641",
+    "tests/test_hc.c": "0676e03bbb719d3e71d157479a59b86c71ffb4fba35734cd1d246f8cf4ca97b8",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/decode.py": "9415e0a5a463245266dedc441f69720ec8aea0a784306db8cc268197835633f0"
+  },
+  "local_sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:abort_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "attempts": [
+    {
+      "name": "native-head-readout-local-r1",
+      "exit_code": 2,
+      "command_exit_codes": [
+        2
+      ],
+      "files_sha256": {
+        "native-head-readout-local-r1-debug-0.stderr.log": "e53b6183b05ff09decdb9c63fcfeada8c3f668ad09a9c905f875bff335356d2f",
+        "native-head-readout-local-r1-debug-0.stdout.log": "e5211bb8c6e78cf17a80f2d74e3dd426164a7b940ac01c14eabe837cf5315124",
+        "native-head-readout-local-r1-result.json": "4d5fc24ff0dae68e982adbcf7e4d4c79b83b641c78dd4efca1e5a72f0cc20e9b"
+      }
+    },
+    {
+      "name": "native-head-readout-local-r2",
+      "exit_code": 0,
+      "command_exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "files_sha256": {
+        "native-head-readout-local-r2-asan-0.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native-head-readout-local-r2-asan-0.stdout.log": "0a4b0e53e2d12d7f1915c660d526fc3c554bf7dad061f7d0ece8c7bfeebe60c2",
+        "native-head-readout-local-r2-asan-1.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native-head-readout-local-r2-asan-1.stdout.log": "0ae530dd8a24ffa058e0ee9fca2c1c466a9c07b8ddc4df10a7cf2346a9b11b7b",
+        "native-head-readout-local-r2-debug-0.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native-head-readout-local-r2-debug-0.stdout.log": "cf565fda30f030aefdf46f866de173590cbe745c3c46f0f0d1c69275c627f3a6",
+        "native-head-readout-local-r2-debug-1.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native-head-readout-local-r2-debug-1.stdout.log": "8e2c576c356e3fe077af1326473ad5c41482ac8387601f7a23cad2e0e3a9b7e3",
+        "native-head-readout-local-r2-result.json": "4213f828f30dc92072beecc3b8bb762f88de597053c6df068b38fc89339647f4"
+      }
+    },
+    {
+      "name": "native-head-readout-proof-r1",
+      "exit_code": 1,
+      "command_exit_codes": [],
+      "files_sha256": {
+        "native-head-readout-proof-r1-result.json": "49c766227bbbda9d0b6d20414a14f75c40e7241a1cd10bbd2641b94e87c8de83"
+      }
+    }
+  ],
+  "separate_frozen_write_norm_job": {
+    "attempt": "native-hc-write-norm-qualification-r1",
+    "status_sha256": "b1edece8b00bf634b895402a28d68a101a6fce046aff6e24d9a899ca3d058f72",
+    "supervisor_same_identity": true,
+    "container_running": true,
+    "ended_ns": null,
+    "arms": [
+      {
+        "name": "cpu-debug",
+        "exit_code": 0
+      },
+      {
+        "name": "cpu-release",
+        "exit_code": 0
+      },
+      {
+        "name": "cpu-asan",
+        "exit_code": 0
+      },
+      {
+        "name": "cuda-build",
+        "exit_code": null
+      }
+    ],
+    "includes_this_head_change": false
+  }
+}

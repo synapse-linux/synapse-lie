@@ -1,5 +1,13 @@
 # Provenance and dependency boundaries
 
+The [final HC readout preparation](../docs/DGX-HEAD-READOUT.md) follows the
+`finish(logits=False)` behavior in TensorFold v0.6.1 `qwen4_exp/cuda/forward.py`
+at17c73e189f5e6a5304cda7ea37f086f9c49b4788. Its additive C17 orchestration,
+descriptor checks and CPU fixtures are first-party MIT. It introduces no
+numerical kernel or copied upstream source, and leaves every existing upstream
+import, license and notice unchanged. Graph integration and GPU qualification
+remain open.
+
 The [HC writeback/normalization candidate](../docs/DGX-HC-WRITE-NORM.md)
 translates `qwen4_exp/cuda/hc_fused.py` and the private seed1927/modes0..4
 check in `hc_check.py`, from TensorFold v0.6.1 at

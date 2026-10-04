@@ -1,5 +1,10 @@
 # synapse-lie — Local Inference Engine
 
+The [final HC readout preparation](docs/DGX-HEAD-READOUT.md) adds a C17 API for
+the original `finish(logits=False)` branch, with three focused Debug and three
+ASan/UBSan CPU fixtures passing. Graph wiring and GPU/model qualification remain
+open; the active .158 write/norm build uses its unchanged preceding snapshot.
+
 The [HC writeback/normalization conversion candidate](docs/DGX-HC-WRITE-NORM.md)
 now connects the original five modes, private preparation, independent fallback
 and C17 model dispatch. Thirteen focused CPU tests pass both Debug and

@@ -29,6 +29,12 @@ lie_status lie_cuda_head_enqueue(const lie_cuda_head_args *,lie_error *);
  * Validate every canonical/tiled loan before the first device submission. */
 lie_status lie_cuda_head_prompt_validate(const lie_cuda_head_args *,const lie_cuda_hc_prompt_profile *,lie_error *);
 lie_status lie_cuda_head_prompt_enqueue(const lie_cuda_head_args *,const lie_cuda_hc_prompt_profile *,lie_error *);
+/* Original finish(logits=False): run the final HC readout while leaving the
+ * vocabulary projection/output untouched. NULL/off profile retains the old
+ * HC path. Validate the full canonical head descriptor before any submission;
+ * keep its existing arena/weight loans and caller descriptor unchanged.
+ * Final status checks the mixed candidate only, never unused logits. */
+lie_status lie_cuda_head_readout_enqueue(const lie_cuda_head_args *,const lie_cuda_hc_prompt_profile *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

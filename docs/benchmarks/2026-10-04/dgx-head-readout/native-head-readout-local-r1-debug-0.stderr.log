@@ -1,0 +1,28 @@
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tests/test_model_io.c: In function ‘main’:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tests/test_model_io.c:46:34: error: implicit declaration of function ‘memcpy’ [-Wimplicit-function-declaration]
+   46 |         lie_cuda_head_args saved;memcpy(&saved,&a,sizeof(a));readout_only=1;calls=fail_at=0;
+      |                                  ^~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tests/test_model_io.c:5:1: note: include ‘<string.h>’ or provide a declaration of ‘memcpy’
+    4 | #include <stdio.h>
+  +++ |+#include <string.h>
+    5 | static unsigned calls,fail_at,readout_only;
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tests/test_model_io.c:46:34: error: incompatible implicit declaration of built-in function ‘memcpy’ [-Werror=builtin-declaration-mismatch]
+   46 |         lie_cuda_head_args saved;memcpy(&saved,&a,sizeof(a));readout_only=1;calls=fail_at=0;
+      |                                  ^~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tests/test_model_io.c:46:34: note: include ‘<string.h>’ or provide a declaration of ‘memcpy’
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tests/model_io_fixture.h:6,
+                 from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tests/test_model_io.c:3:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tests/test_model_io.c:47:82: error: implicit declaration of function ‘memcmp’ [-Wimplicit-function-declaration]
+   47 |         assert(lie_cuda_head_readout_enqueue(&a,NULL,&e)==LIE_OK && calls==2 && !memcmp(&a,&saved,sizeof(a)));
+      |                                                                                  ^~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tests/test_model_io.c:47:82: note: include ‘<string.h>’ or provide a declaration of ‘memcmp’
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tests/test_model_io.c:79:71: error: incompatible implicit declaration of built-in function ‘memcpy’ [-Werror=builtin-declaration-mismatch]
+   79 |     lie_cuda_head_args saved;lie_cuda_hc_prompt_profile saved_profile;memcpy(&saved,&a,sizeof(a));memcpy(&saved_profile,&p,sizeof(p));readout_only=1;calls=fail_at=0;
+      |                                                                       ^~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tests/test_model_io.c:79:71: note: include ‘<string.h>’ or provide a declaration of ‘memcpy’
+cc1: all warnings being treated as errors
+make[3]: *** [CMakeFiles/test-model-io.dir/build.make:79: CMakeFiles/test-model-io.dir/tests/test_model_io.c.o] Error 1
+make[3]: *** Waiting for unfinished jobs....
+make[2]: *** [CMakeFiles/Makefile2:3417: CMakeFiles/test-model-io.dir/all] Error 2
+make[1]: *** [CMakeFiles/Makefile2:3424: CMakeFiles/test-model-io.dir/rule] Error 2
+make: *** [Makefile:1278: test-model-io] Error 2
