@@ -1,13 +1,27 @@
 # DS4 / synapse-lie coordination
 
-## HC prompt CPU integration — 2026-10-04
+## Activated HC prompt qualification — 2026-10-04
 
-The model-owner integration is CPU-fixture qualified only; no remote build,
-CUDA initialization/model run, source upload, GPU lease acquisition, reference
-restart or remote process mutation occurs. All existing .158 qualification
-receipts remain bound to their preceding snapshots; no new device state is
-claimed from those historical postflights. A fresh coordinated preflight is
-required before the new source is rebuilt or run. [Scope](DGX-HC-PROMPT.md).
+Dedicated .158 reacquires persistent lease device66306/inode35395086 for the
+fresh build/qualification, activated128K numerical controls, separate
+uninstrumented controls and four serial collections/independent postflights.
+Code capsule2702f2979ce88e89, fixture8da0d3b2344ad47b and private RNG7336b51df651e5b0
+rebuild421 sources/192 runtime files; all11 arms/controller0. Model capsule
+7e8b822e4d3d8779 proves actual6144 upmix submissions,548 exact fields/full256
+logits and256 IDs. Prefill1788.386/2350.432 and decode25.880/31.019 tok/s are
+one paired AR control, without performance acceptance.
+
+Collector ec62c48e39d81c51 and all four independent postflights exit0. Collections
+verify249/829/571/16 members and436/437,4/5,4/5,3/4 retired owned identities;
+all1665 members and four archive transports verify locally. Original849/prior403
+sources, six preceding/seven new binaries and reference STOP/full configuration/
+image/mounts stay stable. GPU/lease free is verified. Qualification/capture/
+performance monitoring records134/418/376 samples, GPU peaks47/76/76 C and ACPI
+59.7/86.7/87.4 C, no violations. Model controls reach fan12/12 with continued
+monitoring; settings are unchanged. Sources/builds/cache/proofs persist outside
+`/tmp`. No .157 mutation, installation, tuning, model conversion, foreign signal,
+HTTP restart or publication. Saved helper permission is reused.
+[Scope and receipts](DGX-HC-PROMPT.md).
 
 ## Private HC RNG qualification — 2026-10-04
 

@@ -1,6 +1,6 @@
 # Isolated OpenAI reactive API increment
 
-## C17 HC prompt integration candidate — 2026-10-04
+## Activated C17 HC prompt integration — 2026-10-04
 
 Original geometry/capability selection, private preparation and released fallback
 are now connected in worktree source, with explicit composition contracts for
@@ -9,18 +9,29 @@ cache holds no GPU/model loans; startup uses only the admitted working arena and
 a temporary nondefault stream. Inference keeps existing credit/cancellation/
 completion/publication with no new wait, allocation or thread.
 
-Nine focused CPU CTests pass Debug and ASan/UBSan; all recorded build/test exits0.
+Nine local focused CPU CTests pass Debug and ASan/UBSan; all recorded build/test exits0.
 Private helper covers30 failure boundaries, mismatch/failed drain and concurrent
 first callers. Model owner covers14 startup/two retirement failures, preserving
 stream/arena/pin/handle until successful retirement. CPU fixtures are not model
 inference; local LSan stays explicitly off under ptrace. The prior GPU source
 audit refuses this changed build (exit1 preserved), without weakening its gate.
 
-No new CUDA build/device check/model/performance qualification yet. No remote
-mutation; preceding qualified artifacts and their evidence remain unchanged.
-Fresh .158 build/self-check/sanitizers, actual selection and full128K numerical/
-performance controls are next. Complete engine conversion remains open.
-[Contracts, CPU receipts and remaining gates](DGX-HC-PROMPT.md).
+Fresh .158 qualification passes all11 arms, including three12-case CPU suites,
+dedicated leak-enabled sanitizers, actual30-field frozen-original self-check,
+six uninitialized-operand guard cases and four CUDA tools. Actual128K selection
+records6144 submissions; all548 fields,256 full logits and256 IDs are byte exact.
+Separate uninstrumented native/original controls measure prefill1788.386/2350.432
+and decode25.880/31.019 tok/s, one paired AR trial. Complete conversion and
+performance acceptance remain open.
+
+Current421-source/192-runtime hashes and seven binaries verify. Four immutable
+collections/postflights and every1665 local tar member pass, preserving original
+849 sources, prior403 sources/six binaries, reference STOP/configuration and
+GPU/lease release. A complete historical815-source/183-runtime audit is rerun
+in an independently hash-reconstructed view; the current source is verified
+separately without exclusions. Initial driver build125 and local audit failures
+remain preserved. Five execution groups plus larger contexts,2048 outputs,
+concurrency and quality remain. [Contracts, receipts and remaining gates](DGX-HC-PROMPT.md).
 
 ## Original private HC CUDA generator — 2026-10-04
 

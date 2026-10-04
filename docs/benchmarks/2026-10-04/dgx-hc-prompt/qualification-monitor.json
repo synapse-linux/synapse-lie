@@ -1,0 +1,10 @@
+{
+  "scope": "Read-only qualification campaign monitor, including build arms; fan controller samples apply to GPU arms",
+  "samples": 134,
+  "gpu_peak_c": 47.0,
+  "acpi_peak_c": 59.7,
+  "violations": 0,
+  "fan_samples": 134,
+  "fan_max_level": 5,
+  "settings_changed": false
+}

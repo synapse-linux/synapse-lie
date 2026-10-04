@@ -651,12 +651,12 @@ Enqueue never allocates, synchronizes, resets status or dereferences device
 memory on the host. Nonzero upstream guard suppresses every operand read/output
 write. One current-device owner keeps borrowed buffers/stream alive until
 completion or drain, including failed enqueue. Capability/shape eligibility,
-once-per-owner self-check and released fallback belong to model integration,
-which is not enabled. The existing HC ABI keeps its intermediate-validity
+once-per-device self-check and released fallback belong to the explicit prompt
+model integration below. The existing HC ABI keeps its intermediate-validity
 promise; reactive state publication, ownership and metrics contracts are
 unchanged. [Exact qualification scope](DGX-PREFILL-UPMIX.md).
 
-## HC prompt integration candidate
+## HC prompt integration
 
 `cuda_hc_prompt.h` adds an explicit ABI1 profile without changing previous HC,
 linear/attention/head argument layouts. Active eligible prompt profiles borrow
@@ -676,6 +676,8 @@ Begin/step/enqueue add no host wait, allocation, thread or publication.
 
 The graph owner snapshot discloses check/cache/mismatch/backend-exception and
 upmix submissions; a submission is not device completion or a throughput claim.
-This integration is CPU-fixture qualified only. The previous device receipts
-remain checkpoint-bound; activation and full-model GPU requalification are
-pending. [Exact scope](DGX-HC-PROMPT.md).
+The activated .158 build matches the frozen original self-check and all548
+observed128K model fields, full256 logits and256 outputs, with6144 submissions.
+Previous device receipts remain checkpoint-bound; the new complete build has
+its own source, activation and uninstrumented control proofs. Remaining
+execution branches and performance acceptance stay open. [Exact scope](DGX-HC-PROMPT.md).

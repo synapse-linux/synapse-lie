@@ -1,13 +1,15 @@
 # Provenance and dependency boundaries
 
-The [C17 HC prompt integration candidate](../docs/DGX-HC-PROMPT.md) translates
+The [C17 HC prompt integration](../docs/DGX-HC-PROMPT.md) translates
 the private seed2639/original rows17/32 self-check from v0.6.1 `hc_check.py` at
 17c73e189f5e6a5304cda7ea37f086f9c49b4788. `src/cuda_hc_selfcheck.c` carries
 `MIT AND Apache-2.0`; upstream LICENSE/NOTICE and all prior numerical/RNG notices
 remain. First-party C17 contracts, model-owner dispatch/cache/resource ownership,
 CUDA byte comparator and CPU fixtures are MIT. It adds no Python/PyTorch model
-runtime dependency. Current integration has only CPU-fixture qualification;
-device selection and whole-model performance remain pending.
+runtime dependency. First-party GPU qualification/activation observers and
+archive/audit tools are MIT. Current integration has actual device preparation
+and full128K observed-byte qualification; broader execution conversion and
+performance acceptance remain open.
 
 The [HC tiled/fragment loader](../docs/DGX-HC-TILED-LOADER.md) translates the
 original modern `qmm.py` tiled-word/group-major parameter layout at

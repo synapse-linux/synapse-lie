@@ -1,0 +1,11 @@
+{
+  "capsule": "7e8b822e4d3d8779",
+  "manifest": {
+    "tests/cuda_hc_prompt_state_logits_capture.c": "3d7fff7b636f6897331868bddaf60009c1477ac321dbddb3c2dd49cb33e07bb2",
+    "tools/tensorfold-v061/capture-original-state-logits.py": "38d718285203d9b19a756c0cb4ea8b5ed50f211669584520bdae3a2649687520",
+    "tools/tensorfold-v061/run-hc-prompt-state-logits.py": "fae233d0008fce64ab1928f2774ddae9e095f066140afff19f6f0d2a1e8c0d97",
+    "tools/tensorfold-v061/run-hc-prompt-128k-parity.py": "1d35edec94eb88977ae17d965094a4cf9fa177e6fe5ac3238591408e611dd268"
+  },
+  "archive_bytes": 12781,
+  "archive_sha256": "74b01ab182144ae734451f04ccafaf6a7d799990d23ae8c3cd1d384a911c5e6c"
+}

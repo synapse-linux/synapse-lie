@@ -1,0 +1,13 @@
+{
+  "exit_code": 1,
+  "command": [
+    "python3",
+    "-B",
+    "tools/tensorfold-execution-audit.py",
+    "--hc-prompt",
+    "--output",
+    "evidence/native-hc-prompt-audit-r2/audit.json"
+  ],
+  "error": "Actual HC self-check bytes differ from unchanged original",
+  "scope": "Initial stricter local witness validation; no GPU/model run"
+}

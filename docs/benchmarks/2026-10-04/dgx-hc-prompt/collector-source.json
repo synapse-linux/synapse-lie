@@ -1,0 +1,8 @@
+{
+  "capsule": "ec62c48e39d81c51",
+  "manifest": {
+    "tools/tensorfold-v061/collect-hc-prompt.py": "81c73a4654421dfc53286ed8ea0eb87a140a86ca1ffa4eb843b0234e44b5a956"
+  },
+  "archive_bytes": 4648,
+  "archive_sha256": "50f4a6af7afe96fabe71555b05dde3484aa88cd3148a3b73ce541c94862ac9c9"
+}

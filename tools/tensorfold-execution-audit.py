@@ -20,7 +20,20 @@ def main():
     parser.add_argument('--hc-tiled-loader', action='store_true', help='Also verify the qualified HC tiled/fragment loader and its complete rebuilt source binding')
     parser.add_argument('--hc-tiled-model', action='store_true', help='Also verify fresh full128K model/state/logits and uninstrumented controls after the loader rebuild')
     parser.add_argument('--hc-check-rng', action='store_true', help='Also verify original private CUDA RNG/counter and GPU layout qualification, without model activation')
+    parser.add_argument('--hc-prompt', action='store_true', help='Verify the activated HC prompt build and full128K controls, retaining the complete historical gate')
     args = parser.parse_args()
+    if args.hc_prompt:
+        import importlib.util
+        root = Path(__file__).resolve().parents[1]
+        spec = importlib.util.spec_from_file_location('hc_prompt_proof', root / 'tools/tensorfold-v061/hc-prompt-proof.py')
+        proof = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(proof)
+        result = proof.verify(root)
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(result, indent=2) + '\n')
+        print(json.dumps({key: result[key] for key in ('original_files_verified',
+              'native_compiled_source_files_verified', 'conversion_one_to_one_accepted', 'performance_accepted')}))
+        return
     args.hc_tiled_model = args.hc_tiled_model or args.hc_check_rng
     args.hc_tiled_loader = args.hc_tiled_loader or args.hc_tiled_model
     args.prefill_upmix = args.prefill_upmix or args.hc_tiled_loader
