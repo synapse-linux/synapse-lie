@@ -2,9 +2,11 @@
 
 The original v0.6.1 TensorFold path remains completely imported and unchanged.
 This candidate connects its pending-branch/residual/finalization flow in the
-native C17 model graph. CPU contract/sanitizer and early CUDA compilation checks
-pass; the fresh complete CUDA build is active. There is no GPU/model acceptance;
-complete conversion, GPU numerical parity and performance acceptance are open.
+native C17 model graph. The fresh frozen-source qualification completes all28
+CPU/CUDA arms, with448 archive members and independent postflight verified.
+Synthetic guard/copy/in-place/graph controls pass; the same-binary full128K
+model comparison is running. Complete conversion, full-model numerical parity
+and performance acceptance are open.
 The preceding source-bound128K qualification belongs to commit2203a51.
 
 ## Original sequence and current candidate
@@ -45,7 +47,8 @@ operands in separate gated/normed arrays. Prefix tail output remains separate.
 The final copy is a first-party guarded exact-byte CUDA primitive with a C17
 loan validator. It performs no model arithmetic. A nonzero persistent upstream
 flag suppresses operand reads/writes; no guard reset occurs. The new copy now
-compiles with NVCC; guard/initcheck/racecheck and byte qualification remain open.
+passes exact-byte and uninitialized-operand guards in ordinary execution and
+memcheck/initcheck/racecheck/synccheck controls.
 Readout-only finalization uses the previously prepared head API while keeping
 `head_done` false, so HEAD_NONE cannot expose stale logits even after READY.
 
@@ -57,8 +60,9 @@ The graph retains H separately from final streams and uses two persistent
 status words to prevent scratch reuse from overwriting an upstream fault.
 Layer candidate checks still aggregate branch/plan faults, recurrent/cache
 candidate status and pre-MoE H/PSS; deferred APIs do not promise a materialized
-final residual. Final selected mixed/logits checks precede publication. Device
-fault behavior of the new complete sequence needs fresh GPU qualification.
+final residual. Final selected mixed/logits checks precede publication. Synthetic
+device faults in the new complete graph pass both PLE placements; actual full-
+model state/logit acceptance remains separate.
 
 No inference allocation, host wait, extra thread, HTTP dependency, new state
 commit or public metrics schema is added. Existing write/norm/upmix counters
@@ -90,7 +94,7 @@ The subsequent campaign freshly acquires the persistent .158 lease and binds
 200 runtime files:16 named changes and three additions relative to the preceding
 197-file snapshot. Every preceding numerical kernel remains unchanged. All16
 CPU fixtures pass Debug/Release/ASan/UBSan with LSan enabled. Host-driver and new
-exact-copy NVCC compilation pass; the complete CUDA build is still active.
+exact-copy NVCC compilation pass; the complete CUDA build and all28 arms finish0.
 Attempt r1 preserves compiler1/controller125 for driver indentation, followed by
 the formatting-only correction and fresh r2. It ran no model or heavy CUDA build.
 
@@ -98,13 +102,25 @@ The GPU driver prepares six exact-copy cases, four in-place/disjoint PLE pairs,
 and21 uninitialized-operand guarded cases. The existing graph GPU fixture now
 supports both PLE placements0/1. Ordinary plus memcheck/initcheck/racecheck/
 synccheck coverage requires15 additional GPU arms; the complete campaign requires
-28 arms including retained original private controls. No partial set is accepted.
+28 arms including retained original private controls. All28 finish0. Each of the
+15 additional GPU arms' actual output is independently checked: six copy cases,
+four PLE pairs,21 uninitialized guards and16 graph cases at each placement.
+Retained original controls match47 fields and60 guards per control,282 byte
+witnesses in total. All437 compiled source files/200 runtime files and nine
+artifacts remain bound to the frozen source; preceding numerical kernels are
+unchanged. Collection and independent postflight0 verify374/375 retired process
+identities, GPU free, reference STOP/configuration stable and the original lease
+identity. Every448 archive member and the21,006,115-byte transport verify locally.
+[Actual qualification receipts](benchmarks/2026-10-04/dgx-deferred-flow-qualification/qualification-summary.json).
 
 Prepared full128K observers additionally count actual deferred selections:
 11484 linear,3828 attention,14674 incoming branches and63 no-logits readouts over
 319 windows. These are expected workload counts, not observations yet. Model
-capsuledf3280a357141f89 is uploaded but unlaunched; source/binary/28-arm gates
-prevent substituting preceding qualification. Local11 Debug/11 sanitizer fixtures,
+capsuledf3280a357141f89 now runs as `native-deferred-flow-state-logits-r1` after
+all qualification/collection gates pass. The real CUDA-header ASan/UBSan observer
+build finishes0; the native full-model arm is live, followed serially by the
+unchanged original. Source/binary/28-arm gates prevent substituting preceding
+qualification. Local11 Debug/11 sanitizer fixtures,
 39 metadata rejection cases and private-declaration observer syntax checks pass;
 none establishes GPU numerical or model execution.
 [Source-bound preparation and live observation](benchmarks/2026-10-04/dgx-deferred-flow-preparation/preparation.json).
@@ -125,15 +141,18 @@ A separate read-only replay of the preceding source-bound128K archives verifies
 1402 members,1352 raw files,548 pairs,256 full logits and256 actual sample records.
 That replay qualifies verifier behavior on preceding data only. It does not run
 or numerically qualify the current deferred candidate. Collector capsule
-08aeeecdb53b5436 is uploaded but unlaunched while the same CUDA build continues.
+08aeeecdb53b5436 now completes qualification collection and postflight0; native,
+original and uninstrumented performance collections remain unlaunched.
 [Collection preparation and historical replay](benchmarks/2026-10-04/dgx-deferred-flow-collection/preparation.json).
 
 The current admitted campaign must complete these gates:
 
-1. Frozen current-source CUDA build, complete graph/copy/in-place guards and
-   host/CUDA sanitizers; retain every failed command and exact exit code.
-2. Full current-original128K committed/equivalent-frontier state, all256 full
-   vocabulary logits and sampled IDs, with actual fused-selection observations.
+1. Completed: frozen current-source CUDA build, complete graph/copy/in-place
+   guards, host/CUDA sanitizers and qualification archive/postflight. Every
+   failed command and exact exit code remains preserved.
+2. Running: full current-original128K committed/equivalent-frontier state,
+   all256 full vocabulary logits and sampled IDs, with actual fused-selection
+   observations. Observer compilation alone does not establish model parity.
 3. Separate uninstrumented paired AR controls on that exact candidate binary,
    matching physical131072/output256/chunk2048/KV8/C1 and draft off.
 4. Preserve and independently verify all sources, artifacts, raw captures and

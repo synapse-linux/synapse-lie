@@ -1,5 +1,33 @@
 # Isolated OpenAI reactive API increment
 
+## Deferred-flow GPU qualification complete; full128K comparison running — 2026-10-04
+
+The same admitted qualification-r2 job finishes all28 arms/controller0 without
+restart. Fresh full CUDA compilation, host ASan/UBSan/LSan and original private
+controls pass; actual six copy/four in-place PLE/21 uninitialized guards and16
+graph cases at each PLE placement pass ordinary and all four CUDA sanitizers.
+All437 compiled source/200 runtime files and nine artifacts remain bound to
+the frozen source, preserving preceding numerical kernels/reactive ownership.
+
+Qualification collection and independent postflight finish0, with374/375 retired
+owned identities, stable reference STOP/configuration and original lease identity.
+Every448 archived member/transport verifies locally. Original47 fields match in
+six controls, with60 guard cases per control and282 raw byte witnesses. Initial
+attempt r1's compiler1/controller125 remains preserved; no source history is
+rewritten. [Actual source-bound receipts](benchmarks/2026-10-04/dgx-deferred-flow-qualification/qualification-summary.json).
+
+The subsequent same-binary `native-deferred-flow-state-logits-r1` freshly acquires
+the persistent .158 lease. Its real CUDA-header ASan/UBSan observer compiles0;
+the native model arm is running, followed serially by the unchanged original.
+All548 equivalent-frontier fields,256 full logits/IDs and actual deferred
+dispatch counts remain unaccepted until this new comparison completes. No
+uninstrumented performance control has run for this candidate. Three structural
+execution groups remain: GDN/attention multi/tree/prefill, batching/context
+growth/PLE read-ahead, and CUDA Graph preparation/selection/fallback. Final
+256K/1M model admission,2048 outputs, concurrency and broader quality/performance
+remain open; MTP/vision belong to other forks. No .157/DS4 action, tuning,
+reference restart, publication or compiler-flow shortcut occurs.
+
 ## Original host tree scheduling prepared in C17 — 2026-10-04
 
 `lie/tree_plan.h` and `src/tree_plan.c` preserve the unchanged original DFS/

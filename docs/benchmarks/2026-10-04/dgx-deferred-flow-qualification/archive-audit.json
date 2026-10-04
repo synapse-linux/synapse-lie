@@ -1,0 +1,18 @@
+{
+  "exit_code": 0,
+  "errors": [],
+  "started_ns": 1791149269732467120,
+  "command": [
+    "python3",
+    "-B",
+    "tools/tensorfold-v061/verify-deferred-flow-archive.py",
+    "--arm",
+    "qualification"
+  ],
+  "scope": "Every owned downloaded tar member SHA-256, size and name; no extraction or model inference",
+  "members_verified": 448,
+  "uncompressed_bytes": 38927401,
+  "archive_sha256": "5b31e873e27af23f507b78561ca12a5c2060b0579aa276f87560075108f40beb",
+  "archive_bytes": 21006115,
+  "ended_ns": 1791149269849824194
+}

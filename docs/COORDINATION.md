@@ -1,5 +1,26 @@
 # DS4 / synapse-lie coordination
 
+## Deferred-flow qualification lease released; full128K model lease admitted — 2026-10-04
+
+The unchanged qualification-r2 completes all28 arms/controller0. Collector
+capsule08aeeecdb53b5436 verifies all actual guard/private controls and completes
+qualification collection plus independent postflight0:374/375 owned identities
+absent, GPU free, source/artifacts stable, reference STOP/full configuration
+preserved and persistent lease device66306/inode35395086 unchanged. All448 raw
+archive members and transport hashes verify locally. The failed r1 remains
+immutable; there is no restart or partial qualification acceptance.
+
+After that released window, model capsuledf3280a357141f89 freshly acquires the
+same exclusive persistent lease for `native-deferred-flow-state-logits-r1`.
+Its ASan/UBSan observer compiles against real CUDA headers and qualified objects
+with exit0. Read-only status observes live supervisor3243012/start84582755 and
+native container child3243320/start84582956, with no errors/OOM/restart. Native
+and unchanged-original full128K captures run serially; performance and remaining
+collections stay unlaunched. All200 runtime files/nine qualified artifacts remain
+frozen; the local unlinked tree planner is outside this compiled proof. No .157/
+DS4 mutation, foreign signal, reference restart, installation, tuning, model
+conversion/hash or publication occurs. [Qualification and model scope](DGX-DEFERRED-FLOW.md).
+
 ## Local host planner preparation; same CUDA build in PTX assembly — 2026-10-04
 
 The local worktree adds only an unlinked C17 host tree planner and private CPU
