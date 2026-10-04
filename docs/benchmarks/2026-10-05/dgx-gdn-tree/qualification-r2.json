@@ -1,0 +1,837 @@
+{
+  "started_ns": 1791156725889934595,
+  "supervisor": {
+    "pid": 3353711,
+    "start_ticks": 85327465,
+    "group": 3353710,
+    "parent": 3353710,
+    "state": "R"
+  },
+  "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/071816ac0e263ea3",
+  "scope": "Private original/native GDN tree/replay byte comparisons, guard suppression and graph replay; no model forward",
+  "production_model_selection": false,
+  "production_files_changed": 0,
+  "gpu_numerical_run": true,
+  "numerical_qualified": true,
+  "complete_conversion_accepted": false,
+  "exit_code": 0,
+  "errors": [],
+  "arms": [
+    {
+      "name": "diagnostic-build",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import json, subprocess, sys\nfrom pathlib import Path\ncap=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/071816ac0e263ea3'); source=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source'); build=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-qualification-r2'); candidate=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-build-r1')\ncommon=['-std=c17','-O3','-g','-UNDEBUG','-Wall','-Wextra','-Wpedantic','-Werror',\n        '-I'+str(cap/'include'),'-I'+str(source/'include'),'-I/usr/local/cuda/include']\nfor sanitized in (False,True):\n flags=['-fsanitize=address,undefined','-fno-omit-frame-pointer'] if sanitized else []\n suffix='asan' if sanitized else 'ordinary'\n argv=['cc',*common,*flags,str(cap/'tests/cuda_gdn_tree_equal_input.c'),'-L'+str(candidate),'-lgdn-tree',\n       '-L/usr/local/cuda/lib64','-lcudart','-Wl,-rpath,'+str(candidate),'-Wl,-rpath,/usr/local/cuda/lib64',\n       '-o',str(build/('equal-input-'+suffix))]\n code=subprocess.run(argv).returncode\n print(json.dumps({'argv':argv,'exit_code':code}),flush=True)\n if code: sys.exit(code)\n"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "unchanged-original",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/071816ac0e263ea3/tools/tensorfold-v061/probe-gdn-tree.py",
+        "--original-root",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-gdn-tree-qualification-r2/original-fixtures"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "comparison-negative",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-qualification-r2/equal-input-ordinary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-gdn-tree-qualification-r2/original-fixtures",
+        "--corrupt-expected"
+      ],
+      "exit_code": 99
+    },
+    {
+      "name": "equal-input-ordinary",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-qualification-r2/equal-input-ordinary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-gdn-tree-qualification-r2/original-fixtures",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-gdn-tree-qualification-r2/native-fields"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-asan",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-qualification-r2/equal-input-asan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-gdn-tree-qualification-r2/original-fixtures"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-memcheck",
+      "argv": [
+        "compute-sanitizer",
+        "--tool",
+        "memcheck",
+        "--error-exitcode",
+        "99",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-qualification-r2/equal-input-ordinary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-gdn-tree-qualification-r2/original-fixtures"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-initcheck",
+      "argv": [
+        "compute-sanitizer",
+        "--tool",
+        "initcheck",
+        "--error-exitcode",
+        "99",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-qualification-r2/equal-input-ordinary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-gdn-tree-qualification-r2/original-fixtures"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-racecheck",
+      "argv": [
+        "compute-sanitizer",
+        "--tool",
+        "racecheck",
+        "--error-exitcode",
+        "99",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-qualification-r2/equal-input-ordinary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-gdn-tree-qualification-r2/original-fixtures"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-synccheck",
+      "argv": [
+        "compute-sanitizer",
+        "--tool",
+        "synccheck",
+        "--error-exitcode",
+        "99",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-qualification-r2/equal-input-ordinary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-gdn-tree-qualification-r2/original-fixtures"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "source_files_verified": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/071816ac0e263ea3": 6,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba": 849,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source": 437,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/5d28654e6f10704b": 7
+  },
+  "qualified_artifacts_sha256": {
+    "synapse-lie-bench": "049832d82892435479a148cb3bf18362737ed42ccca99272e7ad0c16648ff07e",
+    "test-cuda-deferred-flow": "f9d25d72c3b92d79b0fd7aa42db150c84383f2f557815c6f59c31521176831ec",
+    "test-cuda-qwen-graph": "ee55279699aa53b8e4fc5b7f4c882780af9643ea74bdbe8e28742b1c5a28a915",
+    "test-cuda-hc-write-norm-qualification": "4ce188decda6b48f377a9f743e025f91ea2178b547ce79d11be6755300deefe3",
+    "test-cuda-hc-tiled-weights": "47b44c9638257d09e958c12b7cb6b2236fbba23271458ccf6d1f9083601123ac",
+    "test-cuda-layer-guards": "e444019299d1bafc7e1f6ec3a395ec04ff9adaf74573bbe7c54a3061556d7083",
+    "test-cuda-forward-capture": "6c0703faa2bf9245edf6efaa37873ba0448197a84eaa234b0d75f1e685a42ad9",
+    "test-cuda-qsa-score": "aa6bcfb989e5ec9abdb5300893f042a7031cfb442dd7423b2497080e7222276b",
+    "test-cuda-moe": "e142aeb4e2eb21da5a2be0265cb54a5d5b3d3019f836b251c2a78819c3c9105b"
+  },
+  "qualified_source_manifest_sha256": "abea718ee917b778c9642928a9c05b54f1da05be9bc91a4c6b84dd308e483c12",
+  "candidate_artifacts_sha256": {
+    "libgdn-tree.so": "790d0d3fdb1f437cfcc6771b909c5f9bd6c5de1eaa1e5fd2c22e8f0954e8fba1",
+    "tree.o": "469d48fc00e8658d35daea2f9a522640e78e75331747e8a8fa598baf9b87f448",
+    "contract.o": "4eebfc90d7d74d0fdf030cd16eaebea54f3ccd376bc64e23f794515f2894c7f6",
+    "contract-ordinary": "a938f76ac0ee331cedc6781d955a671c96de6f76112f61abc81cdaa2c38384b6",
+    "contract-asan": "295fbcc13ae8c3fbbe8451b0c5581748f3f4693e8ea61932026d425664657094"
+  },
+  "free_disk_bytes_before": 2426971324416,
+  "diagnostic_artifacts_sha256": {
+    "equal-input-ordinary": "8bd2f1dc0be88bafb1024c7766a679c4c1edf7dd075c6140e4bcc3e6bf48fb76",
+    "equal-input-asan": "1a723cb663098cfba93cf582db96542564852c55eed02d4831ee2c36a3fc811a"
+  },
+  "fixture_report_sha256": "1a248dceb4b67e6f006f2bdd87d4bf8dd729c04e4967af4c194341183d5d2eae",
+  "actual_controls": {
+    "ordinary": {
+      "exit_code": 0,
+      "cases": 154,
+      "passes": 1540,
+      "fields_exact": 22700,
+      "bytes_compared": 3332654480,
+      "command_log_sha256": "0a3eee211e0cdecb08f46841e3d3e9c184265d0d079a34f964403dc012608bfa"
+    },
+    "asan": {
+      "exit_code": 0,
+      "cases": 154,
+      "passes": 1540,
+      "fields_exact": 22700,
+      "bytes_compared": 3332654480,
+      "command_log_sha256": "0a3eee211e0cdecb08f46841e3d3e9c184265d0d079a34f964403dc012608bfa"
+    },
+    "memcheck": {
+      "exit_code": 0,
+      "cases": 154,
+      "passes": 1540,
+      "fields_exact": 22700,
+      "bytes_compared": 3332654480,
+      "command_log_sha256": "0ed4a5f35dfddc114687ecb9e2a272fd66c013b2e24d2a18eaa1eee378d72b94"
+    },
+    "initcheck": {
+      "exit_code": 0,
+      "cases": 154,
+      "passes": 1540,
+      "fields_exact": 22700,
+      "bytes_compared": 3332654480,
+      "command_log_sha256": "0ed4a5f35dfddc114687ecb9e2a272fd66c013b2e24d2a18eaa1eee378d72b94"
+    },
+    "racecheck": {
+      "exit_code": 0,
+      "cases": 154,
+      "passes": 1540,
+      "fields_exact": 22700,
+      "bytes_compared": 3332654480,
+      "command_log_sha256": "c2f0429c51b4a3dac8650370ea0da4fb9dd92dddf55ef6de328735e77d0159b5"
+    },
+    "synccheck": {
+      "exit_code": 0,
+      "cases": 154,
+      "passes": 1540,
+      "fields_exact": 22700,
+      "bytes_compared": 3332654480,
+      "command_log_sha256": "0ed4a5f35dfddc114687ecb9e2a272fd66c013b2e24d2a18eaa1eee378d72b94"
+    }
+  },
+  "native_field_manifest": {
+    "case-000-native.bin": {
+      "bytes": 9312,
+      "sha256": "aabe56e2bd7dc5ac7c159ab3d9bc0e87bb412de294adfac224fd77707a611976"
+    },
+    "case-001-native.bin": {
+      "bytes": 21924,
+      "sha256": "1b6cfe17e39e7d45c5c5c0041b1d8c0df99f5c7d1a8c29c7405e8a59a45176db"
+    },
+    "case-002-native.bin": {
+      "bytes": 307296,
+      "sha256": "9e24629442a120de3f58c0c57125cd227e96eb0277eedada1393b6196e571057"
+    },
+    "case-003-native.bin": {
+      "bytes": 109620,
+      "sha256": "4a694ef65c7b1fe80356554dd17be5b4209a976edeb3f65f205b702db0f789d8"
+    },
+    "case-004-native.bin": {
+      "bytes": 1191936,
+      "sha256": "7e8de17c013958ab61bb197f0e7c4f65ffc2cf22b578b952a0edaf3f3ee629c2"
+    },
+    "case-005-native.bin": {
+      "bytes": 1606716,
+      "sha256": "561325c71ce4d55d2d5299cdb8a633eac9b97e1395094e74c44e239c2c9ddc79"
+    },
+    "case-006-native.bin": {
+      "bytes": 1191936,
+      "sha256": "09a190e3dfe4812226554be1dae054aa006e0d5297ce54061bdbdceb84f71256"
+    },
+    "case-007-native.bin": {
+      "bytes": 9312,
+      "sha256": "647e1e4d24cd6e6b1412508854f5371a9f6d0a384bf4b2aabc8288a08803bdc3"
+    },
+    "case-008-native.bin": {
+      "bytes": 21924,
+      "sha256": "71af2901292be4095962bd8ff393cb0c46a8d563cea8f8de070385b8b942ca65"
+    },
+    "case-009-native.bin": {
+      "bytes": 307296,
+      "sha256": "28e2b4416131a8459d1b5ef6fd0dffc657b62920e9d42ff7670864dad04a9b56"
+    },
+    "case-010-native.bin": {
+      "bytes": 109620,
+      "sha256": "034832bd1f98a8e9384483724d5517e9f56113140c1ae10ff6414079cd438c04"
+    },
+    "case-011-native.bin": {
+      "bytes": 1191936,
+      "sha256": "233b82462a4910d7087654f94253932c94cab88f8cd3d7d185532fcd397d7dad"
+    },
+    "case-012-native.bin": {
+      "bytes": 1606716,
+      "sha256": "dd3720d73fdc2f286d3f7ece52802f83b44175c5c7b8f11a5da540a401266c53"
+    },
+    "case-013-native.bin": {
+      "bytes": 1191936,
+      "sha256": "20e348e29879c4e8229ef56c0d259b2f341489b68fdf561cd0790916af3049f4"
+    },
+    "case-014-native.bin": {
+      "bytes": 9336,
+      "sha256": "237128c7653d76d56afe1cc4e9e4bae55162094edfa6324b16b8eb032190e5bb"
+    },
+    "case-015-native.bin": {
+      "bytes": 22092,
+      "sha256": "4288b36e37cb95965f2a8acdc4e8c2c2af9a02c0e274a72af5859d72d77bd376"
+    },
+    "case-016-native.bin": {
+      "bytes": 308088,
+      "sha256": "5132b98c3a0ecda03b41e881e31db583403a0876f8e99284c19a2f724e9f6240"
+    },
+    "case-017-native.bin": {
+      "bytes": 110460,
+      "sha256": "aa732cb383488dec8635e728c26652b53c77d7999687a710e80baca01f69483e"
+    },
+    "case-018-native.bin": {
+      "bytes": 1195008,
+      "sha256": "8d7a6dd42f5f179a6076514cc2db2ccdeb4e37b723acbb8eb6c65dc9d7efa2ab"
+    },
+    "case-019-native.bin": {
+      "bytes": 1619028,
+      "sha256": "4f236d500088399471fb6b082d4f10bd6d447640e8a1d01d07092b2b2e83099f"
+    },
+    "case-020-native.bin": {
+      "bytes": 1195008,
+      "sha256": "b5da9a0c5ff9aa12c85f7e422c9f862a209078c0ecc7755937a4ced2fdf1cec5"
+    },
+    "case-021-native.bin": {
+      "bytes": 9336,
+      "sha256": "71ac274ddfaca38ca907fb4e641fa8b478c87b86173012169cd3f6af95be6864"
+    },
+    "case-022-native.bin": {
+      "bytes": 22092,
+      "sha256": "ae7d9ec766c16ececf3f5ca377949abb676653cee9107bb265bce3a1d846fe17"
+    },
+    "case-023-native.bin": {
+      "bytes": 308088,
+      "sha256": "fa3a1cb0c50f2cb92c17fba145c5f9897ff6a2b085a2496b3234ce8429c62b8b"
+    },
+    "case-024-native.bin": {
+      "bytes": 110460,
+      "sha256": "12165d2422c5ad03bea2a9a87dba478a9fc0a8569b259155a8e3b0b317363301"
+    },
+    "case-025-native.bin": {
+      "bytes": 1195008,
+      "sha256": "d4383590b5d68832244bf065c8e6587e7472d89b25a4278ee441718fe93bfe48"
+    },
+    "case-026-native.bin": {
+      "bytes": 1619028,
+      "sha256": "826337020c55b1e3ce8e5d341e260e5406e65eba993319d96362d249254ad2cb"
+    },
+    "case-027-native.bin": {
+      "bytes": 1195008,
+      "sha256": "c8484e749181b7987702d63b57e0e2af6941cb65151394f437f4cc33c2ca17ae"
+    },
+    "case-028-native.bin": {
+      "bytes": 9336,
+      "sha256": "57c13225a1130be2fb15400fc0b5973aa146aff4f895e168243486037d2dea3d"
+    },
+    "case-029-native.bin": {
+      "bytes": 22092,
+      "sha256": "d2f9b14108b3d74c6550644bd41e2423fc3ad28d0449e61545835d265b4f2dcd"
+    },
+    "case-030-native.bin": {
+      "bytes": 308088,
+      "sha256": "f9acf2a2bf4a19517a8cef9d7811de205bafc7e2c23f2107f9d1d7d9e788443f"
+    },
+    "case-031-native.bin": {
+      "bytes": 110460,
+      "sha256": "c6273899fce97345b8b291c8a5e6b9279b8275f5d2516e0d684288b13f4bc9f9"
+    },
+    "case-032-native.bin": {
+      "bytes": 1195008,
+      "sha256": "c5e7eb61e253f3ef7a8dae7693b78c02bbf6d089e5533c57a805813152a0b78e"
+    },
+    "case-033-native.bin": {
+      "bytes": 1619028,
+      "sha256": "978170abe90f923e1be4b190fe44bf7fe200532f2f258019a0c17149539133db"
+    },
+    "case-034-native.bin": {
+      "bytes": 1195008,
+      "sha256": "5eeec6b4c94a0fa4b40b8cf28757fed29dc06aa5adccff89a498af08ae99b01e"
+    },
+    "case-035-native.bin": {
+      "bytes": 9336,
+      "sha256": "6561d836b04547ac7675b861ad6803a0615fe4eca15307a7e3214d99283ba23d"
+    },
+    "case-036-native.bin": {
+      "bytes": 22092,
+      "sha256": "50768feb2a6102924328693d607ea65ef07e9623aee77cff88dd78102001dbc3"
+    },
+    "case-037-native.bin": {
+      "bytes": 308088,
+      "sha256": "57c355116718a1c61d4a63d8da850d0badef04324fcb4982dbff7910aceed2a0"
+    },
+    "case-038-native.bin": {
+      "bytes": 110460,
+      "sha256": "ea8d73c3c7d0aff1de5c76a14d5e4bf5526cc9f2e359185377d62dca2113981c"
+    },
+    "case-039-native.bin": {
+      "bytes": 1195008,
+      "sha256": "20df2768642370467af13e469d1b6d1fe134e22c77afb471eef93310f17c3b4e"
+    },
+    "case-040-native.bin": {
+      "bytes": 1619028,
+      "sha256": "68e048822166d24f1713d848953a9905c1f18132d9243267dad08656de7a62d7"
+    },
+    "case-041-native.bin": {
+      "bytes": 1195008,
+      "sha256": "1f084163467a8996822c8cb204a23e45e2163d86706587fc42dc69ae23e8951f"
+    },
+    "case-042-native.bin": {
+      "bytes": 9336,
+      "sha256": "34880b3c670b8829d797850f534272bdca56e2aea18e5cd460f42c2635750e14"
+    },
+    "case-043-native.bin": {
+      "bytes": 22092,
+      "sha256": "60a717db993055ccb6d9248e0108708ad1323cad816e04eee6efca5ac16fddbc"
+    },
+    "case-044-native.bin": {
+      "bytes": 308088,
+      "sha256": "e9192487e185fc8256273d3aa55a3852c3dcb8e5c82e99a97366ca719daf793e"
+    },
+    "case-045-native.bin": {
+      "bytes": 110460,
+      "sha256": "bc7cbc9d529a82993f49d79e4ed89e2a660fd22828323ccdcd967236bef0907a"
+    },
+    "case-046-native.bin": {
+      "bytes": 1195008,
+      "sha256": "7d02f8eb4b83b2b4f5552c4000587c4d197bc6a6892c661e4684ac62a1cc5975"
+    },
+    "case-047-native.bin": {
+      "bytes": 1619028,
+      "sha256": "18c1bb41077ba0883799aa77c3404124fb27897e2e103ea9dd31385ca955719e"
+    },
+    "case-048-native.bin": {
+      "bytes": 1195008,
+      "sha256": "ad9cf839c1666de6a9e080bcf5b7c1e3ba1a495e5a348e88a9a5245d978ff348"
+    },
+    "case-049-native.bin": {
+      "bytes": 9336,
+      "sha256": "286078fd3689f7460db2c250adc2a5af6bc6df1d0111a2fdf08cb12387079d37"
+    },
+    "case-050-native.bin": {
+      "bytes": 22092,
+      "sha256": "d7ed25603ade57900f97637da944cedc4b55b950e29b8b9daa195bba9a79a220"
+    },
+    "case-051-native.bin": {
+      "bytes": 308088,
+      "sha256": "11c154ae5437ae25c4fedbeec7431ad7a2dca5df29ab3305ad431fde615a531c"
+    },
+    "case-052-native.bin": {
+      "bytes": 110460,
+      "sha256": "ab39f5e300242f22fbdef53722c0c273b771629778d398a8d9ea37dd1368f76e"
+    },
+    "case-053-native.bin": {
+      "bytes": 1195008,
+      "sha256": "16e39214e03b01d7b31c7a10fa7e0e80ac0d50f6c58af5bd8e26fc5b38598a16"
+    },
+    "case-054-native.bin": {
+      "bytes": 1619028,
+      "sha256": "c2eaaa6e9ae84449ed93cac379e56298ac7d0ebaf8a9fc95f0a557f376928635"
+    },
+    "case-055-native.bin": {
+      "bytes": 1195008,
+      "sha256": "f4c20ab31b45bc56f34041b0c30bbf8b1c9959a305fc250e885274ac4ec47d9c"
+    },
+    "case-056-native.bin": {
+      "bytes": 9336,
+      "sha256": "7f6b0553506c67c7c94fec0d86a0e2771d825bf4137687dc7fe4870465a6cf3d"
+    },
+    "case-057-native.bin": {
+      "bytes": 22092,
+      "sha256": "7f0a2da8a180596c1597c3cc5472ebb4821a00a273ce0082111942a8b37bf02f"
+    },
+    "case-058-native.bin": {
+      "bytes": 308088,
+      "sha256": "81a46ba37e515a6c7d8b8eae908557608ce3f5d482823324fb9b1b5bee80f2eb"
+    },
+    "case-059-native.bin": {
+      "bytes": 110460,
+      "sha256": "fc3a69863aad264259000d6bec8bc16db0b890f72b34f196682f933a26eccd0c"
+    },
+    "case-060-native.bin": {
+      "bytes": 1195008,
+      "sha256": "1c41e57f42fd504207061442ac3a17d05c550fb729306124c7fd25d32205619f"
+    },
+    "case-061-native.bin": {
+      "bytes": 1619028,
+      "sha256": "14db011724ded3caa53bb055dc6d134ff3fe60f7ef3c08da9e83e49db4280538"
+    },
+    "case-062-native.bin": {
+      "bytes": 1195008,
+      "sha256": "a794e7b027a15f82fb1954369d7db582e82a01224b51baaee746486bfcd2d37e"
+    },
+    "case-063-native.bin": {
+      "bytes": 9336,
+      "sha256": "72faa0dc3ab1b1ee6914d8352852ae9bf26fda3723742b37837e55874cdbaff5"
+    },
+    "case-064-native.bin": {
+      "bytes": 22092,
+      "sha256": "8dbcb9473e70cba958ebeeff4b1a7803161a1b53d7ff09a935815fb76a761859"
+    },
+    "case-065-native.bin": {
+      "bytes": 308088,
+      "sha256": "d6f3cf3e0b4525d4cf251feddf1c50e1261e9af3f10de91c752471052325ab63"
+    },
+    "case-066-native.bin": {
+      "bytes": 110460,
+      "sha256": "dc8932a91c86807d4ebf7e8f2d03da214393106df1f6e0c95d94249b4133a6e2"
+    },
+    "case-067-native.bin": {
+      "bytes": 1195008,
+      "sha256": "7a64dd7c27fe2ebf625f2b785db2598da7e35b3cf11d04f8e99f55949fd9630b"
+    },
+    "case-068-native.bin": {
+      "bytes": 1619028,
+      "sha256": "eb493d49be43bb334d50f27217cb333dfc15a58dbe1fffde2c075aeae012f8a7"
+    },
+    "case-069-native.bin": {
+      "bytes": 1195008,
+      "sha256": "a8599dea77af9c9d287d1303bd0a8b70448c834682254622a1cf86c5ba174ec6"
+    },
+    "case-070-native.bin": {
+      "bytes": 9336,
+      "sha256": "3961ed65950b2153afeaad8b0987f5a8415f72a723ce3d20c83ee4954e1f2594"
+    },
+    "case-071-native.bin": {
+      "bytes": 22092,
+      "sha256": "251160f92b024fd510dd016a91f5f9ef1161daf596d3e0d6ac993da81be9f81f"
+    },
+    "case-072-native.bin": {
+      "bytes": 308088,
+      "sha256": "514e540f2140bdd4ac5d431edd9ca27b5ff4d208fab77f8b939d682cea6e8cd5"
+    },
+    "case-073-native.bin": {
+      "bytes": 110460,
+      "sha256": "4e5c4c1d828348f0e2cffdae8e789328f7588684eb0ec3e71816fefe87474a90"
+    },
+    "case-074-native.bin": {
+      "bytes": 1195008,
+      "sha256": "6e1f2a40f641329b11571b18313394aaec8809b4dd40e1aa471b8a976fcb7a11"
+    },
+    "case-075-native.bin": {
+      "bytes": 1619028,
+      "sha256": "83c0174e19c675b2cae9d3405424d2519ee9249e420b8e505c67e6023f0d968f"
+    },
+    "case-076-native.bin": {
+      "bytes": 1195008,
+      "sha256": "9254408154bc6c6688675a559e7a34b9968887a3d1a5c2c8e11339e12af33f23"
+    },
+    "case-077-native.bin": {
+      "bytes": 9336,
+      "sha256": "1f44725e60dd0c19262d40ad26eb1adf7e049feaf67f3bed9ca10bf97304360f"
+    },
+    "case-078-native.bin": {
+      "bytes": 22092,
+      "sha256": "1a6031be386396098ada465f48c9ae07d5f54dc081a2d0976d115378f46df10b"
+    },
+    "case-079-native.bin": {
+      "bytes": 308088,
+      "sha256": "ed83a4d7ed2cbab6922fb298aad421084759b253c9b2bc93890eed1baa612615"
+    },
+    "case-080-native.bin": {
+      "bytes": 110460,
+      "sha256": "c9ce6b63dd4d971f5e31a5952bda92b8eb31c7b1ea555d7cbb457af6adf395a4"
+    },
+    "case-081-native.bin": {
+      "bytes": 1195008,
+      "sha256": "5e78c5f8a486ac3df5eb9abe760a6a64aabbb6ff5268b02b72649d3adac4e587"
+    },
+    "case-082-native.bin": {
+      "bytes": 1619028,
+      "sha256": "bff492dd921fa2b1cb4328a97f2e6a3cc3fa38a9421bd88d369648d281ac40be"
+    },
+    "case-083-native.bin": {
+      "bytes": 1195008,
+      "sha256": "50213a092a0224c0e077cab77670d0c73943491797a657df604a0b2977bbafab"
+    },
+    "case-084-native.bin": {
+      "bytes": 217140,
+      "sha256": "46a679b565d83ab650295556e7d2d9c482667acabe107c48a329b5c1b150f09f"
+    },
+    "case-085-native.bin": {
+      "bytes": 217140,
+      "sha256": "1ac96979f4d9a550b80b9c3932cdce6d350ff2efb717a5aba8f28bdbccbaf4ac"
+    },
+    "case-086-native.bin": {
+      "bytes": 101376,
+      "sha256": "aad78f76f6d152b3d862f90cae6306ccd62bc2823edee3d5e0490405522d0190"
+    },
+    "case-087-native.bin": {
+      "bytes": 648480,
+      "sha256": "122ee97d346f1a86161c6095ca75474cc1c29acf1f4cf0b8cd7d3536e9efa40d"
+    },
+    "case-088-native.bin": {
+      "bytes": 648480,
+      "sha256": "881f816f1ca0a4cbeaa298a7b01c74e39a8f9feccb323321a492035a0e345a54"
+    },
+    "case-089-native.bin": {
+      "bytes": 304128,
+      "sha256": "6f7cbebd2bb8878708540a614c25920da76fc8a6cf36b35ffcfabafce30ee58c"
+    },
+    "case-090-native.bin": {
+      "bytes": 9535488,
+      "sha256": "1d690d76c9a69e07bc45f419ec995a7fa1eb923a68827b6d37bb8c2cd3b4f713"
+    },
+    "case-091-native.bin": {
+      "bytes": 9560064,
+      "sha256": "3425094e80c43001f9b695db09c18031e72ccc8e0b4786649b972f97b5dae132"
+    },
+    "case-092-native.bin": {
+      "bytes": 9560064,
+      "sha256": "3d2cb0f552d84a0010268ca3ff47a38f3e4bd75799bb83098c3b4c7877b97011"
+    },
+    "case-093-native.bin": {
+      "bytes": 36864,
+      "sha256": "02dc074c9919ccdda227d8ea2e22638daea8ab7ec405d60d3465edb7a959a40d"
+    },
+    "case-094-native.bin": {
+      "bytes": 18432,
+      "sha256": "7c7b6ac22d8a4663b830bbd8200963f025776fa1127e22b66efc823c6e3d5e1a"
+    },
+    "case-095-native.bin": {
+      "bytes": 258048,
+      "sha256": "bdceaadf636cb52c0315db2516ec33aad9c9becfa6b6256c5817a6b56a935acf"
+    },
+    "case-096-native.bin": {
+      "bytes": 129024,
+      "sha256": "2702784951a521e1de1de27acc252d50a733690b3f1cc22a08b1ecac8ea4574e"
+    },
+    "case-097-native.bin": {
+      "bytes": 1216512,
+      "sha256": "47a06a08c33eec1a1f6c9f397975a94ba129981f1bedac70908695ec3222ab87"
+    },
+    "case-098-native.bin": {
+      "bytes": 608256,
+      "sha256": "1342e6f3bbee64ab25438b34c74d877657e83ece03a9ceb0f8f82e1db22f423a"
+    },
+    "case-099-native.bin": {
+      "bytes": 1290240,
+      "sha256": "f80589aeccfd2dff9d0ae78a5eb6d8c87d79966661595e4f2653bfd12fc91948"
+    },
+    "case-100-native.bin": {
+      "bytes": 645120,
+      "sha256": "c2426635057a61289719d18e8696a7c4059ee170870298683eb6a49c294ff017"
+    },
+    "case-101-native.bin": {
+      "bytes": 4718592,
+      "sha256": "9232002c4cdc161a6e315f63de757e5a8e0694ead5852193aa00e5aa8e955162"
+    },
+    "case-102-native.bin": {
+      "bytes": 2359296,
+      "sha256": "ef3bdcc0cce20869a91fccd16ee779f66a8f4dc648d7a5feb96930fcffc3c7f8"
+    },
+    "case-103-native.bin": {
+      "bytes": 18911232,
+      "sha256": "09c5be7d3bd9bef692da06460f62f1ab3d9f59b8ff6d7dda72c8e289494d009d"
+    },
+    "case-104-native.bin": {
+      "bytes": 9455616,
+      "sha256": "0e579f04705aa8969a0ad799e87cd237aae4412853ac7e17b4e1563329cfd0dc"
+    },
+    "case-105-native.bin": {
+      "bytes": 1290240,
+      "sha256": "8e32943830d696e4d3995714252c110a99a3c74d202066ec92b3a17d8b836c7e"
+    },
+    "case-106-native.bin": {
+      "bytes": 1216512,
+      "sha256": "c06fa9de7a0d7e9300274fc40fed01ef45513db808a27867940eb1ee2e7d853d"
+    },
+    "case-107-native.bin": {
+      "bytes": 1216512,
+      "sha256": "3db862ccbfbcf155fc9e6a332a2ca81f0b6f39719892ea0c55cb3536dcabcba4"
+    },
+    "case-108-native.bin": {
+      "bytes": 37748736,
+      "sha256": "03f7875773513376d821edff569262842b5ea5868032e5f88d3dc8967de53fb2"
+    },
+    "case-109-native.bin": {
+      "bytes": 645120,
+      "sha256": "5422cefc672c22b081c20b53c811b2f6bacd5698e0aaa61542b3d46d1c4e57aa"
+    },
+    "case-110-native.bin": {
+      "bytes": 608256,
+      "sha256": "43a9866930da06c9b364293df1089849557dc938d19ef9d757f87909a4d10fd9"
+    },
+    "case-111-native.bin": {
+      "bytes": 608256,
+      "sha256": "1f0dc6d0a466e136bb09553f696e039d06c638d987cc7337d2172237093c6f1e"
+    },
+    "case-112-native.bin": {
+      "bytes": 18874368,
+      "sha256": "6e6b12251238285bacc0ca9f7b9deecaa80f9cfdeb7b305518d2fd6e1c813f22"
+    },
+    "case-113-native.bin": {
+      "bytes": 217140,
+      "sha256": "191faa3536d7338f333a458e695838e619dfe1d17ff1e3bd9bcff7e64c2d7572"
+    },
+    "case-114-native.bin": {
+      "bytes": 217140,
+      "sha256": "5a145965e803517abed803ec77b3e57d461b55c9a4cbae042e7a441efa61d19b"
+    },
+    "case-115-native.bin": {
+      "bytes": 101376,
+      "sha256": "82081bf7e33c36e31c5863920f8124483fe4bdf4263408288fdd6b47f9327183"
+    },
+    "case-116-native.bin": {
+      "bytes": 648480,
+      "sha256": "2bde0f7a408af4077f4f2ad46e6573d0c8b27f4d16305c396fff8891a4b29365"
+    },
+    "case-117-native.bin": {
+      "bytes": 648480,
+      "sha256": "3e08f13df875bad54095cd55e34c9f627ff6d715885111befa954209a573e92a"
+    },
+    "case-118-native.bin": {
+      "bytes": 304128,
+      "sha256": "99ab678ad80066135bdfff0f8ef6e5eef77dfe04b9a8789d1ef1d9c757412f47"
+    },
+    "case-119-native.bin": {
+      "bytes": 9535488,
+      "sha256": "87de8963443fd7a5d4fdc8f7a78cf43f3864ce6245848a471e9a395d0124be5b"
+    },
+    "case-120-native.bin": {
+      "bytes": 9560064,
+      "sha256": "365f03e3e1c4d08a129a3839c80acdd0354f7156e2311f35a1a68e5377082c34"
+    },
+    "case-121-native.bin": {
+      "bytes": 9560064,
+      "sha256": "322012a99193583e2ff3bf1f3968753f41ad746c34927c8c9a73e7b507ff0074"
+    },
+    "case-122-native.bin": {
+      "bytes": 36864,
+      "sha256": "9c94a8900ad14a2c8ed9a0bf08bcf1cb1d5a76537520b35787deffe8ec540c5d"
+    },
+    "case-123-native.bin": {
+      "bytes": 18432,
+      "sha256": "00441b540fa908b16a6a44808af665f0a04a04982040962fd6205474b1fcd60a"
+    },
+    "case-124-native.bin": {
+      "bytes": 258048,
+      "sha256": "6c1959936ecfc24b0b1174a7415d0f4e6eb8a115c4a4270d9d92137a1d41265b"
+    },
+    "case-125-native.bin": {
+      "bytes": 129024,
+      "sha256": "b56bc9777132b894368375f959ba2ed9fda5ead946801cb38f4509f7be676f4c"
+    },
+    "case-126-native.bin": {
+      "bytes": 1216512,
+      "sha256": "343267f1aa96118d1fa537ba080f91de9722553c398de32beba26f2d029f86e2"
+    },
+    "case-127-native.bin": {
+      "bytes": 608256,
+      "sha256": "eceb02c464e5d4616cf3133cb92503b510a98f6438ddc96d2e04309b1546c402"
+    },
+    "case-128-native.bin": {
+      "bytes": 1290240,
+      "sha256": "19295ee767440f80fde125b691d6209569eb719674e0c6e4ed7e7fa50ba4a5fe"
+    },
+    "case-129-native.bin": {
+      "bytes": 645120,
+      "sha256": "42c7eecdeda2f58fdca20d88d9e6c136a78d915359027728fd8dfcf371cd1683"
+    },
+    "case-130-native.bin": {
+      "bytes": 4718592,
+      "sha256": "b091c88df187a99e1760c263fa4d2317c413c3aa70cf03ae853e838011fd3a31"
+    },
+    "case-131-native.bin": {
+      "bytes": 2359296,
+      "sha256": "2d2cd6463a343c00c27f03494a0b387741c4e36de20593e191739d1e7f9d3afa"
+    },
+    "case-132-native.bin": {
+      "bytes": 18911232,
+      "sha256": "54147334c8b7c1471040bba0bb2c131131dad34c0ac8cfa97e8b8f0040588682"
+    },
+    "case-133-native.bin": {
+      "bytes": 9455616,
+      "sha256": "2c4734101acbf91fd21d7b24cde98ee8a7a3e0df738ca497c77753c522b0b8ff"
+    },
+    "case-134-native.bin": {
+      "bytes": 1290240,
+      "sha256": "fbe3921d869b1aed191ee938efe29ce4a51133f0df0d31d8f116f1757678e8d5"
+    },
+    "case-135-native.bin": {
+      "bytes": 1216512,
+      "sha256": "4270aed72713d2096a5efe3a1162b2787bd07b3becf868d4fdabca96aed178c1"
+    },
+    "case-136-native.bin": {
+      "bytes": 1216512,
+      "sha256": "5d3b322c2470e42f881943cba5682b9519a65ccf5ea77c24c8894c8b5d58844f"
+    },
+    "case-137-native.bin": {
+      "bytes": 37748736,
+      "sha256": "6c60c6c27d7706e126b85355d0f95b4a129b9115aff793c3ffd4319c9d3da153"
+    },
+    "case-138-native.bin": {
+      "bytes": 645120,
+      "sha256": "e51517271ee391a12eac6b25c8b8a0df96c521e4d664b7e1938eaf4cd6c0eca2"
+    },
+    "case-139-native.bin": {
+      "bytes": 608256,
+      "sha256": "826b2c8c6c721f0584868297ae64b5e53c4e44e785ebb61e39e6e6c43881220a"
+    },
+    "case-140-native.bin": {
+      "bytes": 608256,
+      "sha256": "8f990c34c095e1c6f5035766c8405ae8e2719dd6ff13b6dc926e00db9ceaae8b"
+    },
+    "case-141-native.bin": {
+      "bytes": 18874368,
+      "sha256": "ecc7c1d4ae3c8fc24de9a9de782303c5a3bef8337c0e599ab64dcb805c8365ce"
+    },
+    "case-142-native.bin": {
+      "bytes": 325080,
+      "sha256": "8cfd9cdfe62534c3b0a409a2099370576626ba5b793df244c6d9aadcba34b0b0"
+    },
+    "case-143-native.bin": {
+      "bytes": 325080,
+      "sha256": "fa5135c2ba95e28db1ee281f2941f8a14619e4f42b704f86cda3df512696a4cf"
+    },
+    "case-144-native.bin": {
+      "bytes": 326760,
+      "sha256": "c1fff95a75ab4cd3d0b4c26c3aedc2d3fda397f90f87d0f76372481d6177d2a2"
+    },
+    "case-145-native.bin": {
+      "bytes": 326760,
+      "sha256": "5046d81bb15aecb714b578804726717ced9e83d8d35699b9b1b1e9e060935d57"
+    },
+    "case-146-native.bin": {
+      "bytes": 330120,
+      "sha256": "971bbc6a278478661cd61d4b9fc87d49f328fe2caa7ce4bd6a30279a31fd38e9"
+    },
+    "case-147-native.bin": {
+      "bytes": 330120,
+      "sha256": "6a68ed350ac9411e2e8686ebd922ed276ded1d9d67f4d7830f4dfaade119e2f7"
+    },
+    "case-148-native.bin": {
+      "bytes": 336840,
+      "sha256": "acbe273cf0141675bb73225e04ccfeffc341f01a76cf8180bd29530e81b8ccbb"
+    },
+    "case-149-native.bin": {
+      "bytes": 336840,
+      "sha256": "8f780dd43850f7cd8ed91c288b244b669dbfea81686e1f16cddf049a10ec586b"
+    },
+    "case-150-native.bin": {
+      "bytes": 350280,
+      "sha256": "83c307422d7b77d2e66b9c50a05ffdeb77ca0814f3f7108464ec74157c9b87d8"
+    },
+    "case-151-native.bin": {
+      "bytes": 350280,
+      "sha256": "734d97cf4e0ebe89660705ccf9665b897314fabdd847f92b4037e1d11a793819"
+    },
+    "case-152-native.bin": {
+      "bytes": 377160,
+      "sha256": "5ca48d36dc0006a1a161f0ecd706b094569f40bdff459e45dcec7019f822efe6"
+    },
+    "case-153-native.bin": {
+      "bytes": 377160,
+      "sha256": "9f44c864abca52c3e251544d5122a64b7a6d7b1ca9c68ed49bb13677d5334bff"
+    }
+  },
+  "fixture_files_verified": 310,
+  "operator_cases_exact": 154,
+  "operator_tree_cases_exact": 114,
+  "operator_replay_cases_exact": 40,
+  "native_witnesses_verified": 154,
+  "all_fields_exact": true,
+  "sources_and_artifacts_preserved": true,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "ended_ns": 1791156839528522864
+}

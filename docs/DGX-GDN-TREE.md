@@ -6,8 +6,9 @@ The complete device body from TensorFold
 `src/tensorfold/cuda/kernels/gdn.cu` is imported into
 `kernels/cuda/gdn_tree.cu`, with C17 contracts and raw-pointer CUDA launches.
 This covers the original tree/chain kernel and multi-layer replay kernel.
-It is **not selected by the model executor**. Source fidelity, host fixtures
-and native SM121 compilation pass; numerical GPU qualification remains open.
+It is **not selected by the model executor**. Source fidelity, host fixtures,
+native SM121 compilation and154 private unchanged-original GPU operator
+comparisons pass. Model-owner integration/full-model qualification remain open.
 
 ## Numerical fidelity and provenance
 
@@ -109,19 +110,71 @@ The initial signature-import failure exit1 remains in
 is preserved by the corrected importer. The earlier local host run also stays
 immutable after matching the original wrapper's `max_rows>=1` contract.
 
-## Remaining full-path gates
+## Private GPU qualification, 2026-10-05
 
-Next compare actual GPU tree/readout/committed/final states with the unchanged
-original for all six selections and both key types, covering pending rows,
-empty stream ranges, final aliases and multi-layer replay. Guarded suppression,
-capture/replay and all four CUDA sanitizer controls still need GPU execution.
-Source equality and successful compilation are not those proofs.
+The [operator qualification receipt](benchmarks/2026-10-05/dgx-gdn-tree/qualification-summary.json)
+binds original fixtures, source/library hashes, actual command logs and complete
+local raw verification. The initial142-case proof is retained; the154-case
+extension adds12 live-slot stress cases and verifies that every preceding
+serialized input/output remains byte identical.
+
+The oracle imports the complete unchanged849-file source capsule and builds
+its original extension in a new private persistent cache. Its pinned `gdn.cu`
+identity and actual `build.ninja` preserve SM121/`--fmad=false`. No original
+source/wrapper is patched or replaced. The native C17 diagnostic loads the
+already built `libgdn-tree.so`, reconstructs device tables from real HOST span
+arrays, retains operands through synchronization and compares all bytes.
+There is no CPU numerical oracle or tolerance acceptance.
+
+The154 cases comprise114 tree/chain and40 three-layer/two-stream replay cases.
+They cover all six original selections, BF16/FP32 keys, value dimensions1/7/33/
+35/128/513, original16/48-head geometry, single/table state, previous pending
+rows with padded/broadcast strides, empty stream/current ranges, chain final
+output/own-state aliases, separate/in-place replay, zero counts and zero saved
+rows/width. The first matrix forces capacities on valid low-slot original plans.
+The extension invokes the unchanged original level-order planner body on complete
+binary trees of3/7/15/31/63/127 nodes, keeping1/2/4/8/16/32 live slots. Actual plan
+operands read and write through slot31. This deliberately tests a valid original
+visiting order; it does not change or qualify a different model planner policy.
+
+Every case has ten executions: ordinary; immutable guard0; guard1; guard1 with
+zeroed device pointer tables; captured ordinary/guard0/guard1, each replayed twice
+from the same reset operands. Guard1 suppresses writes/pending updates and
+preserves inputs/guard bytes. Poisoned pointer tables are deliberate private
+fault fixtures outside the normal owner-sealing precondition. The model owner
+must still construct legitimate device tables before ordinary submissions.
+
+All six controls complete1540 executions and22700 byte-exact fields each:
+ordinary, ASan/UBSan/LSan, CUDA memcheck/initcheck/racecheck/synccheck. Full numerical
+outputs/states and readonly operands, physical stride padding, generated tables
+and guards are compared. A deliberately changed expected output byte returns99,
+proving the comparator refuses a mismatch. Each campaign has nine arms/controller0
+with that intentional negative exit retained. The native kernels/library are unchanged
+between build preparation, both campaigns and collection.
+
+The private C harness adds diagnostic completion waits/byte transfers/graph
+setup; enqueue itself retains its no-allocation/no-thread/no-host-wait contract.
+No new production timing/metrics or reactive throughput result follows. Original
+weights are not read and no model graph selects this operator yet.
+
+Both immutable collections and independent postflights pass. Local archive
+verification checks every468/504 member,142/154 complete raw pairs and all
+serialized operands. The extended direct comparison reads645,710,688 numerical
+raw bytes and verifies actual slot31 reads/writes and the142 unchanged prior
+input/output pairs. Sources, builds, private caches and evidence stay persistent
+outside `/tmp`; GPU and original lease are released, with both qualification
+supervisors absent. No model or serving process is started.
+
+## Remaining full-path gates
 
 The model owner still needs original multi-stream front/back I/O, prefill
 dispatch, sealed pointer/index tables, accepted-row banks and pending-state
 publication. Original attention multi/tree execution, batched forwarding,
-context growth/PLE read-ahead and graph selection/fallback also remain open.
+context growth/PLE read-ahead and model graph selection/fallback remain open.
+Private capture/replay correctness does not implement those graph-owner choices.
 The final original pending recurrent candidate is still excluded from the
 preceding128K equivalent-frontier capture. The previous548-field/logit witness
-does not qualify this new path. Full-model numerical/performance requalification
-and final256K/1M/context/output/concurrency/quality gates remain required.
+and new154-case operator proof do not qualify the combined model path.
+Full-model numerical/performance requalification and final256K/1M/context/output/
+concurrency/quality gates remain required; the original full conversion goal
+remains active.

@@ -1,10 +1,11 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
-The [original GDN tree/replay preparation](DGX-GDN-TREE.md) adds no production
-metrics or timing fields. Source equality,297 CPU geometries/153 refusals and
-SM121 compilation counts are qualification scope, not completed GPU numerical
-work, served tokens, prefill/decode throughput or reactive benefit. Model
-selection, GPU output/state comparisons and performance remain open.
+The [original GDN tree/replay qualification](DGX-GDN-TREE.md) adds no production
+metrics or timing fields. Its154 private GPU cases and1540 executions per
+comparison control include diagnostic waits, full byte transfers and guards/
+graph replay. Those counts establish operator correctness, not served tokens,
+prefill/decode throughput or reactive benefit. Model selection and full-model
+performance requalification remain open.
 
 The [deferred-flow candidate](DGX-DEFERRED-FLOW.md) changes numerical stage
 placement, not public metrics or flow-counter semantics. HC write/norm and

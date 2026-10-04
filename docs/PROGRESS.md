@@ -1,5 +1,26 @@
 # Isolated OpenAI reactive API increment
 
+## Original GDN tree/replay GPU bytes, guards and graphs qualified — 2026-10-05
+
+The unchanged original extension produces complete private operands and raw
+outputs/states. A C17/CUDA harness rebuilds its pointer tables from retained
+HOST loans and compares those bytes through the existing SM121 library.
+The first142-case matrix passes, followed by154 cases preserving every preceding
+operand/output pair and adding12 actual live-slot cases through index31.
+All six original selections, both key types, ragged value dimensions, original
+16/48-head geometry, padded/broadcast pending rows, empty ranges, final own-alias
+and three-layer/two-stream replay are covered. Each native control completes
+1540 submissions/22700 exact fields: ordinary, ASan/UBSan/LSan and all four CUDA
+sanitizers. Immutable guard0/guard1, guard1 with poisoned pointer tables and
+three capture variants replayed twice pass. A one-byte negative comparison
+returns99 as expected. This is operator proof; no model path changes.
+
+Original pending-owner sealing/publication, front/back/prefill, attention multi/
+tree, batched forwarding/context growth and model graph selection/fallback
+remain required. Last original pending recurrent candidate remains outside the
+preceding128K equivalent-frontier capture. No new throughput/reactive claim or
+complete conversion acceptance follows. [Exact scope and receipts](DGX-GDN-TREE.md).
+
 ## Complete original GDN tree/replay body imported and built; GPU parity open — 2026-10-05
 
 The entire pinned `gdn.cu` numerical body, including tree/chain and multi-layer
@@ -42,7 +63,8 @@ tree identity.
 
 No dependency installation, remote/GPU build, model read/conversion, reference
 restart, runtime selection, ABI/state/metrics change or tuning occurs. Existing
-GDN tree/replay preparation remains unqualified WIP. Original-path conversion
+At that source-assessment checkpoint, GDN tree/replay preparation was
+unqualified WIP. Original-path conversion
 and full parity remain active; BF16 prefill/grouped-MoE comparisons are a later
 isolated optimization gate. [Assessment and pinned source receipt](DGX-DEEPGEMM.md).
 

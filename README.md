@@ -1,11 +1,12 @@
 # synapse-lie — Local Inference Engine
 
 The [complete original GDN tree/replay numerical body](docs/DGX-GDN-TREE.md)
-is now callable through an additive C17 contract and compiles for SM121 on
-dedicated .158. Five focused CTests pass with GCC, Clang and ASan/UBSan; the
-ARM64 ordinary/ASan-UBSan-LSan fixtures also pass. The model does not select
-this path yet: GPU numerical/guard/graph comparison and original pending-state
-ownership integration remain open. No new performance acceptance follows.
+now passes a source-bound GPU comparison on dedicated .158:154 private cases,
+including all six kernel selections, both key types and actual live slots
+through31. Complete outputs/states match the unchanged original byte for byte;
+guards, graph capture/replay, ASan/UBSan/LSan and all four CUDA sanitizer controls
+pass. The model still needs original pending-state ownership and front/back/
+prefill integration. This operator proof adds no model or performance acceptance.
 
 The [DeepGEMM source assessment for DGX Spark](docs/DGX-DEEPGEMM.md) identifies
 dedicated SM12x GEMMs in the pinned development branch, with BF16 prefill/MoE

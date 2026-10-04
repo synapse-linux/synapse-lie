@@ -2,8 +2,9 @@
 
 The additive [original tree/replay path](DGX-GDN-TREE.md) imports the complete
 v0.6.1 numerical body with its own C17 ABI1 and prior accepted-row in-place
-folding. It passes source/host gates and native SM121 compilation, but remains
-model-unselected and GPU numerical/guard/graph qualification is open. Its state
+folding. Its154 private original/native GPU cases match complete output/state
+bytes; guard/capture/replay and all four CUDA sanitizer controls pass. It remains
+model-unselected, with owner/prefill/front/back integration still open. Its state
 semantics differ from the older candidate-bank primitive described below;
 the older tolerance-based synthetic campaign does not qualify the new path.
 

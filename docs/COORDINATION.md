@@ -1,5 +1,26 @@
 # DS4 / synapse-lie coordination
 
+## Original GDN tree/replay154-case GPU qualification retired — 2026-10-05
+
+Dedicated .158 independently reacquires persistent lease device66306/inode35395086
+for native-gdn-tree-qualification-r1/r2, capsules a6e9482b97a3a69d/071816ac0e263ea3.
+Each campaign finishes nine arms/controller0, with deliberate comparison-negative
+exit99. The extended matrix preserves all142 preceding operand/output pairs and
+passes154 private cases, including12 genuine live-slot cases through31. Each
+ordinary/ASan-UBSan-LSan/memcheck/initcheck/racecheck/synccheck control completes
+1540 submissions/22700 byte-exact fields with guards and captured replays.
+
+Original849/preceding437 source files, prior7/new6-source capsules, nine qualified
+artifacts and five original GDN candidate artifacts remain unchanged. The native
+kernel/library artifacts are reused; the unchanged original extension is compiled
+in two new private caches. The production model path remains unselected. Both qualification
+supervisors are absent after terminal status; reference STOP/full configuration
+and GPU-free postflight pass. Immutable raw collections and local direct byte
+verification are recorded in [the scoped proof](DGX-GDN-TREE.md). Original owner
+sealing/pending banks/publication and full-model requalification remain open.
+No `.157`/DS4 change, foreign signal, reference restart, model payload/read/hash/
+conversion, dependency install, tuning or publication occurs.
+
 ## Original GDN tree/replay candidate build retired; numerical GPU gate open — 2026-10-05
 
 Dedicated .158 freshly acquires original persistent lease device66306/inode35395086

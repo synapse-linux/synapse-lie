@@ -6,8 +6,10 @@ before the current window; current tree states remain pending unless a chain
 explicitly saves a final. Failure drain is not rollback of those in-place
 updates. Immutable tables/host descriptors and exclusive mutable states remain
 loaned through retirement. Original accepted-row banks, publication and model
-integration are still open; compilation/CPU fixtures do not qualify this state
-path or extend preceding128K equivalent-frontier evidence to its last pending row.
+integration are still open. The154-case private GPU comparison matches complete
+committed/final states, pending folds and replay states in bits, including
+empty-stream/broadcast cases. It does not extend preceding128K model evidence
+to its last pending recurrent row or implement model-owner publication.
 
 The prepared [host tree planner](DGX-TREE-PLAN.md) produces visiting/slot metadata
 only. It owns no recurrent/cache state and commits no prefix. All parent loans

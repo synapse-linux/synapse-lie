@@ -1,0 +1,129 @@
+{
+  "scope": "C17 syntax-only diagnostic using explicitly private CUDA declarations, five focused CPU CTests per variant and original host live-slot metadata; no local GPU execution",
+  "commands": [
+    {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-fsyntax-only",
+        "-Iinclude",
+        "-Ievidence/native-gdn-tree-diagnostic-local-r1",
+        "tests/cuda_gdn_tree_equal_input.c"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang",
+        "-std=c17",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-fsyntax-only",
+        "-Iinclude",
+        "-Ievidence/native-gdn-tree-diagnostic-local-r1",
+        "tests/cuda_gdn_tree_equal_input.c"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/native-gdn-tree-local-r2/gcc-debug/build",
+        "--output-on-failure",
+        "-R",
+        "^gdn-(tree-.*|block-contract-cpu|contract-cpu)$"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/native-gdn-tree-local-r2/clang-release/build",
+        "--output-on-failure",
+        "-R",
+        "^gdn-(tree-.*|block-contract-cpu|contract-cpu)$"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/native-gdn-tree-local-r2/asan-ubsan/build",
+        "--output-on-failure",
+        "-R",
+        "^gdn-(tree-.*|block-contract-cpu|contract-cpu)$"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "live_slot_cases": [
+    {
+      "slots": 1,
+      "nodes": 3,
+      "original_level_order_need": 1,
+      "highest_slot_read": 0,
+      "highest_slot_write": 0,
+      "original_selected_need": 1
+    },
+    {
+      "slots": 2,
+      "nodes": 7,
+      "original_level_order_need": 2,
+      "highest_slot_read": 1,
+      "highest_slot_write": 1,
+      "original_selected_need": 2
+    },
+    {
+      "slots": 4,
+      "nodes": 15,
+      "original_level_order_need": 4,
+      "highest_slot_read": 3,
+      "highest_slot_write": 3,
+      "original_selected_need": 3
+    },
+    {
+      "slots": 8,
+      "nodes": 31,
+      "original_level_order_need": 8,
+      "highest_slot_read": 7,
+      "highest_slot_write": 7,
+      "original_selected_need": 4
+    },
+    {
+      "slots": 16,
+      "nodes": 63,
+      "original_level_order_need": 16,
+      "highest_slot_read": 15,
+      "highest_slot_write": 15,
+      "original_selected_need": 5
+    },
+    {
+      "slots": 32,
+      "nodes": 127,
+      "original_level_order_need": 32,
+      "highest_slot_read": 31,
+      "highest_slot_write": 31,
+      "original_selected_need": 6
+    }
+  ],
+  "python_syntax_passed": true,
+  "source_sha256": {
+    "tests/cuda_gdn_tree_equal_input.c": "de54996284ede0d7f5ae9e4ebef9c9f1025ee152c1183f4ba2041dbc4b3fdfad",
+    "tools/tensorfold-v061/probe-gdn-tree.py": "d0625f0f009e4136e941d802af1c8539854d03fb5a5f6aaea7b4d375e397299c",
+    "tools/tensorfold-v061/run-gdn-tree-qualification.py": "6a70f69fce334b7b5803fc748424b35011c9daf90c450c54ab69a3b635b233b6",
+    "tools/dgx-parity-remote.py": "c04161a8967317ad0e32cb38ab89a9fa18f40d6399bae93db5b8eb604ae022df",
+    "tools/tensorfold-v061/collect-gdn-tree.py": "db89b760f9e32af283be272e49bc0a38e2936ddbd5db23c326d288f8afa24d95"
+  },
+  "exit_code": 0
+}
