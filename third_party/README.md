@@ -1,5 +1,12 @@
 # Provenance and dependency boundaries
 
+The [RMS FMA correction](../docs/DGX-HC-NORM.md) likewise preserves the audited
+historical MIT engine's final compiler instruction, with existing contributor
+notices in native HC files. Modern cubin inspection is corroboration of
+observable numerical semantics; its Apache source is not copied or relabelled.
+New read-only observers/control/report tools are first-party MIT. Complete
+upstream numerical imports remain unchanged and keep all original notices.
+
 The [native HC branch correction](../docs/DGX-HC-BLEND.md) translates the
 audited historical MIT engine's actual single BF16 FMA instruction, retaining
 its existing contributor notice in `kernels/cuda/hc.cu`. Original v0.6.1

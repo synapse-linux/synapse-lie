@@ -9,6 +9,7 @@ p=argparse.ArgumentParser(description=__doc__)
 for key in ('adapter-root','source-root','model','output'):
     p.add_argument('--'+key,type=Path,required=True)
 p.add_argument('--version',choices=('v0.3.6.3','v0.6.1'),required=True)
+p.add_argument('--early-full',action='store_true',help='Capture every row of the first eight HCs and first three DeltaNet stages')
 a=p.parse_args()
 OUT=a.output;DEST=OUT/'original-activations'
 sys.path.insert(0,str(a.adapter_root/'adapters/tensorfold'))
@@ -35,7 +36,7 @@ def snapshot(kind,ordinal,field,tensor,rows,all_rows=False):
 
 
 def capture_hc(hc,b,h,rows,inject):
-    ordinal=counts['hc'];counts['hc']+=1;all_rows=ordinal<2
+    ordinal=counts['hc'];counts['hc']+=1;all_rows=ordinal<(8 if a.early_full else 2)
     assert b.prefill
     fields={'h':h,'pss':b.pss,'normed':b.normed,'norm_sums':b.xs_normed,
             'act':b.act,'act_sums':b.xs_act,'up':b.up,'mixed':b.mixed,'mix_sums':b.xs_mixed}
@@ -97,29 +98,29 @@ def finish(*args,**kwargs):
 def front(*args,**kwargs):
     ordinal=counts['gdn_front'];counts['gdn_front']+=1
     result=gdn_originals['front'](*args,**kwargs)
-    for name,tensor in zip(('q','k','v','g','beta'),result):snapshot('gdn',ordinal,name,tensor,tensor.shape[0],ordinal==0)
+    for name,tensor in zip(('q','k','v','g','beta'),result):snapshot('gdn',ordinal,name,tensor,tensor.shape[0],ordinal<(3 if a.early_full else 1))
     return result
 
 
 def chain(*args,**kwargs):
     ordinal=counts['gdn_chain'];counts['gdn_chain']+=1
     result=chain_original(*args,**kwargs)
-    snapshot('gdn',ordinal,'y',result,result.shape[0],ordinal==0)
+    snapshot('gdn',ordinal,'y',result,result.shape[0],ordinal<(3 if a.early_full else 1))
     return result
 
 
 def back(y,p,norm,eps,out,xs):
     ordinal=counts['gdn_back'];counts['gdn_back']+=1
     result=gdn_originals['back'](y,p,norm,eps,out,xs)
-    snapshot('gdn',ordinal,'output',out,out.shape[0],ordinal==0)
-    snapshot('gdn',ordinal,'sums',xs,out.shape[0],ordinal==0)
+    snapshot('gdn',ordinal,'output',out,out.shape[0],ordinal<(3 if a.early_full else 1))
+    snapshot('gdn',ordinal,'sums',xs,out.shape[0],ordinal<(3 if a.early_full else 1))
     return result
 
 
 def gdn_block(layer,w,segs,b,rows,*args,**kwargs):
     ordinal=counts['gdn_block'];counts['gdn_block']+=1
     result=originals['gdn_block'](layer,w,segs,b,rows,*args,**kwargs)
-    snapshot('gdn',ordinal,'projection',b.proj[0],rows,ordinal==0)
+    snapshot('gdn',ordinal,'projection',b.proj[0],rows,ordinal<(3 if a.early_full else 1))
     return result
 
 

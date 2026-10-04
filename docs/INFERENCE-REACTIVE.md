@@ -1,11 +1,20 @@
 # Reactive execution inside pure inference — investigation, not a speed claim
 
+The [RMS FMA correction](DGX-HC-NORM.md) now makes the captured64-token initial
+native prefill bit-exact against both originals, including full-vocabulary
+logits. It preserves C17 credits/demand, guards, pins and completion without
+adding inference waits, allocations or threads. Current-v0.6.1 full256-output
+AR quality still fails at ordinal20; selected decode logits differ despite
+identical input history. This numerical investigation remains separate from
+reactive gain and production shared-provider acceptance.
+
 The [native branch FMA correction](DGX-HC-BLEND.md) preserves C17 demand,
 device lifetime pins, stream/guard ownership and completion. No inference
 host wait, allocation or thread is added. Diagnostic observers add waits
 only in dedicated capture tests. First DeltaNet/projection/writeback equality
-is qualified; complete 48-layer equality and matched native performance
-remain open. Numerical error correction does not demonstrate reactive gain.
+is qualified; the later RMS correction closes captured48-layer initial prefill.
+Full decode and matched native performance remain open. Numerical error
+correction does not demonstrate reactive gain.
 
 The [native HC arithmetic correction](DGX-HC-ORDER.md) preserves the shared
 C17 stage/stream/guard, credit and completion ownership. All11 first original

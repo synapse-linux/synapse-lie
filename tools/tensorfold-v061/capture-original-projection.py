@@ -13,7 +13,7 @@ sys.path.insert(0,str(a.source/'third_party/tensorfold-path/src'))
 import numpy as np
 import torch
 from tensorfold.families.qwen4_exp.cuda import qmm,glue
-from tensorfold.families.qwen4_exp.cuda.reader import _Reader
+from tensorfold.families.qwen4_exp.cuda.reader import _Reader, norms_around_one
 
 
 def load(name,shape,dtype):
@@ -43,3 +43,18 @@ for name,operation in (('prefill',qmm.prefill_matmul),('affine',qmm.matmul)):
     glue.hc_writeback(h,hout,pss,4,1,branch=branch,inject=inject)
     save(name+'-branch.bf16',branch);save(name+'-h.bf16',hout);save(name+'-pss.f32',pss)
     print(json.dumps({'event':'projection_capture','backend':'unchanged-original','mode':name,'rows':64,'n':2560,'k':6144}),flush=True)
+
+# Call the original normalization directly on the same retained GPU inputs.
+config=json.loads((a.model/'config.json').read_text())
+config=config.get('text_config',config)
+epsilon=float(config['rms_norm_eps'])
+around_one=norms_around_one(reader,'language_model.model.',list(range(int(config['num_hidden_layers']))))
+scale=reader.get('language_model.model.layers.0.mlp_hyper_connection.hc_norm.weight').float()
+if not around_one:scale=1.0+scale
+scale=scale.contiguous()
+h=load('hc-001-h.bf16',(64,10240),torch.bfloat16)
+pss=load('hc-001-pss.f32',(64,10,4),torch.float32)
+normed=torch.empty_like(h);sums=torch.empty((64,320),device='cuda',dtype=torch.float32)
+glue.hc_normed(h,pss,scale,normed,sums,4,epsilon)
+save('norm-scale.f32',scale);save('norm-output.bf16',normed);save('norm-sums.f32',sums)
+print(json.dumps({'event':'norm_capture','backend':'unchanged-original','rows':64,'dims':2560,'streams':4,'epsilon':epsilon,'around_one':bool(around_one)}),flush=True)

@@ -1,5 +1,44 @@
 # Isolated OpenAI reactive API increment
 
+## Exact captured native prefill; decode gate retained — 2026-10-04
+
+Equal-input GPU normalization reproduces the previous one-value HC mismatch.
+Final original SASS uses one FP32 FMA of total, rounded reciprocal and epsilon;
+its pre-optimization PTX division/addition alone was insufficient. Standalone
+and fused native down now preserve that machine instruction. All655360 BF16
+outputs and20480 F32 sums match, with scale/packing/projection/writeback exact.
+The component build plus12 GPU arms and isolated build plus three GPU arms
+pass, including memcheck/initcheck/racecheck. Public ABI, shared C17 demand,
+guard/completion ownership, allocations, waits and inference threads are unchanged.
+
+Complete64-token native prefill now matches all1070 retained fields, all1394
+fresh historical fields and all1297 current-v0.6.1 computed fields. The first
+eight HCs/three DeltaNets retain every prompt row, later fields the last row;
+all248320 initial BF16 logits are exact. This is not full-state, long-context
+or complete sampled-decode acceptance. A warmup plus five256-output AR requests
+per backend finish with both GPU exits0 but quality controller125. Paired
+native/current-original sequences first differ at ordinal20; the historical
+original also differs from current v0.6.1 there and is kept separately.
+Position84 logits differ after20 identical outputs (RMS0.249956/max1.5), so
+the first-decode activation gate follows. Timing observations are explicitly
+unqualified; no numerical failure is relabelled as performance acceptance.
+
+Collection verifies4475 files,426 retired identities and12 capsules. Independent
+postflight checks427 identities including collector retirement; archive/every
+file verify locally. GPU/ACPI peaks62/69.6 C, firmware headroom22 C, no violations.
+Reference remains stopped/configuration preserved; evidence stays outside`/tmp`.
+[Values, source identities, failures and open gates](DGX-HC-NORM.md).
+
+The first-decode follow-up completes both GPU arms/controller0 and887 computed
+field comparisons. The first two HCs, embedding and first DeltaNet match;
+the first MoE residue differs before PLE. HC002's subsequent H has8591/10240
+exact values. Position65 logits already differ despite the same sampled token.
+MoE versus its writeback still requires equal-input isolation. Separate source
+capsule8a502f5b36649d98 verifies382 files, preserving179 runtime hashes.
+Collection/local hashes verify1910 raw files; independent postflight checks169
+retired identities including the collector and confirms GPU/lease free and
+the stopped reference preserved. [All fields](benchmarks/2026-10-04/dgx-first-decode/summary.json).
+
 ## Native BF16 branch FMA and complete-forward capture — 2026-10-04
 
 Both unchanged complete originals reproduce all 1,297 comparable captured

@@ -7,13 +7,12 @@
 #include <cuda_runtime.h>
 
 namespace lie_hc_reduction {
-// The original compiled HC norm uses div.full, a separate epsilon addition,
-// sqrt.approx.ftz, then div.full. CUDA sqrtf/division defaults use a different
-// instruction contract and can cross a BF16 midpoint on the same inputs.
-__device__ __forceinline__ float inverse_rms(float total,unsigned dims,float epsilon) {
-    float mean,root,inverse;
-    asm("div.full.f32 %0, %1, %2;" : "=f"(mean) : "f"(total), "f"((float)dims));
-    mean=__fadd_rn(epsilon,mean);
+// Original PTX has division/addition, but its final cubin folds the constant
+// dimension reciprocal into one FP32 FMA with epsilon. Match the machine
+// instruction contract, rather than the pre-optimization textual expression.
+// reciprocal_dims is prepared once from checked dimensions by the launcher.
+__device__ __forceinline__ float inverse_rms(float total,float reciprocal_dims,float epsilon) {
+    float mean=__fmaf_rn(total,reciprocal_dims,epsilon),root,inverse;
     asm("sqrt.approx.ftz.f32 %0, %1;" : "=f"(root) : "f"(mean));
     asm("div.full.f32 %0, %1, %2;" : "=f"(inverse) : "f"(1.f), "f"(root));
     return inverse;

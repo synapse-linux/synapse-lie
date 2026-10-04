@@ -2,6 +2,8 @@
 /* Isolate original-weight output projection/writeback on saved GPU inputs. */
 #include "lie/cuda_hc.h"
 #include "lie/qwen_gdn_weights.h"
+#include "lie/qwen_hc_weights.h"
+#include "../src/cuda_hc_internal.h"
 #include <cuda_runtime_api.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -52,6 +54,26 @@ int main(int argc,char **argv) {
         snprintf(file,sizeof(file),"%s-pss.f32",name);save(b.pss,out,file);
         printf("{\"event\":\"projection_capture\",\"mode\":\"%s\",\"rows\":64,\"n\":2560,\"k\":6144}\n",name);
     }
+    /* Isolate the next normalization on identical retained H/PSS; do not
+     * feed an affine variant or let preceding model stages affect the test. */
+    lie_qwen_hc_weights *hc=NULL;lie_qwen_norm_convention convention={0};lie_qwen_hc_weight_layout hl={0};
+    ok(lie_qwen_norm_detect(index,&c,&convention,&e),&e);
+    ok(lie_qwen_hc_weights_open(index,&c,"language_model.model.layers.0.mlp_hyper_connection",1,&hc,&e),&e);
+    ok(lie_qwen_hc_weights_layout(hc,&hl,&e),&e);
+    lie_cuda_hc_args norm={.abi_version=1,.struct_bytes=sizeof(norm),.rows=64,.dims=2560,.streams=4,.epsilon=(float)c.rms_epsilon,.stream=stream};
+    norm.buffers[LIE_HC_H]=b.hout;norm.buffers[LIE_HC_PSS]=b.pss;
+    upload_file(b.hout,input,"hc-001-h.bf16");upload_file(b.pss,input,"hc-001-pss.f32");
+    norm.buffers[LIE_HC_SCALE]=device(hl.scale_bytes);norm.buffers[LIE_HC_NORMED]=device(b.h.bytes);
+    norm.buffers[LIE_HC_NORM_SUMS]=device((size_t)64*10240/32*4);
+    float *scales=malloc(hl.scale_bytes);CHECK(scales);
+    ok(lie_qwen_hc_weights_scale(hc,convention.mode,scales,hl.scale_bytes,&e),&e);
+    CUDA(cudaMemcpy(norm.buffers[LIE_HC_SCALE].data,scales,hl.scale_bytes,cudaMemcpyHostToDevice));free(scales);
+    ok(lie_cuda_hc_norm(&norm,&e),&e);CUDA(cudaStreamSynchronize(stream));
+    save(norm.buffers[LIE_HC_SCALE],out,"norm-scale.f32");save(norm.buffers[LIE_HC_NORMED],out,"norm-output.bf16");
+    save(norm.buffers[LIE_HC_NORM_SUMS],out,"norm-sums.f32");
+    printf("{\"event\":\"norm_capture\",\"rows\":64,\"dims\":2560,\"streams\":4,\"epsilon\":%.9g,\"norm_mode\":%u}\n",(double)norm.epsilon,(unsigned)convention.mode);
+    CUDA(cudaFree(norm.buffers[LIE_HC_NORM_SUMS].data));CUDA(cudaFree(norm.buffers[LIE_HC_NORMED].data));
+    CUDA(cudaFree(norm.buffers[LIE_HC_SCALE].data));lie_qwen_hc_weights_close(&hc);
     CUDA(cudaFree(original_branch.data));CUDA(cudaFree(b.inject.data));CUDA(cudaFree(b.pss.data));CUDA(cudaFree(b.hout.data));CUDA(cudaFree(b.h.data));
     CUDA(cudaFree(a.output.data));CUDA(cudaFree(a.sums.data));CUDA(cudaFree(a.x.data));CUDA(cudaFree(matrix.data));CUDA(cudaStreamDestroy(stream));
     lie_qwen_gdn_weights_close(&weights);lie_weight_index_close(&index);return 0;

@@ -13,6 +13,7 @@ p=argparse.ArgumentParser(description=__doc__)
 for key in ('capsule','attempt','native-attempt'):
     p.add_argument('--'+key,required=True)
 p.add_argument('--version',choices=('v0.3.6.3','v0.6.1'),required=True)
+p.add_argument('--early-full',action='store_true',help='Capture every row of the first eight HCs and first three DeltaNet stages')
 a=p.parse_args()
 for name in (a.capsule,a.attempt,a.native_attempt):
     if not name or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-.' for c in name) or name in ('.','..'):
@@ -43,6 +44,8 @@ record={'started_ns':time.time_ns(),'supervisor':o.identity(os.getpid()),'capsul
         'version':a.version,'source_root':str(BASE),'native_attempt':str(NATIVE),
         'scope':'Original GPU64-token AR prefill capture with unchanged numerical functions; scalar/hash comparisons of GPU data only, no CPU model forward or performance qualification',
         'exit_code':125,'errors':[],'arms':[]}
+record['early_full_hc']=8 if a.early_full else 2
+record['early_full_gdn']=3 if a.early_full else 1
 before=None
 try:
     fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -57,6 +60,8 @@ try:
         record['source_capsules'][cap.name]=len(manifest)
     native_record=json.loads((NATIVE/'result.json').read_text())
     if native_record['exit_code']:raise RuntimeError('Native GPU capture did not complete')
+    for key,default in (('early_full_hc',2),('early_full_gdn',1)):
+        if native_record.get(key,default)!=record[key]:raise RuntimeError('Native/original capture geometry differs: '+key)
     native_files=json.loads((NATIVE/'activation-manifest.json').read_text())
     if len(native_files)!=1394:raise RuntimeError('Unexpected native activation count')
     for name,digest in native_files.items():
@@ -81,6 +86,7 @@ try:
          'HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1','TOKENIZERS_PARALLELISM':'false',
          'TORCH_EXTENSIONS_DIR':str(CACHE/'torch'),'TRITON_CACHE_DIR':str(CACHE/'triton'),'MAX_JOBS':'2'}
     argv=['python3','-B',str(CAP/'tools/tensorfold-v061/capture-original-forward.py'),'--adapter-root',str(CAP),'--source-root',str(BASE),'--model',str(MODEL),'--output',str(OUT),'--version',a.version]
+    if a.early_full:argv.append('--early-full')
     proof=OUT/'original';proof.mkdir()
     code=r.run(ROOT,CAP,proof,argv,mounts=mounts,env=env,gpu=True,budget_mib=112640,timeout=1800,lease_fd=fd,thermal_profile='fan-controller-firmware-margin-v1')
     record['arms'].append({'name':'original','exit_code':code});save('result.json',record)
@@ -97,7 +103,14 @@ try:
     record['all_native_fields_exact']=all(v['exact'] for v in record['native_comparison'].values())
     record['native_exact_fields']=sum(v['exact'] for v in record['native_comparison'].values())
     if a.version=='v0.3.6.3':
-        record['retained_original_comparison']={name:files[name]==digest for name,digest in prior_files.items()}
+        record['retained_original_comparison']={};record['retained_last_row_fields']=[]
+        for name,digest in prior_files.items():
+            actual=files[name]
+            if a.early_full and Path(name).name.startswith(tuple(f'hc-{i:03d}-' for i in range(2,8))):
+                fresh=(OUT/name).read_bytes();old_size=(PRIOR/name).stat().st_size
+                if len(fresh)!=64*old_size:raise RuntimeError('Expanded original HC capture shape differs')
+                actual=hashlib.sha256(fresh[-old_size:]).hexdigest();record['retained_last_row_fields'].append(name)
+            record['retained_original_comparison'][name]=actual==digest
         save('retained-original-comparison.json',record['retained_original_comparison'])
         record['all_retained_original_fields_exact']=all(record['retained_original_comparison'].values())
         if not record['all_retained_original_fields_exact']:raise RuntimeError('Fresh original capture differs from retained original values')

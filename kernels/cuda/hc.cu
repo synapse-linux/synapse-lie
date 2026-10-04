@@ -69,11 +69,11 @@ __global__ void writeback(lie_cuda_hc_writeback_args a,const unsigned *fault) {
 }
 template<bool GUARDED>
 __global__ void norm(const B *h,const float *pss,const float *scale,B *out,float *xs,
-                     unsigned dims,unsigned streams,float eps,const unsigned *guard) {
+                     unsigned dims,unsigned streams,float eps,float reciprocal_dims,const unsigned *guard) {
     if constexpr (GUARDED) { if (*guard) return; }
     unsigned row=blockIdx.x,j=blockIdx.y,t=threadIdx.x,e=j*256+t,ss=e/dims;size_t at=(size_t)row*streams*dims+e;
     __shared__ float inv;
-    if (!t) { float total=0;for (unsigned c=0;c<dims/256;++c) total+=pss[((size_t)row*(dims/256)+c)*streams+ss];inv=lie_hc_reduction::inverse_rms(total,dims,eps); }
+    if (!t) { float total=0;for (unsigned c=0;c<dims/256;++c) total+=pss[((size_t)row*(dims/256)+c)*streams+ss];inv=lie_hc_reduction::inverse_rms(total,reciprocal_dims,eps); }
     __syncthreads();float y=bf((__bfloat162float(h[at])*inv)*scale[e]);out[at]=__float2bfloat16_rn(y);
     float sum=sum32_leader(y);if (!(t%32)) xs[at/32]=sum;
 }
@@ -120,7 +120,7 @@ extern "C" lie_status lie_cuda_hc_writeback_guard_enqueue(const lie_cuda_hc_writ
     writeback<<<dim3(a->rows,a->dims/256),64,0,(cudaStream_t)a->stream>>>(*a,(const unsigned*)fault.data);return result(cudaGetLastError(),e);
 }
 extern "C" lie_status lie_cuda_hc_norm(const lie_cuda_hc_args *a,lie_error *e) {
-    norm<false><<<dim3(a->rows,a->dims*a->streams/256),256,0,(cudaStream_t)a->stream>>>(ptr<B>(a,LIE_HC_H),ptr<float>(a,LIE_HC_PSS),ptr<float>(a,LIE_HC_SCALE),ptr<B>(a,LIE_HC_NORMED),ptr<float>(a,LIE_HC_NORM_SUMS),a->dims,a->streams,a->epsilon,nullptr);
+    norm<false><<<dim3(a->rows,a->dims*a->streams/256),256,0,(cudaStream_t)a->stream>>>(ptr<B>(a,LIE_HC_H),ptr<float>(a,LIE_HC_PSS),ptr<float>(a,LIE_HC_SCALE),ptr<B>(a,LIE_HC_NORMED),ptr<float>(a,LIE_HC_NORM_SUMS),a->dims,a->streams,a->epsilon,1.f/(float)a->dims,nullptr);
     return result(cudaGetLastError(),e);
 }
 extern "C" lie_status lie_cuda_hc_act(const lie_cuda_hc_args *a,uint32_t parts,lie_error *e) {
@@ -133,7 +133,7 @@ extern "C" lie_status lie_cuda_hc_mix(const lie_cuda_hc_args *a,lie_error *e) {
 }
 
 extern "C" lie_status lie_cuda_hc_norm_guard(const lie_cuda_hc_args *a,lie_cuda_span guard,lie_error *e) {
-    norm<true><<<dim3(a->rows,a->dims*a->streams/256),256,0,(cudaStream_t)a->stream>>>(ptr<B>(a,LIE_HC_H),ptr<float>(a,LIE_HC_PSS),ptr<float>(a,LIE_HC_SCALE),ptr<B>(a,LIE_HC_NORMED),ptr<float>(a,LIE_HC_NORM_SUMS),a->dims,a->streams,a->epsilon,(const unsigned*)guard.data);
+    norm<true><<<dim3(a->rows,a->dims*a->streams/256),256,0,(cudaStream_t)a->stream>>>(ptr<B>(a,LIE_HC_H),ptr<float>(a,LIE_HC_PSS),ptr<float>(a,LIE_HC_SCALE),ptr<B>(a,LIE_HC_NORMED),ptr<float>(a,LIE_HC_NORM_SUMS),a->dims,a->streams,a->epsilon,1.f/(float)a->dims,(const unsigned*)guard.data);
     return result(cudaGetLastError(),e);
 }
 

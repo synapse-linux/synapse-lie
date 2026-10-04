@@ -1,20 +1,21 @@
 # synapse-lie — Local Inference Engine
 
-The native first DeltaNet/output projection now matches both complete original
-GPU paths. HC branch writeback follows the original single BF16 FMA and
-preserves exact H/PSS, with focused operators and CUDA sanitizers passing.
-The complete 48-layer diagnostic still differs, beginning with one normalized
-value in the second HC. C17 reactive ownership is preserved; numerical output
-and matched native performance remain open.
-See [complete-forward values and scope](docs/DGX-HC-BLEND.md).
+The native 48-layer text prefill now matches all captured comparable fields of
+both complete original GPU paths, including all248320 initial BF16 logits.
+HC RMS normalization now preserves the final original cubin's FP32 FMA;
+focused operators and CUDA sanitizers pass. Full256-output AR sequences still
+diverge from current v0.6.1 at the21st token. C17 reactive ownership is preserved;
+decode quality and matched native performance remain open.
+See [all values, retained failure and scope](docs/DGX-HC-NORM.md).
 
 The native first HC prefill now matches all11 retained original GPU fields
 bit for bit. Adjacent-four reductions and the original floating-point
 normalization instructions replace the preceding native arithmetic order.
 The native build and12 focused GPU arms pass, including three CUDA sanitizers.
 No inference host wait, allocation or thread is added; shared C17 reactive
-ownership remains unchanged. Complete48-layer numerical and native performance
-parity remain open. See [exactness, provenance and scope](docs/DGX-HC-ORDER.md).
+ownership remains unchanged. The later RMS correction closes the captured
+initial prefill; full decode and native performance remain open.
+See [first-HC exactness and provenance](docs/DGX-HC-ORDER.md).
 
 The complete TensorFold v0.6.1 recipe baseline is qualified, and its numerical
 conversion resumes against those controls. All814 original engine files and27 recipe files

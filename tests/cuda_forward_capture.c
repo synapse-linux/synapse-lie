@@ -9,8 +9,9 @@
 #include <cuda_runtime_api.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
-static unsigned hc_calls, ple_calls, gdn_calls;
+static unsigned hc_calls, ple_calls, gdn_calls, embedding_calls;
 static int snapshot(const char *kind,unsigned ordinal,const char *field,
                     const void *device,size_t row_bytes,unsigned rows,
                     unsigned all,void *stream,const char *dtype) {
@@ -30,7 +31,11 @@ static int snapshot(const char *kind,unsigned ordinal,const char *field,
 }
 lie_status __real_lie_cuda_hc_guard_enqueue(const lie_cuda_hc_args *,lie_cuda_span,lie_error *);
 lie_status __wrap_lie_cuda_hc_guard_enqueue(const lie_cuda_hc_args *a,lie_cuda_span g,lie_error *e) {
-    unsigned ordinal=hc_calls++,all=ordinal<2;
+    unsigned ordinal=hc_calls++;
+    unsigned decode=getenv("LIE_CAPTURE_FIRST_DECODE")!=NULL;
+    if(getenv("LIE_LOGITS_CAPTURE_POSITION") && (!decode || ordinal<97 || ordinal>=194))return __real_lie_cuda_hc_guard_enqueue(a,g,e);
+    if(decode)ordinal-=97;
+    unsigned all=ordinal<(getenv("LIE_CAPTURE_EARLY_FULL")?8u:2u);
     const lie_cuda_span *b=a->buffers;
     if(!snapshot("hc",ordinal,"h",b[LIE_HC_H].data,a->dims*a->streams*2,a->rows,all,a->stream,"bf16") ||
        !snapshot("hc",ordinal,"pss",b[LIE_HC_PSS].data,a->dims/256*a->streams*4,a->rows,all,a->stream,"f32"))return LIE_BACKEND_FAILED;
@@ -38,30 +43,44 @@ lie_status __wrap_lie_cuda_hc_guard_enqueue(const lie_cuda_hc_args *a,lie_cuda_s
     const unsigned fields[]={LIE_HC_NORMED,LIE_HC_NORM_SUMS,LIE_HC_DOWN,LIE_HC_ACT,LIE_HC_ACT_SUMS,LIE_HC_UP,LIE_HC_MIXED,LIE_HC_MIX_SUMS};
     const char *names[]={"normed","norm_sums","down","act","act_sums","up","mixed","mix_sums"};
     const unsigned sizes[]={a->dims*a->streams*2,a->dims*a->streams/32*4,(a->low+a->has_inject*a->streams)*2,a->low*2,a->low/32*4,a->dims*a->streams*2,a->dims*2,a->dims/32*4};
-    for(unsigned i=0;i<8;++i)if(!snapshot("hc",ordinal,names[i],b[fields[i]].data,sizes[i],a->rows,all,a->stream,i==1 || i==4 || i==7?"f32":"bf16"))return LIE_BACKEND_FAILED;
+    for(unsigned i=0;i<8;++i) {
+        /* Original fused decode does not compute these scratch fields. */
+        if(decode && (i==1 || i==2 || i==5))continue;
+        if(!snapshot("hc",ordinal,names[i],b[fields[i]].data,sizes[i],a->rows,all,a->stream,i==1 || i==4 || i==7?"f32":"bf16"))return LIE_BACKEND_FAILED;
+    }
     if(a->has_inject && !snapshot("hc",ordinal,"inject",b[LIE_HC_INJECT].data,a->streams*2,a->rows,all,a->stream,"bf16"))return LIE_BACKEND_FAILED;
     return r;
 }
 lie_status __real_lie_cuda_embedding_enqueue(const lie_cuda_embedding_args *,lie_error *);
 lie_status __wrap_lie_cuda_embedding_enqueue(const lie_cuda_embedding_args *a,lie_error *e) {
+    unsigned ordinal=embedding_calls++;
     lie_status r=__real_lie_cuda_embedding_enqueue(a,e);if(r!=LIE_OK)return r;
+    if(getenv("LIE_LOGITS_CAPTURE_POSITION") && (!getenv("LIE_CAPTURE_FIRST_DECODE") || ordinal!=1))return r;
     return snapshot("embedding",0,"h",a->output.data,a->dims*a->copies*2,a->rows,1,a->stream,"bf16")?r:LIE_BACKEND_FAILED;
 }
 lie_status __real_lie_cuda_ple_enqueue(const lie_cuda_ple_args *,lie_error *);
 lie_status __wrap_lie_cuda_ple_enqueue(const lie_cuda_ple_args *a,lie_error *e) {
     unsigned ordinal=ple_calls++;
+    if(getenv("LIE_LOGITS_CAPTURE_POSITION") && (!getenv("LIE_CAPTURE_FIRST_DECODE") || ordinal!=1))return __real_lie_cuda_ple_enqueue(a,e);
+    if(getenv("LIE_CAPTURE_FIRST_DECODE"))ordinal=0;
     if(!snapshot("ple",ordinal,"before",a->buffers[LIE_PLE_H].data,a->dims*a->streams*2,a->rows,ordinal==0,a->stream,"bf16"))return LIE_BACKEND_FAILED;
     lie_status r=__real_lie_cuda_ple_enqueue(a,e);if(r!=LIE_OK)return r;
     return snapshot("ple",ordinal,"after",a->buffers[LIE_PLE_OUT].data,a->dims*a->streams*2,a->rows,ordinal==0,a->stream,"bf16")?r:LIE_BACKEND_FAILED;
 }
 lie_status __real_lie_sampler_bf16(lie_sampler *,const uint16_t *,size_t,uint64_t,int32_t *,lie_error *);
 lie_status __wrap_lie_sampler_bf16(lie_sampler *s,const uint16_t *row,size_t n,uint64_t position,int32_t *token,lie_error *e) {
+    const char *selected=getenv("LIE_LOGITS_CAPTURE_POSITION");uint64_t target=64;
+    if(selected) {
+        char *end=NULL;unsigned long long value=strtoull(selected,&end,10);
+        if(!*selected || strspn(selected,"0123456789")!=strlen(selected) || !end || *end || value<64 || value>319)return LIE_INVALID;
+        target=value;
+        if(position!=target)return __real_lie_sampler_bf16(s,row,n,position,token,e);
+    }
     fprintf(stdout,"{\"event\":\"capture_counts\",\"hc\":%u,\"ple\":%u,\"gdn\":%u,\"position\":%llu,\"vocab\":%zu}\n",hc_calls,ple_calls,gdn_calls,(unsigned long long)position,n);
     fflush(stdout);
-    /* This diagnostic has a fixed64-token prompt and the recorded48-layer
-     * checkpoint. Its model has one PLE layer, rather than the earlier
-     * observer's incorrect expectation of four. */
-    if(position!=64 || n!=248320 || hc_calls!=97 || ple_calls!=1 || gdn_calls!=36)return LIE_BACKEND_FAILED;
+    /* The fixed64-token prompt performs one full forward per output. A selected
+     * decode position observes logits only; earlier calls remain unchanged. */
+    if(position!=target || n!=248320 || hc_calls!=(target-63)*97 || ple_calls!=target-63 || gdn_calls!=(target-63)*36)return LIE_BACKEND_FAILED;
     const char *root=getenv("LIE_ACTIVATIONS_DIR");if(!root)return LIE_INVALID;
     char path[1024];int z=snprintf(path,sizeof(path),"%s/logits.bf16",root);
     if(z<0 || (size_t)z>=sizeof(path))return LIE_INVALID;
@@ -72,12 +91,17 @@ lie_status __wrap_lie_sampler_bf16(lie_sampler *s,const uint16_t *row,size_t n,u
 
 lie_status __real_lie_cuda_gdn_guard_enqueue(const lie_cuda_gdn_args *,lie_cuda_span,lie_error *);
 lie_status __wrap_lie_cuda_gdn_guard_enqueue(const lie_cuda_gdn_args *a,lie_cuda_span guard,lie_error *e) {
-    unsigned ordinal=gdn_calls++,all=ordinal==0;
+    unsigned ordinal=gdn_calls++;
+    unsigned decode=getenv("LIE_CAPTURE_FIRST_DECODE")!=NULL;
+    if(getenv("LIE_LOGITS_CAPTURE_POSITION") && (!decode || ordinal<36 || ordinal>=72))return __real_lie_cuda_gdn_guard_enqueue(a,guard,e);
+    if(decode)ordinal-=36;
+    unsigned all=ordinal<(getenv("LIE_CAPTURE_EARLY_FULL")?3u:1u);
     lie_status r=__real_lie_cuda_gdn_guard_enqueue(a,guard,e);if(r!=LIE_OK)return r;
     const unsigned fields[]={LIE_GDN_PROJECTION,LIE_GDN_Q,LIE_GDN_K,LIE_GDN_V,LIE_GDN_G,LIE_GDN_BETA,LIE_GDN_Y,LIE_GDN_OUTPUT,LIE_GDN_SUMS};
     const char *names[]={"projection","q","k","v","g","beta","y","output","sums"};
     const unsigned sizes[]={((2*a->nk+2*a->nv)*128+2*a->nv)*2,a->nk*128*4,a->nk*128*4,a->nv*128*2,a->nv*4,a->nv*4,a->nv*128*2,a->nv*128*2,a->nv*4*4};
     for(unsigned i=0;i<9;++i) {
+        if(decode && i!=0 && i!=7 && i!=8)continue;
         if(!a->buffers[fields[i]].data)return LIE_INVALID;
         if(!snapshot("gdn",ordinal,names[i],a->buffers[fields[i]].data,sizes[i],a->rows,all,a->stream,i==1 || i==2 || i==4 || i==5 || i==8?"f32":"bf16"))return LIE_BACKEND_FAILED;
     }

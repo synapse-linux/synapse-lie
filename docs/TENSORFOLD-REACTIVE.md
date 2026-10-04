@@ -126,6 +126,12 @@ that every snapshot occurs during a numerical round.
 
 ## Conversion boundary
 
+The later [RMS FMA gate](DGX-HC-NORM.md) qualifies every captured initial
+native prefill field and all248320 initial logits. Full current-v0.6.1 sampled
+AR still differs at the21st output; decode numerical/performance acceptance
+remains open. These private CUDA corrections preserve the shared reactive
+contracts and add no inference thread, allocation or host wait.
+
 Original arithmetic, physical prompts, output IDs and full-window behavior are
 the acceptance controls for the native C17 driver. The retained native-forward
 diagnostic has already located an HC reduction-order mismatch on equal

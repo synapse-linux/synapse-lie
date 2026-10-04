@@ -53,9 +53,12 @@ remain historical results; [original GPU exactness](DGX-HC-ORDER.md) qualifies
 the subsequent arithmetic correction independently of throughput.
 
 Normalization sums those chunks in order for each stream, applies RMS and the
-scale, and stores BF16 plus32-element F32 group sums. Explicit div.full/epsilon
-addition/sqrt.approx/div.full instructions preserve the original compiled
-precision contract. Decode down uses explicit
+scale, and stores BF16 plus32-element F32 group sums. The launcher prepares the
+rounded F32 reciprocal of the checked dimension. Explicit FP32 FMA of total,
+reciprocal and epsilon, then sqrt.approx/div.full, preserves the final original
+cubin's contract. Its earlier PTX division/addition is fused during assembly;
+copying only that pre-optimization expression leaves a BF16 midpoint mismatch.
+Both standalone and fused down use this helper. Decode down uses explicit
 F32 `[parts,rows,low+injection*streams]` partials. The additive qmm partial API
 accepts powers of two up to 32 dividing K/32, validates the complete partial
 extent and borrows precomputed input sums. It does not perform the final slice
@@ -79,6 +82,11 @@ The [complete original-model fusion comparison](DGX-HC-FUSION.md) passes native
 exactness but establishes no throughput gain; performance acceptance remains open.
 An enqueue-only C interface and graph capture are useful integration primitives,
 but do not establish a reactive speedup or target throughput.
+
+The [equal-input RMS and complete-prefill gate](DGX-HC-NORM.md) qualifies this
+FMA correction against both original GPU paths, including initial logits.
+Full sampled decode remains a separate failed/open gate; no tolerance or
+uncomputed-scratch comparison is used to accept it.
 
 ## Qualification design
 

@@ -1,5 +1,11 @@
 # Experimental transitional execution ABI 2
 
+The [RMS FMA correction](DGX-HC-NORM.md) closes the captured initial native
+prefill while preserving HC ABI1, asynchronous execution ABI3, credit/demand,
+guards and borrowed-span retirement. The dimension reciprocal is a private
+kernel-launch argument, not a public layout change. No inference thread,
+allocation or host wait is added. Full decode/provider acceptance remains open.
+
 The [HC decode fusion](DGX-HC-FUSION.md) changes private dispatch/kernels only.
 HC ABI1, executor ABI2, complete borrowed intermediates, guard behavior,
 asynchronous completion and state/metrics contracts remain unchanged. Eligible

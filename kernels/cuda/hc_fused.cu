@@ -22,7 +22,7 @@ template<typename T> __device__ T *buffer(const lie_cuda_hc_args &a,unsigned i) 
 // The weights stay in the already owned 64-column B-fragment layout. Down
 // slices fit within one stream; every output follows the old MMA/FMA order.
 template<bool GUARDED> __global__ void __launch_bounds__(THREADS)
-fused_down(lie_cuda_hc_args a,unsigned parts,const unsigned *guard) {
+fused_down(lie_cuda_hc_args a,unsigned parts,float reciprocal_dims,const unsigned *guard) {
     if constexpr (GUARDED) { if (*guard) return; }
     using T=Stage<64>;
     __shared__ __align__(128) unsigned char stages[STAGES*T::BYTES];
@@ -35,7 +35,7 @@ fused_down(lie_cuda_hc_args a,unsigned parts,const unsigned *guard) {
         float total=0;
         if (tid<M) for (unsigned c=0;c<a.dims/256;++c)
             total+=buffer<float>(a,LIE_HC_PSS)[((size_t)tid*(a.dims/256)+c)*a.streams+st];
-        inv[tid]=tid<M?lie_hc_reduction::inverse_rms(total,a.dims,a.epsilon):0.f;
+        inv[tid]=tid<M?lie_hc_reduction::inverse_rms(total,reciprocal_dims,a.epsilon):0.f;
     }
     __syncthreads();
     auto load=[&](int stage,int g) {
@@ -182,11 +182,11 @@ lie_status result(cudaError_t r,lie_error *e) {
 }
 }
 extern "C" lie_status lie_cuda_hc_norm_down(const lie_cuda_hc_args *a,uint32_t parts,lie_error *e) {
-    fused_down<false><<<dim3((a->low+a->has_inject*a->streams+63)/64,1,parts),THREADS,0,(cudaStream_t)a->stream>>>(*a,parts,nullptr);
+    fused_down<false><<<dim3((a->low+a->has_inject*a->streams+63)/64,1,parts),THREADS,0,(cudaStream_t)a->stream>>>(*a,parts,1.f/(float)a->dims,nullptr);
     return result(cudaGetLastError(),e);
 }
 extern "C" lie_status lie_cuda_hc_norm_down_guard(const lie_cuda_hc_args *a,uint32_t parts,lie_cuda_span guard,lie_error *e) {
-    fused_down<true><<<dim3((a->low+a->has_inject*a->streams+63)/64,1,parts),THREADS,0,(cudaStream_t)a->stream>>>(*a,parts,(const unsigned*)guard.data);
+    fused_down<true><<<dim3((a->low+a->has_inject*a->streams+63)/64,1,parts),THREADS,0,(cudaStream_t)a->stream>>>(*a,parts,1.f/(float)a->dims,(const unsigned*)guard.data);
     return result(cudaGetLastError(),e);
 }
 extern "C" lie_status lie_cuda_hc_up_mix(const lie_cuda_hc_args *a,lie_error *e) {

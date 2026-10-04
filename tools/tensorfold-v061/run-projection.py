@@ -54,7 +54,7 @@ try:
     if previous['exit_code']:raise RuntimeError('Original GPU capture did not complete')
     files=json.loads((PRIOR/'activation-manifest.json').read_text())
     record['capture_files_verified']={}
-    for name in ('hc-000-h.bf16','hc-000-inject.bf16','hc-001-h.bf16','hc-001-pss.f32','gdn-000-output.bf16','gdn-000-sums.f32'):
+    for name in ('hc-000-h.bf16','hc-000-inject.bf16','hc-001-h.bf16','hc-001-pss.f32','hc-001-normed.bf16','hc-001-norm_sums.f32','gdn-000-output.bf16','gdn-000-sums.f32'):
         name='original-activations/'+name
         actual=hashlib.sha256((PRIOR/name).read_bytes()).hexdigest()
         if actual!=files[name]:raise RuntimeError('Original GPU capture changed: '+name)
@@ -100,6 +100,12 @@ try:
     for suffix,width in (('h.bf16',2),('pss.f32',4)):
         record['capture_comparison']['reference-'+suffix]=compare(original/('prefill-'+suffix),native/('reference-'+suffix),width)
         record['capture_comparison']['original-retained-'+suffix]=compare(PRIOR/'original-activations'/('hc-001-'+suffix),original/('prefill-'+suffix),width)
+    for name,width in (('norm-scale.f32',4),('norm-output.bf16',2),('norm-sums.f32',4)):
+        record['capture_comparison'][name]=compare(original/name,native/name,width)
+    for expected,actual,width in (('hc-001-normed.bf16','norm-output.bf16',2),('hc-001-norm_sums.f32','norm-sums.f32',4)):
+        result=compare(PRIOR/'original-activations'/expected,original/actual,width)
+        record['capture_comparison']['original-retained-'+actual]=result
+        if not result['exact']:raise RuntimeError('Isolated original norm differs from full capture')
     record['isolated_original_reproduces_full_capture']=all(record['capture_comparison']['original-retained-'+suffix]['exact'] for suffix in ('h.bf16','pss.f32'))
     if not record['isolated_original_reproduces_full_capture']:raise RuntimeError('Isolated original differs from full original capture')
     for path in native.glob('*'):

@@ -14,6 +14,7 @@ import time
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--capsule',required=True)
 p.add_argument('--attempt',required=True)
+p.add_argument('--early-full',action='store_true',help='Capture every row of the first eight HCs and first three DeltaNet stages')
 a=p.parse_args()
 for name in (a.capsule,a.attempt):
     if not name or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-.' for c in name) or name in ('.','..'):
@@ -37,10 +38,15 @@ def save(name,value):
 
 def compare(expected,actual):
     left,right=expected.read_bytes(),actual.read_bytes()
+    expanded=a.early_full and actual.name.startswith(tuple(f'hc-{i:03d}-' for i in range(2,8)))
+    if expanded:
+        if len(right)!=64*len(left):raise RuntimeError('Expanded early HC capture shape differs')
+        right=right[-len(left):]
     if len(left)!=len(right):return {'expected_bytes':len(left),'actual_bytes':len(right),'same_shape':False,'exact':False}
     width=2 if expected.suffix=='.bf16' else 4
     exact=sum(left[i:i+width]==right[i:i+width] for i in range(0,len(left),width))
     result={'bytes':len(left),'elements':len(left)//width,'same_shape':True,'exact_elements':exact,'exact':left==right}
+    if expanded:result.update(captured_rows=64,compared_rows=1,selection='last-row')
     if left!=right:
         if width==2:
             decode=lambda data:[struct.unpack('<f',struct.pack('<I',v[0]<<16))[0] for v in struct.iter_unpack('<H',data)]
@@ -59,6 +65,8 @@ fd=os.open(ROOT/'coordination/gpu.lock',os.O_RDWR|os.O_NOFOLLOW)
 record={'started_ns':time.time_ns(),'supervisor':o.identity(os.getpid()),'capsule':str(CAP),
         'scope':'Complete native48-layer,64-token prefill with read-only GPU activation observers against retained historical original GPU capture; no CPU model forward, v0.6.1 whole-model parity or performance qualification',
         'exit_code':125,'errors':[],'arms':[]}
+record['early_full_hc']=8 if a.early_full else 2
+record['early_full_gdn']=3 if a.early_full else 1
 before=None
 try:
     fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -97,6 +105,7 @@ try:
     if code:raise RuntimeError('Native forward build failed')
     destination=OUT/'native-activations';destination.mkdir()
     env['LIE_ACTIVATIONS_DIR']=str(destination)
+    if a.early_full:env['LIE_CAPTURE_EARLY_FULL']='1'
     argv=[str(b/'test-cuda-forward-capture'),'--model',str(MODEL),'--tokens',str(OUT/'prose.tokens'),'--output',str(OUT/'native.jsonl'),'--context','262144','--chunk','2048','--output-tokens','1','--concurrency','1','--kv-bits','8','--io-workers','16','--memory-budget-mib','112640','--temperature','1','--top-k','20','--top-p','.95','--seed','1234','--sampling','host']
     proof=OUT/'native';proof.mkdir()
     code=r.run(ROOT,CAP,proof,argv,mounts=mounts,env=env,gpu=True,budget_mib=112640,timeout=1800,lease_fd=fd,thermal_profile='fan-controller-firmware-margin-v1')

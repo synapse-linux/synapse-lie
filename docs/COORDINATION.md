@@ -1,5 +1,27 @@
 # DS4 / synapse-lie coordination
 
+## Native RMS/prefill and first-decode diagnostics — 2026-10-04
+
+Dedicated .158 reacquires the unchanged persistent lease device66306/inode35395086
+for all current builds, original/native GPU arms, artifact inspection and
+collection. Models remain read-only, sources/builds/cache/evidence persistent.
+Equal-input RMS, focused operators and three CUDA sanitizers pass; the complete
+captured64-token initial prefill matches both originals. The256-output campaign
+retains quality-controller125 with both numerical arms0. Selected logits and
+first-decode observers retain numerical drift explicitly, without performance
+acceptance or changing the original numerical implementation.
+
+The main collection verifies4475 files,426 absent identities and12 capsules;
+independent postflight checks427 including the collector. GPU/ACPI peaks62/69.6 C,
+minimum firmware margin22 C, no violations. The first-decode follow-up separately
+collects1910 files,168 absent identities and seven capsules; independent
+postflight checks169 including its collector. Both archives and every extracted
+hash verify locally. Each completed postflight confirms GPU free, lease
+available, stopped reference configuration/image/mounts preserved and recorded
+native artifact hashes. No reference restart, foreign signal, installation,
+tuning, deployment or .155/.157 GPU action occurs.
+[RMS, parity failure and first-decode receipts](DGX-HC-NORM.md).
+
 ## Native branch FMA and whole-forward diagnostic — 2026-10-04
 
 Dedicated .158 verifies source capsules90b377b4b2a0be67/d4eefc3f87f78135,

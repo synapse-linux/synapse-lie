@@ -1,5 +1,9 @@
 # Native HC branch blending and complete-forward diagnosis
 
+The subsequent [RMS FMA checkpoint](DGX-HC-NORM.md) closes every captured
+initial prefill difference. The values below retain this earlier branch-only
+campaign; full sampled decode and native performance remain open.
+
 The native first DeltaNet and its output projection now match the original GPU
 path exactly. HC writeback now preserves the original **single BF16 FMA**;
 the next HC receives identical H and PSS. The complete 48-layer diagnostic
