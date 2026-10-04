@@ -1,5 +1,15 @@
 # Provenance and dependency boundaries
 
+The independent [HC prefill upmix candidate](../docs/DGX-PREFILL-UPMIX.md)
+translates modern v0.6.1 `hc_upmix.py` at17c73e189f5e6a5304cda7ea37f086f9c49b4788
+under its Apache-2.0 license, with numerical staging/MMA helpers from the earlier
+MIT import at191188075bca56a7c71074a79375eb4c1cb22e1c. Its CUDA source therefore
+uses `MIT AND Apache-2.0` and retains both provenance/notice references. The
+checked C17 ABI/contract, first-party fixtures/controllers/collector and archive
+verifier are MIT. Complete original source imports, manifests and their own
+licenses remain unchanged. The standalone qualification does not activate
+the candidate in the model or establish complete conversion/performance.
+
 The [RMS FMA correction](../docs/DGX-HC-NORM.md) likewise preserves the audited
 historical MIT engine's final compiler instruction, with existing contributor
 notices in native HC files. Modern cubin inspection is corroboration of

@@ -1,0 +1,165 @@
+{
+  "started_ns": 1791114457993703157,
+  "supervisor": {
+    "pid": 2429213,
+    "start_ticks": 81100675,
+    "group": 2429212,
+    "parent": 2429212,
+    "state": "R"
+  },
+  "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/e9b64519004f7140",
+  "scope": "Original self-check and equal-input C/CUDA prefill HC primitive only; no model forward or full-engine acceptance",
+  "production_model_selection": false,
+  "production_files_changed": 0,
+  "exit_code": 0,
+  "errors": [],
+  "arms": [
+    {
+      "name": "build",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import json,subprocess,sys\nfrom pathlib import Path\ncap=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/e9b64519004f7140');source=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-router-qualification-r1/source');build=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-prefill-upmix-qualification-r1')\ncommon=['-O3','-g','-Wall','-Wextra','-Wpedantic','-Werror','-std=c17','-UNDEBUG','-D_POSIX_C_SOURCE=200809L',\n        '-I'+str(cap/'include'),'-I'+str(source/'include'),'-I/usr/local/cuda/include']\ncommands=[['cc',*common,'-fPIC','-c',str(cap/'src/cuda_hc_prefill_contract.c'),'-o',str(build/'contract.o')],\n          ['nvcc','-O3','--fmad=false','-std=c++17','-arch=sm_121','-lineinfo','-Xptxas=-v','-Xcompiler=-fPIC',\n           '-I'+str(cap/'include'),'-I'+str(source/'include'),'-I'+str(source/'kernels/cuda'),'-c',\n           str(cap/'kernels/cuda/hc_prefill_upmix.cu'),'-o',str(build/'upmix.o')],\n          ['nvcc','--shared','--cudart=shared',str(build/'contract.o'),str(build/'upmix.o'),'-o',str(build/'libhc-prefill-upmix.so')]]\nfor sanitized in (False,True):\n    flags=['-fsanitize=address,undefined','-fno-omit-frame-pointer'] if sanitized else []\n    suffix='asan' if sanitized else 'ordinary'\n    commands.append(['cc',*common,*flags,str(cap/'src/cuda_hc_prefill_contract.c'),\n                     str(cap/'tests/test_hc_prefill_upmix_contract.c'),'-o',str(build/('contract-'+suffix))])\n    commands.append(['cc',*common,*flags,str(cap/'tests/cuda_hc_prefill_upmix_equal_input.c'),\n                     '-L'+str(build),'-lhc-prefill-upmix','-L/usr/local/cuda/lib64','-lcudart',\n                     '-Wl,-rpath,'+str(build),'-Wl,-rpath,/usr/local/cuda/lib64','-o',str(build/('equal-input-'+suffix))])\nfor argv in commands:\n    code=subprocess.run(argv).returncode;print(json.dumps({'argv':argv,'exit_code':code}),flush=True)\n    if code:sys.exit(code)\n"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "cpu-contract-ordinary",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-prefill-upmix-qualification-r1/contract-ordinary"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "cpu-contract-asan",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-prefill-upmix-qualification-r1/contract-asan"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "original-selfcheck",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/e9b64519004f7140/tools/tensorfold-v061/probe-prefill-upmix.py",
+        "--original-root",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+        "--library",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-prefill-upmix-qualification-r1/libhc-prefill-upmix.so",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-prefill-upmix-qualification-r1/original-fixtures"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-ordinary",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-prefill-upmix-qualification-r1/equal-input-ordinary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-prefill-upmix-qualification-r1/original-fixtures"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-asan",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-prefill-upmix-qualification-r1/equal-input-asan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-prefill-upmix-qualification-r1/original-fixtures"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-memcheck",
+      "argv": [
+        "compute-sanitizer",
+        "--tool",
+        "memcheck",
+        "--error-exitcode",
+        "99",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-prefill-upmix-qualification-r1/equal-input-ordinary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-prefill-upmix-qualification-r1/original-fixtures"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-initcheck",
+      "argv": [
+        "compute-sanitizer",
+        "--tool",
+        "initcheck",
+        "--error-exitcode",
+        "99",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-prefill-upmix-qualification-r1/equal-input-ordinary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-prefill-upmix-qualification-r1/original-fixtures"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-racecheck",
+      "argv": [
+        "compute-sanitizer",
+        "--tool",
+        "racecheck",
+        "--error-exitcode",
+        "99",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-prefill-upmix-qualification-r1/equal-input-ordinary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-prefill-upmix-qualification-r1/original-fixtures"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-synccheck",
+      "argv": [
+        "compute-sanitizer",
+        "--tool",
+        "synccheck",
+        "--error-exitcode",
+        "99",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-prefill-upmix-qualification-r1/equal-input-ordinary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-prefill-upmix-qualification-r1/original-fixtures"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "source_files_verified": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/e9b64519004f7140": 7,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba": 849,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-router-qualification-r1/source": 391
+  },
+  "qualified_artifacts_sha256": {
+    "synapse-lie-bench": "63298ec25a50ee80f90205023fe075eaaf8ac48405aff1e7378792ad5a1c5b00",
+    "test-cuda-forward-capture": "91bce9bf429726f919435f15cedef96330f58f2293dd745d2da71977ef3403ab",
+    "test-cuda-layer-guards": "695f4948684daf8b82ee15915e5cf2a2251db4db740841218dfdfdafb170e1be",
+    "test-cuda-qsa-score": "4c9cd58900e252763d146d25305a73ed01201b607154b2ac4c7b27d9f83cab35",
+    "test-cuda-moe": "6ce1dfc0566cc9d66acd7931a42278820b7a2739388c1a996461f29491710d6d"
+  },
+  "compiled_source_manifest_sha256": "1663cc1d78742d4e42d09f1815adb011d51d9f80bd577b11d6338a09df4c958e",
+  "free_disk_bytes_before": 2471907467264,
+  "candidate_artifacts_sha256": {
+    "equal-input-ordinary": "03db3b4e4da9742ff7137982f895c2537f82c8f05f26d7b80caa03539bcb8cae",
+    "equal-input-asan": "8a2455adc5f1bdf649fa3747c38340c32882e759d9d8b6c8a2c174eed65b7566",
+    "upmix.o": "b12aa2298029ac8899ce8ec776d31911c9fedddda39c7bf53222efe7c7baf705",
+    "libhc-prefill-upmix.so": "cf87727a144a3c790c1a2615faa60e64b62414bd895adc479a5d770196226205",
+    "contract.o": "ebae4620a082c0e5a39e35cf442cd1fe1fb4d68258004575803fcaefcc354ff8",
+    "contract-ordinary": "01ba020327e7c83b3a8fa75d3428c17239604ffd60073205925d22fcd78fe434",
+    "contract-asan": "6dda924994d87b5af7eb2d7d23584069ed983e2f33104d8e231f1908e103e839"
+  },
+  "primitive_fields_compared": 30,
+  "primitive_fields_exact": 30,
+  "original_selfcheck_passed": true,
+  "fixture_files_verified": 66,
+  "fixtures_sha256": "9f7c511260fccdefa2c0cd44a25c5e9a37ea57f6f5f2f2d59463925c864bbdaf",
+  "all_fields_exact": true,
+  "all_guards_passed": true,
+  "sources_and_artifacts_preserved": true,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "ended_ns": 1791114494687685653
+}

@@ -1,0 +1,112 @@
+{
+  "cases": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/dgx-parity-remote.py",
+        "upload",
+        "--source",
+        "../outside.py",
+        "--output",
+        "evidence/native-prefill-upmix-local-r1/rejected-0"
+      ],
+      "exit_code": 2,
+      "passed": true
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/dgx-parity-remote.py",
+        "upload",
+        "--source",
+        "CMakeLists.txt",
+        "--output",
+        "evidence/native-prefill-upmix-local-r1/rejected-1"
+      ],
+      "exit_code": 2,
+      "passed": true
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/dgx-parity-remote.py",
+        "launch",
+        "--capsule",
+        "eac7166e7f21d30d",
+        "--attempt",
+        "trial",
+        "--controller",
+        "unknown.py",
+        "--output",
+        "evidence/native-prefill-upmix-local-r1/rejected-2"
+      ],
+      "exit_code": 2,
+      "passed": true
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/dgx-parity-remote.py",
+        "read",
+        "--attempt",
+        "../outside",
+        "--output",
+        "evidence/native-prefill-upmix-local-r1/rejected-3"
+      ],
+      "exit_code": 2,
+      "passed": true
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/dgx-parity-remote.py",
+        "read",
+        "--attempt",
+        "native-prefill-upmix-qualification-r1",
+        "--output",
+        "/tmp/unsupported"
+      ],
+      "exit_code": 2,
+      "passed": true
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/dgx-parity-remote.py",
+        "launch",
+        "--capsule",
+        "e9b64519004f7140",
+        "--attempt",
+        "trial",
+        "--controller",
+        "run-prefill-upmix-qualification.py",
+        "--postflight",
+        "--output",
+        "evidence/native-prefill-upmix-local-r1/rejected-5"
+      ],
+      "exit_code": 2,
+      "passed": true
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/dgx-parity-remote.py",
+        "upload",
+        "--output",
+        "evidence/native-prefill-upmix-local-r1/rejected-6"
+      ],
+      "exit_code": 2,
+      "passed": true
+    }
+  ],
+  "controller_allowlists_equal": true,
+  "postflight_collectors_only": true,
+  "exit_code": 0
+}

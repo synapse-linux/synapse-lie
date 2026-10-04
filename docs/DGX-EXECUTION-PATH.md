@@ -119,6 +119,13 @@ GPU and lease are free. No installation, tuning, foreign signal or publication.
 
 ## Acceptance order
 
+The [HC prefill upmix candidate](DGX-PREFILL-UPMIX.md) now passes the actual
+original self-check and all30 primitive output fields, with CPU/CUDA sanitizer
+coverage. The native model still selects its preceding separate projection/mix
+path: tiled loading, model self-check/fallback and production intermediate
+contract are not integrated. This closes a primitive gate, not the original
+model dispatch gap or performance acceptance.
+
 Preserve the actual original branch for the fixed model, device and workload:
 operator sequence, row/shape policy, reduction and rounding order, layout,
 fusion eligibility, state publication, staging, prefetch and buffer lifetime.
@@ -147,7 +154,7 @@ conversion is established by equal IDs or by this static audit.
 Regenerate the audit without initializing a model or CUDA:
 
 ```sh
-python3 -B tools/tensorfold-execution-audit.py \
+python3 -B tools/tensorfold-execution-audit.py --prefill-upmix \
   --output docs/benchmarks/2026-10-04/dgx-execution-path/source-audit.json
 ```
 

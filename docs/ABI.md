@@ -613,3 +613,21 @@ read existing owner-thread state loans only after completion or at equivalent
 linear-layer input frontiers. No ABI, production lifetime, bank-publication,
 reactive scheduling or metric contract changes. Diagnostic waits are excluded
 from performance evidence; final original pending recurrent state is excluded.
+
+## Independent HC prefill candidate
+
+`lie_cuda_hc_prefill_upmix_args` ABI1 explicitly borrows original tiled U32
+words `[wide/64,low/32,64,4]` and group-major BF16 scales/biases. Metadata-only
+C17 layout/validation rejects invalid shapes, insufficient capacity, pointer
+overflow, overlap, missing nondefault stream and overlapping immutable U32
+guard before enqueue. `store_up=0` requires an empty UP span; `store_up=1`
+writes every BF16 projection. Mixed BF16 and F32 group32 sums are always outputs.
+
+Enqueue never allocates, synchronizes, resets status or dereferences device
+memory on the host. Nonzero upstream guard suppresses every operand read/output
+write. One current-device owner keeps borrowed buffers/stream alive until
+completion or drain, including failed enqueue. Capability/shape eligibility,
+once-per-owner self-check and released fallback belong to model integration,
+which is not enabled. The existing HC ABI keeps its intermediate-validity
+promise; reactive state publication, ownership and metrics contracts are
+unchanged. [Exact qualification scope](DGX-PREFILL-UPMIX.md).

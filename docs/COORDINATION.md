@@ -1,5 +1,20 @@
 # DS4 / synapse-lie coordination
 
+## Original HC prefill primitive — 2026-10-04
+
+The existing dedicated .158 lease device66306/inode35395086 is acquired afresh
+for all ten build/CPU/original/C CUDA/sanitizer arms and both collection checks.
+Capsulee9b64519004f7140 contains seven explicit source files; original849 and
+qualified native391 sources/five production artifacts remain unchanged. All
+qualification/collection/postflight exits0. The independent archive preserves
+66 raw fixtures and110 members, checks41/42 retired identities and verifies
+transport/all members locally. Monitor GPU/ACPI peaks52/77.8 C, no violations.
+Reference STOP/full configuration/image/mounts preserved; GPU and lease are
+free. The approved stable helper is reused without new manual confirmations.
+No .157 mutation, foreign signal, installation, tuning, model hash/conversion,
+HTTP restart or publication. This primitive is not selected by the model.
+[Scope and evidence](DGX-PREFILL-UPMIX.md).
+
 ## Full logits/state diagnostics — 2026-10-04
 
 Dedicated .158 retains exclusive persistent lease device66306/inode35395086.

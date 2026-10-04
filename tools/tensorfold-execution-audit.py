@@ -16,7 +16,9 @@ def main():
     parser.add_argument('--qsa64', action='store_true', help='Audit the qualified QSA64 restoration and actual128K numerical failure gate')
     parser.add_argument('--router', action='store_true', help='Audit the subsequent original router rounding and actual4K recapture')
     parser.add_argument('--state-logits', action='store_true', help='Audit full256 logits and equivalent128K state frontiers after router restoration')
+    parser.add_argument('--prefill-upmix', action='store_true', help='Also audit the independently qualified dormant prefill HC primitive and its explicit CMake additions')
     args = parser.parse_args()
+    args.state_logits = args.state_logits or args.prefill_upmix
     args.router = args.router or args.state_logits
     args.qsa64 = args.qsa64 or args.router
     root = Path(__file__).resolve().parents[1]
@@ -43,9 +45,35 @@ def main():
         qualified['kernels/cuda/moe.cu'] = source['manifest']['kernels/cuda/moe.cu']
     runtime = [name for name in qualified if name.startswith(('src/', 'include/', 'kernels/'))
                or name in ('CMakeLists.txt', 'tools/cuda-bench.c')]
+    reconstructed_build_files = []
     for name in runtime:
         if digest(root / name) != qualified[name]:
-            raise RuntimeError('Qualified native runtime differs: ' + name)
+            if not args.prefill_upmix or name != 'CMakeLists.txt':
+                raise RuntimeError('Qualified native runtime differs: ' + name)
+            # Accept only these exact additive, unlinked candidate targets.
+            # Reconstruct and hash the entire preceding qualified build file;
+            # this is not a wildcard exemption for source/build differences.
+            additions = (
+                'add_library(lie_cuda_hc_prefill_contract STATIC src/cuda_hc_prefill_contract.c)\n'
+                'target_include_directories(lie_cuda_hc_prefill_contract PUBLIC include)\n',
+                '  # Independently qualified candidate; the model executor does not select it.\n'
+                '  add_library(lie_cuda_hc_prefill_candidate STATIC kernels/cuda/hc_prefill_upmix.cu)\n'
+                '  set_target_properties(lie_cuda_hc_prefill_candidate PROPERTIES CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED YES CUDA_ARCHITECTURES 121)\n'
+                '  target_compile_options(lie_cuda_hc_prefill_candidate PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-O3;--fmad=false>)\n'
+                '  target_include_directories(lie_cuda_hc_prefill_candidate PRIVATE include kernels/cuda)\n'
+                '  target_link_libraries(lie_cuda_hc_prefill_candidate PUBLIC lie_cuda_hc_prefill_contract CUDA::cudart)\n',
+                '  add_executable(test-hc-prefill-upmix-contract tests/test_hc_prefill_upmix_contract.c)\n'
+                '  target_link_libraries(test-hc-prefill-upmix-contract PRIVATE lie_cuda_hc_prefill_contract)\n'
+                '  add_test(NAME hc-prefill-upmix-contract-cpu COMMAND test-hc-prefill-upmix-contract)\n',
+            )
+            text = (root / name).read_text()
+            for addition in additions:
+                if text.count(addition) != 1:
+                    raise RuntimeError('Exact isolated candidate build additions differ')
+                text = text.replace(addition, '', 1)
+            if hashlib.sha256(text.encode()).hexdigest() != qualified[name]:
+                raise RuntimeError('Preceding production build reconstruction differs')
+            reconstructed_build_files.append(name)
     evidence = root / ('evidence/native-qsa-layout-collection-r2/raw' if args.qsa64 else 'evidence/native-qmm-policy-collection-r1/raw')
     current_gates = {}
     if args.qsa64:
@@ -138,6 +166,58 @@ def main():
                              pending_last_original_recurrent_candidate_excluded=True)
     controls = {}
     receipt_hashes = {}
+    if args.prefill_upmix:
+        candidate_root = root / 'docs/benchmarks/2026-10-04/dgx-prefill-upmix'
+        bindings = json.loads((candidate_root / 'receipt-bindings.json').read_text())
+        if bindings['exit_code']:
+            raise RuntimeError('Prefill primitive receipt bindings were not verified')
+        for name, expected in bindings['files_sha256'].items():
+            if digest(candidate_root / name) != expected:
+                raise RuntimeError('Prefill primitive receipt changed: ' + name)
+        candidate = json.loads((candidate_root / 'qualification.json').read_text())
+        inputs = json.loads((candidate_root / 'primitive.json').read_text())
+        source = json.loads((candidate_root / 'source.json').read_text())
+        if candidate['exit_code'] or len(candidate['arms']) != 10 or any(v['exit_code'] for v in candidate['arms']):
+            raise RuntimeError('Prefill primitive CPU/GPU qualification differs')
+        if candidate['production_files_changed'] or candidate['production_model_selection'] or len(source['manifest']) != 7:
+            raise RuntimeError('Independent candidate boundary differs')
+        if candidate['source_files_verified'].get(candidate['capsule']) != 7 or not candidate['capsule'].endswith('/' + source['capsule']):
+            raise RuntimeError('Primitive source capsule binding differs')
+        for name, expected in source['manifest'].items():
+            if digest(root / name) != expected:
+                raise RuntimeError('Qualified candidate source differs: ' + name)
+        if candidate['qualified_artifacts_sha256'] != router_gate['artifacts_sha256'] or candidate['compiled_source_manifest_sha256'] != router_gate['compiled_source_manifest_sha256']:
+            raise RuntimeError('Preceding model artifact binding differs')
+        if inputs['exit_code'] or inputs['cases_count'] != 12 or inputs['guards_count'] != 24 or len(inputs['fixture_manifest']) != 66:
+            raise RuntimeError('Primitive original fixture coverage differs')
+        if not inputs['original_unchanged_selfcheck_passed'] or not inputs['native_original_selfcheck_passed'] or inputs['tolerance'] != 0:
+            raise RuntimeError('Unchanged original self-check differs')
+        expected_cases = {(rows, store) for rows in (17, 32, 511, 512, 513, 2048) for store in (True, False)}
+        if {(case['rows'], case['store_up']) for case in inputs['cases']} != expected_cases:
+            raise RuntimeError('Primitive row/mode coverage differs')
+        count = 0
+        for case in inputs['cases']:
+            if (case['dims'], case['streams'], case['low']) != (2560, 4, 320) or not case['input_bytes_preserved'] or not case['exact']:
+                raise RuntimeError('Primitive input ownership or model geometry differs')
+            if set(case['fields']) != ({'mixed', 'sums', 'up'} if case['store_up'] else {'mixed', 'sums'}):
+                raise RuntimeError('Primitive output coverage differs')
+            for row in case['fields'].values():
+                if not row['exact'] or row['original_sha256'] != row['native_sha256']:
+                    raise RuntimeError('Primitive exact bytes differ')
+                count += 1
+        if count != 30 or candidate['primitive_fields_exact'] != count or any(not row['passed'] for row in inputs['guards']):
+            raise RuntimeError('Primitive field/guard gate differs')
+        archive = [json.loads((candidate_root / name).read_text()) for name in ('collection.json', 'postflight.json', 'download.json', 'members.json')]
+        if any(v['exit_code'] for v in archive) or len({v['archive_sha256'] for v in archive}) != 1:
+            raise RuntimeError('Primitive archive verification differs')
+        collection, postflight, _, members = archive
+        if collection['files_verified'] != members['members_verified'] or collection['fixture_files_verified'] != 66 or postflight['owned_identities_absent'] != collection['owned_identities_absent'] + 1:
+            raise RuntimeError('Primitive archival coverage or retirement differs')
+        if postflight['qualified_artifacts_sha256'] != candidate['qualified_artifacts_sha256'] or not postflight['gpu_free'] or not postflight['reference_configuration_preserved']:
+            raise RuntimeError('Primitive artifact/reference postflight differs')
+        current_gates.update(prefill_upmix_primitive_fields_exact=count, prefill_upmix_original_selfcheck_passed=True,
+                             prefill_upmix_model_selected=False, prefill_upmix_performance_measured=False)
+        receipt_hashes.update({str(path.relative_to(root)): digest(path) for path in candidate_root.glob('*.json') if path.name != 'execution-audit.json'})
     if args.state_logits:
         receipt_hashes.update({str(path.relative_to(root)): digest(path) for path in state_root.glob('*.json') if path.name != 'execution-audit.json'})
     for workload in ('prose', '128k'):
@@ -232,6 +312,8 @@ def main():
         'native_compiled_source_files_unchanged': len(runtime) - int(args.router),
         'native_compiled_source_files_verified': len(runtime),
         'native_diagnostic_production_files_unchanged_after_router': len(runtime) if args.state_logits else None,
+        'preceding_build_files_verified_by_exact_addition_removal': reconstructed_build_files,
+        'independent_prefill_upmix_source_files_verified': 7 if args.prefill_upmix else 0,
         'runtime_changes_since_qsa64': ['kernels/cuda/moe.cu'] if args.router else [],
         'controls': controls, 'receipt_sha256': receipt_hashes,
         'native_qualification': 'qsa64-router' if args.router else 'qsa64' if args.qsa64 else 'preceding-qmm',

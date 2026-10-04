@@ -1,5 +1,24 @@
 # Isolated OpenAI reactive API increment
 
+## Original HC prefill upmix primitive — 2026-10-04
+
+The separate C17/CUDA candidate reproduces the original tiled32×128/eight-warp
+BF16 weight-FMA/ordered-MMA and stream mix. Actual unchanged original self-check
+and six row shapes17/32/511/512/513/2048, with/without UP writes, match all30
+output fields byte-for-byte. All ten leased build/CPU/original/C GPU/sanitizer
+arms/controller exit0; native ASan/UBSan uses LeakSanitizer. Nonzero guard tests
+protect uninitialized operands and leave outputs/status unchanged. Local three
+ordinary/three ASan CTest cases pass; seven helper boundary refusals pass.
+
+All66 raw input/output witnesses and110 archive members verify locally, with
+41/42 retired identities, persistent original849/native391 source and five
+production artifacts unchanged. Reference STOP/full configuration preserved,
+GPU/lease free. CMake adds only an independent, unlinked candidate and fixture;
+the full audit explicitly verifies these additions and the preceding build hash.
+Tiled weight loading and original owner eligibility/self-check/fallback are the
+next integration steps. No model selection, new performance result or complete
+execution acceptance is claimed. [Scope and complete evidence](DGX-PREFILL-UPMIX.md).
+
 ## Full256 logits and equivalent128K states — 2026-10-04
 
 All548 observed fields match byte-for-byte:146 committed prefill state fields,
