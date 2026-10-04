@@ -1,0 +1,409 @@
+{
+  "schema": 1,
+  "scope": "Read-only source and upstream issue assessment",
+  "inspected_utc": "2026-10-04T22:32:21.405700+00:00",
+  "source_capture": "evidence/dgx-deepgemm-assessment-r1/capture.json",
+  "gpu_run": false,
+  "installed": false,
+  "model_converted": false,
+  "model_executor_changed": false,
+  "numerical_qualified": false,
+  "performance_measured": false,
+  "complete_conversion": false,
+  "branches": [
+    {
+      "name": "main",
+      "commit": "057ca5964aae0879ff2e0eb71ee05a3cb0ba3df7",
+      "committer_date": "2026-09-30T01:48:05Z",
+      "complete_tree": true,
+      "tree_sha1": "3e277c2040e30f57ae3ac0a23e11a18a21c54bfd",
+      "sm120_paths": [],
+      "files": [
+        {
+          "path": "raw/main/commit.json",
+          "bytes": 817621,
+          "sha256": "42a28498eb1ad7824fab89467e3ccec025f09146e8b244df02170791c4a15773"
+        },
+        {
+          "path": "raw/main/tree.json",
+          "bytes": 47127,
+          "sha256": "5ee15ec2f7f1af255239aa58d6895549d5ffdf4135ee8513786cf2c3565a87a2"
+        },
+        {
+          "path": "raw/main/.gitmodules",
+          "bytes": 221,
+          "sha256": "a8fcf997d55e91a56eb7aa10ccb22823c02c095973d5a40c2c297e052154148e",
+          "upstream_path": ".gitmodules",
+          "url": "https://raw.githubusercontent.com/deepseek-ai/DeepGEMM/057ca5964aae0879ff2e0eb71ee05a3cb0ba3df7/.gitmodules",
+          "verified_git_blob_sha1": "8921fa6ce1c3e443322f0d549f81443aabd509e4"
+        },
+        {
+          "path": "raw/main/CMakeLists.txt",
+          "bytes": 1530,
+          "sha256": "8f05c0443af4daf527f25706f44fef53291de658b86f10ee5c06e30d1435ca62",
+          "upstream_path": "CMakeLists.txt",
+          "url": "https://raw.githubusercontent.com/deepseek-ai/DeepGEMM/057ca5964aae0879ff2e0eb71ee05a3cb0ba3df7/CMakeLists.txt",
+          "verified_git_blob_sha1": "70797aa793b628328de935d335996219793be014"
+        },
+        {
+          "path": "raw/main/LICENSE",
+          "bytes": 1065,
+          "sha256": "6c73a30c14a2938abaa6afe98ebb19e6d81dac5bd4ace0cb05c61c20afa37b85",
+          "upstream_path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/deepseek-ai/DeepGEMM/057ca5964aae0879ff2e0eb71ee05a3cb0ba3df7/LICENSE",
+          "verified_git_blob_sha1": "5c48bdc9f6ef95f725096ff5434012da927b516f"
+        },
+        {
+          "path": "raw/main/README.md",
+          "bytes": 13257,
+          "sha256": "1112521165450d617bf0ff0cc06d8944f7b4548ecf4727e1d16143671014a4d2",
+          "upstream_path": "README.md",
+          "url": "https://raw.githubusercontent.com/deepseek-ai/DeepGEMM/057ca5964aae0879ff2e0eb71ee05a3cb0ba3df7/README.md",
+          "verified_git_blob_sha1": "d1f793f450cb502d0129732c178bcda69b6bf69b"
+        },
+        {
+          "path": "raw/main/csrc/apis/gemm.hpp",
+          "bytes": 53320,
+          "sha256": "7cfdbdcf9fcc524bc715bc744f49f74b8fbab4b91e590cf7eeb3c0946d35770d",
+          "upstream_path": "csrc/apis/gemm.hpp",
+          "url": "https://raw.githubusercontent.com/deepseek-ai/DeepGEMM/057ca5964aae0879ff2e0eb71ee05a3cb0ba3df7/csrc/apis/gemm.hpp",
+          "verified_git_blob_sha1": "53e3d20f0716d0e31124a2f988a76d4ecaf77267"
+        },
+        {
+          "path": "raw/main/csrc/apis/layout.hpp",
+          "bytes": 8354,
+          "sha256": "63ec154c971aae1d014e5c9ebfda93af983a0e695d6dc8c5897382642d240c2c",
+          "upstream_path": "csrc/apis/layout.hpp",
+          "url": "https://raw.githubusercontent.com/deepseek-ai/DeepGEMM/057ca5964aae0879ff2e0eb71ee05a3cb0ba3df7/csrc/apis/layout.hpp",
+          "verified_git_blob_sha1": "814ebdec5aa48bcc142f01833951dfabfcc1e1fe"
+        },
+        {
+          "path": "raw/main/setup.py",
+          "bytes": 8349,
+          "sha256": "7f67d3ec663b8fc80a30abfb10d96dd265a5c0ad5faa4eeb079e66795fe9aeef",
+          "upstream_path": "setup.py",
+          "url": "https://raw.githubusercontent.com/deepseek-ai/DeepGEMM/057ca5964aae0879ff2e0eb71ee05a3cb0ba3df7/setup.py",
+          "verified_git_blob_sha1": "7b6deb1c51bbe1aad4b5b3894fb8b25a0b0dae13"
+        },
+        {
+          "branch": "main",
+          "requested_tree_sha1": "3e277c2040e30f57ae3ac0a23e11a18a21c54bfd",
+          "response_sha1": "3e277c2040e30f57ae3ac0a23e11a18a21c54bfd",
+          "truncated": false,
+          "path": "raw/main/tree-by-id.json",
+          "url": "https://api.github.com/repos/deepseek-ai/DeepGEMM/git/trees/3e277c2040e30f57ae3ac0a23e11a18a21c54bfd?recursive=1",
+          "bytes": 47127,
+          "sha256": "1f272f5252e68a7d33b8579a35474a9f04b0c244da60e4f4bfa8838257d7bd81"
+        }
+      ],
+      "gemm_dispatch": [
+        {
+          "function": "fp8_fp4_gemm_nt",
+          "start_line": 78,
+          "last_line": 134,
+          "major_12_dispatch": false,
+          "contains_cublaslt_call": false
+        },
+        {
+          "function": "m_grouped_fp8_fp4_gemm_nt_contiguous",
+          "start_line": 181,
+          "last_line": 251,
+          "major_12_dispatch": false,
+          "contains_cublaslt_call": false
+        },
+        {
+          "function": "m_grouped_fp8_fp4_gemm_nt_masked",
+          "start_line": 269,
+          "last_line": 319,
+          "major_12_dispatch": false,
+          "contains_cublaslt_call": false
+        },
+        {
+          "function": "bf16_gemm_nt",
+          "start_line": 488,
+          "last_line": 536,
+          "major_12_dispatch": false,
+          "contains_cublaslt_call": true
+        },
+        {
+          "function": "m_grouped_bf16_gemm_nt_contiguous",
+          "start_line": 567,
+          "last_line": 624,
+          "major_12_dispatch": false,
+          "contains_cublaslt_call": false
+        },
+        {
+          "function": "m_grouped_bf16_gemm_nt_masked",
+          "start_line": 635,
+          "last_line": 675,
+          "major_12_dispatch": false,
+          "contains_cublaslt_call": false
+        }
+      ]
+    },
+    {
+      "name": "nv_dev",
+      "commit": "b64107f2b9599ca76445b7f62eedf66bae1d095b",
+      "committer_date": "2026-09-24T05:26:51Z",
+      "complete_tree": true,
+      "tree_sha1": "258a8511b6f258b16329d984d0715e6cbd54c087",
+      "sm120_paths": [
+        "csrc/apis/sm120_gemm.hpp",
+        "csrc/jit_kernels/heuristics/sm120.hpp",
+        "csrc/jit_kernels/heuristics/sm120_config.hpp",
+        "csrc/jit_kernels/impls/sm120_bf16_gemm.hpp",
+        "csrc/jit_kernels/impls/sm120_bmk_bnk_mn.hpp",
+        "csrc/jit_kernels/impls/sm120_fp8_fp4_gemm_1d1d.hpp",
+        "csrc/jit_kernels/impls/sm120_fp8_fp4_sparse_mqa_logits.hpp",
+        "csrc/jit_kernels/impls/sm120_mqa_logits.hpp",
+        "csrc/jit_kernels/impls/sm120_padding.hpp",
+        "csrc/jit_kernels/impls/sm120_runtime.hpp",
+        "csrc/jit_kernels/impls/sm120_tf32_hc_prenorm_gemm.hpp",
+        "deep_gemm/include/deep_gemm/common/sm120_utils.cuh",
+        "deep_gemm/include/deep_gemm/impls/sm120_bf16_gemm.cuh",
+        "deep_gemm/include/deep_gemm/impls/sm120_bmk_bnk_mn.cuh",
+        "deep_gemm/include/deep_gemm/impls/sm120_fp4_mqa_logits.cuh",
+        "deep_gemm/include/deep_gemm/impls/sm120_fp4_paged_mqa_logits.cuh",
+        "deep_gemm/include/deep_gemm/impls/sm120_fp8_fp4_gemm_1d1d.cuh",
+        "deep_gemm/include/deep_gemm/impls/sm120_fp8_fp4_sparse_mqa_logits.cuh",
+        "deep_gemm/include/deep_gemm/impls/sm120_fp8_mqa_logits.cuh",
+        "deep_gemm/include/deep_gemm/impls/sm120_fp8_paged_mqa_logits.cuh",
+        "deep_gemm/include/deep_gemm/impls/sm120_padding.cuh",
+        "deep_gemm/include/deep_gemm/impls/sm120_split_k_reduce.cuh",
+        "deep_gemm/include/deep_gemm/impls/sm120_tf32_hc_prenorm_gemm.cuh",
+        "deep_gemm/include/deep_gemm/mma/sm120.cuh",
+        "deep_gemm/include/deep_gemm/scheduler/sm120_gemm.cuh",
+        "deep_gemm/include/deep_gemm/scheduler/sm120_paged_mqa_logits.cuh",
+        "tests/sm120_exercise.py",
+        "tests/sm120_reference_heuristic.py",
+        "tests/sm120_test_storage.py",
+        "tests/test_sm120_attention.py",
+        "tests/test_sm120_bf16_einsum.py",
+        "tests/test_sm120_bf16_einsum_tma.py",
+        "tests/test_sm120_bf16_gemm.py",
+        "tests/test_sm120_bf16_odd_n.py",
+        "tests/test_sm120_gemm.py",
+        "tests/test_sm120_gemm_regressions.py",
+        "tests/test_sm120_hyperconnection.py",
+        "tests/test_sm120_mixed_quant_regressions.py",
+        "tests/test_sm120_native_rejections.py",
+        "tests/test_sm120_quant_layout_regressions.py",
+        "tests/test_sm120_sf_public_compat.py"
+      ],
+      "files": [
+        {
+          "path": "raw/nv_dev/commit.json",
+          "bytes": 11689,
+          "sha256": "97142781629d47f7da7ebfb1bf7e8eda20c41225787f7bee6f241075c73d3430"
+        },
+        {
+          "path": "raw/nv_dev/tree.json",
+          "bytes": 62471,
+          "sha256": "53564cf1764991182fd0cce7ec0381f83ddaae55f6e511af1fb1d6ff4968f607"
+        },
+        {
+          "path": "raw/nv_dev/.gitmodules",
+          "bytes": 221,
+          "sha256": "a8fcf997d55e91a56eb7aa10ccb22823c02c095973d5a40c2c297e052154148e",
+          "upstream_path": ".gitmodules",
+          "url": "https://raw.githubusercontent.com/deepseek-ai/DeepGEMM/b64107f2b9599ca76445b7f62eedf66bae1d095b/.gitmodules",
+          "verified_git_blob_sha1": "8921fa6ce1c3e443322f0d549f81443aabd509e4"
+        },
+        {
+          "path": "raw/nv_dev/CMakeLists.txt",
+          "bytes": 1530,
+          "sha256": "8f05c0443af4daf527f25706f44fef53291de658b86f10ee5c06e30d1435ca62",
+          "upstream_path": "CMakeLists.txt",
+          "url": "https://raw.githubusercontent.com/deepseek-ai/DeepGEMM/b64107f2b9599ca76445b7f62eedf66bae1d095b/CMakeLists.txt",
+          "verified_git_blob_sha1": "70797aa793b628328de935d335996219793be014"
+        },
+        {
+          "path": "raw/nv_dev/LICENSE",
+          "bytes": 1065,
+          "sha256": "6c73a30c14a2938abaa6afe98ebb19e6d81dac5bd4ace0cb05c61c20afa37b85",
+          "upstream_path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/deepseek-ai/DeepGEMM/b64107f2b9599ca76445b7f62eedf66bae1d095b/LICENSE",
+          "verified_git_blob_sha1": "5c48bdc9f6ef95f725096ff5434012da927b516f"
+        },
+        {
+          "path": "raw/nv_dev/README.md",
+          "bytes": 20356,
+          "sha256": "b4ba00ffd67ade9966820afd55557ef460d570e42af1794c1c4db7e88d0e4f18",
+          "upstream_path": "README.md",
+          "url": "https://raw.githubusercontent.com/deepseek-ai/DeepGEMM/b64107f2b9599ca76445b7f62eedf66bae1d095b/README.md",
+          "verified_git_blob_sha1": "c99c3e250e283120f975da870ca628fa92b1ee4e"
+        },
+        {
+          "path": "raw/nv_dev/csrc/apis/gemm.hpp",
+          "bytes": 62168,
+          "sha256": "0f0608ea10ad1967fd35f224f1074dd00d89af1f54be31546e5d7fc22be13e79",
+          "upstream_path": "csrc/apis/gemm.hpp",
+          "url": "https://raw.githubusercontent.com/deepseek-ai/DeepGEMM/b64107f2b9599ca76445b7f62eedf66bae1d095b/csrc/apis/gemm.hpp",
+          "verified_git_blob_sha1": "e7ddd584c7adbbb228116ce120c3f75f018321fa"
+        },
+        {
+          "path": "raw/nv_dev/csrc/apis/layout.hpp",
+          "bytes": 10518,
+          "sha256": "5e984f5842718a1b4bc91fa0dc6d76aab97e77a7b59430a77a2384597c91e8ea",
+          "upstream_path": "csrc/apis/layout.hpp",
+          "url": "https://raw.githubusercontent.com/deepseek-ai/DeepGEMM/b64107f2b9599ca76445b7f62eedf66bae1d095b/csrc/apis/layout.hpp",
+          "verified_git_blob_sha1": "1a50b7c055a3d4a1eb5af21a06b88d04c9d620a8"
+        },
+        {
+          "path": "raw/nv_dev/csrc/jit_kernels/heuristics/sm120.hpp",
+          "bytes": 18384,
+          "sha256": "a0558bc49996db0910fdc0e79cfe086ea406ffe4ac9a082657676e4d7c05b0b5",
+          "upstream_path": "csrc/jit_kernels/heuristics/sm120.hpp",
+          "url": "https://raw.githubusercontent.com/deepseek-ai/DeepGEMM/b64107f2b9599ca76445b7f62eedf66bae1d095b/csrc/jit_kernels/heuristics/sm120.hpp",
+          "verified_git_blob_sha1": "a7cdfe7b868b89233657e8759662a77db2bb3a0b"
+        },
+        {
+          "path": "raw/nv_dev/deep_gemm/include/deep_gemm/impls/sm120_bf16_gemm.cuh",
+          "bytes": 28454,
+          "sha256": "22478c1e35781f67396c758523b8097005b89edc2fa563fdd0b30403d86d387a",
+          "upstream_path": "deep_gemm/include/deep_gemm/impls/sm120_bf16_gemm.cuh",
+          "url": "https://raw.githubusercontent.com/deepseek-ai/DeepGEMM/b64107f2b9599ca76445b7f62eedf66bae1d095b/deep_gemm/include/deep_gemm/impls/sm120_bf16_gemm.cuh",
+          "verified_git_blob_sha1": "c4cc9df0ab7ca864617f4f33dc9859ccb401af47"
+        },
+        {
+          "path": "raw/nv_dev/deep_gemm/include/deep_gemm/impls/sm120_fp8_fp4_gemm_1d1d.cuh",
+          "bytes": 99906,
+          "sha256": "9969531b0f2f91703d0ebb111756a76c28aa5ee0d447db74276123fbdb0402cc",
+          "upstream_path": "deep_gemm/include/deep_gemm/impls/sm120_fp8_fp4_gemm_1d1d.cuh",
+          "url": "https://raw.githubusercontent.com/deepseek-ai/DeepGEMM/b64107f2b9599ca76445b7f62eedf66bae1d095b/deep_gemm/include/deep_gemm/impls/sm120_fp8_fp4_gemm_1d1d.cuh",
+          "verified_git_blob_sha1": "82c9bad4c1d489ff3f4551b31c87985432821487"
+        },
+        {
+          "path": "raw/nv_dev/setup.py",
+          "bytes": 8349,
+          "sha256": "7f67d3ec663b8fc80a30abfb10d96dd265a5c0ad5faa4eeb079e66795fe9aeef",
+          "upstream_path": "setup.py",
+          "url": "https://raw.githubusercontent.com/deepseek-ai/DeepGEMM/b64107f2b9599ca76445b7f62eedf66bae1d095b/setup.py",
+          "verified_git_blob_sha1": "7b6deb1c51bbe1aad4b5b3894fb8b25a0b0dae13"
+        },
+        {
+          "branch": "nv_dev",
+          "requested_tree_sha1": "258a8511b6f258b16329d984d0715e6cbd54c087",
+          "response_sha1": "258a8511b6f258b16329d984d0715e6cbd54c087",
+          "truncated": false,
+          "path": "raw/nv_dev/tree-by-id.json",
+          "url": "https://api.github.com/repos/deepseek-ai/DeepGEMM/git/trees/258a8511b6f258b16329d984d0715e6cbd54c087?recursive=1",
+          "bytes": 62471,
+          "sha256": "1c24021785b764c2b4e886da76abed219962db0285b627eac392057ea0ea1ce0"
+        }
+      ],
+      "gemm_dispatch": [
+        {
+          "function": "fp8_fp4_gemm_nt",
+          "start_line": 83,
+          "last_line": 175,
+          "major_12_dispatch": true,
+          "contains_cublaslt_call": false
+        },
+        {
+          "function": "m_grouped_fp8_fp4_gemm_nt_contiguous",
+          "start_line": 219,
+          "last_line": 303,
+          "major_12_dispatch": true,
+          "contains_cublaslt_call": false
+        },
+        {
+          "function": "m_grouped_fp8_fp4_gemm_nt_masked",
+          "start_line": 320,
+          "last_line": 380,
+          "major_12_dispatch": true,
+          "contains_cublaslt_call": false
+        },
+        {
+          "function": "bf16_gemm_nt",
+          "start_line": 606,
+          "last_line": 661,
+          "major_12_dispatch": true,
+          "contains_cublaslt_call": true
+        },
+        {
+          "function": "m_grouped_bf16_gemm_nt_contiguous",
+          "start_line": 689,
+          "last_line": 762,
+          "major_12_dispatch": true,
+          "contains_cublaslt_call": false
+        },
+        {
+          "function": "m_grouped_bf16_gemm_nt_masked",
+          "start_line": 772,
+          "last_line": 822,
+          "major_12_dispatch": true,
+          "contains_cublaslt_call": false
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "number": 417,
+      "state": "open",
+      "updated_at": "2026-09-16T10:32:14Z",
+      "title": "[Regression] 8b1392b removes SM12x pure-fp8 1d1d kernels and aliases fp8_gemm_nt to the fp4 dispatcher (silent corruption on GB10)",
+      "url": "https://github.com/deepseek-ai/DeepGEMM/issues/417",
+      "path": "raw/issues/417.json",
+      "bytes": 3979,
+      "sha256": "dc0c8423e6a3846389bbcceb0b71b952ebadbd48febe02b2807709b2146f4254"
+    },
+    {
+      "number": 425,
+      "state": "open",
+      "updated_at": "2026-09-16T08:56:36Z",
+      "title": "sm121a: `paged_mqa_logits` varlen path produces illegal memory access; uniform path does not scale past batch 1 at long context",
+      "url": "https://github.com/deepseek-ai/DeepGEMM/issues/425",
+      "path": "raw/issues/425.json",
+      "bytes": 3804,
+      "sha256": "31f3363faf6591c942a2b804b7fd271c6b92d17b59cd07349c755a66351746a3"
+    },
+    {
+      "number": 444,
+      "state": "open",
+      "updated_at": "2026-09-18T00:49:51Z",
+      "title": "[Bug] SM120 m_grouped_fp8 contiguous kernel: illegal memory access at CUDA graph replay (eager + capture + identical-replay all clean)",
+      "url": "https://github.com/deepseek-ai/DeepGEMM/issues/444",
+      "path": "raw/issues/444.json",
+      "bytes": 6176,
+      "sha256": "0d82f4b8392728ef6998d5a1f665de33a59808297682ca54820c5ad37288b15d"
+    }
+  ],
+  "verified_files": 26,
+  "verified_git_blobs": 17,
+  "dispatch_checks": 12,
+  "command_exits": {
+    "initial_sandbox_api_probe": 1,
+    "public_api_branch_resolution": 0,
+    "pinned_source_capture": 0,
+    "upstream_issue_capture": 0,
+    "initial_git_tree_verification": 1,
+    "exact_tree_id_capture": 0,
+    "local_git_blob_and_dispatch_verification": 0
+  },
+  "initial_failure": "Temporary failure in name resolution in sandbox; public read retry succeeded",
+  "source_capture_sha256": "a363351abee462611c47d0bfb4c114f063b2d940dfe188654164a0df6e1aed7a",
+  "scripts": [
+    {
+      "path": "evidence/dgx-deepgemm-assessment-r1/fetch.py",
+      "sha256": "24a9e155768674d32ff677c3ec442929b3c18c5e43b277c7be0a1655f14c6267"
+    },
+    {
+      "path": "evidence/dgx-deepgemm-assessment-r1/verify.py",
+      "sha256": "f9504a6572583990b9740437ede08d8347b58b6e4198348234cff531b5bddd4c"
+    },
+    {
+      "path": "evidence/dgx-deepgemm-assessment-r1/verify-r2.py",
+      "sha256": "1f16de8e543ba049736079ff67a619ad2454667d022a93037c3df926ec541dce"
+    }
+  ],
+  "inference": {
+    "usefulness": "Candidate BF16 prefill/grouped-MoE experiment and SM12x pipeline research",
+    "direct_current_affine_int4_substitution": false,
+    "reported_bug_reproduced_on_pinned_head": false,
+    "measured_speedup": null,
+    "priority": "Preserve and qualify the complete original TensorFold path before replacing numerical kernels"
+  },
+  "exit_code": 0
+}

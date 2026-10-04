@@ -1,5 +1,25 @@
 # Isolated OpenAI reactive API increment
 
+## DeepGEMM source assessment complete; no executor change — 2026-10-05
+
+Public upstream reads freeze main `057ca5964aae0879ff2e0eb71ee05a3cb0ba3df7` and
+nv_dev `b64107f2b9599ca76445b7f62eedf66bae1d095b`. Complete trees show zero/41 SM120
+paths respectively. Source dispatch identifies major-12 dense/M-grouped BF16 and
+FP8/FP4 candidates in the development branch; this is source inspection, not
+SM121 build, GPU correctness or performance evidence. The current affine
+INT4/group32 checkpoint cannot be substituted directly for FP4. Upstream issue
+snapshots417/425/444 remain open, with defects not reproduced by LIE.
+All26 retained files,17 source Git blobs and12 dispatch checks verify0. The
+initial sandbox DNS failure and initial tree-verification exit1 are preserved;
+explicit tree-ID retrieval resolves the latter without accepting a mismatched
+tree identity.
+
+No dependency installation, remote/GPU build, model read/conversion, reference
+restart, runtime selection, ABI/state/metrics change or tuning occurs. Existing
+GDN tree/replay preparation remains unqualified WIP. Original-path conversion
+and full parity remain active; BF16 prefill/grouped-MoE comparisons are a later
+isolated optimization gate. [Assessment and pinned source receipt](DGX-DEEPGEMM.md).
+
 ## Deferred/shared/final-readout128K phase complete; full conversion open — 2026-10-04
 
 The new source-bound model campaign completes observer/native/current-original

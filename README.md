@@ -1,5 +1,12 @@
 # synapse-lie — Local Inference Engine
 
+The [DeepGEMM source assessment for DGX Spark](docs/DGX-DEEPGEMM.md) identifies
+dedicated SM12x GEMMs in the pinned development branch, with BF16 prefill/MoE
+experiments as possible follow-up work. The current affine INT4 checkpoint is
+not DeepGEMM FP4. No library installation, GPU run, executor substitution or
+performance claim follows from this inspection; the original-path conversion
+and its numerical qualification remain the priority.
+
 The [deferred TensorFold flow candidate](docs/DGX-DEFERRED-FLOW.md) now connects
 preceding MoE branches at the next HC, shares mutable HC scratch/in-place
 residuals, flushes before PLE, and performs the original final stream copy and
