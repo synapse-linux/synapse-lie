@@ -17,7 +17,13 @@ lie_status lie_cuda_qmm_plan(const lie_cuda_qmm_args *a, lie_cuda_qmm_sizes *out
         (!a->mode && (a->tile || a->m>65535)))
         return invalid(e,"Invalid CUDA affine32 ABI, dimensions, stride or mode");
     uint32_t npad=((a->n+127)/128)*128, groups=a->k/32, sk=1, columns=(a->n+63)/64;
-    while (sk<8 && (uint64_t)columns*sk<192 && groups%(2*sk)==0 && groups/(2*sk)>=8) sk*=2;
+    /* Reference target160 fixes the PLE key/value reduction order (1/4).
+     * Ordinary decode uses hardware clusters of at most8 blocks. HC down
+     * projections request their reference32 slices through the explicit
+     * partial API instead. The output projection has a reference shape
+     * override: the generic target160 heuristic would incorrectly choose4. */
+    while (sk<8 && (uint64_t)columns*sk<160 && groups%(2*sk)==0 && groups/(2*sk)>=8) sk*=2;
+    if (a->n==2560 && a->k==6144) sk=8;
     uint32_t tile=a->m<=16?16:a->m<=32?32:64;
     if ((uint64_t)((a->m+tile-1)/tile)*columns>INT_MAX)
         return invalid(e,"CUDA affine32 grid exceeds kernel index range");

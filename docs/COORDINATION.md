@@ -1,5 +1,31 @@
 # DS4 / synapse-lie coordination
 
+## Original QMM policy, exact frontiers and complete short/128K controls — 2026-10-04
+
+Dedicated .158 reacquires the persistent exclusive lease device 66306/inode 35395086
+for each owned build/GPU/collection/postflight window. Source capsules
+74eeb7d26da56e10/dfbb39cc5be281d9 verify 389/390 files. Exactly one C17 production
+policy changes; the other 178 runtime hashes, numerical kernels and shared
+reactive sources retain their qualified identity. Debug/Release/ASan/UBSan
+pass 9 focused CTests each; CUDA builds, 30 QMM and 24 mixed-mode guard cases
+pass ordinary/memcheck/initcheck. Selected capture reuses a verified CUDA
+observer with 180 identical compiled source files. All current GPU arms and
+controllers exit 0; full 256-output short/128K comparisons match the original.
+Numerical recovery does not accept native performance or prove a reactive gain.
+
+Collection verifies 19,001 raw files, 13 capsules and 513 absent owned identities;
+independent postflight verifies 514 including collector retirement, all five
+observer bindings, four newly qualified CUDA artifacts and both parity binaries.
+Archive SHA-256 5843beba9c292010a78608d8e1687c9b4323863d1e7683f02570c5ac2972e72d
+and every extracted hash pass locally. Reference STOP/full configuration/image/
+mounts are preserved; GPU and lease are free. Current GPU/ACPI peaks 77/88 C,
+minimum firmware headroom 8 C, no monitor violations. The initial collector
+launch exits 2 before executing because of an incomplete script path; its local
+receipt is retained and the corrected collector/postflight both exit 0.
+Persistent source/build/cache/evidence remains outside `/tmp`; no .157 action,
+install, tuning, foreign signal, deployment or publication occurs.
+[All values, ownership and scope](DGX-PLE-DISPATCH.md).
+
 ## Selected native decode and committed-state diagnostics — 2026-10-04
 
 Dedicated .158 retains the exclusive persistent lease device66306/inode35395086.

@@ -1,5 +1,11 @@
 # Experimental transitional execution ABI 2
 
+The [QMM dispatch correction](DGX-PLE-DISPATCH.md) preserves ABI layouts,
+state transactions, resource accounting and metrics schemas. Only the private
+C17 shape policy changes; demand, readiness, cancellation and completion
+ownership retain their qualified hashes. The observable split-K plans now
+match the current original graph, including its output-shape override.
+
 The [selected decode/frontier observers](DGX-DECODE-FRONTIER.md) change no
 production ABI, numerical/runtime source, state transaction or metrics schema.
 All179 qualified production hashes remain identical. Diagnostic stage/position

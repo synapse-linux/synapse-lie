@@ -1,0 +1,201 @@
+{
+  "scope": "Exact observed QMM/frontier recovery and paired complete256-output AR controls; not full modern2048-output/depth/concurrency/provider acceptance",
+  "physical_prompt_tokens": [
+    64,
+    131072
+  ],
+  "context_capacity": 262144,
+  "chunk_rows": 2048,
+  "kv_bits": 8,
+  "io_workers": 16,
+  "concurrency": 1,
+  "changed_production_files": [
+    "src/cuda_qmm_contract.c"
+  ],
+  "production_files_unchanged": 178,
+  "reactive_contracts_preserved": true,
+  "reactive_speedup_established": false,
+  "native_performance_accepted": false,
+  "first_observed_gdn1_projection_difference_position": 119,
+  "corrected_fields_exact": 1534,
+  "corrected_gdn1_preceding_frontier_fields_exact": 873,
+  "points": [
+    {
+      "attempt": "native-qmm-parity-prose-r1",
+      "physical_prompt_tokens": 64,
+      "output_tokens": 256,
+      "temperature": 1.0,
+      "context_capacity": 262144,
+      "sampling": "device",
+      "warmups": 1,
+      "repetitions": 5,
+      "all_full_ids_equal": true,
+      "medians": {
+        "native": {
+          "values": [
+            {
+              "trial": 0,
+              "warmup": true,
+              "prefill_token_s": 258.34141020260466,
+              "decode_token_s": 29.271594374304122
+            },
+            {
+              "trial": 1,
+              "warmup": false,
+              "prefill_token_s": 324.93019509387693,
+              "decode_token_s": 30.062126245092557
+            },
+            {
+              "trial": 2,
+              "warmup": false,
+              "prefill_token_s": 344.2719561255516,
+              "decode_token_s": 30.494625385298068
+            },
+            {
+              "trial": 3,
+              "warmup": false,
+              "prefill_token_s": 320.85773936892275,
+              "decode_token_s": 30.50082364992337
+            },
+            {
+              "trial": 4,
+              "warmup": false,
+              "prefill_token_s": 333.44462394995816,
+              "decode_token_s": 29.982774109667098
+            },
+            {
+              "trial": 5,
+              "warmup": false,
+              "prefill_token_s": 330.0019124642083,
+              "decode_token_s": 30.13136786132458
+            }
+          ],
+          "prefill_median_token_s": 330.0019124642083,
+          "decode_median_token_s": 30.13136786132458
+        },
+        "original-v061": {
+          "values": [
+            {
+              "trial": 0,
+              "warmup": true,
+              "prefill_token_s": 307.2904500835688,
+              "decode_token_s": 32.8347288210901
+            },
+            {
+              "trial": 1,
+              "warmup": false,
+              "prefill_token_s": 338.05200406101875,
+              "decode_token_s": 36.17054039922544
+            },
+            {
+              "trial": 2,
+              "warmup": false,
+              "prefill_token_s": 343.15840161792323,
+              "decode_token_s": 35.979363468032254
+            },
+            {
+              "trial": 3,
+              "warmup": false,
+              "prefill_token_s": 338.9090186136353,
+              "decode_token_s": 35.888927700504524
+            },
+            {
+              "trial": 4,
+              "warmup": false,
+              "prefill_token_s": 339.022945300719,
+              "decode_token_s": 35.876192483749854
+            },
+            {
+              "trial": 5,
+              "warmup": false,
+              "prefill_token_s": 333.4194753806055,
+              "decode_token_s": 36.24952206693245
+            }
+          ],
+          "prefill_median_token_s": 338.9090186136353,
+          "decode_median_token_s": 35.979363468032254
+        }
+      }
+    },
+    {
+      "attempt": "native-qmm-parity-128k-r1",
+      "physical_prompt_tokens": 131072,
+      "output_tokens": 256,
+      "temperature": 0.0,
+      "context_capacity": 262144,
+      "sampling": "device",
+      "warmups": 0,
+      "repetitions": 1,
+      "all_full_ids_equal": true,
+      "medians": {
+        "native": {
+          "values": [
+            {
+              "trial": 0,
+              "warmup": false,
+              "prefill_token_s": 1600.9030452340241,
+              "decode_token_s": 25.80709317234251
+            }
+          ],
+          "prefill_median_token_s": 1600.9030452340241,
+          "decode_median_token_s": 25.80709317234251
+        },
+        "original-v061": {
+          "values": [
+            {
+              "trial": 0,
+              "warmup": false,
+              "prefill_token_s": 2341.081782476977,
+              "decode_token_s": 27.912014139545967
+            }
+          ],
+          "prefill_median_token_s": 2341.081782476977,
+          "decode_median_token_s": 27.912014139545967
+        }
+      }
+    }
+  ],
+  "thermal": {
+    "native-gdn1-mid112-r1": {
+      "gpu_peak_c": 56.0,
+      "acpi_peak_c": 58.4,
+      "minimum_gpu_firmware_margin_c": 27.0
+    },
+    "native-frontier-trace-r1": {
+      "gpu_peak_c": 61.0,
+      "acpi_peak_c": 58.8,
+      "minimum_gpu_firmware_margin_c": 22.0
+    },
+    "native-gdn1-onset119-r1": {
+      "gpu_peak_c": 54.0,
+      "acpi_peak_c": 62.4,
+      "minimum_gpu_firmware_margin_c": 28.0
+    },
+    "native-ple-onset119-r1": {
+      "gpu_peak_c": 54.0,
+      "acpi_peak_c": 60.0,
+      "minimum_gpu_firmware_margin_c": 32.0
+    },
+    "native-qmm-frontier-r1": {
+      "gpu_peak_c": 63.0,
+      "acpi_peak_c": 61.4,
+      "minimum_gpu_firmware_margin_c": 40.0
+    },
+    "native-qmm-policy-r1": {
+      "gpu_peak_c": 45.0,
+      "acpi_peak_c": 59.1,
+      "minimum_gpu_firmware_margin_c": 51.0
+    },
+    "native-qmm-parity-prose-r1": {
+      "gpu_peak_c": 60.0,
+      "acpi_peak_c": 67.7,
+      "minimum_gpu_firmware_margin_c": 34.0
+    },
+    "native-qmm-parity-128k-r1": {
+      "gpu_peak_c": 77.0,
+      "acpi_peak_c": 88.0,
+      "minimum_gpu_firmware_margin_c": 8.0
+    }
+  },
+  "thermal_violations": []
+}

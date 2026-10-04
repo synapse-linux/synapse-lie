@@ -1,0 +1,80 @@
+{
+  "started_ns": 1791083831636924238,
+  "supervisor": {
+    "pid": 1851415,
+    "start_ticks": 78038038,
+    "group": 1851415,
+    "parent": 1851414,
+    "state": "R"
+  },
+  "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/74eeb7d26da56e10",
+  "scope": "C17 original-graph QMM dispatch and reactive CPU contracts, GPU guards and synthetic QMM sanitizers; no full-model quality or performance claim",
+  "exit_code": 0,
+  "errors": [],
+  "arms": [
+    {
+      "name": "debug",
+      "exit_code": 0
+    },
+    {
+      "name": "asan",
+      "exit_code": 0
+    },
+    {
+      "name": "release",
+      "exit_code": 0
+    },
+    {
+      "name": "cuda-build",
+      "exit_code": 0
+    },
+    {
+      "name": "qmm",
+      "exit_code": 0
+    },
+    {
+      "name": "qmm-memcheck",
+      "exit_code": 0
+    },
+    {
+      "name": "qmm-initcheck",
+      "exit_code": 0
+    },
+    {
+      "name": "guards",
+      "exit_code": 0
+    },
+    {
+      "name": "guards-memcheck",
+      "exit_code": 0
+    },
+    {
+      "name": "guards-initcheck",
+      "exit_code": 0
+    }
+  ],
+  "build_subdir": "cuda",
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "source_files_verified": 389,
+  "production_changes": [
+    "src/cuda_qmm_contract.c"
+  ],
+  "production_runtime_files": 179,
+  "production_files_unchanged": 178,
+  "reactive_runtime_preserved": true,
+  "original_source_files_verified": 849,
+  "artifacts_sha256": {
+    "synapse-lie-bench": "234092053e8e5ab56440426f9435c81cf44ca71bea78e079c51c9d0290b02ec4",
+    "test-cuda-forward-capture": "9f9b0528c38de8fad6ee99487180a8b53b33c6c370ab8bbee5eae420d0bb8d17",
+    "test-cuda-layer-guards": "0707dee8e9aa9acd6850f2413e92c5b5a1d9df027ad6839f1132d9e672ceea60",
+    "test-cuda-qmm": "d0712aa25c5ff0c40cdaa714afaa990d9a83a8fa0d11ef36485909aa0b15c1c0"
+  },
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "ended_ns": 1791083979419449073
+}

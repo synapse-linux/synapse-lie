@@ -1,5 +1,10 @@
 # Selected native decode and committed recurrent state
 
+The subsequent [QMM dispatch correction](DGX-PLE-DISPATCH.md) traces the initiating
+PLE projection difference and restores all1,534 observed fields at161 plus
+all873 GDN1 frontier fields. The source identities and failures below remain
+historical evidence from the preceding policy.
+
 The first two native AR decode steps now match all 1,513 observed computed
 fields of the unchanged complete v0.6.1 engine, including all 48 MoEs and
 their writebacks, every DeltaNet replay input and all 248,320 BF16 logits.

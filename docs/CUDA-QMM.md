@@ -1,5 +1,13 @@
 # CUDA affine32 operator slice
 
+The current C17 decode plan uses the original target160 heuristic for ordinary
+clusters, preserving PLE key/value split-K1/4. The `(2560,6144)` output shape
+retains its explicit split-K8 override. Ordinary clusters remain bounded at8;
+HC down projections retain their existing explicit32-slice path. Prefill,
+kernel arithmetic, ABI layouts and asynchronous ownership remain unchanged.
+This corrects the preceding target192 policy; historical receipts below keep
+their original source identity and scope.
+
 The first selected CUDA port is callable from C17 and passes **30/30 synthetic
 operator cases on native GB10**. It is not a CUDA model executor or performance
 qualification. No original model payload was read by this campaign.

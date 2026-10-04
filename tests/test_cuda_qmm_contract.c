@@ -10,6 +10,21 @@ int main(void) {
         .x=span(0x10000000),.words=span(0x20000000),.scales=span(0x30000000),
         .biases=span(0x40000000),.sums=span(0x50000000),.output=span(0x60000000)};
     lie_error e; lie_cuda_qmm_sizes s;
+    /* Golden dispatch from the recorded original graph. Row count must not
+     * change decode reduction order; prefill retains its separate arithmetic.
+     * HC's32-slice projections use the explicit-partial API tested below. */
+    const uint32_t shapes[][3]={{10240,2560,1},{2560,2560,4},{2560,6144,8},
+        {16480,2560,1},{13952,2560,1},{248320,2560,1},{10240,320,1}};
+    const uint32_t rows[]={1,16,32,64,129};
+    for (unsigned i=0;i<sizeof(shapes)/sizeof(shapes[0]);++i) {
+        for (unsigned j=0;j<sizeof(rows)/sizeof(rows[0]);++j) {
+            lie_cuda_qmm_args q=a;q.m=rows[j];q.n=shapes[i][0];q.k=q.input_stride=shapes[i][1];
+            assert(lie_cuda_qmm_plan(&q,&s,&e)==LIE_OK && s.split_k==shapes[i][2]);
+            assert(s.row_tile==(q.m<=16?16:q.m<=32?32:64));
+            q.mode=LIE_CUDA_QMM_PREFILL;
+            assert(lie_cuda_qmm_plan(&q,&s,&e)==LIE_OK && s.split_k==1 && !s.sums_bytes);
+        }
+    }
     assert(lie_cuda_qmm_validate(&a,&s,&e)==LIE_OK && s.split_k==2 && s.padded_n==128 && s.row_tile==16);
     assert(s.input_bytes==(6*520+512)*2 && s.output_bytes==7*65*4 && s.sums_bytes==7*16*4);
     lie_cuda_qmm_args b=a; b.output.bytes=s.output_bytes-1; assert(lie_cuda_qmm_validate(&b,&s,&e)==LIE_INVALID);

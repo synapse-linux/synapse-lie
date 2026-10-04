@@ -11,6 +11,9 @@ p.add_argument('--position',type=int,default=65,choices=range(65,162),help='Posi
 p.add_argument('--recurrent',action='store_true',help='Observe computed K/V/G/beta and first layer committed input state after any pending fold')
 p.add_argument('--all-moe',action='store_true',help='Observe every layer MoE and its writeback at the selected position')
 p.add_argument('--second-state',action='store_true',help='Observe the second linear layer committed state instead of the first')
+p.add_argument('--trace-frontier',action='store_true',help='Observe linear layer1 input frontier and computed fields at every preceding AR decode')
+p.add_argument('--ple-intermediates',action='store_true',help='Observe selected PLE immutable inputs and computed fields')
+p.add_argument('--ple-weights',action='store_true',help='Observe packed key/value projection weights and split-K dispatch')
 for key in ('adapter-root','source-root','model','output'):
     p.add_argument('--'+key,type=Path,required=True)
 a=p.parse_args();OUT=a.output;DEST=OUT/'original-activations'
@@ -28,7 +31,7 @@ original_writeback=glue.hc_writeback
 moe_calls=0;writeback_captured=0
 
 
-def snapshot(kind,ordinal,field,tensor):
+def snapshot(kind,ordinal,field,tensor,destination=DEST):
     assert tensor.shape[0]==1
     t=tensor.detach().contiguous()
     if t.dtype==torch.bfloat16:
@@ -36,7 +39,7 @@ def snapshot(kind,ordinal,field,tensor):
     else:
         assert t.dtype in (torch.float32,torch.int32)
         dtype='i32' if t.dtype==torch.int32 else 'f32';raw=t.cpu().numpy().tobytes()
-    (DEST/f'{kind}-{ordinal:03d}-{field}.{dtype}').write_bytes(raw)
+    (destination/f'{kind}-{ordinal:03d}-{field}.{dtype}').write_bytes(raw)
 
 
 def capture_hc(b,h,inject):
@@ -73,14 +76,42 @@ def mixer(hc,b,h,rows,eps,streams,low,inject):
 def ple(layer,w,segs,b,rows):
     ordinal=counts['ple'];counts['ple']+=1
     if ordinal==selected:snapshot('ple',0,'before',b.h[:1])
+    if ordinal==selected and a.ple_weights:
+        from tensorfold.families.qwen4_exp.cuda import qmm
+        for name in ('key','value'):
+            q=getattr(layer.ple,name)
+            for field,tensor in (('words',q.weight.view(torch.int32)),('scales',q.scales),('biases',q.biases)):
+                snapshot('ple',0,name+'-'+field,tensor.reshape(1,-1))
+            print(json.dumps({'event':'ple_projection_capture','projection':name,'n':q.n,'k':q.k,'mode':0,
+                              'split_k':qmm.split_for(q.n,q.k)}),flush=True)
+    if ordinal==selected and a.ple_intermediates:
+        p=layer.ple;heads=p.ngram.heads;assert not b.prefill and rows==1
+        fields=(('words',b.ple_w[:heads].reshape(1,-1)),('scales',b.ple_s[:heads].reshape(1,-1)),
+                ('biases',b.ple_b[:heads].reshape(1,-1)),('nk',p.norm_key.reshape(1,-1)),
+                ('nq',p.norm_query.reshape(1,-1)),('nc',p.norm_conv.reshape(1,-1)),
+                ('cw',p.conv.reshape(1,-1)),('tail',segs[0][0].ple_tail.reshape(1,-1)))
+        for field,tensor in fields:snapshot('ple',0,field,tensor)
     result=originals['ple_block'](layer,w,segs,b,rows)
     if ordinal==selected:snapshot('ple',0,'after',b.h[:1])
+    if ordinal==selected and a.ple_intermediates:
+        fields=(('x',b.ple_emb[:1]),('xs',b.xs_ple[:1]),('keys',b.ple_keys[:1]),('values',b.ple_vals[:1]),
+                ('gated',b.ple_gated[:1]),('pss',b.ple_pss[:1]),('nrow',b.ple_nrow[:1]))
+        for field,tensor in fields:snapshot('ple',0,field,tensor)
     return result
 
 
 def gdn(layer,w,segs,b,rows,*args,**kwargs):
     ordinal=counts['gdn'];counts['gdn']+=1
     result=originals['gdn_block'](layer,w,segs,b,rows,*args,**kwargs)
+    if a.trace_frontier and 36<=ordinal<(selected+1)*36 and ordinal%36==1:
+        assert not b.prefill and rows==1
+        st=segs[0][0];li=st.lin_index[layer.index];assert li==1
+        tables=b.gdn_tables;sc=tables.scratch;cur=tables.cur
+        fields=(('state-in',st.rec[st.cur[li],li].unsqueeze(0)),('conv-in',st.conv[li].unsqueeze(0)),
+                ('projection',b.proj[li,:1]),('k',sc.k[cur,li,:1]),('v',sc.v[cur,li,:1]),
+                ('g',sc.g[cur,li,:1]),('beta',sc.beta[cur,li,:1]),('output',b.gout[:1]),('sums',b.gxs[:1]))
+        for field,tensor in fields:
+            snapshot(f'prefix-{64+ordinal//36:03d}-gdn',li,field,tensor,destination=OUT/'original-frontier')
     if selected*36<=ordinal<(selected+1)*36:
         assert not b.prefill and rows==1
         li=segs[0][0].lin_index[layer.index]

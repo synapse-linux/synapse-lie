@@ -1,5 +1,11 @@
 # Complete TensorFold path with shared C17 demand
 
+The [native QMM dispatch correction](DGX-PLE-DISPATCH.md) changes only one C17
+shape policy; the remaining178 production hashes, including all shared reactive
+sources, are preserved. Credits, bounded advancement, completion descriptors,
+cancellation and borrowed-buffer retirement remain in inference and the bench.
+Numerical/frontier recovery establishes no scheduler speedup.
+
 The [native decode/frontier diagnostics](DGX-DECODE-FRONTIER.md) preserve all179
 qualified production hashes. Credits still gate the shared native generator;
 readiness, cancellation and completed-state ownership remain in the C17

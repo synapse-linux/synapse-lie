@@ -1,5 +1,35 @@
 # Isolated OpenAI reactive API increment
 
+## Original PLE dispatch and complete short/128K output parity — 2026-10-04
+
+A full GDN1 frontier trace localizes the first changed projection at 119, with
+exact incoming state/history; the expanded PLE capture finds the changed value
+projection and preceding tail differences. Original target160 selects PLE
+key/value split-K 1/4; the preceding native target192 selected 2/8. One C17
+shape-policy correction restores this order while retaining the output8
+override and explicit HC32 path. All178 other production hashes, numerical
+kernels and shared reactive contracts remain unchanged.
+
+Debug/Release/ASan/UBSan each pass 9 focused CPU tests on .158. CUDA builds and
+30 synthetic QMM/24 mixed-mode guard cases pass ordinary/memcheck/initcheck.
+At161 all 1534 observed fields and 248320 BF16 logits match the original,
+including all six packed PLE weight planes. Every one of 873 GDN1 frontier
+fields across 97 steps is exact. No diagnostic timing is used as performance.
+
+Uninstrumented resident AR matches all 12 full 256-output witnesses at 64 prompt
+tokens and both full witnesses at 131072 prompt tokens. Short native/original
+median prefill 330.00/338.91, decode 30.13/35.98 tok/s; fresh128K single paired
+prefill 1600.90/2341.08, decode 25.81/27.91. Performance remains below target.
+No reactive speedup or complete modern2048-output/depth/concurrency/provider
+acceptance is claimed; MTP/vision remain with their other fork. The next step
+is profiling GPU stages and host gaps against the now-equal original output.
+[All values, dispatch and contracts](DGX-PLE-DISPATCH.md).
+Final collection verifies 19,001 raw files and 13 capsules; independent postflight
+verifies 514 absent owned identities including collector retirement, all observer/
+qualified/parity executables, reference STOP/configuration preserved and GPU/lease
+free. Archive and every extracted hash pass locally. GPU/ACPI peaks 77/88 C,
+minimum firmware margin 8 C, no monitor violations. All evidence stays persistent.
+
 ## Exact second decode; late recurrent frontier localized — 2026-10-04
 
 Expanded diagnostic observers compare1,513 computed fields per native/current

@@ -15,22 +15,31 @@ p=argparse.ArgumentParser(description=__doc__)
 for key in ('capsule','attempt'):p.add_argument('--'+key,required=True)
 p.add_argument('--position',type=int,default=66,choices=range(65,162))
 p.add_argument('--build-attempt',help='Reuse a completed observer build with identical production/capture sources and verified artifact hash')
+p.add_argument('--qualification-attempt',help='Use a completed one-file QMM policy qualification and its bound source capsule')
 p.add_argument('--second-state',action='store_true')
+p.add_argument('--trace-frontier',action='store_true')
+p.add_argument('--ple-intermediates',action='store_true')
+p.add_argument('--ple-weights',action='store_true')
 a=p.parse_args()
+if a.trace_frontier and not a.second_state:p.error('--trace-frontier requires --second-state')
 selected=a.position-64
 state_layer=1 if a.second_state else 0
-for name in (a.capsule,a.attempt,*([a.build_attempt] if a.build_attempt else [])):
+for name in (a.capsule,a.attempt,*([a.build_attempt] if a.build_attempt else []),*([a.qualification_attempt] if a.qualification_attempt else [])):
     if not name or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-.' for c in name) or name in ('.','..'):
         p.error('Expected a single owned directory name')
 ROOT=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark')
 CAP=ROOT/'capsules'/a.capsule
 BASE=ROOT/'capsules/801f56ba21ff5eba'
-COMPILED=ROOT/'capsules/40a0ef04e4f8f47d'
+QUALIFICATION=ROOT/'evidence'/(a.qualification_attempt or 'native-moe-policy-r2')
+qualified=json.loads((QUALIFICATION/'result.json').read_text())
+COMPILED=Path(qualified['capsule'])
+if COMPILED.parent!=ROOT/'capsules':raise RuntimeError('Unexpected qualification capsule path')
+BUILD_SUBDIR='cuda' if a.build_attempt==a.qualification_attempt and a.qualification_attempt else 'release'
 PRIOR=ROOT/'evidence/native-moe-parity-prose-r1'
 OUT=ROOT/'evidence'/a.attempt;OUT.mkdir(exist_ok=False)
 BUILD=ROOT/'builds'/(a.build_attempt or a.attempt)
 if not a.build_attempt:BUILD.mkdir(exist_ok=False)
-QUALIFIED_BUILD=ROOT/'builds/native-moe-policy-r2/cuda'
+QUALIFIED_BUILD=ROOT/'builds'/QUALIFICATION.name/'cuda'
 CACHE=ROOT/'cache/tensorfold-v061-baseline-r1'
 MODEL=Path('/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534')
 
@@ -74,16 +83,18 @@ try:
             if hashlib.sha256((build_source/name).read_bytes()).hexdigest()!=digest:raise RuntimeError('Reused source changed: '+name)
         for name in (*runtime,'tests/cuda_forward_capture.c'):
             if manifests[CAP.name].get(name)!=source_manifest[name]:raise RuntimeError('Reused diagnostic compiled source differs: '+name)
-        executable=BUILD/'release/test-cuda-forward-capture'
+        executable=BUILD/BUILD_SUBDIR/'test-cuda-forward-capture'
         if hashlib.sha256(executable.read_bytes()).hexdigest()!=previous_build['artifacts_sha256']['test-cuda-forward-capture']:raise RuntimeError('Reused diagnostic executable changed')
-        record['reused_build']={'attempt':a.build_attempt,'capsule':str(build_source),'compiled_files_identical':len(runtime)+1,'executable_sha256':previous_build['artifacts_sha256']['test-cuda-forward-capture']}
+        record['reused_build']={'attempt':a.build_attempt,'build_subdir':BUILD_SUBDIR,'capsule':str(build_source),'compiled_files_identical':len(runtime)+1,'executable_sha256':previous_build['artifacts_sha256']['test-cuda-forward-capture']}
 
-    qualified=json.loads((ROOT/'evidence/native-moe-policy-r2/result.json').read_text())
-    if qualified['exit_code'] or qualified['capsule']!=str(COMPILED) or len(qualified['arms'])!=7 or any(v['exit_code'] for v in qualified['arms']):raise RuntimeError('Corrected runtime CPU/GPU qualification is incomplete')
+    if a.qualification_attempt:
+        if qualified.get('production_changes')!=['src/cuda_qmm_contract.c'] or qualified.get('production_runtime_files')!=179 or qualified.get('production_files_unchanged')!=178 or not qualified.get('reactive_runtime_preserved'):raise RuntimeError('QMM policy qualification has unexpected production scope')
+    if qualified['exit_code'] or qualified['capsule']!=str(COMPILED) or len(qualified['arms'])!=(10 if a.qualification_attempt else 7) or any(v['exit_code'] for v in qualified['arms']):raise RuntimeError('Corrected runtime CPU/GPU qualification is incomplete')
     for name,digest in qualified['artifacts_sha256'].items():
         if hashlib.sha256((QUALIFIED_BUILD/name).read_bytes()).hexdigest()!=digest:raise RuntimeError('Qualified prior artifact changed: '+name)
     record['qualified_prior_artifacts_sha256']=qualified['artifacts_sha256']
-    record['build_change']='Selected-position/replay read-only observers in diagnostic target; production runtime unchanged'
+    record['build_change']='Read-only selected-position observers; production runtime identical to '+QUALIFICATION.name
+    record['qualification_attempt']=QUALIFICATION.name
     prior_decode=ROOT/'evidence/native-moe-decode-r2'
     prior_record=json.loads((prior_decode/'result.json').read_text())
     if prior_record['exit_code'] or not prior_record['all_fields_exact'] or prior_record['computed_fields_compared']!=897:raise RuntimeError('Retained first-decode capture failed')
@@ -117,22 +128,30 @@ try:
     env={'LC_ALL':'C','PYTHONDONTWRITEBYTECODE':'1','HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1','TOKENIZERS_PARALLELISM':'false',
          'TENSORFOLD_PREFILL_ROWS':'2048','TENSORFOLD_MTP_COPY':'1','TENSORFOLD_NO_UPDATE_CHECK':'1',
          'TORCH_EXTENSIONS_DIR':str(CACHE/'torch'),'TRITON_CACHE_DIR':str(CACHE/'triton'),'MAX_JOBS':'2'}
-    b=BUILD/'release'
+    b=BUILD/BUILD_SUBDIR
     commands=[['cmake','-S',str(CAP),'-B',str(b),'-DLIE_CORE_ONLY=ON','-DLIE_TARGET_PLATFORM=dgx-spark','-DLIE_CUDA_KERNELS=ON','-DCMAKE_CUDA_ARCHITECTURES=121','-DBUILD_TESTING=ON','-DCMAKE_BUILD_TYPE=Release'],
               ['cmake','--build',str(b),'--parallel','2','--target','test-cuda-forward-capture']]
     body='import json,subprocess,sys\ncommands='+repr(commands)+'\nfor argv in commands:\n r=subprocess.run(argv)\n print(json.dumps({"command":argv,"exit_code":r.returncode}),flush=True)\n if r.returncode:sys.exit(r.returncode)\n'
     destination=OUT/'native-activations';destination.mkdir();(OUT/'original-activations').mkdir()
+    if a.trace_frontier:
+        (OUT/'native-frontier').mkdir();(OUT/'original-frontier').mkdir()
     native=[str(b/'test-cuda-forward-capture'),'--model',str(MODEL),'--tokens',str(OUT/'prose.tokens'),'--output',str(OUT/'native.jsonl'),
             '--context','262144','--chunk','2048','--output-tokens',str(selected+1),'--concurrency','1','--kv-bits','8','--io-workers','16','--memory-budget-mib','112640',
             '--warmups','0','--repetitions','1','--temperature','1','--top-k','20','--top-p','.95','--seed','1234','--sampling','host']
     original=['python3','-B',str(CAP/'tools/tensorfold-v061/capture-original-decode.py'),'--adapter-root',str(CAP),'--source-root',str(BASE),'--model',str(MODEL),'--output',str(OUT),'--moe','--position',str(a.position),'--recurrent','--all-moe']
     if a.second_state:original.append('--second-state')
+    if a.trace_frontier:original.append('--trace-frontier')
+    if a.ple_intermediates:original.append('--ple-intermediates')
+    if a.ple_weights:original.append('--ple-weights')
     jobs=[] if a.build_attempt else [('build',['python3','-B','-c',body],False)]
     jobs.extend([('native',native,True),('original-v061',original,True)])
     for name,argv,gpu in jobs:
         arm_env=dict(env)
         if name=='native':arm_env.update(LIE_LOGITS_CAPTURE_POSITION=str(a.position),LIE_CAPTURE_FIRST_DECODE='1',LIE_CAPTURE_MOE='1',LIE_CAPTURE_ALL_MOE='1',LIE_CAPTURE_GDN_REPLAY='1',LIE_ACTIVATIONS_DIR=str(destination))
         if name=='native' and a.second_state:arm_env['LIE_CAPTURE_SECOND_GDN_STATE']='1'
+        if name=='native' and a.trace_frontier:arm_env['LIE_FRONTIER_TRACE_DIR']=str(OUT/'native-frontier')
+        if name=='native' and a.ple_intermediates:arm_env['LIE_CAPTURE_PLE_INTERMEDIATES']='1'
+        if name=='native' and a.ple_weights:arm_env['LIE_CAPTURE_PLE_WEIGHTS']='1'
         proof=OUT/name;proof.mkdir();record['arms'].append({'name':name,'argv':argv});save('result.json',record)
         code=r.run(ROOT,CAP,proof,argv,mounts=mounts,env=arm_env,gpu=gpu,budget_mib=112640 if gpu else 8192,timeout=1800,lease_fd=fd,
                    thermal_profile='fan-controller-firmware-margin-v1' if gpu else 'conservative')
@@ -154,8 +173,10 @@ try:
     nids,oids=n[0]['ids'],q[0]['ids']
     if len(nids)!=selected+1 or len(oids)!=selected+1 or nids[:selected]!=oids[:selected]:raise RuntimeError('Input history differs before selected logits')
     for name,actual in (('native',nids),('original',oids)):
-        if actual!=references[name][:selected+1]:raise RuntimeError('Diagnostic alters sampled output: '+name)
-    record['captured_prefixes_reproduce_current_controls']=True
+        expected=references['original' if name=='native' and a.qualification_attempt else name][:selected+1]
+        if actual!=expected:raise RuntimeError('Diagnostic differs from bound output control: '+name)
+    record['captured_prefixes_reproduce_current_controls']=not bool(a.qualification_attempt)
+    record['native_matches_original_control']=nids==references['original'][:selected+1]
     record['output_ids']={'native':nids,'original_v061':oids}
     left=(destination/'logits.bf16').read_bytes();right=(OUT/'original-activations/logits.bf16').read_bytes()
     if len(left)!=496640 or len(right)!=len(left):raise RuntimeError('Selected logits capture shape/count differs')
@@ -172,7 +193,7 @@ try:
     save('logits-comparison.json',comparison);record['logits_comparison']=comparison
     native_files={path.name:hashlib.sha256(path.read_bytes()).hexdigest() for path in destination.iterdir() if path.is_file()}
     original_files={path.name:hashlib.sha256(path.read_bytes()).hexdigest() for path in (OUT/'original-activations').iterdir() if path.is_file()}
-    if len(native_files)!=1513 or native_files.keys()!=original_files.keys():raise RuntimeError('Decode computed-field capture count differs')
+    if len(native_files)!=1513+15*bool(a.ple_intermediates)+6*bool(a.ple_weights) or native_files.keys()!=original_files.keys():raise RuntimeError('Decode computed-field capture count differs')
     comparisons={}
     for name in sorted(native_files):
         xraw=(destination/name).read_bytes();yraw=(OUT/'original-activations'/name).read_bytes()
@@ -188,7 +209,7 @@ try:
                 item.update(max_abs=max(error),rms=math.sqrt(math.fsum(v*v for v in error)/len(error)))
             else:item['nonfinite']=True
         comparisons[name]=item
-    if a.position==65:
+    if a.position==65 and not a.qualification_attempt:
         preserved={name:hashlib.sha256((OUT/name).read_bytes()).hexdigest()==digest for name,digest in prior_files.items()}
         save('retained-first-decode-comparison.json',preserved)
         if not all(preserved.values()):raise RuntimeError('Expanded observers changed the previously qualified first decode')
@@ -197,6 +218,17 @@ try:
     record['first_nonexact_gdn_field']=next((name for name in comparisons if name.startswith('gdn-') and not comparisons[name]['exact']),None)
     record['artifacts_sha256']={'test-cuda-forward-capture':hashlib.sha256((b/'test-cuda-forward-capture').read_bytes()).hexdigest()}
     original_log=(OUT/'original-v061/command.log').read_text().splitlines()
+    if a.ple_weights:
+        dispatch={}
+        for backend,lines in (('native',log),('original',[json.loads(line) for line in original_log if line.startswith('{')])):
+            rows=[row for row in lines if row.get('event')=='ple_projection_capture']
+            if len(rows)!=2:raise RuntimeError('Missing PLE projection dispatch: '+backend)
+            dispatch[backend]=rows
+        weights={name:comparisons[name] for name in (f'ple-000-{projection}-{field}' for projection in ('key','value') for field in ('words.i32','scales.bf16','biases.bf16'))}
+        record['ple_projection_weights']=weights
+        record['ple_projection_dispatch']=dispatch
+        record['all_ple_projection_weights_exact']=all(v['exact'] for v in weights.values())
+        record['ple_projection_dispatch_equal']=dispatch['native']==dispatch['original']
     state_metadata=[json.loads(line) for line in original_log if line.startswith('{') and json.loads(line).get('event')=='gdn_state_capture']
     if len(state_metadata)!=1 or state_metadata[0]['position']!=a.position or state_metadata[0]['pending_fold']!=(selected>1) or state_metadata[0].get('linear_layer')!=state_layer:raise RuntimeError('Original committed frontier observation differs')
     record['original_state_frontier']=state_metadata[0]
@@ -205,8 +237,44 @@ try:
                                         ('moe-wb',('h.bf16','inject.bf16','hout.bf16','pss.f32'))) for field in fields)
     record['moe_comparison']={name:comparisons[name] for name in moe_order}
     record['first_nonexact_moe_field']=next((name for name in moe_order if not comparisons[name]['exact']),None)
+    ple_order=tuple('ple-000-'+field for field in ('before.bf16','words.i32','scales.bf16','biases.bf16',
+                    'nk.f32','nq.f32','nc.f32','cw.bf16','tail.bf16','x.bf16','xs.f32','keys.bf16',
+                    'values.bf16','gated.bf16','pss.f32','nrow.bf16','after.bf16'))
+    if a.ple_intermediates:
+        record['ple_intermediates_comparison']={name:comparisons[name] for name in ple_order}
+        record['first_nonexact_ple_field']=next((name for name in ple_order if not comparisons[name]['exact']),None)
     save('activation-comparison.json',comparisons)
     save('activation-manifest.json',{str(Path(directory)/name):digest for directory,files in (('native-activations',native_files),('original-activations',original_files)) for name,digest in files.items()})
+    if a.trace_frontier:
+        traced={};trace_manifest={}
+        fields=('state-in.f32','conv-in.bf16','projection.bf16','k.f32','v.bf16','g.f32','beta.f32','output.bf16','sums.f32')
+        expected={f'prefix-{position:03d}-gdn-001-{field}' for position in range(65,a.position+1) for field in fields}
+        for directory in ('native-frontier','original-frontier'):
+            actual={path.name for path in (OUT/directory).iterdir() if path.is_file()}
+            if actual!=expected:raise RuntimeError('Full preceding-frontier field set differs: '+directory)
+        first=None
+        for position in range(65,a.position+1):
+            for field in fields:
+                name=f'prefix-{position:03d}-gdn-001-{field}'
+                xraw=(OUT/'native-frontier'/name).read_bytes();yraw=(OUT/'original-frontier'/name).read_bytes()
+                if len(xraw)!=len(yraw):raise RuntimeError('Preceding-frontier shape differs: '+name)
+                width=2 if field.endswith('.bf16') else 4
+                item={'position':position,'field':field,'elements':len(xraw)//width,'exact':xraw==yraw,
+                      'native_sha256':hashlib.sha256(xraw).hexdigest(),'original_sha256':hashlib.sha256(yraw).hexdigest()}
+                trace_manifest['native-frontier/'+name]=item['native_sha256'];trace_manifest['original-frontier/'+name]=item['original_sha256']
+                if not item['exact'] and first is None:
+                    first=name;item['exact_elements']=sum(xraw[i:i+width]==yraw[i:i+width] for i in range(0,len(xraw),width))
+                    xx=decode(xraw) if width==2 else [v[0] for v in struct.iter_unpack('<f',xraw)]
+                    yy=decode(yraw) if width==2 else [v[0] for v in struct.iter_unpack('<f',yraw)]
+                    if not all(math.isfinite(v) for v in xx+yy):raise RuntimeError('First changed preceding field is not finite')
+                    delta=[abs(left-right) for left,right in zip(xx,yy)]
+                    item.update(max_abs=max(delta),rms=math.sqrt(math.fsum(v*v for v in delta)/len(delta)))
+                traced[name]=item
+        save('frontier-comparison.json',traced);save('frontier-manifest.json',trace_manifest)
+        record['preceding_frontier_trace']={'positions':selected,'fields_per_position':len(fields),'fields_compared':len(traced),
+                                           'all_fields_exact':all(v['exact'] for v in traced.values()),'first_nonexact_field':first,
+                                           'first_nonexact_comparison':traced[first] if first else None,
+                                           'scope':'Linear layer1 current-row input after prior accepted-row fold, every decode from65 through selected; no monotonicity assumption'}
     record['computed_fields_compared']=len(comparisons);record['exact_fields']=sum(v['exact'] for v in comparisons.values())
     record['all_fields_exact']=all(v['exact'] for v in comparisons.values())
     order=('h','pss','normed','act','act_sums','inject','mixed','mix_sums')

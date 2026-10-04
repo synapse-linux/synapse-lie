@@ -1,5 +1,14 @@
 # synapse-lie — Local Inference Engine
 
+The native QMM plan now matches the original PLE key/value reduction order.
+All 1,534 observed fields at the preceding decode divergence and all 873 GDN1
+frontier fields are exact. Complete 256-output controls match the fresh original
+at 64 and 131072 physical prompt tokens. The remaining 178 production hashes,
+including shared C17 reactive inference, are preserved. Performance stays below
+the target: native/original 128K prefill 1600.90/2341.08 and decode 25.81/27.91 tok/s.
+See [the corrected dispatch, complete values and qualification](docs/DGX-PLE-DISPATCH.md).
+Historical numerical failures and their source-bound receipts remain below.
+
 The first two native AR decode steps now match all1,513 observed fields of
 the unchanged complete original, including every48-layer MoE and all vocabulary
 logits. Observed committed states of the first two linear layers also match.
