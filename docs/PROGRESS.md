@@ -1,5 +1,23 @@
 # Isolated OpenAI reactive API increment
 
+## Rebuilt HC loader model controls — 2026-10-04
+
+Fresh native/current-original128K diagnostic controls match all548 fields,
+including256 complete vocabulary logits, consumed prompt caches and equivalent
+late linear inputs. All256 outputs match; all548 original hashes retain the
+preceding control. The last pending original recurrent candidate is excluded.
+Observer build/native-ASan/original arms/controller0; separate uninstrumented
+native/original arms/controller0 retain256 outputs, with prefill1722.700/2338.477
+and decode25.795/31.011 tok/s. These are one-trial AR controls, not causal gains.
+
+All183 runtime/build hashes,403 sources and six qualified artifacts are stable;
+shared C17 reactive/state/metrics sources are unchanged. Complete raw activations
+and source-bound archive/member verification persist locally/remotely. Reference
+STOP/configuration preserved, GPU/lease free. Prefill fusion stays unselected;
+original eligibility/self-check/fallback and remaining execution branches must
+be integrated before complete conversion/performance acceptance.
+[Scope and receipts](DGX-HC-TILED-MODEL.md).
+
 ## Original HC tiled/fragment loading — 2026-10-04
 
 The C17 weight owner keeps both original layouts from one checked source read,

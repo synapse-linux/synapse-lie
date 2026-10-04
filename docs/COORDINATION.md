@@ -1,5 +1,27 @@
 # DS4 / synapse-lie coordination
 
+## Rebuilt HC loader full128K controls — 2026-10-04
+
+Dedicated .158 retains exclusive persistent lease device66306/inode35395086.
+Four-file capsule6eedc762e587eebb verifies original849/compiled403 sources and
+all183 production/build files, without production changes. Observer build,
+native-ASan/current-original diagnostic arms/controller0 match all548 fields,
+all256 logits/output IDs and every preceding original field hash. Separately
+uninstrumented native/original arms/controller0 retain256 IDs; prefill is
+1722.700/2338.477 and decode25.795/31.011 tok/s, without performance acceptance.
+
+Collector4a908ecfaf079ca1 and three independent postflights all exit0;1352 raw
+activation bindings,827/571/16 archive members and5/6,5/6,3/4 retired identities
+verify. All three archives and every member verify locally. Original source,
+183 compiled runtime hashes, six qualified artifacts and observer stay stable.
+Both campaigns verify GPU free/reference STOP/full configuration/image/mounts.
+Sources/builds/cache/raw proofs stay persistent outside`/tmp`. Diagnostic and
+uninstrumented monitoring record411/380 samples, GPU peaks76/78 C and ACPI87/88.2 C,
+fan maximum12/12 with continued monitoring and no violations. No .157 mutation,
+install, tuning, model conversion, foreign signal, HTTP restart or publication;
+the saved helper prefix is reused. Fusion remains unselected and complete
+execution conversion stays open. [Scope](DGX-HC-TILED-MODEL.md).
+
 ## Original HC tiled/fragment loader — 2026-10-04
 
 Dedicated .158 reacquires the existing lease device66306/inode35395086 for all14

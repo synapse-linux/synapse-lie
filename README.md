@@ -1,16 +1,23 @@
 # synapse-lie — Local Inference Engine
 
+The [rebuilt HC loader model control](docs/DGX-HC-TILED-MODEL.md) now matches
+all548 fresh128K state/logits fields, all256 full logits and complete256 AR
+outputs. Separate uninstrumented native/original controls measure prefill
+1722.700/2338.477 and decode25.795/31.011 tok/s. All183 runtime/build hashes,
+shared C17 reactive contracts and six loader binaries remain unchanged. Original
+fusion activation and complete execution/performance acceptance remain open.
+
 The [original HC tiled/fragment loader](docs/DGX-HC-TILED-LOADER.md) now matches
 all1164 fields across97 actual model connections, plus108 selected GPU fields.
 All14 build/CPU/CUDA/sanitizer arms pass; memory plans include both layouts from
 one source read. Static weight-view consumers are rebuilt together. Fusion
-activation and new full model/performance controls remain open.
+activation and complete original execution/performance acceptance remain open.
 
 The [original HC prefill upmix primitive](docs/DGX-PREFILL-UPMIX.md) passes
 the unchanged original self-check, all30 exact output comparisons through
 chunk2048, host and CUDA sanitizer gates. Its isolated candidate library is
 not selected by the model executor; original self-check/fallback integration
-and full model/performance requalification remain open.
+and full model/performance requalification after activation remain open.
 
 The [full logits and equivalent state comparison](docs/DGX-STATE-LOGITS.md)
 matches all548 observed128K fields, including all256 complete vocabulary

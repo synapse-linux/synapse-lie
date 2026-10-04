@@ -1,0 +1,18 @@
+{
+  "exit_code": 0,
+  "errors": [],
+  "started_ns": 1791119538858580756,
+  "command": [
+    "python3",
+    "-B",
+    "tools/tensorfold-v061/verify-hc-tiled-model-archive.py",
+    "--arm",
+    "performance"
+  ],
+  "scope": "Every owned downloaded tar member SHA-256, size and name; no extraction or model inference",
+  "members_verified": 16,
+  "uncompressed_bytes": 1925347,
+  "archive_sha256": "cf73abfdb74ec1c0809cadb9f87c3708eb59a48df5a7d42163fcfebfae93cbe7",
+  "archive_bytes": 48227,
+  "ended_ns": 1791119538862400896
+}

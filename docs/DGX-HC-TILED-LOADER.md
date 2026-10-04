@@ -70,3 +70,7 @@ model controls must precede fusion activation, followed by original eligibility,
 owner self-check/fallback and full numerical/performance recapture. Prior128K
 prefill remains1720.745/2342.860 tok/s and decode25.829/30.978 native/original.
 Complete execution conversion and performance acceptance remain open.
+
+The subsequent [full128K model controls](DGX-HC-TILED-MODEL.md) now qualify the
+unchanged rebuilt loader's548 observed fields and complete256 AR outputs.
+Use `--hc-tiled-model` to include that fresh numerical/benchmark evidence.

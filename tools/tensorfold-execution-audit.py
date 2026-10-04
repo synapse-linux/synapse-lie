@@ -18,7 +18,9 @@ def main():
     parser.add_argument('--state-logits', action='store_true', help='Audit full256 logits and equivalent128K state frontiers after router restoration')
     parser.add_argument('--prefill-upmix', action='store_true', help='Also audit the independently qualified dormant prefill HC primitive and its explicit CMake additions')
     parser.add_argument('--hc-tiled-loader', action='store_true', help='Also verify the qualified HC tiled/fragment loader and its complete rebuilt source binding')
+    parser.add_argument('--hc-tiled-model', action='store_true', help='Also verify fresh full128K model/state/logits and uninstrumented controls after the loader rebuild')
     args = parser.parse_args()
+    args.hc_tiled_loader = args.hc_tiled_loader or args.hc_tiled_model
     args.prefill_upmix = args.prefill_upmix or args.hc_tiled_loader
     args.state_logits = args.state_logits or args.prefill_upmix
     args.router = args.router or args.state_logits
@@ -281,6 +283,81 @@ def main():
                              hc_layout_original_connections=97, rebuilt_loader_model_forward_qualified=False,
                              rebuilt_loader_performance_measured=False)
         receipt_hashes.update({str(path.relative_to(root)): digest(path) for path in loader_root.glob('*.json') if path.name != 'execution-audit.json'})
+    if args.hc_tiled_model:
+        model_root = root / 'docs/benchmarks/2026-10-04/dgx-hc-tiled-model'
+        bindings = json.loads((model_root / 'receipt-bindings.json').read_text())
+        if bindings['exit_code']:
+            raise RuntimeError('Rebuilt model receipts were not verified')
+        for name, expected in bindings['files_sha256'].items():
+            if digest(model_root / name) != expected:
+                raise RuntimeError('Rebuilt model receipt changed: ' + name)
+        capture = json.loads((model_root / 'capture.json').read_text())
+        performance = json.loads((model_root / '128k-control.json').read_text())
+        model_source = json.loads((model_root / 'source.json').read_text())
+        if len(model_source['manifest']) != 4 or not capture['capsule'].endswith('/' + model_source['capsule']) or capture['source_files_verified'].get(model_source['capsule']) != 4 or performance['capsule'] != capture['capsule']:
+            raise RuntimeError('Rebuilt model source capsule differs')
+        for name, expected in model_source['manifest'].items():
+            if digest(root / name) != expected:
+                raise RuntimeError('Rebuilt model controller/observer source differs: ' + name)
+        for name, value, arms in (('capture', capture, 3), ('performance', performance, 2)):
+            if value['exit_code'] or len(value['arms']) != arms or any(v['exit_code'] for v in value['arms']):
+                raise RuntimeError('Rebuilt model arms differ: ' + name)
+            if value['compiled_runtime_files_identical'] != 183 or value['compiled_source_manifest_sha256'] != loader['compiled_source_manifest_sha256'] or value['qualified_artifacts_sha256'] != loader['artifacts_sha256']:
+                raise RuntimeError('Rebuilt model source/artifact binding differs: ' + name)
+            if value['prefill_upmix_model_selected'] or not value['sources_and_qualified_artifacts_preserved'] or not value['gpu_free'] or not value['reference_configuration_preserved']:
+                raise RuntimeError('Rebuilt model selection/postflight differs: ' + name)
+            if (value['physical_prompt_tokens'], value['context_capacity'], value['output_tokens'], value['chunk_limit'], value['kv_bits'], value['concurrency'], value['native_io_workers'], value['drafts']) != (131072, 262144, 256, 2048, 8, 1, 16, False):
+                raise RuntimeError('Rebuilt model physical-input/options differ: ' + name)
+        current_fields = json.loads((model_root / 'field-comparison.json').read_text())['fields']
+        current_manifest = json.loads((model_root / 'activation-manifest.json').read_text())
+        preceding_fields = {row['name']: row for row in json.loads((state_root / 'field-comparison.json').read_text())['fields']}
+        if len(current_fields) != 548 or len(current_manifest) != 1352 or {r['name'] for r in current_fields} != set(preceding_fields):
+            raise RuntimeError('Rebuilt complete state/logits coverage differs')
+        for row in current_fields:
+            if not row['exact'] or row['first_byte_mismatch'] is not None or row['native_sha256'] != row['original_sha256'] or row['bytes'] != preceding_fields[row['name']]['bytes']:
+                raise RuntimeError('Rebuilt computed field differs: ' + row['name'])
+            if row['original_sha256'] != preceding_fields[row['name']]['original_sha256']:
+                raise RuntimeError('Unchanged original field differs from frozen control: ' + row['name'])
+            for side in ('native', 'original'):
+                if current_manifest[side + '-activations/' + row['name']] != row[side + '_sha256']:
+                    raise RuntimeError('Rebuilt raw witness binding differs: ' + row['name'])
+        if not capture['all_fields_exact'] or not capture['all256_logits_equal'] or not capture['all256_outputs_equal'] or capture['timings_usable'] or not capture['pending_last_recurrent_row_excluded']:
+            raise RuntimeError('Rebuilt numerical/frontier gate differs')
+        if (capture['prefill_state_frontier'], capture['decode_input_frontier'], capture['decode_cache_frontier']) != (131072, 131326, 131327):
+            raise RuntimeError('Rebuilt equivalent state frontiers differ')
+        if not performance['all_full_ids_equal'] or performance['full_output_witnesses'] != 2:
+            raise RuntimeError('Rebuilt uninstrumented full256 output witness differs')
+        captured_outputs = json.loads((model_root / 'output-comparison.json').read_text())
+        control_outputs = json.loads((model_root / '128k-outputs.json').read_text())
+        ids = control_outputs['current_original_ids']
+        if len(ids) != 256 or not captured_outputs['exact'] or captured_outputs['count'] != 256 or any(captured_outputs[name] != ids for name in ('native_ids', 'original_ids', 'device_selected_ids', 'retained_ids')):
+            raise RuntimeError('Instrumented/uninstrumented complete output sequences differ')
+        if (performance['warmups'], performance['repetitions'], performance['temperature'], performance['seed'], performance['top_k'], performance['top_p']) != (0, 1, 0, 1234, 20, .95):
+            raise RuntimeError('Rebuilt uninstrumented sampling/trial controls differ')
+        for side in ('native', 'original', 'performance'):
+            collection, postflight, download, members = [json.loads((model_root / (side + '-' + name)).read_text())
+                                                        for name in ('collection.json', 'postflight.json', 'download.json', 'members.json')]
+            if any(v['exit_code'] for v in (collection, postflight, download, members)) or len({v['archive_sha256'] for v in (collection, postflight, download, members)}) != 1:
+                raise RuntimeError('Rebuilt model archive verification differs: ' + side)
+            if collection['files_verified'] != members['members_verified'] or postflight['owned_identities_absent'] != collection['owned_identities_absent'] + 1 or postflight['qualified_artifacts_sha256'] != loader['artifacts_sha256']:
+                raise RuntimeError('Rebuilt model archival coverage/retirement/artifacts differ: ' + side)
+            if side != 'performance' and collection['activation_files_verified'] != 1352:
+                raise RuntimeError('Rebuilt model archived activation coverage differs')
+        timing = json.loads((model_root / 'timing-summary.json').read_text())
+        if not timing['quality_qualified'] or set(timing['arms']) != {'native', 'original-v061'}:
+            raise RuntimeError('Rebuilt uninstrumented timing scope differs')
+        original_execution = json.loads((model_root / 'original-execution.json').read_text())
+        for kind, side in (('capture', 'original'), ('performance', 'performance')):
+            value = original_execution[kind]
+            if not all(value[key] for key in ('multi_decoder_eager', 'hc_write_norm_enabled', 'hc_upmix_enabled')):
+                raise RuntimeError('Current unchanged original execution selection differs')
+            collected = json.loads((model_root / (side + '-collection.json')).read_text())
+            if collected['files'][value['evidence_file']] != value['sha256']:
+                raise RuntimeError('Current original execution log archive binding differs')
+        current_gates.update(rebuilt_loader_model_forward_qualified=True, rebuilt_loader_state_logits_fields_exact=548,
+                             rebuilt_loader_full_logits_vectors_exact=256, rebuilt_loader_performance_measured=True,
+                             rebuilt_loader_uninstrumented_control=timing['arms'])
+        receipt_hashes.update({str(path.relative_to(root)): digest(path) for path in model_root.glob('*.json') if path.name != 'execution-audit.json'})
     if args.state_logits:
         receipt_hashes.update({str(path.relative_to(root)): digest(path) for path in state_root.glob('*.json') if path.name != 'execution-audit.json'})
     for workload in ('prose', '128k'):
@@ -355,8 +432,13 @@ def main():
                      'All256 complete BF16 logits and548 observed128K fields are exact, including full committed prompt caches and every linear layer input at frontier131326. Final original pending recurrent candidate is excluded. Matching state values does not accept extra launches/copies or original multi dispatch replacement.')
                     if name == 'state-and-completion' else (name, upstream, native, status, description)
                     for name, upstream, native, status, description in bindings]
-    if args.hc_tiled_loader:
+    if args.hc_tiled_loader and not args.hc_tiled_model:
         bindings = [(name, upstream, native, status, 'Preceding router artifacts only; the loader rebuild has no new full model control. ' + description)
+                    if name == 'state-and-completion' else (name, upstream, native, status, description)
+                    for name, upstream, native, status, description in bindings]
+    if args.hc_tiled_model:
+        bindings = [(name, upstream, native, 'rebuilt-loader-full-logits-and-equivalent-state-qualified-execution-open',
+                     'Fresh rebuilt-loader and unchanged original controls match all548 fields, all256 full logits and full256 AR outputs at128K. Timings are from separate uninstrumented arms; the final pending recurrent candidate and complete execution/performance acceptance remain open.')
                     if name == 'state-and-completion' else (name, upstream, native, status, description)
                     for name, upstream, native, status, description in bindings]
     entries = []
@@ -376,7 +458,7 @@ def main():
                             original_sha256={prefix + name: manifest['files'][prefix + name] for name in ('weights.py', 'qmm.py')},
                             native_sha256={name: digest(root / name) for name in ('src/affine4_tiled.c', 'src/cuda_qwen_weights.c', 'src/models/qwen_model_weights.c')},
                             status='actual-weight-layout-and-selected-device-loading-qualified',
-                            observation='All97 HC connections/1164 planes and selected108 CUDA planes are exact. Original tiled words and unpadded group-major BF16 parameters coexist with fragment loans; admission includes both. Dormant fusion and new full model/performance controls remain open.'))
+                            observation='All97 HC connections/1164 planes and selected108 CUDA planes are exact. Original tiled words and unpadded group-major BF16 parameters coexist with fragment loans; admission includes both. Dormant fusion remains open. ' + ('Fresh full128K model/performance controls pass; complete execution/performance acceptance remains open.' if args.hc_tiled_model else 'New full model/performance controls remain open.')))
     result = {
         'schema': 'synapse-lie.tensorfold-execution-audit.v1',
         'scope': 'Static pinned source audit and saved GPU execution receipts; no new model forward or causal performance attribution',
@@ -389,9 +471,9 @@ def main():
         'independent_prefill_upmix_source_files_verified': 7 if args.prefill_upmix else 0,
         'runtime_changes_since_qsa64': (['kernels/cuda/moe.cu'] if args.router else []) + loader_changes,
         'controls': controls, 'receipt_sha256': receipt_hashes,
-        'native_qualification': 'qsa64-router' if args.router else 'qsa64' if args.qsa64 else 'preceding-qmm',
+        'native_qualification': 'hc-tiled-loader-model128k' if args.hc_tiled_model else 'hc-tiled-loader' if args.hc_tiled_loader else 'qsa64-router' if args.router else 'qsa64' if args.qsa64 else 'preceding-qmm',
         'controls_are_preceding_router_baseline': args.router,
-        'model_controls_precede_hc_loader_rebuild': args.hc_tiled_loader,
+        'model_controls_precede_hc_loader_rebuild': args.hc_tiled_loader and not args.hc_tiled_model,
         'current_numerical_gates': current_gates,
         'conversion_one_to_one_accepted': False,
         'performance_accepted': False,

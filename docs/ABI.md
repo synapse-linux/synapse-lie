@@ -1,5 +1,11 @@
 # Experimental transitional execution ABI 2
 
+The [rebuilt HC loader model controls](DGX-HC-TILED-MODEL.md) change no production
+ABI or contract. All183 runtime/build hashes and six qualified binaries stay
+identical while fresh full128K logits/equivalent-state and uninstrumented AR
+controls repeat. Diagnostic copies/waits remain outside performance evidence;
+the dormant prefill fusion and unobserved original pending state remain open.
+
 The [HC tiled/fragment loader](DGX-HC-TILED-LOADER.md) appends tiled layouts to
 the host HC metadata and tiled matrix loans to `lie_cuda_qwen_hc_weights`.
 Old field offsets remain, but structure/enclosing-view sizes change; rebuild

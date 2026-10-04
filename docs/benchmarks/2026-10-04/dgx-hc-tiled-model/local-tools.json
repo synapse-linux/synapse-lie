@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "syntax_files_checked": [
+    "tools/dgx-parity-remote.py",
+    "tools/tensorfold-v061/run-hc-tiled-state-logits.py",
+    "tools/tensorfold-v061/run-hc-tiled-128k-parity.py",
+    "tools/tensorfold-v061/collect-hc-tiled-model.py",
+    "tools/tensorfold-v061/verify-hc-tiled-model-archive.py"
+  ],
+  "controller_boundaries_match": true,
+  "postflight_collectors_only": true
+}
