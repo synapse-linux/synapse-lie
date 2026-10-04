@@ -10,6 +10,23 @@
 #include <string.h>
 static int device,check_rejection=1;static unsigned pins,allocations,calls,fail_at,submitted,heads;static uintptr_t address=UINT64_C(0x100000000);
 static const lie_qwen_model_weights *catalogue;
+static int preparation_fixture;static unsigned private_streams,prepare_calls;
+static cudaStream_t private_stream=(void*)(uintptr_t)0x7000;
+static lie_qwen_mlx_config preparation_config;
+const lie_qwen_mlx_config *__real_lie_qwen_model_weights_config(const lie_qwen_model_weights *);
+const lie_qwen_mlx_config *__wrap_lie_qwen_model_weights_config(const lie_qwen_model_weights *w) {
+    return preparation_fixture?&preparation_config:__real_lie_qwen_model_weights_config(w);
+}
+lie_status __real_lie_cuda_qwen_graph_plan(const lie_qwen_model_weights *,const lie_cuda_qwen_graph_options *,lie_cuda_qwen_graph_sizes *,lie_error *);
+lie_status __wrap_lie_cuda_qwen_graph_plan(const lie_qwen_model_weights *w,const lie_cuda_qwen_graph_options *o,lie_cuda_qwen_graph_sizes *z,lie_error *e) {
+    if(!preparation_fixture)return __real_lie_cuda_qwen_graph_plan(w,o,z,e);
+    /* Independent ownership fixture: fake loans/plan, no large model forward.
+     * The real owner must retire its private stream before these loans/pin. */
+    uint64_t h=(uint64_t)o->max_rows*2560*4*2,pss=(uint64_t)o->max_rows*10*4*4;
+    uint64_t residual=2*h+pss+16+4,logits=129*2,working=lie_cuda_hc_upmix_scratch_bytes();
+    uint64_t logits_end=((residual+15)&~UINT64_C(15))+logits;
+    *z=(lie_cuda_qwen_graph_sizes){((logits_end+15)&~UINT64_C(15))+working,working,residual,logits};return LIE_OK;
+}
 static lie_cuda_qwen_global_weights global;
 static lie_cuda_qwen_layer_weights layers[2];static lie_cuda_qwen_ple_weights ple;
 static lie_cuda_qwen_weights *store=(lie_cuda_qwen_weights*)(uintptr_t)0x1000;
@@ -34,9 +51,34 @@ static void weights(const lie_qwen_model_weights *host) {
 cudaError_t cudaGetDevice(int *p) { if(fault())return cudaErrorUnknown;*p=device;return cudaSuccess; }
 const char *cudaGetErrorString(cudaError_t e) { (void)e;return "Injected graph runtime failure"; }
 cudaError_t cudaMalloc(void **p,size_t n) { if(fault())return cudaErrorUnknown;*p=malloc(n);assert(*p);++allocations;return cudaSuccess; }
-cudaError_t cudaFree(void *p) { assert(!pending.bytes);if(fault())return cudaErrorUnknown;free(p);--allocations;return cudaSuccess; }
+cudaError_t cudaFree(void *p) { assert(!pending.bytes && !private_streams);if(fault())return cudaErrorUnknown;free(p);--allocations;return cudaSuccess; }
 cudaError_t cudaMemcpyAsync(void *d,const void *s,size_t n,int kind,cudaStream_t stream) { assert(stream==state.stream && kind==cudaMemcpyHostToDevice && !pending.bytes);if(fault())return cudaErrorUnknown;pending.dst=d;pending.src=s;pending.bytes=n;return cudaSuccess; }
-cudaError_t cudaStreamSynchronize(cudaStream_t stream) { assert(stream==state.stream);if(fault())return cudaErrorUnknown;if(pending.bytes)memcpy(pending.dst,pending.src,pending.bytes);pending.bytes=0;return cudaSuccess; }
+cudaError_t cudaStreamSynchronize(cudaStream_t stream) { assert(stream==state.stream || (private_streams && stream==private_stream));if(fault())return cudaErrorUnknown;if(pending.bytes)memcpy(pending.dst,pending.src,pending.bytes);pending.bytes=0;return cudaSuccess; }
+/* Only the explicit preparation-ownership fixture permits these operations. */
+cudaError_t cudaDeviceGetAttribute(int *out,int attr,int dev) {
+    assert(preparation_fixture && dev==device);if(fault())return cudaErrorUnknown;
+    if(attr==cudaDevAttrComputeCapabilityMajor)*out=12;
+    else if(attr==cudaDevAttrComputeCapabilityMinor)*out=1;
+    else if(attr==cudaDevAttrMultiProcessorCount)*out=48;
+    else { assert(attr==cudaDevAttrMaxThreadsPerMultiProcessor);*out=1536; }
+    return cudaSuccess;
+}
+cudaError_t cudaStreamCreateWithFlags(cudaStream_t *stream,unsigned flags) {
+    assert(preparation_fixture && flags==cudaStreamNonBlocking && !private_streams);
+    if(fault())return cudaErrorUnknown;
+    *stream=private_stream;++private_streams;return cudaSuccess;
+}
+cudaError_t cudaStreamDestroy(cudaStream_t stream) {
+    assert(preparation_fixture && private_streams==1 && stream==private_stream && !pending.bytes);
+    if(fault())return cudaErrorUnknown;
+    --private_streams;return cudaSuccess;
+}
+lie_status lie_cuda_hc_upmix_prepare(int dev,int major,int minor,uint32_t sms,uint32_t threads,void *stream,lie_cuda_span scratch,lie_cuda_hc_upmix_qualification *q,lie_error *e) {
+    (void)e;assert(preparation_fixture && dev==device && major==12 && minor==1 && sms==48 && threads==1536 && stream==private_stream && private_streams==1);
+    assert(scratch.data && scratch.bytes==lie_cuda_hc_upmix_scratch_bytes());++prepare_calls;
+    if(fault())return LIE_BACKEND_FAILED;
+    *q=(lie_cuda_hc_upmix_qualification){.passed=1,.checked=1};return LIE_OK;
+}
 lie_status lie_cuda_qwen_weights_snapshot(lie_cuda_qwen_weights *w,lie_cuda_qwen_weight_state *s,lie_error *e) { (void)e;assert(w==store);*s=(lie_cuda_qwen_weight_state){.ready=1};return LIE_OK; }
 lie_status lie_cuda_qwen_weights_pin(lie_cuda_qwen_weights *w,lie_error *e) { (void)e;assert(w==store);if(fault())return LIE_BACKEND_FAILED;++pins;return LIE_OK; }
 lie_status lie_cuda_qwen_weights_unpin(lie_cuda_qwen_weights *w,lie_error *e) { (void)e;assert(w==store && pins);if(fault())return LIE_BACKEND_FAILED;--pins;return LIE_OK; }
@@ -60,6 +102,9 @@ lie_status lie_cuda_attn_layer_guard_enqueue(const lie_cuda_attn_layer_args *a,l
 lie_status lie_cuda_ple_enqueue(const lie_cuda_ple_args *a,lie_error *e) { return operation(lie_cuda_ple_validate(a,e)); }
 lie_status lie_cuda_ple_prefix_enqueue(const lie_cuda_ple_args *a,uint32_t keep,lie_cuda_span out,lie_error *e) { return operation(lie_cuda_ple_prefix_validate(a,keep,out,e)); }
 lie_status lie_cuda_head_enqueue(const lie_cuda_head_args *a,lie_error *e) { ++heads;return operation(lie_cuda_head_validate(a,e)); }
+lie_status lie_cuda_linear_layer_prompt_guard_enqueue(const lie_cuda_linear_layer_args *a,const lie_cuda_hc_prompt_profile p[2],lie_cuda_span g,lie_error *e) { (void)a;(void)p;(void)g;(void)e;assert(0);return LIE_BACKEND_FAILED; }
+lie_status lie_cuda_attn_layer_prompt_guard_enqueue(const lie_cuda_attn_layer_args *a,const lie_cuda_hc_prompt_profile p[2],lie_cuda_span g,lie_error *e) { (void)a;(void)p;(void)g;(void)e;assert(0);return LIE_BACKEND_FAILED; }
+lie_status lie_cuda_head_prompt_enqueue(const lie_cuda_head_args *a,const lie_cuda_hc_prompt_profile *p,lie_error *e) { (void)a;(void)p;(void)e;assert(0);return LIE_BACKEND_FAILED; }
 static void init_state(const lie_qwen_mlx_config *c,unsigned rows,unsigned bits) {
     state=(lie_cuda_qwen_state){.config=*c,.options={64,33,bits,0,0,0},.status={.rows=rows,.generation=1,.phase=LIE_QWEN_STATE_ACTIVE},.stream=(void*)(uintptr_t)0x2000};
     assert(lie_cuda_qwen_state_layout(c,&state.options,&state.layout,NULL)==LIE_OK);state.arena=fake(state.layout.sizes.device_bytes).data;
@@ -115,6 +160,8 @@ int main(void) {
     unsigned cases=0,refusals=0;const unsigned capacities[]={0,1,17};
     for(unsigned cap=0;cap<3;++cap)for(unsigned mode=0;mode<2;++mode)for(unsigned bits=0;bits<=8;bits+=8)for(unsigned last=0;last<(mode?3u:2u);++last)for(unsigned rows=1;rows<=33;rows+=16) {
         lie_cuda_qwen_graph_options o=options;o.kv_bits=bits;o.logits_rows=capacities[cap];ok(lie_cuda_qwen_graph_create(store,&o,&g,&error));init_state(&f.config,rows,bits);
+        lie_cuda_qwen_graph_hc_status hc_status;ok(lie_cuda_qwen_graph_hc_snapshot(g,&hc_status,&error));
+        assert(!hc_status.upmix.passed && !hc_status.upmix.checked && !hc_status.upmix.cached && !hc_status.upmix.mismatch && !hc_status.upmix.backend_failed && !hc_status.upmix_submissions);
         if(o.logits_rows && rows>o.logits_rows && last==LIE_QWEN_HEAD_ALL) {
             unsigned before=submitted;assert(lie_cuda_qwen_graph_begin(g,&state,(lie_cuda_qwen_state_ticket){&state,1},mode,last,&error)==LIE_INVALID);
             assert(!state.status.holds && state.status.phase==LIE_QWEN_STATE_ACTIVE && submitted==before);cleanup(&g,NULL);++refusals;continue;
@@ -143,7 +190,28 @@ int main(void) {
         else { ok(lie_cuda_qwen_graph_retire(g,&error));fail_at=calls+target;assert(lie_cuda_qwen_graph_close(&g,&error)==LIE_BACKEND_FAILED && g); }
         cleanup(&g,input);++tested;
     }
+    /* New startup stream lifetime: no inference stage/transaction runs here. */
+    preparation_config=f.config;preparation_config.hidden=2560;preparation_config.hc_streams=4;preparation_config.hc_lowrank=320;
+    preparation_fixture=1;lie_cuda_qwen_graph_options po={512,1024,8,1,128u*1024u*1024u};calls=0;prepare_calls=0;
+    ok(lie_cuda_qwen_graph_create(store,&po,&g,&error));unsigned preparation_boundaries=calls;
+    assert(prepare_calls==1 && pins==1 && allocations==1 && !private_streams);
+    lie_cuda_qwen_graph_hc_status observation;ok(lie_cuda_qwen_graph_hc_snapshot(g,&observation,&error));assert(observation.upmix.checked && observation.upmix.passed && !observation.upmix_submissions);
+    cleanup(&g,NULL);
+    for(unsigned at=1;at<=preparation_boundaries;++at) {
+        calls=0;fail_at=at;assert(lie_cuda_qwen_graph_create(store,&po,&g,&error)!=LIE_OK);cleanup(&g,NULL);assert(!private_streams);
+    }
+    /* Keep a partially initialized owner with the private stream still live,
+     * then fail either synchronization or destruction during close. */
+    for(unsigned retirement=1;retirement<=2;++retirement) {
+        calls=0;fail_at=preparation_boundaries-1;
+        assert(lie_cuda_qwen_graph_create(store,&po,&g,&error)==LIE_BACKEND_FAILED && g && private_streams==1);
+        fail_at=calls+1+retirement;
+        assert(lie_cuda_qwen_graph_close(&g,&error)==LIE_BACKEND_FAILED && g && private_streams==1 && pins==1 && allocations==1);
+        cleanup(&g,NULL);assert(!private_streams);
+    }
+    preparation_fixture=0;
     lie_qwen_model_weights_close(&host);lie_weight_index_close(&idx);qwen_model_fixture_close(&f);
     assert(cases==78 && refusals==12);
-    printf("Graph contracts: %u PP/TG, BF16/int8, bounded full/last/no-head cases; %u logits-capacity refusals; %u failure boundaries: PASS (CPU STUB ONLY)\n",cases,refusals,tested);return 0;
+    printf("Graph contracts: %u PP/TG, BF16/int8, bounded full/last/no-head cases; %u logits-capacity refusals; %u failure boundaries: PASS (CPU STUB ONLY)\n",cases,refusals,tested);
+    printf("HC startup private-stream ownership: %u initialization plus 2 retirement fault boundaries: PASS (CPU STUB ONLY)\n",preparation_boundaries);return 0;
 }

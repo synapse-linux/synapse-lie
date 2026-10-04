@@ -4,7 +4,11 @@
 #include "lie/cuda_affine4.h"
 #include <assert.h>
 #include <stdio.h>
-static unsigned calls,fail_at,expert_prefill;static uintptr_t address;
+static unsigned calls,fail_at,expert_prefill;lie_status lie_cuda_hc_prompt_guard_enqueue(const lie_cuda_hc_args *a,const lie_cuda_hc_prompt_profile *p,lie_cuda_span g,lie_error *e) {
+    assert(lie_cuda_hc_prompt_validate(a,p,g,e)==LIE_OK);
+    return lie_cuda_hc_guard_enqueue(a,g,e);
+}
+static uintptr_t address;
 static lie_status step(unsigned n) { assert(++calls==n);return calls==fail_at?LIE_BACKEND_FAILED:LIE_OK; }
 lie_status lie_cuda_gdn_device(const lie_cuda_gdn_args *a,lie_error *e) { (void)a;(void)e;return step(1); }
 lie_status lie_cuda_hc_writeback_enqueue(const lie_cuda_hc_writeback_args *a,lie_error *e) { (void)e;assert(a->mode==0 || a->mode==1);return step(a->mode?5:2); }
@@ -32,29 +36,56 @@ static void projection(lie_cuda_qmm_args *a) {
 }
 int main(void) {
     lie_error e={0};
-    for (unsigned mode=0;mode<2;++mode) for(unsigned moe_mode=0;moe_mode<2;++moe_mode) {
+    for(unsigned rows=33;rows<=512;rows+=479) for (unsigned mode=0;mode<2;++mode) for(unsigned moe_mode=0;moe_mode<2;++moe_mode) {
         lie_cuda_linear_layer_args a={.abi_version=1,.struct_bytes=sizeof(a)};
-        a.attention_hc=(lie_cuda_hc_args){.abi_version=1,.struct_bytes=sizeof(a.attention_hc),.rows=33,.dims=2560,.streams=4,.low=320,.has_inject=1,.prefill=mode,.epsilon=1e-6f,.stream=(void*)1};
+        a.attention_hc=(lie_cuda_hc_args){.abi_version=1,.struct_bytes=sizeof(a.attention_hc),.rows=rows,.dims=2560,.streams=4,.low=320,.has_inject=1,.prefill=mode,.epsilon=1e-6f,.stream=(void*)1};
         a.mlp_hc=a.attention_hc;hc(&a.attention_hc);hc(&a.mlp_hc);
         a.gdn=(lie_cuda_gdn_block_args){.abi_version=1,.struct_bytes=sizeof(a.gdn),.gdn={.abi_version=1,.struct_bytes=sizeof(lie_cuda_gdn_args),
-            .mode=mode,.rows=33,.nk=16,.nv=48,.epsilon=1e-6f,.launch={1,sizeof(lie_cuda_gdn_launch),48,0},.stream=(void*)1}};
+            .mode=mode,.rows=rows,.nk=16,.nv=48,.epsilon=1e-6f,.launch={1,sizeof(lie_cuda_gdn_launch),48,0},.stream=(void*)1}};
         lie_cuda_gdn_sizes gs;assert(lie_cuda_gdn_layout(&a.gdn.gdn,&gs,&e)==LIE_OK);
         for (unsigned i=0;i<LIE_GDN_BUFFER_COUNT;++i) a.gdn.gdn.buffers[i]=span(gs.bytes[i]);
-        a.gdn.input=(lie_cuda_qmm_args){.abi_version=1,.struct_bytes=sizeof(lie_cuda_qmm_args),.m=33,.n=gs.projection_width,.k=2560,.input_stride=2560,.mode=mode,.stream=(void*)1};
+        a.gdn.input=(lie_cuda_qmm_args){.abi_version=1,.struct_bytes=sizeof(lie_cuda_qmm_args),.m=rows,.n=gs.projection_width,.k=2560,.input_stride=2560,.mode=mode,.stream=(void*)1};
         a.gdn.output=a.gdn.input;a.gdn.output.n=2560;a.gdn.output.k=a.gdn.output.input_stride=6144;projection(&a.gdn.input);projection(&a.gdn.output);
         a.gdn.input.x=a.attention_hc.buffers[LIE_HC_MIXED];a.gdn.input.sums=a.attention_hc.buffers[LIE_HC_MIX_SUMS];a.gdn.input.output=a.gdn.gdn.buffers[LIE_GDN_PROJECTION];
         a.gdn.output.x=a.gdn.gdn.buffers[LIE_GDN_OUTPUT];a.gdn.output.sums=a.gdn.gdn.buffers[LIE_GDN_SUMS];
         a.moe=(lie_cuda_moe_args){.abi_version=1,.struct_bytes=sizeof(a.moe),.dims=2560,.width=640,.input_stride=2560,
-            .plan={.abi_version=1,.struct_bytes=sizeof(lie_cuda_expert_plan),.rows=33,.slots=11,.experts=513,.prefill=moe_mode,.stream=(void*)1},
+            .plan={.abi_version=1,.struct_bytes=sizeof(lie_cuda_expert_plan),.rows=rows,.slots=11,.experts=513,.prefill=moe_mode,.stream=(void*)1},
             .launch={1,sizeof(lie_cuda_expert_launch),128,128,0},.x=a.mlp_hc.buffers[LIE_HC_MIXED]};
         lie_cuda_moe_sizes ms;assert(lie_cuda_moe_pairs_layout(&a.moe,&ms,&e)==LIE_OK);
         a.moe.router=span(ms.router);a.moe.gate_up=span(ms.gate_up);a.moe.down=span(ms.down);a.moe.logits=span(ms.logits);a.moe.weights=span(ms.weights);a.moe.act=span(ms.act);a.moe.pair_output=span(ms.pair_output);
         a.moe.plan.picks=span(ms.plan.picks_bytes);a.moe.plan.members=span(ms.plan.members_bytes);a.moe.plan.items=span(ms.plan.items_bytes);a.moe.plan.counts=span(ms.plan.counts_bytes);a.moe.plan.rank=span(ms.plan.rank_bytes);a.moe.plan.hist=span(ms.plan.hist_bytes);
-        a.input=span(33*2560*4*2);a.output=span(a.input.bytes);a.output_pss=span(33*10*4*4);a.status=span(4);
+        a.input=span((uint64_t)rows*2560*4*2);a.output=span(a.input.bytes);a.output_pss=span((uint64_t)rows*10*4*4);a.status=span(4);
         calls=fail_at=0;assert(lie_cuda_linear_layer_enqueue(&a,&e)==LIE_OK && calls==9);
         for (unsigned n=1;n<=9;++n) { calls=0;fail_at=n;assert(lie_cuda_linear_layer_enqueue(&a,&e)==LIE_BACKEND_FAILED && calls==n); }
         lie_cuda_span guard=span(4);calls=fail_at=0;assert(lie_cuda_linear_layer_guard_enqueue(&a,guard,&e)==LIE_OK && calls==9);
         for(unsigned n=1;n<=9;++n) { calls=0;fail_at=n;assert(lie_cuda_linear_layer_guard_enqueue(&a,guard,&e)==LIE_BACKEND_FAILED && calls==n); }
+        lie_cuda_hc_prompt_profile profiles[2]={{.abi_version=1,.struct_bytes=sizeof(profiles[0])},{.abi_version=1,.struct_bytes=sizeof(profiles[0])}};
+        if(mode && rows==512)for(unsigned i=0;i<2;++i) {
+            profiles[i].upmix=1;profiles[i].words=span(1638400);profiles[i].scales=span(204800);profiles[i].biases=span(204800);
+        }
+        calls=fail_at=0;assert(lie_cuda_linear_layer_prompt_guard_enqueue(&a,profiles,guard,&e)==LIE_OK && calls==9);
+        for(unsigned n=1;n<=9;++n) { calls=0;fail_at=n;assert(lie_cuda_linear_layer_prompt_guard_enqueue(&a,profiles,guard,&e)==LIE_BACKEND_FAILED && calls==n); }
+        fail_at=0;
+        if(profiles[0].upmix) {
+            lie_cuda_hc_prompt_profile bad[2]={profiles[0],profiles[1]};
+            const lie_cuda_span extra[]={a.input,a.output,a.output_pss,a.status,a.moe.router,a.moe.gate_up,a.moe.down,a.moe.logits,a.moe.weights,a.moe.act,a.moe.pair_output,a.moe.plan.picks,a.moe.plan.members,a.moe.plan.items,a.moe.plan.counts,a.moe.plan.rank,a.moe.plan.hist,a.gdn.input.words,a.gdn.output.output,guard};
+            for(unsigned which=0;which<2;++which) {
+                for(unsigned i=0;i<sizeof(extra)/sizeof(*extra);++i) {
+                    bad[which].words.data=extra[i].data;calls=0;assert(lie_cuda_linear_layer_prompt_guard_enqueue(&a,bad,guard,&e)==LIE_INVALID && !calls);bad[which]=profiles[which];
+                }
+                for(unsigned i=0;i<LIE_HC_BUFFER_COUNT;++i) {
+                    const lie_cuda_span canon[]={a.attention_hc.buffers[i],a.mlp_hc.buffers[i]};
+                    for(unsigned j=0;j<2;++j)if(canon[j].bytes) {
+                        bad[which].words.data=canon[j].data;calls=0;assert(lie_cuda_linear_layer_prompt_guard_enqueue(&a,bad,guard,&e)==LIE_INVALID && !calls);bad[which]=profiles[which];
+                    }
+                }
+                for(unsigned i=0;i<LIE_GDN_BUFFER_COUNT;++i)if(a.gdn.gdn.buffers[i].bytes) {
+                    bad[which].words.data=a.gdn.gdn.buffers[i].data;calls=0;assert(lie_cuda_linear_layer_prompt_guard_enqueue(&a,bad,guard,&e)==LIE_INVALID && !calls);bad[which]=profiles[which];
+                }
+            }
+            bad[1]=bad[0];calls=0;assert(lie_cuda_linear_layer_prompt_guard_enqueue(&a,bad,guard,&e)==LIE_INVALID && !calls);
+        }
+
         for(unsigned i=0;i<LIE_GDN_BUFFER_COUNT;++i) if(a.gdn.gdn.buffers[i].bytes)assert(lie_cuda_linear_layer_guard_validate(&a,a.gdn.gdn.buffers[i],&e)==LIE_INVALID);
         for(unsigned i=0;i<LIE_HC_BUFFER_COUNT;++i) { assert(lie_cuda_linear_layer_guard_validate(&a,a.attention_hc.buffers[i],&e)==LIE_INVALID);assert(lie_cuda_linear_layer_guard_validate(&a,a.mlp_hc.buffers[i],&e)==LIE_INVALID); }
         assert(lie_cuda_linear_layer_guard_validate(&a,a.status,&e)==LIE_INVALID);calls=0;assert(lie_cuda_linear_layer_guard_enqueue(&a,(lie_cuda_span){0},&e)==LIE_INVALID && !calls);

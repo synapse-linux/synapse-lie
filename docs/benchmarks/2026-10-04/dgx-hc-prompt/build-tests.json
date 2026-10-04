@@ -1,0 +1,105 @@
+{
+  "scope": "CPU C17 fixtures only; no GPU/model; local LSan disabled because ptrace blocks it",
+  "steps": [
+    {
+      "variant": "debug",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "evidence/native-hc-prompt-local-r2/debug",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_CORE_ONLY=ON",
+        "-DBUILD_TESTING=ON",
+        "-DLIE_CUDA_KERNELS=OFF",
+        "-DLIE_BUILD_ID=native-hc-prompt-local-r2",
+        "-DLIE_SANITIZERS=OFF"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "debug",
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/native-hc-prompt-local-r2/debug",
+        "--parallel",
+        "4",
+        "--target",
+        "test-qwen-graph-owner",
+        "test-linear-layer",
+        "test-attn-layer",
+        "test-model-io",
+        "test-hc",
+        "test-hc-prompt",
+        "test-hc-selfcheck-owner",
+        "test-hc-check-rng-contract",
+        "test-hc-prefill-upmix-contract"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "debug",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/native-hc-prompt-local-r2/debug",
+        "--output-on-failure",
+        "-R",
+        "^(qwen-graph-owner|linear-layer-contract|attn-layer-contract|model-io-contract|hc-contract|hc-prompt-contract|hc-selfcheck-owner|hc-check-rng-contract|hc-prefill-upmix-contract)-cpu$"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "asan",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "evidence/native-hc-prompt-local-r2/asan",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_CORE_ONLY=ON",
+        "-DBUILD_TESTING=ON",
+        "-DLIE_CUDA_KERNELS=OFF",
+        "-DLIE_BUILD_ID=native-hc-prompt-local-r2",
+        "-DLIE_SANITIZERS=ON"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "asan",
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/native-hc-prompt-local-r2/asan",
+        "--parallel",
+        "4",
+        "--target",
+        "test-qwen-graph-owner",
+        "test-linear-layer",
+        "test-attn-layer",
+        "test-model-io",
+        "test-hc",
+        "test-hc-prompt",
+        "test-hc-selfcheck-owner",
+        "test-hc-check-rng-contract",
+        "test-hc-prefill-upmix-contract"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "asan",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/native-hc-prompt-local-r2/asan",
+        "--output-on-failure",
+        "-R",
+        "^(qwen-graph-owner|linear-layer-contract|attn-layer-contract|model-io-contract|hc-contract|hc-prompt-contract|hc-selfcheck-owner|hc-check-rng-contract|hc-prefill-upmix-contract)-cpu$"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

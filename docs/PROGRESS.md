@@ -1,5 +1,27 @@
 # Isolated OpenAI reactive API increment
 
+## C17 HC prompt integration candidate — 2026-10-04
+
+Original geometry/capability selection, private preparation and released fallback
+are now connected in worktree source, with explicit composition contracts for
+omitted UP and full canonical/tiled loan validation. Process-lifetime C17 device
+cache holds no GPU/model loans; startup uses only the admitted working arena and
+a temporary nondefault stream. Inference keeps existing credit/cancellation/
+completion/publication with no new wait, allocation or thread.
+
+Nine focused CPU CTests pass Debug and ASan/UBSan; all recorded build/test exits0.
+Private helper covers30 failure boundaries, mismatch/failed drain and concurrent
+first callers. Model owner covers14 startup/two retirement failures, preserving
+stream/arena/pin/handle until successful retirement. CPU fixtures are not model
+inference; local LSan stays explicitly off under ptrace. The prior GPU source
+audit refuses this changed build (exit1 preserved), without weakening its gate.
+
+No new CUDA build/device check/model/performance qualification yet. No remote
+mutation; preceding qualified artifacts and their evidence remain unchanged.
+Fresh .158 build/self-check/sanitizers, actual selection and full128K numerical/
+performance controls are next. Complete engine conversion remains open.
+[Contracts, CPU receipts and remaining gates](DGX-HC-PROMPT.md).
+
 ## Original private HC CUDA generator — 2026-10-04
 
 C17 planner/checked spans and CUDA Philox mapping reproduce the original private

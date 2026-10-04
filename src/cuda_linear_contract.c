@@ -12,7 +12,7 @@ void lie_cuda_linear_writebacks(const lie_cuda_linear_layer_args *a,lie_cuda_hc_
     w[2]=w[0];w[2].mode=2;w[2].h=w[1].hout;w[2].hout=a->output;w[2].pss=a->output_pss;
     w[2].inject=m->buffers[LIE_HC_INJECT];w[2].slots=a->moe.plan.slots;w[2].y_f32=!a->moe.plan.prefill;w[2].y=a->moe.pair_output;w[2].weights=a->moe.weights;
 }
-static lie_status validate(const lie_cuda_linear_layer_args *a,const lie_cuda_span *guard,lie_error *e) {
+static lie_status validate(const lie_cuda_linear_layer_args *a,const lie_cuda_span *guard,const lie_cuda_hc_prompt_profile *profiles,lie_error *e) {
     if (!a || a->abi_version!=1 || a->struct_bytes!=sizeof(*a)) return bad(e,"Invalid linear-layer ABI");
     const lie_cuda_hc_args *h=&a->attention_hc,*m=&a->mlp_hc;const lie_cuda_gdn_block_args *g=&a->gdn;const lie_cuda_moe_args *v=&a->moe;
     lie_cuda_hc_sizes hs,ms;lie_status s=lie_cuda_hc_validate(h,&hs,e);if (s!=LIE_OK) return s;
@@ -33,7 +33,7 @@ static lie_status validate(const lie_cuda_linear_layer_args *a,const lie_cuda_sp
     if (!status || status%4 || a->status.bytes<4 || status>UINTPTR_MAX-4) return bad(e,"Invalid linear-layer status span");
     lie_cuda_gdn_sizes gs;lie_cuda_gdn_layout(&g->gdn,&gs,e);
     lie_cuda_qmm_sizes qi,qo;lie_cuda_qmm_plan(&g->input,&qi,e);lie_cuda_qmm_plan(&g->output,&qo,e);
-    enum { COUNT=2*LIE_HC_BUFFER_COUNT+LIE_GDN_BUFFER_COUNT+24 };
+    enum { COUNT=2*LIE_HC_BUFFER_COUNT+LIE_GDN_BUFFER_COUNT+24+6 };
     lie_cuda_span spans[COUNT];uint64_t bytes[COUNT];unsigned count=0;
     for (unsigned i=0;i<LIE_HC_BUFFER_COUNT;++i) { spans[count]=h->buffers[i];bytes[count++]=hs.bytes[i];spans[count]=m->buffers[i];bytes[count++]=ms.bytes[i]; }
     for (unsigned i=0;i<LIE_GDN_BUFFER_COUNT;++i) { spans[count]=g->gdn.buffers[i];bytes[count++]=gs.bytes[i]; }
@@ -45,6 +45,12 @@ static lie_status validate(const lie_cuda_linear_layer_args *a,const lie_cuda_sp
         hs.bytes[LIE_HC_H],hs.bytes[LIE_HC_H],hs.bytes[LIE_HC_PSS],4};
     _Static_assert(sizeof(extra)/sizeof(*extra)==24,"Canonical linear-layer span count");
     for (unsigned i=0;i<24;++i) { spans[count]=extra[i];bytes[count++]=sizes[i]; }
+    const lie_cuda_hc_args *hc_args[2]={h,m};
+    for(unsigned i=0;i<2;++i) {
+        lie_cuda_span tiled[3];uint64_t used[3];
+        s=lie_cuda_hc_prompt_spans(hc_args[i],profiles?&profiles[i]:NULL,tiled,used,e);if(s!=LIE_OK)return s;
+        for(unsigned j=0;j<3;++j) { spans[count]=tiled[j];bytes[count++]=used[j]; }
+    }
     for (unsigned i=0;i<count;++i) for (unsigned j=0;j<i;++j) {
         uintptr_t p=(uintptr_t)spans[i].data,q=(uintptr_t)spans[j].data;
         if (bytes[i] && bytes[j] && p<q+bytes[j] && q<p+bytes[i]) return bad(e,"Linear-layer canonical buffers overlap");
@@ -52,5 +58,6 @@ static lie_status validate(const lie_cuda_linear_layer_args *a,const lie_cuda_sp
     return guard?lie_cuda_guard_spans(*guard,spans,bytes,count,e):LIE_OK;
 }
 
-lie_status lie_cuda_linear_layer_validate(const lie_cuda_linear_layer_args *a,lie_error *e) { return validate(a,NULL,e); }
-lie_status lie_cuda_linear_layer_guard_validate(const lie_cuda_linear_layer_args *a,lie_cuda_span guard,lie_error *e) { return validate(a,&guard,e); }
+lie_status lie_cuda_linear_layer_validate(const lie_cuda_linear_layer_args *a,lie_error *e) { return validate(a,NULL,NULL,e); }
+lie_status lie_cuda_linear_layer_guard_validate(const lie_cuda_linear_layer_args *a,lie_cuda_span guard,lie_error *e) { return validate(a,&guard,NULL,e); }
+lie_status lie_cuda_linear_layer_prompt_guard_validate(const lie_cuda_linear_layer_args *a,const lie_cuda_hc_prompt_profile profiles[2],lie_cuda_span guard,lie_error *e) { return validate(a,&guard,profiles,e); }

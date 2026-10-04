@@ -14,6 +14,10 @@ lie_status lie_cuda_moe_pairs_guard_enqueue(const lie_cuda_moe_args *a,lie_cuda_
 lie_status lie_cuda_attn_layer_check(const lie_cuda_attn_layer_args *a,lie_error *e) { (void)a;(void)e;return step(9); }
 lie_status lie_cuda_attn_block_guard_enqueue_summed(const lie_cuda_attn_block_args *a,lie_cuda_span g,lie_error *e) { assert(g.data);return lie_cuda_attn_block_enqueue_summed(a,e); }
 lie_status lie_cuda_attn_layer_guard_check(const lie_cuda_attn_layer_args *a,lie_cuda_span g,lie_error *e) { assert(g.data);return lie_cuda_attn_layer_check(a,e); }
+lie_status lie_cuda_hc_prompt_guard_enqueue(const lie_cuda_hc_args *a,const lie_cuda_hc_prompt_profile *p,lie_cuda_span g,lie_error *e) {
+    assert(lie_cuda_hc_prompt_validate(a,p,g,e)==LIE_OK);
+    return lie_cuda_hc_guard_enqueue(a,g,e);
+}
 static uintptr_t address=0x10000;
 static lie_cuda_span fake(size_t bytes) { if(!bytes)return (lie_cuda_span){0};uintptr_t at=address;address+=(bytes+255)/256*256+256;return (lie_cuda_span){(void*)at,bytes}; }
 int main(void) {
@@ -38,5 +42,19 @@ int main(void) {
         b=a;b.moe.plan.stream=(void*)2;assert(lie_cuda_attn_layer_validate(&b,&e)==LIE_INVALID);
         b=a;b.moe.plan.prefill=2;assert(lie_cuda_attn_layer_validate(&b,&e)==LIE_INVALID);
     }
+    lie_cuda_attn_layer_args a=lie_test_attn_layer_make_modes(512,1048576,1,1,8,0,(void*)1,fake);
+    lie_cuda_span guard=fake(4);lie_cuda_hc_prompt_profile profiles[2];
+    for(unsigned i=0;i<2;++i)profiles[i]=(lie_cuda_hc_prompt_profile){1,sizeof(profiles[i]),1,fake(1638400),fake(204800),fake(204800)};
+    calls=fail_at=0;assert(lie_cuda_attn_layer_prompt_guard_enqueue(&a,profiles,guard,&e)==LIE_OK && calls==9);
+    for(unsigned stop=1;stop<=9;++stop) { calls=0;fail_at=stop;assert(lie_cuda_attn_layer_prompt_guard_enqueue(&a,profiles,guard,&e)==LIE_BACKEND_FAILED && calls==stop); }
+    fail_at=0;lie_cuda_span *spans[96];lie_test_attn_layer_spans(&a,spans);
+    for(unsigned which=0;which<2;++which)for(unsigned i=0;i<96;++i)if(spans[i]->bytes) {
+        lie_cuda_hc_prompt_profile bad[2]={profiles[0],profiles[1]};bad[which].words.data=spans[i]->data;calls=0;
+        assert(lie_cuda_attn_layer_prompt_guard_enqueue(&a,bad,guard,&e)==LIE_INVALID && !calls);
+    }
+    lie_cuda_hc_prompt_profile bad[2]={profiles[0],profiles[0]};calls=0;
+    assert(lie_cuda_attn_layer_prompt_guard_enqueue(&a,bad,guard,&e)==LIE_INVALID && !calls);
+    bad[1]=profiles[1];bad[0].words.data=guard.data;
+    assert(lie_cuda_attn_layer_prompt_guard_enqueue(&a,bad,guard,&e)==LIE_INVALID && !calls);
     puts("C17 attention layer connections, extents, aliases and stopping order: PASS (CPU ONLY)");return 0;
 }

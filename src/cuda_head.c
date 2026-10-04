@@ -6,3 +6,9 @@ lie_status lie_cuda_head_enqueue(const lie_cuda_head_args *a,lie_error *e) {
     s=lie_cuda_qmm_guarded_enqueue_summed(&a->projection,a->upstream_status,e);if(s!=LIE_OK)return s;
     return lie_cuda_head_check(a,e);
 }
+lie_status lie_cuda_head_prompt_enqueue(const lie_cuda_head_args *a,const lie_cuda_hc_prompt_profile *p,lie_error *e) {
+    lie_status s=lie_cuda_head_prompt_validate(a,p,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_hc_prompt_guard_enqueue(&a->mixer,p,a->upstream_status,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_qmm_guarded_enqueue_summed(&a->projection,a->upstream_status,e);if(s!=LIE_OK)return s;
+    return lie_cuda_head_check(a,e);
+}

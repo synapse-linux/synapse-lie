@@ -7,6 +7,10 @@ static lie_status step(unsigned n) { assert(++calls==n);return calls==fail_at?LI
 lie_status lie_cuda_hc_guard_enqueue(const lie_cuda_hc_args *a,lie_cuda_span g,lie_error *e) { assert(!a->has_inject && lie_cuda_hc_guard_validate(a,g,e)==LIE_OK);return step(1); }
 lie_status lie_cuda_qmm_guarded_enqueue_summed(const lie_cuda_qmm_args *a,lie_cuda_span g,lie_error *e) { assert(!a->output_f32 && lie_cuda_qmm_guard_validate(a,g,e)==LIE_OK);return step(2); }
 lie_status lie_cuda_head_check(const lie_cuda_head_args *a,lie_error *e) { assert(lie_cuda_head_validate(a,e)==LIE_OK);return step(3); }
+lie_status lie_cuda_hc_prompt_guard_enqueue(const lie_cuda_hc_args *a,const lie_cuda_hc_prompt_profile *p,lie_cuda_span g,lie_error *e) {
+    assert(lie_cuda_hc_prompt_validate(a,p,g,e)==LIE_OK);
+    return lie_cuda_hc_guard_enqueue(a,g,e);
+}
 static uintptr_t address;
 static lie_cuda_span span(size_t n) { address+=0x10000000000ull;return n?(lie_cuda_span){(void*)address,n}:(lie_cuda_span){0}; }
 static void connections(lie_cuda_head_args *a) { a->projection.x=a->mixer.buffers[LIE_HC_MIXED];a->projection.sums=a->mixer.buffers[LIE_HC_MIX_SUMS]; }
@@ -47,6 +51,15 @@ int main(void) {
         b=a;b.projection.stream=(void*)2;assert(lie_cuda_head_validate(&b,&e)==LIE_INVALID);
         b=a;b.mixer.has_inject=1;assert(lie_cuda_head_validate(&b,&e)==LIE_INVALID);
         b=a;b.abi_version=2;calls=0;assert(lie_cuda_head_enqueue(&b,&e)==LIE_INVALID && !calls);
+    }
+    lie_cuda_head_args a=lie_test_head_make(512,2560,4,320,151937,1,(void*)1,span);
+    lie_cuda_hc_prompt_profile p={1,sizeof(p),1,span(1638400),span(204800),span(204800)};
+    calls=fail_at=0;assert(lie_cuda_head_prompt_enqueue(&a,&p,&e)==LIE_OK && calls==3);
+    for(unsigned stop=1;stop<=3;++stop) { calls=0;fail_at=stop;assert(lie_cuda_head_prompt_enqueue(&a,&p,&e)==LIE_BACKEND_FAILED && calls==stop); }
+    fail_at=0;lie_cuda_span *canon[24];lie_test_head_spans(&a,canon);
+    for(unsigned i=0;i<24;++i)if(canon[i]->bytes) {
+        lie_cuda_hc_prompt_profile bad=p;bad.words.data=canon[i]->data;calls=0;
+        assert(lie_cuda_head_prompt_enqueue(&a,&bad,&e)==LIE_INVALID && !calls);
     }
     puts("Embedding/head spans, guards, connections and submission failures: PASS (CPU ONLY)");return 0;
 }

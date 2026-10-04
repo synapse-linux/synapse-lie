@@ -655,3 +655,27 @@ once-per-owner self-check and released fallback belong to model integration,
 which is not enabled. The existing HC ABI keeps its intermediate-validity
 promise; reactive state publication, ownership and metrics contracts are
 unchanged. [Exact qualification scope](DGX-PREFILL-UPMIX.md).
+
+## HC prompt integration candidate
+
+`cuda_hc_prompt.h` adds an explicit ABI1 profile without changing previous HC,
+linear/attention/head argument layouts. Active eligible prompt profiles borrow
+three disjoint tiled group32 UP weight planes and may omit the UP intermediate.
+Existing entry points retain their full-intermediate promise. Compositions
+validate those loans against their entire canonical span topology and guards
+before any enqueue; inactive profiles require zero loans.
+
+`lie_cuda_hc_upmix_prepare` is blocking preparation only and borrows admitted
+scratch/nondefault stream;8478740 bytes is included in the pure graph planner's
+peak. A process-lifetime per-device C17 decision caches success or released
+fallback, with no retained GPU/model loans. Failed completion retains a poisoned
+owner's private stream/arena/weight pin until a successful drain/retirement.
+A cached undrained device failure refuses later prepares. Pending private DMA
+has a process-lifetime destination distinct from the published decision.
+Begin/step/enqueue add no host wait, allocation, thread or publication.
+
+The graph owner snapshot discloses check/cache/mismatch/backend-exception and
+upmix submissions; a submission is not device completion or a throughput claim.
+This integration is CPU-fixture qualified only. The previous device receipts
+remain checkpoint-bound; activation and full-model GPU requalification are
+pending. [Exact scope](DGX-HC-PROMPT.md).

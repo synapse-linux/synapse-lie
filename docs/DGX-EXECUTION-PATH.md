@@ -1,5 +1,9 @@
 # Complete-path conversion and execution parity
 
+Current worktree source adds the [HC prompt integration candidate](DGX-HC-PROMPT.md).
+The GPU/source-audit receipts below remain bound to their preceding qualified
+snapshots; `--hc-check-rng` does not qualify the changed integration build.
+
 The [subsequent QSA64 restoration](DGX-QSA-LAYOUT.md) closes the score-tile
 difference identified below. The source table and traces here retain the
 preceding8-block baseline; they do not describe the newly rebuilt kernel.

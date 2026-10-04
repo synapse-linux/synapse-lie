@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #ifndef LIE_CUDA_HEAD_H
 #define LIE_CUDA_HEAD_H
-#include "lie/cuda_hc.h"
+#include "lie/cuda_hc_prompt.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -24,6 +24,11 @@ lie_status lie_cuda_head_validate(const lie_cuda_head_args *,lie_error *);
  * sampling. Numerically failed output is a dirty candidate. No allocation,
  * host wait, new thread, sampling or publication. */
 lie_status lie_cuda_head_enqueue(const lie_cuda_head_args *,lie_error *);
+/* Explicit owner-qualified prompt variant; only this entry permits an
+ * omitted mixer UP intermediate. NULL/off profiles retain the released path.
+ * Validate every canonical/tiled loan before the first device submission. */
+lie_status lie_cuda_head_prompt_validate(const lie_cuda_head_args *,const lie_cuda_hc_prompt_profile *,lie_error *);
+lie_status lie_cuda_head_prompt_enqueue(const lie_cuda_head_args *,const lie_cuda_hc_prompt_profile *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

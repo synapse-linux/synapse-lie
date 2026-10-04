@@ -1,0 +1,55 @@
+{
+  "scope": "CPU graph ownership with private stream; no numerical inference/GPU",
+  "steps": [
+    {
+      "variant": "debug",
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/native-hc-prompt-local-r2/debug",
+        "--parallel",
+        "4",
+        "--target",
+        "test-qwen-graph-owner"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "debug",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/native-hc-prompt-local-r2/debug",
+        "--output-on-failure",
+        "-R",
+        "^qwen-graph-owner-cpu$"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "asan",
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/native-hc-prompt-local-r2/asan",
+        "--parallel",
+        "4",
+        "--target",
+        "test-qwen-graph-owner"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "asan",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/native-hc-prompt-local-r2/asan",
+        "--output-on-failure",
+        "-R",
+        "^qwen-graph-owner-cpu$"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

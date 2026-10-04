@@ -1,5 +1,9 @@
 # Original private HC self-check inputs
 
+Current worktree source adds the [HC prompt integration candidate](DGX-HC-PROMPT.md).
+The GPU/source-audit receipts below remain bound to their preceding qualified
+snapshots; `--hc-check-rng` does not qualify the changed integration build.
+
 The native C17/CUDA helper now reproduces the original private CUDA generator,
 its launch mapping and counter progression without a PyTorch/Python runtime.
 It remains an independent candidate: the model has not enabled the prefill

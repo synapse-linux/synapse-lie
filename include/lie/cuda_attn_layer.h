@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #ifndef LIE_CUDA_ATTN_LAYER_H
 #define LIE_CUDA_ATTN_LAYER_H
-#include "lie/cuda_hc.h"
+#include "lie/cuda_hc_prompt.h"
 #include "lie/cuda_attn_block.h"
 #include "lie/cuda_moe.h"
 #ifdef __cplusplus
@@ -37,6 +37,12 @@ lie_status lie_cuda_attn_layer_enqueue(const lie_cuda_attn_layer_args *,lie_erro
  * A nonzero guard publishes LIE_ATTN_LAYER_UPSTREAM as the final layer status. */
 lie_status lie_cuda_attn_layer_guard_validate(const lie_cuda_attn_layer_args *,lie_cuda_span,lie_error *);
 lie_status lie_cuda_attn_layer_guard_enqueue(const lie_cuda_attn_layer_args *,lie_cuda_span,lie_error *);
+/* Explicit prompt policy for attention_hc then mlp_hc. Active profiles
+ * permit omitted HC UP intermediates. Every tiled loan must be disjoint from
+ * both HCs, the entire layer and the immutable upstream guard. No new wait,
+ * allocation, thread, state publication or guard reset. NULL retains old APIs. */
+lie_status lie_cuda_attn_layer_prompt_guard_validate(const lie_cuda_attn_layer_args *,const lie_cuda_hc_prompt_profile [2],lie_cuda_span,lie_error *);
+lie_status lie_cuda_attn_layer_prompt_guard_enqueue(const lie_cuda_attn_layer_args *,const lie_cuda_hc_prompt_profile [2],lie_cuda_span,lie_error *);
 #ifdef __cplusplus
 }
 #endif

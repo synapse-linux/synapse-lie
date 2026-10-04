@@ -5,8 +5,11 @@
 #include <stddef.h>
 typedef void *cudaStream_t;
 typedef int cudaError_t;
-enum { cudaSuccess=0,cudaErrorUnknown=1,cudaMemcpyHostToDevice=1 };
+enum { cudaSuccess=0,cudaErrorUnknown=1,cudaMemcpyHostToDevice=1,cudaStreamNonBlocking=1,cudaDevAttrComputeCapabilityMajor=2,cudaDevAttrComputeCapabilityMinor=3,cudaDevAttrMultiProcessorCount=4,cudaDevAttrMaxThreadsPerMultiProcessor=5 };
 cudaError_t cudaGetDevice(int *);
+cudaError_t cudaDeviceGetAttribute(int *,int,int);
+cudaError_t cudaStreamCreateWithFlags(cudaStream_t *,unsigned);
+cudaError_t cudaStreamDestroy(cudaStream_t);
 const char *cudaGetErrorString(cudaError_t);
 cudaError_t cudaMalloc(void **,size_t);
 cudaError_t cudaFree(void *);

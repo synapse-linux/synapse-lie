@@ -3,6 +3,7 @@
 #define LIE_CUDA_QWEN_GRAPH_H
 #include "lie/cuda_qwen_weights.h"
 #include "lie/cuda_qwen_state.h"
+#include "lie/cuda_hc_prompt.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -21,12 +22,20 @@ typedef struct { lie_cuda_qwen_graph_progress progress;uint32_t layer,ple_ordina
  * banks and logits. logits_rows must be <= max_rows; zero means max_rows.
  * Excludes weights, session state, I/O staging and CUDA/host runtime overhead.
  * QSA/attention scratch is bounded to 256 rows; projections remain wide.
- * Fused small-row HC remains performance work. No payload/CUDA access. */
+ * Original HC prompt qualification peak also uses the shared working arena.
+ * No payload/CUDA access. */
 lie_status lie_cuda_qwen_graph_plan(const lie_qwen_model_weights *,const lie_cuda_qwen_graph_options *,lie_cuda_qwen_graph_sizes *,lie_error *);
 /* All text groups must be resident. Owns a weight-store pin until close.
- * Creator thread/device only, no stream or inference thread is created.
+ * Creator thread/device only. Eligible GB10 prompt models qualify HC once per
+ * device on a temporary private preparation stream; no inference thread.
+ * This blocking startup uses only the admitted arena. Step/begin never wait.
  * Partial initialization failure may retain a poisoned handle for close. */
 lie_status lie_cuda_qwen_graph_create(lie_cuda_qwen_weights *,const lie_cuda_qwen_graph_options *,lie_cuda_qwen_graph **,lie_error *);
+/* Owner/device-only observability, without CUDA payload reads or waits.
+ * upmix_submissions counts eligible HC enqueue selections, not completed work
+ * or measured speedup. Preparation failure decisions disclose fallback. */
+typedef struct { lie_cuda_hc_upmix_qualification upmix;uint64_t upmix_submissions; } lie_cuda_qwen_graph_hc_status;
+lie_status lie_cuda_qwen_graph_hc_snapshot(lie_cuda_qwen_graph *,lie_cuda_qwen_graph_hc_status *,lie_error *);
 /* Attach one ACTIVE state transaction, retaining an external state hold.
  * State geometry/capacity/KV must match. Text RoPE only; mode0 decode/mode1 PP.
  * head selects all/last/no vocabulary rows. NONE is valid only for PP; it
@@ -56,7 +65,8 @@ lie_status lie_cuda_qwen_graph_retire(lie_cuda_qwen_graph *,lie_error *);
 /* Normally inactive only. A poisoned graph with FAILED state may drain its
  * borrowed stream before releasing the hold; failed drains retain everything.
  * All PLE/input/output consumers must be quiescent. Free failure retains the
- * handle/weight pin. Never destroys a borrowed stream or resets the device. */
+ * handle/weight pin. Failed preparation-stream retirement also retains the
+ * arena/pin/handle. Never destroys a borrowed stream or resets the device. */
 lie_status lie_cuda_qwen_graph_close(lie_cuda_qwen_graph **,lie_error *);
 #ifdef __cplusplus
 }

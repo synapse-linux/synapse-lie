@@ -1,5 +1,12 @@
 # synapse-lie — Local Inference Engine
 
+The [C17 HC prompt integration candidate](docs/DGX-HC-PROMPT.md) now connects
+original upmix selection/self-check/fallback to the model owner. Nine focused
+CPU suites pass ordinary and ASan/UBSan, including30 preparation and16 startup/
+retirement fault boundaries. This candidate has **not** been rebuilt or run on
+CUDA; the following GPU results describe preceding qualified checkpoints.
+A fresh full-source build, actual activation and whole-model controls are pending.
+
 The [original private HC self-check inputs](docs/DGX-HC-CHECK-RNG.md) now match
 all64 CUDA RNG fields/counter transitions, six GPU tiled/fragment weight planes
 and ten frozen unchanged self-check inputs. All ten corrected qualification

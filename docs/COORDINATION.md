@@ -1,5 +1,14 @@
 # DS4 / synapse-lie coordination
 
+## HC prompt CPU integration — 2026-10-04
+
+The model-owner integration is CPU-fixture qualified only; no remote build,
+CUDA initialization/model run, source upload, GPU lease acquisition, reference
+restart or remote process mutation occurs. All existing .158 qualification
+receipts remain bound to their preceding snapshots; no new device state is
+claimed from those historical postflights. A fresh coordinated preflight is
+required before the new source is rebuilt or run. [Scope](DGX-HC-PROMPT.md).
+
 ## Private HC RNG qualification — 2026-10-04
 
 Dedicated .158 reacquires persistent lease device66306/inode35395086 for the

@@ -1,0 +1,53 @@
+/* SPDX-License-Identifier: MIT */
+#include "lie/cuda_hc_prompt.h"
+#include <stdio.h>
+static lie_status bad(lie_error *e,const char *message) {
+    if(e)snprintf(e->message,sizeof(e->message),"%s",message);
+    return LIE_INVALID;
+}
+int lie_cuda_hc_prompt_eligible(const lie_cuda_hc_args *a) {
+    return a && a->prefill==1 && a->rows>=512 && a->dims==2560 && a->streams==4 && a->low==320;
+}
+lie_status lie_cuda_hc_prompt_spans(const lie_cuda_hc_args *a,const lie_cuda_hc_prompt_profile *p,lie_cuda_span out[3],uint64_t n[3],lie_error *e) {
+    if(!a || !out || !n)return bad(e,"Missing prompt HC contract output");
+    lie_cuda_span b[3]={{0}};uint64_t bytes[3]={0};
+    if(p) {
+        if(p->abi_version!=1 || p->struct_bytes!=sizeof(*p) || p->upmix>1)return bad(e,"Invalid prompt HC profile ABI");
+        b[0]=p->words;b[1]=p->scales;b[2]=p->biases;
+        if(p->upmix) {
+            if(!lie_cuda_hc_prompt_eligible(a))return bad(e,"Prompt HC profile requires original eligible geometry");
+            bytes[0]=1638400;bytes[1]=bytes[2]=204800;
+        }
+        for(unsigned i=0;i<3;++i) {
+            uintptr_t q=(uintptr_t)b[i].data;
+            if(!bytes[i]) { if(q || b[i].bytes)return bad(e,"Inactive prompt HC loans must be empty");continue; }
+            if(!q || q%16 || b[i].bytes<bytes[i] || bytes[i]>UINTPTR_MAX-q)return bad(e,"Invalid prompt HC tiled loan");
+            for(unsigned j=0;j<i;++j) { uintptr_t v=(uintptr_t)b[j].data;
+                if(q<v+bytes[j] && v<q+bytes[i])return bad(e,"Prompt HC tiled loans overlap");
+            }
+        }
+    }
+    for(unsigned i=0;i<3;++i) { out[i]=b[i];n[i]=bytes[i]; }return LIE_OK;
+}
+lie_status lie_cuda_hc_prompt_validate(const lie_cuda_hc_args *a,const lie_cuda_hc_prompt_profile *p,lie_cuda_span guard,lie_error *e) {
+    lie_status s=lie_cuda_hc_guard_validate(a,guard,e);if(s!=LIE_OK)return s;
+    lie_cuda_hc_sizes sizes;lie_cuda_hc_layout(a,&sizes,e);lie_cuda_span b[3];uint64_t n[3];
+    s=lie_cuda_hc_prompt_spans(a,p,b,n,e);if(s!=LIE_OK)return s;
+    for(unsigned i=0;i<3;++i)if(n[i]) {
+        uintptr_t q=(uintptr_t)b[i].data,g=(uintptr_t)guard.data;
+        if(q<g+4 && g<q+n[i])return bad(e,"Prompt HC tiled loan overlaps upstream guard");
+        for(unsigned j=0;j<LIE_HC_BUFFER_COUNT;++j) { uintptr_t v=(uintptr_t)a->buffers[j].data;
+            if(sizes.bytes[j] && q<v+sizes.bytes[j] && v<q+n[i])return bad(e,"Prompt HC tiled loan overlaps canonical buffer");
+        }
+    }
+    return LIE_OK;
+}
+/* Maximum private original self-check loans, each aligned to sixteen bytes.
+ * Kept in the pure C17 planner so preparation peak is admitted by graph_plan. */
+uint64_t lie_cuda_hc_upmix_scratch_bytes(void) {
+    const uint64_t lengths[]={1638400,204800,204800,1638400,204800,204800,1638400,204800,204800,
+        20480,655360,655360,163840,10240,655360,163840,10240,4,4};
+    uint64_t n=0;
+    for(unsigned i=0;i<sizeof(lengths)/sizeof(*lengths);++i)n=((n+15)&~UINT64_C(15))+lengths[i];
+    return n;
+}
