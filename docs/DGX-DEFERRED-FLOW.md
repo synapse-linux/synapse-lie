@@ -5,8 +5,10 @@ This candidate connects its pending-branch/residual/finalization flow in the
 native C17 model graph. The fresh frozen-source qualification completes all28
 CPU/CUDA arms, with448 archive members and independent postflight verified.
 Synthetic guard/copy/in-place/graph controls pass; the same-binary full128K
-model comparison is running. Complete conversion, full-model numerical parity
-and performance acceptance are open.
+comparison matches all548 observed fields,256 full logits and256 output IDs.
+Separate uninstrumented controls also finish0. All four collections/postflights,
+1867 archived members and direct local raw byte comparisons verify. Complete
+execution conversion and performance acceptance remain open.
 The preceding source-bound128K qualification belongs to commit2203a51.
 
 ## Original sequence and current candidate
@@ -61,8 +63,8 @@ status words to prevent scratch reuse from overwriting an upstream fault.
 Layer candidate checks still aggregate branch/plan faults, recurrent/cache
 candidate status and pre-MoE H/PSS; deferred APIs do not promise a materialized
 final residual. Final selected mixed/logits checks precede publication. Synthetic
-device faults in the new complete graph pass both PLE placements; actual full-
-model state/logit acceptance remains separate.
+device faults in the new complete graph pass both PLE placements; actual128K
+state/logit evidence covers the documented equivalent observed boundaries.
 
 No inference allocation, host wait, extra thread, HTTP dependency, new state
 commit or public metrics schema is added. Existing write/norm/upmix counters
@@ -113,13 +115,13 @@ identities, GPU free, reference STOP/configuration stable and the original lease
 identity. Every448 archive member and the21,006,115-byte transport verify locally.
 [Actual qualification receipts](benchmarks/2026-10-04/dgx-deferred-flow-qualification/qualification-summary.json).
 
-Prepared full128K observers additionally count actual deferred selections:
+Full128K observers additionally count actual deferred selections:
 11484 linear,3828 attention,14674 incoming branches and63 no-logits readouts over
-319 windows. These are expected workload counts, not observations yet. Model
-capsuledf3280a357141f89 now runs as `native-deferred-flow-state-logits-r1` after
+319 windows. All expected counts are now observed. Model
+capsuledf3280a357141f89 runs as `native-deferred-flow-state-logits-r1` after
 all qualification/collection gates pass. The real CUDA-header ASan/UBSan observer
-build finishes0; the native full-model arm is live, followed serially by the
-unchanged original. Source/binary/28-arm gates prevent substituting preceding
+build, native capture and unchanged-original capture each finish0.
+Source/binary/28-arm gates prevent substituting preceding
 qualification. Local11 Debug/11 sanitizer fixtures,
 39 metadata rejection cases and private-declaration observer syntax checks pass;
 none establishes GPU numerical or model execution.
@@ -141,8 +143,9 @@ A separate read-only replay of the preceding source-bound128K archives verifies
 1402 members,1352 raw files,548 pairs,256 full logits and256 actual sample records.
 That replay qualifies verifier behavior on preceding data only. It does not run
 or numerically qualify the current deferred candidate. Collector capsule
-08aeeecdb53b5436 now completes qualification collection and postflight0; native,
-original and uninstrumented performance collections remain unlaunched.
+08aeeecdb53b5436 completes all four collections and independent postflights0.
+Native/original/performance archives follow after both measurement arms finish,
+without archive I/O concurrent with performance measurement.
 [Collection preparation and historical replay](benchmarks/2026-10-04/dgx-deferred-flow-collection/preparation.json).
 
 The current admitted campaign must complete these gates:
@@ -150,16 +153,66 @@ The current admitted campaign must complete these gates:
 1. Completed: frozen current-source CUDA build, complete graph/copy/in-place
    guards, host/CUDA sanitizers and qualification archive/postflight. Every
    failed command and exact exit code remains preserved.
-2. Running: full current-original128K committed/equivalent-frontier state,
-   all256 full vocabulary logits and sampled IDs, with actual fused-selection
-   observations. Observer compilation alone does not establish model parity.
-3. Separate uninstrumented paired AR controls on that exact candidate binary,
-   matching physical131072/output256/chunk2048/KV8/C1 and draft off.
-4. Preserve and independently verify all sources, artifacts, raw captures and
-   process/lease retirement before accepting this execution group.
+2. Completed: full current-original128K committed/equivalent-frontier
+   state, all256 full vocabulary logits and sampled IDs, with actual deferred
+   and fused-selection observations. Every548 field is byte exact; both model
+   raw archives and direct local byte comparisons verify.
+3. Completed: separate uninstrumented paired AR controls on that exact candidate
+   binary, matching physical131072/output256/chunk2048/KV8/C1 and draft off.
+4. Completed: preserve and independently verify all sources, artifacts, raw
+   captures and process/lease retirement. Acceptance remains limited to this
+   execution group and the documented observed boundaries.
 
-The four remaining execution groups are this candidate's GPU/model acceptance,
-GDN/attention multi/tree/prefill dispatch, batched forward/context growth/PLE
+## Same-binary128K numerical and uninstrumented controls
+
+The fresh observer/native/current-original campaign completes all three arms/
+controller0. All548 equivalent-frontier fields are byte exact, including all256
+complete248320-element BF16 vocabulary vectors and all256 actual sampled IDs.
+Raw captures contain1352 files/5,154,648,640 bytes. Actual owner counters select
+6144 original write/norm and6144 original upmix calls; the expected deferred
+counts above are now observations. [Numerical/source receipts](benchmarks/2026-10-04/dgx-deferred-flow-qualification/model-summary.json).
+
+The prefill state frontier is131072. Late GDN input corresponds to131326 already
+accepted tokens; final cache/PLE/history corresponds to131327. The last original
+recurrent row remains pending and is deliberately excluded from comparison with
+a differently published native candidate. This is evidence at equivalent
+observed boundaries, not acceptance of all pending-state/replay semantics.
+The remaining multi/tree conversion must preserve the original pending loans
+and replay publication, including completion/cancellation ownership.
+
+The separate uninstrumented campaign completes both arms/controller0, with the
+complete256-token output equal. Observer wrappers/diagnostic waits are absent.
+There is one serial pair, zero warmups, C1,131072 physical prompt tokens,
+262144 capacity,2048-row chunks, int8 KV,16 native I/O workers and drafts off:
+
+| Measured request | Native C17/CUDA | Current unchanged TensorFold |
+| --- | ---: | ---: |
+| Prefill to first sampled output, tok/s | 1851.209 | 2345.699 |
+| Decode over255 inter-output intervals, tok/s | 26.142 | 31.094 |
+
+Native/original ratios are0.78919 for prefill and0.84075 for decode. A single
+pair with uncontrolled filesystem/thermal history is not a repeatable gain,
+causal attribution, MTP/reactive improvement or complete performance acceptance.
+The preceding checkpoint's1828.688/26.095 native rates belong to its different
+frozen source and earlier paired run; they do not establish a measured ablation.
+
+## Raw archive closure and remaining complete conversion
+
+Qualification/native/original/performance collections and independent postflights
+each finish0. They verify448/832/571/16 members and374/375,6/7,6/7,3/4 retired
+owned identities respectively. Every1867 member and four archive transports
+verify locally. A further direct local streaming comparison, without extraction,
+rereads all548 field pairs and256 eight-byte device samples from the two model
+archives:5,154,648,640 captured bytes, all exact with zero sample status words.
+The two physical-history fields use lossless signed64 host ID representation;
+the remaining captured state/logit fields are GPU-produced. All source/artifact
+bindings and model/reference configuration stay stable, the original persistent
+lease remains unchanged, and final postflight confirms GPU free/reference STOP.
+[Complete phase and direct-byte receipts](benchmarks/2026-10-04/dgx-deferred-flow-qualification/phase-completion.json).
+
+This group's qualification is complete at those observed boundaries. The three
+remaining execution groups are GDN/attention multi/tree/prefill and pending
+replay publication, batched forward/context growth/PLE
 read-ahead and CUDA Graph preparation/selection/fallback. Final256K/1M actual
 model admission,2048 outputs, concurrency, broader quality and performance
 remain open. MTP and vision belong to the other forks. Existing imports,

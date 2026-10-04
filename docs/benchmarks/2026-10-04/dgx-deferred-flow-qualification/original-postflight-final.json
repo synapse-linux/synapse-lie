@@ -1,0 +1,77 @@
+{
+  "started_ns": 1791150466794395819,
+  "supervisor": {
+    "pid": 3289623,
+    "start_ticks": 84701555,
+    "group": 3289622,
+    "parent": 3289622,
+    "state": "R"
+  },
+  "exit_code": 0,
+  "errors": [],
+  "scope": "Immutable evidence, artifact and process-retirement verification only",
+  "postflight": true,
+  "arm": "original",
+  "conversion_one_to_one_accepted": false,
+  "performance_accepted": false,
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "compiled_source_manifest_sha256": "abea718ee917b778c9642928a9c05b54f1da05be9bc91a4c6b84dd308e483c12",
+  "production_files_verified": 200,
+  "qualified_artifacts_sha256": {
+    "synapse-lie-bench": "049832d82892435479a148cb3bf18362737ed42ccca99272e7ad0c16648ff07e",
+    "test-cuda-deferred-flow": "f9d25d72c3b92d79b0fd7aa42db150c84383f2f557815c6f59c31521176831ec",
+    "test-cuda-qwen-graph": "ee55279699aa53b8e4fc5b7f4c882780af9643ea74bdbe8e28742b1c5a28a915",
+    "test-cuda-hc-write-norm-qualification": "4ce188decda6b48f377a9f743e025f91ea2178b547ce79d11be6755300deefe3",
+    "test-cuda-hc-tiled-weights": "47b44c9638257d09e958c12b7cb6b2236fbba23271458ccf6d1f9083601123ac",
+    "test-cuda-layer-guards": "e444019299d1bafc7e1f6ec3a395ec04ff9adaf74573bbe7c54a3061556d7083",
+    "test-cuda-forward-capture": "6c0703faa2bf9245edf6efaa37873ba0448197a84eaa234b0d75f1e685a42ad9",
+    "test-cuda-qsa-score": "aa6bcfb989e5ec9abdb5300893f042a7031cfb442dd7423b2497080e7222276b",
+    "test-cuda-moe": "e142aeb4e2eb21da5a2be0265cb54a5d5b3d3019f836b251c2a78819c3c9105b"
+  },
+  "preceding_artifacts_sha256": {
+    "synapse-lie-bench": "17f1b44b742eb691cfe8db7c1863ca13a06b40c5ab1b1bd742343912cb84be11",
+    "test-cuda-hc-write-norm-qualification": "346695e5a2445cf2a200f5989fe0178b0b924f59d4b41c1f3b5eac0f826dae1f",
+    "test-cuda-hc-tiled-weights": "b4dcee31548be531753f824deaa5398c3deeae5e2ff50beaea1b1ba5f996b42c",
+    "test-cuda-layer-guards": "711954cb9fe886dc6e3ea3a9958cc2efd6e929845d6b90ff1ed44fca7ab3e91a",
+    "test-cuda-forward-capture": "796d62f04d6151d1cac50a1c2704efa24e1a451d310a6901b73050985c554e22",
+    "test-cuda-qsa-score": "d20920a40d3ed815ab8348394d169f8fadb8d550abb846436b7ebb03cc9014ce",
+    "test-cuda-moe": "2bb10afabc6516b38c0f4b8d6bc6fcd3682e969f7c0434723aa7cce04f897f7d"
+  },
+  "campaign_exit_code": 0,
+  "activation_files_verified": 1352,
+  "computed_fields_exact": 548,
+  "full_vocab_logit_vectors": 256,
+  "actual_sampled_ids_verified": 256,
+  "deferred_flow_selections": {
+    "linear_calls": 11484,
+    "attention_calls": 3828,
+    "incoming_branches": 14674,
+    "no_logits_readouts": 63,
+    "expected_window_count": 319,
+    "all_expected_selections": true
+  },
+  "owner_upmix_submissions": 6144,
+  "owner_write_norm_submissions": 6144,
+  "sources_verified": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/b28f1af03b5556b1": 5,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/0d2e993ada8f73a4": 24,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/7336b51df651e5b0": 7,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba": 849,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/08aeeecdb53b5436": 2,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/df3280a357141f89": 4,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source": 437,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-write-norm-qualification-r1/source": 432
+  },
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "archive_sha256": "62f7cbd9d85a13c1ec523a16626ddb002e9b1649af45fb239e20746b7e69dabc",
+  "archive_bytes": 2272232948,
+  "owned_identities_absent": 7,
+  "files_verified": 571,
+  "ended_ns": 1791150474072456694
+}

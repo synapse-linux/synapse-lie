@@ -1,5 +1,36 @@
 # Isolated OpenAI reactive API increment
 
+## Deferred/shared/final-readout128K phase complete; full conversion open — 2026-10-04
+
+The new source-bound model campaign completes observer/native/current-original
+arms/controller0. All548 equivalent-frontier fields,256 complete248320-element
+BF16 logits and256 IDs are byte exact. Actual319 windows select11484 deferred
+linear/3828 attention/14674 incoming branches/63 no-logits readouts; owner counters
+select6144 original write/norm and6144 upmix calls. Last original pending recurrent
+candidate is excluded; physical history is encoded losslessly as signed64 IDs.
+
+Separate uninstrumented same-binary AR controls complete both arms/controller0
+with the full256-token sequence equal. At131072 physical prompt tokens/output256/
+C1/int8 KV/chunk2048/draft off, native/current-original prefill is1851.209/2345.699
+and decode26.142/31.094 tok/s. One pair does not establish a repeatable gain,
+causal/reactive/MTP improvement or complete performance acceptance.
+
+All four collections/independent postflights0 and four local archive transports
+verify448/832/571/16 members,1867 total. The two model archives bind1352 raw
+witness files; a separate direct local streaming audit verifies all548 byte
+pairs,256 actual eight-byte token/status records and5,154,648,640 captured bytes.
+Every sample status is0. Original849/preceding432/current437 sources and nine
+qualified artifacts remain stable. Final GPU/lease free/reference STOP/full
+configuration are verified; no job remains live. Failed earlier qualification
+attempt and all previous receipts stay immutable.
+
+This execution group's scoped acceptance is complete, with no numerical engine
+change after qualification. Full goal remains open across GDN/attention multi/
+tree/prefill and pending replay publication, batching/context growth/PLE read-
+ahead and CUDA Graph preparation/selection/fallback, plus256K/1M actual model
+admission,2048 outputs, concurrency and broader quality/performance. MTP/vision
+remain in their forks. [Actual phase/raw receipts](benchmarks/2026-10-04/dgx-deferred-flow-qualification/phase-completion.json).
+
 ## Deferred-flow GPU qualification complete; full128K comparison running — 2026-10-04
 
 The same admitted qualification-r2 job finishes all28 arms/controller0 without

@@ -1,5 +1,31 @@
 # DS4 / synapse-lie coordination
 
+## Deferred-flow128K phase retired; GPU/lease free — 2026-10-04
+
+Model capsuledf3280a357141f89 completes observer/native/current-original arms0
+and separate uninstrumented native/current-original arms0, both controllers0.
+They preserve all200 qualified runtime files/nine artifacts and complete output
+equality; actual548 equivalent-frontier fields/full256 logits/IDs match, with
+expected deferred calls and6144 each of write/norm/upmix. No diagnostic observer
+waits occur in the measured performance binary.
+
+Collector08aeeecdb53b5436 completes all four serial collections/independent
+postflights0, after measurements finish. Qualification/native/original/performance
+verify374/375,6/7,6/7,3/4 retired owned identities and448/832/571/16 members.
+Every1867 archive member and four transport hashes verify locally. A further
+direct local byte comparison verifies all548 raw pairs and256 actual device
+token/status records from1352 raw files,5,154,648,640 captured bytes. Final
+postflight verifies GPU free, reference STOP/full configuration stable and
+persistent lease device66306/inode35395086 unchanged. No job remains live.
+Original849/preceding432/current437 sources and numerical kernel identities
+remain stable. Local unlinked tree-planner source is outside this frozen proof.
+
+No .157/DS4 mutation, foreign signal, reference restart, installation, tuning,
+model conversion/hash or publication occurs. Last original pending recurrent
+candidate remains excluded from equivalent-frontier evidence; broader original
+execution, performance and final context/quality/concurrency acceptance stay
+open. [Complete phase/source/raw receipts](DGX-DEFERRED-FLOW.md).
+
 ## Deferred-flow qualification lease released; full128K model lease admitted — 2026-10-04
 
 The unchanged qualification-r2 completes all28 arms/controller0. Collector

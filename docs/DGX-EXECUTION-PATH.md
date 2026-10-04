@@ -1,5 +1,17 @@
 # Complete-path conversion and execution parity
 
+The latest [deferred/shared/final-readout conversion](DGX-DEFERRED-FLOW.md) passes
+all28 source-bound CPU/CUDA controls and a same-binary full128K comparison:
+548 observed fields,256 full logits and256 output IDs match. Actual model calls
+select the original pending-MoE/next-HC fold and shared HC loans. A separate
+uninstrumented pair gives native/current-original prefill1851.209/2345.699 and
+decode26.142/31.094 tok/s; complete execution/performance acceptance remains open.
+Its last original pending recurrent row is outside the equivalent-frontier
+comparison. GDN/attention multi/tree dispatch, pending replay publication,
+batching/context growth/PLE read-ahead and CUDA Graph integration remain required.
+The historical audit/table/traces below retain their preceding source bindings
+and must not be interpreted as traces of this changed candidate.
+
 Current worktree source adds the [HC prompt integration candidate](DGX-HC-PROMPT.md).
 The GPU/source-audit receipts below remain bound to their preceding qualified
 snapshots; `--hc-check-rng` does not qualify the changed integration build.

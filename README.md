@@ -7,21 +7,25 @@ readout even when logits are omitted. The fresh .158 campaign completes all28
 CPU/CUDA qualification arms, including ordinary and all four CUDA sanitizer
 controls for exact copy/in-place PLE and both graph placements. All448 archived
 members and the independent retirement/reference/lease postflight verify.
-The same-binary full128K state/logits comparison is now running; its observer
-build passes. Full-model and performance controls remain open;
-the qualified128K numbers below belong to checkpoint2203a51, not this candidate.
+The same-binary full128K comparison matches all548 observed fields,256 full
+logits/IDs and the actual deferred-dispatch counts. Separate uninstrumented
+native/current-original controls measure prefill1851.209/2345.699 and
+decode26.142/31.094 tok/s. All1867 members/four postflights and a direct local
+comparison of5,154,648,640 captured bytes verify. Complete conversion/performance
+acceptance remains open; the latest128K proof belongs to this candidate.
 The [host tree scheduling preparation](docs/DGX-TREE-PLAN.md) matches2356
 original metadata cases with GCC/Clang/sanitizers; multi/tree numerical dispatch
 and state integration remain open, and the frozen CUDA build stays unchanged.
 The prepared raw-evidence collector passes nine private CPU corruption fixtures
 and a read-only replay of the preceding548-field/256-logit capture; the current
-candidate still requires its own numerical and performance comparisons.
+candidate's own numerical/performance/raw comparisons are now complete at the
+documented equivalent-frontier scope. Three original execution groups remain;
+the last original pending recurrent candidate is excluded from this capture.
 
 The [final HC readout preparation](docs/DGX-HEAD-READOUT.md) adds a C17 API for
 the original `finish(logits=False)` branch, with three focused Debug and three
 ASan/UBSan CPU fixtures passing. The deferred-flow candidate above now selects
-it; its fresh synthetic GPU controls pass, while full-model qualification is
-running. The preceding qualified
+it; its fresh synthetic GPU and observed128K model controls pass. The preceding qualified
 .158 write/norm build stays unchanged.
 
 The [HC writeback/normalization conversion](docs/DGX-HC-WRITE-NORM.md) now passes
@@ -35,7 +39,7 @@ members/four independent postflights verify; complete conversion/performance
 acceptance remains open across four other original execution groups.
 At qualification the frozen build excluded two additive readout API runtime
 changes; the current deferred-flow candidate introduces further runtime
-differences awaiting full-model qualification. The other full-model values below belong to the
+differences qualified at the observed128K boundaries. The other full-model values below belong to the
 preceding checkpoint; complete conversion remains open.
 
 The [C17 HC prompt integration](docs/DGX-HC-PROMPT.md) now passes a fresh CUDA
