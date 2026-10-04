@@ -1,5 +1,12 @@
 # Complete TensorFold path with shared C17 demand
 
+The [matched current-original execution audit](DGX-EXECUTION-PATH.md) preserves
+all179 production/build source hashes. The128K profile locates most prefill
+difference in GPU kernel execution, with QSA/attention layouts and HC/stream
+reuse still differing from the original. It does not isolate a reactive penalty
+or gain. Shared credit/readiness/cancellation/drain ownership remains unchanged;
+one-to-one numerical execution must precede scheduler performance attribution.
+
 The [native QMM dispatch correction](DGX-PLE-DISPATCH.md) changes only one C17
 shape policy; the remaining178 production hashes, including all shared reactive
 sources, are preserved. Credits, bounded advancement, completion descriptors,

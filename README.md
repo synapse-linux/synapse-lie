@@ -1,5 +1,11 @@
 # synapse-lie — Local Inference Engine
 
+The [complete-path execution audit](docs/DGX-EXECUTION-PATH.md) identifies two
+original prompt HC fusions still absent from the native prefill. Both saved
+64-token and128K original controls use eager MultiDecoder with zero graph replay.
+Matching output IDs does not yet establish one-to-one execution or performance;
+the frozen original flow must be preserved before engine reorganization.
+
 The native QMM plan now matches the original PLE key/value reduction order.
 All 1,534 observed fields at the preceding decode divergence and all 873 GDN1
 frontier fields are exact. Complete 256-output controls match the fresh original

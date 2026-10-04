@@ -1,5 +1,28 @@
 # DS4 / synapse-lie coordination
 
+## Matched current-original CUDA execution audit — 2026-10-04
+
+Dedicated .158 uses the unchanged exclusive persistent lease device66306/inode
+35395086. Source capsules0025b461020007d0/14751277d4be1310 verify392/393 files;
+the179 qualified production/build hashes and all four CUDA artifacts remain
+unchanged. Existing Nsight Systems2025.3.2 is mounted read-only into the pinned
+runtime; inventory succeeds without installation. Two native/original GPU pairs
+complete64 and131072 physical prompts with256 AR outputs each. Both GPU arms,
+both quality controllers and corrected reports exit0; all four full witnesses
+equal uninstrumented controls. Profiled timings remain execution diagnostics.
+The initial analyzer's wrong native-grid axis exit1 is preserved separately.
+
+Collection verifies50 raw files, six capsules and60 absent owned identities;
+independent postflight verifies61 including collector retirement, the qualified
+CUDA artifacts, lease availability, GPU free and reference STOP with complete
+configuration/image/mounts preserved. Archive SHA-256
+5ccd2222f21c5fb4a15e61226e3aa44fa47a218954a66c90a013e48247dadf2b,
+126140623 bytes, and every extracted hash pass locally. Local regenerated reports
+equal remote corrected reports. GPU/ACPI peaks76/86.9 C, recorded minimum firmware
+margin10 C, zero monitor violations. Sources/builds/cache/traces stay persistent;
+no HTTP restart, .157 action, foreign signal, installation, tuning or publication.
+[Actual original branches and full execution gaps](DGX-EXECUTION-PATH.md).
+
 ## Original QMM policy, exact frontiers and complete short/128K controls — 2026-10-04
 
 Dedicated .158 reacquires the persistent exclusive lease device 66306/inode 35395086

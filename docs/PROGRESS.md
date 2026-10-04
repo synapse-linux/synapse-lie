@@ -1,5 +1,34 @@
 # Isolated OpenAI reactive API increment
 
+## Original execution audit and one-to-one conversion gate — 2026-10-04
+
+Static audit verifies all815 imported original files and all179 qualified native
+production/build sources. Saved short/128K original GPU logs show both prompt
+HC fusions enabled after self-check, while native fusion excludes prefill.
+Both original controls use five-slot eager MultiDecoder and zero decode graphs;
+the outer graphs=True setting does not establish active replay. Missing native
+graph replay cannot explain these particular compared controls. Batched/mixed
+forward, matching memory growth/reuse and next-chunk PLE overlap remain open.
+Numerical/full-ID equality does not accept one-to-one execution or performance.
+[Source bindings, actual branches and acceptance order](DGX-EXECUTION-PATH.md).
+
+The matched unchanged-binary CUDA profiles at64 and131072 prompt tokens each
+retain256 AR outputs; all four full witnesses match the uninstrumented current
+original. Both GPU pairs/controllers and corrected reporters exit0. In the
+profiled128K prefill, native/original device windows are81.6811/55.3850 s and
+kernel-busy unions81.4247/55.3097 s. QSA scoring and attention chunks contribute
+17.4392 s of the26.1150 s kernel-busy difference. Source QSA tiles differ8/64;
+native also has extra stream writebacks and serial rather than original multi
+decode dispatch. Profiling locates gaps, without causal ablation or throughput
+acceptance. The initial wrong-axis analyzer exit1 remains recorded.
+
+Collection/archive/every-file local verification pass50 raw files and six
+capsules; independent postflight verifies61 absent owned identities including
+collector retirement and all four qualified CUDA artifacts. Sources, numerical
+binaries and shared reactive contracts remain unchanged. GPU/ACPI peaks76/86.9 C,
+minimum recorded firmware margin10 C, zero violations. GPU/lease free, reference
+STOP with complete configuration/image/mounts preserved; all evidence persistent.
+
 ## Original PLE dispatch and complete short/128K output parity — 2026-10-04
 
 A full GDN1 frontier trace localizes the first changed projection at 119, with

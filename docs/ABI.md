@@ -1,5 +1,11 @@
 # Experimental transitional execution ABI 2
 
+The [complete-path execution audit](DGX-EXECUTION-PATH.md) and matched CUDA
+profiles preserve all179 qualified native production/build hashes. No ABI,
+state, resource, reactive lifetime or public metrics contract changes. Equal
+outputs do not qualify different kernel layouts, fusion and branch-buffer reuse
+as one-to-one conversion; those execution gaps remain explicit acceptance work.
+
 The [QMM dispatch correction](DGX-PLE-DISPATCH.md) preserves ABI layouts,
 state transactions, resource accounting and metrics schemas. Only the private
 C17 shape policy changes; demand, readiness, cancellation and completion
