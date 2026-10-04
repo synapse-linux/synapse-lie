@@ -87,7 +87,11 @@ try:
         if gate['exit_code'] or not gate.get('ended_ns') or any(v['exit_code'] for v in gate['arms']) or gate['compiled_runtime_files_identical']!=197 or gate['qualified_artifacts_sha256']!=qualification['artifacts_sha256']:raise RuntimeError('Model control/source gate differs')
         record['campaign_exit_code']=gate['exit_code']
         if kind=='performance':
-            if len(gate['arms'])!=2 or not gate['all_full_ids_equal'] or not gate['prefill_upmix_model_selected']:raise RuntimeError('Full-output performance controls differ')
+            if len(gate['arms'])!=2 or not gate['all_full_ids_equal'] or not gate['prefill_upmix_model_selected'] or not gate.get('prefill_write_norm_model_selected') or gate.get('write_norm_submissions')!=6144:raise RuntimeError('Full-output performance controls differ')
+            activation_path=ROOT/'evidence/native-hc-write-norm-state-logits-r1/result.json'
+            activation=json.loads(activation_path.read_text())
+            if digest(activation_path)!=gate.get('activation_report_sha256') or activation['exit_code'] or not activation.get('ended_ns') or not activation.get('all_fields_exact') or activation.get('fields_compared')!=548 or not activation.get('all256_logits_equal') or not activation.get('all256_outputs_equal') or not activation.get('model_fusion_activation_qualified') or activation.get('upmix_submissions')!=6144 or not activation.get('prefill_write_norm_model_selected') or activation.get('write_norm_submissions')!=6144 or activation.get('compiled_source_manifest_sha256')!=qualification['compiled_source_manifest_sha256'] or activation.get('native_executable_sha256')!=qualification['artifacts_sha256']['synapse-lie-bench']:
+                raise RuntimeError('Performance control lacks the same-source full numerical activation binding')
         else:
             if len(gate['arms'])!=3 or not gate['all_fields_exact'] or gate['fields_compared']!=548 or not gate['all256_logits_equal'] or not gate['all256_outputs_equal'] or not gate['model_fusion_activation_qualified'] or gate['upmix_submissions']!=6144 or not gate['prefill_write_norm_model_selected'] or gate['write_norm_submissions']!=6144:raise RuntimeError('Full numerical/model-activation gate differs')
             manifest=json.loads((campaign/'activation-manifest.json').read_text())

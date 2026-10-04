@@ -1,0 +1,42 @@
+{
+  "schema": "synapse-lie.hc-write-norm.performance-control.v1",
+  "scope": "One serial paired uninstrumented AR trial at physical131072/output256; not statistical, MTP, reactive or complete conversion acceptance",
+  "exit_code": 0,
+  "arms": {
+    "native": {
+      "values": [
+        {
+          "trial": 0,
+          "warmup": false,
+          "prefill_token_s": 1828.687652820433,
+          "decode_token_s": 26.09500340657222
+        }
+      ],
+      "prefill_median_token_s": 1828.687652820433,
+      "decode_median_token_s": 26.09500340657222
+    },
+    "original-v061": {
+      "values": [
+        {
+          "trial": 0,
+          "warmup": false,
+          "prefill_token_s": 2345.3487070459146,
+          "decode_token_s": 31.002120305522322
+        }
+      ],
+      "prefill_median_token_s": 2345.3487070459146,
+      "decode_median_token_s": 31.002120305522322
+    }
+  },
+  "full_ids_equal": true,
+  "activation_report_sha256": "12581c6c87d9615ef2c4d513cc7f5f437dff4bed087204da770a06267d25e1fb",
+  "files_sha256": {
+    "performance.json": "c299f74f6c4497bb39c62dcbc7fde4569aab6cca601b0212d2979adac05f3a5b",
+    "timing-summary.json": "f4cbca6b5c92d881b94712fb1c7fc211a059cad5033b2c08348557cc94dd5a1e",
+    "output-comparison.json": "2a0673d6722c9d249a796b4e0a463276a55aedb5d6f456b3b2be23f993597a06",
+    "native.jsonl": "939fe32d8313d1455adc9ca388da788a3982ef7742d6ecab182c091b941e7de5",
+    "original.jsonl": "61f720c2fefe41507e8dd6644fdf706aa456291e073c007edd8c7ce914e8fb78"
+  },
+  "archive_verification_pending": false,
+  "archive_audit_sha256": "b1b74c897e3b4abc8378faed23d0b0edd8b606867f05868c82fc9cf462ada156"
+}

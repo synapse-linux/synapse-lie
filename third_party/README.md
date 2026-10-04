@@ -15,8 +15,14 @@ check in `hc_check.py`, from TensorFold v0.6.1 at
 check carry `MIT AND Apache-2.0` and preserve upstream LICENSE/NOTICE references.
 New checked contracts, model-owner wiring and CPU fixtures are first-party MIT.
 The unchanged first-party CUDA byte comparator is now a shared static target.
-No upstream source is edited. This candidate has local contract/lifetime
-coverage only; original-device and model-byte qualification remain pending.
+No upstream source is edited. Its frozen source now passes original-device
+private byte and host/CUDA sanitizer qualification; full128K model activation
+matches all548 observed fields/256 full logits/IDs with6144 write/norm enqueues.
+Separate AR controls and complete raw collection/postflight also finish, with
+all1802 archive members verified locally. Broader numerical/performance
+acceptance remains pending. The unchanged
+original check and compiler artifacts are preserved. Two additive, unselected
+head API source changes are excluded from the frozen qualification.
 
 The [C17 HC prompt integration](../docs/DGX-HC-PROMPT.md) translates
 the private seed2639/original rows17/32 self-check from v0.6.1 `hc_check.py` at

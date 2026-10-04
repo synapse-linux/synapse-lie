@@ -5,13 +5,18 @@ the original `finish(logits=False)` branch, with three focused Debug and three
 ASan/UBSan CPU fixtures passing. Graph wiring and GPU/model qualification remain
 open; the active .158 write/norm build uses its unchanged preceding snapshot.
 
-The [HC writeback/normalization conversion candidate](docs/DGX-HC-WRITE-NORM.md)
-now connects the original five modes, private preparation, independent fallback
-and C17 model dispatch. Thirteen focused CPU tests pass both Debug and
-ASan/UBSan. This candidate has not been CUDA-built or model-qualified; the GPU
-results below belong to the preceding checkpoint, not these changed sources.
-Dedicated .158 also passes14 CPU fixtures in each Debug/Release/leak-enabled
-ASan/UBSan arm; the current CUDA build is active and its numerical gates pending.
+The [HC writeback/normalization conversion](docs/DGX-HC-WRITE-NORM.md) now passes
+all12 frozen-build CPU/CUDA qualification arms on dedicated .158. All47 original
+private fields match in six controls, with60 guarded cases per control;
+all282 raw byte witnesses and384 archive members verify. Full128K model capture
+also matches all548 observed fields,256 full logits/IDs and actual6144 write/norm
+selections. Separate uninstrumented controls measure prefill1828.688/2345.349
+and decode26.095/31.002 tok/s, one paired AR trial without MTP. All1802 archived
+members/four independent postflights verify; complete conversion/performance
+acceptance remains open across four other original execution groups.
+The frozen build excludes the additive readout API above; its two runtime source
+differences are recorded explicitly. The other full-model values below belong to the
+preceding checkpoint; complete conversion remains open.
 
 The [C17 HC prompt integration](docs/DGX-HC-PROMPT.md) now passes a fresh CUDA
 build, original-input device self-check, host/CUDA sanitizer controls and an

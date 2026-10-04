@@ -1,0 +1,130 @@
+{
+  "started_ns": 1791140425438299038,
+  "supervisor": {
+    "pid": 3011978,
+    "start_ticks": 83697419,
+    "group": 3011976,
+    "parent": 3011976,
+    "state": "R"
+  },
+  "exit_code": 0,
+  "errors": [],
+  "scope": "Immutable evidence, artifact and process-retirement verification only",
+  "postflight": false,
+  "arm": "performance",
+  "conversion_one_to_one_accepted": false,
+  "performance_accepted": false,
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "compiled_source_manifest_sha256": "14ad76402086b693c2771fd890c342988057facde1b48ed39a08fa3632cf3b44",
+  "production_files_verified": 197,
+  "qualified_artifacts_sha256": {
+    "synapse-lie-bench": "17f1b44b742eb691cfe8db7c1863ca13a06b40c5ab1b1bd742343912cb84be11",
+    "test-cuda-hc-write-norm-qualification": "346695e5a2445cf2a200f5989fe0178b0b924f59d4b41c1f3b5eac0f826dae1f",
+    "test-cuda-hc-tiled-weights": "b4dcee31548be531753f824deaa5398c3deeae5e2ff50beaea1b1ba5f996b42c",
+    "test-cuda-layer-guards": "711954cb9fe886dc6e3ea3a9958cc2efd6e929845d6b90ff1ed44fca7ab3e91a",
+    "test-cuda-forward-capture": "796d62f04d6151d1cac50a1c2704efa24e1a451d310a6901b73050985c554e22",
+    "test-cuda-qsa-score": "d20920a40d3ed815ab8348394d169f8fadb8d550abb846436b7ebb03cc9014ce",
+    "test-cuda-moe": "2bb10afabc6516b38c0f4b8d6bc6fcd3682e969f7c0434723aa7cce04f897f7d"
+  },
+  "preceding_artifacts_sha256": {
+    "synapse-lie-bench": "f4cb56fa998084901cf363dbe1457359665ae4e3e1297728b6273904a3b1ee1c",
+    "test-cuda-hc-prompt-qualification": "d9a348fa1fb245376adccb6736dd0c00bea6b422535396ef82c385cbebfebd5f",
+    "test-cuda-hc-tiled-weights": "b8ed0988150a0d8a8a12ffecf5400290af33ee023a84c6cb97d592a3f488aae8",
+    "test-cuda-layer-guards": "7ee812e2f7063205a2f5db4e5bc0a242eec6a62f6fa51bf3cdc82110d6d75fe2",
+    "test-cuda-forward-capture": "4e4f5a6b858ef9f6604ffc61044e349853e86c27ccce4c3949d5dcaf82cd52d2",
+    "test-cuda-qsa-score": "d1ef417cc0fe5342ce079bc0b45491d3a66dcf700d30a8a7aa72b49be738a1f4",
+    "test-cuda-moe": "6be23c1462a6248dcb3915e1edfa9d5560c5469ccae04ce7f51960bd5ce8e4be"
+  },
+  "campaign_exit_code": 0,
+  "sources_verified": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/d5339a383ab32513": 19,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/2c727eb02d343f63": 7,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/7336b51df651e5b0": 7,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba": 849,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/b9450015ecc4dfca": 1,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/6e3e37bd6ea91ef7": 4,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-write-norm-qualification-r1/source": 432,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-prompt-qualification-r2/source": 421
+  },
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "owned_identities_absent": 3,
+  "files_verified": 16,
+  "files": {
+    "native-hc-write-norm-128k-parity-r1/native/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native-hc-write-norm-128k-parity-r1/native/observations.jsonl": "9e9f3a80feb89ed6868c3c2b1b521585554974e7e0470452181c42ca2b3e9a1b",
+    "native-hc-write-norm-128k-parity-r1/native/result.json": "c6a3d6dbcd2c2d8ba73c48729937152346467a6bf3c7fd727985dcd10e0ad97f",
+    "native-hc-write-norm-128k-parity-r1/native/start.json": "4dcb32e28b55be3e485ec7cab0df3ac97b38aa802db949eca7d6154915312de7",
+    "native-hc-write-norm-128k-parity-r1/native.jsonl": "939fe32d8313d1455adc9ca388da788a3982ef7742d6ecab182c091b941e7de5",
+    "native-hc-write-norm-128k-parity-r1/original-v061/command.log": "941ed20903d0cd24e5c61fae510091350e07631975d1654828aa4a18a5955e62",
+    "native-hc-write-norm-128k-parity-r1/original-v061/observations.jsonl": "607ddbf821fd2e60eafb8b38262efd29b9ad458dd0edf8273f916250783af67b",
+    "native-hc-write-norm-128k-parity-r1/original-v061/result.json": "99a6daa44c9e382e536766c0c54939a9ad28561d69745dfdf957d0a72d233758",
+    "native-hc-write-norm-128k-parity-r1/original-v061/start.json": "dc83ca0362e876635f5ec2fbb5244137cda8d382de7fec7353030fcee0d2a9cb",
+    "native-hc-write-norm-128k-parity-r1/original.jsonl": "61f720c2fefe41507e8dd6644fdf706aa456291e073c007edd8c7ce914e8fb78",
+    "native-hc-write-norm-128k-parity-r1/output-comparison.json": "2a0673d6722c9d249a796b4e0a463276a55aedb5d6f456b3b2be23f993597a06",
+    "native-hc-write-norm-128k-parity-r1/prompt.tokens": "a558fc0029d4c9fc36bfa900507aafb2fe5d3e68cc60ef69bca4d3e10e6186ce",
+    "native-hc-write-norm-128k-parity-r1/reference-after.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "native-hc-write-norm-128k-parity-r1/reference-before.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "native-hc-write-norm-128k-parity-r1/result.json": "c299f74f6c4497bb39c62dcbc7fde4569aab6cca601b0212d2979adac05f3a5b",
+    "native-hc-write-norm-128k-parity-r1/timing-summary.json": "f4cbca6b5c92d881b94712fb1c7fc211a059cad5033b2c08348557cc94dd5a1e"
+  },
+  "identities": [
+    {
+      "pid": 3003054,
+      "start_ticks": 83652006,
+      "group": 3003053,
+      "parent": 3003053,
+      "state": "R"
+    },
+    {
+      "pid": 3003157,
+      "start_ticks": 83652062,
+      "group": 3003157,
+      "parent": 3003134,
+      "state": "R"
+    },
+    {
+      "pid": 3003157,
+      "start_ticks": 83652062,
+      "group": 3003157,
+      "parent": 3003134,
+      "state": "R"
+    },
+    {
+      "pid": 3003054,
+      "start_ticks": 83652006,
+      "group": 3003053,
+      "parent": 3003053,
+      "state": "R"
+    },
+    {
+      "pid": 3008661,
+      "start_ticks": 83674300,
+      "group": 3008661,
+      "parent": 3008638,
+      "state": "R"
+    },
+    {
+      "pid": 3008661,
+      "start_ticks": 83674300,
+      "group": 3008661,
+      "parent": 3008638,
+      "state": "R"
+    },
+    {
+      "pid": 3003054,
+      "start_ticks": 83652006,
+      "group": 3003053,
+      "parent": 3003053,
+      "state": "R"
+    }
+  ],
+  "archive_bytes": 48382,
+  "archive_sha256": "2f48d2f1567ebbfdf8f7cab771d1b8d01aab154ca750e72beb1119e2e98dce15",
+  "ended_ns": 1791140425752061110
+}

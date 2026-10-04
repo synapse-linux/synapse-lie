@@ -1,5 +1,60 @@
 # DS4 / synapse-lie coordination
 
+## HC write/norm qualification/control window released — 2026-10-04
+
+All original owned jobs complete: qualification12 arms0, full model3 arms0 and
+uninstrumented2 arms0, each controller0. Collector capsuleb9450015ecc4dfca
+completes all four serial collections and independent postflights0. They verify
+278/279,9/10,9/10,3/4 retired owned identities; all384/831/571/16 members and four
+archive transports verify locally. Both model archives bind1352 raw observations
+and256 actual token/status records. Initial local four-byte token assumption
+retains audit1; corrected local checks use the actual unchanged eight-byte ABI.
+
+The final postflight verifies persistent lease device66306/inode35395086, GPU
+free and reference STOP/full configuration/image/mounts preserved. All original
+849/prior421 sources, seven preceding/current artifacts and qualified432-source/
+197-runtime snapshot stay stable. Full128K numerics and one paired AR measurement
+do not establish complete execution, performance, MTP or reactive gains. Two
+current head API runtime differences remain explicitly unqualified by this
+frozen source gate. No job remains live; no .157 action, foreign signal,
+reference restart, installation, tuning, model conversion or publication.
+[Complete phase receipts](DGX-HC-WRITE-NORM.md).
+
+## HC write/norm model control complete; uninstrumented controls active — 2026-10-04
+
+Corrected model capsule6e3e37bd6ea91ef7 completes observer/native/current-original
+arms/controller0. Same frozen197-runtime/seven-artifact source bindings match
+all548 fields,256 full logits/IDs and6144 write/norm/upmix enqueues independently.
+Reference STOP/full config and GPU free are verified after capture. Raw proof
+remains persistent on .158, with source-bound metadata preserved locally.
+
+The subsequent `native-hc-write-norm-128k-parity-r1` freshly acquires the same
+persistent lease device66306/inode35395086 for serial uninstrumented native and
+current-original AR controls. No raw archive collection runs concurrently with
+these measurements. Numerical diagnostic waits are absent from the performance
+binary; source/model mounts stay readonly. Remaining raw collections/postflights
+follow performance completion. No .157, foreign signal, reference restart,
+installation, tuning, model conversion or publication.
+
+## HC write/norm GPU qualification complete; model capture active — 2026-10-04
+
+The existing .158 job completes all12 arms/controller0 without restart, and
+collection capsuleb9450015ecc4dfca/independent postflight0 preserves all384
+archive members and verifies278/279 retired owned identities. All282 raw C
+private witnesses match the unchanged original; host/CUDA sanitizer controls
+and60 guarded cases per control pass. Full frozen432-source/197-runtime and
+preceding421-source/seven-binary bindings stay unchanged, with original849
+sources and reference STOP/full configuration preserved.
+
+After qualification collection/postflight release, the same persistent lease
+device66306/inode35395086 is freshly acquired for
+`native-hc-write-norm-state-logits-r1`. Corrected model capsule6e3e37bd6ea91ef7
+replaces unlaunched20d35133b525bf0d; observer build0/native GPU arm is active.
+Admission and readonly original model mounts remain in the owned controller.
+Local readout API changes are absent from this frozen model source. No .157,
+foreign signal, reference restart, install, tuning, model conversion or
+publication. [Completed qualification and pending model gates](DGX-HC-WRITE-NORM.md).
+
 ## HC write/norm qualification in progress — 2026-10-04
 
 Dedicated .158 reacquires existing lease device66306/inode35395086 for

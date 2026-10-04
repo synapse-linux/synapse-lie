@@ -681,8 +681,15 @@ released fallback after a drained error or mismatch. Undrained failure is fatal
 and preserves retirement ownership. A separate graph snapshot reports the
 decision and two write/norm submissions per successfully submitted eligible
 layer; these are enqueues, not completed device work. Existing upmix snapshot
-layout and selection remain independent. Only local CPU contract/lifetime
-tests qualify this increment; its numerical/GPU gates remain open.
+layout and selection remain independent. Its frozen build now passes all47
+original private byte fields,60 guarded cases per control and host/CUDA
+sanitizers. Separate full128K model activation matches all548 fields,256 full
+logits/IDs and actual6144 write/norm enqueues. Separate uninstrumented controls
+and all raw collections/postflights complete, with every1802 archive member
+verified locally; complete performance acceptance remains open. Two additive,
+unselected readout API source changes are
+excluded from that frozen source qualification.
+[Exact qualification](DGX-HC-WRITE-NORM.md).
 
 `cuda_hc_prompt.h` adds an explicit ABI1 profile without changing previous HC,
 linear/attention/head argument layouts. Active eligible prompt profiles borrow

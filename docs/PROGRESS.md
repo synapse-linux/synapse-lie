@@ -1,5 +1,73 @@
 # Isolated OpenAI reactive API increment
 
+## HC write/norm uninstrumented controls and complete raw preservation — 2026-10-04
+
+Separate serial same-binary/current-original AR controls complete both arms/
+controller0, all256 output IDs equal. At physical131072/output256/C1/KV8/chunk2048,
+native/current-original prefill is1828.688/2345.349 and decode26.095/31.002 tok/s.
+One pair and uncontrolled history do not establish a repeatable gain, MTP or
+reactive benefit; complete performance acceptance remains open.
+
+All four collections/independent postflights0 verify384/831/571/16 members;
+every1802 member and all four transports verify locally. Both model archives
+bind1352 raw fields,548 paired computed field hashes/sizes and256 actual sampled
+tokens with zero statuses. The eight-byte token/status ABI is unchanged; an
+initial local four-byte audit assumption preserves exit1 before correction.
+Original849/prior421 sources, all seven preceding/current artifacts and reference
+STOP/full configuration stay stable. GPU/lease are released; no job is live.
+
+Frozen qualification excludes only the two additive unselected head API runtime
+changes. The objective remains active: deferred branches/in-place buffers/final
+readout, GDN/attention dispatch, batching/context growth/PLE read-ahead and CUDA
+Graph selection remain, followed by the requested context/output/concurrency/
+quality/performance matrix. Next integrate the already tested readout branch
+and preserve complete original pending/buffer lifetimes. [Final phase receipts](DGX-HC-WRITE-NORM.md).
+
+## Activated HC write/norm full128K numerical control — 2026-10-04
+
+The same frozen qualified binary now completes native observer/current-original
+controls and all three arms/controller0. All548 observed committed/equivalent
+frontier fields,256 full248320-BF16 logits and256 output IDs match exactly.
+Actual owner snapshots record6144 independent write/norm and6144 upmix enqueues.
+Physical131072/context-capacity262144/chunk2048/output256/C1/KV8/I/O16/device
+sampling/T0/seed1234/draft-off matches the preceding frozen workload. The final
+pending original recurrent candidate is excluded at the equivalent late input
+frontier131326; committed cache/PLE/history reaches131327.
+
+Diagnostic observations total5154648640 bytes and are not performance evidence.
+Separate uninstrumented serial controls are now running on the same source and
+binary, after a fresh persistent-lease admission. Model raw collections and
+independent postflights remain pending. Two unselected local head API differences
+are still excluded from this frozen qualification. Deferred branches/buffers,
+GDN/attention dispatch, batching/context growth and CUDA Graph selection remain,
+followed by larger-context/output/concurrency/quality/performance acceptance.
+[Model bindings and scope](DGX-HC-WRITE-NORM.md).
+
+## HC write/norm GPU byte qualification — 2026-10-04
+
+The original running job completes all12 arms/controller0 without restart or
+numerical source changes. Its frozen432-source/197-runtime build preserves the
+original five-mode private check and qualifies47 fields per control under
+ordinary/ASan and all four CUDA tools. All60 guard cases per control preserve
+sentinels and unread operands. Dedicated Debug/Release/ASan each pass14 CPU
+fixtures with LSan enabled. Collection/independent postflight0 verifies278/279
+retired owned identities; all384 archive members and282 raw original/C byte
+witnesses verify locally.
+
+Original849/prior421 sources, seven preceding binaries and reference STOP/full
+configuration remain preserved. The two local runtime differences are only the
+unselected additive readout API fromd2fb2c3; this qualification does not silently
+cover changed source. Full128K same-binary capture now runs using capsule
+6e3e37bd6ea91ef7, requiring548 fields,256 full logits/IDs and independent6144
+upmix/write-norm submissions. No model/performance result is established yet.
+
+The prepared performance gate's stale13-file prompt scope is corrected to the
+actual11-file write/norm scope; thirty admission/activation predicate cases
+pass. Its original refusal and initial predicate-harness exit1 stay preserved.
+Collection now binds full numerical activation by report/source/binary hashes.
+All five engine groups and larger-context/output/concurrency/quality/performance
+acceptance remain open. [Scope and completed receipts](DGX-HC-WRITE-NORM.md).
+
 ## Final HC readout preparation — 2026-10-04
 
 Pinned original `finish(logits=False)` still performs final HC readout before

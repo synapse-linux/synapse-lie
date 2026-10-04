@@ -1,0 +1,19 @@
+{
+  "exit_code": 0,
+  "scope": "Every16 archived members/hash and complete256 IDs, both measured rates independently recomputed",
+  "members_verified": 16,
+  "values": {
+    "native": {
+      "prefill_token_s": 1828.687652820433,
+      "decode_token_s": 26.09500340657222
+    },
+    "original-v061": {
+      "prefill_token_s": 2345.3487070459146,
+      "decode_token_s": 31.002120305522322
+    }
+  },
+  "archive_sha256": "2f48d2f1567ebbfdf8f7cab771d1b8d01aab154ca750e72beb1119e2e98dce15",
+  "owned_identities_absent": 3,
+  "postflight_owned_identities_absent": 4,
+  "complete_conversion_accepted": false
+}
