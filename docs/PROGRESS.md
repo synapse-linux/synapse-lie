@@ -1,5 +1,34 @@
 # Isolated OpenAI reactive API increment
 
+## Independent native MoE policy; exact first decode — 2026-10-04
+
+Equal-input observation identifies the first decode difference in expert
+arithmetic: input/router/selected IDs/weights match, gate/up differs and native
+pairs use FP32 while complete v0.6.1 uses BF16. The original multi-decoder's
+independent `moe_prefill=True` flag selects grouped arithmetic in base-model
+decode. Three C17 production sources now preserve that policy without
+changing HC/GDN/attention mode, kernel arithmetic or public ABI layouts.
+Existing layouts and writebacks derive the correct pair allocation/dtype.
+
+Debug/Release/ASan/UBSan each pass8 focused CTests. Ordinary GPU guards,
+memcheck and initcheck each pass24 cases across all four surrounding/expert
+mode combinations. First-decode native/original GPU arms and controller exit0:
+all897 computed fields and all248320 position65 logits are bit-exact, including
+all10 first-MoE/writeback fields. The preceding observer assertion1/controller125
+and fixture compile2/controller125 remain separate preserved failures.
+One warmup plus five256-output trials per backend subsequently complete with
+both GPU exits0 but quality controller125: all native/current-original pairs
+first differ at ordinal97, the98th output. Observed TG30.2906/36.0931 and
+prefill-to-sample340.3902/343.4573 are quality-unqualified64-token controls,
+not accepted native performance. Subsequent decode/persistent-state isolation
+remains work; current evidence does not identify its operator. Shared C17
+reactive demand, cancellation, retirement and thread counts are unchanged.
+Collection verifies2921 files/11 capsules/393 absent identities; independent
+postflight checks394 including the collector. Archive/every-file local hashes
+pass; reference stopped/configuration preserved, GPU and unchanged lease free.
+Current GPU/ACPI peaks63/70.4 C, minimum firmware headroom25 C, no violations.
+[Dispatch facts, provenance and acceptance scope](DGX-MOE-POLICY.md).
+
 ## Exact captured native prefill; decode gate retained — 2026-10-04
 
 Equal-input GPU normalization reproduces the previous one-value HC mismatch.

@@ -1,5 +1,10 @@
 # Complete TensorFold path baseline
 
+The unchanged complete v0.6.1 multi-decoder selects grouped BF16 expert pairs
+in its base-model decode windows too. The native graph now preserves that
+independent MoE policy; surrounding HC/GDN/attention stages keep decode mode.
+[Equal-input diagnosis and C17 contract scope](DGX-MOE-POLICY.md).
+
 ## Current version selection and fixed recipe parameters
 
 The C entry now defaults to the complete v0.6.1 source described in

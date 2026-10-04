@@ -6,6 +6,7 @@ import json
 import sys
 
 p=argparse.ArgumentParser(description=__doc__)
+p.add_argument('--moe',action='store_true',help='Observe first decode MoE inputs, computed intermediates and writeback')
 for key in ('adapter-root','source-root','model','output'):
     p.add_argument('--'+key,type=Path,required=True)
 a=p.parse_args();OUT=a.output;DEST=OUT/'original-activations'
@@ -14,9 +15,11 @@ from lie_tensorfold_path import PathEngine
 engine=PathEngine(str(a.adapter_root),str(a.model),262144,5,6,.6,'int8',
                   version='v0.6.1',vision=True,source_root=str(a.source_root))
 import torch
-from tensorfold.families.qwen4_exp.cuda import forward
+from tensorfold.families.qwen4_exp.cuda import forward,glue
 counts={'hc':0,'ple':0,'gdn':0,'embedding':0,'finish':0}
-originals={name:getattr(forward,name) for name in ('_embed','hc_block','_readout','ple_block','gdn_block','finish')}
+originals={name:getattr(forward,name) for name in ('_embed','hc_block','_readout','ple_block','gdn_block','finish','moe_block')}
+original_writeback=glue.hc_writeback
+moe_calls=0;writeback_captured=False
 
 
 def snapshot(kind,ordinal,field,tensor):
@@ -25,8 +28,8 @@ def snapshot(kind,ordinal,field,tensor):
     if t.dtype==torch.bfloat16:
         dtype='bf16';raw=t.view(torch.int16).cpu().numpy().tobytes()
     else:
-        assert t.dtype==torch.float32
-        dtype='f32';raw=t.cpu().numpy().tobytes()
+        assert t.dtype in (torch.float32,torch.int32)
+        dtype='i32' if t.dtype==torch.int32 else 'f32';raw=t.cpu().numpy().tobytes()
     (DEST/f'{kind}-{ordinal:03d}-{field}.{dtype}').write_bytes(raw)
 
 
@@ -89,14 +92,43 @@ def finish(*args,**kwargs):
     return result
 
 
+def moe(layer,w,b,rows):
+    global moe_calls
+    ordinal=moe_calls;moe_calls+=1
+    if ordinal==48:snapshot('moe',0,'x',b.mixed[:1])
+    result=originals['moe_block'](layer,w,b,rows)
+    if ordinal==48:
+        assert rows==1 and not b.prefill and result[0]==2
+        buf=b.moe
+        assert buf.y.dtype==torch.bfloat16
+        for field,tensor in (('logits',buf.logits[:1]),('picks',buf.pick[:1]),('weights',buf.wts[:1]),('act',buf.act[:1]),('y',buf.y[:1])):
+            snapshot('moe',0,field,tensor)
+    return result
+
+
+def writeback(h,hout,pss,streams,mode,branch=None,inject=None,y=None,wts=None,**kwargs):
+    global writeback_captured
+    selected=moe_calls==49 and mode==2 and not writeback_captured
+    if selected:
+        assert h.shape==(1,10240) and streams==4 and y.dtype==torch.bfloat16
+        snapshot('moe-wb',0,'h',h);snapshot('moe-wb',0,'inject',inject[:1]);writeback_captured=True
+    result=original_writeback(h,hout,pss,streams,mode,branch=branch,inject=inject,y=y,wts=wts,**kwargs)
+    if selected:
+        snapshot('moe-wb',0,'hout',hout[:1]);snapshot('moe-wb',0,'pss',pss[:1])
+    return result
+
+
 for name,function in (('_embed',embed),('hc_block',hc_block),('_readout',mixer),('ple_block',ple),('gdn_block',gdn),('finish',finish)):
     setattr(forward,name,function)
+if a.moe:forward.moe_block=moe;glue.hc_writeback=writeback
 try:
     ids=[int(t) for t in (OUT/'prose.tokens').read_text().split()];assert len(ids)==64
     result=engine.run(ids,2,1,1,20,.95,1234,False)
     assert counts=={'hc':194,'ple':2,'gdn':72,'embedding':2,'finish':2},counts
+    if a.moe:assert moe_calls==96 and writeback_captured
     (OUT/'original.json').write_text(result+'\n');(OUT/'original-header.json').write_text(engine.header+'\n')
 finally:
     for name,function in originals.items():setattr(forward,name,function)
+    glue.hc_writeback=original_writeback
     engine.close()
 print(json.dumps({'exit_code':0,'scope':'First original AR decode diagnostic; unchanged numerical functions, no performance evidence','counts':counts}),flush=True)

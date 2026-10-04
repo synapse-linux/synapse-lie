@@ -55,8 +55,8 @@ lie_status lie_cuda_qwen_state_cancel(lie_cuda_qwen_state *s,lie_cuda_qwen_state
 lie_status lie_cuda_qwen_state_seal(lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,lie_cuda_span flag,lie_error *e) { (void)e;assert(s==&state && t.owner==s && s->status.phase==LIE_QWEN_STATE_ACTIVE);if(fault()) { s->status.phase=LIE_QWEN_STATE_FAILED;return LIE_BACKEND_FAILED; }s->status.phase=LIE_QWEN_STATE_SEALED;if(!flag.data)s->status.cancelled=1;return LIE_OK; }
 static lie_status operation(lie_status validation) { assert(validation==LIE_OK);++submitted;return fault()?LIE_BACKEND_FAILED:LIE_OK; }
 lie_status lie_cuda_embedding_enqueue(const lie_cuda_embedding_args *a,lie_error *e) { lie_cuda_embedding_sizes z;return operation(lie_cuda_embedding_validate(a,&z,e)); }
-lie_status lie_cuda_linear_layer_guard_enqueue(const lie_cuda_linear_layer_args *a,lie_cuda_span g,lie_error *e) { return operation(lie_cuda_linear_layer_guard_validate(a,g,e)); }
-lie_status lie_cuda_attn_layer_guard_enqueue(const lie_cuda_attn_layer_args *a,lie_cuda_span g,lie_error *e) { return operation(lie_cuda_attn_layer_guard_validate(a,g,e)); }
+lie_status lie_cuda_linear_layer_guard_enqueue(const lie_cuda_linear_layer_args *a,lie_cuda_span g,lie_error *e) { assert(a->moe.plan.prefill==1);return operation(lie_cuda_linear_layer_guard_validate(a,g,e)); }
+lie_status lie_cuda_attn_layer_guard_enqueue(const lie_cuda_attn_layer_args *a,lie_cuda_span g,lie_error *e) { assert(a->moe.plan.prefill==1);return operation(lie_cuda_attn_layer_guard_validate(a,g,e)); }
 lie_status lie_cuda_ple_enqueue(const lie_cuda_ple_args *a,lie_error *e) { return operation(lie_cuda_ple_validate(a,e)); }
 lie_status lie_cuda_ple_prefix_enqueue(const lie_cuda_ple_args *a,uint32_t keep,lie_cuda_span out,lie_error *e) { return operation(lie_cuda_ple_prefix_validate(a,keep,out,e)); }
 lie_status lie_cuda_head_enqueue(const lie_cuda_head_args *a,lie_error *e) { ++heads;return operation(lie_cuda_head_validate(a,e)); }

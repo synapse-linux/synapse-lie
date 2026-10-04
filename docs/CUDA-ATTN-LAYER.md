@@ -14,6 +14,13 @@ Both HCs require injection and matching rows, dimensions, stream count, low-rank
 width, epsilon, PP/TG mode and CUDA stream. The attention input consumes the first
 HC's mixed BF16 rows and existing group32 sums. The second HC feeds the MoE.
 
+MoE arithmetic is selected independently of HC/attention prompt/decode mode.
+The complete v0.6.1 base-model rounds use grouped BF16 pairs; the native Qwen
+graph preserves that choice even while HC and attention use decode paths.
+The final writeback derives its pair dtype and extent from the validated MoE
+descriptor. ABI1 structure sizes, stream ordering and borrowed lifetimes stay
+unchanged.
+
 The validator checks every stage before submission, then checks all connections
 and all 97 canonical spans for forbidden overlap. It reuses the attention
 block's canonical span enumeration so nested validation and layer composition

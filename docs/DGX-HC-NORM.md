@@ -1,5 +1,9 @@
 # Native RMS FMA and exact initial prefill
 
+The subsequent [MoE dispatch correction](DGX-MOE-POLICY.md) matches all897
+captured first-decode fields. Its full sampled-output control first differs
+at ordinal97; the ordinal20 failure below is preserved historical evidence.
+
 The native 48-layer text prefill now matches both complete original GPU paths
 at the captured fields, including all 248320 initial BF16 logits. The remaining
 sampled decode differs from the current v0.6.1 original at output ordinal20.

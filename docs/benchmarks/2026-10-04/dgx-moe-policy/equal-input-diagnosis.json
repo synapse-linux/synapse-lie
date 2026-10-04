@@ -1,0 +1,81 @@
+{
+  "scope": "Partial original capture from preserved observer failure; saved GPU outputs only",
+  "failed_controller_exit": 125,
+  "arm_exits": [
+    0,
+    0,
+    1
+  ],
+  "fields": {
+    "x.bf16": {
+      "elements": 2560,
+      "exact_elements": 2560,
+      "exact": true,
+      "native_sha256": "05a19859927d4720fb62c5e4a1201cc8cd20c8210fb486b30a28d3a0247a3cfa",
+      "original_sha256": "05a19859927d4720fb62c5e4a1201cc8cd20c8210fb486b30a28d3a0247a3cfa"
+    },
+    "logits.f32": {
+      "elements": 513,
+      "exact_elements": 513,
+      "exact": true,
+      "native_sha256": "70957e2b3456bd8a3698ac88d540d3d1b43802c9446f9b9a63dee99ed70f2619",
+      "original_sha256": "70957e2b3456bd8a3698ac88d540d3d1b43802c9446f9b9a63dee99ed70f2619"
+    },
+    "picks.i32": {
+      "elements": 11,
+      "exact_elements": 11,
+      "exact": true,
+      "native_sha256": "f7b556b1901b44d917ae80ba18e6987a052dd4697c43f1eb593654ab597b2225",
+      "original_sha256": "f7b556b1901b44d917ae80ba18e6987a052dd4697c43f1eb593654ab597b2225",
+      "native_picks": [
+        485,
+        188,
+        123,
+        138,
+        470,
+        147,
+        309,
+        286,
+        234,
+        381,
+        512
+      ],
+      "original_picks": [
+        485,
+        188,
+        123,
+        138,
+        470,
+        147,
+        309,
+        286,
+        234,
+        381,
+        512
+      ]
+    },
+    "weights.f32": {
+      "elements": 11,
+      "exact_elements": 11,
+      "exact": true,
+      "native_sha256": "3d8d70d00734cc4ce21103925541b10a457ff1f99c66c32befa7ed7e06f7668b",
+      "original_sha256": "3d8d70d00734cc4ce21103925541b10a457ff1f99c66c32befa7ed7e06f7668b"
+    },
+    "act.bf16": {
+      "elements": 7040,
+      "exact_elements": 3349,
+      "exact": false,
+      "native_sha256": "da1b88f02c12ecdfd10e00a12fa48a35974e9aac1dd4567d64f594b7d842365f",
+      "original_sha256": "5cd87fd1f1cbdc4be01b1ae450de3f87d5d0942ea75c586a6fdb063b057ee07b"
+    }
+  },
+  "pair_output": {
+    "native_dtype": "f32",
+    "original_dtype": "bf16",
+    "elements": 28160,
+    "max_abs": 0.0022513866424560547,
+    "rms": 8.782795328312839e-05,
+    "native_sha256": "892712c1e63570803c03803450f7d31f11fb7732940bcd80905ee3acbe073060",
+    "original_sha256": "e613b6cf7b91adb20b50ae96eb6c6cf0812602f224334f30430df9545233a124"
+  }
+}

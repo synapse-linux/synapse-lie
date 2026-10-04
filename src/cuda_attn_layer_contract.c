@@ -21,7 +21,7 @@ static lie_status validate(const lie_cuda_attn_layer_args *a,const lie_cuda_span
     lie_cuda_moe_sizes vs;s=lie_cuda_moe_pairs_validate(v,&vs,e);if (s!=LIE_OK) return s;
     if (!h->has_inject || !m->has_inject || h->rows!=m->rows || h->dims!=m->dims || h->streams!=m->streams || h->low!=m->low ||
         h->epsilon!=m->epsilon || h->epsilon!=b->prep.epsilon || h->prefill!=m->prefill || h->stream!=m->stream ||
-        h->rows!=b->prep.rows || h->rows!=v->plan.rows || h->prefill!=b->input.mode || h->prefill!=v->plan.prefill ||
+        h->rows!=b->prep.rows || h->rows!=v->plan.rows || h->prefill!=b->input.mode ||
         h->stream!=b->prep.stream || h->stream!=v->plan.stream || h->dims!=b->input.k || b->input.input_stride!=h->dims ||
         h->dims!=v->dims || v->input_stride!=h->dims || b->input.x.data!=h->buffers[LIE_HC_MIXED].data ||
         b->input.sums.data!=h->buffers[LIE_HC_MIX_SUMS].data || v->x.data!=m->buffers[LIE_HC_MIXED].data)

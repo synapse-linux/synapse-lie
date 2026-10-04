@@ -39,6 +39,15 @@ larger tiles use 64 columns / K64. Each output's MMA sequence is independent
 of other rows. This is a translated numerical kernel, not the upstream Triton
 binary, and source resemblance is not numerical or performance acceptance.
 
+`plan.prefill` selects expert arithmetic and pair-output dtype independently
+of the surrounding decoder's prompt/decode mode. The complete v0.6.1
+multi-decoder uses grouped experts with BF16 pair output for base-model
+decode windows too. The native Qwen graph now preserves that dispatch policy;
+HC, QMM, attention and DeltaNet retain their separate decode modes. Direct
+operator callers can still select FP32 decode pairs. Layer validators check
+each mode, its required spans and writeback dtype without requiring the two
+mode flags to be equal. This does not define a native MTP policy.
+
 ## Completion, faults and ownership
 
 Preparation of the underlying expert launch descriptor occurs before graph

@@ -1,5 +1,12 @@
 # C17 staged Qwen text graph
 
+Base-model MoE dispatch now follows complete v0.6.1 multi-decoder policy:
+grouped expert arithmetic and BF16 pairs for decode too. Other operators keep
+their own modes, and the planner sizes the corresponding validated buffers.
+The [first-decode comparison](DGX-MOE-POLICY.md) is exact; full sampled-output
+quality/performance gates remain open. This changes no public ABI layout,
+reactive demand, completion ownership, thread count or host wait.
+
 `lie_cuda_qwen_graph` composes embedding, PLE, complete linear/attention layers
 and the final vocabulary head outside HTTP and client code. It owns a reusable
 device workspace, pins the shared weight store, and borrows one active

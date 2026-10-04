@@ -4,15 +4,17 @@
 #include "lie/cuda_affine4.h"
 #include <assert.h>
 #include <stdio.h>
-static unsigned calls,fail_at;static uintptr_t address;
+static unsigned calls,fail_at,expert_prefill;static uintptr_t address;
 static lie_status step(unsigned n) { assert(++calls==n);return calls==fail_at?LIE_BACKEND_FAILED:LIE_OK; }
 lie_status lie_cuda_gdn_device(const lie_cuda_gdn_args *a,lie_error *e) { (void)a;(void)e;return step(1); }
 lie_status lie_cuda_hc_writeback_enqueue(const lie_cuda_hc_writeback_args *a,lie_error *e) { (void)e;assert(a->mode==0 || a->mode==1);return step(a->mode?5:2); }
 lie_status lie_cuda_hc_enqueue(const lie_cuda_hc_args *a,lie_error *e) { (void)a;(void)e;return step(calls==2?3:6); }
 lie_status lie_cuda_gdn_block_enqueue_summed(const lie_cuda_gdn_block_args *a,lie_error *e) { (void)a;(void)e;return step(4); }
-lie_status lie_cuda_moe_pairs_enqueue(const lie_cuda_moe_args *a,lie_error *e) { (void)e;assert(!a->output.data && !a->output.bytes);return step(7); }
+lie_status lie_cuda_moe_pairs_enqueue(const lie_cuda_moe_args *a,lie_error *e) { (void)e;assert(!a->output.data && !a->output.bytes);expert_prefill=a->plan.prefill;return step(7); }
 lie_status lie_cuda_hc_writeback_guard_enqueue(const lie_cuda_hc_writeback_args *a,lie_cuda_span fault,lie_error *e) {
-    assert(fault.bytes==4 && lie_cuda_hc_writeback_guard_validate(a,fault,e)==LIE_OK);return step(a->mode==2?8:a->mode==1?5:2);
+    assert(fault.bytes==4 && lie_cuda_hc_writeback_guard_validate(a,fault,e)==LIE_OK);
+    if(a->mode==2)assert(a->y_f32==!expert_prefill);
+    return step(a->mode==2?8:a->mode==1?5:2);
 }
 lie_status lie_cuda_linear_check(const lie_cuda_linear_layer_args *a,lie_error *e) { (void)e;assert(a->status.bytes==4);return step(9); }
 lie_status lie_cuda_hc_guard_enqueue(const lie_cuda_hc_args *a,lie_cuda_span g,lie_error *e) { assert(g.data);return lie_cuda_hc_enqueue(a,e); }
@@ -30,7 +32,7 @@ static void projection(lie_cuda_qmm_args *a) {
 }
 int main(void) {
     lie_error e={0};
-    for (unsigned mode=0;mode<2;++mode) {
+    for (unsigned mode=0;mode<2;++mode) for(unsigned moe_mode=0;moe_mode<2;++moe_mode) {
         lie_cuda_linear_layer_args a={.abi_version=1,.struct_bytes=sizeof(a)};
         a.attention_hc=(lie_cuda_hc_args){.abi_version=1,.struct_bytes=sizeof(a.attention_hc),.rows=33,.dims=2560,.streams=4,.low=320,.has_inject=1,.prefill=mode,.epsilon=1e-6f,.stream=(void*)1};
         a.mlp_hc=a.attention_hc;hc(&a.attention_hc);hc(&a.mlp_hc);
@@ -43,7 +45,7 @@ int main(void) {
         a.gdn.input.x=a.attention_hc.buffers[LIE_HC_MIXED];a.gdn.input.sums=a.attention_hc.buffers[LIE_HC_MIX_SUMS];a.gdn.input.output=a.gdn.gdn.buffers[LIE_GDN_PROJECTION];
         a.gdn.output.x=a.gdn.gdn.buffers[LIE_GDN_OUTPUT];a.gdn.output.sums=a.gdn.gdn.buffers[LIE_GDN_SUMS];
         a.moe=(lie_cuda_moe_args){.abi_version=1,.struct_bytes=sizeof(a.moe),.dims=2560,.width=640,.input_stride=2560,
-            .plan={.abi_version=1,.struct_bytes=sizeof(lie_cuda_expert_plan),.rows=33,.slots=11,.experts=513,.prefill=mode,.stream=(void*)1},
+            .plan={.abi_version=1,.struct_bytes=sizeof(lie_cuda_expert_plan),.rows=33,.slots=11,.experts=513,.prefill=moe_mode,.stream=(void*)1},
             .launch={1,sizeof(lie_cuda_expert_launch),128,128,0},.x=a.mlp_hc.buffers[LIE_HC_MIXED]};
         lie_cuda_moe_sizes ms;assert(lie_cuda_moe_pairs_layout(&a.moe,&ms,&e)==LIE_OK);
         a.moe.router=span(ms.router);a.moe.gate_up=span(ms.gate_up);a.moe.down=span(ms.down);a.moe.logits=span(ms.logits);a.moe.weights=span(ms.weights);a.moe.act=span(ms.act);a.moe.pair_output=span(ms.pair_output);
@@ -65,6 +67,8 @@ int main(void) {
         b=a;b.status.data=a.moe.plan.counts.data;assert(lie_cuda_linear_layer_validate(&b,&e)==LIE_INVALID);
         b=a;b.status.bytes=3;assert(lie_cuda_linear_layer_validate(&b,&e)==LIE_INVALID);
         b=a;b.moe.launch.device=1;assert(lie_cuda_linear_layer_validate(&b,&e)==LIE_INVALID);
+        b=a;b.moe.plan.prefill=2;assert(lie_cuda_linear_layer_validate(&b,&e)==LIE_INVALID);
+        b=a;--b.moe.pair_output.bytes;assert(lie_cuda_linear_layer_validate(&b,&e)==LIE_INVALID);
         b=a;b.output_pss.bytes--;assert(lie_cuda_linear_layer_validate(&b,&e)==LIE_INVALID);
         b=a;b.mlp_hc.stream=(void*)2;assert(lie_cuda_linear_layer_validate(&b,&e)==LIE_INVALID);
     }

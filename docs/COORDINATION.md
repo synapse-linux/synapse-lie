@@ -1,5 +1,32 @@
 # DS4 / synapse-lie coordination
 
+## Independent native MoE policy and decode gates — 2026-10-04
+
+Dedicated .158 uses the same persistent exclusive lease device66306/inode35395086.
+Source capsulesd5a2758463e55513/40a0ef04e4f8f47d retain the fixture build failure
+and corrected qualification; each verifies384 files. Corrected Debug/Release/
+ASan/UBSan each pass8 focused CTests, and ordinary/memcheck/initcheck GPU guards
+each pass24 mixed-mode cases. Prior MoE observer failure remains in source
+capsule035dc6c79ac3a324,383 verified files, native0/original1/controller125.
+
+Corrected first decode passes both GPU arms/controller0,897 computed fields
+bit-exact. Complete256-output resident comparison uses capsdb3ee4d96c5cdc83,
+385 verified files: both GPU arms0, quality controller125, first mismatch97.
+Performance acceptance stays open; no reactive speedup is claimed. Source
+identity checks constrain production changes to three explicit C17 policy
+changes, preserving every numerical kernel and shared reactive source.
+
+Final collection verifies2921 files,11 source capsules and393 absent identities.
+Independent postflight checks394 including collector retirement, stable new
+and previous native artifacts, lease available, GPU free and stopped reference
+with complete configuration/image/mounts preserved. Postflight source capsule
+a09240a9c9da30f9 verifies its one source. Archive SHA-256
+28956530b495831cd978f102779a942d4a2546710e33f17c7939b8d08fefb519
+and every file verify locally. Current GPU/ACPI peaks63/70.4 C, firmware
+headroom25 C minimum, no violations. All paths persist outside`/tmp`.
+No .157, dependency install, host tuning, foreign signal, deployment or publication.
+[All exits and current scope](DGX-MOE-POLICY.md).
+
 ## Native RMS/prefill and first-decode diagnostics — 2026-10-04
 
 Dedicated .158 reacquires the unchanged persistent lease device66306/inode35395086

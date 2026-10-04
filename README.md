@@ -1,11 +1,21 @@
 # synapse-lie — Local Inference Engine
 
+The native first AR decode now matches all897 captured fields and all248320
+BF16 logits of the unchanged v0.6.1 original. The base-model MoE uses grouped
+BF16 pairs independently of surrounding decode mode, matching original
+multi-dispatch. Debug/Release/ASan/UBSan contracts and mixed-mode GPU guards
+pass. Shared C17 reactive ownership is unchanged. Fresh256-output sequences
+match through97 outputs, then differ at the98th; quality/performance acceptance
+remains open. Observed decode medians30.29/36.09 tok/s are unqualified because
+the outputs differ. See [dispatch diagnosis, all values and scope](docs/DGX-MOE-POLICY.md).
+
 The native 48-layer text prefill now matches all captured comparable fields of
 both complete original GPU paths, including all248320 initial BF16 logits.
 HC RMS normalization now preserves the final original cubin's FP32 FMA;
-focused operators and CUDA sanitizers pass. Full256-output AR sequences still
-diverge from current v0.6.1 at the21st token. C17 reactive ownership is preserved;
-decode quality and matched native performance remain open.
+focused operators and CUDA sanitizers pass. The preceding256-output AR control
+diverges from current v0.6.1 at the21st token; its evidence is retained separately
+from the MoE policy correction above. C17 reactive ownership is preserved;
+complete decode quality and matched native performance remain open.
 See [all values, retained failure and scope](docs/DGX-HC-NORM.md).
 
 The native first HC prefill now matches all11 retained original GPU fields

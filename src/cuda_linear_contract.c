@@ -21,7 +21,7 @@ static lie_status validate(const lie_cuda_linear_layer_args *a,const lie_cuda_sp
     lie_cuda_moe_sizes vs;s=lie_cuda_moe_pairs_validate(v,&vs,e);if (s!=LIE_OK) return s;
     if (!h->has_inject || !m->has_inject || h->rows!=m->rows || h->dims!=m->dims || h->streams!=m->streams || h->low!=m->low ||
         h->epsilon!=m->epsilon || h->epsilon!=g->gdn.epsilon || h->prefill!=m->prefill || h->stream!=m->stream ||
-        h->rows!=g->gdn.rows || h->rows!=v->plan.rows || h->prefill!=g->gdn.mode || h->prefill!=v->plan.prefill ||
+        h->rows!=g->gdn.rows || h->rows!=v->plan.rows || h->prefill!=g->gdn.mode ||
         h->stream!=g->gdn.stream || h->stream!=v->plan.stream || h->dims!=g->input.k || g->input.input_stride!=h->dims ||
         h->dims!=v->dims || v->input_stride!=h->dims || g->gdn.launch.device!=v->launch.device ||
         g->input.x.data!=h->buffers[LIE_HC_MIXED].data || g->input.sums.data!=h->buffers[LIE_HC_MIX_SUMS].data ||

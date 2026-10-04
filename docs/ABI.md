@@ -1,5 +1,12 @@
 # Experimental transitional execution ABI 2
 
+Native Qwen base-model composition now selects grouped BF16 MoE pairs in
+decode too, matching complete v0.6.1 multi-dispatch. Expert arithmetic and
+HC/GDN/attention modes are independently validated, with writeback dtype
+derived from the MoE descriptor. Public ABI layouts, C17 demand, completion
+and resource ownership are unchanged; no inference thread or host wait is
+added. Captures and complete-output gates remain separate from performance.
+
 The [RMS FMA correction](DGX-HC-NORM.md) closes the captured initial native
 prefill while preserving HC ABI1, asynchronous execution ABI3, credit/demand,
 guards and borrowed-span retirement. The dimension reciprocal is a private

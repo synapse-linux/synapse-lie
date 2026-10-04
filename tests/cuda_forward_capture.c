@@ -5,6 +5,7 @@
 #include "lie/cuda_embedding.h"
 #include "lie/cuda_ple.h"
 #include "lie/cuda_gdn.h"
+#include "lie/cuda_moe.h"
 #include "lie/sampling.h"
 #include <cuda_runtime_api.h>
 #include <stdio.h>
@@ -12,6 +13,7 @@
 #include <string.h>
 
 static unsigned hc_calls, ple_calls, gdn_calls, embedding_calls;
+static unsigned moe_calls, moe_writeback_captured;
 static int snapshot(const char *kind,unsigned ordinal,const char *field,
                     const void *device,size_t row_bytes,unsigned rows,
                     unsigned all,void *stream,const char *dtype) {
@@ -49,6 +51,35 @@ lie_status __wrap_lie_cuda_hc_guard_enqueue(const lie_cuda_hc_args *a,lie_cuda_s
         if(!snapshot("hc",ordinal,names[i],b[fields[i]].data,sizes[i],a->rows,all,a->stream,i==1 || i==4 || i==7?"f32":"bf16"))return LIE_BACKEND_FAILED;
     }
     if(a->has_inject && !snapshot("hc",ordinal,"inject",b[LIE_HC_INJECT].data,a->streams*2,a->rows,all,a->stream,"bf16"))return LIE_BACKEND_FAILED;
+    return r;
+}
+
+lie_status __real_lie_cuda_moe_pairs_guard_enqueue(const lie_cuda_moe_args *,lie_cuda_span,lie_error *);
+lie_status __wrap_lie_cuda_moe_pairs_guard_enqueue(const lie_cuda_moe_args *a,lie_cuda_span g,lie_error *e) {
+    unsigned ordinal=moe_calls++;
+    if(!getenv("LIE_CAPTURE_MOE") || ordinal!=48)return __real_lie_cuda_moe_pairs_guard_enqueue(a,g,e);
+    if(a->plan.prefill!=1 || a->plan.rows!=1 || a->dims!=2560)return LIE_INVALID;
+    if(!snapshot("moe",0,"x",a->x.data,a->dims*2,1,1,a->plan.stream,"bf16"))return LIE_BACKEND_FAILED;
+    lie_status r=__real_lie_cuda_moe_pairs_guard_enqueue(a,g,e);if(r!=LIE_OK)return r;
+    const lie_cuda_span fields[]={a->logits,a->plan.picks,a->weights,a->act,a->pair_output};
+    const char *names[]={"logits","picks","weights","act","y"},*types[]={"f32","i32","f32","bf16","bf16"};
+    const unsigned bytes[]={a->plan.experts*4,a->plan.slots*4,a->plan.slots*4,a->plan.slots*a->width*2,a->plan.slots*a->dims*2};
+    for(unsigned i=0;i<5;++i)if(!snapshot("moe",0,names[i],fields[i].data,bytes[i],1,1,a->plan.stream,types[i]))return LIE_BACKEND_FAILED;
+    fprintf(stdout,"{\"event\":\"moe_capture\",\"rows\":1,\"dims\":%u,\"width\":%u,\"slots\":%u,\"experts\":%u,\"ordinal\":48,\"expert_prefill\":1,\"y_dtype\":\"bf16\"}\n",a->dims,a->width,a->plan.slots,a->plan.experts);fflush(stdout);
+    return r;
+}
+
+lie_status __real_lie_cuda_hc_writeback_guard_enqueue(const lie_cuda_hc_writeback_args *,lie_cuda_span,lie_error *);
+lie_status __wrap_lie_cuda_hc_writeback_guard_enqueue(const lie_cuda_hc_writeback_args *a,lie_cuda_span g,lie_error *e) {
+    if(!getenv("LIE_CAPTURE_MOE") || moe_calls!=49 || a->mode!=2 || moe_writeback_captured)return __real_lie_cuda_hc_writeback_guard_enqueue(a,g,e);
+    moe_writeback_captured=1;
+    if(a->rows!=1 || a->dims!=2560 || a->streams!=4 || a->y_f32)return LIE_INVALID;
+    if(!snapshot("moe-wb",0,"h",a->h.data,a->dims*a->streams*2,1,1,a->stream,"bf16") ||
+       !snapshot("moe-wb",0,"inject",a->inject.data,a->streams*2,1,1,a->stream,"bf16"))return LIE_BACKEND_FAILED;
+    lie_status r=__real_lie_cuda_hc_writeback_guard_enqueue(a,g,e);if(r!=LIE_OK)return r;
+    if(!snapshot("moe-wb",0,"hout",a->hout.data,a->dims*a->streams*2,1,1,a->stream,"bf16") ||
+       !snapshot("moe-wb",0,"pss",a->pss.data,a->dims/256*a->streams*4,1,1,a->stream,"f32"))return LIE_BACKEND_FAILED;
+    fprintf(stdout,"{\"event\":\"moe_writeback_capture\",\"rows\":1,\"dims\":2560,\"streams\":4,\"slots\":%u,\"y_f32\":0}\n",a->slots);fflush(stdout);
     return r;
 }
 lie_status __real_lie_cuda_embedding_enqueue(const lie_cuda_embedding_args *,lie_error *);

@@ -23,8 +23,8 @@ static void sentinel(lie_cuda_span s) {
 static void projection(lie_cuda_qmm_args *a) {
     lie_cuda_qmm_sizes s;ok(lie_cuda_qmm_plan(a,&s,&error));a->words=alloc(s.words_bytes);a->scales=alloc(s.parameter_bytes);a->biases=alloc(s.parameter_bytes);
 }
-static void run(unsigned rows,unsigned mode,unsigned nv,unsigned bits,unsigned rope) {
-    lie_cuda_attn_layer_args a=lie_test_attn_layer_make(rows,4096,mode,bits,rope,stream,alloc);
+static void run(unsigned rows,unsigned mode,unsigned moe_mode,unsigned nv,unsigned bits,unsigned rope) {
+    lie_cuda_attn_layer_args a=lie_test_attn_layer_make_modes(rows,4096,mode,moe_mode,bits,rope,stream,alloc);
     ok(lie_cuda_experts_prepare(&a.moe.launch,&error));upload(a.attention.prep.position,2051);
     lie_cuda_linear_layer_args l={.abi_version=1,.struct_bytes=sizeof(l),.attention_hc=a.attention_hc,.mlp_hc=a.mlp_hc,.moe=a.moe,
         .input=a.input,.output=alloc(a.output.bytes),.output_pss=alloc(a.output_pss.bytes),.status=alloc(4)};
@@ -60,11 +60,11 @@ static void run(unsigned rows,unsigned mode,unsigned nv,unsigned bits,unsigned r
     /* Standalone preparation also protects an uninitialized control position. */
     lie_cuda_attn_prep_args prep=a.attention.prep;prep.position=alloc(4);ok(lie_cuda_attn_prep_guard_enqueue(&prep,guard,&error));CHECK(read_u32(prep.status)==LIE_ATTN_PREP_UPSTREAM);
     lie_cuda_span *spans[96];lie_test_attn_layer_spans(&a,spans);CHECK(spans[95]->data==a.status.data);
-    printf("{\"scope\":\"uninitialized-linear-attention-chain\",\"rows\":%u,\"prefill\":%u,\"nv\":%u,\"bits\":%u,\"rope\":%u,\"graph_replays\":2,\"all_outputs_preserved\":true,\"upstream_immutable\":true,\"replay_zero_and_all\":true}\n",rows,mode,nv,bits,rope);fflush(stdout);
+    printf("{\"scope\":\"uninitialized-linear-attention-chain\",\"rows\":%u,\"prefill\":%u,\"expert_prefill\":%u,\"nv\":%u,\"bits\":%u,\"rope\":%u,\"graph_replays\":2,\"all_outputs_preserved\":true,\"upstream_immutable\":true,\"replay_zero_and_all\":true}\n",rows,mode,moe_mode,nv,bits,rope);fflush(stdout);
     CUDA(cudaGraphExecDestroy(exec));CUDA(cudaGraphDestroy(graph));CUDA(cudaStreamSynchronize(stream));while(count)CUDA(cudaFree(allocations[--count]));
 }
 int main(void) {
     CUDA(cudaStreamCreateWithFlags(&stream,cudaStreamNonBlocking));
-    for(unsigned mode=0;mode<2;++mode)for(unsigned shape=0;shape<2;++shape)for(unsigned rope=0;rope<3;++rope)run(shape?33:1,mode,shape?48:24,shape?8:0,rope);
+    for(unsigned mode=0;mode<2;++mode)for(unsigned moe_mode=0;moe_mode<2;++moe_mode)for(unsigned shape=0;shape<2;++shape)for(unsigned rope=0;rope<3;++rope)run(shape?33:1,mode,moe_mode,shape?48:24,shape?8:0,rope);
     CUDA(cudaStreamDestroy(stream));return 0;
 }

@@ -1,5 +1,11 @@
 # Complete TensorFold path with shared C17 demand
 
+The [native MoE dispatch correction](DGX-MOE-POLICY.md) preserves the shared
+C17 reactive contracts and adds no inference thread, host wait or submission
+allocation. All897 captured first-decode fields now match the complete
+original, including its BF16 expert-pair policy. Numerical equality and full
+output/performance remain separate gates; this is not a measured reactive gain.
+
 The complete imported v0.6.1 numerical path now runs behind the shared C17
 `lie_flow`/`lie_round` gate. C controls credits, bounded confirmed output,
 cancellation and lifetime retirement before original admission and round calls.

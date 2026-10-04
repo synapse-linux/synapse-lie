@@ -16,6 +16,12 @@ must use the same prepared CUDA device and every operation the same non-default
 stream. The current device is checked before the first writeback. Reused stage
 inputs are explicit connections; all other required extents are disjoint.
 
+The MoE expert-arithmetic flag is independent of the HC/GDN mode. A decode
+layer may use grouped BF16 expert pairs, as the complete v0.6.1 multi-decoder
+does for its base model. The final writeback derives its pair dtype from the
+checked MoE descriptor. Buffer size, device, stream and alias checks still
+apply to both numerical choices; operator ABI1 layouts are unchanged.
+
 The input residual and GDN recurrent/convolution states remain immutable. The
 two working residuals and output residual are distinct. GDN outputs and final
 residual/PSS are private candidates. Submission performs no allocation, host
