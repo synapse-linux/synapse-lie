@@ -13,6 +13,7 @@ def digest(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--qsa64', action='store_true', help='Audit the qualified QSA64 restoration and actual128K numerical failure gate')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     original = root / 'third_party/tensorfold-v061-path'
@@ -24,17 +25,28 @@ def main():
     for name, expected in manifest['files'].items():
         if digest(original / name) != expected:
             raise RuntimeError('Complete original source differs: ' + name)
-    qualified = json.loads((root / 'evidence/native-qmm-frontier-r1/capsule/source-manifest.json').read_text())
+    native_manifest = root / ('evidence/native-qsa-layout-r1/capsule/source-manifest.json' if args.qsa64 else 'evidence/native-qmm-frontier-r1/capsule/source-manifest.json')
+    qualified = json.loads(native_manifest.read_text())
     runtime = [name for name in qualified if name.startswith(('src/', 'include/', 'kernels/'))
                or name in ('CMakeLists.txt', 'tools/cuda-bench.c')]
     for name in runtime:
         if digest(root / name) != qualified[name]:
             raise RuntimeError('Qualified native runtime differs: ' + name)
-    evidence = root / 'evidence/native-qmm-policy-collection-r1/raw'
+    evidence = root / ('evidence/native-qsa-layout-collection-r2/raw' if args.qsa64 else 'evidence/native-qmm-policy-collection-r1/raw')
+    current_gates = {}
+    if args.qsa64:
+        qsa = json.loads((evidence / 'native-qsa-layout-r1/result.json').read_text())
+        if qsa['exit_code'] or len(qsa['arms']) != 20 or any(arm['exit_code'] for arm in qsa['arms']) or qsa['production_changes'] != ['kernels/cuda/qsa_score.cu']:
+            raise RuntimeError('QSA64 qualification differs')
+        capture = json.loads((evidence / 'native-qsa-capture-r2/result.json').read_text())
+        replay = json.loads((root / 'evidence/native-qsa-equal-input-collection-r2/raw/native-qsa-equal-input-r2/result.json').read_text())
+        if replay['exit_code'] or replay['actual_score_values_per_arm'] != 393216 or not replay.get('selection_replayed') or any(arm['exit_code'] for arm in replay['arms']):
+            raise RuntimeError('Actual-input score replay is incomplete')
+        current_gates = {'qsa64_operator_exit_code': qsa['exit_code'], 'actual_equal_input_scores': replay['actual_score_values_per_arm'], 'actual_equal_input_selection_ids': 12 * 2048, 'actual_model_capture_exit_code': capture['exit_code'], 'actual_model_fields_exact': capture.get('all_fields_exact', False), 'actual_model_fields_compared': capture.get('fields_compared', 0)}
     controls = {}
     receipt_hashes = {}
     for workload in ('prose', '128k'):
-        attempt = evidence / ('native-qmm-parity-' + workload + '-r1')
+        attempt = evidence / (('native-qsa-layout-' if args.qsa64 else 'native-qmm-parity-') + workload + '-r1')
         record = json.loads((attempt / 'result.json').read_text())
         if record['exit_code'] or not record['all_full_ids_equal']:
             raise RuntimeError('Saved complete output control is not qualified')
@@ -90,6 +102,11 @@ def main():
          ['src/cuda_qwen_state.c', 'src/cuda_qwen_session.c', 'src/generation.c'],
          'numerically-qualified-current-controls-execution-audit-open', 'C17 credit/cancel/readiness owns bounded transactions; matching token IDs does not prove identical launch/copy/commit cost.'),
     ]
+    if args.qsa64:
+        bindings = [(name, upstream, native, 'qsa-score-layout-qualified-full-frontier-open',
+                     'Original and native score CTAs now use64 blocks/four warps;393216 actual equal-input scores are exact. Actual128K model query/pooled inputs and resulting selections differ, and attention/full-forward parity remains open.')
+                    if name == 'prefill-qsa-and-attention-layout' else (name, upstream, native, status, description)
+                    for name, upstream, native, status, description in bindings]
     entries = []
     for name, upstream_names, native_names, status, description in bindings:
         upstream = {prefix + name: manifest['files'][prefix + name] for name in upstream_names}
@@ -103,6 +120,8 @@ def main():
         'original_files_verified': len(manifest['files']),
         'native_compiled_source_files_unchanged': len(runtime),
         'controls': controls, 'receipt_sha256': receipt_hashes,
+        'native_qualification': 'qsa64' if args.qsa64 else 'preceding-qmm',
+        'current_numerical_gates': current_gates,
         'conversion_one_to_one_accepted': False,
         'performance_accepted': False,
         'entries': entries,

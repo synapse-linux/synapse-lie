@@ -1,5 +1,10 @@
 # Complete-path conversion and execution parity
 
+The [subsequent QSA64 restoration](DGX-QSA-LAYOUT.md) closes the score-tile
+difference identified below. The source table and traces here retain the
+preceding8-block baseline; they do not describe the newly rebuilt kernel.
+Other full-path differences and whole-model acceptance remain open.
+
 The native text forward is not yet an accepted one-to-one conversion of the
 complete frozen TensorFold execution path. Matching captured values and full
 output IDs establishes numerical evidence at the tested points; it does not

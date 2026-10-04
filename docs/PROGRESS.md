@@ -1,5 +1,50 @@
 # Isolated OpenAI reactive API increment
 
+## Original QSA64 and failed actual128K numerical gate — 2026-10-04
+
+The score kernel restores the original64-block/four-warp CTA with eight register
+row groups/query reuse. Only one of179 production/build files changes; all178
+other hashes, including shared C17 reactive scheduling/resource ownership, remain
+unchanged. Debug/Release/ASan/UBSan each pass seven focused CTests. Build,
+17 synthetic cases repeated under four CUDA sanitizers, and24 GPU mixed-mode
+guards pass; all20 qualification arms/controller exit0. Synthetic1M geometry
+is separate from model262144-context quality and memory-fit acceptance.
+
+Both current-original full256-output controls pass:64-token prose with one
+warmup/five measured trials and physical131072-token context with one paired
+trial. All14 complete witnesses match. Short native/original median prefill
+335.234/338.350,decode30.230/35.677 tok/s;128K prefill1723.176/2346.690,
+decode25.898/31.136. Across-campaign native prefill increases7.64% from1600.903,
+without a stable-gain, reactive-gain or full execution-parity claim.
+
+Actual128K observations compare72 fields across12 attention layers. Only the24
+count/sparse fields match; query, full consumed pooled prefix, F32 scores and
+selected IDs differ. Both first outputs remain16. The earliest mismatching
+block in these captured prefixes is652, covering positions2608–2611; this does
+not locate the first complete-forward divergence. The strict quality controller
+exits125. The original observer's initial wrong-stride assertion exits1 and is
+preserved; correction uses65538 original score entries for262151 allocated
+positions, while the native AR stride remains65536. Native observations are
+reused with180 identical compiled source files and verified raw/binary hashes.
+
+A separate replay of actual original query/key/score bytes matches all393216
+F32 scores for native and original cubins, with unchanged pooled inputs. A
+follow-up also matches all24576 original selected IDs/count/sparse flags at the
+original position/context, under the same test modes. Release,
+host ASan/UBSan with leak detection and all four CUDA sanitizers pass; all seven
+arms/controller exit0. It loads no model weights and performs no CPU forward.
+Thus scoring at these equal real inputs is exact while upstream long-context
+numerical conversion remains open. No failed gate is replaced with token-ID
+or tolerance acceptance. Next work must locate the upstream frontier and preserve
+the original branches/fusions/buffer reuse before reorganizing.
+
+Main collection verifies435 raw files, seven capsules and289 retired identities;
+independent postflight checks290 including collector retirement. Actual-input
+follow-up verifies62 files/five capsules and61 retired identities, postflight62.
+Both archives/every-file local checks and final postflight-supervisor retirement
+pass. GPU/lease free, reference STOP with full configuration/image/mounts preserved;
+all evidence stays persistent. [Values, failures and provenance](DGX-QSA-LAYOUT.md).
+
 ## Original execution audit and one-to-one conversion gate — 2026-10-04
 
 Static audit verifies all815 imported original files and all179 qualified native

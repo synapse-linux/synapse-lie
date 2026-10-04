@@ -1,5 +1,32 @@
 # DS4 / synapse-lie coordination
 
+## Original QSA64, complete controls and strict sparse diagnostics — 2026-10-04
+
+Dedicated .158 retains exclusive persistent lease device66306/inode35395086.
+Capsules6c592c7d38d9b314/4a507119983fcc4f/61ac0bb742e181d5/5f6e5b4ea8651385/
+6671bda122c2f6e7/d111eddc2fde39f4 verify391/392/395/396/398/398 files.
+Only the score kernel changes
+against the preceding179-file runtime; other178 hashes preserve shared C17
+reactive/source/state/metrics contracts. Both complete short/128K controls
+retain256 AR outputs and14 equal full witnesses. Operator qualification and
+actual-input393216-score and24576-selected-ID replays pass; the actual
+model128K72-field quality gate
+exits125, with24 exact fields and48 differing fields, despite equal first output.
+The first original observer assertion1/controller125 is preserved separately.
+
+Main collection/postflight verifies435 files/seven capsules and289/290 absent
+identities, archive SHA-256
+dc4c1a734b282cfabb5ec0e55c5c027b7862924cdc7e23f0eb42b31ccde9ff60,
+236099763 bytes. Replay collection/postflight verifies62 files/five capsules and
+61/62 absent identities, archive SHA-256
+efc6c1252c871d24e1d266b98415bf498af81e47796078cd10b5331539ae2d42,
+31822 bytes. Both archives/every-file local hashes pass; final independent
+metadata checks also verify each postflight supervisor retired. GPU/lease free,
+reference STOP/full config/image/mounts preserved.1557 saved monitor samples have
+GPU/ACPI peaks77/87.6 C, minimum reported GPU margin9 C and zero violations.
+No source in/tmp, HTTP restart, .157 action, foreign signal, installation, tuning,
+publication or model alteration occurs. [Scope and strict failures](DGX-QSA-LAYOUT.md).
+
 ## Matched current-original CUDA execution audit — 2026-10-04
 
 Dedicated .158 uses the unchanged exclusive persistent lease device66306/inode

@@ -1,5 +1,10 @@
 # Experimental transitional execution ABI 2
 
+The [original QSA64 restoration](DGX-QSA-LAYOUT.md) changes only private CUDA
+score layout. Score/selector ABI1, spans, fault bits, stream ordering, state
+transactions, accounting and public metrics remain unchanged. No inference
+thread, allocation or host wait is added; observer waits are diagnostic only.
+
 The [complete-path execution audit](DGX-EXECUTION-PATH.md) and matched CUDA
 profiles preserve all179 qualified native production/build hashes. No ABI,
 state, resource, reactive lifetime or public metrics contract changes. Equal

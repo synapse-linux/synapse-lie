@@ -262,7 +262,7 @@
       "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
       "source_path": "src/tensorfold/families/qwen4_exp/cuda/attention.py",
       "source_sha256": "748843379df4114281f18a57a3184c66ff09a2f2f71e41feb838788d826257d2",
-      "scope": "Pool and score formulas, BF16 boundaries and head order; native CUDA arithmetic informed by retained compiled reference; C ownership and numerical faults are LIE-owned",
+      "scope": "Pool and score formulas, BF16 boundaries and head order; original 64-block/four-warp score CTA with eight register row groups, unchanged score AST verified against the current original and byte-exact original-cubin controls; C ownership and numerical faults are LIE-owned",
       "notice": "third_party/TensorFold-LICENSE"
     },
     {

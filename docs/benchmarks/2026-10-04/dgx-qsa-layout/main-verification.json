@@ -1,0 +1,2927 @@
+{
+  "started_ns": 1791098906309455035,
+  "supervisor": {
+    "pid": 2182163,
+    "start_ticks": 79545505,
+    "group": 2182163,
+    "parent": 2182162,
+    "state": "R"
+  },
+  "exit_code": 0,
+  "errors": [],
+  "postflight": false,
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "lease_free_before_acquisition": true,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "capsules": {
+    "801f56ba21ff5eba": {
+      "verified_files": 849,
+      "manifest_sha256": "8185bc33ecd17b4434bb32f5653c8ab5e54605bbb832fa6290c3acbea745e285"
+    },
+    "74eeb7d26da56e10": {
+      "verified_files": 389,
+      "manifest_sha256": "ec3a27350bbde7887d1d5546023538b89fb0e55f7014513cb685cbfaf092932e"
+    },
+    "6c592c7d38d9b314": {
+      "verified_files": 391,
+      "manifest_sha256": "dfcc2935672478f3c282a399c2171c82d3e8b4675285aabbecab2ea8cfd35d47"
+    },
+    "4a507119983fcc4f": {
+      "verified_files": 392,
+      "manifest_sha256": "8594482be399eade0f73ac9a2b3eb372365dd800646159ba2629b3fac0e575d3"
+    },
+    "61ac0bb742e181d5": {
+      "verified_files": 395,
+      "manifest_sha256": "0298fc9434b70fd4503b94c340349392e72558e9ae0e1c970a27fadf113ad56c"
+    },
+    "5f6e5b4ea8651385": {
+      "verified_files": 396,
+      "manifest_sha256": "29891d9bd65945c5b2e127ae841accff9d449994dd7838a5fe4c70ac5fae1f16"
+    },
+    "675562501c796fc8": {
+      "verified_files": 1,
+      "manifest_sha256": "81021204ea72fc740dbdaab81cc6ce2a14fae9af6e3fc781d31ba0f3a019c450"
+    }
+  },
+  "artifacts_sha256": {
+    "synapse-lie-bench": "7c3ee215348a4e9da6e869032e46d5b4ed50cac58651bbfa76451b3eead66538",
+    "test-cuda-forward-capture": "5dacd0a419743177ac2fee7c4888a66336cbbd67a8b08b3cef484593b84344a1",
+    "test-cuda-layer-guards": "7244b218389307011dc73a7fcd71fe90fbe2383411f17bbffd166d3bf89923e3",
+    "test-cuda-qsa-score": "74884abcf2835e25ce3f29d8e1d0e9e290dbcaed8d61badea8fb92a0a8b2aee0"
+  },
+  "campaign_exits": {
+    "native-qsa-layout-r1": 0,
+    "native-qsa-layout-prose-r1": 0,
+    "native-qsa-layout-128k-r1": 0,
+    "native-qsa-capture-r1": 125,
+    "native-qsa-capture-r2": 125
+  },
+  "observer_executable_sha256": "f3bfd6f38dba30866c0b601d236a571906abc1ec89ad8dd6bc2674203c69ef08",
+  "capture_all_fields_exact": false,
+  "capture_fields_compared": 72,
+  "files": {
+    "native-qsa-layout-r1/asan/command.log": "a4e3ab283c58fd00086d70ed8c83989c7ad888f29e09d538f332832c2931988c",
+    "native-qsa-layout-r1/asan/observations.jsonl": "feb5b1c3a2170f850ea0f3f22add053e80b333d142ba58d585d770036785d6b7",
+    "native-qsa-layout-r1/asan/result.json": "d7e8064117dc4077fd3ccf2c15b45f0660561860b5524aafe52d2a837c4365cf",
+    "native-qsa-layout-r1/asan/start.json": "b237ae587f84816de8df5baf41d5c026d5207a5fbc923ed797b18ebc011e364c",
+    "native-qsa-layout-r1/cuda-build/command.log": "754ece7113663622e2cb170838f630419ff51d42f6b5fd35cb4b7a0cd0743340",
+    "native-qsa-layout-r1/cuda-build/observations.jsonl": "ed87ea194be4ea3c3282a4de12f8da99c687e4abd5fce3b062c0b8a0ee1799ef",
+    "native-qsa-layout-r1/cuda-build/result.json": "b8bb7fa4145924474bd2f8790b39d922b1bbc212574f5bc6075459f63db57129",
+    "native-qsa-layout-r1/cuda-build/start.json": "462b34404bf217e487e1c31cf2ec24fbdcd51324cc2017b1e92461b16e0d9b23",
+    "native-qsa-layout-r1/current-original-scores.cubin": "6319c27fd36505b2e82c4e314fffb389e742ca89a58e42e7e60b62006c417d6d",
+    "native-qsa-layout-r1/debug/command.log": "a717c6ab69da8d3b5f960175b38d127f26d88c4fd8cea35a7e3c782ebd4fc6e5",
+    "native-qsa-layout-r1/debug/observations.jsonl": "cff02e27119d7a64eeae5a654c6e96953de83ab889b56dbe2012827b24bc8e26",
+    "native-qsa-layout-r1/debug/result.json": "5df10b1b026a1ea0e2e9967db9e24fcc2a2a930f6bd1efe36313ae3baadd0728",
+    "native-qsa-layout-r1/debug/start.json": "31ad2be1f8a56d7730308487ea3aca157c94e688e0c10eaba878fb3e2b27e3c9",
+    "native-qsa-layout-r1/guards/command.log": "4c22061ab496ba3e647720700a642a0e029d27ce2efa3c56e5e7c555c21c40e0",
+    "native-qsa-layout-r1/guards/observations.jsonl": "26b3454bc2daf1dcc2936f19b62d9466980819eb970c823591828cef80eb2df9",
+    "native-qsa-layout-r1/guards/result.json": "ef242bcadfee66bd22d364af44e6117f41d55b4a047589778d36af28bf5edee0",
+    "native-qsa-layout-r1/guards/start.json": "f58aff3c0af10072affb9f9377261dda2db4d33dfb5b89f8cbdaeab69b437f3e",
+    "native-qsa-layout-r1/historical-mit-pool.cubin": "28d8198f87f8d7ba0e3d2c4d691470de5c3e4d930e49c1e9fa3e87c8dcd6f91f",
+    "native-qsa-layout-r1/qsa-long/command.log": "8256675379d45e3361151a2e37fed0e021521ee896d00febcf825c9cdccbc8de",
+    "native-qsa-layout-r1/qsa-long/observations.jsonl": "f163e08ef445b7287ff074c2fcb1e7a77eef300729532e32ba6dbae31302ec45",
+    "native-qsa-layout-r1/qsa-long/result.json": "17c3fc81f7fef60bd53c3d392bd205a6fb21b83d0e850a31bb90965c45137cbf",
+    "native-qsa-layout-r1/qsa-long/start.json": "ea7fd9e397469ef7540766890154b4f494ee1e23b367331b740ffd634aab0308",
+    "native-qsa-layout-r1/qsa-long-initcheck/command.log": "824bb0f7277ddde9bedab0932bccdfbe854b874de4c76a040e191361fbd9814b",
+    "native-qsa-layout-r1/qsa-long-initcheck/observations.jsonl": "c170885549c247fc51a3cc54b43a5d2f8dd7a1bc78cf32c621bff1de4a1be40f",
+    "native-qsa-layout-r1/qsa-long-initcheck/result.json": "074446b21e5f527d4fc736f41d496e420ba89e9d9c0bc4ba5224e22ec52a3838",
+    "native-qsa-layout-r1/qsa-long-initcheck/start.json": "2b760ad0d9ecfb83b8215a607266e4fc0ebe4550c369ed1681c39054d25a974a",
+    "native-qsa-layout-r1/qsa-long-memcheck/command.log": "824bb0f7277ddde9bedab0932bccdfbe854b874de4c76a040e191361fbd9814b",
+    "native-qsa-layout-r1/qsa-long-memcheck/observations.jsonl": "cab13500393a1dacd0cf4706a38fe3db71761f45c112877c7a73d7b52a26d72f",
+    "native-qsa-layout-r1/qsa-long-memcheck/result.json": "9901367271f2a838ebeb63c167dbcebcc1f1823865fbc70ab9bb1df0f36b5cc2",
+    "native-qsa-layout-r1/qsa-long-memcheck/start.json": "293e49bac4dd39f5ebd96859e2981a6ca981117c598f9da755919880cf3660a6",
+    "native-qsa-layout-r1/qsa-long-racecheck/command.log": "2a5a81a1ad512fe3dd584826ef864d502255a51e02e95b0bd17fc3e30b2cd782",
+    "native-qsa-layout-r1/qsa-long-racecheck/observations.jsonl": "ce9ba65eb2d3ddbe21e41b27255ee0972b03bce2f73d4635be333e34a973abc0",
+    "native-qsa-layout-r1/qsa-long-racecheck/result.json": "022d3cc1a96c25e7209408b43788d9e3dce379e1774624b63952a7f1c7dc113d",
+    "native-qsa-layout-r1/qsa-long-racecheck/start.json": "ba50362ac586d0a5eff4c6733d7a13238055e389a54336447c0964ca15ddbd4c",
+    "native-qsa-layout-r1/qsa-long-synccheck/command.log": "824bb0f7277ddde9bedab0932bccdfbe854b874de4c76a040e191361fbd9814b",
+    "native-qsa-layout-r1/qsa-long-synccheck/observations.jsonl": "a6e33e79f9e79ef77595b39766ef04d3b89446349500dd57d9940fc2622568ac",
+    "native-qsa-layout-r1/qsa-long-synccheck/result.json": "f8e5ccf68cb610c33a508247647a1ee18fe017b05bb52b32fb68254cb97b0c3d",
+    "native-qsa-layout-r1/qsa-long-synccheck/start.json": "edd3dba20931775a87089a01aa9260bad80ba97f586bfbe193328e49fdc26d42",
+    "native-qsa-layout-r1/qsa-small/command.log": "225a9c68177b0c1e1439a5114d0b9016972fd7847ef4be90362502a86a611eb9",
+    "native-qsa-layout-r1/qsa-small/observations.jsonl": "35045fdb8ca8541b716ec8cdf20a1ef24d881e89a18ea840723fc1f024d156d3",
+    "native-qsa-layout-r1/qsa-small/result.json": "095475e07d1be5ad12d709dcd1c8d852b1a41e160bfa72c909bc1c672e84e16f",
+    "native-qsa-layout-r1/qsa-small/start.json": "352609ca11842a17187e5d7c6e642745c9ae4269528405dcc837726860dddcc0",
+    "native-qsa-layout-r1/qsa-small-initcheck/command.log": "96c22e1318e03cecdcec85feedb710c1fe5f22ba25e5c37210d504d977adbcc7",
+    "native-qsa-layout-r1/qsa-small-initcheck/observations.jsonl": "332b4b3b9822375f2fa961f344b96f319bed801e23fe18dfa5f028f266a80f06",
+    "native-qsa-layout-r1/qsa-small-initcheck/result.json": "49834816ec7ac0c5b76c5b6522bf0c0c1afbf36fe384b363235af861bd849492",
+    "native-qsa-layout-r1/qsa-small-initcheck/start.json": "e091104bd59e739953c77d6cb24b5be3a9da689833ec285f8a6c1fb5f812f798",
+    "native-qsa-layout-r1/qsa-small-memcheck/command.log": "96c22e1318e03cecdcec85feedb710c1fe5f22ba25e5c37210d504d977adbcc7",
+    "native-qsa-layout-r1/qsa-small-memcheck/observations.jsonl": "3bed68fd4d942407182a666285a8c5c48f93b037668c1528ab445efe3c7dff73",
+    "native-qsa-layout-r1/qsa-small-memcheck/result.json": "40a5061adea50918d49787372c2737f7e2b6e822605c1572015f0a637a81c91d",
+    "native-qsa-layout-r1/qsa-small-memcheck/start.json": "5b9a9dbc5c6e9499a4ba51155d2ae5bc84343b02619c9df497962abec04ba2d6",
+    "native-qsa-layout-r1/qsa-small-racecheck/command.log": "191eb302ae54adb9a1fc994e77607a5c81bb6dfb351ca52ee53ffe8880208877",
+    "native-qsa-layout-r1/qsa-small-racecheck/observations.jsonl": "be4de0efa98748cee02d74157f4a13e6da100dee176b4382d6f266f59229c600",
+    "native-qsa-layout-r1/qsa-small-racecheck/result.json": "f07c36a6255b7b8f7d6f32243b731230da2eca79577daebee83aa51b5b376e35",
+    "native-qsa-layout-r1/qsa-small-racecheck/start.json": "675ec1f2ad25815b999258582579344b4a93cd6fa07c7a095b0cb74e4c51a6c8",
+    "native-qsa-layout-r1/qsa-small-synccheck/command.log": "96c22e1318e03cecdcec85feedb710c1fe5f22ba25e5c37210d504d977adbcc7",
+    "native-qsa-layout-r1/qsa-small-synccheck/observations.jsonl": "fbd99d2d4f3d7e0c5b1328cdf3fdb199eb888120069e641df4f13607b9950103",
+    "native-qsa-layout-r1/qsa-small-synccheck/result.json": "36695ed4a14a1d616c8b139b82379d5bbae5efc935a7e5f0c11f7b64251118a0",
+    "native-qsa-layout-r1/qsa-small-synccheck/start.json": "f92a29b5a3a7b67774edd0c3a289564a93dc6f4b72f08103e5e0ed0384c3ad6b",
+    "native-qsa-layout-r1/qsa-stress/command.log": "d096ed1b41a7a547f5cddf7782da2208c26c1ac2fdd0927963972676d5f5d485",
+    "native-qsa-layout-r1/qsa-stress/observations.jsonl": "7bc7c051bb06f470a274fd00412ec489f1b5da5fed22e1c2a263444159d94c85",
+    "native-qsa-layout-r1/qsa-stress/result.json": "7b73e1f1cce6d9ba8b6d553cf7d82da620379a6c1791a310972a33e311b66295",
+    "native-qsa-layout-r1/qsa-stress/start.json": "27e68cbb4bb32b0eca5c42c07d40165467c10743ed5588a2f2fc27f18bce51a1",
+    "native-qsa-layout-r1/qsa-stress-initcheck/command.log": "85517871908245477970bbc91a87063c2bb873392f1efd4c25550b3d2e126189",
+    "native-qsa-layout-r1/qsa-stress-initcheck/observations.jsonl": "d0cb4b57463f501d8d6b76be3291c46da09b48b361f37c45a981a8bdc3d4619d",
+    "native-qsa-layout-r1/qsa-stress-initcheck/result.json": "6725f33ea5f7b3fc37bada132903729e32eba78aa97c1d5fd34871e3dfda13c0",
+    "native-qsa-layout-r1/qsa-stress-initcheck/start.json": "e4cfbf52c05350fb414ec753626e21239f03f30e5785e38ab1eaae6b50884e17",
+    "native-qsa-layout-r1/qsa-stress-memcheck/command.log": "85517871908245477970bbc91a87063c2bb873392f1efd4c25550b3d2e126189",
+    "native-qsa-layout-r1/qsa-stress-memcheck/observations.jsonl": "c43d91b5f0dc7886537172e480b732484b1dd9c078167e4d06ae3e7969bf35cc",
+    "native-qsa-layout-r1/qsa-stress-memcheck/result.json": "d6d31af011743d96f271cbc60aea1147591c068216015f87e22882fd18ff60d8",
+    "native-qsa-layout-r1/qsa-stress-memcheck/start.json": "19de403d0d0d34c6321657605f376827cd099afafa310d61a1c7a5c9aa66bbdd",
+    "native-qsa-layout-r1/qsa-stress-racecheck/command.log": "fce931b39d3646e36e7d49fbf3e923575cc192b99a925fdece7f1299f7c06b4c",
+    "native-qsa-layout-r1/qsa-stress-racecheck/observations.jsonl": "03cd7e45980ffd031ee3e6bdfd95b51533315d84e7397aceeb4113f184eefd51",
+    "native-qsa-layout-r1/qsa-stress-racecheck/result.json": "f56f2072b920475a00d343469fd8e83d5c45e0822a5fff2e2efb3ba44ab84f1c",
+    "native-qsa-layout-r1/qsa-stress-racecheck/start.json": "31bac8ea342b1d6c079dec1a5a75af0a49671db131899909efc87eb149f7369f",
+    "native-qsa-layout-r1/qsa-stress-synccheck/command.log": "85517871908245477970bbc91a87063c2bb873392f1efd4c25550b3d2e126189",
+    "native-qsa-layout-r1/qsa-stress-synccheck/observations.jsonl": "cd162c4bab91cce15678ffcf10e51fc7240996b1707d1fff4697b645569f25b1",
+    "native-qsa-layout-r1/qsa-stress-synccheck/result.json": "87b66d4ea725ad204b2631e68cbf312aecf42e78b3fd8371bd41eddc3ae1e7c7",
+    "native-qsa-layout-r1/qsa-stress-synccheck/start.json": "e0550315f1a6303301f87a28cfef0ed1bf7521f24526f92b529c9d9c76f0c821",
+    "native-qsa-layout-r1/reference-after.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "native-qsa-layout-r1/reference-before.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "native-qsa-layout-r1/release/command.log": "c99305a7e01610ba8f428fa7a65fc332b992957e942fe57eae153a4731266d2f",
+    "native-qsa-layout-r1/release/observations.jsonl": "c0761185242478dbfbb74a88ddf58a632bdb2d9a7b28de6bba05724d0b6c7a03",
+    "native-qsa-layout-r1/release/result.json": "42bef32d2158ec727e27f5c6ce6f72c7c63e16a82357d9c353102995d2e1ff15",
+    "native-qsa-layout-r1/release/start.json": "0d69183c2964233de792051fa602acbeebbbf4a4abb6109f851f43d82651c379",
+    "native-qsa-layout-r1/result.json": "bb919c6bf638e1d471ed6e1f5ca926256a71d13de62debc6bfb3448d0ff82dad",
+    "native-qsa-layout-prose-r1/native/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native-qsa-layout-prose-r1/native/observations.jsonl": "36d501fc60dedd793807aabc79f8533c36fd448839f88f58720bf9823f7be2ad",
+    "native-qsa-layout-prose-r1/native/result.json": "e2236e11d85f2d5fb8126e243d9cadc643b78863e5eba3869813fa647b124ee2",
+    "native-qsa-layout-prose-r1/native/start.json": "3206c6dfbad69e740846c6abef84bd45ab3e41198f61c3ddcb1bfdf03505984f",
+    "native-qsa-layout-prose-r1/native.jsonl": "cb86a2e19ca38b0315bca4c823b94866a28e29f86c2e06f4812fb4cda7c44be7",
+    "native-qsa-layout-prose-r1/original-v061/command.log": "1d776170b3e64a49b7d28573da2ad80f640ee09bccd8332229e307f14253c6fb",
+    "native-qsa-layout-prose-r1/original-v061/observations.jsonl": "28d78807fb390d260a9f7eb4bab5cb64418eab41ea310c03141f55034dc814cf",
+    "native-qsa-layout-prose-r1/original-v061/result.json": "7d9c962e8e9b7c4b7047b335768ea9d6ebf45beb18926ab74a8ca9c54431aa1e",
+    "native-qsa-layout-prose-r1/original-v061/start.json": "a017738febd20c8d25090868cd25f3a8e104216c71aea197ee9c34e0f4fd1c07",
+    "native-qsa-layout-prose-r1/original.jsonl": "2b7effba29d51d457c90565f1b7d923c7cf2e2089b48c028daa9c9ce53cf4db4",
+    "native-qsa-layout-prose-r1/output-comparison.json": "0865a92127bb7cd753b21f19bf7de80c6203bd93c15db3de3339ff313bb51f20",
+    "native-qsa-layout-prose-r1/prompt.tokens": "57240133c192a5afb25d24ea6e5d701ef9a9188a6a2b59cbf954c33a2cc3395f",
+    "native-qsa-layout-prose-r1/reference-after.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "native-qsa-layout-prose-r1/reference-before.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "native-qsa-layout-prose-r1/result.json": "dcb290b62c158e41057fc5e2ebdadcf75a18e7a4b26c913c1e94dfd5e7e86684",
+    "native-qsa-layout-prose-r1/timing-summary.json": "dd319e74be289314cebc442ad581696bb37e63065526245af3939f394070ae4e",
+    "native-qsa-layout-128k-r1/native/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native-qsa-layout-128k-r1/native/observations.jsonl": "c44887936d43ed1fbdf1e64f6f1606c0cf664ce22366d775ea3e9a8b9b0d4f7a",
+    "native-qsa-layout-128k-r1/native/result.json": "9710265d77d0c6fdfe1257a5f509cd106c8fd66cf88915f817d5efdd350d6fb6",
+    "native-qsa-layout-128k-r1/native/start.json": "fa411654566528ffaea880b2efebe6b62ec1cb852862d5441221b33f430e8294",
+    "native-qsa-layout-128k-r1/native.jsonl": "a9db6f09d4cb964b0eac548780cbdb7428b4eda7c315fe0a2f902ba84179fc1d",
+    "native-qsa-layout-128k-r1/original-v061/command.log": "2fcca92dedc683f62ba45abeb2792496b2e22a4dfb298ac007443a5f4fe164d4",
+    "native-qsa-layout-128k-r1/original-v061/observations.jsonl": "b06afb95cadca9cef7b4231d7ffbcc10e0ab963faf41c0868231dc7e70a2fdd6",
+    "native-qsa-layout-128k-r1/original-v061/result.json": "38c25926860332d2bd0efcdcdbe0384c67ee8b5ce5a6c72c1bf756e360dfb787",
+    "native-qsa-layout-128k-r1/original-v061/start.json": "0594f897bd97976a55b2f233f27cebd8292de9c44616eca94de3e10d4b0115df",
+    "native-qsa-layout-128k-r1/original.jsonl": "e994922ec08eb48d62e31b1be681bf240fc82d859d8c3f40482cd75680a99a27",
+    "native-qsa-layout-128k-r1/output-comparison.json": "2a0673d6722c9d249a796b4e0a463276a55aedb5d6f456b3b2be23f993597a06",
+    "native-qsa-layout-128k-r1/prompt.tokens": "a558fc0029d4c9fc36bfa900507aafb2fe5d3e68cc60ef69bca4d3e10e6186ce",
+    "native-qsa-layout-128k-r1/reference-after.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "native-qsa-layout-128k-r1/reference-before.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "native-qsa-layout-128k-r1/result.json": "512ccf9e300e136f2b3fb4b1f480a371d2e3b0f64899a3aae797103b6d665d9d",
+    "native-qsa-layout-128k-r1/timing-summary.json": "7f02e3903d8f74e40a2de974e3f68dddbeeafc92c054e47f3953c299ac2271f8",
+    "native-qsa-capture-r1/native/command.log": "761c540fca6d89a864232cf7e43f004af760ac9743fb2345f55089585e6e5cf9",
+    "native-qsa-capture-r1/native/observations.jsonl": "7113d5229834993c6cc3f4d90f88d0fdc7f9cde2d62446fb049a089eb10f8b22",
+    "native-qsa-capture-r1/native/result.json": "6686b15272d48d3999ff69145815ac69d5758b5a339237a0d8a9370b008c0275",
+    "native-qsa-capture-r1/native/start.json": "5dd9b970714dccb3c574e194c4ad4e68037465d779c250cc2748ce648e5b3af2",
+    "native-qsa-capture-r1/native-activations/layer-00-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r1/native-activations/layer-00-ids.bin": "b371703bdc7b09e42ea29b364eef911d8df8503b40cf15fdee98c16297ba540c",
+    "native-qsa-capture-r1/native-activations/layer-00-pool-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-00-pooled.bin": "e7c91285f2759a4b555ec2c9c3d3bedfca12c846a6dc38ee7e3c079c3af78c33",
+    "native-qsa-capture-r1/native-activations/layer-00-query.bin": "76096dbbf2e2b442c20dd0a1dd860a4d12d5143e8f9b5f57e63231f8edbf7905",
+    "native-qsa-capture-r1/native-activations/layer-00-row-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-00-scores.bin": "ecb88531a4590dc5b6c1cec19d27953fee748dcebc62c51b8de6e782a16bd444",
+    "native-qsa-capture-r1/native-activations/layer-00-select-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-00-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r1/native-activations/layer-01-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r1/native-activations/layer-01-ids.bin": "f79ca9074280130b4b6ec8efa69932a5443f4d195c6caaeeeac4117bfa4f8d00",
+    "native-qsa-capture-r1/native-activations/layer-01-pool-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-01-pooled.bin": "9b6134f65bd67547b8c1413c7cdba783cad7c05d8d59fc151d407b05bb535855",
+    "native-qsa-capture-r1/native-activations/layer-01-query.bin": "d5e44c6b6a8ffa6b74d325da17e77cd93e14905ea98395a7dffc0c0143168a6d",
+    "native-qsa-capture-r1/native-activations/layer-01-row-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-01-scores.bin": "a5ffc092c7bd2edcd1189d736a54ee1f1ace7b9e26353ad44a26d29475e0d5e0",
+    "native-qsa-capture-r1/native-activations/layer-01-select-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-01-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r1/native-activations/layer-02-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r1/native-activations/layer-02-ids.bin": "7cf8200d234772b601f37c440c54819ca440ca4dd4a400330526622a2b2c61b5",
+    "native-qsa-capture-r1/native-activations/layer-02-pool-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-02-pooled.bin": "2327a72b2d5e9d5ca7b2e30ee6092ed257f135d95dd87c19f0a41a90dfa8b212",
+    "native-qsa-capture-r1/native-activations/layer-02-query.bin": "7ee32892a4f377ecc75133cac39b72f778efccfe81d8a47fbddd36097c52f2db",
+    "native-qsa-capture-r1/native-activations/layer-02-row-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-02-scores.bin": "4177974ecded95c8854357aa0d0c9da1c16d8c0072f208e4fe10246af97c2f5d",
+    "native-qsa-capture-r1/native-activations/layer-02-select-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-02-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r1/native-activations/layer-03-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r1/native-activations/layer-03-ids.bin": "4b7720f2f9fcbf1b0d164261ad74c45d6dd992aa7b34aa03012b8a19f6202edc",
+    "native-qsa-capture-r1/native-activations/layer-03-pool-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-03-pooled.bin": "d1b8bce31286aafdc2333819ead4c399884d48619bebbd2942031bab79d348d6",
+    "native-qsa-capture-r1/native-activations/layer-03-query.bin": "b134f3ba41ea12c1f74f60e00b2a33900d5a2c4f918c4c04bfcc6cb0eefa49b6",
+    "native-qsa-capture-r1/native-activations/layer-03-row-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-03-scores.bin": "e2fc7ebea36e66a8d39fd6888b0c21a4c461e8f65ac51aa8dc81ccec31039470",
+    "native-qsa-capture-r1/native-activations/layer-03-select-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-03-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r1/native-activations/layer-04-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r1/native-activations/layer-04-ids.bin": "c90dbbf900261a432815b5fae1686cd136a98958a54d685b93d9ad8125346edb",
+    "native-qsa-capture-r1/native-activations/layer-04-pool-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-04-pooled.bin": "5b59e9eaab29db24cfe71b3bece6e129aa48433d237cda1f6708594b7674192e",
+    "native-qsa-capture-r1/native-activations/layer-04-query.bin": "706c0929367e645a82673ec2e39c57beeca35fcacc7cf01937f2d0a1dde3ab33",
+    "native-qsa-capture-r1/native-activations/layer-04-row-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-04-scores.bin": "d3aed65796f11b7aa79430e096aee51eac5f52f724b492900fba3c0885d2708a",
+    "native-qsa-capture-r1/native-activations/layer-04-select-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-04-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r1/native-activations/layer-05-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r1/native-activations/layer-05-ids.bin": "e7f660f8c473bfadf6124e6665120b1a2c2e30439d7d0823c3f5f66ffa7707a1",
+    "native-qsa-capture-r1/native-activations/layer-05-pool-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-05-pooled.bin": "1bed52201e39f66202816f2a168d5076831625abaaea36dc908978a36ce5b34b",
+    "native-qsa-capture-r1/native-activations/layer-05-query.bin": "0b56abd689ab39292fc9052396679efe1255f23408340b4e636e578d09734743",
+    "native-qsa-capture-r1/native-activations/layer-05-row-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-05-scores.bin": "c4d9412aa6465daeaadb28b1c13df6c08775fc0ee3fc8bfe13117ca9710f71c8",
+    "native-qsa-capture-r1/native-activations/layer-05-select-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-05-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r1/native-activations/layer-06-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r1/native-activations/layer-06-ids.bin": "15c6d01653656883d44e643a3d90c86951d7a39134c2122263cf0f047dc36d0c",
+    "native-qsa-capture-r1/native-activations/layer-06-pool-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-06-pooled.bin": "1200dd7175401b0219d6e788f61f8d67b7fd1badb3b3a3acf6bf272f9cc05f3b",
+    "native-qsa-capture-r1/native-activations/layer-06-query.bin": "b58d1efc1672a54aace79f6cde1a328f444222e90cd8ed9f940f45a3e8e60a87",
+    "native-qsa-capture-r1/native-activations/layer-06-row-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-06-scores.bin": "4efb2f619f51d45ee5f28f82c49558db30b9cb866ac6768c710d558aacad6242",
+    "native-qsa-capture-r1/native-activations/layer-06-select-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-06-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r1/native-activations/layer-07-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r1/native-activations/layer-07-ids.bin": "46a65416278930eab76dad5aec56276300a8b2f9d7abf7227f4b2ee42683bf16",
+    "native-qsa-capture-r1/native-activations/layer-07-pool-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-07-pooled.bin": "5e7918741c90e9495b8c87f44b39c9ad46f318f2cfc6da21484c856226d37451",
+    "native-qsa-capture-r1/native-activations/layer-07-query.bin": "8b96166dc171f2e788d0ff9ebf268e81c86b97e6dad59bad5515949894c0eaab",
+    "native-qsa-capture-r1/native-activations/layer-07-row-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-07-scores.bin": "c1bbf2e68ed504515aae69add04efab3c941bde03c664d97106c6206f01fdffc",
+    "native-qsa-capture-r1/native-activations/layer-07-select-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-07-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r1/native-activations/layer-08-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r1/native-activations/layer-08-ids.bin": "4ce3b60c21572550c4305163693c2b0981c5a99cb4ccc7e85cd44655e62bd31a",
+    "native-qsa-capture-r1/native-activations/layer-08-pool-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-08-pooled.bin": "c525cbe77b7bede58d9a7059b7cc0eab20bf76cbbe340161379bb6535b982ea1",
+    "native-qsa-capture-r1/native-activations/layer-08-query.bin": "77f13cb65741d6ffef3980d26eb5eda3ee817e634f3d23fbcfb4d47121d2aa19",
+    "native-qsa-capture-r1/native-activations/layer-08-row-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-08-scores.bin": "7c67d02234067fe744d6da20cce7c5c32444d77d0f1a2467466ab146d7ba0b30",
+    "native-qsa-capture-r1/native-activations/layer-08-select-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-08-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r1/native-activations/layer-09-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r1/native-activations/layer-09-ids.bin": "9699a1f768a9c8d07dd529a522a05636568431cc10adea32e5c8892fff334347",
+    "native-qsa-capture-r1/native-activations/layer-09-pool-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-09-pooled.bin": "b00602b15a752052df6881eaca5bc8e8657f1b23e416309121bf78381f9cd9cf",
+    "native-qsa-capture-r1/native-activations/layer-09-query.bin": "1bb8896dc3f06e7440c525da8131b19305ed0ae8c14b574fcf105b55ef2b7449",
+    "native-qsa-capture-r1/native-activations/layer-09-row-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-09-scores.bin": "adac53d68b7b43a9b0f37e26a121b3d24353d4e54c220c19d67c6e1f0a9e5641",
+    "native-qsa-capture-r1/native-activations/layer-09-select-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-09-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r1/native-activations/layer-10-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r1/native-activations/layer-10-ids.bin": "d0b5cbf42396913f4fd3a4abcc363875c04cb2572fc52457e64ea43caf01c4dc",
+    "native-qsa-capture-r1/native-activations/layer-10-pool-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-10-pooled.bin": "233d991c0f33fec394a2f1bfdb96d19c7c45b09602205d00f66121f9104c5b8f",
+    "native-qsa-capture-r1/native-activations/layer-10-query.bin": "7e1679c68ffccffd0ec80017c8f011909d09107625a182d684102e98d28534f9",
+    "native-qsa-capture-r1/native-activations/layer-10-row-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-10-scores.bin": "c9809f84b15948fb66d6e71657ebe283255716f6f5e2e408f16436c8617cc382",
+    "native-qsa-capture-r1/native-activations/layer-10-select-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-10-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r1/native-activations/layer-11-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r1/native-activations/layer-11-ids.bin": "eb58a4e7921a7095dae982667d5a4e2703628f3c32d189a1ca84d76622e39e01",
+    "native-qsa-capture-r1/native-activations/layer-11-pool-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-11-pooled.bin": "f82ee5b90eafb2b7170543a4c4481c2cf56d616d09ce39e8c24194cad68a6f87",
+    "native-qsa-capture-r1/native-activations/layer-11-query.bin": "26c1f6b9cfcbd62fa718443c72ff24135576052bdf29f54dff19d963487f357f",
+    "native-qsa-capture-r1/native-activations/layer-11-row-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-11-scores.bin": "e05c9d5462f61aeb56c49cbffdb246b7d547e2b417aa0a180842a713001bf410",
+    "native-qsa-capture-r1/native-activations/layer-11-select-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r1/native-activations/layer-11-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r1/native.jsonl": "35125e2b1ce3da99a6ff6abdd8564559310c49cb80b5502a3d1ec4dd745ff7b2",
+    "native-qsa-capture-r1/observer-build/command.log": "6c2caf78f8aa12675c23a2a9a6f06f63bbe54d92e10466c1e6a18cfc42d67134",
+    "native-qsa-capture-r1/observer-build/observations.jsonl": "dff56c97ab9de981ed01165f762fee6f582e7b564296f4d797018f828c9a1da3",
+    "native-qsa-capture-r1/observer-build/result.json": "ac174ff6f2de68792442034f234eb74b50732f8e7551f35484e8f905deb9e85a",
+    "native-qsa-capture-r1/observer-build/start.json": "6dc9638a88b12030c3d6123542c3bf8de00349a07afceca58f0d679c1d661d6f",
+    "native-qsa-capture-r1/original-v061/command.log": "4ea7ac4292c09f8b742006807ae3212df22e577948f9438fca0170ab59aaa5c0",
+    "native-qsa-capture-r1/original-v061/observations.jsonl": "eaabccb6645c96e3457cc3f835b556a0555d32fa54ed12199d88ab653503f7c1",
+    "native-qsa-capture-r1/original-v061/result.json": "c6060d7c4a84260be9432ab81fa69502b89fd8a3adcab6424229847cc7157e7c",
+    "native-qsa-capture-r1/original-v061/start.json": "b5fa70ac741f2bb98875bc4643952ee0daa4c8f7285048d5c02f2169a2219c6d",
+    "native-qsa-capture-r1/prompt.tokens": "a558fc0029d4c9fc36bfa900507aafb2fe5d3e68cc60ef69bca4d3e10e6186ce",
+    "native-qsa-capture-r1/reference-after.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "native-qsa-capture-r1/reference-before.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "native-qsa-capture-r1/result.json": "4cfd94fee6a159efac9cdb78bb87a08c6c4dc0b15f0951cd8752d94b464f8653",
+    "native-qsa-capture-r2/field-comparison.json": "8e44d972760f7cd0dd0a2a4a2fd394da13508eb29fc8c2de6b3c63f24e58327c",
+    "native-qsa-capture-r2/native-activations/layer-00-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r2/native-activations/layer-00-ids.bin": "b371703bdc7b09e42ea29b364eef911d8df8503b40cf15fdee98c16297ba540c",
+    "native-qsa-capture-r2/native-activations/layer-00-pool-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-00-pooled.bin": "e7c91285f2759a4b555ec2c9c3d3bedfca12c846a6dc38ee7e3c079c3af78c33",
+    "native-qsa-capture-r2/native-activations/layer-00-query.bin": "76096dbbf2e2b442c20dd0a1dd860a4d12d5143e8f9b5f57e63231f8edbf7905",
+    "native-qsa-capture-r2/native-activations/layer-00-row-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-00-scores.bin": "ecb88531a4590dc5b6c1cec19d27953fee748dcebc62c51b8de6e782a16bd444",
+    "native-qsa-capture-r2/native-activations/layer-00-select-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-00-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r2/native-activations/layer-01-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r2/native-activations/layer-01-ids.bin": "f79ca9074280130b4b6ec8efa69932a5443f4d195c6caaeeeac4117bfa4f8d00",
+    "native-qsa-capture-r2/native-activations/layer-01-pool-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-01-pooled.bin": "9b6134f65bd67547b8c1413c7cdba783cad7c05d8d59fc151d407b05bb535855",
+    "native-qsa-capture-r2/native-activations/layer-01-query.bin": "d5e44c6b6a8ffa6b74d325da17e77cd93e14905ea98395a7dffc0c0143168a6d",
+    "native-qsa-capture-r2/native-activations/layer-01-row-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-01-scores.bin": "a5ffc092c7bd2edcd1189d736a54ee1f1ace7b9e26353ad44a26d29475e0d5e0",
+    "native-qsa-capture-r2/native-activations/layer-01-select-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-01-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r2/native-activations/layer-02-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r2/native-activations/layer-02-ids.bin": "7cf8200d234772b601f37c440c54819ca440ca4dd4a400330526622a2b2c61b5",
+    "native-qsa-capture-r2/native-activations/layer-02-pool-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-02-pooled.bin": "2327a72b2d5e9d5ca7b2e30ee6092ed257f135d95dd87c19f0a41a90dfa8b212",
+    "native-qsa-capture-r2/native-activations/layer-02-query.bin": "7ee32892a4f377ecc75133cac39b72f778efccfe81d8a47fbddd36097c52f2db",
+    "native-qsa-capture-r2/native-activations/layer-02-row-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-02-scores.bin": "4177974ecded95c8854357aa0d0c9da1c16d8c0072f208e4fe10246af97c2f5d",
+    "native-qsa-capture-r2/native-activations/layer-02-select-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-02-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r2/native-activations/layer-03-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r2/native-activations/layer-03-ids.bin": "4b7720f2f9fcbf1b0d164261ad74c45d6dd992aa7b34aa03012b8a19f6202edc",
+    "native-qsa-capture-r2/native-activations/layer-03-pool-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-03-pooled.bin": "d1b8bce31286aafdc2333819ead4c399884d48619bebbd2942031bab79d348d6",
+    "native-qsa-capture-r2/native-activations/layer-03-query.bin": "b134f3ba41ea12c1f74f60e00b2a33900d5a2c4f918c4c04bfcc6cb0eefa49b6",
+    "native-qsa-capture-r2/native-activations/layer-03-row-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-03-scores.bin": "e2fc7ebea36e66a8d39fd6888b0c21a4c461e8f65ac51aa8dc81ccec31039470",
+    "native-qsa-capture-r2/native-activations/layer-03-select-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-03-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r2/native-activations/layer-04-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r2/native-activations/layer-04-ids.bin": "c90dbbf900261a432815b5fae1686cd136a98958a54d685b93d9ad8125346edb",
+    "native-qsa-capture-r2/native-activations/layer-04-pool-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-04-pooled.bin": "5b59e9eaab29db24cfe71b3bece6e129aa48433d237cda1f6708594b7674192e",
+    "native-qsa-capture-r2/native-activations/layer-04-query.bin": "706c0929367e645a82673ec2e39c57beeca35fcacc7cf01937f2d0a1dde3ab33",
+    "native-qsa-capture-r2/native-activations/layer-04-row-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-04-scores.bin": "d3aed65796f11b7aa79430e096aee51eac5f52f724b492900fba3c0885d2708a",
+    "native-qsa-capture-r2/native-activations/layer-04-select-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-04-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r2/native-activations/layer-05-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r2/native-activations/layer-05-ids.bin": "e7f660f8c473bfadf6124e6665120b1a2c2e30439d7d0823c3f5f66ffa7707a1",
+    "native-qsa-capture-r2/native-activations/layer-05-pool-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-05-pooled.bin": "1bed52201e39f66202816f2a168d5076831625abaaea36dc908978a36ce5b34b",
+    "native-qsa-capture-r2/native-activations/layer-05-query.bin": "0b56abd689ab39292fc9052396679efe1255f23408340b4e636e578d09734743",
+    "native-qsa-capture-r2/native-activations/layer-05-row-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-05-scores.bin": "c4d9412aa6465daeaadb28b1c13df6c08775fc0ee3fc8bfe13117ca9710f71c8",
+    "native-qsa-capture-r2/native-activations/layer-05-select-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-05-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r2/native-activations/layer-06-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r2/native-activations/layer-06-ids.bin": "15c6d01653656883d44e643a3d90c86951d7a39134c2122263cf0f047dc36d0c",
+    "native-qsa-capture-r2/native-activations/layer-06-pool-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-06-pooled.bin": "1200dd7175401b0219d6e788f61f8d67b7fd1badb3b3a3acf6bf272f9cc05f3b",
+    "native-qsa-capture-r2/native-activations/layer-06-query.bin": "b58d1efc1672a54aace79f6cde1a328f444222e90cd8ed9f940f45a3e8e60a87",
+    "native-qsa-capture-r2/native-activations/layer-06-row-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-06-scores.bin": "4efb2f619f51d45ee5f28f82c49558db30b9cb866ac6768c710d558aacad6242",
+    "native-qsa-capture-r2/native-activations/layer-06-select-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-06-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r2/native-activations/layer-07-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r2/native-activations/layer-07-ids.bin": "46a65416278930eab76dad5aec56276300a8b2f9d7abf7227f4b2ee42683bf16",
+    "native-qsa-capture-r2/native-activations/layer-07-pool-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-07-pooled.bin": "5e7918741c90e9495b8c87f44b39c9ad46f318f2cfc6da21484c856226d37451",
+    "native-qsa-capture-r2/native-activations/layer-07-query.bin": "8b96166dc171f2e788d0ff9ebf268e81c86b97e6dad59bad5515949894c0eaab",
+    "native-qsa-capture-r2/native-activations/layer-07-row-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-07-scores.bin": "c1bbf2e68ed504515aae69add04efab3c941bde03c664d97106c6206f01fdffc",
+    "native-qsa-capture-r2/native-activations/layer-07-select-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-07-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r2/native-activations/layer-08-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r2/native-activations/layer-08-ids.bin": "4ce3b60c21572550c4305163693c2b0981c5a99cb4ccc7e85cd44655e62bd31a",
+    "native-qsa-capture-r2/native-activations/layer-08-pool-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-08-pooled.bin": "c525cbe77b7bede58d9a7059b7cc0eab20bf76cbbe340161379bb6535b982ea1",
+    "native-qsa-capture-r2/native-activations/layer-08-query.bin": "77f13cb65741d6ffef3980d26eb5eda3ee817e634f3d23fbcfb4d47121d2aa19",
+    "native-qsa-capture-r2/native-activations/layer-08-row-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-08-scores.bin": "7c67d02234067fe744d6da20cce7c5c32444d77d0f1a2467466ab146d7ba0b30",
+    "native-qsa-capture-r2/native-activations/layer-08-select-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-08-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r2/native-activations/layer-09-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r2/native-activations/layer-09-ids.bin": "9699a1f768a9c8d07dd529a522a05636568431cc10adea32e5c8892fff334347",
+    "native-qsa-capture-r2/native-activations/layer-09-pool-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-09-pooled.bin": "b00602b15a752052df6881eaca5bc8e8657f1b23e416309121bf78381f9cd9cf",
+    "native-qsa-capture-r2/native-activations/layer-09-query.bin": "1bb8896dc3f06e7440c525da8131b19305ed0ae8c14b574fcf105b55ef2b7449",
+    "native-qsa-capture-r2/native-activations/layer-09-row-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-09-scores.bin": "adac53d68b7b43a9b0f37e26a121b3d24353d4e54c220c19d67c6e1f0a9e5641",
+    "native-qsa-capture-r2/native-activations/layer-09-select-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-09-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r2/native-activations/layer-10-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r2/native-activations/layer-10-ids.bin": "d0b5cbf42396913f4fd3a4abcc363875c04cb2572fc52457e64ea43caf01c4dc",
+    "native-qsa-capture-r2/native-activations/layer-10-pool-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-10-pooled.bin": "233d991c0f33fec394a2f1bfdb96d19c7c45b09602205d00f66121f9104c5b8f",
+    "native-qsa-capture-r2/native-activations/layer-10-query.bin": "7e1679c68ffccffd0ec80017c8f011909d09107625a182d684102e98d28534f9",
+    "native-qsa-capture-r2/native-activations/layer-10-row-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-10-scores.bin": "c9809f84b15948fb66d6e71657ebe283255716f6f5e2e408f16436c8617cc382",
+    "native-qsa-capture-r2/native-activations/layer-10-select-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-10-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r2/native-activations/layer-11-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r2/native-activations/layer-11-ids.bin": "eb58a4e7921a7095dae982667d5a4e2703628f3c32d189a1ca84d76622e39e01",
+    "native-qsa-capture-r2/native-activations/layer-11-pool-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-11-pooled.bin": "f82ee5b90eafb2b7170543a4c4481c2cf56d616d09ce39e8c24194cad68a6f87",
+    "native-qsa-capture-r2/native-activations/layer-11-query.bin": "26c1f6b9cfcbd62fa718443c72ff24135576052bdf29f54dff19d963487f357f",
+    "native-qsa-capture-r2/native-activations/layer-11-row-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-11-scores.bin": "e05c9d5462f61aeb56c49cbffdb246b7d547e2b417aa0a180842a713001bf410",
+    "native-qsa-capture-r2/native-activations/layer-11-select-status.bin": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "native-qsa-capture-r2/native-activations/layer-11-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r2/native.jsonl": "35125e2b1ce3da99a6ff6abdd8564559310c49cb80b5502a3d1ec4dd745ff7b2",
+    "native-qsa-capture-r2/original-activations/layer-00-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r2/original-activations/layer-00-ids.bin": "bfaa0446ba4a84565e78da93410c3cd8fdfea0b1f17440fe9d11615102c6bc18",
+    "native-qsa-capture-r2/original-activations/layer-00-pooled.bin": "c6248a458efc55a1121f46fef801513befb38ee872c68193d5a88ffdb1a5a967",
+    "native-qsa-capture-r2/original-activations/layer-00-query.bin": "2de7203b89d932c9f3c6b2f6501be18ac1db21211c608e73e61b7bdd60062b23",
+    "native-qsa-capture-r2/original-activations/layer-00-scores.bin": "93b5764c4a71b700b2c0fa3004261e9342414ee3424fbf49548f9afe3da3c079",
+    "native-qsa-capture-r2/original-activations/layer-00-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r2/original-activations/layer-01-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r2/original-activations/layer-01-ids.bin": "13e2dfde48b039bcc451a32f8407e9bff712689ed938868263902a198e6682b4",
+    "native-qsa-capture-r2/original-activations/layer-01-pooled.bin": "776382f16f6d18ec7653a25b5f1c33d41850730174abc6ba216fe7466dbee3cd",
+    "native-qsa-capture-r2/original-activations/layer-01-query.bin": "8c9c011deeb160eab9a00914ac69bff30ba6f9b0b4a5910edd952691e7af33a2",
+    "native-qsa-capture-r2/original-activations/layer-01-scores.bin": "a4a4a3442bc3c5412f728a2ae5a54a985d098157a2258faad56ef60fbcfe27d9",
+    "native-qsa-capture-r2/original-activations/layer-01-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r2/original-activations/layer-02-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r2/original-activations/layer-02-ids.bin": "4a958a211e220a5196e5a0b1ef812021b794492a2f42e26fcfed3aac536c3331",
+    "native-qsa-capture-r2/original-activations/layer-02-pooled.bin": "20cc3f1f3fcbf2fe4d11b6b80e669046c409999e0440062f8d774a8b893119da",
+    "native-qsa-capture-r2/original-activations/layer-02-query.bin": "49ff205d1ed3c3cc16e254b8099cadc89384898d160a8b0f0e52e14637d04de5",
+    "native-qsa-capture-r2/original-activations/layer-02-scores.bin": "b01db638484005323070fcf3349977f564ba358adaf4fde28137773c36a48e58",
+    "native-qsa-capture-r2/original-activations/layer-02-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r2/original-activations/layer-03-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r2/original-activations/layer-03-ids.bin": "dc75a32f3b67bdd9025a93d356460a8ca19713212f7fedcb87e72f5b3f2018ee",
+    "native-qsa-capture-r2/original-activations/layer-03-pooled.bin": "f2425905086a764a3eb748acd3568cb0eef7712a4c443a3dad3b6a09b04c95be",
+    "native-qsa-capture-r2/original-activations/layer-03-query.bin": "0021d7ccd73bca818839189163be6cf4d3087f7d73f58d773b0cd8a877fc5efc",
+    "native-qsa-capture-r2/original-activations/layer-03-scores.bin": "14c57b7b3e5548058d368c9763bcc6702e4c0618391cf88260c47890d8dde56b",
+    "native-qsa-capture-r2/original-activations/layer-03-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r2/original-activations/layer-04-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r2/original-activations/layer-04-ids.bin": "43d76eeb5328571772690a73e5e03af5b4a7652e98f8c29f2a935731fbe14855",
+    "native-qsa-capture-r2/original-activations/layer-04-pooled.bin": "8316d4cfed35e7383f3abc9a4200d21ff8e2d01339864e6446162dd8cce0d216",
+    "native-qsa-capture-r2/original-activations/layer-04-query.bin": "ef8265672362f6b575730fc721b2f450a3bc80528951ec0bb3035014ad7eb8a8",
+    "native-qsa-capture-r2/original-activations/layer-04-scores.bin": "82f54f9481bc4f7eb116ad779d4ede72b1011cc664312dc455610fd53e070bd7",
+    "native-qsa-capture-r2/original-activations/layer-04-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r2/original-activations/layer-05-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r2/original-activations/layer-05-ids.bin": "7cbb0629a985af1ad9317c48d35494aceeae2b6cedc2d94204e4e78d4d492697",
+    "native-qsa-capture-r2/original-activations/layer-05-pooled.bin": "19fc9be5538c35ce9c002a1744f8c26709287ab06866b28a27525f7765594360",
+    "native-qsa-capture-r2/original-activations/layer-05-query.bin": "74797bd75e9a7f147ea3d3db2b70739c89c3030049330b4931a63a06777ba10c",
+    "native-qsa-capture-r2/original-activations/layer-05-scores.bin": "f2f7e36113f57d6f831201c3e7b6de218663853340a5784b5b05f3f9f59586a9",
+    "native-qsa-capture-r2/original-activations/layer-05-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r2/original-activations/layer-06-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r2/original-activations/layer-06-ids.bin": "ecf5b0dd9c87cf4cb0e76e78b954d37a6bbc8b340358d15b08e30f1375e9af33",
+    "native-qsa-capture-r2/original-activations/layer-06-pooled.bin": "4536b2f9de2cae085ad58971054f9c40204ea566b1881467deba1d4e273ecbdc",
+    "native-qsa-capture-r2/original-activations/layer-06-query.bin": "7f00338c2658d735a414bc70ed75af9935611b221bce50b37f3a0388adcd680e",
+    "native-qsa-capture-r2/original-activations/layer-06-scores.bin": "0cc7b862271dc15bc255da4bd7459928a26b6cf2cdf1114ae9db4fe87f04e73e",
+    "native-qsa-capture-r2/original-activations/layer-06-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r2/original-activations/layer-07-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r2/original-activations/layer-07-ids.bin": "6195ff56e97a67ab1557c07f5b4be3f1ff7c5cf188fa270357bdb0e624dfea78",
+    "native-qsa-capture-r2/original-activations/layer-07-pooled.bin": "109d1576cdf73d40d7c964b62296537cd2fafc0975037d0885d6eefdf8550cfb",
+    "native-qsa-capture-r2/original-activations/layer-07-query.bin": "bcd877ecd2956f98c54b53f51d28eb9eb5018acacf0c3be103c2fbf46fe9377d",
+    "native-qsa-capture-r2/original-activations/layer-07-scores.bin": "6d8a3c398a7bfa844fcdb6cb12cfc5f0585fa5db4fd54189300fc21fdf9f76aa",
+    "native-qsa-capture-r2/original-activations/layer-07-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r2/original-activations/layer-08-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r2/original-activations/layer-08-ids.bin": "e215310d993921172cd47cb7b433f6256a1f340a97b363cd46b683495c20e64a",
+    "native-qsa-capture-r2/original-activations/layer-08-pooled.bin": "6f6218379c0e2c67f0deaa981c7db97743e86a4c8edf0b9c30919d29578987d0",
+    "native-qsa-capture-r2/original-activations/layer-08-query.bin": "a62e9bf3f155c9a954ee9c7a6bc8d553e55b1e8962faf130dc88cf475141ec80",
+    "native-qsa-capture-r2/original-activations/layer-08-scores.bin": "523da097e0f3daa4cd51324a2fcc4fa5d5f7d56ece271385d6115944ff40cb9c",
+    "native-qsa-capture-r2/original-activations/layer-08-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r2/original-activations/layer-09-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r2/original-activations/layer-09-ids.bin": "b6fbc8f9d4690d494d846a5d756b85df37b9af8f297ca881704635d23de9207f",
+    "native-qsa-capture-r2/original-activations/layer-09-pooled.bin": "1b95d61973d05153c19b8b9d72c9398522d42d61b66a6ff931a3cf3ad53107c8",
+    "native-qsa-capture-r2/original-activations/layer-09-query.bin": "9a5a98c1a913aa1cd6d2d297a7976867ab097d0931f10cfa920e148f9b1942c5",
+    "native-qsa-capture-r2/original-activations/layer-09-scores.bin": "9b3c8048e9b0c5df1b21ec2f034a2950ec68cefb23ad864f6a05c37e9ddb920b",
+    "native-qsa-capture-r2/original-activations/layer-09-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r2/original-activations/layer-10-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r2/original-activations/layer-10-ids.bin": "49c7c5ef5a9163e9d14896a2ac8fef1d4eaf6d6f64df58ec1e1e753944737ecd",
+    "native-qsa-capture-r2/original-activations/layer-10-pooled.bin": "e52ec531db05824ac9f4cf564cdbb00fff1f055d158ba3953a59f3d6b9ac7617",
+    "native-qsa-capture-r2/original-activations/layer-10-query.bin": "6ed2a23b4f474eb44c3ac4df666f1072b37453cf2f00c11f369982d487c92990",
+    "native-qsa-capture-r2/original-activations/layer-10-scores.bin": "1541db39014c56507277b39c9db740a6f952155592e100e6521c3df4c3d3ddba",
+    "native-qsa-capture-r2/original-activations/layer-10-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r2/original-activations/layer-11-count.bin": "cbfd218787df784c39fbc4f4fad92a8f28e2a880430c210b6d0d8dc133c07e66",
+    "native-qsa-capture-r2/original-activations/layer-11-ids.bin": "bb7884a3a3c2cd4605f5829bbae3901ecb313c7858943fbf3898e6768fba647a",
+    "native-qsa-capture-r2/original-activations/layer-11-pooled.bin": "8b32c19b30e984647ad443bfafbb162ad1b4f15ac2eb4f3a2e94d491f3a0d756",
+    "native-qsa-capture-r2/original-activations/layer-11-query.bin": "cedf810254c81dd404c8c0164df8f9f9e6b3d704677bdaa3f0cf36d0f7f23a95",
+    "native-qsa-capture-r2/original-activations/layer-11-scores.bin": "34e1d59cd1df16ad867558d5bd9e30780ed261ece59e519be54db027d2a3c200",
+    "native-qsa-capture-r2/original-activations/layer-11-sparse.bin": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+    "native-qsa-capture-r2/original-header.json": "6fa84704b1995eaead906a31e9debcc3a59c3d89b68291b529c435df5328a8d2",
+    "native-qsa-capture-r2/original-v061/command.log": "208a67b924eb4fa3d6ae6626a5cd2630dc6aa26099dabb5c2c7dac395fd2c520",
+    "native-qsa-capture-r2/original-v061/observations.jsonl": "3f3f3ee8ab29e0259defd1aa465ff24340f4871e17d9c62e59a4f4cd57d13625",
+    "native-qsa-capture-r2/original-v061/result.json": "af2dfce162e96c4d14c3e589d49080fc48ca44bdf003c12026dfb7c786cf67ed",
+    "native-qsa-capture-r2/original-v061/start.json": "280ba8da9c3e1e916299df27f00eeb8d820e65500ff4bb38959c1aa3b6df2b62",
+    "native-qsa-capture-r2/original.json": "b653efcba1ed6ae9855b1ecbb88db4f7fb1cfc38b6b588c4dc7c072b97e3b084",
+    "native-qsa-capture-r2/output-comparison.json": "dfa7bb8f14bf661d16dc18234d24b4467257231c235e9980b17f68c2f009bfd7",
+    "native-qsa-capture-r2/prompt.tokens": "a558fc0029d4c9fc36bfa900507aafb2fe5d3e68cc60ef69bca4d3e10e6186ce",
+    "native-qsa-capture-r2/reference-after.json": "22fd05160ef6fe0a886ebce297e0a975a697bc420dce4e6761c67b8437da3bc8",
+    "native-qsa-capture-r2/reference-before.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "native-qsa-capture-r2/result.json": "282ab98cdd15776aab9738d33a64ead514666e01ce1846ee2c02a82f88bd1ac6"
+  },
+  "identities": [
+    {
+      "pid": 2074898,
+      "start_ticks": 79354624,
+      "group": 2074898,
+      "parent": 2074897,
+      "state": "R"
+    },
+    {
+      "pid": 2081103,
+      "start_ticks": 79355332,
+      "group": 2081103,
+      "parent": 2081077,
+      "state": "S"
+    },
+    {
+      "pid": 2081103,
+      "start_ticks": 79355332,
+      "group": 2081103,
+      "parent": 2081077,
+      "state": "S"
+    },
+    {
+      "pid": 2081116,
+      "start_ticks": 79355336,
+      "group": 2081103,
+      "parent": 2081103,
+      "state": "R"
+    },
+    {
+      "pid": 2081361,
+      "start_ticks": 79355391,
+      "group": 2081103,
+      "parent": 2081103,
+      "state": "S"
+    },
+    {
+      "pid": 2081362,
+      "start_ticks": 79355397,
+      "group": 2081103,
+      "parent": 2081361,
+      "state": "S"
+    },
+    {
+      "pid": 2081642,
+      "start_ticks": 79355435,
+      "group": 2081103,
+      "parent": 2081362,
+      "state": "S"
+    },
+    {
+      "pid": 2081645,
+      "start_ticks": 79355436,
+      "group": 2081103,
+      "parent": 2081642,
+      "state": "S"
+    },
+    {
+      "pid": 2081739,
+      "start_ticks": 79355444,
+      "group": 2081103,
+      "parent": 2081645,
+      "state": "S"
+    },
+    {
+      "pid": 2081740,
+      "start_ticks": 79355444,
+      "group": 2081103,
+      "parent": 2081739,
+      "state": "S"
+    },
+    {
+      "pid": 2081842,
+      "start_ticks": 79355460,
+      "group": 2081103,
+      "parent": 2081362,
+      "state": "S"
+    },
+    {
+      "pid": 2081845,
+      "start_ticks": 79355461,
+      "group": 2081103,
+      "parent": 2081842,
+      "state": "S"
+    },
+    {
+      "pid": 2082878,
+      "start_ticks": 79355551,
+      "group": 2081103,
+      "parent": 2081845,
+      "state": "S"
+    },
+    {
+      "pid": 2082881,
+      "start_ticks": 79355551,
+      "group": 2081103,
+      "parent": 2082878,
+      "state": "R"
+    },
+    {
+      "pid": 2083041,
+      "start_ticks": 79355577,
+      "group": 2081103,
+      "parent": 2081362,
+      "state": "S"
+    },
+    {
+      "pid": 2083044,
+      "start_ticks": 79355577,
+      "group": 2081103,
+      "parent": 2083041,
+      "state": "S"
+    },
+    {
+      "pid": 2084225,
+      "start_ticks": 79355658,
+      "group": 2081103,
+      "parent": 2083044,
+      "state": "S"
+    },
+    {
+      "pid": 2084226,
+      "start_ticks": 79355658,
+      "group": 2081103,
+      "parent": 2083044,
+      "state": "S"
+    },
+    {
+      "pid": 2084227,
+      "start_ticks": 79355658,
+      "group": 2081103,
+      "parent": 2084225,
+      "state": "S"
+    },
+    {
+      "pid": 2084228,
+      "start_ticks": 79355658,
+      "group": 2081103,
+      "parent": 2084226,
+      "state": "S"
+    },
+    {
+      "pid": 2085431,
+      "start_ticks": 79355754,
+      "group": 2081103,
+      "parent": 2083044,
+      "state": "S"
+    },
+    {
+      "pid": 2085460,
+      "start_ticks": 79355756,
+      "group": 2081103,
+      "parent": 2085431,
+      "state": "S"
+    },
+    {
+      "pid": 2085461,
+      "start_ticks": 79355756,
+      "group": 2081103,
+      "parent": 2085460,
+      "state": "R"
+    },
+    {
+      "pid": 2086090,
+      "start_ticks": 79355870,
+      "group": 2081103,
+      "parent": 2081362,
+      "state": "S"
+    },
+    {
+      "pid": 2086093,
+      "start_ticks": 79355870,
+      "group": 2081103,
+      "parent": 2086090,
+      "state": "S"
+    },
+    {
+      "pid": 2086838,
+      "start_ticks": 79355970,
+      "group": 2081103,
+      "parent": 2081103,
+      "state": "S"
+    },
+    {
+      "pid": 2086842,
+      "start_ticks": 79355978,
+      "group": 2081103,
+      "parent": 2086838,
+      "state": "R"
+    },
+    {
+      "pid": 2086871,
+      "start_ticks": 79356010,
+      "group": 2081103,
+      "parent": 2086838,
+      "state": "R"
+    },
+    {
+      "pid": 2074898,
+      "start_ticks": 79354624,
+      "group": 2074898,
+      "parent": 2074897,
+      "state": "R"
+    },
+    {
+      "pid": 2095262,
+      "start_ticks": 79362412,
+      "group": 2095262,
+      "parent": 2095237,
+      "state": "R"
+    },
+    {
+      "pid": 2095262,
+      "start_ticks": 79362412,
+      "group": 2095262,
+      "parent": 2095237,
+      "state": "R"
+    },
+    {
+      "pid": 2095288,
+      "start_ticks": 79362419,
+      "group": 2095262,
+      "parent": 2095262,
+      "state": "S"
+    },
+    {
+      "pid": 2095518,
+      "start_ticks": 79362459,
+      "group": 2095262,
+      "parent": 2095288,
+      "state": "S"
+    },
+    {
+      "pid": 2095777,
+      "start_ticks": 79362524,
+      "group": 2095262,
+      "parent": 2095518,
+      "state": "S"
+    },
+    {
+      "pid": 2096175,
+      "start_ticks": 79362636,
+      "group": 2095262,
+      "parent": 2095262,
+      "state": "S"
+    },
+    {
+      "pid": 2096176,
+      "start_ticks": 79362643,
+      "group": 2095262,
+      "parent": 2096175,
+      "state": "S"
+    },
+    {
+      "pid": 2096178,
+      "start_ticks": 79362644,
+      "group": 2095262,
+      "parent": 2096176,
+      "state": "S"
+    },
+    {
+      "pid": 2096181,
+      "start_ticks": 79362645,
+      "group": 2095262,
+      "parent": 2096178,
+      "state": "S"
+    },
+    {
+      "pid": 2096363,
+      "start_ticks": 79362665,
+      "group": 2095262,
+      "parent": 2096181,
+      "state": "S"
+    },
+    {
+      "pid": 2096418,
+      "start_ticks": 79362667,
+      "group": 2095262,
+      "parent": 2096363,
+      "state": "S"
+    },
+    {
+      "pid": 2096429,
+      "start_ticks": 79362667,
+      "group": 2095262,
+      "parent": 2096363,
+      "state": "S"
+    },
+    {
+      "pid": 2096652,
+      "start_ticks": 79362701,
+      "group": 2095262,
+      "parent": 2096418,
+      "state": "R"
+    },
+    {
+      "pid": 2096708,
+      "start_ticks": 79362737,
+      "group": 2095262,
+      "parent": 2096429,
+      "state": "R"
+    },
+    {
+      "pid": 2096840,
+      "start_ticks": 79362987,
+      "group": 2095262,
+      "parent": 2096418,
+      "state": "R"
+    },
+    {
+      "pid": 2097030,
+      "start_ticks": 79363159,
+      "group": 2095262,
+      "parent": 2096181,
+      "state": "S"
+    },
+    {
+      "pid": 2097087,
+      "start_ticks": 79363162,
+      "group": 2095262,
+      "parent": 2097030,
+      "state": "S"
+    },
+    {
+      "pid": 2097088,
+      "start_ticks": 79363162,
+      "group": 2095262,
+      "parent": 2097030,
+      "state": "S"
+    },
+    {
+      "pid": 2097092,
+      "start_ticks": 79363162,
+      "group": 2095262,
+      "parent": 2097088,
+      "state": "R"
+    },
+    {
+      "pid": 2097119,
+      "start_ticks": 79363164,
+      "group": 2095262,
+      "parent": 2097087,
+      "state": "S"
+    },
+    {
+      "pid": 2097147,
+      "start_ticks": 79363166,
+      "group": 2095262,
+      "parent": 2097119,
+      "state": "R"
+    },
+    {
+      "pid": 2097834,
+      "start_ticks": 79363273,
+      "group": 2095262,
+      "parent": 2096176,
+      "state": "S"
+    },
+    {
+      "pid": 2097837,
+      "start_ticks": 79363274,
+      "group": 2095262,
+      "parent": 2097834,
+      "state": "S"
+    },
+    {
+      "pid": 2097838,
+      "start_ticks": 79363275,
+      "group": 2095262,
+      "parent": 2097837,
+      "state": "S"
+    },
+    {
+      "pid": 2097839,
+      "start_ticks": 79363275,
+      "group": 2095262,
+      "parent": 2097837,
+      "state": "S"
+    },
+    {
+      "pid": 2097840,
+      "start_ticks": 79363275,
+      "group": 2095262,
+      "parent": 2097838,
+      "state": "R"
+    },
+    {
+      "pid": 2097841,
+      "start_ticks": 79363275,
+      "group": 2095262,
+      "parent": 2097839,
+      "state": "S"
+    },
+    {
+      "pid": 2098657,
+      "start_ticks": 79363332,
+      "group": 2095262,
+      "parent": 2097837,
+      "state": "S"
+    },
+    {
+      "pid": 2098704,
+      "start_ticks": 79363335,
+      "group": 2095262,
+      "parent": 2098657,
+      "state": "S"
+    },
+    {
+      "pid": 2099062,
+      "start_ticks": 79363372,
+      "group": 2095262,
+      "parent": 2097837,
+      "state": "S"
+    },
+    {
+      "pid": 2099091,
+      "start_ticks": 79363375,
+      "group": 2095262,
+      "parent": 2099062,
+      "state": "S"
+    },
+    {
+      "pid": 2099119,
+      "start_ticks": 79363377,
+      "group": 2095262,
+      "parent": 2098704,
+      "state": "R"
+    },
+    {
+      "pid": 2099133,
+      "start_ticks": 79363377,
+      "group": 2095262,
+      "parent": 2099091,
+      "state": "S"
+    },
+    {
+      "pid": 2099177,
+      "start_ticks": 79363380,
+      "group": 2095262,
+      "parent": 2099133,
+      "state": "R"
+    },
+    {
+      "pid": 2099422,
+      "start_ticks": 79363460,
+      "group": 2095262,
+      "parent": 2099062,
+      "state": "S"
+    },
+    {
+      "pid": 2099452,
+      "start_ticks": 79363463,
+      "group": 2095262,
+      "parent": 2099422,
+      "state": "S"
+    },
+    {
+      "pid": 2099480,
+      "start_ticks": 79363465,
+      "group": 2095262,
+      "parent": 2099452,
+      "state": "D"
+    },
+    {
+      "pid": 2099509,
+      "start_ticks": 79363479,
+      "group": 2095262,
+      "parent": 2098704,
+      "state": "S"
+    },
+    {
+      "pid": 2099537,
+      "start_ticks": 79363481,
+      "group": 2095262,
+      "parent": 2099509,
+      "state": "R"
+    },
+    {
+      "pid": 2099673,
+      "start_ticks": 79363510,
+      "group": 2095262,
+      "parent": 2097837,
+      "state": "S"
+    },
+    {
+      "pid": 2099702,
+      "start_ticks": 79363512,
+      "group": 2095262,
+      "parent": 2099673,
+      "state": "S"
+    },
+    {
+      "pid": 2099874,
+      "start_ticks": 79363575,
+      "group": 2095262,
+      "parent": 2099422,
+      "state": "R"
+    },
+    {
+      "pid": 2099958,
+      "start_ticks": 79363597,
+      "group": 2095262,
+      "parent": 2099702,
+      "state": "S"
+    },
+    {
+      "pid": 2100213,
+      "start_ticks": 79363642,
+      "group": 2095262,
+      "parent": 2097837,
+      "state": "S"
+    },
+    {
+      "pid": 2100472,
+      "start_ticks": 79363701,
+      "group": 2095262,
+      "parent": 2099422,
+      "state": "R"
+    },
+    {
+      "pid": 2100528,
+      "start_ticks": 79363704,
+      "group": 2095262,
+      "parent": 2100213,
+      "state": "S"
+    },
+    {
+      "pid": 2100716,
+      "start_ticks": 79363762,
+      "group": 2095262,
+      "parent": 2099422,
+      "state": "S"
+    },
+    {
+      "pid": 2100744,
+      "start_ticks": 79363764,
+      "group": 2095262,
+      "parent": 2100716,
+      "state": "R"
+    },
+    {
+      "pid": 2100801,
+      "start_ticks": 79363798,
+      "group": 2095262,
+      "parent": 2100528,
+      "state": "S"
+    },
+    {
+      "pid": 2100829,
+      "start_ticks": 79363800,
+      "group": 2095262,
+      "parent": 2100801,
+      "state": "R"
+    },
+    {
+      "pid": 2100902,
+      "start_ticks": 79363825,
+      "group": 2095262,
+      "parent": 2100213,
+      "state": "S"
+    },
+    {
+      "pid": 2100910,
+      "start_ticks": 79363826,
+      "group": 2095262,
+      "parent": 2099062,
+      "state": "S"
+    },
+    {
+      "pid": 2101136,
+      "start_ticks": 79363871,
+      "group": 2095262,
+      "parent": 2100910,
+      "state": "R"
+    },
+    {
+      "pid": 2101192,
+      "start_ticks": 79363915,
+      "group": 2095262,
+      "parent": 2100902,
+      "state": "R"
+    },
+    {
+      "pid": 2101654,
+      "start_ticks": 79363998,
+      "group": 2095262,
+      "parent": 2097837,
+      "state": "S"
+    },
+    {
+      "pid": 2101714,
+      "start_ticks": 79364004,
+      "group": 2095262,
+      "parent": 2101654,
+      "state": "S"
+    },
+    {
+      "pid": 2101830,
+      "start_ticks": 79364024,
+      "group": 2095262,
+      "parent": 2100910,
+      "state": "S"
+    },
+    {
+      "pid": 2101858,
+      "start_ticks": 79364027,
+      "group": 2095262,
+      "parent": 2101830,
+      "state": "R"
+    },
+    {
+      "pid": 2102021,
+      "start_ticks": 79364077,
+      "group": 2095262,
+      "parent": 2097837,
+      "state": "S"
+    },
+    {
+      "pid": 2102081,
+      "start_ticks": 79364086,
+      "group": 2095262,
+      "parent": 2102021,
+      "state": "S"
+    },
+    {
+      "pid": 2102253,
+      "start_ticks": 79364124,
+      "group": 2095262,
+      "parent": 2101714,
+      "state": "S"
+    },
+    {
+      "pid": 2102281,
+      "start_ticks": 79364126,
+      "group": 2095262,
+      "parent": 2102253,
+      "state": "R"
+    },
+    {
+      "pid": 2102282,
+      "start_ticks": 79364131,
+      "group": 2095262,
+      "parent": 2102081,
+      "state": "R"
+    },
+    {
+      "pid": 2102500,
+      "start_ticks": 79364164,
+      "group": 2095262,
+      "parent": 2097837,
+      "state": "S"
+    },
+    {
+      "pid": 2102562,
+      "start_ticks": 79364171,
+      "group": 2095262,
+      "parent": 2102500,
+      "state": "S"
+    },
+    {
+      "pid": 2102709,
+      "start_ticks": 79364180,
+      "group": 2095262,
+      "parent": 2097837,
+      "state": "S"
+    },
+    {
+      "pid": 2102829,
+      "start_ticks": 79364192,
+      "group": 2095262,
+      "parent": 2102709,
+      "state": "S"
+    },
+    {
+      "pid": 2102947,
+      "start_ticks": 79364216,
+      "group": 2095262,
+      "parent": 2102562,
+      "state": "R"
+    },
+    {
+      "pid": 2103003,
+      "start_ticks": 79364237,
+      "group": 2095262,
+      "parent": 2102829,
+      "state": "R"
+    },
+    {
+      "pid": 2103383,
+      "start_ticks": 79364280,
+      "group": 2095262,
+      "parent": 2102709,
+      "state": "S"
+    },
+    {
+      "pid": 2103573,
+      "start_ticks": 79364310,
+      "group": 2095262,
+      "parent": 2102500,
+      "state": "S"
+    },
+    {
+      "pid": 2103661,
+      "start_ticks": 79364326,
+      "group": 2095262,
+      "parent": 2103383,
+      "state": "R"
+    },
+    {
+      "pid": 2103717,
+      "start_ticks": 79364352,
+      "group": 2095262,
+      "parent": 2103573,
+      "state": "R"
+    },
+    {
+      "pid": 2103959,
+      "start_ticks": 79364404,
+      "group": 2095262,
+      "parent": 2102709,
+      "state": "S"
+    },
+    {
+      "pid": 2104136,
+      "start_ticks": 79364424,
+      "group": 2095262,
+      "parent": 2102709,
+      "state": "S"
+    },
+    {
+      "pid": 2104252,
+      "start_ticks": 79364446,
+      "group": 2095262,
+      "parent": 2103959,
+      "state": "R"
+    },
+    {
+      "pid": 2104280,
+      "start_ticks": 79364450,
+      "group": 2095262,
+      "parent": 2104136,
+      "state": "R"
+    },
+    {
+      "pid": 2104495,
+      "start_ticks": 79364508,
+      "group": 2095262,
+      "parent": 2097837,
+      "state": "S"
+    },
+    {
+      "pid": 2104605,
+      "start_ticks": 79364515,
+      "group": 2095262,
+      "parent": 2104495,
+      "state": "S"
+    },
+    {
+      "pid": 2104818,
+      "start_ticks": 79364545,
+      "group": 2095262,
+      "parent": 2097837,
+      "state": "S"
+    },
+    {
+      "pid": 2104878,
+      "start_ticks": 79364551,
+      "group": 2095262,
+      "parent": 2104818,
+      "state": "S"
+    },
+    {
+      "pid": 2104965,
+      "start_ticks": 79364565,
+      "group": 2095262,
+      "parent": 2104878,
+      "state": "S"
+    },
+    {
+      "pid": 2104993,
+      "start_ticks": 79364567,
+      "group": 2095262,
+      "parent": 2104965,
+      "state": "R"
+    },
+    {
+      "pid": 2105006,
+      "start_ticks": 79364571,
+      "group": 2095262,
+      "parent": 2104605,
+      "state": "S"
+    },
+    {
+      "pid": 2105480,
+      "start_ticks": 79364676,
+      "group": 2095262,
+      "parent": 2096176,
+      "state": "S"
+    },
+    {
+      "pid": 2105483,
+      "start_ticks": 79364677,
+      "group": 2095262,
+      "parent": 2105480,
+      "state": "R"
+    },
+    {
+      "pid": 2106860,
+      "start_ticks": 79364775,
+      "group": 2095262,
+      "parent": 2105483,
+      "state": "S"
+    },
+    {
+      "pid": 2106883,
+      "start_ticks": 79364776,
+      "group": 2095262,
+      "parent": 2105483,
+      "state": "S"
+    },
+    {
+      "pid": 2106915,
+      "start_ticks": 79364778,
+      "group": 2095262,
+      "parent": 2106860,
+      "state": "S"
+    },
+    {
+      "pid": 2106917,
+      "start_ticks": 79364778,
+      "group": 2095262,
+      "parent": 2106915,
+      "state": "R"
+    },
+    {
+      "pid": 2106928,
+      "start_ticks": 79364779,
+      "group": 2095262,
+      "parent": 2106883,
+      "state": "S"
+    },
+    {
+      "pid": 2106929,
+      "start_ticks": 79364779,
+      "group": 2095262,
+      "parent": 2106928,
+      "state": "R"
+    },
+    {
+      "pid": 2107780,
+      "start_ticks": 79364859,
+      "group": 2095262,
+      "parent": 2105483,
+      "state": "S"
+    },
+    {
+      "pid": 2107837,
+      "start_ticks": 79364861,
+      "group": 2095262,
+      "parent": 2107780,
+      "state": "S"
+    },
+    {
+      "pid": 2108165,
+      "start_ticks": 79364889,
+      "group": 2095262,
+      "parent": 2107837,
+      "state": "R"
+    },
+    {
+      "pid": 2108237,
+      "start_ticks": 79364893,
+      "group": 2095262,
+      "parent": 2105483,
+      "state": "S"
+    },
+    {
+      "pid": 2108238,
+      "start_ticks": 79364893,
+      "group": 2095262,
+      "parent": 2108237,
+      "state": "S"
+    },
+    {
+      "pid": 2109204,
+      "start_ticks": 79364982,
+      "group": 2095262,
+      "parent": 2105483,
+      "state": "S"
+    },
+    {
+      "pid": 2109233,
+      "start_ticks": 79364984,
+      "group": 2095262,
+      "parent": 2109204,
+      "state": "S"
+    },
+    {
+      "pid": 2109382,
+      "start_ticks": 79364994,
+      "group": 2095262,
+      "parent": 2105483,
+      "state": "S"
+    },
+    {
+      "pid": 2109411,
+      "start_ticks": 79364997,
+      "group": 2095262,
+      "parent": 2109382,
+      "state": "S"
+    },
+    {
+      "pid": 2109439,
+      "start_ticks": 79364998,
+      "group": 2095262,
+      "parent": 2109233,
+      "state": "S"
+    },
+    {
+      "pid": 2109455,
+      "start_ticks": 79364999,
+      "group": 2095262,
+      "parent": 2109411,
+      "state": "S"
+    },
+    {
+      "pid": 2109502,
+      "start_ticks": 79365001,
+      "group": 2095262,
+      "parent": 2109439,
+      "state": "R"
+    },
+    {
+      "pid": 2109962,
+      "start_ticks": 79365087,
+      "group": 2095262,
+      "parent": 2105483,
+      "state": "S"
+    },
+    {
+      "pid": 2110228,
+      "start_ticks": 79365106,
+      "group": 2095262,
+      "parent": 2109962,
+      "state": "D"
+    },
+    {
+      "pid": 2110258,
+      "start_ticks": 79365108,
+      "group": 2095262,
+      "parent": 2105483,
+      "state": "S"
+    },
+    {
+      "pid": 2110472,
+      "start_ticks": 79365118,
+      "group": 2095262,
+      "parent": 2105483,
+      "state": "S"
+    },
+    {
+      "pid": 2110615,
+      "start_ticks": 79365126,
+      "group": 2095262,
+      "parent": 2110472,
+      "state": "S"
+    },
+    {
+      "pid": 2111107,
+      "start_ticks": 79365213,
+      "group": 2095262,
+      "parent": 2110615,
+      "state": "S"
+    },
+    {
+      "pid": 2111172,
+      "start_ticks": 79365215,
+      "group": 2095262,
+      "parent": 2111107,
+      "state": "R"
+    },
+    {
+      "pid": 2111174,
+      "start_ticks": 79365215,
+      "group": 2095262,
+      "parent": 2105483,
+      "state": "S"
+    },
+    {
+      "pid": 2112140,
+      "start_ticks": 79365302,
+      "group": 2095262,
+      "parent": 2105483,
+      "state": "S"
+    },
+    {
+      "pid": 2112169,
+      "start_ticks": 79365305,
+      "group": 2095262,
+      "parent": 2112140,
+      "state": "S"
+    },
+    {
+      "pid": 2112170,
+      "start_ticks": 79365305,
+      "group": 2095262,
+      "parent": 2112169,
+      "state": "R"
+    },
+    {
+      "pid": 2112705,
+      "start_ticks": 79365390,
+      "group": 2095262,
+      "parent": 2096176,
+      "state": "S"
+    },
+    {
+      "pid": 2112708,
+      "start_ticks": 79365391,
+      "group": 2095262,
+      "parent": 2112705,
+      "state": "S"
+    },
+    {
+      "pid": 2113544,
+      "start_ticks": 79365427,
+      "group": 2095262,
+      "parent": 2112708,
+      "state": "S"
+    },
+    {
+      "pid": 2113545,
+      "start_ticks": 79365427,
+      "group": 2095262,
+      "parent": 2113544,
+      "state": "S"
+    },
+    {
+      "pid": 2113574,
+      "start_ticks": 79365428,
+      "group": 2095262,
+      "parent": 2112708,
+      "state": "S"
+    },
+    {
+      "pid": 2115864,
+      "start_ticks": 79365535,
+      "group": 2095262,
+      "parent": 2112708,
+      "state": "S"
+    },
+    {
+      "pid": 2115871,
+      "start_ticks": 79365535,
+      "group": 2095262,
+      "parent": 2115864,
+      "state": "R"
+    },
+    {
+      "pid": 2074898,
+      "start_ticks": 79354624,
+      "group": 2074898,
+      "parent": 2074897,
+      "state": "R"
+    },
+    {
+      "pid": 2074998,
+      "start_ticks": 79354659,
+      "group": 2074998,
+      "parent": 2074974,
+      "state": "S"
+    },
+    {
+      "pid": 2074998,
+      "start_ticks": 79354659,
+      "group": 2074998,
+      "parent": 2074974,
+      "state": "S"
+    },
+    {
+      "pid": 2075017,
+      "start_ticks": 79354665,
+      "group": 2074998,
+      "parent": 2074998,
+      "state": "D"
+    },
+    {
+      "pid": 2075257,
+      "start_ticks": 79354725,
+      "group": 2074998,
+      "parent": 2074998,
+      "state": "S"
+    },
+    {
+      "pid": 2075258,
+      "start_ticks": 79354731,
+      "group": 2074998,
+      "parent": 2075257,
+      "state": "S"
+    },
+    {
+      "pid": 2075538,
+      "start_ticks": 79354764,
+      "group": 2074998,
+      "parent": 2075258,
+      "state": "S"
+    },
+    {
+      "pid": 2075541,
+      "start_ticks": 79354765,
+      "group": 2074998,
+      "parent": 2075538,
+      "state": "S"
+    },
+    {
+      "pid": 2075636,
+      "start_ticks": 79354772,
+      "group": 2074998,
+      "parent": 2075541,
+      "state": "S"
+    },
+    {
+      "pid": 2075637,
+      "start_ticks": 79354772,
+      "group": 2074998,
+      "parent": 2075636,
+      "state": "S"
+    },
+    {
+      "pid": 2076921,
+      "start_ticks": 79354873,
+      "group": 2074998,
+      "parent": 2075258,
+      "state": "S"
+    },
+    {
+      "pid": 2076924,
+      "start_ticks": 79354874,
+      "group": 2074998,
+      "parent": 2076921,
+      "state": "S"
+    },
+    {
+      "pid": 2076982,
+      "start_ticks": 79354877,
+      "group": 2074998,
+      "parent": 2076924,
+      "state": "S"
+    },
+    {
+      "pid": 2076984,
+      "start_ticks": 79354877,
+      "group": 2074998,
+      "parent": 2076982,
+      "state": "R"
+    },
+    {
+      "pid": 2076991,
+      "start_ticks": 79354877,
+      "group": 2074998,
+      "parent": 2076924,
+      "state": "S"
+    },
+    {
+      "pid": 2078811,
+      "start_ticks": 79354985,
+      "group": 2074998,
+      "parent": 2076924,
+      "state": "S"
+    },
+    {
+      "pid": 2078813,
+      "start_ticks": 79354985,
+      "group": 2074998,
+      "parent": 2076924,
+      "state": "S"
+    },
+    {
+      "pid": 2079605,
+      "start_ticks": 79355057,
+      "group": 2074998,
+      "parent": 2075258,
+      "state": "S"
+    },
+    {
+      "pid": 2079608,
+      "start_ticks": 79355058,
+      "group": 2074998,
+      "parent": 2079605,
+      "state": "S"
+    },
+    {
+      "pid": 2079851,
+      "start_ticks": 79355090,
+      "group": 2074998,
+      "parent": 2079608,
+      "state": "S"
+    },
+    {
+      "pid": 2079852,
+      "start_ticks": 79355090,
+      "group": 2074998,
+      "parent": 2079851,
+      "state": "S"
+    },
+    {
+      "pid": 2080720,
+      "start_ticks": 79355181,
+      "group": 2074998,
+      "parent": 2074998,
+      "state": "S"
+    },
+    {
+      "pid": 2080734,
+      "start_ticks": 79355194,
+      "group": 2074998,
+      "parent": 2080720,
+      "state": "R"
+    },
+    {
+      "pid": 2074898,
+      "start_ticks": 79354624,
+      "group": 2074898,
+      "parent": 2074897,
+      "state": "R"
+    },
+    {
+      "pid": 2134217,
+      "start_ticks": 79402371,
+      "group": 2134217,
+      "parent": 2134193,
+      "state": "R"
+    },
+    {
+      "pid": 2134217,
+      "start_ticks": 79402371,
+      "group": 2134217,
+      "parent": 2134193,
+      "state": "R"
+    },
+    {
+      "pid": 2074898,
+      "start_ticks": 79354624,
+      "group": 2074898,
+      "parent": 2074897,
+      "state": "R"
+    },
+    {
+      "pid": 2120913,
+      "start_ticks": 79370595,
+      "group": 2120913,
+      "parent": 2120889,
+      "state": "R"
+    },
+    {
+      "pid": 2120913,
+      "start_ticks": 79370595,
+      "group": 2120913,
+      "parent": 2120889,
+      "state": "R"
+    },
+    {
+      "pid": 2074898,
+      "start_ticks": 79354624,
+      "group": 2074898,
+      "parent": 2074897,
+      "state": "R"
+    },
+    {
+      "pid": 2123080,
+      "start_ticks": 79374821,
+      "group": 2123080,
+      "parent": 2123058,
+      "state": "S"
+    },
+    {
+      "pid": 2123080,
+      "start_ticks": 79374821,
+      "group": 2123080,
+      "parent": 2123058,
+      "state": "S"
+    },
+    {
+      "pid": 2123155,
+      "start_ticks": 79374832,
+      "group": 2123080,
+      "parent": 2123080,
+      "state": "R"
+    },
+    {
+      "pid": 2123178,
+      "start_ticks": 79374835,
+      "group": 2123080,
+      "parent": 2123080,
+      "state": "S"
+    },
+    {
+      "pid": 2123179,
+      "start_ticks": 79374835,
+      "group": 2123179,
+      "parent": 2123178,
+      "state": "S"
+    },
+    {
+      "pid": 2123180,
+      "start_ticks": 79374835,
+      "group": 2123179,
+      "parent": 2123179,
+      "state": "R"
+    },
+    {
+      "pid": 2123213,
+      "start_ticks": 79374881,
+      "group": 2123080,
+      "parent": 2123080,
+      "state": "S"
+    },
+    {
+      "pid": 2123219,
+      "start_ticks": 79374882,
+      "group": 2123080,
+      "parent": 2123213,
+      "state": "R"
+    },
+    {
+      "pid": 2074898,
+      "start_ticks": 79354624,
+      "group": 2074898,
+      "parent": 2074897,
+      "state": "R"
+    },
+    {
+      "pid": 2121242,
+      "start_ticks": 79371216,
+      "group": 2121242,
+      "parent": 2121220,
+      "state": "S"
+    },
+    {
+      "pid": 2121242,
+      "start_ticks": 79371216,
+      "group": 2121242,
+      "parent": 2121220,
+      "state": "S"
+    },
+    {
+      "pid": 2121340,
+      "start_ticks": 79371228,
+      "group": 2121242,
+      "parent": 2121242,
+      "state": "S"
+    },
+    {
+      "pid": 2121341,
+      "start_ticks": 79371228,
+      "group": 2121341,
+      "parent": 2121340,
+      "state": "S"
+    },
+    {
+      "pid": 2121342,
+      "start_ticks": 79371228,
+      "group": 2121341,
+      "parent": 2121341,
+      "state": "R"
+    },
+    {
+      "pid": 2121543,
+      "start_ticks": 79371267,
+      "group": 2121242,
+      "parent": 2121242,
+      "state": "S"
+    },
+    {
+      "pid": 2121549,
+      "start_ticks": 79371267,
+      "group": 2121242,
+      "parent": 2121543,
+      "state": "R"
+    },
+    {
+      "pid": 2074898,
+      "start_ticks": 79354624,
+      "group": 2074898,
+      "parent": 2074897,
+      "state": "R"
+    },
+    {
+      "pid": 2124447,
+      "start_ticks": 79377895,
+      "group": 2124447,
+      "parent": 2124423,
+      "state": "S"
+    },
+    {
+      "pid": 2124447,
+      "start_ticks": 79377895,
+      "group": 2124447,
+      "parent": 2124423,
+      "state": "S"
+    },
+    {
+      "pid": 2124541,
+      "start_ticks": 79377907,
+      "group": 2124447,
+      "parent": 2124447,
+      "state": "S"
+    },
+    {
+      "pid": 2124542,
+      "start_ticks": 79377907,
+      "group": 2124542,
+      "parent": 2124541,
+      "state": "S"
+    },
+    {
+      "pid": 2124543,
+      "start_ticks": 79377907,
+      "group": 2124542,
+      "parent": 2124542,
+      "state": "R"
+    },
+    {
+      "pid": 2124577,
+      "start_ticks": 79377948,
+      "group": 2124447,
+      "parent": 2124447,
+      "state": "S"
+    },
+    {
+      "pid": 2124583,
+      "start_ticks": 79377949,
+      "group": 2124447,
+      "parent": 2124577,
+      "state": "R"
+    },
+    {
+      "pid": 2074898,
+      "start_ticks": 79354624,
+      "group": 2074898,
+      "parent": 2074897,
+      "state": "R"
+    },
+    {
+      "pid": 2133606,
+      "start_ticks": 79401523,
+      "group": 2133606,
+      "parent": 2133582,
+      "state": "S"
+    },
+    {
+      "pid": 2133606,
+      "start_ticks": 79401523,
+      "group": 2133606,
+      "parent": 2133582,
+      "state": "S"
+    },
+    {
+      "pid": 2133698,
+      "start_ticks": 79401535,
+      "group": 2133606,
+      "parent": 2133606,
+      "state": "S"
+    },
+    {
+      "pid": 2133699,
+      "start_ticks": 79401535,
+      "group": 2133699,
+      "parent": 2133698,
+      "state": "S"
+    },
+    {
+      "pid": 2133700,
+      "start_ticks": 79401535,
+      "group": 2133699,
+      "parent": 2133699,
+      "state": "R"
+    },
+    {
+      "pid": 2133736,
+      "start_ticks": 79401576,
+      "group": 2133606,
+      "parent": 2133606,
+      "state": "S"
+    },
+    {
+      "pid": 2133742,
+      "start_ticks": 79401576,
+      "group": 2133606,
+      "parent": 2133736,
+      "state": "R"
+    },
+    {
+      "pid": 2074898,
+      "start_ticks": 79354624,
+      "group": 2074898,
+      "parent": 2074897,
+      "state": "R"
+    },
+    {
+      "pid": 2116216,
+      "start_ticks": 79365681,
+      "group": 2116216,
+      "parent": 2116192,
+      "state": "R"
+    },
+    {
+      "pid": 2116216,
+      "start_ticks": 79365681,
+      "group": 2116216,
+      "parent": 2116192,
+      "state": "R"
+    },
+    {
+      "pid": 2074898,
+      "start_ticks": 79354624,
+      "group": 2074898,
+      "parent": 2074897,
+      "state": "R"
+    },
+    {
+      "pid": 2117058,
+      "start_ticks": 79366594,
+      "group": 2117058,
+      "parent": 2117035,
+      "state": "S"
+    },
+    {
+      "pid": 2117058,
+      "start_ticks": 79366594,
+      "group": 2117058,
+      "parent": 2117035,
+      "state": "S"
+    },
+    {
+      "pid": 2117153,
+      "start_ticks": 79366608,
+      "group": 2117058,
+      "parent": 2117058,
+      "state": "S"
+    },
+    {
+      "pid": 2117154,
+      "start_ticks": 79366608,
+      "group": 2117154,
+      "parent": 2117153,
+      "state": "S"
+    },
+    {
+      "pid": 2117155,
+      "start_ticks": 79366608,
+      "group": 2117154,
+      "parent": 2117154,
+      "state": "R"
+    },
+    {
+      "pid": 2117189,
+      "start_ticks": 79366649,
+      "group": 2117058,
+      "parent": 2117058,
+      "state": "S"
+    },
+    {
+      "pid": 2117195,
+      "start_ticks": 79366649,
+      "group": 2117058,
+      "parent": 2117189,
+      "state": "R"
+    },
+    {
+      "pid": 2074898,
+      "start_ticks": 79354624,
+      "group": 2074898,
+      "parent": 2074897,
+      "state": "R"
+    },
+    {
+      "pid": 2116463,
+      "start_ticks": 79365851,
+      "group": 2116463,
+      "parent": 2116440,
+      "state": "S"
+    },
+    {
+      "pid": 2116463,
+      "start_ticks": 79365851,
+      "group": 2116463,
+      "parent": 2116440,
+      "state": "S"
+    },
+    {
+      "pid": 2116558,
+      "start_ticks": 79365863,
+      "group": 2116463,
+      "parent": 2116463,
+      "state": "S"
+    },
+    {
+      "pid": 2116559,
+      "start_ticks": 79365863,
+      "group": 2116559,
+      "parent": 2116558,
+      "state": "S"
+    },
+    {
+      "pid": 2116560,
+      "start_ticks": 79365863,
+      "group": 2116559,
+      "parent": 2116559,
+      "state": "R"
+    },
+    {
+      "pid": 2116594,
+      "start_ticks": 79365905,
+      "group": 2116463,
+      "parent": 2116463,
+      "state": "S"
+    },
+    {
+      "pid": 2116600,
+      "start_ticks": 79365906,
+      "group": 2116463,
+      "parent": 2116594,
+      "state": "R"
+    },
+    {
+      "pid": 2074898,
+      "start_ticks": 79354624,
+      "group": 2074898,
+      "parent": 2074897,
+      "state": "R"
+    },
+    {
+      "pid": 2117426,
+      "start_ticks": 79367110,
+      "group": 2117426,
+      "parent": 2117402,
+      "state": "S"
+    },
+    {
+      "pid": 2117426,
+      "start_ticks": 79367110,
+      "group": 2117426,
+      "parent": 2117402,
+      "state": "S"
+    },
+    {
+      "pid": 2117497,
+      "start_ticks": 79367122,
+      "group": 2117426,
+      "parent": 2117426,
+      "state": "S"
+    },
+    {
+      "pid": 2117498,
+      "start_ticks": 79367122,
+      "group": 2117426,
+      "parent": 2117497,
+      "state": "R"
+    },
+    {
+      "pid": 2117499,
+      "start_ticks": 79367122,
+      "group": 2117426,
+      "parent": 2117497,
+      "state": "S"
+    },
+    {
+      "pid": 2117500,
+      "start_ticks": 79367122,
+      "group": 2117426,
+      "parent": 2117497,
+      "state": "S"
+    },
+    {
+      "pid": 2117521,
+      "start_ticks": 79367125,
+      "group": 2117426,
+      "parent": 2117426,
+      "state": "S"
+    },
+    {
+      "pid": 2117522,
+      "start_ticks": 79367125,
+      "group": 2117522,
+      "parent": 2117521,
+      "state": "S"
+    },
+    {
+      "pid": 2117523,
+      "start_ticks": 79367125,
+      "group": 2117522,
+      "parent": 2117522,
+      "state": "R"
+    },
+    {
+      "pid": 2117555,
+      "start_ticks": 79367171,
+      "group": 2117426,
+      "parent": 2117426,
+      "state": "S"
+    },
+    {
+      "pid": 2117561,
+      "start_ticks": 79367171,
+      "group": 2117426,
+      "parent": 2117555,
+      "state": "R"
+    },
+    {
+      "pid": 2074898,
+      "start_ticks": 79354624,
+      "group": 2074898,
+      "parent": 2074897,
+      "state": "R"
+    },
+    {
+      "pid": 2118375,
+      "start_ticks": 79368669,
+      "group": 2118375,
+      "parent": 2118351,
+      "state": "S"
+    },
+    {
+      "pid": 2118375,
+      "start_ticks": 79368669,
+      "group": 2118375,
+      "parent": 2118351,
+      "state": "S"
+    },
+    {
+      "pid": 2118444,
+      "start_ticks": 79368678,
+      "group": 2118375,
+      "parent": 2118375,
+      "state": "S"
+    },
+    {
+      "pid": 2118445,
+      "start_ticks": 79368678,
+      "group": 2118375,
+      "parent": 2118444,
+      "state": "R"
+    },
+    {
+      "pid": 2118446,
+      "start_ticks": 79368678,
+      "group": 2118375,
+      "parent": 2118444,
+      "state": "S"
+    },
+    {
+      "pid": 2118447,
+      "start_ticks": 79368678,
+      "group": 2118375,
+      "parent": 2118444,
+      "state": "S"
+    },
+    {
+      "pid": 2118467,
+      "start_ticks": 79368681,
+      "group": 2118375,
+      "parent": 2118375,
+      "state": "S"
+    },
+    {
+      "pid": 2118468,
+      "start_ticks": 79368681,
+      "group": 2118468,
+      "parent": 2118467,
+      "state": "S"
+    },
+    {
+      "pid": 2118469,
+      "start_ticks": 79368681,
+      "group": 2118468,
+      "parent": 2118468,
+      "state": "R"
+    },
+    {
+      "pid": 2074898,
+      "start_ticks": 79354624,
+      "group": 2074898,
+      "parent": 2074897,
+      "state": "R"
+    },
+    {
+      "pid": 2118680,
+      "start_ticks": 79368839,
+      "group": 2118680,
+      "parent": 2118656,
+      "state": "R"
+    },
+    {
+      "pid": 2118680,
+      "start_ticks": 79368839,
+      "group": 2118680,
+      "parent": 2118656,
+      "state": "R"
+    },
+    {
+      "pid": 2074898,
+      "start_ticks": 79354624,
+      "group": 2074898,
+      "parent": 2074897,
+      "state": "R"
+    },
+    {
+      "pid": 2119651,
+      "start_ticks": 79369409,
+      "group": 2119651,
+      "parent": 2119627,
+      "state": "S"
+    },
+    {
+      "pid": 2119651,
+      "start_ticks": 79369409,
+      "group": 2119651,
+      "parent": 2119627,
+      "state": "S"
+    },
+    {
+      "pid": 2119745,
+      "start_ticks": 79369422,
+      "group": 2119651,
+      "parent": 2119651,
+      "state": "S"
+    },
+    {
+      "pid": 2119746,
+      "start_ticks": 79369422,
+      "group": 2119746,
+      "parent": 2119745,
+      "state": "S"
+    },
+    {
+      "pid": 2119747,
+      "start_ticks": 79369422,
+      "group": 2119746,
+      "parent": 2119746,
+      "state": "R"
+    },
+    {
+      "pid": 2119780,
+      "start_ticks": 79369464,
+      "group": 2119651,
+      "parent": 2119651,
+      "state": "S"
+    },
+    {
+      "pid": 2119786,
+      "start_ticks": 79369464,
+      "group": 2119651,
+      "parent": 2119780,
+      "state": "R"
+    },
+    {
+      "pid": 2074898,
+      "start_ticks": 79354624,
+      "group": 2074898,
+      "parent": 2074897,
+      "state": "R"
+    },
+    {
+      "pid": 2118939,
+      "start_ticks": 79369011,
+      "group": 2118939,
+      "parent": 2118916,
+      "state": "S"
+    },
+    {
+      "pid": 2118939,
+      "start_ticks": 79369011,
+      "group": 2118939,
+      "parent": 2118916,
+      "state": "S"
+    },
+    {
+      "pid": 2119032,
+      "start_ticks": 79369023,
+      "group": 2118939,
+      "parent": 2118939,
+      "state": "S"
+    },
+    {
+      "pid": 2119033,
+      "start_ticks": 79369023,
+      "group": 2119033,
+      "parent": 2119032,
+      "state": "S"
+    },
+    {
+      "pid": 2119034,
+      "start_ticks": 79369023,
+      "group": 2119033,
+      "parent": 2119033,
+      "state": "R"
+    },
+    {
+      "pid": 2119236,
+      "start_ticks": 79369067,
+      "group": 2118939,
+      "parent": 2118939,
+      "state": "S"
+    },
+    {
+      "pid": 2119242,
+      "start_ticks": 79369067,
+      "group": 2118939,
+      "parent": 2119236,
+      "state": "R"
+    },
+    {
+      "pid": 2074898,
+      "start_ticks": 79354624,
+      "group": 2074898,
+      "parent": 2074897,
+      "state": "R"
+    },
+    {
+      "pid": 2119975,
+      "start_ticks": 79369697,
+      "group": 2119975,
+      "parent": 2119951,
+      "state": "S"
+    },
+    {
+      "pid": 2119975,
+      "start_ticks": 79369697,
+      "group": 2119975,
+      "parent": 2119951,
+      "state": "S"
+    },
+    {
+      "pid": 2120070,
+      "start_ticks": 79369709,
+      "group": 2119975,
+      "parent": 2119975,
+      "state": "S"
+    },
+    {
+      "pid": 2120071,
+      "start_ticks": 79369709,
+      "group": 2120071,
+      "parent": 2120070,
+      "state": "S"
+    },
+    {
+      "pid": 2120072,
+      "start_ticks": 79369709,
+      "group": 2120071,
+      "parent": 2120071,
+      "state": "R"
+    },
+    {
+      "pid": 2120105,
+      "start_ticks": 79369749,
+      "group": 2119975,
+      "parent": 2119975,
+      "state": "S"
+    },
+    {
+      "pid": 2120111,
+      "start_ticks": 79369749,
+      "group": 2119975,
+      "parent": 2120105,
+      "state": "R"
+    },
+    {
+      "pid": 2074898,
+      "start_ticks": 79354624,
+      "group": 2074898,
+      "parent": 2074897,
+      "state": "R"
+    },
+    {
+      "pid": 2120593,
+      "start_ticks": 79370432,
+      "group": 2120593,
+      "parent": 2120570,
+      "state": "S"
+    },
+    {
+      "pid": 2120593,
+      "start_ticks": 79370432,
+      "group": 2120593,
+      "parent": 2120570,
+      "state": "S"
+    },
+    {
+      "pid": 2120689,
+      "start_ticks": 79370445,
+      "group": 2120593,
+      "parent": 2120593,
+      "state": "S"
+    },
+    {
+      "pid": 2120690,
+      "start_ticks": 79370445,
+      "group": 2120690,
+      "parent": 2120689,
+      "state": "S"
+    },
+    {
+      "pid": 2120691,
+      "start_ticks": 79370446,
+      "group": 2120690,
+      "parent": 2120690,
+      "state": "R"
+    },
+    {
+      "pid": 2074898,
+      "start_ticks": 79354624,
+      "group": 2074898,
+      "parent": 2074897,
+      "state": "R"
+    },
+    {
+      "pid": 2089151,
+      "start_ticks": 79361628,
+      "group": 2089151,
+      "parent": 2089127,
+      "state": "R"
+    },
+    {
+      "pid": 2089151,
+      "start_ticks": 79361628,
+      "group": 2089151,
+      "parent": 2089127,
+      "state": "R"
+    },
+    {
+      "pid": 2089408,
+      "start_ticks": 79361695,
+      "group": 2089151,
+      "parent": 2089151,
+      "state": "S"
+    },
+    {
+      "pid": 2089409,
+      "start_ticks": 79361701,
+      "group": 2089151,
+      "parent": 2089408,
+      "state": "S"
+    },
+    {
+      "pid": 2089689,
+      "start_ticks": 79361737,
+      "group": 2089151,
+      "parent": 2089409,
+      "state": "S"
+    },
+    {
+      "pid": 2089692,
+      "start_ticks": 79361738,
+      "group": 2089151,
+      "parent": 2089689,
+      "state": "S"
+    },
+    {
+      "pid": 2089735,
+      "start_ticks": 79361741,
+      "group": 2089151,
+      "parent": 2089692,
+      "state": "S"
+    },
+    {
+      "pid": 2089889,
+      "start_ticks": 79361762,
+      "group": 2089151,
+      "parent": 2089409,
+      "state": "S"
+    },
+    {
+      "pid": 2089892,
+      "start_ticks": 79361762,
+      "group": 2089151,
+      "parent": 2089889,
+      "state": "S"
+    },
+    {
+      "pid": 2090827,
+      "start_ticks": 79361844,
+      "group": 2089151,
+      "parent": 2089892,
+      "state": "S"
+    },
+    {
+      "pid": 2090856,
+      "start_ticks": 79361846,
+      "group": 2089151,
+      "parent": 2090827,
+      "state": "S"
+    },
+    {
+      "pid": 2090857,
+      "start_ticks": 79361846,
+      "group": 2089151,
+      "parent": 2090856,
+      "state": "R"
+    },
+    {
+      "pid": 2091089,
+      "start_ticks": 79361889,
+      "group": 2089151,
+      "parent": 2089409,
+      "state": "S"
+    },
+    {
+      "pid": 2091092,
+      "start_ticks": 79361890,
+      "group": 2089151,
+      "parent": 2091089,
+      "state": "S"
+    },
+    {
+      "pid": 2091844,
+      "start_ticks": 79361955,
+      "group": 2089151,
+      "parent": 2091092,
+      "state": "S"
+    },
+    {
+      "pid": 2093240,
+      "start_ticks": 79362056,
+      "group": 2089151,
+      "parent": 2091092,
+      "state": "S"
+    },
+    {
+      "pid": 2093331,
+      "start_ticks": 79362063,
+      "group": 2089151,
+      "parent": 2093240,
+      "state": "S"
+    },
+    {
+      "pid": 2093773,
+      "start_ticks": 79362138,
+      "group": 2089151,
+      "parent": 2089409,
+      "state": "S"
+    },
+    {
+      "pid": 2093776,
+      "start_ticks": 79362139,
+      "group": 2089151,
+      "parent": 2093773,
+      "state": "S"
+    },
+    {
+      "pid": 2093927,
+      "start_ticks": 79362165,
+      "group": 2089151,
+      "parent": 2093776,
+      "state": "S"
+    },
+    {
+      "pid": 2093956,
+      "start_ticks": 79362168,
+      "group": 2089151,
+      "parent": 2093927,
+      "state": "S"
+    },
+    {
+      "pid": 2093957,
+      "start_ticks": 79362168,
+      "group": 2089151,
+      "parent": 2093956,
+      "state": "R"
+    },
+    {
+      "pid": 2094343,
+      "start_ticks": 79362231,
+      "group": 2089151,
+      "parent": 2089409,
+      "state": "S"
+    },
+    {
+      "pid": 2094346,
+      "start_ticks": 79362232,
+      "group": 2089151,
+      "parent": 2094343,
+      "state": "S"
+    },
+    {
+      "pid": 2094676,
+      "start_ticks": 79362263,
+      "group": 2089151,
+      "parent": 2094346,
+      "state": "S"
+    },
+    {
+      "pid": 2094705,
+      "start_ticks": 79362265,
+      "group": 2089151,
+      "parent": 2094676,
+      "state": "D"
+    },
+    {
+      "pid": 2074898,
+      "start_ticks": 79354624,
+      "group": 2074898,
+      "parent": 2074897,
+      "state": "R"
+    },
+    {
+      "pid": 2151856,
+      "start_ticks": 79444405,
+      "group": 2151856,
+      "parent": 2151855,
+      "state": "R"
+    },
+    {
+      "pid": 2151961,
+      "start_ticks": 79444467,
+      "group": 2151961,
+      "parent": 2151936,
+      "state": "R"
+    },
+    {
+      "pid": 2151961,
+      "start_ticks": 79444467,
+      "group": 2151961,
+      "parent": 2151936,
+      "state": "R"
+    },
+    {
+      "pid": 2151856,
+      "start_ticks": 79444405,
+      "group": 2151856,
+      "parent": 2151855,
+      "state": "R"
+    },
+    {
+      "pid": 2159980,
+      "start_ticks": 79464268,
+      "group": 2159980,
+      "parent": 2159956,
+      "state": "R"
+    },
+    {
+      "pid": 2159980,
+      "start_ticks": 79464268,
+      "group": 2159980,
+      "parent": 2159956,
+      "state": "R"
+    },
+    {
+      "pid": 2151856,
+      "start_ticks": 79444405,
+      "group": 2151856,
+      "parent": 2151855,
+      "state": "R"
+    },
+    {
+      "pid": 2135627,
+      "start_ticks": 79406895,
+      "group": 2135627,
+      "parent": 2135626,
+      "state": "R"
+    },
+    {
+      "pid": 2135731,
+      "start_ticks": 79406940,
+      "group": 2135731,
+      "parent": 2135708,
+      "state": "R"
+    },
+    {
+      "pid": 2135731,
+      "start_ticks": 79406940,
+      "group": 2135731,
+      "parent": 2135708,
+      "state": "R"
+    },
+    {
+      "pid": 2135627,
+      "start_ticks": 79406895,
+      "group": 2135627,
+      "parent": 2135626,
+      "state": "R"
+    },
+    {
+      "pid": 2145561,
+      "start_ticks": 79429409,
+      "group": 2145561,
+      "parent": 2145539,
+      "state": "R"
+    },
+    {
+      "pid": 2145561,
+      "start_ticks": 79429409,
+      "group": 2145561,
+      "parent": 2145539,
+      "state": "R"
+    },
+    {
+      "pid": 2135627,
+      "start_ticks": 79406895,
+      "group": 2135627,
+      "parent": 2135626,
+      "state": "R"
+    },
+    {
+      "pid": 2163617,
+      "start_ticks": 79473617,
+      "group": 2163617,
+      "parent": 2163616,
+      "state": "R"
+    },
+    {
+      "pid": 2163926,
+      "start_ticks": 79473833,
+      "group": 2163926,
+      "parent": 2163901,
+      "state": "R"
+    },
+    {
+      "pid": 2163926,
+      "start_ticks": 79473833,
+      "group": 2163926,
+      "parent": 2163901,
+      "state": "R"
+    },
+    {
+      "pid": 2163617,
+      "start_ticks": 79473617,
+      "group": 2163617,
+      "parent": 2163616,
+      "state": "R"
+    },
+    {
+      "pid": 2163718,
+      "start_ticks": 79473680,
+      "group": 2163718,
+      "parent": 2163694,
+      "state": "S"
+    },
+    {
+      "pid": 2163718,
+      "start_ticks": 79473680,
+      "group": 2163718,
+      "parent": 2163694,
+      "state": "S"
+    },
+    {
+      "pid": 2163742,
+      "start_ticks": 79473687,
+      "group": 2163718,
+      "parent": 2163718,
+      "state": "S"
+    },
+    {
+      "pid": 2163743,
+      "start_ticks": 79473687,
+      "group": 2163718,
+      "parent": 2163742,
+      "state": "R"
+    },
+    {
+      "pid": 2163617,
+      "start_ticks": 79473617,
+      "group": 2163617,
+      "parent": 2163616,
+      "state": "R"
+    },
+    {
+      "pid": 2173553,
+      "start_ticks": 79496060,
+      "group": 2173553,
+      "parent": 2173506,
+      "state": "R"
+    },
+    {
+      "pid": 2173553,
+      "start_ticks": 79496060,
+      "group": 2173553,
+      "parent": 2173506,
+      "state": "R"
+    },
+    {
+      "pid": 2163617,
+      "start_ticks": 79473617,
+      "group": 2163617,
+      "parent": 2163616,
+      "state": "R"
+    },
+    {
+      "pid": 2178980,
+      "start_ticks": 79529318,
+      "group": 2178980,
+      "parent": 2178979,
+      "state": "R"
+    },
+    {
+      "pid": 2179097,
+      "start_ticks": 79529395,
+      "group": 2179097,
+      "parent": 2179072,
+      "state": "R"
+    },
+    {
+      "pid": 2179097,
+      "start_ticks": 79529395,
+      "group": 2179097,
+      "parent": 2179072,
+      "state": "R"
+    },
+    {
+      "pid": 2178980,
+      "start_ticks": 79529318,
+      "group": 2178980,
+      "parent": 2178979,
+      "state": "R"
+    }
+  ],
+  "owned_identities_absent": 289,
+  "files_verified": 435,
+  "archive_bytes": 236099763,
+  "archive_sha256": "dc4c1a734b282cfabb5ec0e55c5c027b7862924cdc7e23f0eb42b31ccde9ff60",
+  "ended_ns": 1791098923543611290
+}

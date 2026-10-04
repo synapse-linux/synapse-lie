@@ -63,29 +63,45 @@ __global__ void scores(lie_cuda_qsa_score_args a,unsigned stride) {
     if (*(const unsigned*)a.pool_status.data) return;
     unsigned complete=(p0+row+1)/4;
     if (complete<=a.budget/4) return;
-    unsigned t=threadIdx.x,b=blockIdx.y*8+t/16,lane=t%16;
-    if (b>=complete) return;
-    const __nv_bfloat16 *k=(const __nv_bfloat16*)a.pooled.data+(size_t)b*128+lane*8;
-    float key[8];bool bad=false;
+    // Original _scores BB=64, sizePerThread=[1,8], threadsPerWarp=[2,16],
+    // warpsPerCTA=[4,1]: eight rows per half-warp register group. Preserve
+    // its query reuse and per-score FMA/head/reduction order.
+    unsigned t=threadIdx.x,b=blockIdx.y*64+t/16,lane=t%16;
+    if (blockIdx.y*64>=complete) return;
+    unsigned mask=(t%32<16)?0x0000ffffu:0xffff0000u;
+    float key[8][8],total[8]={0};bool bad[8]={false};
 #pragma unroll
-    for (unsigned i=0;i<8;++i) { key[i]=__bfloat162float(k[i]);bad|=!isfinite(key[i]); }
-    float total=0;
+    for (unsigned r=0;r<8;++r) {
+        unsigned block=b+r*8;
+#pragma unroll
+        for (unsigned i=0;i<8;++i) {
+            key[r][i]=block<complete?__bfloat162float(((const __nv_bfloat16*)a.pooled.data)[(size_t)block*128+lane*8+i]):0.0f;
+            bad[r]|=!isfinite(key[r][i]);
+        }
+    }
 #pragma unroll
     for (unsigned h=0;h<4;++h) {
         const __nv_bfloat16 *q=(const __nv_bfloat16*)a.queries.data+((size_t)row*4+h)*128+lane*8;
-        float dot=0;
+        float query[8];bool query_bad=false;
 #pragma unroll
-        for (unsigned i=0;i<8;++i) { float v=__bfloat162float(q[i]);bad|=!isfinite(v);dot=__fmaf_rn(key[i],v,dot); }
-        unsigned mask=(t%32<16)?0x0000ffffu:0xffff0000u;
-        for (unsigned d=8;d;d/=2) dot=__fadd_rn(dot,__shfl_xor_sync(mask,dot,d,16));
-        bad|=!isfinite(dot);total=__fadd_rn(total,fmaxf(dot,0.0f));
+        for (unsigned i=0;i<8;++i) { query[i]=__bfloat162float(q[i]);query_bad|=!isfinite(query[i]); }
+#pragma unroll
+        for (unsigned r=0;r<8;++r) {
+            float dot=0;bad[r]|=query_bad;
+#pragma unroll
+            for (unsigned i=0;i<8;++i) dot=__fmaf_rn(key[r][i],query[i],dot);
+            for (unsigned d=8;d;d/=2) dot=__fadd_rn(dot,__shfl_xor_sync(mask,dot,d,16));
+            bad[r]|=!isfinite(dot);total[r]=__fadd_rn(total[r],fmaxf(dot,0.0f));
+        }
     }
-    float result=full_div(total,11.31370830535888671875f);bad|=!isfinite(result);
-    unsigned mask=(t%32<16)?0x0000ffffu:0xffff0000u;
-    bool invalid=__any_sync(mask,bad);
-    if (!lane) {
-        if (invalid) atomicOr((unsigned*)a.row_status.data+row,LIE_QSA_DOT_NUMERIC);
-        else ((float*)a.scores.data)[(size_t)row*stride+b]=result;
+#pragma unroll
+    for (unsigned r=0;r<8;++r) {
+        float result=full_div(total[r],11.31370830535888671875f);bad[r]|=!isfinite(result);
+        bool invalid=__any_sync(mask,bad[r]);
+        if (!lane && b+r*8<complete) {
+            if (invalid) atomicOr((unsigned*)a.row_status.data+row,LIE_QSA_DOT_NUMERIC);
+            else ((float*)a.scores.data)[(size_t)row*stride+b+r*8]=result;
+        }
     }
 }
 }
@@ -94,7 +110,7 @@ static lie_status enqueue(const lie_cuda_qsa_score_args *a,const unsigned *upstr
     cudaStream_t stream=(cudaStream_t)a->stream;cudaError_t r=cudaMemsetAsync(a->pool_status.data,0,s.pool_status,stream);
     if (r==cudaSuccess) r=cudaMemsetAsync(a->row_status.data,0,s.row_status,stream);
     if (r==cudaSuccess) { pool<<<a->rows/4+2,32,0,stream>>>(*a,upstream);r=cudaGetLastError(); }
-    if (r==cudaSuccess) { scores<<<dim3(a->rows,(s.launch_blocks+7)/8),128,0,stream>>>(*a,s.blocks);r=cudaGetLastError(); }
+    if (r==cudaSuccess) { scores<<<dim3(a->rows,(s.launch_blocks+63)/64),128,0,stream>>>(*a,s.blocks);r=cudaGetLastError(); }
     if (r==cudaSuccess) return LIE_OK;
     if (e) std::snprintf(e->message,sizeof(e->message),"CUDA QSA scoring failed: %s; drain stream",cudaGetErrorString(r));return LIE_BACKEND_FAILED;
 }

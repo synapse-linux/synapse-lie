@@ -1,5 +1,10 @@
 # CUDA QSA pooling, scoring and selection
 
+The [current original-layout restoration](DGX-QSA-LAYOUT.md) uses64 score
+blocks per CTA with four warps and query reuse across eight register row groups.
+Scores remain byte-exact against the current original cubin through1M synthetic
+positions; all existing guards and caller-owned stream/state rules remain.
+
 The optional `lie_cuda_qsa` library implements the sparse indexer's pooling,
 scoring and selection behind C17 buffer contracts. It pools newly completed
 blocks, computes sparse-row scores, selects complete blocks and appends the

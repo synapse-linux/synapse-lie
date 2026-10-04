@@ -1,0 +1,58 @@
+{
+  "exit_code": 0,
+  "current_attention_sha256": "ab41744715725efb604a95be94c02ed5699e3dcb0148e5c1909ec8db1fa84692",
+  "historical_mit_scores": [
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/83a3df4992267f92/third_party/tensorfold-path/src/tensorfold/families/qwen4_exp/cuda/attention.py",
+      "sha256": "d42e396557397f29e110fe7705daf749d16531ab11f0a57f468e95a228a4a7ac",
+      "scores_ast_equal_current": true
+    }
+  ],
+  "original_scores": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton/YTPEI2NE3PM63BXE55ABKMJ5MUNRJUZXG4SN6VBCYWE4OY3635OQ/_scores.json": {
+      "sha256": "045c3b6fce0c564a3d62326758ce84dafbe06fbf0eb3b1afc9e0c50e2d1cf4c3",
+      "bytes": 1093
+    },
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton/YTPEI2NE3PM63BXE55ABKMJ5MUNRJUZXG4SN6VBCYWE4OY3635OQ/_scores.ptx": {
+      "sha256": "e4250aea51ef12708c47cc8f4d7ab0e0b6c525c362ce83961c6979a697148364",
+      "bytes": 72734
+    },
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton/YTPEI2NE3PM63BXE55ABKMJ5MUNRJUZXG4SN6VBCYWE4OY3635OQ/_scores.ttgir": {
+      "sha256": "fea1e36e82a5d2133056e0196e540bfac779bebfc72ce6f3d17d0be5c79b41a9",
+      "bytes": 22670
+    },
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton/YTPEI2NE3PM63BXE55ABKMJ5MUNRJUZXG4SN6VBCYWE4OY3635OQ/_scores.cubin": {
+      "sha256": "6319c27fd36505b2e82c4e314fffb389e742ca89a58e42e7e60b62006c417d6d",
+      "bytes": 69784
+    }
+  },
+  "metadata": {
+    "name": "_scores",
+    "num_warps": 4,
+    "num_ctas": 1,
+    "shared": 256
+  },
+  "layout": "[1,8]/[2,16]/[4,1],64x128",
+  "current_pool_candidates": [
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton/XQWZRTWQ7SBEEIUPRWYY5C7J6OIUDYDCDY3LBQND4P6SKFZSPSGQ/_pool.json",
+      "signature": "  tt.func public @_pool(%IKC: !tt.ptr<bf16> {tt.divisibility = 16 : i32} loc(\"IKC\"(#loc)), %POOLED: !tt.ptr<bf16> {tt.divisibility = 16 : i32} loc(\"POOLED\"(#loc)), %POS0: !tt.ptr<i32> {tt.divisibility = 16 : i32} loc(\"POS0\"(#loc)), %W: !tt.ptr<f32> {tt.divisibility = 16 : i32} loc(\"W\"(#loc)), %INV: !tt.ptr<f32> {tt.divisibility = 16 : i32} loc(\"INV\"(#loc)), %eps: f32 loc(\"eps\"(#loc)), %ROPE: !tt.ptr<i32> {tt.divisibility = 16 : i32} loc(\"ROPE\"(#loc)), %DELTA: !tt.ptr<i32> {tt.divisibility = 16 : i32} loc(\"DELTA\"(#loc)), %length: i32 loc(\"length\"(#loc))) attributes {noinline = false} {",
+      "metadata": {
+        "name": "_pool",
+        "num_warps": 1,
+        "shared": 0
+      },
+      "cubin": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton/XQWZRTWQ7SBEEIUPRWYY5C7J6OIUDYDCDY3LBQND4P6SKFZSPSGQ/_pool.cubin"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton/7Q3F6VGLYINFB52OZVCNKK4H4FJTQ34RAEVBRBAI6QG62KHGHBAA/_pool.json",
+      "signature": "  tt.func public @_pool(%IKC: !tt.ptr<bf16> {tt.divisibility = 16 : i32} loc(\"IKC\"(#loc)), %POOLED: !tt.ptr<bf16> {tt.divisibility = 16 : i32} loc(\"POOLED\"(#loc)), %POS0: !tt.ptr<i32> {tt.divisibility = 16 : i32} loc(\"POS0\"(#loc)), %W: !tt.ptr<f32> {tt.divisibility = 16 : i32} loc(\"W\"(#loc)), %INV: !tt.ptr<f32> {tt.divisibility = 16 : i32} loc(\"INV\"(#loc)), %eps: f32 loc(\"eps\"(#loc)), %R: i32 loc(\"R\"(#loc)), %ROPE: !tt.ptr<i32> {tt.divisibility = 16 : i32} loc(\"ROPE\"(#loc)), %DELTA: !tt.ptr<i32> {tt.divisibility = 16 : i32} loc(\"DELTA\"(#loc)), %length: i32 loc(\"length\"(#loc))) attributes {noinline = false} {",
+      "metadata": {
+        "name": "_pool",
+        "num_warps": 1,
+        "shared": 0
+      },
+      "cubin": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton/7Q3F6VGLYINFB52OZVCNKK4H4FJTQ34RAEVBRBAI6QG62KHGHBAA/_pool.cubin"
+    }
+  ]
+}

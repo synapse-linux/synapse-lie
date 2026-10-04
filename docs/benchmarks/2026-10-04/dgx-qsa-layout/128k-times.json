@@ -1,0 +1,30 @@
+{
+  "scope": "Serial native/original AR controls; uncontrollable filesystem/thermal history, no MTP comparison or established scheduler gain",
+  "quality_qualified": true,
+  "arms": {
+    "native": {
+      "values": [
+        {
+          "trial": 0,
+          "warmup": false,
+          "prefill_token_s": 1723.1759586379387,
+          "decode_token_s": 25.89813786684038
+        }
+      ],
+      "prefill_median_token_s": 1723.1759586379387,
+      "decode_median_token_s": 25.89813786684038
+    },
+    "original-v061": {
+      "values": [
+        {
+          "trial": 0,
+          "warmup": false,
+          "prefill_token_s": 2346.689927405564,
+          "decode_token_s": 31.135951170537368
+        }
+      ],
+      "prefill_median_token_s": 2346.689927405564,
+      "decode_median_token_s": 31.135951170537368
+    }
+  }
+}
