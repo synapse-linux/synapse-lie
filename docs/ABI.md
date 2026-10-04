@@ -1,5 +1,13 @@
 # Experimental transitional execution ABI 2
 
+The additive [original GDN tree/replay ABI1](DGX-GDN-TREE.md) exposes raw CUDA
+spans, opaque streams and immutable HOST descriptor arrays. It changes no
+existing executor/generation/state/metrics layout. The C17 validator checks
+loans and original launch geometry; the model owner must seal pointer/index
+tables and retain every host/device loan through completion or failure drain.
+This complete numerical body compiles for SM121, but remains model-unselected
+and GPU numerical/guard/graph qualification is open.
+
 The additive [host tree plan ABI1](DGX-TREE-PLAN.md) exposes generic int32
 schedule metadata and caller-owned workspace only. Refusals preserve entries,
 starts and info; immutable inputs and mutable used prefixes remain disjoint.

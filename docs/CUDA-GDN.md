@@ -1,5 +1,12 @@
 # CUDA DeltaNet and recurrent state
 
+The additive [original tree/replay path](DGX-GDN-TREE.md) imports the complete
+v0.6.1 numerical body with its own C17 ABI1 and prior accepted-row in-place
+folding. It passes source/host gates and native SM121 compilation, but remains
+model-unselected and GPU numerical/guard/graph qualification is open. Its state
+semantics differ from the older candidate-bank primitive described below;
+the older tolerance-based synthetic campaign does not qualify the new path.
+
 The [selected complete-model decode observations](DGX-DECODE-FRONTIER.md) now
 compare committed input frontiers across the native immediate commit and
 v0.6.1 delayed accepted-row fold. Observed first/second linear-layer states

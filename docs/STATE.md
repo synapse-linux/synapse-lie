@@ -1,5 +1,14 @@
 # C17 prefix state and RAM cache
 
+The prepared [original GDN tree/replay numerical entry](DGX-GDN-TREE.md)
+preserves delayed folding: previous accepted rows mutate committed states
+before the current window; current tree states remain pending unless a chain
+explicitly saves a final. Failure drain is not rollback of those in-place
+updates. Immutable tables/host descriptors and exclusive mutable states remain
+loaned through retirement. Original accepted-row banks, publication and model
+integration are still open; compilation/CPU fixtures do not qualify this state
+path or extend preceding128K equivalent-frontier evidence to its last pending row.
+
 The prepared [host tree planner](DGX-TREE-PLAN.md) produces visiting/slot metadata
 only. It owns no recurrent/cache state and commits no prefix. All parent loans
 remain immutable through planning; future GPU plans/pointer tables and pending

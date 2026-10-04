@@ -1,5 +1,31 @@
 # Isolated OpenAI reactive API increment
 
+## Complete original GDN tree/replay body imported and built; GPU parity open — 2026-10-05
+
+The entire pinned `gdn.cu` numerical body, including tree/chain and multi-layer
+replay, is imported with only separate immutable early-guard instantiations.
+Byte comparison after guard removal, all six original dispatch choices, replay
+R8/warp4 and `--fmad=false` pass. Additive C17 ABI1 checks metadata, loans,
+signed-int stride intermediates and mutable aliases without CPU forward,
+allocation, thread or completion wait. Host sealing and original pending-state
+publication remain model-owner obligations, not implemented claims.
+
+Five focused CTests pass on GCC Debug, Clang Release and ASan/UBSan, including297
+geometries/153 refusals and six source-corruption counterexamples. C++ header
+compilation passes. Fresh dedicated .158 admission under the persistent lease
+builds/links all SM121 candidate kernels and passes ordinary/ASan-UBSan-LSan C17
+fixtures: three arms/controller0. Five candidate artifacts are bound; original849,
+preceding437 sources/nine artifacts and reference STOP/configuration remain
+unchanged. Postflight GPU free and terminal supervisor status pass; all15 local
+metadata/log records verify. Initial import exit1 remains preserved.
+
+No numerical GPU/model test, model selection, new throughput result, tuning,
+installation, `.157`/DS4 change or publication occurs. Original front/back/
+prefill/multi attention, owner tables/banks/pending publication, batching/context
+growth and graph selection remain open. Last original pending recurrent state
+is still outside preceding128K proof; complete conversion remains active.
+[Contracts, exact scope and source-bound receipts](DGX-GDN-TREE.md).
+
 ## DeepGEMM source assessment complete; no executor change — 2026-10-05
 
 Public upstream reads freeze main `057ca5964aae0879ff2e0eb71ee05a3cb0ba3df7` and

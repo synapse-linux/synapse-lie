@@ -1,5 +1,12 @@
 # synapse-lie — Local Inference Engine
 
+The [complete original GDN tree/replay numerical body](docs/DGX-GDN-TREE.md)
+is now callable through an additive C17 contract and compiles for SM121 on
+dedicated .158. Five focused CTests pass with GCC, Clang and ASan/UBSan; the
+ARM64 ordinary/ASan-UBSan-LSan fixtures also pass. The model does not select
+this path yet: GPU numerical/guard/graph comparison and original pending-state
+ownership integration remain open. No new performance acceptance follows.
+
 The [DeepGEMM source assessment for DGX Spark](docs/DGX-DEEPGEMM.md) identifies
 dedicated SM12x GEMMs in the pinned development branch, with BF16 prefill/MoE
 experiments as possible follow-up work. The current affine INT4 checkpoint is

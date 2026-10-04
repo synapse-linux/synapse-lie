@@ -1,5 +1,23 @@
 # DS4 / synapse-lie coordination
 
+## Original GDN tree/replay candidate build retired; numerical GPU gate open — 2026-10-05
+
+Dedicated .158 freshly acquires original persistent lease device66306/inode35395086
+for `native-gdn-tree-build-r1`, source capsule5d28654e6f10704b. Complete SM121
+compilation/link and ordinary/ASan-UBSan-LSan C17 fixtures finish three arms/
+controller0. This is build/host preparation only, not numerical GPU or model
+qualification. Five candidate artifacts remain under the private build path;
+no production runtime selection changes.
+
+All seven capsule/original849/preceding437 sources and nine qualified artifacts
+verify before/after admission. Reference STOP/full configuration and GPU-free
+postflight pass. Subsequent status confirms supervisor3318353 absent and all
+three arms terminal;15 collected metadata/log records verify locally. The same
+persistent lease is released, never replaced. No `.157`/DS4 action, foreign
+signal, install, tuning, reference restart, model read/conversion/hash or
+publication occurs. GPU numerics, sealing/pending owner integration and full
+model requalification remain open. [Source-bound preparation](DGX-GDN-TREE.md).
+
 ## Deferred-flow128K phase retired; GPU/lease free — 2026-10-04
 
 Model capsuledf3280a357141f89 completes observer/native/current-original arms0
