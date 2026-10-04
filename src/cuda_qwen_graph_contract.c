@@ -174,6 +174,10 @@ lie_status lie_cuda_qwen_graph_plan(const lie_qwen_model_weights *host,const lie
         }
         b.rows=head_rows;b.arena.used=0;lie_cuda_head_args a;TRY(lie_qwen_graph_head(&b,NULL,&a,e));if(b.arena.used>z.working_bytes)z.working_bytes=b.arena.used;
     }
+    if(o->max_rows>16) {
+        uint64_t preparation=lie_cuda_hc_write_norm_scratch_bytes();
+        if(preparation>z.working_bytes)z.working_bytes=preparation;
+    }
     if(o->max_rows>=512 && c->hidden==2560 && c->hc_streams==4 && c->hc_lowrank==320) {
         uint64_t preparation=lie_cuda_hc_upmix_scratch_bytes();
         if(preparation>z.working_bytes)z.working_bytes=preparation;

@@ -1,5 +1,15 @@
 # Provenance and dependency boundaries
 
+The [HC writeback/normalization candidate](../docs/DGX-HC-WRITE-NORM.md)
+translates `qwen4_exp/cuda/hc_fused.py` and the private seed1927/modes0..4
+check in `hc_check.py`, from TensorFold v0.6.1 at
+17c73e189f5e6a5304cda7ea37f086f9c49b4788. Its CUDA operator and C17 private
+check carry `MIT AND Apache-2.0` and preserve upstream LICENSE/NOTICE references.
+New checked contracts, model-owner wiring and CPU fixtures are first-party MIT.
+The unchanged first-party CUDA byte comparator is now a shared static target.
+No upstream source is edited. This candidate has local contract/lifetime
+coverage only; original-device and model-byte qualification remain pending.
+
 The [C17 HC prompt integration](../docs/DGX-HC-PROMPT.md) translates
 the private seed2639/original rows17/32 self-check from v0.6.1 `hc_check.py` at
 17c73e189f5e6a5304cda7ea37f086f9c49b4788. `src/cuda_hc_selfcheck.c` carries

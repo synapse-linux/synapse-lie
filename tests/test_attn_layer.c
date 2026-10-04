@@ -18,6 +18,12 @@ lie_status lie_cuda_hc_prompt_guard_enqueue(const lie_cuda_hc_args *a,const lie_
     assert(lie_cuda_hc_prompt_validate(a,p,g,e)==LIE_OK);
     return lie_cuda_hc_guard_enqueue(a,g,e);
 }
+lie_status lie_cuda_hc_prompt_block_guard_enqueue(const lie_cuda_hc_writeback_args *w,const lie_cuda_hc_args *a,
+    const lie_cuda_hc_prompt_profile *p,uint32_t qualified,lie_cuda_span guard,lie_error *e) {
+    assert(qualified==1 && lie_cuda_hc_prompt_block_validate(w,a,p,qualified,guard,e)==LIE_OK);
+    lie_status r=lie_cuda_hc_writeback_guard_enqueue(w,guard,e);
+    return r==LIE_OK?lie_cuda_hc_prompt_guard_enqueue(a,p,guard,e):r;
+}
 static uintptr_t address=0x10000;
 static lie_cuda_span fake(size_t bytes) { if(!bytes)return (lie_cuda_span){0};uintptr_t at=address;address+=(bytes+255)/256*256+256;return (lie_cuda_span){(void*)at,bytes}; }
 int main(void) {
@@ -47,6 +53,9 @@ int main(void) {
     for(unsigned i=0;i<2;++i)profiles[i]=(lie_cuda_hc_prompt_profile){1,sizeof(profiles[i]),1,fake(1638400),fake(204800),fake(204800)};
     calls=fail_at=0;assert(lie_cuda_attn_layer_prompt_guard_enqueue(&a,profiles,guard,&e)==LIE_OK && calls==9);
     for(unsigned stop=1;stop<=9;++stop) { calls=0;fail_at=stop;assert(lie_cuda_attn_layer_prompt_guard_enqueue(&a,profiles,guard,&e)==LIE_BACKEND_FAILED && calls==stop); }
+    calls=fail_at=0;assert(lie_cuda_attn_layer_write_norm_prompt_guard_enqueue(&a,profiles,1,guard,&e)==LIE_OK && calls==9);
+    for(unsigned stop=1;stop<=9;++stop) { calls=0;fail_at=stop;assert(lie_cuda_attn_layer_write_norm_prompt_guard_enqueue(&a,profiles,1,guard,&e)==LIE_BACKEND_FAILED && calls==stop); }
+    calls=fail_at=0;assert(lie_cuda_attn_layer_write_norm_prompt_guard_enqueue(&a,profiles,2,guard,&e)==LIE_INVALID && !calls);
     fail_at=0;lie_cuda_span *spans[96];lie_test_attn_layer_spans(&a,spans);
     for(unsigned which=0;which<2;++which)for(unsigned i=0;i<96;++i)if(spans[i]->bytes) {
         lie_cuda_hc_prompt_profile bad[2]={profiles[0],profiles[1]};bad[which].words.data=spans[i]->data;calls=0;

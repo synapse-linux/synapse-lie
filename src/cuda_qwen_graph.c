@@ -9,6 +9,7 @@ struct lie_cuda_qwen_graph {
     lie_cuda_qwen_weights *weights;const lie_qwen_model_weights *host;const lie_qwen_mlx_config *c;
     lie_cuda_qwen_graph_options options;lie_cuda_qwen_graph_sizes sizes;
     lie_cuda_qwen_graph_hc_status hc_status;cudaStream_t preparation_stream;
+    lie_cuda_hc_write_norm_qualification write_norm;uint64_t write_norm_submissions;
     void *arena;lie_cuda_span h[2],pss,flags[2],logits,working;
     lie_cuda_gdn_launch gdn_launch;lie_cuda_expert_launch expert_launch;
     lie_cuda_qwen_state *state;lie_cuda_qwen_state_ticket ticket;lie_cuda_qwen_state_view view;
@@ -50,7 +51,7 @@ static lie_status retire_preparation(lie_cuda_qwen_graph *g,lie_error *e) {
     g->preparation_stream=NULL;return LIE_OK;
 }
 static lie_status prepare_hc(lie_cuda_qwen_graph *g,lie_error *e) {
-    if(g->options.max_rows<512 || g->c->hidden!=2560 || g->c->hc_streams!=4 || g->c->hc_lowrank!=320)return LIE_OK;
+    if(g->options.max_rows<=16)return LIE_OK;
     int major,minor,sms=0,threads=0;lie_status s;
 #define ATTRIBUTE(out,kind) do { s=cuda_result(g,cudaDeviceGetAttribute(&(out),(kind),g->device),e);if(s!=LIE_OK)return s; } while(0)
     ATTRIBUTE(major,cudaDevAttrComputeCapabilityMajor);ATTRIBUTE(minor,cudaDevAttrComputeCapabilityMinor);
@@ -59,14 +60,23 @@ static lie_status prepare_hc(lie_cuda_qwen_graph *g,lie_error *e) {
         s=cuda_result(g,cudaStreamCreateWithFlags(&g->preparation_stream,cudaStreamNonBlocking),e);if(s!=LIE_OK)return s;
     }
 #undef ATTRIBUTE
-    s=lie_cuda_hc_upmix_prepare(g->device,major,minor,(uint32_t)sms,(uint32_t)threads,g->preparation_stream,g->working,&g->hc_status.upmix,e);
+    s=lie_cuda_hc_write_norm_prepare(g->device,major,minor,(uint32_t)sms,(uint32_t)threads,g->preparation_stream,g->working,&g->write_norm,e);
     if(s!=LIE_OK)return s;
+    if(g->options.max_rows>=512 && g->c->hidden==2560 && g->c->hc_streams==4 && g->c->hc_lowrank==320) {
+        s=lie_cuda_hc_upmix_prepare(g->device,major,minor,(uint32_t)sms,(uint32_t)threads,g->preparation_stream,g->working,&g->hc_status.upmix,e);
+        if(s!=LIE_OK)return s;
+    }
     return retire_preparation(g,e);
 }
 lie_status lie_cuda_qwen_graph_hc_snapshot(lie_cuda_qwen_graph *g,lie_cuda_qwen_graph_hc_status *out,lie_error *e) {
     lie_status s=check(g,1,e);if(s!=LIE_OK)return s;
     if(!out)return fail(e,LIE_INVALID,"Missing graph HC observation destination");
     *out=g->hc_status;return LIE_OK;
+}
+lie_status lie_cuda_qwen_graph_write_norm_snapshot(lie_cuda_qwen_graph *g,lie_cuda_hc_write_norm_qualification *q,uint64_t *count,lie_error *e) {
+    lie_status s=check(g,1,e);if(s!=LIE_OK)return s;
+    if(!q || !count)return fail(e,LIE_INVALID,"Missing write/norm observation destination");
+    *q=g->write_norm;*count=g->write_norm_submissions;return LIE_OK;
 }
 static lie_cuda_hc_prompt_profile prompt_profile(lie_cuda_qwen_graph *g,const lie_cuda_hc_args *a,const lie_cuda_qwen_hc_weights *w) {
     lie_cuda_hc_prompt_profile p={.abi_version=1,.struct_bytes=sizeof(p)};
@@ -150,11 +160,17 @@ lie_status lie_cuda_qwen_graph_step(lie_cuda_qwen_graph *g,const void *host,size
         if(g->c->layer_types[g->layer]==LIE_QWEN_LINEAR) {
             lie_cuda_linear_layer_args a;r=lie_qwen_graph_linear(&b,g->layer,w,&a,e);if(r!=LIE_OK)goto failed;
             profiles[0]=prompt_profile(g,&a.attention_hc,&w->hc[0]);profiles[1]=prompt_profile(g,&a.mlp_hc,&w->hc[1]);
-            r=profiles[0].upmix?lie_cuda_linear_layer_prompt_guard_enqueue(&a,profiles,b.upstream,e):lie_cuda_linear_layer_guard_enqueue(&a,b.upstream,e);
+            int fused=g->write_norm.passed && lie_cuda_hc_write_norm_prompt_eligible(&a.attention_hc);
+            r=fused?lie_cuda_linear_layer_write_norm_prompt_guard_enqueue(&a,profiles,1,b.upstream,e):
+                profiles[0].upmix?lie_cuda_linear_layer_prompt_guard_enqueue(&a,profiles,b.upstream,e):lie_cuda_linear_layer_guard_enqueue(&a,b.upstream,e);
+            if(r==LIE_OK && fused)g->write_norm_submissions+=2;
         } else {
             lie_cuda_attn_layer_args a;r=lie_qwen_graph_attention(&b,g->layer,w,&a,e);if(r!=LIE_OK)goto failed;
             profiles[0]=prompt_profile(g,&a.attention_hc,&w->hc[0]);profiles[1]=prompt_profile(g,&a.mlp_hc,&w->hc[1]);
-            r=profiles[0].upmix?lie_cuda_attn_layer_prompt_guard_enqueue(&a,profiles,b.upstream,e):lie_cuda_attn_layer_guard_enqueue(&a,b.upstream,e);
+            int fused=g->write_norm.passed && lie_cuda_hc_write_norm_prompt_eligible(&a.attention_hc);
+            r=fused?lie_cuda_attn_layer_write_norm_prompt_guard_enqueue(&a,profiles,1,b.upstream,e):
+                profiles[0].upmix?lie_cuda_attn_layer_prompt_guard_enqueue(&a,profiles,b.upstream,e):lie_cuda_attn_layer_guard_enqueue(&a,b.upstream,e);
+            if(r==LIE_OK && fused)g->write_norm_submissions+=2;
         }
         if(r==LIE_OK)g->hc_status.upmix_submissions+=profiles[0].upmix+profiles[1].upmix;
         if(r!=LIE_OK)goto failed;

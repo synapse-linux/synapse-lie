@@ -42,6 +42,36 @@ lie_status lie_cuda_hc_prompt_validate(const lie_cuda_hc_args *a,const lie_cuda_
     }
     return LIE_OK;
 }
+int lie_cuda_hc_write_norm_prompt_eligible(const lie_cuda_hc_args *a) { return a && a->prefill==1 && a->rows>16; }
+lie_status lie_cuda_hc_prompt_block_validate(const lie_cuda_hc_writeback_args *w,const lie_cuda_hc_args *a,
+    const lie_cuda_hc_prompt_profile *p,uint32_t qualified,lie_cuda_span guard,lie_error *e) {
+    if(!w || qualified>1)return bad(e,"Invalid HC prompt write/norm policy");
+    lie_status r=lie_cuda_hc_prompt_validate(a,p,guard,e);if(r!=LIE_OK)return r;
+    lie_cuda_hc_writeback_args released=*w;if(released.mode==4)released.mode=3;
+    lie_cuda_hc_writeback_sizes z;r=lie_cuda_hc_writeback_validate(&released,&z,e);if(r!=LIE_OK)return r;
+    if(w->rows!=a->rows || w->dims!=a->dims || w->streams!=a->streams || w->stream!=a->stream ||
+       w->hout.data!=a->buffers[LIE_HC_H].data || w->pss.data!=a->buffers[LIE_HC_PSS].data ||
+       (qualified && !lie_cuda_hc_write_norm_prompt_eligible(a)))return bad(e,"Disconnected/ineligible HC prompt write/norm");
+    lie_cuda_hc_write_norm_args f={.abi_version=1,.struct_bytes=sizeof(f),.writeback=*w,.epsilon=a->epsilon,
+        .scale=a->buffers[LIE_HC_SCALE],.normed=a->buffers[LIE_HC_NORMED],.sums=a->buffers[LIE_HC_NORM_SUMS]};
+    r=lie_cuda_hc_write_norm_validate(&f,guard,e);if(r!=LIE_OK)return r;
+    lie_cuda_hc_sizes hs;lie_cuda_hc_layout(a,&hs,e);
+    const lie_cuda_span extra[]={w->h,w->branch,w->inject,w->y,w->weights};
+    const uint64_t n[]={z.h,z.branch,z.inject,z.y,z.weights};
+    lie_cuda_span tiled[3];uint64_t bytes[3];r=lie_cuda_hc_prompt_spans(a,p,tiled,bytes,e);if(r!=LIE_OK)return r;
+    for(unsigned i=0;i<5;++i)if(n[i]) {
+        uintptr_t q=(uintptr_t)extra[i].data;
+        for(unsigned j=0;j<LIE_HC_BUFFER_COUNT;++j) {
+            if(i==0 && j==LIE_HC_H && extra[i].data==a->buffers[j].data)continue;
+            uintptr_t v=(uintptr_t)a->buffers[j].data;
+            if(hs.bytes[j] && q<v+hs.bytes[j] && v<q+n[i])return bad(e,"HC prompt writeback overlaps readout loan");
+        }
+        for(unsigned j=0;j<3;++j) { uintptr_t v=(uintptr_t)tiled[j].data;
+            if(bytes[j] && q<v+bytes[j] && v<q+n[i])return bad(e,"HC prompt writeback overlaps tiled loan");
+        }
+    }
+    return LIE_OK;
+}
 /* Maximum private original self-check loans, each aligned to sixteen bytes.
  * Kept in the pure C17 planner so preparation peak is admitted by graph_plan. */
 uint64_t lie_cuda_hc_upmix_scratch_bytes(void) {

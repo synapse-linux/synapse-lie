@@ -8,6 +8,12 @@ static unsigned calls,fail_at,expert_prefill;lie_status lie_cuda_hc_prompt_guard
     assert(lie_cuda_hc_prompt_validate(a,p,g,e)==LIE_OK);
     return lie_cuda_hc_guard_enqueue(a,g,e);
 }
+lie_status lie_cuda_hc_prompt_block_guard_enqueue(const lie_cuda_hc_writeback_args *w,const lie_cuda_hc_args *a,
+    const lie_cuda_hc_prompt_profile *p,uint32_t qualified,lie_cuda_span guard,lie_error *e) {
+    assert(qualified==1 && lie_cuda_hc_prompt_block_validate(w,a,p,qualified,guard,e)==LIE_OK);
+    lie_status r=lie_cuda_hc_writeback_guard_enqueue(w,guard,e);
+    return r==LIE_OK?lie_cuda_hc_prompt_guard_enqueue(a,p,guard,e):r;
+}
 static uintptr_t address;
 static lie_status step(unsigned n) { assert(++calls==n);return calls==fail_at?LIE_BACKEND_FAILED:LIE_OK; }
 lie_status lie_cuda_gdn_device(const lie_cuda_gdn_args *a,lie_error *e) { (void)a;(void)e;return step(1); }
@@ -65,6 +71,12 @@ int main(void) {
         }
         calls=fail_at=0;assert(lie_cuda_linear_layer_prompt_guard_enqueue(&a,profiles,guard,&e)==LIE_OK && calls==9);
         for(unsigned n=1;n<=9;++n) { calls=0;fail_at=n;assert(lie_cuda_linear_layer_prompt_guard_enqueue(&a,profiles,guard,&e)==LIE_BACKEND_FAILED && calls==n); }
+        calls=fail_at=0;
+        if(mode) {
+            assert(lie_cuda_linear_layer_write_norm_prompt_guard_enqueue(&a,profiles,1,guard,&e)==LIE_OK && calls==9);
+            for(unsigned stop=1;stop<=9;++stop) { calls=0;fail_at=stop;assert(lie_cuda_linear_layer_write_norm_prompt_guard_enqueue(&a,profiles,1,guard,&e)==LIE_BACKEND_FAILED && calls==stop); }
+        } else assert(lie_cuda_linear_layer_write_norm_prompt_guard_enqueue(&a,profiles,1,guard,&e)==LIE_INVALID && calls==1);
+        calls=fail_at=0;assert(lie_cuda_linear_layer_write_norm_prompt_guard_enqueue(&a,profiles,2,guard,&e)==LIE_INVALID && !calls);
         fail_at=0;
         if(profiles[0].upmix) {
             lie_cuda_hc_prompt_profile bad[2]={profiles[0],profiles[1]};

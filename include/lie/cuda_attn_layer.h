@@ -43,6 +43,9 @@ lie_status lie_cuda_attn_layer_guard_enqueue(const lie_cuda_attn_layer_args *,li
  * allocation, thread, state publication or guard reset. NULL retains old APIs. */
 lie_status lie_cuda_attn_layer_prompt_guard_validate(const lie_cuda_attn_layer_args *,const lie_cuda_hc_prompt_profile [2],lie_cuda_span,lie_error *);
 lie_status lie_cuda_attn_layer_prompt_guard_enqueue(const lie_cuda_attn_layer_args *,const lie_cuda_hc_prompt_profile [2],lie_cuda_span,lie_error *);
+/* Independent owner-qualified write/norm selection for both HC blocks.
+ * Existing prompt/guard APIs retain released writeback/normalization. */
+lie_status lie_cuda_attn_layer_write_norm_prompt_guard_enqueue(const lie_cuda_attn_layer_args *,const lie_cuda_hc_prompt_profile [2],uint32_t,lie_cuda_span,lie_error *);
 #ifdef __cplusplus
 }
 #endif

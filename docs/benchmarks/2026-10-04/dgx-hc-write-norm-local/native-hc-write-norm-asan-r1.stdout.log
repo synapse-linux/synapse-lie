@@ -1,0 +1,31 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-asan-r1
+      Start  1: reactive-round-cpu
+ 1/13 Test  #1: reactive-round-cpu ...............   Passed    0.00 sec
+      Start  2: reactive-flow
+ 2/13 Test  #2: reactive-flow ....................   Passed    0.01 sec
+      Start  6: reactive-generation-cpu
+ 3/13 Test  #6: reactive-generation-cpu ..........   Passed    0.01 sec
+      Start 10: qwen-graph-owner-cpu
+ 4/13 Test #10: qwen-graph-owner-cpu .............   Passed    0.05 sec
+      Start 19: model-io-contract-cpu
+ 5/13 Test #19: model-io-contract-cpu ............   Passed    0.01 sec
+      Start 21: attn-layer-contract-cpu
+ 6/13 Test #21: attn-layer-contract-cpu ..........   Passed    2.39 sec
+      Start 28: linear-layer-contract-cpu
+ 7/13 Test #28: linear-layer-contract-cpu ........   Passed    0.04 sec
+      Start 32: hc-prompt-contract-cpu
+ 8/13 Test #32: hc-prompt-contract-cpu ...........   Passed    0.00 sec
+      Start 33: hc-selfcheck-owner-cpu
+ 9/13 Test #33: hc-selfcheck-owner-cpu ...........   Passed    0.01 sec
+      Start 34: hc-write-norm-contract-cpu
+10/13 Test #34: hc-write-norm-contract-cpu .......   Passed    0.01 sec
+      Start 35: hc-write-norm-owner-cpu
+11/13 Test #35: hc-write-norm-owner-cpu ..........   Passed    0.00 sec
+      Start 36: hc-prefill-upmix-contract-cpu
+12/13 Test #36: hc-prefill-upmix-contract-cpu ....   Passed    0.00 sec
+      Start 37: hc-check-rng-contract-cpu
+13/13 Test #37: hc-check-rng-contract-cpu ........   Passed    0.00 sec
+
+100% tests passed out of 13
+
+Total Test time (real) =   2.54 sec

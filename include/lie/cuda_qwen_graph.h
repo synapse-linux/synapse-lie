@@ -36,6 +36,9 @@ lie_status lie_cuda_qwen_graph_create(lie_cuda_qwen_weights *,const lie_cuda_qwe
  * or measured speedup. Preparation failure decisions disclose fallback. */
 typedef struct { lie_cuda_hc_upmix_qualification upmix;uint64_t upmix_submissions; } lie_cuda_qwen_graph_hc_status;
 lie_status lie_cuda_qwen_graph_hc_snapshot(lie_cuda_qwen_graph *,lie_cuda_qwen_graph_hc_status *,lie_error *);
+/* Additive write/norm observation; existing upmix status layout is unchanged.
+ * Counter covers the HC selections in successfully submitted decoder layers. */
+lie_status lie_cuda_qwen_graph_write_norm_snapshot(lie_cuda_qwen_graph *,lie_cuda_hc_write_norm_qualification *,uint64_t *,lie_error *);
 /* Attach one ACTIVE state transaction, retaining an external state hold.
  * State geometry/capacity/KV must match. Text RoPE only; mode0 decode/mode1 PP.
  * head selects all/last/no vocabulary rows. NONE is valid only for PP; it

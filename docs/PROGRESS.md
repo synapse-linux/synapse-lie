@@ -1,5 +1,30 @@
 # Isolated OpenAI reactive API increment
 
+## HC writeback/normalization candidate: local contracts — 2026-10-04
+
+The complete original fused operator's five modes are translated in a new CUDA
+candidate, with additive C17 checked loans and private seed1927 preparation.
+Prefill rows>16 selects this path after a successful private check, independently
+of upmix. Linear/attention model compositions skip repeated normalization when
+selected; model-head behavior stays on the original separate readout path.
+Startup borrows the admitted arena and temporary stream; inference adds no host
+wait, allocation, thread or publication. Pending-branch/in-place stream reuse
+remains separate conversion work.
+
+Thirteen focused CPU fixtures pass Debug and ASan/UBSan. The private helper
+covers59 operation failure boundaries, all five modes, released/fatal fallback,
+delayed DMA isolation and four concurrent first callers. Contract fixtures cover
+120 mode/shape/in-place cases. CPU fixtures execute no numerical model forward;
+LeakSanitizer is explicitly off locally under ptrace. Initial configuration and
+build failures, followed by two incorrect fixture expectations for permitted
+H/HOUT aliasing and aligned address overflow, retain their actual exit codes.
+
+No remote build, GPU test or new performance measurement is established for this
+candidate. Checkpoint1fad07c remains the latest qualified GPU snapshot; its source
+audit cannot qualify these changed sources. All five execution groups and final
+large-context/output/concurrency/quality/performance acceptance remain open.
+[Candidate contracts and local records](DGX-HC-WRITE-NORM.md).
+
 ## Activated C17 HC prompt integration — 2026-10-04
 
 Original geometry/capability selection, private preparation and released fallback

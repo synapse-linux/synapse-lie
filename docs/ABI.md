@@ -658,6 +658,23 @@ unchanged. [Exact qualification scope](DGX-PREFILL-UPMIX.md).
 
 ## HC prompt integration
 
+The [writeback/normalization candidate](DGX-HC-WRITE-NORM.md) adds
+`cuda_hc_write_norm.h` ABI1 and explicit prompt composition entry points.
+Existing HC/writeback/layer/profile layouts remain unchanged. The new contract
+accepts modes0..4, normalizing mode4 to mode3 only inside the released fallback;
+the old writeback ABI still rejects mode4. Exact H/HOUT aliasing or disjoint
+loans are allowed; every other consumed loan and immutable guard is disjoint.
+Mode0 copies a disjoint HOUT for the immutable-input owner.
+
+Private preparation retains one independent per-device decision. Its admitted
+scratch shares the startup arena, retains no GPU/model/stream loans and caches
+released fallback after a drained error or mismatch. Undrained failure is fatal
+and preserves retirement ownership. A separate graph snapshot reports the
+decision and two write/norm submissions per successfully submitted eligible
+layer; these are enqueues, not completed device work. Existing upmix snapshot
+layout and selection remain independent. Only local CPU contract/lifetime
+tests qualify this increment; its numerical/GPU gates remain open.
+
 `cuda_hc_prompt.h` adds an explicit ABI1 profile without changing previous HC,
 linear/attention/head argument layouts. Active eligible prompt profiles borrow
 three disjoint tiled group32 UP weight planes and may omit the UP intermediate.

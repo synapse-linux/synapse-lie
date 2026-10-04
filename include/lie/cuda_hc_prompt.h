@@ -2,6 +2,7 @@
 #ifndef LIE_CUDA_HC_PROMPT_H
 #define LIE_CUDA_HC_PROMPT_H
 #include "lie/cuda_hc.h"
+#include "lie/cuda_hc_write_norm.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -19,6 +20,16 @@ typedef struct {
 int lie_cuda_hc_prompt_eligible(const lie_cuda_hc_args *);
 lie_status lie_cuda_hc_prompt_validate(const lie_cuda_hc_args *,const lie_cuda_hc_prompt_profile *,lie_cuda_span,lie_error *);
 lie_status lie_cuda_hc_prompt_guard_enqueue(const lie_cuda_hc_args *,const lie_cuda_hc_prompt_profile *,lie_cuda_span,lie_error *);
+/* Additive writeback+readout entry. qualified_write_norm=1 is an explicit
+ * owner-qualified original prefill policy, rows>16. H/PSS destinations must
+ * connect to the HC, with common geometry/stream. Normalization is consumed
+ * once; qualified upmix selection is independent. Zero retains both released
+ * entries. Full topology is validated before the first launch. */
+int lie_cuda_hc_write_norm_prompt_eligible(const lie_cuda_hc_args *);
+lie_status lie_cuda_hc_prompt_block_validate(const lie_cuda_hc_writeback_args *,const lie_cuda_hc_args *,
+    const lie_cuda_hc_prompt_profile *,uint32_t,lie_cuda_span,lie_error *);
+lie_status lie_cuda_hc_prompt_block_guard_enqueue(const lie_cuda_hc_writeback_args *,const lie_cuda_hc_args *,
+    const lie_cuda_hc_prompt_profile *,uint32_t,lie_cuda_span,lie_error *);
 /* C17 composition validators append these three unique tiled loans to their
  * complete canonical span topology, before any launch. No payload access. */
 lie_status lie_cuda_hc_prompt_spans(const lie_cuda_hc_args *,const lie_cuda_hc_prompt_profile *,lie_cuda_span [3],uint64_t [3],lie_error *);

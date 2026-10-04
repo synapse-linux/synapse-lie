@@ -1,5 +1,11 @@
 # synapse-lie — Local Inference Engine
 
+The [HC writeback/normalization conversion candidate](docs/DGX-HC-WRITE-NORM.md)
+now connects the original five modes, private preparation, independent fallback
+and C17 model dispatch. Thirteen focused CPU tests pass both Debug and
+ASan/UBSan. This candidate has not been CUDA-built or model-qualified; the GPU
+results below belong to the preceding checkpoint, not these changed sources.
+
 The [C17 HC prompt integration](docs/DGX-HC-PROMPT.md) now passes a fresh CUDA
 build, original-input device self-check, host/CUDA sanitizer controls and an
 activated128K model comparison. All548 observed state/logit fields and256 output

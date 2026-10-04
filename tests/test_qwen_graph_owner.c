@@ -56,9 +56,9 @@ cudaError_t cudaMemcpyAsync(void *d,const void *s,size_t n,int kind,cudaStream_t
 cudaError_t cudaStreamSynchronize(cudaStream_t stream) { assert(stream==state.stream || (private_streams && stream==private_stream));if(fault())return cudaErrorUnknown;if(pending.bytes)memcpy(pending.dst,pending.src,pending.bytes);pending.bytes=0;return cudaSuccess; }
 /* Only the explicit preparation-ownership fixture permits these operations. */
 cudaError_t cudaDeviceGetAttribute(int *out,int attr,int dev) {
-    assert(preparation_fixture && dev==device);if(fault())return cudaErrorUnknown;
-    if(attr==cudaDevAttrComputeCapabilityMajor)*out=12;
-    else if(attr==cudaDevAttrComputeCapabilityMinor)*out=1;
+    assert(dev==device);if(fault())return cudaErrorUnknown;
+    if(attr==cudaDevAttrComputeCapabilityMajor)*out=preparation_fixture?12:11;
+    else if(attr==cudaDevAttrComputeCapabilityMinor)*out=preparation_fixture?1:0;
     else if(attr==cudaDevAttrMultiProcessorCount)*out=48;
     else { assert(attr==cudaDevAttrMaxThreadsPerMultiProcessor);*out=1536; }
     return cudaSuccess;
@@ -72,6 +72,14 @@ cudaError_t cudaStreamDestroy(cudaStream_t stream) {
     assert(preparation_fixture && private_streams==1 && stream==private_stream && !pending.bytes);
     if(fault())return cudaErrorUnknown;
     --private_streams;return cudaSuccess;
+}
+lie_status lie_cuda_hc_write_norm_prepare(int dev,int major,int minor,uint32_t sms,uint32_t threads,void *stream,lie_cuda_span scratch,lie_cuda_hc_write_norm_qualification *q,lie_error *e) {
+    (void)e;assert(dev==device && scratch.bytes>=lie_cuda_hc_write_norm_scratch_bytes());
+    if(fault())return LIE_BACKEND_FAILED;
+    *q=(lie_cuda_hc_write_norm_qualification){0};
+    if(preparation_fixture) { assert(major==12 && minor==1 && sms==48 && threads==1536 && stream==private_stream && private_streams==1);++prepare_calls;q->passed=q->checked=1; }
+    else assert(major==11 && !minor && !sms && !threads && !stream);
+    return LIE_OK;
 }
 lie_status lie_cuda_hc_upmix_prepare(int dev,int major,int minor,uint32_t sms,uint32_t threads,void *stream,lie_cuda_span scratch,lie_cuda_hc_upmix_qualification *q,lie_error *e) {
     (void)e;assert(preparation_fixture && dev==device && major==12 && minor==1 && sms==48 && threads==1536 && stream==private_stream && private_streams==1);
@@ -104,6 +112,8 @@ lie_status lie_cuda_ple_prefix_enqueue(const lie_cuda_ple_args *a,uint32_t keep,
 lie_status lie_cuda_head_enqueue(const lie_cuda_head_args *a,lie_error *e) { ++heads;return operation(lie_cuda_head_validate(a,e)); }
 lie_status lie_cuda_linear_layer_prompt_guard_enqueue(const lie_cuda_linear_layer_args *a,const lie_cuda_hc_prompt_profile p[2],lie_cuda_span g,lie_error *e) { (void)a;(void)p;(void)g;(void)e;assert(0);return LIE_BACKEND_FAILED; }
 lie_status lie_cuda_attn_layer_prompt_guard_enqueue(const lie_cuda_attn_layer_args *a,const lie_cuda_hc_prompt_profile p[2],lie_cuda_span g,lie_error *e) { (void)a;(void)p;(void)g;(void)e;assert(0);return LIE_BACKEND_FAILED; }
+lie_status lie_cuda_linear_layer_write_norm_prompt_guard_enqueue(const lie_cuda_linear_layer_args *a,const lie_cuda_hc_prompt_profile p[2],uint32_t q,lie_cuda_span g,lie_error *e) { (void)a;(void)p;(void)q;(void)g;(void)e;assert(0);return LIE_BACKEND_FAILED; }
+lie_status lie_cuda_attn_layer_write_norm_prompt_guard_enqueue(const lie_cuda_attn_layer_args *a,const lie_cuda_hc_prompt_profile p[2],uint32_t q,lie_cuda_span g,lie_error *e) { (void)a;(void)p;(void)q;(void)g;(void)e;assert(0);return LIE_BACKEND_FAILED; }
 lie_status lie_cuda_head_prompt_enqueue(const lie_cuda_head_args *a,const lie_cuda_hc_prompt_profile *p,lie_error *e) { (void)a;(void)p;(void)e;assert(0);return LIE_BACKEND_FAILED; }
 static void init_state(const lie_qwen_mlx_config *c,unsigned rows,unsigned bits) {
     state=(lie_cuda_qwen_state){.config=*c,.options={64,33,bits,0,0,0},.status={.rows=rows,.generation=1,.phase=LIE_QWEN_STATE_ACTIVE},.stream=(void*)(uintptr_t)0x2000};
@@ -194,8 +204,9 @@ int main(void) {
     preparation_config=f.config;preparation_config.hidden=2560;preparation_config.hc_streams=4;preparation_config.hc_lowrank=320;
     preparation_fixture=1;lie_cuda_qwen_graph_options po={512,1024,8,1,128u*1024u*1024u};calls=0;prepare_calls=0;
     ok(lie_cuda_qwen_graph_create(store,&po,&g,&error));unsigned preparation_boundaries=calls;
-    assert(prepare_calls==1 && pins==1 && allocations==1 && !private_streams);
+    assert(prepare_calls==2 && pins==1 && allocations==1 && !private_streams);
     lie_cuda_qwen_graph_hc_status observation;ok(lie_cuda_qwen_graph_hc_snapshot(g,&observation,&error));assert(observation.upmix.checked && observation.upmix.passed && !observation.upmix_submissions);
+    lie_cuda_hc_write_norm_qualification wn;uint64_t wn_count;ok(lie_cuda_qwen_graph_write_norm_snapshot(g,&wn,&wn_count,&error));assert(wn.checked && wn.passed && !wn_count);
     cleanup(&g,NULL);
     for(unsigned at=1;at<=preparation_boundaries;++at) {
         calls=0;fail_at=at;assert(lie_cuda_qwen_graph_create(store,&po,&g,&error)!=LIE_OK);cleanup(&g,NULL);assert(!private_streams);

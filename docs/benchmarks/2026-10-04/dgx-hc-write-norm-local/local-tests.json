@@ -1,0 +1,577 @@
+{
+  "schema": "lie.hc_write_norm.local_contract_tests.v1",
+  "baseline_commit": "1fad07c6b384be2ef4c71cb2b4ded519ebf0b2ee",
+  "scope": "changed source bindings and portable C17 fixtures; not CUDA numerical or performance evidence",
+  "source_bindings": [
+    {
+      "path": "CMakeLists.txt",
+      "bytes": 63142,
+      "sha256": "9d343ed7141ffe19c2ccf263da94c6ef2793fb1769659e9e489bf9dc331171cd"
+    },
+    {
+      "path": "include/lie/cuda_attn_layer.h",
+      "bytes": 3287,
+      "sha256": "9c042a8a327087ffdd879d8a91b976af5d83359373e551f56264a1d4cafc4708"
+    },
+    {
+      "path": "include/lie/cuda_hc_prompt.h",
+      "bytes": 3299,
+      "sha256": "061b71529615819376f7c13e5400b4b7ef36fd89b316af605ff5442ce195afac"
+    },
+    {
+      "path": "include/lie/cuda_hc_write_norm.h",
+      "bytes": 2260,
+      "sha256": "268fca0188fcd6d3fd0364ab70a07718013ebb3f8e4ce0894a88a226df2896c6"
+    },
+    {
+      "path": "include/lie/cuda_linear_layer.h",
+      "bytes": 3519,
+      "sha256": "39f15c834e5abfae08b923e88313777ebce7e1b0c604d066131f66187330fa2b"
+    },
+    {
+      "path": "include/lie/cuda_qwen_graph.h",
+      "bytes": 5697,
+      "sha256": "5cb0c8ce684edd9be19893b7ede08f4717abe0912ac060bd3112fdb3d3d28efb"
+    },
+    {
+      "path": "kernels/cuda/hc_write_norm.cu",
+      "bytes": 6327,
+      "sha256": "2cf6714b6fce4d55d5fa3c995bd389d64543023811560630f821a3e5843c03ca"
+    },
+    {
+      "path": "src/cuda_attn_layer.c",
+      "bytes": 3395,
+      "sha256": "d1fb6f58099de63f564b2217f6cbafe4e3c0953d535b59400fe9126e4fd078b7"
+    },
+    {
+      "path": "src/cuda_hc_prompt.c",
+      "bytes": 2553,
+      "sha256": "a38360afacd384a42496d39d682d5f5977fc4af6e92b002eddfff15f7d72027c"
+    },
+    {
+      "path": "src/cuda_hc_prompt_contract.c",
+      "bytes": 5192,
+      "sha256": "920b2a719d2fee87adca791b9a07f4ae63563d0035d2535f07a80915fa883d98"
+    },
+    {
+      "path": "src/cuda_hc_write_norm.c",
+      "bytes": 786,
+      "sha256": "ff0be612c721810b3f26abf76a70daa1e20274f4705b5ced4a4cdbc6cbc6bc91"
+    },
+    {
+      "path": "src/cuda_hc_write_norm_check.c",
+      "bytes": 6363,
+      "sha256": "44841b5cac5212c2f579077f9add9b93b645d2565ec31134b5f237f192e853f0"
+    },
+    {
+      "path": "src/cuda_hc_write_norm_contract.c",
+      "bytes": 2396,
+      "sha256": "514a1c308c56fe799eb908e5487db3775c6aed40de14ba8a99320ff2402c88bc"
+    },
+    {
+      "path": "src/cuda_linear_layer.c",
+      "bytes": 3496,
+      "sha256": "1795017b038fcd882769ebd97462e6055091d74eb72464e0215387a2ec722036"
+    },
+    {
+      "path": "src/cuda_qwen_graph.c",
+      "bytes": 18172,
+      "sha256": "2afb38305e09628a0806da8ece32fdc0caaebb79e9fe4e39223ba8d4ad6751c7"
+    },
+    {
+      "path": "src/cuda_qwen_graph_contract.c",
+      "bytes": 16431,
+      "sha256": "4122b6c9a0c738d9521c81731ac6844170a80aa2733dab867cfff7380cf84d22"
+    },
+    {
+      "path": "tests/cuda_hc_write_norm_stub/cuda_runtime_api.h",
+      "bytes": 603,
+      "sha256": "2f9a250a68105ac888f0368dc4c2a30f9fd81fcab26a6ad0d70430b9daa94be4"
+    },
+    {
+      "path": "tests/test_attn_layer.c",
+      "bytes": 6711,
+      "sha256": "a5517b5ed2ad130b0c9e04dd1ba5ebc22cfdef4ac204ef91c4f2acdb0826cd3a"
+    },
+    {
+      "path": "tests/test_hc_prompt.c",
+      "bytes": 7391,
+      "sha256": "0675f2730562ba47f8db8c5d5db5e98dc8834223b3f81763b66425ee82314641"
+    },
+    {
+      "path": "tests/test_hc_write_norm.c",
+      "bytes": 3551,
+      "sha256": "7b886959538df6a56eda65fe104b867386ff8f042642eb0235d99463d7b309c4"
+    },
+    {
+      "path": "tests/test_hc_write_norm_owner.c",
+      "bytes": 6501,
+      "sha256": "84cd16547072bc74b05fd87eca6407a8ee463db7c32a50e82ef0e66c11e65d8c"
+    },
+    {
+      "path": "tests/test_linear_layer.c",
+      "bytes": 12383,
+      "sha256": "4d0155f7d28a0e4aed380c9ba04507cf4aa829c0c627666f206375884d6b602d"
+    },
+    {
+      "path": "tests/test_qwen_graph_owner.c",
+      "bytes": 22850,
+      "sha256": "63c9cdbf1721f4b48c368b7f8e1228365c3d72eebdc41cb1fbbee828b5b4e063"
+    }
+  ],
+  "successful_campaigns": [
+    {
+      "name": "native-hc-write-norm-local-r6",
+      "result": {
+        "started_ns": 1791134699762674781,
+        "scope": "C17 contracts/private ownership fixtures only; no GPU or CPU model forward",
+        "commands": [
+          {
+            "argv": [
+              "cmake",
+              "--build",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-debug-r2",
+              "--parallel",
+              "2",
+              "--target",
+              "test-hc-write-norm",
+              "test-hc-write-norm-owner",
+              "test-hc-prompt",
+              "test-linear-layer",
+              "test-attn-layer",
+              "test-model-io",
+              "test-qwen-graph-owner",
+              "test-hc-selfcheck-owner",
+              "test-hc-check-rng-contract",
+              "test-hc-prefill-upmix-contract",
+              "test-round",
+              "test-flow",
+              "test-generation"
+            ],
+            "exit_code": 0
+          },
+          {
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-debug-r2",
+              "--output-on-failure",
+              "-R",
+              "^(hc-write-norm-contract-cpu|hc-write-norm-owner-cpu|hc-prompt-contract-cpu|linear-layer-contract-cpu|attn-layer-contract-cpu|model-io-contract-cpu|qwen-graph-owner-cpu|hc-selfcheck-owner-cpu|hc-check-rng-contract-cpu|hc-prefill-upmix-contract-cpu|reactive-round-cpu|reactive-flow|reactive-generation-cpu)$"
+            ],
+            "exit_code": 0
+          }
+        ],
+        "exit_code": 0,
+        "ended_ns": 1791134701252466876
+      },
+      "bindings": [
+        {
+          "path": "evidence/native-hc-write-norm-local-r6/result.json",
+          "bytes": 1442,
+          "sha256": "4f3c51bbe5a23e9938f813e9d95d9d6483725864801688e9662a21eeb310c7fd"
+        },
+        {
+          "path": "evidence/native-hc-write-norm-local-r6/0.stdout.log",
+          "bytes": 4118,
+          "sha256": "c0840a0c17cd45c72ed64db61a43477fc3e5633a970043f22df3007833067faa"
+        },
+        {
+          "path": "evidence/native-hc-write-norm-local-r6/0.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "evidence/native-hc-write-norm-local-r6/1.stdout.log",
+          "bytes": 1635,
+          "sha256": "0da955ef9553e7ee683348fc0eb6b9192813cfde1ba79043edb071f1b90d0cff"
+        },
+        {
+          "path": "evidence/native-hc-write-norm-local-r6/1.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "native-hc-write-norm-asan-r1",
+      "result": {
+        "started_ns": 1791134701252667573,
+        "scope": "C17 contracts/private ownership fixtures only; no GPU or CPU model forward",
+        "commands": [
+          {
+            "argv": [
+              "cmake",
+              "-S",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+              "-B",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-asan-r1",
+              "-DLIE_CORE_ONLY=ON",
+              "-DLIE_TARGET_PLATFORM=portable",
+              "-DBUILD_TESTING=ON",
+              "-DCMAKE_BUILD_TYPE=Debug",
+              "-DLIE_SANITIZERS=ON"
+            ],
+            "exit_code": 0
+          },
+          {
+            "argv": [
+              "cmake",
+              "--build",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-asan-r1",
+              "--parallel",
+              "2",
+              "--target",
+              "test-hc-write-norm",
+              "test-hc-write-norm-owner",
+              "test-hc-prompt",
+              "test-linear-layer",
+              "test-attn-layer",
+              "test-model-io",
+              "test-qwen-graph-owner",
+              "test-hc-selfcheck-owner",
+              "test-hc-check-rng-contract",
+              "test-hc-prefill-upmix-contract",
+              "test-round",
+              "test-flow",
+              "test-generation"
+            ],
+            "exit_code": 0
+          },
+          {
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-asan-r1",
+              "--output-on-failure",
+              "-R",
+              "^(hc-write-norm-contract-cpu|hc-write-norm-owner-cpu|hc-prompt-contract-cpu|linear-layer-contract-cpu|attn-layer-contract-cpu|model-io-contract-cpu|qwen-graph-owner-cpu|hc-selfcheck-owner-cpu|hc-check-rng-contract-cpu|hc-prefill-upmix-contract-cpu|reactive-round-cpu|reactive-flow|reactive-generation-cpu)$"
+            ],
+            "exit_code": 0
+          }
+        ],
+        "exit_code": 0,
+        "sanitizers": {
+          "asan": true,
+          "ubsan": true,
+          "detect_leaks": false,
+          "reason": "local ptrace environment; remote leak-enabled qualification remains pending"
+        },
+        "ended_ns": 1791134708544867003
+      },
+      "bindings": [
+        {
+          "path": "evidence/native-hc-write-norm-asan-r1/result.json",
+          "bytes": 2101,
+          "sha256": "65716e3350961bc7002df7f5a64db4807aa44e3b85527d484fb354e3ece71412"
+        },
+        {
+          "path": "evidence/native-hc-write-norm-asan-r1/0.stdout.log",
+          "bytes": 674,
+          "sha256": "b01dcba4413781e2923e4215cf02a949ec57b3d6368820df85689ad0398b2cc8"
+        },
+        {
+          "path": "evidence/native-hc-write-norm-asan-r1/0.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "evidence/native-hc-write-norm-asan-r1/1.stdout.log",
+          "bytes": 12086,
+          "sha256": "8f038d62809a84ba6a254c0314551c6608940158ba26a5cc2fbd8e5d7ecae968"
+        },
+        {
+          "path": "evidence/native-hc-write-norm-asan-r1/1.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "evidence/native-hc-write-norm-asan-r1/2.stdout.log",
+          "bytes": 1634,
+          "sha256": "026ba7491a4f00c1554e322603de93a14626182009c3258a2146583174b002ed"
+        },
+        {
+          "path": "evidence/native-hc-write-norm-asan-r1/2.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "preserved_failures": [
+    {
+      "result": {
+        "started_ns": 1791133729530768542,
+        "scope": "C17 contracts/private ownership fixtures only; no GPU or CPU model forward",
+        "commands": [
+          {
+            "argv": [
+              "cmake",
+              "-S",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+              "-B",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-debug-r1",
+              "-DLIE_CORE_ONLY=ON",
+              "-DLIE_TARGET_PLATFORM=dgx-spark",
+              "-DBUILD_TESTING=ON",
+              "-DCMAKE_BUILD_TYPE=Debug"
+            ],
+            "exit_code": 1
+          }
+        ],
+        "exit_code": 1,
+        "ended_ns": 1791133729642384243
+      },
+      "binding": {
+        "path": "evidence/native-hc-write-norm-local-r1/result.json",
+        "bytes": 655,
+        "sha256": "457501ead680cbdc79c5c5f6b657e8604e98a3116ad22cf2881da20ef4079e49"
+      }
+    },
+    {
+      "result": {
+        "started_ns": 1791133774113049461,
+        "scope": "C17 contracts/private ownership fixtures only; no GPU or CPU model forward",
+        "commands": [
+          {
+            "argv": [
+              "cmake",
+              "-S",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+              "-B",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-debug-r2",
+              "-DLIE_CORE_ONLY=ON",
+              "-DLIE_TARGET_PLATFORM=portable",
+              "-DBUILD_TESTING=ON",
+              "-DCMAKE_BUILD_TYPE=Debug"
+            ],
+            "exit_code": 0
+          },
+          {
+            "argv": [
+              "cmake",
+              "--build",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-debug-r2",
+              "--parallel",
+              "2",
+              "--target",
+              "test-hc-write-norm",
+              "test-hc-write-norm-owner",
+              "test-hc-prompt",
+              "test-linear-layer",
+              "test-attn-layer",
+              "test-model-io",
+              "test-qwen-graph-owner",
+              "test-hc-selfcheck-owner",
+              "test-hc-check-rng-contract",
+              "test-hc-prefill-upmix-contract",
+              "test-round",
+              "test-flow",
+              "test-generation"
+            ],
+            "exit_code": 2
+          }
+        ],
+        "exit_code": 2,
+        "ended_ns": 1791133774785398660
+      },
+      "binding": {
+        "path": "evidence/native-hc-write-norm-local-r2/result.json",
+        "bytes": 1314,
+        "sha256": "4bab4041cfe271bfb33efd6ce70f6dc0605bbc3b2acde115a78f08e4d4075e34"
+      }
+    },
+    {
+      "result": {
+        "started_ns": 1791134035446330154,
+        "scope": "C17 contracts/private ownership fixtures only; no GPU or CPU model forward",
+        "commands": [
+          {
+            "argv": [
+              "cmake",
+              "--build",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-debug-r2",
+              "--parallel",
+              "2",
+              "--target",
+              "test-hc-write-norm",
+              "test-hc-write-norm-owner",
+              "test-hc-prompt",
+              "test-linear-layer",
+              "test-attn-layer",
+              "test-model-io",
+              "test-qwen-graph-owner",
+              "test-hc-selfcheck-owner",
+              "test-hc-check-rng-contract",
+              "test-hc-prefill-upmix-contract",
+              "test-round",
+              "test-flow",
+              "test-generation"
+            ],
+            "exit_code": 2
+          }
+        ],
+        "exit_code": 2,
+        "ended_ns": 1791134037227172955
+      },
+      "binding": {
+        "path": "evidence/native-hc-write-norm-local-r3/result.json",
+        "bytes": 862,
+        "sha256": "d3a0725d7cd0bec8fc781356495186023dde8ccfa4da6e57ef7e2b14ab38db6d"
+      }
+    },
+    {
+      "result": {
+        "started_ns": 1791134543399925857,
+        "scope": "C17 contracts/private ownership fixtures only; no GPU or CPU model forward",
+        "commands": [
+          {
+            "argv": [
+              "cmake",
+              "--build",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-debug-r2",
+              "--parallel",
+              "2",
+              "--target",
+              "test-hc-write-norm",
+              "test-hc-write-norm-owner",
+              "test-hc-prompt",
+              "test-linear-layer",
+              "test-attn-layer",
+              "test-model-io",
+              "test-qwen-graph-owner",
+              "test-hc-selfcheck-owner",
+              "test-hc-check-rng-contract",
+              "test-hc-prefill-upmix-contract",
+              "test-round",
+              "test-flow",
+              "test-generation"
+            ],
+            "exit_code": 0
+          },
+          {
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-debug-r2",
+              "--output-on-failure",
+              "-R",
+              "^(hc-write-norm-contract-cpu|hc-write-norm-owner-cpu|hc-prompt-contract-cpu|linear-layer-contract-cpu|attn-layer-contract-cpu|model-io-contract-cpu|qwen-graph-owner-cpu|hc-selfcheck-owner-cpu|hc-check-rng-contract-cpu|hc-prefill-upmix-contract-cpu|reactive-round-cpu|reactive-flow|reactive-generation-cpu)$"
+            ],
+            "exit_code": 8
+          }
+        ],
+        "exit_code": 8,
+        "ended_ns": 1791134545576354317
+      },
+      "binding": {
+        "path": "evidence/native-hc-write-norm-local-r4/result.json",
+        "bytes": 1442,
+        "sha256": "3e72730e2733db4b93205274c8b9b57eca6acd4c5081c4b8d6274830361cf6c9"
+      }
+    },
+    {
+      "result": {
+        "started_ns": 1791134622668234683,
+        "scope": "C17 contracts/private ownership fixtures only; no GPU or CPU model forward",
+        "commands": [
+          {
+            "argv": [
+              "cmake",
+              "--build",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-debug-r2",
+              "--parallel",
+              "2",
+              "--target",
+              "test-hc-write-norm",
+              "test-hc-write-norm-owner",
+              "test-hc-prompt",
+              "test-linear-layer",
+              "test-attn-layer",
+              "test-model-io",
+              "test-qwen-graph-owner",
+              "test-hc-selfcheck-owner",
+              "test-hc-check-rng-contract",
+              "test-hc-prefill-upmix-contract",
+              "test-round",
+              "test-flow",
+              "test-generation"
+            ],
+            "exit_code": 0
+          },
+          {
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-debug-r2",
+              "--output-on-failure",
+              "-R",
+              "^(hc-write-norm-contract-cpu|hc-write-norm-owner-cpu|hc-prompt-contract-cpu|linear-layer-contract-cpu|attn-layer-contract-cpu|model-io-contract-cpu|qwen-graph-owner-cpu|hc-selfcheck-owner-cpu|hc-check-rng-contract-cpu|hc-prefill-upmix-contract-cpu|reactive-round-cpu|reactive-flow|reactive-generation-cpu)$"
+            ],
+            "exit_code": 8
+          }
+        ],
+        "exit_code": 8,
+        "ended_ns": 1791134624216322545
+      },
+      "binding": {
+        "path": "evidence/native-hc-write-norm-local-r5/result.json",
+        "bytes": 1442,
+        "sha256": "58cd313560ab48a16761b107f1d5c113554a357114acc49f63952efafa24214a"
+      }
+    }
+  ],
+  "prior_source_gate": {
+    "started_ns": 1791134938023350715,
+    "argv": [
+      "python3",
+      "-B",
+      "tools/tensorfold-execution-audit.py",
+      "--hc-prompt",
+      "--output",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-hc-write-norm-prior-gate-r2/audit.json"
+    ],
+    "expected_exit_code": 1,
+    "scope": "prior immutable source-bound proof must refuse changed candidate; no GPU",
+    "exit_code": 1,
+    "ended_ns": 1791134938061643308,
+    "bindings": [
+      {
+        "path": "evidence/native-hc-write-norm-prior-gate-r2/result.json",
+        "bytes": 468,
+        "sha256": "6afcc474449ffa26e4390de698c33de186761bd3626a61f98606934b5757a281"
+      },
+      {
+        "path": "evidence/native-hc-write-norm-prior-gate-r2/stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "evidence/native-hc-write-norm-prior-gate-r2/stderr.log",
+        "bytes": 657,
+        "sha256": "f9deae491594626acb6f57cd0d2c4b6e013b536d8068c6b598e4cc1903f8c6ce"
+      }
+    ]
+  },
+  "prior_gate_invocation_failure": {
+    "result": {
+      "started_ns": 1791134889768910493,
+      "argv": [
+        "python3",
+        "-B",
+        "tools/tensorfold-execution-audit.py",
+        "--hc-prompt"
+      ],
+      "expected_exit_code": 1,
+      "scope": "prior immutable source-bound proof must refuse changed candidate; no GPU",
+      "exit_code": 2,
+      "ended_ns": 1791134889803272605
+    },
+    "reason": "required output argument omitted",
+    "binding": {
+      "path": "evidence/native-hc-write-norm-prior-gate-r1/result.json",
+      "bytes": 310,
+      "sha256": "2c073b9e7356fa707832f1d50ccfd80030ddc8d54af7a21de6069bdc8eb99c3a"
+    }
+  }
+}
