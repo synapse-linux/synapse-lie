@@ -1,5 +1,22 @@
 # Isolated OpenAI reactive API increment
 
+## Original host tree scheduling prepared in C17 — 2026-10-04
+
+`lie/tree_plan.h` and `src/tree_plan.c` preserve the unchanged original DFS/
+stable-level/slot-reuse policy using caller-owned bounded workspace. All inputs
+and every stream's slot requirement are validated before output mutation; no
+allocation, thread, host wait, device call or model arithmetic is introduced.
+GCC, Clang and ASan/UBSan match2356 original cases and6293755 int32 fields, with
+2348 valid cases/eight matching refusals. Three focused private CTests pass.
+The1048576-row chain is metadata only, not1M model/GPU qualification.
+
+This is unlinked preparation for the remaining original multi/tree dispatch;
+it does not replace the numerical kernel, change pending recurrent state or
+alter the .158 frozen deferred-flow source/build. The same owned CUDA job
+remains live; no source restart or partial qualification is claimed. Broader
+numerical/execution/performance acceptance remains open. [Policy, provenance,
+remaining full dispatcher obligations and CPU proof](DGX-TREE-PLAN.md).
+
 ## Deferred-flow raw collection and independent verification prepared — 2026-10-04
 
 The new first-party collector/verifier freezes the current200-runtime source

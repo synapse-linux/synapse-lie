@@ -1,5 +1,11 @@
 # C17 prefix state and RAM cache
 
+The prepared [host tree planner](DGX-TREE-PLAN.md) produces visiting/slot metadata
+only. It owns no recurrent/cache state and commits no prefix. All parent loans
+remain immutable through planning; future GPU plans/pointer tables and pending
+accepted-row operands must remain pinned through completion. Original delayed
+recurrent folding and complete model-state integration remain unimplemented.
+
 The [deferred-flow graph candidate](DGX-DEFERRED-FLOW.md) owns preceding MoE
 metadata as a transient activation loan, separate from KV/recurrent/PLE prefix
 state. Waiting for PLE input preserves this loan; cancellation keeps the arena,

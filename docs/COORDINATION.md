@@ -1,5 +1,16 @@
 # DS4 / synapse-lie coordination
 
+## Local host planner preparation; same CUDA build in PTX assembly — 2026-10-04
+
+The local worktree adds only an unlinked C17 host tree planner and private CPU
+oracle/CTest fixtures. No planner source is uploaded or selected by the frozen
+.158 source. The same qualification-r2 supervisor/container remains live;
+read-only status observes completion of CICC and active owned PTXAS, not a
+terminal build or qualification. All immutable source/binary gates and the
+original persistent exclusive lease remain unchanged. Model/performance jobs
+are still unlaunched. No .157/DS4 change, foreign signal, restart, installation,
+tuning, model conversion/hash or publication occurs. [CPU-only planner proof](DGX-TREE-PLAN.md).
+
 ## Deferred-flow collector prepared during existing build — 2026-10-04
 
 The same admitted qualification-r2 supervisor/container remains live; the lease

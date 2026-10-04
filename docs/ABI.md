@@ -1,5 +1,12 @@
 # Experimental transitional execution ABI 2
 
+The additive [host tree plan ABI1](DGX-TREE-PLAN.md) exposes generic int32
+schedule metadata and caller-owned workspace only. Refusals preserve entries,
+starts and info; immutable inputs and mutable used prefixes remain disjoint.
+It changes no existing executor/generation/model/state ABI or numerical entry
+point and is not selected by the current model graph. GPU pointer/state loans
+and numerical dispatch remain separate completion-bound ownership obligations.
+
 The [deferred-flow candidate](DGX-DEFERRED-FLOW.md) adds explicit mutable
 linear/attention and in-place PLE entry points without changing their existing
 ABI1 structures. Exact same-role HC workspace aliases are required, injections

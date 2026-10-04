@@ -9,6 +9,9 @@ compilation; the complete CUDA build is still active. Prepared GPU controls
 cover exact copy/in-place PLE and both PLE graph placements. Full-model and
 performance controls remain open;
 the qualified128K numbers below belong to checkpoint2203a51, not this candidate.
+The [host tree scheduling preparation](docs/DGX-TREE-PLAN.md) matches2356
+original metadata cases with GCC/Clang/sanitizers; multi/tree numerical dispatch
+and state integration remain open, and the frozen CUDA build stays unchanged.
 The prepared raw-evidence collector passes nine private CPU corruption fixtures
 and a read-only replay of the preceding548-field/256-logit capture; the current
 candidate still requires its own numerical and performance comparisons.

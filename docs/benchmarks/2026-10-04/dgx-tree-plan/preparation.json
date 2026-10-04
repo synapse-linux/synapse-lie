@@ -1,0 +1,33 @@
+{
+  "schema": "lie.tree_plan.preparation.v1",
+  "scope": "Exact original host metadata scheduling, no CUDA/model forward or selected numerical dispatch",
+  "previous_goal_turn": "progress",
+  "current_goal_turn": "progress",
+  "exit_code": 0,
+  "original_engine_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "original_planner_sha256": "84c8cebbadd11fc676ab15757d345ec7db150033e958a37ca2e3db62457264bf",
+  "source_sha256": {
+    "include/lie/tree_plan.h": "d4211263b6c91b3210e05d7512bda8493a16e52c9104b723872603e93602552d",
+    "src/tree_plan.c": "643d85ff09a89faf38d42a6efe41ec99e1ddc642ac6b27aa312b03bff56817d8",
+    "tests/test_tree_plan.c": "b45f27b7eb2215fa47388501d85fbaed45d8fb8312b63fabb80c7afb0078d3d5",
+    "tools/tensorfold-v061/check-tree-plan.py": "c405f4fe63e0554173b16e20207cde376b9cc9d4ec6148be0f633df835d8ba1b"
+  },
+  "cases": 2356,
+  "valid": 2348,
+  "refused": 8,
+  "int32_fields_exact": 6293755,
+  "focused_ctest_suites_passed": 3,
+  "leak_detection": false,
+  "production_dispatch_selected": false,
+  "gpu_model_qualified": false,
+  "complete_conversion_accepted": false,
+  "performance_accepted": false,
+  "frozen_deferred_flow_cuda_source_changed": false,
+  "files_sha256": {
+    "result.json": "5ebad4d7778fc38e619dcf0806b94836c46ca867b5e51b4efbe4a2e13fd391d7",
+    "ctest-1.stdout.log": "f08de530ed46276dccd0071fdc0be1bb1a363c40fc7a6555151a1bfbedf10c57",
+    "gcc-1.stdout.log": "f18d3a28942c1b9b481d3aa1f9850de683d947ce820c8f5edfde969a29cc270b",
+    "clang-1.stdout.log": "f18d3a28942c1b9b481d3aa1f9850de683d947ce820c8f5edfde969a29cc270b",
+    "asan-ubsan-1.stdout.log": "f18d3a28942c1b9b481d3aa1f9850de683d947ce820c8f5edfde969a29cc270b"
+  }
+}

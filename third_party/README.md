@@ -1,5 +1,14 @@
 # Provenance and dependency boundaries
 
+The [host tree planner](../docs/DGX-TREE-PLAN.md) translates `_order_slots`,
+`schedule` and `plan_host` from the unchanged v0.6.1
+`src/tensorfold/cuda/kernels/gdn.py` at
+17c73e189f5e6a5304cda7ea37f086f9c49b4788. `src/tree_plan.c` carries
+`MIT AND Apache-2.0` and retains upstream LICENSE/NOTICE references. Its checked
+C17 loan/API additions, original-host-only comparator and runner are MIT.
+No upstream source, numerical kernel or qualified artifact is modified, and
+the model does not select this unlinked host-metadata preparation.
+
 The [deferred-flow candidate](../docs/DGX-DEFERRED-FLOW.md) independently
 implements stage/buffer ownership from TensorFold v0.6.1
 `qwen4_exp/cuda/forward.py` (`_pre_moe`, `layer_forward`, `_writeback`, `finish`)
