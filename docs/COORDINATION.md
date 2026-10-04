@@ -1,5 +1,26 @@
 # DS4 / synapse-lie coordination
 
+## HC write/norm qualification in progress — 2026-10-04
+
+Dedicated .158 reacquires existing lease device66306/inode35395086 for
+`native-hc-write-norm-qualification-r1`. Fresh admission verifies the reference
+STOP/full configuration and no GPU clients before build. Immutable capsules
+2c727eb02d343f63/d5339a383ab32513 contain seven CPU fixtures/19 named code and
+diagnostic sources; the previous421-source/seven-artifact qualification and
+unchanged original849-source import are checked before work. Exactly11 old
+runtime sources change and five are added, for197 total.
+
+All14 CPU fixtures pass Debug/Release/ASan/UBSan, with dedicated LSan enabled.
+The current CUDA build/container and compiler identities remain live; this is
+an active owned run, not a released lease or completed numerical qualification.
+The fixed helper's bounded read-only status verifies job labels, PID/start ticks
+and Docker state before reading the owned container's logs/process list. No
+foreign process signal, .157 action, dependency install, tuning, reference
+restart, model conversion or publication occurs. Model capsule20d35133b525bf0d
+is prepared only, and cannot run before private numerical qualification passes.
+Sources/builds/proofs stay persistent outside `/tmp`; ordinary compiler temporary
+intermediates are not authoritative sources. [Completed CPU evidence](benchmarks/2026-10-04/dgx-hc-write-norm-preparation/preparation.json).
+
 ## Activated HC prompt qualification — 2026-10-04
 
 Dedicated .158 reacquires persistent lease device66306/inode35395086 for the

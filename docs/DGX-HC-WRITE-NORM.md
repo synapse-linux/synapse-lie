@@ -42,6 +42,21 @@ and model startup/retirement. They perform no CPU model arithmetic or GPU work.
 Local leak detection is off under ptrace; dedicated leak-enabled qualification
 is pending. [Source-bound local records](benchmarks/2026-10-04/dgx-hc-write-norm-local/local-tests.json).
 
+Dedicated .158 also completes14 CPU fixtures each in Debug, Release and
+ASan/UBSan with leak detection enabled. The full CUDA build is currently live
+in `native-hc-write-norm-qualification-r1`; its numerical arms are pending.
+The prepared unchanged-original oracle freezes seven inputs/20 outputs and
+records five sets of compiler artifacts. C diagnostic wrappers will bind47
+actual private inputs/released/fused outputs to those bytes, with60 nonzero-guard
+cases and six execution/sanitizer variants. These are planned numerical gates,
+not successful device results. [Completed CPU controls and source bindings](benchmarks/2026-10-04/dgx-hc-write-norm-preparation/preparation.json).
+
+The separate full-model observer is prepared to require6144 write/norm enqueues
+and6144 upmix enqueues before accepting548 observed128K state/logit fields and256
+outputs. Neither model observation nor the subsequent uninstrumented controls
+has run. The original shared demand/cancellation/completion/publication path is
+unchanged by these diagnostic-only wrappers.
+
 Failures are preserved in local `evidence/native-hc-write-norm-local-r1` through
 `r5`: wrong-host DGX profile configuration, two fixture compilation errors,
 then incorrect fixture expectations for legitimate H/HOUT aliasing and a tiny

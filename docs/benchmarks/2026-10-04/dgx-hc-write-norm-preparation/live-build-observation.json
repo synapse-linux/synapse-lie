@@ -1,0 +1,54 @@
+{
+  "attempt": "native-hc-write-norm-qualification-r1",
+  "supervisor": {
+    "pid": 2841456,
+    "start_ticks": 83224987,
+    "state": "S",
+    "same_identity": true
+  },
+  "recorded_exit_code": 125,
+  "ended_ns": null,
+  "errors": [],
+  "arms": [
+    {
+      "name": "cpu-debug",
+      "exit_code": 0
+    },
+    {
+      "name": "cpu-release",
+      "exit_code": 0
+    },
+    {
+      "name": "cpu-asan",
+      "exit_code": 0
+    },
+    {
+      "name": "cuda-build",
+      "exit_code": null
+    }
+  ],
+  "container": "2f33f6d331ba168b9576e0289a85d73dc9ff5048a006ef1e434e7b313ce4fe5d",
+  "container_state": {
+    "Status": "running",
+    "Running": true,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 2872107,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-10-04T17:43:11.160099745Z",
+    "FinishedAt": "0001-01-01T00:00:00Z"
+  },
+  "child": {
+    "pid": 2872107,
+    "start_ticks": 83233997,
+    "state": "S",
+    "same_identity": true
+  },
+  "log_tail": "[ 71%] Built target lie_cuda_gdn\n[ 74%] Building C object CMakeFiles/lie_cuda_ple.dir/src/cuda_ple.c.o\n[ 74%] Building CUDA object CMakeFiles/lie_cuda_ple.dir/kernels/cuda/ple.cu.o\n[ 74%] Linking CUDA static library liblie_cuda_ple.a\n[ 74%] Built target lie_cuda_ple\n[ 74%] Building CUDA object CMakeFiles/lie_cuda_hc.dir/kernels/cuda/hc_fused.cu.o\n[ 74%] Building C object CMakeFiles/lie_qwen_ple_io.dir/src/models/qwen_ple_io.c.o\n[ 74%] Linking C static library liblie_qwen_ple_io.a\n[ 74%] Built target lie_qwen_ple_io\n[ 74%] Building C object CMakeFiles/lie_cuda_attn_block.dir/src/cuda_attn_block.c.o\n[ 76%] Building CUDA object CMakeFiles/lie_cuda_attn_block.dir/kernels/cuda/attn_check.cu.o\n[ 76%] Linking CUDA static library liblie_cuda_attn_block.a\n[ 76%] Linking CUDA static library liblie_cuda_hc.a\n[ 76%] Built target lie_cuda_attn_block\n[ 76%] Built target lie_cuda_hc\n[ 76%] Building C object CMakeFiles/lie_cuda_moe.dir/src/cuda_moe.c.o\n[ 79%] Building C object CMakeFiles/lie_cuda_qwen_weights.dir/src/cuda_qwen_weights.c.o\n[ 82%] Building CUDA object CMakeFiles/lie_cuda_moe.dir/kernels/cuda/moe.cu.o\n[ 82%] Linking CUDA static library liblie_cuda_qwen_weights.a\n[ 82%] Built target lie_cuda_qwen_weights\n[ 82%] Building C object CMakeFiles/lie_cuda_hc_prompt_contract.dir/src/cuda_hc_prompt_contract.c.o\n[ 82%] Linking C static library liblie_cuda_hc_prompt_contract.a\n[ 82%] Built target lie_cuda_hc_prompt_contract\n[ 82%] Building C object CMakeFiles/lie_cuda_hc_write_norm.dir/src/cuda_hc_write_norm.c.o\n[ 84%] Building C object CMakeFiles/lie_cuda_hc_write_norm.dir/src/cuda_hc_write_norm_check.c.o\n[ 84%] Building CUDA object CMakeFiles/lie_cuda_hc_write_norm.dir/kernels/cuda/hc_write_norm.cu.o\n[ 84%] Linking CUDA static library liblie_cuda_moe.a\n[ 84%] Built target lie_cuda_moe\n[ 84%] Building C object CMakeFiles/lie_cuda_linear_contract.dir/src/cuda_linear_contract.c.o\n[ 84%] Linking C static library liblie_cuda_linear_contract.a\n[ 84%] Built target lie_cuda_linear_contract\n[ 84%] Building C object CMakeFiles/lie_cuda_attn_layer_contract.dir/src/cuda_attn_layer_contract.c.o\n[ 87%] Linking C static library liblie_cuda_attn_layer_contract.a\n[ 87%] Built target lie_cuda_attn_layer_contract\n[ 89%] Building C object CMakeFiles/lie_cuda_head_contract.dir/src/cuda_head_contract.c.o\n[ 89%] Linking C static library liblie_cuda_head_contract.a\n[ 89%] Built target lie_cuda_head_contract\n[ 89%] Building C object CMakeFiles/lie_cuda_qwen_graph_contract.dir/src/cuda_qwen_graph_contract.c.o\n[ 89%] Linking C static library liblie_cuda_qwen_graph_contract.a\n[ 89%] Built target lie_cuda_qwen_graph_contract\n",
+  "log_exit_code": 0,
+  "owned_container_processes": "PID                 PPID                ELAPSED             TIME                %CPU                %MEM                COMMAND\n2872107             2872084             21:05               00:00:00            0.0                 0.0                 python3 -B -c import json,subprocess,sys commands=[['cmake', '-S', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-write-norm-qualification-r1/source', '-B', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-write-norm-qualification-r1/cuda', '-DLIE_CORE_ONLY=ON', '-DLIE_TARGET_PLATFORM=dgx-spark', '-DLIE_CUDA_KERNELS=ON', '-DCMAKE_CUDA_ARCHITECTURES=121', '-DBUILD_TESTING=ON', '-DCMAKE_BUILD_TYPE=Release'], ['cmake', '--build', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-write-norm-qualification-r1/cuda', '--parallel', '2', '--target', 'synapse-lie-bench', 'test-cuda-hc-write-norm-qualification', 'test-cuda-hc-tiled-weights', 'test-cuda-layer-guards', 'test-cuda-forward-capture', 'test-cuda-qsa-score', 'test-cuda-moe']] for argv in commands: code=subprocess.run(argv).returncode print(json.dumps({\"argv\":argv,\"exit_code\":code}),flush=True) if code:sys.exit(code)\n2873013             2872107             21:03               00:00:00            0.0                 0.0                 /usr/local/lib/python3.12/dist-packages/cmake/data/bin/cmake --build /home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-write-norm-qualification-r1/cuda --parallel 2 --target synapse-lie-bench test-cuda-hc-write-norm-qualification test-cuda-hc-tiled-weights test-cuda-layer-guards test-cuda-forward-capture test-cuda-qsa-score test-cuda-moe\n2873030             2873013             21:03               00:00:00            0.0                 0.0                 /usr/bin/gmake -f Makefile -j2 synapse-lie-bench test-cuda-hc-write-norm-qualification test-cuda-hc-tiled-weights test-cuda-layer-guards test-cuda-forward-capture test-cuda-qsa-score test-cuda-moe\n2873032             2873030             21:03               00:00:00            0.0                 0.0                 /usr/bin/gmake -s -f CMakeFiles/Makefile2 synapse-lie-bench\n2873035             2873032             21:03               00:00:00            0.0                 0.0                 /usr/bin/gmake -s -f CMakeFiles/Makefile2 CMakeFiles/synapse-lie-bench.dir/all\n2885918             2873035             20:41               00:00:00            0.0                 0.0                 /usr/bin/gmake -s -f CMakeFiles/lie_cuda_hc_write_norm.dir/build.make CMakeFiles/lie_cuda_hc_write_norm.dir/build\n2886043             2885918             20:41               00:00:00            0.0                 0.0                 /usr/local/cuda/bin/nvcc -forward-unknown-to-host-compiler -DLIE_BUILD_ID=\"unrecorded\" -D_POSIX_C_SOURCE=200809L --options-file CMakeFiles/lie_cuda_hc_write_norm.dir/includes_CUDA.rsp -O3 -DNDEBUG -std c++17 --generate-code arch=compute_121,code=[compute_121,sm_121] -O3 --fmad false -MD -MT CMakeFiles/lie_cuda_hc_write_norm.dir/kernels/cuda/hc_write_norm.cu.o -MF CMakeFiles/lie_cuda_hc_write_norm.dir/kernels/cuda/hc_write_norm.cu.o.d -x cu -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-write-norm-qualification-r1/source/kernels/cuda/hc_write_norm.cu -o CMakeFiles/lie_cuda_hc_write_norm.dir/kernels/cuda/hc_write_norm.cu.o\n2886159             2886043             20:40               00:20:40            99.9                6.1                 /usr/local/cuda/bin/../nvvm/bin/cicc --c++17 --static-host-stub --device-hidden-visibility --gnu_version=130300 --display_error_number --orig_src_file_name /home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-write-norm-qualification-r1/source/kernels/cuda/hc_write_norm.cu --orig_src_path_name /home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-write-norm-qualification-r1/source/kernels/cuda/hc_write_norm.cu --allow_managed --unsigned_chars --unsigned_wchar_t -arch compute_121 -m64 --no-version-ident -ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=0 --include_file_name tmpxft_000034b0_00000000-3_hc_write_norm.fatbin.c -tused --module_id_file_name /tmp/tmpxft_000034b0_00000000-4_hc_write_norm.module_id --gen_c_file_name /tmp/tmpxft_000034b0_00000000-6_hc_write_norm.cudafe1.c --stub_file_name /tmp/tmpxft_000034b0_00000000-6_hc_write_norm.cudafe1.stub.c --gen_device_file_name /tmp/tmpxft_000034b0_00000000-6_hc_write_norm.cudafe1.gpu /tmp/tmpxft_000034b0_00000000-7_hc_write_norm.cpp1.ii --simt-only -o /tmp/tmpxft_000034b0_00000000-6_hc_write_norm.ptx\n",
+  "top_exit_code": 0
+}

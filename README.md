@@ -5,6 +5,8 @@ now connects the original five modes, private preparation, independent fallback
 and C17 model dispatch. Thirteen focused CPU tests pass both Debug and
 ASan/UBSan. This candidate has not been CUDA-built or model-qualified; the GPU
 results below belong to the preceding checkpoint, not these changed sources.
+Dedicated .158 also passes14 CPU fixtures in each Debug/Release/leak-enabled
+ASan/UBSan arm; the current CUDA build is active and its numerical gates pending.
 
 The [C17 HC prompt integration](docs/DGX-HC-PROMPT.md) now passes a fresh CUDA
 build, original-input device self-check, host/CUDA sanitizer controls and an

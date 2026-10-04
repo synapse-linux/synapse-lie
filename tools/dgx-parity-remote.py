@@ -12,7 +12,7 @@ import tarfile
 
 ROOT=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark')
 HERE=Path(__file__).resolve().parents[1]
-CONTROLLERS=('run-qsa-prefix-capture.py','run-gdn-prefix-capture.py','run-attn-hc-prefix-capture.py','run-moe-prefix-capture.py','run-router-weights.py','run-router-qualification.py','run-router-prefix-parity.py','run-router-128k-capture.py','run-router-128k-parity.py','run-state-logits-parity.py','run-prefill-upmix-qualification.py','run-hc-tiled-loader.py','run-hc-check-rng.py','run-hc-prompt-qualification.py','run-hc-prompt-state-logits.py','run-hc-prompt-128k-parity.py','inspect-hc-rng-source.py','run-hc-tiled-state-logits.py','run-hc-tiled-128k-parity.py','run-gdn-prefetch.py','collect-prefix-parity.py','collect-state-logits.py','collect-prefill-upmix.py','collect-hc-check-rng.py','collect-hc-prompt.py','collect-hc-tiled-loader.py','collect-hc-tiled-model.py')
+CONTROLLERS=('run-qsa-prefix-capture.py','run-gdn-prefix-capture.py','run-attn-hc-prefix-capture.py','run-moe-prefix-capture.py','run-router-weights.py','run-router-qualification.py','run-router-prefix-parity.py','run-router-128k-capture.py','run-router-128k-parity.py','run-state-logits-parity.py','run-prefill-upmix-qualification.py','run-hc-tiled-loader.py','run-hc-check-rng.py','run-hc-prompt-qualification.py','run-hc-write-norm-qualification.py','run-hc-write-norm-state-logits.py','run-hc-write-norm-128k-parity.py','run-hc-prompt-state-logits.py','run-hc-prompt-128k-parity.py','inspect-hc-rng-source.py','run-hc-tiled-state-logits.py','run-hc-tiled-128k-parity.py','run-gdn-prefetch.py','collect-prefix-parity.py','collect-state-logits.py','collect-prefill-upmix.py','collect-hc-check-rng.py','collect-hc-prompt.py','collect-hc-write-norm.py','collect-hc-tiled-loader.py','collect-hc-tiled-model.py')
 
 # Data arrives as JSON on stdin, never as code or interpolated shell text.
 REMOTE=r'''
@@ -27,7 +27,37 @@ def capsule(name):
     assert len(name)==16 and all(c in '0123456789abcdef' for c in name)
     return ROOT/'capsules'/name
 action=request['action']
-if action=='download':
+if action=='status':
+    root=ROOT/'evidence'/owned(request['attempt']);assert root.is_dir() and not root.is_symlink()
+    current=json.loads((root/'result.json').read_text())
+    def identity(item):
+        if not item:return None
+        try:
+            raw=Path('/proc')/str(item['pid'])/'stat';data=raw.read_text();values=data[data.rfind(')')+2:].split()
+            ticks=int(values[19]);return {'pid':item['pid'],'start_ticks':ticks,'state':values[0],'same_identity':ticks==item['start_ticks']}
+        except FileNotFoundError:return {'pid':item['pid'],'same_identity':False,'missing':True}
+    packet={'attempt':request['attempt'],'supervisor':identity(current.get('supervisor')),
+            'recorded_exit_code':current['exit_code'],'ended_ns':current.get('ended_ns'),'errors':current['errors'],
+            'arms':[{'name':v['name'],'exit_code':v.get('exit_code')} for v in current['arms']]}
+    if current['arms']:
+        name=owned(current['arms'][-1]['name']);start=root/name/'start.json'
+        if start.exists():
+            proof=json.loads(start.read_text());cid=proof['container']
+            assert len(cid)==64 and all(c in '0123456789abcdef' for c in cid)
+            inspected=subprocess.run(['docker','inspect',cid],capture_output=True,timeout=10)
+            if inspected.returncode==0:
+                data=json.loads(inspected.stdout)[0]
+                assert data['Id']==cid and data['Config']['Labels'].get('org.synapse.lie.job')==str(root/name)
+                logs=subprocess.run(['docker','logs','--tail','40',cid],capture_output=True,timeout=10)
+                raw=logs.stdout+logs.stderr;assert len(raw)<=1024*1024
+                top=subprocess.run(['docker','top',cid,'-eo','pid,ppid,etime,time,pcpu,pmem,args'],capture_output=True,timeout=10)
+                assert len(top.stdout)<=1024*1024
+                packet.update(container=cid,container_state=data['State'],child=identity(proof.get('child')),
+                              log_tail=raw.decode(errors='replace'),log_exit_code=logs.returncode,
+                              owned_container_processes=top.stdout.decode(errors='replace'),top_exit_code=top.returncode)
+            else:packet['container_inspect_exit_code']=inspected.returncode
+    print(json.dumps(packet))
+elif action=='download':
     root=ROOT/'evidence'/owned(request['attempt']);assert root.is_dir() and not root.is_symlink()
     proof=json.loads((root/'verification.json').read_text());assert proof['exit_code']==0
     assert proof['scope']=='Immutable evidence, artifact and process-retirement verification only'
@@ -72,13 +102,13 @@ elif action=='upload':
     print(json.dumps({'exit_code':0,'capsule':name,'verified_files':len(manifest)}))
 elif action=='launch':
     cap=capsule(request['capsule']);attempt=owned(request['attempt']);controller=request['controller']
-    assert controller in ('run-qsa-prefix-capture.py','run-gdn-prefix-capture.py','run-attn-hc-prefix-capture.py','run-moe-prefix-capture.py','run-router-weights.py','run-router-qualification.py','run-router-prefix-parity.py','run-router-128k-capture.py','run-router-128k-parity.py','run-state-logits-parity.py','run-prefill-upmix-qualification.py','run-hc-tiled-loader.py','run-hc-check-rng.py','run-hc-prompt-qualification.py','run-hc-prompt-state-logits.py','run-hc-prompt-128k-parity.py','inspect-hc-rng-source.py','run-hc-tiled-state-logits.py','run-hc-tiled-128k-parity.py','run-gdn-prefetch.py','collect-prefix-parity.py','collect-state-logits.py','collect-prefill-upmix.py','collect-hc-check-rng.py','collect-hc-prompt.py','collect-hc-tiled-loader.py','collect-hc-tiled-model.py')
+    assert controller in ('run-qsa-prefix-capture.py','run-gdn-prefix-capture.py','run-attn-hc-prefix-capture.py','run-moe-prefix-capture.py','run-router-weights.py','run-router-qualification.py','run-router-prefix-parity.py','run-router-128k-capture.py','run-router-128k-parity.py','run-state-logits-parity.py','run-prefill-upmix-qualification.py','run-hc-tiled-loader.py','run-hc-check-rng.py','run-hc-prompt-qualification.py','run-hc-write-norm-qualification.py','run-hc-write-norm-state-logits.py','run-hc-write-norm-128k-parity.py','run-hc-prompt-state-logits.py','run-hc-prompt-128k-parity.py','inspect-hc-rng-source.py','run-hc-tiled-state-logits.py','run-hc-tiled-128k-parity.py','run-gdn-prefetch.py','collect-prefix-parity.py','collect-state-logits.py','collect-prefill-upmix.py','collect-hc-check-rng.py','collect-hc-prompt.py','collect-hc-write-norm.py','collect-hc-tiled-loader.py','collect-hc-tiled-model.py')
     manifest=json.loads((cap/'source-manifest.json').read_text())
     for p,h in manifest.items():assert hashlib.sha256((cap/p).read_bytes()).hexdigest()==h,p
     filename='tools/tensorfold-v061/'+controller;assert filename in manifest
     argv=['python3','-B',str(cap/filename),'--capsule',cap.name,'--attempt',attempt]
     if request.get('postflight'):
-        assert controller in ('collect-prefix-parity.py','collect-state-logits.py','collect-prefill-upmix.py','collect-hc-check-rng.py','collect-hc-prompt.py','collect-hc-tiled-loader.py','collect-hc-tiled-model.py')
+        assert controller in ('collect-prefix-parity.py','collect-state-logits.py','collect-prefill-upmix.py','collect-hc-check-rng.py','collect-hc-prompt.py','collect-hc-write-norm.py','collect-hc-tiled-loader.py','collect-hc-tiled-model.py')
         argv.append('--postflight')
     code=subprocess.run(argv).returncode
     sys.exit(code)
@@ -93,7 +123,7 @@ def name(value):
 
 
 p=argparse.ArgumentParser(description=__doc__)
-p.add_argument('action',choices=('read','upload','launch','download'))
+p.add_argument('action',choices=('read','status','upload','launch','download'))
 p.add_argument('--attempt',type=name)
 p.add_argument('--capsule',type=name)
 p.add_argument('--controller',choices=CONTROLLERS)
@@ -131,7 +161,7 @@ if a.action=='upload':
     (destination/'source.json').write_text(json.dumps({'capsule':cap,'manifest':manifest,'archive_bytes':len(raw),'archive_sha256':request['archive_sha256']},indent=2)+'\n')
 elif a.action=='launch':
     if not a.capsule or not a.attempt or not a.controller:p.error('Launch requires capsule, attempt and known controller')
-    if a.postflight and a.controller not in ('collect-prefix-parity.py','collect-state-logits.py','collect-prefill-upmix.py','collect-hc-check-rng.py','collect-hc-prompt.py','collect-hc-tiled-loader.py','collect-hc-tiled-model.py'):p.error('Postflight requires an owned evidence collector')
+    if a.postflight and a.controller not in ('collect-prefix-parity.py','collect-state-logits.py','collect-prefill-upmix.py','collect-hc-check-rng.py','collect-hc-prompt.py','collect-hc-write-norm.py','collect-hc-tiled-loader.py','collect-hc-tiled-model.py'):p.error('Postflight requires an owned evidence collector')
     request.update(capsule=a.capsule,attempt=a.attempt,controller=a.controller,postflight=a.postflight)
 else:
     if not a.attempt:p.error('Read requires an existing owned attempt')

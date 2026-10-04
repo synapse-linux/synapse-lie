@@ -1,5 +1,31 @@
 # Isolated OpenAI reactive API increment
 
+## HC write/norm GPU qualification preparation — 2026-10-04
+
+Dedicated .158 now runs `native-hc-write-norm-qualification-r1` under the
+unchanged persistent lease. Fixture capsule2c727eb02d343f63 and code capsule
+d5339a383ab32513 preserve the previous421-source/192-runtime snapshot and build
+197 runtime sources with exactly11 changed and five added runtime files.
+The Debug, Release and ASan/UBSan CPU arms each pass14 fixtures; dedicated leak
+detection is enabled. These are completed CPU controls, not GPU model evidence.
+
+The CUDA build remains active. The owned CUDA compiler is observed consuming
+CPU while generating HC variants; no terminal CUDA or numerical result exists.
+The prepared oracle runs the unchanged original five-mode seed1927 check,
+freezes seven inputs/20 outputs and independently replays the exact compiled
+original with PTX/cubin/IR/SASS witnesses. The C diagnostic will compare47 actual
+private inputs/released/fused outputs and60 guarded cases under ordinary/ASan
+and four CUDA tools. These numerical arms are still pending.
+
+Separate model observer capsule20d35133b525bf0d is prepared but not launched.
+Its gate requires6144 actual write/norm selections independently of upmix,
+all548 physical128K state/full-logit fields and all256 output IDs. A separate
+uninstrumented control requires that same-source/same-binary gate first. The
+fixed .158 helper now observes only recorded owned job/container identities
+and bounded logs/process lists without modifying or restarting them.
+[Completed CPU records and preparation bindings](benchmarks/2026-10-04/dgx-hc-write-norm-preparation/preparation.json).
+Full numerical/performance and all remaining engine acceptance stay open.
+
 ## HC writeback/normalization candidate: local contracts — 2026-10-04
 
 The complete original fused operator's five modes are translated in a new CUDA

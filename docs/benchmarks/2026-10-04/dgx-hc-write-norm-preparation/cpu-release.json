@@ -1,0 +1,385 @@
+{
+  "supervisor": {
+    "pid": 2841456,
+    "start_ticks": 83224987,
+    "group": 2841455,
+    "parent": 2841455,
+    "state": "R"
+  },
+  "started_ns": 1791135711853945793,
+  "argv": [
+    "python3",
+    "-B",
+    "-c",
+    "import json,subprocess,sys\ncommands=[['cmake', '-S', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-write-norm-qualification-r1/source', '-B', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-write-norm-qualification-r1/cpu-release', '-DLIE_CORE_ONLY=ON', '-DLIE_TARGET_PLATFORM=dgx-spark', '-DBUILD_TESTING=ON', '-DCMAKE_BUILD_TYPE=Release', '-DLIE_SANITIZERS=OFF'], ['cmake', '--build', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-write-norm-qualification-r1/cpu-release', '--parallel', '2', '--target', 'test-qwen-graph-owner', 'test-linear-layer', 'test-attn-layer', 'test-model-io', 'test-hc', 'test-hc-prompt', 'test-hc-selfcheck-owner', 'test-hc-check-rng-contract', 'test-hc-prefill-upmix-contract', 'test-hc-write-norm', 'test-hc-write-norm-owner', 'test-round', 'test-flow', 'test-generation'], ['ctest', '--test-dir', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-write-norm-qualification-r1/cpu-release', '--output-on-failure', '-R', '^(qwen-graph-owner-cpu|linear-layer-contract-cpu|attn-layer-contract-cpu|model-io-contract-cpu|hc-contract-cpu|hc-prompt-contract-cpu|hc-selfcheck-owner-cpu|hc-write-norm-contract-cpu|hc-write-norm-owner-cpu|hc-check-rng-contract-cpu|hc-prefill-upmix-contract-cpu|reactive-round-cpu|reactive-flow|reactive-generation-cpu)$']]\nfor argv in commands:\n code=subprocess.run(argv).returncode\n print(json.dumps({\"argv\":argv,\"exit_code\":code}),flush=True)\n if code:sys.exit(code)\n"
+  ],
+  "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+  "gpu": false,
+  "memory_budget_mib": 6144,
+  "environment": {
+    "LC_ALL": "C",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "TENSORFOLD_NO_UPDATE_CHECK": "1",
+    "TORCH_EXTENSIONS_DIR": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/torch",
+    "TRITON_CACHE_DIR": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton",
+    "MAX_JOBS": "2",
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+    "CUDA_VISIBLE_DEVICES": ""
+  },
+  "mounts": [
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/d5339a383ab32513",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/d5339a383ab32513",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/2c727eb02d343f63",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/2c727eb02d343f63",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-prompt-qualification-r2/source",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-prompt-qualification-r2/source",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-prompt-qualification-r2/cuda",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-prompt-qualification-r2/cuda",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-write-norm-qualification-r1/source",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-write-norm-qualification-r1/source",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-hc-check-rng-r2/original-fixtures",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-hc-check-rng-r2/original-fixtures",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-hc-write-norm-qualification-r1",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-hc-write-norm-qualification-r1",
+      true
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-write-norm-qualification-r1",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-write-norm-qualification-r1",
+      true
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1",
+      true
+    ]
+  ],
+  "thermal_profile": "fan-controller-firmware-margin-v1",
+  "exit_code": 0,
+  "errors": [],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "container": "9dae5cc8d1e077140a7c5bcd1d6ff5700b86009c52a92adb2d62b7f53e1f8c59",
+  "child": {
+    "pid": 2851282,
+    "start_ticks": 83226092,
+    "group": 2851282,
+    "parent": 2851258,
+    "state": "S"
+  },
+  "state_after": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-10-04T17:41:52.118223229Z",
+    "FinishedAt": "2026-10-04T17:42:02.527220715Z"
+  },
+  "container_exit_code": 0,
+  "owned_processes": [
+    {
+      "pid": 2851282,
+      "start_ticks": 83226092,
+      "group": 2851282,
+      "parent": 2851258,
+      "state": "S"
+    },
+    {
+      "pid": 2851297,
+      "start_ticks": 83226098,
+      "group": 2851282,
+      "parent": 2851282,
+      "state": "R"
+    },
+    {
+      "pid": 2851546,
+      "start_ticks": 83226159,
+      "group": 2851282,
+      "parent": 2851282,
+      "state": "S"
+    },
+    {
+      "pid": 2851547,
+      "start_ticks": 83226166,
+      "group": 2851282,
+      "parent": 2851546,
+      "state": "S"
+    },
+    {
+      "pid": 2851549,
+      "start_ticks": 83226166,
+      "group": 2851282,
+      "parent": 2851547,
+      "state": "S"
+    },
+    {
+      "pid": 2851552,
+      "start_ticks": 83226167,
+      "group": 2851282,
+      "parent": 2851549,
+      "state": "S"
+    },
+    {
+      "pid": 2851611,
+      "start_ticks": 83226170,
+      "group": 2851282,
+      "parent": 2851552,
+      "state": "S"
+    },
+    {
+      "pid": 2851856,
+      "start_ticks": 83226204,
+      "group": 2851282,
+      "parent": 2851611,
+      "state": "S"
+    },
+    {
+      "pid": 2851857,
+      "start_ticks": 83226204,
+      "group": 2851282,
+      "parent": 2851856,
+      "state": "R"
+    },
+    {
+      "pid": 2851915,
+      "start_ticks": 83226208,
+      "group": 2851282,
+      "parent": 2851552,
+      "state": "S"
+    },
+    {
+      "pid": 2851944,
+      "start_ticks": 83226211,
+      "group": 2851282,
+      "parent": 2851915,
+      "state": "S"
+    },
+    {
+      "pid": 2851945,
+      "start_ticks": 83226211,
+      "group": 2851282,
+      "parent": 2851944,
+      "state": "R"
+    },
+    {
+      "pid": 2853375,
+      "start_ticks": 83226323,
+      "group": 2851282,
+      "parent": 2851552,
+      "state": "S"
+    },
+    {
+      "pid": 2853412,
+      "start_ticks": 83226325,
+      "group": 2851282,
+      "parent": 2851552,
+      "state": "S"
+    },
+    {
+      "pid": 2853413,
+      "start_ticks": 83226325,
+      "group": 2851282,
+      "parent": 2853412,
+      "state": "S"
+    },
+    {
+      "pid": 2853429,
+      "start_ticks": 83226325,
+      "group": 2851282,
+      "parent": 2853375,
+      "state": "S"
+    },
+    {
+      "pid": 2853430,
+      "start_ticks": 83226325,
+      "group": 2851282,
+      "parent": 2853429,
+      "state": "R"
+    },
+    {
+      "pid": 2854712,
+      "start_ticks": 83226436,
+      "group": 2851282,
+      "parent": 2851552,
+      "state": "S"
+    },
+    {
+      "pid": 2854713,
+      "start_ticks": 83226436,
+      "group": 2851282,
+      "parent": 2854712,
+      "state": "R"
+    },
+    {
+      "pid": 2855129,
+      "start_ticks": 83226516,
+      "group": 2851282,
+      "parent": 2851547,
+      "state": "S"
+    },
+    {
+      "pid": 2855132,
+      "start_ticks": 83226517,
+      "group": 2851282,
+      "parent": 2855129,
+      "state": "S"
+    },
+    {
+      "pid": 2856686,
+      "start_ticks": 83226646,
+      "group": 2851282,
+      "parent": 2851547,
+      "state": "S"
+    },
+    {
+      "pid": 2856689,
+      "start_ticks": 83226647,
+      "group": 2851282,
+      "parent": 2856686,
+      "state": "S"
+    },
+    {
+      "pid": 2856901,
+      "start_ticks": 83226660,
+      "group": 2851282,
+      "parent": 2856689,
+      "state": "S"
+    },
+    {
+      "pid": 2857994,
+      "start_ticks": 83226763,
+      "group": 2851282,
+      "parent": 2851547,
+      "state": "S"
+    },
+    {
+      "pid": 2857997,
+      "start_ticks": 83226763,
+      "group": 2851282,
+      "parent": 2857994,
+      "state": "S"
+    },
+    {
+      "pid": 2858056,
+      "start_ticks": 83226767,
+      "group": 2851282,
+      "parent": 2857997,
+      "state": "S"
+    },
+    {
+      "pid": 2858146,
+      "start_ticks": 83226772,
+      "group": 2851282,
+      "parent": 2857997,
+      "state": "R"
+    },
+    {
+      "pid": 2858951,
+      "start_ticks": 83226859,
+      "group": 2851282,
+      "parent": 2851547,
+      "state": "S"
+    },
+    {
+      "pid": 2858954,
+      "start_ticks": 83226860,
+      "group": 2851282,
+      "parent": 2858951,
+      "state": "S"
+    },
+    {
+      "pid": 2859158,
+      "start_ticks": 83226878,
+      "group": 2851282,
+      "parent": 2858954,
+      "state": "S"
+    },
+    {
+      "pid": 2859217,
+      "start_ticks": 83226880,
+      "group": 2851282,
+      "parent": 2859158,
+      "state": "S"
+    },
+    {
+      "pid": 2859218,
+      "start_ticks": 83226881,
+      "group": 2851282,
+      "parent": 2859217,
+      "state": "R"
+    },
+    {
+      "pid": 2860059,
+      "start_ticks": 83226990,
+      "group": 2851282,
+      "parent": 2851547,
+      "state": "S"
+    },
+    {
+      "pid": 2860062,
+      "start_ticks": 83226991,
+      "group": 2851282,
+      "parent": 2860059,
+      "state": "S"
+    },
+    {
+      "pid": 2860127,
+      "start_ticks": 83226996,
+      "group": 2851282,
+      "parent": 2860062,
+      "state": "S"
+    },
+    {
+      "pid": 2860128,
+      "start_ticks": 83226996,
+      "group": 2851282,
+      "parent": 2860127,
+      "state": "S"
+    },
+    {
+      "pid": 2860810,
+      "start_ticks": 83227102,
+      "group": 2851282,
+      "parent": 2851282,
+      "state": "S"
+    }
+  ],
+  "container_removed": true,
+  "ended_ns": 1791135723557448182,
+  "signals": []
+}

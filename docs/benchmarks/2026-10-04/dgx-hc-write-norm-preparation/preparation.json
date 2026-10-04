@@ -1,0 +1,51 @@
+{
+  "schema": "lie.hc_write_norm.qualification_preparation.v1",
+  "scope": "three completed CPU fixture suites and prepared numerical controls; not completed CUDA/numerical/model/performance qualification",
+  "python_ast_passed": 6,
+  "embedded_program_ast_passed": 3,
+  "source_sha256": {
+    "tools/dgx-parity-remote.py": "5e403ab3fe3925d1728b36cdebe1489ebda9f2479882dd2846acc966ba9bf563",
+    "tools/tensorfold-v061/probe-hc-write-norm.py": "809a83fef978a2fb88a46ad0a967e711891bfa2b1f0f8f96559e500a1d56f176",
+    "tools/tensorfold-v061/run-hc-write-norm-qualification.py": "c807ed5a299aa789dd630b54a037c2466920b38d08fb6e4a4308013d27bbc6fb",
+    "tools/tensorfold-v061/run-hc-write-norm-state-logits.py": "5d85cd1b5a20befbfaad4a0080c3e2ada812f6b648515f3a6674d0f91642759b",
+    "tools/tensorfold-v061/run-hc-write-norm-128k-parity.py": "0a4d2db98866700a51df8dcb7b22116f7bd101df189c9ade805d532500afe7e5",
+    "tools/tensorfold-v061/collect-hc-write-norm.py": "a403e9b6fa061a6d7f9f91ad97bae72bcee1129788c73c0cf815e052373f52b6"
+  },
+  "completed_cpu_controls": {
+    "cpu-debug": {
+      "exit_code": 0,
+      "tests_passed": 14,
+      "result_sha256": "5bc183cd61ce308051c897200e40b63ff127876f57266ad2f965027f6db6720e",
+      "command_log_sha256": "c363e82ad9c72a7c0e6cc226dcd37f7d2bc03e4607560664bb594e50dff3b7e1"
+    },
+    "cpu-release": {
+      "exit_code": 0,
+      "tests_passed": 14,
+      "result_sha256": "28a1720d41abb983a206e2082d995f6902ce4b6a1a5208284c18e1a6e691f64b",
+      "command_log_sha256": "06b132638c110e6c0e6ea7bf9764cedabb1a1e60271792d3175aa2706125a4cd"
+    },
+    "cpu-asan": {
+      "exit_code": 0,
+      "tests_passed": 14,
+      "result_sha256": "2a5e314d5b395797c7f155bbad2938267bb2375570a9ac210b34bab86bd7a82f",
+      "command_log_sha256": "e1d487e8dc5ccb7ba617a9f7eae5e5c4b7c0cbc866aadeb828190f4652777377"
+    }
+  },
+  "remote_attempt": "native-hc-write-norm-qualification-r1",
+  "fixture_capsule": "2c727eb02d343f63",
+  "code_capsule": "d5339a383ab32513",
+  "model_observer_capsule": "20d35133b525bf0d",
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "production_files_verified": 197,
+  "cuda_build_completed": false,
+  "original_private_gpu_comparison_completed": false,
+  "model_byte_parity_accepted": false,
+  "performance_accepted": false,
+  "complete_conversion_accepted": false,
+  "live_build_observation_sha256": "8b8ae5af5559de376b7954749fe3416229b262f07f08cbe101a53469c38001ab",
+  "previous_goal_turn_classification": "progress"
+}
