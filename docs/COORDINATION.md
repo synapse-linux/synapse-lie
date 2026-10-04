@@ -1,5 +1,24 @@
 # DS4 / synapse-lie coordination
 
+## Deferred-flow fresh qualification admission active — 2026-10-04
+
+Dedicated .158 reacquires the original persistent lease device66306/inode35395086
+for the complete candidate campaign. First attempt r1 preserves controller125/
+host-driver compiler1 and a clean postflight/released lease; only driver
+indentation changes before fresh r2. Code capsule0d2e993ada8f73a4 and corrected
+qualification capsuleb28f1af03b5556b1 bind200 runtime files and preserve every
+preceding numerical kernel. Debug/Release/ASan/UBSan each pass16 fixtures with
+LSan enabled; host-driver and new-copy NVCC compilation also pass.
+
+`native-deferred-flow-qualification-r2` is active in the full CUDA build.
+Read-only status verifies supervisor PID3076214/start84169591 and container
+PID3109775/start84179207 remain live, with no errors/OOM/restart. This observation
+is not numerical qualification or lease retirement. The original reference
+remains stopped; model files and prior qualified sources/artifacts stay readonly.
+Model capsuledf3280a357141f89 is prepared/unlaunched and gated on all28 arms.
+No .157/DS4 action, foreign signal, reference restart, install, tuning, conversion
+or publication occurs. [Current-source preparation](DGX-DEFERRED-FLOW.md).
+
 ## Deferred-flow local candidate; fresh GPU admission pending — 2026-10-04
 
 This increment changes only the dedicated feature/dgx-spark local worktree.

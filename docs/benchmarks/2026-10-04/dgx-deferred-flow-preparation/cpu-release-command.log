@@ -1,0 +1,283 @@
+-- The C compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Performing Test LIE_COMPILER_IS_AARCH64_LINUX
+-- Performing Test LIE_COMPILER_IS_AARCH64_LINUX - Success
+-- DGX Spark preparation: C17 core/protocol only; no CUDA model executor
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Found Python3: /usr/bin/python3.12 (found version "3.12.3") found components: Interpreter
+-- Configuring done (0.4s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cpu-release
+{"argv": ["cmake", "-S", "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source", "-B", "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cpu-release", "-DLIE_CORE_ONLY=ON", "-DLIE_TARGET_PLATFORM=dgx-spark", "-DBUILD_TESTING=ON", "-DCMAKE_BUILD_TYPE=Release", "-DLIE_SANITIZERS=OFF"], "exit_code": 0}
+[  0%] Building C object CMakeFiles/lie_cuda_attn_prep_contract.dir/src/cuda_attn_prep_contract.c.o
+[  3%] Building C object CMakeFiles/lie_weights.dir/src/weights.c.o
+[  6%] Linking C static library liblie_cuda_attn_prep_contract.a
+[  6%] Built target lie_cuda_attn_prep_contract
+[  6%] Building C object CMakeFiles/lie_cuda_qmm_contract.dir/src/cuda_qmm_contract.c.o
+[  6%] Building C object CMakeFiles/lie_weights.dir/src/affine4.c.o
+[  6%] Linking C static library liblie_cuda_qmm_contract.a
+[  6%] Built target lie_cuda_qmm_contract
+[  6%] Building C object CMakeFiles/lie_cuda_expert_contract.dir/src/cuda_expert_contract.c.o
+[  6%] Building C object CMakeFiles/lie_weights.dir/src/affine4_tiled.c.o
+[ 10%] Building C object CMakeFiles/lie_weights.dir/src/expert4.c.o
+[ 13%] Linking C static library liblie_cuda_expert_contract.a
+[ 13%] Built target lie_cuda_expert_contract
+[ 13%] Linking C static library liblie_weights.a
+[ 13%] Building C object CMakeFiles/lie_cuda_gdn_contract.dir/src/cuda_gdn_contract.c.o
+[ 13%] Built target lie_weights
+[ 17%] Building C object CMakeFiles/lie_cuda_attention_contract.dir/src/cuda_attention_contract.c.o
+[ 17%] Building C object CMakeFiles/lie_cuda_gdn_contract.dir/src/cuda_gdn_block_contract.c.o
+[ 20%] Linking C static library liblie_cuda_gdn_contract.a
+[ 20%] Linking C static library liblie_cuda_attention_contract.a
+[ 20%] Built target lie_cuda_gdn_contract
+[ 20%] Built target lie_cuda_attention_contract
+[ 24%] Building C object CMakeFiles/lie_cuda_qsa_contract.dir/src/cuda_qsa_contract.c.o
+[ 24%] Building C object CMakeFiles/lie_cuda_qwen_state_contract.dir/src/cuda_qwen_state_contract.c.o
+[ 24%] Building C object CMakeFiles/lie_cuda_qsa_contract.dir/src/cuda_qsa_score_contract.c.o
+[ 27%] Linking C static library liblie_cuda_qwen_state_contract.a
+[ 27%] Built target lie_cuda_qwen_state_contract
+[ 31%] Linking C static library liblie_cuda_qsa_contract.a
+[ 31%] Building C object CMakeFiles/lie_cuda_embedding_contract.dir/src/cuda_embedding_contract.c.o
+[ 31%] Built target lie_cuda_qsa_contract
+[ 34%] Linking C static library liblie_cuda_embedding_contract.a
+[ 37%] Building C object CMakeFiles/lie_qwen_gdn_weights.dir/src/models/qwen_gdn_weights.c.o
+[ 37%] Built target lie_cuda_embedding_contract
+[ 37%] Building C object CMakeFiles/lie_qwen_io_weights.dir/src/models/qwen_io_weights.c.o
+[ 37%] Linking C static library liblie_qwen_gdn_weights.a
+[ 41%] Linking C static library liblie_qwen_io_weights.a
+[ 41%] Built target lie_qwen_gdn_weights
+[ 41%] Built target lie_qwen_io_weights
+[ 41%] Building C object CMakeFiles/lie_qwen_ple_weights.dir/src/models/qwen_ngram.c.o
+[ 44%] Building C object CMakeFiles/lie_qwen_attn_weights.dir/src/models/qwen_attn_weights.c.o
+[ 44%] Linking C static library liblie_qwen_attn_weights.a
+[ 44%] Building C object CMakeFiles/lie_qwen_ple_weights.dir/src/models/qwen_ple_weights.c.o
+[ 44%] Built target lie_qwen_attn_weights
+[ 44%] Building C object CMakeFiles/lie_qwen_hc_weights.dir/src/models/qwen_hc_weights.c.o
+[ 48%] Linking C static library liblie_qwen_ple_weights.a
+[ 51%] Linking C static library liblie_qwen_hc_weights.a
+[ 51%] Built target lie_qwen_ple_weights
+[ 51%] Built target lie_qwen_hc_weights
+[ 51%] Building C object CMakeFiles/lie_cuda_ple_contract.dir/src/cuda_ple_contract.c.o
+[ 51%] Building C object CMakeFiles/lie_qwen_moe_weights.dir/src/models/qwen_moe_weights.c.o
+[ 55%] Linking C static library liblie_cuda_ple_contract.a
+[ 58%] Linking C static library liblie_qwen_moe_weights.a
+[ 58%] Built target lie_cuda_ple_contract
+[ 58%] Built target lie_qwen_moe_weights
+[ 58%] Building C object CMakeFiles/lie_cuda_hc_contract.dir/src/cuda_hc_contract.c.o
+[ 58%] Building C object CMakeFiles/lie_cuda_moe_contract.dir/src/cuda_moe_contract.c.o
+[ 62%] Linking C static library liblie_cuda_hc_contract.a
+[ 65%] Linking C static library liblie_cuda_moe_contract.a
+[ 65%] Built target lie_cuda_hc_contract
+[ 65%] Built target lie_cuda_moe_contract
+[ 68%] Building C object CMakeFiles/lie_cuda_attn_block_contract.dir/src/cuda_attn_block_contract.c.o
+[ 68%] Building C object CMakeFiles/lie_qwen_model_weights.dir/src/models/qwen_model_weights.c.o
+[ 68%] Linking C static library liblie_cuda_attn_block_contract.a
+[ 72%] Linking C static library liblie_qwen_model_weights.a
+[ 72%] Built target lie_cuda_attn_block_contract
+[ 72%] Built target lie_qwen_model_weights
+[ 75%] Building C object CMakeFiles/lie_cuda_hc_write_norm_contract.dir/src/cuda_hc_write_norm_contract.c.o
+[ 75%] Linking C static library liblie_cuda_hc_write_norm_contract.a
+[ 75%] Built target lie_cuda_hc_write_norm_contract
+[ 79%] Building C object CMakeFiles/lie_cuda_hc_prompt_contract.dir/src/cuda_hc_prompt_contract.c.o
+[ 79%] Linking C static library liblie_cuda_hc_prompt_contract.a
+[ 79%] Built target lie_cuda_hc_prompt_contract
+[ 82%] Building C object CMakeFiles/lie_cuda_attn_layer_contract.dir/src/cuda_attn_layer_contract.c.o
+[ 82%] Building C object CMakeFiles/lie_cuda_linear_contract.dir/src/cuda_linear_contract.c.o
+[ 86%] Linking C static library liblie_cuda_linear_contract.a
+[ 86%] Linking C static library liblie_cuda_attn_layer_contract.a
+[ 86%] Built target lie_cuda_attn_layer_contract
+[ 86%] Built target lie_cuda_linear_contract
+[ 89%] Building C object CMakeFiles/lie_cuda_head_contract.dir/src/cuda_head_contract.c.o
+[ 89%] Linking C static library liblie_cuda_head_contract.a
+[ 89%] Built target lie_cuda_head_contract
+[ 89%] Building C object CMakeFiles/lie_cuda_qwen_graph_contract.dir/src/cuda_qwen_graph_contract.c.o
+[ 93%] Building C object CMakeFiles/lie_cuda_qwen_graph_contract.dir/src/cuda_qwen_graph_copy_contract.c.o
+[ 93%] Linking C static library liblie_cuda_qwen_graph_contract.a
+[ 93%] Built target lie_cuda_qwen_graph_contract
+[ 93%] Building C object CMakeFiles/test-qwen-graph-owner.dir/tests/qwen_model_fixture.c.o
+[ 96%] Building C object CMakeFiles/test-qwen-graph-owner.dir/tests/test_qwen_graph_owner.c.o
+[ 96%] Building C object CMakeFiles/test-qwen-graph-owner.dir/src/cuda_qwen_graph.c.o
+[100%] Linking C executable test-qwen-graph-owner
+[100%] Built target test-qwen-graph-owner
+[  0%] Built target lie_cuda_qmm_contract
+[ 11%] Built target lie_cuda_expert_contract
+[ 11%] Building C object CMakeFiles/lie_cuda_affine4_contract.dir/src/cuda_affine4_contract.c.o
+[ 22%] Built target lie_cuda_gdn_contract
+[ 22%] Linking C static library liblie_cuda_affine4_contract.a
+[ 33%] Built target lie_cuda_hc_contract
+[ 33%] Built target lie_cuda_affine4_contract
+[ 44%] Built target lie_cuda_moe_contract
+[ 55%] Built target lie_cuda_hc_write_norm_contract
+[ 66%] Built target lie_cuda_hc_prompt_contract
+[ 77%] Built target lie_cuda_linear_contract
+[ 88%] Building C object CMakeFiles/test-linear-layer.dir/tests/test_linear_layer.c.o
+[ 88%] Building C object CMakeFiles/test-linear-layer.dir/src/cuda_linear_layer.c.o
+[100%] Linking C executable test-linear-layer
+[100%] Built target test-linear-layer
+[  0%] Built target lie_cuda_qmm_contract
+[  7%] Built target lie_cuda_attn_prep_contract
+[ 15%] Built target lie_cuda_expert_contract
+[ 23%] Built target lie_cuda_attention_contract
+[ 38%] Built target lie_cuda_qsa_contract
+[ 46%] Built target lie_cuda_hc_contract
+[ 53%] Built target lie_cuda_attn_block_contract
+[ 61%] Built target lie_cuda_moe_contract
+[ 69%] Built target lie_cuda_hc_write_norm_contract
+[ 76%] Built target lie_cuda_hc_prompt_contract
+[ 84%] Built target lie_cuda_attn_layer_contract
+[ 92%] Building C object CMakeFiles/test-attn-layer.dir/tests/test_attn_layer.c.o
+[ 92%] Building C object CMakeFiles/test-attn-layer.dir/src/cuda_attn_layer.c.o
+[100%] Linking C executable test-attn-layer
+[100%] Built target test-attn-layer
+[  0%] Built target lie_cuda_qmm_contract
+[ 16%] Built target lie_cuda_embedding_contract
+[ 33%] Built target lie_cuda_hc_contract
+[ 50%] Built target lie_cuda_hc_write_norm_contract
+[ 66%] Built target lie_cuda_hc_prompt_contract
+[ 83%] Built target lie_cuda_head_contract
+[ 83%] Building C object CMakeFiles/test-model-io.dir/src/cuda_head.c.o
+[ 83%] Building C object CMakeFiles/test-model-io.dir/tests/test_model_io.c.o
+[100%] Linking C executable test-model-io
+[100%] Built target test-model-io
+[  0%] Built target lie_cuda_qmm_contract
+[ 50%] Built target lie_cuda_hc_contract
+[100%] Building C object CMakeFiles/test-hc.dir/tests/test_hc.c.o
+[100%] Building C object CMakeFiles/test-hc.dir/src/cuda_hc.c.o
+[100%] Linking C executable test-hc
+[100%] Built target test-hc
+[  0%] Built target lie_cuda_qmm_contract
+[  0%] Building C object CMakeFiles/lie_cuda_hc_prefill_contract.dir/src/cuda_hc_prefill_contract.c.o
+[ 25%] Built target lie_cuda_hc_contract
+[ 25%] Linking C static library liblie_cuda_hc_prefill_contract.a
+[ 50%] Built target lie_cuda_hc_write_norm_contract
+[ 50%] Built target lie_cuda_hc_prefill_contract
+[ 75%] Built target lie_cuda_hc_prompt_contract
+[100%] Building C object CMakeFiles/test-hc-prompt.dir/tests/test_hc_prompt.c.o
+[100%] Building C object CMakeFiles/test-hc-prompt.dir/src/cuda_hc_prompt.c.o
+[100%] Linking C executable test-hc-prompt
+[100%] Built target test-hc-prompt
+[  0%] Building C object CMakeFiles/lie_cuda_hc_check_rng_contract.dir/src/cuda_hc_check_rng_contract.c.o
+[  0%] Built target lie_cuda_qmm_contract
+[  0%] Built target lie_cuda_hc_prefill_contract
+[ 16%] Linking C static library liblie_cuda_hc_check_rng_contract.a
+[ 33%] Built target lie_cuda_hc_contract
+[ 33%] Built target lie_cuda_hc_check_rng_contract
+[ 50%] Built target lie_cuda_hc_write_norm_contract
+[ 66%] Built target lie_cuda_hc_prompt_contract
+[ 83%] Building C object CMakeFiles/test-hc-selfcheck-owner.dir/tests/test_hc_selfcheck_owner.c.o
+[ 83%] Building C object CMakeFiles/test-hc-selfcheck-owner.dir/src/cuda_hc_selfcheck.c.o
+[100%] Linking C executable test-hc-selfcheck-owner
+[100%] Built target test-hc-selfcheck-owner
+[ 50%] Built target lie_cuda_hc_check_rng_contract
+[100%] Building C object CMakeFiles/test-hc-check-rng-contract.dir/tests/test_hc_check_rng_contract.c.o
+[100%] Linking C executable test-hc-check-rng-contract
+[100%] Built target test-hc-check-rng-contract
+[  0%] Built target lie_cuda_hc_prefill_contract
+[100%] Building C object CMakeFiles/test-hc-prefill-upmix-contract.dir/tests/test_hc_prefill_upmix_contract.c.o
+[100%] Linking C executable test-hc-prefill-upmix-contract
+[100%] Built target test-hc-prefill-upmix-contract
+[  0%] Built target lie_cuda_qmm_contract
+[ 33%] Built target lie_cuda_hc_contract
+[ 66%] Built target lie_cuda_hc_write_norm_contract
+[ 66%] Building C object CMakeFiles/test-hc-write-norm.dir/tests/test_hc_write_norm.c.o
+[100%] Building C object CMakeFiles/test-hc-write-norm.dir/src/cuda_hc_write_norm.c.o
+[100%] Linking C executable test-hc-write-norm
+[100%] Built target test-hc-write-norm
+[  0%] Built target lie_cuda_qmm_contract
+[ 25%] Built target lie_cuda_hc_check_rng_contract
+[ 50%] Built target lie_cuda_hc_contract
+[ 75%] Built target lie_cuda_hc_write_norm_contract
+[ 75%] Building C object CMakeFiles/test-hc-write-norm-owner.dir/tests/test_hc_write_norm_owner.c.o
+[100%] Building C object CMakeFiles/test-hc-write-norm-owner.dir/src/cuda_hc_write_norm_check.c.o
+[100%] Linking C executable test-hc-write-norm-owner
+[100%] Built target test-hc-write-norm-owner
+[  0%] Building C object CMakeFiles/lie_flow.dir/src/flow.c.o
+[ 33%] Linking C static library liblie_flow.a
+[ 33%] Built target lie_flow
+[ 33%] Building C object CMakeFiles/lie_round.dir/src/round.c.o
+[ 66%] Linking C static library liblie_round.a
+[ 66%] Built target lie_round
+[ 66%] Building C object CMakeFiles/test-round.dir/tests/test_round.c.o
+[100%] Linking C executable test-round
+[100%] Built target test-round
+[ 50%] Built target lie_flow
+[ 50%] Building C object CMakeFiles/test-flow.dir/tests/test_flow.c.o
+[100%] Linking C executable test-flow
+[100%] Built target test-flow
+[  0%] Building C object CMakeFiles/lie_sampling.dir/src/sampling.c.o
+[ 25%] Built target lie_flow
+[ 50%] Building C object CMakeFiles/lie_io.dir/src/io.c.o
+[ 50%] Linking C static library liblie_sampling.a
+[ 50%] Built target lie_sampling
+[ 50%] Linking C static library liblie_io.a
+[ 50%] Built target lie_io
+[ 50%] Building C object CMakeFiles/lie_generation.dir/src/generation.c.o
+[ 75%] Linking C static library liblie_generation.a
+[ 75%] Built target lie_generation
+[100%] Building C object CMakeFiles/test-generation.dir/tests/test_generation.c.o
+[100%] Linking C executable test-generation
+[100%] Built target test-generation
+[  0%] Built target lie_cuda_qmm_contract
+[ 50%] Built target lie_cuda_ple_contract
+[100%] Building C object CMakeFiles/test-ple.dir/tests/test_ple.c.o
+[100%] Building C object CMakeFiles/test-ple.dir/src/cuda_ple.c.o
+[100%] Linking C executable test-ple
+[100%] Built target test-ple
+[ 18%] Built target lie_weights
+[ 27%] Built target lie_qwen_moe_weights
+[ 36%] Built target lie_qwen_gdn_weights
+[ 45%] Built target lie_qwen_io_weights
+[ 54%] Built target lie_qwen_ple_weights
+[ 63%] Built target lie_qwen_attn_weights
+[ 72%] Built target lie_qwen_hc_weights
+[ 81%] Built target lie_qwen_model_weights
+[ 90%] Building C object CMakeFiles/test-qwen-model-weights.dir/tests/test_qwen_model_weights.c.o
+[ 90%] Building C object CMakeFiles/test-qwen-model-weights.dir/tests/qwen_model_fixture.c.o
+[100%] Linking C executable test-qwen-model-weights
+[100%] Built target test-qwen-model-weights
+{"argv": ["cmake", "--build", "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cpu-release", "--parallel", "2", "--target", "test-qwen-graph-owner", "test-linear-layer", "test-attn-layer", "test-model-io", "test-hc", "test-hc-prompt", "test-hc-selfcheck-owner", "test-hc-check-rng-contract", "test-hc-prefill-upmix-contract", "test-hc-write-norm", "test-hc-write-norm-owner", "test-round", "test-flow", "test-generation", "test-ple", "test-qwen-model-weights"], "exit_code": 0}
+Internal ctest changing into directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cpu-release
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cpu-release
+      Start  1: reactive-round-cpu
+ 1/16 Test  #1: reactive-round-cpu ................   Passed    0.00 sec
+      Start  2: reactive-flow
+ 2/16 Test  #2: reactive-flow .....................   Passed    0.02 sec
+      Start  6: reactive-generation-cpu
+ 3/16 Test  #6: reactive-generation-cpu ...........   Passed    0.00 sec
+      Start 10: qwen-graph-owner-cpu
+ 4/16 Test #10: qwen-graph-owner-cpu ..............   Passed    0.01 sec
+      Start 14: qwen-model-weight-catalogue-cpu
+ 5/16 Test #14: qwen-model-weight-catalogue-cpu ...   Passed    0.00 sec
+      Start 16: ple-contract-cpu
+ 6/16 Test #16: ple-contract-cpu ..................   Passed    0.00 sec
+      Start 19: model-io-contract-cpu
+ 7/16 Test #19: model-io-contract-cpu .............   Passed    0.00 sec
+      Start 21: attn-layer-contract-cpu
+ 8/16 Test #21: attn-layer-contract-cpu ...........   Passed    0.17 sec
+      Start 28: linear-layer-contract-cpu
+ 9/16 Test #28: linear-layer-contract-cpu .........   Passed    0.01 sec
+      Start 31: hc-contract-cpu
+10/16 Test #31: hc-contract-cpu ...................   Passed    0.00 sec
+      Start 32: hc-prompt-contract-cpu
+11/16 Test #32: hc-prompt-contract-cpu ............   Passed    0.00 sec
+      Start 33: hc-selfcheck-owner-cpu
+12/16 Test #33: hc-selfcheck-owner-cpu ............   Passed    0.00 sec
+      Start 34: hc-write-norm-contract-cpu
+13/16 Test #34: hc-write-norm-contract-cpu ........   Passed    0.00 sec
+      Start 35: hc-write-norm-owner-cpu
+14/16 Test #35: hc-write-norm-owner-cpu ...........   Passed    0.00 sec
+      Start 36: hc-prefill-upmix-contract-cpu
+15/16 Test #36: hc-prefill-upmix-contract-cpu .....   Passed    0.00 sec
+      Start 37: hc-check-rng-contract-cpu
+16/16 Test #37: hc-check-rng-contract-cpu .........   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 16
+
+Total Test time (real) =   0.23 sec
+{"argv": ["ctest", "--test-dir", "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cpu-release", "--output-on-failure", "-R", "^(qwen-graph-owner-cpu|linear-layer-contract-cpu|attn-layer-contract-cpu|model-io-contract-cpu|hc-contract-cpu|hc-prompt-contract-cpu|hc-selfcheck-owner-cpu|hc-write-norm-contract-cpu|hc-write-norm-owner-cpu|hc-check-rng-contract-cpu|hc-prefill-upmix-contract-cpu|reactive-round-cpu|reactive-flow|reactive-generation-cpu|ple-contract-cpu|qwen-model-weight-catalogue-cpu)$"], "exit_code": 0}

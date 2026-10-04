@@ -38,13 +38,14 @@ static void hc(builder *b,const char *stem,unsigned inject) {
     vector(b,stem,"hc_norm.weight",512);
 }
 static void write_all(int fd,const void *p,size_t n) { const char *s=p;while(n) { ssize_t k=write(fd,s,n);assert(k>0);s+=k;n-=(size_t)k; } }
-void qwen_model_fixture_create(qwen_model_fixture *f) {
+void qwen_model_fixture_create_ple_at(qwen_model_fixture *f,unsigned ple_layer) {
+    assert(ple_layer<2);
     memset(f,0,sizeof(*f));strcpy(f->directory,"qwen-model-XXXXXX");assert(mkdtemp(f->directory));
     f->fd=open(f->directory,O_RDONLY|O_DIRECTORY);assert(f->fd>=0);
     f->config=(lie_qwen_mlx_config){.hidden=512,.layers=2,.vocab=129,.layer_types={LIE_QWEN_LINEAR,LIE_QWEN_ATTENTION},.heads=24,.kv_heads=2,.head_dim=256,.rotary_dim=64,.rope_theta=1e7,
         .rms_epsilon=1e-6,.key_heads=8,.value_heads=24,.key_dim=128,.value_dim=128,.conv_kernel=4,.experts=2,.top_k=1,.moe_width=32,.shared_width=32,.hc_streams=1,.hc_lowrank=32,
         .index_heads=4,.index_kv_heads=1,.index_dim=128,.index_budget=2048,.index_ratio=4,.bits=4,.group_size=32,
-        .ple_count=1,.ple_layers={0},.ple_eos=99,.ple_dim=64,.ple_kernel=4,.ngram_size=3,.ngram_heads=1,.ngram_vocab_base=17,.ngram_divisor=4,.ngram_seed=1234,.ngram_shards=2};
+        .ple_count=1,.ple_layers={ple_layer},.ple_eos=99,.ple_dim=64,.ple_kernel=4,.ngram_size=3,.ngram_heads=1,.ngram_vocab_base=17,.ngram_divisor=4,.ngram_seed=1234,.ngram_shards=2};
     builder *b=calloc(1,sizeof(*b));assert(b);append(b->header,&b->hlen,"{");append(b->index,&b->ilen,"{\"weight_map\":{");
     matrix(b,"language_model.model.embed_tokens",0,129,512);matrix(b,"language_model.lm_head",0,129,512);hc(b,"language_model.model.hyper_connection_mixer",0);
     for(unsigned layer=0;layer<2;++layer) {
@@ -62,7 +63,7 @@ void qwen_model_fixture_create(qwen_model_fixture *f) {
         snprintf(name,sizeof(name),"%s.gate.weight",stem);tensor(b,name,"BF16","2,512",2048,0x3b803b80u);
         snprintf(name,sizeof(name),"%s.shared_expert_gate",stem);matrix(b,name,0,1,512);
     }
-    const char *stem="language_model.model.layers.0.ple";char name[256];
+    char stem[64],name[256];snprintf(stem,sizeof(stem),"language_model.model.layers.%u.ple",ple_layer);
     for(unsigned j=0;j<2;++j) { snprintf(name,sizeof(name),"%s.%s_proj",stem,j?"value":"key");matrix(b,name,0,512,64); }
     size_t constants[3];const char *cn[]={"layer_multipliers","ngram_heads_offsets","ngram_heads_vocab_sizes"};
     for(unsigned j=0;j<3;++j) { snprintf(name,sizeof(name),"%s.ple_embedding.%s",stem,cn[j]);constants[j]=tensor(b,name,"I64",j?"2":"3",j?16:24,0); }
@@ -81,6 +82,7 @@ void qwen_model_fixture_create(qwen_model_fixture *f) {
     for(unsigned j=0;j<3;++j) { size_t n=j?2:3;for(size_t k=0;k<n*8;++k)buffer[k]=(unsigned char)(cv[j][k/8]>>((k%8)*8));assert(pwrite(f->shard,buffer,n*8,(off_t)(8+b->hlen+constants[j]))==(ssize_t)(n*8)); }
     lie_qwen_ngram_destroy(&plan);int map=openat(f->fd,"model.safetensors.index.json",O_WRONLY|O_CREAT|O_EXCL,0600);assert(map>=0);write_all(map,b->index,b->ilen);assert(!close(map));f->payload_bytes=b->total;free(b);
 }
+void qwen_model_fixture_create(qwen_model_fixture *f) { qwen_model_fixture_create_ple_at(f,0); }
 void qwen_model_fixture_close(qwen_model_fixture *f) {
     assert(!close(f->shard));assert(!unlinkat(f->fd,"all.safetensors",0));assert(!unlinkat(f->fd,"model.safetensors.index.json",0));assert(!close(f->fd));assert(!rmdir(f->directory));
 }

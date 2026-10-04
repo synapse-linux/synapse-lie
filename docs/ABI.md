@@ -11,6 +11,12 @@ runs for HEAD_NONE while no logits loan is exposed. State/public metrics layouts
 and reactive completion/publication contracts stay unchanged. This wiring has
 CPU-contract/sanitizer evidence only; fresh GPU/model acceptance remains open.
 
+The subsequent source-bound preparation changes no runtime ABI. Qualification
+driver/new-copy NVCC compilation and16 CPU fixtures in three .158 variants pass;
+the full CUDA build is active. New observer hooks record actual deferred linear,
+attention and no-logits submissions; they are diagnostic-only and are not linked
+into uninstrumented performance controls. GPU/model acceptance remains open.
+
 The [final HC readout preparation](DGX-HEAD-READOUT.md) adds
 `lie_cuda_head_readout_enqueue` without changing head/profile layouts. It
 validates the full canonical descriptor, submits guarded HC and checks the

@@ -1,0 +1,219 @@
+{
+  "schema": "lie.deferred_flow.qualification_preparation.v1",
+  "scope": "Completed CPU/early NVCC compilation preparation and live full CUDA build; not GPU/model/performance qualification",
+  "source_sha256": {
+    "CMakeLists.txt": "8f88ce0a2d76958f935cc0d522c4081ea285f0f5bf958f3474853f852e1b2880",
+    "tests/qwen_model_fixture.c": "646827e5c08c14b8b75cd9b29c757172f6cc6eccb55f140d73f36f0c1bad3cc5",
+    "tests/qwen_model_fixture.h": "cb4f74653fc37f724bc6d0054e247f4999d028530e42f27f5154cb0089148df7",
+    "tests/test_cuda_qwen_graph.c": "cd69eca1e2835c592a61803d2df538819ddfbf03684e54e11fe699d9a3c49512",
+    "tools/dgx-parity-remote.py": "63fc12b39a8c503bfdd4a7b01371d51cbd1b52caf3557cb40804cc2ea7eb29f4",
+    "tests/cuda_deferred_flow_qualification.c": "a0ae224c073c488b6de62927773685c6e26848ebdd8ede69093ec9c0d6ea48cf",
+    "tests/cuda_deferred_flow_state_logits_capture.c": "a127534888c9722863fda34d83dc8edaa1ad38caea1d6059b4cc672de0529c68",
+    "tools/tensorfold-v061/run-deferred-flow-qualification.py": "58b7aae2f1da4b11626b9c1887b77ac578b26cde13107f66af11c3159d65aaa1",
+    "tools/tensorfold-v061/run-deferred-flow-state-logits.py": "2946bcec4e3d8edeabd01b1c3aed1679d89141d027c5b69d74da4c8c2cac6eef",
+    "tools/tensorfold-v061/run-deferred-flow-128k-parity.py": "920a05e67d585d5ec2d38aa942c2bc0c7e360df2cfd4a8cd56ed7fc7cf410aff"
+  },
+  "python_ast_passed": 4,
+  "capsules": {
+    "0d2e993ada8f73a4": {
+      "source_manifest": {
+        "CMakeLists.txt": "8f88ce0a2d76958f935cc0d522c4081ea285f0f5bf958f3474853f852e1b2880",
+        "include/lie/cuda_attn_layer.h": "35d78ac066ece7d7a8cc3f25113615bc8e7daed542fd27458ae549f38e06f739",
+        "include/lie/cuda_head.h": "b65630f2c5bc8cc0395ff95d07a566b25078e31809b9aa00f71db98b36cd691c",
+        "include/lie/cuda_linear_layer.h": "f0b27fade2fbcd6b9717fb38d0de61e784360db1cff86d16d5717ffbaaac0b02",
+        "include/lie/cuda_ple.h": "326e243e29669c517f4c44275c3ae2396ec1662f1327cfbee53b6d3ea68d4d56",
+        "include/lie/cuda_qwen_graph.h": "439ac24c2171f4b70add9ada965d2cbc60c627963cdc32f1d7b8c3c0199de662",
+        "kernels/cuda/qwen_graph_copy.cu": "3e56bab7bec50664ba43abe0882f555d16ae0755babcede7d75119251dff0ae8",
+        "src/cuda_attn_layer.c": "9679b31118c819f0ac032d4ca74c83a17a92d7b323d7aeb39cb852cbcffdbaaf",
+        "src/cuda_attn_layer_contract.c": "4e46b1c31005ac7ffc270fb58c31acd7aeb4aa13eaf061c8d4c5966210bb1eca",
+        "src/cuda_deferred_internal.h": "8bce846a5e4781ed4210dc6fd8f06c493cb7d4d102a7c893fa8ae237e94c1643",
+        "src/cuda_head.c": "9e08840d17e3ce65cc6352208ed26f0cf6f918d78755135aea34bb26fed9d5aa",
+        "src/cuda_linear_contract.c": "e6e2bddf1853dd297cffbd2f66861dca745b5b104bbcc89c6c001805cd8bfbf8",
+        "src/cuda_linear_layer.c": "150e0c69d5f74ce77b2bc40b1986e17ada76eb2065ab4585beddd2c81cff1c15",
+        "src/cuda_ple.c": "bf19cf7e2e415a3dfb068fc7fc15d8665a53ea5e7a65cd977211a55df565b41a",
+        "src/cuda_ple_contract.c": "eca165795bcf6ea1d256957d36c642ea86c8c05cd164f9dce8f4539b1de4ac56",
+        "src/cuda_qwen_graph.c": "e7d7d72437731b14bef202ca661f60f686422833e7ba5e90b07e59c1c486bcae",
+        "src/cuda_qwen_graph_contract.c": "834e10c8cfe2f7564668a6fef888145f3c1da287d41e37631bedaaa38bb6390b",
+        "src/cuda_qwen_graph_copy_contract.c": "ab9362f6f9a1b3acdc50502d124a2eccc07f02382555f3fbdb1413fddcae865e",
+        "src/cuda_qwen_graph_internal.h": "1e2bc2d40aec6fa245638f957d24c48b182d7e13fa10532b61562370a95a5f8a",
+        "tests/test_attn_layer.c": "460c3ef82561a30df62e0189081f1f41b6f743edf3c1dfb06a56adfa94315ba5",
+        "tests/test_linear_layer.c": "b47e6113dc3502f6ef8fe0a57ccf81c697b3ce26cb0763b8497a268c5215ef5a",
+        "tests/test_model_io.c": "5a6012ca52aed8a383da7c8d49b5c033f8600ab4358221c46f71b9ed53a8d7ab",
+        "tests/test_ple.c": "a34afcb6293b0c6ba705ae95bc0f7229a0801a3a9d6656fb5b398bbdca92967c",
+        "tests/test_qwen_graph_owner.c": "1212757941997dd337254590b38aa2d00b7045be4a8cf533257ad49f23dd78c0"
+      },
+      "archive_sha256": "361ee9689d8bad6b8bd6cbe7a19ca61f4688acab271bb080c72b42be2ad689d6",
+      "local_receipt_sha256": "b4df0810abf5f4934a1d9b380e79019518c20b61c20c066b9605e3a6ab998575"
+    },
+    "b28f1af03b5556b1": {
+      "source_manifest": {
+        "tools/tensorfold-v061/run-deferred-flow-qualification.py": "58b7aae2f1da4b11626b9c1887b77ac578b26cde13107f66af11c3159d65aaa1",
+        "tests/cuda_deferred_flow_qualification.c": "a0ae224c073c488b6de62927773685c6e26848ebdd8ede69093ec9c0d6ea48cf",
+        "tests/qwen_model_fixture.c": "646827e5c08c14b8b75cd9b29c757172f6cc6eccb55f140d73f36f0c1bad3cc5",
+        "tests/qwen_model_fixture.h": "cb4f74653fc37f724bc6d0054e247f4999d028530e42f27f5154cb0089148df7",
+        "tests/test_cuda_qwen_graph.c": "cd69eca1e2835c592a61803d2df538819ddfbf03684e54e11fe699d9a3c49512"
+      },
+      "archive_sha256": "c05e602e286e94fed019f878ec93a70163abb875be4d7ebaac3dbc4f4c54d0c4",
+      "local_receipt_sha256": "9ae9385e4ae033df78600d1e2291e5038656bb0e39248f0e18d426a1ecce0167"
+    },
+    "df3280a357141f89": {
+      "source_manifest": {
+        "tools/tensorfold-v061/run-deferred-flow-state-logits.py": "2946bcec4e3d8edeabd01b1c3aed1679d89141d027c5b69d74da4c8c2cac6eef",
+        "tools/tensorfold-v061/run-deferred-flow-128k-parity.py": "920a05e67d585d5ec2d38aa942c2bc0c7e360df2cfd4a8cd56ed7fc7cf410aff",
+        "tools/tensorfold-v061/capture-original-state-logits.py": "38d718285203d9b19a756c0cb4ea8b5ed50f211669584520bdae3a2649687520",
+        "tests/cuda_deferred_flow_state_logits_capture.c": "a127534888c9722863fda34d83dc8edaa1ad38caea1d6059b4cc672de0529c68"
+      },
+      "archive_sha256": "d828ed69a3178e04bda3c57215008c277f12ada768965838653a3b5a1020ea92",
+      "local_receipt_sha256": "792d027047d43eb17d19f0027f13dc96eb168f58cecfceb10eef8fe86a81ed62"
+    }
+  },
+  "completed_remote_controls": {
+    "cpu-debug": {
+      "exit_code": 0,
+      "tests_passed": 16,
+      "result_sha256": "54356d2262db6d73cd73480f8fa015eabffe7de65358a2082eeaca209ecc5273",
+      "command_log_sha256": "58d918c34298e2f8699f76b01f7565185c559560efe96c3a28dd46ac4561181c"
+    },
+    "cpu-release": {
+      "exit_code": 0,
+      "tests_passed": 16,
+      "result_sha256": "561836be928d0c747e27f3ef4b62cbf70451add31b6a314bba05979f192e79cd",
+      "command_log_sha256": "c8281ac1170074c7e31073f0df4d70ad9e90292cc8d7ea038a4f00316246e252"
+    },
+    "cpu-asan": {
+      "exit_code": 0,
+      "tests_passed": 16,
+      "result_sha256": "41b29412c8545c1b6d4a8d5c417d7a865f4b2b269adcd8c6f242f27323e42972",
+      "command_log_sha256": "c87882afd29a0f6d31568dc49f73076f26e1e73f24a87ecc251dbbb4825f8e6c"
+    },
+    "gpu-driver-syntax": {
+      "exit_code": 0,
+      "tests_passed": null,
+      "result_sha256": "be8121eb95bda28afc3ae38a5a053add4acf241835a10e84ce1a35fb6bc844ef",
+      "command_log_sha256": "f1d95b14f62afce91351786277b0852ba38f48a93e91903f09151cb65fdb1474"
+    }
+  },
+  "local_controls": {
+    "cpu-local": {
+      "exit_code": 0,
+      "result_sha256": "f467fe87daae6b18530f4c852892c720b39dc18e4654510f866515d266395c89"
+    },
+    "metadata-gates": {
+      "exit_code": 0,
+      "result_sha256": "69ffcf12e72f020a8344a0dbefe2bbc1c4303958832ba13d91e2ef2ab01f83da"
+    },
+    "observer-cpu-syntax": {
+      "exit_code": 0,
+      "result_sha256": "2f106b66c244e6924f5dff8ecd47414d8c5b9e27463bac4ec4f2e1aa2305ec66"
+    }
+  },
+  "preserved_failure": {
+    "attempt": "native-deferred-flow-qualification-r1",
+    "controller_exit_code": 125,
+    "driver_exit_code": 1,
+    "reason": "host C driver misleading indentation; corrected formatting only",
+    "result_sha256": "826433b86f46b4ca16bd7f45a3771b2a4f977209ab17599c2e20a308f06deba3",
+    "driver_result_sha256": "176f3180db17088d61fd3122505b560002bfc8c3512a7dc3144eac144ec3f913",
+    "driver_log_sha256": "12782bd20ecf43a9aa7d5142728ec7a0f33ebcfa98ebde9d5e840dc14f8223a6"
+  },
+  "remote_attempt": "native-deferred-flow-qualification-r2",
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "compiled_source_manifest_sha256": "abea718ee917b778c9642928a9c05b54f1da05be9bc91a4c6b84dd308e483c12",
+  "production_files_verified": 200,
+  "runtime_changes": [
+    "CMakeLists.txt",
+    "include/lie/cuda_attn_layer.h",
+    "include/lie/cuda_head.h",
+    "include/lie/cuda_linear_layer.h",
+    "include/lie/cuda_ple.h",
+    "include/lie/cuda_qwen_graph.h",
+    "src/cuda_attn_layer.c",
+    "src/cuda_attn_layer_contract.c",
+    "src/cuda_head.c",
+    "src/cuda_linear_contract.c",
+    "src/cuda_linear_layer.c",
+    "src/cuda_ple.c",
+    "src/cuda_ple_contract.c",
+    "src/cuda_qwen_graph.c",
+    "src/cuda_qwen_graph_contract.c",
+    "src/cuda_qwen_graph_internal.h"
+  ],
+  "runtime_additions": [
+    "kernels/cuda/qwen_graph_copy.cu",
+    "src/cuda_deferred_internal.h",
+    "src/cuda_qwen_graph_copy_contract.c"
+  ],
+  "live_build_observation": {
+    "status_sha256": "b44c9a1d507d414cf8a909e9a34abb9470cf5c5356d63d9d670de3a249a6ebe2",
+    "supervisor": {
+      "pid": 3076214,
+      "start_ticks": 84169591,
+      "state": "S",
+      "same_identity": true
+    },
+    "container_init": {
+      "pid": 3109775,
+      "start_ticks": 84179207,
+      "state": "S",
+      "same_identity": true
+    },
+    "container_state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 3109775,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-10-04T20:20:43.25364896Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    },
+    "arms": [
+      {
+        "name": "cpu-debug",
+        "exit_code": 0
+      },
+      {
+        "name": "cpu-release",
+        "exit_code": 0
+      },
+      {
+        "name": "cpu-asan",
+        "exit_code": 0
+      },
+      {
+        "name": "gpu-driver-syntax",
+        "exit_code": 0
+      },
+      {
+        "name": "cuda-build",
+        "exit_code": null
+      }
+    ],
+    "recorded_exit_code": 125,
+    "ended_ns": null,
+    "errors": [],
+    "recorded_exit_code_is_running_sentinel": true
+  },
+  "expected_complete_qualification_arms": 28,
+  "model_observer_capsule": "df3280a357141f89",
+  "model_observer_launched": false,
+  "expected_deferred_model_selections": {
+    "linear_calls": 11484,
+    "attention_calls": 3828,
+    "incoming_branches": 14674,
+    "no_logits_readouts": 63,
+    "expected_window_count": 319
+  },
+  "cuda_build_completed": false,
+  "gpu_guard_qualification_completed": false,
+  "model_byte_parity_accepted": false,
+  "performance_accepted": false,
+  "complete_conversion_accepted": false
+}

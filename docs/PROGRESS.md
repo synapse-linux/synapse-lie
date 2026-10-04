@@ -1,5 +1,28 @@
 # Isolated OpenAI reactive API increment
 
+## Deferred-flow GPU preparation; complete CUDA build active — 2026-10-04
+
+Fresh dedicated .158 attempt `native-deferred-flow-qualification-r2` passes
+all16 CPU fixtures in Debug, Release and ASan/UBSan with LSan enabled. The host
+qualification driver and new exact-copy CUDA source compile successfully. The
+complete CUDA build remains live under the persistent exclusive lease; these
+completed checks do not establish GPU numerical/model/performance acceptance.
+The frozen source has200 runtime files:16 named preceding runtime changes and
+three additions, preserving every preceding numerical kernel. The first attempt
+retains controller125/driver compiler1 for misleading indentation; a formatting
+fix in that driver precedes r2, without any numerical engine change.
+
+The new GPU driver prepares six exact-copy cases, four in-place/disjoint PLE
+comparisons and21 uninitialized-operand guard cases. Graph controls cover PLE
+at layers0 and1 in ordinary execution and all four CUDA sanitizer tools. The
+complete qualification requires28 arms. Full128K observers/performance controls
+are prepared but unlaunched, gated on that exact source and nine artifacts.
+Actual deferred linear/attention/incoming/no-logits selections will be counted
+independently before comparing548 fields,256 full logits and256 sampled IDs.
+Local preparation passes11 Debug/11 sanitizer fixtures and39 metadata rejection
+cases; the observer's CPU syntax check does not qualify CUDA linking or serving.
+[Preparation receipts and open gates](DGX-DEFERRED-FLOW.md).
+
 ## Deferred MoE/shared buffers/finalization wired, GPU acceptance open — 2026-10-04
 
 The C17 graph candidate now preserves the original preceding-MoE fold into

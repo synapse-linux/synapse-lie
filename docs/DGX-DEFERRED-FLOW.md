@@ -2,7 +2,8 @@
 
 The original v0.6.1 TensorFold path remains completely imported and unchanged.
 This candidate connects its pending-branch/residual/finalization flow in the
-native C17 model graph. It has local CPU contract/sanitizer evidence only;
+native C17 model graph. CPU contract/sanitizer and early CUDA compilation checks
+pass; the fresh complete CUDA build is active. There is no GPU/model acceptance;
 complete conversion, GPU numerical parity and performance acceptance are open.
 The preceding source-bound128K qualification belongs to commit2203a51.
 
@@ -43,8 +44,8 @@ operands in separate gated/normed arrays. Prefix tail output remains separate.
 
 The final copy is a first-party guarded exact-byte CUDA primitive with a C17
 loan validator. It performs no model arithmetic. A nonzero persistent upstream
-flag suppresses operand reads/writes; no guard reset occurs. New copy GPU
-compilation, guard/initcheck/racecheck and byte qualification remain open.
+flag suppresses operand reads/writes; no guard reset occurs. The new copy now
+compiles with NVCC; guard/initcheck/racecheck and byte qualification remain open.
 Readout-only finalization uses the previously prepared head API while keeping
 `head_done` false, so HEAD_NONE cannot expose stale logits even after READY.
 
@@ -85,7 +86,30 @@ layer1 and cancellation with a live preceding branch; r2/r3 and final source-
 bound r4 retain actual exit codes. These fixtures perform no model arithmetic.
 [Local proof and exact source bindings](benchmarks/2026-10-04/dgx-deferred-flow/phase.json).
 
-Fresh .158 admission is required before a new CUDA build/run. Next gates are:
+The subsequent campaign freshly acquires the persistent .158 lease and binds
+200 runtime files:16 named changes and three additions relative to the preceding
+197-file snapshot. Every preceding numerical kernel remains unchanged. All16
+CPU fixtures pass Debug/Release/ASan/UBSan with LSan enabled. Host-driver and new
+exact-copy NVCC compilation pass; the complete CUDA build is still active.
+Attempt r1 preserves compiler1/controller125 for driver indentation, followed by
+the formatting-only correction and fresh r2. It ran no model or heavy CUDA build.
+
+The GPU driver prepares six exact-copy cases, four in-place/disjoint PLE pairs,
+and21 uninitialized-operand guarded cases. The existing graph GPU fixture now
+supports both PLE placements0/1. Ordinary plus memcheck/initcheck/racecheck/
+synccheck coverage requires15 additional GPU arms; the complete campaign requires
+28 arms including retained original private controls. No partial set is accepted.
+
+Prepared full128K observers additionally count actual deferred selections:
+11484 linear,3828 attention,14674 incoming branches and63 no-logits readouts over
+319 windows. These are expected workload counts, not observations yet. Model
+capsuledf3280a357141f89 is uploaded but unlaunched; source/binary/28-arm gates
+prevent substituting preceding qualification. Local11 Debug/11 sanitizer fixtures,
+39 metadata rejection cases and private-declaration observer syntax checks pass;
+none establishes GPU numerical or model execution.
+[Source-bound preparation and live observation](benchmarks/2026-10-04/dgx-deferred-flow-preparation/preparation.json).
+
+The current admitted campaign must complete these gates:
 
 1. Frozen current-source CUDA build, complete graph/copy/in-place guards and
    host/CUDA sanitizers; retain every failed command and exact exit code.

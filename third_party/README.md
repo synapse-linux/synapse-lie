@@ -7,7 +7,11 @@ at17c73e189f5e6a5304cda7ea37f086f9c49b4788. New checked C17 orchestration,
 contracts/fixtures and a guarded exact-byte CUDA copy are first-party MIT.
 Existing numerical ports/imports, pins, MIT/Apache/BSD licenses and notices
 remain unchanged. Seven Debug/seven sanitizer CPU fixtures pass; this source
-candidate has no fresh GPU/model/performance qualification yet.
+candidate has no fresh GPU/model/performance qualification yet. Its first-party
+GPU qualification drivers and source-bound model/performance observers are now
+prepared. All16 .158 CPU fixtures in three variants and early host/NVCC compilation
+pass, while the complete CUDA build remains active. The unchanged complete
+upstream import is the comparator; preparation does not extend prior proofs.
 
 The [final HC readout preparation](../docs/DGX-HEAD-READOUT.md) follows the
 `finish(logits=False)` behavior in TensorFold v0.6.1 `qwen4_exp/cuda/forward.py`

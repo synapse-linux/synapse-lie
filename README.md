@@ -3,8 +3,11 @@
 The [deferred TensorFold flow candidate](docs/DGX-DEFERRED-FLOW.md) now connects
 preceding MoE branches at the next HC, shares mutable HC scratch/in-place
 residuals, flushes before PLE, and performs the original final stream copy and
-readout even when logits are omitted. Seven focused Debug and seven ASan/UBSan
-CPU fixtures pass. Fresh CUDA, full-model and performance controls remain open;
+readout even when logits are omitted. The fresh .158 campaign passes16 CPU
+fixtures in each of Debug/Release/ASan/UBSan, plus host-driver/new-copy NVCC
+compilation; the complete CUDA build is still active. Prepared GPU controls
+cover exact copy/in-place PLE and both PLE graph placements. Full-model and
+performance controls remain open;
 the qualified128K numbers below belong to checkpoint2203a51, not this candidate.
 
 The [final HC readout preparation](docs/DGX-HEAD-READOUT.md) adds a C17 API for

@@ -117,9 +117,9 @@ static void suite(lie_cuda_qwen_weights *w,lie_io *q,const lie_qwen_model_weight
     ok(lie_cuda_completion_close(&completion,&error));ok(lie_cuda_qwen_graph_close(&compact,&error));ok(lie_cuda_qwen_graph_close(&g,&error));ok(lie_cuda_qwen_state_close(&s,&error));
 }
 int main(int argc,char **argv) {
-    assert(argc==1 || argc==3);unsigned selected_rows=argc==3?(unsigned)atoi(argv[1]):0,selected_mode=argc==3?(unsigned)atoi(argv[2]):0;
-    assert(argc==1 || (selected_rows && selected_rows<=33 && selected_mode<=1));
-    qwen_model_fixture f;qwen_model_fixture_create(&f);lie_weight_index *idx=NULL;lie_qwen_model_weights *host=NULL;lie_cuda_qwen_weights *weights=NULL;
+    assert(argc==1 || argc==3 || argc==4);unsigned selected_rows=argc>=3?(unsigned)atoi(argv[1]):0,selected_mode=argc>=3?(unsigned)atoi(argv[2]):0,ple_layer=argc==4?(unsigned)atoi(argv[3]):0;
+    assert(ple_layer<2 && (argc==1 || (selected_rows && selected_rows<=33 && selected_mode<=1)));
+    qwen_model_fixture f;qwen_model_fixture_create_ple_at(&f,ple_layer);lie_weight_index *idx=NULL;lie_qwen_model_weights *host=NULL;lie_cuda_qwen_weights *weights=NULL;
     ok(lie_weight_index_open(f.directory,&idx,&error));ok(lie_qwen_model_weights_bind(idx,&f.config,&host,&error));ok(lie_qwen_model_weights_verify(host,&error));
     const lie_cuda_qwen_weight_options budget={128u*1024u*1024u,32u*1024u*1024u};ok(lie_cuda_qwen_weights_create(host,&budget,&weights,&error));
     for(unsigned i=0;i<4;++i)ok(lie_cuda_qwen_weights_load(weights,i,&error));
