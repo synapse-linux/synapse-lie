@@ -74,6 +74,8 @@ def bindings(path, host):
         'lie_pending_rows_seal': [c.c_void_p, Ticket, c.c_void_p],
         'lie_pending_rows_complete': [c.c_void_p, Ticket, c.c_uint32, c.c_void_p],
         'lie_pending_rows_accept': [c.c_void_p, Ticket, c.POINTER(c.c_int32), c.c_uint32, c.c_void_p],
+        'lie_pending_rows_prepare_accept': [c.c_void_p, Ticket, c.POINTER(c.c_int32), c.c_uint32, c.c_void_p],
+        'lie_pending_rows_finish_accept': [c.c_void_p, Ticket, c.c_uint32, c.c_void_p],
         'lie_pending_rows_discard': [c.c_void_p, Ticket, c.c_void_p],
         'lie_pending_rows_close': [c.POINTER(c.c_void_p), c.c_void_p],
         'lie_cuda_gdn_pending_create': [c.c_void_p, c.c_uint32, c.c_uint32, c.c_size_t, c.POINTER(c.c_void_p), c.c_void_p],
@@ -213,7 +215,20 @@ def sequence(library, State, Bound, host, original, nv, layers, streams, capacit
                         raise RuntimeError('Refused accepted frontier mutated metadata')
                     scenarios['invalid_accept'] += 1
                     expected_held = original['keep'](table, kept)
-                    ok(library.lie_pending_rows_accept(core, ticket, (c.c_int32 * streams)(*kept), streams, None))
+                    accepted_counts = (c.c_int32 * streams)(*kept)
+                    if turn % 2:
+                        ok(library.lie_pending_rows_prepare_accept(core, ticket, accepted_counts, streams, None))
+                        committing = Status()
+                        ok(library.lie_pending_rows_snapshot(core, c.byref(committing), None))
+                        if (committing.phase, committing.current_parity, committing.accepted_rounds) != (5, table.cur, accepted):
+                            raise RuntimeError('Acceptance preparation published scratch parity early')
+                        if library.lie_pending_rows_cancel(core, ticket, None) != 1:
+                            raise RuntimeError('Cancellation revoked an admitted acceptance commit')
+                        for index in range(streams):
+                            accepted_counts[index] = 0
+                        ok(library.lie_pending_rows_finish_accept(core, ticket, 1, None))
+                    else:
+                        ok(library.lie_pending_rows_accept(core, ticket, accepted_counts, streams, None))
                     held = dict(zip(ids, expected_held))
                     previous = sum(lengths)
                     accepted += 1
@@ -249,6 +264,7 @@ def main():
              'src/cuda_gdn_pending.c', 'src/cuda_gdn_tables.c', 'tests/test_pending_rows.c',
              'tests/test_gdn_pending.c', 'tools/tensorfold-v061/check-pending-owner.py',
              'tools/tensorfold-v061/check-gdn-tables.py', 'CMakeLists.txt')
+    report['source_sha256'] = {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in names}
     try:
         host, original = load_reference(root)
         report.update(original_pin=host.PIN, original_source_sha256=host.SOURCES, numpy_version=np.__version__)
@@ -282,7 +298,11 @@ def main():
         report['exit_code'] = 0
     except BaseException as error:
         report['errors'].append({'type': type(error).__name__, 'message': str(error)})
-    report['source_sha256'] = {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in names}
+    report['source_unchanged'] = all(hashlib.sha256((root / name).read_bytes()).hexdigest() == digest
+                                   for name, digest in report['source_sha256'].items())
+    if not report['source_unchanged']:
+        report['errors'].append({'type': 'SourceChanged', 'message': 'Source changed during the oracle run'})
+        report['exit_code'] = 125
     report['ended_ns'] = time.time_ns()
     (out / 'result.json').write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps({'exit_code': report['exit_code'], 'errors': report['errors']}), flush=True)

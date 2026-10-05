@@ -1,5 +1,14 @@
 # Experimental transitional execution ABI 2
 
+The additive [CUDA GDN cycle ABI1](CUDA-GDN-CYCLE.md) exposes an opaque C17
+owner, bounded device/pinned/metadata planning, raw CUDA spans, a borrowed opaque
+stream, retained round/commit views and nonblocking completion queries. It adds
+no CUDA SDK/Torch/C++ type to public headers. Pending-row ABI1 appends
+COMMITTING=5 without changing old enum values or public layouts; two-phase
+acceptance freezes counts before irreversible commit. Executor/generation/
+session/metrics layouts are unchanged. Host fixtures and actual SDK linking
+pass; real GPU cycle and selected-model gates remain open.
+
 The additive [pending-row ABI1](PENDING-ROWS.md) has opaque shared-core and
 CUDA metadata owners, creator-thread tickets and copied/immutable HOST views.
 The generic owner has no model, platform, CUDA or HTTP type. The numerical

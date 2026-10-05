@@ -8,6 +8,11 @@ for future engine clients. The separate C17 `lie_cuda_gdn_pending` boundary maps
 those prefixes to the exact original TensorFold Tables representation. Neither
 component is selected by the current CUDA model graph yet.
 
+The additive [C17 CUDA cycle](CUDA-GDN-CYCLE.md) now retains both original
+scratch banks, performs actual table uploads and manages two completion frontiers
+in sequence using one event handle. Its CUDA SDK link and host lifetime fixtures
+pass; real GPU cycle execution and selected-model integration remain open.
+
 ## Original acceptance frontier
 
 A successful round does not eagerly copy its current recurrent result into
@@ -30,7 +35,8 @@ entire retired context. It must never delete accepted rows just to admit peers.
 
 ## Completion and failure
 
-The phases are IDLE → ACTIVE → SEALED → READY → IDLE, with a terminal FAILED
+The phases are IDLE → ACTIVE → SEALED → READY → IDLE, with optional
+READY → COMMITTING → IDLE for in-place acceptance and a terminal FAILED
 state for uncertain numerical work. Layer attempts are strictly ordered and
 counted immediately before actual validated submission, including partial
 enqueue failures. Host cancellation stops future attempts and accepts no
@@ -57,6 +63,16 @@ worst-case padded table storage. Creation includes no device allocations.
 Creator-thread checks introduce no thread, mutex, worker or wait. Metadata holds
 pin the core allocation; they do not prove completion or authorize bank publication.
 Close refuses active work and outstanding metadata holds.
+
+`prepare_accept` freezes validated prefix counts in private bounded storage
+before admitting an irreversible in-place acceptance commit. COMMITTING rejects
+cancellation/discard/another preparation/close and keeps the preceding accepted
+labels/parity unchanged. After actual commit completion/drain, `finish_accept(1)`
+publishes the frozen counts and flips parity, including all-zero counts;
+`finish_accept(0)` poisons without publishing or replaying. Direct `accept` is
+for an acceptance frontier already proved complete by the caller. Asynchronous
+in-place commit must use the two-phase API. Subsequent generation/output
+cancellation remains independent.
 
 ## Numerical-boundary tables
 
@@ -94,9 +110,14 @@ recurrent selections. Larger8192/65536/131072-row cases are HOST metadata,
 **not model contexts, GPU runs or throughput measurements**.
 [Source-bound receipt](benchmarks/2026-10-05/pending-owner/qualification.json).
 
-The generic component and host binding are implemented; the actual selected
+The additive two-phase API and CUDA cycle have fresh six-test and unchanged
+786-round oracle controls, plus actual CUDA SDK linking and ten ARM64 CPU
+fixture arms with LSan on `.158`. Those event simulations are not numerical
+GPU or model evidence. [Current scoped receipt](CUDA-GDN-CYCLE.md).
+
+The generic component, host binding and separate CUDA cycle are implemented; the actual selected
 model still uses eager global state-bank publication. Required next gates are
-device table/scratch/stream ownership, original accepted convolution/PLE/KV/history
+GPU execution of the device table/scratch/stream owner, original accepted convolution/PLE/KV/history
 commit, per-layer recurrent selection through prefill/decode transitions,
 multi-round cancellation/drain on GPU and complete model state/logit comparisons
 including the last original pending row. Attention multi/tree, batching/context

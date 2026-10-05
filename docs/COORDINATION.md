@@ -1,5 +1,28 @@
 # DS4 / synapse-lie coordination
 
+## Private C17 GDN cycle SDK/ARM64 build retired — 2026-10-05
+
+Fresh controller `run-gdn-cycle-build.py` admits final capsule0b336fabb198dee2 under
+EX|NB on the unchanged persistent lease device66306/inode35395086. It verifies
+the pinned image, stopped reference, free GPU, all recorded immutable sources,
+and33 preceding qualified artifacts plus16 first private-build artifacts.
+Only new private build/evidence directories
+are writable. CUDA devices remain hidden in every container: actual CUDA SDK
+compilation/linking and five ordinary/five ASan/UBSan/LSan CPU lifetime fixtures
+pass. No GPU numerical or model operation occurs.
+
+Postflight at1791177427958754560ns preserves every source/artifact and the
+reference Config/HostConfig/Mounts/Image/Id, with reference STOP/PID0 and GPU
+free. All11 owned containers report exited0/PID0 and removed; the subsequent
+read-only status verifies supervisor3654977/start87395885 absent.47 collected
+metadata/log files verify by transport hashes. Private libgdn-cycle.so SHA256
+is 8a2625e2e326f320ccae09ed7a7c7c5bbeeb5c99a80f4edce78dee5cfd2229de.
+The first SDK/CPU attempt and capsuleb3ef50cd69789b52 stay preserved. The final
+source explicitly refuses CUDA legacy/per-thread default pseudo-handles.
+No automatic restart, service/configuration change, dependency installation,
+tuning, model conversion/hash or publication occurs. Actual GPU cycle and
+selected-model/commit qualification remain open. [Scope and receipt](CUDA-GDN-CYCLE.md).
+
 ## Complete original GDN multi GPU qualification/collections retired — 2026-10-05
 
 Dedicated `.158` independently acquires the original persistent EX|NB lease

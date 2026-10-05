@@ -1,5 +1,14 @@
 # C17 prefix state and RAM cache
 
+The additive [CUDA cycle](CUDA-GDN-CYCLE.md) retains original two-bank,
+per-layer scratch/projections and sealed selected-state tables until numerical
+completion and acceptance/discard. READY → COMMITTING privately freezes accepted
+counts before in-place convolution/PLE commit; only the second successful event
+and zero propagated status publish prefixes/parity. The admitted commit cannot
+be cancelled/discarded. Failure requires successful drain and poison/retirement,
+without rollback or replay. These lifetimes are host-qualified with actual SDK
+linking; the selected model still needs real GPU cycle and commit integration.
+
 The [shared pending-row owner](PENDING-ROWS.md) retains accepted global prefixes
 by stable stream ID and flips original scratch parity only at the completed
 accepted frontier, including all-zero prefixes. Suppressed discard retains
@@ -8,8 +17,9 @@ partial work poisons rather than rolls back or retries committed state.
 Metadata pins forbid close while the numerical boundary retains table loans.
 The boundary copies selected per-layer recurrent/convolution descriptors
 independently of scratch parity. This host ownership is now implemented and
-original Tables/keep metadata is qualified. Actual model/device state loans,
-uploads/events, acceptance commit and final pending numerical state remain open.
+original Tables/keep metadata is qualified. The separate CUDA cycle implements
+uploads/events; actual model selection/GPU owner qualification, acceptance commit
+and final pending numerical state remain open.
 
 The [original multi host packing](DGX-GDN-MULTI.md) emits per-layer selected
 committed-state pointers, preceding scratch-bank pending indices and exact

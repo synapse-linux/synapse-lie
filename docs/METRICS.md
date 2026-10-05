@@ -1,5 +1,12 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The [CUDA cycle](CUDA-GDN-CYCLE.md) adds no production metric, worker, compute
+stream or throughput claim. Its core snapshot exposes COMMITTING with old parity
+and accepted-round count until the second actual completion frontier publishes
+the frozen prefix. CPU numerical enqueue callbacks and simulated event counts
+are lifecycle controls, not GPU timings or served tokens. Actual SDK linking and
+ARM64 ASan/UBSan/LSan do not extend previous model/performance measurements.
+
 The [shared pending-row owner](PENDING-ROWS.md) exposes bounded owner snapshots:
 phase, generation, accepted rounds, registered/pending streams, current cohort
 rows, attempted layers, scratch parity, cancellation, holds and metadata bytes.

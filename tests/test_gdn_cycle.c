@@ -1,0 +1,277 @@
+/* SPDX-License-Identifier: MIT */
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
+#include "cuda_gdn_cycle_internal.h"
+#include <cuda_runtime_api.h>
+#include <assert.h>
+#include <limits.h>
+#include <pthread.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+/* Lifecycle/event simulator: it only copies metadata/status bytes and records
+ * submission ordering. Numerical callbacks never read/write model operands. */
+static unsigned cuda_calls,numerical_calls,fail_stage=UINT_MAX,fail_drain,fail_free,not_ready,fail_event;
+static unsigned fail_query,fail_host,fail_event_create,fail_event_destroy,copy_calls,fail_copy=UINT_MAX;
+static int current_device;
+static struct {void *destination;const void *source;size_t bytes;} pending[32];
+static unsigned pending_count;
+static void copied(void) {for(unsigned i=0;i<pending_count;++i)memcpy(pending[i].destination,pending[i].source,pending[i].bytes);pending_count=0;}
+const char *cudaGetErrorString(cudaError_t code) {(void)code;return "Simulated CUDA lifecycle failure";}
+cudaError_t cudaGetDevice(int *out) {++cuda_calls;*out=current_device;return cudaSuccess;}
+cudaError_t cudaMallocHost(void **out,size_t bytes) {++cuda_calls;if(fail_host)return cudaErrorUnknown;*out=malloc(bytes);return *out?cudaSuccess:cudaErrorUnknown;}
+cudaError_t cudaFreeHost(void *host) {++cuda_calls;if(fail_free)return cudaErrorUnknown;free(host);return cudaSuccess;}
+cudaError_t cudaMemcpyAsync(void *dst,const void *src,size_t bytes,int kind,cudaStream_t stream) {
+    ++cuda_calls;assert(stream==(void *)16 && (kind==cudaMemcpyHostToDevice || kind==cudaMemcpyDeviceToHost));
+    if(copy_calls++==fail_copy)return cudaErrorUnknown;
+    assert(pending_count<32);pending[pending_count].destination=dst;pending[pending_count].source=src;pending[pending_count++].bytes=bytes;return cudaSuccess;
+}
+cudaError_t cudaEventCreateWithFlags(cudaEvent_t *out,unsigned flags) {++cuda_calls;assert(flags==cudaEventDisableTiming);if(fail_event_create)return cudaErrorUnknown;*out=malloc(1);return *out?cudaSuccess:cudaErrorUnknown;}
+cudaError_t cudaEventRecord(cudaEvent_t event,cudaStream_t stream) {++cuda_calls;assert(event && stream==(void *)16);return fail_event?cudaErrorUnknown:cudaSuccess;}
+cudaError_t cudaEventQuery(cudaEvent_t event) {++cuda_calls;assert(event);if(fail_query)return cudaErrorUnknown;if(not_ready){--not_ready;return cudaErrorNotReady;}copied();return cudaSuccess;}
+cudaError_t cudaEventDestroy(cudaEvent_t event) {++cuda_calls;if(fail_event_destroy)return cudaErrorUnknown;free(event);return cudaSuccess;}
+cudaError_t cudaStreamSynchronize(cudaStream_t stream) {++cuda_calls;assert(stream==(void *)16);if(fail_drain)return cudaErrorUnknown;copied();return cudaSuccess;}
+static lie_status prepare(lie_cuda_gdn_tree_launch *out,lie_error *error) {
+    (void)error;*out=(lie_cuda_gdn_tree_launch){1,sizeof(*out),0,INT_MAX,65535,65535,65536};return LIE_OK;
+}
+lie_status lie_cuda_gdn_io_prepare(lie_cuda_gdn_tree_launch *out,lie_error *error) {return prepare(out,error);}
+lie_status lie_cuda_gdn_tree_prepare(lie_cuda_gdn_tree_launch *out,lie_error *error) {return prepare(out,error);}
+static lie_status submitted(unsigned stage) {
+    assert(numerical_calls%3u==stage);return numerical_calls++==fail_stage?LIE_BACKEND_FAILED:LIE_OK;
+}
+lie_status lie_cuda_gdn_io_enqueue(const lie_cuda_gdn_io_args *a,lie_error *e) {(void)e;return submitted(a->kind==LIE_GDN_IO_FRONT?0:2);}
+lie_status lie_cuda_gdn_io_guard_enqueue(const lie_cuda_gdn_io_args *a,lie_cuda_span guard,lie_error *e) {assert(guard.data);return lie_cuda_gdn_io_enqueue(a,e);}
+lie_status lie_cuda_gdn_tree_enqueue(const lie_cuda_gdn_tree_args *a,lie_error *e) {(void)a;(void)e;return submitted(1);}
+lie_status lie_cuda_gdn_tree_guard_enqueue(const lie_cuda_gdn_tree_args *a,lie_cuda_span guard,lie_error *e) {assert(guard.data);return lie_cuda_gdn_tree_enqueue(a,e);}
+typedef struct {
+    lie_pending_rows *core;lie_cuda_gdn_cycle *cycle;lie_cuda_gdn_cycle_sizes sizes;
+    lie_pending_rows_ticket ticket;lie_cuda_span arena;
+    lie_cuda_span conv[3][2],state[3][2];lie_cuda_gdn_pending_state states[3];
+    uint32_t final,guard;
+} fixture;
+static lie_cuda_span memory(unsigned bank,unsigned index,uint64_t bytes) {
+    return (lie_cuda_span){(void *)(uintptr_t)(UINT64_C(0x100000000)+bank*UINT64_C(0x100000000)+index*UINT64_C(0x4000000)),bytes};
+}
+static lie_cuda_gdn_cycle_weights weights(unsigned nv) {
+    unsigned nk=nv/3u;return (lie_cuda_gdn_cycle_weights){memory(10,0,(2u*nk+nv)*128u*4u*2u),
+        memory(10,1,nv*4u),memory(10,2,nv*4u),memory(10,3,256u),1e-6f};
+}
+static lie_cuda_span host(const void *data,size_t bytes) {return (lie_cuda_span){(void *)data,bytes};}
+static lie_pending_rows_status status(fixture *f) {
+    lie_pending_rows_status s;assert(lie_pending_rows_snapshot(f->core,&s,NULL)==LIE_OK);return s;
+}
+static void create(fixture *f,unsigned nv) {
+    memset(f,0,sizeof(*f));lie_pending_rows_options o={3,8,2,SIZE_MAX};
+    assert(lie_pending_rows_create(&o,&f->core,NULL)==LIE_OK);
+    assert(lie_cuda_gdn_cycle_plan(&o,nv/3u,nv,&f->sizes,NULL)==LIE_OK);
+    f->arena=host(aligned_alloc(256,(size_t)((f->sizes.device_bytes+255u)&~UINT64_C(255))),f->sizes.device_bytes);assert(f->arena.data);
+    unsigned before=cuda_calls;
+    for(unsigned pseudo=0;pseudo<3;++pseudo)
+        assert(lie_cuda_gdn_cycle_create(f->core,nv/3u,nv,f->arena,(void *)(uintptr_t)pseudo,
+            f->sizes.metadata_bytes,f->sizes.pinned_bytes,&f->cycle,NULL)==LIE_INVALID && !f->cycle && cuda_calls==before);
+    assert(lie_cuda_gdn_cycle_create(f->core,nv/3u,nv,f->arena,(void *)16,f->sizes.metadata_bytes-1,f->sizes.pinned_bytes,&f->cycle,NULL)==LIE_RESOURCE_LIMIT && !f->cycle);
+    assert(cuda_calls==before);
+    assert(lie_cuda_gdn_cycle_create(f->core,nv/3u,nv,f->arena,(void *)16,f->sizes.metadata_bytes,f->sizes.pinned_bytes-1,&f->cycle,NULL)==LIE_RESOURCE_LIMIT && !f->cycle && cuda_calls==before);
+    assert(lie_cuda_gdn_cycle_create(f->core,nv/3u,nv,f->arena,(void *)16,f->sizes.metadata_bytes,f->sizes.pinned_bytes,&f->cycle,NULL)==LIE_OK);
+    for(unsigned i=0;i<3;++i) {
+        assert(lie_pending_rows_add(f->core,11u*(i+1u),NULL)==LIE_OK);
+        for(unsigned li=0;li<2;++li) {
+            f->conv[i][li]=memory(1,i*2u+li,3u*(2u*(nv/3u)+nv)*128u*2u);
+            f->state[i][li]=memory(2,i*2u+li,(uint64_t)nv*128u*128u*4u);
+        }
+        f->states[i]=(lie_cuda_gdn_pending_state){11u*(i+1u),host(f->conv[i],sizeof(f->conv[i])),host(f->state[i],sizeof(f->state[i]))};
+    }
+}
+static void begin(fixture *f,unsigned reversed) {
+    lie_pending_rows_input first[]={{11,2},{22,3},{33,1}},second[]={{33,2},{11,3},{22,1}};
+    assert(lie_pending_rows_begin(f->core,reversed?second:first,3,&f->ticket,NULL)==LIE_OK);
+    assert(lie_cuda_gdn_cycle_begin(f->cycle,f->ticket,host(f->states,sizeof(f->states)),NULL)==LIE_OK);
+}
+static void bind_refusals(fixture *f) {
+    lie_pending_rows_input in[]={{11,2},{22,3},{33,1}};
+    assert(lie_pending_rows_begin(f->core,in,3,&f->ticket,NULL)==LIE_OK);
+    unsigned before=copy_calls;lie_pending_rows_status original=status(f);
+    lie_cuda_span saved=f->state[1][1];f->state[1][1]=f->state[0][0];
+    assert(lie_cuda_gdn_cycle_begin(f->cycle,f->ticket,host(f->states,sizeof(f->states)),NULL)==LIE_INVALID);
+    f->state[1][1]=saved;
+    saved=f->conv[2][1];f->conv[2][1]=f->conv[0][0];
+    assert(lie_cuda_gdn_cycle_begin(f->cycle,f->ticket,host(f->states,sizeof(f->states)),NULL)==LIE_INVALID);
+    f->conv[2][1]=saved;
+    saved=f->conv[1][0];f->conv[1][0]=f->state[2][1];
+    assert(lie_cuda_gdn_cycle_begin(f->cycle,f->ticket,host(f->states,sizeof(f->states)),NULL)==LIE_INVALID);
+    f->conv[1][0]=saved;
+    lie_pending_rows_ticket stale=f->ticket;stale.generation++;
+    assert(lie_cuda_gdn_cycle_begin(f->cycle,stale,host(f->states,sizeof(f->states)),NULL)==LIE_INVALID);
+    lie_pending_rows_status after=status(f);
+    assert(original.phase==after.phase && original.generation==after.generation &&
+           !after.layers_attempted && copy_calls==before && f->cycle->phase==LIE_GDN_CYCLE_IDLE);
+    assert(lie_cuda_gdn_cycle_begin(f->cycle,f->ticket,host(f->states,sizeof(f->states)),NULL)==LIE_OK);
+}
+static void forward(fixture *f,unsigned nv,lie_cuda_span guard) {
+    lie_cuda_gdn_cycle_weights w=weights(nv);
+    numerical_calls=0;fail_stage=UINT_MAX;
+    for(unsigned li=0;li<2;++li) {
+        lie_cuda_gdn_round_args a;
+        assert(lie_cuda_gdn_cycle_layer(f->cycle,f->ticket,li,&w,&a,NULL)==LIE_OK);
+        lie_cuda_gdn_round_args bad=a;bad.tree.max_rows++;
+        assert(lie_cuda_gdn_cycle_enqueue(f->cycle,f->ticket,li,&bad,guard,NULL)==LIE_INVALID);
+        assert(status(f).layers_attempted==li && numerical_calls==3u*li);
+        assert(lie_cuda_gdn_cycle_enqueue(f->cycle,f->ticket,li,&a,guard,NULL)==LIE_OK);
+    }
+    assert(numerical_calls==6);
+}
+static void finish(fixture *f,unsigned outcome) {
+    lie_cuda_span flag=outcome==LIE_PENDING_SUPPRESSED?host(&f->guard,4):host(&f->final,4);
+    assert(lie_cuda_gdn_cycle_seal(f->cycle,f->ticket,flag,outcome,NULL)==LIE_OK);
+    unsigned done=99;not_ready=1;
+    assert(lie_cuda_gdn_cycle_poll(f->cycle,f->ticket,&done,NULL)==LIE_OK && !done && status(f).phase==LIE_PENDING_SEALED);
+    assert(lie_cuda_gdn_cycle_poll(f->cycle,f->ticket,&done,NULL)==LIE_OK && done && status(f).phase==LIE_PENDING_READY);
+}
+static void destroy(fixture *f) {
+    assert(lie_cuda_gdn_cycle_close(&f->cycle,NULL)==LIE_OK && !f->cycle);
+    assert(lie_pending_rows_close(&f->core,NULL)==LIE_OK && !f->core);free(f->arena.data);
+}
+static void *foreign(void *arg) {
+    fixture *f=arg;lie_cuda_gdn_cycle_weights w=weights(24);lie_cuda_gdn_round_args a;
+    unsigned before=cuda_calls;
+    assert(lie_cuda_gdn_cycle_layer(f->cycle,f->ticket,0,&w,&a,NULL)==LIE_WRONG_OWNER);
+    assert(cuda_calls==before);return NULL;
+}
+static void plan_refusals(void) {
+    lie_pending_rows_options o={3,8,2,SIZE_MAX};
+    lie_cuda_gdn_cycle_sizes out;memset(&out,0x5a,sizeof(out));lie_cuda_gdn_cycle_sizes saved=out;
+    unsigned before=cuda_calls;
+    assert(lie_cuda_gdn_cycle_plan(NULL,8,24,&out,NULL)==LIE_INVALID && !memcmp(&out,&saved,sizeof(out)));
+    assert(lie_cuda_gdn_cycle_plan(&o,8,24,NULL,NULL)==LIE_INVALID);
+    assert(lie_cuda_gdn_cycle_plan(&o,8,24,(lie_cuda_gdn_cycle_sizes *)(uintptr_t)(UINTPTR_MAX-7u),NULL)==LIE_INVALID);
+    assert(lie_cuda_gdn_cycle_plan(&o,8,24,(lie_cuda_gdn_cycle_sizes *)&o,NULL)==LIE_INVALID && o.max_streams==3);
+    o.max_rows=INT32_MAX;
+    assert(lie_cuda_gdn_cycle_plan(&o,8,24,&out,NULL)==LIE_INVALID && !memcmp(&out,&saved,sizeof(out)));
+    assert(lie_cuda_gdn_cycle_plan(&o,8,48,&out,NULL)==LIE_INVALID && !memcmp(&out,&saved,sizeof(out)));
+    assert(cuda_calls==before);
+}
+int main(void) {
+    plan_refusals();
+    for(unsigned nv=24;nv<=48;nv+=24) {
+        fixture f;create(&f,nv);bind_refusals(&f);
+        pthread_t thread;assert(!pthread_create(&thread,NULL,foreign,&f));assert(!pthread_join(thread,NULL));
+        assert(lie_cuda_gdn_cycle_close(&f.cycle,NULL)==LIE_INVALID && f.cycle);
+        lie_cuda_gdn_cycle_weights first=weights(nv);lie_cuda_gdn_round_args untouched;
+        memset(&untouched,0x5a,sizeof(untouched));lie_cuda_gdn_round_args saved=untouched;
+        first.conv_w=f.conv[0][0];
+        assert(lie_cuda_gdn_cycle_layer(f.cycle,f.ticket,0,&first,&untouched,NULL)==LIE_INVALID && !memcmp(&saved,&untouched,sizeof(saved)));
+        current_device=1;
+        assert(lie_cuda_gdn_cycle_layer(f.cycle,f.ticket,0,&first,&untouched,NULL)==LIE_WRONG_OWNER && !memcmp(&saved,&untouched,sizeof(saved)));
+        current_device=0;
+        forward(&f,nv,(lie_cuda_span){0});finish(&f,LIE_PENDING_EXECUTED);
+        int32_t kept[]={1,2,0};lie_cuda_gdn_cycle_commit commit;
+        assert(lie_cuda_gdn_cycle_accept_begin(f.cycle,f.ticket,kept,3,&commit,NULL)==LIE_OK);
+        assert(status(&f).phase==LIE_PENDING_COMMITTING && !status(&f).current_parity);
+        assert(lie_pending_rows_cancel(f.core,f.ticket,NULL)==LIE_INVALID);
+        assert(lie_cuda_gdn_cycle_discard(f.cycle,f.ticket,NULL)==LIE_INVALID);
+        assert(lie_cuda_gdn_cycle_close(&f.cycle,NULL)==LIE_INVALID && f.cycle);
+        memset(kept,0,sizeof(kept));assert(((const int32_t *)commit.counts.data)[0]==1 && ((const int32_t *)commit.counts.data)[1]==2);
+        assert(commit.layers==2 && commit.streams==3 && commit.rows==6 && commit.max_rows==8);
+        assert(lie_cuda_gdn_cycle_accept_seal(f.cycle,f.ticket,host(&f.final,4),NULL)==LIE_OK);
+        unsigned done=99;not_ready=1;
+        assert(lie_cuda_gdn_cycle_accept_poll(f.cycle,f.ticket,&done,NULL)==LIE_OK && !done && !status(&f).current_parity);
+        assert(lie_cuda_gdn_cycle_accept_poll(f.cycle,f.ticket,&done,NULL)==LIE_OK && done && status(&f).current_parity==1 && status(&f).pending_streams==2);
+        begin(&f,1);lie_cuda_gdn_cycle_weights w=weights(nv);lie_cuda_gdn_round_args a;
+        assert(lie_cuda_gdn_cycle_layer(f.cycle,f.ticket,0,&w,&a,NULL)==LIE_OK);
+        assert(a.tree.pending_nodes==6 && a.tree.pending_width==2 && a.tree.buffers[LIE_GDN_TREE_PENDING_K].data!=a.tree.buffers[LIE_GDN_TREE_K].data);
+        f.guard=1;forward(&f,nv,host(&f.guard,4));finish(&f,LIE_PENDING_SUPPRESSED);
+        assert(lie_cuda_gdn_cycle_discard(f.cycle,f.ticket,NULL)==LIE_OK);
+        assert(status(&f).current_parity==1 && status(&f).pending_streams==2);
+        begin(&f,1);forward(&f,nv,(lie_cuda_span){0});finish(&f,LIE_PENDING_EXECUTED);
+        assert(lie_pending_rows_cancel(f.core,f.ticket,NULL)==LIE_OK);
+        assert(lie_cuda_gdn_cycle_discard(f.cycle,f.ticket,NULL)==LIE_OK);
+        assert(!status(&f).pending_streams && status(&f).current_parity==1);
+        /* Closing an idle cycle after a new core begin must preserve resources
+         * on refusal, so the cycle can still bind/use that admitted cohort. */
+        lie_pending_rows_input last[]={{11,1},{22,1},{33,1}};
+        assert(lie_pending_rows_begin(f.core,last,3,&f.ticket,NULL)==LIE_OK);
+        assert(lie_cuda_gdn_cycle_close(&f.cycle,NULL)==LIE_INVALID && f.cycle);
+        assert(lie_cuda_gdn_cycle_begin(f.cycle,f.ticket,host(f.states,sizeof(f.states)),NULL)==LIE_OK);
+        assert(lie_pending_rows_cancel(f.core,f.ticket,NULL)==LIE_OK);
+        assert(lie_cuda_gdn_cycle_seal(f.cycle,f.ticket,(lie_cuda_span){0},LIE_PENDING_SUPPRESSED,NULL)==LIE_OK);
+        assert(lie_cuda_gdn_cycle_poll(f.cycle,f.ticket,&done,NULL)==LIE_OK && done);
+        assert(lie_cuda_gdn_cycle_discard(f.cycle,f.ticket,NULL)==LIE_OK);destroy(&f);
+    }
+    for(unsigned stage=0;stage<3;++stage) {
+        fixture f;create(&f,24);begin(&f,0);lie_cuda_gdn_cycle_weights w=weights(24);lie_cuda_gdn_round_args a;
+        assert(lie_cuda_gdn_cycle_layer(f.cycle,f.ticket,0,&w,&a,NULL)==LIE_OK);
+        numerical_calls=0;fail_stage=stage;
+        assert(lie_cuda_gdn_cycle_enqueue(f.cycle,f.ticket,0,&a,(lie_cuda_span){0},NULL)==LIE_BACKEND_FAILED);
+        assert(numerical_calls==stage+1 && status(&f).cancelled && status(&f).phase==LIE_PENDING_ACTIVE);
+        fail_drain=1;assert(lie_cuda_gdn_cycle_close(&f.cycle,NULL)==LIE_BACKEND_FAILED && f.cycle && status(&f).phase==LIE_PENDING_ACTIVE);
+        fail_drain=0;fail_free=1;assert(lie_cuda_gdn_cycle_close(&f.cycle,NULL)==LIE_BACKEND_FAILED && f.cycle && status(&f).phase==LIE_PENDING_FAILED);
+        fail_free=0;destroy(&f);fail_stage=UINT_MAX;
+    }
+    fixture f;create(&f,24);begin(&f,0);forward(&f,24,(lie_cuda_span){0});finish(&f,LIE_PENDING_EXECUTED);
+    int32_t kept[]={1,2,1};lie_cuda_gdn_cycle_commit commit;
+    assert(lie_cuda_gdn_cycle_accept_begin(f.cycle,f.ticket,kept,3,&commit,NULL)==LIE_OK);
+    fail_event=1;assert(lie_cuda_gdn_cycle_accept_seal(f.cycle,f.ticket,host(&f.final,4),NULL)==LIE_BACKEND_FAILED);
+    assert(status(&f).phase==LIE_PENDING_COMMITTING && !status(&f).current_parity);
+    fail_event=0;destroy(&f);
+    /* Partial creation is a retained, explicitly poisoned handle. */
+    for(unsigned failure=0;failure<2;++failure) {
+        fixture partial={0};lie_pending_rows_options o={3,8,2,SIZE_MAX};
+        assert(lie_pending_rows_create(&o,&partial.core,NULL)==LIE_OK);
+        assert(lie_cuda_gdn_cycle_plan(&o,8,24,&partial.sizes,NULL)==LIE_OK);
+        partial.arena=host(aligned_alloc(256,(size_t)((partial.sizes.device_bytes+255u)&~UINT64_C(255))),partial.sizes.device_bytes);
+        assert(partial.arena.data);fail_event_create=!failure;fail_host=failure;
+        assert(lie_cuda_gdn_cycle_create(partial.core,8,24,partial.arena,(void *)16,partial.sizes.metadata_bytes,
+            partial.sizes.pinned_bytes,&partial.cycle,NULL)==LIE_BACKEND_FAILED && partial.cycle && status(&partial).holds==1);
+        fail_event_create=fail_host=0;destroy(&partial);
+    }
+    /* Every table upload can fail after admission without releasing queued
+     * descriptors. Close needs a real successful (simulated here) stream drain. */
+    for(unsigned upload=0;upload<2;++upload) {
+        fixture failed;create(&failed,24);lie_pending_rows_input in[]={{11,2},{22,3},{33,1}};
+        assert(lie_pending_rows_begin(failed.core,in,3,&failed.ticket,NULL)==LIE_OK);
+        copy_calls=0;fail_copy=upload;
+        assert(lie_cuda_gdn_cycle_begin(failed.cycle,failed.ticket,host(failed.states,sizeof(failed.states)),NULL)==LIE_BACKEND_FAILED);
+        assert(status(&failed).phase==LIE_PENDING_ACTIVE && status(&failed).cancelled && !status(&failed).layers_attempted);
+        fail_copy=UINT_MAX;destroy(&failed);
+    }
+    for(unsigned failure=0;failure<4;++failure) {
+        fixture failed;create(&failed,24);begin(&failed,0);forward(&failed,24,(lie_cuda_span){0});
+        if(failure<3) {
+            if(failure==0)failed.final=1;
+            if(failure==1)failed.guard=0;
+            /* A zero immutable guard never proves suppression. */
+            if(failure==1) {
+                assert(lie_cuda_gdn_cycle_seal(failed.cycle,failed.ticket,host(&failed.guard,4),LIE_PENDING_SUPPRESSED,NULL)==LIE_INVALID);
+                assert(lie_cuda_gdn_cycle_seal(failed.cycle,failed.ticket,host(&failed.final,4),LIE_PENDING_UNCERTAIN,NULL)==LIE_OK);
+            } else assert(lie_cuda_gdn_cycle_seal(failed.cycle,failed.ticket,host(&failed.final,4),LIE_PENDING_EXECUTED,NULL)==LIE_OK);
+            unsigned done=99;fail_query=failure==2;
+            assert(lie_cuda_gdn_cycle_poll(failed.cycle,failed.ticket,&done,NULL)==LIE_BACKEND_FAILED);
+            assert(done==(failure==2?99u:1u) && !status(&failed).current_parity && !status(&failed).accepted_rounds);
+            fail_query=0;
+        } else {
+            finish(&failed,LIE_PENDING_EXECUTED);
+            int32_t accepted[]={1,2,1};
+            assert(lie_cuda_gdn_cycle_accept_begin(failed.cycle,failed.ticket,accepted,3,&commit,NULL)==LIE_OK);
+            failed.final=1;
+            assert(lie_cuda_gdn_cycle_accept_seal(failed.cycle,failed.ticket,host(&failed.final,4),NULL)==LIE_OK);
+            unsigned done=99;
+            assert(lie_cuda_gdn_cycle_accept_poll(failed.cycle,failed.ticket,&done,NULL)==LIE_BACKEND_FAILED && done==1);
+            assert(status(&failed).phase==LIE_PENDING_FAILED && !status(&failed).current_parity && !status(&failed).accepted_rounds);
+        }
+        fail_event_destroy=1;
+        assert(lie_cuda_gdn_cycle_close(&failed.cycle,NULL)==LIE_BACKEND_FAILED && failed.cycle && status(&failed).holds==1);
+        fail_event_destroy=0;destroy(&failed);
+    }
+    /* An all-layer shared guard that turns out zero poisons a falsely claimed
+     * suppression after the event, preserving the preceding frontier. */
+    fixture guarded;create(&guarded,24);begin(&guarded,0);
+    forward(&guarded,24,host(&guarded.guard,4));
+    assert(lie_cuda_gdn_cycle_seal(guarded.cycle,guarded.ticket,host(&guarded.guard,4),LIE_PENDING_SUPPRESSED,NULL)==LIE_OK);
+    unsigned done=99;
+    assert(lie_cuda_gdn_cycle_poll(guarded.cycle,guarded.ticket,&done,NULL)==LIE_BACKEND_FAILED && done==1);
+    destroy(&guarded);
+    printf("CPU GDN cycle simulator: retained banks/tables, actual C17 submission order, two event frontiers, irrevocable prefix counts and failed-drain retirement; no GPU/model inference\n");
+    return 0;
+}

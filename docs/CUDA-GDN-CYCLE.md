@@ -1,0 +1,119 @@
+<!-- SPDX-License-Identifier: MIT -->
+# C17 original GDN cycle submission and accepted-prefix ownership
+
+`lie_cuda_gdn_cycle` is an additive CUDA ABI1 owner around the qualified original
+front → tree → back round. It retains original two-bank, per-layer K/V/G/B
+scratch, per-layer projection P, sealed index/pointer tables and selected
+per-layer convolution/recurrent loans. It is independent of HTTP and adds no
+worker or compute stream. **The current selected model does not use it yet.**
+
+The generic [pending-row core](PENDING-ROWS.md) supplies stable-ID cohorts and
+accepted-prefix/parity ownership. The existing C17 GDN binding copies host state
+descriptors and produces unchanged original Tables bytes. The new CUDA cycle
+owns actual asynchronous table uploads, a private completion event and pinned
+control/table staging on a borrowed nondefault stream. The model owner retains
+its arena, actual state/weight allocations and stream until all consumers have
+completed or drained. Numerical scratch is never initialized by this owner.
+
+## Admission and original buffer geometry
+
+The pure C17 planner calculates device, pinned and metadata storage before any
+CUDA access. Metadata includes the generic core, retained table binding and
+cycle object. All three allocations are bounded; there is no per-round allocation.
+Null, legacy-default and per-thread-default CUDA stream handles are refused
+before the first CUDA access; nonnull alone is not proof of an explicit stream.
+The external device arena is 256-byte aligned and contains:
+
+| Buffer | Shape / contract |
+| --- | --- |
+| K, V, G, Beta | Two banks × linear layers × maximum rows; original F32 K/G/Beta and BF16 V |
+| Projection P | Linear layers × maximum rows × original projection width, BF16; retained through acceptance |
+| Q, Y, OUT, XS | Shared layer intermediates; consumers finish on the same stream before the next layer overwrites them |
+| I32 / I64 tables | Bounded original SID/WIN/PLAN/STARTS/HELD/COUNTS and selected convolution/recurrent pointer tables |
+
+Both original head geometries, NK8/NV24 and NK16/NV48, are admitted. Recurrent
+state selection remains independent of scratch parity. Mutable state prefixes
+are disjoint across contexts/layers and from the entire used cycle arena.
+Owned buffers, sealed table slices, launch geometry, layer order and guards
+must match the canonical descriptor before the first numerical submission.
+Refusal cannot advance the core layer-attempt counter or modify output loans.
+
+The caller produces each layer's actual P using its GPU projection, then
+submits the complete unchanged round and consumes its OUT/XS. An enqueue
+success means submission. If any stage partly submits and fails, the cycle
+retains every loan, stops further attempts and requires successful stream drain
+before retirement. The original numerical libraries are reused unchanged.
+
+## Two actual event frontiers
+
+After every model producer and consumer has been queued, `seal` copies a final
+propagated device status and records the event. Nonblocking `poll` reports
+`done=0` on `cudaErrorNotReady`; only actual success completes the numerical
+frontier. EXECUTED requires all layers and zero final status. SUPPRESSED requires
+no attempt or one immutable whole-cycle guard shared by every attempted stage;
+the caller additionally proves suppression of outer model work. A missing,
+changing or zero guard cannot establish suppressed execution. UNCERTAIN and
+failed validation poison the owner without replay or rollback.
+
+An in-place acceptance commit needs a separate admission boundary. Once
+convolution/PLE history writes are queued, host cancellation cannot undo them.
+`accept_begin` validates and privately freezes each accepted count, moves the
+core READY → COMMITTING, and returns immutable counts plus retained P,
+convolution-pointer and STARTS views. It does **not** publish parity or accepted
+prefixes yet. Cancellation, discard, another preparation and close refuse the
+admitted commit. Output delivery or later generation cancellation stays in the
+outer generation policy.
+
+The model caller must then enqueue its actual convolution/PLE/KV/history commit
+producers and consumers on the same stream. **Those model-specific commit
+kernels are not implemented by this API.** `accept_seal` copies propagated
+commit status and records the same event after its first frontier retired.
+`accept_poll` publishes the frozen accepted prefixes and flips scratch parity
+only after successful completion and zero status, including all-zero counts.
+A failed/uncertain commit preserves preceding labels/parity and poisons the
+owner; committed state is never automatically rolled back or replayed.
+
+Close permits idle or poisoned cycles only. Failed paths first drain the borrowed
+stream successfully before poisoning the core and retiring retained loans.
+Failed drain/free/event destruction retains the handle for explicit cleanup.
+Close never frees the external arena, states, weights or borrowed stream. A
+new core cohort cannot cause a refused close to destroy still-needed staging.
+
+## Verified scope
+
+Six focused CTests pass in GCC Debug, Clang Release and local ASan/UBSan, with
+strict C17 source and C++17 public-header checks. The CPU event simulator executes
+the actual C17 owner and round validators while replacing only CUDA lifecycle
+calls and numerical enqueue callbacks. It copies metadata/status bytes and
+never computes or touches numerical model operands. Controls cover both head
+geometries, reordered cohorts, retained banks, frozen counts, cancellation and
+both event frontiers, state overlap refusals, wrong thread/device, partial
+creation/upload/submission, validation failure, failed drain/free/event cleanup
+and refusal preservation. Local LSan is disabled in the editing environment.
+
+The unchanged-original Tables/keep oracle still matches786 consecutive rounds,
+11,865,546 fields and48,071,528 complete table/pointer bytes in each GCC/Clang
+control. Half the eligible accepted rounds exercise the two-phase API, mutate
+the caller's counts after preparation and verify frozen publication. The
+previous qualified source/receipts remain preserved.
+
+Dedicated `.158` privately compiles the owner as C17 against the actual CUDA
+SDK and links `libgdn-cycle.so` with the unchanged qualified numerical libraries.
+One SDK/link build and ten ARM64 CPU fixture arms pass, including ASan/UBSan
+with LSan enabled. The same-inode exclusive lease, source manifests and33
+preceding artifacts verify before/after. The reference remains stopped with its
+configuration preserved; all11 test containers are removed, the supervisor is
+absent and the GPU is free. **No new numerical GPU or model execution occurs.**
+[Final source-bound receipt](benchmarks/2026-10-05/pending-cycle/qualification-r2.json).
+The [first SDK/CPU receipt](benchmarks/2026-10-05/pending-cycle/qualification.json)
+is preserved with its16 private artifacts and source capsule. The final build
+adds default-stream refusal controls and verifies both preceding artifact sets.
+
+Required next gates are real multi-round cycle execution/fault/drain on GPU,
+original accepted convolution/PLE/KV/history commit, per-layer recurrent
+selection through prefill/decode transitions, complete selected-model state and
+logit comparison including the final original pending row, attention multi/tree,
+batching/context growth, original read-ahead/graph flow and full-model
+numerical/performance/context/quality/concurrency qualification. Previous128K
+model evidence keeps its original scope. DeepGEMM remains separately assessed
+source research; it is not selected or used by this cycle.

@@ -73,7 +73,18 @@ int main(void) {
     kept[2]=-1;assert(lie_pending_rows_accept(p,t,kept,3,NULL)==LIE_INVALID);unchanged(p,before);kept[2]=0;
     assert(lie_pending_rows_accept(p,stale,kept,3,NULL)==LIE_INVALID);unchanged(p,before);
     assert(lie_pending_rows_accept(p,t,kept,2,NULL)==LIE_INVALID);unchanged(p,before);
-    assert(lie_pending_rows_accept(p,t,kept,3,NULL)==LIE_OK);
+    assert(lie_pending_rows_prepare_accept(p,t,kept,3,NULL)==LIE_OK);
+    before=status(p);assert(before.phase==LIE_PENDING_COMMITTING && !before.current_parity && !before.pending_streams);
+    assert(lie_pending_rows_cancel(p,t,NULL)==LIE_INVALID);unchanged(p,before);
+    assert(lie_pending_rows_discard(p,t,NULL)==LIE_INVALID);unchanged(p,before);
+    assert(lie_pending_rows_accept(p,t,kept,3,NULL)==LIE_INVALID);unchanged(p,before);
+    assert(lie_pending_rows_prepare_accept(p,t,kept,3,NULL)==LIE_INVALID);unchanged(p,before);
+    assert(lie_pending_rows_finish_accept(p,stale,1,NULL)==LIE_INVALID);unchanged(p,before);
+    assert(lie_pending_rows_finish_accept(p,t,2,NULL)==LIE_INVALID);unchanged(p,before);
+    assert(lie_pending_rows_close(&p,NULL)==LIE_INVALID && p);unchanged(p,before);
+    kept[0]=kept[1]=kept[2]=0; /* Frozen accepted counts cannot be replaced. */
+    assert(lie_pending_rows_finish_accept(p,t,1,NULL)==LIE_OK);
+    kept[0]=1;kept[1]=2;
     before=status(p);assert(before.phase==LIE_PENDING_IDLE && before.current_parity==1 && before.pending_streams==2);
     assert(lie_pending_rows_remove(p,11,0,NULL)==LIE_RESOURCE_LIMIT);unchanged(p,before);
     lie_pending_rows_input omitted[]={{11,1},{33,1}};
@@ -117,6 +128,19 @@ int main(void) {
     assert(lie_pending_rows_complete(p,t,LIE_PENDING_UNCERTAIN,NULL)==LIE_BACKEND_FAILED);
     assert(status(p).phase==LIE_PENDING_FAILED && status(p).pending_streams==1);
     assert(lie_pending_rows_begin(p,last,2,&out,NULL)==LIE_BACKEND_FAILED);
+    assert(lie_pending_rows_close(&p,NULL)==LIE_OK && !p);
+    /* Candidate execution can complete yet an admitted in-place acceptance
+     * commit can fail. Previous accepted state remains uncertain/pinned. */
+    p=create();assert(lie_pending_rows_add(p,11,NULL)==LIE_OK);
+    assert(lie_pending_rows_add(p,22,NULL)==LIE_OK);assert(lie_pending_rows_add(p,33,NULL)==LIE_OK);
+    assert(lie_pending_rows_begin(p,input,3,&t,NULL)==LIE_OK);finish(p,t,LIE_PENDING_EXECUTED);
+    assert(lie_pending_rows_accept(p,t,kept,3,NULL)==LIE_OK);
+    assert(lie_pending_rows_begin(p,input,3,&t,NULL)==LIE_OK);finish(p,t,LIE_PENDING_EXECUTED);
+    assert(lie_pending_rows_prepare_accept(p,t,kept,3,NULL)==LIE_OK);
+    before=status(p);assert(before.current_parity==1 && before.pending_streams==2 && before.accepted_rounds==1);
+    assert(lie_pending_rows_finish_accept(p,t,0,NULL)==LIE_BACKEND_FAILED);
+    assert(status(p).phase==LIE_PENDING_FAILED && status(p).current_parity==1 && status(p).pending_streams==2 && status(p).accepted_rounds==1);
+    assert(lie_pending_rows_finish_accept(p,t,1,NULL)==LIE_BACKEND_FAILED);
     assert(lie_pending_rows_close(&p,NULL)==LIE_OK && !p);
     printf("CPU pending rows: stable cohorts, guarded discard, prefix parity, partial-fold poison and %u refusal-preserving checks; no inference\n",refusals);
     return 0;

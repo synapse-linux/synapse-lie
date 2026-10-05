@@ -1,5 +1,35 @@
 # Isolated OpenAI reactive API increment
 
+## C17 CUDA cycle and irrevocable acceptance linked on Spark — 2026-10-05
+
+The actual CUDA host owner now retains original two-bank K/V/G/B scratch,
+per-layer P and sealed tables, submits the complete qualified front/tree/back
+round, and manages numerical and accepted-commit completion via one event on
+the borrowed stream. Generic core two-phase acceptance privately freezes kept
+counts before in-place commits, refuses cancellation/discard after admission
+and publishes parity only after successful completion. Partial failures retain
+loans and require actual drain before poison/retirement. No worker, compute
+stream, per-round allocation or changed upstream numerical kernel is introduced.
+
+Six focused CTests pass in GCC Debug, Clang Release and local ASan/UBSan; strict
+C17/C++17 checks pass. Each GCC/Clang unchanged-original host control still
+matches786 rounds/11,865,546 fields/48,071,528 bytes, including frozen-count
+two-phase cases. Dedicated `.158` admits final capsule0b336fabb198dee2 under the same
+EX|NB lease and passes11 arms: actual CUDA SDK/link build plus five ARM64 CPU
+fixtures ordinary and ASan/UBSan/LSan. The linked private library is
+8a2625e2e326f320ccae09ed7a7c7c5bbeeb5c99a80f4edce78dee5cfd2229de.
+Null/legacy/per-thread default stream handles are refused before CUDA access.
+All33 preceding qualified artifacts plus16 first private-build artifacts/source
+manifests remain unchanged, the reference
+stays stopped/configuration-preserved,11 containers are removed and the
+supervisor is independently absent. No numerical GPU/model run occurs.
+
+The cycle remains outside the selected model. Real GPU cycle/fault/drain,
+original convolution/PLE/KV/history commits, prefill/decode bank transitions,
+complete model pending-state/logit equality, attention multi/tree, batching/
+context growth, read-ahead/graphs and complete performance/quality/concurrency
+gates stay open. [Exact scope and receipt](CUDA-GDN-CYCLE.md).
+
 ## Shared C17 pending owner and original Tables binding qualified on host — 2026-10-05
 
 The shared core now owns stable stream cohorts, completed accepted prefixes,

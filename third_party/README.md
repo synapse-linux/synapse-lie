@@ -1,5 +1,14 @@
 # Provenance and dependency boundaries
 
+The [C17 CUDA cycle](../docs/CUDA-GDN-CYCLE.md), its bounded planner, event/loan
+ownership, two-phase accepted-prefix core and CPU lifecycle simulator are
+independently specified first-party MIT code. They reuse the unchanged original-
+attributed numerical front/tree/back and table translation with existing
+MIT/Apache notices. Real CUDA SDK linking introduces no production dependency
+beyond the already optional CUDA backend. The simulator never performs model
+arithmetic; no new numerical source or qualified library is altered. Actual
+model/GPU cycle integration remains open.
+
 The [shared pending-row owner](../docs/PENDING-ROWS.md) and stable-ID CUDA
 metadata boundary are independently specified first-party C17 MIT code. They
 call the existing separately attributed original Tables/keep translation,

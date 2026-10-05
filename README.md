@@ -1,5 +1,14 @@
 # synapse-lie — Local Inference Engine
 
+The [C17 original GDN cycle](docs/CUDA-GDN-CYCLE.md) retains two scratch banks,
+per-layer projections and sealed tables, with actual CUDA event queries and
+irrevocable accepted-prefix admission before in-place commit. Six focused
+CTests and786 original/native host rounds pass. Dedicated `.158` passes real
+CUDA SDK linking and ten ARM64 CPU fixtures, including ASan/UBSan/LSan;33
+preceding artifacts remain unchanged. No new numerical GPU/model run occurs.
+Real GPU cycle qualification, model-specific acceptance commits and selected
+model integration remain required before complete conversion acceptance.
+
 The [shared C17 accepted-row owner](docs/PENDING-ROWS.md) now retains stable
 stream prefixes and original scratch parity outside HTTP/model/device code.
 Its CUDA metadata boundary produces original Tables bytes with copied selected

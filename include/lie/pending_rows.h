@@ -13,7 +13,8 @@ typedef struct {
 } lie_pending_rows_options;
 typedef struct { const lie_pending_rows *owner; uint64_t generation; } lie_pending_rows_ticket;
 typedef enum { LIE_PENDING_IDLE, LIE_PENDING_ACTIVE, LIE_PENDING_SEALED,
-               LIE_PENDING_READY, LIE_PENDING_FAILED } lie_pending_rows_phase;
+               LIE_PENDING_READY, LIE_PENDING_FAILED,
+               LIE_PENDING_COMMITTING } lie_pending_rows_phase;
 typedef enum {
     /* Every layer completed with successful numerical validation. */
     LIE_PENDING_EXECUTED,
@@ -86,7 +87,7 @@ lie_status lie_pending_rows_cancel(lie_pending_rows *, lie_pending_rows_ticket, 
 lie_status lie_pending_rows_seal(lie_pending_rows *, lie_pending_rows_ticket, lie_error *);
 /* Caller must first observe completion/drain of ALL submitted work/consumers.
  * EXECUTED requires every layer attempted and successful final validation,
- * including preceding accepted folds and the model commit frontier. SUPPRESSED
+ * including preceding accepted folds and model candidate validation. SUPPRESSED
  * requires proof of no numerical reads/writes; it retains all preceding rows.
  * UNCERTAIN poisons the owner without deleting pending metadata. No rollback
  * or automatic replay of partially modified committed states is implied. */
@@ -100,6 +101,23 @@ lie_status lie_pending_rows_complete(lie_pending_rows *, lie_pending_rows_ticket
  * Refusals preserve counts, owner metadata and output loans. */
 lie_status lie_pending_rows_accept(lie_pending_rows *, lie_pending_rows_ticket,
                                    const int32_t *, uint32_t, lie_error *);
+/* Two-phase acceptance for an in-place numerical commit. READY/EXECUTED only,
+ * not cancelled. Validate/copy HOST I32 kept counts into private bounded storage
+ * before admitting commit. COMMITTING is irrevocable: direct cancellation,
+ * discard, another prepare and close refuse it without mutation. Cancellation
+ * of subsequent generation/output delivery remains a separate caller policy.
+ * Bank parity/accepted prefixes do NOT change at preparation. Once admitted,
+ * caller must complete/drain every commit producer/consumer and call finish;
+ * failure cannot be handled as an ordinary discarded current window. */
+lie_status lie_pending_rows_prepare_accept(lie_pending_rows *, lie_pending_rows_ticket,
+                                          const int32_t *, uint32_t, lie_error *);
+/* COMMITTING only, after actual completion/drain. success=1 publishes the
+ * frozen prefixes/parity, even if caller HOST counts changed after preparation.
+ * success=0 poisons while retaining preceding pending metadata; no rollback,
+ * retry, bank publication or context reuse after an uncertain in-place commit.
+ * No device access or implicit wait is performed by either acceptance API. */
+lie_status lie_pending_rows_finish_accept(lie_pending_rows *, lie_pending_rows_ticket,
+                                         uint32_t success, lie_error *);
 /* READY only. EXECUTED clears preceding rows whose folds completed; SUPPRESSED
  * retains them. Never accepts current rows or flips parity. Cancellation by
  * itself does not permit this operation before device completion. */

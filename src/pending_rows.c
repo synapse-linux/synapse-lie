@@ -16,6 +16,7 @@ struct lie_pending_rows {
     uint32_t outcome, preceding_rows;
     stream_entry *registered;
     lie_pending_rows_segment *active;
+    int32_t *prepared;
 };
 _Static_assert(sizeof(lie_pending_rows)%_Alignof(stream_entry)==0,
                "Pending-row registrations must be aligned");
@@ -55,7 +56,7 @@ lie_status lie_pending_rows_plan(const lie_pending_rows_options *o, size_t *out,
     if (!o || !out || !o->max_streams || o->max_streams>65535u || !o->max_rows ||
         o->max_rows>INT32_MAX || !o->layers || o->layers>65535u)
         return fail(e,LIE_INVALID,"Invalid pending-row capacity or layer count");
-    size_t one=sizeof(stream_entry)+sizeof(lie_pending_rows_segment);
+    size_t one=sizeof(stream_entry)+sizeof(lie_pending_rows_segment)+sizeof(int32_t);
     if (o->max_streams>(SIZE_MAX-sizeof(lie_pending_rows))/one ||
         !range(out,sizeof(*out),_Alignof(size_t)) || overlaps(o,sizeof(*o),out,sizeof(*out)))
         return fail(e,LIE_INVALID,"Invalid pending-row storage calculation");
@@ -73,6 +74,7 @@ lie_status lie_pending_rows_create(const lie_pending_rows_options *o, lie_pendin
     p->status.phase=LIE_PENDING_IDLE;p->status.storage_bytes=bytes;
     p->registered=(stream_entry *)(p+1);
     p->active=(lie_pending_rows_segment *)(p->registered+o->max_streams);
+    p->prepared=(int32_t *)(p->active+o->max_streams);
     *out=p;return LIE_OK;
 }
 lie_status lie_pending_rows_snapshot(lie_pending_rows *p, lie_pending_rows_status *out, lie_error *e) {
@@ -162,7 +164,8 @@ lie_status lie_pending_rows_attempt(lie_pending_rows *p, lie_pending_rows_ticket
 }
 lie_status lie_pending_rows_cancel(lie_pending_rows *p, lie_pending_rows_ticket t, lie_error *e) {
     lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
-    if(!ticket(p,t) || p->status.phase==LIE_PENDING_IDLE)return fail(e,LIE_INVALID,"Inactive pending-row cancellation");
+    if(!ticket(p,t) || p->status.phase==LIE_PENDING_IDLE || p->status.phase==LIE_PENDING_COMMITTING)
+        return fail(e,LIE_INVALID,"Pending-row cancellation cannot revoke an admitted commit");
     p->status.cancelled=1;return LIE_OK;
 }
 lie_status lie_pending_rows_seal(lie_pending_rows *p, lie_pending_rows_ticket t, lie_error *e) {
@@ -181,7 +184,7 @@ lie_status lie_pending_rows_complete(lie_pending_rows *p, lie_pending_rows_ticke
 static void idle(lie_pending_rows *p) {
     p->status.phase=LIE_PENDING_IDLE;p->status.streams=p->status.rows=p->status.layers_attempted=p->status.cancelled=0;
 }
-lie_status lie_pending_rows_accept(lie_pending_rows *p, lie_pending_rows_ticket t, const int32_t *kept, uint32_t n, lie_error *e) {
+static lie_status acceptance(lie_pending_rows *p, lie_pending_rows_ticket t, const int32_t *kept, uint32_t n, lie_error *e) {
     lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
     if(!ticket(p,t) || p->status.phase!=LIE_PENDING_READY || p->outcome!=LIE_PENDING_EXECUTED || n!=p->status.streams ||
        !range(kept,(size_t)n*4,_Alignof(int32_t)) || touches(p,kept,(size_t)n*4) || p->status.accepted_rounds==UINT64_MAX)
@@ -189,11 +192,32 @@ lie_status lie_pending_rows_accept(lie_pending_rows *p, lie_pending_rows_ticket 
     if(p->status.cancelled)return fail(e,LIE_CANCELLED,"Cancelled pending rows cannot be accepted");
     for(uint32_t i=0;i<n;++i)if(kept[i]<0 || (uint32_t)kept[i]>p->active[i].rows)
         return fail(e,LIE_INVALID,"Accepted pending-row prefix exceeds its segment");
-    for(uint32_t i=0;i<n;++i) {
+    return LIE_OK;
+}
+static void publish(lie_pending_rows *p,const int32_t *kept) {
+    for(uint32_t i=0;i<p->status.streams;++i) {
         stream_entry *v=&p->registered[find(p,p->active[i].id)];v->base=p->active[i].base;v->count=(uint32_t)kept[i];
     }
     p->preceding_rows=p->status.rows;p->status.current_parity=1u-p->status.current_parity;
-    ++p->status.accepted_rounds;idle(p);return LIE_OK;
+    ++p->status.accepted_rounds;idle(p);
+}
+lie_status lie_pending_rows_accept(lie_pending_rows *p, lie_pending_rows_ticket t, const int32_t *kept, uint32_t n, lie_error *e) {
+    lie_status s=acceptance(p,t,kept,n,e);if(s!=LIE_OK)return s;
+    publish(p,kept);return LIE_OK;
+}
+lie_status lie_pending_rows_prepare_accept(lie_pending_rows *p,lie_pending_rows_ticket t,const int32_t *kept,uint32_t n,lie_error *e) {
+    lie_status s=acceptance(p,t,kept,n,e);if(s!=LIE_OK)return s;
+    memcpy(p->prepared,kept,(size_t)n*sizeof(*kept));p->status.phase=LIE_PENDING_COMMITTING;return LIE_OK;
+}
+lie_status lie_pending_rows_finish_accept(lie_pending_rows *p,lie_pending_rows_ticket t,uint32_t success,lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    if(!ticket(p,t) || p->status.phase!=LIE_PENDING_COMMITTING || success>1u)
+        return fail(e,LIE_INVALID,"Pending rows have no admitted acceptance commit");
+    if(!success) {
+        p->status.phase=LIE_PENDING_FAILED;
+        return fail(e,LIE_BACKEND_FAILED,"Uncertain acceptance commit requires owner drain/retirement");
+    }
+    publish(p,p->prepared);return LIE_OK;
 }
 lie_status lie_pending_rows_discard(lie_pending_rows *p, lie_pending_rows_ticket t, lie_error *e) {
     lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
