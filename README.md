@@ -34,6 +34,11 @@ BF16 accumulation-order mismatch was fixed from the current original compiler
 witness (kWidth2 for BF16, kWidth4 for KV8). Actual model selection, PLE read-ahead
 and wider algorithm reviews remain open; synthetic1M operator controls are not
 actual1M model inference or new throughput evidence.
+Additive C17 block/deferred-layer APIs now compose that multi path with
+projection/gate and HC/MoE, checking all retained loans before submission and
+preserving pending output on failure. Four focused HOST tests pass in Debug,
+Release and ASan/UBSan/LSan. The actual graph still needs retained/sealed tables,
+explicit selection and the complete128K model witness before new timings.
 
 The native Qwen executor now has an explicit `--gdn-flow original` path through
 state-owned pending tables, retained projections, original GDN multi decode and

@@ -59,6 +59,15 @@ lie_status lie_cuda_attn_layer_write_norm_prompt_guard_enqueue(const lie_cuda_at
  * The old immutable/full-layer APIs retain their original alias contracts. */
 lie_status lie_cuda_attn_layer_deferred_validate(const lie_cuda_attn_layer_args *,const lie_cuda_hc_writeback_args *,const lie_cuda_hc_prompt_profile [2],uint32_t,lie_cuda_span,lie_error *);
 lie_status lie_cuda_attn_layer_deferred_enqueue(const lie_cuda_attn_layer_args *,const lie_cuda_hc_writeback_args *,const lie_cuda_hc_prompt_profile [2],uint32_t,lie_cuda_span,lie_cuda_hc_writeback_args *,lie_error *);
+/* Original multi attention inside the same deferred HC/MoE contract. Validate
+ * all additional HOST/DEVICE tables, positions and every cache loan against
+ * both HCs, projection/gate, MoE, residual/status and optional profile scratch
+ * before the first submission. The new MoE remains deferred; pending is written
+ * only after all submissions succeed. Caller retains every immutable binding
+ * and cache loan through actual completion, including partial failure. No
+ * allocation, wait, worker, upload, frontier change or HTTP dependency. */
+lie_status lie_cuda_attn_layer_deferred_multi_validate(const lie_cuda_attn_layer_args *,const lie_cuda_attn_multi_binding *,const lie_cuda_hc_writeback_args *,const lie_cuda_hc_prompt_profile [2],uint32_t,lie_cuda_span,lie_error *);
+lie_status lie_cuda_attn_layer_deferred_multi_enqueue(const lie_cuda_attn_layer_args *,const lie_cuda_attn_multi_binding *,const lie_cuda_hc_writeback_args *,const lie_cuda_hc_prompt_profile [2],uint32_t,lie_cuda_span,lie_cuda_hc_writeback_args *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

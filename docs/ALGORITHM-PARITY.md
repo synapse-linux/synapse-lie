@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Multi attention connected to block/deferred-layer composition
+
+An additive immutable C17 owner binding now connects multi prep/pool, per-stream
+QSA, chunks/merge to projection/gate and deferred HC/MoE. Numeric descriptors
+are derived from the enclosing block. Old layouts/entry points stay unchanged.
+Whole validation covers all retained cache/table/HOST loans against the entire
+layer and incoming deferred branch; pending output is preserved on every
+submission failure. No wait, allocation, worker, HTTP or commit is introduced.
+
+Four focused HOST CTests pass Debug/Release/ASanUBSanLSan for both cache dtypes,
+one/three streams, two table layers, capacities128 through1M, dense/sparse
+ends, BF16/FP32-slice output, both MoE modes and all failure/alias boundaries.
+These fixtures are not GPU/model inference. The actual graph still needs
+retained/pinned/sealed tables and explicit selection, followed by source-bound
+SDK/model GPU comparison at128K. Wider algorithm/performance gates remain open.
+[Scope and commands](CUDA-ATTN-MULTI.md#additive-block-and-deferred-layer-composition).
+
 ## Original multi attention GPU operator qualified
 
 The current multi candidate now passes direct GPU controls against unchanged

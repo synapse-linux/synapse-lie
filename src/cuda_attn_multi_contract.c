@@ -40,6 +40,23 @@ void lie_cuda_attn_multi_views(const lie_cuda_attn_multi_args *a,uint32_t s,
     t->partial_o=rows(t->partial_o,at,n,nch*6144*4);t->partial_m=rows(t->partial_m,at,n,nch*24*4);t->partial_l=rows(t->partial_l,at,n,nch*24*4);
     t->out=rows(t->out,at,n,6144*2);t->plan_status=rows(t->plan_status,at,n,4);t->chunk_status=rows(t->chunk_status,at,n,4);
 }
+/* Validated primitive descriptors only; used extents shared by both checks. */
+static void canonical(const lie_cuda_attn_multi_args *a,const lie_row_tables_info *z,
+    lie_cuda_span guard,lie_cuda_span out[33],uint64_t used[33]) {
+    const lie_cuda_attn_prep_args *p=&a->prep;const lie_cuda_qsa_score_args *q=&a->index;
+    const lie_cuda_qsa_select_args *k=&a->selection;const lie_cuda_attention_args *t=&a->attention;
+    lie_cuda_attn_prep_sizes ps;lie_cuda_qsa_score_sizes qs;lie_cuda_qsa_select_sizes ks;lie_cuda_attention_sizes ts;
+    lie_cuda_attn_prep_layout(p,&ps,NULL);lie_cuda_qsa_score_layout(q,&qs,NULL);
+    lie_cuda_qsa_select_layout(k,&ks,NULL);lie_cuda_attention_layout(t,&ts,NULL);
+    const lie_cuda_span spans[]={p->position,p->projected,p->q_scale,p->k_scale,p->i_scale,p->inv_freq,p->q,p->k,p->v,p->k_scales,p->v_scales,p->iq,p->index_keys,p->status,
+        q->pooled,q->scale,q->scores,q->pool_status,q->row_status,k->ids,k->counts,k->sparse,k->status,
+        t->partial_o,t->partial_m,t->partial_l,t->out,t->plan_status,t->chunk_status,t->status,a->device_ints,a->device_pointers,guard};
+    const uint64_t bytes[]={ps.position,ps.projected,ps.q_scale,ps.k_scale,ps.i_scale,ps.inv_freq,ps.q,ps.k,ps.v,ps.k_scales,ps.v_scales,ps.iq,ps.index_keys,ps.status,
+        qs.pooled,qs.scale,qs.scores,(uint64_t)z->streams*4,qs.row_status,ks.ids,ks.counts,ks.sparse,ks.status,
+        ts.partial_o,ts.partial_m,ts.partial_l,ts.out,ts.plan_status,ts.chunk_status,ts.status,z->i32_bytes,z->i64_bytes,guard.data?4:0};
+    _Static_assert(sizeof(spans)/sizeof(*spans)==33 && sizeof(bytes)/sizeof(*bytes)==33,"Multi canonical span count");
+    for(unsigned i=0;i<33;++i) { out[i]=spans[i];used[i]=bytes[i]; }
+}
 static lie_status inspect(const lie_cuda_attn_multi_args *a,lie_cuda_span guard,lie_error *e) {
     if(!a || (uintptr_t)a%_Alignof(lie_cuda_attn_multi_args) || a->abi_version!=1 || a->struct_bytes!=sizeof(*a))
         return bad(e,"Invalid multi attention ABI");
@@ -70,12 +87,7 @@ static lie_status inspect(const lie_cuda_attn_multi_args *a,lie_cuda_span guard,
         return bad(e,"Multi attention stage binding differs");
     /* All common used spans in one canonical order. Pool status extends to N.
      * Cache fields and position in this list describe stream0 of selected layer. */
-    const lie_cuda_span spans[]={p->position,p->projected,p->q_scale,p->k_scale,p->i_scale,p->inv_freq,p->q,p->k,p->v,p->k_scales,p->v_scales,p->iq,p->index_keys,p->status,
-        q->pooled,q->scale,q->scores,q->pool_status,q->row_status,k->ids,k->counts,k->sparse,k->status,
-        t->partial_o,t->partial_m,t->partial_l,t->out,t->plan_status,t->chunk_status,t->status,a->device_ints,a->device_pointers,guard};
-    const uint64_t bytes[]={ps.position,ps.projected,ps.q_scale,ps.k_scale,ps.i_scale,ps.inv_freq,ps.q,ps.k,ps.v,ps.k_scales,ps.v_scales,ps.iq,ps.index_keys,ps.status,
-        qs.pooled,qs.scale,qs.scores,(uint64_t)z.streams*4,qs.row_status,ks.ids,ks.counts,ks.sparse,ks.status,
-        ts.partial_o,ts.partial_m,ts.partial_l,ts.out,ts.plan_status,ts.chunk_status,ts.status,z.i32_bytes,z.i64_bytes,guard.data?4:0};
+    lie_cuda_span spans[33];uint64_t bytes[33];canonical(a,&z,guard,spans,bytes);
     for(unsigned i=0;i<33;++i) {
         if(!valid(spans[i],bytes[i],i==31?8:4))return bad(e,"Invalid multi attention canonical or guard span");
         for(unsigned j=0;j<i;++j)if(overlap(spans[i],bytes[i],spans[j],bytes[j]))return bad(e,"Multi attention canonical spans overlap");
@@ -132,4 +144,47 @@ lie_status lie_cuda_attn_multi_validate(const lie_cuda_attn_multi_args *a,lie_er
 lie_status lie_cuda_attn_multi_guard_validate(const lie_cuda_attn_multi_args *a,lie_cuda_span g,lie_error *e) {
     if(!g.data)return bad(e,"Missing multi attention upstream guard");
     return inspect(a,g,e);
+}
+
+/* All arguments have already passed their full primitive/enclosing contracts.
+ * Numerical common operands are excluded from outer spans by their role, not
+ * by pointer equality. Thus another cache can never acquire an alias exception. */
+static lie_status outer_validate(const lie_cuda_attn_multi_args *a,lie_cuda_span binding,
+    const lie_cuda_span *outer,const uint64_t *used,unsigned count,int retained_only,lie_error *e) {
+    lie_row_tables_info z;lie_row_tables_layout(&a->tables,&z,NULL);
+    lie_cuda_span spans[33];uint64_t bytes[33];canonical(a,&z,(lie_cuda_span){0},spans,bytes);
+    for(unsigned i=0;i<33;++i) {
+        if(overlap(binding,binding.bytes,spans[i],bytes[i]))return bad(e,"Multi binding overlaps a DEVICE operand");
+        for(unsigned j=0;j<count;++j)if((!retained_only || i==30 || i==31) && overlap(spans[i],bytes[i],outer[j],used[j]))
+            return bad(e,"Multi operand overlaps an enclosing-stage loan");
+    }
+    const lie_row_tables_segment *v=a->tables.segments.data;
+    const lie_cuda_span *positions=a->positions.data;
+    const lie_cuda_span host[]={binding,object(v,(size_t)z.streams*sizeof(*v)),object(positions,(size_t)z.streams*sizeof(*positions))};
+    for(unsigned i=0;i<3;++i)for(unsigned j=0;j<count;++j)
+        if(overlap(host[i],host[i].bytes,outer[j],used[j]))return bad(e,"Multi HOST metadata overlaps an enclosing-stage loan");
+    for(uint32_t s=0;s<z.streams;++s) {
+        if(overlap(positions[s],4,binding,binding.bytes))return bad(e,"Multi position overlaps its HOST binding");
+        lie_cuda_span hp=object(v[s].pointers.data,(size_t)z.layers*6*sizeof(lie_row_pointer_loan));
+        for(unsigned j=0;j<count;++j) {
+            if(overlap(positions[s],4,outer[j],used[j]))return bad(e,"Multi position overlaps an enclosing-stage loan");
+            if(overlap(hp,hp.bytes,outer[j],used[j]))return bad(e,"Multi HOST pointer loans overlap an enclosing-stage loan");
+        }
+        const lie_row_pointer_loan *loans=v[s].pointers.data;
+        for(uint32_t li=0;li<z.layers;++li)for(unsigned f=0;f<6;++f) {
+            lie_cuda_span p=loan(&loans[li*6+f]);
+            if(overlap(p,p.bytes,binding,binding.bytes))return bad(e,"Multi cache overlaps its HOST binding");
+            for(unsigned j=0;j<count;++j)if(overlap(p,p.bytes,outer[j],used[j]))
+                return bad(e,"Multi cache overlaps an enclosing-stage loan");
+        }
+    }
+    return LIE_OK;
+}
+lie_status lie_cuda_attn_multi_outer_validate(const lie_cuda_attn_multi_args *a,lie_cuda_span b,
+    const lie_cuda_span *p,const uint64_t *n,unsigned count,lie_error *e) {
+    return outer_validate(a,b,p,n,count,0,e);
+}
+lie_status lie_cuda_attn_multi_retained_validate(const lie_cuda_attn_multi_args *a,lie_cuda_span b,
+    const lie_cuda_span *p,const uint64_t *n,unsigned count,lie_error *e) {
+    return outer_validate(a,b,p,n,count,1,e);
 }

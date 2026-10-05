@@ -3,6 +3,7 @@
 #include "cuda_deferred_internal.h"
 #include "cuda_attn_layer_internal.h"
 #include "cuda_attn_internal.h"
+#include "cuda_attn_multi_internal.h"
 #include "cuda_output_projection.h"
 #include <stdio.h>
 static lie_status bad(lie_error *e,const char *m) { if (e) snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID; }
@@ -15,6 +16,31 @@ void lie_cuda_attn_layer_writebacks(const lie_cuda_attn_layer_args *a,lie_cuda_h
     lie_cuda_output_writeback(&a->attention.output,&w[1]);
     w[2]=w[0];w[2].mode=2;w[2].h=w[1].hout;w[2].hout=a->output;w[2].pss=a->output_pss;
     w[2].inject=m->buffers[LIE_HC_INJECT];w[2].slots=a->moe.plan.slots;w[2].y_f32=!a->moe.plan.prefill;w[2].y=a->moe.pair_output;w[2].weights=a->moe.weights;
+}
+/* Validated layer only. Canonical roles are shared with multi composition;
+ * excluding attention operands by role keeps alias exceptions unambiguous. */
+static lie_status collect(const lie_cuda_attn_layer_args *a,const lie_cuda_hc_prompt_profile *profiles,int multi,
+    lie_cuda_span spans[103],uint64_t bytes[103],unsigned roles[103],unsigned *out_count,lie_error *e) {
+    const lie_cuda_hc_args *h=&a->attention_hc,*m=&a->mlp_hc;
+    const lie_cuda_attn_block_args *b=&a->attention;const lie_cuda_moe_args *v=&a->moe;
+    lie_cuda_hc_sizes hs,ms;lie_cuda_moe_sizes vs;
+    lie_cuda_hc_layout(h,&hs,NULL);lie_cuda_hc_layout(m,&ms,NULL);lie_cuda_moe_pairs_layout(v,&vs,NULL);
+    lie_status s;
+    lie_cuda_span as[46];uint64_t ab[46];unsigned count=0;
+    for(unsigned i=0;i<LIE_HC_BUFFER_COUNT;++i) { roles[count]=roles[count+1]=lie_cuda_deferred_role(i);spans[count]=h->buffers[i];bytes[count++]=hs.bytes[i];spans[count]=m->buffers[i];bytes[count++]=ms.bytes[i]; }
+    lie_cuda_attn_block_spans(b,as,ab);
+    for(unsigned i=0;i<46;++i) if(i!=35 && i!=39 && (!multi || i>=32)) { spans[count]=as[i];bytes[count++]=ab[i]; } /* Connected HC mixed/sums already present. */
+    const lie_cuda_span extra[]={v->router,v->gate_up,v->down,v->logits,v->weights,v->act,v->pair_output,v->plan.picks,v->plan.members,v->plan.items,v->plan.counts,v->plan.rank,v->plan.hist,a->input,a->output,a->output_pss,a->status};
+    const uint64_t n[]={vs.router,vs.gate_up,vs.down,vs.logits,vs.weights,vs.act,vs.pair_output,vs.plan.picks_bytes,vs.plan.members_bytes,vs.plan.items_bytes,vs.plan.counts_bytes,vs.plan.rank_bytes,vs.plan.hist_bytes,hs.bytes[LIE_HC_H],hs.bytes[LIE_HC_H],hs.bytes[LIE_HC_PSS],4};
+    _Static_assert(2*LIE_HC_BUFFER_COUNT+46-2+sizeof(extra)/sizeof(*extra)==97,"Canonical attention layer span count");
+    for(unsigned i=0;i<17;++i) { if(i==13 || i==14)roles[count]=LIE_HC_H+1;else if(i==15)roles[count]=LIE_HC_PSS+1;spans[count]=extra[i];bytes[count++]=n[i]; }
+    const lie_cuda_hc_args *hc_args[2]={h,m};
+    for(unsigned i=0;i<2;++i) {
+        lie_cuda_span tiled[3];uint64_t used[3];
+        s=lie_cuda_hc_prompt_spans(hc_args[i],profiles?&profiles[i]:NULL,tiled,used,e);if(s!=LIE_OK)return s;
+        for(unsigned j=0;j<3;++j) { spans[count]=tiled[j];bytes[count++]=used[j]; }
+    }
+    *out_count=count;return LIE_OK;
 }
 static lie_status validate(const lie_cuda_attn_layer_args *a,const lie_cuda_span *guard,const lie_cuda_hc_prompt_profile *profiles,int deferred,lie_error *e) {
     if (!a || a->abi_version!=LIE_CUDA_ATTN_LAYER_ABI || a->struct_bytes!=sizeof(*a)) return bad(e,"Invalid attention-layer ABI");
@@ -35,20 +61,8 @@ static lie_status validate(const lie_cuda_attn_layer_args *a,const lie_cuda_span
     s=lie_cuda_hc_guard_validate(m,b->status,e);if (s!=LIE_OK) return s;s=lie_cuda_moe_pairs_guard_validate(v,b->status,e);if (s!=LIE_OK) return s;
     lie_cuda_span fault={(char*)v->plan.counts.data+8,4};s=lie_cuda_hc_writeback_guard_validate(&w[2],fault,e);if (s!=LIE_OK) return s;
     uintptr_t flag=(uintptr_t)a->status.data;if (!flag || flag%4 || a->status.bytes<4 || flag>UINTPTR_MAX-4) return bad(e,"Invalid attention-layer status");
-    lie_cuda_span spans[103],as[46];uint64_t bytes[103],ab[46];unsigned roles[103]={0};unsigned count=0;
-    for(unsigned i=0;i<LIE_HC_BUFFER_COUNT;++i) { roles[count]=roles[count+1]=lie_cuda_deferred_role(i);spans[count]=h->buffers[i];bytes[count++]=hs.bytes[i];spans[count]=m->buffers[i];bytes[count++]=ms.bytes[i]; }
-    lie_cuda_attn_block_spans(b,as,ab);
-    for(unsigned i=0;i<46;++i) if(i!=35 && i!=39) { spans[count]=as[i];bytes[count++]=ab[i]; } /* Connected HC mixed/sums already present. */
-    const lie_cuda_span extra[]={v->router,v->gate_up,v->down,v->logits,v->weights,v->act,v->pair_output,v->plan.picks,v->plan.members,v->plan.items,v->plan.counts,v->plan.rank,v->plan.hist,a->input,a->output,a->output_pss,a->status};
-    const uint64_t n[]={vs.router,vs.gate_up,vs.down,vs.logits,vs.weights,vs.act,vs.pair_output,vs.plan.picks_bytes,vs.plan.members_bytes,vs.plan.items_bytes,vs.plan.counts_bytes,vs.plan.rank_bytes,vs.plan.hist_bytes,hs.bytes[LIE_HC_H],hs.bytes[LIE_HC_H],hs.bytes[LIE_HC_PSS],4};
-    _Static_assert(2*LIE_HC_BUFFER_COUNT+46-2+sizeof(extra)/sizeof(*extra)==97,"Canonical attention layer span count");
-    for(unsigned i=0;i<17;++i) { if(i==13 || i==14)roles[count]=LIE_HC_H+1;else if(i==15)roles[count]=LIE_HC_PSS+1;spans[count]=extra[i];bytes[count++]=n[i]; }
-    const lie_cuda_hc_args *hc_args[2]={h,m};
-    for(unsigned i=0;i<2;++i) {
-        lie_cuda_span tiled[3];uint64_t used[3];
-        s=lie_cuda_hc_prompt_spans(hc_args[i],profiles?&profiles[i]:NULL,tiled,used,e);if(s!=LIE_OK)return s;
-        for(unsigned j=0;j<3;++j) { spans[count]=tiled[j];bytes[count++]=used[j]; }
-    }
+    lie_cuda_span spans[103];uint64_t bytes[103];unsigned roles[103]={0},count;
+    s=collect(a,profiles,0,spans,bytes,roles,&count,e);if(s!=LIE_OK)return s;
     for(unsigned i=0;i<count;++i) for(unsigned j=0;j<i;++j) { uintptr_t x=(uintptr_t)spans[i].data,y=(uintptr_t)spans[j].data;
         if(bytes[i] && bytes[j] && x<y+bytes[j] && y<x+bytes[i] &&
             !(deferred && lie_cuda_deferred_alias(roles[i],roles[j],spans[i],spans[j],bytes[i],bytes[j]))) return bad(e,"Attention-layer canonical spans overlap"); }
@@ -65,4 +79,24 @@ lie_status lie_cuda_attn_layer_deferred_validate(const lie_cuda_attn_layer_args 
     lie_cuda_hc_writeback_args w[3];lie_cuda_attn_layer_writebacks(a,w);
     return lie_cuda_deferred_blocks(&a->attention_hc,&a->mlp_hc,a->input,a->output,a->output_pss,
         incoming,profiles,qualified,guard,a->attention.status,w,e);
+}
+
+lie_status lie_cuda_attn_layer_deferred_multi_validate(const lie_cuda_attn_layer_args *a,const lie_cuda_attn_multi_binding *b,
+    const lie_cuda_hc_writeback_args *incoming,const lie_cuda_hc_prompt_profile profiles[2],uint32_t qualified,
+    lie_cuda_span guard,lie_error *e) {
+    lie_status st=lie_cuda_attn_layer_deferred_validate(a,incoming,profiles,qualified,guard,e);if(st!=LIE_OK)return st;
+    st=lie_cuda_attn_block_multi_validate(&a->attention,b,guard,e);if(st!=LIE_OK)return st;
+    lie_cuda_span outer[103];uint64_t used[103];unsigned roles[103]={0},count;
+    st=collect(a,profiles,1,outer,used,roles,&count,e);if(st!=LIE_OK)return st;
+    outer[count]=guard;used[count++]=guard.data?4:0;
+    lie_cuda_attn_multi_args m;lie_cuda_attn_block_multi_build(&a->attention,b,&m);
+    st=lie_cuda_attn_multi_outer_validate(&m,(lie_cuda_span){(void*)b,sizeof(*b)},outer,used,count,e);if(st!=LIE_OK)return st;
+    if(incoming) {
+        lie_cuda_hc_writeback_args released=*incoming;if(released.mode==4)released.mode=3;
+        lie_cuda_hc_writeback_sizes z;lie_cuda_hc_writeback_layout(&released,&z,NULL);
+        const lie_cuda_span p[]={incoming->branch,incoming->inject,incoming->y,incoming->weights};
+        const uint64_t n[]={z.branch,z.inject,z.y,z.weights};
+        st=lie_cuda_attn_multi_retained_validate(&m,(lie_cuda_span){(void*)b,sizeof(*b)},p,n,4,e);
+    }
+    return st;
 }

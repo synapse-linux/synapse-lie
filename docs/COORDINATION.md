@@ -1,5 +1,18 @@
 # DS4 / synapse-lie coordination
 
+## Multi attention composition HOST checkpoint — 2026-10-05
+
+Only the dedicated feature/dgx-spark worktree changes. Four focused CTests
+pass GCC Debug, Clang Release and ASan/UBSan/LSan for additive multi block/
+deferred-layer contracts and stopping order. All preparation failures and
+actual exit codes remain under local evidence/attention-multi-composition-*.
+No remote connection, lease, GPU run/build, model hash/conversion, service
+activation, installation/tuning or .157/.161/DS4/MTP/vision action occurs.
+The subsequent source-bound GPU/model build must reacquire the `.158` EX|NB
+lease device66306/inode35395086 with fresh pre/postflight. This HOST checkpoint
+neither reserves the GPU nor promotes the preceding operator receipt to the
+new composition or actual model. [Scope and receipts](CUDA-ATTN-MULTI.md).
+
 ## Multi attention equal-input GPU qualification retired — 2026-10-05
 
 native-attn-multi-equal-input-r5/capsule8329931bca5e5496 finishes0/all8 arms under

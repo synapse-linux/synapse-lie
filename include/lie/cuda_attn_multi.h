@@ -8,6 +8,17 @@
 extern "C" {
 #endif
 #define LIE_CUDA_ATTN_MULTI_ABI 1u
+/* Additive immutable owner binding for projection/layer composition. Numeric
+ * descriptors are derived from the enclosing block, never supplied twice.
+ * Tables must be sealed exact HOST/DEVICE copies. Retain this object and all
+ * referred loans through completion or failure drain; no ownership transfer. */
+#define LIE_CUDA_ATTN_MULTI_BINDING_ABI 1u
+typedef struct {
+    uint32_t abi_version,struct_bytes,layer;
+    lie_row_tables_args tables;
+    lie_cuda_span device_ints,device_pointers;
+    lie_row_tables_span positions;
+} lie_cuda_attn_multi_binding;
 typedef struct {
     uint32_t abi_version,struct_bytes,layer;
     lie_row_tables_args tables;

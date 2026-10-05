@@ -1,5 +1,12 @@
 # Provenance and dependency boundaries
 
+The additive multi owner binding, projection/gate composition, deferred HC/MoE
+composition and full-layer retained-loan validators/fixtures are independently
+authored MIT C17. They call the existing attributed numerical entries without
+changing original sources or any qualified numerical archive. Focused HOST
+contract/order controls do not extend the preceding source-bound GPU receipt
+to the actual model or new whole-layer composition.
+
 The [multi attention candidate](../docs/CUDA-ATTN-MULTI.md) derives table routing
 and the four-warp merge mapping from `attn_multi.py`/`attention.py` at
 17c73e189f5e6a5304cda7ea37f086f9c49b4788. The affected CUDA files and private

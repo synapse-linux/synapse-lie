@@ -3,6 +3,7 @@
 #define LIE_CUDA_ATTN_BLOCK_H
 #include "lie/cuda_attn_prep.h"
 #include "lie/cuda_attention.h"
+#include "lie/cuda_attn_multi.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -47,6 +48,18 @@ lie_status lie_cuda_attn_block_enqueue_summed(const lie_cuda_attn_block_args *,l
 lie_status lie_cuda_attn_block_guard_validate(const lie_cuda_attn_block_args *,lie_cuda_span,lie_error *);
 lie_status lie_cuda_attn_block_guard_enqueue(const lie_cuda_attn_block_args *,lie_cuda_span,lie_error *);
 lie_status lie_cuda_attn_block_guard_enqueue_summed(const lie_cuda_attn_block_args *,lie_cuda_span,lie_error *);
+/* Additive original multi decode composition: input projection -> prep_multi
+ * -> pool_multi -> sparse row selection per stream -> chunks_multi/merge_multi
+ * -> gate -> output projection -> candidate check. Common block rows cover the
+ * contiguous cohort; first cache/position bind stream0 of binding.layer. The
+ * block's context is an admission bound; actual bounds come from sealed tables.
+ * Decode mode and full-row scratch only (no tile_control). Whole validation
+ * includes all streams/layers' cache loans against projection/gate scratch and
+ * HOST metadata. Summed input preserves upstream HC reduction; FP32 split-K
+ * output preserves deferred writeback. Guard may be empty. No allocation,
+ * wait, worker, cache commit or table upload. Old entry points are unchanged. */
+lie_status lie_cuda_attn_block_multi_validate(const lie_cuda_attn_block_args *,const lie_cuda_attn_multi_binding *,lie_cuda_span,lie_error *);
+lie_status lie_cuda_attn_block_multi_enqueue_summed(const lie_cuda_attn_block_args *,const lie_cuda_attn_multi_binding *,lie_cuda_span,lie_error *);
 #ifdef __cplusplus
 }
 #endif

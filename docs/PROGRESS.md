@@ -1,5 +1,31 @@
 # Isolated OpenAI reactive API increment
 
+## Multi attention block/deferred-layer composition — 2026-10-05
+
+New immutable C17 binding and additive APIs compose the qualified multi
+numerical entry with input/output projection, gate, HC and deferred MoE.
+Existing public layouts and old entry points are unchanged. Tables, HOST
+metadata, all positions and caches are checked against the entire layer before
+submission. A preceding deferred branch can share later working scratch, but
+cannot alias retained tables/positions/caches. New pending output is written
+only after the final successful submission; failure retains every loan.
+No allocation, wait, thread/stream, HTTP, upload or commit is introduced.
+
+Four focused HOST tests pass GCC Debug, Clang Release and ASan/UBSan/LSan.
+Fixtures cover both cache types, one/three streams, two layers, capacities128
+through1M, dense/sparse ends, BF16/FP32-slice projections, both MoE modes and
+all stopping/alias boundaries. Earlier preparation failures remain retained:
+one macro compilation error and assertions with incorrect fixture assumptions
+about decode prompt qualification, unused small-plan histogram storage and
+prior branches already overlapping the upstream guard. No numerical source or
+qualified GPU archive is changed in this checkpoint.
+
+This is HOST contract/composition evidence. The actual graph still needs an
+async retained/pinned/sealed table owner, model selection, SDK linking and the
+complete128K model witness. Wider algorithm/performance gates remain open.
+No remote lease, GPU/model run, service activation or other-host action occurs.
+[Contract and source-bound receipts](CUDA-ATTN-MULTI.md).
+
 ## Original multi attention arithmetic and dispatch qualified — 2026-10-05
 
 native-attn-multi-equal-input-r5/capsule8329931bca5e5496 finishes0/all8 arms on

@@ -1,6 +1,49 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original multi attention candidate
 
+## Additive block and deferred-layer composition
+
+`lie_cuda_attn_multi_binding` ABI1 holds the immutable HOST row/position loans
+and sealed DEVICE tables. New block/deferred-layer entry points derive the
+four primitive descriptors from the existing enclosing block; no duplicated
+numeric configuration is accepted. Existing structures and entry points retain
+their layouts and behavior. The block keeps the HC-produced sums and ordered
+FP32 split-K output when selected. Decode uses full-cohort scratch; valid old
+prompt/tiled blocks are explicitly refused by this new path.
+
+Submission follows input projection, multi prep/pool, each sparse stream's
+score/selection, multi chunks/merge, gate, output projection and candidate check.
+The enclosing layer retains first HC, attention, second HC, MoE pairs and final
+candidate check. The new MoE remains deferred to the next HC. No allocation,
+new thread/stream, CPU wait, HTTP, table upload or state publication is added.
+The caller still owns device identity, sealing and completion/drain retention.
+
+Whole validation also covers DEVICE tables, the full per-stream pool-status
+prefix, every HOST description/position and every layer/stream cache loan
+against both HCs, projection/gate, MoE, residual/status and optional profile
+spans. An incoming deferred branch may reuse later numerical scratch, but may
+never overlap retained tables, positions, caches or their HOST descriptions.
+Canonical extents are shared with existing layer checks; alias exemptions use
+roles rather than equal addresses. Refusals occur before submission. Any partial
+submission failure preserves the output pending descriptor and requires all
+loans to remain alive until actual drain/completion.
+
+Four focused CTests pass in GCC Debug, Clang Release and ASan/UBSan/LSan.
+The new fixture covers BF16/KV8, capacities128/8192/262144/1048576, one/three
+streams, two table layers, mixed dense/sparse ends, BF16/FP32-slice output,
+both MoE modes, incoming/no incoming branch, guard/no guard at block level,
+every submission failure boundary and outer/HOST/late-cache/status aliases.
+It checks refusal before any callback and preservation of descriptors/pending
+output. These are HOST metadata/order controls using opaque fake addresses;
+they perform no GPU/model arithmetic, residency fit or performance measurement.
+[Source-bound commands and all retained preparation failures](benchmarks/2026-10-05/model-cycle/attention-multi-composition-host-qualified.json).
+
+The actual model graph has not selected these new entry points. Retained/pinned
+table allocation, budget admission, exact async upload/sealing, actual graph
+selection, SDK linking and the complete128K model witness remain next. The
+previous operator GPU receipt below applies to its recorded sources/archives,
+not to this new composition. No new throughput comparison is admitted.
+
 The additive C17 `cuda_attn_multi.h` contract composes the original
 `attn_multi.layer` sequence from TensorFold17c73e189f5e6a5304cda7ea37f086f9c49b4788:
 
