@@ -6,8 +6,14 @@ and the four-warp merge mapping from `attn_multi.py`/`attention.py` at
 table helper carry `MIT AND Apache-2.0`, retaining the frozen LICENSE/NOTICE
 and their preceding MIT numerical ancestry. Checked C17 contracts, composition,
 fixtures and tools are independently authored MIT. No original file or
-qualified archive is edited; the six-unit build is isolated in a new private
-SDK and is not GPU arithmetic or selected-model evidence.
+qualified archive is edited. The subsequent same-input GPU qualification links
+actual candidate numerical archives into a private C/ctypes facade without
+numerical recompilation; Torch/Triton remain diagnostic dependencies. Current
+unchanged-original compiler witnesses bind BF16 kWidth2 and KV8 kWidth4 in both
+chunk dot operations. The multi arithmetic order is restored accordingly,
+retaining the preceding single entry separately. All13 whole-field/replay and
+mixed-stream fault/CUDA-tool controls pass; selected-model integration and
+whole-path/performance qualification remain open.
 
 The [shared C17 row/cache tables](../docs/ROW-TABLES.md) translate the HOST
 table order of `attn_multi.Step` at17c73e189f5e6a5304cda7ea37f086f9c49b4788.

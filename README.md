@@ -24,11 +24,16 @@ attention tables, PLE read-ahead and wider stage/shape reviews remain open.
 Comparative timing waits for the full algorithm gate.
 The next decode restoration has [shared C17 row/cache tables](docs/ROW-TABLES.md):
 280 unchanged-original HOST cases per compiler and Debug/Release/sanitizer
-ownership tests pass. Four multi kernel dispatches and model integration remain
-open; metadata equality does not establish inference or whole-path parity.
+ownership tests pass. The following GPU witness qualifies the four multi
+operator dispatches; model integration and whole-path parity remain open.
 The [four multi dispatches and original merge geometry](docs/CUDA-ATTN-MULTI.md)
-now compile in a private SM121 SDK; four ARM64 contracts pass in each of Release
-and ASan/UBSan/LSan. Equal-input GPU controls and model selection remain open.
+now pass unchanged-original GPU controls:13 cases,248 complete fields and2.61GB
+of exact bytes per phase, including two graph replays and original launch
+geometry. Mixed-stream fault/recovery and all four CUDA tools pass. A real
+BF16 accumulation-order mismatch was fixed from the current original compiler
+witness (kWidth2 for BF16, kWidth4 for KV8). Actual model selection, PLE read-ahead
+and wider algorithm reviews remain open; synthetic1M operator controls are not
+actual1M model inference or new throughput evidence.
 
 The native Qwen executor now has an explicit `--gdn-flow original` path through
 state-owned pending tables, retained projections, original GDN multi decode and

@@ -1,5 +1,32 @@
 # Isolated OpenAI reactive API increment
 
+## Original multi attention arithmetic and dispatch qualified — 2026-10-05
+
+native-attn-multi-equal-input-r5/capsule8329931bca5e5496 finishes0/all8 arms on
+`.158`: one-unit numerical delta/facade build, ordinary/fault controls and
+memcheck/initcheck/racecheck/synccheck. Thirteen ordinary cases match248 whole
+fields/2,607,220,968 bytes per phase, before and after two graph replays. Actual
+numerical order/grid/block also agrees. BF16/KV8,1..5 partial strides,1/2/3
+streams, dense/sparse mixed rows, partial blocks/long selector and synthetic1M
+KV8 are included. Each fault/CUDA-tool mode passes two cases/56 whole fields,
+including unchanged numerical candidates on upstream refusal and exact recovery.
+All CUDA tool summaries are clean.
+
+A real BF16 mismatch was retained: the current original compiler uses kWidth2,
+while the earlier native chunk used kWidth4. The multi path now uses the exact
+current original BF16/KV8 orders. One archive changes;81 stay identical. A private
+C/ctypes facade links actual candidate numerical archives, with no numerical
+recompilation. Twelve compiled C layouts/all141 offsets agree. Four focused
+contracts pass GCC Debug/Clang Release/ASanUBSanLSan. Upstream and every failed
+capsule/receipt remain untouched.
+
+Supervisor322512/start91727182 is absent, launcher reaped0, lease/pre/postflight,
+source/artifact/reference STOP/configuration/free-GPU preservation pass. The
+selected model entry still needs retained/sealed tables and graph/session wiring,
+then its complete128K witness. PLE read-ahead/wider algorithm gates and
+performance remain open. Shared reactive ownership is preserved; no inference
+worker, stream, HTTP dependency, wait or commit is introduced.
+[Complete scope and receipts](CUDA-ATTN-MULTI.md).
 ## Original multi attention candidate compiles on SM121 — 2026-10-05
 
 The new C17 composition validates whole cohorts before prep/pool/table-routed

@@ -1,6 +1,41 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Original multi attention GPU operator qualified
+
+The current multi candidate now passes direct GPU controls against unchanged
+TensorFold17c73e189f5e6a5304cda7ea37f086f9c49b4788. A real first mismatch was
+found in BF16 chunk partials: current original uses kWidth2, while the preceding
+native body used kWidth4. The multi path now reproduces kWidth2 for BF16 and
+kWidth4 for KV8. Current original TTGIR/PTX confirms both orders; upstream is
+unchanged. Earlier single-entry arithmetic remains separate.
+
+Dedicated `.158` native-attn-multi-equal-input-r5 finishes0/all8 arms. Thirteen
+ordinary controls match **248 complete fields/2,607,220,968 bytes per phase**,
+both direct and after two captured graph replays. Actual numerical kernel order,
+grid and block geometry also match. Cases cover1..5 chunk strides, BF16/KV8,
+1/2/3 streams, dense/sparse mixed rows, incomplete pooled blocks, the long
+selector threshold and a synthetic1M bound (KV8; BF16 through256K capacity).
+Fault/recovery and each of four CUDA tools pass the same two mixed-stream
+controls/56 complete fields/98,437,808 bytes per phase. All tool summaries
+report zero errors; racecheck has zero warnings/hazards.
+[All source/artifact-bound controls](benchmarks/2026-10-05/model-cycle/attention-multi-qualified.json),
+[complete ordinary field hashes and actual graphs](benchmarks/2026-10-05/model-cycle/attention-multi-fields.json),
+[contract and limits](CUDA-ATTN-MULTI.md).
+
+Only one numerical archive changes in a private SDK;81 others stay identical.
+The facade links those actual archives without numerical recompilation.
+Supervisor322512/start91727182 is absent, launcher reaped0 and all fresh lease/
+source/artifact/reference STOP/configuration/free-GPU postflight checks pass.
+Previous diagnostic/compiler/numerical failures remain intact.
+
+This qualifies the stated multi operator matrix. The actual model has not yet
+selected this entry. Next: retained/sealed graph/session tables and model wiring,
+then the complete128K model witness. PLE next-piece read-ahead, wider stage/shape
+reviews, dynamic cache growth, broader batching and whole-model graph ownership
+remain open. Explicit LIE status/plan work, different shared allocation and the
+extra small-capacity scratch reservation are recorded rather than treated as
+execution/memory-performance equivalence. No new throughput comparison is admitted.
 ## Four original multi dispatches built in a private SDK
 
 The next candidate implements prep and pool through the row/stream/cache

@@ -126,7 +126,7 @@ template<bool quantized> __device__ __forceinline__ void cache_tile(
         for (unsigned j=0;j<8;++j) *(unsigned *)(tile+tile_index<256>(row,d+j*2))=values[j];
     }
 }
-template<bool quantized,unsigned NCH> __device__ __forceinline__ void chunk_row(lie_cuda_attention_args a,unsigned n,bool sparse) {
+template<bool quantized,unsigned NCH,bool original_multi=false> __device__ __forceinline__ void chunk_row(lie_cuda_attention_args a,unsigned n,bool sparse) {
     unsigned r=blockIdx.x,hk=blockIdx.y,c=blockIdx.z,t=threadIdx.x,w=t/32,lane=t%32,g=lane/4,u=lane%4;
     unsigned start=c*512;if (start>=n) return;
     __shared__ __align__(16) bf16 q[16*256],kv[64*256],prob[16*64];
@@ -148,16 +148,18 @@ template<bool quantized,unsigned NCH> __device__ __forceinline__ void chunk_row(
         // Four warps span N, as in the reference: columns w*8 and w*8+32.
 #pragma unroll
         for (unsigned step=0;step<256;step+=16) {
-            // Triton kWidth4 visits even pairs of each K32 group, then odd pairs.
-            unsigned k=(step/32)*32+(step%32)/8+u*4;
+            // Current original multi uses kWidth2 for BF16 caches and kWidth4
+            // for KV8. Preserve the earlier single entry's qualified order.
+            constexpr unsigned half=original_multi && !quantized?8:16;
+            unsigned k=original_multi && !quantized?step+u*2:(step/32)*32+(step%32)/8+u*4;
             unsigned a0=tile_pair<256>(q,g,k);
             unsigned a1=tile_pair<256>(q,g+8,k);
-            unsigned a2=tile_pair<256>(q,g,k+16);
-            unsigned a3=tile_pair<256>(q,g+8,k+16);
+            unsigned a2=tile_pair<256>(q,g,k+half);
+            unsigned a3=tile_pair<256>(q,g+8,k+half);
 #pragma unroll
             for (unsigned j=0;j<2;++j) {
                 unsigned col=w*8+j*32+g;
-                mma(s[j],a0,a1,a2,a3,tile_pair<256>(kv,col,k),tile_pair<256>(kv,col,k+16));
+                mma(s[j],a0,a1,a2,a3,tile_pair<256>(kv,col,k),tile_pair<256>(kv,col,k+half));
             }
         }
 #pragma unroll
@@ -200,17 +202,18 @@ template<bool quantized,unsigned NCH> __device__ __forceinline__ void chunk_row(
         for (unsigned j=0;j<8;++j) for (unsigned i=0;i<4;++i) acc[j][i]=__fmul_rn(acc[j][i],alpha[g+(i/2)*8]);
 #pragma unroll
         for (unsigned step=0;step<64;step+=16) {
-            unsigned k=(step/32)*32+(step%32)/8+u*4;
+            constexpr unsigned half=original_multi && !quantized?8:16;
+            unsigned k=original_multi && !quantized?step+u*2:(step/32)*32+(step%32)/8+u*4;
             unsigned a0=tile_pair<64>(prob,g,k);
             unsigned a1=tile_pair<64>(prob,g+8,k);
-            unsigned a2=tile_pair<64>(prob,g,k+16);
-            unsigned a3=tile_pair<64>(prob,g+8,k+16);
+            unsigned a2=tile_pair<64>(prob,g,k+half);
+            unsigned a3=tile_pair<64>(prob,g+8,k+half);
 #pragma unroll
             for (unsigned j=0;j<8;++j) {
                 unsigned col=w*8+j*32+g;
                 mma(acc[j],a0,a1,a2,a3,
                     pair(kv[tile_index<256>(k,col)],kv[tile_index<256>(k+1,col)]),
-                    pair(kv[tile_index<256>(k+16,col)],kv[tile_index<256>(k+17,col)]));
+                    pair(kv[tile_index<256>(k+half,col)],kv[tile_index<256>(k+half+1,col)]));
             }
         }
         // The following tile must not overwrite shared inputs before peers finish.
@@ -293,7 +296,7 @@ template<bool quantized,unsigned NCH> __global__ __launch_bounds__(128) void chu
     if(sparse)n=((const int*)a.counts.data)[r];
     a.k.data=lie_attn_cache(m,s,0);a.v.data=lie_attn_cache(m,s,1);
     a.k_scales.data=lie_attn_cache(m,s,2);a.v_scales.data=lie_attn_cache(m,s,3);
-    chunk_row<quantized,NCH>(a,n,sparse);
+    chunk_row<quantized,NCH,true>(a,n,sparse);
 }
 template<bool quantized,unsigned NCH> __global__ __launch_bounds__(128) void merge_multi(lie_cuda_attention_args a,lie_attn_multi_device mtab) {
     unsigned r=blockIdx.x,t=threadIdx.x,h=blockIdx.y*12+t/8,d0=(t%8)*4;

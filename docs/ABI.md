@@ -5,9 +5,13 @@ row-table/position loans, raw DEVICE spans, primitive descriptors and a borrowed
 opaque stream. It introduces no CUDA SDK/Torch/C++ public type or change to
 executor/state/session/generation/metrics layouts. Whole validation precedes
 four numerical dispatches and each sparse stream's QSA; every loan remains
-owned through completion/drain. Eight ARM64 HOST controls and SM121 SDK compile
-pass; device table sealing/identity, GPU numerical/fault/replay, async owner and
-actual model selection remain caller/integration obligations and open gates.
+owned through completion/drain. ARM64 HOST controls and the SM121 SDK compile
+pass. Thirteen GPU controls match248 complete fields before/after two graph
+replays and original numerical grid/block/order; mixed-stream upstream refusal,
+recovery and all four CUDA tools pass. Twelve private diagnostic layouts/all141
+field offsets agree with compiled C. Public layouts remain unchanged. Physical
+device/table sealing and retained async owners remain caller obligations; actual
+model selection and whole-engine qualification are open.
 
 The additive [shared row-table ABI1](ROW-TABLES.md) uses only C17 HOST spans,
 contiguous stream descriptors and opaque integer pointer loans. It packs exact

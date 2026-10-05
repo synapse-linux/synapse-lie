@@ -1,5 +1,28 @@
 # DS4 / synapse-lie coordination
 
+## Multi attention equal-input GPU qualification retired — 2026-10-05
+
+native-attn-multi-equal-input-r5/capsule8329931bca5e5496 finishes0/all8 arms under
+unchanged `.158` EX|NB lease device66306/inode35395086. Supervisor322512/
+start91727182 is absent; actual SSH launcher reaped0. Source/artifact/reference
+STOP/configuration/free-GPU postflight passes. Result SHA256
+6a2b652fe38b29f4c675f49003d1de85349875521874ab414af118cc5d0dc6b0.
+
+Thirteen direct/replay controls match248 full fields/2,607,220,968 bytes each
+phase and original numerical grid/block/order. Two mixed-stream fault/recovery
+controls pass ordinarily and under all four CUDA tools, with clean summaries.
+One numerical archive changes in a private SDK;81 stay identical. No model
+forward or service activation occurs; synthetic1M operator capacity is not model
+context qualification. Whole algorithm/performance and selected model entry
+remain open. All100 local raw metadata/log files are SHA-verified.
+
+R1 diagnostic compile failure and R2/R3 real BF16 mismatches are retained and
+retired125. R4 unchanged-original compiler witness retires0 and binds BF16
+kWidth2/KV8 kWidth4; R5 corrects only the multi numerical order. Original sources,
+qualified predecessors and failed artifacts stay unchanged. No foreign signal,
+installation/tuning/deployment/publication or .157/.161/DS4/MTP/vision mutation.
+The next actual-model campaign must reacquire with fresh checks; no standing
+lease remains. [Full contract and receipts](CUDA-ATTN-MULTI.md).
 ## Multi attention private build retired — 2026-10-05
 
 native-attn-multi-build-r1/capsulebb09e90a4ef901ff finishes0/all3 arms under the

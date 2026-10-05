@@ -27,9 +27,11 @@ The existing single-state entries remain available. Numerical prep/pool/chunk
 bodies are factored into forced-inline device helpers; multi dispatch resolves
 the tables before invoking them. The old single-state merge remains separate.
 The new merge retains chunk order and FP32 reduction/normalization before BF16
-output/H32 writeback. Numerical equality with unchanged original multi still
-requires a same-input GPU comparison; source/compile/metadata checks do not
-establish it.
+output/H32 writeback. The multi chunk now uses the current original BF16
+kWidth2/KV8 kWidth4 dot accumulation orders. Its first BF16 mismatch and the
+original compiler witnesses remain retained. Same-input whole-field GPU
+comparison passes for the matrix below; selected-model integration remains
+open.
 
 ## Ownership and bounds
 
@@ -64,6 +66,58 @@ loans, completion and acceptance. Model graph/session selection is still open.
 
 ## Current qualification
 
+Dedicated `.158` native-attn-multi-equal-input-r5/capsule8329931bca5e5496 finishes0
+for all8 arms: one-unit SDK correction, private facade build, ordinary and
+upstream fault/recovery controls, plus memcheck/initcheck/racecheck/synccheck.
+The facade links the actual three numerical archives, recompiling only C
+metadata/diagnostic code. One numerical archive changes;81 others remain
+byte-identical. Twelve compiled diagnostic C layouts/all141 offsets agree.
+No Torch/CUDA SDK type is added to the public production ABI.
+
+The unchanged frozen original `Step` and `attn_multi.layer` execute directly
+on identical CUDA inputs; the C core performs native table packing. Thirteen
+ordinary cases match248 complete fields/2,607,220,968 bytes per phase, before
+and after two graph replays. Every Q/IQ, used PO/PM/PL prefix, output, score,
+ID/count/sparse field and full K/V/scale/index/pooled cache is hashed, including
+untouched dense scratch and cache suffixes. Inputs/positions/tables and unused
+conservative scratch suffixes stay unchanged. Successful direct statuses are
+zero. Actual numerical kernel order/grid/block is identical to original;
+complete captured graphs retain status memsets/plan_multi and both dynamic
+shared allocations separately, without asserting SASS/allocation equality.
+
+Cases cover capacities128/1024/1536/2048/8192/262144/1048576,1..5 packed partial
+strides,1/2/3 streams, BF16/KV8 (BF16 through262144), mixed dense/sparse rows,
+partial pooled blocks and the long selector threshold. Each of ordinary
+fault/recovery and all four CUDA tools passes the two8192-capacity mixed-stream
+cases:56 complete fields/98,437,808 bytes per phase, graph refusal preserves
+numerical candidates and zero-guard recovery restores every byte/zero status.
+All tool summaries show zero errors; racecheck has zero warnings/hazards.
+These are synthetic GPU operator controls, without model weights or throughput.
+
+R1 failed private diagnostic compilation against CUDA13's dependency API and
+was corrected in the diagnostic only. R2/R3 retained real BF16 output/partial
+mismatches; full Q/IQ/cache fields already agreed. R4's unchanged-original
+TTGIR/PTX records kWidth2 for both BF16 chunk dots and kWidth4 for KV8. R5
+restores that current original order in multi without modifying upstream or
+overwriting any failed source/artifact. The preceding single entry remains
+separate. The exact comparator never adds a numerical tolerance.
+
+[Source/artifact binding, all attempts and100 SHA-verified raw metadata/log files](benchmarks/2026-10-05/model-cycle/attention-multi-qualified.json),
+[every ordinary field and actual captured graph](benchmarks/2026-10-05/model-cycle/attention-multi-fields.json).
+Supervisor322512/start91727182 is absent; actual SSH launcher reaped0. Fresh
+EX|NB lease device66306/inode35395086, sources/artifacts, reference STOP/
+configuration and free-GPU postflight all pass. No foreign signal, dependency
+installation, tuning, service activation, publication or other-host mutation.
+
+The operator matrix is qualified. Retained/sealed async graph/session tables,
+actual selected-model wiring and the complete128K model witness are next.
+Broader batching/shape, workspace/shared-allocation equivalence, PLE read-ahead,
+whole algorithm/performance and actual1M model gates remain open. The C numerical
+entries still add no worker/stream/allocation/wait/HTTP/state commit; the shared
+reactive owner must retain every loan through completion or failure drain.
+
+### Preceding HOST and compilation checkpoints
+
 Four focused HOST contract tests pass in GCC Debug, Clang Release and
 ASan/UBSan/LSan. Multi controls check exact per-stream score/selection views,
 dense skipping, stage order, every submission failure boundary, unchanged
@@ -90,8 +144,7 @@ dependency installation, tuning, deployment, reference activation or other-host
 mutation occurs. The first14-file upload is unused; a new15-file capsule adds
 the row-table fixture required by CMake before any job is admitted.
 
-The next gates are unchanged-original equal-input GPU controls across dense/
-sparse mixed streams, every intermediate/cache field and original launch
-geometry, graph replay and CUDA fault tools, followed by graph/session/model
-integration and the complete model witness. The full algorithm, execution,
-performance and actual1M model gates remain open. Comparative timings wait.
+This preceding build established compilation, not arithmetic. The later
+source-bound GPU operator witness above does not automatically promote its
+actual-model binary or whole-path/performance gate. Model integration and the
+complete model witness remain required before comparative timings.

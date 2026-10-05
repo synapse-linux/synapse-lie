@@ -11,6 +11,7 @@ import subprocess
 p = argparse.ArgumentParser(description=__doc__)
 for key in ('source', 'sdk', 'archive-base', 'output'):
     p.add_argument('--' + key, type=Path, required=True)
+p.add_argument('--attention-only', action='store_true', help='Rebuild only the numerical attention delta in an existing multi SDK')
 a = p.parse_args()
 old_source = a.sdk.parent / 'source'
 a.output.mkdir(exist_ok=False)
@@ -101,6 +102,8 @@ changed = {
     'lie_cuda_qsa': ['kernels/cuda/qsa_score.cu'],
     'lie_cuda_attention': ['kernels/cuda/attention.cu'],
 }
+if a.attention_only:
+    changed = {'lie_cuda_attention': ['kernels/cuda/attention.cu']}
 for target, paths in changed.items():
     archive = a.output / ('lib' + target + '.a')
     members = subprocess.check_output(['ar', 't', str(archive)], text=True).splitlines()
@@ -117,6 +120,8 @@ additions = {
     'lie_cuda_attn_multi_contract': 'src/cuda_attn_multi_contract.c',
     'lie_cuda_attn_multi': 'src/cuda_attn_multi.c',
 }
+if a.attention_only:
+    additions = {}
 for target, path in additions.items():
     obj = compile_object('lie_cuda_attn_block_contract', path, '-new')
     archive = a.output / ('lib' + target + '.a')
@@ -127,4 +132,5 @@ for target, path in additions.items():
 artifacts = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in a.output.glob('*.a')}
 (a.output/'artifacts.json').write_text(json.dumps(artifacts, indent=2)+'\n')
 print(json.dumps({'exit_code': 0, 'replaced_archives': list(changed), 'added_archives': list(additions),
-                  'compiled_production_units': 6, 'model_forward': False, 'gpu_operators_run': False}), flush=True)
+                  'compiled_production_units': sum(map(len, changed.values()))+len(additions),
+                  'model_forward': False, 'gpu_operators_run': False}), flush=True)
