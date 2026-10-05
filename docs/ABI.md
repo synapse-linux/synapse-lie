@@ -1,5 +1,15 @@
 # Experimental transitional execution ABI 2
 
+The additive [shared row-table ABI1](ROW-TABLES.md) uses only C17 HOST spans,
+contiguous stream descriptors and opaque integer pointer loans. It packs exact
+I32 row/stream/frontier/count and I64 layer/field/stream tables into caller
+storage, validating disjoint used prefixes before any mutation. It has no
+CUDA/model/HTTP type, allocation, scheduling, wait or publication side effect.
+Existing executor/state/session/generation/metrics layouts remain unchanged;
+the consumer retains and seals all table/cache loans through actual completion
+or failure drain. HOST original-constructor equality and sanitizer/refusal
+fixtures pass; numerical adapter and selected GPU model integration remain open.
+
 ## Additive original Qwen cycle and asynchronous acceptance
 
 `cuda_qwen_cycle.h` and `cuda_linear_cycle.h` expose raw C17 contracts and opaque

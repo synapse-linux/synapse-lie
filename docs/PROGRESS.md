@@ -1,5 +1,22 @@
 # Isolated OpenAI reactive API increment
 
+## Original decode table metadata restored in shared core — 2026-10-05
+
+New generic C17 `lie_row_tables`, linked by `lie_core`, reproduces the original
+row/stream/first/count and layer/field/stream pointer layouts. Current opaque
+cache loans are read each step, including moves; there is no allocation,
+numerical/device read, worker, HTTP, wait or publication change. Lifetime and
+completion remain with the shared reactive owner.
+
+Each GCC/Clang unchanged-original Step control passes280 HOST cases/776 whole
+fields/1,135,208 bytes. Debug, Release and ASan/UBSan/LSan CTest passes exact
+layout, current loans, bounds, all alias classes, suffix/refusal preservation.
+Ordinary/MTP/optional image metadata do not qualify MTP/vision inference.
+Four multi GPU dispatches, sparse per-stream QSA, actual model wiring and
+whole-path algorithm/performance gates remain open. Source review also records
+the original multi merge grid/warp geometry that must be restored.
+[Contract, source-bound receipts and reproduction](ROW-TABLES.md).
+
 ## Complete original prompt pool/window dispatch verified — 2026-10-05
 
 Runtime checkpoint1f4cbe1 passes actual native-qsa-pool-model-r1, all three arms0.

@@ -22,6 +22,10 @@ bounds. All76 GPU operator/sanitizer controls pass, followed by the complete
 records match original stage order, actual positions and context ends. Decode
 attention tables, PLE read-ahead and wider stage/shape reviews remain open.
 Comparative timing waits for the full algorithm gate.
+The next decode restoration has [shared C17 row/cache tables](docs/ROW-TABLES.md):
+280 unchanged-original HOST cases per compiler and Debug/Release/sanitizer
+ownership tests pass. Four multi kernel dispatches and model integration remain
+open; metadata equality does not establish inference or whole-path parity.
 
 The native Qwen executor now has an explicit `--gdn-flow original` path through
 state-owned pending tables, retained projections, original GDN multi decode and

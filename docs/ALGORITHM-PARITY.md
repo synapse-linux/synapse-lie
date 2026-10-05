@@ -1,6 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Original decode tables reproduced in the shared C17 core
+
+The next decode restoration now has a generic `lie_row_tables` library linked
+by `lie_core`. Each step packs current opaque cache loans, row positions,
+stream IDs and stream first/counts in the exact original table order. It has
+no numerical/device read, allocation, thread, wait or HTTP dependency and
+preserves the shared reactive owner/completion contracts.
+
+GCC and Clang each match the unchanged pinned `attn_multi.Step` constructor in
+280 HOST cases:776 complete fields/1,135,208 bytes. Mixed rows, moved pointers,
+ordinary/MTP and optional image-position metadata are included. Debug, Release
+and ASan/UBSan/LSan ownership/refusal tests pass. This qualifies only HOST
+metadata; MTP/vision computation stays in its separate fork.
+[Contract and receipts](ROW-TABLES.md).
+
+The decode discrepancy remains open until the four multi kernels, per-stream
+sparse selection and actual model path use these sealed tables and pass GPU
+comparison. The original multi merge grid is `(rows,kv_heads)`/four warps;
+the current native single-state merge uses `(rows,query_heads)`/two warps.
+That launch decomposition must also be restored, even though preceding numerical
+fixtures agree. PLE read-ahead, wider reviews and the whole-path algorithm/
+performance gate remain open. No new comparative timing is admitted.
+
 ## Original prompt stage order verified in the actual model
 
 Runtime checkpoint `1f4cbe1` passes native-qsa-pool-model-r1 on dedicated `.158`.

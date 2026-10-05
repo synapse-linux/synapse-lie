@@ -1,5 +1,16 @@
 # Provenance and dependency boundaries
 
+The [shared C17 row/cache tables](../docs/ROW-TABLES.md) translate the HOST
+table order of `attn_multi.Step` at17c73e189f5e6a5304cda7ea37f086f9c49b4788.
+`src/row_tables.c` carries `MIT AND Apache-2.0` and references the unchanged
+upstream LICENSE/NOTICE. The generic opaque loan/extent contract, public API,
+fixtures and tools are independently authored MIT. The comparator checks the
+source pin/hash against the original import manifest and executes the unchanged
+class AST, substituting only its upload boundary with HOST NumPy slicing.
+No Torch, Triton, CUDA or model arithmetic runs in these HOST controls;
+NumPy/Python remain test dependencies. Metadata equality does not implement
+MTP/vision or select the multi attention kernels in the actual model executor.
+
 The C17 cycle's convolution submission integration, device-count planning and
 private GPU ABI/comparator/controller are independently specified MIT code.
 They reuse the unchanged qualified original numerical helper and its existing
