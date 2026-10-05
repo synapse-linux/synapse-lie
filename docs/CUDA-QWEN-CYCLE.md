@@ -1,6 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original pending cycle in the native Qwen model
 
+## Actual model numerical result — 2026-10-05
+
+R2/capsule12932e54437d80dd completes0 for observer build, native and unchanged
+original model. At physical prompt131072/output256/cap262144/chunk2048/KV8,
+C1/I/O16/temperature0/seed1234/no MTP, all984 complete fields match exactly:
+2,808,749,856 bytes including436 pending fields, 256 complete BF16 vocabulary
+rows of248320 values, all256 output IDs and actual8-byte device token/status
+samples (every status0). Final pending metadata also agrees at accepted255,
+position131327, selected recurrent bank0 and request-relative scratch parity1.
+Original actual physical parity starts1 after warmup and ends0; all255 original
+kept frontiers are checked, and no original state is reset for diagnostics.
+[Immutable model receipt](benchmarks/2026-10-05/model-cycle/model-qualified.json),
+[complete field inventory](benchmarks/2026-10-05/model-cycle/model-fields.json).
+
+Supervisor69856/start90161854 is absent, actual launcher reaped0. Source,
+SDK/artifact, retained failure and reference STOP/configuration checks all pass;
+GPU is free at postflight. The original numerical source and native SDK remain
+unchanged. This qualifies the explicitly selected C1 pending model path for
+this exact fixture, not model-level GPU fault/replay, all context lengths,
+MTP/vision, concurrency or complete conversion. Capture timings are invalid.
+The uninstrumented performance campaign0f9cd2d7e0926838 is now active under the
+same serial lease with one warmup/three measured128K trials per backend.
+
 The complete standalone cycle gate now passes ordinary and all four CUDA
 sanitizers, each covering eight geometries/72 rounds/1,032 whole fields and
 11,305,173,984 exact bytes. All46 R8 arms finish0, its supervisor has retired,

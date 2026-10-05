@@ -6,10 +6,13 @@ convolution acceptance. Session/execution/shared generation retain the sampled
 token until asynchronous acceptance completes; no inference worker is added.
 Nine focused CPU tests pass in GCC Debug, Clang Release and ASan/UBSan/LSan.
 The full SM121 model build and nine ARM64 Release/nine ASan/UBSan/LSan ownership
-tests pass. All five complete CUDA cycle controls now pass. The complete
-984-field model comparison is running on `.158`; the subsequent uninstrumented
-128K comparison still requires its successful result and process retirement.
-The default remains the previously qualified eager path until those gates pass.
+tests pass. All five complete CUDA cycle controls pass. The actual `.158`
+model comparison also passes at physical prompt131072/output256: all984 whole
+fields, 256 full-vocabulary logits/device samples/output IDs and final pending
+metadata match the unchanged original. The uninstrumented C1/128K comparison
+is now running, with one warmup and three measured trials per backend.
+The default remains the previously qualified eager path while performance and
+model-level fault/replay qualification remain open.
 [Integration, current evidence and limitations](docs/CUDA-QWEN-CYCLE.md).
 
 Standalone ordinary, memcheck, initcheck, racecheck and synccheck each pass all

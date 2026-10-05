@@ -1,5 +1,22 @@
 # DS4 / synapse-lie coordination
 
+## Actual model retired0; uninstrumented comparison admitted — 2026-10-05
+
+native-qwen-cycle-model-parity-r2/capsule12932e54437d80dd finishes0/all three
+arms. All984 fields/2,808,749,856 bytes, 256 full logits/device samples/output
+IDs and final pending metadata match exactly. Campaign SHA256
+7cbdce99157d443e2e31f2fcb40eb8399a91e769dc41548401b160038bc7aab1.
+Supervisor69856/start90161854 is absent; launcher reaped0 and all source/artifact,
+reference STOP/configuration and free-GPU postflight checks pass. Local transport
+verifies23 metadata/log files and audits the complete inventory/metadata/IDs.
+
+native-qwen-cycle-performance-r1/capsule0f9cd2d7e0926838 now owns the same
+EX|NB lease66306/inode35395086, supervisor80546/start90207135. Native uninstrumented
+resident arm active, one warmup/three measured fresh-session trials; original
+follows serially. Source/SDK/model remain read-only, no MTP/capture. Performance,
+model-level fault/replay and complete conversion remain unqualified. No service
+activation, foreign signal, installation/tuning/publication or .157/.161/DS4 work.
+
 ## Original model observer failure retained; corrected R2 admitted — 2026-10-05
 
 Actual-model R1 ends125, observer-build/native0 and original capture1 on an

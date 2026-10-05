@@ -1,0 +1,59 @@
+{
+  "scope": "Actual readonly original/native GPU model comparison, complete named regions; local metadata/retirement audit",
+  "attempt": "native-qwen-cycle-model-parity-r2",
+  "exit_code": 0,
+  "complete_model_qualified": true,
+  "complete_conversion_accepted": false,
+  "performance_accepted": false,
+  "gpu_model_fault_replay_qualified": false,
+  "diagnostic_timings_usable": false,
+  "supervisor_retired": true,
+  "physical_prompt_tokens": 131072,
+  "output_tokens": 256,
+  "context_capacity": 262144,
+  "chunk_limit": 2048,
+  "kv_bits": 8,
+  "concurrency": 1,
+  "native_io_workers": 16,
+  "drafts": false,
+  "fields_compared": 984,
+  "pending_fields_compared": 436,
+  "full_vocab_logits_compared": 256,
+  "vocab_size": 248320,
+  "compared_bytes": 2808749856,
+  "all256_outputs_equal": true,
+  "all256_device_samples_equal": true,
+  "sample_statuses_all_zero": true,
+  "final_pending_state": {
+    "position": 131327,
+    "accepted_rounds": 255,
+    "pending_streams": 1,
+    "scratch_parity": 1,
+    "selected_bank": 0,
+    "held_rows": [
+      0
+    ]
+  },
+  "original_bank_mapping": {
+    "initial_physical_scratch_parity": 1,
+    "final_physical_scratch_parity": 0,
+    "request_relative_scratch_parity": 1,
+    "bank_bytes_relabelled_only": true,
+    "original_state_reset_for_capture": false
+  },
+  "postflight": {
+    "sources_and_artifacts_preserved": true,
+    "reference_stopped": true,
+    "reference_configuration_preserved": true,
+    "gpu_free": true
+  },
+  "campaign_sha256": "7cbdce99157d443e2e31f2fcb40eb8399a91e769dc41548401b160038bc7aab1",
+  "compiled_source_manifest_sha256": "f5e67c148dcb45649cfe33c0f8a266aae1da84a533c329ac3649e325330e3c8a",
+  "native_sdk_executable_sha256": "382a2105212e9d2b4d6255286eaf4a20e0d50eaa38ffea813803d54b4a1fbf8e",
+  "fields_sha256": "4a0148711affbf1424c0125d3e178abad4dcf2c35ebb8ed0235bd7c9f567d605",
+  "device_samples_sha256": "0e8023b5705e021daa3459421fb92bac1453d949730f2285586c630c59a1b899",
+  "output_ids_sha256": "3649b80918ae6930964dd0cc9b9713f59de078f3daf78a55e340a0ff0c4a2524",
+  "transport_receipt_sha256": "7e51a6caa18b36a7422bb0516f6f1f97bfa1debfa8130e6cdae65531345d2a84",
+  "retirement_observation_sha256": "a471ee15dd7a2e71c3719fc4df5f6f16d48cfcebf7c9286761b9d8f3751b4f9b",
+  "previous_failure_sha256": "1303d2f01510768f7ff6ea66ac8e978e7114bea64dbcc9d39bdb901f347c639b"
+}

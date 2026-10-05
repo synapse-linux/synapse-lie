@@ -1,5 +1,26 @@
 # Isolated OpenAI reactive API increment
 
+## Actual Qwen pending path exact at 128K; uninstrumented comparison active — 2026-10-05
+
+Model R2 finishes0/all three arms. Original/native match all984 whole fields,
+2,808,749,856 bytes, including436 final pending fields, all256 full BF16
+248320-value logits, output IDs and actual device token/status samples (status0).
+Final accepted frontier/metadata match too. Actual original scratch labels1→0
+are recorded and mapped relative to request start; all255 keep frontiers check,
+with no original state reset or numerical SDK modification. Native initial
+label0→1 preserves the same logical roles and exact contents in both banks.
+Supervisor69856/start90161854 is absent, launcher reaped0, all preservation,
+reference STOP/configuration and free-GPU postflight checks pass. Campaign SHA256
+7cbdce99157d443e2e31f2fcb40eb8399a91e769dc41548401b160038bc7aab1.
+[Immutable result and complete inventory](CUDA-QWEN-CYCLE.md).
+
+The matched uninstrumented campaign native-qwen-cycle-performance-r1,
+capsule0f9cd2d7e0926838, is now admitted. Same original SDK binary/source/prompt,
+one weight load and one warmup/three fresh-session measured C1/128K trials per
+backend; no MTP/diagnostic capture. Actual PP/TG values still await completion.
+Model-level fault/replay, broader contexts/concurrency and complete conversion
+remain open; numerical equality is not performance or reactive-speedup proof.
+
 ## Original observer warmup labels corrected; model R2 active — 2026-10-05
 
 Actual model R1/capsule32ceed6370e0db04 retains125: native C completes0 with
