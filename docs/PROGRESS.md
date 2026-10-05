@@ -1,13 +1,13 @@
 # Isolated OpenAI reactive API increment
 
-## Complete v0.6.1 selected prefill restored; fresh GPU build active — 2026-10-05
+## Selected original prefill GPU bytes qualified; fresh128K capture active — 2026-10-05
 
 Subsequent model-collection preparation adds only private tools outside the
 frozen model source. Capsule8f5dcc75e572a95c is uploaded/unlaunched; nine reused
-CPU evidence-corruption fixtures pass with the new archive wrapper. The same
-native-gdn-prefill-restore-r1 supervisor/owned compiler remains live, with no
-numerical arm started or timeout restart. Runtime and both preceding source/
-binary qualifications stay unchanged. No other fork's HIP steering update is
+CPU evidence-corruption fixtures pass with the new archive wrapper. The complete
+native-gdn-prefill-restore-r1 campaign now finishes11 arms/controller0, with
+expected negative99. Its supervisor retires without restart. Both preceding
+source/binary qualifications stay unchanged. No other fork's HIP steering update is
 imported. [Prepared raw-model transport](DGX-GDN-PREFILL.md#prepared-model-evidence-transport).
 
 The selected prefill lacked the original register-stage Prefetch. Its complete
@@ -21,18 +21,26 @@ multi front/back and pending-owner integration remain open.
 GCC/Clang strict C17 harness syntax checks and five focused CTests in each of
 GCCDebug/ClangRelease/ASan-UBSan pass. Eight source fidelity counterexamples and
 twelve synthetic evidence-parser counterexamples are refused. These CPU/source
-controls do not qualify GPU numerics. Dedicated .158 campaign
-native-gdn-prefill-restore-r1/capsule1c4d8732a97940f1 holds the original persistent
-lease and is rebuilding the complete native benchmark/graph/guard binaries.
-Read-only process status confirms the compiler remains live; no restart or
-terminal qualification is claimed. Reference remains stopped.
+controls are distinct from GPU numerics. Dedicated .158 campaign
+native-gdn-prefill-restore-r1/capsule1c4d8732a97940f1 rebuilds the complete native
+benchmark/graph/guard binaries. Fresh441-source/200-runtime binding verifies;
+four new artifacts/two diagnostics and all nine preceding artifacts are bound.
+Reference remains stopped with its full configuration preserved.
 
-Planned24 original front/prefill/back cases include both model geometries,
-32/64/128 block tails and2048-row chunks. Fresh model capsulef794ab895b78e8a1
-is prepared but unlaunched; its548-field/full256-logit128K comparison precedes
-separate uninstrumented performance controls. Collection capsule26e3fdaefe7bf1b5
-is likewise gated on actual completion/retirement. Previous source/binary/raw
-proofs stay immutable, and DeepGEMM remains source research only.
+All24 original front/prefill/back cases pass both model geometries,32/64/128
+block tails and2048-row chunks. Ordinary, ASan/UBSan/LSan and all four CUDA
+sanitizers each complete240 executions/4152 exact fields/4543835040 compared
+bytes, including guards and captured replays. Collection26e3fdaefe7bf1b5 and
+independent postflight0 verify191/192 retired identities, GPU free and the same
+persistent lease. All123 archive members/hash and24 complete output pairs verify
+locally,559851648 compared bytes. One early local metadata read retains its
+failure1; actual transfer completion and subsequent complete validation pass0.
+
+Fresh model capsulef794ab895b78e8a1 now runs the548-field/full256-logit128K
+comparison under a new lease. Actual observer build0 and live native capture
+are verified; original/performance results remain pending. Separate uninstrumented
+controls follow numerical completion. Previous source/binary/raw proofs stay
+immutable, and DeepGEMM remains source research only.
 [Source/provenance, preparation receipts and open gates](DGX-GDN-PREFILL.md).
 
 ## Original GDN tree/replay GPU bytes, guards and graphs qualified — 2026-10-05

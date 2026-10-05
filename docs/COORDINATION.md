@@ -1,6 +1,6 @@
 # DS4 / synapse-lie coordination
 
-## Selected original prefill restoration qualification active — 2026-10-05
+## Selected original prefill qualification retired; fresh128K lease admitted — 2026-10-05
 
 Dedicated .158 campaign native-gdn-prefill-restore-r1/capsule1c4d8732a97940f1
 freshly acquires unchanged persistent lease device66306/inode35395086. Complete
@@ -10,11 +10,19 @@ files changes: the complete original v0.6.1 gdn_prefill.cu body is restored.
 Reference STOP/full configuration is preserved; source/model/service ownership
 on .157/DS4 and all other forks remains untouched.
 
-Read-only status observes supervisor3360897/start85504197, native-build container
-child3361007/start85504250 and live owned CICC compilation. This job has not
-retired and its fail-safe125/nonterminal metadata is not a completed failure.
-Prepared collector26e3fdaefe7bf1b5 and modelf794ab895b78e8a1 are unlaunched; no
-parallel GPU job may enter this held window. Original process is not restarted,
+All11 arms/controller finish with expected exits: comparison-negative99,
+others0. All24 complete raw output pairs and six numerical/sanitizer controls
+pass. Supervisor3360897 retires. Collector26e3fdaefe7bf1b5 and independent
+postflight0 verify191/192 absent owned identities, unchanged original849/
+preceding437/current441 sources, all preceding/new artifacts, reference STOP/full
+configuration and GPU free. All123 archived members/transport and complete
+raw pairs verify locally. The persistent lease is released, never replaced.
+
+After that released window, modelf794ab895b78e8a1 freshly acquires the same
+exclusive lease for native-gdn-prefill-state-logits-r1. Its observer build0 and
+live supervisor3491372/start85952340/native container child3491675/start85952639
+are verified. Numerical and performance acceptance remain pending; no parallel
+GPU job may enter this held window. Original reference is not restarted,
 no foreign process signalled, and no DeepGEMM install/build/GPU test, dependency
 install, model conversion/hash, tuning, deployment or publication occurs.
 [Current evidence and subsequent numerical gates](DGX-GDN-PREFILL.md).

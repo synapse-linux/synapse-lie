@@ -2,10 +2,12 @@
 
 The [complete v0.6.1 GDN prefill body](docs/DGX-GDN-PREFILL.md), including its
 original register prefetch, is restored in the selected native kernel. The
-fresh complete-source build/private GPU qualification is active on dedicated
-.158; source/dispatch and focused CPU checks pass. ABI/reactive ownership stay
-unchanged. New operator/model/performance results are still pending, and the
-preceding128K proof remains tied to its earlier source and binary.
+fresh complete-source build and private GPU qualification pass on dedicated
+.158:24 complete original/native byte pairs, guards, captured replay and all
+host/CUDA sanitizer controls. All123 archive members verify locally; independent
+postflight confirms retirement and lease release. ABI/reactive ownership stay
+unchanged. A fresh128K model comparison is active; its numerical/performance
+results remain pending. The preceding128K proof belongs to its earlier binary.
 
 The [complete original GDN tree/replay numerical body](docs/DGX-GDN-TREE.md)
 now passes a source-bound GPU comparison on dedicated .158:154 private cases,

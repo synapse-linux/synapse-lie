@@ -2,8 +2,11 @@
 
 The [selected prefill restoration](DGX-GDN-PREFILL.md) adds no production metric,
 worker or host wait. Its fresh operator diagnostics compare bytes and guard/
-capture behavior; they cannot measure served throughput. Subsequent full-model
-logit/state capture and uninstrumented PP/TG controls remain separately gated.
+capture behavior. Each of six completed native controls records240 executions,
+4152 exact fields and4543835040 compared bytes. Independent local raw comparison
+verifies24 original/native pairs over559851648 bytes, including both sides.
+These counts do not measure served throughput. Fresh full-model logit/state
+capture is active; uninstrumented PP/TG remains separately gated.
 The earlier128K timings do not qualify the restored kernel or a reactive gain.
 
 The [original GDN tree/replay qualification](DGX-GDN-TREE.md) adds no production

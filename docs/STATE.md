@@ -5,7 +5,9 @@ readonly recurrent/convolution input and distinct candidate output ownership.
 Its immutable guard suppresses all numerical reads/writes. Restoring register
 prefetch adds no accepted-row bank, table sealing, cache policy or publication
 path; current stream/event retirement and reactive loan contracts remain intact.
-Fresh numerical/model comparison is pending.
+All24 private cases match complete original output/state/scratch bytes, including
+guard suppression and reset replay. Fresh128K model comparison is active; last
+original pending-owner state remains outside that equivalent-frontier gate.
 
 The prepared [original GDN tree/replay numerical entry](DGX-GDN-TREE.md)
 preserves delayed folding: previous accepted rows mutate committed states
