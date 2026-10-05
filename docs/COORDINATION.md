@@ -1,5 +1,24 @@
 # DS4 / synapse-lie coordination
 
+## Output-slice model witness retired successfully — 2026-10-05
+
+native-output-slices-model-r1/capsule738907f6c66b292c completes0/all three arms
+under the unchanged EX|NB `.158` lease device66306/inode35395086.
+Supervisor176896/start90675677 is absent; actual launcher reaped0. All source/
+artifact/reference STOP/configuration/free-GPU postflight checks pass. Result
+SHA256 d896e56f1a1c8ebd79ec2eb80615c6dd450354938a901e5057bada07831ec61d.
+
+At prompt131072/output256/cap262144/chunk2048/KV8/C1/I/O16/no MTP,
+all1848 complete fields/2,822,338,080 bytes match. Added864 boundary fields
+cover all48 layers in first/final decode; every12240 output/HC handoff is
+checked. All984 previous whole fields remain equal to their retained values;
+all256 full logits/device samples/IDs and pending metadata agree. Diagnostic
+waits preclude throughput. Output-boundary restoration is qualified for this
+C1 fixture; whole-path algorithm/performance and model GPU fault/replay remain
+open. Successful native/original GPU peaks74/75C, minimum firmware margins11/10C;
+no thermal violations, tuning or reference activation. Previous failures remain.
+[Terminal receipt](benchmarks/2026-10-05/model-cycle/output-slices-qualified.json).
+
 ## Private output-slice SDK delta and postflight retired — 2026-10-05
 
 native-output-slices-build-r1/capsule21556b627699f60a completes all three arms0:

@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
-## Output-slice restoration candidate
+## Output-slice restoration verified on the actual model
 
-The subsequent native candidate restores the output-projection/HC boundary
+The subsequent native checkpoint `32a5209` restores the output-projection/HC boundary
 for the opt-in original decode, in both linear and attention layers. Split-K
 QMM emits all FP32 slices into preallocated graph storage; the following HC
 sums them in slice order and rounds once before the original BF16 blend.
@@ -26,10 +26,29 @@ in a different list order. Independent leased postflight
 `native-output-slices-verify-r1` exits 0 after checking all mount fields,
 source/artifact hashes and retired process identities. Both receipts remain in
 the [preparation record](benchmarks/2026-10-05/model-cycle/output-slices-preparation.json).
-The GPU is free and the reference remains stopped. Actual GPU numerical and
-model checks remain required.
-This candidate does not close the whole-path algorithm gate or provide a speed
-result. The frozen audit below describes its preceding model-qualified SDK;
+The GPU is free and the reference remains stopped.
+
+The subsequent `native-output-slices-model-r1` GPU campaign exits 0 for the
+observer build, native model and unchanged original. All **1848 complete fields**
+match byte for byte: 2,822,338,080 bytes. These include the preceding 984 fields
+(unchanged values), every full-vocabulary logit/sample/output ID and 864 new
+boundary fields across all 48 layers in first/final decode rounds. The new
+fields capture BF16 input, FP32 input sums, all eight FP32 output slices,
+incoming residual/injection, outgoing residual/PSS and HC mixed output/sums.
+Every one of the request's 12,240 producer/consumer handoffs is checked.
+
+This verifies the restored output-projection/HC boundary for C1 AR at physical
+prompt 131072/output 256, capacity 262144, chunk 2048, KV8 and no MTP.
+[Terminal receipt](benchmarks/2026-10-05/model-cycle/output-slices-qualified.json),
+[all field hashes and sizes](benchmarks/2026-10-05/model-cycle/output-slices-fields.json).
+The diagnostic program uses ASan/UBSan/LSan; its capture waits exclude throughput
+interpretation. This is not full-model CUDA fault/replay qualification or batch/
+mixed-shape coverage. The controller and owned children are retired, reference
+STOP and free-GPU postflight pass. All previous failed receipts remain intact.
+
+The output-boundary finding below is addressed for this new C1 model checkpoint;
+the other reviewed differences and wider stage reviews remain open. This result
+does not close the whole-path algorithm gate or provide a speed result. The frozen audit below describes its preceding model-qualified SDK;
 rerunning that audit against this changed worktree correctly refuses stale
 source attribution.
 

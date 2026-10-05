@@ -1,5 +1,28 @@
 # Isolated OpenAI reactive API increment
 
+## Original output-slice/HC boundary and actual model verified — 2026-10-05
+
+Runtime checkpoint32a5209 passes the private `.158` actual-model campaign
+native-output-slices-model-r1/capsule738907f6c66b292c. Observer-build/native/
+original arms all exit0. All1848 fields/2,822,338,080 bytes match the unchanged
+original, including864 added boundary fields for every48 layers in first/final
+decode rounds; all12240 producer/consumer bindings are checked. All984 prior
+fields retain exactly their earlier values, including complete logits, pending
+state and output IDs. All256 actual device samples match with status0.
+
+Physical prompt131072/output256, cap262144/chunk2048/KV8/C1/I/O16/no MTP.
+The candidate restores the original eight FP32 QMM slices and HC reduction/
+rounding handoff in linear and attention layers. Existing shared C17 reactive
+ownership remains. New captures have diagnostic waits and provide no throughput
+claim. Algorithm parity of the full path, attention tables, QSA pool/launch/
+selector policy, next-piece PLE reads and wider stage reviews remain open.
+
+Supervisor176896/start90675677 is absent; launcher reaped0, all postflight
+source/artifact/reference STOP/configuration/free-GPU checks pass. GPU peaks
+74/75C, minimum firmware margins11/10C, no violations or hardware tuning.
+[All fields and scope](ALGORITHM-PARITY.md),
+[terminal receipt](benchmarks/2026-10-05/model-cycle/output-slices-qualified.json).
+
 ## Output QMM slices restored to their original HC consumer — 2026-10-05
 
 The working candidate sends decode FP32 split-K output slices directly to HC

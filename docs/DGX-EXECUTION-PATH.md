@@ -3,8 +3,12 @@
 The current [algorithm parity audit](ALGORITHM-PARITY.md) is bound to the actual
 984-field model-qualified SDK. It supersedes the historical open/closed stage
 descriptions below for that source and makes algorithm/dataflow alignment a
-prerequisite for new comparative timing. Its findings remain open; the audit
-is not a semantic equivalence proof.
+prerequisite for new comparative timing. The audit
+is not a semantic equivalence proof. Subsequent checkpoint32a5209 restores the
+output FP32-slice/HC boundary; a new actual-model control passes all1848 fields,
+including864 new boundary snapshots and every12240 producer/consumer pairing.
+The other findings and whole-path gate remain open. The historical inventory
+retains its exact source binding; [current status and evidence](ALGORITHM-PARITY.md).
 
 The latest [deferred/shared/final-readout conversion](DGX-DEFERRED-FLOW.md) passes
 all28 source-bound CPU/CUDA controls and a same-binary full128K comparison:

@@ -6,6 +6,19 @@ Whole-path algorithm and execution parity remain open. The owner requires the
 [algorithm parity gate](ALGORITHM-PARITY.md) before another performance
 comparison; matching outputs cannot promote that gate.
 
+## Subsequent output-slice boundary restoration — 2026-10-05
+
+Runtime checkpoint32a5209 restores FP32 output slices to the original HC
+consumer and passes a new actual-model numerical campaign: all1848 complete
+fields/2,822,338,080 bytes match unchanged TensorFold. The previous984 fields
+retain identical values;864 new fields cover projection inputs, all eight slices
+and HC inputs/outputs for every48 layers in first/final decode rounds. Every
+12240 handoff is checked; all256 full logits/device samples/IDs and final pending
+metadata agree. Physical prompt131072/output256/cap262144/chunk2048/KV8/C1,
+no MTP. Capture waits exclude throughput, so the older timings below describe
+the preceding SDK. Whole-path algorithm parity and model GPU fault/replay remain
+open. [Restoration, complete evidence and remaining gates](ALGORITHM-PARITY.md).
+
 ## Completed uninstrumented performance controls — 2026-10-05
 
 R2/capsuled8c2b3ede4e98399 completes0. The unchanged native SDK's full four
