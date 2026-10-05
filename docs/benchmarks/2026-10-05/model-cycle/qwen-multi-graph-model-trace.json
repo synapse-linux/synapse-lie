@@ -1,0 +1,3962 @@
+[
+  {
+    "round": 0,
+    "layer": 3,
+    "native": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "original": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "equal": true
+  },
+  {
+    "round": 0,
+    "layer": 7,
+    "native": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "original": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "equal": true
+  },
+  {
+    "round": 0,
+    "layer": 11,
+    "native": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "original": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "equal": true
+  },
+  {
+    "round": 0,
+    "layer": 15,
+    "native": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "original": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "equal": true
+  },
+  {
+    "round": 0,
+    "layer": 19,
+    "native": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "original": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "equal": true
+  },
+  {
+    "round": 0,
+    "layer": 23,
+    "native": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "original": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "equal": true
+  },
+  {
+    "round": 0,
+    "layer": 27,
+    "native": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "original": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "equal": true
+  },
+  {
+    "round": 0,
+    "layer": 31,
+    "native": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "original": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "equal": true
+  },
+  {
+    "round": 0,
+    "layer": 35,
+    "native": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "original": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "equal": true
+  },
+  {
+    "round": 0,
+    "layer": 39,
+    "native": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "original": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "equal": true
+  },
+  {
+    "round": 0,
+    "layer": 43,
+    "native": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "original": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "equal": true
+  },
+  {
+    "round": 0,
+    "layer": 47,
+    "native": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "original": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "equal": true
+  },
+  {
+    "round": 254,
+    "layer": 3,
+    "native": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "original": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "equal": true
+  },
+  {
+    "round": 254,
+    "layer": 7,
+    "native": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "original": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "equal": true
+  },
+  {
+    "round": 254,
+    "layer": 11,
+    "native": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "original": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "equal": true
+  },
+  {
+    "round": 254,
+    "layer": 15,
+    "native": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "original": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "equal": true
+  },
+  {
+    "round": 254,
+    "layer": 19,
+    "native": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "original": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "equal": true
+  },
+  {
+    "round": 254,
+    "layer": 23,
+    "native": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "original": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "equal": true
+  },
+  {
+    "round": 254,
+    "layer": 27,
+    "native": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "original": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "equal": true
+  },
+  {
+    "round": 254,
+    "layer": 31,
+    "native": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "original": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "equal": true
+  },
+  {
+    "round": 254,
+    "layer": 35,
+    "native": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "original": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "equal": true
+  },
+  {
+    "round": 254,
+    "layer": 39,
+    "native": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "original": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "equal": true
+  },
+  {
+    "round": 254,
+    "layer": 43,
+    "native": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "original": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "equal": true
+  },
+  {
+    "round": 254,
+    "layer": 47,
+    "native": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "original": [
+      {
+        "stage": "prep_multi",
+        "grid": [
+          1,
+          31,
+          1
+        ],
+        "block": [
+          64,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "pool_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "scores",
+        "grid": [
+          1,
+          513,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "select",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          512,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "chunks_multi",
+        "grid": [
+          1,
+          2,
+          5
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "merge_multi",
+        "grid": [
+          1,
+          2,
+          1
+        ],
+        "block": [
+          128,
+          1,
+          1
+        ]
+      }
+    ],
+    "equal": true
+  }
+]

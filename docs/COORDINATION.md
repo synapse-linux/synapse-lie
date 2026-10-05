@@ -1,5 +1,33 @@
 # DS4 / synapse-lie coordination
 
+## Selected multi C1 witness retired; dedicated lease released — 2026-10-05
+
+`native-qwen-multi-graph-model-r6`, capsule`a15a98ac0040ec92`, finishes0 under
+unchanged `.158` EX|NB device66306/inode35395086. Supervisor503767/
+start92689770 is absent and its actual SSH launcher is reaped0. Every fresh
+source/artifact/reference STOP/configuration/free-GPU postflight check passes;
+the runner releases the lease. There is no standing GPU reservation or owned
+model job from this campaign. A later GPU action requires fresh admission.
+
+R6 explicitly reuses R5's native witness with identical C17 diagnostics,
+compiled SDK, actual executable hash and2353 retained witness file hashes.
+It mounts that witness read-only and verifies it again after the new original
+model arm. No native model is rerun in R6. Original allocations remain intact:
+slots5/depth6, seven reserve slots, cache262151/stride65538/bufferRows35.
+This qualifies the stated C1/live-row numerical and dispatch witness only;
+physical stride, memory, batching and whole-engine performance remain open.
+
+R1–R5 are fully retired with actual launcher125 and successful postflight.
+R5 supervisor493202/start92618725 is absent; build/trace/runtime/native model
+arms0 and original diagnostic1 are preserved for an incorrect depth5 check.
+Only R1's identity-verified controller received pidfd SIGTERM; its frozen
+runner cleaned its own container. No generic or foreign process was signalled.
+The SDK build also remains retired0, supervisor385626/start92235454 absent.
+
+Reference stays STOP; no deployment/publication, installation, tuning or
+.157/.161/DS4/MTP/vision action occurs. Observation timeout alone is never
+retirement. [Exact qualified and failed receipts](CUDA-QWEN-MULTI-GRAPH.md).
+
 ## Original multi graph/session HOST checkpoint — 2026-10-05
 
 Only feature/dgx-spark changes. Seven focused HOST CTests pass GCC Debug,

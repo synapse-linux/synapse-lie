@@ -41,8 +41,15 @@ Release and ASan/UBSan/LSan.
 The [original-cycle graph/session](docs/CUDA-QWEN-MULTI-GRAPH.md) now owns pinned
 staging and separate DEVICE tables, repacks current cache loans and selects
 the multi layer for decode. Seven focused HOST tests pass in each of Debug,
-Release and ASan/UBSan/LSan, including async-copy/failure retention. The actual
-SM121 build and complete128K model witness remain required before new timings.
+Release and ASan/UBSan/LSan, including async-copy/failure retention. The
+source-bound SM121 SDK links the bench and passes 18 ARM64 Release/sanitizer
+tests, with 74 archives unchanged and no numerical recompilation. The actual
+C1/128K model witness now passes2090 complete fields, all256 logits/samples/
+outputs,19200 prompt dispatch records and24 actual attention launch traces.
+R6 explicitly reuses the source/executable-bound native R5 witness and runs
+original; it is not a new native timing pair. Physical reserve/stride/memory
+parity, PLE read-ahead, broader batching and whole-engine algorithm/performance
+gates remain open. No diagnostic throughput or reactive gain is claimed.
 
 The native Qwen executor now has an explicit `--gdn-flow original` path through
 state-owned pending tables, retained projections, original GDN multi decode and

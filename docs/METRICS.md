@@ -6,6 +6,13 @@ does not increment prompt HC upmix/write-normalization selection counters.
 The16 graph cases/32 failure controls and21 focused HOST test executions are
 qualification counts, not PP/TG or reactive gains. No metric layout, worker,
 compute stream or measured-throughput value changes in this increment.
+The subsequent18 ARM64 Release/sanitizer CTest executions qualify the SDK build
+and ownership only. CUPTI launch traces, per-layer DEVICE table checks and full
+intermediate readbacks are diagnostic evidence. The C1/128K witness matches2090
+complete fields,19200 prefill records and24 launch traces; native R5 evidence
+is reused explicitly by R6. Their times cannot be PP/TG
+or reactive-speedup metrics. Actual original/numerical launches remain distinct
+from explicit LIE plan/status bookkeeping.
 
 ## Original model cycle observations
 

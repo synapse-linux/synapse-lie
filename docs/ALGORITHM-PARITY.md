@@ -1,19 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
-## Original multi model graph selection HOST-qualified
+## Original multi model graph C1 numerical/dispatch witness qualified
 
-Original-cycle sessions now construct the multi graph, charge pinned/DEVICE
-table storage and select the multi deferred attention layer for decode.
-Tables are packed from current state loans at begin and uploaded as two exact
-prefixes before embedding on the borrowed stream. Fixed metadata/staging stays
-immutable through READY or failure drain, with no begin/step allocation or wait.
-Prefill retains its original bounded windows. Seven focused CTests pass each
-in Debug/Release/ASanUBSanLSan;16 graph cases and32 multi failure controls are
-explicit CPU stubs, not model arithmetic. The source-bound SM121 SDK link and
-complete128K model witness remain next. Conservative full-row decode admission,
-PLE next-piece read-ahead, broader batching, cache growth, whole-model graphs,
-wider reviews and performance remain open. [Contract and receipt](CUDA-QWEN-MULTI-GRAPH.md).
+Original-cycle sessions construct the multi graph, charge pinned/DEVICE table
+storage and select the deferred multi attention layer for decode. Tables come
+from current state loans, with two exact uploads before embedding on the
+borrowed stream. Fixed metadata/staging is immutable through READY/failure
+drain; begin/step adds no allocation, wait, stream or worker. Seven focused
+HOST CTests pass per configuration and18 ARM64 SDK Release/sanitizer controls
+pass, with74 archives unchanged and no numerical/CUDA recompilation.
+
+Actual C1 at prompt131072/output256 now passes2090 complete fields, all256
+whole-vocabulary logits/device samples/output IDs, pending metadata,19200
+complete prefill dispatch records and24 actual attention launch traces in
+original stage order/grid/block geometry. Both paths check DEVICE tables at
+all3060 decode-layer entries. R6 explicitly reuses source/executable-bound
+native R5 evidence with2353 retained witness hashes and runs unchanged original.
+No capture/replay, stream reassignment or duplicate numerical execution occurs
+in these observers. All earlier failed diagnostics retain their actual exits.
+
+This closes the stated selected-model numerical/observed-dispatch case, not
+whole-engine algorithm parity. Original slots5/depth6/cache262151/stride65538/
+bufferRows35 differ from native cache262144/stride65536 and conservative
+maximum-row scratch. Physical reserve/stride/workspace/memory parity, PLE
+next-piece read-ahead, broader batching, cache growth, whole-model graph
+ownership, wider stage/shape reviews and matched uninstrumented performance
+remain open. [Exact scope, fields, traces and receipts](CUDA-QWEN-MULTI-GRAPH.md).
 
 ## Multi attention connected to block/deferred-layer composition
 
@@ -28,8 +41,8 @@ Four focused HOST CTests pass Debug/Release/ASanUBSanLSan for both cache dtypes,
 one/three streams, two table layers, capacities128 through1M, dense/sparse
 ends, BF16/FP32-slice output, both MoE modes and all failure/alias boundaries.
 These fixtures are not GPU/model inference. The subsequent graph selection
-above adds retained/pinned/sealed tables; source-bound SDK/model GPU comparison
-at128K and wider algorithm/performance gates remain open.
+above adds retained/pinned/sealed tables and passes the stated C1/128K GPU
+witness. Wider algorithm/memory/batch/performance gates remain open.
 [Scope and commands](CUDA-ATTN-MULTI.md#additive-block-and-deferred-layer-composition).
 
 ## Original multi attention GPU operator qualified
@@ -60,9 +73,9 @@ Supervisor322512/start91727182 is absent, launcher reaped0 and all fresh lease/
 source/artifact/reference STOP/configuration/free-GPU postflight checks pass.
 Previous diagnostic/compiler/numerical failures remain intact.
 
-This qualifies the stated multi operator matrix. Subsequent graph/session
-selection is HOST-qualified only; SDK linking and the complete128K model witness
-remain next. PLE next-piece read-ahead, wider stage/shape
+This qualifies the stated multi operator matrix. The subsequent graph/session
+selection now passes HOST/SDK controls and the stated complete C1/128K model
+witness above. PLE next-piece read-ahead, wider stage/shape
 reviews, dynamic cache growth, broader batching and whole-model graph ownership
 remain open. Explicit LIE status/plan work, different shared allocation and the
 extra small-capacity scratch reservation are recorded rather than treated as
@@ -302,7 +315,7 @@ that the same intermediate operations produced those values. Previously
 recorded timing controls remain observations of different implementations;
 they cannot establish the cost of Python versus C or of reactive scheduling.
 
-## Frozen source review
+## Historical frozen source review before the restorations above
 
 `tools/tensorfold-algorithm-audit.py` verifies all 815 imported original files
 at source pin `17c73e189f5e6a5304cda7ea37f086f9c49b4788` and recipe pin
@@ -317,9 +330,11 @@ The [source-bound inventory](benchmarks/2026-10-05/model-cycle/algorithm-audit.j
 contains file hashes and line anchors for every finding. It is a reproducible
 record of a manual source review, **not an automatic equivalence proof**.
 Nine further stage reviews remain explicit; neither source hashes nor matching
-final outputs automatically close them.
+final outputs automatically close them. The table below records gaps at that
+review's compiled SDK, not the current implementation: later restoration and
+qualification sections above provide their subsequent evidence.
 
-| Part of the active path | Frozen original | Model-qualified native SDK | Status |
+| Part of the active path | Frozen original | Audited SDK at this historical review | Gap identified then |
 |---|---|---|---|
 | Decode output projection to HC | Returns ordered FP32 K slices; HC reduces and rounds the branch | QMM cluster reduces to BF16 before HC mode 1 | Fusion/dataflow differs |
 | Decode attention at C1 | `attn_multi.Step`, per-row stream/cache tables | Single-state attention block | Selected path differs |

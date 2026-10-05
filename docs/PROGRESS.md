@@ -1,5 +1,44 @@
 # Isolated OpenAI reactive API increment
 
+## Selected multi actual C1 model witness qualified — 2026-10-05
+
+Dedicated `native-qwen-multi-graph-model-r6`, capsule`a15a98ac0040ec92`,
+finishes0/all five records on `.158`. At physical prompt131072/output256,
+KV8/chunk2048/IO16/noMTP/concurrency1, all2090 complete fields match:
+2,829,270,416 bytes, all1944 preceding values plus144 multi numerical fields
+and two actual I32 row tables. All256 full-vocabulary logits, device samples,
+output IDs and final pending metadata agree. All19200 prompt dispatch records
+and24 actual first/final-round attention launch traces agree in numerical
+stage order/grid/block. Both paths check current DEVICE tables at all3060
+attention decode entries. No capture/replay, stream reassignment or duplicate
+numerical execution is introduced by this diagnostic.
+
+The native witness is explicitly reused from retired R5: actual native exit0,
+unchanged C17 diagnostics and compiled SDK, exact executable SHA and2353
+retained file hashes, mounted read-only and reverified. R6 runs the original
+model and does not rerun native; its newly compiled native capture binary is
+unused and recorded separately. These instrumented runs admit no throughput.
+R1–R5 diagnostic failures retain actual exits and successful postflight.
+R5 original1 was caused by a mistaken observer depth5 assumption: actual
+original slots5/depth6 reserve seven physical slots, yielding262151 cache
+slots, score stride65538 and35 buffer rows. Native capacity262144/stride65536
+and conservative maximum-row scratch remain different.
+
+The source-bound SDK passes nine ARM64 Release and nine ASan/UBSan/LSan
+controls; nine C17 units change eight archives,74 others remain identical,
+and no numerical/CUDA unit is recompiled. R6 supervisor503767/start92689770
+is absent, actual launcher reaped0, same-inode lease released and source/
+artifact/reference STOP/configuration/free-GPU postflight passes. Offline
+review verifies35 R6 metadata files,33 native R5 metadata files and12 current
+capsule sources. [Model receipt, all fields and traces](CUDA-QWEN-MULTI-GRAPH.md).
+
+This closes the stated C1 selected-model numerical/dispatch gate. Whole-engine
+algorithm parity, PLE next-piece read-ahead, physical stride/reserve/memory
+parity, broader batching, dynamic cache growth, whole-model graph ownership,
+wider stage/shape reviews and matched uninstrumented performance remain open.
+Production backend/client integration is not qualified by this bench witness.
+MTP/vision stay with their separate fork.
+
 ## Original multi graph/session selection HOST-qualified — 2026-10-05
 
 Original-cycle sessions now admit the new graph's pinned staging/DEVICE tables

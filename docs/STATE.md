@@ -5,8 +5,10 @@ descriptors and pinned table prefixes from current state loans at each decode
 begin. Same-stream uploads precede numerical consumers. READY retirement permits
 reuse with moved cache storage; partial upload or failed draining retains the
 entire arena, pin and state hold. No accepted frontier/cache publication is
-added. HOST lifetimes pass Debug/Release/ASanUBSanLSan; source-bound model GPU
-qualification remains open.
+added. HOST lifetimes pass Debug/Release/ASanUBSanLSan. The source-bound C1
+GPU witness passes complete fields, pending metadata and3060 current DEVICE
+table checks. Mixed batching, cache growth and model fault/replay gates remain
+open; no broader accepted-state contract is inferred from this single case.
 
 The cycle's convolution acceptance method now seals its privately frozen counts
 into a separate bounded DEVICE slice, preserving the original pending Tables.

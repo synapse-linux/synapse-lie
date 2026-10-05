@@ -6,9 +6,21 @@ independently authored MIT C17. They reuse the existing attributed generic
 row-table packer and multi numerical entries. Frozen upstream source and
 qualified numerical artifacts remain unchanged. Stage bindings follow
 TensorFold17c73e189f5e6a5304cda7ea37f086f9c49b4788; no production Python,
-copied numerical source or new dependency is introduced. HOST qualification
-does not extend the isolated GPU receipt to this selected model integration.
+copied numerical source or new dependency is introduced. The subsequent
+source-bound C1/128K selected-model witness passes2090 complete fields and
+observed numerical dispatch. It explicitly reuses native R5 evidence for the
+R6 original comparison; broader algorithm/memory/batch/performance gates remain
+open. The isolated operator and selected-model receipts retain separate scope.
 [Scope and exact candidate receipts](../docs/CUDA-QWEN-MULTI-GRAPH.md).
+
+The source-bound SM121 delta above compiles only C17 composition/ownership
+units and leaves all numerical CUDA bodies unchanged. New model observers,
+driver-launch trace helper and eager trace controls are independently authored
+MIT diagnostics. They use the already installed NVIDIA CUDA/CUPTI SDK in test
+binaries only; no SDK source is vendored and no production dependency changes.
+Their callbacks record actual thread/stream launches without capture/replay,
+stream reassignment or changed numerical calls. Diagnostic times are excluded.
+The retained original capture/duplicate-header failures stay unqualified.
 
 The additive multi owner binding, projection/gate composition, deferred HC/MoE
 composition and full-layer retained-loan validators/fixtures are independently
