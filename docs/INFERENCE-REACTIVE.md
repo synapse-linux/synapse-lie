@@ -1,5 +1,10 @@
 # Reactive execution inside pure inference — investigation, not a speed claim
 
+The [current source audit](ALGORITHM-PARITY.md) identifies remaining algorithm/
+execution choices to align before further throughput comparisons. Extra LIE
+fault, credit and completion work stays explicit and preserves reactive safety.
+Existing native/original rates cannot isolate its cost or a language effect.
+
 ## Actual pending-model equality passes; C1 rates measured without causal isolation
 
 The C17 state/session/execution/shared-generator path now passes the actual

@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original pending cycle in the native Qwen model
 
+The following984-field result is numerical qualification for the stated fixture.
+Whole-path algorithm and execution parity remain open. The owner requires the
+[algorithm parity gate](ALGORITHM-PARITY.md) before another performance
+comparison; matching outputs cannot promote that gate.
+
 ## Completed uninstrumented performance controls — 2026-10-05
 
 R2/capsuled8c2b3ede4e98399 completes0. The unchanged native SDK's full four

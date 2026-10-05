@@ -1,5 +1,11 @@
 # Backend evolution — bootstrap, then requirement-driven refactoring
 
+The owner requires algorithm parity before the next TensorFold performance
+comparison. Exact outputs and pending-state equality alone do not accept the
+conversion. The [source-bound parity gate](ALGORITHM-PARITY.md) records the
+remaining execution differences and the required algorithm, numerical and
+performance validation order. Shared C17 reactive ownership remains required.
+
 ## Original C1 Qwen execution increment — 2026-10-05
 
 The opt-in cycle is owned by CUDA model state and borrowed by the native graph;

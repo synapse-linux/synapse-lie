@@ -1,5 +1,11 @@
 # Complete-path conversion and execution parity
 
+The current [algorithm parity audit](ALGORITHM-PARITY.md) is bound to the actual
+984-field model-qualified SDK. It supersedes the historical open/closed stage
+descriptions below for that source and makes algorithm/dataflow alignment a
+prerequisite for new comparative timing. Its findings remain open; the audit
+is not a semantic equivalence proof.
+
 The latest [deferred/shared/final-readout conversion](DGX-DEFERRED-FLOW.md) passes
 all28 source-bound CPU/CUDA controls and a same-binary full128K comparison:
 548 observed fields,256 full logits and256 output IDs match. Actual model calls

@@ -1,5 +1,22 @@
 # Isolated OpenAI reactive API increment
 
+## Algorithm parity takes precedence over further throughput controls — 2026-10-05
+
+The source audit verifies all815 original files and230 tested native production/
+build files, with only two precisely reconstructed documentation edits in the
+state header. Six reviewed findings retain file hashes/line anchors: output
+projection reduction boundary, single-state versus multi-table attention,
+prompt QSA pool/launch placement, long-selector geometry, next-piece PLE reads,
+and explicit LIE validation/publication work. Nine further stage reviews remain
+open. Existing984-field numerical parity does not close those obligations.
+
+The audit exits0; its explicit `--require-parity` admission returns1 as expected.
+No numerical runtime changes, GPU work or new performance campaign occur in
+this checkpoint. New comparative timing waits for algorithm/dataflow alignment
+and the corresponding numerical gate. All original sources, SDK artifacts,
+previous successes and failures are preserved; shared reactive ownership stays.
+[Source-bound inventory, acceptance order and reproducible check](ALGORITHM-PARITY.md).
+
 ## Actual model integration qualified; full 128K timing controls complete — 2026-10-05
 
 The original pending decode path now passes standalone ordinary/all four CUDA

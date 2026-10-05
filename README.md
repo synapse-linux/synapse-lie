@@ -1,5 +1,11 @@
 # synapse-lie — Local Inference Engine
 
+Algorithm parity is the prerequisite for the next performance comparison.
+The current source audit verifies the tested source identities and records
+remaining fusion, attention dispatch, QSA and PLE read-ahead differences.
+Exact numerical outputs do not establish a one-to-one port.
+[Algorithm parity gate and remaining work](docs/ALGORITHM-PARITY.md).
+
 The native Qwen executor now has an explicit `--gdn-flow original` path through
 state-owned pending tables, retained projections, original GDN multi decode and
 convolution acceptance. Session/execution/shared generation retain the sampled
