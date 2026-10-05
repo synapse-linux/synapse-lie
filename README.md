@@ -6,18 +6,20 @@ convolution acceptance. Session/execution/shared generation retain the sampled
 token until asynchronous acceptance completes; no inference worker is added.
 Nine focused CPU tests pass in GCC Debug, Clang Release and ASan/UBSan/LSan.
 The full SM121 model build and nine ARM64 Release/nine ASan/UBSan/LSan ownership
-tests pass. The complete 984-field model comparison and subsequent
-uninstrumented 128K comparison are prepared, awaiting CUDA cycle qualification.
+tests pass. All five complete CUDA cycle controls now pass. The complete
+984-field model comparison is running on `.158`; the subsequent uninstrumented
+128K comparison still requires its successful result and process retirement.
 The default remains the previously qualified eager path until those gates pass.
 [Integration, current evidence and limitations](docs/CUDA-QWEN-CYCLE.md).
 
-Standalone ordinary, memcheck and initcheck pass the complete cycle matrix.
-R6 and R7 retain sanitizer OOM failures. A fixed-storage diagnostic GPU byte
-comparator now passes all four sanitizers and detects deliberate boundary
-corruptions; the largest36-layer/NV48 racecheck case completes0/all129 fields.
-Every engine kernel/input/field remains unchanged. All five complete controls
-are being rerun in fresh-process geometries before admitting the real-model
-and performance gates. [Cycle scope](docs/CUDA-GDN-CYCLE.md).
+Standalone ordinary, memcheck, initcheck, racecheck and synccheck each pass all
+eight geometries, 72 rounds and 1,032 whole fields: 11,305,173,984 exact bytes
+per mode, with identical original inputs/compiler identities. R6 and R7 retain
+sanitizer OOM failures. R8 changes only diagnostic equality to a fixed-storage
+opaque GPU byte comparator; all engine kernels/inputs/fields remain unchanged.
+All 46 arms finish0, postflight preserves every source/artifact and the stopped
+reference configuration, and the supervisor has retired.
+[Cycle scope and receipt](docs/CUDA-GDN-CYCLE.md).
 
 The [original GPU window commit](docs/CUDA-WINDOW-SHIFT.md) is a shared C17/CUDA
 helper for convolution and PLE history. It preserves original 256-channel blocks,
@@ -34,8 +36,9 @@ CTests and786 original/native host rounds pass. Dedicated `.158` passes real
 CUDA SDK linking and ten ARM64 CPU fixtures, including ASan/UBSan/LSan;33
 preceding artifacts remain unchanged. That SDK/CPU checkpoint introduced no
 numerical GPU/model run.
-Real GPU cycle qualification, model-specific acceptance commits and selected
-model integration remain required before complete conversion acceptance.
+Real GPU cycle qualification now passes as described above. Selected-model
+numerical/performance acceptance and model-level fault/replay qualification
+remain required before complete conversion acceptance.
 
 The [shared C17 accepted-row owner](docs/PENDING-ROWS.md) now retains stable
 stream prefixes and original scratch parity outside HTTP/model/device code.

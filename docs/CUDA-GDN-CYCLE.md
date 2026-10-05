@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## Complete standalone numerical qualification — 2026-10-05
+
+R8 exits0 with all46 arms complete. Ordinary, memcheck, initcheck, racecheck and
+synccheck each match all eight geometries, 72 rounds, 1,032 complete fields,
+32 original input fields and 11,305,173,984 bytes. Independent local metadata
+verification reconstructs all five aggregates, checks actual sanitizer logs,
+and compares every field/input/compiler identity to the retained original
+witnesses. No numerical source/kernel/input or field coverage changed.
+The supervisor is absent; all source/artifact/reference STOP/configuration and
+free-GPU postflight checks pass.
+[Immutable qualification receipt](benchmarks/2026-10-05/model-cycle/cycle-qualified.json).
+The actual 128K Qwen comparison is now running under its own serial lease;
+this standalone result supplies no model-level performance or fault evidence.
+
 ## Current selected-model integration — 2026-10-05
 
 The additive state/session/execution constructors and `--gdn-flow original` now

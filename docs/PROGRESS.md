@@ -1,5 +1,25 @@
 # Isolated OpenAI reactive API increment
 
+## Complete CUDA cycle qualified; actual 128K model comparison active — 2026-10-05
+
+R8 completes0: all46 owned arms, including validator controls and all eight
+geometries for ordinary/memcheck/initcheck/racecheck/synccheck. Each full mode
+matches 72 rounds, 1,032 whole fields, 32 original input fields and
+11,305,173,984 bytes. Local verification reconstructs every aggregate from its
+eight complete partitions, checks actual sanitizer summaries and matches all
+field/input identities to the retained original witnesses. The supervisor has
+retired and every postflight preservation/reference STOP/free-GPU check passes.
+Campaign SHA256:7b84d71074daed503adf3e0c900a60ed482d1749357711fea3d32516a19b10bf.
+[Immutable receipt](benchmarks/2026-10-05/model-cycle/cycle-qualified.json).
+
+Model capsule32ceed6370e0db04 is now admitted under the same persistent `.158`
+lease. Its observer builds0 and the native original-pending arm is running
+against the actual Qwen checkpoint at physical prompt131072/output256,
+capacity262144/chunk2048/KV8/I/O16 and no MTP. The intended gate is984 complete
+fields, all256 full-vocabulary logits, device samples/output IDs and final
+pending metadata. Actual model equality and performance remain unqualified;
+performance capsule1e8d6c0912eb9aba still waits for that successful retired gate.
+
 ## Bounded diagnostic validator passes CUDA controls; heavy racecheck completes — 2026-10-05
 
 R7's isolated36-layer/NV48 case also retains OOM9/campaign125; supervisor retired,

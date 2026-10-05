@@ -1,5 +1,23 @@
 # DS4 / synapse-lie coordination
 
+## Complete cycle retired; actual-model lease admitted — 2026-10-05
+
+R8 native-gdn-cycle-qualification-r8 finishes0/all46 arms. Each ordinary,
+memcheck, initcheck, racecheck and synccheck control completes all eight
+geometries/72 rounds/1032 fields/11,305,173,984 exact bytes. Terminal result SHA256
+7b84d71074daed503adf3e0c900a60ed482d1749357711fea3d32516a19b10bf.
+Read-only status observes supervisor4144602/start89738081 absent; local transport
+verifies238 metadata/log files and independently audits every partition/aggregate.
+All sources/artifacts/reference STOP/configuration are preserved, GPU free.
+
+The serial actual-model controller native-qwen-cycle-model-parity-r1,
+capsule32ceed6370e0db04, now owns the same EX|NB lease66306/inode35395086.
+Supervisor58767/start90096021, observer-build0 and native model arm active.
+Readonly actual Qwen weights, prompt131072/output256/cap262144/chunk2048/KV8,
+no MTP; model/performance qualification remains open. No reference activation,
+foreign signal, dependency installation, tuning, publication or .157/.161/DS4
+change. [Scope](CUDA-QWEN-CYCLE.md).
+
 ## Native model SDK/ARM64 campaigns retired; cycle partitions active — 2026-10-05
 
 Private model SDK build `native-qwen-cycle-model-build-r2`, capsule

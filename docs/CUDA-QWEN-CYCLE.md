@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original pending cycle in the native Qwen model
 
+The complete standalone cycle gate now passes ordinary and all four CUDA
+sanitizers, each covering eight geometries/72 rounds/1,032 whole fields and
+11,305,173,984 exact bytes. All46 R8 arms finish0, its supervisor has retired,
+and every preservation/reference STOP/free-GPU postflight check passes.
+[Immutable receipt](benchmarks/2026-10-05/model-cycle/cycle-qualified.json).
+The selected-model controller is admitted on `.158`: observer-build0,
+native original-pending arm active. Model equality and uninstrumented
+performance remain open until both actual runs and their complete audits finish.
+
 The additive `lie_cuda_qwen_cycle_create/plan`, session cycle constructor and
 execution cycle constructor select the original C1 pending-fold decode path.
 `cuda_qwen_graph` binds actual per-layer model weights and state to the complete

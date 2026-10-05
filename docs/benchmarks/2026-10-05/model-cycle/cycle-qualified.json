@@ -1,0 +1,78 @@
+{
+  "scope": "Local whole-inventory metadata, transported logs and retirement audit; actual GPU runs are remote R8",
+  "attempt": "native-gdn-cycle-qualification-r8",
+  "exit_code": 0,
+  "complete_cycle_qualified": true,
+  "complete_model_qualified": false,
+  "complete_conversion_accepted": false,
+  "performance_accepted": false,
+  "supervisor_retired": true,
+  "case_body_unchanged_except_diagnostic_validation": true,
+  "numerical_runtime_changed": false,
+  "controls": {
+    "ordinary": {
+      "cases": 8,
+      "rounds": 72,
+      "whole_fields": 1032,
+      "input_fields": 32,
+      "exact_bytes": 11305173984,
+      "original_witnesses_equal": true,
+      "cuda_control_exit_code": 0,
+      "event_observer": "asynchronous",
+      "result_sha256": "8adced3bad110347928a5363a6d695860ebb239ab48c7c9bd95a3ac113a5fc38"
+    },
+    "memcheck": {
+      "cases": 8,
+      "rounds": 72,
+      "whole_fields": 1032,
+      "input_fields": 32,
+      "exact_bytes": 11305173984,
+      "original_witnesses_equal": true,
+      "cuda_control_exit_code": 0,
+      "event_observer": "asynchronous",
+      "result_sha256": "c3effcaf445d410ec3ccfef5ea860aa6a04098d64845af0380c9c3a8cb640d19"
+    },
+    "initcheck": {
+      "cases": 8,
+      "rounds": 72,
+      "whole_fields": 1032,
+      "input_fields": 32,
+      "exact_bytes": 11305173984,
+      "original_witnesses_equal": true,
+      "cuda_control_exit_code": 0,
+      "event_observer": "api-synchronized",
+      "result_sha256": "03cf21621ab38f3aacd1cdf26c9e86aca371841cd523b729b9ee160177b097eb"
+    },
+    "racecheck": {
+      "cases": 8,
+      "rounds": 72,
+      "whole_fields": 1032,
+      "input_fields": 32,
+      "exact_bytes": 11305173984,
+      "original_witnesses_equal": true,
+      "cuda_control_exit_code": 0,
+      "event_observer": "asynchronous",
+      "result_sha256": "c81f49b769fbbf4fce2de3d8db02e261a0bcf4ed9e43dabd58b1025096436e26"
+    },
+    "synccheck": {
+      "cases": 8,
+      "rounds": 72,
+      "whole_fields": 1032,
+      "input_fields": 32,
+      "exact_bytes": 11305173984,
+      "original_witnesses_equal": true,
+      "cuda_control_exit_code": 0,
+      "event_observer": "asynchronous",
+      "result_sha256": "6bc99eefa750ed85f9be5971e4c17d20e4225a5062125a5578c8649387ffc0a1"
+    }
+  },
+  "postflight": {
+    "sources_and_artifacts_preserved": true,
+    "reference_stopped": true,
+    "reference_configuration_preserved": true,
+    "gpu_free": true
+  },
+  "campaign_sha256": "7b84d71074daed503adf3e0c900a60ed482d1749357711fea3d32516a19b10bf",
+  "transport_receipt_sha256": "692cf9390c4ba046f398784948c403c8fb2dd70e9e6ac180944cf2158d8beeb5",
+  "retirement_observation_sha256": "158077e8b2c32bcb06da0d9da1c562eec6854d0ad2f6fbfba9fbe459b4fa58b1"
+}
