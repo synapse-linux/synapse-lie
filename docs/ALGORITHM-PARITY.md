@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Physical cache reserve integrated and HOST-qualified
+
+The original-cycle bench now selects reserve7 through shared C17 state/cycle/
+graph/session/execution. Logical262144 becomes physical262151/QSA stride65538;
+ABI3 token limits remain logical.60 focused HOST executions and486 unchanged-
+original comparisons pass (432 new extent/shape plus54 preceding controls).
+Real owner/stub checks include256K/1M, both KV dtypes, physical mismatch and
+logical-padding refusal. This closes the stated HOST reserve/stride contract.
+Dynamic256-row/8192-step growth, shared35/7/2083-row workspaces, broader batching,
+transfer placement, physical allocation and fresh ARM64/GPU/model qualification
+remain before whole algorithm or performance parity. Original small-context
+unused native QSA scratch remains disclosed. [Contract and receipt](CACHE-EXTENT.md).
+
 ## Shared original read-ahead ownership prepared
 
 The model-independent [C17 keyed future owner](READ-AHEAD.md) now reproduces

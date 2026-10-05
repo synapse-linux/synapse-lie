@@ -1,5 +1,17 @@
 # Experimental transitional execution ABI 2
 
+Additive `lie_cache_extent_plan` is model/platform-independent C17 metadata
+linked by the shared core. Explicit `*_reserved` state/cycle/graph/session/
+execution APIs preserve all existing public layouts and ABI3. Options/binding
+capacity remains logical; old constructors use reserve0. Immutable creator/
+device-only `lie_cuda_qwen_state_cache_capacity` reports physical storage extent.
+Numerical shape contracts admit1M+16 physical positions; state admission remains
+bounded by its logical capacity (at most1M). Canonical multi descriptors use
+physical extent; actual stream endpoints retain the logical limit. The bench
+original profile explicitly selects reserve7.60 focused HOST executions and486
+original comparisons pass; fresh actual GPU/model gates remain.
+[Cache extent contract](CACHE-EXTENT.md).
+
 The additive [shared keyed read-ahead API](READ-AHEAD.md) uses opaque C17 owners,
 exact byte keys, monotonic consumer tickets and caller-owned I/O lanes/readers.
 Six HOST CTests and nine unchanged-original comparisons qualify its lifetime

@@ -18,6 +18,9 @@ lie_status lie_cuda_qwen_execution_cycle_create(lie_cuda_qwen_weights *,lie_io *
  * assigned only on success; window drives known current+next prompt input and
  * the common I/O wake. Existing execution ABI3 and constructors stay intact. */
 lie_status lie_cuda_qwen_execution_ahead_create(lie_cuda_qwen_weights *,lie_io *,lie_qwen_ple_pipeline *,const lie_cuda_qwen_session_options *,lie_cuda_qwen_execution **,lie_execution *,lie_execution_prompt_window *,lie_error *);
+/* Physical reserve never expands the ABI3 binding's logical capacity or
+ * changes current/next-piece readiness and completion ownership. */
+lie_status lie_cuda_qwen_execution_ahead_create_reserved(lie_cuda_qwen_weights *,lie_io *,lie_qwen_ple_pipeline *,const lie_cuda_qwen_session_options *,uint32_t reserve_positions,lie_cuda_qwen_execution **,lie_execution *,lie_execution_prompt_window *,lie_error *);
 /* Retire generators/borrowers first. Does not close shared I/O or weight store.
  * IDLE/FAILED session only; active normal work must cancel/advance/resolve. */
 lie_status lie_cuda_qwen_execution_close(lie_cuda_qwen_execution **,lie_error *);

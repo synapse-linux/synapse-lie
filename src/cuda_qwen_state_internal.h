@@ -7,6 +7,7 @@ typedef struct { uint64_t offset,bytes; } lie_qwen_region;
 typedef struct { lie_qwen_region recurrent[2],convolution[2],k,v,k_scales,v_scales,index_keys,pooled; } lie_qwen_state_layer_layout;
 typedef struct {
     lie_cuda_qwen_state_sizes sizes;
+    uint32_t cache_capacity;
     lie_qwen_region position,ids,rope;
     lie_qwen_state_layer_layout layer[LIE_QWEN_MLX_LAYERS];
     lie_qwen_region tail[LIE_QWEN_MLX_PLE_LAYERS][2];
@@ -23,4 +24,5 @@ struct lie_cuda_qwen_state {
     lie_qwen_state_cycle *cycle;
 };
 lie_status lie_cuda_qwen_state_layout(const lie_qwen_mlx_config *,const lie_cuda_qwen_state_options *,lie_qwen_state_layout *,lie_error *);
+lie_status lie_cuda_qwen_state_layout_reserved(const lie_qwen_mlx_config *,const lie_cuda_qwen_state_options *,uint32_t,lie_qwen_state_layout *,lie_error *);
 #endif

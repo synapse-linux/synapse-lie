@@ -1,5 +1,18 @@
 # DS4 / synapse-lie coordination
 
+## Physical cache reserve HOST checkpoint — 2026-10-06
+
+Only feature/dgx-spark source, persistent local builds/evidence and docs change.
+60 focused HOST executions and486 unchanged-original comparisons pass. Leak
+detection remains enabled outside unsupported sandbox ptrace. Physical geometry
+now includes the original reserve7 while logical token limits stay fixed.
+Offline assembly failure retains its actual exit1; corrected receipt finishes0.
+No remote connection/build, GPU action/lease/reservation, heavyweight model
+hash/conversion, service activation, tuning, publication or .157/.161/DS4/MTP/
+vision action occurs. Cross-thread coordination confirms non-use .157/.161.
+Any later dedicated `.158` SDK/model qualification requires fresh admission;
+whole memory/transfer/batch/performance gates remain. [Scope](CACHE-EXTENT.md).
+
 ## Original mapped gather HOST checkpoint — 2026-10-06
 
 Only feature/dgx-spark source, persistent local builds/evidence and docs change.

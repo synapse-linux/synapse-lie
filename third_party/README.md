@@ -1,5 +1,15 @@
 # Provenance and dependency boundaries
 
+The shared cache-extent planner and additive reserved state/cycle/graph/
+session/execution bindings are independently authored first-party MIT C17.
+Their oracle executes unchanged frozen `Geometry.needed`/`Plan.receipt`,
+`AttnScratch.__init__` and `State.__init__` bodies with shape-only tensor objects
+and explicitly stubbed KV/GDN allocators. Immutable manifests bind all five
+consulted upstream files, including original depth constants. No original
+production source, numerical archive or Python dependency is changed. The
+oracle qualifies physical/index/pool/QSA metadata only; whole allocation,
+GPU/model and performance gates remain. [Provenance and receipt](../docs/CACHE-EXTENT.md).
+
 The [shared keyed read-ahead owner](../docs/READ-AHEAD.md), its lifetime tests
 and diagnostics are independently authored first-party MIT C17/Python. The
 reference diagnostic executes unchanged ReadAhead/_key AST bodies from the

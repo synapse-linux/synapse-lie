@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/cuda_attention.h"
+#include "lie/cuda_cache_extent.h"
 #include <stdio.h>
 static lie_status bad(lie_error *e,const char *m) { if (e) snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID; }
 static lie_status spans(const lie_cuda_span *p,const uint64_t *n,unsigned count,lie_error *e) {
@@ -13,7 +14,7 @@ static lie_status spans(const lie_cuda_span *p,const uint64_t *n,unsigned count,
 }
 lie_status lie_cuda_attention_layout(const lie_cuda_attention_args *a,lie_cuda_attention_sizes *s,lie_error *e) {
     if (!a || !s || a->abi_version!=LIE_CUDA_ATTENTION_ABI || a->struct_bytes!=sizeof(*a) || !a->rows || a->rows>65535 ||
-        !a->capacity || a->capacity>1048576 || a->context<a->rows || a->context>a->capacity || (a->bits!=0 && a->bits!=8))
+        !a->capacity || a->capacity>LIE_CUDA_CACHE_PHYSICAL_MAX || a->context<a->rows || a->context>a->capacity || (a->bits!=0 && a->bits!=8))
         return bad(e,"Invalid attention ABI, geometry or cache dtype");
     uint64_t r=a->rows,kv=(uint64_t)a->capacity*512*(a->bits?1:2),sc=a->bits?(uint64_t)a->capacity*32:0;
     *s=(lie_cuda_attention_sizes){.position=4,.q=r*6144*2,.k=kv,.v=kv,.k_scales=sc,.v_scales=sc,.ids=r*2052*4,.counts=r*4,.sparse=r*4,

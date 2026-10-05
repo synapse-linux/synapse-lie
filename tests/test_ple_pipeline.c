@@ -122,10 +122,10 @@ static void generation(const lie_qwen_model_weights *h,lie_cuda_qwen_weights *we
     int32_t first_next_history[]={4,1};gated_count=7*info.heads;assert(gated_count<=128);ok(lie_qwen_ngram_ids(ngram,first_next_history,prompt+7,7,gated_ids,gated_count,&error));
     opened=0;atomic_store(&track_gate,1);atomic_store(&fail_gate,mode==2);
     started=eventfd(0,EFD_CLOEXEC|EFD_NONBLOCK);assert(started>=0);
-    lie_cuda_qwen_session_options options={64,7,8,10,UINT64_MAX,UINT64_MAX,UINT64_MAX};lie_cuda_qwen_session_sizes sizes;ok(lie_cuda_qwen_session_ahead_plan(h,&options,&sizes,&error));
+    lie_cuda_qwen_session_options options={64,7,8,10,UINT64_MAX,UINT64_MAX,UINT64_MAX};lie_cuda_qwen_session_sizes sizes;ok(lie_cuda_qwen_session_ahead_plan_reserved(h,&options,7,&sizes,&error));
     options.device_budget_bytes=sizes.device_bytes;options.pinned_budget_bytes=sizes.pinned_bytes;options.host_budget_bytes=sizes.host_bytes;
     lie_cuda_qwen_execution *owner=NULL;lie_execution x;lie_execution_prompt_window window;
-    ok(lie_cuda_qwen_execution_ahead_create(weights,q,p,&options,&owner,&x,&window,&error));assert(snapshot(p).borrowers==1);
+    ok(lie_cuda_qwen_execution_ahead_create_reserved(weights,q,p,&options,7,&owner,&x,&window,&error));assert(snapshot(p).borrowers==1 && x.capacity==64);
     provider=window;window.begin=traced_begin;
     lie_generator_options go={.sampling={1234,0,.95,20},.max_tokens=3,.memory_budget_bytes=65536};lie_flow *flow=NULL;lie_flow_options fo={1,sizeof(lie_generator_token),65536};assert(lie_flow_create(&fo,&flow)==LIE_FLOW_OK);
     lie_generator *g=NULL;ok(lie_generator_create_window(&x,&window,prompt,18,&go,flow,&g,&error));assert(lie_generator_read_wake(g)==wake && lie_flow_request(flow,3)==LIE_FLOW_OK);

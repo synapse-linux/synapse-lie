@@ -134,6 +134,37 @@ static void plans(void) {
 }
 #ifdef LIE_STATE_STUB
 extern unsigned state_cycle_numerical,state_cycle_windows,state_cycle_fail;
+static void reserved_lifecycle(void) {
+    const unsigned reserves[]={0,7,16};lie_qwen_mlx_config c=config();
+    for(unsigned ri=0;ri<3;++ri)for(unsigned bits=0;bits<=8;bits+=8) {
+        reset();lie_cuda_qwen_state_options o={17,17,bits,0,UINT64_MAX,UINT64_MAX};
+        lie_cuda_qwen_state_sizes z;ok(lie_cuda_qwen_state_plan_reserved(&c,&o,reserves[ri],&z,&error));
+        o.device_budget_bytes=z.device_bytes;o.pinned_budget_bytes=z.pinned_bytes;
+        lie_cuda_qwen_state *s=NULL;lie_cuda_qwen_state_options low=o;--low.device_budget_bytes;
+        assert(lie_cuda_qwen_state_create_reserved(&c,&low,reserves[ri],&s,&error)==LIE_RESOURCE_LIMIT && !s && !calls[GET]);
+        ok(lie_cuda_qwen_state_create_reserved(&c,&o,reserves[ri],&s,&error));
+        uint32_t capacity=0;ok(lie_cuda_qwen_state_cache_capacity(s,&capacity,&error));assert(capacity==17+reserves[ri]);
+        const lie_qwen_mlx_config *cc;const lie_cuda_qwen_state_options *oo;
+        ok(lie_cuda_qwen_state_configuration(s,&cc,&oo,&error));assert(oo->capacity==17 && cc->layers==3);
+        lie_cuda_qwen_state_view v=view(s);assert(v.layers[1].k.bytes==(uint64_t)capacity*512*(bits?1:2));
+        assert(v.layers[1].pooled.bytes==(uint64_t)((capacity+3)/4)*256 && v.layers[1].index_keys.bytes==(uint64_t)capacity*256);
+        int32_t ids[17];for(unsigned i=0;i<17;++i)ids[i]=(int32_t)i;
+        lie_cuda_qwen_state_ticket t;ok(lie_cuda_qwen_state_begin(s,ids,17,&t,&error));
+        v=view(s);CUDA(cudaMemsetAsync(v.position.data,0,4,v.stream));ok(lie_cuda_qwen_state_seal(s,t,v.position,&error));complete(s,t,v);
+        ok(lie_cuda_qwen_state_resolve(s,t,1,&error));assert(state(s).position==17);
+        lie_cuda_qwen_state_ticket refused={0};unsigned copies=calls[COPY];
+        assert(lie_cuda_qwen_state_begin(s,ids,1,&refused,&error)==LIE_INVALID && !refused.owner && copies==calls[COPY] && state(s).position==17);
+        ok(lie_cuda_qwen_state_close(&s,&error));reset();
+        /* The original pending-cycle constructor propagates the same extent
+         * and charges it before any CUDA resource creation. */
+        ok(lie_cuda_qwen_cycle_plan_reserved(&c,&o,reserves[ri],&z,&error));
+        o.device_budget_bytes=z.device_bytes;o.pinned_budget_bytes=z.pinned_bytes;low=o;--low.pinned_budget_bytes;
+        assert(lie_cuda_qwen_cycle_create_reserved(&c,&low,reserves[ri],&s,&error)==LIE_RESOURCE_LIMIT && !s && !calls[GET]);
+        ok(lie_cuda_qwen_cycle_create_reserved(&c,&o,reserves[ri],&s,&error));
+        ok(lie_cuda_qwen_state_cache_capacity(s,&capacity,&error));assert(capacity==17+reserves[ri]);
+        ok(lie_cuda_qwen_state_close(&s,&error));reset();
+    }
+}
 static lie_cuda_qwen_state *original_create(void) {
     lie_qwen_mlx_config c=config();c.rms_epsilon=1e-5;
     lie_cuda_qwen_state_options o=options;lie_cuda_qwen_state_sizes z;
@@ -227,6 +258,7 @@ static unsigned faults(void) {
 int main(void) {
     plans();lifecycle();
 #ifdef LIE_STATE_STUB
+    reserved_lifecycle();
     original_lifecycle();
     unsigned cases=faults();printf("Session banks/frontier/history, completion/cancellation and %u failure boundaries: PASS (CPU STUB ONLY)\n",cases);
 #else

@@ -143,8 +143,17 @@ int main(void) {
      * protocol/lifetime evidence only; there is no numerical CPU model. */
     o.original_gdn=1;o.resident=0;o.warmups=0;o.repetitions=1;o.keep_prefill_logits=0;o.budget=UINT64_MAX;
     out=fopen(path,"w+");assert(out && execute(&o,host,ids,15,out)==0);text=read_output(out);
+    assert(strstr(text,"\"cache_reserve_positions\":7") && strstr(text,"\"cache_physical_positions\":71") && strstr(text,"\"qsa_block_stride\":18"));
     assert(strstr(text,"\"gdn_flow\":\"original-pending\"") && occurrences(text,"\"outputs\":5,\"position\":19")==o.users);
     free(text);assert(!fclose(out));
+    /* Actual original-plan arithmetic through the maximum logical context;
+     * this remains header/shape metadata, without allocating a model cache. */
+    for(unsigned context=262144;context<=1048576;context*=4) {
+        fixture.config.context=context;lie_qwen_model_weights_close(&host);
+        assert(lie_qwen_model_weights_bind(index,&fixture.config,&host,&error)==LIE_OK);
+        o.context=context;o.chunk=7;assert(plan(&o,host,15,&p,&error)==LIE_OK);
+        assert(p.session.capacity==context && p.cache_reserve==7 && p.cache_capacity==context+7 && p.qsa_blocks==(context+10)/4);
+    }
     assert(!unlink(path));lie_qwen_model_weights_close(&host);lie_weight_index_close(&index);qwen_model_fixture_close(&fixture);
 #ifdef LIE_SESSION_STUB
     assert(!session_test_resources);puts("CUDA benchmark input, planning, budget refusal, C1/C2 lifecycle and cancellation: PASS (CPU STUB ONLY)");

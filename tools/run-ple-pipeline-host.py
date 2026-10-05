@@ -36,12 +36,29 @@ def main():
                'tests/qwen_model_fixture.c', 'tests/qwen_model_fixture.h', 'tools/cuda-bench.c',
                'tools/check-read-ahead-original.py', 'tools/check-ple-pipeline-original.py',
                'tools/run-ple-pipeline-host.py']
+    sources += ['include/lie/cache_extent.h', 'include/lie/cuda_cache_extent.h', 'src/cache_extent.c',
+                'include/lie/cuda_qwen_state.h', 'src/cuda_qwen_state_internal.h', 'src/cuda_qwen_state_contract.c', 'src/cuda_qwen_state.c',
+                'include/lie/cuda_qwen_cycle.h', 'src/cuda_qwen_cycle_internal.h', 'src/cuda_qwen_cycle_contract.c', 'src/cuda_qwen_cycle.c',
+                'include/lie/cuda_qwen_graph.h', 'src/cuda_qwen_graph_internal.h', 'src/cuda_qwen_graph_contract.c', 'src/cuda_qwen_graph.c',
+                'src/cuda_qwen_graph_tables.c', 'src/cuda_attn_prep_contract.c', 'src/cuda_qsa_score_contract.c',
+                'src/cuda_qsa_contract.c', 'src/cuda_attention_contract.c', 'src/cuda_attn_multi_contract.c',
+                'src/cuda_attn_block_multi_contract.c', 'src/cuda_attn_block_multi.c', 'src/cuda_attn_layer_multi.c',
+                'src/cuda_attn_multi.c', 'src/cuda_gdn_cycle.c', 'tests/cuda_state_cycle_stubs.c',
+                'tests/cuda_state_stub/cuda_runtime_api.h', 'tests/cuda_graph_stub/cuda_runtime_api.h',
+                'tests/test_cache_extent.c', 'tests/test_cuda_qwen_state.c', 'tests/test_qwen_graph_owner.c',
+                'tests/test_attention.c', 'tests/test_attn_prep.c', 'tests/test_qsa_score.c', 'tests/test_qsa.c',
+                'tests/test_attn_multi.c', 'tests/test_attn_multi_composition.c', 'tools/check-cache-extent-original.py']
     hashes = {n: hashlib.sha256((root/n).read_bytes()).hexdigest() for n in sources}
     targets = ['test-row-gather', 'test-weights', 'test-qwen-ple-weights', 'test-io-pool', 'test-ple-pipeline', 'test-read-ahead', 'test-io', 'test-generation',
                'test-qwen-session-owner', 'test-cuda-generation-owner', 'test-cuda-bench-owner']
     tests = ['original-row-gather-cpu', 'weights-synthetic', 'qwen-ple-weights-cpu', 'shared-io-pool-cpu', 'ple-pipeline-owner-cpu', 'read-ahead-owner-cpu', 'bounded-io-cpu',
              'reactive-generation-cpu', 'qwen-session-owner-cpu',
              'cuda-generation-owner-cpu', 'cuda-bench-owner-cpu']
+    targets += ['test-cache-extent', 'test-cuda-state-owner', 'test-qwen-graph-owner',
+                'test-attention', 'test-attn-prep', 'test-qsa-score', 'test-qsa', 'test-attn-multi', 'test-attn-multi-composition']
+    tests += ['cache-extent-contract-cpu', 'cuda-state-owner-cpu', 'qwen-graph-owner-cpu',
+              'attention-contract-cpu', 'attn-prep-contract-cpu', 'qsa-score-contract-cpu', 'qsa-contract-cpu',
+              'attn-multi-contract-cpu', 'attn-multi-composition-contract-cpu']
     configs = [('san', 'gcc', 'Debug')] if args.san else [
         ('debug', 'gcc', 'Debug'), ('release', 'clang', 'Release')]
     records = []
@@ -64,6 +81,8 @@ def main():
              '--binary', str(build/'test-ple-pipeline'), '--output', str(output/(name+'-pipeline-original'))],
             ['python3', '-B', str(root/'tools/check-row-gather-original.py'),
              '--binary', str(build/'test-row-gather'), '--output', str(output/(name+'-row-gather-original'))],
+            ['python3', '-B', str(root/'tools/check-cache-extent-original.py'),
+             '--binary', str(build/'test-cache-extent'), '--output', str(output/(name+'-cache-extent-original'))],
         ]
         for i, call in enumerate(calls):
             with (output/(name+'-'+str(i)+'.log')).open('xb') as log:

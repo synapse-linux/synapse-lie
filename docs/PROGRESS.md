@@ -1,5 +1,30 @@
 # Isolated OpenAI reactive API increment
 
+## Original physical cache reserve integrated and HOST-qualified — 2026-10-06
+
+The shared C17 cache-extent planner now separates logical token capacity from
+physical reserve. Additive state/cycle/multi-graph/session/execution APIs carry
+it through plans, budgets, cache loans, tables and numerical strides without
+changing existing public layouts, ABI3 or shared reactive completion. Old
+constructors use reserve0; the frozen original-cycle bench explicitly selects7.
+At256K it reports262151 physical positions/QSA stride65538 while retaining the
+262144-token logical limit. Plan JSON labels all three geometry fields.
+
+60 focused CTest executions pass DebugGCC/ReleaseClang/ASanUBSanLSan.486
+unchanged-original comparisons pass:432 new metadata cases plus54 retained
+future/staging/gather controls. Actual C owner/stub tests cover graph dimensions
+through1M/reserve16, both cache dtypes and prefill/decode; padding and physical
+mismatch refuse before holds/table mutation. Original depth/geometry/scratch/
+state shape bodies remain source-bound and unchanged. Offline receipt assembly
+exit1 is retained; its corrected receipt exits0. No CPU fixture is model inference.
+
+Final source/artifact-bound receipt binds86 sources,60 binaries and59 raw files.
+Fresh ARM64/SM121/current-model GPU evidence remains required. Native cache still
+allocates its final admitted extent; original256-row startup/8192-step growth,
+shared35/7/2083-row scratch, full storage/transfer/batching and comparative timing
+remain open. No remote/GPU action, lease/reservation, model mutation, tuning or
+publication occurs. [Contract and receipt](CACHE-EXTENT.md).
+
 ## Original mapped PLE gather integrated and HOST-qualified — 2026-10-06
 
 The original-cycle inference pipeline now selects generic C17 read-only file

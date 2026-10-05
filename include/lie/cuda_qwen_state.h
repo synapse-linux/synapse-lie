@@ -50,16 +50,23 @@ typedef struct {
  * allocator overhead. Capacity through 1M is accounting, not context quality.
  * Budgets are checked by create before host/CUDA resource creation. */
 lie_status lie_cuda_qwen_state_plan(const lie_qwen_mlx_config *,const lie_cuda_qwen_state_options *,lie_cuda_qwen_state_sizes *,lie_error *);
+/* Additive physical reserve; options.capacity remains the logical token limit.
+ * KV/index/pool/RoPE storage uses capacity + reserve_positions (0..16).
+ * Old constructors/planners use zero reserve and keep their public layouts. */
+lie_status lie_cuda_qwen_state_plan_reserved(const lie_qwen_mlx_config *,const lie_cuda_qwen_state_options *,uint32_t reserve_positions,lie_cuda_qwen_state_sizes *,lie_error *);
 /* All methods are creator-thread/current-device only. Private nondefault
  * compute stream, one device arena and one pinned control/token allocation.
  * Initialization zeros recurrent/conv/PLE banks and drains before returning.
  * On partial creation failure, a nonnull poisoned handle must be closed.
  * No inference worker or completion thread is created. */
 lie_status lie_cuda_qwen_state_create(const lie_qwen_mlx_config *,const lie_cuda_qwen_state_options *,lie_cuda_qwen_state **,lie_error *);
+lie_status lie_cuda_qwen_state_create_reserved(const lie_qwen_mlx_config *,const lie_cuda_qwen_state_options *,uint32_t reserve_positions,lie_cuda_qwen_state **,lie_error *);
 lie_status lie_cuda_qwen_state_snapshot(lie_cuda_qwen_state *,lie_cuda_qwen_state_status *,lie_error *);
 lie_status lie_cuda_qwen_state_borrow(lie_cuda_qwen_state *,lie_cuda_qwen_state_view *,lie_error *);
 /* Immutable geometry/options loans under the same owner/lifetime contract. */
 lie_status lie_cuda_qwen_state_configuration(lie_cuda_qwen_state *,const lie_qwen_mlx_config **,const lie_cuda_qwen_state_options **,lie_error *);
+/* Creator/current-device observation under the configuration loan contract. */
+lie_status lie_cuda_qwen_state_cache_capacity(lie_cuda_qwen_state *,uint32_t *,lie_error *);
 lie_status lie_cuda_qwen_state_hold(lie_cuda_qwen_state *,lie_error *);
 lie_status lie_cuda_qwen_state_release(lie_cuda_qwen_state *,lie_error *);
 /* Copies/validates IDs, forms private raw PLE history, then stages IDs/frontier

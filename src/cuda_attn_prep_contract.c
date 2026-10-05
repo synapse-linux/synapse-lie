@@ -2,11 +2,12 @@
 #include "lie/cuda_attn_prep.h"
 #include "cuda_guard.h"
 #include <math.h>
+#include "lie/cuda_cache_extent.h"
 #include <stdio.h>
 static lie_status bad(lie_error *e,const char *m) { if (e) snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID; }
 lie_status lie_cuda_attn_prep_layout(const lie_cuda_attn_prep_args *a,lie_cuda_attn_prep_sizes *s,lie_error *e) {
     if (!a || !s || a->abi_version!=LIE_CUDA_ATTN_PREP_ABI || a->struct_bytes!=sizeof(*a) ||
-        !a->rows || a->rows>65535 || !a->capacity || a->capacity>1048576 || a->context<a->rows || a->context>a->capacity ||
+        !a->rows || a->rows>65535 || !a->capacity || a->capacity>LIE_CUDA_CACHE_PHYSICAL_MAX || a->context<a->rows || a->context>a->capacity ||
         (a->bits!=0 && a->bits!=8) || a->rope_mode>2 || a->section_h>11 || a->section_w>11 ||
         !isfinite(a->epsilon) || a->epsilon<1e-20f || a->epsilon>1.0f)
         return bad(e,"Invalid attention preparation ABI, geometry or normalization");

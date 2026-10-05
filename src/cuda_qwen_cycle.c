@@ -21,15 +21,15 @@ static lie_status check(lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,lie_
     if(st.phase==LIE_QWEN_STATE_FAILED)return fail(e,LIE_BACKEND_FAILED,"Original model state is poisoned");
     return LIE_OK;
 }
-lie_status lie_cuda_qwen_cycle_create(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,
+lie_status lie_cuda_qwen_cycle_create_reserved(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,uint32_t reserve,
                                      lie_cuda_qwen_state **out,lie_error *e) {
     if(!out || *out)return fail(e,LIE_INVALID,"Invalid original model state destination");
     lie_cuda_qwen_state_sizes total;lie_cuda_gdn_cycle_sizes z;lie_pending_rows_options p;
-    lie_status r=lie_cuda_qwen_cycle_plan(c,o,&total,e);if(r!=LIE_OK)return r;
+    lie_status r=lie_cuda_qwen_cycle_plan_reserved(c,o,reserve,&total,e);if(r!=LIE_OK)return r;
     if(total.device_bytes>o->device_budget_bytes || total.pinned_bytes>o->pinned_budget_bytes)
         return fail(e,LIE_RESOURCE_LIMIT,"Original model cycle exceeds state budget");
-    r=lie_qwen_cycle_plan(c,o,&z,&p,e);if(r!=LIE_OK)return r;
-    r=lie_cuda_qwen_state_create(c,o,out,e);if(r!=LIE_OK)return r;
+    r=lie_qwen_cycle_plan_reserved(c,o,reserve,&z,&p,e);if(r!=LIE_OK)return r;
+    r=lie_cuda_qwen_state_create_reserved(c,o,reserve,out,e);if(r!=LIE_OK)return r;
     lie_cuda_qwen_state *s=*out;s->status.phase=LIE_QWEN_STATE_FAILED;
     s->cycle=calloc(1,sizeof(*s->cycle));if(!s->cycle)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate original model cycle metadata");
     lie_qwen_state_cycle *x=s->cycle;x->sizes=z;x->layers=p.layers;x->mode=1;
@@ -43,6 +43,10 @@ lie_status lie_cuda_qwen_cycle_create(const lie_qwen_mlx_config *c,const lie_cud
         s->stream,z.metadata_bytes,z.pinned_bytes,&x->owner,e);if(r!=LIE_OK)return r;
     r=result(s,cudaStreamSynchronize(s->stream),e);if(r!=LIE_OK)return r;
     s->status.phase=LIE_QWEN_STATE_IDLE;return LIE_OK;
+}
+lie_status lie_cuda_qwen_cycle_create(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,
+    lie_cuda_qwen_state **out,lie_error *e) {
+    return lie_cuda_qwen_cycle_create_reserved(c,o,0,out,e);
 }
 lie_status lie_cuda_qwen_cycle_begin(lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,uint32_t mode,uint32_t *selected,lie_error *e) {
     lie_status r=check(s,t,e);if(r!=LIE_OK)return r;

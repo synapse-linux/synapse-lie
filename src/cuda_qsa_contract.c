@@ -2,11 +2,12 @@
 /* Shape policy follows the audited MiaAI QSA patch; byte ownership is LIE's.
  * Copyright (c) 2026 MiaAI-Lab; see third_party/MiaAI-TensorFold-LICENSE. */
 #include "lie/cuda_qsa.h"
+#include "lie/cuda_cache_extent.h"
 #include <stdio.h>
 static lie_status bad(lie_error *e,const char *m) { if (e) snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID; }
 lie_status lie_cuda_qsa_select_layout(const lie_cuda_qsa_select_args *a,lie_cuda_qsa_select_sizes *s,lie_error *e) {
     if (!a || !s || a->abi_version!=LIE_CUDA_QSA_ABI || a->struct_bytes!=sizeof(*a) ||
-        !a->rows || a->rows>65535 || !a->capacity || a->capacity>1048576 || a->context<a->rows || a->context>a->capacity ||
+        !a->rows || a->rows>65535 || !a->capacity || a->capacity>LIE_CUDA_CACHE_PHYSICAL_MAX || a->context<a->rows || a->context>a->capacity ||
         !a->ratio || a->ratio>32 || !a->budget || a->budget>65536 || a->budget%a->ratio)
         return bad(e,"Invalid QSA selection ABI, context or geometry");
     uint32_t blocks=(a->capacity+a->ratio-1)/a->ratio,launch=(a->context+a->ratio-1)/a->ratio,idw=a->budget+a->ratio;

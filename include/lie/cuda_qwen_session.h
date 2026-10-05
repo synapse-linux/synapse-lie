@@ -46,6 +46,11 @@ lie_status lie_cuda_qwen_session_cycle_create(lie_cuda_qwen_weights *,lie_io *,c
  * Pipeline/model/direct/wake are borrowed through checked session close. */
 lie_status lie_cuda_qwen_session_ahead_plan(const lie_qwen_model_weights *,const lie_cuda_qwen_session_options *,lie_cuda_qwen_session_sizes *,lie_error *);
 lie_status lie_cuda_qwen_session_ahead_create(lie_cuda_qwen_weights *,lie_io *,lie_qwen_ple_pipeline *,const lie_cuda_qwen_session_options *,lie_cuda_qwen_session **,lie_error *);
+/* Explicit cache reserve carried through state and graph budgets. Logical
+ * admission/history/public position and the shared reactive wake are unchanged.
+ * Legacy ahead constructors select zero reserve. */
+lie_status lie_cuda_qwen_session_ahead_plan_reserved(const lie_qwen_model_weights *,const lie_cuda_qwen_session_options *,uint32_t reserve_positions,lie_cuda_qwen_session_sizes *,lie_error *);
+lie_status lie_cuda_qwen_session_ahead_create_reserved(lie_cuda_qwen_weights *,lie_io *,lie_qwen_ple_pipeline *,const lie_cuda_qwen_session_options *,uint32_t reserve_positions,lie_cuda_qwen_session **,lie_error *);
 /* Copies physical token IDs, derives/schedules every sparse PLE read, attaches
  * the graph. All admission/queue-capacity refusals precede mutation. No wait.
  * Modes DECODE/PREFILL return last-row vocabulary logits (AR). PREFILL_STATE

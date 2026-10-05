@@ -1,5 +1,14 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Bench plan JSON now adds `cache_reserve_positions`,
+`cache_physical_positions` and `qsa_block_stride`. `context` remains the logical
+prompt/reply token bound. The original profile uses reserve7; eager uses0.
+Physical cache positions and QSA blocks are allocation/stride metadata, not
+accepted tokens, resident-memory measurements or context-quality evidence.
+The bench uses the same C17 extent planner as the owned state/graph path.
+60 HOST executions/486 original comparisons qualify geometry/bytes/ownership;
+no new GPU throughput or reactive gain is reported. [Contract](CACHE-EXTENT.md).
+
 The [shared read-ahead snapshot](READ-AHEAD.md) reports planned storage/key
 bounds, cached/pending/ready/consumer/retiring counts and submission/hit/miss/
 duplicate/eviction totals. Six HOST CTests and nine original comparisons are

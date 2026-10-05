@@ -143,6 +143,7 @@ lie_status lie_cuda_qwen_cycle_begin(lie_cuda_qwen_state *s,lie_cuda_qwen_state_
 lie_status lie_cuda_qwen_cycle_layer(lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,uint32_t li,const lie_cuda_gdn_cycle_weights *w,lie_cuda_gdn_round_args *out,lie_error *e){(void)s;(void)t;(void)li;(void)w;(void)out;(void)e;assert(0);return LIE_INVALID;}
 lie_status lie_qwen_cycle_binding(lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,lie_cuda_gdn_cycle **out,lie_pending_rows_ticket *pending,lie_error *e){(void)s;(void)t;(void)out;(void)pending;(void)e;assert(0);return LIE_INVALID;}
 lie_status lie_cuda_linear_cycle_enqueue(const lie_cuda_linear_cycle_args *a,lie_cuda_gdn_cycle *c,lie_pending_rows_ticket t,uint32_t li,const lie_cuda_hc_writeback_args *in,const lie_cuda_hc_prompt_profile p[2],uint32_t q,lie_cuda_span g,lie_cuda_hc_writeback_args *out,lie_error *e){(void)a;(void)c;(void)t;(void)li;(void)in;(void)p;(void)q;(void)g;(void)out;(void)e;assert(0);return LIE_INVALID;}
+lie_status lie_cuda_qwen_state_cache_capacity(lie_cuda_qwen_state *s,uint32_t *out,lie_error *e) { (void)e;assert(s==&state);*out=s->layout.cache_capacity;return LIE_OK; }
 lie_status lie_cuda_qwen_state_configuration(lie_cuda_qwen_state *s,const lie_qwen_mlx_config **c,const lie_cuda_qwen_state_options **o,lie_error *e) { (void)e;assert(s==&state);*c=&s->config;*o=&s->options;return LIE_OK; }
 lie_status lie_cuda_qwen_state_borrow(lie_cuda_qwen_state *s,lie_cuda_qwen_state_view *out,lie_error *e) { (void)e;assert(s==&state);*out=(lie_cuda_qwen_state_view){.stream=s->stream,.position={(char*)s->arena+s->layout.position.offset,4},.ids={(char*)s->arena+s->layout.ids.offset,s->layout.ids.bytes},.layers=s->layer,.ple=s->ple,.rows=s->status.rows,.current=s->status.current};return LIE_OK; }
 lie_status lie_cuda_qwen_state_hold(lie_cuda_qwen_state *s,lie_error *e) { (void)e;assert(s==&state);if(fault())return LIE_BACKEND_FAILED;++s->status.holds;return LIE_OK; }
@@ -221,10 +222,10 @@ lie_status lie_cuda_ple_inplace_prefix_enqueue(const lie_cuda_ple_args *a,uint32
 lie_status lie_cuda_head_readout_enqueue(const lie_cuda_head_args *a,const lie_cuda_hc_prompt_profile *p,lie_error *e) {
     assert(!branch_live && a->mixer.rows==1);++readouts;return operation(lie_cuda_head_prompt_validate(a,p,e));
 }
-static void init_state_options(const lie_qwen_mlx_config *c,unsigned rows,unsigned bits,unsigned capacity,unsigned max_rows) {
+static void init_state_reserved(const lie_qwen_mlx_config *c,unsigned rows,unsigned bits,unsigned capacity,unsigned max_rows,unsigned reserve) {
     state=(lie_cuda_qwen_state){.config=*c,.options={capacity,max_rows,bits,0,0,0},.status={.rows=rows,.generation=1,.phase=LIE_QWEN_STATE_ACTIVE},.stream=(void*)(uintptr_t)0x2000};
     if(multi_fixture)state.cycle=(void*)1;
-    assert(lie_cuda_qwen_state_layout(c,&state.options,&state.layout,NULL)==LIE_OK);state.arena=fake(state.layout.sizes.device_bytes).data;
+    assert(lie_cuda_qwen_state_layout_reserved(c,&state.options,reserve,&state.layout,NULL)==LIE_OK);state.arena=fake(state.layout.sizes.device_bytes).data;
 #define S(region) ((region).bytes?(lie_cuda_span){(char*)state.arena+(region).offset,(region).bytes}:(lie_cuda_span){0})
     for(unsigned i=0;i<c->layers;++i) {
         lie_qwen_state_layer_layout *l=&state.layout.layer[i];lie_cuda_qwen_layer_state *v=&state.layer[i];
@@ -236,6 +237,7 @@ static void init_state_options(const lie_qwen_mlx_config *c,unsigned rows,unsign
     for(unsigned i=0;i<c->ple_count;++i)for(unsigned j=0;j<2;++j)state.ple[i].tail[j]=S(state.layout.tail[i][j]);
 #undef S
 }
+static void init_state_options(const lie_qwen_mlx_config *c,unsigned rows,unsigned bits,unsigned capacity,unsigned max_rows) { init_state_reserved(c,rows,bits,capacity,max_rows,0); }
 static void init_state(const lie_qwen_mlx_config *c,unsigned rows,unsigned bits) { init_state_options(c,rows,bits,64,33); }
 static lie_error error;
 static void ok(lie_status s) { if(s!=LIE_OK)fprintf(stderr,"LIE: %s\n",error.message);assert(s==LIE_OK); }
@@ -364,19 +366,26 @@ int main(void) {
     flow_config=f.config;flow_config.ple_count=0;flow_config.layer_types[0]=LIE_QWEN_ATTENTION;
     flow_config_fixture=multi_fixture=1;unsigned multi_cases=0,multi_faults=0;
     const unsigned mr[]={1,33,257,513};lie_cuda_qwen_graph_options mo={513,8192,8,1,256u*1024u*1024u};
-    for(unsigned bits=0;bits<=8;bits+=8)for(unsigned mode=0;mode<2;++mode)for(unsigned ri=0;ri<4;++ri) {
-        mo.kv_bits=bits;lie_cuda_qwen_graph_multi_sizes mz;ok(lie_cuda_qwen_graph_multi_plan(host,&mo,&mz,&error));
+    const unsigned physical_limits[]={8192,262144,1048576},reserves[]={0,7,16};
+    for(unsigned ci=0;ci<3;++ci)for(unsigned si=0;si<3;++si)for(unsigned bits=0;bits<=8;bits+=8)for(unsigned mode=0;mode<2;++mode)for(unsigned ri=0;ri<4;++ri) {
+        unsigned reserve=reserves[si];mo.capacity=physical_limits[ci];mo.kv_bits=bits;lie_cuda_qwen_graph_multi_sizes mz;ok(lie_cuda_qwen_graph_multi_plan_reserved(host,&mo,reserve,&mz,&error));
         lie_cuda_qwen_graph_sizes old;ok(lie_cuda_qwen_graph_plan(host,&mo,&old,&error));
         assert(mz.graph.working_bytes>=old.working_bytes && mz.graph.device_bytes>old.device_bytes && mz.pinned_bytes==4208);
-        lie_cuda_qwen_graph_multi_sizes saved=mz;lie_cuda_qwen_graph_options invalid=mo;invalid.max_rows=0;
-        assert(lie_cuda_qwen_graph_multi_plan(host,&invalid,&mz,&error)==LIE_INVALID && !memcmp(&saved,&mz,sizeof(mz)));
+        lie_cuda_qwen_graph_multi_sizes saved=mz;mo.device_budget_bytes=mz.graph.device_bytes;lie_cuda_qwen_graph_options invalid=mo;invalid.max_rows=0;
+        assert(lie_cuda_qwen_graph_multi_plan_reserved(host,&invalid,reserve,&mz,&error)==LIE_INVALID && !memcmp(&saved,&mz,sizeof(mz)));
         for(unsigned budget=0;budget<2;++budget) {
             lie_cuda_qwen_graph_options low=mo;uint64_t pin=saved.pinned_bytes;if(budget)--pin;else low.device_budget_bytes=saved.graph.device_bytes-1;
             unsigned before=calls;
-            assert(lie_cuda_qwen_graph_multi_create(store,&low,pin,&g,&error)==LIE_RESOURCE_LIMIT && !g && calls==before);
+            assert(lie_cuda_qwen_graph_multi_create_reserved(store,&low,reserve,pin,&g,&error)==LIE_RESOURCE_LIMIT && !g && calls==before);
         }
-        ok(lie_cuda_qwen_graph_multi_create(store,&mo,saved.pinned_bytes,&g,&error));
-        init_state_options(&flow_config,mr[ri],bits,mo.capacity,mo.max_rows);
+        ok(lie_cuda_qwen_graph_multi_create_reserved(store,&mo,reserve,saved.pinned_bytes,&g,&error));
+        init_state_reserved(&flow_config,mr[ri],bits,mo.capacity,mo.max_rows,reserve);
+        /* Equal logical geometry with a different physical cache must refuse
+         * before holds/table mutation; padding is never a valid token window. */
+        uint32_t physical=state.layout.cache_capacity;state.layout.cache_capacity=physical+1;
+        assert(lie_cuda_qwen_graph_begin(g,&state,(lie_cuda_qwen_state_ticket){&state,1},mode,LIE_QWEN_HEAD_LAST,&error)==LIE_INVALID && !state.status.holds);
+        state.layout.cache_capacity=physical;state.status.position=mo.capacity;
+        assert(lie_cuda_qwen_graph_begin(g,&state,(lie_cuda_qwen_state_ticket){&state,1},mode,LIE_QWEN_HEAD_LAST,&error)==LIE_INVALID && !state.status.holds);
         state.status.position=mo.capacity-state.status.rows;
         unsigned sync_before=sync_calls,uploads_before=table_uploads,layers_before=multi_layers,completions_before=table_completions;
         ok(lie_cuda_qwen_graph_begin(g,&state,(lie_cuda_qwen_state_ticket){&state,1},mode,LIE_QWEN_HEAD_LAST,&error));
@@ -404,7 +413,7 @@ int main(void) {
         }
         cleanup(&g,input);++multi_cases;
     }
-    mo.kv_bits=8;lie_cuda_qwen_graph_multi_sizes mz;ok(lie_cuda_qwen_graph_multi_plan(host,&mo,&mz,&error));
+    mo.capacity=8192;mo.device_budget_bytes=256u*1024u*1024u;mo.kv_bits=8;lie_cuda_qwen_graph_multi_sizes mz;ok(lie_cuda_qwen_graph_multi_plan(host,&mo,&mz,&error));
     calls=fail_at=0;init_state_options(&flow_config,3,8,mo.capacity,mo.max_rows);
     ok(lie_cuda_qwen_graph_multi_create(store,&mo,mz.pinned_bytes,&g,&error));
     unsigned char intact[8192];memcpy(intact,host_pin,host_pin_bytes);unsigned before=submitted;

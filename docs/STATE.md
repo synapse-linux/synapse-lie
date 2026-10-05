@@ -1,5 +1,17 @@
 # C17 prefix state and RAM cache
 
+Logical context is now distinct from physical cache reserve through additive
+state/cycle/graph/session/execution APIs. The original bench profile admits
+262144 logical positions and allocates262151 physical positions; the extra7
+never authorize tokens or advance accepted history/frontier. Graph begin checks
+both capacities before holds/table mutation; numerical/cache descriptors use
+physical stride. Full-window acceptance followed by padding refusal passes
+actual C owner/stub controls. Shared reactive retirement remains unchanged.
+60 HOST executions/486 original comparisons pass. Fixed full-cache allocation
+still differs from original256-row startup/8192-step growth; fresh model/GPU
+state, broader allocation and performance remain open.
+[Physical reserve contract](CACHE-EXTENT.md).
+
 The [shared read-ahead owner](READ-AHEAD.md) retains sparse row-read futures
 under their exact immutable key. Cache eligibility, running retirement and
 consumer loans are separate. Eviction never revokes work; release/close retain

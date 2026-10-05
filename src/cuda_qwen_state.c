@@ -25,9 +25,9 @@ static lie_status owner(lie_cuda_qwen_state *s,int allow_failed,lie_error *e) {
 static int ticket(lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t) { return t.owner==s && t.generation && t.generation==s->status.generation; }
 static lie_cuda_span span(lie_cuda_qwen_state *s,lie_qwen_region r) { return r.bytes?(lie_cuda_span){(char*)s->arena+r.offset,r.bytes}:(lie_cuda_span){0}; }
 static lie_status zero(lie_cuda_qwen_state *s,lie_qwen_region r,lie_error *e) { return r.bytes?result(s,cudaMemsetAsync(span(s,r).data,0,(size_t)r.bytes,s->stream),e):LIE_OK; }
-lie_status lie_cuda_qwen_state_create(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,lie_cuda_qwen_state **out,lie_error *e) {
+lie_status lie_cuda_qwen_state_create_reserved(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,uint32_t reserve,lie_cuda_qwen_state **out,lie_error *e) {
     if(!out || *out)return fail(e,LIE_INVALID,"Invalid CUDA session destination");
-    lie_qwen_state_layout layout;lie_status r=lie_cuda_qwen_state_layout(c,o,&layout,e);if(r!=LIE_OK)return r;
+    lie_qwen_state_layout layout;lie_status r=lie_cuda_qwen_state_layout_reserved(c,o,reserve,&layout,e);if(r!=LIE_OK)return r;
     if(layout.sizes.device_bytes>o->device_budget_bytes || layout.sizes.pinned_bytes>o->pinned_budget_bytes)return fail(e,LIE_RESOURCE_LIMIT,"CUDA session exceeds state budget");
     int device;cudaError_t ce=cudaGetDevice(&device);if(ce!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,"Cannot determine CUDA session device");
     lie_cuda_qwen_state *s=calloc(1,sizeof(*s));if(!s)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate CUDA session metadata");
@@ -53,6 +53,14 @@ lie_status lie_cuda_qwen_state_create(const lie_qwen_mlx_config *c,const lie_cud
     r=result(s,cudaStreamSynchronize(s->stream),e);if(r!=LIE_OK)return r;
     if(c->ple_count)for(unsigned i=0;i<c->ngram_size-1;++i)s->history[i]=(int32_t)c->ple_eos;
     s->status.phase=LIE_QWEN_STATE_IDLE;return LIE_OK;
+}
+lie_status lie_cuda_qwen_state_create(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,lie_cuda_qwen_state **out,lie_error *e) {
+    return lie_cuda_qwen_state_create_reserved(c,o,0,out,e);
+}
+lie_status lie_cuda_qwen_state_cache_capacity(lie_cuda_qwen_state *s,uint32_t *out,lie_error *e) {
+    lie_status r=owner(s,0,e);if(r!=LIE_OK)return r;
+    if(!out)return fail(e,LIE_INVALID,"Missing physical cache capacity output");
+    *out=s->layout.cache_capacity;return LIE_OK;
 }
 lie_status lie_cuda_qwen_state_snapshot(lie_cuda_qwen_state *s,lie_cuda_qwen_state_status *out,lie_error *e) {
     lie_status r=owner(s,1,e);if(r!=LIE_OK)return r;if(!out)return fail(e,LIE_INVALID,"Missing CUDA session snapshot");*out=s->status;return LIE_OK;

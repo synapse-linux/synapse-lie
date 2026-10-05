@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "cuda_qwen_state_internal.h"
+#include "lie/cuda_cache_extent.h"
 #include <stdio.h>
 #include <string.h>
 static lie_status invalid(lie_error *e) { if(e)snprintf(e->message,sizeof(e->message),"Unsupported CUDA text-state geometry or capacity");return LIE_INVALID; }
@@ -8,14 +9,15 @@ static lie_qwen_region region(lie_qwen_state_layout *p,uint64_t bytes) {
     uint64_t at=(p->sizes.device_bytes+15u)&~UINT64_C(15);
     p->sizes.device_bytes=at+bytes;return (lie_qwen_region){at,bytes};
 }
-lie_status lie_cuda_qwen_state_layout(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,lie_qwen_state_layout *out,lie_error *e) {
+lie_status lie_cuda_qwen_state_layout_reserved(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,uint32_t reserve,lie_qwen_state_layout *out,lie_error *e) {
     if(!c || !o || !out || !c->layers || c->layers>LIE_QWEN_MLX_LAYERS || !c->hidden || c->hidden>65536 || c->hidden%512 ||
        !(c->hc_streams==1 || c->hc_streams==2 || c->hc_streams==4 || c->hc_streams==8) || !c->vocab || c->vocab>INT32_MAX ||
-       !o->capacity || o->capacity>1048576 || !o->max_rows || o->max_rows>65535 || o->max_rows>o->capacity ||
+       !o->capacity || o->capacity>LIE_CUDA_CONTEXT_LOGICAL_MAX || reserve>LIE_CUDA_CACHE_RESERVE_MAX || !o->max_rows || o->max_rows>65535 || o->max_rows>o->capacity ||
        !(o->kv_bits==0 || o->kv_bits==8) || o->rope_axes>1 || c->ple_count>LIE_QWEN_MLX_PLE_LAYERS)return invalid(e);
-    lie_qwen_state_layout p={0};
+    lie_cache_extent extent;lie_status r=lie_cache_extent_plan(o->capacity,reserve,0,4,&extent,e);if(r!=LIE_OK)return r;
+    uint32_t capacity=extent.physical_positions;lie_qwen_state_layout p={.cache_capacity=capacity};
     p.position=region(&p,4);p.ids=region(&p,(uint64_t)o->max_rows*4);
-    p.rope=region(&p,o->rope_axes?(uint64_t)o->capacity*12:0);
+    p.rope=region(&p,o->rope_axes?(uint64_t)capacity*12:0);
     p.sizes.device_bytes=(p.sizes.device_bytes+15u)&~UINT64_C(15);
     p.sizes.control_bytes=p.sizes.device_bytes;
     for(unsigned i=0;i<c->layers;++i) {
@@ -28,9 +30,9 @@ lie_status lie_cuda_qwen_state_layout(const lie_qwen_mlx_config *c,const lie_cud
         } else if(c->layer_types[i]==LIE_QWEN_ATTENTION) {
             if(c->heads!=24 || c->kv_heads!=2 || c->head_dim!=256 || c->index_heads!=4 || c->index_kv_heads!=1 ||
                c->index_dim!=128 || c->index_ratio!=4 || c->index_budget!=2048 || c->rotary_dim!=64)return invalid(e);
-            l->k=region(&p,(uint64_t)o->capacity*512*(o->kv_bits?1:2));l->v=region(&p,l->k.bytes);
-            l->k_scales=region(&p,o->kv_bits?(uint64_t)o->capacity*32:0);l->v_scales=region(&p,l->k_scales.bytes);
-            l->index_keys=region(&p,(uint64_t)o->capacity*256);l->pooled=region(&p,((uint64_t)o->capacity+3)/4*256);
+            l->k=region(&p,(uint64_t)capacity*512*(o->kv_bits?1:2));l->v=region(&p,l->k.bytes);
+            l->k_scales=region(&p,o->kv_bits?(uint64_t)capacity*32:0);l->v_scales=region(&p,l->k_scales.bytes);
+            l->index_keys=region(&p,(uint64_t)capacity*256);l->pooled=region(&p,((uint64_t)capacity+3)/4*256);
             p.sizes.cache_bytes+=p.sizes.device_bytes-before;++p.sizes.attention_layers;
         } else return invalid(e);
     }
@@ -48,8 +50,14 @@ lie_status lie_cuda_qwen_state_layout(const lie_qwen_mlx_config *c,const lie_cud
     if(p.sizes.device_bytes>SIZE_MAX || p.sizes.pinned_bytes>SIZE_MAX)return invalid(e);
     *out=p;return LIE_OK;
 }
-lie_status lie_cuda_qwen_state_plan(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,lie_cuda_qwen_state_sizes *out,lie_error *e) {
+lie_status lie_cuda_qwen_state_plan_reserved(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,uint32_t reserve,lie_cuda_qwen_state_sizes *out,lie_error *e) {
     if(!out)return invalid(e);
-    lie_qwen_state_layout p;lie_status s=lie_cuda_qwen_state_layout(c,o,&p,e);
+    lie_qwen_state_layout p;lie_status s=lie_cuda_qwen_state_layout_reserved(c,o,reserve,&p,e);
     if(s==LIE_OK) { p.sizes.metadata_bytes=sizeof(lie_cuda_qwen_state);*out=p.sizes; }return s;
+}
+lie_status lie_cuda_qwen_state_layout(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,lie_qwen_state_layout *out,lie_error *e) {
+    return lie_cuda_qwen_state_layout_reserved(c,o,0,out,e);
+}
+lie_status lie_cuda_qwen_state_plan(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,lie_cuda_qwen_state_sizes *out,lie_error *e) {
+    return lie_cuda_qwen_state_plan_reserved(c,o,0,out,e);
 }

@@ -3,6 +3,7 @@
 #include "cuda_qwen_graph_internal.h"
 #include "cuda_deferred_internal.h"
 #include "cuda_output_projection.h"
+#include "lie/cuda_cache_extent.h"
 #include <stdio.h>
 static lie_status bad(lie_error *e,const char *m) { if(e)snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID; }
 #define TRY(x) do { lie_status r_=(x);if(r_!=LIE_OK)return r_; } while(0)
@@ -185,17 +186,18 @@ lie_status lie_qwen_graph_head(lie_qwen_graph_build *b,const lie_cuda_qwen_globa
     a->mixer.buffers[LIE_HC_H]=b->input;a->mixer.buffers[LIE_HC_PSS]=b->pss;
     a->projection=projection(b,b->c->vocab,b->c->hidden,w?&w->head:NULL,a->mixer.buffers[LIE_HC_MIXED],a->mixer.buffers[LIE_HC_MIX_SUMS],b->logits);return finish(b,e);
 }
-static lie_status plan(const lie_qwen_model_weights *host,const lie_cuda_qwen_graph_options *o,lie_cuda_qwen_graph_sizes *out,uint32_t multi,lie_error *e) {
+static lie_status plan(const lie_qwen_model_weights *host,const lie_cuda_qwen_graph_options *o,lie_cuda_qwen_graph_sizes *out,uint32_t multi,uint32_t reserve,lie_error *e) {
     const lie_qwen_mlx_config *c=lie_qwen_model_weights_config(host);
     if(!c || !o || !out || c->vocab>1048576 || o->logits_rows>o->max_rows)return bad(e,"Invalid Qwen graph plan request");
     uint32_t head_rows=o->logits_rows?o->logits_rows:o->max_rows;
     lie_cuda_qwen_state_options so={o->capacity,o->max_rows,o->kv_bits,0,0,0};lie_cuda_qwen_state_sizes sz;
-    TRY(lie_cuda_qwen_state_plan(c,&so,&sz,e));lie_cuda_qwen_graph_sizes z={0};
+    TRY(lie_cuda_qwen_state_plan_reserved(c,&so,reserve,&sz,e));lie_cuda_qwen_graph_sizes z={0};
+    lie_cache_extent extent;TRY(lie_cache_extent_plan(o->capacity,reserve,0,4,&extent,e));
     for(unsigned mode=0;mode<2;++mode) {
         /* Account the original decode slices too. The legacy linear layout
          * conservatively includes scratch borrowed from cycle state at run
          * time, so both constructors fit this preallocated graph arena. */
-        lie_qwen_graph_build b={.host=host,.c=c,.rows=o->max_rows,.mode=mode,.capacity=o->capacity,.context=o->capacity,.bits=o->kv_bits,.original=1,.multi=multi && !mode,.arena={.capacity=SIZE_MAX}};
+        lie_qwen_graph_build b={.host=host,.c=c,.rows=o->max_rows,.mode=mode,.capacity=extent.physical_positions,.context=o->capacity,.bits=o->kv_bits,.original=1,.multi=multi && !mode,.arena={.capacity=SIZE_MAX}};
         for(unsigned i=0;i<c->layers;++i) {
             b.arena.used=0;
             if(c->layer_types[i]==LIE_QWEN_LINEAR) { lie_cuda_linear_layer_args a;TRY(lie_qwen_graph_linear(&b,i,NULL,&a,e)); }
@@ -227,11 +229,14 @@ static lie_status plan(const lie_qwen_model_weights *host,const lie_cuda_qwen_gr
     z.device_bytes=p.used;*out=z;return LIE_OK;
 }
 lie_status lie_cuda_qwen_graph_plan(const lie_qwen_model_weights *h,const lie_cuda_qwen_graph_options *o,lie_cuda_qwen_graph_sizes *out,lie_error *e) {
-    return plan(h,o,out,0,e);
+    return plan(h,o,out,0,0,e);
 }
-lie_status lie_cuda_qwen_graph_multi_plan(const lie_qwen_model_weights *h,const lie_cuda_qwen_graph_options *o,lie_cuda_qwen_graph_multi_sizes *out,lie_error *e) {
+lie_status lie_cuda_qwen_graph_multi_plan_reserved(const lie_qwen_model_weights *h,const lie_cuda_qwen_graph_options *o,uint32_t reserve,lie_cuda_qwen_graph_multi_sizes *out,lie_error *e) {
     if(!out)return bad(e,"Missing original multi Qwen graph size output");
-    lie_cuda_qwen_graph_multi_sizes z;TRY(plan(h,o,&z.graph,1,e));
+    lie_cuda_qwen_graph_multi_sizes z;TRY(plan(h,o,&z.graph,1,reserve,e));
     lie_qwen_graph_table_sizes tables;TRY(lie_qwen_graph_tables_plan(lie_qwen_model_weights_config(h),o,&tables,e));
     z.pinned_bytes=tables.pinned_bytes;*out=z;return LIE_OK;
+}
+lie_status lie_cuda_qwen_graph_multi_plan(const lie_qwen_model_weights *h,const lie_cuda_qwen_graph_options *o,lie_cuda_qwen_graph_multi_sizes *out,lie_error *e) {
+    return lie_cuda_qwen_graph_multi_plan_reserved(h,o,0,out,e);
 }

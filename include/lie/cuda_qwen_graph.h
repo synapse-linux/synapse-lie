@@ -31,6 +31,11 @@ lie_status lie_cuda_qwen_graph_plan(const lie_qwen_model_weights *,const lie_cud
  * layouts and legacy planner are unchanged. No CUDA access in this plan. */
 typedef struct { lie_cuda_qwen_graph_sizes graph;uint64_t pinned_bytes; } lie_cuda_qwen_graph_multi_sizes;
 lie_status lie_cuda_qwen_graph_multi_plan(const lie_qwen_model_weights *,const lie_cuda_qwen_graph_options *,lie_cuda_qwen_graph_multi_sizes *,lie_error *);
+/* Explicit physical cache reserve. options.capacity stays logical; cache
+ * loans and numerical strides use capacity + reserve_positions. begin checks
+ * both extents before a state hold or table mutation. Legacy reserve is zero. */
+lie_status lie_cuda_qwen_graph_multi_plan_reserved(const lie_qwen_model_weights *,const lie_cuda_qwen_graph_options *,uint32_t reserve_positions,lie_cuda_qwen_graph_multi_sizes *,lie_error *);
+lie_status lie_cuda_qwen_graph_multi_create_reserved(lie_cuda_qwen_weights *,const lie_cuda_qwen_graph_options *,uint32_t reserve_positions,uint64_t pinned_budget_bytes,lie_cuda_qwen_graph **,lie_error *);
 /* All text groups must be resident. Owns a weight-store pin until close.
  * Creator thread/device only. Eligible GB10 prompt models qualify HC once per
  * device on a temporary private preparation stream; no inference thread.

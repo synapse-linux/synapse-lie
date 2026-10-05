@@ -14,6 +14,8 @@ extern "C" {
  * Returning to prefill after decode is refused before numerical submission.
  * That transition requires original mixed-round/pending-fold integration. */
 lie_status lie_cuda_qwen_cycle_plan(const lie_qwen_mlx_config *,const lie_cuda_qwen_state_options *,lie_cuda_qwen_state_sizes *,lie_error *);
+lie_status lie_cuda_qwen_cycle_plan_reserved(const lie_qwen_mlx_config *,const lie_cuda_qwen_state_options *,uint32_t reserve_positions,lie_cuda_qwen_state_sizes *,lie_error *);
+lie_status lie_cuda_qwen_cycle_create_reserved(const lie_qwen_mlx_config *,const lie_cuda_qwen_state_options *,uint32_t reserve_positions,lie_cuda_qwen_state **,lie_error *);
 lie_status lie_cuda_qwen_cycle_create(const lie_qwen_mlx_config *,const lie_cuda_qwen_state_options *,lie_cuda_qwen_state **,lie_error *);
 /* ACTIVE matching ticket, once per window, before graph holds/submission.
  * selected=0 means legacy eager state; selected=1 means owned original path.

@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* CPU contracts only, no score calculation or model forward. */
 #include "lie/cuda_qsa.h"
+#include "lie/cuda_cache_extent.h"
 #include <assert.h>
 #include <stdio.h>
 int main(void) {
@@ -21,7 +22,7 @@ int main(void) {
     b=a;b.stream=NULL;assert(lie_cuda_qsa_select_validate(&b,&s,&e)==LIE_INVALID);
     b=a;b.context=32;assert(lie_cuda_qsa_select_layout(&b,&s,&e)==LIE_INVALID);
     b=a;b.context=b.capacity+1;assert(lie_cuda_qsa_select_layout(&b,&s,&e)==LIE_INVALID);
-    b=a;b.capacity=1048577;assert(lie_cuda_qsa_select_layout(&b,&s,&e)==LIE_INVALID);
+    b=a;b.capacity=LIE_CUDA_CACHE_PHYSICAL_MAX+1;assert(lie_cuda_qsa_select_layout(&b,&s,&e)==LIE_INVALID);
     b=a;b.ratio=0;assert(lie_cuda_qsa_select_layout(&b,&s,&e)==LIE_INVALID);
     b=a;b.budget=2047;assert(lie_cuda_qsa_select_layout(&b,&s,&e)==LIE_INVALID);
     b=a;b.rows=65536;assert(lie_cuda_qsa_select_layout(&b,&s,&e)==LIE_INVALID);

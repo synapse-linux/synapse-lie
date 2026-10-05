@@ -5,6 +5,7 @@
 #include "cuda_qwen_graph_internal.h"
 #include "cuda_qwen_cycle_internal.h"
 #include "lie/cuda_qwen_cycle.h"
+#include "lie/cuda_cache_extent.h"
 #include <cuda_runtime_api.h>
 #include <pthread.h>
 #include <stdio.h>
@@ -20,7 +21,7 @@ struct lie_cuda_qwen_graph {
     lie_cuda_qwen_state *state;lie_cuda_qwen_state_ticket ticket;lie_cuda_qwen_state_view view;
     uint32_t rows,mode,head_mode,layer,ple,embedded,flagbank,sealed,head_done,pending_active,original,linear;
     lie_cuda_hc_writeback_args pending;
-    uint32_t multi_enabled,multi_active,tables_queued,position;
+    uint32_t multi_enabled,multi_active,tables_queued,position,cache_capacity;
     lie_qwen_graph_table_sizes table_sizes;lie_qwen_graph_tables tables;
     void *table_pinned;lie_cuda_span table_ints,table_pointers;
 };
@@ -94,7 +95,7 @@ static lie_cuda_hc_prompt_profile prompt_profile(lie_cuda_qwen_graph *g,const li
     }
     return p;
 }
-static lie_status create(lie_cuda_qwen_weights *w,const lie_cuda_qwen_graph_options *o,uint32_t multi,uint64_t pinned_budget,
+static lie_status create(lie_cuda_qwen_weights *w,const lie_cuda_qwen_graph_options *o,uint32_t multi,uint32_t reserve,uint64_t pinned_budget,
     lie_cuda_qwen_graph **out,lie_error *e) {
     if(!o || !out || *out)return fail(e,LIE_INVALID,"Invalid Qwen graph destination");
     lie_cuda_qwen_weight_state status;lie_status r=lie_cuda_qwen_weights_snapshot(w,&status,e);if(r!=LIE_OK)return r;
@@ -102,7 +103,7 @@ static lie_status create(lie_cuda_qwen_weights *w,const lie_cuda_qwen_graph_opti
     const lie_qwen_model_weights *host=lie_cuda_qwen_weights_catalogue(w);lie_cuda_qwen_graph_sizes sizes;
     uint64_t pinned_bytes=0;
     if(multi) {
-        lie_cuda_qwen_graph_multi_sizes z;r=lie_cuda_qwen_graph_multi_plan(host,o,&z,e);if(r!=LIE_OK)return r;
+        lie_cuda_qwen_graph_multi_sizes z;r=lie_cuda_qwen_graph_multi_plan_reserved(host,o,reserve,&z,e);if(r!=LIE_OK)return r;
         sizes=z.graph;pinned_bytes=z.pinned_bytes;
     } else { r=lie_cuda_qwen_graph_plan(host,o,&sizes,e);if(r!=LIE_OK)return r; }
     if(sizes.device_bytes>o->device_budget_bytes)return fail(e,LIE_RESOURCE_LIMIT,"Qwen graph exceeds workspace budget");
@@ -112,6 +113,7 @@ static lie_status create(lie_cuda_qwen_weights *w,const lie_cuda_qwen_graph_opti
     g->owner=pthread_self();g->device=device;g->weights=w;g->host=host;g->c=lie_qwen_model_weights_config(host);g->options=*o;g->sizes=sizes;g->failed=1;*out=g;
     g->options.logits_rows=o->logits_rows?o->logits_rows:o->max_rows;
     g->multi_enabled=multi;
+    lie_cache_extent extent;r=lie_cache_extent_plan(o->capacity,reserve,0,4,&extent,e);if(r!=LIE_OK)return r;g->cache_capacity=extent.physical_positions;
     if(multi) { r=lie_qwen_graph_tables_plan(g->c,o,&g->table_sizes,e);if(r!=LIE_OK)return r; }
     r=lie_cuda_qwen_weights_pin(w,e);if(r!=LIE_OK)return r;g->pinned=1;
     r=lie_cuda_gdn_prepare(&g->gdn_launch,e);if(r!=LIE_OK)return r;r=lie_cuda_experts_prepare(&g->expert_launch,e);if(r!=LIE_OK)return r;
@@ -129,10 +131,13 @@ static lie_status create(lie_cuda_qwen_weights *w,const lie_cuda_qwen_graph_opti
     g->failed=0;return LIE_OK;
 }
 lie_status lie_cuda_qwen_graph_create(lie_cuda_qwen_weights *w,const lie_cuda_qwen_graph_options *o,lie_cuda_qwen_graph **out,lie_error *e) {
-    return create(w,o,0,0,out,e);
+    return create(w,o,0,0,0,out,e);
 }
 lie_status lie_cuda_qwen_graph_multi_create(lie_cuda_qwen_weights *w,const lie_cuda_qwen_graph_options *o,uint64_t pinned_budget,lie_cuda_qwen_graph **out,lie_error *e) {
-    return create(w,o,1,pinned_budget,out,e);
+    return create(w,o,1,0,pinned_budget,out,e);
+}
+lie_status lie_cuda_qwen_graph_multi_create_reserved(lie_cuda_qwen_weights *w,const lie_cuda_qwen_graph_options *o,uint32_t reserve,uint64_t pinned_budget,lie_cuda_qwen_graph **out,lie_error *e) {
+    return create(w,o,1,reserve,pinned_budget,out,e);
 }
 lie_status lie_cuda_qwen_graph_begin(lie_cuda_qwen_graph *g,lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,uint32_t mode,uint32_t head,lie_error *e) {
     lie_status r=check(g,0,e);if(r!=LIE_OK)return r;
@@ -142,9 +147,13 @@ lie_status lie_cuda_qwen_graph_begin(lie_cuda_qwen_graph *g,lie_cuda_qwen_state 
     if(head==LIE_QWEN_HEAD_ALL && status.rows>g->options.logits_rows)return fail(e,LIE_INVALID,"Qwen graph window exceeds logits capacity");
     const lie_qwen_mlx_config *c;const lie_cuda_qwen_state_options *o;r=lie_cuda_qwen_state_configuration(s,&c,&o,e);if(r!=LIE_OK)return r;
     if(!geometry(g->c,c) || o->capacity!=g->options.capacity || o->kv_bits!=g->options.kv_bits || o->rope_axes)return fail(e,LIE_INVALID,"Qwen graph and text state geometry differ");
+    uint32_t capacity;r=lie_cuda_qwen_state_cache_capacity(s,&capacity,e);if(r!=LIE_OK)return r;
+    if(capacity!=g->cache_capacity || status.position>o->capacity || status.rows>o->capacity-status.position)
+        return fail(e,LIE_INVALID,"Qwen graph and state cache extent differ");
     lie_cuda_qwen_state_view v;r=lie_cuda_qwen_state_borrow(s,&v,e);if(r!=LIE_OK)return r;
     if(g->multi_enabled && !mode && g->table_sizes.layers) {
-        r=lie_qwen_graph_tables_prepare(g->c,&g->options,&v,status.position,status.rows,&g->table_sizes,
+        lie_cuda_qwen_graph_options physical=g->options;physical.capacity=g->cache_capacity;
+        r=lie_qwen_graph_tables_prepare(g->c,&physical,&v,status.position,status.rows,&g->table_sizes,
             g->table_pinned,g->table_ints,g->table_pointers,&g->tables,e);if(r!=LIE_OK)return r;
     }
     uint32_t original=0;r=lie_cuda_qwen_cycle_begin(s,t,mode,&original,e);if(r!=LIE_OK)return r;
@@ -154,7 +163,7 @@ lie_status lie_cuda_qwen_graph_begin(lie_cuda_qwen_graph *g,lie_cuda_qwen_state 
     g->linear=0;g->layer=g->ple=g->embedded=g->flagbank=g->sealed=g->head_done=g->pending_active=0;g->pending=(lie_cuda_hc_writeback_args){0};return LIE_OK;
 }
 static lie_qwen_graph_build build(lie_cuda_qwen_graph *g,uint32_t position) {
-    return (lie_qwen_graph_build){.host=g->host,.c=g->c,.rows=g->rows,.mode=g->mode,.capacity=g->options.capacity,.context=position+g->rows,.bits=g->options.kv_bits,.stream=g->view.stream,
+    return (lie_qwen_graph_build){.host=g->host,.c=g->c,.rows=g->rows,.mode=g->mode,.capacity=g->cache_capacity,.context=position+g->rows,.bits=g->options.kv_bits,.stream=g->view.stream,
         .gdn_launch=g->gdn_launch,.expert_launch=g->expert_launch,.state=g->view,.deferred=1,.original=g->original,.multi=g->multi_active,.input=g->h[0],.output=g->h[0],.pss=g->pss,.upstream=g->flags[g->flagbank],.status=g->flags[1-g->flagbank],.logits=g->logits,
         .arena={g->working.data,0,g->working.bytes,0}};
 }
