@@ -1,5 +1,16 @@
 # C17 prefix state and RAM cache
 
+The [shared pending-row owner](PENDING-ROWS.md) retains accepted global prefixes
+by stable stream ID and flips original scratch parity only at the completed
+accepted frontier, including all-zero prefixes. Suppressed discard retains
+preceding rows; completed execution/discard consumes preceding folds; uncertain
+partial work poisons rather than rolls back or retries committed state.
+Metadata pins forbid close while the numerical boundary retains table loans.
+The boundary copies selected per-layer recurrent/convolution descriptors
+independently of scratch parity. This host ownership is now implemented and
+original Tables/keep metadata is qualified. Actual model/device state loans,
+uploads/events, acceptance commit and final pending numerical state remain open.
+
 The [original multi host packing](DGX-GDN-MULTI.md) emits per-layer selected
 committed-state pointers, preceding scratch-bank pending indices and exact
 accepted global prefixes. Its `1-cur` result is metadata, not a bank publication.

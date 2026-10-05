@@ -1,5 +1,13 @@
 # Experimental transitional execution ABI 2
 
+The additive [pending-row ABI1](PENDING-ROWS.md) has opaque shared-core and
+CUDA metadata owners, creator-thread tickets and copied/immutable HOST views.
+The generic owner has no model, platform, CUDA or HTTP type. The numerical
+boundary retains raw CUDA spans without exposing Torch/C++ objects. Existing
+executor, generation, graph/session and metrics layouts remain unchanged.
+Host fixtures and strict C17/C++17 header compilation pass; actual model
+selection, device table sealing/completion and end-to-end gates remain open.
+
 The additive [original multi IO/round/tables ABI1](DGX-GDN-MULTI.md) keeps raw
 CUDA spans/opaque streams in numerical contracts and real immutable HOST spans
 in metadata contracts. Complete front/tree/back descriptors are validated before

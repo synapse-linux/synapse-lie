@@ -1,5 +1,14 @@
 # synapse-lie — Local Inference Engine
 
+The [shared C17 accepted-row owner](docs/PENDING-ROWS.md) now retains stable
+stream prefixes and original scratch parity outside HTTP/model/device code.
+Its CUDA metadata boundary produces original Tables bytes with copied selected
+per-layer state loans. Five focused CTests pass in three compiler/sanitizer
+configurations;786 consecutive original/native host rounds match all48,071,528
+table/pointer bytes per GCC/Clang control. This implements metadata ownership,
+not actual CUDA model selection: device completion/commit integration and the
+complete model numerical/performance gates remain open.
+
 The [original GDN multi implementation](docs/DGX-GDN-MULTI.md) preserves the
 complete front/back namespace, C17 `front → tree → back` submission and original
 host tables/accepted-prefix metadata. Ten focused CTests pass in three compiler/

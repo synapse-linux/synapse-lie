@@ -1,5 +1,14 @@
 # Provenance and dependency boundaries
 
+The [shared pending-row owner](../docs/PENDING-ROWS.md) and stable-ID CUDA
+metadata boundary are independently specified first-party C17 MIT code. They
+call the existing separately attributed original Tables/keep translation,
+whose MIT/Apache notices remain unchanged. Their source-bound comparator
+executes unchanged original host ASTs/planner at the existing TensorFold pin,
+with NumPy only in the test boundary and no Torch/CUDA/model math. There is no
+new production dependency, copied numerical source or changed upstream artifact.
+Host metadata qualification does not select the owner in the model executor.
+
 The [original GDN multi preparation](../docs/DGX-GDN-MULTI.md) imports the whole
 `qwen4_exp/cuda/gdn_io.cu` numerical namespace and translates `gdn_multi.py`
 `Tables`/`keep` at17c73e189f5e6a5304cda7ea37f086f9c49b4788. Its numerical CUDA

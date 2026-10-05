@@ -1,5 +1,27 @@
 # Isolated OpenAI reactive API increment
 
+## Shared C17 pending owner and original Tables binding qualified on host — 2026-10-05
+
+The shared core now owns stable stream cohorts, completed accepted prefixes,
+original scratch parity and retained pending metadata independently of the model,
+device and HTTP. Cancellation alone cannot retire loans; suppressed discard
+preserves previous accepted rows, completed discarded execution consumes old
+folds, and partial/uncertain work poisons without rollback/replay. A separate
+C17 boundary copies selected per-layer state loans and packs retained original
+Tables bytes by stable ID. No per-round allocation, worker or CUDA operation
+is introduced; actual selected model pending ownership still requires integration.
+
+Five focused CTests pass in GCC Debug, Clang Release and ASan/UBSan; strict
+C17/C++17 public headers pass. Each GCC/Clang unchanged-original host control
+matches786 consecutive rounds/11,865,546 fields/48,071,528 complete table-pointer
+bytes, including696 accepted frontiers,48 suppressed/42 executed cancelled
+discards and696 invalid-accept controls. Larger host-row cases are not model
+contexts. The initial syntax failure and corrected host checks are retained;
+local LSan is disabled. No GPU run occurs, no upstream numerical library is
+changed and previous model evidence is not extended. Device table/scratch/event
+ownership, original commit/prefill transitions and complete model numerical/
+performance acceptance remain open. [Scope and receipt](PENDING-ROWS.md).
+
 ## DeepGEMM Spark eligibility rechecked — 2026-10-05
 
 Both public branch references remain at the assessed pins. All32 captured

@@ -1,0 +1,113 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_PENDING_ROWS_H
+#define LIE_PENDING_ROWS_H
+#include "lie/executor.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+#define LIE_PENDING_ROWS_ABI 1u
+typedef struct lie_pending_rows lie_pending_rows;
+typedef struct {
+    uint32_t max_streams, max_rows, layers;
+    size_t memory_budget_bytes;
+} lie_pending_rows_options;
+typedef struct { const lie_pending_rows *owner; uint64_t generation; } lie_pending_rows_ticket;
+typedef enum { LIE_PENDING_IDLE, LIE_PENDING_ACTIVE, LIE_PENDING_SEALED,
+               LIE_PENDING_READY, LIE_PENDING_FAILED } lie_pending_rows_phase;
+typedef enum {
+    /* Every layer completed with successful numerical validation. */
+    LIE_PENDING_EXECUTED,
+    /* Caller proved no numerical operand/state access in any layer. */
+    LIE_PENDING_SUPPRESSED,
+    /* Failed/uncertain numerical work, including partial in-place folds. */
+    LIE_PENDING_UNCERTAIN
+} lie_pending_rows_outcome;
+typedef struct { uint64_t id; uint32_t rows; } lie_pending_rows_input;
+typedef struct {
+    uint64_t id;
+    uint32_t rows, base, pending_base, pending_count;
+} lie_pending_rows_segment;
+typedef struct {
+    const lie_pending_rows_segment *segments;
+    uint32_t streams, rows, layers, current_parity, preceding_rows;
+} lie_pending_rows_view;
+typedef struct {
+    lie_pending_rows_phase phase;
+    uint64_t generation, accepted_rounds;
+    uint32_t registered_streams, pending_streams, streams, rows, layers_attempted;
+    uint32_t current_parity, cancelled, holds;
+    size_t storage_bytes;
+} lie_pending_rows_status;
+/* Shared C17 ownership for accepted prefix rows retained for next-round
+ * replay. Device/model/HTTP independent; no numerical arithmetic, worker,
+ * device event or wait. One bounded allocation at create, none per round.
+ * Creator-thread only, including snapshots/cancellation. Caller owns every
+ * state/scratch/table loan and proves actual device completion to complete.
+ * This gate is distinct from output credits/confirmed tokens in lie_round. */
+lie_status lie_pending_rows_plan(const lie_pending_rows_options *, size_t *, lie_error *);
+lie_status lie_pending_rows_create(const lie_pending_rows_options *, lie_pending_rows **, lie_error *);
+lie_status lie_pending_rows_snapshot(lie_pending_rows *, lie_pending_rows_status *, lie_error *);
+/* Copy immutable creation options. No borrowed model/backend types. Error
+ * storage for every operation is independent caller-owned memory. */
+lie_status lie_pending_rows_configuration(lie_pending_rows *, lie_pending_rows_options *, lie_error *);
+/* Backend descriptor/table owners pin this metadata allocation. A hold never
+ * authorizes early acceptance or numerical completion; release only after
+ * its own table/operand borrowers retire. Close refuses any outstanding hold. */
+lie_status lie_pending_rows_hold(lie_pending_rows *, lie_error *);
+lie_status lie_pending_rows_release(lie_pending_rows *, lie_error *);
+/* Stable nonzero stream IDs must remain attached to the same model state.
+ * Registration changes require IDLE. remove(discard_state=0) refuses pending
+ * rows. discard_state=1 explicitly abandons that entire retired context;
+ * caller must never read/reuse its pending numerical state afterwards. */
+lie_status lie_pending_rows_add(lie_pending_rows *, uint64_t, lie_error *);
+lie_status lie_pending_rows_remove(lie_pending_rows *, uint64_t, uint32_t discard_state, lie_error *);
+/* Validate the entire cohort before mutation. Every registered stream with
+ * pending rows must appear, or begin returns RESOURCE_LIMIT: two scratch banks
+ * cannot preserve an omitted stream's old operands indefinitely. The backend
+ * must first complete its replay, or explicitly abandon its retired context;
+ * never erase its accepted rows to admit peers. Rows are nonempty contiguous
+ * chains and total <= max_rows. Input may not overlap owned storage/outputs.
+ * Generation never wraps. A successful begin pins the immutable cohort until
+ * completed acceptance/discard; all refusal outputs remain unchanged. */
+lie_status lie_pending_rows_begin(lie_pending_rows *, const lie_pending_rows_input *,
+                                  uint32_t, lie_pending_rows_ticket *, lie_error *);
+/* Immutable loan through accept/discard/close. pending_base+[0,count) indexes
+ * the PRECEDING bank; current rows use base+[0,rows). Selected recurrent-bank
+ * pointers stay with each model state, independently of scratch parity. */
+lie_status lie_pending_rows_borrow(lie_pending_rows *, lie_pending_rows_ticket,
+                                   lie_pending_rows_view *, lie_error *);
+/* Call immediately before submitting a validated numerical layer. Strict
+ * order 0..layers-1; attempted includes possible partial enqueue failures.
+ * Cancellation refuses future layer attempts but cannot retire old work. */
+lie_status lie_pending_rows_attempt(lie_pending_rows *, lie_pending_rows_ticket, uint32_t, lie_error *);
+lie_status lie_pending_rows_cancel(lie_pending_rows *, lie_pending_rows_ticket, lie_error *);
+/* Seal only after future submission has stopped and actual backend completion
+ * has been recorded. Partial/cancelled rounds may seal. No bank publication. */
+lie_status lie_pending_rows_seal(lie_pending_rows *, lie_pending_rows_ticket, lie_error *);
+/* Caller must first observe completion/drain of ALL submitted work/consumers.
+ * EXECUTED requires every layer attempted and successful final validation,
+ * including preceding accepted folds and the model commit frontier. SUPPRESSED
+ * requires proof of no numerical reads/writes; it retains all preceding rows.
+ * UNCERTAIN poisons the owner without deleting pending metadata. No rollback
+ * or automatic replay of partially modified committed states is implied. */
+lie_status lie_pending_rows_complete(lie_pending_rows *, lie_pending_rows_ticket,
+                                     uint32_t outcome, lie_error *);
+/* READY/EXECUTED only, not cancelled. Kept counts are immutable HOST I32 in
+ * cohort order, in [0,segment.rows]. Full validation precedes mutation. This
+ * mirrors original keep: prefix indices are global base+[0,kept), scratch
+ * parity flips 1-cur even when every count is zero. No device state mutation.
+ * Caller completes convolution/KV/history acceptance at the same frontier.
+ * Refusals preserve counts, owner metadata and output loans. */
+lie_status lie_pending_rows_accept(lie_pending_rows *, lie_pending_rows_ticket,
+                                   const int32_t *, uint32_t, lie_error *);
+/* READY only. EXECUTED clears preceding rows whose folds completed; SUPPRESSED
+ * retains them. Never accepts current rows or flips parity. Cancellation by
+ * itself does not permit this operation before device completion. */
+lie_status lie_pending_rows_discard(lie_pending_rows *, lie_pending_rows_ticket, lie_error *);
+/* IDLE or completed/drained FAILED only, external borrowers quiescent. No
+ * implicit device drain, cancellation, state discard or forced retirement. */
+lie_status lie_pending_rows_close(lie_pending_rows **, lie_error *);
+#ifdef __cplusplus
+}
+#endif
+#endif

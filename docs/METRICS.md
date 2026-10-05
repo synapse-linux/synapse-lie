@@ -1,5 +1,14 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The [shared pending-row owner](PENDING-ROWS.md) exposes bounded owner snapshots:
+phase, generation, accepted rounds, registered/pending streams, current cohort
+rows, attempted layers, scratch parity, cancellation, holds and metadata bytes.
+These are lifetime/admission counts; all-zero acceptance still counts one round.
+No production metric layout or PP/TG measurement changes. Its786-round/
+11,865,546-field/48,071,528-byte controls compare HOST metadata, not served tokens
+or complete-model contexts. Larger metadata capacities do not establish GPU
+fit/context quality. No additional inference thread or reactive speedup is claimed.
+
 The [original multi implementation](DGX-GDN-MULTI.md) adds no production metric,
 thread, host wait or HTTP dependency.32 round geometries/48 refusals,46 table
 refusals and506 unchanged-original host cases are CPU contract/source evidence.

@@ -1,0 +1,816 @@
+{
+  "schema": 1,
+  "scope": "Shared C17 pending ownership and numerical-boundary HOST tables; no GPU/model qualification",
+  "gpu_run": false,
+  "remote_action": false,
+  "selected_model_changed": false,
+  "numerical_library_changed": false,
+  "complete_conversion": false,
+  "performance_measured": false,
+  "production_thread_added": false,
+  "original_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "source_sha256": {
+    "include/lie/pending_rows.h": "5b3eaf5044ff43dd601287ed643e5699897689e0b407a24e10d84055fe9f766a",
+    "src/pending_rows.c": "01a758fe58b6a2ed6ed0f90ec7eb142452d50713682252b21b407cb290ba3b10",
+    "include/lie/cuda_gdn_pending.h": "3c190908d69dd03db9c7c041376b7a4a3662321e9ede368d87caca6de534f7b8",
+    "src/cuda_gdn_pending.c": "a7623b4c73d6769233dd35221c7bf373750a2329d7ed06f62e5364de24fbdfc9",
+    "src/cuda_gdn_tables.c": "1ac12ea1c61f11d3d7474f79a5d1074497d502ac570601bca75751e0188852d7",
+    "tests/test_pending_rows.c": "f5ebb58eb7bcd6b932224b05cebf6fbd1883a2ed37bba7e93abdc508429d5a18",
+    "tests/test_gdn_pending.c": "360dc87ca0a1a385c422247c21b03c2a855e43382564f1b12e6a1dc9e49ccb45",
+    "tools/tensorfold-v061/check-pending-owner.py": "1711f460604c8a367f442f77019861520ed7c67cb26c176eda483d753ac8cbb2",
+    "tools/tensorfold-v061/check-gdn-tables.py": "c3ceecffdc2946291a94287268b17948a3784ed1aa193462c753c04dbf6a84de",
+    "CMakeLists.txt": "956d5d5c777570e77768527416510ddadc3473b738fe8b67dd359478839a6206"
+  },
+  "host": {
+    "scope": "CPU metadata/lifetimes; no GPU/model or performance proof",
+    "started_ns": 1791173671689295603,
+    "source_sha256": {
+      "CMakeLists.txt": "956d5d5c777570e77768527416510ddadc3473b738fe8b67dd359478839a6206",
+      "include/lie/pending_rows.h": "5b3eaf5044ff43dd601287ed643e5699897689e0b407a24e10d84055fe9f766a",
+      "src/pending_rows.c": "01a758fe58b6a2ed6ed0f90ec7eb142452d50713682252b21b407cb290ba3b10",
+      "tests/test_pending_rows.c": "f5ebb58eb7bcd6b932224b05cebf6fbd1883a2ed37bba7e93abdc508429d5a18",
+      "include/lie/cuda_gdn_pending.h": "3c190908d69dd03db9c7c041376b7a4a3662321e9ede368d87caca6de534f7b8",
+      "src/cuda_gdn_pending.c": "a7623b4c73d6769233dd35221c7bf373750a2329d7ed06f62e5364de24fbdfc9",
+      "tests/test_gdn_pending.c": "360dc87ca0a1a385c422247c21b03c2a855e43382564f1b12e6a1dc9e49ccb45"
+    },
+    "profiles": [
+      {
+        "profile": "gcc-debug",
+        "commands": [
+          {
+            "label": "configure",
+            "argv": [
+              "cmake",
+              "-S",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+              "-B",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/pending-owner-gcc-debug",
+              "-DLIE_CORE_ONLY=ON",
+              "-DBUILD_TESTING=ON",
+              "-DCMAKE_BUILD_TYPE=Debug",
+              "-DCMAKE_C_COMPILER=cc",
+              "-DLIE_SANITIZERS=OFF"
+            ],
+            "exit_code": 0
+          },
+          {
+            "label": "build",
+            "argv": [
+              "cmake",
+              "--build",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/pending-owner-gcc-debug",
+              "--parallel",
+              "4",
+              "--target",
+              "test-pending-rows",
+              "test-gdn-pending",
+              "test-round",
+              "test-gdn-io-round",
+              "test-gdn-tables",
+              "lie_core"
+            ],
+            "exit_code": 0
+          },
+          {
+            "label": "ctest",
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/pending-owner-gcc-debug",
+              "--output-on-failure",
+              "--output-junit",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/pending-owner-host-r3/gcc-debug-ctest.xml",
+              "-R",
+              "^(pending-rows-owner-cpu|gdn-pending-owner-cpu|reactive-round-cpu|gdn-io-round-contract-cpu|gdn-tables-contract-cpu)$"
+            ],
+            "exit_code": 0
+          }
+        ],
+        "exit_code": 0,
+        "tests": [
+          "gdn-io-round-contract-cpu",
+          "gdn-pending-owner-cpu",
+          "gdn-tables-contract-cpu",
+          "pending-rows-owner-cpu",
+          "reactive-round-cpu"
+        ],
+        "sanitizers": false,
+        "lsan": false,
+        "executables": {
+          "test-pending-rows": "a691da5b4ba84f6a52b2f3a8c98464803543bf87ab49ce20dd0ad040099f0961",
+          "test-gdn-pending": "d556c1b95201a26e54c2daeb6a4fa7f3b74e8c799ebd2bfc67157c39a8d741bf",
+          "test-round": "961160da6e15ea3bbefbaa74d33ea0e7c397e680a499a4209e1eb5ac1a03fc92",
+          "test-gdn-io-round": "d51b80387b7852d357f2657e0fc6ade7ead273d79f879e433afede3b40dfb2fd",
+          "test-gdn-tables": "4f93ba80147f089b7636bb31140b661020672717a59310ab0eeeb655dfe1aafb"
+        }
+      },
+      {
+        "profile": "clang-release",
+        "commands": [
+          {
+            "label": "configure",
+            "argv": [
+              "cmake",
+              "-S",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+              "-B",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/pending-owner-clang-release",
+              "-DLIE_CORE_ONLY=ON",
+              "-DBUILD_TESTING=ON",
+              "-DCMAKE_BUILD_TYPE=Release",
+              "-DCMAKE_C_COMPILER=clang",
+              "-DLIE_SANITIZERS=OFF"
+            ],
+            "exit_code": 0
+          },
+          {
+            "label": "build",
+            "argv": [
+              "cmake",
+              "--build",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/pending-owner-clang-release",
+              "--parallel",
+              "4",
+              "--target",
+              "test-pending-rows",
+              "test-gdn-pending",
+              "test-round",
+              "test-gdn-io-round",
+              "test-gdn-tables",
+              "lie_core"
+            ],
+            "exit_code": 0
+          },
+          {
+            "label": "ctest",
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/pending-owner-clang-release",
+              "--output-on-failure",
+              "--output-junit",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/pending-owner-host-r3/clang-release-ctest.xml",
+              "-R",
+              "^(pending-rows-owner-cpu|gdn-pending-owner-cpu|reactive-round-cpu|gdn-io-round-contract-cpu|gdn-tables-contract-cpu)$"
+            ],
+            "exit_code": 0
+          }
+        ],
+        "exit_code": 0,
+        "tests": [
+          "gdn-io-round-contract-cpu",
+          "gdn-pending-owner-cpu",
+          "gdn-tables-contract-cpu",
+          "pending-rows-owner-cpu",
+          "reactive-round-cpu"
+        ],
+        "sanitizers": false,
+        "lsan": false,
+        "executables": {
+          "test-pending-rows": "b118624b417e914fb293efef30e8ce96ba8596e0e745e9605bbe17279f4d8c45",
+          "test-gdn-pending": "3dea8026bba53b87697151005a67389f14aeb77262b06957f0c4df4ab09a3019",
+          "test-round": "ffd8bb235f3b83e99cad36be0fd8a9aade09ddca26d33f544e147153017955be",
+          "test-gdn-io-round": "a2aa5866b399629a2fb200956ad69b4224145ff4fb1efbfeeeefad704ae5133a",
+          "test-gdn-tables": "14ad2750058eab8ec3a3459f2c1d5e3749bd7a69b96e102050fb2ab61d757228"
+        }
+      },
+      {
+        "profile": "asan-ubsan",
+        "commands": [
+          {
+            "label": "configure",
+            "argv": [
+              "cmake",
+              "-S",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+              "-B",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/pending-owner-asan-ubsan",
+              "-DLIE_CORE_ONLY=ON",
+              "-DBUILD_TESTING=ON",
+              "-DCMAKE_BUILD_TYPE=Debug",
+              "-DCMAKE_C_COMPILER=cc",
+              "-DLIE_SANITIZERS=ON"
+            ],
+            "exit_code": 0
+          },
+          {
+            "label": "build",
+            "argv": [
+              "cmake",
+              "--build",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/pending-owner-asan-ubsan",
+              "--parallel",
+              "4",
+              "--target",
+              "test-pending-rows",
+              "test-gdn-pending",
+              "test-round",
+              "test-gdn-io-round",
+              "test-gdn-tables",
+              "lie_core"
+            ],
+            "exit_code": 0
+          },
+          {
+            "label": "ctest",
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/pending-owner-asan-ubsan",
+              "--output-on-failure",
+              "--output-junit",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/pending-owner-host-r3/asan-ubsan-ctest.xml",
+              "-R",
+              "^(pending-rows-owner-cpu|gdn-pending-owner-cpu|reactive-round-cpu|gdn-io-round-contract-cpu|gdn-tables-contract-cpu)$"
+            ],
+            "exit_code": 0
+          }
+        ],
+        "exit_code": 0,
+        "tests": [
+          "gdn-io-round-contract-cpu",
+          "gdn-pending-owner-cpu",
+          "gdn-tables-contract-cpu",
+          "pending-rows-owner-cpu",
+          "reactive-round-cpu"
+        ],
+        "sanitizers": true,
+        "lsan": false,
+        "executables": {
+          "test-pending-rows": "670527c5c492e9546b53b1d9afc62f13dab91f8732302f3f552458dc86bbb0d5",
+          "test-gdn-pending": "06d5855b2318d1d26bc69f1efe4de97a09959a4f14b80ff66b218c72d3b8dc3f",
+          "test-round": "2a0868657463147bfcbfd18cbb6af229c8e0eb1722ad74ebb987657bba0df4d9",
+          "test-gdn-io-round": "7a9bd268e121311a2d85116937824c4426b39f141ad820528871bf7864e74972",
+          "test-gdn-tables": "5e9f34ad8385e15389b1008be5427504b7953567ea0eab54bd4a8d5eae0dfeec"
+        }
+      }
+    ],
+    "source_unchanged": true,
+    "exit_code": 0,
+    "ended_ns": 1791173672422692104
+  },
+  "original_comparison": {
+    "scope": "CPU original Tables/keep and C17 pending metadata only; no GPU/model/performance proof",
+    "started_ns": 1791173671716873042,
+    "exit_code": 0,
+    "commands": [
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-shared",
+          "-fPIC",
+          "-pthread",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/include",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/src/pending_rows.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/src/cuda_gdn_pending.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/src/cuda_gdn_tables.c",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/pending-owner-original-r2/gcc-pending.so"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "clang",
+          "-std=c17",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-shared",
+          "-fPIC",
+          "-pthread",
+          "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/include",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/src/pending_rows.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/src/cuda_gdn_pending.c",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/src/cuda_gdn_tables.c",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/pending-owner-original-r2/clang-pending.so"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "errors": [],
+    "controls": {
+      "gcc": {
+        "sequences": [
+          {
+            "nv": 24,
+            "layers": 1,
+            "streams": 1,
+            "capacity": 2048,
+            "rounds": 128,
+            "fields": 58535,
+            "bytes": 235164,
+            "sha256": "d99b56f6e32f73f48e723e982cb0f3a98f02bf8e159474396f5bcdeece12d452",
+            "scenarios": {
+              "accepted": 113,
+              "suppressed": 8,
+              "executed_discard": 7,
+              "invalid_accept": 113
+            }
+          },
+          {
+            "nv": 24,
+            "layers": 2,
+            "streams": 3,
+            "capacity": 2048,
+            "rounds": 128,
+            "fields": 195292,
+            "bytes": 787312,
+            "sha256": "40cd7e510a819e26092caa94818eb86d71836d019e10d8f6bec5e4aa1375d833",
+            "scenarios": {
+              "accepted": 113,
+              "suppressed": 8,
+              "executed_discard": 7,
+              "invalid_accept": 113
+            }
+          },
+          {
+            "nv": 24,
+            "layers": 36,
+            "streams": 8,
+            "capacity": 2048,
+            "rounds": 128,
+            "fields": 618968,
+            "bytes": 2770784,
+            "sha256": "e647a068878a78bdf9f1c6b3a8b69e8a6e37d0de156fa8da14315a46fd0396fb",
+            "scenarios": {
+              "accepted": 113,
+              "suppressed": 8,
+              "executed_discard": 7,
+              "invalid_accept": 113
+            }
+          },
+          {
+            "nv": 24,
+            "layers": 36,
+            "streams": 1,
+            "capacity": 8192,
+            "rounds": 3,
+            "fields": 205027,
+            "bytes": 820972,
+            "sha256": "bb42a63afbd0ea57ec3a2fb44b6685d6a200c9a403d44fcb51aadd4b03ce7581",
+            "scenarios": {
+              "accepted": 3,
+              "suppressed": 0,
+              "executed_discard": 0,
+              "invalid_accept": 3
+            }
+          },
+          {
+            "nv": 24,
+            "layers": 36,
+            "streams": 1,
+            "capacity": 65536,
+            "rounds": 3,
+            "fields": 1638627,
+            "bytes": 6555372,
+            "sha256": "1b016b9adbf96ecb57ca36b5fb7585ff4917cc106e0a73930454615746f9bf44",
+            "scenarios": {
+              "accepted": 3,
+              "suppressed": 0,
+              "executed_discard": 0,
+              "invalid_accept": 3
+            }
+          },
+          {
+            "nv": 24,
+            "layers": 36,
+            "streams": 1,
+            "capacity": 131072,
+            "rounds": 3,
+            "fields": 3277027,
+            "bytes": 13108972,
+            "sha256": "718f165bec272de8f5f89e1b201db0a361ff6e745b678d7c4836c8151a330d2e",
+            "scenarios": {
+              "accepted": 3,
+              "suppressed": 0,
+              "executed_discard": 0,
+              "invalid_accept": 3
+            }
+          },
+          {
+            "nv": 48,
+            "layers": 1,
+            "streams": 1,
+            "capacity": 2048,
+            "rounds": 128,
+            "fields": 53357,
+            "bytes": 214452,
+            "sha256": "f8b3ca8b723d0d5750062eae9890dd9340e7651baedea77a8f52fc8df4669787",
+            "scenarios": {
+              "accepted": 113,
+              "suppressed": 8,
+              "executed_discard": 7,
+              "invalid_accept": 113
+            }
+          },
+          {
+            "nv": 48,
+            "layers": 2,
+            "streams": 3,
+            "capacity": 2048,
+            "rounds": 128,
+            "fields": 186688,
+            "bytes": 752896,
+            "sha256": "5b187aea737a3e095b0848e35139927a15e036a0512d04efba952e9f8947d7c9",
+            "scenarios": {
+              "accepted": 113,
+              "suppressed": 8,
+              "executed_discard": 7,
+              "invalid_accept": 113
+            }
+          },
+          {
+            "nv": 48,
+            "layers": 36,
+            "streams": 8,
+            "capacity": 2048,
+            "rounds": 128,
+            "fields": 511344,
+            "bytes": 2340288,
+            "sha256": "bca3105b3e6bc25d5ddfb5a89bec912240ab0f6318706f87be4e9b20fe3cf376",
+            "scenarios": {
+              "accepted": 113,
+              "suppressed": 8,
+              "executed_discard": 7,
+              "invalid_accept": 113
+            }
+          },
+          {
+            "nv": 48,
+            "layers": 36,
+            "streams": 1,
+            "capacity": 8192,
+            "rounds": 3,
+            "fields": 205027,
+            "bytes": 820972,
+            "sha256": "8a2ef93bc2e0edbf5765089d9f210e486ffe494d0a3c10a8b91ee14861193f24",
+            "scenarios": {
+              "accepted": 3,
+              "suppressed": 0,
+              "executed_discard": 0,
+              "invalid_accept": 3
+            }
+          },
+          {
+            "nv": 48,
+            "layers": 36,
+            "streams": 1,
+            "capacity": 65536,
+            "rounds": 3,
+            "fields": 1638627,
+            "bytes": 6555372,
+            "sha256": "f524cadc19261c20f9d896e8fdae2a91304ccaac2513dba216594016a2ffe6e5",
+            "scenarios": {
+              "accepted": 3,
+              "suppressed": 0,
+              "executed_discard": 0,
+              "invalid_accept": 3
+            }
+          },
+          {
+            "nv": 48,
+            "layers": 36,
+            "streams": 1,
+            "capacity": 131072,
+            "rounds": 3,
+            "fields": 3277027,
+            "bytes": 13108972,
+            "sha256": "be090d64299677af93914e8efe648d07e1cd3893d6b8995bdb45aae51a400d99",
+            "scenarios": {
+              "accepted": 3,
+              "suppressed": 0,
+              "executed_discard": 0,
+              "invalid_accept": 3
+            }
+          }
+        ],
+        "rounds": 786,
+        "exact_fields": 11865546,
+        "exact_bytes": 48071528,
+        "library_sha256": "13385aebcf0b8149115c2ef6ff7026e66f39ee9d3245808282dc1901336243ad"
+      },
+      "clang": {
+        "sequences": [
+          {
+            "nv": 24,
+            "layers": 1,
+            "streams": 1,
+            "capacity": 2048,
+            "rounds": 128,
+            "fields": 58535,
+            "bytes": 235164,
+            "sha256": "d99b56f6e32f73f48e723e982cb0f3a98f02bf8e159474396f5bcdeece12d452",
+            "scenarios": {
+              "accepted": 113,
+              "suppressed": 8,
+              "executed_discard": 7,
+              "invalid_accept": 113
+            }
+          },
+          {
+            "nv": 24,
+            "layers": 2,
+            "streams": 3,
+            "capacity": 2048,
+            "rounds": 128,
+            "fields": 195292,
+            "bytes": 787312,
+            "sha256": "40cd7e510a819e26092caa94818eb86d71836d019e10d8f6bec5e4aa1375d833",
+            "scenarios": {
+              "accepted": 113,
+              "suppressed": 8,
+              "executed_discard": 7,
+              "invalid_accept": 113
+            }
+          },
+          {
+            "nv": 24,
+            "layers": 36,
+            "streams": 8,
+            "capacity": 2048,
+            "rounds": 128,
+            "fields": 618968,
+            "bytes": 2770784,
+            "sha256": "e647a068878a78bdf9f1c6b3a8b69e8a6e37d0de156fa8da14315a46fd0396fb",
+            "scenarios": {
+              "accepted": 113,
+              "suppressed": 8,
+              "executed_discard": 7,
+              "invalid_accept": 113
+            }
+          },
+          {
+            "nv": 24,
+            "layers": 36,
+            "streams": 1,
+            "capacity": 8192,
+            "rounds": 3,
+            "fields": 205027,
+            "bytes": 820972,
+            "sha256": "bb42a63afbd0ea57ec3a2fb44b6685d6a200c9a403d44fcb51aadd4b03ce7581",
+            "scenarios": {
+              "accepted": 3,
+              "suppressed": 0,
+              "executed_discard": 0,
+              "invalid_accept": 3
+            }
+          },
+          {
+            "nv": 24,
+            "layers": 36,
+            "streams": 1,
+            "capacity": 65536,
+            "rounds": 3,
+            "fields": 1638627,
+            "bytes": 6555372,
+            "sha256": "1b016b9adbf96ecb57ca36b5fb7585ff4917cc106e0a73930454615746f9bf44",
+            "scenarios": {
+              "accepted": 3,
+              "suppressed": 0,
+              "executed_discard": 0,
+              "invalid_accept": 3
+            }
+          },
+          {
+            "nv": 24,
+            "layers": 36,
+            "streams": 1,
+            "capacity": 131072,
+            "rounds": 3,
+            "fields": 3277027,
+            "bytes": 13108972,
+            "sha256": "718f165bec272de8f5f89e1b201db0a361ff6e745b678d7c4836c8151a330d2e",
+            "scenarios": {
+              "accepted": 3,
+              "suppressed": 0,
+              "executed_discard": 0,
+              "invalid_accept": 3
+            }
+          },
+          {
+            "nv": 48,
+            "layers": 1,
+            "streams": 1,
+            "capacity": 2048,
+            "rounds": 128,
+            "fields": 53357,
+            "bytes": 214452,
+            "sha256": "f8b3ca8b723d0d5750062eae9890dd9340e7651baedea77a8f52fc8df4669787",
+            "scenarios": {
+              "accepted": 113,
+              "suppressed": 8,
+              "executed_discard": 7,
+              "invalid_accept": 113
+            }
+          },
+          {
+            "nv": 48,
+            "layers": 2,
+            "streams": 3,
+            "capacity": 2048,
+            "rounds": 128,
+            "fields": 186688,
+            "bytes": 752896,
+            "sha256": "5b187aea737a3e095b0848e35139927a15e036a0512d04efba952e9f8947d7c9",
+            "scenarios": {
+              "accepted": 113,
+              "suppressed": 8,
+              "executed_discard": 7,
+              "invalid_accept": 113
+            }
+          },
+          {
+            "nv": 48,
+            "layers": 36,
+            "streams": 8,
+            "capacity": 2048,
+            "rounds": 128,
+            "fields": 511344,
+            "bytes": 2340288,
+            "sha256": "bca3105b3e6bc25d5ddfb5a89bec912240ab0f6318706f87be4e9b20fe3cf376",
+            "scenarios": {
+              "accepted": 113,
+              "suppressed": 8,
+              "executed_discard": 7,
+              "invalid_accept": 113
+            }
+          },
+          {
+            "nv": 48,
+            "layers": 36,
+            "streams": 1,
+            "capacity": 8192,
+            "rounds": 3,
+            "fields": 205027,
+            "bytes": 820972,
+            "sha256": "8a2ef93bc2e0edbf5765089d9f210e486ffe494d0a3c10a8b91ee14861193f24",
+            "scenarios": {
+              "accepted": 3,
+              "suppressed": 0,
+              "executed_discard": 0,
+              "invalid_accept": 3
+            }
+          },
+          {
+            "nv": 48,
+            "layers": 36,
+            "streams": 1,
+            "capacity": 65536,
+            "rounds": 3,
+            "fields": 1638627,
+            "bytes": 6555372,
+            "sha256": "f524cadc19261c20f9d896e8fdae2a91304ccaac2513dba216594016a2ffe6e5",
+            "scenarios": {
+              "accepted": 3,
+              "suppressed": 0,
+              "executed_discard": 0,
+              "invalid_accept": 3
+            }
+          },
+          {
+            "nv": 48,
+            "layers": 36,
+            "streams": 1,
+            "capacity": 131072,
+            "rounds": 3,
+            "fields": 3277027,
+            "bytes": 13108972,
+            "sha256": "be090d64299677af93914e8efe648d07e1cd3893d6b8995bdb45aae51a400d99",
+            "scenarios": {
+              "accepted": 3,
+              "suppressed": 0,
+              "executed_discard": 0,
+              "invalid_accept": 3
+            }
+          }
+        ],
+        "rounds": 786,
+        "exact_fields": 11865546,
+        "exact_bytes": 48071528,
+        "library_sha256": "3f8e88fc6bd507a87921a982b45a7c20972e7740f492a527b087eb4fa57b3422"
+      }
+    },
+    "original_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+    "original_source_sha256": {
+      "src/tensorfold/families/qwen4_exp/cuda/gdn_multi.py": "8f9721bf2510b312c475d107637e0ee3fba427205d305947a6031700367e90d4",
+      "src/tensorfold/cuda/kernels/gdn.py": "84c8cebbadd11fc676ab15757d345ec7db150033e958a37ca2e3db62457264bf"
+    },
+    "numpy_version": "2.5.3",
+    "source_sha256": {
+      "include/lie/pending_rows.h": "5b3eaf5044ff43dd601287ed643e5699897689e0b407a24e10d84055fe9f766a",
+      "src/pending_rows.c": "01a758fe58b6a2ed6ed0f90ec7eb142452d50713682252b21b407cb290ba3b10",
+      "include/lie/cuda_gdn_pending.h": "3c190908d69dd03db9c7c041376b7a4a3662321e9ede368d87caca6de534f7b8",
+      "src/cuda_gdn_pending.c": "a7623b4c73d6769233dd35221c7bf373750a2329d7ed06f62e5364de24fbdfc9",
+      "src/cuda_gdn_tables.c": "1ac12ea1c61f11d3d7474f79a5d1074497d502ac570601bca75751e0188852d7",
+      "tests/test_pending_rows.c": "f5ebb58eb7bcd6b932224b05cebf6fbd1883a2ed37bba7e93abdc508429d5a18",
+      "tests/test_gdn_pending.c": "360dc87ca0a1a385c422247c21b03c2a855e43382564f1b12e6a1dc9e49ccb45",
+      "tools/tensorfold-v061/check-pending-owner.py": "1711f460604c8a367f442f77019861520ed7c67cb26c176eda483d753ac8cbb2",
+      "tools/tensorfold-v061/check-gdn-tables.py": "c3ceecffdc2946291a94287268b17948a3784ed1aa193462c753c04dbf6a84de",
+      "CMakeLists.txt": "956d5d5c777570e77768527416510ddadc3473b738fe8b67dd359478839a6206"
+    },
+    "ended_ns": 1791173678411948280
+  },
+  "headers": {
+    "scope": "Public C17/C++17 header syntax only",
+    "commands": [
+      {
+        "argv": [
+          "cc",
+          "-std=c17",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-Iinclude",
+          "-x",
+          "c",
+          "-fsyntax-only",
+          "-"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "clang",
+          "-std=c17",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-Iinclude",
+          "-x",
+          "c",
+          "-fsyntax-only",
+          "-"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "c++",
+          "-std=c++17",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-Iinclude",
+          "-x",
+          "c++",
+          "-fsyntax-only",
+          "-"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "exit_code": 0
+  },
+  "source_receipts": [
+    {
+      "path": "evidence/pending-owner-host-r3/result.json",
+      "sha256": "e6253909fea9004a9370e38f3050d752feee25993002f2381270396d71b710c8"
+    },
+    {
+      "path": "evidence/pending-owner-original-r2/result.json",
+      "sha256": "2bfe1d4cf81b38e67cdbd7af1a529d59a7bcef21c292ef001e1c393196304f31"
+    },
+    {
+      "path": "evidence/pending-owner-public-header-r1/result.json",
+      "sha256": "94513e21a5d806fbe003b8a2790729b446ad7e29dcaa0e60f625d8d64416f511"
+    }
+  ],
+  "fixture_output": {
+    "reactive-round-cpu": "Shared C17 confirmed-window demand, capacity, empty steps, ownership and retirement PASS (CPU fixtures only)\n",
+    "pending-rows-owner-cpu": "CPU pending rows: stable cohorts, guarded discard, prefix parity, partial-fold poison and 26 refusal-preserving checks; no inference\n",
+    "gdn-pending-owner-cpu": "CPU GDN pending bridge: two geometries, retained stable-ID/prefix tables, selected layer pointers and 16 unchanged-output refusals; no inference\n",
+    "gdn-io-round-contract-cpu": "CPU GDN IO/round contracts: 32 geometries, 48 refusals; no model inference\n",
+    "gdn-tables-contract-cpu": "CPU GDN tables/keep: original chain layout, padding and 46 refusals; no inference\n"
+  },
+  "preceding_checks": {
+    "initial_syntax_failure_exit_code": 1,
+    "failure_record": "evidence/pending-owner-host-r1/result.json",
+    "original_r1_exit_code": 0,
+    "host_r1_exit_code": 0,
+    "host_r2_exit_code": 0,
+    "final_refresh_reason": "Additive ABI1 header declaration after first checks; fresh final source-bound host/original controls pass"
+  },
+  "remaining": [
+    "Selected model device table/scratch/event ownership",
+    "Original convolution/PLE/KV/history acceptance commit",
+    "Per-layer recurrent selection through prefill/decode transitions",
+    "Multi-round GPU cancellation/drain",
+    "Complete model state/logit equality including last original pending state",
+    "Attention multi/tree and batching/context growth",
+    "Remaining original execution path and full-model performance/context/quality/concurrency gates"
+  ],
+  "exit_code": 0
+}

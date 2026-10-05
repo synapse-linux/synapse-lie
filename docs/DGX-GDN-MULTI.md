@@ -9,6 +9,12 @@ and complete original/native GPU operator bytes pass. It is not selected by the
 current model executor. Full multi-round ownership and the complete model/
 performance comparison remain required.
 
+The subsequent [shared pending-row owner](PENDING-ROWS.md) now implements
+stable accepted-prefix/parity ownership and retained C17 Tables binding.
+Original786-round HOST comparisons pass; that component has not yet been
+selected by the actual CUDA model or qualified with model/device completion.
+The numerical GPU evidence below retains its original source/runtime scope.
+
 ## Complete source fidelity
 
 All upstream identities are from TensorFold
