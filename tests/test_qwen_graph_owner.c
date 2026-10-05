@@ -211,6 +211,18 @@ int main(void) {
     qwen_model_fixture f;qwen_model_fixture_create(&f);lie_weight_index *idx=NULL;lie_qwen_model_weights *host=NULL;
     ok(lie_weight_index_open(f.directory,&idx,&error));ok(lie_qwen_model_weights_bind(idx,&f.config,&host,&error));weights(host);calls=0;
     lie_cuda_qwen_graph_sizes z;ok(lie_cuda_qwen_graph_plan(host,&options,&z,&error));assert(z.device_bytes>z.working_bytes && z.logits_bytes==33*129*2);
+    for(unsigned original=0;original<2;++original)for(unsigned mode=0;mode<2;++mode) {
+        lie_qwen_graph_build b={.host=host,.c=&f.config,.rows=1,.mode=mode,.capacity=options.capacity,
+            .context=options.capacity,.bits=8,.original=original,.arena={.capacity=SIZE_MAX}};
+        lie_cuda_attn_layer_args a;ok(lie_qwen_graph_attention(&b,1,NULL,&a,&error));
+        lie_cuda_qmm_sizes q;ok(lie_cuda_qmm_plan(&a.attention.output,&q,&error));
+        unsigned slices=original && !mode && q.split_k>1;
+        assert(a.attention.output.output_f32==slices);
+        assert(a.attention.output.output.bytes==(uint64_t)f.config.hidden*(slices?4*q.split_k:2));
+        assert(b.arena.used<=z.working_bytes);
+        lie_cuda_hc_writeback_args w[3];lie_cuda_attn_layer_writebacks(&a,w);
+        assert(w[1].mode==(slices?3u:1u) && w[1].parts==(slices?q.split_k:0));
+    }
     lie_cuda_qwen_graph_options limit=options;lie_cuda_qwen_graph_sizes bounded=z;
     limit.logits_rows=34;assert(lie_cuda_qwen_graph_plan(host,&limit,&bounded,&error)==LIE_INVALID && !memcmp(&z,&bounded,sizeof(z)));
     limit.logits_rows=33;ok(lie_cuda_qwen_graph_plan(host,&limit,&bounded,&error));assert(!memcmp(&z,&bounded,sizeof(z)));

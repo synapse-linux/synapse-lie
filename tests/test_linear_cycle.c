@@ -11,6 +11,7 @@
 #undef lie_cuda_window_shift_enqueue
 #include "../src/cuda_linear_cycle_internal.h"
 #include "../src/cuda_deferred_internal.h"
+#include "../src/cuda_output_projection.h"
 static unsigned trace_calls,trace_fail;
 static lie_status trace(unsigned expected) {
     assert(++trace_calls==expected);
@@ -24,6 +25,10 @@ lie_status lie_cuda_hc_prompt_block_guard_enqueue(const lie_cuda_hc_writeback_ar
 lie_status lie_cuda_qmm_guarded_enqueue_summed(const lie_cuda_qmm_args *a,lie_cuda_span g,lie_error *e) {
     lie_cuda_qmm_sizes z;assert(lie_cuda_qmm_validate(a,&z,e)==LIE_OK && g.data);
     return trace(trace_calls==1?2:6);
+}
+lie_status lie_cuda_qmm_partials_guard_enqueue(const lie_cuda_qmm_args *a,uint32_t parts,lie_cuda_span g,lie_error *e) {
+    assert(a->output_f32 && a->n==2560 && a->k==3072 && parts==4);
+    assert(lie_cuda_qmm_partials_guard_validate(a,parts,g,e)==LIE_OK);return trace(6);
 }
 lie_status lie_cuda_gdn_io_guard_enqueue(const lie_cuda_gdn_io_args *a,lie_cuda_span g,lie_error *e) {
     assert(lie_cuda_gdn_io_guard_validate(a,g,e)==LIE_OK);
@@ -100,6 +105,17 @@ int main(void) {
     fixture f;single(&f);lie_cuda_hc_writeback_args result,sentinel;memset(&sentinel,0x5a,sizeof(sentinel));
     for(unsigned round=0;round<2;++round) {
         attach(&f);lie_cuda_linear_cycle_args a;operands(&f,&a);lie_cuda_span guard=host(&f.guard,4);lie_error e={0};
+        if(round) {
+            a.output_projection.output_f32=1;lie_cuda_qmm_sizes z;
+            assert(lie_cuda_output_plan(&a.output_projection,&z,&e)==LIE_OK && z.split_k==4);
+            a.output_projection.output=outer(z.output_bytes);
+            lie_cuda_hc_writeback_args w[3];lie_cuda_linear_cycle_writebacks(&a,w);
+            assert(w[1].mode==3 && w[1].parts==4 && w[1].branch.data==a.output_projection.output.data);
+            lie_cuda_linear_cycle_args bad=a;--bad.output_projection.output.bytes;trace_calls=0;
+            assert(lie_cuda_linear_cycle_enqueue(&bad,f.cycle,f.ticket,0,NULL,NULL,0,guard,&result,&e)==LIE_INVALID && !trace_calls);
+            bad=a;bad.status=(lie_cuda_span){(char*)a.output_projection.output.data+z.output_bytes-4,4};
+            assert(lie_cuda_linear_cycle_enqueue(&bad,f.cycle,f.ticket,0,NULL,NULL,0,guard,&result,&e)==LIE_INVALID && !trace_calls);
+        }
         assert(a.round.tree.pending_nodes==round);
         assert(lie_cuda_linear_cycle_validate(&a,NULL,NULL,0,guard,&e)==LIE_OK);
         lie_pending_rows_ticket stale=f.ticket;stale.generation++;
@@ -121,8 +137,12 @@ int main(void) {
         assert(lie_cuda_gdn_cycle_accept_poll(f.cycle,f.ticket,&done,NULL)==LIE_OK && done);
     }
     destroy(&f);
-    for(unsigned stage=1;stage<=9;++stage) {
+    for(unsigned slices=0;slices<2;++slices)for(unsigned stage=1;stage<=9;++stage) {
         single(&f);attach(&f);lie_cuda_linear_cycle_args a;operands(&f,&a);result=sentinel;trace_calls=0;trace_fail=stage;
+        if(slices) {
+            a.output_projection.output_f32=1;lie_cuda_qmm_sizes z;
+            assert(lie_cuda_output_plan(&a.output_projection,&z,NULL)==LIE_OK);a.output_projection.output=outer(z.output_bytes);
+        }
         assert(lie_cuda_linear_cycle_enqueue(&a,f.cycle,f.ticket,0,NULL,NULL,0,host(&f.guard,4),&result,NULL)==LIE_BACKEND_FAILED);
         assert(trace_calls==stage && !memcmp(&result,&sentinel,sizeof(result)) && status(&f).layers_attempted==(stage>=3));
         /* Failure never fabricates a successful model frontier. Drain/poison

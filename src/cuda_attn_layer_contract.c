@@ -3,6 +3,7 @@
 #include "cuda_deferred_internal.h"
 #include "cuda_attn_layer_internal.h"
 #include "cuda_attn_internal.h"
+#include "cuda_output_projection.h"
 #include <stdio.h>
 static lie_status bad(lie_error *e,const char *m) { if (e) snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID; }
 void lie_cuda_attn_layer_writebacks(const lie_cuda_attn_layer_args *a,lie_cuda_hc_writeback_args w[3]) {
@@ -11,6 +12,7 @@ void lie_cuda_attn_layer_writebacks(const lie_cuda_attn_layer_args *a,lie_cuda_h
         .h=a->input,.hout=h->buffers[LIE_HC_H],.pss=h->buffers[LIE_HC_PSS]};
     w[1]=w[0];w[1].mode=1;w[1].h=w[0].hout;w[1].hout=m->buffers[LIE_HC_H];w[1].pss=m->buffers[LIE_HC_PSS];
     w[1].branch=a->attention.output.output;w[1].inject=h->buffers[LIE_HC_INJECT];
+    lie_cuda_output_writeback(&a->attention.output,&w[1]);
     w[2]=w[0];w[2].mode=2;w[2].h=w[1].hout;w[2].hout=a->output;w[2].pss=a->output_pss;
     w[2].inject=m->buffers[LIE_HC_INJECT];w[2].slots=a->moe.plan.slots;w[2].y_f32=!a->moe.plan.prefill;w[2].y=a->moe.pair_output;w[2].weights=a->moe.weights;
 }

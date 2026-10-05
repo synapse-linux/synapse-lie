@@ -2,6 +2,7 @@
 #include "cuda_linear_cycle_internal.h"
 #include "cuda_deferred_internal.h"
 #include "cuda_guard.h"
+#include "cuda_output_projection.h"
 #include <stdio.h>
 static lie_status bad(lie_error *e,const char *m) {if(e)snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID;}
 void lie_cuda_linear_cycle_writebacks(const lie_cuda_linear_cycle_args *a,lie_cuda_hc_writeback_args w[3]) {
@@ -10,6 +11,7 @@ void lie_cuda_linear_cycle_writebacks(const lie_cuda_linear_cycle_args *a,lie_cu
         .h=a->input,.hout=h->buffers[LIE_HC_H],.pss=h->buffers[LIE_HC_PSS]};
     w[1]=w[0];w[1].mode=1;w[1].h=w[0].hout;w[1].hout=m->buffers[LIE_HC_H];w[1].pss=m->buffers[LIE_HC_PSS];
     w[1].branch=a->output_projection.output;w[1].inject=h->buffers[LIE_HC_INJECT];
+    lie_cuda_output_writeback(&a->output_projection,&w[1]);
     w[2]=w[0];w[2].mode=2;w[2].h=w[1].hout;w[2].hout=a->output;w[2].pss=a->output_pss;
     w[2].inject=m->buffers[LIE_HC_INJECT];w[2].slots=a->moe.plan.slots;w[2].y_f32=!a->moe.plan.prefill;w[2].y=a->moe.pair_output;w[2].weights=a->moe.weights;
 }
@@ -22,14 +24,14 @@ lie_status lie_cuda_linear_cycle_validate(const lie_cuda_linear_cycle_args *a,co
     lie_cuda_hc_sizes hs,ms;lie_cuda_qmm_sizes ps,os;lie_cuda_moe_sizes vs;
 #define CHECK(x) do {lie_status s_=(x);if(s_!=LIE_OK)return s_;} while(0)
     CHECK(lie_cuda_hc_validate(h,&hs,e));CHECK(lie_cuda_hc_validate(m,&ms,e));
-    CHECK(lie_cuda_qmm_validate(p,&ps,e));CHECK(lie_cuda_qmm_validate(out,&os,e));
+    CHECK(lie_cuda_qmm_validate(p,&ps,e));CHECK(lie_cuda_output_validate(out,&os,e));
     CHECK(lie_cuda_gdn_round_guard_validate(r,guard,e));CHECK(lie_cuda_moe_pairs_validate(v,&vs,e));
     uint32_t pw=(2u*r->front.nk+2u*r->front.nv)*128u+2u*r->front.nv;
     if(r->front.streams!=1 || !h->has_inject || !m->has_inject || h->prefill || m->prefill ||
        h->rows!=m->rows || h->dims!=m->dims || h->streams!=m->streams || h->low!=m->low || h->epsilon!=m->epsilon ||
        h->epsilon!=r->back.epsilon || h->rows!=r->front.rows || h->rows!=v->plan.rows || h->stream!=m->stream ||
        h->stream!=r->front.stream || h->stream!=v->plan.stream || h->stream!=p->stream || h->stream!=out->stream ||
-       p->mode || out->mode || p->output_f32 || out->output_f32 || p->tile || out->tile ||
+       p->mode || out->mode || p->output_f32 || p->tile || out->tile ||
        p->m!=h->rows || out->m!=h->rows || p->n!=pw || p->k!=h->dims || p->input_stride!=h->dims ||
        out->n!=h->dims || out->k!=r->front.nv*128u || out->input_stride!=out->k || h->dims!=v->dims || v->input_stride!=h->dims ||
        v->launch.device!=r->front.launch.device || p->x.data!=h->buffers[LIE_HC_MIXED].data ||

@@ -1,6 +1,40 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Output-slice restoration candidate
+
+The subsequent native candidate restores the output-projection/HC boundary
+for the opt-in original decode, in both linear and attention layers. Split-K
+QMM emits all FP32 slices into preallocated graph storage; the following HC
+sums them in slice order and rounds once before the original BF16 blend.
+The standalone QMM contract is unchanged. Within these composed branches,
+`output_f32=1` explicitly means retained `[split_k,rows,dims]` slices and is
+refused for prefill or unsplit shapes. All slice extents participate in alias,
+guard and budget checks. Attention's finite observer checks every FP32 slice.
+
+The shared C17 state/session/generator, pending acceptance and borrowed stream
+remain in use, without another worker, stream, per-round allocation or host
+wait. The old reduced-BF16 path remains available. Seven focused metadata/
+ownership tests pass in GCC Debug, Clang Release and ASan/UBSan/LSan, including
+short buffers, last-slice alias/guard rejection, HC consumer binding and every
+submission failure boundary. These tests do not execute model arithmetic.
+The dedicated `.158` SDK delta and seven ARM64 fixtures in each of Release
+and ASan/UBSan/LSan pass. Capsule `21556b627699f60a` rebuilds eight translation
+units in seven private archives; 72 other archives remain byte-identical.
+The build controller retains exit 125 because Docker returned identical mounts
+in a different list order. Independent leased postflight
+`native-output-slices-verify-r1` exits 0 after checking all mount fields,
+source/artifact hashes and retired process identities. Both receipts remain in
+the [preparation record](benchmarks/2026-10-05/model-cycle/output-slices-preparation.json).
+The GPU is free and the reference remains stopped. Actual GPU numerical and
+model checks remain required.
+This candidate does not close the whole-path algorithm gate or provide a speed
+result. The frozen audit below describes its preceding model-qualified SDK;
+rerunning that audit against this changed worktree correctly refuses stale
+source attribution.
+
+## Required comparison order
+
 The native engine is **not yet an accepted one-to-one conversion** of the
 frozen TensorFold path. The owner requires algorithm parity first, followed by
 numerical verification and then a performance comparison of those same builds.
@@ -32,7 +66,7 @@ record of a manual source review, **not an automatic equivalence proof**.
 Nine further stage reviews remain explicit; neither source hashes nor matching
 final outputs automatically close them.
 
-| Part of the active path | Frozen original | Current native | Status |
+| Part of the active path | Frozen original | Model-qualified native SDK | Status |
 |---|---|---|---|
 | Decode output projection to HC | Returns ordered FP32 K slices; HC reduces and rounds the branch | QMM cluster reduces to BF16 before HC mode 1 | Fusion/dataflow differs |
 | Decode attention at C1 | `attn_multi.Step`, per-row stream/cache tables | Single-state attention block | Selected path differs |

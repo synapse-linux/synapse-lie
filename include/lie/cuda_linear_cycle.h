@@ -10,6 +10,10 @@ extern "C" {
  * descriptor, fake state span or eager recurrent-bank publication. HC/QMM/MoE
  * use their qualified entry points; cycle owns retained P/K/V/G/B and tables.
  * The input projection produces round.front.P, output consumes back.OUT/XS.
+ * output_projection.output_f32=1 optionally retains FP32 [split_k,rows,dims]
+ * decode slices for ordered reduction/rounding in the following HC. This
+ * requires split_k>1; zero preserves the reduced BF16 branch. All slices are
+ * included in capacity/alias/guard validation and remain live through HC.
  * Caller retains owner/ticket/arena/state/weights and pending MoE until actual
  * completion. Shared HC aliases have exactly the old deferred-flow contract. */
 typedef struct {

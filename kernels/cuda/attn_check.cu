@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "cuda_attn_internal.h"
+#include "cuda_output_projection.h"
 #include <cuda_bf16.h>
 #include <cuda_runtime.h>
 #include <cstdio>
@@ -32,7 +33,10 @@ __global__ void check(lie_cuda_attn_block_args a,size_t n) {
         if (*(const unsigned*)a.gate.status.data) flag|=LIE_ATTN_BLOCK_GATE;
     }
     if (!a.tile_rows && i<a.prep.rows && (((const unsigned*)a.index.row_status.data)[i] || ((const unsigned*)a.selection.status.data)[i])) flag|=LIE_ATTN_BLOCK_INDEX;
-    if (i<n && !*(const unsigned*)a.gate.status.data && !isfinite(__bfloat162float(((const __nv_bfloat16*)a.output.output.data)[i]))) flag|=LIE_ATTN_BLOCK_PROJECTION;
+    if (i<n && !*(const unsigned*)a.gate.status.data) {
+        float v=a.output.output_f32?((const float*)a.output.output.data)[i]:__bfloat162float(((const __nv_bfloat16*)a.output.output.data)[i]);
+        if(!isfinite(v))flag|=LIE_ATTN_BLOCK_PROJECTION;
+    }
     if (flag) atomicOr((unsigned*)a.status.data,flag);
 }
 }
@@ -42,8 +46,9 @@ extern "C" lie_status lie_cuda_attn_tile_control(const lie_cuda_attn_block_args 
     if(e)std::snprintf(e->message,sizeof(e->message),"CUDA attention tile control: %s; drain stream",cudaGetErrorString(r));return LIE_BACKEND_FAILED;
 }
 extern "C" lie_status lie_cuda_attn_block_check(const lie_cuda_attn_block_args *a,lie_error *e) {
+    lie_cuda_qmm_sizes s;lie_status status=lie_cuda_output_plan(&a->output,&s,e);if(status!=LIE_OK)return status;
     cudaStream_t stream=(cudaStream_t)a->prep.stream;cudaError_t r=cudaMemsetAsync(a->status.data,0,4,stream);
-    if (r==cudaSuccess) { size_t n=(size_t)a->output.m*a->output.n;check<<<(n+255)/256,256,0,stream>>>(*a,n);r=cudaGetLastError(); }
+    if (r==cudaSuccess) { size_t n=s.output_bytes/(a->output.output_f32?4:2);check<<<(n+255)/256,256,0,stream>>>(*a,n);r=cudaGetLastError(); }
     if (r==cudaSuccess) return LIE_OK;
     if (e) std::snprintf(e->message,sizeof(e->message),"CUDA attention candidate check: %s; drain stream",cudaGetErrorString(r));return LIE_BACKEND_FAILED;
 }

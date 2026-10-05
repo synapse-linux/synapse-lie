@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "cuda_attn_internal.h"
+#include "cuda_output_projection.h"
 static lie_cuda_span rows(lie_cuda_span p,uint32_t at,uint32_t n,uint64_t stride) {
     return (lie_cuda_span){(char*)p.data+(uint64_t)at*stride,(uint64_t)n*stride};
 }
@@ -23,6 +24,7 @@ static lie_status tiled(const lie_cuda_attn_block_args *a,lie_error *e) {
 }
 static lie_status enqueue(const lie_cuda_attn_block_args *a,int summed,lie_cuda_span guard,lie_error *e) {
     lie_status s=guard.data?lie_cuda_attn_block_guard_validate(a,guard,e):lie_cuda_attn_block_validate(a,e);if (s!=LIE_OK) return s;
+    lie_cuda_qmm_sizes os;s=lie_cuda_output_plan(&a->output,&os,e);if(s!=LIE_OK)return s;
     if(guard.data)s=summed?lie_cuda_qmm_guarded_enqueue_summed(&a->input,guard,e):lie_cuda_qmm_guarded_enqueue(&a->input,guard,e);
     else s=summed?lie_cuda_qmm_enqueue_summed(&a->input,e):lie_cuda_qmm_enqueue(&a->input,e);
     if(s!=LIE_OK)return s;
@@ -34,7 +36,8 @@ static lie_status enqueue(const lie_cuda_attn_block_args *a,int summed,lie_cuda_
         s=lie_cuda_attention_enqueue(&a->attention,e);if (s!=LIE_OK) return s;
     }
     s=lie_cuda_attn_gate_enqueue(&a->gate,e);if (s!=LIE_OK) return s;
-    s=lie_cuda_qmm_guarded_enqueue_summed(&a->output,a->gate.status,e);if (s!=LIE_OK) return s;
+    s=a->output.output_f32?lie_cuda_qmm_partials_guard_enqueue(&a->output,os.split_k,a->gate.status,e):
+        lie_cuda_qmm_guarded_enqueue_summed(&a->output,a->gate.status,e);if (s!=LIE_OK) return s;
     return lie_cuda_attn_block_check(a,e);
 }
 lie_status lie_cuda_attn_block_enqueue(const lie_cuda_attn_block_args *a,lie_error *e) { return enqueue(a,0,(lie_cuda_span){0},e); }

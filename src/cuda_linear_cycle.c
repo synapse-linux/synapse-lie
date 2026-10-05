@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "cuda_linear_cycle_internal.h"
+#include "cuda_output_projection.h"
 static int same(lie_cuda_span a,lie_cuda_span b){return a.data==b.data && a.bytes==b.bytes;}
 static lie_status binding(const lie_cuda_linear_cycle_args *a,lie_cuda_gdn_cycle *cycle,
     lie_pending_rows_ticket ticket,uint32_t li,lie_error *e) {
@@ -25,12 +26,15 @@ lie_status lie_cuda_linear_cycle_enqueue(const lie_cuda_linear_cycle_args *a,lie
     if(!pending || !cycle || ticket.owner==NULL)return LIE_INVALID;
     lie_status r=lie_cuda_linear_cycle_validate(a,incoming,profiles,qualified,guard,e);if(r!=LIE_OK)return r;
     r=binding(a,cycle,ticket,li,e);if(r!=LIE_OK)return r;
+    lie_cuda_qmm_sizes os;r=lie_cuda_output_plan(&a->output_projection,&os,e);if(r!=LIE_OK)return r;
     lie_cuda_hc_writeback_args w[3];lie_cuda_linear_cycle_writebacks(a,w);if(incoming)w[0]=*incoming;
 #define ENQUEUE(x) do {r=(x);if(r!=LIE_OK)return r;} while(0)
     ENQUEUE(lie_cuda_hc_prompt_block_guard_enqueue(&w[0],&a->attention_hc,profiles?&profiles[0]:NULL,qualified,guard,e));
     ENQUEUE(lie_cuda_qmm_guarded_enqueue_summed(&a->projection,guard,e));
     ENQUEUE(lie_cuda_gdn_cycle_enqueue(cycle,ticket,li,&a->round,guard,e));
-    ENQUEUE(lie_cuda_qmm_guarded_enqueue_summed(&a->output_projection,guard,e));
+    ENQUEUE(a->output_projection.output_f32?
+        lie_cuda_qmm_partials_guard_enqueue(&a->output_projection,os.split_k,guard,e):
+        lie_cuda_qmm_guarded_enqueue_summed(&a->output_projection,guard,e));
     ENQUEUE(lie_cuda_hc_prompt_block_guard_enqueue(&w[1],&a->mlp_hc,profiles?&profiles[1]:NULL,qualified,guard,e));
     ENQUEUE(lie_cuda_moe_pairs_guard_enqueue(&a->moe,guard,e));
     ENQUEUE(lie_cuda_linear_cycle_check(a,guard,e));

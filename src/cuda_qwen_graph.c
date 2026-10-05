@@ -127,7 +127,7 @@ lie_status lie_cuda_qwen_graph_begin(lie_cuda_qwen_graph *g,lie_cuda_qwen_state 
 }
 static lie_qwen_graph_build build(lie_cuda_qwen_graph *g,uint32_t position) {
     return (lie_qwen_graph_build){.host=g->host,.c=g->c,.rows=g->rows,.mode=g->mode,.capacity=g->options.capacity,.context=position+g->rows,.bits=g->options.kv_bits,.stream=g->view.stream,
-        .gdn_launch=g->gdn_launch,.expert_launch=g->expert_launch,.state=g->view,.deferred=1,.input=g->h[0],.output=g->h[0],.pss=g->pss,.upstream=g->flags[g->flagbank],.status=g->flags[1-g->flagbank],.logits=g->logits,
+        .gdn_launch=g->gdn_launch,.expert_launch=g->expert_launch,.state=g->view,.deferred=1,.original=g->original,.input=g->h[0],.output=g->h[0],.pss=g->pss,.upstream=g->flags[g->flagbank],.status=g->flags[1-g->flagbank],.logits=g->logits,
         .arena={g->working.data,0,g->working.bytes,0}};
 }
 /* An explicit PLE/final boundary consumes the preceding MoE before any arena

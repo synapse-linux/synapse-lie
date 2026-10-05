@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "cuda_guard.h"
 #include "cuda_attn_internal.h"
+#include "cuda_output_projection.h"
 #include <stdio.h>
 static lie_status bad(lie_error *e,const char *m) { if (e) snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID; }
 static lie_status validate(const lie_cuda_attn_block_args *a,const lie_cuda_span *guard,lie_error *e) {
@@ -17,7 +18,7 @@ static lie_status validate(const lie_cuda_attn_block_args *a,const lie_cuda_span
     lie_cuda_qsa_select_sizes ss;r=lie_cuda_qsa_select_validate(s,&ss,e);if (r!=LIE_OK) return r;
     lie_cuda_attention_sizes ts;r=lie_cuda_attention_validate(t,&ts,e);if (r!=LIE_OK) return r;
     lie_cuda_attn_gate_sizes gs;r=lie_cuda_attn_gate_validate(g,&gs,e);if (r!=LIE_OK) return r;
-    lie_cuda_qmm_sizes si,so;r=lie_cuda_qmm_validate(in,&si,e);if (r!=LIE_OK) return r;r=lie_cuda_qmm_validate(out,&so,e);if (r!=LIE_OK) return r;
+    lie_cuda_qmm_sizes si,so;r=lie_cuda_qmm_validate(in,&si,e);if (r!=LIE_OK) return r;r=lie_cuda_output_validate(out,&so,e);if (r!=LIE_OK) return r;
     uint32_t tile=a->tile_rows?a->tile_rows:p->rows;
     if (!tile || tile>p->rows || (a->tile_rows && tile>256) ||
         (!a->tile_rows && (a->tile_control.data || a->tile_control.bytes)))
@@ -27,7 +28,7 @@ static lie_status validate(const lie_cuda_attn_block_args *a,const lie_cuda_span
         p->stream!=q->stream || p->stream!=s->stream || p->stream!=t->stream || p->stream!=g->stream || p->stream!=in->stream || p->stream!=out->stream ||
         p->epsilon!=q->epsilon || p->rope_mode!=q->rope_mode || p->section_h!=q->section_h || p->section_w!=q->section_w || p->bits!=t->bits ||
         q->budget!=2048 || s->budget!=2048 || s->ratio!=4 || in->mode!=out->mode || in->k>1048576 || in->n!=13952 || out->k!=6144 ||
-        out->n!=in->k || out->input_stride!=6144 || in->output_f32 || out->output_f32)
+        out->n!=in->k || out->input_stride!=6144 || in->output_f32)
         return bad(e,"Attention block geometry, mode or streams differ");
     if (in->output.data!=p->projected.data || out->x.data!=g->out.data || out->sums.data!=g->sums.data ||
         q->position.data!=(a->tile_rows?a->tile_control.data:p->position.data) || s->position.data!=q->position.data || t->position.data!=q->position.data ||
@@ -39,7 +40,7 @@ static lie_status validate(const lie_cuda_attn_block_args *a,const lie_cuda_span
         return bad(e,"Attention block stage connections differ");
     r=lie_cuda_qsa_score_guard_validate(q,p->status,e);if (r!=LIE_OK) return r;
     r=lie_cuda_qsa_select_guard_validate(s,q->pool_status,q->row_status,e);if (r!=LIE_OK) return r;
-    r=lie_cuda_qmm_guard_validate(out,g->status,e);if (r!=LIE_OK) return r;
+    r=lie_cuda_output_guard_validate(out,g->status,e);if (r!=LIE_OK) return r;
     uintptr_t flag=(uintptr_t)a->status.data;
     if (!flag || flag%4 || a->status.bytes<4 || flag>UINTPTR_MAX-4) return bad(e,"Invalid attention block status span");
     lie_cuda_span spans[46];uint64_t n[46];lie_cuda_attn_block_spans(a,spans,n);
@@ -56,7 +57,7 @@ void lie_cuda_attn_block_spans(const lie_cuda_attn_block_args *a,lie_cuda_span o
     const lie_cuda_attention_args *t=&a->attention;const lie_cuda_attn_gate_args *g=&a->gate;const lie_cuda_qmm_args *in=&a->input,*out=&a->output;
     lie_cuda_attn_prep_sizes ps;lie_cuda_attn_prep_layout(p,&ps,NULL);lie_cuda_qsa_score_sizes qs;lie_cuda_qsa_score_layout(q,&qs,NULL);
     lie_cuda_qsa_select_sizes ss;lie_cuda_qsa_select_layout(s,&ss,NULL);lie_cuda_attention_sizes ts;lie_cuda_attention_layout(t,&ts,NULL);
-    lie_cuda_attn_gate_sizes gs;lie_cuda_attn_gate_layout(g,&gs,NULL);lie_cuda_qmm_sizes si,so;lie_cuda_qmm_plan(in,&si,NULL);lie_cuda_qmm_plan(out,&so,NULL);
+    lie_cuda_attn_gate_sizes gs;lie_cuda_attn_gate_layout(g,&gs,NULL);lie_cuda_qmm_sizes si,so;lie_cuda_qmm_plan(in,&si,NULL);lie_cuda_output_plan(out,&so,NULL);
     const lie_cuda_span spans[]={p->position,p->projected,p->q_scale,p->k_scale,p->i_scale,p->inv_freq,p->rope,p->delta,p->q,p->k,p->v,p->k_scales,p->v_scales,p->iq,p->index_keys,p->status,
         q->pooled,q->scale,q->scores,q->pool_status,q->row_status,s->ids,s->counts,s->sparse,s->status,
         t->partial_o,t->partial_m,t->partial_l,t->out,t->plan_status,t->chunk_status,t->status,g->out,g->sums,g->status,

@@ -25,8 +25,12 @@ typedef struct {
     lie_cuda_span tile_control;
 } lie_cuda_attn_block_args;
 /* One sequence's projected attention branch, with fixed Q24/KV2/D256,
- * index Q4/D128/budget2048/ratio4. Both projections produce BF16, same row
- * count/mode/stream; output returns input.k columns. Connections are explicit
+ * index Q4/D128/budget2048/ratio4. Projections share row count/mode/stream;
+ * input produces BF16. Output returns input.k columns as BF16 by default.
+ * Decode output.output_f32=1 instead retains FP32 [split_k,rows,input.k]
+ * slices (requires split_k>1) for ordered reduction/rounding by the next HC.
+ * It is not a reduced FP32 matrix. Every slice is validated for capacity,
+ * aliases and finite values; prefill refuses this variant. Connections are explicit
  * and validated across every stage; all other used spans must be disjoint.
  * Prep/index append candidate cache rows; committed prefix is immutable.
  * Only successful GPU completion and scalar status==0 authorize any use or

@@ -1,5 +1,28 @@
 # Isolated OpenAI reactive API increment
 
+## Output QMM slices restored to their original HC consumer — 2026-10-05
+
+The working candidate sends decode FP32 split-K output slices directly to HC
+in both linear-cycle and attention composition. HC performs the original
+ordered sum/round/blend instead of receiving the preceding cluster-reduced
+BF16 branch. Graph planning charges the complete slice storage; all extents,
+guards and aliases cover the last slice. The attention observer handles FP32
+slices. Original decode selects this path; eager/prefill arithmetic stays on
+its existing entry points. Shared reactive ownership/completion is preserved.
+
+Seven focused CTests pass in GCC Debug, Clang Release and ASan/UBSan/LSan.
+Initial build invocation exit2 from a mistyped test target remains in evidence;
+the corrected complete builds/tests all exit0. No CPU result is GPU parity.
+Capsule21556b627699f60a completes the private `.158` SDK delta: eight rebuilt
+translation units in seven archives, 72 other archives retained by hash, and
+seven ARM64 Release/seven sanitizer fixtures passing with CUDA devices hidden.
+The build controller retains125 for Docker mount list ordering only; independent
+leased postflight native-output-slices-verify-r1 exits0, verifying all mount
+fields, exact sources/artifacts and retired identities. GPU free/reference STOP.
+[Both immutable receipts](benchmarks/2026-10-05/model-cycle/output-slices-preparation.json).
+Actual numerical/model parity, remaining algorithm gaps and performance remain
+open. [Contract and evidence scope](ALGORITHM-PARITY.md).
+
 ## Algorithm parity takes precedence over further throughput controls — 2026-10-05
 
 The source audit verifies all815 original files and230 tested native production/

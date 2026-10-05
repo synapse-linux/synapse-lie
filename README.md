@@ -5,6 +5,9 @@ The current source audit verifies the tested source identities and records
 remaining fusion, attention dispatch, QSA and PLE read-ahead differences.
 Exact numerical outputs do not establish a one-to-one port.
 [Algorithm parity gate and remaining work](docs/ALGORITHM-PARITY.md).
+The first restoration candidate sends FP32 output-projection slices to their
+original HC consumer in both decode branches. Seven focused host tests pass in
+three configurations; GPU/model qualification for this changed source is pending.
 
 The native Qwen executor now has an explicit `--gdn-flow original` path through
 state-owned pending tables, retained projections, original GDN multi decode and

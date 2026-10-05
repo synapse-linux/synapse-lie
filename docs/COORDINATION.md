@@ -1,5 +1,25 @@
 # DS4 / synapse-lie coordination
 
+## Private output-slice SDK delta and postflight retired — 2026-10-05
+
+native-output-slices-build-r1/capsule21556b627699f60a completes all three arms0:
+seven ARM64 Release fixtures, seven ASan/UBSan/LSan fixtures and the SDK delta,
+with CUDA devices hidden. Eight translation units in seven private archives
+are rebuilt; 72 other archives remain identical. Supervisor142117/start90591482
+is retired. Its terminal125 is retained: Docker returned the same mounts in a
+different list order, failing the original positional postflight comparison.
+
+Read-only native-output-slices-verify-r1/capsulef3f34cdbca086927 acquires the same
+EX|NB lease device66306/inode35395086 and completes0. It checks the exact failed
+receipt, all source/artifact hashes, absent predecessor/child identities, and
+canonical mount lists including all fields and multiplicities. Supervisor176081
+is now absent; launcher reaped0. Reference remains STOP/configuration preserved,
+GPU free. [Both receipts](benchmarks/2026-10-05/model-cycle/output-slices-preparation.json).
+No model arithmetic, benchmark, reference activation or tuning occurred.
+Sources/builds/evidence remain persistent; no .157/.161/DS4/MTP/vision action.
+Algorithm parity precedes throughput; actual GPU numerical/model parity is open.
+[Candidate and acceptance scope](ALGORITHM-PARITY.md).
+
 ## Actual model and full timing controls retired — 2026-10-05
 
 native-qwen-cycle-performance-r2/capsuled8c2b3ede4e98399 ends0. Frozen native

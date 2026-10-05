@@ -11,7 +11,7 @@
 typedef struct { void *base;uint64_t used,capacity;int failed; } lie_qwen_graph_arena;
 typedef struct {
     const lie_qwen_model_weights *host;const lie_qwen_mlx_config *c;
-    uint32_t rows,mode,capacity,context,bits,deferred;void *stream;
+    uint32_t rows,mode,capacity,context,bits,deferred,original;void *stream;
     lie_cuda_gdn_launch gdn_launch;lie_cuda_expert_launch expert_launch;
     lie_cuda_qwen_state_view state;
     lie_cuda_span input,output,pss,upstream,status,logits;

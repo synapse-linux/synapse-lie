@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Shapes, connections, aliases and submission order only; no device access. */
 #include "attn_tile_fixture.h"
+#include "../src/cuda_output_projection.h"
 #include <stdio.h>
 static unsigned calls,fail_at,tiled_mode,order[128],order_n;
 static lie_status step(unsigned id) { if(tiled_mode) { assert(calls<order_n && order[calls]==id);++calls; }else assert(++calls==id);return calls==fail_at?LIE_BACKEND_FAILED:LIE_OK; }
@@ -12,6 +13,10 @@ lie_status lie_cuda_qsa_select_guarded_enqueue(const lie_cuda_qsa_select_args *a
 lie_status lie_cuda_attention_enqueue(const lie_cuda_attention_args *a,lie_error *e) { (void)e;assert(a->rows==33 || tiled_mode);return step(5); }
 lie_status lie_cuda_attn_gate_enqueue(const lie_cuda_attn_gate_args *a,lie_error *e) { (void)e;assert(a->rows==33 || tiled_mode);return step(6); }
 lie_status lie_cuda_qmm_guarded_enqueue_summed(const lie_cuda_qmm_args *a,lie_cuda_span p,lie_error *e) { (void)e;assert(p.data);return step(a->n==2560?7:1); }
+lie_status lie_cuda_qmm_partials_guard_enqueue(const lie_cuda_qmm_args *a,uint32_t parts,lie_cuda_span p,lie_error *e) {
+    assert(a->n==2560 && a->k==6144 && a->output_f32 && parts==8);
+    assert(lie_cuda_qmm_partials_guard_validate(a,parts,p,e)==LIE_OK);return step(7);
+}
 lie_status lie_cuda_attn_block_check(const lie_cuda_attn_block_args *a,lie_error *e) { (void)e;assert(a->status.data);return step(8); }
 lie_status lie_cuda_qmm_guarded_enqueue(const lie_cuda_qmm_args *a,lie_cuda_span g,lie_error *e) { assert(g.data);return lie_cuda_qmm_enqueue(a,e); }
 lie_status lie_cuda_attn_prep_guard_enqueue(const lie_cuda_attn_prep_args *a,lie_cuda_span g,lie_error *e) { assert(g.data);return lie_cuda_attn_prep_enqueue(a,e); }
@@ -48,6 +53,23 @@ int main(void) {
         b=a;b.status.data=b.gate.status.data;assert(lie_cuda_attn_block_validate(&b,&e)==LIE_INVALID);
     }
     const unsigned row_counts[]={33,257,513},tiles[]={7,256,256};
+    /* Actual branch shape: all eight slices, including the last slice, are
+     * owned/guarded before submission. Prefill never interprets FP32 as slices. */
+    for(unsigned mode=0;mode<2;++mode) {
+        lie_cuda_attn_block_args a=lie_test_attn_block_make(33,262144,mode,8,0,(void*)1,span);
+        a.output.output_f32=1;
+        if(mode) { calls=0;assert(lie_cuda_attn_block_enqueue(&a,&e)==LIE_INVALID && !calls);continue; }
+        lie_cuda_qmm_sizes z;assert(lie_cuda_output_plan(&a.output,&z,&e)==LIE_OK);
+        assert(z.split_k==8 && z.output_bytes==8u*33u*2560u*4u);a.output.output=span(z.output_bytes);
+        calls=fail_at=0;assert(lie_cuda_attn_block_enqueue(&a,&e)==LIE_OK && calls==8);
+        for(unsigned stop=1;stop<=8;++stop) { calls=0;fail_at=stop;assert(lie_cuda_attn_block_enqueue(&a,&e)==LIE_BACKEND_FAILED && calls==stop); }
+        lie_cuda_attn_block_args bad=a;--bad.output.output.bytes;calls=fail_at=0;
+        assert(lie_cuda_attn_block_enqueue(&bad,&e)==LIE_INVALID && !calls);
+        bad=a;bad.status=(lie_cuda_span){(char*)a.output.output.data+z.output_bytes-4,4};
+        assert(lie_cuda_attn_block_enqueue(&bad,&e)==LIE_INVALID && !calls);
+        lie_cuda_span last={(char*)a.output.output.data+z.output_bytes-4,4};
+        assert(lie_cuda_attn_block_guard_enqueue(&a,last,&e)==LIE_INVALID && !calls);
+    }
     for(unsigned mode=0;mode<2;++mode)for(unsigned bits=0;bits<=8;bits+=8)for(unsigned t=0;t<3;++t) {
         lie_cuda_attn_block_args a=lie_test_attn_block_make(row_counts[t],4096,mode,bits,0,(void*)1,span);
         lie_test_attn_tile(&a,tiles[t],span,no_release);

@@ -2,6 +2,7 @@
 /* Model composition and arena planning; no numerical CPU forward. */
 #include "cuda_qwen_graph_internal.h"
 #include "cuda_deferred_internal.h"
+#include "cuda_output_projection.h"
 #include <stdio.h>
 static lie_status bad(lie_error *e,const char *m) { if(e)snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID; }
 #define TRY(x) do { lie_status r_=(x);if(r_!=LIE_OK)return r_; } while(0)
@@ -22,6 +23,13 @@ static lie_status finish(lie_qwen_graph_build *b,lie_error *e) { return b->arena
 static lie_cuda_qmm_args projection(lie_qwen_graph_build *b,uint32_t n,uint32_t k,const lie_cuda_qwen_matrix *w,lie_cuda_span x,lie_cuda_span sums,lie_cuda_span out) {
     lie_cuda_qmm_args a={.abi_version=1,.struct_bytes=sizeof(a),.m=b->rows,.n=n,.k=k,.input_stride=k,.mode=b->mode,.stream=b->stream,.x=x,.sums=sums,.output=out};
     if(w) { a.words=w->words;a.scales=w->scales;a.biases=w->biases; }return a;
+}
+static lie_status branch_projection(lie_qwen_graph_build *b,uint32_t k,const lie_cuda_qwen_matrix *w,
+    lie_cuda_span x,lie_cuda_span sums,lie_cuda_qmm_args *out,lie_error *e) {
+    *out=projection(b,b->c->hidden,k,w,x,sums,(lie_cuda_span){0});
+    lie_cuda_qmm_sizes z;TRY(lie_cuda_qmm_plan(out,&z,e));
+    if(b->original && !b->mode && z.split_k>1)out->output_f32=1;
+    TRY(lie_cuda_output_plan(out,&z,e));out->output=take(b,z.output_bytes);return finish(b,e);
 }
 static lie_status hc(lie_qwen_graph_build *b,const lie_cuda_qwen_hc_weights *w,uint32_t inject,lie_cuda_hc_args *a,lie_error *e) {
     const lie_qwen_mlx_config *c=b->c;
@@ -80,7 +88,7 @@ lie_status lie_qwen_graph_linear(lie_qwen_graph_build *b,uint32_t layer,const li
         for(unsigned i=0;i<4;++i)p[ids[i]]=sub(w->branch.parameters,offsets[i],z.bytes[ids[i]]);
     }
     a->gdn.input=projection(b,z.projection_width,c->hidden,w?&w->branch.input:NULL,a->attention_hc.buffers[LIE_HC_MIXED],a->attention_hc.buffers[LIE_HC_MIX_SUMS],p[LIE_GDN_PROJECTION]);
-    a->gdn.output=projection(b,c->hidden,c->value_heads*128,w?&w->branch.output:NULL,p[LIE_GDN_OUTPUT],p[LIE_GDN_SUMS],take(b,(uint64_t)b->rows*c->hidden*2));
+    TRY(branch_projection(b,c->value_heads*128,w?&w->branch.output:NULL,p[LIE_GDN_OUTPUT],p[LIE_GDN_SUMS],&a->gdn.output,e));
     TRY(moe(b,w,a->mlp_hc.buffers[LIE_HC_MIXED],&a->moe,e));return finish(b,e);
 }
 lie_status lie_qwen_graph_linear_cycle(lie_qwen_graph_build *b,uint32_t layer,const lie_cuda_qwen_layer_weights *w,
@@ -92,7 +100,7 @@ lie_status lie_qwen_graph_linear_cycle(lie_qwen_graph_build *b,uint32_t layer,co
     shared_hc(b,&a->attention_hc,&a->mlp_hc);
     uint32_t pw=(2u*c->key_heads+2u*c->value_heads)*128u+2u*c->value_heads;
     a->projection=projection(b,pw,c->hidden,&w->branch.input,a->attention_hc.buffers[LIE_HC_MIXED],a->attention_hc.buffers[LIE_HC_MIX_SUMS],round->front.buffers[LIE_GDN_IO_P]);
-    a->output_projection=projection(b,c->hidden,c->value_heads*128u,&w->branch.output,round->back.buffers[LIE_GDN_IO_OUT],round->back.buffers[LIE_GDN_IO_XS],take(b,(uint64_t)b->rows*c->hidden*2u));
+    TRY(branch_projection(b,c->value_heads*128u,&w->branch.output,round->back.buffers[LIE_GDN_IO_OUT],round->back.buffers[LIE_GDN_IO_XS],&a->output_projection,e));
     TRY(moe(b,w,a->mlp_hc.buffers[LIE_HC_MIXED],&a->moe,e));return finish(b,e);
 }
 static lie_status attention(lie_qwen_graph_build *b,uint32_t layer,const lie_cuda_qwen_layer_weights *w,lie_cuda_span input,lie_cuda_span sums,lie_cuda_attn_block_args *a,lie_error *e) {
@@ -138,7 +146,7 @@ static lie_status attention(lie_qwen_graph_build *b,uint32_t layer,const lie_cud
     a->gate=(lie_cuda_attn_gate_args){.abi_version=1,.struct_bytes=sizeof(a->gate),.rows=b->rows,.stream=b->stream,.input=a->attention.out,.projected=a->prep.projected,.upstream_status=a->tile_rows?(lie_cuda_span){a->tile_control.data?(char*)a->tile_control.data+4:NULL,4}:a->attention.status};
     lie_cuda_attn_gate_sizes g;TRY(lie_cuda_attn_gate_layout(&a->gate,&g,e));a->gate.out=take(b,g.out);a->gate.sums=take(b,g.sums);a->gate.status=take(b,g.status);
     a->input=projection(b,13952,c->hidden,w?&w->branch.input:NULL,input,sums,a->prep.projected);
-    a->output=projection(b,c->hidden,6144,w?&w->branch.output:NULL,a->gate.out,a->gate.sums,take(b,(uint64_t)b->rows*c->hidden*2));
+    TRY(branch_projection(b,6144,w?&w->branch.output:NULL,a->gate.out,a->gate.sums,&a->output,e));
     a->status=take(b,4);return finish(b,e);
 }
 lie_status lie_qwen_graph_attention(lie_qwen_graph_build *b,uint32_t layer,const lie_cuda_qwen_layer_weights *w,lie_cuda_attn_layer_args *a,lie_error *e) {
@@ -184,7 +192,10 @@ lie_status lie_cuda_qwen_graph_plan(const lie_qwen_model_weights *host,const lie
     lie_cuda_qwen_state_options so={o->capacity,o->max_rows,o->kv_bits,0,0,0};lie_cuda_qwen_state_sizes sz;
     TRY(lie_cuda_qwen_state_plan(c,&so,&sz,e));lie_cuda_qwen_graph_sizes z={0};
     for(unsigned mode=0;mode<2;++mode) {
-        lie_qwen_graph_build b={.host=host,.c=c,.rows=o->max_rows,.mode=mode,.capacity=o->capacity,.context=o->capacity,.bits=o->kv_bits,.arena={.capacity=SIZE_MAX}};
+        /* Account the original decode slices too. The legacy linear layout
+         * conservatively includes scratch borrowed from cycle state at run
+         * time, so both constructors fit this preallocated graph arena. */
+        lie_qwen_graph_build b={.host=host,.c=c,.rows=o->max_rows,.mode=mode,.capacity=o->capacity,.context=o->capacity,.bits=o->kv_bits,.original=1,.arena={.capacity=SIZE_MAX}};
         for(unsigned i=0;i<c->layers;++i) {
             b.arena.used=0;
             if(c->layer_types[i]==LIE_QWEN_LINEAR) { lie_cuda_linear_layer_args a;TRY(lie_qwen_graph_linear(&b,i,NULL,&a,e)); }
