@@ -1,5 +1,23 @@
 # DS4 / synapse-lie coordination
 
+## Original prompt dispatch/model witness retired successfully — 2026-10-05
+
+native-qsa-pool-model-r1/capsule575b6f12491d4fb2 finishes0/all three arms under
+unchanged EX|NB `.158` lease device66306/inode35395086. Supervisor247090/
+start91069669 is absent; actual launcher reaped0, all source/artifact/reference
+STOP/configuration/free-GPU postflight checks pass. Result SHA256
+7e7c788fb560f192079929f4a31ff2a14ea78a1f29a492ccb397a4ece1be315e.
+
+All19200 complete prefill dispatch records/499578 bytes match unchanged original:
+768 whole-piece pools,6144 score/select/attention windows each, exact actual
+positions/rows/context ends and stage order. All1944 numerical fields retain
+their exact preceding values; all256 full logits/device samples/IDs and final
+pending metadata agree at128K/C1/no MTP. Prompt pool/window algorithm restoration
+is qualified for this fixture; whole-path/performance/model GPU fault gates
+remain open. Captures exclude timing. Peaks75/75C, margins11/11C, no violations,
+tuning/reference activation or .157/.161/DS4/MTP/vision action.
+[Immutable receipt](benchmarks/2026-10-05/model-cycle/qsa-pool-model-qualified.json).
+
 ## Prompt pool/window operator retired; actual-model lease active — 2026-10-05
 
 native-qsa-pool-window-r1/capsule608cf19e1e9cd57b finishes0/all17 arms.
@@ -12,7 +30,8 @@ whole-path algorithm gates remain open; synthetic1M is not model1M.
 
 The subsequent native-qsa-pool-model-r1/capsule575b6f12491d4fb2 owns the same
 EX|NB lease device66306/inode35395086, supervisor247090/start91069669.
-Observer-build0; native actual128K model arm active. It checks1944 full fields
+At this admission, observer-build0/native actual128K model arm active; the
+successful retirement is recorded above. It checks1944 full fields
 and19200 complete original pool/window dispatch records before promotion.
 Reference remains STOP; no foreign action, tuning/install/publication or
 .157/.161/DS4/MTP/vision mutation. [Scope](ALGORITHM-PARITY.md).

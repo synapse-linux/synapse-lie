@@ -1,8 +1,9 @@
 # synapse-lie — Local Inference Engine
 
 Algorithm parity is the prerequisite for the next performance comparison.
-The current source audit verifies the tested source identities and records
-remaining fusion, attention dispatch, QSA and PLE read-ahead differences.
+The frozen source audit verifies its tested source identities and records
+fusion, attention dispatch, QSA and PLE read-ahead differences. Subsequent
+restorations retain separate source/build-bound evidence.
 Exact numerical outputs do not establish a one-to-one port.
 [Algorithm parity gate and remaining work](docs/ALGORITHM-PARITY.md).
 The first restoration sends FP32 output-projection slices to their original
@@ -14,11 +15,13 @@ The long QSA selector also passes30 direct controls against original TensorFold
 and64 native fault/replay/sanitizer fixture cases, including synthetic1M bounds.
 Its original tile/warp/listing policy is restored. The subsequent integrated
 128K model comparison passes1944 complete fields, including96 new QSA fields;
-all1848 preceding fields retain their values. Prefill pooling/window bounds,
-attention tables, PLE read-ahead and wider stage/shape reviews remain open.
+all1848 preceding fields retain their values.
 The next candidate restores whole-piece prompt pooling and per-window launch
-bounds. All76 GPU operator/sanitizer controls pass; its complete-model dispatch
-and numerical result is pending. Comparative timing waits for the full gate.
+bounds. All76 GPU operator/sanitizer controls pass, followed by the complete
+128K model: all1944 fields retain identical values, and19200 prefill dispatch
+records match original stage order, actual positions and context ends. Decode
+attention tables, PLE read-ahead and wider stage/shape reviews remain open.
+Comparative timing waits for the full algorithm gate.
 
 The native Qwen executor now has an explicit `--gdn-flow original` path through
 state-owned pending tables, retained projections, original GDN multi decode and

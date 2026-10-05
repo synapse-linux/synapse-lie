@@ -6,6 +6,19 @@ Whole-path algorithm and execution parity remain open. The owner requires the
 [algorithm parity gate](ALGORITHM-PARITY.md) before another performance
 comparison; matching outputs cannot promote that gate.
 
+## Subsequent original prompt pool/window restoration — 2026-10-05
+
+Runtime checkpoint1f4cbe1 passes all1944 numerical fields/2,825,683,824 bytes
+without changing their preceding values, and the complete19200-record prompt
+dispatch trace matches original byte for byte. All64 pieces/12 attention layers
+perform768 whole-piece pool calls and6144 windows each of score/select/attention,
+same order, actual device positions, rows and context ends. All256 complete
+logits/device samples/IDs and final pending metadata agree at128K/C1/KV8/no MTP.
+This addresses prompt pooling/window bounds for the stated fixture. Decode
+attention multi tables, PLE read-ahead and wider stage/shape reviews remain;
+whole algorithm/performance gates stay open. Captures exclude throughput.
+[Complete original dispatch and numerical receipt](ALGORITHM-PARITY.md).
+
 ## Subsequent original QSA selector integration — 2026-10-05
 
 Runtime checkpoint2df8c5b passes the complete SDK/actual-model campaign.

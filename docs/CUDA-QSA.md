@@ -3,8 +3,9 @@
 The [current algorithm restoration](ALGORITHM-PARITY.md) pools each prepared
 prompt piece once, then scores/selects/attends each bounded window to its own
 end. Separate pool/rows entries preserve caller-owned status, spans and stream.
-All76 new GPU operator controls pass; actual-model qualification for this
-subsequent candidate is tracked separately. Synthetic1M is not model1M.
+All76 new GPU operator controls pass. The subsequent actual128K model campaign
+also passes1944 numerical fields and19200 complete original prompt dispatch
+records. Whole-path algorithm/performance gates remain open. Synthetic1M is not model1M.
 
 The [current original-layout restoration](DGX-QSA-LAYOUT.md) uses64 score
 blocks per CTA with four warps and query reuse across eight register row groups.

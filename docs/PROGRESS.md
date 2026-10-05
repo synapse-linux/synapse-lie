@@ -1,5 +1,23 @@
 # Isolated OpenAI reactive API increment
 
+## Complete original prompt pool/window dispatch verified — 2026-10-05
+
+Runtime checkpoint1f4cbe1 passes actual native-qsa-pool-model-r1, all three arms0.
+All19200 prefill dispatch records/499578 bytes are identical to unchanged
+TensorFold:768 whole-piece pools and6144 windows each of scores/select/attention,
+same order, actual positions, rows and context ends at all64 pieces/12 layers.
+All1944 numerical fields/2,825,683,824 bytes remain exactly equal to original
+and their preceding values. All256 complete logits/device samples/IDs and final
+pending metadata agree at128K/256/C1/KV8/no MTP. Original warm state and shared
+reactive ownership remain; capture waits exclude throughput.
+
+Supervisor247090/start91069669 is absent, launcher reaped0; all postflight
+source/artifact/reference STOP/configuration/free-GPU checks pass. Peaks75/75C,
+firmware margins11/11C, no violations/tuning. This addresses prompt pooling and
+window launch bounds for the stated fixture. Decode attention tables, PLE
+read-ahead, wider stage/shape reviews and whole algorithm/performance gates
+remain open. [Complete evidence and remaining work](ALGORITHM-PARITY.md).
+
 ## Original prompt pool/window stages restored; GPU operators pass — 2026-10-05
 
 The C17 tiled attention composition now pools a whole piece once and launches
@@ -16,8 +34,8 @@ preserves76 other archives. Ordinary/host-sanitized/four-CUDA-tool controls pass
 retained fault status, graph replay and synthetic1M bounds. Current original
 scores stay exact; historical MIT pool is explicitly a supplementary control.
 Supervisor233989/start91021083 retired, launcher reaped0, all postflight checks
-pass. The new actual-model campaign checks1944 fields and19200 dispatch records;
-its result is still pending. No throughput or whole-path algorithm acceptance.
+pass. The subsequent actual-model campaign checks1944 fields and19200 dispatch
+records and succeeds as recorded above. No throughput or whole-path algorithm acceptance.
 [Complete scope and evidence](ALGORITHM-PARITY.md).
 
 ## Restored long QSA integrated and verified in the model — 2026-10-05

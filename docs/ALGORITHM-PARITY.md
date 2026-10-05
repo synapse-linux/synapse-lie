@@ -1,6 +1,34 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Original prompt stage order verified in the actual model
+
+Runtime checkpoint `1f4cbe1` passes native-qsa-pool-model-r1 on dedicated `.158`.
+Observer-build, native and unchanged original all exit0. The complete prefill
+dispatch witness is byte-identical: **19200 records/499578 bytes**, covering
+all64 pieces and12 attention layers. It records768 whole-piece pool launches,
+then6144 windows each of score/select/attention, in the same order, with every
+actual device position, row count and context bound checked. This verifies
+once-per-piece pooling and each window's end for this physical128K fixture.
+
+All **1944 numerical fields/2,825,683,824 bytes** remain byte-identical to the
+unchanged original and to their preceding qualified values. Complete logits,
+all256 device samples/output IDs, both pending state banks and final metadata
+agree. Physical prompt131072/output256, cap262144/chunk2048/KV8/C1/I/O16,
+no MTP. Original warmup state is preserved; only physical bank labels are
+mapped to the request-relative witness. Shared reactive ownership stays.
+[Terminal receipt](benchmarks/2026-10-05/model-cycle/qsa-pool-model-qualified.json),
+[every dispatch record](benchmarks/2026-10-05/model-cycle/qsa-pool-model-dispatch.json),
+[unchanged complete field inventory](benchmarks/2026-10-05/model-cycle/qsa-selector-model-fields.json).
+
+The prompt pooling/window-bound discrepancy is addressed for this checkpoint.
+Supervisor247090/start91069669 is absent, launcher reaped0; sources/artifacts,
+reference STOP/configuration and free-GPU postflight pass. Both GPU peaks75C,
+minimum firmware margins11C, no violations/tuning. Diagnostic waits exclude
+throughput. Whole-path algorithm parity, decode attention multi tables, PLE
+read-ahead, wider stage/shape reviews, model GPU fault/replay and actual1M model
+inference remain open. This does not admit a new performance comparison.
+
 ## Whole-piece prompt pool and window launch bounds restored
 
 The next candidate separates the original prompt stages. The C17 attention
@@ -29,9 +57,9 @@ Supervisor233989/start91021083 is absent; launcher reaped0, all postflight
 preservation/reference STOP/free-GPU checks pass. Actual-model campaign
 native-qsa-pool-model-r1/capsule575b6f12491d4fb2 is admitted only after this
 retirement. It checks all1944 preceding whole numerical fields and the complete
-19200-record pool/score/select/attention dispatch order. Model qualification for
-this candidate remains open until its terminal receipt; prior model evidence
-does not automatically apply. Attention multi tables, PLE read-ahead, wider
+19200-record pool/score/select/attention dispatch order. The successful terminal
+receipt is recorded above; prior model evidence was not automatically applied.
+Attention multi tables, PLE read-ahead, wider
 stage/shape reviews and the whole-path algorithm/performance gate remain open.
 
 ## Restored QSA selector verified in the actual model
