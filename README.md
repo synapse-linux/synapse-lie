@@ -1,12 +1,20 @@
 # synapse-lie — Local Inference Engine
 
+The [complete v0.6.1 GDN prefill body](docs/DGX-GDN-PREFILL.md), including its
+original register prefetch, is restored in the selected native kernel. The
+fresh complete-source build/private GPU qualification is active on dedicated
+.158; source/dispatch and focused CPU checks pass. ABI/reactive ownership stay
+unchanged. New operator/model/performance results are still pending, and the
+preceding128K proof remains tied to its earlier source and binary.
+
 The [complete original GDN tree/replay numerical body](docs/DGX-GDN-TREE.md)
 now passes a source-bound GPU comparison on dedicated .158:154 private cases,
 including all six kernel selections, both key types and actual live slots
 through31. Complete outputs/states match the unchanged original byte for byte;
 guards, graph capture/replay, ASan/UBSan/LSan and all four CUDA sanitizer controls
-pass. The model still needs original pending-state ownership and front/back/
-prefill integration. This operator proof adds no model or performance acceptance.
+pass. The model still needs original pending-state ownership and multi front/back
+integration; the selected prefill restoration above has separate pending gates.
+This operator proof adds no model or performance acceptance.
 
 The [DeepGEMM source assessment for DGX Spark](docs/DGX-DEEPGEMM.md) identifies
 dedicated SM12x GEMMs in the pinned development branch, with BF16 prefill/MoE

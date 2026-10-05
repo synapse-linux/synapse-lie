@@ -1,5 +1,32 @@
 # Isolated OpenAI reactive API increment
 
+## Complete v0.6.1 selected prefill restored; fresh GPU build active — 2026-10-05
+
+The selected prefill lacked the original register-stage Prefetch. Its complete
+v0.6.1 body is now restored, including widening templates, shared alignment,
+explicit FMA and shuffle order. Removing only two immutable-guard additions
+reconstructs the original body exactly. Existing F32 selection, head/SM ROWS
+predicate, -O3/--fmad=false, C ABI, reactive ownership and remaining199 runtime
+files stay unchanged. This is an actual selected-kernel correction; full original
+multi front/back and pending-owner integration remain open.
+
+GCC/Clang strict C17 harness syntax checks and five focused CTests in each of
+GCCDebug/ClangRelease/ASan-UBSan pass. Eight source fidelity counterexamples and
+twelve synthetic evidence-parser counterexamples are refused. These CPU/source
+controls do not qualify GPU numerics. Dedicated .158 campaign
+native-gdn-prefill-restore-r1/capsule1c4d8732a97940f1 holds the original persistent
+lease and is rebuilding the complete native benchmark/graph/guard binaries.
+Read-only process status confirms the compiler remains live; no restart or
+terminal qualification is claimed. Reference remains stopped.
+
+Planned24 original front/prefill/back cases include both model geometries,
+32/64/128 block tails and2048-row chunks. Fresh model capsulef794ab895b78e8a1
+is prepared but unlaunched; its548-field/full256-logit128K comparison precedes
+separate uninstrumented performance controls. Collection capsule26e3fdaefe7bf1b5
+is likewise gated on actual completion/retirement. Previous source/binary/raw
+proofs stay immutable, and DeepGEMM remains source research only.
+[Source/provenance, preparation receipts and open gates](DGX-GDN-PREFILL.md).
+
 ## Original GDN tree/replay GPU bytes, guards and graphs qualified — 2026-10-05
 
 The unchanged original extension produces complete private operands and raw

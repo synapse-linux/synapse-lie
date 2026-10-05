@@ -1,5 +1,11 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The [selected prefill restoration](DGX-GDN-PREFILL.md) adds no production metric,
+worker or host wait. Its fresh operator diagnostics compare bytes and guard/
+capture behavior; they cannot measure served throughput. Subsequent full-model
+logit/state capture and uninstrumented PP/TG controls remain separately gated.
+The earlier128K timings do not qualify the restored kernel or a reactive gain.
+
 The [original GDN tree/replay qualification](DGX-GDN-TREE.md) adds no production
 metrics or timing fields. Its154 private GPU cases and1540 executions per
 comparison control include diagnostic waits, full byte transfers and guards/

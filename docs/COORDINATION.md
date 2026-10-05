@@ -1,5 +1,24 @@
 # DS4 / synapse-lie coordination
 
+## Selected original prefill restoration qualification active — 2026-10-05
+
+Dedicated .158 campaign native-gdn-prefill-restore-r1/capsule1c4d8732a97940f1
+freshly acquires unchanged persistent lease device66306/inode35395086. Complete
+original849/preceding437 sources and nine preceding artifacts are checked before
+building a fresh persistent source/CUDA directory. Exactly one of200 runtime
+files changes: the complete original v0.6.1 gdn_prefill.cu body is restored.
+Reference STOP/full configuration is preserved; source/model/service ownership
+on .157/DS4 and all other forks remains untouched.
+
+Read-only status observes supervisor3360897/start85504197, native-build container
+child3361007/start85504250 and live owned CICC compilation. This job has not
+retired and its fail-safe125/nonterminal metadata is not a completed failure.
+Prepared collector26e3fdaefe7bf1b5 and modelf794ab895b78e8a1 are unlaunched; no
+parallel GPU job may enter this held window. Original process is not restarted,
+no foreign process signalled, and no DeepGEMM install/build/GPU test, dependency
+install, model conversion/hash, tuning, deployment or publication occurs.
+[Current evidence and subsequent numerical gates](DGX-GDN-PREFILL.md).
+
 ## Original GDN tree/replay154-case GPU qualification retired — 2026-10-05
 
 Dedicated .158 independently reacquires persistent lease device66306/inode35395086

@@ -1,5 +1,12 @@
 # C17 prefix state and RAM cache
 
+The [original prefill body restoration](DGX-GDN-PREFILL.md) preserves existing
+readonly recurrent/convolution input and distinct candidate output ownership.
+Its immutable guard suppresses all numerical reads/writes. Restoring register
+prefetch adds no accepted-row bank, table sealing, cache policy or publication
+path; current stream/event retirement and reactive loan contracts remain intact.
+Fresh numerical/model comparison is pending.
+
 The prepared [original GDN tree/replay numerical entry](DGX-GDN-TREE.md)
 preserves delayed folding: previous accepted rows mutate committed states
 before the current window; current tree states remain pending unless a chain

@@ -1,5 +1,11 @@
 # Experimental transitional execution ABI 2
 
+The [complete original prefill restoration](DGX-GDN-PREFILL.md) changes only the
+selected numerical body, preserving existing GDN ABI1 raw spans/F32 QK launch
+and all executor/generation/state layouts. Complete original BF16 templates
+are retained but are not selected by that interface. Source/dispatch checks
+pass; this replacement's fresh GPU/model gates remain open.
+
 The additive [original GDN tree/replay ABI1](DGX-GDN-TREE.md) exposes raw CUDA
 spans, opaque streams and immutable HOST descriptor arrays. It changes no
 existing executor/generation/state/metrics layout. The C17 validator checks

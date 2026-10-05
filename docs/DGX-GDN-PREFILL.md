@@ -1,0 +1,98 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Complete original GDN prefill restoration
+
+The selected native GDN prefill now contains the complete numerical body from
+TensorFold v0.6.1, pin `17c73e189f5e6a5304cda7ea37f086f9c49b4788`, including
+its register-stage `Prefetch` and 16-byte shared-memory alignment. The preceding
+native port loaded each stage directly into shared memory. Source restoration
+is complete; the fresh selected-native build and GPU qualification are active
+on dedicated `.158`. No new numerical or performance result is accepted yet.
+
+The [preparation receipt](benchmarks/2026-10-05/dgx-gdn-prefill/preparation.json)
+binds local sources, source/dispatch counterexamples, syntax checks, focused
+CTest/sanitizer results and immutable uploaded capsules. The preceding
+[128K model proof](DGX-DEFERRED-FLOW.md) remains bound to its original source
+and executable; it does not qualify this replacement.
+
+## Source and execution contract
+
+Only `kernels/cuda/gdn_prefill.cu` changes within the frozen 200-file model
+runtime. Every numerical helper, BF16/F32 widening template, register-prefetch
+stage, recurrence, explicit FMA and shuffle is copied from the complete original
+body. Removing the guard template parameter and its immutable early-return
+restores the original numerical body byte for byte. Existing C ABI wrappers,
+launch predicates and compiler flags remain unchanged.
+
+The selected C17 front produces F32 Q/K. The wrapper continues to instantiate
+`chain_kernel<float, ROWS, 32, GUARDED>`, with ROWS128 when value heads are at
+least the prepared SM count and ROWS64 otherwise. The full original BF16
+template remains in the source but is not selected by this ABI. Compilation
+retains `-O3 --fmad=false` and SM121. Existing front/back/tail orchestration,
+allocation, state ownership, streams, event completion, guards and reactive
+publication remain unchanged. No worker, host wait or metrics field is added
+to the runtime.
+
+The first-party [source checker](../tools/import-gdn-prefill-kernels.py)
+verifies the original source identity, complete body after guard removal,
+head/SM dispatch and contraction flags. Its write mode accepts only the recorded
+preceding source SHA, preserving existing work on any other identity. Eight
+changed-body/dispatch/identity/flag counterexamples are refused. This establishes
+source fidelity, not original-weight inference or performance causality.
+
+The imported numerical body retains Apache-2.0 provenance; the C wrappers and
+qualification tools retain MIT. [Provenance](../third_party/tensorfold-gdn-prefill-v061-audit.json).
+Other selected GDN IO/decode kernels retain their earlier recorded provenance.
+
+## Fresh GPU qualification in progress
+
+`native-gdn-prefill-restore-r1`, capsule `1c4d8732a97940f1`, acquires the original
+exclusive persistent lease device66306/inode35395086. It verifies the complete
+849-file original import, preceding 437-file source/nine binaries and stopped
+reference configuration before copying into a fresh persistent build. Exactly
+one runtime file changes. The complete benchmark, graph and layer-guard binaries
+are rebuilt; preceding qualified artifacts are not overwritten.
+
+The intended private comparison uses original GPU `gdn_io.front`, `gdn.chain`
+and `gdn_io.back` without changing their source. It covers both NK8/NV24 and
+NK16/NV48, rows1/2/31/32/33/63/64/65/127/128/129/2048, nonzero initial recurrent/
+convolution state and both represented RMS epsilon values:24 cases. All seven
+readonly input spans and ten mutable output/scratch spans are serialized with
+explicit byte lengths. Complete native output/state/scratch bytes must match
+the unchanged original, with no tolerance or partial-vector comparison.
+
+Each case must pass ordinary, guard0, guard1, guard1 with truly uninitialized
+unused input buffers, and ordinary/guard0/guard1 captured graphs replayed twice
+from reset input. Ordinary, ASan/UBSan/LSan and all four CUDA sanitizer controls
+must each complete240 executions. A deliberately changed expected output byte
+must return99. The separate synthetic-model graph and cross-layer guard arms
+are additional controls; they are not original-weight model proof.
+
+The prepared [collector](../tools/tensorfold-v061/collect-gdn-prefill.py) and
+[local archive verifier](../tools/tensorfold-v061/verify-gdn-prefill-archive.py)
+independently recheck complete packets/output bytes, actual terminal arm logs,
+immutable source/binary bindings, original extension/compiler identities,
+reference configuration and owned process retirement. Twelve synthetic corrupt
+packet controls pass locally. Collection cannot start while a qualification
+process still holds the lease; metadata marked successful alone is insufficient.
+
+## Model and performance gates
+
+Prepared capsule `f794ab895b78e8a1` contains separate model-state/logit and
+uninstrumented performance controllers. Both require this candidate's completed
+operator proof and exact selected source/binaries. They are currently unlaunched.
+The numerical comparison preserves the established physical131072-token prompt,
+capacity262144, chunk2048, int8 KV, C1, 256 AR outputs, seed1234 and drafts off.
+It must compare548 equivalent-frontier fields and all256 complete BF16 logit
+vectors/device token-status records. The last original pending recurrent row
+remains explicitly excluded; this is not complete pending-owner acceptance.
+
+Only then may the separate uninstrumented native/current-original performance
+pair run with the same settings. Diagnostic observer waits and byte transfers
+are excluded from performance controls. Preserving the original prefetch could
+reduce a prefill cost; neither source equality nor a faster isolated kernel
+would establish full-model gain. No reactive speedup, decode gain, DeepGEMM
+benefit, MTP/vision result or complete conversion follows from this preparation.
+
+The remaining original multi IO/windows, previous-accepted-row bank/sealing/
+publication, attention multi/tree, batching/context growth/PLE read-ahead and
+model graph selection still require their separate implementation and gates.

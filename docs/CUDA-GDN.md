@@ -106,11 +106,23 @@ The subsequent [branch campaign](CUDA-GDN-BLOCK.md) extends qualification to
 original parameters and both projections. A complete first layer and model
 quality/performance remain separate gates.
 
+## Complete original prefill restoration
+
+The selected [prefill candidate](DGX-GDN-PREFILL.md) now restores the entire
+v0.6.1 body, including original register prefetch/shared alignment. Source checks
+pass and a fresh complete native build/private GPU qualification is active.
+Existing ABI/launch/ownership and IO/decode sources remain unchanged. This
+replacement has no completed new GPU/model/performance acceptance yet.
+
 ## Provenance
 
-The selected numerical kernels derive from official TensorFold v0.3.6.3,
+The selected IO/decode numerical kernels derive from official TensorFold v0.3.6.3,
 commit `191188075bca56a7c71074a79375eb4c1cb22e1c`: family `gdn.cu`, `gdn_io.cu`
-and shared `gdn_prefill.cu`. ATen launchers are replaced by private raw-pointer
+and the preceding shared prefill source. The current prefill candidate instead
+uses complete v0.6.1 `gdn_prefill.cu`, pin17c73e189f5e6a5304cda7ea37f086f9c49b4788,
+retaining its Apache-2.0 license and the first-party MIT wrappers;
+[current prefill provenance](../third_party/tensorfold-gdn-prefill-v061-audit.json).
+ATen launchers are replaced by private raw-pointer
 CUDA launchers behind first-party C17 contracts/composition. The prefill port
 selects float Q/K, the type emitted by this model's front. Generic tree scheduling
 and tensor-parallel transport are not imported. Original SHA-256 identities,
