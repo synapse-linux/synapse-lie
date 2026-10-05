@@ -1,5 +1,13 @@
 # C17 prefix state and RAM cache
 
+The shared [original window commit](CUDA-WINDOW-SHIFT.md) copies accepted
+projection prefixes into convolution/PLE tail windows in place. It owns no
+accepted-prefix counter, scratch parity, event or rollback. The caller freezes
+acceptance before submission and retains exclusive window/control/source loans
+through the actual commit frontier. Zero counts preserve all words; a nonzero
+immutable guard suppresses all operand access. Model-specific publication and
+prefill/decode transitions still require integration with the cycle owner.
+
 The additive [CUDA cycle](CUDA-GDN-CYCLE.md) retains original two-bank,
 per-layer scratch/projections and sealed selected-state tables until numerical
 completion and acceptance/discard. READY → COMMITTING privately freezes accepted

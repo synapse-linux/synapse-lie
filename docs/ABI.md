@@ -1,5 +1,13 @@
 # Experimental transitional execution ABI 2
 
+The additive [window-shift ABI1](CUDA-WINDOW-SHIFT.md) exposes plain C17
+geometry/prepared-launch structures, raw spans and an opaque explicit stream.
+It has no public CUDA SDK, Torch or C++ type and changes no existing executor,
+generation, cycle, state or metrics layout. HOST witnesses describe immutable
+sealed DEVICE controls and exclusive mutable windows; the numerical owner
+retains every loan through actual event completion or drain. It is not selected
+by the current model executor.
+
 The additive [CUDA GDN cycle ABI1](CUDA-GDN-CYCLE.md) exposes an opaque C17
 owner, bounded device/pinned/metadata planning, raw CUDA spans, a borrowed opaque
 stream, retained round/commit views and nonblocking completion queries. It adds

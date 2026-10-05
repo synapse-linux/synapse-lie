@@ -1,5 +1,32 @@
 # Isolated OpenAI reactive API increment
 
+## Original GPU convolution/PLE window commit bytes qualified — 2026-10-05
+
+The complete original `_shift_windows` copy/select/barrier/store path is a
+shared numerical helper with a C17 contract. It preserves BF16 words, original
+256-channel/four-warp blocks, next-power-of-two padded taps and explicit row/
+layer pitches. Frozen accepted-count witnesses, mutually exclusive window
+loans and a borrowed nondefault stream are validated before submission. It
+allocates no worker, event or buffer and publishes no acceptance/parity.
+
+Seven focused CTests pass in GCC Debug, Clang Release and ASan/UBSan, plus strict
+C17/public C++17 syntax. The new metadata fixture covers 36 geometries and
+927 unchanged-size refusals. Dedicated `.158` capsule a6afa8490362bf21 compiles
+SM121 and passes ordinary/ASan-UBSan-LSan ARM64 contracts. All 19 GPU geometries
+and 475 controls match the unchanged original function ASTs/decorators in bits
+under ordinary execution and all four CUDA sanitizers, including convolution/
+PLE, mixed context prefixes, guards and captured replay. All eight arms finish
+with exit 0; sanitizer summaries show zero errors and racecheck zero warnings.
+
+Collection/postflight capsule 2c8d381400e492cb verifies 2605 evidence members,
+2565 compressed raw witnesses and 36/37 absent recorded identities. Eight owned
+containers are removed. Sources, 65 preceding artifacts, reference STOP/full
+configuration and the persistent lease stay unchanged; GPU is free. Every
+downloaded member and 6,575,836,640 decompressed raw witness bytes verify locally.
+Two tiny CPU parser controls and 13 corruption refusals pass. Actual GPU cycle/
+model integration and complete numerical/performance gates remain open.
+[Exact helper scope](CUDA-WINDOW-SHIFT.md).
+
 ## C17 CUDA cycle and irrevocable acceptance linked on Spark — 2026-10-05
 
 The actual CUDA host owner now retains original two-bank K/V/G/B scratch,

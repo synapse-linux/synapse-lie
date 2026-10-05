@@ -1,5 +1,11 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The [window-commit helper](CUDA-WINDOW-SHIFT.md) adds no production metric,
+worker or compute stream. Its geometry/control counts describe private GPU
+operator comparisons; projection rows are chunks rather than qualified model
+contexts. Equality, guard suppression and graph replay do not establish PP/TG,
+reactive acceleration or selected-model performance.
+
 The [CUDA cycle](CUDA-GDN-CYCLE.md) adds no production metric, worker, compute
 stream or throughput claim. Its core snapshot exposes COMMITTING with old parity
 and accepted-round count until the second actual completion frontier publishes

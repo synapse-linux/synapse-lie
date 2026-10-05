@@ -1,5 +1,15 @@
 # Provenance and dependency boundaries
 
+The [GPU window-commit helper](../docs/CUDA-WINDOW-SHIFT.md) translates the
+complete `_shift_windows` operation from TensorFold v0.6.1
+`qwen4_exp/cuda/forward.py` at17c73e189f5e6a5304cda7ea37f086f9c49b4788.
+Its CUDA numerical body carries `MIT AND Apache-2.0`, retaining the unchanged
+upstream LICENSE/NOTICE. Checked C17 contracts, wrappers and fixtures are MIT.
+The private comparator executes both unchanged original function ASTs and
+decorators with Torch/Triton on GPU; its NumPy/Torch dependencies stay entirely
+within test tools. No production Python dependency, upstream edit, qualified
+library replacement or selected-model integration follows from this helper.
+
 The [C17 CUDA cycle](../docs/CUDA-GDN-CYCLE.md), its bounded planner, event/loan
 ownership, two-phase accepted-prefix core and CPU lifecycle simulator are
 independently specified first-party MIT code. They reuse the unchanged original-

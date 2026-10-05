@@ -1,11 +1,20 @@
 # synapse-lie — Local Inference Engine
 
+The [original GPU window commit](docs/CUDA-WINDOW-SHIFT.md) is a shared C17/CUDA
+helper for convolution and PLE history. It preserves original 256-channel blocks,
+four warps and the load-before-store barrier, without floating-point arithmetic.
+Seven focused host tests pass in three configurations; the private SM121
+comparison matches all 19 geometries/475 controls under ordinary execution and
+all four CUDA sanitizers. All 2605 archive members and 6,575,836,640 raw witness
+bytes verify locally. Actual cycle and selected-model integration remain open.
+
 The [C17 original GDN cycle](docs/CUDA-GDN-CYCLE.md) retains two scratch banks,
 per-layer projections and sealed tables, with actual CUDA event queries and
 irrevocable accepted-prefix admission before in-place commit. Six focused
 CTests and786 original/native host rounds pass. Dedicated `.158` passes real
 CUDA SDK linking and ten ARM64 CPU fixtures, including ASan/UBSan/LSan;33
-preceding artifacts remain unchanged. No new numerical GPU/model run occurs.
+preceding artifacts remain unchanged. That SDK/CPU checkpoint introduced no
+numerical GPU/model run.
 Real GPU cycle qualification, model-specific acceptance commits and selected
 model integration remain required before complete conversion acceptance.
 

@@ -1,5 +1,31 @@
 # DS4 / synapse-lie coordination
 
+## Original GPU window commit qualification and collection retired — 2026-10-05
+
+Dedicated `.158` capsule a6afa8490362bf21 acquires the unchanged persistent
+EX|NB lease device 66306/inode 35395086 for native-window-shift-qualification-r1.
+It builds only the private SM121 helper and ARM64 fixtures; original, preceding
+and current sources remain immutable. All eight arms finish with exit 0:
+build, ordinary/ASan-UBSan-LSan CPU contracts and ordinary/four-sanitizer GPU
+controls. Each numerical control compares all 19 geometries/475 accepted-prefix,
+guard and graph controls. All CUDA summaries show zero errors; racecheck zero
+warnings. The reference stays STOP/PID 0 with its full configuration preserved;
+65 preceding artifacts remain unchanged, GPU is free and all eight owned
+containers are removed. Supervisor 3685306/start 87737033 is independently absent.
+
+Capsule 2c8d381400e492cb then collects all 2605 evidence members and verifies
+2565 compressed raw witnesses under a fresh unchanged lease. Its independent
+postflight repeats the same source/artifact/raw/archive checks and verifies
+37 owned identities absent. Both actual commands exit 0 and retire normally.
+The 51,591,521-byte archive SHA256 is
+dfb430871a05b1c5a72bcaee01810ff4cfeb5f457cfad8d813fec988bebcd443.
+Download/local verification checks every member and 6,575,836,640 decompressed
+witness bytes. No numerical model run, payload/hash/conversion, dependency
+installation, tuning, foreign signal, other-worktree mutation, reference
+restart, service selection or publication occurs. The cycle/model integration
+and complete conversion/performance gates remain open.
+[Exact numerical helper scope and receipt](CUDA-WINDOW-SHIFT.md).
+
 ## Private C17 GDN cycle SDK/ARM64 build retired — 2026-10-05
 
 Fresh controller `run-gdn-cycle-build.py` admits final capsule0b336fabb198dee2 under
