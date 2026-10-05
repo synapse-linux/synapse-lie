@@ -1,9 +1,10 @@
 # Isolated OpenAI reactive API increment
 
-## Selected original prefill GPU bytes qualified; fresh128K capture active — 2026-10-05
+## Selected original prefill/128K GPU bytes qualified; all proofs retired — 2026-10-05
 
 Subsequent model-collection preparation adds only private tools outside the
-frozen model source. Capsule8f5dcc75e572a95c is uploaded/unlaunched; nine reused
+frozen model source. Capsule8f5dcc75e572a95c completes all three model collections
+and independent postflights0; nine reused
 CPU evidence-corruption fixtures pass with the new archive wrapper. The complete
 native-gdn-prefill-restore-r1 campaign now finishes11 arms/controller0, with
 expected negative99. Its supervisor retires without restart. Both preceding
@@ -36,11 +37,25 @@ persistent lease. All123 archive members/hash and24 complete output pairs verify
 locally,559851648 compared bytes. One early local metadata read retains its
 failure1; actual transfer completion and subsequent complete validation pass0.
 
-Fresh model capsulef794ab895b78e8a1 now runs the548-field/full256-logit128K
-comparison under a new lease. Actual observer build0 and live native capture
-are verified; original/performance results remain pending. Separate uninstrumented
-controls follow numerical completion. Previous source/binary/raw proofs stay
-immutable, and DeepGEMM remains source research only.
+Fresh model capsulef794ab895b78e8a1 completes observer/native/current-original
+arms/controller0 under a new lease. All 548 equivalent-frontier fields, 256 full
+vocabulary logits and actual eight-byte device token/status records match.
+Owner observations retain 6144 each of HC upmix/write-norm and expected deferred
+dispatch counts. Last original pending recurrent candidate remains excluded.
+Subsequent uninstrumented native/current-original arms/controller0 measure
+prefill 1871.266/2346.475 and decode 25.910/30.957 tok/s, one matched AR pair.
+Across observations native prefill changes +1.083%, decode -0.888%; no established
+causal/stable gain, reactive benefit or complete performance acceptance follows.
+
+Native/original/performance collections/postflights verify 5/6, 5/6 and 3/4
+retired identities and 832/571/16 members. All 1542 phase members/four transports
+verify locally. Direct local comparison verifies every 548 raw pair and 256
+device token/status records from 1352 files, 5,154,648,640 captured bytes;
+local actual PP/TG intervals independently recompute. Sources/artifacts,
+reference STOP/full configuration and persistent lease identity remain stable.
+GPU/lease free is verified, with no job live. Previous proofs stay immutable;
+DeepGEMM remains source research only. Complete original multi/pending-owner,
+attention multi/tree and batching/context-growth/graph integration remain open.
 [Source/provenance, preparation receipts and open gates](DGX-GDN-PREFILL.md).
 
 ## Original GDN tree/replay GPU bytes, guards and graphs qualified — 2026-10-05

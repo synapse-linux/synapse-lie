@@ -3,11 +3,15 @@
 The [complete v0.6.1 GDN prefill body](docs/DGX-GDN-PREFILL.md), including its
 original register prefetch, is restored in the selected native kernel. The
 fresh complete-source build and private GPU qualification pass on dedicated
-.158:24 complete original/native byte pairs, guards, captured replay and all
-host/CUDA sanitizer controls. All123 archive members verify locally; independent
-postflight confirms retirement and lease release. ABI/reactive ownership stay
-unchanged. A fresh128K model comparison is active; its numerical/performance
-results remain pending. The preceding128K proof belongs to its earlier binary.
+.158: 24 complete original/native byte pairs, guards, captured replay and all
+host/CUDA sanitizer controls. The same-source 128K model comparison matches
+all 548 equivalent-frontier fields, 256 full logits and device token/status
+records. Separate uninstrumented native/current-original controls measure
+prefill 1871.266/2346.475 and decode 25.910/30.957 tok/s, one AR pair without MTP.
+All 1542 phase archive members/four independent postflights verify, alongside a
+direct local comparison of 5,154,648,640 captured model bytes. ABI/reactive
+ownership stay unchanged. Last original pending recurrent state remains excluded;
+complete execution and performance acceptance remain open.
 
 The [complete original GDN tree/replay numerical body](docs/DGX-GDN-TREE.md)
 now passes a source-bound GPU comparison on dedicated .158:154 private cases,
@@ -37,7 +41,8 @@ logits/IDs and the actual deferred-dispatch counts. Separate uninstrumented
 native/current-original controls measure prefill1851.209/2345.699 and
 decode26.142/31.094 tok/s. All1867 members/four postflights and a direct local
 comparison of5,154,648,640 captured bytes verify. Complete conversion/performance
-acceptance remains open; the latest128K proof belongs to this candidate.
+acceptance remains open; that preceding128K proof belongs to this candidate,
+while the selected prefill above has its own fresh qualification.
 The [host tree scheduling preparation](docs/DGX-TREE-PLAN.md) matches2356
 original metadata cases with GCC/Clang/sanitizers; multi/tree numerical dispatch
 and state integration remain open, and the frozen CUDA build stays unchanged.

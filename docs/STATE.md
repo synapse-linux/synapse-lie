@@ -6,8 +6,10 @@ Its immutable guard suppresses all numerical reads/writes. Restoring register
 prefetch adds no accepted-row bank, table sealing, cache policy or publication
 path; current stream/event retirement and reactive loan contracts remain intact.
 All24 private cases match complete original output/state/scratch bytes, including
-guard suppression and reset replay. Fresh128K model comparison is active; last
-original pending-owner state remains outside that equivalent-frontier gate.
+guard suppression and reset replay. Fresh 128K comparison also matches all
+548 equivalent-frontier fields, with complete raw bytes verified locally. Last
+original pending-owner state remains outside that gate; restoring prefetch does
+not implement accepted-row banks or publication.
 
 The prepared [original GDN tree/replay numerical entry](DGX-GDN-TREE.md)
 preserves delayed folding: previous accepted rows mutate committed states

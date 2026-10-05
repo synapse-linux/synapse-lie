@@ -8,8 +8,10 @@ native port loaded each stage directly into shared memory. Source restoration
 is complete. The fresh selected-native build and private operator GPU
 qualification pass on dedicated `.158`. All24 complete original/native byte
 pairs and123 archived members verify locally; independent collection postflight
-passes. The new128K model-state/logit comparison is active. No new full-model or
-performance result is accepted yet.
+passes. The new 128K model-state/logit comparison also matches all observed
+equivalent-frontier fields and complete output vectors. One separate matched
+performance pair is recorded below; complete original execution and performance
+acceptance remain open.
 
 The [preparation receipt](benchmarks/2026-10-05/dgx-gdn-prefill/preparation.json)
 binds local sources, source/dispatch counterexamples, syntax checks, focused
@@ -73,7 +75,7 @@ changed expected output byte returns99 after cleanup. The separate synthetic
 model graph and cross-layer guard arms are additional controls; they are not
 original-weight model proof.
 
-The prepared [collector](../tools/tensorfold-v061/collect-gdn-prefill.py) and
+The [collector](../tools/tensorfold-v061/collect-gdn-prefill.py) and
 [local archive verifier](../tools/tensorfold-v061/verify-gdn-prefill-archive.py)
 independently recheck complete packets/output bytes, actual terminal arm logs,
 immutable source/binary bindings, original extension/compiler identities,
@@ -97,31 +99,48 @@ Top-level `numerical_qualified=false` remains intentional at complete-model scop
 Prepared capsule `f794ab895b78e8a1` contains separate model-state/logit and
 uninstrumented performance controllers. Both require this candidate's completed
 operator proof and exact selected source/binaries. The numerical campaign
-`native-gdn-prefill-state-logits-r1` is now active under a freshly acquired
-persistent lease. Its ASan/UBSan observer builds against the new real CUDA
-archives with exit0; native/current-original GPU captures run serially.
-The performance controller remains unlaunched until actual capture completion.
+`native-gdn-prefill-state-logits-r1` completes observer/native/current-original
+arms/controller0 under a freshly acquired persistent lease. Its ASan/UBSan
+observer builds against the new real CUDA archives. Every 548 equivalent-frontier
+field, all 256 complete BF16 vocabulary vectors and eight-byte device token/status
+records match. Direct local comparison independently verifies every captured byte.
 The numerical comparison preserves the established physical131072-token prompt,
 capacity262144, chunk2048, int8 KV, C1, 256 AR outputs, seed1234 and drafts off.
-It must compare548 equivalent-frontier fields and all256 complete BF16 logit
-vectors/device token-status records. The last original pending recurrent row
+Actual owner observations record 6144 each of HC upmix and write/norm, 11484
+linear/3828 attention calls, 14674 incoming deferred branches, 63 no-logits
+readouts and 319 windows. The last original pending recurrent row
 remains explicitly excluded; this is not complete pending-owner acceptance.
 
-Only then may the separate uninstrumented native/current-original performance
-pair run with the same settings. Diagnostic observer waits and byte transfers
-are excluded from performance controls. Preserving the original prefetch could
-reduce a prefill cost; neither source equality nor a faster isolated kernel
-would establish full-model gain. No reactive speedup, decode gain, DeepGEMM
-benefit, MTP/vision result or complete conversion follows from this preparation.
+The separate `native-gdn-prefill-128k-parity-r1` subsequently completes both
+uninstrumented native/current-original arms/controller0 with the same settings.
+Both complete generated sequences match. Prefill counts 131072 tokens over
+prompt-admission-to-first-sample time; decode counts 255 intervals between the
+first and last of 256 outputs. Loading is outside these intervals. Diagnostic
+observer waits and byte transfers are absent from the performance binary.
+
+| Checkpoint / paired arm | Prefill tok/s | Inter-output decode tok/s |
+| --- | ---: | ---: |
+| Preceding native deferred flow | 1851.209 | 26.142 |
+| Its paired unchanged original | 2345.699 | 31.094 |
+| Restored original prefill, native | 1871.266 | 25.910 |
+| Its paired unchanged original | 2346.475 | 30.957 |
+
+These are one serial pair per checkpoint, zero warmups, one repetition, drafts
+off. Native prefill changes +1.083% and decode -0.888% across the two observations;
+filesystem and thermal history are uncontrolled. Restoring the original prefetch
+preserves the observed numerical parity but does not close the performance gap.
+No stable/causal gain, reactive speedup, DeepGEMM benefit, MTP/vision result or
+complete conversion follows. [Source/raw/model/performance receipt](benchmarks/2026-10-05/dgx-gdn-prefill/model-controls.json).
 
 The remaining original multi IO/windows, previous-accepted-row bank/sealing/
 publication, attention multi/tree, batching/context growth/PLE read-ahead and
 model graph selection still require their separate implementation and gates.
 
-## Prepared model evidence transport
+## Completed immutable model evidence transport
 
 The [model collector](../tools/tensorfold-v061/collect-gdn-prefill-model.py),
-capsule `8f5dcc75e572a95c`, is prepared/unlaunched while the model capture runs.
+capsule `8f5dcc75e572a95c`, completes native/original/performance collections and
+each independent postflight0 after all measured GPU arms retire.
 It first rechecks this candidate's complete actual operator
 proof, selected source and four new artifacts, plus all nine preceding frozen
 artifacts. It then verifies actual548 raw field pairs/full256 vocabulary
@@ -131,9 +150,24 @@ Separate native/original archives keep each transport below the existing4GiB
 bound. Collection and independent postflight require a freshly acquired lease,
 owned process retirement, stopped reference/full configuration and GPU free.
 
+Collections verify 5/6, 5/6 and 3/4 retired owned identities and 832/571/16 archive
+members. Together with the operator's 123 members, all 1542 phase members and
+four transports/postflights verify locally. Independent direct local comparison
+checks every 548 raw field pair and 256 actual device token/status records from
+1352 activation files, 5,154,648,640 captured bytes. Actual PP/TG intervals are
+recomputed independently. Complete original849/preceding437/current441 sources,
+200 runtime files, nine preceding/four new artifacts, original reference STOP/
+full configuration and persistent lease identity remain stable. No job remains
+live; GPU and lease are free at the final postflight.
+
+Capture/performance telemetry retains 275/138 and 243/126 samples. GPU peaks are
+73/76 and 75/77 C; ACPI peaks 84.5/86.8 and 85.3/87.8 C, with no violations.
+Both controls reach fan12/12 and remain monitored; no fan/power setting changes.
+
 The unchanged shared raw/model validators are reused with the new qualification
 binding; the existing28-arm qualification schema is not applied to the restored
 kernel. Nine private CPU corruption fixtures pass with the new archive wrapper.
 The archive verifier's transport-validation function AST is unchanged. These
-checks qualify evidence preparation only, not the new model or performance.
+fixtures qualify evidence preparation only; the completed actual raw/model and
+separate performance controls above supply this candidate's measured proof.
 [Preparation receipt](benchmarks/2026-10-05/dgx-gdn-prefill/model-collection-preparation.json).

@@ -5,8 +5,10 @@ selected numerical body, preserving existing GDN ABI1 raw spans/F32 QK launch
 and all executor/generation/state layouts. Complete original BF16 templates
 are retained but are not selected by that interface. Source/dispatch checks
 pass. This replacement passes24 complete original/native GPU cases through
-guards and captured replays, including host/CUDA sanitizers; its fresh128K
-model comparison is active. Model/performance gates remain open.
+guards and captured replays, including host/CUDA sanitizers. Its same-source
+128K comparison matches all 548 equivalent-frontier fields and 256 full logits/
+device token-status records. Complete original pending-owner state and broader
+model/performance acceptance remain open.
 
 The additive [original GDN tree/replay ABI1](DGX-GDN-TREE.md) exposes raw CUDA
 spans, opaque streams and immutable HOST descriptor arrays. It changes no

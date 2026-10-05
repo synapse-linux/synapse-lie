@@ -1,6 +1,6 @@
 # DS4 / synapse-lie coordination
 
-## Selected original prefill qualification retired; fresh128K lease admitted — 2026-10-05
+## Selected original prefill/128K campaigns retired; GPU/lease free — 2026-10-05
 
 Dedicated .158 campaign native-gdn-prefill-restore-r1/capsule1c4d8732a97940f1
 freshly acquires unchanged persistent lease device66306/inode35395086. Complete
@@ -19,10 +19,21 @@ configuration and GPU free. All123 archived members/transport and complete
 raw pairs verify locally. The persistent lease is released, never replaced.
 
 After that released window, modelf794ab895b78e8a1 freshly acquires the same
-exclusive lease for native-gdn-prefill-state-logits-r1. Its observer build0 and
-live supervisor3491372/start85952340/native container child3491675/start85952639
-are verified. Numerical and performance acceptance remain pending; no parallel
-GPU job may enter this held window. Original reference is not restarted,
+exclusive lease for native-gdn-prefill-state-logits-r1. Observer/native/current-
+original arms/controller0 match all 548 equivalent-frontier fields/full256
+logits/device IDs; supervisor3491372 retires. A subsequent separate lease runs
+uninstrumented native/current-original128K controls, both arms/controller0;
+supervisor3501514 retires. Original last pending state remains excluded, and
+complete original execution/performance acceptance remains open.
+
+Collector8f5dcc75e572a95c completes all three serial collections and independent
+postflights0: native/original/performance verify 5/6, 5/6 and 3/4 absent identities,
+832/571/16 members. All 1542 phase members/four transports verify locally, plus
+direct comparison of 5,154,648,640 model bytes and local PP/TG recomputation.
+Original849/preceding437/current441 sources, all preceding/new artifacts,
+reference STOP/full configuration and unchanged persistent lease remain stable.
+Final postflight confirms GPU free and lease released; no job remains live.
+Original reference is not restarted,
 no foreign process signalled, and no DeepGEMM install/build/GPU test, dependency
 install, model conversion/hash, tuning, deployment or publication occurs.
 [Current evidence and subsequent numerical gates](DGX-GDN-PREFILL.md).

@@ -24,5 +24,9 @@
   "source_manifest_path": "third_party/tensorfold-v061-path/manifest.json",
   "gpu_qualification_scope": "24 complete F32-QK original front/prefill/back operator cases, guards, captured replay and six native numerical/sanitizer controls; BF16-QK unselected",
   "qualification_receipt": "docs/benchmarks/2026-10-05/dgx-gdn-prefill/qualification.json",
-  "qualification_sha256": "c17dbc899db2ed57d6d7a405ff03b2ce2ad4ed6e0a5642d9df366c225c3bbd54"
+  "qualification_sha256": "c17dbc899db2ed57d6d7a405ff03b2ce2ad4ed6e0a5642d9df366c225c3bbd54",
+  "equivalent_frontier_128k_model_qualified": true,
+  "last_original_pending_recurrent_candidate_excluded": true,
+  "model_controls_receipt": "docs/benchmarks/2026-10-05/dgx-gdn-prefill/model-controls.json",
+  "model_capture_result_sha256": "f294b8a4670e784fffb1e98ef3da679a684a69434fc328beaa64844394c4041f"
 }

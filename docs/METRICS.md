@@ -6,8 +6,12 @@ capture behavior. Each of six completed native controls records240 executions,
 4152 exact fields and4543835040 compared bytes. Independent local raw comparison
 verifies24 original/native pairs over559851648 bytes, including both sides.
 These counts do not measure served throughput. Fresh full-model logit/state
-capture is active; uninstrumented PP/TG remains separately gated.
-The earlier128K timings do not qualify the restored kernel or a reactive gain.
+capture completes with diagnostic timing unusable. Separate uninstrumented
+128K/C1/256-output native/current-original controls measure prefill
+1871.266/2346.475 and inter-output decode 25.910/30.957 tok/s. Actual request
+intervals independently recompute both rates; one pair does not establish a
+stable gain. Restoring prefetch changes no reactive scheduling policy or thread.
+The earlier128K timings remain tied to their preceding source and binary.
 
 The [original GDN tree/replay qualification](DGX-GDN-TREE.md) adds no production
 metrics or timing fields. Its154 private GPU cases and1540 executions per
