@@ -3,9 +3,12 @@
 The original-cycle bench also carries the frozen profile's seven physical
 cache positions through shared C17 state/graph/session/execution planning.
 Logical256K remains262144 tokens, with262151 physical positions and QSA stride65538.
-60 focused HOST executions and486 unchanged-original comparisons pass;
-fresh ARM64/GPU/model, dynamic growth and whole memory/batching/performance
-qualification remain open. [Logical/physical cache contract](docs/CACHE-EXTENT.md).
+60 focused HOST executions and486 unchanged-original comparisons pass.
+The fresh ARM64 SDK additionally passes40 Release/sanitizer controls and
+compiles23 current C17 units, preserving68 archives and all retained numerical
+members. Actual-model qualification, dynamic growth and whole memory/batching/
+performance remain open. [Logical/physical cache contract](docs/CACHE-EXTENT.md),
+[source-bound SDK and model campaign](docs/CUDA-QWEN-PATH.md).
 
 Algorithm parity is the prerequisite for the next performance comparison.
 The frozen source audit verifies its tested source identities and records

@@ -1,5 +1,11 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The current SDK's40 ARM64 HOST controls and23 current C17 compilations are
+qualification counts. Its88 candidate hashes bind artifacts, without a model
+forward or timing admission. The fresh selected-model readback/trace campaign
+is also excluded from PP/TG and reactive-gain measurements.
+[Scope and retained receipts](CUDA-QWEN-PATH.md).
+
 Bench plan JSON now adds `cache_reserve_positions`,
 `cache_physical_positions` and `qsa_block_stride`. `context` remains the logical
 prompt/reply token bound. The original profile uses reserve7; eager uses0.

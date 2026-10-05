@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+The current mapped-PLE/reserve path now passes a fresh source-bound ARM64 SDK:
+40 focused Release/sanitizer controls,23 current C17 units and actual bench
+linking, with68 archives and retained numerical members preserved. No CUDA
+numerical unit is recompiled and no model forward runs in this build. Its fresh
+selected C1/128K GPU comparison is separate. Fixed allocation, shared buffers,
+transfer placement, broader batching and matched performance remain gates.
+[Current integration evidence](CUDA-QWEN-PATH.md).
+
 ## Physical cache reserve integrated and HOST-qualified
 
 The original-cycle bench now selects reserve7 through shared C17 state/cycle/

@@ -1,5 +1,24 @@
 # Isolated OpenAI reactive API increment
 
+## Mapped PLE/reserved-cache ARM64 SDK qualified — 2026-10-06
+
+Source checkpoint4fdec70 is integrated in a new persistent `.158` SDK under
+fresh EX|NB lease device66306/inode35395086. All20 ARM64 Release and20 ASan/
+UBSan/LSan HOST controls pass, leak detection enabled.23 current C17 units
+compile, including the actual bench object;14 archives change, five are added,
+68 stay identical and retained numerical members are checked unchanged.
+No numerical CUDA unit is recompiled. All88 candidate artifacts and the557-file
+source manifest are SHA-bound. All three build arms/actual launcher exit0;
+supervisor590442/start93778314 is missing, owned containers removed, and all
+source/artifact/reference STOP/configuration/free-GPU postflight checks pass.
+Seventeen local raw files are verified; the SDK lease is released.
+
+This build exposes no GPU device and runs no model arithmetic. A fresh native/
+original128K diagnostic campaign follows; R1 native diagnostic90/controller125
+is retained for an omitted private capture directory. Original numerical sources
+and qualified predecessors are untouched. Whole algorithm and performance gates
+remain active. [Exact scope, SDK receipt and model coverage](CUDA-QWEN-PATH.md).
+
 ## Original physical cache reserve integrated and HOST-qualified — 2026-10-06
 
 The shared C17 cache-extent planner now separates logical token capacity from

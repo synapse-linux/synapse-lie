@@ -1,5 +1,24 @@
 # DS4 / synapse-lie coordination
 
+## Current mapped-PLE/reserve SDK retired; fresh model admission — 2026-10-06
+
+`native-qwen-path-build-r1`/capsule`05b6fa5c4b75ad07` finishes0 on the dedicated
+`.158` under fresh EX|NB lease device66306/inode35395086. All three arms and
+actual SSH launcher exit0; supervisor590442/start93778314 is missing, owned
+containers removed, and all source/artifact/reference STOP/configuration/free-
+GPU postflight checks pass.40 ARM64 HOST controls and23 C17 units pass; no GPU
+device is exposed and no model arithmetic executes. The SDK lease is released.
+
+Fresh model attemptR1/capsule`8092cf154c6064f3` retires125, native diagnostic90
+for its missing private capture directory, other three arms0. Supervisor643910/
+start93887163 is missing, actual SSH125 is reaped, container removed and all
+postflight checks pass. R2 requires independent fresh admission and preserves
+the exact failed result/binary. No old native witness is reused for this current
+source. No foreign process is signalled, reference activated, dependency
+installed, or profile/fan/power tuned. There is no .157/.161/DS4/MTP/vision
+mutation or publication. Cross-thread non-use .157/.161 is confirmed.
+[Exact SDK/model scope](CUDA-QWEN-PATH.md).
+
 ## Physical cache reserve HOST checkpoint — 2026-10-06
 
 Only feature/dgx-spark source, persistent local builds/evidence and docs change.

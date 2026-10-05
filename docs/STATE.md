@@ -1,5 +1,11 @@
 # C17 prefix state and RAM cache
 
+Current read-ahead/gather/reserve ownership additionally passes20 ARM64 Release
+and20 ASan/UBSan/LSan controls in the freshly compiled SDK. No accepted state
+or cache frontier is inferred from that CPU/build evidence. The selected model
+campaign uses fresh native/original runs; full allocation/growth/fault gates
+remain separate. [Integration evidence](CUDA-QWEN-PATH.md).
+
 Logical context is now distinct from physical cache reserve through additive
 state/cycle/graph/session/execution APIs. The original bench profile admits
 262144 logical positions and allocates262151 physical positions; the extra7

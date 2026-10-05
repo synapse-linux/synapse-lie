@@ -1,5 +1,18 @@
 # Provenance and dependency boundaries
 
+The fresh mapped-PLE/reserve SDK compiles23 current first-party C17 units,
+including the actual bench object. Its68 unchanged archives and retained
+numerical members stay SHA-bound; no numerical CUDA unit or upstream source is
+changed. The557-file compiled tree includes the frozen original and separately
+attributed numerical ports. Build controllers and reserved-capacity observers
+are first-party MIT diagnostics. New capture clones preserve every predecessor
+assertion and numerical call, changing the physical extent to262151 and adding
+source-line/expression diagnostics. A missing private dump-directory failure
+is retained separately. CUDA/CUPTI use remains diagnostic-only; no dependency
+is installed and no original Python production path is rewritten for the test.
+Whole algorithm/memory/batching/performance gates remain separate.
+[Source-bound SDK/model integration evidence](../docs/CUDA-QWEN-PATH.md).
+
 The shared cache-extent planner and additive reserved state/cycle/graph/
 session/execution bindings are independently authored first-party MIT C17.
 Their oracle executes unchanged frozen `Geometry.needed`/`Plan.receipt`,

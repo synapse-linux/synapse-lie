@@ -1,5 +1,11 @@
 # Experimental transitional execution ABI 2
 
+The current mapped-gather/read-ahead/reserve APIs now pass40 focused ARM64
+Release/sanitizer controls and23 current C17 compilations in a fresh linked
+SDK. Existing public layouts remain unchanged. This build runs no GPU/model
+arithmetic; fresh selected model and whole-algorithm gates are separate.
+[Source-bound integration receipt](CUDA-QWEN-PATH.md).
+
 Additive `lie_cache_extent_plan` is model/platform-independent C17 metadata
 linked by the shared core. Explicit `*_reserved` state/cycle/graph/session/
 execution APIs preserve all existing public layouts and ABI3. Options/binding
