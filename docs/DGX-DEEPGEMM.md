@@ -28,6 +28,16 @@ records the pins, source hashes, source checks and actual command exits.
 These establish source eligibility, not successful SM121 compilation, execution
 or correctness on the dedicated `.158` machine.
 
+The frozen development README explicitly reports execution on **SM120 with
+CUDA13.2**, using `compute_120f` / `sm_120f`, and excludes SM121 from that
+validation. Its major-12 dispatch makes GB10 an evaluation candidate; the
+published SM120 results do not qualify the Spark.
+[Development coverage](https://github.com/deepseek-ai/DeepGEMM/blob/b64107f2b9599ca76445b7f62eedf66bae1d095b/README.md#sm120-coverage).
+A fresh public reference check confirms both branch pins unchanged and the
+three reported issues still open. All32 previously captured files and23 Git
+blobs verify again; no numerical source is executed.
+[Read-only recheck receipt](benchmarks/2026-10-05/dgx-deepgemm/recheck.json).
+
 ## Fit with the current Qwen checkpoint
 
 LIE currently reads **MLX affine INT4/group32** weights, with scales and biases,

@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "inspected_utc": "2026-10-05T03:55:29.867136+00:00",
+  "scope": "Read-only upstream/source recheck",
+  "gpu_run": false,
+  "installed": false,
+  "runtime_changed": false,
+  "performance_measured": false,
+  "verified_files": 32,
+  "verified_git_blobs": 23,
+  "branches": [
+    {
+      "name": "main",
+      "current_sha": "057ca5964aae0879ff2e0eb71ee05a3cb0ba3df7",
+      "matches_frozen_pin": true,
+      "capture": {
+        "path": "main.json",
+        "bytes": 338,
+        "sha256": "75060ff11ac6e3784343dfc2ddac1fc7e2da00225a9d2b2464ec622d95b616a1",
+        "url": "https://api.github.com/repos/deepseek-ai/DeepGEMM/git/ref/heads/main"
+      }
+    },
+    {
+      "name": "nv_dev",
+      "current_sha": "b64107f2b9599ca76445b7f62eedf66bae1d095b",
+      "matches_frozen_pin": true,
+      "capture": {
+        "path": "nv_dev.json",
+        "bytes": 345,
+        "sha256": "b846537b928f6da036d7e0fc80e90ec853b42a452fbe1fac04ec836928d0c2da",
+        "url": "https://api.github.com/repos/deepseek-ai/DeepGEMM/git/ref/heads/nv_dev"
+      }
+    }
+  ],
+  "issues": [
+    {
+      "number": 417,
+      "state": "open",
+      "updated_at": "2026-09-16T10:32:14Z",
+      "capture": {
+        "path": "issue-417.json",
+        "bytes": 3979,
+        "sha256": "dc0c8423e6a3846389bbcceb0b71b952ebadbd48febe02b2807709b2146f4254",
+        "url": "https://api.github.com/repos/deepseek-ai/DeepGEMM/issues/417"
+      }
+    },
+    {
+      "number": 425,
+      "state": "open",
+      "updated_at": "2026-09-16T08:56:36Z",
+      "capture": {
+        "path": "issue-425.json",
+        "bytes": 3804,
+        "sha256": "31f3363faf6591c942a2b804b7fd271c6b92d17b59cd07349c755a66351746a3",
+        "url": "https://api.github.com/repos/deepseek-ai/DeepGEMM/issues/425"
+      }
+    },
+    {
+      "number": 444,
+      "state": "open",
+      "updated_at": "2026-09-18T00:49:51Z",
+      "capture": {
+        "path": "issue-444.json",
+        "bytes": 6176,
+        "sha256": "0d82f4b8392728ef6998d5a1f665de33a59808297682ca54820c5ad37288b15d",
+        "url": "https://api.github.com/repos/deepseek-ai/DeepGEMM/issues/444"
+      }
+    }
+  ],
+  "errors": [],
+  "initial_sandbox_reference_probe_exit_code": 1,
+  "initial_failure": "Temporary failure in name resolution in sandbox",
+  "script_sha256": "2de8cd8d602d67ba906dbe743b356b84cdff9ba0ceba9154fc690c15bb0d8f9a",
+  "upstream_execution_validation": {
+    "architecture": "SM120",
+    "cuda": "13.2",
+    "validates_sm121": false,
+    "source": "nv_dev/README.md",
+    "pin": "b64107f2b9599ca76445b7f62eedf66bae1d095b"
+  },
+  "upstream_sm120_target": "compute_120f / sm_120f",
+  "exit_code": 0,
+  "source_capture": "evidence/dgx-deepgemm-recheck-r1/result.json",
+  "source_capture_sha256": "897d2087f0f7b012435366e5a3c1614ae3fa3209123919e02501c4e5f64b2545",
+  "public_reference_recheck_exit_code": 0
+}

@@ -1,5 +1,17 @@
 # Isolated OpenAI reactive API increment
 
+## DeepGEMM Spark eligibility rechecked — 2026-10-05
+
+Both public branch references remain at the assessed pins. All32 captured
+source/metadata files and23 Git blobs verify; the three reported issue snapshots
+are unchanged and open. The development README explicitly qualifies execution
+onSM120/CUDA13.2, notSM121: major-12 dispatch alone does not establish Spark
+execution. BF16 prefill/grouped MoE remains a future numerical/performance
+experiment after original-path parity. No dependency is installed, no GPU
+action occurs and the selected executor is unchanged. The initial sandbox DNS
+failure1 and successful public read0 are retained.
+[Assessment and recheck receipt](DGX-DEEPGEMM.md).
+
 ## Complete original GDN multi GPU operator bytes qualified — 2026-10-05
 
 The unchanged original `Scratch`/`Tables`/`block` produces34 complete initial/
