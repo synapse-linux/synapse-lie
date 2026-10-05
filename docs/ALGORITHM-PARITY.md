@@ -1,6 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Four original multi dispatches built in a private SDK
+
+The next candidate implements prep and pool through the row/stream/cache
+tables, sparse streams' individual score/selection windows, common chunks
+and the original four-warp/two-KV-head merge. Whole C17 validation precedes
+submission, with no new worker, stream, allocation, wait or commit. Explicit
+LIE finite/status and retained-loan work remains visible. The previous
+single-state entry stays available; the new model selection is not yet wired.
+
+Four focused contracts pass Debug/Release/ASanUBSanLSan; eight ARM64 contract
+controls and the SM121 SDK delta pass on dedicated `.158`. Six units compile,
+three numerical archives change,76 old archives remain identical, and three
+new C17 archives contain tables/contracts/composition. Controller/children are
+retired and all lease/source/artifact/reference STOP/free-GPU checks pass.
+[Contract, exact receipts and remaining gates](CUDA-ATTN-MULTI.md).
+
+This is compilation and HOST ownership evidence. Equal-input original multi
+GPU arithmetic/dispatch, fault/replay and actual model integration remain
+unqualified. Small-capacity scratch still has an extra unused reservation.
+PLE read-ahead, wider reviews and whole algorithm/performance gates remain
+open; no comparative throughput is admitted.
+
 ## Original decode tables reproduced in the shared C17 core
 
 The next decode restoration now has a generic `lie_row_tables` library linked

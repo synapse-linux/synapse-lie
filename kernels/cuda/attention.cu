@@ -1,9 +1,12 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: MIT AND Apache-2.0
+// Multi-table/merge mapping follows TensorFold17c73e189f5e6a5304cda7ea37f086f9c49b4788;
+// retain third_party/tensorfold-v061-path/{LICENSE,NOTICE}. Prior MIT body below.
 // Numerical algorithm translated from TensorFold attention.py/glue.py at
 // 191188075bca56a7c71074a79375eb4c1cb22e1c (MIT).
 // Copyright (c) 2026 TensorFold contributors; third_party/TensorFold-LICENSE.
 // CUDA mapping, C ABI, validation and fault propagation are LIE-owned.
 #include "lie/cuda_attention.h"
+#include "attn_multi_tables.cuh"
 #include "kv_math.cuh"
 #include <cuda_bf16.h>
 #include <math_constants.h>
@@ -123,11 +126,9 @@ template<bool quantized> __device__ __forceinline__ void cache_tile(
         for (unsigned j=0;j<8;++j) *(unsigned *)(tile+tile_index<256>(row,d+j*2))=values[j];
     }
 }
-template<bool quantized> __global__ __launch_bounds__(128) void chunks(lie_cuda_attention_args a) {
+template<bool quantized,unsigned NCH> __device__ __forceinline__ void chunk_row(lie_cuda_attention_args a,unsigned n,bool sparse) {
     unsigned r=blockIdx.x,hk=blockIdx.y,c=blockIdx.z,t=threadIdx.x,w=t/32,lane=t%32,g=lane/4,u=lane%4;
-    if (((const unsigned*)a.plan_status.data)[r]) return;
-    unsigned n=((const int*)a.counts.data)[r],start=c*512;if (start>=n) return;
-    bool sparse=((const int*)a.sparse.data)[r]!=0;
+    unsigned start=c*512;if (start>=n) return;
     __shared__ __align__(16) bf16 q[16*256],kv[64*256],prob[16*64];
     __shared__ float reduce[4*16],m[16],denom[16],alpha[16];
     bool bad=false;
@@ -223,9 +224,13 @@ template<bool quantized> __global__ __launch_bounds__(128) void chunks(lie_cuda_
 #pragma unroll
     for (unsigned j=0;j<8;++j) for (unsigned i=0;i<4;++i) {
         unsigned h=g+(i/2)*8,d=w*8+j*32+u*2+i%2;
-        if (h<12) ((float*)a.partial_o.data)[(((size_t)r*5+c)*24+hk*12+h)*256+d]=acc[j][i];
+        if (h<12) ((float*)a.partial_o.data)[(((size_t)r*NCH+c)*24+hk*12+h)*256+d]=acc[j][i];
     }
-    if (t<12) { size_t at=((size_t)r*5+c)*24+hk*12+t;((float*)a.partial_m.data)[at]=m[t];((float*)a.partial_l.data)[at]=denom[t]; }
+    if (t<12) { size_t at=((size_t)r*NCH+c)*24+hk*12+t;((float*)a.partial_m.data)[at]=m[t];((float*)a.partial_l.data)[at]=denom[t]; }
+}
+template<bool quantized> __global__ __launch_bounds__(128) void chunks(lie_cuda_attention_args a) {
+    unsigned r=blockIdx.x;if(((const unsigned*)a.plan_status.data)[r])return;
+    chunk_row<quantized,5>(a,((const int*)a.counts.data)[r],((const int*)a.sparse.data)[r]!=0);
 }
 template<bool quantized> __global__ void merge(lie_cuda_attention_args a) {
     unsigned r=blockIdx.x,h=blockIdx.y,t=threadIdx.x;
@@ -250,6 +255,106 @@ template<bool quantized> __global__ void merge(lie_cuda_attention_args a) {
     if (__syncthreads_or(bad)) { if (!t) atomicOr((unsigned*)a.status.data,(unsigned)LIE_ATTENTION_NUMERIC);return; }
 #pragma unroll
     for (unsigned i=0;i<4;++i) ((bf16*)a.out.data)[((size_t)r*24+h)*256+t*4+i]=out[i];
+}
+// Table dispatch follows unchanged attn_multi, with explicit LIE fault work.
+__global__ void plan_multi(lie_cuda_attention_args a,lie_attn_multi_device m) {
+    unsigned r=blockIdx.x,t=threadIdx.x,flag=0;int pos=m.posr[r],s=m.sid[r];
+    if(pos<0 || (unsigned)pos>=a.capacity || s<0 || (unsigned)s>=m.streams)flag|=LIE_ATTENTION_POSITION;
+    if(*(const unsigned*)a.prep_status.data)flag|=LIE_ATTENTION_UPSTREAM;
+    if(!flag && m.pool_status[s])flag|=LIE_ATTENTION_UPSTREAM;
+    if(!flag) {
+        unsigned end=(unsigned)pos+1;bool sparse=end/4>512;
+        if(sparse) {
+            if(((const unsigned*)a.selection_status.data)[r])flag|=LIE_ATTENTION_UPSTREAM;
+            unsigned n=2048+end%4;
+            if(((const int*)a.counts.data)[r]!=(int)n || ((const int*)a.sparse.data)[r]!=1)flag|=LIE_ATTENTION_SELECTION;
+            if(!flag) {
+                const int *ids=(const int*)a.ids.data+(size_t)r*2052;
+                for(unsigned i=t;i<n;i+=blockDim.x) {
+                    int v=ids[i];bool invalid=v<0 || (unsigned)v>=end;
+                    if(i<2048)invalid|=v%4!=(int)(i%4) || (unsigned)v>=end-end%4;
+                    else invalid|=(unsigned)v!=end-end%4+i-2048;
+                    if(i)invalid|=v<=ids[i-1] || (i%4 && (int64_t)v!=(int64_t)ids[i-1]+1);
+                    if(invalid)flag|=LIE_ATTENTION_SELECTION;
+                }
+            }
+        }
+        // Wholly dense streams never select: their counts/IDs may be untouched.
+    }
+    if(__syncthreads_or((flag&LIE_ATTENTION_SELECTION)!=0))flag|=LIE_ATTENTION_SELECTION;
+    if(!t) {
+        ((unsigned*)a.plan_status.data)[r]=flag;((unsigned*)a.chunk_status.data)[r]=0;
+        if(flag)atomicOr((unsigned*)a.status.data,flag);
+    }
+}
+template<bool quantized,unsigned NCH> __global__ __launch_bounds__(128) void chunks_multi(lie_cuda_attention_args a,lie_attn_multi_device m) {
+    unsigned r=blockIdx.x;if(((const unsigned*)a.plan_status.data)[r])return;
+    unsigned s=(unsigned)m.sid[r],n=(unsigned)m.posr[r]+1;bool sparse=n/4>512;
+    if(sparse)n=((const int*)a.counts.data)[r];
+    a.k.data=lie_attn_cache(m,s,0);a.v.data=lie_attn_cache(m,s,1);
+    a.k_scales.data=lie_attn_cache(m,s,2);a.v_scales.data=lie_attn_cache(m,s,3);
+    chunk_row<quantized,NCH>(a,n,sparse);
+}
+template<bool quantized,unsigned NCH> __global__ __launch_bounds__(128) void merge_multi(lie_cuda_attention_args a,lie_attn_multi_device mtab) {
+    unsigned r=blockIdx.x,t=threadIdx.x,h=blockIdx.y*12+t/8,d0=(t%8)*4;
+    if(((const unsigned*)a.plan_status.data)[r] || ((const unsigned*)a.chunk_status.data)[r])return;
+    bool active=t/8<12;unsigned n=(unsigned)mtab.posr[r]+1;
+    if(n/4>512)n=((const int*)a.counts.data)[r];
+    // Original gg[16], D256, four warps: each lane owns eight H32 groups.
+    float maximum=-CUDART_INF_F,denom=0,o[8][4]={};bool bad=false;
+    for(unsigned c=0;c<(n+511)/512;++c) {
+        size_t at=((size_t)r*NCH+c)*24+h;
+        float cm=active?((const float*)a.partial_m.data)[at]:-CUDART_INF_F;
+        float cl=active?((const float*)a.partial_l.data)[at]:0;
+        bad|=active && (!isfinite(cm) || !isfinite(cl) || cl<=0);
+        bool valid=cl>0;float next=valid?fmaxf(maximum,cm):maximum;
+        float x=valid?(maximum==-CUDART_INF_F?0:exponential(__fsub_rn(maximum,next))):1;
+        float y=valid?exponential(__fsub_rn(cm,next)):0;
+#pragma unroll
+        for(unsigned j=0;j<8;++j) {
+#pragma unroll
+            for(unsigned i=0;i<4;++i) {
+                float co=active?((const float*)a.partial_o.data)[at*256+d0+j*32+i]:0;
+                bad|=active && !isfinite(co);o[j][i]=__fmaf_rn(o[j][i],x,__fmul_rn(co,y));
+            }
+        }
+        denom=__fmaf_rn(denom,x,__fmul_rn(cl,y));maximum=next;
+    }
+    bad|=active && (!isfinite(denom) || denom<=0);float divisor=active?denom:1;
+    bf16 out[8][4];
+#pragma unroll
+    for(unsigned j=0;j<8;++j) {
+        if constexpr(quantized)normalize_h32(o[j],divisor);
+        else {
+#pragma unroll
+            for(unsigned i=0;i<4;++i)o[j][i]=divide(o[j][i],divisor);
+        }
+#pragma unroll
+        for(unsigned i=0;i<4;++i) { out[j][i]=__float2bfloat16_rn(o[j][i]);bad|=active && !isfinite(__bfloat162float(out[j][i])); }
+    }
+    if(__syncthreads_or(bad)) { if(!t)atomicOr((unsigned*)a.status.data,(unsigned)LIE_ATTENTION_NUMERIC);return; }
+    if(active) {
+#pragma unroll
+        for(unsigned j=0;j<8;++j) {
+#pragma unroll
+            for(unsigned i=0;i<4;++i)((bf16*)a.out.data)[((size_t)r*24+h)*256+d0+j*32+i]=out[j][i];
+        }
+    }
+}
+template<bool quantized,unsigned NCH> cudaError_t multi_kernels(const lie_cuda_attn_multi_args *a,lie_attn_multi_device m,unsigned chunks,cudaStream_t stream) {
+    chunks_multi<quantized,NCH><<<dim3(a->prep.rows,2,chunks),128,0,stream>>>(a->attention,m);
+    cudaError_t r=cudaGetLastError();if(r!=cudaSuccess)return r;
+    merge_multi<quantized,NCH><<<dim3(a->prep.rows,2),128,0,stream>>>(a->attention,m);
+    return cudaGetLastError();
+}
+template<bool quantized> cudaError_t multi_dispatch(const lie_cuda_attn_multi_args *a,lie_attn_multi_device m,unsigned nch,unsigned chunks,cudaStream_t stream) {
+    switch(nch) {
+        case 1:return multi_kernels<quantized,1>(a,m,chunks,stream);
+        case 2:return multi_kernels<quantized,2>(a,m,chunks,stream);
+        case 3:return multi_kernels<quantized,3>(a,m,chunks,stream);
+        case 4:return multi_kernels<quantized,4>(a,m,chunks,stream);
+        default:return multi_kernels<quantized,5>(a,m,chunks,stream);
+    }
 }
 __global__ void gate(lie_cuda_attn_gate_args a) {
     unsigned r=blockIdx.x,h=blockIdx.y,t=threadIdx.x;
@@ -279,6 +384,19 @@ extern "C" lie_status lie_cuda_attention_enqueue(const lie_cuda_attention_args *
     if ((c=cudaGetLastError())!=cudaSuccess) return result(c,e);
     if (a->bits) merge<true><<<dim3(a->rows,24),64,0,stream>>>(*a);else merge<false><<<dim3(a->rows,24),64,0,stream>>>(*a);
     return result(cudaGetLastError(),e);
+}
+// Private composition entry, after whole-cohort metadata validation.
+extern "C" lie_status lie_cuda_attention_multi_enqueue(const lie_cuda_attn_multi_args *a,lie_error *e) {
+    cudaStream_t stream=(cudaStream_t)a->prep.stream;cudaError_t r=cudaMemsetAsync(a->attention.status.data,0,4,stream);
+    lie_attn_multi_device m=lie_attn_multi_device_view(a);
+    if(r==cudaSuccess) { plan_multi<<<a->prep.rows,128,0,stream>>>(a->attention,m);r=cudaGetLastError(); }
+    unsigned capacity=a->prep.capacity,keys=0,nch=((capacity<2051?capacity:2051)+511)/512;
+    const lie_row_tables_segment *v=(const lie_row_tables_segment*)a->tables.segments.data;
+    for(unsigned s=0;s<a->tables.streams;++s) { unsigned end=v[s].first+v[s].rows;if(end>keys)keys=end; }
+    if(capacity>2048 && keys>2051)keys=2051;
+    unsigned chunks=(keys+511)/512;if(chunks>nch)chunks=nch;
+    if(r==cudaSuccess)r=a->prep.bits?multi_dispatch<true>(a,m,nch,chunks,stream):multi_dispatch<false>(a,m,nch,chunks,stream);
+    return result(r,e);
 }
 extern "C" lie_status lie_cuda_attn_gate_enqueue(const lie_cuda_attn_gate_args *a,lie_error *e) {
     lie_cuda_attn_gate_sizes s;lie_status st=lie_cuda_attn_gate_validate(a,&s,e);if (st!=LIE_OK) return st;cudaStream_t stream=(cudaStream_t)a->stream;

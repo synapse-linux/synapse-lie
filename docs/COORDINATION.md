@@ -1,5 +1,22 @@
 # DS4 / synapse-lie coordination
 
+## Multi attention private build retired — 2026-10-05
+
+native-attn-multi-build-r1/capsulebb09e90a4ef901ff finishes0/all3 arms under the
+same `.158` EX|NB lease device66306/inode35395086. Supervisor284621/start91431857
+is absent and the real SSH launcher is reaped0. Four ARM64 Release/four sanitizer
+HOST contracts and six production compilation units pass. Three numerical
+archives change in a new private SDK;76 old archives stay identical and three
+C17 archives are added. No GPU operator or model forward runs in this build.
+
+Source/artifact/reference STOP/configuration/free-GPU postflight all pass.
+Result SHA256d16fab1739318666121aff6fc1435579252392f4fcfdafa59fa7d8087bdf2abb.
+No foreign signal, install/tuning/deployment, reference activation or other-host
+mutation occurs. The unused14-file upload precedes a15-file capsule with the
+required row-table fixture, before any admission. The next GPU comparison must
+reacquire with fresh checks; compilation is not a standing lease or inference
+qualification. [Complete scope](CUDA-ATTN-MULTI.md).
+
 ## Original prompt dispatch/model witness retired successfully — 2026-10-05
 
 native-qsa-pool-model-r1/capsule575b6f12491d4fb2 finishes0/all three arms under

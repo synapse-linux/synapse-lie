@@ -1,4 +1,6 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: MIT AND Apache-2.0
+// Multi-table dispatch follows TensorFold17c73e189f5e6a5304cda7ea37f086f9c49b4788;
+// retain third_party/tensorfold-v061-path/{LICENSE,NOTICE}. Prior MIT body below.
 // Numerical preparation translated from TensorFold glue.py (_attn_prep),
 // 191188075bca56a7c71074a79375eb4c1cb22e1c; rotary image/text modes from MiaAI
 // recipe c506d4c1498a32be7f8f9bd5555a2105caea9c10 patch 0008.
@@ -6,6 +8,7 @@
 // See third_party/TensorFold-LICENSE and third_party/MiaAI-TensorFold-LICENSE.
 // C contracts, candidate ownership and numerical guards are LIE-owned.
 #include "lie/cuda_attn_prep.h"
+#include "attn_multi_tables.cuh"
 #include "kv_math.cuh"
 #include <cuda_bf16.h>
 #include <cstdio>
@@ -13,11 +16,9 @@ namespace {
 __device__ float bf(float x) { return __bfloat162float(__float2bfloat16_rn(x)); }
 __device__ float div_full(float x,float y) { float z;asm("div.full.f32 %0, %1, %2;":"=f"(z):"f"(x),"f"(y));return z; }
 __device__ float root(float x) { float y;asm("sqrt.approx.ftz.f32 %0, %1;":"=f"(y):"f"(x));return y; }
-template<bool GUARDED> __global__ void prep(lie_cuda_attn_prep_args a,const unsigned *guard) {
-    if constexpr(GUARDED) { if(*guard) { if(!threadIdx.x)atomicOr((unsigned*)a.status.data,(unsigned)LIE_ATTN_PREP_UPSTREAM);return; } }
-    unsigned t=threadIdx.x,h=blockIdx.y,r=blockIdx.x,p0=*(const unsigned*)a.position.data,*status=(unsigned*)a.status.data;
-    if (p0>a.context || a.rows>a.context-p0) { if (!t) atomicOr(status,LIE_ATTN_PREP_POSITION);return; }
-    unsigned pos=p0+r;const __nv_bfloat16 *p=(const __nv_bfloat16*)a.projected.data+(size_t)r*13952;
+__device__ __forceinline__ void prep_row(lie_cuda_attn_prep_args a,unsigned pos) {
+    unsigned t=threadIdx.x,h=blockIdx.y,r=blockIdx.x,*status=(unsigned*)a.status.data;
+    const __nv_bfloat16 *p=(const __nv_bfloat16*)a.projected.data+(size_t)r*13952;
     if (h==30) {
         float raw[4]={};bool bad=false;
 #pragma unroll
@@ -81,6 +82,22 @@ template<bool GUARDED> __global__ void prep(lie_cuda_attn_prep_args a,const unsi
     }
     if (h>=24 && h<26 && a.bits && !(t%8)) { size_t at=((size_t)pos*2+h-24)*8+t/8;((__half*)a.k_scales.data)[at]=ks;((__half*)a.v_scales.data)[at]=vs; }
 }
+template<bool GUARDED> __global__ void prep(lie_cuda_attn_prep_args a,const unsigned *guard) {
+    if constexpr(GUARDED) { if(*guard) { if(!threadIdx.x)atomicOr((unsigned*)a.status.data,(unsigned)LIE_ATTN_PREP_UPSTREAM);return; } }
+    unsigned p0=*(const unsigned*)a.position.data;
+    if(p0>a.context || a.rows>a.context-p0) { if(!threadIdx.x)atomicOr((unsigned*)a.status.data,LIE_ATTN_PREP_POSITION);return; }
+    prep_row(a,p0+blockIdx.x);
+}
+__global__ void prep_multi(lie_cuda_attn_prep_args a,lie_attn_multi_device m,const unsigned *guard) {
+    if(guard && *guard) { if(!threadIdx.x)atomicOr((unsigned*)a.status.data,(unsigned)LIE_ATTN_PREP_UPSTREAM);return; }
+    int s=m.sid[blockIdx.x],pos=m.posr[blockIdx.x];
+    if(s<0 || (unsigned)s>=m.streams || pos<0 || (unsigned)pos>=a.capacity) {
+        if(!threadIdx.x)atomicOr((unsigned*)a.status.data,(unsigned)LIE_ATTN_PREP_POSITION);return;
+    }
+    a.k.data=lie_attn_cache(m,s,0);a.v.data=lie_attn_cache(m,s,1);
+    a.k_scales.data=lie_attn_cache(m,s,2);a.v_scales.data=lie_attn_cache(m,s,3);a.index_keys.data=lie_attn_cache(m,s,4);
+    prep_row(a,(unsigned)pos);
+}
 }
 static lie_status enqueue(const lie_cuda_attn_prep_args *a,lie_cuda_span guard,lie_error *e) {
     lie_cuda_attn_prep_sizes s;lie_status st=guard.data?lie_cuda_attn_prep_guard_validate(a,guard,e):lie_cuda_attn_prep_validate(a,&s,e);if (st!=LIE_OK) return st;
@@ -96,4 +113,15 @@ static lie_status enqueue(const lie_cuda_attn_prep_args *a,lie_cuda_span guard,l
 extern "C" lie_status lie_cuda_attn_prep_enqueue(const lie_cuda_attn_prep_args *a,lie_error *e) { return enqueue(a,{},e); }
 extern "C" lie_status lie_cuda_attn_prep_guard_enqueue(const lie_cuda_attn_prep_args *a,lie_cuda_span g,lie_error *e) {
     lie_status s=lie_cuda_attn_prep_guard_validate(a,g,e);return s==LIE_OK?enqueue(a,g,e):s;
+}
+// Private composition entry: the whole cohort has already been validated.
+extern "C" lie_status lie_cuda_attn_prep_multi_enqueue(const lie_cuda_attn_multi_args *a,lie_cuda_span g,lie_error *e) {
+    cudaStream_t stream=(cudaStream_t)a->prep.stream;cudaError_t r=cudaMemsetAsync(a->prep.status.data,0,4,stream);
+    if(r==cudaSuccess) {
+        prep_multi<<<dim3(a->prep.rows,31),64,0,stream>>>(a->prep,lie_attn_multi_device_view(a),(const unsigned*)g.data);
+        r=cudaGetLastError();
+    }
+    if(r==cudaSuccess)return LIE_OK;
+    if(e)std::snprintf(e->message,sizeof(e->message),"CUDA multi attention preparation: %s; drain stream",cudaGetErrorString(r));
+    return LIE_BACKEND_FAILED;
 }

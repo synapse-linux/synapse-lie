@@ -1,5 +1,14 @@
 # Provenance and dependency boundaries
 
+The [multi attention candidate](../docs/CUDA-ATTN-MULTI.md) derives table routing
+and the four-warp merge mapping from `attn_multi.py`/`attention.py` at
+17c73e189f5e6a5304cda7ea37f086f9c49b4788. The affected CUDA files and private
+table helper carry `MIT AND Apache-2.0`, retaining the frozen LICENSE/NOTICE
+and their preceding MIT numerical ancestry. Checked C17 contracts, composition,
+fixtures and tools are independently authored MIT. No original file or
+qualified archive is edited; the six-unit build is isolated in a new private
+SDK and is not GPU arithmetic or selected-model evidence.
+
 The [shared C17 row/cache tables](../docs/ROW-TABLES.md) translate the HOST
 table order of `attn_multi.Step` at17c73e189f5e6a5304cda7ea37f086f9c49b4788.
 `src/row_tables.c` carries `MIT AND Apache-2.0` and references the unchanged

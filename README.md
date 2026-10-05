@@ -26,6 +26,9 @@ The next decode restoration has [shared C17 row/cache tables](docs/ROW-TABLES.md
 280 unchanged-original HOST cases per compiler and Debug/Release/sanitizer
 ownership tests pass. Four multi kernel dispatches and model integration remain
 open; metadata equality does not establish inference or whole-path parity.
+The [four multi dispatches and original merge geometry](docs/CUDA-ATTN-MULTI.md)
+now compile in a private SM121 SDK; four ARM64 contracts pass in each of Release
+and ASan/UBSan/LSan. Equal-input GPU controls and model selection remain open.
 
 The native Qwen executor now has an explicit `--gdn-flow original` path through
 state-owned pending tables, retained projections, original GDN multi decode and

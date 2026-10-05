@@ -1,5 +1,23 @@
 # Isolated OpenAI reactive API increment
 
+## Original multi attention candidate compiles on SM121 — 2026-10-05
+
+The new C17 composition validates whole cohorts before prep/pool/table-routed
+chunks/merge and sparse streams' own QSA windows. The merge now uses the original
+two-KV-head/four-warp geometry. Shared reactive ownership is preserved; no
+allocation, worker, HTTP, wait or commit is introduced. Existing single-state
+entries remain. Four HOST contracts pass Debug/Release/ASanUBSanLSan; failed
+warning and position/HOST-alias preparations stay retained.
+
+Dedicated native-attn-multi-build-r1/capsulebb09e90a4ef901ff passes all3 arms:
+four ARM64 Release/four sanitizer contracts and six-unit SM121 SDK delta.
+Three numerical archives change,76 remain identical; three new C17 archives
+hold generic tables, contracts and composition. Supervisor284621/start91431857
+retired, launcher reaped0; all lease/source/artifact/reference STOP/free-GPU
+checks pass. No GPU operator/model run occurs in this build. Equal-input
+original multi GPU controls, CUDA fault/replay and model selection still precede
+algorithm/performance acceptance. [Exact scope and receipts](CUDA-ATTN-MULTI.md).
+
 ## Original decode table metadata restored in shared core — 2026-10-05
 
 New generic C17 `lie_row_tables`, linked by `lie_core`, reproduces the original

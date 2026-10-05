@@ -1,5 +1,14 @@
 # Experimental transitional execution ABI 2
 
+The additive [multi attention ABI1](CUDA-ATTN-MULTI.md) exposes plain C17
+row-table/position loans, raw DEVICE spans, primitive descriptors and a borrowed
+opaque stream. It introduces no CUDA SDK/Torch/C++ public type or change to
+executor/state/session/generation/metrics layouts. Whole validation precedes
+four numerical dispatches and each sparse stream's QSA; every loan remains
+owned through completion/drain. Eight ARM64 HOST controls and SM121 SDK compile
+pass; device table sealing/identity, GPU numerical/fault/replay, async owner and
+actual model selection remain caller/integration obligations and open gates.
+
 The additive [shared row-table ABI1](ROW-TABLES.md) uses only C17 HOST spans,
 contiguous stream descriptors and opaque integer pointer loans. It packs exact
 I32 row/stream/frontier/count and I64 layer/field/stream tables into caller
