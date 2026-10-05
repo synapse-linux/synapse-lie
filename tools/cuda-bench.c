@@ -31,7 +31,7 @@ static uint64_t now_ns(void) {
 struct bench_options {
     const char *model,*tokens,*output;
     uint32_t context,chunk,outputs,users,kv_bits,timeout,plan_only,ignore_eos,keep_prefill_logits,io_workers;
-    uint32_t resident,warmups,repetitions,host_sampling;
+    uint32_t resident,warmups,repetitions,host_sampling,original_gdn;
     uint64_t budget;
     lie_sampling sampling;
 };
@@ -66,6 +66,7 @@ static int options(int argc,char **argv,struct bench_options *out) {
         else if(!strcmp(key,"--top-p")) { if(!real(v,&o.sampling.top_p) || o.sampling.top_p<0 || o.sampling.top_p>1)return 0; }
         else if(!strcmp(key,"--seed")) { if(!integer(v,UINT64_MAX,&o.sampling.seed))return 0; }
         else if(!strcmp(key,"--sampling")) { if(!strcmp(v,"host"))o.host_sampling=1;else if(!strcmp(v,"device"))o.host_sampling=0;else return 0; }
+        else if(!strcmp(key,"--gdn-flow")) {if(!strcmp(v,"original"))o.original_gdn=1;else if(!strcmp(v,"eager"))o.original_gdn=0;else return 0;}
         else {
             if(!integer(v,UINT32_MAX,&n))return 0;
             if(!strcmp(key,"--context"))o.context=(uint32_t)n;
@@ -128,7 +129,7 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
     if(!c || o->context>c->context || n>o->context-o->outputs)return LIE_INVALID;
     *p=(struct bench_plan){0};
     p->session=(lie_cuda_qwen_session_options){o->context,n<o->chunk?n:o->chunk,o->kv_bits,10,0,0,0};
-    lie_status r=lie_cuda_qwen_session_plan(host,&p->session,&p->sizes,e);if(r!=LIE_OK)return r;
+    lie_status r=o->original_gdn?lie_cuda_qwen_session_cycle_plan(host,&p->session,&p->sizes,e):lie_cuda_qwen_session_plan(host,&p->session,&p->sizes,e);if(r!=LIE_OK)return r;
     p->session.device_budget_bytes=p->sizes.device_bytes;p->session.pinned_budget_bytes=p->sizes.pinned_bytes;p->session.host_budget_bytes=p->sizes.host_bytes;
     for(uint32_t i=0;i<1+c->layers+c->ple_count;++i) {
         lie_qwen_model_weight_group g;r=lie_qwen_model_weights_group(host,i,&g,e);if(r!=LIE_OK)return r;
@@ -177,7 +178,7 @@ static int run_trial(const struct bench_options *o,const struct bench_plan *p,
     for(uint32_t i=0;i<o->users;++i) {
         q[i].ids=calloc(o->outputs,sizeof(*q[i].ids));q[i].times=calloc(o->outputs,sizeof(*q[i].times));
         if(!q[i].ids || !q[i].times || lie_flow_create(&p->flow,&q[i].flow)!=LIE_FLOW_OK) { status=3;goto cleanup; }
-        CHECK(lie_cuda_qwen_execution_create(weights,io,&p->session,&q[i].owner,&q[i].execution,&error),"session creation");
+        CHECK(o->original_gdn?lie_cuda_qwen_execution_cycle_create(weights,io,&p->session,&q[i].owner,&q[i].execution,&error):lie_cuda_qwen_execution_create(weights,io,&p->session,&q[i].owner,&q[i].execution,&error),"session creation");
         if(o->host_sampling)q[i].execution.sampling=NULL;
         CHECK(lie_generator_create(&q[i].execution,ids,n,&p->generator,q[i].flow,&q[i].generator,&error),"generator creation");
     }
@@ -256,7 +257,7 @@ cleanup:
     uint64_t retired=now_ns();
     if(!o->resident) { fprintf(out,"{\"event\":\"input\",\"ids\":[");for(uint32_t i=0;i<n;++i)fprintf(out,"%s%d",i?",":"",ids[i]);fputs("]}\n",out); }
     uint32_t device_sampling=0;(void)lie_cuda_sampling_supported(lie_qwen_model_weights_config(lie_cuda_qwen_weights_catalogue(weights))->vocab,&o->sampling,&device_sampling,NULL);
-    fprintf(out,"{\"event\":\"run\",\"status\":%d,\"mode\":\"ar\",\"sampling_backend\":\"%s\",\"prefill_logits\":\"%s\",\"seed\":%"PRIu64",\"temperature\":%.17g,\"top_k\":%u,\"top_p\":%.17g,\"ignore_eos\":%s",status,!o->host_sampling && device_sampling?"device":"host",o->keep_prefill_logits?"each":"last",o->sampling.seed,o->sampling.temperature,o->sampling.top_k,o->sampling.top_p,o->ignore_eos?"true":"false");
+    fprintf(out,"{\"event\":\"run\",\"status\":%d,\"mode\":\"ar\",\"gdn_flow\":\"%s\",\"sampling_backend\":\"%s\",\"prefill_logits\":\"%s\",\"seed\":%"PRIu64",\"temperature\":%.17g,\"top_k\":%u,\"top_p\":%.17g,\"ignore_eos\":%s",status,o->original_gdn?"original-pending":"eager",!o->host_sampling && device_sampling?"device":"host",o->keep_prefill_logits?"each":"last",o->sampling.seed,o->sampling.temperature,o->sampling.top_k,o->sampling.top_p,o->ignore_eos?"true":"false");
     if(!o->resident)fprintf(out,",\"load_ns\":%"PRIu64,load_ns);
     fprintf(out,",\"setup_ns\":%"PRIu64",\"generation_ns\":%"PRIu64,setup_end?setup_end-setup_start:0,start?end-start:0);
     if(o->resident)fprintf(out,",\"retirement_ns\":%"PRIu64,end?retired-end:0);
@@ -291,6 +292,7 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     lie_error error={0};struct bench_plan p;lie_status r=plan(o,host,n,&p,&error);
     if(r!=LIE_OK) { diagnostic("plan",r,&error);return 2; }
     fprintf(out,"{\"event\":\"plan\",\"schema\":\"%s\",\"engine\":\"lie-owned-cuda\",\"prompt_tokens\":%u,\"output_limit\":%u,\"context\":%u,\"chunk\":%u,\"concurrency\":%u,\"kv_bits\":%u,\"weights_bytes\":%"PRIu64",\"loading_peak_device_bytes\":%"PRIu64",\"loading_staging_bytes\":%"PRIu64",\"session_device_bytes\":%"PRIu64",\"session_pinned_bytes\":%"PRIu64",\"session_host_bytes\":%"PRIu64",\"accounted_bytes\":%"PRIu64",\"memory_budget_bytes\":%"PRIu64",\"io_workers\":%u,\"io_worker_stack_bytes\":%"PRIu64",\"metadata_only\":%s",o->resident?"synapse-lie.cuda-bench.v2":"synapse-lie.cuda-bench.v1",n,o->outputs,o->context,p.session.max_rows,o->users,o->kv_bits,p.resident,p.weights.device_budget_bytes,p.weights.staging_budget_bytes,p.sizes.device_bytes,p.sizes.pinned_bytes,p.sizes.host_bytes,p.accounted,o->budget,o->io_workers,(uint64_t)o->io_workers*LIE_IO_WORKER_STACK_BYTES,o->plan_only?"true":"false");
+    fprintf(out,",\"gdn_flow\":\"%s\"",o->original_gdn?"original-pending":"eager");
     if(o->resident)fprintf(out,",\"warmups\":%u,\"repetitions\":%u,\"state_policy\":\"fresh-session-per-trial\"",o->warmups,o->repetitions);
     fputs("}\n",out);
     if(fflush(out))return 3;
@@ -355,6 +357,7 @@ static void usage(void) {
           "  --seed N --temperature N --top-k N --top-p N --ignore-eos --timeout SECONDS\n"
           "  --io-workers N        Fixed I/O workers, 1..64 (default 16); one inference owner\n"
           "  --sampling device|host  Device default; host is an explicit comparison control\n"
+          "  --gdn-flow eager|original  Original retained pending decode (qualification opt-in)\n"
           "  --warmups N --repetitions N  Resident trials; fresh sessions, one weight load (total <=128)\n"
           "  --prefill-heads  Compute unused intermediate prompt logits for comparison\n"
           "Input: whitespace-separated physical token IDs. CUDA text AR; no tokenizer, MTP or vision.\n",stdout);

@@ -166,6 +166,22 @@ static void io_failure(lie_cuda_qwen_weights *w,lie_io *q) {
 static void *other(void *p) { lie_cuda_qwen_session *s=p;lie_cuda_qwen_session_status st;assert(lie_cuda_qwen_session_snapshot(s,&st,NULL)==LIE_WRONG_OWNER && lie_cuda_qwen_session_close(&s,NULL)==LIE_WRONG_OWNER);return NULL; }
 #ifdef LIE_SESSION_STUB
 extern unsigned session_test_fault,session_test_skip,session_test_resources,session_test_arms;extern int session_test_device;
+static void original_acceptance(lie_cuda_qwen_weights *w,lie_io *q,const lie_qwen_model_weights *host) {
+    lie_cuda_qwen_session_sizes z;ok(lie_cuda_qwen_session_cycle_plan(host,&options,&z,&error));
+    lie_cuda_qwen_session_options o=options;o.device_budget_bytes=z.device_bytes;o.pinned_budget_bytes=z.pinned_bytes;o.host_budget_bytes=z.host_bytes;
+    for(unsigned i=0;i<3;++i){lie_cuda_qwen_session_options small=o;if(!i)--small.device_budget_bytes;else if(i==1)--small.pinned_budget_bytes;else --small.host_budget_bytes;lie_cuda_qwen_session *s=NULL;assert(lie_cuda_qwen_session_cycle_create(w,q,&small,&s,&error)==LIE_RESOURCE_LIMIT && !s);}
+    for(unsigned cancelled=0;cancelled<2;++cancelled) {
+        lie_cuda_qwen_session *s=NULL;ok(lie_cuda_qwen_session_cycle_create(w,q,&o,&s,&error));int32_t id=1;lie_cuda_qwen_session_ticket t;
+        ok(lie_cuda_qwen_session_begin(s,&id,1,LIE_QWEN_SESSION_PREFILL,&t,&error));pump(&s,&t,1,q);ok(lie_cuda_qwen_session_resolve(s,t,1,&error));assert(state(s).position==1 && state(s).phase==LIE_QWEN_SESSION_IDLE);
+        ok(lie_cuda_qwen_session_begin(s,&id,1,LIE_QWEN_SESSION_DECODE,&t,&error));pump(&s,&t,1,q);ok(lie_cuda_qwen_session_resolve(s,t,1,&error));
+        assert(state(s).phase==LIE_QWEN_SESSION_WAIT_GPU && state(s).position==1 && state(s).rows==1);
+        assert(lie_cuda_qwen_session_resolve(s,t,0,&error)==LIE_INVALID && lie_cuda_qwen_session_close(&s,&error)==LIE_INVALID);
+        if(cancelled)ok(lie_cuda_qwen_session_cancel(s,t,&error));
+        for(unsigned n=0;n<16 && state(s).phase!=LIE_QWEN_SESSION_IDLE;++n)ok(lie_cuda_qwen_session_advance(s,t,&error));
+        assert(state(s).phase==LIE_QWEN_SESSION_IDLE && state(s).position==2 && !state(s).rows && state(s).outcome==(cancelled?LIE_CANCELLED:LIE_OK));
+        ok(lie_cuda_qwen_session_close(&s,&error));
+    }
+}
 static void close_failed(lie_cuda_qwen_session **s,lie_io *q) {
     session_test_fault=0;session_test_skip=0;
     for(;;) { assert(lie_io_drain(q)==LIE_IO_OK);lie_status r=lie_cuda_qwen_session_close(s,&error);if(r==LIE_OK)return;assert(r==LIE_INVALID && *s);wait_io(q); }
@@ -237,6 +253,7 @@ int main(void) {
     lie_cuda_qwen_session *s=create(weights,q);pthread_t peer;assert(!pthread_create(&peer,NULL,other,s) && !pthread_join(peer,NULL));ok(lie_cuda_qwen_session_close(&s,&error));
     uint16_t reference[2][3][129];matrix(weights,q,host,reference);interleave(weights,q,reference);state_only(weights,q);io_failure(weights,q);
 #ifdef LIE_SESSION_STUB
+    original_acceptance(weights,q,host);
     faults(weights,q);
     sampling_faults(weights,q);
 #endif

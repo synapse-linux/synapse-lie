@@ -13,7 +13,7 @@ p = argparse.ArgumentParser(description=__doc__)
 for key in ('capsule', 'attempt'):
     p.add_argument('--' + key, required=True)
 a = p.parse_args()
-if a.attempt not in ('native-gdn-cycle-qualification-r1', 'native-gdn-cycle-qualification-r2', 'native-gdn-cycle-qualification-r3', 'native-gdn-cycle-qualification-r4') or len(a.capsule) != 16 or any(
+if a.attempt not in ('native-gdn-cycle-qualification-r1', 'native-gdn-cycle-qualification-r2', 'native-gdn-cycle-qualification-r3', 'native-gdn-cycle-qualification-r4', 'native-gdn-cycle-qualification-r5') or len(a.capsule) != 16 or any(
         c not in '0123456789abcdef' for c in a.capsule):
     p.error('Expected the known owned cycle qualification/capsule')
 ROOT = Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark')
@@ -30,7 +30,7 @@ OUT = ROOT / 'evidence' / a.attempt
 BUILD = ROOT / 'builds' / a.attempt
 PRIOR = ROOT / 'evidence/native-gdn-cycle-qualification-r2'
 PRIOR_BUILD = ROOT / 'builds/native-gdn-cycle-qualification-r2'
-FROZEN_CONTROLS = a.attempt in ('native-gdn-cycle-qualification-r3', 'native-gdn-cycle-qualification-r4')
+FROZEN_CONTROLS = a.attempt in ('native-gdn-cycle-qualification-r3', 'native-gdn-cycle-qualification-r4', 'native-gdn-cycle-qualification-r5')
 OUT.mkdir(exist_ok=False)
 
 
@@ -104,7 +104,7 @@ try:
         record.update(frozen_witness=str(PRIOR / 'equal-input-ordinary/operator'),
                       frozen_witness_result_sha256=digest(PRIOR / 'equal-input-ordinary/operator/result.json'),
                       previous_observer_failure_sha256=digest(PRIOR / 'result.json'))
-    if a.attempt == 'native-gdn-cycle-qualification-r4':
+    if a.attempt in ('native-gdn-cycle-qualification-r4','native-gdn-cycle-qualification-r5'):
         missing_mount = ROOT / 'evidence/native-gdn-cycle-qualification-r3/result.json'
         if digest(missing_mount) != '7509a6d010d369abe5a522359a7ffc9aac469cfe08070461a925269814b658eb':
             raise RuntimeError('Previous immutable witness-mount failure changed')
@@ -119,6 +119,20 @@ try:
             raise RuntimeError('Previous immutable build artifact inventory differs')
         immutable += [Path(x) for x in previous['source_files_verified'] if Path(x) not in immutable]
         record['previous_witness_mount_failure_sha256'] = digest(missing_mount)
+    if a.attempt=='native-gdn-cycle-qualification-r5':
+        failed=ROOT/'evidence/native-gdn-cycle-qualification-r4/result.json'
+        if digest(failed)!='5e580f42ceb586271bc7278ae609c24632513ff52a39b527f78620cf08e637bc':raise RuntimeError('Prior initcheck observer failure changed')
+        previous=json.loads(failed.read_text());old=o.identity(previous['supervisor']['pid'])
+        if previous['exit_code']!=125 or not previous.get('ended_ns') or (old and old['start_ticks']==previous['supervisor']['start_ticks']):raise RuntimeError('Prior cycle qualification not retired')
+        artifacts.update({str(ROOT/'builds/native-gdn-cycle-qualification-r4'/name):h for name,h in previous['candidate_artifacts_sha256'].items()})
+        if len(artifacts)!=99:raise RuntimeError('Prior build inventory differs')
+        immutable += [Path(x) for x in previous['source_files_verified'] if Path(x) not in immutable]
+        observer=ROOT/'evidence/native-cuda-event-observer-r2/result.json'
+        if digest(observer)!='d83f5a1d4d02c11f0f542217ec46bdb8df42fa9c7891788a95a267867d5a9d57':raise RuntimeError('API observer proof changed')
+        obs=json.loads(observer.read_text())
+        if obs['exit_code'] or obs['observations']['ordinary']['actual_not_ready'] is not True or obs['observations']['initcheck']['synchronized_api']!=['cudaMemcpyAsync']:raise RuntimeError('API synchronization proof missing')
+        immutable += [Path(x) for x in obs['source_files_verified'] if Path(x) not in immutable]
+        record.update(previous_initcheck_observer_failure_sha256=digest(failed),api_observer_sha256=digest(observer),numerical_coverage_reduced=False)
     for name, h in artifacts.items():
         if digest(Path(name)) != h:
             raise RuntimeError('Qualified artifact changed: ' + name)
@@ -220,6 +234,8 @@ print(json.dumps({'abi_probe_exit_code':abi.returncode}),flush=True)
         argv = ['python3', '-B', *probe, '--output', str(OUT / name / 'operator')]
         if tool or FROZEN_CONTROLS:
             argv += ['--frozen-witness', record.get('frozen_witness', str(OUT / 'equal-input-ordinary/operator'))]
+        if tool=='initcheck' and a.attempt=='native-gdn-cycle-qualification-r5':
+            argv += ['--event-observer','api-synchronized']
         if tool:
             argv = ['compute-sanitizer', '--tool', tool, '--error-exitcode', '99', *argv]
         arm(name, argv, gpu=True)

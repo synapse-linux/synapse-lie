@@ -13,6 +13,7 @@ typedef struct lie_cuda_qwen_execution lie_cuda_qwen_execution;
  * Binding output is untouched on failure and borrowed until explicit close. */
 size_t lie_cuda_qwen_execution_storage(void);
 lie_status lie_cuda_qwen_execution_create(lie_cuda_qwen_weights *,lie_io *,const lie_cuda_qwen_session_options *,lie_cuda_qwen_execution **,lie_execution *,lie_error *);
+lie_status lie_cuda_qwen_execution_cycle_create(lie_cuda_qwen_weights *,lie_io *,const lie_cuda_qwen_session_options *,lie_cuda_qwen_execution **,lie_execution *,lie_error *);
 /* Retire generators/borrowers first. Does not close shared I/O or weight store.
  * IDLE/FAILED session only; active normal work must cancel/advance/resolve. */
 lie_status lie_cuda_qwen_execution_close(lie_cuda_qwen_execution **,lie_error *);

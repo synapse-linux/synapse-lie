@@ -9,7 +9,7 @@
 #include <string.h>
 typedef struct {
     lie_execution_state state;int32_t input[64],candidate[8];float logits[4];uint16_t bf16[4];
-    unsigned begins,advances,resolves,retired,gate,bits,fault,bad,late_cancel,mode,state_windows,native;int32_t token;
+    unsigned begins,advances,resolves,retired,gate,bits,fault,bad,late_cancel,mode,state_windows,native,async,committing;int32_t token;
     lie_flow *flow;
 } model;
 static lie_error error;static unsigned fail_allocation,allocations;
@@ -25,6 +25,10 @@ static lie_status begin(void *p,const int32_t *ids,uint32_t n,uint32_t mode,uint
 }
 static lie_status advance(void *p,uint64_t ticket,lie_error *e) {
     (void)e;model *m=p;assert(ticket==m->state.ticket);++m->advances;if(fault(m,3))return LIE_BACKEND_FAILED;
+    if(m->committing) {
+        if(m->gate){memcpy(m->input+m->state.position,m->candidate,m->state.rows*4);m->state.position+=m->state.rows;m->state.rows=0;m->state.phase=LIE_EXECUTION_IDLE;m->committing=0;}
+        return LIE_OK;
+    }
     if(m->state.phase==LIE_EXECUTION_RUNNABLE)m->state.phase=LIE_EXECUTION_WAIT_DEVICE;
     else if(m->gate)m->state.phase=LIE_EXECUTION_READY;
     return LIE_OK;
@@ -37,6 +41,7 @@ static lie_status logits(void *p,uint64_t ticket,lie_execution_logits *out,lie_e
 }
 static lie_status resolve(void *p,uint64_t ticket,uint32_t accept,lie_error *e) {
     (void)e;model *m=p;assert(ticket==m->state.ticket && m->state.phase==LIE_EXECUTION_READY);if(fault(m,5))return LIE_BACKEND_FAILED;++m->resolves;
+    if(accept && m->async){m->committing=1;m->gate=0;m->state.phase=LIE_EXECUTION_WAIT_DEVICE;return LIE_OK;}
     if(accept) { assert(m->state.outcome==LIE_OK);memcpy(m->input+m->state.position,m->candidate,m->state.rows*4);m->state.position+=m->state.rows;if(m->bad==3)++m->state.position; }
     m->state.rows=0;m->state.phase=LIE_EXECUTION_IDLE;if(m->late_cancel)assert(lie_flow_cancel(m->flow)==LIE_FLOW_OK);return LIE_OK;
 }
@@ -152,4 +157,25 @@ static void device_tokens(void) {
     }
     puts("Execution token loans: explicit configuration, credit/commit, invalid-token/shape refusal and retirement PASS (CPU SYNTHETIC ONLY)");
 }
-int main(void) { device_tokens();validation();for(unsigned keep=0;keep<2;++keep) { success(0,0,keep);success(1,0,keep);success(0,1,keep); }stop_after_output();cancellations();failures();puts("Shared AR generation: chunked input, demand, borrowed-output pressure, cancellation, stop/length, stateless sampling and accepted/published frontiers PASS (CPU SYNTHETIC EXECUTION ONLY)");return 0; }
+static void asynchronous_acceptance(void) {
+    for(unsigned cancel_commit=0;cancel_commit<2;++cancel_commit) {
+        model m=initial();lie_flow *f=flow();lie_generator_options o=options();o.max_tokens=2;
+        lie_execution x=binding(&m);lie_generator *g=NULL;int32_t ids[]={2,3};
+        ok(lie_generator_create(&x,ids,2,&o,f,&g,&error));assert(lie_flow_request(f,2)==LIE_FLOW_OK);
+        for(unsigned n=0;n<128 && !state(g).output_tokens;++n)step(g);
+        assert(state(g).output_tokens==1 && state(g).position==2);
+        lie_flow_event event;assert(lie_flow_next(f,&event)==LIE_FLOW_OK && event.tokens==1);assert(lie_flow_release(f,event.ticket)==LIE_FLOW_OK);
+        m.async=1;
+        for(unsigned n=0;n<128 && !m.committing;++n)step(g);
+        assert(m.committing && state(g).active && state(g).reserved && state(g).position==2 && state(g).output_tokens==1);
+        unsigned resolves=m.resolves,begins=m.begins;lie_flow_state fs;
+        for(unsigned n=0;n<8;++n){step(g);assert(lie_flow_snapshot(f,&fs)==LIE_FLOW_OK && !fs.queued && fs.in_flight==1);assert(m.resolves==resolves && m.begins==begins && state(g).position==2 && state(g).output_tokens==1);}
+        if(cancel_commit)assert(lie_flow_cancel(f)==LIE_FLOW_OK);
+        m.gate=1;pump(g,LIE_GENERATOR_DONE);
+        assert(m.state.position==3 && state(g).position==3 && state(g).decode_windows==1 && m.resolves==resolves);
+        if(cancel_commit)assert(state(g).outcome==LIE_CANCELLED && state(g).output_tokens==1 && !m.retired);
+        else {assert(state(g).output_tokens==2);assert(lie_flow_next(f,&event)==LIE_FLOW_OK && event.tokens==1);assert(lie_flow_release(f,event.ticket)==LIE_FLOW_OK);}
+        drop(&g,&f);
+    }
+}
+int main(void) { asynchronous_acceptance();device_tokens();validation();for(unsigned keep=0;keep<2;++keep) { success(0,0,keep);success(1,0,keep);success(0,1,keep); }stop_after_output();cancellations();failures();puts("Shared AR generation: chunked input, demand, borrowed-output pressure, cancellation, stop/length, stateless sampling and accepted/published frontiers PASS (CPU SYNTHETIC EXECUTION ONLY)");return 0; }

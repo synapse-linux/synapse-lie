@@ -6,6 +6,8 @@
 typedef struct test_stream *cudaStream_t;
 typedef struct test_event *cudaEvent_t;
 typedef int cudaError_t;
+#define cudaStreamLegacy ((cudaStream_t)1)
+#define cudaStreamPerThread ((cudaStream_t)2)
 enum { cudaSuccess=0,cudaErrorUnknown=1,cudaErrorNotReady=2,cudaStreamNonBlocking=1,cudaEventDisableTiming=2,
        cudaMemcpyHostToDevice=1,cudaMemcpyDeviceToHost=2 };
 cudaError_t cudaGetDevice(int *);

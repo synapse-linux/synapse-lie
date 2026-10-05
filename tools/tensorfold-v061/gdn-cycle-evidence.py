@@ -37,7 +37,11 @@ def lengths_for(layers, streams, capacity):
     return [[x] for x in (range(1, 10) if layers == 36 else (1, 2, 3, 31, 33, 63, 65, 2, 3))]
 
 
-def audit_report(report):
+def audit_report(report, *, event_observer="asynchronous"):
+    if event_observer not in ("asynchronous","api-synchronized"):
+        raise RuntimeError("Unknown event observer")
+    if event_observer=="api-synchronized" and (report.get("event_observer")!=event_observer or report.get("private_host_gate") is not False or report.get("numerical_coverage_reduced") is not False or report.get("production_callbacks_changed") is not False):
+        raise RuntimeError("Explicit synchronized observer scope missing")
     if report['exit_code'] or report['errors'] or report['case_count'] != 8 or report['rounds'] != 72 or (
             report['fields_exact'] != 1032 or len(report['cases']) != 8):
         raise RuntimeError('Complete cycle matrix missing')
@@ -48,7 +52,7 @@ def audit_report(report):
         case = report['cases'][ci]
         if [case[key] for key in ('case', 'nv', 'layers', 'streams', 'capacity_rows')] != [ci, nv, layers, streams, capacity]:
             raise RuntimeError('Actual cycle geometry differs')
-        if len(case['rounds']) != 9 or case['fields_exact'] != 129 or case['actual_not_ready_polls'] <= 0:
+        if len(case['rounds']) != 9 or case['fields_exact'] != 129 or (event_observer=='asynchronous' and case['actual_not_ready_polls'] <= 0) or (event_observer=='api-synchronized' and case.get('completed_event_frontiers')!=16):
             raise RuntimeError('Round or real event observation coverage differs')
         nk = nv // 3
         channels = (2 * nk + nv) * 128
@@ -125,7 +129,8 @@ def audit_operators(campaign, raw_case=None, witness_campaign=None):
     for mode in MODES:
         arm = campaign / ('equal-input-' + mode)
         report = json.loads((arm / 'operator/result.json').read_text())
-        bound = audit_report(report)
+        observer='api-synchronized' if mode=='initcheck' and report.get('event_observer')=='api-synchronized' else 'asynchronous'
+        bound = audit_report(report,event_observer=observer)
         numerical = {key: bound[key] for key in ('fields', 'inputs')}
         source = {key: report[key] for key in ('original_sources_sha256', 'original_compiler')}
         if mode == 'ordinary':

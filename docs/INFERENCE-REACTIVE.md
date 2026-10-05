@@ -1,5 +1,14 @@
 # Reactive execution inside pure inference — investigation, not a speed claim
 
+## Pending model acceptance is reactive; speed hypothesis unmeasured
+
+The new original C1 path returns WAIT_GPU during its second acceptance frontier,
+uses the existing completion bridge, and keeps sampled output/credit until the
+actual device event completes. No inference thread or compute stream is added.
+This establishes an asynchronous ownership/state machine, not increased kernel
+throughput. CPU waiting/cancellation fixtures do not measure PP/TG or concurrent
+serving gains; the new model performance comparison remains open.
+
 The [selected decode/state follow-up](DGX-DECODE-FRONTIER.md) preserves all179
 qualified production source hashes, including shared C17 inference scheduling.
 Demand/credit still gates numerical submission, session advancement remains

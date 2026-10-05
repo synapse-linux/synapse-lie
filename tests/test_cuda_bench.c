@@ -139,6 +139,12 @@ int main(void) {
 #ifdef LIE_SESSION_STUB
     assert(!session_test_resources);
 #endif
+    /* Actual shared generator/client with delayed acceptance stubs. This is
+     * protocol/lifetime evidence only; there is no numerical CPU model. */
+    o.original_gdn=1;o.resident=0;o.warmups=0;o.repetitions=1;o.keep_prefill_logits=0;o.budget=UINT64_MAX;
+    out=fopen(path,"w+");assert(out && execute(&o,host,ids,15,out)==0);text=read_output(out);
+    assert(strstr(text,"\"gdn_flow\":\"original-pending\"") && occurrences(text,"\"outputs\":5,\"position\":19")==o.users);
+    free(text);assert(!fclose(out));
     assert(!unlink(path));lie_qwen_model_weights_close(&host);lie_weight_index_close(&index);qwen_model_fixture_close(&fixture);
 #ifdef LIE_SESSION_STUB
     assert(!session_test_resources);puts("CUDA benchmark input, planning, budget refusal, C1/C2 lifecycle and cancellation: PASS (CPU STUB ONLY)");

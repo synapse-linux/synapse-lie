@@ -19,7 +19,7 @@ typedef struct {
 } lie_cuda_qwen_state_sizes;
 typedef struct { lie_cuda_span recurrent[2],convolution[2],k,v,k_scales,v_scales,index_keys,pooled; } lie_cuda_qwen_layer_state;
 typedef struct { lie_cuda_span tail[2]; } lie_cuda_qwen_ple_state;
-typedef enum { LIE_QWEN_STATE_IDLE,LIE_QWEN_STATE_ACTIVE,LIE_QWEN_STATE_SEALED,LIE_QWEN_STATE_READY,LIE_QWEN_STATE_FAILED } lie_cuda_qwen_state_phase;
+typedef enum { LIE_QWEN_STATE_IDLE,LIE_QWEN_STATE_ACTIVE,LIE_QWEN_STATE_SEALED,LIE_QWEN_STATE_READY,LIE_QWEN_STATE_FAILED,LIE_QWEN_STATE_COMMITTING } lie_cuda_qwen_state_phase;
 typedef struct { const lie_cuda_qwen_state *owner;uint64_t generation; } lie_cuda_qwen_state_ticket;
 typedef struct {
     uint32_t position,rows,current,holds,cancelled,numerical_status;
@@ -31,6 +31,8 @@ typedef struct {
  * KV/index/pooled writes are append-only above the committed frontier (pooled:
  * above floor(position/4)); never change the accepted prefix. Unused cache
  * rows are deliberately uninitialized. This is text state, not MTP/vision.
+ * With the original cycle constructor, current is PLE parity; decode uses the
+ * cycle-owned selected recurrent/conv loans rather than deriving them from it.
  * Device IDs/position are staged by begin. Host tokens/history are immutable.
  * Consumer work on another stream/thread (including PLE I/O) requires hold;
  * release only after that consumer completes. Raw CUDA spans are not owned
@@ -77,7 +79,11 @@ lie_status lie_cuda_qwen_state_seal(lie_cuda_qwen_state *,lie_cuda_qwen_state_ti
  * CUDA failures poison the owner and retain allocations for close. */
 lie_status lie_cuda_qwen_state_poll(lie_cuda_qwen_state *,lie_cuda_qwen_state_ticket,uint32_t *done,lie_error *);
 /* READY only, no external holds. accept=1 publishes the whole window, swapping
- * every recurrent/conv/PLE bank and advancing history/frontier together.
+ * every recurrent/conv/PLE bank and advancing history/frontier together for
+ * the old eager constructor. Original cycle decode instead admits COMMITTING;
+ * poll completes acceptance before publishing history/PLE/frontier, retaining
+ * selected recurrent/conv banks and pending scratch as documented in
+ * cuda_qwen_cycle.h. No next window or close is allowed during COMMITTING.
  * accept=0 discards it. Prefix acceptance/MTP replay is a separate operation,
  * not implemented by treating a partial window as fully accepted. */
 lie_status lie_cuda_qwen_state_resolve(lie_cuda_qwen_state *,lie_cuda_qwen_state_ticket,uint32_t accept,lie_error *);

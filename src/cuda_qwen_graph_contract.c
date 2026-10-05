@@ -83,6 +83,18 @@ lie_status lie_qwen_graph_linear(lie_qwen_graph_build *b,uint32_t layer,const li
     a->gdn.output=projection(b,c->hidden,c->value_heads*128,w?&w->branch.output:NULL,p[LIE_GDN_OUTPUT],p[LIE_GDN_SUMS],take(b,(uint64_t)b->rows*c->hidden*2));
     TRY(moe(b,w,a->mlp_hc.buffers[LIE_HC_MIXED],&a->moe,e));return finish(b,e);
 }
+lie_status lie_qwen_graph_linear_cycle(lie_qwen_graph_build *b,uint32_t layer,const lie_cuda_qwen_layer_weights *w,
+    const lie_cuda_gdn_round_args *round,lie_cuda_linear_cycle_args *a,lie_error *e) {
+    const lie_qwen_mlx_config *c=b->c;const lie_qwen_layer_weights *h=lie_qwen_model_weights_layer(b->host,layer);
+    if(!h || !h->gdn || !w || !round || b->mode || !b->deferred)return bad(e,"Missing original linear-cycle graph binding");
+    *a=(lie_cuda_linear_cycle_args){.abi_version=1,.struct_bytes=sizeof(*a),.round=*round,.input=b->input,.output=b->output,.output_pss=b->pss,.status=b->status};
+    TRY(hc(b,&w->hc[0],1,&a->attention_hc,e));TRY(hc(b,&w->hc[1],1,&a->mlp_hc,e));
+    shared_hc(b,&a->attention_hc,&a->mlp_hc);
+    uint32_t pw=(2u*c->key_heads+2u*c->value_heads)*128u+2u*c->value_heads;
+    a->projection=projection(b,pw,c->hidden,&w->branch.input,a->attention_hc.buffers[LIE_HC_MIXED],a->attention_hc.buffers[LIE_HC_MIX_SUMS],round->front.buffers[LIE_GDN_IO_P]);
+    a->output_projection=projection(b,c->hidden,c->value_heads*128u,&w->branch.output,round->back.buffers[LIE_GDN_IO_OUT],round->back.buffers[LIE_GDN_IO_XS],take(b,(uint64_t)b->rows*c->hidden*2u));
+    TRY(moe(b,w,a->mlp_hc.buffers[LIE_HC_MIXED],&a->moe,e));return finish(b,e);
+}
 static lie_status attention(lie_qwen_graph_build *b,uint32_t layer,const lie_cuda_qwen_layer_weights *w,lie_cuda_span input,lie_cuda_span sums,lie_cuda_attn_block_args *a,lie_error *e) {
     const lie_qwen_mlx_config *c=b->c;const lie_qwen_layer_weights *h=lie_qwen_model_weights_layer(b->host,layer);
     if(!h || !h->attention)return bad(e,"Missing attention graph binding");

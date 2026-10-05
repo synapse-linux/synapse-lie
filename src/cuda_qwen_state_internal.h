@@ -11,6 +11,7 @@ typedef struct {
     lie_qwen_state_layer_layout layer[LIE_QWEN_MLX_LAYERS];
     lie_qwen_region tail[LIE_QWEN_MLX_PLE_LAYERS][2];
 } lie_qwen_state_layout;
+typedef struct lie_qwen_state_cycle lie_qwen_state_cycle;
 struct lie_cuda_qwen_state {
     lie_qwen_mlx_config config;lie_cuda_qwen_state_options options;
     lie_qwen_state_layout layout;lie_cuda_qwen_state_status status;
@@ -19,6 +20,7 @@ struct lie_cuda_qwen_state {
     lie_cuda_qwen_layer_state layer[LIE_QWEN_MLX_LAYERS];
     lie_cuda_qwen_ple_state ple[LIE_QWEN_MLX_PLE_LAYERS];
     int32_t history[LIE_QWEN_NGRAM_MAX-1],candidate_history[LIE_QWEN_NGRAM_MAX-1];
+    lie_qwen_state_cycle *cycle;
 };
 lie_status lie_cuda_qwen_state_layout(const lie_qwen_mlx_config *,const lie_cuda_qwen_state_options *,lie_qwen_state_layout *,lie_error *);
 #endif

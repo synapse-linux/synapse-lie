@@ -1,11 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
+
+## Current selected-model integration — 2026-10-05
+
+The additive state/session/execution constructors and `--gdn-flow original` now
+connect this cycle to the actual native model graph and shared generator.
+The eager default remains qualified separately; the new complete model gate is
+open. [Ownership, asynchronous commit, evidence and limitations](CUDA-QWEN-CYCLE.md).
+The R4 standalone campaign has ended125 after ordinary/memcheck pass and an
+initcheck host-gate timeout. A real-CUDA micro-probe reproduces initcheck's pinned
+D2H synchronization. R5 preserves all numerical comparisons and adapts only
+that observer; preparation is not acceptance.
 # C17 original GDN cycle submission and accepted-prefix ownership
 
 `lie_cuda_gdn_cycle` is an additive CUDA ABI1 owner around the qualified original
 front → tree → back round. It retains original two-bank, per-layer K/V/G/B
 scratch, per-layer projection P, sealed index/pointer tables and selected
 per-layer convolution/recurrent loans. It is independent of HTTP and adds no
-worker or compute stream. **The current selected model does not use it yet.**
+worker or compute stream. **The opt-in original model path uses it; its new model gate remains open.**
 
 ## Convolution commit integration under qualification
 

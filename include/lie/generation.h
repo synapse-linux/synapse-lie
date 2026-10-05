@@ -30,6 +30,13 @@ typedef struct {
     lie_status (*advance)(void *,uint64_t,lie_error *);
     lie_status (*cancel)(void *,uint64_t,lie_error *);
     lie_status (*logits)(void *,uint64_t,lie_execution_logits *,lie_error *);
+    /* READY only, once per window. Discard returns IDLE. Accept may return
+     * IDLE synchronously or admit an irrevocable asynchronous commit in
+     * RUNNABLE/WAIT_IO/WAIT_DEVICE, retaining old ticket/position/rows. Advance
+     * then reaches IDLE with position advanced/rows0. Cancel during admission
+     * cancels delivery, never rollback/replay; retire must drain that commit.
+     * Generator retains the sampled token/credit and publishes only at IDLE.
+     * Existing synchronous providers preserve their behavior and layout. */
     lie_status (*resolve)(void *,uint64_t,uint32_t accept,lie_error *);
     /* Failed work cleanup only, never inference retry. done=1 proves no live
      * input/device/I/O consumer. May drain on failure; retained errors can retry.

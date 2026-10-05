@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Session ownership and byte candidates only, never numerical inference. */
 #include "lie/cuda_qwen_state.h"
+#include "lie/cuda_qwen_cycle.h"
 #include <cuda_runtime_api.h>
 #include <assert.h>
 #include <pthread.h>
@@ -30,7 +31,7 @@ cudaError_t cudaEventCreateWithFlags(cudaEvent_t *p,unsigned f) { assert(f==cuda
 cudaError_t cudaEventRecord(cudaEvent_t e,cudaStream_t s) { if(reject(RECORD))return cudaErrorUnknown;e->stream=s;e->target=s->issued;return cudaSuccess; }
 cudaError_t cudaEventQuery(cudaEvent_t e) { if(reject(QUERY))return cudaErrorUnknown;assert(e->stream);return e->stream->completed>=e->target?cudaSuccess:cudaErrorNotReady; }
 cudaError_t cudaEventDestroy(cudaEvent_t e) { if(reject(UNEVENT))return cudaErrorUnknown;free(e);--events;return cudaSuccess; }
-cudaError_t cudaMalloc(void **p,size_t n) { if(reject(ALLOC))return cudaErrorUnknown;*p=malloc(n);assert(*p);memset(*p,0xa5,n);++allocations;return cudaSuccess; }
+cudaError_t cudaMalloc(void **p,size_t n) { if(reject(ALLOC))return cudaErrorUnknown;*p=aligned_alloc(256,(n+255u)&~(size_t)255);assert(*p);memset(*p,0xa5,n);++allocations;return cudaSuccess; }
 cudaError_t cudaMallocHost(void **p,size_t n) { if(reject(PIN))return cudaErrorUnknown;*p=malloc(n);assert(*p);++allocations;return cudaSuccess; }
 cudaError_t cudaFree(void *p) { assert(!active || active->issued==active->completed);if(reject(FREE))return cudaErrorUnknown;free(p);--allocations;return cudaSuccess; }
 cudaError_t cudaFreeHost(void *p) { assert(!active || active->issued==active->completed);if(reject(UNPIN))return cudaErrorUnknown;free(p);--allocations;return cudaSuccess; }
@@ -132,6 +133,75 @@ static void plans(void) {
     for(unsigned i=0;i<2;++i) { lie_cuda_qwen_state_options small=o;if(i)small.pinned_budget_bytes=1;else small.device_budget_bytes=1;assert(lie_cuda_qwen_state_create(&c,&small,&s,&error)==LIE_RESOURCE_LIMIT && !s); }
 }
 #ifdef LIE_STATE_STUB
+extern unsigned state_cycle_numerical,state_cycle_windows,state_cycle_fail;
+static lie_cuda_qwen_state *original_create(void) {
+    lie_qwen_mlx_config c=config();c.rms_epsilon=1e-5;
+    lie_cuda_qwen_state_options o=options;lie_cuda_qwen_state_sizes z;
+    ok(lie_cuda_qwen_cycle_plan(&c,&o,&z,&error));o.device_budget_bytes=z.device_bytes;o.pinned_budget_bytes=z.pinned_bytes;
+    lie_cuda_qwen_state *s=NULL;ok(lie_cuda_qwen_cycle_create(&c,&o,&s,&error));return s;
+}
+static lie_cuda_gdn_round_args original_layer(lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,unsigned li) {
+    uintptr_t base=UINT64_C(0x100000000)+(uint64_t)li*UINT64_C(0x100000);
+    lie_cuda_gdn_cycle_weights w={{(void *)base,5120u*4u*2u},{(void *)(base+65536),24u*4u},
+        {(void *)(base+65536+128),24u*4u},{(void *)(base+65536+256),128u*2u},1e-5f};
+    lie_cuda_gdn_round_args a;ok(lie_cuda_qwen_cycle_layer(s,t,li,&w,&a,&error));return a;
+}
+static void original_lifecycle(void) {
+    reset();state_cycle_numerical=state_cycle_windows=state_cycle_fail=0;
+    lie_cuda_qwen_state *s=original_create();lie_cuda_qwen_state_view v=view(s);
+    int32_t ids[]={1,2,3};lie_cuda_qwen_state_ticket t;uint32_t selected;
+    ok(lie_cuda_qwen_state_begin(s,ids,3,&t,&error));ok(lie_cuda_qwen_cycle_begin(s,t,1,&selected,&error));assert(selected);
+    write_candidate(view(s),0x31);ok(lie_cuda_qwen_state_seal(s,t,view(s).position,&error));
+    /* Numerical validation status is a separately completed zero scalar. */
+    CUDA(cudaMemsetAsync(view(s).position.data,0,4,v.stream));complete(s,t,v);
+    ok(lie_cuda_qwen_state_resolve(s,t,1,&error));assert(state(s).position==3 && state(s).current==1);
+    lie_pending_rows_status pending;uint32_t bank;ok(lie_cuda_qwen_cycle_snapshot(s,&pending,&bank,&error));assert(bank==1 && !pending.accepted_rounds);
+    lie_cuda_span flag={0};CUDA(cudaMalloc(&flag.data,4));flag.bytes=4;
+    for(unsigned round=0;round<3;++round) {
+        unsigned before=state(s).position,cur=state(s).current;
+        ok(lie_cuda_qwen_state_begin(s,ids,1,&t,&error));v=view(s);
+        ok(lie_cuda_qwen_cycle_begin(s,t,0,&selected,&error));assert(selected);
+        assert(lie_cuda_qwen_cycle_begin(s,t,0,&selected,&error)==LIE_INVALID);
+        for(unsigned li=0;li<2;++li) {
+            lie_cuda_gdn_round_args a=original_layer(s,t,li);
+            assert(a.tree.pending_nodes==(round?1u:0u) && ((lie_cuda_span *)a.tree.state_loans.data)[0].data==v.layers[li?2:0].recurrent[1].data);
+            ok(lie_cuda_qwen_cycle_enqueue(s,t,li,&a,(lie_cuda_span){0},&error));
+        }
+        CUDA(cudaMemsetAsync(flag.data,0,4,v.stream));ok(lie_cuda_qwen_state_seal(s,t,flag,&error));complete(s,t,v);
+        ok(lie_cuda_qwen_state_resolve(s,t,1,&error));assert(state(s).phase==LIE_QWEN_STATE_COMMITTING && state(s).position==before && state(s).current==cur);
+        assert(lie_cuda_qwen_state_resolve(s,t,0,&error)==LIE_INVALID && lie_cuda_qwen_state_close(&s,&error)==LIE_INVALID);
+        uint32_t done=1;ok(lie_cuda_qwen_state_poll(s,t,&done,&error));assert(!done);
+        if(round==1)ok(lie_cuda_qwen_state_cancel(s,t,&error)); /* No rollback of admitted commit. */
+        CUDA(cudaStreamSynchronize(v.stream));ok(lie_cuda_qwen_state_poll(s,t,&done,&error));assert(done && state(s).phase==LIE_QWEN_STATE_IDLE && state(s).position==before+1);
+        ok(lie_cuda_qwen_cycle_snapshot(s,&pending,&bank,&error));assert(bank==1 && pending.current_parity==((round+1)%2) && pending.pending_streams==1 && pending.accepted_rounds==round+1);
+        assert(state(s).current==(cur^1u));
+    }
+    assert(state_cycle_numerical==18 && state_cycle_windows==3);
+    /* Refuse a prompt pass across retained decode operands; no callback. */
+    ok(lie_cuda_qwen_state_begin(s,ids,1,&t,&error));unsigned before=state_cycle_numerical;
+    assert(lie_cuda_qwen_cycle_begin(s,t,1,&selected,&error)==LIE_INVALID && before==state_cycle_numerical);
+    ok(lie_cuda_qwen_state_cancel(s,t,&error));ok(lie_cuda_qwen_state_seal(s,t,(lie_cuda_span){0},&error));complete(s,t,v);
+    /* Aborted unattached model window never accepts or erases pending rows. */
+    ok(lie_cuda_qwen_state_resolve(s,t,0,&error));
+    ok(lie_cuda_qwen_cycle_snapshot(s,&pending,&bank,&error));assert(pending.pending_streams==1 && pending.accepted_rounds==3);
+    CUDA(cudaFree(flag.data));ok(lie_cuda_qwen_state_close(&s,&error));reset();
+    /* Refusal before device owner adopts the core ticket must still retire.
+     * Corrupt only this fixture's HOST loan, never numerical operands. */
+    s=original_create();ok(lie_cuda_qwen_state_begin(s,ids,1,&t,&error));v=view(s);
+    lie_cuda_qwen_layer_state *layer=(lie_cuda_qwen_layer_state *)v.layers;
+    lie_cuda_span saved=layer[0].recurrent[0];layer[0].recurrent[0]=layer[2].recurrent[0];
+    before=state_cycle_numerical;
+    assert(lie_cuda_qwen_cycle_begin(s,t,0,&selected,&error)==LIE_INVALID);
+    assert(state(s).phase==LIE_QWEN_STATE_FAILED && state_cycle_numerical==before);
+    layer[0].recurrent[0]=saved;ok(lie_cuda_qwen_state_close(&s,&error));reset();
+    for(unsigned fault=1;fault<=6;++fault) {
+        s=original_create();ok(lie_cuda_qwen_state_begin(s,ids,1,&t,&error));ok(lie_cuda_qwen_cycle_begin(s,t,0,&selected,&error));
+        state_cycle_fail=state_cycle_numerical+fault;
+        lie_status r=LIE_OK;for(unsigned li=0;li<2 && r==LIE_OK;++li){lie_cuda_gdn_round_args a=original_layer(s,t,li);r=lie_cuda_qwen_cycle_enqueue(s,t,li,&a,(lie_cuda_span){0},&error);}
+        assert(r==LIE_BACKEND_FAILED && state(s).phase==LIE_QWEN_STATE_FAILED && !state(s).position);
+        state_cycle_fail=0;ok(lie_cuda_qwen_state_close(&s,&error));reset();
+    }
+}
 static unsigned faults(void) {
     reset();lie_cuda_qwen_state *s=create();unsigned counts[NCALLS];memcpy(counts,calls,sizeof(counts));ok(lie_cuda_qwen_state_close(&s,&error));reset();unsigned cases=0;
     lie_qwen_mlx_config c=config();
@@ -157,6 +227,7 @@ static unsigned faults(void) {
 int main(void) {
     plans();lifecycle();
 #ifdef LIE_STATE_STUB
+    original_lifecycle();
     unsigned cases=faults();printf("Session banks/frontier/history, completion/cancellation and %u failure boundaries: PASS (CPU STUB ONLY)\n",cases);
 #else
     puts("Session banks/frontier/history and completion/cancellation: PASS (GPU BYTE FIXTURE, NOT INFERENCE)");

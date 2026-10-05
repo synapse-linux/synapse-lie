@@ -1,15 +1,20 @@
 # synapse-lie — Local Inference Engine
 
-The C17 cycle now submits the original convolution acceptance commit using
-frozen counts and its existing borrowed stream. Original tables remain sealed;
-a separate bounded count slice is included in the arena budget. Seven focused
-host tests pass in three configurations, with actual C17/ctypes ABI agreement.
-The ordinary GPU comparison passes72 consecutive rounds/1032 complete fields
-against unchanged TensorFold, including both recurrent/scratch banks and
-convolution acceptance. The controlled actual-event observer reproduces every
-frozen input/result; four CUDA sanitizer controls remain in progress. Complete
-cycle qualification and selected-model integration remain open.
-[Current scope](docs/CUDA-GDN-CYCLE.md).
+The native Qwen executor now has an explicit `--gdn-flow original` path through
+state-owned pending tables, retained projections, original GDN multi decode and
+convolution acceptance. Session/execution/shared generation retain the sampled
+token until asynchronous acceptance completes; no inference worker is added.
+Nine focused CPU tests pass in GCC Debug, Clang Release and ASan/UBSan/LSan.
+The full SM121 model build and complete model comparison are in progress.
+The default remains the previously qualified eager path until those gates pass.
+[Integration, current evidence and limitations](docs/CUDA-QWEN-CYCLE.md).
+
+The preceding standalone cycle campaign passed ordinary and memcheck but failed
+its initcheck event-observer gate. A separate real-CUDA diagnostic reproduced
+initcheck synchronizing pinned D2H; no numerical kernel changed. A fresh campaign
+preserves every numerical field/input while observing actual completion under
+that sanitizer. Complete numerical/model/performance acceptance remains open.
+[Cycle scope](docs/CUDA-GDN-CYCLE.md).
 
 The [original GPU window commit](docs/CUDA-WINDOW-SHIFT.md) is a shared C17/CUDA
 helper for convolution and PLE history. It preserves original 256-channel blocks,

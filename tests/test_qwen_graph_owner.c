@@ -4,6 +4,8 @@
 #include "../src/cuda_linear_internal.h"
 #include "../src/cuda_attn_layer_internal.h"
 #include "../src/cuda_qwen_state_internal.h"
+#include "../src/cuda_qwen_cycle_internal.h"
+#include "lie/cuda_qwen_cycle.h"
 #include "qwen_model_fixture.h"
 #include <cuda_runtime_api.h>
 #include <assert.h>
@@ -101,6 +103,13 @@ const lie_cuda_qwen_ple_weights *lie_cuda_qwen_weights_ple(const lie_cuda_qwen_w
 lie_status lie_cuda_gdn_prepare(lie_cuda_gdn_launch *p,lie_error *e) { (void)e;if(fault())return LIE_BACKEND_FAILED;*p=(lie_cuda_gdn_launch){1,sizeof(*p),48,0};return LIE_OK; }
 lie_status lie_cuda_experts_prepare(lie_cuda_expert_launch *p,lie_error *e) { (void)e;if(fault())return LIE_BACKEND_FAILED;*p=(lie_cuda_expert_launch){1,sizeof(*p),128,128,0};return LIE_OK; }
 lie_status lie_cuda_qwen_state_snapshot(lie_cuda_qwen_state *s,lie_cuda_qwen_state_status *out,lie_error *e) { (void)e;assert(s==&state);*out=s->status;return LIE_OK; }
+/* These legacy graph fixtures never select original-cycle inference. Actual
+ * cycle lifetimes have their separate state/cycle fixture; no silent fallback
+ * is allowed in a selected original model gate. */
+lie_status lie_cuda_qwen_cycle_begin(lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,uint32_t mode,uint32_t *selected,lie_error *e){(void)t;(void)mode;(void)e;assert(s==&state && !s->cycle);*selected=0;return LIE_OK;}
+lie_status lie_cuda_qwen_cycle_layer(lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,uint32_t li,const lie_cuda_gdn_cycle_weights *w,lie_cuda_gdn_round_args *out,lie_error *e){(void)s;(void)t;(void)li;(void)w;(void)out;(void)e;assert(0);return LIE_INVALID;}
+lie_status lie_qwen_cycle_binding(lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,lie_cuda_gdn_cycle **out,lie_pending_rows_ticket *pending,lie_error *e){(void)s;(void)t;(void)out;(void)pending;(void)e;assert(0);return LIE_INVALID;}
+lie_status lie_cuda_linear_cycle_enqueue(const lie_cuda_linear_cycle_args *a,lie_cuda_gdn_cycle *c,lie_pending_rows_ticket t,uint32_t li,const lie_cuda_hc_writeback_args *in,const lie_cuda_hc_prompt_profile p[2],uint32_t q,lie_cuda_span g,lie_cuda_hc_writeback_args *out,lie_error *e){(void)a;(void)c;(void)t;(void)li;(void)in;(void)p;(void)q;(void)g;(void)out;(void)e;assert(0);return LIE_INVALID;}
 lie_status lie_cuda_qwen_state_configuration(lie_cuda_qwen_state *s,const lie_qwen_mlx_config **c,const lie_cuda_qwen_state_options **o,lie_error *e) { (void)e;assert(s==&state);*c=&s->config;*o=&s->options;return LIE_OK; }
 lie_status lie_cuda_qwen_state_borrow(lie_cuda_qwen_state *s,lie_cuda_qwen_state_view *out,lie_error *e) { (void)e;assert(s==&state);*out=(lie_cuda_qwen_state_view){.stream=s->stream,.position={(char*)s->arena+s->layout.position.offset,4},.ids={(char*)s->arena+s->layout.ids.offset,s->layout.ids.bytes},.layers=s->layer,.ple=s->ple,.rows=s->status.rows,.current=s->status.current};return LIE_OK; }
 lie_status lie_cuda_qwen_state_hold(lie_cuda_qwen_state *s,lie_error *e) { (void)e;assert(s==&state);if(fault())return LIE_BACKEND_FAILED;++s->status.holds;return LIE_OK; }
@@ -177,7 +186,11 @@ static lie_status run(lie_cuda_qwen_graph *g,void **host) {
             unsigned before=submitted;lie_cuda_qwen_graph_next again;
             int live_before=branch_live;r=lie_cuda_qwen_graph_step(g,NULL,0,&again,&error);if(r!=LIE_OK)return r;
             assert(again.progress==n.progress && again.ple_bytes==n.ple_bytes && submitted==before && branch_live==live_before);
-            assert(!*host);*host=malloc(n.ple_bytes);assert(*host);memset(*host,0,n.ple_bytes);
+            assert(!*host);*host=malloc(n.ple_bytes);
+            /* Release compilers may fold malloc+zero into the intentionally
+             * fault-injected calloc. Retire the fixture on allocation refusal. */
+            if(!*host)return LIE_RESOURCE_LIMIT;
+            memset(*host,0,n.ple_bytes);
             if(check_rejection)assert(lie_cuda_qwen_graph_step(g,*host,n.ple_bytes-1,&n,&error)==LIE_INVALID);
             r=lie_cuda_qwen_graph_step(g,*host,n.ple_bytes,&n,&error);if(r!=LIE_OK)return r;
         }
@@ -232,7 +245,7 @@ int main(void) {
             assert(!state.status.holds && state.status.phase==LIE_QWEN_STATE_ACTIVE && submitted==before);cleanup(&g,NULL);++refusals;continue;
         }
         lie_cuda_qwen_state_ticket t={&state,1};if(last==LIE_QWEN_HEAD_NONE)assert(lie_cuda_qwen_graph_begin(g,&state,t,0,last,&error)==LIE_INVALID && !state.status.holds);ok(lie_cuda_qwen_graph_begin(g,&state,t,mode,last,&error));assert(lie_cuda_qwen_graph_close(&g,&error)==LIE_INVALID);
-        unsigned heads_before=heads,readouts_before=readouts,flushes_before=boundary_flushes;void *input=NULL;ok(run(g,&input));assert(heads-heads_before==(last==LIE_QWEN_HEAD_NONE?0:1));assert(readouts-readouts_before==(last==LIE_QWEN_HEAD_NONE?1:0) && boundary_flushes-flushes_before==1 && !branch_live);assert(state.status.phase==LIE_QWEN_STATE_SEALED && state.status.holds==1);
+        unsigned heads_before=heads,readouts_before=readouts,flushes_before=boundary_flushes,copies_before=finish_copies;void *input=NULL;ok(run(g,&input));assert(heads-heads_before==(last==LIE_QWEN_HEAD_NONE?0:1));assert(readouts-readouts_before==(last==LIE_QWEN_HEAD_NONE?1:0) && boundary_flushes-flushes_before==1 && !branch_live);assert(finish_copies-copies_before==1u+((last==LIE_QWEN_HEAD_LAST || last==LIE_QWEN_HEAD_NONE) && rows>1));assert(state.status.phase==LIE_QWEN_STATE_SEALED && state.status.holds==1);
         lie_cuda_span logits;uint32_t output_rows;assert(lie_cuda_qwen_graph_logits(g,&logits,&output_rows,&error)==LIE_INVALID);
         assert(cudaStreamSynchronize(state.stream)==cudaSuccess);state.status.phase=LIE_QWEN_STATE_READY;
         if(last==LIE_QWEN_HEAD_NONE) { logits=(lie_cuda_span){(void*)1,7};output_rows=99;assert(lie_cuda_qwen_graph_logits(g,&logits,&output_rows,&error)==LIE_INVALID && logits.data==(void*)1 && logits.bytes==7 && output_rows==99); }

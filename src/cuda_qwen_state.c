@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Session ownership only: all numerical state production stays on the GPU. */
 #include "cuda_qwen_state_internal.h"
+#include "cuda_qwen_cycle_internal.h"
 #include <cuda_runtime_api.h>
 #include <pthread.h>
 #include <stdio.h>
@@ -99,16 +100,20 @@ lie_status lie_cuda_qwen_state_cancel(lie_cuda_qwen_state *s,lie_cuda_qwen_state
 lie_status lie_cuda_qwen_state_seal(lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,lie_cuda_span status,lie_error *e) {
     lie_status r=owner(s,0,e);if(r!=LIE_OK)return r;
     if(!ticket(s,t) || s->status.phase!=LIE_QWEN_STATE_ACTIVE || (status.data?status.bytes!=4 || (uintptr_t)status.data%4:status.bytes!=0))return fail(e,LIE_INVALID,"Invalid CUDA session completion");
+    r=lie_qwen_cycle_seal(s,status,e);if(r!=LIE_OK)return r;
     if(status.data) { r=result(s,cudaMemcpyAsync(s->host+1,status.data,4,cudaMemcpyDeviceToHost,s->stream),e);if(r!=LIE_OK)return r; }
     else s->status.cancelled=1;
     r=result(s,cudaEventRecord(s->event,s->stream),e);if(r!=LIE_OK)return r;s->status.phase=LIE_QWEN_STATE_SEALED;return LIE_OK;
 }
 lie_status lie_cuda_qwen_state_poll(lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,uint32_t *done,lie_error *e) {
     lie_status r=owner(s,0,e);if(r!=LIE_OK)return r;
-    if(!done || !ticket(s,t) || !(s->status.phase==LIE_QWEN_STATE_SEALED || s->status.phase==LIE_QWEN_STATE_READY))return fail(e,LIE_INVALID,"CUDA session has no sealed completion");
+    if(!done || !ticket(s,t) || !(s->status.phase==LIE_QWEN_STATE_SEALED || s->status.phase==LIE_QWEN_STATE_READY || s->status.phase==LIE_QWEN_STATE_COMMITTING))return fail(e,LIE_INVALID,"CUDA session has no sealed completion");
+    if(s->status.phase==LIE_QWEN_STATE_COMMITTING)return lie_qwen_cycle_poll(s,done,e);
     if(s->status.phase==LIE_QWEN_STATE_SEALED) {
         cudaError_t ce=cudaEventQuery(s->event);if(ce==cudaErrorNotReady) { *done=0;return LIE_OK; }
-        r=result(s,ce,e);if(r!=LIE_OK)return r;s->status.numerical_status=s->host[1];s->status.phase=LIE_QWEN_STATE_READY;
+        r=result(s,ce,e);if(r!=LIE_OK)return r;
+        r=lie_qwen_cycle_poll(s,done,e);if(r!=LIE_OK || !*done)return r;
+        s->status.numerical_status=s->host[1];s->status.phase=LIE_QWEN_STATE_READY;
     }
     *done=1;return LIE_OK;
 }
@@ -118,6 +123,9 @@ lie_status lie_cuda_qwen_state_resolve(lie_cuda_qwen_state *s,lie_cuda_qwen_stat
     if(accept) {
         if(s->status.cancelled)return fail(e,LIE_CANCELLED,"CUDA session window was cancelled");
         if(s->status.numerical_status)return fail(e,LIE_BACKEND_FAILED,"CUDA session candidate failed numerical validation");
+    }
+    uint32_t async=0;r=lie_qwen_cycle_resolve(s,accept,&async,e);if(r!=LIE_OK || async)return r;
+    if(accept) {
         s->status.position+=s->status.rows;s->status.current^=1u;memcpy(s->history,s->candidate_history,sizeof(s->history));
     }
     s->status.rows=0;s->status.phase=LIE_QWEN_STATE_IDLE;return LIE_OK;
@@ -129,6 +137,7 @@ lie_status lie_cuda_qwen_state_close(lie_cuda_qwen_state **handle,lie_error *e) 
     if(s->status.holds || !(s->status.phase==LIE_QWEN_STATE_IDLE || s->status.phase==LIE_QWEN_STATE_FAILED))return fail(e,LIE_INVALID,"CUDA session still has active consumers");
     s->status.phase=LIE_QWEN_STATE_FAILED;
     if(s->stream) { r=result(s,cudaStreamSynchronize(s->stream),e);if(r!=LIE_OK)return r; }
+    r=lie_qwen_cycle_close(s,e);if(r!=LIE_OK)return r;
     if(s->arena) { r=result(s,cudaFree(s->arena),e);if(r!=LIE_OK)return r;s->arena=NULL; }
     if(s->host) { r=result(s,cudaFreeHost(s->host),e);if(r!=LIE_OK)return r;s->host=NULL; }
     if(s->event) { r=result(s,cudaEventDestroy(s->event),e);if(r!=LIE_OK)return r;s->event=NULL; }

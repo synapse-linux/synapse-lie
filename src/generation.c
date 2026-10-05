@@ -7,7 +7,8 @@
 struct lie_generator {
     pthread_t owner;lie_execution execution;lie_generator_options options;
     lie_generator_state state;lie_sampler *sampler;lie_flow *flow;int32_t *prompt;
-    lie_flow_reservation reservation;uint64_t ticket;uint32_t rows,prefill,cancelled,draining,device_sampling;
+    lie_flow_reservation reservation;uint64_t ticket;uint32_t rows,prefill,cancelled,draining,device_sampling,committing;
+    int32_t resolved_token;
 };
 static lie_status fail(lie_error *e,lie_status r,const char *s) { if(e)snprintf(e->message,sizeof(e->message),"%s",s);return r; }
 static lie_status owner(lie_generator *g,lie_error *e) { if(!g)return fail(e,LIE_INVALID,"Missing generator");return pthread_equal(g->owner,pthread_self())?LIE_OK:fail(e,LIE_WRONG_OWNER,"Generator belongs to another thread"); }
@@ -56,6 +57,32 @@ lie_status lie_generator_create(const lie_execution *x,const int32_t *ids,uint32
     g->owner=pthread_self();g->execution=*x;g->options=*o;g->flow=flow;g->prompt=(int32_t*)(g+1);memcpy(g->prompt,ids,(size_t)n*sizeof(*ids));
     g->state=(lie_generator_state){.phase=LIE_GENERATOR_WAIT_CREDIT,.prompt_tokens=n,.pending_token=-1};*out=g;return LIE_OK;
 }
+static lie_status accepted(lie_generator *g,const lie_execution_state *s,lie_error *e) {
+    if(s->phase!=LIE_EXECUTION_IDLE || s->rows || s->ticket!=g->ticket || s->position!=(uint64_t)g->state.position+g->rows)
+        return broken(g,LIE_BACKEND_FAILED,e,"Invalid accepted generation frontier");
+    int final_prompt=g->prefill && g->state.prefilled+g->rows==g->state.prompt_tokens;
+    int32_t token=g->resolved_token;g->committing=0;
+    g->state.active=0;g->state.position+=g->rows;
+    if(g->prefill) { g->state.prefilled+=g->rows;++g->state.prefill_windows; }
+    else { ++g->state.decode_windows;g->state.pending_token=-1; }
+    if(s->outcome!=LIE_OK)latch(g,s->outcome,&s->error);
+    if(g->state.outcome!=LIE_OK)return finish_failed(g,e);
+    if(g->prefill && !final_prompt) { g->state.phase=LIE_GENERATOR_RUNNABLE;return LIE_OK; }
+    ++g->state.sampled_tokens;unsigned stop=0;
+    for(uint32_t i=0;i<g->options.stop_count;++i)stop|=token==g->options.stop_ids[i];
+    unsigned finish=stop || g->state.output_tokens+1==g->options.max_tokens;
+    lie_generator_token output={token,g->state.position,g->state.output_tokens};if(!stop)memcpy(g->reservation.data,&output,sizeof(output));
+    lie_flow_status f=lie_flow_commit(g->flow,g->reservation.ticket,stop?0:sizeof(output),stop?0:1,(int)finish);
+    if(f!=LIE_FLOW_OK && f!=LIE_FLOW_CLOSED)return broken(g,LIE_BACKEND_FAILED,e,"Cannot publish generation output");
+    g->state.reserved=0;
+    if(f==LIE_FLOW_CLOSED) {
+        lie_flow_state fs;lie_flow_snapshot(g->flow,&fs);lie_error ce={0};fail(&ce,fs.end==LIE_FLOW_CANCELLED?LIE_CANCELLED:LIE_BACKEND_FAILED,"Output closed before generation publication");
+        latch(g,fs.end==LIE_FLOW_CANCELLED?LIE_CANCELLED:LIE_BACKEND_FAILED,&ce);g->state.phase=LIE_GENERATOR_DONE;return LIE_OK;
+    }
+    if(!stop) { ++g->state.output_tokens;g->state.pending_token=token; }
+    g->state.finish=stop?LIE_GENERATOR_STOP:finish?LIE_GENERATOR_LENGTH:LIE_GENERATOR_NONE;
+    g->state.phase=finish?LIE_GENERATOR_DONE:LIE_GENERATOR_WAIT_CREDIT;return LIE_OK;
+}
 static lie_status completed(lie_generator *g,const lie_execution_state *s,lie_error *e) {
     lie_execution *x=&g->execution;lie_status r;int32_t token=-1;
     if(s->ticket!=g->ticket || s->position!=g->state.position || s->rows!=g->rows)return broken(g,LIE_BACKEND_FAILED,e,"Invalid completed generation frontier");
@@ -79,26 +106,13 @@ static lie_status completed(lie_generator *g,const lie_execution_state *s,lie_er
         }
     }
     r=x->resolve(x->context,g->ticket,1,e);if(r!=LIE_OK)return broken(g,r,e,NULL);
-    lie_execution_state accepted;r=x->snapshot(x->context,&accepted,e);if(r!=LIE_OK)return broken(g,r,e,NULL);
-    if(accepted.phase!=LIE_EXECUTION_IDLE || accepted.rows || accepted.position!=(uint64_t)g->state.position+g->rows)return broken(g,LIE_BACKEND_FAILED,e,"Invalid accepted generation frontier");
-    g->state.active=0;g->state.position+=g->rows;
-    if(g->prefill) { g->state.prefilled+=g->rows;++g->state.prefill_windows; }
-    else { ++g->state.decode_windows;g->state.pending_token=-1; }
-    if(g->prefill && !final_prompt) { g->state.phase=LIE_GENERATOR_RUNNABLE;return LIE_OK; }
-    ++g->state.sampled_tokens;unsigned stop=0;
-    for(uint32_t i=0;i<g->options.stop_count;++i)stop|=token==g->options.stop_ids[i];
-    unsigned finish=stop || g->state.output_tokens+1==g->options.max_tokens;
-    lie_generator_token output={token,g->state.position,g->state.output_tokens};if(!stop)memcpy(g->reservation.data,&output,sizeof(output));
-    lie_flow_status f=lie_flow_commit(g->flow,g->reservation.ticket,stop?0:sizeof(output),stop?0:1,(int)finish);
-    if(f!=LIE_FLOW_OK && f!=LIE_FLOW_CLOSED)return broken(g,LIE_BACKEND_FAILED,e,"Cannot publish generation output");
-    g->state.reserved=0;
-    if(f==LIE_FLOW_CLOSED) {
-        lie_flow_state fs;lie_flow_snapshot(g->flow,&fs);lie_error ce={0};fail(&ce,fs.end==LIE_FLOW_CANCELLED?LIE_CANCELLED:LIE_BACKEND_FAILED,"Output closed before generation publication");
-        latch(g,fs.end==LIE_FLOW_CANCELLED?LIE_CANCELLED:LIE_BACKEND_FAILED,&ce);g->state.phase=LIE_GENERATOR_DONE;return LIE_OK;
-    }
-    if(!stop) { ++g->state.output_tokens;g->state.pending_token=token; }
-    g->state.finish=stop?LIE_GENERATOR_STOP:finish?LIE_GENERATOR_LENGTH:LIE_GENERATOR_NONE;
-    g->state.phase=finish?LIE_GENERATOR_DONE:LIE_GENERATOR_WAIT_CREDIT;return LIE_OK;
+    g->committing=1;g->resolved_token=token;
+    lie_execution_state st;r=x->snapshot(x->context,&st,e);if(r!=LIE_OK)return broken(g,r,e,NULL);
+    if(st.phase==LIE_EXECUTION_IDLE)return accepted(g,&st,e);
+    if(st.ticket!=g->ticket || st.position!=g->state.position || st.rows!=g->rows ||
+       (st.phase!=LIE_EXECUTION_RUNNABLE && st.phase!=LIE_EXECUTION_WAIT_IO && st.phase!=LIE_EXECUTION_WAIT_DEVICE))
+        return broken(g,LIE_BACKEND_FAILED,e,"Invalid generation acceptance submission");
+    g->state.phase=phase(st.phase);return LIE_OK;
 }
 lie_status lie_generator_advance(lie_generator *g,lie_error *e) {
     lie_status r=owner(g,e);if(r!=LIE_OK)return r;if(g->state.phase==LIE_GENERATOR_DONE)return LIE_OK;
@@ -120,10 +134,12 @@ lie_status lie_generator_advance(lie_generator *g,lie_error *e) {
     }
     if(g->state.active) {
         lie_execution_state s;r=x->snapshot(x->context,&s,e);if(r!=LIE_OK)return broken(g,r,e,NULL);
-        if(s.phase==LIE_EXECUTION_READY)return completed(g,&s,e);
+        if(g->committing && s.phase==LIE_EXECUTION_IDLE)return accepted(g,&s,e);
+        if(!g->committing && s.phase==LIE_EXECUTION_READY)return completed(g,&s,e);
         if(s.ticket!=g->ticket || s.position!=g->state.position || s.rows!=g->rows || (s.phase!=LIE_EXECUTION_RUNNABLE && s.phase!=LIE_EXECUTION_WAIT_IO && s.phase!=LIE_EXECUTION_WAIT_DEVICE))return broken(g,LIE_BACKEND_FAILED,e,"Invalid active generation window");
         r=x->advance(x->context,g->ticket,e);if(r!=LIE_OK)return broken(g,r,e,NULL);
         r=x->snapshot(x->context,&s,e);if(r!=LIE_OK)return broken(g,r,e,NULL);
+        if(g->committing && s.phase==LIE_EXECUTION_IDLE)return accepted(g,&s,e);
         if(s.phase==LIE_EXECUTION_FAILED || s.phase==LIE_EXECUTION_RETIRED || s.phase==LIE_EXECUTION_IDLE)return broken(g,LIE_BACKEND_FAILED,e,"Generation execution failed before completion");
         g->state.phase=phase(s.phase);return LIE_OK;
     }

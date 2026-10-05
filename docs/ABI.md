@@ -1,5 +1,18 @@
 # Experimental transitional execution ABI 2
 
+## Additive original Qwen cycle and asynchronous acceptance
+
+`cuda_qwen_cycle.h` and `cuda_linear_cycle.h` expose raw C17 contracts and opaque
+owners; public headers contain no CUDA SDK/Torch/C++ type. Existing structures
+and enum values remain; state appends `COMMITTING`. Session remains `WAIT_GPU`
+during admitted acceptance. Internal execution ABI3 retains its layout and
+synchronous providers; its resolve contract now permits asynchronous acceptance
+with the old ticket/rows/position retained until advance reaches IDLE.
+Shared generation retains one sampled token/credit and publishes only at that
+completed frontier. Cancellation during admission cancels delivery, not commit.
+Cycle constructors explicitly opt in; old constructors retain eager behavior.
+[Complete ownership and current qualification scope](CUDA-QWEN-CYCLE.md).
+
 CUDA cycle ABI1 adds `accept_convolution` without changing any public structure
 layout or prior enum value. Its opaque owner retains the prepared window launch
 and one-shot submission flag; the device planner charges a separate frozen-count

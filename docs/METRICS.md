@@ -1,5 +1,15 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+## Original model cycle observations
+
+Bench plan/run JSONL identifies `gdn_flow` as `eager` or `original-pending`.
+The latter charges the separate retained cycle arena, metadata and pinned tables.
+During COMMITTING, accepted position/history/token counters stay at their old
+frontier; completion publishes actual input acceptance, including when delivery
+was cancelled. CPU fixture counters and diagnostic readbacks are not throughput.
+No new worker, inference stream or reactive performance gain is claimed.
+The earlier qualified PP/TG values do not describe this new model source.
+
 The cycle's admitted convolution commit adds no worker, compute stream, event
 or throughput metric. Planning includes its bounded DEVICE accepted-count
 slice and alignment. Private GPU event-delay fixtures, chunk sizes and byte

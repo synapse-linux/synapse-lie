@@ -1,5 +1,13 @@
 # Backend evolution — bootstrap, then requirement-driven refactoring
 
+## Original C1 Qwen execution increment — 2026-10-05
+
+The opt-in cycle is owned by CUDA model state and borrowed by the native graph;
+session/execution/shared generation handle asynchronous acceptance independently
+of HTTP. Bench exercises that same C17 execution/generation contract. Original
+numerical kernels and pending-fold semantics remain; no whole-engine conversion
+or batching/MTP/vision acceptance is implied. [Model integration gates](CUDA-QWEN-CYCLE.md).
+
 The destination is **an autonomous Synapse LIE inference backend**, primarily in
 C. The user also permits an initial embedded Gufo adapter to establish real
 inference before completing that reimplementation. This supersedes the previous

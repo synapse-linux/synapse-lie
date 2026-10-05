@@ -147,6 +147,7 @@ class Case:
         self.rounds = []
         self.accepted = 0
         self.poll_not_ready = 0
+        self.completed_events = 0
         self.fields = 0
         self.exact_bytes = 0
         torch.cuda.synchronize()
@@ -174,6 +175,12 @@ class Case:
         return {name: getattr(value, name) for name, _ in value._fields_}
 
     def gate(self):
+        if self.args.event_observer=='api-synchronized':
+            # The separately frozen micro-probe proves initcheck's pinned D2H
+            # synchronization. Keep every numerical check; omit only the
+            # asynchronous host callback which would block its own releaser.
+            release,expired=threading.Event(),threading.Event();release.set()
+            return release,expired
         # Diagnostic only: a CUDA runtime host callback holds this borrowed
         # stream until the creator has observed the actual event NotReady.
         # No numerical source, production worker, stream or event is replaced.
@@ -190,6 +197,8 @@ class Case:
         return release, expired
 
     def pending_gate(self, name, ticket, gate):
+        if self.args.event_observer=='api-synchronized':
+            return  # Actual event is still queried by poll/rejected-commit loop.
         release, expired = gate
         try:
             done = c.c_uint32(0xffffffff)
@@ -208,6 +217,7 @@ class Case:
             done = c.c_uint32(0xffffffff)
             self.call(name, self.cycle, ticket, c.byref(done))
             if done.value:
+                self.completed_events += 1
                 return polls
             polls += 1
             self.poll_not_ready += 1
@@ -282,6 +292,7 @@ class Case:
         failed = False
         try:
             for ri, (action, lengths) in enumerate(zip(actions, geometry(self.nv, self.layers, self.streams, self.capacity))):
+                query_before=self.poll_not_ready
                 ordered = list(range(self.streams))
                 if ri % 2:
                     ordered = ordered[1:] + ordered[:1]
@@ -334,6 +345,8 @@ class Case:
                 self.refused('lie_cuda_gdn_cycle_accept_begin', self.cycle, ticket, dummy_counts, self.streams, c.byref(commit))
                 self.refused('lie_cuda_gdn_cycle_close', c.byref(self.cycle))
                 polls = self.poll('lie_cuda_gdn_cycle_poll', ticket, gate)
+                numerical_not_ready=self.poll_not_ready-query_before
+                commit_query_before=self.poll_not_ready
                 ready = self.snapshot()
                 if ready['current_parity'] != self.sc.parity or ready['accepted_rounds'] != self.accepted:
                     raise RuntimeError('Numerical event published acceptance early')
@@ -388,10 +401,12 @@ class Case:
                             if code:
                                 if code != 5 or done.value != 1:
                                     raise RuntimeError('Actual validation rejection scope differs')
+                                self.completed_events += 1
                                 break
                             if done.value:
                                 raise RuntimeError('Rejected commit was accepted')
                             commit_polls += 1
+                            self.poll_not_ready += 1
                             if time.monotonic() - start > 60:
                                 raise RuntimeError('Rejected commit event did not retire')
                             time.sleep(.001)
@@ -414,7 +429,8 @@ class Case:
                     if hashlib.sha256(raw(getattr(self, name))).hexdigest() != expected:
                         raise RuntimeError('Cycle changed immutable weight input: ' + name)
                 self.rounds.append({'round': ri, 'action': action, 'ids': ids, 'lengths': lengths,
-                                    'actual_not_ready_polls': polls, 'actual_commit_not_ready_polls': commit_polls,
+                                    'actual_not_ready_polls': numerical_not_ready, 'actual_commit_not_ready_polls': self.poll_not_ready-commit_query_before,
+                                    'numerical_poll_count':polls,'commit_poll_count':commit_polls,
                                     'before': before, 'after': after, 'fields': fields})
                 print(json.dumps({'case': self.index, 'round': ri, 'action': action, 'fields_exact': len(fields)}), flush=True)
         except BaseException as error:
@@ -439,11 +455,12 @@ class Case:
                                               'type': type(error).__name__, 'message': str(error)})
                 if not failed:
                     raise
-        if len(self.rounds) != 9 or not self.poll_not_ready:
+        if self.completed_events!=16 or len(self.rounds) != 9 or (self.args.event_observer=='asynchronous' and not self.poll_not_ready):
             raise RuntimeError('Complete sequence/nonblocking event coverage missing')
         return {'case': self.index, 'nv': self.nv, 'layers': self.layers, 'streams': self.streams,
                 'capacity_rows': self.capacity, 'rounds': self.rounds, 'fields_exact': self.fields,
                 'exact_bytes': self.exact_bytes, 'actual_not_ready_polls': self.poll_not_ready,
+                'completed_event_frontiers': self.completed_events,
                 'device_bytes': self.layout.sizes.device_bytes, 'pinned_bytes': self.layout.sizes.pinned_bytes}
 
 
@@ -452,10 +469,12 @@ def main():
     for name in ('original-root', 'native-library', 'window-probe', 'abi-witness', 'output'):
         p.add_argument('--' + name, type=Path, required=True)
     p.add_argument('--frozen-witness', type=Path)
+    p.add_argument('--event-observer',choices=('asynchronous','api-synchronized'),default='asynchronous')
     args = p.parse_args()
     args.output.mkdir(exist_ok=False)
     report = {'scope': __doc__, 'started_ns': time.time_ns(), 'exit_code': 125, 'errors': [], 'cases': [], 'fields': {},
-              'event_observer': 'Private CUDA runtime host gate; no timed numerical delay or production worker',
+              'event_observer': args.event_observer, 'private_host_gate': args.event_observer=='asynchronous',
+              'numerical_coverage_reduced': False, 'production_callbacks_changed': False,
               'production_model_selection': False, 'complete_conversion_accepted': False, 'performance_accepted': False}
     try:
         if abi.schema() != json.loads(args.abi_witness.read_text()):

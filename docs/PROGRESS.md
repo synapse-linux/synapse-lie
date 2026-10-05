@@ -1,5 +1,25 @@
 # Isolated OpenAI reactive API increment
 
+## Native Qwen original pending path integrated; model qualification open — 2026-10-05
+
+State/session/execution/graph and the shared generator now connect the actual
+original multi decode path, including a second asynchronous acceptance frontier.
+Nine focused CPU tests pass in GCC Debug, Clang Release and ASan/UBSan/LSan.
+The original path is explicit in bench (`--gdn-flow original`); the eager default
+remains until complete numerical/performance gates pass. R1 build retains its
+missing-tree-source failure; the complete persistent SM121 R2 build is active.
+The new 128K observer is prepared to include the last accepted pending state,
+which preceding 548-field qualification deliberately excluded.
+
+Standalone R4 has terminated125: ordinary/memcheck pass, initcheck's host-gate
+observer times out with zero reported CUDA errors. Its supervisor is absent and
+postflight preserves the reference STOP/configuration, sources/artifacts and
+free GPU. The separate observer R2 finishes0 and reproduces pinned D2H
+synchronization under initcheck. A fresh R5 keeps all numerical bytes/inputs,
+with asynchronous gates in other controls and actual event observation under
+initcheck. It is prepared, not qualified. [Implementation/limits](CUDA-QWEN-CYCLE.md).
+The older in-progress paragraphs below describe their historical checkpoints.
+
 ## C17 cycle convolution acceptance: ordinary GPU exact; sanitizers active — 2026-10-05
 
 The C17 owner can now submit the qualified original convolution window commit

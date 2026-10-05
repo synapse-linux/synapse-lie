@@ -31,12 +31,12 @@ static uint64_t reserve(uint64_t *total,uint64_t bytes) {
     if(*total>SIZE_MAX-15 || bytes>SIZE_MAX-((*total+15)&~UINT64_C(15))) { *total=UINT64_MAX;return 0; }
     uint64_t at=(*total+15)&~UINT64_C(15);*total=at+bytes;return at;
 }
-static lie_status layout(const lie_qwen_model_weights *host,const lie_cuda_qwen_session_options *o,session_layout *p,lie_error *e) {
+static lie_status layout(const lie_qwen_model_weights *host,const lie_cuda_qwen_session_options *o,session_layout *p,uint32_t original,lie_error *e) {
     const lie_qwen_mlx_config *c=lie_qwen_model_weights_config(host);
     if(!c || !o || !p || !o->watchdog_ms || o->watchdog_ms>1000)return fail(e,LIE_INVALID,"Invalid Qwen session plan");
     *p=(session_layout){0};lie_cuda_qwen_state_options so={o->capacity,o->max_rows,o->kv_bits,0,0,0};
     lie_cuda_qwen_graph_options go={o->max_rows,o->capacity,o->kv_bits,1,0};
-    lie_status r=lie_cuda_qwen_state_plan(c,&so,&p->state,e);if(r!=LIE_OK)return r;
+    lie_status r=original?lie_cuda_qwen_cycle_plan(c,&so,&p->state,e):lie_cuda_qwen_state_plan(c,&so,&p->state,e);if(r!=LIE_OK)return r;
     r=lie_cuda_qwen_graph_plan(host,&go,&p->graph,e);if(r!=LIE_OK)return r;
     lie_cuda_sampling_sizes sampling;r=lie_cuda_sampling_plan(c->vocab,&sampling,e);if(r!=LIE_OK)return r;
     uint64_t sampling_bytes=((sampling.scratch_bytes+7)&~UINT64_C(7))+sampling.output_bytes;
@@ -56,7 +56,11 @@ static lie_status layout(const lie_qwen_model_weights *host,const lie_cuda_qwen_
 }
 lie_status lie_cuda_qwen_session_plan(const lie_qwen_model_weights *h,const lie_cuda_qwen_session_options *o,lie_cuda_qwen_session_sizes *out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing Qwen session size output");
-    session_layout p;lie_status r=layout(h,o,&p,e);if(r==LIE_OK)*out=p.sizes;return r;
+    session_layout p;lie_status r=layout(h,o,&p,0,e);if(r==LIE_OK)*out=p.sizes;return r;
+}
+lie_status lie_cuda_qwen_session_cycle_plan(const lie_qwen_model_weights *h,const lie_cuda_qwen_session_options *o,lie_cuda_qwen_session_sizes *out,lie_error *e) {
+    if(!out)return fail(e,LIE_INVALID,"Missing original Qwen session size output");
+    session_layout p;lie_status r=layout(h,o,&p,1,e);if(r==LIE_OK)*out=p.sizes;return r;
 }
 static void latch(lie_cuda_qwen_session *s,lie_status r,const lie_error *e) {
     if(s->status.outcome==LIE_OK || (s->status.outcome==LIE_CANCELLED && r!=LIE_CANCELLED)) {
@@ -83,12 +87,12 @@ static lie_status check(lie_cuda_qwen_session *s,int failed,lie_error *e) {
     return LIE_OK;
 }
 static int match(lie_cuda_qwen_session *s,lie_cuda_qwen_session_ticket t) { return t.owner==s && t.generation && t.generation==s->status.generation; }
-lie_status lie_cuda_qwen_session_create(lie_cuda_qwen_weights *w,lie_io *q,const lie_cuda_qwen_session_options *o,lie_cuda_qwen_session **out,lie_error *e) {
+static lie_status create(lie_cuda_qwen_weights *w,lie_io *q,const lie_cuda_qwen_session_options *o,lie_cuda_qwen_session **out,uint32_t original,lie_error *e) {
     if(!o || !out || *out || !q)return fail(e,LIE_INVALID,"Invalid Qwen session destination");
     if(!lie_io_is_owner(q))return fail(e,LIE_WRONG_OWNER,"Qwen session I/O queue belongs to another thread");
     lie_cuda_qwen_weight_state ws;lie_status r=lie_cuda_qwen_weights_snapshot(w,&ws,e);if(r!=LIE_OK)return r;
     if(!ws.ready || ws.failed)return fail(e,LIE_INVALID,"Qwen session requires resident text weights");
-    const lie_qwen_model_weights *host=lie_cuda_qwen_weights_catalogue(w);session_layout p;r=layout(host,o,&p,e);if(r!=LIE_OK)return r;
+    const lie_qwen_model_weights *host=lie_cuda_qwen_weights_catalogue(w);session_layout p;r=layout(host,o,&p,original,e);if(r!=LIE_OK)return r;
     if(p.sizes.device_bytes>o->device_budget_bytes || p.sizes.pinned_bytes>o->pinned_budget_bytes || p.sizes.host_bytes>o->host_budget_bytes)return fail(e,LIE_RESOURCE_LIMIT,"Qwen session exceeds memory budget");
     const lie_qwen_mlx_config *c=lie_qwen_model_weights_config(host);lie_io_state io;
     if(lie_io_snapshot(q,&io)!=LIE_IO_OK || io.stopping || io.capacity<c->ple_count || io.argument_bytes<sizeof(lie_qwen_ple_read))return fail(e,LIE_INVALID,"Qwen session requires a compatible live I/O queue");
@@ -97,7 +101,7 @@ lie_status lie_cuda_qwen_session_create(lie_cuda_qwen_weights *w,lie_io *q,const
     s->owner=pthread_self();s->device=device;s->weights=w;s->host=host;s->config=c;s->io=q;s->options=*o;s->status.phase=LIE_QWEN_SESSION_FAILED;*out=s;
     r=lie_cuda_qwen_weights_pin(w,e);if(r!=LIE_OK)return broken(s,e,NULL);s->weight_pin=1;
     lie_cuda_qwen_graph_options go={o->max_rows,o->capacity,o->kv_bits,1,p.graph.device_bytes};r=lie_cuda_qwen_graph_create(w,&go,&s->graph,e);if(r!=LIE_OK)return broken(s,e,NULL);
-    lie_cuda_qwen_state_options so={o->capacity,o->max_rows,o->kv_bits,0,p.state.device_bytes,p.state.pinned_bytes};r=lie_cuda_qwen_state_create(c,&so,&s->state,e);if(r!=LIE_OK)return broken(s,e,NULL);
+    lie_cuda_qwen_state_options so={o->capacity,o->max_rows,o->kv_bits,0,p.state.device_bytes,p.state.pinned_bytes};r=original?lie_cuda_qwen_cycle_create(c,&so,&s->state,e):lie_cuda_qwen_state_create(c,&so,&s->state,e);if(r!=LIE_OK)return broken(s,e,NULL);
     lie_cuda_qwen_state_view v;r=lie_cuda_qwen_state_borrow(s->state,&v,e);if(r!=LIE_OK)return broken(s,e,NULL);s->stream=v.stream;
     lie_wake_options wo={o->watchdog_ms,lie_cuda_completion_storage()};r=lie_cuda_completion_create(s->stream,&wo,&s->completion,e);if(r!=LIE_OK)return broken(s,e,NULL);
     r=cuda_result(s,cudaMallocHost(&s->pinned,(size_t)p.sizes.own_pinned_bytes),e);if(r!=LIE_OK)return r;s->logits=s->pinned;
@@ -108,6 +112,8 @@ lie_status lie_cuda_qwen_session_create(lie_cuda_qwen_weights *w,lie_io *q,const
         .ids=(uint64_t*)((char*)s+p.ids[i]),.scratch=(char*)s+p.scratch[i],.scratch_bytes=p.scratch_bytes[i],.staging=(char*)s->pinned+p.staging[i]};
     s->status.phase=LIE_QWEN_SESSION_IDLE;return LIE_OK;
 }
+lie_status lie_cuda_qwen_session_create(lie_cuda_qwen_weights *w,lie_io *q,const lie_cuda_qwen_session_options *o,lie_cuda_qwen_session **out,lie_error *e) {return create(w,q,o,out,0,e);}
+lie_status lie_cuda_qwen_session_cycle_create(lie_cuda_qwen_weights *w,lie_io *q,const lie_cuda_qwen_session_options *o,lie_cuda_qwen_session **out,lie_error *e) {return create(w,q,o,out,1,e);}
 static void cancel_reads(lie_cuda_qwen_session *s) {
     for(unsigned i=0;i<s->config->ple_count;++i)if(s->jobs[i].state==1)lie_io_cancel(s->io,s->jobs[i].ticket);
 }
@@ -167,6 +173,14 @@ lie_status lie_cuda_qwen_session_advance(lie_cuda_qwen_session *s,lie_cuda_qwen_
     lie_status r=check(s,0,e);if(r!=LIE_OK)return r;
     if(!match(s,t) || s->status.phase==LIE_QWEN_SESSION_IDLE)return fail(e,LIE_INVALID,"Inactive Qwen session ticket");
     if(s->status.phase==LIE_QWEN_SESSION_READY)return LIE_OK;
+    if(s->stage==4) {
+        uint32_t done=0;r=lie_cuda_completion_observe(s->completion,s->completion_ticket,&done,e);if(r!=LIE_OK)return broken(s,e,NULL);if(!done)return LIE_OK;
+        r=lie_cuda_completion_retire(s->completion,s->completion_ticket,e);if(r!=LIE_OK)return broken(s,e,NULL);
+        r=lie_cuda_qwen_state_poll(s->state,s->state_ticket,&done,e);if(r!=LIE_OK || !done)return broken(s,e,"Original Qwen acceptance completion is inconsistent");
+        lie_cuda_qwen_state_status st;r=lie_cuda_qwen_state_snapshot(s->state,&st,e);if(r!=LIE_OK)return broken(s,e,NULL);
+        if(st.phase!=LIE_QWEN_STATE_IDLE)return broken(s,e,"Original Qwen acceptance did not retire");
+        s->status.position=st.position;s->status.rows=0;s->status.phase=LIE_QWEN_SESSION_IDLE;return LIE_OK;
+    }
     r=collect(s,e);if(r!=LIE_OK)return r;
     if(!s->stage) {
         if(s->status.outcome!=LIE_OK) { r=lie_cuda_qwen_graph_abort(s->graph,e);if(r!=LIE_OK)return broken(s,e,NULL);return arm(s,1,e); }
@@ -251,6 +265,8 @@ lie_status lie_cuda_qwen_session_resolve(lie_cuda_qwen_session *s,lie_cuda_qwen_
     if(accept && s->status.outcome!=LIE_OK) { if(e)*e=s->status.error;return s->status.outcome; }
     r=lie_cuda_qwen_graph_retire(s->graph,e);if(r!=LIE_OK)return broken(s,e,NULL);s->graph_active=0;
     r=lie_cuda_qwen_state_resolve(s->state,s->state_ticket,accept,e);if(r!=LIE_OK)return broken(s,e,NULL);
+    lie_cuda_qwen_state_status st;r=lie_cuda_qwen_state_snapshot(s->state,&st,e);if(r!=LIE_OK)return broken(s,e,NULL);
+    if(st.phase==LIE_QWEN_STATE_COMMITTING)return arm(s,4,e);
     if(accept)s->status.position+=s->status.rows;
     s->status.rows=0;s->status.phase=s->poisoned?LIE_QWEN_SESSION_FAILED:LIE_QWEN_SESSION_IDLE;return LIE_OK;
 }
@@ -272,6 +288,11 @@ lie_status lie_cuda_qwen_session_close(lie_cuda_qwen_session **handle,lie_error 
         }
     }
     if(s->stream) { r=cuda_result(s,cudaStreamSynchronize(s->stream),e);if(r!=LIE_OK)return r; }
+    if(s->state && st.phase==LIE_QWEN_STATE_COMMITTING) {
+        uint32_t done;r=lie_cuda_qwen_state_poll(s->state,s->state_ticket,&done,e);if(r!=LIE_OK)return r;
+        if(!done)return fail(e,LIE_BACKEND_FAILED,"Original Qwen acceptance remains pending after drain");
+        r=lie_cuda_qwen_state_snapshot(s->state,&st,e);if(r!=LIE_OK)return r;
+    }
     r=release_reads(s,e);if(r!=LIE_OK)return r;
     if(s->completion) {
         lie_cuda_completion_state cs;r=lie_cuda_completion_snapshot(s->completion,&cs,e);if(r!=LIE_OK)return r;

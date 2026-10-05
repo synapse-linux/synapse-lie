@@ -5,6 +5,7 @@
 #include "lie/cuda_completion.h"
 #include "lie/qwen_ple_io.h"
 #include "lie/cuda_sampling.h"
+#include "lie/cuda_qwen_cycle.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -32,6 +33,13 @@ lie_status lie_cuda_qwen_session_plan(const lie_qwen_model_weights *,const lie_c
  * One queue worker serves all sessions; no session thread or per-step allocation.
  * Creator/current-device only. Partial failure retains a handle for close. */
 lie_status lie_cuda_qwen_session_create(lie_cuda_qwen_weights *,lie_io *,const lie_cuda_qwen_session_options *,lie_cuda_qwen_session **,lie_error *);
+/* Additive original C1 multi-decode owner. Same full GPU model/PLE/HC/attention/
+ * MoE/head path, qualified prompt chain and shared reactor. Includes retained
+ * cycle operands in all budgets. Whole decode acceptance is asynchronous:
+ * resolve starts WAIT_GPU; advance retires its actual event to IDLE before
+ * output publication/next forward. Old plan/create keep eager behavior. */
+lie_status lie_cuda_qwen_session_cycle_plan(const lie_qwen_model_weights *,const lie_cuda_qwen_session_options *,lie_cuda_qwen_session_sizes *,lie_error *);
+lie_status lie_cuda_qwen_session_cycle_create(lie_cuda_qwen_weights *,lie_io *,const lie_cuda_qwen_session_options *,lie_cuda_qwen_session **,lie_error *);
 /* Copies physical token IDs, derives/schedules every sparse PLE read, attaches
  * the graph. All admission/queue-capacity refusals precede mutation. No wait.
  * Modes DECODE/PREFILL return last-row vocabulary logits (AR). PREFILL_STATE
