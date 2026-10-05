@@ -83,7 +83,7 @@ was omitted from its capsule. The upload entry now refuses omitted explicit
 diagnostic siblings, retains the failed attempt and every artifact, and changes
 no C17/kernel/input/field bytes. It is currently executing the numerical controls.
 
-The subsequent performance controller, capsule `d54dc8a22fb74c72`, is prepared
+The subsequent performance controller, capsule `1e8d6c0912eb9aba`, is prepared
 for the same 131072-token prompt and 256 AR outputs. Each backend loads its
 weights once, runs one warmup and three measured fresh-session trials at C1,
 with chunk2048/KV8/temperature0/seed1234 and no MTP. Native selects
@@ -91,7 +91,11 @@ with chunk2048/KV8/temperature0/seed1234 and no MTP. Native selects
 sequence must still match the numerical gate. PP is 131072 divided by time to
 the first sample; TG is 255 divided by the first-to-last output interval.
 The report preserves each timing and min/median/max/standard deviation, plus
-native/original median ratios. Fixed native-first arm order and uncontrolled
+native/original median ratios. Its separate parser validates the recorded token
+callback timestamps and derives TTFT from the actual first timestamp; the
+original record has no separate `ttft_ns` key. Both preceding real record schemas
+pass, and six corrupted count/order/frontier controls refuse. This parser check
+adds no model or performance measurement. Fixed native-first arm order and uncontrolled
 filesystem/thermal history remain limitations. Neither this planned C1 pair
 nor CPU lifetime tests establish a reactive speedup or complete conversion.
 [Previous source-bound preparation](benchmarks/2026-10-05/model-cycle/qualification-preparation.json),

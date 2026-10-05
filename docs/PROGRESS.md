@@ -14,7 +14,7 @@ The new 128K observer is prepared to include the last accepted pending state,
 which preceding 548-field qualification deliberately excluded.
 Its final prepared capsule20b54f30ae1c33aa binds 984 complete fields, pending
 metadata and all256 device token/status records. The separate uninstrumented
-performance capsuled54dc8a22fb74c72 requires that exact same-source model gate
+performance capsule1e8d6c0912eb9aba requires that exact same-source model gate
 and retains one warmup/three measured C1/128K trials per backend. Neither
 controller has been admitted while the numerical cycle holds the lease.
 

@@ -50,6 +50,7 @@ def save(name, value):
 
 o = module('cycle_performance_observer', COMPILED / 'tools/spark-run.py')
 r = module('cycle_performance_runner', COMPILED / 'tools/spark-container.py')
+timing = module('cycle_request_timing', Path(__file__).with_name('qwen-cycle-timing.py'))
 record = {'scope': __doc__, 'started_ns': time.time_ns(), 'supervisor': o.identity(os.getpid()),
           'capsule': str(CAP), 'exit_code': 125, 'errors': [], 'arms': [],
           'complete_conversion_accepted': False, 'performance_accepted': False,
@@ -198,13 +199,7 @@ try:
         for i, row in enumerate(rows):
             if row['outputs'] != 256 or row['prompt_tokens'] != 131072 or row['ids'] != expected_ids or (backend == 'native' and row['outcome']):
                 raise RuntimeError('Complete model-qualified sequence differs: ' + backend + '/' + str(i))
-            prefill = row['prefill_to_sample_ns']
-            decode = row['last_output_ns'] - row['ttft_ns'] if backend == 'native' else row['inter_output_ns']
-            if prefill <= 0 or decode <= 0 or row['ttft_ns'] < prefill:
-                raise RuntimeError('Timing boundaries are invalid')
-            values.append({'trial': i, 'warmup': i == 0, 'prefill_to_sample_ns': prefill,
-                           'inter_output_ns': decode, 'ttft_ns': row['ttft_ns'],
-                           'prefill_token_s': 131072e9 / prefill, 'decode_token_s': 255e9 / decode})
+            values.append(dict(timing.request_timing(backend, row), trial=i, warmup=i == 0))
             witnesses.append({'backend': backend, 'trial': i, 'warmup': i == 0, 'all256_ids_equal': True})
         measured = values[1:]
         summary[backend] = {'values': values,

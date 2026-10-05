@@ -23,7 +23,7 @@ Corrected R6/capsule9a53fe232a9e8621 owns the unchanged persistent EX|NB lease
 109 preceding artifacts and every failed attempt, with no numerical/input/field
 changes. Do not admit another leased build/GPU job until its actual supervisor
 retires and postflight ends. Model capsule20b54f30ae1c33aa and performance
-capsuled54dc8a22fb74c72 are prepared but not admitted.
+capsule1e8d6c0912eb9aba are prepared but not admitted.
 
 Cycle qualification R4/capsulea49a1e2bcd203484 has ended125, supervisor
 3782493/start88363398 absent. SDK/CPU/ordinary/memcheck finish0; initcheck's
