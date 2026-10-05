@@ -1,5 +1,22 @@
 # DS4 / synapse-lie coordination
 
+## Prompt pool/window operator retired; actual-model lease active — 2026-10-05
+
+native-qsa-pool-window-r1/capsule608cf19e1e9cd57b finishes0/all17 arms.
+Supervisor233989/start91021083 is absent, actual launcher reaped0, all source/
+artifact/reference STOP/configuration/free-GPU postflight checks pass. Result
+SHA2563c59e93e908f250f54b54fc6ddeebae71088916129f58e0344bfe3a818b2ca4e.
+Three rebuilt SDK units/archives,76 other archives unchanged; two ARM64 Release/
+two sanitizer contracts and76 complete GPU controls pass. Model/performance/
+whole-path algorithm gates remain open; synthetic1M is not model1M.
+
+The subsequent native-qsa-pool-model-r1/capsule575b6f12491d4fb2 owns the same
+EX|NB lease device66306/inode35395086, supervisor247090/start91069669.
+Observer-build0; native actual128K model arm active. It checks1944 full fields
+and19200 complete original pool/window dispatch records before promotion.
+Reference remains STOP; no foreign action, tuning/install/publication or
+.157/.161/DS4/MTP/vision mutation. [Scope](ALGORITHM-PARITY.md).
+
 ## Integrated QSA model witness retired successfully — 2026-10-05
 
 native-qsa-selector-model-build-r1/capsulee57df6c0245f43b1 and the subsequent

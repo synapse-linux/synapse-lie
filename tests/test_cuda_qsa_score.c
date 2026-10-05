@@ -58,6 +58,11 @@ static lie_cuda_qsa_select_args selector(lie_cuda_qsa_score_args a) {
 static void sel_reset(lie_cuda_qsa_select_args q) { reset(q.ids);reset(q.counts);reset(q.sparse);reset(q.status); }
 static void sel_drop(lie_cuda_qsa_select_args q) { drop(q.ids);drop(q.counts);drop(q.sparse);drop(q.status); }
 static void enqueue(lie_cuda_qsa_score_args a,lie_cuda_qsa_select_args q) { ok(lie_cuda_qsa_score_enqueue(&a,&error));ok(lie_cuda_qsa_select_guarded_enqueue(&q,a.pool_status,a.row_status,&error)); }
+static lie_cuda_qsa_score_args pool_descriptor(lie_cuda_qsa_score_args a) { a.queries=a.scores=a.row_status=(lie_cuda_span){0};return a; }
+static void split_enqueue(lie_cuda_qsa_score_args a,lie_cuda_qsa_select_args q) {
+    lie_cuda_qsa_score_args p=pool_descriptor(a);ok(lie_cuda_qsa_pool_enqueue(&p,&error));
+    ok(lie_cuda_qsa_rows_enqueue(&a,&error));ok(lie_cuda_qsa_select_guarded_enqueue(&q,a.pool_status,a.row_status,&error));
+}
 static void guarded(lie_cuda_qsa_score_args a,lie_cuda_qsa_select_args q,unsigned all,unsigned row0) {
     unsigned *p=readback(q.status);int *c=readback(q.counts),*s=readback(q.sparse);
     for (unsigned i=0;i<a.rows;++i) if (all || (!i && row0)) { CHECK(p[i]&LIE_QSA_UPSTREAM_FAULT);CHECK(!c[i] && !s[i]);sentinel(sub(q.ids,(size_t)i*(a.budget+4)*4,(a.budget+4)*4)); }
@@ -97,8 +102,43 @@ static void run(unsigned capacity,unsigned rows,unsigned pos,unsigned mode,unsig
     copy(ref.pooled,a.pooled);reset(ref.scores);triton_scores(ref);exact(a.scores,ref.scores);
     sel_reset(qr);CUDA(lie_test_qsa_reference(&qr,heap.data));exact(q.ids,qr.ids);exact(q.counts,qr.counts);exact(q.sparse,qr.sparse);exact(q.status,qr.status);
     lie_cuda_span baseline=device(z.scores),pooled=device(z.pooled);copy(baseline,a.scores);copy(pooled,a.pooled);
+    /* Original prompt decomposition: pool the complete piece once, then
+     * score its windows to their individual ends. Padding/dense rows and
+     * the pool status are retained through every subsequent consumer. */
+    lie_cuda_qsa_score_args piece=pool_descriptor(a);lie_cuda_span partpos=device(4);
+    copy(a.pooled,initial);reset(a.scores);reset(a.row_status);
+    ok(lie_cuda_qsa_pool_guarded_enqueue(&piece,zero,&error));sentinel(a.scores);sentinel(a.row_status);exact(a.pooled,pooled);
+    for(unsigned at=0;at<rows;) {
+        unsigned n=at?7:1;if(n>rows-at)n=rows-at;unsigned p=pos+at;upload(partpos,&p,4);
+        lie_cuda_qsa_score_args part=a;part.position=partpos;part.rows=n;part.context=p+n;
+        part.queries=sub(a.queries,(size_t)at*1024,(size_t)n*1024);
+        part.scores=sub(a.scores,(size_t)at*z.blocks*4,(size_t)n*z.blocks*4);part.row_status=sub(a.row_status,at*4,n*4);
+        ok(lie_cuda_qsa_rows_guarded_enqueue(&part,zero,&error));statuses(part,0,0);at+=n;
+    }
+    exact(a.scores,baseline);exact(a.pooled,pooled);
+    unsigned refused=1;upload(zero,&refused,4);reset(a.scores);
+    ok(lie_cuda_qsa_rows_guarded_enqueue(&a,zero,&error));sentinel(a.scores);
+    unsigned *flags=readback(a.row_status);for(unsigned i=0;i<rows;++i)CHECK(flags[i]==LIE_QSA_POOL_UPSTREAM);free(flags);
+    flags=readback(a.pool_status);CHECK(!*flags);free(flags);refused=0;upload(zero,&refused,4);
+    refused=LIE_QSA_POOL_NUMERIC;upload(a.pool_status,&refused,4);
+    for(unsigned replay=0;replay<2;++replay) {
+        reset(a.scores);ok(lie_cuda_qsa_rows_enqueue(&a,&error));statuses(a,LIE_QSA_POOL_NUMERIC,0);sentinel(a.scores);
+    }
+    ok(lie_cuda_qsa_pool_enqueue(&piece,&error));refused=0xffffffffu;upload(a.position,&refused,4);reset(a.scores);
+    ok(lie_cuda_qsa_rows_enqueue(&a,&error));sentinel(a.scores);
+    flags=readback(a.row_status);for(unsigned i=0;i<rows;++i)CHECK(flags[i]==LIE_QSA_POOL_POSITION);free(flags);
+    flags=readback(a.pool_status);CHECK(!*flags);free(flags);upload(a.position,&pos,4);
+    cudaGraph_t split_graph;cudaGraphExec_t split_exec;CUDA(cudaStreamSynchronize(stream));
+    CUDA(cudaStreamBeginCapture(stream,cudaStreamCaptureModeThreadLocal));split_enqueue(a,q);
+    CUDA(cudaStreamEndCapture(stream,&split_graph));CUDA(cudaGraphInstantiate(&split_exec,split_graph,0));
+    copy(a.pooled,initial);reset(a.scores);sel_reset(q);CUDA(cudaGraphLaunch(split_exec,stream));CUDA(cudaGraphLaunch(split_exec,stream));
+    exact(a.scores,baseline);exact(a.pooled,pooled);exact(q.ids,qr.ids);statuses(a,0,0);
+    refused=0xffffffffu;upload(a.position,&refused,4);reset(a.scores);sel_reset(q);CUDA(cudaGraphLaunch(split_exec,stream));
+    statuses(a,LIE_QSA_POOL_POSITION,0);guarded(a,q,1,0);sentinel(a.scores);upload(a.position,&pos,4);
+    reset(a.scores);sel_reset(q);CUDA(cudaGraphLaunch(split_exec,stream));statuses(a,0,0);exact(a.scores,baseline);exact(q.ids,qr.ids);
+    CUDA(cudaGraphExecDestroy(split_exec));CUDA(cudaGraphDestroy(split_graph));
     /* Incomplete chunk starts read absolute cached rotary history, not row -1. */
-    copy(a.pooled,initial);reset(a.scores);lie_cuda_span partpos=device(4);
+    copy(a.pooled,initial);reset(a.scores);
     for (unsigned at=0;at<rows;) {
         unsigned n=at?7:1;if (n>rows-at) n=rows-at;unsigned p=pos+at;upload(partpos,&p,4);lie_cuda_qsa_score_args part=a;part.position=partpos;part.rows=n;
         part.queries=sub(a.queries,(size_t)at*1024,(size_t)n*1024);part.scores=sub(a.scores,(size_t)at*z.blocks*4,(size_t)n*z.blocks*4);part.row_status=sub(a.row_status,at*4,n*4);
@@ -122,7 +162,7 @@ static void run(unsigned capacity,unsigned rows,unsigned pos,unsigned mode,unsig
         unsigned *r=readback(a.row_status);for (unsigned i=0;i<rows;++i) CHECK(r[i]==LIE_QSA_DOT_NUMERIC);free(r);guarded(a,q,1,0);upload(target,save,2);free(save);
     }
     reset(a.scores);sel_reset(q);CUDA(cudaGraphLaunch(exec,stream));statuses(a,0,0);exact(a.scores,baseline);exact(a.pooled,pooled);exact(q.ids,qr.ids);
-    printf("{\"scope\":\"qsa-pool-score-synthetic\",\"capacity\":%u,\"rows\":%u,\"position\":%u,\"rotary_mode\":%u,\"seed\":%u,\"pool_fp64_max_abs\":%.9g,\"score_fp64_max_abs\":%.9g,\"reference_pool_exact\":%s,\"reference_scores_exact\":true,\"selection_exact\":true,\"chunk_graph_exact\":true,\"faults_checked\":true}\n",capacity,rows,pos,mode,seed,pe,se,mode==2?"null":"true");fflush(stdout);
+    printf("{\"scope\":\"qsa-pool-score-synthetic\",\"capacity\":%u,\"rows\":%u,\"position\":%u,\"rotary_mode\":%u,\"seed\":%u,\"pool_fp64_max_abs\":%.9g,\"score_fp64_max_abs\":%.9g,\"reference_pool_exact\":%s,\"reference_scores_exact\":true,\"selection_exact\":true,\"chunk_graph_exact\":true,\"faults_checked\":true,\"split_pool_windows_exact\":true,\"retained_pool_status\":true,\"rows_guard_checked\":true,\"split_graph_replay_checked\":true}\n",capacity,rows,pos,mode,seed,pe,se,mode==2?"null":"true");fflush(stdout);
     CUDA(cudaGraphExecDestroy(exec));CUDA(cudaGraphDestroy(graph));sel_drop(q);sel_drop(qr);drop(heap);drop(partpos);drop(zero);drop(initial);drop(pooled);drop(baseline);drop(ref.pooled);drop(ref.scores);for (unsigned i=0;i<11;++i) drop(*spans[i]);
 }
 int main(int argc,char **argv) {

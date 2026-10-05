@@ -1,5 +1,25 @@
 # Isolated OpenAI reactive API increment
 
+## Original prompt pool/window stages restored; GPU operators pass — 2026-10-05
+
+The C17 tiled attention composition now pools a whole piece once and launches
+score/select/attention only to each window's end. New separate pool/rows entries
+reuse the ABI and caller stream; pool needs no piece-sized score/query storage.
+Its fault status stays immutable across windows. Sticky row faults and shared
+reactive span/completion ownership remain; no worker/stream/allocation/wait is
+added. Two focused contracts pass Debug/Release/ASanUBSanLSan.
+
+Private native-qsa-pool-window-r1/capsule608cf19e1e9cd57b finishes0/all17 arms.
+ARM64 Release/sanitizer contracts pass; SDK rebuilds three units/archives and
+preserves76 other archives. Ordinary/host-sanitized/four-CUDA-tool controls pass
+40 complete QSA and36 complete attention cases, including split windows,
+retained fault status, graph replay and synthetic1M bounds. Current original
+scores stay exact; historical MIT pool is explicitly a supplementary control.
+Supervisor233989/start91021083 retired, launcher reaped0, all postflight checks
+pass. The new actual-model campaign checks1944 fields and19200 dispatch records;
+its result is still pending. No throughput or whole-path algorithm acceptance.
+[Complete scope and evidence](ALGORITHM-PARITY.md).
+
 ## Restored long QSA integrated and verified in the model — 2026-10-05
 
 Runtime checkpoint2df8c5b passes the private complete SDK/model integration.

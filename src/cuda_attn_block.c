@@ -7,15 +7,23 @@ static lie_cuda_span rows(lie_cuda_span p,uint32_t at,uint32_t n,uint64_t stride
 static lie_status tiled(const lie_cuda_attn_block_args *a,lie_error *e) {
     uint32_t previous=0;
     lie_cuda_span sticky={(char*)a->tile_control.data+4,4};
+    lie_cuda_qsa_score_args pool=a->index;pool.rows=a->prep.rows;pool.position=a->prep.position;
+    pool.queries=pool.scores=pool.row_status=(lie_cuda_span){0};
+    lie_status s=lie_cuda_qsa_pool_guarded_enqueue(&pool,a->prep.status,e);if(s!=LIE_OK)return s;
     for(uint32_t at=0;at<a->prep.rows;) {
         uint32_t n=a->prep.rows-at;if(n>a->tile_rows)n=a->tile_rows;
-        lie_status s=lie_cuda_attn_tile_control(a,at,previous,0,e);if(s!=LIE_OK)return s;
+        s=lie_cuda_attn_tile_control(a,at,previous,0,e);if(s!=LIE_OK)return s;
         lie_cuda_qsa_score_args q=a->index;q.rows=n;q.queries=rows(a->prep.iq,at,n,4*128*2);
+        /* The graph binds context to position+piece_rows. Each original
+         * prompt launch ends at this window; capacities/strides stay fixed. */
+        q.context=a->index.context-a->prep.rows+at+n;
         lie_cuda_qsa_select_args selection=a->selection;selection.rows=n;
+        selection.context=q.context;
         lie_cuda_attention_args attention=a->attention;attention.rows=n;
+        attention.context=q.context;
         attention.q=rows(a->prep.q,at,n,6144*2);
         attention.out=rows(a->attention.out,at,n,6144*2);
-        s=lie_cuda_qsa_score_guarded_enqueue(&q,sticky,e);if(s!=LIE_OK)return s;
+        s=lie_cuda_qsa_rows_guarded_enqueue(&q,sticky,e);if(s!=LIE_OK)return s;
         s=lie_cuda_qsa_select_guarded_enqueue(&selection,q.pool_status,q.row_status,e);if(s!=LIE_OK)return s;
         s=lie_cuda_attention_enqueue(&attention,e);if(s!=LIE_OK)return s;
         at+=n;previous=n;

@@ -52,6 +52,8 @@ static void initialize(lie_cuda_attn_block_args *a,unsigned position) {
 static void suite(unsigned rows,unsigned tile,unsigned position,unsigned bits,unsigned mode) {
     lie_cuda_attn_block_args a=lie_test_attn_block_make(rows,4096,mode,bits,0,stream,device);
     lie_cuda_attn_block_args b=lie_test_attn_block_make(rows,4096,mode,bits,0,stream,device);
+    a.prep.context=a.index.context=a.selection.context=a.attention.context=position+rows;
+    b.prep.context=b.index.context=b.selection.context=b.attention.context=position+rows;
     initialize(&a,position);initialize(&b,position);lie_test_attn_tile(&b,tile,device,drop);
     ok(lie_cuda_attn_block_enqueue(&a,&error));ok(lie_cuda_attn_block_enqueue(&b,&error));
     assert(!status(a.status) && !status(b.status));
@@ -73,9 +75,12 @@ static void suite(unsigned rows,unsigned tile,unsigned position,unsigned bits,un
     lie_cuda_span *p[45],*q[45];lie_test_attn_block_spans(&a,p);lie_test_attn_block_spans(&b,q);
     for(unsigned i=0;i<45;++i) { drop(*p[i]);drop(*q[i]); }drop(b.tile_control);
 }
-int main(void) {
+int main(int argc,char **argv) {
+    assert(argc==1 || (argc==2 && !strcmp(argv[1],"geometry")));
     CUDA(cudaStreamCreateWithFlags(&stream,cudaStreamNonBlocking));
-    for(unsigned mode=0;mode<2;++mode)for(unsigned bits=0;bits<=8;bits+=8) {
+    if(argc==2) {
+        suite(33,7,2047,8,0);suite(257,256,2052,8,1);suite(513,256,0,0,1);
+    } else for(unsigned mode=0;mode<2;++mode)for(unsigned bits=0;bits<=8;bits+=8) {
         suite(33,7,2047,bits,mode);suite(257,256,2052,bits,mode);suite(513,256,0,bits,mode);
     }
     CUDA(cudaStreamDestroy(stream));puts("Attention tiles: PASS (SYNTHETIC GPU)");return 0;

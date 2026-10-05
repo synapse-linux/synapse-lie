@@ -55,11 +55,16 @@ model's positional quality or establish a 1M full-model memory fit.
 8. Candidate status aggregation and output-finiteness check.
 
 `tile_rows=0` retains the full-window path. A value from one through
-`min(256, rows)` bounds stages 3–5; their scratch is reused in stream order.
+`min(256, rows)` bounds scoring, selection and attention; scratch is reused in
+stream order. The index pool runs once over the complete prepared piece before
+the first window. Each score/select/attention descriptor bounds its launch by
+`context - piece_rows + offset + window_rows`; model graphs bind context to
+the actual piece end. Capacity-dependent strides stay unchanged.
 The two-word `tile_control` contains the current tile's device position and a
 sticky fault mask. Each tile accumulates the preceding tile's status before
-reusing scratch, including a short final tile. It pools only newly complete
-index blocks, retaining earlier committed blocks. Preparation and both
+reusing scratch, including a short final tile. The pool changes only newly
+complete index blocks; its status and earlier committed blocks remain intact
+across every window. Preparation and both
 projections remain wide. The gate consumes the accumulated status, so an early
 fault cannot disappear when later tiles overwrite row status. All spans remain
 borrowed through completion; tiling neither publishes state nor waits on the

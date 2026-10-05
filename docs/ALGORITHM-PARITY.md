@@ -1,6 +1,39 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Whole-piece prompt pool and window launch bounds restored
+
+The next candidate separates the original prompt stages. The C17 attention
+composition pools all2048 piece rows once at the original piece position, then
+scores/selects/attends each256-row window to its own end. Pool status stays
+immutable through all windows; row status resets only for the current window.
+Sticky faults, borrowed spans/stream and asynchronous publication remain.
+No new worker, compute stream, host wait or allocation is introduced. Separate
+pool/rows C entry points reuse the existing ABI; pool-only descriptors require
+query/score/row-status spans empty and need no piece-sized scoring workspace.
+The original score/pool arithmetic bodies and standalone combined entry remain.
+
+Two focused contracts pass GCC Debug, Clang Release and ASan/UBSan/LSan.
+Private `.158` native-qsa-pool-window-r1/capsule608cf19e1e9cd57b finishes0/all17
+arms: two ARM64 contracts in each Release/sanitizer configuration, three-unit
+SDK delta, ordinary/sanitized diagnostics and all four CUDA tools. Only three
+archives change;76 other archives remain identical. Forty complete QSA cases
+match current original scores and check split-pool windows, preserved statuses,
+faults and graph replay through synthetic1M. Thirty-six attention cases compare
+complete output/cache state and sticky fault recovery at actual window bounds.
+The historical MIT pool binary remains a supplementary unchanged control;
+it does not establish current original pool ABI or vision acceptance.
+[Operator/SDK receipt](benchmarks/2026-10-05/model-cycle/qsa-pool-window-qualified.json).
+
+Supervisor233989/start91021083 is absent; launcher reaped0, all postflight
+preservation/reference STOP/free-GPU checks pass. Actual-model campaign
+native-qsa-pool-model-r1/capsule575b6f12491d4fb2 is admitted only after this
+retirement. It checks all1944 preceding whole numerical fields and the complete
+19200-record pool/score/select/attention dispatch order. Model qualification for
+this candidate remains open until its terminal receipt; prior model evidence
+does not automatically apply. Attention multi tables, PLE read-ahead, wider
+stage/shape reviews and the whole-path algorithm/performance gate remain open.
+
 ## Restored QSA selector verified in the actual model
 
 Runtime checkpoint `2df8c5b` is now integrated in a private complete model SDK.

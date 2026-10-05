@@ -15,6 +15,29 @@ int main(void) {
     assert(lie_cuda_qsa_score_guard_validate(&a,guard,&e)==LIE_OK);
     assert(lie_cuda_qsa_score_guard_validate(&a,a.pool_status,&e)==LIE_INVALID);
     assert(lie_cuda_qsa_score_guard_validate(&a,(lie_cuda_span){0},&e)==LIE_INVALID);
+    /* A whole prompt piece has no score/query/row-status allocation. The
+     * single immutable pool status is retained across its smaller windows. */
+    lie_cuda_qsa_score_args pool=a;pool.rows=2048;
+    pool.queries=pool.scores=pool.row_status=(lie_cuda_span){0};
+    assert(lie_cuda_qsa_pool_validate(&pool,&s,&e)==LIE_OK && !s.queries && !s.scores && !s.row_status);
+    assert(s.keys==268435456 && s.pooled==67108864 && s.pool_status==4);
+    assert(lie_cuda_qsa_pool_guard_validate(&pool,guard,&e)==LIE_OK);
+    assert(lie_cuda_qsa_score_validate(&pool,&s,&e)==LIE_INVALID);
+    lie_cuda_span *unused[]={&pool.queries,&pool.scores,&pool.row_status};
+    for(unsigned i=0;i<3;++i) {
+        *unused[i]=(lie_cuda_span){guard.data,4};assert(lie_cuda_qsa_pool_validate(&pool,&s,&e)==LIE_INVALID);
+        *unused[i]=(lie_cuda_span){NULL,4};assert(lie_cuda_qsa_pool_validate(&pool,&s,&e)==LIE_INVALID);
+        *unused[i]=(lie_cuda_span){0};
+    }
+    lie_cuda_span *used[]={&pool.position,&pool.keys,&pool.pooled,&pool.scale,&pool.inv_freq,&pool.pool_status};
+    for(unsigned i=0;i<6;++i) {
+        lie_cuda_span saved=*used[i];--used[i]->bytes;assert(lie_cuda_qsa_pool_validate(&pool,&s,&e)==LIE_INVALID);*used[i]=saved;
+        assert(lie_cuda_qsa_pool_guard_validate(&pool,saved,&e)==LIE_INVALID);
+        if(i) { used[i]->data=pool.position.data;assert(lie_cuda_qsa_pool_validate(&pool,&s,&e)==LIE_INVALID);*used[i]=saved; }
+    }
+    assert(lie_cuda_qsa_pool_guard_validate(&pool,(lie_cuda_span){0},&e)==LIE_INVALID);
+    assert(lie_cuda_qsa_pool_layout(NULL,&s,&e)==LIE_INVALID);
+    pool.rows=65536;assert(lie_cuda_qsa_pool_layout(&pool,&s,&e)==LIE_INVALID);
     lie_cuda_qsa_score_args b=a;b.queries.bytes--;assert(lie_cuda_qsa_score_validate(&b,&s,&e)==LIE_INVALID);
     b=a;b.row_status.data=b.pool_status.data;assert(lie_cuda_qsa_score_validate(&b,&s,&e)==LIE_INVALID);
     b=a;b.keys.data=(void*)(UINTPTR_MAX-3);assert(lie_cuda_qsa_score_validate(&b,&s,&e)==LIE_INVALID);

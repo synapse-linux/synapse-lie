@@ -58,9 +58,17 @@ __global__ void pool(lie_cuda_qsa_score_args a,const unsigned *upstream) {
 #pragma unroll
     for (unsigned i=0;i<4;++i) ((__nv_bfloat16*)a.pooled.data)[(size_t)b*128+lane*4+i]=__float2bfloat16_rn(out[i]);
 }
-__global__ void scores(lie_cuda_qsa_score_args a,unsigned stride) {
+__global__ void scores(lie_cuda_qsa_score_args a,unsigned stride,const unsigned *upstream) {
     unsigned row=blockIdx.x,p0=*(const unsigned*)a.position.data;
+    if(upstream && *upstream) {
+        if(!threadIdx.x && !blockIdx.y) atomicOr((unsigned*)a.row_status.data+row,LIE_QSA_POOL_UPSTREAM);
+        return;
+    }
     if (*(const unsigned*)a.pool_status.data) return;
+    if(p0>a.context || a.rows>a.context-p0) {
+        if(!threadIdx.x && !blockIdx.y) atomicOr((unsigned*)a.row_status.data+row,LIE_QSA_POOL_POSITION);
+        return;
+    }
     unsigned complete=(p0+row+1)/4;
     if (complete<=a.budget/4) return;
     // Original _scores BB=64, sizePerThread=[1,8], threadsPerWarp=[2,16],
@@ -105,18 +113,30 @@ __global__ void scores(lie_cuda_qsa_score_args a,unsigned stride) {
     }
 }
 }
-static lie_status enqueue(const lie_cuda_qsa_score_args *a,const unsigned *upstream,lie_error *e) {
-    lie_cuda_qsa_score_sizes s;lie_status st=lie_cuda_qsa_score_validate(a,&s,e);if (st!=LIE_OK) return st;
-    cudaStream_t stream=(cudaStream_t)a->stream;cudaError_t r=cudaMemsetAsync(a->pool_status.data,0,s.pool_status,stream);
-    if (r==cudaSuccess) r=cudaMemsetAsync(a->row_status.data,0,s.row_status,stream);
-    if (r==cudaSuccess) { pool<<<a->rows/4+2,32,0,stream>>>(*a,upstream);r=cudaGetLastError(); }
-    if (r==cudaSuccess) { scores<<<dim3(a->rows,(s.launch_blocks+63)/64),128,0,stream>>>(*a,s.blocks);r=cudaGetLastError(); }
+enum { COMBINED=0, POOL_ONLY=1, ROWS_ONLY=2 };
+static lie_status enqueue(const lie_cuda_qsa_score_args *a,const unsigned *upstream,unsigned stage,lie_error *e) {
+    lie_cuda_qsa_score_sizes s;lie_status st=stage==POOL_ONLY?lie_cuda_qsa_pool_validate(a,&s,e):lie_cuda_qsa_score_validate(a,&s,e);if (st!=LIE_OK) return st;
+    cudaStream_t stream=(cudaStream_t)a->stream;cudaError_t r=cudaSuccess;
+    if(stage!=ROWS_ONLY)r=cudaMemsetAsync(a->pool_status.data,0,s.pool_status,stream);
+    if (r==cudaSuccess && stage!=POOL_ONLY) r=cudaMemsetAsync(a->row_status.data,0,s.row_status,stream);
+    if (r==cudaSuccess && stage!=ROWS_ONLY) { pool<<<a->rows/4+2,32,0,stream>>>(*a,upstream);r=cudaGetLastError(); }
+    if (r==cudaSuccess && stage!=POOL_ONLY) { scores<<<dim3(a->rows,(s.launch_blocks+63)/64),128,0,stream>>>(*a,s.blocks,stage==ROWS_ONLY?upstream:nullptr);r=cudaGetLastError(); }
     if (r==cudaSuccess) return LIE_OK;
     if (e) std::snprintf(e->message,sizeof(e->message),"CUDA QSA scoring failed: %s; drain stream",cudaGetErrorString(r));return LIE_BACKEND_FAILED;
 }
 
-extern "C" lie_status lie_cuda_qsa_score_enqueue(const lie_cuda_qsa_score_args *a,lie_error *e) { return enqueue(a,nullptr,e); }
+extern "C" lie_status lie_cuda_qsa_score_enqueue(const lie_cuda_qsa_score_args *a,lie_error *e) { return enqueue(a,nullptr,COMBINED,e); }
 extern "C" lie_status lie_cuda_qsa_score_guarded_enqueue(const lie_cuda_qsa_score_args *a,lie_cuda_span upstream,lie_error *e) {
     lie_status st=lie_cuda_qsa_score_guard_validate(a,upstream,e);if (st!=LIE_OK) return st;
-    return enqueue(a,(const unsigned*)upstream.data,e);
+    return enqueue(a,(const unsigned*)upstream.data,COMBINED,e);
+}
+extern "C" lie_status lie_cuda_qsa_pool_enqueue(const lie_cuda_qsa_score_args *a,lie_error *e) { return enqueue(a,nullptr,POOL_ONLY,e); }
+extern "C" lie_status lie_cuda_qsa_pool_guarded_enqueue(const lie_cuda_qsa_score_args *a,lie_cuda_span upstream,lie_error *e) {
+    lie_status st=lie_cuda_qsa_pool_guard_validate(a,upstream,e);if(st!=LIE_OK)return st;
+    return enqueue(a,(const unsigned*)upstream.data,POOL_ONLY,e);
+}
+extern "C" lie_status lie_cuda_qsa_rows_enqueue(const lie_cuda_qsa_score_args *a,lie_error *e) { return enqueue(a,nullptr,ROWS_ONLY,e); }
+extern "C" lie_status lie_cuda_qsa_rows_guarded_enqueue(const lie_cuda_qsa_score_args *a,lie_cuda_span upstream,lie_error *e) {
+    lie_status st=lie_cuda_qsa_score_guard_validate(a,upstream,e);if(st!=LIE_OK)return st;
+    return enqueue(a,(const unsigned*)upstream.data,ROWS_ONLY,e);
 }

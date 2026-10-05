@@ -41,6 +41,26 @@ lie_status lie_cuda_qsa_score_enqueue(const lie_cuda_qsa_score_args *,lie_error 
  * key/query/pool/score read or write. Span must be disjoint from all used spans. */
 lie_status lie_cuda_qsa_score_guard_validate(const lie_cuda_qsa_score_args *,lie_cuda_span,lie_error *);
 lie_status lie_cuda_qsa_score_guarded_enqueue(const lie_cuda_qsa_score_args *,lie_cuda_span,lie_error *);
+/* Separate original prompt stages share this ABI. Pool-only descriptors use
+ * the whole piece's rows/position/context and require queries, scores and
+ * row_status to be {NULL,0}; no row-dependent scoring storage is required.
+ * Pool resets only pool_status, retains committed pooled blocks and enqueues
+ * the same pool kernel as the combined entry above. All other contracts hold. */
+lie_status lie_cuda_qsa_pool_layout(const lie_cuda_qsa_score_args *,lie_cuda_qsa_score_sizes *,lie_error *);
+lie_status lie_cuda_qsa_pool_validate(const lie_cuda_qsa_score_args *,lie_cuda_qsa_score_sizes *,lie_error *);
+lie_status lie_cuda_qsa_pool_guard_validate(const lie_cuda_qsa_score_args *,lie_cuda_span,lie_error *);
+lie_status lie_cuda_qsa_pool_enqueue(const lie_cuda_qsa_score_args *,lie_error *);
+lie_status lie_cuda_qsa_pool_guarded_enqueue(const lie_cuda_qsa_score_args *,lie_cuda_span,lie_error *);
+/* Rows-only entries reset row_status and score the window, without repooling
+ * or resetting/writing pool_status. The whole-piece pool must precede every
+ * window on the same stream; retain its status through the final consumer.
+ * A pool fault suppresses scores. Invalid window position or a nonzero
+ * immutable upstream guard invalidates every row before operand access.
+ * Guard refusal uses LIE_QSA_POOL_UPSTREAM in row_status. These entries have
+ * the combined descriptor's validation/storage contract. No host wait, new
+ * worker, stream or allocation is introduced. */
+lie_status lie_cuda_qsa_rows_enqueue(const lie_cuda_qsa_score_args *,lie_error *);
+lie_status lie_cuda_qsa_rows_guarded_enqueue(const lie_cuda_qsa_score_args *,lie_cuda_span,lie_error *);
 #ifdef __cplusplus
 }
 #endif

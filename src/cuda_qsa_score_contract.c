@@ -16,22 +16,31 @@ lie_status lie_cuda_qsa_score_layout(const lie_cuda_qsa_score_args *a,lie_cuda_q
         .delta=a->rope_mode==LIE_QSA_ROPE_OFFSET?4:0,.scores=(uint64_t)a->rows*blocks*4,.pool_status=4,.row_status=(uint64_t)a->rows*4};
     return LIE_OK;
 }
-lie_status lie_cuda_qsa_score_validate(const lie_cuda_qsa_score_args *a,lie_cuda_qsa_score_sizes *s,lie_error *e) {
-    lie_status st=lie_cuda_qsa_score_layout(a,s,e);if (st!=LIE_OK) return st;
+lie_status lie_cuda_qsa_pool_layout(const lie_cuda_qsa_score_args *a,lie_cuda_qsa_score_sizes *s,lie_error *e) {
+    lie_status st=lie_cuda_qsa_score_layout(a,s,e);if(st!=LIE_OK)return st;
+    s->queries=s->scores=s->row_status=0;return LIE_OK;
+}
+static lie_status spans_validate(const lie_cuda_qsa_score_args *a,const lie_cuda_qsa_score_sizes *s,lie_error *e) {
     if (!a->stream) return bad(e,"Missing QSA score stream");
     const lie_cuda_span spans[]={a->position,a->keys,a->pooled,a->queries,a->scale,a->inv_freq,a->rope,a->delta,a->scores,a->pool_status,a->row_status};
     const uint64_t bytes[]={s->position,s->keys,s->pooled,s->queries,s->scale,s->inv_freq,s->rope,s->delta,s->scores,s->pool_status,s->row_status};
     for (unsigned i=0;i<11;++i) {
         uintptr_t p=(uintptr_t)spans[i].data;
-        if (!bytes[i]) { if (p || spans[i].bytes) return bad(e,"Unused QSA rotary span must be empty");continue; }
+        if (!bytes[i]) { if (p || spans[i].bytes) return bad(e,i==6 || i==7?"Unused QSA rotary span must be empty":"Unused QSA stage span must be empty");continue; }
         if (!p || p%4 || bytes[i]>spans[i].bytes || bytes[i]>SIZE_MAX || bytes[i]>UINTPTR_MAX-p) return bad(e,"Invalid QSA score span");
         for (unsigned j=0;j<i;++j) { uintptr_t q=(uintptr_t)spans[j].data;if (bytes[j] && p<q+bytes[j] && q<p+bytes[i]) return bad(e,"QSA score spans overlap"); }
     }
     return LIE_OK;
 }
+lie_status lie_cuda_qsa_score_validate(const lie_cuda_qsa_score_args *a,lie_cuda_qsa_score_sizes *s,lie_error *e) {
+    lie_status st=lie_cuda_qsa_score_layout(a,s,e);return st==LIE_OK?spans_validate(a,s,e):st;
+}
+lie_status lie_cuda_qsa_pool_validate(const lie_cuda_qsa_score_args *a,lie_cuda_qsa_score_sizes *s,lie_error *e) {
+    lie_status st=lie_cuda_qsa_pool_layout(a,s,e);return st==LIE_OK?spans_validate(a,s,e):st;
+}
 
-lie_status lie_cuda_qsa_score_guard_validate(const lie_cuda_qsa_score_args *a,lie_cuda_span guard,lie_error *e) {
-    lie_cuda_qsa_score_sizes s;lie_status st=lie_cuda_qsa_score_validate(a,&s,e);if (st!=LIE_OK) return st;
+static lie_status guard_validate(const lie_cuda_qsa_score_args *a,lie_cuda_span guard,int pool,lie_error *e) {
+    lie_cuda_qsa_score_sizes s;lie_status st=pool?lie_cuda_qsa_pool_validate(a,&s,e):lie_cuda_qsa_score_validate(a,&s,e);if (st!=LIE_OK) return st;
     uintptr_t p=(uintptr_t)guard.data;
     if (!p || p%4 || guard.bytes<4 || p>UINTPTR_MAX-4) return bad(e,"Invalid QSA scoring upstream status span");
     const lie_cuda_span spans[]={a->position,a->keys,a->pooled,a->queries,a->scale,a->inv_freq,a->rope,a->delta,a->scores,a->pool_status,a->row_status};
@@ -39,3 +48,5 @@ lie_status lie_cuda_qsa_score_guard_validate(const lie_cuda_qsa_score_args *a,li
     for (unsigned i=0;i<11;++i) { uintptr_t q=(uintptr_t)spans[i].data;if (bytes[i] && p<q+bytes[i] && q<p+4) return bad(e,"QSA scoring upstream status overlaps"); }
     return LIE_OK;
 }
+lie_status lie_cuda_qsa_score_guard_validate(const lie_cuda_qsa_score_args *a,lie_cuda_span guard,lie_error *e) { return guard_validate(a,guard,0,e); }
+lie_status lie_cuda_qsa_pool_guard_validate(const lie_cuda_qsa_score_args *a,lie_cuda_span guard,lie_error *e) { return guard_validate(a,guard,1,e); }

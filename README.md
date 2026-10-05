@@ -16,6 +16,9 @@ Its original tile/warp/listing policy is restored. The subsequent integrated
 128K model comparison passes1944 complete fields, including96 new QSA fields;
 all1848 preceding fields retain their values. Prefill pooling/window bounds,
 attention tables, PLE read-ahead and wider stage/shape reviews remain open.
+The next candidate restores whole-piece prompt pooling and per-window launch
+bounds. All76 GPU operator/sanitizer controls pass; its complete-model dispatch
+and numerical result is pending. Comparative timing waits for the full gate.
 
 The native Qwen executor now has an explicit `--gdn-flow original` path through
 state-owned pending tables, retained projections, original GDN multi decode and

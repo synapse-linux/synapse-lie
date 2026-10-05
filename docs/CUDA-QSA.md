@@ -1,5 +1,11 @@
 # CUDA QSA pooling, scoring and selection
 
+The [current algorithm restoration](ALGORITHM-PARITY.md) pools each prepared
+prompt piece once, then scores/selects/attends each bounded window to its own
+end. Separate pool/rows entries preserve caller-owned status, spans and stream.
+All76 new GPU operator controls pass; actual-model qualification for this
+subsequent candidate is tracked separately. Synthetic1M is not model1M.
+
 The [current original-layout restoration](DGX-QSA-LAYOUT.md) uses64 score
 blocks per CTA with four warps and query reuse across eight register row groups.
 Scores remain byte-exact against the current original cubin through1M synthetic
@@ -60,8 +66,9 @@ its allocation reserves 2052 entries.
 The launch policy uses `ceil(context/ratio)`, not capacity or just the currently
 consumed prefix. At up to 32768 blocks, a register-key path finds the cutoff
 with 33 integer halvings. Above that bound, the MiaAI recipe's four 8-bit radix
-passes traverse 4096-entry tiles, followed by ordered listing. Native CUDA uses
-512-thread blocks, warp-aggregated histogram updates and block scans; keys do
+passes traverse original tiles, followed by ordered listing. Native CUDA now
+uses TB4096/8warps at rows>=64, TB8192/16warps below, warp-aggregated histogram
+updates and tile-wide listing scans with an early stop at TOP; keys do
 not occupy a whole long-context row of registers. Explicit launch bounds limit
 compiler register allocation to a launchable block. Original code and patch
 identities/notices are in `third_party/tensorfold-audit.json`.
@@ -117,6 +124,18 @@ not per-core CPU proof, memory reservations/caps or clean performance isolation.
 
 
 ## Pool and score contract — 2026-10-02
+
+The subsequent separate-stage entries reuse `lie_cuda_qsa_score_args` ABI1.
+`lie_cuda_qsa_pool_layout/validate/guard_validate` accept whole-piece rows and
+position; query, score and row-status spans must be empty. Pool enqueue resets
+only pool_status and updates only newly complete pooled blocks. No whole-piece
+scoring allocation is required. Rows enqueue validates the existing scoring
+descriptor, resets only its row statuses and preserves the pool/status unchanged.
+A pool fault suppresses all score operands; an invalid window position or
+nonzero immutable upstream status marks every affected row before scoring.
+The guard bit is16 in row_status. The original combined pool/score entries
+retain their existing behavior and storage contract. All stages borrow the
+same stream and spans until completion; partial enqueue failure requires drain.
 
 `include/lie/cuda_qsa_score.h` adds independent ABI 1 for the model's fixed
 geometry: ratio four, four query heads, index dimension 128 and rotary half 32.

@@ -4,13 +4,26 @@
 #include "../src/cuda_output_projection.h"
 #include <stdio.h>
 static unsigned calls,fail_at,tiled_mode,order[128],order_n;
+static const lie_cuda_attn_prep_args *piece;
+static unsigned tile_offset,window_context;
 static lie_status step(unsigned id) { if(tiled_mode) { assert(calls<order_n && order[calls]==id);++calls; }else assert(++calls==id);return calls==fail_at?LIE_BACKEND_FAILED:LIE_OK; }
 lie_status lie_cuda_qmm_enqueue(const lie_cuda_qmm_args *a,lie_error *e) { (void)e;assert(a->n==13952);return step(1); }
 lie_status lie_cuda_qmm_enqueue_summed(const lie_cuda_qmm_args *a,lie_error *e) { return lie_cuda_qmm_enqueue(a,e); }
-lie_status lie_cuda_attn_prep_enqueue(const lie_cuda_attn_prep_args *a,lie_error *e) { (void)e;assert(a->rows==33 || tiled_mode);return step(2); }
+lie_status lie_cuda_attn_prep_enqueue(const lie_cuda_attn_prep_args *a,lie_error *e) { (void)e;assert(a->rows==33 || tiled_mode);piece=a;return step(2); }
 lie_status lie_cuda_qsa_score_guarded_enqueue(const lie_cuda_qsa_score_args *a,lie_cuda_span b,lie_error *e) { assert(lie_cuda_qsa_score_guard_validate(a,b,e)==LIE_OK);return step(3); }
-lie_status lie_cuda_qsa_select_guarded_enqueue(const lie_cuda_qsa_select_args *a,lie_cuda_span p,lie_cuda_span r,lie_error *e) { (void)a;(void)e;assert(p.data && r.data);return step(4); }
-lie_status lie_cuda_attention_enqueue(const lie_cuda_attention_args *a,lie_error *e) { (void)e;assert(a->rows==33 || tiled_mode);return step(5); }
+lie_status lie_cuda_qsa_pool_guarded_enqueue(const lie_cuda_qsa_score_args *a,lie_cuda_span b,lie_error *e) {
+    lie_cuda_qsa_score_sizes z;assert(tiled_mode && piece && a->rows==piece->rows && a->position.data==piece->position.data && a->context==piece->context);
+    assert(b.data==piece->status.data && lie_cuda_qsa_pool_guard_validate(a,b,e)==LIE_OK);
+    assert(lie_cuda_qsa_pool_layout(a,&z,e)==LIE_OK && !z.queries && !z.scores && !z.row_status);return step(10);
+}
+lie_status lie_cuda_qsa_rows_guarded_enqueue(const lie_cuda_qsa_score_args *a,lie_cuda_span b,lie_error *e) {
+    assert(tiled_mode && piece && lie_cuda_qsa_score_guard_validate(a,b,e)==LIE_OK);
+    window_context=piece->context-piece->rows+tile_offset+a->rows;
+    assert(a->context==window_context && a->queries.data==(char*)piece->iq.data+(size_t)tile_offset*1024);
+    return step(3);
+}
+lie_status lie_cuda_qsa_select_guarded_enqueue(const lie_cuda_qsa_select_args *a,lie_cuda_span p,lie_cuda_span r,lie_error *e) { (void)e;assert(p.data && r.data);if(tiled_mode)assert(a->context==window_context);return step(4); }
+lie_status lie_cuda_attention_enqueue(const lie_cuda_attention_args *a,lie_error *e) { (void)e;assert(a->rows==33 || tiled_mode);if(tiled_mode)assert(a->context==window_context);return step(5); }
 lie_status lie_cuda_attn_gate_enqueue(const lie_cuda_attn_gate_args *a,lie_error *e) { (void)e;assert(a->rows==33 || tiled_mode);return step(6); }
 lie_status lie_cuda_qmm_guarded_enqueue_summed(const lie_cuda_qmm_args *a,lie_cuda_span p,lie_error *e) { (void)e;assert(p.data);return step(a->n==2560?7:1); }
 lie_status lie_cuda_qmm_partials_guard_enqueue(const lie_cuda_qmm_args *a,uint32_t parts,lie_cuda_span p,lie_error *e) {
@@ -23,7 +36,7 @@ lie_status lie_cuda_attn_prep_guard_enqueue(const lie_cuda_attn_prep_args *a,lie
 lie_status lie_cuda_attn_tile_control(const lie_cuda_attn_block_args *a,uint32_t offset,uint32_t previous,uint32_t finish,lie_error *e) {
     (void)e;assert(tiled_mode && a->tile_rows && offset<=a->prep.rows && previous<=a->tile_rows);
     assert((finish && offset==a->prep.rows) || (!finish && offset<a->prep.rows));
-    assert(offset?previous>0:!previous);return step(9);
+    assert(offset?previous>0:!previous);tile_offset=offset;return step(9);
 }
 static uintptr_t next=0x10000;
 static lie_cuda_span span(size_t n) { if (!n) return (lie_cuda_span){0};uintptr_t at=next;next+=(n+255)/256*256+256;return (lie_cuda_span){(void*)at,n}; }
@@ -78,7 +91,7 @@ int main(void) {
         b=a;b.tile_control.data=b.prep.position.data;assert(lie_cuda_attn_block_validate(&b,&e)==LIE_INVALID);
         b=a;b.index.position=b.prep.position;assert(lie_cuda_attn_block_validate(&b,&e)==LIE_INVALID);
         b=a;b.gate.upstream_status=b.attention.status;assert(lie_cuda_attn_block_validate(&b,&e)==LIE_INVALID);
-        order_n=0;order[order_n++]=1;order[order_n++]=2;
+        order_n=0;order[order_n++]=1;order[order_n++]=2;order[order_n++]=10;
         for(unsigned at=0;at<a.prep.rows;at+=a.tile_rows) { order[order_n++]=9;order[order_n++]=3;order[order_n++]=4;order[order_n++]=5; }
         order[order_n++]=9;order[order_n++]=6;order[order_n++]=7;order[order_n++]=8;
         tiled_mode=1;calls=fail_at=0;assert(lie_cuda_attn_block_enqueue(&a,&e)==LIE_OK && calls==order_n);
