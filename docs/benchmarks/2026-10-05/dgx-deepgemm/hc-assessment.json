@@ -1,0 +1,72 @@
+{
+  "scope": "Frozen public upstream source inspection only; no install, build, GPU run, model or performance measurement",
+  "started_ns": 1791163803042811929,
+  "exit_code": 0,
+  "errors": [],
+  "pin": "b64107f2b9599ca76445b7f62eedf66bae1d095b",
+  "files": [
+    {
+      "path": "csrc/apis/hyperconnection.hpp",
+      "url": "https://raw.githubusercontent.com/deepseek-ai/DeepGEMM/b64107f2b9599ca76445b7f62eedf66bae1d095b/csrc/apis/hyperconnection.hpp",
+      "bytes": 5481,
+      "git_blob_sha1": "b312bee75c1e30683b76bea6427c66ab3f5ce32c",
+      "sha256": "e1e39d335c6feb7b86d13e0e095f963eeb83ffa04aa4b61797e136ef83c28aa3"
+    },
+    {
+      "path": "csrc/apis/mega_mhc.hpp",
+      "url": "https://raw.githubusercontent.com/deepseek-ai/DeepGEMM/b64107f2b9599ca76445b7f62eedf66bae1d095b/csrc/apis/mega_mhc.hpp",
+      "bytes": 14504,
+      "git_blob_sha1": "1cbc0c8230f31438b0c17d11285b9cf380540a1b",
+      "sha256": "8a46910b0fe34595ebc441e091ebcb654ddb0292e121a3109a96752e80c897b1"
+    },
+    {
+      "path": "csrc/jit_kernels/impls/sm120_tf32_hc_prenorm_gemm.hpp",
+      "url": "https://raw.githubusercontent.com/deepseek-ai/DeepGEMM/b64107f2b9599ca76445b7f62eedf66bae1d095b/csrc/jit_kernels/impls/sm120_tf32_hc_prenorm_gemm.hpp",
+      "bytes": 4834,
+      "git_blob_sha1": "a2b08c74b1c48ba8e698f9b258533fe963d24f65",
+      "sha256": "053fcd4f30d7d4bf7dded4c7510a9c0b50bcc3fbf18611194a630febeb45ef9b"
+    },
+    {
+      "path": "deep_gemm/include/deep_gemm/impls/sm120_tf32_hc_prenorm_gemm.cuh",
+      "url": "https://raw.githubusercontent.com/deepseek-ai/DeepGEMM/b64107f2b9599ca76445b7f62eedf66bae1d095b/deep_gemm/include/deep_gemm/impls/sm120_tf32_hc_prenorm_gemm.cuh",
+      "bytes": 13786,
+      "git_blob_sha1": "60a24d0a5bf34cd71e8d634121b5f646ab9516fb",
+      "sha256": "65e4d20ddd73576105ed13d284125459f6e3491fac2d069a1473ba95344d1c82"
+    },
+    {
+      "path": "tests/test_sm120_hyperconnection.py",
+      "url": "https://raw.githubusercontent.com/deepseek-ai/DeepGEMM/b64107f2b9599ca76445b7f62eedf66bae1d095b/tests/test_sm120_hyperconnection.py",
+      "bytes": 2932,
+      "git_blob_sha1": "b27bc26647558c3ce3ae1f6497f62e9e7b8ccaa1",
+      "sha256": "970148bb310b8ec529247347c2f978a88a52ed56747b334bc33c3d16c31ea893"
+    },
+    {
+      "path": "tests/test_hyperconnection.py",
+      "url": "https://raw.githubusercontent.com/deepseek-ai/DeepGEMM/b64107f2b9599ca76445b7f62eedf66bae1d095b/tests/test_hyperconnection.py",
+      "bytes": 2234,
+      "git_blob_sha1": "24faf22cbbb028e31b94d997d4a6c140fa1e55b0",
+      "sha256": "f0757cec23a9e55e0ffeaf6a7c6280f141602aec4d57add6c6b9ab57ff97cd4a"
+    }
+  ],
+  "tree_sha": "258a8511b6f258b16329d984d0715e6cbd54c087",
+  "files_verified": 6,
+  "ended_ns": 1791163804249980634,
+  "source_checks": {
+    "major12_prenorm_dispatch": true,
+    "bf16_activation_f32_weight_tf32_mma": true,
+    "prenorm_max_output_columns": 128,
+    "prenorm_output_alignment_columns": 8,
+    "prenorm_k_alignment": 64,
+    "mega_mhc_requires_arch_major": 10,
+    "current_qwen_hc_low_rank": 320,
+    "direct_current_hc_replacement_supported": false
+  },
+  "capture_result_sha256": "78847ffbbe076b3fce6242900a146e1c983c8189d45b1f1651d7df194896d61f",
+  "fetch_script_sha256": "c04941687966ce4c9f400354d9348c436449044ea41c21d71f40918c1bad1a16",
+  "current_qwen_contract": "docs/QWEN-MLX-CONFIG.md",
+  "runtime_changed": false,
+  "gpu_run": false,
+  "performance_measured": false,
+  "initial_local_source_path_lookup_exit_code": 2,
+  "corrected_local_source_inventory_exit_code": 0
+}

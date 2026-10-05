@@ -60,6 +60,25 @@ hypothesis to measure, not a throughput prediction.
 
 ## Features with different contracts
 
+The same frozen development pin also contains an SM12x HyperConnection
+prenorm GEMM. Six additional official files verify against the recorded Git
+tree and blob identities. Its interface takes BF16 activations and F32 weights,
+uses TF32 MMA, and restricts output columns to at most128, in multiples of8;
+K must be a multiple of64. The current Qwen HC has low rank320 and affine
+INT4 projections, with its own per-stream normalization and BF16 rounding.
+This entry therefore cannot directly replace the existing HC projection.
+Its TMA/split-K implementation may inform a later experiment, requiring a
+separate numerical gate. The general upstream test uses a tolerance rather
+than complete model-state/logit equality; those tests have not been run here.
+[Frozen HC interface](https://github.com/deepseek-ai/DeepGEMM/blob/b64107f2b9599ca76445b7f62eedf66bae1d095b/csrc/apis/hyperconnection.hpp),
+[SM12x implementation](https://github.com/deepseek-ai/DeepGEMM/blob/b64107f2b9599ca76445b7f62eedf66bae1d095b/deep_gemm/include/deep_gemm/impls/sm120_tf32_hc_prenorm_gemm.cuh),
+[source receipt](benchmarks/2026-10-05/dgx-deepgemm/hc-assessment.json).
+
+The fused Mega mHC entry explicitly requires architecture major10 at this pin,
+so it is not a GB10/SM121 implementation. Its F32 mixing matrix and Sinkhorn
+configuration also differ from the current Qwen factorized HC contract.
+[Frozen Mega mHC interface](https://github.com/deepseek-ai/DeepGEMM/blob/b64107f2b9599ca76445b7f62eedf66bae1d095b/csrc/apis/mega_mhc.hpp).
+
 Mega MoE overlaps expert-parallel NVLink communication and computation with
 multi-process symmetric memory. That published configuration does not correspond
 to our single-Spark owner. The MQA indexer computes weighted ReLU scoring;

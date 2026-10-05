@@ -92,6 +92,13 @@ is still outside preceding128K proof; complete conversion remains active.
 
 ## DeepGEMM source assessment complete; no executor change — 2026-10-05
 
+Additional inspection of six HC files at the same frozen nv_dev pin verifies
+their Git tree/blob identities. The major12 prenorm TF32 path restricts N to128;
+current Qwen rank320/affine INT4 HC is not a direct replacement. Mega mHC still
+requires major10. BF16 dense/grouped prefill comparisons remain the first
+separate experiment after original-path parity; no DeepGEMM build or GPU run
+occurs. [HC source receipt](benchmarks/2026-10-05/dgx-deepgemm/hc-assessment.json).
+
 Public upstream reads freeze main `057ca5964aae0879ff2e0eb71ee05a3cb0ba3df7` and
 nv_dev `b64107f2b9599ca76445b7f62eedf66bae1d095b`. Complete trees show zero/41 SM120
 paths respectively. Source dispatch identifies major-12 dense/M-grouped BF16 and
