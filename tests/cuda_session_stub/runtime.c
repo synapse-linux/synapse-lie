@@ -20,7 +20,7 @@ struct lie_cuda_qwen_state {
     const unsigned char *ple;size_t ple_bytes;unsigned char ple_first,ple_last;
     unsigned original,mode;
 };
-struct lie_cuda_qwen_graph { lie_cuda_qwen_weights *weights;lie_cuda_qwen_state *state;unsigned step,head;uint16_t logits[129]; };
+struct lie_cuda_qwen_graph { lie_cuda_qwen_weights *weights;lie_cuda_qwen_state *state;unsigned step,head,original;uint16_t logits[129]; };
 struct lie_cuda_completion { lie_cuda_qwen_state *state;lie_cuda_completion_state status;lie_wake *wake;unsigned polls; };
 static void *allocate(size_t n) { void *p=__real_calloc(1,n);assert(p);++session_test_resources;return p; }
 static void destroy(void *p) { assert(p && session_test_resources);free(p);--session_test_resources; }
@@ -75,7 +75,11 @@ lie_status lie_cuda_qwen_state_resolve(lie_cuda_qwen_state *s,lie_cuda_qwen_stat
 lie_status lie_cuda_qwen_state_close(lie_cuda_qwen_state **s,lie_error *e) { (void)e;if(!*s)return LIE_OK;if(reject(SCLOSE))return LIE_BACKEND_FAILED;assert(!(*s)->status.holds && (*s)->status.phase==LIE_QWEN_STATE_IDLE);destroy(*s);*s=NULL;return LIE_OK; }
 size_t lie_cuda_qwen_graph_storage(void) { return sizeof(lie_cuda_qwen_graph); }
 lie_status lie_cuda_qwen_graph_create(lie_cuda_qwen_weights *w,const lie_cuda_qwen_graph_options *o,lie_cuda_qwen_graph **out,lie_error *e) { assert(o->logits_rows==1);(void)e;if(reject(GCREATE))return LIE_BACKEND_FAILED;*out=allocate(sizeof(**out));(*out)->weights=w;++w->pins;for(unsigned i=0;i<129;++i)(*out)->logits[i]=0x3f80;return LIE_OK; }
-lie_status lie_cuda_qwen_graph_begin(lie_cuda_qwen_graph *g,lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,uint32_t m,uint32_t last,lie_error *e) { (void)t;(void)e;assert(last==LIE_QWEN_HEAD_LAST || (last==LIE_QWEN_HEAD_NONE && m==1));if(reject(GBEGIN))return LIE_BACKEND_FAILED;s->mode=m;g->state=s;g->step=0;g->head=last;++s->status.holds;return LIE_OK; }
+lie_status lie_cuda_qwen_graph_multi_create(lie_cuda_qwen_weights *w,const lie_cuda_qwen_graph_options *o,uint64_t pin,lie_cuda_qwen_graph **out,lie_error *e) {
+    lie_cuda_qwen_graph_multi_sizes z;assert(lie_cuda_qwen_graph_multi_plan(w->host,o,&z,e)==LIE_OK && pin==z.pinned_bytes && o->device_budget_bytes==z.graph.device_bytes);
+    lie_status r=lie_cuda_qwen_graph_create(w,o,out,e);if(r==LIE_OK)(*out)->original=1;return r;
+}
+lie_status lie_cuda_qwen_graph_begin(lie_cuda_qwen_graph *g,lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,uint32_t m,uint32_t last,lie_error *e) { (void)t;(void)e;assert(g->original==s->original && (last==LIE_QWEN_HEAD_LAST || (last==LIE_QWEN_HEAD_NONE && m==1)));if(reject(GBEGIN))return LIE_BACKEND_FAILED;s->mode=m;g->state=s;g->step=0;g->head=last;++s->status.holds;return LIE_OK; }
 lie_status lie_cuda_qwen_graph_step(lie_cuda_qwen_graph *g,const void *p,size_t n,lie_cuda_qwen_graph_next *out,lie_error *e) {
     if(reject(GSTEP))return LIE_BACKEND_FAILED;
     *out=(lie_cuda_qwen_graph_next){.progress=LIE_QWEN_GRAPH_MORE};

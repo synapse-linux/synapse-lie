@@ -1,5 +1,13 @@
 # Shared C17 CUDA Qwen session
 
+Original-cycle planning/construction now uses the additive
+[multi graph](CUDA-QWEN-MULTI-GRAPH.md). Aggregate pinned/HOST/device budgets
+include its table staging, fixed metadata and separate DEVICE slices; legacy
+sessions retain their preceding constructor. The graph retains table loans
+through the existing completion/drain boundary. Seven focused HOST fixtures
+pass per Debug/Release/sanitizer configuration. Actual SDK/model GPU selection
+and complete128K comparison remain unqualified by these CPU controls.
+
 `lie_cuda_qwen_session` owns a complete text execution window outside HTTP or
 client code. It combines the [staged graph](CUDA-QWEN-GRAPH.md),
 [candidate state](CUDA-QWEN-STATE.md), [bounded sparse I/O](IO.md) and
@@ -36,7 +44,7 @@ Metadata-only planning performs no CUDA calls or model payload reads:
 | Size | Requested storage included |
 | --- | --- |
 | `device_bytes` | Graph workspace, state arena and fixed sampling scratch/result. |
-| `pinned_bytes` | State token/control staging plus session logits and raw PLE gather staging. |
+| `pinned_bytes` | State token/control staging, session logits/raw PLE gather staging and original multi graph tables when selected. |
 | `host_bytes` | Session arena, graph/state metadata and completion metadata, including its wake owner. |
 | `own_host_bytes` | Session metadata, per-PLE row IDs and gather scratch. |
 | `own_pinned_bytes` | One BF16 vocabulary row, sampled result and maximum-window raw PLE gather buffers. |
@@ -45,8 +53,9 @@ Each PLE uses its bound n-gram head count, including all n-gram orders; this is
 not necessarily the configuration's `ngram_heads` field. Alignment and overflow
 checks precede allocation. Shared weights, I/O queue/worker stack, external
 consumers and CUDA/OS/allocator overhead are outside these session totals.
-Creation checks all three budgets before owned allocation. Graph planning still
-reserves full-window attention scratch. Head scratch and device logits are planned
+Creation checks all three budgets before owned allocation. Original multi graph
+planning admits full-maximum-row decode scratch; prefill and the legacy graph
+retain 256-row QSA/attention windows. Head scratch and device logits are planned
 for one row because every logits-producing AR window requests only its last row.
 The independent graph API retains full/bounded multi-row head support. Each
 concurrent session currently owns separate scratch

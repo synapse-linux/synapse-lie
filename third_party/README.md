@@ -1,5 +1,15 @@
 # Provenance and dependency boundaries
 
+The current-cache model mapping, graph-owned pinned staging/DEVICE table
+admission, original-cycle session selection and async lifetime fixtures are
+independently authored MIT C17. They reuse the existing attributed generic
+row-table packer and multi numerical entries. Frozen upstream source and
+qualified numerical artifacts remain unchanged. Stage bindings follow
+TensorFold17c73e189f5e6a5304cda7ea37f086f9c49b4788; no production Python,
+copied numerical source or new dependency is introduced. HOST qualification
+does not extend the isolated GPU receipt to this selected model integration.
+[Scope and exact candidate receipts](../docs/CUDA-QWEN-MULTI-GRAPH.md).
+
 The additive multi owner binding, projection/gate composition, deferred HC/MoE
 composition and full-layer retained-loan validators/fixtures are independently
 authored MIT C17. They call the existing attributed numerical entries without

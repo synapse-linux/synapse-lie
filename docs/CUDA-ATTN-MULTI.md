@@ -38,11 +38,12 @@ output. These are HOST metadata/order controls using opaque fake addresses;
 they perform no GPU/model arithmetic, residency fit or performance measurement.
 [Source-bound commands and all retained preparation failures](benchmarks/2026-10-05/model-cycle/attention-multi-composition-host-qualified.json).
 
-The actual model graph has not selected these new entry points. Retained/pinned
-table allocation, budget admission, exact async upload/sealing, actual graph
-selection, SDK linking and the complete128K model witness remain next. The
-previous operator GPU receipt below applies to its recorded sources/archives,
-not to this new composition. No new throughput comparison is admitted.
+The subsequent [original-cycle model graph](CUDA-QWEN-MULTI-GRAPH.md) now owns
+retained/pinned tables, checks budgets, queues exact async prefixes and selects
+these entry points for decode. Seven HOST controls pass per configuration;
+SDK linking and the complete128K model GPU witness remain next. The operator
+GPU receipt below applies to its recorded sources/archives, not to this new
+graph integration. No new throughput comparison is admitted.
 
 The additive C17 `cuda_attn_multi.h` contract composes the original
 `attn_multi.layer` sequence from TensorFold17c73e189f5e6a5304cda7ea37f086f9c49b4788:

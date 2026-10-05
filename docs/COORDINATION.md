@@ -1,5 +1,19 @@
 # DS4 / synapse-lie coordination
 
+## Original multi graph/session HOST checkpoint — 2026-10-05
+
+Only feature/dgx-spark changes. Seven focused HOST CTests pass GCC Debug,
+Clang Release and ASan/UBSan/LSan for current cache/table mapping, graph/session
+budgets, async prefix retention, selected stage order and failure retirement.
+Both preparation failures/actual exits remain under local persistent evidence.
+No remote connection, lease, GPU build/run, model hash/conversion, reference
+activation, installation/tuning or .157/.161/DS4/MTP/vision action occurs.
+This checkpoint neither reserves the GPU nor establishes its current external
+state. Source-bound SM121 linking and actual128K model comparison must reacquire
+the `.158` EX|NB lease device66306/inode35395086 with fresh checks. The previous
+isolated operator receipt is not promoted to this model integration.
+[Contract and source-bound HOST receipt](CUDA-QWEN-MULTI-GRAPH.md).
+
 ## Multi attention composition HOST checkpoint — 2026-10-05
 
 Only the dedicated feature/dgx-spark worktree changes. Four focused CTests

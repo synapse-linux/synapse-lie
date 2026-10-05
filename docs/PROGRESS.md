@@ -1,5 +1,32 @@
 # Isolated OpenAI reactive API increment
 
+## Original multi graph/session selection HOST-qualified — 2026-10-05
+
+Original-cycle sessions now admit the new graph's pinned staging/DEVICE tables
+and select full-current-row multi decode. A C17 model adapter maps current
+attention cache loans and separate layer ordinals into the shared original
+table packing. Begin performs no GPU work; first step queues two exact prefixes
+before embedding on the existing borrowed stream. Fixed descriptors/staging
+remain immutable until READY retirement or checked failure drain. Reuse reads
+fresh/moved cache loans. No begin/step allocation, wait, worker/stream, HTTP or
+accepted-state publication is introduced. Prefill/legacy selection is retained.
+
+Seven focused CTests pass each in GCC Debug, Clang Release and ASan/UBSan/LSan.
+Sixteen BF16/KV8 PP/decode cases at1/33/257/513 rows/two attention layers check
+exact async bytes, no implicit completion and current/moved loans. Thirty-two
+multi failure controls include partial-copy/failure-drain/free retention.
+Existing78 graph cases/12 logits refusals and54 session windows still pass.
+Two preparation failures remain with actual exit2: GCC fixture indentation
+and Clang unused completion counter; the latter's Debug7/7 passed.
+
+No remote connection, lease/build/run or new numerical source/artifact change
+occurs. Model selection is implemented and HOST-qualified; source-bound SM121
+linking and complete128K GPU/model/dispatch/intermediate comparison remain next.
+Maximum-row decode admission is conservative versus separate original
+workspaces; memory/performance parity is not claimed. PLE next-piece read-ahead,
+broader batching, cache growth, whole-model graphs and wider reviews remain open.
+[Contract and immutable receipts](CUDA-QWEN-MULTI-GRAPH.md).
+
 ## Multi attention block/deferred-layer composition — 2026-10-05
 
 New immutable C17 binding and additive APIs compose the qualified multi

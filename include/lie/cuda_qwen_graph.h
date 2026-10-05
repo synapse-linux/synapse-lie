@@ -25,12 +25,26 @@ typedef struct { lie_cuda_qwen_graph_progress progress;uint32_t layer,ple_ordina
  * Original HC prompt qualification peak also uses the shared working arena.
  * No payload/CUDA access. */
 lie_status lie_cuda_qwen_graph_plan(const lie_qwen_model_weights *,const lie_cuda_qwen_graph_options *,lie_cuda_qwen_graph_sizes *,lie_error *);
+/* Additive original multi attention graph. Decode scratch covers all admitted
+ * rows; prefill retains original 256-row windows. Includes separate immutable
+ * DEVICE row/cache tables and pinned HOST staging. Existing size/options
+ * layouts and legacy planner are unchanged. No CUDA access in this plan. */
+typedef struct { lie_cuda_qwen_graph_sizes graph;uint64_t pinned_bytes; } lie_cuda_qwen_graph_multi_sizes;
+lie_status lie_cuda_qwen_graph_multi_plan(const lie_qwen_model_weights *,const lie_cuda_qwen_graph_options *,lie_cuda_qwen_graph_multi_sizes *,lie_error *);
 /* All text groups must be resident. Owns a weight-store pin until close.
  * Creator thread/device only. Eligible GB10 prompt models qualify HC once per
  * device on a temporary private preparation stream; no inference thread.
  * This blocking startup uses only the admitted arena. Step/begin never wait.
  * Partial initialization failure may retain a poisoned handle for close. */
 lie_status lie_cuda_qwen_graph_create(lie_cuda_qwen_weights *,const lie_cuda_qwen_graph_options *,lie_cuda_qwen_graph **,lie_error *);
+/* Original-cycle sessions explicitly select this constructor. Check device
+ * and pinned budgets before resource creation. Owns one pinned table staging
+ * allocation, charged by multi_plan; no additional inference stream/worker.
+ * Each original decode begin repacks current cache loans without GPU work.
+ * First step queues exact table prefixes on the borrowed state stream before
+ * embedding. Every HOST/DEVICE/cache loan stays immutable through READY or
+ * failure drain; retire permits reuse. No step allocation or CPU wait. */
+lie_status lie_cuda_qwen_graph_multi_create(lie_cuda_qwen_weights *,const lie_cuda_qwen_graph_options *,uint64_t pinned_budget_bytes,lie_cuda_qwen_graph **,lie_error *);
 /* Owner/device-only observability, without CUDA payload reads or waits.
  * upmix_submissions counts eligible HC enqueue selections, not completed work
  * or measured speedup. Preparation failure decisions disclose fallback. */

@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Original multi model graph selection HOST-qualified
+
+Original-cycle sessions now construct the multi graph, charge pinned/DEVICE
+table storage and select the multi deferred attention layer for decode.
+Tables are packed from current state loans at begin and uploaded as two exact
+prefixes before embedding on the borrowed stream. Fixed metadata/staging stays
+immutable through READY or failure drain, with no begin/step allocation or wait.
+Prefill retains its original bounded windows. Seven focused CTests pass each
+in Debug/Release/ASanUBSanLSan;16 graph cases and32 multi failure controls are
+explicit CPU stubs, not model arithmetic. The source-bound SM121 SDK link and
+complete128K model witness remain next. Conservative full-row decode admission,
+PLE next-piece read-ahead, broader batching, cache growth, whole-model graphs,
+wider reviews and performance remain open. [Contract and receipt](CUDA-QWEN-MULTI-GRAPH.md).
+
 ## Multi attention connected to block/deferred-layer composition
 
 An additive immutable C17 owner binding now connects multi prep/pool, per-stream
@@ -13,9 +27,9 @@ submission failure. No wait, allocation, worker, HTTP or commit is introduced.
 Four focused HOST CTests pass Debug/Release/ASanUBSanLSan for both cache dtypes,
 one/three streams, two table layers, capacities128 through1M, dense/sparse
 ends, BF16/FP32-slice output, both MoE modes and all failure/alias boundaries.
-These fixtures are not GPU/model inference. The actual graph still needs
-retained/pinned/sealed tables and explicit selection, followed by source-bound
-SDK/model GPU comparison at128K. Wider algorithm/performance gates remain open.
+These fixtures are not GPU/model inference. The subsequent graph selection
+above adds retained/pinned/sealed tables; source-bound SDK/model GPU comparison
+at128K and wider algorithm/performance gates remain open.
 [Scope and commands](CUDA-ATTN-MULTI.md#additive-block-and-deferred-layer-composition).
 
 ## Original multi attention GPU operator qualified
@@ -46,9 +60,9 @@ Supervisor322512/start91727182 is absent, launcher reaped0 and all fresh lease/
 source/artifact/reference STOP/configuration/free-GPU postflight checks pass.
 Previous diagnostic/compiler/numerical failures remain intact.
 
-This qualifies the stated multi operator matrix. The actual model has not yet
-selected this entry. Next: retained/sealed graph/session tables and model wiring,
-then the complete128K model witness. PLE next-piece read-ahead, wider stage/shape
+This qualifies the stated multi operator matrix. Subsequent graph/session
+selection is HOST-qualified only; SDK linking and the complete128K model witness
+remain next. PLE next-piece read-ahead, wider stage/shape
 reviews, dynamic cache growth, broader batching and whole-model graph ownership
 remain open. Explicit LIE status/plan work, different shared allocation and the
 extra small-capacity scratch reservation are recorded rather than treated as

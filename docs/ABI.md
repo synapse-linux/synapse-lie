@@ -1,5 +1,13 @@
 # Experimental transitional execution ABI 2
 
+Additive `lie_cuda_qwen_graph_multi_sizes`, `multi_plan` and `multi_create`
+admit pinned HOST/separate DEVICE tables without changing existing public
+graph/options/session/executor layouts. Original-cycle sessions select this
+constructor; fixed current-cache bindings and two exact async uploads retain
+the existing borrowed-stream completion and explicit acceptance contracts.
+Seven focused HOST CTests pass per configuration; actual SDK/model GPU
+qualification remains open. [Contract and receipt](CUDA-QWEN-MULTI-GRAPH.md).
+
 The additive multi owner-binding ABI1 and block/deferred-layer entry points
 derive numeric descriptors from an existing block and retain raw C17 HOST/
 DEVICE/table/position/cache loans. Existing structures, metrics, state, session
@@ -7,8 +15,8 @@ and executor layouts are unchanged. Whole validation includes all enclosing
 stage and incoming deferred-branch aliases before submission; pending output
 is assigned only after success. They add no CUDA SDK/Torch/C++ public type,
 allocation, wait, worker, upload or commit. Four focused HOST tests pass in
-Debug/Release/ASanUBSanLSan. Actual retained/sealed graph selection and its GPU
-model witness remain open. [Full scope](CUDA-ATTN-MULTI.md).
+Debug/Release/ASanUBSanLSan. Subsequent retained/sealed graph selection is
+HOST-qualified only; its GPU model witness remains open. [Full scope](CUDA-ATTN-MULTI.md).
 
 The additive [multi attention ABI1](CUDA-ATTN-MULTI.md) exposes plain C17
 row-table/position loans, raw DEVICE spans, primitive descriptors and a borrowed

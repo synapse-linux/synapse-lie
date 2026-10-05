@@ -1,5 +1,13 @@
 # C17 staged Qwen text graph
 
+The additive [original multi graph](CUDA-QWEN-MULTI-GRAPH.md) now owns budgeted
+pinned staging and separate DEVICE row/cache tables. Original-cycle sessions
+select full-row multi decode; prefill keeps bounded windows. Begin repacks
+current state loans, first step uploads exact prefixes before embedding and
+retirement retains them through READY/failure drain. Seven focused HOST tests
+pass in Debug/Release/ASanUBSanLSan. SDK linking and actual128K model comparison
+remain open; no new numerical body or throughput qualification is introduced.
+
 The [deferred-flow candidate](DGX-DEFERRED-FLOW.md) updates stage ordering to
 the complete v0.6.1 reference: one mutable H, shared HC scratch, preceding MoE
 folded at HC1, in-place PLE after pending writeback, and separate final stream
@@ -45,7 +53,8 @@ own regions. Additional 16-byte alignment between regions means these three
 lengths need not sum to the total. Weights, session state, host I/O staging and
 CUDA/allocator overhead are excluded. The generic head builder conservatively
 reserves unused HC input/partial-sum scratch before aliasing the persistent
-producer outputs. Attention windows above 256 rows reuse a 256-row QSA score,
+producer outputs. In the legacy planner and original prefill, attention windows
+above 256 rows reuse a 256-row QSA score,
 selection and attention-partial arena. QKV preparation, cache append, output
 gating and both projections retain the full window. The planner includes the
 two-word device position/fault control and the full attention output. This

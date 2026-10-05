@@ -1,5 +1,12 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Original-cycle [multi graph selection](CUDA-QWEN-MULTI-GRAPH.md) charges pinned
+table staging and DEVICE slices in existing session admission totals. Decode
+does not increment prompt HC upmix/write-normalization selection counters.
+The16 graph cases/32 failure controls and21 focused HOST test executions are
+qualification counts, not PP/TG or reactive gains. No metric layout, worker,
+compute stream or measured-throughput value changes in this increment.
+
 ## Original model cycle observations
 
 Bench plan/run JSONL identifies `gdn_flow` as `eager` or `original-pending`.

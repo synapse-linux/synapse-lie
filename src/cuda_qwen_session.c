@@ -22,6 +22,7 @@ struct lie_cuda_qwen_session {
 };
 typedef struct {
     lie_cuda_qwen_session_sizes sizes;lie_cuda_qwen_state_sizes state;lie_cuda_qwen_graph_sizes graph;
+    uint64_t graph_pinned;
     uint64_t ids[LIE_QWEN_MLX_PLE_LAYERS],scratch[LIE_QWEN_MLX_PLE_LAYERS],staging[LIE_QWEN_MLX_PLE_LAYERS];
     size_t scratch_bytes[LIE_QWEN_MLX_PLE_LAYERS];uint32_t heads[LIE_QWEN_MLX_PLE_LAYERS];
 } session_layout;
@@ -37,7 +38,10 @@ static lie_status layout(const lie_qwen_model_weights *host,const lie_cuda_qwen_
     *p=(session_layout){0};lie_cuda_qwen_state_options so={o->capacity,o->max_rows,o->kv_bits,0,0,0};
     lie_cuda_qwen_graph_options go={o->max_rows,o->capacity,o->kv_bits,1,0};
     lie_status r=original?lie_cuda_qwen_cycle_plan(c,&so,&p->state,e):lie_cuda_qwen_state_plan(c,&so,&p->state,e);if(r!=LIE_OK)return r;
-    r=lie_cuda_qwen_graph_plan(host,&go,&p->graph,e);if(r!=LIE_OK)return r;
+    if(original) {
+        lie_cuda_qwen_graph_multi_sizes z;r=lie_cuda_qwen_graph_multi_plan(host,&go,&z,e);if(r!=LIE_OK)return r;
+        p->graph=z.graph;p->graph_pinned=z.pinned_bytes;
+    } else { r=lie_cuda_qwen_graph_plan(host,&go,&p->graph,e);if(r!=LIE_OK)return r; }
     lie_cuda_sampling_sizes sampling;r=lie_cuda_sampling_plan(c->vocab,&sampling,e);if(r!=LIE_OK)return r;
     uint64_t sampling_bytes=((sampling.scratch_bytes+7)&~UINT64_C(7))+sampling.output_bytes;
     uint64_t h=sizeof(lie_cuda_qwen_session),pin=(((uint64_t)c->vocab*2+7)&~UINT64_C(7))+sizeof(lie_cuda_sampling_result);
@@ -50,9 +54,11 @@ static lie_status layout(const lie_qwen_model_weights *host,const lie_cuda_qwen_
     }
     if(h==UINT64_MAX || pin==UINT64_MAX)return fail(e,LIE_INVALID,"Qwen session staging size overflows");
     p->sizes.own_host_bytes=h;p->sizes.own_pinned_bytes=pin;
-    uint64_t extra=p->state.metadata_bytes+lie_cuda_qwen_graph_storage()+lie_cuda_completion_storage();
-    if(h>SIZE_MAX-extra || pin>SIZE_MAX-p->state.pinned_bytes || p->graph.device_bytes>SIZE_MAX-p->state.device_bytes || sampling_bytes>SIZE_MAX-p->graph.device_bytes-p->state.device_bytes)return fail(e,LIE_INVALID,"Qwen session size overflows");
-    p->sizes.host_bytes=h+extra;p->sizes.pinned_bytes=pin+p->state.pinned_bytes;p->sizes.device_bytes=p->graph.device_bytes+p->state.device_bytes+sampling_bytes;return LIE_OK;
+    uint64_t extra=add(add(p->state.metadata_bytes,lie_cuda_qwen_graph_storage()),lie_cuda_completion_storage());
+    uint64_t host_bytes=add(h,extra),pinned_bytes=add(add(pin,p->state.pinned_bytes),p->graph_pinned);
+    uint64_t device_bytes=add(add(p->graph.device_bytes,p->state.device_bytes),sampling_bytes);
+    if(host_bytes>=SIZE_MAX || pinned_bytes>=SIZE_MAX || device_bytes>=SIZE_MAX)return fail(e,LIE_INVALID,"Qwen session size overflows");
+    p->sizes.host_bytes=host_bytes;p->sizes.pinned_bytes=pinned_bytes;p->sizes.device_bytes=device_bytes;return LIE_OK;
 }
 lie_status lie_cuda_qwen_session_plan(const lie_qwen_model_weights *h,const lie_cuda_qwen_session_options *o,lie_cuda_qwen_session_sizes *out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing Qwen session size output");
@@ -100,7 +106,8 @@ static lie_status create(lie_cuda_qwen_weights *w,lie_io *q,const lie_cuda_qwen_
     lie_cuda_qwen_session *s=calloc(1,(size_t)p.sizes.own_host_bytes);if(!s)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate Qwen session staging");
     s->owner=pthread_self();s->device=device;s->weights=w;s->host=host;s->config=c;s->io=q;s->options=*o;s->status.phase=LIE_QWEN_SESSION_FAILED;*out=s;
     r=lie_cuda_qwen_weights_pin(w,e);if(r!=LIE_OK)return broken(s,e,NULL);s->weight_pin=1;
-    lie_cuda_qwen_graph_options go={o->max_rows,o->capacity,o->kv_bits,1,p.graph.device_bytes};r=lie_cuda_qwen_graph_create(w,&go,&s->graph,e);if(r!=LIE_OK)return broken(s,e,NULL);
+    lie_cuda_qwen_graph_options go={o->max_rows,o->capacity,o->kv_bits,1,p.graph.device_bytes};
+    r=original?lie_cuda_qwen_graph_multi_create(w,&go,p.graph_pinned,&s->graph,e):lie_cuda_qwen_graph_create(w,&go,&s->graph,e);if(r!=LIE_OK)return broken(s,e,NULL);
     lie_cuda_qwen_state_options so={o->capacity,o->max_rows,o->kv_bits,0,p.state.device_bytes,p.state.pinned_bytes};r=original?lie_cuda_qwen_cycle_create(c,&so,&s->state,e):lie_cuda_qwen_state_create(c,&so,&s->state,e);if(r!=LIE_OK)return broken(s,e,NULL);
     lie_cuda_qwen_state_view v;r=lie_cuda_qwen_state_borrow(s->state,&v,e);if(r!=LIE_OK)return broken(s,e,NULL);s->stream=v.stream;
     lie_wake_options wo={o->watchdog_ms,lie_cuda_completion_storage()};r=lie_cuda_completion_create(s->stream,&wo,&s->completion,e);if(r!=LIE_OK)return broken(s,e,NULL);

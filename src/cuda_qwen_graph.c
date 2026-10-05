@@ -20,6 +20,9 @@ struct lie_cuda_qwen_graph {
     lie_cuda_qwen_state *state;lie_cuda_qwen_state_ticket ticket;lie_cuda_qwen_state_view view;
     uint32_t rows,mode,head_mode,layer,ple,embedded,flagbank,sealed,head_done,pending_active,original,linear;
     lie_cuda_hc_writeback_args pending;
+    uint32_t multi_enabled,multi_active,tables_queued,position;
+    lie_qwen_graph_table_sizes table_sizes;lie_qwen_graph_tables tables;
+    void *table_pinned;lie_cuda_span table_ints,table_pointers;
 };
 static lie_status fail(lie_error *e,lie_status s,const char *m) { if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s; }
 size_t lie_cuda_qwen_graph_storage(void) { return sizeof(lie_cuda_qwen_graph); }
@@ -91,26 +94,45 @@ static lie_cuda_hc_prompt_profile prompt_profile(lie_cuda_qwen_graph *g,const li
     }
     return p;
 }
-lie_status lie_cuda_qwen_graph_create(lie_cuda_qwen_weights *w,const lie_cuda_qwen_graph_options *o,lie_cuda_qwen_graph **out,lie_error *e) {
+static lie_status create(lie_cuda_qwen_weights *w,const lie_cuda_qwen_graph_options *o,uint32_t multi,uint64_t pinned_budget,
+    lie_cuda_qwen_graph **out,lie_error *e) {
     if(!o || !out || *out)return fail(e,LIE_INVALID,"Invalid Qwen graph destination");
     lie_cuda_qwen_weight_state status;lie_status r=lie_cuda_qwen_weights_snapshot(w,&status,e);if(r!=LIE_OK)return r;
     if(!status.ready || status.failed)return fail(e,LIE_INVALID,"Qwen graph requires every text weight group resident");
     const lie_qwen_model_weights *host=lie_cuda_qwen_weights_catalogue(w);lie_cuda_qwen_graph_sizes sizes;
-    r=lie_cuda_qwen_graph_plan(host,o,&sizes,e);if(r!=LIE_OK)return r;
+    uint64_t pinned_bytes=0;
+    if(multi) {
+        lie_cuda_qwen_graph_multi_sizes z;r=lie_cuda_qwen_graph_multi_plan(host,o,&z,e);if(r!=LIE_OK)return r;
+        sizes=z.graph;pinned_bytes=z.pinned_bytes;
+    } else { r=lie_cuda_qwen_graph_plan(host,o,&sizes,e);if(r!=LIE_OK)return r; }
     if(sizes.device_bytes>o->device_budget_bytes)return fail(e,LIE_RESOURCE_LIMIT,"Qwen graph exceeds workspace budget");
+    if(pinned_bytes>pinned_budget)return fail(e,LIE_RESOURCE_LIMIT,"Qwen graph exceeds pinned table budget");
     int device;if(cudaGetDevice(&device)!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,"Cannot determine Qwen graph device");
     lie_cuda_qwen_graph *g=calloc(1,sizeof(*g));if(!g)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate Qwen graph metadata");
     g->owner=pthread_self();g->device=device;g->weights=w;g->host=host;g->c=lie_qwen_model_weights_config(host);g->options=*o;g->sizes=sizes;g->failed=1;*out=g;
     g->options.logits_rows=o->logits_rows?o->logits_rows:o->max_rows;
+    g->multi_enabled=multi;
+    if(multi) { r=lie_qwen_graph_tables_plan(g->c,o,&g->table_sizes,e);if(r!=LIE_OK)return r; }
     r=lie_cuda_qwen_weights_pin(w,e);if(r!=LIE_OK)return r;g->pinned=1;
     r=lie_cuda_gdn_prepare(&g->gdn_launch,e);if(r!=LIE_OK)return r;r=lie_cuda_experts_prepare(&g->expert_launch,e);if(r!=LIE_OK)return r;
     r=cuda_result(g,cudaMalloc(&g->arena,(size_t)sizes.device_bytes),e);if(r!=LIE_OK)return r;
     lie_qwen_graph_arena a={g->arena,0,sizes.device_bytes,0};uint64_t h=(uint64_t)o->max_rows*g->c->hidden*g->c->hc_streams*2,pss=(uint64_t)o->max_rows*(g->c->hidden/256)*g->c->hc_streams*4;
     g->h[0]=lie_qwen_graph_reserve(&a,h);g->h[1]=lie_qwen_graph_reserve(&a,h);g->pss=lie_qwen_graph_reserve(&a,pss);
     g->flags[0]=lie_qwen_graph_reserve(&a,4);g->flags[1]=lie_qwen_graph_reserve(&a,4);g->logits=lie_qwen_graph_reserve(&a,sizes.logits_bytes);g->working=lie_qwen_graph_reserve(&a,sizes.working_bytes);
+    if(multi) {
+        g->table_ints=lie_qwen_graph_reserve(&a,g->table_sizes.ints_bytes);
+        g->table_pointers=lie_qwen_graph_reserve(&a,g->table_sizes.pointers_bytes);
+    }
     if(a.failed || a.used!=sizes.device_bytes)return fail(e,LIE_INVALID,"Qwen graph workspace differs from plan");
+    if(pinned_bytes) { r=cuda_result(g,cudaMallocHost(&g->table_pinned,(size_t)pinned_bytes),e);if(r!=LIE_OK)return r; }
     r=prepare_hc(g,e);if(r!=LIE_OK)return r;
     g->failed=0;return LIE_OK;
+}
+lie_status lie_cuda_qwen_graph_create(lie_cuda_qwen_weights *w,const lie_cuda_qwen_graph_options *o,lie_cuda_qwen_graph **out,lie_error *e) {
+    return create(w,o,0,0,out,e);
+}
+lie_status lie_cuda_qwen_graph_multi_create(lie_cuda_qwen_weights *w,const lie_cuda_qwen_graph_options *o,uint64_t pinned_budget,lie_cuda_qwen_graph **out,lie_error *e) {
+    return create(w,o,1,pinned_budget,out,e);
 }
 lie_status lie_cuda_qwen_graph_begin(lie_cuda_qwen_graph *g,lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,uint32_t mode,uint32_t head,lie_error *e) {
     lie_status r=check(g,0,e);if(r!=LIE_OK)return r;
@@ -121,13 +143,19 @@ lie_status lie_cuda_qwen_graph_begin(lie_cuda_qwen_graph *g,lie_cuda_qwen_state 
     const lie_qwen_mlx_config *c;const lie_cuda_qwen_state_options *o;r=lie_cuda_qwen_state_configuration(s,&c,&o,e);if(r!=LIE_OK)return r;
     if(!geometry(g->c,c) || o->capacity!=g->options.capacity || o->kv_bits!=g->options.kv_bits || o->rope_axes)return fail(e,LIE_INVALID,"Qwen graph and text state geometry differ");
     lie_cuda_qwen_state_view v;r=lie_cuda_qwen_state_borrow(s,&v,e);if(r!=LIE_OK)return r;
+    if(g->multi_enabled && !mode && g->table_sizes.layers) {
+        r=lie_qwen_graph_tables_prepare(g->c,&g->options,&v,status.position,status.rows,&g->table_sizes,
+            g->table_pinned,g->table_ints,g->table_pointers,&g->tables,e);if(r!=LIE_OK)return r;
+    }
     uint32_t original=0;r=lie_cuda_qwen_cycle_begin(s,t,mode,&original,e);if(r!=LIE_OK)return r;
     r=lie_cuda_qwen_state_hold(s,e);if(r!=LIE_OK)return r;
-    g->state=s;g->ticket=t;g->view=v;g->rows=status.rows;g->mode=mode;g->head_mode=head;g->original=original;g->linear=0;g->layer=g->ple=g->embedded=g->flagbank=g->sealed=g->head_done=g->pending_active=0;g->pending=(lie_cuda_hc_writeback_args){0};return LIE_OK;
+    g->state=s;g->ticket=t;g->view=v;g->rows=status.rows;g->position=status.position;g->mode=mode;g->head_mode=head;g->original=original;
+    g->multi_active=g->multi_enabled && original && !mode && g->table_sizes.layers;g->tables_queued=0;
+    g->linear=0;g->layer=g->ple=g->embedded=g->flagbank=g->sealed=g->head_done=g->pending_active=0;g->pending=(lie_cuda_hc_writeback_args){0};return LIE_OK;
 }
 static lie_qwen_graph_build build(lie_cuda_qwen_graph *g,uint32_t position) {
     return (lie_qwen_graph_build){.host=g->host,.c=g->c,.rows=g->rows,.mode=g->mode,.capacity=g->options.capacity,.context=position+g->rows,.bits=g->options.kv_bits,.stream=g->view.stream,
-        .gdn_launch=g->gdn_launch,.expert_launch=g->expert_launch,.state=g->view,.deferred=1,.original=g->original,.input=g->h[0],.output=g->h[0],.pss=g->pss,.upstream=g->flags[g->flagbank],.status=g->flags[1-g->flagbank],.logits=g->logits,
+        .gdn_launch=g->gdn_launch,.expert_launch=g->expert_launch,.state=g->view,.deferred=1,.original=g->original,.multi=g->multi_active,.input=g->h[0],.output=g->h[0],.pss=g->pss,.upstream=g->flags[g->flagbank],.status=g->flags[1-g->flagbank],.logits=g->logits,
         .arena={g->working.data,0,g->working.bytes,0}};
 }
 /* An explicit PLE/final boundary consumes the preceding MoE before any arena
@@ -151,12 +179,19 @@ lie_status lie_cuda_qwen_graph_step(lie_cuda_qwen_graph *g,const void *host,size
     lie_status r=check(g,0,e);if(r!=LIE_OK)return r;
     if(!g->state || g->sealed || !next || (!host && bytes))return fail(e,LIE_INVALID,"Qwen graph cannot advance");
     lie_cuda_qwen_state_status status;r=lie_cuda_qwen_state_snapshot(g->state,&status,e);if(r!=LIE_OK)return r;
-    if(status.phase!=LIE_QWEN_STATE_ACTIVE || status.generation!=g->ticket.generation || status.rows!=g->rows || status.current!=g->view.current)return fail(e,LIE_INVALID,"Qwen graph transaction changed externally");
+    if(status.phase!=LIE_QWEN_STATE_ACTIVE || status.generation!=g->ticket.generation || status.rows!=g->rows || status.current!=g->view.current || status.position!=g->position)return fail(e,LIE_INVALID,"Qwen graph transaction changed externally");
     if(status.cancelled) { r=seal(g,(lie_cuda_span){0},e);if(r==LIE_OK)*next=(lie_cuda_qwen_graph_next){LIE_QWEN_GRAPH_SEALED,g->layer,g->ple,0};return r; }
     int ple=g->embedded && g->ple<g->c->ple_count && g->c->ple_layers[g->ple]==g->layer;
     if(host && !ple)return fail(e,LIE_INVALID,"PLE rows supplied at a different graph stage");
     lie_qwen_graph_build b=build(g,status.position);
     if(!g->embedded) {
+        if(g->multi_active && !g->tables_queued) {
+            r=cuda_result(g,cudaMemcpyAsync(g->table_ints.data,g->table_pinned,(size_t)g->tables.info.i32_bytes,cudaMemcpyHostToDevice,b.stream),e);
+            if(r!=LIE_OK)goto failed;
+            r=cuda_result(g,cudaMemcpyAsync(g->table_pointers.data,(char*)g->table_pinned+g->table_sizes.pointers_offset,
+                (size_t)g->tables.info.i64_bytes,cudaMemcpyHostToDevice,b.stream),e);if(r!=LIE_OK)goto failed;
+            g->tables_queued=1;
+        }
         const lie_cuda_qwen_global_weights *w=lie_cuda_qwen_weights_global(g->weights);if(!w)return borrow_failed(g,e);
         lie_cuda_embedding_args a={.abi_version=1,.struct_bytes=sizeof(a),.rows=g->rows,.vocab=g->c->vocab,.dims=g->c->hidden,.copies=g->c->hc_streams,.stream=b.stream,
             .ids=g->view.ids,.words=w->embedding.words,.scales=w->embedding.scales,.biases=w->embedding.biases,.output=g->h[0],.status=g->flags[0]};
@@ -199,9 +234,14 @@ lie_status lie_cuda_qwen_graph_step(lie_cuda_qwen_graph *g,const void *host,size
             }
         } else {
             lie_cuda_attn_layer_args a;r=lie_qwen_graph_attention(&b,g->layer,w,&a,e);if(r!=LIE_OK)goto failed;
-            profiles[0]=prompt_profile(g,&a.attention_hc,&w->hc[0]);profiles[1]=prompt_profile(g,&a.mlp_hc,&w->hc[1]);
-            int fused=g->write_norm.passed && lie_cuda_hc_write_norm_prompt_eligible(&a.attention_hc);
-            r=lie_cuda_attn_layer_deferred_enqueue(&a,incoming,profiles,(uint32_t)fused,b.upstream,&pending,e);
+            if(g->multi_active) {
+                profiles[0]=profiles[1]=(lie_cuda_hc_prompt_profile){.abi_version=1,.struct_bytes=sizeof(profiles[0])};
+            } else {
+                profiles[0]=prompt_profile(g,&a.attention_hc,&w->hc[0]);profiles[1]=prompt_profile(g,&a.mlp_hc,&w->hc[1]);
+            }
+            int fused=!g->multi_active && g->write_norm.passed && lie_cuda_hc_write_norm_prompt_eligible(&a.attention_hc);
+            r=g->multi_active?lie_cuda_attn_layer_deferred_multi_enqueue(&a,&g->tables.bindings[g->layer],incoming,profiles,0,b.upstream,&pending,e):
+                lie_cuda_attn_layer_deferred_enqueue(&a,incoming,profiles,(uint32_t)fused,b.upstream,&pending,e);
             if(r==LIE_OK && fused)g->write_norm_submissions+=2;
         }
         if(r==LIE_OK)g->hc_status.upmix_submissions+=profiles[0].upmix+profiles[1].upmix;
@@ -242,7 +282,7 @@ lie_status lie_cuda_qwen_graph_retire(lie_cuda_qwen_graph *g,lie_error *e) {
     lie_status r=check(g,1,e);if(r!=LIE_OK)return r;if(!g->state || !g->sealed)return fail(e,LIE_INVALID,"Qwen graph is not sealed");
     lie_cuda_qwen_state_status st;r=lie_cuda_qwen_state_snapshot(g->state,&st,e);if(r!=LIE_OK)return r;
     if(st.phase!=LIE_QWEN_STATE_READY)return fail(e,LIE_INVALID,"Qwen graph has not completed");
-    r=lie_cuda_qwen_state_release(g->state,e);if(r!=LIE_OK)return r;g->state=NULL;g->view=(lie_cuda_qwen_state_view){0};g->pending_active=0;g->pending=(lie_cuda_hc_writeback_args){0};return LIE_OK;
+    r=lie_cuda_qwen_state_release(g->state,e);if(r!=LIE_OK)return r;g->state=NULL;g->view=(lie_cuda_qwen_state_view){0};g->pending_active=g->multi_active=g->tables_queued=0;g->pending=(lie_cuda_hc_writeback_args){0};return LIE_OK;
 }
 lie_status lie_cuda_qwen_graph_close(lie_cuda_qwen_graph **handle,lie_error *e) {
     if(!handle)return fail(e,LIE_INVALID,"Missing Qwen graph handle");
@@ -255,6 +295,7 @@ lie_status lie_cuda_qwen_graph_close(lie_cuda_qwen_graph **handle,lie_error *e) 
         r=lie_cuda_qwen_state_release(g->state,e);if(r!=LIE_OK)return r;g->state=NULL;
     }
     g->failed=1;r=retire_preparation(g,e);if(r!=LIE_OK)return r;
+    if(g->table_pinned) { r=cuda_result(g,cudaFreeHost(g->table_pinned),e);if(r!=LIE_OK)return r;g->table_pinned=NULL; }
     if(g->arena) { r=cuda_result(g,cudaFree(g->arena),e);if(r!=LIE_OK)return r;g->arena=NULL; }
     if(g->pinned) { r=lie_cuda_qwen_weights_unpin(g->weights,e);if(r!=LIE_OK)return r;g->pinned=0; }
     free(g);*handle=NULL;return LIE_OK;

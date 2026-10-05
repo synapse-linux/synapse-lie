@@ -1,5 +1,13 @@
 # C17 prefix state and RAM cache
 
+The original-cycle [multi graph](CUDA-QWEN-MULTI-GRAPH.md) freezes row/cache
+descriptors and pinned table prefixes from current state loans at each decode
+begin. Same-stream uploads precede numerical consumers. READY retirement permits
+reuse with moved cache storage; partial upload or failed draining retains the
+entire arena, pin and state hold. No accepted frontier/cache publication is
+added. HOST lifetimes pass Debug/Release/ASanUBSanLSan; source-bound model GPU
+qualification remains open.
+
 The cycle's convolution acceptance method now seals its privately frozen counts
 into a separate bounded DEVICE slice, preserving the original pending Tables.
 Submission does not publish parity or prefixes. A duplicate refuses; partial

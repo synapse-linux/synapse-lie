@@ -37,8 +37,12 @@ actual1M model inference or new throughput evidence.
 Additive C17 block/deferred-layer APIs now compose that multi path with
 projection/gate and HC/MoE, checking all retained loans before submission and
 preserving pending output on failure. Four focused HOST tests pass in Debug,
-Release and ASan/UBSan/LSan. The actual graph still needs retained/sealed tables,
-explicit selection and the complete128K model witness before new timings.
+Release and ASan/UBSan/LSan.
+The [original-cycle graph/session](docs/CUDA-QWEN-MULTI-GRAPH.md) now owns pinned
+staging and separate DEVICE tables, repacks current cache loans and selects
+the multi layer for decode. Seven focused HOST tests pass in each of Debug,
+Release and ASan/UBSan/LSan, including async-copy/failure retention. The actual
+SM121 build and complete128K model witness remain required before new timings.
 
 The native Qwen executor now has an explicit `--gdn-flow original` path through
 state-owned pending tables, retained projections, original GDN multi decode and

@@ -13,6 +13,8 @@ cudaError_t cudaStreamDestroy(cudaStream_t);
 const char *cudaGetErrorString(cudaError_t);
 cudaError_t cudaMalloc(void **,size_t);
 cudaError_t cudaFree(void *);
+cudaError_t cudaMallocHost(void **,size_t);
+cudaError_t cudaFreeHost(void *);
 cudaError_t cudaMemcpyAsync(void *,const void *,size_t,int,cudaStream_t);
 cudaError_t cudaStreamSynchronize(cudaStream_t);
 #endif
