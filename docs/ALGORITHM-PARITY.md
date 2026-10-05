@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Shared original read-ahead ownership prepared
+
+The model-independent [C17 keyed future owner](READ-AHEAD.md) now reproduces
+the frozen original's depth2 duplicate/eviction/pop-once rules and independent
+future/direct progress in HOST controls. Nine unchanged-original comparisons
+and six Debug/Release/ASanUBSanLSan CTests pass. This is a necessary shared
+ownership component; the actual model still submits current-window reads.
+Shared per-table binding, next-piece history/ID prediction, lane/thread/buffer
+planning and session/generation readiness must be wired and GPU-qualified
+before the PLE pipeline or whole-engine algorithm gate can close.
+
 ## Original multi model graph C1 numerical/dispatch witness qualified
 
 Original-cycle sessions construct the multi graph, charge pinned/DEVICE table

@@ -1,5 +1,12 @@
 # C17 prefix state and RAM cache
 
+The [shared read-ahead owner](READ-AHEAD.md) retains sparse row-read futures
+under their exact immutable key. Cache eligibility, running retirement and
+consumer loans are separate. Eviction never revokes work; release/close retain
+buffers through real completion and checked consumers. HOST qualification
+does not update KV state or accepted PLE/token history. Model-level predictive
+history and explicit commit/discard integration remain required.
+
 The original-cycle [multi graph](CUDA-QWEN-MULTI-GRAPH.md) freezes row/cache
 descriptors and pinned table prefixes from current state loans at each decode
 begin. Same-stream uploads precede numerical consumers. READY retirement permits

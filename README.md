@@ -6,6 +6,11 @@ fusion, attention dispatch, QSA and PLE read-ahead differences. Subsequent
 restorations retain separate source/build-bound evidence.
 Exact numerical outputs do not establish a one-to-one port.
 [Algorithm parity gate and remaining work](docs/ALGORITHM-PARITY.md).
+The [shared C17 read-ahead owner](docs/READ-AHEAD.md) now matches the original
+depth2 keyed-future behavior in HOST controls, including independent progress
+of anticipated reads and ordinary misses. Six CTest executions and nine
+unchanged-original comparisons pass in Debug/Release/ASanUBSanLSan. Its binding
+to the actual model prompt pipeline remains required; no new GPU rate is claimed.
 The first restoration sends FP32 output-projection slices to their original
 HC consumer in both decode branches. Host/ARM64 ownership tests and the actual
 128K model comparison pass: all1848 complete fields agree, including864 new

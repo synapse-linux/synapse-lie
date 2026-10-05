@@ -1,5 +1,11 @@
 # Experimental transitional execution ABI 2
 
+The additive [shared keyed read-ahead API](READ-AHEAD.md) uses opaque C17 owners,
+exact byte keys, monotonic consumer tickets and caller-owned I/O lanes/readers.
+Six HOST CTests and nine unchanged-original comparisons qualify its lifetime
+and key behavior. It changes no existing execution/session/model public layout;
+the model prompt-window and readiness binding is still required.
+
 Additive `lie_cuda_qwen_graph_multi_sizes`, `multi_plan` and `multi_create`
 admit pinned HOST/separate DEVICE tables without changing existing public
 graph/options/session/executor layouts. Original-cycle sessions select this

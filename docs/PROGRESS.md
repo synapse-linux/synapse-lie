@@ -1,5 +1,28 @@
 # Isolated OpenAI reactive API increment
 
+## Shared read-ahead ownership HOST-qualified — 2026-10-05
+
+New model/platform/client-independent MIT C17 owner provides exact byte-key
+futures, duplicate suppression without insertion refresh, depth2 oldest-key
+eviction without cancellation, pop-once consumption and deferred reader errors.
+Detached jobs and consumer buffers retain physical slots through real I/O and
+explicit release. Split caller-owned future/direct queues preserve an ordinary
+miss's progress while an unrelated future is blocked. No owner thread, per-call
+allocation, GPU/HTTP operation or accepted-history publication is introduced.
+
+Six focused CTest executions pass in GCC Debug, Clang Release and
+ASan/UBSan/LSan. Nine comparisons against unchanged original ReadAhead/_key
+bodies match actual reader call keys and outputs. First sanitizer CTest8 is
+preserved for unsupported sandbox ptrace; identical sources pass outside it
+with leak detection enabled. All31 raw log/metadata hashes and source identities
+are retained. No remote connection/build/run or GPU reservation occurs.
+
+This qualifies shared ownership semantics only. Model-table buffer/reader
+binding, exact future/direct thread and memory budgets, next-piece predictive
+history, session/generation readiness integration and a fresh actual-model GPU
+witness remain next. Whole-engine algorithm/performance acceptance remains
+open. [Contract, original algorithm and receipt](READ-AHEAD.md).
+
 ## Selected multi actual C1 model witness qualified — 2026-10-05
 
 Dedicated `native-qwen-multi-graph-model-r6`, capsule`a15a98ac0040ec92`,

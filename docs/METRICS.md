@@ -1,5 +1,11 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The [shared read-ahead snapshot](READ-AHEAD.md) reports planned storage/key
+bounds, cached/pending/ready/consumer/retiring counts and submission/hit/miss/
+duplicate/eviction totals. Six HOST CTests and nine original comparisons are
+qualification counts. No served-token rate, reactive gain or existing metric
+layout is changed; model/table-byte accounting integration remains required.
+
 Original-cycle [multi graph selection](CUDA-QWEN-MULTI-GRAPH.md) charges pinned
 table staging and DEVICE slices in existing session admission totals. Decode
 does not increment prompt HC upmix/write-normalization selection counters.

@@ -1,5 +1,16 @@
 # DS4 / synapse-lie coordination
 
+## Shared read-ahead HOST checkpoint — 2026-10-05
+
+Only feature/dgx-spark changes. Six CTest executions and nine synthetic HOST
+comparisons against unchanged original bodies pass in Debug/Release/sanitizers.
+The local sandbox LeakSanitizer ptrace refusal retains exit8; the same sources
+pass with leak detection outside that sandbox. No remote connection, lease,
+GPU build/run, model hash/conversion, service activation, tuning, publication
+or .157/.161/DS4/MTP/vision action occurs. This checkpoint reserves no GPU;
+later actual-model integration must satisfy fresh dedicated `.158` admission.
+[Exact scope and receipt](READ-AHEAD.md).
+
 ## Selected multi C1 witness retired; dedicated lease released — 2026-10-05
 
 `native-qwen-multi-graph-model-r6`, capsule`a15a98ac0040ec92`, finishes0 under

@@ -1,5 +1,13 @@
 # Provenance and dependency boundaries
 
+The [shared keyed read-ahead owner](../docs/READ-AHEAD.md), its lifetime tests
+and diagnostics are independently authored first-party MIT C17/Python. The
+reference diagnostic executes unchanged ReadAhead/_key AST bodies from the
+recorded frozen TensorFold17c73e18 plus recipe4c0dea8e source; that attributed
+upstream source retains its own licenses/notices. Only synthetic table readers
+are substituted. No upstream source, numerical archive, production dependency
+or model pipeline is changed; HOST semantics do not qualify GPU performance.
+
 The current-cache model mapping, graph-owned pinned staging/DEVICE table
 admission, original-cycle session selection and async lifetime fixtures are
 independently authored MIT C17. They reuse the existing attributed generic
