@@ -129,6 +129,33 @@ static void pool(void) {
     }
     puts("Fixed I/O pool: 1/4/64 concurrency, drain/cancel, deterministic failure, reuse and partial creation/join: PASS");
 }
+static void notified(void) {
+    unsigned before=fds();lie_error e;lie_wake *wake=NULL;lie_wake_options wo={10,lie_wake_storage()};
+    assert(lie_wake_create(&wo,&wake,&e)==LIE_OK);
+    lie_io_options o={2,sizeof(request),SIZE_MAX,4};lie_io *slow=NULL,*direct=NULL;
+    assert(lie_io_create_notified(&o,NULL,&slow)==LIE_IO_INVALID && !slow);
+    fail_create_at=creates+3;fail_join_at=joins+2;
+    assert(lie_io_create_notified(&o,wake,&slow)==LIE_IO_FAILED && slow && lie_io_notice(slow)==wake);
+    fail_create_at=fail_join_at=0;assert(lie_io_close(&slow)==LIE_IO_OK && !slow);
+    assert(lie_io_create_notified(&o,wake,&slow)==LIE_IO_OK && lie_io_create_notified(&o,wake,&direct)==LIE_IO_OK);
+    gate g;gate_init(&g);request a={&g,1,LIE_OK},b={NULL,2,LIE_OK};lie_io_ticket ta,tb;
+    assert(lie_io_submit(slow,run,&a,sizeof(a),&ta)==LIE_IO_OK);gate_started(&g);
+    struct pollfd fd={lie_wake_fd(wake,LIE_WAKE_NOTICE),POLLIN,0};assert(poll(&fd,1,0)==0);
+    assert(lie_io_submit(direct,run,&b,sizeof(b),&tb)==LIE_IO_OK);lie_io_result out;lie_wake_events events;
+    for(;;) {
+        assert(lie_wake_drain(wake,&events,&e)==LIE_OK);
+        lie_io_status r=lie_io_take_ticket(direct,tb,&out);if(r==LIE_IO_OK)break;
+        assert(r==LIE_IO_WOULD_BLOCK);readable(fd.fd);
+    }
+    assert(snapshot(slow).running==1 && ((const request *)out.arguments)->value==102);
+    assert(lie_io_release(direct,tb)==LIE_IO_OK && lie_io_stop(direct)==LIE_IO_OK);
+    for(;;) { assert(lie_wake_drain(wake,&events,&e)==LIE_OK);if(snapshot(direct).worker_done)break;readable(fd.fd); }
+    assert(lie_io_close(&direct)==LIE_IO_OK && snapshot(slow).running==1);
+    gate_open(&g);out=take(slow);assert(lie_io_release(slow,ta)==LIE_IO_OK && lie_io_stop(slow)==LIE_IO_OK);
+    for(;;) { assert(lie_wake_drain(wake,&events,&e)==LIE_OK);if(snapshot(slow).worker_done)break;readable(fd.fd); }
+    assert(lie_io_close(&slow)==LIE_IO_OK);gate_close(&g);assert(lie_wake_close(&wake,&e)==LIE_OK && fds()==before);
+    puts("Shared I/O wake: direct progress beside blocked future, publication/retirement, partial rollback and producer lifetime: PASS");
+}
 int main(void) {
     unsigned before=fds();lie_io *q=NULL;lie_io_options o={2,sizeof(request),SIZE_MAX,0};size_t bytes=0;
     assert(lie_io_storage(&o,&bytes)==LIE_IO_OK);o.memory_budget_bytes=bytes-1;
@@ -195,5 +222,5 @@ int main(void) {
     assert(lie_io_cancel(q,tb)==LIE_IO_OK);ra=take(q);assert(ra.cancelled && ra.status==LIE_OK && ra.invoked);
     assert(lie_io_release(q,tb)==LIE_IO_OK && allocations==alloc && creates==spawn);
     assert(lie_io_stop(q)==LIE_IO_OK);done(q);assert(lie_io_take(q,&ra)==LIE_IO_CLOSED && lie_io_close(&q)==LIE_IO_OK);
-    pool();assert(fds()==before);puts("Bounded I/O queue, cancellation/loans, FIFO, reuse and six resource failures: PASS (CPU ONLY)");return 0;
+    pool();notified();assert(fds()==before);puts("Bounded I/O queue, cancellation/loans, FIFO, reuse and six resource failures: PASS (CPU ONLY)");return 0;
 }

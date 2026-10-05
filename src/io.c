@@ -32,6 +32,7 @@ struct lie_io {
     size_t bytes,stride,argument_bytes;
     uint32_t count;
     int fd;
+    lie_wake *notice;
     bool stopping,done,helpers_stop,worker_started,worker_joined,batching;
     uint32_t workers,helpers_created,helpers_joined,batch_count,batch_next,batch_busy,batch_failure;
     uint64_t batch_generation;
@@ -52,6 +53,7 @@ static void notify(lie_io *q) {
     uint64_t one=1;ssize_t n;
     do { n=write(q->fd,&one,sizeof(one)); } while(n<0 && errno==EINTR);
     if(n!=(ssize_t)sizeof(one) && !(n<0 && errno==EAGAIN))abort();
+    if(q->notice)lie_wake_signal(q->notice);
 }
 static slot *first(lie_io *q,state wanted,uint32_t *index) {
     slot *found=NULL;
@@ -138,13 +140,14 @@ lie_io_status lie_io_storage(const lie_io_options *o,size_t *out) {
     if(o->slots>(SIZE_MAX-sizeof(lie_io))/n)return LIE_IO_INVALID;
     *out=sizeof(lie_io)+(size_t)o->slots*n;return LIE_IO_OK;
 }
-lie_io_status lie_io_create(const lie_io_options *o,lie_io **out) {
+static lie_io_status create(const lie_io_options *o,lie_wake *notice,lie_io **out) {
     size_t bytes;
     if(!out || *out || lie_io_storage(o,&bytes)!=LIE_IO_OK)return LIE_IO_INVALID;
     if(bytes>o->memory_budget_bytes)return LIE_IO_WOULD_BLOCK;
     lie_io *q=calloc(1,bytes);if(!q)return LIE_IO_NOMEM;
     q->fd=-1;q->count=o->slots;q->argument_bytes=o->argument_bytes;q->stride=stride(o->argument_bytes);q->bytes=bytes;q->owner=pthread_self();
     q->workers=o->workers?o->workers:1;
+    q->notice=notice;
     for(uint32_t i=0;i<q->count;++i) {
         lie_io_task *t=&at(q,i)->task;atomic_init(&t->cancelled,false);t->queue=q;t->batch=(lie_io_batch){t,dispatch};
     }
@@ -185,6 +188,12 @@ work: pthread_cond_destroy(&q->work);
 mutex: pthread_mutex_destroy(&q->mutex);
 fail: free(q);return LIE_IO_NOMEM;
 }
+lie_io_status lie_io_create(const lie_io_options *o,lie_io **out) { return create(o,NULL,out); }
+lie_io_status lie_io_create_notified(const lie_io_options *o,lie_wake *notice,lie_io **out) {
+    if(!notice)return LIE_IO_INVALID;
+    return create(o,notice,out);
+}
+lie_wake *lie_io_notice(const lie_io *q) { return q?q->notice:NULL; }
 lie_io_status lie_io_submit(lie_io *q,lie_io_run run,const void *args,size_t n,lie_io_ticket *out) {
     if(!q || !run || !out || (n && !args) || n>q->argument_bytes)return LIE_IO_INVALID;
     if(!owner(q))return LIE_IO_WRONG_OWNER;

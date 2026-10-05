@@ -1,5 +1,35 @@
 # Isolated OpenAI reactive API increment
 
+## Model-wide PLE next-piece pipeline HOST-qualified — 2026-10-05
+
+The original-cycle CUDA bench now uses the shared C17 keyed-future core with
+model-wide per-table buffers/queues and actual next prompt pieces supplied by
+an additive generation capability. Exact predictive history derives from
+accepted raw history plus current input; prefetch precedes current staging.
+A common borrowed wake receives direct/future completion and worker retirement,
+and the outer reactor drains it before all interested generators. Existing
+execution ABI3, GPU stream/events, demand and accepted-state contracts remain.
+
+Seven focused CTests pass in GCC Debug, Clang Release and ASan/UBSan/LSan:
+21 executions.15 comparisons execute unchanged original HOST bodies:9 keyed
+read-ahead cases and6 actual current/next-piece forecasts. Synthetic sparse
+bytes match ordinary gathers; a blocked future allows current progress,
+while cancellation and deferred failed reads preserve position7/no output.
+Budget/pressure/consumer refusals and common notice/partial rollback controls
+pass. The fake CUDA boundary provides no model forward or numerical evidence.
+Preparation failures retain actual build2 for indentation, omitted calloc
+wrapper and an incorrect target name; corrected controls pass. Leak detection
+stays enabled outside the already diagnosed ptrace sandbox.
+
+Planning charges per-model raw/scratch/key storage, future queues and explicit
+worker stacks once, separately from direct workers and per-session pinned
+staging. Fixed native pools/shared direct helpers and the extra raw-to-pinned
+copy differ from the original and remain algorithm/memory acceptance gates.
+No remote action, GPU reservation/run or model-file mutation occurs.
+A fresh ARM64/SM121 build and actual-model comparison are next;
+whole-engine/batching/performance parity remains open. MTP/vision stay with
+their separate fork. [Contract and source-bound receipt](READ-AHEAD.md).
+
 ## Shared read-ahead ownership HOST-qualified — 2026-10-05
 
 New model/platform/client-independent MIT C17 owner provides exact byte-key

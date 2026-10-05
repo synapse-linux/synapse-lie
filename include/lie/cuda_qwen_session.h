@@ -6,6 +6,7 @@
 #include "lie/qwen_ple_io.h"
 #include "lie/cuda_sampling.h"
 #include "lie/cuda_qwen_cycle.h"
+#include "lie/qwen_ple_pipeline.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -40,6 +41,11 @@ lie_status lie_cuda_qwen_session_create(lie_cuda_qwen_weights *,lie_io *,const l
  * output publication/next forward. Old plan/create keep eager behavior. */
 lie_status lie_cuda_qwen_session_cycle_plan(const lie_qwen_model_weights *,const lie_cuda_qwen_session_options *,lie_cuda_qwen_session_sizes *,lie_error *);
 lie_status lie_cuda_qwen_session_cycle_create(lie_cuda_qwen_weights *,lie_io *,const lie_cuda_qwen_session_options *,lie_cuda_qwen_session **,lie_error *);
+/* Original cycle with model-wide next-piece PLE futures. Session omits gather
+ * scratch owned by the shared pipeline; includes current IDs/pinned staging.
+ * Pipeline/model/direct/wake are borrowed through checked session close. */
+lie_status lie_cuda_qwen_session_ahead_plan(const lie_qwen_model_weights *,const lie_cuda_qwen_session_options *,lie_cuda_qwen_session_sizes *,lie_error *);
+lie_status lie_cuda_qwen_session_ahead_create(lie_cuda_qwen_weights *,lie_io *,lie_qwen_ple_pipeline *,const lie_cuda_qwen_session_options *,lie_cuda_qwen_session **,lie_error *);
 /* Copies physical token IDs, derives/schedules every sparse PLE read, attaches
  * the graph. All admission/queue-capacity refusals precede mutation. No wait.
  * Modes DECODE/PREFILL return last-row vocabulary logits (AR). PREFILL_STATE
@@ -47,6 +53,12 @@ lie_status lie_cuda_qwen_session_cycle_create(lie_cuda_qwen_weights *,lie_io *,c
  * device completion/status validation and explicit whole-window resolution.
  * A failed submission may retain live I/O/GPU loans; close must retire them. */
 lie_status lie_cuda_qwen_session_begin(lie_cuda_qwen_session *,const int32_t *,uint32_t,uint32_t mode,lie_cuda_qwen_session_ticket *,lie_error *);
+/* Same whole-window state/graph contracts. next IDs are known prompt input,
+ * copied into exact predictive keys; never sampled/decode speculation. Calls
+ * next-piece read-ahead before current staging, deriving history from accepted
+ * raw history plus this piece. No wait, worker or accepted-history mutation. */
+lie_status lie_cuda_qwen_session_begin_next(lie_cuda_qwen_session *,const int32_t *,uint32_t,uint32_t mode,const int32_t *next,uint32_t next_rows,lie_cuda_qwen_session_ticket *,lie_error *);
+lie_status lie_cuda_qwen_session_admit(lie_cuda_qwen_session *,uint32_t next_piece,uint32_t *accepted,lie_error *);
 /* One bounded graph stage or completion transition. The shared reactor drains
  * lie_io_fd BEFORE advancing every interested session, then waits on I/O plus
  * completion FDs of WAIT_GPU sessions when none is RUNNABLE. This call never drains shared I/O

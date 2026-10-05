@@ -4,7 +4,19 @@ The additive [shared keyed read-ahead API](READ-AHEAD.md) uses opaque C17 owners
 exact byte keys, monotonic consumer tickets and caller-owned I/O lanes/readers.
 Six HOST CTests and nine unchanged-original comparisons qualify its lifetime
 and key behavior. It changes no existing execution/session/model public layout;
-the model prompt-window and readiness binding is still required.
+the separately qualified model prompt-window binding is additive.
+
+`lie_execution_prompt_window` ABI1 and `lie_generator_create_window` supply
+current and actual next physical prompt pieces while preserving execution ABI3
+and all existing public layouts. Provider context must match the execution;
+keys are copied before return, accepted0 grants no inference ticket or input
+loan. The common borrowed wake replaces the individual I/O FD during WAIT_IO.
+`lie_io_create_notified` publishes completion/exit to this wake as well as its
+own FD; wake lifetime includes partial creation and checked producer joins.
+Additive model-wide PLE pipeline and session/execution ahead constructors
+borrow the model/index/direct lane, retain future buffers and preserve explicit
+GPU/consumer retirement.21 focused HOST executions and15 original comparisons
+pass; source-bound ARM64/GPU/model qualification remains required.
 
 Additive `lie_cuda_qwen_graph_multi_sizes`, `multi_plan` and `multi_create`
 admit pinned HOST/separate DEVICE tables without changing existing public

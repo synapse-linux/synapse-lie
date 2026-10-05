@@ -3,6 +3,7 @@
 #define LIE_IO_H
 #include "lie/executor.h"
 #include "lie/io_batch.h"
+#include "lie/wake.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -48,6 +49,14 @@ lie_io_status lie_io_storage(const lie_io_options *,size_t *);
 /* On a failed rollback join, returns FAILED with a stopped handle in *out;
  * retain it and retry close. Other creation failures leave *out unchanged. */
 lie_io_status lie_io_create(const lie_io_options *,lie_io **);
+/* Additive shared reactor notice. After publishing READY or worker retirement,
+ * signal both the queue's own FD and this borrowed wake. The creator drains
+ * the shared wake BEFORE observing every interested queue/consumer. It must
+ * outlive every producer through checked queue close, including partial
+ * creation/failed joins. No notification on submission and no new thread.
+ * Options/state layouts and legacy create behavior are unchanged. */
+lie_io_status lie_io_create_notified(const lie_io_options *,lie_wake *,lie_io **);
+lie_wake *lie_io_notice(const lie_io *); /* borrowed, immutable through checked close */
 /* Creator-thread submission/consumption. Success pins one slot and its pointer
  * loans until release, including failed/cancelled outcomes. Admission never
  * waits for capacity or executes I/O inline; descriptor copying allocates nothing.

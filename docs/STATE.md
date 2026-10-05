@@ -4,8 +4,18 @@ The [shared read-ahead owner](READ-AHEAD.md) retains sparse row-read futures
 under their exact immutable key. Cache eligibility, running retirement and
 consumer loans are separate. Eviction never revokes work; release/close retain
 buffers through real completion and checked consumers. HOST qualification
-does not update KV state or accepted PLE/token history. Model-level predictive
-history and explicit commit/discard integration remain required.
+does not update KV state or accepted PLE/token history.
+
+The model-wide PLE pipeline now predicts exact next-piece IDs from accepted
+raw history plus current input through shared generation/session contracts.
+Prediction retains no caller token pointer and publishes no accepted state.
+Future keys, cache eligibility, current consumer loans and GPU pinned staging
+have separate lifetimes; borrowed model/index/direct queue/common wake remain
+live through checked pipeline retirement. Successful commit alone advances
+accepted history. Controlled HOST cancellation and deferred reader failure
+preserve position7 with no output; actual GPU fault/state qualification remains
+open for this new source. Pools, raw-to-pinned copy and broader memory/batching
+alignment are still explicit algorithm acceptance gates.
 
 The original-cycle [multi graph](CUDA-QWEN-MULTI-GRAPH.md) freezes row/cache
 descriptors and pinned table prefixes from current state loans at each decode

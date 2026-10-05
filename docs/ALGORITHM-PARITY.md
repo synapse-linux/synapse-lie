@@ -7,10 +7,14 @@ The model-independent [C17 keyed future owner](READ-AHEAD.md) now reproduces
 the frozen original's depth2 duplicate/eviction/pop-once rules and independent
 future/direct progress in HOST controls. Nine unchanged-original comparisons
 and six Debug/Release/ASanUBSanLSan CTests pass. This is a necessary shared
-ownership component; the actual model still submits current-window reads.
-Shared per-table binding, next-piece history/ID prediction, lane/thread/buffer
-planning and session/generation readiness must be wired and GPU-qualified
-before the PLE pipeline or whole-engine algorithm gate can close.
+ownership component. The original-cycle bench now binds model-wide per-table
+futures, actual next prompt pieces, predictive history and common readiness.
+21 focused HOST executions and15 original comparisons qualify this wiring.
+A fresh source-bound ARM64/GPU/model witness is required. Fixed per-table
+future pools/shared direct helpers differ from original lazy gather/future
+pools; completed raw data is additionally copied into current pinned staging.
+Those thread/copy/storage differences, broader batching and memory alignment
+must be closed before the PLE or whole-engine algorithm gate can close.
 
 ## Original multi model graph C1 numerical/dispatch witness qualified
 

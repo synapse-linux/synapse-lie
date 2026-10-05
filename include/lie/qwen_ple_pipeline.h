@@ -1,0 +1,58 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_QWEN_PLE_PIPELINE_H
+#define LIE_QWEN_PLE_PIPELINE_H
+#include "lie/qwen_model_weights.h"
+#include "lie/read_ahead.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+typedef struct lie_qwen_ple_pipeline lie_qwen_ple_pipeline;
+typedef struct { uint32_t max_rows,slots,gather_workers;uint64_t host_budget_bytes; } lie_qwen_ple_pipeline_options;
+typedef struct {
+    uint64_t own_host_bytes,queue_bytes,worker_stack_bytes,total_bytes;
+    uint32_t tables,background_workers;
+} lie_qwen_ple_pipeline_sizes;
+typedef struct {
+    const lie_qwen_ple_pipeline *owner;uint32_t ordinal;
+    lie_read_ahead_ticket read;
+} lie_qwen_ple_pipeline_ticket;
+typedef struct {
+    uint32_t ready,cancelled;lie_status status;lie_error error;
+    const void *data;size_t bytes;lie_affine4_gather_stats stats;
+} lie_qwen_ple_pipeline_result;
+typedef struct {
+    uint32_t borrowers,cached,pending,ready,consumers,retiring,stopping;
+    uint64_t submitted,hits,misses,duplicates,evicted,source_bytes,staged_bytes;
+} lie_qwen_ple_pipeline_state;
+/* Model-wide sparse table futures, never per HTTP request. Metadata-only plan;
+ * no payload/hash, GPU or worker. Includes raw result/scratch/key pools, one
+ * fixed future queue per PLE table and their explicit 512 KiB worker stacks.
+ * Excludes borrowed model/index, direct queue, shared wake and OS overhead. */
+lie_status lie_qwen_ple_pipeline_plan(const lie_qwen_model_weights *,const lie_qwen_ple_pipeline_options *,lie_qwen_ple_pipeline_sizes *,lie_error *);
+/* Every queue in the inference group, including direct, must notify wake.
+ * Model/index/direct/wake outlive checked pipeline close. Partial failure may
+ * retain a handle with live producers; close preserves it until they retire. */
+lie_status lie_qwen_ple_pipeline_create(const lie_qwen_model_weights *,lie_io *direct,lie_wake *,const lie_qwen_ple_pipeline_options *,lie_qwen_ple_pipeline **,lie_error *);
+lie_status lie_qwen_ple_pipeline_pin(lie_qwen_ple_pipeline *,const lie_qwen_model_weights *,lie_io *,uint32_t max_rows,lie_error *);
+lie_status lie_qwen_ple_pipeline_unpin(lie_qwen_ple_pipeline *,lie_error *);
+lie_wake *lie_qwen_ple_pipeline_wake(const lie_qwen_ple_pipeline *);
+/* Conservative whole-window preflight: room for one current read/table plus
+ * one optional next-piece read. accepted0 changes no inference state/loan.
+ * Detached completed work may be collected. Creator serialization keeps this
+ * admission stable until the immediately following window submissions. */
+lie_status lie_qwen_ple_pipeline_admit(lie_qwen_ple_pipeline *,uint32_t next_piece,uint32_t *accepted,lie_error *);
+lie_status lie_qwen_ple_pipeline_prefetch(lie_qwen_ple_pipeline *,uint32_t ordinal,const uint64_t *,uint32_t count,uint32_t *accepted,lie_error *);
+lie_status lie_qwen_ple_pipeline_gather(lie_qwen_ple_pipeline *,uint32_t ordinal,const uint64_t *,uint32_t count,lie_qwen_ple_pipeline_ticket *,uint32_t *accepted,lie_error *);
+lie_status lie_qwen_ple_pipeline_observe(lie_qwen_ple_pipeline *,lie_qwen_ple_pipeline_ticket,lie_qwen_ple_pipeline_result *,lie_error *);
+lie_status lie_qwen_ple_pipeline_release(lie_qwen_ple_pipeline *,lie_qwen_ple_pipeline_ticket,lie_error *);
+lie_status lie_qwen_ple_pipeline_cancel(lie_qwen_ple_pipeline *,lie_qwen_ple_pipeline_ticket,lie_error *);
+lie_status lie_qwen_ple_pipeline_snapshot(lie_qwen_ple_pipeline *,lie_qwen_ple_pipeline_state *,lie_error *);
+/* Refuses borrowers before mutation. Then removes future eligibility, cancels
+ * and retires only owned reads/queues. Returns INVALID while actual I/O runs;
+ * caller waits on shared wake, drains it, and retries. Never closes direct,
+ * wake, model/index or an external buffer. No blocking read/join of live work. */
+lie_status lie_qwen_ple_pipeline_close(lie_qwen_ple_pipeline **,lie_error *);
+#ifdef __cplusplus
+}
+#endif
+#endif

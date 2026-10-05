@@ -4,7 +4,24 @@ The [shared read-ahead snapshot](READ-AHEAD.md) reports planned storage/key
 bounds, cached/pending/ready/consumer/retiring counts and submission/hit/miss/
 duplicate/eviction totals. Six HOST CTests and nine original comparisons are
 qualification counts. No served-token rate, reactive gain or existing metric
-layout is changed; model/table-byte accounting integration remains required.
+layout is changed.
+
+Original-cycle bench planning now reports `ple_flow`, `future_io_queues`,
+`future_io_workers`, `future_io_worker_stack_bytes`, `future_host_bytes` and
+`future_queue_bytes`. Future counts exclude the separately reported direct
+`io_workers`. Total explicit I/O workers are W×(T+1) for T model tables and W
+configured gather workers; the single inference owner remains separate.
+Pipeline buffers/queues/stacks are charged once per model, with existing
+per-session pinned current staging and IDs still charged per session.
+
+The additive `ple_read_ahead` event records model-wide submission/reuse/eviction
+and physical reader source/staged bytes. A reused future increments a session's
+consumed-byte total without another physical read. Physical totals include
+successful detached/unused forecasts and may therefore differ from useful
+session work; the event is a snapshot before pipeline shutdown, not an audit
+of all later retirement work.21 focused HOST executions and15 original
+comparisons qualify flow/lifetimes only. Fixed pool structure, extra raw copy,
+full memory parity and GPU throughput remain unqualified.
 
 Original-cycle [multi graph selection](CUDA-QWEN-MULTI-GRAPH.md) charges pinned
 table staging and DEVICE slices in existing session admission totals. Decode

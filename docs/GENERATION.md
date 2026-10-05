@@ -15,6 +15,17 @@ and the production client/provider binding remain required.
 
 ## Ownership and execution
 
+The additive `lie_execution_prompt_window` ABI1 supplies the actual next
+physical prompt piece through `lie_generator_create_window`; final prompt and
+decode supply an empty next piece. The copied capability must refer to the
+same execution context and a borrowed common I/O wake. Its provider copies
+immutable keys before return and preserves existing credit/ticket/acceptance
+semantics. `lie_generator_read_wake` exposes the common notice; WAIT_IO uses
+that FD. Drain each distinct common wake before advancing all interested
+generators. Legacy providers retain their existing individual shared-queue FD.
+The original-cycle Qwen bench uses this binding for model-wide PLE forecasts.
+[HOST scope and remaining GPU/dataflow gates](READ-AHEAD.md).
+
 `lie_execution` ABI 3 is an internal asynchronous contract, separate from
 executor ABI 2's completed-call guarantee. Its copied descriptor borrows one
 context and optional shared I/O queue. All callbacks and generator operations

@@ -61,15 +61,22 @@ lie_status lie_cuda_qwen_state_release(lie_cuda_qwen_state *s,lie_error *e) { (v
 lie_status lie_cuda_qwen_state_begin(lie_cuda_qwen_state *s,const int32_t *ids,uint32_t rows,lie_cuda_qwen_state_ticket *t,lie_error *e) { (void)e;if(reject(BEGIN))return LIE_BACKEND_FAILED;assert(s->status.phase==LIE_QWEN_STATE_IDLE && !s->status.holds);memcpy(s->tokens,ids,rows*4);s->status.phase=LIE_QWEN_STATE_ACTIVE;s->status.rows=rows;s->status.cancelled=0;++s->status.generation;*t=(lie_cuda_qwen_state_ticket){s,s->status.generation};return LIE_OK; }
 lie_status lie_cuda_qwen_state_cancel(lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,lie_error *e) { (void)t;(void)e;s->status.cancelled=1;return LIE_OK; }
 lie_status lie_cuda_qwen_state_seal(lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,lie_cuda_span status,lie_error *e) { (void)t;(void)e;s->status.phase=LIE_QWEN_STATE_SEALED;s->done=0;if(!status.data)s->status.cancelled=1;return LIE_OK; }
+/* Raw accepted history only, matching the real state owner; no model math. */
+static void accept_history(lie_cuda_qwen_state *s) {
+    if(!s->c.ple_count)return;
+    uint32_t n=s->c.ngram_size-1;int32_t next[7];
+    for(uint32_t i=0;i<n;++i) { uint32_t at=s->status.rows+i;next[i]=at<n?s->history[at]:s->tokens[at-n]; }
+    memcpy(s->history,next,n*4);
+}
 lie_status lie_cuda_qwen_state_poll(lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,uint32_t *done,lie_error *e) {
     (void)t;(void)e;*done=s->done;if(!*done)return LIE_OK;
-    if(s->status.phase==LIE_QWEN_STATE_COMMITTING){s->status.position+=s->status.rows;s->status.current^=1;s->status.rows=0;s->status.phase=LIE_QWEN_STATE_IDLE;}
+    if(s->status.phase==LIE_QWEN_STATE_COMMITTING){accept_history(s);s->status.position+=s->status.rows;s->status.current^=1;s->status.rows=0;s->status.phase=LIE_QWEN_STATE_IDLE;}
     else s->status.phase=LIE_QWEN_STATE_READY;
     return LIE_OK;
 }
 lie_status lie_cuda_qwen_state_resolve(lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,uint32_t a,lie_error *e) {
     (void)t;(void)e;if(reject(RESOLVE))return LIE_BACKEND_FAILED;assert(s->status.phase==LIE_QWEN_STATE_READY && !s->status.holds);
-    if(a){assert(!s->status.cancelled);if(s->original && !s->mode){s->status.phase=LIE_QWEN_STATE_COMMITTING;s->done=0;return LIE_OK;}s->status.position+=s->status.rows;s->status.current^=1;}
+    if(a){assert(!s->status.cancelled);if(s->original && !s->mode){s->status.phase=LIE_QWEN_STATE_COMMITTING;s->done=0;return LIE_OK;}accept_history(s);s->status.position+=s->status.rows;s->status.current^=1;}
     s->status.rows=0;s->status.phase=LIE_QWEN_STATE_IDLE;return LIE_OK;
 }
 lie_status lie_cuda_qwen_state_close(lie_cuda_qwen_state **s,lie_error *e) { (void)e;if(!*s)return LIE_OK;if(reject(SCLOSE))return LIE_BACKEND_FAILED;assert(!(*s)->status.holds && (*s)->status.phase==LIE_QWEN_STATE_IDLE);destroy(*s);*s=NULL;return LIE_OK; }

@@ -50,6 +50,19 @@ typedef struct {
      * Numerical sampling completes inside the same device readiness boundary. */
     lie_status (*sampling)(void *,const lie_sampling *,uint32_t *selected,lie_error *);
 } lie_execution;
+#define LIE_EXECUTION_PROMPT_WINDOW_ABI 1u
+/* Additive prompt-piece capability; existing execution ABI3/layout is intact.
+ * Copied descriptor/context/wake outlive the generator. next is the actual
+ * following physical prompt piece, bounded by max_rows; empty for final prompt
+ * and decode. Provider copies any IDs/keys before returning. accepted0 grants
+ * no inference ticket, state mutation or caller-buffer loan. Validated shared
+ * read-ahead work may already exist under owned immutable keys. Every I/O lane
+ * used by this provider publishes completion/exit to this shared wake. */
+typedef struct {
+    uint32_t abi_version,struct_bytes;void *context;lie_wake *read_wake;
+    lie_status (*begin)(void *,const int32_t *,uint32_t rows,uint32_t mode,
+                        const int32_t *next,uint32_t next_rows,uint64_t *,uint32_t *accepted,lie_error *);
+} lie_execution_prompt_window;
 #define LIE_GENERATION_STOP_IDS 16u
 typedef struct {
     lie_sampling sampling;
@@ -73,6 +86,10 @@ typedef struct {
  * and idle zero-position execution. Flow frame capacity must fit the token type.
  * Failure before success leaves flow/model untouched. No worker thread created. */
 lie_status lie_generator_create(const lie_execution *,const int32_t *,uint32_t,const lie_generator_options *,lie_flow *,lie_generator **,lie_error *);
+/* Same copied prompt and generation/credit/commit semantics, with an optional
+ * separately validated current+next-piece provider. No new thread or callback
+ * at creation. Provider context must match the exact execution context. */
+lie_status lie_generator_create_window(const lie_execution *,const lie_execution_prompt_window *,const int32_t *,uint32_t,const lie_generator_options *,lie_flow *,lie_generator **,lie_error *);
 /* One bounded dispatch/completion/postprocessing transition. Drains this flow's
  * WORK_READY notice only. Shared reactor drains each distinct lie_io BEFORE
  * advancing all interested generators. Output consumer owns OUTPUT_READY drain.
@@ -80,6 +97,10 @@ lie_status lie_generator_create(const lie_execution *,const int32_t *,uint32_t,c
 lie_status lie_generator_advance(lie_generator *,lie_error *);
 lie_status lie_generator_snapshot(lie_generator *,lie_generator_state *,lie_error *);
 lie_io *lie_generator_io(const lie_generator *);
+/* Borrowed common notice; drain each distinct wake BEFORE advancing all its
+ * generators. Legacy provider returns NULL. fd(kind3) selects this wake while
+ * WAIT_IO when the capability is present; existing shared I/O remains borrowed. */
+lie_wake *lie_generator_read_wake(const lie_generator *);
 /* kind0 flow WORK_READY (always), kind1/2 device FDs only while WAIT_DEVICE;
  * kind3 shared I/O FD only while WAIT_IO. Never close/write a borrowed FD. */
 int lie_generator_fd(const lie_generator *,unsigned);

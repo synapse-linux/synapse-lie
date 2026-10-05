@@ -1,5 +1,17 @@
 # DS4 / synapse-lie coordination
 
+## Model-wide PLE pipeline HOST checkpoint — 2026-10-05
+
+Only feature/dgx-spark source, local builds/evidence and documentation change.
+21 focused Debug/Release/sanitizer controls and15 unchanged-original HOST
+comparisons pass. ASan/UBSan/LeakSanitizer retain leak detection outside the
+previously unsupported local ptrace sandbox. Preparation failures and command
+exits remain retained. No remote connection/build, GPU lease/run, heavyweight
+model hash/conversion, service activation, tuning, publication or
+.157/.161/DS4/MTP/vision action occurs. The earlier model lease remains released;
+the next source-bound ARM64/SM121/model witness requires fresh dedicated `.158`
+admission. [Exact scope and receipt](READ-AHEAD.md).
+
 ## Shared read-ahead HOST checkpoint — 2026-10-05
 
 Only feature/dgx-spark changes. Six CTest executions and nine synthetic HOST

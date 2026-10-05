@@ -5,8 +5,13 @@ and diagnostics are independently authored first-party MIT C17/Python. The
 reference diagnostic executes unchanged ReadAhead/_key AST bodies from the
 recorded frozen TensorFold17c73e18 plus recipe4c0dea8e source; that attributed
 upstream source retains its own licenses/notices. Only synthetic table readers
-are substituted. No upstream source, numerical archive, production dependency
-or model pipeline is changed; HOST semantics do not qualify GPU performance.
+are substituted. Frozen upstream source, numerical archives and production
+dependencies remain unchanged. The new model-wide PLE pipeline, common I/O notice and additive
+prompt-window/session/generator binding are independently authored MIT C17.
+The forecast diagnostic additionally executes unchanged `multi._read_ahead`
+with its external I/O call recorded. Synthetic sparse bytes and fake device
+ownership controls qualify HOST behavior only; actual-model GPU/performance,
+fixed-pool structure and extra raw-to-pinned copying remain separate gates.
 
 The current-cache model mapping, graph-owned pinned staging/DEVICE table
 admission, original-cycle session selection and async lifetime fixtures are

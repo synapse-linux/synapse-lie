@@ -9,6 +9,16 @@ model numerics, retry failed reads, allocate during submission or manage a cache
 
 ## Ownership and demand
 
+`lie_io_create_notified` additionally borrows a common `lie_wake`. After
+publishing READY or worker retirement it signals both the queue's FD and the
+common notice, with no submission notice or notification thread. The reactor
+drains the common wake before inspecting every interested queue/consumer;
+individual consumers never drain it. `lie_io_notice` returns this immutable
+borrow. The wake must outlive checked queue close, including partially created
+helpers whose rollback join failed. Two-queue HOST controls prove direct
+progress beside a blocked future, completion/exit notices and failed rollback.
+Existing options/state layouts and legacy create behavior remain intact.
+
 Creation admits 1..256 slots and up to 4096 descriptor bytes per slot against an
 explicit requested-heap budget. It allocates one block before starting the worker.
 Each worker requests a 512 KiB stack. `workers=0` or `1` selects one worker;

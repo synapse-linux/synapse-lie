@@ -3,8 +3,10 @@
 
 The C17 core now owns exact-key futures independently of model, GPU backend,
 HTTP and clients. This is the shared ownership layer needed for the original
-TensorFold PLE pipeline. It is HOST-qualified; the selected model session does
-not yet use it. The earlier C1 model witness remains separate evidence.
+TensorFold PLE pipeline. The original-cycle bench now binds model-wide PLE
+tables, next-piece prediction and shared readiness to it. That integration is
+HOST-qualified; a fresh actual-model GPU witness remains required. The earlier
+C1 model witness qualifies its preceding source and remains separate evidence.
 
 ## Original algorithm
 
@@ -91,10 +93,10 @@ python3 -B tools/run-read-ahead-host.py --san --output evidence/read-ahead-san-f
 
 [Source-bound HOST receipt](benchmarks/2026-10-05/read-ahead/host-qualified.json),
 SHA256`238da18b690d3b6cf36d7aad98b3da397f8357464e746c15b81a4878e3f7f274`,
-retains all current source hashes, nine exact original comparisons, actual
+retains its checkpoint source hashes, nine exact original comparisons, actual
 command exits, the sanitizer failure and31 raw log/metadata hashes.
 
-## Model integration gate
+## Model-wide pipeline integration
 
 Original `multi._read_ahead` predicts the next prompt piece from the accepted
 raw PLE history concatenated with the current piece, taking the last ngram-1
@@ -102,12 +104,63 @@ tokens. `forward.read_ahead` computes every eligible layer's exact IDs and
 submits before current staging/compute. Original PLE futures belong to their
 model tables, rather than to one HTTP request or one session.
 
-The remaining integration must bind shared per-table readers/buffers and
-future/direct lanes, plan their real thread/storage budgets, provide current
-and next physical prompt pieces through shared generation/session contracts,
-derive exact predictive history including EOS and observe both readiness
-sources. It must preserve speculative/discard/failure ownership without
-publishing history early. The current source creates a shared building block;
-it does not yet establish that complete inference flow, a GPU speedup or
-whole-engine algorithm/memory/batching/performance parity. A new source-bound
-ARM64/SM121 build and original actual-model witness are required after wiring.
+`lie_qwen_ple_pipeline` owns sparse result/scratch pools and one future queue
+per PLE table. It borrows the model/index, direct queue and common wake. Exact
+keys and raw results persist across sessions and resident bench trials, subject
+to the original depth2 eligibility policy. Session pinning and outstanding
+consumer tickets refuse close before mutation; actual I/O retirement precedes
+queue/buffer destruction. There is no eager loading of the n-gram tables.
+
+The additive prompt-window capability supplies the actual following physical
+prompt piece from the shared generator. Before current staging/compute, the
+session derives its future history from accepted history plus current input,
+computes existing per-layer IDs, and submits immutable copied keys. Ordinary
+misses use the independent direct lane. Forecasting publishes no token/KV/PLE
+history. Only the existing acceptance frontier updates that state; final
+prompt and decode have no forecast piece. Cancellation retires current loans;
+model-wide unused futures remain eligible until consumed, evicted or stopped.
+
+Every direct/future queue publishes READY and worker retirement to a borrowed
+common `lie_wake`. The outer reactor drains it before advancing all interested
+generators. Individual consumers never drain it. WAIT_IO selects that FD, so
+completion on either lane wakes the shared inference flow without a new
+notification thread, periodic polling or an HTTP dependency.
+
+For T PLE tables and W configured gather workers, the pipeline creates T future
+queues with T×W explicit I/O workers, plus the existing W-worker direct queue.
+Each worker has a planned 512 KiB stack. The model owner plans raw/scratch/key
+storage and queue/stack bytes once; sessions charge their own pinned staging
+and IDs while omitting duplicate gather scratch. Native fixed pools and shared
+direct helpers differ from the original's lazy per-table gather pools plus
+one future worker. This distinction and physical memory remain acceptance
+gates. The native transfer currently copies a completed raw result into owned
+session pinned staging; that extra copy and overlapping storage require review
+before any one-to-one memory/dataflow or performance claim.
+
+`--gdn-flow original` now selects this candidate in the CUDA bench. Plan JSON
+reports `ple_flow`, future queue/worker counts, stacks, queue bytes and owned
+HOST bytes. Shared physical source/staged bytes and reuse counters appear in
+`ple_read_ahead`; these differ from per-session consumed-byte totals.
+
+Seven focused CTests pass in each GCC Debug, Clang Release and GCC
+ASan/UBSan/LeakSanitizer configuration:21 executions. Nine unchanged-original
+ReadAhead/key comparisons and six exact `_read_ahead` method comparisons pass.
+The latter compare actual generator current/next pieces and predictive history,
+including EOS and the short final piece. Synthetic sparse table bytes match
+an independent ordinary gather. A controlled future gate proves current
+progress while the next read remains blocked; cancellation and a deferred
+failed read preserve position7 and publish no output. Budget/physical pressure,
+consumer pinning, shared wake publication/retirement and failed rollback are
+also controlled. The device boundary is a lifetime stub, never CPU forward.
+
+```sh
+python3 -B tools/run-ple-pipeline-host.py --output evidence/ple-pipeline-host-fresh
+python3 -B tools/run-ple-pipeline-host.py --san --output evidence/ple-pipeline-san-fresh
+```
+
+[Source-bound pipeline HOST receipt](benchmarks/2026-10-05/read-ahead/pipeline-host-qualified.json)
+preserves command exits, preparation failures, exact original comparisons and
+raw/source hashes. Leak detection remains enabled outside the previously
+unsupported ptrace sandbox. No remote connection/build or GPU run occurs.
+A fresh source-bound ARM64/SM121 build and original actual-model witness are
+next. Whole-engine algorithm/memory/batching/performance parity remains open.

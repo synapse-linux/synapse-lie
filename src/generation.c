@@ -9,6 +9,7 @@ struct lie_generator {
     lie_generator_state state;lie_sampler *sampler;lie_flow *flow;int32_t *prompt;
     lie_flow_reservation reservation;uint64_t ticket;uint32_t rows,prefill,cancelled,draining,device_sampling,committing;
     int32_t resolved_token;
+    lie_execution_prompt_window window;
 };
 static lie_status fail(lie_error *e,lie_status r,const char *s) { if(e)snprintf(e->message,sizeof(e->message),"%s",s);return r; }
 static lie_status owner(lie_generator *g,lie_error *e) { if(!g)return fail(e,LIE_INVALID,"Missing generator");return pthread_equal(g->owner,pthread_self())?LIE_OK:fail(e,LIE_WRONG_OWNER,"Generator belongs to another thread"); }
@@ -56,6 +57,12 @@ lie_status lie_generator_create(const lie_execution *x,const int32_t *ids,uint32
     }
     g->owner=pthread_self();g->execution=*x;g->options=*o;g->flow=flow;g->prompt=(int32_t*)(g+1);memcpy(g->prompt,ids,(size_t)n*sizeof(*ids));
     g->state=(lie_generator_state){.phase=LIE_GENERATOR_WAIT_CREDIT,.prompt_tokens=n,.pending_token=-1};*out=g;return LIE_OK;
+}
+lie_status lie_generator_create_window(const lie_execution *x,const lie_execution_prompt_window *w,const int32_t *ids,uint32_t n,const lie_generator_options *o,lie_flow *flow,lie_generator **out,lie_error *e) {
+    if(!x || !w || w->abi_version!=LIE_EXECUTION_PROMPT_WINDOW_ABI || w->struct_bytes!=sizeof(*w) || w->context!=x->context || !w->begin || !w->read_wake)
+        return fail(e,LIE_INVALID,"Invalid generation prompt-window provider");
+    lie_status r=lie_generator_create(x,ids,n,o,flow,out,e);if(r==LIE_OK)(*out)->window=*w;
+    return r;
 }
 static lie_status accepted(lie_generator *g,const lie_execution_state *s,lie_error *e) {
     if(s->phase!=LIE_EXECUTION_IDLE || s->rows || s->ticket!=g->ticket || s->position!=(uint64_t)g->state.position+g->rows)
@@ -157,17 +164,24 @@ lie_status lie_generator_advance(lie_generator *g,lie_error *e) {
     const int32_t *ids=g->prefill?g->prompt+g->state.prefilled:&g->state.pending_token;
     uint32_t mode=g->prefill?LIE_EXECUTION_PREFILL:LIE_EXECUTION_DECODE;
     if(g->prefill && !g->options.keep_prefill_logits && g->state.prefilled+g->rows<g->state.prompt_tokens)mode=LIE_EXECUTION_PREFILL_STATE;
-    uint32_t accepted=0;uint64_t ticket=0;r=x->begin(x->context,ids,g->rows,mode,&ticket,&accepted,e);if(r!=LIE_OK)return broken(g,r,e,NULL);
+    uint32_t accepted=0;uint64_t ticket=0;
+    if(g->window.begin) {
+        uint32_t at=g->state.prefilled+g->rows;
+        uint32_t next=g->prefill?g->state.prompt_tokens-at:0;if(next>x->max_rows)next=x->max_rows;
+        r=g->window.begin(x->context,ids,g->rows,mode,next?g->prompt+at:NULL,next,&ticket,&accepted,e);
+    } else r=x->begin(x->context,ids,g->rows,mode,&ticket,&accepted,e);
+    if(r!=LIE_OK)return broken(g,r,e,NULL);
     if(!accepted) { if(!x->io)return broken(g,LIE_BACKEND_FAILED,e,"Generation retry has no I/O notifier");g->state.phase=LIE_GENERATOR_WAIT_IO;return LIE_OK; }
     if(accepted!=1 || !ticket || ticket<=g->ticket)return broken(g,LIE_BACKEND_FAILED,e,"Invalid generation submission ticket");
     g->ticket=ticket;g->cancelled=0;g->state.active=1;g->state.phase=LIE_GENERATOR_RUNNABLE;return LIE_OK;
 }
 lie_status lie_generator_snapshot(lie_generator *g,lie_generator_state *out,lie_error *e) { lie_status r=owner(g,e);if(r!=LIE_OK)return r;if(!out)return fail(e,LIE_INVALID,"Missing generator snapshot");*out=g->state;return LIE_OK; }
 lie_io *lie_generator_io(const lie_generator *g) { return g?g->execution.io:NULL; }
+lie_wake *lie_generator_read_wake(const lie_generator *g) { return g?g->window.read_wake:NULL; }
 int lie_generator_fd(const lie_generator *g,unsigned kind) {
     if(!g)return -1;
     if(kind==0)return lie_flow_fd(g->flow,LIE_FLOW_WORK_READY);
-    if(kind==3)return g->state.phase==LIE_GENERATOR_WAIT_IO?lie_io_fd(g->execution.io):-1;
+    if(kind==3)return g->state.phase==LIE_GENERATOR_WAIT_IO?(g->window.read_wake?lie_wake_fd(g->window.read_wake,LIE_WAKE_NOTICE):lie_io_fd(g->execution.io)):-1;
     return (kind==1 || kind==2) && g->state.phase==LIE_GENERATOR_WAIT_DEVICE?g->execution.fd(g->execution.context,kind-1):-1;
 }
 lie_status lie_generator_close(lie_generator **handle,lie_error *e) {
