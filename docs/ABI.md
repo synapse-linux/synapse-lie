@@ -1,5 +1,13 @@
 # Experimental transitional execution ABI 2
 
+The additive [original multi IO/round/tables ABI1](DGX-GDN-MULTI.md) keeps raw
+CUDA spans/opaque streams in numerical contracts and real immutable HOST spans
+in metadata contracts. Complete front/tree/back descriptors are validated before
+first submission. Table packing and accepted-prefix calculation preserve outputs
+on refusal and never publish scratch parity. They change no existing executor/
+generation/state/metrics layout and are not wired into the current model owner.
+SM121 compilation passes; numerical and completion-bound publication gates remain.
+
 The [complete original prefill restoration](DGX-GDN-PREFILL.md) changes only the
 selected numerical body, preserving existing GDN ABI1 raw spans/F32 QK launch
 and all executor/generation/state layouts. Complete original BF16 templates

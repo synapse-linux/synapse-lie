@@ -1,5 +1,17 @@
 # Provenance and dependency boundaries
 
+The [original GDN multi preparation](../docs/DGX-GDN-MULTI.md) imports the whole
+`qwen4_exp/cuda/gdn_io.cu` numerical namespace and translates `gdn_multi.py`
+`Tables`/`keep` at17c73e189f5e6a5304cda7ea37f086f9c49b4788. Its numerical CUDA
+body and host packing carry `MIT AND Apache-2.0`, preserving the unchanged
+upstream LICENSE/NOTICE; checked C17 contracts, wrappers, orchestration and
+fixtures are MIT. The source checker reconstructs every original numerical
+byte after guard removal. The comparator runs unchanged pinned original host
+ASTs using existing NumPy only at the test boundary, with no Torch/CUDA/model
+forward. These do not introduce a Python/NumPy production dependency or select
+the preparation in the actual model owner. Private SM121 compilation and
+ARM64 host fixtures pass; new numerical GPU/model gates remain open.
+
 The [host tree planner](../docs/DGX-TREE-PLAN.md) translates `_order_slots`,
 `schedule` and `plan_host` from the unchanged v0.6.1
 `src/tensorfold/cuda/kernels/gdn.py` at

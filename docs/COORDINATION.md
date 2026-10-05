@@ -1,5 +1,22 @@
 # DS4 / synapse-lie coordination
 
+## Original GDN multi IO private build retired; numerical/owner gates open — 2026-10-05
+
+Dedicated `.158` capsulecbd628562405cd9b freshly acquires unchanged persistent
+lease device66306/inode35395086 for native-gdn-io-build-r1. Complete original
+front/back SM121 compilation/linking and ARM64 ordinary/ASan-UBSan-LSan C17
+round/tables fixtures finish five arms/controller0. Nine new private artifacts
+are bound; the qualified original tree library is reused with an identical ABI
+header. All12 candidate/849 original/437 preceding/441 current source files and
+18 retained artifacts remain unchanged. Reference STOP/full configuration and
+GPU-free postflight pass. Terminal status finds supervisor3539946 absent and
+all arms0;23 metadata/log records verify locally. The persistent lease is
+released, never replaced. No GPU numerical/model forward, model payload/hash/
+conversion, dependency install, tuning, foreign signal, .157/DS4 action,
+reference restart, model/service selection or publication occurs.
+Original full-model pending ownership and fresh numerical/capture/sanitizer
+qualification remain open. [Source-bound preparation](DGX-GDN-MULTI.md).
+
 ## Selected original prefill/128K campaigns retired; GPU/lease free — 2026-10-05
 
 Dedicated .158 campaign native-gdn-prefill-restore-r1/capsule1c4d8732a97940f1

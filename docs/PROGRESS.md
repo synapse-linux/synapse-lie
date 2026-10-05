@@ -1,5 +1,26 @@
 # Isolated OpenAI reactive API increment
 
+## Complete original GDN multi IO, C17 round and host packing — 2026-10-05
+
+The complete pinned front/back numerical namespace is imported unchanged apart
+from immutable early guards. C17 composition submits front → original tree
+(preceding accepted pending fold/current window) → back, checking every stage
+and cross-stage loan before first submission. Original host SID/WIN/chain/pending/
+pointer packing and `keep` accepted prefixes are translated with refusal-safe
+output contracts; no scratch parity is published by these metadata functions.
+
+All nine focused CTests pass in GCC Debug, Clang Release and ASan/UBSan. Round
+fixtures cover32 geometries/48 refusals, table fixtures46 refusals; twelve source
+corruptions are rejected. Unchanged original AST functions match all506 host
+cases/1,989,350 fields/8,167,632 bytes per GCC/Clang control. Strict C17/public
+C++17 syntax pass; local LSan remains disabled for the editing environment.
+The dedicated private SM121/ARM64 build completes five arms/controller0 under
+the unchanged lease, preserving all preceding/current sources/artifacts and
+reference STOP/configuration; supervisor3539946 is absent and23 metadata/log
+files verify locally. No numerical GPU execution occurs. Actual pending owner/
+model integration, final original pending state and full execution/performance
+acceptance remain open. [Exact scope and preparation](DGX-GDN-MULTI.md).
+
 ## Selected original prefill/128K GPU bytes qualified; all proofs retired — 2026-10-05
 
 Subsequent model-collection preparation adds only private tools outside the

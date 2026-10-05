@@ -1,5 +1,14 @@
 # C17 prefix state and RAM cache
 
+The [original multi host packing](DGX-GDN-MULTI.md) emits per-layer selected
+committed-state pointers, preceding scratch-bank pending indices and exact
+accepted global prefixes. Its `1-cur` result is metadata, not a bank publication.
+The C17 round folds previous accepted rows in place before current tree work;
+partial failure needs poison/drain, not rollback. Event completion, stable stream
+identity, both scratch banks and acceptance remain model-owner obligations. The
+current model owner has not selected this preparation; final original pending
+state and the full multi-round cancellation/retirement gate remain open.
+
 The [original prefill body restoration](DGX-GDN-PREFILL.md) preserves existing
 readonly recurrent/convolution input and distinct candidate output ownership.
 Its immutable guard suppresses all numerical reads/writes. Restoring register

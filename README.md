@@ -1,5 +1,13 @@
 # synapse-lie — Local Inference Engine
 
+The [original GDN multi preparation](docs/DGX-GDN-MULTI.md) now preserves the
+complete front/back namespace, C17 `front → tree → back` submission and original
+host tables/accepted-prefix metadata. Nine focused CTests pass in three compiler/
+sanitizer configurations;506 unchanged-original host cases match byte for byte
+with GCC/Clang. Private SM121 compilation and ARM64 host fixtures also pass.
+Numerical GPU qualification and actual pending-state ownership remain open;
+this additive code is not selected by the current model executor.
+
 The [complete v0.6.1 GDN prefill body](docs/DGX-GDN-PREFILL.md), including its
 original register prefetch, is restored in the selected native kernel. The
 fresh complete-source build and private GPU qualification pass on dedicated

@@ -1,5 +1,12 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The [original multi preparation](DGX-GDN-MULTI.md) adds no production metric,
+thread, host wait or HTTP dependency.32 round geometries/48 refusals,46 table
+refusals and506 unchanged-original host cases are CPU contract/source evidence.
+The 128 threads describe GPU blocks, not host threads. No new PP/TG, model
+numerical equality, concurrency or reactive speedup is established by those
+checks; the preceding qualified128K measurements retain their own scope.
+
 The [selected prefill restoration](DGX-GDN-PREFILL.md) adds no production metric,
 worker or host wait. Its fresh operator diagnostics compare bytes and guard/
 capture behavior. Each of six completed native controls records240 executions,
