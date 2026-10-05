@@ -1,6 +1,37 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Restored QSA selector verified in the actual model
+
+Runtime checkpoint `2df8c5b` is now integrated in a private complete model SDK.
+Only `qsa_select.cu` is rebuilt into `liblie_cuda_qsa.a`; 78 other archives
+remain byte-identical to the output-slice SDK. Two focused ARM64 contracts
+pass in Release and ASan/UBSan/LSan with CUDA devices hidden. All build arms
+and the source/artifact/reference STOP/free-GPU postflight finish0.
+[Source and artifact binding](benchmarks/2026-10-05/model-cycle/qsa-selector-model-preparation.json).
+
+Actual `.158` campaign `native-qsa-selector-model-r1` finishes0 for observer
+build, native model and unchanged original. All **1944 complete fields** match:
+2,825,683,824 bytes. The preceding1848 fields retain their exact values;
+96 added fields capture QSA scores, selected IDs, counts and sparse flags in
+first/final decode at all12 attention layers. Every3060 decode selection uses
+the original TB8192/16warp policy;6144 prefill selections are observed. All256
+full-vocabulary logits, device samples/output IDs and final pending metadata
+agree. Physical prompt131072/output256, cap262144/chunk2048/KV8/C1/I/O16,
+no MTP. The ASan/UBSan/LSan diagnostic retains the previous output/HC witnesses.
+[Terminal receipt](benchmarks/2026-10-05/model-cycle/qsa-selector-model-qualified.json),
+[complete field hashes and sizes](benchmarks/2026-10-05/model-cycle/qsa-selector-model-fields.json).
+
+This qualifies the restored selector's integration for the stated fixture.
+Prefill still pools each256-row window and uses whole-piece-end launch bounds;
+the original pools once and launches to each window's end. Both policies are
+recorded explicitly. These differences, attention multi tables, PLE read-ahead
+and wider stage/shape reviews remain open. Capture waits exclude throughput;
+whole-path algorithm parity, model GPU fault/replay, batch/mixed forward and
+actual1M model inference are unqualified. Supervisor223754/start90881295 has
+retired, launcher reaped0; all postflight checks pass. Native/original GPU peaks
+73/75C, minimum firmware margins11/11C, no thermal violations or tuning.
+
 ## Original long-QSA selection restored and qualified
 
 The next numerical port now follows the frozen original long-selector policy:
@@ -25,8 +56,8 @@ ASan/UBSan/LSan. The retained sandbox CTest exit8 is LSan's ptrace refusal;
 the same leak-enabled tests pass0 outside that sandbox.
 
 This closes the long-selector policy/listing discrepancy at the operator level.
-The new kernel is qualified in its isolated library; the integrated SDK/model
-must be rebuilt and checked before extending the previous model evidence to it.
+The isolated qualification was followed by the integrated SDK/model campaign
+above; each result retains its own exact source/artifact binding.
 Synthetic1M selection is not actual1M model inference. The original whole-path
 review below remains bound to its preceding sources. Prompt QSA pooling/window
 bounds, decode attention tables, PLE read-ahead and wider stage reviews remain

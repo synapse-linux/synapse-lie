@@ -1,5 +1,25 @@
 # DS4 / synapse-lie coordination
 
+## Integrated QSA model witness retired successfully — 2026-10-05
+
+native-qsa-selector-model-build-r1/capsulee57df6c0245f43b1 and the subsequent
+native-qsa-selector-model-r1/capsulef8dc65fc5ca44605 finish0/all three arms each
+under unchanged EX|NB `.158` lease device66306/inode35395086. Build supervisor
+220656/start90855268 and model supervisor223754/start90881295 are absent;
+actual launchers reaped0. Sources/artifacts/reference STOP/configuration/free
+GPU postflight pass. Model result SHA256
+7fac6f8169e4d4db89e6674987c89336a48fe9c6109ae93ca2c8a11781ac2d10.
+
+Only one selector unit/archive is rebuilt;78 other SDK archives stay identical.
+Two ARM64 Release/two sanitizer contracts pass with CUDA devices hidden. Actual
+model1944 complete fields/2,825,683,824 bytes agree at128K/256/C1/no MTP,
+including96 new QSA fields and all1848 prior values. The restored selector's
+model integration is qualified; prefill pooling/window bounds differ explicitly,
+whole-path algorithm/performance/model fault/replay gates remain open. Diagnostic
+waits preclude throughput. Peaks73/75C, minimum firmware margins11/11C, no
+violations/tuning/reference activation or .157/.161/DS4/MTP/vision action.
+[Full receipt](benchmarks/2026-10-05/model-cycle/qsa-selector-model-qualified.json).
+
 ## Original long-QSA selector qualification retired — 2026-10-05
 
 native-qsa-selector-r1/capsule6eabe3818252c95b finishes0/all ten arms under the

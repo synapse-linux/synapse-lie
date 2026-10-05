@@ -6,6 +6,20 @@ Whole-path algorithm and execution parity remain open. The owner requires the
 [algorithm parity gate](ALGORITHM-PARITY.md) before another performance
 comparison; matching outputs cannot promote that gate.
 
+## Subsequent original QSA selector integration — 2026-10-05
+
+Runtime checkpoint2df8c5b passes the complete SDK/actual-model campaign.
+All1944 whole fields/2,825,683,824 bytes match unchanged TensorFold at physical
+prompt131072/output256/cap262144/chunk2048/KV8/C1/I/O16/no MTP. All1848
+preceding fields retain their values;96 new fields capture QSA scores, IDs,
+counts and sparse flags at first/final decode in all12 attention layers.
+Every3060 decode selection uses original TB8192/16warp dispatch. All256 full
+logits/device samples/output IDs and final pending metadata agree. Both arms'
+prefill bounds are retained explicitly: native whole-piece-end, original
+window-end. Pool placement and the other whole-path algorithm reviews remain
+open. Diagnostic waits exclude timing; older timings below are not measurements
+of this new SDK. [Complete evidence and remaining work](ALGORITHM-PARITY.md).
+
 ## Subsequent output-slice boundary restoration — 2026-10-05
 
 Runtime checkpoint32a5209 restores FP32 output slices to the original HC

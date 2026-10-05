@@ -1,5 +1,25 @@
 # Isolated OpenAI reactive API increment
 
+## Restored long QSA integrated and verified in the model — 2026-10-05
+
+Runtime checkpoint2df8c5b passes the private complete SDK/model integration.
+The SDK rebuilds one selector unit/archive, preserves78 other archives and
+passes two ARM64 contracts in Release and ASan/UBSan/LSan. Build arms all0.
+Actual native-qsa-selector-model-r1/capsulef8dc65fc5ca44605 passes all three
+arms0 and compares1944 complete fields/2,825,683,824 bytes exactly. All1848
+preceding fields remain unchanged;96 new fields cover QSA scores/IDs/counts/
+sparse flags in first/final decode at all12 attention layers. Every3060 decode
+selection uses original TB8192/16warps,6144 prefill selections are observed.
+All256 full logits/device samples/IDs and pending metadata agree at physical
+prompt131072/output256/cap262144/chunk2048/KV8/C1/I/O16/no MTP.
+
+Supervisor223754/start90881295 is absent, launcher reaped0; source/artifact,
+reference STOP/configuration and free-GPU postflight pass. Peaks73/75C, firmware
+margins11/11C, no violations/tuning. Captures exclude throughput. Prompt pool/
+window-bound differences remain explicit; whole-path algorithm, attention
+tables, PLE read-ahead, wider stages/shapes and model GPU fault/replay remain
+open. [Complete source-bound evidence](ALGORITHM-PARITY.md).
+
 ## Original long-QSA tile/warp/listing policy qualified — 2026-10-05
 
 The long selector now matches frozen v0.6.1 dispatch: TB4096/8warps at rows>=64,
