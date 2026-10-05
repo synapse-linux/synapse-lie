@@ -22,12 +22,17 @@ Corrected R6/capsule9a53fe232a9e8621 passes ordinary/memcheck/initcheck, then
 retains125 after racecheck OOM (arm9, OOMKilled true, no controller signals).
 Supervisor4043725/start89283122 is absent, launcher reaped125 and complete
 source/artifact/reference/free-GPU postflight passes. R7/capsule83fee4510f9f62a1
-owns the same persistent EX|NB lease (device66306/inode35395086),
-supervisor4138577/start89661280. It retains the three complete controls and
-runs all eight racecheck/eight synccheck geometries in fresh processes, with
-unchanged runtime/case bodies/inputs/fields. No SDK recompilation occurs.
+used the same persistent EX|NB lease (device66306/inode35395086).
+Supervisor4138577/start89661280 has also retired after single-case OOM9;
+no signals, all postflight preservation/free-GPU checks pass. R8 capsule
+6f9713bd203cc65f now holds that lease, supervisor4144602/start89738081.
+A fixed-storage diagnostic GPU byte comparator replaces only the PyTorch
+validation reduction; no model kernel or C17 runtime changes. It passes
+ordinary and all four CUDA sanitizers with boundary corruption/OR controls.
+The largest36-layer/NV48 racecheck case now completes0/all129 fields. R8 reruns
+all five complete modes, eight fresh-process geometries each. No SDK rebuild occurs.
 Do not admit another leased build/GPU job until its actual supervisor retires
-and postflight ends. Model capsule589a5a751a96de0b and performance
+and postflight ends. Model capsule32ceed6370e0db04 and performance
 capsule1e8d6c0912eb9aba are prepared but not admitted.
 
 Cycle qualification R4/capsulea49a1e2bcd203484 has ended125, supervisor

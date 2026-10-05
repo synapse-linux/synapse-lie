@@ -27,6 +27,7 @@ def module(name, path):
 
 
 abi = module('cycle_gpu_abi', Path(__file__).with_name('gdn-cycle-ctypes.py'))
+VALIDATOR = None
 
 
 def span(tensor):
@@ -262,6 +263,18 @@ class Case:
         self.report.setdefault('inputs', {})[label] = item
 
     def validation(self, pairs):
+        if VALIDATOR is not None:
+            self.status_word.zero_()
+            for native, original in pairs:
+                left, right = native.contiguous(), original.contiguous()
+                size = left.numel() * left.element_size()
+                if size != right.numel() * right.element_size() or not size:
+                    raise RuntimeError('Complete diagnostic byte size differs')
+                code = VALIDATOR(left.data_ptr(), right.data_ptr(), size,
+                                 self.status_word.data_ptr(), self.stream.cuda_stream)
+                if code:
+                    raise RuntimeError('Diagnostic whole-byte GPU validation failed: ' + str(code))
+            return
         mismatch = torch.zeros((), dtype=torch.bool, device='cuda')
         for native, original in pairs:
             mismatch.logical_or_(native.contiguous().view(torch.uint8).ne(original.contiguous().view(torch.uint8)).any())
@@ -465,11 +478,13 @@ class Case:
 
 
 def main():
+    global VALIDATOR
     p = argparse.ArgumentParser(description=__doc__)
     for name in ('original-root', 'native-library', 'window-probe', 'abi-witness', 'output'):
         p.add_argument('--' + name, type=Path, required=True)
     p.add_argument('--frozen-witness', type=Path)
     p.add_argument('--case', type=int, choices=range(8), help='Run one complete geometry in a fresh diagnostic process')
+    p.add_argument('--validation-library', type=Path, help='Use fixed-storage diagnostic whole-byte GPU validation')
     p.add_argument('--event-observer',choices=('asynchronous','api-synchronized'),default='asynchronous')
     args = p.parse_args()
     args.output.mkdir(exist_ok=False)
@@ -479,6 +494,13 @@ def main():
               'production_model_selection': False, 'complete_conversion_accepted': False, 'performance_accepted': False}
     report['case_selection'] = args.case
     try:
+        if args.validation_library is not None:
+            library = c.CDLL(str(args.validation_library.resolve()))
+            VALIDATOR = library.lie_probe_compare_bytes
+            VALIDATOR.argtypes = [c.c_void_p, c.c_void_p, c.c_uint64, c.c_void_p, c.c_void_p]
+            VALIDATOR.restype = c.c_int
+            report['diagnostic_validation'] = 'fixed-storage-complete-bytes'
+            report['diagnostic_validation_sha256'] = hashlib.sha256(args.validation_library.read_bytes()).hexdigest()
         if abi.schema() != json.loads(args.abi_witness.read_text()):
             raise RuntimeError('Actual compiled C17 ABI differs from private ctypes representation')
         report['original_sources_sha256'] = original_sources(args.original_root)

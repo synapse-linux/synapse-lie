@@ -124,7 +124,7 @@ def audit_report(report, *, event_observer="asynchronous"):
     return {'fields': fields, 'inputs': inputs, 'case_fields': case_fields}
 
 
-def merge_partitions(reports):
+def merge_partitions(reports, *, event_observer='asynchronous'):
     """Audit eight complete fresh-process geometries; never invent one execution."""
     if len(reports) != 8:
         raise RuntimeError('Complete process partition inventory missing')
@@ -137,8 +137,8 @@ def merge_partitions(reports):
                 report.get('case_count') != 1 or report.get('rounds') != 9 or
                 report.get('fields_exact') != 129 or len(report.get('cases', [])) != 1 or
                 report['cases'][0].get('case') != index or
-                report.get('event_observer') != 'asynchronous' or
-                report.get('private_host_gate') is not True or
+                report.get('event_observer') != event_observer or
+                report.get('private_host_gate') is not (event_observer == 'asynchronous') or
                 report.get('numerical_coverage_reduced') is not False or
                 report.get('production_callbacks_changed') is not False):
             raise RuntimeError('Incomplete process partition coverage')
@@ -162,7 +162,7 @@ def merge_partitions(reports):
                     exact_bytes=sum(indexed[i]['exact_bytes'] for i in range(8)),
                     started_ns=min(x['started_ns'] for x in reports),
                     ended_ns=max(x['ended_ns'] for x in reports))
-    audit_report(combined)
+    audit_report(combined, event_observer=event_observer)
     return combined
 
 

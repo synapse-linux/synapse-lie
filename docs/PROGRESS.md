@@ -1,5 +1,21 @@
 # Isolated OpenAI reactive API increment
 
+## Bounded diagnostic validator passes CUDA controls; heavy racecheck completes — 2026-10-05
+
+R7's isolated36-layer/NV48 case also retains OOM9/campaign125; supervisor retired,
+no controller signals and all source/artifact/reference/free-GPU checks pass.
+R8 capsule6f9713bd203cc65f replaces only diagnostic PyTorch equality reduction
+with a fixed-grid, allocation-free whole-byte GPU comparator. It preserves
+all model numerical kernels, C17 runtime and case body excluding validation.
+The comparator passes actual ordinary/memcheck/initcheck/racecheck/synccheck
+positives, boundary corruptions and accumulated OR retention. The largest
+racecheck case now completes0, all nine rounds/129 whole fields. R8 reruns
+all five full modes, eight complete fresh-process geometries each, against
+the same frozen original witnesses/compiler. Actual model capsule32ceed6370e0db04
+requires those five completed controls and retired postflight; performance
+capsule1e8d6c0912eb9aba remains bound to the unchanged SDK binary.
+No model/performance gate has run yet; no complete conversion is accepted.
+
 ## Standalone sanitizer memory failure retained; complete process partitions active — 2026-10-05
 
 R6 completes ordinary, memcheck and initcheck: each has72 rounds,1032 whole

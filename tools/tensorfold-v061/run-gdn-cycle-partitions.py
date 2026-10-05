@@ -14,7 +14,7 @@ p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--capsule', required=True)
 p.add_argument('--attempt', required=True)
 a = p.parse_args()
-if a.attempt != 'native-gdn-cycle-qualification-r7' or len(a.capsule) != 16 or any(
+if a.attempt not in ('native-gdn-cycle-qualification-r7', 'native-gdn-cycle-qualification-r8') or len(a.capsule) != 16 or any(
         c not in '0123456789abcdef' for c in a.capsule):
     p.error('Expected the owned partition campaign/capsule')
 ROOT = Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark')
@@ -22,6 +22,8 @@ CAP = ROOT / 'capsules' / a.capsule
 BASE = ROOT / 'capsules/801f56ba21ff5eba'
 PRIOR = ROOT / 'evidence/native-gdn-cycle-qualification-r6'
 BUILD = ROOT / 'builds/native-gdn-cycle-qualification-r6'
+FIXED_VALIDATION = a.attempt == 'native-gdn-cycle-qualification-r8'
+NEW_BUILD = ROOT / 'builds' / a.attempt
 WINDOW = ROOT / 'capsules/a6afa8490362bf21'
 SOURCE = ROOT / 'builds/native-deferred-flow-qualification-r2/source'
 OUT = ROOT / 'evidence' / a.attempt
@@ -56,7 +58,8 @@ record = {'scope': __doc__, 'started_ns': time.time_ns(), 'supervisor': o.identi
           'complete_conversion_accepted': False, 'performance_accepted': False,
           'production_model_selection': False, 'numerical_runtime_changed': False,
           'numerical_coverage_reduced': False, 'sanitizer_process_partitioned': True,
-          'case_order': [6, 0, 1, 2, 3, 4, 5, 7]}
+          'case_order': [6, 0, 1, 2, 3, 4, 5, 7],
+          'fixed_storage_diagnostic_validation': FIXED_VALIDATION}
 fd = os.open(ROOT / 'coordination/gpu.lock', os.O_RDWR | os.O_NOFOLLOW)
 acquired = False
 before = None
@@ -114,12 +117,30 @@ try:
             artifacts[str(path)] = digest(path)
     old_probe = Path(prior['capsule']) / 'tools/tensorfold-v061/probe-gdn-cycle.py'
     new_probe = CAP / 'tools/tensorfold-v061/probe-gdn-cycle.py'
+    if FIXED_VALIDATION:
+        failed_path = ROOT / 'evidence/native-gdn-cycle-qualification-r7/result.json'
+        if digest(failed_path) != 'e75d02dcffeca0974eebb121c87a303f729ceeb9ba10166c71d97a1ef257e9ea':
+            raise RuntimeError('Previous single-case OOM changed')
+        failed_partition = json.loads(failed_path.read_text())
+        ident = o.identity(failed_partition['supervisor']['pid'])
+        if failed_partition['exit_code'] != 125 or not failed_partition.get('ended_ns') or (ident and ident['start_ticks'] == failed_partition['supervisor']['start_ticks']):
+            raise RuntimeError('Previous single-case supervisor not retired')
+        if not all(failed_partition.get(k) is True for k in ('sources_and_artifacts_preserved', 'reference_stopped', 'reference_configuration_preserved', 'gpu_free')):
+            raise RuntimeError('Previous single-case postflight incomplete')
+        record['previous_single_case_oom_sha256'] = digest(failed_path)
+        artifacts[str(failed_path)] = digest(failed_path)
     def functions(path):
-        return {node.name: ast.dump(node, include_attributes=False) for node in ast.parse(path.read_text()).body
+        tree = ast.parse(path.read_text())
+        if FIXED_VALIDATION:
+            for node in tree.body:
+                if isinstance(node, ast.ClassDef) and node.name == 'Case':
+                    node.body = [item for item in node.body if not (isinstance(item, ast.FunctionDef) and item.name == 'validation')]
+        return {node.name: ast.dump(node, include_attributes=False) for node in tree.body
                 if isinstance(node, (ast.FunctionDef, ast.ClassDef)) and node.name != 'main'}
     if functions(old_probe) != functions(new_probe):
         raise RuntimeError('Original diagnostic arithmetic/events/case body changed')
-    record['complete_case_body_unchanged'] = True
+    record['complete_case_body_unchanged'] = not FIXED_VALIDATION
+    record['case_body_unchanged_except_diagnostic_validation'] = FIXED_VALIDATION
     controls = {}
     original = None
     original_source = None
@@ -143,6 +164,8 @@ try:
                          'command_log_sha256': digest(arm / 'command.log')}
         artifacts[str(arm / 'operator/result.json')] = controls[mode]['result_sha256']
         artifacts[str(arm / 'command.log')] = controls[mode]['command_log_sha256']
+    if FIXED_VALIDATION:
+        NEW_BUILD.mkdir(exist_ok=False)
     preserved()
     record['retained_artifacts_sha256'] = artifacts
     if o.reference_processes():
@@ -163,36 +186,76 @@ try:
         parent = Path(path).parent
         if not any(parent.is_relative_to(Path(x[0])) for x in mounts):
             mounts.append((str(parent), str(parent), False))
+    if FIXED_VALIDATION:
+        mounts.append((str(NEW_BUILD), str(NEW_BUILD), True))
     env = {'LC_ALL': 'C', 'PYTHONDONTWRITEBYTECODE': '1', 'HF_HUB_OFFLINE': '1',
            'TRANSFORMERS_OFFLINE': '1', 'TENSORFOLD_NO_UPDATE_CHECK': '1', 'MAX_JOBS': '2',
            'TORCH_EXTENSIONS_DIR': str(BUILD / 'cache/torch'),
            'TRITON_CACHE_DIR': str(BUILD / 'cache/triton'),
            'ASAN_OPTIONS': 'detect_leaks=1:halt_on_error=1', 'UBSAN_OPTIONS': 'halt_on_error=1:print_stacktrace=1'}
-    for mode in ('racecheck', 'synccheck'):
+    def arm(name, argv, gpu):
+        dest = OUT / name
+        dest.mkdir()
+        record['arms'].append({'name': name, 'exit_code': None, 'argv': argv})
+        save('result.json', record)
+        code = r.run(ROOT, SOURCE, dest, argv, mounts=mounts,
+                     env=env if gpu else dict(env, CUDA_VISIBLE_DEVICES=''), gpu=gpu,
+                     budget_mib=16384 if gpu else 4096, timeout=3600, lease_fd=fd,
+                     thermal_profile='fan-controller-firmware-margin-v1')
+        record['arms'][-1]['exit_code'] = code
+        save('result.json', record)
+        if code:
+            raise RuntimeError('Owned partition/validator failed: ' + name)
+        return dest
+    if FIXED_VALIDATION:
+        helper = NEW_BUILD / 'libcycle-byte-validation.so'
+        arm('byte-validator-build', ['nvcc', '--shared', '--cudart=shared', '-Xcompiler=-fPIC',
+            '-std=c++17', '-O3', '-arch=sm_121',
+            str(CAP / 'tests/cuda_gdn_cycle_byte_validation.cu'), '-o', str(helper)], False)
+        record['diagnostic_validator_sha256'] = digest(helper)
+        artifacts[str(helper)] = record['diagnostic_validator_sha256']
+        validation_controls = {}
+        for tool in ('ordinary', 'memcheck', 'initcheck', 'racecheck', 'synccheck'):
+            name = 'byte-validator-' + tool
+            argv = ['python3', '-B', str(CAP / 'tools/tensorfold-v061/probe-cycle-byte-validation.py'),
+                    '--library', str(helper), '--output', str(OUT / name / 'validation.json')]
+            if tool != 'ordinary':
+                argv = ['compute-sanitizer', '--tool', tool, '--error-exitcode', '99', *argv]
+            dest = arm(name, argv, True)
+            proof = json.loads((dest / 'validation.json').read_text())
+            if proof['exit_code'] or not proof['or_retention_verified'] or proof['invalid_admissions_refused'] != 4 or proof['boundary_corruptions'] < 30:
+                raise RuntimeError('Actual whole-byte validator controls missing')
+            log = (dest / 'command.log').read_text()
+            expected = '0 errors, 0 warnings' if tool == 'racecheck' else 'ERROR SUMMARY: 0 errors'
+            if tool != 'ordinary' and expected not in log:
+                raise RuntimeError('Actual validator sanitizer summary missing')
+            validation_controls[tool] = {'result_sha256': digest(dest / 'validation.json'),
+                                        'command_log_sha256': digest(dest / 'command.log'), 'exit_code': 0}
+        record['diagnostic_validation_controls'] = validation_controls
+        controls = {}  # All five complete modes rerun with the bounded validator.
+    for mode in (('racecheck', 'ordinary', 'memcheck', 'initcheck', 'synccheck') if FIXED_VALIDATION else ('racecheck', 'synccheck')):
         parts = []
         proofs = []
         for index in record['case_order']:
             name = 'equal-input-' + mode + '-case-' + str(index)
             dest = OUT / name
-            dest.mkdir()
-            argv = ['compute-sanitizer', '--tool', mode, '--error-exitcode', '99', 'python3', '-B',
+            argv = ['python3', '-B',
                     str(new_probe), '--original-root', str(BASE), '--native-library', str(BUILD / 'libgdn-cycle.so'),
                     '--window-probe', str(WINDOW / 'tools/tensorfold-v061/probe-window-shift.py'),
                     '--abi-witness', str(BUILD / 'abi.json'), '--frozen-witness', prior['frozen_witness'],
                     '--case', str(index), '--output', str(dest / 'operator')]
-            record['arms'].append({'name': name, 'exit_code': None, 'argv': argv})
-            save('result.json', record)
-            code = r.run(ROOT, SOURCE, dest, argv, mounts=mounts, env=env, gpu=True,
-                         budget_mib=16384, timeout=3600, lease_fd=fd,
-                         thermal_profile='fan-controller-firmware-margin-v1')
-            record['arms'][-1]['exit_code'] = code
-            save('result.json', record)
-            if code:
-                raise RuntimeError('Owned partition failed: ' + name)
+            if FIXED_VALIDATION:
+                argv += ['--validation-library', str(helper)]
+            if mode == 'initcheck':
+                argv += ['--event-observer', 'api-synchronized']
+            if mode != 'ordinary':
+                argv = ['compute-sanitizer', '--tool', mode, '--error-exitcode', '99', *argv]
+            dest = arm(name, argv, True)
+            code = 0
             data = json.loads((dest / 'operator/result.json').read_text())
             log = (dest / 'command.log').read_text()
             expected = '0 errors, 0 warnings' if mode == 'racecheck' else 'ERROR SUMMARY: 0 errors'
-            if expected not in log:
+            if mode != 'ordinary' and expected not in log:
                 raise RuntimeError('Actual partition sanitizer summary missing')
             if {key: data[key] for key in original_source} != original_source:
                 raise RuntimeError('Partition original source/compiler differs')
@@ -200,8 +263,9 @@ try:
             proofs.append({'case': index, 'arm': name, 'exit_code': code,
                            'result_sha256': digest(dest / 'operator/result.json'),
                            'command_log_sha256': digest(dest / 'command.log')})
-        combined = e.merge_partitions(parts)
-        bound = e.audit_report(combined)
+        observer = 'api-synchronized' if mode == 'initcheck' else 'asynchronous'
+        combined = e.merge_partitions(parts, event_observer=observer)
+        bound = e.audit_report(combined, event_observer=observer)
         if {key: bound[key] for key in ('fields', 'inputs')} != original:
             raise RuntimeError('Complete partitioned numerical witnesses differ')
         save(mode + '-combined.json', combined)

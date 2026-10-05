@@ -70,12 +70,12 @@ I/O16, temperature0/seed1234 and no MTP. Diagnostic waits invalidate performance
 measurements. Actual model, CUDA sanitizer/capture/fault and stable PP/TG gates
 remain open; preceding performance values do not qualify this new source.
 
-The full-model controller is prepared as immutable capsule `589a5a751a96de0b`.
+The full-model controller is prepared as immutable capsule `32ceed6370e0db04`.
 It checks that the SDK's cycle sources match the independently qualified cycle,
 then compares all 984 fields, pending metadata, 256 output IDs and all 256 actual
 8-byte device token/status records. It uses a separately linked diagnostic and
 leaves the SDK and its uninstrumented client read-only. It cannot run before the
-SDK/current ARM64 fixtures and all five combined R6/R7 numerical controls pass and their supervisors
+SDK/current ARM64 fixtures and all five complete R8 numerical controls pass and their supervisors
 retire. These are admission requirements, not completed model evidence.
 R5 retained125 before any numerical kernel: the diagnostic ABI Python sibling
 was omitted from its capsule. The upload entry now refuses omitted explicit
@@ -89,7 +89,15 @@ nine-round case body, event gate, numerical kernel, original input and full
 field inventory remains unchanged. The worst 36-layer/NV48 case runs first.
 Whole-field aggregation requires all eight unique partitions and matching
 original compiler/source identities; ten malformed metadata controls refuse.
-The numerical and full-model gates remain open while R7 runs.
+R7 also retains125 after its single large racecheck process is OOM-killed.
+R8 capsule6f9713bd203cc65f changes only diagnostic GPU validation: a fixed-grid
+opaque byte comparator replaces the PyTorch reduction temporary. The complete
+case body excluding that validator matches by AST; C17 runtime/model kernels,
+inputs and every numerical field remain unchanged. The comparator first passes
+ordinary/memcheck/initcheck/racecheck/synccheck positives, boundary corruption
+and OR-retention controls. R8 then reruns all five complete modes in eight
+fresh-process geometries each. The large36-layer/NV48 racecheck now finishes0,
+matching all129 fields. Remaining modes/model/performance gates remain open.
 
 The subsequent performance controller, capsule `1e8d6c0912eb9aba`, is prepared
 for the same 131072-token prompt and 256 AR outputs. Each backend loads its

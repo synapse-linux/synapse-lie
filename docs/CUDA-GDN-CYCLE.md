@@ -17,7 +17,12 @@ interruption). R7 retains the three complete controls and executes all eight
 racecheck and eight synccheck geometries in fresh processes, starting with
 36-layer/NV48. No case body, event, kernel, input, complete field or production
 callback changes; all nine rounds remain consecutive within each geometry.
-All five combined controls must pass before the model gate can run.
+R7 also retains its single-case OOM9. R8 changes only diagnostic equality
+validation to a fixed-storage whole-byte GPU comparator. Its positives, boundary
+corruptions and OR retention pass ordinary/all four CUDA sanitizers; the heavy
+36-layer/NV48 case completes0/all129 fields. All five complete modes are now
+rerun across eight fresh-process geometries each. No model arithmetic, C17
+runtime, callback, input or field changes. All five must pass before the model gate.
 # C17 original GDN cycle submission and accepted-prefix ownership
 
 `lie_cuda_gdn_cycle` is an additive CUDA ABI1 owner around the qualified original

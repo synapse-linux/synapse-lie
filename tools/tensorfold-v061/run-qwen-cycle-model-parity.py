@@ -59,8 +59,10 @@ try:
  artifacts.update(cpu['retained_artifacts_sha256'])
  sources += [Path(x) for x in sdk['source_files_verified'] if Path(x) not in sources]
  sources += [Path(x) for x in cpu['source_files_verified'] if Path(x) not in sources]
- gate=ROOT/'evidence/native-gdn-cycle-qualification-r7/result.json';cycle=json.loads(gate.read_text());retired(cycle)
- if cycle['exit_code'] or cycle['numerical_qualified'] is not True or cycle.get('complete_case_body_unchanged') is not True:raise RuntimeError('Complete numerical cycle gate missing')
+ gate=ROOT/'evidence/native-gdn-cycle-qualification-r8/result.json';cycle=json.loads(gate.read_text());retired(cycle)
+ if cycle['exit_code'] or cycle['numerical_qualified'] is not True or cycle.get('case_body_unchanged_except_diagnostic_validation') is not True or cycle.get('numerical_runtime_changed') is not False:raise RuntimeError('Complete numerical cycle gate missing')
+ validator=cycle.get('diagnostic_validation_controls',{})
+ if set(validator)!=set(('ordinary','memcheck','initcheck','racecheck','synccheck')) or any(x.get('exit_code')!=0 for x in validator.values()):raise RuntimeError('Whole-byte diagnostic validator gate missing')
  controls=cycle.get('actual_controls',{})
  if set(controls)!=set(('ordinary','memcheck','initcheck','racecheck','synccheck')) or any((x.get('cases'),x.get('rounds'),x.get('fields_exact'))!=(8,72,1032) for x in controls.values()):raise RuntimeError('Complete five-control numerical matrix missing')
  record['cycle_result_sha256']=digest(gate)

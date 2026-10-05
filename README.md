@@ -11,13 +11,13 @@ uninstrumented 128K comparison are prepared, awaiting CUDA cycle qualification.
 The default remains the previously qualified eager path until those gates pass.
 [Integration, current evidence and limitations](docs/CUDA-QWEN-CYCLE.md).
 
-Standalone ordinary, memcheck and initcheck now pass the complete cycle matrix.
-R6 retains its racecheck OOM failure; a fresh process per complete geometry keeps
-all nine rounds, kernels, inputs and fields while limiting sanitizer memory
-history. All eight racecheck and eight synccheck partitions are required. The
-three valid controls and every preceding failure remain retained. Actual model
-and performance gates remain open until the complete matrix finishes.
-[Cycle scope](docs/CUDA-GDN-CYCLE.md).
+Standalone ordinary, memcheck and initcheck pass the complete cycle matrix.
+R6 and R7 retain sanitizer OOM failures. A fixed-storage diagnostic GPU byte
+comparator now passes all four sanitizers and detects deliberate boundary
+corruptions; the largest36-layer/NV48 racecheck case completes0/all129 fields.
+Every engine kernel/input/field remains unchanged. All five complete controls
+are being rerun in fresh-process geometries before admitting the real-model
+and performance gates. [Cycle scope](docs/CUDA-GDN-CYCLE.md).
 
 The [original GPU window commit](docs/CUDA-WINDOW-SHIFT.md) is a shared C17/CUDA
 helper for convolution and PLE history. It preserves original 256-channel blocks,
