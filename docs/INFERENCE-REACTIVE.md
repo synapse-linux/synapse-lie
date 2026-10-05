@@ -1,13 +1,34 @@
 # Reactive execution inside pure inference — investigation, not a speed claim
 
-## Pending model acceptance is reactive; speed hypothesis unmeasured
+## Actual pending-model equality passes; C1 rates measured without causal isolation
+
+The C17 state/session/execution/shared-generator path now passes the actual
+128K/256-output AR model comparison: all984 fields, 256 full logits/sample/IDs
+and final accepted pending metadata match unchanged TensorFold. Acceptance
+remains WAIT_GPU until its second actual completion, retaining sampled token/
+credit, with one inference owner and16 I/O workers. No additional inference
+thread/compute stream or per-round allocation supplies this integration.
+The standalone complete cycle also passes ordinary/all four CUDA sanitizers.
+
+Three measured native/original C1/128K medians are1873.72/2351.55 prefill and
+27.49/32.31 AR decode token/s. Native's complete R1 control is retained; original
+fresh R2 includes30-second between-request cooling after a preserved thermal
+stop. Source, prompt, numerical parameters and complete outputs match, but
+thermal/filesystem history and fixed order prevent stable or causal attribution.
+This measures whole-path rates; it does not isolate scheduler overhead, prove
+a reactive speedup or qualify concurrency/serving responsiveness. Correct final
+state/output ownership is established; performance parity remains open.
+[Exact model result and every uninstrumented timing](CUDA-QWEN-CYCLE.md).
+
+## Pending model acceptance is reactive; historical preparation checkpoint
 
 The new original C1 path returns WAIT_GPU during its second acceptance frontier,
 uses the existing completion bridge, and keeps sampled output/credit until the
 actual device event completes. No inference thread or compute stream is added.
 This establishes an asynchronous ownership/state machine, not increased kernel
 throughput. CPU waiting/cancellation fixtures do not measure PP/TG or concurrent
-serving gains; the new model performance comparison remains open.
+serving gains. The later C1 numerical/timing controls are recorded above;
+a causal reactive speedup remains open.
 
 The [selected decode/state follow-up](DGX-DECODE-FRONTIER.md) preserves all179
 qualified production source hashes, including shared C17 inference scheduling.

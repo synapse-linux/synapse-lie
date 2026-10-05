@@ -11,8 +11,10 @@ witnesses. No numerical source/kernel/input or field coverage changed.
 The supervisor is absent; all source/artifact/reference STOP/configuration and
 free-GPU postflight checks pass.
 [Immutable qualification receipt](benchmarks/2026-10-05/model-cycle/cycle-qualified.json).
-The actual 128K Qwen comparison is now running under its own serial lease;
-this standalone result supplies no model-level performance or fault evidence.
+The subsequent actual 128K Qwen comparison passes all984 fields and256 complete
+logits/sample/IDs; uninstrumented controls are complete with a remaining rate
+gap. [Selected-model result](CUDA-QWEN-CYCLE.md). This standalone result supplies
+no model-level performance or fault evidence.
 
 ## Current selected-model integration — 2026-10-05
 

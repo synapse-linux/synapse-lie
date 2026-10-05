@@ -1,0 +1,171 @@
+{
+  "scope": "Export the exact-model-bound C1/128K cycle controls as CSV, Markdown and plots.",
+  "geometry": {
+    "physical_prompt_tokens": 131072,
+    "output_tokens": 256,
+    "context_capacity": 262144,
+    "chunk_limit": 2048,
+    "kv_bits": 8,
+    "concurrency": 1,
+    "drafts": false
+  },
+  "warmups": 1,
+  "repetitions": 3,
+  "series": {
+    "native": {
+      "values": [
+        {
+          "prefill_to_sample_ns": 69829087911,
+          "inter_output_ns": 9888266355,
+          "ttft_ns": 69829087911,
+          "ttft_source": "token_ns[0]",
+          "prefill_token_s": 1877.0401264163233,
+          "decode_token_s": 25.78814029125129,
+          "trial": 0,
+          "warmup": true
+        },
+        {
+          "prefill_to_sample_ns": 69896493957,
+          "inter_output_ns": 9276787683,
+          "ttft_ns": 69896493957,
+          "ttft_source": "token_ns[0]",
+          "prefill_token_s": 1875.229966193081,
+          "decode_token_s": 27.487963367674716,
+          "trial": 1,
+          "warmup": false
+        },
+        {
+          "prefill_to_sample_ns": 70089566841,
+          "inter_output_ns": 9166826428,
+          "ttft_ns": 70089566841,
+          "ttft_source": "token_ns[0]",
+          "prefill_token_s": 1870.0643463433044,
+          "decode_token_s": 27.817696997196816,
+          "trial": 2,
+          "warmup": false
+        },
+        {
+          "prefill_to_sample_ns": 69952791473,
+          "inter_output_ns": 9281374695,
+          "ttft_ns": 69952791473,
+          "ttft_source": "token_ns[0]",
+          "prefill_token_s": 1873.7207942672376,
+          "decode_token_s": 27.474378352311525,
+          "trial": 3,
+          "warmup": false
+        }
+      ],
+      "summary": {
+        "prefill_token_s": {
+          "minimum": 1870.0643463433044,
+          "median": 1873.7207942672376,
+          "maximum": 1875.229966193081,
+          "mean": 1873.0050356012077,
+          "stdev": 2.656151343410136
+        },
+        "decode_token_s": {
+          "minimum": 27.474378352311525,
+          "median": 27.487963367674716,
+          "maximum": 27.817696997196816,
+          "mean": 27.59334623906102,
+          "stdev": 0.1944121528292008
+        },
+        "ttft_ns": {
+          "minimum": 69896493957,
+          "median": 69952791473,
+          "maximum": 70089566841,
+          "mean": 69979617423.66667,
+          "stdev": 99292539.27610669
+        }
+      },
+      "load_s": 139.679341022
+    },
+    "original-v061": {
+      "values": [
+        {
+          "prefill_to_sample_ns": 55738229319,
+          "inter_output_ns": 8215537012,
+          "ttft_ns": 55738229319,
+          "ttft_source": "token_ns[0]",
+          "prefill_token_s": 2351.563757970336,
+          "decode_token_s": 31.038750069232844,
+          "trial": 0,
+          "warmup": true
+        },
+        {
+          "prefill_to_sample_ns": 55682033980,
+          "inter_output_ns": 7864497634,
+          "ttft_ns": 55682033980,
+          "ttft_source": "token_ns[0]",
+          "prefill_token_s": 2353.936999626823,
+          "decode_token_s": 32.42419438179718,
+          "trial": 1,
+          "warmup": false
+        },
+        {
+          "prefill_to_sample_ns": 55738656460,
+          "inter_output_ns": 7891542838,
+          "ttft_ns": 55738656460,
+          "ttft_source": "token_ns[0]",
+          "prefill_token_s": 2351.5457372759215,
+          "decode_token_s": 32.31307302446655,
+          "trial": 2,
+          "warmup": false
+        },
+        {
+          "prefill_to_sample_ns": 55748249451,
+          "inter_output_ns": 7939730161,
+          "ttft_ns": 55748249451,
+          "ttft_source": "token_ns[0]",
+          "prefill_token_s": 2351.1410903620554,
+          "decode_token_s": 32.11696050484958,
+          "trial": 3,
+          "warmup": false
+        }
+      ],
+      "summary": {
+        "prefill_token_s": {
+          "minimum": 2351.1410903620554,
+          "median": 2351.5457372759215,
+          "maximum": 2353.936999626823,
+          "mean": 2352.2079424216,
+          "stdev": 1.5110141943163145
+        },
+        "decode_token_s": {
+          "minimum": 32.11696050484958,
+          "median": 32.31307302446655,
+          "maximum": 32.42419438179718,
+          "mean": 32.284742637037766,
+          "stdev": 0.1555638837422158
+        },
+        "ttft_ns": {
+          "minimum": 55682033980,
+          "median": 55738656460,
+          "maximum": 55748249451,
+          "mean": 55722979963.666664,
+          "stdev": 35783188.13220421
+        }
+      },
+      "load_s": 23.657395838
+    }
+  },
+  "native_to_original_median_ratios": {
+    "prefill_token_s": 0.7968038914002982,
+    "decode_token_s": 0.850676237040705
+  },
+  "native_control_reused_from": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-qwen-cycle-performance-r1/native",
+  "original_idle_between_trials_ms": 30000,
+  "reactive_speedup_established": false,
+  "complete_conversion_accepted": false,
+  "limitations": "Three repetitions at C1/128K; fixed arm order and uncontrolled filesystem/thermal history; complete native R1 retained, original fresh cold R2 with 30-second between-trial idle",
+  "proof_sha256": {
+    "evidence/dgx-qwen-cycle-model-parity-read-r2-terminal-01/raw/result.json": "7cbdce99157d443e2e31f2fcb40eb8399a91e769dc41548401b160038bc7aab1",
+    "evidence/dgx-qwen-cycle-model-parity-read-r2-terminal-01/raw/original.json": "71bfa8b02b11342f0d0825a277cea74654f1efe7282d95b2cfc1937921733d16",
+    "evidence/dgx-qwen-cycle-model-parity-read-r2-terminal-01/raw/fields.json": "4a0148711affbf1424c0125d3e178abad4dcf2c35ebb8ed0235bd7c9f567d605",
+    "evidence/dgx-qwen-cycle-model-parity-read-r2-terminal-01/raw/device-samples.json": "0e8023b5705e021daa3459421fb92bac1453d949730f2285586c630c59a1b899",
+    "evidence/dgx-qwen-cycle-performance-read-r2-terminal-01/raw/result.json": "575ee95fc219052d96c6fe04862303c2161bf5df937d2f3c6413d2e466068a1f",
+    "evidence/dgx-qwen-cycle-performance-read-r2-terminal-01/raw/native.jsonl": "d8c3248a4ba0927bf0ee8ed46aa00ab8d4f6be3026a82d158d59014edcf9e7fa",
+    "evidence/dgx-qwen-cycle-performance-read-r2-terminal-01/raw/original.jsonl": "8aa78ebedb5749a06e7402a81a822d0ad2fcf5b4f0badd9a18530d957e80c412",
+    "evidence/dgx-qwen-cycle-performance-read-r2-terminal-01/raw/timing-summary.json": "f61bf584bb03cac7f78495d49edadf70e4ddd1b112dcaa53cb94dc0393e127d7"
+  }
+}

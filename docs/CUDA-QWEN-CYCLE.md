@@ -1,6 +1,57 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original pending cycle in the native Qwen model
 
+## Completed uninstrumented performance controls — 2026-10-05
+
+R2/capsuled8c2b3ede4e98399 completes0. The unchanged native SDK's full four
+R1 trials are explicitly retained by SHA; fresh original R2 has one warmup and
+three measured trials from cold admission, with30000ms idle between requests.
+Every one of the eight complete256-ID sequences matches the exact model gate;
+all original requests report cached0. Callback timings and summaries are
+independently recomputed by `tools/tensorfold-cycle-report.py` before export.
+
+| Backend | Median PP token/s | Median AR TG token/s | Median TTFT s | Resident load s |
+|---|---:|---:|---:|---:|
+| Native C, original-pending | 1873.720794 | 27.487963 | 69.952791 | 139.679341 |
+| Original TensorFold v0.6.1 | 2351.545737 | 32.313073 | 55.738656 | 23.657396 |
+
+Physical prompt131072/output256/cap262144, chunk2048/KV8, C1, temperature0,
+seed1234, no MTP; native one inference owner and16 fixed I/O workers, with no
+new inference thread/compute stream. PP uses time to first sample, TG the255
+first-to-last intervals; load is outside TTFT. Warmups are excluded from medians.
+Native/original median ratios are0.796804 PP and0.850676 TG: numerical parity
+passes, observed performance parity does not. This pairing cannot establish
+stable or causal differences: native R1 is retained, original R2 has cooling
+pauses, arm order is fixed and filesystem/thermal history is uncontrolled.
+
+[Every trial and methodology](benchmarks/2026-10-05/model-cycle/performance/README.md),
+[CSV](benchmarks/2026-10-05/model-cycle/performance/trials.csv),
+[SVG](benchmarks/2026-10-05/model-cycle/performance/comparison.svg),
+[PNG](benchmarks/2026-10-05/model-cycle/performance/comparison.png),
+[immutable terminal receipt](benchmarks/2026-10-05/model-cycle/performance-qualified.json).
+
+Reproduce the local report from transported terminal metadata, without GPU work:
+
+```sh
+python3 -B tools/tensorfold-cycle-report.py \
+  --model evidence/dgx-qwen-cycle-model-parity-read-r2-terminal-01/raw \
+  --performance evidence/dgx-qwen-cycle-performance-read-r2-terminal-01/raw \
+  --output evidence/qwen-cycle-performance-report
+```
+
+The output must be a new directory. The exporter checks the exact model/source/
+prompt binding, all eight256-output witnesses, original cached0 and recomputed
+callback timings before producing CSV, Markdown, JSON and SVG/PNG plots.
+
+Supervisor102911/start90306805 is absent; actual launcher reaped0. All retained
+source/artifact/failure/reference STOP/configuration and free-GPU postflight
+checks pass. Native/original successful controls have no thermal violations;
+minimum firmware margins6/10C and peak GPU79/78C. R1 stop remains125/owned137.
+The opt-in `--gdn-flow original` path is numerically qualified for this fixture;
+the eager default stays while performance acceptance and model-level GPU fault/
+replay remain open. This result supplies no MTP, vision, multi-request batch,
+other-context or complete-conversion qualification.
+
 ## Actual model numerical result — 2026-10-05
 
 The numerical gate below passes. Performance R1 subsequently retains125:
@@ -13,7 +64,7 @@ native control, reruns all four original trials from cold admission and adds
 fan, clock or power/thermal limit. The unmatched thermal history is explicit;
 these measurements cannot establish a stable performance or reactive gain.
 [Retained stop/retry receipt](benchmarks/2026-10-05/model-cycle/thermal-preparation.json).
-R2 original arm is active; full performance values remain pending.
+R2 subsequently completes0; every full timing value is recorded above.
 
 R2/capsule12932e54437d80dd completes0 for observer build, native and unchanged
 original model. At physical prompt131072/output256/cap262144/chunk2048/KV8,
@@ -33,8 +84,8 @@ GPU is free at postflight. The original numerical source and native SDK remain
 unchanged. This qualifies the explicitly selected C1 pending model path for
 this exact fixture, not model-level GPU fault/replay, all context lengths,
 MTP/vision, concurrency or complete conversion. Capture timings are invalid.
-The uninstrumented performance campaign0f9cd2d7e0926838 is now active under the
-same serial lease with one warmup/three measured128K trials per backend.
+The subsequent uninstrumented R1 thermal stop and complete cooled R2 controls
+are reported above, retaining one warmup/three measured128K trials per backend.
 
 The complete standalone cycle gate now passes ordinary and all four CUDA
 sanitizers, each covering eight geometries/72 rounds/1,032 whole fields and
@@ -52,9 +103,8 @@ All984 field bytes and both live banks remain in the comparison. Host controls
 exercise both initial labels and refuse eight malformed observer admissions;
 these are diagnostic checks, not model evidence.
 [Immutable preparation/failure receipt](benchmarks/2026-10-05/model-cycle/warm-bank-preparation.json).
-R2 is admitted on `.158`: observer-build0, native original-pending arm active.
-Model equality and uninstrumented performance remain open until both actual
-runs and their complete audits finish.
+That R2 preparation checkpoint is superseded by the complete numerical and
+timing-control results above. Broader performance acceptance remains open.
 
 The additive `lie_cuda_qwen_cycle_create/plan`, session cycle constructor and
 execution cycle constructor select the original C1 pending-fold decode path.

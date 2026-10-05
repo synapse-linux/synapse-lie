@@ -1,0 +1,93 @@
+{
+  "scope": "Complete uninstrumented AR C1/128K controls; retained complete native R1 and original fresh cooled R2; thermal history differs",
+  "attempt": "native-qwen-cycle-performance-r2",
+  "exit_code": 0,
+  "complete_performance_control": true,
+  "performance_parity_accepted": false,
+  "performance_accepted": false,
+  "complete_conversion_accepted": false,
+  "reactive_speedup_established": false,
+  "gpu_model_fault_replay_qualified": false,
+  "supervisor_retired": true,
+  "all256_outputs_equal": true,
+  "complete_output_witnesses": 8,
+  "warmups_per_backend": 1,
+  "measured_trials_per_backend": 3,
+  "physical_prompt_tokens": 131072,
+  "output_tokens": 256,
+  "context_capacity": 262144,
+  "chunk_limit": 2048,
+  "kv_bits": 8,
+  "concurrency": 1,
+  "native_io_workers": 16,
+  "drafts": false,
+  "native_control_reused_from": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-qwen-cycle-performance-r1/native",
+  "native_jsonl_sha256": "d8c3248a4ba0927bf0ee8ed46aa00ab8d4f6be3026a82d158d59014edcf9e7fa",
+  "original_idle_between_trials_ms": 30000,
+  "cold_admission": {
+    "time_ns": 1791206519979500535,
+    "gpu_c": 44.0,
+    "gpu_firmware_margin_c": 51.0,
+    "acpi_c": [
+      48.6,
+      44.2,
+      44.4,
+      44.5,
+      48.6,
+      46.8,
+      45.8
+    ]
+  },
+  "postflight": {
+    "sources_and_artifacts_preserved": true,
+    "reference_stopped": true,
+    "reference_configuration_preserved": true,
+    "gpu_free": true
+  },
+  "native_to_original_median_ratios": {
+    "prefill_token_s": 0.7968038914002982,
+    "decode_token_s": 0.850676237040705
+  },
+  "original_cached_prompt_tokens": 0,
+  "campaign_sha256": "575ee95fc219052d96c6fe04862303c2161bf5df937d2f3c6413d2e466068a1f",
+  "model_gate_sha256": "7cbdce99157d443e2e31f2fcb40eb8399a91e769dc41548401b160038bc7aab1",
+  "previous_thermal_failure_sha256": "1bc8e2429079bb2df49340fb1760c111f70b11a7f06e45bf78211caf1d602841",
+  "native_executable_sha256": "382a2105212e9d2b4d6255286eaf4a20e0d50eaa38ffea813803d54b4a1fbf8e",
+  "compiled_source_manifest_sha256": "f5e67c148dcb45649cfe33c0f8a266aae1da84a533c329ac3649e325330e3c8a",
+  "timing_summary_sha256": "f61bf584bb03cac7f78495d49edadf70e4ddd1b112dcaa53cb94dc0393e127d7",
+  "transport_receipt_sha256": "907610253500e32b5d0bb1ee3bf34b35de58919eab44b1ac0336baa2831f8361",
+  "retirement_observation_sha256": "ab29bec43ec7e5392fa36df45b87a1e4f95bb8fed8fcf513f4ab7429aa7e76b4",
+  "report_sha256": {
+    "README.md": "db986e4211c6f6866b99f16298c6f604c92a86b76237385ed570fc0d3457f0f0",
+    "comparison.png": "922de9ec59d897abbbbd669fc4a5501700dedc14cd8222c8d896a2dc9984b7c7",
+    "comparison.svg": "b632baaede19ab2ed5a4faad50fe4a13a9b5cabf20b7718542b5902c5e004682",
+    "summary.json": "0e44c605e6b4ea9c2d94993403ec787425d19b7c503acf6d02618d6c60fe5cef",
+    "trials.csv": "404672cc0f57c748d5158859157b303e8b67b21c94acda2976358a166aa859f6"
+  },
+  "thermal_control": {
+    "native": {
+      "peak_gpu_c": 79.0,
+      "minimum_firmware_margin_c": 6.0,
+      "violations": 0
+    },
+    "original-v061": {
+      "peak_gpu_c": 78.0,
+      "minimum_firmware_margin_c": 10.0,
+      "violations": 0
+    }
+  },
+  "median_values": {
+    "native": {
+      "prefill_token_s": 1873.7207942672376,
+      "decode_token_s": 27.487963367674716,
+      "ttft_s": 69.952791473,
+      "load_s": 139.679341022
+    },
+    "original-v061": {
+      "prefill_token_s": 2351.5457372759215,
+      "decode_token_s": 32.31307302446655,
+      "ttft_s": 55.73865646,
+      "load_s": 23.657395838
+    }
+  }
+}

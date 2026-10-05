@@ -9,10 +9,15 @@ The full SM121 model build and nine ARM64 Release/nine ASan/UBSan/LSan ownership
 tests pass. All five complete CUDA cycle controls pass. The actual `.158`
 model comparison also passes at physical prompt131072/output256: all984 whole
 fields, 256 full-vocabulary logits/device samples/output IDs and final pending
-metadata match the unchanged original. The uninstrumented C1/128K comparison
-is now running, with one warmup and three measured trials per backend.
-The default remains the previously qualified eager path while performance and
-model-level fault/replay qualification remain open.
+metadata match the unchanged original. Uninstrumented C1/128K controls also
+complete: one warmup and three measured trials per backend, all output IDs
+exact. Native/original medians are 1873.72/2351.55 prefill and 27.49/32.31
+AR decode token/s. The original control was rerun cold with 30-second idle
+between requests after a retained thermal stop; histories differ. These rates
+do not establish performance parity or a reactive speedup.
+[Every value, CSV and plots](docs/benchmarks/2026-10-05/model-cycle/performance/README.md).
+The default remains the previously qualified eager path while performance
+acceptance and model-level fault/replay qualification remain open.
 [Integration, current evidence and limitations](docs/CUDA-QWEN-CYCLE.md).
 
 Standalone ordinary, memcheck, initcheck, racecheck and synccheck each pass all
@@ -30,7 +35,8 @@ four warps and the load-before-store barrier, without floating-point arithmetic.
 Seven focused host tests pass in three configurations; the private SM121
 comparison matches all 19 geometries/475 controls under ordinary execution and
 all four CUDA sanitizers. All 2605 archive members and 6,575,836,640 raw witness
-bytes verify locally. Actual cycle and selected-model integration remain open.
+bytes verify locally. The subsequent cycle and selected-model numerical results
+are recorded above; broader model fault/performance acceptance remains open.
 
 The [C17 original GDN cycle](docs/CUDA-GDN-CYCLE.md) retains two scratch banks,
 per-layer projections and sealed tables, with actual CUDA event queries and

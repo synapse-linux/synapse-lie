@@ -1,5 +1,31 @@
 # Isolated OpenAI reactive API increment
 
+## Actual model integration qualified; full 128K timing controls complete — 2026-10-05
+
+The original pending decode path now passes standalone ordinary/all four CUDA
+sanitizers (8geometries/72rounds/1032 whole fields each) and actual model R2:
+984 whole fields/2,808,749,856 bytes, all256 full vocabulary logits/device
+samples/output IDs and final pending state match unchanged TensorFold.
+The complete uninstrumented timing pairing also finishes0. Native's complete
+four-trial R1 control is explicitly retained; original fresh R2 reruns all four
+from cold with30000ms between-request idle after the preserved R1 thermal stop.
+Every full sequence matches the model-qualified256 IDs; original cached0.
+
+Three measured-trial medians native/original: PP1873.720794/2351.545737 token/s,
+AR TG27.487963/32.313073 token/s, TTFT69.952791/55.738656s; load
+139.679341/23.657396s recorded separately. Ratios0.796804/0.850676 do not meet
+performance parity. Cooling/order/history differ, so no stable difference or
+causal reactive speedup is established. The report includes every warmup/trial,
+CSV, full distributions and actual PNG/SVG plots.
+[Result, reproducible exporter and remaining gates](CUDA-QWEN-CYCLE.md).
+
+Timing R2 supervisor102911/start90306805 is absent, launcher reaped0 and every
+source/artifact/reference STOP/configuration/GPU-free postflight check passes.
+Successful controls have no thermal violations; no limit or power/fan change.
+Actual-model numerical integration is qualified for opt-in C1/128K AR. Default
+promotion, model-level GPU fault/replay, complete conversion and performance
+acceptance remain open; MTP/vision remain separate-fork work.
+
 ## Complete native timing control retained; original cold retry active — 2026-10-05
 
 Performance R1 retains125: native completes all four trials0, original finishes

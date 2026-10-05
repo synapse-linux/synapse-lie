@@ -1,5 +1,24 @@
 # DS4 / synapse-lie coordination
 
+## Actual model and full timing controls retired — 2026-10-05
+
+native-qwen-cycle-performance-r2/capsuled8c2b3ede4e98399 ends0. Frozen native
+R1 four-trial control is reused explicitly by SHA; fresh original R2 completes
+warmup/three measured trials with30000ms outside-request idle after cold admission
+GPU44C/firmware margin51C/platform max48.6C. All eight full256-token sequences
+match the984-field exact model gate; original cached0. Result SHA256
+575ee95fc219052d96c6fe04862303c2161bf5df937d2f3c6413d2e466068a1f.
+Supervisor102911/start90306805 is absent, launcher reaped0. Source/artifact,
+retained failure, reference STOP/configuration and free-GPU postflight all pass;
+successful controls have no thermal violations (minimum margins6/10C). The R1
+thermal stop125/owned-container137 remains preserved, no hardware limits changed.
+
+Native/original medians1873.720794/2351.545737 PP and27.487963/32.313073 AR TG;
+no performance parity, stable/causal reactive gain or complete conversion is
+accepted. Source/build/cache/model/evidence remain persistent. No foreign signal,
+service activation, install/tuning/publication or .157/.161/DS4/MTP/vision action.
+[All values, CSV and plots](CUDA-QWEN-CYCLE.md).
+
 ## Thermal stop retained; original cold retry leased — 2026-10-05
 
 native-qwen-cycle-performance-r1 ends125 after native0/four complete trials and
