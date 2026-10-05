@@ -1,5 +1,25 @@
 # Isolated OpenAI reactive API increment
 
+## Complete native timing control retained; original cold retry active — 2026-10-05
+
+Performance R1 retains125: native completes all four trials0, original finishes
+warmup/two measured trials before firmware GPU margin reaches5C (GPU80C,
+fan12/12). Existing monitor retires only the owned container137; actual launcher
+reaped125, supervisor80546/start90207135 absent and all postflight checks pass.
+Numerical model gate remains qualified; no full comparative performance gate
+or stable throughput claim follows from this interruption.
+
+R2/capsuled8c2b3ede4e98399 retains every previous source/artifact/failure, verifies
+the native result/binary/model identities, and reuses that complete native
+four-trial record explicitly. It reruns all original four resident trials from
+GPU<=50C/ACPI<=60C/firmware margin>=30C, with30000ms idle between requests.
+No numerical parameter/runtime/source or hardware/power/thermal limit changes.
+The original retry is active under the same serial `.158` lease; timing histories
+differ and are reported without claiming controlled causality or stable parity.
+[Failure/preparation receipt](benchmarks/2026-10-05/model-cycle/thermal-preparation.json).
+The new local report exporter validates exact model/source/prompt/output binding,
+zero original cached tokens and recomputed timings before writing CSV/plots.
+
 ## Actual Qwen pending path exact at 128K; uninstrumented comparison active — 2026-10-05
 
 Model R2 finishes0/all three arms. Original/native match all984 whole fields,

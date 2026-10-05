@@ -3,6 +3,18 @@
 
 ## Actual model numerical result — 2026-10-05
 
+The numerical gate below passes. Performance R1 subsequently retains125:
+native four trials0; original warmup/two measured trials complete, then the
+existing monitor retires its owned container137 at firmware margin5C/GPU80C,
+fan12/12. Supervisor80546/start90207135 is absent; all postflight checks pass.
+R2/capsuled8c2b3ede4e98399 preserves that failure and the complete immutable
+native control, reruns all four original trials from cold admission and adds
+30000ms idle between requests. It changes no engine, numerical parameter,
+fan, clock or power/thermal limit. The unmatched thermal history is explicit;
+these measurements cannot establish a stable performance or reactive gain.
+[Retained stop/retry receipt](benchmarks/2026-10-05/model-cycle/thermal-preparation.json).
+R2 original arm is active; full performance values remain pending.
+
 R2/capsule12932e54437d80dd completes0 for observer build, native and unchanged
 original model. At physical prompt131072/output256/cap262144/chunk2048/KV8,
 C1/I/O16/temperature0/seed1234/no MTP, all984 complete fields match exactly:

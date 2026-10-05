@@ -1,5 +1,21 @@
 # DS4 / synapse-lie coordination
 
+## Thermal stop retained; original cold retry leased — 2026-10-05
+
+native-qwen-cycle-performance-r1 ends125 after native0/four complete trials and
+three complete original trials. Existing firmware-margin guard reaches5C at
+GPU80C/fan12; only its owned original container is retired137. Supervisor80546/
+start90207135 absent, launcher reaped125, all source/artifact/reference/free-GPU
+postflight checks pass. Result SHA256
+1bc8e2429079bb2df49340fb1760c111f70b11a7f06e45bf78211caf1d602841.
+R2/capsuled8c2b3ede4e98399 owns the same EX|NB lease66306/inode35395086,
+supervisor102911/start90306805. It explicitly retains native's immutable full
+control and reruns only original from cold admission, with30000ms idle outside
+requests. Every numerical parameter, SDK/model/source and hardware limit is
+preserved. Original arm active; complete timings/causal speedup unqualified.
+No foreign signal, service activation, installation/tuning/publication or other
+machine/source change. [Failure receipt](benchmarks/2026-10-05/model-cycle/thermal-preparation.json).
+
 ## Actual model retired0; uninstrumented comparison admitted — 2026-10-05
 
 native-qwen-cycle-model-parity-r2/capsule12932e54437d80dd finishes0/all three

@@ -14,7 +14,7 @@ p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--capsule', required=True)
 p.add_argument('--attempt', required=True)
 a = p.parse_args()
-if a.attempt != 'native-qwen-cycle-performance-r1' or len(a.capsule) != 16 or any(
+if a.attempt not in ('native-qwen-cycle-performance-r1', 'native-qwen-cycle-performance-r2') or len(a.capsule) != 16 or any(
         c not in '0123456789abcdef' for c in a.capsule):
     p.error('Expected the owned performance attempt/capsule')
 ROOT = Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark')
@@ -27,6 +27,7 @@ OUT = ROOT / 'evidence' / a.attempt
 CACHE = ROOT / 'cache/tensorfold-v061-baseline-r1'
 MODEL = Path('/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534')
 OUT.mkdir(exist_ok=False)
+RETAIN_NATIVE = a.attempt == 'native-qwen-cycle-performance-r2'
 
 
 def module(name, path):
@@ -119,6 +120,31 @@ try:
     record['native_executable_sha256'] = digest(executable)
     preserved()
     record['retained_artifacts_sha256'] = artifacts
+    if RETAIN_NATIVE:
+        previous = ROOT / 'evidence/native-qwen-cycle-performance-r1'
+        failed = json.loads((previous / 'result.json').read_text())
+        retired(failed)
+        native_arm = json.loads((previous / 'native/result.json').read_text())
+        original_arm = json.loads((previous / 'original-v061/result.json').read_text())
+        if failed['exit_code'] != 125 or [(x['name'], x['exit_code']) for x in failed['arms']] != [('native', 0), ('original-v061', 125)] or native_arm['exit_code'] != 0 or original_arm['container_exit_code'] != 137 or original_arm['errors'] != [{'type': 'RuntimeError', 'message': 'GPU firmware thermal margin reached or invalid reading'}]:
+            raise RuntimeError('Retained thermal interruption differs')
+        if any(failed[key] != record[key] for key in ('model_gate_sha256', 'compiled_source_manifest_sha256', 'native_executable_sha256')):
+            raise RuntimeError('Retained native control source/model differs')
+        sources += [Path(x) for x in failed['source_files_verified'] if Path(x) not in sources]
+        artifacts.update(failed['retained_artifacts_sha256'])
+        for name in ('result.json', 'native.jsonl', 'native/result.json', 'native/command.log',
+                     'original.jsonl', 'original-v061/result.json', 'original-v061/command.log'):
+            path = previous / name
+            artifacts[str(path)] = digest(path)
+        (OUT / 'native.jsonl').write_bytes((previous / 'native.jsonl').read_bytes())
+        record.update(previous_thermal_failure_sha256=digest(previous / 'result.json'),
+                      native_control_reused_from=str(previous / 'native'),
+                      native_jsonl_sha256=digest(previous / 'native.jsonl'),
+                      original_idle_between_trials_ms=30000,
+                      serial_arm_order=['native-retained-r1', 'original-v061-fresh-r2'],
+                      history_control='Native complete R1 retained; original fresh cold R2 with 30-second between-trial idle; thermal history differs')
+        preserved()
+        record['retained_artifacts_sha256'] = artifacts
     original = json.loads((GATE / 'original.json').read_text())
     expected_ids = original['requests'][0]['ids']
     if len(expected_ids) != 256:
@@ -159,8 +185,26 @@ try:
                 '--slots', '5', '--depth', '6', '--drafts', 'off', '--concurrency', '1',
                 '--output-tokens', '256', '--warmups', '1', '--repetitions', '3',
                 '--temperature', '0', '--top-k', '20', '--top-p', '.95', '--seed', '1234']
+    if RETAIN_NATIVE:
+        upstream += ['--idle-ms', '30000']
+        # Read-only admission cooling, outside requests; never change firmware,
+        # fans, clocks, power limits, numerical parameters or model state.
+        cooling = []
+        for attempt in range(16):
+            fields = [x.strip() for x in o.query(['nvidia-smi', '--query-gpu=uuid,temperature.gpu,temperature.gpu.tlimit', '--format=csv,noheader,nounits']).strip().split(',')]
+            if len(fields) != 3 or fields[0] != o.GPU:
+                raise RuntimeError('Cooling GPU identity differs')
+            gpu, margin = float(fields[1]), float(fields[2])
+            acpi = [int(Path(s['path']).read_text()) / 1000 for s in o.sensors() if s['name'] == 'acpitz']
+            cooling.append({'time_ns': time.time_ns(), 'gpu_c': gpu, 'gpu_firmware_margin_c': margin, 'acpi_c': acpi})
+            save('cooling.json', cooling)
+            if acpi and 0 <= gpu <= 50 and margin >= 30 and all(-40 <= x <= 60 for x in acpi):
+                break
+            if attempt == 15:
+                raise RuntimeError('Cold admission not reached')
+            time.sleep(15)
     record['gpu_model_forward'] = True
-    for name, argv in (('native', native), ('original-v061', upstream)):
+    for name, argv in ((('original-v061', upstream),) if RETAIN_NATIVE else (('native', native), ('original-v061', upstream))):
         dest = OUT / name
         dest.mkdir()
         record['arms'].append({'name': name, 'argv': argv, 'exit_code': None})
@@ -213,7 +257,7 @@ try:
     save('timing-summary.json', {'scope': __doc__, 'diagnostic_capture_enabled': False,
                                  'arms': summary, 'native_to_original_median_ratios': ratios,
                                  'reactive_speedup_established': False,
-                                 'limitations': 'Three repetitions at C1/128K; fixed arm order and uncontrolled filesystem/thermal history'})
+                                 'limitations': 'Three repetitions at C1/128K; fixed arm order and uncontrolled filesystem/thermal history' + ('; complete native R1 retained, original fresh cold R2 with 30-second between-trial idle' if RETAIN_NATIVE else '')})
     record.update(all256_outputs_equal=True, full_output_witnesses=len(witnesses),
                   timings_usable=True, native_to_original_median_ratios=ratios, exit_code=0)
 except BaseException as error:
