@@ -1,6 +1,37 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Original long-QSA selection restored and qualified
+
+The next numerical port now follows the frozen original long-selector policy:
+four ordered-key byte-radix passes, TB4096/8 warps for windows of at least64
+rows and TB8192/16 warps for smaller windows. Listing computes equal/chosen
+prefixes across the entire TB tile, emits ascending IDs with lower-ID ties,
+and stops after TOP blocks are placed. The short33-step cutoff path remains.
+The C ABI, borrowed stream, capacities, guards and publication rules are unchanged.
+
+Private `.158` campaign `native-qsa-selector-r1` exits0/all ten arms. Thirty
+same-device, equal-input comparisons with the unchanged original `_launch_select`
+match complete IDs/counts/sparse bytes: six context/row combinations with five
+patterns, including ascending/descending inputs, ties and signed zero. They
+cover the short/long threshold,63/64/65-row dispatch and256 rows at a synthetic
+1048576-token bound. Full native Release/ASan small/long controls plus memcheck,
+initcheck, racecheck and synccheck pass64 complete fixture cases, including
+chunk invariance, graph replay/refusal and last-consumed-score numeric faults.
+
+[Source/artifact-bound receipt and all controls](benchmarks/2026-10-05/model-cycle/qsa-selector-qualified.json).
+The two focused CPU contract tests pass in GCC Debug, Clang Release and
+ASan/UBSan/LSan. The retained sandbox CTest exit8 is LSan's ptrace refusal;
+the same leak-enabled tests pass0 outside that sandbox.
+
+This closes the long-selector policy/listing discrepancy at the operator level.
+The new kernel is qualified in its isolated library; the integrated SDK/model
+must be rebuilt and checked before extending the previous model evidence to it.
+Synthetic1M selection is not actual1M model inference. The original whole-path
+review below remains bound to its preceding sources. Prompt QSA pooling/window
+bounds, decode attention tables, PLE read-ahead and wider stage reviews remain
+open; there is no new throughput or full-path algorithm acceptance.
+
 ## Output-slice restoration verified on the actual model
 
 The subsequent native checkpoint `32a5209` restores the output-projection/HC boundary

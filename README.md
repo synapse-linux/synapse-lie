@@ -10,6 +10,10 @@ HC consumer in both decode branches. Host/ARM64 ownership tests and the actual
 128K model comparison pass: all1848 complete fields agree, including864 new
 projection/HC boundary fields. Whole-path algorithm parity remains open;
 these diagnostic captures provide no new throughput result.
+The long QSA selector also passes30 direct controls against original TensorFold
+and64 native fault/replay/sanitizer fixture cases, including synthetic1M bounds.
+Its original tile/warp/listing policy is restored; integrated-model qualification
+for this subsequent kernel is still required.
 
 The native Qwen executor now has an explicit `--gdn-flow original` path through
 state-owned pending tables, retained projections, original GDN multi decode and

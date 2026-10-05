@@ -83,16 +83,29 @@ static void run(unsigned capacity,unsigned context,unsigned rows,unsigned pos,un
     CUDA(cudaGraphExecDestroy(exec));CUDA(cudaGraphDestroy(graph));release(ref);release(a);drop(heap);drop(part_position);drop(a.position);drop(a.scores);
 }
 int main(int argc,char **argv) {
-    CHECK(argc==2 && (!strcmp(argv[1],"small") || !strcmp(argv[1],"long")));CUDA(cudaStreamCreateWithFlags(&stream,cudaStreamNonBlocking));
+    CHECK(argc==2 && (!strcmp(argv[1],"small") || !strcmp(argv[1],"long") || !strcmp(argv[1],"geometry")));CUDA(cudaStreamCreateWithFlags(&stream,cudaStreamNonBlocking));
     if (!strcmp(argv[1],"small")) {
         run(2048,2048,1,0,4,2048,0);
         for (unsigned pattern=0;pattern<5;++pattern) run(4096,4096,7,2046,4,2048,pattern);
         run(16384,16384,33,16351,4,2048,0);run(65536,65536,7,65529,4,2048,4);
         run(1024,1024,1,1023,1,32,2);run(16385,16385,7,16378,32,2048,4);
+    } else if(!strcmp(argv[1],"geometry")) {
+        run(262144,262144,1,262143,4,2048,0);
+        run(262144,262144,64,262080,4,2048,4);
+        run(262144,262144,64,262080,4,2048,1);
     } else {
         for (unsigned pattern=0;pattern<5;++pattern) run(1048576,131072,7,131065,4,2048,pattern);
         run(262144,262144,33,262111,4,2048,0);run(1048576,1048576,7,1048569,4,2048,0);
         run(98309,98309,7,98302,3,2049,4);
+        /* Row count selects the original long-tile geometry. All-equal scores
+         * place TOP in the first tile; descending/ascending inputs exercise
+         * the full listing and its early-stop boundary. Chunked launches then
+         * select the other geometry over exactly the same rows and scores. */
+        run(262144,262144,63,262081,4,2048,1);
+        for(unsigned pattern=0;pattern<5;++pattern)
+            run(262144,262144,64,262080,4,2048,pattern);
+        run(262144,262144,65,262079,4,2048,2);
+        run(1048576,1048576,256,1048320,4,2048,3);
     }
     CUDA(cudaStreamDestroy(stream));printf("CUDA QSA selection: %u cases PASS (NOT MODEL CONTEXT OR PERFORMANCE)\n",cases);return 0;
 }

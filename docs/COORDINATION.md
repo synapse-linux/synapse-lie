@@ -1,5 +1,23 @@
 # DS4 / synapse-lie coordination
 
+## Original long-QSA selector qualification retired — 2026-10-05
+
+native-qsa-selector-r1/capsule6eabe3818252c95b finishes0/all ten arms under the
+unchanged EX|NB `.158` lease device66306/inode35395086. Supervisor214909/
+start90792811 is absent; actual launcher reaped0. All source/artifact/reference
+STOP/configuration/free-GPU postflight checks pass. Result SHA256
+c9682c96490c674fdc5f5756f2ba4b1e778a8526eb21d2d480edbd85d3ab2dcc.
+
+Thirty direct same-input controls with frozen original `_launch_select` match
+IDs/counts/sparse bytes through synthetic1M, including63/64/65-row dispatch,
+ties and signed zeros. Native Release/ASan small/long and four CUDA sanitizers
+pass64 whole fixture cases including faults, chunk invariance and graph replay.
+TB4096/8warp and TB8192/16warp listing now follows the original tile-wide scans
+and TOP early stop. This qualifies the isolated operator, not an integrated
+model or actual1M context/throughput. Model/whole-path/performance gates remain
+open. No reference activation, foreign action, install/tuning or .157/.161 work.
+[All immutable controls](benchmarks/2026-10-05/model-cycle/qsa-selector-qualified.json).
+
 ## Output-slice model witness retired successfully — 2026-10-05
 
 native-output-slices-model-r1/capsule738907f6c66b292c completes0/all three arms

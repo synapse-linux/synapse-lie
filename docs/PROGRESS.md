@@ -1,5 +1,26 @@
 # Isolated OpenAI reactive API increment
 
+## Original long-QSA tile/warp/listing policy qualified — 2026-10-05
+
+The long selector now matches frozen v0.6.1 dispatch: TB4096/8warps at rows>=64,
+TB8192/16warps below, four byte-radix passes, tile-wide ordered prefix listing
+and early stop at TOP. C ABI/stream/guard and shared reactive ownership stay.
+
+Private `.158` native-qsa-selector-r1/capsule6eabe3818252c95b finishes0/all ten
+arms. Thirty equal-input controls against the unchanged original `_launch_select`
+match complete IDs/counts/sparse output at short/long threshold,63/64/65 rows,
+and256 rows at synthetic1M. Release/ASan small/long and all four CUDA sanitizers
+pass64 complete C fixture cases with faults, chunk invariance and graph replay.
+Host two contracts pass in Debug/Release/ASanUBSanLSan. The sandbox LSan ptrace
+refusal exit8 is retained; leak-enabled unsandboxed retry passes0.
+
+Supervisor214909/start90792811 is absent; launcher reaped0; sources/artifacts,
+reference STOP/configuration and free-GPU postflight pass. No full model weights,
+throughput, original service activation, tuning or other-machine action occurs.
+The operator discrepancy is addressed. Integrated SDK/model qualification,
+prompt pooling/window bounds, attention tables, PLE reads and wider reviews
+remain open. [All controls and source binding](ALGORITHM-PARITY.md).
+
 ## Original output-slice/HC boundary and actual model verified — 2026-10-05
 
 Runtime checkpoint32a5209 passes the private `.158` actual-model campaign
