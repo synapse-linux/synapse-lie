@@ -1,5 +1,12 @@
 # C17 prefix state and RAM cache
 
+The cycle's convolution acceptance method now seals its privately frozen counts
+into a separate bounded DEVICE slice, preserving the original pending Tables.
+Submission does not publish parity or prefixes. A duplicate refuses; partial
+upload/kernel failure retains all loans and COMMITTING metadata until actual
+drain/poison. Other PLE/KV/history writes still precede the second event. GPU
+cycle/commit and selected-model state qualification remain pending.
+
 The shared [original window commit](CUDA-WINDOW-SHIFT.md) copies accepted
 projection prefixes into convolution/PLE tail windows in place. It owns no
 accepted-prefix counter, scratch parity, event or rollback. The caller freezes

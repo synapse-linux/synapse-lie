@@ -26,7 +26,8 @@ lie_status lie_cuda_gdn_cycle_layout_plan(const lie_pending_rows_options *o,uint
     p.v=take(&used,2u*layers*p.value_bytes);p.g=take(&used,2u*layers*p.gate_bytes);
     p.beta=take(&used,2u*layers*p.gate_bytes);p.projection=take(&used,layers*p.projection_bytes);
     p.y=take(&used,p.value_bytes);p.out=take(&used,p.value_bytes);p.xs=take(&used,rows*nv*16u);
-    p.integers=take(&used,p.i32_bytes);p.pointers=take(&used,p.i64_bytes);p.sizes.device_bytes=used;
+    p.integers=take(&used,p.i32_bytes);p.pointers=take(&used,p.i64_bytes);
+    p.commit_counts=take(&used,4u*n);p.sizes.device_bytes=used;
     p.sizes.pinned_bytes=((p.i32_bytes+7u)&~UINT64_C(7))+p.i64_bytes+4u*n+4u;
     p.sizes.metadata_bytes=(uint64_t)core+binding+sizeof(lie_cuda_gdn_cycle);
     if(used>SIZE_MAX || p.sizes.pinned_bytes>SIZE_MAX || p.sizes.metadata_bytes>SIZE_MAX)

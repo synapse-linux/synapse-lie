@@ -1,5 +1,35 @@
 # Isolated OpenAI reactive API increment
 
+## C17 cycle convolution acceptance: ordinary GPU exact; sanitizers active — 2026-10-05
+
+The C17 owner can now submit the qualified original convolution window commit
+once per frozen acceptance, on the same borrowed stream. A separately charged
+DEVICE count slice preserves original Tables through retirement. Duplicate
+submission refuses; partial upload/kernel failure retains resources and
+COMMITTING metadata until actual successful drain/poison. No worker, compute
+stream, event or per-round allocation is added. PLE/KV/history commits remain
+model-owner work.
+
+Seven focused CTests pass in GCC Debug, Clang Release and ASan/UBSan; strict
+C17/public C++17 pass. Fifteen actual compiled C17 type/offset inventories agree
+with the private ctypes comparator. Actual ordinary GPU execution covers eight
+geometries,72 consecutive original/native rounds,1032 exact complete fields and
+11,305,173,984 compared bytes, including both recurrent/scratch banks, frozen
+prefixes, actual NotReady observations, completed/suppressed cancellation and
+post-commit validation rejection. R4 reproduces every retained R2 input/result
+with a controlled diagnostic CUDA host gate. R1 SDK command syntax failure,
+R2 timed-observer refusal under memcheck (zero CUDA errors), and R3 missing
+read-only witness mount retain their actual125 exits and evidence. C17 and
+numerical sources remain unchanged across those harness corrections.
+
+The live R4 campaign holds the dedicated `.158` lease; memcheck is in progress,
+followed by initcheck/racecheck/synccheck. This is an in-progress checkpoint,
+with no selected-model/performance acceptance. Raw witnesses remain persistent
+on `.158`; complete archive collection/local verification is still pending.
+The metadata parser accepts the complete ordinary report and refuses14
+corrupted coverage/state/byte-accounting controls. [Scope](CUDA-GDN-CYCLE.md),
+[source-bound checkpoint](benchmarks/2026-10-05/cycle-commit/checkpoint.json).
+
 ## Original GPU convolution/PLE window commit bytes qualified — 2026-10-05
 
 The complete original `_shift_windows` copy/select/barrier/store path is a

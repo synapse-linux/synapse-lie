@@ -1,5 +1,16 @@
 # Provenance and dependency boundaries
 
+The C17 cycle's convolution submission integration, device-count planning and
+private GPU ABI/comparator/controller are independently specified MIT code.
+They reuse the unchanged qualified original numerical helper and its existing
+MIT/Apache attribution. The comparator runs unchanged upstream `Scratch`,
+`Tables`, `block`, `keep` and shift functions; a transparent back observer copies
+Y into a separate witness without changing its numerical call. Torch/Triton
+stay test-only. A private CUDA runtime host gate replaces the unsuccessful
+timed NotReady observer, retaining every original numerical witness. The gate
+and deliberate device status rejection are ownership fixtures, excluded from
+performance/hardware-fault claims; no production worker is added.
+
 The [GPU window-commit helper](../docs/CUDA-WINDOW-SHIFT.md) translates the
 complete `_shift_windows` operation from TensorFold v0.6.1
 `qwen4_exp/cuda/forward.py` at17c73e189f5e6a5304cda7ea37f086f9c49b4788.

@@ -71,9 +71,20 @@ lie_status lie_cuda_gdn_cycle_poll(lie_cuda_gdn_cycle *,lie_pending_rows_ticket,
  * acceptance in the core. Caller then queues actual convolution/PLE/KV/history
  * commit producers/consumers, including the retained P operands, on this stream.
  * HOST counts returned are immutable through accept_poll; no per-round alloc.
- * This API does not itself implement model-specific numerical commit kernels. */
+ * Convolution may use accept_convolution below; the caller still queues all
+ * remaining model-specific PLE/KV/history commit producers and consumers. */
 lie_status lie_cuda_gdn_cycle_accept_begin(lie_cuda_gdn_cycle *,lie_pending_rows_ticket,
                                           const int32_t *,uint32_t,lie_cuda_gdn_cycle_commit *,lie_error *);
+/* ACCEPTING/COMMITTING only, once per admitted commit. Seal frozen counts into
+ * a separate bounded DEVICE count slice and submit the qualified original
+ * convolution window shift on the borrowed stream. P, selected convolution
+ * loans and STARTS remain retained. No allocation, bank publication, implicit
+ * wait, guard-dependent partial acceptance or extra worker. Full validation
+ * precedes first upload; a partial upload/enqueue failure poisons and retains
+ * every loan for actual drain. Caller then queues PLE/KV/history consumers and
+ * seals/polls the second event. Duplicate submission refuses; no automatic
+ * replay or rollback follows a partially submitted commit. */
+lie_status lie_cuda_gdn_cycle_accept_convolution(lie_cuda_gdn_cycle *,lie_pending_rows_ticket,lie_error *);
 /* After actual acceptance commits have been queued, record a second frontier
  * using the same retired event. Nonempty propagated commit status is required.
  * Commit admission cannot be cancelled/discarded; uncertain failure poisons. */

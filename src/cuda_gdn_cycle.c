@@ -89,6 +89,7 @@ lie_status lie_cuda_gdn_cycle_create(lie_pending_rows *core,uint32_t nk,uint32_t
     *out=p;
     r=lie_cuda_gdn_io_prepare(&p->io_launch,e);if(r!=LIE_OK)return r;
     r=lie_cuda_gdn_tree_prepare(&p->tree_launch,e);if(r!=LIE_OK)return r;
+    r=lie_cuda_window_shift_prepare(&p->window_launch,e);if(r!=LIE_OK)return r;
     cudaEvent_t event=NULL;r=cuda_result(p,cudaEventCreateWithFlags(&event,cudaEventDisableTiming),e);p->event=event;if(r!=LIE_OK)return r;
     r=cuda_result(p,cudaMallocHost(&p->host,(size_t)layout.sizes.pinned_bytes),e);if(r!=LIE_OK)return r;
     memset(p->host,0,(size_t)layout.sizes.pinned_bytes);p->phase=LIE_GDN_CYCLE_IDLE;return LIE_OK;
@@ -293,13 +294,38 @@ lie_status lie_cuda_gdn_cycle_accept_begin(lie_cuda_gdn_cycle *p,lie_pending_row
        state_overlap(p,out,sizeof(*out)))
         return fail(e,LIE_INVALID,"Invalid GDN cycle acceptance counts or frontier");
     r=lie_pending_rows_prepare_accept(p->core,t,kept,n,e);if(r!=LIE_OK)return r;
-    memcpy(counts(p),kept,(size_t)n*4u);p->phase=LIE_GDN_CYCLE_ACCEPTING;
+    memcpy(counts(p),kept,(size_t)n*4u);p->phase=LIE_GDN_CYCLE_ACCEPTING;p->convolution_attempted=0;
     *out=(lie_cuda_gdn_cycle_commit){{counts(p),(uint64_t)n*4u},
         span(p,p->layout.projection,(uint64_t)p->options.layers*p->layout.projection_bytes),
         span(p,p->layout.pointers+p->tables.info.conv*8u,(uint64_t)p->options.layers*n*8u),
         span(p,p->layout.integers+p->tables.info.starts*4u,((uint64_t)n+1u)*4u),
         n,p->options.layers,p->tables.info.rows,p->options.max_rows,p->nk,p->nv};
     return LIE_OK;
+}
+lie_status lie_cuda_gdn_cycle_accept_convolution(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket t,lie_error *e) {
+    lie_pending_rows_status s;lie_status r=check(p,0,&s,e);if(r!=LIE_OK)return r;
+    if(!ticket(p,t) || p->phase!=LIE_GDN_CYCLE_ACCEPTING || s.phase!=LIE_PENDING_COMMITTING || p->convolution_attempted)
+        return fail(e,LIE_INVALID,"GDN cycle has no unsubmitted admitted convolution commit");
+    const lie_cuda_gdn_tables_info *info=&p->tables.info;
+    uint32_t n=info->streams,c=(2u*p->nk+p->nv)*128u,pw=c+p->nv*128u+2u*p->nv;
+    lie_cuda_window_shift_args a={.abi_version=1,.struct_bytes=sizeof(a),.layers=p->options.layers,.streams=n,
+        .rows=info->rows,.max_rows=p->options.max_rows,.channels=c,.taps=3,.row_stride=pw,
+        .layer_stride=p->layout.projection_bytes/2u,.launch=p->window_launch,.stream=p->stream,
+        .window_loans=p->tables.convolution,.kept={counts(p),(uint64_t)n*4u},
+        .starts={(int32_t *)p->tables.integers.data+info->starts,((uint64_t)n+1u)*4u}};
+    a.buffers[LIE_WINDOW_SHIFT_NEW]=span(p,p->layout.projection,(uint64_t)p->options.layers*p->layout.projection_bytes);
+    a.buffers[LIE_WINDOW_SHIFT_TABLE]=span(p,p->layout.pointers+info->conv*8u,(uint64_t)p->options.layers*n*8u);
+    a.buffers[LIE_WINDOW_SHIFT_COUNTS]=span(p,p->layout.commit_counts,(uint64_t)n*4u);
+    a.buffers[LIE_WINDOW_SHIFT_STARTS]=span(p,p->layout.integers+info->starts*4u,((uint64_t)n+1u)*4u);
+    lie_cuda_window_shift_sizes sizes;r=lie_cuda_window_shift_validate(&a,&sizes,e);if(r!=LIE_OK)return r;
+    /* Original Tables remain sealed through retirement. Acceptance counts
+     * have their own bounded slice, reused only after the second event retires. */
+    p->convolution_attempted=1;
+    r=cuda_result(p,cudaMemcpyAsync(a.buffers[LIE_WINDOW_SHIFT_COUNTS].data,counts(p),(size_t)n*4u,
+                                  cudaMemcpyHostToDevice,p->stream),e);
+    if(r!=LIE_OK)return r;
+    r=lie_cuda_window_shift_enqueue(&a,e);
+    return r==LIE_OK?r:poison(p,r,e,"GDN convolution commit submission failed; retain loans for drain");
 }
 lie_status lie_cuda_gdn_cycle_accept_seal(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket t,lie_cuda_span status,lie_error *e) {
     lie_pending_rows_status s;lie_status r=check(p,0,&s,e);if(r!=LIE_OK)return r;

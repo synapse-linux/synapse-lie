@@ -1,5 +1,16 @@
 # synapse-lie — Local Inference Engine
 
+The C17 cycle now submits the original convolution acceptance commit using
+frozen counts and its existing borrowed stream. Original tables remain sealed;
+a separate bounded count slice is included in the arena budget. Seven focused
+host tests pass in three configurations, with actual C17/ctypes ABI agreement.
+The ordinary GPU comparison passes72 consecutive rounds/1032 complete fields
+against unchanged TensorFold, including both recurrent/scratch banks and
+convolution acceptance. The controlled actual-event observer reproduces every
+frozen input/result; four CUDA sanitizer controls remain in progress. Complete
+cycle qualification and selected-model integration remain open.
+[Current scope](docs/CUDA-GDN-CYCLE.md).
+
 The [original GPU window commit](docs/CUDA-WINDOW-SHIFT.md) is a shared C17/CUDA
 helper for convolution and PLE history. It preserves original 256-channel blocks,
 four warps and the load-before-store barrier, without floating-point arithmetic.

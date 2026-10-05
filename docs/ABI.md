@@ -1,5 +1,12 @@
 # Experimental transitional execution ABI 2
 
+CUDA cycle ABI1 adds `accept_convolution` without changing any public structure
+layout or prior enum value. Its opaque owner retains the prepared window launch
+and one-shot submission flag; the device planner charges a separate frozen-count
+slice. All existing core/executor/session/metrics interfaces remain unchanged.
+Fifteen compiled C17 layout inventories agree with the private ctypes test
+boundary. Actual GPU cycle/commit qualification remains open.
+
 The additive [window-shift ABI1](CUDA-WINDOW-SHIFT.md) exposes plain C17
 geometry/prepared-launch structures, raw spans and an opaque explicit stream.
 It has no public CUDA SDK, Torch or C++ type and changes no existing executor,

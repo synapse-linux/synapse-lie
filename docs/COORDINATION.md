@@ -1,5 +1,36 @@
 # DS4 / synapse-lie coordination
 
+## C17 cycle/commit qualification R4 active — 2026-10-05
+
+Dedicated `.158` capsule a49a1e2bcd203484 is running
+`native-gdn-cycle-qualification-r4` under the unchanged persistent EX|NB lease
+device66306/inode35395086. Supervisor3782493/start88363398 remains live at this
+checkpoint. SDK compilation, ordinary/ASan-UBSan-LSan ARM64 fixtures and the
+complete ordinary GPU comparison finish0. Memcheck is active, followed by
+initcheck/racecheck/synccheck. A live record's initial125 sentinel is not a
+terminal exit. Do not start another leased job or infer release from an idle
+GPU sample; observe the actual supervisor and final postflight.
+
+R1 capsule1902d2d618ad4820 retains125 for a generated Python SDK-command syntax
+error before compilation (arm1); supervisor3740657 is absent. R2
+capsuleb7821b2a3b63772d retains125 after ordinary GPU72-round/1032-field equality;
+memcheck's first9-round case has zero CUDA errors but lacks the required timed
+NotReady observation. Supervisor3768243/start88240868 is absent. R3
+capsuleab6b54add57d9fe9 retains125 because the private container omitted the
+read-only R2 witness mount; its ordinary probe stops before a numerical block.
+Supervisor3779353 is absent. Every failed attempt completes postflight with
+reference STOP/full configuration preserved, GPU free and owned containers
+removed. Original sources, preceding artifacts and each failed attempt remain
+immutable; no failure is overwritten or used as full qualification.
+
+R4 uses a diagnostic CUDA runtime host gate and reads every frozen R2 witness
+identity from the explicit read-only mount. It preserves89 preceding artifacts
+and all recorded source capsules. The selected model, reference service and
+other worktrees remain outside this numerical ownership fixture. No model
+payload/hash/conversion, installation, tuning, foreign signal or publication
+occurs. The raw collector is prepared locally and has not been admitted.
+[Current numerical scope](CUDA-GDN-CYCLE.md).
+
 ## Original GPU window commit qualification and collection retired — 2026-10-05
 
 Dedicated `.158` capsule a6afa8490362bf21 acquires the unchanged persistent

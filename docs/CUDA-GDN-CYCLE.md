@@ -7,6 +7,52 @@ scratch, per-layer projection P, sealed index/pointer tables and selected
 per-layer convolution/recurrent loans. It is independent of HTTP and adds no
 worker or compute stream. **The current selected model does not use it yet.**
 
+## Convolution commit integration under qualification
+
+The additive `accept_convolution` method now seals the privately frozen counts
+and calls the [qualified original window helper](CUDA-WINDOW-SHIFT.md) on the
+borrowed stream. Its separate DEVICE I32 `[max_streams]` slice is charged in the
+existing arena plan, including alignment; no additional allocation/event/worker
+or per-round numerical buffer is created. Original Tables remain immutable
+through the entire numerical and acceptance frontiers. A second submission
+refuses. Partial upload/enqueue failure poisons while retaining every loan;
+close must drain successfully before resolving failed COMMITTING metadata.
+This method implements convolution only. PLE/KV/history consumers and the
+propagated status/second event remain caller/model-owner responsibilities.
+
+Seven focused CTests pass in GCC Debug, Clang Release and local ASan/UBSan.
+Actual strict C17/public C++17 checks pass. The expanded simulator verifies
+frozen counts, duplicate submission, zero-count parity publication and failed
+upload/kernel/drain retention; it never computes numerical operands. Fifteen
+actual C17 type sizes/alignments/field-offset inventories match the private
+ctypes test boundary. These are host checks, not new GPU cycle qualification.
+
+The GPU comparator executes unchanged original `Scratch`, `Tables`,
+`block`, `keep` and window functions on GPU. Eight geometries cover both head
+counts, one/three contexts, one/two/36 layers and chunks through 2048 rows.
+Each runs nine consecutive rounds with reordered stable contexts, mixed/full/
+zero/tail/one accepted prefixes, suppression preserving preceding pending rows,
+completed cancellation consuming preceding folds, and deliberate device commit
+validation rejection after in-place writes. Full recurrent banks, convolution,
+both scratch banks, projection, outputs and original integer tables are compared.
+The first ordinary GPU comparison passes all72 rounds/1032 fields and
+11,305,173,984 complete compared bytes. R2 memcheck reports zero CUDA errors but
+refuses a missing NotReady observation: its timed diagnostic sleep is not a
+deterministic event barrier. R3 retains125 before a numerical block because the
+private container omitted the read-only preceding witness mount. R1 retains
+125 for a generated SDK-command syntax error before compilation. No failure is
+overwritten or presented as successful qualification.
+
+R4 replaces only the timed diagnostic delay with `cudaLaunchHostFunc` and a
+bounded host release signal. The creator must observe the actual owner event
+NotReady before releasing the stream. This CUDA runtime callback is test-only;
+no production worker/event/stream or numerical function changes. Each of its
+five controls compares every field/input with the immutable original R2
+witness inventory. The original compiler flags and modules must stay unchanged
+across controls. No timing from this harness is a performance result.
+Hardware CUDA faults, graph-owner replay and selected-model/full-path numerical
+and performance gates remain open. The dedicated GPU campaign is not complete.
+
 The generic [pending-row core](PENDING-ROWS.md) supplies stable-ID cohorts and
 accepted-prefix/parity ownership. The existing C17 GDN binding copies host state
 descriptors and produces unchanged original Tables bytes. The new CUDA cycle
@@ -64,9 +110,9 @@ prefixes yet. Cancellation, discard, another preparation and close refuse the
 admitted commit. Output delivery or later generation cancellation stays in the
 outer generation policy.
 
-The model caller must then enqueue its actual convolution/PLE/KV/history commit
-producers and consumers on the same stream. **Those model-specific commit
-kernels are not implemented by this API.** `accept_seal` copies propagated
+The caller may submit the original convolution commit once through
+`accept_convolution`. PLE/KV/history producers and consumers still belong to
+the model owner and must be queued on the same stream. `accept_seal` copies propagated
 commit status and records the same event after its first frontier retired.
 `accept_poll` publishes the frozen accepted prefixes and flips scratch parity
 only after successful completion and zero status, including all-zero counts.

@@ -15,6 +15,7 @@
  * submission ordering. Numerical callbacks never read/write model operands. */
 static unsigned cuda_calls,numerical_calls,fail_stage=UINT_MAX,fail_drain,fail_free,not_ready,fail_event;
 static unsigned fail_query,fail_host,fail_event_create,fail_event_destroy,copy_calls,fail_copy=UINT_MAX;
+static unsigned window_calls,fail_window;
 static int current_device;
 static struct {void *destination;const void *source;size_t bytes;} pending[32];
 static unsigned pending_count;
@@ -38,6 +39,15 @@ static lie_status prepare(lie_cuda_gdn_tree_launch *out,lie_error *error) {
 }
 lie_status lie_cuda_gdn_io_prepare(lie_cuda_gdn_tree_launch *out,lie_error *error) {return prepare(out,error);}
 lie_status lie_cuda_gdn_tree_prepare(lie_cuda_gdn_tree_launch *out,lie_error *error) {return prepare(out,error);}
+lie_status lie_cuda_window_shift_prepare(lie_cuda_window_shift_launch *out,lie_error *error) {
+    (void)error;*out=(lie_cuda_window_shift_launch){1,sizeof(*out),0,INT_MAX,65535,65535,128};return LIE_OK;
+}
+lie_status lie_cuda_window_shift_enqueue(const lie_cuda_window_shift_args *a,lie_error *error) {
+    lie_cuda_window_shift_sizes sizes;assert(lie_cuda_window_shift_validate(a,&sizes,error)==LIE_OK);
+    assert(a->taps==3 && a->layers==2 && a->streams==3 &&
+           a->row_stride==(a->channels==5120u?8240u:16480u));
+    ++window_calls;return fail_window?LIE_BACKEND_FAILED:LIE_OK;
+}
 static lie_status submitted(unsigned stage) {
     assert(numerical_calls%3u==stage);return numerical_calls++==fail_stage?LIE_BACKEND_FAILED:LIE_OK;
 }
@@ -174,6 +184,12 @@ int main(void) {
         assert(lie_cuda_gdn_cycle_close(&f.cycle,NULL)==LIE_INVALID && f.cycle);
         memset(kept,0,sizeof(kept));assert(((const int32_t *)commit.counts.data)[0]==1 && ((const int32_t *)commit.counts.data)[1]==2);
         assert(commit.layers==2 && commit.streams==3 && commit.rows==6 && commit.max_rows==8);
+        unsigned windows_before=window_calls,copies_before=copy_calls;
+        assert(lie_cuda_gdn_cycle_accept_convolution(f.cycle,f.ticket,NULL)==LIE_OK);
+        assert(window_calls==windows_before+1 && copy_calls==copies_before+1);
+        assert(lie_cuda_gdn_cycle_accept_convolution(f.cycle,f.ticket,NULL)==LIE_INVALID);
+        assert(window_calls==windows_before+1 && copy_calls==copies_before+1);
+        assert(status(&f).phase==LIE_PENDING_COMMITTING && !status(&f).current_parity);
         assert(lie_cuda_gdn_cycle_accept_seal(f.cycle,f.ticket,host(&f.final,4),NULL)==LIE_OK);
         unsigned done=99;not_ready=1;
         assert(lie_cuda_gdn_cycle_accept_poll(f.cycle,f.ticket,&done,NULL)==LIE_OK && !done && !status(&f).current_parity);
@@ -188,6 +204,13 @@ int main(void) {
         assert(lie_pending_rows_cancel(f.core,f.ticket,NULL)==LIE_OK);
         assert(lie_cuda_gdn_cycle_discard(f.cycle,f.ticket,NULL)==LIE_OK);
         assert(!status(&f).pending_streams && status(&f).current_parity==1);
+        begin(&f,0);forward(&f,nv,(lie_cuda_span){0});finish(&f,LIE_PENDING_EXECUTED);
+        int32_t zero[]={0,0,0};
+        assert(lie_cuda_gdn_cycle_accept_begin(f.cycle,f.ticket,zero,3,&commit,NULL)==LIE_OK);
+        assert(lie_cuda_gdn_cycle_accept_convolution(f.cycle,f.ticket,NULL)==LIE_OK);
+        assert(lie_cuda_gdn_cycle_accept_seal(f.cycle,f.ticket,host(&f.final,4),NULL)==LIE_OK);
+        assert(lie_cuda_gdn_cycle_accept_poll(f.cycle,f.ticket,&done,NULL)==LIE_OK && done);
+        assert(!status(&f).pending_streams && !status(&f).current_parity && status(&f).accepted_rounds==2);
         /* Closing an idle cycle after a new core begin must preserve resources
          * on refusal, so the cycle can still bind/use that admitted cohort. */
         lie_pending_rows_input last[]={{11,1},{22,1},{33,1}};
@@ -215,6 +238,24 @@ int main(void) {
     fail_event=1;assert(lie_cuda_gdn_cycle_accept_seal(f.cycle,f.ticket,host(&f.final,4),NULL)==LIE_BACKEND_FAILED);
     assert(status(&f).phase==LIE_PENDING_COMMITTING && !status(&f).current_parity);
     fail_event=0;destroy(&f);
+    /* Frozen convolution counts may submit once only. An upload or numerical
+     * failure retains COMMITTING metadata until an actual successful drain. */
+    for(unsigned failure=0;failure<2;++failure) {
+        fixture commit_failed;create(&commit_failed,24);begin(&commit_failed,0);
+        forward(&commit_failed,24,(lie_cuda_span){0});finish(&commit_failed,LIE_PENDING_EXECUTED);
+        assert(lie_cuda_gdn_cycle_accept_begin(commit_failed.cycle,commit_failed.ticket,kept,3,&commit,NULL)==LIE_OK);
+        unsigned before_window=window_calls;
+        if(!failure)fail_copy=copy_calls;
+        else fail_window=1;
+        assert(lie_cuda_gdn_cycle_accept_convolution(commit_failed.cycle,commit_failed.ticket,NULL)==LIE_BACKEND_FAILED);
+        assert(window_calls==before_window+failure && status(&commit_failed).phase==LIE_PENDING_COMMITTING);
+        assert(!status(&commit_failed).current_parity && !status(&commit_failed).accepted_rounds);
+        assert(lie_cuda_gdn_cycle_accept_convolution(commit_failed.cycle,commit_failed.ticket,NULL)==LIE_BACKEND_FAILED);
+        fail_copy=UINT_MAX;fail_window=0;fail_drain=1;
+        assert(lie_cuda_gdn_cycle_close(&commit_failed.cycle,NULL)==LIE_BACKEND_FAILED && commit_failed.cycle);
+        assert(status(&commit_failed).phase==LIE_PENDING_COMMITTING && !status(&commit_failed).current_parity);
+        fail_drain=0;destroy(&commit_failed);
+    }
     /* Partial creation is a retained, explicitly poisoned handle. */
     for(unsigned failure=0;failure<2;++failure) {
         fixture partial={0};lie_pending_rows_options o={3,8,2,SIZE_MAX};

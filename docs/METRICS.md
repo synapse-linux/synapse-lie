@@ -1,5 +1,11 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The cycle's admitted convolution commit adds no worker, compute stream, event
+or throughput metric. Planning includes its bounded DEVICE accepted-count
+slice and alignment. Private GPU event-delay fixtures, chunk sizes and byte
+comparison counts are qualification observations, not model latency/context
+or reactive performance evidence.
+
 The [window-commit helper](CUDA-WINDOW-SHIFT.md) adds no production metric,
 worker or compute stream. Its geometry/control counts describe private GPU
 operator comparisons; projection rows are chunks rather than qualified model
