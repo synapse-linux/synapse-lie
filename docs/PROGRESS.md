@@ -10,6 +10,11 @@ remains until complete numerical/performance gates pass. R1 build retains its
 missing-tree-source failure; the complete persistent SM121 R2 build is active.
 The new 128K observer is prepared to include the last accepted pending state,
 which preceding 548-field qualification deliberately excluded.
+Its final prepared capsule49ca6569390cd557 binds 984 complete fields, pending
+metadata and all256 device token/status records. The separate uninstrumented
+performance capsuled54dc8a22fb74c72 requires that exact same-source model gate
+and retains one warmup/three measured C1/128K trials per backend. Neither
+controller has been admitted while the model SDK holds the lease.
 
 Standalone R4 has terminated125: ordinary/memcheck pass, initcheck's host-gate
 observer times out with zero reported CUDA errors. Its supervisor is absent and

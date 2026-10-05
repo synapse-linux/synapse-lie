@@ -61,6 +61,27 @@ I/O16, temperature0/seed1234 and no MTP. Diagnostic waits invalidate performance
 measurements. Actual model, CUDA sanitizer/capture/fault and stable PP/TG gates
 remain open; preceding performance values do not qualify this new source.
 
+The full-model controller is prepared as immutable capsule `49ca6569390cd557`.
+It checks that the SDK's cycle sources match the independently qualified cycle,
+then compares all 984 fields, pending metadata, 256 output IDs and all 256 actual
+8-byte device token/status records. It uses a separately linked diagnostic and
+leaves the SDK and its uninstrumented client read-only. It cannot run before the
+SDK/ARM64 fixtures and all five R5 numerical controls pass and their supervisors
+retire. These are admission requirements, not completed model evidence.
+
+The subsequent performance controller, capsule `d54dc8a22fb74c72`, is prepared
+for the same 131072-token prompt and 256 AR outputs. Each backend loads its
+weights once, runs one warmup and three measured fresh-session trials at C1,
+with chunk2048/KV8/temperature0/seed1234 and no MTP. Native selects
+`--gdn-flow original`, device sampling and 16 I/O workers. Every full output
+sequence must still match the numerical gate. PP is 131072 divided by time to
+the first sample; TG is 255 divided by the first-to-last output interval.
+The report preserves each timing and min/median/max/standard deviation, plus
+native/original median ratios. Fixed native-first arm order and uncontrolled
+filesystem/thermal history remain limitations. Neither this planned C1 pair
+nor CPU lifetime tests establish a reactive speedup or complete conversion.
+[Source-bound preparation](benchmarks/2026-10-05/model-cycle/qualification-preparation.json).
+
 Numerical provenance remains the pinned TensorFold v0.6.1 path
 17c73e189f5e6a5304cda7ea37f086f9c49b4788 and its MIT/Apache notices.
 This increment adds C17 ownership/composition and observation-only CUDA finite

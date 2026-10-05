@@ -2,8 +2,8 @@
 /* Read-only diagnostic linked separately; never part of a production target. */
 #include "lie/cuda_qwen_state.h"
 #include "lie/cuda_linear_cycle.h"
-#include "../src/cuda_qwen_cycle_internal.h"
-#include "../src/cuda_gdn_cycle_internal.h"
+#include "cuda_qwen_cycle_internal.h"
+#include "cuda_gdn_cycle_internal.h"
 #include "lie/cuda_gdn.h"
 #include "lie/cuda_sampling.h"
 #include "lie/cuda_qwen_graph.h"

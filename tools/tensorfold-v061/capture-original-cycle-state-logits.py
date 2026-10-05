@@ -67,8 +67,8 @@ def commit(w,st,b,rows,keep,at=0,states=True):
         capture_state(st,'prefill');counts['prefill']+=1
     if st.pos==LAST:
         assert not b.prefill and not states and counts['decode']==0
-        # Multi decode leaves the last accepted recurrent row pending. Its
-        # raw state is deliberately excluded from this post-commit witness.
+        # Cache/history use the preceding post-commit witness names. The
+        # delayed recurrent state is captured separately below as pending.
         capture_state(st,'decode');counts['decode']+=1
         assert last_table is not None and last_held==[[0]] and last_table.scratch.parity==1
         sc=last_table.scratch;bank=1-sc.parity
