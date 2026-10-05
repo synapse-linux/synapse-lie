@@ -4,8 +4,11 @@
 The original-cycle PLE inference candidate now uses a shared C17 mapped-byte
 gather instead of its preceding sorted/coalesced pread path. This restores the
 selected HostTable row-copy algorithm. HOST qualification covers bytes, actual
-job partitions and ownership; a fresh ARM64/SM121 actual-model witness and
-whole memory/batch/transfer review remain required before performance timing.
+job partitions and ownership. A fresh ARM64 SDK now passes40 controls, followed
+by new native/original C1/128K GPU runs with2090 complete fields/2.83GB and the
+original numerical dispatch identical. The actual mapped gather is selected;
+whole memory/batch/transfer review remains required before performance timing.
+[Current model integration receipt](CUDA-QWEN-PATH.md).
 
 ## Shared core and model binding
 

@@ -6,8 +6,10 @@ Logical256K remains262144 tokens, with262151 physical positions and QSA stride65
 60 focused HOST executions and486 unchanged-original comparisons pass.
 The fresh ARM64 SDK additionally passes40 Release/sanitizer controls and
 compiles23 current C17 units, preserving68 archives and all retained numerical
-members. Actual-model qualification, dynamic growth and whole memory/batching/
-performance remain open. [Logical/physical cache contract](docs/CACHE-EXTENT.md),
+members. A fresh C1/128K actual-model comparison now passes all2090 complete
+fields/2.83GB, all256 logits/samples/outputs and the original numerical dispatch,
+with admitted reserve/score stride matched. Dynamic growth and whole memory/
+batching/transfer/performance remain open. [Logical/physical cache contract](docs/CACHE-EXTENT.md),
 [source-bound SDK and model campaign](docs/CUDA-QWEN-PATH.md).
 
 Algorithm parity is the prerequisite for the next performance comparison.
@@ -27,8 +29,9 @@ uses mapped files, preserves duplicates and submits original balanced per-file
 jobs together.33 focused HOST executions and54 unchanged-original comparisons
 pass, including exact job partitions and complete raw-to-pinned bytes.
 [Mapped gather contract and qualified receipt](docs/ROW-GATHER.md).
-Full transfer/memory/batch alignment, fresh actual-model GPU qualification
-and performance remain open.
+The fresh current-source [C1/128K model witness](docs/CUDA-QWEN-PATH.md) now
+qualifies mapped gather/read-ahead and reserve/score stride for that case;
+full transfer/memory/batch alignment and performance remain open.
 The first restoration sends FP32 output-projection slices to their original
 HC consumer in both decode branches. Host/ARM64 ownership tests and the actual
 128K model comparison pass: all1848 complete fields agree, including864 new

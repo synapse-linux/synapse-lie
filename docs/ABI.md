@@ -3,7 +3,10 @@
 The current mapped-gather/read-ahead/reserve APIs now pass40 focused ARM64
 Release/sanitizer controls and23 current C17 compilations in a fresh linked
 SDK. Existing public layouts remain unchanged. This build runs no GPU/model
-arithmetic; fresh selected model and whole-algorithm gates are separate.
+arithmetic. The subsequent fresh C1/128K model witness now passes2090 complete
+fields, current DEVICE tables and original numerical dispatch with admitted
+reserve/score stride matched. It changes no public ABI/layout; whole allocation,
+batching/fault and algorithm gates remain separate.
 [Source-bound integration receipt](CUDA-QWEN-PATH.md).
 
 Additive `lie_cache_extent_plan` is model/platform-independent C17 metadata

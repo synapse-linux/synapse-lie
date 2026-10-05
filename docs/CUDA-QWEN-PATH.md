@@ -35,9 +35,9 @@ numerical SDK is retained; command receipts record legacy flags/link/device-link
 inputs, without separately hashing every legacy input file. ARM64 tests qualify
 ownership/contracts; compilation does not qualify actual model performance.
 
-## Fresh actual-model comparison
+## Fresh actual-model comparison qualified
 
-The prepared model campaign uses physical prompt131072, output256, logical
+The qualified model campaign uses physical prompt131072, output256, logical
 capacity262144, chunk2048, KV8, C1, IO16, temperature0, top-k20, top-p0.95 and
 seed1234, without MTP. It runs a fresh native model arm and an unchanged original
 arm, rather than reusing a preceding native witness. Diagnostic readbacks and
@@ -50,6 +50,41 @@ traces. The1944 preceding fields must retain their preceding exact hashes. Nativ
 plan and gather events must select reserve7, stride65538 and the mapped original
 per-file-balanced gather. No whole-engine acceptance follows from this C1 case.
 
+`native-qwen-path-model-r2`/capsule`b6e33f9b79302576` completes0. All five arms
+pass, including fresh native and fresh unchanged original model runs. Every
+one of2090 complete fields/2,829,270,416 bytes agrees, with all256 full-vocab
+logits/device samples/output IDs and final pending state included. The full
+field inventory is also byte-identical to the preceding2090-field qualification;
+no preceding value or coverage is lost. Field-manifest SHA256
+`a68da8d0fe18ac45bd52d3e114b53660f9585cfe15306531eaa99c4c3a2f2018`.
+All19200 prompt dispatch records and24 actual numerical attention launch traces
+agree; all3060 sealed DEVICE table checks pass. Matched-trace SHA256
+`3cb27e224198c1e2b46ca279828e497ca56acdad09eadd3daad63d2c68d5b86d`.
+
+The selected native model actually uses mapped gather and read-ahead:63 future
+hits,256 direct misses,319 submissions and no duplicates/evictions at the
+reported snapshot. Sixteen gather workers start, alongside one future and one
+direct I/O worker; these are I/O counts, not the total CUDA/Python runtime thread
+count. Copied/staged bytes are210123200, including duplicate rows. Read-only
+file-map virtual bytes36601221826 are reported separately from resident RAM.
+Native/original admitted reserve and score stride match262151/65538; original
+actual caches still grow while native allocates its full extent.
+
+Model result SHA256
+`998b66dccf3a80e432fd77274e6f58e0b61e81566566099964b50cfa2447b2c4`.
+[Qualified selected-model receipt](benchmarks/2026-10-06/read-ahead/qwen-path-model-qualified-r2.json)
+SHA256`b37655cd9fdc006ca571be61ff16a3a6c6044298bb6877ea2e931bc1e9b12295`.
+All46 local raw metadata/log files are SHA-verified. Supervisor649670/
+start93922708 is missing, actual SSH launcher reaped0 and all owned containers
+removed. Source/artifact/reference STOP/configuration/free-GPU postflight passes
+and the lease is released. Native/original GPU peaks74/76C; minimum firmware
+margins11/11C and no policy violations. No fan/power/profile tuning occurs.
+
+This closes the selected current-source C1 numerical/dispatch/reserve-stride
+witness. Full memory/growth/batching/transfer and whole algorithm acceptance
+remain open. Diagnostic waits/readbacks/traces make every timing unusable for
+PP/TG or reactive gains.
+
 `native-qwen-path-model-r1`/capsule`8092cf154c6064f3` retires125; observer build,
 trace control and runtime control pass0, native diagnostic exits90. The controller
 omitted creation of its own native capture directory. It produces no qualified
@@ -57,6 +92,9 @@ field comparison. Its actual exits, raw logs, source capsule and failed binary
 remain retained. A new immutable attempt creates the directory and preserves
 every check, adding source-line/expression diagnostics; no numerical kernel or
 production inference code changes for this correction.
+[Retired failure receipt](benchmarks/2026-10-06/read-ahead/qwen-path-model-failed-r1.json)
+preserves the actual90/125 exits. R2 independently verifies R1's absent output
+directory, retired supervisor, unchanged failed binary and successful postflight.
 
 ## Remaining algorithm gates
 

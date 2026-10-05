@@ -1,5 +1,25 @@
 # DS4 / synapse-lie coordination
 
+## Fresh current-source C1/128K witness retired; lease released — 2026-10-06
+
+`native-qwen-path-model-r2`/capsule`b6e33f9b79302576` finishes0 under fresh
+`.158` EX|NB device66306/inode35395086. All five arms, including new native and
+new unchanged original model runs, finish0. Actual SSH launcher reaped0;
+supervisor649670/start93922708 is missing and all owned containers removed.
+Sources/artifacts/reference STOP/configuration/free-GPU postflight passes;
+the lease is released and there is no standing GPU reservation or owned model
+job.46 local raw metadata/log files are SHA-verified. Selected2090-field/2.83GB
+numerical/dispatch and admitted reserve/score-stride witness passes; full
+memory/growth/batching/transfer/performance acceptance stays false. Native/
+original GPU peaks74/76C, minimum firmware margins11/11C, no policy violations.
+
+R1's diagnostic90/controller125 and successful retirement remain immutable.
+Only its missing private dump directory and diagnostic error detail change
+in R2; no production inference/numerical code changes. No foreign process
+termination, dependency install, reference activation, tuning, publication or
+.157/.161/DS4/MTP/vision action occurs. Later GPU work requires fresh admission.
+[Exact source-bound receipt](CUDA-QWEN-PATH.md).
+
 ## Current mapped-PLE/reserve SDK retired; fresh model admission — 2026-10-06
 
 `native-qwen-path-build-r1`/capsule`05b6fa5c4b75ad07` finishes0 on the dedicated

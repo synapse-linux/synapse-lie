@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Logical context and physical cache reserve
 
+The fresh current-source C1/128K GPU witness now qualifies admitted reserve7,
+physical limit262151 and QSA score stride65538 against unchanged original,
+with all2090 complete fields/2.83GB and original dispatch unchanged. This is
+admitted-limit/stride parity; original actual cache allocations still grow from
+256 rows while native allocates its final extent. Whole growth/memory/batch/
+performance gates remain. [Fresh selected-model receipt](CUDA-QWEN-PATH.md).
+
 The selected original-cycle bench now preserves the frozen TensorFold profile's
 seven reserved positions. `--context` remains the logical prompt/reply token
 limit. Physical cache positions and QSA block stride include that reserve:

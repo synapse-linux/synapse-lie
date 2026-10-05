@@ -5,15 +5,19 @@ The latest original-cycle candidate additionally restores mapped per-file
 gathering, duplicate rows and exact balanced submission pieces.33 focused HOST
 executions and54 original comparisons pass with ASan/UBSan/LeakSanitizer.
 [Current mapped gather contract/receipt](ROW-GATHER.md). The following earlier
-receipts remain immutable; full memory/transfer/batch and fresh actual-model
-GPU/performance gates remain open.
+receipts remain immutable. A fresh current-source C1/128K actual-model witness
+now passes2090 complete fields/2.83GB and original numerical dispatch, with63
+forecast hits,16 started gather workers, one future and one direct worker.
+Full memory/transfer/batch and comparative performance gates remain open.
+[Fresh source-bound SDK/model evidence](CUDA-QWEN-PATH.md).
 
 The C17 core now owns exact-key futures independently of model, GPU backend,
 HTTP and clients. This is the shared ownership layer needed for the original
 TensorFold PLE pipeline. The original-cycle bench now binds model-wide PLE
 tables, next-piece prediction and shared readiness to it. That integration is
-HOST-qualified; a fresh actual-model GPU witness remains required. The earlier
-C1 model witness qualifies its preceding source and remains separate evidence.
+HOST-qualified and now covered by the fresh selected C1 model witness above.
+The earlier C1 model witness qualifies its preceding source and remains separate
+immutable evidence; no wider model/fault or timing qualification is inferred.
 
 ## Original algorithm
 

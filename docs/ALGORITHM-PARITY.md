@@ -5,7 +5,11 @@ The current mapped-PLE/reserve path now passes a fresh source-bound ARM64 SDK:
 40 focused Release/sanitizer controls,23 current C17 units and actual bench
 linking, with68 archives and retained numerical members preserved. No CUDA
 numerical unit is recompiled and no model forward runs in this build. Its fresh
-selected C1/128K GPU comparison is separate. Fixed allocation, shared buffers,
+selected C1/128K GPU comparison now passes2090 complete fields/2.83GB, all256
+logits/samples/outputs, final pending metadata and original numerical dispatch.
+The field manifest remains identical to the entire preceding2090-field case.
+Current mapped gather/read-ahead and admitted reserve/score stride are used.
+Fixed allocation, shared buffers,
 transfer placement, broader batching and matched performance remain gates.
 [Current integration evidence](CUDA-QWEN-PATH.md).
 

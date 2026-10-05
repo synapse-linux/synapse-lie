@@ -2,9 +2,12 @@
 
 Current read-ahead/gather/reserve ownership additionally passes20 ARM64 Release
 and20 ASan/UBSan/LSan controls in the freshly compiled SDK. No accepted state
-or cache frontier is inferred from that CPU/build evidence. The selected model
-campaign uses fresh native/original runs; full allocation/growth/fault gates
-remain separate. [Integration evidence](CUDA-QWEN-PATH.md).
+or cache frontier is inferred from that CPU/build evidence. The subsequent fresh
+native/original C1/128K model witness passes2090 whole fields and final pending
+metadata,255 accepted rounds and3060 current DEVICE table checks. Original
+warmup bank labels are relabelled only; no original state reset occurs. Full
+allocation/growth/batching/fault gates remain separate.
+[Integration evidence](CUDA-QWEN-PATH.md).
 
 Logical context is now distinct from physical cache reserve through additive
 state/cycle/graph/session/execution APIs. The original bench profile admits

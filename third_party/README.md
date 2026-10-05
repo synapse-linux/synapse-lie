@@ -13,6 +13,14 @@ is installed and no original Python production path is rewritten for the test.
 Whole algorithm/memory/batching/performance gates remain separate.
 [Source-bound SDK/model integration evidence](../docs/CUDA-QWEN-PATH.md).
 
+The fresh source-bound native/original C1/128K witness now passes2090 complete
+fields and numerical launch traces with reserve/score stride matched. Its
+entire field/trace manifests remain identical to the preceding qualification.
+The original import, allocations, numerical ports and preceding receipts are
+preserved; only first-party diagnostics/ownership selection are integrated.
+No dependency or upstream numerical source changes in this qualification.
+Dynamic cache allocation and full memory/transfer/batch parity remain open.
+
 The shared cache-extent planner and additive reserved state/cycle/graph/
 session/execution bindings are independently authored first-party MIT C17.
 Their oracle executes unchanged frozen `Geometry.needed`/`Plan.receipt`,

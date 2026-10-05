@@ -1,5 +1,32 @@
 # Isolated OpenAI reactive API increment
 
+## Fresh mapped-PLE/reserve C1/128K model witness qualified — 2026-10-06
+
+`native-qwen-path-model-r2`/capsule`b6e33f9b79302576` finishes0 after fresh
+native/original GPU runs; all five arms and actual SSH launcher exit0. All2090
+complete fields/2,829,270,416 bytes match. Their entire field inventory is also
+byte-identical to the preceding2090-field qualification, including all1944
+earlier fields. All256 full-vocab logits/device samples/output IDs and final
+pending metadata agree.19200 complete prefill dispatch records,3060 sealed
+DEVICE table checks and24 actual numerical launch traces pass unchanged.
+
+Current native reserve7/admitted physical limit262151/QSA stride65538 and mapped
+original-per-file-balanced gather are selected. Read-ahead reports63 forecast
+hits/256 direct misses;16 gather workers actually start, with one future and
+one direct I/O worker. These counts do not prove a reactive throughput gain.
+Original buffers/allocations remain intact. Supervisor649670/start93922708 is
+missing, owned containers removed, all postflight checks pass and the `.158`
+lease is released.46 local raw metadata/log files are SHA-verified. Native/
+original GPU peaks74/76C, minimum margins11/11C, no policy violations or tuning.
+R1's diagnostic90/controller125 and omitted private dump directory remain
+retained; the correction preserves every assertion and numerical call.
+
+Receipt SHA256b37655cd9fdc006ca571be61ff16a3a6c6044298bb6877ea2e931bc1e9b12295.
+Whole algorithm/performance acceptance remains false. Dynamic cache startup/
+growth, shared35/7/2083-row buffers, physical bank layout, complete transfer
+placement, converged batching, wider shapes/failures and matched uninstrumented
+timing remain before completion. [Exact scope and source-bound receipts](CUDA-QWEN-PATH.md).
+
 ## Mapped PLE/reserved-cache ARM64 SDK qualified — 2026-10-06
 
 Source checkpoint4fdec70 is integrated in a new persistent `.158` SDK under

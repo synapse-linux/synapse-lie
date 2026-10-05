@@ -1,0 +1,303 @@
+{
+  "spdx_license_identifier": "MIT",
+  "schema_version": 1,
+  "date": "2026-10-06",
+  "scope": "Fresh current mapped-PLE/reserved-cache C1/128K selected-model numerical and observed-dispatch witness; no whole-engine or timing acceptance",
+  "production_source_checkpoint": "4fdec70",
+  "integration_checkpoint": "522fc86",
+  "attempt": "native-qwen-path-model-r2",
+  "capsule": "b6e33f9b79302576",
+  "sources_sha256": {
+    "tools/tensorfold-v061/run-qwen-path-model.py": "97d9cee52b4f95d35a36d1b2e6e1e6d3ba2bab9eb56c945a6276d3dc814b2ec0",
+    "tests/cuda_qwen_path_model_capture.c": "df97e3689d59defaed038e6becf5c970239185d78cc0d7042058bb4507410d66",
+    "tests/cuda_qwen_path_qsa_capture.c": "dabc0d15ad8c711fe91133a900e1aca7297f3fac0c24ff4804fa9525831053d4",
+    "tests/cuda_qwen_path_cycle_capture.c": "a2f85f9996ebbb057d2c757d1ca6359cb92956adb1e98c43f7eb86c678bfbc86",
+    "tests/cuda_qwen_path_output_capture.c": "57be7b3f439dfa4a055d34c0f3527dc9da87f5bce2557ff839aac21467685d05",
+    "tests/cuda_qwen_multi_trace.c": "f783b1b64dffd9ef9ee83696077f97a2e054317bdef2a9d4d8f87fdbac724333",
+    "tests/cuda_attn_multi_diag.h": "9a530adb7d52adc48a56fb40a3f1dfb04969b0df4d25716a31765e36af14413c",
+    "tests/cuda_qwen_multi_trace_runtime.c": "de14326ed4ac9bd1069be45b5e5afb024bfe15d1038b7c23d8d0b0e62d02672d",
+    "tools/tensorfold-v061/check-qwen-multi-trace.py": "95e913c21c0d26ebbe9bd55e541da30c3c7e9a896c2032d69be878513561c02d",
+    "tools/tensorfold-v061/attn-multi-ctypes.py": "db88fbe90dc68d2cc0fb73d521bdb237d2f3660db4e663a4d6fd00d0e2ff88cd",
+    "tools/tensorfold-v061/capture-original-qwen-multi-model.py": "ecfe62bce8898879fe4f48f71ec5c8c14ccd88d52dd1dcc0c814c8e197857dfc",
+    "tools/tensorfold-v061/capture-original-qsa-pool-model.py": "db3e6936ad0092eb445e65cd2b5892a2c7aed3f5fdb27672f9071d96f8080bd6"
+  },
+  "compiled_source_manifest_sha256": "c13e96aba11067ab416c21638439ab241c11ac4acdfbe7cc85e40536bee59942",
+  "sdk_result_sha256": "fcfcda27e8122a52e80e34bd0a9109c1c3eec19cdfb1d7f16a6ccdfabdc386c1",
+  "sdk_receipt_sha256": "20f48f14678f7e8cf89a89d48f00efe719fcd27505115c6ce37633587b0a6ba8",
+  "result_sha256": "998b66dccf3a80e432fd77274e6f58e0b61e81566566099964b50cfa2447b2c4",
+  "observer_executable_sha256": "0dab67c3e7bbad2837da5d0b79ebeb1f61490de3bbaa69a31d1836aa5386774d",
+  "fields_sha256": "a68da8d0fe18ac45bd52d3e114b53660f9585cfe15306531eaa99c4c3a2f2018",
+  "fields_compared": 2090,
+  "compared_bytes": 2829270416,
+  "previous2090_fields_byte_exact_and_unchanged": true,
+  "previous2090_fields_sha256": "a68da8d0fe18ac45bd52d3e114b53660f9585cfe15306531eaa99c4c3a2f2018",
+  "previous1944_fields_sha256": "2191f9074e40f8f566496e0bcf387d785e3b3f6ed61cc476b5123a0483e9ba4b",
+  "matched_multi_trace_sha256": "3cb27e224198c1e2b46ca279828e497ca56acdad09eadd3daad63d2c68d5b86d",
+  "prefill_dispatch_sha256": "8d496d9a004bf3b5ca57a81c5abcc8dff0677d8ffa9e7262d5a2eb6504517109",
+  "prefill_dispatch_records": 19200,
+  "full_vocab_logits_compared": 256,
+  "all256_device_samples_equal": true,
+  "all256_outputs_equal": true,
+  "final_pending_state_included": true,
+  "sealed_device_tables_checked": 3060,
+  "actual_multi_launch_traces": 24,
+  "case": {
+    "physical_prompt_tokens": 131072,
+    "output_tokens": 256,
+    "context_capacity": 262144,
+    "chunk_limit": 2048,
+    "kv_bits": 8,
+    "concurrency": 1,
+    "io_workers": 16,
+    "drafts": false,
+    "prompt_sha256": "a558fc0029d4c9fc36bfa900507aafb2fe5d3e68cc60ef69bca4d3e10e6186ce"
+  },
+  "sampling": {
+    "temperature": 0,
+    "top_k": 20,
+    "top_p": 0.95,
+    "seed": 1234
+  },
+  "native_plan": {
+    "event": "plan",
+    "schema": "synapse-lie.cuda-bench.v1",
+    "engine": "lie-owned-cuda",
+    "prompt_tokens": 131072,
+    "output_limit": 256,
+    "context": 262144,
+    "chunk": 2048,
+    "concurrency": 1,
+    "kv_bits": 8,
+    "weights_bytes": 79150428160,
+    "loading_peak_device_bytes": 79150428160,
+    "loading_staging_bytes": 794624000,
+    "session_device_bytes": 12033584816,
+    "session_pinned_bytes": 3872960,
+    "session_host_bytes": 425672,
+    "accounted_bytes": 92023196112,
+    "memory_budget_bytes": 118111600640,
+    "io_workers": 1,
+    "io_worker_stack_bytes": 524288,
+    "metadata_only": false,
+    "gdn_flow": "original-pending",
+    "cache_reserve_positions": 7,
+    "cache_physical_positions": 262151,
+    "qsa_block_stride": 65538,
+    "ple_flow": "original-read-ahead",
+    "future_io_queues": 1,
+    "future_io_workers": 1,
+    "future_io_worker_stack_bytes": 524288,
+    "gather_pool_workers": 16,
+    "gather_pool_worker_stack_bytes": 8388608,
+    "direct_io_workers": 1,
+    "future_host_bytes": 29175240,
+    "future_queue_bytes": 3664
+  },
+  "ple_events": {
+    "ple_gather_workers": {
+      "event": "ple_gather_workers",
+      "started": 16,
+      "maximum": 16,
+      "direct_workers": 1,
+      "future_workers": 1
+    },
+    "ple_read_ahead": {
+      "event": "ple_read_ahead",
+      "submitted": 319,
+      "hits": 63,
+      "misses": 256,
+      "duplicates": 0,
+      "evicted": 0,
+      "source_bytes": 210123200,
+      "staged_bytes": 210123200
+    },
+    "ple_mapped_gather": {
+      "event": "ple_mapped_gather",
+      "mapped_virtual_bytes": 36601221826,
+      "algorithm": "original-per-file-balanced",
+      "source_byte_scope": "copied-rows-including-duplicates"
+    }
+  },
+  "attention_layout": {
+    "original": {
+      "requested_context": 262144,
+      "physical_cache_slots": 262151,
+      "score_stride": 65538,
+      "chunk_capacity": 5,
+      "budget": 2048,
+      "ratio": 4,
+      "live_rows": 1,
+      "buffer_rows": 35,
+      "original_allocation_preserved": true,
+      "memory_parity_accepted": false
+    },
+    "native_physical_cache_slots": 262151,
+    "native_score_stride": 65538,
+    "live_rows": 1,
+    "physical_stride_parity_accepted": true,
+    "memory_parity_accepted": false,
+    "scope": "Complete live row0 fields/dispatch with matched admitted physical reserve/score stride; fixed allocations and shared buffer rows still differ"
+  },
+  "original_bank_mapping": {
+    "initial_physical_scratch_parity": 1,
+    "final_physical_scratch_parity": 0,
+    "request_relative_scratch_parity": 1,
+    "bank_bytes_relabelled_only": true,
+    "original_state_reset_for_capture": false
+  },
+  "native_gpu_run_in_this_campaign": true,
+  "original_gpu_run_in_this_campaign": true,
+  "native_witness_reused": false,
+  "arms": [
+    {
+      "name": "observer-build",
+      "exit_code": 0
+    },
+    {
+      "name": "trace-control",
+      "exit_code": 0
+    },
+    {
+      "name": "runtime-control",
+      "exit_code": 0
+    },
+    {
+      "name": "native",
+      "exit_code": 0
+    },
+    {
+      "name": "original-v061",
+      "exit_code": 0
+    }
+  ],
+  "thermal": {
+    "observer-build": {
+      "observations": 3,
+      "gpu_peak_c": 41.0,
+      "gpu_minimum_firmware_margin_c": 54.0,
+      "violations": 0
+    },
+    "trace-control": {
+      "observations": 5,
+      "gpu_peak_c": 42.0,
+      "gpu_minimum_firmware_margin_c": 53.0,
+      "violations": 0
+    },
+    "runtime-control": {
+      "observations": 2,
+      "gpu_peak_c": 42.0,
+      "gpu_minimum_firmware_margin_c": 53.0,
+      "violations": 0
+    },
+    "native": {
+      "observations": 253,
+      "gpu_peak_c": 74.0,
+      "gpu_minimum_firmware_margin_c": 11.0,
+      "violations": 0
+    },
+    "original-v061": {
+      "observations": 139,
+      "gpu_peak_c": 76.0,
+      "gpu_minimum_firmware_margin_c": 11.0,
+      "violations": 0
+    }
+  },
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "retired_supervisor": {
+    "pid": 649670,
+    "start_ticks": 93922708,
+    "group": 649669,
+    "parent": 649669,
+    "state": "R"
+  },
+  "launcher_exit_code": 0,
+  "launch_receipt_sha256": "4d9adf65a874606a6b0db1b9d97a4083c6dd0aa9f3a5ee1b3b8fd8ffd655f02a",
+  "retirement_observation_sha256": "5b4b8d0ff4c0f81e81a306a1ce65d76046b85c318e07149061018feb1e2dea67",
+  "postflight": {
+    "sources_and_artifacts_preserved": true,
+    "reference_stopped": true,
+    "reference_configuration_preserved": true,
+    "gpu_free": true
+  },
+  "retained_failed_attempt": {
+    "attempt": "native-qwen-path-model-r1",
+    "result_sha256": "9f06b0e8119b712012c9d172ac23658d750d17b19d582abe519ffaeafcaff0a4",
+    "native_exit_code": 90,
+    "launcher_exit_code": 125,
+    "native_capture_directory_absent": true,
+    "correction": "Create own capture directory; preserve all checks and report the failing expression and source line"
+  },
+  "raw_evidence_root": "evidence/qwen-path-model-collected-r2/raw",
+  "raw_files_sha256": {
+    "device-samples.json": "0e8023b5705e021daa3459421fb92bac1453d949730f2285586c630c59a1b899",
+    "fields.json": "a68da8d0fe18ac45bd52d3e114b53660f9585cfe15306531eaa99c4c3a2f2018",
+    "matched-multi-trace.json": "3cb27e224198c1e2b46ca279828e497ca56acdad09eadd3daad63d2c68d5b86d",
+    "native/command.log": "197485d34e5f793591c88e93549188bd647addf6beb0504ee29b8f03a888ffa2",
+    "native/observations.jsonl": "a6ef1a898bc3edd44c1787d2bb31d6814059b9258b5c17c679a92dc6e50d87d9",
+    "native/result.json": "37a8dfade4ef0daee7f3726f99597d619444cefdbf44f4505a556a7d08d2d75c",
+    "native/start.json": "bf00c8cfe5bb5c23ea034b583e4f7ed9c0b62f4bcb4844746b7991f7fc303974",
+    "native-activations/multi-coverage.json": "5e1d55a365240da5b5c0a4e8ccdd53f6329e32532d95f685e32ac0dc9d667a94",
+    "native-activations/multi-dispatch.json": "672acab71e79cd137c01a46302f763c0767abfabe22dce23e562a99031f0c5e7",
+    "native-activations/pending-state.json": "dfaea70c52da188831bbe90d226e4e3f48385ff9b5e95f76109a3c6a90a72f73",
+    "native-activations/prefill-dispatch.json": "8d496d9a004bf3b5ca57a81c5abcc8dff0677d8ffa9e7262d5a2eb6504517109",
+    "native-activations/qsa-dispatch.json": "096da85201c7a98740f5f22bce42a8f265f331e9ba486699ae4146f4920ac1dc",
+    "native-cooling.json": "0eb08c1732334320a57b93041e87a684017c1b847c24cdc0c9aebdacf60866c3",
+    "native.jsonl": "992dc03fcb3da1694b2f1b97f538101ee276f18c917ebac03b683adc97e9c152",
+    "observer-build/command.log": "66497b88e19846f306c3543f1f78a3b1eacc64be0034bbf35874ef474f23855d",
+    "observer-build/observations.jsonl": "c20163382704963ff58b912b37752f701e7ea974bbfc7e3f8df7e2560305d8e6",
+    "observer-build/result.json": "898519da38f4fdc12e269da022c1f8b711a3c1779cfd0c01fe31b3a49a0842ba",
+    "observer-build/start.json": "155d346106e84f92260d952d655fdeae6c7a8de72cfb84d29ab7e190e9a1c594",
+    "original-activations/multi-coverage.json": "c9f9500bc1b82c836cc5bb8585ec0e93e414c48f818b4b330603fb32cd7b7776",
+    "original-activations/multi-dispatch.json": "7135d13b831924958de0e57211520e573014e460fbcf1dfd6fa123f01161059f",
+    "original-activations/multi-layout.json": "813fe1bd2fef88261761288080dad1374b2cf5122d511d7f0c8766d26b357de9",
+    "original-activations/pending-state.json": "9e4fd08476050654d3c1ad5f3fed9d99dd80039f7bd0f85cc3fda50bc2d72e37",
+    "original-activations/prefill-dispatch.json": "8d496d9a004bf3b5ca57a81c5abcc8dff0677d8ffa9e7262d5a2eb6504517109",
+    "original-activations/qsa-dispatch.json": "d6d9e8c0ff9c133634722c40b9365e965239c380673b70841485cac2a1a112d3",
+    "original-capture.json": "0b25652b59b9ed24d53e535fbd5d0b75cbbb78518b71469b5a08455c1ef54cd3",
+    "original-header.json": "bf89ef33707631c64cd944cf4b79cc73bd6efd7d179f15f0d80edeade27e2b39",
+    "original-v061/command.log": "a64cd24986363bbb8afca765bd468bee90354a489b47d8d945608ed704d7c33d",
+    "original-v061/observations.jsonl": "c454fadeb6024d3f6e051e84899bc16c6cab749ad95ce5043b1f629d7ebc3e43",
+    "original-v061/result.json": "44260c6ce6cebd237f45f8e789fb5c00b1b7e88197e725ead0a4d9e5a6b9a6fc",
+    "original-v061/start.json": "d0e0af344920d9fd3187a609f0d521a4d8623196ed2afcb38fb1fdc0013587c7",
+    "original-v061-cooling.json": "fac1a7820336003051f652483f5162c9dba0234b0d7505d4cf7f74094dbed08d",
+    "original.json": "cd0b380d3ecddb869b688161894f62941cd0a19194e7add3ba02a59d59e8281f",
+    "output-boundary-capture.json": "8994b795c275d46b82fcef919f3218ce169efe36156d28f233fbf2c0361c3372",
+    "reference-after.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "reference-before.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "result.json": "998b66dccf3a80e432fd77274e6f58e0b61e81566566099964b50cfa2447b2c4",
+    "runtime-control/command.log": "74d301a90aeba23df6437f252766303872a1f673a8f7ca603ece135f69c93b7b",
+    "runtime-control/observations.jsonl": "149a46cc678f0cf23ce4695915a15974420c371e78a01610b34dc4f78e1164fe",
+    "runtime-control/result.json": "3516939de046bc59523d7247e769a8da30576da09caf8bb17b1f23bc2aed8da1",
+    "runtime-control/start.json": "59a10bd394b43788463f2ab5f95e8ffe175dfd74a4c6d8fecd21804110e163eb",
+    "runtime-control-cooling.json": "cf85604b5e25554cd90db07206cfc2906b5d37741982bf266653f40b7dcf90a2",
+    "trace-control/command.log": "3254e0c56dfce6d89144b174777c1020213473cf3b046550f7d4d41809bf5eff",
+    "trace-control/observations.jsonl": "8f9b53ed8c040a70e31ecda2949e83df2d01b70b4940717ac620cd870eab68b3",
+    "trace-control/result.json": "266ea3a1d84f6a7b02734d2764082c389b25add18515442af96311c523536d30",
+    "trace-control/start.json": "0a9bec86212df2e801286b520f3622e1aa41fb8a189bbb0f3dbbfe58c3988431",
+    "trace-control-cooling.json": "2ef3cffff265317a021022f8d1afa17326eaff1c8bf856f73a965c406053f012"
+  },
+  "assembler_sha256": "02be0a6e88ece16106fe26f543185d30182af70f96341f404b88a62431c91b85",
+  "selected_model_witness_qualified": true,
+  "physical_reserve_and_score_stride_qualified_for_this_case": true,
+  "mapped_ple_actual_model_path": true,
+  "memory_parity_accepted": false,
+  "complete_conversion_accepted": false,
+  "algorithmic_parity_accepted": false,
+  "performance_accepted": false,
+  "timings_usable": false,
+  "reactive_speedup_claimed": false,
+  "production_http_model_qualified": false,
+  "cuda_graph_replay": false,
+  "stream_reassigned": false,
+  "limitations": [
+    "Diagnostic waits, full readbacks and CUPTI traces invalidate PP/TG timing.",
+    "This fixture covers C1/128K/256 outputs/KV8/no MTP. It is not broader batching, GPU fault/replay, vision or1M model qualification.",
+    "Matched reserve and score stride are admitted-limit geometry; actual original caches grow from256 rows while native still allocates its final admitted extent.",
+    "Shared35/7/2083-row scratch, physical bank layout, per-layer relocation/version refresh, whole PLE transfer placement and converged batching remain open.",
+    "Full algorithm parity and matched uninstrumented performance remain necessary before accepting the complete conversion."
+  ]
+}

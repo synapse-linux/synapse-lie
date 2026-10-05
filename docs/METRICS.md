@@ -3,7 +3,12 @@
 The current SDK's40 ARM64 HOST controls and23 current C17 compilations are
 qualification counts. Its88 candidate hashes bind artifacts, without a model
 forward or timing admission. The fresh selected-model readback/trace campaign
-is also excluded from PP/TG and reactive-gain measurements.
+is also excluded from PP/TG and reactive-gain measurements. It now passes2090
+whole fields/2.83GB and original numerical dispatch. Actual PLE counters are319
+submissions/63 hits/256 misses, no duplicates/evictions,210123200 copied/staged
+bytes and36601221826 mapped virtual bytes. Sixteen gather workers start, with
+one future and one direct I/O worker. Hits and worker counts prove the path was
+used; they are not a measured throughput gain or total runtime thread count.
 [Scope and retained receipts](CUDA-QWEN-PATH.md).
 
 Bench plan JSON now adds `cache_reserve_positions`,
