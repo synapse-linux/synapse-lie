@@ -11,11 +11,12 @@ uninstrumented 128K comparison are prepared, awaiting CUDA cycle qualification.
 The default remains the previously qualified eager path until those gates pass.
 [Integration, current evidence and limitations](docs/CUDA-QWEN-CYCLE.md).
 
-The preceding standalone cycle campaign passed ordinary and memcheck but failed
-its initcheck event-observer gate. A separate real-CUDA diagnostic reproduced
-initcheck synchronizing pinned D2H; no numerical kernel changed. A fresh campaign
-preserves every numerical field/input while observing actual completion under
-that sanitizer. Complete numerical/model/performance acceptance remains open.
+Standalone ordinary, memcheck and initcheck now pass the complete cycle matrix.
+R6 retains its racecheck OOM failure; a fresh process per complete geometry keeps
+all nine rounds, kernels, inputs and fields while limiting sanitizer memory
+history. All eight racecheck and eight synccheck partitions are required. The
+three valid controls and every preceding failure remain retained. Actual model
+and performance gates remain open until the complete matrix finishes.
 [Cycle scope](docs/CUDA-GDN-CYCLE.md).
 
 The [original GPU window commit](docs/CUDA-WINDOW-SHIFT.md) is a shared C17/CUDA

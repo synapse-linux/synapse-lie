@@ -11,7 +11,13 @@ initcheck host-gate timeout. A real-CUDA micro-probe reproduces initcheck's pinn
 D2H synchronization. R5 retained125 for an omitted diagnostic Python sibling,
 before numerical execution. The upload entry now checks explicit sibling
 imports. Corrected R6 preserves every numerical byte/input and adapts only
-initcheck's observer; ordinary passes and CUDA sanitizers are active.
+initcheck's observer; ordinary/memcheck/initcheck pass. R6 then retains125 after the racecheck
+process is OOM-killed (arm9, no controller signals, zero displayed hazards before
+interruption). R7 retains the three complete controls and executes all eight
+racecheck and eight synccheck geometries in fresh processes, starting with
+36-layer/NV48. No case body, event, kernel, input, complete field or production
+callback changes; all nine rounds remain consecutive within each geometry.
+All five combined controls must pass before the model gate can run.
 # C17 original GDN cycle submission and accepted-prefix ownership
 
 `lie_cuda_gdn_cycle` is an additive CUDA ABI1 owner around the qualified original

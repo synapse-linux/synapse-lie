@@ -59,16 +59,21 @@ try:
  artifacts.update(cpu['retained_artifacts_sha256'])
  sources += [Path(x) for x in sdk['source_files_verified'] if Path(x) not in sources]
  sources += [Path(x) for x in cpu['source_files_verified'] if Path(x) not in sources]
- gate=ROOT/'evidence/native-gdn-cycle-qualification-r6/result.json';cycle=json.loads(gate.read_text());retired(cycle)
- if cycle['exit_code'] or cycle['numerical_qualified'] is not True:raise RuntimeError('Complete numerical cycle gate missing')
+ gate=ROOT/'evidence/native-gdn-cycle-qualification-r7/result.json';cycle=json.loads(gate.read_text());retired(cycle)
+ if cycle['exit_code'] or cycle['numerical_qualified'] is not True or cycle.get('complete_case_body_unchanged') is not True:raise RuntimeError('Complete numerical cycle gate missing')
+ controls=cycle.get('actual_controls',{})
+ if set(controls)!=set(('ordinary','memcheck','initcheck','racecheck','synccheck')) or any((x.get('cases'),x.get('rounds'),x.get('fields_exact'))!=(8,72,1032) for x in controls.values()):raise RuntimeError('Complete five-control numerical matrix missing')
  record['cycle_result_sha256']=digest(gate)
- cycle_cap=Path(cycle['capsule'])
+ prior_cycle=ROOT/'evidence/native-gdn-cycle-qualification-r6/result.json'
+ if digest(prior_cycle)!=cycle['previous_oom_result_sha256']:raise RuntimeError('Retained numerical build/source binding differs')
+ cycle_cap=Path(json.loads(prior_cycle.read_text())['capsule'])
  cycle_manifest=json.loads((cycle_cap/'source-manifest.json').read_text())
  for name in ('src/cuda_gdn_cycle.c','src/cuda_gdn_cycle_contract.c',
               'src/cuda_gdn_cycle_internal.h','include/lie/cuda_gdn_cycle.h'):
   if digest(COMPILED/name)!=cycle_manifest[name]:raise RuntimeError('SDK cycle differs from numerical qualification: '+name)
  record['sdk_cycle_source_matches_numerical_qualification']=True
- artifacts.update(cycle['retained_artifacts_sha256']);artifacts.update({str(ROOT/'builds/native-gdn-cycle-qualification-r6'/name):h for name,h in cycle['candidate_artifacts_sha256'].items()})
+ artifacts.update(cycle['retained_artifacts_sha256'])
+ record['cycle_controls_process_partitioned']=True
  sources += [Path(x) for x in cycle['source_files_verified'] if Path(x) not in sources]
  preserved();record['retained_artifacts_sha256']=artifacts
  if o.reference_processes():raise RuntimeError('Reference active')

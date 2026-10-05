@@ -1,5 +1,29 @@
 # Isolated OpenAI reactive API increment
 
+## Standalone sanitizer memory failure retained; complete process partitions active — 2026-10-05
+
+R6 completes ordinary, memcheck and initcheck: each has72 rounds,1032 whole
+fields and11,305,173,984 exact bytes. Read-only metadata audit confirms matching
+fields/inputs/compiler identities and zero CUDA errors. Racecheck then exits9
+with OOMKilled true, no controller signals and zero displayed hazards before
+interruption; the campaign retains125, not numerical qualification. Its
+supervisor has retired, reference STOP/configuration and every source/artifact
+are unchanged, and postflight reports a free GPU.
+
+R7 capsule83fee4510f9f62a1 retains the three complete controls and runs all eight
+racecheck/eight synccheck geometries in fresh processes. It reuses the unchanged
+R6 runtime/library/compiler artifacts and compares the entire diagnostic case
+body by AST before admission. Each geometry still runs nine consecutive rounds;
+all original field/input hashes and compiler identities must match. The new
+metadata merger accepts the complete reordered matrix and refuses ten missing,
+duplicated or corrupted controls; this host check is no new numerical GPU run.
+The first actual partition is the heavy36-layer/NV48 case. Model capsule
+589a5a751a96de0b still requires all five complete controls and retired postflight;
+984 whole fields and all256 logits/sample/output checks are unchanged.
+Performance capsule1e8d6c0912eb9aba still uses the same uninstrumented SDK binary.
+No SDK/model rebuild, numerical optimization, inference worker, power tuning,
+service activation, MTP or vision change is introduced by this diagnostic fix.
+
 ## Native Qwen SDK/ARM64 ownership pass; GPU/model qualification open — 2026-10-05
 
 State/session/execution/graph and the shared generator now connect the actual

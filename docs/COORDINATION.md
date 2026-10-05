@@ -1,6 +1,6 @@
 # DS4 / synapse-lie coordination
 
-## Native model SDK/ARM64 campaigns retired; cycle R6 active — 2026-10-05
+## Native model SDK/ARM64 campaigns retired; cycle partitions active — 2026-10-05
 
 Private model SDK build `native-qwen-cycle-model-build-r2`, capsule
 4b99c36c2ac8c9a4, finishes0: full SM121 model/client build and nine ARM64 metadata
@@ -18,11 +18,16 @@ but the original build retired normally before any proposed stop/rebuild.
 Cycle R5/capsule8e8a1bc9c8ae348b retains125 for missing diagnostic ABI Python
 sibling, before numerical execution. Supervisor4020889 is absent and actual
 launcher reaped125; all retained/candidate/source/reference/GPU postflight pass.
-Corrected R6/capsule9a53fe232a9e8621 owns the unchanged persistent EX|NB lease
-(device66306/inode35395086), supervisor4043725/start89283122. It preserves
-109 preceding artifacts and every failed attempt, with no numerical/input/field
-changes. Do not admit another leased build/GPU job until its actual supervisor
-retires and postflight ends. Model capsule20b54f30ae1c33aa and performance
+Corrected R6/capsule9a53fe232a9e8621 passes ordinary/memcheck/initcheck, then
+retains125 after racecheck OOM (arm9, OOMKilled true, no controller signals).
+Supervisor4043725/start89283122 is absent, launcher reaped125 and complete
+source/artifact/reference/free-GPU postflight passes. R7/capsule83fee4510f9f62a1
+owns the same persistent EX|NB lease (device66306/inode35395086),
+supervisor4138577/start89661280. It retains the three complete controls and
+runs all eight racecheck/eight synccheck geometries in fresh processes, with
+unchanged runtime/case bodies/inputs/fields. No SDK recompilation occurs.
+Do not admit another leased build/GPU job until its actual supervisor retires
+and postflight ends. Model capsule589a5a751a96de0b and performance
 capsule1e8d6c0912eb9aba are prepared but not admitted.
 
 Cycle qualification R4/capsulea49a1e2bcd203484 has ended125, supervisor
@@ -40,7 +45,7 @@ fresh unchanged lease. Ordinary observes actual NotReady; initcheck synchronizes
 pinned `cudaMemcpyAsync` until callback release. Supervisor3847350 is absent;
 reference STOP/full configuration, sources/artifacts and free GPU postflight
 pass. Its observer adaptation leaves every numerical field/input check intact;
-R5's subsequent missing-sibling failure and active corrected R6 are recorded
+R5's subsequent missing-sibling failure, R6 OOM and active R7 are recorded
 above. [Integration and remaining gates](CUDA-QWEN-CYCLE.md).
 
 ## Original GPU window commit qualification and collection retired — 2026-10-05

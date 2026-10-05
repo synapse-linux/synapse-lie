@@ -4,6 +4,7 @@ from pathlib import Path
 import hashlib
 import importlib.util
 import json
+import copy
 
 spec = importlib.util.spec_from_file_location('cycle_window_evidence',
     Path(__file__).with_name('window-shift-evidence.py'))
@@ -121,6 +122,48 @@ def audit_report(report, *, event_observer="asynchronous"):
     fields = {name: identity(report['fields'][name], size) for name, size in expected_fields.items()}
     inputs = {name: identity(report['inputs'][name], size) for name, size in expected_inputs.items()}
     return {'fields': fields, 'inputs': inputs, 'case_fields': case_fields}
+
+
+def merge_partitions(reports):
+    """Audit eight complete fresh-process geometries; never invent one execution."""
+    if len(reports) != 8:
+        raise RuntimeError('Complete process partition inventory missing')
+    indexed = {}
+    for report in reports:
+        index = report.get('case_selection')
+        if type(index) is not int or index not in range(8) or index in indexed:
+            raise RuntimeError('Duplicate or unknown process partition')
+        if (report.get('exit_code') != 0 or report.get('errors') != [] or
+                report.get('case_count') != 1 or report.get('rounds') != 9 or
+                report.get('fields_exact') != 129 or len(report.get('cases', [])) != 1 or
+                report['cases'][0].get('case') != index or
+                report.get('event_observer') != 'asynchronous' or
+                report.get('private_host_gate') is not True or
+                report.get('numerical_coverage_reduced') is not False or
+                report.get('production_callbacks_changed') is not False):
+            raise RuntimeError('Incomplete process partition coverage')
+        prefix = f'case-{index:02}-'
+        if (len(report['fields']) != 129 or len(report['inputs']) != 4 or
+                any(not name.startswith(prefix) for name in (*report['fields'], *report['inputs']))):
+            raise RuntimeError('Process partition field/input ownership differs')
+        indexed[index] = report
+    first = indexed[0]
+    for report in indexed.values():
+        for key in ('original_sources_sha256', 'original_compiler',
+                    'production_model_selection', 'complete_conversion_accepted', 'performance_accepted'):
+            if report[key] != first[key]:
+                raise RuntimeError('Process partition source/compiler/scope differs')
+    combined = copy.deepcopy(first)
+    combined.update(case_selection=None, process_partitioned=True, process_count=8,
+                    cases=[indexed[i]['cases'][0] for i in range(8)],
+                    fields={k: v for i in range(8) for k, v in indexed[i]['fields'].items()},
+                    inputs={k: v for i in range(8) for k, v in indexed[i]['inputs'].items()},
+                    case_count=8, rounds=72, fields_exact=1032,
+                    exact_bytes=sum(indexed[i]['exact_bytes'] for i in range(8)),
+                    started_ns=min(x['started_ns'] for x in reports),
+                    ended_ns=max(x['ended_ns'] for x in reports))
+    audit_report(combined)
+    return combined
 
 
 def audit_operators(campaign, raw_case=None, witness_campaign=None):

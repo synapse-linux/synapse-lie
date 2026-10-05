@@ -469,6 +469,7 @@ def main():
     for name in ('original-root', 'native-library', 'window-probe', 'abi-witness', 'output'):
         p.add_argument('--' + name, type=Path, required=True)
     p.add_argument('--frozen-witness', type=Path)
+    p.add_argument('--case', type=int, choices=range(8), help='Run one complete geometry in a fresh diagnostic process')
     p.add_argument('--event-observer',choices=('asynchronous','api-synchronized'),default='asynchronous')
     args = p.parse_args()
     args.output.mkdir(exist_ok=False)
@@ -476,6 +477,7 @@ def main():
               'event_observer': args.event_observer, 'private_host_gate': args.event_observer=='asynchronous',
               'numerical_coverage_reduced': False, 'production_callbacks_changed': False,
               'production_model_selection': False, 'complete_conversion_accepted': False, 'performance_accepted': False}
+    report['case_selection'] = args.case
     try:
         if abi.schema() != json.loads(args.abi_witness.read_text()):
             raise RuntimeError('Actual compiled C17 ABI differs from private ctypes representation')
@@ -492,12 +494,15 @@ def main():
                 raise RuntimeError('Original numerical build flags differ')
             report.setdefault('original_compiler', {})[name] = {'extension_sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
                                                               'flags_sha256': hashlib.sha256(flags).hexdigest()}
-        for nv in (24, 48):
-            for layers, streams, capacity in ((1, 1, 65), (2, 3, 132), (36, 1, 9), (2, 1, 2048)):
-                case = Case(args, report, len(report['cases']), nv, layers, streams, capacity, gdn, gdn_io, gdn_multi, shift)
-                report['cases'].append(case.run())
-                (args.output / 'result.json').write_text(json.dumps(report, indent=2) + '\n')
-                del case
+        geometries = [(nv, layers, streams, capacity) for nv in (24, 48)
+                      for layers, streams, capacity in ((1, 1, 65), (2, 3, 132), (36, 1, 9), (2, 1, 2048))]
+        for index, (nv, layers, streams, capacity) in enumerate(geometries):
+            if args.case is not None and args.case != index:
+                continue
+            case = Case(args, report, index, nv, layers, streams, capacity, gdn, gdn_io, gdn_multi, shift)
+            report['cases'].append(case.run())
+            (args.output / 'result.json').write_text(json.dumps(report, indent=2) + '\n')
+            del case
         torch.cuda.synchronize()
         if report['original_sources_sha256'] != original_sources(args.original_root):
             raise RuntimeError('Original source changed during comparison')
