@@ -1,5 +1,20 @@
 # DS4 / synapse-lie coordination
 
+## Original model observer failure retained; corrected R2 admitted — 2026-10-05
+
+Actual-model R1 ends125, observer-build/native0 and original capture1 on an
+absolute scratch-parity diagnostic assertion after upstream synthetic warmup.
+Supervisor58767/start90096021 is absent, launcher reaped125; source/artifact,
+reference STOP/configuration and free-GPU postflight all pass. Result SHA256
+1303d2f01510768f7ff6ea66ac8e978e7114bea64dbcc9d39bdb901f347c639b.
+R2/capsule12932e54437d80dd retains that result and every source/artifact, leaves
+the SDK/native diagnostic unchanged, and corrects only original diagnostic
+bank-label mapping. No reset of original runtime state or numerical field loss.
+Supervisor69856/start90161854 owns the same EX|NB lease66306/inode35395086;
+observer-build0/native arm active. Performance capsule0f9cd2d7e0926838 remains
+unlaunched, requiring successful retired R2 model parity. No reference service
+activation, foreign signal, dependency/tuning/publication or other-machine work.
+
 ## Complete cycle retired; actual-model lease admitted — 2026-10-05
 
 R8 native-gdn-cycle-qualification-r8 finishes0/all46 arms. Each ordinary,

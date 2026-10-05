@@ -6,9 +6,20 @@ sanitizers, each covering eight geometries/72 rounds/1,032 whole fields and
 11,305,173,984 exact bytes. All46 R8 arms finish0, its supervisor has retired,
 and every preservation/reference STOP/free-GPU postflight check passes.
 [Immutable receipt](benchmarks/2026-10-05/model-cycle/cycle-qualified.json).
-The selected-model controller is admitted on `.158`: observer-build0,
-native original-pending arm active. Model equality and uninstrumented
-performance remain open until both actual runs and their complete audits finish.
+Selected-model R1 retains125: observer-build/native arms0, original diagnostic
+assertion1 because its absolute scratch-parity assumption ignored upstream's
+synthetic warmup. Its supervisor retired and all postflight checks passed.
+R2/capsule12932e54437d80dd preserves the failed result, sources and native
+diagnostic. Only the original read-only observer changes: it records actual
+initial/final physical bank labels, checks every255 acceptance and compares
+request-relative parity, without resetting or modifying the original engine.
+All984 field bytes and both live banks remain in the comparison. Host controls
+exercise both initial labels and refuse eight malformed observer admissions;
+these are diagnostic checks, not model evidence.
+[Immutable preparation/failure receipt](benchmarks/2026-10-05/model-cycle/warm-bank-preparation.json).
+R2 is admitted on `.158`: observer-build0, native original-pending arm active.
+Model equality and uninstrumented performance remain open until both actual
+runs and their complete audits finish.
 
 The additive `lie_cuda_qwen_cycle_create/plan`, session cycle constructor and
 execution cycle constructor select the original C1 pending-fold decode path.
@@ -79,7 +90,8 @@ I/O16, temperature0/seed1234 and no MTP. Diagnostic waits invalidate performance
 measurements. Actual model, CUDA sanitizer/capture/fault and stable PP/TG gates
 remain open; preceding performance values do not qualify this new source.
 
-The full-model controller is prepared as immutable capsule `32ceed6370e0db04`.
+The initial full-model controller was prepared as capsule `32ceed6370e0db04`;
+its original observer failure and corrected R2 are described above.
 It checks that the SDK's cycle sources match the independently qualified cycle,
 then compares all 984 fields, pending metadata, 256 output IDs and all 256 actual
 8-byte device token/status records. It uses a separately linked diagnostic and
@@ -108,8 +120,9 @@ and OR-retention controls. R8 then reruns all five complete modes in eight
 fresh-process geometries each. The large36-layer/NV48 racecheck now finishes0,
 matching all129 fields. Remaining modes/model/performance gates remain open.
 
-The subsequent performance controller, capsule `1e8d6c0912eb9aba`, is prepared
-for the same 131072-token prompt and 256 AR outputs. Each backend loads its
+The subsequent performance controller, capsule `0f9cd2d7e0926838`, is prepared
+for the retired successful R2 gate, with the same 131072-token prompt and
+256 AR outputs. Each backend loads its
 weights once, runs one warmup and three measured fresh-session trials at C1,
 with chunk2048/KV8/temperature0/seed1234 and no MTP. Native selects
 `--gdn-flow original`, device sampling and 16 I/O workers. Every full output

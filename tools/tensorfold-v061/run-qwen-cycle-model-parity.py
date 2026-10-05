@@ -11,7 +11,7 @@ import struct
 import time
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--capsule',required=True);p.add_argument('--attempt',required=True);a=p.parse_args()
-if a.attempt!='native-qwen-cycle-model-parity-r1' or len(a.capsule)!=16 or any(c not in '0123456789abcdef' for c in a.capsule):p.error('Expected private model attempt/capsule')
+if a.attempt not in ('native-qwen-cycle-model-parity-r1','native-qwen-cycle-model-parity-r2') or len(a.capsule)!=16 or any(c not in '0123456789abcdef' for c in a.capsule):p.error('Expected private model attempt/capsule')
 ROOT=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark')
 CAP=ROOT/'capsules'/a.capsule;BASE=ROOT/'capsules/801f56ba21ff5eba'
 SDK=ROOT/'evidence/native-qwen-cycle-model-build-r2';COMPILED=ROOT/'builds/native-qwen-cycle-model-build-r2/source'
@@ -48,6 +48,18 @@ def retired(result):
 try:
  fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB);acquired=True;lease=o.check_lease(fd,ROOT/'coordination/gpu.lock');record['lease']=lease
  if (lease['device'],lease['inode'])!=(66306,35395086):raise RuntimeError('Persistent lease changed')
+ if a.attempt=='native-qwen-cycle-model-parity-r2':
+  failed=ROOT/'evidence/native-qwen-cycle-model-parity-r1';failure=json.loads((failed/'result.json').read_text());retired(failure)
+  if failure['exit_code']!=125 or [(x['name'],x['exit_code']) for x in failure['arms']]!=[('observer-build',0),('native',0),('original-v061',1)]:raise RuntimeError('Retained original-observer failure differs')
+  record['previous_observer_failure_sha256']=digest(failed/'result.json')
+  sources += [Path(x) for x in failure['source_files_verified'] if Path(x) not in sources]
+  artifacts.update(failure['retained_artifacts_sha256'])
+  for path in (failed/'result.json',failed/'native.jsonl',failed/'original-v061/command.log',ROOT/'builds/native-qwen-cycle-model-parity-r1/capture-model'):
+   artifacts[str(path)]=digest(path)
+  old_cap=Path(failure['capsule']);old_manifest=json.loads((old_cap/'source-manifest.json').read_text())
+  for name in ('tests/cuda_qwen_cycle_model_capture.c',):
+   if digest(CAP/name)!=old_manifest[name]:raise RuntimeError('Native diagnostic changed')
+  record['native_diagnostic_unchanged']=True
  sdk=json.loads((SDK/'result.json').read_text());retired(sdk)
  if [(x['name'],x['exit_code']) for x in sdk['arms'][:2]]!=[('sdk-configure',0),('sdk-build',0)]:raise RuntimeError('Complete model SDK build missing')
  cpu=json.loads((CPU/'result.json').read_text());retired(cpu)
@@ -148,6 +160,10 @@ for argv in commands:
   if not size or not witnesses[name]['equal']:save('fields.json',witnesses);raise RuntimeError('Complete model field differs: '+name)
  save('fields.json',witnesses)
  if json.loads((left/'pending-state.json').read_text())!=json.loads((right/'pending-state.json').read_text()):raise RuntimeError('Final pending metadata differs')
+ original_capture=json.loads((OUT/'original-capture.json').read_text())
+ initial=original_capture['initial_physical_scratch_parity'];final=original_capture['final_physical_scratch_parity']
+ if initial not in (0,1) or final!=(initial^1) or original_capture['request_relative_scratch_parity']!=1 or original_capture['counts']['pending_keeps']!=255 or original_capture['original_state_reset_for_capture'] is not False:raise RuntimeError('Original warmup bank-label mapping differs')
+ record['original_bank_mapping']={key:original_capture[key] for key in ('initial_physical_scratch_parity','final_physical_scratch_parity','request_relative_scratch_parity','bank_bytes_relabelled_only','original_state_reset_for_capture')}
  native=[json.loads(x) for x in (OUT/'native.jsonl').read_text().splitlines()];original=json.loads((OUT/'original.json').read_text())
  requests=[x for x in native if x.get('event')=='request'];expected_ids=original['requests'][0]['ids']
  if len(requests)!=1 or requests[0]['outcome'] or len(expected_ids)!=256 or requests[0]['ids']!=expected_ids or native[-1].get('exit_code')!=0:raise RuntimeError('Complete output sequence differs')

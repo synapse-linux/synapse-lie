@@ -18,7 +18,13 @@ import torch
 from tensorfold.families.qwen4_exp.cuda import forward,multi,gdn_multi
 originals={name:getattr(forward,name) for name in ('finish','gdn_block','commit')}
 original_multi_commit=multi.commit
-counts={'logits':0,'prefill':0,'decode':0,'linear_inputs':0}
+counts={'logits':0,'prefill':0,'decode':0,'linear_inputs':0,'pending_keeps':0}
+# MultiDecoder.warm() already ran one synthetic decode before these hooks.
+# Physical scratch labels therefore start at 1, unlike a fresh native owner.
+# Preserve that original state; compare request-relative bank parity and record
+# both actual physical labels separately. Compare every bank's live bytes.
+initial_scratch_parity=engine.engine.multi.gdn.parity
+assert initial_scratch_parity in (0,1)
 last_table=None
 last_held=None
 last_y=None
@@ -30,7 +36,12 @@ gdn_multi.shared.tree=tree
 original_keep=gdn_multi.keep
 def keep(t,kept):
     global last_table,last_held
-    last_table=t;last_held=original_keep(t,kept);return last_held
+    assert t.cur==initial_scratch_parity^(counts['pending_keeps']&1)
+    assert list(kept)==[1] and len(t.segs)==1
+    last_table=t;last_held=original_keep(t,kept)
+    counts['pending_keeps']+=1
+    assert t.scratch.parity==initial_scratch_parity^(counts['pending_keeps']&1)
+    return last_held
 gdn_multi.keep=keep
 
 
@@ -70,7 +81,9 @@ def commit(w,st,b,rows,keep,at=0,states=True):
         # Cache/history use the preceding post-commit witness names. The
         # delayed recurrent state is captured separately below as pending.
         capture_state(st,'decode');counts['decode']+=1
-        assert last_table is not None and last_held==[[0]] and last_table.scratch.parity==1
+        assert last_table is not None and last_held==[[0]],last_held
+        assert counts['pending_keeps']==OUTPUTS-1,counts
+        assert last_table.scratch.parity==initial_scratch_parity^1
         sc=last_table.scratch;bank=1-sc.parity
         for layer,li in st.lin_index.items():
             snapshot(f'pending-layer-{layer:02d}-recurrent',st.rec[st.cur[li],li])
@@ -84,7 +97,8 @@ def commit(w,st,b,rows,keep,at=0,states=True):
         snapshot('pending-final-out',b.gout[:1]);snapshot('pending-final-xs',b.gxs[:1])
         assert len(set(st.cur))==1
         (DEST/'pending-state.json').write_text(json.dumps({'position':st.pos,'accepted_rounds':OUTPUTS-1,
-            'pending_streams':1,'scratch_parity':sc.parity,'selected_bank':st.cur[0],'held_rows':last_held[0]},indent=2)+'\n')
+            'pending_streams':1,'scratch_parity':sc.parity^initial_scratch_parity,
+            'selected_bank':st.cur[0],'held_rows':last_held[0]},indent=2)+'\n')
     return result
 
 
@@ -115,11 +129,15 @@ forward.finish=finish;forward.gdn_block=gdn;forward.commit=commit;multi.commit=c
 try:
     ids=[int(word) for word in (OUT/'prompt.tokens').read_text().split()];assert len(ids)==PROMPT
     result=engine.run(ids,OUTPUTS,1,0,20,.95,1234,False)
-    assert counts=={'logits':OUTPUTS,'prefill':1,'decode':1,'linear_inputs':36},counts
+    assert counts=={'logits':OUTPUTS,'prefill':1,'decode':1,'linear_inputs':36,'pending_keeps':OUTPUTS-1},counts
     (OUT/'original.json').write_text(result+'\n');(OUT/'original-header.json').write_text(engine.header+'\n')
     (OUT/'original-capture.json').write_text(json.dumps({'exit_code':0,'counts':counts,
         'prefill_state_frontier':PROMPT,'decode_input_frontier':LAST-1,'decode_cache_frontier':LAST,
-        'pending_last_recurrent_row_excluded':False,'timings_usable':False},indent=2)+'\n')
+        'pending_last_recurrent_row_excluded':False,'timings_usable':False,
+        'initial_physical_scratch_parity':initial_scratch_parity,
+        'final_physical_scratch_parity':last_table.scratch.parity,
+        'request_relative_scratch_parity':last_table.scratch.parity^initial_scratch_parity,
+        'bank_bytes_relabelled_only':True,'original_state_reset_for_capture':False},indent=2)+'\n')
 finally:
     gdn_multi.shared.tree=original_tree
     gdn_multi.keep=original_keep

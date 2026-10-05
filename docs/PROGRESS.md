@@ -1,5 +1,24 @@
 # Isolated OpenAI reactive API increment
 
+## Original observer warmup labels corrected; model R2 active — 2026-10-05
+
+Actual model R1/capsule32ceed6370e0db04 retains125: native C completes0 with
+all256 outputs, logits/sample captures and final accepted pending frontier;
+original capture exits1 on its absolute scratch-parity assertion. The unchanged
+original engine performs a synthetic decode during startup, so its scratch
+labels need a request-relative mapping. Its supervisor is absent and all
+source/artifact/reference/free-GPU postflight checks pass.
+
+R2/capsule12932e54437d80dd changes only that original diagnostic: preserve actual
+initial/final labels, verify all255 kept frontiers, compare relative parity and
+every984 complete field byte, including both live banks. No original state
+reset, numerical source/SDK change or field removal occurs. Host controls cover
+both initial parities and eight malformed admissions. Observer-build0; actual
+native model arm runs under the same serial `.158` lease. Performance capsule
+0f9cd2d7e0926838 now requires the successful retired R2 gate. Model equality,
+performance and complete conversion remain open.
+[Failure/preparation receipt](benchmarks/2026-10-05/model-cycle/warm-bank-preparation.json).
+
 ## Complete CUDA cycle qualified; actual 128K model comparison active — 2026-10-05
 
 R8 completes0: all46 owned arms, including validator controls and all eight
