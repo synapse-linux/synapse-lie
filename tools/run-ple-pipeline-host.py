@@ -18,6 +18,7 @@ def main():
     output.mkdir(parents=True, exist_ok=False)
     sources = ['CMakeLists.txt', 'include/lie/read_ahead.h', 'src/read_ahead.c',
                'include/lie/io.h', 'src/io.c', 'include/lie/wake.h', 'src/wake.c',
+               'include/lie/io_pool.h', 'src/io_pool.c', 'tests/test_io_pool.c',
                'include/lie/qwen_ple_pipeline.h', 'src/models/qwen_ple_pipeline.c',
                'include/lie/generation.h', 'src/generation.c',
                'include/lie/cuda_qwen_session.h', 'src/cuda_qwen_session.c',
@@ -32,9 +33,9 @@ def main():
                'tools/check-read-ahead-original.py', 'tools/check-ple-pipeline-original.py',
                'tools/run-ple-pipeline-host.py']
     hashes = {n: hashlib.sha256((root/n).read_bytes()).hexdigest() for n in sources}
-    targets = ['test-ple-pipeline', 'test-read-ahead', 'test-io', 'test-generation',
+    targets = ['test-io-pool', 'test-ple-pipeline', 'test-read-ahead', 'test-io', 'test-generation',
                'test-qwen-session-owner', 'test-cuda-generation-owner', 'test-cuda-bench-owner']
-    tests = ['ple-pipeline-owner-cpu', 'read-ahead-owner-cpu', 'bounded-io-cpu',
+    tests = ['shared-io-pool-cpu', 'ple-pipeline-owner-cpu', 'read-ahead-owner-cpu', 'bounded-io-cpu',
              'reactive-generation-cpu', 'qwen-session-owner-cpu',
              'cuda-generation-owner-cpu', 'cuda-bench-owner-cpu']
     configs = [('san', 'gcc', 'Debug')] if args.san else [

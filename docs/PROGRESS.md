@@ -1,5 +1,36 @@
 # Isolated OpenAI reactive API increment
 
+## PLE shared lazy gather pools and original pinned-copy audit — 2026-10-05
+
+New model/platform/client-independent MIT C17 `lie_io_pool`, linked by the
+shared core, supplies two I/O dispatch callers with one lazy worker ceiling.
+Each PLE table now has a single-worker future queue and a lazy gather pool
+shared by current and future reads. Small selected-row gathers (<1024) and W1
+stay inline on their I/O worker. Original-flow bench uses one separate direct
+worker, keeping I/O off the inference creator, and reports future/direct/lazy
+maximum/actually-started counts and planned stack/heap bytes separately.
+
+24 focused CTest executions pass Debug/Release/ASan/UBSan/LeakSanitizer.
+1/4/16-worker two-caller controls establish the shared limit, lazy startup,
+no creator copy, ordered error, reuse, partial startup and failed-join retirement.
+30 unchanged-original comparisons pass:9 keyed futures,6 next-piece forecasts
+and15 complete raw-to-pinned boundaries from five prompt/decode windows.
+The original `stage_ple_rows` also copies gathered raw arrays into pinned HOST
+buffers. The preceding claim that this is automatically an extra native step
+was incorrect; old receipts remain immutable. Torch/device copies in this
+oracle are explicitly recorded byte boundaries, with no CPU model forward.
+
+The source audit exposes the remaining actual gather discrepancy: original
+per-file destination grouping, repeated-row copying and balanced512-row-derived
+parts versus native heap sorting, adjacent-row coalescing and component jobs in
+a1 MiB read window. That selected gather algorithm, full transfer placement,
+physical allocations and batching still require alignment. No GPU/performance
+acceptance follows from worker topology or equal staging bytes. Preparation
+build2 (obsolete usleep declaration) and audit1 (ambiguous line marker) remain
+retained; corrected source-bound controls pass. No remote action, GPU lease/run,
+model-file mutation, publication or other model fork action occurs.
+[Contract, qualified receipt and source audit](READ-AHEAD.md).
+
 ## Model-wide PLE next-piece pipeline HOST-qualified — 2026-10-05
 
 The original-cycle CUDA bench now uses the shared C17 keyed-future core with

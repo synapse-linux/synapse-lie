@@ -11,9 +11,11 @@ depth2 keyed-future behavior in HOST controls, including independent progress
 of anticipated reads and ordinary misses. Six CTest executions and nine
 unchanged-original comparisons pass in Debug/Release/ASanUBSanLSan. The
 original-cycle bench now binds model-wide tables, actual next prompt pieces
-and a shared completion wake to that owner.21 focused HOST test executions
-and15 unchanged-original comparisons pass for this integration. Actual-model
-GPU qualification, pool/copy/memory alignment and performance remain open.
+and a shared completion wake to that owner. A lazy gather pool is now shared
+by each table's current/future reads.24 focused HOST test executions and30
+unchanged-original comparisons pass, including full raw-to-pinned bytes.
+Original row gather/transfer/memory alignment, actual-model GPU qualification
+and performance remain open.
 The first restoration sends FP32 output-projection slices to their original
 HC consumer in both decode branches. Host/ARM64 ownership tests and the actual
 128K model comparison pass: all1848 complete fields agree, including864 new

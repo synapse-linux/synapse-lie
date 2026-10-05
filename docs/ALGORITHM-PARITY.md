@@ -9,12 +9,18 @@ future/direct progress in HOST controls. Nine unchanged-original comparisons
 and six Debug/Release/ASanUBSanLSan CTests pass. This is a necessary shared
 ownership component. The original-cycle bench now binds model-wide per-table
 futures, actual next prompt pieces, predictive history and common readiness.
-21 focused HOST executions and15 original comparisons qualify this wiring.
-A fresh source-bound ARM64/GPU/model witness is required. Fixed per-table
-future pools/shared direct helpers differ from original lazy gather/future
-pools; completed raw data is additionally copied into current pinned staging.
-Those thread/copy/storage differences, broader batching and memory alignment
-must be closed before the PLE or whole-engine algorithm gate can close.
+The model now shares a lazy gather pool between each table's current/future
+dispatch lanes, with one future worker per table and one additional direct
+I/O worker off the inference creator.24 focused HOST executions and30 exact
+original comparisons qualify this wiring and full raw-to-pinned bytes.
+The original also performs that pinned copy; its previous description as an
+automatically additional native step was incorrect. The new
+[HOST flow source audit](benchmarks/2026-10-05/read-ahead/host-flow-audit.json)
+records the actual open differences: original per-file unsorted/duplicate
+row copying and balanced parts versus native sorted/coalesced component reads;
+whole transfer placement, physical storage, broader batching and memory.
+Those gates and a fresh source-bound ARM64/GPU/model witness must close before
+the PLE or whole-engine algorithm gate can close.
 
 ## Original multi model graph C1 numerical/dispatch witness qualified
 

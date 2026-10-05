@@ -59,6 +59,19 @@ the queue must remain alive during the call.
 
 ## Cancellation and retirement
 
+The generic `lie_io_pool` supplies a separate `lie_io_batch` for two concurrent
+current/future I/O callers sharing one gather-worker ceiling. Creation allocates
+fixed metadata only. Submitted items grow workers lazily to the admitted bound,
+using idle-worker credits; each stack is512 KiB and budgeted outside heap.
+The inference creator and recursive same-pool worker calls refuse. All invoked
+items finish before named batch return, including errors; lowest item failure
+wins deterministically. Caller pressure refuses before submission. Close
+refuses active batches before mutation, then retains the pool through actual
+worker exits/notices and checked joins, including partial lazy startup failure.
+This changes worker sharing, not the caller's row-selection/copy algorithm.
+1/4/16-worker two-caller, reuse/error and partial create/join HOST controls pass
+Debug/Release/ASan/UBSan/LeakSanitizer. [Model integration scope](READ-AHEAD.md).
+
 Cancellation before dispatch suppresses the callback. Cancellation after dispatch
 is a cooperative latch: the callback may finish its current read, and ownership
 does not change. A ready cancellation is visible when the creator takes the

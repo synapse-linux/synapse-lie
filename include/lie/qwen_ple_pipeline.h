@@ -3,6 +3,7 @@
 #define LIE_QWEN_PLE_PIPELINE_H
 #include "lie/qwen_model_weights.h"
 #include "lie/read_ahead.h"
+#include "lie/io_pool.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -26,7 +27,10 @@ typedef struct {
 } lie_qwen_ple_pipeline_state;
 /* Model-wide sparse table futures, never per HTTP request. Metadata-only plan;
  * no payload/hash, GPU or worker. Includes raw result/scratch/key pools, one
- * fixed future queue per PLE table and their explicit 512 KiB worker stacks.
+ * one-worker future queue and lazy shared gather pool per PLE table, including
+ * their admitted 512 KiB worker stacks. queue_bytes describes future queues;
+ * own_host_bytes includes separate shared gather-pool metadata. background_workers
+ * counts future plus maximum lazy gather workers, excluding the direct queue.
  * Excludes borrowed model/index, direct queue, shared wake and OS overhead. */
 lie_status lie_qwen_ple_pipeline_plan(const lie_qwen_model_weights *,const lie_qwen_ple_pipeline_options *,lie_qwen_ple_pipeline_sizes *,lie_error *);
 /* Every queue in the inference group, including direct, must notify wake.
@@ -47,6 +51,7 @@ lie_status lie_qwen_ple_pipeline_observe(lie_qwen_ple_pipeline *,lie_qwen_ple_pi
 lie_status lie_qwen_ple_pipeline_release(lie_qwen_ple_pipeline *,lie_qwen_ple_pipeline_ticket,lie_error *);
 lie_status lie_qwen_ple_pipeline_cancel(lie_qwen_ple_pipeline *,lie_qwen_ple_pipeline_ticket,lie_error *);
 lie_status lie_qwen_ple_pipeline_snapshot(lie_qwen_ple_pipeline *,lie_qwen_ple_pipeline_state *,lie_error *);
+lie_status lie_qwen_ple_pipeline_gather_snapshot(lie_qwen_ple_pipeline *,uint32_t ordinal,lie_io_pool_state *,lie_error *);
 /* Refuses borrowers before mutation. Then removes future eligibility, cancels
  * and retires only owned reads/queues. Returns INVALID while actual I/O runs;
  * caller waits on shared wake, drains it, and retries. Never closes direct,

@@ -23,13 +23,18 @@ are reported and accounted separately from queue heap.
 [PLE next-piece read-ahead](READ-AHEAD.md). The default eager flow retains
 current-window reads. Original-flow planning reports future queue/worker,
 stack, HOST buffer and queue bytes separately from direct `io_workers`.
-With T PLE tables and W configured gather workers there are W×(T+1) explicit
-I/O workers in total; pool layout and extra raw-to-pinned copying still require
-algorithm/memory alignment with the original. The model-wide PLE owner and
+With T PLE tables and W configured gather workers there are T single-worker
+future queues, T shared lazy gather pools (up to W workers each), and one direct
+dispatch worker: at most T×(W+1)+1 explicit I/O workers. `--io-workers` configures
+W, while `io_workers`/`direct_io_workers` report the actual direct worker count.
+`ple_gather_workers` reports the number actually started. Original per-file
+row copying/partition, transfer placement and physical memory still require
+algorithm alignment. The original also copies raw rows into pinned staging.
+The model-wide PLE owner and
 common completion wake are shared across sessions/resident trials, while
 accepted KV/recurrent/history state remains fresh per trial. A `ple_read_ahead`
 snapshot reports physical reads/reuse; consumed session bytes have a different
-scope.21 focused HOST test executions and15 unchanged-original comparisons
+scope.24 focused HOST test executions and30 unchanged-original comparisons
 qualify flow/lifetimes, with fake CUDA. A fresh actual-model GPU witness and
 matched timing remain required for this new source.
 

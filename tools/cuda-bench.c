@@ -152,7 +152,7 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
     if(!add(&allowance,sampler) || allowance>SIZE_MAX)return LIE_RESOURCE_LIMIT;
     p->generator=(lie_generator_options){.sampling=o->sampling,.max_tokens=o->outputs,.keep_prefill_logits=o->keep_prefill_logits,.memory_budget_bytes=(size_t)allowance};
     if(!o->ignore_eos)for(uint32_t i=0;i<c->eos_count;++i)p->generator.stop_ids[p->generator.stop_count++]=(int32_t)c->eos[i];
-    p->io=(lie_io_options){c->ple_count?c->ple_count*o->users:1,sizeof(lie_qwen_ple_read),SIZE_MAX,o->io_workers};
+    p->io=(lie_io_options){c->ple_count?c->ple_count*o->users:1,sizeof(lie_qwen_ple_read),SIZE_MAX,o->original_gdn?1:o->io_workers};
     p->flow=(lie_flow_options){1,sizeof(lie_generator_token),SIZE_MAX};
     size_t io,flow;
     if(lie_io_storage(&p->io,&io)!=LIE_IO_OK || lie_flow_storage(&p->flow,&flow)!=LIE_FLOW_OK)return LIE_INVALID;
@@ -163,7 +163,7 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
     p->accounted=per*o->users;
     if(o->original_gdn && (!add(&p->accounted,p->pipeline_sizes.total_bytes) || !add(&p->accounted,lie_wake_storage())))return LIE_RESOURCE_LIMIT;
     if(!add(&p->accounted,p->weights.device_budget_bytes) || !add(&p->accounted,p->weights.staging_budget_bytes) ||
-       !add(&p->accounted,io) || !add(&p->accounted,(uint64_t)o->io_workers*LIE_IO_WORKER_STACK_BYTES) || !add(&p->accounted,(uint64_t)(o->context-o->outputs)*4))return LIE_RESOURCE_LIMIT;
+       !add(&p->accounted,io) || !add(&p->accounted,(uint64_t)p->io.workers*LIE_IO_WORKER_STACK_BYTES) || !add(&p->accounted,(uint64_t)(o->context-o->outputs)*4))return LIE_RESOURCE_LIMIT;
     return LIE_OK;
 }
 struct bench_request {
@@ -308,10 +308,11 @@ static int close_shared(lie_io **io,lie_cuda_qwen_weights **weights,lie_qwen_ple
 static int execute(const struct bench_options *o,lie_qwen_model_weights *host,const int32_t *ids,uint32_t n,FILE *out) {
     lie_error error={0};struct bench_plan p;lie_status r=plan(o,host,n,&p,&error);
     if(r!=LIE_OK) { diagnostic("plan",r,&error);return 2; }
-    fprintf(out,"{\"event\":\"plan\",\"schema\":\"%s\",\"engine\":\"lie-owned-cuda\",\"prompt_tokens\":%u,\"output_limit\":%u,\"context\":%u,\"chunk\":%u,\"concurrency\":%u,\"kv_bits\":%u,\"weights_bytes\":%"PRIu64",\"loading_peak_device_bytes\":%"PRIu64",\"loading_staging_bytes\":%"PRIu64",\"session_device_bytes\":%"PRIu64",\"session_pinned_bytes\":%"PRIu64",\"session_host_bytes\":%"PRIu64",\"accounted_bytes\":%"PRIu64",\"memory_budget_bytes\":%"PRIu64",\"io_workers\":%u,\"io_worker_stack_bytes\":%"PRIu64",\"metadata_only\":%s",o->resident?"synapse-lie.cuda-bench.v2":"synapse-lie.cuda-bench.v1",n,o->outputs,o->context,p.session.max_rows,o->users,o->kv_bits,p.resident,p.weights.device_budget_bytes,p.weights.staging_budget_bytes,p.sizes.device_bytes,p.sizes.pinned_bytes,p.sizes.host_bytes,p.accounted,o->budget,o->io_workers,(uint64_t)o->io_workers*LIE_IO_WORKER_STACK_BYTES,o->plan_only?"true":"false");
+    fprintf(out,"{\"event\":\"plan\",\"schema\":\"%s\",\"engine\":\"lie-owned-cuda\",\"prompt_tokens\":%u,\"output_limit\":%u,\"context\":%u,\"chunk\":%u,\"concurrency\":%u,\"kv_bits\":%u,\"weights_bytes\":%"PRIu64",\"loading_peak_device_bytes\":%"PRIu64",\"loading_staging_bytes\":%"PRIu64",\"session_device_bytes\":%"PRIu64",\"session_pinned_bytes\":%"PRIu64",\"session_host_bytes\":%"PRIu64",\"accounted_bytes\":%"PRIu64",\"memory_budget_bytes\":%"PRIu64",\"io_workers\":%u,\"io_worker_stack_bytes\":%"PRIu64",\"metadata_only\":%s",o->resident?"synapse-lie.cuda-bench.v2":"synapse-lie.cuda-bench.v1",n,o->outputs,o->context,p.session.max_rows,o->users,o->kv_bits,p.resident,p.weights.device_budget_bytes,p.weights.staging_budget_bytes,p.sizes.device_bytes,p.sizes.pinned_bytes,p.sizes.host_bytes,p.accounted,o->budget,p.io.workers,(uint64_t)p.io.workers*LIE_IO_WORKER_STACK_BYTES,o->plan_only?"true":"false");
     fprintf(out,",\"gdn_flow\":\"%s\"",o->original_gdn?"original-pending":"eager");
-    fprintf(out,",\"ple_flow\":\"%s\",\"future_io_queues\":%u,\"future_io_workers\":%u,\"future_io_worker_stack_bytes\":%"PRIu64",\"future_host_bytes\":%"PRIu64",\"future_queue_bytes\":%"PRIu64,
-            o->original_gdn?"original-read-ahead":"current-window",p.pipeline_sizes.tables,p.pipeline_sizes.background_workers,p.pipeline_sizes.worker_stack_bytes,p.pipeline_sizes.own_host_bytes,p.pipeline_sizes.queue_bytes);
+    fprintf(out,",\"ple_flow\":\"%s\",\"future_io_queues\":%u,\"future_io_workers\":%u,\"future_io_worker_stack_bytes\":%"PRIu64",\"gather_pool_workers\":%u,\"gather_pool_worker_stack_bytes\":%"PRIu64",\"direct_io_workers\":%u,\"future_host_bytes\":%"PRIu64",\"future_queue_bytes\":%"PRIu64,
+            o->original_gdn?"original-read-ahead":"current-window",p.pipeline_sizes.tables,p.pipeline_sizes.tables,(uint64_t)p.pipeline_sizes.tables*LIE_IO_WORKER_STACK_BYTES,
+            p.pipeline_sizes.tables*o->io_workers,(uint64_t)p.pipeline_sizes.tables*o->io_workers*LIE_IO_WORKER_STACK_BYTES,p.io.workers,p.pipeline_sizes.own_host_bytes,p.pipeline_sizes.queue_bytes);
     if(o->resident)fprintf(out,",\"warmups\":%u,\"repetitions\":%u,\"state_policy\":\"fresh-session-per-trial\"",o->warmups,o->repetitions);
     fputs("}\n",out);
     if(fflush(out))return 3;
@@ -368,6 +369,11 @@ cleanup:
     if(pipeline) {
         lie_qwen_ple_pipeline_state ps;r=lie_qwen_ple_pipeline_snapshot(pipeline,&ps,&error);
         if(r!=LIE_OK) { diagnostic("PLE pipeline snapshot",r,&error);return 4; }
+        uint32_t threads=0;
+        for(uint32_t i=0;i<p.pipeline_sizes.tables;++i) {
+            lie_io_pool_state pool;r=lie_qwen_ple_pipeline_gather_snapshot(pipeline,i,&pool,&error);if(r!=LIE_OK)return 4;threads+=pool.threads_started;
+        }
+        fprintf(out,"{\"event\":\"ple_gather_workers\",\"started\":%u,\"maximum\":%u,\"direct_workers\":%u,\"future_workers\":%u}\n",threads,p.pipeline_sizes.tables*o->io_workers,p.io.workers,p.pipeline_sizes.tables);
         fprintf(out,"{\"event\":\"ple_read_ahead\",\"submitted\":%"PRIu64",\"hits\":%"PRIu64",\"misses\":%"PRIu64",\"duplicates\":%"PRIu64",\"evicted\":%"PRIu64",\"source_bytes\":%"PRIu64",\"staged_bytes\":%"PRIu64"}\n",ps.submitted,ps.hits,ps.misses,ps.duplicates,ps.evicted,ps.source_bytes,ps.staged_bytes);
     }
     if(close_shared(&io,&weights,&pipeline,&notice,&error))return 4;

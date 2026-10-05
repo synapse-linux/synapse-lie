@@ -104,8 +104,9 @@ tokens. `forward.read_ahead` computes every eligible layer's exact IDs and
 submits before current staging/compute. Original PLE futures belong to their
 model tables, rather than to one HTTP request or one session.
 
-`lie_qwen_ple_pipeline` owns sparse result/scratch pools and one future queue
-per PLE table. It borrows the model/index, direct queue and common wake. Exact
+`lie_qwen_ple_pipeline` owns sparse result/scratch pools, one single-worker
+future queue and one shared lazy gather pool per PLE table. Current/future
+gathers use the same table pool. It borrows the model/index, direct queue and common wake. Exact
 keys and raw results persist across sessions and resident bench trials, subject
 to the original depth2 eligibility policy. Session pinning and outstanding
 consumer tickets refuse close before mutation; actual I/O retirement precedes
@@ -127,40 +128,62 @@ completion on either lane wakes the shared inference flow without a new
 notification thread, periodic polling or an HTTP dependency.
 
 For T PLE tables and W configured gather workers, the pipeline creates T future
-queues with T×W explicit I/O workers, plus the existing W-worker direct queue.
-Each worker has a planned 512 KiB stack. The model owner plans raw/scratch/key
-storage and queue/stack bytes once; sessions charge their own pinned staging
-and IDs while omitting duplicate gather scratch. Native fixed pools and shared
-direct helpers differ from the original's lazy per-table gather pools plus
-one future worker. This distinction and physical memory remain acceptance
-gates. The native transfer currently copies a completed raw result into owned
-session pinned staging; that extra copy and overlapping storage require review
-before any one-to-one memory/dataflow or performance claim.
+workers and admits up to T×W lazy gather workers, plus one direct dispatch
+worker in the original-cycle bench. Maximum explicit I/O workers are
+T×(W+1)+1, with512 KiB planned stacks. Metadata construction starts no gather
+worker; first threaded batches grow the shared pool up to W using idle-worker
+credits. Small gathers with fewer than1024 selected rows, and W1, remain inline
+on the I/O dispatch worker. The model owner plans raw/scratch/key/pool storage
+and queue/stack bytes once; sessions charge pinned current staging and IDs.
+
+The pinned copy is present in the original too: `stage_ple_rows` copies gathered
+raw words/scales/biases into pinned HOST buffers before nonblocking H2D. The
+preceding description of an automatically extra native raw-to-pinned copy was
+incorrect. Five complete native staging byte records now match that unchanged
+method per compiler, with only its Torch/device boundary recorded synthetically.
+Whole physical allocation and transfer placement remain open.
+
+The [source-bound HOST flow audit](benchmarks/2026-10-05/read-ahead/host-flow-audit.json)
+identifies the remaining gather difference: original HostTable groups destination
+indices by file, preserving duplicates, and copies balanced512-row-derived
+parts; native affine4 gathering still sorts/coalesces unique adjacent rows and
+dispatches components in a1 MiB window. The new shared worker topology does
+not make those row algorithms equivalent. Restore the original mapped-file
+selection and job partition before whole algorithm/performance acceptance.
 
 `--gdn-flow original` now selects this candidate in the CUDA bench. Plan JSON
-reports `ple_flow`, future queue/worker counts, stacks, queue bytes and owned
-HOST bytes. Shared physical source/staged bytes and reuse counters appear in
+reports `ple_flow`, future queue/worker counts, lazy gather worker maxima/stacks,
+`direct_io_workers`, queue bytes and owned HOST bytes. `io_workers` describes
+actual direct workers; `--io-workers` configures W in the original flow.
+`ple_gather_workers` reports actually started gather threads. Shared physical source/staged bytes and reuse counters appear in
 `ple_read_ahead`; these differ from per-session consumed-byte totals.
 
-Seven focused CTests pass in each GCC Debug, Clang Release and GCC
-ASan/UBSan/LeakSanitizer configuration:21 executions. Nine unchanged-original
-ReadAhead/key comparisons and six exact `_read_ahead` method comparisons pass.
+Eight focused CTests pass in each GCC Debug, Clang Release and GCC
+ASan/UBSan/LeakSanitizer configuration:24 executions, including the shared pool
+control. Nine unchanged-original ReadAhead/key, six exact `_read_ahead` and15
+complete `stage_ple_rows` byte comparisons pass:30 original comparisons.
 The latter compare actual generator current/next pieces and predictive history,
 including EOS and the short final piece. Synthetic sparse table bytes match
 an independent ordinary gather. A controlled future gate proves current
 progress while the next read remains blocked; cancellation and a deferred
 failed read preserve position7 and publish no output. Budget/physical pressure,
 consumer pinning, shared wake publication/retirement and failed rollback are
-also controlled. The device boundary is a lifetime stub, never CPU forward.
+also controlled. Two caller queues share the same1/4/16-worker ceiling with
+no creator copy; lazy startup, deterministic first error, reuse, partial
+worker creation and failed join retirement pass. The device boundary is a
+lifetime stub, never CPU forward.
 
 ```sh
 python3 -B tools/run-ple-pipeline-host.py --output evidence/ple-pipeline-host-fresh
 python3 -B tools/run-ple-pipeline-host.py --san --output evidence/ple-pipeline-san-fresh
 ```
 
-[Source-bound pipeline HOST receipt](benchmarks/2026-10-05/read-ahead/pipeline-host-qualified.json)
+[Source-bound shared-pool HOST receipt](benchmarks/2026-10-05/read-ahead/shared-pool-host-qualified.json)
 preserves command exits, preparation failures, exact original comparisons and
 raw/source hashes. Leak detection remains enabled outside the previously
 unsupported ptrace sandbox. No remote connection/build or GPU run occurs.
-A fresh source-bound ARM64/SM121 build and original actual-model witness are
-next. Whole-engine algorithm/memory/batching/performance parity remains open.
+The [preceding pipeline receipt](benchmarks/2026-10-05/read-ahead/pipeline-host-qualified.json)
+remains immutable and refers to its preceding fixed-pool source. Original row
+gather, whole transfer/memory alignment, fresh source-bound ARM64/SM121 linking
+and an original actual-model witness remain next. Whole-engine algorithm/
+memory/batching/performance parity remains open.

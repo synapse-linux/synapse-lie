@@ -10,8 +10,11 @@ dependencies remain unchanged. The new model-wide PLE pipeline, common I/O notic
 prompt-window/session/generator binding are independently authored MIT C17.
 The forecast diagnostic additionally executes unchanged `multi._read_ahead`
 with its external I/O call recorded. Synthetic sparse bytes and fake device
-ownership controls qualify HOST behavior only; actual-model GPU/performance,
-fixed-pool structure and extra raw-to-pinned copying remain separate gates.
+ownership controls qualify HOST behavior only. The new independently authored
+MIT C17 shared gather pool follows the original table-level lazy executor
+sharing; the original `stage_ple_rows` body also supplies the exact synthetic
+pinned-copy oracle. Actual-model GPU/performance, original row grouping/copy
+jobs, transfer placement and physical memory remain separate gates.
 
 The current-cache model mapping, graph-owned pinned staging/DEVICE table
 admission, original-cycle session selection and async lifetime fixtures are

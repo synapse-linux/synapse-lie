@@ -14,8 +14,10 @@ have separate lifetimes; borrowed model/index/direct queue/common wake remain
 live through checked pipeline retirement. Successful commit alone advances
 accepted history. Controlled HOST cancellation and deferred reader failure
 preserve position7 with no output; actual GPU fault/state qualification remains
-open for this new source. Pools, raw-to-pinned copy and broader memory/batching
-alignment are still explicit algorithm acceptance gates.
+open for this new source. Current/future gathers now share each table's lazy
+pool. The original also copies raw rows into pinned staging; complete HOST
+bytes match its unchanged method. Actual row selection/partition, transfer
+placement and broader memory/batching alignment remain algorithm gates.
 
 The original-cycle [multi graph](CUDA-QWEN-MULTI-GRAPH.md) freezes row/cache
 descriptors and pinned table prefixes from current state loans at each decode

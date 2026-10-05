@@ -16,7 +16,15 @@ own FD; wake lifetime includes partial creation and checked producer joins.
 Additive model-wide PLE pipeline and session/execution ahead constructors
 borrow the model/index/direct lane, retain future buffers and preserve explicit
 GPU/consumer retirement.21 focused HOST executions and15 original comparisons
-pass; source-bound ARM64/GPU/model qualification remains required.
+pass at its preceding checkpoint; source-bound ARM64/GPU/model qualification
+remains required. The additive generic `lie_io_pool` now supplies a borrowed
+`lie_io_batch` shared by two I/O dispatch callers, lazy workers bounded by an
+admitted ceiling and checked caller/worker retirement. It is linked by the
+shared core, with no model/HTTP/device types. Pipeline plan layouts stay intact:
+background_workers now counts future plus maximum lazy gather workers and
+own_host_bytes includes gather-pool metadata. An additive gather snapshot
+reports actual startup/retirement.24 current HOST executions and30 original
+comparisons qualify these changes. Row/transfer/memory algorithms remain open.
 
 Additive `lie_cuda_qwen_graph_multi_sizes`, `multi_plan` and `multi_create`
 admit pinned HOST/separate DEVICE tables without changing existing public

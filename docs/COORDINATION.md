@@ -1,5 +1,19 @@
 # DS4 / synapse-lie coordination
 
+## PLE shared lazy pool HOST checkpoint — 2026-10-05
+
+Only feature/dgx-spark source, persistent local builds/evidence and docs change.
+24 focused HOST Debug/Release/sanitizer controls and30 unchanged-original
+comparisons pass, including complete synthetic raw-to-pinned bytes. Leak
+detection remains enabled outside the known unsupported ptrace sandbox.
+Preparation/audit failures retain actual exits. No remote connection/build,
+GPU lease/run, heavyweight model hash/conversion, service activation, tuning,
+publication or .157/.161/DS4/MTP/vision action occurs. Pool sharing and lazy
+worker ceilings are aligned; selected original row gather, transfer placement,
+memory/batching and fresh source-bound ARM64/SM121/model qualification remain.
+No GPU is reserved; a later `.158` action requires fresh admission.
+[Scope and source-bound records](READ-AHEAD.md).
+
 ## Model-wide PLE pipeline HOST checkpoint — 2026-10-05
 
 Only feature/dgx-spark source, local builds/evidence and documentation change.

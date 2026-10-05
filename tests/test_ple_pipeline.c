@@ -18,6 +18,7 @@ static pthread_cond_t changed=PTHREAD_COND_INITIALIZER;
 static uint64_t gated_ids[128];static uint32_t gated_count,opened;static int started;
 static atomic_uint gather_calls,track_gate,fail_gate;static uint32_t trace_history;
 static const int32_t *trace_next;static uint32_t trace_next_rows;
+static unsigned char trace_raw[8192];static size_t trace_raw_bytes;static uint32_t trace_columns;
 static lie_execution_prompt_window provider;
 static lie_status traced_begin(void *context,const int32_t *ids,uint32_t rows,uint32_t mode,const int32_t *next,uint32_t next_rows,uint64_t *ticket,uint32_t *accepted,lie_error *e) {
     trace_next=next;trace_next_rows=next_rows;
@@ -37,6 +38,23 @@ lie_status __wrap_lie_qwen_ple_weights_gather_with_io(const lie_qwen_ple_weights
 }
 lie_status __real_lie_qwen_ngram_history(const lie_qwen_ngram *,const int32_t *,const int32_t *,uint32_t,int32_t *,lie_error *);
 static void ints(const int32_t *p,uint32_t n) { putchar('[');for(uint32_t i=0;i<n;++i)printf("%s%d",i?",":"",p[i]);putchar(']'); }
+static void hex(const void *data,size_t bytes) { const unsigned char *p=data;putchar('"');for(size_t i=0;i<bytes;++i)printf("%02x",p[i]);putchar('"'); }
+lie_status __real_lie_qwen_ple_pipeline_observe(lie_qwen_ple_pipeline *,lie_qwen_ple_pipeline_ticket,lie_qwen_ple_pipeline_result *,lie_error *);
+lie_status __wrap_lie_qwen_ple_pipeline_observe(lie_qwen_ple_pipeline *p,lie_qwen_ple_pipeline_ticket t,lie_qwen_ple_pipeline_result *out,lie_error *e) {
+    lie_status r=__real_lie_qwen_ple_pipeline_observe(p,t,out,e);
+    if(trace_history && r==LIE_OK && out->ready && out->status==LIE_OK && !out->cancelled) {
+        assert(out->bytes<=sizeof(trace_raw));memcpy(trace_raw,out->data,out->bytes);trace_raw_bytes=out->bytes;
+    }
+    return r;
+}
+lie_status __real_lie_cuda_qwen_graph_step(lie_cuda_qwen_graph *,const void *,size_t,lie_cuda_qwen_graph_next *,lie_error *);
+lie_status __wrap_lie_cuda_qwen_graph_step(lie_cuda_qwen_graph *g,const void *data,size_t bytes,lie_cuda_qwen_graph_next *out,lie_error *e) {
+    if(trace_history && data) {
+        assert(bytes==trace_raw_bytes && !memcmp(data,trace_raw,bytes));
+        printf("{\"scope\":\"ple-host-staging\",\"columns\":%u,\"raw\":",trace_columns);hex(trace_raw,bytes);fputs(",\"pinned\":",stdout);hex(data,bytes);puts("}");
+    }
+    return __real_lie_cuda_qwen_graph_step(g,data,bytes,out,e);
+}
 lie_status __wrap_lie_qwen_ngram_history(const lie_qwen_ngram *n,const int32_t *history,const int32_t *tokens,uint32_t count,int32_t *out,lie_error *e) {
     lie_status r=__real_lie_qwen_ngram_history(n,history,tokens,count,out,e);
     if(trace_history && r==LIE_OK) {
@@ -62,7 +80,7 @@ static lie_qwen_ple_pipeline_result result(lie_qwen_ple_pipeline *p,lie_qwen_ple
 static lie_io *queue(lie_wake *wake) { lie_io *q=NULL;lie_io_options o={4,sizeof(lie_qwen_ple_read),1024*1024,4};assert(lie_io_create_notified(&o,wake,&q)==LIE_IO_OK);return q; }
 static lie_qwen_ple_pipeline *pipeline(const lie_qwen_model_weights *h,lie_io *q,lie_wake *w) {
     lie_qwen_ple_pipeline_options o={7,4,4,UINT64_MAX};lie_qwen_ple_pipeline_sizes z;ok(lie_qwen_ple_pipeline_plan(h,&o,&z,&error));o.host_budget_bytes=z.total_bytes;
-    assert(z.tables==lie_qwen_model_weights_config(h)->ple_count && z.background_workers==z.tables*4 && z.worker_stack_bytes==(uint64_t)z.background_workers*LIE_IO_WORKER_STACK_BYTES);
+    assert(z.tables==lie_qwen_model_weights_config(h)->ple_count && z.background_workers==z.tables*5 && z.worker_stack_bytes==(uint64_t)z.background_workers*LIE_IO_WORKER_STACK_BYTES);
     lie_qwen_ple_pipeline *refused=NULL;o.host_budget_bytes=z.total_bytes-1;
     assert(lie_qwen_ple_pipeline_create(h,q,w,&o,&refused,&error)==LIE_RESOURCE_LIMIT && !refused);o.host_budget_bytes=z.total_bytes;
     lie_qwen_ple_pipeline *p=NULL;ok(lie_qwen_ple_pipeline_create(h,q,w,&o,&p,&error));return p;
@@ -110,7 +128,7 @@ static void generation(const lie_qwen_model_weights *h,lie_cuda_qwen_weights *we
     provider=window;window.begin=traced_begin;
     lie_generator_options go={.sampling={1234,0,.95,20},.max_tokens=3,.memory_budget_bytes=65536};lie_flow *flow=NULL;lie_flow_options fo={1,sizeof(lie_generator_token),65536};assert(lie_flow_create(&fo,&flow)==LIE_FLOW_OK);
     lie_generator *g=NULL;ok(lie_generator_create_window(&x,&window,prompt,18,&go,flow,&g,&error));assert(lie_generator_read_wake(g)==wake && lie_flow_request(flow,3)==LIE_FLOW_OK);
-    lie_generator_state state={0};uint32_t opened_once=0,delivered=0;trace_history=mode==0;
+    lie_generator_state state={0};uint32_t opened_once=0,delivered=0;trace_columns=info.head_dim;trace_history=mode==0;
     for(uint32_t loops=0;loops<2000;++loops) {
         drain(q,wake);ok(lie_generator_advance(g,&error));ok(lie_generator_snapshot(g,&state,&error));
         if(!opened_once && state.prefilled==7 && state.phase==LIE_GENERATOR_WAIT_IO) {
