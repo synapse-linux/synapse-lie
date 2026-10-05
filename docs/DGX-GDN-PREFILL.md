@@ -96,3 +96,23 @@ benefit, MTP/vision result or complete conversion follows from this preparation.
 The remaining original multi IO/windows, previous-accepted-row bank/sealing/
 publication, attention multi/tree, batching/context growth/PLE read-ahead and
 model graph selection still require their separate implementation and gates.
+
+## Prepared model evidence transport
+
+The [model collector](../tools/tensorfold-v061/collect-gdn-prefill-model.py),
+capsule `8f5dcc75e572a95c`, is prepared/unlaunched while the same qualification
+build continues. It first rechecks this candidate's complete actual operator
+proof, selected source and four new artifacts, plus all nine preceding frozen
+artifacts. It then verifies actual548 raw field pairs/full256 vocabulary
+vectors and256 eight-byte device token/status records for the model campaign,
+or independently recomputes PP/TG from the uninstrumented request intervals.
+Separate native/original archives keep each transport below the existing4GiB
+bound. Collection and independent postflight require a freshly acquired lease,
+owned process retirement, stopped reference/full configuration and GPU free.
+
+The unchanged shared raw/model validators are reused with the new qualification
+binding; the existing28-arm qualification schema is not applied to the restored
+kernel. Nine private CPU corruption fixtures pass with the new archive wrapper.
+The archive verifier's transport-validation function AST is unchanged. These
+checks qualify evidence preparation only, not the new model or performance.
+[Preparation receipt](benchmarks/2026-10-05/dgx-gdn-prefill/model-collection-preparation.json).

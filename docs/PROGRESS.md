@@ -2,6 +2,14 @@
 
 ## Complete v0.6.1 selected prefill restored; fresh GPU build active — 2026-10-05
 
+Subsequent model-collection preparation adds only private tools outside the
+frozen model source. Capsule8f5dcc75e572a95c is uploaded/unlaunched; nine reused
+CPU evidence-corruption fixtures pass with the new archive wrapper. The same
+native-gdn-prefill-restore-r1 supervisor/owned compiler remains live, with no
+numerical arm started or timeout restart. Runtime and both preceding source/
+binary qualifications stay unchanged. No other fork's HIP steering update is
+imported. [Prepared raw-model transport](DGX-GDN-PREFILL.md#prepared-model-evidence-transport).
+
 The selected prefill lacked the original register-stage Prefetch. Its complete
 v0.6.1 body is now restored, including widening templates, shared alignment,
 explicit FMA and shuffle order. Removing only two immutable-guard additions

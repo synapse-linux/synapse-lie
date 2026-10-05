@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "created_ns": 1791160080687753160,
+  "scope": "Private model-evidence collection and archive validation preparation; no additional GPU/model run or acceptance",
+  "base_checkpoint": "632582d",
+  "source_manifest": {
+    "tools/tensorfold-v061/collect-gdn-prefill-model.py": "cfb8eb318d76675220d83dc86d39a6d01ccdc89bac34d9763ef0e013a08a8bb4",
+    "tools/tensorfold-v061/verify-gdn-prefill-model-archive.py": "ad75f6f708076bb2e9e8a3baaf151e62de3dd2326754e5d8417ea06426e3233b",
+    "tools/dgx-parity-remote.py": "8b60bd79469585b82255944fb18ac1ef0373928e44ab6b3325d70bf2b5d15bcd",
+    "tools/tensorfold-v061/gdn-prefill-evidence.py": "750698f927f88972dc14622a51eb62366c0aaf3e45395d0f2af06a010bc57eff",
+    "tools/tensorfold-v061/deferred-flow-evidence.py": "111c58a2257c2238cc70499fbb10cd1a0b93cfe55cdec133b06522decb0ea422"
+  },
+  "capsule": "8f5dcc75e572a95c",
+  "capsule_manifest": {
+    "tools/tensorfold-v061/collect-gdn-prefill-model.py": "cfb8eb318d76675220d83dc86d39a6d01ccdc89bac34d9763ef0e013a08a8bb4",
+    "tools/tensorfold-v061/gdn-prefill-evidence.py": "750698f927f88972dc14622a51eb62366c0aaf3e45395d0f2af06a010bc57eff",
+    "tools/tensorfold-v061/deferred-flow-evidence.py": "111c58a2257c2238cc70499fbb10cd1a0b93cfe55cdec133b06522decb0ea422"
+  },
+  "source_receipt_sha256": "8c0a0e0e1d9df849b712dcd37fa8954fab2ad22a1841ba42ac2c47262bd7173b",
+  "uploaded_only": true,
+  "controls": {
+    "path": "evidence/native-gdn-prefill-model-collection-local-r1/result.json",
+    "sha256": "98eafdab35d446eeea1ca278b32aaf450572a775ac82d493a7bbfaabda7e4c02",
+    "tests_run": 9,
+    "exit_code": 0
+  },
+  "live_build": {
+    "attempt": "native-gdn-prefill-restore-r1",
+    "observation": "evidence/native-gdn-prefill-restore-r1/status-r8/status-stdout.log",
+    "sha256": "d4e53b867e69c45e7a8a6a581cf23eb6c5fdecb37241a2855baec10360971f02",
+    "supervisor": {
+      "pid": 3360897,
+      "start_ticks": 85504197,
+      "state": "S",
+      "same_identity": true
+    },
+    "arms": [
+      {
+        "name": "native-build",
+        "exit_code": null
+      }
+    ],
+    "ended_ns": null
+  },
+  "model_collections_unlaunched": true,
+  "runtime_changed": false,
+  "complete_conversion_accepted": false,
+  "performance_accepted": false,
+  "exit_code": 0
+}
