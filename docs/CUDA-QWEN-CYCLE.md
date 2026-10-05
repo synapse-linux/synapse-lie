@@ -46,8 +46,17 @@ checking enabled. Preparation failures and actual exit codes remain under
 `evidence/qwen-cycle-integration-host-r1` through `host-r5`.
 
 Private `.158` model build R1 retains exit125 for omitted pre-existing tree
-source files. R2 includes those unchanged, qualified sources and is compiling
-the full SM121 model/client in its own persistent directory. No old source,
+source files. R2 includes those unchanged, qualified sources and completes
+the full SM121 model/client build and nine ARM64 CPU tests with exit0 in its own
+persistent directory. It binds 89 artifacts, including native bench SHA256
+382a2105212e9d2b4d6255286eaf4a20e0d50eaa38ffea813803d54b4a1fbf8e.
+Its source manifest is
+f5e67c148dcb45649cfe33c0f8a266aae1da84a533c329ac3649e325330e3c8a.
+The additional current-fixture ARM64 campaign, capsule14ac115ea593ad01,
+passes nine Release and nine ASan/UBSan/LSan tests, with CUDA devices hidden.
+Only a private graph fixture differs in its copied test source; every numerical
+SDK artifact remains read-only and unchanged. Both supervisors have retired.
+No old source,
 artifact, reference service or other worktree is modified. Existing numerical
 kernels are identical to the selected prefill baseline; new composition and
 observation code remain unqualified until the new model gate passes.
@@ -61,13 +70,18 @@ I/O16, temperature0/seed1234 and no MTP. Diagnostic waits invalidate performance
 measurements. Actual model, CUDA sanitizer/capture/fault and stable PP/TG gates
 remain open; preceding performance values do not qualify this new source.
 
-The full-model controller is prepared as immutable capsule `49ca6569390cd557`.
+The full-model controller is prepared as immutable capsule `20b54f30ae1c33aa`.
 It checks that the SDK's cycle sources match the independently qualified cycle,
 then compares all 984 fields, pending metadata, 256 output IDs and all 256 actual
 8-byte device token/status records. It uses a separately linked diagnostic and
 leaves the SDK and its uninstrumented client read-only. It cannot run before the
-SDK/ARM64 fixtures and all five R5 numerical controls pass and their supervisors
+SDK/current ARM64 fixtures and all five R6 numerical controls pass and their supervisors
 retire. These are admission requirements, not completed model evidence.
+R5 retained125 before any numerical kernel: the diagnostic ABI Python sibling
+was omitted from its capsule. The upload entry now refuses omitted explicit
+`__file__` sibling imports before network/archive creation. R6 includes both
+diagnostic siblings, retains the failed attempt and every artifact, and changes
+no C17/kernel/input/field bytes. It is currently executing the numerical controls.
 
 The subsequent performance controller, capsule `d54dc8a22fb74c72`, is prepared
 for the same 131072-token prompt and 256 AR outputs. Each backend loads its
@@ -80,7 +94,8 @@ The report preserves each timing and min/median/max/standard deviation, plus
 native/original median ratios. Fixed native-first arm order and uncontrolled
 filesystem/thermal history remain limitations. Neither this planned C1 pair
 nor CPU lifetime tests establish a reactive speedup or complete conversion.
-[Source-bound preparation](benchmarks/2026-10-05/model-cycle/qualification-preparation.json).
+[Previous source-bound preparation](benchmarks/2026-10-05/model-cycle/qualification-preparation.json),
+[completed SDK/ARM64 and current capsule bindings](benchmarks/2026-10-05/model-cycle/sdk-arm64.json).
 
 Numerical provenance remains the pinned TensorFold v0.6.1 path
 17c73e189f5e6a5304cda7ea37f086f9c49b4788 and its MIT/Apache notices.

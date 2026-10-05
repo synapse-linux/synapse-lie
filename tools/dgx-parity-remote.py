@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Fixed SSH entry point for owned .158 parity evidence and source capsules."""
 from pathlib import Path
+import ast
 import argparse
 import base64
 import hashlib
@@ -21,7 +22,7 @@ CONTROLLERS += ('run-gdn-multi-qualification.py', 'collect-gdn-multi.py')
 CONTROLLERS += ('run-gdn-cycle-build.py', 'run-window-shift-qualification.py')
 CONTROLLERS += ('collect-window-shift.py',)
 CONTROLLERS += ('run-gdn-cycle-qualification.py',)
-CONTROLLERS += ('run-cuda-event-observer.py', 'run-qwen-cycle-model-build.py', 'run-qwen-cycle-model-parity.py', 'run-qwen-cycle-performance.py')
+CONTROLLERS += ('run-cuda-event-observer.py', 'run-qwen-cycle-model-build.py', 'run-qwen-cycle-model-parity.py', 'run-qwen-cycle-performance.py', 'run-qwen-cycle-model-cpu.py')
 
 # Data arrives as JSON on stdin, never as code or interpolated shell text.
 REMOTE=r'''
@@ -111,7 +112,7 @@ elif action=='upload':
     print(json.dumps({'exit_code':0,'capsule':name,'verified_files':len(manifest)}))
 elif action=='launch':
     cap=capsule(request['capsule']);attempt=owned(request['attempt']);controller=request['controller']
-    assert controller in ('run-qsa-prefix-capture.py','run-gdn-prefix-capture.py','run-attn-hc-prefix-capture.py','run-moe-prefix-capture.py','run-router-weights.py','run-router-qualification.py','run-router-prefix-parity.py','run-router-128k-capture.py','run-router-128k-parity.py','run-state-logits-parity.py','run-prefill-upmix-qualification.py','run-hc-tiled-loader.py','run-hc-check-rng.py','run-hc-prompt-qualification.py','run-hc-write-norm-qualification.py','run-deferred-flow-qualification.py','run-deferred-flow-state-logits.py','run-deferred-flow-128k-parity.py','run-hc-write-norm-state-logits.py','run-hc-write-norm-128k-parity.py','run-hc-prompt-state-logits.py','run-hc-prompt-128k-parity.py','inspect-hc-rng-source.py','run-hc-tiled-state-logits.py','run-hc-tiled-128k-parity.py','run-gdn-prefetch.py','collect-prefix-parity.py','collect-state-logits.py','collect-prefill-upmix.py','collect-hc-check-rng.py','collect-hc-prompt.py','collect-hc-write-norm.py','collect-deferred-flow.py','collect-hc-tiled-loader.py','collect-hc-tiled-model.py','collect-gdn-tree.py') or controller in ('run-gdn-tree-build.py', 'run-gdn-tree-qualification.py', 'run-gdn-prefill-restore.py', 'collect-gdn-prefill.py', 'run-gdn-prefill-state-logits.py', 'run-gdn-prefill-128k-parity.py', 'collect-gdn-prefill-model.py', 'run-gdn-io-build.py', 'run-gdn-multi-qualification.py', 'collect-gdn-multi.py', 'run-gdn-cycle-build.py', 'run-window-shift-qualification.py', 'collect-window-shift.py', 'run-gdn-cycle-qualification.py', 'run-cuda-event-observer.py', 'run-qwen-cycle-model-build.py', 'run-qwen-cycle-model-parity.py', 'run-qwen-cycle-performance.py')
+    assert controller in ('run-qsa-prefix-capture.py','run-gdn-prefix-capture.py','run-attn-hc-prefix-capture.py','run-moe-prefix-capture.py','run-router-weights.py','run-router-qualification.py','run-router-prefix-parity.py','run-router-128k-capture.py','run-router-128k-parity.py','run-state-logits-parity.py','run-prefill-upmix-qualification.py','run-hc-tiled-loader.py','run-hc-check-rng.py','run-hc-prompt-qualification.py','run-hc-write-norm-qualification.py','run-deferred-flow-qualification.py','run-deferred-flow-state-logits.py','run-deferred-flow-128k-parity.py','run-hc-write-norm-state-logits.py','run-hc-write-norm-128k-parity.py','run-hc-prompt-state-logits.py','run-hc-prompt-128k-parity.py','inspect-hc-rng-source.py','run-hc-tiled-state-logits.py','run-hc-tiled-128k-parity.py','run-gdn-prefetch.py','collect-prefix-parity.py','collect-state-logits.py','collect-prefill-upmix.py','collect-hc-check-rng.py','collect-hc-prompt.py','collect-hc-write-norm.py','collect-deferred-flow.py','collect-hc-tiled-loader.py','collect-hc-tiled-model.py','collect-gdn-tree.py') or controller in ('run-gdn-tree-build.py', 'run-gdn-tree-qualification.py', 'run-gdn-prefill-restore.py', 'collect-gdn-prefill.py', 'run-gdn-prefill-state-logits.py', 'run-gdn-prefill-128k-parity.py', 'collect-gdn-prefill-model.py', 'run-gdn-io-build.py', 'run-gdn-multi-qualification.py', 'collect-gdn-multi.py', 'run-gdn-cycle-build.py', 'run-window-shift-qualification.py', 'collect-window-shift.py', 'run-gdn-cycle-qualification.py', 'run-cuda-event-observer.py', 'run-qwen-cycle-model-build.py', 'run-qwen-cycle-model-parity.py', 'run-qwen-cycle-performance.py', 'run-qwen-cycle-model-cpu.py')
     manifest=json.loads((cap/'source-manifest.json').read_text())
     for p,h in manifest.items():assert hashlib.sha256((cap/p).read_bytes()).hexdigest()==h,p
     filename='tools/tensorfold-v061/'+controller;assert filename in manifest
@@ -156,6 +157,19 @@ if a.action=='upload':
         raw=source.read_bytes()
         if len(raw)>1024*1024 or b'SPDX-License-Identifier:' not in raw[:1024]:p.error('Expected bounded licensed source')
         data[relative]=raw
+    # Explicit __file__ sibling imports must be in the same immutable capsule.
+    # This is preparation validation only; runtime/source-root imports remain
+    # bound by each leased controller's independently recorded source manifests.
+    for relative,raw in data.items():
+        if Path(relative).suffix!='.py':continue
+        for node in ast.walk(ast.parse(raw,filename=relative)):
+            if not isinstance(node,ast.Call) or not isinstance(node.func,ast.Attribute) or node.func.attr!='with_name':continue
+            owner=node.func.value
+            if not isinstance(owner,ast.Call) or not isinstance(owner.func,ast.Name) or owner.func.id!='Path':continue
+            if len(owner.args)!=1 or not isinstance(owner.args[0],ast.Name) or owner.args[0].id!='__file__':continue
+            if len(node.args)!=1 or not isinstance(node.args[0],ast.Constant) or not isinstance(node.args[0].value,str) or not node.args[0].value.endswith('.py'):continue
+            dependency=str(Path(relative).with_name(node.args[0].value))
+            if dependency not in data:p.error('Missing explicit diagnostic sibling source: '+dependency)
     manifest={path:hashlib.sha256(raw).hexdigest() for path,raw in data.items()}
     cap=hashlib.sha256(json.dumps(manifest,sort_keys=True,separators=(',',':')).encode()).hexdigest()[:16]
     data['source-manifest.json']=(json.dumps(manifest,sort_keys=True,indent=2)+'\n').encode()
@@ -224,5 +238,15 @@ else:
     proof={'exit_code':result.returncode,'action':a.action,'capsule':request.get('capsule'),'attempt':request.get('attempt')}
 (destination/(a.action+'-receipt.json')).write_text(json.dumps(proof,indent=2)+'\n')
 print(json.dumps({k:v for k,v in proof.items() if k!='files_sha256'}))
-if a.action!='read' and result.stdout:print(result.stdout.decode()[-2000:])
+if a.action=='status' and result.returncode==0:
+    packet=json.loads(result.stdout)
+    summary={key:value for key,value in packet.items() if key not in ('owned_container_processes','log_tail')}
+    processes=[]
+    for line in packet.get('owned_container_processes','').splitlines()[1:]:
+        fields=line.split()
+        if len(fields)>=8:processes.append(' '.join(fields[:7])+ ' '+Path(fields[7]).name)
+    if processes:summary['owned_process_summary']=processes
+    if packet.get('log_tail'):summary['log_tail']=packet['log_tail'][-2000:]
+    print(json.dumps(summary))
+elif a.action!='read' and result.stdout:print(result.stdout.decode()[-2000:])
 raise SystemExit(result.returncode)

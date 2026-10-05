@@ -5,8 +5,9 @@ state-owned pending tables, retained projections, original GDN multi decode and
 convolution acceptance. Session/execution/shared generation retain the sampled
 token until asynchronous acceptance completes; no inference worker is added.
 Nine focused CPU tests pass in GCC Debug, Clang Release and ASan/UBSan/LSan.
-The full SM121 model build is active. The complete 984-field model comparison
-and subsequent uninstrumented 128K comparison are prepared, awaiting its result.
+The full SM121 model build and nine ARM64 Release/nine ASan/UBSan/LSan ownership
+tests pass. The complete 984-field model comparison and subsequent
+uninstrumented 128K comparison are prepared, awaiting CUDA cycle qualification.
 The default remains the previously qualified eager path until those gates pass.
 [Integration, current evidence and limitations](docs/CUDA-QWEN-CYCLE.md).
 

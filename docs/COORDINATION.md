@@ -1,14 +1,29 @@
 # DS4 / synapse-lie coordination
 
-## Native model build R2 active; preceding diagnostics retired — 2026-10-05
+## Native model SDK/ARM64 campaigns retired; cycle R6 active — 2026-10-05
 
 Private model SDK build `native-qwen-cycle-model-build-r2`, capsule
-4b99c36c2ac8c9a4, owns the unchanged persistent EX|NB lease
-(device66306/inode35395086). It compiles the full SM121 model and benchmark with
-CUDA devices hidden, then runs ARM64 metadata fixtures. Do not admit another
-leased build/GPU job until its actual supervisor retires and postflight ends.
+4b99c36c2ac8c9a4, finishes0: full SM121 model/client build and nine ARM64 metadata
+fixtures with CUDA devices hidden. Supervisor3851418/start88822505 is absent;
+all89 candidate and99 preceding artifacts, complete source/reference STOP/full
+configuration and GPU-free postflight pass. Current fixture campaign
+native-qwen-cycle-model-cpu-r1/capsule14ac115ea593ad01 also finishes0 for nine
+Release/nine ASan/UBSan/LSan tests. Supervisor3985451 is absent; numerical SDK
+source/artifacts remain unchanged. Both actual launcher processes were reaped0.
 The R1 omitted-tree-source configuration failure remains125 and is retired.
 Build/evidence/source directories are persistent under the owned `.158` root.
+No process was signaled: a read-only identical-archive reuse check completed,
+but the original build retired normally before any proposed stop/rebuild.
+
+Cycle R5/capsule8e8a1bc9c8ae348b retains125 for missing diagnostic ABI Python
+sibling, before numerical execution. Supervisor4020889 is absent and actual
+launcher reaped125; all retained/candidate/source/reference/GPU postflight pass.
+Corrected R6/capsule9a53fe232a9e8621 owns the unchanged persistent EX|NB lease
+(device66306/inode35395086), supervisor4043725/start89283122. It preserves
+109 preceding artifacts and every failed attempt, with no numerical/input/field
+changes. Do not admit another leased build/GPU job until its actual supervisor
+retires and postflight ends. Model capsule20b54f30ae1c33aa and performance
+capsuled54dc8a22fb74c72 are prepared but not admitted.
 
 Cycle qualification R4/capsulea49a1e2bcd203484 has ended125, supervisor
 3782493/start88363398 absent. SDK/CPU/ordinary/memcheck finish0; initcheck's
@@ -24,9 +39,9 @@ library dependency mounts. Corrected R2/capsule2db474b48726555c finishes0 under 
 fresh unchanged lease. Ordinary observes actual NotReady; initcheck synchronizes
 pinned `cudaMemcpyAsync` until callback release. Supervisor3847350 is absent;
 reference STOP/full configuration, sources/artifacts and free GPU postflight
-pass. R5 numerical qualification is prepared, not admitted while the SDK lease
-is held; its initcheck observer adaptation leaves every numerical field/input
-check intact. [Integration and remaining gates](CUDA-QWEN-CYCLE.md).
+pass. Its observer adaptation leaves every numerical field/input check intact;
+R5's subsequent missing-sibling failure and active corrected R6 are recorded
+above. [Integration and remaining gates](CUDA-QWEN-CYCLE.md).
 
 ## Original GPU window commit qualification and collection retired — 2026-10-05
 

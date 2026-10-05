@@ -15,6 +15,7 @@ if a.attempt!='native-qwen-cycle-model-parity-r1' or len(a.capsule)!=16 or any(c
 ROOT=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark')
 CAP=ROOT/'capsules'/a.capsule;BASE=ROOT/'capsules/801f56ba21ff5eba'
 SDK=ROOT/'evidence/native-qwen-cycle-model-build-r2';COMPILED=ROOT/'builds/native-qwen-cycle-model-build-r2/source'
+CPU=ROOT/'evidence/native-qwen-cycle-model-cpu-r1'
 CUDA=ROOT/'builds/native-qwen-cycle-model-build-r2/cuda';OUT=ROOT/'evidence'/a.attempt;OUT.mkdir(exist_ok=False)
 BUILD=ROOT/'builds'/a.attempt;CACHE=ROOT/'cache/tensorfold-v061-baseline-r1'
 MODEL=Path('/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534')
@@ -48,12 +49,17 @@ try:
  fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB);acquired=True;lease=o.check_lease(fd,ROOT/'coordination/gpu.lock');record['lease']=lease
  if (lease['device'],lease['inode'])!=(66306,35395086):raise RuntimeError('Persistent lease changed')
  sdk=json.loads((SDK/'result.json').read_text());retired(sdk)
- if sdk['exit_code'] or [(x['name'],x['exit_code']) for x in sdk['arms']]!=[('sdk-configure',0),('sdk-build',0),('cpu-integration',0)]:raise RuntimeError('Complete model SDK/CPU gate missing')
+ if [(x['name'],x['exit_code']) for x in sdk['arms'][:2]]!=[('sdk-configure',0),('sdk-build',0)]:raise RuntimeError('Complete model SDK build missing')
+ cpu=json.loads((CPU/'result.json').read_text());retired(cpu)
+ if cpu['exit_code'] or cpu.get('focused_tests_per_configuration')!=9 or cpu.get('numerical_runtime_changed') is not False or [(x['name'],x['exit_code']) for x in cpu['arms']]!=[(name,0) for name in ('release-configure','release-build','release-ctest','asan-configure','asan-build','asan-ctest')]:raise RuntimeError('Current ARM64 fixture/sanitizer gate missing')
  record['sdk_result_sha256']=digest(SDK/'result.json');record['compiled_source_manifest_sha256']=digest(COMPILED/'source-manifest.json')
  if record['compiled_source_manifest_sha256']!=sdk['compiled_source_manifest_sha256']:raise RuntimeError('SDK source binding differs')
- artifacts.update(sdk['retained_artifacts_sha256']);artifacts.update({str(CUDA/name):h for name,h in sdk['candidate_artifacts_sha256'].items()})
+ if cpu['sdk_result_sha256']!=record['sdk_result_sha256'] or cpu['sdk_compiled_source_manifest_sha256']!=record['compiled_source_manifest_sha256']:raise RuntimeError('Current fixtures are bound to a different SDK')
+ record.update(arm64_cpu_result_sha256=digest(CPU/'result.json'),previous_sdk_campaign_exit_code=sdk['exit_code'],current_arm64_cpu_campaign_exit_code=cpu['exit_code'])
+ artifacts.update(cpu['retained_artifacts_sha256'])
  sources += [Path(x) for x in sdk['source_files_verified'] if Path(x) not in sources]
- gate=ROOT/'evidence/native-gdn-cycle-qualification-r5/result.json';cycle=json.loads(gate.read_text());retired(cycle)
+ sources += [Path(x) for x in cpu['source_files_verified'] if Path(x) not in sources]
+ gate=ROOT/'evidence/native-gdn-cycle-qualification-r6/result.json';cycle=json.loads(gate.read_text());retired(cycle)
  if cycle['exit_code'] or cycle['numerical_qualified'] is not True:raise RuntimeError('Complete numerical cycle gate missing')
  record['cycle_result_sha256']=digest(gate)
  cycle_cap=Path(cycle['capsule'])
@@ -62,7 +68,7 @@ try:
               'src/cuda_gdn_cycle_internal.h','include/lie/cuda_gdn_cycle.h'):
   if digest(COMPILED/name)!=cycle_manifest[name]:raise RuntimeError('SDK cycle differs from numerical qualification: '+name)
  record['sdk_cycle_source_matches_numerical_qualification']=True
- artifacts.update(cycle['retained_artifacts_sha256']);artifacts.update({str(ROOT/'builds/native-gdn-cycle-qualification-r5'/name):h for name,h in cycle['candidate_artifacts_sha256'].items()})
+ artifacts.update(cycle['retained_artifacts_sha256']);artifacts.update({str(ROOT/'builds/native-gdn-cycle-qualification-r6'/name):h for name,h in cycle['candidate_artifacts_sha256'].items()})
  sources += [Path(x) for x in cycle['source_files_verified'] if Path(x) not in sources]
  preserved();record['retained_artifacts_sha256']=artifacts
  if o.reference_processes():raise RuntimeError('Reference active')

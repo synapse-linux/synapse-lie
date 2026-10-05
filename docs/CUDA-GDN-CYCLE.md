@@ -8,8 +8,10 @@ The eager default remains qualified separately; the new complete model gate is
 open. [Ownership, asynchronous commit, evidence and limitations](CUDA-QWEN-CYCLE.md).
 The R4 standalone campaign has ended125 after ordinary/memcheck pass and an
 initcheck host-gate timeout. A real-CUDA micro-probe reproduces initcheck's pinned
-D2H synchronization. R5 preserves all numerical comparisons and adapts only
-that observer; preparation is not acceptance.
+D2H synchronization. R5 retained125 for an omitted diagnostic Python sibling,
+before numerical execution. The upload entry now checks explicit sibling
+imports. Corrected R6 preserves every numerical byte/input and adapts only
+initcheck's observer; ordinary passes and CUDA sanitizers are active.
 # C17 original GDN cycle submission and accepted-prefix ownership
 
 `lie_cuda_gdn_cycle` is an additive CUDA ABI1 owner around the qualified original

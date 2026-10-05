@@ -1,20 +1,22 @@
 # Isolated OpenAI reactive API increment
 
-## Native Qwen original pending path integrated; model qualification open — 2026-10-05
+## Native Qwen SDK/ARM64 ownership pass; GPU/model qualification open — 2026-10-05
 
 State/session/execution/graph and the shared generator now connect the actual
 original multi decode path, including a second asynchronous acceptance frontier.
 Nine focused CPU tests pass in GCC Debug, Clang Release and ASan/UBSan/LSan.
 The original path is explicit in bench (`--gdn-flow original`); the eager default
 remains until complete numerical/performance gates pass. R1 build retains its
-missing-tree-source failure; the complete persistent SM121 R2 build is active.
+missing-tree-source failure; the complete persistent SM121 R2 build and its
+nine ARM64 tests finish0. The current copied-fixture ARM64 campaign passes nine
+Release and nine ASan/UBSan/LSan tests, preserving all89 numerical SDK artifacts.
 The new 128K observer is prepared to include the last accepted pending state,
 which preceding 548-field qualification deliberately excluded.
-Its final prepared capsule49ca6569390cd557 binds 984 complete fields, pending
+Its final prepared capsule20b54f30ae1c33aa binds 984 complete fields, pending
 metadata and all256 device token/status records. The separate uninstrumented
 performance capsuled54dc8a22fb74c72 requires that exact same-source model gate
 and retains one warmup/three measured C1/128K trials per backend. Neither
-controller has been admitted while the model SDK holds the lease.
+controller has been admitted while the numerical cycle holds the lease.
 
 Standalone R4 has terminated125: ordinary/memcheck pass, initcheck's host-gate
 observer times out with zero reported CUDA errors. Its supervisor is absent and
@@ -22,7 +24,11 @@ postflight preserves the reference STOP/configuration, sources/artifacts and
 free GPU. The separate observer R2 finishes0 and reproduces pinned D2H
 synchronization under initcheck. A fresh R5 keeps all numerical bytes/inputs,
 with asynchronous gates in other controls and actual event observation under
-initcheck. It is prepared, not qualified. [Implementation/limits](CUDA-QWEN-CYCLE.md).
+initcheck. R5 retains125 for an omitted diagnostic ABI module before any kernel.
+The upload entry now rejects missing explicit sibling imports before network
+transfer; a preparation negative exits2 as expected. R6 includes the
+complete diagnostic, keeps all preceding source/artifacts and is the only active
+leased GPU job. [Implementation/limits](CUDA-QWEN-CYCLE.md).
 The older in-progress paragraphs below describe their historical checkpoints.
 
 ## C17 cycle convolution acceptance: ordinary GPU exact; sanitizers active — 2026-10-05
