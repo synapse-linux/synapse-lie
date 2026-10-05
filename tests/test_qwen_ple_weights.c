@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Synthetic checkpoint I/O only. No CPU model forward. */
 #include "lie/qwen_ple_weights.h"
+#include "lie/qwen_ple_host.h"
 #include <assert.h>
 #include <errno.h>
 #include <fcntl.h>
@@ -10,6 +11,9 @@
 #include <string.h>
 #include <unistd.h>
 static size_t reads,fail_at,interrupt_at,short_at,largest;
+static lie_status impossible_dispatch(void *arg,uint32_t count,lie_io_item item,void *context,lie_error *e) {
+    (void)arg;(void)count;(void)item;(void)context;(void)e;assert(!"Overlapping PLE dispatcher must refuse before work");return LIE_BACKEND_FAILED;
+}
 ssize_t __real_pread(int,void*,size_t,off_t);
 ssize_t __wrap_pread(int fd,void *p,size_t n,off_t at) {
     ++reads;if(n>largest)largest=n;
@@ -64,6 +68,21 @@ int main(void) {
         assert(!memcmp(out+1+row*16,payload+table[shard_id]+local*16,16));
         for(unsigned plane=1;plane<3;++plane)assert(!memcmp(out+1+(plane==1?gl.scales_offset:gl.biases_offset)+row*2,payload+table[shard_id]+nr*(plane==1?16:18)+local*2,2));
     }
+    /* Same bytes through the selected original mapped path, retaining both
+     * duplicate rows. Two tensor shards in the same file form a single group. */
+    lie_qwen_ple_host_sizes hp;assert(lie_qwen_ple_host_plan(w,8,16,&hp,&e)==LIE_OK && hp.groups==1 && hp.mapped_virtual_bytes==8+hlen+total);
+    lie_qwen_ple_host *host=NULL;before=reads;
+    assert(lie_qwen_ple_host_create(w,16,hp.own_host_bytes-1,&host,&e)==LIE_RESOURCE_LIMIT && !host && reads==before);
+    assert(lie_qwen_ple_host_create(w,16,hp.own_host_bytes,&host,&e)==LIE_OK && reads==before);
+    void *hs=malloc(hp.scratch_bytes);unsigned char mapped[160];assert(hs);
+    lie_affine4_gather_stats mst={0};assert(lie_qwen_ple_host_gather(host,ids,8,mapped,160,hs,hp.scratch_bytes,&mst,NULL,&e)==LIE_OK && reads==before);
+    assert(!memcmp(mapped,out+1,160) && mst.rows==8 && !mst.unique_rows && mst.read_calls==3 && mst.source_bytes==160 && mst.staged_bytes==160);
+    assert(lie_qwen_ple_host_gather(host,ids,8,mapped,159,hs,hp.scratch_bytes,&mst,NULL,&e)==LIE_BUFFER_SMALL);
+    uint64_t bad_ids[8];memcpy(bad_ids,ids,sizeof(ids));bad_ids[7]=36;lie_affine4_gather_stats old_mst=mst;
+    assert(lie_qwen_ple_host_gather(host,bad_ids,8,mapped,160,hs,hp.scratch_bytes,&mst,NULL,&e)==LIE_INVALID && !memcmp(mapped,out+1,160) && !memcmp(&mst,&old_mst,sizeof(mst)));
+    lie_io_batch *overlapping=hs;*overlapping=(lie_io_batch){NULL,impossible_dispatch};
+    assert(lie_qwen_ple_host_gather(host,ids,8,mapped,160,hs,hp.scratch_bytes,&mst,overlapping,&e)==LIE_INVALID && !memcmp(mapped,out+1,160) && !memcmp(&mst,&old_mst,sizeof(mst)));
+    free(hs);assert(lie_qwen_ple_host_close(&host,&e)==LIE_OK && !host);
     lie_affine4_gather_stats saved=st;unsigned char saved_out[161];memcpy(saved_out,out,sizeof(out));before=reads;
     uint64_t invalid[8];memcpy(invalid,ids,sizeof(ids));invalid[7]=36;
     assert(lie_qwen_ple_weights_gather(w,invalid,8,out+1,160,scratch,need,&st,&e)==LIE_INVALID && reads==before && !memcmp(&saved,&st,sizeof(st)) && !memcmp(saved_out,out,sizeof(out)));
@@ -91,7 +110,10 @@ int main(void) {
     free(scratch);free(p);free(selection);lie_affine4_close(&b);
     lie_qwen_ple_weights_close(&w);c.ple_dim=128;assert(lie_qwen_ple_weights_open(idx,&c,0,&w,&e)==LIE_INVALID && !w);c.ple_dim=64;
     c.ngram_seed++;assert(lie_qwen_ple_weights_open(idx,&c,0,&w,&e)==LIE_OK);assert(lie_qwen_ple_weights_check(w,&e)==LIE_INVALID);lie_qwen_ple_weights_close(&w);c.ngram_seed--;
-    assert(lie_qwen_ple_weights_open(idx,&c,0,&w,&e)==LIE_OK && lie_qwen_ple_weights_check(w,&e)==LIE_OK);assert(!ftruncate(shard,0));
+    assert(lie_qwen_ple_weights_open(idx,&c,0,&w,&e)==LIE_OK && lie_qwen_ple_weights_check(w,&e)==LIE_OK);
+    assert(lie_qwen_ple_host_create(w,16,UINT64_MAX,&host,&e)==LIE_OK);hs=malloc(hp.scratch_bytes);assert(hs);assert(!ftruncate(shard,0));
+    assert(lie_qwen_ple_host_gather(host,ids,8,mapped,160,hs,hp.scratch_bytes,&mst,NULL,&e)==LIE_BACKEND_FAILED && !memcmp(&mst,&old_mst,sizeof(mst)));
+    free(hs);assert(lie_qwen_ple_host_close(&host,&e)==LIE_OK);
     scratch=malloc(1048576+8*24);assert(scratch);assert(lie_qwen_ple_weights_gather(w,ids,8,out,160,scratch,1048576+8*24,&st,&e)==LIE_BACKEND_FAILED);free(scratch);
     lie_qwen_ple_weights_close(&w);lie_qwen_ple_weights_close(&w);lie_weight_index_close(&idx);
     assert(!close(shard) && !unlinkat(fd,"all.safetensors",0) && !unlinkat(fd,"model.safetensors.index.json",0) && !close(fd) && !rmdir(dir));

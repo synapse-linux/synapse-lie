@@ -24,7 +24,16 @@ session work; the event is a snapshot before pipeline shutdown, not an audit
 of all later retirement work.24 focused HOST executions and30 original
 comparisons qualify pool/flow/lifetimes and staging bytes only. The original
 also copies gathered raw rows into pinned buffers. Original row-copy jobs,
-transfer placement, full memory parity and GPU throughput remain unqualified.
+transfer placement, full memory parity and GPU throughput were unqualified at
+that preceding checkpoint. The selected gather now restores the original
+per-file mapped-byte jobs. `ple_mapped_gather` labels its algorithm and reports
+`mapped_virtual_bytes` independently of resident RAM/owned heap. Its
+`source_byte_scope` is copied rows including duplicates, not disk traffic.
+Mapped `unique_rows=0` means unknown; mapped `read_calls` counts component-copy
+jobs rather than pread syscalls. Legacy pread statistics retain their existing
+semantics.33 current HOST executions and54 original comparisons qualify bytes,
+jobs and lifetimes; full transfer/memory/batch and actual GPU timing remain
+open. [Detailed accounting](ROW-GATHER.md).
 
 Original-cycle [multi graph selection](CUDA-QWEN-MULTI-GRAPH.md) charges pinned
 table staging and DEVICE slices in existing session admission totals. Decode

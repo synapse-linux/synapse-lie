@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Shared keyed read-ahead owner
 
+The latest original-cycle candidate additionally restores mapped per-file
+gathering, duplicate rows and exact balanced submission pieces.33 focused HOST
+executions and54 original comparisons pass with ASan/UBSan/LeakSanitizer.
+[Current mapped gather contract/receipt](ROW-GATHER.md). The following earlier
+receipts remain immutable; full memory/transfer/batch and fresh actual-model
+GPU/performance gates remain open.
+
 The C17 core now owns exact-key futures independently of model, GPU backend,
 HTTP and clients. This is the shared ownership layer needed for the original
 TensorFold PLE pipeline. The original-cycle bench now binds model-wide PLE
@@ -144,12 +151,13 @@ method per compiler, with only its Torch/device boundary recorded synthetically.
 Whole physical allocation and transfer placement remain open.
 
 The [source-bound HOST flow audit](benchmarks/2026-10-05/read-ahead/host-flow-audit.json)
-identifies the remaining gather difference: original HostTable groups destination
+records the preceding gather difference: original HostTable groups destination
 indices by file, preserving duplicates, and copies balanced512-row-derived
 parts; native affine4 gathering still sorts/coalesces unique adjacent rows and
-dispatches components in a1 MiB window. The new shared worker topology does
-not make those row algorithms equivalent. Restore the original mapped-file
-selection and job partition before whole algorithm/performance acceptance.
+dispatched components in a1 MiB window. The new mapped candidate replaces that
+selected pipeline path and matches original bytes/job partitions in HOST
+controls. The separately named legacy API retains its prior behavior. Full
+memory/transfer/batch and fresh actual-model qualification remain required.
 
 `--gdn-flow original` now selects this candidate in the CUDA bench. Plan JSON
 reports `ple_flow`, future queue/worker counts, lazy gather worker maxima/stacks,
@@ -183,7 +191,8 @@ preserves command exits, preparation failures, exact original comparisons and
 raw/source hashes. Leak detection remains enabled outside the previously
 unsupported ptrace sandbox. No remote connection/build or GPU run occurs.
 The [preceding pipeline receipt](benchmarks/2026-10-05/read-ahead/pipeline-host-qualified.json)
-remains immutable and refers to its preceding fixed-pool source. Original row
-gather, whole transfer/memory alignment, fresh source-bound ARM64/SM121 linking
-and an original actual-model witness remain next. Whole-engine algorithm/
+remains immutable and refers to its preceding fixed-pool source. Selected
+original row gathering now passes the HOST controls in ROW-GATHER.md. Whole
+transfer/memory alignment, fresh source-bound ARM64/SM121 linking and an
+original actual-model witness remain next. Whole-engine algorithm/
 memory/batching/performance parity remains open.

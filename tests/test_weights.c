@@ -5,10 +5,12 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <stdbool.h>
+#include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <sys/mman.h>
 #include <unistd.h>
 
 static size_t read_bytes, read_calls, short_limit;
@@ -30,6 +32,21 @@ ssize_t __wrap_pread(int fd, void *out, size_t n, off_t offset) {
 }
 typedef struct { char path[64]; int fd; size_t start; } fixture;
 static lie_error error;
+static unsigned maps,unmaps;static int fail_map,fail_unmap,change_on_map=-1;
+void *__real_mmap(void *,size_t,int,int,int,off_t);
+void *__wrap_mmap(void *p,size_t bytes,int prot,int flags,int fd,off_t at) {
+    ++maps;assert(prot==PROT_READ && flags==MAP_PRIVATE && at==0);
+    if(fail_map) { fail_map=0;errno=ENOMEM;return MAP_FAILED; }
+    void *m=__real_mmap(p,bytes,prot,flags,fd,at);
+    if(change_on_map>=0) { assert(!ftruncate(change_on_map,0));change_on_map=-1; }
+    return m;
+}
+int __real_munmap(void *,size_t);
+int __wrap_munmap(void *p,size_t bytes) { ++unmaps;if(fail_unmap) { fail_unmap=0;errno=EIO;return -1; }return __real_munmap(p,bytes); }
+static void *foreign_mapping_close(void *arg) {
+    lie_weight_mapping *m=arg,*saved=m;lie_error e={0};
+    assert(lie_weight_mapping_check(m,&e)==LIE_OK && lie_weight_mapping_close(&m,&e)==LIE_WRONG_OWNER && m==saved);return NULL;
+}
 static void write_all(int fd, const void *data, size_t n) {
     const unsigned char *p=data;
     while (n) { ssize_t got=write(fd,p,n); assert(got>0); p+=got; n-=(size_t)got; }
@@ -242,8 +259,35 @@ static void planes(void) {
     assert(!memcmp(out,raw+128,64) && !memcmp(out+64,params+16,8) && !memcmp(out+72,params+16,8));
     lie_affine4_close(&a);lie_weight_close(&w);lie_weight_close(&s);drop(&files[0]);drop(&files[1]);
 }
+static void mapping(void) {
+    unsigned char payload[240];for(size_t i=0;i<sizeof(payload);++i)payload[i]=(unsigned char)(i*73+i/7);
+    fixture f=make("{\"w\":{\"dtype\":\"U32\",\"shape\":[2,3,8],\"data_offsets\":[0,192]},\"s\":{\"dtype\":\"BF16\",\"shape\":[2,3,2],\"data_offsets\":[192,216]},\"b\":{\"dtype\":\"BF16\",\"shape\":[2,3,2],\"data_offsets\":[216,240]}}",payload,sizeof(payload));
+    lie_weight_file *w=open_fixture(&f);lie_weight_mapping *m=NULL;size_t before=read_calls;
+    assert(lie_weight_mapping_storage()>0 && lie_weight_mapping_extent(w)==f.start+sizeof(payload));
+    fail_map=1;assert(lie_weight_mapping_open(w,&m,&error)==LIE_RESOURCE_LIMIT && !m && read_calls==before);
+    assert(lie_weight_mapping_open(w,&m,&error)==LIE_OK && read_calls==before && lie_weight_mapping_file(m)==w);
+    const void *view=NULL;size_t wi=lie_weight_find(w,"w");
+    assert(lie_weight_mapping_view(m,wi,128,64,&view,&error)==LIE_OK && !memcmp(view,payload+128,64));
+    const void *saved=view;assert(lie_weight_mapping_view(m,wi,190,3,&view,&error)==LIE_INVALID && view==saved);
+    assert(lie_weight_mapping_view(m,SIZE_MAX,0,1,&view,&error)==LIE_INVALID && view==saved);
+    lie_affine4 *a=NULL;assert(lie_affine4_bind_plane(w,wi,w,lie_weight_find(w,"s"),w,lie_weight_find(w,"b"),1,&a,&error)==LIE_OK);
+    lie_row_source rows;assert(lie_affine4_shared_file(a)==w && lie_affine4_mapped_rows(a,m,7,&rows,&error)==LIE_OK && rows.group==7 && rows.rows==3);
+    assert(!memcmp(rows.planes[0],payload+96,96) && !memcmp(rows.planes[1],payload+204,12) && !memcmp(rows.planes[2],payload+228,12));
+    pthread_t t;assert(!pthread_create(&t,NULL,foreign_mapping_close,m) && !pthread_join(t,NULL));
+    fail_unmap=1;lie_weight_mapping *handle=m;assert(lie_weight_mapping_close(&m,&error)==LIE_BACKEND_FAILED && m==handle && !memcmp(rows.planes[0],payload+96,96));
+    lie_affine4_close(&a);assert(lie_weight_mapping_close(&m,&error)==LIE_OK && !m);
+    assert(lie_weight_mapping_open(w,&m,&error)==LIE_OK);assert(!ftruncate(f.fd,0));
+    assert(lie_weight_mapping_check(m,&error)==LIE_BACKEND_FAILED && lie_weight_mapping_view(m,wi,0,1,&view,&error)==LIE_BACKEND_FAILED);
+    assert(lie_weight_mapping_close(&m,&error)==LIE_OK);assert(lie_weight_mapping_open(w,&m,&error)==LIE_BACKEND_FAILED && !m);
+    lie_weight_close(&w);drop(&f);
+    f=make("{\"x\":{\"dtype\":\"U8\",\"shape\":[240],\"data_offsets\":[0,240]}}",payload,sizeof(payload));w=open_fixture(&f);
+    change_on_map=f.fd;fail_unmap=1;assert(lie_weight_mapping_open(w,&m,&error)==LIE_BACKEND_FAILED && m);
+    assert(lie_weight_mapping_close(&m,&error)==LIE_OK && !m);lie_weight_close(&w);drop(&f);
+    assert(maps==4 && unmaps==5);
+    puts("Read-only FD maps: no eager read, mapped plane offsets, bounds, foreign close, mutation and failed unmap retirement PASS (HOST ONLY)");
+}
 int main(void) {
-    headers(); io(); rows(); packing();planes();
+    headers(); io(); rows(); packing();planes();mapping();
     puts("C17 weight loading/packing: PASS (NOT-INFERENCE)");
     return 0;
 }

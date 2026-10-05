@@ -19,8 +19,15 @@ automatically additional native step was incorrect. The new
 records the actual open differences: original per-file unsorted/duplicate
 row copying and balanced parts versus native sorted/coalesced component reads;
 whole transfer placement, physical storage, broader batching and memory.
-Those gates and a fresh source-bound ARM64/GPU/model witness must close before
-the PLE or whole-engine algorithm gate can close.
+The selected original-cycle path now replaces those sorted/coalesced reads
+with shared C17 read-only byte-file maps and exact original per-file balanced
+jobs, preserving duplicates. All jobs submit together, including batches over64.
+33 current HOST executions and54 original comparisons pass, including actual
+job indices and complete copied bytes. The preceding audit/receipts stay
+immutable. [Mapped gather scope and source-bound evidence](ROW-GATHER.md).
+Full physical/typed-map allocations, transfer placement, cache reserve/stride,
+broader batching and a fresh source-bound ARM64/GPU/model witness remain gates
+before the PLE or whole-engine algorithm gate can close.
 
 ## Original multi model graph C1 numerical/dispatch witness qualified
 

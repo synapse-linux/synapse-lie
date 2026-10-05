@@ -5,10 +5,12 @@
 #include <fcntl.h>
 #include <limits.h>
 #include <stdbool.h>
+#include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <sys/mman.h>
 #include <unistd.h>
 
 typedef struct { lie_weight_info info; uint64_t offset; } tensor;
@@ -156,6 +158,46 @@ static bool same_file(int fd, const struct stat *identity) {
         s.st_ctim.tv_sec==identity->st_ctim.tv_sec && s.st_ctim.tv_nsec==identity->st_ctim.tv_nsec;
 }
 static bool unchanged(const lie_weight_file *f) { return same_file(f->fd,&f->identity); }
+struct lie_weight_mapping { const lie_weight_file *file;pthread_t owner;void *base;size_t bytes; };
+size_t lie_weight_mapping_storage(void) { return sizeof(lie_weight_mapping); }
+uint64_t lie_weight_mapping_extent(const lie_weight_file *f) { return f && f->identity.st_size>0?(uint64_t)f->identity.st_size:0; }
+const lie_weight_file *lie_weight_mapping_file(const lie_weight_mapping *m) { return m?m->file:NULL; }
+lie_status lie_weight_mapping_check(const lie_weight_mapping *m,lie_error *e) {
+    if(!m || !m->base || !m->file)return fail(e,LIE_INVALID,"Missing read-only weight mapping");
+    return unchanged(m->file)?LIE_OK:fail(e,LIE_BACKEND_FAILED,"Mapped weight file changed");
+}
+lie_status lie_weight_mapping_close(lie_weight_mapping **out,lie_error *e) {
+    if(!out)return fail(e,LIE_INVALID,"Missing weight mapping handle");
+    lie_weight_mapping *m=*out;if(!m)return LIE_OK;
+    if(!pthread_equal(m->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Weight mapping belongs to another creator");
+    if(m->base && munmap(m->base,m->bytes))return fail(e,LIE_BACKEND_FAILED,"Cannot retire read-only weight mapping");
+    free(m);*out=NULL;return LIE_OK;
+}
+lie_status lie_weight_mapping_open(const lie_weight_file *f,lie_weight_mapping **out,lie_error *e) {
+    if(!f || !out || *out)return fail(e,LIE_INVALID,"Invalid weight mapping destination");
+    uint64_t extent=lie_weight_mapping_extent(f);
+    if(!extent || extent>SIZE_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Weight mapping exceeds address space");
+    if(!unchanged(f))return fail(e,LIE_BACKEND_FAILED,"Weight file changed before mapping");
+    lie_weight_mapping *m=calloc(1,sizeof(*m));if(!m)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate weight mapping metadata");
+    m->owner=pthread_self();m->file=f;m->bytes=(size_t)extent;
+    m->base=mmap(NULL,m->bytes,PROT_READ,MAP_PRIVATE,f->fd,0);
+    if(m->base==MAP_FAILED) { int reason=errno;free(m);return fail(e,reason==ENOMEM?LIE_RESOURCE_LIMIT:LIE_BACKEND_FAILED,"Cannot map read-only weight file"); }
+    *out=m;
+    (void)posix_madvise(m->base,m->bytes,POSIX_MADV_RANDOM);
+    if(!unchanged(f)) {
+        lie_error cleanup={0};(void)lie_weight_mapping_close(out,&cleanup);
+        return fail(e,LIE_BACKEND_FAILED,"Weight file changed during mapping");
+    }
+    return LIE_OK;
+}
+lie_status lie_weight_mapping_view(const lie_weight_mapping *m,size_t i,uint64_t offset,size_t bytes,const void **out,lie_error *e) {
+    if(!m || !out || !m->file || i>=m->file->count)return fail(e,LIE_INVALID,"Invalid mapped tensor selection");
+    const tensor *t=&m->file->tensors[i];
+    if(offset>t->info.bytes || bytes>t->info.bytes-offset)return fail(e,LIE_INVALID,"Mapped tensor range is out of bounds");
+    uint64_t at=m->file->data_offset+t->offset+offset;
+    if(at>m->bytes || bytes>m->bytes-at)return fail(e,LIE_INVALID,"Mapped tensor exceeds file extent");
+    lie_status r=lie_weight_mapping_check(m,e);if(r==LIE_OK)*out=(const unsigned char*)m->base+(size_t)at;return r;
+}
 static bool read_all(int fd, uint64_t offset, void *dst, size_t bytes) {
     unsigned char *p=dst;
     while (bytes) {

@@ -52,6 +52,9 @@ lie_status lie_qwen_ple_pipeline_release(lie_qwen_ple_pipeline *,lie_qwen_ple_pi
 lie_status lie_qwen_ple_pipeline_cancel(lie_qwen_ple_pipeline *,lie_qwen_ple_pipeline_ticket,lie_error *);
 lie_status lie_qwen_ple_pipeline_snapshot(lie_qwen_ple_pipeline *,lie_qwen_ple_pipeline_state *,lie_error *);
 lie_status lie_qwen_ple_pipeline_gather_snapshot(lie_qwen_ple_pipeline *,uint32_t ordinal,lie_io_pool_state *,lie_error *);
+/* Whole-file mapping address-space bytes, including separate table mappings
+ * of the same file. Distinct from resident RAM and owned heap accounting. */
+lie_status lie_qwen_ple_pipeline_mapping_snapshot(lie_qwen_ple_pipeline *,uint64_t *,lie_error *);
 /* Refuses borrowers before mutation. Then removes future eligibility, cancels
  * and retires only owned reads/queues. Returns INVALID while actual I/O runs;
  * caller waits on shared wake, drains it, and retries. Never closes direct,

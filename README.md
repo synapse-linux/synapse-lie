@@ -12,9 +12,12 @@ of anticipated reads and ordinary misses. Six CTest executions and nine
 unchanged-original comparisons pass in Debug/Release/ASanUBSanLSan. The
 original-cycle bench now binds model-wide tables, actual next prompt pieces
 and a shared completion wake to that owner. A lazy gather pool is now shared
-by each table's current/future reads.24 focused HOST test executions and30
-unchanged-original comparisons pass, including full raw-to-pinned bytes.
-Original row gather/transfer/memory alignment, actual-model GPU qualification
+by each table's current/future reads. The selected original-cycle gather now
+uses mapped files, preserves duplicates and submits original balanced per-file
+jobs together.33 focused HOST executions and54 unchanged-original comparisons
+pass, including exact job partitions and complete raw-to-pinned bytes.
+[Mapped gather contract and qualified receipt](docs/ROW-GATHER.md).
+Full transfer/memory/batch alignment, fresh actual-model GPU qualification
 and performance remain open.
 The first restoration sends FP32 output-projection slices to their original
 HC consumer in both decode branches. Host/ARM64 ownership tests and the actual

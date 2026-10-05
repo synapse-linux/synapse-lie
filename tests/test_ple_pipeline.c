@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Actual synthetic sparse table I/O, fake device boundary; no model forward. */
 #include "lie/cuda_qwen_execution.h"
+#include "lie/qwen_ple_host.h"
 #include "qwen_model_fixture.h"
 #include <assert.h>
 #include <errno.h>
@@ -25,8 +26,8 @@ static lie_status traced_begin(void *context,const int32_t *ids,uint32_t rows,ui
     lie_status r=provider.begin(context,ids,rows,mode,next,next_rows,ticket,accepted,e);
     trace_next=NULL;trace_next_rows=0;return r;
 }
-lie_status __real_lie_qwen_ple_weights_gather_with_io(const lie_qwen_ple_weights *,const uint64_t *,uint32_t,void *,size_t,void *,size_t,lie_affine4_gather_stats *,const lie_io_batch *,lie_error *);
-lie_status __wrap_lie_qwen_ple_weights_gather_with_io(const lie_qwen_ple_weights *w,const uint64_t *ids,uint32_t count,void *out,size_t out_bytes,void *scratch,size_t scratch_bytes,lie_affine4_gather_stats *stats,const lie_io_batch *batch,lie_error *e) {
+lie_status __real_lie_qwen_ple_host_gather(const lie_qwen_ple_host *,const uint64_t *,uint32_t,void *,size_t,void *,size_t,lie_affine4_gather_stats *,const lie_io_batch *,lie_error *);
+lie_status __wrap_lie_qwen_ple_host_gather(const lie_qwen_ple_host *w,const uint64_t *ids,uint32_t count,void *out,size_t out_bytes,void *scratch,size_t scratch_bytes,lie_affine4_gather_stats *stats,const lie_io_batch *batch,lie_error *e) {
     assert(!pthread_equal(creator,pthread_self()));atomic_fetch_add(&gather_calls,1);
     if(atomic_load(&track_gate) && count==gated_count && !memcmp(ids,gated_ids,(size_t)count*8)) {
         uint64_t one=1;assert(write(started,&one,8)==8);assert(!pthread_mutex_lock(&mutex));
@@ -34,7 +35,7 @@ lie_status __wrap_lie_qwen_ple_weights_gather_with_io(const lie_qwen_ple_weights
         assert(!pthread_mutex_unlock(&mutex));
         if(atomic_exchange(&fail_gate,0)) { strcpy(e->message,"Synthetic anticipated read failure");return LIE_BACKEND_FAILED; }
     }
-    return __real_lie_qwen_ple_weights_gather_with_io(w,ids,count,out,out_bytes,scratch,scratch_bytes,stats,batch,e);
+    return __real_lie_qwen_ple_host_gather(w,ids,count,out,out_bytes,scratch,scratch_bytes,stats,batch,e);
 }
 lie_status __real_lie_qwen_ngram_history(const lie_qwen_ngram *,const int32_t *,const int32_t *,uint32_t,int32_t *,lie_error *);
 static void ints(const int32_t *p,uint32_t n) { putchar('[');for(uint32_t i=0;i<n;++i)printf("%s%d",i?",":"",p[i]);putchar(']'); }
@@ -97,10 +98,10 @@ static void raw_tables(const lie_qwen_model_weights *h,lie_io *q,lie_wake *wake)
     ok(lie_qwen_ple_pipeline_pin(p,h,q,7,&error));ok(lie_qwen_ple_pipeline_pin(p,h,q,7,&error));assert(lie_qwen_ple_pipeline_close(&p,&error)==LIE_INVALID && !snapshot(p).stopping);
     ok(lie_qwen_ple_pipeline_unpin(p,&error));ok(lie_qwen_ple_pipeline_unpin(p,&error));assert(lie_qwen_ple_pipeline_close(&p,&error)==LIE_INVALID && !snapshot(p).stopping);
     lie_qwen_ple_pipeline_result out=result(p,t,q,wake);assert(out.status==LIE_OK && !out.cancelled && out.bytes==shape.bytes && !memcmp(gold,out.data,shape.bytes));
-    assert(atomic_load(&gather_calls)==before+1 && out.stats.source_bytes==stats.source_bytes && out.stats.staged_bytes==stats.staged_bytes);
+    assert(atomic_load(&gather_calls)==before+1 && out.stats.source_bytes==shape.bytes && out.stats.staged_bytes==stats.staged_bytes && !out.stats.unique_rows);
     ok(lie_qwen_ple_pipeline_release(p,t,&error));ok(lie_qwen_ple_pipeline_gather(p,0,ids,count,&t,&accepted,&error));assert(accepted==1);
     out=result(p,t,q,wake);assert(out.status==LIE_OK && !memcmp(gold,out.data,shape.bytes));ok(lie_qwen_ple_pipeline_release(p,t,&error));
-    lie_qwen_ple_pipeline_state s=snapshot(p);assert(s.hits==1 && s.misses==1 && s.duplicates==1 && s.source_bytes==stats.source_bytes*2 && s.staged_bytes==stats.staged_bytes*2);
+    lie_qwen_ple_pipeline_state s=snapshot(p);assert(s.hits==1 && s.misses==1 && s.duplicates==1 && s.source_bytes==shape.bytes*2 && s.staged_bytes==stats.staged_bytes*2);
     lie_qwen_ple_pipeline_ticket loans[4];
     for(uint32_t i=0;i<4;++i) {
         ok(lie_qwen_ple_pipeline_gather(p,0,ids,count,&loans[i],&accepted,&error));assert(accepted==1);

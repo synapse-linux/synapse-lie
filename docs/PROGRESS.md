@@ -1,5 +1,34 @@
 # Isolated OpenAI reactive API increment
 
+## Original mapped PLE gather integrated and HOST-qualified — 2026-10-06
+
+The original-cycle inference pipeline now selects generic C17 read-only file
+maps and duplicate-preserving per-file row gathering. Actual destination order,
+balanced512-derived pieces and words/scales/biases gather-then-scatter follow
+the frozen HostTable algorithm. Every threaded gather dispatches all jobs once;
+the shared lazy pool now admits planned batches larger than64 without additional
+barriers. Map/row-copy/pool policy remains shared core; PLE owns global-row and
+verified-hash binding. Borrowed views persist through real I/O, consumer and
+worker retirement; partial creation/failed unmap retain checked handles.
+
+33 focused CTest executions pass GCC Debug, Clang Release and
+ASan/UBSan/LeakSanitizer.54 unchanged-original comparisons pass, including24
+new complete gather byte/job cases. They cover1..40961 selected rows,
+1/4/16 workers, repeated rows, same-file shards, uneven pieces and78 jobs in
+one submission. Two-caller pools also pass64/257 item cases. Mapping tests
+cover read-only flags/no eager pread, offsets, bounds, foreign close, ordinary
+mutation and failed cleanup. The preceding staging/history/generation controls
+remain green. Preparation CTest8/build2 and offline receipt1 are retained;
+corrected source-bound runs finish0 with leak detection enabled.
+
+Bench reports mapped virtual address bytes separately from owned heap/resident
+RAM; selected-row source bytes include duplicates. Existing execution ABI3 and
+accepted-history contracts remain. Fixed allocation/typed mapping choices,
+transfer placement, cache reserve/stride, broader batching and fresh
+ARM64/SM121/model witness remain gates. No new GPU/performance claim follows.
+No remote action, lease, model mutation, service activation, tuning, publication
+or .157/.161/DS4/MTP/vision action occurs. [Contract and receipt](ROW-GATHER.md).
+
 ## PLE shared lazy gather pools and original pinned-copy audit — 2026-10-05
 
 New model/platform/client-independent MIT C17 `lie_io_pool`, linked by the

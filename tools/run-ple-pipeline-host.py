@@ -19,6 +19,10 @@ def main():
     sources = ['CMakeLists.txt', 'include/lie/read_ahead.h', 'src/read_ahead.c',
                'include/lie/io.h', 'src/io.c', 'include/lie/wake.h', 'src/wake.c',
                'include/lie/io_pool.h', 'src/io_pool.c', 'tests/test_io_pool.c',
+               'include/lie/row_gather.h', 'src/row_gather.c', 'include/lie/weights.h',
+               'src/weights.c', 'src/affine4.c', 'include/lie/qwen_ple_host.h',
+               'tests/test_weights.c', 'tests/test_qwen_ple_weights.c',
+               'tests/test_row_gather.c', 'tools/check-row-gather-original.py',
                'include/lie/qwen_ple_pipeline.h', 'src/models/qwen_ple_pipeline.c',
                'include/lie/generation.h', 'src/generation.c',
                'include/lie/cuda_qwen_session.h', 'src/cuda_qwen_session.c',
@@ -33,9 +37,9 @@ def main():
                'tools/check-read-ahead-original.py', 'tools/check-ple-pipeline-original.py',
                'tools/run-ple-pipeline-host.py']
     hashes = {n: hashlib.sha256((root/n).read_bytes()).hexdigest() for n in sources}
-    targets = ['test-io-pool', 'test-ple-pipeline', 'test-read-ahead', 'test-io', 'test-generation',
+    targets = ['test-row-gather', 'test-weights', 'test-qwen-ple-weights', 'test-io-pool', 'test-ple-pipeline', 'test-read-ahead', 'test-io', 'test-generation',
                'test-qwen-session-owner', 'test-cuda-generation-owner', 'test-cuda-bench-owner']
-    tests = ['shared-io-pool-cpu', 'ple-pipeline-owner-cpu', 'read-ahead-owner-cpu', 'bounded-io-cpu',
+    tests = ['original-row-gather-cpu', 'weights-synthetic', 'qwen-ple-weights-cpu', 'shared-io-pool-cpu', 'ple-pipeline-owner-cpu', 'read-ahead-owner-cpu', 'bounded-io-cpu',
              'reactive-generation-cpu', 'qwen-session-owner-cpu',
              'cuda-generation-owner-cpu', 'cuda-bench-owner-cpu']
     configs = [('san', 'gcc', 'Debug')] if args.san else [
@@ -58,6 +62,8 @@ def main():
              '--binary', str(build/'test-read-ahead'), '--output', str(output/(name+'-read-ahead-original'))],
             ['python3', '-B', str(root/'tools/check-ple-pipeline-original.py'),
              '--binary', str(build/'test-ple-pipeline'), '--output', str(output/(name+'-pipeline-original'))],
+            ['python3', '-B', str(root/'tools/check-row-gather-original.py'),
+             '--binary', str(build/'test-row-gather'), '--output', str(output/(name+'-row-gather-original'))],
         ]
         for i, call in enumerate(calls):
             with (output/(name+'-'+str(i)+'.log')).open('xb') as log:

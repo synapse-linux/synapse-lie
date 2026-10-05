@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_ple_pipeline.h"
+#include "lie/qwen_ple_host.h"
 #include <pthread.h>
 #include <stdatomic.h>
 #include <stdio.h>
@@ -7,14 +8,14 @@
 #include <string.h>
 typedef struct { void *raw,*scratch;size_t bytes;lie_affine4_gather_stats stats; } rows;
 typedef struct {
-    const lie_qwen_ple_weights *weights;lie_io *future;lie_read_ahead *ahead;lie_io_pool *gather;
+    const lie_qwen_ple_weights *weights;lie_qwen_ple_host *host;lie_io *future;lie_read_ahead *ahead;lie_io_pool *gather;
     uint32_t heads;size_t raw_bytes,scratch_bytes;rows buffers[256];
     struct lie_qwen_ple_pipeline *owner;
 } table;
 struct lie_qwen_ple_pipeline {
     pthread_t owner;const lie_qwen_model_weights *model;lie_io *direct;lie_wake *wake;
     lie_qwen_ple_pipeline_options options;lie_qwen_ple_pipeline_sizes sizes;
-    uint32_t count,borrowers,stopping;
+    uint32_t count,borrowers,stopping;uint64_t mapped_virtual_bytes;
     atomic_uint_fast64_t source_bytes,staged_bytes;
     table tables[LIE_QWEN_MLX_PLE_LAYERS];
 };
@@ -22,7 +23,9 @@ typedef struct {
     lie_qwen_ple_pipeline_sizes sizes;
     size_t raw_bytes[LIE_QWEN_MLX_PLE_LAYERS],scratch_bytes[LIE_QWEN_MLX_PLE_LAYERS];
     size_t raw_offset[LIE_QWEN_MLX_PLE_LAYERS],scratch_offset[LIE_QWEN_MLX_PLE_LAYERS],key_bytes[LIE_QWEN_MLX_PLE_LAYERS];
-    uint32_t heads[LIE_QWEN_MLX_PLE_LAYERS];
+    uint32_t heads[LIE_QWEN_MLX_PLE_LAYERS],jobs[LIE_QWEN_MLX_PLE_LAYERS];
+    size_t pool_bytes[LIE_QWEN_MLX_PLE_LAYERS],host_bytes[LIE_QWEN_MLX_PLE_LAYERS];
+    uint64_t mapped_virtual_bytes;
 } pipeline_layout;
 static lie_status fail(lie_error *e,lie_status r,const char *m) { if(e)snprintf(e->message,sizeof(e->message),"%s",m);return r; }
 static lie_status owner(lie_qwen_ple_pipeline *p,lie_error *e) {
@@ -46,21 +49,24 @@ static lie_status layout(const lie_qwen_model_weights *model,const lie_qwen_ple_
     if(!c || !o || !o->max_rows || o->max_rows>65535 || o->slots<4 || o->slots>256 || !o->gather_workers || o->gather_workers>64)
         return fail(e,LIE_INVALID,"Invalid PLE pipeline plan");
     *p=(pipeline_layout){0};uint64_t heap=sizeof(lie_qwen_ple_pipeline),keys=0,queues=0;
-    lie_io_options io={o->slots,lie_read_ahead_argument_bytes(),SIZE_MAX,1};size_t queue_bytes,pool_bytes;
+    lie_io_options io={o->slots,lie_read_ahead_argument_bytes(),SIZE_MAX,1};size_t queue_bytes;
     if(lie_io_storage(&io,&queue_bytes)!=LIE_IO_OK)return fail(e,LIE_INVALID,"Invalid PLE future queue plan");
-    lie_io_pool_options pool={o->gather_workers,SIZE_MAX};lie_status pr=lie_io_pool_plan(&pool,&pool_bytes,e);if(pr!=LIE_OK)return pr;
+    lie_io_pool_options pool={o->gather_workers,SIZE_MAX};
     for(uint32_t i=0;i<c->ple_count;++i) {
         const lie_qwen_ple_weights *w=lie_qwen_model_weights_ple(model,i);lie_qwen_ngram_info n;
         lie_status r=lie_qwen_ngram_get_info(lie_qwen_ple_weights_ngram(w),&n,e);if(r!=LIE_OK)return r;
         uint64_t count=(uint64_t)o->max_rows*n.heads;if(count>UINT32_MAX || count>SIZE_MAX/8)return fail(e,LIE_INVALID,"PLE pipeline row count overflows");
-        lie_affine4_layout raw;r=lie_qwen_ple_weights_gather_layout(w,(uint32_t)count,&raw,&p->scratch_bytes[i],e);if(r!=LIE_OK)return r;
+        lie_qwen_ple_host_sizes host;r=lie_qwen_ple_host_plan(w,(uint32_t)count,o->gather_workers,&host,e);if(r!=LIE_OK)return r;
+        lie_affine4_layout raw=host.raw;p->scratch_bytes[i]=host.scratch_bytes;p->host_bytes[i]=host.own_host_bytes;p->jobs[i]=host.jobs_capacity;
+        p->mapped_virtual_bytes=saturated(p->mapped_virtual_bytes,host.mapped_virtual_bytes);
+        r=lie_io_pool_plan_sized(&pool,p->jobs[i],&p->pool_bytes[i],e);if(r!=LIE_OK)return r;
         if(raw.bytes>SIZE_MAX-15 || p->scratch_bytes[i]>SIZE_MAX-15)return fail(e,LIE_INVALID,"PLE pipeline buffer size overflows");
         p->heads[i]=n.heads;p->key_bytes[i]=(size_t)count*8;p->raw_bytes[i]=(raw.bytes+15)&~(size_t)15;p->scratch_bytes[i]=(p->scratch_bytes[i]+15)&~(size_t)15;
         if(p->raw_bytes[i]>SIZE_MAX/o->slots || p->scratch_bytes[i]>SIZE_MAX/o->slots ||
            !reserve(&heap,p->raw_bytes[i]*o->slots,&p->raw_offset[i]) || !reserve(&heap,p->scratch_bytes[i]*o->slots,&p->scratch_offset[i]))
             return fail(e,LIE_INVALID,"PLE pipeline storage overflows");
         lie_read_ahead_options ahead={2,o->slots,p->key_bytes[i],SIZE_MAX};size_t bytes;r=lie_read_ahead_plan(&ahead,&bytes,e);if(r!=LIE_OK)return r;
-        keys=saturated(keys,bytes);keys=saturated(keys,pool_bytes);queues=saturated(queues,queue_bytes);
+        keys=saturated(keys,bytes);keys=saturated(keys,p->pool_bytes[i]);keys=saturated(keys,p->host_bytes[i]);queues=saturated(queues,queue_bytes);
     }
     uint64_t stacks=(uint64_t)c->ple_count*(1+o->gather_workers)*LIE_IO_WORKER_STACK_BYTES;
     uint64_t own=saturated(heap,keys),total=saturated(saturated(own,queues),stacks);
@@ -75,12 +81,12 @@ static lie_status read_rows(const lie_io_task *task,const void *key,size_t bytes
     table *t=context;
     if(bytes%8 || !bytes || bytes/8>UINT32_MAX || slot>=t->owner->options.slots || bytes/8%t->heads)return fail(e,LIE_INVALID,"Invalid PLE future byte key");
     if(lie_io_task_cancelled(task))return LIE_CANCELLED;
-    rows *b=&t->buffers[slot];b->stats=(lie_affine4_gather_stats){0};b->bytes=0;lie_affine4_layout shape;size_t scratch;
-    lie_status r=lie_qwen_ple_weights_gather_layout(t->weights,(uint32_t)(bytes/8),&shape,&scratch,e);if(r!=LIE_OK)return r;
-    if(shape.bytes>t->raw_bytes || scratch>t->scratch_bytes)return fail(e,LIE_INVALID,"PLE future exceeds planned buffers");
+    rows *b=&t->buffers[slot];b->stats=(lie_affine4_gather_stats){0};b->bytes=0;lie_qwen_ple_host_sizes shape;
+    lie_status r=lie_qwen_ple_host_gather_layout(t->host,(uint32_t)(bytes/8),&shape,e);if(r!=LIE_OK)return r;
+    if(shape.raw.bytes>t->raw_bytes || shape.scratch_bytes>t->scratch_bytes)return fail(e,LIE_INVALID,"PLE future exceeds planned buffers");
     const lie_io_batch *shared=t->owner->options.gather_workers>1 && bytes/8>=1024?lie_io_pool_batch(t->gather):NULL;
-    r=lie_qwen_ple_weights_gather_with_io(t->weights,key,(uint32_t)(bytes/8),b->raw,t->raw_bytes,b->scratch,t->scratch_bytes,&b->stats,shared,e);
-    if(r==LIE_OK) { b->bytes=shape.bytes;account(&t->owner->source_bytes,b->stats.source_bytes);account(&t->owner->staged_bytes,b->stats.staged_bytes); }
+    r=lie_qwen_ple_host_gather(t->host,key,(uint32_t)(bytes/8),b->raw,t->raw_bytes,b->scratch,t->scratch_bytes,&b->stats,shared,e);
+    if(r==LIE_OK) { b->bytes=shape.raw.bytes;account(&t->owner->source_bytes,b->stats.source_bytes);account(&t->owner->staged_bytes,b->stats.staged_bytes); }
     return r;
 }
 lie_status lie_qwen_ple_pipeline_create(const lie_qwen_model_weights *m,lie_io *direct,lie_wake *wake,const lie_qwen_ple_pipeline_options *o,lie_qwen_ple_pipeline **out,lie_error *e) {
@@ -93,15 +99,16 @@ lie_status lie_qwen_ple_pipeline_create(const lie_qwen_model_weights *m,lie_io *
     uint64_t core_bytes=0;
     for(uint32_t i=0;i<l.sizes.tables;++i) {
         lie_read_ahead_options a={2,o->slots,l.key_bytes[i],SIZE_MAX};size_t n;r=lie_read_ahead_plan(&a,&n,e);if(r!=LIE_OK)return r;core_bytes+=n;
-        lie_io_pool_options po={o->gather_workers,SIZE_MAX};r=lie_io_pool_plan(&po,&n,e);if(r!=LIE_OK)return r;core_bytes+=n;
+        core_bytes+=l.pool_bytes[i]+l.host_bytes[i];
     }
     lie_qwen_ple_pipeline *p=calloc(1,(size_t)(l.sizes.own_host_bytes-core_bytes));if(!p)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate PLE pipeline buffers");
-    p->owner=pthread_self();p->model=m;p->direct=direct;p->wake=wake;p->options=*o;p->sizes=l.sizes;p->count=l.sizes.tables;
+    p->owner=pthread_self();p->model=m;p->direct=direct;p->wake=wake;p->options=*o;p->sizes=l.sizes;p->count=l.sizes.tables;p->mapped_virtual_bytes=l.mapped_virtual_bytes;
     atomic_init(&p->source_bytes,0);atomic_init(&p->staged_bytes,0);*out=p;
     for(uint32_t i=0;i<p->count;++i) {
         table *t=&p->tables[i];t->owner=p;t->weights=lie_qwen_model_weights_ple(m,i);t->heads=l.heads[i];t->raw_bytes=l.raw_bytes[i];t->scratch_bytes=l.scratch_bytes[i];
         for(uint32_t j=0;j<o->slots;++j)t->buffers[j]=(rows){.raw=(char*)p+l.raw_offset[i]+j*t->raw_bytes,.scratch=(char*)p+l.scratch_offset[i]+j*t->scratch_bytes};
-        lie_io_pool_options pool={o->gather_workers,SIZE_MAX};r=lie_io_pool_create(&pool,wake,&t->gather,e);if(r!=LIE_OK)return r;
+        r=lie_qwen_ple_host_create(t->weights,o->gather_workers,l.host_bytes[i],&t->host,e);if(r!=LIE_OK)return r;
+        lie_io_pool_options pool={o->gather_workers,l.pool_bytes[i]};r=lie_io_pool_create_sized(&pool,l.jobs[i],wake,&t->gather,e);if(r!=LIE_OK)return r;
         lie_io_options queue={o->slots,lie_read_ahead_argument_bytes(),SIZE_MAX,1};
         if(lie_io_create_notified(&queue,wake,&t->future)!=LIE_IO_OK)return fail(e,LIE_BACKEND_FAILED,"Cannot create PLE future I/O queue");
         lie_read_ahead_options a={2,o->slots,l.key_bytes[i],SIZE_MAX};r=lie_read_ahead_create_split(t->future,direct,&a,read_rows,t,&t->ahead,e);if(r!=LIE_OK)return r;
@@ -187,6 +194,11 @@ lie_status lie_qwen_ple_pipeline_gather_snapshot(lie_qwen_ple_pipeline *p,uint32
     if(ordinal>=p->count || !p->tables[ordinal].gather)return fail(e,LIE_INVALID,"Missing PLE gather pool");
     return lie_io_pool_snapshot(p->tables[ordinal].gather,out,e);
 }
+lie_status lie_qwen_ple_pipeline_mapping_snapshot(lie_qwen_ple_pipeline *p,uint64_t *bytes,lie_error *e) {
+    lie_status r=owner(p,e);if(r!=LIE_OK)return r;
+    if(!bytes)return fail(e,LIE_INVALID,"Missing mapped virtual byte output");
+    *bytes=p->mapped_virtual_bytes;return LIE_OK;
+}
 lie_status lie_qwen_ple_pipeline_close(lie_qwen_ple_pipeline **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing PLE pipeline handle");
     lie_qwen_ple_pipeline *p=*out;if(!p)return LIE_OK;lie_status r=owner(p,e);if(r!=LIE_OK)return r;
@@ -202,6 +214,7 @@ lie_status lie_qwen_ple_pipeline_close(lie_qwen_ple_pipeline **out,lie_error *e)
         }
         if(!t->ahead && !t->future) {
             r=lie_io_pool_close(&t->gather,e);if(r==LIE_INVALID)pending=1;else if(r!=LIE_OK)return r;
+            if(!t->gather) { r=lie_qwen_ple_host_close(&t->host,e);if(r!=LIE_OK)return r; }
         }
     }
     if(pending)return fail(e,LIE_INVALID,"PLE pipeline is waiting for actual I/O retirement");

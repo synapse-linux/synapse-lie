@@ -3,6 +3,7 @@
 #define LIE_WEIGHTS_H
 #include "lie/executor.h"
 #include "lie/io_batch.h"
+#include "lie/row_gather.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -36,6 +37,20 @@ const lie_weight_info *lie_weight_at(const lie_weight_file *, size_t);
 size_t lie_weight_find(const lie_weight_file *, const char *);
 lie_status lie_weight_read(const lie_weight_file *, size_t index, uint64_t offset,
                            void *out, size_t bytes, lie_error *);
+/* Read-only whole-file mapping of the existing owned FD. Maps address space,
+ * never eagerly reads/locks/prefetches payload. RANDOM advice is best effort.
+ * File metadata and FD remain borrowed until checked creator-owned close.
+ * Immutable views/checks may be used by I/O workers; callers prove all views
+ * retired before close. Stat checks do not defend against hostile truncation. */
+typedef struct lie_weight_mapping lie_weight_mapping;
+size_t lie_weight_mapping_storage(void);
+uint64_t lie_weight_mapping_extent(const lie_weight_file *);
+lie_status lie_weight_mapping_open(const lie_weight_file *,lie_weight_mapping **,lie_error *);
+const lie_weight_file *lie_weight_mapping_file(const lie_weight_mapping *);
+lie_status lie_weight_mapping_view(const lie_weight_mapping *,size_t tensor,uint64_t offset,size_t bytes,const void **,lie_error *);
+lie_status lie_weight_mapping_check(const lie_weight_mapping *,lie_error *);
+/* Failed munmap retains the live mapping/borrowed file for a checked retry. */
+lie_status lie_weight_mapping_close(lie_weight_mapping **,lie_error *);
 
 /* MLX affine4/group32: U32[N,K/8], BF16[N,K/32] scales and biases.
  * Bind can reference three different shards; it reads no tensor payload.
@@ -54,6 +69,10 @@ lie_status lie_affine4_bind_plane(lie_weight_file *,size_t,lie_weight_file *,siz
 void lie_affine4_close(lie_affine4 **);
 uint32_t lie_affine4_rows(const lie_affine4 *);
 uint32_t lie_affine4_columns(const lie_affine4 *);
+/* Original mapped-file gather requires all three components in one file.
+ * NULL means split components; legacy sparse pread remains separately named. */
+const lie_weight_file *lie_affine4_shared_file(const lie_affine4 *);
+lie_status lie_affine4_mapped_rows(const lie_affine4 *,const lie_weight_mapping *,uint32_t group,lie_row_source *,lie_error *);
 typedef struct {
     uint32_t rows, columns, padded_rows;
     size_t words_bytes, scales_offset, biases_offset, bytes;

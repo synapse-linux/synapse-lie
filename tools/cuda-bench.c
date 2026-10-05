@@ -375,6 +375,8 @@ cleanup:
         }
         fprintf(out,"{\"event\":\"ple_gather_workers\",\"started\":%u,\"maximum\":%u,\"direct_workers\":%u,\"future_workers\":%u}\n",threads,p.pipeline_sizes.tables*o->io_workers,p.io.workers,p.pipeline_sizes.tables);
         fprintf(out,"{\"event\":\"ple_read_ahead\",\"submitted\":%"PRIu64",\"hits\":%"PRIu64",\"misses\":%"PRIu64",\"duplicates\":%"PRIu64",\"evicted\":%"PRIu64",\"source_bytes\":%"PRIu64",\"staged_bytes\":%"PRIu64"}\n",ps.submitted,ps.hits,ps.misses,ps.duplicates,ps.evicted,ps.source_bytes,ps.staged_bytes);
+        uint64_t virtual_bytes;r=lie_qwen_ple_pipeline_mapping_snapshot(pipeline,&virtual_bytes,&error);if(r!=LIE_OK)return 4;
+        fprintf(out,"{\"event\":\"ple_mapped_gather\",\"mapped_virtual_bytes\":%"PRIu64",\"algorithm\":\"original-per-file-balanced\",\"source_byte_scope\":\"copied-rows-including-duplicates\"}\n",virtual_bytes);
     }
     if(close_shared(&io,&weights,&pipeline,&notice,&error))return 4;
     if(o->resident)fprintf(out,"{\"event\":\"complete\",\"exit_code\":%d,\"trials\":%u,\"campaign_ns\":%"PRIu64"}\n",status,trials,now_ns()-begin);

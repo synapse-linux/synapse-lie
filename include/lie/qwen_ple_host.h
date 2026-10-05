@@ -1,0 +1,33 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_QWEN_PLE_HOST_H
+#define LIE_QWEN_PLE_HOST_H
+#include "lie/qwen_ple_weights.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+typedef struct lie_qwen_ple_host lie_qwen_ple_host;
+typedef struct {
+    lie_affine4_layout raw;size_t scratch_bytes,own_host_bytes;
+    uint64_t mapped_virtual_bytes;uint32_t groups,jobs_capacity;
+} lie_qwen_ple_host_sizes;
+/* Original HostTable mapped gather: one file mapping per first-use group,
+ * repeated rows retained, balanced per-file jobs, gather-then-scatter triplet.
+ * Binding/index borrowed through checked creator close; I/O calls allocate
+ * nothing and immutable host metadata can be shared by current/future lanes.
+ * Plans are metadata-only; virtual bytes are not resident/page-cache bytes. */
+lie_status lie_qwen_ple_host_plan(const lie_qwen_ple_weights *,uint32_t count,uint32_t workers,lie_qwen_ple_host_sizes *,lie_error *);
+lie_status lie_qwen_ple_host_create(const lie_qwen_ple_weights *,uint32_t workers,uint64_t heap_budget,lie_qwen_ple_host **,lie_error *);
+/* Same plan from immutable retained groups; avoids regrouping file metadata
+ * on the hot current/future reader path. */
+lie_status lie_qwen_ple_host_gather_layout(const lie_qwen_ple_host *,uint32_t count,lie_qwen_ple_host_sizes *,lie_error *);
+/* Stats source_bytes count duplicate copies. read_calls counts three mapped
+ * component gather/scatter jobs, not pread syscalls; unique_rows=0 (unknown).
+ * Dispatcher admits the full planned job count and drains all invoked work.
+ * Output/stats are invalid/unpublished on failure, including post-read stat. */
+lie_status lie_qwen_ple_host_gather(const lie_qwen_ple_host *,const uint64_t *ids,uint32_t count,
+                                  void *,size_t,void *,size_t,lie_affine4_gather_stats *,const lie_io_batch *,lie_error *);
+lie_status lie_qwen_ple_host_close(lie_qwen_ple_host **,lie_error *);
+#ifdef __cplusplus
+}
+#endif
+#endif

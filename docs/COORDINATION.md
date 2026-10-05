@@ -1,5 +1,17 @@
 # DS4 / synapse-lie coordination
 
+## Original mapped gather HOST checkpoint — 2026-10-06
+
+Only feature/dgx-spark source, persistent local builds/evidence and docs change.
+33 focused HOST executions and54 unchanged-original comparisons pass, including
+complete mapped-row bytes and actual per-file job indices. Leak detection stays
+enabled outside the known unsupported ptrace sandbox. Preparation failures
+retain actual exits. No remote connection/build, GPU lease/run, model hash/
+conversion, service activation, tuning, publication or .157/.161/DS4/MTP/vision
+action occurs. No GPU is reserved. Fresh dedicated `.158` admission is required
+for the new source-bound ARM64/SM121/model witness; physical memory/batching/
+transfer and whole-engine/performance gates remain. [Scope/receipt](ROW-GATHER.md).
+
 ## PLE shared lazy pool HOST checkpoint — 2026-10-05
 
 Only feature/dgx-spark source, persistent local builds/evidence and docs change.

@@ -1,0 +1,855 @@
+{
+  "schema": "synapse-lie.ple-mapped-gather-host-qualification.v1",
+  "scope": "Synthetic HOST bytes/jobs and CUDA lifetime stubs only; no model/GPU/performance qualification",
+  "exit_code": 0,
+  "source_sha256": {
+    "CMakeLists.txt": "0e97ffa5716e071883108d3576a27e23692892b8c7144efdd1816001a1b907fc",
+    "include/lie/read_ahead.h": "21d090372ff1b334d20faf94a25d25f20b95c62287727d68155d1091ff631b31",
+    "src/read_ahead.c": "b2d83d6520fe3b2126b169455fd9407622053c6cad7e2051c5f286d93e78dc47",
+    "include/lie/io.h": "df004f5306e8f144fd5c8399d00736d075449413d2ce0995334df39dc1d5cab8",
+    "src/io.c": "f6a1200c08380379dff97a932558162e90658c18b825660e15f7fac59b107061",
+    "include/lie/wake.h": "0afea4dc10c8e15996617cf5125048c2b913a3afbad25ce9cef8eca4bcdd5d8d",
+    "src/wake.c": "0f5843cc02f80f60190c3d1a6270d4ce1baccaeca66cf71a0a84d165a7366c91",
+    "include/lie/io_pool.h": "502d630c9fa91d123e4027804ec4bb539d1f6ee818ed4fecacfff67db8194e9e",
+    "src/io_pool.c": "47b78a1a33339f8d959922e031c18a8652f8accb6ac3949e79d3722bc2a4a255",
+    "tests/test_io_pool.c": "336f3e171483f5f55d70f1c8e90f2c4cdc90c23ecee72249ef7bcc81ce65dd19",
+    "include/lie/row_gather.h": "62226b379c31bba4e77166a9306e32f82b651b404cbbb1ee51c66fd229ca3d32",
+    "src/row_gather.c": "c239ae618b5fb2e08bc0f05d62c8eb43b512bb060668ff1aadef8279311dcd3d",
+    "include/lie/weights.h": "7284519ffeda7716eb99a17d607c5ccf2abd6c14aab5989c5a6cadff2450d555",
+    "src/weights.c": "dd82de94c252a1aacdf515119c859171bbfc77d805c36c07a825585b1cc2b031",
+    "src/affine4.c": "38cfcde70fdd305241fa7913e16ef0132197bfe5683dfacac4bb696d28d3da00",
+    "include/lie/qwen_ple_host.h": "5fd863c07cf3ff2a4009732861f566959568546ecf57225142f9e26521fd5b16",
+    "tests/test_weights.c": "feda607b65fe2263974225fa4d69235147e556a119895b75d6bff17a7387f9c0",
+    "tests/test_qwen_ple_weights.c": "d38696e15eed411472d6db86ff5486be5b8bfa6617543db13a5849d25e459430",
+    "tests/test_row_gather.c": "3ffc909db2a1102b4e2a2e63308e9a018b5db83a34eab041eaca4e9316507efa",
+    "tools/check-row-gather-original.py": "05df7a741a8d19ffb7373afb364877f9950e8f18a22388ce7f57f080b343af79",
+    "include/lie/qwen_ple_pipeline.h": "9b784b4e903e3593a7602ee9a424bbc50d80d109e67e0bd01822d9f3e4588a6c",
+    "src/models/qwen_ple_pipeline.c": "9f7aabd2f8d458fb65581a261ed7eedd704e837816d97c33a09bc808ddd591d2",
+    "include/lie/generation.h": "86ec0c7e8149401b229aa516342d939c7a220de6e538720c01fc7de641f2197a",
+    "src/generation.c": "b7b00f06e5d059393979d6ef74a8c8028c930fc26ef3fc1cc3a4a7f7946dfe47",
+    "include/lie/cuda_qwen_session.h": "714aaa1873f5fbe3fd30d2803f4a90683daa51c699d6363d7d11cb90c0818328",
+    "src/cuda_qwen_session.c": "607abefc92ec9a3479a447f80e5dd6b4d94fc0c3da8867b6bb09535b02f630da",
+    "include/lie/cuda_qwen_execution.h": "72839b9a3326543d639fb3b1c301f3b8d48e1e3bf30d08827df16ab8ad437129",
+    "src/cuda_qwen_execution.c": "4c037e7d47714672bfbae3a28d03ac5158f7ee836d6506e96db2c33b99856461",
+    "src/models/qwen_ple_io.c": "24c4742cd8be3c30171a12b9a9af35bcbd695147c80303ffa8d0d5ab0a3ea52c",
+    "src/models/qwen_ple_weights.c": "50291a7cd525259c16d1a2ca87b0d6f87f460cecd0d916c0b65e898e9d754b42",
+    "src/models/qwen_ngram.c": "94a9f26a15fc8527b50a335beafdbf207184f5277afa216db083775fc2bbc1b1",
+    "src/models/qwen_model_weights.c": "925e38e8bd2cf81bf8e165c70c39650d2222f9f497eec7896a2e1bb475efe217",
+    "tests/test_io.c": "0902a85ebf7b86265da454ee6dd2229871ba8e079ca534cc1d647fe43e2bbafa",
+    "tests/test_read_ahead.c": "f92bd507a38fb55fab528fb0cea0fa180143c71bfe98b25917534c9d5732d502",
+    "tests/test_ple_pipeline.c": "8763a11cfac68508aab1b4222f57b540f5d970f96c68719ccbe8b5bf77dd4671",
+    "tests/test_generation.c": "b60a0a0edb23ad3e1a95c75c4a4797e1e7f1344357406ece86c4884f406e53e4",
+    "tests/test_cuda_qwen_session.c": "cb57403e39ffc490bd7b19d51d67189d01b9e6b92bcc02edc8b43579c74d3a79",
+    "tests/test_cuda_generation.c": "9c4d2980e7fc1906694f7170b7084a6d22017f3c7e32e947fa7ec24c90a6bf7f",
+    "tests/test_cuda_bench.c": "3e0f8b586e7420329e02be2ac363300f638efff663c42451197d6f2e97bb8e24",
+    "tests/cuda_session_stub/runtime.c": "8c70f3d9931265fc3dec98bcdbfc3e218c92da3e55586807232f1e6a91ad6759",
+    "tests/cuda_session_stub/cuda_runtime_api.h": "32d7c50bbd0caef6997da3131c94b9ef32e050212146862b3721bb3ef8dbc63e",
+    "tests/qwen_model_fixture.c": "646827e5c08c14b8b75cd9b29c757172f6cc6eccb55f140d73f36f0c1bad3cc5",
+    "tests/qwen_model_fixture.h": "cb4f74653fc37f724bc6d0054e247f4999d028530e42f27f5154cb0089148df7",
+    "tools/cuda-bench.c": "98786273b61e71194db0b1c93641989426df1d9a6cc0560b3f8efe29e7594aba",
+    "tools/check-read-ahead-original.py": "816cc23920ce53576894966c213011393b534d56c8e42565bb1187ab191af5a2",
+    "tools/check-ple-pipeline-original.py": "ce42f043cc13d26a343cbeec54f55709096e96afa86f8475b7d1d3e751f39ddc",
+    "tools/run-ple-pipeline-host.py": "7b338c1b7ebe4ea3543b7717a819840ba9bd6c9973a07868b5f0c0fb63265205"
+  },
+  "commands": [
+    {
+      "configuration": "debug",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-mapped-gather-host-r1",
+        "-DCMAKE_C_COMPILER=gcc",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_CORE_ONLY=ON",
+        "-DBUILD_TESTING=ON"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "debug",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-mapped-gather-host-r1",
+        "--target",
+        "test-row-gather",
+        "test-weights",
+        "test-qwen-ple-weights",
+        "test-io-pool",
+        "test-ple-pipeline",
+        "test-read-ahead",
+        "test-io",
+        "test-generation",
+        "test-qwen-session-owner",
+        "test-cuda-generation-owner",
+        "test-cuda-bench-owner",
+        "-j",
+        "4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "debug",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-mapped-gather-host-r1",
+        "--output-on-failure",
+        "-R",
+        "^(original-row-gather-cpu|weights-synthetic|qwen-ple-weights-cpu|shared-io-pool-cpu|ple-pipeline-owner-cpu|read-ahead-owner-cpu|bounded-io-cpu|reactive-generation-cpu|qwen-session-owner-cpu|cuda-generation-owner-cpu|cuda-bench-owner-cpu)$"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "debug",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-read-ahead-original.py",
+        "--binary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-mapped-gather-host-r1/test-read-ahead",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-mapped-gather-host-r1/debug-read-ahead-original"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "debug",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-ple-pipeline-original.py",
+        "--binary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-mapped-gather-host-r1/test-ple-pipeline",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-mapped-gather-host-r1/debug-pipeline-original"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "debug",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-row-gather-original.py",
+        "--binary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-mapped-gather-host-r1/test-row-gather",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-mapped-gather-host-r1/debug-row-gather-original"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "release",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-ple-mapped-gather-host-r1",
+        "-DCMAKE_C_COMPILER=clang",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DLIE_CORE_ONLY=ON",
+        "-DBUILD_TESTING=ON"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "release",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-ple-mapped-gather-host-r1",
+        "--target",
+        "test-row-gather",
+        "test-weights",
+        "test-qwen-ple-weights",
+        "test-io-pool",
+        "test-ple-pipeline",
+        "test-read-ahead",
+        "test-io",
+        "test-generation",
+        "test-qwen-session-owner",
+        "test-cuda-generation-owner",
+        "test-cuda-bench-owner",
+        "-j",
+        "4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "release",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-ple-mapped-gather-host-r1",
+        "--output-on-failure",
+        "-R",
+        "^(original-row-gather-cpu|weights-synthetic|qwen-ple-weights-cpu|shared-io-pool-cpu|ple-pipeline-owner-cpu|read-ahead-owner-cpu|bounded-io-cpu|reactive-generation-cpu|qwen-session-owner-cpu|cuda-generation-owner-cpu|cuda-bench-owner-cpu)$"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "release",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-read-ahead-original.py",
+        "--binary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-ple-mapped-gather-host-r1/test-read-ahead",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-mapped-gather-host-r1/release-read-ahead-original"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "release",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-ple-pipeline-original.py",
+        "--binary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-ple-mapped-gather-host-r1/test-ple-pipeline",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-mapped-gather-host-r1/release-pipeline-original"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "release",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-row-gather-original.py",
+        "--binary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-ple-mapped-gather-host-r1/test-row-gather",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-mapped-gather-host-r1/release-row-gather-original"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "san",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-san-ple-mapped-gather-san-r1",
+        "-DCMAKE_C_COMPILER=gcc",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_CORE_ONLY=ON",
+        "-DBUILD_TESTING=ON",
+        "-DLIE_SANITIZERS=ON"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "san",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-san-ple-mapped-gather-san-r1",
+        "--target",
+        "test-row-gather",
+        "test-weights",
+        "test-qwen-ple-weights",
+        "test-io-pool",
+        "test-ple-pipeline",
+        "test-read-ahead",
+        "test-io",
+        "test-generation",
+        "test-qwen-session-owner",
+        "test-cuda-generation-owner",
+        "test-cuda-bench-owner",
+        "-j",
+        "4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "san",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-san-ple-mapped-gather-san-r1",
+        "--output-on-failure",
+        "-R",
+        "^(original-row-gather-cpu|weights-synthetic|qwen-ple-weights-cpu|shared-io-pool-cpu|ple-pipeline-owner-cpu|read-ahead-owner-cpu|bounded-io-cpu|reactive-generation-cpu|qwen-session-owner-cpu|cuda-generation-owner-cpu|cuda-bench-owner-cpu)$"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "san",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-read-ahead-original.py",
+        "--binary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-san-ple-mapped-gather-san-r1/test-read-ahead",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-mapped-gather-san-r1/san-read-ahead-original"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "san",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-ple-pipeline-original.py",
+        "--binary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-san-ple-mapped-gather-san-r1/test-ple-pipeline",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-mapped-gather-san-r1/san-pipeline-original"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "san",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-row-gather-original.py",
+        "--binary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-san-ple-mapped-gather-san-r1/test-row-gather",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-mapped-gather-san-r1/san-row-gather-original"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "focused_ctest_executions": 33,
+  "unchanged_original_comparisons": 54,
+  "comparisons": [
+    {
+      "configuration": "debug",
+      "oracles": {
+        "read-ahead": {
+          "cases": 3,
+          "record": "evidence/ple-mapped-gather-host-r1/debug-read-ahead-original/result.json",
+          "sha256": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563",
+          "original_source_sha256": {
+            "src/tensorfold/families/qwen4_exp/host_table.py": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00",
+            "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+            "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a"
+          }
+        },
+        "pipeline": {
+          "cases": 7,
+          "record": "evidence/ple-mapped-gather-host-r1/debug-pipeline-original/result.json",
+          "sha256": "bd5ca882d3f2bf03f2819204d9ccd7ecdae1ac01ec631aa2b3c3cca484e0511e",
+          "original_source_sha256": {
+            "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+            "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+            "src/tensorfold/families/qwen4_exp/host_table.py": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00"
+          }
+        },
+        "row-gather": {
+          "cases": 8,
+          "record": "evidence/ple-mapped-gather-host-r1/debug-row-gather-original/comparison.json",
+          "sha256": "ba036c53c4c32883f18595a08965ef70f966e69205abf81840f65be0666b8b98",
+          "original_source_sha256": {
+            "src/tensorfold/families/qwen4_exp/host_table.py": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00"
+          }
+        }
+      }
+    },
+    {
+      "configuration": "release",
+      "oracles": {
+        "read-ahead": {
+          "cases": 3,
+          "record": "evidence/ple-mapped-gather-host-r1/release-read-ahead-original/result.json",
+          "sha256": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563",
+          "original_source_sha256": {
+            "src/tensorfold/families/qwen4_exp/host_table.py": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00",
+            "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+            "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a"
+          }
+        },
+        "pipeline": {
+          "cases": 7,
+          "record": "evidence/ple-mapped-gather-host-r1/release-pipeline-original/result.json",
+          "sha256": "bd5ca882d3f2bf03f2819204d9ccd7ecdae1ac01ec631aa2b3c3cca484e0511e",
+          "original_source_sha256": {
+            "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+            "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+            "src/tensorfold/families/qwen4_exp/host_table.py": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00"
+          }
+        },
+        "row-gather": {
+          "cases": 8,
+          "record": "evidence/ple-mapped-gather-host-r1/release-row-gather-original/comparison.json",
+          "sha256": "ba036c53c4c32883f18595a08965ef70f966e69205abf81840f65be0666b8b98",
+          "original_source_sha256": {
+            "src/tensorfold/families/qwen4_exp/host_table.py": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00"
+          }
+        }
+      }
+    },
+    {
+      "configuration": "san",
+      "oracles": {
+        "read-ahead": {
+          "cases": 3,
+          "record": "evidence/ple-mapped-gather-san-r1/san-read-ahead-original/result.json",
+          "sha256": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563",
+          "original_source_sha256": {
+            "src/tensorfold/families/qwen4_exp/host_table.py": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00",
+            "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+            "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a"
+          }
+        },
+        "pipeline": {
+          "cases": 7,
+          "record": "evidence/ple-mapped-gather-san-r1/san-pipeline-original/result.json",
+          "sha256": "bd5ca882d3f2bf03f2819204d9ccd7ecdae1ac01ec631aa2b3c3cca484e0511e",
+          "original_source_sha256": {
+            "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+            "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+            "src/tensorfold/families/qwen4_exp/host_table.py": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00"
+          }
+        },
+        "row-gather": {
+          "cases": 8,
+          "record": "evidence/ple-mapped-gather-san-r1/san-row-gather-original/comparison.json",
+          "sha256": "ba036c53c4c32883f18595a08965ef70f966e69205abf81840f65be0666b8b98",
+          "original_source_sha256": {
+            "src/tensorfold/families/qwen4_exp/host_table.py": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00"
+          }
+        }
+      }
+    }
+  ],
+  "prepared_failures": {
+    "evidence/ple-mapped-gather-preparation-r1": {
+      "exit_code": 8,
+      "reason": "Fixture expected five mmap/six munmap calls; actual controlled path has four/five",
+      "commands": [
+        {
+          "configuration": "debug",
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-mapped-gather-preparation-r1",
+            "-DCMAKE_C_COMPILER=gcc",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-mapped-gather-preparation-r1",
+            "--target",
+            "test-weights",
+            "test-qwen-ple-weights",
+            "test-io-pool",
+            "test-ple-pipeline",
+            "test-read-ahead",
+            "test-io",
+            "test-generation",
+            "test-qwen-session-owner",
+            "test-cuda-generation-owner",
+            "test-cuda-bench-owner",
+            "-j",
+            "4"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-mapped-gather-preparation-r1",
+            "--output-on-failure",
+            "-R",
+            "^(weights-synthetic|qwen-ple-weights-cpu|shared-io-pool-cpu|ple-pipeline-owner-cpu|read-ahead-owner-cpu|bounded-io-cpu|reactive-generation-cpu|qwen-session-owner-cpu|cuda-generation-owner-cpu|cuda-bench-owner-cpu)$"
+          ],
+          "exit_code": 8
+        }
+      ]
+    },
+    "evidence/ple-mapped-gather-preparation-r2": {
+      "exit_code": 2,
+      "reason": "New fixture misleading-indentation warnings treated as errors",
+      "commands": [
+        {
+          "configuration": "debug",
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-mapped-gather-preparation-r2",
+            "-DCMAKE_C_COMPILER=gcc",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-mapped-gather-preparation-r2",
+            "--target",
+            "test-row-gather",
+            "test-weights",
+            "test-qwen-ple-weights",
+            "test-io-pool",
+            "test-ple-pipeline",
+            "test-read-ahead",
+            "test-io",
+            "test-generation",
+            "test-qwen-session-owner",
+            "test-cuda-generation-owner",
+            "test-cuda-bench-owner",
+            "-j",
+            "4"
+          ],
+          "exit_code": 2
+        }
+      ]
+    },
+    "evidence/ple-mapped-gather-preparation-r3": {
+      "exit_code": 0,
+      "reason": "Preliminary corrected Debug/Release controls",
+      "commands": [
+        {
+          "configuration": "debug",
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-mapped-gather-preparation-r3",
+            "-DCMAKE_C_COMPILER=gcc",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-mapped-gather-preparation-r3",
+            "--target",
+            "test-row-gather",
+            "test-weights",
+            "test-qwen-ple-weights",
+            "test-io-pool",
+            "test-ple-pipeline",
+            "test-read-ahead",
+            "test-io",
+            "test-generation",
+            "test-qwen-session-owner",
+            "test-cuda-generation-owner",
+            "test-cuda-bench-owner",
+            "-j",
+            "4"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-mapped-gather-preparation-r3",
+            "--output-on-failure",
+            "-R",
+            "^(original-row-gather-cpu|weights-synthetic|qwen-ple-weights-cpu|shared-io-pool-cpu|ple-pipeline-owner-cpu|read-ahead-owner-cpu|bounded-io-cpu|reactive-generation-cpu|qwen-session-owner-cpu|cuda-generation-owner-cpu|cuda-bench-owner-cpu)$"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-read-ahead-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-mapped-gather-preparation-r3/test-read-ahead",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-mapped-gather-preparation-r3/debug-read-ahead-original"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-ple-pipeline-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-mapped-gather-preparation-r3/test-ple-pipeline",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-mapped-gather-preparation-r3/debug-pipeline-original"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-row-gather-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-mapped-gather-preparation-r3/test-row-gather",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-mapped-gather-preparation-r3/debug-row-gather-original"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-ple-mapped-gather-preparation-r3",
+            "-DCMAKE_C_COMPILER=clang",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-ple-mapped-gather-preparation-r3",
+            "--target",
+            "test-row-gather",
+            "test-weights",
+            "test-qwen-ple-weights",
+            "test-io-pool",
+            "test-ple-pipeline",
+            "test-read-ahead",
+            "test-io",
+            "test-generation",
+            "test-qwen-session-owner",
+            "test-cuda-generation-owner",
+            "test-cuda-bench-owner",
+            "-j",
+            "4"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-ple-mapped-gather-preparation-r3",
+            "--output-on-failure",
+            "-R",
+            "^(original-row-gather-cpu|weights-synthetic|qwen-ple-weights-cpu|shared-io-pool-cpu|ple-pipeline-owner-cpu|read-ahead-owner-cpu|bounded-io-cpu|reactive-generation-cpu|qwen-session-owner-cpu|cuda-generation-owner-cpu|cuda-bench-owner-cpu)$"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-read-ahead-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-ple-mapped-gather-preparation-r3/test-read-ahead",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-mapped-gather-preparation-r3/release-read-ahead-original"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-ple-pipeline-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-ple-mapped-gather-preparation-r3/test-ple-pipeline",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-mapped-gather-preparation-r3/release-pipeline-original"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-row-gather-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-ple-mapped-gather-preparation-r3/test-row-gather",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-mapped-gather-preparation-r3/release-row-gather-original"
+          ],
+          "exit_code": 0
+        }
+      ]
+    }
+  },
+  "receipt_preparation": {
+    "exit_code": 1,
+    "record": "evidence/ple-mapped-gather-receipt-preparation-r1/result.json",
+    "reason": "Incorrect per-oracle receipt filename; corrected without changing tested sources"
+  },
+  "sanitizers": {
+    "address": true,
+    "undefined": true,
+    "leak": true,
+    "detect_leaks": 1,
+    "outside_known_ptrace_sandbox": true
+  },
+  "tested_binaries_sha256": {
+    "build/ple-pipeline-debug-ple-mapped-gather-host-r1/test-row-gather": "dfeb599e927589f5017a1ed4221b075bf36101e8abc97a278cf18836bfceb9e6",
+    "build/ple-pipeline-debug-ple-mapped-gather-host-r1/test-weights": "b817e306bcf3592bfee9b580ee1d0a888bc98087c12b29ceddbf4f9cd4b0133d",
+    "build/ple-pipeline-debug-ple-mapped-gather-host-r1/test-qwen-ple-weights": "4973973decd55faccdca349df8130e89e89863f2f3b8e198280ac2b515729ca6",
+    "build/ple-pipeline-debug-ple-mapped-gather-host-r1/test-io-pool": "cf6218e7300ad8ab7805167e94a6d5f3ca6104363e9a248db8c2fc6267fbc67c",
+    "build/ple-pipeline-debug-ple-mapped-gather-host-r1/test-ple-pipeline": "6b02005f985cbca80070ed268eac4b0cfc6a99726562971267b19c9f8b94de6e",
+    "build/ple-pipeline-debug-ple-mapped-gather-host-r1/test-read-ahead": "f05b091e5deaf084ff2392e960bc0e6c28b4fbb785b3716de3de66e11a4abfa2",
+    "build/ple-pipeline-debug-ple-mapped-gather-host-r1/test-io": "27e499eb7f6b9ae9ced859296aecc46b082db90ea3d4a415038ac7c0791069e4",
+    "build/ple-pipeline-debug-ple-mapped-gather-host-r1/test-generation": "37efe4edbe6bb4fac1815dc4690fcb759a424febb4b3c8c0ffedf847434efed8",
+    "build/ple-pipeline-debug-ple-mapped-gather-host-r1/test-qwen-session-owner": "19975b3b7523358de16614acd9901a6596b7f912ee8ce82e2698366de1a4c318",
+    "build/ple-pipeline-debug-ple-mapped-gather-host-r1/test-cuda-generation-owner": "c9687054c97a838c72a3621c1819d06bb512cd3c2a306d6b42294113006f3ddf",
+    "build/ple-pipeline-debug-ple-mapped-gather-host-r1/test-cuda-bench-owner": "a58c7318c9910d0a1ddc1bc1e1d926a5b87bd320b35e84784b1e6215c84066db",
+    "build/ple-pipeline-release-ple-mapped-gather-host-r1/test-row-gather": "98a2e0fd1015f4b26e46bb06cb91488bebaedffc5e0cd407ef9a32aee3da1199",
+    "build/ple-pipeline-release-ple-mapped-gather-host-r1/test-weights": "8046cdb330eb9f6acd2022972dc59aa22c209f1bf9808e01f043392c3d3cc1e5",
+    "build/ple-pipeline-release-ple-mapped-gather-host-r1/test-qwen-ple-weights": "0e7b2ed0fd5bcda46b8e91fafe1e3615e8a156c6c96cc79e6cf6e2bc68a90fa0",
+    "build/ple-pipeline-release-ple-mapped-gather-host-r1/test-io-pool": "9a894ea3624a95d1927d5b1dd5fe87cf90dee33b0cfb07b3f85fe3b7e8547649",
+    "build/ple-pipeline-release-ple-mapped-gather-host-r1/test-ple-pipeline": "2de3d0bf310c4d72053df86f0496228c84894001ded337bdf56d48622118c965",
+    "build/ple-pipeline-release-ple-mapped-gather-host-r1/test-read-ahead": "813fe23922ba3d3f6df3eb9c0b56913e5cd52d8f86d7dc6a14c270de79e985b8",
+    "build/ple-pipeline-release-ple-mapped-gather-host-r1/test-io": "591ef64906b97053ee9dd4b4d9106b50f670b9b7c79024ea10ce7b41e79e010c",
+    "build/ple-pipeline-release-ple-mapped-gather-host-r1/test-generation": "d3dd3f70eed2e754c43bc5bd680b7c5e302858c36ae078eb41ba4c4546dd03a6",
+    "build/ple-pipeline-release-ple-mapped-gather-host-r1/test-qwen-session-owner": "4805217c9abcea0ad1b640961f9386da3cc02f7dccc1759d23303d609b862ef4",
+    "build/ple-pipeline-release-ple-mapped-gather-host-r1/test-cuda-generation-owner": "67f2e37581e10ba11d3a95138dc0fdbaec3f93f6c9c41228c9d9ad264d184495",
+    "build/ple-pipeline-release-ple-mapped-gather-host-r1/test-cuda-bench-owner": "9867f147558b4d1a5468810d983459c5b69a23ec2a5ff2718acd82405905d37d",
+    "build/ple-pipeline-san-ple-mapped-gather-san-r1/test-row-gather": "9893eab7372e26ad5bc363823e3957fb5dfe11426f1cbd1fcd5650cc0e6fe2f5",
+    "build/ple-pipeline-san-ple-mapped-gather-san-r1/test-weights": "2665e9f9f49a019bb2a60d1053904327766a831d7b9205a3c3f166789491d4bf",
+    "build/ple-pipeline-san-ple-mapped-gather-san-r1/test-qwen-ple-weights": "1a61b6e0c92480774c957313294f3261b74a63401c6b933cc1d362f5d4ca330c",
+    "build/ple-pipeline-san-ple-mapped-gather-san-r1/test-io-pool": "d529e75ee76dce922c3472cf3e3afa50521c93e5cd015f4dac4ed4797db6abed",
+    "build/ple-pipeline-san-ple-mapped-gather-san-r1/test-ple-pipeline": "83053324d4f7c37b9685d58d8969a9e7892cb9db1ab98dd38955a128902183c1",
+    "build/ple-pipeline-san-ple-mapped-gather-san-r1/test-read-ahead": "2554749de6f03f06e005fcbb7ced2eafad814acb2c354cb70f6f04e0085bd4a2",
+    "build/ple-pipeline-san-ple-mapped-gather-san-r1/test-io": "6616cefbb4d2bc79b685fad9e046f221f5ec26c1331edbf4b20fd37ceb03dd7d",
+    "build/ple-pipeline-san-ple-mapped-gather-san-r1/test-generation": "0480f6b2df4b7e22aa1f88f0f84430e244947f21ac53aedda40d66485641e8c0",
+    "build/ple-pipeline-san-ple-mapped-gather-san-r1/test-qwen-session-owner": "a1561441897e363439181431a1fa3f32af13f6b147870d2cbba55d7b4b97312f",
+    "build/ple-pipeline-san-ple-mapped-gather-san-r1/test-cuda-generation-owner": "f0804ead0b5d98838d721c3b1dfcb13e3a57cc3f8d49eb0e1c38d597ba9d7d28",
+    "build/ple-pipeline-san-ple-mapped-gather-san-r1/test-cuda-bench-owner": "23e1c70ecbb35efe2e9470730f857ac210c800bb041e5894547a3bb5d13bc9a1"
+  },
+  "raw_sha256": {
+    "evidence/ple-mapped-gather-host-r1/debug-0.log": "e86d7ae307162117f59f8a0b5a9130131886ff5197c6831a9198944279e64c1d",
+    "evidence/ple-mapped-gather-host-r1/debug-1.log": "e7677e45330dd408ea1a5fee82a7b6d3d621116c39d6c51113aa5ff1350bc7dc",
+    "evidence/ple-mapped-gather-host-r1/debug-2.log": "c9b50adfc7eca83bc1f32cc2581cdc792b92da5d081b4fa5283d1547cd4c172e",
+    "evidence/ple-mapped-gather-host-r1/debug-3.log": "2aa16f3826e92629624a706753fc35c9fc7f5bbd487a9d9a9e37708071c09da2",
+    "evidence/ple-mapped-gather-host-r1/debug-4.log": "ac405bca96af36ef2ea63b9c6d4f02d941fb86b39c96f12f629cd562c4d3911a",
+    "evidence/ple-mapped-gather-host-r1/debug-5.log": "ae9bccb96f8aa60d422470b838ae6e3436f6c50cef43d785c076abe1ba99cc39",
+    "evidence/ple-mapped-gather-host-r1/debug-pipeline-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-mapped-gather-host-r1/debug-pipeline-original/native-stdout.log": "1e856c1354621e436fd52cfad6b80614e3fb12b119176505b32a2f654620ffef",
+    "evidence/ple-mapped-gather-host-r1/debug-pipeline-original/result.json": "bd5ca882d3f2bf03f2819204d9ccd7ecdae1ac01ec631aa2b3c3cca484e0511e",
+    "evidence/ple-mapped-gather-host-r1/debug-read-ahead-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-mapped-gather-host-r1/debug-read-ahead-original/native-stdout.log": "6b26a55ffc86c42efc36252d4fc1b996ec7d7a931238cb5434618a76ec674887",
+    "evidence/ple-mapped-gather-host-r1/debug-read-ahead-original/result.json": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563",
+    "evidence/ple-mapped-gather-host-r1/debug-row-gather-original/comparison.json": "ba036c53c4c32883f18595a08965ef70f966e69205abf81840f65be0666b8b98",
+    "evidence/ple-mapped-gather-host-r1/debug-row-gather-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-mapped-gather-host-r1/debug-row-gather-original/native-stdout.log": "dc0c5b77ccc1e56f73d1a0a9bcd21ef825892f39c749ecebc12603ba87b9b9ba",
+    "evidence/ple-mapped-gather-host-r1/release-0.log": "e7a5b6a92b3cef044064383eb338974a70199c897cb6a4f9b9173ebc7658285e",
+    "evidence/ple-mapped-gather-host-r1/release-1.log": "ad4574c6a64d93add880d9224c723d5ee2e49a056dd517002421c8922462a7da",
+    "evidence/ple-mapped-gather-host-r1/release-2.log": "ff5be783aafc3cd578769a49a1e275e188734cd07dfa641f0bab7d4bbac91454",
+    "evidence/ple-mapped-gather-host-r1/release-3.log": "2aa16f3826e92629624a706753fc35c9fc7f5bbd487a9d9a9e37708071c09da2",
+    "evidence/ple-mapped-gather-host-r1/release-4.log": "ac405bca96af36ef2ea63b9c6d4f02d941fb86b39c96f12f629cd562c4d3911a",
+    "evidence/ple-mapped-gather-host-r1/release-5.log": "ae9bccb96f8aa60d422470b838ae6e3436f6c50cef43d785c076abe1ba99cc39",
+    "evidence/ple-mapped-gather-host-r1/release-pipeline-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-mapped-gather-host-r1/release-pipeline-original/native-stdout.log": "1e856c1354621e436fd52cfad6b80614e3fb12b119176505b32a2f654620ffef",
+    "evidence/ple-mapped-gather-host-r1/release-pipeline-original/result.json": "bd5ca882d3f2bf03f2819204d9ccd7ecdae1ac01ec631aa2b3c3cca484e0511e",
+    "evidence/ple-mapped-gather-host-r1/release-read-ahead-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-mapped-gather-host-r1/release-read-ahead-original/native-stdout.log": "6b26a55ffc86c42efc36252d4fc1b996ec7d7a931238cb5434618a76ec674887",
+    "evidence/ple-mapped-gather-host-r1/release-read-ahead-original/result.json": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563",
+    "evidence/ple-mapped-gather-host-r1/release-row-gather-original/comparison.json": "ba036c53c4c32883f18595a08965ef70f966e69205abf81840f65be0666b8b98",
+    "evidence/ple-mapped-gather-host-r1/release-row-gather-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-mapped-gather-host-r1/release-row-gather-original/native-stdout.log": "dc0c5b77ccc1e56f73d1a0a9bcd21ef825892f39c749ecebc12603ba87b9b9ba",
+    "evidence/ple-mapped-gather-host-r1/result.json": "4657344e1884a4e8df738c9e76af72c387be16ad4a3b01bc4108369e8b2550fb",
+    "evidence/ple-mapped-gather-san-r1/result.json": "23a2ab2dd72962bd68f50044dc2b59b4e62e022f9ad802fe9763334966bf4f31",
+    "evidence/ple-mapped-gather-san-r1/san-0.log": "0e751d55437e30948823345c1716b85744b262191e64ede7084da244d60af247",
+    "evidence/ple-mapped-gather-san-r1/san-1.log": "d00df6c0bd24625598071af4f45819c78120e6062303f4184c453e53ed3e6bec",
+    "evidence/ple-mapped-gather-san-r1/san-2.log": "0aa7d8a3490b9d368a54b8c96579e075a8524022224154ce04b1c7e586454f18",
+    "evidence/ple-mapped-gather-san-r1/san-3.log": "2aa16f3826e92629624a706753fc35c9fc7f5bbd487a9d9a9e37708071c09da2",
+    "evidence/ple-mapped-gather-san-r1/san-4.log": "ac405bca96af36ef2ea63b9c6d4f02d941fb86b39c96f12f629cd562c4d3911a",
+    "evidence/ple-mapped-gather-san-r1/san-5.log": "ae9bccb96f8aa60d422470b838ae6e3436f6c50cef43d785c076abe1ba99cc39",
+    "evidence/ple-mapped-gather-san-r1/san-pipeline-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-mapped-gather-san-r1/san-pipeline-original/native-stdout.log": "1e856c1354621e436fd52cfad6b80614e3fb12b119176505b32a2f654620ffef",
+    "evidence/ple-mapped-gather-san-r1/san-pipeline-original/result.json": "bd5ca882d3f2bf03f2819204d9ccd7ecdae1ac01ec631aa2b3c3cca484e0511e",
+    "evidence/ple-mapped-gather-san-r1/san-read-ahead-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-mapped-gather-san-r1/san-read-ahead-original/native-stdout.log": "6b26a55ffc86c42efc36252d4fc1b996ec7d7a931238cb5434618a76ec674887",
+    "evidence/ple-mapped-gather-san-r1/san-read-ahead-original/result.json": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563",
+    "evidence/ple-mapped-gather-san-r1/san-row-gather-original/comparison.json": "ba036c53c4c32883f18595a08965ef70f966e69205abf81840f65be0666b8b98",
+    "evidence/ple-mapped-gather-san-r1/san-row-gather-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-mapped-gather-san-r1/san-row-gather-original/native-stdout.log": "dc0c5b77ccc1e56f73d1a0a9bcd21ef825892f39c749ecebc12603ba87b9b9ba",
+    "evidence/ple-mapped-gather-preparation-r1/debug-0.log": "dcb18d784046e2678edb7051d54a7fc997f9cda7ebf4fe79cca8487548ee9d08",
+    "evidence/ple-mapped-gather-preparation-r1/debug-1.log": "52f972e9758ff96846c33dc680191b51e1b780a6f2849d8dbcc660656591c3a2",
+    "evidence/ple-mapped-gather-preparation-r1/debug-2.log": "c95433154a332e7bd48ce335d67d98254c26d9ea830efe0a65bf51505faa35b7",
+    "evidence/ple-mapped-gather-preparation-r1/result.json": "ab68926fd52bce313cd64c5b6702152ae814492820f11df5a680806eb983404f",
+    "evidence/ple-mapped-gather-preparation-r2/debug-0.log": "0fa004139dafcaa4bb759af336d1fdadb287b72a78f0ee203125993ea737dd25",
+    "evidence/ple-mapped-gather-preparation-r2/debug-1.log": "efefc6c0e3416c792b1deea8b2b81f11b122e4ed83ceaa984b91580154d6e3e5",
+    "evidence/ple-mapped-gather-preparation-r2/result.json": "7eaa893955fe4d786faa0a67b276eb41faf9812dfdf231eccbe4952f4418183d",
+    "evidence/ple-mapped-gather-preparation-r3/debug-0.log": "524a44fff139c0757251125619057cf1917f64bec674e24143bead86f782ee08",
+    "evidence/ple-mapped-gather-preparation-r3/debug-1.log": "c22f471e66b2eab0bce8aba4439b579d8ffc64e226e59a3c76310687a7a2cddc",
+    "evidence/ple-mapped-gather-preparation-r3/debug-2.log": "3a8fa4264e9fe0d516fee5fb24915b7d5d55b61fd8edfdb7846120639b2b5ee0",
+    "evidence/ple-mapped-gather-preparation-r3/debug-3.log": "2aa16f3826e92629624a706753fc35c9fc7f5bbd487a9d9a9e37708071c09da2",
+    "evidence/ple-mapped-gather-preparation-r3/debug-4.log": "ac405bca96af36ef2ea63b9c6d4f02d941fb86b39c96f12f629cd562c4d3911a",
+    "evidence/ple-mapped-gather-preparation-r3/debug-5.log": "ae9bccb96f8aa60d422470b838ae6e3436f6c50cef43d785c076abe1ba99cc39",
+    "evidence/ple-mapped-gather-preparation-r3/debug-pipeline-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-mapped-gather-preparation-r3/debug-pipeline-original/native-stdout.log": "1e856c1354621e436fd52cfad6b80614e3fb12b119176505b32a2f654620ffef",
+    "evidence/ple-mapped-gather-preparation-r3/debug-pipeline-original/result.json": "bd5ca882d3f2bf03f2819204d9ccd7ecdae1ac01ec631aa2b3c3cca484e0511e",
+    "evidence/ple-mapped-gather-preparation-r3/debug-read-ahead-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-mapped-gather-preparation-r3/debug-read-ahead-original/native-stdout.log": "6b26a55ffc86c42efc36252d4fc1b996ec7d7a931238cb5434618a76ec674887",
+    "evidence/ple-mapped-gather-preparation-r3/debug-read-ahead-original/result.json": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563",
+    "evidence/ple-mapped-gather-preparation-r3/debug-row-gather-original/comparison.json": "ba036c53c4c32883f18595a08965ef70f966e69205abf81840f65be0666b8b98",
+    "evidence/ple-mapped-gather-preparation-r3/debug-row-gather-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-mapped-gather-preparation-r3/debug-row-gather-original/native-stdout.log": "dc0c5b77ccc1e56f73d1a0a9bcd21ef825892f39c749ecebc12603ba87b9b9ba",
+    "evidence/ple-mapped-gather-preparation-r3/release-0.log": "5332d6f0a40fa396bd33ffe32bc5f002265cef4d3b2f70a7ab2077e4ddf6b889",
+    "evidence/ple-mapped-gather-preparation-r3/release-1.log": "c75e3f604fc38f2652acc39c73f21e2bfab0a3b2f73cac7f7dcbec3a485ff60b",
+    "evidence/ple-mapped-gather-preparation-r3/release-2.log": "018018d38f5563f7944537097edd14f7bd7bcf2742c4922f87a4d55f99fd77d9",
+    "evidence/ple-mapped-gather-preparation-r3/release-3.log": "2aa16f3826e92629624a706753fc35c9fc7f5bbd487a9d9a9e37708071c09da2",
+    "evidence/ple-mapped-gather-preparation-r3/release-4.log": "ac405bca96af36ef2ea63b9c6d4f02d941fb86b39c96f12f629cd562c4d3911a",
+    "evidence/ple-mapped-gather-preparation-r3/release-5.log": "ae9bccb96f8aa60d422470b838ae6e3436f6c50cef43d785c076abe1ba99cc39",
+    "evidence/ple-mapped-gather-preparation-r3/release-pipeline-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-mapped-gather-preparation-r3/release-pipeline-original/native-stdout.log": "1e856c1354621e436fd52cfad6b80614e3fb12b119176505b32a2f654620ffef",
+    "evidence/ple-mapped-gather-preparation-r3/release-pipeline-original/result.json": "bd5ca882d3f2bf03f2819204d9ccd7ecdae1ac01ec631aa2b3c3cca484e0511e",
+    "evidence/ple-mapped-gather-preparation-r3/release-read-ahead-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-mapped-gather-preparation-r3/release-read-ahead-original/native-stdout.log": "6b26a55ffc86c42efc36252d4fc1b996ec7d7a931238cb5434618a76ec674887",
+    "evidence/ple-mapped-gather-preparation-r3/release-read-ahead-original/result.json": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563",
+    "evidence/ple-mapped-gather-preparation-r3/release-row-gather-original/comparison.json": "ba036c53c4c32883f18595a08965ef70f966e69205abf81840f65be0666b8b98",
+    "evidence/ple-mapped-gather-preparation-r3/release-row-gather-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-mapped-gather-preparation-r3/release-row-gather-original/native-stdout.log": "dc0c5b77ccc1e56f73d1a0a9bcd21ef825892f39c749ecebc12603ba87b9b9ba",
+    "evidence/ple-mapped-gather-preparation-r3/result.json": "39b1196dba0ad867e9bd3f7600b37744ed02cf79fca1b70d34523e95d573b500",
+    "evidence/ple-mapped-gather-receipt-preparation-r1/result.json": "9c4324e46089393a916d2f9bacd1b036caddd5a8a196ff211ae6532b23b27c8c"
+  },
+  "gates": {
+    "host_row_bytes_and_job_partition": true,
+    "host_mapping_and_retirement": true,
+    "whole_algorithmic_parity": false,
+    "actual_model_new_source": false,
+    "physical_memory_batch_transfer_parity": false,
+    "performance_parity": false
+  }
+}

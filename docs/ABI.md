@@ -24,7 +24,15 @@ shared core, with no model/HTTP/device types. Pipeline plan layouts stay intact:
 background_workers now counts future plus maximum lazy gather workers and
 own_host_bytes includes gather-pool metadata. An additive gather snapshot
 reports actual startup/retirement.24 current HOST executions and30 original
-comparisons qualify these changes. Row/transfer/memory algorithms remain open.
+comparisons qualify those preceding changes. New additive `lie_weight_mapping`,
+`lie_row_gather` and `lie_qwen_ple_host` APIs restore mapped per-file gathering;
+the original-cycle model pipeline selects them without changing existing public
+layouts. `lie_io_pool_plan_sized/create_sized` admit all jobs in one batch;
+legacy constructors retain64-item defaults. `lie_row_gather_inspect` returns
+borrowed actual destination partitions from completed caller scratch. An
+additive mapping snapshot reports virtual address bytes independently of heap.
+33 current HOST executions and54 original comparisons pass. Full transfer/
+memory/batch and fresh actual-model GPU gates remain. [Contract](ROW-GATHER.md).
 
 Additive `lie_cuda_qwen_graph_multi_sizes`, `multi_plan` and `multi_create`
 admit pinned HOST/separate DEVICE tables without changing existing public

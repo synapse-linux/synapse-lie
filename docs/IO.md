@@ -61,15 +61,20 @@ the queue must remain alive during the call.
 
 The generic `lie_io_pool` supplies a separate `lie_io_batch` for two concurrent
 current/future I/O callers sharing one gather-worker ceiling. Creation allocates
-fixed metadata only. Submitted items grow workers lazily to the admitted bound,
+planned metadata only. Legacy constructors admit64 items per batch; additive
+sized constructors admit the complete original per-file job count without
+64-item barriers. Two caller batches share one planned ring/result storage.
+Submitted items grow workers lazily to the admitted bound,
 using idle-worker credits; each stack is512 KiB and budgeted outside heap.
 The inference creator and recursive same-pool worker calls refuse. All invoked
 items finish before named batch return, including errors; lowest item failure
 wins deterministically. Caller pressure refuses before submission. Close
 refuses active batches before mutation, then retains the pool through actual
 worker exits/notices and checked joins, including partial lazy startup failure.
-This changes worker sharing, not the caller's row-selection/copy algorithm.
-1/4/16-worker two-caller, reuse/error and partial create/join HOST controls pass
+The original-cycle model pipeline now selects generic read-only maps and
+original duplicate-preserving row jobs through this provider; the legacy
+sorted/coalesced pread entry remains separately named. [Mapped row contract](ROW-GATHER.md).
+1/4/16-worker two-caller controls with64/257 complete items, reuse/error and partial create/join HOST controls pass
 Debug/Release/ASan/UBSan/LeakSanitizer. [Model integration scope](READ-AHEAD.md).
 
 Cancellation before dispatch suppresses the callback. Cancellation after dispatch

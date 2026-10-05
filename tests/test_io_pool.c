@@ -31,12 +31,12 @@ static void drain(lie_wake *wake) { lie_wake_events events;ok(lie_wake_drain(wak
 static lie_io_pool_state snapshot(lie_io_pool *pool) { lie_io_pool_state out;ok(lie_io_pool_snapshot(pool,&out,&error));return out; }
 typedef struct {
     lie_io_pool *pool;pthread_t creator;pthread_mutex_t mutex;pthread_cond_t changed;
-    uint32_t open,running,peak;int started;unsigned values[2][64],failure;
+    uint32_t open,running,peak,count;int started;unsigned values[2][257],failure;
 } fixture;
 typedef struct { fixture *f;uint32_t bank; } request;
 static lie_status item(void *context,uint32_t index,lie_error *e) {
     request *r=context;fixture *f=r->f;
-    assert(index<64 && !pthread_equal(f->creator,pthread_self()));
+    assert(index<f->count && !pthread_equal(f->creator,pthread_self()));
     const lie_io_batch *batch=lie_io_pool_batch(f->pool);
     assert(batch->run(batch->context,1,item,context,e)==LIE_INVALID);
     assert(!pthread_mutex_lock(&f->mutex));++f->running;if(f->peak<f->running)f->peak=f->running;
@@ -47,7 +47,7 @@ static lie_status item(void *context,uint32_t index,lie_error *e) {
 }
 static lie_status run(const lie_io_task *task,void *args,size_t bytes,lie_error *e) {
     (void)task;assert(bytes==sizeof(request));request *r=args;const lie_io_batch *p=lie_io_pool_batch(r->f->pool);
-    return p->run(p->context,64,item,r,e);
+    return p->run(p->context,r->f->count,item,r,e);
 }
 static lie_io *queue(lie_wake *wake) { lie_io *q=NULL;lie_io_options o={1,sizeof(request),SIZE_MAX,1};assert(lie_io_create_notified(&o,wake,&q)==LIE_IO_OK);return q; }
 static lie_io_result result(lie_io *q,lie_io_ticket t,lie_wake *wake) {
@@ -66,14 +66,15 @@ static void finish_pool(lie_io_pool **p,lie_wake *wake) {
         if(snapshot(*p).threads_done!=snapshot(*p).threads_started)readable(lie_wake_fd(wake,LIE_WAKE_NOTICE));
     }
 }
-static void control(uint32_t workers,uint32_t fault) {
+static void control(uint32_t workers,uint32_t fault,uint32_t count) {
     lie_wake *wake=NULL;lie_wake_options wo={10,lie_wake_storage()};ok(lie_wake_create(&wo,&wake,&error));
-    lie_io *future=queue(wake),*direct=queue(wake);lie_io_pool_options o={workers,SIZE_MAX};size_t bytes;ok(lie_io_pool_plan(&o,&bytes,&error));
+    lie_io *future=queue(wake),*direct=queue(wake);lie_io_pool_options o={workers,SIZE_MAX};size_t bytes;
+    ok(lie_io_pool_plan_sized(&o,count,&bytes,&error));if(count==64) { size_t legacy;ok(lie_io_pool_plan(&o,&legacy,&error));assert(legacy==bytes); }
     unsigned before_creates=atomic_load(&creates),before_allocations=atomic_load(&allocations);lie_io_pool *p=NULL;o.memory_budget_bytes=bytes-1;
-    assert(lie_io_pool_create(&o,wake,&p,&error)==LIE_RESOURCE_LIMIT && !p && atomic_load(&creates)==before_creates && atomic_load(&allocations)==before_allocations);
-    o.memory_budget_bytes=bytes;ok(lie_io_pool_create(&o,wake,&p,&error));assert(!snapshot(p).threads_started && snapshot(p).worker_stack_bytes==(uint64_t)workers*LIE_IO_WORKER_STACK_BYTES);
+    assert(lie_io_pool_create_sized(&o,count,wake,&p,&error)==LIE_RESOURCE_LIMIT && !p && atomic_load(&creates)==before_creates && atomic_load(&allocations)==before_allocations);
+    o.memory_budget_bytes=bytes;ok(count==64?lie_io_pool_create(&o,wake,&p,&error):lie_io_pool_create_sized(&o,count,wake,&p,&error));assert(!snapshot(p).threads_started && snapshot(p).storage_bytes==bytes && snapshot(p).worker_stack_bytes==(uint64_t)workers*LIE_IO_WORKER_STACK_BYTES);
     const lie_io_batch *batch=lie_io_pool_batch(p);assert(batch && batch->run(batch->context,1,item,NULL,&error)==LIE_WRONG_OWNER && !snapshot(p).threads_started);
-    fixture f={.pool=p,.creator=pthread_self()};assert(!pthread_mutex_init(&f.mutex,NULL) && !pthread_cond_init(&f.changed,NULL));f.started=eventfd(0,EFD_NONBLOCK|EFD_CLOEXEC);assert(f.started>=0);
+    fixture f={.pool=p,.creator=pthread_self(),.count=count};assert(!pthread_mutex_init(&f.mutex,NULL) && !pthread_cond_init(&f.changed,NULL));f.started=eventfd(0,EFD_NONBLOCK|EFD_CLOEXEC);assert(f.started>=0);
     request a={&f,0},b={&f,1};lie_io_ticket ta,tb;before_allocations=atomic_load(&allocations);
     if(fault) {
         creation_failed=eventfd(0,EFD_NONBLOCK|EFD_CLOEXEC);assert(creation_failed>=0);atomic_store(&fail_create_at,atomic_load(&creates)+2);
@@ -82,7 +83,7 @@ static void control(uint32_t workers,uint32_t fault) {
         assert(lie_io_pool_close(&p,&error)==LIE_INVALID && !snapshot(p).stopping);
         open_gate(&f);lie_io_result out=result(future,ta,wake);assert(out.status==LIE_BACKEND_FAILED && out.invoked);
         assert(lie_io_release(future,ta)==LIE_IO_OK);atomic_store(&fail_create_at,0);close(creation_failed);creation_failed=-1;
-        assert(f.values[0][0]==1);for(uint32_t i=1;i<64;++i)assert(!f.values[0][i]);
+        assert(f.values[0][0]==1);for(uint32_t i=1;i<count;++i)assert(!f.values[0][i]);
     } else {
         assert(lie_io_submit(future,run,&a,sizeof(a),&ta)==LIE_IO_OK && lie_io_submit(direct,run,&b,sizeof(b),&tb)==LIE_IO_OK);
         uint32_t started=0;while(started<workers) { readable(f.started);uint64_t count;assert(read(f.started,&count,8)==8);started+=(uint32_t)count; }
@@ -93,7 +94,7 @@ static void control(uint32_t workers,uint32_t fault) {
         assert(lie_io_pool_close(&p,&error)==LIE_INVALID && !snapshot(p).stopping);
         open_gate(&f);lie_io_result first=result(future,ta,wake),second=result(direct,tb,wake);assert(first.status==LIE_OK && second.status==LIE_OK);
         assert(lie_io_release(future,ta)==LIE_IO_OK && lie_io_release(direct,tb)==LIE_IO_OK);
-        for(uint32_t i=0;i<64;++i)assert(f.values[0][i]==1 && f.values[1][i]==1);
+        for(uint32_t i=0;i<count;++i)assert(f.values[0][i]==1 && f.values[1][i]==1);
         unsigned spawned=atomic_load(&creates);f.failure=1;
         assert(lie_io_submit(direct,run,&b,sizeof(b),&tb)==LIE_IO_OK);second=result(direct,tb,wake);assert(second.status==LIE_BACKEND_FAILED && !strcmp(second.error.message,"item1"));assert(lie_io_release(direct,tb)==LIE_IO_OK);
         f.failure=0;assert(lie_io_submit(future,run,&a,sizeof(a),&ta)==LIE_IO_OK);first=result(future,ta,wake);assert(first.status==LIE_OK && lie_io_release(future,ta)==LIE_IO_OK);
@@ -106,6 +107,6 @@ static void control(uint32_t workers,uint32_t fault) {
     close(f.started);assert(!pthread_cond_destroy(&f.changed) && !pthread_mutex_destroy(&f.mutex));ok(lie_wake_close(&wake,&error));
 }
 int main(void) {
-    control(1,0);control(4,0);control(16,0);control(4,1);
-    puts("Shared lazy gather pool: two callers share1/4/16 worker bound, no creator copy, ordered failure, reuse, partial create/join and retirement PASS (HOST ONLY)");return 0;
+    control(1,0,64);control(4,0,64);control(16,0,64);control(4,1,64);control(16,0,257);control(4,1,257);
+    puts("Shared lazy gather pool: two callers share1/4/16 workers and64/257 full-batch jobs, ordered failure, reuse and retirement PASS (HOST ONLY)");return 0;
 }

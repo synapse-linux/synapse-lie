@@ -62,6 +62,19 @@ lie_status lie_affine4_bind_plane(lie_weight_file *wf,size_t wi,lie_weight_file 
 void lie_affine4_close(lie_affine4 **a) { if (a) { free(*a); *a=NULL; } }
 uint32_t lie_affine4_rows(const lie_affine4 *a) { return a?a->rows:0; }
 uint32_t lie_affine4_columns(const lie_affine4 *a) { return a?a->columns:0; }
+const lie_weight_file *lie_affine4_shared_file(const lie_affine4 *a) { return a && a->files[0]==a->files[1] && a->files[0]==a->files[2]?a->files[0]:NULL; }
+lie_status lie_affine4_mapped_rows(const lie_affine4 *a,const lie_weight_mapping *m,uint32_t group,lie_row_source *out,lie_error *e) {
+    const lie_weight_file *f=lie_affine4_shared_file(a);
+    if(!f || !m || !out || lie_weight_mapping_file(m)!=f)return fail(e,LIE_INVALID,"Affine4 components do not share this mapped file");
+    lie_row_source s={.group=group,.rows=a->rows};
+    for(uint32_t i=0;i<3;++i) {
+        size_t rb=a->columns/(i?16:2);uint64_t extent=(uint64_t)a->rows*rb;
+        if(extent>SIZE_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Mapped affine4 rows exceed address space");
+        s.plane_bytes[i]=(size_t)extent;
+        lie_status r=lie_weight_mapping_view(m,a->indices[i],a->first_row*rb,s.plane_bytes[i],&s.planes[i],e);if(r!=LIE_OK)return r;
+    }
+    *out=s;return LIE_OK;
+}
 lie_status lie_affine4_stack_plan(const lie_affine4 *const *a,size_t count,lie_affine4_layout *out,lie_error *e) {
     if (!a || !count || count>64 || !out || !a[0]) return fail(e,LIE_INVALID,"Invalid affine4 stack");
     uint64_t rows=0;uint32_t k=a[0]->columns;

@@ -16,8 +16,13 @@ accepted history. Controlled HOST cancellation and deferred reader failure
 preserve position7 with no output; actual GPU fault/state qualification remains
 open for this new source. Current/future gathers now share each table's lazy
 pool. The original also copies raw rows into pinned staging; complete HOST
-bytes match its unchanged method. Actual row selection/partition, transfer
-placement and broader memory/batching alignment remain algorithm gates.
+bytes match its unchanged method. The selected gather now owns read-only file
+maps and matches original per-file duplicate-preserving byte/job partitions.
+Map views remain borrowed through actual reader/consumer/pool retirement;
+failed unmap retains its creator-owned handle. Mapping creates no KV, accepted
+history or cache-eligibility update.33 HOST executions/54 original comparisons
+pass; transfer placement, broader memory/batching and fresh actual-model GPU
+fault/state qualification remain gates. [Mapped gather contract](ROW-GATHER.md).
 
 The original-cycle [multi graph](CUDA-QWEN-MULTI-GRAPH.md) freezes row/cache
 descriptors and pinned table prefixes from current state loans at each decode

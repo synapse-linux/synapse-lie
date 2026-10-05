@@ -14,7 +14,17 @@ ownership controls qualify HOST behavior only. The new independently authored
 MIT C17 shared gather pool follows the original table-level lazy executor
 sharing; the original `stage_ple_rows` body also supplies the exact synthetic
 pinned-copy oracle. Actual-model GPU/performance, original row grouping/copy
-jobs, transfer placement and physical memory remain separate gates.
+jobs, transfer placement and physical memory remained separate gates at that
+checkpoint. The new `src/row_gather.c` byte algorithm and PLE mapped binding
+follow frozen attributed `HostTable.gather` per-file ordering, duplicate
+preservation and balanced512-derived partitioning, retaining the TensorFold
+MIT notice in source and `TensorFold-LICENSE`. Generic FD mapping, checked C17
+lifetimes, sized pools and diagnostics are first-party MIT. The new oracle
+executes the unchanged original gather AST against explicitly synthetic files,
+records its pool submission and compares full bytes and actual C job indices.
+No production Python/NumPy dependency is introduced. Upstream files remain
+unchanged; whole physical/transfer/batch and actual-model/GPU/performance gates
+stay separate. [Qualified scope](../docs/ROW-GATHER.md).
 
 The current-cache model mapping, graph-owned pinned staging/DEVICE table
 admission, original-cycle session selection and async lifetime fixtures are
