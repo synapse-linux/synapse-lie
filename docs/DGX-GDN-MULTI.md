@@ -1,13 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original GDN multi front/back and host tables
 
-This additive preparation imports the **complete** pinned original
+This additive implementation imports the **complete** pinned original
 `qwen4_exp/cuda/gdn_io.cu` numerical namespace, connects it to the already
 qualified original tree entry in C17 order `front → tree → back`, and translates
-`gdn_multi.Tables`/`keep` host metadata. Private SM121 compilation and host
-fixtures pass. It is not selected by the current model executor. Full multi-
-round ownership, GPU numerical qualification and the complete model/performance
-comparison remain required.
+`gdn_multi.Tables`/`keep` host metadata. Private SM121 compilation, host fixtures
+and complete original/native GPU operator bytes pass. It is not selected by the
+current model executor. Full multi-round ownership and the complete model/
+performance comparison remain required.
 
 ## Complete source fidelity
 
@@ -133,19 +133,147 @@ The larger 8K/64K cases here are **host metadata**, not context or numerical GPU
 qualification. The prior selected128K proof remains bound to its frozen source,
 with the final original pending recurrent candidate explicitly excluded.
 
+## Complete multi GPU qualification, 2026-10-05
+
+The [numerical receipt](benchmarks/2026-10-05/dgx-gdn-multi/qualification.json)
+binds the original witnesses, native diagnostic, unchanged numerical libraries,
+actual controls and complete local archive/raw comparisons. Original TensorFold
+`gdn_multi.Scratch`, `Tables` and `block` execute at the recorded pin. A transparent
+test facade calls the unchanged original front/back functions and copies Y to
+a separate witness after back; the module binding is restored in `finally`.
+There is no numerical replacement or upstream source edit. Diagnostic copies
+and waits make these runs unsuitable for throughput measurements.
+
+The 34-case matrix includes NK8/NV24 and NK16/NV48, both scratch parities,
+one/three streams, one/two/36 layers, and previous pending rows absent, mixed or
+present for all streams. Reordered/duplicate pending rows and selected recurrent
+banks varying by stream/layer are preserved. Current chains include lengths1,
+2,3,31,33,63,65 and2048; scratch capacity can exceed the current window.
+These are operator rows, not complete-model context lengths.
+
+Each packet records complete initial/final bytes for17 fields: projection,
+convolution history, both recurrent banks, convolution/decay/bias/norm weights,
+shared Q, both K/V/G/BETA scratch banks, per-layer Y/OUT/XS, all I32 tables and
+state selectors. Native code invokes the real C17 table packer, compares its
+complete I32 output, verifies layer-major selected I64 pointers and submits
+the real `front → tree → back` round. The ordinary raw witness includes every
+field, including unused bank rows and retained read-only inputs.
+
+Every case performs13 comparisons: ordinary and guarded execution; suppression
+with defined operands; suppression with uninitialized operands and pointer
+tables; two replays each of ordinary, guard0 and guard1 captured graphs; and
+one unchanged guarded graph replayed0→1→0 with reset inputs/states. Complete
+fields, defined pointer tables and guard bytes are compared after completion.
+The uninitialized suppressed path leaves the defined output/state banks intact.
+
+| Actual native control | Cases | Executions | Exact fields | Compared bytes | Exit |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Ordinary | 34 | 442 | 8,364 | 22,347,925,584 | 0 |
+| ASan/UBSan/LSan | 34 | 442 | 8,364 | 22,347,925,584 | 0 |
+| CUDA memcheck | 34 | 442 | 8,364 | 22,347,925,584 | 0 |
+| CUDA initcheck | 34 | 442 | 8,364 | 22,347,925,584 | 0 |
+| CUDA racecheck | 34 | 442 | 8,364 | 22,347,925,584 | 0 |
+| CUDA synccheck | 34 | 442 | 8,364 | 22,347,925,584 | 0 |
+
+The deliberate expected-output corruption exits99. All four CUDA summaries
+report zero errors; racecheck also reports zero warnings. Dedicated ARM64 LSan
+is enabled. Local GCC Debug, Clang Release and ASan/UBSan each pass ten focused
+CTests, including the C17 parser's19 malformed packets, five seal refusals and
+zero CUDA calls. Local LSan is disabled only in the editing environment.
+The separate Python archive parser passes three synthetic byte controls and
+refuses35 corruptions, including truncation, extra bytes, altered raw witnesses,
+duplicate/missing/traversing/symlink/oversize members and changed source binding.
+Those CPU fixtures contain opaque bytes, not model tensors or numerical evidence.
+
+### Preserved parser-cap failure and immutable retry
+
+Attempt `native-gdn-multi-qualification-r1`, capsule7ca968784f61c0fd, produces all
+34 original witnesses successfully. Its ordinary native arm passes32 cases/
+416 executions/7872 fields, then exits125 **before GPU allocation** of case32.
+The diagnostic parser initially capped the full field inventory at256MiB;
+the actual2048-row/NV48/two-layer case requires439,444,768 bytes. This is a
+parser admission failure, not a numerical difference, OOM or thermal stop.
+Its controller125 and all preceding outputs/logs remain retained.
+
+Only the diagnostic cap is raised to512MiB, with an allocation-free geometry
+regression. Attempt `native-gdn-multi-qualification-r2`, capsule047c6896b0b0fe7f,
+verifies/reuses all71 original fixture members from r1 and the same original
+extension/flag hashes. No original GPU witness is regenerated. It finishes all
+nine arms/controller0 with expected negative99. The numerical libraries remain
+`libgdn-multi.so`2afcc0a4… and `libgdn-tree.so`790d0d3f… unchanged.
+
+The initial r2 CTest regex mistakenly names the parser with an `r2` infix,
+so those three CTest controls contain nine suites; the parser executable itself
+passes directly in each configuration. A corrected focused selector passes
+all ten suites in each configuration. Two archive-fixture setup attempts also
+retain125: a duplicate evidence-directory name and a tar writer rejecting a
+nonzero regular member without a body. Corrected bounded fixtures pass; the
+oversize counterexample writes only its malicious header, not a giant payload.
+
+### Complete immutable raw evidence and retirement
+
+Collector capsule d737fbf8c320850e creates separate packets/original/native
+archives after qualification, then verifies each under an independent fresh
+lease. All six collector/postflight commands exit0. Every collection verifies
+68 absent recorded identities; each postflight verifies69 including its preceding
+collector. The unchanged lease is device66306/inode35395086 and closes normally.
+Original849/preceding437/current441 sources, both qualified capsules,33 retained
+artifacts and two r2 diagnostics remain hash bound. Reference STOP/full
+configuration and GPU-free observations pass. All transports are reaped before
+dependent parsing. No job remains live.
+
+| Complete collection | Members verified locally | Compressed archive bytes |
+| --- | ---: | ---: |
+| Original initial/final packets | 96 | 2,853,353,704 |
+| Complete original raw fields | 96 | 1,508,243,098 |
+| Complete native raw fields, including the preceding32 | 128 | 2,415,942,368 |
+
+All320 archive member records verify, including metadata repeated across the
+three collections. Local parsing verifies every17-field packet and reconstructs
+all34 complete final fields from3,438,142,592 packet bytes. The original raw
+witnesses contain1,719,068,168 bytes. Native bytes compare directly with **both**
+the independently archived original and reconstructed packet output:
+5,157,204,504 bytes including all three sides. Another2,036,144,128 bytes compare
+the preserved32 preceding native witnesses, for7,193,348,632 directly compared
+raw bytes in total. Archive/source hashes alone are not substituted for these
+full byte comparisons.
+
+The local qualification audit exits0 and binds every actual command, source,
+artifact, control, transfer, archive and retained failure in the receipt.
+No model payload/read/hash/conversion, dependency installation, tuning, foreign
+signal, reference restart, model/service selection or publication occurs.
+The old preparation receipt and preceding128K model proof remain immutable.
+No DeepGEMM code, library or GPU experiment is introduced by this qualification.
+
 ## Remaining acceptance
 
-1. Qualify complete original front/tree/back output and committed/pending state
-   bytes on freshly admitted `.158`, including guarded cancel, graph replay,
-   ASan/UBSan/LSan and the four CUDA sanitizers.
-2. Wire sealed uploads, two per-layer K/V/G/BETA scratch banks, stable stream
+1. Wire sealed uploads, two per-layer K/V/G/BETA scratch banks, stable stream
    identities and selected per-layer committed RS into the actual model owner.
    Retain prior accepted rows through folds, cancellation and completion;
    preserve original convolution/KV/history commit ordering.
-3. Requalify the complete model including final original pending state, all
+2. Requalify the complete model including final original pending state, all
    outputs/logits and independent uninstrumented PP/TG. Attention multi/tree,
    batching/context growth, PLE read-ahead, model graphs and broader context/
    output/quality/concurrency/performance gates remain in the full conversion.
 
-Operator source fidelity and host table equality do not satisfy these remaining
+Operator source fidelity, host tables and complete GPU bytes do not satisfy these remaining
 model-owner or end-to-end acceptance requirements.
+
+The next selected-model change must preserve the original owner flow in
+`qwen4_exp/cuda/multi.py::round`: stage live streams, consume their preceding
+accepted-row lists, seal GDN/attention tables, execute the whole forward, sample
+and accept, then retain `keep` rows for the following round and commit
+convolution/KV/history with `states=False`. Tables and attention-step bindings
+are cleared in `finally`; retained rows are keyed by stable stream identity.
+Final finished-stream pending rows are discarded by that owner, so a complete
+state comparison must explicitly capture the same numerical frontier.
+
+The current `src/cuda_qwen_state.c::resolve` instead flips one global
+recurrent/convolution/PLE transaction bank, and
+`src/cuda_qwen_graph_contract.c::lie_qwen_graph_linear` binds current/input and
+opposite/output recurrent banks. Substituting a tree enqueue there would not
+implement the original delayed-fold ownership. The new selected owner needs
+per-layer recurrent selection and retained preceding scratch, with event-bound
+table/operand loans, original commit ordering and poison/drain after partial
+in-place failure. All scheduling/state publication stays in C17 core; no HTTP
+ownership or Python production orchestration is introduced by this gate.

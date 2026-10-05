@@ -6,7 +6,9 @@ in metadata contracts. Complete front/tree/back descriptors are validated before
 first submission. Table packing and accepted-prefix calculation preserve outputs
 on refusal and never publish scratch parity. They change no existing executor/
 generation/state/metrics layout and are not wired into the current model owner.
-SM121 compilation passes; numerical and completion-bound publication gates remain.
+SM121 compilation and34 complete original/native GPU operator cases pass,
+including guards, capture/replay and all host/CUDA sanitizers. Model selection,
+completion-bound publication and complete-model gates remain.
 
 The [complete original prefill restoration](DGX-GDN-PREFILL.md) changes only the
 selected numerical body, preserving existing GDN ABI1 raw spans/F32 QK launch

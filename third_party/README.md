@@ -10,7 +10,13 @@ byte after guard removal. The comparator runs unchanged pinned original host
 ASTs using existing NumPy only at the test boundary, with no Torch/CUDA/model
 forward. These do not introduce a Python/NumPy production dependency or select
 the preparation in the actual model owner. Private SM121 compilation and
-ARM64 host fixtures pass; new numerical GPU/model gates remain open.
+ARM64 host fixtures pass. The private complete-original GPU witness tool calls
+unchanged `Scratch`, `Tables`, `block` and front/tree/back functions; its only
+transparent back observer copies Y to a private witness, restoring the module
+binding afterwards. All34 cases match the native C17-composed round through
+guards, graph replay and all host/CUDA sanitizers. Both original extension/flag
+hashes and every source/library remain bound. Python/Torch are test dependencies
+only for this comparison. Actual model ownership/full-model gates remain open.
 
 The [host tree planner](../docs/DGX-TREE-PLAN.md) translates `_order_slots`,
 `schedule` and `plan_host` from the unchanged v0.6.1

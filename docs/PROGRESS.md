@@ -1,5 +1,38 @@
 # Isolated OpenAI reactive API increment
 
+## Complete original GDN multi GPU operator bytes qualified — 2026-10-05
+
+The unchanged original `Scratch`/`Tables`/`block` produces34 complete initial/
+final operand/state/scratch witnesses. Native C17 packing and full front→tree→
+back match both NK8/NV24 and NK16/NV48, one/three streams, one/two/36 layers,
+both parities and none/mixed/all preceding pending rows. Complete retained
+inputs, both recurrent/scratch banks, unused rows, per-layer outputs, defined
+pointer tables and guard bytes match. Each ordinary/ASan-UBSan-LSan/memcheck/
+initcheck/racecheck/synccheck control passes442 executions/8364 exact fields/
+22,347,925,584 compared bytes, including captured reset and0→1→0 guard replays.
+The deliberate output corruption exits99; all CUDA summaries show zero errors.
+
+R1 retains controller125 after32 complete cases: a256MiB diagnostic parser cap
+refuses the439,444,768-byte2048-row/NV48 inventory before GPU allocation.
+The cap correction/regression changes no numerical library. R2 reuses all71
+original fixture members/extensions/flags unchanged and finishes nine arms/
+controller0. Ten focused CTests pass in GCCDebug/ClangRelease/ASan-UBSan;
+the initially wrong CTest selector and two archive-fixture setup failures are
+retained alongside their actual corrections. The separate CPU archive parser
+passes three tiny opaque-byte controls and35 refusals, without model arithmetic.
+
+The dedicated `.158` qualification and three immutable collections/independent
+postflights are retired. Reference STOP/full configuration, unchanged sources/
+libraries and the persistent lease verify; no original GPU witness is regenerated
+for r2. All320 archive member records verify locally. Complete initial/final
+packets reconstruct every original output, and a direct three-source comparison
+plus the preserved32 witnesses verifies7,193,348,632 raw bytes. The local audit
+finishes0 and binds actual command exits and the complete evidence inventory.
+This qualifies the private numerical round with caller-owned loans.
+Actual selected model pending ownership, attention multi/tree, final original
+pending model state and full-model numerical/performance acceptance remain open.
+[Complete scope and receipts](DGX-GDN-MULTI.md).
+
 ## Complete original GDN multi IO, C17 round and host packing — 2026-10-05
 
 The complete pinned front/back numerical namespace is imported unchanged apart

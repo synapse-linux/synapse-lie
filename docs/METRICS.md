@@ -1,11 +1,22 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
-The [original multi preparation](DGX-GDN-MULTI.md) adds no production metric,
+The [original multi implementation](DGX-GDN-MULTI.md) adds no production metric,
 thread, host wait or HTTP dependency.32 round geometries/48 refusals,46 table
 refusals and506 unchanged-original host cases are CPU contract/source evidence.
 The 128 threads describe GPU blocks, not host threads. No new PP/TG, model
 numerical equality, concurrency or reactive speedup is established by those
-checks; the preceding qualified128K measurements retain their own scope.
+checks; the preceding qualified128K measurements retain their own scope. Fresh
+private GPU qualification completes34 cases/442 executions/8364 exact fields/
+22,347,925,584 compared bytes per each of six controls. The counter includes
+complete retained fields, defined I64 pointer tables and immutable guard bytes;
+it is not a count of output tokens or served model contexts. Diagnostic waits,
+resets/readbacks and the original Y observer invalidate throughput comparison.
+Original2048-row cases are chunks, not a2048-token full-model benchmark. This
+operator proof establishes no PP/TG, model-end-to-end or reactive speedup.
+Local complete packet reconstruction/native-original comparison verifies
+7,193,348,632 raw bytes including three sources and32 preserved earlier witness
+pairs. The320 archive member records include repeated metadata across three
+collections. These are evidence integrity counts, not workload throughput.
 
 The [selected prefill restoration](DGX-GDN-PREFILL.md) adds no production metric,
 worker or host wait. Its fresh operator diagnostics compare bytes and guard/

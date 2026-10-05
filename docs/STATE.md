@@ -6,8 +6,13 @@ accepted global prefixes. Its `1-cur` result is metadata, not a bank publication
 The C17 round folds previous accepted rows in place before current tree work;
 partial failure needs poison/drain, not rollback. Event completion, stable stream
 identity, both scratch banks and acceptance remain model-owner obligations. The
-current model owner has not selected this preparation; final original pending
-state and the full multi-round cancellation/retirement gate remain open.
+current model owner has not selected this path; final original pending state
+and the full multi-round cancellation/retirement gate remain open. All34 private
+GPU cases compare both complete recurrent/scratch banks, convolution history,
+selected pointers and unused rows in bits. Immutable suppression and captured
+reset/toggle replays pass all six numerical/sanitizer controls. This proves
+operator behavior with caller-held loans; it does not implement owner acceptance
+or recover an in-place fold after a partial model failure.
 
 The [original prefill body restoration](DGX-GDN-PREFILL.md) preserves existing
 readonly recurrent/convolution input and distinct candidate output ownership.

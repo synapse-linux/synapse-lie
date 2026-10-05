@@ -1,5 +1,37 @@
 # DS4 / synapse-lie coordination
 
+## Complete original GDN multi GPU qualification/collections retired — 2026-10-05
+
+Dedicated `.158` independently acquires the original persistent EX|NB lease
+device66306/inode35395086 for native-gdn-multi-qualification-r1/r2, capsules
+7ca968784f61c0fd/047c6896b0b0fe7f. R1 builds private diagnostics and the unchanged
+original extensions and produces all34 original witnesses. It retains125:
+ordinary native case32 exceeds the diagnostic256MiB field cap before GPU
+allocation, after32 byte-exact cases. Its actual supervisor3577931 retires.
+R2 changes only the diagnostic cap/geometry regression, verifies/reuses every
+original operand/witness/extension/flag and unchanged numerical library, and
+finishes all nine arms/controller0 with expected negative99. Supervisor3582421
+retires without restart. All six comparison/sanitizer controls match complete
+34-case/442-execution/8364-field outputs and state/scratch banks in bits.
+
+Original849/preceding437/current441 sources, qualified capsules and33 retained
+artifacts remain unchanged; two new private diagnostics are bound. Reference
+STOP/full configuration and GPU-free postflight pass. Collector d737fbf8c320850e
+then performs three serial collections and independent postflights, each under
+a fresh unchanged lease and with actual exit0. Each collection verifies68
+absent owned qualification identities; each independent postflight verifies69,
+including its preceding collector. Packets/original/native archives contain
+96/96/128 members, preserving both qualification attempts and the earlier32 raw
+native witnesses. All collection/transport processes retire normally; all320
+archive member records and7,193,348,632 directly compared raw bytes verify
+locally. The persistent lease is released, never replaced; no job remains live.
+
+No model payload/read/hash/conversion, dependency installation, tuning, foreign
+signal, `.157`/DS4 action, reference restart, model/service selection or publication
+occurs. DeepGEMM remains source-only research. Complete model pending ownership
+and end-to-end numerical/performance qualification remain open.
+[Exact source and acceptance scope](DGX-GDN-MULTI.md).
+
 ## Original GDN multi IO private build retired; numerical/owner gates open — 2026-10-05
 
 Dedicated `.158` capsulecbd628562405cd9b freshly acquires unchanged persistent
