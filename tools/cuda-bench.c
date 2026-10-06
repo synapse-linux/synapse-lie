@@ -174,7 +174,7 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
         p->pipeline.host_budget_bytes=UINT64_MAX;r=lie_qwen_ple_pipeline_plan(host,&p->pipeline,&p->pipeline_sizes,e);if(r!=LIE_OK)return r;p->pipeline.host_budget_bytes=p->pipeline_sizes.total_bytes;
     }
 #endif
-    for(uint32_t i=0;i<1+c->layers+c->ple_count;++i) {
+    for(uint32_t i=0;i<lie_qwen_model_weights_groups(host);++i) {
         lie_qwen_model_weight_group g;r=lie_qwen_model_weights_group(host,i,&g,e);if(r!=LIE_OK)return r;
         if(!add(&p->resident,g.packed_bytes) || g.temporary_device_bytes>UINT64_MAX-p->resident)return LIE_RESOURCE_LIMIT;
         uint64_t peak=p->resident+g.temporary_device_bytes;
@@ -207,7 +207,7 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
     if(o->original_gdn) {
         uint32_t layers=c->mtp_layers!=0;
         for(uint32_t i=0;i<c->layers;++i)layers+=c->layer_types[i]==LIE_QWEN_ATTENTION;
-        uint32_t blocks=o->users*(18u*layers+32u)+4u*(1u+c->layers+c->ple_count)+64u;
+        uint32_t blocks=o->users*(18u*layers+32u)+4u*lie_qwen_model_weights_groups(host)+64u;
 #ifdef LIE_CUDA_COLLECTIVE
         if(o->original_gdn==2)blocks=8192;
 #endif
@@ -386,6 +386,7 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     lie_error error={0};struct bench_plan p;lie_status r=plan(o,host,n,&p,&error);
     if(r!=LIE_OK) { diagnostic("plan",r,&error);return 2; }
     fprintf(out,"{\"event\":\"plan\",\"schema\":\"%s\",\"engine\":\"lie-owned-cuda\",\"prompt_tokens\":%u,\"output_limit\":%u,\"context\":%u,\"chunk\":%u,\"concurrency\":%u,\"kv_bits\":%u,\"weights_bytes\":%"PRIu64",\"loading_peak_device_bytes\":%"PRIu64",\"loading_staging_bytes\":%"PRIu64",\"session_device_bytes\":%"PRIu64",\"session_pinned_bytes\":%"PRIu64",\"session_host_bytes\":%"PRIu64",\"accounted_bytes\":%"PRIu64",\"memory_budget_bytes\":%"PRIu64",\"io_workers\":%u,\"io_worker_stack_bytes\":%"PRIu64",\"metadata_only\":%s",o->resident?"synapse-lie.cuda-bench.v2":"synapse-lie.cuda-bench.v1",n,o->outputs,o->context,p.session.max_rows,o->users,o->kv_bits,p.resident,p.weights.device_budget_bytes,p.weights.staging_budget_bytes,p.sizes.device_bytes,p.sizes.pinned_bytes,p.sizes.host_bytes,p.accounted,o->budget,p.io.workers,(uint64_t)p.io.workers*LIE_IO_WORKER_STACK_BYTES,o->plan_only?"true":"false");
+    fprintf(out,",\"weight_groups\":%u,\"mtp_weight_groups\":%u",lie_qwen_model_weights_groups(host),lie_qwen_model_weights_mtp(host)?1u:0u);
     fprintf(out,",\"gdn_flow\":\"%s\",\"cache_reserve_positions\":%u,\"cache_physical_positions\":%u,\"qsa_block_stride\":%u",o->original_gdn==2?"collective":o->original_gdn?"original-pending":"eager",p.cache_reserve,p.cache_capacity,p.qsa_blocks);
 #ifdef LIE_CUDA_COLLECTIVE
     if(o->original_gdn==2)fprintf(out,",\"collective_slots\":%u,\"collective_device_bytes\":%"PRIu64",\"collective_pinned_bytes\":%"PRIu64",\"collective_metadata_bytes\":%"PRIu64,p.collective.slots,p.collective_sizes.device_bytes,p.collective_sizes.pinned_bytes,p.collective_sizes.metadata_bytes);
@@ -436,8 +437,7 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     CHECK(lie_qwen_model_weights_verify(host,&error),"calibration");
     if(o->original_gdn)CHECK(lie_cuda_memory_create(&p.memory,&memory,&error),"shared CUDA memory creation");
     CHECK(memory?lie_cuda_qwen_weights_create_shared(host,&p.weights,memory,&weights,&error):lie_cuda_qwen_weights_create(host,&p.weights,&weights,&error),"weight creation");
-    const lie_qwen_mlx_config *c=lie_qwen_model_weights_config(host);
-    for(uint32_t i=0;i<1+c->layers+c->ple_count;++i) {
+    for(uint32_t i=0;i<lie_qwen_model_weights_groups(host);++i) {
         if(interrupted || now_ns()-load_start>(uint64_t)o->timeout*1000000000) { status=interrupted?130:124;goto cleanup; }
         CHECK(lie_cuda_qwen_weights_load(weights,i,&error),"weight loading");
     }

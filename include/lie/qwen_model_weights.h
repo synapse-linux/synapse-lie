@@ -10,6 +10,7 @@
 extern "C" {
 #endif
 typedef struct lie_qwen_model_weights lie_qwen_model_weights;
+typedef struct lie_qwen_mtp_weights lie_qwen_mtp_weights;
 typedef struct {
     lie_qwen_hc_weights *hc[2];
     lie_qwen_gdn_weights *gdn;
@@ -30,7 +31,8 @@ typedef struct {
     uint64_t payload_bytes,packed_bytes,staging_bytes,temporary_device_bytes;
 } lie_qwen_model_weight_group;
 /* Complete text-backbone catalogue, including every decoder layer and PLE,
- * embedding and final mixer/head. MTP/vision weights are separate, still pending.
+ * embedding and final mixer/head. A configured one-layer affine4 MTP module
+ * is bound and accounted by default; vision weights remain separate.
  * Binding is metadata-only: no norm calibration, table payload, GPU allocation
  * or forward. Borrows the pinned index and copies configuration; all returned
  * layer/component pointers are immutable loans, never close them individually.
@@ -41,8 +43,11 @@ const lie_qwen_mlx_config *lie_qwen_model_weights_config(const lie_qwen_model_we
 lie_status lie_qwen_model_weights_info(const lie_qwen_model_weights *,lie_qwen_model_weight_info *,lie_error *);
 /* Arena bytes include 16-byte alignment between objects. Staging is the peak
  * requested host allocation; temporary_device_bytes is additional to the arena.
- * Group 0 is global, 1..layers decoder, then PLE ordinals. */
+ * Group 0 is global, 1..layers decoder, then PLE ordinals and optional MTP.
+ * Existing group IDs and public structure layouts are unchanged. */
 lie_status lie_qwen_model_weights_group(const lie_qwen_model_weights *,uint32_t,lie_qwen_model_weight_group *,lie_error *);
+uint32_t lie_qwen_model_weights_groups(const lie_qwen_model_weights *);
+const lie_qwen_mtp_weights *lie_qwen_model_weights_mtp(const lie_qwen_model_weights *);
 const lie_qwen_layer_weights *lie_qwen_model_weights_layer(const lie_qwen_model_weights *,uint32_t);
 const lie_qwen_io_weights *lie_qwen_model_weights_io(const lie_qwen_model_weights *);
 const lie_qwen_hc_weights *lie_qwen_model_weights_mixer(const lie_qwen_model_weights *);

@@ -2,6 +2,7 @@
 /* Deferred-copy runtime fixture, no GPU or CPU numerical inference. */
 #include "lie/cuda_qwen_weights.h"
 #include "lie/cuda_affine4.h"
+#include "lie/qwen_mtp_weights.h"
 #include "qwen_model_fixture.h"
 #include <cuda_runtime_api.h>
 #include <assert.h>
@@ -14,7 +15,8 @@
 enum { ALLOC,COPY,DRAIN,FREE,DESTROY,EXPAND,CREATE,NCALLS };
 static unsigned calls[NCALLS],failure[NCALLS],allocations,streams;static int device;
 static size_t reads,fail_read;
-struct test_cuda_stream { void *dst;const void *src;size_t bytes; };
+struct test_cuda_stream { struct { void *dst;const void *src;size_t bytes; } jobs[2];unsigned count; };
+static unsigned max_pending,next_copy_after_expand;
 static cudaStream_t active;
 static int rejected(unsigned kind) { return ++calls[kind]==failure[kind]; }
 ssize_t __real_pread(int,void*,size_t,off_t);
@@ -28,21 +30,24 @@ cudaError_t cudaStreamCreateWithFlags(cudaStream_t *p,unsigned flags) {
 }
 cudaError_t cudaStreamSynchronize(cudaStream_t s) {
     assert(s==active);if(rejected(DRAIN))return cudaErrorUnknown;
-    if(s->bytes) { if(s->src)memcpy(s->dst,s->src,s->bytes);else memset(s->dst,0,s->bytes); }
-    s->bytes=0;s->src=NULL;s->dst=NULL;return cudaSuccess;
+    for(unsigned i=0;i<s->count;++i) { if(s->jobs[i].src)memcpy(s->jobs[i].dst,s->jobs[i].src,s->jobs[i].bytes);else memset(s->jobs[i].dst,0,s->jobs[i].bytes); }
+    s->count=0;return cudaSuccess;
 }
-cudaError_t cudaStreamDestroy(cudaStream_t s) { assert(s==active && !s->bytes);if(rejected(DESTROY))return cudaErrorUnknown;free(s);active=NULL;--streams;return cudaSuccess; }
+cudaError_t cudaStreamDestroy(cudaStream_t s) { assert(s==active && !s->count);if(rejected(DESTROY))return cudaErrorUnknown;free(s);active=NULL;--streams;return cudaSuccess; }
 cudaError_t cudaMalloc(void **p,size_t n) { if(rejected(ALLOC))return cudaErrorUnknown;*p=malloc(n);assert(*p);++allocations;return cudaSuccess; }
-cudaError_t cudaFree(void *p) { assert(p && active && !active->bytes);if(rejected(FREE))return cudaErrorUnknown;free(p);--allocations;return cudaSuccess; }
+cudaError_t cudaFree(void *p) { assert(p && active && !active->count);if(rejected(FREE))return cudaErrorUnknown;free(p);--allocations;return cudaSuccess; }
 cudaError_t cudaMemcpyAsync(void *d,const void *s,size_t n,int kind,cudaStream_t stream) {
-    assert(stream==active && !stream->bytes && kind==cudaMemcpyHostToDevice);if(rejected(COPY))return cudaErrorUnknown;
-    stream->dst=d;stream->src=s;stream->bytes=n;return cudaSuccess;
+    assert(stream==active && stream->count<2 && kind==cudaMemcpyHostToDevice);if(rejected(COPY))return cudaErrorUnknown;
+    unsigned at=stream->count++;stream->jobs[at].dst=d;stream->jobs[at].src=s;stream->jobs[at].bytes=n;
+    if(stream->count>max_pending)max_pending=stream->count;
+    return cudaSuccess;
 }
 lie_status lie_cuda_affine4_expand_enqueue(const lie_cuda_affine4_expand_args *a,lie_error *e) {
-    (void)e;assert(a->stream==active && !active->bytes);if(rejected(EXPAND))return LIE_BACKEND_FAILED;
-    active->dst=a->output.data;active->bytes=a->output.bytes;active->src=NULL;return LIE_OK;
+    (void)e;assert(a->stream==active && active->count<2);if(rejected(EXPAND))return LIE_BACKEND_FAILED;
+    unsigned at=active->count++;active->jobs[at].dst=a->output.data;active->jobs[at].bytes=a->output.bytes;active->jobs[at].src=NULL;
+    next_copy_after_expand=calls[COPY]+1;if(active->count>max_pending)max_pending=active->count;return LIE_OK;
 }
-static void reset(void) { assert(!allocations && !streams && !active);memset(calls,0,sizeof(calls));memset(failure,0,sizeof(failure));fail_read=0;device=0; }
+static void reset(void) { assert(!allocations && !streams && !active);memset(calls,0,sizeof(calls));memset(failure,0,sizeof(failure));fail_read=0;device=0;max_pending=0;next_copy_after_expand=0; }
 static lie_error error;
 static const lie_cuda_qwen_weight_options budgets={128u*1024u*1024u,32u*1024u*1024u};
 static lie_cuda_qwen_weights *create(lie_qwen_model_weights *host) {
@@ -94,6 +99,62 @@ static void shared_weights(lie_qwen_model_weights *host) {
         assert(lie_cuda_memory_close(&m,&error)==LIE_OK);reset();++faults;
     }
     printf("Shared weight owner: one queue, cross-owner accounting, retained/reused blocks and %u deferred load faults PASS (HOST STUB ONLY)\n",faults);
+}
+static void mtp_weights(void) {
+    qwen_model_fixture f;qwen_model_fixture_create_mtp(&f);lie_weight_index *idx=NULL;lie_qwen_model_weights *host=NULL;
+    assert(lie_weight_index_open(f.directory,&idx,&error)==LIE_OK && lie_qwen_model_weights_bind(idx,&f.config,&host,&error)==LIE_OK);
+    assert(lie_qwen_model_weights_verify(host,&error)==LIE_OK && lie_qwen_model_weights_groups(host)==5);
+    lie_qwen_mtp_weight_view view;assert(lie_qwen_mtp_weights_view(lie_qwen_model_weights_mtp(host),&view,&error)==LIE_OK);
+    reset();lie_cuda_qwen_weights *w=create(host);lie_cuda_qwen_weight_state state;
+    for(unsigned group=0;group<5;++group)assert(lie_cuda_qwen_weights_load(w,group,&error)==LIE_OK);
+    lie_qwen_model_weight_info info;assert(lie_qwen_model_weights_info(host,&info,&error)==LIE_OK);
+    assert(lie_cuda_qwen_weights_snapshot(w,&state,&error)==LIE_OK && state.ready && state.total_groups==5 && state.device_bytes==info.packed_bytes && state.source_bytes==info.payload_bytes);
+    assert(!lie_cuda_qwen_weights_mtp(w));assert(lie_cuda_qwen_weights_pin(w,&error)==LIE_OK);
+    const lie_cuda_qwen_mtp_weights *m=lie_cuda_qwen_weights_mtp(w);assert(m && m->layer.router.data && m->mixer.up_tiled.words.data);
+    for(unsigned i=0;i<2;++i) {
+        assert(m->fc[i].layout.rows==512 && m->fc[i].layout.columns==512 && m->norms[i].bytes==view.norm_bytes[i]);
+        const unsigned char *norm=m->norms[i].data;
+        for(size_t at=0;at<m->norms[i].bytes;at+=4)assert(norm[at]==0 && norm[at+1]==0 && norm[at+2]==0x80 && norm[at+3]==0x3f);
+        assert(m->layer.hc[i].down_tiled.layout.rows==33);
+    }
+    assert(m->fc[0].words.data!=m->fc[1].words.data && m->norms[0].data!=m->norms[1].data);
+    assert(lie_cuda_qwen_weights_unload(w,4,&error)==LIE_INVALID && lie_cuda_qwen_weights_close(&w,&error)==LIE_INVALID && w);
+    assert(lie_cuda_qwen_weights_unpin(w,&error)==LIE_OK && lie_cuda_qwen_weights_unload(w,4,&error)==LIE_OK);
+    assert(lie_cuda_qwen_weights_snapshot(w,&state,&error)==LIE_OK && !state.ready && state.loaded_groups==4);
+    assert(lie_cuda_qwen_weights_load(w,4,&error)==LIE_OK && lie_cuda_qwen_weights_close(&w,&error)==LIE_OK);reset();
+
+    /* Original ordered CUDA queues can hold expansion then the next mixer
+     * upload before a drain. Preserve that legal overlap, including failure
+     * while expansion is still pending, rather than adding a production wait. */
+    w=create(host);assert(lie_cuda_qwen_weights_load(w,4,&error)==LIE_OK && max_pending==2);
+    unsigned after_expand=next_copy_after_expand;assert(after_expand>1);
+    assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK);reset();
+    w=create(host);failure[COPY]=after_expand;
+    assert(lie_cuda_qwen_weights_load(w,4,&error)==LIE_BACKEND_FAILED && active->count==1);
+    memset(failure,0,sizeof(failure));assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK);reset();
+
+    const unsigned kinds[]={ALLOC,COPY,DRAIN,EXPAND};
+    for(unsigned i=0;i<4;++i) {
+        w=create(host);failure[kinds[i]]=i==0?2:i==1 || i==2?3:1;
+        assert(lie_cuda_qwen_weights_load(w,4,&error)==LIE_BACKEND_FAILED);
+        assert(lie_cuda_qwen_weights_snapshot(w,&state,&error)==LIE_OK && state.failed && !state.loaded_groups && !state.source_bytes);
+        assert(!lie_cuda_qwen_weights_mtp(w));memset(failure,0,sizeof(failure));
+        assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK && !w);reset();
+    }
+    w=create(host);fail_read=reads+3;assert(lie_cuda_qwen_weights_load(w,4,&error)==LIE_BACKEND_FAILED);fail_read=0;
+    assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK);reset();
+    w=create(host);assert(lie_cuda_qwen_weights_load(w,4,&error)==LIE_OK);failure[FREE]=calls[FREE]+1;
+    assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_BACKEND_FAILED && w);memset(failure,0,sizeof(failure));
+    assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK && !w);reset();
+
+    lie_cuda_memory *memory=shared_memory();assert(lie_cuda_qwen_weights_create_shared(host,&budgets,memory,&w,&error)==LIE_OK);
+    assert(lie_cuda_qwen_weights_load(w,4,&error)==LIE_OK);lie_cuda_memory_status status;
+    assert(lie_cuda_memory_snapshot(memory,&status,&error)==LIE_OK && status.pool.requested_bytes==view.group.packed_bytes);
+    assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK);
+    assert(lie_cuda_memory_snapshot(memory,&status,&error)==LIE_OK && !status.pins && !status.pool.allocated_bytes);
+    assert(lie_cuda_memory_close(&memory,&error)==LIE_OK);reset();
+    lie_qwen_model_weights_close(&host);lie_weight_index_close(&idx);qwen_model_fixture_close(&f);
+    puts("Complete MTP loader: private/shared queue, norms, pins, reload and seven failure/retirement controls PASS (HOST STUB ONLY)");
 }
 int main(void) {
     qwen_model_fixture f;qwen_model_fixture_create(&f);lie_weight_index *idx=NULL;lie_qwen_model_weights *host=NULL;
@@ -152,5 +213,6 @@ int main(void) {
     failure[CREATE]=1;assert(lie_cuda_qwen_weights_create(host,&budgets,&w,&error)==LIE_BACKEND_FAILED && !w);reset();
     shared_weights(host);
     lie_qwen_model_weights_close(&host);lie_weight_index_close(&idx);qwen_model_fixture_close(&f);
+    mtp_weights();
     printf("Weight owner deferred transfers, pins, budgets and %u runtime failure boundaries: PASS (CPU STUB ONLY)\n",cases);return 0;
 }

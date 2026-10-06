@@ -2,6 +2,7 @@
 /* C17 loading/ownership. Numerical expansion stays in the selected CUDA port. */
 #include "lie/cuda_qwen_weights.h"
 #include "lie/cuda_affine4.h"
+#include "lie/qwen_mtp_weights.h"
 #include <cuda_runtime_api.h>
 #include <pthread.h>
 #include <stdio.h>
@@ -11,11 +12,13 @@ struct lie_cuda_qwen_weights {
     const lie_qwen_model_weights *host;const lie_qwen_mlx_config *config;
     lie_qwen_norm_convention norm;lie_cuda_qwen_weight_options options;lie_cuda_qwen_weight_state state;
     pthread_t owner;int device;cudaStream_t stream;
-    lie_cuda_span groups[1+LIE_QWEN_MLX_LAYERS+LIE_QWEN_MLX_PLE_LAYERS];
-    unsigned ready[1+LIE_QWEN_MLX_LAYERS+LIE_QWEN_MLX_PLE_LAYERS];
+    lie_cuda_span groups[2+LIE_QWEN_MLX_LAYERS+LIE_QWEN_MLX_PLE_LAYERS];
+    unsigned ready[2+LIE_QWEN_MLX_LAYERS+LIE_QWEN_MLX_PLE_LAYERS];
+    uint32_t mtp_group;
     lie_cuda_span temporary;
     lie_cuda_qwen_global_weights global;lie_cuda_qwen_layer_weights layer[LIE_QWEN_MLX_LAYERS];
     lie_cuda_qwen_ple_weights ple[LIE_QWEN_MLX_PLE_LAYERS];
+    lie_cuda_qwen_mtp_weights mtp;
     unsigned char *staging;size_t staging_bytes,cursor;uint32_t current;
     lie_cuda_memory *memory;
 };
@@ -44,7 +47,7 @@ static lie_status upload(lie_cuda_qwen_weights *w,lie_cuda_span out,const void *
     return cuda_error(cudaStreamSynchronize(w->stream),e);
 }
 /* Reader kinds keep model bindings typed; no incompatible function-pointer casts. */
-enum { READ_HC,READ_GDN,READ_ATTN,READ_PLE,READ_IO };
+enum { READ_HC,READ_GDN,READ_ATTN,READ_PLE,READ_IO,READ_MTP };
 static lie_status pack_upload(lie_cuda_qwen_weights *w,lie_affine4_layout raw,lie_affine4_layout packed,
                               unsigned layout,lie_cuda_qwen_matrix *out,lie_error *e) {
     if(layout>2 || raw.bytes>w->staging_bytes || (layout && packed.bytes>w->staging_bytes-raw.bytes))
@@ -71,6 +74,7 @@ static lie_status matrix(lie_cuda_qwen_weights *w,unsigned kind,const void *bind
     else if(kind==READ_GDN)s=lie_qwen_gdn_weights_matrix(binding,which,w->staging,raw.bytes,e);
     else if(kind==READ_ATTN)s=lie_qwen_attn_weights_matrix(binding,which,w->staging,raw.bytes,e);
     else if(kind==READ_PLE)s=lie_qwen_ple_weights_matrix(binding,which,w->staging,raw.bytes,e);
+    else if(kind==READ_MTP)s=lie_qwen_mtp_weights_matrix(binding,which,w->staging,raw.bytes,e);
     else s=lie_qwen_io_weights_read(binding,which,0,raw.rows,w->staging,raw.bytes,e);
     if(s!=LIE_OK)return s;
     return pack_upload(w,raw,packed,(unsigned)fragment,out,e);
@@ -125,8 +129,7 @@ static lie_status moe(lie_cuda_qwen_weights *w,const lie_qwen_layer_weights *hos
     }
     return s;
 }
-static lie_status layer(lie_cuda_qwen_weights *w,unsigned index,lie_error *e) {
-    const lie_qwen_layer_weights *host=lie_qwen_model_weights_layer(w->host,index);lie_cuda_qwen_layer_weights *out=&w->layer[index];
+static lie_status load_layer(lie_cuda_qwen_weights *w,const lie_qwen_layer_weights *host,lie_cuda_qwen_layer_weights *out,lie_error *e) {
     lie_status s=hc(w,host->hc[0],&out->hc[0],e);if(s!=LIE_OK)return s;s=hc(w,host->hc[1],&out->hc[1],e);if(s!=LIE_OK)return s;
     lie_affine4_layout ir,ifr,orr,of;size_t params;
     if(host->gdn) { ir=host->gdn_layout.input_raw;ifr=host->gdn_layout.input_frag;orr=host->gdn_layout.output_raw;of=host->gdn_layout.output_frag;params=host->gdn_layout.parameter_bytes; }
@@ -137,6 +140,23 @@ static lie_status layer(lie_cuda_qwen_weights *w,unsigned index,lie_error *e) {
     s=host->gdn?lie_qwen_gdn_weights_parameters(host->gdn,w->staging,w->staging_bytes,e):lie_qwen_attn_weights_parameters(host->attention,w->norm.mode,w->staging,w->staging_bytes,e);if(s!=LIE_OK)return s;
     s=reserve(w,params,&out->branch.parameters,e);if(s!=LIE_OK)return s;s=upload(w,out->branch.parameters,w->staging,params,e);if(s!=LIE_OK)return s;
     return moe(w,host,out,e);
+}
+static lie_status layer(lie_cuda_qwen_weights *w,unsigned index,lie_error *e) {
+    return load_layer(w,lie_qwen_model_weights_layer(w->host,index),&w->layer[index],e);
+}
+static lie_status mtp(lie_cuda_qwen_weights *w,lie_error *e) {
+    const lie_qwen_mtp_weights *host=lie_qwen_model_weights_mtp(w->host);lie_qwen_mtp_weight_view v;
+    lie_status s=lie_qwen_mtp_weights_view(host,&v,e);if(s!=LIE_OK)return s;
+    for(unsigned i=0;i<2;++i) {
+        s=matrix(w,READ_MTP,host,i,v.fc_raw[i],v.fc_frag[i],1,&w->mtp.fc[i],e);if(s!=LIE_OK)return s;
+    }
+    for(unsigned i=0;i<2;++i) {
+        s=lie_qwen_mtp_weights_norm(host,i,w->norm.mode,w->staging,w->staging_bytes,e);if(s!=LIE_OK)return s;
+        s=reserve(w,v.norm_bytes[i],&w->mtp.norms[i],e);if(s!=LIE_OK)return s;
+        s=upload(w,w->mtp.norms[i],w->staging,v.norm_bytes[i],e);if(s!=LIE_OK)return s;
+    }
+    s=load_layer(w,v.layer,&w->mtp.layer,e);if(s!=LIE_OK)return s;
+    return hc(w,v.mixer,&w->mtp.mixer,e);
 }
 static lie_status ple(lie_cuda_qwen_weights *w,unsigned ordinal,lie_error *e) {
     const lie_qwen_ple_weights *host=lie_qwen_model_weights_ple(w->host,ordinal);lie_qwen_ple_weight_layout l;
@@ -161,6 +181,7 @@ static void forget(lie_cuda_qwen_weights *w,unsigned group) {
     w->state.ready=0;
     if(!group)memset(&w->global,0,sizeof(w->global));
     else if(group<=w->config->layers)memset(&w->layer[group-1],0,sizeof(w->layer[0]));
+    else if(group==w->mtp_group)memset(&w->mtp,0,sizeof(w->mtp));
     else memset(&w->ple[group-1-w->config->layers],0,sizeof(w->ple[0]));
 }
 static lie_status create(const lie_qwen_model_weights *host,const lie_cuda_qwen_weight_options *options,lie_cuda_memory *memory,lie_cuda_qwen_weights **out,lie_error *e) {
@@ -169,7 +190,8 @@ static lie_status create(const lie_qwen_model_weights *host,const lie_cuda_qwen_
     lie_qwen_norm_convention norm;lie_status s=lie_qwen_model_weights_norm(host,&norm,e);if(s!=LIE_OK)return s;
     lie_cuda_qwen_weights *w=calloc(1,sizeof(*w));if(!w)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate CUDA weight store");
     w->host=host;w->config=lie_qwen_model_weights_config(host);w->norm=norm;w->options=*options;w->owner=pthread_self();
-    w->state.total_groups=1+w->config->layers+w->config->ple_count;
+    w->state.total_groups=lie_qwen_model_weights_groups(host);
+    w->mtp_group=lie_qwen_model_weights_mtp(host)?w->state.total_groups-1:UINT32_MAX;
     s=cuda_error(cudaGetDevice(&w->device),e);if(s!=LIE_OK) { free(w);return s; }
     if(memory) { void *stream=NULL;s=lie_cuda_memory_pin(memory,&stream,e);if(s==LIE_OK) { w->stream=stream;w->memory=memory; } }
     else s=cuda_error(cudaStreamCreateWithFlags(&w->stream,cudaStreamNonBlocking),e);
@@ -197,7 +219,7 @@ lie_status lie_cuda_qwen_weights_load(lie_cuda_qwen_weights *w,uint32_t group,li
     w->current=group;w->cursor=0;
     s=allocate(w,&w->groups[group],(size_t)g.packed_bytes,e);if(s!=LIE_OK)goto failed;
     if(g.temporary_device_bytes) { s=allocate(w,&w->temporary,(size_t)g.temporary_device_bytes,e);if(s!=LIE_OK)goto failed; }
-    s=!group?global(w,e):group<=w->config->layers?layer(w,group-1,e):ple(w,group-1-w->config->layers,e);if(s!=LIE_OK)goto failed;
+    s=!group?global(w,e):group<=w->config->layers?layer(w,group-1,e):group==w->mtp_group?mtp(w,e):ple(w,group-1-w->config->layers,e);if(s!=LIE_OK)goto failed;
     if(w->cursor!=g.packed_bytes) { s=fail(e,LIE_INVALID,"CUDA weight arena does not match planned size");goto failed; }
     s=cuda_error(cudaStreamSynchronize(w->stream),e);if(s!=LIE_OK)goto failed;
     s=release(w,&w->temporary,e);if(s!=LIE_OK)goto failed;
@@ -243,6 +265,9 @@ const lie_cuda_qwen_layer_weights *lie_cuda_qwen_weights_layer(const lie_cuda_qw
 }
 const lie_cuda_qwen_ple_weights *lie_cuda_qwen_weights_ple(const lie_cuda_qwen_weights *w,uint32_t i) {
     return check(w,0,NULL)==LIE_OK && w->state.pins && i<w->config->ple_count && w->ready[1+w->config->layers+i]?&w->ple[i]:NULL;
+}
+const lie_cuda_qwen_mtp_weights *lie_cuda_qwen_weights_mtp(const lie_cuda_qwen_weights *w) {
+    return check(w,0,NULL)==LIE_OK && w->state.pins && w->mtp_group!=UINT32_MAX && w->ready[w->mtp_group]?&w->mtp:NULL;
 }
 lie_status lie_cuda_qwen_weights_close(lie_cuda_qwen_weights **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing CUDA weight store handle");

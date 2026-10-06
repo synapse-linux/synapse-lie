@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+The new MTP group is an immutable pinned loading loan. It changes no accepted
+State, `mtp_len`, pending REC/CONV, snapshot or rollback frontier. MTP forward/
+warm/cut still require actual State integration and CUDA qualification. HOST
+controls establish loading/retirement only.
+[MTP loading scope](benchmarks/2026-10-06/mtp-weights/verification.json).
+
 Read-ahead forecasts now follow only selected unfinished prompt segments.
 Forecasting changes no accepted State, priority counter or ngram history.
 `begin_prefetched` computes the future lookup key after current-piece history

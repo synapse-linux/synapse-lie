@@ -20,6 +20,12 @@ typedef struct {
 } lie_cuda_qwen_layer_weights;
 typedef struct { lie_cuda_qwen_matrix embedding,head;lie_cuda_qwen_hc_weights mixer; } lie_cuda_qwen_global_weights;
 typedef struct { lie_cuda_qwen_matrix key,value;lie_cuda_span parameters; } lie_cuda_qwen_ple_weights;
+typedef struct {
+    lie_cuda_qwen_matrix fc[2];
+    lie_cuda_span norms[2];
+    lie_cuda_qwen_layer_weights layer;
+    lie_cuda_qwen_hc_weights mixer;
+} lie_cuda_qwen_mtp_weights;
 typedef struct { uint64_t device_budget_bytes,staging_budget_bytes; } lie_cuda_qwen_weight_options;
 /* Requested allocations, not total CUDA context/process memory. Source bytes
  * count successful loads cumulatively (reloads count again), excluding metadata,
@@ -31,7 +37,8 @@ typedef struct { uint64_t device_bytes,peak_device_bytes,peak_staging_bytes,sour
  * caller's current device. All calls, pins and queries belong to that thread
  * and device. No HTTP types, extra threads, model forward or CPU dequantization.
  * Explicit load groups permit bounded preparation/testing. READY means every
- * catalogue group is resident; it does not advertise MTP/vision/full inference. */
+ * catalogue group is resident, including configured MTP weights; this is not
+ * numerical MTP/vision/full-inference qualification. */
 lie_status lie_cuda_qwen_weights_create(const lie_qwen_model_weights *,const lie_cuda_qwen_weight_options *,lie_cuda_qwen_weights **,lie_error *);
 /* Resident/loading allocations on one pinned model-wide native pool/queue. */
 lie_status lie_cuda_qwen_weights_create_shared(const lie_qwen_model_weights *,const lie_cuda_qwen_weight_options *,lie_cuda_memory *,lie_cuda_qwen_weights **,lie_error *);
@@ -39,7 +46,8 @@ lie_status lie_cuda_qwen_weights_create_shared(const lie_qwen_model_weights *,co
  * Full packed matrices remain bit-preserving; shared router row expands only
  * on GPU. Table rows stay on disk. Budget/pin/already-loaded refusals precede
  * mutation; source/CUDA execution failure poisons the store (no retry).
- * Group 0 = embedding/head/mixer; 1..layers = decoder; layers+1.. = PLE ordinal. */
+ * Group 0 = embedding/head/mixer; 1..layers = decoder; layers+1.. = PLE ordinal;
+ * a configured MTP module is the final additional group. Existing IDs persist. */
 lie_status lie_cuda_qwen_weights_load(lie_cuda_qwen_weights *,uint32_t group,lie_error *);
 lie_status lie_cuda_qwen_weights_unload(lie_cuda_qwen_weights *,uint32_t group,lie_error *);
 lie_status lie_cuda_qwen_weights_snapshot(lie_cuda_qwen_weights *,lie_cuda_qwen_weight_state *,lie_error *);
@@ -56,6 +64,7 @@ const lie_cuda_qwen_global_weights *lie_cuda_qwen_weights_global(const lie_cuda_
 const lie_qwen_model_weights *lie_cuda_qwen_weights_catalogue(const lie_cuda_qwen_weights *);
 const lie_cuda_qwen_layer_weights *lie_cuda_qwen_weights_layer(const lie_cuda_qwen_weights *,uint32_t layer);
 const lie_cuda_qwen_ple_weights *lie_cuda_qwen_weights_ple(const lie_cuda_qwen_weights *,uint32_t ordinal);
+const lie_cuda_qwen_mtp_weights *lie_cuda_qwen_weights_mtp(const lie_cuda_qwen_weights *);
 /* Refuses pinned users. Drains own transfers even after failed initialization.
  * Failed drain/free retains the handle and remaining allocations for retirement;
  * it must not release possibly in-flight host storage or silently retry work. */

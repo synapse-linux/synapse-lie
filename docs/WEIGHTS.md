@@ -133,6 +133,13 @@ chunk's reads with GPU work before the PLE layer. TensorFold's recipe adds
 next-chunk read-ahead. The [source comparison](TENSORFOLD-EXTRACTION.md#ple-io-overlap-the-first-prefill-target)
 records that distinction; neither behavior is KV-cache persistence.
 
+The host catalogue now binds the complete configured one-layer MLX affine4
+MTP module by default, with metadata-only geometry checks and bounded FC/norm
+readers. The CUDA loading owner composes the existing packers and final MTP
+group; main group IDs/plans stay unchanged. HOST byte/lifetime/sanitizer controls
+and client compilation pass. Numerical MTP and reduced draft-head selection
+remain open. [Loading scope](benchmarks/2026-10-06/mtp-weights/verification.json).
+
 Index/config parsing and aggregate metadata/file bounds are now implemented.
 Pending: tokenizer and complete dense/expert graph mapping, broader original-weight
 operator parity, async PLE row gathering/dedup/coalescing, the remaining model

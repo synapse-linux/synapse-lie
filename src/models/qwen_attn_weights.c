@@ -21,8 +21,8 @@ static lie_status fail(lie_error *e,lie_status s,const char *m) { if (e) snprint
 void lie_qwen_attn_weights_close(lie_qwen_attn_weights **p) {
     if (p && *p) { for (unsigned i=0;i<5;++i) lie_affine4_close(&(*p)->matrix[i]);free(*p);*p=NULL; }
 }
-lie_status lie_qwen_attn_weights_open(const lie_weight_index *idx,const lie_qwen_mlx_config *c,uint32_t layer,lie_qwen_attn_weights **out,lie_error *e) {
-    if (!idx || !c || !out || *out || layer>=c->layers || layer>=LIE_QWEN_MLX_LAYERS || c->layer_types[layer]!=LIE_QWEN_ATTENTION ||
+lie_status lie_qwen_attn_weights_open_named(const lie_weight_index *idx,const lie_qwen_mlx_config *c,const char *stem,lie_qwen_attn_weights **out,lie_error *e) {
+    if (!idx || !c || !out || *out || !stem || !*stem || strlen(stem)>LIE_WEIGHT_NAME_LIMIT-40 ||
         !c->hidden || c->hidden>1048576 || c->hidden%32 || c->heads!=24 || c->kv_heads!=2 || c->head_dim!=256 || c->index_heads!=4 ||
         c->index_kv_heads!=1 || c->index_dim!=128 || c->index_budget!=2048 || c->index_ratio!=4 || c->rotary_dim!=64 ||
         !isfinite(c->rope_theta) || c->rope_theta<1 || c->rope_theta>1e12 || c->bits!=4 || c->group_size!=32)
@@ -31,7 +31,7 @@ lie_status lie_qwen_attn_weights_open(const lie_weight_index *idx,const lie_qwen
     w->index=idx;w->theta=c->rope_theta;const char *matrices[]={"q_proj","k_proj","v_proj","indexer.index_qk_proj","o_proj"};
     const uint32_t rows[]={12288,512,512,640,c->hidden};lie_status s=LIE_OK;
     for (unsigned i=0;i<5;++i) {
-        char name[160];snprintf(name,sizeof(name),"language_model.model.layers.%u.self_attn.%s",layer,matrices[i]);
+        char name[LIE_WEIGHT_NAME_LIMIT+1];snprintf(name,sizeof(name),"%s.%s",stem,matrices[i]);
         s=lie_weight_index_affine4(idx,name,&w->matrix[i],e);if (s!=LIE_OK) goto error;
         if (lie_affine4_rows(w->matrix[i])!=rows[i] || lie_affine4_columns(w->matrix[i])!=(i==4?6144:c->hidden)) {
             s=fail(e,LIE_INVALID,"Qwen attention matrix shape differs from configuration");goto error;
@@ -39,7 +39,7 @@ lie_status lie_qwen_attn_weights_open(const lie_weight_index *idx,const lie_qwen
     }
     const char *parameters[]={"q_norm.weight","k_norm.weight","indexer.q_layernorm.weight","indexer.k_layernorm.weight"};
     for (unsigned i=0;i<4;++i) {
-        char name[160];snprintf(name,sizeof(name),"language_model.model.layers.%u.self_attn.%s",layer,parameters[i]);
+        char name[LIE_WEIGHT_NAME_LIMIT+1];snprintf(name,sizeof(name),"%s.%s",stem,parameters[i]);
         w->parameter[i]=lie_weight_index_find(idx,name);const lie_weight_info *p=lie_weight_index_at(idx,w->parameter[i]);
         if (!p || p->dtype!=LIE_WEIGHT_BF16 || p->rank!=1 || p->shape[0]!=(i<2?256:128)) { s=fail(e,LIE_INVALID,"Expected Qwen BF16 attention norm vector");goto error; }
         w->layout.payload_bytes+=p->bytes;
@@ -53,6 +53,12 @@ lie_status lie_qwen_attn_weights_open(const lie_weight_index *idx,const lie_qwen
     w->layout.k_offset=1024;w->layout.iq_offset=2048;w->layout.ik_offset=2560;w->layout.inv_offset=3072;w->layout.parameter_bytes=3200;
     *out=w;return LIE_OK;
 error:lie_qwen_attn_weights_close(&w);return s;
+}
+lie_status lie_qwen_attn_weights_open(const lie_weight_index *idx,const lie_qwen_mlx_config *c,uint32_t layer,lie_qwen_attn_weights **out,lie_error *e) {
+    if (!c || layer>=c->layers || layer>=LIE_QWEN_MLX_LAYERS || c->layer_types[layer]!=LIE_QWEN_ATTENTION)
+        return fail(e,LIE_INVALID,"Unsupported Qwen attention layer");
+    char stem[160];snprintf(stem,sizeof(stem),"language_model.model.layers.%u.self_attn",layer);
+    return lie_qwen_attn_weights_open_named(idx,c,stem,out,e);
 }
 lie_status lie_qwen_attn_weights_layout(const lie_qwen_attn_weights *w,lie_qwen_attn_weight_layout *out,lie_error *e) {
     if (!w || !out) return fail(e,LIE_INVALID,"Invalid attention weight layout request");

@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The C17 catalogue/loading owner now includes configured TensorFold MLX MTP:
+both FCs/norms, attention, MoE, HC branches and final mixer. Bench loading and
+budgets include the final MTP group by default. Four focused HOST byte/lifetime
+tests pass under ASan/UBSan/LeakSanitizer and the client object compiles. Reduced
+draft head, CUDA MTP forward and original warm/cut remain open; this increment
+changes no reported GPU rates. [Loading receipt](docs/benchmarks/2026-10-06/mtp-weights/verification.json).
+
 `synapse-lie-bench --gdn-flow collective` now selects a shared C17 model
 executor over the original buffer/GDN/State group. It composes collective
 decode, segmented prefill, joined MoE, sparse PLE read-ahead, dynamic caches

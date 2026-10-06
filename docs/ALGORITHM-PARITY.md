@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Configured MTP weights now bind/load by default in C17. Four focused HOST tests
+pass under ASan/UBSan/LeakSanitizer and the actual client object compiles. FC
+checkpoint bytes are preserved, full-stream norms follow verified SCALE/DELTA
+and main groups remain unchanged. This resolves original startup's missing
+weight dependency. Reduced draft head, numerical forward, warm/cut, prefix and
+pressure integration remain open. No new GPU rates follow.
+[Loading receipt](benchmarks/2026-10-06/mtp-weights/verification.json).
+
 Source `a0dd250a` now passes actual CUDA C1 8K/256 with all greedy IDs matching
 the retained original. Raw prefill/decode is 2,315.07/31.05 token/s, improving
 decode 37.73% versus the preceding native observation. One first trial and

@@ -1,10 +1,21 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Shared C17 Qwen weight catalogue and CUDA loading owner
 
 `lie_qwen_model_weights` owns the complete text-backbone catalogue: independent
 embedding/head, final HC mixer, both HCs and GDN/attention plus MoE for every
 decoder layer, and each configured PLE branch. Binding reads no tensor payload.
 It borrows the pinned index, copies model configuration and owns its component
-bindings. MTP and vision weights remain separate pending work.
+bindings. Configured one-layer affine4 MTP now binds the complete original MLX
+module by default: two FCs and BF16-to-F32 norms, attention, both inject HCs,
+routed/shared MoE and final non-inject mixer. Missing configured tensors refuse.
+Reduced draft head and numerical MTP forward remain open; vision is separate.
+
+Four focused HOST catalogue/byte/lifetime controls pass with ASan/UBSan/
+LeakSanitizer, and the actual client object compiles. The queue fixture models
+shared-gate expansion followed by upload in FIFO order; production adds no
+extra drain. Seven MTP failure/retirement controls qualify partial publication,
+pins and checked close. No new remote SDK/GPU/model/performance result follows.
+[Commands and receipt](benchmarks/2026-10-06/mtp-weights/verification.json).
 
 Verification reads the bounded normalization vectors and shipped PLE constants;
 only complete success publishes a usable norm convention. Failure revokes it.
@@ -16,7 +27,9 @@ Each group has an overflow-checked plan for source payload, packed arena,
 peak host staging and extra temporary device storage. Arena accounting includes
 16-byte alignment between objects. Group 0 holds global weights; groups 1 through
 `layers` hold decoder layers; subsequent groups hold PLE by ordinal. The total
-declared table extent and hash constants are reported separately. PLE table rows
+declared table extent and hash constants are reported separately. A final group
+owns configured MTP; earlier main group IDs/plans are unchanged. The additive
+`lie_qwen_model_weights_groups` returns the actual count. PLE table rows
 remain on disk and are read through the previously qualified sparse gather.
 
 `lie_cuda_qwen_weights` is a C17 loading owner with one private nondefault
@@ -39,8 +52,9 @@ Graphs borrow pointers and do not own allocations. Pin bookkeeping creates no
 device completion guarantee on its own; the consuming owner must enforce
 the completion contract. The [shared session](CUDA-QWEN-SESSION.md) does so for
 its graph/I/O/readback consumers. Partial residency supports preparation and bounded
-qualification; `ready` means all text-backbone groups are resident, not that a
-complete model executor, tokenizer, MTP or vision is available.
+qualification; `ready` means all configured groups are resident, including MTP.
+This loading flag does not qualify a complete executor, tokenizer, MTP execution
+or vision.
 
 Budget, already-loaded, invalid-group and pinned-user refusals happen before
 source access or allocation. Source/CUDA failures poison the store and prevent

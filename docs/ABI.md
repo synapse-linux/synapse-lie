@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Additive MTP weight APIs preserve existing public layouts and group IDs.
+`lie_qwen_model_weights_groups` includes the final configured MTP group and
+`lie_qwen_model_weights_mtp` borrows its host binding. Device getter
+`lie_cuda_qwen_weights_mtp` requires a pin, creator thread/device and whole-group
+readiness. Store READY now includes configured MTP. These loading contracts add
+no MTP executor capability, acceptance or warm/cut support.
+[HOST qualification](benchmarks/2026-10-06/mtp-weights/verification.json).
+
 CUDA sampling ABI1/layouts remain unchanged; its workspace plan now includes
 eight-byte tail alignment in scratch extent. Numerical tile layout is unchanged.
 All allocator/budget/retirement consumers use the returned extent. HOST controls
@@ -682,8 +690,9 @@ opaque host/device ownership handles, explicit group budgets, typed immutable
 loans and consumer pins. Loading publishes whole completed groups; failures
 poison the store and retain resources for drained retirement. Pins require
 caller-proven completion and add no asynchronous executor/provider capability.
-The catalogue/index must outlive all device users. MTP/vision are not included
-in the text-backbone resident-ready flag.
+The catalogue/index must outlive all device users. Current READY includes
+configured MTP weights; vision remains separate. Loading readiness does not
+establish MTP or model-forward readiness.
 
 The additive [PLE ABI 1](CUDA-PLE.md) validates 27 canonical device spans,
 separate key/value projections and explicit producer-sum aliases. C17 submits

@@ -14,6 +14,9 @@ typedef struct {
 /* Metadata-only, whole-layer binding: owns five affine views, borrows the
  * index; close first. Fixed Q24/KV2/D256/indexQ4/K1/D128/rotary64 geometry. */
 lie_status lie_qwen_attn_weights_open(const lie_weight_index *,const lie_qwen_mlx_config *,uint32_t layer,lie_qwen_attn_weights **,lie_error *);
+/* Explicit attention stem for the original MTP layer or another named layer.
+ * The same geometry/shape/byte guards apply; no index or payload is copied. */
+lie_status lie_qwen_attn_weights_open_named(const lie_weight_index *,const lie_qwen_mlx_config *,const char *stem,lie_qwen_attn_weights **,lie_error *);
 void lie_qwen_attn_weights_close(lie_qwen_attn_weights **);
 lie_status lie_qwen_attn_weights_layout(const lie_qwen_attn_weights *,lie_qwen_attn_weight_layout *,lie_error *);
 /* Loading owner only: raw MLX bytes, no requantization. input=0 stacks

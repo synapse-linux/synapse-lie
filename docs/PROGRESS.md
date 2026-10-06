@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original MTP module bound and loaded in C17 — 2026-10-06
+
+The catalogue previously excluded `language_model.mtp.*`, blocking original
+synthetic MTP warm/cut even for measured AR requests. Configured one-layer MLX
+affine4 MTP now binds by default: two FCs, embedding/full-stream norms, attention,
+both inject HCs, routed/shared MoE and final non-inject mixer. Missing configured
+tensors refuse. Existing main group IDs/plans remain unchanged. Bench planning
+and loading use the actual group count; shared/private loading owners retain
+existing budget, pin, poison, drain and retirement contracts.
+
+Four focused HOST byte/ownership controls pass under ASan/UBSan/LeakSanitizer.
+The runtime fixture now permits two FIFO operations, covering shared-gate
+expansion followed by mixer upload without adding a production wait. Seven MTP
+failure/retirement controls supplement existing tests. The client compiles with
+warnings as errors after removing one unused local; failures remain preserved.
+No CPU model forward, remote SDK build, GPU MTP or new performance qualification
+is claimed. Reduced draft head, numerical forward, warm/cut, prefix and waiting
+pressure integration remain open. [Source/commands/limits](benchmarks/2026-10-06/mtp-weights/verification.json).
+
 **Measured progress during the one-to-one conversion:** restoring original
 admission, reset and scheduling is accompanied by improved native rates on .158:
 

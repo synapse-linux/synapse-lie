@@ -1,5 +1,14 @@
 # Provenance and dependency boundaries
 
+The first-party MIT C17 MTP catalogue/loading composition translates frozen
+TensorFold `qwen4_exp/cuda/weights.py` MTPW names and norm convention at pin
+17c73e189f5e6a5304cda7ea37f086f9c49b4788. It composes existing attributed
+affine4/HC/attention/MoE bindings without requantization or numerical changes.
+Original MIT notices remain intact. Four focused HOST byte/lifetime controls
+and client object compilation qualify loading only; reduced draft head,
+numerical MTP, warm/cut and fresh CUDA/performance acceptance remain open.
+[Receipt](../docs/benchmarks/2026-10-06/mtp-weights/verification.json).
+
 The first-party MIT shared C17 forecast policy translates unchanged original
 MultiDecoder `_read_ahead` selection/width. Collective `begin_prefetched` retains
 original decode-gather/forecast/prompt-gather order. Frozen original source and

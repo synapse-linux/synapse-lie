@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+CUDA bench plans add `weight_groups` and `mtp_weight_groups` (zero or one).
+These count loading groups; resident/loading peaks/staging/accounted budgets
+include configured MTP. They count neither draft execution nor acceptance.
+Loader `source_bytes` remains cumulative successful payload, including reloads;
+READY includes configured MTP. HOST results add no PP/TG measurement and leave
+previous GPU evidence bound to its original sources.
+[Loading receipt](benchmarks/2026-10-06/mtp-weights/verification.json).
+
 Source `3f242791` completes native and fresh unchanged-original C2 controls
 at 8K input/256 output per request, matching 512/512 greedy IDs. Common-interval
 aggregate decode is 50.19448/49.29479 token/s (**+1.83% observed**). Define
