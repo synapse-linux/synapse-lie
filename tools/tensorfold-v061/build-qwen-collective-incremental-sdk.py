@@ -10,7 +10,8 @@ import subprocess
 
 REPLACEMENTS = {'lie_cuda_qwen_collective': [
     'src/cuda_qwen_collective.c', 'src/cuda_qwen_collective_forward.c',
-    'src/cuda_qwen_collective_policy.c']}
+    'src/cuda_qwen_collective_policy.c'],
+    'lie_cuda_sampling_contract': ['src/cuda_sampling_contract.c']}
 ADDITIONS = {'lie_cache_policy': ['src/cache_policy.c'],
              'lie_memory_gate': ['src/memory_gate.c'],
              'lie_prompt_policy': ['src/prompt_policy.c']}
@@ -149,8 +150,8 @@ def build(source, sdk, old_source, artifacts_path, output):
     current = {p.name: digest(p) for p in output.iterdir()
                if p.is_file() and (p.suffix == '.a' or p.name == 'synapse-lie-bench')}
     changed = sorted(n for n, h in baseline.items() if current[n] != h)
-    assert changed == ['liblie_cuda_qwen_collective.a'], 'Unexpected changed qualified archive'
-    assert len(compiled) == 7, 'Unexpected C17 compilation inventory'
+    assert changed == ['liblie_cuda_qwen_collective.a', 'liblie_cuda_sampling_contract.a'], 'Unexpected changed qualified archive'
+    assert len(compiled) == 8, 'Unexpected C17 compilation inventory'
     summary = {'exit_code': 0, 'compiled': compiled, 'compiled_c17_units': len(compiled),
                'numerical_units_recompiled': 0, 'changed_archives': changed,
                'added_archives': sorted('lib'+target+'.a' for target in ADDITIONS),

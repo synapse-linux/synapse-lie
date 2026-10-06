@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+CUDA sampling ABI1/layouts remain unchanged; its workspace plan now includes
+eight-byte tail alignment in scratch extent. Numerical tile layout is unchanged.
+All allocator/budget/retirement consumers use the returned extent. HOST controls
+validate packed C1..C16 workspaces; the actual preceding C2 exit3 is retained and
+the corrected source needs SDK/model qualification.
+
 Additive `lie_prompt_policy_forecast` and collective `prompt_forecast`/
 `begin_prefetched` preserve ABI2 and layouts. The pure C17 policy forecasts
 selected unfinished prompts at full configured width. IDLE forecast uses core

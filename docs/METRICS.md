@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The real `305bdfa1` C2 attempt exits3 at second-request sampler alignment.
+Failed/partial trials are excluded from throughput acceptance. It emits4/0
+tokens, despite run submission counters being zero: those legacy failure
+counters are populated only after successful loop completion and cannot prove
+absence of GPU work. Raw failure evidence remains intact. Shared workspace
+planning now includes required tail padding consistently in allocation/budget/
+retirement; corrected C2 qualification remains pending.
+
 Current collective plan/run records add
 `prefetch_schedule=original-selected-prompt`; reports reject plan/run and
 resident-trial drift. Forecasting is selected-only and uses full configured

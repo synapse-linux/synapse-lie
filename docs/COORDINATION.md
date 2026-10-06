@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Read-ahead SDK/C2 failure closure and alignment HOST fix — 2026-10-06
+
+Dedicated .158 `305bdfa1` SDK exits0; its C2 model attempt exits3 on the second
+sampler's misaligned workspace. Same-job collection preserves failure evidence,
+with supervisors1529106 (SDK) and1529830 (model) and recorded children gone,
+containers removed, original lease66306/35395086 free, GPU clients absent and
+stopped reference/configuration preserved. No observation timeout caused a retry.
+The shared sampling alignment fix is local HOST-only; no current remote job/
+lease/waiter/reservation/standing admission remains. Its next eight-C17 SDK and
+model plan requires fresh original lease/global/reference/host/thermal checks.
+.157/.161/DS4 are unused; peer root .161 AR r34 reports remain separate scope.
+
 ## Sampling/scheduling C1 closure and read-ahead HOST increment — 2026-10-06
 
 Source `a0dd250a` SDK and model arms completed0 on dedicated .158 under separate

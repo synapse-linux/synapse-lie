@@ -30,8 +30,14 @@ functions can differ near a decision boundary; measured token equality does
 not establish universal floating-point identity or equality with upstream
 `torch.topk` truncation for large boundary ties.
 
-Fixed scratch at vocabulary248320 is125388 bytes, rounded to125392 in the
-session allocation, plus an eight-byte device result. Planning includes this
+Numerical tile payload at vocabulary248320 is125388 bytes. Shared planning
+now returns the padded125392-byte extent, plus an eight-byte result, so packed
+requests retain an eight-byte-aligned125400-byte stride. This fixes the actual
+C2 collective refusal at the second sampler; numerical tile offsets/kernels
+and ABI layouts remain unchanged. Packed C1..C16 metadata and benchmark budget/
+lifetime tests pass Debug and ASan/UBSan/LeakSanitizer. The original failed C2
+run (exit3) is retained; corrected SDK/model qualification is still required.
+Planning includes this
 storage, pinned result and owner metadata before allocation. No thread, forward,
 allocation or synchronization is added inside the normal enqueue path. Loans
 remain live until stream/I/O retirement and explicit window resolution.

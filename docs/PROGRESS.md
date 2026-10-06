@@ -17,6 +17,26 @@ remain open; the later read-ahead change is outside these GPU timings.
 [Recorded values and source scope](benchmarks/2026-10-06/collective-sampling-gpu/comparison.json),
 [observational graph](benchmarks/2026-10-06/collective-sampling-gpu/observations.svg).
 
+## C2 exposed sampling workspace alignment; shared fix qualified on HOST — 2026-10-06
+
+The `305bdfa1` read-ahead SDK builds successfully (seven C17 units, zero
+numerical recompiles). Its real C2 run exits3 at the second request's CUDA
+sampler: vocabulary248320 has243 tiles, giving125388 scratch bytes and an
+eight-byte result; the old125396-byte per-request stride misaligns the second
+scratch by four bytes. The first request emits four tokens; the second emits
+none. Failure evidence and exits are retained. No C2 throughput is accepted.
+
+Shared C17 sampling planning now rounds scratch to125392, yielding a125400-byte
+aligned stride. All client allocation/accounting/retirement consumers use the
+same plan. Numerical tile offsets, kernels, sampling rule and ABI layouts are
+unchanged; the alignment guard remains strict. Packed C1..C16 spans and focused
+benchmark lifetime/budget controls pass Debug and ASan/UBSan/LeakSanitizer.
+The incremental builder now rebuilds this additional C17 contract consumer:
+eight C17 units, still no numerical CUDA recompile. This fix is HOST-only until
+its new SDK/model check. Both preceding SDK/model jobs are terminal, processes
+gone, containers removed, original lease released, GPU clients absent and
+reference stopped/configuration unchanged. [Failure and HOST source receipt](benchmarks/2026-10-06/collective-sampling-alignment/verification.json).
+
 ## Original selected-prompt read-ahead moved into core — 2026-10-06
 
 The model/platform-neutral C17 policy now forecasts only selected unfinished

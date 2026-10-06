@@ -44,7 +44,11 @@ stochastic position-keyed sampling and full state/logits remain unqualified.
 Current source additionally moves selected-only read-ahead forecasts into the
 shared core and preserves original mixed I/O submission order. Sixteen forecasts
 match unchanged original bodies; focused owner/sanitizer/client checks and 25
-report cases pass. This later change awaits its own SDK/model result.
+report cases pass. Its SDK passes, but its C2 run exposes a misaligned second
+sampling workspace and exits3. Shared planning now supplies the required tail
+padding; packed C1..C16 and benchmark lifetime/budget controls pass Debug/
+sanitizers. The corrected source still needs its own SDK/model check; no C2
+throughput is accepted. Existing C1 observations retain their original source.
 [Current progress and receipts](docs/PROGRESS.md).
 
 The entries below describe historical component checkpoints.
