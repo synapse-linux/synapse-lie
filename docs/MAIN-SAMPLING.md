@@ -1,0 +1,64 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Original main sampling control and nucleus HOST rule
+
+`sampling_groups.h` ABI1 and `nucleus.h` ABI1 translate frozen TensorFold
+17c73e189f5e6a5304cda7ea37f086f9c49b4788 `cuda.sampling.sample_streams` grouping
+and `_draw`. They are shared C17 contracts, independent of model, platform,
+HTTP and client. Neither calls a Python/Torch production runtime.
+
+## Original grouping order
+
+Nucleus streams (positive temperature, top_k=0) appear first in original stream
+order. Remaining groups use first insertion by candidate count: 0 greedy,
+min(vocabulary,top_k+8) otherwise. Member order, source boundaries and per-group
+packed offsets preserve concatenation and per-stream positions/settings.
+A sole member borrows its original slice; multiple members require the original
+separate BF16 cat. All groups launch before any group's readback. Greedy uses
+BF16 argmax, top-k uses F32 unsorted selection, full-width uses F32 values with
+implicit IDs. The planner copies metadata, allocates nothing and preserves
+outputs on bad geometry/configuration/alignment/alias refusal. This is a plan;
+the actual main GPU producer has not yet selected it.
+
+## Original fixed-point nucleus draw
+
+The HOST consumer accepts completed GPU-produced scaled F64 values and I64
+ID/mass/shard-sum/width planes. Both original contiguous F64 values and strided
+I64 packed views are supported without an additional HOST unpack copy.
+Stable lexsort preserves descending values, ascending physical IDs and first
+equal-key precedence. The top_p need is computed exactly as
+`ceil(Fraction(binary64 top_p)*I64 total)`, using C17 two-word integer arithmetic;
+it never uses a floating multiply as a shortcut. Per-rank coverage retains the
+original strict last-value tie rule and min_p threshold.
+
+An uncovered row requests the original entire-stream whole-shard fallback,
+leaving every output pick unchanged. Covered rows use the original absolute-
+position/physical-ID keyed Gumbel score and fixed-point mass share. The original
+uniform1/-inf mask NaN score follows first-NaN argmax precedence. Invalid
+packets return their actual error without publishing picks or readiness.
+Admission budgets one stable sort workspace and staged outputs;
+draw creates no allocation, RNG advancement, worker, device operation, event,
+wait or State/output publication. The owner is serialized and HOST-only;
+caller must first retire the real GPU readbacks. No CPU neural forward exists.
+
+## Qualified boundary and remaining producer
+
+Eleven focused Debug and ASan/UBSan/LeakSanitizer suites pass outside ptrace.
+Unchanged original methods match 253 explicit packet frames, 57 whole-stream
+fallbacks, 392 token/probability bit pairs, 600 exact rational cutoffs and 24 stream
+group traces, including all-launch-before-read order. 240 cutoffs differ from
+a floating multiply/ceil shortcut. Controls include actual 1024 shortlists/full
+fallback, cross-rank ties, padding, strided loans, budget/allocation refusal,
+atomic outputs and rounding-mode/payload errors. All command exits are0.
+[Source-bound receipt](benchmarks/2026-10-07/main-sampling/verification.json).
+
+This qualifies HOST sampling/control only. The original main GPU producer
+still needs BF16 greedy argmax, BF16 concat/F32 unsorted top-k or full-row
+readback, and nucleus BF16->F32->F64 scaling, F64 maxima/exp/floor, I64 mass
+sums, sorted F64 top-k, original padded shares/readback and whole-shard retry.
+The existing F32 draft packet producer does not implement that nucleus branch.
+Main request sampling reconfiguration, grammar/probabilities/emission/done,
+collective verification selection and original warm/cut/prefix/pressure remain
+open. Bench stays AR and does not select these new main samplers. Fresh coherent
+SDK/vendor and integrated State/logit/token/stochastic/mixed/long/fault GPU
+checks, then matched repeated performance, remain required. Whole algorithm
+or performance parity is not accepted by this increment.

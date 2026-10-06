@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Standalone `nucleus.h` ABI1 owns only budgeted HOST stable-sort/output storage;
+completed F64/I64 packet loans support original contiguous/packed strides.
+ready0 requests whole-stream fallback without changing picks. Errors preserve
+both outputs; ready1 publishes the cohort atomically. No device/completion or
+State owner is created. `sampling_groups.h` ABI1 copies original grouping/
+source/packed-offset metadata with atomic refusal. Existing sampling and
+collective public layouts are unchanged. New library units must be included in
+a coherent rebuild when selecting the main GPU producer; no MTP executor
+capability follows from these standalone contracts.
+[Exact main sampling scope](MAIN-SAMPLING.md).
+
 `draft_accept.h` ABI1 exposes model/platform/client-independent planned HOST
 tree acceptance, with disjoint caller dictionary/path loans and atomic refusal.
 Additive collective `verify`/`verified_get` preserve options/status/phase layouts

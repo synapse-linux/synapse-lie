@@ -1,5 +1,14 @@
 # Provenance and dependency boundaries
 
+MIT C17 `nucleus.c`/`sampling_groups.c` translate frozen TensorFold
+17c73e189f5e6a5304cda7ea37f086f9c49b4788 `cuda.sampling._draw` and
+`sample_streams` control. TensorFold's MIT notice remains in TensorFold-LICENSE
+and the source capsule. Exact binary64 Fraction cutoff uses first-party C17
+integer arithmetic; original physical-ID keyed draws use the existing C
+sampling core. Unchanged original AST methods run only over explicit completed
+HOST packets/inert tensor metadata, not CPU neural forward or GPU arithmetic.
+[Qualified boundary](../docs/MAIN-SAMPLING.md).
+
 MIT C17 `draft_accept.c` and collective verification translate frozen
 TensorFold17c73e189f5e6a5304cda7ea37f086f9c49b4788 `cuda.streams.accept`,
 `gdn_multi.keep`, `MultiDecoder.round` and `forward.commit(states=False)`.

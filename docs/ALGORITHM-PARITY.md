@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Original main `sample_streams` grouping and fixed-point nucleus `_draw` now
+have shared C17 contracts. Debug11/sanitizer11 pass; 253 HOST packets, 392
+token/probability bit pairs, 600 exact rational cutoffs and 24 original grouping
+traces match. No GPU producer or collective/request selection is qualified:
+main BF16/F32/F64/I64 numerical/readback flow still needs implementation and
+fresh GPU acceptance before the wider warm/cut/prefix/pressure and performance
+gates. [Current main sampling boundary](MAIN-SAMPLING.md).
+
 Main speculative prefix verification and actual partial State commit now
 have a C17 binding: completed sampled metadata feeds original acceptance,
 GDN counts, PLE history/shift and positions. Debug10/sanitizer10 pass; 1,800
@@ -111,6 +119,7 @@ greedy output matches qualify those recorded executions, not every original
 branch. Three substantial functional groups remain:
 
 1. Complete main GPU sampling and request/output speculative integration,
+   using the HOST-qualified grouping/nucleus contracts above;
    following the HOST-qualified verification/partial acceptance above; sampling
    reconfiguration, copy-index/single-engine draft branches and original
    constructor synthetic warmup, partial cut and retirement/reset sequence.

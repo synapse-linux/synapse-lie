@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original main grouping and nucleus HOST sampling — 2026-10-07
+
+Shared C17 metadata preserves original nucleus-first stream order, first-
+insertion candidate groups, BF16 cat boundaries and launch-all-before-read.
+The nucleus consumer preserves stable value/physical-ID lexsort, exact
+Fraction-derived top_p cutoff, strict per-rank coverage, entire-stream fallback,
+min_p, absolute-position keyed draws and fixed-point probability shares.
+Storage is admission-owned; no inference allocation, worker/event/wait or
+accepted State publication is added. Existing public sampling ABI is unchanged.
+
+Debug11 and ASan/UBSan/LeakSanitizer11 pass outside ptrace. Unchanged original
+methods match 253 packets, 57 fallbacks, 392 token/probability bits, 600 rational
+cutoffs and 24 grouping traces. 240 cutoff cases disprove a floating multiply
+shortcut. Command exits 0. This is HOST metadata/consumer qualification only:
+main BF16/F32/F64/I64 GPU production, request/output integration and full
+State/logit/performance checks remain open; bench stays AR. Original warm/
+cut/prefix/pressure branches remain. [Contract and receipt](MAIN-SAMPLING.md).
+
 ## Original main verification and partial State acceptance — 2026-10-06
 
 Generic C17 `draft_accept` preserves original first-child/EOS/root/room

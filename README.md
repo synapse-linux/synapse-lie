@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Original main-stream grouping and fixed-point nucleus HOST sampling now have
+shared C17 contracts. Eleven Debug/sanitizer suites pass; 253 original packets,
+392 exact picks/probabilities, 600 rational cutoffs and 24 grouping traces match.
+The main GPU producer/request integration and full algorithm/performance
+acceptance remain open; bench stays AR.
+[Current main sampling boundary](docs/MAIN-SAMPLING.md).
+
 Original token verification now selects partial main-State prefixes in the
 shared C17 core, with matching GDN counts, PLE history/shift and positions.
 Verified outputs become available only after the existing checked commit.
