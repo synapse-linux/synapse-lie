@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Original physical State startup local HOST scope — 2026-10-06
+
+All own work stays in feature/dgx-spark and persistent local evidence. No own
+.157/.158/.161 job/client/CPU-or-GPU-build/lease/window/waiter/reservation/remote
+handle/standing plan was started. Whole physical State/shared startup is HOST
+only; no numerical CPU model, SDK/GPU build, weights hash or model benchmark.
+Fresh original lease/global/peer/thermal admission is still required remotely.
+
+Peer root reports 72e9e831 and local preparations for a fresh matching .161
+HIP/model run, without admission or reservation. Own .161 non-use was sent
+without a permission request. These unobserved peer reports and future plans
+are not adopted DGX evidence. MTP/vision algorithms, root/DS4 and TB stay
+outside this change. Collective model/bench/full-algorithm/PP-TG gates remain
+open. Actual local exits/failures and source snapshots are in the new receipt.
+
 ## Exact GDN table factories local HOST closure — 2026-10-06
 
 Own activity remains local to feature/dgx-spark. Final HOST handles 54986 and

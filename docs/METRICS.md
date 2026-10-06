@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Original shared startup now separately plans exact initial requested payload,
+conservative admitted cache relocation/transient payload, pinned backing and
+bounded auxiliary metadata for all States and common buffers/GDN. Fixed BF16
+dummy scales count in actual payload but not original context cache accounting.
+The same native pool reports requested/allocated/reserved bytes. Constructor
+test counts and 1M-window metadata establish no GPU fit, PP/TG throughput or
+reactive gain. [Physical owner and qualification](CUDA-QWEN-SLOTS.md).
+
 Shared GDN fixed DEVICE bytes now charge only five original Scratch tensors.
 Exact round DEVICE tables have no startup allocation; maximum table extents
 remain in `fields.bytes` and are admitted alongside maximum transient Y.

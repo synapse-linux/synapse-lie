@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original shared DeltaNet Scratch and Y factory
 
+The new [original physical startup owner](CUDA-QWEN-SLOTS.md) composes this
+actual GDN/buffer/native allocator owner before creating all original States.
+Its single CONV/double REC/global PLE constructor layout is HOST-qualified.
+Collective graph/bench selection and fresh GPU/full-model/PP-TG remain open;
+the historical remaining-gate statements below apply to this component's
+earlier source checkpoint.
+
 The C17 `lie_cuda_qwen_gdn` owner creates the original five separate empty
 Q/K/V/G/beta tensors for all admitted decode rows and both per-layer replay
 banks. Geometry follows unchanged TensorFold `gdn_multi.Scratch.__init__` at

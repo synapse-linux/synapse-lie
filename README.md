@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Original five-State startup now has a C17 resource owner composing the complete
+shared buffer/GDN group and original single CONV/double REC/global PLE layout.
+Sixty-three focused HOST CTests pass with sanitizers; unchanged original
+constructors match 129,600 tensor descriptors across three retained datasets.
+[Current physical startup contract](docs/CUDA-QWEN-SLOTS.md) still requires
+collective model/bench selection and fresh GPU/full-algorithm/PP-TG acceptance.
+The following component counts/open gates apply to their historical checkpoints.
+
 The shared C17 DeltaNet owner now creates exact original I32/I64 round tables
 and nonblocking pinned uploads, with cached power-of-two/LIFO HOST buffers.
 No Y or table DEVICE allocation occurs at startup. Fifty-four focused HOST

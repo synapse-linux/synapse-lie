@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Original physical State/five-slot startup now composes the actual shared
+buffers/GDN/pool owner in original order. Sixty-three focused HOST CTests and
+129,600 preserved original tensor/order descriptors qualify this resource
+boundary, including single CONV/double REC/global PLE and seven-row per-State
+scratch. Collective graph/bench selection, State commits/growth and full policy,
+original warmup and fresh CUDA/model/matched PP-TG remain required. No full
+algorithm/performance acceptance follows. [Current startup boundary](CUDA-QWEN-SLOTS.md).
+
 The shared GDN owner now follows original Tables/to_device logical allocation
 order and exact payload lengths, with default pinned power-of-two/exact-bin/LIFO
 reuse. Unchanged original methods over integer HOST-array/inert tensor endpoints

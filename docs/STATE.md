@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+The additive original physical State owner uses one CONV allocation, two
+whole REC banks, independent per-linear HOST bank selectors and one global
+PLE tail/I64 EOS history per sequence. Actual base cache families precede
+the tail/always-present MTP scalar, then optional head caches. Every State
+starts with min(window,256) cache rows and depth+1 replay scratch rows. Whole
+group loans and active GDN/core frontiers refuse retirement before mutation.
+Construction submits on the shared queue without a startup wait; it publishes
+no accepted model token. Collective State mutation/growth/model integration
+remain open. [Current physical owner](CUDA-QWEN-SLOTS.md).
+
 Original round-table HOST sources remain pinned through actual numerical
 completion; immutable DEVICE tables remain through acceptance/discard. Actual
 commit completion retires count sources and DEVICE tables before pending-bank

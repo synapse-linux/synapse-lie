@@ -323,7 +323,10 @@ static void pinned_bins(lie_cuda_qwen_gdn *p) {
         assert(lie_cuda_qwen_gdn_hold(p,(lie_cuda_qwen_gdn_view *)tail,NULL)==LIE_INVALID);
     }
 }
-int main(int argc,char **argv) {
+#ifndef LIE_QWEN_GDN_FIXTURE_MAIN
+#define LIE_QWEN_GDN_FIXTURE_MAIN main
+#endif
+int LIE_QWEN_GDN_FIXTURE_MAIN(int argc,char **argv) {
     if(argc==2 && !strcmp(argv[1],"--oracle")) {original_oracle(configuration());return 0;}
     if(argc==2 && !strcmp(argv[1],"--tables-oracle")) {
         lie_qwen_mlx_config c=configuration();lie_cuda_qwen_gdn_options o=gdn_options();

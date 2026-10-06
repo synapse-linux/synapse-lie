@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Additive Qwen-slots ABI1 exposes complete shared startup and original typed
+physical State geometry, actual whole-group tensor loans and checked close.
+Legacy state/graph/session public layouts remain unchanged and separate.
+Planning distinguishes initial payload, maximum admitted cache/transient
+payload, pinned backing and auxiliary metadata. No collective graph/bench
+selection follows from resource construction. [Contract](CUDA-QWEN-SLOTS.md).
+
 The additive GDN table-factory ABI 1 supplies copied acquire/retire operations
 for exact pinned/DEVICE I32/I64/count loans. `cycle_create_factories` requires
 all transient fields genuinely absent; `cycle_factories_plan` reduces private

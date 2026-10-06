@@ -26,9 +26,12 @@ def main():
     parser.add_argument('--buffers', action='store_true', help='Include complete original window tensor geometry and real shared allocator ownership')
     parser.add_argument('--gdn-fields', action='store_true', help='Focus on separate complete GDN field loans and existing dependent owners')
     parser.add_argument('--gdn-factory', action='store_true', help='Qualify original shared Scratch, native exact-row Y factory and dependent owners')
+    parser.add_argument('--slots', action='store_true', help='Add original physical State and complete five-slot startup ownership')
     args = parser.parse_args()
     if (args.gdn_fields or args.gdn_factory) and (args.integration or args.pre_moe or args.buffers or (args.gdn_fields and args.gdn_factory)):
         parser.error('--gdn-fields and --gdn-factory are separate focused campaigns')
+    if args.slots and not args.gdn_factory:
+        parser.error('--slots requires --gdn-factory')
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     tree = ast.parse((ROOT/'tools/run-qwen-multi-graph-host.py').read_text())
@@ -118,6 +121,16 @@ def main():
             'third_party/tensorfold-v061-path/src/tensorfold/cuda/kernels/gdn.cpp']))
         sources += sorted(str(p.relative_to(ROOT)) for p in (ROOT/'third_party/pytorch-9186a08b2c-host-cache').iterdir() if p.is_file())
         sources = sorted(set(sources))
+    if args.slots:
+        sources = sorted(set(sources+[
+            'include/lie/cuda_qwen_slots.h', 'src/cuda_qwen_slots_internal.h', 'src/cuda_qwen_slots_contract.c',
+            'src/cuda_qwen_slots.c', 'tests/test_qwen_slots.c', 'tools/check-qwen-slots-original.py',
+            'README.md', 'docs/PROGRESS.md', 'docs/ABI.md', 'docs/STATE.md', 'docs/METRICS.md',
+            'docs/ALGORITHM-PARITY.md', 'docs/CUDA-QWEN-SLOTS.md', 'docs/CUDA-QWEN-GDN.md',
+            'docs/CUDA-QWEN-STATE.md', 'docs/COORDINATION.md',
+            'tools/check-qwen-buffers-original.py',
+            'third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/ngram.py',
+            'third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/kvcache.py']))
     hashes = {name: hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in sources}
     if args.pre_moe or args.buffers or args.gdn_fields or args.gdn_factory:
         for name in sources:
@@ -158,6 +171,9 @@ def main():
         names += ['gdn-cycle-factory-owner-cpu', 'linear-cycle-factory-owner-cpu',
                   'gdn-tree-contract-cpu', 'qwen-gdn-owner-cpu', 'qwen-gdn-original-cpu',
                   'qwen-buffers-owner-cpu', 'window-shift-contract-cpu', 'gdn-round-original-cpu']
+    if args.slots:
+        targets += ['test-qwen-slots', 'test-cache-storage']
+        names += ['qwen-slots-owner-cpu', 'qwen-slots-original-cpu', 'cache-storage-owner-cpu']
     for name, compiler, kind in configs:
         build = ROOT/'build'/('dynamic-cache-'+name+'-'+output.name)
         if build.exists():
@@ -180,6 +196,9 @@ def main():
                        '--source-root', str(ROOT), '--output', str(output/(name+'-scratch-original'))],
                       ['python3', '-B', str(ROOT/'tools/check-gdn-round-original.py'), '--binary', str(build/'test-qwen-gdn'),
                        '--source-root', str(ROOT), '--output', str(output/(name+'-round-original'))]]
+        if args.slots:
+            calls += [['python3', '-B', str(ROOT/'tools/check-qwen-slots-original.py'), '--binary', str(build/'test-qwen-slots'),
+                       '--source-root', str(ROOT), '--output', str(output/(name+'-slots-original'))]]
         if args.integration:
             calls += [['python3', '-B', str(ROOT/'tools/check-dynamic-admission-original.py'), '--binary',
                        str(build/'test-ple-pipeline'), '--output', str(output/(name+'-original'))],

@@ -1,5 +1,10 @@
 # C17 CUDA text-session state
 
+The additive [original physical State/five-slot owner](CUDA-QWEN-SLOTS.md)
+now provides the actual original single CONV/double REC/global PLE layout and
+complete shared startup. It remains separate from the legacy state/session
+owner described below; the collective graph/bench has not selected it yet.
+
 The [deferred-flow graph candidate](DGX-DEFERRED-FLOW.md) keeps its pending
 MoE metadata/activation loans separate from this owner's committed state. A
 PLE I/O wait retains the graph arena, weight pin and state hold. Cancellation

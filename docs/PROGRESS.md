@@ -1,6 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original physical State/five-slot shared startup; HOST-qualified — 2026-10-06
+
+Actual C17 startup now composes buf/mbuf/pbuf, shared GDN Scratch and every
+State on the existing native pool/queue. State construction preserves single
+contiguous CONV, whole-bank double REC, per-linear empty scratch at seven rows,
+base caches before one global PLE tail/always-present MTP position, and head
+caches after them. EOS history is I64 and initial cache capacity is min(256,
+window). All budgets precede backend work; no startup wait/new stream/worker.
+
+GCC Debug/Clang Release/GCC ASan-UBSan-LSan each pass 21 selected CTests, 63
+executions. Original unchanged constructor/control ASTs preserve 576 States
+and 129,600 exact tensor/order descriptors, including 1M window metadata and
+BF16/INT8/INT4 storage. Actual small two-State ownership exhausts 433 creation/
+297 close failure endpoints per configuration. Preparation exits 2/8 remain
+retained; current source/raw/binary copies are persistent. These are HOST
+resource controls, not numerical CPU/GPU inference or memory-fit evidence.
+[Contract and receipt](CUDA-QWEN-SLOTS.md).
+
+Next: select this complete resource owner in the collective graph/bench, finish
+collective PLE/pending/per-context commit, actual State growth and shared cache/
+prefix/request/output policy, initialize MemoryGate after the full startup,
+reproduce original warmup, then fresh SDK/model and matched uninstrumented PP/TG.
+The main objective remains incomplete. MTP/vision algorithms stay in their forks.
+
 ## Exact original GDN round factories and cached pinned sources; HOST-qualified — 2026-10-06
 
 The actual shared Scratch/buffer-group/native-allocator path now acquires exact
