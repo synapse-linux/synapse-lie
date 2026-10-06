@@ -1,5 +1,31 @@
 # Isolated OpenAI reactive API increment
 
+## Original available/live memory selected in bench; HOST-qualified — 2026-10-06
+
+The shared C17 capacity component and bounded Linux/CUDA adapters reproduce
+MemAvailable versus discrete free selection, source reserve floor/binary64
+rounding, explicit override and available+globalreserved-allocated. The
+original-profile bench selects the available query in its conservative
+startup guard and emits current-owned-arena live observations after all
+current request slots, before generation timing. Memory observation adds no
+GPU allocation/drain/event or inference worker. Whole-cohort policy selection
+is still open; the present client advances separate executors, not the
+original mixed round.
+
+All 19 HOST CTests pass GCC Debug, Clang Release and GCC ASan/UBSan/LSan:
+57 executions with leak detection enabled. 640 preserved original capacity/
+torch_live comparisons per mode give 1,920 records, with 194 invalid-option and
+eight representational refusals/mode. Four actual original capacity bodies
+and torch_live remain unchanged. The earlier 1/2/3 preparation campaigns stay
+separate; a 10,000-value integer-division audit exposed 2,486 cast-first rounding
+differences and retains that exact earlier source. Existing 72 original cache
+and three admission comparisons also pass. Linux file faults, live query
+failures without allocator poison, wrong owner/device, retained idle blocks
+and all-slots-before-probe ordering qualify on HOST. Local handles
+84280/91350/27972/24921/43139/1908 all retire and return 0.
+[Contract and remaining gates](MEMORY-LIVE.md), [HOST receipt](benchmarks/2026-10-06/read-ahead/memory-live-host-qualified.json).
+No remote job/build/GPU/model/lease or matched timing run occurred.
+
 ## Global native CUDA pool/queue selected in original bench; HOST-qualified — 2026-10-06
 
 Additive model/platform resource owner `lie_cuda_memory` now supplies one

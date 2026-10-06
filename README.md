@@ -1,5 +1,13 @@
 # synapse-lie — Local Inference Engine
 
+Original-profile CUDA memory observation now follows integrated MemAvailable/
+discrete CUDA availability, source reserve rounding and global idle-pool
+accounting. The bench observes live bytes after all current slots are ready.
+57 HOST CTest executions and 1,920 preserved unchanged-original byte-policy
+comparisons pass, including ASan/UBSan/LSan. Collective round/buffer ownership
+and fresh GPU/full-algorithm/PP/TG acceptance remain open.
+[Available/live memory and qualification scope](docs/MEMORY-LIVE.md).
+
 Original-profile CUDA bench weights, graphs, state/cache, pending scratch and
 sampling now share one C17 native allocator and ordered compute queue. 48 HOST
 CTest executions pass in Debug/Release/ASan/UBSan/LSan, including real owner

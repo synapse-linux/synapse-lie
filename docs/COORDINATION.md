@@ -1,5 +1,19 @@
 # DS4 / synapse-lie coordination
 
+## Original available/live memory local HOST closure — 2026-10-06
+
+The C17 capacity/live component and Linux/CUDA observers are selected in
+bench startup/current-owned-arena diagnostics. 57 local CTests and 1,920
+preserved unchanged-original capacity/live records pass Debug/Release/
+ASan/UBSan/LSan with leak detection enabled. Existing 72 cache/three admission
+controls also pass. Local handles 84280/91350/27972/24921/43139/1908 are reaped 0;
+no remote job/client/CPU/GPU/build/lease/waiter/reservation occurred on
+.158/.157/.161. Fresh own-scope non-use was communicated directly to the main
+coordinator. No root/MTP/vision/DS4/TB source/service/artifact was modified.
+Full collective round/policy/buffer and fresh SDK/model/PP-TG gates remain
+open; a future .158 operation needs fresh original lease/global/peer/thermal
+admission. [Contract](MEMORY-LIVE.md), [HOST receipt](benchmarks/2026-10-06/read-ahead/memory-live-host-qualified.json).
+
 ## Shared CUDA memory local HOST closure — 2026-10-06
 
 Current dgx-spark source selects one native pool/ordered queue across the

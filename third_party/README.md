@@ -1,5 +1,14 @@
 # Provenance and dependency boundaries
 
+The C17 available/live memory policy and Linux/CUDA adapters independently
+reproduce official TensorFold capacity and torch_live arithmetic. Four actual
+capacity method bodies and the actual MemoryGate module execute unchanged
+only in HOST fixtures; original pins/licenses/notices remain unchanged. 57
+focused CTests and 1,920 preserved original capacity/live records pass, with
+bounded Linux/parser/query fault controls. Production introduces no Torch/
+Python model runtime or numerical CUDA changes. Whole-cohort, fresh GPU/full
+algorithm and performance qualification remain open. [Scope](../docs/MEMORY-LIVE.md).
+
 The shared CUDA queue/allocator owner and additive resource constructors are
 first-party MIT C17. The underlying default native allocator algorithm remains
 attributed to the recorded PyTorch9186a08b2c source/license; no Torch dependency

@@ -110,10 +110,12 @@ real State buffers, CUDA allocator or memory fit. The first completed HOST
 campaign is retained separately with its frozen source snapshot; it is not
 substituted for the newer fault-qualified source.
 
-The original-profile bench now selects a [global native allocator and ordered
+The original-profile bench now selects [source available/live observation](MEMORY-LIVE.md)
+and a [global native allocator and ordered
 queue](CUDA-MEMORY.md) for weights, graphs, state/cache, pending scratch and
 sampling, with separately qualified HOST ownership controls. Actual policy
-selection still requires global live-memory observation, initial room after
+selection still requires attaching global live-memory observation to the
+collective round owner, initial room after
 every original buffer/slot, model prefix and request callbacks, retired cohort
 integration and output clipping selection. Original shared35/7/2083
 buffers, bank counts/transfers, five-slot scheduling/converged batching and

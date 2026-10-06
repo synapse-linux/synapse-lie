@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Shared C17 memory admission gate
 
+The newer [original capacity/live memory observation](MEMORY-LIVE.md) supplies
+integrated MemAvailable/discrete availability plus shared idle pool bytes.
+It is selected for bench startup/diagnostics and HOST-qualified. Attaching it
+to the original collective round and initial buffer/slot room remains open.
+
 `lie_memory_gate` is a model/platform-neutral core component, linked publicly
 through `lie_core`. It owns the original admission arithmetic and counters;
 it does not own allocations or slots. HTTP and client adapters are not part

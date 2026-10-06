@@ -11,6 +11,7 @@ enum { GET=1,HEAP,PIN,GCREATE,SCREATE,BORROW,CCREATE,ALLOC,BEGIN,GBEGIN,HOLD,GST
 unsigned session_test_fault,session_test_skip,session_test_resources,session_test_heads,session_test_copies,session_test_arms;int session_test_device;
 unsigned session_test_weight_creates,session_test_weight_loads,session_test_state_creates;
 unsigned session_test_queue_creates,session_test_queue_destroys,session_test_shared_graphs;
+unsigned session_test_live_queries,session_test_live_query_states[512];
 unsigned session_test_cache_checks,session_test_cache_grows,session_test_cache_needed[8192];
 static int reject(unsigned k) { if(session_test_fault!=k)return 0;if(session_test_skip) { --session_test_skip;return 0; }session_test_fault=0;return 1; }
 void *__real_calloc(size_t,size_t);
@@ -36,6 +37,8 @@ static void destroy(void *p) { assert(p && session_test_resources);free(p);--ses
 cudaError_t cudaGetDevice(int *out) { if(reject(GET))return cudaErrorUnknown;*out=session_test_device;return cudaSuccess; }
 const char *cudaGetErrorString(cudaError_t c) { (void)c;return "Injected session runtime failure"; }
 cudaError_t cudaGetLastError(void) { return cudaSuccess; }
+cudaError_t cudaMemGetInfo(size_t *free_bytes,size_t *total) { assert(session_test_live_queries<512);session_test_live_query_states[session_test_live_queries++]=session_test_state_creates;*free_bytes=*total=(size_t)128u*1073741824u;return cudaSuccess; }
+cudaError_t cudaDeviceGetAttribute(int *out,int attr,int index) { assert(attr==cudaDevAttrIntegrated && index==0);*out=0;return cudaSuccess; }
 cudaError_t cudaStreamCreateWithFlags(cudaStream_t *out,unsigned flags) {
     assert(flags==cudaStreamNonBlocking);shared_queue *q=allocate(sizeof(*q));q->next=queues;queues=q;*out=q;++session_test_queue_creates;return cudaSuccess;
 }

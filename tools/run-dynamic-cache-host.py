@@ -51,7 +51,12 @@ def main():
         'src/cuda_memory_contract.c', 'src/cuda_memory.c',
         'include/lie/cuda_qwen_weights.h', 'src/cuda_qwen_weights.c',
         'tests/test_cuda_weight_owner.c', 'tests/cuda_weight_stub/cuda_runtime_api.h',
-        'tests/cuda_graph_stub/cuda_runtime_api.h']))
+        'tests/cuda_graph_stub/cuda_runtime_api.h',
+        'include/lie/memory_live.h', 'include/lie/cuda_memory_live.h',
+        'src/memory_live.c', 'src/memory_live_linux.c', 'src/cuda_memory_live.c',
+        'tests/test_memory_live.c', 'tests/test_cuda_memory_live.c', 'tools/check-memory-live-original.py',
+        'third_party/tensorfold-v061-path/src/tensorfold/cuda/capacity.py',
+        'third_party/tensorfold-v061-path/src/tensorfold/cuda/memory_gate.py']))
     sources += sorted(str(p.relative_to(ROOT)) for p in (ROOT/'third_party/pytorch-9186a08b2c-caching').iterdir() if p.is_file())
     hashes = {name: hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in sources}
     bodies, runtime = prefill.legacy_audit()
@@ -63,19 +68,24 @@ def main():
     names = ['cuda-weight-owner-cpu-fixture', 'cache-pool-owner-cpu', 'cache-extent-contract-cpu', 'cache-storage-owner-cpu', 'cuda-state-owner-cpu',
              'qwen-graph-owner-cpu', 'qwen-session-owner-cpu', 'ple-pipeline-owner-cpu', 'attn-multi-composition-contract-cpu',
              'attn-multi-contract-cpu', 'row-tables-contract-cpu', 'prefill-storage-contract-cpu', 'prefill-layer-storage-contract-cpu']
+    targets += ['test-memory-live', 'test-cuda-memory-live']
+    names += ['memory-live-contract-cpu', 'cuda-memory-live-owner-cpu', 'memory-live-original-cpu']
     if args.integration:
         targets += ['test-generation', 'test-cuda-bench-owner', 'test-cuda-generation-owner']
         names += ['reactive-generation-cpu', 'cuda-bench-owner-cpu', 'cuda-generation-owner-cpu']
     for name, compiler, kind in configs:
         build = ROOT/'build'/('dynamic-cache-'+name+'-'+output.name)
         env = dict(os.environ, LC_ALL='C', CUDA_VISIBLE_DEVICES='', HIP_VISIBLE_DEVICES='', ROCR_VISIBLE_DEVICES='')
+        env.pop('TENSORFOLD_MEMORY_RESERVE_GIB', None)
         if args.san:
             env.update(ASAN_OPTIONS='detect_leaks=1:halt_on_error=1', UBSAN_OPTIONS='halt_on_error=1:print_stacktrace=1')
         calls = [
             ['cmake', '-S', str(ROOT), '-B', str(build), '-DCMAKE_C_COMPILER='+compiler, '-DCMAKE_BUILD_TYPE='+kind,
              '-DLIE_CORE_ONLY=ON', '-DBUILD_TESTING=ON']+(['-DLIE_SANITIZERS=ON'] if args.san else []),
             ['cmake', '--build', str(build), '--target', *targets, '-j', '4'],
-            ['ctest', '--test-dir', str(build), '--output-on-failure', '-V', '-R', '^('+'|'.join(names)+')$']]
+            ['ctest', '--test-dir', str(build), '--output-on-failure', '-V', '-R', '^('+'|'.join(names)+')$'],
+            ['python3', '-B', str(ROOT/'tools/check-memory-live-original.py'), '--binary', str(build/'test-memory-live'),
+             '--source-root', str(ROOT), '--output', str(output/(name+'-live-original'))]]
         if args.integration:
             calls += [['python3', '-B', str(ROOT/'tools/check-dynamic-admission-original.py'), '--binary',
                        str(build/'test-ple-pipeline'), '--output', str(output/(name+'-original'))],

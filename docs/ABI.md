@@ -1,5 +1,14 @@
 # Experimental transitional execution ABI 2
 
+Additive memory-live ABI1 carries typed capacity observations/options/results.
+Pure C17 calculation/parser outputs remain unchanged on refusal. The bounded
+Linux/CUDA readers preserve original memory-domain/reserve ordering; a shared
+owner's creator/current device and healthy pool are required for live bytes.
+Query faults preserve allocation/pin ownership and do not poison the pool.
+No existing state/session/execution ABI layout changes. 57 HOST CTests and
+1,920 preserved original arithmetic comparisons pass; whole-cohort, GPU and
+performance qualification remain separate. [Contract](MEMORY-LIVE.md).
+
 Additive `lie_cuda_memory` ABI1 owns bounded native-pool metadata and one
 creator/current-device ordered CUDA queue. Queue pins and exact allocation
 loans are independent close guards; backend retirement failures retain the

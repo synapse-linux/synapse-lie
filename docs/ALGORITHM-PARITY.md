@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+The original-profile bench now selects the capacity/live memory observation:
+integrated MemAvailable, discrete free/reserve, exact source rounding and
+global available+reserved-allocated. 57 HOST CTests/1,920 preserved original
+capacity/torch_live controls pass, with Linux/CUDA query faults and slot-ready
+ordering. Existing conservative plans/current arena layout remain distinct
+from original initial room. Collective round ownership and whole-cohort
+policy/buffers/banks/transfers/batching/warmup still require implementation and
+fresh GPU acceptance. [Current memory observation boundary](MEMORY-LIVE.md).
+
 Original-profile native CUDA allocations now share a C17 pool and ordered
 queue across weights, graph/preparation, state/cache, pending scratch and
 sampling. 48 focused HOST executions qualify actual owner lifetime/reuse/fault

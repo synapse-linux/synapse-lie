@@ -1,5 +1,16 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Original bench `native_memory_live` records selected `available_bytes`,
+`live_bytes`, device/selected reserve bytes and `uses_host_memavailable` after
+all current slot constructors/rebinds. `scope=current-owned-arenas` identifies
+its existing arena ownership; it is not original five-slot/buffer room
+construction or active cache-policy accounting. Available excludes the
+capacity reserve, while live additionally includes reserved idle pool bytes.
+The separate original MemoryGate reserve is not silently merged. This probe
+belongs to setup time and adds no inference worker/drain. 57 HOST CTests/1,920
+preserved reference records qualify metadata only; no fresh GPU residency,
+prefill/decode or reactive speedup measurement follows. [Scope](MEMORY-LIVE.md).
+
 Original CUDA bench plans emit `memory_policy=shared-native-pool`,
 `compute_queue=shared-ordered` and exact shared-owner `memory_metadata_bytes`.
 Eager plans emit `private-arenas`/`private-per-session`. Final `native_memory`

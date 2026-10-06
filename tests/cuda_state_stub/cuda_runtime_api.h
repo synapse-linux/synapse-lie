@@ -9,7 +9,9 @@ typedef int cudaError_t;
 #define cudaStreamLegacy ((cudaStream_t)1)
 #define cudaStreamPerThread ((cudaStream_t)2)
 enum { cudaSuccess=0,cudaErrorUnknown=1,cudaErrorNotReady=2,cudaErrorMemoryAllocation=3,cudaStreamNonBlocking=1,cudaEventDisableTiming=2,
-       cudaMemcpyHostToDevice=1,cudaMemcpyDeviceToHost=2,cudaMemcpyDeviceToDevice=3 };
+       cudaMemcpyHostToDevice=1,cudaMemcpyDeviceToHost=2,cudaMemcpyDeviceToDevice=3,cudaDevAttrIntegrated=5 };
+cudaError_t cudaMemGetInfo(size_t *,size_t *);
+cudaError_t cudaDeviceGetAttribute(int *,int,int);
 cudaError_t cudaGetDevice(int *);
 cudaError_t cudaGetLastError(void);
 const char *cudaGetErrorString(cudaError_t);

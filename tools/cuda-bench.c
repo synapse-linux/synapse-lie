@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Physical-token CUDA benchmark client over the shared C17 generator. */
 #include "lie/cuda_qwen_execution.h"
+#include "lie/cuda_memory_live.h"
 #include "lie/cache_extent.h"
 #include <errno.h>
 #include <fcntl.h>
@@ -198,7 +199,7 @@ static int wait_for(struct pollfd *fds,nfds_t count,int timeout) {
 }
 static int run_trial(const struct bench_options *o,const struct bench_plan *p,
                      lie_cuda_qwen_weights *weights,lie_io *io,lie_qwen_ple_pipeline *pipeline,lie_wake *notice,const int32_t *ids,
-                     uint32_t n,FILE *out,uint64_t load_ns,uint64_t setup_start,lie_cuda_qwen_execution **slots,lie_cuda_memory *memory) {
+                     uint32_t n,FILE *out,uint64_t load_ns,uint64_t setup_start,lie_cuda_qwen_execution **slots,lie_cuda_memory *memory,const lie_memory_live_options *live_options) {
     struct bench_request q[BENCH_USERS]={0};lie_error error={0};lie_status r;
     int status=0,retained=0;uint64_t setup_end=0,start=0,end=0;
 #define CHECK(call,label) do { r=(call);if(r!=LIE_OK) { diagnostic(label,r,&error);status=3;goto cleanup; } } while(0)
@@ -217,6 +218,11 @@ static int run_trial(const struct bench_options *o,const struct bench_plan *p,
         }
         if(o->host_sampling)q[i].execution.sampling=NULL;
         CHECK(o->original_gdn?lie_generator_create_admitted(&q[i].execution,&q[i].window,&q[i].admission,ids,n,&p->generator,q[i].flow,&q[i].generator,&error):lie_generator_create(&q[i].execution,ids,n,&p->generator,q[i].flow,&q[i].generator,&error),"generator creation");
+    }
+    if(memory) {
+        lie_memory_live_result live;CHECK(lie_cuda_memory_live_snapshot(memory,live_options,&live,&error),"shared live memory observation");
+        fprintf(out,"{\"event\":\"native_memory_live\",\"scope\":\"current-owned-arenas\",\"available_bytes\":%"PRIu64",\"live_bytes\":%"PRIu64",\"device_reserve_bytes\":%"PRIu64",\"selected_reserve_bytes\":%"PRIu64",\"uses_host_memavailable\":%s}\n",live.available_bytes,live.live_bytes,live.device_reserve_bytes,live.selected_reserve_bytes,live.uses_host?"true":"false");
+        if(fflush(out)) { status=3;goto cleanup; }
     }
     setup_end=now_ns();start=setup_end;
     for(uint32_t i=0;i<o->users;++i)if(lie_flow_request(q[i].flow,o->outputs)!=LIE_FLOW_OK) { status=3;goto cleanup; }
@@ -351,9 +357,19 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     if(fflush(out))return 3;
     if(o->plan_only)return 0;
     if(p.accounted>o->budget) { fputs("Declared memory budget is smaller than the accounted plan\n",stderr);return 2; }
+    lie_memory_live_options live_options;
+    if(o->original_gdn) {
+        r=lie_memory_live_options_parse(getenv("TENSORFOLD_MEMORY_RESERVE_GIB"),&live_options,&error);
+        if(r!=LIE_OK) { diagnostic("memory reserve",r,&error);return 2; }
+    }
 #ifndef LIE_SESSION_STUB
-    size_t available,device_total;cudaError_t ce=cudaMemGetInfo(&available,&device_total);
-    if(ce!=cudaSuccess || p.accounted>available) { fputs("CUDA memory observation refused the accounted plan\n",stderr);return 2; }
+    if(o->original_gdn) {
+        lie_memory_live_result available;
+        if(lie_cuda_memory_available(&live_options,&available,&error)!=LIE_OK || p.accounted>available.available_bytes) { fputs("Original memory observation refused the accounted plan\n",stderr);return 2; }
+    } else {
+        size_t available,device_total;cudaError_t ce=cudaMemGetInfo(&available,&device_total);
+        if(ce!=cudaSuccess || p.accounted>available) { fputs("CUDA memory observation refused the accounted plan\n",stderr);return 2; }
+    }
 #endif
     lie_cuda_qwen_weights *weights=NULL;lie_io *io=NULL;lie_qwen_ple_pipeline *pipeline=NULL;lie_wake *notice=NULL;
     lie_cuda_memory *memory=NULL;
@@ -394,7 +410,7 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
             fprintf(out,"{\"event\":\"trial\",\"trial\":%u,\"warmup\":%s}\n",trial,trial<o->warmups?"true":"false");
             if(fflush(out)) { status=3;break; }
         }
-        status=run_trial(o,&p,weights,io,pipeline,notice,ids,n,out,load_end-load_start,o->resident?now_ns():load_end,o->resident && o->original_gdn?slots:NULL,memory);
+        status=run_trial(o,&p,weights,io,pipeline,notice,ids,n,out,load_end-load_start,o->resident?now_ns():load_end,o->resident && o->original_gdn?slots:NULL,memory,o->original_gdn?&live_options:NULL);
         if(status==4)return 4; /* Preserve the shared owners while a session may hold a loan. */
         ++trials;
         if(o->resident)fprintf(out,"{\"event\":\"trial_complete\",\"trial\":%u,\"exit_code\":%d}\n",trial,status);

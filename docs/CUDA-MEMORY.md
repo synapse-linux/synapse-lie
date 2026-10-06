@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Shared CUDA memory and ordered compute queue
 
+The newer [available/live memory component](MEMORY-LIVE.md) now observes
+selected system availability plus this pool's reserved-minus-allocated bytes.
+Its HOST qualification and bench selection extend the resource work below;
+original collective round and cache-policy selection remain open.
+
 `lie_cuda_memory` is an additive C17 resource owner shared by model/platform
 adapters. It creates one nonblocking compute stream and bounded native
 cache-pool metadata. Device segments are allocated only on demand. The

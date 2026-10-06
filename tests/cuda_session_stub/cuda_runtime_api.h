@@ -4,7 +4,9 @@
 #include <stddef.h>
 typedef void *cudaStream_t;
 typedef int cudaError_t;
-enum { cudaSuccess=0,cudaErrorUnknown=1,cudaErrorMemoryAllocation=3,cudaStreamNonBlocking=1,cudaMemcpyDeviceToHost=2 };
+enum { cudaSuccess=0,cudaErrorUnknown=1,cudaErrorMemoryAllocation=3,cudaStreamNonBlocking=1,cudaMemcpyDeviceToHost=2,cudaDevAttrIntegrated=5 };
+cudaError_t cudaMemGetInfo(size_t *,size_t *);
+cudaError_t cudaDeviceGetAttribute(int *,int,int);
 cudaError_t cudaGetLastError(void);
 cudaError_t cudaStreamCreateWithFlags(cudaStream_t *,unsigned);
 cudaError_t cudaStreamDestroy(cudaStream_t);

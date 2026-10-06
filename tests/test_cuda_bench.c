@@ -144,7 +144,9 @@ int main(void) {
     o.original_gdn=1;o.resident=0;o.warmups=0;o.repetitions=1;o.keep_prefill_logits=0;o.budget=UINT64_MAX;
 #ifdef LIE_SESSION_STUB
     extern unsigned session_test_queue_creates,session_test_queue_destroys,session_test_shared_graphs;
+    extern unsigned session_test_live_queries,session_test_live_query_states[512];
     unsigned queues_before=session_test_queue_creates,closes_before=session_test_queue_destroys,graphs_before=session_test_shared_graphs;
+    unsigned live_before=session_test_live_queries;before_states=session_test_state_creates;
 #endif
     out=fopen(path,"w+");assert(out && execute(&o,host,ids,15,out)==0);text=read_output(out);
     assert(strstr(text,"\"cache_reserve_positions\":7") && strstr(text,"\"cache_physical_positions\":71") && strstr(text,"\"qsa_block_stride\":18"));
@@ -152,10 +154,12 @@ int main(void) {
     assert(strstr(text,"\"cache_policy\":\"native-dynamic\"") && strstr(text,"\"cache_initial_positions\":71") && strstr(text,"\"cache_growth_positions\":8192") && strstr(text,"\"cache_admission_extra_positions\":8"));
     assert(strstr(text,"\"memory_policy\":\"shared-native-pool\"") && strstr(text,"\"compute_queue\":\"shared-ordered\""));
     assert(occurrences(text,"\"event\":\"native_memory\",\"allocated_bytes\":0")==1 && strstr(text,"\"queue_pins\":0,\"failed\":0"));
+    assert(occurrences(text,"\"event\":\"native_memory_live\",\"scope\":\"current-owned-arenas\"")==1 && strstr(text,"\"uses_host_memavailable\":false"));
     free(text);assert(!fclose(out));
 #ifdef LIE_SESSION_STUB
     assert(session_test_queue_creates==queues_before+1 && session_test_queue_destroys==closes_before+1);
     assert(session_test_shared_graphs==graphs_before+o.users && !session_test_resources);
+    assert(session_test_live_queries==live_before+1 && session_test_live_query_states[live_before]==before_states+o.users);
 #endif
     /* Resident original trials retain one actual slot/user. Verify complete
      * output sequences, creators and teardown across repeat requests. */
@@ -163,16 +167,20 @@ int main(void) {
 #ifdef LIE_SESSION_STUB
     before_states=session_test_state_creates;
     queues_before=session_test_queue_creates;closes_before=session_test_queue_destroys;graphs_before=session_test_shared_graphs;
+    live_before=session_test_live_queries;
 #endif
     out=fopen(path,"w+");assert(out && execute(&o,host,ids,15,out)==0);text=read_output(out);
     assert(strstr(text,"\"state_policy\":\"reusable-slot-per-user\"") && occurrences(text,"\"outputs\":5,\"position\":19")==4*o.users);
     assert(occurrences(text,"\"ids\":[0,0,0,0,0]")==4*o.users);
     assert(strstr(text,"\"trial\":3,\"exit_code\":0") && strstr(text,"\"trials\":4"));
     assert(occurrences(text,"\"event\":\"native_memory\",\"allocated_bytes\":0")==1 && strstr(text,"\"queue_pins\":0,\"failed\":0"));
+    assert(occurrences(text,"\"event\":\"native_memory_live\",\"scope\":\"current-owned-arenas\"")==4);
     free(text);assert(!fclose(out));
 #ifdef LIE_SESSION_STUB
     assert(session_test_state_creates==before_states+o.users && !session_test_resources);
     assert(session_test_queue_creates==queues_before+1 && session_test_queue_destroys==closes_before+1 && session_test_shared_graphs==graphs_before+o.users);
+    assert(session_test_live_queries==live_before+4);
+    for(unsigned i=0;i<4;++i)assert(session_test_live_query_states[live_before+i]==before_states+o.users);
     child=fork();assert(child>=0);
     if(!child) {
         session_test_fault=29;
