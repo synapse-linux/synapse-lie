@@ -1,4 +1,19 @@
+<!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
+
+Original round-table HOST sources remain pinned through actual numerical
+completion; immutable DEVICE tables remain through acceptance/discard. Actual
+commit completion retires count sources and DEVICE tables before pending-bank
+publication. A partial allocation, invalid loan, copy/retirement/event failure
+poisons and retains remaining resources through successful drain/retry. The
+69 table-failure controls include both event frontiers and failed drain, with
+no premature bank publication. Cached pinned backing remains owned until
+checked close; cache counters alone never prove completion.
+[Current GDN ownership](CUDA-QWEN-GDN.md).
+
+Historical component qualifications follow. Their test counts and open-gate
+statements apply to their recorded source checkpoints; the current GDN table
+factory boundary is described above and in [the current owner contract](CUDA-QWEN-GDN.md).
 
 The new shared model GDN owner holds original decode Scratch/window resources
 while committed convolution/recurrent states remain caller-owned. Exact-row Y

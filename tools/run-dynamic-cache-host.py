@@ -7,6 +7,7 @@ import importlib.util
 import json
 import os
 import re
+import shutil
 from pathlib import Path
 import subprocess
 
@@ -110,8 +111,13 @@ def main():
             'include/lie/cuda_qwen_gdn.h', 'src/cuda_qwen_gdn.c', 'src/cuda_qwen_gdn_contract.c',
             'src/cuda_qwen_gdn_internal.h', 'tests/test_qwen_gdn.c', 'tests/test_gdn_tree_contract.c',
             'tools/check-qwen-gdn-original.py',
+            'tools/check-gdn-round-original.py', 'tools/tensorfold-v061/check-gdn-tables.py',
+            'include/lie/cuda_window_shift.h', 'src/cuda_window_shift_contract.c', 'tests/test_window_shift.c',
+            'third_party/tensorfold-v061-path/src/tensorfold/cuda/kernels/gdn.py',
             'third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/gdn_multi.py',
             'third_party/tensorfold-v061-path/src/tensorfold/cuda/kernels/gdn.cpp']))
+        sources += sorted(str(p.relative_to(ROOT)) for p in (ROOT/'third_party/pytorch-9186a08b2c-host-cache').iterdir() if p.is_file())
+        sources = sorted(set(sources))
     hashes = {name: hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in sources}
     if args.pre_moe or args.buffers or args.gdn_fields or args.gdn_factory:
         for name in sources:
@@ -120,6 +126,7 @@ def main():
             snapshot.write_bytes((ROOT/name).read_bytes())
     bodies, runtime = prefill.legacy_audit()
     records = []
+    qualified_artifacts = {}
     configs = [('san', 'gcc', 'Debug')] if args.san else [('debug', 'gcc', 'Debug'), ('release', 'clang', 'Release')]
     targets = ['lie_core', 'test-cuda-weight-owner', 'test-cache-pool', 'test-cache-extent', 'test-cache-storage', 'test-cuda-state-owner',
                'test-qwen-graph-owner', 'test-qwen-session-owner', 'test-ple-pipeline', 'test-attn-multi-composition',
@@ -147,12 +154,14 @@ def main():
                  'qwen-graph-owner-cpu', 'qwen-session-owner-cpu', 'gdn-io-round-contract-cpu',
                  'gdn-tables-contract-cpu']
     if args.gdn_factory:
-        targets += ['test-gdn-tree-contract', 'test-qwen-gdn', 'test-qwen-buffers']
+        targets += ['test-gdn-tree-contract', 'test-qwen-gdn', 'test-qwen-buffers', 'test-window-shift']
         names += ['gdn-cycle-factory-owner-cpu', 'linear-cycle-factory-owner-cpu',
                   'gdn-tree-contract-cpu', 'qwen-gdn-owner-cpu', 'qwen-gdn-original-cpu',
-                  'qwen-buffers-owner-cpu']
+                  'qwen-buffers-owner-cpu', 'window-shift-contract-cpu', 'gdn-round-original-cpu']
     for name, compiler, kind in configs:
         build = ROOT/'build'/('dynamic-cache-'+name+'-'+output.name)
+        if build.exists():
+            raise RuntimeError('Preserve existing build campaign: '+str(build))
         env = dict(os.environ, LC_ALL='C', CUDA_VISIBLE_DEVICES='', HIP_VISIBLE_DEVICES='', ROCR_VISIBLE_DEVICES='')
         env.pop('TENSORFOLD_MEMORY_RESERVE_GIB', None)
         if args.san:
@@ -168,7 +177,9 @@ def main():
             calls = calls[:3]
         if args.gdn_factory:
             calls += [['python3', '-B', str(ROOT/'tools/check-qwen-gdn-original.py'), '--binary', str(build/'test-qwen-gdn'),
-                       '--source-root', str(ROOT), '--output', str(output/(name+'-scratch-original'))]]
+                       '--source-root', str(ROOT), '--output', str(output/(name+'-scratch-original'))],
+                      ['python3', '-B', str(ROOT/'tools/check-gdn-round-original.py'), '--binary', str(build/'test-qwen-gdn'),
+                       '--source-root', str(ROOT), '--output', str(output/(name+'-round-original'))]]
         if args.integration:
             calls += [['python3', '-B', str(ROOT/'tools/check-dynamic-admission-original.py'), '--binary',
                        str(build/'test-ple-pipeline'), '--output', str(output/(name+'-original'))],
@@ -189,6 +200,17 @@ def main():
                 break
         if records[-1]['exit_code']:
             break
+        if args.gdn_factory:
+            artifacts = sorted(set([build/t for t in targets if (build/t).is_file()] +
+                                   [p for p in build.rglob('*') if p.is_file() and p.suffix in ('.a', '.o')]))
+            for artifact in artifacts:
+                preserved = output/'qualified-artifacts'/name/artifact.relative_to(build)
+                preserved.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(artifact, preserved)
+                expected = hashlib.sha256(artifact.read_bytes()).hexdigest()
+                actual = hashlib.sha256(preserved.read_bytes()).hexdigest()
+                assert actual == expected
+                qualified_artifacts[str(preserved.relative_to(ROOT))] = actual
     unchanged = all(hashlib.sha256((ROOT/name).read_bytes()).hexdigest() == sha for name, sha in hashes.items())
     ctest_counts = {}
     for c in records:
@@ -199,6 +221,7 @@ def main():
     selection_complete = all(count == len(names) for count in ctest_counts.values())
     proof = {'scope': 'HOST C17 byte/metadata/lifetime only; deferred fake CUDA, synthetic addresses, no GPU numerical model or performance evidence',
              'commands': records, 'source_sha256': hashes, 'sources_unchanged': unchanged,
+             'qualified_artifact_sha256': qualified_artifacts,
              'legacy_device_body_sha256': bodies, 'legacy_device_bodies_unchanged_from': '6d9544b',
              'legacy_runtime_sha256': runtime, 'legacy_runtime_unchanged_from': 'c0dd5eb',
              'focused_ctest_count': len(names), 'actual_ctest_counts': ctest_counts,

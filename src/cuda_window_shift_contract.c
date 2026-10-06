@@ -37,7 +37,7 @@ lie_status lie_cuda_window_shift_layout(const lie_cuda_window_shift_args *a,lie_
         if(s.bytes[i]>SIZE_MAX)return bad(e,"Window-shift operand exceeds address space");
     *out=s;return LIE_OK;
 }
-lie_status lie_cuda_window_shift_validate(const lie_cuda_window_shift_args *a,lie_cuda_window_shift_sizes *out,lie_error *e) {
+static lie_status validate(const lie_cuda_window_shift_args *a,lie_cuda_window_shift_sizes *out,unsigned factory,lie_error *e) {
     lie_cuda_window_shift_sizes s;lie_status r=lie_cuda_window_shift_layout(a,&s,e);if(r!=LIE_OK)return r;
     if(!output(a,out) || !a->stream || (uintptr_t)a->stream<=2u || a->launch.abi_version!=1 ||
        a->launch.struct_bytes!=sizeof(a->launch) || a->launch.device<0 || a->launch.threads<s.threads ||
@@ -49,15 +49,22 @@ lie_status lie_cuda_window_shift_validate(const lie_cuda_window_shift_args *a,li
         return bad(e,"Invalid window-shift immutable HOST metadata");
     lie_cuda_span inputs[]={host(a,sizeof(*a)),a->window_loans,a->kept,a->starts};
     uint64_t used[]={sizeof(*a),metadata,(uint64_t)a->streams*4u,((uint64_t)a->streams+1u)*4u};
-    for(unsigned i=0;i<LIE_WINDOW_SHIFT_BUFFER_COUNT;++i)
+    uint64_t device_bytes[LIE_WINDOW_SHIFT_BUFFER_COUNT];
+    for(unsigned i=0;i<LIE_WINDOW_SHIFT_BUFFER_COUNT;++i) {
+        device_bytes[i]=s.bytes[i];
+        if(factory && i==LIE_WINDOW_SHIFT_COUNTS) {
+            if(a->buffers[i].data || a->buffers[i].bytes)return bad(e,"Original count factory requires absent DEVICE counts");
+            device_bytes[i]=0;continue;
+        }
         if(!loan(a->buffers[i],s.bytes[i],i==LIE_WINDOW_SHIFT_NEW?2u:i==LIE_WINDOW_SHIFT_TABLE?8u:4u))
             return bad(e,"Invalid sealed window-shift DEVICE operand");
+    }
     for(unsigned i=0;i<4;++i) {
         if(overlap(inputs[i],used[i],host(out,sizeof(*out)),sizeof(*out)))
             return bad(e,"Window-shift size output overlaps HOST inputs");
         for(unsigned j=0;j<LIE_WINDOW_SHIFT_BUFFER_COUNT;++j)
-            if(overlap(inputs[i],used[i],a->buffers[j],s.bytes[j]) ||
-               overlap(host(out,sizeof(*out)),sizeof(*out),a->buffers[j],s.bytes[j]))
+            if(overlap(inputs[i],used[i],a->buffers[j],device_bytes[j]) ||
+               overlap(host(out,sizeof(*out)),sizeof(*out),a->buffers[j],device_bytes[j]))
                 return bad(e,"Window-shift HOST metadata/output overlaps DEVICE operands");
     }
     const int32_t *kept=a->kept.data,*starts=a->starts.data;
@@ -76,13 +83,19 @@ lie_status lie_cuda_window_shift_validate(const lie_cuda_window_shift_args *a,li
             if(overlap(windows[i],s.window_bytes,inputs[j],used[j]))
                 return bad(e,"Window-shift state overlaps immutable HOST metadata");
         for(unsigned j=0;j<LIE_WINDOW_SHIFT_BUFFER_COUNT;++j)
-            if(overlap(windows[i],s.window_bytes,a->buffers[j],s.bytes[j]))
+            if(overlap(windows[i],s.window_bytes,a->buffers[j],device_bytes[j]))
                 return bad(e,"Window-shift state overlaps sealed source/table");
         for(uint64_t j=0;j<i;++j)
             if(overlap(windows[i],s.window_bytes,windows[j],s.window_bytes))
                 return bad(e,"Window-shift contexts/layers share mutable state");
     }
     *out=s;return LIE_OK;
+}
+lie_status lie_cuda_window_shift_validate(const lie_cuda_window_shift_args *a,lie_cuda_window_shift_sizes *out,lie_error *e) {
+    return validate(a,out,0,e);
+}
+lie_status lie_cuda_window_shift_factory_validate(const lie_cuda_window_shift_args *a,lie_cuda_window_shift_sizes *out,lie_error *e) {
+    return validate(a,out,1,e);
 }
 lie_status lie_cuda_window_shift_guard_validate(const lie_cuda_window_shift_args *a,lie_cuda_span guard,lie_error *e) {
     lie_cuda_window_shift_sizes s;lie_status r=lie_cuda_window_shift_validate(a,&s,e);if(r!=LIE_OK)return r;

@@ -1,4 +1,19 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
+
+Shared GDN fixed DEVICE bytes now charge only five original Scratch tensors.
+Exact round DEVICE tables have no startup allocation; maximum table extents
+remain in `fields.bytes` and are admitted alongside maximum transient Y.
+Pinned admission includes private controls and all retained physical cache
+backing through a conservative two-block-per-power-of-two-bin bound. Cached
+backing and live logical loans are distinct; `owned_allocations` reports the
+five fixed tensors, not every transient allocation. HOST request/reuse controls
+are not throughput, physical-fit or general PyTorch allocator acceptance.
+[Current resource contract](CUDA-QWEN-GDN.md).
+
+Historical component qualifications follow. Their test counts and open-gate
+statements apply to their recorded source checkpoints; the current GDN table
+factory boundary is described above and in [the current owner contract](CUDA-QWEN-GDN.md).
 
 Shared Qwen-GDN planning separately reports fixed owned DEVICE bytes, maximum
 transient Y, pinned staging and owned metadata. Borrowed P/OUT/XS stay charged

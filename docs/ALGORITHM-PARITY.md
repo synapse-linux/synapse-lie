@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+The shared GDN owner now follows original Tables/to_device logical allocation
+order and exact payload lengths, with default pinned power-of-two/exact-bin/LIFO
+reuse. Unchanged original methods over integer HOST-array/inert tensor endpoints
+match all 535 payload elements/four I32/I64 copies for two reordered rounds per
+configuration. Fifty-four focused HOST CTests pass in three configurations.
+This establishes round-table ownership/submission metadata, not collective
+model selection, general PyTorch multi-stream HOST allocator equivalence or
+full numerical/performance parity. Physical state/five-slot startup, complete
+collective/per-context commit composition, warmup and fresh GPU comparison stay
+open. [Current source-bound receipt](benchmarks/2026-10-06/read-ahead/gdn-round-table-host-qualified.json).
+
+Historical component qualifications follow. Their test counts and open-gate
+statements apply to their recorded source checkpoints; the current GDN table
+factory boundary is described above and in [the current owner contract](CUDA-QWEN-GDN.md).
+
 Original shared Scratch and exact-row Y lifetime now have a C17 model resource
 owner connected to original buffers/cycle/native allocator. Front precedes Y
 allocation; complete actual-Y validation precedes tree/back and ordered return

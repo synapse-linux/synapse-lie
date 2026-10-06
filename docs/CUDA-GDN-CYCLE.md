@@ -2,6 +2,16 @@
 
 ## Shared Scratch and original transient Y; HOST-qualified — 2026-10-06
 
+Exact original round-table factories are now connected to the actual shared
+C17 Scratch/window/native allocator owner. I32 then I64 use exact logical
+pinned/DEVICE requests and nonblocking copies; DEVICE tables stay through
+acceptance/discard and HOST sources enter cached bins only after actual
+completion. Counts acquire after admission/preflight with no placeholder
+pointer. Both failed event frontiers retain resources through drain/retry.
+The 54 HOST CTests establish ownership/submission controls only; historical
+GPU receipts qualify their own recorded sources. [Current owner/receipt and
+historical artifact incident](CUDA-QWEN-GDN.md).
+
 An additive actual model resource owner now connects original Scratch to the
 buffer group and shared native allocator/queue. Factory preflight requires
 genuinely absent Y; front -> exact-row allocation -> actual-Y validation ->

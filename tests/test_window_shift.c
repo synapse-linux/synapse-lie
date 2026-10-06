@@ -32,6 +32,17 @@ int main(void) {
         a.starts=host(starts,((size_t)n+1u)*4u);
         for(unsigned i=0;i<4;++i)a.buffers[i]=device(i,s.bytes[i]);
         assert(lie_cuda_window_shift_validate(&a,&s,NULL)==LIE_OK);
+        lie_cuda_window_shift_args factory=a;factory.buffers[LIE_WINDOW_SHIFT_COUNTS]=(lie_cuda_span){0};
+        lie_cuda_window_shift_sizes fs;
+        assert(lie_cuda_window_shift_factory_validate(&factory,&fs,NULL)==LIE_OK && !memcmp(&fs,&s,sizeof(s)));
+        reject(&factory);
+        lie_cuda_window_shift_sizes unchanged;memset(&unchanged,0x5a,sizeof(unchanged));fs=unchanged;
+        assert(lie_cuda_window_shift_factory_validate(&a,&fs,NULL)==LIE_INVALID && !memcmp(&fs,&unchanged,sizeof(fs)));
+        factory.buffers[LIE_WINDOW_SHIFT_COUNTS].bytes=4;
+        assert(lie_cuda_window_shift_factory_validate(&factory,&fs,NULL)==LIE_INVALID && !memcmp(&fs,&unchanged,sizeof(fs)));
+        factory.buffers[LIE_WINDOW_SHIFT_COUNTS]=(lie_cuda_span){0};
+        factory.buffers[LIE_WINDOW_SHIFT_NEW]=windows[0];
+        assert(lie_cuda_window_shift_factory_validate(&factory,&fs,NULL)==LIE_INVALID && !memcmp(&fs,&unchanged,sizeof(fs)));
         assert(lie_cuda_window_shift_guard_validate(&a,device(32,4),NULL)==LIE_OK);++geometries;
         lie_cuda_window_shift_args bad=a;
         bad.channels--;reject(&bad);bad=a;bad.taps=33;reject(&bad);bad=a;bad.taps=0;reject(&bad);

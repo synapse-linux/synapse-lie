@@ -26,15 +26,20 @@ typedef struct {
 typedef struct { uint32_t holds,failed,closing,owned_allocations; } lie_cuda_qwen_gdn_status;
 /* Original gdn_multi.Scratch: five separate empty Q/K/V/G/beta allocations,
  * all admitted decode rows and both per-layer replay banks. P/OUT/XS are
- * borrowed from the original group's DECODE role. Three bounded sealed DEVICE
- * metadata allocations belong to the cycle; Y has no startup allocation.
- * Plans admit fixed storage plus one maximum exact-row transient Y, separately
- * reported. No CPU model arithmetic or physical memory-fit claim. */
+ * borrowed from the original group's DECODE role. Y and all three DEVICE table
+ * fields have no startup allocation. Table capacities remain in fields.bytes;
+ * fixed_device_bytes covers only the five Scratch tensors. Whole DEVICE budget
+ * admits fixed storage, maximum table loans and one exact-row transient Y.
+ * pinned_bytes includes private controls and a conservative retained default
+ * power-of-two/LIFO cache ceiling (two blocks per bin); no physical-fit claim. */
 lie_status lie_cuda_qwen_gdn_plan(const lie_qwen_mlx_config *,const lie_cuda_qwen_gdn_options *,lie_cuda_qwen_gdn_sizes *,lie_error *);
 /* Uses/pins the group's same native allocator and compute queue. Whole budgets
  * precede backend work. Partial construction returns a retained poisoned owner.
  * Y's actual factory is the shared native allocator, after front and before
- * tree, with exact current-row bytes; retirement follows successful back. */
+ * tree, with exact current-row bytes; retirement follows successful back.
+ * Round I32 then I64 use exact logical pinned/DEVICE factories and nonblocking
+ * copies. Actual completion returns HOST blocks to their exact-size LIFO bins;
+ * DEVICE tables remain until acceptance/discard. Counts acquire at commit. */
 lie_status lie_cuda_qwen_gdn_create(const lie_qwen_mlx_config *,const lie_cuda_qwen_gdn_options *,lie_cuda_memory *,lie_cuda_qwen_buffers_group *,lie_cuda_qwen_gdn **,lie_error *);
 /* Hold pins all buffers, metadata, factory context and queue. Caller registers
  * stable states and uses the shared core/cycle for a complete cohort. Release
@@ -43,7 +48,8 @@ lie_status lie_cuda_qwen_gdn_hold(lie_cuda_qwen_gdn *,lie_cuda_qwen_gdn_view *,l
 lie_status lie_cuda_qwen_gdn_release(lie_cuda_qwen_gdn *,lie_error *);
 lie_status lie_cuda_qwen_gdn_snapshot(lie_cuda_qwen_gdn *,lie_cuda_qwen_gdn_status *,lie_error *);
 /* No outstanding holds. Active/ready cycles refuse close; failed cycles drain
- * and retire Y through their existing frontier. Checked drain/retire/unpin
+ * and retire Y/tables through their existing frontier. Cached pinned backing
+ * is freed only after completed consumers/drain. Checked drain/retire/unpin
  * failures retain remaining resources and group/allocator pins. */
 lie_status lie_cuda_qwen_gdn_close(lie_cuda_qwen_gdn **,lie_error *);
 #ifdef __cplusplus

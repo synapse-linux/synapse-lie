@@ -18,6 +18,8 @@ struct lie_cuda_gdn_cycle {
     lie_cuda_gdn_pending_view tables;lie_cuda_span arena,common_guard;
     lie_cuda_gdn_cycle_fields fields;
     lie_cuda_gdn_y_factory factory;lie_cuda_span temporary_y;uint32_t factory_active;
+    lie_cuda_gdn_table_factory table_factory;
+    lie_cuda_span table_host[3];
     lie_cuda_gdn_tree_launch io_launch,tree_launch;
     lie_cuda_window_shift_launch window_launch;
     void *stream,*event,*host;

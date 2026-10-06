@@ -1,4 +1,19 @@
+<!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
+
+The shared C17 DeltaNet owner now creates exact original I32/I64 round tables
+and nonblocking pinned uploads, with cached power-of-two/LIFO HOST buffers.
+No Y or table DEVICE allocation occurs at startup. Fifty-four focused HOST
+CTest executions pass, including ASan/UBSan/LeakSanitizer; original table and
+Scratch metadata match. [Current ownership and qualification](docs/CUDA-QWEN-GDN.md)
+still exclude collective model/bench selection and GPU/performance acceptance.
+The previous Scratch receipt is historical; a recorded preparation build
+incident invalidated 17 old build-artifact bindings without changing its raw
+results or frozen source. New campaigns preserve separate artifact copies.
+
+Historical component qualifications follow. Their test counts and open-gate
+statements apply to their recorded source checkpoints; the current GDN table
+factory boundary is described above and in [the current owner contract](docs/CUDA-QWEN-GDN.md).
 
 Original shared DeltaNet Scratch now has a C17 owner holding the model's buffer
 group and native allocator/queue. Exact-row Y allocation follows front and

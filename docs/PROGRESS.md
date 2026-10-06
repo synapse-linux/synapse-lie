@@ -1,4 +1,39 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
+
+## Exact original GDN round factories and cached pinned sources; HOST-qualified — 2026-10-06
+
+The actual shared Scratch/buffer-group/native-allocator path now acquires exact
+per-round I32 then I64 pinned/DEVICE tables and nonblocking uploads. Their HOST
+sources retire only after actual numerical completion; DEVICE tables remain
+through completed acceptance/discard. Commit counts are genuinely absent until
+admitted preflight and exact acquisition. There is no startup Y/table DEVICE
+allocation, extra compute stream, worker, per-copy event or unconditional layer
+wait. Default original pinned power-of-two/exact-bin/LIFO reuse retains physical
+backing until checked close; conservative full cached backing is admitted.
+
+GCC Debug, Clang Release and GCC ASan/UBSan/LeakSanitizer each pass 18 CTests:
+54 executions. The real owner covers 69 new table acquisition/alias/copy/free/
+event-query/failed-drain controls, 18 creation/16 close faults, two reordered
+36-layer rounds and cached reuse per configuration. All 535 actual table
+payload elements and four nonblocking I32/I64 copies match unchanged original
+Tables/to_device for two rounds per configuration (1,605 elements in the three
+preserved datasets). Original Scratch checks retain 96 cases/480 tensor-byte
+comparisons. These are HOST metadata/submission controls, never numerical CPU
+model execution, physical fit, SDK/GPU acceptance or a performance comparison.
+
+Table preparation exits 8/2/8/8 are preserved. A preparation mistakenly rebuilt
+the previous Debug build directory, invalidating 17 artifact bindings from the
+historical 8f7c7002 receipt; its frozen source/raw results remain intact. The
+incident is recorded. New campaigns refuse existing build directories and copy
+qualified binaries/objects/archives under persistent evidence.
+[Current receipt](benchmarks/2026-10-06/read-ahead/gdn-round-table-host-qualified.json).
+
+Next: original physical state layout/five-slot startup, collective graph/bench
+selection, PLE/pending/per-context commit and cache/prefix/output composition,
+original warmup, then fresh CUDA SDK/full-model and matched uninstrumented PP/TG.
+General multi-stream PyTorch HOST allocator behavior and original early H2D
+source-retirement timing are not claimed by this serialized specialization.
 
 ## Shared original DeltaNet Scratch/native Y factory; HOST-qualified — 2026-10-06
 

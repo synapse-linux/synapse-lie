@@ -23,6 +23,10 @@ static lie_status check(lie_cuda_qwen_gdn *p,uint32_t failed,lie_error *e) {
 static int destination(lie_cuda_qwen_gdn *p,const void *data,uint64_t bytes,size_t align) {
     uintptr_t at=(uintptr_t)data,owner=(uintptr_t)p;
     if(!at || at%align || bytes>UINTPTR_MAX-at || (at<owner+sizeof(*p) && owner<at+bytes))return 0;
+    for(unsigned i=0;i<128;++i) {
+        uintptr_t q=(uintptr_t)p->pinned[i].data;uint64_t n=p->pinned[i].bytes;
+        if(q && at<q+n && q<at+bytes)return 0;
+    }
     for(unsigned i=0;i<LIE_GDN_CYCLE_FIELD_COUNT;++i) {
         lie_cuda_span a=p->fields.buffers[i];uintptr_t q=(uintptr_t)a.data;
         if(a.bytes && at<q+a.bytes && q<at+bytes)return 0;
@@ -30,7 +34,11 @@ static int destination(lie_cuda_qwen_gdn *p,const void *data,uint64_t bytes,size
     if(p->core) {size_t n=0;lie_pending_rows_plan(&p->sizes.core,&n,NULL);uintptr_t q=(uintptr_t)p->core;if(at<q+n && q<at+bytes)return 0;}
     if(p->cycle) {
         uintptr_t q=(uintptr_t)p->cycle;if(at<q+sizeof(*p->cycle) && q<at+bytes)return 0;
-        q=(uintptr_t)p->cycle->host;if(q && at<q+p->sizes.pinned_bytes && q<at+bytes)return 0;
+        q=(uintptr_t)p->cycle->host;if(q && at<q+p->sizes.fields.pinned_bytes && q<at+bytes)return 0;
+        for(unsigned i=LIE_GDN_CYCLE_INTEGERS;i<LIE_GDN_CYCLE_FIELD_COUNT;++i) {
+            lie_cuda_span s=p->cycle->fields.buffers[i];q=(uintptr_t)s.data;
+            if(q && at<q+s.bytes && q<at+bytes)return 0;
+        }
         size_t n=0;lie_cuda_gdn_pending_plan(&p->sizes.core,p->sizes.nk,p->sizes.nv,&n,NULL);
         q=(uintptr_t)p->cycle->binding;if(q && at<q+n && q<at+bytes)return 0;
     }
@@ -51,6 +59,41 @@ static lie_status acquire_y(void *ctx,uint64_t bytes,lie_cuda_span *out,lie_erro
 static lie_status retire_y(void *ctx,lie_cuda_span y,lie_error *e) {
     lie_cuda_qwen_gdn *p=ctx;return lie_cuda_memory_retire(p->memory,(lie_cache_buffer){y.data,y.bytes},e);
 }
+/* Default pinned-cache policy from the recorded PyTorch host allocator:
+ * PowerOf2Ceil(size), exact-size bin and LIFO free blocks. Completion is proven
+ * by the cycle's existing shared event/drain before returning a HOST block.
+ * Reference: third_party/pytorch-9186a08b2c-host-cache; upstream BSD notices. */
+static lie_status acquire_table(void *ctx,lie_cuda_gdn_cycle_field field,uint64_t bytes,lie_cuda_span *host,lie_cuda_span *device,lie_error *e) {
+    lie_cuda_qwen_gdn *p=ctx;uint64_t rounded=1;
+    if(field<LIE_GDN_CYCLE_INTEGERS || field>=LIE_GDN_CYCLE_FIELD_COUNT || !bytes || bytes>p->sizes.fields.bytes[field])
+        return fail(e,LIE_INVALID,"Invalid original GDN table request");
+    while(rounded<bytes)rounded*=2u;
+    lie_gdn_pinned_block *block=NULL;
+    for(unsigned i=0;i<128;++i)if(p->pinned[i].data && !p->pinned[i].active && p->pinned[i].bytes==rounded &&
+       (!block || p->pinned[i].retired>block->retired))block=p->pinned+i;
+    if(!block) {
+        for(unsigned i=0;i<128;++i)if(!p->pinned[i].data) {block=p->pinned+i;break;}
+        uint64_t budget=p->sizes.pinned_bytes-p->sizes.fields.pinned_bytes;
+        if(!block || rounded>budget-p->pinned_cached_bytes)return fail(e,LIE_RESOURCE_LIMIT,"Original GDN pinned cache exhausted");
+        void *data=NULL;lie_status r=result(p,cudaMallocHost(&data,(size_t)rounded),e);
+        if(data) {block->data=data;block->bytes=rounded;p->pinned_cached_bytes+=rounded;}
+        if(r!=LIE_OK) {if(data) {block->active=1;block->logical=bytes;*host=(lie_cuda_span){data,bytes};}return r;}
+    }
+    block->active=1;block->logical=bytes;*host=(lie_cuda_span){block->data,bytes};
+    void *data=NULL;lie_status r=lie_cuda_memory_allocate(p->memory,bytes,&data,e);
+    *device=(lie_cuda_span){data,data?bytes:0};return r;
+}
+static lie_status retire_table_host(void *ctx,lie_cuda_gdn_cycle_field field,lie_cuda_span host,lie_error *e) {
+    (void)field;lie_cuda_qwen_gdn *p=ctx;
+    if(p->pinned_serial==UINT64_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Original GDN pinned retirement generation exhausted");
+    for(unsigned i=0;i<128;++i)if(p->pinned[i].data==host.data && p->pinned[i].active && p->pinned[i].logical==host.bytes) {
+        p->pinned[i].active=0;p->pinned[i].logical=0;p->pinned[i].retired=++p->pinned_serial;return LIE_OK;
+    }
+    return fail(e,LIE_INVALID,"Original GDN pinned table has no matching active loan");
+}
+static lie_status retire_table_device(void *ctx,lie_cuda_gdn_cycle_field field,lie_cuda_span device,lie_error *e) {
+    (void)field;lie_cuda_qwen_gdn *p=ctx;return lie_cuda_memory_retire(p->memory,(lie_cache_buffer){device.data,device.bytes},e);
+}
 lie_status lie_cuda_qwen_gdn_create(const lie_qwen_mlx_config *c,const lie_cuda_qwen_gdn_options *o,lie_cuda_memory *memory,
                                     lie_cuda_qwen_buffers_group *group,lie_cuda_qwen_gdn **out,lie_error *e) {
     if(!memory || !group || !out || *out)return fail(e,LIE_INVALID,"Invalid original shared GDN destination");
@@ -69,12 +112,13 @@ lie_status lie_cuda_qwen_gdn_create(const lie_qwen_mlx_config *c,const lie_cuda_
     p->fields.buffers[LIE_GDN_CYCLE_OUT]=p->window.tensors[LIE_QWB_GOUT];
     p->fields.buffers[LIE_GDN_CYCLE_XS]=p->window.tensors[LIE_QWB_GXS];
     r=lie_pending_rows_create(&z.core,&p->core,e);if(r!=LIE_OK)return r;
-    for(unsigned i=0;i<LIE_GDN_CYCLE_FIELD_COUNT;++i)if(i<5 || i>=LIE_GDN_CYCLE_INTEGERS) {
+    for(unsigned i=0;i<5;++i) {
         void *data=NULL;r=lie_cuda_memory_allocate(memory,z.fields.bytes[i],&data,e);
         p->fields.buffers[i]=(lie_cuda_span){data,data?z.fields.bytes[i]:0};if(r!=LIE_OK)return r;
     }
     lie_cuda_gdn_y_factory factory={1,sizeof(factory),p,acquire_y,retire_y};
-    r=lie_cuda_gdn_cycle_create_factory(p->core,z.nk,z.nv,&p->fields,&factory,p->stream,z.fields.metadata_bytes,z.pinned_bytes,&p->cycle,e);
+    lie_cuda_gdn_table_factory tables={1,sizeof(tables),p,acquire_table,retire_table_host,retire_table_device};
+    r=lie_cuda_gdn_cycle_create_factories(p->core,z.nk,z.nv,&p->fields,&factory,&tables,p->stream,z.fields.metadata_bytes,z.fields.pinned_bytes,&p->cycle,e);
     if(r==LIE_OK)p->failed=0;
     return r;
 }
@@ -93,7 +137,7 @@ lie_status lie_cuda_qwen_gdn_snapshot(lie_cuda_qwen_gdn *p,lie_cuda_qwen_gdn_sta
     lie_status r=check(p,1,e);if(r!=LIE_OK)return r;
     if(!destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_gdn_status)))return fail(e,LIE_INVALID,"Invalid shared GDN status output");
     lie_cuda_qwen_gdn_status s={p->holds,p->failed || (p->cycle && p->cycle->phase==LIE_GDN_CYCLE_FAILED),p->closing,0};
-    for(unsigned i=0;i<LIE_GDN_CYCLE_FIELD_COUNT;++i)if((i<5 || i>=LIE_GDN_CYCLE_INTEGERS) && p->fields.buffers[i].data)++s.owned_allocations;
+    for(unsigned i=0;i<5;++i)if(p->fields.buffers[i].data)++s.owned_allocations;
     *out=s;return LIE_OK;
 }
 lie_status lie_cuda_qwen_gdn_close(lie_cuda_qwen_gdn **handle,lie_error *e) {
@@ -112,7 +156,12 @@ lie_status lie_cuda_qwen_gdn_close(lie_cuda_qwen_gdn **handle,lie_error *e) {
     if(p->stream && !p->drained) {r=result(p,cudaStreamSynchronize(p->stream),e);if(r!=LIE_OK)return r;p->drained=1;}
     r=lie_cuda_gdn_cycle_close(&p->cycle,e);if(r!=LIE_OK)return r;
     r=lie_pending_rows_close(&p->core,e);if(r!=LIE_OK)return r;p->closing=1;
-    for(unsigned i=LIE_GDN_CYCLE_FIELD_COUNT;i--;)if((i<5 || i>=LIE_GDN_CYCLE_INTEGERS) && p->fields.buffers[i].data) {
+    for(unsigned i=128;i--;)if(p->pinned[i].data) {
+        if(p->pinned[i].active)return fail(e,LIE_INVALID,"Shared GDN still retains a pinned table loan");
+        r=result(p,cudaFreeHost(p->pinned[i].data),e);if(r!=LIE_OK)return r;
+        p->pinned_cached_bytes-=p->pinned[i].bytes;p->pinned[i]=(lie_gdn_pinned_block){0};
+    }
+    for(unsigned i=5;i--;)if(p->fields.buffers[i].data) {
         lie_cuda_span a=p->fields.buffers[i];r=lie_cuda_memory_retire(p->memory,(lie_cache_buffer){a.data,a.bytes},e);if(r!=LIE_OK)return r;
         p->fields.buffers[i]=(lie_cuda_span){0};
     }

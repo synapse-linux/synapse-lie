@@ -29,6 +29,17 @@ typedef struct {
     lie_status (*acquire)(void *,uint64_t bytes,lie_cuda_span *,lie_error *);
     lie_status (*retire)(void *,lie_cuda_span,lie_error *);
 } lie_cuda_gdn_y_factory;
+#define LIE_CUDA_GDN_TABLE_FACTORY_ABI 1u
+typedef struct {
+    uint32_t abi_version,struct_bytes;
+    void *context;
+    /* INTEGERS/POINTERS/COMMIT_COUNTS only. Logical HOST/DEVICE extents must
+     * equal bytes; HOST is pinned, writable, retained until actual completion.
+     * Partial acquisition loans must be retired by the provider after drain. */
+    lie_status (*acquire)(void *,lie_cuda_gdn_cycle_field,uint64_t bytes,lie_cuda_span *host,lie_cuda_span *device,lie_error *);
+    lie_status (*retire_host)(void *,lie_cuda_gdn_cycle_field,lie_cuda_span,lie_error *);
+    lie_status (*retire_device)(void *,lie_cuda_gdn_cycle_field,lie_cuda_span,lie_error *);
+} lie_cuda_gdn_table_factory;
 typedef struct { lie_cuda_span conv_w,a_log,dt_bias,norm_w;float epsilon; } lie_cuda_gdn_cycle_weights;
 typedef struct {
     lie_cuda_span counts; /* Immutable HOST I32[streams]. */
@@ -49,6 +60,10 @@ lie_status lie_cuda_gdn_cycle_plan(const lie_pending_rows_options *,uint32_t nk,
  * V/PROJECTION/Y/OUT align2. No CUDA allocation or numerical execution. */
 lie_status lie_cuda_gdn_cycle_fields_plan(const lie_pending_rows_options *,uint32_t nk,uint32_t nv,
                                          lie_cuda_gdn_cycle_fields_sizes *,lie_error *);
+/* Same logical bounds, but private pinned staging is only counts/status.
+ * Exact round HOST/DEVICE tables come from the supplied original factories. */
+lie_status lie_cuda_gdn_cycle_factories_plan(const lie_pending_rows_options *,uint32_t nk,uint32_t nv,
+                                            lie_cuda_gdn_cycle_fields_sizes *,lie_error *);
 /* Creator-thread/current-device only. Pins core/binding metadata, allocates
  * private pinned table/control staging and one completion event. The arena
  * is borrowed, aligned256 and retained until close; model/state/scratch owners
@@ -82,6 +97,14 @@ lie_status lie_cuda_gdn_cycle_create_factory(lie_pending_rows *,uint32_t nk,uint
                                             const lie_cuda_gdn_cycle_fields *,const lie_cuda_gdn_y_factory *,
                                             void *stream,uint64_t metadata_budget,uint64_t pinned_budget,
                                             lie_cuda_gdn_cycle **,lie_error *);
+/* All Y/INTEGERS/POINTERS/COMMIT_COUNTS fields must be absent. Copies both
+ * factories; exact round I32 then I64 pinned/nonblocking uploads occur at begin.
+ * Pinned sources retire on the first completed frontier. DEVICE tables remain
+ * through acceptance/discard; exact accepted counts acquire only at commit.
+ * No extra compute stream, worker, copy event or unconditional HOST wait. */
+lie_status lie_cuda_gdn_cycle_create_factories(lie_pending_rows *,uint32_t nk,uint32_t nv,
+    const lie_cuda_gdn_cycle_fields *,const lie_cuda_gdn_y_factory *,const lie_cuda_gdn_table_factory *,
+    void *stream,uint64_t metadata_budget,uint64_t pinned_budget,lie_cuda_gdn_cycle **,lie_error *);
 /* Core must have begun the cohort. Bind retained original tables from stable
  * states and stage I32/I64 asynchronously on the borrowed stream. Device state
  * loans are disjoint from the whole cycle arena or complete separate fields.

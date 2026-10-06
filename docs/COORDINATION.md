@@ -1,4 +1,24 @@
+<!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
+
+## Exact GDN table factories local HOST closure — 2026-10-06
+
+Own activity remains local to feature/dgx-spark. Final HOST handles 54986 and
+25423 are collected at actual exit 0; earlier preparation/passing handles are
+terminal and retained with actual exits. No own .157/.158/.161 process, client,
+CPU/GPU build, lease, waiter, reservation, remote handle or standing plan was
+started. Official pinned PyTorch HOST allocator source was downloaded read-only
+locally; no dependency was installed and no remote machine was touched.
+
+Peer root reports 20947f9e/r29 AR37/MTP37 closure and .161 non-use; these are
+unobserved peer reports, not adopted evidence or future GPU admission. Fresh
+original lease/global/peer/thermal admission remains required for future SDK,
+GPU/model or matched PP/TG work. Collective model selection remains open.
+
+Preparation overwrote 17 artifacts in the prior Debug build directory; the
+incident and historical source/raw results are preserved. Current campaign
+binaries/objects/archives are copied to separate persistent evidence, and
+reusing an existing campaign build directory is refused.
 
 ## Shared GDN/native Y factory local HOST closure — 2026-10-06
 

@@ -66,3 +66,9 @@ lie_status lie_cuda_gdn_cycle_fields_plan(const lie_pending_rows_options *o,uint
     result.pinned_bytes=p.sizes.pinned_bytes;result.metadata_bytes=p.sizes.metadata_bytes;
     *out=result;return LIE_OK;
 }
+lie_status lie_cuda_gdn_cycle_factories_plan(const lie_pending_rows_options *o,uint32_t nk,uint32_t nv,
+                                            lie_cuda_gdn_cycle_fields_sizes *out,lie_error *e) {
+    lie_status s=lie_cuda_gdn_cycle_fields_plan(o,nk,nv,out,e);
+    if(s==LIE_OK)out->pinned_bytes=4u*(uint64_t)o->max_streams+4u;
+    return s;
+}

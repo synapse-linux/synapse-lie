@@ -37,6 +37,10 @@ typedef struct {
  * storage must be independent of borrowed inputs. Refused sizes are unchanged. */
 lie_status lie_cuda_window_shift_layout(const lie_cuda_window_shift_args *,lie_cuda_window_shift_sizes *,lie_error *);
 lie_status lie_cuda_window_shift_validate(const lie_cuda_window_shift_args *,lie_cuda_window_shift_sizes *,lie_error *);
+/* Preflight for the original count factory: COUNTS is genuinely absent.
+ * Every available HOST/DEVICE/state operand is checked; numerical enqueue
+ * still requires full validation with the actual acquired DEVICE counts. */
+lie_status lie_cuda_window_shift_factory_validate(const lie_cuda_window_shift_args *,lie_cuda_window_shift_sizes *,lie_error *);
 lie_status lie_cuda_window_shift_guard_validate(const lie_cuda_window_shift_args *,lie_cuda_span,lie_error *);
 lie_status lie_cuda_window_shift_prepare(lie_cuda_window_shift_launch *,lie_error *);
 /* GPU-only translation of the complete original _shift_windows copy/barrier:

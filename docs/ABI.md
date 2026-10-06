@@ -1,4 +1,18 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
+
+The additive GDN table-factory ABI 1 supplies copied acquire/retire operations
+for exact pinned/DEVICE I32/I64/count loans. `cycle_create_factories` requires
+all transient fields genuinely absent; `cycle_factories_plan` reduces private
+pinned staging to count/status controls. Public existing structs and legacy
+constructors remain compatible; opaque storage accounting includes the copied
+factory state. New window-shift factory preflight permits only absent DEVICE
+counts and checks every available operand; full enqueue still requires actual
+counts. [Ownership/lifetime contract](CUDA-QWEN-GDN.md).
+
+Historical component qualifications follow. Their test counts and open-gate
+statements apply to their recorded source checkpoints; the current GDN table
+factory boundary is described above and in [the current owner contract](CUDA-QWEN-GDN.md).
 
 Additive GDN Y-factory operations/constructor and preflight validators retain
 existing public cycle/round layouts. Opaque cycle storage grows and planners
