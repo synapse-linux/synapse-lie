@@ -1,5 +1,17 @@
 # Provenance and dependency boundaries
 
+The official PyTorch9186a08b2c capsule gains five untouched files for original
+BF16 argmax, function traits, typed loads, integer divider and numeric helpers.
+URL/byte/SHA inventory and original BSD3 notice are retained. Shared C17 geometry
+and typed owner accompany33 mechanically preserved original definitions,
+including complete ReduceOp; existing F32 reductions select the same class.
+Translated/generated source retains MIT AND BSD-3-Clause; first-party public
+contracts/dispatchers are MIT. Raw preprocessor branch over-extraction and a
+superseded ROCM-only shuffle are preserved as rejected source, never CUDA/GPU
+qualified. No ATen runtime or sibling project source is linked/imported.
+HOST/source checks leave SDK/vendor/math/main producer acceptance open.
+[Current provenance and scope](../docs/CUDA-REDUCE.md).
+
 Shared C17 F32/F64 top-k geometry/submission preserves original NVIDIA
 selectors, typed radix widths and the nucleus1024 CUB medium result sort.
 Official PyTorch9186a08b2c capsule gains four independently fetched original

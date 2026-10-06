@@ -1,23 +1,23 @@
 /* SPDX-License-Identifier: MIT AND BSD-3-Clause */
-/* Original PyTorch F32 max/logsumexp stages. See row_reduce.cuh and the
+/* Original PyTorch F32 max/logsumexp stages. See reduce_pinned.cuh and the
  * BSD3 reference notice in third_party/pytorch-9186a08b2c-candidates/LICENSE. */
 #include "cuda_row_reduce_internal.h"
-#include "row_reduce.cuh"
+#include "reduce_launch.cuh"
 #include <cstdio>
-using namespace lie_row_pinned;
+using namespace lie_reduce_pinned::at::native;
 namespace {
-template<class Ops> void launch_reduce(const lie_cuda_row_reduce_args *a,
-    const lie_cuda_row_reduce_sizes *z,const float *input,float *output,int64_t *indices) {
+template<class Ops,class Identity> void launch_reduce(const lie_cuda_row_reduce_args *a,
+    const lie_cuda_row_reduce_sizes *z,const float *input,float *output,int64_t *indices,const Ops &ops,Identity identity) {
     auto scratch=(unsigned char *)a->scratch.data;
-    Reduction<Ops> reduction={Ops{},z->config,input,output,indices,
-        (typename Ops::arg_t *)(scratch+z->global_offset),
-        (int *)(scratch+z->semaphore_offset),(const uint32_t *)a->guard.data};
-    uint32_t shared=sizeof(typename Ops::arg_t)==16?z->max_shared_bytes:z->scalar_shared_bytes;
-    dim3 grid(z->config.grid_x,z->config.ctas_per_output),block(z->config.block_width,z->config.block_height);
-    cudaStream_t stream=(cudaStream_t)a->stream;
-    if(z->config.output_vec_size==4)reduce_kernel<Ops,128><<<grid,block,shared,stream>>>(reduction);
-    else if(z->config.output_vec_size==2)reduce_kernel<Ops,256><<<grid,block,shared,stream>>>(reduction);
-    else reduce_kernel<Ops,512><<<grid,block,shared,stream>>>(reduction);
+    lie_cuda_reduce_calculators calc={};
+    /* Shape was already validated by the C17 enqueue owner. */
+    lie_cuda_reduce_calculators_plan(a->rows,a->columns,4,4,&calc,nullptr);
+    uint32_t shared=sizeof(Identity)==16?z->max_shared_bytes:z->scalar_shared_bytes;
+    auto counters=z->semaphore_bytes?(int *)(scratch+z->semaphore_offset):nullptr;
+    std::optional<char *> extra=indices?std::optional<char *>((char *)indices):std::nullopt;
+    lie_reduce_launch::launch<float,float>(z->config,calc,input,output,extra,
+        scratch+z->global_offset,counters,shared,a->stream,(const uint32_t *)a->guard.data,
+        ops,identity,indices?2:1);
 }
 template<uint32_t Op> __global__ void pointwise(const float *input,float *amax,
     float *absolute,unsigned char *mask,float *exponent,float *lse,
@@ -48,15 +48,15 @@ extern "C" lie_status lie_cuda_row_reduce_launch(uint32_t op,
     auto scratch=(unsigned char *)a->scratch.data;
     float *amax=(float *)(scratch+z->amax_offset),*exponent=(float *)(scratch+z->exp_offset);
     switch(op) {
-    case LIE_ROW_MAX_INDEX:launch_reduce<Max>(a,z,(const float *)a->input.data,
-        (float *)a->maximum.data,(int64_t *)a->first_index.data);break;
-    case LIE_ROW_AMAX:launch_reduce<Amax>(a,z,(const float *)a->input.data,amax,nullptr);break;
+    case LIE_ROW_MAX_INDEX:launch_reduce(a,z,(const float *)a->input.data,
+        (float *)a->maximum.data,(int64_t *)a->first_index.data,MaxOps<float>{},thrust::pair<float,int64_t>(-INFINITY,0));break;
+    case LIE_ROW_AMAX:launch_reduce(a,z,(const float *)a->input.data,amax,nullptr,func_wrapper<float>(MaxNanFunctor<float>{}),-INFINITY);break;
     case LIE_ROW_ABS:launch_pointwise<LIE_ROW_ABS>(a,z,a->rows);break;
     case LIE_ROW_EQUAL_INFINITY:launch_pointwise<LIE_ROW_EQUAL_INFINITY>(a,z,a->rows);break;
     case LIE_ROW_MASK_INFINITY:launch_pointwise<LIE_ROW_MASK_INFINITY>(a,z,a->rows);break;
     case LIE_ROW_SUBTRACT:launch_pointwise<LIE_ROW_SUBTRACT>(a,z,a->rows*a->columns);break;
     case LIE_ROW_EXP:launch_pointwise<LIE_ROW_EXP>(a,z,a->rows*a->columns);break;
-    case LIE_ROW_SUM:launch_reduce<Sum>(a,z,exponent,(float *)a->logsumexp.data,nullptr);break;
+    case LIE_ROW_SUM:launch_reduce(a,z,exponent,(float *)a->logsumexp.data,nullptr,original_sum_ops<float>(),0.0f);break;
     case LIE_ROW_LOG:launch_pointwise<LIE_ROW_LOG>(a,z,a->rows);break;
     case LIE_ROW_ADD:launch_pointwise<LIE_ROW_ADD>(a,z,a->rows);break;
     default:if(e)std::snprintf(e->message,sizeof(e->message),"Invalid CUDA row-reduction stage");return LIE_INVALID;

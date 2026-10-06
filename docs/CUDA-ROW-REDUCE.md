@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original F32 candidate reductions as a standalone numerical component
 
+Current selected CUDA source now uses the complete mechanically preserved
+original ReduceOp shared with BF16/F64/I64 reductions. F32 public layouts and
+ten stages remain unchanged; prior private row_reduce.cuh is unselected.
+Debug12/sanitizer12 and960 original F32 HOST configurations pass; current CUDA
+compilation/arithmetic remains open. [Current scope](CUDA-REDUCE.md).
+The earlier qualification below retains its recorded source scope.
+
 The [prepared collective packet producer](CUDA-DRAFT-PACKET.md) now selects
 this component in C17 source, with HOST wiring/sanitizer qualification. Actual
 CUDA arithmetic/vendor equivalence remain open. The standalone qualification

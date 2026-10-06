@@ -3,6 +3,7 @@
  * 9186a08b2c12b534aa935ca92e3f94834939c06a. Original BSD-3-Clause notice:
  * third_party/pytorch-9186a08b2c-candidates/LICENSE. */
 #include "lie/cuda_row_reduce.h"
+#include "cuda_reduce_geometry.h"
 #include <limits.h>
 #include <stdio.h>
 
@@ -10,72 +11,20 @@ static lie_status fail(lie_error *e, const char *m) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",m);
     return LIE_INVALID;
 }
-static uint32_t minimum(uint32_t a,uint32_t b) {return a<b?a:b;}
-static uint32_t maximum(uint32_t a,uint32_t b) {return a>b?a:b;}
-static uint32_t div_up(uint32_t a,uint32_t b) {return a/b+(a%b!=0);}
-static uint32_t last_pow2(uint32_t n) {
-    n|=n>>1;n|=n>>2;n|=n>>4;n|=n>>8;n|=n>>16;
-    return maximum(1,n-(n>>1));
-}
 static uint64_t aligned(uint64_t n) {return (n+15u)&~UINT64_C(15);}
 
 lie_status lie_cuda_row_reduce_plan(uint32_t rows,uint32_t columns,
     const lie_cuda_row_reduce_device *device,lie_cuda_row_reduce_sizes *out,lie_error *e) {
-    if(!out || !device || !rows || rows>LIE_CUDA_ROW_REDUCE_MAX_ROWS || !columns ||
-       !device->multiprocessors || !device->max_threads_per_multiprocessor ||
-       (uint64_t)rows*columns*4>(uint64_t)INT32_MAX+3)
+    if(!out || rows>LIE_CUDA_ROW_REDUCE_MAX_ROWS)
         return fail(e,"Invalid contiguous F32 CUDA row-reduction shape or device");
-    lie_cuda_row_reduce_sizes z={0};
-    lie_cuda_row_reduce_config *c=&z.config;
-    c->rows=rows;c->columns=columns;c->step_input=1;c->step_output=1;c->ctas_per_output=1;
-    /* TensorIterator coalesces a singleton reduced dimension into outputs.
-     * With aligned contiguous input this selects output vectors 4/2/1. */
-    uint32_t fastest=columns!=1,dim0=fastest?columns:rows,dim1=fastest?rows:1;
-    c->output_vec_size=1;
-    if(fastest && dim0>=128) {c->vectorize_input=1;dim0/=4;}
-    else if(!fastest) {
-        c->output_vec_size=4;
-        while(rows%c->output_vec_size)c->output_vec_size/=2;
-        dim0/=c->output_vec_size;
-    }
-    uint32_t max_threads=512/c->output_vec_size;
-    uint32_t dim0_pow2=dim0<max_threads?last_pow2(dim0):max_threads;
-    uint32_t dim1_pow2=dim1<max_threads?last_pow2(dim1):max_threads;
-    c->block_width=minimum(dim0_pow2,32);
-    c->block_height=minimum(dim1_pow2,max_threads/c->block_width);
-    c->block_width=minimum(dim0_pow2,max_threads/c->block_height);
-    c->num_threads=c->block_width*c->block_height;
-    if(fastest) {c->input_mult[0]=c->step_input;c->step_input*=c->block_width;}
-    else {c->output_mult[0]=c->step_output;c->step_output*=c->block_width;}
-    uint32_t threshold=minimum(c->block_height*16,256);
-    if(div_up(columns,c->step_input)>=threshold) {
-        c->input_mult[1]=c->step_input;c->step_input*=c->block_height;
-    } else {
-        c->output_mult[1]=c->step_output;c->step_output*=c->block_height;
-    }
-    uint64_t target=(uint64_t)device->multiprocessors*
-        (device->max_threads_per_multiprocessor/c->num_threads);
-    if(!target || target>INT32_MAX)return fail(e,"Invalid CUDA reduction occupancy attributes");
-    c->grid_x=div_up(rows/c->output_vec_size,c->step_output);
-    uint32_t values=div_up(columns,c->step_input);
-    if(c->input_mult[1] && values>=256 && c->grid_x<=target) {
-        uint32_t ctas1=div_up((uint32_t)target,c->grid_x);
-        uint32_t ctas2=div_up(values,16),ctas3=div_up(values,256);
-        c->ctas_per_output=maximum(minimum(ctas1,ctas2),ctas3);
-        if(c->ctas_per_output>1) {
-            c->input_mult[2]=c->step_input;
-            c->step_input*=c->ctas_per_output;
-        }
-    }
+    lie_cuda_reduce_geometry g;
+    lie_status r=lie_cuda_reduce_geometry_plan(rows,columns,4,16,device,&g,e);
+    if(r!=LIE_OK)return r;
+    lie_cuda_row_reduce_sizes z={0};z.config=g.config;
     z.input_bytes=(uint64_t)rows*columns*4;
     z.max_bytes=z.lse_bytes=(uint64_t)rows*4;z.index_bytes=(uint64_t)rows*8;
-    if(c->input_mult[1] || c->block_width>32) {
-        z.max_shared_bytes=c->num_threads*16;z.scalar_shared_bytes=c->num_threads*4;
-    }
-    if(c->input_mult[2]) {
-        z.global_bytes=(uint64_t)16*rows*c->ctas_per_output;
-        z.semaphore_bytes=(uint64_t)c->grid_x*4;
-    }
+    z.max_shared_bytes=g.shared_bytes;z.scalar_shared_bytes=g.shared_bytes/4;
+    z.global_bytes=g.global_bytes;z.semaphore_bytes=g.semaphore_bytes;
     z.abs_offset=aligned(z.max_bytes);
     z.mask_offset=aligned(z.abs_offset+z.max_bytes);
     z.exp_offset=aligned(z.mask_offset+rows);

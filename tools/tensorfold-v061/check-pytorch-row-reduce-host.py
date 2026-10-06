@@ -32,6 +32,7 @@ def main():
     parser.add_argument('--binary', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--cxx', default='g++')
+    parser.add_argument('--typed', action='store_true', help='Compare BF16 argmax/F64 max/I64 sum whole-cohort plans')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
     reference = root / 'third_party/pytorch-9186a08b2c-candidates'
@@ -115,6 +116,47 @@ int main() {
   }
 }
 '''
+    if args.typed:
+        preamble = preamble.replace('TensorIteratorBase(int64_t rows,int64_t cols):shape_{cols,rows},\n    operands_{{{cols==1?4:0,4}},{{4,cols*4}}},n(rows),v(cols) {coalesce_dimensions();}',
+            '''int outputs;
+  TensorIteratorBase(int64_t rows,int64_t cols,unsigned scalar_bytes,unsigned operation):shape_{cols,rows},
+    operands_{{{cols==1?8:0,8}},{{int64_t(scalar_bytes),cols*scalar_bytes}}},n(rows),v(cols),outputs(operation==1?2:1) {
+      if(operation==1)operands_.insert(operands_.begin()+1,operands_.front());
+      coalesce_dimensions();
+    }''')
+        preamble = preamble.replace('int ntensors() const {return 2;}','int ntensors() const {return outputs+1;}')
+        preamble = preamble.replace('int noutputs() const {return 1;}','int noutputs() const {return outputs;}')
+        # The exact original config/iterator methods remain unchanged. BF16
+        # here is only a two-byte type used by sizeof in metadata selectors.
+        program = preamble + '\n\n'.join(parts) + r'''
+struct BF16 {uint16_t bits;};
+template<class Scalar,class Acc> void original(unsigned op,unsigned n,unsigned v,unsigned sm,unsigned threads) {
+  at::cuda::properties={(int)sm,(int)threads};
+  TensorIterator iter{n,v,sizeof(Scalar),op};
+  auto c=setReduceConfig<Acc,Scalar,4>(iter);
+  auto global=c.global_memory_size();
+  uint64_t semaphore_offset=(uint64_t(global)+15u)&~uint64_t(15);
+  uint64_t scratch=(semaphore_offset+c.semaphore_size()+15u)&~uint64_t(15);
+  std::printf("[%u,%u,%u,%u,%u,%d,%d,%d,%d,%d,%d,%u,%d,%d,%d,%d,%d,%d,%d,%u,%lld,%d,%d,%llu,%llu,%llu,%llu,%llu,%d,%d,%llu,%llu,%llu]\n",
+    op,n,v,sm,threads,c.block_width,c.block_height,c.num_threads,c.step_input,c.step_output,
+    c.ctas_per_output,c.grid().x,c.input_mult[0],c.input_mult[1],c.input_mult[2],
+    c.output_mult[0],c.output_mult[1],c.vectorize_input,c.output_vec_size,(unsigned)sizeof(Acc),
+    (long long)global,c.semaphore_size(),c.shared_memory_size(),
+    (unsigned long long)n*v*sizeof(Scalar),(unsigned long long)(op==0?0:uint64_t(n)*8),
+    (unsigned long long)(op==2?0:uint64_t(n)*8),(unsigned long long)semaphore_offset,(unsigned long long)scratch,
+    iter.num_reduce_dims(),iter.ndim()-iter.num_reduce_dims(),(unsigned long long)sizeof(Scalar),8ull,
+    (unsigned long long)v*sizeof(Scalar));
+}
+int main() {
+  unsigned op,n,v,sm,threads;
+  while(std::scanf("%u %u %u %u %u",&op,&n,&v,&sm,&threads)==5) {
+    if(op==0)original<BF16,std::pair<float,int64_t>>(op,n,v,sm,threads);
+    else if(op==1)original<double,std::pair<double,int64_t>>(op,n,v,sm,threads);
+    else {assert(op==2);original<int64_t,int64_t>(op,n,v,sm,threads);}
+  }
+}
+'''
+        program = program.replace('#include <cstdlib>','#include <cstdlib>\n#include <cassert>')
     destination = args.output.resolve()
     destination.parent.mkdir(parents=True, exist_ok=True)
     source = destination.with_suffix('.original.cpp')
@@ -130,8 +172,8 @@ int main() {
     native = subprocess.run([str(args.binary.resolve()), '--plan-json'], check=True,
                             stdout=subprocess.PIPE, text=True)
     cases = [json.loads(line) for line in native.stdout.splitlines()]
-    assert len(cases) == 960
-    query = ''.join(' '.join(str(value) for value in case[:4]) + '\n' for case in cases)
+    assert len(cases) == (2060 if args.typed else 960)
+    query = ''.join(' '.join(str(value) for value in case[:5 if args.typed else 4]) + '\n' for case in cases)
     compared = subprocess.run([str(binary)], input=query, check=True,
                               stdout=subprocess.PIPE, text=True)
     expected = [json.loads(line) for line in compared.stdout.splitlines()]
@@ -145,9 +187,10 @@ int main() {
         'original_binary_sha256': hashlib.sha256(binary.read_bytes()).hexdigest(),
         'native_binary_sha256': hashlib.sha256(args.binary.read_bytes()).hexdigest(),
         'compile_command': compile_command, 'compile_exit': compiled.returncode,
-        'columns': sorted({case[1] for case in cases}),
-        'cohort_rows': sorted({case[0] for case in cases}),
-        'device_attributes': sorted({tuple(case[2:4]) for case in cases}),
+        'columns': sorted({case[2 if args.typed else 1] for case in cases}),
+        'cohort_rows': sorted({case[1 if args.typed else 0] for case in cases}),
+        'device_attributes': sorted({tuple(case[3:5] if args.typed else case[2:4]) for case in cases}),
+        'typed_bf16_f64_i64': args.typed,
         'cases': cases, 'cuda_compiled': False, 'gpu_arithmetic_tested': False,
         'original_weight_inference': False, 'performance_parity': False,
         'whole_algorithm_parity': False,

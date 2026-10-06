@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Original BF16 argmax, F64 maximum and I64 sum now have shared C17 planning and
+submission. Numerical source preserves the complete original ReduceOp, also
+selected by F32 reductions. Debug12/sanitizer12 and2060 typed/960 F32 original
+HOST configurations pass. SDK/GPU math and main producer integration remain
+open; no new performance result follows. [Scope](docs/CUDA-REDUCE.md).
+
 Original F64 top-k and the inplace CUB sort used by the nucleus1024 shortlist
 now have shared C17 planning/submission and preserved numerical source. Whole
 main cohorts up to65,535 rows use the original selectors; no16-row splitting.

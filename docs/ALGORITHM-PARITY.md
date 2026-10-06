@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Direct BF16 argmax, paired F64 maximum and I64 sum now have shared C17 control.
+Numerical source preserves the complete original ReduceOp, also used by F32
+reductions. Debug12/sanitizer12 and2060 typed/960 F32 original HOST configurations
+pass. SDK/vendor/math, BF16 singleton fill and main producer selection remain
+open. Mass/shares/small/large sort/fallback and request/warm/cut/prefix/pressure/
+GPU/performance gates remain required. [Current scope](CUDA-REDUCE.md).
+
 Original main-cohort F32/F64 top-k and the nucleus1024 inplace medium sort
 now have shared C17 control and preserved numerical source. Debug11/sanitizer11
 pass;2088 original geometry/allocation layouts and208 original medium-sort plans

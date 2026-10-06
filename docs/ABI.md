@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Independent cuda_reduce.h ABI1 adds BF16 argmax, F64 max with both values/
+indices and I64 sum. Whole1..65535-row plans retain original byte-index bounds
+and calculator dimensions/strides. Used loans are disjoint; unused outputs/
+scratch must be empty. Refusal preserves plans and submits nothing. Retain
+loans through caller completion/drain after partial failure. No allocation/
+query/readback/event/wait/State publication is added. F32 public layouts are
+unchanged; new libraries/private ReduceOp/CUDA flags require coherent SDK
+rebuilding. HOST/source checks confer no model capability. [Scope](CUDA-REDUCE.md).
+
 Additive `cuda_topk.h` F64 and sorted entries retain ABI1 args/sizes/scan layouts.
 The shared row limit grows to65,535 within the checked byte-index bound; F64
 plans carry eight-byte values/desires and original count widths. Sorted entries

@@ -11,6 +11,11 @@
       "sha256": "61c15b1f58fe964c537301ebe6daecc25dd6244653a7c55c5bab1fb26d75fe80",
       "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/CollapseDims.h"
     },
+    "aten/src/ATen/NumericUtils.h": {
+      "bytes": 5137,
+      "sha256": "2ac2aec325c036bdca70db9d9eac6103a6c4fae44d8f632edc75c82f3dc40af7",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/NumericUtils.h"
+    },
     "aten/src/ATen/TensorIterator.cpp": {
       "bytes": 64548,
       "sha256": "8587cb2a9efcc0d7b85951cec640208ef6f94f5bd420dca3cf60ef4a75a17f26",
@@ -46,6 +51,11 @@
       "sha256": "cc430d2a7482edaff34b7b4ede7e5330ca18b9caf3333025a5d59aa9fe1ed111",
       "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/cuda/cub.cuh"
     },
+    "aten/src/ATen/cuda/detail/IntegerDivider.cuh": {
+      "bytes": 4019,
+      "sha256": "a8f25f13f760d958eb33c96036ded8540ee5b5183e5f5aadf765c90925bec3fa",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/cuda/detail/IntegerDivider.cuh"
+    },
     "aten/src/ATen/cuda/detail/KernelUtils.h": {
       "bytes": 1535,
       "sha256": "b23d1650a0ab7e367705298784ccf55d10af25f443e9c8ab442c2919533c6339",
@@ -60,6 +70,11 @@
       "bytes": 3240,
       "sha256": "568d92f7e239b3003592fe3b171da8f3237ac041d0464724d24f5fa6af17d85c",
       "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/cuda/detail/TensorInfo.cuh"
+    },
+    "aten/src/ATen/detail/FunctionTraits.h": {
+      "bytes": 3062,
+      "sha256": "1b9e2230038a36ae64aa1325714dd3aa428e0fee1c9914a844c320a0b7f19976",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/detail/FunctionTraits.h"
     },
     "aten/src/ATen/native/ReduceOps.cpp": {
       "bytes": 85677,
@@ -95,6 +110,11 @@
       "bytes": 49986,
       "sha256": "cade7b14eb5b1d50947cc5e4141eb625a24326184909ce7a81257041c2de34b7",
       "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/Reduce.cuh"
+    },
+    "aten/src/ATen/native/cuda/ReduceArgMaxKernel.cu": {
+      "bytes": 1392,
+      "sha256": "c56a107521690861b43422515d9b17791092bde639a3620093428b6e0e603935",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/ReduceArgMaxKernel.cu"
     },
     "aten/src/ATen/native/cuda/ReduceMaxValuesKernel.cu": {
       "bytes": 1816,
@@ -170,6 +190,11 @@
       "bytes": 44,
       "sha256": "de4d808d8f961cce54acc12bda7628257aa7ddaabeb230fd15ee516605eafaa1",
       "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/c10/macros/Macros.h"
+    },
+    "c10/util/Load.h": {
+      "bytes": 924,
+      "sha256": "fc3896575045fccfac3e5ad94acb81dd8072f97da54eb13b95f0594a3641f3b3",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/c10/util/Load.h"
     },
     "torch/headeronly/macros/Macros.h": {
       "bytes": 27451,

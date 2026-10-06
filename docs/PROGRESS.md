@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original typed reductions and complete shared ReduceOp — 2026-10-07
+
+Independent C17 control now covers direct BF16 argmax, paired F64 max/I64
+indices and I64 sum over whole cohorts. Shared original geometry and byte-offset
+calculators serve new ABI1 and existing F32 reductions. Numerical source
+preserves33 original definitions and the entire ReduceOp; no ATen runtime.
+F32 public layouts and ten stages remain. No execution allocation/query,
+readback/worker/event/wait or accepted State publication is added.
+
+Debug12 and ASan/UBSan/LeakSanitizer12 pass outside ptrace. 2060 typed and960
+F32 original geometry/calculator/allocation cases match. Initial extractor1,
+unconfigured-target build2, superseded ROCM-only shuffle and source-review
+rejected over-extraction remain preserved; final commands exit0. BF16 argmax
+singleton fill, SDK/vendor/math and main producer selection remain open.
+Mass/shares/sort/fallback/request/warm/cut/prefix/pressure and integrated GPU/
+performance gates remain; bench stays AR. [Contract and receipt](CUDA-REDUCE.md).
+
 ## Original F64 top-k and nucleus1024 result sort — 2026-10-07
 
 Shared C17 top-k now admits original whole main cohorts beyond16 rows, with

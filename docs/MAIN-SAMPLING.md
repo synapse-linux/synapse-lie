@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original main sampling control and nucleus HOST rule
 
+Direct BF16 greedy argmax, paired F64 maximum and I64 sum now have independent
+C17 control and complete original ReduceOp source. HOST qualification does not
+select or qualify the main producer. [Typed reductions](CUDA-REDUCE.md).
+
 Current numerical source also includes whole-cohort F32/F64 top-k and the
 original CUB medium result sort for the nucleus1024 shortlist. Its focused
 HOST/source checks do not select or qualify the main GPU producer.
