@@ -109,11 +109,14 @@ class CudaReport(unittest.TestCase):
         rows[0].update(gdn_flow='collective', collective_slots=5, state_policy='shared-original-slots',
                        collective_device_bytes=30, collective_pinned_bytes=10, collective_metadata_bytes=10)
         for row in rows:
-            if row['event'] == 'run': row['gdn_flow'] = 'collective'
+            if row['event'] == 'run':
+                row['gdn_flow'] = 'collective'
+                row['admission'] = dict(policy='original-cache-policy', held_bytes=0, waits=0, ends=0)
         rows.insert(-1, dict(event='native_memory', failed=0, allocated_bytes=0))
         result = self.read(rows)
         self.assertEqual(result['observations'], [rows[-2]])
         self.assertIn('shared-original-slots', result['aggregation'])
+        self.assertEqual(result['runs'][0]['timing']['admission']['policy'], 'original-cache-policy')
         rows[-2]['failed'] = 1
         with self.assertRaises(ValueError): self.read(rows)
 

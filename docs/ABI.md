@@ -1,10 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
-Additive Qwen-collective ABI1 owns the shared model execution lifecycle:
-plan/create, copied windows, optional prompt prefetch, bounded step/snapshot,
+Qwen-collective options ABI2 owns the shared model execution lifecycle:
+plan/create, request admit/make_room/admission_snapshot, copied windows,
+optional prompt prefetch, bounded step/snapshot,
 full-window accept, reset/cancel and checked close. It borrows resident weights,
 the native allocator/queue and shared PLE pipeline until close succeeds.
+ABI2 explicitly requires admission before windows; existing public layouts
+are unchanged, and old ABI1 options refuse safely. An explicit memory-options
+constructor keeps environment parsing in the client. Policy/gate metadata
+joins owned accounting and retirement; request snapshots are additive.
 READY logits remain DEVICE loans through acceptance; IDLE follows the actual
 commit frontier. Existing GDN ABI gains checked abort for abandoned mutable
 cycles, without changing public layouts. The benchmark opt-in uses this ABI;

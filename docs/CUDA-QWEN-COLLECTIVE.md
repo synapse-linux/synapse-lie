@@ -1,11 +1,81 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Shared collective Qwen executor
 
-The additive `lie/cuda_qwen_collective.h` ABI1 connects the original shared
+The `lie/cuda_qwen_collective.h` options ABI2 connects the original shared
 buffer/GDN/State ownership to a C17 forward path. `synapse-lie-bench` selects
 it with `--gdn-flow collective`. Model execution and mutable State ownership
 live in the core; the client handles request selection, sampling and reports.
 The HTTP layer is not involved.
+
+## Verified progress toward one-to-one conversion
+
+The conversion now has a complete shared resource owner and an actual C17
+collective forward connected to the benchmark. The preceding CUDA checkpoint
+matches **256/256 output tokens** against unchanged TensorFold at 8K. Current
+source additionally connects the existing shared original cache policy to
+those actual State/allocator owners: admission grows for the entire prompt,
+round decisions follow original ordering, and finish returns cache bytes to
+the gate. These are concrete algorithm/integration improvements.
+
+At 8K, original admission requests `8192+6+2` rows and grows once from 256
+to 16,384. The preceding window-by-window path grew first to 8,192 and later
+to 16,384 during prefill. Current `begin` performs no cache resize. This removes
+that extra relocation from the prompt passes; its performance effect still
+requires a fresh matched GPU measurement. The client also now preserves the
+original logical+7 physical limit rather than rejecting valid near-limit
+requests. Numerical operators and the reactive layer quantum are unchanged.
+
+Keep performance comparisons at the same context and timing scope. Historical
+128K native/original prefill is 1,600.90/2,341.08 token/s; the preceding 8K
+first-trial prompt-to-sample rate is 2,296.66/2,722.83 token/s. Different prompt
+lengths/startup profiles do not demonstrate a before/after speedup.
+
+## Request admission and cache policy
+
+ABI2 requires `admit` before windows and `make_room` between retired rounds.
+Existing structure layouts are unchanged; ABI1 options refuse explicitly
+rather than silently receiving the new admission precondition. Default
+construction enables the policy. `create_with_memory` accepts explicit
+memory-live options; the bench passes the original reserve environment value,
+while core code reads no environment variables.
+
+After shared startup and before private numerical preparation, the core
+captures available+reserved-allocated room from the shared CUDA allocator.
+The AR profile has original workspace_bytes=0 and gate reserve 2 GiB. Admission
+uses original LIFO slots, output clipping and full-prompt growth with the
+depth+2 margin; an alone request retains the original failed-fit bypass.
+`State.cache_bytes` includes the dormant head and excludes BF16 dummy scales.
+Growth/shrink callbacks use actual queue-ordered cache owners; accounting and
+empty ordering come from the already-qualified `lie_cache_policy`.
+
+`make_room` applies oldest-first growth/newest-first termination through actual
+State reset and pending-row retirement callbacks. Status identifies physical
+slots, request IDs, capacities, limits, waiting/ended requests and gate counters.
+The client maps users to physical slots, waits on declined admissions, retires
+completed requests and reports pressure terminations as failures. Successful
+finish returns cache bytes and the slot; it adds no inference worker or queue.
+Logical 262,144 uses physical 262,151 and QSA stride 65,538.
+
+The focused owner passes Debug and ASan/UBSan/LeakSanitizer, covering admission
+before forward, boundary count clipping/alone bypass, no-room refusal with
+unchanged outputs, gate take/give and actual newest termination followed by a
+survivor's next round. The actual client compiles against HOST CUDA interfaces;
+existing report tests retain nested admission observations. These are control/
+ownership checks, not new model output/timing evidence. Logs/exits are retained
+under `evidence/collective-admission-{dev,san}-r1`, including preparation failures.
+The fixture emulates legacy cudaFree synchronization described in
+[NVIDIA's allocator documentation](https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/stream-ordered-memory-allocation.html);
+production gains no extra explicit drain.
+[Source, artifact and command/exit receipt](benchmarks/2026-10-06/collective-admission/verification.json)
+binds this HOST increment. It supplies no additional GPU timing.
+
+Remaining gates include a fresh CUDA build/model comparison of this admission
+increment, original synthetic warmup/cut, remembered-prefix integration and
+pressure behavior on GPU. Suspending a waiting stream that still owns pending
+shared scratch is not qualified: `begin` retains its full-cohort refusal and
+never erases accepted rows to admit peers. Conservative worst-window planning
+also remains distinct from original dynamic physical memory fit. MTP/vision
+algorithms remain with their separate forks.
 
 ## Execution and ownership
 
@@ -84,7 +154,7 @@ outside ptrace. These checks are HOST ownership/format evidence only.
 The first CUDA build and C1 model result are recorded below. Full logit/state
 comparison and matched performance acceptance remain open.
 Full algorithm acceptance also requires original synthetic warmup/cut,
-MemoryGate/eviction and complete shared prefix/request/output policy. The
+fresh GPU admission/pressure qualification and complete prefix policy. The
 bench's repeated request warmups currently differ from original startup.
 LIE fault/status observations add work that must be included when comparing
 uninstrumented PP/TG against the frozen original. MTP/vision remain in their
@@ -93,6 +163,7 @@ unless a relevant regression or change justifies them.
 
 ## First GPU integration result
 
+This preceding ABI1 checkpoint predates the admission increment above.
 Source `7cb4366df3ea63f628078d47d58ecc47393d4822`, 317-file capsule
 `5436d1f0c3008357`, builds and links the actual ARM64/SM121 benchmark. Its
 SHA-256 is `9def631a32609990fd64d37046dadaca25271b2c493cab102ec7b46ceed2632b`.

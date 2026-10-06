@@ -14,6 +14,14 @@ new C17 and CUDA control units were compiled from current source. Full model
 state/logit, algorithm and performance qualification remains open.
 [Current integration scope](../docs/CUDA-QWEN-COLLECTIVE.md).
 
+The current collective policy binding independently connects original
+MultiDecoder admission/count/growth ordering and State cache-byte geometry
+at that same frozen pin to the existing generic C17 cache policy. Original
+sources/licenses/numerical kernels remain unchanged; production introduces
+no Python environment/runtime access. ABI2 makes request admission explicit.
+This binding has focused HOST/sanitizer qualification, pending fresh GPU
+model/pressure/whole-algorithm and performance comparison.
+
 The complete original window geometry and C17 resource group independently
 translate official TensorFold state.py Buffers/_MoECfg, attention.py
 AttnScratch, cuda/moe.py MoEBuffers and cuda/experts.py Plan/max_items, plus

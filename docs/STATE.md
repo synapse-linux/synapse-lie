@@ -12,6 +12,16 @@ restores EOS history and shrinks grown caches to their initial capacity.
 Prefix reuse, eviction and speculative prefix acceptance remain separate open
 integration gates. [Collective lifecycle](CUDA-QWEN-COLLECTIVE.md).
 
+Current request admission connects the shared original cache policy to these
+States: full-prompt growth, LIFO slot ownership, live gate accounting and
+oldest-first room/newest-first termination. Completed requests reset/shrink
+once and release their slots. Physical capacity includes the original depth+1
+reserve; the benchmark keeps its separate logical limit. Request metadata is
+published only on successful admission, and no-room leaves result outputs
+unchanged. A waiting pending stream cannot be omitted from shared scratch
+without retirement; full-cohort refusal remains. HOST controls qualify this
+binding; fresh GPU state/pressure comparison remains open.
+
 Historical component contracts follow.
 
 The additive original physical State owner uses one CONV allocation, two

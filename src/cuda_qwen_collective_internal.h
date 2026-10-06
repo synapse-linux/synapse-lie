@@ -9,6 +9,7 @@
 #include "lie/cuda_gdn.h"
 #include "lie/cuda_moe_mixed.h"
 #include "lie/cuda_window_shift.h"
+#include "lie/cuda_memory_live.h"
 #include "cuda_qwen_slots_internal.h"
 #include <pthread.h>
 #define LIE_QCOL_SLOTS 16u
@@ -37,6 +38,9 @@ struct lie_cuda_qwen_collective {
     lie_cuda_memory *memory;void *stream;
     lie_io *io;lie_qwen_ple_pipeline *pipeline;
     lie_cuda_qwen_slots *slots;lie_cuda_qwen_slots_view view;
+    lie_cache_policy *policy;lie_memory_live_options live_options;
+    uint32_t prompt_rows[LIE_QCOL_SLOTS],output_limits[LIE_QCOL_SLOTS],ended_mask;
+    uint64_t next_stream_id;
     uint32_t weights_pinned,memory_pinned,pipeline_pinned,slots_held,drained;
     lie_cuda_completion *completion;
     lie_cuda_completion_ticket completion_ticket;
@@ -73,6 +77,11 @@ lie_status lie_qcol_commit(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_tables(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_allocate(lie_cuda_qwen_collective *,uint64_t,lie_cuda_span *,lie_error *);
 lie_status lie_qcol_retire(lie_cuda_qwen_collective *,lie_cuda_span *,lie_error *);
+lie_status lie_qcol_owner(lie_cuda_qwen_collective *,uint32_t,lie_error *);
+lie_status lie_qcol_cache_resize(lie_cuda_qwen_collective *,uint32_t,uint32_t,lie_error *);
+lie_status lie_qcol_state_reset(lie_cuda_qwen_collective *,uint32_t,lie_error *);
+lie_status lie_qcol_policy_plan(uint32_t,uint32_t,uint64_t *,lie_error *);
+lie_status lie_qcol_policy_create(lie_cuda_qwen_collective *,lie_error *);
 /* Small DEVICE control operations. Numerical operators remain the existing
  * attributed TensorFold ports; these only fill/gather/combine LIE fault flags. */
 #ifdef __cplusplus

@@ -160,12 +160,12 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
     p->session.device_budget_bytes=p->sizes.device_bytes;p->session.pinned_budget_bytes=p->sizes.pinned_bytes;p->session.host_budget_bytes=p->sizes.host_bytes;
 #ifdef LIE_CUDA_COLLECTIVE
     if(o->original_gdn==2) {
-        if(n+o->outputs+7>o->context || o->keep_prefill_logits)return LIE_INVALID;
-        p->collective=(lie_cuda_qwen_collective_options){1,sizeof(p->collective),o->users<5?5:o->users,6,o->chunk,o->context,o->kv_bits==16?0:8,UINT64_MAX,UINT64_MAX,UINT64_MAX};
+        if(o->keep_prefill_logits)return LIE_INVALID;
+        p->collective=(lie_cuda_qwen_collective_options){LIE_CUDA_QWEN_COLLECTIVE_ABI,sizeof(p->collective),o->users<5?5:o->users,6,o->chunk,p->cache_capacity,o->kv_bits==16?0:8,UINT64_MAX,UINT64_MAX,UINT64_MAX};
         r=lie_cuda_qwen_collective_plan(host,&p->collective,&p->collective_sizes,e);if(r!=LIE_OK)return r;
         p->collective.device_budget_bytes=p->collective_sizes.device_bytes;p->collective.pinned_budget_bytes=p->collective_sizes.pinned_bytes;p->collective.metadata_budget_bytes=p->collective_sizes.metadata_bytes;
         p->sizes.device_bytes=p->collective_sizes.device_bytes;p->sizes.pinned_bytes=p->collective_sizes.pinned_bytes;p->sizes.host_bytes=p->collective_sizes.metadata_bytes;
-        p->cache_reserve=0;p->cache_capacity=o->context;p->qsa_blocks=(o->context+3)/4;p->session.max_rows=o->chunk;
+        p->session.max_rows=o->chunk;
         p->pipeline.max_rows=p->collective_sizes.slots.buffers.roles[LIE_QWB_PREFILL].options.rows;
         p->pipeline.host_budget_bytes=UINT64_MAX;r=lie_qwen_ple_pipeline_plan(host,&p->pipeline,&p->pipeline_sizes,e);if(r!=LIE_OK)return r;p->pipeline.host_budget_bytes=p->pipeline_sizes.total_bytes;
     }
@@ -453,7 +453,7 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
             if(fflush(out)) { status=3;break; }
         }
 #ifdef LIE_CUDA_COLLECTIVE
-        if(o->original_gdn==2)status=run_collective_trial(o,&p,weights,io,pipeline,notice,ids,n,out,load_end-load_start,memory,&collective);
+        if(o->original_gdn==2)status=run_collective_trial(o,&p,weights,io,pipeline,notice,ids,n,out,load_end-load_start,memory,&live_options,&collective);
         else
 #endif
         status=run_trial(o,&p,weights,io,pipeline,notice,ids,n,out,load_end-load_start,o->resident?now_ns():load_end,o->resident && o->original_gdn?slots:NULL,memory,o->original_gdn?&live_options:NULL);

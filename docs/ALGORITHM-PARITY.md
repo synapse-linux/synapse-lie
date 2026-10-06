@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Current source connects original request admission and MemoryGate to actual
+collective State/allocator owners: full-prompt growth, count clipping, LIFO
+slots, take/give/shrink/empty and oldest-first/newest-first pressure decisions.
+The benchmark now uses the original logical+7 physical window. Focused HOST
+owner/sanitizer and report checks pass; this increment needs a fresh CUDA/model
+control. Original synthetic warmup/cut, remembered prefixes, waiting pending
+stream suspension and full GPU state/logit/pressure qualification remain open.
+The next section describes the preceding GPU checkpoint.
+
 The actual collective CUDA benchmark at `7cb4366d` now passes one C1 8K/256
 greedy-output comparison: all 256 IDs match unchanged TensorFold. This does
 not establish full logit/state or algorithm parity. Original synthetic startup,

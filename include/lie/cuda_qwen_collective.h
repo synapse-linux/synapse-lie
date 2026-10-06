@@ -3,10 +3,12 @@
 #define LIE_CUDA_QWEN_COLLECTIVE_H
 #include "lie/cuda_qwen_slots.h"
 #include "lie/qwen_ple_pipeline.h"
+#include "lie/cache_policy.h"
+#include "lie/memory_live.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_QWEN_COLLECTIVE_ABI 1u
+#define LIE_CUDA_QWEN_COLLECTIVE_ABI 2u
 typedef struct lie_cuda_qwen_collective lie_cuda_qwen_collective;
 typedef struct {
     uint32_t abi_version,struct_bytes,slots,depth,prefill_rows,capacity,kv_bits;
@@ -31,6 +33,13 @@ typedef struct {
     uint32_t positions[16];
     uint64_t rounds,mixed_layers,moe_launches;
 } lie_cuda_qwen_collective_status;
+/* Additive request/resource snapshot; existing structure layouts are unchanged.
+ * ABI2 requires request admission before windows; ABI1 options safely refuse. */
+typedef struct {
+    lie_cache_policy_status policy;
+    lie_cache_slot_status slots[16];
+    uint32_t capacities[16],prompt_rows[16],output_limits[16],ended_mask;
+} lie_cuda_qwen_collective_admission_status;
 /* TensorFold's one-queue compute/compute_mixed path over the actual shared
  * Buffers, Scratch and State owners. Text/affine4/BF16-or-KV8, world1.
  * MTP and vision algorithms remain separate. No HTTP or per-request worker.
@@ -38,9 +47,29 @@ typedef struct {
  * the peak exact-row prefill temporaries; it is not physical-memory evidence. */
 lie_status lie_cuda_qwen_collective_plan(const lie_qwen_model_weights *,const lie_cuda_qwen_collective_options *,lie_cuda_qwen_collective_sizes *,lie_error *);
 lie_status lie_cuda_qwen_collective_create(lie_cuda_qwen_weights *,lie_cuda_memory *,lie_io *,lie_qwen_ple_pipeline *,const lie_cuda_qwen_collective_options *,lie_cuda_qwen_collective **,lie_error *);
+/* Explicit original memory-reserve selection. The legacy constructor uses
+ * default memory-live options. Both capture live room after shared startup,
+ * before numerical preparation, and enable the shared original cache policy.
+ * No environment access in the core. capacity is the physical cache limit. */
+lie_status lie_cuda_qwen_collective_create_with_memory(lie_cuda_qwen_weights *,lie_cuda_memory *,lie_io *,lie_qwen_ple_pipeline *,const lie_cuda_qwen_collective_options *,const lie_memory_live_options *,lie_cuda_qwen_collective **,lie_error *);
+/* IDLE only. Original LIFO slot acquisition, count clipping and full-prompt
+ * growth (prompt+depth+2). accepted0 means memory/slot pressure; slot and
+ * output_limit stay unchanged. Alone growth follows the original bypass.
+ * A successful request owns the returned physical slot until reset/termination.
+ * Empty prompts are outside this text-forward entry. */
+lie_status lie_cuda_qwen_collective_admit(lie_cuda_qwen_collective *,uint32_t prompt_rows,uint32_t requested_outputs,uint32_t *slot,uint32_t *output_limit,uint32_t *accepted,lie_error *);
+/* Between retired rounds, before selecting windows: original oldest-first
+ * cache growth and newest-stream termination on pressure. Admission snapshot
+ * identifies waiting/ended slots. Waiting pending operands still require
+ * retirement before peers can reuse shared scratch; suspension is not yet
+ * qualified by this collective entry. begin retains its full-cohort refusal.
+ * This operation adds no worker, wait or compute queue. */
+lie_status lie_cuda_qwen_collective_make_room(lie_cuda_qwen_collective *,lie_error *);
+lie_status lie_cuda_qwen_collective_admission_snapshot(lie_cuda_qwen_collective *,lie_cuda_qwen_collective_admission_status *,lie_error *);
 /* Copies token metadata and starts sparse PLE futures. Each slot occurs once;
  * prompt pieces total at most prefill_rows; decode at most depth+1 per slot.
- * Existing pending streams must all join the next decode cohort. Tokens and
+ * Slots must first be admitted. Existing pending streams must all join the
+ * next decode cohort. Tokens and
  * caller windows may be released after return. Cache growth is queue ordered. */
 lie_status lie_cuda_qwen_collective_begin(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_window *,uint32_t,lie_error *);
 /* Optional read-ahead for the next prompt batch. Hashes use the full current

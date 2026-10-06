@@ -16,6 +16,15 @@ unchanged-original control are now retained. One pair with different startup
 policies does not qualify performance parity or a reactive speedup.
 [Scope and complete timings](CUDA-QWEN-COLLECTIVE.md#first-gpu-integration-result).
 
+Current collective run records add a nested `admission` object without
+changing event ordering. It retains original gate room/reserve/held bytes,
+per-trial waits/ends, free slots and capacity/held maxima observed between
+rounds. Held bytes are logical cache-growth accounting, not pool-reserved
+bytes or physical GPU peak. These maxima do not measure transient relocation
+peaks. JSON reports preserve the object; timing CSV/graphs retain their
+existing scopes. A pressure termination makes the trial unsuccessful rather
+than entering a throughput aggregate.
+
 Historical component contracts follow.
 
 Original shared startup now separately plans exact initial requested payload,

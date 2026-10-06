@@ -1,6 +1,41 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original request/cache admission connected to collective State owners — 2026-10-06
+
+Current C17 source connects the already-qualified shared `lie_cache_policy`
+to the actual collective State/allocator owner. Room is captured after shared
+startup; full-prompt growth, LIFO slots, count clipping, depth+2 round growth,
+original alone bypass, shrink/take/give/empty ordering and newest termination
+now run through actual owner callbacks. The benchmark maps users to those
+slots and retains the original logical+7 physical window. This is integration
+progress beyond the preceding independent metadata policy.
+
+The updated focused owner passes Debug and ASan/UBSan/LeakSanitizer. It covers
+full-prompt admission before forward, count clipping/alone bypass, no-room
+refusal with unchanged outputs, cache accounting/reset, newest request
+retirement and survivor replay, plus existing mixed/fault boundaries. The
+actual bench client compiles against HOST interfaces; existing report tests
+pass with admission observations. Build/test preparation errors are retained;
+legacy cudaFree behavior is modeled without adding production drains. No old
+exhaustive constructor/oracle matrices were repeated.
+
+Progress toward one-to-one conversion is visible: actual shared C17 inference
+already matches 256/256 greedy IDs at 8K; this increment moves cache growth out
+of prefill windows and closes the seven-row limit difference in source. There
+is no new GPU timing yet. Historical 128K prefill 1,600.90/2,341.08 and preceding
+8K 2,296.66/2,722.83 have different contexts and cannot establish a speedup.
+ABI2 makes the new admission precondition explicit; layouts remain unchanged
+and ABI1 options refuse safely. [Current contract](CUDA-QWEN-COLLECTIVE.md).
+
+Next: minimal CUDA rebuild of changed C17 code and the same 8K/256 model control;
+then original synthetic warmup/cut, complete prefix policy and matched timing.
+GPU pressure qualification and waiting pending-stream suspension remain open:
+the collective retains its full-cohort refusal to protect accepted operands.
+Conservative worst-window admission still differs from dynamic physical fit.
+MTP/vision algorithms remain in their forks. No new remote job/GPU/lease was
+started for this HOST increment. Earlier sections retain their checkpoint scope.
+
 ## Actual collective CUDA build and C1 8K/256 output match — 2026-10-06
 
 Source `7cb4366d` builds the actual shared executor and benchmark on .158.

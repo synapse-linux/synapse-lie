@@ -3,12 +3,14 @@
  * composition, ownership and launch geometry; never numerical CPU inference. */
 #define LIE_QWEN_GDN_FIXTURE_MAIN prior_gdn_main
 #define cudaMemcpyAsync prior_copy
+#define cudaFree prior_free
 #define lie_cuda_gdn_io_enqueue prior_io_enqueue
 #define lie_cuda_gdn_io_guard_enqueue prior_io_guard
 #define lie_cuda_gdn_tree_enqueue prior_tree_enqueue
 #define lie_cuda_gdn_tree_guard_enqueue prior_tree_guard
 #include "test_qwen_gdn.c"
 #undef cudaMemcpyAsync
+#undef cudaFree
 #undef lie_cuda_gdn_io_enqueue
 #undef lie_cuda_gdn_io_guard_enqueue
 #undef lie_cuda_gdn_tree_enqueue
@@ -24,6 +26,18 @@ static lie_cuda_qwen_global_weights globals;
 static lie_cuda_qwen_ple_weights ple_weights;
 static lie_qwen_ple_weight_layout ple_layout;
 static lie_qwen_ngram *ngram;
+static uint64_t live_room=UINT64_C(64)<<30;
+/* The pool's segments use legacy cudaMalloc/cudaFree. A real cudaFree
+ * synchronizes their device use; emulate that API effect, without inserting
+ * a production stream drain or weakening HOST-pointer retirement checks. */
+cudaError_t cudaFree(void *v) {queued=0;return prior_free(v);}
+/* Only the backend observation is inert. Actual policy/gate, cache storage,
+ * shared allocator and collective owner run unchanged in this HOST test. */
+lie_status lie_cuda_memory_live_snapshot(lie_cuda_memory *m,const lie_memory_live_options *o,lie_memory_live_result *out,lie_error *e) {
+    assert(m && o && o->abi_version==1 && o->struct_bytes==sizeof(*o));
+    lie_cuda_memory_status s;lie_status r=lie_cuda_memory_snapshot(m,&s,e);if(r!=LIE_OK)return r;assert(s.pins);
+    *out=(lie_memory_live_result){.available_bytes=live_room,.live_bytes=live_room};return LIE_OK;
+}
 static unsigned weight_pins,pipeline_pins,embeds,moes,chains,trees,attentions,heads,convs,wait_io,wait_gpu,fail_model,fail_fill;
 static unsigned moe_rows[128],moe_order[128],mm_count;
 static void require(lie_status r,const lie_error *e) {
@@ -149,38 +163,70 @@ static void advance(lie_cuda_qwen_collective *p,lie_cuda_qwen_collective_phase p
     lie_error e={0};unsigned n=0;while(p->phase!=phase) {assert(++n<128);require(lie_cuda_qwen_collective_step(p,&e),&e);}
 }
 static void round_trip(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *w,uint32_t n) {
-    lie_error e={0};require(lie_cuda_qwen_collective_begin(p,w,n,&e),&e);wait_io=1;
+    lie_error e={0};require(lie_cuda_qwen_collective_make_room(p,&e),&e);require(lie_cuda_qwen_collective_begin(p,w,n,&e),&e);wait_io=1;
     if(w[0].prefill) {lie_cuda_qwen_collective_window future=w[0];future.rows=1;uint32_t accepted=0;require(lie_cuda_qwen_collective_prefetch(p,&future,1,&accepted,&e),&e);assert(accepted);}
     require(lie_cuda_qwen_collective_step(p,&e),&e);assert(p->phase==LIE_QCOL_IO);
     wait_gpu=1;advance(p,LIE_QCOL_READY);require(lie_cuda_qwen_collective_accept(p,&e),&e);advance(p,LIE_QCOL_IDLE);
 }
+static uint32_t admit(lie_cuda_qwen_collective *p,uint32_t rows,uint32_t count) {
+    lie_error e={0};uint32_t slot=UINT32_MAX,limit=0,accepted=0;
+    require(lie_cuda_qwen_collective_admit(p,rows,count,&slot,&limit,&accepted,&e),&e);
+    assert(accepted && limit==count);return slot;
+}
 int main(void) {
     model();lie_error e={0};lie_cuda_memory_options mem={1,sizeof(mem),{1,sizeof(lie_cache_pool_options),4096,256,UINT64_C(64)<<30},UINT64_MAX};lie_cuda_memory *m=NULL;require(lie_cuda_memory_create(&mem,&m,&e),&e);
-    lie_cuda_qwen_collective_options o={1,sizeof(o),5,6,512,8192,8,UINT64_MAX,UINT64_MAX,UINT64_MAX};lie_cuda_qwen_collective *p=NULL;
+    lie_cuda_qwen_collective_options o={LIE_CUDA_QWEN_COLLECTIVE_ABI,sizeof(o),5,6,512,16391,8,UINT64_MAX,UINT64_MAX,UINT64_MAX};lie_cuda_qwen_collective *p=NULL;
+    lie_cuda_qwen_collective_options old=o;old.abi_version=1;lie_cuda_qwen_collective_sizes untouched={0};assert(lie_cuda_qwen_collective_plan((lie_qwen_model_weights *)&cfg,&old,&untouched,&e)==LIE_INVALID);
     require(lie_cuda_qwen_collective_create((lie_cuda_qwen_weights *)(uintptr_t)1,m,(lie_io *)(uintptr_t)1,(lie_qwen_ple_pipeline *)(uintptr_t)1,&o,&p,&e),&e);
+    /* Full prompt growth occurs at admission, before any numerical forward.
+     * With no live request, the original alone bypass survives a failed fit. */
+    uint32_t probe=UINT32_MAX,limit=0,accepted=0;live_room=0;
+    require(lie_cuda_qwen_collective_admit(p,16383,256,&probe,&limit,&accepted,&e),&e);
+    assert(accepted && probe==4 && limit==1 && p->capacities[probe]==16391 && !p->positions[probe]);
+    lie_cuda_qwen_collective_admission_status policy;require(lie_cuda_qwen_collective_admission_snapshot(p,&policy,&e),&e);
+    assert(policy.policy.gate.held_bytes && policy.policy.free_slots==4 && policy.slots[probe].stream_id==0);
+    uint32_t refused=99,refused_limit=88;accepted=7;
+    require(lie_cuda_qwen_collective_admit(p,512,8,&refused,&refused_limit,&accepted,&e),&e);
+    assert(!accepted && refused==99 && refused_limit==88 && p->phase==LIE_QCOL_IDLE);
+    require(lie_cuda_qwen_collective_reset(p,probe,&e),&e);require(lie_cuda_qwen_collective_admission_snapshot(p,&policy,&e),&e);
+    assert(!policy.policy.gate.held_bytes && policy.policy.free_slots==5 && p->capacities[probe]==256);live_room=UINT64_C(64)<<30;
     int32_t ids[512];for(unsigned i=0;i<512;++i)ids[i]=(int32_t)(10+i);
-    lie_cuda_qwen_collective_window first[]={{0,1,257,1,ids},{1,1,3,1,ids}};round_trip(p,first,2);
-    assert(p->positions[0]==257 && p->positions[1]==3 && chains==6 && moes==4 && heads==1 && convs==2);
-    assert(p->capacities[0]==8192 && p->capacities[1]==256);
-    lie_cuda_qwen_collective_window mixed[]={{0,0,1,1,ids},{1,0,1,1,ids+1},{2,1,33,1,ids}};unsigned before=moes;round_trip(p,mixed,3);
-    assert(p->positions[0]==258 && p->positions[1]==4 && p->positions[2]==33 && p->mixed_layers==4 && moes==before+4);
+    uint32_t a=admit(p,257,8),b=admit(p,3,8);assert(a==4 && b==3 && p->capacities[a]==8192 && p->capacities[b]==256);
+    lie_cuda_qwen_collective_window first[]={{a,1,257,1,ids},{b,1,3,1,ids}};round_trip(p,first,2);
+    assert(p->positions[a]==257 && p->positions[b]==3 && chains==6 && moes==4 && heads==1 && convs==2);
+    uint32_t c=admit(p,33,8);assert(c==2);
+    lie_cuda_qwen_collective_window mixed[]={{a,0,1,1,ids},{b,0,1,1,ids+1},{c,1,33,1,ids}};unsigned before=moes;round_trip(p,mixed,3);
+    assert(p->positions[a]==258 && p->positions[b]==4 && p->positions[c]==33 && p->mixed_layers==4 && moes==before+4);
     for(unsigned i=before;i<moes;++i)assert(moe_rows[i]==35);
     assert(trees==3 && chains==9 && convs==5);
-    lie_cuda_qwen_collective_window omitted={2,0,1,1,ids};assert(lie_cuda_qwen_collective_begin(p,&omitted,1,&e)==LIE_RESOURCE_LIMIT && p->phase==LIE_QCOL_IDLE);
-    lie_cuda_qwen_collective_window dec[]={{0,0,1,1,ids},{1,0,1,1,ids},{2,0,1,1,ids}};round_trip(p,dec,3);assert(trees==6 && p->positions[2]==34);
-    require(lie_cuda_qwen_collective_reset(p,0,&e),&e);assert(!p->positions[0] && !p->pending_kept[0]);
-    assert(p->capacities[0]==256);
+    lie_cuda_qwen_collective_window omitted={c,0,1,1,ids};assert(lie_cuda_qwen_collective_begin(p,&omitted,1,&e)==LIE_RESOURCE_LIMIT && p->phase==LIE_QCOL_IDLE);
+    lie_cuda_qwen_collective_window dec[]={{a,0,1,1,ids},{b,0,1,1,ids},{c,0,1,1,ids}};round_trip(p,dec,3);assert(trees==6 && p->positions[c]==34);
+    require(lie_cuda_qwen_collective_reset(p,a,&e),&e);assert(!p->positions[a] && !p->pending_kept[a]);
+    assert(p->capacities[a]==256);
     require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&m);assert(!weight_pins && !pipeline_pins && !reads[0].active && !reads[1].active);
+    /* Actual cache-pressure binding at a retired round: oldest survives,
+     * newest loses its context, its pending rows retire, survivors can resume. */
+    require(lie_cuda_memory_create(&mem,&m,&e),&e);require(lie_cuda_qwen_collective_create((lie_cuda_qwen_weights *)(uintptr_t)1,m,(lie_io *)(uintptr_t)1,(lie_qwen_ple_pipeline *)(uintptr_t)1,&o,&p,&e),&e);
+    a=admit(p,248,8);b=admit(p,248,8);lie_cuda_qwen_collective_window pp[]={{a,1,248,1,ids},{b,1,248,1,ids}};round_trip(p,pp,2);
+    lie_cuda_qwen_collective_window both[]={{a,0,1,1,ids},{b,0,1,1,ids}};round_trip(p,both,2);
+    assert(p->positions[a]==249 && p->positions[b]==249 && p->capacities[a]==256 && p->capacities[b]==256);
+    live_room=0;require(lie_cuda_qwen_collective_make_room(p,&e),&e);require(lie_cuda_qwen_collective_admission_snapshot(p,&policy,&e),&e);
+    assert(policy.ended_mask==(1u<<b) && policy.policy.gate.ends==1 && !policy.policy.gate.waits && p->capacities[a]==8192 && !p->pending_kept[b] && !p->positions[b]);
+    live_room=UINT64_C(64)<<30;lie_cuda_qwen_collective_window survivor={a,0,1,1,ids};round_trip(p,&survivor,1);assert(p->positions[a]==250);
+    require(lie_cuda_qwen_collective_reset(p,a,&e),&e);require(lie_cuda_qwen_collective_admission_snapshot(p,&policy,&e),&e);assert(!policy.policy.gate.held_bytes && policy.policy.free_slots==5);
+    require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&m);
     for(unsigned boundary=0;boundary<4;++boundary) {
         require(lie_cuda_memory_create(&mem,&m,&e),&e);require(lie_cuda_qwen_collective_create((lie_cuda_qwen_weights *)(uintptr_t)1,m,(lie_io *)(uintptr_t)1,(lie_qwen_ple_pipeline *)(uintptr_t)1,&o,&p,&e),&e);
-        lie_cuda_qwen_collective_window windows[]={{0,0,1,1,ids},{1,1,512,1,ids}};
+        a=admit(p,1,8);lie_cuda_qwen_collective_window warm={a,1,1,1,ids};round_trip(p,&warm,1);b=admit(p,512,8);
+        lie_cuda_qwen_collective_window windows[]={{a,0,1,1,ids},{b,1,512,1,ids}};
+        require(lie_cuda_qwen_collective_make_room(p,&e),&e);
         require(lie_cuda_qwen_collective_begin(p,windows,2,&e),&e);
         if(boundary==0) {require(lie_cuda_qwen_collective_cancel(p,&e),&e);wait_io=1;assert(lie_cuda_qwen_collective_close(&p,&e)==LIE_INVALID && p);}
         else if(boundary==1) {fail_model=1;while(p->phase!=LIE_QCOL_FAILED) {lie_status r=lie_cuda_qwen_collective_step(p,&e);assert(r==LIE_OK || r==LIE_BACKEND_FAILED);}fail_model=0;}
         else {advance(p,LIE_QCOL_READY);if(boundary==2)require(lie_cuda_qwen_collective_cancel(p,&e),&e);
             else {fail_fill=1;assert(lie_cuda_qwen_collective_accept(p,&e)==LIE_BACKEND_FAILED);fail_fill=0;}}
-        assert(p->positions[0]==0 && p->positions[1]==0);require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&m);
+        assert(p->positions[a]==1 && p->positions[b]==0);require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&m);
         assert(!weight_pins && !pipeline_pins && !reads[0].active && !reads[1].active);
     }
-    lie_qwen_ngram_destroy(&ngram);puts("Collective: prompt, mixed MoE, pending replay, growth and retirement passed (HOST metadata only)");return 0;
+    lie_qwen_ngram_destroy(&ngram);puts("Collective: request admission, original gate, prompt, mixed MoE, pending replay and retirement passed (HOST metadata only)");return 0;
 }
