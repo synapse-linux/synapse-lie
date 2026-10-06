@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original F64 top-k and nucleus1024 result sort — 2026-10-07
+
+Shared C17 top-k now admits original whole main cohorts beyond16 rows, with
+all original NVIDIA multiblock thresholds and fill/kth launch extents. F64
+retains eight radix passes, U64 desires/masks and F64 kth/results. The original
+CUB inplace medium sort preserves1024/2048/4096 sizes, paired I64 indices,
+transpose/padding and original collapsed dimensions. Existing public layouts
+stay ABI1; new sorted entries refuse unported small/large sorts before submit.
+No allocation, query, worker, event, wait, readback or accepted State is added.
+
+Debug11/sanitizer11 pass outside ptrace. Original metadata selectors/literal
+allocation extents match2088 F32/F64 geometries; unchanged medium-sort method
+matches208 plans. The generator retains35 original definitions, with eight
+uniform guarded declarations. Initial target-list build exit2 and24 actual
+artifacts remain; corrected final checks exit0. CUDA compilation/vendor/math,
+whole-shard fallback/main GPU producer/request selection and wider State/
+warm/cut/prefix/pressure/performance gates remain open. Bench stays AR.
+[Contract and source-bound receipt](CUDA-TOPK-F64.md).
+
 ## Original main grouping and nucleus HOST sampling — 2026-10-07
 
 Shared C17 metadata preserves original nucleus-first stream order, first-

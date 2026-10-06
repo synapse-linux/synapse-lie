@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original main sampling control and nucleus HOST rule
 
+Current numerical source also includes whole-cohort F32/F64 top-k and the
+original CUB medium result sort for the nucleus1024 shortlist. Its focused
+HOST/source checks do not select or qualify the main GPU producer.
+[Exact typed numerical boundary](CUDA-TOPK-F64.md).
+
 `sampling_groups.h` ABI1 and `nucleus.h` ABI1 translate frozen TensorFold
 17c73e189f5e6a5304cda7ea37f086f9c49b4788 `cuda.sampling.sample_streams` grouping
 and `_draw`. They are shared C17 contracts, independent of model, platform,
@@ -52,9 +57,11 @@ atomic outputs and rounding-mode/payload errors. All command exits are0.
 [Source-bound receipt](benchmarks/2026-10-07/main-sampling/verification.json).
 
 This qualifies HOST sampling/control only. The original main GPU producer
-still needs BF16 greedy argmax, BF16 concat/F32 unsorted top-k or full-row
-readback, and nucleus BF16->F32->F64 scaling, F64 maxima/exp/floor, I64 mass
-sums, sorted F64 top-k, original padded shares/readback and whole-shard retry.
+still needs BF16 greedy argmax, BF16 concat/F32 selection or full-row readback
+integration, and nucleus BF16->F32->F64 scaling, F64 maxima/exp/floor, I64 mass
+sums, original padded shares/readback and whole-shard retry. Original F64
+top-k/medium sorted1024 source exists; original small and whole-shard large
+sorts and GPU arithmetic remain open.
 The existing F32 draft packet producer does not implement that nucleus branch.
 Main request sampling reconfiguration, grammar/probabilities/emission/done,
 collective verification selection and original warm/cut/prefix/pressure remain

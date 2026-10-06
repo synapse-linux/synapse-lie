@@ -9,24 +9,44 @@ static lie_status clear(lie_cuda_span scratch,uint64_t offset,uint64_t n,void *s
     return LIE_BACKEND_FAILED;
 }
 #define TRY(x) do {lie_status r_=(x);if(r_!=LIE_OK)return r_;} while(0)
-lie_status lie_cuda_topk_enqueue(const lie_cuda_topk_args *a,lie_error *e) {
-    lie_cuda_topk_sizes z;TRY(lie_cuda_topk_validate(a,&z,e));
-    lie_cuda_topk_step step={0};
-    if(!z.multiblock)return lie_cuda_topk_launch(a,&z,&step,e);
+static lie_status enqueue(const lie_cuda_topk_args *a,uint32_t scalar_bytes,uint32_t sorted,lie_error *e) {
+    lie_cuda_topk_sizes z;
+    TRY(scalar_bytes==4?lie_cuda_topk_validate(a,&z,e):lie_cuda_topk_f64_validate(a,&z,e));
+    lie_cuda_topk_step step={.scalar_bytes=scalar_bytes};
+    if(sorted)TRY(lie_cuda_topk_sort_plan(z.rows,z.k,&step.sort,e));
+    if(!z.multiblock) {
+        TRY(lie_cuda_topk_launch(a,&z,&step,e));
+        if(!sorted)return LIE_OK;
+        step.op=LIE_TOPK_SORT;return lie_cuda_topk_launch(a,&z,&step,e);
+    }
     TRY(lie_cuda_topk_scan_check(&a->scan,e));
     step.op=LIE_TOPK_FILL;TRY(lie_cuda_topk_launch(a,&z,&step,e));
     TRY(clear(a->scratch,z.cumsum_offset,(uint64_t)z.rows*256*4,a->stream,e));
     TRY(clear(a->scratch,z.within_offset,(uint64_t)z.num_blocks*4,a->stream,e));
-    for(int32_t bit=24;bit>=0;bit-=8) {
+    for(int32_t bit=(int32_t)scalar_bytes*8-8;bit>=0;bit-=8) {
         step.current_bit=bit;
         step.op=LIE_TOPK_DIGIT_COUNTS;TRY(lie_cuda_topk_launch(a,&z,&step,e));
         step.op=LIE_TOPK_CUMSUM;TRY(lie_cuda_topk_launch(a,&z,&step,e));
         step.op=LIE_TOPK_WITHIN;TRY(lie_cuda_topk_launch(a,&z,&step,e));
-        step.ping^=1;step.desired_mask|=UINT32_C(255)<<bit;
+        step.ping^=1;step.desired_mask|=UINT64_C(255)<<bit;
     }
     step.current_bit=0;
     step.op=LIE_TOPK_KTH_COUNTS;TRY(lie_cuda_topk_launch(a,&z,&step,e));
     step.op=LIE_TOPK_SCAN_WITHIN;TRY(lie_cuda_topk_launch(a,&z,&step,e));
     step.op=LIE_TOPK_SCAN_KTH;TRY(lie_cuda_topk_launch(a,&z,&step,e));
-    step.op=LIE_TOPK_GATHER;return lie_cuda_topk_launch(a,&z,&step,e);
+    step.op=LIE_TOPK_GATHER;TRY(lie_cuda_topk_launch(a,&z,&step,e));
+    if(!sorted)return LIE_OK;
+    step.op=LIE_TOPK_SORT;return lie_cuda_topk_launch(a,&z,&step,e);
+}
+lie_status lie_cuda_topk_enqueue(const lie_cuda_topk_args *a,lie_error *e) {
+    return enqueue(a,4,0,e);
+}
+lie_status lie_cuda_topk_f64_enqueue(const lie_cuda_topk_args *a,lie_error *e) {
+    return enqueue(a,8,0,e);
+}
+lie_status lie_cuda_topk_sorted_enqueue(const lie_cuda_topk_args *a,lie_error *e) {
+    return enqueue(a,4,1,e);
+}
+lie_status lie_cuda_topk_f64_sorted_enqueue(const lie_cuda_topk_args *a,lie_error *e) {
+    return enqueue(a,8,1,e);
 }

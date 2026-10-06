@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Original F64 top-k and the inplace CUB sort used by the nucleus1024 shortlist
+now have shared C17 planning/submission and preserved numerical source. Whole
+main cohorts up to65,535 rows use the original selectors; no16-row splitting.
+Eleven Debug/sanitizer controls pass, with2088 original F32/F64 layouts and208
+sort geometries matching. GPU math/main producer and full algorithm/performance
+acceptance remain open; bench stays AR. [Scope](docs/CUDA-TOPK-F64.md).
+
 Original main-stream grouping and fixed-point nucleus HOST sampling now have
 shared C17 contracts. Eleven Debug/sanitizer suites pass; 253 original packets,
 392 exact picks/probabilities, 600 rational cutoffs and 24 grouping traces match.

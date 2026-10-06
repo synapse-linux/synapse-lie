@@ -76,6 +76,11 @@
       "sha256": "582740ea0b91a3ef01387fc7aedec801310fd374f8d839419555d762e74be009",
       "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/SharedReduceOps.h"
     },
+    "aten/src/ATen/native/StridedRandomAccessor.h": {
+      "bytes": 6835,
+      "sha256": "70f3204806cdab9411f33c0a60f6bd98ac5197fd713d0940b14822f93e317ba4",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/StridedRandomAccessor.h"
+    },
     "aten/src/ATen/native/cuda/KernelUtils.cuh": {
       "bytes": 15367,
       "sha256": "57115b1d64500ef17dd742b276f869de8ce57503de458288110165ed596baae6",
@@ -110,6 +115,21 @@
       "bytes": 21396,
       "sha256": "6c42e91d14b901b0cb26d31b000f0178c35941a355273c5dd0315760a1ccdc9e",
       "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/ScanUtils.cuh"
+    },
+    "aten/src/ATen/native/cuda/Sort.cu": {
+      "bytes": 12890,
+      "sha256": "c86fc6cb4eebd24c78cdeb4bdc352b852c273d9577a0d83c1ea9396863c03984",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/Sort.cu"
+    },
+    "aten/src/ATen/native/cuda/Sort.h": {
+      "bytes": 401,
+      "sha256": "4b6470ad091654aa2368d7e9c8b17a7b9a0ac26058babbdd3bdefea99ea3ba1d",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/Sort.h"
+    },
+    "aten/src/ATen/native/cuda/SortUtils.cuh": {
+      "bytes": 13211,
+      "sha256": "ee7be444befcb0d2fdcdfcd2408125b21db12e5ca54d163535aa8e1f299e37a3",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/SortUtils.cuh"
     },
     "aten/src/ATen/native/cuda/SortingCommon.cuh": {
       "bytes": 5456,

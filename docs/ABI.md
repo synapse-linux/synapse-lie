@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Additive `cuda_topk.h` F64 and sorted entries retain ABI1 args/sizes/scan layouts.
+The shared row limit grows to65,535 within the checked byte-index bound; F64
+plans carry eight-byte values/desires and original count widths. Sorted entries
+currently admit129..4096 candidates with original CUB medium-sort geometry;
+unsupported widths refuse before submission. Loan ownership/frontiers remain
+unchanged. Private stage/layout and CUDA instantiations have changed: all
+affected C17/CUDA objects and consumers require coherent SDK rebuilding.
+HOST geometry/source qualification does not confer main inference capability.
+[Exact typed scope](CUDA-TOPK-F64.md).
+
 Standalone `nucleus.h` ABI1 owns only budgeted HOST stable-sort/output storage;
 completed F64/I64 packet loans support original contiguous/packed strides.
 ready0 requests whole-stream fallback without changing picks. Errors preserve

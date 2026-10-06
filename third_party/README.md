@@ -1,5 +1,14 @@
 # Provenance and dependency boundaries
 
+Shared C17 F32/F64 top-k geometry/submission preserves original NVIDIA
+selectors, typed radix widths and the nucleus1024 CUB medium result sort.
+Official PyTorch9186a08b2c capsule gains four independently fetched original
+sort/accessor files at the same recorded pin. The generator retains35 original
+definitions, adding only uniform guards to eight CUDA declarations. Original
+BSD3 notices/source bytes remain; no ATen/Torch runtime or sibling artifact is
+imported. HOST metadata/source checks leave SDK/vendor/GPU/performance open.
+[Exact current scope](../docs/CUDA-TOPK-F64.md).
+
 MIT C17 `nucleus.c`/`sampling_groups.c` translate frozen TensorFold
 17c73e189f5e6a5304cda7ea37f086f9c49b4788 `cuda.sampling._draw` and
 `sample_streams` control. TensorFold's MIT notice remains in TensorFold-LICENSE

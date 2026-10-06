@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Original main-cohort F32/F64 top-k and the nucleus1024 inplace medium sort
+now have shared C17 control and preserved numerical source. Debug11/sanitizer11
+pass;2088 original geometry/allocation layouts and208 original medium-sort plans
+match. This does not qualify CUDA arithmetic or main sampler selection: BF16
+argmax, F64/I64 reductions/mass/shares and original small/whole-shard sort/retry
+still precede request/warm/cut/prefix/pressure and whole GPU/performance gates.
+[Current typed numerical boundary](CUDA-TOPK-F64.md).
+
 Original main `sample_streams` grouping and fixed-point nucleus `_draw` now
 have shared C17 contracts. Debug11/sanitizer11 pass; 253 HOST packets, 392
 token/probability bit pairs, 600 exact rational cutoffs and 24 original grouping

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Materialize recorded original F32 top-k definitions without an ATen runtime.
+"""Materialize recorded original F32/F64 top-k definitions without an ATen runtime.
 
 Numerical method bodies are copied unchanged. CUDA kernel declarations gain an
 immutable guard and uniform early return. All other edits are private typed-span
@@ -45,7 +45,7 @@ def generate(root):
         original = definition(payload.decode(), needle)
         result = original
         if kernel:
-            function = result.index('__global__ void ')
+            function = re.search(r'__global__\s+void\s+', result).start()
             opened = result.index('(', function)
             separator = '' if result[opened + 1:opened + 2] == '\n' else ' '
             result = result[:opened + 1] + 'const uint32_t *lie_guard,' + separator + result[opened + 1:]
@@ -76,6 +76,7 @@ def generate(root):
 #include <limits>
 #include <type_traits>
 #include <cassert>
+#include <iterator>
 #ifdef USE_ROCM
 #error This selected top-k port preserves the original NVIDIA path
 #endif
@@ -84,6 +85,7 @@ def generate(root):
 #define C10_LAUNCH_BOUNDS_1(n) __launch_bounds__(n)
 #define C10_ALWAYS_INLINE inline __attribute__((always_inline))
 #define C10_HOST_DEVICE __host__ __device__
+#define ROCM_HIPCUB(x) x
 #if defined(NDEBUG)
 extern "C" {
 #if defined(__CUDA_ARCH__) && !(defined(__clang__) && defined(__CUDA__))
@@ -101,6 +103,7 @@ void __assert_fail(const char *,const char *,unsigned int,const char *) noexcept
   int64_t _i_n_d_e_x=((int64_t)blockIdx.x)*blockDim.x+threadIdx.x; \\
   for(index_type i=_i_n_d_e_x;_i_n_d_e_x<(n);_i_n_d_e_x+=blockDim.x*gridDim.x,i=_i_n_d_e_x)
 namespace lie_topk_pinned {
+namespace at_cuda_detail {namespace cub=::cub;}
 '''
     for needle in ('__device__ __forceinline__ unsigned int WARP_BALLOT(',
                    'template <typename T>\n__device__ __forceinline__ T WARP_SHFL_DOWN(',
@@ -113,6 +116,7 @@ namespace lie_topk_pinned {
     header += 'namespace cuda {\n'
     for needle in ('template <typename T>\nstruct Bitfield',
                    'template <>\nstruct Bitfield<unsigned int>',
+                   'template <>\nstruct Bitfield<uint64_t>',
                    '__device__ __forceinline__ int getLaneId()',
                    '__device__ __forceinline__ unsigned getLaneMaskLe()'):
         header += take(asm, needle) + '\n'
@@ -125,9 +129,13 @@ namespace lie_topk_pinned {
 template<class T,class I> struct TensorInfo {T *data; I sizes[25],strides[25]; int dims;};
 '''
     header += take('cuda/detail/TensorInfo.cuh', 'template <typename T, typename IndexType, int Dims>\nstruct IndexToOffset') + '\n'
-    header += '} }\nnamespace native {\n'
+    header += take('cuda/detail/TensorInfo.cuh', 'template <typename T, typename IndexType>\nstruct IndexToOffset<T, IndexType, -1>') + '\n'
+    header += '}\nnamespace cub {namespace detail {\n'
+    header += take('cuda/cub.cuh', 'template<typename T>\nstruct cuda_type') + '\n'
+    header += '} } }\nnamespace native {\n'
     header += take(sorting, 'template <typename scalar_t>\nstruct TopKTypeConfig') + '\n'
     header += take(sorting, 'template <>\nstruct TopKTypeConfig<float>') + '\n'
+    header += take(sorting, 'template <>\nstruct TopKTypeConfig<double>') + '\n'
     header += 'constexpr int RADIX_BITS=2, RADIX_SIZE=4, RADIX_MASK=3;\n'
     header += take(sorting, 'template <\n    typename scalar_t,\n    typename bitwise_t,\n    typename index_t,\n    typename CountType,\n    int RadixSize,\n    int RadixBits>') + '\n'
     header += take(sorting, 'template <typename scalar_t, typename bitwise_t, typename index_t>\n__device__ scalar_t findPattern(') + '\n'
@@ -150,11 +158,18 @@ template<class T,class I> struct TensorInfo {T *data; I sizes[25],strides[25]; i
     assert needle in tail
     header += take(topk, needle, True) + '\n'
     header += take(topk, 'class BlockIdxToKey {') + '\n'
-    header += '''} } } }
+    header += '}\n'
+    accessor = 'native/StridedRandomAccessor.h'
+    header += take(accessor, 'template <typename T>\nstruct DefaultPtrTraits') + '\n'
+    for name in ('ConstStridedRandomAccessor', 'StridedRandomAccessor'):
+        header += take(accessor, 'template <\n  typename T,\n  typename index_t = int64_t,\n  template <typename U> class PtrTraits = DefaultPtrTraits\n>\nclass ' + name) + '\n'
+    header += take('native/cuda/SortUtils.cuh', 'template <int KeyDims, int ValueDims,\n          int block_size, int items_per_thread,\n          typename K, typename V, typename IndexType>', True) + '\n'
+    header += '''} } }
 #undef CUDA_KERNEL_LOOP_TYPE
 #undef CUDA_KERNEL_ASSERT
 #undef C10_UNLIKELY
 #undef C10_HOST_DEVICE
+#undef ROCM_HIPCUB
 #undef C10_ALWAYS_INLINE
 #undef C10_LAUNCH_BOUNDS_1
 #undef C10_WARP_SIZE_LOWER_BOUND

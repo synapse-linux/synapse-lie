@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 #define LIE_CUDA_TOPK_ABI 1u
-#define LIE_CUDA_TOPK_MAX_ROWS 16u
+#define LIE_CUDA_TOPK_MAX_ROWS 65535u
 typedef struct {uint32_t multiprocessors,registers_per_multiprocessor,max_blocks_per_multiprocessor;} lie_cuda_topk_device;
 typedef struct {
     uint32_t rows,columns,k,largest,multiblock,block_threads,items_per_thread;
@@ -26,13 +26,27 @@ typedef struct {
     lie_cuda_span input,values,indices,scratch,scan_scratch,guard;
     lie_cuda_topk_scan_plan scan;
 } lie_cuda_topk_args;
+typedef struct {
+    uint32_t rows,k,sort_size,block_threads,items_per_thread,grid_x,grid_y,grid_z;
+    int32_t key_dims,value_dims;
+} lie_cuda_topk_sort_sizes;
+/* Original MediumRadixSort geometry only:129..4096 contiguous candidates. */
+lie_status lie_cuda_topk_sort_plan(uint32_t,uint32_t,lie_cuda_topk_sort_sizes *,lie_error *);
 /* Metadata-only original NVIDIA contiguous-F32 unsorted top-k. No CUDA,
- * allocation or payload reads. Maximum16 rows; k is positive and <=columns.
+ * allocation or payload reads. Maximum65535 rows; k is positive and <=columns.
  * Uses original radix single/multi-block selection and hardware attributes.
  * Error leaves output unchanged; TensorIterator 64-bit byte cases refused. */
 lie_status lie_cuda_topk_plan(uint32_t,uint32_t,uint32_t,uint32_t,
     const lie_cuda_topk_device *,lie_cuda_topk_sizes *,lie_error *);
 lie_status lie_cuda_topk_validate(const lie_cuda_topk_args *,lie_cuda_topk_sizes *,lie_error *);
+/* Additive F64 entries retain the public ABI1 layouts. Input/values/kth and
+ * radix desires are eight bytes, ranks/counts retain their original widths.
+ * Use the matching plan/validate/enqueue entry consistently. These are still
+ * sorted=false primitives; nucleus needs the separate original result sort.
+ * F64 multiblock selection retains eight radix passes, never casts to F32. */
+lie_status lie_cuda_topk_f64_plan(uint32_t,uint32_t,uint32_t,uint32_t,
+    const lie_cuda_topk_device *,lie_cuda_topk_sizes *,lie_error *);
+lie_status lie_cuda_topk_f64_validate(const lie_cuda_topk_args *,lie_cuda_topk_sizes *,lie_error *);
 /* Admission-only SDK temporary-storage query, before inference submission.
  * Multiblock CUB plans bind exact num_blocks/blocks_per_slice and SDK version.
  * Single-block plans require no scan and return a zero plan. Same CUDA device
@@ -44,6 +58,13 @@ lie_status lie_cuda_topk_scan_prepare(const lie_cuda_topk_sizes *,void *,lie_cud
  * Retain all loans through retirement, also after partial submission failure.
  * Source translation and HOST fixtures do not qualify SDK/GPU arithmetic. */
 lie_status lie_cuda_topk_enqueue(const lie_cuda_topk_args *,lie_error *);
+lie_status lie_cuda_topk_f64_enqueue(const lie_cuda_topk_args *,lie_error *);
+/* Original inplace CUB MediumRadixSort following selection, with no extra
+ * loans/query/allocation. Currently129..4096 candidates; smaller bitonic/warp
+ * and whole-shard large sorts are not substituted. Refusal submits nothing.
+ * Generic F32/F64 numerical components; preserve loans through retirement. */
+lie_status lie_cuda_topk_sorted_enqueue(const lie_cuda_topk_args *,lie_error *);
+lie_status lie_cuda_topk_f64_sorted_enqueue(const lie_cuda_topk_args *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

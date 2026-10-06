@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original NVIDIA top-k in an independent C17 numerical component
 
+The current source also admits whole main cohorts/F64 values and original
+nucleus1024 inplace medium result sort. The generator now retains35 original
+definitions. Debug11/sanitizer11,2088 typed layouts and208 original sort plans
+pass, with CUDA/vendor/math still open. [Current boundary](CUDA-TOPK-F64.md).
+The following record is for the retained F32-only checkpoint327e5171 and its
+original seven-suite/1088-case qualification, not a requalification of it.
+
 `cuda_topk.h` ABI1 plans and submits original contiguous-F32 `sorted=false`
 selection. The C17 core owns geometry, scratch budgets, stream/loan validation,
 operation ordering and failure stopping. Selected CUDA source retains original
