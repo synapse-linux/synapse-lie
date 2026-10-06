@@ -5,9 +5,10 @@ The original-profile C17 model graph now selects the storage-bound prefill
 entry.27 focused HOST executions pass78 graph cases and28 failure boundaries
 per configuration, including short prompts. No wait/upload/worker is added.
 Arena admission remains a conservative maximum across original/legacy layouts;
-actual state still allocates its final extent. This is HOST graph selection,
-not new CUDA/model numerical or performance qualification. Fresh leased SDK/
-operator/model acceptance and dynamic allocator/memory-gate/shared-buffer/
+actual state still allocates its final extent. The separate current SM121 SDK
+now compiles16 C17/four CUDA units and links the bench, with56 source-identical
+ARM64 HOST controls. Numerical/model/performance qualification remains open.
+Fresh leased operator/model acceptance and dynamic allocator/memory-gate/shared-buffer/
 transfer/batching/matched timing gates remain. [Receipt](CACHE-STORAGE.md#original-profile-model-graph-selection).
 
 Actual-cache text prefill block/deferred-layer composition now follows
@@ -17,7 +18,7 @@ compact NCH and numerical call suppression under the QSA threshold agree in
 HOST controls: 33 focused CTest executions and 2,076 original structural
 comparisons. The oracle keeps original 256-row scratch and compares used
 prefixes. Seventeen legacy CUDA bodies and five legacy runtimes stay unchanged;
-new scalar compact/grouped CUDA source is uncompiled and unqualified. This
+new scalar compact/grouped CUDA source now compiles but remains numerically unqualified. This
 closes the stated HOST prefill contract. Actual model selection, dynamic state,
 original allocator/memory gate/shared buffers/transfers/batching and fresh
 whole-model/matched timing gates remain. [Receipt](CACHE-STORAGE.md#text-prefill-with-actual-cache-extents).
@@ -51,8 +52,8 @@ Multi-stream C17 storage composition now retains actual per-stream cache
 extents while preserving original fixed score stride and compact partial NCH.
 15 focused HOST executions and522 unchanged-original comparisons pass,
 including90 new Step/layer table/view cases. Eleven retained CUDA bodies stay
-SHA-identical to6d9544b. New integer DEVICE capacity guards are source-only;
-their compilation/execution, sealed capacity publication and model selection
+SHA-identical to6d9544b. New integer DEVICE capacity guards now compile;
+their numerical execution, sealed capacity publication and model selection
 are not qualified. Prefill and dynamic model state integration
 remain before original allocator/memory-gate/shared-buffer/transfer/batching
 and fresh whole-model/performance gates. [Exact scope](CACHE-STORAGE.md).

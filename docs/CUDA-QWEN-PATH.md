@@ -3,8 +3,9 @@
 
 The current C17 original-profile graph additionally selects the actual-cache
 prefill entry and passes27 focused HOST executions,78 graph cases and28
-failure boundaries per configuration. New numerical CUDA dispatch is uncompiled;
-this selection has not run in a fresh GPU model campaign. The mapped-PLE/reserve
+failure boundaries per configuration. New numerical CUDA dispatch now compiles
+in a separate source-bound SDK. A fresh 128K GPU model campaign is active;
+its numerical verdict is pending. The mapped-PLE/reserve
 SDK/model records below remain immutable evidence for their recorded source
 checkpoint, not qualification of the new prefill code. Actual state still
 allocates final cache extent and whole allocator/buffer/transfer/batch/timing
@@ -16,6 +17,38 @@ session and execution use the same logical/physical cache extent contract:
 262144 logical positions, seven reserve positions, 262151 physical positions
 and QSA stride65538. This page records the source-bound integration checks.
 The original TensorFold v0.6.1 tree and preceding qualified evidence stay frozen.
+
+## Current selected-prefill SDK
+
+`native-qwen-prefill-build-r1` completes28 Release and28 ASan/UBSan/LSan ARM64
+tests; its SDK arm fails1/controller125 because a builder guard incorrectly
+requires `--fmad=false` for original control/QSA targets. The actual original
+flags are preserved. `native-qwen-prefill-build-r2`/capsulec6ca940c792e3f0a
+pins the four numerical flags files, verifies the exact completed R1 source/
+configuration/results and completes0 without rerunning source-identical HOST
+controls. Sixteen C17/four CUDA units compile, including the actual bench
+object. Thirteen archives change, one is added,74 remain identical and89
+artifacts are bound. Retained mixed-archive members remain unchanged.
+
+The current compiled source has581 files and manifest
+61397d63da84bdf0f123c4d56b40ca44db8866280afd24a145f4ead43093d862.
+SDK result00f858839ff34121bfe0110cbefc423317e108e3ebef185dcb2c18a60a22d482
+and [receipt](benchmarks/2026-10-06/read-ahead/qwen-prefill-sdk-qualified.json)
+aa4941ef96342b3533210d0e7d4fef157f101e63bd93fb70157a531d75e45915
+bind30 verified raw records. Original failing SDK/source capsule and offline
+receipt preparation failure1 are retained. Both exact SDK supervisors are
+absent; their SSH exits125/0, removed owned containers and unchanged source/
+artifacts/reference STOP/config/free-GPU postflight are recorded. SDK lease
+closure is separate from any later fresh admission.
+
+Build arms expose no GPU device and execute no model forward. A new actual
+model campaign `native-qwen-prefill-model-r1`/capsule920f677490628c8a is active
+with prompt131072/output256/logical262144/chunk2048/KV8/C1/IO16/MTP off.
+Observer/trace/runtime controls pass; fresh complete fields/outputs/dispatch
+remain pending. Instrumented capture is excluded from performance timing.
+Actual state still allocates final capacity; dynamic CUDA allocation/growth,
+memory gate/shared buffers/transfers/batching and whole performance remain.
+Offline SDK assembly: `evidence/qwen-prefill-sdk-receipt-r2/assemble.py`.
 
 ## ARM64 SDK
 

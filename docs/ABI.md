@@ -5,8 +5,10 @@ without changing public ABI/layouts. Short prompts retain explicit tile control,
 compact partial prefixes and empty scores under the fixed QSA threshold; arena
 admission keeps the maximum of legacy/original layouts.27 focused HOST
 executions pass78 graph cases and28 failure boundaries per configuration.
-Current state still uses final fixed extent; new CUDA/model execution remains
-unqualified. [Selection scope](CACHE-STORAGE.md#original-profile-model-graph-selection).
+Current state still uses final fixed extent. The separate current SDK passes
+56 ARM64 HOST controls and compiles16 C17/four CUDA units without changing
+these layouts. Fresh numerical/model qualification remains pending.
+[Selection scope](CACHE-STORAGE.md#original-profile-model-graph-selection).
 
 Additive scalar attention `*_storage` entries and prefill block/deferred-layer
 entries take actual cache capacity separately from the existing fixed
@@ -17,7 +19,8 @@ prefixes are checked before submission. Incoming branches cannot alias retained
 position/cache metadata; pending HOST output is disjoint and written only after
 successful submission/check. No frontier publication is introduced. 33 focused
 HOST executions and 2,076 original structural comparisons pass; new CUDA
-dispatch/model selection remain pending. [Contract](CACHE-STORAGE.md#text-prefill-with-actual-cache-extents).
+dispatch now compiles and the graph selects prefill, with fresh numerical/model
+qualification pending. [Contract](CACHE-STORAGE.md#text-prefill-with-actual-cache-extents).
 
 Additive `lie_cuda_attn_multi_storage_binding` ABI1 borrows the existing
 base binding plus HOST/DEVICE capacities for block/deferred-layer composition.
@@ -25,8 +28,8 @@ Descriptors are derived, not independently supplied. New `*_multi_storage_*`
 block/layer entries preserve original projection/HC/MoE order. Full ownership
 checks precede submission; disjoint pending HOST output is written only on
 successful submission/check. Existing structures/entries stay unchanged.
-24 focused HOST executions and612 original comparisons pass; prefill/model
-selection and new CUDA fault qualification remain. [Scope](CACHE-STORAGE.md).
+24 focused HOST executions and612 original comparisons pass; dynamic multi
+model selection and new CUDA fault qualification remain. [Scope](CACHE-STORAGE.md).
 
 Additive `lie_cuda_attn_multi_storage` ABI1 borrows an existing multi descriptor
 plus exact HOST U32 capacities and its sealed DEVICE copy. Existing structures
@@ -35,7 +38,7 @@ layer; fixed score stride and original compact NCH remain independent. Full
 validation precedes submission; all operands/metadata survive completion or
 failed draining. No allocation/upload/wait/thread/frontier is introduced.
 15 focused HOST executions and522 original comparisons pass. New CUDA bounds
-are source-only; actual prefill/model selection remain.
+now compile; actual dynamic multi model selection and numerical qualification remain.
 [Contract and receipt](CACHE-STORAGE.md).
 
 Additive QSA `*_storage` functions take actual cache capacity separately from
@@ -43,7 +46,7 @@ existing `args.capacity` fixed score/workspace extent, preserving every public
 structure layout and legacy entry. Pool/score/guard span validation uses actual
 storage, with scores retaining their original fixed stride.12 focused HOST
 executions and432 original shape/launch comparisons pass. CUDA wrapper
-compilation and actual prefill/model selection remain pending.
+compilation passes; fresh selected-prefill numerical/model qualification is pending.
 [Contract and receipt](CACHE-STORAGE.md).
 
 Additive `lie_cache_storage` ABI1 owns generic C17 byte planes/groups and

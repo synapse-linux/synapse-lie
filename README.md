@@ -8,8 +8,11 @@ executions and 2,076 unchanged-original structural comparisons in Debug,
 Release and ASan/UBSan/LSan. The original-profile C17 model graph now selects
 this entry, including short prompts. Another 27 focused HOST executions pass
 78 prefill graph cases and 28 failure boundaries per configuration. Actual
-CUDA compilation, GPU numerical checks and performance remain pending; state
-still allocates the final cache extent.
+CUDA compilation now passes on `.158`: 16 current C17 units, four CUDA units,
+actual bench linking and 89 bound artifacts. Twenty-eight Release and28
+ASan/UBSan/LSan ARM64 controls pass on the identical source tree. Fresh GPU
+numerical checks and performance remain pending; state still allocates the
+final cache extent. [SDK receipt](docs/benchmarks/2026-10-06/read-ahead/qwen-prefill-sdk-qualified.json).
 [Prefill qualification and remaining gates](docs/CACHE-STORAGE.md#text-prefill-with-actual-cache-extents).
 
 Dynamic multi-stream attention now carries each request's actual KV/index/pool
@@ -18,15 +21,16 @@ original fixed score stride and compact partial buffers.24 focused HOST CTest
 executions and612 unchanged-original comparisons pass in Debug, Release and
 ASan/UBSan/LSan. Each configuration covers240 composed geometries and8347
 injected submission failures. Eleven CUDA bodies and three legacy runtime units
-stay unchanged; new DEVICE guards remain source-only and not model-selected.
+stay unchanged; new DEVICE guards now compile but remain numerically
+unqualified and not model-selected.
 Prefill GPU qualification, dynamic state and fresh GPU/model integration remain.
 [Exact qualification and integration gates](docs/CACHE-STORAGE.md).
 
 The QSA primitive now separates actual cache storage from fixed score-column
 stride through additive C17 contracts/enqueue entries.12 focused HOST test
 executions and432 unchanged-original shape/launch comparisons pass; the
-numerical kernel source body is unchanged. CUDA wrappers are not yet compiled
-or executed by the GPU model. Prefill GPU qualification and dynamic state integration remain
+numerical kernel source body is unchanged. CUDA wrappers now compile;
+fresh prefill GPU qualification and dynamic state integration remain
 before whole algorithm/performance acceptance. [Storage/stride scope](docs/CACHE-STORAGE.md).
 
 The [shared C17 cache-storage owner](docs/CACHE-STORAGE.md) now passes six

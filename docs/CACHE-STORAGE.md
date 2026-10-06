@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Reactive cache byte-storage ownership
 
+The selected prefill SDK now compiles on dedicated `.158`:16 C17 units,
+four CUDA units, actual bench linking and89 bound artifacts. Twenty-eight
+Release plus28 ASan/UBSan/LSan ARM64 controls pass on identical source bytes.
+The failed R1 builder guard and successful source-identical R2 are retained.
+This proves compilation; GPU operator/model/memory/performance qualification
+is separate. Actual model state still allocates final capacity.
+[SDK receipt](benchmarks/2026-10-06/read-ahead/qwen-prefill-sdk-qualified.json),
+[fresh model campaign status](CUDA-QWEN-PATH.md).
+
 ## Original-profile model graph selection
 
 The real C17 model graph now selects
@@ -36,8 +45,9 @@ It binds97 direct pre/post-hashed files,48 artifacts/build records,11 final raw
 records and18 preparations. R1 passed but printed an incorrect hard-coded114
 count; R2 counts the actual78 cases. All prior records remain immutable.
 The predecessor prefill receipt below remains bound to its own checkpoint.
-New CUDA compilation/operator faults and selected full-model checks require
-fresh leased `.158` admission. Whole algorithm and matched timing remain open.
+CUDA SDK compilation is now qualified separately above. Operator faults and
+selected full-model checks need their own fresh leased `.158` execution.
+Whole algorithm and matched timing remain open.
 
 ## Text prefill with actual cache extents
 

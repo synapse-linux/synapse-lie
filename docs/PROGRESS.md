@@ -1,5 +1,34 @@
 # Isolated OpenAI reactive API increment
 
+## Selected prefill SM121 SDK compiled; fresh 128K model witness active — 2026-10-06
+
+Dedicated `.158` attempt `native-qwen-prefill-build-r2` completes0. The current
+581-file source manifest is61397d63da84bdf0f123c4d56b40ca44db8866280afd24a145f4ead43093d862.
+Sixteen C17 units and four CUDA units compile; the actual bench links. Thirteen
+archives change, one generic cache archive is added and74 archives stay
+identical;89 candidate artifacts are bound. Twenty-eight Release plus28
+ASan/UBSan/LSan ARM64 controls passed in R1 on identical source bytes and are
+checked by exact configuration/log/result identity, without repeating them.
+
+R1's SDK exit1/controller125 is retained: the builder incorrectly required
+`--fmad=false` on original control/QSA targets. R2 pins each actual numerical
+flags file and preserves the original flags. The failed source capsule and
+offline receipt preparation failure1 remain intact. Both SDK supervisors are
+absent, owned containers removed, source/artifacts/reference STOP/config/free
+GPU postflight passes, and their leases close. No GPU device or model forward
+was exposed by these build arms.
+
+[Receipt](benchmarks/2026-10-06/read-ahead/qwen-prefill-sdk-qualified.json)
+aa4941ef96342b3533210d0e7d4fef157f101e63bd93fb70157a531d75e45915
+binds30 raw records. A separate fresh admitted campaign,
+`native-qwen-prefill-model-r1`/capsule920f677490628c8a, is active at C1/128K,
+output256, logical256K, KV8, IO16 and MTP off. Observer/trace/runtime controls
+pass; actual native/original fields and numerical/model outcome are pending.
+Diagnostic timings cannot establish performance. Dynamic state, allocator/
+memory gate/shared buffers/transfers/batching and whole algorithm/performance
+acceptance remain. No `.157/.161/DS4/MTP/vision` action or publication occurs.
+[Current evidence](CUDA-QWEN-PATH.md).
+
 ## Original-profile graph selects storage prefill in C17 — 2026-10-06
 
 The real C17 graph now selects the storage-bound prefill layer for original

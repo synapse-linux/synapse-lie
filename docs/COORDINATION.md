@@ -1,5 +1,24 @@
 # DS4 / synapse-lie coordination
 
+## Selected prefill SDK closed; fresh `.158` model campaign active — 2026-10-06
+
+Dedicated `.158` SDK R1 and R2 hold independent fresh EX|NB admissions on
+device66306/inode35395086 and are now retired. R1 has28 Release/28 sanitizer
+HOST passes, SDK1/controller125 for an incorrect flag guard. R2 pins and
+preserves actual original flags, verifies the identical completed HOST source/
+controls and completes0:16 C17/four CUDA units, bench link,89 artifacts.
+Supervisors742780/start94940565 and860286/start95082821 are absent; all owned
+containers are removed and source/artifact/reference STOP/config/free-GPU
+postflight passes. Those closures do not reserve a future GPU window.
+
+Fresh admitted `native-qwen-prefill-model-r1`/capsule920f677490628c8a is active
+under a separate lease on the same original `.158` lock. Supervisor862783/
+start95096278 is verified live; observer/trace/runtime arms pass. C1/128K,
+output256/logical256K/KV8/IO16/MTP off native/original comparison is pending.
+Its diagnostic timing is excluded from performance qualification. No `.157`,
+`.161`, DS4, MTP/vision source/state, deployment, tuning or publication occurs.
+The frozen TensorFold reference remains stopped. [SDK receipt](benchmarks/2026-10-06/read-ahead/qwen-prefill-sdk-qualified.json).
+
 ## Original prefill graph selection HOST checkpoint — 2026-10-06
 
 Only feature/dgx-spark source, persistent local HOST builds/evidence and docs

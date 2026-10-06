@@ -4,14 +4,18 @@ The C17 graph now selects the additive original-profile text prefill entry;
 builder/arena/owner changes and fake-runtime controls are first-party MIT.
 27 focused HOST executions pass78 selected prefill graph cases and28 failures
 per configuration. Existing attributed numerical bodies, frozen imports,
-licenses and notices remain intact. New CUDA source is still uncompiled and
+licenses and notices remain intact. New CUDA source now compiles on SM121 and
 there is no production Python dependency or new GPU/model/performance claim.
 [Receipt](../docs/CACHE-STORAGE.md#original-profile-model-graph-selection).
 
 The C17 actual-cache text prefill block/layer, validation and HOST fixtures are
 first-party MIT ownership work. New CUDA scalar-window dispatch reuses the
 attributed chunk body and derives a compact/grouped merge from the existing
-attributed multi merge; its compilation/numerical equivalence remains open.
+attributed multi merge. The separate current SDK now compiles16 C17/four
+CUDA units with exact original per-target flags and56 source-identical ARM64
+HOST controls. R1's incorrect blanket flag guard remains immutable; R2 binds
+actual original flags without changing numerical policy. Numerical/model
+equivalence remains open. [SDK receipt](../docs/benchmarks/2026-10-06/read-ahead/qwen-prefill-sdk-qualified.json).
 Seventeen retained CUDA bodies and five legacy C17 runtimes are unchanged.
 The oracle executes frozen original KVCache/State/AttnScratch/qsa_pool/qsa_rows/
 attention/attn_block AST bodies unchanged, with shape-only tensors and recorded
