@@ -65,6 +65,15 @@ static lie_status cache_submit(lie_cuda_qwen_state *s,lie_error *e) {
         l->v_scales=s->options.kv_bits?(lie_cuda_span){v[3].data,v[3].bytes}:(lie_cuda_span){0};
         l->index_keys=(lie_cuda_span){v[4].data,v[4].bytes};l->pooled=(lie_cuda_span){v[5].data,v[5].bytes};++at;
     }
+    if(s->config.mtp_layers) {
+        lie_cache_buffer v[6];
+        for(uint32_t p=0;p<6;++p) { lie_status r=lie_cache_storage_borrow(s->cache_owner,at,p,&v[p],e);if(r!=LIE_OK)return r; }
+        s->auxiliary_cache=(lie_cuda_qwen_layer_state){
+            .k={v[0].data,v[0].bytes},.v={v[1].data,v[1].bytes},
+            .k_scales=s->options.kv_bits?(lie_cuda_span){v[2].data,v[2].bytes}:(lie_cuda_span){0},
+            .v_scales=s->options.kv_bits?(lie_cuda_span){v[3].data,v[3].bytes}:(lie_cuda_span){0},
+            .index_keys={v[4].data,v[4].bytes},.pooled={v[5].data,v[5].bytes}};
+    }
     return LIE_OK;
 }
 static lie_status cache_create(lie_cuda_qwen_state *s,lie_error *e) {
@@ -73,7 +82,10 @@ static lie_status cache_create(lie_cuda_qwen_state *s,lie_error *e) {
     lie_cache_pool_ops p={1,sizeof(p),raw_allocate,raw_release,cache_drain};
     r=lie_cache_pool_create(&pool,&p,s,&s->cache_pool,e);if(r!=LIE_OK)return r;
     lie_cache_storage_ordered_ops ops={1,sizeof(ops),cache_allocate,cache_zero,cache_copy,cache_drain,cache_retire};
-    r=lie_cache_storage_create_ordered(&o,planes,&ops,s,&s->cache_owner,e);return r==LIE_OK?cache_submit(s,e):r;
+    uint32_t parts[2]={s->layout.sizes.attention_layers,1};
+    r=s->config.mtp_layers?lie_cache_storage_create_ordered_partitioned(&o,planes,parts,2,&ops,s,&s->cache_owner,e):
+        lie_cache_storage_create_ordered(&o,planes,&ops,s,&s->cache_owner,e);
+    return r==LIE_OK?cache_submit(s,e):r;
 }
 static lie_status create(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,uint32_t reserve,uint32_t dynamic,lie_cuda_qwen_state **out,lie_error *e) {
     if(!out || *out)return fail(e,LIE_INVALID,"Invalid CUDA session destination");
@@ -133,7 +145,7 @@ lie_status lie_cuda_qwen_state_cache_snapshot(lie_cuda_qwen_state *s,lie_cuda_qw
         r=lie_cache_storage_snapshot(s->cache_owner,&a,e);if(r!=LIE_OK)return r;
         r=lie_cache_pool_snapshot(s->cache_pool,&p,e);if(r!=LIE_OK)return r;
         z.capacity=a.positions;z.version=a.version;z.payload_bytes=a.live_bytes;
-        uint64_t layers=s->layout.sizes.attention_layers,row=s->options.kv_bits?1344u:2304u;
+        uint64_t layers=s->layout.sizes.attention_layers+(s->config.mtp_layers!=0),row=s->options.kv_bits?1344u:2304u;
         z.accounted_bytes=layers*((uint64_t)a.positions*row+((uint64_t)a.positions+3u)/4u*256u);
         z.allocated_bytes=p.allocated_bytes;z.reserved_bytes=p.reserved_bytes;
     }
@@ -145,11 +157,22 @@ lie_status lie_cuda_qwen_state_cache_ensure(lie_cuda_qwen_state *s,uint32_t need
         return fail(e,LIE_INVALID,"CUDA cache cannot grow with active work or outside its limit");
     if(!s->cache_owner)return LIE_OK;
     lie_cache_storage_status before;r=lie_cache_storage_snapshot(s->cache_owner,&before,e);if(r!=LIE_OK)return r;
-    r=lie_cache_storage_ensure(s->cache_owner,needed,s->status.position,e);if(r!=LIE_OK)return r;
+    uint32_t keep[LIE_QWEN_MLX_LAYERS+1],layers=s->layout.sizes.attention_layers;
+    for(uint32_t i=0;i<layers;++i)keep[i]=s->status.position;
+    /* Drafting is not selected here: the owned head's committed length stays
+     * zero, as in original AR. No copies of the base frontier into this head. */
+    if(s->config.mtp_layers)keep[layers++]=0;
+    r=lie_cache_storage_ensure_layers(s->cache_owner,needed,keep,layers,e);if(r!=LIE_OK)return r;
     if(needed<=before.positions)return LIE_OK;
     r=cache_submit(s,e);if(r==LIE_OK)r=lie_cache_pool_empty(s->cache_pool,e);
     if(r!=LIE_OK)s->status.phase=LIE_QWEN_STATE_FAILED;
     return r;
+}
+lie_status lie_cuda_qwen_state_auxiliary_cache_borrow(lie_cuda_qwen_state *s,uint32_t index,lie_cuda_qwen_layer_state *out,lie_error *e) {
+    lie_status r=owner(s,0,e);if(r!=LIE_OK)return r;
+    if(!out || index || !s->dynamic_cache || !s->config.mtp_layers || !s->cache_owner)
+        return fail(e,LIE_INVALID,"Auxiliary CUDA cache is not available");
+    *out=s->auxiliary_cache;return LIE_OK;
 }
 lie_status lie_cuda_qwen_state_snapshot(lie_cuda_qwen_state *s,lie_cuda_qwen_state_status *out,lie_error *e) {
     lie_status r=owner(s,1,e);if(r!=LIE_OK)return r;if(!out)return fail(e,LIE_INVALID,"Missing CUDA session snapshot");*out=s->status;return LIE_OK;

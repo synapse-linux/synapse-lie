@@ -47,11 +47,12 @@ static void reset(void) { assert(!allocations && !streams && !events && !active 
 #define CUDA(x) do { cudaError_t ce=(x);if(ce!=cudaSuccess)fprintf(stderr,"CUDA: %s\n",cudaGetErrorString(ce));assert(ce==cudaSuccess); } while(0)
 static lie_error error;
 static void ok(lie_status s) { if(s!=LIE_OK)fprintf(stderr,"LIE: %s\n",error.message);assert(s==LIE_OK); }
+static unsigned dynamic_head;
 static lie_qwen_mlx_config config(void) {
     return (lie_qwen_mlx_config){.hidden=512,.layers=3,.vocab=129,.layer_types={LIE_QWEN_LINEAR,LIE_QWEN_ATTENTION,LIE_QWEN_LINEAR},
         .heads=24,.kv_heads=2,.head_dim=256,.rotary_dim=64,.key_heads=8,.value_heads=24,.key_dim=128,.value_dim=128,.conv_kernel=4,
         .hc_streams=1,.index_heads=4,.index_kv_heads=1,.index_dim=128,.index_budget=2048,.index_ratio=4,
-        .ple_count=2,.ple_layers={0,2},.ple_kernel=4,.ngram_size=3,.ple_eos=99};
+        .ple_count=2,.ple_layers={0,2},.ple_kernel=4,.ngram_size=3,.ple_eos=99,.mtp_layers=dynamic_head};
 }
 static const lie_cuda_qwen_state_options options={64,33,8,0,64u*1024u*1024u,4096};
 static lie_cuda_qwen_state *create(void) { lie_cuda_qwen_state *s=NULL;lie_qwen_mlx_config c=config();ok(lie_cuda_qwen_state_create(&c,&options,&s,&error));return s; }
@@ -282,6 +283,15 @@ static void dynamic_bytes(lie_cuda_qwen_state *s,unsigned keep,unsigned value) {
         for(uint64_t i=0;i<p[f].bytes;++i)assert(data[i]==(i<prefix?value:0));
         free(data);
     }
+    lie_cuda_qwen_layer_state auxiliary={0};
+    if(!dynamic_head)assert(lie_cuda_qwen_state_auxiliary_cache_borrow(s,0,&auxiliary,&error)==LIE_INVALID && !auxiliary.k.data);
+    else {
+        assert(lie_cuda_qwen_state_auxiliary_cache_borrow(s,1,&auxiliary,&error)==LIE_INVALID && !auxiliary.k.data);
+        ok(lie_cuda_qwen_state_auxiliary_cache_borrow(s,0,&auxiliary,&error));
+        assert(!auxiliary.recurrent[0].data && !auxiliary.convolution[0].data);
+        lie_cuda_span extra[]={auxiliary.k,auxiliary.v,auxiliary.k_scales,auxiliary.v_scales,auxiliary.index_keys,auxiliary.pooled};
+        for(unsigned f=0;f<6;++f) { assert(extra[f].bytes==p[f].bytes);bytes(v,extra[f],0); }
+    }
 }
 static void dynamic_lifecycle(void) {
     dynamic_fixture=1;
@@ -289,7 +299,7 @@ static void dynamic_lifecycle(void) {
         lie_cuda_qwen_state *s=dynamic_create(bits);lie_cuda_qwen_cache_status cache;
         ok(lie_cuda_qwen_state_cache_snapshot(s,&cache,&error));assert(cache.capacity==256 && cache.limit==8199 && !cache.version);
         uint64_t accounted=(uint64_t)256*(bits?1408u:2368u);
-        assert(cache.accounted_bytes==accounted && cache.payload_bytes==accounted+(bits?0:4) && cache.reserved_bytes>=cache.allocated_bytes && cache.allocated_bytes>=cache.payload_bytes);
+        assert(cache.accounted_bytes==accounted*(1u+dynamic_head) && cache.payload_bytes==(accounted+(bits?0:4))*(1u+dynamic_head) && cache.reserved_bytes>=cache.allocated_bytes && cache.allocated_bytes>=cache.payload_bytes);
         dynamic_bytes(s,0,0);
         int32_t ids[17];for(unsigned i=0;i<17;++i)ids[i]=(int32_t)i;
         lie_cuda_qwen_state_ticket ticket;ok(lie_cuda_qwen_state_begin(s,ids,17,&ticket,&error));lie_cuda_qwen_state_view v=view(s);
@@ -300,6 +310,13 @@ static void dynamic_lifecycle(void) {
         unsigned n=calls[ALLOC],drains=calls[DRAIN];
         ok(lie_cuda_qwen_state_cache_ensure(s,256,&error));assert(calls[ALLOC]==n && calls[DRAIN]==drains);
         ok(lie_cuda_qwen_state_hold(s,&error));assert(lie_cuda_qwen_state_cache_ensure(s,257,&error)==LIE_INVALID);ok(lie_cuda_qwen_state_release(s,&error));
+        if(dynamic_head) {
+            lie_cuda_qwen_layer_state a;ok(lie_cuda_qwen_state_auxiliary_cache_borrow(s,0,&a,&error));
+            lie_cuda_span extra[]={a.k,a.v,a.k_scales,a.v_scales,a.index_keys,a.pooled};
+            /* Uncommitted auxiliary bytes must never be copied using the
+             * base17-row frontier: original head length is still zero. */
+            for(unsigned f=0;f<6;++f)if(extra[f].bytes)CUDA(cudaMemsetAsync(extra[f].data,0x55,(size_t)extra[f].bytes,v.stream));
+        }
         ok(lie_cuda_qwen_state_cache_ensure(s,257,&error));assert(calls[DRAIN]==drains);
         ok(lie_cuda_qwen_state_cache_snapshot(s,&cache,&error));assert(cache.capacity==8192 && cache.version==1 && cache.limit==8199);
         assert(state(s).position==17 && state(s).current==1 && state(s).generation==1);dynamic_bytes(s,17,0x37);check_bank(view(s),1,0x4b);
@@ -372,6 +389,9 @@ int main(void) {
     unsigned cases=faults();printf("Session banks/frontier/history, completion/cancellation and %u failure boundaries: PASS (CPU STUB ONLY)\n",cases);
     dynamic_lifecycle();printf("Dynamic same-queue cache state and %u creation/copy failures: PASS (CPU BYTE STUB ONLY)\n",dynamic_failures());
     printf("Dynamic original cycle state: %u partial-creation boundaries retained/closed PASS (HOST STUB ONLY)\n",dynamic_cycle_failures());
+    dynamic_head=1;dynamic_lifecycle();
+    printf("Dynamic auxiliary head cache: %u creation/copy failures, physically owned zero-frontier KV8/BF16 planes PASS (HOST BYTE STUB ONLY)\n",dynamic_failures());
+    printf("Dynamic original cycle with auxiliary head: %u partial-creation boundaries retained/closed PASS (HOST STUB ONLY)\n",dynamic_cycle_failures());dynamic_head=0;
 #else
     puts("Session banks/frontier/history and completion/cancellation: PASS (GPU BYTE FIXTURE, NOT INFERENCE)");
 #endif

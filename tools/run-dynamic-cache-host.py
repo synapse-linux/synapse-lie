@@ -41,6 +41,9 @@ def main():
         'src/cuda_qwen_session.c', 'tests/cuda_session_stub/runtime.c', 'tests/cuda_session_stub/cuda_runtime_api.h',
         'tests/test_generation.c', 'tests/test_cuda_generation.c', 'tests/test_cuda_bench.c', 'tools/cuda-bench.c',
         'tools/check-dynamic-admission-original.py', 'third_party/tensorfold-v061-path/manifest.json',
+        'tools/check-auxiliary-cache-original.py', 'tools/check-cache-storage-original.py',
+        'third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/state.py',
+        'third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/kvcache.py',
         'third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/multi.py',
         'src/cuda_gdn_cycle.c', 'src/cuda_gdn_cycle_contract.c', 'src/cuda_gdn_round.c']))
     sources += sorted(str(p.relative_to(ROOT)) for p in (ROOT/'third_party/pytorch-9186a08b2c-caching').iterdir() if p.is_file())
@@ -69,7 +72,9 @@ def main():
             ['ctest', '--test-dir', str(build), '--output-on-failure', '-V', '-R', '^('+'|'.join(names)+')$']]
         if args.integration:
             calls += [['python3', '-B', str(ROOT/'tools/check-dynamic-admission-original.py'), '--binary',
-                       str(build/'test-ple-pipeline'), '--output', str(output/(name+'-original'))]]
+                       str(build/'test-ple-pipeline'), '--output', str(output/(name+'-original'))],
+                      ['python3', '-B', str(ROOT/'tools/check-auxiliary-cache-original.py'), '--binary',
+                       str(build/'test-cache-storage'), '--output', str(output/(name+'-auxiliary'))]]
         for index, argv in enumerate(calls):
             with (output/(name+'-'+str(index)+'.log')).open('xb') as log:
                 result = subprocess.run(argv, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)

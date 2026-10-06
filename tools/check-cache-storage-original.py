@@ -71,9 +71,16 @@ def fields(state):
         yield cache.vs
         yield state.ikc[index]
         yield state.pooled[index]
+    if hasattr(state, 'mtp_kc'):
+        yield state.mtp_kc.k
+        yield state.mtp_kc.v
+        yield state.mtp_kc.ks
+        yield state.mtp_kc.vs
+        yield state.mtp_ikc
+        yield state.mtp_pooled
 
 
-def original(paths, dtype, initial, limit, keep, needed, step, layers, mode='ensure'):
+def original(paths, dtype, initial, limit, keep, needed, step, layers, mode='ensure', auxiliary=False):
     torch = BytesTorch()
     ns = {'__name__': '__main__', 'torch': torch, 'GROUP': 32,
           'SCALE_DTYPE': 'f16', 'DTYPES': ('bf16', 'int8', 'int4'),
@@ -85,7 +92,7 @@ def original(paths, dtype, initial, limit, keep, needed, step, layers, mode='ens
     cfg = SimpleNamespace(conv_kernel=4, conv_dim=0, nv=1, dv=1, dk=1,
                           index_ratio=4, index_dim=4, kv_heads=1, head_dim=32,
                           streams=1, hidden=1, ple_kernel=1, ngram_size=1, ple_layers=[])
-    weights = SimpleNamespace(cfg=cfg, device='synthetic-host-bytes', mtp=None,
+    weights = SimpleNamespace(cfg=cfg, device='synthetic-host-bytes', mtp=SimpleNamespace() if auxiliary else None,
                               layers=[SimpleNamespace(linear=False, index=i) for i in range(layers)])
     torch.enabled = True
     state = ns['State'](weights, initial, 1, 'int8' if dtype == 'kv8' else 'bf16', limit=limit)

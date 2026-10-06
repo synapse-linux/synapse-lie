@@ -1,5 +1,17 @@
 # Provenance and dependency boundaries
 
+The auxiliary-cache correction and generic initialization partitions/per-layer
+frontiers are first-party MIT C17 ownership policy. Actual model head presence
+selects physically allocated storage even in AR. Original State/KVCache bodies
+execute unchanged in explicit HOST byte fixtures; original round/_fill bodies
+execute unchanged only to a pre-forward boundary with metadata prompt passes.
+No original tensor/GPU/numerical runtime is fabricated or imported for production.
+The model/recipe pins, read-only sources/licenses/notices and numerical CUDA
+bodies stay unchanged.45 HOST CTests,72 State/KV byte/operation and three round
+controls pass;39 auxiliary creation/copy and47 cycle creation faults per mode
+retire without leaks. Fresh source-bound SDK/GPU/whole algorithm/performance
+qualification remains. [HOST receipt](../docs/benchmarks/2026-10-06/read-ahead/dynamic-head-round-host-qualified.json).
+
 The selected dynamic cache/session/admission SDK passes58 ARM64 HOST controls
 and compiles13 first-party MIT C17 units with frozen SDK flags. Nine C17
 archives change and the new MIT cache-pool archive is added; all numerical

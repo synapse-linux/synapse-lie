@@ -1,5 +1,20 @@
 # DS4 / synapse-lie coordination
 
+## Auxiliary-cache/round local HOST correction — 2026-10-06
+
+Only feature/dgx-spark local C17 source/HOST evidence/documentation change.
+All45 CTests,72 original byte/operation and three round/_fill comparisons
+finish0; local handles24683/55547/16825 are reaped8/0/0. Initial CTest8 for a
+stale expected room-check count remains preserved with exact failed source.
+No remote `.158` job/client/build/lease/waiter/reservation is started here.
+Fresh own non-use `.161/.157` is communicated for main904774da's independent
+r24 build/AR admission; it does not replace global admission or reserve a
+device. No main/MTP-forward/vision/DS4/TB source/evidence is changed. The head
+cache is storage ownership in this AR executor, without MTP generation.
+The prior `.158` SDK/model/verifier are retired as below; future remote builds/
+GPU runs still require fresh original-device lease/global/thermal admission.
+[HOST receipt](benchmarks/2026-10-06/read-ahead/dynamic-head-round-host-qualified.json).
+
 ## Dynamic SDK/model/verifier retired; cache parity gate retained125 — 2026-10-06
 
 Dedicated `.158` native-qwen-dynamic-build-r1 completes0:58 ARM64 HOST controls,

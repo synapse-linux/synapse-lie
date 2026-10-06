@@ -62,6 +62,10 @@ lie_status lie_qwen_cache_geometry(const lie_qwen_mlx_config *c,const lie_cuda_q
     lie_cache_storage_options *storage,lie_cache_plane planes[6],lie_cache_pool_options *pool,uint64_t *metadata,lie_error *e) {
     uint32_t n=0;for(uint32_t i=0;i<c->layers;++i)if(c->layer_types[i]==LIE_QWEN_ATTENTION)++n;
     if(!n || !storage || !planes || !pool || !metadata)return invalid(e);
+    /* Original State owns one head cache whenever the loaded model contains
+     * an MTP head, including the AR-only profile. This is physical storage,
+     * not an MTP forward capability or an accounting-only adjustment. */
+    n+=(c->mtp_layers!=0);
     /* Actual frozen Python3.12 retirement K,V,KS,VS; scalar BF16 scales are
      * zero-initialized on every resize and are not copied. */
     planes[0]=(lie_cache_plane){o->kv_bits?512:1024,1,0,0};planes[1]=(lie_cache_plane){planes[0].element_bytes,1,0,1};

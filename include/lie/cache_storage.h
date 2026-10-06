@@ -87,6 +87,12 @@ lie_status lie_cache_storage_create(const lie_cache_storage_options *,const lie_
  * an allocator that guarantees same-queue deferred reclamation. The caller's
  * backend must provide that guarantee; completion-only release is unsuitable. */
 lie_status lie_cache_storage_create_ordered(const lie_cache_storage_options *,const lie_cache_plane *,const lie_cache_storage_ordered_ops *,void *,lie_cache_storage **,lie_error *);
+/* Additive partitioned initialization. Nonzero partition layer counts must
+ * sum to options.layers. Each partition initializes all its layers group by
+ * group, then the next partition. Resize still visits complete layers in
+ * their original order. Counts are validated/copied before any callback;
+ * their input loan ends at return. Existing constructor is one partition. */
+lie_status lie_cache_storage_create_ordered_partitioned(const lie_cache_storage_options *,const lie_cache_plane *,const uint32_t *partition_layers,uint32_t partitions,const lie_cache_storage_ordered_ops *,void *,lie_cache_storage **,lie_error *);
 lie_status lie_cache_storage_step(lie_cache_storage *,uint32_t *done,lie_error *);
 lie_status lie_cache_storage_snapshot(lie_cache_storage *,lie_cache_storage_status *,lie_error *);
 /* READY and no holds. Resize never advances a model's accepted frontier.
@@ -95,6 +101,14 @@ lie_status lie_cache_storage_snapshot(lie_cache_storage *,lie_cache_storage_stat
  * No new borrowed cache view is available during resize/partial failure. */
 lie_status lie_cache_storage_resize(lie_cache_storage *,uint32_t positions,uint32_t keep,lie_error *);
 lie_status lie_cache_storage_ensure(lie_cache_storage *,uint32_t needed,uint32_t keep,lie_error *);
+/* Additive independent accepted frontiers, one per storage layer. count must
+ * equal options.layers. Each frontier must fit current and target extents.
+ * Inputs are validated/copied before accepting resize; input loans end on
+ * return. status.keep reports their maximum. A no-op ensure changes no state.
+ * Zero-frontier auxiliary layers submit no prefix copy. Old functions apply
+ * the same frontier to every layer and retain their public ABI1 layouts. */
+lie_status lie_cache_storage_resize_layers(lie_cache_storage *,uint32_t positions,const uint32_t *keep,uint32_t count,lie_error *);
+lie_status lie_cache_storage_ensure_layers(lie_cache_storage *,uint32_t needed,const uint32_t *keep,uint32_t count,lie_error *);
 lie_status lie_cache_storage_borrow(lie_cache_storage *,uint32_t layer,uint32_t plane,lie_cache_buffer *,lie_error *);
 lie_status lie_cache_storage_hold(lie_cache_storage *,lie_error *);
 lie_status lie_cache_storage_release(lie_cache_storage *,lie_error *);

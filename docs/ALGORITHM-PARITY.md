@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Current C17 source corrects the two real65996ae7 cache-control differences:
+physical auxiliary head ownership/accounting and redundant first-decode room
+check. Shared storage now partitions initialization and copies independent
+per-layer frontiers; the AR head retains zero rows. All45 HOST CTests,72
+unchanged-original State/KV byte/operation comparisons and three original
+round/_fill-to-pre-forward comparisons pass. Existing method bodies and
+numerical CUDA kernels remain unchanged. Fresh source-bound SDK/GPU witness
+is still required. Whole global allocator/MemoryGate/eviction/output clipping,
+shared35/7/2083 buffers/banks/transfers/converged batching and matched PP/TG
+remain open. [Current HOST receipt](benchmarks/2026-10-06/read-ahead/dynamic-head-round-host-qualified.json).
+
+The following GPU diagnostic remains bound to its earlier65996ae7 source.
+
 The dynamic C17 native-profile pool/state/graph now reaches the original
 pending cycle, shared read-ahead session/execution and actual C bench source.
 Whole-prompt admission prepares prompt+8 once before prompt pieces at the first

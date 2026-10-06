@@ -192,12 +192,25 @@ static void plans(void) {
     ok(lie_cache_storage_close(&s,&error));assert(!b.live_count);
 }
 static int oracle(int argc,char **argv) {
-    assert(argc==10 && (!strcmp(argv[1],"--oracle") || !strcmp(argv[1],"--oracle-resize")) && (!strcmp(argv[2],"kv8") || !strcmp(argv[2],"bf16")));
+    assert(argc==10 && (!strcmp(argv[1],"--oracle") || !strcmp(argv[1],"--oracle-resize") || !strcmp(argv[1],"--oracle-head") || !strcmp(argv[1],"--oracle-head-resize")) && (!strcmp(argv[2],"kv8") || !strcmp(argv[2],"bf16")));
     if(!strcmp(argv[2],"bf16")) { planes[0].element_bytes=planes[1].element_bytes=64;planes[2].block_rows=planes[3].block_rows=0; }
     unsigned initial=(unsigned)strtoul(argv[3],NULL,10),limit=(unsigned)strtoul(argv[4],NULL,10),keep=(unsigned)strtoul(argv[5],NULL,10),needed=(unsigned)strtoul(argv[6],NULL,10),step=(unsigned)strtoul(argv[7],NULL,10),layers=(unsigned)strtoul(argv[8],NULL,10);
-    backend b={0};lie_cache_storage *s=create(&b,options(initial,limit,step,layers));finish(s,&b);seed(s,layers,keep);
+    unsigned base=layers,head=!strncmp(argv[1],"--oracle-head",13),resize=strstr(argv[1],"resize")!=NULL;
+    assert(layers<4096);layers+=head;
+    backend b={0};lie_cache_storage *s=NULL;lie_cache_storage_options o=options(initial,limit,step,layers);
+    if(head) { uint32_t parts[2]={base,1};ok(lie_cache_storage_create_ordered_partitioned(&o,planes,parts,2,&ordered_ops,&b,&s,&error)); }
+    else s=create(&b,o);
+    finish(s,&b);complete(&b);seed(s,layers,keep);
     unsigned begin=b.trace_count;
-    ok(!strcmp(argv[1],"--oracle-resize")?lie_cache_storage_resize(s,needed,keep,&error):lie_cache_storage_ensure(s,needed,keep,&error));finish(s,&b);data(s,layers,keep);
+    if(head) {
+        uint32_t frontiers[4096];for(unsigned l=0;l<base;++l)frontiers[l]=keep;frontiers[base]=0;
+        ok(resize?lie_cache_storage_resize_layers(s,needed,frontiers,layers,&error):lie_cache_storage_ensure_layers(s,needed,frontiers,layers,&error));
+    } else ok(resize?lie_cache_storage_resize(s,needed,keep,&error):lie_cache_storage_ensure(s,needed,keep,&error));
+    finish(s,&b);complete(&b);
+    if(head && (resize || needed>(initial<limit?initial:limit))) {
+        data(s,base,keep);
+        for(unsigned p=0;p<6;++p) { lie_cache_buffer v;ok(lie_cache_storage_borrow(s,base,p,&v,&error));for(uint64_t i=0;i<v.bytes;++i)assert(!((unsigned char*)v.data)[i]); }
+    } else data(s,layers,keep);
     FILE *f=fopen(argv[9],"wbx");assert(f);
     for(unsigned l=0;l<layers;++l)for(unsigned p=0;p<6;++p) { lie_cache_buffer v;ok(lie_cache_storage_borrow(s,l,p,&v,&error));if(v.bytes)assert(fwrite(v.data,1,(size_t)v.bytes,f)==v.bytes); }
     assert(!fclose(f));lie_cache_storage_status z=snapshot(s);
@@ -208,4 +221,53 @@ static int oracle(int argc,char **argv) {
     puts("]}");
     ok(lie_cache_storage_close(&s,&error));assert(!b.live_count);return 0;
 }
-int main(int argc,char **argv) { if(argc>1)return oracle(argc,argv);plans();lifecycle();failures();ordered_lifecycle();ordered_failures();return 0; }
+static void partitioned_frontiers(void) {
+    backend b={0};lie_cache_storage *s=NULL;lie_cache_storage_options o=options(4,64,8,3);
+    uint32_t bad[2]={0,3};
+    assert(lie_cache_storage_create_ordered_partitioned(&o,planes,bad,2,&ordered_ops,&b,&s,&error)==LIE_INVALID && !s && !calls(&b));
+    bad[0]=2;bad[1]=2;
+    assert(lie_cache_storage_create_ordered_partitioned(&o,planes,bad,2,&ordered_ops,&b,&s,&error)==LIE_INVALID && !s && !calls(&b));
+    assert(lie_cache_storage_create_ordered_partitioned(&o,planes,bad,1,&ordered_ops,&b,&s,&error)==LIE_INVALID && !s && !calls(&b));
+    uint32_t parts[2]={2,1};
+    ok(lie_cache_storage_create_ordered_partitioned(&o,planes,parts,2,&ordered_ops,&b,&s,&error));
+    parts[0]=parts[1]=UINT32_MAX; /* Input loan has already ended. */
+    submit(s,&b);complete(&b);
+    const unsigned ids[3][6]={{1,2,3,4,9,11},{5,6,7,8,10,12},{13,14,15,16,17,18}};
+    for(unsigned l=0;l<3;++l)for(unsigned p=0;p<6;++p) {
+        lie_cache_buffer v;ok(lie_cache_storage_borrow(s,l,p,&v,&error));assert(find(&b,v.data)->id==ids[l][p]);
+    }
+    seed(s,3,3);unsigned n=calls(&b);lie_cache_storage_status before=snapshot(s);
+    uint32_t keep[3]={3,1,0};
+    assert(lie_cache_storage_ensure_layers(s,5,keep,2,&error)==LIE_INVALID && calls(&b)==n);
+    assert(lie_cache_storage_resize_layers(s,8,NULL,3,&error)==LIE_INVALID && calls(&b)==n);
+    assert(lie_cache_storage_resize_layers(s,2,keep,3,&error)==LIE_INVALID && calls(&b)==n);
+    uint32_t overflow[3]={3,1,UINT32_MAX};
+    assert(lie_cache_storage_ensure_layers(s,5,overflow,3,&error)==LIE_INVALID && calls(&b)==n);
+    lie_cache_storage_status after=snapshot(s);assert(!memcmp(&before,&after,sizeof(before)));
+    ok(lie_cache_storage_hold(s,&error));assert(lie_cache_storage_ensure_layers(s,4,keep,3,&error)==LIE_INVALID && calls(&b)==n);ok(lie_cache_storage_release(s,&error));
+    unsigned copies=b.calls[COPY];ok(lie_cache_storage_ensure_layers(s,5,keep,3,&error));
+    memset(keep,0xff,sizeof(keep));submit(s,&b);complete(&b);
+    assert(snapshot(s).positions==8 && snapshot(s).keep==3 && b.calls[COPY]==copies+12);
+    const unsigned kept[3]={3,1,0};
+    for(unsigned l=0;l<3;++l)for(unsigned p=0;p<6;++p) {
+        lie_cache_buffer v;ok(lie_cache_storage_borrow(s,l,p,&v,&error));
+        uint64_t prefix=((uint64_t)kept[l]+planes[p].block_rows-1)/planes[p].block_rows*planes[p].element_bytes;
+        for(uint64_t i=0;i<v.bytes;++i)assert(((unsigned char*)v.data)[i]==(i<prefix?(unsigned char)(17*l+29*p+7*i+3):0));
+    }
+    uint32_t empty[3]={0};before=snapshot(s);n=calls(&b);
+    ok(lie_cache_storage_ensure_layers(s,8,empty,3,&error));after=snapshot(s);assert(!memcmp(&before,&after,sizeof(before)) && calls(&b)==n);
+    ok(lie_cache_storage_close(&s,&error));assert(!b.live_count);
+    /* A failure in the auxiliary partition retains the entire partial owner. */
+    b=(backend){0};parts[0]=2;parts[1]=1;
+    ok(lie_cache_storage_create_ordered_partitioned(&o,planes,parts,2,&ordered_ops,&b,&s,&error));b.fail[ALLOC]=13;
+    for(unsigned i=0;i<100;++i) { uint32_t done=0;lie_status r=lie_cache_storage_step(s,&done,&error);if(r!=LIE_OK)break;assert(!done); }
+    assert(snapshot(s).phase==LIE_CACHE_STORAGE_FAILED && b.calls[ALLOC]==13);
+    b.fail[ALLOC]=0;ok(lie_cache_storage_close(&s,&error));assert(!b.live_count);
+    b=(backend){0};ok(lie_cache_storage_create_ordered_partitioned(&o,planes,parts,2,&ordered_ops,&b,&s,&error));submit(s,&b);complete(&b);seed(s,3,3);
+    keep[0]=keep[1]=3;keep[2]=0;ok(lie_cache_storage_ensure_layers(s,5,keep,3,&error));b.fail[ALLOC]=b.calls[ALLOC]+13;
+    for(unsigned i=0;i<100;++i) { uint32_t done=0;lie_status r=lie_cache_storage_step(s,&done,&error);if(r!=LIE_OK)break;assert(!done); }
+    assert(snapshot(s).phase==LIE_CACHE_STORAGE_FAILED && snapshot(s).positions==4 && !snapshot(s).version);
+    b.fail[ALLOC]=0;ok(lie_cache_storage_close(&s,&error));assert(!b.live_count);
+    puts("Partitioned ordered initialization, independent copied frontiers and auxiliary failure retirement: PASS (HOST BYTE FIXTURE ONLY)");
+}
+int main(int argc,char **argv) { if(argc>1)return oracle(argc,argv);plans();lifecycle();failures();ordered_lifecycle();ordered_failures();partitioned_frontiers();return 0; }

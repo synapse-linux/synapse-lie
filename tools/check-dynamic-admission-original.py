@@ -13,7 +13,7 @@ import subprocess
 from types import SimpleNamespace as NS
 
 ROOT = Path(__file__).resolve().parents[1]
-METHODS = {'admit', '_slot_for', '_grow', '_make_room'}
+METHODS = {'admit', '_slot_for', '_grow', '_make_room', '_fill', 'round'}
 
 
 def original():
@@ -79,18 +79,45 @@ def main():
     decoder.w = decoder.buf = decoder.mbuf = decoder.pbuf = decoder.vision = decoder.points = None
     decoder.copy, decoder.next_id = False, 1
     decoder.memory_gate = NS(fits=lambda n: True, take=lambda n: None, waits=0)
-    stream = NS(prompt=[1]*native['prompt_tokens'], count=native['outputs'], draft=False, vision=None, done=False, waiting=False, drafts=[])
+    decoder.converged=True
+    stream = NS(prompt=[1]*native['prompt_tokens'], count=native['outputs'], draft=False, vision=None, done=False, waiting=False, drafts=[],constraint=None,out=[1])
     decoder.admit(stream)
     assert stream.count == native['outputs'] and stream.st is state
-    decoder.filling = [];decoder.streams = {stream.sid: stream};state.pos = native['prompt_tokens']
-    assert decoder._make_room() == [] and not stream.waiting
-    state.pos += 1
-    assert decoder._make_room() == [] and not stream.waiting
+    # Execute the ORIGINAL round/_fill bodies. A metadata-only prompt pass
+    # advances its explicit fixture frontier; stop at stage BEFORE any forward.
+    # The first round checks room while filling, then joins the completed pass
+    # into decode without another room check. A hand-called _make_room after
+    # this fixture pass would change the source placement and hide that fact.
+    class DispatchBoundary(Exception):
+        pass
+    passes=[]
+    def prompt_pass():
+        rows=min(native['chunk'],len(stream.prompt)-state.pos)
+        passes.append(rows);state.pos+=rows
+        if state.pos==len(stream.prompt):
+            decoder.filling.remove(stream);decoder.streams[stream.sid]=stream
+        return []
+    decoder._pass=prompt_pass;decoder.arrived=lambda: False
+    def boundary(*args):
+        raise DispatchBoundary()
+    cls.round.__globals__['stage']=boundary
+    for index in range(native['outputs']-1):
+        try:
+            decoder.round()
+        except DispatchBoundary:
+            pass
+        else:
+            raise AssertionError('Original round never reached its explicit pre-forward boundary')
+        assert state.pos==native['prompt_tokens']+index and not stream.waiting
+        state.pos+=1  # Explicit accepted decode metadata, never fake forward.
+    assert sum(passes)==native['prompt_tokens'] and max(passes)<=native['chunk']
     assert native['needed'] == trace['needed'] and native['resized'] == trace['resized']
     assert native['version'] == len(trace['resized']) and trace['empty_cache_calls'] == len(trace['resized'])
     proof.update(exit_code=0, native=native, original=trace, frozen_source_sha256=sha,
                  source_pin=manifest['source_pin'], recipe_pin=manifest['recipe_pin'],
                  original_ast_methods=sorted(METHODS),
+                 original_rounds_to_pre_forward_boundary=native['outputs']-1,
+                 metadata_prompt_piece_rows=passes,
                  binary_sha256=hashlib.sha256(args.binary.read_bytes()).hexdigest())
     (out/'result.json').write_text(json.dumps(proof, indent=2)+'\n')
     print(json.dumps({'exit_code': 0, 'needed': trace['needed'], 'resized': trace['resized']}))

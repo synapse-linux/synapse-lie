@@ -1,5 +1,18 @@
 # synapse-lie — Local Inference Engine
 
+The dynamic original-profile C17 path now physically owns the model's head
+cache even with AR drafting disabled. Shared cache storage supports ordered
+initialization partitions and independent accepted frontiers: main caches keep
+their committed text, the dormant head keeps zero rows. The first decode joins
+whole-prompt admission without an extra room check, matching original round.
+All45 focused HOST CTests,72 unchanged-original State/KV byte-and-operation
+comparisons and three original round/_fill control comparisons pass, including
+ASan/UBSan/LSan. This candidate still needs a fresh SDK/GPU model witness.
+The earlier65996ae7 numerical match/cache-gate125 below remains its separate
+source-bound evidence. Full global memory policy, shared35/7/2083 buffers,
+physical banks/transfers/converged batching and matched PP/TG remain open.
+[Corrected HOST scope](docs/benchmarks/2026-10-06/read-ahead/dynamic-head-round-host-qualified.json).
+
 The original-profile C17 bench now selects dynamic cache ownership through
 the pending cycle, shared session/execution and reactive generator. Caches
 start at min(256,physical limit) and grow in8192-row steps. Whole-prompt

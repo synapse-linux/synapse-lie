@@ -244,7 +244,11 @@ lie_status lie_cuda_qwen_session_begin_next(lie_cuda_qwen_session *s,const int32
     for(unsigned i=0;i<next_rows;++i)if(next[i]<0 || (uint32_t)next[i]>=s->config->vocab)return fail(e,LIE_INVALID,"Invalid Qwen next-piece token ID");
     uint32_t admitted;r=lie_cuda_qwen_session_admit(s,next_rows!=0,&admitted,e);if(r!=LIE_OK)return r;
     if(!admitted)return fail(e,LIE_RESOURCE_LIMIT,"Qwen session I/O pipeline has no capacity");
-    if(s->dynamic_cache && mode==LIE_QWEN_SESSION_DECODE) { r=prepare_cache(s,s->status.position,e);if(r!=LIE_OK)return r; }
+    /* Original round checks room before _fill; the final prompt pass joins
+     * its first decode in that same round without a second _make_room. */
+    if(s->dynamic_cache && mode==LIE_QWEN_SESSION_DECODE && s->status.position>s->prompt_tokens) {
+        r=prepare_cache(s,s->status.position,e);if(r!=LIE_OK)return r;
+    }
     if(next_rows) {
         lie_cuda_qwen_state_view v;r=lie_cuda_qwen_state_borrow(s->state,&v,e);if(r!=LIE_OK)return broken(s,e,NULL);
         for(unsigned i=0;i<s->config->ple_count;++i) {

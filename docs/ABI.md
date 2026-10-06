@@ -1,5 +1,16 @@
 # Experimental transitional execution ABI 2
 
+Shared cache storage adds ordered partitioned initialization and per-layer
+resize/ensure frontiers, with validated/copied input loans. Existing ABI1
+options/status/callback layouts are unchanged; metadata planning includes two
+U32 arrays per layer. The dynamic Qwen state physically owns an auxiliary head
+cache when configured, exposes additive index0 borrowing and includes it in
+cache accounting. Its AR frontier stays zero. Session first-decode placement
+now follows original round/_fill without a duplicate room check.45 HOST CTests,
+72 original byte/operation comparisons and three original round controls pass.
+New source-bound SDK/GPU/whole algorithm/performance qualification remains.
+[Current contract](CACHE-STORAGE.md#partitioned-initialization-and-independent-accepted-frontiers).
+
 Additive cache-pool ABI1, dynamic state constructors/planner/snapshot/ensure
 and storage graph constructors/planner preserve existing public option/size/
 state/view layouts and execution ABI3. The pool is creator-owned on a single

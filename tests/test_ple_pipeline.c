@@ -157,7 +157,7 @@ static void generation(const lie_qwen_model_weights *h,lie_cuda_qwen_weights *we
     trace_history=0;atomic_store(&track_gate,0);assert(opened_once && state.phase==LIE_GENERATOR_DONE);
     if(mode==0)assert(state.outcome==LIE_OK && delivered==3 && state.prefilled==18 && state.position==20 && snapshot(p).hits==2);
     else assert(state.outcome==(mode==1?LIE_CANCELLED:LIE_BACKEND_FAILED) && !delivered && state.position==7 && state.prefilled==7);
-    if(dynamic)assert(session_test_cache_checks==checks_before+(mode==0?3u:1u));
+    if(dynamic)assert(session_test_cache_checks==checks_before+(mode==0?2u:1u));
     ok(lie_generator_close(&g,&error));assert(lie_flow_destroy(&flow)==LIE_FLOW_OK);ok(lie_cuda_qwen_execution_close(&owner,&error));assert(!snapshot(p).borrowers && !snapshot(p).consumers);
     close_pipeline(&p,q,wake);close(started);
 }
@@ -192,12 +192,12 @@ static void dynamic_room(const lie_qwen_model_weights *h,lie_cuda_qwen_weights *
         struct pollfd fds[4];nfds_t n=0;for(unsigned i=0;i<4;++i) { int fd=lie_generator_fd(g,i);if(fd>=0)fds[n++]=(struct pollfd){fd,POLLIN,0}; }assert(n);int r;do { r=poll(fds,n,5000); }while(r<0 && errno==EINTR);assert(r>0);
     }
     assert(state.phase==LIE_GENERATOR_DONE && state.outcome==LIE_OK && state.prefilled==prompt_rows && state.position==prompt_rows+2 && delivered==3);
-    assert(session_test_cache_checks==checks+3 && session_test_cache_grows==grows+2);
-    assert(session_test_cache_needed[checks]==8192 && session_test_cache_needed[checks+1]==8192 && session_test_cache_needed[checks+2]==8193);
+    assert(session_test_cache_checks==checks+2 && session_test_cache_grows==grows+2);
+    assert(session_test_cache_needed[checks]==8192 && session_test_cache_needed[checks+1]==8193);
     ok(lie_cuda_qwen_execution_cache_snapshot(owner,&cache,&error));assert(cache.capacity==8199 && cache.version==2);
-    printf("{\"scope\":\"dynamic-admission\",\"logical_limit\":8192,\"physical_limit\":8199,\"prompt_tokens\":%u,\"outputs\":3,\"chunk\":33,\"needed\":[%u,%u,%u],\"resized\":[8192,%u],\"version\":%llu}\n",prompt_rows,session_test_cache_needed[checks],session_test_cache_needed[checks+1],session_test_cache_needed[checks+2],cache.capacity,(unsigned long long)cache.version);
+    printf("{\"scope\":\"dynamic-admission\",\"logical_limit\":8192,\"physical_limit\":8199,\"prompt_tokens\":%u,\"outputs\":3,\"chunk\":33,\"needed\":[%u,%u],\"resized\":[8192,%u],\"version\":%llu}\n",prompt_rows,session_test_cache_needed[checks],session_test_cache_needed[checks+1],cache.capacity,(unsigned long long)cache.version);
     ok(lie_generator_close(&g,&error));assert(lie_flow_destroy(&flow)==LIE_FLOW_OK);ok(lie_cuda_qwen_execution_close(&owner,&error));close_pipeline(&p,q,wake);free(prompt);
-    puts("Dynamic original session: whole8184 prompt before first33-row piece, no chunk growth, two AR rounds8192/8193 with clipped8199 growth PASS (HOST/STUB ONLY)");
+    puts("Dynamic original session: whole8184 prompt before first33-row piece, no chunk growth or extra first-decode check, later round8193 with clipped8199 growth PASS (HOST/STUB ONLY)");
 }
 int main(void) {
     creator=pthread_self();qwen_model_fixture f;qwen_model_fixture_create(&f);lie_weight_index *index=NULL;lie_qwen_model_weights *h=NULL;

@@ -63,13 +63,22 @@ lie_status lie_cuda_qwen_state_plan_reserved(const lie_qwen_mlx_config *,const l
  * they stay hidden from numerical descriptors which do not consume scales. */
 lie_status lie_cuda_qwen_state_plan_dynamic_reserved(const lie_qwen_mlx_config *,const lie_cuda_qwen_state_options *,uint32_t reserve_positions,lie_cuda_qwen_state_sizes *,lie_error *);
 lie_status lie_cuda_qwen_state_create_dynamic_reserved(const lie_qwen_mlx_config *,const lie_cuda_qwen_state_options *,uint32_t reserve_positions,lie_cuda_qwen_state **,lie_error *);
+/* Dynamic original-profile state physically owns an additional head cache
+ * when model configuration has MTP layers, even with drafting disabled.
+ * Index0 borrows that auxiliary cache under the same queue/hold/growth loan
+ * contract as the main view. Its accepted frontier remains zero in this AR
+ * executor; no MTP computation, draft acceptance or prefix commit is exposed.
+ * No auxiliary cache is present in legacy fixed constructors or without a
+ * model head. The layer's recurrent/convolution loans are empty. */
+lie_status lie_cuda_qwen_state_auxiliary_cache_borrow(lie_cuda_qwen_state *,uint32_t index,lie_cuda_qwen_layer_state *,lie_error *);
 typedef struct {
     uint32_t capacity,limit;
     uint64_t version,accounted_bytes,payload_bytes,allocated_bytes,reserved_bytes;
 } lie_cuda_qwen_cache_status;
 /* Owner/device metadata only. capacity/version are published extents; a
  * failed dynamic construction before initial publication reports capacity0.
- * accounted_bytes follows original State.cache_bytes (BF16 dummy scales
+ * accounted_bytes follows original State.cache_bytes including any owned
+ * auxiliary head cache (BF16 dummy scales
  * excluded); payload includes all currently owned/partial cache allocations.
  * allocated/reserved are pool block/segment bytes, excluding fixed state,
  * graph, weights and CUDA runtime. No whole-process resident-memory claim. */

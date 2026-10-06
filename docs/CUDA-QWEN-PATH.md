@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Mapped PLE and physical cache reserve: selected model qualification
 
+Current source corrects auxiliary head-cache ownership/accounting and the
+extra first-decode room check exposed by the65996ae7 diagnostic. Shared C17
+storage owns partitioned initialization and independent frontiers; the head
+remains empty in AR.45 HOST CTests,72 unchanged-original State/KV byte-operation
+comparisons and three original round/_fill controls pass with sanitizers.
+The numerical CUDA bodies remain unchanged. This correction needs a fresh
+source-bound SDK and actual native/original model witness before timing.
+[Current HOST receipt](benchmarks/2026-10-06/read-ahead/dynamic-head-round-host-qualified.json).
+
 The original-profile bench source now selects the dynamic pool/state/storage
 graph through its pending cycle and shared read-ahead session/execution.
 Whole-prompt admission runs once at first credited dispatch, inside generation

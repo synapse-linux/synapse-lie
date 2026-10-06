@@ -1,5 +1,15 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Current dynamic state cache accounting includes its physically owned auxiliary
+head, selected by model head presence even in AR-only execution. It preserves
+head frontier0 independently of main text frontiers; BF16 dummy scales remain
+physical payload only. Metadata planning includes two U32 arrays per cache
+layer for copied frontiers/initialization partitions. First-decode room-check
+placement is corrected.45 HOST CTests,72 byte/operation and three round/_fill
+comparisons are qualification counts. No new GPU memory/residency/PP/TG/reactive
+measurement is claimed; the65996ae7 real model125 remains its retained source
+evidence. [Current HOST receipt](benchmarks/2026-10-06/read-ahead/dynamic-head-round-host-qualified.json).
+
 Dynamic CUDA cache snapshots separate published capacity/version, original
 State accounting, live/partial payload, allocated pool blocks and reserved
 physical segments. BF16 physical dummy scales contribute4 bytes per attention

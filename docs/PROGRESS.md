@@ -1,5 +1,44 @@
 # Isolated OpenAI reactive API increment
 
+## Auxiliary head ownership and original first-round placement corrected — 2026-10-06
+
+The two differences observed on real `.158` model source65996ae7 are corrected
+in current C17 source. Model head presence now selects a physically allocated
+auxiliary cache even with drafting disabled; accounting counts owned groups.
+Shared model/platform-neutral byte storage adds initialization partitions and
+copied per-layer frontiers while preserving existing public ABI1 layouts.
+Primary KV/index/pool initialize before the auxiliary partition; resize still
+visits complete layers in order. Primary caches preserve accepted text while
+the dormant head preserves zero rows and submits no prefix copies. Auxiliary
+loans use existing creator/queue/hold/growth lifetime contracts. No MTP forward
+or draft acceptance is implemented by this cache increment.
+
+The session skips a redundant room check only when first decode starts exactly
+at the admitted prompt end. Subsequent rounds retain source position+8 checks.
+The HOST oracle now executes unchanged original round/_fill bodies to the
+explicit pre-forward boundary, using metadata-only prompt-pass fixtures; it
+no longer hand-inserts _make_room after completed prefill. Whole8184 prompt/
+33-row pieces/three outputs produces needed8192/8193 and growth8192/8199.
+
+All15 focused CTests pass in gcc Debug, clang Release and gcc ASan/UBSan/LSan:
+45 executions. Twenty-four unchanged-original State/KV comparisons per mode
+agree on full synthetic bytes and allocation/zero/copy/retirement operations,
+including partitioned head initialization, growth/clipping/shrink/same-size/
+no-op and KV8/BF16;72 total. Three original round/_fill control comparisons
+pass. Per configuration,39 auxiliary creation/copy faults and47 auxiliary
+cycle creation faults retire without leaks, with old33/41 controls retained.
+Initial CTest8 from a stale expected extra-check count remains preserved,
+including the exact failed fixture source; corrected final commands finish0.
+All local handles24683/55547/16825 are reaped8/0/0.
+
+[HOST receipt](benchmarks/2026-10-06/read-ahead/dynamic-head-round-host-qualified.json)
+SHA5e604a21aeee5ad3c29f49f1a4e98a9985be89eddf3fe976478833808cfd4538
+binds139 sources,219 build artifacts,389 final raw files and five preparation
+files. No new GPU/model/SDK acceptance follows from HOST fixtures. Next is a
+fresh source-bound ARM64/SM121 SDK and unchanged-original/native model case.
+Global MemoryGate/allocator/eviction/output clipping, shared35/7/2083 buffers,
+physical banks/transfers/converged batching and matched PP/TG remain open.
+
 ## Dynamic SDK and 128K numerical matches verified; cache parity fails — 2026-10-06
 
 Dedicated `.158` `native-qwen-dynamic-build-r1`/capsule90ade6bacb47f5c1

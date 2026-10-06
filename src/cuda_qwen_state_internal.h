@@ -20,6 +20,7 @@ struct lie_cuda_qwen_state {
     pthread_t owner;int device;void *stream,*event;
     void *arena;uint32_t *host;
     lie_cuda_qwen_layer_state layer[LIE_QWEN_MLX_LAYERS];
+    lie_cuda_qwen_layer_state auxiliary_cache;
     lie_cuda_qwen_ple_state ple[LIE_QWEN_MLX_PLE_LAYERS];
     int32_t history[LIE_QWEN_NGRAM_MAX-1],candidate_history[LIE_QWEN_NGRAM_MAX-1];
     lie_qwen_state_cycle *cycle;

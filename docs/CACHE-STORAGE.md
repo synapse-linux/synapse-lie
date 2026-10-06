@@ -1,6 +1,44 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Reactive cache byte-storage ownership
 
+## Partitioned initialization and independent accepted frontiers
+
+Additive `lie_cache_storage_create_ordered_partitioned` validates/copies
+nonzero partition sizes covering every layer. Initialization visits all
+layers group by group inside each partition, then proceeds to the next;
+resize remains complete-layer order. Old constructors use one partition.
+`resize_layers`/`ensure_layers` validate/copy one frontier per layer before
+accepting work. `status.keep` is their maximum; all frontiers must fit current
+and target extents. Invalid inputs/budget refusal preserve status and invoke
+no backend callback. Input loans end at return, so caller mutation cannot
+change pending copies. No-op ensure changes neither version nor frontiers.
+Metadata plans include two U32 arrays per layer; old public ABI1 layouts stay
+unchanged. No queue/wait/poll/fence/worker is added.
+
+Dynamic original-profile Qwen state selects an auxiliary head group whenever
+model configuration has MTP layers, even with AR drafting disabled. Initialization
+partitions main attention caches before the head. Main frontiers preserve
+accepted text; the owned head's frontier remains zero and submits no copy.
+Its allocations contribute to actual payload/pool/accounting, including BF16
+dummy scales in payload only. `lie_cuda_qwen_state_auxiliary_cache_borrow`
+exposes index0 under existing creator/queue/hold/growth loan rules; this is
+storage ownership, not an MTP forward or prefix-accept capability.
+
+Session first decode skips the room check already represented by whole-prompt
+admission, as original round/_fill join does. Later decode checks remain.
+45 focused HOST CTests,72 unchanged-original State/KV byte/operation comparisons
+and three unchanged original round/_fill controls pass with ASan/UBSan/LSan.
+Auxiliary creation/copy39 and cycle creation47 fault boundaries per mode are
+retired without leaks; input mutation, distinct prefix bytes, zero-head copies
+and auxiliary-partition failures are covered. Original3.14 HOST retirement
+policy remains explicit and separate from actual Python3.12 CUDA policy.
+[HOST receipt](benchmarks/2026-10-06/read-ahead/dynamic-head-round-host-qualified.json).
+
+Fresh ARM64/SM121 SDK and actual unchanged-original/native model comparison of
+this correction remain required. The following GPU evidence retains its
+earlier65996ae7 source; global memory policy/shared buffers/banks/transfers/
+converged batching and matched timing remain open.
+
 ## Selected dynamic SDK and fresh GPU witness
 
 The dynamic original-profile cycle/session/execution/bench now has an actual

@@ -1,5 +1,18 @@
 # C17 prefix state and RAM cache
 
+Current dynamic original-profile state physically owns the model's auxiliary
+head cache even when drafting is off. Shared byte storage initializes the main
+cache partition before that head and copies independent per-layer frontiers.
+The head remains at committed length0 and never copies main accepted text.
+Its payload/pool/accounting are real allocations; index0 loans obey existing
+creator/queue/hold/growth lifetime rules. The first decode uses whole-prompt
+admission without an extra room check; subsequent rounds keep position+8.
+45 HOST CTests,72 original State/KV byte-and-operation comparisons and three
+original round/_fill controls pass, including39 auxiliary creation/copy and47
+cycle creation faults per mode. Fresh GPU qualification of these sources is
+pending; the earlier actual65996ae7 cache accounting/control failure remains
+retained. [HOST receipt](benchmarks/2026-10-06/read-ahead/dynamic-head-round-host-qualified.json).
+
 The additive dynamic CUDA state owns shared C17 ordered storage/pool policy.
 Initial256/8192-step growth copies accepted cache prefixes while preserving
 history/position and recurrent/convolution/PLE banks. Grow only IDLE/no holds;
