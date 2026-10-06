@@ -1,5 +1,14 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Shared cache-policy snapshots expose room/reserve/held bytes, wait/end counters,
+slot/free/kept counts and exact owned metadata bytes. Initial cache allocations
+are not gate-held. Ends count actual newest-stream pressure terminations;
+waits counts final waiting cohorts, including after re-evaluation. Completed
+events remain observable after callback failure. These are HOST policy values,
+separate from CUDA residency, HTTP metrics and PP/TG.447 original resource
+records and6144 gate operations are verification counts across three modes.
+[Policy metrics and qualification boundary](CACHE-POLICY.md).
+
 Resident CUDA bench plans now emit `state_policy=reusable-slot-per-user` for
 the original dynamic flow; eager resident trials retain `fresh-session-per-trial`.
 Successful generators leave their executor idle, so the bench's retirement

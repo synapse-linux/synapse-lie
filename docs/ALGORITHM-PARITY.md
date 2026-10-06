@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Shared C17 cache-pressure policy now separately passes12 HOST CTests,447
+complete resource records and6144 MemoryGate operations against unchanged
+original methods. Growth/eviction/alone/shrink/finish/oldest-first room pressure
+and output clipping are qualified for explicit callback metadata, including
+authoritative failures. The policy is available through the core, but is not
+selected by the CUDA model runtime; global allocator/live memory, model prefix
+integration and retired-round cohort ownership remain open. No new native
+GPU or performance qualification follows. [Exact policy scope](CACHE-POLICY.md).
+
 The selected resident original-profile C17 bench now reuses retired text slots
 through reset/shrink/rebind.45 HOST CTests,12 unchanged-original reset/shrink
 controls,72 cache byte/operation cases and three round controls pass with

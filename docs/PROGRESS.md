@@ -1,5 +1,33 @@
 # Isolated OpenAI reactive API increment
 
+## Shared original cache-pressure policy HOST-qualified — 2026-10-06
+
+Additive model/platform-neutral `lie_cache_policy` is linked through `lie_core`.
+It owns bounded request/free/kept metadata and MemoryGate, with backend geometry,
+resize/reset/live/empty/prefix/termination callbacks. Growth, eligible oldest
+kept eviction, keep/protect/busy exclusions, alone bypass, failure accounting,
+force shrink, LIFO reuse, newest-first termination after oldest blockage and
+nonnegative output clipping follow unchanged original MultiDecoder methods.
+No worker, wait, HTTP dependency or numerical model forward is introduced.
+
+Current source passes12 HOST CTests in GCC Debug, Clang Release and GCC
+ASan/UBSan/LSan, with leak detection enabled:447 complete resource records
+across17 scenarios/mode, plus6144 original gate operations. Actual original
+method bodies/decorators and MemoryGate module execute unchanged. Allocation
+failure, copied inputs, wrong-owner/reentrancy, live/reset/resize/empty faults
+and authoritative partial termination are covered. All15 current source
+bindings stay unchanged throughout the successful campaigns. The earlier
+HOST R1 success and exact15-file source snapshot remain separate.
+[Contract](CACHE-POLICY.md), [HOST receipt](benchmarks/2026-10-06/read-ahead/cache-policy-host-qualified.json).
+
+Only HOST policy metadata/callback semantics qualify. Global CUDA allocator
+and live memory, initial room after original buffers/slots, model prefix and
+request integration, retired-round cohort selection and actual output clipping
+remain open. The present per-state KV pool is not the original global allocator.
+Shared35/7/2083 buffers, physical banks/transfers, five-slot/converged batching,
+startup warmup, fresh model/whole-algorithm acceptance and matched PP/TG remain.
+No new remote job/build/GPU/lease/waiter/reservation has been started.
+
 ## Retired slot reset/recycle/rebind selected in resident bench — 2026-10-06
 
 The original-profile shared C17 state/session/execution now preserve owners

@@ -12,6 +12,7 @@ struct lie_memory_gate {
     lie_memory_gate_status status;
     uint32_t querying;
 };
+uint64_t lie_memory_gate_metadata_bytes(void) { return sizeof(lie_memory_gate); }
 static lie_status fail(lie_error *e,lie_status s,const char *message) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",message);
     return s;

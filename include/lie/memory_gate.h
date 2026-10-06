@@ -27,6 +27,9 @@ typedef struct {
     uint64_t room_bytes,reserve_bytes,held_bytes,waits,ends;
 } lie_memory_gate_status;
 
+/* Exact owned metadata allocation, excluding allocator bookkeeping. */
+uint64_t lie_memory_gate_metadata_bytes(void);
+
 /* room may be below reserve, as in the original: fits is then false. Initial
  * held/waits/ends are zero. No callback is called during construction. */
 lie_status lie_memory_gate_create(const lie_memory_gate_options *,lie_memory_gate **,lie_error *);

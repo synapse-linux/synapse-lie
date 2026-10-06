@@ -1,5 +1,15 @@
 # Provenance and dependency boundaries
 
+The shared C17 cache resource policy independently reproduces original
+MultiDecoder growth/shrink/kept-eviction/room-pressure/finish/output clipping.
+Eight original methods compile with unchanged bodies/decorators; MemoryGate
+loads unchanged, using explicit HOST byte geometry/callback fixtures.12 tests,
+447 resource records and6144 gate operations pass three compiler/sanitizer
+modes. Official pin17c73e189f5e6a5304cda7ea37f086f9c49b4788, recorded recipe
+and upstream licenses/notices remain unchanged. Production is first-party
+bounded C17 without Python/Torch; global CUDA/model selection and performance
+are not qualified. [Contract/provenance](../docs/CACHE-POLICY.md).
+
 The shared C17 MemoryGate and retired text-slot reset/recycle/rebind are
 independent first-party MIT resource ownership implementations. Reference
 TensorFold MemoryGate, State.reset and MultiDecoder._shrink execute unchanged

@@ -1,5 +1,12 @@
 # synapse-lie — Local Inference Engine
 
+Shared C17 cache resource policy now reproduces original growth, idle kept-slot
+eviction, alone admission, newest-stream termination, finish and output-count
+clipping.12 HOST CTests compare447 resource records and6144 gate operations
+with unchanged original Python methods in Debug/Release/ASan/UBSan/LSan.
+The core adds no inference thread or wait. CUDA runtime selection and matched
+GPU/performance qualification remain open. [Policy and exact scope](docs/CACHE-POLICY.md).
+
 The dynamic C17 text executor now supports retired-slot reset/shrink/rebind.
 Resident original-profile CUDA bench trials reuse one slot per user and keep
 ticket/cache counters monotonic.45 focused HOST CTests,12 unchanged-original

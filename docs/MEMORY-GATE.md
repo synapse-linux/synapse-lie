@@ -20,6 +20,10 @@ first check invokes the optional live callback, then tests
 sufficient. Construction never queries the callback. Room below reserve is
 valid and makes every fit false, including a zero-byte fit.
 
+The additive `lie_memory_gate_metadata_bytes()` reports its exact owned
+allocation, excluding allocator bookkeeping. Shared cache-policy planning
+includes this second allocation in the policy's bounded total.
+
 `take(extra)` adds accounting without an implicit fit check: the original
 alone-growth policy may proceed despite a failed fit. `give(freed)` clamps
 held to zero. Wait/end increments are explicit owner operations, corresponding
@@ -61,3 +65,11 @@ from these arithmetic fixtures.
 The additive retired text slot reset/recycle/rebind now separately passes
 its HOST controls and is selected by resident original-profile bench trials.
 [Exact reusable scope](REUSABLE-SLOTS.md).
+
+The newer shared C17 [cache resource policy](CACHE-POLICY.md) now separately
+qualifies kept eviction, alone growth, resize/failure accounting, empty ordering,
+newest-stream termination, finish and output clipping on HOST. Its current
+campaigns also rerun the modified gate source in three modes:6144 unchanged-
+original gate operations. These extend the HOST policy boundary; neither
+component is yet selected by the global CUDA model runtime. The earlier gate
+receipt remains bound to its frozen source.

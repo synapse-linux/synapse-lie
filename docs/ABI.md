@@ -1,5 +1,16 @@
 # Experimental transitional execution ABI 2
 
+Additive `lie_cache_policy` ABI1 is a shared C17 metadata owner with copied
+options/operations, borrowed backend context and creator-thread operations.
+Plan/budget/snapshot include both owned allocations; the additive
+`lie_memory_gate_metadata_bytes()` reports gate storage without changing its
+existing options/status layouts. Resource operations preserve result outputs
+on callback errors while completed mutations remain authoritative. Borrowed
+termination-index lists last through the next mutation/close. Backend owners
+enforce real GPU/I/O loans; close never retires backend work or buffers. The
+new policy is HOST-qualified and not selected by the frozen CUDA SDK/runtime.
+[Contract and runtime boundary](CACHE-POLICY.md).
+
 Additive dynamic text state reset/recycle and reusable execution constructor/
 rebind preserve existing public state/session/execution ABI layouts. The
 opaque execution owner storage size grows and its planner reports that size.

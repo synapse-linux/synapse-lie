@@ -1,5 +1,22 @@
 # DS4 / synapse-lie coordination
 
+## Shared cache-pressure policy local HOST closure — 2026-10-06
+
+Only feature/dgx-spark local C17 source/fixtures/documentation changed.
+`cache-policy-host-r1`, `cache-policy-host-r2` and `cache-policy-san-r1` complete0;
+launchers14601/44999/69682 are reaped0. Current R2/SAN source passes12 focused
+HOST CTests,447 original resource records and6144 gate operations, with GPU
+visibility masked and leak detection enabled. R1 is preserved separately with
+all15 source snapshots. No numerical model forward or remote command occurs.
+[HOST receipt](benchmarks/2026-10-06/read-ahead/cache-policy-host-qualified.json).
+
+No own job/client/CPU/GPU/build/lease/waiter/reservation exists or is planned
+remotely on `.158/.157/.161` during this increment. Main/MTP/vision/DS4/TB
+sources/evidence remain untouched. Receipt of root's local r44/non-use update
+does not adopt its GPU evidence or any old lease. Future remote work requires
+fresh peer/global/original lease/thermal admission. CUDA model selection and
+whole-algorithm/performance acceptance remain open.
+
 ## Retired model diagnostics and local reusable-slot HOST checkpoint — 2026-10-06
 
 Only feature/dgx-spark local C17 source/fixtures/documentation changes for
