@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Separate DeltaNet cycle loans
 
+The subsequent [shared model Scratch/Y factory](CUDA-QWEN-GDN.md) connects
+these loans to actual buffer-group/native-allocator ownership and adds the
+original transient-Y ordering. This page's fixed-Y constructor remains valid;
+its earlier receipt retains its recorded source rather than qualifying the
+new factory source. Collective graph/bench selection remains open.
+
 The additive C17 `lie_cuda_gdn_cycle_fields_plan` and
 `lie_cuda_gdn_cycle_create_fields` let a cycle borrow twelve separate DEVICE
 spans. The previous arena constructor remains available and uses the same

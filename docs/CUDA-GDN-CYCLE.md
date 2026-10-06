@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## Shared Scratch and original transient Y; HOST-qualified — 2026-10-06
+
+An additive actual model resource owner now connects original Scratch to the
+buffer group and shared native allocator/queue. Factory preflight requires
+genuinely absent Y; front -> exact-row allocation -> actual-Y validation ->
+tree -> back -> ordered retirement preserves the original lifetime. Both
+frontiers and linear/pre-MoE binding remain. 48 HOST CTests/480 original tensor
+comparisons pass with sanitizers. Earlier GPU receipts retain their recorded
+sources; the collective graph and fresh GPU/full-algorithm/PP-TG gates remain
+open. [Current scope](CUDA-QWEN-GDN.md).
+
 ## Separate-loan constructor; HOST-qualified — 2026-10-06
 
 Current C17 source can borrow twelve separate complete DEVICE spans through

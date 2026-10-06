@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/cuda_gdn_round.h"
+#include "cuda_gdn_factory_internal.h"
 #include <stdio.h>
 
 static lie_status bad(lie_error *e, const char *s) {
@@ -10,15 +11,15 @@ static int overlaps(lie_cuda_span a, uint64_t n, lie_cuda_span b, uint64_t m) {
     uintptr_t x = (uintptr_t)a.data, y = (uintptr_t)b.data;
     return n && m && x < y + m && y < x + n;
 }
-lie_status lie_cuda_gdn_round_validate(const lie_cuda_gdn_round_args *a, lie_error *e) {
+static lie_status validate(const lie_cuda_gdn_round_args *a,unsigned before_y,lie_error *e) {
     if (!a || a->abi_version != LIE_CUDA_GDN_ROUND_ABI || a->struct_bytes != sizeof(*a))
         return bad(e, "Invalid original GDN round ABI");
     const lie_cuda_gdn_io_args *f = &a->front, *b = &a->back;
     const lie_cuda_gdn_tree_args *t = &a->tree;
     lie_cuda_gdn_io_sizes fs, bs; lie_cuda_gdn_tree_sizes ts;
     lie_status status = lie_cuda_gdn_io_validate(f, &fs, e); if (status != LIE_OK) return status;
-    status = lie_cuda_gdn_tree_validate(t, &ts, e); if (status != LIE_OK) return status;
-    status = lie_cuda_gdn_io_validate(b, &bs, e); if (status != LIE_OK) return status;
+    status = lie_cuda_gdn_tree_validate_mode(t, &ts,before_y,e); if (status != LIE_OK) return status;
+    status = lie_cuda_gdn_io_validate_mode(b, &bs,before_y,e); if (status != LIE_OK) return status;
     if (f->kind != LIE_GDN_IO_FRONT || b->kind != LIE_GDN_IO_BACK ||
         f->rows != t->nodes || f->rows != b->rows || f->streams != t->streams ||
         f->nk != t->hk || f->nk != b->nk || f->nv != t->hv || f->nv != b->nv ||
@@ -37,7 +38,7 @@ lie_status lie_cuda_gdn_round_validate(const lie_cuda_gdn_round_args *a, lie_err
     for (unsigned i = LIE_GDN_IO_Q; i <= LIE_GDN_IO_BETA; ++i) {
         lie_cuda_span p = f->buffers[i]; uint64_t n = fs.bytes[i];
         for (unsigned j = 5u; j < LIE_GDN_TREE_BUFFER_COUNT; ++j)
-            if (overlaps(p, n, t->buffers[j], ts.bytes[j]))
+            if (!(before_y && j==LIE_GDN_TREE_Y) && overlaps(p, n, t->buffers[j], ts.bytes[j]))
                 return bad(e, "Original GDN front overwrites a later tree loan");
         for (unsigned j = 0; j < t->streams; ++j)
             if (overlaps(p, n, rs[j], ts.state_bytes))
@@ -46,7 +47,7 @@ lie_status lie_cuda_gdn_round_validate(const lie_cuda_gdn_round_args *a, lie_err
             overlaps(p, n, b->buffers[LIE_GDN_IO_NORM_W], bs.bytes[LIE_GDN_IO_NORM_W]))
             return bad(e, "Original GDN front overwrites later HOST or weight loan");
     }
-    lie_cuda_span y = t->buffers[LIE_GDN_TREE_Y]; uint64_t yn = ts.bytes[LIE_GDN_TREE_Y];
+    lie_cuda_span y = t->buffers[LIE_GDN_TREE_Y]; uint64_t yn = before_y?0:ts.bytes[LIE_GDN_TREE_Y];
     for (unsigned i = 0; i < LIE_GDN_IO_BUFFER_COUNT; ++i)
         if (overlaps(y, yn, f->buffers[i], fs.bytes[i]))
             return bad(e, "Original GDN tree overwrites a front loan");
@@ -62,7 +63,7 @@ lie_status lie_cuda_gdn_round_validate(const lie_cuda_gdn_round_args *a, lie_err
             if (overlaps(p, n, f->buffers[j], fs.bytes[j]))
                 return bad(e, "Original GDN back overwrites retained front loan");
         for (unsigned j = 0; j < LIE_GDN_TREE_BUFFER_COUNT; ++j)
-            if (overlaps(p, n, t->buffers[j], ts.bytes[j]))
+            if (!(before_y && j==LIE_GDN_TREE_Y) && overlaps(p, n, t->buffers[j], ts.bytes[j]))
                 return bad(e, "Original GDN back overwrites retained tree loan");
         if (overlaps(p, n, f->conv_loans, fm) || overlaps(p, n, t->state_loans, tm))
             return bad(e, "Original GDN back overwrites HOST state loans");
@@ -86,11 +87,23 @@ lie_status lie_cuda_gdn_round_validate(const lie_cuda_gdn_round_args *a, lie_err
     }
     return LIE_OK;
 }
+lie_status lie_cuda_gdn_round_validate(const lie_cuda_gdn_round_args *a,lie_error *e) {
+    return validate(a,0,e);
+}
+lie_status lie_cuda_gdn_round_factory_validate(const lie_cuda_gdn_round_args *a,lie_error *e) {
+    return validate(a,1,e);
+}
 lie_status lie_cuda_gdn_round_guard_validate(const lie_cuda_gdn_round_args *a, lie_cuda_span guard, lie_error *e) {
     lie_status s = lie_cuda_gdn_round_validate(a, e); if (s != LIE_OK) return s;
     s = lie_cuda_gdn_io_guard_validate(&a->front, guard, e); if (s != LIE_OK) return s;
     s = lie_cuda_gdn_tree_guard_validate(&a->tree, guard, e); if (s != LIE_OK) return s;
     return lie_cuda_gdn_io_guard_validate(&a->back, guard, e);
+}
+lie_status lie_cuda_gdn_round_factory_guard_validate(const lie_cuda_gdn_round_args *a,lie_cuda_span guard,lie_error *e) {
+    lie_status s=validate(a,1,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_gdn_io_guard_validate(&a->front,guard,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_gdn_tree_guard_validate_mode(&a->tree,guard,1,e);if(s!=LIE_OK)return s;
+    return lie_cuda_gdn_io_guard_validate_mode(&a->back,guard,1,e);
 }
 static lie_status run(const lie_cuda_gdn_round_args *a, lie_cuda_span g, int guarded, lie_error *e) {
     lie_status s = guarded ? lie_cuda_gdn_round_guard_validate(a, g, e) : lie_cuda_gdn_round_validate(a, e);

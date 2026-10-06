@@ -1,5 +1,20 @@
 # DS4 / synapse-lie coordination
 
+## Shared GDN/native Y factory local HOST closure — 2026-10-06
+
+Sixteen focused CTests per configuration pass, 48 executions including
+ASan/UBSan/LSan, with 96 preserved original Scratch cases/480 tensor comparisons.
+Local handles 94431/2703 are collected0. R1 handle22631/CTest8, logs and exact
+source are retained for two fixture alias failures. No own remote client/job/
+CPU/GPU/build/lease/waiter/reservation/handle or standing reservation on
+.158/.157/.161. Fresh own non-use was sent to the main coordinator; its reported
+4d03e4e4/r28 closure is separate scope, unobserved and unadopted here. No root/
+MTP/vision/DS4/TB source/service/cache/model/evidence was changed. Numerical CUDA
+source remains unchanged; new C17 ownership has no SDK/GPU qualification.
+Collective model/table/state/warmup/full-algorithm/PP-TG gates remain open;
+future .158 work needs fresh original lease/global/peer/thermal admission.
+[Scope](CUDA-QWEN-GDN.md), [HOST receipt](benchmarks/2026-10-06/read-ahead/gdn-factory-host-qualified.json).
+
 ## Separate DeltaNet loans local HOST closure — 2026-10-06
 
 Ten focused CTests pass in three configurations, thirty executions including

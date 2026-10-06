@@ -25,7 +25,9 @@ lie_status lie_cuda_linear_cycle_validate(const lie_cuda_linear_cycle_args *a,co
 #define CHECK(x) do {lie_status s_=(x);if(s_!=LIE_OK)return s_;} while(0)
     CHECK(lie_cuda_hc_validate(h,&hs,e));CHECK(lie_cuda_hc_validate(m,&ms,e));
     CHECK(lie_cuda_qmm_validate(p,&ps,e));CHECK(lie_cuda_output_validate(out,&os,e));
-    CHECK(lie_cuda_gdn_round_guard_validate(r,guard,e));CHECK(lie_cuda_moe_pairs_validate(v,&vs,e));
+    uint32_t factory_y=!r->tree.buffers[LIE_GDN_TREE_Y].data && !r->tree.buffers[LIE_GDN_TREE_Y].bytes;
+    CHECK(factory_y?lie_cuda_gdn_round_factory_guard_validate(r,guard,e):lie_cuda_gdn_round_guard_validate(r,guard,e));
+    CHECK(lie_cuda_moe_pairs_validate(v,&vs,e));
     uint32_t pw=(2u*r->front.nk+2u*r->front.nv)*128u+2u*r->front.nv;
     if(!h->has_inject || !m->has_inject || h->prefill || m->prefill ||
        h->rows!=m->rows || h->dims!=m->dims || h->streams!=m->streams || h->low!=m->low || h->epsilon!=m->epsilon ||
@@ -69,6 +71,7 @@ lie_status lie_cuda_linear_cycle_validate(const lie_cuda_linear_cycle_args *a,co
     CHECK(lie_cuda_guard_spans(guard,spans,bytes,count,e));
     lie_cuda_gdn_io_sizes fs,bs;lie_cuda_gdn_tree_sizes ts;
     CHECK(lie_cuda_gdn_io_layout(&r->front,&fs,e));CHECK(lie_cuda_gdn_io_layout(&r->back,&bs,e));CHECK(lie_cuda_gdn_tree_layout(&r->tree,&ts,e));
+    if(factory_y)bs.bytes[LIE_GDN_IO_Y]=ts.bytes[LIE_GDN_TREE_Y]=0;
     const lie_cuda_span *cs=r->front.conv_loans.data,*rs=r->tree.state_loans.data;
     /* Internal front/tree/back aliases are governed by their real contracts.
      * Every actual numerical/state/HOST loan must be disjoint from outer

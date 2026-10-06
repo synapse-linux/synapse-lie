@@ -6,7 +6,10 @@
 typedef void *cudaStream_t;
 typedef void *cudaEvent_t;
 typedef int cudaError_t;
-enum { cudaSuccess=0,cudaErrorUnknown=1,cudaErrorMemoryAllocation=3,cudaStreamNonBlocking=1,cudaEventDisableTiming=2 };
+enum { cudaSuccess=0,cudaErrorUnknown=1,cudaErrorMemoryAllocation=3,cudaErrorNotReady=4,cudaStreamNonBlocking=1,cudaEventDisableTiming=2,
+       cudaMemcpyHostToDevice=5,cudaMemcpyDeviceToHost=6 };
+#define cudaStreamLegacy ((cudaStream_t)1)
+#define cudaStreamPerThread ((cudaStream_t)2)
 cudaError_t cudaGetDevice(int *);
 cudaError_t cudaGetLastError(void);
 const char *cudaGetErrorString(cudaError_t);
@@ -20,4 +23,7 @@ cudaError_t cudaStreamDestroy(cudaStream_t);
 cudaError_t cudaStreamSynchronize(cudaStream_t);
 cudaError_t cudaEventCreateWithFlags(cudaEvent_t *,unsigned);
 cudaError_t cudaEventDestroy(cudaEvent_t);
+cudaError_t cudaEventRecord(cudaEvent_t,cudaStream_t);
+cudaError_t cudaEventQuery(cudaEvent_t);
+cudaError_t cudaMemcpyAsync(void *,const void *,size_t,int,cudaStream_t);
 #endif

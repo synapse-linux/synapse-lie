@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/cuda_gdn_io.h"
+#include "cuda_gdn_factory_internal.h"
 #include <limits.h>
 #include <math.h>
 #include <stdio.h>
@@ -58,10 +59,12 @@ lie_status lie_cuda_gdn_io_layout(const lie_cuda_gdn_io_args *a, lie_cuda_gdn_io
     }
     *out = s; return LIE_OK;
 }
-lie_status lie_cuda_gdn_io_validate(const lie_cuda_gdn_io_args *a, lie_cuda_gdn_io_sizes *out, lie_error *e) {
+lie_status lie_cuda_gdn_io_validate_mode(const lie_cuda_gdn_io_args *a, lie_cuda_gdn_io_sizes *out,unsigned before_y,lie_error *e) {
     lie_cuda_gdn_io_sizes s;
     if (!out) return bad(e, "Missing original GDN IO size output");
     lie_status status = lie_cuda_gdn_io_layout(a, &s, e); if (status != LIE_OK) return status;
+    if(before_y && (a->kind!=LIE_GDN_IO_BACK || a->buffers[LIE_GDN_IO_Y].data || a->buffers[LIE_GDN_IO_Y].bytes))
+        return bad(e,"Pre-factory GDN back requires an absent Y loan");
     if (!a->stream || a->launch.abi_version != LIE_CUDA_GDN_TREE_ABI ||
         a->launch.struct_bytes != sizeof(a->launch) || a->launch.device < 0 ||
         s.grid_x > a->launch.grid_x || s.grid_y > a->launch.grid_y ||
@@ -71,7 +74,7 @@ lie_status lie_cuda_gdn_io_validate(const lie_cuda_gdn_io_args *a, lie_cuda_gdn_
     if (!loan(a->conv_loans, metadata, _Alignof(lie_cuda_span)))
         return bad(e, "Invalid original GDN convolution HOST loans");
     for (unsigned i = 0; i < LIE_GDN_IO_BUFFER_COUNT; ++i)
-        if (!loan(a->buffers[i], s.bytes[i], alignment(i)))
+        if (!loan(a->buffers[i], before_y && i==LIE_GDN_IO_Y?0:s.bytes[i], alignment(i)))
             return bad(e, "Invalid original GDN IO operand loan");
     const lie_cuda_span *states = a->conv_loans.data;
     for (unsigned i = 0; i < a->streams; ++i)
@@ -82,7 +85,7 @@ lie_status lie_cuda_gdn_io_validate(const lie_cuda_gdn_io_args *a, lie_cuda_gdn_
         if (overlaps(a->buffers[i], s.bytes[i], a->conv_loans, metadata))
             return bad(e, "Original GDN IO output overlaps HOST loans");
         for (unsigned j = 0; j < LIE_GDN_IO_BUFFER_COUNT; ++j)
-            if (i != j && overlaps(a->buffers[i], s.bytes[i], a->buffers[j], s.bytes[j]))
+            if (i != j && !(before_y && j==LIE_GDN_IO_Y) && overlaps(a->buffers[i], s.bytes[i], a->buffers[j], s.bytes[j]))
                 return bad(e, "Original GDN IO output overlaps another operand");
         for (unsigned j = 0; j < a->streams; ++j)
             if (overlaps(a->buffers[i], s.bytes[i], states[j], s.conv_bytes))
@@ -90,17 +93,23 @@ lie_status lie_cuda_gdn_io_validate(const lie_cuda_gdn_io_args *a, lie_cuda_gdn_
     }
     *out = s; return LIE_OK;
 }
-lie_status lie_cuda_gdn_io_guard_validate(const lie_cuda_gdn_io_args *a, lie_cuda_span guard, lie_error *e) {
+lie_status lie_cuda_gdn_io_validate(const lie_cuda_gdn_io_args *a,lie_cuda_gdn_io_sizes *out,lie_error *e) {
+    return lie_cuda_gdn_io_validate_mode(a,out,0,e);
+}
+lie_status lie_cuda_gdn_io_guard_validate_mode(const lie_cuda_gdn_io_args *a, lie_cuda_span guard,unsigned before_y,lie_error *e) {
     lie_cuda_gdn_io_sizes s;
-    lie_status status = lie_cuda_gdn_io_validate(a, &s, e); if (status != LIE_OK) return status;
+    lie_status status = lie_cuda_gdn_io_validate_mode(a, &s,before_y,e); if (status != LIE_OK) return status;
     if (!loan(guard, 4u, 4u) || overlaps(guard, 4u, a->conv_loans, (uint64_t)a->streams * sizeof(lie_cuda_span)))
         return bad(e, "Invalid original GDN IO immutable guard");
     for (unsigned i = 0; i < LIE_GDN_IO_BUFFER_COUNT; ++i)
-        if (overlaps(guard, 4u, a->buffers[i], s.bytes[i]))
+        if (!(before_y && i==LIE_GDN_IO_Y) && overlaps(guard, 4u, a->buffers[i], s.bytes[i]))
             return bad(e, "Original GDN IO guard overlaps operand");
     const lie_cuda_span *states = a->conv_loans.data;
     for (unsigned i = 0; i < a->streams; ++i)
         if (overlaps(guard, 4u, states[i], s.conv_bytes))
             return bad(e, "Original GDN IO guard overlaps convolution state");
     return LIE_OK;
+}
+lie_status lie_cuda_gdn_io_guard_validate(const lie_cuda_gdn_io_args *a,lie_cuda_span guard,lie_error *e) {
+    return lie_cuda_gdn_io_guard_validate_mode(a,guard,0,e);
 }

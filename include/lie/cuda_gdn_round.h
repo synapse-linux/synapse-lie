@@ -24,6 +24,12 @@ typedef struct {
  * composition does not itself implement accepted-row publication. */
 lie_status lie_cuda_gdn_round_validate(const lie_cuda_gdn_round_args *, lie_error *);
 lie_status lie_cuda_gdn_round_guard_validate(const lie_cuda_gdn_round_args *, lie_cuda_span, lie_error *);
+/* Preflight original front -> allocate exact-row Y -> tree -> back. Both Y
+ * views must be genuinely empty; all already available operands, state,
+ * weights and cross-stage aliases are checked. This cannot enqueue a tree;
+ * its actual Y must pass the complete existing validator before submission. */
+lie_status lie_cuda_gdn_round_factory_validate(const lie_cuda_gdn_round_args *,lie_error *);
+lie_status lie_cuda_gdn_round_factory_guard_validate(const lie_cuda_gdn_round_args *,lie_cuda_span,lie_error *);
 lie_status lie_cuda_gdn_round_enqueue(const lie_cuda_gdn_round_args *, lie_error *);
 lie_status lie_cuda_gdn_round_guard_enqueue(const lie_cuda_gdn_round_args *, lie_cuda_span, lie_error *);
 #ifdef __cplusplus

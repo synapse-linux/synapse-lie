@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/cuda_gdn_tree.h"
+#include "cuda_gdn_factory_internal.h"
 #include <limits.h>
 #include <stdio.h>
 
@@ -109,10 +110,12 @@ static int state_mutable(const lie_cuda_gdn_tree_args *a, unsigned i) {
     return a->pending_nodes || (a->save_final && exact(tree_state(a, i), tree_final(a, i)));
 }
 static int state_buffer(unsigned i) { return i == LIE_GDN_TREE_STATE || i == LIE_GDN_TREE_FINAL_STATE; }
-lie_status lie_cuda_gdn_tree_validate(const lie_cuda_gdn_tree_args *a, lie_cuda_gdn_tree_sizes *out, lie_error *e) {
+lie_status lie_cuda_gdn_tree_validate_mode(const lie_cuda_gdn_tree_args *a, lie_cuda_gdn_tree_sizes *out,unsigned before_y,lie_error *e) {
     lie_cuda_gdn_tree_sizes s;
     if (!out) return bad(e, "Missing original GDN tree layout output");
     lie_status status = lie_cuda_gdn_tree_layout(a, &s, e); if (status != LIE_OK) return status;
+    if(before_y && (a->buffers[LIE_GDN_TREE_Y].data || a->buffers[LIE_GDN_TREE_Y].bytes))
+        return bad(e,"Pre-factory GDN tree requires an absent Y loan");
     if (!a->stream || !launch_ok(a->launch, s.grid_x, s.grid_y, s.grid_z, s.shared_bytes))
         return bad(e, "Invalid original GDN prepared tree launch");
     uint64_t metadata = a->table_mode ? (uint64_t)a->streams * sizeof(lie_cuda_span) : 0;
@@ -126,6 +129,7 @@ lie_status lie_cuda_gdn_tree_validate(const lie_cuda_gdn_tree_args *a, lie_cuda_
             return bad(e, "Invalid original GDN final state");
     }
     for (unsigned i = 0; i < LIE_GDN_TREE_BUFFER_COUNT; ++i) {
+        if(before_y && i==LIE_GDN_TREE_Y)continue;
         if (!loan(a->buffers[i], s.bytes[i], tree_alignment(i, a->key_type)))
             return bad(e, "Invalid original GDN tree operand loan");
         if (state_buffer(i)) continue;
@@ -133,7 +137,7 @@ lie_status lie_cuda_gdn_tree_validate(const lie_cuda_gdn_tree_args *a, lie_cuda_
             overlap(a->buffers[i], s.bytes[i], a->final_loans, a->save_final ? metadata : 0)))
             return bad(e, "Original GDN output overlaps host metadata");
         for (unsigned j = 0; j < i; ++j)
-            if (!state_buffer(j) && (i == LIE_GDN_TREE_Y || j == LIE_GDN_TREE_Y) &&
+            if (!(before_y && j==LIE_GDN_TREE_Y) && !state_buffer(j) && (i == LIE_GDN_TREE_Y || j == LIE_GDN_TREE_Y) &&
                 overlap(a->buffers[i], s.bytes[i], a->buffers[j], s.bytes[j]))
                 return bad(e, "Original GDN tree output overlaps an input");
     }
@@ -145,7 +149,7 @@ lie_status lie_cuda_gdn_tree_validate(const lie_cuda_gdn_tree_args *a, lie_cuda_
                        overlap(state, s.state_bytes, a->final_loans, a->save_final ? metadata : 0)))
             return bad(e, "Original GDN mutable state overlaps host metadata");
         for (unsigned j = 0; j < LIE_GDN_TREE_BUFFER_COUNT; ++j)
-            if (!state_buffer(j) && (mutable || j == LIE_GDN_TREE_Y) &&
+            if (!(before_y && j==LIE_GDN_TREE_Y) && !state_buffer(j) && (mutable || j == LIE_GDN_TREE_Y) &&
                 overlap(state, s.state_bytes, a->buffers[j], s.bytes[j]))
                 return bad(e, "Original GDN state overlaps another mutable operand");
         for (unsigned j = 0; j < i; ++j)
@@ -158,7 +162,7 @@ lie_status lie_cuda_gdn_tree_validate(const lie_cuda_gdn_tree_args *a, lie_cuda_
             overlap(final, s.state_bytes, a->final_loans, metadata))
             return bad(e, "Original GDN final state overlaps host metadata");
         for (unsigned j = 0; j < LIE_GDN_TREE_BUFFER_COUNT; ++j)
-            if (!state_buffer(j) && overlap(final, s.state_bytes, a->buffers[j], s.bytes[j]))
+            if (!(before_y && j==LIE_GDN_TREE_Y) && !state_buffer(j) && overlap(final, s.state_bytes, a->buffers[j], s.bytes[j]))
                 return bad(e, "Original GDN final state overlaps another operand");
         for (unsigned j = 0; j < a->streams; ++j)
             if (overlap(final, s.state_bytes, tree_state(a, j), s.state_bytes) &&
@@ -169,6 +173,9 @@ lie_status lie_cuda_gdn_tree_validate(const lie_cuda_gdn_tree_args *a, lie_cuda_
                 return bad(e, "Original GDN final states overlap");
     }
     *out = s; return LIE_OK;
+}
+lie_status lie_cuda_gdn_tree_validate(const lie_cuda_gdn_tree_args *a,lie_cuda_gdn_tree_sizes *out,lie_error *e) {
+    return lie_cuda_gdn_tree_validate_mode(a,out,0,e);
 }
 lie_status lie_cuda_gdn_replay_layout(const lie_cuda_gdn_replay_args *a, lie_cuda_gdn_replay_sizes *out, lie_error *e) {
     lie_cuda_gdn_replay_sizes s = {0};
@@ -239,20 +246,23 @@ lie_status lie_cuda_gdn_replay_validate(const lie_cuda_gdn_replay_args *a, lie_c
 static int disjoint_guard(lie_cuda_span guard, lie_cuda_span p, uint64_t bytes) {
     return !overlap(guard, 4u, p, bytes);
 }
-lie_status lie_cuda_gdn_tree_guard_validate(const lie_cuda_gdn_tree_args *a, lie_cuda_span guard, lie_error *e) {
-    lie_cuda_gdn_tree_sizes s; lie_status status = lie_cuda_gdn_tree_validate(a, &s, e);
+lie_status lie_cuda_gdn_tree_guard_validate_mode(const lie_cuda_gdn_tree_args *a, lie_cuda_span guard,unsigned before_y,lie_error *e) {
+    lie_cuda_gdn_tree_sizes s; lie_status status = lie_cuda_gdn_tree_validate_mode(a, &s,before_y,e);
     if (status != LIE_OK) return status;
     if (guard.bytes != 4u || !loan(guard, 4u, 4u) ||
         !disjoint_guard(guard, a->state_loans, a->table_mode ? (uint64_t)a->streams * sizeof(lie_cuda_span) : 0) ||
         !disjoint_guard(guard, a->final_loans, a->table_mode && a->save_final ? (uint64_t)a->streams * sizeof(lie_cuda_span) : 0))
         return bad(e, "Invalid original GDN tree immutable guard");
     for (unsigned i = 0; i < LIE_GDN_TREE_BUFFER_COUNT; ++i)
-        if (!disjoint_guard(guard, a->buffers[i], s.bytes[i])) return bad(e, "Original GDN tree guard overlaps operands");
+        if (!(before_y && i==LIE_GDN_TREE_Y) && !disjoint_guard(guard, a->buffers[i], s.bytes[i])) return bad(e, "Original GDN tree guard overlaps operands");
     for (unsigned i = 0; i < a->streams; ++i)
         if (!disjoint_guard(guard, tree_state(a, i), s.state_bytes) ||
             (a->save_final && !disjoint_guard(guard, tree_final(a, i), s.state_bytes)))
             return bad(e, "Original GDN tree guard overlaps pointed states");
     return LIE_OK;
+}
+lie_status lie_cuda_gdn_tree_guard_validate(const lie_cuda_gdn_tree_args *a,lie_cuda_span guard,lie_error *e) {
+    return lie_cuda_gdn_tree_guard_validate_mode(a,guard,0,e);
 }
 lie_status lie_cuda_gdn_replay_guard_validate(const lie_cuda_gdn_replay_args *a, lie_cuda_span guard, lie_error *e) {
     lie_cuda_gdn_replay_sizes s; lie_status status = lie_cuda_gdn_replay_validate(a, &s, e);

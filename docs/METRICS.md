@@ -1,5 +1,13 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Shared Qwen-GDN planning separately reports fixed owned DEVICE bytes, maximum
+transient Y, pinned staging and owned metadata. Borrowed P/OUT/XS stay charged
+to the original buffer group. Native pool requested/allocated/reserved and
+idle-reuse accounting retain their meanings when Y is returned on the same
+queue. Holds/poison/closing/remaining allocations describe ownership. The 48
+HOST tests/480 tensor comparisons measure no GPU fit, batching, PP/TG or reactive
+speedup; collective model selection remains open. [Scope](CUDA-QWEN-GDN.md).
+
 The separate-field GDN planner sums logical borrowed DEVICE extents without
 arena padding; complete backing allocations remain charged by their actual
 resource owner. Core/binding/cycle metadata and pinned staging retain separate

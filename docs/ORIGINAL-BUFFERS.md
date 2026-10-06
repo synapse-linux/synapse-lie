@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Complete original window resources
 
+The subsequent [shared GDN owner](CUDA-QWEN-GDN.md) now holds the group's decode
+projection/OUT/XS and same native allocator/queue, with original transient-Y
+ordering. Collective graph/bench selection and physical state/warmup parity
+remain open. The buffer constructor receipt below retains its recorded source.
+
 The additive C17 `cuda_qwen_buffers` component translates the complete frozen
 TensorFold `Buffers`, `AttnScratch`, `MoEBuffers` and grouped `Plan` constructors.
 All 80 named tensor slots have explicit shape, dtype, placement, initialization,

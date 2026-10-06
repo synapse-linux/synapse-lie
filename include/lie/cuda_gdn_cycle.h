@@ -22,6 +22,13 @@ typedef struct {
     uint64_t bytes[LIE_GDN_CYCLE_FIELD_COUNT];
     uint64_t device_bytes,pinned_bytes,metadata_bytes;
 } lie_cuda_gdn_cycle_fields_sizes;
+#define LIE_CUDA_GDN_Y_FACTORY_ABI 1u
+typedef struct {
+    uint32_t abi_version,struct_bytes;
+    void *context;
+    lie_status (*acquire)(void *,uint64_t bytes,lie_cuda_span *,lie_error *);
+    lie_status (*retire)(void *,lie_cuda_span,lie_error *);
+} lie_cuda_gdn_y_factory;
 typedef struct { lie_cuda_span conv_w,a_log,dt_bias,norm_w;float epsilon; } lie_cuda_gdn_cycle_weights;
 typedef struct {
     lie_cuda_span counts; /* Immutable HOST I32[streams]. */
@@ -38,7 +45,7 @@ lie_status lie_cuda_gdn_cycle_plan(const lie_pending_rows_options *,uint32_t nk,
                                   lie_cuda_gdn_cycle_sizes *,lie_error *);
 /* Pure planning for separate DEVICE loans. device_bytes sums logical extents
  * without arena padding. The caller separately admits complete backing spans.
- * Q/K/G/BETA/INTEGERS/COMMIT_COUNTS align4, POINTERS align8, XS align16,
+ * Q/K/XS align16, G/BETA/INTEGERS/COMMIT_COUNTS align4, POINTERS align8,
  * V/PROJECTION/Y/OUT align2. No CUDA allocation or numerical execution. */
 lie_status lie_cuda_gdn_cycle_fields_plan(const lie_pending_rows_options *,uint32_t nk,uint32_t nv,
                                          lie_cuda_gdn_cycle_fields_sizes *,lie_error *);
@@ -63,6 +70,18 @@ lie_status lie_cuda_gdn_cycle_create_fields(lie_pending_rows *,uint32_t nk,uint3
                                            const lie_cuda_gdn_cycle_fields *,void *stream,
                                            uint64_t metadata_budget,uint64_t pinned_budget,
                                            lie_cuda_gdn_cycle **,lie_error *);
+/* Original Y lifetime: Y field must be empty; every other full loan is retained.
+ * Copies factory operations. After front, acquire requests exact rows*nv*128*2
+ * bytes, then complete validation precedes tree/back. Successful back returns
+ * Y to the same ordered allocator via retire, without a HOST wait. Operations
+ * must not reenter the cycle; context/allocator/queue remain pinned to close.
+ * Acquire failure with a nonempty loan, partial numerical failure, invalid Y
+ * or retire failure poisons and retains Y through successful failure drain.
+ * The provider owns checked retirement even for its invalid partial loan. */
+lie_status lie_cuda_gdn_cycle_create_factory(lie_pending_rows *,uint32_t nk,uint32_t nv,
+                                            const lie_cuda_gdn_cycle_fields *,const lie_cuda_gdn_y_factory *,
+                                            void *stream,uint64_t metadata_budget,uint64_t pinned_budget,
+                                            lie_cuda_gdn_cycle **,lie_error *);
 /* Core must have begun the cohort. Bind retained original tables from stable
  * states and stage I32/I64 asynchronously on the borrowed stream. Device state
  * loans are disjoint from the whole cycle arena or complete separate fields.

@@ -59,10 +59,8 @@ static lie_cuda_span outer(uint64_t n) {
 static void single(fixture *f) {
     memset(f,0,sizeof(*f));lie_pending_rows_options o={1,4,1,SIZE_MAX};
     assert(lie_pending_rows_create(&o,&f->core,NULL)==LIE_OK);
-    assert(lie_cuda_gdn_cycle_plan(&o,8,24,&f->sizes,NULL)==LIE_OK);
-    f->arena=host(aligned_alloc(256,(size_t)((f->sizes.device_bytes+255u)&~UINT64_C(255))),f->sizes.device_bytes);
-    assert(f->arena.data && lie_cuda_gdn_cycle_create(f->core,8,24,f->arena,(void *)16,
-        f->sizes.metadata_bytes,f->sizes.pinned_bytes,&f->cycle,NULL)==LIE_OK);
+    allocate(f,24,&o);
+    assert(construct(f,24,(void *)16,f->sizes.metadata_bytes,f->sizes.pinned_bytes)==LIE_OK);
     assert(lie_pending_rows_add(f->core,11,NULL)==LIE_OK);
     f->conv[0][0]=memory(1,0,3u*5120u*2u);f->state[0][0]=memory(2,0,24u*128u*128u*4u);
     f->states[0]=(lie_cuda_gdn_pending_state){11,host(f->conv[0],sizeof(lie_cuda_span)),host(f->state[0],sizeof(lie_cuda_span))};
@@ -165,7 +163,9 @@ static void cohort(void) {
     finish(&f,LIE_PENDING_EXECUTED);assert(lie_cuda_gdn_cycle_discard(f.cycle,f.ticket,&e)==LIE_OK);destroy(&f);
     puts("Three-context/two-layer cohort linear-cycle, reordered folds, all state/HOST loan aliases, 16 partial failures and pre-MoE boundary PASS (HOST ONLY)");
 }
-int main(void) {
+int main(int argc,char **argv) {
+    assert(argc==1 || (argc==2 && !strcmp(argv[1],"--factory")));
+    separate_fields=transient_y=argc==2;
     fixture f;single(&f);lie_cuda_hc_writeback_args result,sentinel;memset(&sentinel,0x5a,sizeof(sentinel));
     for(unsigned round=0;round<2;++round) {
         attach(&f);lie_cuda_linear_cycle_args a;operands(&f,&a);lie_cuda_span guard=host(&f.guard,4);lie_error e={0};

@@ -1,5 +1,34 @@
 # Isolated OpenAI reactive API increment
 
+## Shared original DeltaNet Scratch/native Y factory; HOST-qualified — 2026-10-06
+
+The C17 model owner creates all five original empty Scratch tensors and holds
+the original group's decode P/OUT/XS plus same native allocator/queue. Additive
+factory preflight admits genuinely absent Y, then front -> exact current-row
+allocation -> complete actual-loan validation -> tree -> back -> ordered Y
+retirement. Canonical linear/pre-MoE composition uses this template. Both event
+frontiers, accepted replay and independent state/scratch bank selection remain.
+There is no startup Y, inference worker or new compute stream. Late provider
+failure poisons/retains resources for real drain and checked retirement.
+
+All 16 focused CTests pass Debug/Release/ASan/UBSan/LSan, 48 executions. Actual
+buffer/pool/Scratch/cycle owners run two reordered three-sequence/36-layer rounds,
+72 exact-row Y requests, 21 creation/16 close faults per configuration. Legacy
+and factory linear/pre-MoE controls and malformed/partial Y/reentrancy/retirement
+cases pass. Unchanged original Scratch AST/constants produce 96 preserved cases
+and 480 exact tensor-byte comparisons. Final handles 94431/2703 are collected0;
+R1 handle22631/CTest8 and its exact source/fixture alias failure remain retained.
+Only HOST metadata/submission/lifetime controls ran; no numerical CPU forward,
+remote operation or standing reservation. [Contract](CUDA-QWEN-GDN.md),
+[HOST receipt](benchmarks/2026-10-06/read-ahead/gdn-factory-host-qualified.json).
+
+The actual shared owner is connected to buffers/cycle/allocator; collective
+model/bench selection remains open. Existing bounded sealed tables/pinned
+metadata are separate from original exact-round allocation factories. Physical
+state banks/five-slot initialization, collective PLE/pending/commit, complete
+cache/prefix/output policy, original warmup and fresh SDK/model/full-algorithm/
+matched PP/TG acceptance remain required. The whole objective stays active.
+
 ## Separate shared DeltaNet loans; HOST-qualified — 2026-10-06
 
 Additive C17 field planning/creation borrows separate Q/K/V/G/beta, all projection

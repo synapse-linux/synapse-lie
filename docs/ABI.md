@@ -1,5 +1,16 @@
 # Experimental transitional execution ABI 2
 
+Additive GDN Y-factory operations/constructor and preflight validators retain
+existing public cycle/round layouts. Opaque cycle storage grows and planners
+count it. A preflight round requires truly absent tree/back Y; existing complete
+validators still require its real allocation. Copied operations/context stay
+alive through close, cannot reenter and must retire invalid/partial loans after
+successful failure drain. Additive Qwen-GDN ABI1 owns original Scratch and holds
+the group's decode role/same allocator queue. Borrowed window bytes, fixed
+metadata, maximum transient Y and pinned/owned metadata budgets remain distinct.
+48 HOST CTests qualify this boundary; collective graph and GPU gates are open.
+[Contract](CUDA-QWEN-GDN.md).
+
 Additive GDN-cycle field sizes/descriptor/constructor retain cycle ABI1 and
 existing public layouts. Opaque cycle storage grows and both planners count it.
 The fields planner sums logical DEVICE extents without arena padding; resource

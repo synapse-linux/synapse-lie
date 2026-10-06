@@ -1,5 +1,12 @@
 # C17 prefix state and RAM cache
 
+The new shared model GDN owner holds original decode Scratch/window resources
+while committed convolution/recurrent states remain caller-owned. Exact-row Y
+is transient between front and back; it cannot alias any retained state. Ready
+or active frontiers prevent close even after numerical consumers release their
+external hold. Physical state layouts/banks remain unchanged; original five-slot
+construction and collective model selection are still open. [Scope](CUDA-QWEN-GDN.md).
+
 The additive separate-field GDN cycle excludes every complete borrowed scratch/
 projection/intermediate span from committed state loans, including backing
 suffixes. Scratch parity and selected recurrent-state pointers remain separate;

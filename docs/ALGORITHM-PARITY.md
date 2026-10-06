@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Original shared Scratch and exact-row Y lifetime now have a C17 model resource
+owner connected to original buffers/cycle/native allocator. Front precedes Y
+allocation; complete actual-Y validation precedes tree/back and ordered return
+follows back. 48 HOST CTests and 480 unchanged-original Scratch tensor-byte
+comparisons pass. Collective graph/bench selection, original exact-round table
+allocation, physical states/five slots, full cache/output policy and warmup,
+fresh CUDA/model and matched PP/TG remain open. [Scope](CUDA-QWEN-GDN.md).
+
 GDN cycles now accept separate original scratch and model-window loans through
 an additive constructor, with complete-span exclusions, original parity/plane
 strides and unchanged front/tree/back and two event frontiers. Thirty focused

@@ -1,5 +1,12 @@
 # synapse-lie — Local Inference Engine
 
+Original shared DeltaNet Scratch now has a C17 owner holding the model's buffer
+group and native allocator/queue. Exact-row Y allocation follows front and
+retirement follows back. 48 focused HOST CTests and 480 unchanged-original
+Scratch tensor comparisons pass with sanitizers. Collective graph selection,
+round-table/state/warmup parity and fresh GPU/PP-TG qualification remain open.
+[Current shared DeltaNet boundary](docs/CUDA-QWEN-GDN.md).
+
 DeltaNet cycles can now borrow separate original scratch/model-window tensors,
 preserving replay, convolution acceptance and both completion frontiers. Thirty
 focused HOST CTests pass including ASan/UBSan/LeakSanitizer. The actual shared
