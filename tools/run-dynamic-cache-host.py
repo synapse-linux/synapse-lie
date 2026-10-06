@@ -22,6 +22,7 @@ def main():
     parser.add_argument('--san', action='store_true')
     parser.add_argument('--integration', action='store_true', help='Include whole-request controller and selected dynamic bench/session controls')
     parser.add_argument('--pre-moe', action='store_true', help='Include original pre-MoE boundaries and cohort linear-cycle controls')
+    parser.add_argument('--buffers', action='store_true', help='Include complete original window tensor geometry and real shared allocator ownership')
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
@@ -79,8 +80,17 @@ def main():
             'third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py',
             'third_party/tensorfold-v061-path/src/tensorfold/cuda/moe.py',
             'third_party/tensorfold-v061-path/src/tensorfold/cuda/experts.py']))
+    if args.buffers:
+        sources = sorted(set(sources+[
+            'include/lie/cuda_qwen_buffers.h', 'src/cuda_qwen_buffers_internal.h',
+            'src/cuda_qwen_buffers_contract.c', 'src/cuda_qwen_buffers.c',
+            'kernels/cuda/qwen_buffer_windows.cu', 'tests/test_qwen_buffers.c',
+            'tests/cuda_buffers_stub/cuda_runtime_api.h', 'tools/check-qwen-buffers-original.py',
+            'tests/fixtures/qwen-mlx-config.json', 'src/models/qwen_mlx_config.c',
+            'third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/attention.py',
+            'third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/gdn.py']))
     hashes = {name: hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in sources}
-    if args.pre_moe:
+    if args.pre_moe or args.buffers:
         for name in sources:
             snapshot = output/'source-snapshot'/name
             snapshot.parent.mkdir(parents=True, exist_ok=True)
@@ -102,6 +112,9 @@ def main():
     if args.integration:
         targets += ['test-generation', 'test-cuda-bench-owner', 'test-cuda-generation-owner']
         names += ['reactive-generation-cpu', 'cuda-bench-owner-cpu', 'cuda-generation-owner-cpu']
+    if args.buffers:
+        targets += ['test-qwen-buffers']
+        names += ['qwen-buffers-owner-cpu', 'qwen-buffers-original-cpu']
     for name, compiler, kind in configs:
         build = ROOT/'build'/('dynamic-cache-'+name+'-'+output.name)
         env = dict(os.environ, LC_ALL='C', CUDA_VISIBLE_DEVICES='', HIP_VISIBLE_DEVICES='', ROCR_VISIBLE_DEVICES='')
@@ -123,6 +136,9 @@ def main():
         if args.pre_moe:
             calls += [['python3', '-B', str(ROOT/'tools/check-moe-mixed-original.py'), '--binary', str(build/'test-moe-mixed'),
                        '--source-root', str(ROOT), '--output', str(output/(name+'-mixed-original'))]]
+        if args.buffers:
+            calls += [['python3', '-B', str(ROOT/'tools/check-qwen-buffers-original.py'), '--binary', str(build/'test-qwen-buffers'),
+                       '--source-root', str(ROOT), '--output', str(output/(name+'-buffers-original'))]]
         for index, argv in enumerate(calls):
             with (output/(name+'-'+str(index)+'.log')).open('xb') as log:
                 result = subprocess.run(argv, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)

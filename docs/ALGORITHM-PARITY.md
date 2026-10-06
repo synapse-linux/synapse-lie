@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+The complete original window allocation constructors now have a C17 owner and
+buf/mbuf/pbuf group, preserving admitted decode capacity even at C1 and all MTP
+scratch, prompt-ending rows, original expert item allocation/sentinels and both
+PLE formats. Existing HC/MoE contracts can bind these actual loans. 78 HOST
+CTest executions and 105,132 preserved original logical tensor comparisons
+pass; the four-byte LIE counts guard suffix is separately reported. The group
+still needs a collective model/bench caller, original shared GDN/state ownership
+and fresh CUDA/full-model/PP-TG qualification. [Scope](ORIGINAL-BUFFERS.md).
+
 The original pre-MoE/expert boundary is now explicit in selected numerical
 layers, and the linear-cycle layer accepts real cohorts. The additive joined
 stage preserves prompt-first rows, one grouped expert pipeline, original

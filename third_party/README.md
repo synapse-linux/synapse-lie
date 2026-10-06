@@ -1,5 +1,15 @@
 # Provenance and dependency boundaries
 
+The complete original window geometry and C17 resource group independently
+translate official TensorFold state.py Buffers/_MoECfg, attention.py
+AttnScratch, cuda/moe.py MoEBuffers and cuda/experts.py Plan/max_items, plus
+gdn.py widths and the five MultiDecoder buffer-construction statements. Their
+unchanged bodies/statements run only over inert HOST metadata endpoints.
+Production owns allocations/loans and introduces no Python/Torch dependency.
+Official source/recipe pins/licenses/notices and existing numerical CUDA bodies
+remain unchanged. New prompt-window integer initialization is first-party CUDA
+source, still SDK/device-unqualified. [Scope](../docs/ORIGINAL-BUFFERS.md).
+
 The C17 pre-MoE/cohort/joined-expert policy and generic guarded-copy contract
 are first-party MIT. Five official frozen TensorFold orchestration bodies
 execute unchanged over inert HOST endpoints to qualify joined row/order/views;

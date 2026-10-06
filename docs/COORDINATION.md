@@ -1,5 +1,20 @@
 # DS4 / synapse-lie coordination
 
+## Original Buffers/group local HOST closure — 2026-10-06
+
+The dgx-spark additive C17 complete window/group constructor passes 26 actual
+CTests per mode, 78 including ASan/UBSan/LSan, and 105,132 preserved original
+logical tensor comparisons. Final local handles 74888/5499 are collected 0.
+Preparation handles 15575/20911/49653 are terminal 2 with actual build results
+and frozen source snapshots retained. No own remote job/client/CPU/GPU/build/
+lease/waiter/reservation or remote tool handle on .158/.157/.161. Fresh own
+non-use updates were sent to the root coordinator; no standing reservation.
+Root/MTP/vision/DS4/TB sources/evidence/services/model/cache remain untouched.
+Original shared GDN/state/cohort graph selection and fresh CUDA/model/full
+algorithm/PP-TG gates remain open. New window-index CUDA source is uncompiled;
+future .158 work requires fresh original lease/global/peer/thermal admission.
+[Scope](ORIGINAL-BUFFERS.md), [HOST receipt](benchmarks/2026-10-06/read-ahead/original-buffers-host-qualified.json).
+
 ## Pre-MoE/cohort/joined expert local HOST closure — 2026-10-06
 
 Current dgx-spark C17 numerical stage controls pass 24 actual CTests in three

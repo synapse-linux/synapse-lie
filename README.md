@@ -1,5 +1,12 @@
 # synapse-lie — Local Inference Engine
 
+Complete original window resources now have an additive C17 owner: all 80
+tensor slots, separate native allocations/pinned HOST loans, and the original
+decode/draft/prefill group. Five-slot/depth-six geometry keeps 35/35/2083 rows,
+including AR. 78 HOST tests and 105,132 original tensor comparisons pass with
+sanitizers. The collective model/bench caller and fresh GPU/full-algorithm/
+performance gates remain open. [Current resource boundary](docs/ORIGINAL-BUFFERS.md).
+
 Original numerical layers now share explicit pre-MoE preparation. The
 linear-cycle layer accepts a cohort, and an additive joined expert stage
 copies decode rows after prefill rows and runs the grouped BF16 experts once.

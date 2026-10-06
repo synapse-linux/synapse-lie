@@ -1,5 +1,36 @@
 # Isolated OpenAI reactive API increment
 
+## Complete original window tensors and shared group; HOST-qualified — 2026-10-06
+
+The C17 original `Buffers`/attention/expert constructors now own all 80 named
+slots, their actual separate shared-native allocations, six pinned HOST loans,
+staging event, initialization and checked retirement. HC/MoE binding maps these
+loans to existing numerical contracts, preserving original split-K partials,
+injection separation, expert item capacity/sentinels and BF16/F32 pairs. Logical
+counts remains eight bytes; an explicit four-byte numerical-fault suffix is
+separately admitted and reported. The group creates original buf/mbuf/pbuf in
+order: five slots/depth six preserves 35/35/2083 rows even for AR. All group
+budgets precede allocation; close refuses any consumer before freeing another
+and uses one shared-queue drain. No new compute stream/worker or create-time
+HOST wait is introduced.
+
+All 26 CTests pass Debug/Release/ASan/UBSan/LSan, 78 executions. Seven unchanged
+original methods/functions and five original group-constructor statements give
+720 standalone/288 group preserved cases and 105,132 exact logical tensor
+comparisons, including capacity 1M. Real C17 buffer/pool/queue owners exercise
+109/78 single and 340/225 group creation/close faults per configuration. These
+are HOST shape/metadata/loan controls, with no numerical CPU or physical GPU
+model. Preparation build exit 2 and frozen source for missing parser linking,
+unused wait counter and fixture indentation are retained. Final handles
+74888/5499 are collected 0; no remote operation or reservation.
+[Contract and remaining gates](ORIGINAL-BUFFERS.md), [HOST receipt](benchmarks/2026-10-06/read-ahead/original-buffers-host-qualified.json).
+
+The resource group has no collective graph/bench caller yet. Original shared
+GDN round scratch/physical state banks/five-slot state construction, collective
+PLE/pending/commit and prefix/cache/request/output policy, original warmup and
+fresh CUDA SDK/model/full-algorithm/matched PP/TG gates remain open. The new CUDA
+integer-window helper is source-only in this qualification.
+
 ## Original pre-MoE boundary and joined experts; HOST-qualified — 2026-10-06
 
 Four selected original numerical variants now expose their pre-MoE boundary;

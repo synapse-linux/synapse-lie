@@ -1,5 +1,13 @@
 # Experimental transitional execution ABI 2
 
+Additive `cuda_qwen_buffers` ABI1 exposes original typed tensor geometry,
+separate logical/allocation byte accounting, creator/device-bound resource
+holds and numerical HC/MoE bindings. A group admits original decode/draft/prompt
+resources before allocation, refuses held roles before any release, and drains
+the existing shared queue once. Failures retain remaining resources and pins.
+Existing graph/state/session/execution layouts stay unchanged. 78 HOST CTests
+qualify ownership only; model selection/GPU gates remain open. [Contract](ORIGINAL-BUFFERS.md).
+
 Additive pre-MoE entries retain existing layer layouts. The original linear
 cycle accepts multiple GDN sequences while HC streams retain their model
 meaning. New mixed-MoE ABI1 joins original BF16 expert rows and returns borrowed

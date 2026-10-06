@@ -1,5 +1,13 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Original-buffer plans report exact logical DEVICE tensor bytes, separate
+allocation bytes including the explicit counts fault suffix, pinned HOST and
+owned metadata bytes. Shared native-pool requested/allocated/reserved counters
+retain their existing distinct meanings. Per-window holds/failed/closing and
+remaining allocation counts observe ownership, not physical completion. The
+78 HOST CTests/105,132 tensor comparisons establish no model memory-fit, PP/TG,
+batching or reactive speedup; the group is not bench-selected. [Scope](ORIGINAL-BUFFERS.md).
+
 The new joined expert stage has only HOST-qualified row/order/loan observability.
 Its 72 focused test executions and 60 unchanged-original stage records do not
 measure model batching, throughput, PP/TG or reactive speedup. Existing bench
