@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Private MTP computation increments actual MoE submission count but publishes
+no accepted draft tokens, latency or throughput. Collective resource plans now
+include dedicated draft flags/pinned tables and metadata. Twelve HOST wiring
+cases and sanitizers add no PP/TG measurement; previous GPU rates stay bound
+to their actual source checkpoints. [Compute scope](CUDA-MTP-FORWARD.md).
+
 CUDA bench plan `draft_head_rows` is the clipped original default ID count;
 `draft_metadata_bytes` is new owned catalogue allocation. Aggregate loading/
 staging/accounted budgets include reduced head, I64 map, gather scratch and

@@ -1,5 +1,13 @@
 # Provenance and dependency boundaries
 
+Private C17 collective MTP composition translates mtp.py/forward.py at frozen
+TensorFold17c73e189f5e6a5304cda7ea37f086f9c49b4788. Existing attributed CUDA
+operators/notices remain unchanged; no production Python runtime or CPU forward
+is added. Default draft experts retain decode/F32 slots and the original head
+branches. HOST wiring/lifetime/sanitizer controls qualify composition only;
+staging/warm/cut selection and CUDA acceptance remain open.
+[Source and qualification scope](../docs/CUDA-MTP-FORWARD.md).
+
 The default-draft C table derives from TensorFold qwen4_exp/cuda/draft_vocab.txt
 at 17c73e189f5e6a5304cda7ea37f086f9c49b4788, SHA256
 88d5b483a849ae9245b78b69f41f11cdfc8b5c024f0786c1c8196263857cc93e.

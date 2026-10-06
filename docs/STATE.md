@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+Private MTP compute borrows separate head caches/device positions and does not
+advance main or MTP host frontiers. Caller selection must preserve original
+absorb/draft/cut transitions. Cache growth retains the recorded MTP extent;
+policy observes it and reset clears both host frontiers. Pending failures keep
+State/cache/table loans through checked close. HOST wiring is not GPU State
+acceptance. [MTP compute contract](CUDA-MTP-FORWARD.md).
+
 The default reduced draft head/map are immutable loading loans. They publish
 no State, `mtp_len`, accepted token, RNG, prefix or speculative-cut frontier.
 Original MTP/warm/cut still require collective State integration and GPU checks.

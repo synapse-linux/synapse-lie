@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Shared collective Qwen executor
 
+The core now privately composes full original MTP compute over staged inputs,
+with independent head cache/table loans and F32 draft-MoE slots. AR/MTP HOST
+owner/wiring controls pass Debug and sanitizers. Production request selection
+is still AR; original staging/warm/cut and CUDA qualification remain open.
+[Current MTP composition](CUDA-MTP-FORWARD.md).
+
 The `lie/cuda_qwen_collective.h` options ABI2 connects the original shared
 buffer/GDN/State ownership to a C17 forward path. `synapse-lie-bench` selects
 it with `--gdn-flow collective`. Model execution and mutable State ownership

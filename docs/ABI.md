@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Private collective MTP compute/table helpers change no public options/status
+layout and advertise no executor MTP capability. Rebuild the changed core;
+its plan includes dedicated flags/pinned/table metadata. Compute borrows held
+weights/buffers on the same queue; partial submission failure poisons its owner.
+Original request/staging/acceptance selection remains open.
+[HOST-qualified composition, GPU pending](CUDA-MTP-FORWARD.md).
+
 Additive default-draft catalogue/view and pinned device-loan APIs leave existing
 public layouts/group IDs unchanged. The final MTP group now includes reduced
 head plus I64 map before MTPW. `lie_qwen_model_weights_draft` borrows the host

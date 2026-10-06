@@ -34,7 +34,7 @@ static lie_status observe(void *ctx,uint32_t slot,lie_cache_policy_view *out,lie
     /* Even after a partial resize, State.capacity/accounting remains the last
      * published extent, matching original exception accounting. Close owns
      * all partially allocated buffers; no failed state is reusable. */
-    *out=(lie_cache_policy_view){p->capacities[slot],p->options.capacity,p->positions[slot],0,total};
+    *out=(lie_cache_policy_view){p->capacities[slot],p->options.capacity,p->positions[slot],p->mtp_positions[slot],total};
     return LIE_OK;
 }
 static lie_status resize(void *ctx,uint32_t slot,uint32_t rows,lie_error *e) {

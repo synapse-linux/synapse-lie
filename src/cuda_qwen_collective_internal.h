@@ -26,6 +26,7 @@ typedef struct {
     lie_cuda_span flags[LIE_QCOL_FLAGS];
     lie_qwen_ple_pipeline_ticket io;
     uint32_t io_active,staged;
+    uint32_t mtp;
 } lie_qcol_batch;
 struct lie_cuda_qwen_collective {
     pthread_t owner;int device;
@@ -50,9 +51,11 @@ struct lie_cuda_qwen_collective {
     lie_cuda_completion_ticket completion_ticket;
     lie_cuda_span controls,pinned,temporary[6];
     uint32_t positions[LIE_QCOL_SLOTS],capacities[LIE_QCOL_SLOTS],pending_kept[LIE_QCOL_SLOTS];
+    uint32_t mtp_positions[LIE_QCOL_SLOTS];
     uint32_t next_positions[LIE_QCOL_SLOTS];
     uint64_t *ngram_ids;
     lie_qcol_batch batch[2];
+    lie_qcol_batch mtp;
     uint32_t layer,linear,embedded,head_rows[2],commit_queued;
     uint64_t rounds,mixed_layers,moe_launches;
     lie_pending_rows_ticket ticket;
@@ -66,6 +69,12 @@ struct lie_cuda_qwen_collective {
     lie_cuda_span attn_positions[LIE_QCOL_SLOTS];uint32_t attn_capacities[LIE_QCOL_SLOTS];
     lie_row_tables_args attn_tables;lie_row_tables_info attn_info;
     lie_cuda_span attn_ints,attn_ptrs,attn_caps;
+    lie_row_pointer_loan mtp_cache[LIE_QCOL_SLOTS][6];
+    lie_row_tables_segment mtp_segments[LIE_QCOL_SLOTS];
+    lie_cuda_span mtp_position_loans[LIE_QCOL_SLOTS];
+    uint32_t mtp_capacities[LIE_QCOL_SLOTS];
+    lie_row_tables_args mtp_tables;lie_row_tables_info mtp_info;
+    lie_cuda_span mtp_ints,mtp_ptrs,mtp_caps;
     lie_cuda_gdn_launch gdn_launch;lie_cuda_gdn_tree_launch gdn_io_launch;
     lie_cuda_expert_launch experts;
     lie_cuda_window_shift_launch shift;
@@ -79,6 +88,13 @@ lie_status lie_qcol_layer(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_finish(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_commit(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_tables(lie_cuda_qwen_collective *,lie_error *);
+/* Original mtp_compute on already staged IDs/streams/LAST and held flags.
+ * No allocation, wait, sampling or mtp_len update. Caller owns staging/table
+ * completion and advances mtp_positions only at the original caller frontier.
+ * Prepare dedicated decode tables outside capturable compute, retain them
+ * through checked completion/drain; do not repack in-flight HOST tables. */
+lie_status lie_qcol_mtp_tables(lie_cuda_qwen_collective *,lie_qcol_batch *,lie_error *);
+lie_status lie_qcol_mtp_compute(lie_cuda_qwen_collective *,lie_qcol_batch *,uint32_t last_only,uint32_t logits,lie_error *);
 lie_status lie_qcol_allocate(lie_cuda_qwen_collective *,uint64_t,lie_cuda_span *,lie_error *);
 lie_status lie_qcol_retire(lie_cuda_qwen_collective *,lie_cuda_span *,lie_error *);
 lie_status lie_qcol_owner(lie_cuda_qwen_collective *,uint32_t,lie_error *);

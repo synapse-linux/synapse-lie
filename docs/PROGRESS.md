@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Complete original MTP compute composed in shared C17 core — 2026-10-06
+
+The private core computation now follows the full original MTP input -> HC/
+attention -> HC/MoE -> finish/readout -> selected head sequence. Head-cache and
+position/table loans remain independent of AR. Draft experts retain original
+decode/F32 slots; prefill retains BF16 slots. Skip-head, full-head and selected
+last-row branches preserve original shapes/views and contiguous reduced logits.
+Compute adds no allocation/wait/event/worker or State acceptance. Partial
+submission failures poison the owner and retain loans until checked close.
+Planning includes draft flags and dedicated table/pinned metadata; cache growth/
+policy/reset preserve the MTP frontier. AR finish uses the shared helper.
+
+Two focused final-source CTests pass Debug and ASan/UBSan/LeakSanitizer: existing
+AR owner controls and twelve MTP BF16/KV8 draft/prefill/projection combinations,
+plus pre-submit refusal and partial failure retirement. Commands exit0; actual
+C17 submission/contracts run against inert numerical endpoints. No CPU model
+forward, remote build, GPU arithmetic or new rate is qualified. Production
+request selection is still AR. Original staging/absorption/warmup/cut, chained
+draft sampling/acceptance and GPU State/logit/SDK checks remain, followed by
+prefix/pressure and matched repeated performance. [Contract and receipt](CUDA-MTP-FORWARD.md).
+
 ## Exact original default draft head loaded in C17 — 2026-10-06
 
 The next original MTP dependency is now present: the exact 79,591 default IDs,

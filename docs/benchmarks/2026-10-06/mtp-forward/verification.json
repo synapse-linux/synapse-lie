@@ -1,0 +1,153 @@
+{
+  "artifact_files": 113,
+  "branch": "feature/dgx-spark",
+  "commands": {
+    "debug-build": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-dev-r1",
+          "--target",
+          "test-qwen-collective",
+          "test-cuda-collective-client-compile",
+          "-j2"
+        ],
+        "environment": {},
+        "started": "2026-10-06T18:50:10.653912+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "18bf8a1f9f42eddfd821697f521e671e7e9cb21c05e1fe691cd414fa7dbd62c9"
+    },
+    "debug-configure": {
+      "command": {
+        "argv": [
+          "cmake",
+          "-S",
+          ".",
+          "-B",
+          "build/collective-dev-r1"
+        ],
+        "environment": {},
+        "started": "2026-10-06T18:49:49.242647+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "fbcff6fa3eaaac3122eb334c07f75e27d3f2a31d02f2ed4b4f805e264e550511"
+    },
+    "debug-test": {
+      "command": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/collective-dev-r1",
+          "--output-on-failure",
+          "-R",
+          "^qwen-collective-(owner|mtp-forward)-cpu$"
+        ],
+        "environment": {},
+        "started": "2026-10-06T18:50:26.461898+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "04e3d68eb4d4b39ca9d212499af5ab4b387f8fc9d2a89af8335a9904f7b3efa7"
+    },
+    "preserve": {
+      "command": {
+        "argv": [
+          "python3",
+          "-B",
+          "evidence/collective-mtp-forward-dev-r1/preserve.py"
+        ],
+        "environment": {},
+        "started": "2026-10-06T18:57:47.049697+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "aa9de330b810239f691355230a0632a1a07cc3ae43ee1d14fd17e99f20cd8201"
+    },
+    "san-build": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-san-r1",
+          "--target",
+          "test-qwen-collective",
+          "-j2"
+        ],
+        "environment": {},
+        "started": "2026-10-06T18:51:17.924866+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "deb823cf598025a7cc473277f997b32b6f13f4a0e129f664b9e6f0d5df9a0fba"
+    },
+    "san-configure": {
+      "command": {
+        "argv": [
+          "cmake",
+          "-S",
+          ".",
+          "-B",
+          "build/collective-san-r1"
+        ],
+        "environment": {},
+        "started": "2026-10-06T18:50:26.459911+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "d1705113b4398d8ccb43acbd1e7d6cc97bc0da1313227caf29033615dfac5294"
+    },
+    "san-test": {
+      "command": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/collective-san-r1",
+          "--output-on-failure",
+          "-R",
+          "^qwen-collective-(owner|mtp-forward)-cpu$"
+        ],
+        "environment": {
+          "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+          "UBSAN_OPTIONS": "halt_on_error=1"
+        },
+        "started": "2026-10-06T18:52:15.320196+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "67673cb1783c4222493b62a103855f9e4fe2428b267e0f813b8d550c5183680b"
+    }
+  },
+  "evidence": "evidence/collective-mtp-forward-dev-r1",
+  "manifest_sha256": "a08451bac6b4f278c852f8829ac2f7f37fed5e5a7b64091e4267f1e509a976fe",
+  "preserved_binary_control": {
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/collective-mtp-forward-dev-r1/artifacts/dev/test-qwen-collective",
+      "--mtp"
+    ],
+    "exit": 0,
+    "stdout": "Complete MTP compute wiring: twelve BF16/KV8 draft/prefill/all/last/skip-head cases, F32 expert slots and failure retirement PASS (HOST ONLY)\n"
+  },
+  "qualification": {
+    "asan_ubsan_lsan_tests": 2,
+    "complete_private_c17_compute_composition": true,
+    "cpu_model_forward": false,
+    "debug_tests": 2,
+    "draft_sampling_acceptance": false,
+    "full_algorithm_parity": false,
+    "gpu_arithmetic": false,
+    "mtp_metadata_cases": 12,
+    "original_staging_absorption_warm_cut": false,
+    "performance_parity": false,
+    "production_request_selection": "AR",
+    "real_model_load": false,
+    "remote_cuda_build": false
+  },
+  "remaining": [
+    "original staging-event ownership, absorption, synthetic warmup/cut and core selection",
+    "chained draft sampling/acceptance and mtp_len caller transitions",
+    "fresh source-bound CUDA SDK and equal-input arithmetic/State/logit/fault checks",
+    "remembered-prefix snapshot/restore and pending-stream pressure integration",
+    "stochastic/mixed/long-context/branch acceptance and matched repeated performance"
+  ],
+  "schema": "synapse-lie.cuda-mtp-forward-host.v1",
+  "source_files": 105,
+  "source_parent": "591788277cb83b9610e76c10085f2a5c2ee46a82",
+  "upstream_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788"
+}

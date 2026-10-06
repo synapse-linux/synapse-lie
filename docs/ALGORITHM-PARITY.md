@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+The complete original MTP compute sequence now has private shared-core C17
+composition, with independent head cache/positions and original F32 draft-MoE
+slots, final mixer and last/all/skipped head branches. Actual AR/MTP HOST
+wiring/owner/sanitizer controls pass. Original staging/absorption/warmup/cut and
+request selection are not yet connected; CUDA arithmetic/State/logit and full
+algorithm/performance acceptance remain open. [Current scope](CUDA-MTP-FORWARD.md).
+
 The original default reduced draft head now binds/loads in C17 using precisely
 the pinned 79,591-ID set clipped to full vocab, original affine4 plane bytes,
 fragment padding and I64 mapping. Focused source-bound HOST byte/lifetime and

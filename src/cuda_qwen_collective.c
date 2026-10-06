@@ -13,6 +13,11 @@ static uint64_t flag_bytes(const lie_cuda_qwen_buffers_layout *b) {return aligne
 static uint64_t table_bytes(const lie_cuda_qwen_slots_layout *s) {
     return aligned((uint64_t)(s->gdn.core.max_rows*2+s->options.slots*3)*4)+aligned((uint64_t)s->state.attention_layers*6*s->options.slots*8);
 }
+static uint64_t mtp_table_bytes(const lie_cuda_qwen_slots_layout *s) {
+    if(!s->state.has_mtp)return 0;
+    uint64_t rows=s->buffers.roles[LIE_QWB_DRAFT].options.rows,slots=s->options.slots;
+    return aligned((rows*2+slots*3)*4)+aligned(slots*6*8);
+}
 lie_status lie_cuda_qwen_collective_plan(const lie_qwen_model_weights *host,const lie_cuda_qwen_collective_options *o,lie_cuda_qwen_collective_sizes *out,lie_error *e) {
     const lie_qwen_mlx_config *c=lie_qwen_model_weights_config(host);
     if(!c || !o || !out || o->abi_version!=LIE_CUDA_QWEN_COLLECTIVE_ABI || o->struct_bytes!=sizeof(*o) || !o->slots || o->slots>LIE_QCOL_SLOTS ||
@@ -22,6 +27,8 @@ lie_status lie_cuda_qwen_collective_plan(const lie_qwen_model_weights *host,cons
     lie_cuda_qwen_slots_options so={1,sizeof(so),o->slots,o->depth,o->prefill_rows,o->capacity,o->kv_bits,1,UINT64_MAX,UINT64_MAX,UINT64_MAX};
     lie_cuda_qwen_collective_sizes z={0};TRY(lie_cuda_qwen_slots_plan(c,&so,&z.slots,e));
     uint64_t tables=table_bytes(&z.slots),control=LIE_QCOL_FLAGS*(flag_bytes(&z.slots.buffers.roles[LIE_QWB_DECODE])+flag_bytes(&z.slots.buffers.roles[LIE_QWB_PREFILL]));
+    tables+=mtp_table_bytes(&z.slots);
+    if(z.slots.state.has_mtp)control+=LIE_QCOL_FLAGS*flag_bytes(&z.slots.buffers.roles[LIE_QWB_DRAFT]);
     z.temporary_bytes=(uint64_t)o->prefill_rows*((uint64_t)c->key_heads*128*8+(uint64_t)c->value_heads*128*4+(uint64_t)c->value_heads*8);
     uint64_t prep=lie_cuda_hc_upmix_scratch_bytes();if(lie_cuda_hc_write_norm_scratch_bytes()>prep)prep=lie_cuda_hc_write_norm_scratch_bytes();
     if(z.temporary_bytes<prep)z.temporary_bytes=prep;
@@ -78,10 +85,13 @@ lie_status lie_cuda_qwen_collective_create_with_memory(lie_cuda_qwen_weights *we
     TRY(lie_qwen_ple_pipeline_pin(pipeline,host,io,max_rows,e));p->pipeline_pinned=1;
     lie_cuda_qwen_slots_options so=sizes.slots.options;TRY(lie_cuda_qwen_slots_create(p->c,&so,memory,&p->slots,e));TRY(lie_cuda_qwen_slots_hold(p->slots,&p->view,e));p->slots_held=1;
     p->batch[0].b=p->view.buffers[LIE_QWB_DECODE];p->batch[1].b=p->view.buffers[LIE_QWB_PREFILL];
+    if(sizes.slots.state.has_mtp) {p->mtp.b=p->view.buffers[LIE_QWB_DRAFT];p->mtp.mtp=1;}
     uint64_t bytes=0;for(unsigned i=0;i<2;++i)bytes+=LIE_QCOL_FLAGS*flag_bytes(p->batch[i].b.layout);
+    if(sizes.slots.state.has_mtp)bytes+=LIE_QCOL_FLAGS*flag_bytes(p->mtp.b.layout);
     TRY(lie_qcol_allocate(p,bytes,&p->controls,e));uint64_t at=0;
     for(unsigned i=0;i<2;++i)for(unsigned f=0;f<LIE_QCOL_FLAGS;++f) {uint64_t n=flag_bytes(p->batch[i].b.layout);p->batch[i].flags[f]=lie_qcol_slice(p->controls,at,n);at+=n;}
-    bytes=128+table_bytes(&sizes.slots);void *v=NULL;cudaError_t ce=cudaMallocHost(&v,(size_t)bytes);p->pinned=(lie_cuda_span){v,v?bytes:0};TRY(result(ce,e));
+    if(sizes.slots.state.has_mtp)for(unsigned f=0;f<LIE_QCOL_FLAGS;++f) {uint64_t n=flag_bytes(p->mtp.b.layout);p->mtp.flags[f]=lie_qcol_slice(p->controls,at,n);at+=n;}
+    bytes=128+table_bytes(&sizes.slots)+mtp_table_bytes(&sizes.slots);void *v=NULL;cudaError_t ce=cudaMallocHost(&v,(size_t)bytes);p->pinned=(lie_cuda_span){v,v?bytes:0};TRY(result(ce,e));
     p->ngram_ids=calloc((size_t)max_rows*p->c->ngram_heads*2,sizeof(uint64_t));if(!p->ngram_ids)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate collective n-gram indices");
     lie_wake_options wake={10,SIZE_MAX};TRY(lie_cuda_completion_create(p->stream,&wake,&p->completion,e));
     for(uint32_t i=0;i<o->slots;++i) {
@@ -96,7 +106,7 @@ lie_status lie_qcol_cache_resize(lie_cuda_qwen_collective *p,uint32_t slot,uint3
     lie_qwen_owned_slot *st=p->slots->states+slot;
     TRY(lie_cache_storage_resize(st->base,need,p->positions[slot],e));uint32_t done=0;while(!done)TRY(lie_cache_storage_step(st->base,&done,e));
     lie_cache_storage_status status;TRY(lie_cache_storage_snapshot(st->base,&status,e));
-    if(st->head) {TRY(lie_cache_storage_resize(st->head,status.positions,0,e));done=0;while(!done)TRY(lie_cache_storage_step(st->head,&done,e));}
+    if(st->head) {TRY(lie_cache_storage_resize(st->head,status.positions,p->mtp_positions[slot],e));done=0;while(!done)TRY(lie_cache_storage_step(st->head,&done,e));}
     for(uint32_t li=0;li<p->view.layout->state.attention_layers;++li)for(unsigned f=0;f<6;++f) {
         lie_cache_buffer v;TRY(lie_cache_storage_borrow(st->base,li,f,&v,e));p->slots->views[slot].cache[li][f]=(lie_cuda_span){v.data,v.bytes};}
     if(st->head)for(unsigned f=0;f<6;++f) {lie_cache_buffer v;TRY(lie_cache_storage_borrow(st->head,0,f,&v,e));p->slots->views[slot].head_cache[f]=(lie_cuda_span){v.data,v.bytes};}
@@ -128,6 +138,39 @@ lie_status lie_qcol_tables(lie_cuda_qwen_collective *p,lie_error *e) {
     TRY(result(cudaMemcpyAsync(p->attn_ints.data,ints.data,(size_t)ints.bytes,cudaMemcpyHostToDevice,p->stream),e));
     TRY(result(cudaMemcpyAsync(p->attn_ptrs.data,ptrs.data,(size_t)ptrs.bytes,cudaMemcpyHostToDevice,p->stream),e));
     return result(cudaMemcpyAsync(p->attn_caps.data,caps,(size_t)b->count*4,cudaMemcpyHostToDevice,p->stream),e);
+}
+lie_status lie_qcol_mtp_tables(lie_cuda_qwen_collective *p,lie_qcol_batch *b,lie_error *e) {
+    TRY(lie_qcol_owner(p,0,e));
+    if(!b || !b->mtp || !b->b.layout || b->b.layout->options.prefill || !b->rows || !b->count || b->count>p->options.slots ||
+       b->rows>b->b.layout->options.rows || !p->sizes.slots.state.has_mtp || p->mtp_ints.data || p->mtp_ptrs.data || p->mtp_caps.data)
+        return fail(e,LIE_INVALID,"Invalid or still borrowed MTP decode tables");
+    uint32_t rows=0,seen=0;
+    for(uint32_t i=0;i<b->count;++i) {
+        lie_qcol_segment s=b->segments[i];
+        if(s.slot>=p->options.slots || !s.rows || s.at!=rows || s.rows>b->rows-rows || (seen&(1u<<s.slot)) ||
+           p->mtp_positions[s.slot]>p->capacities[s.slot] || s.rows>p->capacities[s.slot]-p->mtp_positions[s.slot])
+            return fail(e,LIE_INVALID,"MTP segments exceed their independent cache capacity");
+        rows+=s.rows;seen|=1u<<s.slot;
+    }
+    if(rows!=b->rows)return fail(e,LIE_INVALID,"MTP rows differ from staged segments");
+    for(uint32_t i=0;i<b->count;++i) {
+        lie_qcol_segment s=b->segments[i];const lie_cuda_qwen_slot_view *st=p->view.states+s.slot;
+        for(unsigned f=0;f<6;++f) {lie_cuda_span v=st->head_cache[f];if(!p->options.kv_bits && (f==2 || f==3))v=(lie_cuda_span){0};p->mtp_cache[i][f]=(lie_row_pointer_loan){(uint64_t)(uintptr_t)v.data,v.bytes};}
+        p->mtp_segments[i]=(lie_row_tables_segment){p->mtp_positions[s.slot],s.rows,{p->mtp_cache[i],6*sizeof(lie_row_pointer_loan)},{0}};
+        p->mtp_position_loans[i]=st->mtp_pos;p->mtp_capacities[i]=p->capacities[s.slot];
+    }
+    p->mtp_tables=(lie_row_tables_args){1,sizeof(p->mtp_tables),b->count,1,6,0,16,{p->mtp_segments,(uint64_t)b->count*sizeof(lie_row_tables_segment)}};
+    TRY(lie_row_tables_layout(&p->mtp_tables,&p->mtp_info,e));
+    uint64_t at=128+table_bytes(&p->sizes.slots),ptr_at=at+aligned(p->mtp_info.i32_bytes+(uint64_t)b->count*4);
+    lie_row_tables_span ints={(char*)p->pinned.data+at,p->mtp_info.i32_bytes},ptrs={(char*)p->pinned.data+ptr_at,p->mtp_info.i64_bytes};
+    if(at>p->pinned.bytes || ints.bytes>p->pinned.bytes-at || ptr_at>p->pinned.bytes || ptrs.bytes>p->pinned.bytes-ptr_at)
+        return fail(e,LIE_INVALID,"MTP pinned table accounting differs from admitted plan");
+    TRY(lie_row_tables_pack(&p->mtp_tables,ints,ptrs,(lie_row_tables_span){0},&p->mtp_info,e));
+    TRY(lie_qcol_allocate(p,ints.bytes,&p->mtp_ints,e));TRY(lie_qcol_allocate(p,ptrs.bytes,&p->mtp_ptrs,e));TRY(lie_qcol_allocate(p,(uint64_t)b->count*4,&p->mtp_caps,e));
+    void *caps=(char*)ints.data+ints.bytes;memcpy(caps,p->mtp_capacities,(size_t)b->count*4);
+    TRY(result(cudaMemcpyAsync(p->mtp_ints.data,ints.data,(size_t)ints.bytes,cudaMemcpyHostToDevice,p->stream),e));
+    TRY(result(cudaMemcpyAsync(p->mtp_ptrs.data,ptrs.data,(size_t)ptrs.bytes,cudaMemcpyHostToDevice,p->stream),e));
+    return result(cudaMemcpyAsync(p->mtp_caps.data,caps,(size_t)b->count*4,cudaMemcpyHostToDevice,p->stream),e);
 }
 static lie_status gather(lie_cuda_qwen_collective *p,lie_qcol_batch *b,lie_error *e) {
     if(!p->c->ple_count || !b->rows)return LIE_OK;
@@ -300,7 +343,7 @@ lie_status lie_qcol_state_reset(lie_cuda_qwen_collective *p,uint32_t slot,lie_er
     lie_cuda_qwen_slot_view *v=p->slots->views+slot;lie_cuda_span zero[]={v->pos,v->rope_delta,v->conv,v->rec,v->ple_tail,v->mtp_pos};
     for(unsigned j=0;j<6;++j)if(zero[j].bytes)TRY(result(cudaMemsetAsync(zero[j].data,0,(size_t)zero[j].bytes,p->stream),e));
     memset(p->slots->states[slot].cur,0,sizeof(p->slots->states[slot].cur));for(uint32_t j=0;j<p->view.layout->state.history_rows;++j)p->slots->states[slot].history[j]=p->c->ple_eos;
-    p->positions[slot]=p->pending_kept[slot]=0;
+    p->positions[slot]=p->pending_kept[slot]=p->mtp_positions[slot]=0;
     return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_reset(lie_cuda_qwen_collective *p,uint32_t slot,lie_error *e) {
@@ -331,6 +374,7 @@ lie_status lie_cuda_qwen_collective_close(lie_cuda_qwen_collective **out,lie_err
         p->cycle_active=0;}
     for(unsigned j=0;j<6;++j)TRY(lie_qcol_retire(p,p->temporary+j,e));
     TRY(lie_qcol_retire(p,&p->attn_ints,e));TRY(lie_qcol_retire(p,&p->attn_ptrs,e));TRY(lie_qcol_retire(p,&p->attn_caps,e));TRY(lie_qcol_retire(p,&p->controls,e));
+    TRY(lie_qcol_retire(p,&p->mtp_ints,e));TRY(lie_qcol_retire(p,&p->mtp_ptrs,e));TRY(lie_qcol_retire(p,&p->mtp_caps,e));
     if(p->pinned.data) {TRY(result(cudaFreeHost(p->pinned.data),e));p->pinned=(lie_cuda_span){0};}
     if(p->slots_held) {TRY(lie_cuda_qwen_slots_release(p->slots,e));p->slots_held=0;}TRY(lie_cuda_qwen_slots_close(&p->slots,e));
     if(p->pipeline_pinned) {TRY(lie_qwen_ple_pipeline_unpin(p->pipeline,e));p->pipeline_pinned=0;}

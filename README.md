@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The shared C17 core now composes the complete original MTP compute path,
+including independent attention/cache, draft F32 expert slots, final mixer
+and last/all/skipped head branches. Focused AR/MTP HOST controls pass Debug
+and sanitizers. Original staging/warm/cut and request selection are not yet
+connected; CUDA arithmetic and whole-path acceptance remain open.
+[Compute composition and scope](docs/CUDA-MTP-FORWARD.md).
+
 The original default MTP draft head now binds/loads in C17: the exact 79,591-ID
 set, clipped to the model vocabulary, selects unchanged affine4 lm_head rows
 and preserves the I64 mapping. Loading budgets include head/map/gather scratch
