@@ -1,5 +1,13 @@
 # Experimental transitional execution ABI 2
 
+The original-profile graph now selects the additive actual-cache prefill entry
+without changing public ABI/layouts. Short prompts retain explicit tile control,
+compact partial prefixes and empty scores under the fixed QSA threshold; arena
+admission keeps the maximum of legacy/original layouts.27 focused HOST
+executions pass78 graph cases and28 failure boundaries per configuration.
+Current state still uses final fixed extent; new CUDA/model execution remains
+unqualified. [Selection scope](CACHE-STORAGE.md#original-profile-model-graph-selection).
+
 Additive scalar attention `*_storage` entries and prefill block/deferred-layer
 entries take actual cache capacity separately from the existing fixed
 `args.capacity`. Existing public structures and entries remain unchanged.

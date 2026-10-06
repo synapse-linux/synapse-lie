@@ -1,5 +1,31 @@
 # Isolated OpenAI reactive API increment
 
+## Original-profile graph selects storage prefill in C17 — 2026-10-06
+
+The real C17 graph now selects the storage-bound prefill layer for original
+prompt mode; decode keeps its existing multi entry and legacy mode keeps its
+entry. Short prompts also bind tile control, compact partials and empty scores
+under the fixed QSA threshold. Input/projection/HC/MoE/pending metadata remain
+connected. Arena planning retains the maximum of original and legacy layouts,
+so this is no whole shared-buffer/allocation parity claim. No wait, upload or
+worker is added to prefill begin/step; actual state still allocates final cache.
+
+Nine focused suites pass in GCC Debug, Clang Release and ASan/UBSan/LSan:
+27 executions. Each configuration passes 78 selected prefill graph geometries
+(BF16/KV8, rows 1/17/33/257/513, short extent128 plus8192/256K/1M, reserve0/7/16)
+and 28 acquisition/consumer/seal failures with checked owned retirement.
+Retained 144 multi-graph cases, block/layer controls and cache-loan/pending
+lifetimes pass. These are real C17 graph/contracts with fake resident weights/
+cache/runtime, not numerical model inference. R1's hard-coded count114 was
+incorrect; final R2 uses the actual78 counter and preserves earlier records.
+
+Receipt8f476e3e6201defdc430f5d5178f5311b4f32417e02bdb3ea3a252a664b62986
+binds97 direct files,48 artifacts/build records,11 final raw records and18
+preparatory records. New CUDA dispatch is uncompiled; actual model state/growth,
+sealed capacities, allocator/memory gate/shared buffers/transfers/batching and
+fresh model/matched timing gates remain. No remote/GPU action or reservation
+occurs. [Current selection scope](CACHE-STORAGE.md#original-profile-model-graph-selection).
+
 ## Original text prefill storage flow HOST-qualified — 2026-10-06
 
 Actual cache extents now reach an additive C17 prefill block and deferred

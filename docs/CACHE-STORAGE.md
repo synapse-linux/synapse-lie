@@ -1,6 +1,44 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Reactive cache byte-storage ownership
 
+## Original-profile model graph selection
+
+The real C17 model graph now selects
+`lie_cuda_attn_layer_deferred_prefill_storage_enqueue` in original prompt mode.
+Its builder binds tile control for short prompts too, allocates compact partial
+prefixes and leaves scores empty when fixed capacity is at most2048. Decode
+retains the existing multi entry; legacy execution retains its existing entry.
+No prefill table upload, wait or worker is added. The graph/state physical
+capacity agreement is still fixed: current state allocates its final admitted
+extent. Dynamic allocation/growth is not selected by this change.
+
+Arena planning takes the maximum across original and legacy layouts. Reserved
+slack is not shared-buffer/allocation parity or a measured memory saving.
+Incoming pending branches remain immutable and the graph supplies a distinct
+local pending HOST output. Publication follows successful layer submission;
+all resident loans remain held through completion or checked failed draining.
+
+Nine focused suites pass in Debug GCC, Release Clang and ASan/UBSan/LSan,
+27 executions. Per configuration,78 selected prefill graph cases cover BF16/
+KV8, short logical128/reserve7 and logical8192/262144/1048576 with reserve0/7/16,
+rows1/17/33/257/513 and end-of-capacity positions.28 acquisition/consumer/seal
+failures retain owned resources until checked retirement.144 retained multi
+graph cases and existing projection/layer/session/row-table/block-lifetime
+controls pass. Resident weights/cache/runtime are synthetic; no numerical
+CPU/GPU model forward or actual1M context/fit qualification occurs.
+
+Final records are `evidence/qwen-prefill-graph-host-r2` and
+`evidence/qwen-prefill-graph-san-r2`; offline assembly is
+`evidence/qwen-prefill-graph-receipt-r1/assemble.py`. The
+[source/artifact-bound receipt](benchmarks/2026-10-06/read-ahead/qwen-prefill-graph-host-qualified.json)
+has SHA256 `8f476e3e6201defdc430f5d5178f5311b4f32417e02bdb3ea3a252a664b62986`.
+It binds97 direct pre/post-hashed files,48 artifacts/build records,11 final raw
+records and18 preparations. R1 passed but printed an incorrect hard-coded114
+count; R2 counts the actual78 cases. All prior records remain immutable.
+The predecessor prefill receipt below remains bound to its own checkpoint.
+New CUDA compilation/operator faults and selected full-model checks require
+fresh leased `.158` admission. Whole algorithm and matched timing remain open.
+
 ## Text prefill with actual cache extents
 
 Additive C17 text prefill block/deferred-layer entries take actual cache

@@ -1,5 +1,16 @@
 # DS4 / synapse-lie coordination
 
+## Original prefill graph selection HOST checkpoint — 2026-10-06
+
+Only feature/dgx-spark source, persistent local HOST builds/evidence and docs
+change.27 focused CTest executions pass78 selected original-profile prefill
+graph cases and28 failures per configuration, with leak detection enabled.
+This uses real C17 graph/contracts and fake resident runtime/cache/weights.
+New numerical CUDA source/model execution is unqualified; no remote/GPU action,
+lease/reservation, model hash/conversion, service, tuning, publication or
+.157/.161/DS4/MTP/vision action occurs. Dedicated `.158` SDK/operator/model
+qualification still needs fresh admission. [Receipt](CACHE-STORAGE.md#original-profile-model-graph-selection).
+
 ## Text prefill storage HOST checkpoint — 2026-10-06
 
 Only feature/dgx-spark source, persistent local HOST builds/evidence and docs

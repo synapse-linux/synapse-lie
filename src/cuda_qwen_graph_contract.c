@@ -124,14 +124,15 @@ static lie_status attention(lie_qwen_graph_build *b,uint32_t layer,const lie_cud
     /* Original prompt windows reuse 256 rows. Original multi decode instead
      * keeps one full-cohort Scratch(R), including all row/sparse views. */
     uint32_t tile=b->multi?b->rows:b->rows>256?256:b->rows;
+    int prefill_storage=b->original && b->mode;
     lie_cuda_span position=a->prep.position;
-    if(tile<b->rows) { a->tile_rows=tile;a->tile_control=take(b,8);position=(lie_cuda_span){a->tile_control.data,4}; }
+    if(tile<b->rows || prefill_storage) { a->tile_rows=tile;a->tile_control=take(b,8);position=(lie_cuda_span){a->tile_control.data,4}; }
     a->index=(lie_cuda_qsa_score_args){.abi_version=1,.struct_bytes=sizeof(a->index),.rows=tile,.capacity=b->capacity,.context=b->context,.budget=c->index_budget,.epsilon=(float)c->rms_epsilon,.stream=b->stream,
         .position=position,.keys=a->prep.index_keys,.queries=a->prep.iq,.inv_freq=a->prep.inv_freq};
     lie_cuda_qsa_score_sizes q;TRY(lie_cuda_qsa_score_layout(&a->index,&q,e));
     if(b->state.layers)a->index.pooled=b->state.layers[layer].pooled;
     if(w)a->index.scale=sub(w->branch.parameters,h->attention_layout.ik_offset,q.scale);
-    a->index.scores=take(b,q.scores);a->index.pool_status=take(b,q.pool_status);a->index.row_status=take(b,q.row_status);
+    a->index.scores=take(b,prefill_storage && b->capacity<=2048?0:q.scores);a->index.pool_status=take(b,q.pool_status);a->index.row_status=take(b,q.row_status);
     a->selection=(lie_cuda_qsa_select_args){.abi_version=1,.struct_bytes=sizeof(a->selection),.rows=tile,.capacity=b->capacity,.context=b->context,.budget=c->index_budget,.ratio=c->index_ratio,.stream=b->stream,.position=position,.scores=a->index.scores};
     lie_cuda_qsa_select_sizes ss;TRY(lie_cuda_qsa_select_layout(&a->selection,&ss,e));
 #define S(name) a->selection.name=take(b,ss.name)
@@ -139,7 +140,8 @@ static lie_status attention(lie_qwen_graph_build *b,uint32_t layer,const lie_cud
 #undef S
     a->attention=(lie_cuda_attention_args){.abi_version=1,.struct_bytes=sizeof(a->attention),.rows=tile,.capacity=b->capacity,.context=b->context,.bits=b->bits,.stream=b->stream,
         .position=position,.q=a->prep.q,.k=a->prep.k,.v=a->prep.v,.k_scales=a->prep.k_scales,.v_scales=a->prep.v_scales,.ids=a->selection.ids,.counts=a->selection.counts,.sparse=a->selection.sparse,.prep_status=a->prep.status,.selection_status=a->selection.status};
-    lie_cuda_attention_sizes t;TRY(lie_cuda_attention_layout(&a->attention,&t,e));
+    lie_cuda_attention_sizes t;
+    TRY(prefill_storage?lie_cuda_attention_storage_layout(&a->attention,b->capacity,&t,e):lie_cuda_attention_layout(&a->attention,&t,e));
 #define A(name) a->attention.name=take(b,t.name)
     A(partial_o);A(partial_m);A(partial_l);A(plan_status);A(chunk_status);A(status);
     a->attention.out=take(b,(uint64_t)b->rows*6144*2);
@@ -193,11 +195,13 @@ static lie_status plan(const lie_qwen_model_weights *host,const lie_cuda_qwen_gr
     lie_cuda_qwen_state_options so={o->capacity,o->max_rows,o->kv_bits,0,0,0};lie_cuda_qwen_state_sizes sz;
     TRY(lie_cuda_qwen_state_plan_reserved(c,&so,reserve,&sz,e));lie_cuda_qwen_graph_sizes z={0};
     lie_cache_extent extent;TRY(lie_cache_extent_plan(o->capacity,reserve,0,4,&extent,e));
-    for(unsigned mode=0;mode<2;++mode) {
+    /* Both selected original and legacy entries borrow this arena. Keep the
+     * maximum plan across their different prefill scratch layouts. */
+    for(unsigned original=0;original<2;++original)for(unsigned mode=0;mode<2;++mode) {
         /* Account the original decode slices too. The legacy linear layout
          * conservatively includes scratch borrowed from cycle state at run
          * time, so both constructors fit this preallocated graph arena. */
-        lie_qwen_graph_build b={.host=host,.c=c,.rows=o->max_rows,.mode=mode,.capacity=extent.physical_positions,.context=o->capacity,.bits=o->kv_bits,.original=1,.multi=multi && !mode,.arena={.capacity=SIZE_MAX}};
+        lie_qwen_graph_build b={.host=host,.c=c,.rows=o->max_rows,.mode=mode,.capacity=extent.physical_positions,.context=o->capacity,.bits=o->kv_bits,.original=original,.multi=multi && !mode,.arena={.capacity=SIZE_MAX}};
         for(unsigned i=0;i<c->layers;++i) {
             b.arena.used=0;
             if(c->layer_types[i]==LIE_QWEN_LINEAR) { lie_cuda_linear_layer_args a;TRY(lie_qwen_graph_linear(&b,i,NULL,&a,e)); }

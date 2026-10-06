@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Mapped PLE and physical cache reserve: selected model qualification
 
+The current C17 original-profile graph additionally selects the actual-cache
+prefill entry and passes27 focused HOST executions,78 graph cases and28
+failure boundaries per configuration. New numerical CUDA dispatch is uncompiled;
+this selection has not run in a fresh GPU model campaign. The mapped-PLE/reserve
+SDK/model records below remain immutable evidence for their recorded source
+checkpoint, not qualification of the new prefill code. Actual state still
+allocates final cache extent and whole allocator/buffer/transfer/batch/timing
+gates remain. [Current graph selection](CACHE-STORAGE.md#original-profile-model-graph-selection).
+
 The current original-cycle path shares the C17 keyed-future owner, mapped
 per-file duplicate-preserving row gather and lazy gather pool. State, graph,
 session and execution use the same logical/physical cache extent contract:

@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+The original-profile C17 model graph now selects the storage-bound prefill
+entry.27 focused HOST executions pass78 graph cases and28 failure boundaries
+per configuration, including short prompts. No wait/upload/worker is added.
+Arena admission remains a conservative maximum across original/legacy layouts;
+actual state still allocates its final extent. This is HOST graph selection,
+not new CUDA/model numerical or performance qualification. Fresh leased SDK/
+operator/model acceptance and dynamic allocator/memory-gate/shared-buffer/
+transfer/batching/matched timing gates remain. [Receipt](CACHE-STORAGE.md#original-profile-model-graph-selection).
+
 Actual-cache text prefill block/deferred-layer composition now follows
 unchanged-original input projection/prep, whole-piece pooling, 256-row windows,
 gate/output projection and deferred HC/MoE order. Original fixed score stride,

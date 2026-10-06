@@ -250,6 +250,7 @@ lie_status lie_cuda_qwen_graph_step(lie_cuda_qwen_graph *g,const void *host,size
             }
             int fused=!g->multi_active && g->write_norm.passed && lie_cuda_hc_write_norm_prompt_eligible(&a.attention_hc);
             r=g->multi_active?lie_cuda_attn_layer_deferred_multi_enqueue(&a,&g->tables.bindings[g->layer],incoming,profiles,0,b.upstream,&pending,e):
+                g->original && g->mode?lie_cuda_attn_layer_deferred_prefill_storage_enqueue(&a,g->cache_capacity,incoming,profiles,(uint32_t)fused,b.upstream,&pending,e):
                 lie_cuda_attn_layer_deferred_enqueue(&a,incoming,profiles,(uint32_t)fused,b.upstream,&pending,e);
             if(r==LIE_OK && fused)g->write_norm_submissions+=2;
         }

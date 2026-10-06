@@ -16,7 +16,7 @@ static int device,check_rejection=1;static unsigned pins,allocations,calls,fail_
 static const lie_qwen_model_weights *catalogue;
 static int preparation_fixture,flow_config_fixture;static unsigned private_streams,prepare_calls,readouts,boundary_flushes,finish_copies;
 static lie_qwen_mlx_config flow_config;
-static int multi_fixture,multi_decode;static unsigned multi_layers,table_uploads,table_completions,table_queued,sync_calls;
+static int multi_fixture,multi_decode;static unsigned multi_layers,prefill_layers,table_uploads,table_completions,table_queued,sync_calls;
 static void *host_pin;static size_t host_pin_bytes;
 static struct { void *dst;const void *src;size_t bytes;unsigned char saved[8192]; } table_copy[2];
 static lie_cuda_attn_multi_binding table_bindings[2];
@@ -136,9 +136,8 @@ const lie_cuda_qwen_ple_weights *lie_cuda_qwen_weights_ple(const lie_cuda_qwen_w
 lie_status lie_cuda_gdn_prepare(lie_cuda_gdn_launch *p,lie_error *e) { (void)e;if(fault())return LIE_BACKEND_FAILED;*p=(lie_cuda_gdn_launch){1,sizeof(*p),48,0};return LIE_OK; }
 lie_status lie_cuda_experts_prepare(lie_cuda_expert_launch *p,lie_error *e) { (void)e;if(fault())return LIE_BACKEND_FAILED;*p=(lie_cuda_expert_launch){1,sizeof(*p),128,128,0};return LIE_OK; }
 lie_status lie_cuda_qwen_state_snapshot(lie_cuda_qwen_state *s,lie_cuda_qwen_state_status *out,lie_error *e) { (void)e;assert(s==&state);*out=s->status;return LIE_OK; }
-/* These legacy graph fixtures never select original-cycle inference. Actual
- * cycle lifetimes have their separate state/cycle fixture; no silent fallback
- * is allowed in a selected original model gate. */
+/* Legacy cases stay separate. The original selection fixture uses attention
+ * layers only, with fake cache/weight loans and no numerical forward. */
 lie_status lie_cuda_qwen_cycle_begin(lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,uint32_t mode,uint32_t *selected,lie_error *e){(void)t;(void)e;assert(s==&state && (!!s->cycle==multi_fixture));multi_decode=multi_fixture && !mode;*selected=(uint32_t)multi_fixture;return LIE_OK;}
 lie_status lie_cuda_qwen_cycle_layer(lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,uint32_t li,const lie_cuda_gdn_cycle_weights *w,lie_cuda_gdn_round_args *out,lie_error *e){(void)s;(void)t;(void)li;(void)w;(void)out;(void)e;assert(0);return LIE_INVALID;}
 lie_status lie_qwen_cycle_binding(lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,lie_cuda_gdn_cycle **out,lie_pending_rows_ticket *pending,lie_error *e){(void)s;(void)t;(void)out;(void)pending;(void)e;assert(0);return LIE_INVALID;}
@@ -171,10 +170,28 @@ lie_status lie_cuda_linear_layer_deferred_enqueue(const lie_cuda_linear_layer_ar
 }
 lie_status lie_cuda_attn_layer_deferred_enqueue(const lie_cuda_attn_layer_args *a,const lie_cuda_hc_writeback_args *incoming,
     const lie_cuda_hc_prompt_profile p[2],uint32_t qualified,lie_cuda_span guard,lie_cuda_hc_writeback_args *out,lie_error *e) {
-    assert(!multi_decode && a->moe.plan.prefill==1 && !qualified && !p[0].upmix && !p[1].upmix);
+    assert(!multi_fixture && !multi_decode && a->moe.plan.prefill==1 && !qualified && !p[0].upmix && !p[1].upmix);
     assert(branch_live==(incoming!=NULL));if(incoming)assert(!memcmp(incoming,&branch_loan,sizeof(branch_loan)));
     lie_status r=operation(lie_cuda_attn_layer_deferred_validate(a,incoming,p,qualified,guard,e));
     if(r==LIE_OK) { lie_cuda_hc_writeback_args w[3];lie_cuda_attn_layer_writebacks(a,w);*out=branch_loan=w[2];branch_live=1; }return r;
+}
+lie_status lie_cuda_attn_layer_deferred_prefill_storage_enqueue(const lie_cuda_attn_layer_args *a,uint32_t capacity,
+    const lie_cuda_hc_writeback_args *incoming,const lie_cuda_hc_prompt_profile p[2],uint32_t qualified,
+    lie_cuda_span guard,lie_cuda_hc_writeback_args *out,lie_error *e) {
+    assert(multi_fixture && !multi_decode && !table_queued && capacity==state.layout.cache_capacity);
+    assert(a->attention.prep.rows==state.status.rows && a->attention.tile_rows==(state.status.rows<256?state.status.rows:256));
+    assert(a->attention.prep.capacity==capacity && a->attention.prep.context==state.status.position+state.status.rows);
+    assert(!a->attention.output.output_f32 && !qualified && !p[0].upmix && !p[1].upmix && branch_live==(incoming!=NULL));
+    if(incoming)assert(!memcmp(incoming,&branch_loan,sizeof(branch_loan)));
+    lie_cuda_attention_sizes sizes;assert(lie_cuda_attention_storage_layout(&a->attention.attention,capacity,&sizes,e)==LIE_OK);
+    assert(a->attention.attention.partial_o.bytes==sizes.partial_o && a->attention.attention.partial_m.bytes==sizes.partial_m);
+    if(capacity<=2048)assert(!a->attention.index.scores.data && !a->attention.selection.scores.data);
+    lie_status result=lie_cuda_attn_layer_deferred_prefill_storage_validate(a,capacity,incoming,p,qualified,guard,e);
+    assert(result==LIE_OK);
+    result=lie_cuda_attn_layer_prefill_pending_validate(a,capacity,incoming,p,guard,out,e);
+    result=operation(result);
+    if(result==LIE_OK) { lie_cuda_hc_writeback_args w[3];lie_cuda_attn_layer_writebacks(a,w);*out=branch_loan=w[2];branch_live=1;++prefill_layers; }
+    return result;
 }
 lie_status lie_cuda_attn_layer_deferred_multi_enqueue(const lie_cuda_attn_layer_args *a,const lie_cuda_attn_multi_binding *b,
     const lie_cuda_hc_writeback_args *incoming,const lie_cuda_hc_prompt_profile p[2],uint32_t qualified,
@@ -282,6 +299,8 @@ int main(void) {
         unsigned slices=original && !mode && q.split_k>1;
         assert(a.attention.output.output_f32==slices);
         assert(a.attention.output.output.bytes==(uint64_t)f.config.hidden*(slices?4*q.split_k:2));
+        assert(a.attention.tile_rows==(original && mode?1u:0u));
+        if(original && mode)assert(!a.attention.index.scores.data && !a.attention.selection.scores.data && a.attention.attention.partial_o.bytes==6144u*4u);
         assert(b.arena.used<=z.working_bytes);
         lie_cuda_hc_writeback_args w[3];lie_cuda_attn_layer_writebacks(&a,w);
         assert(w[1].mode==(slices?3u:1u) && w[1].parts==(slices?q.split_k:0));
@@ -364,7 +383,7 @@ int main(void) {
      * the existing real contracts and fake weight/state spans. There is no
      * numerical CPU/GPU forward and no simulated GDN arithmetic. */
     flow_config=f.config;flow_config.ple_count=0;flow_config.layer_types[0]=LIE_QWEN_ATTENTION;
-    flow_config_fixture=multi_fixture=1;unsigned multi_cases=0,multi_faults=0;
+    flow_config_fixture=multi_fixture=1;unsigned multi_cases=0,multi_faults=0,prefill_cases=0;
     const unsigned mr[]={1,33,257,513};lie_cuda_qwen_graph_options mo={513,8192,8,1,256u*1024u*1024u};
     const unsigned physical_limits[]={8192,262144,1048576},reserves[]={0,7,16};
     for(unsigned ci=0;ci<3;++ci)for(unsigned si=0;si<3;++si)for(unsigned bits=0;bits<=8;bits+=8)for(unsigned mode=0;mode<2;++mode)for(unsigned ri=0;ri<4;++ri) {
@@ -387,7 +406,7 @@ int main(void) {
         state.layout.cache_capacity=physical;state.status.position=mo.capacity;
         assert(lie_cuda_qwen_graph_begin(g,&state,(lie_cuda_qwen_state_ticket){&state,1},mode,LIE_QWEN_HEAD_LAST,&error)==LIE_INVALID && !state.status.holds);
         state.status.position=mo.capacity-state.status.rows;
-        unsigned sync_before=sync_calls,uploads_before=table_uploads,layers_before=multi_layers,completions_before=table_completions;
+        unsigned sync_before=sync_calls,uploads_before=table_uploads,layers_before=multi_layers,prefill_before=prefill_layers,completions_before=table_completions;
         ok(lie_cuda_qwen_graph_begin(g,&state,(lie_cuda_qwen_state_ticket){&state,1},mode,LIE_QWEN_HEAD_LAST,&error));
         assert(!table_queued && sync_calls==sync_before && allocations==2 && state.status.holds==1);
         unsigned char pin_before[8192];assert(host_pin_bytes<=sizeof(pin_before));memcpy(pin_before,host_pin,host_pin_bytes);
@@ -395,6 +414,7 @@ int main(void) {
         assert(!memcmp(pin_before,host_pin,host_pin_bytes));
         input=NULL;ok(run(g,&input));assert(!input && sync_calls==sync_before && allocations==2 && table_completions==completions_before);
         assert(table_uploads-uploads_before==(mode?0u:2u) && multi_layers-layers_before==(mode?0u:2u));
+        assert(prefill_layers-prefill_before==(mode?2u:0u));
         assert(!memcmp(pin_before,host_pin,host_pin_bytes));
         assert(lie_cuda_qwen_graph_retire(g,&error)==LIE_INVALID && state.status.holds==1);
         assert(cudaStreamSynchronize(state.stream)==cudaSuccess);state.status.phase=LIE_QWEN_STATE_READY;
@@ -411,7 +431,22 @@ int main(void) {
             assert(sync_calls==sync_before && table_uploads==uploads_before+2);
             assert(((const uint64_t*)table_copy[1].src)[6]==(uintptr_t)state.layer[1].k.data);
         }
-        cleanup(&g,input);++multi_cases;
+        cleanup(&g,input);++multi_cases;if(mode)++prefill_cases;
+    }
+    /* Short original prompts still use the scalar storage entry, including
+     * compact NCH and no score allocation below the fixed QSA threshold. */
+    const unsigned short_rows[]={1,17,33};
+    lie_cuda_qwen_graph_options short_options={33,128,8,1,256u*1024u*1024u};
+    for(unsigned bits=0;bits<=8;bits+=8)for(unsigned ri=0;ri<3;++ri) {
+        short_options.kv_bits=bits;lie_cuda_qwen_graph_multi_sizes short_sizes;
+        ok(lie_cuda_qwen_graph_multi_plan_reserved(host,&short_options,7,&short_sizes,&error));
+        ok(lie_cuda_qwen_graph_multi_create_reserved(store,&short_options,7,short_sizes.pinned_bytes,&g,&error));
+        init_state_reserved(&flow_config,short_rows[ri],bits,128,33,7);state.status.position=128-short_rows[ri];
+        unsigned prefill_before=prefill_layers,uploads_before=table_uploads,sync_before=sync_calls;
+        ok(lie_cuda_qwen_graph_begin(g,&state,(lie_cuda_qwen_state_ticket){&state,1},1,LIE_QWEN_HEAD_LAST,&error));
+        input=NULL;ok(run(g,&input));
+        assert(!input && prefill_layers==prefill_before+2 && table_uploads==uploads_before && sync_calls==sync_before);
+        cleanup(&g,NULL);++prefill_cases;
     }
     mo.capacity=8192;mo.device_budget_bytes=256u*1024u*1024u;mo.kv_bits=8;lie_cuda_qwen_graph_multi_sizes mz;ok(lie_cuda_qwen_graph_multi_plan(host,&mo,&mz,&error));
     calls=fail_at=0;init_state_options(&flow_config,3,8,mo.capacity,mo.max_rows);
@@ -448,6 +483,22 @@ int main(void) {
         if(result==LIE_OK)result=run(g,&input);
         assert(result!=LIE_OK);cleanup(&g,input);++multi_faults;
     }
+    /* Selected original prefill uses the new layer and distinct pending HOST
+     * output; every acquisition/consumer/seal failure retains owned resources
+     * until the explicit completion/retirement path. No table copy is added. */
+    calls=fail_at=0;init_state_options(&flow_config,33,8,mo.capacity,mo.max_rows);
+    ok(lie_cuda_qwen_graph_multi_create(store,&mo,mz.pinned_bytes,&g,&error));
+    ok(lie_cuda_qwen_graph_begin(g,&state,(lie_cuda_qwen_state_ticket){&state,1},1,LIE_QWEN_HEAD_LAST,&error));
+    input=NULL;ok(run(g,&input));unsigned prefill_boundaries=calls;cleanup(&g,input);
+    for(unsigned at=1;at<=prefill_boundaries;++at) {
+        calls=0;fail_at=at;init_state_options(&flow_config,33,8,mo.capacity,mo.max_rows);g=NULL;input=NULL;
+        lie_status result=lie_cuda_qwen_graph_multi_create(store,&mo,mz.pinned_bytes,&g,&error);
+        if(result==LIE_OK)result=lie_cuda_qwen_graph_begin(g,&state,(lie_cuda_qwen_state_ticket){&state,1},1,LIE_QWEN_HEAD_LAST,&error);
+        if(result==LIE_OK)result=run(g,&input);
+        assert(result!=LIE_OK);cleanup(&g,input);
+    }
+    assert(prefill_cases==78);
+    printf("Original prefill graph selection: %u BF16/KV8 geometry cases; %u failure boundaries PASS (HOST STUB ONLY)\n",prefill_cases,prefill_boundaries);
     calls=fail_at=0;init_state_options(&flow_config,3,8,mo.capacity,mo.max_rows);
     ok(lie_cuda_qwen_graph_multi_create(store,&mo,mz.pinned_bytes,&g,&error));fail_at=calls+2;
     assert(lie_cuda_qwen_graph_close(&g,&error)==LIE_BACKEND_FAILED && g && host_pin && allocations==2 && pins==1);

@@ -1,5 +1,11 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The selected original-profile prefill graph's27 focused HOST executions,
+78 graph cases and28 failure boundaries per configuration are qualification
+counts. Arena maximum/slack and synthetic cache loans are not resident-memory
+measurements. No metric ABI, actual-model PP/TG or reactive speedup changes.
+New CUDA/model execution remains pending. [Scope](CACHE-STORAGE.md#original-profile-model-graph-selection).
+
 Prefill's 244 block/layer geometries, 9,912/22,576 injected errors per
 configuration, 33 focused HOST executions and 2,076 original structural
 comparisons are qualification counts. Fixed score stride, actual cache extent

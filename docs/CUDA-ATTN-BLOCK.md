@@ -3,7 +3,8 @@
 An additive text prefill storage block now binds actual KV/index/pool extents
 independently from fixed scores and compact partial scratch. Its original
 whole-piece pooling and 256-row windows are HOST-qualified; the compact/grouped
-CUDA dispatch is uncompiled and model-unselected. Existing entry behavior stays
+CUDA dispatch is uncompiled; original-profile graph selection is HOST-qualified
+and GPU execution remains pending. Existing entry behavior stays
 unchanged. [Contract and receipt](CACHE-STORAGE.md#text-prefill-with-actual-cache-extents).
 
 The additive C17 attention-block API connects two affine4 projections to Q/K/V

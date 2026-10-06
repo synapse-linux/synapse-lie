@@ -1,5 +1,13 @@
 # C17 prefix state and RAM cache
 
+Original-profile prompt graphs now select the storage prefill layer and pass
+a distinct local pending HOST output while retaining the incoming branch.
+27 focused HOST executions pass78 graph cases and28 failure boundaries per
+configuration. State holds, candidate/cache loans and checked failed retirement
+stay intact. Current state still allocates final extent and fixed capacity must
+agree at begin. Dynamic growth/versions and new GPU model/fault behavior remain
+unqualified. [Scope](CACHE-STORAGE.md#original-profile-model-graph-selection).
+
 The additive actual-cache prefill block/deferred layer retains all six cache
 planes and its DEVICE position through completion or checked failed draining.
 The previous HC/MoE branch may reuse released numerical scratch but cannot

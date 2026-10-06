@@ -3,7 +3,8 @@
 An additive deferred text prefill storage layer composes HC, original prefill
 windows, second HC and MoE using actual retained cache loans. Its incoming
 branch and disjoint pending output have fail-stop HOST lifetime qualification;
-new CUDA dispatch and model selection remain unqualified. Existing public
+new CUDA dispatch and GPU model execution remain unqualified. The C17 original
+prompt graph now selects this entry in HOST controls. Existing public
 layouts/entry behavior stay unchanged. [Contract and receipt](CACHE-STORAGE.md#text-prefill-with-actual-cache-extents).
 
 The additive C17 `lie_cuda_attn_layer` API connects attention HC readout,

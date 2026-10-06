@@ -1,5 +1,13 @@
 # Provenance and dependency boundaries
 
+The C17 graph now selects the additive original-profile text prefill entry;
+builder/arena/owner changes and fake-runtime controls are first-party MIT.
+27 focused HOST executions pass78 selected prefill graph cases and28 failures
+per configuration. Existing attributed numerical bodies, frozen imports,
+licenses and notices remain intact. New CUDA source is still uncompiled and
+there is no production Python dependency or new GPU/model/performance claim.
+[Receipt](../docs/CACHE-STORAGE.md#original-profile-model-graph-selection).
+
 The C17 actual-cache text prefill block/layer, validation and HOST fixtures are
 first-party MIT ownership work. New CUDA scalar-window dispatch reuses the
 attributed chunk body and derives a compact/grouped merge from the existing
