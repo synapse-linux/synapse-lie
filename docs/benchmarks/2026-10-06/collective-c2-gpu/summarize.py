@@ -195,7 +195,7 @@ def main():
     for name, campaign in CAMPAIGNS.items():
         root = EVIDENCE / campaign
         for path in sorted(root.rglob("*")):
-            if path.is_file() and path.name not in ["source.tar.gz", "collected.tar.gz"] and path.suffix not in [".png", ".svg"] and "report-native" not in path.parts:
+            if path.is_file() and path.name not in ["source.tar.gz", "collected.tar.gz"] and path.suffix not in [".png", ".svg"] and not {"report-native", "plot-cache"}.intersection(path.parts):
                 bound_files.append({"path": str(path.relative_to(ROOT)), "sha256": digest(path)})
     receipt = {
         "scope": "Source-bound SDK, original-weight native C2 and unchanged original C2; no full parity/performance acceptance",
@@ -216,7 +216,7 @@ def main():
     (OUT / "comparison.json").write_text(json.dumps(comparison, indent=2) + "\n")
     (OUT / "verification.json").write_text(json.dumps(receipt, indent=2) + "\n")
     with (OUT / "observations.csv").open("w", newline="") as file:
-        writer = csv.writer(file)
+        writer = csv.writer(file, lineterminator="\n")
         writer.writerow(["metric", "native_3f242", "original_v061", "native_change_percent", "trials_per_arm", "prompt_tokens_per_request", "output_tokens_per_request", "concurrency"])
         for name, n, o in metrics:
             writer.writerow([name, n, o, changes[name], 1, 8192, 256, 2])
@@ -239,6 +239,8 @@ def main():
     fig.tight_layout(rect=(0, 0.06, 1, 0.93))
     for extension in ["svg", "png"]:
         fig.savefig(OUT / ("observations." + extension), dpi=150)
+    svg = OUT / "observations.svg"
+    svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n")
     plt.close(fig)
     print(json.dumps({"outputs_matched": 512, "metrics": metrics, "changes_percent": changes, "worker_pool_unchanged_from_c1": True, "closures_verified": list(CAMPAIGNS)}, indent=2))
 
