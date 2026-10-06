@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Current typed/F32 reductions, F32/F64 top-k/sort and draft packet components
+now compile on the ARM64/SM121 SDK:4 CUDA and21 C17 objects,14 archives. This
+is device-free compilation; GPU arithmetic and main/whole-engine integration
+remain open. [Current SDK scope](docs/CUDA-SAMPLING-SDK.md).
+
 Original BF16 argmax, F64 maximum and I64 sum now have shared C17 planning and
 submission. Numerical source preserves the complete original ReduceOp, also
 selected by F32 reductions. Debug12/sanitizer12 and2060 typed/960 F32 original

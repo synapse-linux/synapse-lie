@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original F64 top-k and medium result sort
 
+Current F32/F64 top-k and medium-sort numerical source now compiles on the
+ARM64/SM121 SDK after U32 stride deduction and constexpr compiler binding
+corrections. Original35 definition hashes are unchanged; GPU/CUB arithmetic
+and main/whole-engine integration remain open. [Current SDK](CUDA-SAMPLING-SDK.md).
+The earlier HOST checkpoint below retains its source/qualification scope.
+
 Additive `cuda_topk.h` ABI1 F64 entries instantiate the same preserved original
 PyTorch NVIDIA numerical bodies with double values and U64 radix desires.
 Input/output/kth values stay F64; output indices stay I64; rank arrays, cumsum,

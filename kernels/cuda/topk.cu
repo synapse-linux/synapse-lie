@@ -64,11 +64,11 @@ template<class T,int Dim> lie_status launch(const lie_cuda_topk_args *a,const li
         constexpr int Items=32;
         dim3 sort_grid(step->sort.grid_x,step->sort.grid_y,step->sort.grid_z);
         if(step->sort.sort_size==1024)
-            radixSortKVInPlace<KeyDims,-1,32,Items><<<sort_grid,32,0,stream>>>(guard,values,z->rows,z->k,1,indices,1,(bool)z->largest);
+            radixSortKVInPlace<KeyDims,-1,32,Items><<<sort_grid,32,0,stream>>>(guard,values,z->rows,z->k,uint32_t(1),indices,uint32_t(1),(bool)z->largest);
         else if(step->sort.sort_size==2048)
-            radixSortKVInPlace<KeyDims,-1,64,Items><<<sort_grid,64,0,stream>>>(guard,values,z->rows,z->k,1,indices,1,(bool)z->largest);
+            radixSortKVInPlace<KeyDims,-1,64,Items><<<sort_grid,64,0,stream>>>(guard,values,z->rows,z->k,uint32_t(1),indices,uint32_t(1),(bool)z->largest);
         else
-            radixSortKVInPlace<KeyDims,-1,128,Items><<<sort_grid,128,0,stream>>>(guard,values,z->rows,z->k,1,indices,1,(bool)z->largest);
+            radixSortKVInPlace<KeyDims,-1,128,Items><<<sort_grid,128,0,stream>>>(guard,values,z->rows,z->k,uint32_t(1),indices,uint32_t(1),(bool)z->largest);
         return result(cudaGetLastError(),e);
     }
     if(step->op==LIE_TOPK_SINGLE) {

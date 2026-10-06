@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original BF16/F64/I64 reductions with shared C17 control
 
+The current typed/F32 numerical components now compile on ARM64/SM121 after
+private wrapper/compiler binding corrections. Original33 definition hashes
+remain unchanged. No GPU arithmetic or whole-engine integration is qualified.
+[Current SDK receipt and scope](CUDA-SAMPLING-SDK.md).
+The HOST checkpoint below retains its original source/qualification scope.
+
 `cuda_reduce.h` ABI1 adds independent borrowed-span operations for the original
 main sampler: direct BF16 argmax, F64 maximum with I64 indices and I64 sum.
 Planning, byte-offset descriptors, resource validation and ordered submission

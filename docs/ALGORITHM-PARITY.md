@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Current original sampling numerical components now pass ARM64/SM121 SDK
+compilation, retaining33 reduction/35 top-k definition hashes. This closes
+component compile errors; device arithmetic, installed-vendor, main producer,
+whole-engine/State and performance gates remain open. [Current SDK](CUDA-SAMPLING-SDK.md).
+
 Direct BF16 argmax, paired F64 maximum and I64 sum now have shared C17 control.
 Numerical source preserves the complete original ReduceOp, also used by F32
 reductions. Debug12/sanitizer12 and2060 typed/960 F32 original HOST configurations

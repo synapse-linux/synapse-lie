@@ -234,7 +234,7 @@
     }
   ],
   "gpu_arithmetic_tested": false,
-  "header_sha256": "5aa82c32005828fc3f7a48a5e9989b294b608505438793f9abc283fa135008bb",
+  "header_sha256": "08c3f67a1c08e496189cbce6819004a37995bf71e4308db6ac824baffddcd1ea",
   "schema": 1,
   "upstream_commit": "9186a08b2c12b534aa935ca92e3f94834939c06a",
   "whole_algorithm_parity": false

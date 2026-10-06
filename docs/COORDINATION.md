@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Original sampling numerical SDK .158 closure — 2026-10-07
+
+Five independently admitted device-free CUDA compiler jobs use the existing
+original lease66306/35395086, fresh cold/fan/firmware-margin/global/process/
+reference/memory checks and persistent isolated source/build/evidence roots.
+R1..R4 exit2, preserved; R5 exits0 with4 CUDA/21 C17 objects and14 component
+archives. Current source capsule f4d93a4d6b5884f3 is retained. No model payload
+read/hash/conversion/download or GPU execution occurred. Original stopped
+reference/configuration remained preserved; no install/tuning/foreign signal.
+
+Independent closure at2026-10-06T23:21:33.961406Z observes R5 supervisor
+1712835/start102538245 and all44 recorded owned processes absent, own container
+6eb8ec1b removed, original lease unchanged/free and GPU clients absent. All
+preceding handles/containers/leases are independently retired too. No own
+job/client/build/lease/window/waiter/reservation/handle remains on .158/.157/
+.161/TB. This is not whole-engine/GPU/performance acceptance or future admission.
+[Actual SDK/source/closure receipt](CUDA-SAMPLING-SDK.md).
+
 ## MTP input source and read-only original artifacts — 2026-10-06
 
 This increment develops/qualifies C17 HOST descriptors locally. Read-only .158

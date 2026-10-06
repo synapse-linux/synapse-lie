@@ -18,6 +18,15 @@ template<class Input,class Output,class Ops,class Identity> void launch(
     lie_reduce_launch::launch<Input,Output>(z->config,calc,(const Input *)a->input.data,(Output *)output,
         extra,a->scratch.data,counters,z->shared_bytes,a->stream,(const uint32_t *)a->guard.data,ops,identity,noutputs);
 }
+/* A namespace-scope callback keeps nvcc's extended-lambda parent template
+ * independent of local closure types. Numerical sum lambda remains original. */
+struct SumSubmit {
+    const lie_cuda_reduce_args *args;
+    const lie_cuda_reduce_sizes *sizes;
+    template<class Ops>void operator()(const Ops &ops)const {
+        launch<int64_t,int64_t>(args,sizes,ops,int64_t(0),args->values.data,std::nullopt,1);
+    }
+};
 }
 extern "C" lie_status lie_cuda_reduce_launch(const lie_cuda_reduce_args *a,const lie_cuda_reduce_sizes *z,lie_error *e) {
     using namespace lie_reduce_pinned::at::native;
@@ -31,7 +40,7 @@ extern "C" lie_status lie_cuda_reduce_launch(const lie_cuda_reduce_args *a,const
         static_assert(sizeof(Pair)==16,"Original F64/I64 maximum accumulator");
         launch<double,double>(a,z,MaxOps<double>{},Pair(-INFINITY,0),a->values.data,(char *)a->indices.data,2);
     } else if(a->op==LIE_CUDA_REDUCE_SUM_I64)
-        launch<int64_t,int64_t>(a,z,original_sum_ops<int64_t>(),int64_t(0),a->values.data,std::nullopt,1);
+        with_original_sum_ops<int64_t>(SumSubmit{a,z});
     else {if(e)std::snprintf(e->message,sizeof(e->message),"Invalid CUDA typed reduction");return LIE_INVALID;}
     cudaError_t status=cudaGetLastError();
     if(status==cudaSuccess)return LIE_OK;

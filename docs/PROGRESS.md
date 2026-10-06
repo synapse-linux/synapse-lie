@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Current original sampling numerical SDK compiled — 2026-10-07
+
+Dedicated .158 R5 compiles4 CUDA/21 C17 objects into14 archives at exit0,
+with319 actual build artifacts preserved. Typed/F32 ReduceOp, F32/F64 top-k
+with original medium sort and draft packet source compile. Original33/35
+numerical definition hashes remain unchanged. Wrapper return/callback scope,
+constexpr flags and U32 sort-stride deduction are corrected from actual nvcc
+errors. Four preceding exit2 builds and their partial artifacts are retained.
+No GPU device/model execution or whole-engine link ran. Cold original lease/
+fan/host/memory admission and independent retirement/container/lease closure
+are verified for every arm. Reference remains stopped/configuration preserved.
+GPU numeric/vendor/main producer and whole algorithm/performance gates remain
+open; bench stays AR. [SDK scope and receipt](CUDA-SAMPLING-SDK.md).
+
 ## Original typed reductions and complete shared ReduceOp — 2026-10-07
 
 Independent C17 control now covers direct BF16 argmax, paired F64 max/I64

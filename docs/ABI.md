@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Current source's typed/F32 reduction, F32/F64 top-k/sort and draft packet
+component provider archives now compile coherently on ARM64/SM121. Public
+layouts remain unchanged; corrected private CUDA launch bindings/flags still
+require rebuilding all affected future consumers. No whole-engine link,
+executor capability or GPU numeric acceptance follows. [SDK scope](CUDA-SAMPLING-SDK.md).
+
 Independent cuda_reduce.h ABI1 adds BF16 argmax, F64 max with both values/
 indices and I64 sum. Whole1..65535-row plans retain original byte-index bounds
 and calculator dimensions/strides. Used loans are disjoint; unused outputs/

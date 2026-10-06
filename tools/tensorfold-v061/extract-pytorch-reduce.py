@@ -149,7 +149,9 @@ namespace lie_reduce_pinned {
                  until='\ntemplate<int max_threads, typename R>\nstatic void launch_reduce_kernel(')
     header+=take(reduce,'template<int nt, int output_vec_size, typename R>\nC10_LAUNCH_BOUNDS_2(nt, 4)',True)
     expression=take('aten/src/ATen/native/cuda/ReduceSumProdKernel.cu','[] GPU_LAMBDA(acc_t a, acc_t b) -> acc_t ')
-    header+='template<class acc_t>auto original_sum_ops() {\n  const auto sum_combine='+expression.rstrip()+'\n  return func_wrapper<acc_t>(sum_combine);\n}\n'
+    # nvcc requires an explicitly typed parent for extended device lambdas.
+    # Invoke a HOST submission callback; keep the original lambda byte-exact.
+    header+='template<class acc_t,class Callback>void with_original_sum_ops(const Callback &submit) {\n  const auto sum_combine='+expression.rstrip()+'\n  submit(func_wrapper<acc_t>(sum_combine));\n}\n'
     header+='''} } }
 #undef CUDA_KERNEL_ASSERT
 #undef TORCH_CHECK

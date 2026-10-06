@@ -1,5 +1,12 @@
 # Provenance and dependency boundaries
 
+Current reduction/top-k original numerical source now compiles on the
+ARM64/SM121 SDK, preserving all33/35 extracted original definition hashes.
+Changes are private sum submission wrappers, compiler constexpr/lambda support
+and U32 sort-stride deduction; original numerical bodies/notices are unchanged.
+No ATen runtime/model execution or vendor/math/performance equivalence follows.
+[SDK provenance and exact scope](../docs/CUDA-SAMPLING-SDK.md).
+
 The official PyTorch9186a08b2c capsule gains five untouched files for original
 BF16 argmax, function traits, typed loads, integer divider and numeric helpers.
 URL/byte/SHA inventory and original BSD3 notice are retained. Shared C17 geometry

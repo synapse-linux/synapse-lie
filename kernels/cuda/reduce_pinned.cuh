@@ -1143,11 +1143,11 @@ __global__ void reduce_kernel(const uint32_t *lie_guard, R reduction) {
 
   reduction.template run<output_vec_size>();
 }
-template<class acc_t>auto original_sum_ops() {
+template<class acc_t,class Callback>void with_original_sum_ops(const Callback &submit) {
   const auto sum_combine=[] GPU_LAMBDA(acc_t a, acc_t b) -> acc_t {
       return a + b;
     };
-  return func_wrapper<acc_t>(sum_combine);
+  submit(func_wrapper<acc_t>(sum_combine));
 }
 } } }
 #undef CUDA_KERNEL_ASSERT

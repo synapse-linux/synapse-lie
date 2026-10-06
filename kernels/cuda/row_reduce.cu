@@ -19,6 +19,15 @@ template<class Ops,class Identity> void launch_reduce(const lie_cuda_row_reduce_
         scratch+z->global_offset,counters,shared,a->stream,(const uint32_t *)a->guard.data,
         ops,identity,indices?2:1);
 }
+struct SumSubmit {
+    const lie_cuda_row_reduce_args *args;
+    const lie_cuda_row_reduce_sizes *sizes;
+    const float *input;
+    float *output;
+    template<class Ops>void operator()(const Ops &ops)const {
+        launch_reduce(args,sizes,input,output,nullptr,ops,0.0f);
+    }
+};
 template<uint32_t Op> __global__ void pointwise(const float *input,float *amax,
     float *absolute,unsigned char *mask,float *exponent,float *lse,
     uint32_t count,uint32_t columns,const uint32_t *guard) {
@@ -56,7 +65,7 @@ extern "C" lie_status lie_cuda_row_reduce_launch(uint32_t op,
     case LIE_ROW_MASK_INFINITY:launch_pointwise<LIE_ROW_MASK_INFINITY>(a,z,a->rows);break;
     case LIE_ROW_SUBTRACT:launch_pointwise<LIE_ROW_SUBTRACT>(a,z,a->rows*a->columns);break;
     case LIE_ROW_EXP:launch_pointwise<LIE_ROW_EXP>(a,z,a->rows*a->columns);break;
-    case LIE_ROW_SUM:launch_reduce(a,z,exponent,(float *)a->logsumexp.data,nullptr,original_sum_ops<float>(),0.0f);break;
+    case LIE_ROW_SUM:with_original_sum_ops<float>(SumSubmit{a,z,exponent,(float *)a->logsumexp.data});break;
     case LIE_ROW_LOG:launch_pointwise<LIE_ROW_LOG>(a,z,a->rows);break;
     case LIE_ROW_ADD:launch_pointwise<LIE_ROW_ADD>(a,z,a->rows);break;
     default:if(e)std::snprintf(e->message,sizeof(e->message),"Invalid CUDA row-reduction stage");return LIE_INVALID;
