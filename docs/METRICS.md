@@ -1,5 +1,12 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Per-stream actual capacities, fixed score stride and compact partial geometry
+are allocation metadata, not accepted tokens or measured resident memory.
+15 focused HOST executions and522 original comparisons qualify the new multi
+binding. No metric ABI, PP/TG or reactive speedup claim follows; the DEVICE
+capacity copy and model selection still need GPU qualification.
+[Contract and receipt](CACHE-STORAGE.md).
+
 QSA's additive storage capacity is physical allocation metadata; its fixed
 score-column extent remains workspace geometry. Neither is an accepted-token
 counter or memory measurement.12 focused HOST executions and432 unchanged-

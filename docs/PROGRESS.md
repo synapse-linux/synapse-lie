@@ -1,5 +1,31 @@
 # Isolated OpenAI reactive API increment
 
+## Per-stream cache/workspace multi composition HOST-qualified — 2026-10-06
+
+The additive C17 multi storage binding validates exact per-stream cache loans
+and sealed HOST/DEVICE capacities without changing existing layouts/entries.
+Composition retains prep, pooling, sparse-stream score/select and chunks/merge
+order. Scores keep the original fixed stride; partial buffers use original
+compact NCH. Scores remain empty when the fixed extent is at most2048.
+The owner adds no allocation, upload, worker, wait or accepted frontier.
+
+Five focused suites pass in each Debug/Release/ASanUBSanLSan configuration:
+15 executions. Thirty mixed-capacity cases per configuration reproduce
+unchanged original Step/layer/State/AttnScratch tables and views; the144-case
+QSA matrix also passes. Total original comparisons522. Every submission error
+stops immediately; bounds, duplicate loans, HOST/DEVICE aliases and metadata
+immutability are checked. Eleven retained CUDA bodies are SHA-identical to
+6d9544b. New integer capacity checks precede cache access in CUDA source, but
+their compilation, DEVICE behavior and model selection remain unqualified.
+
+Receipt579379188f3baf8031ec05cbb16bc7601a142eb5c7164f0622d16eb1adb4c1b1
+binds25 direct files,27 artifacts/build records and35 final raw files;39
+preparatory/provisional records remain separate. No GPU/remote action occurs.
+Next are enclosing block/deferred-layer and prefill bindings, then actual
+dynamic state/graph/session, original stream-ordered retirement/memory gate,
+shared buffers/transfers/batching and fresh whole-model/performance acceptance.
+[Contract and source-bound receipt](CACHE-STORAGE.md).
+
 ## QSA primitive cache/workspace split HOST-qualified — 2026-10-06
 
 Additive QSA storage entries separate actual key/pool/rotary allocations from

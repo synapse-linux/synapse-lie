@@ -290,6 +290,35 @@ __global__ void plan_multi(lie_cuda_attention_args a,lie_attn_multi_device m) {
         if(flag)atomicOr((unsigned*)a.status.data,flag);
     }
 }
+__global__ void plan_multi_storage(lie_cuda_attention_args a,lie_attn_multi_device m,const unsigned *capacities) {
+    unsigned r=blockIdx.x,t=threadIdx.x,flag=0;int pos=m.posr[r],s=m.sid[r];
+    if(s<0 || (unsigned)s>=m.streams || pos<0 || (unsigned)pos>=capacities[s])flag|=LIE_ATTENTION_POSITION;
+    if(*(const unsigned*)a.prep_status.data)flag|=LIE_ATTENTION_UPSTREAM;
+    if(!flag && m.pool_status[s])flag|=LIE_ATTENTION_UPSTREAM;
+    if(!flag) {
+        unsigned end=(unsigned)pos+1;bool sparse=end/4>512;
+        if(sparse) {
+            if(((const unsigned*)a.selection_status.data)[r])flag|=LIE_ATTENTION_UPSTREAM;
+            unsigned n=2048+end%4;
+            if(((const int*)a.counts.data)[r]!=(int)n || ((const int*)a.sparse.data)[r]!=1)flag|=LIE_ATTENTION_SELECTION;
+            if(!flag) {
+                const int *ids=(const int*)a.ids.data+(size_t)r*2052;
+                for(unsigned i=t;i<n;i+=blockDim.x) {
+                    int v=ids[i];bool invalid=v<0 || (unsigned)v>=end;
+                    if(i<2048)invalid|=v%4!=(int)(i%4) || (unsigned)v>=end-end%4;
+                    else invalid|=(unsigned)v!=end-end%4+i-2048;
+                    if(i)invalid|=v<=ids[i-1] || (i%4 && (int64_t)v!=(int64_t)ids[i-1]+1);
+                    if(invalid)flag|=LIE_ATTENTION_SELECTION;
+                }
+            }
+        }
+    }
+    if(__syncthreads_or((flag&LIE_ATTENTION_SELECTION)!=0))flag|=LIE_ATTENTION_SELECTION;
+    if(!t) {
+        ((unsigned*)a.plan_status.data)[r]=flag;((unsigned*)a.chunk_status.data)[r]=0;
+        if(flag)atomicOr((unsigned*)a.status.data,flag);
+    }
+}
 template<bool quantized,unsigned NCH> __global__ __launch_bounds__(128) void chunks_multi(lie_cuda_attention_args a,lie_attn_multi_device m) {
     unsigned r=blockIdx.x;if(((const unsigned*)a.plan_status.data)[r])return;
     unsigned s=(unsigned)m.sid[r],n=(unsigned)m.posr[r]+1;bool sparse=n/4>512;
@@ -396,6 +425,19 @@ extern "C" lie_status lie_cuda_attention_multi_enqueue(const lie_cuda_attn_multi
     unsigned capacity=a->prep.capacity,keys=0,nch=((capacity<2051?capacity:2051)+511)/512;
     const lie_row_tables_segment *v=(const lie_row_tables_segment*)a->tables.segments.data;
     for(unsigned s=0;s<a->tables.streams;++s) { unsigned end=v[s].first+v[s].rows;if(end>keys)keys=end; }
+    if(capacity>2048 && keys>2051)keys=2051;
+    unsigned chunks=(keys+511)/512;if(chunks>nch)chunks=nch;
+    if(r==cudaSuccess)r=a->prep.bits?multi_dispatch<true>(a,m,nch,chunks,stream):multi_dispatch<false>(a,m,nch,chunks,stream);
+    return result(r,e);
+}
+extern "C" lie_status lie_cuda_attention_multi_storage_enqueue(const lie_cuda_attn_multi_storage *s,lie_error *e) {
+    const lie_cuda_attn_multi_args *a=s->args;
+    cudaStream_t stream=(cudaStream_t)a->prep.stream;cudaError_t r=cudaMemsetAsync(a->attention.status.data,0,4,stream);
+    lie_attn_multi_device m=lie_attn_multi_device_view(a);
+    if(r==cudaSuccess) { plan_multi_storage<<<a->prep.rows,128,0,stream>>>(a->attention,m,(const unsigned*)s->device_capacities.data);r=cudaGetLastError(); }
+    unsigned capacity=a->prep.capacity,keys=0,nch=((capacity<2051?capacity:2051)+511)/512;
+    const lie_row_tables_segment *v=(const lie_row_tables_segment*)a->tables.segments.data;
+    for(unsigned i=0;i<a->tables.streams;++i) { unsigned end=v[i].first+v[i].rows;if(end>keys)keys=end; }
     if(capacity>2048 && keys>2051)keys=2051;
     unsigned chunks=(keys+511)/512;if(chunks>nch)chunks=nch;
     if(r==cudaSuccess)r=a->prep.bits?multi_dispatch<true>(a,m,nch,chunks,stream):multi_dispatch<false>(a,m,nch,chunks,stream);

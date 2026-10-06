@@ -76,6 +76,17 @@ __global__ void pool_multi(lie_cuda_qsa_score_args a,lie_attn_multi_device m,con
     a.keys.data=lie_attn_cache(m,s,4);a.pooled.data=lie_attn_cache(m,s,5);
     pool_block(a,(unsigned)first,blockIdx.y,nullptr);
 }
+__global__ void pool_multi_storage(lie_cuda_qsa_score_args a,lie_attn_multi_device m,const unsigned *capacities,const unsigned *upstream) {
+    unsigned s=blockIdx.x;a.pool_status.data=(unsigned*)a.pool_status.data+s;
+    if(*upstream) { if(!threadIdx.x)atomicOr((unsigned*)a.pool_status.data,(unsigned)LIE_QSA_POOL_UPSTREAM);return; }
+    int first=m.first[s],count=m.counts[s];unsigned capacity=capacities[s];
+    if(first<0 || count<=0 || (unsigned)first>capacity || (unsigned)count>capacity-(unsigned)first) {
+        if(!threadIdx.x)atomicOr((unsigned*)a.pool_status.data,(unsigned)LIE_QSA_POOL_POSITION);return;
+    }
+    a.rows=(unsigned)count;a.context=(unsigned)first+(unsigned)count;
+    a.keys.data=lie_attn_cache(m,s,4);a.pooled.data=lie_attn_cache(m,s,5);
+    pool_block(a,(unsigned)first,blockIdx.y,nullptr);
+}
 __global__ void scores(lie_cuda_qsa_score_args a,unsigned stride,const unsigned *upstream) {
     unsigned row=blockIdx.x,p0=*(const unsigned*)a.position.data;
     if(upstream && *upstream) {
@@ -193,5 +204,22 @@ extern "C" lie_status lie_cuda_qsa_pool_multi_enqueue(const lie_cuda_attn_multi_
     }
     if(r==cudaSuccess)return LIE_OK;
     if(e)std::snprintf(e->message,sizeof(e->message),"CUDA multi QSA pooling: %s; drain stream",cudaGetErrorString(r));
+    return LIE_BACKEND_FAILED;
+}
+extern "C" lie_status lie_cuda_qsa_pool_multi_storage_enqueue(const lie_cuda_attn_multi_storage *s,lie_error *e) {
+    const lie_cuda_attn_multi_args *a=s->args;
+    cudaStream_t stream=(cudaStream_t)a->prep.stream;
+    cudaError_t r=cudaMemsetAsync(a->index.pool_status.data,0,(size_t)a->tables.streams*4,stream);
+    if(r==cudaSuccess)r=cudaMemsetAsync(a->index.row_status.data,0,(size_t)a->prep.rows*4,stream);
+    if(r==cudaSuccess)r=cudaMemsetAsync(a->selection.status.data,0,(size_t)a->prep.rows*4,stream);
+    unsigned most=0;const lie_row_tables_segment *v=(const lie_row_tables_segment*)a->tables.segments.data;
+    for(unsigned i=0;i<a->tables.streams;++i)if(v[i].rows>most)most=v[i].rows;
+    if(r==cudaSuccess && a->prep.capacity>2048) {
+        pool_multi_storage<<<dim3(a->tables.streams,most/4+2),32,0,stream>>>(a->index,lie_attn_multi_device_view(a),
+            (const unsigned*)s->device_capacities.data,(const unsigned*)a->prep.status.data);
+        r=cudaGetLastError();
+    }
+    if(r==cudaSuccess)return LIE_OK;
+    if(e)std::snprintf(e->message,sizeof(e->message),"CUDA multi storage QSA pooling: %s; drain stream",cudaGetErrorString(r));
     return LIE_BACKEND_FAILED;
 }

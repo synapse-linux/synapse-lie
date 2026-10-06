@@ -98,6 +98,16 @@ __global__ void prep_multi(lie_cuda_attn_prep_args a,lie_attn_multi_device m,con
     a.k_scales.data=lie_attn_cache(m,s,2);a.v_scales.data=lie_attn_cache(m,s,3);a.index_keys.data=lie_attn_cache(m,s,4);
     prep_row(a,(unsigned)pos);
 }
+__global__ void prep_multi_storage(lie_cuda_attn_prep_args a,lie_attn_multi_device m,const unsigned *capacities,const unsigned *guard) {
+    if(guard && *guard) { if(!threadIdx.x)atomicOr((unsigned*)a.status.data,(unsigned)LIE_ATTN_PREP_UPSTREAM);return; }
+    int s=m.sid[blockIdx.x],pos=m.posr[blockIdx.x];
+    if(s<0 || (unsigned)s>=m.streams || pos<0 || (unsigned)pos>=capacities[s]) {
+        if(!threadIdx.x)atomicOr((unsigned*)a.status.data,(unsigned)LIE_ATTN_PREP_POSITION);return;
+    }
+    a.k.data=lie_attn_cache(m,s,0);a.v.data=lie_attn_cache(m,s,1);
+    a.k_scales.data=lie_attn_cache(m,s,2);a.v_scales.data=lie_attn_cache(m,s,3);a.index_keys.data=lie_attn_cache(m,s,4);
+    prep_row(a,(unsigned)pos);
+}
 }
 static lie_status enqueue(const lie_cuda_attn_prep_args *a,lie_cuda_span guard,lie_error *e) {
     lie_cuda_attn_prep_sizes s;lie_status st=guard.data?lie_cuda_attn_prep_guard_validate(a,guard,e):lie_cuda_attn_prep_validate(a,&s,e);if (st!=LIE_OK) return st;
@@ -123,5 +133,17 @@ extern "C" lie_status lie_cuda_attn_prep_multi_enqueue(const lie_cuda_attn_multi
     }
     if(r==cudaSuccess)return LIE_OK;
     if(e)std::snprintf(e->message,sizeof(e->message),"CUDA multi attention preparation: %s; drain stream",cudaGetErrorString(r));
+    return LIE_BACKEND_FAILED;
+}
+extern "C" lie_status lie_cuda_attn_prep_multi_storage_enqueue(const lie_cuda_attn_multi_storage *s,lie_cuda_span g,lie_error *e) {
+    const lie_cuda_attn_multi_args *a=s->args;
+    cudaStream_t stream=(cudaStream_t)a->prep.stream;cudaError_t r=cudaMemsetAsync(a->prep.status.data,0,4,stream);
+    if(r==cudaSuccess) {
+        prep_multi_storage<<<dim3(a->prep.rows,31),64,0,stream>>>(a->prep,lie_attn_multi_device_view(a),
+            (const unsigned*)s->device_capacities.data,(const unsigned*)g.data);
+        r=cudaGetLastError();
+    }
+    if(r==cudaSuccess)return LIE_OK;
+    if(e)std::snprintf(e->message,sizeof(e->message),"CUDA multi storage preparation: %s; drain stream",cudaGetErrorString(r));
     return LIE_BACKEND_FAILED;
 }

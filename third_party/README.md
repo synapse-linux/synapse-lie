@@ -1,5 +1,15 @@
 # Provenance and dependency boundaries
 
+The additive C17 mixed-capacity multi binding, metadata validators and HOST
+fixtures are first-party MIT ownership work. New integer CUDA guards dispatch
+the existing attributed numerical bodies; eleven retained bodies remain
+SHA-identical to6d9544b. Original TensorFold Step/layer/State/AttnScratch AST
+bodies execute unchanged with shape-only tensors and recorded DEVICE copies/
+calls; unused BF16 scale handles are explicitly normalized to zero.15 focused
+HOST executions and522 original comparisons pass. No imported source/license
+changes or production Python dependency are introduced. New CUDA guards and
+actual model/performance remain unqualified. [Receipt](../docs/CACHE-STORAGE.md).
+
 The QSA actual-storage/fixed-score-stride contract and enqueue wrappers are
 first-party MIT ownership work. The existing attributed numerical kernel source
 body is SHA-identical to a8fbe3d; frozen TensorFold/MiaAI source and notices are

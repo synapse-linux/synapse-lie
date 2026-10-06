@@ -1,11 +1,21 @@
 # Experimental transitional execution ABI 2
 
+Additive `lie_cuda_attn_multi_storage` ABI1 borrows an existing multi descriptor
+plus exact HOST U32 capacities and its sealed DEVICE copy. Existing structures
+and entries stay unchanged. Actual cache loans are exact for every stream and
+layer; fixed score stride and original compact NCH remain independent. Full
+validation precedes submission; all operands/metadata survive completion or
+failed draining. No allocation/upload/wait/thread/frontier is introduced.
+15 focused HOST executions and522 original comparisons pass. New CUDA bounds
+are source-only; enclosing block/layer and actual model selection remain.
+[Contract and receipt](CACHE-STORAGE.md).
+
 Additive QSA `*_storage` functions take actual cache capacity separately from
 existing `args.capacity` fixed score/workspace extent, preserving every public
 structure layout and legacy entry. Pool/score/guard span validation uses actual
 storage, with scores retaining their original fixed stride.12 focused HOST
 executions and432 original shape/launch comparisons pass. CUDA wrapper
-compilation and enclosing multi/model selection remain pending.
+compilation and enclosing block/layer/model selection remain pending.
 [Contract and receipt](CACHE-STORAGE.md).
 
 Additive `lie_cache_storage` ABI1 owns generic C17 byte planes/groups and

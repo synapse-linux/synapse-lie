@@ -1,10 +1,19 @@
 # C17 prefix state and RAM cache
 
+The additive multi storage binding borrows immutable per-stream capacity,
+cache, position and table loans through completion or failed draining. It
+publishes no cache version or accepted frontier. The caller supplies an exact
+sealed DEVICE capacity copy; HOST validation cannot establish DEVICE content.
+15 focused HOST executions and522 original comparisons pass. Actual CUDA
+state still allocates the final admitted extent; dynamic state/graph/session,
+stream-ordered retirement and new DEVICE fault qualification remain.
+[Scope and receipt](CACHE-STORAGE.md).
+
 The additive QSA storage primitive can validate current key/pool/rotary loans
 without changing fixed score stride or any accepted frontier.12 focused HOST
 executions and432 original shape/launch comparisons pass. Model state still
-allocates its final extent; multi/block/layer integration, per-stream DEVICE
-bounds, allocator/events and fresh model fault/state qualification remain.
+allocates its final extent; block/layer integration, per-stream DEVICE bound
+qualification, allocator/events and fresh model fault/state qualification remain.
 [Actual scope](CACHE-STORAGE.md).
 
 The shared [cache byte-storage owner](CACHE-STORAGE.md) publishes capacity/

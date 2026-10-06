@@ -160,6 +160,25 @@ whole algorithm/performance and actual1M model gates remain open. The C numerica
 entries still add no worker/stream/allocation/wait/HTTP/state commit; the shared
 reactive owner must retain every loan through completion or failure drain.
 
+### Additive mixed-capacity storage binding — HOST only
+
+The new `lie_cuda_attn_multi_storage` binding supplies actual per-stream HOST/
+sealed DEVICE capacities without changing existing descriptor layouts. Exact
+cache loans are checked in every layer. The C17 composer retains existing
+stage order, fixed score stride and original compact NCH, with empty scores
+when fixed extent is at most2048. No allocation/upload/thread/wait/frontier
+is added; retain metadata/operands through completion or failed draining.
+New CUDA integer guards precede per-stream cache access; eleven retained
+numerical bodies remain SHA-identical to6d9544b.
+
+15 focused Debug/Release/ASanUBSanLSan CTest executions and522 original HOST
+comparisons pass, including90 new Step/layer mixed-capacity table/view cases.
+This source-bound campaign compiles no new CUDA guard and selects no model
+path. The preceding GPU operator/model witnesses do not qualify these guards.
+Enclosing block/deferred-layer, prefill and dynamic state/graph/session binding,
+sealed DEVICE copy/fault qualification and fresh full-model/performance remain.
+[Contract and source/artifact receipt](CACHE-STORAGE.md).
+
 ### Preceding HOST and compilation checkpoints
 
 Four focused HOST contract tests pass in GCC Debug, Clang Release and

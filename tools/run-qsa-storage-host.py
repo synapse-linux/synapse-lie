@@ -24,6 +24,22 @@ def main():
                'tools/check-qsa-storage-original.py', 'tools/run-qsa-storage-host.py']
     hashes = {name: hashlib.sha256((root/name).read_bytes()).hexdigest() for name in sources}
     numerical = (root/'kernels/cuda/qsa_score.cu').read_bytes().split(b'\nenum { COMBINED=')[0]
+    # A later additive integer-only capacity guard dispatches the unchanged
+    # pool_block. Keep this legacy-body audit reusable without pretending the
+    # added dispatch is itself a qualified CUDA kernel.
+    marker = b'__global__ void pool_multi_storage('
+    additional_dispatch = None
+    if marker in numerical:
+        start = numerical.index(marker)
+        at = numerical.index(b'{', start)
+        depth = 1
+        end = at+1
+        while depth:
+            depth += (numerical[end] == ord('{')) - (numerical[end] == ord('}'))
+            end += 1
+        assert numerical[end:end+1] == b'\n'
+        additional_dispatch = hashlib.sha256(numerical[start:end+1]).hexdigest()
+        numerical = numerical[:start]+numerical[end+1:]
     prior = subprocess.run(['git', 'show', 'a8fbe3d:kernels/cuda/qsa_score.cu'], cwd=root, capture_output=True)
     assert prior.returncode == 0 and numerical == prior.stdout.split(b'\nenum { COMBINED=')[0]
     configs = [('san', 'gcc', 'Debug')] if args.san else [('debug', 'gcc', 'Debug'), ('release', 'clang', 'Release')]
@@ -56,6 +72,7 @@ def main():
     proof = {'scope': 'HOST metadata/alias/original-AST controls only; CUDA wrapper source is not compiled or model-selected here',
              'commands': records, 'source_sha256': hashes, 'sources_unchanged': unchanged,
              'numerical_body_sha256': hashlib.sha256(numerical).hexdigest(),
+             'additional_uncompiled_storage_pool_dispatch_sha256': additional_dispatch,
              'numerical_body_unchanged_from': 'a8fbe3d', 'focused_ctest_count': 4,
              'exit_code': records[-1]['exit_code'] if unchanged else 125}
     (output/'result.json').write_text(json.dumps(proof, indent=2)+'\n')

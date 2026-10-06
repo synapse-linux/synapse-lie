@@ -1,5 +1,16 @@
 # DS4 / synapse-lie coordination
 
+## Dynamic multi storage HOST checkpoint — 2026-10-06
+
+Only feature/dgx-spark source, persistent local HOST builds/evidence and docs
+change.15 focused CTest executions and522 unchanged-original comparisons pass
+with leak detection enabled. Eleven retained CUDA bodies remain unchanged;
+new per-stream capacity guards are uncompiled and not model-selected. Final
+raw evidence is multi-storage-host-r2/san-r2; preparation/r1 stays immutable.
+No remote/GPU action, lease/reservation, model hash/conversion, service, tuning,
+publication or .157/.161/DS4/MTP/vision action occurs. A dedicated `.158`
+SDK/model run still requires fresh admission. [Scope](CACHE-STORAGE.md).
+
 ## QSA storage/stride HOST checkpoint — 2026-10-06
 
 Only feature/dgx-spark source, persistent local HOST builds/evidence and docs

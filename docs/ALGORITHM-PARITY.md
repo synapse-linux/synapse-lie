@@ -15,10 +15,20 @@ transfer placement, broader batching and matched performance remain gates.
 
 ## Dynamic cache byte ownership prepared
 
+Multi-stream C17 storage composition now retains actual per-stream cache
+extents while preserving original fixed score stride and compact partial NCH.
+15 focused HOST executions and522 unchanged-original comparisons pass,
+including90 new Step/layer table/view cases. Eleven retained CUDA bodies stay
+SHA-identical to6d9544b. New integer DEVICE capacity guards are source-only;
+their compilation/execution, sealed capacity publication and model selection
+are not qualified. Block/deferred-layer, prefill and dynamic state integration
+remain before original allocator/memory-gate/shared-buffer/transfer/batching
+and fresh whole-model/performance gates. [Exact scope](CACHE-STORAGE.md).
+
 QSA primitive contracts now separate actual key/pool/rotary storage from fixed
 score-column stride without changing its numerical source body.12 focused
 HOST executions and432 unchanged-original shape/launch comparisons pass.
-Enclosing multi/block/layer and per-stream DEVICE bounds, dynamic state and
+Enclosing block/layer and per-stream DEVICE bound qualification, dynamic state and
 CUDA wrapper/model qualification still require integration. These HOST controls
 add no whole-engine/performance acceptance. [Scope](CACHE-STORAGE.md).
 

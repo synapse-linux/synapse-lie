@@ -149,15 +149,62 @@ Raw controls are persistent under `evidence/qsa-storage-host-r1` and
 binds14 directly pre/post-hashed files,24 artifacts/build records and23 raw
 files. It is distinct from the byte-owner and actual-model receipts.
 
+## Per-stream multi storage composition
+
+The additive `lie_cuda_attn_multi_storage` ABI1 borrows a base multi descriptor,
+an exact HOST U32 capacity vector and its exact sealed DEVICE copy. The base
+capacity/context retain the fixed workspace extent. Each stream's six cache
+loans in every layer have its actual extent: K/V positions, optional KV8 scales,
+indexer rows and ceil(actual/4) pooled blocks. First-stream bindings and duplicate
+primitive spans must agree with those exact loans. Bounds, HOST/DEVICE metadata,
+positions, guards and all used operand prefixes are validated before dispatch.
+The caller supplies sealed DEVICE copies; metadata validation cannot prove
+DEVICE contents. Keep the binding and all loans immutable through completion
+or checked failed draining. There is no ownership transfer or state commit.
+
+C17 composition retains preparation, pooling, per-sparse-stream score/select
+and chunks/merge order. Prep/attention views use actual cache capacity while
+QSA/selection retain the fixed score stride. Partial scratch uses original
+NCH=ceil(min(fixed,2051)/512). At fixed extents at most2048, score spans are empty
+as in original AttnScratch and no score/select dispatch occurs. Explicit LIE
+status arrays remain. A submission failure stops immediately; in-place cache
+candidates are dirty and retain all loans until draining. No allocation, upload,
+worker, wait or accepted frontier is introduced by this composition.
+
+New integer CUDA guards check per-stream DEVICE capacity before prep cache
+access, pooling or attention planning. They call the existing numerical bodies;
+eleven retained DEVICE function bodies are SHA-identical to6d9544b. These new
+guards and enqueue wrappers are source-only in this qualification: no CUDA
+compilation, DEVICE fault control or actual model selection is established.
+
+Five focused suites pass in GCC Debug, Clang Release and ASan/UBSan/LSan,
+15 executions. Thirty mixed-capacity shapes per configuration cover BF16/KV8,
+fixed extents128/1024/8199/262151/1048583, actual256/8192/fixed rotations,
+dense/sparse streams and exact compact partial allocations. Unchanged original
+Step constructor/layer, State, KVCache, AttnScratch and qsa_rows AST bodies
+produce matching HOST table prefixes and views. Shape-only tensors bind fixture
+addresses and record DEVICE copies/kernel calls; unused BF16 scale handles
+are normalized to zero. This is no numerical CPU/GPU forward or actual1M
+context/fit evidence. Retained QSA144-case matrices pass too:90 multi plus432
+QSA original comparisons,522 total. Native refusal, alias, unchanged metadata
+and every submission-failure boundary controls also pass.
+
+Final raw records are `evidence/multi-storage-host-r2` and
+`evidence/multi-storage-san-r2`. The
+[source/artifact-bound receipt](benchmarks/2026-10-06/read-ahead/multi-storage-host-qualified.json)
+binds25 direct pre/post-hashed files,27 artifacts/build records and35 final raw
+files. Preparation and provisional r1 records remain separately hashed39 files.
+No GPU or remote action occurs; preceding GPU evidence remains bound to its
+own sources. This closes the HOST multi contract, not the whole model gate.
+
 ## Integration gates
 
-The QSA primitive split is prepared above. Current multi/block/layer and model
-descriptors still conflate actual KV/index/pool storage extent with fixed QSA
-score/chunk workspace stride. Selecting smaller cache loans requires extending
-the strict split across those enclosing contracts and per-stream DEVICE guards,
-preserving original fixed scratch geometry and validating each stream's actual
-storage. An undersized allocation must never be represented as an oversized
-span.
+The primitive and multi splits are prepared above. Current enclosing block/
+deferred-layer and model descriptors still conflate actual KV/index/pool storage
+extent with fixed QSA/workspace stride. Smaller cache loans require the strict
+split across those enclosing contracts and prefill. New per-stream DEVICE
+guards still need compilation and actual fault qualification. An undersized
+allocation must never be represented as an oversized span.
 
 Subsequent work binds real CUDA allocation/copy/events/retirement and the model
 state; refreshes tables on completed cache versions; restores original memory
@@ -166,4 +213,7 @@ placement and converged batching; then obtains fresh source-bound ARM64/SM121
 whole-model and fault evidence. Matched uninstrumented PP/TG and reactive
 comparisons follow complete algorithm alignment. The preceding qualified
 C1/128K GPU witness is preserved separately and is not reused as qualification
-of this new owner.
+of this new owner. HOST byte/order agreement does not establish equivalence to
+the original CUDA stream-ordered allocator/deferred tensor retirement. That
+policy must be qualified before introducing completion barriers or freeing
+old cache loans in actual inference.
