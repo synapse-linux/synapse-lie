@@ -188,14 +188,21 @@ static int wait_for(struct pollfd *fds,nfds_t count,int timeout) {
 }
 static int run_trial(const struct bench_options *o,const struct bench_plan *p,
                      lie_cuda_qwen_weights *weights,lie_io *io,lie_qwen_ple_pipeline *pipeline,lie_wake *notice,const int32_t *ids,
-                     uint32_t n,FILE *out,uint64_t load_ns,uint64_t setup_start) {
+                     uint32_t n,FILE *out,uint64_t load_ns,uint64_t setup_start,lie_cuda_qwen_execution **slots) {
     struct bench_request q[BENCH_USERS]={0};lie_error error={0};lie_status r;
     int status=0,retained=0;uint64_t setup_end=0,start=0,end=0;
 #define CHECK(call,label) do { r=(call);if(r!=LIE_OK) { diagnostic(label,r,&error);status=3;goto cleanup; } } while(0)
     for(uint32_t i=0;i<o->users;++i) {
         q[i].ids=calloc(o->outputs,sizeof(*q[i].ids));q[i].times=calloc(o->outputs,sizeof(*q[i].times));
         if(!q[i].ids || !q[i].times || lie_flow_create(&p->flow,&q[i].flow)!=LIE_FLOW_OK) { status=3;goto cleanup; }
-        CHECK(o->original_gdn?lie_cuda_qwen_execution_ahead_dynamic_create_reserved(weights,io,pipeline,&p->session,p->cache_reserve,&q[i].owner,&q[i].execution,&q[i].window,&q[i].admission,&error):lie_cuda_qwen_execution_create(weights,io,&p->session,&q[i].owner,&q[i].execution,&error),"session creation");
+        if(slots) {
+            q[i].owner=slots[i];
+            r=q[i].owner?lie_cuda_qwen_execution_rebind(q[i].owner,&q[i].execution,&q[i].window,&q[i].admission,&error):
+                lie_cuda_qwen_execution_ahead_reusable_create_reserved(weights,io,pipeline,&p->session,p->cache_reserve,&q[i].owner,&q[i].execution,&q[i].window,&q[i].admission,&error);
+            slots[i]=q[i].owner;CHECK(r,"reusable slot binding");
+        } else {
+            CHECK(o->original_gdn?lie_cuda_qwen_execution_ahead_dynamic_create_reserved(weights,io,pipeline,&p->session,p->cache_reserve,&q[i].owner,&q[i].execution,&q[i].window,&q[i].admission,&error):lie_cuda_qwen_execution_create(weights,io,&p->session,&q[i].owner,&q[i].execution,&error),"session creation");
+        }
         if(o->host_sampling)q[i].execution.sampling=NULL;
         CHECK(o->original_gdn?lie_generator_create_admitted(&q[i].execution,&q[i].window,&q[i].admission,ids,n,&p->generator,q[i].flow,&q[i].generator,&error):lie_generator_create(&q[i].execution,ids,n,&p->generator,q[i].flow,&q[i].generator,&error),"generator creation");
     }
@@ -266,12 +273,16 @@ cleanup:
     if(retained) { fputs("Retirement failed; borrowed resources retained until process exit\n",stderr);return 4; }
     for(uint32_t i=0;i<o->users;++i) {
         if(q[i].generator && lie_generator_close(&q[i].generator,&error)!=LIE_OK)return 4;
+        if(slots && q[i].execution.retire) {
+            uint32_t done=0;lie_execution_phase wait;
+            if(q[i].execution.retire(q[i].execution.context,&done,&wait,&error)!=LIE_OK || !done)return 4;
+        }
         if(q[i].flow) {
             lie_flow_event event;
             while(lie_flow_next(q[i].flow,&event)==LIE_FLOW_OK && event.end==LIE_FLOW_ACTIVE)if(lie_flow_release(q[i].flow,event.ticket)!=LIE_FLOW_OK)return 4;
             if(lie_flow_destroy(&q[i].flow)!=LIE_FLOW_OK)return 4;
         }
-        if(q[i].owner && lie_cuda_qwen_execution_close(&q[i].owner,&error)!=LIE_OK)return 4;
+        if(!slots && q[i].owner && lie_cuda_qwen_execution_close(&q[i].owner,&error)!=LIE_OK)return 4;
     }
     uint64_t retired=now_ns();
     if(!o->resident) { fprintf(out,"{\"event\":\"input\",\"ids\":[");for(uint32_t i=0;i<n;++i)fprintf(out,"%s%d",i?",":"",ids[i]);fputs("]}\n",out); }
@@ -322,7 +333,7 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     fprintf(out,",\"ple_flow\":\"%s\",\"future_io_queues\":%u,\"future_io_workers\":%u,\"future_io_worker_stack_bytes\":%"PRIu64",\"gather_pool_workers\":%u,\"gather_pool_worker_stack_bytes\":%"PRIu64",\"direct_io_workers\":%u,\"future_host_bytes\":%"PRIu64",\"future_queue_bytes\":%"PRIu64,
             o->original_gdn?"original-read-ahead":"current-window",p.pipeline_sizes.tables,p.pipeline_sizes.tables,(uint64_t)p.pipeline_sizes.tables*LIE_IO_WORKER_STACK_BYTES,
             p.pipeline_sizes.tables*o->io_workers,(uint64_t)p.pipeline_sizes.tables*o->io_workers*LIE_IO_WORKER_STACK_BYTES,p.io.workers,p.pipeline_sizes.own_host_bytes,p.pipeline_sizes.queue_bytes);
-    if(o->resident)fprintf(out,",\"warmups\":%u,\"repetitions\":%u,\"state_policy\":\"fresh-session-per-trial\"",o->warmups,o->repetitions);
+    if(o->resident)fprintf(out,",\"warmups\":%u,\"repetitions\":%u,\"state_policy\":\"%s\"",o->warmups,o->repetitions,o->original_gdn?"reusable-slot-per-user":"fresh-session-per-trial");
     fputs("}\n",out);
     if(fflush(out))return 3;
     if(o->plan_only)return 0;
@@ -332,6 +343,7 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     if(ce!=cudaSuccess || p.accounted>available) { fputs("CUDA memory observation refused the accounted plan\n",stderr);return 2; }
 #endif
     lie_cuda_qwen_weights *weights=NULL;lie_io *io=NULL;lie_qwen_ple_pipeline *pipeline=NULL;lie_wake *notice=NULL;
+    lie_cuda_qwen_execution *slots[BENCH_USERS]={0};
     int status=0;uint32_t trials=0;uint64_t begin=now_ns(),load_end=0,io_end=0;
     if(!begin)return 3;
     if(o->resident) {
@@ -367,7 +379,7 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
             fprintf(out,"{\"event\":\"trial\",\"trial\":%u,\"warmup\":%s}\n",trial,trial<o->warmups?"true":"false");
             if(fflush(out)) { status=3;break; }
         }
-        status=run_trial(o,&p,weights,io,pipeline,notice,ids,n,out,load_end-load_start,o->resident?now_ns():load_end);
+        status=run_trial(o,&p,weights,io,pipeline,notice,ids,n,out,load_end-load_start,o->resident?now_ns():load_end,o->resident && o->original_gdn?slots:NULL);
         if(status==4)return 4; /* Preserve the shared owners while a session may hold a loan. */
         ++trials;
         if(o->resident)fprintf(out,"{\"event\":\"trial_complete\",\"trial\":%u,\"exit_code\":%d}\n",trial,status);
@@ -375,6 +387,7 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
         if(status)break;
     }
 cleanup:
+    for(uint32_t i=0;i<o->users;++i)if(slots[i] && lie_cuda_qwen_execution_close(&slots[i],&error)!=LIE_OK)return 4;
     if(pipeline) {
         lie_qwen_ple_pipeline_state ps;r=lie_qwen_ple_pipeline_snapshot(pipeline,&ps,&error);
         if(r!=LIE_OK) { diagnostic("PLE pipeline snapshot",r,&error);return 4; }
@@ -403,7 +416,7 @@ static void usage(void) {
           "  --io-workers N        Fixed I/O workers, 1..64 (default 16); one inference owner\n"
           "  --sampling device|host  Device default; host is an explicit comparison control\n"
           "  --gdn-flow eager|original  Original retained pending decode (qualification opt-in)\n"
-          "  --warmups N --repetitions N  Resident trials; fresh sessions, one weight load (total <=128)\n"
+          "  --warmups N --repetitions N  Resident trials, one weight load (total <=128); original flow reuses slots\n"
           "  --prefill-heads  Compute unused intermediate prompt logits for comparison\n"
           "Input: whitespace-separated physical token IDs. CUDA text AR; no tokenizer, MTP or vision.\n",stdout);
 }

@@ -168,6 +168,54 @@ lie_status lie_cuda_qwen_state_cache_ensure(lie_cuda_qwen_state *s,uint32_t need
     if(r!=LIE_OK)s->status.phase=LIE_QWEN_STATE_FAILED;
     return r;
 }
+lie_status lie_cuda_qwen_state_reset(lie_cuda_qwen_state *s,lie_error *e) {
+    lie_status r=owner(s,0,e);if(r!=LIE_OK)return r;
+    if(s->status.phase!=LIE_QWEN_STATE_IDLE || s->status.holds || s->options.rope_axes)
+        return fail(e,LIE_INVALID,"CUDA text state reset requires a retired idle context without loans");
+    if(s->cycle) {
+        lie_pending_rows_status p;r=lie_pending_rows_snapshot(s->cycle->core,&p,e);if(r!=LIE_OK)return r;
+        if(s->cycle->attached || p.phase!=LIE_PENDING_IDLE || p.registered_streams!=1)
+            return fail(e,LIE_INVALID,"CUDA text state still retains an active pending cycle");
+    }
+    /* State.reset does not clear KV/index/pool buffers, reallocate them or
+     * reset the cache epoch. It resets only the retired accepted context. */
+    for(uint32_t i=0;i<s->config.layers;++i)for(uint32_t j=0;j<2;++j) {
+        r=zero(s,s->layout.layer[i].convolution[j],e);if(r!=LIE_OK)return r;
+        r=zero(s,s->layout.layer[i].recurrent[j],e);if(r!=LIE_OK)return r;
+    }
+    for(uint32_t i=0;i<s->config.ple_count;++i)for(uint32_t j=0;j<2;++j) {
+        r=zero(s,s->layout.tail[i][j],e);if(r!=LIE_OK)return r;
+    }
+    r=zero(s,s->layout.position,e);if(r!=LIE_OK)return r;
+    if(s->cycle) {
+        /* Retire this context's final pending row without replaying it into
+         * the next request. Shared scratch parity/generations stay monotonic. */
+        r=lie_pending_rows_remove(s->cycle->core,1,1,e);
+        if(r==LIE_OK)r=lie_pending_rows_add(s->cycle->core,1,e);
+        if(r!=LIE_OK) { s->status.phase=LIE_QWEN_STATE_FAILED;return r; }
+        s->cycle->decode_seen=s->cycle->selected=0;s->cycle->mode=1;
+    }
+    memset(s->history,0,sizeof(s->history));memset(s->candidate_history,0,sizeof(s->candidate_history));
+    if(s->config.ple_count)for(uint32_t i=0;i<s->config.ngram_size-1;++i)s->history[i]=(int32_t)s->config.ple_eos;
+    uint64_t generation=s->status.generation;
+    s->status=(lie_cuda_qwen_state_status){.generation=generation,.phase=LIE_QWEN_STATE_IDLE};
+    return LIE_OK;
+}
+lie_status lie_cuda_qwen_state_recycle(lie_cuda_qwen_state *s,lie_error *e) {
+    lie_status r=owner(s,0,e);if(r!=LIE_OK)return r;
+    if(!s->dynamic_cache || !s->cache_owner)return fail(e,LIE_INVALID,"CUDA slot recycle requires dynamic text cache ownership");
+    r=lie_cuda_qwen_state_reset(s,e);if(r!=LIE_OK)return r;
+    lie_cache_storage_status z;r=lie_cache_storage_snapshot(s->cache_owner,&z,e);if(r!=LIE_OK)return r;
+    if(z.positions<=256)return LIE_OK;
+    uint32_t keep[LIE_QWEN_MLX_LAYERS+1]={0};
+    uint32_t layers=s->layout.sizes.attention_layers+(s->config.mtp_layers!=0);
+    uint32_t first=s->layout.cache_capacity<256?s->layout.cache_capacity:256;
+    r=lie_cache_storage_resize_layers(s->cache_owner,first,keep,layers,e);
+    if(r==LIE_OK)r=cache_submit(s,e);
+    if(r!=LIE_OK)s->status.phase=LIE_QWEN_STATE_FAILED;
+    /* Original _shrink retains idle allocator segments; only _grow empties. */
+    return r;
+}
 lie_status lie_cuda_qwen_state_auxiliary_cache_borrow(lie_cuda_qwen_state *s,uint32_t index,lie_cuda_qwen_layer_state *out,lie_error *e) {
     lie_status r=owner(s,0,e);if(r!=LIE_OK)return r;
     if(!out || index || !s->dynamic_cache || !s->config.mtp_layers || !s->cache_owner)

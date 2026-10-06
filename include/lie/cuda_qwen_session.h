@@ -65,6 +65,12 @@ lie_status lie_cuda_qwen_session_ahead_dynamic_create_reserved(lie_cuda_qwen_wei
  * min(physical limit,position+8); prompt-piece begin never grows the cache. */
 lie_status lie_cuda_qwen_session_prepare_prompt(lie_cuda_qwen_session *,uint32_t prompt_tokens,uint32_t max_outputs,lie_error *);
 lie_status lie_cuda_qwen_session_cache_snapshot(lie_cuda_qwen_session *,lie_cuda_qwen_cache_status *,lie_error *);
+/* Retired dynamic IDLE slot only, after all window/logit/I/O consumers have
+ * resolved. Retains graph, state, completion, pipeline and weight ownership;
+ * resets accepted text state/history and shrinks cache as original _shrink.
+ * Ticket generations and cache epochs are never reset. Failed/active slots
+ * refuse reuse. No inference worker or extra wake is added. */
+lie_status lie_cuda_qwen_session_recycle(lie_cuda_qwen_session *,lie_error *);
 /* Copies physical token IDs, derives/schedules every sparse PLE read, attaches
  * the graph. All admission/queue-capacity refusals precede mutation. No wait.
  * Modes DECODE/PREFILL return last-row vocabulary logits (AR). PREFILL_STATE

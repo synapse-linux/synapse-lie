@@ -199,6 +199,55 @@ static void dynamic_room(const lie_qwen_model_weights *h,lie_cuda_qwen_weights *
     ok(lie_generator_close(&g,&error));assert(lie_flow_destroy(&flow)==LIE_FLOW_OK);ok(lie_cuda_qwen_execution_close(&owner,&error));close_pipeline(&p,q,wake);free(prompt);
     puts("Dynamic original session: whole8184 prompt before first33-row piece, no chunk growth or extra first-decode check, later round8193 with clipped8199 growth PASS (HOST/STUB ONLY)");
 }
+static void reusable_generation(const lie_qwen_model_weights *h,lie_cuda_qwen_weights *weights,lie_io *q,lie_wake *wake) {
+    extern unsigned session_test_state_creates;
+    unsigned creates=session_test_state_creates;
+    lie_qwen_ple_pipeline *p=NULL;lie_qwen_ple_pipeline_options po={33,4,1,SIZE_MAX};ok(lie_qwen_ple_pipeline_create(h,q,wake,&po,&p,&error));
+    lie_cuda_qwen_session_options o={8192,33,8,10,UINT64_MAX,UINT64_MAX,UINT64_MAX};
+    lie_cuda_qwen_execution *owner=NULL;lie_execution x;lie_execution_prompt_window window;lie_execution_admission admission;
+    ok(lie_cuda_qwen_execution_ahead_reusable_create_reserved(weights,q,p,&o,7,&owner,&x,&window,&admission,&error));
+    lie_cuda_qwen_cache_status cache;int32_t prompt[257]={0};uint64_t preceding_generation=0;
+    for(unsigned trial=0;trial<3;++trial) {
+        lie_execution before=x;lie_execution_prompt_window previous=window;lie_execution_admission saved=admission;
+        assert(lie_cuda_qwen_execution_rebind(owner,&x,&window,&admission,&error)==LIE_INVALID);
+        assert(!memcmp(&x,&before,sizeof(x)) && !memcmp(&window,&previous,sizeof(window)) && !memcmp(&admission,&saved,sizeof(admission)));
+        lie_generator_options go={.sampling={1234,0,.95,20},.max_tokens=3,.memory_budget_bytes=65536};lie_generator *g=NULL;
+        lie_flow *flow=NULL;lie_flow_options fo={1,sizeof(lie_generator_token),65536};assert(lie_flow_create(&fo,&flow)==LIE_FLOW_OK);
+        ok(lie_generator_create_admitted(&x,&window,&admission,prompt,257,&go,flow,&g,&error));
+        if(trial==2)assert(lie_flow_cancel(flow)==LIE_FLOW_OK);
+        else assert(lie_flow_request(flow,3)==LIE_FLOW_OK);
+        lie_generator_state st={0};unsigned delivered=0,cancelled=0;
+        for(unsigned loop=0;loop<20000;++loop) {
+            drain(q,wake);ok(lie_generator_advance(g,&error));ok(lie_generator_snapshot(g,&st,&error));
+            if(trial==1 && st.active && !cancelled) { assert(lie_flow_cancel(flow)==LIE_FLOW_OK);cancelled=1; }
+            assert(lie_flow_drain(flow,LIE_FLOW_OUTPUT_READY)==LIE_FLOW_OK);
+            for(;;) {
+                lie_flow_event out;lie_flow_status r=lie_flow_next(flow,&out);if(r==LIE_FLOW_WOULD_BLOCK)break;assert(r==LIE_FLOW_OK);
+                if(out.end!=LIE_FLOW_ACTIVE)break;
+                lie_generator_token token;memcpy(&token,out.data,sizeof(token));assert(token.token==0 && token.ordinal==delivered++);
+                assert(lie_flow_release(flow,out.ticket)==LIE_FLOW_OK);
+            }
+            if(st.phase==LIE_GENERATOR_DONE)break;
+            if(st.phase==LIE_GENERATOR_RUNNABLE || st.phase==LIE_GENERATOR_WAIT_CREDIT)continue;
+            struct pollfd fds[4];nfds_t n=0;for(unsigned i=0;i<4;++i) { int fd=lie_generator_fd(g,i);if(fd>=0)fds[n++]=(struct pollfd){fd,POLLIN,0}; }
+            assert(n);int r;do { r=poll(fds,n,5000); }while(r<0 && errno==EINTR);assert(r>0);
+        }
+        assert(st.phase==LIE_GENERATOR_DONE && (trial?st.outcome==LIE_CANCELLED:st.outcome==LIE_OK));
+        assert(trial?delivered==0:delivered==3);
+        uint32_t done=0;lie_execution_phase wait;ok(x.retire(x.context,&done,&wait,&error));assert(done);
+        lie_execution_state empty;ok(x.snapshot(x.context,&empty,&error));assert(empty.phase==LIE_EXECUTION_RETIRED);
+        ok(lie_cuda_qwen_execution_cache_snapshot(owner,&cache,&error));assert(cache.capacity==256 && cache.version==(trial?4:2));
+        lie_cuda_qwen_cache_status unchanged;ok(lie_cuda_qwen_execution_cache_snapshot(owner,&unchanged,&error));assert(unchanged.version==cache.version);
+        ok(lie_generator_close(&g,&error));assert(lie_flow_destroy(&flow)==LIE_FLOW_OK);
+        ok(lie_cuda_qwen_execution_rebind(owner,&x,&window,&admission,&error));
+        ok(x.snapshot(x.context,&empty,&error));assert(empty.phase==LIE_EXECUTION_IDLE && !empty.position && !empty.rows && empty.ticket>=preceding_generation);
+        if(trial<2)assert(empty.ticket>preceding_generation);
+        preceding_generation=empty.ticket;
+        assert(session_test_state_creates==creates+1 && snapshot(p).borrowers==1 && !snapshot(p).consumers);
+    }
+    ok(lie_cuda_qwen_execution_close(&owner,&error));assert(!snapshot(p).borrowers);close_pipeline(&p,q,wake);
+    puts("One retained dynamic slot: repeat request, active/no-credit cancellation, versions0/1/2/3/4 and monotonic tickets PASS (HOST/STUB ONLY)");
+}
 int main(void) {
     creator=pthread_self();qwen_model_fixture f;qwen_model_fixture_create(&f);lie_weight_index *index=NULL;lie_qwen_model_weights *h=NULL;
     ok(lie_weight_index_open(f.directory,&index,&error));ok(lie_qwen_model_weights_bind(index,&f.config,&h,&error));ok(lie_qwen_model_weights_verify(h,&error));
@@ -207,6 +256,7 @@ int main(void) {
     for(uint32_t mode=0;mode<3;++mode)generation(h,weights,q,wake,mode,0);
     for(uint32_t mode=0;mode<3;++mode)generation(h,weights,q,wake,mode,1);
     dynamic_room(h,weights,q,wake);
+    reusable_generation(h,weights,q,wake);
     assert(lie_io_stop(q)==LIE_IO_OK);
     for(;;) { drain(q,wake);lie_io_state s;assert(lie_io_snapshot(q,&s)==LIE_IO_OK);if(s.worker_done)break;readable(lie_wake_fd(wake,LIE_WAKE_NOTICE)); }
     assert(lie_io_close(&q)==LIE_IO_OK);ok(lie_wake_close(&wake,&error));ok(lie_cuda_qwen_weights_close(&weights,&error));lie_qwen_model_weights_close(&h);lie_weight_index_close(&index);qwen_model_fixture_close(&f);

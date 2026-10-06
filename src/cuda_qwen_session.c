@@ -167,7 +167,7 @@ static lie_status prepare_cache(lie_cuda_qwen_session *s,uint32_t position,lie_e
 }
 lie_status lie_cuda_qwen_session_prepare_prompt(lie_cuda_qwen_session *s,uint32_t prompt,uint32_t outputs,lie_error *e) {
     lie_status r=check(s,0,e);if(r!=LIE_OK)return r;
-    if(!s->dynamic_cache || s->prompt_prepared || s->status.phase!=LIE_QWEN_SESSION_IDLE || s->status.position || s->status.generation ||
+    if(!s->dynamic_cache || s->prompt_prepared || s->status.phase!=LIE_QWEN_SESSION_IDLE || s->status.position ||
        !prompt || prompt>s->options.capacity || !outputs || outputs>s->options.capacity-prompt)
         return fail(e,LIE_INVALID,"Invalid complete Qwen prompt admission");
     r=prepare_cache(s,prompt,e);if(r!=LIE_OK)return r;
@@ -176,6 +176,22 @@ lie_status lie_cuda_qwen_session_prepare_prompt(lie_cuda_qwen_session *s,uint32_
 lie_status lie_cuda_qwen_session_cache_snapshot(lie_cuda_qwen_session *s,lie_cuda_qwen_cache_status *out,lie_error *e) {
     lie_status r=check(s,1,e);if(r!=LIE_OK)return r;
     return lie_cuda_qwen_state_cache_snapshot(s->state,out,e);
+}
+lie_status lie_cuda_qwen_session_recycle(lie_cuda_qwen_session *s,lie_error *e) {
+    lie_status r=check(s,0,e);if(r!=LIE_OK)return r;
+    if(!s->dynamic_cache || s->status.phase!=LIE_QWEN_SESSION_IDLE || s->status.rows || s->graph_active || s->io_hold)
+        return fail(e,LIE_INVALID,"Qwen slot recycle requires a retired dynamic idle session");
+    for(uint32_t i=0;i<s->config->ple_count;++i)if(s->jobs[i].state)
+        return fail(e,LIE_INVALID,"Qwen slot still has a PLE consumer");
+    r=lie_cuda_qwen_state_recycle(s->state,e);
+    if(r!=LIE_OK) {
+        if(r!=LIE_INVALID && r!=LIE_WRONG_OWNER)return broken(s,e,NULL);
+        return r;
+    }
+    uint64_t generation=s->status.generation;
+    s->status=(lie_cuda_qwen_session_status){.generation=generation,.phase=LIE_QWEN_SESSION_IDLE};
+    s->stage=s->waiting=s->ordinal=s->mode=s->prompt_prepared=s->prompt_tokens=s->device_sampling=0;
+    return LIE_OK;
 }
 static void cancel_reads(lie_cuda_qwen_session *s) {
     for(unsigned i=0;i<s->config->ple_count;++i)if(s->jobs[i].state==1) {

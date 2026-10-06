@@ -89,6 +89,19 @@ lie_status lie_cuda_qwen_state_cache_snapshot(lie_cuda_qwen_state *,lie_cuda_qwe
  * No per-layer device wait/event/worker or accepted-frontier change. Logical
  * begin limits stay unchanged. Current borrowed cache views end on growth. */
 lie_status lie_cuda_qwen_state_cache_ensure(lie_cuda_qwen_state *,uint32_t needed,lie_error *);
+/* Retired IDLE/no holds only. Reset accepted recurrent/conv/PLE state and
+ * history on the same compute queue, retaining cache allocations and their
+ * version. Pending decode operands of the retired context are explicitly
+ * abandoned; scratch parity and monotonic ticket generations are preserved.
+ * No allocation, device drain, worker or new completion source is added.
+ * Previously borrowed state views expire. CUDA failure poisons the handle. */
+lie_status lie_cuda_qwen_state_reset(lie_cuda_qwen_state *,lie_error *);
+/* Original MultiDecoder._shrink for a retired dynamic slot: reset first,
+ * then resize to min(256,physical limit) iff capacity>256. Version changes
+ * only on an actual resize. Ordered retirement retains idle pool segments;
+ * unlike growth it does not call empty_cache. Fixed constructors refuse this
+ * operation. Final retained operands/views must no longer have consumers. */
+lie_status lie_cuda_qwen_state_recycle(lie_cuda_qwen_state *,lie_error *);
 /* All methods are creator-thread/current-device only. Private nondefault
  * compute stream, one fixed-state arena and one pinned control/token allocation.
  * The dynamic constructor also owns its cache pool segments.

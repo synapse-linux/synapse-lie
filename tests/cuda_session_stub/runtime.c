@@ -79,6 +79,15 @@ lie_status lie_cuda_qwen_state_cache_ensure(lie_cuda_qwen_state *s,uint32_t need
     return LIE_OK;
 }
 lie_status lie_cuda_qwen_state_snapshot(lie_cuda_qwen_state *s,lie_cuda_qwen_state_status *out,lie_error *e) { (void)e;*out=s->status;return LIE_OK; }
+lie_status lie_cuda_qwen_state_recycle(lie_cuda_qwen_state *s,lie_error *e) {
+    (void)e;if(!s->dynamic || s->status.phase!=LIE_QWEN_STATE_IDLE || s->status.holds)return LIE_INVALID;
+    if(reject(29)) { s->status.phase=LIE_QWEN_STATE_FAILED;return LIE_BACKEND_FAILED; }
+    uint64_t generation=s->status.generation;
+    s->status=(lie_cuda_qwen_state_status){.generation=generation,.phase=LIE_QWEN_STATE_IDLE};
+    for(uint32_t i=0;i<s->c.ngram_size-1;++i)s->history[i]=(int32_t)s->c.ple_eos;
+    if(s->cache_capacity>256) { s->cache_capacity=s->cache_limit<256?s->cache_limit:256;++s->cache_version; }
+    return LIE_OK;
+}
 lie_status lie_cuda_qwen_state_borrow(lie_cuda_qwen_state *s,lie_cuda_qwen_state_view *out,lie_error *e) { (void)e;if(reject(BORROW))return LIE_BACKEND_FAILED;*out=(lie_cuda_qwen_state_view){.stream=s,.tokens=s->tokens,.history=s->history,.rows=s->status.rows,.current=s->status.current};return LIE_OK; }
 lie_status lie_cuda_qwen_state_hold(lie_cuda_qwen_state *s,lie_error *e) { (void)e;if(reject(HOLD))return LIE_BACKEND_FAILED;++s->status.holds;return LIE_OK; }
 lie_status lie_cuda_qwen_state_release(lie_cuda_qwen_state *s,lie_error *e) { (void)e;if(reject(RELEASE))return LIE_BACKEND_FAILED;assert(s->status.holds);--s->status.holds;return LIE_OK; }

@@ -1,5 +1,14 @@
 # synapse-lie — Local Inference Engine
 
+The dynamic C17 text executor now supports retired-slot reset/shrink/rebind.
+Resident original-profile CUDA bench trials reuse one slot per user and keep
+ticket/cache counters monotonic.45 focused HOST CTests,12 unchanged-original
+reset/shrink controls,72 cache byte/operation cases and three round controls
+pass in Debug/Release/ASan/UBSan/LSan. A new shared C17 MemoryGate separately
+passes six HOST tests and6144 original metadata operations. Global CUDA gate
+selection and original startup warmup remain open.
+[Reusable-slot scope](docs/REUSABLE-SLOTS.md), [shared gate](docs/MEMORY-GATE.md).
+
 The dynamic original-profile C17 path now physically owns the model's head
 cache even with AR drafting disabled. Shared cache storage supports ordered
 initialization partitions and independent accepted frontiers: main caches keep
@@ -9,14 +18,18 @@ All45 focused HOST CTests,72 unchanged-original State/KV byte-and-operation
 comparisons and three original round/_fill control comparisons pass, including
 ASan/UBSan/LSan. Its fresh source-bound ARM64/SM121 SDK passes58 ARM64 HOST
 tests and recompiles13 C17 units; four ownership/admission archives change,
-85 archives and all numerical CUDA members stay identical. A fresh128K/256-
-output GPU model comparison is running, adding complete inactive-head bytes
-and exact255-call round controls; its outcome remains pending.
+85 archives and all numerical CUDA members stay identical. The128K/256-output
+GPU diagnostic now matches2102 fields and all logits/samples/outputs;255 room
+checks, physical extents and13-group accounting match. Its strict gate remains
+125 for native version1 versus original3 after startup warmup. R3 reruns only
+original and reuses unchanged native R2 evidence; full independent byte
+postflight is pending. New reset/reuse source above has no fresh GPU qualification.
 The earlier65996ae7 numerical match/cache-gate125 below remains its separate
 source-bound evidence. Full global memory policy, shared35/7/2083 buffers,
-physical banks/transfers/converged batching and matched PP/TG remain open.
+physical banks/transfers/converged batching, startup warmup and matched PP/TG remain open.
 [Corrected HOST scope](docs/benchmarks/2026-10-06/read-ahead/dynamic-head-round-host-qualified.json).
 [Corrected source-bound SDK](docs/benchmarks/2026-10-06/read-ahead/qwen-dynamic-head-sdk-qualified.json).
+[Retained GPU diagnostic](docs/benchmarks/2026-10-06/read-ahead/qwen-dynamic-head-model-diagnostic.json).
 
 The original-profile C17 bench now selects dynamic cache ownership through
 the pending cycle, shared session/execution and reactive generator. Caches

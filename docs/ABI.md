@@ -1,5 +1,22 @@
 # Experimental transitional execution ABI 2
 
+Additive dynamic text state reset/recycle and reusable execution constructor/
+rebind preserve existing public state/session/execution ABI layouts. The
+opaque execution owner storage size grows and its planner reports that size.
+IDLE/no consumers is required before accepted context reset; generations and
+cache epochs stay monotonic. A retired reusable execution snapshot is RETIRED
+until explicit successful rebind; its empty retained cache remains observable.
+Old generators and descriptors must be retired/closed before rebind. Failed
+slots cannot rebind. [Retired-slot contract](REUSABLE-SLOTS.md).
+
+Additive `lie_memory_gate` ABI1 is linked through the shared C core. Its copied
+options and borrowed live-query callback/context support creator-owned
+fits/take/give/wait/end/snapshot/close without device allocation or workers.
+The original nonnegative uint64_t arithmetic and callback ordering qualify
+on HOST; live-query errors preserve outputs/state and unrepresentable updates
+preserve all counters. Global CUDA allocator/slot selection remains separate
+integration work. [Memory admission contract](MEMORY-GATE.md).
+
 Shared cache storage adds ordered partitioned initialization and per-layer
 resize/ensure frontiers, with validated/copied input loans. Existing ABI1
 options/status/callback layouts are unchanged; metadata planning includes two

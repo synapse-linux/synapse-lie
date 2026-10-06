@@ -1,6 +1,34 @@
 # DS4 / synapse-lie coordination
 
-## Auxiliary-cache SDK retired; fresh dedicated model witness active — 2026-10-06
+## Retired model diagnostics and local reusable-slot HOST checkpoint — 2026-10-06
+
+Only feature/dgx-spark local C17 source/fixtures/documentation changes for
+reset/shrink/rebind and resident client selection.45 HOST CTests,12 original
+reset/shrink controls,72 cache byte/operation cases and three round controls
+finish0, including ASan/UBSan/LSan. HOST preparation2/CTest8 failures remain
+preserved; handles30123/96628/48687/55083 are reaped2/8/0/0. The new shared
+MemoryGate's6 HOST tests/6144 original metadata operations separately finish0.
+No new remote GPU/client/build/lease/waiter/reservation is started for these
+sources. New source has no GPU/model/performance qualification.
+
+Dedicated `.158` head model R1/R2/R3 are all terminal125. Supervisors1140036,
+1149350 and1160731/start96466886 are absent and owned containers removed;
+launchers75091/15216/87440 are reaped125. R3 original arm0 reuses unchanged
+actual native R2 arm0, with full retained native files hashed before/after.
+It matches2102 fields/256 outputs but retains the strict version lifetime gate
+125: C1/original3 after warmup, original finish shrinks to256/version4. Raw
+readbacks, observer failures and actual exits remain intact. Source/artifact/
+reference STOP/configuration/free-GPU postflight passes and original lease
+66306/35395086 closes. Independent full-binary verification remains pending.
+[Diagnostic](benchmarks/2026-10-06/read-ahead/qwen-dynamic-head-model-diagnostic.json).
+
+Fresh own non-use `.161/.157` is communicated for main5227bf4f/r25 matching
+qualification: no own job/client/CPU/GPU/build/lease/waiter/reservation exists
+or is planned there. Main/MTP-forward/vision/DS4/TB sources/evidence remain
+untouched. No own remote `.158` job remains. Future remote work requires fresh
+peer/global/original lease/thermal admission; this closure grants no reservation.
+
+## Auxiliary-cache SDK retirement — 2026-10-06
 
 Dedicated `.158` `native-qwen-dynamic-head-build-r1`/capsule34d6a17157abc0ca
 completes0 with58 ARM64 HOST tests,13 C17 units, unchanged numerical CUDA
@@ -9,11 +37,8 @@ owned containers removed, launcher0 reaped and original66306/35395086 lease
 closed. Source/artifact/reference STOP/configuration/free-GPU postflight passes.
 [Source-bound SDK](benchmarks/2026-10-06/read-ahead/qwen-dynamic-head-sdk-qualified.json).
 
-Fresh `native-qwen-dynamic-head-model-r1`/capsuleed4918fbbfedd9da independently
-acquires that original EX|NB lease and fresh global/thermal admission. Actual
-supervisor1140036/start96270957 is active; observer/trace/runtime arms finish0,
-native model runs, followed by unchanged original. Its outcome is pending;
-an in-progress default125/ended_ns null is not a failed terminal result.
+Model R1 independently acquired the original EX|NB lease and fresh admission;
+its actual terminal125 and subsequent R2/R3 retirements are recorded above.
 Sources/model mounts/reference STOP configuration remain unchanged; no power,
 fan, dependency, deployment, publication or foreign-process action occurs.
 
@@ -21,8 +46,8 @@ Main11efd53e's `.161` r24 build/AR/MTP closure05:37:41UTC is received and fresh
 own non-use `.161/.157` communicated. No own job/client/CPU/GPU/build/lease/
 waiter/reservation exists there. Main/MTP-forward/vision/DS4/TB source and
 qualified evidence stay separate. No independent verifier or second `.158`
-job is started concurrently with this model supervisor. Future actions still
-need fresh admission; this active lease creates no later standing reservation.
+job was started concurrently with that model supervisor. Future actions still
+need fresh admission; the closed leases create no later standing reservation.
 
 ## Auxiliary-cache/round local HOST correction — 2026-10-06
 

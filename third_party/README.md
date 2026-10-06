@@ -1,5 +1,16 @@
 # Provenance and dependency boundaries
 
+The shared C17 MemoryGate and retired text-slot reset/recycle/rebind are
+independent first-party MIT resource ownership implementations. Reference
+TensorFold MemoryGate, State.reset and MultiDecoder._shrink execute unchanged
+only in explicitly identified HOST metadata/byte-array fixtures; their original
+pins/licenses/notices remain preserved. Gate metadata6144 operations and12
+reset/shrink controls pass, together with45 focused HOST CTests. No tensor
+library or Python model executor is introduced into production. Numerical CUDA
+sources and already qualified SDK/model artifacts remain unchanged. New
+reusable sources have no fresh GPU/model/performance qualification.
+[Scope](../docs/REUSABLE-SLOTS.md), [shared gate](../docs/MEMORY-GATE.md).
+
 The auxiliary-cache correction and generic initialization partitions/per-layer
 frontiers are first-party MIT C17 ownership policy. Actual model head presence
 selects physically allocated storage even in AR. Original State/KVCache bodies
@@ -11,11 +22,12 @@ bodies stay unchanged.45 HOST CTests,72 State/KV byte/operation and three round
 controls pass;39 auxiliary creation/copy and47 cycle creation faults per mode
 retire without leaks. Its fresh source-bound SDK now passes58 ARM64 HOST tests,
 recompiles13 first-party MIT C17 units and links the bench. Four archives
-change,85 archives and all numerical CUDA members remain identical. A fresh
-128K model witness is active; additive MIT observers capture full inactive-head
-storage and actual round controls while unchanged original algorithms execute.
-Their readbacks/waits are excluded from performance. GPU model outcome and
-whole algorithm/performance qualification remain pending.
+change,85 archives and all numerical CUDA members remain identical. The128K
+R3 diagnostic matches2102 fields/256 outputs and records13 groups/255 room
+checks, reusing unchanged native R2 and rerunning only original. Actual strict
+gate125 is preserved for the original warmup's version3 versus native1;
+readbacks/waits make timings unusable. Independent full-binary postflight,
+whole algorithm and performance qualification remain pending.
 [HOST receipt](../docs/benchmarks/2026-10-06/read-ahead/dynamic-head-round-host-qualified.json).
 [Current SDK receipt](../docs/benchmarks/2026-10-06/read-ahead/qwen-dynamic-head-sdk-qualified.json).
 

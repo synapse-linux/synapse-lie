@@ -1,6 +1,22 @@
 # Isolated OpenAI reactive API increment
 
-## Auxiliary-cache/round SDK qualified; fresh 128K model witness active — 2026-10-06
+## Retired slot reset/recycle/rebind selected in resident bench — 2026-10-06
+
+The original-profile shared C17 state/session/execution now preserve owners
+across resident trial requests. Reset retains caches/epochs, abandons retired
+pending operands and zeros accepted state on the same queue without allocation
+or drain. Recycle shrinks only grown caches to256 and retains idle segments;
+rebind preserves ticket generations and refuses active/failed slots. Resident
+bench explicitly retires successful requests and reuses one creator/user.
+All45 focused HOST CTests,12 original reset/shrink controls,72 existing cache
+byte/operation cases and three round controls pass Debug/Release/ASan/UBSan/LSan.
+Build2/CTest8 preparation failures and exact changed source versions remain
+preserved. A shared C17 MemoryGate separately passes six HOST tests/6144
+unchanged-original metadata operations; its global CUDA runtime selection
+remains open. [Reusable scope](REUSABLE-SLOTS.md), [gate scope](MEMORY-GATE.md).
+There is no new remote SDK/GPU/model or timing qualification for these sources.
+
+## Auxiliary-cache/round SDK qualified; model lifecycle gate retained125 — 2026-10-06
 
 Dedicated `.158` `native-qwen-dynamic-head-build-r1` completes0 at05:54:49UTC
 under the original device66306/inode35395086 EX|NB lease. Production C17 source
@@ -18,23 +34,24 @@ binds23 raw records,13 current helper/delta sources, the complete584-file
 manifest and90 artifacts. Actual SDK result SHAe1610cf7c5927d012dfd4c727d43d7e3f8f0924462448069edb7277c7dbdb006.
 The earlier65996ae7 model/cache-gate125 remains unchanged evidence.
 
-Fresh `native-qwen-dynamic-head-model-r1`/capsuleed4918fbbfedd9da independently
-acquires the same original lease. Supervisor1140036/start96270957 is active:
-observer-build, trace-control and runtime-control complete0; the native model
-arm runs before unchanged-original. C1/prompt131072/output256/logical262144/
-physical262151/chunk2048/KV8/IO16/AR remain fixed. Additive diagnostic observers
-capture six physically owned inactive-head planes immediately after initial
-growth and before native close/original process end, including187MiB per
-snapshot and all zero bytes. Expected coverage is2102 fields/3221437840 bytes,
-255 exact actual room checks and13 owned groups per backend. This coverage is
-an acceptance condition, not a completed result. Readbacks/diagnostic waits
-make timings unusable; neither MTP forward nor a new inference worker is added.
-
-An independent read-only byte verifier is prepared; its immutable inputs can
-only bind an actual completed/collected/retired model result. GPU model outcome,
-whole algorithm and performance acceptance remain pending. Global MemoryGate/
-allocator/eviction/output clipping, shared35/7/2083 buffers, physical banks/
-transfers/converged batching and matched uninstrumented PP/TG remain open.
+Model R1/capsuleed4918fbbfedd9da retains125 for a diagnostic assumption that
+original State.version must be1 after warmup. R2/capsulee5b1f4a92d4294ee retains
+125 for late original head capture after finish had reduced its cache. Their
+native arms finish0. R3/capsule6db02e3e1dd16229 runs only original0 and reuses
+unchanged native R2 evidence, independently hashing its actual retained files
+before/after recovery. It captures the final head at the actual commit boundary.
+C1/prompt131072/output256/logical262144/physical262151/chunk2048/KV8/IO16/AR
+remain fixed. All2102 fields/3221437840 bytes,256 full-vocab logits/samples/
+outputs match, including two187MiB inactive-head snapshots.255 room checks,
+physical extents and13-group accounting match, but the strict raw lifetime
+gate retains125 for C1/original3 versions. Original finish leaves position0,
+capacity256/version4/account4685824. No reset or normalization of those raw
+counters occurs. Independent full-binary verification is still pending.
+[Controller-observed diagnostic and retained failures](benchmarks/2026-10-06/read-ahead/qwen-dynamic-head-model-diagnostic.json).
+All three model supervisors/containers are retired and launcher125 results
+collected. These diagnostic waits make timings unusable. Global MemoryGate/
+allocator/eviction/output clipping, startup warmup, shared35/7/2083 buffers,
+physical banks/transfers/converged batching and matched PP/TG remain open.
 
 ## Auxiliary head ownership and original first-round placement corrected — 2026-10-06
 

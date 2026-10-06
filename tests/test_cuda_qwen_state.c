@@ -229,6 +229,20 @@ static void original_lifecycle(void) {
     /* Aborted unattached model window never accepts or erases pending rows. */
     ok(lie_cuda_qwen_state_resolve(s,t,0,&error));
     ok(lie_cuda_qwen_cycle_snapshot(s,&pending,&bank,&error));assert(pending.pending_streams==1 && pending.accepted_rounds==3);
+    uint32_t parity=pending.current_parity;uint64_t cycle_generation=pending.generation,generation=state(s).generation;
+    unsigned drains=calls[DRAIN],allocs=calls[ALLOC];
+    ok(lie_cuda_qwen_state_reset(s,&error));
+    assert(calls[DRAIN]==drains && calls[ALLOC]==allocs && state(s).position==0 && state(s).current==0 && state(s).generation==generation);
+    ok(lie_cuda_qwen_cycle_snapshot(s,&pending,&bank,&error));
+    assert(!pending.pending_streams && pending.current_parity==parity && pending.generation==cycle_generation && pending.accepted_rounds==3 && !bank);
+    CUDA(cudaStreamSynchronize(v.stream));check_bank(view(s),0,0);check_bank(view(s),1,0);
+    assert(view(s).history[0]==99 && view(s).history[1]==99);
+    /* A new request can prefill after the preceding request's decode. */
+    ok(lie_cuda_qwen_state_begin(s,ids,1,&t,&error));assert(t.generation>generation);
+    assert(lie_cuda_qwen_state_reset(s,&error)==LIE_INVALID);
+    ok(lie_cuda_qwen_cycle_begin(s,t,1,&selected,&error));assert(selected);
+    ok(lie_cuda_qwen_state_cancel(s,t,&error));ok(lie_cuda_qwen_state_seal(s,t,(lie_cuda_span){0},&error));complete(s,t,view(s));
+    ok(lie_cuda_qwen_state_resolve(s,t,0,&error));
     CUDA(cudaFree(flag.data));ok(lie_cuda_qwen_state_close(&s,&error));reset();
     /* Refusal before device owner adopts the core ticket must still retire.
      * Corrupt only this fixture's HOST loan, never numerical operands. */
@@ -337,6 +351,55 @@ static void dynamic_lifecycle(void) {
     ok(lie_cuda_qwen_state_seal(s,ticket,(lie_cuda_span){0},&error));complete(s,ticket,view(s));ok(lie_cuda_qwen_state_resolve(s,ticket,0,&error));
     ok(lie_cuda_qwen_state_close(&s,&error));reset();dynamic_fixture=0;
 }
+static void recycled_slots(void) {
+    dynamic_fixture=1;
+    for(unsigned bits=0;bits<=8;bits+=8) {
+        lie_cuda_qwen_state *s=dynamic_create(bits);lie_cuda_qwen_cache_status z;unsigned allocs,drains;
+        ok(lie_cuda_qwen_state_cache_ensure(s,257,&error));
+        ok(lie_cuda_qwen_state_cache_snapshot(s,&z,&error));assert(z.capacity==8192 && z.version==1);
+        lie_cuda_qwen_state_view v=view(s);unsigned char *cache_pointer=v.layers[1].k.data;
+        CUDA(cudaMemsetAsync(cache_pointer,0x69,(size_t)v.layers[1].k.bytes,v.stream));
+        int32_t id=7;lie_cuda_qwen_state_ticket t;
+        ok(lie_cuda_qwen_state_begin(s,&id,1,&t,&error));write_candidate(view(s),0x45);
+        CUDA(cudaMemsetAsync(v.position.data,0,4,v.stream));ok(lie_cuda_qwen_state_seal(s,t,v.position,&error));complete(s,t,view(s));
+        ok(lie_cuda_qwen_state_resolve(s,t,1,&error));assert(state(s).position==1);
+        allocs=calls[ALLOC];drains=calls[DRAIN];
+        ok(lie_cuda_qwen_state_hold(s,&error));unsigned zeros=calls[ZERO];
+        assert(lie_cuda_qwen_state_recycle(s,&error)==LIE_INVALID && zeros==calls[ZERO] && state(s).position==1);
+        ok(lie_cuda_qwen_state_release(s,&error));
+        ok(lie_cuda_qwen_state_reset(s,&error));
+        assert(calls[ALLOC]==allocs && calls[DRAIN]==drains && state(s).position==0 && state(s).generation==t.generation);
+        ok(lie_cuda_qwen_state_cache_snapshot(s,&z,&error));assert(z.capacity==8192 && z.version==1);
+        CUDA(cudaStreamSynchronize(v.stream));assert(cache_pointer[0]==0x69);check_bank(view(s),0,0);check_bank(view(s),1,0);
+        assert(view(s).history[0]==99 && view(s).history[1]==99);
+        ok(lie_cuda_qwen_state_recycle(s,&error));
+        ok(lie_cuda_qwen_state_cache_snapshot(s,&z,&error));assert(z.capacity==256 && z.version==2);
+        dynamic_bytes(s,0,0);
+        uint64_t reserved=z.reserved_bytes;allocs=calls[ALLOC];drains=calls[DRAIN];
+        ok(lie_cuda_qwen_state_recycle(s,&error));
+        ok(lie_cuda_qwen_state_cache_snapshot(s,&z,&error));assert(z.version==2 && z.reserved_bytes==reserved && calls[ALLOC]==allocs && calls[DRAIN]==drains);
+        ok(lie_cuda_qwen_state_cache_ensure(s,257,&error));
+        ok(lie_cuda_qwen_state_cache_snapshot(s,&z,&error));assert(z.capacity==8192 && z.version==3);
+        ok(lie_cuda_qwen_state_begin(s,&id,1,&t,&error));assert(t.generation>1);
+        assert(lie_cuda_qwen_state_recycle(s,&error)==LIE_INVALID);
+        ok(lie_cuda_qwen_state_cancel(s,t,&error));ok(lie_cuda_qwen_state_seal(s,t,(lie_cuda_span){0},&error));complete(s,t,view(s));
+        ok(lie_cuda_qwen_state_resolve(s,t,0,&error));ok(lie_cuda_qwen_state_recycle(s,&error));
+        ok(lie_cuda_qwen_state_cache_snapshot(s,&z,&error));assert(z.capacity==256 && z.version==4);
+        printf("{\"scope\":\"retired-slot-lifecycle-HOST-BYTES\",\"kv_bits\":%u,\"head\":%u,\"versions\":[0,1,2,3,4],\"reset_allocations\":0,\"reset_drains\":0,\"final_capacity\":256}\n",bits,dynamic_head);
+        ok(lie_cuda_qwen_state_close(&s,&error));reset();
+    }
+    /* Every reset submission fault poisons the slot and can be drained/closed. */
+    lie_cuda_qwen_state *s=dynamic_create(8);unsigned zeros=calls[ZERO];
+    ok(lie_cuda_qwen_state_reset(s,&error));unsigned total=calls[ZERO]-zeros;
+    ok(lie_cuda_qwen_state_close(&s,&error));reset();
+    for(unsigned n=1;n<=total;++n) {
+        s=dynamic_create(8);failures[ZERO]=calls[ZERO]+n;
+        assert(lie_cuda_qwen_state_reset(s,&error)==LIE_BACKEND_FAILED && state(s).phase==LIE_QWEN_STATE_FAILED);
+        memset(failures,0,sizeof(failures));assert(lie_cuda_qwen_state_recycle(s,&error)==LIE_BACKEND_FAILED);
+        ok(lie_cuda_qwen_state_close(&s,&error));reset();
+    }
+    dynamic_fixture=0;
+}
 static unsigned dynamic_failures(void) {
     dynamic_fixture=1;lie_cuda_qwen_state *s=dynamic_create(8);unsigned totals[NCALLS];memcpy(totals,calls,sizeof(totals));
     ok(lie_cuda_qwen_state_close(&s,&error));reset();unsigned cases=0;
@@ -388,8 +451,9 @@ int main(void) {
     original_dynamic=1;dynamic_fixture=1;original_lifecycle();original_dynamic=0;dynamic_fixture=0;
     unsigned cases=faults();printf("Session banks/frontier/history, completion/cancellation and %u failure boundaries: PASS (CPU STUB ONLY)\n",cases);
     dynamic_lifecycle();printf("Dynamic same-queue cache state and %u creation/copy failures: PASS (CPU BYTE STUB ONLY)\n",dynamic_failures());
+    recycled_slots();
     printf("Dynamic original cycle state: %u partial-creation boundaries retained/closed PASS (HOST STUB ONLY)\n",dynamic_cycle_failures());
-    dynamic_head=1;dynamic_lifecycle();
+    dynamic_head=1;dynamic_lifecycle();recycled_slots();
     printf("Dynamic auxiliary head cache: %u creation/copy failures, physically owned zero-frontier KV8/BF16 planes PASS (HOST BYTE STUB ONLY)\n",dynamic_failures());
     printf("Dynamic original cycle with auxiliary head: %u partial-creation boundaries retained/closed PASS (HOST STUB ONLY)\n",dynamic_cycle_failures());dynamic_head=0;
 #else

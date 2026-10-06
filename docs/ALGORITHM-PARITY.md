@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+The selected resident original-profile C17 bench now reuses retired text slots
+through reset/shrink/rebind.45 HOST CTests,12 unchanged-original reset/shrink
+controls,72 cache byte/operation cases and three round controls pass with
+sanitizers. Shared MemoryGate arithmetic separately passes6144 original
+metadata operations. Full global resource selection, original startup warmup,
+five-slot shared buffers and batching remain open; no new native GPU or PP/TG
+qualification follows. [Retired-slot scope](REUSABLE-SLOTS.md).
+
 Current C17 source corrects the two real65996ae7 cache-control differences:
 physical auxiliary head ownership/accounting and redundant first-decode room
 check. Shared storage now partitions initialization and copies independent
@@ -9,12 +17,15 @@ unchanged-original State/KV byte/operation comparisons and three original
 round/_fill-to-pre-forward comparisons pass. Existing method bodies and
 numerical CUDA kernels remain unchanged. Its fresh source-bound SDK now passes
 58 ARM64 HOST tests,13 C17 compilation units and actual bench linking; four
-archives change and85 remain identical. A fresh128K GPU witness is active,
-requiring complete inactive-head bytes and exact255 room checks. Its model
-outcome remains pending. Whole global allocator/MemoryGate/eviction/output clipping,
+archives change and85 remain identical. The128K GPU R3 diagnostic matches2102
+fields and256 outputs, with13 groups and255 room checks per backend; it reruns
+only original and reuses unchanged native R2. The strict lifecycle gate retains
+125 for C1/original3 cache versions after warmup. Independent full-binary
+postflight remains pending. Whole global allocator/MemoryGate/eviction/output clipping,
 shared35/7/2083 buffers/banks/transfers/converged batching and matched PP/TG
 remain open. [Current HOST receipt](benchmarks/2026-10-06/read-ahead/dynamic-head-round-host-qualified.json).
 [Current SDK receipt](benchmarks/2026-10-06/read-ahead/qwen-dynamic-head-sdk-qualified.json).
+[Retained strict diagnostic](benchmarks/2026-10-06/read-ahead/qwen-dynamic-head-model-diagnostic.json).
 
 The following GPU diagnostic remains bound to its earlier65996ae7 source.
 
@@ -568,3 +579,4 @@ returns 1 for this open gate. This is an expected refusal, not a failed GPU
 test. Stale or unrecognized source changes refuse the audit; the frozen report
 must not be applied to a subsequent implementation. Initial audit preparation
 failures and actual command exit codes remain under the same evidence directory.
+<!-- SPDX-License-Identifier: MIT -->

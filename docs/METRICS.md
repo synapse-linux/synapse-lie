@@ -1,5 +1,23 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Resident CUDA bench plans now emit `state_policy=reusable-slot-per-user` for
+the original dynamic flow; eager resident trials retain `fresh-session-per-trial`.
+Successful generators leave their executor idle, so the bench's retirement
+phase explicitly resets/shrinks a reusable slot before the next trial. Request
+position/output metrics keep their generator's accepted frontier; the retained
+slot subsequently reports position0 and initial cache capacity. Cache versions
+and ticket generations describe actual lifetime operations and never reset
+between requests. These HOST-qualified counters do not establish a new GPU
+prefill/decode measurement. [Lifecycle and scope](REUSABLE-SLOTS.md).
+
+The shared C17 memory gate exposes creator-owned room/reserve/held byte values
+and wait/end counters. Fit calls do not increment wait/end; the scheduling
+owner records those decisions explicitly. Query errors preserve outputs and
+status, and overflowing updates preserve both counters. These HOST-qualified
+values are admission metadata, not physical resident memory, served HTTP
+metrics or a speedup measurement. Global CUDA/slot integration remains open.
+[Contract and qualification scope](MEMORY-GATE.md).
+
 Current dynamic state cache accounting includes its physically owned auxiliary
 head, selected by model head presence even in AR-only execution. It preserves
 head frontier0 independently of main text frontiers; BF16 dummy scales remain

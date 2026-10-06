@@ -147,6 +147,28 @@ int main(void) {
     assert(strstr(text,"\"gdn_flow\":\"original-pending\"") && occurrences(text,"\"outputs\":5,\"position\":19")==o.users);
     assert(strstr(text,"\"cache_policy\":\"native-dynamic\"") && strstr(text,"\"cache_initial_positions\":71") && strstr(text,"\"cache_growth_positions\":8192") && strstr(text,"\"cache_admission_extra_positions\":8"));
     free(text);assert(!fclose(out));
+    /* Resident original trials retain one actual slot/user. Verify complete
+     * output sequences, creators and teardown across repeat requests. */
+    o.resident=1;o.warmups=1;o.repetitions=3;o.sampling.temperature=0;
+#ifdef LIE_SESSION_STUB
+    before_states=session_test_state_creates;
+#endif
+    out=fopen(path,"w+");assert(out && execute(&o,host,ids,15,out)==0);text=read_output(out);
+    assert(strstr(text,"\"state_policy\":\"reusable-slot-per-user\"") && occurrences(text,"\"outputs\":5,\"position\":19")==4*o.users);
+    assert(occurrences(text,"\"ids\":[0,0,0,0,0]")==4*o.users);
+    assert(strstr(text,"\"trial\":3,\"exit_code\":0") && strstr(text,"\"trials\":4"));
+    free(text);assert(!fclose(out));
+#ifdef LIE_SESSION_STUB
+    assert(session_test_state_creates==before_states+o.users && !session_test_resources);
+    child=fork();assert(child>=0);
+    if(!child) {
+        session_test_fault=29;
+        FILE *failed=tmpfile();assert(failed && execute(&o,host,ids,15,failed)==4);
+        assert(session_test_resources);_exit(0);
+    }
+    assert(waitpid(child,&child_status,0)==child && WIFEXITED(child_status) && WEXITSTATUS(child_status)==0);
+#endif
+    o.resident=0;o.warmups=0;o.repetitions=1;
     /* Actual original-plan arithmetic through the maximum logical context;
      * this remains header/shape metadata, without allocating a model cache. */
     for(unsigned context=262144;context<=1048576;context*=4) {
