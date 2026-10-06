@@ -81,8 +81,8 @@ Commands, actual exits and failed preparation attempts are retained under
 run LeakSanitizer under sandbox ptrace; the same instrumented binary passes
 outside ptrace. These checks are HOST ownership/format evidence only.
 
-The next gate is fresh CUDA SDK compilation and original-weight comparison
-on .158. No new model result, memory-fit result or throughput is claimed.
+The first CUDA build and C1 model result are recorded below. Full logit/state
+comparison and matched performance acceptance remain open.
 Full algorithm acceptance also requires original synthetic warmup/cut,
 MemoryGate/eviction and complete shared prefix/request/output policy. The
 bench's repeated request warmups currently differ from original startup.
@@ -90,3 +90,54 @@ LIE fault/status observations add work that must be included when comparing
 uninstrumented PP/TG against the frozen original. MTP/vision remain in their
 separate forks. Do not repeat historical exhaustive constructor campaigns
 unless a relevant regression or change justifies them.
+
+## First GPU integration result
+
+Source `7cb4366df3ea63f628078d47d58ecc47393d4822`, 317-file capsule
+`5436d1f0c3008357`, builds and links the actual ARM64/SM121 benchmark. Its
+SHA-256 is `9def631a32609990fd64d37046dadaca25271b2c493cab102ec7b46ceed2632b`.
+The new C17 executor and CUDA control translation unit compile against the
+real SDK. The unchanged qualified HC write/norm CUDA object is reused after
+matching six project dependencies, CUDA options and the pinned image. An
+initial full build was intentionally stopped to avoid that redundant compile.
+Earlier missing report-script and root-owned-file preparation failures are
+retained. Build exit is 0; its controller retained exit 125 because Docker
+permuted an unchanged mount list. Canonical mount equality, all 104 artifacts
+and actual process retirement were verified before the model run.
+
+Both native and unchanged TensorFold GPU arms exit 0. All **256/256 greedy
+output IDs match** on the same 8,192 input tokens. Parameters: logical context
+262,144, chunk 2,048, KV8, five physical States, depth six, C1, temperature zero,
+top-k 20, top-p .95, seed 1234 and EOS ignored. The original control uses its
+public `stop_eos=False` argument without modifying numerical/scheduler source.
+The model was already present on .158 and was mounted read-only. No model
+download/conversion or reference-service restart occurred.
+
+| First-trial observation | LIE collective | TensorFold original |
+| --- | ---: | ---: |
+| Input / output tokens | 8,192 / 256 | 8,192 / 256 |
+| Time to first sample | 3.5669 s | 3.0086 s |
+| Prompt tokens / time to first sample | 2,296.66 token/s | 2,722.83 token/s |
+| 255 inter-output intervals | 12.0396 s | 7.7038 s |
+| Inter-output throughput | 21.18 token/s | 33.10 token/s |
+
+These are one first trial per path, native then original, with zero additional
+request warmups. Original constructor warmup remains intact; native lacks its
+synthetic request/cut. Loading/filesystem history differs. Native physical
+capacity is 262,144 versus original 262,151. The native plan admits worst-case
+shared resources, while original request growth/MemoryGate policy still needs
+integration. The throughput gap is real in these observations, but this pair
+does not isolate its cause or establish a fair performance ranking.
+
+The native run reports 259 collective rounds and 12,432 MoE launches, zero
+mixed layers at C1, three PLE read-ahead hits, no allocator failure and no
+remaining allocations/pins at close. It reserves at most 82,088,820,736 bytes
+in its pool in this run; this does not establish capacity for longer inputs
+or more concurrent requests. Full vocabulary logits, internal states,
+concurrent GPU execution and a reactive speedup were not compared here.
+
+[Tracked receipt](benchmarks/2026-10-06/collective-gpu/verification.json)
+binds commands/exits, source, binary and retained evidence. Actual raw records
+are in `evidence/collective-model-r1/collected/raw/native.jsonl` and
+`evidence/collective-original-r1/collected/raw/original.jsonl`. The native
+report exports JSON/CSV under `evidence/collective-model-r1/report`.

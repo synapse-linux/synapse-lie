@@ -5,9 +5,11 @@
 executor over the original buffer/GDN/State group. It composes collective
 decode, segmented prefill, joined MoE, sparse PLE read-ahead, dynamic caches
 and asynchronous full-window acceptance outside the HTTP/client layer.
-Focused HOST ownership/sanitizer and report checks pass. The new CUDA target
-has not yet been compiled or run on the model: numerical parity, memory fit
-and current PP/TG performance remain unqualified.
+Focused HOST ownership/sanitizer and report checks pass. The actual CUDA
+benchmark builds on .158 and its first C1 8K/256 run matches all 256 greedy
+output IDs from unchanged TensorFold. Full logit/state/algorithm comparison
+and matched performance acceptance remain open; raw first-trial decode is
+still slower. No concurrency or reactive gain follows from this C1 result.
 [Current integration and remaining gates](docs/CUDA-QWEN-COLLECTIVE.md).
 
 The entries below describe historical component checkpoints.

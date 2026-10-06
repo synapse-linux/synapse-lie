@@ -1,6 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Actual collective CUDA build and C1 8K/256 output match — 2026-10-06
+
+Source `7cb4366d` builds the actual shared executor and benchmark on .158.
+The native and unchanged-original arms each exit 0 and all 256 greedy IDs
+match for the same 8,192 input tokens, context 262,144, chunk 2,048, KV8,
+five physical States, C1, temperature zero, seed 1234 and EOS ignored.
+The existing local model is mounted read-only; no download/conversion or
+reference-service restart occurred. The actual native JSON also exports
+successfully through the existing report tool.
+
+Raw first-trial native/original rates are 2,296.66/2,722.83 prompt tokens/s
+to first sample and 21.18/33.10 inter-output tokens/s. This is a remaining
+performance gap, not a qualified speed comparison: original synthetic warmup,
+request/cache admission and memory policy are still different, and this is
+one fixed-order pair. Full logits/state, long contexts and concurrent GPU
+rounds remain unqualified. Next: align those remaining control choices and
+measure the source of the decode gap before expanding the benchmark matrix.
+
+The full SDK build initially repeated an unchanged expensive HC compilation.
+It was stopped through its owned supervisor, then the identical qualified
+object was reused after checking six dependency hashes and CUDA options.
+Current C17 and new CUDA control code compiled successfully. Preparation
+failures and a final Docker mount-order false refusal remain preserved;
+canonical mount equality/artifact retirement were checked before model use.
+[Exact scope, timings and evidence](CUDA-QWEN-COLLECTIVE.md#first-gpu-integration-result).
+
 ## Collective model executor selected by the benchmark — 2026-10-06
 
 The new shared C17 executor connects the complete original buffer/GDN/State

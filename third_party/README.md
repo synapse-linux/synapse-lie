@@ -7,7 +7,11 @@ attributed numerical ports and original buffer/GDN/State owners. Upstream pin
 licenses/notices remain unchanged. The new first-party MIT CUDA control file
 only fills/copies control data and observes/combines faults; it replaces no
 numerical operator. Production introduces no Python/Torch model runtime.
-The complete collective target still requires SDK/model qualification.
+The collective target now compiles/links on the real SDK and matches all
+256 greedy IDs in one C1 8K original-weight control. Its unchanged qualified
+HC write/norm object was reused with identical source/dependencies/options;
+new C17 and CUDA control units were compiled from current source. Full model
+state/logit, algorithm and performance qualification remains open.
 [Current integration scope](../docs/CUDA-QWEN-COLLECTIVE.md).
 
 The complete original window geometry and C17 resource group independently

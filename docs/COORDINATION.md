@@ -1,6 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Collective SDK/model GPU closure — 2026-10-06
+
+The dedicated .158 original lease (device 66306/inode 35395086) was freshly
+acquired for each SDK/model arm with current host, memory and thermal checks.
+SDK R1 configure exits 1 (omitted report tool); R2 is intentionally stopped
+through its own pidfd-checked supervisor to avoid rebuilding an unchanged
+hour-long HC kernel (controller 125/container 137). R3 host write is refused
+on the root-owned build file; R4 installs the verified object inside the own
+container and builds the current benchmark at exit 0. R4 controller 125 records
+only a Docker mount-list permutation; canonical equality and all 104 artifacts
+were checked before model admission. Qualified historical artifacts stay intact.
+
+Native C1 8K/256 and unchanged-original controls both exit 0; 256 IDs match.
+Both model containers are removed, their supervisor handles are collected,
+and final status observes supervisors absent. Final in-lease postflight reports
+GPU clients absent, model metadata/source/binary preserved and the reference
+container still stopped/configuration unchanged. No model download, conversion,
+reference restart, installation, tuning or foreign signal occurred. No own
+remote work, waiter/reservation or standing admission remains. .157/.161 and
+DS4 remain unused; future GPU work needs fresh admission.
+
+Peer root reports r31/.161 closure at 13:54:18 UTC for source 33d12a02; those
+unobserved reports remain separate from this DGX evidence.
+[Source-bound result](CUDA-QWEN-COLLECTIVE.md#first-gpu-integration-result).
+
 ## Collective integration local HOST scope — 2026-10-06
 
 The shared executor and benchmark selection were developed only in

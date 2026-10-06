@@ -10,8 +10,11 @@ Per-request prefill/decode window times have `timing_scope=shared-round-wall`:
 they include scheduling/I/O and overlap between requests, so they cannot be
 summed into GPU time. Token timestamps/TTFT retain their existing wall-clock
 meaning. Reports reject algorithm drift and allocator failure observations.
-Fixture reports establish format compatibility only; no current throughput
-or reactive speedup has been measured. [Scope](CUDA-QWEN-COLLECTIVE.md).
+Fixture reports establish format compatibility only. The first actual C1
+8K/256 native record also exports successfully; its raw timings and the
+unchanged-original control are now retained. One pair with different startup
+policies does not qualify performance parity or a reactive speedup.
+[Scope and complete timings](CUDA-QWEN-COLLECTIVE.md#first-gpu-integration-result).
 
 Historical component contracts follow.
 

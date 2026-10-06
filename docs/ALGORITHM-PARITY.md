@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+The actual collective CUDA benchmark at `7cb4366d` now passes one C1 8K/256
+greedy-output comparison: all 256 IDs match unchanged TensorFold. This does
+not establish full logit/state or algorithm parity. Original synthetic startup,
+request admission/growth, MemoryGate and prefix/output policy remain open;
+physical window limits also differ by the seven-row reserve. Raw first-trial
+decode is 21.18 versus 33.10 token/s, so performance parity is not achieved.
+[Exact parameters and remaining limits](CUDA-QWEN-COLLECTIVE.md#first-gpu-integration-result).
+The preparation statements below describe the earlier HOST-only checkpoint.
+
 The current collective C17 path is now selected by `synapse-lie-bench` and
 composes the original shared buffer/State/GDN group, collective decode,
 segmented prefill, exact-row GDN temporaries, attention tiles, PLE, deferred

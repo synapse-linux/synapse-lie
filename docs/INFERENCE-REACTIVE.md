@@ -1,5 +1,14 @@
 # Reactive execution inside pure inference — investigation, not a speed claim
 
+The new collective core advances I/O, a complete mixed layer, GPU completion
+and full-window acceptance outside the HTTP layer. It uses one inference
+owner, one compute queue, the shared PLE pool and the existing event/notification
+bridge. Its actual C1 8K/256 outputs now match original TensorFold, but this run
+has no mixed layers and establishes no concurrency benefit. Raw decode remains
+slower; no reactive speedup or causal attribution follows. The remaining
+startup/request/memory differences precede a fair throughput comparison.
+[Current collective result](CUDA-QWEN-COLLECTIVE.md#first-gpu-integration-result).
+
 The [current source audit](ALGORITHM-PARITY.md) identifies remaining algorithm/
 execution choices to align before further throughput comparisons. Extra LIE
 fault, credit and completion work stays explicit and preserves reactive safety.
