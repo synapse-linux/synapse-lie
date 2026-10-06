@@ -5,8 +5,12 @@ a distinct local pending HOST output while retaining the incoming branch.
 27 focused HOST executions pass78 graph cases and28 failure boundaries per
 configuration. State holds, candidate/cache loans and checked failed retirement
 stay intact. Current state still allocates final extent and fixed capacity must
-agree at begin. Dynamic growth/versions and new GPU model/fault behavior remain
-unqualified. [Scope](CACHE-STORAGE.md#original-profile-model-graph-selection).
+agree at begin. A fresh C1/128K/KV8 model comparison now passes all2090 complete
+fields and256 outputs, including final pending state and original observed
+dispatch. Independent postflight verifies all4436 actual binary files and owned
+process/container retirement. Dynamic growth/versions, physical bank/shared
+buffer layout and broader GPU faults remain unqualified.
+[Scope](CACHE-STORAGE.md#original-profile-model-graph-selection).
 
 The additive actual-cache prefill block/deferred layer retains all six cache
 planes and its DEVICE position through completion or checked failed draining.
@@ -15,8 +19,9 @@ overwrite retained cache/position or immutable HOST metadata. A disjoint pending
 descriptor remains unchanged on every refusal/submission failure. Prompt windows
 do not commit accepted tokens, versions or recurrent banks. 33 focused HOST
 executions and 2,076 original structural comparisons pass. Actual state still
-allocates its final extent; original-profile model selection, dynamic growth
-and GPU state/fault qualification remain. [Scope](CACHE-STORAGE.md#text-prefill-with-actual-cache-extents).
+allocates its final extent; the selected C1/128K/KV8 case passes, while dynamic
+growth and broader GPU state/fault qualification remain.
+[Scope](CACHE-STORAGE.md#text-prefill-with-actual-cache-extents).
 
 Storage-bound blocks/deferred layers now retain exact per-stream capacities,
 tables, positions and cache loans while consuming a previous HC/MoE branch.
@@ -24,7 +29,7 @@ Its released scratch may be reused; retained loans may not alias it. Pending
 HOST output cannot overwrite immutable metadata or DEVICE operands and stays
 unchanged on every failure/refusal.24 focused HOST executions and612 original
 comparisons pass. This does not publish an accepted token or cache version;
-actual prefill/dynamic state/graph/session and new CUDA guards remain unqualified.
+dynamic multi state/graph/session and new DEVICE fault behavior remain unqualified.
 [Scope](CACHE-STORAGE.md).
 
 The additive multi storage binding borrows immutable per-stream capacity,
@@ -39,7 +44,7 @@ stream-ordered retirement and new DEVICE fault qualification remain.
 The additive QSA storage primitive can validate current key/pool/rotary loans
 without changing fixed score stride or any accepted frontier.12 focused HOST
 executions and432 original shape/launch comparisons pass. Model state still
-allocates its final extent; prefill/model integration, per-stream DEVICE bound
+allocates its final extent; selected C1/128K/KV8 prefill passes, while per-stream DEVICE bound
 qualification, allocator/events and fresh model fault/state qualification remain.
 [Actual scope](CACHE-STORAGE.md).
 

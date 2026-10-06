@@ -7,7 +7,9 @@ per configuration, including short prompts. No wait/upload/worker is added.
 Arena admission remains a conservative maximum across original/legacy layouts;
 actual state still allocates its final extent. The separate current SM121 SDK
 now compiles16 C17/four CUDA units and links the bench, with56 source-identical
-ARM64 HOST controls. Numerical/model/performance qualification remains open.
+ARM64 HOST controls. A fresh C1/128K/KV8 model case passes all2090 fields and
+256 outputs, with complete binary/source/artifact/retirement verification.
+Whole algorithm/performance qualification remains open.
 Fresh leased operator/model acceptance and dynamic allocator/memory-gate/shared-buffer/
 transfer/batching/matched timing gates remain. [Receipt](CACHE-STORAGE.md#original-profile-model-graph-selection).
 
@@ -18,7 +20,8 @@ compact NCH and numerical call suppression under the QSA threshold agree in
 HOST controls: 33 focused CTest executions and 2,076 original structural
 comparisons. The oracle keeps original 256-row scratch and compares used
 prefixes. Seventeen legacy CUDA bodies and five legacy runtimes stay unchanged;
-new scalar compact/grouped CUDA source now compiles but remains numerically unqualified. This
+new scalar compact/grouped CUDA source compiles and passes the selected
+C1/128K/KV8 model case, with broader GPU shape/fault coverage still open. This
 closes the stated HOST prefill contract. Actual model selection, dynamic state,
 original allocator/memory gate/shared buffers/transfers/batching and fresh
 whole-model/matched timing gates remain. [Receipt](CACHE-STORAGE.md#text-prefill-with-actual-cache-extents).

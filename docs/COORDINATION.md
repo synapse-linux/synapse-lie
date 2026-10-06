@@ -1,5 +1,24 @@
 # DS4 / synapse-lie coordination
 
+## Selected `.158` prefill model and independent verification closed — 2026-10-06
+
+`native-qwen-prefill-model-r1`/capsule920f677490628c8a finishes all five arms0;
+all2090 fields/2.83GB,256 outputs,19200 prompt records and24 sampled decode
+numerical traces agree with a fresh unchanged-original run. Model supervisor
+862783/start95096278 is absent; all five containers/owned process identities
+are retired. The independent read-only `native-qwen-prefill-verify-r1`/
+capsuled94fecab9705a4b2 completes0 and rehashes4436 actual binary files,
+256 samples,46 metadata records and retained source/artifacts. Its supervisor
+874077/start95162275 is absent and its local handle exits0. Both separate
+original device66306/inode35395086 EX|NB leases close. Reference STOP/config
+and free-GPU postflight pass; peaks73/76C and minimum margins13/11C have no
+violations. No tuning, foreign signals, deployment or publication occurs.
+
+No own job/build/client/GPU/lease/waiter/reservation on `.157` or `.161`;
+MTP/vision and root source/evidence remain separate. Closure is not a standing
+`.158` reservation or future availability; every later GPU experiment needs
+fresh global observation and original lease admission. [Current receipt](benchmarks/2026-10-06/read-ahead/qwen-prefill-model-qualified.json).
+
 ## Selected prefill SDK closed; fresh `.158` model campaign active — 2026-10-06
 
 Dedicated `.158` SDK R1 and R2 hold independent fresh EX|NB admissions on

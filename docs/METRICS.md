@@ -4,15 +4,20 @@ The selected original-profile prefill graph's27 focused HOST executions,
 78 graph cases and28 failure boundaries per configuration are qualification
 counts. Arena maximum/slack and synthetic cache loans are not resident-memory
 measurements. No metric ABI, actual-model PP/TG or reactive speedup changes.
-New CUDA/model execution remains pending. [Scope](CACHE-STORAGE.md#original-profile-model-graph-selection).
+The fresh C1/128K/KV8 model case passes2090 fields/2.83GB and256 outputs;
+4436 actual binary files and process retirement are independently verified.
+These are qualification counts. Diagnostic readbacks/trace timings cannot
+establish model PP/TG or reactive gains.
+[Scope](CACHE-STORAGE.md#original-profile-model-graph-selection).
 
 Prefill's 244 block/layer geometries, 9,912/22,576 injected errors per
 configuration, 33 focused HOST executions and 2,076 original structural
 comparisons are qualification counts. Fixed score stride, actual cache extent
 and compact partial prefixes describe loans, not resident GPU memory or
 accepted tokens. No metric ABI, PP/TG measurement or reactive speedup is
-established by these controls. The new CUDA dispatch and model selection still
-require GPU qualification. [Scope](CACHE-STORAGE.md#text-prefill-with-actual-cache-extents).
+established by these controls. New CUDA dispatch compiles and the selected
+C1/128K/KV8 model case passes; broader faults/shapes and whole performance remain.
+[Scope](CACHE-STORAGE.md#text-prefill-with-actual-cache-extents).
 
 The enclosing storage-bound block/deferred-layer campaign passes24 focused
 HOST executions and612 original comparisons.240 composed geometries and8347
@@ -31,8 +36,8 @@ QSA's additive storage capacity is physical allocation metadata; its fixed
 score-column extent remains workspace geometry. Neither is an accepted-token
 counter or memory measurement.12 focused HOST executions and432 unchanged-
 original shape/launch comparisons are qualification counts. No existing metric
-layout or PP/TG/reactive measurement changes; CUDA/model selection remains
-pending. [Storage/stride contract](CACHE-STORAGE.md).
+layout or PP/TG/reactive measurement changes; the selected C1/KV8 prefill case
+passes and broader GPU qualification remains. [Storage/stride contract](CACHE-STORAGE.md).
 
 The new [cache-storage snapshot](CACHE-STORAGE.md) exposes initialization/
 READY/resize/failure phase, published/target positions, retained rows, layer/

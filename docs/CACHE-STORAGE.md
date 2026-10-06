@@ -5,8 +5,11 @@ The selected prefill SDK now compiles on dedicated `.158`:16 C17 units,
 four CUDA units, actual bench linking and89 bound artifacts. Twenty-eight
 Release plus28 ASan/UBSan/LSan ARM64 controls pass on identical source bytes.
 The failed R1 builder guard and successful source-identical R2 are retained.
-This proves compilation; GPU operator/model/memory/performance qualification
-is separate. Actual model state still allocates final capacity.
+This proves compilation. A separate fresh C1/128K/KV8 GPU model comparison
+now passes all2090 fields/2.83GB and256 outputs;4436 actual binary files and
+all process retirement are independently verified. Broader GPU faults/shapes,
+dynamic model memory and whole performance remain separate. Actual model
+state still allocates final capacity.
 [SDK receipt](benchmarks/2026-10-06/read-ahead/qwen-prefill-sdk-qualified.json),
 [fresh model campaign status](CUDA-QWEN-PATH.md).
 
@@ -45,8 +48,9 @@ It binds97 direct pre/post-hashed files,48 artifacts/build records,11 final raw
 records and18 preparations. R1 passed but printed an incorrect hard-coded114
 count; R2 counts the actual78 cases. All prior records remain immutable.
 The predecessor prefill receipt below remains bound to its own checkpoint.
-CUDA SDK compilation is now qualified separately above. Operator faults and
-selected full-model checks need their own fresh leased `.158` execution.
+CUDA SDK compilation is now qualified separately above. Broader operator
+faults/shapes need their own fresh leased `.158` execution; the selected
+C1/128K/KV8 model case passes separately above.
 Whole algorithm and matched timing remain open.
 
 ## Text prefill with actual cache extents

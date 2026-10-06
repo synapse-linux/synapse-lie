@@ -4,8 +4,9 @@
 The current C17 original-profile graph additionally selects the actual-cache
 prefill entry and passes27 focused HOST executions,78 graph cases and28
 failure boundaries per configuration. New numerical CUDA dispatch now compiles
-in a separate source-bound SDK. A fresh 128K GPU model campaign is active;
-its numerical verdict is pending. The mapped-PLE/reserve
+in a separate source-bound SDK. A fresh selected-prefill 128K GPU model
+campaign now passes all2090 complete fields and256 logits/samples/outputs.
+The mapped-PLE/reserve
 SDK/model records below remain immutable evidence for their recorded source
 checkpoint, not qualification of the new prefill code. Actual state still
 allocates final cache extent and whole allocator/buffer/transfer/batch/timing
@@ -42,13 +43,60 @@ artifacts/reference STOP/config/free-GPU postflight are recorded. SDK lease
 closure is separate from any later fresh admission.
 
 Build arms expose no GPU device and execute no model forward. A new actual
-model campaign `native-qwen-prefill-model-r1`/capsule920f677490628c8a is active
+model campaign `native-qwen-prefill-model-r1`/capsule920f677490628c8a completes0
 with prompt131072/output256/logical262144/chunk2048/KV8/C1/IO16/MTP off.
-Observer/trace/runtime controls pass; fresh complete fields/outputs/dispatch
-remain pending. Instrumented capture is excluded from performance timing.
+Observer/trace/runtime controls and fresh complete fields/outputs/dispatch
+pass in the case below. Instrumented capture is excluded from performance timing.
 Actual state still allocates final capacity; dynamic CUDA allocation/growth,
 memory gate/shared buffers/transfers/batching and whole performance remain.
 Offline SDK assembly: `evidence/qwen-prefill-sdk-receipt-r2/assemble.py`.
+
+## Current selected-prefill model qualified
+
+All five `native-qwen-prefill-model-r1` arms pass0 with fresh native and fresh
+unchanged-original model runs. At physical prompt131072/output256/logical
+262144/chunk2048/KV8/C1/IO16, temperature0/top-k20/top-p0.95/seed1234/MTP off,
+all2090 complete fields/2,829,270,416 bytes,256 full-vocabulary logits/device
+samples/output IDs and final pending state agree. The complete field manifest
+retains SHA256a68da8d0fe18ac45bd52d3e114b53660f9585cfe15306531eaa99c4c3a2f2018.
+All19200 prompt pool/score/select/attention records agree, including one pool
+per piece and per-window context. All3060 sealed DEVICE table checks and24
+sampled decode numerical traces agree; their matched manifest remains
+3cb27e224198c1e2b46ca279828e497ca56acdad09eadd3daad63d2c68d5b86d.
+
+Model result e9e679dbdcc9b8257f982d6ac7a9a5fb43c429ab0c16505528c5907609eaff5b
+binds current compiled manifest61397d63 and SDK result00f85883. Native input
+actually selects the new storage-prefill entry; frozen diagnostic observers
+remain unchanged except an additive wrapper for the three new entry points.
+Mapped gather/read-ahead remain selected:63 future hits,256 direct misses and
+16 gather workers, separately from one future and one direct I/O worker.
+These are I/O counts, not total runtime thread counts or a reactive speedup.
+
+`native-qwen-prefill-verify-r1`/capsuled94fecab9705a4b2 independently rehashes
+all4436 numerical binary files, including256 samples, all46 metadata records,
+source manifests and retained artifacts. It verifies all owned child/supervisor/
+container identities absent without numerical reexecution. Model supervisor
+862783/start95096278 and verifier874077/start95162275 are absent; both exact
+local launcher handles complete0. Reference STOP/configuration, free GPU and
+original device66306/inode35395086 lease postflight pass. GPU native/original
+peaks73/76C, minimum firmware margins13/11C, zero violations.
+
+[Qualified receipt](benchmarks/2026-10-06/read-ahead/qwen-prefill-model-qualified.json)
+722a2d55d988977b008fc82ef6823cefab252f1cabfc76f94472e28c185325c9.
+Raw local metadata is `evidence/qwen-prefill-model-read-r1`; independent proof
+is `evidence/qwen-prefill-verify-read-r1`; offline assembly is
+`evidence/qwen-prefill-model-receipt-r1/assemble.py`. Complete diagnostic waits,
+readbacks and CUPTI tracing invalidate its PP/TG timings.
+
+This qualifies the selected C1/128K/KV8 numerical/observed-dispatch case.
+Actual native cache still reserves262151 rows at creation, while original
+starts256 and grows8192 at a time. Original shared35/7/2083-row buffers,
+physical conv/PLE banks, stream-ordered allocator/memory gate/kept-prefix
+eviction, whole PLE transfer placement and converged row batching remain to
+be selected and qualified. Generic HOST storage completion fences are not
+proof of equivalent Torch/CUDA allocator scheduling. Broader GPU shapes/faults,
+actual1M context/fit, whole algorithm and matched uninstrumented performance
+remain open; no production HTTP/MTP/vision claim follows.
 
 ## ARM64 SDK
 

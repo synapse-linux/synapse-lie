@@ -1,5 +1,32 @@
 # Isolated OpenAI reactive API increment
 
+## New selected prefill passes actual 128K original-model comparison — 2026-10-06
+
+`native-qwen-prefill-model-r1`/capsule920f677490628c8a completes0: observer
+build, trace/runtime controls and fresh native/original GPU arms all pass.
+All2090 complete fields/2,829,270,416 bytes agree and retain the entire preceding
+field manifest. All256 full-vocabulary logits/device samples/output IDs and
+final pending state agree. All19200 prompt dispatch records,3060 sealed DEVICE
+table checks and24 sampled decode numerical launch traces agree. The new
+storage-prefill entry is actually selected; mapped PLE/read-ahead remain used.
+The case is C1/prompt131072/output256/logical262144/chunk2048/KV8/IO16/MTP off.
+
+An independent read-only leased verifier rehashes all4436 actual binary files,
+256 device samples,46 metadata files, qualified source manifests and retained
+artifacts. All five owned children/supervisors/containers are absent; model and
+verifier SSH exits0 are retained and the original lease closes. Reference STOP/
+configuration and free-GPU postflight pass. Native/original GPU peaks are73/76C,
+with minimum firmware margins13/11C and zero violations. No tuning occurs.
+
+[Receipt](benchmarks/2026-10-06/read-ahead/qwen-prefill-model-qualified.json)
+722a2d55d988977b008fc82ef6823cefab252f1cabfc76f94472e28c185325c9
+binds source, SDK, complete fields, independent verification and raw records.
+Instrumented timing remains unusable. This closes the stated selected-prefill
+C1/KV8 model case, not dynamic allocation/memory gate/shared buffers/transfers/
+converged batching, broader GPU fault/shape qualification or whole algorithm/
+performance. No `.157/.161/DS4/MTP/vision` action or publication occurs.
+[Coverage and remaining gates](CUDA-QWEN-PATH.md#current-selected-prefill-model-qualified).
+
 ## Selected prefill SM121 SDK compiled; fresh 128K model witness active — 2026-10-06
 
 Dedicated `.158` attempt `native-qwen-prefill-build-r2` completes0. The current

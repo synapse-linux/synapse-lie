@@ -10,9 +10,14 @@ this entry, including short prompts. Another 27 focused HOST executions pass
 78 prefill graph cases and 28 failure boundaries per configuration. Actual
 CUDA compilation now passes on `.158`: 16 current C17 units, four CUDA units,
 actual bench linking and 89 bound artifacts. Twenty-eight Release and28
-ASan/UBSan/LSan ARM64 controls pass on the identical source tree. Fresh GPU
-numerical checks and performance remain pending; state still allocates the
-final cache extent. [SDK receipt](docs/benchmarks/2026-10-06/read-ahead/qwen-prefill-sdk-qualified.json).
+ASan/UBSan/LSan ARM64 controls pass on the identical source tree. A fresh
+C1/128K GPU comparison passes all2090 fields/2.83GB,256 full-vocab logits/
+samples/outputs,19200 prompt records and24 sampled decode numerical traces.
+Independent postflight verifies4436 actual binary files and all owned process/
+container retirement. State still allocates final capacity; dynamic allocation,
+shared buffers/transfers/batching and whole algorithm/performance remain.
+[SDK receipt](docs/benchmarks/2026-10-06/read-ahead/qwen-prefill-sdk-qualified.json),
+[current numerical result](docs/CUDA-QWEN-PATH.md#current-selected-prefill-model-qualified).
 [Prefill qualification and remaining gates](docs/CACHE-STORAGE.md#text-prefill-with-actual-cache-extents).
 
 Dynamic multi-stream attention now carries each request's actual KV/index/pool
@@ -30,7 +35,7 @@ The QSA primitive now separates actual cache storage from fixed score-column
 stride through additive C17 contracts/enqueue entries.12 focused HOST test
 executions and432 unchanged-original shape/launch comparisons pass; the
 numerical kernel source body is unchanged. CUDA wrappers now compile;
-fresh prefill GPU qualification and dynamic state integration remain
+the selected C1/KV8 prefill model case passes. Dynamic state integration remains
 before whole algorithm/performance acceptance. [Storage/stride scope](docs/CACHE-STORAGE.md).
 
 The [shared C17 cache-storage owner](docs/CACHE-STORAGE.md) now passes six

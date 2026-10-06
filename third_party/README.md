@@ -5,7 +5,9 @@ builder/arena/owner changes and fake-runtime controls are first-party MIT.
 27 focused HOST executions pass78 selected prefill graph cases and28 failures
 per configuration. Existing attributed numerical bodies, frozen imports,
 licenses and notices remain intact. New CUDA source now compiles on SM121 and
-there is no production Python dependency or new GPU/model/performance claim.
+there is no production Python dependency. A separate fresh C1/128K/KV8 model
+comparison passes2090 fields/256 outputs and independently verifies4436 binary
+files, source/artifacts and retirement; whole algorithm/performance remains open.
 [Receipt](../docs/CACHE-STORAGE.md#original-profile-model-graph-selection).
 
 The C17 actual-cache text prefill block/layer, validation and HOST fixtures are
@@ -15,7 +17,10 @@ attributed multi merge. The separate current SDK now compiles16 C17/four
 CUDA units with exact original per-target flags and56 source-identical ARM64
 HOST controls. R1's incorrect blanket flag guard remains immutable; R2 binds
 actual original flags without changing numerical policy. Numerical/model
-equivalence remains open. [SDK receipt](../docs/benchmarks/2026-10-06/read-ahead/qwen-prefill-sdk-qualified.json).
+equivalence now passes in the selected C1/128K/KV8 case. Broader GPU shapes/
+faults and whole algorithm/performance remain open.
+[SDK receipt](../docs/benchmarks/2026-10-06/read-ahead/qwen-prefill-sdk-qualified.json),
+[current model receipt](../docs/benchmarks/2026-10-06/read-ahead/qwen-prefill-model-qualified.json).
 Seventeen retained CUDA bodies and five legacy C17 runtimes are unchanged.
 The oracle executes frozen original KVCache/State/AttnScratch/qsa_pool/qsa_rows/
 attention/attn_block AST bodies unchanged, with shape-only tensors and recorded

@@ -7,7 +7,8 @@ admission keeps the maximum of legacy/original layouts.27 focused HOST
 executions pass78 graph cases and28 failure boundaries per configuration.
 Current state still uses final fixed extent. The separate current SDK passes
 56 ARM64 HOST controls and compiles16 C17/four CUDA units without changing
-these layouts. Fresh numerical/model qualification remains pending.
+these layouts. Fresh C1/128K/KV8 numerical/model qualification passes all2090
+fields and256 outputs; actual dynamic allocation and broader shapes/faults remain.
 [Selection scope](CACHE-STORAGE.md#original-profile-model-graph-selection).
 
 Additive scalar attention `*_storage` entries and prefill block/deferred-layer
@@ -19,8 +20,8 @@ prefixes are checked before submission. Incoming branches cannot alias retained
 position/cache metadata; pending HOST output is disjoint and written only after
 successful submission/check. No frontier publication is introduced. 33 focused
 HOST executions and 2,076 original structural comparisons pass; new CUDA
-dispatch now compiles and the graph selects prefill, with fresh numerical/model
-qualification pending. [Contract](CACHE-STORAGE.md#text-prefill-with-actual-cache-extents).
+dispatch compiles and the graph selects prefill. The fresh C1/128K/KV8
+model case passes; broader numerical shapes/faults remain. [Contract](CACHE-STORAGE.md#text-prefill-with-actual-cache-extents).
 
 Additive `lie_cuda_attn_multi_storage_binding` ABI1 borrows the existing
 base binding plus HOST/DEVICE capacities for block/deferred-layer composition.
@@ -46,7 +47,8 @@ existing `args.capacity` fixed score/workspace extent, preserving every public
 structure layout and legacy entry. Pool/score/guard span validation uses actual
 storage, with scores retaining their original fixed stride.12 focused HOST
 executions and432 original shape/launch comparisons pass. CUDA wrapper
-compilation passes; fresh selected-prefill numerical/model qualification is pending.
+compilation and the selected C1/128K/KV8 model case pass; broader GPU faults/
+shapes and dynamic state integration remain.
 [Contract and receipt](CACHE-STORAGE.md).
 
 Additive `lie_cache_storage` ABI1 owns generic C17 byte planes/groups and
