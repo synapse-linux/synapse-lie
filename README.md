@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Original candidate maximum/first-index and logsumexp now have standalone C17
+planning/submission and selected CUDA source, preserving ten separate original
+stages and reduction trees. 960 original HOST geometry cases match; six focused
+Debug/sanitizer suites pass. CUDA compilation/arithmetic and radix top-k/packet
+integration remain open; no new model or performance result follows.
+[Candidate reduction component and exact boundaries](docs/CUDA-ROW-REDUCE.md).
+
 The collective C17 owner now binds drafting to original main residuals,
 MTP staging/tables, full compute and checked head-cache advancement on one
 queue. Sixteen original HOST traces and four Debug/sanitizer suites pass.

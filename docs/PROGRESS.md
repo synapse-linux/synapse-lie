@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original GPU candidate reduction source translated — 2026-10-06
+
+Independent `cuda_row_reduce.h` ABI1 plans contiguous F32 cohort maximum/I64
+first-column and full-row logsumexp scratch from explicit device attributes.
+The C17 owner preserves ten separate max/amax/abs/equality/mask/subtract/exp/
+sum/log/add submissions, checked disjoint loans and partial-failure stopping.
+Translated selected CUDA source retains four thread accumulators, aligned
+head/body/tail, original X/Y and last-CTA trees, fences/counters and singleton
+output vectors. No Torch runtime, HOST readback, allocation, event or worker.
+
+Six focused final-source Debug and ASan/UBSan/LeakSanitizer CTests pass. 960
+actual C17 geometries match unchanged pinned PyTorch selectors, including
+original TensorIterator coalescing, over HOST fixtures. Initial fixture abort/
+exit1 and its source/binary remain; its corrected counterpart uses original
+coalescing methods. CUDA SDK compilation and original installed-vendor/GPU math
+are unqualified. Radix top-k, active-row F32 packing, original single packet/
+readback and collective selection remain, followed by speculative acceptance,
+warm/cut/prefix/pressure and full integrated model/performance gates. No new
+GPU rate follows. [Contract and source-bound receipt](CUDA-ROW-REDUCE.md).
+
 ## Draft controller connected to collective numerical flow — 2026-10-06
 
 The core derives literal original `gdn_multi.keep` row operands from retired

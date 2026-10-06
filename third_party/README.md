@@ -905,3 +905,23 @@ qwen4_exp/cuda/qmm.py and cuda/kernels/qmm.py at17c73e189f5e6a5304cda7ea37f086f9
 its LICENSE/NOTICE remain intact. New C ABI and fixtures are MIT; translated
 files retain the applicable combined SPDX markers. See the
 [header/byte provenance and qualification](../docs/DGX-HC-CHECK-RNG.md).
+
+
+## Official PyTorch candidate/reduction source reference
+
+`pytorch-9186a08b2c-candidates/` contains untouched official upstream files
+independently fetched from `pytorch/pytorch` at
+`9186a08b2c12b534aa935ca92e3f94834939c06a`, the recorded original runtime's
+base commit. `source.json` records each raw URL, byte count and SHA-256. The
+verbatim BSD3 `LICENSE` matches the retained installed HC RNG package notice.
+These are source references, not a bundled PyTorch runtime or proof that the
+NVIDIA vendor's installed kernels have identical source/binary behavior.
+
+`src/cuda_row_reduce_contract.c` and `kernels/cuda/row_reduce.cu/.cuh` translate
+selected original float32 geometry/reductions under combined MIT/BSD3 markers.
+The public ABI, C17 dispatcher and fixtures are first-party MIT. The HOST checker
+extracts unchanged original `ReduceConfig`, selector and TensorIterator
+coalescing methods into an attributed inert fixture; no CPU model forward occurs.
+No ATen runtime, opaque tensor state or project source from another workspace is
+imported. GPU compilation/math and original top-k/packet integration remain
+separate gates; [scope and qualification](../docs/CUDA-ROW-REDUCE.md).

@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Candidate max/first-index and full-row logsumexp now have independent C17
+planning/submission and selected CUDA source translation from the recorded
+PyTorch base. 960 original HOST geometries and six Debug/sanitizer suites pass;
+CUDA compilation, installed-vendor equivalence, math and collective packet
+selection remain unqualified. Original top-k/packing/single-readback integration
+and whole-engine gates remain. [Current reduction boundary](CUDA-ROW-REDUCE.md).
+
 Original MTP staging/prompt absorption now selects private compute inside the
 actual shared collective flow via an additive entry. Saved residuals, shifted
 IDs/LAST, separate MTP fills, original PLE history and prompt-before-decode commit

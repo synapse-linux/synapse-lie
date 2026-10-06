@@ -1,0 +1,137 @@
+{
+  "commit": "9186a08b2c12b534aa935ca92e3f94834939c06a",
+  "files": {
+    "LICENSE": {
+      "bytes": 3464,
+      "sha256": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/LICENSE"
+    },
+    "aten/src/ATen/TensorIterator.cpp": {
+      "bytes": 64548,
+      "sha256": "8587cb2a9efcc0d7b85951cec640208ef6f94f5bd420dca3cf60ef4a75a17f26",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/TensorIterator.cpp"
+    },
+    "aten/src/ATen/cuda/AsmUtils.cuh": {
+      "bytes": 3394,
+      "sha256": "2d0cd119839ede395568da20240507faff5f95d4ee19042c85c34d794e09cc3e",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/cuda/AsmUtils.cuh"
+    },
+    "aten/src/ATen/cuda/DeviceUtils.cuh": {
+      "bytes": 3256,
+      "sha256": "8cbc981d74ab0e205ae7e8d17290c7dc23dc98c774838d2fdc376bf6745afcaa",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/cuda/DeviceUtils.cuh"
+    },
+    "aten/src/ATen/cuda/NumericLimits.cuh": {
+      "bytes": 1343,
+      "sha256": "2f424b0c2f8a18936a1b8eba0175e507bb7057b2d1c8c463dea1e4a7eff901b1",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/cuda/NumericLimits.cuh"
+    },
+    "aten/src/ATen/cuda/ScanUtils.cuh": {
+      "bytes": 2027,
+      "sha256": "3a8954dea06c4c9ba9426725e34eec15391ea7167b81d50ee718b58b58814312",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/cuda/ScanUtils.cuh"
+    },
+    "aten/src/ATen/cuda/detail/KernelUtils.h": {
+      "bytes": 1535,
+      "sha256": "b23d1650a0ab7e367705298784ccf55d10af25f443e9c8ab442c2919533c6339",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/cuda/detail/KernelUtils.h"
+    },
+    "aten/src/ATen/cuda/detail/OffsetCalculator.cuh": {
+      "bytes": 4858,
+      "sha256": "5d115380151ee3b40a1445047bcb418239277f7284def9ba6d9bac02458d5fb7",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/cuda/detail/OffsetCalculator.cuh"
+    },
+    "aten/src/ATen/cuda/detail/TensorInfo.cuh": {
+      "bytes": 3240,
+      "sha256": "568d92f7e239b3003592fe3b171da8f3237ac041d0464724d24f5fa6af17d85c",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/cuda/detail/TensorInfo.cuh"
+    },
+    "aten/src/ATen/native/ReduceOps.cpp": {
+      "bytes": 85677,
+      "sha256": "5a844156d01e77864ec6f04ed3a498d261760cc5d4c6d92c0aa4e9ae36824236",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/ReduceOps.cpp"
+    },
+    "aten/src/ATen/native/ReduceOpsUtils.h": {
+      "bytes": 15928,
+      "sha256": "5eaa250dc86fa333b296ea17777f7a8041c9e3b76ecc11967e120f21cf464bde",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/ReduceOpsUtils.h"
+    },
+    "aten/src/ATen/native/SharedReduceOps.h": {
+      "bytes": 16216,
+      "sha256": "582740ea0b91a3ef01387fc7aedec801310fd374f8d839419555d762e74be009",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/SharedReduceOps.h"
+    },
+    "aten/src/ATen/native/cuda/KernelUtils.cuh": {
+      "bytes": 15367,
+      "sha256": "57115b1d64500ef17dd742b276f869de8ce57503de458288110165ed596baae6",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/KernelUtils.cuh"
+    },
+    "aten/src/ATen/native/cuda/MemoryAccess.cuh": {
+      "bytes": 22427,
+      "sha256": "0e747833b11cfaa806f3025d2caa420f26a5307b9cc0618543af7198bb39f315",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/MemoryAccess.cuh"
+    },
+    "aten/src/ATen/native/cuda/Reduce.cuh": {
+      "bytes": 49986,
+      "sha256": "cade7b14eb5b1d50947cc5e4141eb625a24326184909ce7a81257041c2de34b7",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/Reduce.cuh"
+    },
+    "aten/src/ATen/native/cuda/ReduceMaxValuesKernel.cu": {
+      "bytes": 1816,
+      "sha256": "983ccc4f2a7e3216ee4a28a5f4a7a560ca613b31bf3b888622663cf4f79b92b8",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/ReduceMaxValuesKernel.cu"
+    },
+    "aten/src/ATen/native/cuda/ReduceOps.h": {
+      "bytes": 549,
+      "sha256": "228aed6d661a88f5e85b8064a4d09d38db357fc325703ad4a0c0c68d4af43801",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/ReduceOps.h"
+    },
+    "aten/src/ATen/native/cuda/ReduceSumProdKernel.cu": {
+      "bytes": 9066,
+      "sha256": "6c913046db78b3577ae9d44f5a657b21654ae1f141fbe1cd51fffaa39b10b6de",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/ReduceSumProdKernel.cu"
+    },
+    "aten/src/ATen/native/cuda/ScanUtils.cuh": {
+      "bytes": 21396,
+      "sha256": "6c42e91d14b901b0cb26d31b000f0178c35941a355273c5dd0315760a1ccdc9e",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/ScanUtils.cuh"
+    },
+    "aten/src/ATen/native/cuda/SortingCommon.cuh": {
+      "bytes": 5456,
+      "sha256": "70e01e301e7c9066c5b247f5dfccacbe1b78078b8c0995c122a8fd10deac20d1",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/SortingCommon.cuh"
+    },
+    "aten/src/ATen/native/cuda/SortingRadixSelect.cuh": {
+      "bytes": 42167,
+      "sha256": "2c2cfe4c299d776dc3e9b35a75958ced6aa7b9c2bc99ba7241c7231530e376d9",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/SortingRadixSelect.cuh"
+    },
+    "aten/src/ATen/native/cuda/TensorTopK.cpp": {
+      "bytes": 4395,
+      "sha256": "59660e9db8eb469518adc5fdd58de4035c949091568ccfc2898402502751b8c0",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/TensorTopK.cpp"
+    },
+    "aten/src/ATen/native/cuda/TensorTopK.cu": {
+      "bytes": 69927,
+      "sha256": "4a52bc2171023e8916b93c6aca080e7879e928c3f24a14c7810c3175e4381cd4",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/TensorTopK.cu"
+    },
+    "aten/src/ATen/native/cuda/UnaryLogKernels.cu": {
+      "bytes": 4106,
+      "sha256": "4ffc9f091bbbae5d612bb0a8475f315c701e17ad25e636765f7b291322512ce4",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/UnaryLogKernels.cu"
+    },
+    "aten/src/ATen/native/cuda/UnaryOpsKernel.cu": {
+      "bytes": 10101,
+      "sha256": "ae9e870121de229ffb5cac1cfccab0bde4184d1c6da91dcd2c10de3ddaa9a4e5",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/UnaryOpsKernel.cu"
+    },
+    "aten/src/ATen/native/cuda/thread_constants.h": {
+      "bytes": 660,
+      "sha256": "cf53b44ad55ef33337d809ed67103d425790a7fe024a669543c8d8f35eb9982a",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/thread_constants.h"
+    }
+  },
+  "scope": "Official CUDA candidate/reduction source reference for original Torch2.13nv26.07; no compiled runtime dependency",
+  "upstream": "pytorch/pytorch"
+}

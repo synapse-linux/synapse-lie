@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Standalone `cuda_row_reduce.h` ABI1 exposes caller-owned F32 row/temporary/
+max/index/LSE/guard spans and explicit device attributes. The C17 component
+plans and enqueues original reductions without ownership transfer or accepted
+State publication. Invalid loans submit nothing; all loans survive the caller's
+event/drain frontier after partial failure. No executor capability or collective
+selection follows. CUDA build/arithmetic and original packet integration remain
+open. [Exact contract and HOST qualification](CUDA-ROW-REDUCE.md).
+
 Additive collective draft entries append STAGE/DEVICE/PICKS, preserving old
 values/layouts. One owner derives kept metadata and borrows residuals on its
 queue. DEVICE logits/row selectors and unverified proposals require retirement
