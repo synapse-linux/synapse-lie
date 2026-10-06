@@ -1,6 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Collective model executor selected by the benchmark — 2026-10-06
+
+The new shared C17 executor connects the complete original buffer/GDN/State
+group to the actual numerical primitives. Each layer submits decode then
+prefill pre-MoE work and one joined MoE. PLE futures/read-ahead, per-context
+cache growth/shrink, pending GDN replay, full-window commit and logits are
+owned by the core; the benchmark schedules requests and samples outputs.
+`--gdn-flow collective` selects this path. JSON reports distinguish its shared
+allocation scope and retain the existing CSV/graph interface.
+
+One focused owner CTest passes in Debug and ASan/UBSan/LeakSanitizer; it covers
+real HOST ownership with inert DEVICE endpoints, segmented/mixed rounds,
+growth, replay and four cancellation/failure boundaries. The actual client
+compiles against the HOST CUDA interface, and 22 report cases pass. Failed
+preparation commands and the first sandbox/LeakSanitizer exit remain retained.
+No old exhaustive constructor suites were repeated for this increment.
+
+Next is a fresh CUDA SDK build and original-weight comparison on the dedicated
+.158. Full parity also requires original synthetic warmup/cut, MemoryGate and
+shared prefix/request/output policy. MTP/vision remain in their forks. This
+increment establishes integration and HOST control behavior, not numerical or
+performance acceptance. [Contract and evidence](CUDA-QWEN-COLLECTIVE.md).
+
+Older sections retain the scope and open gates of their recorded checkpoints.
+
 ## Original physical State/five-slot shared startup; HOST-qualified — 2026-10-06
 
 Actual C17 startup now composes buf/mbuf/pbuf, shared GDN Scratch and every

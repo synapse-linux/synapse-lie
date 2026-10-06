@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+The collective executor now mutates the original State group through ordered
+cache relocation, selected REC banks, CONV windows and the global PLE tail.
+Each active pending decode context must join the next decode cohort. Exact
+HOST pointer/acceptance descriptors remain owned through actual completion.
+Full-window AR acceptance publishes positions/history only after the commit
+frontier; cancellation or partial failure abandons the mutable cohort and
+checked close drains before retirement. IDLE reset retires pending state,
+restores EOS history and shrinks grown caches to their initial capacity.
+Prefix reuse, eviction and speculative prefix acceptance remain separate open
+integration gates. [Collective lifecycle](CUDA-QWEN-COLLECTIVE.md).
+
+Historical component contracts follow.
+
 The additive original physical State owner uses one CONV allocation, two
 whole REC banks, independent per-linear HOST bank selectors and one global
 PLE tail/I64 EOS history per sequence. Actual base cache families precede

@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+The current collective C17 path is now selected by `synapse-lie-bench` and
+composes the original shared buffer/State/GDN group, collective decode,
+segmented prefill, exact-row GDN temporaries, attention tiles, PLE, deferred
+HC branches and one joined MoE per layer. Full-window acceptance and cache
+growth/shrink are integrated. HOST tests validate ownership and submitted
+descriptors, not the resulting device arithmetic.
+
+Fresh CUDA compilation and original-weight state/logit comparison are still
+required before any performance conclusion. Original synthetic warmup/cut,
+MemoryGate/eviction and complete shared prefix/request/output policy remain
+open. New fault/status observations are additional LIE work and must be
+accounted for in the comparison. MTP/vision algorithms remain separately owned.
+[Current boundary](CUDA-QWEN-COLLECTIVE.md). The entries below are historical.
+
 Original physical State/five-slot startup now composes the actual shared
 buffers/GDN/pool owner in original order. Sixty-three focused HOST CTests and
 129,600 preserved original tensor/order descriptors qualify this resource

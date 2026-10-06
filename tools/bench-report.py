@@ -337,7 +337,8 @@ def validate_cuda_run(plan, inp, timing, request_rows, resident=False):
     count = cuda_int(plan['prompt_tokens'], 1, 1048576)
     limit = cuda_int(plan['output_limit'], 1, 4096)
     capacity = cuda_int(plan['context'], 1, 1048576)
-    cuda_int(plan['chunk'], 1, count)
+    collective = plan.get('gdn_flow') == 'collective'
+    cuda_int(plan['chunk'], 1, capacity if collective else count)
     if count + limit > capacity or type(plan['kv_bits']) is not int or plan['kv_bits'] not in (8, 16):
         raise ValueError('invalid CUDA context/KV configuration')
     for k in ('weights_bytes', 'loading_peak_device_bytes', 'loading_staging_bytes',
@@ -347,7 +348,12 @@ def validate_cuda_run(plan, inp, timing, request_rows, resident=False):
     if 'io_workers' in plan or 'io_worker_stack_bytes' in plan:
         workers = cuda_int(plan['io_workers'], 1, 64)
         cuda_int(plan['io_worker_stack_bytes'], workers * 524288, workers * 524288)
-    minimum = max(plan['weights_bytes'], plan['loading_peak_device_bytes']) + plan['loading_staging_bytes'] + users * sum(plan[k] for k in ('session_device_bytes', 'session_pinned_bytes', 'session_host_bytes'))
+    if collective:
+        cuda_int(plan['collective_slots'], max(users, 5), 16)
+        for key, old in (('collective_device_bytes', 'session_device_bytes'), ('collective_pinned_bytes', 'session_pinned_bytes'), ('collective_metadata_bytes', 'session_host_bytes')):
+            if cuda_int(plan[key], 1) != plan[old]:
+                raise ValueError('collective memory scope mismatch')
+    minimum = max(plan['weights_bytes'], plan['loading_peak_device_bytes']) + plan['loading_staging_bytes'] + (1 if collective else users) * sum(plan[k] for k in ('session_device_bytes', 'session_pinned_bytes', 'session_host_bytes'))
     minimum += plan.get('io_worker_stack_bytes', 0)
     if plan['accounted_bytes'] < minimum or plan['accounted_bytes'] > plan['memory_budget_bytes']:
         raise ValueError('unadmitted CUDA memory plan')
@@ -358,6 +364,8 @@ def validate_cuda_run(plan, inp, timing, request_rows, resident=False):
     packed = b''.join(i.to_bytes(4, 'little') for i in inp['ids'])
     if cuda_int(timing['status']) != 0 or timing['mode'] != 'ar' or type(timing['ignore_eos']) is not bool:
         raise ValueError('failed/unsupported CUDA run')
+    if timing.get('gdn_flow', 'unspecified') != plan.get('gdn_flow', 'unspecified'):
+        raise ValueError('CUDA flow identity changed')
     if timing.get('prefill_logits', 'unspecified') not in ('unspecified', 'last', 'each'):
         raise ValueError('invalid CUDA prefill logits policy')
     if timing.get('sampling_backend', 'host') not in ('host', 'device'):
@@ -421,6 +429,13 @@ def read_cuda_result(path):
                            parse_constant=cuda_invalid_constant) for x in raw.splitlines()]
         if not rows or any(type(r) is not dict for r in rows):
             raise ValueError('invalid CUDA record')
+        observations = []
+        metadata_events = {'ple_gather_workers', 'ple_read_ahead', 'ple_mapped_gather', 'native_memory'}
+        while len(rows) > 1 and rows[-2].get('event') in metadata_events:
+            observation = rows.pop(-2)
+            if observation.get('event') == 'native_memory' and observation.get('failed', 0) != 0:
+                raise ValueError('failed native memory retirement')
+            observations.insert(0, observation)
         runs = []
         resident = rows[0].get('schema') == CUDA_RESIDENT_SCHEMA
         campaign = None
@@ -428,8 +443,10 @@ def read_cuda_result(path):
             plan = rows[0]
             warmups = cuda_int(plan['warmups'], 0, 127)
             repetitions = cuda_int(plan['repetitions'], 1, 128 - warmups)
-            if plan['state_policy'] != 'fresh-session-per-trial':
+            if plan['state_policy'] not in ('fresh-session-per-trial', 'reusable-slot-per-user', 'shared-original-slots'):
                 raise ValueError('unsupported resident state policy')
+            if (plan['state_policy'] == 'shared-original-slots') != (plan.get('gdn_flow') == 'collective'):
+                raise ValueError('collective state policy mismatch')
             users = cuda_int(plan['concurrency'], 1, 8)
             total = warmups + repetitions
             if len(rows) != 4 + total * (users + 3) or [r.get('event') for r in rows[:3]] != ['plan', 'input', 'loaded']:
@@ -458,6 +475,7 @@ def read_cuda_result(path):
                 del run['input']
                 current = {k: timing[k] for k in ('mode', 'prefill_logits', 'seed', 'temperature', 'top_k', 'top_p', 'ignore_eos')}
                 current['sampling_backend'] = timing.get('sampling_backend', 'host')
+                current['gdn_flow'] = timing.get('gdn_flow', 'unspecified')
                 if settings is not None and current != settings:
                     raise ValueError('resident sampling/prefill settings drift')
                 settings = current
@@ -492,6 +510,9 @@ def read_cuda_result(path):
               'source': str(Path(path).resolve()), 'source_sha256': hashlib.sha256(raw).hexdigest(),
               'runs': runs, 'aggregation': 'Explicit measured trials only; fresh sessions, one weight load' if resident else 'No repeat/warmup inference or sample averaging',
               'timing_scope': 'Direct client; prefill includes sampling/readback/scheduling. Inter-output rate excludes first token. Generation-wall rate includes prefill; it is not decode throughput.'}
+    result['observations'] = observations
+    if resident:
+        result['aggregation'] = 'Explicit measured trials only; one weight load; state policy: ' + rows[0]['state_policy']
     if resident:
         result['input'] = rows[1]
         result['campaign'] = campaign

@@ -164,6 +164,11 @@ lie_status lie_cuda_gdn_cycle_accept_poll(lie_cuda_gdn_cycle *,lie_pending_rows_
 /* READY numerical round only; consumes completed preceding folds or preserves
  * suppressed preceding rows, according to the core outcome. No bank flip. */
 lie_status lie_cuda_gdn_cycle_discard(lie_cuda_gdn_cycle *,lie_pending_rows_ticket,lie_error *);
+/* An enclosing model can fail after a successful GDN stage or during its
+ * irrevocable acceptance. Stop further submissions and retain all loans for
+ * the existing checked failure drain/close. Never publishes or rolls back.
+ * Also covers core-begun/cycle-begin failure. Creator and generation checked. */
+lie_status lie_cuda_gdn_cycle_abort(lie_cuda_gdn_cycle *,lie_pending_rows_ticket,lie_error *);
 /* Idle or poisoned only. Failure path drains the borrowed stream before
  * poisoning core/retiring every loan. Failed drain/free/event destroy retains
  * handle and resources. Does not free the arena/fields, states or borrowed stream. */

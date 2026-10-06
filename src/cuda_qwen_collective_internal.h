@@ -1,0 +1,92 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_CUDA_QWEN_COLLECTIVE_INTERNAL_H
+#define LIE_CUDA_QWEN_COLLECTIVE_INTERNAL_H
+#include "lie/cuda_qwen_collective.h"
+#include "lie/cuda_completion.h"
+#include "lie/cuda_attn_block.h"
+#include "lie/cuda_embedding.h"
+#include "lie/cuda_head.h"
+#include "lie/cuda_gdn.h"
+#include "lie/cuda_moe_mixed.h"
+#include "lie/cuda_window_shift.h"
+#include "cuda_qwen_slots_internal.h"
+#include <pthread.h>
+#define LIE_QCOL_SLOTS 16u
+#define LIE_QCOL_FLAGS 20u
+typedef struct {
+    uint32_t slot,at,rows,logits;
+} lie_qcol_segment;
+typedef struct {
+    uint32_t rows,count,ends_count,ends[16];
+    lie_qcol_segment segments[LIE_QCOL_SLOTS];
+    lie_cuda_qwen_buffers_view b;
+    lie_cuda_hc_writeback_args pending;
+    uint32_t pending_active;
+    lie_cuda_span flags[LIE_QCOL_FLAGS];
+    lie_qwen_ple_pipeline_ticket io;
+    uint32_t io_active,staged;
+} lie_qcol_batch;
+struct lie_cuda_qwen_collective {
+    pthread_t owner;int device;
+    lie_cuda_qwen_collective_phase phase;
+    lie_cuda_qwen_collective_options options;
+    lie_cuda_qwen_collective_sizes sizes;
+    lie_cuda_qwen_weights *weights;
+    const lie_qwen_model_weights *host;
+    const lie_qwen_mlx_config *c;
+    lie_cuda_memory *memory;void *stream;
+    lie_io *io;lie_qwen_ple_pipeline *pipeline;
+    lie_cuda_qwen_slots *slots;lie_cuda_qwen_slots_view view;
+    uint32_t weights_pinned,memory_pinned,pipeline_pinned,slots_held,drained;
+    lie_cuda_completion *completion;
+    lie_cuda_completion_ticket completion_ticket;
+    lie_cuda_span controls,pinned,temporary[6];
+    uint32_t positions[LIE_QCOL_SLOTS],capacities[LIE_QCOL_SLOTS],pending_kept[LIE_QCOL_SLOTS];
+    uint32_t next_positions[LIE_QCOL_SLOTS];
+    uint64_t *ngram_ids;
+    lie_qcol_batch batch[2];
+    uint32_t layer,linear,embedded,head_rows[2],commit_queued;
+    uint64_t rounds,mixed_layers,moe_launches;
+    lie_pending_rows_ticket ticket;
+    uint32_t cycle_active;
+    lie_cuda_gdn_pending_state gdn_states[LIE_QCOL_SLOTS];
+    lie_cuda_span conv[LIE_QCOL_SLOTS][LIE_QWEN_MLX_LAYERS],rec[LIE_QCOL_SLOTS][LIE_QWEN_MLX_LAYERS];
+    lie_cuda_span windows[LIE_QCOL_SLOTS][LIE_QWEN_MLX_LAYERS+1];
+    int32_t kept[LIE_QCOL_SLOTS],starts[LIE_QCOL_SLOTS][2];
+    lie_row_pointer_loan cache[LIE_QCOL_SLOTS][LIE_QWEN_MLX_LAYERS][6];
+    lie_row_tables_segment attn_segments[LIE_QCOL_SLOTS];
+    lie_cuda_span attn_positions[LIE_QCOL_SLOTS];uint32_t attn_capacities[LIE_QCOL_SLOTS];
+    lie_row_tables_args attn_tables;lie_row_tables_info attn_info;
+    lie_cuda_span attn_ints,attn_ptrs,attn_caps;
+    lie_cuda_gdn_launch gdn_launch;lie_cuda_gdn_tree_launch gdn_io_launch;
+    lie_cuda_expert_launch experts;
+    lie_cuda_window_shift_launch shift;
+    lie_cuda_hc_upmix_qualification upmix;
+    lie_cuda_hc_write_norm_qualification write_norm;
+};
+/* Owner-only numerical functions: actual borrowed original tensors on the
+ * same queue. A failure poisons the enclosing owner and retains every loan. */
+lie_status lie_qcol_embed(lie_cuda_qwen_collective *,lie_error *);
+lie_status lie_qcol_layer(lie_cuda_qwen_collective *,lie_error *);
+lie_status lie_qcol_finish(lie_cuda_qwen_collective *,lie_error *);
+lie_status lie_qcol_commit(lie_cuda_qwen_collective *,lie_error *);
+lie_status lie_qcol_tables(lie_cuda_qwen_collective *,lie_error *);
+lie_status lie_qcol_allocate(lie_cuda_qwen_collective *,uint64_t,lie_cuda_span *,lie_error *);
+lie_status lie_qcol_retire(lie_cuda_qwen_collective *,lie_cuda_span *,lie_error *);
+/* Small DEVICE control operations. Numerical operators remain the existing
+ * attributed TensorFold ports; these only fill/gather/combine LIE fault flags. */
+#ifdef __cplusplus
+extern "C" {
+#endif
+lie_status lie_qcol_fill(lie_cuda_span,uint64_t,uint32_t,void *,lie_error *);
+lie_status lie_qcol_sticky(lie_cuda_span,lie_cuda_span,uint32_t,void *,lie_error *);
+lie_status lie_qcol_select(lie_cuda_span,lie_cuda_span,lie_cuda_span,uint32_t,uint32_t,void *,lie_error *);
+lie_status lie_qcol_finite(const lie_cuda_span *,const uint32_t *,uint32_t,lie_cuda_span,void *,lie_error *);
+#ifdef __cplusplus
+}
+#endif
+static inline lie_cuda_span lie_qcol_slice(lie_cuda_span s,uint64_t at,uint64_t bytes) {
+    if(!bytes || !s.data || at>s.bytes || bytes>s.bytes-at)return (lie_cuda_span){0};
+    return (lie_cuda_span){(char *)s.data+at,bytes};
+}
+#endif

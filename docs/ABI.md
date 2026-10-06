@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Additive Qwen-collective ABI1 owns the shared model execution lifecycle:
+plan/create, copied windows, optional prompt prefetch, bounded step/snapshot,
+full-window accept, reset/cancel and checked close. It borrows resident weights,
+the native allocator/queue and shared PLE pipeline until close succeeds.
+READY logits remain DEVICE loans through acceptance; IDLE follows the actual
+commit frontier. Existing GDN ABI gains checked abort for abandoned mutable
+cycles, without changing public layouts. The benchmark opt-in uses this ABI;
+HTTP integration and complete model qualification remain open.
+[Contract](CUDA-QWEN-COLLECTIVE.md).
+
+Historical component contracts follow.
+
 Additive Qwen-slots ABI1 exposes complete shared startup and original typed
 physical State geometry, actual whole-group tensor loans and checked close.
 Legacy state/graph/session public layouts remain unchanged and separate.

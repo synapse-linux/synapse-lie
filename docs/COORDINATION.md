@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Collective integration local HOST scope — 2026-10-06
+
+The shared executor and benchmark selection were developed only in
+feature/dgx-spark. Focused HOST tests and sanitizer runs submit no model
+arithmetic. No own remote job, build, lease, waiter, reservation or service
+was started for this increment. Fresh dedicated-.158 lease and current
+host/process/memory/thermal admission are required for the next SDK/model run.
+
+Peer root reports r30/.161 closure for source 72e9, AR37/MTP37 and released
+lease at 12:41:26 UTC. These are unobserved peer reports, not DGX evidence or
+admission. Own work does not touch .157/.161, DS4 or the MTP/vision forks.
+
 ## Original physical State startup local HOST scope — 2026-10-06
 
 All own work stays in feature/dgx-spark and persistent local evidence. No own

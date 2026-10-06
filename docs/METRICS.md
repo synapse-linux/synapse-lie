@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Collective bench records identify `gdn_flow=collective` and, for resident runs,
+`state_policy=shared-original-slots`. Group DEVICE/pinned/metadata budgets are
+charged once; per-request sampler/client storage is additional. Planned bytes
+remain conservative admission bounds, not physical peak measurements.
+`collective_rounds`, `mixed_layers` and `moe_launches` describe submissions.
+Per-request prefill/decode window times have `timing_scope=shared-round-wall`:
+they include scheduling/I/O and overlap between requests, so they cannot be
+summed into GPU time. Token timestamps/TTFT retain their existing wall-clock
+meaning. Reports reject algorithm drift and allocator failure observations.
+Fixture reports establish format compatibility only; no current throughput
+or reactive speedup has been measured. [Scope](CUDA-QWEN-COLLECTIVE.md).
+
+Historical component contracts follow.
+
 Original shared startup now separately plans exact initial requested payload,
 conservative admitted cache relocation/transient payload, pinned backing and
 bounded auxiliary metadata for all States and common buffers/GDN. Fixed BF16

@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+`synapse-lie-bench --gdn-flow collective` now selects a shared C17 model
+executor over the original buffer/GDN/State group. It composes collective
+decode, segmented prefill, joined MoE, sparse PLE read-ahead, dynamic caches
+and asynchronous full-window acceptance outside the HTTP/client layer.
+Focused HOST ownership/sanitizer and report checks pass. The new CUDA target
+has not yet been compiled or run on the model: numerical parity, memory fit
+and current PP/TG performance remain unqualified.
+[Current integration and remaining gates](docs/CUDA-QWEN-COLLECTIVE.md).
+
+The entries below describe historical component checkpoints.
+
 Original five-State startup now has a C17 resource owner composing the complete
 shared buffer/GDN group and original single CONV/double REC/global PLE layout.
 Sixty-three focused HOST CTests pass with sanitizers; unchanged original

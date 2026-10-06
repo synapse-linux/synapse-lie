@@ -1,0 +1,186 @@
+/* SPDX-License-Identifier: MIT */
+/* Actual collective/State/allocator owners, inert DEVICE endpoints. Tests
+ * composition, ownership and launch geometry; never numerical CPU inference. */
+#define LIE_QWEN_GDN_FIXTURE_MAIN prior_gdn_main
+#define cudaMemcpyAsync prior_copy
+#define lie_cuda_gdn_io_enqueue prior_io_enqueue
+#define lie_cuda_gdn_io_guard_enqueue prior_io_guard
+#define lie_cuda_gdn_tree_enqueue prior_tree_enqueue
+#define lie_cuda_gdn_tree_guard_enqueue prior_tree_guard
+#include "test_qwen_gdn.c"
+#undef cudaMemcpyAsync
+#undef lie_cuda_gdn_io_enqueue
+#undef lie_cuda_gdn_io_guard_enqueue
+#undef lie_cuda_gdn_tree_enqueue
+#undef lie_cuda_gdn_tree_guard_enqueue
+#include "cuda_qwen_collective_internal.h"
+#include "cuda_output_projection.h"
+#include "lie/cuda_copy.h"
+#include "lie/cuda_ple.h"
+static lie_qwen_mlx_config cfg;
+static lie_qwen_layer_weights host_layers[4];
+static lie_cuda_qwen_layer_weights device_layers[4];
+static lie_cuda_qwen_global_weights globals;
+static lie_cuda_qwen_ple_weights ple_weights;
+static lie_qwen_ple_weight_layout ple_layout;
+static lie_qwen_ngram *ngram;
+static unsigned weight_pins,pipeline_pins,embeds,moes,chains,trees,attentions,heads,convs,wait_io,wait_gpu,fail_model,fail_fill;
+static unsigned moe_rows[128],moe_order[128],mm_count;
+static void require(lie_status r,const lie_error *e) {
+    if(r!=LIE_OK)fprintf(stderr,"Collective fixture: %u: %s\n",r,e?e->message:"");
+    assert(r==LIE_OK);
+}
+static lie_cuda_span fake_span(uint64_t n) {return (lie_cuda_span){fake(n),n};}
+cudaError_t cudaDeviceGetAttribute(int *out,int kind,int d) {(void)d;*out=kind==cudaDevAttrComputeCapabilityMajor?12:kind==cudaDevAttrComputeCapabilityMinor?1:kind==cudaDevAttrMultiProcessorCount?48:1536;return cudaSuccess;}
+cudaError_t cudaMemcpyAsync(void *dst,const void *src,size_t n,int kind,cudaStream_t stream) {
+    assert(n && stream==compute_stream);if(fault())return cudaErrorUnknown;
+    if(kind==cudaMemcpyDeviceToHost) {assert(inside(src,n) && n==4);*(uint32_t *)dst=0;}
+    else if(kind==cudaMemcpyDeviceToDevice)assert(inside(src,n) && inside(dst,n));
+    else assert(kind==cudaMemcpyHostToDevice && inside(dst,n));
+    ++queued;return cudaSuccess;
+}
+const lie_qwen_model_weights *lie_cuda_qwen_weights_catalogue(const lie_cuda_qwen_weights *w) {(void)w;return (const lie_qwen_model_weights *)&cfg;}
+const lie_qwen_mlx_config *lie_qwen_model_weights_config(const lie_qwen_model_weights *w) {(void)w;return &cfg;}
+const lie_qwen_layer_weights *lie_qwen_model_weights_layer(const lie_qwen_model_weights *w,uint32_t i) {(void)w;return i<cfg.layers?host_layers+i:NULL;}
+const lie_qwen_ple_weights *lie_qwen_model_weights_ple(const lie_qwen_model_weights *w,uint32_t i) {(void)w;assert(!i);return (const lie_qwen_ple_weights *)&ple_layout;}
+const lie_qwen_ngram *lie_qwen_ple_weights_ngram(const lie_qwen_ple_weights *w) {(void)w;return ngram;}
+lie_status lie_qwen_ple_weights_layout(const lie_qwen_ple_weights *w,lie_qwen_ple_weight_layout *out,lie_error *e) {(void)w;(void)e;*out=ple_layout;return LIE_OK;}
+lie_status lie_qwen_ple_weights_gather_layout(const lie_qwen_ple_weights *w,uint32_t count,lie_affine4_layout *out,size_t *scratch,lie_error *e) {
+    (void)w;(void)e;uint64_t words=(uint64_t)count*cfg.ple_dim/(2*cfg.ngram_heads)/2,params=words/8;
+    *out=(lie_affine4_layout){.scales_offset=words,.biases_offset=words+params,.bytes=words+2*params};*scratch=0;return LIE_OK;
+}
+const lie_cuda_qwen_global_weights *lie_cuda_qwen_weights_global(const lie_cuda_qwen_weights *w) {(void)w;return &globals;}
+const lie_cuda_qwen_layer_weights *lie_cuda_qwen_weights_layer(const lie_cuda_qwen_weights *w,uint32_t i) {(void)w;return device_layers+i;}
+const lie_cuda_qwen_ple_weights *lie_cuda_qwen_weights_ple(const lie_cuda_qwen_weights *w,uint32_t i) {(void)w;(void)i;return &ple_weights;}
+lie_status lie_cuda_qwen_weights_pin(lie_cuda_qwen_weights *w,lie_error *e) {(void)w;(void)e;++weight_pins;return LIE_OK;}
+lie_status lie_cuda_qwen_weights_unpin(lie_cuda_qwen_weights *w,lie_error *e) {(void)w;(void)e;assert(weight_pins);--weight_pins;return LIE_OK;}
+lie_status lie_cuda_qwen_weights_snapshot(lie_cuda_qwen_weights *w,lie_cuda_qwen_weight_state *out,lie_error *e) {(void)w;(void)e;*out=(lie_cuda_qwen_weight_state){.ready=1};return LIE_OK;}
+static struct {void *raw;size_t bytes;unsigned active,cancelled;} reads[2];
+lie_status lie_qwen_ple_pipeline_pin(lie_qwen_ple_pipeline *p,const lie_qwen_model_weights *w,lie_io *io,uint32_t rows,lie_error *e) {(void)p;(void)w;(void)io;(void)rows;(void)e;++pipeline_pins;return LIE_OK;}
+lie_status lie_qwen_ple_pipeline_unpin(lie_qwen_ple_pipeline *p,lie_error *e) {(void)p;(void)e;assert(pipeline_pins);--pipeline_pins;return LIE_OK;}
+lie_status lie_qwen_ple_pipeline_gather(lie_qwen_ple_pipeline *p,uint32_t ordinal,const uint64_t *ids,uint32_t n,lie_qwen_ple_pipeline_ticket *out,uint32_t *yes,lie_error *e) {
+    (void)ordinal;(void)ids;unsigned i=reads[0].active?1:0;assert(!reads[i].active);lie_affine4_layout l;size_t scratch;require(lie_qwen_ple_weights_gather_layout(NULL,n,&l,&scratch,e),e);
+    reads[i].raw=calloc(1,l.bytes);assert(reads[i].raw);reads[i].bytes=l.bytes;reads[i].active=1;reads[i].cancelled=0;*out=(lie_qwen_ple_pipeline_ticket){.owner=p,.ordinal=i};*yes=1;return LIE_OK;
+}
+lie_status lie_qwen_ple_pipeline_prefetch(lie_qwen_ple_pipeline *p,uint32_t ordinal,const uint64_t *ids,uint32_t n,uint32_t *yes,lie_error *e) {(void)p;(void)ordinal;(void)e;assert(ids && n);*yes=1;return LIE_OK;}
+lie_status lie_qwen_ple_pipeline_observe(lie_qwen_ple_pipeline *p,lie_qwen_ple_pipeline_ticket t,lie_qwen_ple_pipeline_result *out,lie_error *e) {
+    (void)p;(void)e;assert(reads[t.ordinal].active);*out=(lie_qwen_ple_pipeline_result){0};if(wait_io) {--wait_io;return LIE_OK;}
+    *out=(lie_qwen_ple_pipeline_result){.ready=1,.cancelled=reads[t.ordinal].cancelled,.data=reads[t.ordinal].raw,.bytes=reads[t.ordinal].bytes};return LIE_OK;
+}
+lie_status lie_qwen_ple_pipeline_release(lie_qwen_ple_pipeline *p,lie_qwen_ple_pipeline_ticket t,lie_error *e) {(void)p;(void)e;assert(reads[t.ordinal].active);free(reads[t.ordinal].raw);reads[t.ordinal].raw=NULL;reads[t.ordinal].active=0;return LIE_OK;}
+lie_status lie_qwen_ple_pipeline_cancel(lie_qwen_ple_pipeline *p,lie_qwen_ple_pipeline_ticket t,lie_error *e) {(void)p;(void)e;reads[t.ordinal].cancelled=1;return LIE_OK;}
+struct lie_cuda_completion {uint64_t generation;unsigned armed;};
+size_t lie_cuda_completion_storage(void) {return sizeof(lie_cuda_completion);}
+lie_status lie_cuda_completion_create(void *s,const lie_wake_options *o,lie_cuda_completion **out,lie_error *e) {(void)o;(void)e;assert(s==compute_stream);*out=calloc(1,sizeof(**out));return *out?LIE_OK:LIE_RESOURCE_LIMIT;}
+lie_status lie_cuda_completion_arm(lie_cuda_completion *p,lie_cuda_completion_ticket *t,lie_error *e) {(void)e;assert(!p->armed);p->armed=1;*t=(lie_cuda_completion_ticket){p,++p->generation};return LIE_OK;}
+int lie_cuda_completion_fd(const lie_cuda_completion *p,unsigned kind) {(void)p;(void)kind;return -1;}
+lie_status lie_cuda_completion_observe(lie_cuda_completion *p,lie_cuda_completion_ticket t,uint32_t *done,lie_error *e) {(void)e;assert(t.owner==p && p->armed);*done=0;if(wait_gpu) {--wait_gpu;return LIE_OK;}queued=0;*done=1;return LIE_OK;}
+lie_status lie_cuda_completion_retire(lie_cuda_completion *p,lie_cuda_completion_ticket t,lie_error *e) {(void)e;assert(t.owner==p && p->armed);p->armed=0;return LIE_OK;}
+lie_status lie_cuda_completion_snapshot(lie_cuda_completion *p,lie_cuda_completion_state *s,lie_error *e) {(void)e;*s=(lie_cuda_completion_state){.phase=p->armed?LIE_CUDA_COMPLETION_ARMED:LIE_CUDA_COMPLETION_IDLE};return LIE_OK;}
+lie_status lie_cuda_completion_close(lie_cuda_completion **p,lie_error *e) {(void)e;if(*p)assert(!(*p)->armed);free(*p);*p=NULL;return LIE_OK;}
+lie_status lie_cuda_hc_upmix_prepare(int d,int major,int minor,uint32_t sms,uint32_t th,void *s,lie_cuda_span b,lie_cuda_hc_upmix_qualification *out,lie_error *e) {
+    (void)d;(void)major;(void)minor;(void)sms;(void)th;(void)s;(void)b;(void)e;*out=(lie_cuda_hc_upmix_qualification){.passed=1};return LIE_OK;}
+lie_status lie_cuda_hc_write_norm_prepare(int d,int major,int minor,uint32_t sms,uint32_t th,void *s,lie_cuda_span b,lie_cuda_hc_write_norm_qualification *out,lie_error *e) {
+    (void)d;(void)major;(void)minor;(void)sms;(void)th;(void)s;(void)b;(void)e;*out=(lie_cuda_hc_write_norm_qualification){.passed=1};return LIE_OK;}
+lie_status lie_cuda_gdn_prepare(lie_cuda_gdn_launch *out,lie_error *e) {(void)e;*out=(lie_cuda_gdn_launch){1,sizeof(*out),48,0};return LIE_OK;}
+lie_status lie_cuda_experts_prepare(lie_cuda_expert_launch *out,lie_error *e) {(void)e;*out=(lie_cuda_expert_launch){1,sizeof(*out),48,1536,0};return LIE_OK;}
+lie_status lie_qcol_fill(lie_cuda_span s,uint64_t v,uint32_t width,void *stream,lie_error *e) {(void)v;(void)e;assert(inside(s.data,width) && stream==compute_stream);++queued;return fail_fill?LIE_BACKEND_FAILED:LIE_OK;}
+lie_status lie_qcol_finite(const lie_cuda_span *s,const uint32_t *types,uint32_t n,lie_cuda_span status,void *stream,lie_error *e) {(void)e;assert(n && n<=16 && inside(status.data,4) && stream==compute_stream);for(uint32_t i=0;i<n;++i)assert(types[i]<=1 && inside(s[i].data,s[i].bytes));++queued;return LIE_OK;}
+lie_status lie_qcol_sticky(lie_cuda_span dst,lie_cuda_span src,uint32_t n,void *stream,lie_error *e) {(void)e;assert(inside(dst.data,4) && inside(src.data,(uint64_t)n*4) && stream==compute_stream);++queued;return LIE_OK;}
+lie_status lie_qcol_select(lie_cuda_span src,lie_cuda_span dst,lie_cuda_span ids,uint32_t rows,uint32_t width,void *stream,lie_error *e) {(void)e;assert(inside(src.data,src.bytes) && inside(dst.data,(uint64_t)rows*width*2) && inside(ids.data,(uint64_t)rows*4) && stream==compute_stream);++queued;return LIE_OK;}
+lie_status lie_cuda_copy_guard_enqueue(lie_cuda_span src,lie_cuda_span dst,uint64_t n,lie_cuda_span guard,void *stream,lie_error *e) {require(lie_cuda_copy_guard_validate(src,dst,n,guard,stream,e),e);++queued;return LIE_OK;}
+lie_status lie_cuda_embedding_enqueue(const lie_cuda_embedding_args *a,lie_error *e) {lie_cuda_embedding_sizes z;require(lie_cuda_embedding_validate(a,&z,e),e);++embeds;++queued;return LIE_OK;}
+lie_status lie_cuda_qmm_guarded_enqueue_summed(const lie_cuda_qmm_args *a,lie_cuda_span g,lie_error *e) {require(lie_cuda_qmm_guard_validate(a,g,e),e);++mm_count;++queued;return LIE_OK;}
+lie_status lie_cuda_qmm_partials_guard_enqueue(const lie_cuda_qmm_args *a,uint32_t split,lie_cuda_span g,lie_error *e) {require(lie_cuda_qmm_partials_guard_validate(a,split,g,e),e);++mm_count;++queued;return LIE_OK;}
+lie_status lie_cuda_hc_writeback_guard_enqueue(const lie_cuda_hc_writeback_args *a,lie_cuda_span g,lie_error *e) {require(lie_cuda_hc_writeback_guard_validate(a,g,e),e);++queued;return LIE_OK;}
+lie_status lie_cuda_hc_prompt_guard_enqueue(const lie_cuda_hc_args *a,const lie_cuda_hc_prompt_profile *p,lie_cuda_span g,lie_error *e) {require(lie_cuda_hc_prompt_validate(a,p,g,e),e);++queued;return LIE_OK;}
+lie_status lie_cuda_hc_prompt_block_guard_enqueue(const lie_cuda_hc_writeback_args *w,const lie_cuda_hc_args *a,const lie_cuda_hc_prompt_profile *p,uint32_t qualified,lie_cuda_span g,lie_error *e) {require(lie_cuda_hc_prompt_block_validate(w,a,p,qualified,g,e),e);++queued;return LIE_OK;}
+lie_status lie_cuda_gdn_io_enqueue(const lie_cuda_gdn_io_args *a,lie_error *e) {lie_cuda_gdn_io_sizes z;require(lie_cuda_gdn_io_validate(a,&z,e),e);++queued;return LIE_OK;}
+lie_status lie_cuda_gdn_io_guard_enqueue(const lie_cuda_gdn_io_args *a,lie_cuda_span g,lie_error *e) {require(lie_cuda_gdn_io_guard_validate(a,g,e),e);return lie_cuda_gdn_io_enqueue(a,e);}
+lie_status lie_cuda_gdn_tree_enqueue(const lie_cuda_gdn_tree_args *a,lie_error *e) {lie_cuda_gdn_tree_sizes z;require(lie_cuda_gdn_tree_validate(a,&z,e),e);++trees;++queued;return LIE_OK;}
+lie_status lie_cuda_gdn_tree_guard_enqueue(const lie_cuda_gdn_tree_args *a,lie_cuda_span g,lie_error *e) {require(lie_cuda_gdn_tree_guard_validate(a,g,e),e);return lie_cuda_gdn_tree_enqueue(a,e);}
+lie_status lie_cuda_window_shift_guard_enqueue(const lie_cuda_window_shift_args *a,lie_cuda_span g,lie_error *e) {require(lie_cuda_window_shift_guard_validate(a,g,e),e);++queued;return LIE_OK;}
+lie_status lie_cuda_gdn_prefill(const lie_cuda_gdn_args *a,lie_cuda_span g,lie_error *e) {(void)e;assert(a->mode==LIE_GDN_PREFILL && inside(g.data,4));for(unsigned j=LIE_GDN_Q;j<LIE_GDN_BUFFER_COUNT;++j)assert(inside(a->buffers[j].data,a->buffers[j].bytes));++chains;++queued;return LIE_OK;}
+lie_status lie_cuda_attn_prep_guard_enqueue(const lie_cuda_attn_prep_args *a,lie_cuda_span g,lie_error *e) {require(lie_cuda_attn_prep_guard_validate(a,g,e),e);++queued;return LIE_OK;}
+lie_status lie_cuda_qsa_pool_storage_guarded_enqueue(const lie_cuda_qsa_score_args *a,uint32_t cap,lie_cuda_span g,lie_error *e) {require(lie_cuda_qsa_pool_storage_guard_validate(a,cap,g,e),e);++queued;return LIE_OK;}
+lie_status lie_cuda_qsa_rows_storage_guarded_enqueue(const lie_cuda_qsa_score_args *a,uint32_t cap,lie_cuda_span g,lie_error *e) {require(lie_cuda_qsa_score_storage_guard_validate(a,cap,g,e),e);++queued;return LIE_OK;}
+lie_status lie_cuda_qsa_select_guarded_enqueue(const lie_cuda_qsa_select_args *a,lie_cuda_span ps,lie_cuda_span rs,lie_error *e) {require(lie_cuda_qsa_select_guard_validate(a,ps,rs,e),e);++queued;return LIE_OK;}
+lie_status lie_cuda_attention_storage_enqueue(const lie_cuda_attention_args *a,uint32_t cap,lie_error *e) {lie_cuda_attention_sizes z;require(lie_cuda_attention_storage_validate(a,cap,&z,e),e);++attentions;++queued;return LIE_OK;}
+lie_status lie_cuda_attn_multi_storage_guard_enqueue(const lie_cuda_attn_multi_storage *a,lie_cuda_span g,lie_error *e) {require(lie_cuda_attn_multi_storage_guard_validate(a,g,e),e);++attentions;++queued;return LIE_OK;}
+lie_status lie_cuda_attn_gate_enqueue(const lie_cuda_attn_gate_args *a,lie_error *e) {lie_cuda_attn_gate_sizes z;require(lie_cuda_attn_gate_validate(a,&z,e),e);++queued;return LIE_OK;}
+lie_status lie_cuda_attn_tile_control(const lie_cuda_attn_block_args *a,uint32_t at,uint32_t previous,uint32_t finish,lie_error *e) {(void)e;(void)previous;(void)finish;assert(at<=a->prep.rows && inside(a->tile_control.data,8));++queued;return LIE_OK;}
+lie_status lie_cuda_attn_prefill_dense_reset_enqueue(const lie_cuda_attn_block_args *a,lie_error *e) {(void)a;(void)e;++queued;return LIE_OK;}
+lie_status lie_cuda_moe_pairs_guard_enqueue(const lie_cuda_moe_args *a,lie_cuda_span g,lie_error *e) {require(lie_cuda_moe_pairs_guard_validate(a,g,e),e);assert(moes<128);moe_rows[moes]=a->plan.rows;moe_order[moes++]=mm_count;++queued;return fail_model?LIE_BACKEND_FAILED:LIE_OK;}
+lie_status lie_cuda_head_prompt_enqueue(const lie_cuda_head_args *a,const lie_cuda_hc_prompt_profile *p,lie_error *e) {require(lie_cuda_head_prompt_validate(a,p,e),e);++heads;++queued;return LIE_OK;}
+lie_status lie_cuda_head_readout_enqueue(const lie_cuda_head_args *a,const lie_cuda_hc_prompt_profile *p,lie_error *e) {require(lie_cuda_head_prompt_validate(a,p,e),e);++queued;return LIE_OK;}
+lie_status lie_cuda_ple_embed(const lie_cuda_ple_args *a,lie_error *e) {require(lie_cuda_ple_inplace_validate(a,e),e);++queued;return LIE_OK;}
+lie_status lie_cuda_ple_gate(const lie_cuda_ple_args *a,lie_error *e) {(void)a;(void)e;++queued;return LIE_OK;}
+lie_status lie_cuda_ple_conv(const lie_cuda_ple_args *a,lie_error *e) {(void)e;assert(inside(a->buffers[LIE_PLE_TAIL].data,a->buffers[LIE_PLE_TAIL].bytes));++convs;++queued;return LIE_OK;}
+static lie_cuda_qwen_matrix matrix(uint32_t n,uint32_t k) {
+    lie_cuda_qmm_args a={.abi_version=1,.struct_bytes=sizeof(a),.m=1,.n=n,.k=k,.input_stride=k};lie_cuda_qmm_sizes z;require(lie_cuda_qmm_plan(&a,&z,NULL),NULL);
+    return (lie_cuda_qwen_matrix){.words=fake_span(z.words_bytes),.scales=fake_span(z.parameter_bytes),.biases=fake_span(z.parameter_bytes)};
+}
+static lie_cuda_qwen_hc_weights hc_weights(unsigned inject) {
+    lie_cuda_qwen_hc_weights w={.down=matrix(cfg.hc_lowrank+(inject?cfg.hc_streams:0),cfg.hidden*cfg.hc_streams),.up=matrix(cfg.hidden*cfg.hc_streams,cfg.hc_lowrank),.up_tiled=matrix(cfg.hidden*cfg.hc_streams,cfg.hc_lowrank),.scale=fake_span((uint64_t)cfg.hidden*cfg.hc_streams*4)};return w;
+}
+static void model(void) {
+    cfg=configuration();cfg.layers=4;cfg.ple_count=1;cfg.ple_layers[0]=2;cfg.mtp_layers=1;
+    for(unsigned i=0;i<4;++i) {
+        lie_qwen_layer_weights *h=host_layers+i;lie_cuda_qwen_layer_weights *w=device_layers+i;*h=(lie_qwen_layer_weights){0};
+        w->hc[0]=hc_weights(1);w->hc[1]=hc_weights(1);
+        if(cfg.layer_types[i]==LIE_QWEN_LINEAR) {
+            h->gdn=(lie_qwen_gdn_weights *)(uintptr_t)1;lie_qwen_gdn_weight_layout *l=&h->gdn_layout;
+            l->a_log_offset=(2ull*cfg.key_heads+cfg.value_heads)*128*8;l->dt_bias_offset=l->a_log_offset+cfg.value_heads*4;l->norm_offset=l->dt_bias_offset+cfg.value_heads*4;l->parameter_bytes=l->norm_offset+256;
+            w->branch.input=matrix((2*cfg.key_heads+2*cfg.value_heads)*128+2*cfg.value_heads,cfg.hidden);w->branch.output=matrix(cfg.hidden,cfg.value_heads*128);w->branch.parameters=fake_span(l->parameter_bytes);
+        } else {
+            h->attention=(lie_qwen_attn_weights *)(uintptr_t)1;lie_qwen_attn_weight_layout *l=&h->attention_layout;
+            l->k_offset=1024;l->iq_offset=2048;l->ik_offset=2560;l->inv_offset=3072;l->parameter_bytes=3200;
+            w->branch.input=matrix(13952,cfg.hidden);w->branch.output=matrix(cfg.hidden,6144);w->branch.parameters=fake_span(l->parameter_bytes);
+        }
+        lie_cuda_moe_args a={.abi_version=1,.struct_bytes=sizeof(a),.dims=cfg.hidden,.width=cfg.moe_width,.input_stride=cfg.hidden,.plan={.abi_version=1,.struct_bytes=sizeof(lie_cuda_expert_plan),.rows=1,.slots=cfg.top_k+1,.experts=cfg.experts+1,.prefill=1}};
+        lie_cuda_moe_sizes z;require(lie_cuda_moe_pairs_layout(&a,&z,NULL),NULL);w->router=fake_span(z.router);w->gate_up=fake_span(z.gate_up);w->down=fake_span(z.down);
+    }
+    globals=(lie_cuda_qwen_global_weights){matrix(cfg.vocab,cfg.hidden),matrix(cfg.vocab,cfg.hidden),hc_weights(0)};
+    uint64_t wide=(uint64_t)cfg.hidden*cfg.hc_streams;ple_layout=(lie_qwen_ple_weight_layout){.query_norm_offset=wide*4,.conv_norm_offset=wide*8,.conv_offset=wide*12,.parameter_bytes=wide*(12+cfg.ple_kernel*2)};
+    ple_weights=(lie_cuda_qwen_ple_weights){matrix(wide,cfg.ple_dim),matrix(cfg.hidden,cfg.ple_dim),fake_span(ple_layout.parameter_bytes)};
+    require(lie_qwen_ngram_create(&cfg,0,&ngram,NULL),NULL);
+}
+static void advance(lie_cuda_qwen_collective *p,lie_cuda_qwen_collective_phase phase) {
+    lie_error e={0};unsigned n=0;while(p->phase!=phase) {assert(++n<128);require(lie_cuda_qwen_collective_step(p,&e),&e);}
+}
+static void round_trip(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *w,uint32_t n) {
+    lie_error e={0};require(lie_cuda_qwen_collective_begin(p,w,n,&e),&e);wait_io=1;
+    if(w[0].prefill) {lie_cuda_qwen_collective_window future=w[0];future.rows=1;uint32_t accepted=0;require(lie_cuda_qwen_collective_prefetch(p,&future,1,&accepted,&e),&e);assert(accepted);}
+    require(lie_cuda_qwen_collective_step(p,&e),&e);assert(p->phase==LIE_QCOL_IO);
+    wait_gpu=1;advance(p,LIE_QCOL_READY);require(lie_cuda_qwen_collective_accept(p,&e),&e);advance(p,LIE_QCOL_IDLE);
+}
+int main(void) {
+    model();lie_error e={0};lie_cuda_memory_options mem={1,sizeof(mem),{1,sizeof(lie_cache_pool_options),4096,256,UINT64_C(64)<<30},UINT64_MAX};lie_cuda_memory *m=NULL;require(lie_cuda_memory_create(&mem,&m,&e),&e);
+    lie_cuda_qwen_collective_options o={1,sizeof(o),5,6,512,8192,8,UINT64_MAX,UINT64_MAX,UINT64_MAX};lie_cuda_qwen_collective *p=NULL;
+    require(lie_cuda_qwen_collective_create((lie_cuda_qwen_weights *)(uintptr_t)1,m,(lie_io *)(uintptr_t)1,(lie_qwen_ple_pipeline *)(uintptr_t)1,&o,&p,&e),&e);
+    int32_t ids[512];for(unsigned i=0;i<512;++i)ids[i]=(int32_t)(10+i);
+    lie_cuda_qwen_collective_window first[]={{0,1,257,1,ids},{1,1,3,1,ids}};round_trip(p,first,2);
+    assert(p->positions[0]==257 && p->positions[1]==3 && chains==6 && moes==4 && heads==1 && convs==2);
+    assert(p->capacities[0]==8192 && p->capacities[1]==256);
+    lie_cuda_qwen_collective_window mixed[]={{0,0,1,1,ids},{1,0,1,1,ids+1},{2,1,33,1,ids}};unsigned before=moes;round_trip(p,mixed,3);
+    assert(p->positions[0]==258 && p->positions[1]==4 && p->positions[2]==33 && p->mixed_layers==4 && moes==before+4);
+    for(unsigned i=before;i<moes;++i)assert(moe_rows[i]==35);
+    assert(trees==3 && chains==9 && convs==5);
+    lie_cuda_qwen_collective_window omitted={2,0,1,1,ids};assert(lie_cuda_qwen_collective_begin(p,&omitted,1,&e)==LIE_RESOURCE_LIMIT && p->phase==LIE_QCOL_IDLE);
+    lie_cuda_qwen_collective_window dec[]={{0,0,1,1,ids},{1,0,1,1,ids},{2,0,1,1,ids}};round_trip(p,dec,3);assert(trees==6 && p->positions[2]==34);
+    require(lie_cuda_qwen_collective_reset(p,0,&e),&e);assert(!p->positions[0] && !p->pending_kept[0]);
+    assert(p->capacities[0]==256);
+    require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&m);assert(!weight_pins && !pipeline_pins && !reads[0].active && !reads[1].active);
+    for(unsigned boundary=0;boundary<4;++boundary) {
+        require(lie_cuda_memory_create(&mem,&m,&e),&e);require(lie_cuda_qwen_collective_create((lie_cuda_qwen_weights *)(uintptr_t)1,m,(lie_io *)(uintptr_t)1,(lie_qwen_ple_pipeline *)(uintptr_t)1,&o,&p,&e),&e);
+        lie_cuda_qwen_collective_window windows[]={{0,0,1,1,ids},{1,1,512,1,ids}};
+        require(lie_cuda_qwen_collective_begin(p,windows,2,&e),&e);
+        if(boundary==0) {require(lie_cuda_qwen_collective_cancel(p,&e),&e);wait_io=1;assert(lie_cuda_qwen_collective_close(&p,&e)==LIE_INVALID && p);}
+        else if(boundary==1) {fail_model=1;while(p->phase!=LIE_QCOL_FAILED) {lie_status r=lie_cuda_qwen_collective_step(p,&e);assert(r==LIE_OK || r==LIE_BACKEND_FAILED);}fail_model=0;}
+        else {advance(p,LIE_QCOL_READY);if(boundary==2)require(lie_cuda_qwen_collective_cancel(p,&e),&e);
+            else {fail_fill=1;assert(lie_cuda_qwen_collective_accept(p,&e)==LIE_BACKEND_FAILED);fail_fill=0;}}
+        assert(p->positions[0]==0 && p->positions[1]==0);require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&m);
+        assert(!weight_pins && !pipeline_pins && !reads[0].active && !reads[1].active);
+    }
+    lie_qwen_ngram_destroy(&ngram);puts("Collective: prompt, mixed MoE, pending replay, growth and retirement passed (HOST metadata only)");return 0;
+}

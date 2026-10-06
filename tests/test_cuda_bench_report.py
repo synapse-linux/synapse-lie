@@ -91,6 +91,32 @@ class CudaReport(unittest.TestCase):
         del rows[0]['io_workers']
         with self.assertRaises(ValueError): self.read(rows)
 
+    def test_collective_memory_and_flow_identity(self):
+        rows = fixture(2)
+        rows[0].update(gdn_flow='collective', collective_slots=5, chunk=8,
+                       collective_device_bytes=30, collective_pinned_bytes=10,
+                       collective_metadata_bytes=10, accounted_bytes=190, memory_budget_bytes=200)
+        rows[2]['gdn_flow'] = 'collective'
+        result = self.read(rows)
+        self.assertEqual(result['runs'][0]['plan']['accounted_bytes'], 190)
+        bad = copy.deepcopy(rows); bad[0]['collective_device_bytes'] = 29
+        with self.assertRaises(ValueError): self.read(bad)
+        bad = copy.deepcopy(rows); bad[2]['gdn_flow'] = 'original-pending'
+        with self.assertRaises(ValueError): self.read(bad)
+
+    def test_collective_resident_observations_preserved(self):
+        rows = resident_fixture(2)
+        rows[0].update(gdn_flow='collective', collective_slots=5, state_policy='shared-original-slots',
+                       collective_device_bytes=30, collective_pinned_bytes=10, collective_metadata_bytes=10)
+        for row in rows:
+            if row['event'] == 'run': row['gdn_flow'] = 'collective'
+        rows.insert(-1, dict(event='native_memory', failed=0, allocated_bytes=0))
+        result = self.read(rows)
+        self.assertEqual(result['observations'], [rows[-2]])
+        self.assertIn('shared-original-slots', result['aggregation'])
+        rows[-2]['failed'] = 1
+        with self.assertRaises(ValueError): self.read(rows)
+
     def test_exact_metrics_and_no_inferred_identity(self):
         r = self.read(fixture(2));run = r['runs'][0]
         self.assertIsNone(r['identity']['synthetic'])

@@ -1,0 +1,110 @@
+/* SPDX-License-Identifier: MIT */
+/* Benchmark client policy only. All model/state/collective work lives in the
+ * reusable C17 core. No numerical kernels or engine implementation here. */
+static int run_collective_trial(const struct bench_options *o,const struct bench_plan *plan,
+    lie_cuda_qwen_weights *weights,lie_io *io,lie_qwen_ple_pipeline *pipeline,lie_wake *notice,
+    const int32_t *ids,uint32_t n,FILE *out,uint64_t load_ns,lie_cuda_memory *memory,lie_cuda_qwen_collective **owner) {
+    const lie_qwen_mlx_config *c=lie_qwen_model_weights_config(lie_cuda_qwen_weights_catalogue(weights));
+    lie_error error={0};lie_status r;int status=0;void *stream=NULL,*sample_device=NULL,*sample_host=NULL;
+    lie_sampler *sampler=NULL;uint32_t pinned=0,device_sample=0;
+    uint64_t setup=now_ns(),start=0,end=0,setup_ns=0,rounds=0,moes=0,mixed=0;
+    uint32_t prompt[BENCH_USERS]={0},counts[BENCH_USERS]={0},done[BENCH_USERS]={0},positions[BENCH_USERS]={0},finish[BENCH_USERS]={0};
+    uint64_t end_ns[BENCH_USERS]={0};
+    int32_t next[BENCH_USERS]={0},*outputs=NULL;uint64_t *times=NULL,prefill_ns[BENCH_USERS]={0},pp_ns[BENCH_USERS]={0},tg_ns[BENCH_USERS]={0};
+    lie_cuda_sampling_sizes sample={0};lie_cuda_qwen_collective_status snapshot={0},initial={0};
+#define COLLECT(call,label) do {r=(call);if(r!=LIE_OK) {diagnostic(label,r,&error);status=3;goto done;} } while(0)
+#define CUDA_COLLECT(call,label) do {cudaError_t ce_=(call);if(ce_!=cudaSuccess) {snprintf(error.message,sizeof(error.message),"%s",cudaGetErrorString(ce_));diagnostic(label,LIE_BACKEND_FAILED,&error);status=3;goto done;} } while(0)
+    if(!*owner)COLLECT(lie_cuda_qwen_collective_create(weights,memory,io,pipeline,&plan->collective,owner,&error),"collective creation");
+    COLLECT(lie_cuda_qwen_collective_snapshot(*owner,&initial,&error),"collective counters");
+    for(uint32_t i=0;i<o->users;++i)COLLECT(lie_cuda_qwen_collective_reset(*owner,i,&error),"collective reset");
+    COLLECT(lie_cuda_memory_pin(memory,&stream,&error),"sampling queue");pinned=1;
+    COLLECT(lie_cuda_sampling_supported(c->vocab,&o->sampling,&device_sample,&error),"sampling policy");device_sample&=!o->host_sampling;
+    COLLECT(lie_cuda_sampling_plan(c->vocab,&sample,&error),"sampling plan");
+    if(device_sample)COLLECT(lie_cuda_memory_allocate(memory,(sample.scratch_bytes+sample.output_bytes)*o->users,&sample_device,&error),"sampling scratch");
+    else {size_t bytes;COLLECT(lie_sampler_plan(c->vocab,&o->sampling,&bytes,&error),"host sampler plan");COLLECT(lie_sampler_create(c->vocab,&o->sampling,bytes,&sampler,&error),"host sampler");}
+    CUDA_COLLECT(cudaMallocHost(&sample_host,(size_t)o->users*(device_sample?sizeof(lie_cuda_sampling_result):(size_t)c->vocab*2)),"sampling results");
+    outputs=calloc((size_t)o->users*o->outputs,sizeof(*outputs));times=calloc((size_t)o->users*o->outputs,sizeof(*times));if(!outputs || !times) {status=3;goto done;}
+    start=now_ns();setup_ns=start-setup;
+    for(uint32_t finished=0;finished<o->users;) {
+        if(interrupted || now_ns()-start>(uint64_t)o->timeout*1000000000) {status=interrupted?130:124;goto done;}
+        lie_cuda_qwen_collective_window windows[BENCH_USERS];uint32_t wn=0,role_rows[2]={0},slot_row[BENCH_USERS],slot_role[BENCH_USERS];
+        uint32_t prompt_budget=o->chunk;
+        for(uint32_t i=0;i<o->users;++i)if(!done[i] && prompt[i]==n) {slot_row[i]=role_rows[0]++;slot_role[i]=0;windows[wn++]=(lie_cuda_qwen_collective_window){i,0,1,1,next+i};}
+        for(uint32_t i=0;i<o->users && prompt_budget;++i)if(!done[i] && prompt[i]<n) {
+            uint32_t take=n-prompt[i];if(take>prompt_budget)take=prompt_budget;
+            uint32_t last=take==n-prompt[i];slot_role[i]=1;slot_row[i]=role_rows[1];role_rows[1]+=last;
+            windows[wn++]=(lie_cuda_qwen_collective_window){i,1,take,last,ids+prompt[i]};prompt_budget-=take;
+        }
+        uint64_t round_start=now_ns();COLLECT(lie_cuda_qwen_collective_begin(*owner,windows,wn,&error),"collective begin");
+        lie_cuda_qwen_collective_window future[BENCH_USERS];uint32_t fn=0,budget=o->chunk;
+        for(uint32_t i=0;i<o->users && budget;++i)if(!done[i] && prompt[i]<n) {
+            uint32_t at=prompt[i];for(uint32_t j=0;j<wn;++j)if(windows[j].slot==i && windows[j].prefill)at+=windows[j].rows;
+            if(at==n)continue;
+            uint32_t take=n-at;if(take>budget)take=budget;
+            future[fn++]=(lie_cuda_qwen_collective_window){i,1,take,take==n-at,ids+at};budget-=take;
+        }
+        if(fn) {uint32_t accepted;COLLECT(lie_cuda_qwen_collective_prefetch(*owner,future,fn,&accepted,&error),"prompt read-ahead");}
+        for(;;) {
+            COLLECT(lie_cuda_qwen_collective_step(*owner,&error),"collective forward");COLLECT(lie_cuda_qwen_collective_snapshot(*owner,&snapshot,&error),"collective progress");
+            if(snapshot.phase==LIE_QCOL_READY)break;
+            if(interrupted || now_ns()-start>(uint64_t)o->timeout*1000000000) {status=interrupted?130:124;goto done;}
+            if(snapshot.phase==LIE_QCOL_IO || snapshot.phase==LIE_QCOL_DEVICE) {
+                struct pollfd fds[2]={{lie_wake_fd(notice,LIE_WAKE_NOTICE),POLLIN,0},{lie_cuda_qwen_collective_fd(*owner),POLLIN,0}};
+                if(wait_for(fds,2,10)<0) {status=3;goto done;}lie_wake_events events;COLLECT(lie_wake_drain(notice,&events,&error),"collective I/O wake");
+            }
+        }
+        uint64_t forward_end=now_ns();uint32_t sample_slots[BENCH_USERS],sn=0;
+        for(uint32_t j=0;j<wn;++j) {lie_cuda_qwen_collective_window w=windows[j];uint32_t i=w.slot;
+            if(w.prefill) {prompt[i]+=w.rows;pp_ns[i]+=forward_end-round_start;}else tg_ns[i]+=forward_end-round_start;
+            if(!w.logits)continue;
+            sample_slots[sn++]=i;
+            lie_cuda_span logits={(char *)snapshot.logits[slot_role[i]].data+(uint64_t)slot_row[i]*c->vocab*2,(uint64_t)c->vocab*2};
+            if(device_sample) {
+                char *base=(char *)sample_device+(sample.scratch_bytes+sample.output_bytes)*i;
+                lie_cuda_sampling_args a={.abi_version=1,.struct_bytes=sizeof(a),.vocab=c->vocab,.position=counts[i],.sampling=o->sampling,.stream=stream,.logits=logits,
+                    .scratch={base,sample.scratch_bytes},.output={base+sample.scratch_bytes,sample.output_bytes}};
+                COLLECT(lie_cuda_sampling_enqueue(&a,&error),"collective sample");CUDA_COLLECT(cudaMemcpyAsync((lie_cuda_sampling_result *)sample_host+i,a.output.data,sizeof(lie_cuda_sampling_result),cudaMemcpyDeviceToHost,stream),"sample result");
+            } else CUDA_COLLECT(cudaMemcpyAsync((uint16_t *)sample_host+(size_t)i*c->vocab,logits.data,(size_t)c->vocab*2,cudaMemcpyDeviceToHost,stream),"host sample row");
+        }
+        /* Acceptance's actual frontier also covers preceding sampling DMA on
+         * this same queue. Publication waits for both, with no extra stream. */
+        COLLECT(lie_cuda_qwen_collective_accept(*owner,&error),"collective acceptance");
+        do {COLLECT(lie_cuda_qwen_collective_step(*owner,&error),"collective commit");COLLECT(lie_cuda_qwen_collective_snapshot(*owner,&snapshot,&error),"commit progress");
+            if(snapshot.phase!=LIE_QCOL_IDLE) {
+                if(interrupted || now_ns()-start>(uint64_t)o->timeout*1000000000) {status=interrupted?130:124;goto done;}
+                struct pollfd fd={lie_cuda_qwen_collective_fd(*owner),POLLIN,0};if(wait_for(&fd,1,10)<0) {status=3;goto done;}
+            }
+        } while(snapshot.phase!=LIE_QCOL_IDLE);
+        uint64_t published=now_ns()-start;
+        for(uint32_t j=0;j<sn;++j) {uint32_t i=sample_slots[j];int32_t token;
+            if(device_sample) {lie_cuda_sampling_result s=((lie_cuda_sampling_result *)sample_host)[i];if(s.status || s.token<0) {status=3;goto done;}token=s.token;}
+            else COLLECT(lie_sampler_bf16(sampler,(uint16_t *)sample_host+(size_t)i*c->vocab,c->vocab,counts[i],&token,&error),"host sampling");
+            if(!counts[i])prefill_ns[i]=published;
+            uint32_t eos=0;
+            if(!o->ignore_eos)for(uint32_t k=0;k<c->eos_count;++k)eos|=token==(int32_t)c->eos[k];
+            if(!eos) {outputs[(size_t)i*o->outputs+counts[i]]=token;times[(size_t)i*o->outputs+counts[i]]=published;next[i]=token;++counts[i];}
+            positions[i]=snapshot.positions[i];
+            if(counts[i]==o->outputs || eos) {done[i]=1;finish[i]=eos?1:2;end_ns[i]=published;++finished;COLLECT(lie_cuda_qwen_collective_reset(*owner,i,&error),"completed slot retirement");}
+        }
+    }
+    end=now_ns();rounds=snapshot.rounds-initial.rounds;moes=snapshot.moe_launches-initial.moe_launches;mixed=snapshot.mixed_layers-initial.mixed_layers;
+done:
+    if(!end)end=now_ns();
+    if(stream && cudaStreamSynchronize(stream)!=cudaSuccess)return 4;
+    if(sample_host && cudaFreeHost(sample_host)!=cudaSuccess)return 4;
+    if(sample_device && lie_cuda_memory_retire(memory,(lie_cache_buffer){sample_device,(sample.scratch_bytes+sample.output_bytes)*o->users},&error)!=LIE_OK)return 4;
+    if(pinned && lie_cuda_memory_unpin(memory,&error)!=LIE_OK)return 4;
+    lie_sampler_destroy(&sampler);
+    if(!o->resident) {fputs("{\"event\":\"input\",\"ids\":[",out);for(uint32_t i=0;i<n;++i)fprintf(out,"%s%d",i?",":"",ids[i]);fputs("]}\n",out);}
+    fprintf(out,"{\"event\":\"run\",\"status\":%d,\"mode\":\"ar\",\"gdn_flow\":\"collective\",\"sampling_backend\":\"%s\",\"prefill_logits\":\"last\",\"seed\":%"PRIu64",\"temperature\":%.17g,\"top_k\":%u,\"top_p\":%.17g,\"ignore_eos\":%s,\"setup_ns\":%"PRIu64",\"generation_ns\":%"PRIu64",\"collective_rounds\":%"PRIu64",\"mixed_layers\":%"PRIu64",\"moe_launches\":%"PRIu64,status,device_sample?"device":"host",o->sampling.seed,o->sampling.temperature,o->sampling.top_k,o->sampling.top_p,o->ignore_eos?"true":"false",setup_ns,start?end-start:0,rounds,mixed,moes);
+    if(o->resident)fprintf(out,",\"retirement_ns\":%"PRIu64,now_ns()-end);else fprintf(out,",\"load_ns\":%"PRIu64,load_ns);fputs("}\n",out);
+    for(uint32_t i=0;i<o->users;++i) {
+        uint64_t first=counts[i]?times[(size_t)i*o->outputs]:0,last=counts[i]?times[(size_t)i*o->outputs+counts[i]-1]:0;
+        fprintf(out,"{\"event\":\"request\",\"request\":%u,\"prompt_tokens\":%u,\"outputs\":%u,\"position\":%u,\"finish\":%u,\"outcome\":%u,\"decode_windows\":%u,\"timing_scope\":\"shared-round-wall\",\"prefill_window_ns\":%"PRIu64",\"decode_window_ns\":%"PRIu64",\"prefill_to_sample_ns\":%"PRIu64",\"ttft_ns\":%"PRIu64",\"last_output_ns\":%"PRIu64",\"end_ns\":%"PRIu64",\"ids\":[",i,n,counts[i],positions[i],finish[i],status?1:0,positions[i]>=n?positions[i]-n:0,pp_ns[i],tg_ns[i],prefill_ns[i],first,last,end_ns[i]);
+        for(uint32_t j=0;j<counts[i];++j)fprintf(out,"%s%d",j?",":"",outputs[(size_t)i*o->outputs+j]);
+        fputs("],\"token_ns\":[",out);for(uint32_t j=0;j<counts[i];++j)fprintf(out,"%s%"PRIu64,j?",":"",times[(size_t)i*o->outputs+j]);fputs("]}\n",out);
+    }
+    free(outputs);free(times);if(fflush(out))status=3;return status;
+#undef COLLECT
+#undef CUDA_COLLECT
+}

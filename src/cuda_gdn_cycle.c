@@ -536,6 +536,12 @@ lie_status lie_cuda_gdn_cycle_discard(lie_cuda_gdn_cycle *p,lie_pending_rows_tic
     r=retire_tables(p,e);if(r!=LIE_OK)return r;
     r=lie_pending_rows_discard(p->core,t,e);if(r==LIE_OK)p->phase=LIE_GDN_CYCLE_IDLE;return r;
 }
+lie_status lie_cuda_gdn_cycle_abort(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket t,lie_error *e) {
+    lie_pending_rows_status s;lie_status r=check(p,1,&s,e);if(r!=LIE_OK)return r;
+    if(t.owner!=p->core || !t.generation || s.generation!=t.generation || s.phase==LIE_PENDING_IDLE)
+        return fail(e,LIE_INVALID,"Invalid enclosing-model GDN abort");
+    p->ticket=t;p->phase=LIE_GDN_CYCLE_FAILED;return LIE_OK;
+}
 lie_status lie_cuda_gdn_cycle_close(lie_cuda_gdn_cycle **out,lie_error *e) {
     if(!loan(out,sizeof(*out),_Alignof(lie_cuda_gdn_cycle *)))return fail(e,LIE_INVALID,"Missing GDN cycle handle");
     lie_cuda_gdn_cycle *p=*out;if(!p)return LIE_OK;

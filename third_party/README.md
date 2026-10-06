@@ -1,5 +1,15 @@
 # Provenance and dependency boundaries
 
+The shared C17 collective executor independently translates the official frozen
+TensorFold v0.6.1 `multi.py`/`forward.py` orchestration, composing the existing
+attributed numerical ports and original buffer/GDN/State owners. Upstream pin
+`17c73e189f5e6a5304cda7ea37f086f9c49b4788`, recipe pins, frozen sources and
+licenses/notices remain unchanged. The new first-party MIT CUDA control file
+only fills/copies control data and observes/combines faults; it replaces no
+numerical operator. Production introduces no Python/Torch model runtime.
+The complete collective target still requires SDK/model qualification.
+[Current integration scope](../docs/CUDA-QWEN-COLLECTIVE.md).
+
 The complete original window geometry and C17 resource group independently
 translate official TensorFold state.py Buffers/_MoECfg, attention.py
 AttnScratch, cuda/moe.py MoEBuffers and cuda/experts.py Plan/max_items, plus
