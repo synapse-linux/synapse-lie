@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Prepared collective drafts now produce original small candidate packets and
+consume them in the C17 core before the existing completion frontier. Optional
+BF16 filtering, F32/top-k/max/logsumexp, float indices, one D2H and mapped
+sampling are connected; clients need no numerical picker. Eight Debug/sanitizer
+controls pass, with 30 original HOST packet cohorts and 38 exact picks/confidences.
+CUDA math, speculative acceptance and whole-engine/performance remain open;
+bench stays AR. [Current packet flow and exact scope](docs/CUDA-DRAFT-PACKET.md).
+
+The following component checkpoints retain their original qualification scope.
+
 Original single/multiblock radix top-k now has standalone C17 ownership and
 selected CUDA source: 27 original definitions are mechanically preserved,
 with uniform kernel guards. 1,088 original HOST geometries match; seven focused

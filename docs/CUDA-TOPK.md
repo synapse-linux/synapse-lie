@@ -6,7 +6,9 @@ selection. The C17 core owns geometry, scratch budgets, stream/loan validation,
 operation ordering and failure stopping. Selected CUDA source retains original
 PyTorch numerical definitions; no Tensor/Torch runtime is linked or delegated.
 This component has no HTTP, Qwen weight, scheduler-client or accepted State
-dependency. It is not yet selected by the collective draft candidate producer.
+dependency. The [prepared collective packet producer](CUDA-DRAFT-PACKET.md)
+now selects it in C17 source, with HOST wiring qualification. Actual CUDA math
+remains open; standalone evidence below retains its original source identity.
 
 ## Original branches and numerical source
 

@@ -7,6 +7,7 @@
 #include "lie/memory_live.h"
 #include "lie/prompt_policy.h"
 #include "lie/draft.h"
+#include "lie/cuda_draft_packet.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -144,6 +145,15 @@ typedef struct {
  * step stages/computes each MTP cohort on the same queue and queries the
  * existing completion. No CPU numerical forward or extra worker is used. */
 lie_status lie_cuda_qwen_collective_draft_begin(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_draft_request *,uint32_t,double confidence,lie_error *);
+/* IDLE admission, once per owner, before drafting. Copies per-physical-slot
+ * sampling settings, owns the original default draft map and packet buffers,
+ * queries all CUB cohort plans outside inference, and accounts remaining
+ * collective budgets. Subsequent draft step automatically produces/samples
+ * small packets before the EXISTING completion frontier; clients need no
+ * numerical picker or extra wait. Legacy unprepared metadata entry remains.
+ * Sampling reconfiguration and request-level speculative acceptance are still
+ * separate. Construction failures retain a poisoned owner for checked close. */
+lie_status lie_cuda_qwen_collective_draft_prepare(lie_cuda_qwen_collective *,const lie_draft_sampling *,uint32_t,lie_error *);
 /* DRAFT_PICKS only. Rows preserve original logit/residual/absolute-position
  * selection, including copy-filtered peers. Caller must produce original GPU
  * topk/max/logsumexp packets and complete their copies before choosing picks.

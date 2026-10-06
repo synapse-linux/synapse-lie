@@ -401,12 +401,13 @@ lie_status lie_cuda_qwen_collective_close(lie_cuda_qwen_collective **out,lie_err
     for(uint32_t j=0;j<p->options.slots;++j)TRY(lie_qcol_retire(p,p->prompt_lasts+j,e));
     TRY(lie_qcol_retire(p,&p->attn_ints,e));TRY(lie_qcol_retire(p,&p->attn_ptrs,e));TRY(lie_qcol_retire(p,&p->attn_caps,e));TRY(lie_qcol_retire(p,&p->controls,e));
     TRY(lie_qcol_retire(p,&p->mtp_ints,e));TRY(lie_qcol_retire(p,&p->mtp_ptrs,e));TRY(lie_qcol_retire(p,&p->mtp_caps,e));
+    TRY(lie_cuda_draft_packet_close_retired(&p->draft_packet,e));
     if(p->pinned.data) {TRY(result(cudaFreeHost(p->pinned.data),e));p->pinned=(lie_cuda_span){0};}
     if(p->slots_held) {TRY(lie_cuda_qwen_slots_release(p->slots,e));p->slots_held=0;}TRY(lie_cuda_qwen_slots_close(&p->slots,e));
     if(p->pipeline_pinned) {TRY(lie_qwen_ple_pipeline_unpin(p->pipeline,e));p->pipeline_pinned=0;}
     if(p->weights_pinned) {TRY(lie_cuda_qwen_weights_unpin(p->weights,e));p->weights_pinned=0;}
     if(p->memory_pinned) {TRY(lie_cuda_memory_unpin(p->memory,e));p->memory_pinned=0;}
-    lie_draft_chain_close(&p->draft_chain);free(p->draft_keep);
+    lie_draft_chain_close(&p->draft_chain);free(p->draft_keep);free(p->draft_map);
     free(p->ngram_ids);free(p->absorb_tokens);free(p);*out=NULL;return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_cancel(lie_cuda_qwen_collective *p,lie_error *e) {

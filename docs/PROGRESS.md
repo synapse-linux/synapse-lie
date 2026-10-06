@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original candidate packet producer and automatic core sampling — 2026-10-06
+
+The independent C17 packet owner now binds selected BF16/F32 cohorts to
+original top-k and ten reduction stages, two separate index casts and F32
+concatenation. Admission owns budgets/storage and every CUB cohort plan;
+execution allocates/queries nothing. Prepared collective drafts submit exactly
+one packet/status D2H before the existing completion, then sample/map physical
+IDs and select the next chain stage in the core. No client picker, new event,
+worker, wait or main State acceptance is added. Copy-only cohorts skip packets.
+
+Eight Debug and ASan/UBSan/LeakSanitizer controls pass. Original `_picks`/order
+matches 30 HOST cohorts, 38 physical IDs and 38 confidence bits (0 ULP), including
+two filtered cohorts. Twelve integration-failure retirements, 30 observed
+constructor failures, six budget refusals and small/multiblock lifetime controls
+pass. Compiler2/CTest8 fixture failures and source/binary snapshots remain.
+CUDA SDK/numeric/vendor qualification is open; bench remains AR. Main acceptance,
+sampling reconfiguration, copy-index/single/warm/cut/prefix/pressure and integrated
+model/performance gates remain. [Scope and receipt](CUDA-DRAFT-PACKET.md).
+
 ## Original radix top-k source and C17 owner — 2026-10-06
 
 Independent `cuda_topk.h` ABI1 preserves original NVIDIA single/multiblock

@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Independent `cuda_draft_packet.h` ABI1 owns shared-pool DEVICE/scan and pinned
+packet loans plus HOST sampling metadata. Enqueue adds one small packet/status
+D2H, with an explicit four-byte suffix outside the original numeric columns.
+No event/worker/wait/query/allocation or accepted State update occurs in submit.
+The enclosing same-queue completion/drain MUST retire before HOST sample/close;
+partial failures retain every loan. Additive collective `draft_prepare` enables
+automatic packet sampling, copies settings, owns the default map and accounts
+remaining budgets. Public options/status/phase layouts remain unchanged; private
+owner layout/dependencies require coherent rebuild. Actual CUDA/math and main
+speculative acceptance remain open. [Contract](CUDA-DRAFT-PACKET.md).
+
 Standalone `cuda_topk.h` ABI1 exposes plain C17 geometry, actual device
 attributes, checked borrowed spans and admission-only CUB temporary plans.
 The compiled SDK version must match before numerical submission; used ranges

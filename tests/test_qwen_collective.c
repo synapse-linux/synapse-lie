@@ -25,6 +25,8 @@
 #include "lie/cuda_ple.h"
 #include "lie/cuda_mtp_input.h"
 #include "lie/qwen_mtp_weights.h"
+#include "cuda_draft_packet_internal.h"
+#include <math.h>
 static lie_qwen_mlx_config cfg;
 static lie_qwen_layer_weights host_layers[4];
 static lie_cuda_qwen_layer_weights device_layers[4];
@@ -37,6 +39,15 @@ static lie_cuda_qwen_collective *absorb_owner;
 static lie_cuda_qwen_collective *draft_owner;
 static unsigned draft_source_kind[16],draft_source_row[16],draft_source_count;
 static unsigned fail_completion_arm,fail_completion_observe,draft_status_fault;
+static unsigned packet_ops[16],packet_op_count,packet_fail,packet_reads,packet_queries,packet_sdk_fail,packet_bad_column;
+static lie_cuda_draft_packet_launch_args packet_args;
+static lie_draft_pick packet_choices[16];
+lie_status __real_lie_draft_sampler_pick(lie_draft_sampler *,const uint32_t *,const uint64_t *,const lie_draft_candidates *,uint32_t,lie_draft_pick *,lie_error *);
+lie_status __wrap_lie_draft_sampler_pick(lie_draft_sampler *s,const uint32_t *slots,const uint64_t *positions,const lie_draft_candidates *rows,uint32_t n,lie_draft_pick *out,lie_error *e) {
+    lie_status r=__real_lie_draft_sampler_pick(s,slots,positions,rows,n,out,e);
+    if(r==LIE_OK) {assert(n<=16);memcpy(packet_choices,out,(size_t)n*sizeof(*out));}return r;
+}
+static void packet_event(unsigned op) {assert(packet_op_count<16);packet_ops[packet_op_count++]=op;}
 static cudaEvent_t watched_stage;
 static unsigned stage_wait,stage_queries,stage_records,fail_stage_query,fail_stage_record,fail_stage_copy,stage_copies,completion_arms;
 static unsigned trace_on,trace_count;
@@ -69,9 +80,24 @@ static void require(lie_status r,const lie_error *e) {
     assert(r==LIE_OK);
 }
 static lie_cuda_span fake_span(uint64_t n) {return (lie_cuda_span){fake(n),n};}
-cudaError_t cudaDeviceGetAttribute(int *out,int kind,int d) {(void)d;*out=kind==cudaDevAttrComputeCapabilityMajor?12:kind==cudaDevAttrComputeCapabilityMinor?1:kind==cudaDevAttrMultiProcessorCount?48:1536;return cudaSuccess;}
+cudaError_t cudaDeviceGetAttribute(int *out,int kind,int d) {(void)d;if(fault())return cudaErrorUnknown;*out=kind==cudaDevAttrComputeCapabilityMajor?12:kind==cudaDevAttrComputeCapabilityMinor?1:kind==cudaDevAttrMultiProcessorCount?48:kind==cudaDevAttrMaxRegistersPerMultiprocessor?65536:kind==cudaDevAttrMaxBlocksPerMultiprocessor?32:1536;return cudaSuccess;}
+/* Explicit completed packet fixture. Never executes gather, casts, selection,
+ * reductions or neural arithmetic on the HOST. DEVICE spans stay inert. */
+static cudaError_t packet_fixture_copy(void *dst,const void *src,size_t n) {
+    const lie_cuda_draft_packet_layout *z=&packet_args.layout;
+    assert((const char *)src==(const char *)packet_args.arena.data+z->packet_offset && n==z->readback_bytes);
+    packet_event(8);if(packet_fail==packet_op_count)return cudaErrorUnknown;
+    float *out=dst;uint64_t stride=(uint64_t)z->k*2+3;
+    for(uint32_t i=0;i<z->rows;++i) {float *row=out+(uint64_t)i*stride;
+        for(uint32_t j=0;j<z->k;++j) {row[j]=2.0f-(float)j*.125f;row[z->k+j]=(float)(z->columns-1-j);}
+        row[2*z->k]=2;row[2*z->k+1]=(float)(z->columns-1);row[2*z->k+2]=2.03125f;
+        if(packet_bad_column)row[z->k]=NAN;
+    }
+    memcpy((char *)dst+z->packet_bytes,&draft_status_fault,4);++packet_reads;++queued;return cudaSuccess;
+}
 cudaError_t cudaMemcpyAsync(void *dst,const void *src,size_t n,int kind,cudaStream_t stream) {
     assert(n && stream==compute_stream);if(fault())return cudaErrorUnknown;
+    if(kind==cudaMemcpyDeviceToHost && n!=4)return packet_fixture_copy(dst,src,n);
     if(draft_owner && kind==cudaMemcpyDeviceToDevice) {
         uintptr_t destination=(uintptr_t)dst,input=(uintptr_t)draft_owner->mtp.b.tensors[LIE_QWB_MTP_IN].data;
         if(destination>=input && destination-input<draft_owner->mtp.b.tensors[LIE_QWB_MTP_IN].bytes) {
@@ -129,6 +155,24 @@ lie_status lie_qwen_ple_weights_gather_layout(const lie_qwen_ple_weights *w,uint
 const lie_cuda_qwen_global_weights *lie_cuda_qwen_weights_global(const lie_cuda_qwen_weights *w) {(void)w;return &globals;}
 const lie_cuda_qwen_mtp_weights *lie_cuda_qwen_weights_mtp(const lie_cuda_qwen_weights *w) {(void)w;return &mtp_weights;}
 const lie_cuda_qwen_draft_weights *lie_cuda_qwen_weights_draft(const lie_cuda_qwen_weights *w) {(void)w;return &draft_weights;}
+lie_status lie_cuda_topk_scan_prepare(const lie_cuda_topk_sizes *z,void *stream,lie_cuda_topk_scan_plan *out,lie_error *e) {
+    (void)e;assert(stream==compute_stream);++packet_queries;if(fault())return LIE_BACKEND_FAILED;
+    *out=z->multiblock?(lie_cuda_topk_scan_plan){1,sizeof(*out),300400,z->num_blocks,z->blocks_per_slice,4096}:(lie_cuda_topk_scan_plan){0};return LIE_OK;
+}
+lie_status lie_cuda_topk_scan_check(const lie_cuda_topk_scan_plan *plan,lie_error *e) {(void)e;assert(plan->cub_version==300400);return packet_sdk_fail?LIE_INVALID:LIE_OK;}
+lie_status lie_cuda_topk_enqueue(const lie_cuda_topk_args *a,lie_error *e) {
+    lie_cuda_topk_sizes z;require(lie_cuda_topk_validate(a,&z,e),e);assert(a->input.data==(char *)packet_args.arena.data+packet_args.layout.f32_offset);
+    packet_event(6);++queued;return packet_fail==packet_op_count?LIE_BACKEND_FAILED:LIE_OK;
+}
+lie_status lie_cuda_row_reduce_enqueue(const lie_cuda_row_reduce_args *a,lie_error *e) {
+    lie_cuda_row_reduce_sizes z;require(lie_cuda_row_reduce_validate(a,&z,e),e);assert(a->rows==packet_args.layout.rows && a->columns==packet_args.layout.columns);
+    packet_event(7);++queued;return packet_fail==packet_op_count?LIE_BACKEND_FAILED:LIE_OK;
+}
+lie_status lie_cuda_draft_packet_launch(uint32_t op,const lie_cuda_draft_packet_launch_args *a,lie_error *e) {
+    (void)e;assert(op<=LIE_PACKET_STATUS && a->stream==compute_stream && inside(a->source.data,a->source.bytes) && inside(a->arena.data,a->layout.arena_bytes));
+    assert(inside(a->guard.data,4));packet_args=*a;packet_event(op);++queued;
+    return packet_fail==packet_op_count?LIE_BACKEND_FAILED:LIE_OK;
+}
 const lie_cuda_qwen_layer_weights *lie_cuda_qwen_weights_layer(const lie_cuda_qwen_weights *w,uint32_t i) {(void)w;return device_layers+i;}
 const lie_cuda_qwen_ple_weights *lie_cuda_qwen_weights_ple(const lie_cuda_qwen_weights *w,uint32_t i) {(void)w;(void)i;return &ple_weights;}
 lie_status lie_cuda_qwen_weights_pin(lie_cuda_qwen_weights *w,lie_error *e) {(void)w;(void)e;++weight_pins;return LIE_OK;}
@@ -520,7 +564,143 @@ static void mtp_draft_controls(unsigned quiet) {
     }
     puts("Original collective draft binding: sixteen BF16/KV8 traces, literal kept rows, independent frontiers, staged/completion retry and eleven failure retirements PASS (HOST ONLY)");
 }
+static void packet_storage_controls(void) {
+    lie_error e={0};unsigned failures=0;
+    for(unsigned kind=0;kind<2;++kind) {
+        uint32_t vocabulary=kind?79591:17;
+        lie_draft_sampling sampling[2]={0};
+        lie_cuda_draft_packet_options o={1,sizeof(o),{1,sizeof(lie_draft_sampler_options),vocabulary,vocabulary,2,sampling,NULL,SIZE_MAX},UINT64_MAX,UINT64_MAX,UINT64_MAX};
+        lie_cuda_memory *m=memory();lie_cuda_draft_packet *p=NULL;calls=0;
+        require(lie_cuda_draft_packet_create(m,&o,&p,&e),&e);unsigned attempts=calls;
+        require(lie_cuda_draft_packet_close_retired(&p,&e),&e);clean(&m);
+        for(unsigned i=1;i<=attempts;++i) {
+            m=memory();p=NULL;calls=0;fail_at=i;assert(lie_cuda_draft_packet_create(m,&o,&p,&e)!=LIE_OK);fail_at=0;
+            require(lie_cuda_draft_packet_close_retired(&p,&e),&e);clean(&m);++failures;
+        }
+        m=memory();p=NULL;lie_cuda_draft_packet_options small=o;small.metadata_budget_bytes=0;
+        assert(lie_cuda_draft_packet_create(m,&small,&p,&e)==LIE_RESOURCE_LIMIT && !p);clean(&m);
+        for(unsigned budget=0;budget<2;++budget) {
+            m=memory();p=NULL;small=o;if(budget)small.pinned_budget_bytes=0;else small.device_budget_bytes=0;
+            assert(lie_cuda_draft_packet_create(m,&small,&p,&e)==LIE_RESOURCE_LIMIT && p);
+            require(lie_cuda_draft_packet_close_retired(&p,&e),&e);clean(&m);
+        }
+        m=memory();p=NULL;require(lie_cuda_draft_packet_create(m,&o,&p,&e),&e);
+        void *source=NULL,*guard=NULL;uint64_t bytes=(uint64_t)vocabulary*4;
+        require(lie_cuda_memory_allocate(m,bytes,&source,&e),&e);require(lie_cuda_memory_allocate(m,4,&guard,&e),&e);
+        uint32_t selected[]={1,0},slots[]={1,0};uint64_t positions[]={1234,4321};lie_cuda_span input={source,bytes},flag={guard,4};
+        unsigned before=queued;packet_op_count=packet_reads=0;
+        assert(lie_cuda_draft_packet_submit(p,input,2,selected,slots,positions,2,flag,&e)==LIE_INVALID && queued==before && !p->busy);
+        assert(lie_cuda_draft_packet_submit(p,input,2,selected,slots,positions,0,flag,&e)==LIE_INVALID && queued==before);
+        lie_cuda_span invalid=input;invalid.bytes--;
+        assert(lie_cuda_draft_packet_submit(p,invalid,2,selected,slots,positions,1,flag,&e)==LIE_INVALID && queued==before);
+        invalid=input;invalid.data=(char *)invalid.data+1;
+        assert(lie_cuda_draft_packet_submit(p,invalid,2,selected,slots,positions,1,flag,&e)==LIE_INVALID && queued==before);
+        assert(lie_cuda_draft_packet_submit(p,input,2,selected,slots,positions,1,(lie_cuda_span){source,4},&e)==LIE_INVALID && queued==before);
+        packet_ops[0]=99;require(lie_cuda_draft_packet_submit(p,input,2,selected,slots,positions,1,flag,&e),&e);
+        assert(packet_op_count==9 && packet_ops[0]==LIE_PACKET_FILTER && packet_reads==1);
+        assert(lie_cuda_draft_packet_submit(p,input,2,selected,slots,positions,1,flag,&e)==LIE_INVALID);
+        queued=0; /* inert enclosing completion; no production wait added */
+        lie_draft_pick pick={-99,-99};
+        assert(lie_cuda_draft_packet_sample_retired(p,&pick,2,&e)==LIE_INVALID && pick.token==-99 && pick.probability==-99);
+        assert(lie_cuda_draft_packet_sample_retired(p,p->host.data,1,&e)==LIE_INVALID);
+        require(lie_cuda_draft_packet_sample_retired(p,&pick,1,&e),&e);
+        assert(pick.token==(int32_t)vocabulary-1 && pick.probability==exp(-.03125) && !p->busy);
+        require(lie_cuda_draft_packet_close_retired(&p,&e),&e);
+        require(lie_cuda_memory_retire(m,(lie_cache_buffer){source,bytes},&e),&e);require(lie_cuda_memory_retire(m,(lie_cache_buffer){guard,4},&e),&e);clean(&m);
+    }
+    printf("Packet storage: %u observed allocation/owner-call failure retirements and six budget refusals PASS (HOST ONLY)\n",failures);
+}
+static void packet_controls(unsigned quiet) {
+    lie_error e={0};
+    for(unsigned bits=0;bits<2;++bits)for(unsigned kind=0;kind<5;++kind) {
+        lie_cuda_memory *memory=NULL;uint32_t a,b;lie_cuda_qwen_collective *p=draft_fixture(&memory,bits?8:0,6,&a,&b);
+        lie_draft_sampling sampling[2]={0};
+        if(kind==1 || kind==2)sampling[0]=(lie_draft_sampling){{.temperature=.8,.top_k=20,.top_p=.95,.seed=1234},.1,1};
+        if(kind==2)sampling[1]=(lie_draft_sampling){{.temperature=.7,.top_k=0,.top_p=.85,.seed=93},.2,1};
+        unsigned queries=packet_queries,before=queued;uint64_t base_device=p->sizes.device_bytes,base_pinned=p->sizes.pinned_bytes,base_meta=p->sizes.metadata_bytes;
+        lie_draft_sampling invalid[2]={sampling[0],sampling[1]};invalid[0].min_p=NAN;
+        assert(lie_cuda_qwen_collective_draft_prepare(p,invalid,2,&e)==LIE_INVALID && p->phase==LIE_QCOL_IDLE && !p->draft_packet && queued==before);
+        require(lie_cuda_qwen_collective_draft_prepare(p,sampling,2,&e),&e);
+        assert(packet_queries==queries+2 && queued==before && p->draft_map && p->draft_packet);
+        lie_cuda_draft_packet_sizes sizes;require(lie_cuda_draft_packet_snapshot(p->draft_packet,&sizes,&e),&e);
+        assert(p->sizes.device_bytes==base_device+sizes.device_bytes && p->sizes.pinned_bytes==base_pinned+sizes.pinned_bytes && p->sizes.metadata_bytes==base_meta+sizes.metadata_bytes+79591u*4);
+        assert(lie_cuda_qwen_collective_draft_prepare(p,sampling,2,&e)==LIE_INVALID && p->phase==LIE_QCOL_IDLE);
+        memset(sampling,0,sizeof(sampling)); /* configurations are copied */
+        int32_t copies[]={201,202,203};
+        lie_cuda_qwen_collective_draft_request requests[]={{a,8,kind>=3?3:0,copies},{b,5,kind==4?3:0,copies}};
+        require(lie_cuda_qwen_collective_draft_begin(p,requests,2,.6,&e),&e);
+        draft_owner=p;mtp_active=&p->mtp;watched_stage=p->mtp.b.staged_event;
+        unsigned rounds=0,workers=streams,drains=syncs,events_before=events;
+        while(p->phase!=LIE_QCOL_IDLE) {
+            assert(p->phase==LIE_QCOL_DRAFT_STAGE && rounds<6);packet_ops[0]=99;packet_op_count=0;packet_reads=0;
+            mtp_norms=mtp_adds=mtp_readouts=mtp_f32=mtp_selections=mtp_mm_count=draft_source_count=0;
+            unsigned arms=completion_arms;advance(p,LIE_QCOL_DRAFT_DEVICE);
+            uint32_t n=p->draft_packet_pending;
+            assert(completion_arms==arms+1);
+            if(n) {
+                const unsigned normal[]={LIE_PACKET_F32,6,7,LIE_PACKET_INDEX_F32,LIE_PACKET_COLUMN_F32,LIE_PACKET_CAT,LIE_PACKET_STATUS,8};
+                unsigned at=0;if(n!=p->mtp.count)assert(packet_ops[at++]==LIE_PACKET_FILTER);
+                assert(packet_op_count==at+8 && packet_reads==1);
+                for(unsigned j=0;j<8;++j)assert(packet_ops[at+j]==normal[j]);
+                assert(packet_args.layout.rows==n && packet_args.source_rows==p->mtp.count);
+                uint32_t expected_k=1;
+                for(unsigned j=0;j<n;++j)if((kind==1 || kind==2) && !p->draft_packet->slots[j])expected_k=28;
+                assert(packet_args.layout.k==expected_k);
+            } else assert(!packet_reads && !packet_op_count && kind==4);
+            uint32_t accepted=p->mtp_positions[a];wait_gpu=1;before=queued;
+            require(lie_cuda_qwen_collective_step(p,&e),&e);assert(p->phase==LIE_QCOL_DRAFT_DEVICE && p->mtp_positions[a]==accepted && queued==before);
+            require(lie_cuda_qwen_collective_step(p,&e),&e);
+            assert(p->phase==LIE_QCOL_DRAFT_STAGE || p->phase==LIE_QCOL_IDLE);
+            assert(streams==workers && syncs==drains && events==events_before && packet_queries==queries+2);
+            if(n) {
+                lie_cuda_draft_packet *packet=p->draft_packet;const float *got=packet->host.data;
+                printf("{\"kind\":%u,\"kv_bits\":%u,\"depth\":%u,\"source_rows\":%u,\"vocabulary\":%u,\"k\":%u,\"rows\":[",kind,bits?8:0,rounds,packet_args.source_rows,sizes.vocabulary,packet_args.layout.k);
+                const lie_draft_chain_result *result_rows;uint32_t result_count;require(lie_draft_chain_results(p->draft_chain,&result_rows,&result_count,&e),&e);
+                for(unsigned i=0;i<n;++i) {
+                    const lie_draft_chain_result *result_row=NULL;
+                    for(unsigned j=0;j<result_count;++j)if(result_rows[j].slot==packet->slots[i])result_row=result_rows+j;
+                    assert(result_row && result_row->count);uint32_t k=packet_args.layout.k;const float *row=got+(uint64_t)i*(2*k+3);
+                    assert(packet_choices[i].token==result_row->tokens[result_row->count-1]);
+                    printf("%s{\"slot\":%u,\"selected\":%u,\"position\":%llu,\"token\":%d,\"probability\":%.17g,\"values\":[",i?",":"",packet->slots[i],packet_args.selected[i],(unsigned long long)packet->positions[i],packet_choices[i].token,packet_choices[i].probability);
+                    for(unsigned j=0;j<k;++j)printf("%s%.9g",j?",":"",row[j]);
+                    printf("],\"columns\":[");
+                    for(unsigned j=0;j<k;++j)printf("%s%.9g",j?",":"",row[k+j]);
+                    printf("],\"top\":%.9g,\"top_column\":%.9g,\"logsumexp\":%.9g}",row[2*k],row[2*k+1],row[2*k+2]);
+                }printf("],\"ops\":[");
+                for(unsigned i=0;i<packet_op_count;++i)printf("%s%u",i?",":"",packet_ops[i]);
+                puts("]}");
+            }
+            ++rounds;
+        }
+        const lie_draft_chain_result *results;uint32_t n;require(lie_cuda_qwen_collective_draft_results(p,&results,&n,&e),&e);assert(n==2);
+        if(kind>=3)assert(results[0].count==3 && results[0].tokens[0]==201);
+        if(kind==4)assert(results[1].count==2 && !packet_reads);
+        watched_stage=NULL;draft_owner=NULL;mtp_active=NULL;require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&memory);
+    }
+    if(quiet)return;
+    packet_storage_controls();
+    /* Every component enqueue and D2H frontier, SDK refusal, device guard,
+     * malformed index and the existing completion-arm failure retain loans. */
+    for(unsigned boundary=1;boundary<=12;++boundary) {
+        lie_cuda_memory *memory=NULL;uint32_t a,b;lie_cuda_qwen_collective *p=draft_fixture(&memory,8,6,&a,&b);
+        lie_draft_sampling sampling[2]={0};require(lie_cuda_qwen_collective_draft_prepare(p,sampling,2,&e),&e);
+        lie_cuda_qwen_collective_draft_request requests[]={{a,8,0,NULL},{b,5,0,NULL}};
+        require(lie_cuda_qwen_collective_draft_begin(p,requests,2,.6,&e),&e);draft_owner=p;mtp_active=&p->mtp;watched_stage=p->mtp.b.staged_event;
+        packet_op_count=packet_reads=0;packet_fail=boundary<=8?boundary:0;packet_sdk_fail=boundary==9;
+        mtp_norms=mtp_adds=mtp_readouts=mtp_f32=mtp_selections=mtp_mm_count=draft_source_count=0;
+        draft_status_fault=boundary==10;packet_bad_column=boundary==11;fail_completion_arm=boundary==12;
+        if(boundary==10 || boundary==11)advance(p,LIE_QCOL_DRAFT_DEVICE);
+        assert(lie_cuda_qwen_collective_step(p,&e)!=LIE_OK && p->phase==LIE_QCOL_FAILED && p->mtp_positions[a]==10 && p->positions[a]==5);
+        assert(p->draft_packet && p->draft_packet->arena.data && p->draft_packet->host.data);
+        if(boundary<=8)assert(packet_op_count==boundary);
+        if(boundary==9)assert(!packet_op_count);
+        packet_fail=packet_sdk_fail=draft_status_fault=packet_bad_column=fail_completion_arm=0;
+        watched_stage=NULL;draft_owner=NULL;mtp_active=NULL;require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&memory);
+    }
+    puts("Original packet binding: ten BF16/KV8 greedy/stochastic/copy controls, one D2H/existing completion and twelve failure retirements PASS (HOST ONLY; NO GPU MATH)");
+}
 int main(int argc,char **argv) {
+    if(argc==2 && (!strcmp(argv[1],"--packets") || !strcmp(argv[1],"--packet-traces"))) {model();packet_controls(!strcmp(argv[1],"--packet-traces"));lie_qwen_ngram_destroy(&ngram);return 0;}
     if(argc==2 && (!strcmp(argv[1],"--draft") || !strcmp(argv[1],"--chains"))) {model();mtp_draft_controls(!strcmp(argv[1],"--chains"));lie_qwen_ngram_destroy(&ngram);return 0;}
     if(argc==2 && !strcmp(argv[1],"--absorb")) {model();mtp_absorb_controls();lie_qwen_ngram_destroy(&ngram);return 0;}
     if(argc==2 && !strcmp(argv[1],"--mtp")) {model();mtp_forward_controls();lie_qwen_ngram_destroy(&ngram);return 0;}

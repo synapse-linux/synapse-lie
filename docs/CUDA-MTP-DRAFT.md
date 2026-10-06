@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original collective draft loop bound to the C17 numerical owner
 
+Prepared owners now connect candidate production and automatic HOST sampling
+before the existing completion. [Current packet integration](CUDA-DRAFT-PACKET.md)
+has focused HOST qualification; CUDA arithmetic and main speculative acceptance
+remain open. The following records the earlier staging-only checkpoint.
+
 The additive collective draft API connects `lie_draft` to original main
 residuals, staging/tables, full MTP and independent cache-position fills in
 the model core. HOST qualification uses inert numerical endpoints. Bench

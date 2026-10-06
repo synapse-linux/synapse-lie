@@ -1,5 +1,14 @@
 # Provenance and dependency boundaries
 
+The MIT C17 packet owner and collective admission/binding translate frozen
+TensorFold17c73e18 `_picks` tensor/sampling order and preserve its default head
+IDs. Small typed CUDA copy/cast/concatenation kernels are first-party code;
+original top-k and reduction source retains its separate BSD3 notices. No
+Torch/Python production runtime is delegated. The unchanged original `_picks`
+and `choose_rows` run over explicit completed packet fixtures for HOST-only
+qualification. CUDA/vendor arithmetic and whole-engine/performance acceptance
+remain open. [Exact scope](../docs/CUDA-DRAFT-PACKET.md).
+
 The MIT C17 collective draft binding translates frozen TensorFold
 17c73e189f5e6a5304cda7ea37f086f9c49b4788 `MultiDecoder._draft_all`, preserving
 literal `gdn_multi.keep` row operands. Attributed numerical ports and TensorFold/

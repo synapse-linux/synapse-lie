@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Original candidate packet production is now connected to prepared collective
+drafts in C17 source: ordered BF16 filtering/F32 conversion, original numerical
+components, separate float indices, concatenation, one D2H and automatic mapped
+HOST sampling before the existing completion's checked publication. Eight
+Debug/sanitizer controls pass. Thirty original HOST packet cohorts match 38
+physical picks/confidence bits; GPU numeric/vendor/State and speculative main
+acceptance remain open. The next functional work is main verification/partial
+acceptance, followed by original warm/cut/prefix/pressure and remaining branches.
+[Current packet boundary](CUDA-DRAFT-PACKET.md).
+
+The following component checkpoints retain their recorded qualification scope.
+
 Original single/multiblock top-k now has independent C17 planning/submission and
 mechanically preserved CUDA method bodies. 27 recorded source definitions and
 1,088 HOST geometries/layouts match; seven Debug/sanitizer suites pass. Actual
@@ -87,9 +99,9 @@ prompt priority/starvation/share and selected-prompt PLE read-ahead. C1/C2
 greedy output matches qualify those recorded executions, not every original
 branch. Three substantial functional groups remain:
 
-1. Integrate the separately owned MTP/draft algorithms into this CUDA path
-   and reproduce original constructor synthetic warmup, partial cut and
-   retirement/reset sequence.
+1. Complete main speculative verification/partial acceptance, request sampling
+   reconfiguration, copy-index/single-engine draft branches and original
+   constructor synthetic warmup, partial cut and retirement/reset sequence.
 2. Connect remembered-prefix ownership, snapshot/restore and speculative
    acceptance to the actual model State and resource policy. The current AR
    policy intentionally registers no remembered-prefix references.

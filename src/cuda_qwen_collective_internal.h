@@ -59,6 +59,8 @@ struct lie_cuda_qwen_collective {
     uint32_t mtp_positions[LIE_QCOL_SLOTS];
     uint32_t mtp_drafted[LIE_QCOL_SLOTS],draft_positions[LIE_QCOL_SLOTS];
     lie_draft_chain *draft_chain;
+    lie_cuda_draft_packet *draft_packet;
+    uint32_t *draft_map,draft_packet_pending;
     int32_t *draft_keep;
     uint32_t draft_active,draft_valid;
     uint64_t draft_round;

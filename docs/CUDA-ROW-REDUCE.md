@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original F32 candidate reductions as a standalone numerical component
 
+The [prepared collective packet producer](CUDA-DRAFT-PACKET.md) now selects
+this component in C17 source, with HOST wiring/sanitizer qualification. Actual
+CUDA arithmetic/vendor equivalence remain open. The standalone qualification
+and source identity below remain those of the original component checkpoint.
+
 `cuda_row_reduce.h` adds a borrowed-span ABI1 component for original `_picks`
 row maximum/first index and full-row logsumexp. The C17 planner and submission
 owner are independent of HTTP, Qwen weights, draft policy and benchmark clients.
