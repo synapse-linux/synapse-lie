@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+CUDA bench plan `draft_head_rows` is the clipped original default ID count;
+`draft_metadata_bytes` is new owned catalogue allocation. Aggregate loading/
+staging/accounted budgets include reduced head, I64 map, gather scratch and
+that metadata. `source_bytes` includes selected successful checkpoint payload,
+excluding generated ID-map bytes. These fields establish neither draft
+execution/acceptance nor new PP/TG rates. [Scope](CUDA-DRAFT-HEAD.md).
+
 MTP input-stage U32 statuses are device producer/consumer fault frontiers, not
 token, latency or acceptance metrics. HOST wiring checks and original compiled
 artifact collection add no native PP/TG measurement. Whole MTP and matched

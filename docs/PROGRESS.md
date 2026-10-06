@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Exact original default draft head loaded in C17 — 2026-10-06
+
+The next original MTP dependency is now present: the exact 79,591 default IDs,
+clipped to full vocab, select original lm_head words/scales/biases without
+requantization. The reduced fragment head and I64 map precede MTPW in the final
+loading group; main group plans/IDs remain unchanged. Head/map/gather staging
+and new owned catalogue metadata are accounted, and partial loading never
+publishes device loans. No CPU model arithmetic or extra inference threads arise.
+
+Five focused final-source CTests pass Debug and ASan/UBSan/LeakSanitizer outside
+ptrace; the actual bench client object compiles. The complete default set and 12
+vocabulary clipping cases match the pinned source data. Sparse synthetic plane
+bytes/ID map, padding, alias/budget/ownership/refusal and deferred-load failures
+pass. One initial build exits 2 because the new target had not yet been generated;
+explicit configuration and subsequent builds/tests exit 0. Source/binaries and
+actual command exits are preserved. No remote build/GPU/model/performance run
+occurred. Full MTP forward/default warm/cut, other vocabulary overrides, prefix
+and pressure integration remain open. [Contract and receipt](CUDA-DRAFT-HEAD.md).
+
 ## Original MTP input sequence translated — 2026-10-06
 
 The C17 input stage now binds resident embedding/FC/norm loans to original

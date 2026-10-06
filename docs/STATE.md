@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+The default reduced draft head/map are immutable loading loans. They publish
+no State, `mtp_len`, accepted token, RNG, prefix or speculative-cut frontier.
+Original MTP/warm/cut still require collective State integration and GPU checks.
+[Default draft-head loading contract](CUDA-DRAFT-HEAD.md).
+
 The new MTP input stage produces working residual `H` only. It neither advances
 `mtp_len` nor changes attention/cache/REC/CONV, accepted positions or prefix
 snapshots. Completed final status0 permits the next numerical stage, not State

@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The original default MTP draft head now binds/loads in C17: the exact 79,591-ID
+set, clipped to the model vocabulary, selects unchanged affine4 lm_head rows
+and preserves the I64 mapping. Loading budgets include head/map/gather scratch
+and catalogue metadata. Focused HOST byte/ownership tests pass Debug and
+ASan/UBSan/LeakSanitizer; CUDA MTP forward/warm/cut acceptance remains open.
+[Default draft-head scope](docs/CUDA-DRAFT-HEAD.md).
+
 The next MTP input module now preserves embedding, whole-row norms, both FCs
 and BF16 stream add in C17/CUDA source, with actual resident-weight/original-buffer
 bindings. Its focused wiring/guard tests pass Debug and sanitizers. Original
@@ -11,8 +18,8 @@ CUDA build/equal-input arithmetic and full MTP/warm/cut integration remain open.
 The C17 catalogue/loading owner now includes configured TensorFold MLX MTP:
 both FCs/norms, attention, MoE, HC branches and final mixer. Bench loading and
 budgets include the final MTP group by default. Four focused HOST byte/lifetime
-tests pass under ASan/UBSan/LeakSanitizer and the client object compiles. Reduced
-draft head, CUDA MTP forward and original warm/cut remain open; this increment
+tests pass under ASan/UBSan/LeakSanitizer and the client object compiles. CUDA
+MTP forward and original warm/cut remain open; this earlier loading increment
 changes no reported GPU rates. [Loading receipt](docs/benchmarks/2026-10-06/mtp-weights/verification.json).
 
 `synapse-lie-bench --gdn-flow collective` now selects a shared C17 model

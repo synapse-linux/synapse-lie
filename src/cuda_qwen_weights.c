@@ -3,6 +3,7 @@
 #include "lie/cuda_qwen_weights.h"
 #include "lie/cuda_affine4.h"
 #include "lie/qwen_mtp_weights.h"
+#include "lie/qwen_draft_weights.h"
 #include <cuda_runtime_api.h>
 #include <pthread.h>
 #include <stdio.h>
@@ -19,6 +20,7 @@ struct lie_cuda_qwen_weights {
     lie_cuda_qwen_global_weights global;lie_cuda_qwen_layer_weights layer[LIE_QWEN_MLX_LAYERS];
     lie_cuda_qwen_ple_weights ple[LIE_QWEN_MLX_PLE_LAYERS];
     lie_cuda_qwen_mtp_weights mtp;
+    lie_cuda_qwen_draft_weights draft;
     unsigned char *staging;size_t staging_bytes,cursor;uint32_t current;
     lie_cuda_memory *memory;
 };
@@ -147,6 +149,15 @@ static lie_status layer(lie_cuda_qwen_weights *w,unsigned index,lie_error *e) {
 static lie_status mtp(lie_cuda_qwen_weights *w,lie_error *e) {
     const lie_qwen_mtp_weights *host=lie_qwen_model_weights_mtp(w->host);lie_qwen_mtp_weight_view v;
     lie_status s=lie_qwen_mtp_weights_view(host,&v,e);if(s!=LIE_OK)return s;
+    const lie_qwen_draft_weights *draft=lie_qwen_model_weights_draft(w->host);lie_qwen_draft_weight_view d;
+    s=lie_qwen_draft_weights_view(draft,&d,e);if(s!=LIE_OK)return s;
+    if(d.staging_bytes>w->staging_bytes)return fail(e,LIE_INVALID,"Insufficient default draft staging accounting");
+    size_t scratch_at=(d.raw.bytes+7u)&~(size_t)7u;
+    s=lie_qwen_draft_weights_read(draft,w->staging,d.raw.bytes,w->staging+scratch_at,w->staging_bytes-scratch_at,e);if(s!=LIE_OK)return s;
+    s=pack_upload(w,d.raw,d.fragment,1,&w->draft.head,e);if(s!=LIE_OK)return s;
+    s=lie_qwen_draft_weights_ids(draft,w->staging,w->staging_bytes,e);if(s!=LIE_OK)return s;
+    s=reserve(w,d.ids_bytes,&w->draft.ids,e);if(s!=LIE_OK)return s;
+    s=upload(w,w->draft.ids,w->staging,d.ids_bytes,e);if(s!=LIE_OK)return s;
     for(unsigned i=0;i<2;++i) {
         s=matrix(w,READ_MTP,host,i,v.fc_raw[i],v.fc_frag[i],1,&w->mtp.fc[i],e);if(s!=LIE_OK)return s;
     }
@@ -181,7 +192,7 @@ static void forget(lie_cuda_qwen_weights *w,unsigned group) {
     w->state.ready=0;
     if(!group)memset(&w->global,0,sizeof(w->global));
     else if(group<=w->config->layers)memset(&w->layer[group-1],0,sizeof(w->layer[0]));
-    else if(group==w->mtp_group)memset(&w->mtp,0,sizeof(w->mtp));
+    else if(group==w->mtp_group) { memset(&w->mtp,0,sizeof(w->mtp));memset(&w->draft,0,sizeof(w->draft)); }
     else memset(&w->ple[group-1-w->config->layers],0,sizeof(w->ple[0]));
 }
 static lie_status create(const lie_qwen_model_weights *host,const lie_cuda_qwen_weight_options *options,lie_cuda_memory *memory,lie_cuda_qwen_weights **out,lie_error *e) {
@@ -268,6 +279,9 @@ const lie_cuda_qwen_ple_weights *lie_cuda_qwen_weights_ple(const lie_cuda_qwen_w
 }
 const lie_cuda_qwen_mtp_weights *lie_cuda_qwen_weights_mtp(const lie_cuda_qwen_weights *w) {
     return check(w,0,NULL)==LIE_OK && w->state.pins && w->mtp_group!=UINT32_MAX && w->ready[w->mtp_group]?&w->mtp:NULL;
+}
+const lie_cuda_qwen_draft_weights *lie_cuda_qwen_weights_draft(const lie_cuda_qwen_weights *w) {
+    return check(w,0,NULL)==LIE_OK && w->state.pins && w->mtp_group!=UINT32_MAX && w->ready[w->mtp_group]?&w->draft:NULL;
 }
 lie_status lie_cuda_qwen_weights_close(lie_cuda_qwen_weights **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing CUDA weight store handle");

@@ -2,6 +2,7 @@
 /* First-party C17 ownership of the previously qualified Qwen bindings. */
 #include "lie/qwen_model_weights.h"
 #include "lie/qwen_mtp_weights.h"
+#include "lie/qwen_draft_weights.h"
 #include "qwen_weight_plan.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -9,7 +10,7 @@
 struct lie_qwen_model_weights {
     const lie_weight_index *index;lie_qwen_mlx_config config;lie_qwen_model_weight_info info;
     lie_qwen_io_weights *io;lie_qwen_hc_weights *mixer;
-    lie_qwen_mtp_weights *mtp;uint32_t groups;
+    lie_qwen_mtp_weights *mtp;lie_qwen_draft_weights *draft;uint32_t groups;
     lie_qwen_ple_weights *ple[LIE_QWEN_MLX_PLE_LAYERS];
     lie_qwen_layer_weights layer[LIE_QWEN_MLX_LAYERS];
     lie_qwen_model_weight_group group[2+LIE_QWEN_MLX_LAYERS+LIE_QWEN_MLX_PLE_LAYERS];
@@ -36,7 +37,12 @@ static lie_status plan(lie_qwen_model_weights *w,lie_error *e) {
     }
     if(w->mtp) {
         lie_qwen_mtp_weight_view m;lie_status s=lie_qwen_mtp_weights_view(w->mtp,&m,e);if(s!=LIE_OK)return s;
-        w->group[w->groups-1]=m.group;
+        lie_qwen_draft_weight_view d;s=lie_qwen_draft_weights_view(w->draft,&d,e);if(s!=LIE_OK)return s;
+        g=&w->group[w->groups-1];
+        if(!qwp_add(&g->payload_bytes,d.raw.bytes) || !qwp_add(&g->payload_bytes,m.group.payload_bytes) ||
+           !qwp_object(g,d.fragment.bytes,d.staging_bytes) || !qwp_object(g,d.ids_bytes,d.ids_bytes) ||
+           !qwp_object(g,m.group.packed_bytes,m.group.staging_bytes))goto overflow;
+        g->temporary_device_bytes=m.group.temporary_device_bytes;
     }
     for(unsigned i=0;i<w->groups;++i) {
         g=&w->group[i];
@@ -55,7 +61,8 @@ void lie_qwen_model_weights_close(lie_qwen_model_weights **out) {
         lie_qwen_gdn_weights_close(&l->gdn);lie_qwen_attn_weights_close(&l->attention);lie_qwen_moe_weights_close(&l->moe);
     }
     for(unsigned i=0;i<LIE_QWEN_MLX_PLE_LAYERS;++i)lie_qwen_ple_weights_close(&w->ple[i]);
-    lie_qwen_mtp_weights_close(&w->mtp);lie_qwen_io_weights_close(&w->io);lie_qwen_hc_weights_close(&w->mixer);free(w);*out=NULL;
+    lie_qwen_mtp_weights_close(&w->mtp);lie_qwen_draft_weights_close(&w->draft);
+    lie_qwen_io_weights_close(&w->io);lie_qwen_hc_weights_close(&w->mixer);free(w);*out=NULL;
 }
 lie_status lie_qwen_model_weights_bind(const lie_weight_index *idx,const lie_qwen_mlx_config *c,lie_qwen_model_weights **out,lie_error *e) {
     if(!idx || !c || !out || *out || !c->layers || c->layers>LIE_QWEN_MLX_LAYERS || c->ple_count>LIE_QWEN_MLX_PLE_LAYERS || c->mtp_layers>1)
@@ -86,7 +93,10 @@ lie_status lie_qwen_model_weights_bind(const lie_weight_index *idx,const lie_qwe
     for(unsigned i=0;i<c->ple_count;++i) {
         s=lie_qwen_ple_weights_open(idx,c,i,&w->ple[i],e);if(s!=LIE_OK)goto error;
     }
-    if(c->mtp_layers) { s=lie_qwen_mtp_weights_open(idx,c,&w->mtp,e);if(s!=LIE_OK)goto error; }
+    if(c->mtp_layers) {
+        s=lie_qwen_draft_weights_open(w->io,&w->draft,e);if(s!=LIE_OK)goto error;
+        s=lie_qwen_mtp_weights_open(idx,c,&w->mtp,e);if(s!=LIE_OK)goto error;
+    }
     s=plan(w,e);if(s!=LIE_OK)goto error;
     *out=w;return LIE_OK;
 error:lie_qwen_model_weights_close(&w);return s;
@@ -97,6 +107,7 @@ const lie_qwen_io_weights *lie_qwen_model_weights_io(const lie_qwen_model_weight
 const lie_qwen_hc_weights *lie_qwen_model_weights_mixer(const lie_qwen_model_weights *w) { return w?w->mixer:NULL; }
 const lie_qwen_ple_weights *lie_qwen_model_weights_ple(const lie_qwen_model_weights *w,uint32_t ordinal) { return w && ordinal<w->config.ple_count?w->ple[ordinal]:NULL; }
 const lie_qwen_mtp_weights *lie_qwen_model_weights_mtp(const lie_qwen_model_weights *w) { return w?w->mtp:NULL; }
+const lie_qwen_draft_weights *lie_qwen_model_weights_draft(const lie_qwen_model_weights *w) { return w?w->draft:NULL; }
 uint32_t lie_qwen_model_weights_groups(const lie_qwen_model_weights *w) { return w?w->groups:0; }
 lie_status lie_qwen_model_weights_info(const lie_qwen_model_weights *w,lie_qwen_model_weight_info *out,lie_error *e) {
     if(!w || !out)return fail(e,LIE_INVALID,"Invalid Qwen model information request");

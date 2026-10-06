@@ -26,6 +26,7 @@ typedef struct {
     lie_cuda_qwen_layer_weights layer;
     lie_cuda_qwen_hc_weights mixer;
 } lie_cuda_qwen_mtp_weights;
+typedef struct { lie_cuda_qwen_matrix head;lie_cuda_span ids; } lie_cuda_qwen_draft_weights;
 typedef struct { uint64_t device_budget_bytes,staging_budget_bytes; } lie_cuda_qwen_weight_options;
 /* Requested allocations, not total CUDA context/process memory. Source bytes
  * count successful loads cumulatively (reloads count again), excluding metadata,
@@ -65,6 +66,10 @@ const lie_qwen_model_weights *lie_cuda_qwen_weights_catalogue(const lie_cuda_qwe
 const lie_cuda_qwen_layer_weights *lie_cuda_qwen_weights_layer(const lie_cuda_qwen_weights *,uint32_t layer);
 const lie_cuda_qwen_ple_weights *lie_cuda_qwen_weights_ple(const lie_cuda_qwen_weights *,uint32_t ordinal);
 const lie_cuda_qwen_mtp_weights *lie_cuda_qwen_weights_mtp(const lie_cuda_qwen_weights *);
+/* Exact default reduced head and little-endian I64 ID map, whole final-group
+ * ready and pinned, creator/device only. Full global lm_head stays independent.
+ * Loading this loan does not enable draft execution or acceptance. */
+const lie_cuda_qwen_draft_weights *lie_cuda_qwen_weights_draft(const lie_cuda_qwen_weights *);
 /* Refuses pinned users. Drains own transfers even after failed initialization.
  * Failed drain/free retains the handle and remaining allocations for retirement;
  * it must not release possibly in-flight host storage or silently retry work. */

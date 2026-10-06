@@ -17,6 +17,9 @@ lie_status lie_qwen_io_weights_layout(const lie_qwen_io_weights *,lie_qwen_io_we
 /* Loading-owner raw contiguous rows, head=0 embedding/head=1 output matrix.
  * Caller packs head separately. Errors invalidate the whole destination. */
 lie_status lie_qwen_io_weights_read(const lie_qwen_io_weights *,unsigned head,uint32_t first,uint32_t count,void *,size_t,lie_error *);
+/* Immutable metadata loan for exact sparse draft-head selection. No payload
+ * read or new owner; valid until IO close, never close this loan individually. */
+const lie_affine4 *lie_qwen_io_weights_head(const lie_qwen_io_weights *);
 #ifdef __cplusplus
 }
 #endif

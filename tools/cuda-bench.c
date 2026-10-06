@@ -3,6 +3,7 @@
 #include "lie/cuda_qwen_execution.h"
 #include "lie/cuda_memory_live.h"
 #include "lie/cache_extent.h"
+#include "lie/qwen_draft_weights.h"
 #ifdef LIE_CUDA_COLLECTIVE
 #include "lie/cuda_qwen_collective.h"
 #endif
@@ -139,7 +140,8 @@ struct bench_plan {
     lie_qwen_ple_pipeline_options pipeline;
     lie_qwen_ple_pipeline_sizes pipeline_sizes;
     lie_cuda_memory_options memory;uint64_t memory_metadata;
-    uint64_t resident,accounted;
+    uint64_t resident,accounted,draft_metadata;
+    uint32_t draft_rows;
     uint32_t cache_reserve,cache_capacity,qsa_blocks;
 #ifdef LIE_CUDA_COLLECTIVE
     lie_cuda_qwen_collective_options collective;
@@ -151,6 +153,11 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
     const lie_qwen_mlx_config *c=lie_qwen_model_weights_config(host);
     if(!c || o->context>c->context || n>o->context-o->outputs)return LIE_INVALID;
     *p=(struct bench_plan){0};
+    const lie_qwen_draft_weights *draft=lie_qwen_model_weights_draft(host);
+    if(draft) {
+        lie_qwen_draft_weight_view d;lie_status s=lie_qwen_draft_weights_view(draft,&d,e);if(s!=LIE_OK)return s;
+        p->draft_metadata=d.metadata_bytes;p->draft_rows=d.raw.rows;
+    }
     p->session=(lie_cuda_qwen_session_options){o->context,n<o->chunk?n:o->chunk,o->kv_bits,10,0,0,0};
     p->cache_reserve=o->original_gdn?BENCH_ORIGINAL_RESERVE:0;
     lie_cache_extent extent;lie_status r=lie_cache_extent_plan(o->context,p->cache_reserve,0,4,&extent,e);if(r!=LIE_OK)return r;
@@ -218,7 +225,7 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
     }
     if(o->original_gdn && (!add(&p->accounted,p->pipeline_sizes.total_bytes) || !add(&p->accounted,lie_wake_storage())))return LIE_RESOURCE_LIMIT;
     if(!add(&p->accounted,p->weights.device_budget_bytes) || !add(&p->accounted,p->weights.staging_budget_bytes) ||
-       !add(&p->accounted,io) || !add(&p->accounted,(uint64_t)p->io.workers*LIE_IO_WORKER_STACK_BYTES) || !add(&p->accounted,(uint64_t)(o->context-o->outputs)*4))return LIE_RESOURCE_LIMIT;
+       !add(&p->accounted,p->draft_metadata) || !add(&p->accounted,io) || !add(&p->accounted,(uint64_t)p->io.workers*LIE_IO_WORKER_STACK_BYTES) || !add(&p->accounted,(uint64_t)(o->context-o->outputs)*4))return LIE_RESOURCE_LIMIT;
     return LIE_OK;
 }
 struct bench_request {
@@ -387,6 +394,7 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     if(r!=LIE_OK) { diagnostic("plan",r,&error);return 2; }
     fprintf(out,"{\"event\":\"plan\",\"schema\":\"%s\",\"engine\":\"lie-owned-cuda\",\"prompt_tokens\":%u,\"output_limit\":%u,\"context\":%u,\"chunk\":%u,\"concurrency\":%u,\"kv_bits\":%u,\"weights_bytes\":%"PRIu64",\"loading_peak_device_bytes\":%"PRIu64",\"loading_staging_bytes\":%"PRIu64",\"session_device_bytes\":%"PRIu64",\"session_pinned_bytes\":%"PRIu64",\"session_host_bytes\":%"PRIu64",\"accounted_bytes\":%"PRIu64",\"memory_budget_bytes\":%"PRIu64",\"io_workers\":%u,\"io_worker_stack_bytes\":%"PRIu64",\"metadata_only\":%s",o->resident?"synapse-lie.cuda-bench.v2":"synapse-lie.cuda-bench.v1",n,o->outputs,o->context,p.session.max_rows,o->users,o->kv_bits,p.resident,p.weights.device_budget_bytes,p.weights.staging_budget_bytes,p.sizes.device_bytes,p.sizes.pinned_bytes,p.sizes.host_bytes,p.accounted,o->budget,p.io.workers,(uint64_t)p.io.workers*LIE_IO_WORKER_STACK_BYTES,o->plan_only?"true":"false");
     fprintf(out,",\"weight_groups\":%u,\"mtp_weight_groups\":%u",lie_qwen_model_weights_groups(host),lie_qwen_model_weights_mtp(host)?1u:0u);
+    fprintf(out,",\"draft_head_rows\":%u,\"draft_metadata_bytes\":%"PRIu64,p.draft_rows,p.draft_metadata);
     fprintf(out,",\"gdn_flow\":\"%s\",\"cache_reserve_positions\":%u,\"cache_physical_positions\":%u,\"qsa_block_stride\":%u",o->original_gdn==2?"collective":o->original_gdn?"original-pending":"eager",p.cache_reserve,p.cache_capacity,p.qsa_blocks);
 #ifdef LIE_CUDA_COLLECTIVE
     if(o->original_gdn==2)fprintf(out,",\"collective_slots\":%u,\"collective_device_bytes\":%"PRIu64",\"collective_pinned_bytes\":%"PRIu64",\"collective_metadata_bytes\":%"PRIu64,p.collective.slots,p.collective_sizes.device_bytes,p.collective_sizes.pinned_bytes,p.collective_sizes.metadata_bytes);

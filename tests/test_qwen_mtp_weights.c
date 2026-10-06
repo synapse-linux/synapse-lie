@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Synthetic safetensors byte/ownership controls only. No CPU model forward. */
 #include "lie/qwen_mtp_weights.h"
+#include "lie/qwen_draft_weights.h"
 #include "qwen_model_fixture.h"
 #include <assert.h>
 #include <errno.h>
@@ -34,7 +35,12 @@ int main(void) {
         lie_qwen_model_weight_group a,b;require(lie_qwen_model_weights_group(model,i,&a,&e),&e);require(lie_qwen_model_weights_group(base,i,&b,&e),&e);
         assert(a.payload_bytes==b.payload_bytes && a.packed_bytes==b.packed_bytes && a.staging_bytes==b.staging_bytes && a.temporary_device_bytes==b.temporary_device_bytes);
     }
-    lie_qwen_model_weight_group g;require(lie_qwen_model_weights_group(model,4,&g,&e),&e);assert(g.packed_bytes==v.group.packed_bytes);
+    lie_qwen_draft_weight_view d;require(lie_qwen_draft_weights_view(lie_qwen_model_weights_draft(model),&d,&e),&e);
+    lie_qwen_model_weight_group g;require(lie_qwen_model_weights_group(model,4,&g,&e),&e);
+    size_t draft_bytes=d.fragment.bytes+((d.fragment.bytes%16)?16-d.fragment.bytes%16:0)+d.ids_bytes;
+    draft_bytes=(draft_bytes+15u)&~(size_t)15u;
+    assert(g.packed_bytes==draft_bytes+v.group.packed_bytes && g.payload_bytes==d.raw.bytes+v.group.payload_bytes);
+    assert(!lie_qwen_model_weights_draft(base));
     lie_qwen_model_weight_info all,old;require(lie_qwen_model_weights_info(model,&all,&e),&e);require(lie_qwen_model_weights_info(base,&old,&e),&e);
     assert(all.packed_bytes==old.packed_bytes+g.packed_bytes && all.payload_bytes==old.payload_bytes+g.payload_bytes);
     assert(lie_qwen_model_weights_group(model,5,&g,&e)==LIE_INVALID);

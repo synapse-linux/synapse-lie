@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+The original default reduced draft head now binds/loads in C17 using precisely
+the pinned 79,591-ID set clipped to full vocab, original affine4 plane bytes,
+fragment padding and I64 mapping. Focused source-bound HOST byte/lifetime and
+sanitizer checks pass. CUDA MTP forward, sampling/acceptance and original warm/
+cut selection remain open. [Exact current scope](CUDA-DRAFT-HEAD.md).
+
 MTP input-stage source now composes the original six submissions and resident
 bindings, including a single10240-wide norm before FC hidden's reshape. Actual
 checkpoint headers and original compiled artifacts guide numerical translation;
@@ -12,8 +18,9 @@ Configured MTP weights now bind/load by default in C17. Four focused HOST tests
 pass under ASan/UBSan/LeakSanitizer and the actual client object compiles. FC
 checkpoint bytes are preserved, full-stream norms follow verified SCALE/DELTA
 and main groups remain unchanged. This resolves original startup's missing
-weight dependency. Reduced draft head, numerical forward, warm/cut, prefix and
-pressure integration remain open. No new GPU rates follow.
+weight dependency. Its receipt predates the default draft-head addition above;
+numerical forward, warm/cut, prefix and pressure integration remain open.
+No new GPU rates follow.
 [Loading receipt](benchmarks/2026-10-06/mtp-weights/verification.json).
 
 Source `a0dd250a` now passes actual CUDA C1 8K/256 with all greedy IDs matching

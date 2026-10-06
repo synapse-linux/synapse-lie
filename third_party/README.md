@@ -1,5 +1,15 @@
 # Provenance and dependency boundaries
 
+The default-draft C table derives from TensorFold qwen4_exp/cuda/draft_vocab.txt
+at 17c73e189f5e6a5304cda7ea37f086f9c49b4788, SHA256
+88d5b483a849ae9245b78b69f41f11cdfc8b5c024f0786c1c8196263857cc93e.
+Original MIT attribution/notices remain in the generated table. The first-party
+C17 catalogue/loading composition translates default selection/clipping from
+weight_types.py/weights.py and reuses existing bit-preserving affine4 gather/
+packing. No production Python dependency, requantization or CPU forward occurs.
+HOST tests compare the complete set, sparse payload/map and loading lifetime;
+CUDA MTP integration/performance remain open. [Receipt and scope](../docs/CUDA-DRAFT-HEAD.md).
+
 New reusable CUDA RMS/stream-add source translates frozen17c73e18 TensorFold
 `glue.py` _rmsnorm/_add_streams; the C17 input sequence translates mtp.py
 mtp_compute's input portion. Original MIT attribution/notices remain intact.

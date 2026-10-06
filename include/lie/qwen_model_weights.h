@@ -11,6 +11,7 @@ extern "C" {
 #endif
 typedef struct lie_qwen_model_weights lie_qwen_model_weights;
 typedef struct lie_qwen_mtp_weights lie_qwen_mtp_weights;
+typedef struct lie_qwen_draft_weights lie_qwen_draft_weights;
 typedef struct {
     lie_qwen_hc_weights *hc[2];
     lie_qwen_gdn_weights *gdn;
@@ -32,7 +33,8 @@ typedef struct {
 } lie_qwen_model_weight_group;
 /* Complete text-backbone catalogue, including every decoder layer and PLE,
  * embedding and final mixer/head. A configured one-layer affine4 MTP module
- * is bound and accounted by default; vision weights remain separate.
+ * and its original default reduced draft head are bound and accounted by
+ * default; vision weights remain separate.
  * Binding is metadata-only: no norm calibration, table payload, GPU allocation
  * or forward. Borrows the pinned index and copies configuration; all returned
  * layer/component pointers are immutable loans, never close them individually.
@@ -48,6 +50,7 @@ lie_status lie_qwen_model_weights_info(const lie_qwen_model_weights *,lie_qwen_m
 lie_status lie_qwen_model_weights_group(const lie_qwen_model_weights *,uint32_t,lie_qwen_model_weight_group *,lie_error *);
 uint32_t lie_qwen_model_weights_groups(const lie_qwen_model_weights *);
 const lie_qwen_mtp_weights *lie_qwen_model_weights_mtp(const lie_qwen_model_weights *);
+const lie_qwen_draft_weights *lie_qwen_model_weights_draft(const lie_qwen_model_weights *);
 const lie_qwen_layer_weights *lie_qwen_model_weights_layer(const lie_qwen_model_weights *,uint32_t);
 const lie_qwen_io_weights *lie_qwen_model_weights_io(const lie_qwen_model_weights *);
 const lie_qwen_hc_weights *lie_qwen_model_weights_mixer(const lie_qwen_model_weights *);

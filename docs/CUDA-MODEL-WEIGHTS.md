@@ -8,7 +8,10 @@ It borrows the pinned index, copies model configuration and owns its component
 bindings. Configured one-layer affine4 MTP now binds the complete original MLX
 module by default: two FCs and BF16-to-F32 norms, attention, both inject HCs,
 routed/shared MoE and final non-inject mixer. Missing configured tensors refuse.
-Reduced draft head and numerical MTP forward remain open; vision is separate.
+The exact original default reduced draft head now binds/loads in the same final
+group before MTPW, with separate I64 ID mapping and bounded gather staging.
+Numerical MTP forward remains open; vision is separate.
+[Current default-head contract](CUDA-DRAFT-HEAD.md).
 
 Four focused HOST catalogue/byte/lifetime controls pass with ASan/UBSan/
 LeakSanitizer, and the actual client object compiles. The queue fixture models

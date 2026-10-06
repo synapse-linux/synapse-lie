@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Additive default-draft catalogue/view and pinned device-loan APIs leave existing
+public layouts/group IDs unchanged. The final MTP group now includes reduced
+head plus I64 map before MTPW. `lie_qwen_model_weights_draft` borrows the host
+binding; `lie_cuda_qwen_weights_draft` requires creator/device, pin and whole
+final-group readiness. No executor MTP capability follows from loading.
+[HOST-qualified ownership and remaining CUDA scope](CUDA-DRAFT-HEAD.md).
+
 Independent ABI1 `cuda_rmsnorm.h`/`cuda_mtp_input.h` add borrowed numerical
 stage descriptors without altering existing layouts. Complete MTP input
 validation precedes enqueue; four U32 statuses preserve the guarded order.

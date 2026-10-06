@@ -3,6 +3,7 @@
 #include "lie/cuda_qwen_weights.h"
 #include "lie/cuda_affine4.h"
 #include "lie/qwen_mtp_weights.h"
+#include "lie/qwen_draft_weights.h"
 #include "qwen_model_fixture.h"
 #include <cuda_runtime_api.h>
 #include <assert.h>
@@ -109,8 +110,17 @@ static void mtp_weights(void) {
     for(unsigned group=0;group<5;++group)assert(lie_cuda_qwen_weights_load(w,group,&error)==LIE_OK);
     lie_qwen_model_weight_info info;assert(lie_qwen_model_weights_info(host,&info,&error)==LIE_OK);
     assert(lie_cuda_qwen_weights_snapshot(w,&state,&error)==LIE_OK && state.ready && state.total_groups==5 && state.device_bytes==info.packed_bytes && state.source_bytes==info.payload_bytes);
-    assert(!lie_cuda_qwen_weights_mtp(w));assert(lie_cuda_qwen_weights_pin(w,&error)==LIE_OK);
+    assert(!lie_cuda_qwen_weights_mtp(w) && !lie_cuda_qwen_weights_draft(w));assert(lie_cuda_qwen_weights_pin(w,&error)==LIE_OK);
     const lie_cuda_qwen_mtp_weights *m=lie_cuda_qwen_weights_mtp(w);assert(m && m->layer.router.data && m->mixer.up_tiled.words.data);
+    const lie_cuda_qwen_draft_weights *draft=lie_cuda_qwen_weights_draft(w);
+    const lie_cuda_qwen_global_weights *global=lie_cuda_qwen_weights_global(w);
+    assert(draft && global && draft->head.layout.rows==f.config.vocab && draft->ids.bytes==(size_t)f.config.vocab*8);
+    assert(draft->head.words.data!=global->head.words.data && draft->head.words.bytes==global->head.words.bytes);
+    assert(!memcmp(draft->head.words.data,global->head.words.data,draft->head.words.bytes));
+    assert(!memcmp(draft->head.scales.data,global->head.scales.data,draft->head.scales.bytes));
+    assert(!memcmp(draft->head.biases.data,global->head.biases.data,draft->head.biases.bytes));
+    const unsigned char *idmap=draft->ids.data;
+    for(uint32_t i=0;i<f.config.vocab;++i)for(unsigned b=0;b<8;++b)assert(idmap[(size_t)i*8+b]==(b<4?(unsigned char)(i>>(8*b)):0));
     for(unsigned i=0;i<2;++i) {
         assert(m->fc[i].layout.rows==512 && m->fc[i].layout.columns==512 && m->norms[i].bytes==view.norm_bytes[i]);
         const unsigned char *norm=m->norms[i].data;
@@ -121,6 +131,7 @@ static void mtp_weights(void) {
     assert(lie_cuda_qwen_weights_unload(w,4,&error)==LIE_INVALID && lie_cuda_qwen_weights_close(&w,&error)==LIE_INVALID && w);
     assert(lie_cuda_qwen_weights_unpin(w,&error)==LIE_OK && lie_cuda_qwen_weights_unload(w,4,&error)==LIE_OK);
     assert(lie_cuda_qwen_weights_snapshot(w,&state,&error)==LIE_OK && !state.ready && state.loaded_groups==4);
+    assert(!lie_cuda_qwen_weights_draft(w));
     assert(lie_cuda_qwen_weights_load(w,4,&error)==LIE_OK && lie_cuda_qwen_weights_close(&w,&error)==LIE_OK);reset();
 
     /* Original ordered CUDA queues can hold expansion then the next mixer
@@ -138,23 +149,31 @@ static void mtp_weights(void) {
         w=create(host);failure[kinds[i]]=i==0?2:i==1 || i==2?3:1;
         assert(lie_cuda_qwen_weights_load(w,4,&error)==LIE_BACKEND_FAILED);
         assert(lie_cuda_qwen_weights_snapshot(w,&state,&error)==LIE_OK && state.failed && !state.loaded_groups && !state.source_bytes);
-        assert(!lie_cuda_qwen_weights_mtp(w));memset(failure,0,sizeof(failure));
+        assert(!lie_cuda_qwen_weights_mtp(w) && !lie_cuda_qwen_weights_draft(w));memset(failure,0,sizeof(failure));
         assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK && !w);reset();
     }
     w=create(host);fail_read=reads+3;assert(lie_cuda_qwen_weights_load(w,4,&error)==LIE_BACKEND_FAILED);fail_read=0;
     assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK);reset();
+    /* Both new upload/drain frontiers retain unpublished partial groups. */
+    for(unsigned kind=COPY;kind<=DRAIN;++kind)for(unsigned at=1;at<=2;++at) {
+        w=create(host);failure[kind]=at;assert(lie_cuda_qwen_weights_load(w,4,&error)==LIE_BACKEND_FAILED);
+        assert(lie_cuda_qwen_weights_snapshot(w,&state,&error)==LIE_OK && state.failed && !state.loaded_groups && !state.source_bytes);
+        assert(!lie_cuda_qwen_weights_draft(w));memset(failure,0,sizeof(failure));
+        assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK);reset();
+    }
     w=create(host);assert(lie_cuda_qwen_weights_load(w,4,&error)==LIE_OK);failure[FREE]=calls[FREE]+1;
     assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_BACKEND_FAILED && w);memset(failure,0,sizeof(failure));
     assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK && !w);reset();
 
     lie_cuda_memory *memory=shared_memory();assert(lie_cuda_qwen_weights_create_shared(host,&budgets,memory,&w,&error)==LIE_OK);
     assert(lie_cuda_qwen_weights_load(w,4,&error)==LIE_OK);lie_cuda_memory_status status;
-    assert(lie_cuda_memory_snapshot(memory,&status,&error)==LIE_OK && status.pool.requested_bytes==view.group.packed_bytes);
+    lie_qwen_model_weight_group group;assert(lie_qwen_model_weights_group(host,4,&group,&error)==LIE_OK);
+    assert(lie_cuda_memory_snapshot(memory,&status,&error)==LIE_OK && status.pool.requested_bytes==group.packed_bytes);
     assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK);
     assert(lie_cuda_memory_snapshot(memory,&status,&error)==LIE_OK && !status.pins && !status.pool.allocated_bytes);
     assert(lie_cuda_memory_close(&memory,&error)==LIE_OK);reset();
     lie_qwen_model_weights_close(&host);lie_weight_index_close(&idx);qwen_model_fixture_close(&f);
-    puts("Complete MTP loader: private/shared queue, norms, pins, reload and seven failure/retirement controls PASS (HOST STUB ONLY)");
+    puts("Complete MTP/default-draft loader: private/shared queue, exact bytes/ID map, norms, pins, reload and eleven failure/retirement controls PASS (HOST STUB ONLY)");
 }
 int main(void) {
     qwen_model_fixture f;qwen_model_fixture_create(&f);lie_weight_index *idx=NULL;lie_qwen_model_weights *host=NULL;
