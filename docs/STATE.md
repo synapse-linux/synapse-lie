@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+Read-ahead forecasts now follow only selected unfinished prompt segments.
+Forecasting changes no accepted State, priority counter or ngram history.
+`begin_prefetched` computes the future lookup key after current-piece history
+without publishing that history; original mixed I/O submission order is
+preserved. Bounded cache refusal is harmless. A failure after submission retains
+checked-close retirement. Focused HOST/sanitizer controls verify actual ordering
+and retirement; this latest source still needs SDK/GPU state qualification.
+
 The collective executor now mutates the original State group through ordered
 cache relocation, selected REC banks, CONV windows and the global PLE tail.
 Each active pending decode context must join the next decode cohort. Exact

@@ -98,6 +98,16 @@ lie_status lie_cuda_qwen_collective_prompt_snapshot(lie_cuda_qwen_collective *,l
  * next decode cohort. Tokens and
  * caller windows may be released after return. Cache growth is queue ordered. */
 lie_status lie_cuda_qwen_collective_begin(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_window *,uint32_t,lie_error *);
+/* Original ordering: submit every selected prompt's optional next-piece
+ * read-ahead before gathering the current prompt batch; mixed decode gathers
+ * first, as original. Copies/hashes caller tokens
+ * during this call; no retained future token loan. Bounded cache refusal is
+ * harmless. Geometry refusal before submission preserves the idle owner. */
+lie_status lie_cuda_qwen_collective_begin_prefetched(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_window *,uint32_t,const lie_cuda_qwen_collective_window *,uint32_t,lie_error *);
+/* IDLE or IO/RUNNABLE: original read-ahead metadata for selected unfinished prompt
+ * segments only. Read-only, no I/O submission or scheduling credit consumed.
+ * The client attaches source token IDs before calling prefetch. */
+lie_status lie_cuda_qwen_collective_prompt_forecast(lie_cuda_qwen_collective *,lie_prompt_policy_piece *,uint32_t capacity,uint32_t *count,lie_error *);
 /* Optional read-ahead for the next prompt batch. Hashes use the full current
  * AR window as the forecast accepted history; reads remain keyed and harmless
  * on cancellation. No state mutation or extra gather pool. accepted=0 means

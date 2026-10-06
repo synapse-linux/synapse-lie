@@ -122,6 +122,19 @@ lie_status lie_cuda_qwen_collective_prompt_share(lie_cuda_qwen_collective *p,dou
     TRY(lie_qcol_owner(p,0,e));if(p->phase!=LIE_QCOL_IDLE || !isfinite(share) || share<0)return fail(e,LIE_INVALID,"Invalid collective decode share");
     p->decode_share=share;return LIE_OK;
 }
+lie_status lie_cuda_qwen_collective_prompt_forecast(lie_cuda_qwen_collective *p,lie_prompt_policy_piece *out,uint32_t capacity,uint32_t *count,lie_error *e) {
+    TRY(lie_qcol_owner(p,0,e));if(p->phase!=LIE_QCOL_IDLE && p->phase!=LIE_QCOL_IO && p->phase!=LIE_QCOL_RUNNABLE)return fail(e,LIE_INVALID,"Prompt forecast requires an idle or staged collective");
+    lie_prompt_policy_request requests[16];lie_prompt_policy_piece pieces[16];uint32_t n=0;
+    if(p->c->ple_count && p->phase==LIE_QCOL_IDLE) {
+        TRY(lie_cuda_qwen_collective_prompt_select(p,pieces,16,&n,e));
+        for(uint32_t i=0;i<n;++i)requests[i]=(lie_prompt_policy_request){.slot=pieces[i].slot,.start=pieces[i].start,.length=p->prompt_rows[pieces[i].slot]};
+    } else if(p->c->ple_count)for(uint32_t i=0;i<p->batch[1].count;++i) {
+        lie_qcol_segment s=p->batch[1].segments[i];uint32_t start=p->positions[s.slot];
+        requests[n]=(lie_prompt_policy_request){.slot=s.slot,.start=start,.length=p->prompt_rows[s.slot]};
+        pieces[n++]=(lie_prompt_policy_piece){s.slot,start,s.rows,s.logits};
+    }
+    return lie_prompt_policy_forecast(p->options.prefill_rows,requests,n,pieces,n,out,capacity,count,e);
+}
 lie_status lie_cuda_qwen_collective_decode_select(lie_cuda_qwen_collective *p,uint32_t *out,uint32_t capacity,uint32_t *count,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));if(p->phase!=LIE_QCOL_IDLE || !count || (capacity && !out))return fail(e,LIE_INVALID,"Invalid collective decode selection");
     uint32_t slots[16],n=0;

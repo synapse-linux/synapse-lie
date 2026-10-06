@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Additive `lie_prompt_policy_forecast` and collective `prompt_forecast`/
+`begin_prefetched` preserve ABI2 and layouts. The pure C17 policy forecasts
+selected unfinished prompts at full configured width. IDLE forecast uses core
+selection; staged forecast uses copied segments. The benchmark attaches IDs;
+the core submits read-ahead before current prompt gather (after decode gather
+in mixed passes). Input/forecast geometry refusal preserves IDLE; failure after
+submission poisons the owner until checked close. Future tokens are hashed
+synchronously and never retained. Focused HOST/original metadata/sanitizer
+controls qualify this increment; SDK/model qualification remains pending.
+
 Qwen-collective options ABI2 owns the shared model execution lifecycle:
 plan/create, request admit/make_room/admission_snapshot, copied windows,
 optional prompt prefetch, bounded step/snapshot,

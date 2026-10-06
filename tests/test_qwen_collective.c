@@ -40,6 +40,7 @@ lie_status lie_cuda_memory_live_snapshot(lie_cuda_memory *m,const lie_memory_liv
 }
 static unsigned weight_pins,pipeline_pins,embeds,moes,chains,trees,attentions,heads,convs,wait_io,wait_gpu,fail_model,fail_fill;
 static unsigned moe_rows[128],moe_order[128],mm_count;
+static unsigned read_order,prefetch_order,gather_order,fail_prefetch;
 static void require(lie_status r,const lie_error *e) {
     if(r!=LIE_OK)fprintf(stderr,"Collective fixture: %u: %s\n",r,e?e->message:"");
     assert(r==LIE_OK);
@@ -73,10 +74,11 @@ static struct {void *raw;size_t bytes;unsigned active,cancelled;} reads[2];
 lie_status lie_qwen_ple_pipeline_pin(lie_qwen_ple_pipeline *p,const lie_qwen_model_weights *w,lie_io *io,uint32_t rows,lie_error *e) {(void)p;(void)w;(void)io;(void)rows;(void)e;++pipeline_pins;return LIE_OK;}
 lie_status lie_qwen_ple_pipeline_unpin(lie_qwen_ple_pipeline *p,lie_error *e) {(void)p;(void)e;assert(pipeline_pins);--pipeline_pins;return LIE_OK;}
 lie_status lie_qwen_ple_pipeline_gather(lie_qwen_ple_pipeline *p,uint32_t ordinal,const uint64_t *ids,uint32_t n,lie_qwen_ple_pipeline_ticket *out,uint32_t *yes,lie_error *e) {
+    gather_order=++read_order;
     (void)ordinal;(void)ids;unsigned i=reads[0].active?1:0;assert(!reads[i].active);lie_affine4_layout l;size_t scratch;require(lie_qwen_ple_weights_gather_layout(NULL,n,&l,&scratch,e),e);
     reads[i].raw=calloc(1,l.bytes);assert(reads[i].raw);reads[i].bytes=l.bytes;reads[i].active=1;reads[i].cancelled=0;*out=(lie_qwen_ple_pipeline_ticket){.owner=p,.ordinal=i};*yes=1;return LIE_OK;
 }
-lie_status lie_qwen_ple_pipeline_prefetch(lie_qwen_ple_pipeline *p,uint32_t ordinal,const uint64_t *ids,uint32_t n,uint32_t *yes,lie_error *e) {(void)p;(void)ordinal;(void)e;assert(ids && n);*yes=1;return LIE_OK;}
+lie_status lie_qwen_ple_pipeline_prefetch(lie_qwen_ple_pipeline *p,uint32_t ordinal,const uint64_t *ids,uint32_t n,uint32_t *yes,lie_error *e) {(void)p;(void)ordinal;(void)e;assert(ids && n);prefetch_order=++read_order;if(fail_prefetch)return LIE_BACKEND_FAILED;*yes=1;return LIE_OK;}
 lie_status lie_qwen_ple_pipeline_observe(lie_qwen_ple_pipeline *p,lie_qwen_ple_pipeline_ticket t,lie_qwen_ple_pipeline_result *out,lie_error *e) {
     (void)p;(void)e;assert(reads[t.ordinal].active);*out=(lie_qwen_ple_pipeline_result){0};if(wait_io) {--wait_io;return LIE_OK;}
     *out=(lie_qwen_ple_pipeline_result){.ready=1,.cancelled=reads[t.ordinal].cancelled,.data=reads[t.ordinal].raw,.bytes=reads[t.ordinal].bytes};return LIE_OK;
@@ -163,7 +165,18 @@ static void advance(lie_cuda_qwen_collective *p,lie_cuda_qwen_collective_phase p
     lie_error e={0};unsigned n=0;while(p->phase!=phase) {assert(++n<128);require(lie_cuda_qwen_collective_step(p,&e),&e);}
 }
 static void round_trip(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *w,uint32_t n) {
-    lie_error e={0};require(lie_cuda_qwen_collective_make_room(p,&e),&e);require(lie_cuda_qwen_collective_begin(p,w,n,&e),&e);wait_io=1;
+    lie_error e={0};require(lie_cuda_qwen_collective_make_room(p,&e),&e);
+    if(n==1 && w[0].prefill && w[0].rows==1 && p->prompt_rows[w[0].slot]==64) {
+        unsigned before=read_order;
+        assert(lie_cuda_qwen_collective_begin_prefetched(p,w,n,NULL,0,&e)==LIE_INVALID && p->phase==LIE_QCOL_IDLE && read_order==before);
+        lie_cuda_qwen_collective_window future={w[0].slot,1,1,0,w[0].tokens};
+        require(lie_cuda_qwen_collective_begin_prefetched(p,w,n,&future,1,&e),&e);assert(prefetch_order+1==gather_order);
+    } else require(lie_cuda_qwen_collective_begin(p,w,n,&e),&e);
+    wait_io=1;
+    lie_prompt_policy_piece forecast[16];uint32_t forecast_n=99;
+    require(lie_cuda_qwen_collective_prompt_forecast(p,forecast,16,&forecast_n,&e),&e);
+    if(n==2 && w[0].prefill && w[0].rows==3 && w[1].rows==257)assert(!forecast_n);
+    if(n==1 && w[0].prefill && w[0].rows==1 && p->prompt_rows[w[0].slot]==64)assert(forecast_n==1 && forecast[0].slot==w[0].slot && forecast[0].start==p->positions[w[0].slot]+1 && forecast[0].rows==1);
     if(w[0].prefill) {lie_cuda_qwen_collective_window future=w[0];future.rows=1;uint32_t accepted=0;require(lie_cuda_qwen_collective_prefetch(p,&future,1,&accepted,&e),&e);assert(accepted);}
     require(lie_cuda_qwen_collective_step(p,&e),&e);assert(p->phase==LIE_QCOL_IO);
     wait_gpu=1;advance(p,LIE_QCOL_READY);
@@ -183,6 +196,7 @@ static void round_trip(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collectiv
     }
     require(lie_cuda_qwen_collective_accept(p,&e),&e);advance(p,LIE_QCOL_IDLE);
     position=99;assert(lie_cuda_qwen_collective_logit_position(p,0,0,&position,&e)==LIE_INVALID && position==99);
+    forecast_n=99;require(lie_cuda_qwen_collective_prompt_forecast(p,forecast,16,&forecast_n,&e),&e);
 }
 static uint32_t admit(lie_cuda_qwen_collective *p,uint32_t rows,uint32_t count) {
     lie_error e={0};uint32_t slot=UINT32_MAX,limit=0,accepted=0;
@@ -275,6 +289,19 @@ int main(void) {
     }
     require(lie_cuda_qwen_collective_prompt_select(p,pieces,16,&pieces_n,&e),&e);assert(pieces_n==1 && pieces[0].slot==b && p->passed[b]==8);
     require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&m);o.prefill_rows=512;
+    /* Mixed I/O preserves original decode gather -> prompt read-ahead ->
+     * prompt gather. Failure after decode submission retains checked close. */
+    for(unsigned failure=0;failure<2;++failure) {
+        require(lie_cuda_memory_create(&mem,&m,&e),&e);require(lie_cuda_qwen_collective_create((lie_cuda_qwen_weights *)(uintptr_t)1,m,(lie_io *)(uintptr_t)1,(lie_qwen_ple_pipeline *)(uintptr_t)1,&o,&p,&e),&e);
+        a=admit(p,1,8);lie_cuda_qwen_collective_window warm={a,1,1,1,ids};round_trip(p,&warm,1);b=admit(p,512,8);
+        lie_cuda_qwen_collective_window windows[]={{a,0,1,1,ids},{b,1,256,0,ids}},future={b,1,256,1,ids+256};
+        unsigned before=read_order;fail_prefetch=failure;
+        lie_status status=lie_cuda_qwen_collective_begin_prefetched(p,windows,2,&future,1,&e);
+        assert(prefetch_order==before+2);
+        if(failure)assert(status==LIE_BACKEND_FAILED && p->phase==LIE_QCOL_FAILED && gather_order==before+1);
+        else {require(status,&e);assert(gather_order==before+3);advance(p,LIE_QCOL_READY);require(lie_cuda_qwen_collective_accept(p,&e),&e);advance(p,LIE_QCOL_IDLE);}
+        fail_prefetch=0;require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&m);assert(!weight_pins && !pipeline_pins && !reads[0].active && !reads[1].active);
+    }
     for(unsigned boundary=0;boundary<4;++boundary) {
         require(lie_cuda_memory_create(&mem,&m,&e),&e);require(lie_cuda_qwen_collective_create((lie_cuda_qwen_weights *)(uintptr_t)1,m,(lie_io *)(uintptr_t)1,(lie_qwen_ple_pipeline *)(uintptr_t)1,&o,&p,&e),&e);
         a=admit(p,1,8);lie_cuda_qwen_collective_window warm={a,1,1,1,ids};round_trip(p,&warm,1);b=admit(p,512,8);

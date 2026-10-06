@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Source `a0dd250a` now passes actual CUDA C1 8K/256 with all greedy IDs matching
+the retained original. Raw prefill/decode is 2,315.07/31.05 token/s, improving
+decode 37.73% versus the preceding native observation. One first trial and
+different startup/cache history do not qualify causation or performance parity;
+the original retained rates remain 2,722.83/33.10. Full GPU state/logit comparison,
+stochastic sampling and original synthetic startup/cut remain open.
+[GPU source and exact limits](benchmarks/2026-10-06/collective-sampling-gpu/verification.json).
+
+Current source also restores original selected-prompt read-ahead metadata and
+I/O order in the shared core: mixed decode gather, forecasts, prompt gather.
+Sixteen forecasts match unchanged original `_read_ahead` over inert list/integer
+metadata; focused ownership/sanitizer and report checks pass. This later source
+increment awaits SDK/model qualification. The historical checkpoints follow.
+
 Original prompt/round scheduling now feeds actual collective inference from
 the shared C17 core rather than a fixed benchmark-client loop. Priority,
 starvation, live/idle row bounds, decode-share EWMA and actual prompt-join

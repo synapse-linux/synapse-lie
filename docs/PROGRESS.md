@@ -4,17 +4,51 @@
 **Measured progress during the one-to-one conversion:** integrating original
 request/cache admission improved the observed native rates on .158:
 
-| Metric | Previous native checkpoint | Admission checkpoint | Change |
-| --- | ---: | ---: | ---: |
-| Prefill to first sample | 2,296.66 token/s | 2,312.43 token/s | **+0.69%** |
-| Inter-output decode | 21.18 token/s | 22.54 token/s | **+6.44%** |
+| Metric | Previous native | Admission | Latest measured (`a0dd250a`) | Change from previous native |
+| --- | ---: | ---: | ---: | ---: |
+| Prefill to first sample | 2,296.66 token/s | 2,312.43 token/s | 2,315.07 token/s | **+0.80%** |
+| Inter-output decode | 21.18 token/s | 22.54 token/s | 31.05 token/s | **+46.60%** |
 
 These measurements use **8,192 input tokens, 256 generated tokens and C1** in
 a logical 256K window; **256/256 output IDs match unchanged TensorFold**.
-They compare native checkpoints `7cb4366d` and `872ef87f`, with one first trial
-per checkpoint. Full algorithm/performance parity and repeatability remain
-open; later reset/scheduling/sampling changes are outside these GPU timings.
-[Recorded values and source scope](benchmarks/2026-10-06/collective-admission-gpu/comparison.json).
+They compare native checkpoints `7cb4366d`, `872ef87f` and `a0dd250a`, with one
+first trial per checkpoint. Full algorithm/performance parity and repeatability
+remain open; the later read-ahead change is outside these GPU timings.
+[Recorded values and source scope](benchmarks/2026-10-06/collective-sampling-gpu/comparison.json),
+[observational graph](benchmarks/2026-10-06/collective-sampling-gpu/observations.svg).
+
+## Original selected-prompt read-ahead moved into core — 2026-10-06
+
+The model/platform-neutral C17 policy now forecasts only selected unfinished
+prompts, preserving each prompt's full configured prefill width rather than
+sharing a client-side budget across all queued requests. The benchmark attaches
+IDs to core forecasts. `begin_prefetched` preserves original I/O order: decode
+gather (if present), selected prompt forecasts, current prompt gather. Forecast
+geometry refuses before submission; partial failure retains checked close.
+No numerical kernel, thread, queue, model arithmetic or HTTP dependency changes.
+Sixteen selections, sixteen read-ahead forecasts and six EWMA observations
+match unchanged frozen original bodies over integer/time/list metadata only.
+Focused Debug/sanitizer owner/policy checks and HOST client compilation pass,
+with 25 fabricated report cases. This increment is HOST-qualified and awaits
+its own SDK/model result. [Source/command receipt](benchmarks/2026-10-06/collective-read-ahead/verification.json).
+
+## Original scheduling/reset/sampling path passes CUDA C1 — 2026-10-06
+
+Actual source `a0dd250a` builds seven C17 units while retaining numerical objects
+and matches all **256/256 same-input greedy IDs** from retained unchanged
+TensorFold at 8K. Raw prefill is **2,315.07 token/s**, decode **31.05 token/s**,
+TTFT **3.53855s**. Relative to the preceding admission observation, decode is
+**+37.73%**; relative to the first collective native observation it is **+46.60%**.
+Original retained rates remain 2,722.83/33.10 token/s. These are first trials;
+startup/cache histories differ, so causation, steady performance parity and a
+reactive speedup are unqualified. Temperature-zero output matching does not
+qualify the corrected position-keyed stochastic path or full state/logits.
+SDK/model controller/arm exits are 0, source/binary/model metadata are preserved,
+recorded processes gone, containers removed, original lease released, GPU clients
+absent and reference stopped/configuration unchanged. Standalone report export
+and observational CSV/SVG/PNG graphs succeed. No reference/model restart or
+download occurred. This GPU source predates the following read-ahead alignment.
+[Source-bound GPU/SDK receipt](benchmarks/2026-10-06/collective-sampling-gpu/verification.json).
 
 ## Original absolute sampling positions restored — 2026-10-06
 

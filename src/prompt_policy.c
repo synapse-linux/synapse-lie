@@ -59,6 +59,25 @@ lie_status lie_prompt_policy_select(const lie_prompt_policy_options *o,const lie
     if(selected)memmove(out,pieces,(size_t)selected*sizeof(*out));
     *count=selected;return LIE_OK;
 }
+lie_status lie_prompt_policy_forecast(uint32_t rows,const lie_prompt_policy_request *requests,uint32_t n,const lie_prompt_policy_piece *selected,uint32_t k,lie_prompt_policy_piece *out,uint32_t capacity,uint32_t *count,lie_error *e) {
+    if(!rows || !count || n>LIE_PROMPT_POLICY_MAX || k>LIE_PROMPT_POLICY_MAX || (n && !requests) || (k && !selected) || (capacity && !out))return fail(e,"Invalid prompt forecast dimensions");
+    for(uint32_t i=0;i<n;++i) {
+        if(requests[i].start>requests[i].length)return fail(e,"Invalid prompt forecast position");
+        for(uint32_t j=0;j<i;++j)if(requests[j].slot==requests[i].slot)return fail(e,"Duplicate prompt forecast slot");
+    }
+    lie_prompt_policy_piece future[LIE_PROMPT_POLICY_MAX];uint32_t made=0;
+    for(uint32_t i=0;i<k;++i) {
+        const lie_prompt_policy_piece *s=selected+i;const lie_prompt_policy_request *r=NULL;
+        for(uint32_t j=0;j<i;++j)if(selected[j].slot==s->slot)return fail(e,"Duplicate selected forecast slot");
+        for(uint32_t j=0;j<n;++j)if(requests[j].slot==s->slot)r=requests+j;
+        if(!r || s->start!=r->start || !s->rows || s->rows>r->length-r->start || s->logits!=(s->rows==r->length-r->start))return fail(e,"Selected forecast piece does not match its prompt");
+        uint32_t start=s->start+s->rows,left=r->length-start;if(!left)continue;
+        if(made==capacity)return fail(e,"Prompt forecast destination is too small");
+        uint32_t take=left<rows?left:rows;future[made++]=(lie_prompt_policy_piece){s->slot,start,take,take==left};
+    }
+    if(made)memmove(out,future,(size_t)made*sizeof(*out));
+    *count=made;return LIE_OK;
+}
 lie_status lie_prompt_policy_timed(lie_prompt_policy_timing *t,double seconds,uint32_t rows,lie_error *e) {
     if(!timing_valid(t) || !isfinite(seconds) || seconds<0)return fail(e,"Invalid prompt round duration");
     lie_prompt_policy_timing next=*t;

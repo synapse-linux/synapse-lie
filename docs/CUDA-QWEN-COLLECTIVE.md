@@ -101,6 +101,18 @@ algorithms remain with their separate forks.
 
 ## Execution and ownership
 
+The shared pure C17 forecast policy now translates original `_read_ahead`:
+only selected unfinished prompts, each at full configured width. The client
+attaches IDs and `begin_prefetched` submits forecast I/O before current prompt
+gather, after decode gather in mixed passes. Refusal before submission preserves
+IDLE; failure after submission requires checked close. No numerical kernel,
+thread, queue or HTTP dependency changes. Sixteen unchanged-original forecasts,
+focused owner/order/fault/sanitizer controls and 25 report cases pass. This
+latest increment is HOST-only. Preceding `a0dd250a` SDK/model C1 now passes at
+2,315.07/31.05 token/s and 256/256 matching greedy outputs, with raw single-trial
+scope; stochastic/full-state/performance acceptance remains open.
+[Current receipts and observed progress](PROGRESS.md).
+
 READY logit rows now expose original absolute sampling positions through
 `lie_cuda_qwen_collective_logit_position`: completed prompt length for role1,
 State start+1+row for role0. Both benchmark samplers consume this value before

@@ -65,15 +65,13 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
             windows[wn++]=(lie_cuda_qwen_collective_window){piece.slot,1,piece.rows,piece.logits,ids+piece.start};
         }
         if(!wn) {fputs("Collective has no runnable admitted request\n",stderr);status=3;goto done;}
-        uint64_t round_start=now_ns();COLLECT(lie_cuda_qwen_collective_begin(*owner,windows,wn,&error),"collective begin");
-        lie_cuda_qwen_collective_window future[BENCH_USERS];uint32_t fn=0,budget=o->chunk;
-        for(uint32_t i=0;i<o->users && budget;++i)if(admitted[i] && !done[i] && prompt[i]<n) {
-            uint32_t at=prompt[i];for(uint32_t j=0;j<wn;++j)if(windows[j].slot==slot[i] && windows[j].prefill)at+=windows[j].rows;
-            if(at==n)continue;
-            uint32_t take=n-at;if(take>budget)take=budget;
-            future[fn++]=(lie_cuda_qwen_collective_window){slot[i],1,take,take==n-at,ids+at};budget-=take;
+        lie_cuda_qwen_collective_window future[BENCH_USERS];uint32_t fn=0;
+        COLLECT(lie_cuda_qwen_collective_prompt_forecast(*owner,pieces,BENCH_USERS,&fn,&error),"original prompt read-ahead forecast");
+        for(uint32_t j=0;j<fn;++j) {
+            lie_prompt_policy_piece piece=pieces[j];
+            future[j]=(lie_cuda_qwen_collective_window){piece.slot,1,piece.rows,piece.logits,ids+piece.start};
         }
-        if(fn) {uint32_t accepted;COLLECT(lie_cuda_qwen_collective_prefetch(*owner,future,fn,&accepted,&error),"prompt read-ahead");}
+        uint64_t round_start=now_ns();COLLECT(lie_cuda_qwen_collective_begin_prefetched(*owner,windows,wn,future,fn,&error),"collective begin with original read-ahead");
         for(;;) {
             COLLECT(lie_cuda_qwen_collective_step(*owner,&error),"collective forward");COLLECT(lie_cuda_qwen_collective_snapshot(*owner,&snapshot,&error),"collective progress");
             if(snapshot.phase==LIE_QCOL_READY)break;
@@ -137,6 +135,7 @@ done:
     if(o->resident)fprintf(out,",\"retirement_ns\":%"PRIu64,now_ns()-end);else fprintf(out,",\"load_ns\":%"PRIu64,load_ns);
     fprintf(out,",\"prefill_schedule\":\"original-priority\",\"decode_share\":%.17g",o->decode_share);
     fputs(",\"sampling_position\":\"absolute-state-position\"",out);
+    fputs(",\"prefetch_schedule\":\"original-selected-prompt\"",out);
     fprintf(out,",\"admission\":{\"policy\":\"original-cache-policy\",\"room_bytes\":%"PRIu64",\"reserve_bytes\":%"PRIu64",\"held_bytes\":%"PRIu64",\"peak_held_bytes\":%"PRIu64",\"waits\":%"PRIu64",\"ends\":%"PRIu64",\"free_slots\":%u,\"peak_capacity\":%u}}\n",admission.policy.gate.room_bytes,admission.policy.gate.reserve_bytes,admission.policy.gate.held_bytes,peak_held,admission.policy.gate.waits-initial_admission.policy.gate.waits,admission.policy.gate.ends-initial_admission.policy.gate.ends,admission.policy.free_slots,peak_capacity);
     for(uint32_t i=0;i<o->users;++i) {
         uint64_t first=counts[i]?times[(size_t)i*o->outputs]:0,last=counts[i]?times[(size_t)i*o->outputs+counts[i]-1]:0;

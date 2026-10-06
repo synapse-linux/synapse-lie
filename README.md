@@ -8,10 +8,10 @@ and asynchronous full-window acceptance outside the HTTP/client layer.
 Focused HOST ownership/sanitizer and report checks pass. The actual CUDA
 checkpoint builds on .158 and its C1 8K/256 runs match all 256 greedy output
 IDs from unchanged TensorFold. The one-to-one conversion now also shows
-positive same-input observations after integrating original request/cache
-admission: prompt-to-first-sample throughput moves from
-**2,296.66 to 2,312.43 token/s (+0.69%)**
-and inter-output decode from **21.18 to 22.54 token/s (+6.44%)**. Each result is
+positive same-input observations after restoring original request/cache
+admission, reset ordering and prompt/round selection: prompt-to-first-sample
+throughput moves from **2,296.66 to 2,315.07 token/s (+0.80%)**
+and inter-output decode from **21.18 to 31.05 token/s (+46.60%)**. Each result is
 one first trial; full logit/state/algorithm comparison and matched performance
 acceptance remain open. Retained original rates are 2,722.83/33.10 token/s.
 No concurrency or reactive gain follows from this C1 result.
@@ -24,7 +24,7 @@ benchmark now preserves the original seven additional physical cache rows.
 The incremental SDK build reuses verified numerical objects and compiles six
 C17 units. A subsequent source correction restores original grow-then-reset
 ordering before request publication; focused HOST/sanitizer checks pass, and
-that correction is awaiting GPU qualification. Measurements use 8K input in
+that correction is included in the latest `a0dd250a` C1 output match. Measurements use 8K input in
 a logical 256K window, rather than a 256K prompt.
 
 Current source also moves original prompt/round selection into the shared C17
@@ -32,15 +32,19 @@ core: foreground/shortest priority, stable arrivals, the eight-pass starvation
 guard, live/idle row bounds and decode-share EWMA. The benchmark consumes core
 selections, including actual prompt-join order for decode. Six focused Debug/
 sanitizer CTests and 16 original selections/six timing observations pass;
-this later scheduling increment awaits its own GPU comparison.
+the later scheduling increment is included in that C1 GPU comparison.
 
 Its source checkpoint `56904418` now passes the actual CUDA SDK build with
 seven C17 units and zero numerical recompilations. Current source also fixes
 sampling-position binding: both samplers receive original absolute context
 positions from the core, instead of generated-token ordinals. Focused owner
 Debug/sanitizer checks, HOST client compilation and 24 report cases pass.
-The sampling fix awaits its own SDK/model comparison; greedy GPU results
-above remain bound to their preceding source checkpoints.
+Its SDK/model C1 comparison now passes, with all 256 greedy IDs matching;
+stochastic position-keyed sampling and full state/logits remain unqualified.
+Current source additionally moves selected-only read-ahead forecasts into the
+shared core and preserves original mixed I/O submission order. Sixteen forecasts
+match unchanged original bodies; focused owner/sanitizer/client checks and 25
+report cases pass. This later change awaits its own SDK/model result.
 [Current progress and receipts](docs/PROGRESS.md).
 
 The entries below describe historical component checkpoints.

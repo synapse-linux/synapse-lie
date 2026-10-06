@@ -138,9 +138,11 @@ static lie_status gather(lie_cuda_qwen_collective *p,lie_qcol_batch *b,lie_error
     if(!accepted)return fail(e,LIE_RESOURCE_LIMIT,"Collective PLE read was not admitted");
     b->io_active=1;return LIE_OK;
 }
-lie_status lie_cuda_qwen_collective_begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,lie_error *e) {
+static lie_status prefetch(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_window *,uint32_t,uint32_t *,lie_error *);
+static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,const lie_cuda_qwen_collective_window *future,uint32_t future_count,uint32_t with_prefetch,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));if(p->phase!=LIE_QCOL_IDLE || !windows || !count || count>p->options.slots)return fail(e,LIE_INVALID,"Collective cannot begin these windows");
-    uint32_t used=0,rows[2]={0},ends=0;
+    if(future_count>p->options.slots || (future_count && !future))return fail(e,LIE_INVALID,"Invalid collective forecast windows");
+    uint32_t used=0,rows[2]={0},ends=0,forecast_count=0;
     for(uint32_t i=0;i<count;++i) {const lie_cuda_qwen_collective_window *w=windows+i;
         if(w->slot>=p->options.slots || w->prefill>1 || w->logits>1 || !w->rows || !w->tokens || (used&(1u<<w->slot)) || w->rows>p->options.capacity-p->positions[w->slot] ||
            (!w->prefill && w->rows>p->options.depth+1) || (w->prefill && p->pending_kept[w->slot]))return fail(e,LIE_INVALID,"Invalid collective window or pending State");
@@ -151,11 +153,23 @@ lie_status lie_cuda_qwen_collective_begin(lie_cuda_qwen_collective *p,const lie_
             w->logits!=(w->rows==p->prompt_rows[w->slot]-p->positions[w->slot]))))
             return fail(e,LIE_INVALID,"Collective window does not match an admitted request");
         used|=1u<<w->slot;rows[w->prefill]+=w->rows;ends+=w->prefill && w->logits;
+        forecast_count+=p->c->ple_count && w->prefill && !w->logits;
         for(uint32_t j=0;j<w->rows;++j)if(w->tokens[j]<0 || (uint32_t)w->tokens[j]>=p->c->vocab)return fail(e,LIE_INVALID,"Collective token is outside vocabulary");
     }
     if(rows[1]>p->options.prefill_rows || rows[0]>p->view.layout->gdn.core.max_rows || ends>16)return fail(e,LIE_RESOURCE_LIMIT,"Collective row capacity exceeded");
     if(ends>UINT64_MAX-p->next_join_id)return fail(e,LIE_RESOURCE_LIMIT,"Collective join order exhausted");
     for(uint32_t i=0;i<p->options.slots;++i)if(p->pending_kept[i] && !(used&(1u<<i)))return fail(e,LIE_RESOURCE_LIMIT,"Every pending stream must join the collective");
+    if(with_prefetch && future_count!=forecast_count)return fail(e,LIE_INVALID,"Every selected unfinished prompt requires its forecast");
+    uint32_t future_used=0;
+    for(uint32_t i=0;i<future_count;++i) {
+        const lie_cuda_qwen_collective_window *f=future+i,*w=NULL;
+        for(uint32_t j=0;j<count;++j)if(windows[j].slot==f->slot)w=windows+j;
+        if(!w || !w->prefill || w->logits || f->prefill!=1 || !f->tokens || (future_used&(1u<<f->slot)))return fail(e,LIE_INVALID,"Forecast does not follow a selected unfinished prompt");
+        uint32_t left=p->prompt_rows[w->slot]-p->positions[w->slot]-w->rows,take=left<p->options.prefill_rows?left:p->options.prefill_rows;
+        if(f->rows!=take || f->logits!=(take==left))return fail(e,LIE_INVALID,"Forecast does not preserve original next-piece width");
+        for(uint32_t j=0;j<f->rows;++j)if(f->tokens[j]<0 || (uint32_t)f->tokens[j]>=p->c->vocab)return fail(e,LIE_INVALID,"Forecast token is outside vocabulary");
+        future_used|=1u<<f->slot;
+    }
     /* Everything below can submit ordered copies: uncertain failure poisons. */
     p->phase=LIE_QCOL_FAILED;
     if(rows[1])for(uint32_t i=0;i<p->options.slots;++i) {
@@ -172,12 +186,18 @@ lie_status lie_cuda_qwen_collective_begin(lie_cuda_qwen_collective *p,const lie_
         memcpy((int32_t *)b->b.tensors[LIE_QWB_IDS_HOST].data+b->rows,w->tokens,(size_t)w->rows*4);b->rows+=w->rows;
         if(w->prefill && w->logits)b->ends[b->ends_count++]=b->rows-1;
     }
-    for(unsigned r=0;r<2;++r)TRY(gather(p,p->batch+r,e));
+    TRY(gather(p,p->batch,e));
+    for(uint32_t i=0;i<future_count;++i) {uint32_t accepted;TRY(prefetch(p,future+i,1,&accepted,e));}
+    TRY(gather(p,p->batch+1,e));
     TRY(lie_qcol_tables(p,e));p->phase=LIE_QCOL_IO;return LIE_OK;
 }
-lie_status lie_cuda_qwen_collective_prefetch(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,uint32_t *accepted,lie_error *e) {
-    TRY(lie_qcol_owner(p,0,e));
-    if(!accepted || !windows || !count || count>p->options.slots || (p->phase!=LIE_QCOL_IO && p->phase!=LIE_QCOL_RUNNABLE))return fail(e,LIE_INVALID,"Invalid collective prompt read-ahead");
+lie_status lie_cuda_qwen_collective_begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,lie_error *e) {
+    return begin(p,windows,count,NULL,0,0,e);
+}
+lie_status lie_cuda_qwen_collective_begin_prefetched(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,const lie_cuda_qwen_collective_window *future,uint32_t future_count,lie_error *e) {
+    return begin(p,windows,count,future,future_count,1,e);
+}
+static lie_status prefetch(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,uint32_t *accepted,lie_error *e) {
     *accepted=0;if(!p->c->ple_count)return LIE_OK;
     const lie_qwen_ngram *ng=lie_qwen_ple_weights_ngram(lie_qwen_model_weights_ple(p->host,0));lie_qwen_ngram_info ni;TRY(lie_qwen_ngram_get_info(ng,&ni,e));
     uint32_t rows=0,used=0;
@@ -189,6 +209,11 @@ lie_status lie_cuda_qwen_collective_prefetch(lie_cuda_qwen_collective *p,const l
         TRY(lie_qwen_ngram_ids(ng,history,w->tokens,w->rows,p->ngram_ids+(uint64_t)rows*ni.heads,(size_t)w->rows*ni.heads,e));rows+=w->rows;
     }
     return lie_qwen_ple_pipeline_prefetch(p->pipeline,0,p->ngram_ids,rows*ni.heads,accepted,e);
+}
+lie_status lie_cuda_qwen_collective_prefetch(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,uint32_t *accepted,lie_error *e) {
+    TRY(lie_qcol_owner(p,0,e));
+    if(!accepted || !windows || !count || count>p->options.slots || (p->phase!=LIE_QCOL_IO && p->phase!=LIE_QCOL_RUNNABLE))return fail(e,LIE_INVALID,"Invalid collective prompt read-ahead");
+    return prefetch(p,windows,count,accepted,e);
 }
 static lie_status stage(lie_cuda_qwen_collective *p,lie_qcol_batch *b,uint32_t *ready,lie_error *e) {
     *ready=0;if(!b->rows || b->staged) {*ready=1;return LIE_OK;}

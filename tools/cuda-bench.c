@@ -391,6 +391,7 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     if(o->original_gdn==2)fprintf(out,",\"collective_slots\":%u,\"collective_device_bytes\":%"PRIu64",\"collective_pinned_bytes\":%"PRIu64",\"collective_metadata_bytes\":%"PRIu64,p.collective.slots,p.collective_sizes.device_bytes,p.collective_sizes.pinned_bytes,p.collective_sizes.metadata_bytes);
     if(o->original_gdn==2)fprintf(out,",\"prefill_schedule\":\"original-priority\",\"decode_share\":%.17g",o->decode_share);
     if(o->original_gdn==2)fputs(",\"sampling_position\":\"absolute-state-position\"",out);
+    if(o->original_gdn==2)fputs(",\"prefetch_schedule\":\"original-selected-prompt\"",out);
 #endif
     fprintf(out,",\"cache_policy\":\"%s\",\"cache_initial_positions\":%u,\"cache_growth_positions\":%u,\"cache_admission_extra_positions\":%u",o->original_gdn?"native-dynamic":"fixed",o->original_gdn && p.cache_capacity>256?256:p.cache_capacity,o->original_gdn?8192:0,o->original_gdn?8:0);
     fprintf(out,",\"memory_policy\":\"%s\",\"compute_queue\":\"%s\",\"memory_metadata_bytes\":%"PRIu64,o->original_gdn?"shared-native-pool":"private-arenas",o->original_gdn?"shared-ordered":"private-per-session",p.memory_metadata);

@@ -27,6 +27,10 @@ typedef struct {uint32_t slot,start,rows,logits;} lie_prompt_policy_piece;
  * Refusal preserves destinations, including *count and timing observations. */
 lie_status lie_prompt_policy_limit(const lie_prompt_policy_options *,const lie_prompt_policy_timing *,uint32_t live,uint32_t *,lie_error *);
 lie_status lie_prompt_policy_select(const lie_prompt_policy_options *,const lie_prompt_policy_timing *,uint32_t live,const lie_prompt_policy_request *,uint32_t,lie_prompt_policy_piece *,uint32_t capacity,uint32_t *count,lie_error *);
+/* Original _read_ahead: only selected unfinished prompts, each with its full
+ * configured row width. This forecasts metadata, without submitting I/O or
+ * consuming scheduling credits. Caller omits prompts without ngram history. */
+lie_status lie_prompt_policy_forecast(uint32_t rows,const lie_prompt_policy_request *,uint32_t requests,const lie_prompt_policy_piece *,uint32_t selected,lie_prompt_policy_piece *,uint32_t capacity,uint32_t *count,lie_error *);
 lie_status lie_prompt_policy_timed(lie_prompt_policy_timing *,double seconds,uint32_t prompt_rows,lie_error *);
 #ifdef __cplusplus
 }

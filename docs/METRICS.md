@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Current collective plan/run records add
+`prefetch_schedule=original-selected-prompt`; reports reject plan/run and
+resident-trial drift. Forecasting is selected-only and uses full configured
+width. This identity and HOST fixtures do not qualify I/O overlap or speedup.
+Actual preceding `a0dd250a` C1 observation is 2,315.07/31.05 token/s at8K/256,
+with all IDs matching. Observational exports preserve single-trial/source
+limits; stochastic sampling and full performance parity remain open.
+[GPU observations](benchmarks/2026-10-06/collective-sampling-gpu/comparison.json).
+
 Collective bench records identify `gdn_flow=collective` and, for resident runs,
 `state_policy=shared-original-slots`. Group DEVICE/pinned/metadata budgets are
 charged once; per-request sampler/client storage is additional. Planned bytes

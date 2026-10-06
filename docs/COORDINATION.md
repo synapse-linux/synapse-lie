@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Sampling/scheduling C1 closure and read-ahead HOST increment — 2026-10-06
+
+Source `a0dd250a` SDK and model arms completed0 on dedicated .158 under separate
+fresh original lease admissions. Independent collection confirms supervisors
+1499059 (SDK) and1499762 (model) and recorded children retired, own containers
+removed, original lease66306/35395086 free and GPU clients absent. Controller
+postflight retains source/binary/model metadata and stopped reference/config.
+No model download/conversion, reference restart, installation or tuning occurred.
+[GPU/SDK receipt](benchmarks/2026-10-06/collective-sampling-gpu/verification.json).
+
+The later selected-prompt forecast/I/O-order increment and checks are local
+HOST-only. No own remote job/build/lease/waiter/reservation or standing admission
+remains; the next .158 SDK/model plan needs fresh original lease/global/reference/
+host/memory/thermal checks. .157/.161/DS4 remain unused. Peer root reports its
+separate .161 r34 device-free build window; those reports are unobserved here.
+
 ## Prompt SDK closure and sampling HOST increment — 2026-10-06
 
 The owned .158 scheduling SDK job at `56904418` completed with controller,

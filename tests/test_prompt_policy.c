@@ -24,10 +24,13 @@ int main(int argc,char **argv) {
         if(c==6)requests[2].passed=11;
         uint32_t count=99;assert(lie_prompt_policy_limit(&o,&t,live,&limit,&e)==LIE_OK);
         assert(lie_prompt_policy_select(&o,&t,live,requests,n,pieces,16,&count,&e)==LIE_OK);
+        lie_prompt_policy_piece forecast[16];uint32_t forecast_n=99;
+        assert(lie_prompt_policy_forecast(o.rows,requests,n,pieces,count,forecast,16,&forecast_n,&e)==LIE_OK);
         if(dump) {
             printf("{\"case\":%u,\"options\":{\"rows\":%u,\"live_rows\":%u,\"minimum\":%u,\"ends\":%u,\"guard\":%u,\"share\":%.17g},\"timing\":{\"round_seconds\":%.17g,\"row_seconds\":%.17g,\"has_round\":%u,\"has_row\":%u},\"live\":%u,\"limit\":%u,\"requests\":[",c,o.rows,o.live_rows,o.minimum,o.ends,o.guard,o.share,t.round_seconds,t.row_seconds,t.has_round,t.has_row,live,limit);
             for(uint32_t i=0;i<n;++i) {lie_prompt_policy_request r=requests[i];printf("%s{\"slot\":%u,\"start\":%u,\"length\":%u,\"next_stop\":%u,\"background\":%u,\"arrival\":%"PRIu64",\"passed\":%"PRIu64"}",i?",":"",r.slot,r.start,r.length,r.next_stop,r.background,r.arrival,r.passed);}
-            fputs("],\"pieces\":[",stdout);for(uint32_t i=0;i<count;++i) {lie_prompt_policy_piece p=pieces[i];printf("%s[%u,%u,%u,%u]",i?",":"",p.slot,p.start,p.rows,p.logits);}puts("]}");
+            fputs("],\"pieces\":[",stdout);for(uint32_t i=0;i<count;++i) {lie_prompt_policy_piece p=pieces[i];printf("%s[%u,%u,%u,%u]",i?",":"",p.slot,p.start,p.rows,p.logits);}
+            fputs("],\"forecast\":[",stdout);for(uint32_t i=0;i<forecast_n;++i) {lie_prompt_policy_piece p=forecast[i];printf("%s[%u,%u,%u,%u]",i?",":"",p.slot,p.start,p.rows,p.logits);}puts("]}");
         }
     }
     o=(lie_prompt_policy_options){4096,2048,128,16,8,0};t=(lie_prompt_policy_timing){0};
@@ -37,6 +40,17 @@ int main(int argc,char **argv) {
     assert(lie_prompt_policy_select(&o,&t,0,requests,1,pieces,0,&count,&e)==LIE_INVALID && count==77 && !memcmp(pieces,&untouched,sizeof(untouched)));
     requests[0].start=3;assert(lie_prompt_policy_select(&o,&t,0,requests,1,pieces,16,&count,&e)==LIE_INVALID && count==77);
     o.share=NAN;limit=66;assert(lie_prompt_policy_limit(&o,&t,1,&limit,&e)==LIE_INVALID && limit==66);
+    requests[0]=(lie_prompt_policy_request){.slot=4,.length=8192};requests[1]=(lie_prompt_policy_request){.slot=3,.length=8192};
+    lie_prompt_policy_piece selected={4,0,8192,1};count=77;pieces[0]=untouched;
+    assert(lie_prompt_policy_forecast(2048,requests,2,&selected,1,pieces,16,&count,&e)==LIE_OK && !count);
+    /* An unselected queued prompt gets no read-ahead after its peer ends. */
+    selected=(lie_prompt_policy_piece){4,0,18,0};count=77;
+    assert(lie_prompt_policy_forecast(4096,requests,2,&selected,1,pieces,16,&count,&e)==LIE_OK && count==1 && pieces[0].slot==4 && pieces[0].start==18 && pieces[0].rows==4096);
+    /* Read-ahead keeps full workspace width despite a live/share-limited pass. */
+    count=77;pieces[0]=untouched;
+    assert(lie_prompt_policy_forecast(4096,requests,2,&selected,1,pieces,0,&count,&e)==LIE_INVALID && count==77 && !memcmp(pieces,&untouched,sizeof(untouched)));
+    selected.slot=99;assert(lie_prompt_policy_forecast(4096,requests,2,&selected,1,pieces,16,&count,&e)==LIE_INVALID && count==77 && !memcmp(pieces,&untouched,sizeof(untouched)));
+    selected=(lie_prompt_policy_piece){4,0,UINT32_MAX,0};assert(lie_prompt_policy_forecast(4096,requests,2,&selected,1,pieces,16,&count,&e)==LIE_INVALID && count==77);
     static const double seconds[]={0.2,0.4,0.1,0.3,0.8,0.15};static const uint32_t rows[]={0,0,128,128,256,0};
     for(uint32_t i=0;i<6;++i) {
         assert(lie_prompt_policy_timed(&t,seconds[i],rows[i],&e)==LIE_OK);

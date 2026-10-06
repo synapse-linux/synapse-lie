@@ -1,5 +1,14 @@
 # Provenance and dependency boundaries
 
+The first-party MIT shared C17 forecast policy translates unchanged original
+MultiDecoder `_read_ahead` selection/width. Collective `begin_prefetched` retains
+original decode-gather/forecast/prompt-gather order. Frozen original source and
+MIT notice remain intact; HOST oracles execute integer/list metadata only.
+Existing numerical CUDA and read-ahead worker implementations are unchanged.
+This latest forecast increment is HOST-qualified. Preceding `a0dd250a` builds
+on CUDA and matches all 256 original greedy outputs; seeded stochastic,
+full state/logits and performance parity remain open.
+
 The first-party MIT collective sampling-position binding translates frozen
 TensorFold `cuda/sampling.py` and MultiDecoder `_joined`/`round`: absolute prompt
 length or State position+1+verify row. Core metadata owns the mapping; clients
