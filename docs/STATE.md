@@ -21,6 +21,18 @@ cycle creation failures per configuration. Fresh GPU/model evidence, original
 physical banks/shared buffers and global memory policy remain.
 [Scope](CACHE-STORAGE.md#dynamic-session-and-whole-request-admission).
 
+A fresh selected-path SDK now passes58 ARM64 HOST controls and compiles13
+C17 units, including state/cycle/session/execution, without recompiling any
+numerical CUDA member. The actual128K GPU diagnostic matches2090 fields and256
+outputs, independently verifying4436 binary files. Both actual caches grow to
+139264 rows; original also owns the dormant MTP head cache, so its13 groups
+account187MiB more than C12 groups. Original255/native256 room checks expose
+an extra native first-decode check. The model algorithm gate retains125;
+physical ownership/control correction and broader GPU state/fault coverage
+remain pending.
+[SDK receipt](benchmarks/2026-10-06/read-ahead/qwen-dynamic-sdk-qualified.json).
+[Actual diagnostic differences](benchmarks/2026-10-06/read-ahead/qwen-dynamic-model-diagnostic.json).
+
 The additive ordered cache owner publishes capacity/version after all groups
 are submitted in backend queue order. Old buffers retire after preceding
 readers without an intervening device wait. Holds prevent relocation; failure

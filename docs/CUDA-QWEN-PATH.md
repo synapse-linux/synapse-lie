@@ -6,11 +6,18 @@ graph through its pending cycle and shared read-ahead session/execution.
 Whole-prompt admission runs once at first credited dispatch, inside generation
 timing, then each AR round checks room; prompt pieces do not grow separately.
 All45 focused HOST executions and three unchanged-original Python control
-comparisons pass. No fresh ARM64/SM121 build or GPU model witness qualifies
-these changed sources yet. All SDK/model results below retain their fixed-
-cache source identity. Next is fresh leased SDK/operator/model verification;
+comparisons pass. A fresh source-bound SDK now passes58 ARM64 HOST controls,
+compiles13 C17 units and links the bench, with all numerical CUDA members
+retained unchanged. A distinct fresh128K GPU diagnostic matches all2090 fields
+and256 outputs, independently verifying4436 binary files; its cache accounting
+gate fails125. Original AR owns13 cache groups including the dormant MTP head
+against C12, and makes255 room checks against C256. The preceding SDK/model
+results below retain their fixed-cache source identity. Next is correction of
+these actual ownership/control differences and fresh qualification;
 global memory policy, shared buffers/banks/transfers/batching and timing remain.
 [Exact new scope](CACHE-STORAGE.md#dynamic-session-and-whole-request-admission).
+[New SDK receipt](benchmarks/2026-10-06/read-ahead/qwen-dynamic-sdk-qualified.json).
+[Diagnostic matches and retained failure](benchmarks/2026-10-06/read-ahead/qwen-dynamic-model-diagnostic.json).
 
 The current C17 original-profile graph additionally selects the actual-cache
 prefill entry and passes27 focused HOST executions,78 graph cases and28

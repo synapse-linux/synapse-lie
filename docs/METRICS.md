@@ -25,6 +25,21 @@ per configuration are qualification counts. New uninstrumented GPU PP/TG and
 reactive speedup remain unmeasured.
 [Admission contract](CACHE-STORAGE.md#dynamic-session-and-whole-request-admission).
 
+The new source-bound SDK's58 ARM64 HOST controls,13 compiled C17 units and90
+bound artifacts are qualification counts. Its arms expose no GPU or model.
+The completed128K actual-model diagnostic records actual cache capacity/accounting
+separately from pool allocated/reserved bytes and checks DEVICE capacity copies.
+It records native2353004544/original2549088256 accounted bytes at139264 rows:
+original owns13 groups including its dormant MTP head, C owns12. Native256/
+original255 admission calls differ; the algorithm gate retains125. Installed
+original allocator settings confirm the observed default native profile.
+Selected2090 fields/256 outputs match with4436 binary files independently
+verified; this does not validate the omitted physical cache group.
+No process-wide residency or throughput equality follows from those records;
+diagnostic readbacks/waits/CUPTI remain excluded from PP/TG/reactive timing.
+[SDK receipt](benchmarks/2026-10-06/read-ahead/qwen-dynamic-sdk-qualified.json).
+[Diagnostic matches and failed resource gate](benchmarks/2026-10-06/read-ahead/qwen-dynamic-model-diagnostic.json).
+
 Ordered cache snapshots count payload ownership at submission. Retired buffers
 may still be physically held by the backend queue/pool; live/observed-peak
 payload counts are not device-resident bytes or memory-fit evidence. READY is

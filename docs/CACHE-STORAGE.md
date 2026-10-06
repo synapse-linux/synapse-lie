@@ -1,6 +1,46 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Reactive cache byte-storage ownership
 
+## Selected dynamic SDK and fresh GPU witness
+
+The dynamic original-profile cycle/session/execution/bench now has an actual
+source-bound ARM64/SM121 SDK at production checkpoint65996ae7. The584-file
+manifest isb1c75e441dc9cdafaf9d8f1f80c37acdb20825ef42e752867e053906b15a554f.
+Twenty-nine Release and29 ASan/UBSan/LSan controls pass;13 C17 units compile
+and the bench links. All numerical CUDA members are retained, with79 identical
+archives, nine changed C17 archives, one new cache pool and90 bound artifacts.
+SDK arms expose no GPU and run no model. Supervisor/container retirement,
+source/artifact/reference STOP/configuration/free-GPU postflight and lease
+closure pass. [SDK receipt](benchmarks/2026-10-06/read-ahead/qwen-dynamic-sdk-qualified.json)
+190cdf02fb3a368d1ada2b4f5345fc264ce448f6aa2109a60ca7605792ef55b3.
+
+A distinct fresh GPU comparison at prompt131072/output256 completes in
+native-qwen-dynamic-model-r2. Original R1 observer compilation1/controller125
+is preserved; its diagnostic header dependency is corrected without changing
+the engine. All five R2 arms pass0, but its cache-accounting gate retains125.
+All2090 numerical fields/256 logits/samples/outputs and final pending state
+match; independent read-only verification rehashes4436 actual binary files,
+source/artifact bytes and all process/container retirement. The24 sampled
+numerical launch traces and19200 prompt dispatch records agree.
+
+Both caches grow once from256 to139264 rows. Native accounting is2353004544
+bytes for12 groups; original is2549088256 for13, including the dormant MTP
+head even with drafting off. The187MiB extra original group is physically
+owned; changing a reported number cannot close this difference. Native makes
+256 room checks; original255, because the source joins completed prefill and
+first decode in one round after its earlier room check. The HOST oracle never
+executed this round/_fill placement. Installed original Torch allocator
+settings now confirm the observed default native profile. Whole global
+allocator/MemoryGate equivalence remains open.
+
+The [diagnostic receipt](benchmarks/2026-10-06/read-ahead/qwen-dynamic-model-diagnostic.json)
+preserves controller125 and the complete selected numerical match separately.
+Both supervisors are absent, owned containers removed, launchers reaped and
+leases closed. No full model/algorithm/performance acceptance follows.
+Next: correct head-cache ownership and first-decode check placement; shared
+buffers/physical banks/transfers/global memory policy/converged batching and
+uninstrumented timing remain open.
+
 ## Dynamic session and whole-request admission
 
 The original-profile bench now selects additive dynamic pending-cycle,
@@ -44,7 +84,8 @@ or inference. Final raw records: `evidence/dynamic-session-host-r4` and
 The [receipt](benchmarks/2026-10-06/read-ahead/dynamic-session-admission-host-qualified.json)
 binds135 source/reference files,219 artifacts,23 final records and33 preparation
 files. It qualifies actual bench source selection and HOST ownership only.
-Fresh leased ARM64/SM121 SDK/operator/model verification is next. The preceding
+The later source-bound SDK above passes; its new GPU diagnostic preserves
+the cache-accounting/control failure described above. The preceding
 128K model executable remains fixed-cache and cannot qualify these new sources.
 Physical buffers/banks/transfers/global memory policy/converged batching and
 matched PP/TG remain before full algorithm/performance parity.

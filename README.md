@@ -10,11 +10,19 @@ pieces do not grow separately. No inference worker is added.
 All45 focused Debug/Release/ASan/UBSan/LSan HOST executions and three unchanged
 original Python control comparisons pass, including41 dynamic-cycle creation
 failure boundaries per configuration. These are byte/metadata/lifetime
-fixtures. A fresh ARM64/SM121 build and GPU model comparison of this new
-integration remain next. The preceding 128K numerical witness retains its
-fixed-cache source identity. Global memory gate/eviction, shared buffers,
+fixtures. A fresh source-bound `.158` SDK now passes58 ARM64 HOST controls,
+compiles13 C17 units and links the bench, preserving all numerical CUDA members.
+A fresh128K GPU comparison completes both model arms0 and matches all2090
+fields and256 logits/samples/outputs, independently verifying4436 binary files.
+Its algorithm gate fails125: original AR still owns13 cache groups including
+the dormant MTP head, while C owns12, and C adds a first-decode room check.
+These differences remain open; the numerical match does not establish whole
+algorithm or performance parity. The preceding fixed-cache witness retains
+its source identity. Global memory gate/eviction, shared buffers,
 physical banks/transfers/batching and matched performance remain open.
 [Dynamic admission scope and receipt](docs/CACHE-STORAGE.md#dynamic-session-and-whole-request-admission).
+[Current SDK receipt](docs/benchmarks/2026-10-06/read-ahead/qwen-dynamic-sdk-qualified.json).
+[Diagnostic matches and retained failure](docs/benchmarks/2026-10-06/read-ahead/qwen-dynamic-model-diagnostic.json).
 
 The shared C17 cache owner now supports same-queue deferred retirement without
 per-group fences or polls. Six HOST tests,108 retained original comparisons

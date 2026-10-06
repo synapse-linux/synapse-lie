@@ -1,5 +1,23 @@
 # Provenance and dependency boundaries
 
+The selected dynamic cache/session/admission SDK passes58 ARM64 HOST controls
+and compiles13 first-party MIT C17 units with frozen SDK flags. Nine C17
+archives change and the new MIT cache-pool archive is added; all numerical
+CUDA members and79 whole archives stay SHA-identical. Existing upstream pins,
+imports, licenses and notices are retained. New read-only diagnostic observers
+check actual cache extents, whole-request/round control and installed original
+allocator settings without modifying original arithmetic. Missing trace-header
+failure is preserved and corrected by bundling the unchanged diagnostic header.
+Fresh128K GPU diagnostics match2090 fields/256 outputs with4436 binary files
+independently verified. Actual controller125 preserves13 original/12 native
+cache groups and255 original/256 native room checks. Original State allocates
+its MTP head cache whenever weights contain that head, even when AR drafting
+is off; original round/_fill placement skips the extra native first-decode
+check. Original sources/settings remain unchanged. Full allocator/memory-
+policy/buffer/bank/transfer/batch/performance acceptance remains open. No production Python/Torch
+dependency is added. [Source-bound SDK receipt](../docs/benchmarks/2026-10-06/read-ahead/qwen-dynamic-sdk-qualified.json).
+[Actual diagnostic and retained failure](../docs/benchmarks/2026-10-06/read-ahead/qwen-dynamic-model-diagnostic.json).
+
 The shared C17 whole-request admission capability and dynamic pending-cycle/
 session/execution/bench integration are first-party MIT. The new HOST oracle
 executes unchanged recipe-patched TensorFold17c73e18 admit/_slot_for/_grow/

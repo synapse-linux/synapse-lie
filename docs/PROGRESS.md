@@ -1,5 +1,65 @@
 # Isolated OpenAI reactive API increment
 
+## Dynamic SDK and 128K numerical matches verified; cache parity fails — 2026-10-06
+
+Dedicated `.158` `native-qwen-dynamic-build-r1`/capsule90ade6bacb47f5c1
+completes0 under fresh original-device EX|NB admission. The584-file compiled
+source manifest isb1c75e441dc9cdafaf9d8f1f80c37acdb20825ef42e752867e053906b15a554f,
+bound to production checkpoint65996ae7. Twenty-nine Release and29
+ASan/UBSan/LSan ARM64 HOST tests pass. Thirteen current C17 units compile and
+the actual bench links; nine archives change, one cache-pool archive is added,
+79 archives stay identical and90 candidate artifacts are bound. All numerical
+CUDA members are retained unchanged; no GPU device/model is exposed by the SDK.
+
+The [SDK receipt](benchmarks/2026-10-06/read-ahead/qwen-dynamic-sdk-qualified.json),
+SHA190cdf02fb3a368d1ada2b4f5345fc264ce448f6aa2109a60ca7605792ef55b3,
+binds23 raw records. Actual result SHA9640025aa341ce62ceba305dd6fb60317f811e8698e62b2e7f3ed6bec397a183.
+Supervisor906679/start95732963 is absent, all owned containers are removed,
+launcher0 is reaped and the original lease closes. Source/artifact/reference
+STOP/configuration/free-GPU postflight passes. This is SDK/HOST qualification,
+not original-weight inference or performance acceptance.
+
+Distinct model attempt `native-qwen-dynamic-model-r1`/capsuled161ef527b5bc7d4
+retains observer-build1/controller125: the trace source lacked its diagnostic
+cuda_attn_multi_diag.h in the capsule. No model/GPU arm ran. Supervisor1016703
+is absent, launcher125 reaped, container removed and postflight/lease closure
+pass; seven raw files preserve the failure. R2/capsule76d817a8103313eb adds
+the unchanged diagnostic header and binds the actual R1 failure. Engine SDK,
+numerical sources and flags stay identical. New fresh admission starts
+supervisor1017700/start95871379: observer-build, trace-control, runtime-control,
+native and unchanged-original model arms all complete0. Its actual controller
+retains125 with `Actual dynamic cache extent/accounting differs`.
+
+The case remains C1/prompt131072/output256/logical262144/chunk2048/KV8/IO16/
+MTP off. Diagnostics now check actual139264-row HOST/DEVICE cache extents,
+whole-request/round room checks and accounting in addition to all2090 fields,
+256 logits/samples/outputs and original launch ordering. The unchanged original
+request and installed allocator settings are observed separately. Its final
+comparison exposes two real differences. Both caches grow once to139264 rows,
+but original State owns13 groups including the dormant MTP head even in AR;
+native owns12. Accounting is2549088256 versus2353004544 bytes, a187MiB physical
+group difference. Native makes256 room checks against original255: original
+round joins completed prefill and first decode without another room check.
+The earlier HOST oracle qualified selected method bodies but never original
+round/_fill placement, so it did not catch that redundant native check.
+
+All2090 complete fields/2,829,270,416 bytes,256 logits/samples/output IDs and
+final pending state match. All19200 prompt records and24 sampled six-stage
+decode traces agree. The [diagnostic receipt](benchmarks/2026-10-06/read-ahead/qwen-dynamic-model-diagnostic.json),
+SHAaaddba843627eb443857e1e5398263ac222d5de5f0025228a492e48be7ded953,
+preserves actual result125/SHA8ee54c2311f77b678a732cea3070c5e7431dcc70d49873165dd2569c4da9b771.
+Read-only `native-qwen-dynamic-verify-r1`/capsule0aa8c6e83375a6cd completes0:
+4436 actual binary files,48 metadata files, complete source/artifact bindings
+and all model process/container retirement are verified. Verification SHA
+fe07e71c190999ab6cdb9dc6dbe350804ef666256f8b318b2ac787626351e125.
+Installed Torch settings confirm the observed default native allocator.
+Both supervisors are absent, all five owned model containers removed,
+launchers125/0 reaped and original leases closed. Instrumented timing remains
+unusable. Next: correct physical head-cache ownership and first-decode room
+check placement, then refresh source-bound qualification. No `.157/.161/DS4/MTP/vision` action
+or publication occurs. Full memory gate/eviction/shared buffers/physical banks/
+transfers/converged batching and matched PP/TG remain open.
+
 ## Dynamic session and whole-request admission HOST checkpoint — 2026-10-06
 
 The original-profile C17 bench now selects the dynamic pending-cycle/state,

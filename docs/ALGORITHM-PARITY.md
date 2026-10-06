@@ -8,7 +8,15 @@ credited dispatch, inside generation timing; AR decode checks position+8 before
 rounds, both clipped to the physical limit. All45 focused HOST executions and
 three unchanged-original Python control comparisons pass. The extra LIE
 capacity guard remains in the first table upload. Fresh source-bound
-ARM64/SM121 SDK and GPU model verification of this selection remain next.
+ARM64/SM121 SDK verification now passes58 HOST controls,13 compiled C17 units
+and actual bench linking; all numerical CUDA members are retained. Fresh128K
+GPU diagnostic matches all2090 fields and256 outputs, independently verifying
+4436 binary files. Its algorithm gate retains125: original AR allocates13
+cache groups including its dormant MTP head; C allocates12 and makes256 room
+checks against original255. Exact accounting/control parity is false. The
+HOST oracle did not execute original round/_fill placement and missed the
+extra first-decode check; its qualified method-body scope stays unchanged.
+[Actual diagnostic and differences](benchmarks/2026-10-06/read-ahead/qwen-dynamic-model-diagnostic.json).
 Full allocator/global memory gate/eviction/output clipping/shared buffers/
 physical banks/transfers/converged batching and matched timing remain false.
 Synthetic1M+7 geometry does not establish actual1M inference.

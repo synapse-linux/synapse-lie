@@ -20,6 +20,16 @@ flow reservation cleanup.45 focused HOST executions and three original Python
 control comparisons pass; fresh GPU/model and performance acceptance remain.
 [Contracts](CACHE-STORAGE.md#dynamic-session-and-whole-request-admission).
 
+These additive interfaces now compile in a fresh source-bound ARM64/SM121 SDK:
+58 ARM64 HOST controls,13 C17 units and actual bench linking pass, preserving
+all numerical CUDA members. No further public layout or execution ABI changes
+are introduced by qualification. Fresh128K GPU diagnostics match2090 fields
+and256 outputs, with4436 binary files independently verified. The algorithm
+gate fails125:13 original cache groups against12 C and255 original room checks
+against256 C. This is a selected numerical match with open resource/control
+parity. [SDK receipt](benchmarks/2026-10-06/read-ahead/qwen-dynamic-sdk-qualified.json),
+[retained model failure](benchmarks/2026-10-06/read-ahead/qwen-dynamic-model-diagnostic.json).
+
 Cache-storage ABI1 gains an additive ordered-ops type/constructor without
 changing legacy options/status/ops structs or its completion-fenced contract.
 The backend's retire callback must enqueue safe reclamation after all preceding

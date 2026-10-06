@@ -1,5 +1,44 @@
 # DS4 / synapse-lie coordination
 
+## Dynamic SDK/model/verifier retired; cache parity gate retained125 — 2026-10-06
+
+Dedicated `.158` native-qwen-dynamic-build-r1 completes0:58 ARM64 HOST controls,
+13 current C17 units, bench link and90 source-bound artifacts, preserving all
+numerical CUDA members. Supervisor906679/start95732963 is absent, all owned
+containers removed, launcher0 reaped and original device66306/inode35395086
+EX|NB lease closed. Source/artifact/reference STOP/configuration/free-GPU
+postflight passes. [SDK receipt](benchmarks/2026-10-06/read-ahead/qwen-dynamic-sdk-qualified.json).
+
+Distinct model R1 retains observer1/controller125 before any GPU/model arm,
+for a missing diagnostic header. Supervisor1016703 is absent, container removed,
+launcher125 reaped and its fresh lease/postflight close. R2/capsule76d817a8103313eb
+adds that unchanged header, preserves R1's actual result SHAf8c0262d618344e2c16b5dbaf57fa3f968fd5c2075e29a0e331c968e2e8c8f5f
+and independently reacquires fresh admission on the same original lease.
+Supervisor1017700/start95871379 is absent: observer/trace/runtime/native/
+unchanged-original arms finish0 and all five containers/process groups retire.
+Controller/launcher125 is preserved for actual cache-accounting failure;
+48 raw metadata records are collected. The source-bound C1/128K/256-output
+case matches2090 numerical fields but has13 original/12 native cache groups
+and255 original/256 native room checks. Reference STOP/configuration, source/
+artifact preservation and free-GPU postflight pass; its lease closes.
+
+Fresh read-only `native-qwen-dynamic-verify-r1`/capsule0aa8c6e83375a6cd
+independently reacquires the same original lease and completes0, rehashing4436
+binary files/48 metadata records, source/artifact bindings and all five model
+arms' retirement. Supervisor1028317/start95965733 is absent, launcher0 reaped
+and the verifier lease closes. It runs no model forward and preserves the
+actual model125; full algorithm/performance acceptance remains false.
+[Diagnostic matches and retained failure](benchmarks/2026-10-06/read-ahead/qwen-dynamic-model-diagnostic.json).
+
+Fresh own non-use of `.161/.157` is communicated to main after its001f0e6f
+r23 closure04:33:39 UTC; no own job/client/CPU/GPU/build/lease/waiter/reservation
+exists there. MTP/vision/DS4/TB and main source/evidence remain separate.
+No own `.158` job/client/build/lease/waiter/reservation remains; subsequent
+work requires fresh admission. Own non-use is again communicated after the
+model closure while main works on local HOST parser tests.
+No foreign process, model file, reference configuration, dependency, tuning,
+deployment or publication changes.
+
 ## Dynamic session/admission local HOST checkpoint — 2026-10-06
 
 Only feature/dgx-spark local source, documentation and persistent HOST evidence
