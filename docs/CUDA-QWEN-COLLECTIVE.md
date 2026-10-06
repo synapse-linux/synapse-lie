@@ -101,6 +101,17 @@ algorithms remain with their separate forks.
 
 ## Execution and ownership
 
+READY logit rows now expose original absolute sampling positions through
+`lie_cuda_qwen_collective_logit_position`: completed prompt length for role1,
+State start+1+row for role0. Both benchmark samplers consume this value before
+acceptance, replacing the incorrect generated-output ordinal. Focused Debug/
+ASan/UBSan/LeakSanitizer mixed and multi-row controls and client HOST compilation
+pass; 24 fabricated report cases reject sampling-identity drift. This binding
+is HOST-qualified only. Greedy preceding GPU evidence remains valid. The
+preceding scheduling source `56904418` separately passes the real seven-C17
+SDK build with zero numerical recompilations and complete process/container/
+lease closure; it predates this sampling fix. [Current receipts](PROGRESS.md).
+
 Original round selection is now owned by the core. The model/platform-neutral
 `lie_prompt_policy` reproduces `pass_limit`, `_order`, `_pieces` and `_timed`:
 overdue prompts first after eight skipped passes, then foreground, fewer rows
@@ -127,8 +138,9 @@ selections and six EWMA observations match unchanged frozen original function
 bodies using integer/time metadata only. The actual owner tests background
 priority, eight real submitted starvation passes, repeated read-only selection,
 non-arrival decode join order and duplicate timing refusal. The client compiles
-against HOST CUDA interfaces and 23 fabricated report cases pass. This source
-increment has no new SDK/GPU/model/throughput qualification yet; the admission
+against HOST CUDA interfaces and 23 fabricated report cases pass. Scheduling
+checkpoint `56904418` passes its subsequent seven-C17 CUDA SDK build, with
+zero numerical recompilations. It has no GPU/model/throughput result yet; the admission
 timings above remain bound to preceding source. MTP-dependent cut/prefix
 snapshots and waiting pending-stream suspension still require integration.
 

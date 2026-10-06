@@ -1,5 +1,12 @@
 # Provenance and dependency boundaries
 
+The first-party MIT collective sampling-position binding translates frozen
+TensorFold `cuda/sampling.py` and MultiDecoder `_joined`/`round`: absolute prompt
+length or State position+1+verify row. Core metadata owns the mapping; clients
+attach no RNG position formula. Existing samplers/numerical kernels remain
+unchanged. Mixed and multi-row HOST/sanitizer controls qualify metadata only;
+the corrected binding still requires real GPU/original-weight comparison.
+
 The first-party MIT model/platform-neutral prompt policy independently
 translates frozen TensorFold `prompt_plan.pass_limit` and MultiDecoder
 `_order`/`_pieces`/`_timed`; production collective bindings own passed counters

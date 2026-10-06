@@ -368,6 +368,8 @@ def validate_cuda_run(plan, inp, timing, request_rows, resident=False):
         raise ValueError('CUDA flow identity changed')
     if timing.get('prefill_schedule', 'unspecified') != plan.get('prefill_schedule', 'unspecified'):
         raise ValueError('CUDA prompt schedule identity changed')
+    if timing.get('sampling_position', 'unspecified') != plan.get('sampling_position', 'unspecified'):
+        raise ValueError('CUDA sampling position identity changed')
     share = cuda_finite(plan.get('decode_share', 0))
     if share < 0 or cuda_finite(timing.get('decode_share', 0)) != share:
         raise ValueError('CUDA decode share changed or is invalid')
@@ -482,6 +484,7 @@ def read_cuda_result(path):
                 current['sampling_backend'] = timing.get('sampling_backend', 'host')
                 current['gdn_flow'] = timing.get('gdn_flow', 'unspecified')
                 current['prefill_schedule'] = timing.get('prefill_schedule', 'unspecified')
+                current['sampling_position'] = timing.get('sampling_position', 'unspecified')
                 current['decode_share'] = timing.get('decode_share', 0)
                 if settings is not None and current != settings:
                     raise ValueError('resident sampling/prefill settings drift')

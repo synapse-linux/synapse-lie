@@ -34,6 +34,13 @@ state, pending acceptance or ngram history changes during planning. Numerical
 state still requires the existing actual completion frontiers and full pending
 cohort; this scheduling increment has no additional GPU state qualification.
 
+READY sampling positions are read from the still-uncommitted State and its
+selected segments: completed prompt length, or decode start+1+row within that
+State's window. They are independent of output count and flattened batch row.
+Acceptance still publishes State positions only at its actual frontier;
+clients capture sampling positions before accept. Mixed and multi-row HOST
+controls qualify this binding without numerical DEVICE arithmetic.
+
 Historical component contracts follow.
 
 The additive original physical State owner uses one CONV allocation, two

@@ -1,6 +1,47 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+**Measured progress during the one-to-one conversion:** integrating original
+request/cache admission improved the observed native rates on .158:
+
+| Metric | Previous native checkpoint | Admission checkpoint | Change |
+| --- | ---: | ---: | ---: |
+| Prefill to first sample | 2,296.66 token/s | 2,312.43 token/s | **+0.69%** |
+| Inter-output decode | 21.18 token/s | 22.54 token/s | **+6.44%** |
+
+These measurements use **8,192 input tokens, 256 generated tokens and C1** in
+a logical 256K window; **256/256 output IDs match unchanged TensorFold**.
+They compare native checkpoints `7cb4366d` and `872ef87f`, with one first trial
+per checkpoint. Full algorithm/performance parity and repeatability remain
+open; later reset/scheduling/sampling changes are outside these GPU timings.
+[Recorded values and source scope](benchmarks/2026-10-06/collective-admission-gpu/comparison.json).
+
+## Original absolute sampling positions restored — 2026-10-06
+
+The collective core now exposes each READY logit row's original absolute
+position: prompt length for first-token sampling, State position+1+row for
+decode. Both DEVICE and HOST benchmark samplers consume this core value;
+generated-output ordinals are no longer passed as RNG positions. This fixes
+temperature>0 binding without changing the sampling algorithm, queue or
+numerical kernels. Existing temperature-zero GPU evidence remains valid.
+Plan/run records declare `sampling_position=absolute-state-position`, and
+reports reject drift. Focused Debug and ASan/UBSan/LeakSanitizer owner checks,
+actual client HOST compilation and 24 fabricated report cases pass. Mixed
+3/257/33-token prompts and multi-row 5/9-token decode windows retain distinct
+absolute positions; invalid phase/role/row/null-output calls refuse safely.
+[HOST source and command receipt](benchmarks/2026-10-06/collective-sampling-position/verification.json).
+
+The preceding scheduling checkpoint `56904418` has now passed its actual CUDA
+SDK build: seven C17 units, 102 retained archives, 255 dependency checks and
+zero numerical CUDA recompilations. Controller/arm/SSH exits are 0. Independent
+collection confirms all recorded processes gone, container removed, original
+lease released and GPU clients absent. Initial collection exit 1 was a
+case-sensitive check of Docker's lowercase missing-object error; the same
+terminal job was recollected, without restart. This SDK predates the sampling
+fix; the corrected source still needs its own SDK/model comparison.
+[SDK source and closure receipt](benchmarks/2026-10-06/collective-prompt-sdk/verification.json).
+Full algorithm/state/logit/performance parity remains open.
+
 ## Original prompt/round scheduling integrated into core and benchmark — 2026-10-06
 
 The C17 model/platform-neutral `lie_prompt_policy` now reproduces original

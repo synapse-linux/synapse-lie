@@ -260,6 +260,16 @@ lie_status lie_cuda_qwen_collective_snapshot(lie_cuda_qwen_collective *p,lie_cud
     memcpy(s->positions,p->positions,sizeof(s->positions));return LIE_OK;
 }
 int lie_cuda_qwen_collective_fd(const lie_cuda_qwen_collective *p) {return p?lie_cuda_completion_fd(p->completion,0):-1;}
+lie_status lie_cuda_qwen_collective_logit_position(lie_cuda_qwen_collective *p,uint32_t role,uint32_t row,uint64_t *out,lie_error *e) {
+    TRY(lie_qcol_owner(p,0,e));if(p->phase!=LIE_QCOL_READY || !out || role>1 || row>=p->head_rows[role])return fail(e,LIE_INVALID,"Invalid collective logit position");
+    lie_qcol_batch *b=p->batch+role;uint32_t ending=0;
+    for(uint32_t i=0;i<b->count;++i) {
+        lie_qcol_segment s=b->segments[i];
+        if(!role && row>=s.at && row-s.at<s.rows) {*out=(uint64_t)p->positions[s.slot]+row-s.at+1;return LIE_OK;}
+        if(role && s.logits && ending++==row) {*out=(uint64_t)p->positions[s.slot]+s.rows;return LIE_OK;}
+    }
+    return fail(e,LIE_BACKEND_FAILED,"Collective logit row has no State position");
+}
 lie_status lie_qcol_state_reset(lie_cuda_qwen_collective *p,uint32_t slot,lie_error *e) {
     TRY(lie_pending_rows_remove(p->view.gdn.core,slot+1,1,e));TRY(lie_pending_rows_add(p->view.gdn.core,slot+1,e));
     lie_cuda_qwen_slot_view *v=p->slots->views+slot;lie_cuda_span zero[]={v->pos,v->rope_delta,v->conv,v->rec,v->ple_tail,v->mtp_pos};

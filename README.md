@@ -32,7 +32,16 @@ core: foreground/shortest priority, stable arrivals, the eight-pass starvation
 guard, live/idle row bounds and decode-share EWMA. The benchmark consumes core
 selections, including actual prompt-join order for decode. Six focused Debug/
 sanitizer CTests and 16 original selections/six timing observations pass;
-this later scheduling increment awaits its own SDK/GPU comparison.
+this later scheduling increment awaits its own GPU comparison.
+
+Its source checkpoint `56904418` now passes the actual CUDA SDK build with
+seven C17 units and zero numerical recompilations. Current source also fixes
+sampling-position binding: both samplers receive original absolute context
+positions from the core, instead of generated-token ordinals. Focused owner
+Debug/sanitizer checks, HOST client compilation and 24 report cases pass.
+The sampling fix awaits its own SDK/model comparison; greedy GPU results
+above remain bound to their preceding source checkpoints.
+[Current progress and receipts](docs/PROGRESS.md).
 
 The entries below describe historical component checkpoints.
 

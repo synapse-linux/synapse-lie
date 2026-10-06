@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Prompt SDK closure and sampling HOST increment — 2026-10-06
+
+The owned .158 scheduling SDK job at `56904418` completed with controller,
+arm and SSH exits 0. Supervisor1497695/start99860962 and every recorded child
+are independently observed retired; container1419c588 is removed. Original
+lease66306/35395086 is observed free and GPU clients absent. Controller
+postflight preserves source and the stopped reference configuration. Initial
+collection exit1 was a case-sensitive Docker missing-object check; a lowercase
+check recollects the same terminal job at exit0, with no restart or model run.
+[SDK receipt](benchmarks/2026-10-06/collective-prompt-sdk/verification.json).
+
+Subsequent absolute sampling-position changes and focused checks are local
+HOST-only. No own remote job/model/build/lease/waiter/reservation or standing
+admission remains. Future .158 SDK/model work requires fresh original lease,
+process/reference, host/memory and thermal checks. .157/.161/DS4 remain unused.
+Peer main-root HOST numeric-validator reports are separate, unobserved scope.
+
 ## Prompt/round scheduling HOST scope — 2026-10-06
 
 The shared policy and actual collective/bench integration were developed only

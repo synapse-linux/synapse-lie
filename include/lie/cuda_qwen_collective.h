@@ -109,6 +109,10 @@ lie_status lie_cuda_qwen_collective_prefetch(lie_cuda_qwen_collective *,const li
  * READY exposes completed logits, not accepted state. */
 lie_status lie_cuda_qwen_collective_step(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_cuda_qwen_collective_snapshot(lie_cuda_qwen_collective *,lie_cuda_qwen_collective_status *,lie_error *);
+/* READY logits use original absolute sampling positions, independent of
+ * output ordinals. role0 is each DECODE row; role1 is each selected PREFILL
+ * ending. Refusal preserves *position; no model mutation or device copy. */
+lie_status lie_cuda_qwen_collective_logit_position(lie_cuda_qwen_collective *,uint32_t role,uint32_t row,uint64_t *position,lie_error *);
 int lie_cuda_qwen_collective_fd(const lie_cuda_qwen_collective *);
 /* Accepts the complete windows (AR); numerical prefixes for speculative MTP
  * are intentionally outside this entry. Commit is asynchronous. Continue step

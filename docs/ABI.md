@@ -30,6 +30,15 @@ Clients attach token IDs to selected pieces; policy owns no HTTP or token loan.
 Original prompt-join order determines LIVE decode order. These additions have
 focused HOST/sanitizer and original scheduling metadata qualification only.
 
+Additive `lie_cuda_qwen_collective_logit_position` retains options ABI2 and
+existing layouts. On READY it returns the absolute RNG position of a selected
+DEVICE logit row: role0 decode rows or role1 prompt endings. Refusal preserves
+the caller's output, and no state mutation, copy, allocation or wait occurs.
+Clients capture this value before acceptance invalidates the logit loans.
+Focused HOST/sanitizer tests cover mixed prompts, multi-row windows and
+invalid phase/role/row/null-output refusal; GPU sampling qualification remains
+open for this source increment.
+
 Historical component contracts follow.
 
 Additive Qwen-slots ABI1 exposes complete shared startup and original typed

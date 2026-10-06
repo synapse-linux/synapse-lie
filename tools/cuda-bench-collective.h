@@ -12,6 +12,7 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
     uint32_t admitted[BENCH_USERS]={0},slot[BENCH_USERS]={0},limits[BENCH_USERS]={0},request_failed[BENCH_USERS]={0},user_for_slot[16];
     uint32_t memory_ends=0,peak_capacity=0;uint64_t peak_held=0;
     uint64_t end_ns[BENCH_USERS]={0};
+    uint64_t sample_positions[BENCH_USERS]={0};
     int32_t next[BENCH_USERS]={0},*outputs=NULL;uint64_t *times=NULL,prefill_ns[BENCH_USERS]={0},pp_ns[BENCH_USERS]={0},tg_ns[BENCH_USERS]={0};
     lie_cuda_sampling_sizes sample={0};lie_cuda_qwen_collective_status snapshot={0},initial={0};
     lie_cuda_qwen_collective_admission_status admission={0},initial_admission={0};
@@ -87,10 +88,11 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
             if(w.prefill) {prompt[i]+=w.rows;pp_ns[i]+=forward_end-round_start;}else tg_ns[i]+=forward_end-round_start;
             if(!w.logits)continue;
             sample_slots[sn++]=i;
+            COLLECT(lie_cuda_qwen_collective_logit_position(*owner,slot_role[i],slot_row[i],sample_positions+i,&error),"absolute sampling position");
             lie_cuda_span logits={(char *)snapshot.logits[slot_role[i]].data+(uint64_t)slot_row[i]*c->vocab*2,(uint64_t)c->vocab*2};
             if(device_sample) {
                 char *base=(char *)sample_device+(sample.scratch_bytes+sample.output_bytes)*i;
-                lie_cuda_sampling_args a={.abi_version=1,.struct_bytes=sizeof(a),.vocab=c->vocab,.position=counts[i],.sampling=o->sampling,.stream=stream,.logits=logits,
+                lie_cuda_sampling_args a={.abi_version=1,.struct_bytes=sizeof(a),.vocab=c->vocab,.position=sample_positions[i],.sampling=o->sampling,.stream=stream,.logits=logits,
                     .scratch={base,sample.scratch_bytes},.output={base+sample.scratch_bytes,sample.output_bytes}};
                 COLLECT(lie_cuda_sampling_enqueue(&a,&error),"collective sample");CUDA_COLLECT(cudaMemcpyAsync((lie_cuda_sampling_result *)sample_host+i,a.output.data,sizeof(lie_cuda_sampling_result),cudaMemcpyDeviceToHost,stream),"sample result");
             } else CUDA_COLLECT(cudaMemcpyAsync((uint16_t *)sample_host+(size_t)i*c->vocab,logits.data,(size_t)c->vocab*2,cudaMemcpyDeviceToHost,stream),"host sample row");
@@ -110,7 +112,7 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
                 COLLECT(lie_cuda_qwen_collective_prompt_timed(*owner,now_ns()-round_start,&error),"original mixed round timing");timed=1;
             }
             if(device_sample) {lie_cuda_sampling_result s=((lie_cuda_sampling_result *)sample_host)[i];if(s.status || s.token<0) {status=3;goto done;}token=s.token;}
-            else COLLECT(lie_sampler_bf16(sampler,(uint16_t *)sample_host+(size_t)i*c->vocab,c->vocab,counts[i],&token,&error),"host sampling");
+            else COLLECT(lie_sampler_bf16(sampler,(uint16_t *)sample_host+(size_t)i*c->vocab,c->vocab,sample_positions[i],&token,&error),"host sampling");
             if(!counts[i])prefill_ns[i]=published;
             uint32_t eos=0;
             if(!o->ignore_eos)for(uint32_t k=0;k<c->eos_count;++k)eos|=token==(int32_t)c->eos[k];
@@ -134,6 +136,7 @@ done:
     fprintf(out,"{\"event\":\"run\",\"status\":%d,\"mode\":\"ar\",\"gdn_flow\":\"collective\",\"sampling_backend\":\"%s\",\"prefill_logits\":\"last\",\"seed\":%"PRIu64",\"temperature\":%.17g,\"top_k\":%u,\"top_p\":%.17g,\"ignore_eos\":%s,\"setup_ns\":%"PRIu64",\"generation_ns\":%"PRIu64",\"collective_rounds\":%"PRIu64",\"mixed_layers\":%"PRIu64",\"moe_launches\":%"PRIu64,status,device_sample?"device":"host",o->sampling.seed,o->sampling.temperature,o->sampling.top_k,o->sampling.top_p,o->ignore_eos?"true":"false",setup_ns,start?end-start:0,rounds,mixed,moes);
     if(o->resident)fprintf(out,",\"retirement_ns\":%"PRIu64,now_ns()-end);else fprintf(out,",\"load_ns\":%"PRIu64,load_ns);
     fprintf(out,",\"prefill_schedule\":\"original-priority\",\"decode_share\":%.17g",o->decode_share);
+    fputs(",\"sampling_position\":\"absolute-state-position\"",out);
     fprintf(out,",\"admission\":{\"policy\":\"original-cache-policy\",\"room_bytes\":%"PRIu64",\"reserve_bytes\":%"PRIu64",\"held_bytes\":%"PRIu64",\"peak_held_bytes\":%"PRIu64",\"waits\":%"PRIu64",\"ends\":%"PRIu64",\"free_slots\":%u,\"peak_capacity\":%u}}\n",admission.policy.gate.room_bytes,admission.policy.gate.reserve_bytes,admission.policy.gate.held_bytes,peak_held,admission.policy.gate.waits-initial_admission.policy.gate.waits,admission.policy.gate.ends-initial_admission.policy.gate.ends,admission.policy.free_slots,peak_capacity);
     for(uint32_t i=0;i<o->users;++i) {
         uint64_t first=counts[i]?times[(size_t)i*o->outputs]:0,last=counts[i]?times[(size_t)i*o->outputs+counts[i]-1]:0;

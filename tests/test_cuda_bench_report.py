@@ -132,6 +132,12 @@ class CudaReport(unittest.TestCase):
         bad = copy.deepcopy(rows); bad[0]['decode_share'] = -1
         with self.assertRaises(ValueError): self.read(bad)
 
+    def test_absolute_sampling_position_identity(self):
+        rows = fixture();rows[0]['sampling_position'] = rows[2]['sampling_position'] = 'absolute-state-position'
+        self.assertEqual(self.read(rows)['runs'][0]['timing']['sampling_position'], 'absolute-state-position')
+        rows[2]['sampling_position'] = 'output-ordinal'
+        with self.assertRaises(ValueError): self.read(rows)
+
     def test_exact_metrics_and_no_inferred_identity(self):
         r = self.read(fixture(2));run = r['runs'][0]
         self.assertIsNone(r['identity']['synthetic'])

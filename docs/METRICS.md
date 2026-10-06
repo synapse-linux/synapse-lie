@@ -43,6 +43,14 @@ row bound and last timed round. These are scheduling observations, not device
 time, utilization, model correctness or reactive speedup. The latest policy
 increment is HOST-qualified; preceding GPU timing claims retain their source.
 
+Collective plan/run records now add
+`sampling_position=absolute-state-position`. Both DEVICE and HOST sampling
+use the READY core position, rather than the generated-output ordinal.
+Reports preserve this identity and refuse plan/run or resident-trial drift;
+older records without the field retain `unspecified`. The field identifies
+sampling semantics, not logit/state/performance qualification. Temperature-zero
+historical timings and token matches remain valid.
+
 Historical component contracts follow.
 
 Original shared startup now separately plans exact initial requested payload,

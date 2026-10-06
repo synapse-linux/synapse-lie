@@ -166,7 +166,23 @@ static void round_trip(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collectiv
     lie_error e={0};require(lie_cuda_qwen_collective_make_room(p,&e),&e);require(lie_cuda_qwen_collective_begin(p,w,n,&e),&e);wait_io=1;
     if(w[0].prefill) {lie_cuda_qwen_collective_window future=w[0];future.rows=1;uint32_t accepted=0;require(lie_cuda_qwen_collective_prefetch(p,&future,1,&accepted,&e),&e);assert(accepted);}
     require(lie_cuda_qwen_collective_step(p,&e),&e);assert(p->phase==LIE_QCOL_IO);
-    wait_gpu=1;advance(p,LIE_QCOL_READY);require(lie_cuda_qwen_collective_accept(p,&e),&e);advance(p,LIE_QCOL_IDLE);
+    wait_gpu=1;advance(p,LIE_QCOL_READY);
+    uint64_t position=99;
+    assert(lie_cuda_qwen_collective_logit_position(p,2,0,&position,&e)==LIE_INVALID && position==99);
+    assert(lie_cuda_qwen_collective_logit_position(p,0,p->head_rows[0],&position,&e)==LIE_INVALID && position==99);
+    assert(lie_cuda_qwen_collective_logit_position(p,1,p->head_rows[1],&position,&e)==LIE_INVALID && position==99);
+    assert(lie_cuda_qwen_collective_logit_position(p,1,0,NULL,&e)==LIE_INVALID);
+    if(n==2 && w[0].prefill && w[0].rows==3 && w[1].rows==257) {
+        require(lie_cuda_qwen_collective_logit_position(p,1,0,&position,&e),&e);assert(position==3);
+        require(lie_cuda_qwen_collective_logit_position(p,1,1,&position,&e),&e);assert(position==257);
+    }
+    if(n==3 && !w[0].prefill && w[2].prefill && w[2].rows==33) {
+        require(lie_cuda_qwen_collective_logit_position(p,0,0,&position,&e),&e);assert(position==258);
+        require(lie_cuda_qwen_collective_logit_position(p,0,1,&position,&e),&e);assert(position==4);
+        require(lie_cuda_qwen_collective_logit_position(p,1,0,&position,&e),&e);assert(position==33);
+    }
+    require(lie_cuda_qwen_collective_accept(p,&e),&e);advance(p,LIE_QCOL_IDLE);
+    position=99;assert(lie_cuda_qwen_collective_logit_position(p,0,0,&position,&e)==LIE_INVALID && position==99);
 }
 static uint32_t admit(lie_cuda_qwen_collective *p,uint32_t rows,uint32_t count) {
     lie_error e={0};uint32_t slot=UINT32_MAX,limit=0,accepted=0;
@@ -225,6 +241,19 @@ int main(void) {
     assert(policy.ended_mask==(1u<<b) && policy.policy.gate.ends==1 && !policy.policy.gate.waits && p->capacities[a]==8192 && !p->pending_kept[b] && !p->positions[b]);
     live_room=UINT64_C(64)<<30;lie_cuda_qwen_collective_window survivor={a,0,1,1,ids};round_trip(p,&survivor,1);assert(p->positions[a]==250);
     require(lie_cuda_qwen_collective_reset(p,a,&e),&e);require(lie_cuda_qwen_collective_admission_snapshot(p,&policy,&e),&e);assert(!policy.policy.gate.held_bytes && policy.policy.free_slots==5);
+    require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&m);
+    /* Several verify-window rows retain absolute positions across two State
+     * segments. A later segment starts from its own prompt, not a flattened
+     * batch row or generated-output ordinal. DEVICE arithmetic is inert. */
+    require(lie_cuda_memory_create(&mem,&m,&e),&e);require(lie_cuda_qwen_collective_create((lie_cuda_qwen_weights *)(uintptr_t)1,m,(lie_io *)(uintptr_t)1,(lie_qwen_ple_pipeline *)(uintptr_t)1,&o,&p,&e),&e);
+    a=admit(p,5,8);b=admit(p,9,8);
+    lie_cuda_qwen_collective_window prompts[]={{a,1,5,1,ids},{b,1,9,1,ids}};round_trip(p,prompts,2);
+    lie_cuda_qwen_collective_window verify[]={{a,0,3,1,ids},{b,0,2,1,ids}};
+    require(lie_cuda_qwen_collective_make_room(p,&e),&e);require(lie_cuda_qwen_collective_begin(p,verify,2,&e),&e);advance(p,LIE_QCOL_READY);
+    const uint64_t expected_positions[]={6,7,8,10,11};
+    for(uint32_t row=0;row<5;++row) {uint64_t position=0;require(lie_cuda_qwen_collective_logit_position(p,0,row,&position,&e),&e);assert(position==expected_positions[row]);}
+    require(lie_cuda_qwen_collective_accept(p,&e),&e);advance(p,LIE_QCOL_IDLE);
+    assert(p->positions[a]==8 && p->positions[b]==11);
     require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&m);
     /* A failure in original prefill_begin/reset after growth cannot publish
      * a request or release a possibly submitted state without checked drain. */
