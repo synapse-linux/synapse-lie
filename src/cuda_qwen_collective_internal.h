@@ -57,6 +57,11 @@ struct lie_cuda_qwen_collective {
     lie_cuda_span controls,pinned,temporary[6];
     uint32_t positions[LIE_QCOL_SLOTS],capacities[LIE_QCOL_SLOTS],pending_kept[LIE_QCOL_SLOTS];
     uint32_t mtp_positions[LIE_QCOL_SLOTS];
+    uint32_t mtp_drafted[LIE_QCOL_SLOTS],draft_positions[LIE_QCOL_SLOTS];
+    lie_draft_chain *draft_chain;
+    int32_t *draft_keep;
+    uint32_t draft_active,draft_valid;
+    uint64_t draft_round;
     uint32_t next_positions[LIE_QCOL_SLOTS];
     uint64_t *ngram_ids;
     lie_qcol_batch batch[2];
@@ -110,6 +115,7 @@ lie_status lie_qcol_mtp_stage(lie_cuda_qwen_collective *,lie_qcol_batch *,const 
 lie_status lie_qcol_absorb_validate(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_window *,uint32_t,const lie_cuda_qwen_collective_absorb *,uint32_t,lie_error *);
 lie_status lie_qcol_absorb_begin(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_window *,uint32_t,const lie_cuda_qwen_collective_absorb *,uint32_t,lie_error *);
 lie_status lie_qcol_absorb_finish(lie_cuda_qwen_collective *,uint32_t *,lie_error *);
+lie_status lie_qcol_draft_step(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_allocate(lie_cuda_qwen_collective *,uint64_t,lie_cuda_span *,lie_error *);
 lie_status lie_qcol_retire(lie_cuda_qwen_collective *,lie_cuda_span *,lie_error *);
 lie_status lie_qcol_owner(lie_cuda_qwen_collective *,uint32_t,lie_error *);
@@ -132,5 +138,8 @@ lie_status lie_qcol_finite(const lie_cuda_span *,const uint32_t *,uint32_t,lie_c
 static inline lie_cuda_span lie_qcol_slice(lie_cuda_span s,uint64_t at,uint64_t bytes) {
     if(!bytes || !s.data || at>s.bytes || bytes>s.bytes-at)return (lie_cuda_span){0};
     return (lie_cuda_span){(char *)s.data+at,bytes};
+}
+static inline uint32_t lie_qcol_mtp_first(const lie_cuda_qwen_collective *p,const lie_qcol_batch *b,uint32_t slot) {
+    return b==&p->mtp && p->draft_active?p->draft_positions[slot]:p->mtp_positions[slot];
 }
 #endif

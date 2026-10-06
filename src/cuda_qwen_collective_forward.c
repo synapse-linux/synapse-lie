@@ -181,7 +181,7 @@ static lie_status attention_prompt(lie_cuda_qwen_collective *p,lie_qcol_batch *b
     const uint32_t ai=b->mtp?0:p->view.layout->state.attention_index[p->layer];
     for(uint32_t i=0;i<b->count;++i) {
         lie_qcol_segment s=b->segments[i];const lie_cuda_qwen_slot_view *st=p->view.states+s.slot;
-        uint32_t cap=p->capacities[s.slot],host_pos=b->mtp?p->mtp_positions[s.slot]:p->positions[s.slot],end=host_pos+s.rows;
+        uint32_t cap=p->capacities[s.slot],host_pos=b->mtp?lie_qcol_mtp_first(p,b,s.slot):p->positions[s.slot],end=host_pos+s.rows;
         const lie_cuda_span *cache=b->mtp?st->head_cache:st->cache[ai];lie_cuda_span position=b->mtp?st->mtp_pos:st->pos;
         lie_cuda_attn_block_args a=*base;a.prep.rows=s.rows;a.prep.context=end;a.prep.position=position;
         a.prep.projected=sub(base->prep.projected,(uint64_t)s.at*13952*2,(uint64_t)s.rows*13952*2);
@@ -337,7 +337,7 @@ static lie_status mtp_compute(lie_cuda_qwen_collective *p,lie_qcol_batch *b,uint
     uint32_t rows=0,seen=0;
     for(uint32_t i=0;i<b->count;++i) {lie_qcol_segment s=b->segments[i];
         if(s.slot>=p->options.slots || s.at!=rows || !s.rows || s.rows>b->rows-rows || (seen&(1u<<s.slot)) ||
-           p->mtp_positions[s.slot]>p->capacities[s.slot] || s.rows>p->capacities[s.slot]-p->mtp_positions[s.slot])return LIE_INVALID;
+           lie_qcol_mtp_first(p,b,s.slot)>p->capacities[s.slot] || s.rows>p->capacities[s.slot]-lie_qcol_mtp_first(p,b,s.slot))return LIE_INVALID;
         rows+=s.rows;seen|=1u<<s.slot;
     }
     if(rows!=b->rows || (!b->b.layout->options.prefill && (!p->mtp_ints.data || !p->mtp_ptrs.data || !p->mtp_caps.data)))return LIE_INVALID;

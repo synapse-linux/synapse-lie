@@ -6,6 +6,7 @@
 #include "lie/cache_policy.h"
 #include "lie/memory_live.h"
 #include "lie/prompt_policy.h"
+#include "lie/draft.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -29,7 +30,8 @@ typedef struct {
 } lie_cuda_qwen_collective_absorb;
 typedef enum {
     LIE_QCOL_IDLE,LIE_QCOL_IO,LIE_QCOL_RUNNABLE,LIE_QCOL_DEVICE,
-    LIE_QCOL_READY,LIE_QCOL_COMMIT,LIE_QCOL_FAILED
+    LIE_QCOL_READY,LIE_QCOL_COMMIT,LIE_QCOL_FAILED,
+    LIE_QCOL_DRAFT_STAGE,LIE_QCOL_DRAFT_DEVICE,LIE_QCOL_DRAFT_PICKS
 } lie_cuda_qwen_collective_phase;
 typedef struct {
     lie_cuda_qwen_collective_phase phase;
@@ -125,6 +127,37 @@ lie_status lie_cuda_qwen_collective_prompt_last(lie_cuda_qwen_collective *,uint3
 /* Accepted independent MTP frontier; candidates and failed work do not
  * publish this value. Refusal leaves the output unchanged. */
 lie_status lie_cuda_qwen_collective_mtp_position(lie_cuda_qwen_collective *,uint32_t,uint32_t *,lie_error *);
+typedef struct {
+    uint32_t slot,remaining_outputs,copy_count;
+    const int32_t *copy_tokens;
+} lie_cuda_qwen_collective_draft_request;
+typedef struct {
+    uint32_t count,vocabulary;
+    const lie_draft_chain_pick_row *rows;
+    lie_cuda_span logits; /* Completed contiguous BF16 head rows; DEVICE only. */
+} lie_cuda_qwen_collective_draft_view;
+/* Original _draft_all binding after a retired main decode commit, once per
+ * round. Derives keep operands literally from gdn_multi.keep's row indices,
+ * with residuals from the corresponding main STREAMS slice. Owns supplied
+ * copy continuations; remaining_outputs is count minus already delivered out,
+ * before this round's new outputs. No verified tokens are published here.
+ * step stages/computes each MTP cohort on the same queue and queries the
+ * existing completion. No CPU numerical forward or extra worker is used. */
+lie_status lie_cuda_qwen_collective_draft_begin(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_draft_request *,uint32_t,double confidence,lie_error *);
+/* DRAFT_PICKS only. Rows preserve original logit/residual/absolute-position
+ * selection, including copy-filtered peers. Caller must produce original GPU
+ * topk/max/logsumexp packets and complete their copies before choosing picks.
+ * This entry exposes DEVICE logits, never a full-row HOST fallback. Loans
+ * expire at draft_picked/next main begin/reset/room/close. */
+lie_status lie_cuda_qwen_collective_draft_get(lie_cuda_qwen_collective *,lie_cuda_qwen_collective_draft_view *,lie_error *);
+/* DRAFT_PICKS only; physical token/confidence cohort, in get's row order.
+ * Invalid inputs preserve the ready cohort. Success selects the next bounded
+ * stage or completes unverified proposals; it does not accept model outputs. */
+lie_status lie_cuda_qwen_collective_draft_picked(lie_cuda_qwen_collective *,const lie_draft_pick *,uint32_t,lie_error *);
+/* IDLE after a completed draft round. Borrowed proposal metadata expires at
+ * next begin/reset/room/close. Includes checked completed MTP frontiers, not
+ * verified output. GPU packet producer and speculative acceptance are separate. */
+lie_status lie_cuda_qwen_collective_draft_results(lie_cuda_qwen_collective *,const lie_draft_chain_result **,uint32_t *,lie_error *);
 /* IDLE or IO/RUNNABLE: original read-ahead metadata for selected unfinished prompt
  * segments only. Read-only, no I/O submission or scheduling credit consumed.
  * The client attaches source token IDs before calling prefetch. */

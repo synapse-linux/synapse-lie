@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Draft controller connected to collective numerical flow — 2026-10-06
+
+The core derives literal original `gdn_multi.keep` row operands from retired
+main windows, stages MAIN/HEAD residuals, packs independent MTP tables and
+submits full MTP/reduced head for each depth. Checked completion/table retirement
+precedes HOST MTP lengths/draft counts. Same queue/completion object, no worker
+or explicit drain. Plans admit reusable controller/kept metadata.
+
+Four Debug and ASan/UBSan/LeakSanitizer suites pass. Sixteen BF16/KV8 C traces
+match original `gdn_multi.keep`/`_draft_all`; eleven failure retirements pass.
+Client header consumer recompiles. Initial fixture build/test/debugger failures
+and actual sources/artifacts/exits remain. This is HOST wiring, not GPU math.
+Bench stays AR; GPU top-k/max/logsumexp must join the original one-readback
+frontier. Speculative acceptance, warm/cut/kept snapshots, prefix/pressure and
+integrated model/State/logit/performance acceptance remain.
+[Exact boundary and source-bound receipt](CUDA-MTP-DRAFT.md).
+
 ## Original chain policy and mapped draft sampling in C17 — 2026-10-06
 
 The new shared `lie_draft` metadata controller translates `_draft_all` room,

@@ -1,5 +1,13 @@
 # Provenance and dependency boundaries
 
+The MIT C17 collective draft binding translates frozen TensorFold
+17c73e189f5e6a5304cda7ea37f086f9c49b4788 `MultiDecoder._draft_all`, preserving
+literal `gdn_multi.keep` row operands. Attributed numerical ports and TensorFold/
+NumPy notices remain. Original AST methods compare actual C17 staging/table/
+owner traces over inert numerical endpoints and explicit picks. No CPU model
+forward or production Python is added. GPU packet production and complete
+algorithm/performance acceptance remain open. [Scope](../docs/CUDA-MTP-DRAFT.md).
+
 The shared C17 `draft_chain.c`/`draft_sampling.c` translate original
 `MultiDecoder._draft_all`/`_picks` HOST rules from frozen TensorFold
 17c73e189f5e6a5304cda7ea37f086f9c49b4788. The additive physical-ID/min-p

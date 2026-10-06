@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+Selected drafting keeps working MTP lengths separate through trim, compute
+and fill submission. HOST lengths/`mtp_drafted` publish after checked completion/
+table retirement; failures do not publish them. Main positions, PLE history
+and pending GDN rows do not advance. Reset clears draft counts/invalidates
+proposals. Results are unverified; acceptance/kept snapshots remain open.
+[Numerical draft binding](CUDA-MTP-DRAFT.md).
+
 The draft controller tracks candidate `mtp_len`/`mtp_drafted`, trims stale
 drafts and exposes unverified proposal tokens. It does not commit model State,
 RNG, accepted output or snapshots. Supplied copy continuations bypass sampling

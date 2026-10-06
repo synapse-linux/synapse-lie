@@ -4,8 +4,10 @@
 `lie_draft` implements the metadata transitions of the pinned TensorFold
 `MultiDecoder._draft_all` and the HOST consumer of `_picks`. The independent
 ABI1 in `include/lie/draft.h` contains no HTTP, Python, model or CUDA types.
-It can serve future model/platform bindings and clients. It is not yet bound
-to the live collective CUDA draft loop. Existing benchmark requests remain AR.
+It can serve future model/platform bindings and clients. The subsequent
+[collective numerical binding](CUDA-MTP-DRAFT.md) consumes it for MTP staging/
+compute with HOST qualification. GPU candidate production and model acceptance
+remain open. Existing benchmark requests remain AR.
 
 ## Chain transitions
 
@@ -13,7 +15,7 @@ The owner admits bounded stream/kept-token metadata and reusable proposal
 storage. A round clears previous proposals, clips draft room to remaining
 output tokens and removes previously computed drafts from the selected MTP
 frontier. Streams without room retain their old MTP frontier. The first
-window absorbs accepted tokens from the original main residual rows; later
+window stages the original caller's kept operands from main residual rows; later
 windows consume one proposed token and the previous head residual row.
 
 `NEXT` loans those windows to the numerical owner. Only after the owner has

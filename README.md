@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The collective C17 owner now binds drafting to original main residuals,
+MTP staging/tables, full compute and checked head-cache advancement on one
+queue. Sixteen original HOST traces and four Debug/sanitizer suites pass.
+GPU candidate production, verified prefix acceptance and model/performance
+qualification remain open; bench stays AR.
+[Numerical draft binding and remaining boundaries](docs/CUDA-MTP-DRAFT.md).
+
 The shared C17 draft controller now preserves original trimming, chain rows,
 output room, copy continuations and confidence stopping. Its candidate consumer
 keys sampling with physical mapped token IDs and preserves original min-p and

@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Additive collective draft entries append STAGE/DEVICE/PICKS, preserving old
+values/layouts. One owner derives kept metadata and borrows residuals on its
+queue. DEVICE logits/row selectors and unverified proposals require retirement
+before invalidation. Working/checked HOST MTP frontiers remain distinct. Invalid
+picks preserve ready state; failures retain loans through close. Controller/
+kept scratch are accounted; changed core/header consumers must rebuild.
+GPU packet production/executor MTP acceptance remains open. [Contract](CUDA-MTP-DRAFT.md).
+
 Independent draft ABI1 loans bounded metadata windows, pick rows and proposal
 results to one exclusive numerical owner. It owns no GPU/model/accepted State;
 retire all loans before begin/close. The mapped candidate consumer requires

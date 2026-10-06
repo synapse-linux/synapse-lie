@@ -19,8 +19,8 @@ lie_status lie_qcol_mtp_stage(lie_cuda_qwen_collective *p,lie_qcol_batch *b,cons
     for(uint32_t i=0;i<count;++i) {
         const lie_qcol_mtp_window *w=windows+i;
         if(w->slot>=p->options.slots || !w->rows || !w->tokens || !w->streams.data || (seen&(1u<<w->slot)) ||
-           w->rows>b->b.layout->options.rows-rows || p->mtp_positions[w->slot]>p->capacities[w->slot] ||
-           w->rows>p->capacities[w->slot]-p->mtp_positions[w->slot] || w->streams.bytes<(uint64_t)w->rows*wide)
+           w->rows>b->b.layout->options.rows-rows || lie_qcol_mtp_first(p,b,w->slot)>p->capacities[w->slot] ||
+           w->rows>p->capacities[w->slot]-lie_qcol_mtp_first(p,b,w->slot) || w->streams.bytes<(uint64_t)w->rows*wide)
             return fail(e,LIE_INVALID,"MTP staging exceeds its independent capacity");
         rows+=w->rows;seen|=1u<<w->slot;
         for(uint32_t j=0;j<w->rows;++j)if(w->tokens[j]<0 || (uint32_t)w->tokens[j]>=p->c->vocab)

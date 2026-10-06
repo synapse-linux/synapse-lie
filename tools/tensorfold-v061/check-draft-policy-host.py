@@ -20,6 +20,7 @@ root = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--binary", type=Path, required=True)
 parser.add_argument("--output", type=Path, required=True)
+parser.add_argument("--chains-only", action="store_true", help="Compare a collective binding's chain traces without running packet fixtures")
 args = parser.parse_args()
 original_root = root / "third_party/tensorfold-v061-path/src/tensorfold"
 multi = original_root / "families/qwen4_exp/cuda/multi.py"
@@ -69,11 +70,13 @@ class TorchPackets:
         return Matrix(np.concatenate([r.data for r in rows], axis=dim))
 
 picks = method(multi, "_picks", {"torch": TorchPackets(), "np": np, "MARGIN": margin, "choose_rows": reference.choose_rows}, "MultiDecoder")
-choice_run = subprocess.run([str(args.binary.resolve()), "--choices"], text=True, capture_output=True, check=True)
-choice_frames = [json.loads(line) for line in choice_run.stdout.splitlines()]
-header, frames = choice_frames[0], choice_frames[1:]
-configs = [reference.Sampling(**{k: v for k, v in c.items() if k != "present"}) if c["present"] else None for c in header["configurations"]]
-owner = SimpleNamespace(draft_host=np.asarray(header["id_map"], dtype=np.int64))
+choice_frames, frames = [], []
+if not args.chains_only:
+    choice_run = subprocess.run([str(args.binary.resolve()), "--choices"], text=True, capture_output=True, check=True)
+    choice_frames = [json.loads(line) for line in choice_run.stdout.splitlines()]
+    header, frames = choice_frames[0], choice_frames[1:]
+    configs = [reference.Sampling(**{k: v for k, v in c.items() if k != "present"}) if c["present"] else None for c in header["configurations"]]
+    owner = SimpleNamespace(draft_host=np.asarray(header["id_map"], dtype=np.int64))
 tokens, exact_probabilities, max_probability_ulp = 0, 0, 0
 for frame in frames:
     rows = frame["rows"]
@@ -113,7 +116,15 @@ class Copy:
         return self.tokens[:count]
 copy_match = next(n.value.value for n in ast.parse(multi.read_text()).body if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "COPY_MATCH" for t in n.targets))
 chain_frames = [json.loads(line) for line in subprocess.check_output([str(args.binary.resolve()), "--chains"], text=True).splitlines()]
+assert chain_frames
+gdn = original_root / "families/qwen4_exp/cuda/gdn_multi.py"
+if args.chains_only:
+    keep_rows = method(gdn, "keep", {})
 for frame in chain_frames:
+    if args.chains_only:
+        table = SimpleNamespace(scratch=SimpleNamespace(parity=0), cur=0,
+                                segs=[(None, s["source_row"], s["source_row"] + len(s["tokens"])) for s in frame["streams"]])
+        assert keep_rows(table, [len(s["tokens"]) for s in frame["streams"]]) == [s["tokens"] for s in frame["streams"]]
     steps = []
     generation = [0]
     def stage(w, b, windows):
@@ -155,15 +166,19 @@ for frame in chain_frames:
     assert all(s.context == [] for s, _, _ in streams)
 
 receipt = {"schema": "synapse-lie.original-draft-policy-host.v1", "upstream_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
-           "original_sha256": {str(p.relative_to(original_root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in (multi, sampling)},
+           "original_sha256": {str(p.relative_to(original_root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in ((multi, sampling, gdn) if args.chains_only else (multi, sampling))},
            "binary_sha256": hashlib.sha256(args.binary.read_bytes()).hexdigest(), "numpy_version": np.__version__,
            "choice_frames": len(frames), "matching_physical_tokens": tokens, "bit_exact_confidences": exact_probabilities,
            "maximum_confidence_ulp": max_probability_ulp, "matching_chain_frames": len(chain_frames),
            "chains": chain_frames, "choices": choice_frames,
+           "candidate_consumer_tested": not args.chains_only,
            "scope": "unchanged original methods over symbolic residuals/completed candidate packets; HOST policy/sampling only",
            "gpu_candidate_extraction": False, "real_model_inference": False, "full_algorithm_parity": False, "performance_evidence": False}
 args.output.parent.mkdir(parents=True, exist_ok=True)
 with args.output.open("x") as out:
     json.dump(receipt, out, indent=2, sort_keys=True)
     out.write("\n")
-print(f"Original _draft_all matches {len(chain_frames)} complete traces; _picks matches {tokens} physical tokens, {exact_probabilities} exact confidence bits, max {max_probability_ulp} ULP (HOST ONLY)")
+if args.chains_only:
+    print(f"Original gdn_multi.keep/_draft_all match {len(chain_frames)} collective chain traces; candidate sampling is not run (HOST ONLY)")
+else:
+    print(f"Original _draft_all matches {len(chain_frames)} complete traces; _picks matches {tokens} physical tokens, {exact_probabilities} exact confidence bits, max {max_probability_ulp} ULP (HOST ONLY)")

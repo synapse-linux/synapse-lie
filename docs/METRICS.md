@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Selected drafts add actual MTP MoE submissions, without increasing main rounds
+or accepted/generated-token metrics. Plans include controller/kept scratch.
+Sixteen HOST traces establish no GPU arithmetic, acceptance rate, PP/TG or
+reactive speedup. Candidate extraction/readback timing remains unqualified.
+[Draft binding scope](CUDA-MTP-DRAFT.md).
+
 Draft metadata plans account for all controller/sampler allocations. Packet
 confidence is a raw-logit temperature-1 probability, not acceptance rate,
 quality or throughput. Proposals are unverified and add no generated-token

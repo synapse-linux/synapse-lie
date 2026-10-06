@@ -38,6 +38,10 @@ lie_status lie_cuda_qwen_collective_plan(const lie_qwen_model_weights *host,cons
     uint64_t policy;TRY(lie_qcol_policy_plan(o->slots,o->depth,&policy,e));
     z.metadata_bytes=z.slots.metadata_bytes+sizeof(lie_cuda_qwen_collective)+(uint64_t)z.slots.buffers.roles[LIE_QWB_PREFILL].options.rows*c->ngram_heads*2*8+lie_cuda_completion_storage()+lie_wake_storage()+policy;
     if(z.slots.state.has_mtp)z.metadata_bytes+=(uint64_t)o->prefill_rows*2*4;
+    if(z.slots.state.has_mtp) {
+        lie_draft_chain_options d={LIE_DRAFT_ABI,sizeof(d),o->slots,o->depth,c->vocab,SIZE_MAX};size_t n;
+        TRY(lie_draft_chain_plan(&d,&n,e));z.metadata_bytes+=n+(uint64_t)o->slots*(o->depth+1)*4;
+    }
     if(z.device_bytes<z.slots.admitted_device_bytes || z.device_bytes>o->device_budget_bytes || z.pinned_bytes>o->pinned_budget_bytes || z.metadata_bytes>o->metadata_budget_bytes)
         return fail(e,LIE_RESOURCE_LIMIT,"Original collective exceeds its admitted budgets");
     *out=z;return LIE_OK;
@@ -96,6 +100,12 @@ lie_status lie_cuda_qwen_collective_create_with_memory(lie_cuda_qwen_weights *we
     bytes=128+table_bytes(&sizes.slots)+mtp_table_bytes(&sizes.slots);void *v=NULL;cudaError_t ce=cudaMallocHost(&v,(size_t)bytes);p->pinned=(lie_cuda_span){v,v?bytes:0};TRY(result(ce,e));
     p->ngram_ids=calloc((size_t)max_rows*p->c->ngram_heads*2,sizeof(uint64_t));if(!p->ngram_ids)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate collective n-gram indices");
     if(sizes.slots.state.has_mtp) {p->absorb_tokens=calloc((size_t)o->prefill_rows*2,sizeof(int32_t));if(!p->absorb_tokens)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate immutable prompt MTP metadata");p->prompt_tokens=p->absorb_tokens+o->prefill_rows;}
+    if(sizes.slots.state.has_mtp) {
+        lie_draft_chain_options d={LIE_DRAFT_ABI,sizeof(d),o->slots,o->depth,p->c->vocab,SIZE_MAX};
+        TRY(lie_draft_chain_create(&d,&p->draft_chain,e));
+        p->draft_keep=calloc((size_t)o->slots*(o->depth+1),sizeof(int32_t));
+        if(!p->draft_keep)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate kept draft row metadata");
+    }
     lie_wake_options wake={10,SIZE_MAX};TRY(lie_cuda_completion_create(p->stream,&wake,&p->completion,e));
     for(uint32_t i=0;i<o->slots;++i) {
         p->capacities[i]=sizes.slots.state.initial_capacity;TRY(lie_pending_rows_add(p->view.gdn.core,i+1,e));
@@ -151,7 +161,7 @@ lie_status lie_qcol_mtp_tables(lie_cuda_qwen_collective *p,lie_qcol_batch *b,lie
     for(uint32_t i=0;i<b->count;++i) {
         lie_qcol_segment s=b->segments[i];
         if(s.slot>=p->options.slots || !s.rows || s.at!=rows || s.rows>b->rows-rows || (seen&(1u<<s.slot)) ||
-           p->mtp_positions[s.slot]>p->capacities[s.slot] || s.rows>p->capacities[s.slot]-p->mtp_positions[s.slot])
+           lie_qcol_mtp_first(p,b,s.slot)>p->capacities[s.slot] || s.rows>p->capacities[s.slot]-lie_qcol_mtp_first(p,b,s.slot))
             return fail(e,LIE_INVALID,"MTP segments exceed their independent cache capacity");
         rows+=s.rows;seen|=1u<<s.slot;
     }
@@ -159,7 +169,7 @@ lie_status lie_qcol_mtp_tables(lie_cuda_qwen_collective *p,lie_qcol_batch *b,lie
     for(uint32_t i=0;i<b->count;++i) {
         lie_qcol_segment s=b->segments[i];const lie_cuda_qwen_slot_view *st=p->view.states+s.slot;
         for(unsigned f=0;f<6;++f) {lie_cuda_span v=st->head_cache[f];if(!p->options.kv_bits && (f==2 || f==3))v=(lie_cuda_span){0};p->mtp_cache[i][f]=(lie_row_pointer_loan){(uint64_t)(uintptr_t)v.data,v.bytes};}
-        p->mtp_segments[i]=(lie_row_tables_segment){p->mtp_positions[s.slot],s.rows,{p->mtp_cache[i],6*sizeof(lie_row_pointer_loan)},{0}};
+        p->mtp_segments[i]=(lie_row_tables_segment){lie_qcol_mtp_first(p,b,s.slot),s.rows,{p->mtp_cache[i],6*sizeof(lie_row_pointer_loan)},{0}};
         p->mtp_position_loans[i]=st->mtp_pos;p->mtp_capacities[i]=p->capacities[s.slot];
     }
     p->mtp_tables=(lie_row_tables_args){1,sizeof(p->mtp_tables),b->count,1,6,0,16,{p->mtp_segments,(uint64_t)b->count*sizeof(lie_row_tables_segment)}};
@@ -219,6 +229,7 @@ static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collecti
     }
     /* Everything below can submit ordered copies: uncertain failure poisons. */
     p->phase=LIE_QCOL_FAILED;
+    p->draft_valid=0;
     if(rows[1])for(uint32_t i=0;i<p->options.slots;++i) {
         lie_cache_slot_status s;TRY(lie_cache_policy_slot(p->policy,i,&s,e));
         if(s.phase==LIE_CACHE_SLOT_FILLING) {
@@ -304,6 +315,7 @@ static lie_status finish_commit(lie_cuda_qwen_collective *p,lie_error *e) {
     p->cycle_active=0;p->phase=LIE_QCOL_IDLE;++p->rounds;return LIE_OK;
 }
 static lie_status step(lie_cuda_qwen_collective *p,lie_error *e) {
+    if(p->phase==LIE_QCOL_DRAFT_STAGE || p->phase==LIE_QCOL_DRAFT_DEVICE)return lie_qcol_draft_step(p,e);
     if(p->phase==LIE_QCOL_IO) {uint32_t ready[2];for(unsigned r=0;r<2;++r)TRY(stage(p,p->batch+r,ready+r,e));if(ready[0] && ready[1])p->phase=LIE_QCOL_RUNNABLE;return LIE_OK;}
     if(p->phase==LIE_QCOL_RUNNABLE) {
         if(!p->embedded) {TRY(lie_qcol_embed(p,e));p->embedded=1;return LIE_OK;}
@@ -356,7 +368,7 @@ lie_status lie_qcol_state_reset(lie_cuda_qwen_collective *p,uint32_t slot,lie_er
     for(unsigned j=0;j<6;++j)if(zero[j].bytes)TRY(result(cudaMemsetAsync(zero[j].data,0,(size_t)zero[j].bytes,p->stream),e));
     memset(p->slots->states[slot].cur,0,sizeof(p->slots->states[slot].cur));for(uint32_t j=0;j<p->view.layout->state.history_rows;++j)p->slots->states[slot].history[j]=p->c->ple_eos;
     TRY(lie_qcol_retire(p,p->prompt_lasts+slot,e));
-    p->positions[slot]=p->pending_kept[slot]=p->mtp_positions[slot]=0;
+    p->positions[slot]=p->pending_kept[slot]=p->mtp_positions[slot]=p->mtp_drafted[slot]=0;p->draft_valid=0;
     return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_reset(lie_cuda_qwen_collective *p,uint32_t slot,lie_error *e) {
@@ -394,6 +406,7 @@ lie_status lie_cuda_qwen_collective_close(lie_cuda_qwen_collective **out,lie_err
     if(p->pipeline_pinned) {TRY(lie_qwen_ple_pipeline_unpin(p->pipeline,e));p->pipeline_pinned=0;}
     if(p->weights_pinned) {TRY(lie_cuda_qwen_weights_unpin(p->weights,e));p->weights_pinned=0;}
     if(p->memory_pinned) {TRY(lie_cuda_memory_unpin(p->memory,e));p->memory_pinned=0;}
+    lie_draft_chain_close(&p->draft_chain);free(p->draft_keep);
     free(p->ngram_ids);free(p->absorb_tokens);free(p);*out=NULL;return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_cancel(lie_cuda_qwen_collective *p,lie_error *e) {
