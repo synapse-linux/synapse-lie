@@ -65,6 +65,13 @@ lie_status lie_cuda_attn_block_multi_enqueue_summed(const lie_cuda_attn_block_ar
  * submission. No allocation/upload/wait/worker or accepted frontier. */
 lie_status lie_cuda_attn_block_multi_storage_validate(const lie_cuda_attn_block_args *,const lie_cuda_attn_multi_storage_binding *,lie_cuda_span,lie_error *);
 lie_status lie_cuda_attn_block_multi_storage_enqueue_summed(const lie_cuda_attn_block_args *,const lie_cuda_attn_multi_storage_binding *,lie_cuda_span,lie_error *);
+/* Original text prefill with actual single-sequence cache extent, fixed QSA
+ * stride and compact partials. Pool once per complete piece, then <=256-row
+ * windows with actual end bounds. Global capacity<=2048 skips all QSA work;
+ * retained LIE statuses are initialized separately. No allocation/wait/worker
+ * or accepted frontier. All operands remain borrowed through completion/drain. */
+lie_status lie_cuda_attn_block_prefill_storage_validate(const lie_cuda_attn_block_args *,uint32_t,lie_cuda_span,lie_error *);
+lie_status lie_cuda_attn_block_prefill_storage_enqueue_summed(const lie_cuda_attn_block_args *,uint32_t,lie_cuda_span,lie_error *);
 #ifdef __cplusplus
 }
 #endif

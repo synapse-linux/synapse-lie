@@ -1,5 +1,18 @@
 # Provenance and dependency boundaries
 
+The C17 actual-cache text prefill block/layer, validation and HOST fixtures are
+first-party MIT ownership work. New CUDA scalar-window dispatch reuses the
+attributed chunk body and derives a compact/grouped merge from the existing
+attributed multi merge; its compilation/numerical equivalence remains open.
+Seventeen retained CUDA bodies and five legacy C17 runtimes are unchanged.
+The oracle executes frozen original KVCache/State/AttnScratch/qsa_pool/qsa_rows/
+attention/attn_block AST bodies unchanged, with shape-only tensors and recorded
+QMM/glue/numerical calls. It keeps original 256-row scratch and compares used
+prefixes. 33 focused HOST executions and 2,076 original structural comparisons
+pass. Existing pins/licenses/notices/imports remain intact; no production
+Python dependency or new model/performance claim is introduced.
+[Source-bound receipt](../docs/CACHE-STORAGE.md#text-prefill-with-actual-cache-extents).
+
 Storage-bound block/deferred-layer descriptors, C17 composition and HOST
 fixtures are first-party MIT ownership work, preserving original projection/
 attention/gate/deferred HC/MoE order. Eleven attributed CUDA bodies and three

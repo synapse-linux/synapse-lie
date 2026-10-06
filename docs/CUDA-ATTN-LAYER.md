@@ -1,5 +1,11 @@
 # Native complete attention decoder layer
 
+An additive deferred text prefill storage layer composes HC, original prefill
+windows, second HC and MoE using actual retained cache loans. Its incoming
+branch and disjoint pending output have fail-stop HOST lifetime qualification;
+new CUDA dispatch and model selection remain unqualified. Existing public
+layouts/entry behavior stay unchanged. [Contract and receipt](CACHE-STORAGE.md#text-prefill-with-actual-cache-extents).
+
 The additive C17 `lie_cuda_attn_layer` API connects attention HC readout,
 original-weight attention, residual writeback, MLP HC readout and all routed/shared
 MoE experts. Ordered MoE combination is fused into the final HC writeback.

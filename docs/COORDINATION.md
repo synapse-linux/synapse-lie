@@ -1,5 +1,17 @@
 # DS4 / synapse-lie coordination
 
+## Text prefill storage HOST checkpoint — 2026-10-06
+
+Only feature/dgx-spark source, persistent local HOST builds/evidence and docs
+change. 33 focused CTest executions and 2,076 unchanged-original structural
+comparisons pass with leak detection enabled. Seventeen legacy CUDA bodies and
+five legacy runtimes remain unchanged; the new compact/grouped scalar CUDA
+dispatch is source-only, uncompiled and model-unselected. Actual preparation,
+inventory, fixture and UBSan bounds failures stay immutable. No remote/GPU
+action, lease/reservation, model hash/conversion, service, tuning, publication
+or .157/.161/DS4/MTP/vision action occurs. Dedicated `.158` SDK/operator/model
+work still needs fresh admission. [Receipt](CACHE-STORAGE.md#text-prefill-with-actual-cache-extents).
+
 ## Storage-bound block/deferred-layer HOST checkpoint — 2026-10-06
 
 Only feature/dgx-spark source, persistent local HOST builds/evidence and docs

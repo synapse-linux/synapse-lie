@@ -1,5 +1,13 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Prefill's 244 block/layer geometries, 9,912/22,576 injected errors per
+configuration, 33 focused HOST executions and 2,076 original structural
+comparisons are qualification counts. Fixed score stride, actual cache extent
+and compact partial prefixes describe loans, not resident GPU memory or
+accepted tokens. No metric ABI, PP/TG measurement or reactive speedup is
+established by these controls. The new CUDA dispatch and model selection still
+require GPU qualification. [Scope](CACHE-STORAGE.md#text-prefill-with-actual-cache-extents).
+
 The enclosing storage-bound block/deferred-layer campaign passes24 focused
 HOST executions and612 original comparisons.240 composed geometries and8347
 injected submissions per configuration are fixture qualification counts.

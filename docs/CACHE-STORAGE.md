@@ -1,6 +1,74 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Reactive cache byte-storage ownership
 
+## Text prefill with actual cache extents
+
+Additive C17 text prefill block/deferred-layer entries take actual cache
+capacity separately from existing fixed `args.capacity`. Exact six cache-plane
+loans use actual positions; scores keep `ceil(fixed/4)` columns and partials use
+`NCH=ceil(min(fixed,2051)/512)`. Input mode 1, BF16 output projection, text rotary
+mode and `tile_rows=min(rows,256)` are required. Existing public layouts and
+legacy entry behavior stay unchanged.
+
+The path preserves original input projection/preparation, one pooling launch
+for the entire piece, per-256-row scoring/selection/attention windows, gate and
+BF16 output projection. Fixed extents at most 2048 skip numerical pool/score/
+selection, as in the original. Explicit LIE status reset/control remains.
+Each window keeps its own context end and slices Q/IQ/output at the original
+row offsets. A submission error stops immediately. No allocation, upload,
+worker, wait or accepted frontier is introduced by this composition.
+
+The deferred layer preserves first HC, attention, second HC, MoE and check
+order. Previous branches may reuse released numerical scratch but cannot alias
+retained position/cache loans or immutable HOST metadata. Pending output is
+aligned/disjoint from HOST owners, guards and used DEVICE spans; it remains
+unchanged on every refusal or callback failure. Prefill QMM intentionally
+ignores sums while retaining its HC connection, validated by the HC owner.
+Cache candidates remain borrowed until completion or checked failed draining.
+
+New scalar CUDA source uses compact NCH and original grouped HK merge geometry
+`(rows,2)` with 128 threads, derived from the existing attributed multi merge.
+It calls the retained chunk body. No compilation, numerical-equivalence or
+actual-model claim follows from this source preparation. Seventeen legacy
+CUDA bodies and five legacy C17 runtime files remain SHA-identical to their
+recorded checkpoints. The new merge is explicitly a new unqualified entry;
+the source audit does not imply that the entire numerical source is unchanged.
+
+Eleven focused HOST suites pass in GCC Debug, Clang Release and ASan/UBSan/
+LeakSanitizer: 33 executions. Each configuration covers 244 block and 244 layer
+geometries, KV8/BF16, fixed extents 128 through 1048583, actual extents 17 through
+1048583, rows 1/33/257/513/2048/2083 and first/end-of-capacity windows. Each
+configuration injects 9,912 block and 22,576 layer submission errors; all layer
+contracts pass 840 initial/prior-branch and fused/unfused scenarios. Metadata,
+cache/guard/operand overlap and pending-output refusal controls pass.
+
+The HOST oracle executes unchanged frozen `KVCache`, `State.__init__`,
+`AttnScratch.__init__`, `qsa_pool`, `qsa_rows`, `attention`, `_caches` and
+`attn_block` bodies with shape-only tensors and recorded numerical calls. The
+original scratch owns 256 rows even for a short piece; only the native used
+prefixes are compared. Each configuration passes 488 original prefill cases
+plus retained multi-composition30/multi30/QSA144 cases: 2,076 structural
+comparisons total. There is no CPU numerical forward, real 1M model context,
+GPU memory-fit, model throughput or reactive-gain evidence.
+
+Final records are `evidence/prefill-storage-host-r3` and
+`evidence/prefill-storage-san-r3`; offline assembly is
+`evidence/prefill-storage-receipt-r1/assemble.py`. The
+[source/artifact-bound receipt](benchmarks/2026-10-06/read-ahead/prefill-storage-host-qualified.json)
+has SHA256 `4eacd07c690e30584a0d7c6f78664e74d8225d595511124f2731233a5a4be585`.
+It binds 76 direct pre/post-hashed files, 57 artifacts/build records, 71 final
+raw files and 27 separate preparation records. Preparation build/fixture/
+inventory failures and the UBSan descriptor-array bounds failure retain actual
+exits. The extra HOST owner now has its own array slot. Leak detection remains
+enabled. No remote/GPU action or reservation occurs.
+
+Next are original-profile model selection, dynamic state/graph/session and
+sealed DEVICE capacities, original stream-ordered allocator/memory gate,
+shared buffers/transfers/converged batching and fresh ARM64/SM121/operator/
+full-model/fault/matched uninstrumented performance qualification.
+
+## Shared byte owner qualification
+
 The shared C17 `lie_cache_storage` owner implements initial allocation and
 per-layer relocation of byte planes. Six focused Debug GCC, Release Clang and
 ASan/UBSan/LeakSanitizer CTest executions pass. Thirty-six unchanged-original

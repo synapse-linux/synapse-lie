@@ -1,5 +1,33 @@
 # Isolated OpenAI reactive API increment
 
+## Original text prefill storage flow HOST-qualified — 2026-10-06
+
+Actual cache extents now reach an additive C17 prefill block and deferred
+HC/MoE layer. Input projection/preparation, whole-piece pooling, original
+256-row scoring/selection/attention windows, gate and BF16 output projection
+retain original order. Scores use the fixed extent; partials use compact NCH.
+At fixed extents at most 2048, original numerical score/select calls are absent.
+No allocation, upload, worker, wait or accepted frontier is introduced.
+
+Eleven focused suites pass in GCC Debug, Clang Release and ASan/UBSan/LSan:
+33 executions. Each configuration exercises 244 block and 244 layer geometries,
+9,912/22,576 injected submission errors and 840 layer scenarios. All 2,076
+unchanged-original structural comparisons pass, including retained multi/QSA
+controls. Original scratch still owns 256 rows; the oracle compares used
+prefixes, not complete allocator/layout equality. Seventeen legacy CUDA bodies
+and five legacy runtimes remain identical. New scalar compact/grouped CUDA
+dispatch is uncompiled and has no numerical/model qualification.
+
+Receipt 4eacd07c690e30584a0d7c6f78664e74d8225d595511124f2731233a5a4be585
+binds 76 direct files, 57 artifacts/build records, 71 final raw files and 27
+preparation records. Failures retain actual exits: preparation build 2,
+fixture connection failures 8, runner inventory failure 1 and descriptor-array
+bounds failure 8 caught by UBSan. The array now accommodates the extra HOST
+owner; leak detection remains enabled. No remote/GPU action or reservation
+occurs. Next: select the new prefill in the original-profile model, then actual
+dynamic state, original allocator/memory gate/shared buffers/transfers/batching
+and fresh numerical/model/matched timing gates. [Exact scope](CACHE-STORAGE.md#text-prefill-with-actual-cache-extents).
+
 ## Dynamic multi block/deferred layer HOST-qualified — 2026-10-06
 
 Additive C17 storage binding now reaches input/output projection, multi

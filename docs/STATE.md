@@ -1,5 +1,15 @@
 # C17 prefix state and RAM cache
 
+The additive actual-cache prefill block/deferred layer retains all six cache
+planes and its DEVICE position through completion or checked failed draining.
+The previous HC/MoE branch may reuse released numerical scratch but cannot
+overwrite retained cache/position or immutable HOST metadata. A disjoint pending
+descriptor remains unchanged on every refusal/submission failure. Prompt windows
+do not commit accepted tokens, versions or recurrent banks. 33 focused HOST
+executions and 2,076 original structural comparisons pass. Actual state still
+allocates its final extent; original-profile model selection, dynamic growth
+and GPU state/fault qualification remain. [Scope](CACHE-STORAGE.md#text-prefill-with-actual-cache-extents).
+
 Storage-bound blocks/deferred layers now retain exact per-stream capacities,
 tables, positions and cache loans while consuming a previous HC/MoE branch.
 Its released scratch may be reused; retained loans may not alias it. Pending

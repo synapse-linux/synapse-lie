@@ -1,5 +1,14 @@
 # synapse-lie — Local Inference Engine
 
+Text prefill now has an additive C17 path for actual KV/index/pool extents,
+fixed QSA score stride and original 256-row attention windows. It pools once
+per prompt piece and skips score/selection when the fixed extent is at most
+2048. Block and deferred-layer lifetime controls pass 33 focused HOST CTest
+executions and 2,076 unchanged-original structural comparisons in Debug,
+Release and ASan/UBSan/LSan. The new grouped CUDA merge is source-only: model
+selection, GPU numerical checks and performance measurements remain pending.
+[Prefill qualification and remaining gates](docs/CACHE-STORAGE.md#text-prefill-with-actual-cache-extents).
+
 Dynamic multi-stream attention now carries each request's actual KV/index/pool
 loans through C17 projection, attention and deferred HC/MoE layers, preserving
 original fixed score stride and compact partial buffers.24 focused HOST CTest
@@ -7,14 +16,14 @@ executions and612 unchanged-original comparisons pass in Debug, Release and
 ASan/UBSan/LSan. Each configuration covers240 composed geometries and8347
 injected submission failures. Eleven CUDA bodies and three legacy runtime units
 stay unchanged; new DEVICE guards remain source-only and not model-selected.
-Prefill, dynamic state and fresh GPU/model integration remain.
+Prefill model selection, dynamic state and fresh GPU/model integration remain.
 [Exact qualification and integration gates](docs/CACHE-STORAGE.md).
 
 The QSA primitive now separates actual cache storage from fixed score-column
 stride through additive C17 contracts/enqueue entries.12 focused HOST test
 executions and432 unchanged-original shape/launch comparisons pass; the
 numerical kernel source body is unchanged. CUDA wrappers are not yet compiled
-or selected by the model. Original prefill and dynamic model state integration remain
+or selected by the model. Original prefill model selection and dynamic state integration remain
 before whole algorithm/performance acceptance. [Storage/stride scope](docs/CACHE-STORAGE.md).
 
 The [shared C17 cache-storage owner](docs/CACHE-STORAGE.md) now passes six

@@ -30,6 +30,15 @@ typedef struct {
  * All used spans aligned4/disjoint, unused scale spans empty. */
 lie_status lie_cuda_attention_layout(const lie_cuda_attention_args *,lie_cuda_attention_sizes *,lie_error *);
 lie_status lie_cuda_attention_validate(const lie_cuda_attention_args *,lie_cuda_attention_sizes *,lie_error *);
+/* Additive original scalar-window storage contract. capacity is the fixed
+ * workspace extent, cache_capacity is actual K/V/scales storage. Require
+ * rows<=context<=cache_capacity<=capacity. Original partial NCH is
+ * ceil(min(capacity,2051)/512); global QSA is capacity>2048. Legacy layouts
+ * and entries remain unchanged. Dense non-QSA rows ignore IDs/counts/sparse.
+ * HOST shape validation is not DEVICE sealing or numerical qualification. */
+lie_status lie_cuda_attention_storage_layout(const lie_cuda_attention_args *,uint32_t,lie_cuda_attention_sizes *,lie_error *);
+lie_status lie_cuda_attention_storage_validate(const lie_cuda_attention_args *,uint32_t,lie_cuda_attention_sizes *,lie_error *);
+lie_status lie_cuda_attention_storage_enqueue(const lie_cuda_attention_args *,uint32_t,lie_error *);
 /* Enqueue reset -> plan/guard -> chunks -> merge, on the caller's stream.
  * No allocation, host wait, new thread or committed frontier. Failed plan or
  * chunk rows leave out untouched; other candidate heads/rows may be dirty.

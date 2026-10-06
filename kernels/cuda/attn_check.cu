@@ -52,3 +52,10 @@ extern "C" lie_status lie_cuda_attn_block_check(const lie_cuda_attn_block_args *
     if (r==cudaSuccess) return LIE_OK;
     if (e) std::snprintf(e->message,sizeof(e->message),"CUDA attention candidate check: %s; drain stream",cudaGetErrorString(r));return LIE_BACKEND_FAILED;
 }
+extern "C" lie_status lie_cuda_attn_prefill_dense_reset_enqueue(const lie_cuda_attn_block_args *a,lie_error *e) {
+    cudaStream_t stream=(cudaStream_t)a->prep.stream;cudaError_t r=cudaMemsetAsync(a->index.pool_status.data,0,4,stream);
+    if(r==cudaSuccess)r=cudaMemsetAsync(a->index.row_status.data,0,(size_t)a->index.rows*4,stream);
+    if(r==cudaSuccess)r=cudaMemsetAsync(a->selection.status.data,0,(size_t)a->selection.rows*4,stream);
+    if(r==cudaSuccess)return LIE_OK;
+    if(e)std::snprintf(e->message,sizeof(e->message),"CUDA dense prefill status initialization: %s; drain stream",cudaGetErrorString(r));return LIE_BACKEND_FAILED;
+}

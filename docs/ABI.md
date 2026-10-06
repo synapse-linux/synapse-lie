@@ -1,5 +1,16 @@
 # Experimental transitional execution ABI 2
 
+Additive scalar attention `*_storage` entries and prefill block/deferred-layer
+entries take actual cache capacity separately from the existing fixed
+`args.capacity`. Existing public structures and entries remain unchanged.
+Prefill requires text rotary mode, input mode 1, BF16 output and
+`tile_rows=min(rows,256)`. Exact six-plane cache loans and all duplicate used
+prefixes are checked before submission. Incoming branches cannot alias retained
+position/cache metadata; pending HOST output is disjoint and written only after
+successful submission/check. No frontier publication is introduced. 33 focused
+HOST executions and 2,076 original structural comparisons pass; new CUDA
+dispatch/model selection remain pending. [Contract](CACHE-STORAGE.md#text-prefill-with-actual-cache-extents).
+
 Additive `lie_cuda_attn_multi_storage_binding` ABI1 borrows the existing
 base binding plus HOST/DEVICE capacities for block/deferred-layer composition.
 Descriptors are derived, not independently supplied. New `*_multi_storage_*`

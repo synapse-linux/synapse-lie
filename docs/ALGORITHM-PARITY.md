@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Actual-cache text prefill block/deferred-layer composition now follows
+unchanged-original input projection/prep, whole-piece pooling, 256-row windows,
+gate/output projection and deferred HC/MoE order. Original fixed score stride,
+compact NCH and numerical call suppression under the QSA threshold agree in
+HOST controls: 33 focused CTest executions and 2,076 original structural
+comparisons. The oracle keeps original 256-row scratch and compares used
+prefixes. Seventeen legacy CUDA bodies and five legacy runtimes stay unchanged;
+new scalar compact/grouped CUDA source is uncompiled and unqualified. This
+closes the stated HOST prefill contract. Actual model selection, dynamic state,
+original allocator/memory gate/shared buffers/transfers/batching and fresh
+whole-model/matched timing gates remain. [Receipt](CACHE-STORAGE.md#text-prefill-with-actual-cache-extents).
+
 The current mapped-PLE/reserve path now passes a fresh source-bound ARM64 SDK:
 40 focused Release/sanitizer controls,23 current C17 units and actual bench
 linking, with68 archives and retained numerical members preserved. No CUDA
