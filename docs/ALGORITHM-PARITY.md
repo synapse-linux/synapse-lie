@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Main speculative prefix verification and actual partial State commit now
+have a C17 binding: completed sampled metadata feeds original acceptance,
+GDN counts, PLE history/shift and positions. Debug10/sanitizer10 pass; 1,800
+original HOST trees and 38 collective segments match original accept/keep/
+commit. Main GPU sampling/request output integration, reconfiguration and
+remaining copy/single/warm/cut/prefix/pressure branches still precede whole
+GPU numerical and matched performance acceptance. Bench remains AR.
+[Current verification boundary](CUDA-MAIN-VERIFY.md).
+
+The preceding candidate checkpoint retains its recorded qualification scope.
+
 Original candidate packet production is now connected to prepared collective
 drafts in C17 source: ordered BF16 filtering/F32 conversion, original numerical
 components, separate float indices, concatenation, one D2H and automatic mapped
@@ -99,7 +110,8 @@ prompt priority/starvation/share and selected-prompt PLE read-ahead. C1/C2
 greedy output matches qualify those recorded executions, not every original
 branch. Three substantial functional groups remain:
 
-1. Complete main speculative verification/partial acceptance, request sampling
+1. Complete main GPU sampling and request/output speculative integration,
+   following the HOST-qualified verification/partial acceptance above; sampling
    reconfiguration, copy-index/single-engine draft branches and original
    constructor synthetic warmup, partial cut and retirement/reset sequence.
 2. Connect remembered-prefix ownership, snapshot/restore and speculative

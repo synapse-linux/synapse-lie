@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+`draft_accept.h` ABI1 exposes model/platform/client-independent planned HOST
+tree acceptance, with disjoint caller dictionary/path loans and atomic refusal.
+Additive collective `verify`/`verified_get` preserve options/status/phase layouts
+and ABI2. Immutable accepted counts remain borrowed through queued commit;
+verified output loans publish only after checked completion, and expire at
+begin/reset/make_room/close. Main sampling production and stream-output policy
+remain separate. Private owner layout and new C17 compilation units require a
+fresh coherent provider/core/client rebuild before CUDA use.
+[Exact contract and scope](CUDA-MAIN-VERIFY.md).
+
 Independent `cuda_draft_packet.h` ABI1 owns shared-pool DEVICE/scan and pinned
 packet loans plus HOST sampling metadata. Enqueue adds one small packet/status
 D2H, with an explicit four-byte suffix outside the original numeric columns.

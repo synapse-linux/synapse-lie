@@ -93,6 +93,7 @@ lie_status lie_cuda_qwen_collective_admit(lie_cuda_qwen_collective *p,uint32_t p
 }
 lie_status lie_cuda_qwen_collective_make_room(lie_cuda_qwen_collective *p,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));if(p->phase!=LIE_QCOL_IDLE)return fail(e,LIE_INVALID,"Collective round has not retired");
+    p->verify_valid=0;
     p->phase=LIE_QCOL_FAILED;const uint32_t *ended_slots;uint32_t count;
     TRY(lie_cache_policy_make_room(p->policy,&ended_slots,&count,e));
     (void)ended_slots;(void)count;p->phase=LIE_QCOL_IDLE;return LIE_OK;

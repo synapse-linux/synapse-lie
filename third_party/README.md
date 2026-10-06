@@ -1,5 +1,13 @@
 # Provenance and dependency boundaries
 
+MIT C17 `draft_accept.c` and collective verification translate frozen
+TensorFold17c73e189f5e6a5304cda7ea37f086f9c49b4788 `cuda.streams.accept`,
+`gdn_multi.keep`, `MultiDecoder.round` and `forward.commit(states=False)`.
+Original MIT notices remain in TensorFold-LICENSE and the source capsule.
+Unchanged original AST methods run only over HOST token/tree/State metadata
+fixtures; no neural forward or Torch/Python production delegation is added.
+[Qualified boundary](../docs/CUDA-MAIN-VERIFY.md).
+
 The MIT C17 packet owner and collective admission/binding translate frozen
 TensorFold17c73e18 `_picks` tensor/sampling order and preserve its default head
 IDs. Small typed CUDA copy/cast/concatenation kernels are first-party code;

@@ -64,7 +64,12 @@ struct lie_cuda_qwen_collective {
     int32_t *draft_keep;
     uint32_t draft_active,draft_valid;
     uint64_t draft_round;
-    uint32_t next_positions[LIE_QCOL_SLOTS];
+    int32_t *verify_parents,*verify_tokens;
+    uint32_t *verify_path;
+    void *verify_workspace;
+    size_t verify_workspace_bytes;
+    uint32_t verify_pending,verify_valid,verify_count;
+    lie_cuda_qwen_collective_verified verified[LIE_QCOL_SLOTS];
     uint64_t *ngram_ids;
     lie_qcol_batch batch[2];
     lie_qcol_batch mtp;
@@ -104,6 +109,7 @@ lie_status lie_qcol_embed(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_layer(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_finish(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_commit(lie_cuda_qwen_collective *,lie_error *);
+lie_status lie_qcol_accept_prefix(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_commit_prompt(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_tables(lie_cuda_qwen_collective *,lie_error *);
 /* Original mtp_compute on already staged IDs/streams/LAST and held flags.

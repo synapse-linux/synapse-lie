@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Original token verification now selects partial main-State prefixes in the
+shared C17 core, with matching GDN counts, PLE history/shift and positions.
+Verified outputs become available only after the existing checked commit.
+Ten Debug/sanitizer suites pass; 1,800 original HOST tree cases and 38 collective
+segments match original accept/keep/commit. Main GPU sampling/request output
+integration, warm/cut/prefix/pressure and numerical/performance acceptance remain
+open; bench stays AR. [Current boundary](docs/CUDA-MAIN-VERIFY.md).
+
+The following component checkpoints retain their recorded qualification scope.
+
 Prepared collective drafts now produce original small candidate packets and
 consume them in the C17 core before the existing completion frontier. Optional
 BF16 filtering, F32/top-k/max/logsumexp, float indices, one D2H and mapped
@@ -8,8 +18,6 @@ sampling are connected; clients need no numerical picker. Eight Debug/sanitizer
 controls pass, with 30 original HOST packet cohorts and 38 exact picks/confidences.
 CUDA math, speculative acceptance and whole-engine/performance remain open;
 bench stays AR. [Current packet flow and exact scope](docs/CUDA-DRAFT-PACKET.md).
-
-The following component checkpoints retain their original qualification scope.
 
 Original single/multiblock radix top-k now has standalone C17 ownership and
 selected CUDA source: 27 original definitions are mechanically preserved,
@@ -527,7 +535,7 @@ it; its fresh synthetic GPU and observed128K model controls pass. The preceding 
 The [HC writeback/normalization conversion](docs/DGX-HC-WRITE-NORM.md) now passes
 all12 frozen-build CPU/CUDA qualification arms on dedicated .158. All47 original
 private fields match in six controls, with60 guarded cases per control;
-all282 raw byte witnesses and384 archive members verify. Full128K model capture
+all282 raw byte witnesses and 384 archive members verify. Full128K model capture
 also matches all548 observed fields,256 full logits/IDs and actual6144 write/norm
 selections. Separate uninstrumented controls measure prefill1828.688/2345.349
 and decode26.095/31.002 tok/s, one paired AR trial without MTP. All1802 archived

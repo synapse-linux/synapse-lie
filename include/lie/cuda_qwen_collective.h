@@ -7,6 +7,7 @@
 #include "lie/memory_live.h"
 #include "lie/prompt_policy.h"
 #include "lie/draft.h"
+#include "lie/draft_accept.h"
 #include "lie/cuda_draft_packet.h"
 #ifdef __cplusplus
 extern "C" {
@@ -192,6 +193,30 @@ int lie_cuda_qwen_collective_fd(const lie_cuda_qwen_collective *);
  * are intentionally outside this entry. Commit is asynchronous. Continue step
  * until IDLE before reuse/reset/close. Failure poisons, never rolls back state. */
 lie_status lie_cuda_qwen_collective_accept(lie_cuda_qwen_collective *,lie_error *);
+typedef struct {
+    uint32_t slot,rows,remaining_outputs,eos_count;
+    const int32_t *sampled,*eos;
+} lie_cuda_qwen_collective_verification;
+typedef struct {
+    uint32_t slot,window_rows,kept,accepted_drafts;
+    const int32_t *tokens; /* Original path[1:] operands followed by terminal. */
+} lie_cuda_qwen_collective_verified;
+/* READY only, in the actual DECODE segment order, every segment once.
+ * Original streams.accept over chain parents, then gdn_multi.keep and
+ * commit(states=False): only the verified prefix advances GDN, PLE and pos.
+ * Main sampled rows must already come from completed original GPU sampling;
+ * this metadata entry does not produce them or qualify stochastic sampling.
+ * Positive remaining_outputs is required for an admitted live request.
+ * All input validation precedes submission. Tokens/EOS may be released after
+ * return. Uses the existing asynchronous COMMIT frontier, no new event/wait.
+ * Prompt pieces retain complete acceptance. No stream emit/grammar mutation
+ * or new-output-dependent request termination is performed by this entry. */
+lie_status lie_cuda_qwen_collective_verify(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_verification *,uint32_t,lie_error *);
+/* IDLE after checked verification commit. Owned immutable metadata, in decode
+ * segment order; output count equals kept. Refusal preserves both outputs.
+ * Loans expire at next main begin, reset, make_room or close. These tokens
+ * are verified but are not yet delivered by a request/output controller. */
+lie_status lie_cuda_qwen_collective_verified_get(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_verified **,uint32_t *,lie_error *);
 lie_status lie_cuda_qwen_collective_reset(lie_cuda_qwen_collective *,uint32_t slot,lie_error *);
 /* Stops future submission; close performs actual retirement. Cancellation of
  * this mutable original flow abandons all contexts owned by the cohort. */

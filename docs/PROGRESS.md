@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original main verification and partial State acceptance — 2026-10-06
+
+Generic C17 `draft_accept` preserves original first-child/EOS/root/room
+semantics with planned caller loans. The actual collective now consumes
+completed sampled metadata and selects original prefix counts/output IDs,
+GDN keep operands, PLE shifts/history and positions. Prompt pieces stay full;
+verified outputs publish only after the existing checked COMMIT completion.
+No new worker/event/wait or verification execution allocation is introduced.
+
+Debug10 and ASan/UBSan/LeakSanitizer10 pass outside ptrace. 1,800 original
+tree cases and 38 BF16/KV8 segments over 20 cohorts match unchanged original
+accept/keep/commit methods. Next-round pending rows, two mixed prompt cohorts,
+input refusal, delayed completion and five failed-commit retirements pass.
+Two oracle fixture exits1 and ptrace LSAN exit8 remain preserved. SDK/GPU
+numerics are unqualified; bench stays AR. Complete main sampling/request output,
+reconfiguration/copy/single/warm/cut/prefix/pressure and integrated numerical/
+performance gates remain. [Contract and receipt](CUDA-MAIN-VERIFY.md).
+
 ## Original candidate packet producer and automatic core sampling — 2026-10-06
 
 The independent C17 packet owner now binds selected BF16/F32 cohorts to

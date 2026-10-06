@@ -77,7 +77,7 @@ static lie_status shift_one(lie_cuda_qwen_collective *p,lie_qcol_batch *b,uint32
     lie_cuda_span *window=&p->windows[slot][plane];
     lie_cuda_span ptr=sub(b->flags[15],0,8),count=sub(b->flags[16],0,4),starts=sub(b->flags[17],0,8);
     TRY(lie_qcol_fill(ptr,(uint64_t)(uintptr_t)window->data,8,p->stream,e));
-    TRY(lie_qcol_fill(count,n,4,p->stream,e));TRY(lie_qcol_fill(starts,(uint64_t)n<<32,8,p->stream,e));
+    TRY(lie_qcol_fill(count,(uint32_t)p->kept[slot],4,p->stream,e));TRY(lie_qcol_fill(starts,(uint64_t)n<<32,8,p->stream,e));
     lie_cuda_window_shift_args a={.abi_version=1,.struct_bytes=sizeof(a),.layers=1,.streams=1,.rows=n,.max_rows=n,.channels=channels,.taps=taps,.row_stride=stride,.layer_stride=(uint64_t)n*stride,
         .launch=p->shift,.stream=p->stream,.window_loans={window,sizeof(*window)},.kept={p->kept+slot,4},.starts={p->starts[slot],8}};
     a.buffers[LIE_WINDOW_SHIFT_NEW]=rows;a.buffers[LIE_WINDOW_SHIFT_TABLE]=ptr;a.buffers[LIE_WINDOW_SHIFT_COUNTS]=count;a.buffers[LIE_WINDOW_SHIFT_STARTS]=starts;
@@ -384,7 +384,7 @@ static lie_status commit_role(lie_cuda_qwen_collective *p,unsigned role,lie_erro
         for(uint32_t i=0;i<b->count;++i) {lie_qcol_segment s=b->segments[i];
             if(p->c->ple_count) {uint32_t wide=p->c->hidden*p->c->hc_streams;
                 TRY(shift_one(p,b,s.slot,p->view.layout->state.linear_layers,sub(tensor(b,LIE_QWB_PLE_NROW),(uint64_t)s.at*wide*2,(uint64_t)s.rows*wide*2),s.rows,wide,(p->c->ple_kernel-1)*p->c->ngram_size,wide,e));}
-            TRY(lie_qcol_fill(p->view.states[s.slot].pos,p->positions[s.slot]+s.rows,4,p->stream,e));
+            TRY(lie_qcol_fill(p->view.states[s.slot].pos,p->positions[s.slot]+(uint32_t)p->kept[s.slot],4,p->stream,e));
         }
     return LIE_OK;
 }

@@ -37,6 +37,8 @@ static lie_qwen_mtp_weight_view mtp_view;
 static lie_qcol_batch *mtp_active;
 static lie_cuda_qwen_collective *absorb_owner;
 static lie_cuda_qwen_collective *draft_owner;
+static lie_cuda_qwen_collective *verify_owner;
+static uint32_t verify_device_count,verify_device_start,verify_positions[16],verify_shifts[16];
 static unsigned draft_source_kind[16],draft_source_row[16],draft_source_count;
 static unsigned fail_completion_arm,fail_completion_observe,draft_status_fault;
 static unsigned packet_ops[16],packet_op_count,packet_fail,packet_reads,packet_queries,packet_sdk_fail,packet_bad_column;
@@ -208,7 +210,18 @@ lie_status lie_cuda_hc_write_norm_prepare(int d,int major,int minor,uint32_t sms
     (void)d;(void)major;(void)minor;(void)sms;(void)th;(void)s;(void)b;(void)e;*out=(lie_cuda_hc_write_norm_qualification){.passed=1};return LIE_OK;}
 lie_status lie_cuda_gdn_prepare(lie_cuda_gdn_launch *out,lie_error *e) {(void)e;*out=(lie_cuda_gdn_launch){1,sizeof(*out),48,0};return LIE_OK;}
 lie_status lie_cuda_experts_prepare(lie_cuda_expert_launch *out,lie_error *e) {(void)e;*out=(lie_cuda_expert_launch){1,sizeof(*out),48,1536,0};return LIE_OK;}
-lie_status lie_qcol_fill(lie_cuda_span s,uint64_t v,uint32_t width,void *stream,lie_error *e) {(void)e;assert(inside(s.data,width) && stream==compute_stream);if(trace_on && absorb_owner)for(unsigned i=0;i<absorb_owner->options.slots;++i) {if(s.data==absorb_owner->view.states[i].mtp_pos.data) {trace_event("mtp_pos");assert(position_count<16);trace_positions[position_count++]=(uint32_t)v;}if(s.data==absorb_owner->view.states[i].pos.data)trace_event("commit");}++queued;return fail_fill?LIE_BACKEND_FAILED:LIE_OK;}
+lie_status lie_qcol_fill(lie_cuda_span s,uint64_t v,uint32_t width,void *stream,lie_error *e) {
+    (void)e;assert(inside(s.data,width) && stream==compute_stream);
+    if(trace_on && absorb_owner)for(unsigned i=0;i<absorb_owner->options.slots;++i) {if(s.data==absorb_owner->view.states[i].mtp_pos.data) {trace_event("mtp_pos");assert(position_count<16);trace_positions[position_count++]=(uint32_t)v;}if(s.data==absorb_owner->view.states[i].pos.data)trace_event("commit");}
+    if(verify_owner) {
+        for(unsigned i=0;i<verify_owner->options.slots;++i)if(s.data==verify_owner->view.states[i].pos.data)verify_positions[i]=(uint32_t)v;
+        for(unsigned role=0;role<2;++role) {
+            if(s.data==verify_owner->batch[role].flags[16].data)verify_device_count=(uint32_t)v;
+            if(s.data==verify_owner->batch[role].flags[17].data)verify_device_start=(uint32_t)(v>>32);
+        }
+    }
+    ++queued;return fail_fill?LIE_BACKEND_FAILED:LIE_OK;
+}
 lie_status lie_qcol_finite(const lie_cuda_span *s,const uint32_t *types,uint32_t n,lie_cuda_span status,void *stream,lie_error *e) {(void)e;assert(n && n<=16 && inside(status.data,4) && stream==compute_stream);for(uint32_t i=0;i<n;++i)assert(types[i]<=1 && inside(s[i].data,s[i].bytes));++queued;return LIE_OK;}
 lie_status lie_qcol_sticky(lie_cuda_span dst,lie_cuda_span src,uint32_t n,void *stream,lie_error *e) {(void)e;assert(inside(dst.data,4) && inside(src.data,(uint64_t)n*4) && stream==compute_stream);++queued;return LIE_OK;}
 lie_status lie_qcol_select(lie_cuda_span src,lie_cuda_span dst,lie_cuda_span ids,uint32_t rows,uint32_t width,void *stream,lie_error *e) {(void)e;assert(inside(src.data,src.bytes) && inside(dst.data,(uint64_t)rows*width*2) && inside(ids.data,(uint64_t)rows*4) && stream==compute_stream);if(mtp_instrumented()) {assert(rows==mtp_active->count && (width==cfg.hidden || width==cfg.hidden/16));++mtp_selections;}++queued;return LIE_OK;}
@@ -230,7 +243,15 @@ lie_status lie_cuda_gdn_io_enqueue(const lie_cuda_gdn_io_args *a,lie_error *e) {
 lie_status lie_cuda_gdn_io_guard_enqueue(const lie_cuda_gdn_io_args *a,lie_cuda_span g,lie_error *e) {require(lie_cuda_gdn_io_guard_validate(a,g,e),e);return lie_cuda_gdn_io_enqueue(a,e);}
 lie_status lie_cuda_gdn_tree_enqueue(const lie_cuda_gdn_tree_args *a,lie_error *e) {lie_cuda_gdn_tree_sizes z;require(lie_cuda_gdn_tree_validate(a,&z,e),e);++trees;++queued;return LIE_OK;}
 lie_status lie_cuda_gdn_tree_guard_enqueue(const lie_cuda_gdn_tree_args *a,lie_cuda_span g,lie_error *e) {require(lie_cuda_gdn_tree_guard_validate(a,g,e),e);return lie_cuda_gdn_tree_enqueue(a,e);}
-lie_status lie_cuda_window_shift_guard_enqueue(const lie_cuda_window_shift_args *a,lie_cuda_span g,lie_error *e) {require(lie_cuda_window_shift_guard_validate(a,g,e),e);++queued;return LIE_OK;}
+lie_status lie_cuda_window_shift_guard_enqueue(const lie_cuda_window_shift_args *a,lie_cuda_span g,lie_error *e) {
+    require(lie_cuda_window_shift_guard_validate(a,g,e),e);
+    if(verify_owner && a->channels==cfg.hidden*cfg.hc_streams) {
+        unsigned slot=0;while(slot<verify_owner->options.slots && a->kept.data!=verify_owner->kept+slot)++slot;
+        assert(slot<verify_owner->options.slots && verify_device_count==(uint32_t)verify_owner->kept[slot] && verify_device_start==a->rows);
+        assert(a->rows==(uint32_t)verify_owner->starts[slot][1]);verify_shifts[slot]=a->rows;
+    }
+    ++queued;return LIE_OK;
+}
 lie_status lie_cuda_gdn_prefill(const lie_cuda_gdn_args *a,lie_cuda_span g,lie_error *e) {(void)e;assert(a->mode==LIE_GDN_PREFILL && inside(g.data,4));for(unsigned j=LIE_GDN_Q;j<LIE_GDN_BUFFER_COUNT;++j)assert(inside(a->buffers[j].data,a->buffers[j].bytes));++chains;++queued;return LIE_OK;}
 lie_status lie_cuda_attn_prep_guard_enqueue(const lie_cuda_attn_prep_args *a,lie_cuda_span g,lie_error *e) {require(lie_cuda_attn_prep_guard_validate(a,g,e),e);++queued;return LIE_OK;}
 lie_status lie_cuda_qsa_pool_storage_guarded_enqueue(const lie_cuda_qsa_score_args *a,uint32_t cap,lie_cuda_span g,lie_error *e) {require(lie_cuda_qsa_pool_storage_guard_validate(a,cap,g,e),e);++queued;return LIE_OK;}
@@ -699,7 +720,109 @@ static void packet_controls(unsigned quiet) {
     }
     puts("Original packet binding: ten BF16/KV8 greedy/stochastic/copy controls, one D2H/existing completion and twelve failure retirements PASS (HOST ONLY; NO GPU MATH)");
 }
+static void print_ids(const int32_t *ids,uint32_t n) {
+    putchar('[');for(uint32_t i=0;i<n;++i)printf("%s%d",i?",":"",ids[i]);putchar(']');
+}
+static void verification_controls(unsigned quiet) {
+    lie_error e={0};
+    for(unsigned bits=0;bits<2;++bits)for(unsigned kind=0;kind<10;++kind) {
+        lie_cuda_memory *memory=NULL;uint32_t a,b;lie_cuda_qwen_collective *p=draft_fixture(&memory,bits?8:0,6,&a,&b);
+        int32_t ids_a[]={40,41,42,43},ids_b[]={50,51,52,53,54},sample_a[]={41,42,60,61},sample_b[]={51,52,70},eos[]={99};
+        uint32_t rows_a=4,room_a=8,room_b=kind%3==0?1:kind%3==1?2:8,count=2;
+        if(kind==1 || kind==7)sample_a[2]=43;
+        if(kind==2)sample_a[0]=60;
+        if(kind==3)eos[0]=41;
+        if(kind==4)eos[0]=42;
+        if(kind==5)room_a=1;
+        if(kind==6)room_a=2;
+        if(kind==8)rows_a=1;
+        if(kind==9) {require(lie_cuda_qwen_collective_reset(p,b,&e),&e);assert(admit(p,5,8)==b);count=1;}
+        moes=0;lie_cuda_qwen_collective_window windows[]={{a,0,rows_a,1,ids_a},{b,kind==9,kind==9?5:3,1,ids_b}};
+        require(lie_cuda_qwen_collective_make_room(p,&e),&e);require(lie_cuda_qwen_collective_begin(p,windows,2,&e),&e);advance(p,LIE_QCOL_READY);
+        lie_pending_rows_status before;require(lie_pending_rows_snapshot(p->view.gdn.core,&before,&e),&e);
+        int64_t prior_history[16][2];for(unsigned slot=0;slot<2;++slot)memcpy(prior_history[slot],p->slots->states[slot].history,16);
+        uint32_t old_a=p->positions[a],old_b=p->positions[b],pending_a=p->pending_kept[a],pending_b=p->pending_kept[b];
+        lie_cuda_qwen_collective_verification requests[]={{a,rows_a,room_a,1,sample_a,eos},{b,3,room_b,0,sample_b,NULL}};
+        const lie_cuda_qwen_collective_verified *results=(void *)(uintptr_t)1;uint32_t n=99;
+        assert(lie_cuda_qwen_collective_verified_get(p,&results,&n,&e)==LIE_INVALID && n==99 && results==(void *)(uintptr_t)1);
+        /* A bad later stream cannot submit the earlier stream's commit. */
+        if(count==2) {
+            unsigned submissions=queued;int32_t kept_a=p->kept[a],kept_b=p->kept[b];
+            for(unsigned invalid=0;invalid<7;++invalid) {
+                lie_cuda_qwen_collective_verification bad[2]={requests[0],requests[1]};int32_t wrong[]={-1,52,70};
+                switch(invalid) {case 0:bad[1].rows--;break;case 1:bad[1].slot=a;break;case 2:bad[1].remaining_outputs=0;break;
+                case 3:bad[1].sampled=wrong;break;case 4:bad[1].sampled=(int32_t *)((char *)sample_b+1);break;
+                case 5:bad[1].sampled=p->verify_tokens;break;default:bad[1].eos_count=1;break;}
+                assert(lie_cuda_qwen_collective_verify(p,bad,2,&e)==LIE_INVALID && p->phase==LIE_QCOL_READY && queued==submissions);
+                assert(p->kept[a]==kept_a && p->kept[b]==kept_b && p->positions[a]==old_a && p->positions[b]==old_b);
+            }
+        }
+        verify_owner=p;memset(verify_positions,0,sizeof(verify_positions));memset(verify_shifts,0,sizeof(verify_shifts));
+        unsigned arms=completion_arms,drains=syncs,allocations=calls;
+        require(lie_cuda_qwen_collective_verify(p,requests,count,&e),&e);
+        assert(p->phase==LIE_QCOL_COMMIT && completion_arms==arms+1 && syncs==drains && calls>allocations);
+        /* Original GDN count-table allocation remains part of acceptance;
+         * this new metadata verifier itself adds no allocation or completion. */
+        sample_a[0]=0;sample_b[0]=0;eos[0]=0;
+        assert(p->positions[a]==old_a && p->positions[b]==old_b && p->pending_kept[a]==pending_a && p->pending_kept[b]==pending_b);
+        wait_gpu=1;require(lie_cuda_qwen_collective_step(p,&e),&e);assert(p->phase==LIE_QCOL_COMMIT && p->positions[a]==old_a);
+        assert(lie_cuda_qwen_collective_verified_get(p,&results,&n,&e)==LIE_INVALID && n==99);
+        advance(p,LIE_QCOL_IDLE);require(lie_cuda_qwen_collective_verified_get(p,&results,&n,&e),&e);assert(n==count);
+        lie_pending_rows_status after;require(lie_pending_rows_snapshot(p->view.gdn.core,&after,&e),&e);
+        assert(after.current_parity==1-before.current_parity && after.accepted_rounds==before.accepted_rounds+1);
+        for(uint32_t i=0;i<count;++i) {
+            uint32_t slot=results[i].slot,kept=results[i].kept;const int32_t *ids=i?ids_b:ids_a;
+            assert(results[i].accepted_drafts==kept-1 && p->pending_kept[slot]==kept && verify_shifts[slot]==requests[i].rows);
+            assert(p->positions[slot]==(i?old_b:old_a)+kept && verify_positions[slot]==p->positions[slot]);
+            for(uint32_t j=0;j<2;++j) {int64_t at=(int64_t)kept-2+j;assert(p->slots->states[slot].history[j]==(at>=0?ids[at]:prior_history[slot][2+at]));}
+            if(quiet) {
+                printf("{\"bits\":%u,\"case\":%u,\"slot\":%u,\"at\":%u,\"rows\":%u,\"room\":%u,\"eos\":",bits?8:0,kind,slot,i?rows_a:0,requests[i].rows,requests[i].remaining_outputs);
+                int32_t original_eos=kind==3?41:kind==4?42:99;print_ids(&original_eos,i?0:1);
+                printf(",\"tokens\":");print_ids(ids,requests[i].rows);
+                int32_t original_a[]={kind==2?60:41,42,(kind==1 || kind==7)?43:60,61},original_b[]={51,52,70};
+                printf(",\"sampled\":");print_ids(i?original_b:original_a,requests[i].rows);
+                printf(",\"new\":");print_ids(results[i].tokens,kept);
+                printf(",\"kept\":%u,\"prior_position\":%u,\"position\":%u,\"prior_history\":[%lld,%lld],\"history\":[%lld,%lld]}\n",kept,i?old_b:old_a,p->positions[slot],(long long)prior_history[slot][0],(long long)prior_history[slot][1],(long long)p->slots->states[slot].history[0],(long long)p->slots->states[slot].history[1]);
+            }
+        }
+        if(kind==9)assert(p->positions[b]==5 && !p->pending_kept[b] && p->slots->states[b].history[0]==53 && p->slots->states[b].history[1]==54);
+        verify_owner=NULL;
+        /* Actual next-round pending operands retain prefix counts and global
+         * original row indices; they do not become verified token IDs. */
+        uint32_t ka=p->pending_kept[a],kb=p->pending_kept[b];int32_t next[]={80,81};
+        windows[0]=(lie_cuda_qwen_collective_window){a,0,1,1,next};windows[1]=(lie_cuda_qwen_collective_window){b,0,1,1,next+1};
+        require(lie_cuda_qwen_collective_begin(p,windows,2,&e),&e);
+        lie_pending_rows_view operands;require(lie_pending_rows_borrow(p->view.gdn.core,p->ticket,&operands,&e),&e);
+        assert(operands.segments[0].pending_count==ka && operands.segments[0].pending_base==0);
+        assert(operands.segments[1].pending_count==kb && (!kb || operands.segments[1].pending_base==rows_a));
+        assert(lie_cuda_qwen_collective_verified_get(p,&results,&n,&e)==LIE_INVALID);
+        require(lie_cuda_qwen_collective_cancel(p,&e),&e);require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&memory);
+    }
+    for(unsigned failure=0;failure<5;++failure) {
+        lie_cuda_memory *memory=NULL;uint32_t a,b;lie_cuda_qwen_collective *p=draft_fixture(&memory,8,6,&a,&b);
+        moes=0;int32_t ids[]={40,41,42},samples[]={41,60,61};
+        lie_cuda_qwen_collective_window windows[]={{a,0,3,1,ids},{b,0,3,1,ids}};
+        require(lie_cuda_qwen_collective_begin(p,windows,2,&e),&e);advance(p,LIE_QCOL_READY);
+        lie_cuda_qwen_collective_verification v[]={{a,3,8,0,samples,NULL},{b,3,8,0,samples,NULL}};
+        fail_fill=failure==0;fail_completion_arm=failure==1;
+        lie_status status=lie_cuda_qwen_collective_verify(p,v,2,&e);
+        if(failure<2)assert(status==LIE_BACKEND_FAILED && p->phase==LIE_QCOL_FAILED);
+        else {
+            require(status,&e);fail_completion_observe=failure==2;
+            if(failure==3)*(uint32_t *)p->pinned.data=1;
+            if(failure==4) {observed=p->slots->gdn;fail_query_frontier=2;}
+            assert(lie_cuda_qwen_collective_step(p,&e)==LIE_BACKEND_FAILED && p->phase==LIE_QCOL_FAILED);
+        }
+        const lie_cuda_qwen_collective_verified *out=(void *)(uintptr_t)1;uint32_t n=99;
+        assert(lie_cuda_qwen_collective_verified_get(p,&out,&n,&e)==LIE_BACKEND_FAILED && out==(void *)(uintptr_t)1 && n==99);
+        assert(p->positions[a]==5 && p->positions[b]==6 && !p->verify_valid);
+        fail_fill=fail_completion_arm=fail_completion_observe=fail_query_frontier=0;observed=NULL;
+        require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&memory);
+    }
+    if(!quiet)puts("Collective verify: 20 prefix/mixed controls, next-round operands and five failed-commit retirements passed (HOST metadata only)");
+}
 int main(int argc,char **argv) {
+    if(argc==2 && (!strcmp(argv[1],"--verify") || !strcmp(argv[1],"--verification-traces"))) {model();verification_controls(!strcmp(argv[1],"--verification-traces"));lie_qwen_ngram_destroy(&ngram);return 0;}
     if(argc==2 && (!strcmp(argv[1],"--packets") || !strcmp(argv[1],"--packet-traces"))) {model();packet_controls(!strcmp(argv[1],"--packet-traces"));lie_qwen_ngram_destroy(&ngram);return 0;}
     if(argc==2 && (!strcmp(argv[1],"--draft") || !strcmp(argv[1],"--chains"))) {model();mtp_draft_controls(!strcmp(argv[1],"--chains"));lie_qwen_ngram_destroy(&ngram);return 0;}
     if(argc==2 && !strcmp(argv[1],"--absorb")) {model();mtp_absorb_controls();lie_qwen_ngram_destroy(&ngram);return 0;}
