@@ -1,5 +1,17 @@
 # Provenance and dependency boundaries
 
+The shared C17 `draft_chain.c`/`draft_sampling.c` translate original
+`MultiDecoder._draft_all`/`_picks` HOST rules from frozen TensorFold
+17c73e189f5e6a5304cda7ea37f086f9c49b4788. The additive physical-ID/min-p
+sampling branch follows its `engine/exact_sampling.py`; TensorFold MIT notices
+remain in `TensorFold-LICENSE`. The existing attributed NumPy pairwise reducer
+and BSD3 notice remain unchanged. Checked generic C17 ABI, budgets, loans,
+fixtures and AST oracle are first-party MIT. The oracle uses installed NumPy
+only at the test boundary, replacing numerical forward/candidate production
+with explicit fixtures. No Python/NumPy production dependency, CPU model
+forward or live CUDA draft integration is introduced.
+[Exact scope and remaining gates](../docs/DRAFT-POLICY.md).
+
 C17 stage/prompt absorption translates frozen TensorFold
 17c73e189f5e6a5304cda7ea37f086f9c49b4788 `mtp_stage`/`MultiDecoder._absorb`.
 Numerical modules/MIT notices remain intact. AST HOST control executes unchanged

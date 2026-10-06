@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+The draft controller tracks candidate `mtp_len`/`mtp_drafted`, trims stale
+drafts and exposes unverified proposal tokens. It does not commit model State,
+RNG, accepted output or snapshots. Supplied copy continuations bypass sampling
+after absorption only. Numerical owners must retire loans before reuse/close;
+live CUDA binding, kept snapshots and rollback remain open. [Contract](DRAFT-POLICY.md).
+
 Staged prompt absorption queues independent MTP fills and prompt commits
 before completion, preserving main residual clones and immutable PLE history.
 Accepted HOST positions publish at retired commit; failures publish neither

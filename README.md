@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The shared C17 draft controller now preserves original trimming, chain rows,
+output room, copy continuations and confidence stopping. Its candidate consumer
+keys sampling with physical mapped token IDs and preserves original min-p and
+temperature-1 confidence. Eight original HOST chain traces and 128 packet picks
+match; two focused Debug/sanitizer controls pass. Live CUDA candidate production/
+draft binding, warm/cut and full-engine acceptance remain open.
+[Draft policy, remaining work and qualification scope](docs/DRAFT-POLICY.md).
+
 The shared C17 collective core now selects original prompt MTP staging and
 absorption through an additive core entry before the existing completion and
 commit frontier. Saved main residuals and original n-gram history survive reuse;

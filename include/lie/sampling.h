@@ -22,6 +22,12 @@ lie_status lie_sampler_create(uint32_t vocab,const lie_sampling *,size_t budget,
  * FE_TONEAREST is required. Work storage is reused, including after failure. */
 lie_status lie_sampler_bf16(lie_sampler *,const uint16_t *,size_t,uint64_t position,int32_t *,lie_error *);
 lie_status lie_sampler_f32(lie_sampler *,const float *,size_t,uint64_t position,int32_t *,lie_error *);
+/* Original choose_rows over a producer's complete candidate shortlist.
+ * Physical IDs key draws and ties; count is 1..planned vocabulary, not the
+ * physical vocabulary size. min_p follows original scaled-logit threshold.
+ * The producer owns unique/nonnegative IDs. No allocation or model forward.
+ * Inputs/output must be disjoint; refusal preserves the output token. */
+lie_status lie_sampler_candidates_f32(lie_sampler *,const float *,const int32_t *,size_t,uint64_t,double min_p,int32_t *,lie_error *);
 void lie_sampler_destroy(lie_sampler **);
 /* Pure keyed draw primitive, including modulo-2^64 key arithmetic. The formula
  * follows TensorFold; its upper midpoint may round to exactly 1 in binary64. */

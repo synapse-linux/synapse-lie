@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Draft metadata plans account for all controller/sampler allocations. Packet
+confidence is a raw-logit temperature-1 probability, not acceptance rate,
+quality or throughput. Proposals are unverified and add no generated-token
+metrics. Original HOST traces/packet comparisons establish no new PP/TG,
+CUDA arithmetic or reactive speedup. [Scope](DRAFT-POLICY.md).
+
 Selected absorption adds one actual MTP MoE submission, without draft token/
 throughput publication. Plans include maximum residual clones and immutable
 prompt/next metadata. Stage polling adds no full drain/completion event. HOST

@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Independent draft ABI1 loans bounded metadata windows, pick rows and proposal
+results to one exclusive numerical owner. It owns no GPU/model/accepted State;
+retire all loans before begin/close. The mapped candidate consumer requires
+completed original top-k/max/logsumexp packets and a borrowed immutable ID map.
+Atomic outputs and explicit planned budgets cover all allocations. Additive
+`lie_sampler_candidates_f32` leaves existing sampling layouts/behavior intact.
+Rebuild the changed sampling/header consumers. No executor MTP capability or
+live CUDA chain selection follows. [Contract](DRAFT-POLICY.md).
+
 Additive collective absorb/begin and residual/accepted-MTP-position getters
 preserve public options/status layouts. Begin owns token metadata. Saved
 same-queue loans require retirement before next begin/reset/room/close. Plans

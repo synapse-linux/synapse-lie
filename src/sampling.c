@@ -4,6 +4,8 @@
  * contributors; MIT notice: third_party/TensorFold-LICENSE. Bounded C17
  * ownership, full-vocabulary heap selection and validation are LIE-owned.
  * The separately attributed pairwise reducer retains its BSD-3-Clause notice. */
+/* Physical candidate IDs and min-p threshold follow choose_rows at pinned
+ * 17c73e189f5e6a5304cda7ea37f086f9c49b4788; existing AR ABI/math is retained. */
 #include "lie/sampling.h"
 #include <fenv.h>
 #include <float.h>
@@ -49,15 +51,19 @@ static void sift(candidate *a,uint32_t n) {
         swap(a+at,a+child);at=child;
     }
 }
-static lie_status choose(lie_sampler *s,const void *data,size_t count,unsigned bf16,uint64_t position,int32_t *out,lie_error *e) {
+static lie_status choose(lie_sampler *s,const void *data,const int32_t *ids,size_t count,unsigned bf16,uint64_t position,double min_p,int32_t *out,lie_error *e) {
     size_t unit=bf16?sizeof(uint16_t):sizeof(float);
-    if(!s || count!=s->vocab || count>SIZE_MAX/unit || !span(data,count*unit,unit) || !span(out,sizeof(*out),_Alignof(int32_t)) || overlap(data,count*unit,out,sizeof(*out)))return fail(e,LIE_INVALID,"Invalid sampling row or token destination");
+    if(!s || (ids?(!count || count>s->vocab):count!=s->vocab) || !isfinite(min_p) || min_p<0 || count>SIZE_MAX/unit ||
+       !span(data,count*unit,unit) || !span(out,sizeof(*out),_Alignof(int32_t)) || overlap(data,count*unit,out,sizeof(*out)) ||
+       (ids && (count>SIZE_MAX/sizeof(*ids) || !span(ids,count*sizeof(*ids),_Alignof(int32_t)) || overlap(ids,count*sizeof(*ids),out,sizeof(*out)))))return fail(e,LIE_INVALID,"Invalid sampling row or token destination");
     if(fegetround()!=FE_TONEAREST)return fail(e,LIE_UNSUPPORTED,"Sampling requires round-to-nearest arithmetic");
     uint32_t n=0;candidate best={-INFINITY,0};
-    for(uint32_t id=0;id<s->vocab;++id) {
+    for(uint32_t col=0;col<count;++col) {
+        if(ids && ids[col]<0)return fail(e,LIE_INVALID,"Invalid physical sampling token ID");
+        uint32_t id=ids?(uint32_t)ids[col]:col;
         float v;
-        if(bf16) { uint32_t bits=(uint32_t)((const uint16_t*)data)[id]<<16;memcpy(&v,&bits,4); }
-        else v=((const float*)data)[id];
+        if(bf16) { uint32_t bits=(uint32_t)((const uint16_t*)data)[col]<<16;memcpy(&v,&bits,4); }
+        else v=((const float*)data)[col];
         if(isnan(v) || v==INFINITY)return fail(e,LIE_BACKEND_FAILED,"Sampling logits contain NaN or positive infinity");
         if(v==-INFINITY)continue;
         candidate c={(double)v,id};
@@ -78,6 +84,7 @@ static lie_status choose(lie_sampler *s,const void *data,size_t count,unsigned b
         double total=sampling_sum(s->mass,n),cumulative=0;
         for(uint32_t i=0;i<n;++i) { cumulative+=s->mass[i]/total;if(cumulative>=s->options.top_p) { keep=i+1;break; } }
     }
+    if(min_p>0) {double threshold=s->rows[0].value+log(min_p);uint32_t retained=0;while(retained<keep && s->rows[retained].value>=threshold)++retained;keep=retained;}
     double maximum=-INFINITY;uint32_t token=s->rows[0].id;
     for(uint32_t i=0;i<keep;++i) {
         double u=lie_sampling_uniform(s->options.seed,position,s->rows[i].id);
@@ -86,8 +93,12 @@ static lie_status choose(lie_sampler *s,const void *data,size_t count,unsigned b
     }
     *out=(int32_t)token;return LIE_OK;
 }
-lie_status lie_sampler_bf16(lie_sampler *s,const uint16_t *v,size_t n,uint64_t p,int32_t *out,lie_error *e) { return choose(s,v,n,1,p,out,e); }
-lie_status lie_sampler_f32(lie_sampler *s,const float *v,size_t n,uint64_t p,int32_t *out,lie_error *e) { return choose(s,v,n,0,p,out,e); }
+lie_status lie_sampler_bf16(lie_sampler *s,const uint16_t *v,size_t n,uint64_t p,int32_t *out,lie_error *e) { return choose(s,v,NULL,n,1,p,0,out,e); }
+lie_status lie_sampler_f32(lie_sampler *s,const float *v,size_t n,uint64_t p,int32_t *out,lie_error *e) { return choose(s,v,NULL,n,0,p,0,out,e); }
+lie_status lie_sampler_candidates_f32(lie_sampler *s,const float *v,const int32_t *ids,size_t n,uint64_t p,double min_p,int32_t *out,lie_error *e) {
+    if(!ids)return fail(e,LIE_INVALID,"Missing physical candidate IDs");
+    return choose(s,v,ids,n,0,p,min_p,out,e);
+}
 
 /* Fixed-size streaming SHA-256 for TensorFold's prompt-derived seed, not a
  * cryptographic service or persisted model identity. No prompt-sized string. */

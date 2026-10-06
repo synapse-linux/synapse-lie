@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original chain policy and mapped draft sampling in C17 — 2026-10-06
+
+The new shared `lie_draft` metadata controller translates `_draft_all` room,
+trim, MAIN/HEAD residual selection, original packed/cohort rows, copy bypass and
+confidence stopping. `_picks` HOST consumption preserves literal cohort width,
+physical-ID keyed draws, first-column greedy maximum, min-p and raw-logit
+temperature-1 confidence. No worker/event/wait/model commit is added. Existing
+sampler ABI/math remains; budgets cover all metadata and execution allocates
+nothing. Model/platform/client bindings can share these contracts.
+
+Two focused CTests pass Debug and ASan/UBSan/LeakSanitizer. Unchanged original
+AST methods match eight complete symbolic chain traces and 128 physical picks/
+confidence bits across 64 packet cohorts; maximum observed confidence 0 ULP.
+Sources/binaries/actual exits are retained. This is HOST policy/consumer
+evidence: GPU top-k/logsumexp production and live collective chain binding are
+still absent, bench remains AR. Original warm/cut/kept snapshots, copy-index
+production, prefix/resume/pressure and integrated numerical/performance
+acceptance remain. No new GPU measurement follows.
+[Exact contracts and source-bound receipt](DRAFT-POLICY.md).
+
 ## Original MTP stage/absorb connected to shared collective flow — 2026-10-06
 
 The additive absorbing begin entry selects actual main-forward -> saved
