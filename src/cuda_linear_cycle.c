@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "cuda_linear_cycle_internal.h"
+#include "lie/cuda_pre_moe.h"
 #include "cuda_output_projection.h"
 static int same(lie_cuda_span a,lie_cuda_span b){return a.data==b.data && a.bytes==b.bytes;}
 static lie_status binding(const lie_cuda_linear_cycle_args *a,lie_cuda_gdn_cycle *cycle,
@@ -19,14 +20,11 @@ static lie_status binding(const lie_cuda_linear_cycle_args *a,lie_cuda_gdn_cycle
     for(unsigned i=0;i<LIE_GDN_TREE_BUFFER_COUNT;++i)if(!same(r->tree.buffers[i],c.tree.buffers[i]))return LIE_INVALID;
     return LIE_OK;
 }
-lie_status lie_cuda_linear_cycle_enqueue(const lie_cuda_linear_cycle_args *a,lie_cuda_gdn_cycle *cycle,
+static lie_status pre_moe(const lie_cuda_linear_cycle_args *a,lie_cuda_gdn_cycle *cycle,
     lie_pending_rows_ticket ticket,uint32_t li,const lie_cuda_hc_writeback_args *incoming,
     const lie_cuda_hc_prompt_profile profiles[2],uint32_t qualified,lie_cuda_span guard,
-    lie_cuda_hc_writeback_args *pending,lie_error *e) {
-    if(!pending || !cycle || ticket.owner==NULL)return LIE_INVALID;
-    lie_status r=lie_cuda_linear_cycle_validate(a,incoming,profiles,qualified,guard,e);if(r!=LIE_OK)return r;
-    r=binding(a,cycle,ticket,li,e);if(r!=LIE_OK)return r;
-    lie_cuda_qmm_sizes os;r=lie_cuda_output_plan(&a->output_projection,&os,e);if(r!=LIE_OK)return r;
+    lie_error *e) {
+    lie_status r;lie_cuda_qmm_sizes os;r=lie_cuda_output_plan(&a->output_projection,&os,e);if(r!=LIE_OK)return r;
     lie_cuda_hc_writeback_args w[3];lie_cuda_linear_cycle_writebacks(a,w);if(incoming)w[0]=*incoming;
 #define ENQUEUE(x) do {r=(x);if(r!=LIE_OK)return r;} while(0)
     ENQUEUE(lie_cuda_hc_prompt_block_guard_enqueue(&w[0],&a->attention_hc,profiles?&profiles[0]:NULL,qualified,guard,e));
@@ -36,8 +34,24 @@ lie_status lie_cuda_linear_cycle_enqueue(const lie_cuda_linear_cycle_args *a,lie
         lie_cuda_qmm_partials_guard_enqueue(&a->output_projection,os.split_k,guard,e):
         lie_cuda_qmm_guarded_enqueue_summed(&a->output_projection,guard,e));
     ENQUEUE(lie_cuda_hc_prompt_block_guard_enqueue(&w[1],&a->mlp_hc,profiles?&profiles[1]:NULL,qualified,guard,e));
-    ENQUEUE(lie_cuda_moe_pairs_guard_enqueue(&a->moe,guard,e));
-    ENQUEUE(lie_cuda_linear_cycle_check(a,guard,e));
-    *pending=w[2];return LIE_OK;
+    return LIE_OK;
 #undef ENQUEUE
+}
+lie_status lie_cuda_linear_cycle_pre_moe_enqueue(const lie_cuda_linear_cycle_args *a,lie_cuda_gdn_cycle *cycle,
+    lie_pending_rows_ticket ticket,uint32_t li,const lie_cuda_hc_writeback_args *incoming,
+    const lie_cuda_hc_prompt_profile profiles[2],uint32_t qualified,lie_cuda_span guard,lie_error *e) {
+    if(!cycle || ticket.owner==NULL)return LIE_INVALID;
+    lie_status r=lie_cuda_linear_cycle_validate(a,incoming,profiles,qualified,guard,e);if(r!=LIE_OK)return r;
+    r=binding(a,cycle,ticket,li,e);if(r!=LIE_OK)return r;
+    return pre_moe(a,cycle,ticket,li,incoming,profiles,qualified,guard,e);
+}
+lie_status lie_cuda_linear_cycle_enqueue(const lie_cuda_linear_cycle_args *a,lie_cuda_gdn_cycle *cycle,
+    lie_pending_rows_ticket ticket,uint32_t li,const lie_cuda_hc_writeback_args *incoming,
+    const lie_cuda_hc_prompt_profile profiles[2],uint32_t qualified,lie_cuda_span guard,
+    lie_cuda_hc_writeback_args *pending,lie_error *e) {
+    if(!pending)return LIE_INVALID;
+    lie_status r=lie_cuda_linear_cycle_pre_moe_enqueue(a,cycle,ticket,li,incoming,profiles,qualified,guard,e);if(r!=LIE_OK)return r;
+    r=lie_cuda_moe_pairs_guard_enqueue(&a->moe,guard,e);if(r!=LIE_OK)return r;
+    r=lie_cuda_linear_cycle_check(a,guard,e);if(r!=LIE_OK)return r;
+    lie_cuda_hc_writeback_args w[3];lie_cuda_linear_cycle_writebacks(a,w);*pending=w[2];return LIE_OK;
 }

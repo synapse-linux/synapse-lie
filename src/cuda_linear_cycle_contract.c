@@ -27,7 +27,7 @@ lie_status lie_cuda_linear_cycle_validate(const lie_cuda_linear_cycle_args *a,co
     CHECK(lie_cuda_qmm_validate(p,&ps,e));CHECK(lie_cuda_output_validate(out,&os,e));
     CHECK(lie_cuda_gdn_round_guard_validate(r,guard,e));CHECK(lie_cuda_moe_pairs_validate(v,&vs,e));
     uint32_t pw=(2u*r->front.nk+2u*r->front.nv)*128u+2u*r->front.nv;
-    if(r->front.streams!=1 || !h->has_inject || !m->has_inject || h->prefill || m->prefill ||
+    if(!h->has_inject || !m->has_inject || h->prefill || m->prefill ||
        h->rows!=m->rows || h->dims!=m->dims || h->streams!=m->streams || h->low!=m->low || h->epsilon!=m->epsilon ||
        h->epsilon!=r->back.epsilon || h->rows!=r->front.rows || h->rows!=v->plan.rows || h->stream!=m->stream ||
        h->stream!=r->front.stream || h->stream!=v->plan.stream || h->stream!=p->stream || h->stream!=out->stream ||
@@ -78,11 +78,38 @@ lie_status lie_cuda_linear_cycle_validate(const lie_cuda_linear_cycle_args *a,co
         uint64_t used[sizeof(numerical)/sizeof(*numerical)];unsigned n=0;
         for(unsigned j=0;j<LIE_GDN_IO_BUFFER_COUNT;++j){numerical[n]=r->front.buffers[j];used[n++]=fs.bytes[j];numerical[n]=r->back.buffers[j];used[n++]=bs.bytes[j];}
         for(unsigned j=0;j<LIE_GDN_TREE_BUFFER_COUNT;++j){numerical[n]=r->tree.buffers[j];used[n++]=ts.bytes[j];}
-        numerical[n]=r->front.conv_loans;used[n++]=sizeof(*cs);numerical[n]=r->tree.state_loans;used[n++]=sizeof(*rs);
-        numerical[n]=cs[0];used[n++]=fs.conv_bytes;numerical[n]=rs[0];used[n++]=ts.state_bytes;
+        numerical[n]=r->front.conv_loans;used[n++]=(uint64_t)r->front.streams*sizeof(*cs);
+        numerical[n]=r->tree.state_loans;used[n++]=(uint64_t)r->front.streams*sizeof(*rs);
         uintptr_t x=(uintptr_t)spans[i].data;
         for(unsigned j=0;j<n;++j){uintptr_t y=(uintptr_t)numerical[j].data;if(used[j] && x<y+used[j] && y<x+bytes[i])return bad(e,"Original linear-cycle outer operand overlaps retained GDN loan");}
+        for(uint32_t j=0;j<r->front.streams;++j) {
+            uintptr_t conv=(uintptr_t)cs[j].data,state=(uintptr_t)rs[j].data;
+            if((fs.conv_bytes && x<conv+fs.conv_bytes && conv<x+bytes[i]) ||
+               (ts.state_bytes && x<state+ts.state_bytes && state<x+bytes[i]))
+                return bad(e,"Original linear-cycle outer operand overlaps a cohort state loan");
+        }
     }
-    return lie_cuda_deferred_blocks(h,m,a->input,a->output,a->output_pss,incoming,profiles,qualified,guard,guard,w,e);
+    CHECK(lie_cuda_deferred_blocks(h,m,a->input,a->output,a->output_pss,incoming,profiles,qualified,guard,guard,w,e));
+    if(incoming) {
+        lie_cuda_hc_writeback_args released=*incoming;if(released.mode==4)released.mode=3;
+        lie_cuda_hc_writeback_sizes z;CHECK(lie_cuda_hc_writeback_layout(&released,&z,e));
+        const lie_cuda_span retained[]={incoming->branch,incoming->inject,incoming->y,incoming->weights,{(void*)incoming,sizeof(*incoming)}};
+        const uint64_t used[]={z.branch,z.inject,z.y,z.weights,sizeof(*incoming)};
+        for(unsigned i=0;i<5;++i)if(used[i]) {
+            uintptr_t x=(uintptr_t)retained[i].data;
+            const lie_cuda_span metadata[]={r->front.conv_loans,r->tree.state_loans};
+            for(unsigned j=0;j<2;++j) {
+                uintptr_t y=(uintptr_t)metadata[j].data;
+                if(x<y+metadata[j].bytes && y<x+used[i])return bad(e,"Incoming branch overlaps retained cohort HOST loans");
+            }
+            for(uint32_t j=0;j<r->front.streams;++j) {
+                uintptr_t conv=(uintptr_t)cs[j].data,state=(uintptr_t)rs[j].data;
+                if((fs.conv_bytes && x<conv+fs.conv_bytes && conv<x+used[i]) ||
+                   (ts.state_bytes && x<state+ts.state_bytes && state<x+used[i]))
+                    return bad(e,"Incoming branch overlaps retained cohort state");
+            }
+        }
+    }
+    return LIE_OK;
 #undef CHECK
 }

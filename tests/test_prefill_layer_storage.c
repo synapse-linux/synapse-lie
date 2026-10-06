@@ -3,6 +3,7 @@
 #include "attn_layer_fixture.h"
 #include "../src/cuda_attn_layer_internal.h"
 #include "../src/cuda_deferred_internal.h"
+#include "lie/cuda_pre_moe.h"
 
 enum { RESET=12,HC_FIRST,HC_SECOND,MOE,LAYER_CHECK };
 static const lie_cuda_attn_layer_args *layer;
@@ -48,6 +49,14 @@ static void layer_run(fixture *f,lie_cuda_attn_layer_args *a) {
         assert(lie_cuda_attn_layer_deferred_prefill_storage_enqueue(a,f->capacity,incoming,NULL,qualified,f->guard,&out,NULL)==LIE_OK && calls==count);
         assert(out.mode==2 && out.y.data==a->moe.pair_output.data && !out.y_f32);
         ++scenarios;
+        layer_prepare(f,a,qualified);count-=2;
+        assert(lie_cuda_attn_layer_prefill_storage_pre_moe_enqueue(a,f->capacity,incoming,NULL,qualified,f->guard,NULL)==LIE_OK && calls==count);
+        for(unsigned i=1;i<=count;++i) {
+            layer_prepare(f,a,qualified);count-=2;fail_at=i;
+            assert(lie_cuda_attn_layer_prefill_storage_pre_moe_enqueue(a,f->capacity,incoming,NULL,qualified,f->guard,NULL)==LIE_BACKEND_FAILED && calls==i);
+            assert(!memcmp(f,&before,sizeof(before)) && !memcmp(a,&old,sizeof(old)));
+        }
+        layer_prepare(f,a,qualified);
         for(unsigned i=1;i<=count;++i) {
             layer_prepare(f,a,qualified);fail_at=i;out=sentinel;
             assert(lie_cuda_attn_layer_deferred_prefill_storage_enqueue(a,f->capacity,incoming,NULL,qualified,f->guard,&out,NULL)==LIE_BACKEND_FAILED && calls==i);

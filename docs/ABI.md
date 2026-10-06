@@ -1,5 +1,12 @@
 # Experimental transitional execution ABI 2
 
+Additive pre-MoE entries retain existing layer layouts. The original linear
+cycle accepts multiple GDN sequences while HC streams retain their model
+meaning. New mixed-MoE ABI1 joins original BF16 expert rows and returns borrowed
+pending descriptors and a shared fault word. Generic CUDA copy has no model
+state type. HOST output/metadata/loan refusals are qualified; collective graph
+and GPU acceptance remain open. [Contracts](MIXED-MOE.md).
+
 Additive memory-live ABI1 carries typed capacity observations/options/results.
 Pure C17 calculation/parser outputs remain unchanged on refusal. The bounded
 Linux/CUDA readers preserve original memory-domain/reserve ordering; a shared

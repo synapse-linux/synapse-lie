@@ -17,6 +17,23 @@ __global__ void check(fields f,const int *counts,unsigned *status,const unsigned
     }
     if(bits)atomicOr(status,bits);
 }
+/* The C1 check above is unchanged. Additional cohort contexts use the sealed
+ * DEVICE pointer tables; HOST loan descriptors never reach device code. */
+__global__ void check_peers(const unsigned long long *conv,const unsigned long long *state,
+    size_t streams,size_t conv_elements,size_t state_elements,const int *counts,
+    unsigned *status,const unsigned *guard) {
+    if(*guard || counts[2])return;
+    size_t i=(size_t)blockIdx.x*blockDim.x+threadIdx.x;unsigned bits=0;
+    if(i<(streams-1)*state_elements) {
+        size_t s=1+i/state_elements,j=i%state_elements;
+        if(!isfinite(((const float *)(uintptr_t)state[s])[j]))bits|=LIE_LINEAR_STATE_NONFINITE;
+    }
+    if(i<(streams-1)*conv_elements) {
+        size_t s=1+i/conv_elements,j=i%conv_elements;
+        if(!isfinite(__bfloat162float(((const __nv_bfloat16 *)(uintptr_t)conv[s])[j])))bits|=LIE_LINEAR_CONV_NONFINITE;
+    }
+    if(bits)atomicOr(status,bits);
+}
 }
 extern "C" lie_status lie_cuda_linear_cycle_check(const lie_cuda_linear_cycle_args *a,lie_cuda_span guard,lie_error *e) {
     const lie_cuda_gdn_round_args &r=a->round;
@@ -40,6 +57,16 @@ extern "C" lie_status lie_cuda_linear_cycle_check(const lie_cuda_linear_cycle_ar
     cudaError_t ce=cudaMemsetAsync(a->status.data,0,4,stream);
     if(ce==cudaSuccess) {
         check<<<(n+255)/256,256,0,stream>>>(f,(const int *)a->moe.plan.counts.data,(unsigned *)a->status.data,(const unsigned *)guard.data);
+        ce=cudaGetLastError();
+    }
+    if(ce==cudaSuccess && r.front.streams>1) {
+        size_t states=nv*128*128,convs=3*(2*nk+nv)*128;
+        size_t peer_n=(r.front.streams-1)*(states>convs?states:convs);
+        check_peers<<<(peer_n+255)/256,256,0,stream>>>(
+            (const unsigned long long *)r.front.buffers[LIE_GDN_IO_CONV_TABLE].data,
+            (const unsigned long long *)r.tree.buffers[LIE_GDN_TREE_TABLE].data,
+            r.front.streams,convs,states,(const int *)a->moe.plan.counts.data,
+            (unsigned *)a->status.data,(const unsigned *)guard.data);
         ce=cudaGetLastError();
     }
     if(ce==cudaSuccess)return LIE_OK;

@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-/* Additive complete C1 original multi-decode layer. No legacy GDN candidate
+/* Additive complete original cohort multi-decode layer. No legacy GDN candidate
  * descriptor, fake state span or eager recurrent-bank publication. HC/QMM/MoE
  * use their qualified entry points; cycle owns retained P/K/V/G/B and tables.
  * The input projection produces round.front.P, output consumes back.OUT/XS.
@@ -14,6 +14,9 @@ extern "C" {
  * decode slices for ordered reduction/rounding in the following HC. This
  * requires split_k>1; zero preserves the reduced BF16 branch. All slices are
  * included in capacity/alias/guard validation and remain live through HC.
+ * GDN stream count is independent of the HC stream count. One contiguous
+ * cohort projection and expert launch cover every admitted sequence, with
+ * distinct retained convolution/recurrent loans for each sequence.
  * Caller retains owner/ticket/arena/state/weights and pending MoE until actual
  * completion. Shared HC aliases have exactly the old deferred-flow contract. */
 typedef struct {

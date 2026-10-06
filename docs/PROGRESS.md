@@ -1,5 +1,33 @@
 # Isolated OpenAI reactive API increment
 
+## Original pre-MoE boundary and joined experts; HOST-qualified — 2026-10-06
+
+Four selected original numerical variants now expose their pre-MoE boundary;
+existing full/deferred layers reuse it without adding submission stages. The
+linear-cycle descriptor accepts a cohort with every retained state and HOST
+loan validated. Additive `lie_cuda_moe_mixed` copies decode mixed rows behind
+the prompt prefix and runs one grouped BF16 expert pipeline, returning exact
+pending row/weight views and each window's own injection/residual/PSS. The
+original grouped tile is 64 rows. Guarded byte-copy contract/library ownership
+is model-independent; C1 copy/check device bodies remain unchanged. Peer-state
+validation adds a CUDA observation for N > 1, still uncompiled on the SDK.
+
+All 24 actual selected CTests pass Debug/Release/ASan/UBSan/LSan, 72 executions,
+with leak detection. Five unchanged original orchestration methods give 20
+preserved joined-stage comparisons/mode, 60 records. Existing 1,920 capacity,
+72 auxiliary-cache and three admission records also pass. These are HOST
+metadata/control/lifetime fixtures, not CPU numerical inference. Three-context
+two-layer replay and 120 mixed submission faults/mode are covered. Preparations
+retain the missed cohort-test selection and actual CTest exit 8 from two test
+expectation errors, with frozen sources. The runner now checks actual selected
+test counts. Final handles 71852/18572 retire with exit 0; no remote operation.
+[Contract and remaining gates](MIXED-MOE.md), [HOST receipt](benchmarks/2026-10-06/read-ahead/mixed-moe-host-qualified.json).
+
+The joined primitive has no collective graph caller yet: the bench still
+advances independent executors. Original shared buffers/banks/five-slot startup,
+collective model/PLE/commit and cache/prefix/output policy, original warmup,
+fresh SDK/model/full-algorithm and matched PP/TG gates remain open.
+
 ## Original available/live memory selected in bench; HOST-qualified — 2026-10-06
 
 The shared C17 capacity component and bounded Linux/CUDA adapters reproduce

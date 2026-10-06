@@ -1,5 +1,12 @@
 # synapse-lie — Local Inference Engine
 
+Original numerical layers now share explicit pre-MoE preparation. The
+linear-cycle layer accepts a cohort, and an additive joined expert stage
+copies decode rows after prefill rows and runs the grouped BF16 experts once.
+72 HOST CTests and 60 preserved original mixed-stage comparisons pass with
+sanitizers. The joined collective model graph and fresh GPU/performance
+acceptance remain open. [Current mixed-stage boundary](docs/MIXED-MOE.md).
+
 Original-profile CUDA memory observation now follows integrated MemAvailable/
 discrete CUDA availability, source reserve rounding and global idle-pool
 accounting. The bench observes live bytes after all current slots are ready.

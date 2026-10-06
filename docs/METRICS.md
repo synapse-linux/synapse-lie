@@ -1,5 +1,11 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The new joined expert stage has only HOST-qualified row/order/loan observability.
+Its 72 focused test executions and 60 unchanged-original stage records do not
+measure model batching, throughput, PP/TG or reactive speedup. Existing bench
+metrics still describe independently advanced executors; full-layer reuse of
+the pre-MoE code is not joined model scheduling. [Scope](MIXED-MOE.md).
+
 Original bench `native_memory_live` records selected `available_bytes`,
 `live_bytes`, device/selected reserve bytes and `uses_host_memavailable` after
 all current slot constructors/rebinds. `scope=current-owned-arenas` identifies

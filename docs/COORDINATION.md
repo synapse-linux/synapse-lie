@@ -1,5 +1,19 @@
 # DS4 / synapse-lie coordination
 
+## Pre-MoE/cohort/joined expert local HOST closure — 2026-10-06
+
+Current dgx-spark C17 numerical stage controls pass 24 actual CTests in three
+configurations, 72 executions including ASan/UBSan/LSan, plus 60 preserved
+original mixed-stage records. Local final handles 71852/18572 are reaped 0;
+all preparation handles 75166/56740/1765/63335/61553/94416/63586/77404 are terminal
+with their actual results retained. No own remote job/client/CPU/GPU/build/
+lease/waiter/reservation occurred on .158/.157/.161. Fresh own-scope non-use
+was sent directly to the root coordinator for its distinct .161 admissions.
+Root/MTP/vision/DS4/TB source/build/service/model/cache/evidence remain untouched.
+Collective graph and fresh CUDA/model/PP-TG gates are open; future .158 work
+requires fresh original lease/global/peer/thermal admission.
+[Scope](MIXED-MOE.md), [HOST receipt](benchmarks/2026-10-06/read-ahead/mixed-moe-host-qualified.json).
+
 ## Original available/live memory local HOST closure — 2026-10-06
 
 The C17 capacity/live component and Linux/CUDA observers are selected in

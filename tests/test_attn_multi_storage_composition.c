@@ -6,6 +6,7 @@
 #include "../src/cuda_attn_layer_internal.h"
 #include "../src/cuda_attn_multi_internal.h"
 #include "../src/cuda_deferred_internal.h"
+#include "lie/cuda_pre_moe.h"
 #include "../src/cuda_output_projection.h"
 #include <inttypes.h>
 #include <stdio.h>
@@ -176,6 +177,14 @@ static void run(fixture *f) {
         prepare(f,1);out=sentinel;
         assert(lie_cuda_attn_layer_deferred_multi_storage_enqueue(&f->a,&f->storage,prior,NULL,qualified,upstream,&out,NULL)==LIE_OK && calls==expected_n);
         assert(out.mode==2 && out.y.data==f->a.moe.pair_output.data && out.y_f32==!f->a.moe.plan.prefill);
+        prepare(f,1);expected_n-=2;
+        assert(lie_cuda_attn_layer_multi_storage_pre_moe_enqueue(&f->a,&f->storage,prior,NULL,qualified,upstream,NULL)==LIE_OK && calls==expected_n);
+        for(unsigned stop=1;stop<=expected_n;++stop) {
+            calls=0;fail_at=stop;
+            assert(lie_cuda_attn_layer_multi_storage_pre_moe_enqueue(&f->a,&f->storage,prior,NULL,qualified,upstream,NULL)==LIE_BACKEND_FAILED && calls==stop);
+            assert(!memcmp(&before,f,sizeof(before)));
+        }
+        prepare(f,1);
         for(unsigned stop=1;stop<=expected_n;++stop) {
             calls=0;fail_at=stop;out=sentinel;
             assert(lie_cuda_attn_layer_deferred_multi_storage_enqueue(&f->a,&f->storage,prior,NULL,qualified,upstream,&out,NULL)==LIE_BACKEND_FAILED && calls==stop);

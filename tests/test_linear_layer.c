@@ -7,6 +7,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "../src/cuda_deferred_internal.h"
+#include "lie/cuda_pre_moe.h"
 static unsigned calls,fail_at,expert_prefill;static int deferred;lie_status lie_cuda_hc_prompt_guard_enqueue(const lie_cuda_hc_args *a,const lie_cuda_hc_prompt_profile *p,lie_cuda_span g,lie_error *e) {
     assert(lie_cuda_hc_prompt_validate(a,p,g,e)==LIE_OK);
     return lie_cuda_hc_guard_enqueue(a,g,e);
@@ -118,6 +119,13 @@ int main(void) {
             assert(lie_cuda_linear_layer_deferred_enqueue(&d,prior,profiles,mode,guard,&out,&e)==LIE_OK && calls==8);
             assert(out.mode==2 && out.y.data==d.moe.pair_output.data && out.inject.data==d.mlp_hc.buffers[LIE_HC_INJECT].data);
             assert(!memcmp(&saved,&incoming[2],sizeof(saved)));
+            calls=fail_at=0;
+            assert(lie_cuda_linear_layer_pre_moe_enqueue(&d,prior,profiles,mode,guard,&e)==LIE_OK && calls==6);
+            for(unsigned stop=1;stop<=6;++stop) {
+                calls=0;fail_at=stop;
+                assert(lie_cuda_linear_layer_pre_moe_enqueue(&d,prior,profiles,mode,guard,&e)==LIE_BACKEND_FAILED && calls==stop);
+                assert(!memcmp(&saved,&incoming[2],sizeof(saved)));
+            }
             for(unsigned stop=1;stop<=8;++stop) {
                 calls=0;fail_at=stop;out=sentinel;
                 assert(lie_cuda_linear_layer_deferred_enqueue(&d,prior,profiles,mode,guard,&out,&e)==LIE_BACKEND_FAILED && calls==stop);

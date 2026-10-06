@@ -1,5 +1,13 @@
 # Provenance and dependency boundaries
 
+The C17 pre-MoE/cohort/joined-expert policy and generic guarded-copy contract
+are first-party MIT. Five official frozen TensorFold orchestration bodies
+execute unchanged over inert HOST endpoints to qualify joined row/order/views;
+no Python model runtime or source is substituted into production. Original
+pins/licenses/notices and numerical kernels remain unchanged. An added peer
+finite-state observation kernel remains unqualified on the CUDA SDK.
+[Current mixed-stage scope](../docs/MIXED-MOE.md).
+
 The C17 available/live memory policy and Linux/CUDA adapters independently
 reproduce official TensorFold capacity and torch_live arithmetic. Four actual
 capacity method bodies and the actual MemoryGate module execute unchanged

@@ -6,6 +6,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 
@@ -20,6 +21,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--san', action='store_true')
     parser.add_argument('--integration', action='store_true', help='Include whole-request controller and selected dynamic bench/session controls')
+    parser.add_argument('--pre-moe', action='store_true', help='Include original pre-MoE boundaries and cohort linear-cycle controls')
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
@@ -58,7 +60,31 @@ def main():
         'third_party/tensorfold-v061-path/src/tensorfold/cuda/capacity.py',
         'third_party/tensorfold-v061-path/src/tensorfold/cuda/memory_gate.py']))
     sources += sorted(str(p.relative_to(ROOT)) for p in (ROOT/'third_party/pytorch-9186a08b2c-caching').iterdir() if p.is_file())
+    if args.pre_moe:
+        sources = sorted(set(sources+[
+            'include/lie/cuda_pre_moe.h', 'include/lie/cuda_linear_cycle.h',
+            'src/cuda_linear_cycle.c', 'src/cuda_linear_cycle_contract.c',
+            'src/cuda_linear_cycle_internal.h', 'src/cuda_linear_layer.c',
+            'src/cuda_linear_contract.c', 'src/cuda_linear_internal.h',
+            'src/cuda_gdn_internal.h', 'src/cuda_output_projection.h',
+            'kernels/cuda/linear_cycle_check.cu', 'tests/test_linear_cycle.c',
+            'tests/test_linear_layer.c', 'tests/test_gdn_cycle.c',
+            'tests/cuda_gdn_cycle_stub/cuda_runtime_api.h',
+            'tests/test_attn_multi_storage_composition.c',
+            'include/lie/cuda_copy.h', 'include/lie/cuda_moe_mixed.h',
+            'src/cuda_qwen_graph_copy_contract.c', 'kernels/cuda/qwen_graph_copy.cu',
+            'src/cuda_moe_mixed.c', 'src/cuda_moe_mixed_contract.c', 'src/cuda_moe_mixed_internal.h',
+            'src/cuda_moe.c', 'src/cuda_moe_internal.h', 'src/cuda_moe_contract.c',
+            'tests/test_moe_mixed.c', 'tools/check-moe-mixed-original.py',
+            'third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py',
+            'third_party/tensorfold-v061-path/src/tensorfold/cuda/moe.py',
+            'third_party/tensorfold-v061-path/src/tensorfold/cuda/experts.py']))
     hashes = {name: hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in sources}
+    if args.pre_moe:
+        for name in sources:
+            snapshot = output/'source-snapshot'/name
+            snapshot.parent.mkdir(parents=True, exist_ok=True)
+            snapshot.write_bytes((ROOT/name).read_bytes())
     bodies, runtime = prefill.legacy_audit()
     records = []
     configs = [('san', 'gcc', 'Debug')] if args.san else [('debug', 'gcc', 'Debug'), ('release', 'clang', 'Release')]
@@ -70,6 +96,9 @@ def main():
              'attn-multi-contract-cpu', 'row-tables-contract-cpu', 'prefill-storage-contract-cpu', 'prefill-layer-storage-contract-cpu']
     targets += ['test-memory-live', 'test-cuda-memory-live']
     names += ['memory-live-contract-cpu', 'cuda-memory-live-owner-cpu', 'memory-live-original-cpu']
+    if args.pre_moe:
+        targets += ['test-linear-cycle', 'test-linear-layer', 'test-attn-multi-storage-composition', 'test-moe-mixed']
+        names += ['linear-cycle-owner-cpu', 'linear-layer-contract-cpu', 'attn-multi-storage-composition-contract-cpu', 'moe-mixed-contract-cpu', 'moe-mixed-original-cpu']
     if args.integration:
         targets += ['test-generation', 'test-cuda-bench-owner', 'test-cuda-generation-owner']
         names += ['reactive-generation-cpu', 'cuda-bench-owner-cpu', 'cuda-generation-owner-cpu']
@@ -91,6 +120,9 @@ def main():
                        str(build/'test-ple-pipeline'), '--output', str(output/(name+'-original'))],
                       ['python3', '-B', str(ROOT/'tools/check-auxiliary-cache-original.py'), '--binary',
                        str(build/'test-cache-storage'), '--output', str(output/(name+'-auxiliary'))]]
+        if args.pre_moe:
+            calls += [['python3', '-B', str(ROOT/'tools/check-moe-mixed-original.py'), '--binary', str(build/'test-moe-mixed'),
+                       '--source-root', str(ROOT), '--output', str(output/(name+'-mixed-original'))]]
         for index, argv in enumerate(calls):
             with (output/(name+'-'+str(index)+'.log')).open('xb') as log:
                 result = subprocess.run(argv, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)
@@ -101,11 +133,20 @@ def main():
         if records[-1]['exit_code']:
             break
     unchanged = all(hashlib.sha256((ROOT/name).read_bytes()).hexdigest() == sha for name, sha in hashes.items())
+    ctest_counts = {}
+    for c in records:
+        if c['argv'][0] == 'ctest' and c['exit_code'] == 0:
+            text = (output/(c['configuration']+'-2.log')).read_text()
+            match = re.search(r'100% tests passed.*?\b(?:out of|of) (\d+)', text)
+            ctest_counts[c['configuration']] = int(match.group(1)) if match else 0
+    selection_complete = all(count == len(names) for count in ctest_counts.values())
     proof = {'scope': 'HOST C17 byte/metadata/lifetime only; deferred fake CUDA, synthetic addresses, no GPU numerical model or performance evidence',
              'commands': records, 'source_sha256': hashes, 'sources_unchanged': unchanged,
              'legacy_device_body_sha256': bodies, 'legacy_device_bodies_unchanged_from': '6d9544b',
              'legacy_runtime_sha256': runtime, 'legacy_runtime_unchanged_from': 'c0dd5eb',
-             'focused_ctest_count': len(names), 'exit_code': records[-1]['exit_code'] if unchanged else 125}
+             'focused_ctest_count': len(names), 'actual_ctest_counts': ctest_counts,
+             'ctest_selection_complete': selection_complete,
+             'exit_code': records[-1]['exit_code'] if unchanged and selection_complete else 125}
     (output/'result.json').write_text(json.dumps(proof, indent=2)+'\n')
     print(json.dumps({k: proof[k] for k in ('exit_code', 'sources_unchanged')}), flush=True)
     raise SystemExit(proof['exit_code'])

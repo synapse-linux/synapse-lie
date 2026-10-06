@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+The original pre-MoE/expert boundary is now explicit in selected numerical
+layers, and the linear-cycle layer accepts real cohorts. The additive joined
+stage preserves prompt-first rows, one grouped expert pipeline, original
+64-row tile and exact deferred slices. 72 HOST tests/60 original stage records
+pass; no collective model graph selects the join yet. Fresh SDK/model/full
+algorithm and PP/TG acceptance remain open. [Boundary](MIXED-MOE.md).
+
 The original-profile bench now selects the capacity/live memory observation:
 integrated MemAvailable, discrete free/reserve, exact source rounding and
 global available+reserved-allocated. 57 HOST CTests/1,920 preserved original

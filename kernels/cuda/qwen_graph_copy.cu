@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Guarded exact-byte finish copies; no model arithmetic or state publication.
 #include "cuda_qwen_graph_internal.h"
+#include "lie/cuda_copy.h"
 #include <cuda_runtime.h>
 #include <cstdio>
 namespace {
@@ -19,4 +20,9 @@ extern "C" lie_status lie_qwen_graph_copy_enqueue(lie_cuda_span input,lie_cuda_s
     cudaError_t r=cudaGetLastError();if(r==cudaSuccess)return LIE_OK;
     if(e)std::snprintf(e->message,sizeof(e->message),"CUDA graph-copy submission failed: %s; drain stream",cudaGetErrorString(r));
     return LIE_BACKEND_FAILED;
+}
+extern "C" lie_status lie_cuda_copy_guard_enqueue(lie_cuda_span input,lie_cuda_span output,uint64_t bytes,
+    lie_cuda_span guard,void *stream,lie_error *e) {
+    lie_status s=lie_cuda_copy_guard_validate(input,output,bytes,guard,stream,e);
+    return s==LIE_OK?lie_qwen_graph_copy_enqueue(input,output,bytes,guard,stream,e):s;
 }
