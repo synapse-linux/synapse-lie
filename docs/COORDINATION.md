@@ -1,5 +1,19 @@
 # DS4 / synapse-lie coordination
 
+## Original CUDA storage witness retired — 2026-10-06
+
+Dedicated `.158` `original-cache-cuda-r1`/capsule33d478da289f6057 completes0
+under fresh original device66306/inode35395086 EX|NB admission. Fourteen
+original-only real CUDA byte-storage KV8/BF16 cases pass; no model forward,
+weight I/O/hash/conversion, build/install/tuning/deploy or reference activation
+occurs. Supervisor875308/start95294560 is absent, exact container removed and
+launcher0 reaped. Source manifests2/849/581 and reference STOP/config/mounts/
+free-GPU postflight pass. The lease closes and no standing reservation remains.
+Local ordered C17 core Debug/Release/sanitizer controls separately pass0;
+they are not native GPU or model evidence. No .157/.161/DS4/MTP/vision action
+occurs; fresh own non-use is communicated to main. Any further `.158` action
+requires fresh admission. [Receipt](benchmarks/2026-10-06/read-ahead/cache-storage-ordered-qualified.json).
+
 ## Selected `.158` prefill model and independent verification closed — 2026-10-06
 
 `native-qwen-prefill-model-r1`/capsule920f677490628c8a finishes all five arms0;

@@ -1,5 +1,14 @@
 # Experimental transitional execution ABI 2
 
+Cache-storage ABI1 gains an additive ordered-ops type/constructor without
+changing legacy options/status/ops structs or its completion-fenced contract.
+The backend's retire callback must enqueue safe reclamation after all preceding
+same-queue readers; failure retains ownership. Ordered READY/borrow authorize
+subsequent same-queue work, not unordered HOST/other-queue reads. Checked close
+drains before and after retirement and preserves the creator-owned handle on
+failure. This mode is HOST-qualified, not model-selected; actual CUDA allocator
+and graph/state publication remain pending. [Contract and evidence](CACHE-STORAGE.md#same-queue-retirement-and-original-cuda-storage).
+
 The original-profile graph now selects the additive actual-cache prefill entry
 without changing public ABI/layouts. Short prompts retain explicit tile control,
 compact partial prefixes and empty scores under the fixed QSA threshold; arena

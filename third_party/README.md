@@ -1,5 +1,13 @@
 # Provenance and dependency boundaries
 
+The additive shared C17 ordered cache ownership contract and deferred queue
+lifetime fixtures are first-party MIT. Source operation grouping/growth follow
+attributed frozen TensorFold17c73e18 State/KVCache. A separate real CUDA byte
+diagnostic imports unchanged upstream modules with synthetic attention storage,
+logs integer-only lifetimes/native allocator traces and runs no model forward.
+Original source remains untouched. Native CUDA model selection and physical
+allocator equivalence remain pending. [Exact HOST/original-only CUDA scopes](../docs/CACHE-STORAGE.md#same-queue-retirement-and-original-cuda-storage).
+
 The C17 graph now selects the additive original-profile text prefill entry;
 builder/arena/owner changes and fake-runtime controls are first-party MIT.
 27 focused HOST executions pass78 selected prefill graph cases and28 failures

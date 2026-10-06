@@ -32,7 +32,7 @@ static lie_status copy(void *context,lie_cache_buffer dst,lie_cache_buffer src,u
     b->operations[b->issued++]=(operation){dst,src,bytes};return LIE_OK;
 }
 static void complete(backend *b) {
-    while(b->completed<b->issued) { operation *o=&b->operations[b->completed++];assert(find(b,o->dst.data));if(o->src.data) { assert(find(b,o->src.data));memcpy(o->dst.data,o->src.data,(size_t)o->bytes); }else memset(o->dst.data,0,(size_t)o->bytes); }
+    while(b->completed<b->issued) { operation *o=&b->operations[b->completed++];allocation *p=find(b,o->dst.data);assert(p);if(!o->bytes) { free(o->dst.data);*p=b->live[--b->live_count]; }else if(o->src.data) { assert(find(b,o->src.data));memcpy(o->dst.data,o->src.data,(size_t)o->bytes); }else memset(o->dst.data,0,(size_t)o->bytes); }
     b->ready=1;
 }
 static lie_status fence(void *context,lie_error *e) { (void)e;backend *b=context;if(reject(b,FENCE))return LIE_BACKEND_FAILED;b->ready=0;return LIE_OK; }
@@ -44,6 +44,13 @@ static lie_status release(void *context,lie_cache_buffer span,lie_error *e) {
     free(span.data);*p=b->live[--b->live_count];return LIE_OK;
 }
 static const lie_cache_storage_ops ops={1,sizeof(ops),allocate,zero,copy,fence,poll,drain,release};
+static lie_status retire(void *context,lie_cache_buffer span,lie_error *e) {
+    (void)e;backend *b=context;allocation *p=find(b,span.data);assert(p && p->bytes==span.bytes && b->issued<256);
+    if(reject(b,FREE))return LIE_BACKEND_FAILED;
+    b->trace_bytes[b->trace_count-1]=span.bytes;
+    b->operations[b->issued++]=(operation){span,{0},0};return LIE_OK;
+}
+static const lie_cache_storage_ordered_ops ordered_ops={1,sizeof(ordered_ops),allocate,zero,copy,drain,retire};
 /* CPython3.14 HOST witness retires KV planes K,KS,V,VS. Retirement is a
  * supplied policy, not a numerical/model assumption in the shared core. */
 static lie_cache_plane planes[6]={{32,1,0,0},{32,1,0,2},{2,1,0,1},{2,1,0,3},{8,1,1,0},{8,4,2,0}};
@@ -73,6 +80,57 @@ static void data(lie_cache_storage *s,unsigned layers,unsigned keep) {
     }
 }
 static lie_cache_storage *create(backend *b,lie_cache_storage_options o) { lie_cache_storage *s=NULL;ok(lie_cache_storage_create(&o,planes,&ops,b,&s,&error));return s; }
+static void submit(lie_cache_storage *s,backend *b) {
+    for(unsigned n=0;n<100;++n) { uint32_t done=0;ok(lie_cache_storage_step(s,&done,&error));assert(!b->calls[FENCE] && !b->calls[POLL] && !b->calls[DRAIN]);if(done)return; }
+    assert(!"Ordered cache storage did not submit");
+}
+static void ordered_lifecycle(void) {
+    backend b={0};lie_cache_storage *s=NULL;
+    lie_cache_storage_options o=options(256,32775,8192,2);
+    ok(lie_cache_storage_create_ordered(&o,planes,&ordered_ops,&b,&s,&error));submit(s,&b);
+    assert(snapshot(s).positions==256 && b.completed==0 && b.issued==12);
+    complete(&b);data(s,2,0);seed(s,2,17);
+    ok(lie_cache_storage_hold(s,&error));unsigned n=calls(&b);
+    assert(lie_cache_storage_resize(s,8192,17,&error)==LIE_INVALID && lie_cache_storage_close(&s,&error)==LIE_INVALID && calls(&b)==n);
+    ok(lie_cache_storage_release(s,&error));
+    ok(lie_cache_storage_ensure(s,257,17,&error));submit(s,&b);
+    assert(snapshot(s).positions==8192 && snapshot(s).version==1 && b.live_count==24 && b.completed==12 && b.calls[FREE]==12);
+    /* The next resize is submitted before previous GPU work completes. Its
+     * copies read only the preceding queue's new buffers, after their writes;
+     * deferred old retirement executes after all its readers. */
+    ok(lie_cache_storage_resize(s,17,17,&error));submit(s,&b);
+    assert(snapshot(s).positions==17 && snapshot(s).version==2 && b.live_count==36 && b.completed==12);
+    complete(&b);assert(b.live_count==12);data(s,2,17);
+    n=calls(&b);ok(lie_cache_storage_ensure(s,17,17,&error));assert(calls(&b)==n && snapshot(s).version==2);
+    ok(lie_cache_storage_resize(s,17,17,&error));submit(s,&b);
+    assert(snapshot(s).version==3 && b.completed<b.issued);
+    /* close must drain copies before retirement, then drain the queued frees. */
+    b.fail[DRAIN]=2;assert(lie_cache_storage_close(&s,&error)==LIE_BACKEND_FAILED && s && b.live_count==12 && b.completed<b.issued);
+    b.fail[DRAIN]=0;ok(lie_cache_storage_close(&s,&error));assert(!s && !b.live_count && b.completed==b.issued);
+}
+static void ordered_failures(void) {
+    unsigned cases=0;
+    for(unsigned mode=0;mode<2;++mode)for(unsigned kind=ALLOC;kind<=FREE;++kind) {
+        if(kind==FENCE || kind==POLL || kind==DRAIN || (!mode && (kind==COPY || kind==FREE)))continue;
+        for(unsigned at=1;at<=12;++at) {
+            backend b={0};lie_cache_storage *s=NULL;lie_cache_storage_options o=options(4,64,8,2);
+            ok(lie_cache_storage_create_ordered(&o,planes,&ordered_ops,&b,&s,&error));
+            if(mode) { submit(s,&b);complete(&b);seed(s,2,3);memset(b.calls,0,sizeof(b.calls));ok(lie_cache_storage_resize(s,16,3,&error)); }
+            b.fail[kind]=at;int failed=0;
+            for(unsigned step=0;step<100;++step) { uint32_t done=0;lie_status r=lie_cache_storage_step(s,&done,&error);if(r!=LIE_OK) { assert(r==LIE_BACKEND_FAILED);failed=1;break; }assert(!done); }
+            assert(failed && snapshot(s).phase==LIE_CACHE_STORAGE_FAILED && !snapshot(s).version && snapshot(s).positions==(mode?4u:0u));
+            b.fail[kind]=0;ok(lie_cache_storage_close(&s,&error));assert(!s && !b.live_count && b.completed==b.issued);++cases;
+        }
+    }
+    backend b={0};lie_cache_storage *s=NULL;lie_cache_storage_options o=options(4,64,8,2);
+    lie_cache_storage_ordered_ops invalid=ordered_ops;invalid.retire=NULL;
+    assert(lie_cache_storage_create_ordered(&o,planes,&invalid,&b,&s,&error)==LIE_INVALID && !s && !calls(&b));
+    ok(lie_cache_storage_create_ordered(&o,planes,&ordered_ops,&b,&s,&error));
+    uint32_t done=0;ok(lie_cache_storage_step(s,&done,&error));ok(lie_cache_storage_cancel(s,&error));
+    b.fail[FREE]=2;assert(lie_cache_storage_close(&s,&error)==LIE_BACKEND_FAILED && s);
+    b.fail[FREE]=0;ok(lie_cache_storage_close(&s,&error));assert(!s && !b.live_count && b.completed==b.issued);
+    printf("Synthetic ordered cache storage: %u queued allocation/copy/retirement failures passed\n",cases);
+}
 static void lifecycle(void) {
     backend b={0};lie_cache_storage_options o=options(256,32775,8192,2);lie_cache_storage *s=create(&b,o);
     assert(!calls(&b));lie_cache_buffer v={0};assert(lie_cache_storage_borrow(s,0,0,&v,&error)==LIE_INVALID && !v.data);
@@ -150,4 +208,4 @@ static int oracle(int argc,char **argv) {
     puts("]}");
     ok(lie_cache_storage_close(&s,&error));assert(!b.live_count);return 0;
 }
-int main(int argc,char **argv) { if(argc>1)return oracle(argc,argv);plans();lifecycle();failures();return 0; }
+int main(int argc,char **argv) { if(argc>1)return oracle(argc,argv);plans();lifecycle();failures();ordered_lifecycle();ordered_failures();return 0; }

@@ -50,6 +50,26 @@ typedef struct {
     lie_status (*drain)(void *,lie_error *);
     lie_status (*release)(void *,lie_cache_buffer,lie_error *);
 } lie_cache_storage_ops;
+/* Additive stream-ordered mode. Successful allocate/zero/copy/retire callbacks
+ * enqueue on the SAME backend queue. retire relinquishes a pointer only for
+ * later queue work: it must preserve every preceding reader until execution,
+ * and may reuse its storage only in that queue's ordered future. On failure it
+ * must retain the allocation. Submission callbacks do not wait for device
+ * completion; drain explicitly completes queued work at checked retirement.
+ * READY/borrow in this mode mean fully submitted, addressable by subsequent
+ * work on this queue; they do not authorize unordered HOST/other-queue reads.
+ * live/peak count owned payload, not backend pool/retirement physical memory.
+ * drain covers all enqueued work, including retirement. close drains both
+ * before and after retiring owned buffers; a failed drain retains the handle.
+ * The completion-fenced ABI1 ops/create contract remains unchanged. */
+typedef struct {
+    uint32_t abi_version,struct_bytes;
+    lie_status (*allocate)(void *,uint64_t,void **,lie_error *);
+    lie_status (*zero)(void *,lie_cache_buffer,lie_error *);
+    lie_status (*copy)(void *,lie_cache_buffer,lie_cache_buffer,uint64_t,lie_error *);
+    lie_status (*drain)(void *,lie_error *);
+    lie_status (*retire)(void *,lie_cache_buffer,lie_error *);
+} lie_cache_storage_ordered_ops;
 /* Pure metadata. Growth is min(limit,ceil(needed/step)*step), with no work if
  * needed<=current. target>=keep is mandatory for an explicit shrink. Peak
  * admission is max(current total,target total)+one new layer, matching the
@@ -62,6 +82,11 @@ lie_status lie_cache_storage_growth(const lie_cache_storage_options *,const lie_
  * one group per invocation, retaining old allocations until copies complete.
  * This is byte-storage ownership, never CPU numerical/model execution. */
 lie_status lie_cache_storage_create(const lie_cache_storage_options *,const lie_cache_plane *,const lie_cache_storage_ops *,void *,lie_cache_storage **,lie_error *);
+/* Same geometry/growth/group/prefix/version/creator ownership as create. step
+ * submits and retires one group without a fence/poll or a device wait, matching
+ * an allocator that guarantees same-queue deferred reclamation. The caller's
+ * backend must provide that guarantee; completion-only release is unsuitable. */
+lie_status lie_cache_storage_create_ordered(const lie_cache_storage_options *,const lie_cache_plane *,const lie_cache_storage_ordered_ops *,void *,lie_cache_storage **,lie_error *);
 lie_status lie_cache_storage_step(lie_cache_storage *,uint32_t *done,lie_error *);
 lie_status lie_cache_storage_snapshot(lie_cache_storage *,lie_cache_storage_status *,lie_error *);
 /* READY and no holds. Resize never advances a model's accepted frontier.

@@ -53,6 +53,11 @@ Offline SDK assembly: `evidence/qwen-prefill-sdk-receipt-r2/assemble.py`.
 
 ## Current selected-prefill model qualified
 
+The later [ordered-cache preparation](CACHE-STORAGE.md#same-queue-retirement-and-original-cuda-storage)
+adds a HOST-qualified queue ownership mode and an original-only CUDA storage
+witness. It does not change this model executable or select dynamic native
+cache allocation; this model case remains bound to the frozen SDK below.
+
 All five `native-qwen-prefill-model-r1` arms pass0 with fresh native and fresh
 unchanged-original model runs. At physical prompt131072/output256/logical
 262144/chunk2048/KV8/C1/IO16, temperature0/top-k20/top-p0.95/seed1234/MTP off,

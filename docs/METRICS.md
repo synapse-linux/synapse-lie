@@ -1,5 +1,14 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Ordered cache snapshots count payload ownership at submission. Retired buffers
+may still be physically held by the backend queue/pool; live/observed-peak
+payload counts are not device-resident bytes or memory-fit evidence. READY is
+submission readiness, not device completion. Fourteen unchanged-original CUDA
+storage cases and72 C17 HOST fault boundaries per configuration are separate
+qualification counts, not PP/TG or reactive speedup. Torch allocator trace
+`free_completed` does not establish completion of preceding GPU copy kernels.
+Native model memory/growth/performance remains unqualified. [Contract](CACHE-STORAGE.md#same-queue-retirement-and-original-cuda-storage).
+
 The selected original-profile prefill graph's27 focused HOST executions,
 78 graph cases and28 failure boundaries per configuration are qualification
 counts. Arena maximum/slack and synthetic cache loans are not resident-memory

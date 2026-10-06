@@ -1,5 +1,15 @@
 # C17 prefix state and RAM cache
 
+The additive ordered cache owner publishes capacity/version after all groups
+are submitted in backend queue order. Old buffers retire after preceding
+readers without an intervening device wait. Holds prevent relocation; failure
+retains partial current/new allocations through drain and checked close. HOST
+fixtures test a second relocation before the first completes and failure of
+the final retirement drain. The model's current CUDA state remains fixed;
+this prepared owner does not claim dynamic model selection. The unchanged
+original CUDA byte-storage witness reaches262151 rows in both dtypes with
+initial256/step8192. [Exact scope](CACHE-STORAGE.md#same-queue-retirement-and-original-cuda-storage).
+
 Original-profile prompt graphs now select the storage prefill layer and pass
 a distinct local pending HOST output while retaining the incoming branch.
 27 focused HOST executions pass78 graph cases and28 failure boundaries per

@@ -10,7 +10,7 @@
 struct lie_cache_storage {
     pthread_t owner;lie_cache_storage_options options;lie_cache_storage_ops ops;void *context;
     lie_cache_plane planes[LIE_CACHE_STORAGE_PLANES];lie_cache_buffer next[LIE_CACHE_STORAGE_PLANES];
-    lie_cache_storage_status status;uint32_t first,end,waiting,submitted,groups;
+    lie_cache_storage_status status;uint32_t first,end,waiting,submitted,groups,ordered;
     lie_cache_buffer buffers[];
 };
 static lie_status fail(lie_error *e,lie_status s,const char *m) { if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s; }
@@ -69,9 +69,9 @@ static void start(lie_cache_storage *s,uint32_t target,uint32_t keep,lie_cache_s
     s->status.phase=phase;s->status.target=target;s->status.keep=keep;s->status.layer=s->status.group=0;
     s->status.admitted_peak_bytes=plan->admitted_peak_bytes;s->first=s->end=s->waiting=s->submitted=0;
 }
-lie_status lie_cache_storage_create(const lie_cache_storage_options *o,const lie_cache_plane *p,const lie_cache_storage_ops *ops,void *context,lie_cache_storage **out,lie_error *e) {
+static lie_status create(const lie_cache_storage_options *o,const lie_cache_plane *p,const lie_cache_storage_ops *ops,void *context,uint32_t ordered,lie_cache_storage **out,lie_error *e) {
     if(!out || *out || !ops || ops->abi_version!=LIE_CACHE_STORAGE_ABI || ops->struct_bytes!=sizeof(*ops) ||
-       !ops->allocate || !ops->zero || !ops->copy || !ops->fence || !ops->poll || !ops->drain || !ops->release)
+       !ops->allocate || !ops->zero || !ops->copy || (!ordered && (!ops->fence || !ops->poll)) || !ops->drain || !ops->release)
         return fail(e,LIE_INVALID,"Invalid cache storage destination or callbacks");
     uint64_t metadata;lie_status r=shape(o,p,&metadata,e);if(r!=LIE_OK)return r;
     uint32_t initial=o->initial<o->limit?o->initial:o->limit;lie_cache_storage_plan plan;
@@ -80,9 +80,18 @@ lie_status lie_cache_storage_create(const lie_cache_storage_options *o,const lie
     plan.admitted_peak_bytes=plan.target_bytes;
     if(plan.target_bytes>o->budget_bytes)return fail(e,LIE_RESOURCE_LIMIT,"Initial cache storage exceeds byte budget");
     lie_cache_storage *s=calloc(1,(size_t)metadata);if(!s)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate cache storage metadata");
-    s->owner=pthread_self();s->options=*o;s->ops=*ops;s->context=context;s->status.limit=o->limit;
+    s->owner=pthread_self();s->options=*o;s->ops=*ops;s->context=context;s->ordered=ordered;s->status.limit=o->limit;
     memcpy(s->planes,p,(size_t)o->planes*sizeof(*p));s->groups=p[o->planes-1].group+1;
     start(s,initial,0,LIE_CACHE_STORAGE_INITIALIZING,&plan);*out=s;return LIE_OK;
+}
+lie_status lie_cache_storage_create(const lie_cache_storage_options *o,const lie_cache_plane *p,const lie_cache_storage_ops *ops,void *context,lie_cache_storage **out,lie_error *e) {
+    return create(o,p,ops,context,0,out,e);
+}
+lie_status lie_cache_storage_create_ordered(const lie_cache_storage_options *o,const lie_cache_plane *p,const lie_cache_storage_ordered_ops *ops,void *context,lie_cache_storage **out,lie_error *e) {
+    if(!ops || ops->abi_version!=LIE_CACHE_STORAGE_ABI || ops->struct_bytes!=sizeof(*ops))
+        return fail(e,LIE_INVALID,"Invalid ordered cache storage callbacks or ABI");
+    lie_cache_storage_ops ordered={LIE_CACHE_STORAGE_ABI,sizeof(ordered),ops->allocate,ops->zero,ops->copy,NULL,NULL,ops->drain,ops->retire};
+    return create(o,p,&ordered,context,1,out,e);
 }
 lie_status lie_cache_storage_snapshot(lie_cache_storage *s,lie_cache_storage_status *out,lie_error *e) {
     lie_status r=owner(s,1,e);if(r!=LIE_OK)return r;if(!out)return fail(e,LIE_INVALID,"Missing cache storage status destination");*out=s->status;return LIE_OK;
@@ -111,8 +120,8 @@ lie_status lie_cache_storage_step(lie_cache_storage *s,uint32_t *done,lie_error 
             lie_cache_buffer old=s->buffers[(size_t)s->status.layer*s->options.planes+i];
             if(n) { if(n>old.bytes || n>s->next[i].bytes)return poison(s,e);r=s->ops.copy(s->context,s->next[i],old,n,e);if(r!=LIE_OK)return poison(s,e);work=1; }
         }
-        s->submitted=1;s->waiting=(uint32_t)work;
-        if(work) { r=s->ops.fence(s->context,e);if(r!=LIE_OK)return poison(s,e);return LIE_OK; }
+        s->submitted=1;s->waiting=(uint32_t)(work && !s->ordered);
+        if(s->waiting) { r=s->ops.fence(s->context,e);if(r!=LIE_OK)return poison(s,e);return LIE_OK; }
     }
     if(s->waiting) {
         uint32_t ready=0;r=s->ops.poll(s->context,&ready,e);if(r!=LIE_OK || ready>1)return poison(s,e);if(!ready)return LIE_OK;s->waiting=0;
@@ -174,5 +183,6 @@ lie_status lie_cache_storage_close(lie_cache_storage **out,lie_error *e) {
     s->status.phase=LIE_CACHE_STORAGE_FAILED;r=s->ops.drain(s->context,e);if(r!=LIE_OK)return poison(s,e);
     for(uint32_t i=0;i<s->options.planes;++i)if(s->next[i].data) { r=s->ops.release(s->context,s->next[i],e);if(r!=LIE_OK)return poison(s,e);s->status.live_bytes-=s->next[i].bytes;s->next[i]=(lie_cache_buffer){0}; }
     for(size_t i=0;i<(size_t)s->options.layers*s->options.planes;++i)if(s->buffers[i].data) { r=s->ops.release(s->context,s->buffers[i],e);if(r!=LIE_OK)return poison(s,e);s->status.live_bytes-=s->buffers[i].bytes;s->buffers[i]=(lie_cache_buffer){0}; }
+    if(s->ordered) { r=s->ops.drain(s->context,e);if(r!=LIE_OK)return poison(s,e); }
     free(s);*out=NULL;return LIE_OK;
 }

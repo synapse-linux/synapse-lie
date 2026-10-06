@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+The generic C17 owner now prepares same-queue deferred cache retirement without
+per-group fences/polls, with6 HOST tests/108 retained original comparisons and
+72 new ordered failures per configuration. Separate original-only CUDA storage
+passes14 actual KV8/BF16 cases to262151 rows, observing Python3.12 retirement
+K,V,KS,VS and Torch native allocator/empty-cache behavior. This fixes the next
+backend's ownership target. Native CUDA allocator/dynamic state/graph selection
+is still pending; no new native model/performance acceptance follows.
+[Separate scopes and next selection](CACHE-STORAGE.md#same-queue-retirement-and-original-cuda-storage).
+
 The original-profile C17 model graph now selects the storage-bound prefill
 entry.27 focused HOST executions pass78 graph cases and28 failure boundaries
 per configuration, including short prompts. No wait/upload/worker is added.

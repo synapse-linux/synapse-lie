@@ -1,6 +1,64 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Reactive cache byte-storage ownership
 
+## Same-queue retirement and original CUDA storage
+
+The additive `lie_cache_storage_create_ordered` constructor accepts backend
+allocate/zero/copy/drain/retire callbacks on one queue. One step submits one
+group and retires its old planes without fence/poll/device wait. The backend
+must keep old storage valid for all preceding readers and may reuse it only
+in that queue's ordered future. READY/borrow means fully submitted and permits
+subsequent same-queue work. The existing completion-fenced ABI1 create/ops and
+public layouts remain unchanged. Holds prevent resize; partial failures retain
+owned buffers. Close drains before freeing and after queued retirement; either
+drain failure preserves the checked handle. Payload live/peak counts exclude
+backend pool and pending physical reclamation.
+
+Six focused Debug/Release/ASan/UBSan/LSan CTests pass with leak detection enabled.
+The retained completion-fenced controls match108 unchanged-original HOST byte/
+order cases. New ordered controls inject72 allocation/zero/copy/retire failures
+per configuration, submit consecutive resizes before completion and exercise
+cancel/holds/rejected callbacks/retryable final-drain failure. These are byte
+lifetime fixtures, not GPU or model execution. Raw records:
+`evidence/cache-storage-ordered-host-r2` and `cache-storage-ordered-san-r2`.
+
+`original-cache-cuda-r1` on dedicated `.158` completes0 under a fresh original
+device66306/inode35395086 EX|NB lease. The diagnostic imports unchanged upstream
+State/KVCache/MultiDecoder modules, uses real Torch CUDA tensors and original
+attention geometry12 layers/HK2/D256/index128/ratio4, with synthetic byte
+prefixes and no linear/PLE/MTP/model forward. Both KV8/BF16 pass all seven phases:
+ensure257→8192, grow8193→16384, grow131079→139264, grow262151→262151,
+shrink8192, same-size resize8192 and ensure8192 no-op. Complete72-plane prefix
+and zero-slack checks pass each phase and at initialization.
+
+Fresh Python3.12 weakref callbacks retain only integer metadata. Observed old
+planes retire K,V,KS,VS,index,pool within each layer, while earlier Python3.14
+HOST evidence has its own K,KS,V,VS policy. Actual Torch native allocator traces
+record72 alloc/free-requested/free-completed events for each relocation and
+none for no-op. `_grow` calls `empty_cache` after each actual grow. BF16 physical
+payload includes48 bytes of fixed dummy scales omitted by original row-byte
+accounting. Trace free-completed is allocator reuse readiness, not proof that
+preceding GPU copy kernels have finished. Diagnostic waits occur at input/
+readback boundaries, outside original resize/grow, and exclude timing claims.
+
+Supervisor875308/start95294560 is absent, its owned container removed and actual
+local launcher finishes0. Source manifests2/849/581 are rechecked; reference
+STOP/configuration/free-GPU postflight passes and the lease closes. Nine raw
+files are SHA-bound under `evidence/original-cache-cuda-read-r1`.
+[Combined, explicitly separated receipt](benchmarks/2026-10-06/read-ahead/cache-storage-ordered-qualified.json)
+b3a6b2d070168bb1d8001713a73538c35a14d7c658828ec9cbafdea07048a5c0.
+Assembly: `evidence/cache-storage-ordered-receipt-r2/assemble.py`.
+
+The new native ordered mode has no selected CUDA allocator/state/graph/session
+binding yet. Next selection must start at256, grow8192, use the actual Python3.12
+retirement policy, refresh cache loans/version and publish actual per-stream
+DEVICE capacities separately from fixed score stride, without extra hot-path
+uploads/waits/workers. Torch native pool reuse/memory gate/eviction, original
+shared35/7/2083-row buffers/physical banks/transfers/converged batching and a
+fresh source-bound whole-model/matched timing campaign remain. Current actual
+model state still allocates final capacity. The original-only CUDA witness
+does not qualify native GPU storage or whole algorithm/performance parity.
+
 The selected prefill SDK now compiles on dedicated `.158`:16 C17 units,
 four CUDA units, actual bench linking and89 bound artifacts. Twenty-eight
 Release plus28 ASan/UBSan/LSan ARM64 controls pass on identical source bytes.

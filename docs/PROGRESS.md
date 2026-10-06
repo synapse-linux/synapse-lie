@@ -1,5 +1,32 @@
 # Isolated OpenAI reactive API increment
 
+## Ordered cache ownership and original CUDA allocation witness — 2026-10-06
+
+`lie_cache_storage_create_ordered` adds same-queue allocation/zero/copy/deferred
+retirement while keeping the completion-fenced ABI1 constructor unchanged.
+Capacity/version publish after complete submission; READY does not mean device
+completion. No per-group fence/poll/wait/worker is added. Checked close drains
+before and after queued retirement, preserving its handle on failure. Six
+Debug/Release/ASan/UBSan/LSan HOST tests pass, with108 retained original byte/
+order comparisons and72 new queued failure boundaries per configuration.
+
+Dedicated `.158` `original-cache-cuda-r1`/capsule33d478da289f6057 completes0:
+14 original KV8/BF16 byte-storage cases, initial256/growth8192/limit262151,
+whole prefix/slack checks, shrink/same-size/no-op and actual allocator traces.
+It imports unchanged upstream modules and performs no model forward. Python3.12
+retires K,V,KS,VS; earlier CPython3.14 HOST controls remain their separate policy.
+Torch uses its native caching allocator. Original `_grow` calls `empty_cache`
+after actual growth; BF16 physical scalar scales add48 bytes for12 layers,
+which original cache accounting excludes. Supervisor875308/start95294560 is
+absent, owned container removed, launcher0 reaped and original lease closed;
+reference STOP/configuration/free-GPU postflight passes.
+
+The new C17 mode is HOST-qualified only and is not selected by actual CUDA
+model state. Native allocator/memory gate/eviction, dynamic state/graph/session
+publication, original shared buffers/banks/transfers/batching and fresh whole-
+model/matched timing remain. [Receipt](benchmarks/2026-10-06/read-ahead/cache-storage-ordered-qualified.json)
+b3a6b2d070168bb1d8001713a73538c35a14d7c658828ec9cbafdea07048a5c0.
+
 ## New selected prefill passes actual 128K original-model comparison — 2026-10-06
 
 `native-qwen-prefill-model-r1`/capsule920f677490628c8a completes0: observer
