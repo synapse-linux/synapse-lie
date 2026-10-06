@@ -1,5 +1,12 @@
 # C17 prefix state and RAM cache
 
+The additive QSA storage primitive can validate current key/pool/rotary loans
+without changing fixed score stride or any accepted frontier.12 focused HOST
+executions and432 original shape/launch comparisons pass. Model state still
+allocates its final extent; multi/block/layer integration, per-stream DEVICE
+bounds, allocator/events and fresh model fault/state qualification remain.
+[Actual scope](CACHE-STORAGE.md).
+
 The shared [cache byte-storage owner](CACHE-STORAGE.md) publishes capacity/
 version only after all per-layer relocations complete. It preserves retained
 prefix bytes, refuses live holds, and poisons partial failure/cancellation

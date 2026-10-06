@@ -106,13 +106,58 @@ binds the ten directly pre/post-hashed component/test/tool files, twelve
 artifacts, build flags and raw witnesses. It does not imply complete dependency
 tree, ARM64, GPU or model qualification.
 
+## QSA primitive storage and fixed workspace separation
+
+Additive `*_storage` QSA layout/validate/enqueue entries now take actual
+`cache_capacity` separately from existing `args.capacity`, which remains the
+fixed score-column/workspace extent. Existing public layouts and legacy entry
+behavior remain intact. Keys, pooled rows and optional rotary axes use actual
+storage; scores retain `ceil(args.capacity/4)` columns. Require
+`rows<=context<=cache_capacity<=args.capacity`. DEVICE position faults still
+check the context bound before operand access. Pool-only and score-only stages
+retain their original separate lifetime and status contracts.
+
+For a fixed admitted extent262151, the primitive describes:
+
+| Actual cache rows | Pooled storage blocks | Fixed score columns |
+| ---: | ---: | ---: |
+| 256 | 64 | 65538 |
+| 8192 | 2048 | 65538 |
+| 139264 | 34816 | 65538 |
+
+Four focused HOST tests pass in GCC Debug, Clang Release and ASan/UBSan/LSan:
+12 executions.144 native shapes per configuration cover17 through1048583
+actual cache rows, fixed extents8199 through1048583,1/33/257/513 rows and all
+three existing rotary-span modes. Short spans and overlapping guards refuse;
+fixed-stride capacity over insufficient actual cache loans refuses under the
+legacy API and succeeds only with the explicit storage API. Invalid storage
+geometry leaves layout output unchanged. Pool-only unused spans remain empty.
+
+432 comparisons execute unchanged original `State.__init__`, `KVCache`,
+`AttnScratch.__init__` and `qsa_rows` bodies. Shape-only tensors replace
+allocation and score/selection launches are explicitly recorded. Actual
+index/pool bytes, fixed score bytes/stride and context-derived launch bounds
+agree. Native rotary-span cases do not establish vision qualification.
+The numerical kernel source body remains SHA-identical to checkpointa8fbe3d;
+only HOST validation and additive enqueue wrappers change. These CUDA wrappers
+are not compiled or model-selected by the HOST campaign. No new GPU, actual
+context quality, memory-fit or performance claim follows.
+
+Raw controls are persistent under `evidence/qsa-storage-host-r1` and
+`evidence/qsa-storage-san-r1`. The
+[source/artifact-bound receipt](benchmarks/2026-10-06/read-ahead/qsa-storage-host-qualified.json)
+binds14 directly pre/post-hashed files,24 artifacts/build records and23 raw
+files. It is distinct from the byte-owner and actual-model receipts.
+
 ## Integration gates
 
-Current numerical descriptors conflate actual KV/index/pool storage extent
-with fixed QSA score/chunk workspace stride. Selecting smaller cache loans
-requires a strict additive split of those contracts, preserving original fixed
-scratch geometry and validating each stream's actual storage. An undersized
-allocation must never be represented as an oversized span.
+The QSA primitive split is prepared above. Current multi/block/layer and model
+descriptors still conflate actual KV/index/pool storage extent with fixed QSA
+score/chunk workspace stride. Selecting smaller cache loans requires extending
+the strict split across those enclosing contracts and per-stream DEVICE guards,
+preserving original fixed scratch geometry and validating each stream's actual
+storage. An undersized allocation must never be represented as an oversized
+span.
 
 Subsequent work binds real CUDA allocation/copy/events/retirement and the model
 state; refreshes tables on completed cache versions; restores original memory

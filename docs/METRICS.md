@@ -1,5 +1,12 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+QSA's additive storage capacity is physical allocation metadata; its fixed
+score-column extent remains workspace geometry. Neither is an accepted-token
+counter or memory measurement.12 focused HOST executions and432 unchanged-
+original shape/launch comparisons are qualification counts. No existing metric
+layout or PP/TG/reactive measurement changes; CUDA/model selection remains
+pending. [Storage/stride contract](CACHE-STORAGE.md).
+
 The new [cache-storage snapshot](CACHE-STORAGE.md) exposes initialization/
 READY/resize/failure phase, published/target positions, retained rows, layer/
 group progress, holds, version and payload live/observed-peak/admitted-peak

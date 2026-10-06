@@ -1,5 +1,15 @@
 # Provenance and dependency boundaries
 
+The QSA actual-storage/fixed-score-stride contract and enqueue wrappers are
+first-party MIT ownership work. The existing attributed numerical kernel source
+body is SHA-identical to a8fbe3d; frozen TensorFold/MiaAI source and notices are
+preserved. The new HOST oracle executes unchanged `KVCache`, `State.__init__`,
+`AttnScratch.__init__` and `qsa_rows` AST bodies using shape-only allocation and
+explicitly recorded numerical calls.12 focused HOST executions and432 original
+shape/launch comparisons pass. No production Python dependency, upstream edit,
+CUDA/model selection or numerical/performance acceptance follows.
+[Contract and receipt](../docs/CACHE-STORAGE.md).
+
 The generic C17 cache-storage owner and async byte-lifetime fixtures are
 independently authored first-party MIT. Ordered cache planes/relocation follow
 attributed frozen TensorFold17c73e18 `State.__init__/resize/ensure`, `_rows` and

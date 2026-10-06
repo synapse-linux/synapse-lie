@@ -15,6 +15,13 @@ transfer placement, broader batching and matched performance remain gates.
 
 ## Dynamic cache byte ownership prepared
 
+QSA primitive contracts now separate actual key/pool/rotary storage from fixed
+score-column stride without changing its numerical source body.12 focused
+HOST executions and432 unchanged-original shape/launch comparisons pass.
+Enclosing multi/block/layer and per-stream DEVICE bounds, dynamic state and
+CUDA wrapper/model qualification still require integration. These HOST controls
+add no whole-engine/performance acceptance. [Scope](CACHE-STORAGE.md).
+
 Shared C17 storage now reproduces original cache initialization and per-layer
 resize byte operations in HOST controls: six focused CTest executions and108
 unchanged-original comparisons pass, including whole allocated bytes, live

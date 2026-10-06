@@ -1,5 +1,26 @@
 # Isolated OpenAI reactive API increment
 
+## QSA primitive cache/workspace split HOST-qualified — 2026-10-06
+
+Additive QSA storage entries separate actual key/pool/rotary allocations from
+fixed score-column stride while preserving existing public layouts and legacy
+entry behavior. Pool-only, rows-only and combined enqueue wrappers retain
+original launch/status order; the numerical source body is SHA-identical to
+a8fbe3d. CUDA wrapper compilation and model selection remain pending.
+
+12 focused Debug/Release/ASanUBSanLSan CTest executions and432 unchanged-
+original shape/launch comparisons pass. Native144-case matrices cover actual
+storage17..1048583, fixed extents8199..1048583, rows1/33/257/513 and existing
+rotary span modes; short loans, bounds, unchanged output and guard overlap
+checks pass. The oracle uses shape-only tensors and recorded GPU calls, with
+no CPU model forward or vision/GPU/memory-fit/performance qualification.
+
+The strict split must now reach multi/block/layer contracts, each stream's
+DEVICE bounds, dynamic state/graph/session and original allocator/memory gate.
+Shared buffers, transfers, converged batching and fresh whole-model/performance
+gates remain. No remote/GPU action or reservation occurs.
+[Contract and source/artifact-bound receipt](CACHE-STORAGE.md).
+
 ## Dynamic cache byte owner HOST-qualified — 2026-10-06
 
 The new model/backend-independent C17 cache-storage owner is linked by shared

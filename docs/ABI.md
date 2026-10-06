@@ -1,5 +1,13 @@
 # Experimental transitional execution ABI 2
 
+Additive QSA `*_storage` functions take actual cache capacity separately from
+existing `args.capacity` fixed score/workspace extent, preserving every public
+structure layout and legacy entry. Pool/score/guard span validation uses actual
+storage, with scores retaining their original fixed stride.12 focused HOST
+executions and432 original shape/launch comparisons pass. CUDA wrapper
+compilation and enclosing multi/model selection remain pending.
+[Contract and receipt](CACHE-STORAGE.md).
+
 Additive `lie_cache_storage` ABI1 owns generic C17 byte planes/groups and
 creator-thread asynchronous zero/copy/retirement through borrowed backend
 callbacks. Existing execution/state/session/metrics layouts remain unchanged.

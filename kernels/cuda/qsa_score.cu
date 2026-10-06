@@ -132,8 +132,8 @@ __global__ void scores(lie_cuda_qsa_score_args a,unsigned stride,const unsigned 
 }
 }
 enum { COMBINED=0, POOL_ONLY=1, ROWS_ONLY=2 };
-static lie_status enqueue(const lie_cuda_qsa_score_args *a,const unsigned *upstream,unsigned stage,lie_error *e) {
-    lie_cuda_qsa_score_sizes s;lie_status st=stage==POOL_ONLY?lie_cuda_qsa_pool_validate(a,&s,e):lie_cuda_qsa_score_validate(a,&s,e);if (st!=LIE_OK) return st;
+static lie_status enqueue(const lie_cuda_qsa_score_args *a,unsigned cache_capacity,const unsigned *upstream,unsigned stage,lie_error *e) {
+    lie_cuda_qsa_score_sizes s;lie_status st=stage==POOL_ONLY?lie_cuda_qsa_pool_storage_validate(a,cache_capacity,&s,e):lie_cuda_qsa_score_storage_validate(a,cache_capacity,&s,e);if (st!=LIE_OK) return st;
     cudaStream_t stream=(cudaStream_t)a->stream;cudaError_t r=cudaSuccess;
     if(stage!=ROWS_ONLY)r=cudaMemsetAsync(a->pool_status.data,0,s.pool_status,stream);
     if (r==cudaSuccess && stage!=POOL_ONLY) r=cudaMemsetAsync(a->row_status.data,0,s.row_status,stream);
@@ -143,20 +143,41 @@ static lie_status enqueue(const lie_cuda_qsa_score_args *a,const unsigned *upstr
     if (e) std::snprintf(e->message,sizeof(e->message),"CUDA QSA scoring failed: %s; drain stream",cudaGetErrorString(r));return LIE_BACKEND_FAILED;
 }
 
-extern "C" lie_status lie_cuda_qsa_score_enqueue(const lie_cuda_qsa_score_args *a,lie_error *e) { return enqueue(a,nullptr,COMBINED,e); }
+extern "C" lie_status lie_cuda_qsa_score_enqueue(const lie_cuda_qsa_score_args *a,lie_error *e) { return enqueue(a,a?a->capacity:0,nullptr,COMBINED,e); }
 extern "C" lie_status lie_cuda_qsa_score_guarded_enqueue(const lie_cuda_qsa_score_args *a,lie_cuda_span upstream,lie_error *e) {
     lie_status st=lie_cuda_qsa_score_guard_validate(a,upstream,e);if (st!=LIE_OK) return st;
-    return enqueue(a,(const unsigned*)upstream.data,COMBINED,e);
+    return enqueue(a,a->capacity,(const unsigned*)upstream.data,COMBINED,e);
 }
-extern "C" lie_status lie_cuda_qsa_pool_enqueue(const lie_cuda_qsa_score_args *a,lie_error *e) { return enqueue(a,nullptr,POOL_ONLY,e); }
+extern "C" lie_status lie_cuda_qsa_pool_enqueue(const lie_cuda_qsa_score_args *a,lie_error *e) { return enqueue(a,a?a->capacity:0,nullptr,POOL_ONLY,e); }
 extern "C" lie_status lie_cuda_qsa_pool_guarded_enqueue(const lie_cuda_qsa_score_args *a,lie_cuda_span upstream,lie_error *e) {
     lie_status st=lie_cuda_qsa_pool_guard_validate(a,upstream,e);if(st!=LIE_OK)return st;
-    return enqueue(a,(const unsigned*)upstream.data,POOL_ONLY,e);
+    return enqueue(a,a->capacity,(const unsigned*)upstream.data,POOL_ONLY,e);
 }
-extern "C" lie_status lie_cuda_qsa_rows_enqueue(const lie_cuda_qsa_score_args *a,lie_error *e) { return enqueue(a,nullptr,ROWS_ONLY,e); }
+extern "C" lie_status lie_cuda_qsa_rows_enqueue(const lie_cuda_qsa_score_args *a,lie_error *e) { return enqueue(a,a?a->capacity:0,nullptr,ROWS_ONLY,e); }
 extern "C" lie_status lie_cuda_qsa_rows_guarded_enqueue(const lie_cuda_qsa_score_args *a,lie_cuda_span upstream,lie_error *e) {
     lie_status st=lie_cuda_qsa_score_guard_validate(a,upstream,e);if(st!=LIE_OK)return st;
-    return enqueue(a,(const unsigned*)upstream.data,ROWS_ONLY,e);
+    return enqueue(a,a->capacity,(const unsigned*)upstream.data,ROWS_ONLY,e);
+}
+extern "C" lie_status lie_cuda_qsa_score_storage_enqueue(const lie_cuda_qsa_score_args *a,unsigned cache_capacity,lie_error *e) {
+    return enqueue(a,cache_capacity,nullptr,COMBINED,e);
+}
+extern "C" lie_status lie_cuda_qsa_score_storage_guarded_enqueue(const lie_cuda_qsa_score_args *a,unsigned cache_capacity,lie_cuda_span upstream,lie_error *e) {
+    lie_status st=lie_cuda_qsa_score_storage_guard_validate(a,cache_capacity,upstream,e);if(st!=LIE_OK)return st;
+    return enqueue(a,cache_capacity,(const unsigned*)upstream.data,COMBINED,e);
+}
+extern "C" lie_status lie_cuda_qsa_pool_storage_enqueue(const lie_cuda_qsa_score_args *a,unsigned cache_capacity,lie_error *e) {
+    return enqueue(a,cache_capacity,nullptr,POOL_ONLY,e);
+}
+extern "C" lie_status lie_cuda_qsa_pool_storage_guarded_enqueue(const lie_cuda_qsa_score_args *a,unsigned cache_capacity,lie_cuda_span upstream,lie_error *e) {
+    lie_status st=lie_cuda_qsa_pool_storage_guard_validate(a,cache_capacity,upstream,e);if(st!=LIE_OK)return st;
+    return enqueue(a,cache_capacity,(const unsigned*)upstream.data,POOL_ONLY,e);
+}
+extern "C" lie_status lie_cuda_qsa_rows_storage_enqueue(const lie_cuda_qsa_score_args *a,unsigned cache_capacity,lie_error *e) {
+    return enqueue(a,cache_capacity,nullptr,ROWS_ONLY,e);
+}
+extern "C" lie_status lie_cuda_qsa_rows_storage_guarded_enqueue(const lie_cuda_qsa_score_args *a,unsigned cache_capacity,lie_cuda_span upstream,lie_error *e) {
+    lie_status st=lie_cuda_qsa_score_storage_guard_validate(a,cache_capacity,upstream,e);if(st!=LIE_OK)return st;
+    return enqueue(a,cache_capacity,(const unsigned*)upstream.data,ROWS_ONLY,e);
 }
 // Private composition entry: admitted sealed tables and all loans stay alive.
 extern "C" lie_status lie_cuda_qsa_pool_multi_enqueue(const lie_cuda_attn_multi_args *a,lie_error *e) {

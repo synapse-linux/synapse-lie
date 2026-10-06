@@ -61,6 +61,25 @@ lie_status lie_cuda_qsa_pool_guarded_enqueue(const lie_cuda_qsa_score_args *,lie
  * worker, stream or allocation is introduced. */
 lie_status lie_cuda_qsa_rows_enqueue(const lie_cuda_qsa_score_args *,lie_error *);
 lie_status lie_cuda_qsa_rows_guarded_enqueue(const lie_cuda_qsa_score_args *,lie_cuda_span,lie_error *);
+/* Additive dynamic-storage entries preserve the existing args/sizes ABI.
+ * args.capacity remains the fixed score-column/workspace admission extent;
+ * cache_capacity is the actual key/pool/rotary storage extent. Require
+ * rows<=context<=cache_capacity<=args.capacity. Scores retain the original
+ * ceil(args.capacity/4) stride and context-derived launch bound. All lifetime,
+ * fault and guard contracts above hold. Legacy entries use args.capacity for
+ * both extents. No oversized loan represents an undersized allocation. */
+lie_status lie_cuda_qsa_score_storage_layout(const lie_cuda_qsa_score_args *,uint32_t cache_capacity,lie_cuda_qsa_score_sizes *,lie_error *);
+lie_status lie_cuda_qsa_score_storage_validate(const lie_cuda_qsa_score_args *,uint32_t cache_capacity,lie_cuda_qsa_score_sizes *,lie_error *);
+lie_status lie_cuda_qsa_score_storage_guard_validate(const lie_cuda_qsa_score_args *,uint32_t cache_capacity,lie_cuda_span,lie_error *);
+lie_status lie_cuda_qsa_pool_storage_layout(const lie_cuda_qsa_score_args *,uint32_t cache_capacity,lie_cuda_qsa_score_sizes *,lie_error *);
+lie_status lie_cuda_qsa_pool_storage_validate(const lie_cuda_qsa_score_args *,uint32_t cache_capacity,lie_cuda_qsa_score_sizes *,lie_error *);
+lie_status lie_cuda_qsa_pool_storage_guard_validate(const lie_cuda_qsa_score_args *,uint32_t cache_capacity,lie_cuda_span,lie_error *);
+lie_status lie_cuda_qsa_score_storage_enqueue(const lie_cuda_qsa_score_args *,uint32_t cache_capacity,lie_error *);
+lie_status lie_cuda_qsa_score_storage_guarded_enqueue(const lie_cuda_qsa_score_args *,uint32_t cache_capacity,lie_cuda_span,lie_error *);
+lie_status lie_cuda_qsa_pool_storage_enqueue(const lie_cuda_qsa_score_args *,uint32_t cache_capacity,lie_error *);
+lie_status lie_cuda_qsa_pool_storage_guarded_enqueue(const lie_cuda_qsa_score_args *,uint32_t cache_capacity,lie_cuda_span,lie_error *);
+lie_status lie_cuda_qsa_rows_storage_enqueue(const lie_cuda_qsa_score_args *,uint32_t cache_capacity,lie_error *);
+lie_status lie_cuda_qsa_rows_storage_guarded_enqueue(const lie_cuda_qsa_score_args *,uint32_t cache_capacity,lie_cuda_span,lie_error *);
 #ifdef __cplusplus
 }
 #endif

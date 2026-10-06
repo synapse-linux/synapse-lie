@@ -1,5 +1,12 @@
 # synapse-lie — Local Inference Engine
 
+The QSA primitive now separates actual cache storage from fixed score-column
+stride through additive C17 contracts/enqueue entries.12 focused HOST test
+executions and432 unchanged-original shape/launch comparisons pass; the
+numerical kernel source body is unchanged. CUDA wrappers are not yet compiled
+or selected by the model. Multi/block/layer and dynamic state integration remain
+before whole algorithm/performance acceptance. [Storage/stride scope](docs/CACHE-STORAGE.md).
+
 The [shared C17 cache-storage owner](docs/CACHE-STORAGE.md) now passes six
 focused HOST CTest executions and108 unchanged-original byte/order/peak
 comparisons, including dynamic256-row/8192-step growth, shrink and same-size

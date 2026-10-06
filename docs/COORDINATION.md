@@ -1,5 +1,15 @@
 # DS4 / synapse-lie coordination
 
+## QSA storage/stride HOST checkpoint — 2026-10-06
+
+Only feature/dgx-spark source, persistent local HOST builds/evidence and docs
+change.12 focused CTest executions and432 unchanged-original shape/launch
+comparisons pass, with leak detection enabled. Numerical CUDA source bodies
+are unchanged; additive wrapper compilation/model selection remains pending.
+No remote/GPU action, lease/reservation, model-file hash/conversion, service,
+tuning, publication or .157/.161/DS4/MTP/vision action occurs. Further dedicated
+`.158` CUDA/model qualification needs fresh admission. [Scope](CACHE-STORAGE.md).
+
 ## Cache-storage HOST checkpoint — 2026-10-06
 
 Only feature/dgx-spark source, persistent local HOST builds/evidence and docs
