@@ -1,5 +1,11 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The enclosing storage-bound block/deferred-layer campaign passes24 focused
+HOST executions and612 original comparisons.240 composed geometries and8347
+injected submissions per configuration are fixture qualification counts.
+No metric ABI, actual-model PP/TG, resident GPU memory or reactive speedup
+measurement changes. [Exact scope](CACHE-STORAGE.md).
+
 Per-stream actual capacities, fixed score stride and compact partial geometry
 are allocation metadata, not accepted tokens or measured resident memory.
 15 focused HOST executions and522 original comparisons qualify the new multi

@@ -1,5 +1,33 @@
 # Isolated OpenAI reactive API increment
 
+## Dynamic multi block/deferred layer HOST-qualified — 2026-10-06
+
+Additive C17 storage binding now reaches input/output projection, multi
+attention, gate, deferred HC and MoE in original stage order. Numeric
+descriptors are derived from the enclosing block. Current cache/capacity/
+position/table loans remain immutable while the previous branch is consumed;
+only its released numerical scratch may be reused. Pending HOST output is
+disjoint and stays unchanged on every refusal or failure. No allocation,
+upload, worker, wait, accepted frontier or existing layout/entry changes.
+
+Eight focused suites in Debug/Release/ASanUBSanLSan pass:24 executions.
+Each configuration covers240 geometries, both KV formats,1/3 streams,
+capacity rotations, summed/FP32 partial projections and both MoE modes,
+with8347 injected submission failures. Whole-layer outer-loan and prior-branch
+aliases plus pending metadata/DEVICE overlaps are refused before submission.
+Thirty new enclosing-builder comparisons per configuration execute unchanged
+original Step/layer/State/AttnScratch bodies; retained multi30/QSA144 matrices
+also pass,612 original comparisons total. Eleven CUDA bodies and three legacy
+runtime sources remain unchanged. No new CUDA guard/model execution is proved.
+
+Receipt78bab3e7a730ccf1757b951fb69982ef93cb2ed823387c8eb0ed5ee10cb7ddfe
+binds47 direct files,36 artifacts/build records and47 final raw files. The
+preparation fixture pointer-type build failure2 and corrected controls0 are
+retained separately. No remote/GPU action or reservation occurs. Original
+prefill capacity binding, dynamic state/graph/session and stream-ordered
+allocator/memory-gate/shared-buffer/transfer/batching/model/performance gates
+remain. [Contract and source-bound receipt](CACHE-STORAGE.md).
+
 ## Per-stream cache/workspace multi composition HOST-qualified — 2026-10-06
 
 The additive C17 multi storage binding validates exact per-stream cache loans

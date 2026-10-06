@@ -1,0 +1,493 @@
+{
+  "schema": "synapse-lie.multi-storage-composition.host-qualified.v1",
+  "scope": "HOST mixed-capacity block/deferred-layer ownership, original table/views and fail-stop composition only; new CUDA DEVICE guards remain uncompiled and model-unselected",
+  "source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "source_sha256": {
+    "CMakeLists.txt": "194333dfc55ad0310a431649f927c220e8c2a93c6fd92cdf3cb418874e6c6fe0",
+    "include/lie/executor.h": "b899e6d8334c466adb81bc5bbe6bd3c3696c32cce25046f57ddda828527ddfb7",
+    "include/lie/row_tables.h": "20689b0699261a80c3fd61e4379346238e20926cc297423130d6ebb386b373a5",
+    "src/row_tables.c": "99a1fc7f6c4c8a1a1c137f40c537d33f933e354e0634c42e6d1480c160d34b34",
+    "include/lie/cuda_attn_multi.h": "2e714e6d5035b7aee41f092dde5f2ab053fa0dbac2671018033f6f7fa38028de",
+    "src/cuda_attn_multi_internal.h": "604b95353ae3fdc9bf33e1312553641cd69472330fde200e1ecfca961fdaa1f0",
+    "src/cuda_attn_multi_contract.c": "bc901ed57437ab5fd996dd11772dc7234aae72762fc920f75488364a112bcbae",
+    "src/cuda_attn_multi.c": "64e655117f88fa0521dae2d5c7bdff30c632596f8ac5862a8137206069e3f526",
+    "src/cuda_attn_multi_storage.c": "4e5ebd9be6395c83d93208e9af0545bfbcd68c11301805daf1c05ddc251da3c7",
+    "include/lie/cuda_qsa_score.h": "2a9154a41e72d087c5c5f3a3c675eedf520db4f0057e10691274cd638751b9f9",
+    "src/cuda_qsa_score_contract.c": "f860e877781aae190b9155372bbc8d72675e3ba5833fda715a22d55688e8ea22",
+    "kernels/cuda/attn_prep.cu": "c71851cde690e9f9ef9a00987eab25f23c58aec7a9c6cb649c50b4e9939c37fb",
+    "kernels/cuda/qsa_score.cu": "1c32331260015f44b175dbd21715fecd63ec43a0f9b6bf80c4e05216c49457b6",
+    "kernels/cuda/attention.cu": "ebf8ad060e7568b5b0d47b7ad8ad515150f829ba3bf38943cd4687f55c4cccd4",
+    "kernels/cuda/attn_multi_tables.cuh": "bbb6cf507d89c8542843a960074310a80d3abb27860de938d232c0e9828b614d",
+    "tests/test_attn_multi_storage.c": "2d53ded68601d6cceeb90b26ef898f35df2b8662a59ac6130e6604db9d93cdf0",
+    "tests/test_attn_multi.c": "496b365a717235f3aa664bebd73247ca5ab2dbab9e07e51213c42b40cd08890d",
+    "tests/test_attn_multi_composition.c": "8252eeea4d2a6e9df36cb3a8fc673170fce20b1b728dbe0305b5a7a14336b201",
+    "tests/attn_block_fixture.h": "7668d964133f1798eeacd43c98fabeb0465b23ab8dbb6395567601ff38ac4d66",
+    "tests/test_qsa_storage.c": "5c2f00c9ba8e099dbf5f281d6edea50712b1982ad82270cd79ca0a7bf034e21b",
+    "tests/test_qsa_score.c": "f918114a9ccdcd8bae987d9fdbb4c0917b4db9d40a5650c41510b956604d7032",
+    "tools/check-multi-storage-original.py": "0bfd7c94a877f21bdc9c79be0df3b80f4d7dab1b9e857e971a76b9ea08d5d372",
+    "tools/check-qsa-storage-original.py": "cc064f45c99406f2776ef7f158d3c5d634d10780a6f19b645f3081cdc4ef585d",
+    "tools/run-qsa-storage-host.py": "897ae3882e20700e142bde907d4c0f234f68651e21424b328b1b7cb82aab4478",
+    "tools/run-multi-storage-host.py": "6bb79269bc5cf8685fde1051ffe02138ff0c3dd14485ab2998e16bc7b9b3e259",
+    "include/lie/cuda_attn_block.h": "cf7a2df23f72f8f04af7bd5fe14561c5e7484fab33e76b2574c8bd690cd2899f",
+    "include/lie/cuda_attn_layer.h": "5657006d4622e47f23a700e074d5ef2aed8f4a4aa322055c1a70920d7229b53a",
+    "src/cuda_attn_internal.h": "dbd15b44bec34bf07f4155c4ab274d7b245cba1936d9caea2325e22d901a7497",
+    "src/cuda_attn_layer_internal.h": "9f15a2f1241601ec3f79954eca93120aed273c83f1137168fbf7773b52015341",
+    "src/cuda_deferred_internal.h": "8bce846a5e4781ed4210dc6fd8f06c493cb7d4d102a7c893fa8ae237e94c1643",
+    "src/cuda_guard.h": "95925659396d8c2e81101027387bc0197d72af09704f873b3400fa7e429653a6",
+    "src/cuda_output_projection.h": "94d2a096a9ff0d63bec965e4ceb981eb7a3e932605e0896cbd2e656a85027547",
+    "src/cuda_attn_block_contract.c": "13170b480ba9955a1e29d2c0422c5f5164dde99edfa52e97474c27a4d84cb000",
+    "src/cuda_attn_block_multi_contract.c": "bd7932f81661e13c78500f43f549ed88ae772f921a19b5eec06da871b38706ea",
+    "src/cuda_attn_block_multi_storage_contract.c": "17e8de86f15e90ba4967bf18c87035906ffa0ca11764389af044ea3b5553d093",
+    "src/cuda_attn_block.c": "f82ecd8b5e746e4d6ef259e8a966a684e353372d49eea776a35c5569f6c31b53",
+    "src/cuda_attn_block_multi.c": "4ebf864b1e6e5295bd153d18bdeac86caaaa017976f378aceb2e128f63527a4d",
+    "src/cuda_attn_block_multi_storage.c": "4933cd1fe8e4b82c8c36381e2a3c73f84c55471e1d3b2fa3e7abfd8e05b77f35",
+    "src/cuda_attn_layer_contract.c": "db2aa8ffe4d8370d46e7b18e643da8936d6db446001f47d389bbc5a2fccc0811",
+    "src/cuda_attn_layer.c": "9679b31118c819f0ac032d4ca74c83a17a92d7b323d7aeb39cb852cbcffdbaaf",
+    "src/cuda_attn_layer_multi.c": "880c307732ccdab7fceb561c9e522615e4d5de95927ccb171915040e21d97a20",
+    "src/cuda_attn_layer_multi_storage.c": "39c722864f825cc6ca9436b7c132460aa0ecb7eaa236f8bb90e16b04613a5648",
+    "tests/test_attn_block.c": "ae625d9326613d01789ddd062deb636821541796c2bbce465efa74467def62a8",
+    "tests/test_attn_layer.c": "1b1a751a6da02b0cc477a4cf1360720eb5cc8d6034f3720e1561574c32925dff",
+    "tests/attn_layer_fixture.h": "fdaeb7e38d6affb9c32391992c12bd3645e85203d90ee229c0a9b7b7f20bd694",
+    "tests/test_attn_multi_storage_composition.c": "58127e58d4b5a429c5dabfb6e382dceff20f70eddc105c05a379ac31b629e086",
+    "tools/run-multi-storage-composition-host.py": "6a92b0b277b7271815e5d7b6675114f65854a13c979548f7692d9e7139b62833"
+  },
+  "original_source_sha256": {
+    "src/tensorfold/families/qwen4_exp/cuda/kvcache.py": "091bb547edfe75612f098cbd54af581dd4274c84df9551112084365bc4ce3f19",
+    "src/tensorfold/families/qwen4_exp/cuda/state.py": "e37bdf97b2b04d2ad53242394a575bad4af3a4cc6ffd6d1e6189db0653d6868c",
+    "src/tensorfold/families/qwen4_exp/cuda/attention.py": "ab41744715725efb604a95be94c02ed5699e3dcb0148e5c1909ec8db1fa84692",
+    "src/tensorfold/families/qwen4_exp/cuda/attn_multi.py": "c075cf5e9c3dbf80a7ae2eaf3a6af4105d4efb23d78dc58721bb73636406cac7"
+  },
+  "artifact_sha256": {
+    "build/multi-storage-composition-debug-multi-storage-composition-host-r1/test-attn-multi-storage-composition": "76fdb4cdc733f1d768e7cd40dbd8c93b088debb4ab190739bfd0aa54d16ff8e5",
+    "build/multi-storage-composition-debug-multi-storage-composition-host-r1/test-attn-block": "0969a3adbb28f9f373dcad7f09e86dc2c447dd2671ca1d9bb8f2dc7907409928",
+    "build/multi-storage-composition-debug-multi-storage-composition-host-r1/test-attn-layer": "546888b486a2285725bedd41971e591082fa2611debb8fe080c8b80da7708499",
+    "build/multi-storage-composition-debug-multi-storage-composition-host-r1/test-attn-multi-storage": "98cdedfcf0824587814322038668e2afe07d02e98caa848a7c807d578f291852",
+    "build/multi-storage-composition-debug-multi-storage-composition-host-r1/test-attn-multi": "ee5b350a4672271b1c240dbf10dfedf8863ecadf609a0f063553bd097c09c8c1",
+    "build/multi-storage-composition-debug-multi-storage-composition-host-r1/test-attn-multi-composition": "be6777c5c6a2ad083d27a19d582ee40aa95b705de6244be3a22cb7c65f20c7a0",
+    "build/multi-storage-composition-debug-multi-storage-composition-host-r1/test-qsa-storage": "aeeb0d27546fe14e64c23844b9c649ca4e5c17b61534f646a4a4e413672d64e8",
+    "build/multi-storage-composition-debug-multi-storage-composition-host-r1/test-qsa-score": "f5df2e5bf9a0cd7c35ab9894ad9b0da1b7c55e10bf0c648edcbfad5f6e0c79e5",
+    "build/multi-storage-composition-debug-multi-storage-composition-host-r1/liblie_cuda_qsa_contract.a": "cc84a8daa84986b60cfebd8cfab3afda7a76cf99a3c746153b6c0b386a5bd49c",
+    "build/multi-storage-composition-debug-multi-storage-composition-host-r1/CMakeCache.txt": "0a7701a1ab24b5afe6f7887a0d62166033379bd5d1657cf9abe411fbd2a4488e",
+    "build/multi-storage-composition-debug-multi-storage-composition-host-r1/CMakeFiles/test-attn-multi-storage-composition.dir/flags.make": "5161ab3c59dc737b9f87483090817ac8c2d95e470b81129848e6b0924369de19",
+    "build/multi-storage-composition-debug-multi-storage-composition-host-r1/CMakeFiles/test-attn-multi-storage-composition.dir/link.txt": "c6959d51d3f93a4e0e9a13f279cd5a38a235a04f13afc1729739f7dca06e8647",
+    "build/multi-storage-composition-release-multi-storage-composition-host-r1/test-attn-multi-storage-composition": "9425ee8aae9c8a4ad427e7ac27dc86445f81b93fe9dff8e35e4a9a8a2bbfafcd",
+    "build/multi-storage-composition-release-multi-storage-composition-host-r1/test-attn-block": "9470f26edf42ca46866c7abc2a4391b12dc86f6a0fc7dbea8e1e16ad4af7d540",
+    "build/multi-storage-composition-release-multi-storage-composition-host-r1/test-attn-layer": "5cfc869c509668ba6bdab4c370b2238dea7e64517d836b4ceaefff5aabbce815",
+    "build/multi-storage-composition-release-multi-storage-composition-host-r1/test-attn-multi-storage": "7d5aeeaa2155ccfee5f0bb6a8e17d342cef09aad36a44429107e35331c970b07",
+    "build/multi-storage-composition-release-multi-storage-composition-host-r1/test-attn-multi": "e79b1ed9da6c9d0f184ba5c60cf1cfb1a3d068c07eb062eec4ad5908625fb9f4",
+    "build/multi-storage-composition-release-multi-storage-composition-host-r1/test-attn-multi-composition": "9093fa8945c90f949c4ce6672da1ab9dcfae6bfb84a059b487107cb054bfd90e",
+    "build/multi-storage-composition-release-multi-storage-composition-host-r1/test-qsa-storage": "d2dd7d92b659a9e940b5a0dc314ecf6109c9c559f56ea53de6ee403be6fafbf8",
+    "build/multi-storage-composition-release-multi-storage-composition-host-r1/test-qsa-score": "747fb5801b227f500af64c59a5691cc13a9a57682e97b863898f2b43ae2508ab",
+    "build/multi-storage-composition-release-multi-storage-composition-host-r1/liblie_cuda_qsa_contract.a": "76a0b7b5829f84c8d6e1302cb54f974b90465ebabb662305cc1b5ba1d72a4a9f",
+    "build/multi-storage-composition-release-multi-storage-composition-host-r1/CMakeCache.txt": "287def4aa475c4d6a29638ce41ced1a918ebeb35faa3307a78978c52d106b10a",
+    "build/multi-storage-composition-release-multi-storage-composition-host-r1/CMakeFiles/test-attn-multi-storage-composition.dir/flags.make": "bb16e644e47758977dbacded7b911244dad43cca6d03b99bdff3e0e0f0a5c771",
+    "build/multi-storage-composition-release-multi-storage-composition-host-r1/CMakeFiles/test-attn-multi-storage-composition.dir/link.txt": "adbd7b0698447144522cd2db18fc7cad90c978520f66a1d06825c95b321b9335",
+    "build/multi-storage-composition-san-multi-storage-composition-san-r1/test-attn-multi-storage-composition": "515de6c1d93e8eb2a15b0583f56e9a65498c81e842c890a62ce5fb877d733476",
+    "build/multi-storage-composition-san-multi-storage-composition-san-r1/test-attn-block": "5d1d084c9ff340adb9de95bff4fc89a6f760a86217b2c77fcd5d74749f65e6b3",
+    "build/multi-storage-composition-san-multi-storage-composition-san-r1/test-attn-layer": "0a68e2c889fb2da0ebbd0b084544bce21ea49caf280878ecad4f6175f7005794",
+    "build/multi-storage-composition-san-multi-storage-composition-san-r1/test-attn-multi-storage": "27bf54361708718a56fbbc59b6af00e5713ea5b784e3f55245730671af433000",
+    "build/multi-storage-composition-san-multi-storage-composition-san-r1/test-attn-multi": "dc1ebfb58cf3e6a168a716e69f18dfc933712cf5b81f77933ae1a9294bfdf2c3",
+    "build/multi-storage-composition-san-multi-storage-composition-san-r1/test-attn-multi-composition": "4974e138daadb2e1bf04f79f72523cdd36fca216dc8939ebee11df510d1e9559",
+    "build/multi-storage-composition-san-multi-storage-composition-san-r1/test-qsa-storage": "9a8ebc4cc8edda26aa331c07812ae340a5d21264a62a08d6b45ee26f32848921",
+    "build/multi-storage-composition-san-multi-storage-composition-san-r1/test-qsa-score": "b37f773cd6cb1c431defb2f554341ddcaf6220745f51bb8c3abad25d1b0a676e",
+    "build/multi-storage-composition-san-multi-storage-composition-san-r1/liblie_cuda_qsa_contract.a": "39a5e1ccdc013f08eabda80af01e8ecb4b0fad563a1f4af9f71032a830d9e41e",
+    "build/multi-storage-composition-san-multi-storage-composition-san-r1/CMakeCache.txt": "3bb4bb2f9732b98e41ce4f6ae1786e1c6730c53891e0ba91683ec5eeef736671",
+    "build/multi-storage-composition-san-multi-storage-composition-san-r1/CMakeFiles/test-attn-multi-storage-composition.dir/flags.make": "5b91d74eb2debece3355db982f63d2bf917a58b2f6e8017154dd90548031230a",
+    "build/multi-storage-composition-san-multi-storage-composition-san-r1/CMakeFiles/test-attn-multi-storage-composition.dir/link.txt": "d5e5cb96b9d8122aa61cad27f298656f21aba2c9850d6f3cc403dd71ab755359"
+  },
+  "raw_sha256": {
+    "evidence/multi-storage-composition-host-r1/debug-0.log": "095be3f517929c8e5776fc762728d742b88f3ea4a820f3860a99be45f0c1d3ad",
+    "evidence/multi-storage-composition-host-r1/debug-1.log": "848acd717e1d6faed2d3930738e3ab3ef4584169f28b8b91cadf3c647cff64c3",
+    "evidence/multi-storage-composition-host-r1/debug-2.log": "243da06315adb6fe929b2d4d9a5755c252ffcfbf9ea90d5a90d05a3bb9538be3",
+    "evidence/multi-storage-composition-host-r1/debug-3.log": "2f335f83240305f5930f482a2ce64bf7a24a270e4c3ab20a51fa80ca362b09b7",
+    "evidence/multi-storage-composition-host-r1/debug-4.log": "2f335f83240305f5930f482a2ce64bf7a24a270e4c3ab20a51fa80ca362b09b7",
+    "evidence/multi-storage-composition-host-r1/debug-5.log": "3ee0930f514fcc7487f202e3f2ac6e911fab5b77c095d1e46765655796912c63",
+    "evidence/multi-storage-composition-host-r1/release-0.log": "f36ebcd25b70c9a8dddc9ad284926afcfb735baa14c523777cf1f01df6cf3a1e",
+    "evidence/multi-storage-composition-host-r1/release-1.log": "d8e9f2078e03d878473cece30c284474ac14fd6f9c378cf05f126ce9d56961de",
+    "evidence/multi-storage-composition-host-r1/release-2.log": "4b63048ed86142dd208ee57ed37f388c2ad3e7aca83457833dd11c4eb73e0172",
+    "evidence/multi-storage-composition-host-r1/release-3.log": "2f335f83240305f5930f482a2ce64bf7a24a270e4c3ab20a51fa80ca362b09b7",
+    "evidence/multi-storage-composition-host-r1/release-4.log": "2f335f83240305f5930f482a2ce64bf7a24a270e4c3ab20a51fa80ca362b09b7",
+    "evidence/multi-storage-composition-host-r1/release-5.log": "3ee0930f514fcc7487f202e3f2ac6e911fab5b77c095d1e46765655796912c63",
+    "evidence/multi-storage-composition-host-r1/result.json": "5b521ba2b0b46e0500feaf2f20f9e3d3c931b03fc3eae763124ef5d8771e9ea8",
+    "evidence/multi-storage-composition-host-r1/debug-composition-original/native.stdout": "6be493252c2fcc1b9813c70da70e062f6d9bbba63e83511b16317b1399784808",
+    "evidence/multi-storage-composition-host-r1/debug-composition-original/native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/multi-storage-composition-host-r1/debug-composition-original/result.json": "18cae60b63560816e0954fe711dcf2df374ffc2bbd8e171dbf49556c40330eb3",
+    "evidence/multi-storage-composition-host-r1/debug-multi-original/native.stdout": "27aaeb0a801ca69ee47acb5277dbd7acadeabea8d776abe0133fdac43c1e6931",
+    "evidence/multi-storage-composition-host-r1/debug-multi-original/native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/multi-storage-composition-host-r1/debug-multi-original/result.json": "0fa1801b06cbd08f8f395d0411dc3c4709531e080a0f24fce5a2f3e88f83c2d6",
+    "evidence/multi-storage-composition-host-r1/debug-qsa-original/native.stdout": "9f032dc7292578e092b85e7aed0786b5d9af0a1e0690fe48b6f2136f13658ed4",
+    "evidence/multi-storage-composition-host-r1/debug-qsa-original/native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/multi-storage-composition-host-r1/debug-qsa-original/result.json": "3297156e45c8ade9af0a234a0b6cd2f020b1f60d13ad9d09cfcde71cf7f23096",
+    "evidence/multi-storage-composition-host-r1/release-composition-original/native.stdout": "6be493252c2fcc1b9813c70da70e062f6d9bbba63e83511b16317b1399784808",
+    "evidence/multi-storage-composition-host-r1/release-composition-original/native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/multi-storage-composition-host-r1/release-composition-original/result.json": "fbe0aa103b9e47f32c70f1ea2000fcd5f1075860c81fc7cbe2532d387594f355",
+    "evidence/multi-storage-composition-host-r1/release-multi-original/native.stdout": "27aaeb0a801ca69ee47acb5277dbd7acadeabea8d776abe0133fdac43c1e6931",
+    "evidence/multi-storage-composition-host-r1/release-multi-original/native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/multi-storage-composition-host-r1/release-multi-original/result.json": "0d8dec3084fdc2bba1befa37a9ea7cce005a97ccb822b7a418c9f55a6c9d5861",
+    "evidence/multi-storage-composition-host-r1/release-qsa-original/native.stdout": "9f032dc7292578e092b85e7aed0786b5d9af0a1e0690fe48b6f2136f13658ed4",
+    "evidence/multi-storage-composition-host-r1/release-qsa-original/native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/multi-storage-composition-host-r1/release-qsa-original/result.json": "49f63cc7cddb5e5489a18a685ced9763583d3c7ac4d479516045288be58d64a8",
+    "evidence/multi-storage-composition-san-r1/san-0.log": "1b4bb6b14d583bace6a6225a1899b2f942dad5f5c913b752c1c674eeaaac9638",
+    "evidence/multi-storage-composition-san-r1/san-1.log": "e4897841d0e5ccc7bc14417e7b1e68c35e33c029aecfc59cf3ccee684242a2e2",
+    "evidence/multi-storage-composition-san-r1/san-2.log": "f590327467fab25703d15b2106321eddc64a0e3ba9acae7fb7222d81928ab8ae",
+    "evidence/multi-storage-composition-san-r1/san-3.log": "2f335f83240305f5930f482a2ce64bf7a24a270e4c3ab20a51fa80ca362b09b7",
+    "evidence/multi-storage-composition-san-r1/san-4.log": "2f335f83240305f5930f482a2ce64bf7a24a270e4c3ab20a51fa80ca362b09b7",
+    "evidence/multi-storage-composition-san-r1/san-5.log": "3ee0930f514fcc7487f202e3f2ac6e911fab5b77c095d1e46765655796912c63",
+    "evidence/multi-storage-composition-san-r1/result.json": "3cfa2de1d9590b6f55884fde6230b6d98b88349f6130a5bc952518503ed27ef6",
+    "evidence/multi-storage-composition-san-r1/san-composition-original/native.stdout": "6be493252c2fcc1b9813c70da70e062f6d9bbba63e83511b16317b1399784808",
+    "evidence/multi-storage-composition-san-r1/san-composition-original/native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/multi-storage-composition-san-r1/san-composition-original/result.json": "3aae9b292bbfe1a4fb6bf770910dae98f8a84b7a34ebe3c791ec8b8a7aded14b",
+    "evidence/multi-storage-composition-san-r1/san-multi-original/native.stdout": "27aaeb0a801ca69ee47acb5277dbd7acadeabea8d776abe0133fdac43c1e6931",
+    "evidence/multi-storage-composition-san-r1/san-multi-original/native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/multi-storage-composition-san-r1/san-multi-original/result.json": "344f84e6fb942b11ee485a0b7bcfc7c46195b9e085986ef2a915d58bc6c1e166",
+    "evidence/multi-storage-composition-san-r1/san-qsa-original/native.stdout": "9f032dc7292578e092b85e7aed0786b5d9af0a1e0690fe48b6f2136f13658ed4",
+    "evidence/multi-storage-composition-san-r1/san-qsa-original/native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/multi-storage-composition-san-r1/san-qsa-original/result.json": "057232cef4f0bae3663ba4f66c6b583deba7279db4d8db6d32effd4d87ae31bf"
+  },
+  "provisional_raw_sha256": {
+    "evidence/multi-storage-composition-preparation-r1/0.log": "d09768303645e277585574e6cba66e4b6b96fdb81c9348b35b02a9d9685f5535",
+    "evidence/multi-storage-composition-preparation-r1/1.log": "4fe5756a796bf6ee824ca3ebe26b16215a4880db0ebbbf85c8e41536a3a4c3c7",
+    "evidence/multi-storage-composition-preparation-r1/result.json": "0aa64a0deb88af8eb64fd32ce9be048390fb8e6a8f0bc2bd19ad41f267ff355f",
+    "evidence/multi-storage-composition-preparation-r2/0.log": "47e322fe43ba47707bc3c96be002285cf3f1ca709a2fef526c29b22ab3b2873c",
+    "evidence/multi-storage-composition-preparation-r2/1.log": "75d356eee6c94fbd41fbaa6229831848bfc05f43590864932aa24cf3bdf49da1",
+    "evidence/multi-storage-composition-preparation-r2/2.log": "a7fc8cae35902176222e45292963aa016af6325f15fa2a26a6bd23d69f6b4ef1",
+    "evidence/multi-storage-composition-preparation-r2/result.json": "e1771856d18008af700c6c35e6a545c09a72dd5ad547fd1caf9cb1317dcf1465"
+  },
+  "commands": [
+    {
+      "configuration": "debug",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/multi-storage-composition-debug-multi-storage-composition-host-r1",
+        "-DCMAKE_C_COMPILER=gcc",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_CORE_ONLY=ON",
+        "-DBUILD_TESTING=ON"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "debug",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/multi-storage-composition-debug-multi-storage-composition-host-r1",
+        "--target",
+        "test-attn-multi-storage-composition",
+        "test-attn-block",
+        "test-attn-layer",
+        "test-attn-multi-storage",
+        "test-attn-multi",
+        "test-attn-multi-composition",
+        "test-qsa-storage",
+        "test-qsa-score",
+        "-j",
+        "4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "debug",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/multi-storage-composition-debug-multi-storage-composition-host-r1",
+        "--output-on-failure",
+        "-V",
+        "-R",
+        "^(attn-multi-storage-composition-contract-cpu|attn-block-contract-cpu|attn-layer-contract-cpu|attn-multi-storage-contract-cpu|attn-multi-contract-cpu|attn-multi-composition-contract-cpu|qsa-storage-contract-cpu|qsa-score-contract-cpu)$"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "debug",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-multi-storage-original.py",
+        "--binary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/multi-storage-composition-debug-multi-storage-composition-host-r1/test-attn-multi-storage-composition",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/multi-storage-composition-host-r1/debug-composition-original"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "debug",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-multi-storage-original.py",
+        "--binary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/multi-storage-composition-debug-multi-storage-composition-host-r1/test-attn-multi-storage",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/multi-storage-composition-host-r1/debug-multi-original"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "debug",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-qsa-storage-original.py",
+        "--binary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/multi-storage-composition-debug-multi-storage-composition-host-r1/test-qsa-storage",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/multi-storage-composition-host-r1/debug-qsa-original"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "release",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/multi-storage-composition-release-multi-storage-composition-host-r1",
+        "-DCMAKE_C_COMPILER=clang",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DLIE_CORE_ONLY=ON",
+        "-DBUILD_TESTING=ON"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "release",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/multi-storage-composition-release-multi-storage-composition-host-r1",
+        "--target",
+        "test-attn-multi-storage-composition",
+        "test-attn-block",
+        "test-attn-layer",
+        "test-attn-multi-storage",
+        "test-attn-multi",
+        "test-attn-multi-composition",
+        "test-qsa-storage",
+        "test-qsa-score",
+        "-j",
+        "4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "release",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/multi-storage-composition-release-multi-storage-composition-host-r1",
+        "--output-on-failure",
+        "-V",
+        "-R",
+        "^(attn-multi-storage-composition-contract-cpu|attn-block-contract-cpu|attn-layer-contract-cpu|attn-multi-storage-contract-cpu|attn-multi-contract-cpu|attn-multi-composition-contract-cpu|qsa-storage-contract-cpu|qsa-score-contract-cpu)$"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "release",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-multi-storage-original.py",
+        "--binary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/multi-storage-composition-release-multi-storage-composition-host-r1/test-attn-multi-storage-composition",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/multi-storage-composition-host-r1/release-composition-original"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "release",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-multi-storage-original.py",
+        "--binary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/multi-storage-composition-release-multi-storage-composition-host-r1/test-attn-multi-storage",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/multi-storage-composition-host-r1/release-multi-original"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "release",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-qsa-storage-original.py",
+        "--binary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/multi-storage-composition-release-multi-storage-composition-host-r1/test-qsa-storage",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/multi-storage-composition-host-r1/release-qsa-original"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "san",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/multi-storage-composition-san-multi-storage-composition-san-r1",
+        "-DCMAKE_C_COMPILER=gcc",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_CORE_ONLY=ON",
+        "-DBUILD_TESTING=ON",
+        "-DLIE_SANITIZERS=ON"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "san",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/multi-storage-composition-san-multi-storage-composition-san-r1",
+        "--target",
+        "test-attn-multi-storage-composition",
+        "test-attn-block",
+        "test-attn-layer",
+        "test-attn-multi-storage",
+        "test-attn-multi",
+        "test-attn-multi-composition",
+        "test-qsa-storage",
+        "test-qsa-score",
+        "-j",
+        "4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "san",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/multi-storage-composition-san-multi-storage-composition-san-r1",
+        "--output-on-failure",
+        "-V",
+        "-R",
+        "^(attn-multi-storage-composition-contract-cpu|attn-block-contract-cpu|attn-layer-contract-cpu|attn-multi-storage-contract-cpu|attn-multi-contract-cpu|attn-multi-composition-contract-cpu|qsa-storage-contract-cpu|qsa-score-contract-cpu)$"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "san",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-multi-storage-original.py",
+        "--binary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/multi-storage-composition-san-multi-storage-composition-san-r1/test-attn-multi-storage-composition",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/multi-storage-composition-san-r1/san-composition-original"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "san",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-multi-storage-original.py",
+        "--binary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/multi-storage-composition-san-multi-storage-composition-san-r1/test-attn-multi-storage",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/multi-storage-composition-san-r1/san-multi-original"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "san",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-qsa-storage-original.py",
+        "--binary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/multi-storage-composition-san-multi-storage-composition-san-r1/test-qsa-storage",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/multi-storage-composition-san-r1/san-qsa-original"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "controls": [
+    {
+      "configuration": "debug",
+      "ctests": 8,
+      "composition_geometries": 240,
+      "injected_submission_failures": 8347,
+      "original_composition_shapes": 30,
+      "original_multi_shapes": 30,
+      "original_qsa_shapes": 144
+    },
+    {
+      "configuration": "release",
+      "ctests": 8,
+      "composition_geometries": 240,
+      "injected_submission_failures": 8347,
+      "original_composition_shapes": 30,
+      "original_multi_shapes": 30,
+      "original_qsa_shapes": 144
+    },
+    {
+      "configuration": "san",
+      "ctests": 8,
+      "composition_geometries": 240,
+      "injected_submission_failures": 8347,
+      "original_composition_shapes": 30,
+      "original_multi_shapes": 30,
+      "original_qsa_shapes": 144
+    }
+  ],
+  "binding_scope": "Forty-seven pre/post-hashed direct files; not a complete dependency-tree qualification",
+  "legacy_device_body_sha256": {
+    "kernels/cuda/attn_prep.cu:prep_row": "dad62a21eb08c959c6f40fe54d7d3dfad1d10fc41aaca23cddeb2c6948cc9623",
+    "kernels/cuda/attn_prep.cu:prep": "726b30aad9d55f2b352552e90b98e7f9f24f21cfb293ac977bb184ed78784f32",
+    "kernels/cuda/attn_prep.cu:prep_multi": "b1846ef13a59bf714adacfea4ba1f8432ee2c6e7d70cd21f897ed1c3e699d69c",
+    "kernels/cuda/qsa_score.cu:pool_block": "2df63b2efaf0a9670d5c2ad75dd8311fa1fc242d49b7e8487d087760b34404d0",
+    "kernels/cuda/qsa_score.cu:pool": "de0ad81db592de56a006c50fdc09261c57ad0541dd6fd2f9e80188a3065514c7",
+    "kernels/cuda/qsa_score.cu:pool_multi": "815eae051385178e27bcfb452814085187cd0f7a9ab454bf708d9e630450796c",
+    "kernels/cuda/qsa_score.cu:scores": "af87769cc418b0b163e62bfbb718949e02a0ff6f18b273d00e6624e613dae91e",
+    "kernels/cuda/attention.cu:chunk_row": "782296eb59a27198f8c043b73cc8dc9d8c34b4b066f941e616691254a93e572c",
+    "kernels/cuda/attention.cu:chunks_multi": "b6f174e3fe86abac7a857974d5dfe539ba6f6d743965c525bec958a00b6806b2",
+    "kernels/cuda/attention.cu:merge_multi": "622c4f122e0d6b89e5454db4db8143a06cb859bf365ff73615d3fc24332b69d5",
+    "kernels/cuda/attention.cu:plan_multi": "c37d866f5a8a63701c0891a620187f91f82f9fa012820268313c8dc2d2071668"
+  },
+  "legacy_device_bodies_unchanged_from": "6d9544b",
+  "legacy_runtime_sha256": {
+    "src/cuda_attn_block_multi.c": "4ebf864b1e6e5295bd153d18bdeac86caaaa017976f378aceb2e128f63527a4d",
+    "src/cuda_attn_layer_multi.c": "880c307732ccdab7fceb561c9e522615e4d5de95927ccb171915040e21d97a20",
+    "src/cuda_attn_multi.c": "64e655117f88fa0521dae2d5c7bdff30c632596f8ac5862a8137206069e3f526"
+  },
+  "legacy_runtime_unchanged_from": "c0dd5eb",
+  "focused_ctest_executions": 24,
+  "original_shape_executions": 612,
+  "composition_geometries_per_configuration": 240,
+  "injected_submission_failures_per_configuration": 8347,
+  "unique_composition_original_shapes": 30,
+  "unique_multi_shapes": 30,
+  "unique_qsa_shapes": 144,
+  "original_substitutions": "Shape-only tensors, input address binding, recorded DEVICE copies/kernel calls; unused BF16 scale handles normalized to zero",
+  "existing_public_layouts_unchanged": true,
+  "model_selected": false,
+  "new_cuda_guards_compiled": false,
+  "device_capacity_copy_sealing_qualified": false,
+  "gpu_model_performance_admissible": false,
+  "whole_algorithm_parity": false,
+  "next_gates": [
+    "Actual cache extents in original prefill and dynamic model state",
+    "Actual dynamic state/graph/session and sealed DEVICE capacity publication",
+    "Original stream-ordered allocator/events, memory gate/eviction, shared buffers/transfers/batching",
+    "Fresh ARM64/SM121/full-model/fault and matched uninstrumented performance"
+  ],
+  "assembler_sha256": "eb797f594c4fb8dae5775bb8c71b8b9f7a665bfbe92c320e80e896823d1db7d4",
+  "exit_code": 0
+}

@@ -68,6 +68,12 @@ lie_status lie_cuda_attn_layer_deferred_enqueue(const lie_cuda_attn_layer_args *
  * allocation, wait, worker, upload, frontier change or HTTP dependency. */
 lie_status lie_cuda_attn_layer_deferred_multi_validate(const lie_cuda_attn_layer_args *,const lie_cuda_attn_multi_binding *,const lie_cuda_hc_writeback_args *,const lie_cuda_hc_prompt_profile [2],uint32_t,lie_cuda_span,lie_error *);
 lie_status lie_cuda_attn_layer_deferred_multi_enqueue(const lie_cuda_attn_layer_args *,const lie_cuda_attn_multi_binding *,const lie_cuda_hc_writeback_args *,const lie_cuda_hc_prompt_profile [2],uint32_t,lie_cuda_span,lie_cuda_hc_writeback_args *,lie_error *);
+/* Actual per-stream cache extents inside the original deferred layer order.
+ * Capacity/table/cache/position loans cannot alias the consumed prior branch.
+ * pending is a disjoint aligned HOST output, unchanged on every refusal/failure;
+ * no accepted state is published. Retain all borrowed loans through drain. */
+lie_status lie_cuda_attn_layer_deferred_multi_storage_validate(const lie_cuda_attn_layer_args *,const lie_cuda_attn_multi_storage_binding *,const lie_cuda_hc_writeback_args *,const lie_cuda_hc_prompt_profile [2],uint32_t,lie_cuda_span,lie_error *);
+lie_status lie_cuda_attn_layer_deferred_multi_storage_enqueue(const lie_cuda_attn_layer_args *,const lie_cuda_attn_multi_storage_binding *,const lie_cuda_hc_writeback_args *,const lie_cuda_hc_prompt_profile [2],uint32_t,lie_cuda_span,lie_cuda_hc_writeback_args *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

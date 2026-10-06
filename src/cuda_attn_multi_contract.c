@@ -225,9 +225,9 @@ lie_status lie_cuda_attn_multi_storage_guard_validate(const lie_cuda_attn_multi_
  * Numerical common operands are excluded from outer spans by their role, not
  * by pointer equality. Thus another cache can never acquire an alias exception. */
 static lie_status outer_validate(const lie_cuda_attn_multi_args *a,lie_cuda_span binding,
-    const lie_cuda_span *outer,const uint64_t *used,unsigned count,int retained_only,lie_error *e) {
+    const lie_cuda_attn_multi_storage *storage,const lie_cuda_span *outer,const uint64_t *used,unsigned count,int retained_only,lie_error *e) {
     lie_row_tables_info z;lie_row_tables_layout(&a->tables,&z,NULL);
-    lie_cuda_span spans[33];uint64_t bytes[33];canonical(a,&z,(lie_cuda_span){0},NULL,spans,bytes);
+    lie_cuda_span spans[33];uint64_t bytes[33];canonical(a,&z,(lie_cuda_span){0},storage,spans,bytes);
     for(unsigned i=0;i<33;++i) {
         if(overlap(binding,binding.bytes,spans[i],bytes[i]))return bad(e,"Multi binding overlaps a DEVICE operand");
         for(unsigned j=0;j<count;++j)if((!retained_only || i==30 || i==31) && overlap(spans[i],bytes[i],outer[j],used[j]))
@@ -235,12 +235,23 @@ static lie_status outer_validate(const lie_cuda_attn_multi_args *a,lie_cuda_span
     }
     const lie_row_tables_segment *v=a->tables.segments.data;
     const lie_cuda_span *positions=a->positions.data;
-    const lie_cuda_span host[]={binding,object(v,(size_t)z.streams*sizeof(*v)),object(positions,(size_t)z.streams*sizeof(*positions))};
-    for(unsigned i=0;i<3;++i)for(unsigned j=0;j<count;++j)
+    const lie_cuda_span host[]={binding,object(v,(size_t)z.streams*sizeof(*v)),object(positions,(size_t)z.streams*sizeof(*positions)),
+        storage?object(storage->capacities.data,storage->capacities.bytes):(lie_cuda_span){0},storage?object(storage,sizeof(*storage)):(lie_cuda_span){0}};
+    unsigned host_count=storage?5:3;
+    if(storage) {
+        for(unsigned i=1;i<host_count;++i)if(overlap(binding,binding.bytes,host[i],host[i].bytes))
+            return bad(e,"Multi storage enclosing HOST metadata overlaps");
+        if(overlap(binding,binding.bytes,storage->device_capacities,storage->device_capacities.bytes))
+            return bad(e,"Multi DEVICE capacities overlap enclosing HOST metadata");
+        for(unsigned j=0;j<count;++j)if(overlap(storage->device_capacities,storage->device_capacities.bytes,outer[j],used[j]))
+            return bad(e,"Multi DEVICE capacities overlap an enclosing or retained loan");
+    }
+    for(unsigned i=0;i<host_count;++i)for(unsigned j=0;j<count;++j)
         if(overlap(host[i],host[i].bytes,outer[j],used[j]))return bad(e,"Multi HOST metadata overlaps an enclosing-stage loan");
     for(uint32_t s=0;s<z.streams;++s) {
         if(overlap(positions[s],4,binding,binding.bytes))return bad(e,"Multi position overlaps its HOST binding");
         lie_cuda_span hp=object(v[s].pointers.data,(size_t)z.layers*6*sizeof(lie_row_pointer_loan));
+        if(storage && overlap(hp,hp.bytes,binding,binding.bytes))return bad(e,"Multi pointer loans overlap enclosing HOST metadata");
         for(unsigned j=0;j<count;++j) {
             if(overlap(positions[s],4,outer[j],used[j]))return bad(e,"Multi position overlaps an enclosing-stage loan");
             if(overlap(hp,hp.bytes,outer[j],used[j]))return bad(e,"Multi HOST pointer loans overlap an enclosing-stage loan");
@@ -257,9 +268,17 @@ static lie_status outer_validate(const lie_cuda_attn_multi_args *a,lie_cuda_span
 }
 lie_status lie_cuda_attn_multi_outer_validate(const lie_cuda_attn_multi_args *a,lie_cuda_span b,
     const lie_cuda_span *p,const uint64_t *n,unsigned count,lie_error *e) {
-    return outer_validate(a,b,p,n,count,0,e);
+    return outer_validate(a,b,NULL,p,n,count,0,e);
 }
 lie_status lie_cuda_attn_multi_retained_validate(const lie_cuda_attn_multi_args *a,lie_cuda_span b,
     const lie_cuda_span *p,const uint64_t *n,unsigned count,lie_error *e) {
-    return outer_validate(a,b,p,n,count,1,e);
+    return outer_validate(a,b,NULL,p,n,count,1,e);
+}
+lie_status lie_cuda_attn_multi_storage_outer_validate(const lie_cuda_attn_multi_storage *s,lie_cuda_span b,
+    const lie_cuda_span *p,const uint64_t *n,unsigned count,lie_error *e) {
+    return outer_validate(s->args,b,s,p,n,count,0,e);
+}
+lie_status lie_cuda_attn_multi_storage_retained_validate(const lie_cuda_attn_multi_storage *s,lie_cuda_span b,
+    const lie_cuda_span *p,const uint64_t *n,unsigned count,lie_error *e) {
+    return outer_validate(s->args,b,s,p,n,count,1,e);
 }

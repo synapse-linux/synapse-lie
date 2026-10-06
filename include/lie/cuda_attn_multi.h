@@ -46,6 +46,17 @@ typedef struct {
     lie_row_tables_span capacities;
     lie_cuda_span device_capacities;
 } lie_cuda_attn_multi_storage;
+/* Enclosing block/layer storage binding. Numeric descriptors are derived from
+ * the block, never supplied twice. Borrow the separate base binding and exact
+ * HOST/DEVICE capacities immutably through completion or failed draining.
+ * Derived descriptors are consumed during enqueue and never escape it. */
+#define LIE_CUDA_ATTN_MULTI_STORAGE_BINDING_ABI 1u
+typedef struct {
+    uint32_t abi_version,struct_bytes;
+    const lie_cuda_attn_multi_binding *binding;
+    lie_row_tables_span capacities;
+    lie_cuda_span device_capacities;
+} lie_cuda_attn_multi_storage_binding;
 /* Complete attn_multi.layer order for Q24/KV2/D256, index Q4/D128, ratio4,
  * budget2048, BF16 or KV8, text positions. MTP/vision compute is separate.
  * Common descriptors cover all rows; context==capacity is an admission bound,

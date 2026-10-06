@@ -60,6 +60,11 @@ lie_status lie_cuda_attn_block_guard_enqueue_summed(const lie_cuda_attn_block_ar
  * wait, worker, cache commit or table upload. Old entry points are unchanged. */
 lie_status lie_cuda_attn_block_multi_validate(const lie_cuda_attn_block_args *,const lie_cuda_attn_multi_binding *,lie_cuda_span,lie_error *);
 lie_status lie_cuda_attn_block_multi_enqueue_summed(const lie_cuda_attn_block_args *,const lie_cuda_attn_multi_binding *,lie_cuda_span,lie_error *);
+/* Same decode projection/gate order with exact per-stream actual cache loans,
+ * fixed score stride and compact original partials. Full validation precedes
+ * submission. No allocation/upload/wait/worker or accepted frontier. */
+lie_status lie_cuda_attn_block_multi_storage_validate(const lie_cuda_attn_block_args *,const lie_cuda_attn_multi_storage_binding *,lie_cuda_span,lie_error *);
+lie_status lie_cuda_attn_block_multi_storage_enqueue_summed(const lie_cuda_attn_block_args *,const lie_cuda_attn_multi_storage_binding *,lie_cuda_span,lie_error *);
 #ifdef __cplusplus
 }
 #endif

@@ -7,6 +7,13 @@
 #include "cuda_output_projection.h"
 #include <stdio.h>
 static lie_status bad(lie_error *e,const char *m) { if (e) snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID; }
+static int overlap(lie_cuda_span a,uint64_t n,lie_cuda_span b,uint64_t m) {
+    return n && m && (uintptr_t)a.data<(uintptr_t)b.data+m && (uintptr_t)b.data<(uintptr_t)a.data+n;
+}
+static void storage_owners(const lie_cuda_attn_layer_args *a,const lie_cuda_attn_multi_storage_binding *b,lie_cuda_span p[3]) {
+    p[0]=(lie_cuda_span){(void*)a,sizeof(*a)};p[1]=(lie_cuda_span){(void*)b,sizeof(*b)};
+    p[2]=(lie_cuda_span){(void*)b->binding,sizeof(*b->binding)};
+}
 void lie_cuda_attn_layer_writebacks(const lie_cuda_attn_layer_args *a,lie_cuda_hc_writeback_args w[3]) {
     const lie_cuda_hc_args *h=&a->attention_hc,*m=&a->mlp_hc;
     w[0]=(lie_cuda_hc_writeback_args){.abi_version=1,.struct_bytes=sizeof(w[0]),.rows=h->rows,.dims=h->dims,.streams=h->streams,.stream=h->stream,
@@ -42,11 +49,13 @@ static lie_status collect(const lie_cuda_attn_layer_args *a,const lie_cuda_hc_pr
     }
     *out_count=count;return LIE_OK;
 }
-static lie_status validate(const lie_cuda_attn_layer_args *a,const lie_cuda_span *guard,const lie_cuda_hc_prompt_profile *profiles,int deferred,lie_error *e) {
+static lie_status validate(const lie_cuda_attn_layer_args *a,const lie_cuda_span *guard,const lie_cuda_hc_prompt_profile *profiles,int deferred,
+    const lie_cuda_attn_multi_storage_binding *storage,lie_error *e) {
     if (!a || a->abi_version!=LIE_CUDA_ATTN_LAYER_ABI || a->struct_bytes!=sizeof(*a)) return bad(e,"Invalid attention-layer ABI");
     const lie_cuda_hc_args *h=&a->attention_hc,*m=&a->mlp_hc;const lie_cuda_attn_block_args *b=&a->attention;const lie_cuda_moe_args *v=&a->moe;
     lie_cuda_hc_sizes hs,ms;lie_status s=lie_cuda_hc_validate(h,&hs,e);if (s!=LIE_OK) return s;
-    s=lie_cuda_hc_validate(m,&ms,e);if (s!=LIE_OK) return s;s=lie_cuda_attn_block_validate(b,e);if (s!=LIE_OK) return s;
+    s=lie_cuda_hc_validate(m,&ms,e);if (s!=LIE_OK) return s;
+    s=storage?lie_cuda_attn_block_multi_storage_validate(b,storage,guard?*guard:(lie_cuda_span){0},e):lie_cuda_attn_block_validate(b,e);if (s!=LIE_OK) return s;
     lie_cuda_moe_sizes vs;s=lie_cuda_moe_pairs_validate(v,&vs,e);if (s!=LIE_OK) return s;
     if (!h->has_inject || !m->has_inject || h->rows!=m->rows || h->dims!=m->dims || h->streams!=m->streams || h->low!=m->low ||
         h->epsilon!=m->epsilon || h->epsilon!=b->prep.epsilon || h->prefill!=m->prefill || h->stream!=m->stream ||
@@ -62,20 +71,24 @@ static lie_status validate(const lie_cuda_attn_layer_args *a,const lie_cuda_span
     lie_cuda_span fault={(char*)v->plan.counts.data+8,4};s=lie_cuda_hc_writeback_guard_validate(&w[2],fault,e);if (s!=LIE_OK) return s;
     uintptr_t flag=(uintptr_t)a->status.data;if (!flag || flag%4 || a->status.bytes<4 || flag>UINTPTR_MAX-4) return bad(e,"Invalid attention-layer status");
     lie_cuda_span spans[103];uint64_t bytes[103];unsigned roles[103]={0},count;
-    s=collect(a,profiles,0,spans,bytes,roles,&count,e);if(s!=LIE_OK)return s;
+    s=collect(a,profiles,storage!=NULL,spans,bytes,roles,&count,e);if(s!=LIE_OK)return s;
+    if(storage) {
+        lie_cuda_span owners[3];storage_owners(a,storage,owners);
+        for(unsigned i=0;i<3;++i) { roles[count]=0;spans[count]=owners[i];bytes[count++]=owners[i].bytes; }
+    }
     for(unsigned i=0;i<count;++i) for(unsigned j=0;j<i;++j) { uintptr_t x=(uintptr_t)spans[i].data,y=(uintptr_t)spans[j].data;
         if(bytes[i] && bytes[j] && x<y+bytes[j] && y<x+bytes[i] &&
             !(deferred && lie_cuda_deferred_alias(roles[i],roles[j],spans[i],spans[j],bytes[i],bytes[j]))) return bad(e,"Attention-layer canonical spans overlap"); }
     return guard?lie_cuda_guard_spans(*guard,spans,bytes,count,e):LIE_OK;
 }
 
-lie_status lie_cuda_attn_layer_validate(const lie_cuda_attn_layer_args *a,lie_error *e) { return validate(a,NULL,NULL,0,e); }
-lie_status lie_cuda_attn_layer_guard_validate(const lie_cuda_attn_layer_args *a,lie_cuda_span guard,lie_error *e) { return validate(a,&guard,NULL,0,e); }
-lie_status lie_cuda_attn_layer_prompt_guard_validate(const lie_cuda_attn_layer_args *a,const lie_cuda_hc_prompt_profile profiles[2],lie_cuda_span guard,lie_error *e) { return validate(a,&guard,profiles,0,e); }
+lie_status lie_cuda_attn_layer_validate(const lie_cuda_attn_layer_args *a,lie_error *e) { return validate(a,NULL,NULL,0,NULL,e); }
+lie_status lie_cuda_attn_layer_guard_validate(const lie_cuda_attn_layer_args *a,lie_cuda_span guard,lie_error *e) { return validate(a,&guard,NULL,0,NULL,e); }
+lie_status lie_cuda_attn_layer_prompt_guard_validate(const lie_cuda_attn_layer_args *a,const lie_cuda_hc_prompt_profile profiles[2],lie_cuda_span guard,lie_error *e) { return validate(a,&guard,profiles,0,NULL,e); }
 
 lie_status lie_cuda_attn_layer_deferred_validate(const lie_cuda_attn_layer_args *a,const lie_cuda_hc_writeback_args *incoming,
     const lie_cuda_hc_prompt_profile profiles[2],uint32_t qualified,lie_cuda_span guard,lie_error *e) {
-    lie_status s=validate(a,&guard,profiles,1,e);if(s!=LIE_OK)return s;
+    lie_status s=validate(a,&guard,profiles,1,NULL,e);if(s!=LIE_OK)return s;
     lie_cuda_hc_writeback_args w[3];lie_cuda_attn_layer_writebacks(a,w);
     return lie_cuda_deferred_blocks(&a->attention_hc,&a->mlp_hc,a->input,a->output,a->output_pss,
         incoming,profiles,qualified,guard,a->attention.status,w,e);
@@ -99,4 +112,48 @@ lie_status lie_cuda_attn_layer_deferred_multi_validate(const lie_cuda_attn_layer
         st=lie_cuda_attn_multi_retained_validate(&m,(lie_cuda_span){(void*)b,sizeof(*b)},p,n,4,e);
     }
     return st;
+}
+
+lie_status lie_cuda_attn_layer_deferred_multi_storage_validate(const lie_cuda_attn_layer_args *a,const lie_cuda_attn_multi_storage_binding *b,
+    const lie_cuda_hc_writeback_args *incoming,const lie_cuda_hc_prompt_profile profiles[2],uint32_t qualified,
+    lie_cuda_span guard,lie_error *e) {
+    if(!a || !b || (uintptr_t)a%_Alignof(lie_cuda_attn_layer_args) ||
+       (incoming && (uintptr_t)incoming%_Alignof(lie_cuda_hc_writeback_args)))return bad(e,"Invalid storage layer or incoming alignment");
+    lie_status st=validate(a,&guard,profiles,1,b,e);if(st!=LIE_OK)return st;
+    lie_cuda_hc_writeback_args w[3];lie_cuda_attn_layer_writebacks(a,w);
+    st=lie_cuda_deferred_blocks(&a->attention_hc,&a->mlp_hc,a->input,a->output,a->output_pss,
+        incoming,profiles,qualified,guard,a->attention.status,w,e);if(st!=LIE_OK)return st;
+    lie_cuda_span outer[103],owners[3];uint64_t used[103];unsigned roles[103]={0},count;
+    st=collect(a,profiles,1,outer,used,roles,&count,e);if(st!=LIE_OK)return st;
+    storage_owners(a,b,owners);
+    outer[count]=guard;used[count++]=guard.data?4:0;
+    for(unsigned i=0;i<2;++i) { outer[count]=owners[i];used[count++]=owners[i].bytes; }
+    lie_cuda_attn_multi_args m;lie_cuda_attn_multi_storage s;lie_cuda_attn_block_multi_storage_build(&a->attention,b,&m,&s);
+    st=lie_cuda_attn_multi_storage_outer_validate(&s,owners[2],outer,used,count,e);if(st!=LIE_OK)return st;
+    if(incoming) {
+        lie_cuda_hc_writeback_args released=*incoming;if(released.mode==4)released.mode=3;
+        lie_cuda_hc_writeback_sizes z;lie_cuda_hc_writeback_layout(&released,&z,NULL);
+        const lie_cuda_span p[]={incoming->branch,incoming->inject,incoming->y,incoming->weights,{(void*)incoming,sizeof(*incoming)}};
+        const uint64_t n[]={z.branch,z.inject,z.y,z.weights,sizeof(*incoming)};
+        for(unsigned i=0;i<3;++i)for(unsigned j=0;j<5;++j)if(overlap(owners[i],owners[i].bytes,p[j],n[j]))
+            return bad(e,"Deferred incoming branch overlaps storage HOST owner");
+        st=lie_cuda_attn_multi_storage_retained_validate(&s,owners[2],p,n,5,e);
+    }
+    return st;
+}
+
+lie_status lie_cuda_attn_layer_storage_pending_validate(const lie_cuda_attn_layer_args *a,const lie_cuda_attn_multi_storage_binding *b,
+    const lie_cuda_hc_writeback_args *incoming,const lie_cuda_hc_prompt_profile *profiles,lie_cuda_span guard,lie_cuda_hc_writeback_args *pending,lie_error *e) {
+    lie_cuda_span p={(void*)pending,sizeof(*pending)};
+    if(!pending || (uintptr_t)pending%_Alignof(lie_cuda_hc_writeback_args) || (uintptr_t)pending>UINTPTR_MAX-sizeof(*pending))
+        return bad(e,"Invalid storage layer pending HOST output");
+    lie_cuda_span owners[3];storage_owners(a,b,owners);
+    for(unsigned i=0;i<3;++i)if(overlap(p,p.bytes,owners[i],owners[i].bytes))return bad(e,"Pending output overlaps storage HOST owner");
+    if(incoming && overlap(p,p.bytes,(lie_cuda_span){(void*)incoming,sizeof(*incoming)},sizeof(*incoming)))
+        return bad(e,"Pending output overlaps immutable incoming descriptor");
+    lie_cuda_span outer[103];uint64_t used[103];unsigned roles[103]={0},count;
+    lie_status st=collect(a,profiles,1,outer,used,roles,&count,e);if(st!=LIE_OK)return st;
+    outer[count]=guard;used[count++]=guard.data?4:0;
+    lie_cuda_attn_multi_args m;lie_cuda_attn_multi_storage s;lie_cuda_attn_block_multi_storage_build(&a->attention,b,&m,&s);
+    return lie_cuda_attn_multi_storage_outer_validate(&s,p,outer,used,count,e);
 }

@@ -1,18 +1,20 @@
 # synapse-lie — Local Inference Engine
 
-Dynamic multi-stream attention now separates each request's actual KV/index/
-pool loans from the original fixed score stride and compact partial buffers.
-15 focused HOST CTest executions and522 unchanged-original comparisons pass
-in Debug, Release and ASan/UBSan/LSan. Eleven retained CUDA bodies are unchanged;
-new per-stream DEVICE bounds are source-only and not yet model-selected.
-Block/layer, dynamic state/prefill and fresh GPU/model integration remain.
+Dynamic multi-stream attention now carries each request's actual KV/index/pool
+loans through C17 projection, attention and deferred HC/MoE layers, preserving
+original fixed score stride and compact partial buffers.24 focused HOST CTest
+executions and612 unchanged-original comparisons pass in Debug, Release and
+ASan/UBSan/LSan. Each configuration covers240 composed geometries and8347
+injected submission failures. Eleven CUDA bodies and three legacy runtime units
+stay unchanged; new DEVICE guards remain source-only and not model-selected.
+Prefill, dynamic state and fresh GPU/model integration remain.
 [Exact qualification and integration gates](docs/CACHE-STORAGE.md).
 
 The QSA primitive now separates actual cache storage from fixed score-column
 stride through additive C17 contracts/enqueue entries.12 focused HOST test
 executions and432 unchanged-original shape/launch comparisons pass; the
 numerical kernel source body is unchanged. CUDA wrappers are not yet compiled
-or selected by the model. Block/layer and dynamic state integration remain
+or selected by the model. Original prefill and dynamic model state integration remain
 before whole algorithm/performance acceptance. [Storage/stride scope](docs/CACHE-STORAGE.md).
 
 The [shared C17 cache-storage owner](docs/CACHE-STORAGE.md) now passes six

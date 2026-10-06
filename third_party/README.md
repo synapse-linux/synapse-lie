@@ -1,5 +1,15 @@
 # Provenance and dependency boundaries
 
+Storage-bound block/deferred-layer descriptors, C17 composition and HOST
+fixtures are first-party MIT ownership work, preserving original projection/
+attention/gate/deferred HC/MoE order. Eleven attributed CUDA bodies and three
+legacy C17 runtime sources remain unchanged.24 focused HOST executions and612
+unchanged-original comparisons pass, including90 new enclosing-builder
+Step/layer/State/AttnScratch table/views. Existing source pins, imported files,
+licenses and notices stay intact; no production Python dependency is introduced.
+New CUDA guard/model/prefill and whole performance gates remain open.
+[Source-bound receipt](../docs/CACHE-STORAGE.md).
+
 The additive C17 mixed-capacity multi binding, metadata validators and HOST
 fixtures are first-party MIT ownership work. New integer CUDA guards dispatch
 the existing attributed numerical bodies; eleven retained bodies remain

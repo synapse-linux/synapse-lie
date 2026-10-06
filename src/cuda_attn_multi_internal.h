@@ -28,6 +28,10 @@ lie_status lie_cuda_attn_multi_outer_validate(const lie_cuda_attn_multi_args *,l
  * retained loans and may never alias that branch or its HOST metadata. */
 lie_status lie_cuda_attn_multi_retained_validate(const lie_cuda_attn_multi_args *,lie_cuda_span,
     const lie_cuda_span *,const uint64_t *,unsigned,lie_error *);
+lie_status lie_cuda_attn_multi_storage_outer_validate(const lie_cuda_attn_multi_storage *,lie_cuda_span,
+    const lie_cuda_span *,const uint64_t *,unsigned,lie_error *);
+lie_status lie_cuda_attn_multi_storage_retained_validate(const lie_cuda_attn_multi_storage *,lie_cuda_span,
+    const lie_cuda_span *,const uint64_t *,unsigned,lie_error *);
 #ifdef __cplusplus
 }
 #endif

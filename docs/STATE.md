@@ -1,5 +1,14 @@
 # C17 prefix state and RAM cache
 
+Storage-bound blocks/deferred layers now retain exact per-stream capacities,
+tables, positions and cache loans while consuming a previous HC/MoE branch.
+Its released scratch may be reused; retained loans may not alias it. Pending
+HOST output cannot overwrite immutable metadata or DEVICE operands and stays
+unchanged on every failure/refusal.24 focused HOST executions and612 original
+comparisons pass. This does not publish an accepted token or cache version;
+actual prefill/dynamic state/graph/session and new CUDA guards remain unqualified.
+[Scope](CACHE-STORAGE.md).
+
 The additive multi storage binding borrows immutable per-stream capacity,
 cache, position and table loans through completion or failed draining. It
 publishes no cache version or accepted frontier. The caller supplies an exact
@@ -12,7 +21,7 @@ stream-ordered retirement and new DEVICE fault qualification remain.
 The additive QSA storage primitive can validate current key/pool/rotary loans
 without changing fixed score stride or any accepted frontier.12 focused HOST
 executions and432 original shape/launch comparisons pass. Model state still
-allocates its final extent; block/layer integration, per-stream DEVICE bound
+allocates its final extent; prefill/model integration, per-stream DEVICE bound
 qualification, allocator/events and fresh model fault/state qualification remain.
 [Actual scope](CACHE-STORAGE.md).
 

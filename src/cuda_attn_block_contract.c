@@ -4,7 +4,7 @@
 #include "cuda_output_projection.h"
 #include <stdio.h>
 static lie_status bad(lie_error *e,const char *m) { if (e) snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID; }
-static lie_status validate(const lie_cuda_attn_block_args *a,const lie_cuda_span *guard,lie_error *e) {
+static lie_status validate(const lie_cuda_attn_block_args *a,const lie_cuda_span *guard,int storage,lie_error *e) {
     if (!a || a->abi_version!=LIE_CUDA_ATTN_BLOCK_ABI || a->struct_bytes!=sizeof(*a)) return bad(e,"Invalid attention block ABI");
     if(a->tile_rows) {
         uintptr_t control=(uintptr_t)a->tile_control.data;
@@ -13,10 +13,10 @@ static lie_status validate(const lie_cuda_attn_block_args *a,const lie_cuda_span
     }
     const lie_cuda_attn_prep_args *p=&a->prep;const lie_cuda_qsa_score_args *q=&a->index;const lie_cuda_qsa_select_args *s=&a->selection;
     const lie_cuda_attention_args *t=&a->attention;const lie_cuda_attn_gate_args *g=&a->gate;const lie_cuda_qmm_args *in=&a->input,*out=&a->output;
-    lie_cuda_attn_prep_sizes ps;lie_status r=lie_cuda_attn_prep_validate(p,&ps,e);if (r!=LIE_OK) return r;
-    lie_cuda_qsa_score_sizes qs;r=lie_cuda_qsa_score_validate(q,&qs,e);if (r!=LIE_OK) return r;
-    lie_cuda_qsa_select_sizes ss;r=lie_cuda_qsa_select_validate(s,&ss,e);if (r!=LIE_OK) return r;
-    lie_cuda_attention_sizes ts;r=lie_cuda_attention_validate(t,&ts,e);if (r!=LIE_OK) return r;
+    lie_cuda_attn_prep_sizes ps;lie_status r=storage?lie_cuda_attn_prep_layout(p,&ps,e):lie_cuda_attn_prep_validate(p,&ps,e);if (r!=LIE_OK) return r;
+    lie_cuda_qsa_score_sizes qs;r=storage?lie_cuda_qsa_score_layout(q,&qs,e):lie_cuda_qsa_score_validate(q,&qs,e);if (r!=LIE_OK) return r;
+    lie_cuda_qsa_select_sizes ss;r=storage?lie_cuda_qsa_select_layout(s,&ss,e):lie_cuda_qsa_select_validate(s,&ss,e);if (r!=LIE_OK) return r;
+    lie_cuda_attention_sizes ts;r=storage?lie_cuda_attention_layout(t,&ts,e):lie_cuda_attention_validate(t,&ts,e);if (r!=LIE_OK) return r;
     lie_cuda_attn_gate_sizes gs;r=lie_cuda_attn_gate_validate(g,&gs,e);if (r!=LIE_OK) return r;
     lie_cuda_qmm_sizes si,so;r=lie_cuda_qmm_validate(in,&si,e);if (r!=LIE_OK) return r;r=lie_cuda_output_validate(out,&so,e);if (r!=LIE_OK) return r;
     uint32_t tile=a->tile_rows?a->tile_rows:p->rows;
@@ -38,17 +38,20 @@ static lie_status validate(const lie_cuda_attn_block_args *a,const lie_cuda_span
         t->ids.data!=s->ids.data || t->counts.data!=s->counts.data || t->sparse.data!=s->sparse.data || t->selection_status.data!=s->status.data ||
         g->input.data!=t->out.data || g->projected.data!=p->projected.data || g->upstream_status.data!=(a->tile_rows?(char*)a->tile_control.data+4:t->status.data))
         return bad(e,"Attention block stage connections differ");
-    r=lie_cuda_qsa_score_guard_validate(q,p->status,e);if (r!=LIE_OK) return r;
-    r=lie_cuda_qsa_select_guard_validate(s,q->pool_status,q->row_status,e);if (r!=LIE_OK) return r;
+    if(!storage) {
+        r=lie_cuda_qsa_score_guard_validate(q,p->status,e);if (r!=LIE_OK) return r;
+        r=lie_cuda_qsa_select_guard_validate(s,q->pool_status,q->row_status,e);if (r!=LIE_OK) return r;
+    }
     r=lie_cuda_output_guard_validate(out,g->status,e);if (r!=LIE_OK) return r;
     uintptr_t flag=(uintptr_t)a->status.data;
     if (!flag || flag%4 || a->status.bytes<4 || flag>UINTPTR_MAX-4) return bad(e,"Invalid attention block status span");
     lie_cuda_span spans[46];uint64_t n[46];lie_cuda_attn_block_spans(a,spans,n);
-    for (unsigned i=0;i<46;++i) for (unsigned j=0;j<i;++j) {
+    unsigned first=storage?32:0;
+    for (unsigned i=first;i<46;++i) for (unsigned j=first;j<i;++j) {
         uintptr_t x=(uintptr_t)spans[i].data,y=(uintptr_t)spans[j].data;
         if (n[i] && n[j] && x<y+n[j] && y<x+n[i]) return bad(e,"Attention block canonical spans overlap");
     }
-    return guard?lie_cuda_guard_spans(*guard,spans,n,46,e):LIE_OK;
+    return guard?lie_cuda_guard_spans(*guard,spans+first,n+first,46-first,e):LIE_OK;
 }
 
 /* Validated descriptors only; canonical order shared by block/layer checks. */
@@ -70,5 +73,6 @@ void lie_cuda_attn_block_spans(const lie_cuda_attn_block_args *a,lie_cuda_span o
     for (unsigned i=0;i<46;++i) { out_spans[i]=spans[i];out_bytes[i]=n[i]; }
 }
 
-lie_status lie_cuda_attn_block_validate(const lie_cuda_attn_block_args *a,lie_error *e) { return validate(a,NULL,e); }
-lie_status lie_cuda_attn_block_guard_validate(const lie_cuda_attn_block_args *a,lie_cuda_span guard,lie_error *e) { return validate(a,&guard,e); }
+lie_status lie_cuda_attn_block_validate(const lie_cuda_attn_block_args *a,lie_error *e) { return validate(a,NULL,0,e); }
+lie_status lie_cuda_attn_block_guard_validate(const lie_cuda_attn_block_args *a,lie_cuda_span guard,lie_error *e) { return validate(a,&guard,0,e); }
+lie_status lie_cuda_attn_block_storage_base_validate(const lie_cuda_attn_block_args *a,const lie_cuda_span *guard,lie_error *e) { return validate(a,guard,1,e); }

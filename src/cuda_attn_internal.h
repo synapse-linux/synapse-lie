@@ -8,6 +8,9 @@ extern "C" {
 void lie_cuda_attn_block_spans(const lie_cuda_attn_block_args *,lie_cuda_span [46],uint64_t [46]);
 /* Validated block/binding only; derives common multi descriptors on the stack. */
 void lie_cuda_attn_block_multi_build(const lie_cuda_attn_block_args *,const lie_cuda_attn_multi_binding *,lie_cuda_attn_multi_args *);
+/* Numeric multi contracts are fully validated by the enclosing caller first. */
+lie_status lie_cuda_attn_block_storage_base_validate(const lie_cuda_attn_block_args *,const lie_cuda_span *,lie_error *);
+void lie_cuda_attn_block_multi_storage_build(const lie_cuda_attn_block_args *,const lie_cuda_attn_multi_storage_binding *,lie_cuda_attn_multi_args *,lie_cuda_attn_multi_storage *);
 lie_status lie_cuda_attn_block_check(const lie_cuda_attn_block_args *,lie_error *);
 /* Start the first tile or collect the previous tile's fault mask before reuse.
  * finish collects the last tile without advancing its temporary position. */

@@ -162,6 +162,16 @@ reactive owner must retain every loan through completion or failure drain.
 
 ### Additive mixed-capacity storage binding — HOST only
 
+The enclosing `lie_cuda_attn_multi_storage_binding` now reaches C17 block and
+deferred-layer composition without changing numerical stage order. Actual
+cache loans and capacity/table metadata cannot alias QMM/gate/HC/MoE loans or
+the consumed previous branch. Pending HOST output is checked before DEVICE
+reset and stays unchanged on every failure/refusal.24 focused HOST executions
+and612 unchanged-original comparisons pass; each configuration tests240
+composed geometries and8347 injected failures. The three legacy composition
+sources remain unchanged. Model/prefill/state selection and new CUDA guard
+compilation/fault qualification remain. [Receipt and exact scope](CACHE-STORAGE.md).
+
 The new `lie_cuda_attn_multi_storage` binding supplies actual per-stream HOST/
 sealed DEVICE capacities without changing existing descriptor layouts. Exact
 cache loans are checked in every layer. The C17 composer retains existing
@@ -175,7 +185,7 @@ numerical bodies remain SHA-identical to6d9544b.
 comparisons pass, including90 new Step/layer mixed-capacity table/view cases.
 This source-bound campaign compiles no new CUDA guard and selects no model
 path. The preceding GPU operator/model witnesses do not qualify these guards.
-Enclosing block/deferred-layer, prefill and dynamic state/graph/session binding,
+Actual prefill and dynamic state/graph/session binding,
 sealed DEVICE copy/fault qualification and fresh full-model/performance remain.
 [Contract and source/artifact receipt](CACHE-STORAGE.md).
 

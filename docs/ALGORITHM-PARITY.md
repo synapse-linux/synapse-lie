@@ -15,20 +15,31 @@ transfer placement, broader batching and matched performance remain gates.
 
 ## Dynamic cache byte ownership prepared
 
+Actual per-stream cache extents now reach C17 block/deferred-layer composition
+through a derived storage binding. Original projection/attention/gate/HC/MoE
+submission order is preserved.24 focused HOST executions and612 unchanged-
+original comparisons pass, including90 enclosing-builder table/view cases.
+Each configuration covers240 composed geometries and8347 injected failures.
+Retained metadata/cache/capacity loans cannot alias the consumed previous
+branch or pending output. Eleven CUDA bodies and three legacy runtime sources
+stay unchanged. Original prefill and dynamic state/graph/session selection,
+new DEVICE guard qualification and allocator/memory-gate/shared-buffer/
+transfer/batching/full-model/performance gates remain. [Scope](CACHE-STORAGE.md).
+
 Multi-stream C17 storage composition now retains actual per-stream cache
 extents while preserving original fixed score stride and compact partial NCH.
 15 focused HOST executions and522 unchanged-original comparisons pass,
 including90 new Step/layer table/view cases. Eleven retained CUDA bodies stay
 SHA-identical to6d9544b. New integer DEVICE capacity guards are source-only;
 their compilation/execution, sealed capacity publication and model selection
-are not qualified. Block/deferred-layer, prefill and dynamic state integration
+are not qualified. Prefill and dynamic model state integration
 remain before original allocator/memory-gate/shared-buffer/transfer/batching
 and fresh whole-model/performance gates. [Exact scope](CACHE-STORAGE.md).
 
 QSA primitive contracts now separate actual key/pool/rotary storage from fixed
 score-column stride without changing its numerical source body.12 focused
 HOST executions and432 unchanged-original shape/launch comparisons pass.
-Enclosing block/layer and per-stream DEVICE bound qualification, dynamic state and
+Actual prefill/model selection and per-stream DEVICE bound qualification, dynamic state and
 CUDA wrapper/model qualification still require integration. These HOST controls
 add no whole-engine/performance acceptance. [Scope](CACHE-STORAGE.md).
 

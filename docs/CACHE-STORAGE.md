@@ -197,12 +197,59 @@ files. Preparation and provisional r1 records remain separately hashed39 files.
 No GPU or remote action occurs; preceding GPU evidence remains bound to its
 own sources. This closes the HOST multi contract, not the whole model gate.
 
+## Storage-bound projection and deferred layers
+
+Additive `lie_cuda_attn_multi_storage_binding` ABI1 borrows the existing base
+binding plus exact HOST/DEVICE capacities. The block derives its numerical
+multi descriptors on the stack; no duplicate descriptor source is accepted.
+Input projection, multi prep/pool/sparse scoring/selection/attention, gate and
+summed or FP32 partial output projection retain original submission order.
+Deferred layers retain initial HC, attention block, second HC, MoE and final
+status order. No allocation/upload/worker/wait or accepted frontier is added.
+
+Outer contracts now validate actual cache extents while keeping original fixed
+workspace strides. All enclosing QMM/gate/HC/MoE/status loans, HOST owners and
+capacity/table/cache/position roles stay disjoint. The previous branch may
+reuse released numerical scratch after consumption; retained metadata/cache/
+capacity loans cannot alias it. Pending output is an aligned disjoint HOST
+descriptor, checked before DEVICE reset/submission and unchanged on every
+refusal/failure. Successful submission publishes only that temporary branch
+descriptor, not an accepted token/cache frontier. The current graph already
+uses separate incoming and local pending descriptors, compatible with this
+contract, but has not selected the new storage entry.
+
+Eight focused suites pass in GCC Debug, Clang Release and ASan/UBSan/LSan:
+24 executions. Each configuration tests240 composed geometries: BF16/KV8,
+1/3 streams, five fixed extents128..1048583, three actual-capacity rotations,
+summed/FP32 partial projections and both MoE modes.8347 injected submission
+failures per configuration preserve descriptors and stop at the first failed
+stage. Every used outer operand is tested against cache/position/capacity and
+pending aliases; preceding-branch aliases to retained caches/capacities/tables
+and HOST owners refuse before its first HC consumer.
+
+Thirty enclosing-builder cases per configuration compare original Step/layer/
+State/AttnScratch HOST tables and views. The separate preceding multi30 and
+QSA144 matrices pass too:90+90+432=612 unchanged-original comparisons. These
+are shape-only tensors and recorded DEVICE copies/kernel calls, not numerical
+forward, actual1M context/fit or throughput. Eleven retained CUDA bodies stay
+SHA-identical to6d9544b; the three legacy multi/block/layer C17 runtime sources
+remain byte-identical to c0dd5eb. New CUDA guards remain uncompiled and
+model-unselected in this HOST campaign.
+
+Raw records are persistent under `evidence/multi-storage-composition-host-r1`
+and `evidence/multi-storage-composition-san-r1`. The
+[source/artifact-bound receipt](benchmarks/2026-10-06/read-ahead/multi-storage-composition-host-qualified.json)
+binds47 direct pre/post-hashed files,36 artifacts/build records and47 final raw
+files. Seven preparation records retain the fixture pointer-type compiler
+failure2 and corrected build/controls0. Preceding component/GPU receipts keep
+their original source identities and do not qualify this new composition.
+
 ## Integration gates
 
-The primitive and multi splits are prepared above. Current enclosing block/
-deferred-layer and model descriptors still conflate actual KV/index/pool storage
-extent with fixed QSA/workspace stride. Smaller cache loans require the strict
-split across those enclosing contracts and prefill. New per-stream DEVICE
+The primitive/multi/block/deferred-layer splits are HOST-qualified above.
+Current model state/graph/session still select fixed final allocations and
+legacy entries. Actual cache extents must reach the original prefill pipeline
+and dynamic state. New per-stream DEVICE
 guards still need compilation and actual fault qualification. An undersized
 allocation must never be represented as an oversized span.
 

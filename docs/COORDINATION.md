@@ -1,5 +1,17 @@
 # DS4 / synapse-lie coordination
 
+## Storage-bound block/deferred-layer HOST checkpoint — 2026-10-06
+
+Only feature/dgx-spark source, persistent local HOST builds/evidence and docs
+change.24 focused CTest executions and612 original comparisons pass with leak
+detection enabled;240 composed shapes and8347 injected submissions per
+configuration. Preparation build failure2 remains immutable. Eleven numerical
+CUDA bodies and three legacy runtime units stay unchanged. New DEVICE guards
+remain uncompiled/model-unselected. No remote/GPU action, lease/reservation,
+model hash/conversion, service, tuning, publication or .157/.161/DS4/MTP/vision
+action occurs. Dedicated `.158` SDK/model work still needs fresh admission.
+[Scope and receipt](CACHE-STORAGE.md).
+
 ## Dynamic multi storage HOST checkpoint — 2026-10-06
 
 Only feature/dgx-spark source, persistent local HOST builds/evidence and docs
