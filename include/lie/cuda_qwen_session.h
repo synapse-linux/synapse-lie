@@ -51,6 +51,20 @@ lie_status lie_cuda_qwen_session_ahead_create(lie_cuda_qwen_weights *,lie_io *,l
  * Legacy ahead constructors select zero reserve. */
 lie_status lie_cuda_qwen_session_ahead_plan_reserved(const lie_qwen_model_weights *,const lie_cuda_qwen_session_options *,uint32_t reserve_positions,lie_cuda_qwen_session_sizes *,lie_error *);
 lie_status lie_cuda_qwen_session_ahead_create_reserved(lie_cuda_qwen_weights *,lie_io *,lie_qwen_ple_pipeline *,const lie_cuda_qwen_session_options *,uint32_t reserve_positions,lie_cuda_qwen_session **,lie_error *);
+/* Original C1 AR path with dynamic cache and current-capacity graph binding.
+ * Physical reserve and fixed workspace limits are unchanged. Whole-prompt
+ * admission precedes every prompt piece; decode rows are one in this profile.
+ * No session thread is added. Growth is request/round resource preparation;
+ * native segment allocation/free can synchronize as in the original allocator. */
+lie_status lie_cuda_qwen_session_ahead_dynamic_plan_reserved(const lie_qwen_model_weights *,const lie_cuda_qwen_session_options *,uint32_t reserve_positions,lie_cuda_qwen_session_sizes *,lie_error *);
+lie_status lie_cuda_qwen_session_ahead_dynamic_create_reserved(lie_cuda_qwen_weights *,lie_io *,lie_qwen_ple_pipeline *,const lie_cuda_qwen_session_options *,uint32_t reserve_positions,lie_cuda_qwen_session **,lie_error *);
+/* Creator/device, IDLE empty session, once per request. Frozen depth6 profile
+ * prepares min(physical limit,prompt_tokens+8), before any chunk/graph/I/O.
+ * No accepted token/history/frontier mutation. Failure may retain partial
+ * resource work for checked close. Each subsequent AR decode begin checks
+ * min(physical limit,position+8); prompt-piece begin never grows the cache. */
+lie_status lie_cuda_qwen_session_prepare_prompt(lie_cuda_qwen_session *,uint32_t prompt_tokens,uint32_t max_outputs,lie_error *);
+lie_status lie_cuda_qwen_session_cache_snapshot(lie_cuda_qwen_session *,lie_cuda_qwen_cache_status *,lie_error *);
 /* Copies physical token IDs, derives/schedules every sparse PLE read, attaches
  * the graph. All admission/queue-capacity refusals precede mutation. No wait.
  * Modes DECODE/PREFILL return last-row vocabulary logits (AR). PREFILL_STATE

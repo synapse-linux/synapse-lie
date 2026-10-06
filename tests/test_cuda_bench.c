@@ -145,6 +145,7 @@ int main(void) {
     out=fopen(path,"w+");assert(out && execute(&o,host,ids,15,out)==0);text=read_output(out);
     assert(strstr(text,"\"cache_reserve_positions\":7") && strstr(text,"\"cache_physical_positions\":71") && strstr(text,"\"qsa_block_stride\":18"));
     assert(strstr(text,"\"gdn_flow\":\"original-pending\"") && occurrences(text,"\"outputs\":5,\"position\":19")==o.users);
+    assert(strstr(text,"\"cache_policy\":\"native-dynamic\"") && strstr(text,"\"cache_initial_positions\":71") && strstr(text,"\"cache_growth_positions\":8192") && strstr(text,"\"cache_admission_extra_positions\":8"));
     free(text);assert(!fclose(out));
     /* Actual original-plan arithmetic through the maximum logical context;
      * this remains header/shape metadata, without allocating a model cache. */

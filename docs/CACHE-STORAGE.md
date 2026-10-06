@@ -1,6 +1,54 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Reactive cache byte-storage ownership
 
+## Dynamic session and whole-request admission
+
+The original-profile bench now selects additive dynamic pending-cycle,
+read-ahead session and execution constructors. They share the existing
+pipeline, completion/wake path and sampling lifecycle with the reactive C17
+generator. Fixed legacy constructors remain available. The model-independent
+`lie_execution_admission` ABI1 capability is separate from unchanged execution
+ABI3 and optional prompt-window capability; provider contexts must match the
+exact executor. `lie_generator_create_admitted` validates/copies capabilities
+but performs no resource preparation at creation.
+
+On the first credited dispatch, before prompt-window submission, the generator
+calls prepare once with the complete physical prompt length and requested
+output count. No credit or cancellation before dispatch means no preparation.
+This keeps cache growth inside generation/prefill timing. The selected frozen
+depth6 C1 AR session prepares min(physical limit,prompt+8); each subsequent
+one-row decode checks min(physical limit,position+8). Prompt pieces must stay
+within the admitted whole prompt and never cause separate growth. Zero prompt,
+oversized output budget and pre-admission windows are refused without frontier,
+history or I/O mutation. This profile rejects oversized output requests rather
+than porting original Core output-count clipping; full Core admission is open.
+
+Growth is IDLE/no holds and preserves accepted state. Failure latches the
+session and retains partial resources for existing checked retirement/close;
+the generator publishes no token/frontier on admission failure. Native
+allocation/free may synchronize internally. No new inference worker or stream
+is introduced. Pending/GDN scratch still follows max_rows rather than original
+35/7/2083-row shared geometry; recurrent/convolution/PLE physical banks and
+global MemoryGate/retained-prefix eviction are not ported by this increment.
+
+Fifteen CTests in gcc Debug, clang Release and gcc ASan/UBSan/LSan pass45
+executions. All41 new dynamic-cycle creation faults pass per configuration.
+Whole-prompt8184/outputs3/chunk33/logical8192/physical8199 checks exactly
+needed8192/8192/8193 and two growths8192/8199. Three comparisons execute the
+unchanged frozen recipe-patched Python admit/_slot_for/_grow/_make_room method
+bodies with metadata-only slots/state and an always-fitting memory gate.
+They confirm this control sequence, not global allocator/eviction equivalence
+or inference. Final raw records: `evidence/dynamic-session-host-r4` and
+`evidence/dynamic-session-san-r2`; initial compiler2 is retained separately.
+
+The [receipt](benchmarks/2026-10-06/read-ahead/dynamic-session-admission-host-qualified.json)
+binds135 source/reference files,219 artifacts,23 final records and33 preparation
+files. It qualifies actual bench source selection and HOST ownership only.
+Fresh leased ARM64/SM121 SDK/operator/model verification is next. The preceding
+128K model executable remains fixed-cache and cannot qualify these new sources.
+Physical buffers/banks/transfers/global memory policy/converged batching and
+matched PP/TG remain before full algorithm/performance parity.
+
 ## Dynamic CUDA state and graph HOST checkpoint
 
 `lie_cache_pool` is shared C17 policy, independent of HTTP and numerical
@@ -49,10 +97,10 @@ binds124 source/reference files,207 artifacts,11 final records and20 preserved
 preparation files, including compiler2 and test8 followed by corrected0.
 The source bodies checked by the retained legacy audit remain unchanged.
 
-There is no new remote build or GPU inference witness. The original pending
-cycle/session/execution and bench still select their qualified fixed-cache
-constructors. They must select this new state/graph and whole-prompt/decode
-admission, then pass fresh source-bound SDK/operator/model tests. The preceding
+At this preceding checkpoint, the original pending cycle/session/execution and
+bench still selected fixed-cache constructors. The subsequent HOST integration
+above now selects dynamic state/graph and whole-prompt/decode admission;
+fresh source-bound SDK/operator/model tests remain required. The preceding
 128K numerical receipt cannot qualify these changed sources. Global memory
 gate/eviction, shared buffers/banks/transfers/batching and timing remain open.
 

@@ -10,6 +10,7 @@ struct lie_generator {
     lie_flow_reservation reservation;uint64_t ticket;uint32_t rows,prefill,cancelled,draining,device_sampling,committing;
     int32_t resolved_token;
     lie_execution_prompt_window window;
+    lie_execution_admission admission;uint32_t admitted;
 };
 static lie_status fail(lie_error *e,lie_status r,const char *s) { if(e)snprintf(e->message,sizeof(e->message),"%s",s);return r; }
 static lie_status owner(lie_generator *g,lie_error *e) { if(!g)return fail(e,LIE_INVALID,"Missing generator");return pthread_equal(g->owner,pthread_self())?LIE_OK:fail(e,LIE_WRONG_OWNER,"Generator belongs to another thread"); }
@@ -62,6 +63,14 @@ lie_status lie_generator_create_window(const lie_execution *x,const lie_executio
     if(!x || !w || w->abi_version!=LIE_EXECUTION_PROMPT_WINDOW_ABI || w->struct_bytes!=sizeof(*w) || w->context!=x->context || !w->begin || !w->read_wake)
         return fail(e,LIE_INVALID,"Invalid generation prompt-window provider");
     lie_status r=lie_generator_create(x,ids,n,o,flow,out,e);if(r==LIE_OK)(*out)->window=*w;
+    return r;
+}
+lie_status lie_generator_create_admitted(const lie_execution *x,const lie_execution_prompt_window *w,const lie_execution_admission *a,
+    const int32_t *ids,uint32_t n,const lie_generator_options *o,lie_flow *flow,lie_generator **out,lie_error *e) {
+    if(!x || !a || a->abi_version!=LIE_EXECUTION_ADMISSION_ABI || a->struct_bytes!=sizeof(*a) || a->context!=x->context || !a->prepare)
+        return fail(e,LIE_INVALID,"Invalid generation admission provider");
+    lie_status r=w?lie_generator_create_window(x,w,ids,n,o,flow,out,e):lie_generator_create(x,ids,n,o,flow,out,e);
+    if(r==LIE_OK)(*out)->admission=*a;
     return r;
 }
 static lie_status accepted(lie_generator *g,const lie_execution_state *s,lie_error *e) {
@@ -159,6 +168,11 @@ lie_status lie_generator_advance(lie_generator *g,lie_error *e) {
         f=lie_flow_begin(g->flow,g->reservation.ticket);
         if(f==LIE_FLOW_CLOSED) { g->state.phase=LIE_GENERATOR_RUNNABLE;return LIE_OK; }
         if(f!=LIE_FLOW_OK)return broken(g,LIE_BACKEND_FAILED,e,"Cannot begin reserved generation dispatch");
+    }
+    if(g->admission.prepare && !g->admitted) {
+        r=g->admission.prepare(x->context,g->state.prompt_tokens,g->options.max_tokens,e);
+        if(r!=LIE_OK)return broken(g,r,e,NULL);
+        g->admitted=1;
     }
     g->prefill=g->state.prefilled<g->state.prompt_tokens;g->rows=g->prefill?g->state.prompt_tokens-g->state.prefilled:1;if(g->rows>x->max_rows)g->rows=x->max_rows;
     const int32_t *ids=g->prefill?g->prompt+g->state.prefilled:&g->state.pending_token;

@@ -12,6 +12,19 @@ per configuration are qualification counts. Two decode uploads include an
 additional4-byte LIE capacity guard. New GPU residency/PP/TG/reactive evidence
 is pending. [Scope](CACHE-STORAGE.md#dynamic-cuda-state-and-graph-host-checkpoint).
 
+Whole-request admission runs at the first credited generator dispatch after
+the bench generation clock starts, before any prompt piece. Initial growth
+therefore contributes to generation/prefill timing rather than session setup.
+No-credit waiting and cancel-before-dispatch perform no admission. The bench
+plan adds cache_policy, cache_initial_positions, cache_growth_positions and
+cache_admission_extra_positions; cache_physical_positions remains the fixed
+physical limit, not actual allocated capacity. Session/execution snapshots
+are available but no measured GPU-residency series is claimed.45 focused HOST
+executions, three original control comparisons and41 cycle creation failures
+per configuration are qualification counts. New uninstrumented GPU PP/TG and
+reactive speedup remain unmeasured.
+[Admission contract](CACHE-STORAGE.md#dynamic-session-and-whole-request-admission).
+
 Ordered cache snapshots count payload ownership at submission. Retired buffers
 may still be physically held by the backend queue/pool; live/observed-peak
 payload counts are not device-resident bytes or memory-fit evidence. READY is

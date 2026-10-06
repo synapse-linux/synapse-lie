@@ -1,5 +1,18 @@
 # DS4 / synapse-lie coordination
 
+## Dynamic session/admission local HOST checkpoint — 2026-10-06
+
+Only feature/dgx-spark local source, documentation and persistent HOST evidence
+change. All45 CTest executions and three original control comparisons finish0;
+their local handles are reaped. No remote GPU/CPU/client/build/job/lease/waiter/
+reservation is live here. Fresh own non-use of .161/.157 is communicated to
+main for its independent r23 admission; it grants no standing reservation.
+The source now selects dynamic session/admission in the C bench, but has no
+new remote SDK/GPU/model qualification. Any next dedicated .158 build/run
+requires fresh original-device EX|NB lease/global/thermal checks. Model files,
+reference service/configuration, MTP/vision/DS4/TB, dependencies and tuning are
+untouched. [HOST receipt](benchmarks/2026-10-06/read-ahead/dynamic-session-admission-host-qualified.json).
+
 ## Dynamic state/graph local HOST checkpoint — 2026-10-06
 
 Only feature/dgx-spark local C17 source and persistent HOST evidence change.

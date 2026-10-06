@@ -138,7 +138,7 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
     p->cache_reserve=o->original_gdn?BENCH_ORIGINAL_RESERVE:0;
     lie_cache_extent extent;lie_status r=lie_cache_extent_plan(o->context,p->cache_reserve,0,4,&extent,e);if(r!=LIE_OK)return r;
     p->cache_capacity=extent.physical_positions;p->qsa_blocks=extent.blocks;
-    r=o->original_gdn?lie_cuda_qwen_session_ahead_plan_reserved(host,&p->session,p->cache_reserve,&p->sizes,e):lie_cuda_qwen_session_plan(host,&p->session,&p->sizes,e);if(r!=LIE_OK)return r;
+    r=o->original_gdn?lie_cuda_qwen_session_ahead_dynamic_plan_reserved(host,&p->session,p->cache_reserve,&p->sizes,e):lie_cuda_qwen_session_plan(host,&p->session,&p->sizes,e);if(r!=LIE_OK)return r;
     if(o->original_gdn) {
         p->pipeline=(lie_qwen_ple_pipeline_options){p->session.max_rows,2+2*o->users,o->io_workers,UINT64_MAX};
         r=lie_qwen_ple_pipeline_plan(host,&p->pipeline,&p->pipeline_sizes,e);if(r!=LIE_OK)return r;
@@ -177,6 +177,7 @@ struct bench_request {
     lie_cuda_qwen_execution *owner;lie_execution execution;lie_generator *generator;lie_flow *flow;
     lie_generator_state state;
     lie_execution_prompt_window window;
+    lie_execution_admission admission;
     int32_t *ids;uint64_t *times;uint32_t count;
     uint64_t prefill_ns,first_ns,last_ns,end_ns;
 };
@@ -194,9 +195,9 @@ static int run_trial(const struct bench_options *o,const struct bench_plan *p,
     for(uint32_t i=0;i<o->users;++i) {
         q[i].ids=calloc(o->outputs,sizeof(*q[i].ids));q[i].times=calloc(o->outputs,sizeof(*q[i].times));
         if(!q[i].ids || !q[i].times || lie_flow_create(&p->flow,&q[i].flow)!=LIE_FLOW_OK) { status=3;goto cleanup; }
-        CHECK(o->original_gdn?lie_cuda_qwen_execution_ahead_create_reserved(weights,io,pipeline,&p->session,p->cache_reserve,&q[i].owner,&q[i].execution,&q[i].window,&error):lie_cuda_qwen_execution_create(weights,io,&p->session,&q[i].owner,&q[i].execution,&error),"session creation");
+        CHECK(o->original_gdn?lie_cuda_qwen_execution_ahead_dynamic_create_reserved(weights,io,pipeline,&p->session,p->cache_reserve,&q[i].owner,&q[i].execution,&q[i].window,&q[i].admission,&error):lie_cuda_qwen_execution_create(weights,io,&p->session,&q[i].owner,&q[i].execution,&error),"session creation");
         if(o->host_sampling)q[i].execution.sampling=NULL;
-        CHECK(o->original_gdn?lie_generator_create_window(&q[i].execution,&q[i].window,ids,n,&p->generator,q[i].flow,&q[i].generator,&error):lie_generator_create(&q[i].execution,ids,n,&p->generator,q[i].flow,&q[i].generator,&error),"generator creation");
+        CHECK(o->original_gdn?lie_generator_create_admitted(&q[i].execution,&q[i].window,&q[i].admission,ids,n,&p->generator,q[i].flow,&q[i].generator,&error):lie_generator_create(&q[i].execution,ids,n,&p->generator,q[i].flow,&q[i].generator,&error),"generator creation");
     }
     setup_end=now_ns();start=setup_end;
     for(uint32_t i=0;i<o->users;++i)if(lie_flow_request(q[i].flow,o->outputs)!=LIE_FLOW_OK) { status=3;goto cleanup; }
@@ -317,6 +318,7 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     if(r!=LIE_OK) { diagnostic("plan",r,&error);return 2; }
     fprintf(out,"{\"event\":\"plan\",\"schema\":\"%s\",\"engine\":\"lie-owned-cuda\",\"prompt_tokens\":%u,\"output_limit\":%u,\"context\":%u,\"chunk\":%u,\"concurrency\":%u,\"kv_bits\":%u,\"weights_bytes\":%"PRIu64",\"loading_peak_device_bytes\":%"PRIu64",\"loading_staging_bytes\":%"PRIu64",\"session_device_bytes\":%"PRIu64",\"session_pinned_bytes\":%"PRIu64",\"session_host_bytes\":%"PRIu64",\"accounted_bytes\":%"PRIu64",\"memory_budget_bytes\":%"PRIu64",\"io_workers\":%u,\"io_worker_stack_bytes\":%"PRIu64",\"metadata_only\":%s",o->resident?"synapse-lie.cuda-bench.v2":"synapse-lie.cuda-bench.v1",n,o->outputs,o->context,p.session.max_rows,o->users,o->kv_bits,p.resident,p.weights.device_budget_bytes,p.weights.staging_budget_bytes,p.sizes.device_bytes,p.sizes.pinned_bytes,p.sizes.host_bytes,p.accounted,o->budget,p.io.workers,(uint64_t)p.io.workers*LIE_IO_WORKER_STACK_BYTES,o->plan_only?"true":"false");
     fprintf(out,",\"gdn_flow\":\"%s\",\"cache_reserve_positions\":%u,\"cache_physical_positions\":%u,\"qsa_block_stride\":%u",o->original_gdn?"original-pending":"eager",p.cache_reserve,p.cache_capacity,p.qsa_blocks);
+    fprintf(out,",\"cache_policy\":\"%s\",\"cache_initial_positions\":%u,\"cache_growth_positions\":%u,\"cache_admission_extra_positions\":%u",o->original_gdn?"native-dynamic":"fixed",o->original_gdn && p.cache_capacity>256?256:p.cache_capacity,o->original_gdn?8192:0,o->original_gdn?8:0);
     fprintf(out,",\"ple_flow\":\"%s\",\"future_io_queues\":%u,\"future_io_workers\":%u,\"future_io_worker_stack_bytes\":%"PRIu64",\"gather_pool_workers\":%u,\"gather_pool_worker_stack_bytes\":%"PRIu64",\"direct_io_workers\":%u,\"future_host_bytes\":%"PRIu64",\"future_queue_bytes\":%"PRIu64,
             o->original_gdn?"original-read-ahead":"current-window",p.pipeline_sizes.tables,p.pipeline_sizes.tables,(uint64_t)p.pipeline_sizes.tables*LIE_IO_WORKER_STACK_BYTES,
             p.pipeline_sizes.tables*o->io_workers,(uint64_t)p.pipeline_sizes.tables*o->io_workers*LIE_IO_WORKER_STACK_BYTES,p.io.workers,p.pipeline_sizes.own_host_bytes,p.pipeline_sizes.queue_bytes);

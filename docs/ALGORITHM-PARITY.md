@@ -1,17 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
-The dynamic C17 native-profile pool and CUDA state/graph are now implemented
-and HOST-qualified:36 focused executions, published actual extents independent
-of fixed workspace stride, ordered same-queue zero/copy/retirement, original
-empty-cache timing after growth and default pool OOM retry. The extra LIE
-capacity guard stays in the first table upload. Whole-prompt admission must
-grow once before prompt pieces; original decode checks room before rounds.
-Original pending cycle/session/execution/bench selection remains next, followed
-by a fresh source-bound SDK/model comparison. Full allocator/memory-gate/shared
-buffer/physical-bank/transfer/batching equivalence and matched timing remain
-false.36 HOST geometry cases through synthetic1M+7 do not establish actual1M
-inference. [Current scope](CACHE-STORAGE.md#dynamic-cuda-state-and-graph-host-checkpoint).
+The dynamic C17 native-profile pool/state/graph now reaches the original
+pending cycle, shared read-ahead session/execution and actual C bench source.
+Whole-prompt admission prepares prompt+8 once before prompt pieces at the first
+credited dispatch, inside generation timing; AR decode checks position+8 before
+rounds, both clipped to the physical limit. All45 focused HOST executions and
+three unchanged-original Python control comparisons pass. The extra LIE
+capacity guard remains in the first table upload. Fresh source-bound
+ARM64/SM121 SDK and GPU model verification of this selection remain next.
+Full allocator/global memory gate/eviction/output clipping/shared buffers/
+physical banks/transfers/converged batching and matched timing remain false.
+Synthetic1M+7 geometry does not establish actual1M inference.
+[Current scope](CACHE-STORAGE.md#dynamic-session-and-whole-request-admission).
+
+## Earlier source-bound checkpoints
 
 The generic C17 owner now prepares same-queue deferred cache retirement without
 per-group fences/polls, with6 HOST tests/108 retained original comparisons and

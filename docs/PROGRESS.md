@@ -1,5 +1,44 @@
 # Isolated OpenAI reactive API increment
 
+## Dynamic session and whole-request admission HOST checkpoint — 2026-10-06
+
+The original-profile C17 bench now selects the dynamic pending-cycle/state,
+storage graph and shared read-ahead session/execution. The additive generic
+`lie_execution_admission` capability keeps execution ABI3 unchanged and has
+no HTTP dependency. It receives the complete physical prompt/output request
+once, after the first output credit begins dispatch and before any prompt
+piece, graph or sparse I/O submission. Creation/no-credit/cancel-before-credit
+perform no admission. Preparation remains inside generation/prefill timing.
+
+The selected frozen depth6 C1 AR profile prepares min(physical limit,prompt+8),
+then checks min(physical limit,position+8) before each one-row decode round.
+Prompt chunks never grow separately. Rejected requests leave the accepted
+frontier untouched; relocation failures retain owned work for checked drain/
+close. Session/execution snapshots expose the actual cache status. Native
+allocation/free can synchronize internally; no inference worker is added.
+
+Fifteen focused CTests pass in each of gcc Debug, clang Release and gcc
+ASan/UBSan/LSan with leak detection:45 executions. Dynamic-cycle construction
+checks41 partial-failure boundaries per configuration. Session/pipeline tests
+cover cancellation, failed read-ahead and cache failure. Whole-prompt8184 with
+33-row pieces checks needed8192/8192/8193 and growth8192/8199, preserving
+accepted banks/history. Three comparisons execute unchanged recipe-patched
+original admit/_slot_for/_grow/_make_room method bodies with metadata-only
+fixtures and agree on this sequence. This does not qualify global MemoryGate,
+retained-prefix eviction, allocator fit, numerical inference or performance.
+
+The [receipt](benchmarks/2026-10-06/read-ahead/dynamic-session-admission-host-qualified.json),
+SHA04c1585247cb15748576c4ea70580b56892cdc4d823981e106df8ec1866b5881,
+binds135 source/reference files,219 build artifacts,23 final raw records and33
+preparation files. Initial compiler exit2 remains preserved; final commands
+exit0 and all handles are reaped. No new remote SDK/GPU/model run occurs.
+
+Next: fresh leased ARM64/SM121 SDK and unchanged-original/native GPU comparison
+of these selected sources. The earlier128K/2090-field result remains fixed-
+source evidence. Shared35/7/2083-row buffers, physical banks/transfers,
+global memory gate/kept-prefix eviction/output clipping, converged batching
+and matched uninstrumented PP/TG remain before full algorithm parity.
+
 ## Dynamic CUDA state and graph HOST checkpoint — 2026-10-06
 
 The shared first-party C17 `lie_cache_pool` implements the default single-queue

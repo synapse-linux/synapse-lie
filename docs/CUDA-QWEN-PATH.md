@@ -1,14 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Mapped PLE and physical cache reserve: selected model qualification
 
-The additive dynamic native pool/state/graph checkpoint passes36 focused
-local HOST executions. It separates actual cache extent from fixed graph
-stride, preserves accepted bytes/history/banks and packs the current decode
-capacity with the integer table prefix. This source is not selected by the
-qualified cycle/session/bench yet and has no fresh ARM64/SM121 build or model
-witness. All SDK/model results below retain their fixed-cache source identity.
-Next is shared whole-prompt/decode admission and fresh leased qualification.
-[Exact new scope](CACHE-STORAGE.md#dynamic-cuda-state-and-graph-host-checkpoint).
+The original-profile bench source now selects the dynamic pool/state/storage
+graph through its pending cycle and shared read-ahead session/execution.
+Whole-prompt admission runs once at first credited dispatch, inside generation
+timing, then each AR round checks room; prompt pieces do not grow separately.
+All45 focused HOST executions and three unchanged-original Python control
+comparisons pass. No fresh ARM64/SM121 build or GPU model witness qualifies
+these changed sources yet. All SDK/model results below retain their fixed-
+cache source identity. Next is fresh leased SDK/operator/model verification;
+global memory policy, shared buffers/banks/transfers/batching and timing remain.
+[Exact new scope](CACHE-STORAGE.md#dynamic-session-and-whole-request-admission).
 
 The current C17 original-profile graph additionally selects the actual-cache
 prefill entry and passes27 focused HOST executions,78 graph cases and28

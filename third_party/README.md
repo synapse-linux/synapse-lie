@@ -1,5 +1,16 @@
 # Provenance and dependency boundaries
 
+The shared C17 whole-request admission capability and dynamic pending-cycle/
+session/execution/bench integration are first-party MIT. The new HOST oracle
+executes unchanged recipe-patched TensorFold17c73e18 admit/_slot_for/_grow/
+_make_room AST method bodies, including their decorators, using metadata-only
+slots/state and an always-fitting memory gate. SHA843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b
+matches the existing frozen recipe manifest; it is not the pristine upstream
+multi.py identity. Imported files, notices and numerical kernels are unchanged.
+Three original control comparisons and45 HOST executions pass; no production
+Python dependency, full MemoryGate/allocator equivalence or new GPU/performance
+qualification follows. [Scope](../docs/CACHE-STORAGE.md#dynamic-session-and-whole-request-admission).
+
 PyTorch native allocator reference is independently fetched at official commit
 9186a08b2c12b534aa935ca92e3f94834939c06a, matching the recorded installed Torch
 2.13.0a0+9186a08b2c.nv26.07 source identity. Six read-only upstream files and

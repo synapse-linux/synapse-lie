@@ -8,9 +8,17 @@ cache views end on growth. Published capacity/version are separate from fixed
 logical/physical limits and conservative planning budgets. The storage graph
 checks the limit plus exact actual loans and owns separate immutable capacity
 metadata through READY/failed drain, included in two existing table uploads.
-The dynamic constructor requires the original cycle at graph begin; session/
-execution/bench selection is pending.36 focused HOST executions pass; no new
-GPU/model or performance acceptance. [Contracts](CACHE-STORAGE.md#dynamic-cuda-state-and-graph-host-checkpoint).
+The dynamic constructor requires the original cycle at graph begin; additive
+cycle/read-ahead session/execution constructors now select it in the original-
+profile bench. The separate `lie_execution_admission` ABI1 capability supplies
+whole-prompt resource preparation without changing execution ABI3. Generator
+creation validates/copies the required admission and optional prompt-window
+providers with matching executor context. Prepare runs once at the first
+credited dispatch, before any prompt piece. No credit/cancel-before-dispatch
+means no preparation. Failure uses existing checked executor retirement and
+flow reservation cleanup.45 focused HOST executions and three original Python
+control comparisons pass; fresh GPU/model and performance acceptance remain.
+[Contracts](CACHE-STORAGE.md#dynamic-session-and-whole-request-admission).
 
 Cache-storage ABI1 gains an additive ordered-ops type/constructor without
 changing legacy options/status/ops structs or its completion-fenced contract.
@@ -18,8 +26,9 @@ The backend's retire callback must enqueue safe reclamation after all preceding
 same-queue readers; failure retains ownership. Ordered READY/borrow authorize
 subsequent same-queue work, not unordered HOST/other-queue reads. Checked close
 drains before and after retirement and preserves the creator-owned handle on
-failure. This mode is HOST-qualified, not model-selected; actual CUDA allocator
-and graph/state publication remain pending. [Contract and evidence](CACHE-STORAGE.md#same-queue-retirement-and-original-cuda-storage).
+failure. This mode now backs the HOST-qualified dynamic CUDA state selected
+by the original-profile bench. Fresh GPU/model qualification remains pending.
+[Contract and evidence](CACHE-STORAGE.md#same-queue-retirement-and-original-cuda-storage).
 
 The original-profile graph now selects the additive actual-cache prefill entry
 without changing public ABI/layouts. Short prompts retain explicit tile control,

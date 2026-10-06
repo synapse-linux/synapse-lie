@@ -63,6 +63,20 @@ typedef struct {
     lie_status (*begin)(void *,const int32_t *,uint32_t rows,uint32_t mode,
                         const int32_t *next,uint32_t next_rows,uint64_t *,uint32_t *accepted,lie_error *);
 } lie_execution_prompt_window;
+#define LIE_EXECUTION_ADMISSION_ABI 1u
+/* Additive whole-request resource admission; execution ABI3 is unchanged.
+ * Copied provider/context outlive the generator. Called exactly once after
+ * output credit grants the first dispatch, before any prompt piece begins.
+ * Creation and waiting without credit perform no admission. Callback sees the
+ * complete physical prompt length and requested output count, never a chunk.
+ * Success prepares resources without accepted position/history or token output.
+ * Errors may retain partial backend work: execution.retire must establish
+ * quiescence. Admission allocation/native-free can synchronize internally;
+ * no inference worker is created by the controller. */
+typedef struct {
+    uint32_t abi_version,struct_bytes;void *context;
+    lie_status (*prepare)(void *,uint32_t prompt_tokens,uint32_t max_outputs,lie_error *);
+} lie_execution_admission;
 #define LIE_GENERATION_STOP_IDS 16u
 typedef struct {
     lie_sampling sampling;
@@ -90,6 +104,9 @@ lie_status lie_generator_create(const lie_execution *,const int32_t *,uint32_t,c
  * separately validated current+next-piece provider. No new thread or callback
  * at creation. Provider context must match the exact execution context. */
 lie_status lie_generator_create_window(const lie_execution *,const lie_execution_prompt_window *,const int32_t *,uint32_t,const lie_generator_options *,lie_flow *,lie_generator **,lie_error *);
+/* Required admission provider, optional current+next prompt-piece provider.
+ * Both are validated before ordinary generator creation/configuration. */
+lie_status lie_generator_create_admitted(const lie_execution *,const lie_execution_prompt_window *,const lie_execution_admission *,const int32_t *,uint32_t,const lie_generator_options *,lie_flow *,lie_generator **,lie_error *);
 /* One bounded dispatch/completion/postprocessing transition. Drains this flow's
  * WORK_READY notice only. Shared reactor drains each distinct lie_io BEFORE
  * advancing all interested generators. Output consumer owns OUTPUT_READY drain.

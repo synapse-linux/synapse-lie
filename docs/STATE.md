@@ -9,16 +9,26 @@ and separate accounting/payload/allocated/reserved bytes; unpublished failed
 construction reports capacity0. Partial allocations remain owned on failure.
 The storage graph borrows exact actual extents against its fixed workspace
 limit; capacity/table/cache loans survive until completion/failed draining.
-36 focused HOST executions pass. Original pending-cycle/session/execution
-selection and fresh GPU/model evidence remain. [Scope](CACHE-STORAGE.md#dynamic-cuda-state-and-graph-host-checkpoint).
+The original pending cycle/read-ahead session/execution now select this owner
+in the original-profile bench. Whole-prompt admission prepares prompt+8 once
+at first credited dispatch; AR decode checks position+8 before each round,
+both clipped at the physical limit. Prompt pieces must fit the admitted prompt
+and never grow separately. Admission itself publishes no accepted token or
+history. Partial failure poisons the session and preserves checked draining/
+close; session/execution snapshots expose actual cache status.45 focused HOST
+executions and three original control comparisons pass, including41 dynamic-
+cycle creation failures per configuration. Fresh GPU/model evidence, original
+physical banks/shared buffers and global memory policy remain.
+[Scope](CACHE-STORAGE.md#dynamic-session-and-whole-request-admission).
 
 The additive ordered cache owner publishes capacity/version after all groups
 are submitted in backend queue order. Old buffers retire after preceding
 readers without an intervening device wait. Holds prevent relocation; failure
 retains partial current/new allocations through drain and checked close. HOST
 fixtures test a second relocation before the first completes and failure of
-the final retirement drain. The model's current CUDA state remains fixed;
-this prepared owner does not claim dynamic model selection. The unchanged
+the final retirement drain. The preceding GPU-qualified executable remains
+fixed-cache; the newly selected dynamic executable requires fresh GPU testing.
+The unchanged
 original CUDA byte-storage witness reaches262151 rows in both dtypes with
 initial256/step8192. [Exact scope](CACHE-STORAGE.md#same-queue-retirement-and-original-cuda-storage).
 
