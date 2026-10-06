@@ -1,10 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
-**Measured progress during the one-to-one conversion:** integrating original
-request/cache admission improved the observed native rates on .158:
+**Measured progress during the one-to-one conversion:** restoring original
+admission, reset and scheduling is accompanied by improved native rates on .158:
 
-| Metric | Previous native | Admission | Latest measured (`a0dd250a`) | Change from previous native |
+| Metric | Previous native | Admission | Latest C1 measured (`a0dd250a`) | Change from previous native |
 | --- | ---: | ---: | ---: | ---: |
 | Prefill to first sample | 2,296.66 token/s | 2,312.43 token/s | 2,315.07 token/s | **+0.80%** |
 | Inter-output decode | 21.18 token/s | 22.54 token/s | 31.05 token/s | **+46.60%** |
@@ -17,14 +17,49 @@ remain open; the later read-ahead change is outside these GPU timings.
 [Recorded values and source scope](benchmarks/2026-10-06/collective-sampling-gpu/comparison.json),
 [observational graph](benchmarks/2026-10-06/collective-sampling-gpu/observations.svg).
 
-## C2 exposed sampling workspace alignment; shared fix qualified on HOST — 2026-10-06
+## Corrected collective C2 matches fresh original; decode improves — 2026-10-06
+
+Source `3f242791` completes the real C2 test and an unchanged TensorFold
+v0.6.1 C2 control: **512/512 generated IDs match**, with 8,192 input and 256
+output tokens per request, AR/temperature0/KV8, five slots/depth6, chunk2048
+and a logical256K/physical262151 window. The native run submits 192 mixed
+layers,263 collective rounds and12624 MoEs, with zero admission waits/ends.
+
+| C2 first-trial metric | Native C17 | Original TensorFold | Native change |
+| --- | ---: | ---: | ---: |
+| Aggregate decode while both requests are active | **50.19 token/s** | 49.29 token/s | **+1.83%** |
+| Cumulative prefill through both first outputs | 2,290.45 token/s | 2,643.87 token/s | -13.37% |
+| Whole-generation output throughput, including prefill | 29.62 token/s | 30.98 token/s | -4.39% |
+
+The common decode interval starts at the later first output and ends at the
+earlier last output, excluding prefill and the final solo tail. Actual counts
+are 502 native/503 original, retaining cohort versus sequential callback
+timestamps. Original/native request arrival roles differ. Original constructor
+synthetic MTP warm/cut remains enabled; native does not yet reproduce it.
+These single observations show progress during conversion, without qualifying
+full algorithm/performance parity, repeatability or reactive causation.
+
+The C1 and C2 native records use the same 16 gather workers plus one direct and
+one future I/O worker; inference retains one owner and one ordered CUDA queue.
+The source-bound SDK compiles eight C17 units, retains 101 archives/254 verified
+dependencies and 107 artifacts, and recompiles no numerical CUDA unit.
+All SDK/model/control/collection exits are 0. Independent collection confirms
+owned supervisors/children gone, containers removed, original lease released,
+GPU clients absent and stopped reference/configuration preserved.
+[Comparison and definitions](benchmarks/2026-10-06/collective-c2-gpu/comparison.json),
+[source/command/closure receipt](benchmarks/2026-10-06/collective-c2-gpu/verification.json),
+[CSV](benchmarks/2026-10-06/collective-c2-gpu/observations.csv),
+[graph](benchmarks/2026-10-06/collective-c2-gpu/observations.svg).
+
+## Historical C2 alignment failure and shared fix — 2026-10-06
 
 The `305bdfa1` read-ahead SDK builds successfully (seven C17 units, zero
 numerical recompiles). Its real C2 run exits3 at the second request's CUDA
 sampler: vocabulary248320 has243 tiles, giving125388 scratch bytes and an
 eight-byte result; the old125396-byte per-request stride misaligns the second
 scratch by four bytes. The first request emits four tokens; the second emits
-none. Failure evidence and exits are retained. No C2 throughput is accepted.
+none. Failure evidence and exits are retained. No throughput from this failed
+attempt is accepted; the successful corrected C2 result is reported above.
 
 Shared C17 sampling planning now rounds scratch to125392, yielding a125400-byte
 aligned stride. All client allocation/accounting/retirement consumers use the
@@ -32,8 +67,9 @@ same plan. Numerical tile offsets, kernels, sampling rule and ABI layouts are
 unchanged; the alignment guard remains strict. Packed C1..C16 spans and focused
 benchmark lifetime/budget controls pass Debug and ASan/UBSan/LeakSanitizer.
 The incremental builder now rebuilds this additional C17 contract consumer:
-eight C17 units, still no numerical CUDA recompile. This fix is HOST-only until
-its new SDK/model check. Both preceding SDK/model jobs are terminal, processes
+eight C17 units, still no numerical CUDA recompile. Corrected `3f242791` now
+passes its own SDK and C2 model/control check above. Both preceding SDK/model
+jobs are terminal, processes
 gone, containers removed, original lease released, GPU clients absent and
 reference stopped/configuration unchanged. [Failure and HOST source receipt](benchmarks/2026-10-06/collective-sampling-alignment/verification.json).
 
@@ -49,8 +85,9 @@ No numerical kernel, thread, queue, model arithmetic or HTTP dependency changes.
 Sixteen selections, sixteen read-ahead forecasts and six EWMA observations
 match unchanged frozen original bodies over integer/time/list metadata only.
 Focused Debug/sanitizer owner/policy checks and HOST client compilation pass,
-with 25 fabricated report cases. This increment is HOST-qualified and awaits
-its own SDK/model result. [Source/command receipt](benchmarks/2026-10-06/collective-read-ahead/verification.json).
+with 25 fabricated report cases. This increment is now included in the
+source-bound `3f242791` SDK and successful C2 model/control result above.
+[Original HOST source/command receipt](benchmarks/2026-10-06/collective-read-ahead/verification.json).
 
 ## Original scheduling/reset/sampling path passes CUDA C1 — 2026-10-06
 

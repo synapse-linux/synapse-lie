@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Corrected C2 SDK/native/original closure — 2026-10-06
+
+Dedicated .158 source `3f242791` SDK exits0 (eight C17 units, zero numerical
+recompiles), followed by separately admitted native C2 and unchanged TensorFold
+v0.6.1 C2 controls, each exiting0 with 512/512 matching greedy IDs. Independent
+collection snapshots retire supervisors1532490 (SDK),1533219 (native),1536419
+(original) and every recorded child; containers71f6201a/a277b3de/dfa23f66 are
+removed. Original lease66306/35395086 is observed released/free, GPU clients
+absent, source/binary/model metadata and stopped reference/configuration
+preserved. No model download/conversion, reference restart, dependency install,
+tuning or foreign termination occurs. The original control invokes Python and
+the preserved complete upstream path; its controller's native binary hash is
+preservation evidence rather than original execution identity.
+[SDK/model/control commands and closure snapshots](benchmarks/2026-10-06/collective-c2-gpu/verification.json).
+
+No own remote job/build/lease/waiter/reservation remains. These recorded closures
+are historical snapshots, not future admission. Every next .158 GPU action
+requires fresh original lease/global/reference/host/memory/thermal checks.
+.157/.161/DS4 are unused; peer root .161 AR/MTP reports remain separate evidence.
+The older failure and HOST checkpoint below retain their original source scope.
+
 ## Read-ahead SDK/C2 failure closure and alignment HOST fix — 2026-10-06
 
 Dedicated .158 `305bdfa1` SDK exits0; its C2 model attempt exits3 on the second

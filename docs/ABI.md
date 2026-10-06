@@ -4,8 +4,10 @@
 CUDA sampling ABI1/layouts remain unchanged; its workspace plan now includes
 eight-byte tail alignment in scratch extent. Numerical tile layout is unchanged.
 All allocator/budget/retirement consumers use the returned extent. HOST controls
-validate packed C1..C16 workspaces; the actual preceding C2 exit3 is retained and
-the corrected source needs SDK/model qualification.
+validate packed C1..C16 workspaces; the actual preceding C2 exit3 is retained.
+Corrected `3f242791` passes its source-bound eight-C17 SDK and C2 model/control
+check, matching 512/512 greedy IDs. No public layout or numerical kernel changed.
+[Source/command receipt](benchmarks/2026-10-06/collective-c2-gpu/verification.json).
 
 Additive `lie_prompt_policy_forecast` and collective `prompt_forecast`/
 `begin_prefetched` preserve ABI2 and layouts. The pure C17 policy forecasts
@@ -15,7 +17,8 @@ the core submits read-ahead before current prompt gather (after decode gather
 in mixed passes). Input/forecast geometry refusal preserves IDLE; failure after
 submission poisons the owner until checked close. Future tokens are hashed
 synchronously and never retained. Focused HOST/original metadata/sanitizer
-controls qualify this increment; SDK/model qualification remains pending.
+controls qualify this increment; it is now included in the successful
+`3f242791` SDK/C2 result above. Full algorithm/State/logit qualification remains open.
 
 Qwen-collective options ABI2 owns the shared model execution lifecycle:
 plan/create, request admit/make_room/admission_snapshot, copied windows,
@@ -30,7 +33,8 @@ Successful admission now orders State growth then reset before publication,
 matching original prefill_begin. Partial reset failure leaves caller outputs
 unchanged and retains the poisoned owner's checked-close obligation. This
 private correction changes no public layout and is HOST/sanitizer-qualified;
-the latest C1 GPU result qualifies the preceding ABI2 admission checkpoint.
+`a0dd250a` C1 and `3f242791` C2 model runs include it and match original greedy
+IDs. GPU fault/pressure and full state comparisons remain open.
 READY logits remain DEVICE loans through acceptance; IDLE follows the actual
 commit frontier. Existing GDN ABI gains checked abort for abandoned mutable
 cycles, without changing public layouts. The benchmark opt-in uses this ABI;
@@ -44,7 +48,8 @@ read-only selection preserves outputs on refusal. Actual begin alone advances
 starvation counters; only completed decode rounds accept one EWMA observation.
 Clients attach token IDs to selected pieces; policy owns no HTTP or token loan.
 Original prompt-join order determines LIVE decode order. These additions have
-focused HOST/sanitizer and original scheduling metadata qualification only.
+focused HOST/sanitizer and original scheduling metadata checks and are selected
+by the C1/C2 model runs above; complete algorithm/performance parity remains open.
 
 Additive `lie_cuda_qwen_collective_logit_position` retains options ABI2 and
 existing layouts. On READY it returns the absolute RNG position of a selected

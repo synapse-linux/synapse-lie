@@ -15,6 +15,14 @@ and inter-output decode from **21.18 to 31.05 token/s (+46.60%)**. Each result i
 one first trial; full logit/state/algorithm comparison and matched performance
 acceptance remain open. Retained original rates are 2,722.83/33.10 token/s.
 No concurrency or reactive gain follows from this C1 result.
+The later `3f242791` C2 test now also passes: **512/512 output IDs match a
+fresh unchanged-original C2 control**, with 192 mixed decode/prefill layers.
+Common-interval aggregate decode is **50.19 versus 49.29 token/s (+1.83%)**.
+Cumulative prefill through both first outputs remains **2,290.45 versus
+2,643.87 token/s (-13.37%)**; whole-generation throughput is 29.62 versus
+30.98 token/s (-4.39%). These are single observations with different startup
+histories; complete one-to-one and performance acceptance remain open.
+[C2 values, formulas and graph](docs/benchmarks/2026-10-06/collective-c2-gpu/comparison.json).
 [Current integration and remaining gates](docs/CUDA-QWEN-COLLECTIVE.md).
 
 The GPU-tested admission increment connects original request/cache admission
@@ -44,11 +52,15 @@ stochastic position-keyed sampling and full state/logits remain unqualified.
 Current source additionally moves selected-only read-ahead forecasts into the
 shared core and preserves original mixed I/O submission order. Sixteen forecasts
 match unchanged original bodies; focused owner/sanitizer/client checks and 25
-report cases pass. Its SDK passes, but its C2 run exposes a misaligned second
+report cases pass. The `305bdfa1` SDK passes, but its C2 run exposes a misaligned second
 sampling workspace and exits3. Shared planning now supplies the required tail
 padding; packed C1..C16 and benchmark lifetime/budget controls pass Debug/
-sanitizers. The corrected source still needs its own SDK/model check; no C2
-throughput is accepted. Existing C1 observations retain their original source.
+sanitizers. Corrected `3f242791` builds eight C17 units with zero numerical
+CUDA recompiles and completes the C2 model/control comparison above. Failure
+evidence remains retained and excluded from throughput. C1 and C2 use the same
+16 gather workers, one direct I/O worker and one future I/O worker; the core
+retains one inference owner and one ordered compute queue.
+Existing C1 observations retain their original source.
 [Current progress and receipts](docs/PROGRESS.md).
 
 The entries below describe historical component checkpoints.

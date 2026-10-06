@@ -13,23 +13,47 @@ The conversion now has a complete shared resource owner and an actual C17
 collective forward connected to the benchmark. CUDA source `872ef87f` also
 connects the original cache policy to actual State/allocator owners: admission
 grows for the entire prompt, round decisions follow original ordering, and
-finish returns cache bytes to the gate. Both C1 8K/256 native checkpoints match
-**256/256 output tokens** against unchanged TensorFold.
+finish returns cache bytes to the gate. All three measured C1 8K/256 native
+checkpoints match **256/256 output tokens** against unchanged TensorFold.
 
 The one-to-one conversion shows positive observations at the same input:
 
-| First-trial observation, 8,192 input / 256 output | Previous LIE | Admission LIE | Change | Original retained control |
-| --- | ---: | ---: | ---: | ---: |
-| Prompt tokens / time to first sample | 2,296.66 token/s | **2,312.43 token/s** | **+0.69%** | 2,722.83 token/s |
-| Inter-output decode throughput | 21.18 token/s | **22.54 token/s** | **+6.44%** | 33.10 token/s |
-| Time to first sample | 3.5669 s | 3.5426 s | -0.68% | 3.0086 s |
+| First-trial observation, 8,192 input / 256 output | Previous LIE | Admission LIE | Latest C1 (`a0dd250a`) | Latest change from previous | Original retained control |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Prompt tokens / time to first sample | 2,296.66 token/s | 2,312.43 token/s | **2,315.07 token/s** | **+0.80%** | 2,722.83 token/s |
+| Inter-output decode throughput | 21.18 token/s | 22.54 token/s | **31.05 token/s** | **+46.60%** | 33.10 token/s |
+| Time to first sample | 3.5669 s | 3.5426 s | 3.5385 s | -0.79% | 3.0086 s |
 
 These are measured improvements while moving toward original algorithms;
 single first trials do not attribute the difference to admission or establish
 performance parity. The original control was retained, not rerun. Original
 constructor warmup and loading/filesystem history still differ. Input is 8K;
 the logical window is 256K. Prefill here includes time through first sampling.
-[Current GPU result and exports](#admission-gpu-result-and-observed-improvements).
+[Latest C1 values and source scope](benchmarks/2026-10-06/collective-sampling-gpu/comparison.json).
+
+Corrected `3f242791` also completes real C2 8K/256, comparing against a fresh
+unchanged TensorFold v0.6.1 C2 control. **512/512 output IDs match**, with 192
+mixed decode/prefill layers,263 collective rounds and12624 MoE launches.
+
+| C2 metric, one trial per arm | Native C17 | Original TensorFold | Native change |
+| --- | ---: | ---: | ---: |
+| Aggregate decode in common active interval | **50.19 token/s** | 49.29 token/s | **+1.83%** |
+| Cumulative prefill through both first outputs | 2,290.45 token/s | 2,643.87 token/s | -13.37% |
+| Whole-generation output throughput, including prefill | 29.62 token/s | 30.98 token/s | -4.39% |
+
+Common decode excludes prefill and the final solo tail: start at the later
+first output, end at the earlier last output, count `start < token_ns <= end`.
+Native/original counts are 502/503; sequential original callbacks and native
+cohort timestamps retain their actual boundaries. Request arrival roles differ.
+Original synthetic MTP warm/cut is preserved and lacks a native equivalent;
+the measured requests themselves are AR. These single observations leave full
+algorithm/performance parity and reactive causation open. Native C1/C2 retain
+the same 16 gather workers plus one direct and one future worker, with one
+inference owner and one ordered compute queue.
+[C2 formulas and values](benchmarks/2026-10-06/collective-c2-gpu/comparison.json),
+[source/command/closure receipt](benchmarks/2026-10-06/collective-c2-gpu/verification.json),
+[CSV](benchmarks/2026-10-06/collective-c2-gpu/observations.csv),
+[graph](benchmarks/2026-10-06/collective-c2-gpu/observations.svg).
 
 At 8K, original admission requests `8192+6+2` rows and grows once from 256
 to 16,384. The preceding window-by-window path grew first to 8,192 and later
@@ -66,8 +90,10 @@ Current source also restores the original ordered reset after successful
 growth and before request publication. A partial reset poisons the cohort and
 leaves caller admission outputs unchanged, retaining checked-close ownership.
 This later correction passes the focused owner in Debug and ASan/UBSan/
-LeakSanitizer, including an injected reset failure. Its GPU qualification is
-pending: the admission GPU result below predates this correction.
+LeakSanitizer, including an injected reset failure. The `a0dd250a` C1 and
+`3f242791` C2 model runs include it and match original greedy IDs. GPU fault/
+pressure and complete State qualification remain open; the historical admission
+result below predates this correction.
 
 `make_room` applies oldest-first growth/newest-first termination through actual
 State reset and pending-row retirement callbacks. Status identifies physical
@@ -91,8 +117,9 @@ production gains no extra explicit drain.
 binds this HOST increment. It supplies no additional GPU timing.
 
 The CUDA build and C1 output comparison of admission are now complete at
-`872ef87f`. Remaining gates include the later ordered-reset GPU check,
-original synthetic warmup/cut, remembered-prefix integration and pressure
+`872ef87f`. The later ordered-reset path now passes the successful C1/C2 model
+controls above. Remaining gates include original synthetic warmup/cut,
+remembered-prefix integration, full State/logits and pressure
 behavior on GPU. Suspending a waiting stream that still owns pending
 shared scratch is not qualified: `begin` retains its full-cohort refusal and
 never erases accepted rows to admit peers. Conservative worst-window planning
@@ -108,7 +135,8 @@ gather, after decode gather in mixed passes. Refusal before submission preserves
 IDLE; failure after submission requires checked close. No numerical kernel,
 thread, queue or HTTP dependency changes. Sixteen unchanged-original forecasts,
 focused owner/order/fault/sanitizer controls and 25 report cases pass. This
-latest increment is HOST-only. Preceding `a0dd250a` SDK/model C1 now passes at
+increment is included in the successful `3f242791` SDK/C2 model result above.
+Preceding `a0dd250a` SDK/model C1 now passes at
 2,315.07/31.05 token/s and 256/256 matching greedy outputs, with raw single-trial
 scope; stochastic/full-state/performance acceptance remains open.
 [Current receipts and observed progress](PROGRESS.md).
@@ -119,7 +147,8 @@ State start+1+row for role0. Both benchmark samplers consume this value before
 acceptance, replacing the incorrect generated-output ordinal. Focused Debug/
 ASan/UBSan/LeakSanitizer mixed and multi-row controls and client HOST compilation
 pass; 24 fabricated report cases reject sampling-identity drift. This binding
-is HOST-qualified only. Greedy preceding GPU evidence remains valid. The
+has HOST/sanitizer checks and is selected by the C1/C2 greedy controls above;
+actual stochastic binding still needs its own GPU comparison. The
 preceding scheduling source `56904418` separately passes the real seven-C17
 SDK build with zero numerical recompilations and complete process/container/
 lease closure; it predates this sampling fix. [Current receipts](PROGRESS.md).
@@ -228,7 +257,8 @@ Commands, actual exits and failed preparation attempts are retained under
 run LeakSanitizer under sandbox ptrace; the same instrumented binary passes
 outside ptrace. These checks are HOST ownership/format evidence only.
 
-The first CUDA build and C1 model result are recorded below. Full logit/state
+The first CUDA build and C1 model result are recorded below; the latest C1/C2
+results appear at the top, each retaining its source. Full logit/state
 comparison and matched performance acceptance remain open.
 Full algorithm acceptance also requires original synthetic warmup/cut,
 GPU pressure qualification and complete prefix policy. The

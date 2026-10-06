@@ -9,11 +9,53 @@ the original retained rates remain 2,722.83/33.10. Full GPU state/logit comparis
 stochastic sampling and original synthetic startup/cut remain open.
 [GPU source and exact limits](benchmarks/2026-10-06/collective-sampling-gpu/verification.json).
 
-Current source also restores original selected-prompt read-ahead metadata and
+Corrected source `3f242791` also completes native and fresh unchanged-original
+C2 8K/256 controls with **512/512 identical greedy output IDs** and192 actual
+mixed decode/prefill layers. Common-interval aggregate decode is 50.19/49.29
+token/s, an observed **+1.83%** against original; cumulative prefill through
+both first outputs is 2290.45/2643.87 and whole-generation throughput 29.62/30.98.
+Original synthetic MTP warm/cut remains active and lacks a native counterpart;
+both measured requests are AR. One trial per arm, differing startup/cache
+histories and greedy ID matching leave full State/logits, stochastic sampling,
+pressure, MTP/prefix and matched repeatable performance acceptance open.
+[C2 source, formulas and scope](benchmarks/2026-10-06/collective-c2-gpu/verification.json).
+
+This source also restores original selected-prompt read-ahead metadata and
 I/O order in the shared core: mixed decode gather, forecasts, prompt gather.
 Sixteen forecasts match unchanged original `_read_ahead` over inert list/integer
-metadata; focused ownership/sanitizer and report checks pass. This later source
-increment awaits SDK/model qualification. The historical checkpoints follow.
+metadata; focused ownership/sanitizer and report checks pass. The source-bound
+SDK compiles eight C17 units without numerical CUDA recompilation, and the
+corrected C2 model passes as above. The preceding alignment failure remains
+preserved. The historical checkpoints follow.
+
+## Current completion boundary
+
+The running C17 AR path now includes shared model/State/GDN resources,
+collective decode, segmented prefill and joined MoE, original admission/reset,
+prompt priority/starvation/share and selected-prompt PLE read-ahead. C1/C2
+greedy output matches qualify those recorded executions, not every original
+branch. Three substantial functional groups remain:
+
+1. Integrate the separately owned MTP/draft algorithms into this CUDA path
+   and reproduce original constructor synthetic warmup, partial cut and
+   retirement/reset sequence.
+2. Connect remembered-prefix ownership, snapshot/restore and speculative
+   acceptance to the actual model State and resource policy. The current AR
+   policy intentionally registers no remembered-prefix references.
+3. Preserve pending State/scratch while suspending and resuming waiting
+   streams under memory pressure, rather than using the current full-cohort
+   refusal; qualify eviction and newest-request termination on the GPU.
+
+Completion then requires a current source-bound stage/branch review and
+equal-input intermediate State/logit/sampling checks, including temperature>0,
+mixed/long-context cases and failure/pressure boundaries. Historical component
+matches cannot substitute for this integrated acceptance. Vision remains in
+its separate fork; any claim about the complete multimodal engine also needs
+its model integration and qualification. There is no audited total-stage
+denominator or reliable completion percentage yet. Algorithm acceptance
+precedes matched repeated performance qualification.
+
+## Historical scheduling and admission checkpoints
 
 Original prompt/round scheduling now feeds actual collective inference from
 the shared C17 core rather than a fixed benchmark-client loop. Priority,

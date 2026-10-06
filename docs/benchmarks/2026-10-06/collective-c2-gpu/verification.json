@@ -1,0 +1,1029 @@
+{
+  "scope": "Source-bound SDK, original-weight native C2 and unchanged original C2; no full parity/performance acceptance",
+  "native_source_commit": "3f24279176bd297cee365c95425c63043721c8b1",
+  "source_capsule": "6a401d727c4b4cb1",
+  "source_file_count": 321,
+  "source_archive_sha256": "d888176ae01d7b95167a3535b8aa941a692eeda8c1ed2c75d73d42aa6c07b137",
+  "native_binary_sha256": "243f844ff1116b41f97a0c22ba5f61dd3aca15cc8d124b06587bfa7784d3d956",
+  "original_binary_note": "Controller binary_sha256 binds the preserved native SDK; original arm executes python3 and the captured driver/source pins, not that C binary",
+  "sdk": {
+    "exit_code": 0,
+    "compiled_c17_units": 8,
+    "numerical_units_recompiled": 0,
+    "retained_archives": 101,
+    "retained_project_dependencies": 254,
+    "artifacts": 107
+  },
+  "campaigns": {
+    "sdk": {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/collected",
+      "controller_result": {
+        "scope": "Incremental collective packed-sampler alignment SDK build; eight C17 units and retained numerical objects; no model forward",
+        "source_capsule": "6a401d727c4b4cb1",
+        "source_manifest_sha256": "b16ccbcecde1ad4111f8a92870e569774baf11f87b599374fef819c1522f4d53",
+        "started_ns": 1791305228764190334,
+        "supervisor": {
+          "pid": 1532490,
+          "start_ticks": 100177724,
+          "group": 1532490,
+          "parent": 1532489,
+          "state": "R"
+        },
+        "exit_code": 0,
+        "errors": [],
+        "arms": [
+          {
+            "name": "sdk",
+            "argv": [
+              [
+                "python3",
+                "-B",
+                "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/6a401d727c4b4cb1/tools/tensorfold-v061/build-qwen-collective-incremental-sdk.py",
+                "--source",
+                "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/6a401d727c4b4cb1",
+                "--sdk",
+                "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-qwen-collective-sdk-r2/cuda",
+                "--old-source",
+                "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/5436d1f0c3008357",
+                "--artifacts",
+                "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-qwen-collective-sdk-r4/artifacts.json",
+                "--output",
+                "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-qwen-collective-sampling-alignment-sdk-r1/incremental"
+              ]
+            ],
+            "exit_code": 0
+          }
+        ],
+        "gpu_model_forward": false,
+        "numerical_parity_accepted": false,
+        "performance_accepted": false,
+        "lease": {
+          "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+          "device": 66306,
+          "inode": 35395086
+        },
+        "baseline_sdk_result_sha256": "c7715b4c1b5c78648761257e8411a3095e4f5c2eab539bf6d9eae814e8daef96",
+        "baseline_artifacts_sha256": "111a246054cbfd02b7afab93c0ac87078ecab83d24e79eb32141a6dacb43d4b5",
+        "incremental_summary": {
+          "exit_code": 0,
+          "compiled": [
+            {
+              "target": "lie_cuda_qwen_collective",
+              "source": "src/cuda_qwen_collective.c",
+              "language": "C17",
+              "flags_file_sha256": "23b8098c3f4088c82ba568b7eefa13b2dddc59d9048bae669ed9bc6fc5f80fba",
+              "object_sha256": "4a4ff24e2ffd24e1e95d999d1fe1b09445eac6519e09d2aabace7650614083dc"
+            },
+            {
+              "target": "lie_cuda_qwen_collective",
+              "source": "src/cuda_qwen_collective_forward.c",
+              "language": "C17",
+              "flags_file_sha256": "23b8098c3f4088c82ba568b7eefa13b2dddc59d9048bae669ed9bc6fc5f80fba",
+              "object_sha256": "eae86381cf85c3bb859cf965f23a97026af233768ce3388d430076da55db6dba"
+            },
+            {
+              "target": "lie_cuda_qwen_collective",
+              "source": "src/cuda_qwen_collective_policy.c",
+              "language": "C17",
+              "flags_file_sha256": "23b8098c3f4088c82ba568b7eefa13b2dddc59d9048bae669ed9bc6fc5f80fba",
+              "object_sha256": "36257b4beb6020ccfc470cc757b3c25a4c1deee0c0c7b9dfe68cdc7c72d6b0ca"
+            },
+            {
+              "target": "lie_cuda_sampling_contract",
+              "source": "src/cuda_sampling_contract.c",
+              "language": "C17",
+              "flags_file_sha256": "b733c01fdca77a7e62aceed91abbc9650f10def5ad5e0e7090a6d9cfb9f4c95c",
+              "object_sha256": "67185b78365f96c05b090f3a7300c436491f68964a326d1ec5d26ecc2717d01c"
+            },
+            {
+              "target": "lie_cache_policy",
+              "source": "src/cache_policy.c",
+              "language": "C17",
+              "flags_file_sha256": "b733c01fdca77a7e62aceed91abbc9650f10def5ad5e0e7090a6d9cfb9f4c95c",
+              "object_sha256": "d045bd2eec278bf28d1073455c7e39df73c1f730f6e197f8a8963ba52755bc4f"
+            },
+            {
+              "target": "lie_memory_gate",
+              "source": "src/memory_gate.c",
+              "language": "C17",
+              "flags_file_sha256": "b733c01fdca77a7e62aceed91abbc9650f10def5ad5e0e7090a6d9cfb9f4c95c",
+              "object_sha256": "58127948fc6f130160a4a7e90a60a876441aafd5dcddf8816d2849159eaf3920"
+            },
+            {
+              "target": "lie_prompt_policy",
+              "source": "src/prompt_policy.c",
+              "language": "C17",
+              "flags_file_sha256": "b733c01fdca77a7e62aceed91abbc9650f10def5ad5e0e7090a6d9cfb9f4c95c",
+              "object_sha256": "56ca67f31ac054c1922448b7ac37f528d97d114b42b101d1ebb77372bc2af481"
+            },
+            {
+              "target": "synapse-lie-bench",
+              "source": "tools/cuda-bench.c",
+              "language": "C17",
+              "flags_file_sha256": "1e64ac27e066d7cebb07d417e7eca60d35a89262eee2ee27430f3fd3840d7fec",
+              "object_sha256": "d0c38fe1efb3b4a8a9251200a03b963afb51de001e113d51f6a251ba1b43ce3d"
+            }
+          ],
+          "compiled_c17_units": 8,
+          "numerical_units_recompiled": 0,
+          "changed_archives": [
+            "liblie_cuda_qwen_collective.a",
+            "liblie_cuda_sampling_contract.a"
+          ],
+          "added_archives": [
+            "liblie_cache_policy.a",
+            "liblie_memory_gate.a",
+            "liblie_prompt_policy.a"
+          ],
+          "retained_archives": [
+            "liblie_cache_extent.a",
+            "liblie_cache_pool.a",
+            "liblie_cache_storage.a",
+            "liblie_cuda_affine4.a",
+            "liblie_cuda_affine4_contract.a",
+            "liblie_cuda_attention.a",
+            "liblie_cuda_attention_contract.a",
+            "liblie_cuda_attn_block.a",
+            "liblie_cuda_attn_block_contract.a",
+            "liblie_cuda_attn_layer.a",
+            "liblie_cuda_attn_layer_contract.a",
+            "liblie_cuda_attn_multi.a",
+            "liblie_cuda_attn_multi_contract.a",
+            "liblie_cuda_attn_prep.a",
+            "liblie_cuda_attn_prep_contract.a",
+            "liblie_cuda_completion.a",
+            "liblie_cuda_copy.a",
+            "liblie_cuda_copy_contract.a",
+            "liblie_cuda_embedding.a",
+            "liblie_cuda_embedding_contract.a",
+            "liblie_cuda_expert_contract.a",
+            "liblie_cuda_experts.a",
+            "liblie_cuda_gdn.a",
+            "liblie_cuda_gdn_contract.a",
+            "liblie_cuda_gdn_cycle.a",
+            "liblie_cuda_gdn_cycle_contract.a",
+            "liblie_cuda_gdn_io.a",
+            "liblie_cuda_gdn_io_contract.a",
+            "liblie_cuda_gdn_pending.a",
+            "liblie_cuda_gdn_round.a",
+            "liblie_cuda_gdn_tables.a",
+            "liblie_cuda_gdn_tree.a",
+            "liblie_cuda_gdn_tree_contract.a",
+            "liblie_cuda_hc.a",
+            "liblie_cuda_hc_byte_compare.a",
+            "liblie_cuda_hc_check_rng_candidate.a",
+            "liblie_cuda_hc_check_rng_contract.a",
+            "liblie_cuda_hc_contract.a",
+            "liblie_cuda_hc_prefill_candidate.a",
+            "liblie_cuda_hc_prefill_contract.a",
+            "liblie_cuda_hc_prompt.a",
+            "liblie_cuda_hc_prompt_contract.a",
+            "liblie_cuda_hc_write_norm.a",
+            "liblie_cuda_hc_write_norm_contract.a",
+            "liblie_cuda_head.a",
+            "liblie_cuda_head_contract.a",
+            "liblie_cuda_linear.a",
+            "liblie_cuda_linear_contract.a",
+            "liblie_cuda_linear_cycle.a",
+            "liblie_cuda_linear_cycle_contract.a",
+            "liblie_cuda_memory.a",
+            "liblie_cuda_memory_contract.a",
+            "liblie_cuda_memory_live.a",
+            "liblie_cuda_moe.a",
+            "liblie_cuda_moe_contract.a",
+            "liblie_cuda_ple.a",
+            "liblie_cuda_ple_contract.a",
+            "liblie_cuda_qmm.a",
+            "liblie_cuda_qmm_contract.a",
+            "liblie_cuda_qsa.a",
+            "liblie_cuda_qsa_contract.a",
+            "liblie_cuda_qwen_buffers.a",
+            "liblie_cuda_qwen_buffers_contract.a",
+            "liblie_cuda_qwen_cycle_contract.a",
+            "liblie_cuda_qwen_execution.a",
+            "liblie_cuda_qwen_gdn.a",
+            "liblie_cuda_qwen_gdn_contract.a",
+            "liblie_cuda_qwen_graph.a",
+            "liblie_cuda_qwen_graph_contract.a",
+            "liblie_cuda_qwen_session.a",
+            "liblie_cuda_qwen_slots.a",
+            "liblie_cuda_qwen_slots_contract.a",
+            "liblie_cuda_qwen_state.a",
+            "liblie_cuda_qwen_state_contract.a",
+            "liblie_cuda_qwen_weights.a",
+            "liblie_cuda_sampling.a",
+            "liblie_cuda_window_shift.a",
+            "liblie_cuda_window_shift_contract.a",
+            "liblie_flow.a",
+            "liblie_generation.a",
+            "liblie_io.a",
+            "liblie_io_pool.a",
+            "liblie_memory_live.a",
+            "liblie_memory_live_linux.a",
+            "liblie_pending_rows.a",
+            "liblie_qwen_attn_weights.a",
+            "liblie_qwen_gdn_weights.a",
+            "liblie_qwen_hc_weights.a",
+            "liblie_qwen_io_weights.a",
+            "liblie_qwen_mlx_config.a",
+            "liblie_qwen_model_weights.a",
+            "liblie_qwen_moe_weights.a",
+            "liblie_qwen_ple_io.a",
+            "liblie_qwen_ple_pipeline.a",
+            "liblie_qwen_ple_weights.a",
+            "liblie_read_ahead.a",
+            "liblie_row_gather.a",
+            "liblie_row_tables.a",
+            "liblie_sampling.a",
+            "liblie_wake.a",
+            "liblie_weights.a"
+          ],
+          "retained_project_dependencies": 254,
+          "gpu_model_forward": false,
+          "binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-qwen-collective-sampling-alignment-sdk-r1/incremental/synapse-lie-bench",
+          "binary_sha256": "243f844ff1116b41f97a0c22ba5f61dd3aca15cc8d124b06587bfa7784d3d956"
+        },
+        "candidate_built": true,
+        "binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-qwen-collective-sampling-alignment-sdk-r1/incremental/synapse-lie-bench",
+        "binary_sha256": "243f844ff1116b41f97a0c22ba5f61dd3aca15cc8d124b06587bfa7784d3d956",
+        "artifacts": 107,
+        "sources_preserved": true,
+        "reference_stopped": true,
+        "reference_configuration_preserved": true,
+        "gpu_free": true,
+        "ended_ns": 1791305232763862150
+      },
+      "closure_snapshot": {
+        "time_ns": 1791305250966184662,
+        "supervisor": {
+          "pid": 1532490,
+          "same_identity": false
+        },
+        "owned_processes": [
+          {
+            "pid": 1532595,
+            "same_identity": false
+          },
+          {
+            "pid": 1532630,
+            "same_identity": false
+          },
+          {
+            "pid": 1532631,
+            "same_identity": false
+          },
+          {
+            "pid": 1532690,
+            "same_identity": false
+          },
+          {
+            "pid": 1532691,
+            "same_identity": false
+          }
+        ],
+        "container_inspect_exit": 1,
+        "container_inspect_stderr": "error: no such object: 71f6201a12fce7328eb25bafa1e9c03ae6e829dac7e7ba85884b6850d6239852\n",
+        "lease_observed_free": true,
+        "gpu_clients": "",
+        "result_exit": 0
+      }
+    },
+    "native": {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/collected",
+      "controller_result": {
+        "scope": "Aligned packed samplers and original selected-prompt read-ahead C2 8K/256 integration; no full algorithm/performance acceptance",
+        "started_ns": 1791305288971368068,
+        "supervisor": {
+          "pid": 1533219,
+          "start_ticks": 100183773,
+          "group": 1533219,
+          "parent": 1533218,
+          "state": "R"
+        },
+        "source_capsule": "6a401d727c4b4cb1",
+        "sdk_result_sha256": "d3692a25d06d54c1989929d2712159c6f4790b3e868fb71e00e552f9d06e5a3c",
+        "binary_sha256": "243f844ff1116b41f97a0c22ba5f61dd3aca15cc8d124b06587bfa7784d3d956",
+        "exit_code": 0,
+        "errors": [],
+        "arms": [
+          {
+            "name": "native",
+            "argv": [
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-qwen-collective-sampling-alignment-sdk-r1/incremental/synapse-lie-bench",
+              "--gdn-flow",
+              "collective",
+              "--model",
+              "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+              "--tokens",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-qwen-collective-sampling-alignment-c2-model-r1/prompt.tokens",
+              "--context",
+              "262144",
+              "--chunk",
+              "2048",
+              "--output-tokens",
+              "256",
+              "--concurrency",
+              "2",
+              "--kv-bits",
+              "8",
+              "--io-workers",
+              "16",
+              "--temperature",
+              "0",
+              "--top-k",
+              "20",
+              "--top-p",
+              "0.95",
+              "--seed",
+              "1234",
+              "--ignore-eos",
+              "--warmups",
+              "0",
+              "--repetitions",
+              "1",
+              "--memory-budget-mib",
+              "112640",
+              "--timeout",
+              "1800",
+              "--output",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-qwen-collective-sampling-alignment-c2-model-r1/native.jsonl"
+            ],
+            "exit_code": 0
+          }
+        ],
+        "algorithmic_parity_accepted": false,
+        "performance_accepted": false,
+        "lease": {
+          "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+          "device": 66306,
+          "inode": 35395086
+        },
+        "prompt_tokens": 8192,
+        "output_tokens": 256,
+        "context": 262144,
+        "chunk": 2048,
+        "concurrency": 2,
+        "kv_bits": 8,
+        "io_workers": 16,
+        "temperature": 0,
+        "top_k": 20,
+        "top_p": 0.95,
+        "seed": 1234,
+        "ignore_eos": true,
+        "warmups": 0,
+        "repetitions": 1,
+        "prompt_sha256": "413a60b55883c02adc481f3dbe6ec2010c4b3c404c07e624b6529d2388826516",
+        "actual_model_outputs": 512,
+        "output_sha256": "173a9b8523bf0a21e11ab17096ed541c286c8d7cbd348bce009d2bc94b4531bc",
+        "sources_preserved": true,
+        "binary_preserved": true,
+        "model_metadata_preserved": true,
+        "reference_stopped": true,
+        "reference_configuration_preserved": true,
+        "gpu_free": true,
+        "ended_ns": 1791305419474995114
+      },
+      "closure_snapshot": {
+        "time_ns": 1791305509340334050,
+        "supervisor": {
+          "pid": 1533219,
+          "same_identity": false
+        },
+        "owned_processes": [
+          {
+            "pid": 1533324,
+            "same_identity": false
+          }
+        ],
+        "container_inspect_exit": 1,
+        "container_inspect_stderr": "error: no such object: a277b3de185072d24fe201359edfd304a1e96375027a93e3fe01d50831ec3bff\n",
+        "lease_observed_free": true,
+        "gpu_clients": "",
+        "result_exit": 0
+      }
+    },
+    "original": {
+      "path": "evidence/collective-original-c2-r1/collected",
+      "controller_result": {
+        "scope": "Unchanged original TensorFold C2 8K/256 control against native3f242; no full algorithm/performance acceptance",
+        "started_ns": 1791305705374874478,
+        "supervisor": {
+          "pid": 1536419,
+          "start_ticks": 100225412,
+          "group": 1536419,
+          "parent": 1536418,
+          "state": "R"
+        },
+        "source_capsule": "6a401d727c4b4cb1",
+        "sdk_result_sha256": "d3692a25d06d54c1989929d2712159c6f4790b3e868fb71e00e552f9d06e5a3c",
+        "binary_sha256": "243f844ff1116b41f97a0c22ba5f61dd3aca15cc8d124b06587bfa7784d3d956",
+        "exit_code": 0,
+        "errors": [],
+        "arms": [
+          {
+            "name": "original",
+            "argv": [
+              "python3",
+              "-B",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-qwen-collective-original-c2-r1/driver.py"
+            ],
+            "exit_code": 0
+          }
+        ],
+        "algorithmic_parity_accepted": false,
+        "performance_accepted": false,
+        "lease": {
+          "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+          "device": 66306,
+          "inode": 35395086
+        },
+        "prompt_tokens": 8192,
+        "output_tokens": 256,
+        "context": 262144,
+        "chunk": 2048,
+        "concurrency": 2,
+        "kv_bits": 8,
+        "io_workers": 16,
+        "temperature": 0,
+        "top_k": 20,
+        "top_p": 0.95,
+        "seed": 1234,
+        "ignore_eos": true,
+        "warmups": 0,
+        "repetitions": 1,
+        "prompt_sha256": "413a60b55883c02adc481f3dbe6ec2010c4b3c404c07e624b6529d2388826516",
+        "actual_original_outputs": 512,
+        "output_sha256": "4881a6452632da0548c96c9a7d6c5b09cdd38c7b1908a61c7b5f2b81a63afb7f",
+        "original_baseline": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+        "original_adapter": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-qwen-dynamic-head-build-r1/source",
+        "sources_preserved": true,
+        "binary_preserved": true,
+        "model_metadata_preserved": true,
+        "reference_stopped": true,
+        "reference_configuration_preserved": true,
+        "gpu_free": true,
+        "ended_ns": 1791305742516326073
+      },
+      "closure_snapshot": {
+        "time_ns": 1791305846284014760,
+        "supervisor": {
+          "pid": 1536419,
+          "same_identity": false
+        },
+        "owned_processes": [
+          {
+            "pid": 1536527,
+            "same_identity": false
+          }
+        ],
+        "container_inspect_exit": 1,
+        "container_inspect_stderr": "error: no such object: dfa23f663275d167fe1ba65052ce91296cf05d6ef7978c571c25a501f60b7fdd\n",
+        "lease_observed_free": true,
+        "gpu_clients": "",
+        "result_exit": 0
+      }
+    }
+  },
+  "model_metadata": {
+    "config.json": "4efd5f41c47e8de9f55c678df4a237cbbc78e4d517dad42a906889f7d94f79a2",
+    "model.safetensors.index.json": "8848503860c7da8619fdc8d5e65201868f8f1d21d69d2e21166c95522379ff77"
+  },
+  "bound_local_files": [
+    {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/collect-remote.py",
+      "sha256": "b1d5a992116ecd4aac1e5b45748bfd28e588125306ef52f8adc9cc3da9fd913f"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/collect.command.json",
+      "sha256": "53c2265dbb5367010e912b8d93cced4f4967e2cd112ae41676fc1f7ffd125326"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/collect.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/collect.py",
+      "sha256": "1783963e549473264cb290d0dec61bc25584c454737f7552be895a2c5771795f"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/collect.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/collected/artifacts.json",
+      "sha256": "3448e55ef7afb579c26e79a1dd79d6c2072135107cf4b35dc0f006cb1c74694b"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/collected/build/commands.json",
+      "sha256": "6b2b25e4ba88f6345225f6b1f730bae9e8279a8455af99752ed29320776a1aee"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/collected/build/members.json",
+      "sha256": "f011a7b6a5f7971c7c1d376580daf115a352234d1d301626c9e3c6f889727640"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/collected/build/retained-dependencies.json",
+      "sha256": "5a0c3a2d1a664b08fc8d79ed7ad4647f530140b3a58933c74a37dbcb4d79c3ed"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/collected/build/summary.json",
+      "sha256": "8931625ea9d8de02623afbcc8ee66fd699b4c78c9148a424578e5773512a02be"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/collected/reference-after.json",
+      "sha256": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/collected/reference-before.json",
+      "sha256": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/collected/result.json",
+      "sha256": "d3692a25d06d54c1989929d2712159c6f4790b3e868fb71e00e552f9d06e5a3c"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/collected/sdk/command.log",
+      "sha256": "93604e2e72a0cd7bcd264642e6102f36c11da336d29323aafd482c0b16151ea7"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/collected/sdk/observations.jsonl",
+      "sha256": "d0aa358a11cd1f82f2d524945b3885860cb477ba23bd41d3d2dff5d573eaf1dc"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/collected/sdk/result.json",
+      "sha256": "b64dba80ed2fe915c304946b32a388d552b18b20c46493ffd538db16f8ca8251"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/collected/sdk/start.json",
+      "sha256": "c4068e02a238653fb711efddeecaebb50776b0b251cc9831b1da263b9302cb40"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/collected/status.json",
+      "sha256": "bfc0422e56d0319beab098afee9453f047719647bbff2a7333f4eecd54709405"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/launch.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/launch.py",
+      "sha256": "4a54fd04a5ded45ce001cc957ea64f15510fe3a4d84627452dde182513e81915"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/launch.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/launch.stdout",
+      "sha256": "61a3b60bfd230f6990d742ffab8ffd431c6455bbec0dc2e5c730b932bbcc502a"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/preparation.json",
+      "sha256": "56925362b540a22a04fbdcf3fd247617230dbb75a6f6c39d045262a8f8d596d5"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/remote-controller.py",
+      "sha256": "d7534135081cc0796e9daa11d0ecbb955ac86d0a428d358364f4657b9dd71322"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/remote.py",
+      "sha256": "d7534135081cc0796e9daa11d0ecbb955ac86d0a428d358364f4657b9dd71322"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-sdk-r1/source-manifest.json",
+      "sha256": "b16ccbcecde1ad4111f8a92870e569774baf11f87b599374fef819c1522f4d53"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/collect-remote.py",
+      "sha256": "6687d85a27c1d4c7edbc780408012f0c7324e0395d2ba86c9078e3c15d75b83c"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/collect.command.json",
+      "sha256": "8b2ca9f2dac5c0331d6a143a5d946edc489dca39a9418fb094a638f1c5e902b3"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/collect.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/collect.py",
+      "sha256": "07ecc5e5255bea2f84a9a5c43c5f2af14bd3b01c5369f6dc2262bb8faadf0160"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/collect.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/collected/cooling.json",
+      "sha256": "5669f0539f90f55abe6226a857309d185a2c762a0359290171afaa3f22fbe640"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/collected/model-metadata.json",
+      "sha256": "3514fcb68cff3f571f859fb25b0f7e76c723ac046bef9a01e56f587fc4964642"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/collected/native/command.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/collected/native/observations.jsonl",
+      "sha256": "8679410244493d95f769967438d157e84dbbd2381b1190f1742f1d6c8d24f061"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/collected/native/result.json",
+      "sha256": "b079fbff39746c3aa28ed22f14b66ccbbace1d9504dd13064f8f815ba083b997"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/collected/native/start.json",
+      "sha256": "3b368d722e4cac672e379a9fe32822cf1d948268cb411e504de227650e16ab52"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/collected/native.jsonl",
+      "sha256": "173a9b8523bf0a21e11ab17096ed541c286c8d7cbd348bce009d2bc94b4531bc"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/collected/prompt.tokens",
+      "sha256": "413a60b55883c02adc481f3dbe6ec2010c4b3c404c07e624b6529d2388826516"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/collected/reference-after.json",
+      "sha256": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/collected/reference-before.json",
+      "sha256": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/collected/result.json",
+      "sha256": "f9d1cec1b4ab69250cb61ed775c7993c3913505cc589d656e28f358b2535a1d2"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/collected/sdk-acceptance.json",
+      "sha256": "a2a581e5813f3411ee086d99088324c815b856e4a7b43a5690083ae9beffd7a2"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/collected/sdk-commands.json",
+      "sha256": "6b2b25e4ba88f6345225f6b1f730bae9e8279a8455af99752ed29320776a1aee"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/collected/sdk-members.json",
+      "sha256": "f011a7b6a5f7971c7c1d376580daf115a352234d1d301626c9e3c6f889727640"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/collected/sdk-retained-dependencies.json",
+      "sha256": "5a0c3a2d1a664b08fc8d79ed7ad4647f530140b3a58933c74a37dbcb4d79c3ed"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/collected/sdk-summary.json",
+      "sha256": "8931625ea9d8de02623afbcc8ee66fd699b4c78c9148a424578e5773512a02be"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/collected/status.json",
+      "sha256": "a93b51ff14c7ef0fcc1f1f913bca4b9d9daa7e457b78336cc82a1a45e4eed9e8"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/controller.json",
+      "sha256": "f85d716b4b65a857e3edf3f767c56bb9848b8d98e6ee94e358157fbe2976b5f3"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/launch.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/launch.py",
+      "sha256": "3419d3b9267efb291f465cf8094ce6c2a412c2cf44542897a60fc870eac36fc5"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/launch.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/launch.stdout",
+      "sha256": "0d4e2466935af50a666446af71e3cba2bb3089b656f9d2305f17116a76d1a374"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/native-observations.json",
+      "sha256": "8bad486854a575a7fb039495e16bb18765a459af14b03d2d95e1bbdf6c2858ef"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/remote.py",
+      "sha256": "3018a23fb2950b89e788bd0ad64e047696daea46db930776c7c2175dd8e93c01"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/report-native.command.json",
+      "sha256": "bfe035130df1df10d7caa20cf1655135a777c57919edc6d6fac26909bfb2521d"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/report-native.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/report-native.log",
+      "sha256": "b0bc963269144bb8a8bf47a98e8cf638cffff4edd1f3b7ccfd221b0c79b126ef"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/run.py",
+      "sha256": "41fbb4a978f50ed8acff9c5cc82a1d6504d81ea345047743e73c745c00ffdf72"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/status-1.command.json",
+      "sha256": "794350bc572de0768480e134241b564fb7c3490d3edbd940223a18d688b673e6"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/status-1.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/status-1.json",
+      "sha256": "8c7499b68d0a161cba728bc4b8b5884a86910da37f9dd95ee7276c42221741db"
+    },
+    {
+      "path": "evidence/collective-sampling-alignment-c2-model-r1/status-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/collect-remote.py",
+      "sha256": "8c7426fb127db45237b15781b13b397f2070fe0803d3a41e3c3cda1b93147767"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/collect.command.json",
+      "sha256": "7b7db0e68c9072d704d6e3b32e2ddeda69df10b21d534bd571fb88a770b942b6"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/collect.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/collect.py",
+      "sha256": "07ecc5e5255bea2f84a9a5c43c5f2af14bd3b01c5369f6dc2262bb8faadf0160"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/collect.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/collected/cooling.json",
+      "sha256": "e3dbe0fea389be51d6f2b24c21edc8de04d6442df15c412adc2847b11834b07f"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/collected/driver.py",
+      "sha256": "443a7d8798957eb4156cc614341c1dae0bfc7464c9971426a3dfbf1f4f859fe5"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/collected/model-metadata.json",
+      "sha256": "3514fcb68cff3f571f859fb25b0f7e76c723ac046bef9a01e56f587fc4964642"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/collected/original/command.log",
+      "sha256": "b95e68f0b0a5f4dd06f42b5d2f0678354226050d1dd439b11454b953e290e074"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/collected/original/observations.jsonl",
+      "sha256": "704d94c8bedaf6464802ea9c06d75b3245faf5dea305d6dff28d0380386528f2"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/collected/original/result.json",
+      "sha256": "49792676b2edb17b3544028ff2ebd9eea943ceb21063559b6bd5f29e24de10a4"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/collected/original/start.json",
+      "sha256": "f3f03ca64d84ba8847e1e3f090ecf33b75ed7347cc87c44297b33007baebf69b"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/collected/original.jsonl",
+      "sha256": "4881a6452632da0548c96c9a7d6c5b09cdd38c7b1908a61c7b5f2b81a63afb7f"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/collected/prompt.tokens",
+      "sha256": "413a60b55883c02adc481f3dbe6ec2010c4b3c404c07e624b6529d2388826516"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/collected/reference-after.json",
+      "sha256": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/collected/reference-before.json",
+      "sha256": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/collected/result.json",
+      "sha256": "33bf16fee9f5f0699d8a169d7d8e31a045a874383cee869e6f3fe5d0b15d12ff"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/collected/sdk-acceptance.json",
+      "sha256": "a2a581e5813f3411ee086d99088324c815b856e4a7b43a5690083ae9beffd7a2"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/collected/sdk-commands.json",
+      "sha256": "6b2b25e4ba88f6345225f6b1f730bae9e8279a8455af99752ed29320776a1aee"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/collected/sdk-members.json",
+      "sha256": "f011a7b6a5f7971c7c1d376580daf115a352234d1d301626c9e3c6f889727640"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/collected/sdk-retained-dependencies.json",
+      "sha256": "5a0c3a2d1a664b08fc8d79ed7ad4647f530140b3a58933c74a37dbcb4d79c3ed"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/collected/sdk-summary.json",
+      "sha256": "8931625ea9d8de02623afbcc8ee66fd699b4c78c9148a424578e5773512a02be"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/collected/status.json",
+      "sha256": "d0b7ac9603de5755008db1b9a2e6bb0c3ad23e1b573bd2016b2a69e09fb6e86d"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/controller.json",
+      "sha256": "e9452792c1cb39896068bc6e398f7f3d55c1b022ed2b6e00a899bbc8e6a3378a"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/launch.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/launch.py",
+      "sha256": "3419d3b9267efb291f465cf8094ce6c2a412c2cf44542897a60fc870eac36fc5"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/launch.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/launch.stdout",
+      "sha256": "825168e52b0761f4be2eccd2fa0d9df999f8ca35382e788bbe17f235ffac10b4"
+    },
+    {
+      "path": "evidence/collective-original-c2-r1/remote.py",
+      "sha256": "d17d7e63651b648670aab6137570f22104ad64cb66587e5a702f701d604f923c"
+    }
+  ],
+  "comparison": {
+    "scope": "Single native3f242 and unchanged original TensorFold v0.6.1 C2 observations; identical greedy outputs, differing startup/cache histories",
+    "prompt_tokens_per_request": 8192,
+    "output_tokens_per_request": 256,
+    "concurrency": 2,
+    "logical_context": 262144,
+    "physical_context": 262151,
+    "common_interval_definition": "start=max(first output timestamps), end=min(last output timestamps); sum counts(start < token_ns <= end)/(end-start)",
+    "common_interval_scope": "Excludes prefill and final solo tail; original sequential callback and native cohort timestamps retain actual boundary counts",
+    "prefill_definition": "16384 prompt tokens/max(first output timestamps), measured from common generation clock through sampling",
+    "whole_generation_definition": "512 output tokens/generation wall time, including both prefills and final solo tail, excluding loading/startup",
+    "request_order": "Original request1 reaches first output first; native request0 does. Per-request IDs match; first/second join roles differ.",
+    "output_ids_equal": true,
+    "compared_outputs": 512,
+    "cases": {
+      "native": {
+        "common_active_decode": {
+          "start_ns": 7153181746,
+          "end_ns": 17154281188,
+          "duration_ns": 10001099442,
+          "outputs_after_start_through_end": [
+            251,
+            251
+          ],
+          "aggregate_tps": 50.19448140789719
+        },
+        "cumulative_prefill_to_last_first_output_tps": 2290.4492828190473,
+        "whole_generation_ns": 17285601712,
+        "whole_generation_output_tps": 29.620027612030402,
+        "requests": [
+          {
+            "request": 0,
+            "first_output_ns": 3536775806,
+            "last_output_ns": 17154281188,
+            "prompt_to_first_output_tps": 2316.2338947531243,
+            "inter_output_tps": 18.725896766456664,
+            "output_ids_sha256": "b9e7383dd48197ab0574d307fca37de350e7d498ce7ccefc2d3aef8c99cf5d4b"
+          },
+          {
+            "request": 1,
+            "first_output_ns": 7153181746,
+            "last_output_ns": 17284309842,
+            "prompt_to_first_output_tps": 1145.2246414095237,
+            "inter_output_tps": 25.169951221984824,
+            "output_ids_sha256": "b9e7383dd48197ab0574d307fca37de350e7d498ce7ccefc2d3aef8c99cf5d4b"
+          }
+        ]
+      },
+      "original": {
+        "common_active_decode": {
+          "start_ns": 6196977459,
+          "end_ns": 16400895697,
+          "duration_ns": 10203918238,
+          "outputs_after_start_through_end": [
+            251,
+            252
+          ],
+          "aggregate_tps": 49.294789341490215
+        },
+        "cumulative_prefill_to_last_first_output_tps": 2643.869549050106,
+        "whole_generation_ns": 16526612508,
+        "whole_generation_output_tps": 30.98033548933015,
+        "requests": [
+          {
+            "request": 0,
+            "first_output_ns": 6196977459,
+            "last_output_ns": 16521728513,
+            "prompt_to_first_output_tps": 1321.934774525053,
+            "inter_output_tps": 24.697932053403676,
+            "output_ids_sha256": "b9e7383dd48197ab0574d307fca37de350e7d498ce7ccefc2d3aef8c99cf5d4b"
+          },
+          {
+            "request": 1,
+            "first_output_ns": 3052435960,
+            "last_output_ns": 16400895697,
+            "prompt_to_first_output_tps": 2683.758187673821,
+            "inter_output_tps": 19.103327651592405,
+            "output_ids_sha256": "b9e7383dd48197ab0574d307fca37de350e7d498ce7ccefc2d3aef8c99cf5d4b"
+          }
+        ]
+      }
+    },
+    "native_vs_original_changes_percent": {
+      "common_active_decode_aggregate_tps": 1.8251261003964236,
+      "cumulative_prefill_to_last_first_output_tps": -13.367537984543754,
+      "whole_generation_output_tps": -4.390875230412695
+    },
+    "native_worker_observations": {
+      "gather_pool_started": 16,
+      "gather_pool_maximum": 16,
+      "direct_io_workers": 1,
+      "future_io_workers": 1,
+      "equal_retained_native_c1": true,
+      "compute_queue": "shared-ordered",
+      "inference_owner_count_from_core_contract": 1,
+      "raw_plan_io_workers_field_scope": "Direct I/O queue; CLI --io-workers16 configures the separate gather pool"
+    },
+    "native_submission_counters": {
+      "collective_rounds": 263,
+      "mixed_layers": 192,
+      "moe_launches": 12624
+    },
+    "native_admission": {
+      "policy": "original-cache-policy",
+      "room_bytes": 41285259264,
+      "reserve_bytes": 2147483648,
+      "held_bytes": 0,
+      "peak_held_bytes": 590413824,
+      "waits": 0,
+      "ends": 0,
+      "free_slots": 5,
+      "peak_capacity": 16384
+    },
+    "native_ple_read_ahead": {
+      "event": "ple_read_ahead",
+      "submitted": 267,
+      "hits": 6,
+      "misses": 261,
+      "duplicates": 0,
+      "evicted": 0,
+      "source_bytes": 27030400,
+      "staged_bytes": 27030400
+    },
+    "native_memory": {
+      "event": "native_memory",
+      "allocated_bytes": 0,
+      "reserved_bytes": 82382422016,
+      "peak_reserved_bytes": 82382422016,
+      "queue_pins": 0,
+      "failed": 0
+    },
+    "original_source": {
+      "source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+      "recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+      "source_version": "v0.6.1",
+      "patches": [
+        {
+          "path": "patches/0002-flash-next-v061.patch",
+          "sha256": "797af1d9df4dbee6e85f59fa2e5989cf9b1b645cdc6b739d17c0ccc064d058d8"
+        }
+      ],
+      "profile_id": "qwen38-flash-next-v061-spark-recipe",
+      "profile_environment": {
+        "TENSORFOLD_PREFILL_ROWS": "2048",
+        "TENSORFOLD_MTP_COPY": "1",
+        "TENSORFOLD_NO_UPDATE_CHECK": "1",
+        "TENSORFOLD_MEMORY_RESERVE_GIB": "2",
+        "TENSORFOLD_VISION_WORKSPACE_MIB": "0",
+        "TENSORFOLD_IMAGE_TOKENS": "16384",
+        "TENSORFOLD_VIDEO_TOKENS": "16384"
+      }
+    },
+    "startup_limit": "Original constructor retains synthetic MTP warm/cut; native has no equivalent startup. Both measured requests use draft=False/AR, with no user-request warmups.",
+    "algorithmic_parity_accepted": false,
+    "performance_parity_accepted": false,
+    "repeatability_accepted": false,
+    "reactive_speedup_accepted": false,
+    "full_state_logit_parity_accepted": false,
+    "stochastic_sampling_accepted": false
+  },
+  "prior_failure": {
+    "source_commit": "305bdfa1",
+    "model_exit_code": 3,
+    "receipt": "../collective-sampling-alignment/verification.json",
+    "retained": true,
+    "throughput_accepted": false
+  },
+  "closure_limit": "Recorded independent collection snapshots, not standing admission or current remote host state"
+}

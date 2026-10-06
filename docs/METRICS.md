@@ -1,19 +1,38 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Source `3f242791` completes native and fresh unchanged-original C2 controls
+at 8K input/256 output per request, matching 512/512 greedy IDs. Common-interval
+aggregate decode is 50.19448/49.29479 token/s (**+1.83% observed**). Define
+start=max(first token timestamps), end=min(last token timestamps); count
+`start < token_ns <= end` over both requests and divide by end-start. This
+excludes prefill and the final solo tail. Actual counts are 502/503; native
+cohort timestamps and original sequential callbacks retain their boundaries.
+This is distinct from whole-generation512/wall-time throughput 29.62003/30.98034
+token/s (-4.39%), which includes both prefills and the solo tail, excluding
+loading/startup. Cumulative prefill16384/max(first timestamps) is 2290.45/2643.87
+token/s (-13.37%). Per-request wall times include peer prefill and are not
+steady decode rates. Arrival/first-output roles differ between arms.
+Both native C1/C2 record16 gather workers, one direct and one future worker;
+the raw plan's `io_workers=1` refers to direct I/O, while CLI `--io-workers16`
+selects the separate gather pool. No inference worker is added. Single trials
+and differing constructor warm/cache histories do not qualify full performance
+parity or reactive causation. [Raw-bound values and definitions](benchmarks/2026-10-06/collective-c2-gpu/comparison.json).
+
 The real `305bdfa1` C2 attempt exits3 at second-request sampler alignment.
 Failed/partial trials are excluded from throughput acceptance. It emits4/0
 tokens, despite run submission counters being zero: those legacy failure
 counters are populated only after successful loop completion and cannot prove
 absence of GPU work. Raw failure evidence remains intact. Shared workspace
 planning now includes required tail padding consistently in allocation/budget/
-retirement; corrected C2 qualification remains pending.
+retirement; corrected `3f242791` C2 succeeds as reported above. The failure
+retains its original source and excluded throughput.
 
 Current collective plan/run records add
 `prefetch_schedule=original-selected-prompt`; reports reject plan/run and
 resident-trial drift. Forecasting is selected-only and uses full configured
 width. This identity and HOST fixtures do not qualify I/O overlap or speedup.
-Actual preceding `a0dd250a` C1 observation is 2,315.07/31.05 token/s at8K/256,
+Actual preceding `a0dd250a` C1 observation is 2,315.07/31.05 token/s at 8K/256,
 with all IDs matching. Observational exports preserve single-trial/source
 limits; stochastic sampling and full performance parity remain open.
 [GPU observations](benchmarks/2026-10-06/collective-sampling-gpu/comparison.json).
@@ -57,8 +76,9 @@ and explicit `decode_share`; reports reject plan/run or resident-trial drift.
 The additive core prompt snapshot exposes original EWMA round/row seconds,
 their initialized flags, per-slot background/skipped-pass counters, current
 row bound and last timed round. These are scheduling observations, not device
-time, utilization, model correctness or reactive speedup. The latest policy
-increment is HOST-qualified; preceding GPU timing claims retain their source.
+time, utilization, model correctness or reactive speedup. The current policy
+is selected by the C1/C2 model runs above; full State/logit/pressure qualification
+remains open. Preceding GPU timing claims retain their source.
 
 Collective plan/run records now add
 `sampling_position=absolute-state-position`. Both DEVICE and HOST sampling

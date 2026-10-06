@@ -7,7 +7,10 @@ Forecasting changes no accepted State, priority counter or ngram history.
 without publishing that history; original mixed I/O submission order is
 preserved. Bounded cache refusal is harmless. A failure after submission retains
 checked-close retirement. Focused HOST/sanitizer controls verify actual ordering
-and retirement; this latest source still needs SDK/GPU state qualification.
+and retirement. `3f242791` now passes its eight-C17 SDK and actual C2 model/control
+check, with 512/512 greedy IDs matching unchanged original and192 mixed layers.
+Full GPU State/logit/pressure qualification remains open.
+[Source-bound result](benchmarks/2026-10-06/collective-c2-gpu/verification.json).
 
 The collective executor now mutates the original State group through ordered
 cache relocation, selected REC banks, CONV windows and the global PLE tail.
@@ -28,8 +31,9 @@ reserve; the benchmark keeps its separate logical limit. Request metadata is
 published only after successful growth followed by original prefill_begin
 reset; no-room or partial-reset failure leaves result outputs unchanged.
 Partial reset failure poisons the owner until checked close drains it. This
-latest reset correction passes focused HOST/sanitizer checks and awaits GPU
-qualification. The preceding ABI2 admission GPU run matches 256/256 outputs.
+reset correction passes focused HOST/sanitizer checks and is included in the
+`a0dd250a` C1 and `3f242791` C2 output matches. Those successful runs do not
+qualify GPU reset-fault/pressure behavior or full internal State equivalence.
 A waiting pending stream cannot be omitted from shared scratch
 without retirement; full-cohort refusal remains. HOST controls qualify this
 binding; full GPU state/pressure comparison remains open.
