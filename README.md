@@ -1,5 +1,14 @@
 # synapse-lie — Local Inference Engine
 
+The [shared C17 cache-storage owner](docs/CACHE-STORAGE.md) now passes six
+focused HOST CTest executions and108 unchanged-original byte/order/peak
+comparisons, including dynamic256-row/8192-step growth, shrink and same-size
+resize. ASan/UBSan/LeakSanitizer and96 injected error controls per configuration
+pass. This owner is not yet selected by model inference; actual storage loans
+must first be separated from fixed QSA/workspace strides. The current GPU path
+still allocates its final admitted cache extent. Whole algorithm/performance
+acceptance remains open.
+
 The original-cycle bench also carries the frozen profile's seven physical
 cache positions through shared C17 state/graph/session/execution planning.
 Logical256K remains262144 tokens, with262151 physical positions and QSA stride65538.

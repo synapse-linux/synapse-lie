@@ -1,5 +1,17 @@
 # DS4 / synapse-lie coordination
 
+## Cache-storage HOST checkpoint — 2026-10-06
+
+Only feature/dgx-spark source, persistent local HOST builds/evidence and docs
+change. Six focused CTest executions and108 unchanged-original byte/order/peak
+comparisons pass; ASan/UBSan/LeakSanitizer retain leak detection outside the
+diagnosed ptrace sandbox. Preparation/oracle failures retain actual exits.
+No remote connection/build, GPU lease/run/reservation, model hash/conversion,
+service activation, tuning, publication or .157/.161/DS4/MTP/vision action
+occurs. The new storage owner is not selected by model inference. A later
+dedicated `.158` SDK/model run requires fresh admission and original allocator/
+workspace/model qualification. [Scope and receipt](CACHE-STORAGE.md).
+
 ## Fresh current-source C1/128K witness retired; lease released — 2026-10-06
 
 `native-qwen-path-model-r2`/capsule`b6e33f9b79302576` finishes0 under fresh

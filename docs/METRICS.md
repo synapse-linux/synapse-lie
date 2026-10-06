@@ -1,5 +1,14 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The new [cache-storage snapshot](CACHE-STORAGE.md) exposes initialization/
+READY/resize/failure phase, published/target positions, retained rows, layer/
+group progress, holds, version and payload live/observed-peak/admitted-peak
+bytes. These are owner/allocator counters, not accepted tokens, resident RAM
+or GPU memory measurements. Six HOST CTest executions,108 complete byte/order/
+peak comparisons and96 injected faults per configuration are qualification
+counts. No existing metric layout or model throughput changes; GPU model
+selection and the cost of reactive completion boundaries remain unmeasured.
+
 The current SDK's40 ARM64 HOST controls and23 current C17 compilations are
 qualification counts. Its88 candidate hashes bind artifacts, without a model
 forward or timing admission. The fresh selected-model readback/trace campaign

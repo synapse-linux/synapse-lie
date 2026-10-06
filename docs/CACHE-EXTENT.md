@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Logical context and physical cache reserve
 
+The complementary [shared cache-storage owner](CACHE-STORAGE.md) now implements
+dynamic initial/grow/shrink byte ownership in HOST controls. Six CTest
+executions and108 unchanged-original comparisons pass, including byte/order/
+peak equality and checked async failure retirement. It is not yet selected by
+model state. Actual cache loans must first be separated from fixed numerical
+QSA/chunk workspace strides; current GPU inference still allocates its final
+extent and preceding GPU evidence does not qualify this new owner.
+
 The fresh current-source C1/128K GPU witness now qualifies admitted reserve7,
 physical limit262151 and QSA score stride65538 against unchanged original,
 with all2090 complete fields/2.83GB and original dispatch unchanged. This is

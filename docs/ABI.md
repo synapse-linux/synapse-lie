@@ -1,5 +1,14 @@
 # Experimental transitional execution ABI 2
 
+Additive `lie_cache_storage` ABI1 owns generic C17 byte planes/groups and
+creator-thread asynchronous zero/copy/retirement through borrowed backend
+callbacks. Existing execution/state/session/metrics layouts remain unchanged.
+Checked retirement permutations and separate initial/resize traversal preserve
+the stated original HOST flow. Six focused CTest executions and108 unchanged-
+original byte/order/peak comparisons pass. It is linked by shared core but not
+yet bound to the CUDA model; actual storage extent/fixed workspace stride and
+fresh GPU/model gates remain. [Exact contract](CACHE-STORAGE.md).
+
 The current mapped-gather/read-ahead/reserve APIs now pass40 focused ARM64
 Release/sanitizer controls and23 current C17 compilations in a fresh linked
 SDK. Existing public layouts remain unchanged. This build runs no GPU/model

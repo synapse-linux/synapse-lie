@@ -1,5 +1,15 @@
 # C17 prefix state and RAM cache
 
+The shared [cache byte-storage owner](CACHE-STORAGE.md) publishes capacity/
+version only after all per-layer relocations complete. It preserves retained
+prefix bytes, refuses live holds, and poisons partial failure/cancellation
+while retaining old/new allocations through checked drain/free retirement.
+No accepted token/history/model frontier is changed. Six focused HOST CTest
+executions and108 original byte/order/peak comparisons pass, including shrink,
+same-size and empty resize. The actual CUDA state still allocates its final
+extent; model selection, fixed workspace separation and fresh GPU/fault
+qualification remain required.
+
 Current read-ahead/gather/reserve ownership additionally passes20 ARM64 Release
 and20 ASan/UBSan/LSan controls in the freshly compiled SDK. No accepted state
 or cache frontier is inferred from that CPU/build evidence. The subsequent fresh

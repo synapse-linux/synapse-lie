@@ -1,5 +1,28 @@
 # Isolated OpenAI reactive API increment
 
+## Dynamic cache byte owner HOST-qualified — 2026-10-06
+
+The new model/backend-independent C17 cache-storage owner is linked by shared
+core. It preserves original cache initialization group order, per-layer
+zero/copy/retirement,256-row/8192-step caller policy, explicit shrink/same-size
+versioning and partial-pool prefixes. Published geometry waits for completion;
+holds, poison/drain and retryable failed retirement protect actual byte loans.
+No worker, HTTP dependency or numerical CPU forward is introduced.
+
+Six focused Debug/Release/ASanUBSanLSan CTest executions and108 unchanged-
+original HOST comparisons pass, totaling1,052,040,504 complete cache bytes.
+Each configuration passes96 injected initialization/resize faults plus drain/
+free/cancel/thread/hold controls. Leak detection stays enabled. The Python3.14
+HOST retirement order is explicit test policy, not GPU allocator qualification.
+All preparation/oracle failures retain actual exits under persistent evidence.
+
+No CUDA model state selects this owner yet. Actual cache extent must be split
+from fixed QSA/chunk workspace stride before integration; current inference
+still allocates the final admitted extent. CUDA events/allocator behavior,
+original memory gate, shared buffers, transfers, converged batching and fresh
+whole-model/performance acceptance remain open. No remote/GPU action or lease
+occurs. [Contract and source/artifact-bound receipt](CACHE-STORAGE.md).
+
 ## Fresh mapped-PLE/reserve C1/128K model witness qualified — 2026-10-06
 
 `native-qwen-path-model-r2`/capsule`b6e33f9b79302576` finishes0 after fresh

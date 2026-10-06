@@ -13,6 +13,19 @@ Fixed allocation, shared buffers,
 transfer placement, broader batching and matched performance remain gates.
 [Current integration evidence](CUDA-QWEN-PATH.md).
 
+## Dynamic cache byte ownership prepared
+
+Shared C17 storage now reproduces original cache initialization and per-layer
+resize byte operations in HOST controls: six focused CTest executions and108
+unchanged-original comparisons pass, including whole allocated bytes, live
+peak, growth, shrink and same-size versioning. The observed CPython3.14
+retirement permutation is explicit test policy. No original source is edited
+and no model executor selects this owner yet. Physical storage loans must be
+separated from fixed QSA/workspace stride before actual CUDA state integration.
+Original allocator/event scheduling, memory gate/eviction, shared buffers,
+physical banks, transfers, converged batching and fresh full-model/performance
+gates remain. [Exact coverage and receipt](CACHE-STORAGE.md).
+
 ## Physical cache reserve integrated and HOST-qualified
 
 The original-cycle bench now selects reserve7 through shared C17 state/cycle/

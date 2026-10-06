@@ -1,5 +1,16 @@
 # Provenance and dependency boundaries
 
+The generic C17 cache-storage owner and async byte-lifetime fixtures are
+independently authored first-party MIT. Ordered cache planes/relocation follow
+attributed frozen TensorFold17c73e18 `State.__init__/resize/ensure`, `_rows` and
+`KVCache.resized`. The HOST oracle executes those unchanged original AST bodies
+against explicit synthetic byte arrays; it does not introduce Torch/NumPy into
+production C or change any imported source/license/numerical artifact. Six
+focused CTest executions and108 full byte/order/peak comparisons pass. The
+CPython3.14 retirement witness is distinct from Python3.12/CUDA allocator
+qualification. Real model selection and whole algorithm/performance remain
+open. [Provenance and receipt](../docs/CACHE-STORAGE.md).
+
 The fresh mapped-PLE/reserve SDK compiles23 current first-party C17 units,
 including the actual bench object. Its68 unchanged archives and retained
 numerical members stay SHA-bound; no numerical CUDA unit or upstream source is

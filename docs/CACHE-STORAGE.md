@@ -1,0 +1,124 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Reactive cache byte-storage ownership
+
+The shared C17 `lie_cache_storage` owner implements initial allocation and
+per-layer relocation of byte planes. Six focused Debug GCC, Release Clang and
+ASan/UBSan/LeakSanitizer CTest executions pass. Thirty-six unchanged-original
+HOST cases per configuration match complete cache bytes, operation order,
+published capacity/version and the live-buffer peak:108 comparisons and
+1,052,040,504 compared bytes. This owner is not yet selected by the CUDA model
+state, graph or session. Current model inference still allocates its admitted
+final cache extent. This checkpoint establishes neither GPU memory fit nor
+model context quality or performance.
+
+## Shared contract
+
+`include/lie/cache_storage.h` exposes an opaque creator-thread owner, plain
+byte spans, plane geometry, plans and callbacks. It has no HTTP, Qwen, CUDA,
+Torch or C++ type. The shared `lie_core` links the independently reusable static
+library. No worker or completion thread is created.
+
+Variable planes allocate `ceil(positions/block_rows)*element_bytes`; a
+zero `block_rows` denotes a fixed zeroed element never copied during relocation.
+Contiguous plane groups allocate and zero their planes before copying retained
+prefixes. Initialization visits all layers of each group before the next group;
+relocation visits all groups of each layer before the next layer. This preserves
+the cache-plane order in the original `State.__init__` and `State.resize`.
+`retire_rank` supplies a checked permutation for retiring completed old planes
+within a group; allocation, zero and copy remain in plane order.
+
+Creation allocates metadata only and checks the byte budget before backend
+callbacks. Initial positions are `min(initial,limit)`. Growth is
+`min(limit,ceil(needed/step)*step)` when needed exceeds current capacity;
+an ensure no-op retains capacity/version. Explicit resize, including same-size
+resize or shrink, preserves `keep` rows and increments version exactly once
+after every layer completes. A target below `keep` refuses before callbacks.
+The frozen profile's initial256/step8192 are caller policy, not model-specific
+constants embedded in the generic owner.
+
+Checked layout planning reports current/target totals, a new layer and metadata
+bytes. Conservative relocation admission is
+`max(current_total,target_total)+new_layer`; creation needs only its target
+total. Actual live/peak counters count owned payload allocation sizes. Fixed
+BF16 dummy scales are included in these actual bytes; original
+`State.layer_bytes` omits their constant four bytes per layer. This does not
+qualify the complete original memory gate, kept-prefix eviction or GPU allocator
+overhead.
+
+## Reactive lifetime
+
+One step submits one group to backend callbacks; a fence covers submitted
+zero/copy work and later nonblocking polls determine completion. Old source
+allocations remain owned until completion. The owner creates no inference
+thread and performs no numerical forward. GPU event/allocator integration and
+the cost of these completion boundaries remain unmeasured. HOST byte-order
+equality does not establish equivalent CUDA scheduling or a reactive speedup.
+
+No cache view is borrowed while initialization, resize or partial failure is
+pending. A caller retains a hold while submitted inference uses READY views;
+live holds prohibit resize and close. Relocation never publishes accepted
+tokens, history, recurrent parity or model position. Capacity/version publish
+only at whole-owner completion.
+
+Backend failure poisons the owner and retains current/new storage, including
+an allocation returned alongside an error. Cancellation poisons pending work;
+it does not undo completed byte operations or publish partial capacity/version.
+Checked close drains all submitted work before releasing any retained storage.
+Drain/free failure leaves the handle owned for another close. Foreign-thread
+operations refuse before backend callbacks. Context/stream/event resources are
+borrowed until checked retirement.
+
+## Original HOST witness and retained failures
+
+`tools/check-cache-storage-original.py` executes the unchanged frozen
+`KVCache`, `_rows`, and selected `State` bodies from
+TensorFold17c73e189f5e6a5304cda7ea37f086f9c49b4788 and
+recipe4c0dea8ebe93a1d445d6a716b5a38995ff6e9362. Only Torch storage is replaced
+with explicitly synthetic NumPy byte arrays; no quantization arithmetic,
+CPU/GPU model forward or actual CUDA allocation is performed. The three
+consulted original files are checked against the immutable import manifest.
+
+Fixtures use one KV head/head dimension32, index dimension4/ratio4 and1/2/12
+attention layers. Both KV8 and BF16 cover growth/no-op, limit clipping, partial
+pool blocks, shrink, same-size/empty resize, zero initial capacity and exact
+non-step targets. The largest synthetic physical extent is1048583. Entire
+newly zeroed slack and retained prefixes are compared, including fixed scales.
+The source `cache_bytes` delta also agrees with allocated-cache byte changes.
+
+CPython3.14.7 HOST destruction retires KV planes K,KS,V,VS; the test supplies
+that explicit permutation. This is an observed interpreter policy, not a
+qualification of the dedicated machine's Python3.12/Torch/CUDA allocator order.
+Logging retains integer identities only, avoiding artificial tensor loans.
+
+Each CTest configuration exercises96 injected initialization/resize errors,
+plus cancellation, failed drain/free retirement, live holds, foreign-thread
+refusal, overflow and admission-before-allocation. Sanitizers retain leak
+detection outside the already diagnosed unsupported ptrace sandbox. All
+artifacts are persistent in the worktree.
+
+Preparation build2, oracle1 for tuple constants, oracle1 for retirement order/
+an unintended last-pool fixture reference, and another diagnostic build2 remain
+under separate `evidence/cache-storage-*` directories. Final controls are
+`evidence/cache-storage-host-r5` and `evidence/cache-storage-san-r2`; offline
+assembly is `evidence/cache-storage-receipt-r1/assemble.py`.
+The [source/artifact-bound receipt](benchmarks/2026-10-06/read-ahead/cache-storage-host-qualified.json)
+binds the ten directly pre/post-hashed component/test/tool files, twelve
+artifacts, build flags and raw witnesses. It does not imply complete dependency
+tree, ARM64, GPU or model qualification.
+
+## Integration gates
+
+Current numerical descriptors conflate actual KV/index/pool storage extent
+with fixed QSA score/chunk workspace stride. Selecting smaller cache loans
+requires a strict additive split of those contracts, preserving original fixed
+scratch geometry and validating each stream's actual storage. An undersized
+allocation must never be represented as an oversized span.
+
+Subsequent work binds real CUDA allocation/copy/events/retirement and the model
+state; refreshes tables on completed cache versions; restores original memory
+gate/kept-prefix eviction, shared35/7/2083-row buffers, physical banks, transfer
+placement and converged batching; then obtains fresh source-bound ARM64/SM121
+whole-model and fault evidence. Matched uninstrumented PP/TG and reactive
+comparisons follow complete algorithm alignment. The preceding qualified
+C1/128K GPU witness is preserved separately and is not reused as qualification
+of this new owner.
