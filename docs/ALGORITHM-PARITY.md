@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+MTP input-stage source now composes the original six submissions and resident
+bindings, including a single10240-wide norm before FC hidden's reshape. Actual
+checkpoint headers and original compiled artifacts guide numerical translation;
+focused C17 HOST wiring/guard/sanitizer controls pass. New CUDA compilation,
+equal-input arithmetic and collective MTP/warm/cut selection remain open.
+[Current input-stage scope](CUDA-MTP-INPUT.md).
+
 Configured MTP weights now bind/load by default in C17. Four focused HOST tests
 pass under ASan/UBSan/LeakSanitizer and the actual client object compiles. FC
 checkpoint bytes are preserved, full-stream norms follow verified SCALE/DELTA

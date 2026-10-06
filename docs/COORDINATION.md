@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## MTP input source and read-only original artifacts — 2026-10-06
+
+This increment develops/qualifies C17 HOST descriptors locally. Read-only .158
+collection captures bounded MTP checkpoint headers and existing original
+Triton artifacts. SASS inspection uses owned device-free CPU containers from
+the existing pinned image, with cache mounted read-only and private RAM temp;
+each created container is terminal/removed. No GPU run/build, cache rewrite,
+model conversion/download, install, service restart or foreign signal occurs.
+No own remote process, GPU lease/waiter/reservation or standing admission remains.
+Actual new CUDA compilation/model comparison requires fresh original lease/
+global/reference/host/memory/thermal admission. .157/.161/DS4 are unused.
+[Artifact and HOST scope](CUDA-MTP-INPUT.md).
+
 ## Corrected C2 SDK/native/original closure — 2026-10-06
 
 Dedicated .158 source `3f242791` SDK exits0 (eight C17 units, zero numerical

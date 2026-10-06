@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Independent ABI1 `cuda_rmsnorm.h`/`cuda_mtp_input.h` add borrowed numerical
+stage descriptors without altering existing layouts. Complete MTP input
+validation precedes enqueue; four U32 statuses preserve the guarded order.
+Resident/buffer binding is metadata-only and leaves caller outputs unchanged
+on refusal. Success means submitted; retain all loans through completed event/
+checked drain, including partial failure. No executor MTP capability is added.
+[HOST-qualified wiring, CUDA acceptance pending](CUDA-MTP-INPUT.md).
+
 Additive MTP weight APIs preserve existing public layouts and group IDs.
 `lie_qwen_model_weights_groups` includes the final configured MTP group and
 `lie_qwen_model_weights_mtp` borrows its host binding. Device getter

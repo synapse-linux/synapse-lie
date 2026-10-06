@@ -1,5 +1,14 @@
 # Provenance and dependency boundaries
 
+New reusable CUDA RMS/stream-add source translates frozen17c73e18 TensorFold
+`glue.py` _rmsnorm/_add_streams; the C17 input sequence translates mtp.py
+mtp_compute's input portion. Original MIT attribution/notices remain intact.
+Read-only existing baseline TTGIR/PTX/SASS and matching frozen-source hashes
+guide reduction/rounding choices. Actual-C17 binding/descriptor/sanitizer checks
+pass; new CUDA compilation/arithmetic and full MTP/warm/cut selection remain
+open. No PyTorch runtime is introduced into production.
+[Exact input-stage scope](../docs/CUDA-MTP-INPUT.md).
+
 The first-party MIT C17 MTP catalogue/loading composition translates frozen
 TensorFold `qwen4_exp/cuda/weights.py` MTPW names and norm convention at pin
 17c73e189f5e6a5304cda7ea37f086f9c49b4788. It composes existing attributed

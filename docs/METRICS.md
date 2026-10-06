@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+MTP input-stage U32 statuses are device producer/consumer fault frontiers, not
+token, latency or acceptance metrics. HOST wiring checks and original compiled
+artifact collection add no native PP/TG measurement. Whole MTP and matched
+performance acceptance remain open. [Input-stage scope](CUDA-MTP-INPUT.md).
+
 CUDA bench plans add `weight_groups` and `mtp_weight_groups` (zero or one).
 These count loading groups; resident/loading peaks/staging/accounted budgets
 include configured MTP. They count neither draft execution nor acceptance.

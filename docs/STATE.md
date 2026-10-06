@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+The new MTP input stage produces working residual `H` only. It neither advances
+`mtp_len` nor changes attention/cache/REC/CONV, accepted positions or prefix
+snapshots. Completed final status0 permits the next numerical stage, not State
+acceptance. Collective MTP/warm/cut selection and CUDA arithmetic remain open.
+[Input-stage contract](CUDA-MTP-INPUT.md).
+
 The new MTP group is an immutable pinned loading loan. It changes no accepted
 State, `mtp_len`, pending REC/CONV, snapshot or rollback frontier. MTP forward/
 warm/cut still require actual State integration and CUDA qualification. HOST

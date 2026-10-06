@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original MTP input sequence translated — 2026-10-06
+
+The C17 input stage now binds resident embedding/FC/norm loans to original
+buffers and submits embed, whole-row norm/FC embedding, whole-wide norm/FC
+hidden and BF16 stream add in original order. New reusable CUDA RMS/stream-add
+source preserves captured original reductions/rounding. Real checkpoint
+headers independently confirm2560/10240 norm widths; existing original Triton
+TTGIR/PTX/SASS was collected without GPU execution or cache mutation. Original
+source hashes match the frozen local source. Device-free CPU disassembly
+containers are closed/removed, with preparation failures retained.
+
+Focused actual-C17 descriptor/binding/partial-submission controls pass Debug
+and ASan/UBSan/LeakSanitizer. No CPU arithmetic/model forward or CUDA kernel
+compilation/execution is claimed. The new input stage still needs real SDK/
+equal-input numerical acceptance and collective selection; MTP attention/MoE/
+mixer/draft head, original warm/cut, prefix and pressure integration remain.
+Earlier GPU measurements remain source-bound. [Scope and receipt](CUDA-MTP-INPUT.md).
+
 ## Original MTP module bound and loaded in C17 — 2026-10-06
 
 The catalogue previously excluded `language_model.mtp.*`, blocking original

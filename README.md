@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The next MTP input module now preserves embedding, whole-row norms, both FCs
+and BF16 stream add in C17/CUDA source, with actual resident-weight/original-buffer
+bindings. Its focused wiring/guard tests pass Debug and sanitizers. Original
+compiled artifacts and real checkpoint headers guide the new numerical ports;
+CUDA build/equal-input arithmetic and full MTP/warm/cut integration remain open.
+[Input-stage scope](docs/CUDA-MTP-INPUT.md).
+
 The C17 catalogue/loading owner now includes configured TensorFold MLX MTP:
 both FCs/norms, attention, MoE, HC branches and final mixer. Bench loading and
 budgets include the final MTP group by default. Four focused HOST byte/lifetime
