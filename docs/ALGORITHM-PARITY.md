@@ -1,10 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Original MTP staging/prompt absorption now selects private compute inside the
+actual shared collective flow via an additive entry. Saved residuals, shifted
+IDs/LAST, separate MTP fills, original PLE history and prompt-before-decode commit
+order are preserved. Four HOST traces match unchanged original methods;
+Debug3/sanitizer3 pass. Bench requests remain AR. Warm/cut, prefix/resume,
+chained drafts/sampling, pressure and integrated CUDA State/logit/performance
+acceptance remain open. [Current boundary](CUDA-MTP-ABSORB.md).
+
 The complete original MTP compute sequence now has private shared-core C17
 composition, with independent head cache/positions and original F32 draft-MoE
 slots, final mixer and last/all/skipped head branches. Actual AR/MTP HOST
-wiring/owner/sanitizer controls pass. Original staging/absorption/warmup/cut and
+wiring/owner/sanitizer controls pass. Original warmup/cut and chained draft
 request selection are not yet connected; CUDA arithmetic/State/logit and full
 algorithm/performance acceptance remain open. [Current scope](CUDA-MTP-FORWARD.md).
 

@@ -4,6 +4,8 @@
 #define LIE_QWEN_GDN_FIXTURE_MAIN prior_gdn_main
 #define cudaMemcpyAsync prior_copy
 #define cudaFree prior_free
+#define cudaEventQuery prior_event_query
+#define cudaEventRecord prior_event_record
 #define lie_cuda_gdn_io_enqueue prior_io_enqueue
 #define lie_cuda_gdn_io_guard_enqueue prior_io_guard
 #define lie_cuda_gdn_tree_enqueue prior_tree_enqueue
@@ -11,6 +13,8 @@
 #include "test_qwen_gdn.c"
 #undef cudaMemcpyAsync
 #undef cudaFree
+#undef cudaEventQuery
+#undef cudaEventRecord
 #undef lie_cuda_gdn_io_enqueue
 #undef lie_cuda_gdn_io_guard_enqueue
 #undef lie_cuda_gdn_tree_enqueue
@@ -29,6 +33,14 @@ static lie_cuda_qwen_mtp_weights mtp_weights;
 static lie_cuda_qwen_draft_weights draft_weights;
 static lie_qwen_mtp_weight_view mtp_view;
 static lie_qcol_batch *mtp_active;
+static lie_cuda_qwen_collective *absorb_owner;
+static cudaEvent_t watched_stage;
+static unsigned stage_wait,stage_queries,stage_records,fail_stage_query,fail_stage_record,fail_stage_copy,stage_copies,completion_arms;
+static unsigned trace_on,trace_count;
+static const char *trace[128];
+static uint32_t trace_clones[16],trace_sources[16],trace_positions[16],clone_count,source_count,position_count;
+static void trace_event(const char *name) {if(trace_on) {assert(trace_count<128);trace[trace_count++]=name;}}
+static int mtp_instrumented(void) {return mtp_active && (!absorb_owner || absorb_owner->absorb_staged);}
 static unsigned mtp_norms,mtp_adds,mtp_readouts,mtp_f32,mtp_selections;
 static lie_cuda_qmm_args mtp_mm[32];static unsigned mtp_mm_count;
 static lie_cuda_qwen_ple_weights ple_weights;
@@ -57,10 +69,32 @@ static lie_cuda_span fake_span(uint64_t n) {return (lie_cuda_span){fake(n),n};}
 cudaError_t cudaDeviceGetAttribute(int *out,int kind,int d) {(void)d;*out=kind==cudaDevAttrComputeCapabilityMajor?12:kind==cudaDevAttrComputeCapabilityMinor?1:kind==cudaDevAttrMultiProcessorCount?48:1536;return cudaSuccess;}
 cudaError_t cudaMemcpyAsync(void *dst,const void *src,size_t n,int kind,cudaStream_t stream) {
     assert(n && stream==compute_stream);if(fault())return cudaErrorUnknown;
+    int staging_copy=!absorb_owner;
+    if(absorb_owner) {
+        lie_qcol_batch *b=&absorb_owner->absorb;
+        if(dst==b->b.tensors[LIE_QWB_IDS].data && kind==cudaMemcpyHostToDevice) {staging_copy=1;trace_event("ids");assert(n==(uint64_t)b->rows*4);}
+        else if(dst==b->b.tensors[LIE_QWB_LAST].data && kind==cudaMemcpyHostToDevice) {staging_copy=1;trace_event("last");}
+        else if(kind==cudaMemcpyDeviceToDevice) {
+            uint64_t wide=(uint64_t)cfg.hidden*cfg.hc_streams*2;uintptr_t base=(uintptr_t)absorb_owner->batch[1].b.tensors[LIE_QWB_STREAMS].data;
+            unsigned found=0;for(unsigned i=0;i<absorb_owner->options.slots;++i)if(dst==absorb_owner->prompt_lasts[i].data) {staging_copy=1;trace_event("clone");if(trace_on) {assert(clone_count<16 && (uintptr_t)src>=base);trace_clones[clone_count++]=(uint32_t)(((uintptr_t)src-base)/wide);}found=1;break;}
+            if(!found && (uintptr_t)dst>=(uintptr_t)b->b.tensors[LIE_QWB_MTP_IN].data && (uintptr_t)dst-(uintptr_t)b->b.tensors[LIE_QWB_MTP_IN].data<b->b.tensors[LIE_QWB_MTP_IN].bytes) {staging_copy=1;trace_event("streams");if(trace_on) {assert(source_count<16 && (uintptr_t)src>=base);trace_sources[source_count++]=(uint32_t)(((uintptr_t)src-base)/wide);}}
+        }
+    }
+    if(watched_stage && staging_copy && (kind==cudaMemcpyHostToDevice || kind==cudaMemcpyDeviceToDevice)) {++stage_copies;if(fail_stage_copy && stage_copies==fail_stage_copy)return cudaErrorUnknown;}
     if(kind==cudaMemcpyDeviceToHost) {assert(inside(src,n) && n==4);*(uint32_t *)dst=0;}
     else if(kind==cudaMemcpyDeviceToDevice)assert(inside(src,n) && inside(dst,n));
     else assert(kind==cudaMemcpyHostToDevice && inside(dst,n));
     ++queued;return cudaSuccess;
+}
+cudaError_t cudaEventQuery(cudaEvent_t ev) {
+    if(ev!=watched_stage)return prior_event_query(ev);
+    assert(ev);++stage_queries;if(fault() || fail_stage_query)return cudaErrorUnknown;
+    if(stage_wait) {--stage_wait;return cudaErrorNotReady;}
+    return cudaSuccess; /* A staging frontier does not retire later compute. */
+}
+cudaError_t cudaEventRecord(cudaEvent_t ev,cudaStream_t stream) {
+    if(ev==watched_stage) {++stage_records;trace_event("staged");if(fail_stage_record)return cudaErrorUnknown;}
+    return prior_event_record(ev,stream);
 }
 const lie_qwen_model_weights *lie_cuda_qwen_weights_catalogue(const lie_cuda_qwen_weights *w) {(void)w;return (const lie_qwen_model_weights *)&cfg;}
 const lie_qwen_mlx_config *lie_qwen_model_weights_config(const lie_qwen_model_weights *w) {(void)w;return &cfg;}
@@ -100,7 +134,7 @@ lie_status lie_qwen_ple_pipeline_cancel(lie_qwen_ple_pipeline *p,lie_qwen_ple_pi
 struct lie_cuda_completion {uint64_t generation;unsigned armed;};
 size_t lie_cuda_completion_storage(void) {return sizeof(lie_cuda_completion);}
 lie_status lie_cuda_completion_create(void *s,const lie_wake_options *o,lie_cuda_completion **out,lie_error *e) {(void)o;(void)e;assert(s==compute_stream);*out=calloc(1,sizeof(**out));return *out?LIE_OK:LIE_RESOURCE_LIMIT;}
-lie_status lie_cuda_completion_arm(lie_cuda_completion *p,lie_cuda_completion_ticket *t,lie_error *e) {(void)e;assert(!p->armed);p->armed=1;*t=(lie_cuda_completion_ticket){p,++p->generation};return LIE_OK;}
+lie_status lie_cuda_completion_arm(lie_cuda_completion *p,lie_cuda_completion_ticket *t,lie_error *e) {(void)e;assert(!p->armed);++completion_arms;trace_event("complete");p->armed=1;*t=(lie_cuda_completion_ticket){p,++p->generation};return LIE_OK;}
 int lie_cuda_completion_fd(const lie_cuda_completion *p,unsigned kind) {(void)p;(void)kind;return -1;}
 lie_status lie_cuda_completion_observe(lie_cuda_completion *p,lie_cuda_completion_ticket t,uint32_t *done,lie_error *e) {(void)e;assert(t.owner==p && p->armed);*done=0;if(wait_gpu) {--wait_gpu;return LIE_OK;}queued=0;*done=1;return LIE_OK;}
 lie_status lie_cuda_completion_retire(lie_cuda_completion *p,lie_cuda_completion_ticket t,lie_error *e) {(void)e;assert(t.owner==p && p->armed);p->armed=0;return LIE_OK;}
@@ -112,22 +146,22 @@ lie_status lie_cuda_hc_write_norm_prepare(int d,int major,int minor,uint32_t sms
     (void)d;(void)major;(void)minor;(void)sms;(void)th;(void)s;(void)b;(void)e;*out=(lie_cuda_hc_write_norm_qualification){.passed=1};return LIE_OK;}
 lie_status lie_cuda_gdn_prepare(lie_cuda_gdn_launch *out,lie_error *e) {(void)e;*out=(lie_cuda_gdn_launch){1,sizeof(*out),48,0};return LIE_OK;}
 lie_status lie_cuda_experts_prepare(lie_cuda_expert_launch *out,lie_error *e) {(void)e;*out=(lie_cuda_expert_launch){1,sizeof(*out),48,1536,0};return LIE_OK;}
-lie_status lie_qcol_fill(lie_cuda_span s,uint64_t v,uint32_t width,void *stream,lie_error *e) {(void)v;(void)e;assert(inside(s.data,width) && stream==compute_stream);++queued;return fail_fill?LIE_BACKEND_FAILED:LIE_OK;}
+lie_status lie_qcol_fill(lie_cuda_span s,uint64_t v,uint32_t width,void *stream,lie_error *e) {(void)e;assert(inside(s.data,width) && stream==compute_stream);if(trace_on && absorb_owner)for(unsigned i=0;i<absorb_owner->options.slots;++i) {if(s.data==absorb_owner->view.states[i].mtp_pos.data) {trace_event("mtp_pos");assert(position_count<16);trace_positions[position_count++]=(uint32_t)v;}if(s.data==absorb_owner->view.states[i].pos.data)trace_event("commit");}++queued;return fail_fill?LIE_BACKEND_FAILED:LIE_OK;}
 lie_status lie_qcol_finite(const lie_cuda_span *s,const uint32_t *types,uint32_t n,lie_cuda_span status,void *stream,lie_error *e) {(void)e;assert(n && n<=16 && inside(status.data,4) && stream==compute_stream);for(uint32_t i=0;i<n;++i)assert(types[i]<=1 && inside(s[i].data,s[i].bytes));++queued;return LIE_OK;}
 lie_status lie_qcol_sticky(lie_cuda_span dst,lie_cuda_span src,uint32_t n,void *stream,lie_error *e) {(void)e;assert(inside(dst.data,4) && inside(src.data,(uint64_t)n*4) && stream==compute_stream);++queued;return LIE_OK;}
-lie_status lie_qcol_select(lie_cuda_span src,lie_cuda_span dst,lie_cuda_span ids,uint32_t rows,uint32_t width,void *stream,lie_error *e) {(void)e;assert(inside(src.data,src.bytes) && inside(dst.data,(uint64_t)rows*width*2) && inside(ids.data,(uint64_t)rows*4) && stream==compute_stream);if(mtp_active) {assert(rows==mtp_active->count && (width==cfg.hidden || width==cfg.hidden/16));++mtp_selections;}++queued;return LIE_OK;}
+lie_status lie_qcol_select(lie_cuda_span src,lie_cuda_span dst,lie_cuda_span ids,uint32_t rows,uint32_t width,void *stream,lie_error *e) {(void)e;assert(inside(src.data,src.bytes) && inside(dst.data,(uint64_t)rows*width*2) && inside(ids.data,(uint64_t)rows*4) && stream==compute_stream);if(mtp_instrumented()) {assert(rows==mtp_active->count && (width==cfg.hidden || width==cfg.hidden/16));++mtp_selections;}++queued;return LIE_OK;}
 lie_status lie_cuda_copy_guard_enqueue(lie_cuda_span src,lie_cuda_span dst,uint64_t n,lie_cuda_span guard,void *stream,lie_error *e) {require(lie_cuda_copy_guard_validate(src,dst,n,guard,stream,e),e);++queued;return LIE_OK;}
 lie_status lie_cuda_embedding_enqueue(const lie_cuda_embedding_args *a,lie_error *e) {lie_cuda_embedding_sizes z;require(lie_cuda_embedding_validate(a,&z,e),e);++embeds;++queued;return LIE_OK;}
-lie_status lie_cuda_qmm_guarded_enqueue_summed(const lie_cuda_qmm_args *a,lie_cuda_span g,lie_error *e) {require(lie_cuda_qmm_guard_validate(a,g,e),e);if(mtp_active) {assert(mtp_mm_count<32);mtp_mm[mtp_mm_count++]=*a;}++mm_count;++queued;return LIE_OK;}
+lie_status lie_cuda_qmm_guarded_enqueue_summed(const lie_cuda_qmm_args *a,lie_cuda_span g,lie_error *e) {require(lie_cuda_qmm_guard_validate(a,g,e),e);if(mtp_instrumented()) {assert(mtp_mm_count<32);mtp_mm[mtp_mm_count++]=*a;}++mm_count;++queued;return LIE_OK;}
 lie_status lie_cuda_rmsnorm_enqueue(const lie_cuda_rmsnorm_args *a,lie_error *e) {
     lie_cuda_rmsnorm_sizes z;require(lie_cuda_rmsnorm_validate(a,&z,e),e);assert(mtp_active && !a->group && a->rows==mtp_active->rows);
-    assert(a->dims==cfg.hidden*(mtp_norms?cfg.hc_streams:1));++mtp_norms;++queued;return LIE_OK;
+    assert(a->dims==cfg.hidden*(mtp_norms?cfg.hc_streams:1));if(!mtp_norms)trace_event("compute");++mtp_norms;++queued;return LIE_OK;
 }
 lie_status lie_cuda_stream_add_enqueue(const lie_cuda_stream_add_args *a,lie_error *e) {
     lie_cuda_stream_add_sizes z;require(lie_cuda_stream_add_validate(a,&z,e),e);assert(mtp_active && a->rows==mtp_active->rows && a->streams==cfg.hc_streams);++mtp_adds;++queued;return LIE_OK;
 }
 lie_status lie_cuda_qmm_partials_guard_enqueue(const lie_cuda_qmm_args *a,uint32_t split,lie_cuda_span g,lie_error *e) {require(lie_cuda_qmm_partials_guard_validate(a,split,g,e),e);++mm_count;++queued;return LIE_OK;}
-lie_status lie_cuda_hc_writeback_guard_enqueue(const lie_cuda_hc_writeback_args *a,lie_cuda_span g,lie_error *e) {require(lie_cuda_hc_writeback_guard_validate(a,g,e),e);if(mtp_active && a->mode==2) {assert(a->y_f32==!mtp_active->b.layout->options.moe_prefill);mtp_f32=a->y_f32;}++queued;return LIE_OK;}
+lie_status lie_cuda_hc_writeback_guard_enqueue(const lie_cuda_hc_writeback_args *a,lie_cuda_span g,lie_error *e) {require(lie_cuda_hc_writeback_guard_validate(a,g,e),e);if(mtp_instrumented() && a->mode==2) {assert(a->y_f32==!mtp_active->b.layout->options.moe_prefill);mtp_f32=a->y_f32;}++queued;return LIE_OK;}
 lie_status lie_cuda_hc_prompt_guard_enqueue(const lie_cuda_hc_args *a,const lie_cuda_hc_prompt_profile *p,lie_cuda_span g,lie_error *e) {require(lie_cuda_hc_prompt_validate(a,p,g,e),e);++queued;return LIE_OK;}
 lie_status lie_cuda_hc_prompt_block_guard_enqueue(const lie_cuda_hc_writeback_args *w,const lie_cuda_hc_args *a,const lie_cuda_hc_prompt_profile *p,uint32_t qualified,lie_cuda_span g,lie_error *e) {require(lie_cuda_hc_prompt_block_validate(w,a,p,qualified,g,e),e);++queued;return LIE_OK;}
 lie_status lie_cuda_gdn_io_enqueue(const lie_cuda_gdn_io_args *a,lie_error *e) {lie_cuda_gdn_io_sizes z;require(lie_cuda_gdn_io_validate(a,&z,e),e);++queued;return LIE_OK;}
@@ -276,7 +310,90 @@ static void mtp_forward_controls(void) {
     require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&memory);
     puts("Complete MTP compute wiring: twelve BF16/KV8 draft/prefill/all/last/skip-head cases, F32 expert slots and failure retirement PASS (HOST ONLY)");
 }
+static void mtp_absorb_controls(void) {
+    lie_error e={0};lie_cuda_memory_options mem={1,sizeof(mem),{1,sizeof(lie_cache_pool_options),4096,256,UINT64_C(64)<<30},UINT64_MAX};
+    lie_cuda_qwen_collective_options o={LIE_CUDA_QWEN_COLLECTIVE_ABI,sizeof(o),5,6,512,16391,0,UINT64_MAX,UINT64_MAX,UINT64_MAX};
+    for(unsigned bits=0;bits<2;++bits)for(unsigned mixed=0;mixed<2;++mixed) {
+        lie_cuda_memory *memory=NULL;lie_cuda_qwen_collective *p=NULL;o.kv_bits=bits?8:0;moes=0;
+        require(lie_cuda_memory_create(&mem,&memory,&e),&e);require(lie_cuda_qwen_collective_create((lie_cuda_qwen_weights *)(uintptr_t)1,memory,(lie_io *)(uintptr_t)1,(lie_qwen_ple_pipeline *)(uintptr_t)1,&o,&p,&e),&e);
+        int32_t ai[]={10,11,12,13,14},bi[]={20,21,22},ci[]={30},di[]={40,41},an[]={11,12},bn[]={21,22};
+        uint32_t live=0;if(mixed) {live=admit(p,2,8);lie_cuda_qwen_collective_window initial={live,1,2,1,di};round_trip(p,&initial,1);}
+        uint32_t a=admit(p,5,8),b=admit(p,3,8),c=admit(p,1,8);
+        lie_cuda_qwen_collective_window w[4];unsigned n=0;if(mixed)w[n++]=(lie_cuda_qwen_collective_window){live,0,1,1,di};
+        w[n++]=(lie_cuda_qwen_collective_window){a,1,2,0,ai};w[n++]=(lie_cuda_qwen_collective_window){b,1,3,1,bi};w[n++]=(lie_cuda_qwen_collective_window){c,1,1,1,ci};
+        lie_cuda_qwen_collective_absorb abs[]={{a,2,an},{b,2,bn}},bad[2];memcpy(bad,abs,sizeof(abs));bad[0].rows=1;
+        unsigned before=queued;
+        assert(lie_cuda_qwen_collective_begin_absorbing(p,w,n,NULL,0,bad,2,&e)==LIE_INVALID && p->phase==LIE_QCOL_IDLE && queued==before);
+        bad[0]=abs[1];bad[1]=abs[0];assert(lie_cuda_qwen_collective_begin_absorbing(p,w,n,NULL,0,bad,2,&e)==LIE_INVALID && queued==before);
+        an[0]=98;assert(lie_cuda_qwen_collective_begin_absorbing(p,w,n,NULL,0,abs,2,&e)==LIE_INVALID && queued==before);an[0]=11;
+        lie_cuda_span last={(void*)(uintptr_t)9,99};assert(lie_cuda_qwen_collective_prompt_last(p,a,&last,&e)==LIE_INVALID && last.bytes==99);
+        require(lie_cuda_qwen_collective_begin_absorbing(p,w,n,NULL,0,abs,2,&e),&e);
+        an[0]=999;bn[0]=999;ai[0]=999;assert(p->absorb_tokens[0]==11 && p->absorb_tokens[2]==21 && p->prompt_tokens[0]==10);
+        advance(p,LIE_QCOL_RUNNABLE);while(p->layer<cfg.layers)require(lie_cuda_qwen_collective_step(p,&e),&e);
+        absorb_owner=p;mtp_active=&p->absorb;mtp_norms=mtp_adds=mtp_readouts=mtp_f32=mtp_selections=mtp_mm_count=0;
+        watched_stage=p->absorb.b.staged_event;stage_wait=1;stage_queries=stage_records=stage_copies=trace_count=clone_count=source_count=position_count=0;trace_on=1;
+        unsigned arms=completion_arms,drains=syncs,head_before=heads;
+        require(lie_cuda_qwen_collective_step(p,&e),&e);
+        assert(p->phase==LIE_QCOL_RUNNABLE && p->finished && p->absorb_saved && !p->absorb_staged && !p->prompt_committed && !mtp_norms);
+        assert(stage_queries==1 && !stage_records && !p->completion_ticket.owner && completion_arms==arms && syncs==drains && trace_count==3 && heads==head_before+1+mixed);
+        unsigned pending=queued;
+        require(lie_cuda_qwen_collective_step(p,&e),&e);
+        assert(p->phase==LIE_QCOL_DEVICE && p->absorb_complete && p->prompt_committed && heads==head_before+1+mixed && queued>pending && syncs==drains);
+        assert(stage_queries==2 && stage_records==1 && mtp_norms==2 && mtp_adds==1 && mtp_readouts==1 && mtp_mm_count==4 && !mtp_f32 && !mtp_selections);
+        assert(p->absorb.rows==4 && p->absorb.segments[0].rows==2 && p->absorb.segments[1].at==2);
+        assert(((int32_t*)p->absorb.b.tensors[LIE_QWB_IDS_HOST].data)[0]==11 && ((int32_t*)p->absorb.b.tensors[LIE_QWB_IDS_HOST].data)[3]==22);
+        assert(((int32_t*)p->absorb.b.tensors[LIE_QWB_LAST_HOST].data)[0]==1 && ((int32_t*)p->absorb.b.tensors[LIE_QWB_LAST_HOST].data)[1]==3);
+        assert(!p->positions[a] && !p->mtp_positions[a] && !p->positions[b] && !p->mtp_positions[b]);
+        int32_t *staged_ids=p->absorb.b.tensors[LIE_QWB_IDS_HOST].data,*staged_last=p->absorb.b.tensors[LIE_QWB_LAST_HOST].data;
+        assert(clone_count==3 && source_count==2 && position_count==2);
+        printf("{\"kind\":\"mtp-absorb-host\",\"kv_bits\":%u,\"mixed\":%u,\"tokens\":[%d,%d,%d,%d],\"last\":[%d,%d],\"sources\":[%u,%u],\"clones\":[%u,%u,%u],\"mtp_positions\":[%u,%u],\"events\":[",o.kv_bits,mixed,staged_ids[0],staged_ids[1],staged_ids[2],staged_ids[3],staged_last[0],staged_last[1],trace_sources[0],trace_sources[1],trace_clones[0],trace_clones[1],trace_clones[2],trace_positions[0],trace_positions[1]);
+        for(unsigned i=0;i<trace_count;++i) {printf("%s\"%s\"",i?",":"",trace[i]);}puts("]}");trace_on=0;
+        wait_gpu=1;advance(p,LIE_QCOL_READY);require(lie_cuda_qwen_collective_prompt_last(p,a,&last,&e),&e);
+        assert(last.bytes==(uint64_t)cfg.hidden*cfg.hc_streams*2 && last.data!=p->batch[1].b.tensors[LIE_QWB_STREAMS].data);
+        require(lie_cuda_qwen_collective_prompt_last(p,c,&last,&e),&e);uint32_t pos=99;require(lie_cuda_qwen_collective_mtp_position(p,a,&pos,&e),&e);assert(!pos);
+        require(lie_cuda_qwen_collective_accept(p,&e),&e);advance(p,LIE_QCOL_IDLE);
+        assert(p->positions[a]==2 && p->positions[b]==3 && p->positions[c]==1 && p->mtp_positions[a]==2 && p->mtp_positions[b]==2 && !p->mtp_positions[c]);
+        assert(p->slots->states[a].history[0]==10 && p->slots->states[a].history[1]==11 && p->slots->states[b].history[0]==21 && p->slots->states[b].history[1]==22 && p->slots->states[c].history[1]==30);
+        /* Continue the unfinished prompt: its last input has no next prompt
+         * token, so only two of this three-row piece enter the MTP cache. */
+        n=0;if(mixed)w[n++]=(lie_cuda_qwen_collective_window){live,0,1,1,di};w[n++]=(lie_cuda_qwen_collective_window){a,1,3,1,ai+2};
+        int32_t tail[]={13,14};lie_cuda_qwen_collective_absorb end={a,2,tail};watched_stage=NULL;mtp_active=NULL;absorb_owner=NULL;
+        require(lie_cuda_qwen_collective_begin_absorbing(p,w,n,NULL,0,&end,1,&e),&e);assert(!p->prompt_lasts[b].data && !p->prompt_lasts[c].data);
+        advance(p,LIE_QCOL_RUNNABLE);while(p->layer<cfg.layers)require(lie_cuda_qwen_collective_step(p,&e),&e);
+        absorb_owner=p;mtp_active=&p->absorb;mtp_norms=mtp_mm_count=0;watched_stage=p->absorb.b.staged_event;
+        advance(p,LIE_QCOL_READY);assert(p->mtp_positions[a]==2 && p->absorb_next[a]==4);
+        require(lie_cuda_qwen_collective_accept(p,&e),&e);advance(p,LIE_QCOL_IDLE);assert(p->positions[a]==5 && p->mtp_positions[a]==4);
+        assert(p->slots->states[a].history[0]==13 && p->slots->states[a].history[1]==14);
+        require(lie_cuda_qwen_collective_reset(p,a,&e),&e);assert(!p->mtp_positions[a] && !p->prompt_lasts[a].data);
+        watched_stage=NULL;mtp_active=NULL;absorb_owner=NULL;require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&memory);
+    }
+    /* Actual private staging protects its HOST loans without draining compute;
+     * exact in-place input slices skip copies, as original data_ptr equality. */
+    lie_cuda_memory *memory=NULL;lie_cuda_qwen_collective *p=NULL;
+    require(lie_cuda_memory_create(&mem,&memory,&e),&e);require(lie_cuda_qwen_collective_create((lie_cuda_qwen_weights *)(uintptr_t)1,memory,(lie_io *)(uintptr_t)1,(lie_qwen_ple_pipeline *)(uintptr_t)1,&o,&p,&e),&e);
+    uint64_t wide=(uint64_t)cfg.hidden*cfg.hc_streams*2;int32_t tokens[]={77,88};lie_qcol_batch *draft=&p->mtp;
+    lie_qcol_mtp_window windows[]={{0,1,tokens,lie_qcol_slice(draft->b.tensors[LIE_QWB_MTP_IN],0,wide)},{1,1,tokens+1,lie_qcol_slice(draft->b.tensors[LIE_QWB_MTP_IN],wide,wide)}};
+    watched_stage=draft->b.staged_event;stage_wait=1;stage_queries=stage_records=stage_copies=0;((int32_t*)draft->b.tensors[LIE_QWB_IDS_HOST].data)[0]=-99;uint32_t ready=9;unsigned pending=queued;
+    require(lie_qcol_mtp_stage(p,draft,windows,2,&ready,&e),&e);assert(!ready && !draft->rows && queued==pending && ((int32_t*)draft->b.tensors[LIE_QWB_IDS_HOST].data)[0]==-99);
+    require(lie_qcol_mtp_stage(p,draft,windows,2,&ready,&e),&e);assert(ready && draft->rows==2 && stage_copies==2 && stage_records==1 && queued>pending);
+    windows[0].streams.data=(char*)windows[0].streams.data+2;ready=9;unsigned queries=stage_queries;
+    assert(lie_qcol_mtp_stage(p,draft,windows,2,&ready,&e)==LIE_INVALID && ready==9 && stage_queries==queries);
+    watched_stage=NULL;require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&memory);
+    for(unsigned boundary=0;boundary<8;++boundary) {
+        moes=0;require(lie_cuda_memory_create(&mem,&memory,&e),&e);require(lie_cuda_qwen_collective_create((lie_cuda_qwen_weights *)(uintptr_t)1,memory,(lie_io *)(uintptr_t)1,(lie_qwen_ple_pipeline *)(uintptr_t)1,&o,&p,&e),&e);
+        uint32_t a=admit(p,3,8),b=admit(p,3,8);int32_t ids[]={10,11,12};lie_cuda_qwen_collective_window w[]={{a,1,3,1,ids},{b,1,3,1,ids}};lie_cuda_qwen_collective_absorb abs[]={{a,2,ids+1},{b,2,ids+1}};
+        require(lie_cuda_qwen_collective_begin_absorbing(p,w,2,NULL,0,abs,2,&e),&e);advance(p,LIE_QCOL_RUNNABLE);while(p->layer<cfg.layers)require(lie_cuda_qwen_collective_step(p,&e),&e);
+        absorb_owner=p;mtp_active=&p->absorb;mtp_norms=mtp_mm_count=0;watched_stage=p->absorb.b.staged_event;stage_copies=0;
+        fail_stage_query=boundary==0;fail_stage_copy=boundary==1?3:boundary==2?4:boundary==3?5:boundary==7?1:0;fail_stage_record=boundary==4;fail_model=boundary==5;fail_fill=boundary==6;
+        assert(lie_cuda_qwen_collective_step(p,&e)==LIE_BACKEND_FAILED && p->phase==LIE_QCOL_FAILED && !p->positions[a] && !p->mtp_positions[a] && !p->completion_ticket.owner);
+        assert(p->prompt_lasts[a].data);assert(lie_cuda_qwen_collective_step(p,&e)==LIE_BACKEND_FAILED);
+        fail_stage_query=fail_stage_copy=fail_stage_record=fail_model=fail_fill=0;watched_stage=NULL;absorb_owner=NULL;mtp_active=NULL;
+        require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&memory);
+    }
+    puts("Original MTP absorb integration: four BF16/KV8 standalone/mixed two-piece controls, staged retry/alias and eight failure retirements PASS (HOST ONLY)");
+}
 int main(int argc,char **argv) {
+    if(argc==2 && !strcmp(argv[1],"--absorb")) {model();mtp_absorb_controls();lie_qwen_ngram_destroy(&ngram);return 0;}
     if(argc==2 && !strcmp(argv[1],"--mtp")) {model();mtp_forward_controls();lie_qwen_ngram_destroy(&ngram);return 0;}
     assert(argc==1);
     model();lie_error e={0};lie_cuda_memory_options mem={1,sizeof(mem),{1,sizeof(lie_cache_pool_options),4096,256,UINT64_C(64)<<30},UINT64_MAX};lie_cuda_memory *m=NULL;require(lie_cuda_memory_create(&mem,&m,&e),&e);

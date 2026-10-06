@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original MTP stage/absorb connected to shared collective flow — 2026-10-06
+
+The additive absorbing begin entry selects actual main-forward -> saved
+residuals -> staged IDs/LAST/streams -> full no-logits MTP -> MTP fills -> prompt
+commits before existing completion. Mixed decode commits follow checked
+acceptance. Nonblocking staging-event queries repeat neither finish nor clones
+and add no worker/full drain. Immutable prompt tokens preserve PLE history.
+Accepted MTP positions publish only after retired commit; failures retain loans.
+
+Debug3 and ASan/UBSan/LeakSanitizer3 pass. Four BF16/KV8 standalone/mixed
+two-piece traces match unchanged original AST stage/absorb over inert metadata.
+Alias skips, waits, histories, saved residuals, publication/reset and eight
+failure retirements are covered. Client object recompiles. Two initial fixture
+assertion failures/exits8 retain sources/binaries. No SDK/GPU/model/rate follows.
+Bench still uses AR; warm/cut, prefix/resume, chains/sampling, pressure and
+integrated CUDA State/logit/performance remain open.
+[Current contract and source-bound receipt](CUDA-MTP-ABSORB.md).
+
 ## Complete original MTP compute composed in shared C17 core — 2026-10-06
 
 The private core computation now follows the full original MTP input -> HC/

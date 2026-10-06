@@ -9,9 +9,10 @@ shared MoE, final writeback/readout and the selected vocabulary projection.
 The default reduced head/map use the separately qualified loading owner.
 
 This is a private core entry, not a new HTTP/client MTP capability. Production
-collective request selection still invokes AR. Original staging-event ownership,
-synthetic warmup/partial cut, absorption, chained drafts and sampling/acceptance
-must select this computation at their original frontiers before integrated MTP
+benchmark request selection still invokes AR. An additive core entry now selects
+[original staged prompt absorption](CUDA-MTP-ABSORB.md). Synthetic warmup/partial
+cut, chained drafts and sampling/acceptance must select this computation at
+their original frontiers before integrated MTP
 or whole algorithm parity can be claimed. No new GPU measurement follows from
 the HOST controls below.
 
@@ -73,7 +74,7 @@ checked close. These are HOST ownership/geometry checks, not CPU model forward.
 [Exact source, binaries, commands and scope](benchmarks/2026-10-06/mtp-forward/verification.json).
 
 CUDA SDK compilation, equal-input arithmetic/intermediate State/logits and GPU
-fault cases remain open for this source. Original staged absorption/warmup/cut,
+fault cases remain open for this source. Original warmup/cut,
 chained draft sampling/acceptance, prefix and pressure integration, nondefault
 vocabulary branches and matched repeated performance remain open. Existing
 C1/C2 GPU results retain their preceding source identities.

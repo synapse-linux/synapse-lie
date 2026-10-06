@@ -379,12 +379,19 @@ lie_status lie_qcol_mtp_compute(lie_cuda_qwen_collective *p,lie_qcol_batch *b,ui
     if(r!=LIE_OK && submitted)p->phase=LIE_QCOL_FAILED;
     return r;
 }
-lie_status lie_qcol_commit(lie_cuda_qwen_collective *p,lie_error *e) {
-    for(unsigned role=0;role<2;++role) {lie_qcol_batch *b=p->batch+role;
+static lie_status commit_role(lie_cuda_qwen_collective *p,unsigned role,lie_error *e) {
+    lie_qcol_batch *b=p->batch+role;
         for(uint32_t i=0;i<b->count;++i) {lie_qcol_segment s=b->segments[i];
             if(p->c->ple_count) {uint32_t wide=p->c->hidden*p->c->hc_streams;
                 TRY(shift_one(p,b,s.slot,p->view.layout->state.linear_layers,sub(tensor(b,LIE_QWB_PLE_NROW),(uint64_t)s.at*wide*2,(uint64_t)s.rows*wide*2),s.rows,wide,(p->c->ple_kernel-1)*p->c->ngram_size,wide,e));}
             TRY(lie_qcol_fill(p->view.states[s.slot].pos,p->positions[s.slot]+s.rows,4,p->stream,e));
         }
-    }return LIE_OK;
+    return LIE_OK;
+}
+lie_status lie_qcol_commit_prompt(lie_cuda_qwen_collective *p,lie_error *e) {
+    if(p->prompt_committed)return LIE_INVALID;
+    TRY(commit_role(p,1,e));p->prompt_committed=1;return LIE_OK;
+}
+lie_status lie_qcol_commit(lie_cuda_qwen_collective *p,lie_error *e) {
+    TRY(commit_role(p,0,e));return p->prompt_committed?LIE_OK:commit_role(p,1,e);
 }

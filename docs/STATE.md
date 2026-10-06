@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+Staged prompt absorption queues independent MTP fills and prompt commits
+before completion, preserving main residual clones and immutable PLE history.
+Accepted HOST positions publish at retired commit; failures publish neither
+frontier. Reset retires saved rows/clears both positions. Kept snapshots,
+resume-tail absorption and draft rollback remain open. [Contract](CUDA-MTP-ABSORB.md).
+
 Private MTP compute borrows separate head caches/device positions and does not
 advance main or MTP host frontiers. Caller selection must preserve original
 absorb/draft/cut transitions. Cache growth retains the recorded MTP extent;

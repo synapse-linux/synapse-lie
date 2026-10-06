@@ -1,5 +1,11 @@
 # Provenance and dependency boundaries
 
+C17 stage/prompt absorption translates frozen TensorFold
+17c73e189f5e6a5304cda7ea37f086f9c49b4788 `mtp_stage`/`MultiDecoder._absorb`.
+Numerical modules/MIT notices remain intact. AST HOST control executes unchanged
+methods over inert metadata and compares actual C order, adding no production
+Python dependency or CPU forward. [Scope](../docs/CUDA-MTP-ABSORB.md).
+
 Private C17 collective MTP composition translates mtp.py/forward.py at frozen
 TensorFold17c73e189f5e6a5304cda7ea37f086f9c49b4788. Existing attributed CUDA
 operators/notices remain unchanged; no production Python runtime or CPU forward

@@ -28,6 +28,11 @@ typedef struct {
     uint32_t io_active,staged;
     uint32_t mtp;
 } lie_qcol_batch;
+typedef struct {
+    uint32_t slot,rows;
+    const int32_t *tokens;
+    lie_cuda_span streams;
+} lie_qcol_mtp_window;
 struct lie_cuda_qwen_collective {
     pthread_t owner;int device;
     lie_cuda_qwen_collective_phase phase;
@@ -56,6 +61,11 @@ struct lie_cuda_qwen_collective {
     uint64_t *ngram_ids;
     lie_qcol_batch batch[2];
     lie_qcol_batch mtp;
+    lie_qcol_batch absorb;
+    int32_t *absorb_tokens,*prompt_tokens;
+    uint32_t absorb_source[LIE_QCOL_SLOTS],absorb_next[LIE_QCOL_SLOTS];
+    lie_cuda_span prompt_lasts[LIE_QCOL_SLOTS];
+    uint32_t finished,absorb_saved,absorb_staged,absorb_complete,prompt_committed;
     uint32_t layer,linear,embedded,head_rows[2],commit_queued;
     uint64_t rounds,mixed_layers,moe_launches;
     lie_pending_rows_ticket ticket;
@@ -87,6 +97,7 @@ lie_status lie_qcol_embed(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_layer(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_finish(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_commit(lie_cuda_qwen_collective *,lie_error *);
+lie_status lie_qcol_commit_prompt(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_tables(lie_cuda_qwen_collective *,lie_error *);
 /* Original mtp_compute on already staged IDs/streams/LAST and held flags.
  * No allocation, wait, sampling or mtp_len update. Caller owns staging/table
@@ -95,6 +106,10 @@ lie_status lie_qcol_tables(lie_cuda_qwen_collective *,lie_error *);
  * through checked completion/drain; do not repack in-flight HOST tables. */
 lie_status lie_qcol_mtp_tables(lie_cuda_qwen_collective *,lie_qcol_batch *,lie_error *);
 lie_status lie_qcol_mtp_compute(lie_cuda_qwen_collective *,lie_qcol_batch *,uint32_t last_only,uint32_t logits,lie_error *);
+lie_status lie_qcol_mtp_stage(lie_cuda_qwen_collective *,lie_qcol_batch *,const lie_qcol_mtp_window *,uint32_t,uint32_t *,lie_error *);
+lie_status lie_qcol_absorb_validate(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_window *,uint32_t,const lie_cuda_qwen_collective_absorb *,uint32_t,lie_error *);
+lie_status lie_qcol_absorb_begin(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_window *,uint32_t,const lie_cuda_qwen_collective_absorb *,uint32_t,lie_error *);
+lie_status lie_qcol_absorb_finish(lie_cuda_qwen_collective *,uint32_t *,lie_error *);
 lie_status lie_qcol_allocate(lie_cuda_qwen_collective *,uint64_t,lie_cuda_span *,lie_error *);
 lie_status lie_qcol_retire(lie_cuda_qwen_collective *,lie_cuda_span *,lie_error *);
 lie_status lie_qcol_owner(lie_cuda_qwen_collective *,uint32_t,lie_error *);

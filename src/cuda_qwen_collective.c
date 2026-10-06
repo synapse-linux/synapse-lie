@@ -33,9 +33,11 @@ lie_status lie_cuda_qwen_collective_plan(const lie_qwen_model_weights *host,cons
     uint64_t prep=lie_cuda_hc_upmix_scratch_bytes();if(lie_cuda_hc_write_norm_scratch_bytes()>prep)prep=lie_cuda_hc_write_norm_scratch_bytes();
     if(z.temporary_bytes<prep)z.temporary_bytes=prep;
     z.device_bytes=z.slots.admitted_device_bytes+control+tables+z.temporary_bytes;
+    if(z.slots.state.has_mtp)z.device_bytes+=(uint64_t)o->slots*c->hidden*c->hc_streams*2;
     z.pinned_bytes=z.slots.pinned_bytes+128+tables;
     uint64_t policy;TRY(lie_qcol_policy_plan(o->slots,o->depth,&policy,e));
     z.metadata_bytes=z.slots.metadata_bytes+sizeof(lie_cuda_qwen_collective)+(uint64_t)z.slots.buffers.roles[LIE_QWB_PREFILL].options.rows*c->ngram_heads*2*8+lie_cuda_completion_storage()+lie_wake_storage()+policy;
+    if(z.slots.state.has_mtp)z.metadata_bytes+=(uint64_t)o->prefill_rows*2*4;
     if(z.device_bytes<z.slots.admitted_device_bytes || z.device_bytes>o->device_budget_bytes || z.pinned_bytes>o->pinned_budget_bytes || z.metadata_bytes>o->metadata_budget_bytes)
         return fail(e,LIE_RESOURCE_LIMIT,"Original collective exceeds its admitted budgets");
     *out=z;return LIE_OK;
@@ -93,6 +95,7 @@ lie_status lie_cuda_qwen_collective_create_with_memory(lie_cuda_qwen_weights *we
     if(sizes.slots.state.has_mtp)for(unsigned f=0;f<LIE_QCOL_FLAGS;++f) {uint64_t n=flag_bytes(p->mtp.b.layout);p->mtp.flags[f]=lie_qcol_slice(p->controls,at,n);at+=n;}
     bytes=128+table_bytes(&sizes.slots)+mtp_table_bytes(&sizes.slots);void *v=NULL;cudaError_t ce=cudaMallocHost(&v,(size_t)bytes);p->pinned=(lie_cuda_span){v,v?bytes:0};TRY(result(ce,e));
     p->ngram_ids=calloc((size_t)max_rows*p->c->ngram_heads*2,sizeof(uint64_t));if(!p->ngram_ids)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate collective n-gram indices");
+    if(sizes.slots.state.has_mtp) {p->absorb_tokens=calloc((size_t)o->prefill_rows*2,sizeof(int32_t));if(!p->absorb_tokens)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate immutable prompt MTP metadata");p->prompt_tokens=p->absorb_tokens+o->prefill_rows;}
     lie_wake_options wake={10,SIZE_MAX};TRY(lie_cuda_completion_create(p->stream,&wake,&p->completion,e));
     for(uint32_t i=0;i<o->slots;++i) {
         p->capacities[i]=sizes.slots.state.initial_capacity;TRY(lie_pending_rows_add(p->view.gdn.core,i+1,e));
@@ -182,7 +185,7 @@ static lie_status gather(lie_cuda_qwen_collective *p,lie_qcol_batch *b,lie_error
     b->io_active=1;return LIE_OK;
 }
 static lie_status prefetch(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_window *,uint32_t,uint32_t *,lie_error *);
-static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,const lie_cuda_qwen_collective_window *future,uint32_t future_count,uint32_t with_prefetch,lie_error *e) {
+static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,const lie_cuda_qwen_collective_window *future,uint32_t future_count,uint32_t with_prefetch,const lie_cuda_qwen_collective_absorb *absorb,uint32_t absorb_count,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));if(p->phase!=LIE_QCOL_IDLE || !windows || !count || count>p->options.slots)return fail(e,LIE_INVALID,"Collective cannot begin these windows");
     if(future_count>p->options.slots || (future_count && !future))return fail(e,LIE_INVALID,"Invalid collective forecast windows");
     uint32_t used=0,rows[2]={0},ends=0,forecast_count=0;
@@ -200,6 +203,7 @@ static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collecti
         for(uint32_t j=0;j<w->rows;++j)if(w->tokens[j]<0 || (uint32_t)w->tokens[j]>=p->c->vocab)return fail(e,LIE_INVALID,"Collective token is outside vocabulary");
     }
     if(rows[1]>p->options.prefill_rows || rows[0]>p->view.layout->gdn.core.max_rows || ends>16)return fail(e,LIE_RESOURCE_LIMIT,"Collective row capacity exceeded");
+    TRY(lie_qcol_absorb_validate(p,windows,count,absorb,absorb_count,e));
     if(ends>UINT64_MAX-p->next_join_id)return fail(e,LIE_RESOURCE_LIMIT,"Collective join order exhausted");
     for(uint32_t i=0;i<p->options.slots;++i)if(p->pending_kept[i] && !(used&(1u<<i)))return fail(e,LIE_RESOURCE_LIMIT,"Every pending stream must join the collective");
     if(with_prefetch && future_count!=forecast_count)return fail(e,LIE_INVALID,"Every selected unfinished prompt requires its forecast");
@@ -222,6 +226,7 @@ static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collecti
         } else p->passed[i]=0;
     }
     for(unsigned r=0;r<2;++r) {lie_qcol_batch *b=p->batch+r;b->rows=b->count=b->ends_count=b->pending_active=b->staged=0;b->pending=(lie_cuda_hc_writeback_args){0};}
+    TRY(lie_qcol_absorb_begin(p,windows,count,absorb,absorb_count,e));
     p->layer=p->linear=p->embedded=p->head_rows[0]=p->head_rows[1]=p->commit_queued=0;
     for(uint32_t i=0;i<count;++i) {const lie_cuda_qwen_collective_window *w=windows+i;lie_qcol_batch *b=p->batch+w->prefill;
         b->segments[b->count++]=(lie_qcol_segment){w->slot,b->rows,w->rows,w->logits};
@@ -235,10 +240,13 @@ static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collecti
     TRY(lie_qcol_tables(p,e));p->phase=LIE_QCOL_IO;return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,lie_error *e) {
-    return begin(p,windows,count,NULL,0,0,e);
+    return begin(p,windows,count,NULL,0,0,NULL,0,e);
 }
 lie_status lie_cuda_qwen_collective_begin_prefetched(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,const lie_cuda_qwen_collective_window *future,uint32_t future_count,lie_error *e) {
-    return begin(p,windows,count,future,future_count,1,e);
+    return begin(p,windows,count,future,future_count,1,NULL,0,e);
+}
+lie_status lie_cuda_qwen_collective_begin_absorbing(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,const lie_cuda_qwen_collective_window *future,uint32_t future_count,const lie_cuda_qwen_collective_absorb *absorb,uint32_t absorb_count,lie_error *e) {
+    return begin(p,windows,count,future,future_count,future_count!=0,absorb,absorb_count,e);
 }
 static lie_status prefetch(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,uint32_t *accepted,lie_error *e) {
     *accepted=0;if(!p->c->ple_count)return LIE_OK;
@@ -282,7 +290,7 @@ static lie_status arm(lie_cuda_qwen_collective *p,lie_error *e) {
 }
 static lie_status finish_commit(lie_cuda_qwen_collective *p,lie_error *e) {
     for(unsigned r=0;r<2;++r) {lie_qcol_batch *b=p->batch+r;for(uint32_t i=0;i<b->count;++i) {lie_qcol_segment s=b->segments[i];
-        if(p->c->ple_count) {int64_t *history=p->slots->states[s.slot].history;uint32_t n=p->view.layout->state.history_rows;const int32_t *ids=(int32_t *)b->b.tensors[LIE_QWB_IDS_HOST].data+s.at;
+        if(p->c->ple_count) {int64_t *history=p->slots->states[s.slot].history;uint32_t n=p->view.layout->state.history_rows;const int32_t *ids=r && p->absorb.count?p->prompt_tokens+s.at:(int32_t *)b->b.tensors[LIE_QWB_IDS_HOST].data+s.at;
             for(uint32_t j=0;j<n;++j) {int64_t at=(int64_t)s.rows-n+j;history[j]=at>=0?ids[at]:history[n+at];}}
         p->positions[s.slot]+=s.rows;p->pending_kept[s.slot]=r?0:s.rows;
         if(r && p->positions[s.slot]==p->prompt_rows[s.slot]) {
@@ -291,6 +299,7 @@ static lie_status finish_commit(lie_cuda_qwen_collective *p,lie_error *e) {
             TRY(lie_cache_policy_set_slot(p->policy,s.slot,&request,e));
         }
     }}
+    if(p->absorb_complete)for(uint32_t i=0;i<p->absorb.count;++i) {uint32_t slot=p->absorb.segments[i].slot;p->mtp_positions[slot]=p->absorb_next[slot];}
     TRY(lie_qcol_retire(p,&p->attn_ints,e));TRY(lie_qcol_retire(p,&p->attn_ptrs,e));TRY(lie_qcol_retire(p,&p->attn_caps,e));
     p->cycle_active=0;p->phase=LIE_QCOL_IDLE;++p->rounds;return LIE_OK;
 }
@@ -299,7 +308,10 @@ static lie_status step(lie_cuda_qwen_collective *p,lie_error *e) {
     if(p->phase==LIE_QCOL_RUNNABLE) {
         if(!p->embedded) {TRY(lie_qcol_embed(p,e));p->embedded=1;return LIE_OK;}
         if(p->layer<p->c->layers)return lie_qcol_layer(p,e);
-        TRY(lie_qcol_finish(p,e));if(p->cycle_active)TRY(lie_cuda_gdn_cycle_seal(p->view.gdn.cycle,p->ticket,final_status(p),LIE_PENDING_EXECUTED,e));
+        if(!p->finished) {TRY(lie_qcol_finish(p,e));p->finished=1;}
+        uint32_t absorbed;TRY(lie_qcol_absorb_finish(p,&absorbed,e));if(!absorbed)return LIE_OK;
+        if(p->absorb.count && !p->prompt_committed)TRY(lie_qcol_commit_prompt(p,e));
+        if(p->cycle_active)TRY(lie_cuda_gdn_cycle_seal(p->view.gdn.cycle,p->ticket,final_status(p),LIE_PENDING_EXECUTED,e));
         TRY(arm(p,e));p->phase=LIE_QCOL_DEVICE;return LIE_OK;
     }
     if(p->phase==LIE_QCOL_DEVICE || p->phase==LIE_QCOL_COMMIT) {
@@ -343,6 +355,7 @@ lie_status lie_qcol_state_reset(lie_cuda_qwen_collective *p,uint32_t slot,lie_er
     lie_cuda_qwen_slot_view *v=p->slots->views+slot;lie_cuda_span zero[]={v->pos,v->rope_delta,v->conv,v->rec,v->ple_tail,v->mtp_pos};
     for(unsigned j=0;j<6;++j)if(zero[j].bytes)TRY(result(cudaMemsetAsync(zero[j].data,0,(size_t)zero[j].bytes,p->stream),e));
     memset(p->slots->states[slot].cur,0,sizeof(p->slots->states[slot].cur));for(uint32_t j=0;j<p->view.layout->state.history_rows;++j)p->slots->states[slot].history[j]=p->c->ple_eos;
+    TRY(lie_qcol_retire(p,p->prompt_lasts+slot,e));
     p->positions[slot]=p->pending_kept[slot]=p->mtp_positions[slot]=0;
     return LIE_OK;
 }
@@ -373,6 +386,7 @@ lie_status lie_cuda_qwen_collective_close(lie_cuda_qwen_collective **out,lie_err
         else if(s.phase!=LIE_PENDING_IDLE)TRY(lie_cuda_gdn_cycle_abort(p->view.gdn.cycle,p->ticket,e));
         p->cycle_active=0;}
     for(unsigned j=0;j<6;++j)TRY(lie_qcol_retire(p,p->temporary+j,e));
+    for(uint32_t j=0;j<p->options.slots;++j)TRY(lie_qcol_retire(p,p->prompt_lasts+j,e));
     TRY(lie_qcol_retire(p,&p->attn_ints,e));TRY(lie_qcol_retire(p,&p->attn_ptrs,e));TRY(lie_qcol_retire(p,&p->attn_caps,e));TRY(lie_qcol_retire(p,&p->controls,e));
     TRY(lie_qcol_retire(p,&p->mtp_ints,e));TRY(lie_qcol_retire(p,&p->mtp_ptrs,e));TRY(lie_qcol_retire(p,&p->mtp_caps,e));
     if(p->pinned.data) {TRY(result(cudaFreeHost(p->pinned.data),e));p->pinned=(lie_cuda_span){0};}
@@ -380,7 +394,7 @@ lie_status lie_cuda_qwen_collective_close(lie_cuda_qwen_collective **out,lie_err
     if(p->pipeline_pinned) {TRY(lie_qwen_ple_pipeline_unpin(p->pipeline,e));p->pipeline_pinned=0;}
     if(p->weights_pinned) {TRY(lie_cuda_qwen_weights_unpin(p->weights,e));p->weights_pinned=0;}
     if(p->memory_pinned) {TRY(lie_cuda_memory_unpin(p->memory,e));p->memory_pinned=0;}
-    free(p->ngram_ids);free(p);*out=NULL;return LIE_OK;
+    free(p->ngram_ids);free(p->absorb_tokens);free(p);*out=NULL;return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_cancel(lie_cuda_qwen_collective *p,lie_error *e) {
     TRY(lie_qcol_owner(p,1,e));p->phase=LIE_QCOL_FAILED;return LIE_OK;

@@ -1,11 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Additive collective absorb/begin and residual/accepted-MTP-position getters
+preserve public options/status layouts. Begin owns token metadata. Saved
+same-queue loans require retirement before next begin/reset/room/close. Plans
+include clones/immutable arrays; changed header consumers must rebuild. This is
+prompt absorption, not chained-draft executor capability. [Contract](CUDA-MTP-ABSORB.md).
+
 Private collective MTP compute/table helpers change no public options/status
 layout and advertise no executor MTP capability. Rebuild the changed core;
 its plan includes dedicated flags/pinned/table metadata. Compute borrows held
 weights/buffers on the same queue; partial submission failure poisons its owner.
-Original request/staging/acceptance selection remains open.
+Chained draft request/acceptance selection remains open.
 [HOST-qualified composition, GPU pending](CUDA-MTP-FORWARD.md).
 
 Additive default-draft catalogue/view and pinned device-loan APIs leave existing

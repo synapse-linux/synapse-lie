@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Selected absorption adds one actual MTP MoE submission, without draft token/
+throughput publication. Plans include maximum residual clones and immutable
+prompt/next metadata. Stage polling adds no full drain/completion event. HOST
+order/sanitizer controls are not numerical or PP/TG evidence. [Scope](CUDA-MTP-ABSORB.md).
+
 Private MTP computation increments actual MoE submission count but publishes
 no accepted draft tokens, latency or throughput. Collective resource plans now
 include dedicated draft flags/pinned tables and metadata. Twelve HOST wiring

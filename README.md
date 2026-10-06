@@ -1,10 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The shared C17 collective core now selects original prompt MTP staging and
+absorption through an additive core entry before the existing completion and
+commit frontier. Saved main residuals and original n-gram history survive reuse;
+four HOST traces match unchanged original stage/absorb methods. Three focused
+controls pass Debug and sanitizers. Bench requests still select AR; warmup/cut,
+chained drafts and CUDA numerical qualification remain open.
+[Staged absorption and exact scope](docs/CUDA-MTP-ABSORB.md).
+
 The shared C17 core now composes the complete original MTP compute path,
 including independent attention/cache, draft F32 expert slots, final mixer
 and last/all/skipped head branches. Focused AR/MTP HOST controls pass Debug
-and sanitizers. Original staging/warm/cut and request selection are not yet
+and sanitizers. Original warm/cut and chained draft selection are not yet
 connected; CUDA arithmetic and whole-path acceptance remain open.
 [Compute composition and scope](docs/CUDA-MTP-FORWARD.md).
 

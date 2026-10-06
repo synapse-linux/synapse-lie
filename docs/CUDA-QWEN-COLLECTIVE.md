@@ -1,10 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Shared collective Qwen executor
 
+An additive core entry selects original staged prompt MTP absorption before
+existing completion/commit, preserving residuals/PLE history and separate MTP
+positions. Debug3/sanitizer3 and four unchanged-original HOST order controls
+pass. Bench remains AR; warm/cut/chains and CUDA acceptance remain open.
+[Current staging/absorption scope](CUDA-MTP-ABSORB.md).
+
 The core now privately composes full original MTP compute over staged inputs,
 with independent head cache/table loans and F32 draft-MoE slots. AR/MTP HOST
 owner/wiring controls pass Debug and sanitizers. Production request selection
-is still AR; original staging/warm/cut and CUDA qualification remain open.
+is still AR; original warm/cut/chains and CUDA qualification remain open.
 [Current MTP composition](CUDA-MTP-FORWARD.md).
 
 The `lie/cuda_qwen_collective.h` options ABI2 connects the original shared

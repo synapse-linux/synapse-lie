@@ -23,6 +23,10 @@ typedef struct {
     uint32_t slot,prefill,rows,logits;
     const int32_t *tokens;
 } lie_cuda_qwen_collective_window;
+typedef struct {
+    uint32_t slot,rows;
+    const int32_t *next_tokens;
+} lie_cuda_qwen_collective_absorb;
 typedef enum {
     LIE_QCOL_IDLE,LIE_QCOL_IO,LIE_QCOL_RUNNABLE,LIE_QCOL_DEVICE,
     LIE_QCOL_READY,LIE_QCOL_COMMIT,LIE_QCOL_FAILED
@@ -104,6 +108,23 @@ lie_status lie_cuda_qwen_collective_begin(lie_cuda_qwen_collective *,const lie_c
  * during this call; no retained future token loan. Bounded cache refusal is
  * harmless. Geometry refusal before submission preserves the idle owner. */
 lie_status lie_cuda_qwen_collective_begin_prefetched(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_window *,uint32_t,const lie_cuda_qwen_collective_window *,uint32_t,lie_error *);
+/* Original prompt MTP absorb, selected explicitly by the shared controller.
+ * Each absorb follows a selected prompt in the same order, with its shifted
+ * next-token IDs: all piece rows when unfinished (including one lookahead),
+ * or piece rows-1 at prompt end. One-row endings need no absorb. Tokens are
+ * copied before return. Optional forecasts follow begin_prefetched's rule.
+ * Saves main last streams, stages and runs MTP without logits before the
+ * existing candidate completion/commit; accepted MTP positions publish only
+ * after checked commit. This is not chained drafting or prefix restoration. */
+lie_status lie_cuda_qwen_collective_begin_absorbing(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_window *,uint32_t,const lie_cuda_qwen_collective_window *,uint32_t,const lie_cuda_qwen_collective_absorb *,uint32_t,lie_error *);
+/* Saved prompt residual row, only for the current absorbing round, at READY
+ * or committed IDLE. The same-queue loan expires at next begin/reset/room/close;
+ * caller must retire its consumers before those operations. Refusal leaves
+ * the output unchanged. No device readback or new completion is added. */
+lie_status lie_cuda_qwen_collective_prompt_last(lie_cuda_qwen_collective *,uint32_t,lie_cuda_span *,lie_error *);
+/* Accepted independent MTP frontier; candidates and failed work do not
+ * publish this value. Refusal leaves the output unchanged. */
+lie_status lie_cuda_qwen_collective_mtp_position(lie_cuda_qwen_collective *,uint32_t,uint32_t *,lie_error *);
 /* IDLE or IO/RUNNABLE: original read-ahead metadata for selected unfinished prompt
  * segments only. Read-only, no I/O submission or scheduling credit consumed.
  * The client attaches source token IDs before calling prefetch. */
