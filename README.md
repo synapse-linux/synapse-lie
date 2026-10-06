@@ -6,6 +6,12 @@ now compile on the ARM64/SM121 SDK:4 CUDA and21 C17 objects,14 archives. This
 is device-free compilation; GPU arithmetic and main/whole-engine integration
 remain open. [Current SDK scope](docs/CUDA-SAMPLING-SDK.md).
 
+A standalone C17 original/native numerical checker also compiles/links using
+the preserved CUDA archives. Its88 GPU checks are prepared, unrun. Remaining
+functional implementation precedes new GPU/evaluation campaigns; main sampling,
+warm/cut, prefix and pressure integration remain open.
+[Completion boundary](docs/ALGORITHM-PARITY.md#current-completion-boundary).
+
 Original BF16 argmax, F64 maximum and I64 sum now have shared C17 planning and
 submission. Numerical source preserves the complete original ReduceOp, also
 selected by F32 reductions. Debug12/sanitizer12 and2060 typed/960 F32 original

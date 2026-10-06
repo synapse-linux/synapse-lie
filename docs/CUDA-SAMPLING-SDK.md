@@ -49,6 +49,23 @@ absent and stopped reference/configuration preserved. R5 closure is observed at
 
 ## Remaining acceptance
 
+The standalone C17 numerical checker now compiles and links against all14
+read-only, hash-verified R5 archives without recompiling CUDA. Its source is
+`tools/cuda-sampling-check.c`; fixture I/O, admission allocation and draining
+belong to this qualification executable, not the engine. Both invalid-CLI
+commands return2 before CUDA admission. The paired original Torch driver,
+`tools/cuda-sampling-qualify.py`, prepares88 equal-byte checks over six families,
+including six guarded-output cases. These GPU cases have **not run**. The
+device-free checker SDK arm exits0; independent closure at
+2026-10-06T23:38:11.237649Z observes the supervisor and every recorded child
+absent, own container removed, original lease unchanged/free and no GPU clients.
+[Checker source/binary/closure receipt](benchmarks/2026-10-07/sampling-checker/verification.json).
+
+Owner sequencing relayed by the main thread defers GPU/evaluation campaigns
+until the remaining functional implementation is complete. The planned numeric
+window was not admitted or launched. This checker adds no algorithm, State,
+model or performance acceptance and changes no production numerical body/ABI.
+
 Original pinned-generation flags describe source extraction only; the separate
 SDK receipt now proves component compilation. HOST12/sanitizer12 and geometry
 comparisons retain their prior source scopes. No additional HOST repetitions

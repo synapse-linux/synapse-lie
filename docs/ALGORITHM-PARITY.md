@@ -132,6 +132,12 @@ preserved. The historical checkpoints follow.
 
 ## Current completion boundary
 
+Finish the remaining functional implementation before new GPU/evaluation
+campaigns, following owner sequencing relayed by the main thread. The standalone
+C17 checker now links the preserved numerical archives; its88 original/native
+GPU cases are prepared but unrun. This does not reduce the functional groups
+below or grant algorithm/performance acceptance. [Exact checker scope](CUDA-SAMPLING-SDK.md#remaining-acceptance).
+
 The running C17 AR path now includes shared model/State/GDN resources,
 collective decode, segmented prefill and joined MoE, original admission/reset,
 prompt priority/starvation/share and selected-prompt PLE read-ahead. C1/C2

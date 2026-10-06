@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Sampling numerical checker SDK and implementation-first sequencing — 2026-10-07
+
+The standalone C17 checker compiles/links at exit0 against the preserved14 R5
+numerical archives, all hash-verified/read-only. CUDA is not recompiled and no
+GPU/model arithmetic runs. Invalid CLI commands return2 before admission. The
+paired installed-original Torch driver prepares88 equal-byte cases over six
+families, including six output-guard cases; none has run. Source capsule
+a1e57d1686bffe51, actual ARM64 object/binary/commands and closure are preserved.
+Supervisor1744694 and every recorded child are independently absent; container
+f3c1bfa9 removed, original66306/35395086 lease free and no GPU clients observed
+at2026-10-06T23:38:11.237649Z. Reference stays stopped/configuration preserved.
+
+Following owner sequencing relayed by root, no new GPU/evaluation campaign is
+admitted until remaining functional implementation is complete. Main producer/
+request/warm/cut/prefix/pressure and whole algorithm/performance gates remain
+open. No production ABI or numerical body changes. [SDK/checker receipt](CUDA-SAMPLING-SDK.md#remaining-acceptance).
+
 ## Current original sampling numerical SDK compiled — 2026-10-07
 
 Dedicated .158 R5 compiles4 CUDA/21 C17 objects into14 archives at exit0,

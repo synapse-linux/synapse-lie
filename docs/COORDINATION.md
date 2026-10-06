@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Standalone sampling checker .158 SDK closure; GPU campaign deferred — 2026-10-07
+
+One separately admitted device-free C17 compile/link arm reuses the preserved
+R5 CUDA archives read-only after verifying all14 hashes and the current source
+manifest against R5. Exit0; no numerical CUDA recompilation or GPU/model forward.
+Independent closure at2026-10-06T23:38:11.237649Z observes supervisor1744694 and
+every recorded child absent, own containerf3c1bfa9 removed, original
+lease66306/35395086 unchanged/free and no GPU clients. Stopped original reference
+configuration is preserved. Actual commands, ARM64 artifacts and closure are
+retained. [Source-bound receipt](benchmarks/2026-10-07/sampling-checker/verification.json).
+
+The main thread relays owner sequencing: complete remaining functional
+implementation before additional GPU/evaluation campaigns. The planned .158
+numeric campaign is therefore not admitted or launched. No own remote job,
+lease, client, build, window, waiter, reservation or live handle remains on
+.158/.161/.157/TB. No foreign actions or standing future admission are implied.
+
 ## Original sampling numerical SDK .158 closure — 2026-10-07
 
 Five independently admitted device-free CUDA compiler jobs use the existing
