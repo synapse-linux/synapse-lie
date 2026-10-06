@@ -1,5 +1,18 @@
 # DS4 / synapse-lie coordination
 
+## Separate DeltaNet loans local HOST closure — 2026-10-06
+
+Ten focused CTests pass in three configurations, thirty executions including
+ASan/UBSan/LSan. Local handles 70006/10238 are collected 0 with frozen unchanged
+source and actual command exits. No own remote job/client/CPU/GPU/build/lease/
+waiter/reservation or remote handle on .158/.157/.161; no standing reservation.
+Fresh own non-use was communicated directly to the main coordinator. Its
+reported .161 r28/r49 jobs are separate ownership, unobserved and unadopted here.
+Root/MTP/vision/DS4/TB source/evidence/services/models/caches remain untouched.
+Shared model/Y-factory, SDK/model/full algorithm/PP-TG gates remain open. Future
+.158 work needs fresh original lease/global/peer/thermal admission.
+[Scope](GDN-FIELDS.md), [HOST receipt](benchmarks/2026-10-06/read-ahead/gdn-fields-host-qualified.json).
+
 ## Original Buffers/group local HOST closure — 2026-10-06
 
 The dgx-spark additive C17 complete window/group constructor passes 26 actual

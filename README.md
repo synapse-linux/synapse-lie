@@ -1,5 +1,11 @@
 # synapse-lie — Local Inference Engine
 
+DeltaNet cycles can now borrow separate original scratch/model-window tensors,
+preserving replay, convolution acceptance and both completion frontiers. Thirty
+focused HOST CTests pass including ASan/UBSan/LeakSanitizer. The actual shared
+model caller, original transient-Y factory and fresh GPU/full-algorithm/PP-TG
+qualification remain open. [Current DeltaNet loan boundary](docs/GDN-FIELDS.md).
+
 Complete original window resources now have an additive C17 owner: all 80
 tensor slots, separate native allocations/pinned HOST loans, and the original
 decode/draft/prefill group. Five-slot/depth-six geometry keeps 35/35/2083 rows,

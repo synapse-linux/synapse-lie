@@ -1,5 +1,28 @@
 # Isolated OpenAI reactive API increment
 
+## Separate shared DeltaNet loans; HOST-qualified — 2026-10-06
+
+Additive C17 field planning/creation borrows separate Q/K/V/G/beta, all projection
+planes, Y/OUT/XS and sealed DEVICE metadata. The arena constructor uses the same
+cycle implementation. Complete-span admission and later state/weight/control/
+HOST-output exclusions include unused backing suffixes. Canonical layers keep
+original capacity strides and independent scratch/recurrent bank selection;
+front/tree/back, replay and both completion/acceptance frontiers are preserved.
+No numerical allocation, new stream, inference worker or layer-time wait.
+
+Ten focused CTests pass in Debug/Release/ASan/UBSan/LSan, thirty executions.
+Both constructors exercise reordered cohorts, pending replay, irrevocable
+commit and creation/upload/stage/event/drain/free faults, alongside existing
+linear/state/graph/session owners. Final local handles 70006/10238 are collected
+0, with unchanged frozen source. This is HOST metadata/submission/lifetime
+evidence; numerical callbacks never access model payload. No remote operation.
+[Contract](GDN-FIELDS.md), [HOST receipt](benchmarks/2026-10-06/read-ahead/gdn-fields-host-qualified.json).
+
+The actual shared GDN owner/buffer-group caller, original exact-row transient-Y
+factory, physical state banks/five-slot startup and collective graph remain
+open, followed by original warmup and fresh SDK/model/full-algorithm/matched
+PP/TG acceptance. The whole parity objective remains active.
+
 ## Complete original window tensors and shared group; HOST-qualified — 2026-10-06
 
 The C17 original `Buffers`/attention/expert constructors now own all 80 named

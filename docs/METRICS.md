@@ -1,5 +1,13 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The separate-field GDN planner sums logical borrowed DEVICE extents without
+arena padding; complete backing allocations remain charged by their actual
+resource owner. Core/binding/cycle metadata and pinned staging retain separate
+budgets. Existing layers-attempted, accepted-round/parity and completion-event
+semantics remain unchanged. Thirty focused HOST CTests measure no physical
+memory fit, GPU batching, PP/TG throughput or reactive gain. The shared model
+caller and original Y factory remain open. [Scope](GDN-FIELDS.md).
+
 Original-buffer plans report exact logical DEVICE tensor bytes, separate
 allocation bytes including the explicit counts fault suffix, pinned HOST and
 owned metadata bytes. Shared native-pool requested/allocated/reserved counters

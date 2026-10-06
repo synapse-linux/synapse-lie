@@ -45,8 +45,14 @@ static lie_status check(lie_cuda_gdn_cycle *p,int failed,lie_pending_rows_status
 static int ticket(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket t) {
     return t.owner==p->ticket.owner && t.generation && t.generation==p->ticket.generation;
 }
-static lie_cuda_span span(lie_cuda_gdn_cycle *p,uint64_t offset,uint64_t bytes) {
-    return bytes?(lie_cuda_span){(char *)p->arena.data+offset,bytes}:(lie_cuda_span){0};
+static lie_cuda_span span(lie_cuda_gdn_cycle *p,unsigned field,uint64_t offset,uint64_t bytes) {
+    return bytes?(lie_cuda_span){(char *)p->fields.buffers[field].data+offset,bytes}:(lie_cuda_span){0};
+}
+static int storage_overlap(lie_cuda_gdn_cycle *p,const void *data,uint64_t bytes) {
+    if(p->arena.data)return overlap(p->arena.data,p->layout.sizes.device_bytes,data,bytes);
+    for(unsigned i=0;i<LIE_GDN_CYCLE_FIELD_COUNT;++i)
+        if(overlap(p->fields.buffers[i].data,p->fields.buffers[i].bytes,data,bytes))return 1;
+    return 0;
 }
 static uint64_t pointer_offset(lie_cuda_gdn_cycle *p) {return (p->layout.i32_bytes+7u)&~UINT64_C(7);}
 static int32_t *counts(lie_cuda_gdn_cycle *p) {return (int32_t *)((char *)p->host+pointer_offset(p)+p->layout.i64_bytes);}
@@ -61,15 +67,39 @@ static int state_overlap(lie_cuda_gdn_cycle *p,const void *data,uint64_t bytes) 
 static int scalar(lie_cuda_gdn_cycle *p,lie_cuda_span s,int empty) {
     if(!s.data && !s.bytes)return empty;
     if(s.bytes!=4u || !loan(s.data,4u,4u) || internal(p,s.data,4u) ||
-       overlap(p->arena.data,p->layout.sizes.device_bytes,s.data,4u))return 0;
+       storage_overlap(p,s.data,4u))return 0;
     return !state_overlap(p,s.data,4u);
+}
+static lie_status create_owner(lie_pending_rows *core,const lie_pending_rows_options *o,
+                                uint32_t nk,uint32_t nv,const lie_cuda_gdn_cycle_layout *layout,
+                                lie_cuda_span arena,const lie_cuda_gdn_cycle_fields *fields,void *stream,
+                                uint64_t metadata_budget,uint64_t pinned_budget,
+                                lie_cuda_gdn_cycle **out,lie_error *e) {
+    if(layout->sizes.metadata_bytes>metadata_budget || layout->sizes.pinned_bytes>pinned_budget)
+        return fail(e,LIE_RESOURCE_LIMIT,"GDN cycle exceeds metadata or pinned budget");
+    int device;cudaError_t ce=cudaGetDevice(&device);
+    if(ce!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,"Cannot determine GDN cycle device");
+    lie_cuda_gdn_cycle *p=calloc(1,sizeof(*p));if(!p)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate GDN cycle metadata");
+    p->core=core;p->options=*o;p->nk=nk;p->nv=nv;p->arena=arena;p->fields=*fields;
+    p->layout=*layout;p->stream=stream;p->device=device;p->phase=LIE_GDN_CYCLE_FAILED;
+    lie_status r=lie_cuda_gdn_pending_create(core,nk,nv,(size_t)layout->sizes.metadata_bytes,&p->binding,e);
+    if(r!=LIE_OK){free(p);return r;}
+    *out=p;
+    r=lie_cuda_gdn_io_prepare(&p->io_launch,e);if(r!=LIE_OK)return r;
+    r=lie_cuda_gdn_tree_prepare(&p->tree_launch,e);if(r!=LIE_OK)return r;
+    r=lie_cuda_window_shift_prepare(&p->window_launch,e);if(r!=LIE_OK)return r;
+    cudaEvent_t event=NULL;r=cuda_result(p,cudaEventCreateWithFlags(&event,cudaEventDisableTiming),e);p->event=event;if(r!=LIE_OK)return r;
+    r=cuda_result(p,cudaMallocHost(&p->host,(size_t)layout->sizes.pinned_bytes),e);if(r!=LIE_OK)return r;
+    memset(p->host,0,(size_t)layout->sizes.pinned_bytes);p->phase=LIE_GDN_CYCLE_IDLE;return LIE_OK;
+}
+static int destination(lie_cuda_gdn_cycle **out,void *stream) {
+    return loan(out,sizeof(*out),_Alignof(lie_cuda_gdn_cycle *)) && !*out && stream &&
+        stream!=(void *)cudaStreamLegacy && stream!=(void *)cudaStreamPerThread;
 }
 lie_status lie_cuda_gdn_cycle_create(lie_pending_rows *core,uint32_t nk,uint32_t nv,lie_cuda_span arena,
                                     void *stream,uint64_t metadata_budget,uint64_t pinned_budget,
                                     lie_cuda_gdn_cycle **out,lie_error *e) {
-    if(!loan(out,sizeof(*out),_Alignof(lie_cuda_gdn_cycle *)) || *out || !stream ||
-       stream==(void *)cudaStreamLegacy || stream==(void *)cudaStreamPerThread)
-        return fail(e,LIE_INVALID,"Invalid GDN cycle destination or borrowed stream");
+    if(!destination(out,stream))return fail(e,LIE_INVALID,"Invalid GDN cycle destination or borrowed stream");
     lie_pending_rows_options o;lie_status r=lie_pending_rows_configuration(core,&o,e);if(r!=LIE_OK)return r;
     lie_pending_rows_status before;r=lie_pending_rows_snapshot(core,&before,e);if(r!=LIE_OK)return r;
     lie_cuda_gdn_cycle_layout layout;r=lie_cuda_gdn_cycle_layout_plan(&o,nk,nv,&layout,e);if(r!=LIE_OK)return r;
@@ -78,21 +108,41 @@ lie_status lie_cuda_gdn_cycle_create(lie_pending_rows *core,uint32_t nk,uint32_t
        overlap(core,before.storage_bytes,arena.data,layout.sizes.device_bytes) ||
        overlap(out,sizeof(*out),arena.data,layout.sizes.device_bytes))
         return fail(e,LIE_INVALID,"Invalid GDN cycle arena or core frontier");
-    if(layout.sizes.metadata_bytes>metadata_budget || layout.sizes.pinned_bytes>pinned_budget)
-        return fail(e,LIE_RESOURCE_LIMIT,"GDN cycle exceeds metadata or pinned budget");
-    int device;cudaError_t ce=cudaGetDevice(&device);
-    if(ce!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,"Cannot determine GDN cycle device");
-    lie_cuda_gdn_cycle *p=calloc(1,sizeof(*p));if(!p)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate GDN cycle metadata");
-    p->core=core;p->options=o;p->nk=nk;p->nv=nv;p->arena=arena;p->layout=layout;p->stream=stream;p->device=device;p->phase=LIE_GDN_CYCLE_FAILED;
-    r=lie_cuda_gdn_pending_create(core,nk,nv,(size_t)layout.sizes.metadata_bytes,&p->binding,e);
-    if(r!=LIE_OK){free(p);return r;}
-    *out=p;
-    r=lie_cuda_gdn_io_prepare(&p->io_launch,e);if(r!=LIE_OK)return r;
-    r=lie_cuda_gdn_tree_prepare(&p->tree_launch,e);if(r!=LIE_OK)return r;
-    r=lie_cuda_window_shift_prepare(&p->window_launch,e);if(r!=LIE_OK)return r;
-    cudaEvent_t event=NULL;r=cuda_result(p,cudaEventCreateWithFlags(&event,cudaEventDisableTiming),e);p->event=event;if(r!=LIE_OK)return r;
-    r=cuda_result(p,cudaMallocHost(&p->host,(size_t)layout.sizes.pinned_bytes),e);if(r!=LIE_OK)return r;
-    memset(p->host,0,(size_t)layout.sizes.pinned_bytes);p->phase=LIE_GDN_CYCLE_IDLE;return LIE_OK;
+    uint64_t offsets[LIE_GDN_CYCLE_FIELD_COUNT],bytes[LIE_GDN_CYCLE_FIELD_COUNT];
+    lie_cuda_gdn_cycle_layout_fields(&layout,&o,offsets,bytes);
+    lie_cuda_gdn_cycle_fields fields;
+    for(unsigned i=0;i<LIE_GDN_CYCLE_FIELD_COUNT;++i)
+        fields.buffers[i]=(lie_cuda_span){(char *)arena.data+offsets[i],bytes[i]};
+    return create_owner(core,&o,nk,nv,&layout,arena,&fields,stream,metadata_budget,pinned_budget,out,e);
+}
+lie_status lie_cuda_gdn_cycle_create_fields(lie_pending_rows *core,uint32_t nk,uint32_t nv,
+                                           const lie_cuda_gdn_cycle_fields *fields,void *stream,
+                                           uint64_t metadata_budget,uint64_t pinned_budget,
+                                           lie_cuda_gdn_cycle **out,lie_error *e) {
+    if(!destination(out,stream) || !loan(fields,sizeof(*fields),_Alignof(lie_cuda_gdn_cycle_fields)) ||
+       overlap(fields,sizeof(*fields),out,sizeof(*out)))
+        return fail(e,LIE_INVALID,"Invalid GDN cycle fields destination or descriptor");
+    lie_pending_rows_options o;lie_status r=lie_pending_rows_configuration(core,&o,e);if(r!=LIE_OK)return r;
+    lie_pending_rows_status before;r=lie_pending_rows_snapshot(core,&before,e);if(r!=LIE_OK)return r;
+    lie_cuda_gdn_cycle_layout layout;r=lie_cuda_gdn_cycle_layout_plan(&o,nk,nv,&layout,e);if(r!=LIE_OK)return r;
+    if(before.phase!=LIE_PENDING_IDLE || overlap(core,before.storage_bytes,out,sizeof(*out)) ||
+       overlap(core,before.storage_bytes,fields,sizeof(*fields)))
+        return fail(e,LIE_INVALID,"Invalid GDN cycle fields core frontier");
+    uint64_t offsets[LIE_GDN_CYCLE_FIELD_COUNT],bytes[LIE_GDN_CYCLE_FIELD_COUNT];
+    const size_t alignment[]={4u,4u,2u,4u,4u,2u,2u,2u,16u,4u,8u,4u};
+    lie_cuda_gdn_cycle_layout_fields(&layout,&o,offsets,bytes);
+    for(unsigned i=0;i<LIE_GDN_CYCLE_FIELD_COUNT;++i) {
+        lie_cuda_span a=fields->buffers[i];
+        if(a.bytes<bytes[i] || !loan(a.data,a.bytes,alignment[i]) ||
+           overlap(core,before.storage_bytes,a.data,a.bytes) || overlap(out,sizeof(*out),a.data,a.bytes) ||
+           overlap(fields,sizeof(*fields),a.data,a.bytes))
+            return fail(e,LIE_INVALID,"Invalid GDN cycle complete field loan");
+        for(unsigned j=0;j<i;++j)
+            if(overlap(a.data,a.bytes,fields->buffers[j].data,fields->buffers[j].bytes))
+                return fail(e,LIE_INVALID,"GDN cycle separate field loans overlap");
+    }
+    return create_owner(core,&o,nk,nv,&layout,(lie_cuda_span){0},fields,stream,
+                        metadata_budget,pinned_budget,out,e);
 }
 lie_status lie_cuda_gdn_cycle_begin(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket t,lie_cuda_span states,lie_error *e) {
     lie_pending_rows_status s;lie_status r=check(p,0,&s,e);if(r!=LIE_OK)return r;
@@ -101,18 +151,18 @@ lie_status lie_cuda_gdn_cycle_begin(lie_cuda_gdn_cycle *p,lie_pending_rows_ticke
         return fail(e,LIE_INVALID,"GDN cycle cannot bind this core cohort");
     uint64_t bytes=(uint64_t)s.streams*sizeof(lie_cuda_gdn_pending_state),meta=(uint64_t)p->options.layers*sizeof(lie_cuda_span);
     if(states.bytes<bytes || !loan(states.data,bytes,_Alignof(lie_cuda_gdn_pending_state)) || internal(p,states.data,bytes) ||
-       overlap(p->arena.data,p->layout.sizes.device_bytes,states.data,bytes))
+       storage_overlap(p,states.data,bytes))
         return fail(e,LIE_INVALID,"Invalid GDN cycle HOST state descriptors");
     const lie_cuda_gdn_pending_state *v=states.data;
     for(uint32_t i=0;i<s.streams;++i)for(unsigned k=0;k<2;++k) {
         lie_cuda_span m=k?v[i].recurrent:v[i].convolution;
         if(m.bytes<meta || !loan(m.data,meta,_Alignof(lie_cuda_span)) || internal(p,m.data,meta) ||
-           overlap(p->arena.data,p->layout.sizes.device_bytes,m.data,meta))
+           storage_overlap(p,m.data,meta))
             return fail(e,LIE_INVALID,"Invalid GDN cycle HOST layer loans");
         const lie_cuda_span *a=m.data;uint64_t need=k?(uint64_t)p->nv*128u*128u*4u:3u*(2u*p->nk+p->nv)*128u*2u;
         for(uint32_t li=0;li<p->options.layers;++li)
             if(a[li].bytes<need || !loan(a[li].data,need,k?4u:2u) || internal(p,a[li].data,need) ||
-               overlap(p->arena.data,p->layout.sizes.device_bytes,a[li].data,need))
+               storage_overlap(p,a[li].data,need))
                 return fail(e,LIE_INVALID,"GDN cycle state overlaps retained arena or metadata");
     }
     uint64_t count=(uint64_t)s.streams*p->options.layers;
@@ -133,15 +183,15 @@ lie_status lie_cuda_gdn_cycle_begin(lie_cuda_gdn_cycle *p,lie_pending_rows_ticke
     p->ticket=t;p->phase=LIE_GDN_CYCLE_ACTIVE;p->same_guard=1;p->common_guard=(lie_cuda_span){0};
     memcpy(p->host,p->tables.integers.data,(size_t)p->tables.integers.bytes);
     memcpy((char *)p->host+pointer_offset(p),p->tables.pointers.data,(size_t)p->tables.pointers.bytes);
-    r=cuda_result(p,cudaMemcpyAsync(span(p,p->layout.integers,p->tables.integers.bytes).data,p->host,
+    r=cuda_result(p,cudaMemcpyAsync(span(p,LIE_GDN_CYCLE_INTEGERS,0,p->tables.integers.bytes).data,p->host,
         (size_t)p->tables.integers.bytes,cudaMemcpyHostToDevice,p->stream),e);if(r!=LIE_OK)return r;
-    return cuda_result(p,cudaMemcpyAsync(span(p,p->layout.pointers,p->tables.pointers.bytes).data,
+    return cuda_result(p,cudaMemcpyAsync(span(p,LIE_GDN_CYCLE_POINTERS,0,p->tables.pointers.bytes).data,
         (char *)p->host+pointer_offset(p),(size_t)p->tables.pointers.bytes,cudaMemcpyHostToDevice,p->stream),e);
 }
 static lie_status layer(lie_cuda_gdn_cycle *p,uint32_t li,const lie_cuda_gdn_cycle_weights *w,
                         lie_cuda_gdn_round_args *out,lie_error *e) {
     if(!loan(w,sizeof(*w),_Alignof(lie_cuda_gdn_cycle_weights)) || internal(p,w,sizeof(*w)) ||
-       overlap(p->arena.data,p->layout.sizes.device_bytes,w,sizeof(*w)) || state_overlap(p,w,sizeof(*w)) ||
+       storage_overlap(p,w,sizeof(*w)) || state_overlap(p,w,sizeof(*w)) ||
        overlap(w,sizeof(*w),out,sizeof(*out)))
         return fail(e,LIE_INVALID,"Invalid GDN cycle HOST weight descriptor");
     const lie_cuda_gdn_tables_info *info=&p->tables.info;
@@ -164,32 +214,32 @@ static lie_status layer(lie_cuda_gdn_cycle *p,uint32_t li,const lie_cuda_gdn_cyc
     uint64_t used[]={f.bytes[LIE_GDN_IO_CONV_W],f.bytes[LIE_GDN_IO_A_LOG],f.bytes[LIE_GDN_IO_DT_BIAS],b.bytes[LIE_GDN_IO_NORM_W]};
     for(unsigned i=0;i<4;++i)
         if(!loan(weights[i].data,used[i],i==0 || i==3?2u:4u) || internal(p,weights[i].data,used[i]) ||
-           overlap(p->arena.data,p->layout.sizes.device_bytes,weights[i].data,used[i]) ||
+           storage_overlap(p,weights[i].data,used[i]) ||
            state_overlap(p,weights[i].data,used[i]) || overlap(out,sizeof(*out),weights[i].data,used[i]))
             return fail(e,LIE_INVALID,"GDN cycle weights overlap retained arena or metadata");
     lie_cuda_span *fp=a.front.buffers,*bp=a.back.buffers,*tp=a.tree.buffers;
-    fp[LIE_GDN_IO_P]=span(p,p->layout.projection+(uint64_t)li*p->layout.projection_bytes,f.bytes[LIE_GDN_IO_P]);
-    fp[LIE_GDN_IO_CONV_TABLE]=span(p,p->layout.pointers+(info->conv+(uint64_t)li*n)*8u,f.bytes[LIE_GDN_IO_CONV_TABLE]);
-    fp[LIE_GDN_IO_SID]=span(p,p->layout.integers+info->sid*4u,f.bytes[LIE_GDN_IO_SID]);
-    fp[LIE_GDN_IO_WINDOWS]=span(p,p->layout.integers+info->windows*4u,f.bytes[LIE_GDN_IO_WINDOWS]);
+    fp[LIE_GDN_IO_P]=span(p,LIE_GDN_CYCLE_PROJECTION,(uint64_t)li*p->layout.projection_bytes,f.bytes[LIE_GDN_IO_P]);
+    fp[LIE_GDN_IO_CONV_TABLE]=span(p,LIE_GDN_CYCLE_POINTERS,(info->conv+(uint64_t)li*n)*8u,f.bytes[LIE_GDN_IO_CONV_TABLE]);
+    fp[LIE_GDN_IO_SID]=span(p,LIE_GDN_CYCLE_INTEGERS,info->sid*4u,f.bytes[LIE_GDN_IO_SID]);
+    fp[LIE_GDN_IO_WINDOWS]=span(p,LIE_GDN_CYCLE_INTEGERS,info->windows*4u,f.bytes[LIE_GDN_IO_WINDOWS]);
     fp[LIE_GDN_IO_CONV_W]=w->conv_w;fp[LIE_GDN_IO_A_LOG]=w->a_log;fp[LIE_GDN_IO_DT_BIAS]=w->dt_bias;
-    uint64_t offsets[]={p->layout.q,p->layout.k+index*p->layout.key_bytes,p->layout.v+index*p->layout.value_bytes,
-        p->layout.g+index*p->layout.gate_bytes,p->layout.beta+index*p->layout.gate_bytes};
-    for(unsigned i=0;i<5;++i)tp[LIE_GDN_TREE_Q+i]=fp[LIE_GDN_IO_Q+i]=span(p,offsets[i],f.bytes[LIE_GDN_IO_Q+i]);
-    tp[LIE_GDN_TREE_TABLE]=span(p,p->layout.pointers+(info->state+(uint64_t)li*n)*8u,z.bytes[LIE_GDN_TREE_TABLE]);
-    tp[LIE_GDN_TREE_STARTS]=span(p,p->layout.integers+info->starts*4u,z.bytes[LIE_GDN_TREE_STARTS]);
-    tp[LIE_GDN_TREE_PLAN]=span(p,p->layout.integers+info->plan*4u,z.bytes[LIE_GDN_TREE_PLAN]);
+    uint64_t offsets[]={0,index*p->layout.key_bytes,index*p->layout.value_bytes,
+        index*p->layout.gate_bytes,index*p->layout.gate_bytes};
+    for(unsigned i=0;i<5;++i)tp[LIE_GDN_TREE_Q+i]=fp[LIE_GDN_IO_Q+i]=span(p,i,offsets[i],f.bytes[LIE_GDN_IO_Q+i]);
+    tp[LIE_GDN_TREE_TABLE]=span(p,LIE_GDN_CYCLE_POINTERS,(info->state+(uint64_t)li*n)*8u,z.bytes[LIE_GDN_TREE_TABLE]);
+    tp[LIE_GDN_TREE_STARTS]=span(p,LIE_GDN_CYCLE_INTEGERS,info->starts*4u,z.bytes[LIE_GDN_TREE_STARTS]);
+    tp[LIE_GDN_TREE_PLAN]=span(p,LIE_GDN_CYCLE_INTEGERS,info->plan*4u,z.bytes[LIE_GDN_TREE_PLAN]);
     bp[LIE_GDN_IO_P]=fp[LIE_GDN_IO_P];
-    bp[LIE_GDN_IO_Y]=tp[LIE_GDN_TREE_Y]=span(p,p->layout.y,z.bytes[LIE_GDN_TREE_Y]);
-    bp[LIE_GDN_IO_NORM_W]=w->norm_w;bp[LIE_GDN_IO_OUT]=span(p,p->layout.out,b.bytes[LIE_GDN_IO_OUT]);
-    bp[LIE_GDN_IO_XS]=span(p,p->layout.xs,b.bytes[LIE_GDN_IO_XS]);
+    bp[LIE_GDN_IO_Y]=tp[LIE_GDN_TREE_Y]=span(p,LIE_GDN_CYCLE_Y,0,z.bytes[LIE_GDN_TREE_Y]);
+    bp[LIE_GDN_IO_NORM_W]=w->norm_w;bp[LIE_GDN_IO_OUT]=span(p,LIE_GDN_CYCLE_OUT,0,b.bytes[LIE_GDN_IO_OUT]);
+    bp[LIE_GDN_IO_XS]=span(p,LIE_GDN_CYCLE_XS,0,b.bytes[LIE_GDN_IO_XS]);
     if(info->folds) {
         uint64_t old=(uint64_t)(1u-info->current_parity)*p->options.layers+li;
-        uint64_t saved[]={p->layout.k+old*p->layout.key_bytes,p->layout.v+old*p->layout.value_bytes,
-            p->layout.g+old*p->layout.gate_bytes,p->layout.beta+old*p->layout.gate_bytes};
-        for(unsigned i=0;i<4;++i)tp[LIE_GDN_TREE_PENDING_K+i]=span(p,saved[i],z.bytes[LIE_GDN_TREE_PENDING_K+i]);
-        tp[LIE_GDN_TREE_PENDING_ROWS]=span(p,p->layout.integers+info->held*4u,z.bytes[LIE_GDN_TREE_PENDING_ROWS]);
-        tp[LIE_GDN_TREE_PENDING_COUNTS]=span(p,p->layout.integers+info->counts*4u,z.bytes[LIE_GDN_TREE_PENDING_COUNTS]);
+        uint64_t saved[]={old*p->layout.key_bytes,old*p->layout.value_bytes,
+            old*p->layout.gate_bytes,old*p->layout.gate_bytes};
+        for(unsigned i=0;i<4;++i)tp[LIE_GDN_TREE_PENDING_K+i]=span(p,LIE_GDN_CYCLE_K+i,saved[i],z.bytes[LIE_GDN_TREE_PENDING_K+i]);
+        tp[LIE_GDN_TREE_PENDING_ROWS]=span(p,LIE_GDN_CYCLE_INTEGERS,info->held*4u,z.bytes[LIE_GDN_TREE_PENDING_ROWS]);
+        tp[LIE_GDN_TREE_PENDING_COUNTS]=span(p,LIE_GDN_CYCLE_INTEGERS,info->counts*4u,z.bytes[LIE_GDN_TREE_PENDING_COUNTS]);
     }
     a.front.conv_loans=(lie_cuda_span){(lie_cuda_span *)p->tables.convolution.data+(uint64_t)li*n,(uint64_t)n*sizeof(lie_cuda_span)};
     a.tree.state_loans=(lie_cuda_span){(lie_cuda_span *)p->tables.recurrent.data+(uint64_t)li*n,(uint64_t)n*sizeof(lie_cuda_span)};
@@ -202,7 +252,7 @@ lie_status lie_cuda_gdn_cycle_layer(lie_cuda_gdn_cycle *p,lie_pending_rows_ticke
     lie_pending_rows_status s;lie_status r=check(p,0,&s,e);if(r!=LIE_OK)return r;
     if(!ticket(p,t) || p->phase!=LIE_GDN_CYCLE_ACTIVE || s.phase!=LIE_PENDING_ACTIVE ||
        li!=s.layers_attempted || li>=p->options.layers || !loan(out,sizeof(*out),_Alignof(lie_cuda_gdn_round_args)) ||
-       internal(p,out,sizeof(*out)) || overlap(p->arena.data,p->layout.sizes.device_bytes,out,sizeof(*out)) ||
+       internal(p,out,sizeof(*out)) || storage_overlap(p,out,sizeof(*out)) ||
        state_overlap(p,out,sizeof(*out)))
         return fail(e,LIE_INVALID,"Invalid GDN cycle layer loan");
     if(s.cancelled)return fail(e,LIE_CANCELLED,"GDN cycle was cancelled");
@@ -213,7 +263,7 @@ lie_status lie_cuda_gdn_cycle_enqueue(lie_cuda_gdn_cycle *p,lie_pending_rows_tic
                                      const lie_cuda_gdn_round_args *a,lie_cuda_span guard,lie_error *e) {
     lie_pending_rows_status s;lie_status r=check(p,0,&s,e);if(r!=LIE_OK)return r;
     if(!loan(a,sizeof(*a),_Alignof(lie_cuda_gdn_round_args)) || internal(p,a,sizeof(*a)) ||
-       overlap(p->arena.data,p->layout.sizes.device_bytes,a,sizeof(*a)) ||
+       storage_overlap(p,a,sizeof(*a)) ||
        !ticket(p,t) || p->phase!=LIE_GDN_CYCLE_ACTIVE || s.phase!=LIE_PENDING_ACTIVE ||
        li!=s.layers_attempted || li>=p->options.layers || !scalar(p,guard,1))
         return fail(e,LIE_INVALID,"Invalid GDN cycle numerical submission");
@@ -270,7 +320,7 @@ static lie_status query(lie_cuda_gdn_cycle *p,uint32_t *done,lie_error *e) {
 lie_status lie_cuda_gdn_cycle_poll(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket t,uint32_t *done,lie_error *e) {
     lie_pending_rows_status s;lie_status r=check(p,0,&s,e);if(r!=LIE_OK)return r;
     if(!ticket(p,t) || !loan(done,sizeof(*done),_Alignof(uint32_t)) || internal(p,done,sizeof(*done)) ||
-       overlap(p->arena.data,p->layout.sizes.device_bytes,done,sizeof(*done)) || state_overlap(p,done,sizeof(*done)) ||
+       storage_overlap(p,done,sizeof(*done)) || state_overlap(p,done,sizeof(*done)) ||
        !(p->phase==LIE_GDN_CYCLE_SEALED || p->phase==LIE_GDN_CYCLE_READY))
         return fail(e,LIE_INVALID,"GDN cycle has no sealed numerical completion");
     if(p->phase==LIE_GDN_CYCLE_READY){*done=1;return LIE_OK;}
@@ -288,17 +338,17 @@ lie_status lie_cuda_gdn_cycle_accept_begin(lie_cuda_gdn_cycle *p,lie_pending_row
     if(!ticket(p,t) || p->phase!=LIE_GDN_CYCLE_READY || n!=p->tables.info.streams ||
        !loan(kept,(uint64_t)n*4u,_Alignof(int32_t)) || internal(p,kept,(uint64_t)n*4u) ||
        !loan(out,sizeof(*out),_Alignof(lie_cuda_gdn_cycle_commit)) || internal(p,out,sizeof(*out)) ||
-       overlap(p->arena.data,p->layout.sizes.device_bytes,kept,(uint64_t)n*4u) ||
-       overlap(p->arena.data,p->layout.sizes.device_bytes,out,sizeof(*out)) ||
+       storage_overlap(p,kept,(uint64_t)n*4u) ||
+       storage_overlap(p,out,sizeof(*out)) ||
        overlap(kept,(uint64_t)n*4u,out,sizeof(*out)) || state_overlap(p,kept,(uint64_t)n*4u) ||
        state_overlap(p,out,sizeof(*out)))
         return fail(e,LIE_INVALID,"Invalid GDN cycle acceptance counts or frontier");
     r=lie_pending_rows_prepare_accept(p->core,t,kept,n,e);if(r!=LIE_OK)return r;
     memcpy(counts(p),kept,(size_t)n*4u);p->phase=LIE_GDN_CYCLE_ACCEPTING;p->convolution_attempted=0;
     *out=(lie_cuda_gdn_cycle_commit){{counts(p),(uint64_t)n*4u},
-        span(p,p->layout.projection,(uint64_t)p->options.layers*p->layout.projection_bytes),
-        span(p,p->layout.pointers+p->tables.info.conv*8u,(uint64_t)p->options.layers*n*8u),
-        span(p,p->layout.integers+p->tables.info.starts*4u,((uint64_t)n+1u)*4u),
+        span(p,LIE_GDN_CYCLE_PROJECTION,0,(uint64_t)p->options.layers*p->layout.projection_bytes),
+        span(p,LIE_GDN_CYCLE_POINTERS,p->tables.info.conv*8u,(uint64_t)p->options.layers*n*8u),
+        span(p,LIE_GDN_CYCLE_INTEGERS,p->tables.info.starts*4u,((uint64_t)n+1u)*4u),
         n,p->options.layers,p->tables.info.rows,p->options.max_rows,p->nk,p->nv};
     return LIE_OK;
 }
@@ -313,10 +363,10 @@ lie_status lie_cuda_gdn_cycle_accept_convolution(lie_cuda_gdn_cycle *p,lie_pendi
         .layer_stride=p->layout.projection_bytes/2u,.launch=p->window_launch,.stream=p->stream,
         .window_loans=p->tables.convolution,.kept={counts(p),(uint64_t)n*4u},
         .starts={(int32_t *)p->tables.integers.data+info->starts,((uint64_t)n+1u)*4u}};
-    a.buffers[LIE_WINDOW_SHIFT_NEW]=span(p,p->layout.projection,(uint64_t)p->options.layers*p->layout.projection_bytes);
-    a.buffers[LIE_WINDOW_SHIFT_TABLE]=span(p,p->layout.pointers+info->conv*8u,(uint64_t)p->options.layers*n*8u);
-    a.buffers[LIE_WINDOW_SHIFT_COUNTS]=span(p,p->layout.commit_counts,(uint64_t)n*4u);
-    a.buffers[LIE_WINDOW_SHIFT_STARTS]=span(p,p->layout.integers+info->starts*4u,((uint64_t)n+1u)*4u);
+    a.buffers[LIE_WINDOW_SHIFT_NEW]=span(p,LIE_GDN_CYCLE_PROJECTION,0,(uint64_t)p->options.layers*p->layout.projection_bytes);
+    a.buffers[LIE_WINDOW_SHIFT_TABLE]=span(p,LIE_GDN_CYCLE_POINTERS,info->conv*8u,(uint64_t)p->options.layers*n*8u);
+    a.buffers[LIE_WINDOW_SHIFT_COUNTS]=span(p,LIE_GDN_CYCLE_COMMIT_COUNTS,0,(uint64_t)n*4u);
+    a.buffers[LIE_WINDOW_SHIFT_STARTS]=span(p,LIE_GDN_CYCLE_INTEGERS,info->starts*4u,((uint64_t)n+1u)*4u);
     lie_cuda_window_shift_sizes sizes;r=lie_cuda_window_shift_validate(&a,&sizes,e);if(r!=LIE_OK)return r;
     /* Original Tables remain sealed through retirement. Acceptance counts
      * have their own bounded slice, reused only after the second event retires. */
@@ -336,7 +386,7 @@ lie_status lie_cuda_gdn_cycle_accept_seal(lie_cuda_gdn_cycle *p,lie_pending_rows
 lie_status lie_cuda_gdn_cycle_accept_poll(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket t,uint32_t *done,lie_error *e) {
     lie_pending_rows_status s;lie_status r=check(p,0,&s,e);if(r!=LIE_OK)return r;
     if(!ticket(p,t) || p->phase!=LIE_GDN_CYCLE_ACCEPT_SEALED || !loan(done,sizeof(*done),_Alignof(uint32_t)) || internal(p,done,sizeof(*done)) ||
-       overlap(p->arena.data,p->layout.sizes.device_bytes,done,sizeof(*done)) || state_overlap(p,done,sizeof(*done)))
+       storage_overlap(p,done,sizeof(*done)) || state_overlap(p,done,sizeof(*done)))
         return fail(e,LIE_INVALID,"GDN cycle has no sealed acceptance completion");
     uint32_t observed=0;r=query(p,&observed,e);if(r!=LIE_OK)return r;
     if(!observed){*done=0;return LIE_OK;}
@@ -352,7 +402,7 @@ lie_status lie_cuda_gdn_cycle_close(lie_cuda_gdn_cycle **out,lie_error *e) {
     if(!loan(out,sizeof(*out),_Alignof(lie_cuda_gdn_cycle *)))return fail(e,LIE_INVALID,"Missing GDN cycle handle");
     lie_cuda_gdn_cycle *p=*out;if(!p)return LIE_OK;
     lie_pending_rows_status s;lie_status r=check(p,1,&s,e);if(r!=LIE_OK)return r;
-    if(internal(p,out,sizeof(*out)) || overlap(p->arena.data,p->layout.sizes.device_bytes,out,sizeof(*out)) ||
+    if(internal(p,out,sizeof(*out)) || storage_overlap(p,out,sizeof(*out)) ||
        (p->phase!=LIE_GDN_CYCLE_IDLE && p->phase!=LIE_GDN_CYCLE_FAILED) ||
        (p->phase==LIE_GDN_CYCLE_IDLE && p->ticket.generation && s.phase!=LIE_PENDING_IDLE && s.phase!=LIE_PENDING_FAILED))
         return fail(e,LIE_INVALID,"GDN cycle still retains active borrowers");

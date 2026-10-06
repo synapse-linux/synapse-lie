@@ -1,5 +1,14 @@
 # Experimental transitional execution ABI 2
 
+Additive GDN-cycle field sizes/descriptor/constructor retain cycle ABI1 and
+existing public layouts. Opaque cycle storage grows and both planners count it.
+The fields planner sums logical DEVICE extents without arena padding; resource
+owners admit full backing spans. The copied descriptor and complete DEVICE
+loans last through checked close, including failed-drain paths. No DEVICE span
+or borrowed queue is freed by this constructor. Thirty focused HOST CTests
+qualify this boundary; collective model/Y-factory and GPU gates remain open.
+[Contract](GDN-FIELDS.md).
+
 Additive `cuda_qwen_buffers` ABI1 exposes original typed tensor geometry,
 separate logical/allocation byte accounting, creator/device-bound resource
 holds and numerical HC/MoE bindings. A group admits original decode/draft/prompt

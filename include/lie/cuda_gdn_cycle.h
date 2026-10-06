@@ -11,6 +11,17 @@ typedef struct lie_cuda_gdn_cycle lie_cuda_gdn_cycle;
 typedef struct {
     uint64_t device_bytes,pinned_bytes,metadata_bytes;
 } lie_cuda_gdn_cycle_sizes;
+typedef enum {
+    LIE_GDN_CYCLE_Q,LIE_GDN_CYCLE_K,LIE_GDN_CYCLE_V,LIE_GDN_CYCLE_G,
+    LIE_GDN_CYCLE_BETA,LIE_GDN_CYCLE_PROJECTION,LIE_GDN_CYCLE_Y,
+    LIE_GDN_CYCLE_OUT,LIE_GDN_CYCLE_XS,LIE_GDN_CYCLE_INTEGERS,
+    LIE_GDN_CYCLE_POINTERS,LIE_GDN_CYCLE_COMMIT_COUNTS,LIE_GDN_CYCLE_FIELD_COUNT
+} lie_cuda_gdn_cycle_field;
+typedef struct { lie_cuda_span buffers[LIE_GDN_CYCLE_FIELD_COUNT]; } lie_cuda_gdn_cycle_fields;
+typedef struct {
+    uint64_t bytes[LIE_GDN_CYCLE_FIELD_COUNT];
+    uint64_t device_bytes,pinned_bytes,metadata_bytes;
+} lie_cuda_gdn_cycle_fields_sizes;
 typedef struct { lie_cuda_span conv_w,a_log,dt_bias,norm_w;float epsilon; } lie_cuda_gdn_cycle_weights;
 typedef struct {
     lie_cuda_span counts; /* Immutable HOST I32[streams]. */
@@ -25,6 +36,12 @@ typedef struct {
  * stream. No numerical allocation, CUDA call or context-quality claim here. */
 lie_status lie_cuda_gdn_cycle_plan(const lie_pending_rows_options *,uint32_t nk,uint32_t nv,
                                   lie_cuda_gdn_cycle_sizes *,lie_error *);
+/* Pure planning for separate DEVICE loans. device_bytes sums logical extents
+ * without arena padding. The caller separately admits complete backing spans.
+ * Q/K/G/BETA/INTEGERS/COMMIT_COUNTS align4, POINTERS align8, XS align16,
+ * V/PROJECTION/Y/OUT align2. No CUDA allocation or numerical execution. */
+lie_status lie_cuda_gdn_cycle_fields_plan(const lie_pending_rows_options *,uint32_t nk,uint32_t nv,
+                                         lie_cuda_gdn_cycle_fields_sizes *,lie_error *);
 /* Creator-thread/current-device only. Pins core/binding metadata, allocates
  * private pinned table/control staging and one completion event. The arena
  * is borrowed, aligned256 and retained until close; model/state/scratch owners
@@ -35,9 +52,21 @@ lie_status lie_cuda_gdn_cycle_plan(const lie_pending_rows_options *,uint32_t nk,
 lie_status lie_cuda_gdn_cycle_create(lie_pending_rows *,uint32_t nk,uint32_t nv,
                                     lie_cuda_span arena,void *stream,uint64_t metadata_budget,
                                     uint64_t pinned_budget,lie_cuda_gdn_cycle **,lie_error *);
+/* Additive constructor: borrows separate original Scratch and model-window
+ * tensors, including all projection planes and shared OUT/XS. Copies the HOST
+ * descriptor, retains every complete DEVICE span through close, and rejects
+ * any overlap between them, core, descriptor or destination before CUDA.
+ * Allocates only the same pinned metadata/event as the arena constructor.
+ * Y is an external max_rows loan here; this API does not implement the original
+ * per-tree at::empty factory or select the collective model graph. */
+lie_status lie_cuda_gdn_cycle_create_fields(lie_pending_rows *,uint32_t nk,uint32_t nv,
+                                           const lie_cuda_gdn_cycle_fields *,void *stream,
+                                           uint64_t metadata_budget,uint64_t pinned_budget,
+                                           lie_cuda_gdn_cycle **,lie_error *);
 /* Core must have begun the cohort. Bind retained original tables from stable
  * states and stage I32/I64 asynchronously on the borrowed stream. Device state
- * loans are disjoint from the whole cycle arena. No numerical enqueue yet.
+ * loans are disjoint from the whole cycle arena or complete separate fields.
+ * No numerical enqueue yet.
  * Tables, both scratch banks and selected state loans stay pinned until the
  * whole model/cycle and acceptance frontier has completed or drained. */
 lie_status lie_cuda_gdn_cycle_begin(lie_cuda_gdn_cycle *,lie_pending_rows_ticket,lie_cuda_span states,lie_error *);
@@ -95,7 +124,7 @@ lie_status lie_cuda_gdn_cycle_accept_poll(lie_cuda_gdn_cycle *,lie_pending_rows_
 lie_status lie_cuda_gdn_cycle_discard(lie_cuda_gdn_cycle *,lie_pending_rows_ticket,lie_error *);
 /* Idle or poisoned only. Failure path drains the borrowed stream before
  * poisoning core/retiring every loan. Failed drain/free/event destroy retains
- * handle and resources. Does not free the arena, states or borrowed stream. */
+ * handle and resources. Does not free the arena/fields, states or borrowed stream. */
 lie_status lie_cuda_gdn_cycle_close(lie_cuda_gdn_cycle **,lie_error *);
 #ifdef __cplusplus
 }

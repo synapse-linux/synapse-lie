@@ -43,3 +43,26 @@ lie_status lie_cuda_gdn_cycle_plan(const lie_pending_rows_options *o,uint32_t nk
     if(s==LIE_OK)*out=p.sizes;
     return s;
 }
+void lie_cuda_gdn_cycle_layout_fields(const lie_cuda_gdn_cycle_layout *p,const lie_pending_rows_options *o,
+                                      uint64_t *offsets,uint64_t *bytes) {
+    const uint64_t at[]={p->q,p->k,p->v,p->g,p->beta,p->projection,p->y,p->out,p->xs,
+        p->integers,p->pointers,p->commit_counts};
+    const uint64_t extent[]={p->key_bytes,2u*o->layers*p->key_bytes,2u*o->layers*p->value_bytes,
+        2u*o->layers*p->gate_bytes,2u*o->layers*p->gate_bytes,o->layers*p->projection_bytes,
+        p->value_bytes,p->value_bytes,p->gate_bytes*4u,
+        p->i32_bytes,p->i64_bytes,4u*o->max_streams};
+    for(unsigned i=0;i<LIE_GDN_CYCLE_FIELD_COUNT;++i) {offsets[i]=at[i];bytes[i]=extent[i];}
+}
+lie_status lie_cuda_gdn_cycle_fields_plan(const lie_pending_rows_options *o,uint32_t nk,uint32_t nv,
+                                         lie_cuda_gdn_cycle_fields_sizes *out,lie_error *e) {
+    if(!range(o,sizeof(*o),_Alignof(lie_pending_rows_options)) ||
+       !range(out,sizeof(*out),_Alignof(lie_cuda_gdn_cycle_fields_sizes)) || overlaps(o,sizeof(*o),out,sizeof(*out)))
+        return bad(e,"Invalid GDN cycle fields plan destination");
+    lie_cuda_gdn_cycle_layout p;lie_status s=lie_cuda_gdn_cycle_layout_plan(o,nk,nv,&p,e);
+    if(s!=LIE_OK)return s;
+    lie_cuda_gdn_cycle_fields_sizes result={0};uint64_t offsets[LIE_GDN_CYCLE_FIELD_COUNT];
+    lie_cuda_gdn_cycle_layout_fields(&p,o,offsets,result.bytes);
+    for(unsigned i=0;i<LIE_GDN_CYCLE_FIELD_COUNT;++i)result.device_bytes+=result.bytes[i];
+    result.pinned_bytes=p.sizes.pinned_bytes;result.metadata_bytes=p.sizes.metadata_bytes;
+    *out=result;return LIE_OK;
+}

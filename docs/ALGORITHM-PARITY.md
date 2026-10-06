@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+GDN cycles now accept separate original scratch and model-window loans through
+an additive constructor, with complete-span exclusions, original parity/plane
+strides and unchanged front/tree/back and two event frontiers. Thirty focused
+HOST CTests pass, including legacy and separate-loan replay/failure campaigns
+and dependent owners. The actual shared Scratch/buffer-group caller, original
+exact-row transient-Y factory, five physical slots and whole collective graph
+remain open before fresh SDK/model and matched PP/TG acceptance.
+[Current DeltaNet boundary](GDN-FIELDS.md).
+
 The complete original window allocation constructors now have a C17 owner and
 buf/mbuf/pbuf group, preserving admitted decode capacity even at C1 and all MTP
 scratch, prompt-ending rows, original expert item allocation/sentinels and both

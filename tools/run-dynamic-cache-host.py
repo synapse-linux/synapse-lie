@@ -23,7 +23,10 @@ def main():
     parser.add_argument('--integration', action='store_true', help='Include whole-request controller and selected dynamic bench/session controls')
     parser.add_argument('--pre-moe', action='store_true', help='Include original pre-MoE boundaries and cohort linear-cycle controls')
     parser.add_argument('--buffers', action='store_true', help='Include complete original window tensor geometry and real shared allocator ownership')
+    parser.add_argument('--gdn-fields', action='store_true', help='Focus on separate complete GDN field loans and existing dependent owners')
     args = parser.parse_args()
+    if args.gdn_fields and (args.integration or args.pre_moe or args.buffers):
+        parser.error('--gdn-fields is a separate focused campaign')
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     tree = ast.parse((ROOT/'tools/run-qwen-multi-graph-host.py').read_text())
@@ -89,8 +92,18 @@ def main():
             'tests/fixtures/qwen-mlx-config.json', 'src/models/qwen_mlx_config.c',
             'third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/attention.py',
             'third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/gdn.py']))
+    if args.gdn_fields:
+        sources = sorted(set(sources+[
+            'include/lie/cuda_gdn_cycle.h', 'src/cuda_gdn_cycle_internal.h',
+            'include/lie/cuda_gdn_pending.h', 'src/cuda_gdn_pending.c',
+            'include/lie/pending_rows.h', 'src/pending_rows.c',
+            'tests/test_gdn_cycle.c', 'tests/cuda_gdn_cycle_stub/cuda_runtime_api.h',
+            'tests/test_gdn_pending.c', 'tests/test_pending_rows.c',
+            'tests/test_gdn_io_round.c', 'tests/test_gdn_tables.c',
+            'tests/test_linear_cycle.c', 'src/cuda_linear_cycle.c',
+            'src/cuda_linear_cycle_contract.c', 'src/cuda_linear_cycle_internal.h']))
     hashes = {name: hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in sources}
-    if args.pre_moe or args.buffers:
+    if args.pre_moe or args.buffers or args.gdn_fields:
         for name in sources:
             snapshot = output/'source-snapshot'/name
             snapshot.parent.mkdir(parents=True, exist_ok=True)
@@ -115,6 +128,14 @@ def main():
     if args.buffers:
         targets += ['test-qwen-buffers']
         names += ['qwen-buffers-owner-cpu', 'qwen-buffers-original-cpu']
+    if args.gdn_fields:
+        targets = ['test-pending-rows', 'test-gdn-pending', 'test-gdn-cycle', 'test-linear-cycle',
+                   'test-cuda-state-owner', 'test-qwen-graph-owner', 'test-qwen-session-owner',
+                   'test-gdn-io-round', 'test-gdn-tables']
+        names = ['pending-rows-owner-cpu', 'gdn-pending-owner-cpu', 'gdn-cycle-owner-cpu',
+                 'gdn-cycle-fields-owner-cpu', 'linear-cycle-owner-cpu', 'cuda-state-owner-cpu',
+                 'qwen-graph-owner-cpu', 'qwen-session-owner-cpu', 'gdn-io-round-contract-cpu',
+                 'gdn-tables-contract-cpu']
     for name, compiler, kind in configs:
         build = ROOT/'build'/('dynamic-cache-'+name+'-'+output.name)
         env = dict(os.environ, LC_ALL='C', CUDA_VISIBLE_DEVICES='', HIP_VISIBLE_DEVICES='', ROCR_VISIBLE_DEVICES='')
@@ -128,6 +149,8 @@ def main():
             ['ctest', '--test-dir', str(build), '--output-on-failure', '-V', '-R', '^('+'|'.join(names)+')$'],
             ['python3', '-B', str(ROOT/'tools/check-memory-live-original.py'), '--binary', str(build/'test-memory-live'),
              '--source-root', str(ROOT), '--output', str(output/(name+'-live-original'))]]
+        if args.gdn_fields:
+            calls = calls[:3]
         if args.integration:
             calls += [['python3', '-B', str(ROOT/'tools/check-dynamic-admission-original.py'), '--binary',
                        str(build/'test-ple-pipeline'), '--output', str(output/(name+'-original'))],

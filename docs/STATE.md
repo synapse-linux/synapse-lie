@@ -1,5 +1,13 @@
 # C17 prefix state and RAM cache
 
+The additive separate-field GDN cycle excludes every complete borrowed scratch/
+projection/intermediate span from committed state loans, including backing
+suffixes. Scratch parity and selected recurrent-state pointers remain separate;
+acceptance publishes parity only after the second event completes. Existing
+state layouts/physical banks remain unchanged. Thirty focused HOST CTests pass;
+the original collective five-state construction and fresh GPU qualification
+remain open. [Current cycle boundary](GDN-FIELDS.md).
+
 Current dynamic original-profile state physically owns the model's auxiliary
 head cache even when drafting is off. Shared byte storage initializes the main
 cache partition before that head and copies independent per-layer frontiers.

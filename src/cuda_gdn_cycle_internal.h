@@ -16,10 +16,13 @@ struct lie_cuda_gdn_cycle {
     uint32_t nk,nv,outcome,same_guard,convolution_attempted;int device;
     lie_gdn_cycle_phase phase;lie_pending_rows_ticket ticket;
     lie_cuda_gdn_pending_view tables;lie_cuda_span arena,common_guard;
+    lie_cuda_gdn_cycle_fields fields;
     lie_cuda_gdn_tree_launch io_launch,tree_launch;
     lie_cuda_window_shift_launch window_launch;
     void *stream,*event,*host;
 };
 lie_status lie_cuda_gdn_cycle_layout_plan(const lie_pending_rows_options *,uint32_t,uint32_t,
                                          lie_cuda_gdn_cycle_layout *,lie_error *);
+void lie_cuda_gdn_cycle_layout_fields(const lie_cuda_gdn_cycle_layout *,const lie_pending_rows_options *,
+                                       uint64_t *,uint64_t *);
 #endif

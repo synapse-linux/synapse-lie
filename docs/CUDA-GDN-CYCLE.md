@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## Separate-loan constructor; HOST-qualified — 2026-10-06
+
+Current C17 source can borrow twelve separate complete DEVICE spans through
+an additive constructor. The legacy arena uses the same cycle implementation.
+Thirty focused HOST CTests pass with sanitizers, preserving cohort replay and
+both frontiers. The shared model caller and original transient-Y factory remain
+open. Earlier GPU receipts below retain their recorded sources and do not
+qualify this new owner source. [Current boundary](GDN-FIELDS.md).
+
 ## Complete standalone numerical qualification — 2026-10-05
 
 R8 exits0 with all46 arms complete. Ordinary, memcheck, initcheck, racecheck and
