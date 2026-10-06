@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Original single/multiblock radix top-k now has standalone C17 ownership and
+selected CUDA source: 27 original definitions are mechanically preserved,
+with uniform kernel guards. 1,088 original HOST geometries match; seven focused
+Debug/sanitizer suites pass. SDK/GPU arithmetic and candidate packet/collective
+selection remain open. [Top-k component and exact coverage](docs/CUDA-TOPK.md).
+
 Original candidate maximum/first-index and logsumexp now have standalone C17
 planning/submission and selected CUDA source, preserving ten separate original
 stages and reduction trees. 960 original HOST geometry cases match; six focused

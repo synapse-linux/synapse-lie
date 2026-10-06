@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original radix top-k source and C17 owner — 2026-10-06
+
+Independent `cuda_topk.h` ABI1 preserves original NVIDIA single/multiblock
+selection, hardware-derived 4..64 items per thread, original tensor/grid geometry,
+unsorted radix ties and four multiblock passes. C17 submits fill/clears, histograms,
+prefix/within/kth counts, two original CUB row-key scans and gather. CUB storage
+query is admission-only and compiled-version refusal precedes submission.
+All used loans are checked; partial failures stop with no State publication.
+Selected source mechanically retains 27 original definitions, adding only uniform
+kernel guards to seven declarations. No Torch runtime, allocation, readback,
+completion or worker is added. Debug7 and ASan/UBSan/LeakSanitizer7 pass. 1,088
+HOST geometries/layouts match unchanged original selectors and protected-dim
+collapse; they do not test selection arithmetic. CUDA SDK/CUB query, GPU ties/
+installed-vendor equivalence and performance remain unqualified. Candidate row
+conversion/packet/single-D2H and collective selection remain, followed by main
+acceptance, warm/cut/prefix/pressure and full model/performance gates.
+[Contract and source-bound receipt](CUDA-TOPK.md).
+
 ## Original GPU candidate reduction source translated — 2026-10-06
 
 Independent `cuda_row_reduce.h` ABI1 plans contiguous F32 cohort maximum/I64
@@ -1529,7 +1547,7 @@ Its fault status stays immutable across windows. Sticky row faults and shared
 reactive span/completion ownership remain; no worker/stream/allocation/wait is
 added. Two focused contracts pass Debug/Release/ASanUBSanLSan.
 
-Private native-qsa-pool-window-r1/capsule608cf19e1e9cd57b finishes0/all17 arms.
+Private native-qsa-pool-window-r1/capsule608cf19e1e9cd57b finishes0/all 17 arms.
 ARM64 Release/sanitizer contracts pass; SDK rebuilds three units/archives and
 preserves76 other archives. Ordinary/host-sanitized/four-CUDA-tool controls pass
 40 complete QSA and36 complete attention cases, including split windows,
@@ -2568,7 +2586,7 @@ GPU/lease free, reference STOP/full configuration/image/mounts preserved.
 ## Original QSA64 and failed actual128K numerical gate — 2026-10-04
 
 The score kernel restores the original64-block/four-warp CTA with eight register
-row groups/query reuse. Only one of179 production/build files changes; all178
+row groups/query reuse. Only one of179 production/build files changes; all 178
 other hashes, including shared C17 reactive scheduling/resource ownership, remain
 unchanged. Debug/Release/ASan/UBSan each pass seven focused CTests. Build,
 17 synthetic cases repeated under four CUDA sanitizers, and24 GPU mixed-mode
@@ -2612,7 +2630,7 @@ all evidence stays persistent. [Values, failures and provenance](DGX-QSA-LAYOUT.
 
 ## Original execution audit and one-to-one conversion gate — 2026-10-04
 
-Static audit verifies all815 imported original files and all179 qualified native
+Static audit verifies all815 imported original files and all 179 qualified native
 production/build sources. Saved short/128K original GPU logs show both prompt
 HC fusions enabled after self-check, while native fusion excludes prefill.
 Both original controls use five-slot eager MultiDecoder and zero decode graphs;

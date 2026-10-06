@@ -1,0 +1,32 @@
+/* SPDX-License-Identifier: MIT */
+#include "cuda_topk_internal.h"
+#include <cuda_runtime_api.h>
+#include <stdio.h>
+static lie_status clear(lie_cuda_span scratch,uint64_t offset,uint64_t n,void *stream,lie_error *e) {
+    cudaError_t status=cudaMemsetAsync((unsigned char *)scratch.data+offset,0,(size_t)n,stream);
+    if(status==cudaSuccess)return LIE_OK;
+    if(e)snprintf(e->message,sizeof(e->message),"%s",cudaGetErrorString(status));
+    return LIE_BACKEND_FAILED;
+}
+#define TRY(x) do {lie_status r_=(x);if(r_!=LIE_OK)return r_;} while(0)
+lie_status lie_cuda_topk_enqueue(const lie_cuda_topk_args *a,lie_error *e) {
+    lie_cuda_topk_sizes z;TRY(lie_cuda_topk_validate(a,&z,e));
+    lie_cuda_topk_step step={0};
+    if(!z.multiblock)return lie_cuda_topk_launch(a,&z,&step,e);
+    TRY(lie_cuda_topk_scan_check(&a->scan,e));
+    step.op=LIE_TOPK_FILL;TRY(lie_cuda_topk_launch(a,&z,&step,e));
+    TRY(clear(a->scratch,z.cumsum_offset,(uint64_t)z.rows*256*4,a->stream,e));
+    TRY(clear(a->scratch,z.within_offset,(uint64_t)z.num_blocks*4,a->stream,e));
+    for(int32_t bit=24;bit>=0;bit-=8) {
+        step.current_bit=bit;
+        step.op=LIE_TOPK_DIGIT_COUNTS;TRY(lie_cuda_topk_launch(a,&z,&step,e));
+        step.op=LIE_TOPK_CUMSUM;TRY(lie_cuda_topk_launch(a,&z,&step,e));
+        step.op=LIE_TOPK_WITHIN;TRY(lie_cuda_topk_launch(a,&z,&step,e));
+        step.ping^=1;step.desired_mask|=UINT32_C(255)<<bit;
+    }
+    step.current_bit=0;
+    step.op=LIE_TOPK_KTH_COUNTS;TRY(lie_cuda_topk_launch(a,&z,&step,e));
+    step.op=LIE_TOPK_SCAN_WITHIN;TRY(lie_cuda_topk_launch(a,&z,&step,e));
+    step.op=LIE_TOPK_SCAN_KTH;TRY(lie_cuda_topk_launch(a,&z,&step,e));
+    step.op=LIE_TOPK_GATHER;return lie_cuda_topk_launch(a,&z,&step,e);
+}

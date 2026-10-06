@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Original single/multiblock top-k now has independent C17 planning/submission and
+mechanically preserved CUDA method bodies. 27 recorded source definitions and
+1,088 HOST geometries/layouts match; seven Debug/sanitizer suites pass. Actual
+SDK/CUB query, GPU selection and installed-vendor equivalence remain open.
+Candidate packing/readback and collective selection still precede whole-model
+acceptance. [Current top-k boundary](CUDA-TOPK.md).
+
 Candidate max/first-index and full-row logsumexp now have independent C17
 planning/submission and selected CUDA source translation from the recorded
 PyTorch base. 960 original HOST geometries and six Debug/sanitizer suites pass;
@@ -579,7 +586,7 @@ query/score/row-status spans empty and need no piece-sized scoring workspace.
 The original score/pool arithmetic bodies and standalone combined entry remain.
 
 Two focused contracts pass GCC Debug, Clang Release and ASan/UBSan/LSan.
-Private `.158` native-qsa-pool-window-r1/capsule608cf19e1e9cd57b finishes0/all17
+Private `.158` native-qsa-pool-window-r1/capsule608cf19e1e9cd57b finishes0/all 17
 arms: two ARM64 contracts in each Release/sanitizer configuration, three-unit
 SDK delta, ordinary/sanitized diagnostics and all four CUDA tools. Only three
 archives change;76 other archives remain identical. Forty complete QSA cases

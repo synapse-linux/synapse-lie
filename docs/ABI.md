@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Standalone `cuda_topk.h` ABI1 exposes plain C17 geometry, actual device
+attributes, checked borrowed spans and admission-only CUB temporary plans.
+The compiled SDK version must match before numerical submission; used ranges
+remain disjoint. No ownership transfer, event or accepted State change occurs.
+Keep every loan through caller retirement after partial failure. Numerical
+CUDA source, C17 HOST qualification and pending integration are separate.
+[Exact top-k boundary](CUDA-TOPK.md).
+
 Standalone `cuda_row_reduce.h` ABI1 exposes caller-owned F32 row/temporary/
 max/index/LSE/guard spans and explicit device attributes. The C17 component
 plans and enqueues original reductions without ownership transfer or accepted

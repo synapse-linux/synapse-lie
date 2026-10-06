@@ -577,7 +577,7 @@ private raw activations/packed model bytes are not committed artifacts.
 The complete v0.6.1 reference in `tensorfold-v061-path/` imports all814 official
 files at `17c73e189f5e6a5304cda7ea37f086f9c49b4788`, then applies the sole default
 official recipe patch, yielding815 engine files. `tensorfold-v061-recipe/`
-contains all27 recipe files at `4c0dea8ebe93a1d445d6a716b5a38995ff6e9362`.
+contains all 27 recipe files at `4c0dea8ebe93a1d445d6a716b5a38995ff6e9362`.
 Manifests preserve original blobs, hashes, patch bytes and application identity.
 The engine's Apache-2.0 LICENSE/NOTICE/LICENSES/THIRD_PARTY_NOTICES and prior MIT
 notices remain. The recipe keeps its MIT license; its historical statement about
@@ -925,3 +925,18 @@ coalescing methods into an attributed inert fixture; no CPU model forward occurs
 No ATen runtime, opaque tensor state or project source from another workspace is
 imported. GPU compilation/math and original top-k/packet integration remain
 separate gates; [scope and qualification](../docs/CUDA-ROW-REDUCE.md).
+
+
+`cuda_topk.h` and its C17 dispatcher expose an independent checked top-k
+component. `src/cuda_topk_contract.c` translates original NVIDIA shape/resource
+selectors; `kernels/cuda/topk.cu` binds only raw spans and SDK/CUB primitives.
+`topk_pinned.cuh/.json` are reproducibly extracted from 27 original definitions
+by `extract-pytorch-topk.py`, preserving numerical bodies and adding uniform
+U32 kernel guards. These translated/extracted files retain combined MIT/BSD3
+markers and the referenced original notice. The generated private tensor-layout
+facade imports no runtime tensor/model ownership; production does not link ATen.
+Official CUB wrapper, ceil/collapse helpers and assertion headers are additional
+untouched source references at the same pin, with recorded hashes. CUB remains
+an external SDK dependency; its code is not redistributed. HOST source/geometry
+checks do not qualify CUDA compilation, NVIDIA-vendor equivalence, GPU selection
+or performance. [Top-k scope and receipt](../docs/CUDA-TOPK.md).
