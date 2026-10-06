@@ -1,6 +1,36 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original prompt/round scheduling integrated into core and benchmark — 2026-10-06
+
+The C17 model/platform-neutral `lie_prompt_policy` now reproduces original
+pass_limit, priority/order/piece selection and decode-share timing EWMA. Actual
+collective State/request metadata feeds it; the benchmark consumes core prompt
+and LIVE decode selections. Prompt completion/join order replaces request-index
+decode order. Read-only planning consumes no starvation credits; eight actually
+submitted skipped passes trigger original overdue priority. Idle/full workspace
+and live 2,048-row limits, 64-row rounding, 128-row minimum and .7/.3 EWMA retain
+the original rules. Scheduling defaults on, with original share=0.
+
+Three focused Debug and three ASan/UBSan/LeakSanitizer CTests pass. Sixteen pass
+selections and six timing observations match unchanged frozen original bodies
+over integer/time metadata only. The actual owner checks background, shortest,
+non-arrival join ordering, starvation and one timing observation per completed
+decode round. Actual client HOST compilation passes; 23 fabricated report cases
+pass and reject prompt-schedule/share identity drift. Build preparation exit 2
+(a new Make target during regeneration) is retained; subsequent build exits 0.
+No exhaustive historical constructor campaigns were repeated.
+
+The shared policy adds no numerical CPU forward, HTTP dependency, worker, wait
+or compute queue; reactive per-layer inference remains unchanged. This source
+increment has no new GPU timing yet. Its SDK builder prepares seven C17 units
+and retains unchanged numerical objects; actual SDK/model qualification remains
+required. Original synthetic/MTP warm/cut, prefix snapshots, pending-stream
+suspension, full GPU state/logits, pressure and matched performance remain open.
+[Contract](CUDA-QWEN-COLLECTIVE.md#execution-and-ownership),
+[source/command receipt](benchmarks/2026-10-06/collective-prompt-policy/verification.json).
+Earlier positive timing observations retain their source checkpoint below.
+
 ## One-to-one admission conversion: positive GPU observations — 2026-10-06
 
 The original request/cache admission integration at `872ef87f` now builds

@@ -45,6 +45,9 @@ static void parsers(const char *path) {
     assert(!real("nan",&d) && !real("inf",&d) && !real("0x1p1",&d) && !real("1,5",&d) && d==77);
     char *argv[]={"bench","--model","model","--tokens","tokens","--plan-only","--context","64","--chunk","7",NULL};
     struct bench_options o;assert(options(10,argv,&o) && o.context==64 && o.plan_only);
+    char *share[]={"bench","--model","model","--tokens","tokens","--plan-only","--decode-share","0.5",NULL};
+    assert(!options(8,share,&o));share[7]="0";assert(!options(8,share,&o));
+    share[7]="nan";assert(!options(8,share,&o));share[7]="-1";assert(!options(8,share,&o));
     argv[9]="65";assert(!options(10,argv,&o));argv[9]="7";
     argv[5]="--unknown";assert(!options(10,argv,&o));
     char *repeat[]={"bench","--model","model","--tokens","tokens","--plan-only","--warmups","1","--repetitions","3",NULL};

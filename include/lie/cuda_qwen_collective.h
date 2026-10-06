@@ -5,6 +5,7 @@
 #include "lie/qwen_ple_pipeline.h"
 #include "lie/cache_policy.h"
 #include "lie/memory_live.h"
+#include "lie/prompt_policy.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -40,6 +41,12 @@ typedef struct {
     lie_cache_slot_status slots[16];
     uint32_t capacities[16],prompt_rows[16],output_limits[16],ended_mask;
 } lie_cuda_qwen_collective_admission_status;
+typedef struct {
+    lie_prompt_policy_timing timing;
+    double decode_share;
+    uint64_t passed[16],timed_round;
+    uint32_t background[16],row_limit;
+} lie_cuda_qwen_collective_prompt_status;
 /* TensorFold's one-queue compute/compute_mixed path over the actual shared
  * Buffers, Scratch and State owners. Text/affine4/BF16-or-KV8, world1.
  * MTP and vision algorithms remain separate. No HTTP or per-request worker.
@@ -66,6 +73,25 @@ lie_status lie_cuda_qwen_collective_admit(lie_cuda_qwen_collective *,uint32_t pr
  * This operation adds no worker, wait or compute queue. */
 lie_status lie_cuda_qwen_collective_make_room(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_cuda_qwen_collective_admission_snapshot(lie_cuda_qwen_collective *,lie_cuda_qwen_collective_admission_status *,lie_error *);
+/* Original prompt pass selection lives in the core, shared by every client.
+ * Read-only selection uses actual admitted positions, stable arrival order,
+ * foreground/shortest priority and the eight-pass starvation guard. The live
+ * row bound is2048; idle passes use the configured workspace. No token loan
+ * is returned: client attaches each selected piece's physical prompt IDs.
+ * begin advances passed only for an actual nonempty submitted prompt pass. */
+lie_status lie_cuda_qwen_collective_prompt_select(lie_cuda_qwen_collective *,lie_prompt_policy_piece *,uint32_t capacity,uint32_t *count,lie_error *);
+/* Runnable LIVE slots in original stream-dictionary insertion order: the
+ * prompt pieces' completed join order, which can differ from request arrival.
+ * Read-only; excludes done/waiting requests and preserves outputs on refusal. */
+lie_status lie_cuda_qwen_collective_decode_select(lie_cuda_qwen_collective *,uint32_t *slots,uint32_t capacity,uint32_t *count,lie_error *);
+/* IDLE metadata selection. Share defaults0; background defaults0 on admission.
+ * Caller reports actual completed decode-round duration, before joining new
+ * prompt outputs, once per round. Standalone prompt passes do not update the
+ * original EWMA. These operations add no worker, wait or device submission. */
+lie_status lie_cuda_qwen_collective_prompt_share(lie_cuda_qwen_collective *,double,lie_error *);
+lie_status lie_cuda_qwen_collective_prompt_background(lie_cuda_qwen_collective *,uint32_t slot,uint32_t background,lie_error *);
+lie_status lie_cuda_qwen_collective_prompt_timed(lie_cuda_qwen_collective *,uint64_t duration_ns,lie_error *);
+lie_status lie_cuda_qwen_collective_prompt_snapshot(lie_cuda_qwen_collective *,lie_cuda_qwen_collective_prompt_status *,lie_error *);
 /* Copies token metadata and starts sparse PLE futures. Each slot occurs once;
  * prompt pieces total at most prefill_rows; decode at most depth+1 per slot.
  * Slots must first be admitted. Existing pending streams must all join the

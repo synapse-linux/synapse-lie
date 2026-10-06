@@ -27,6 +27,13 @@ ordering before request publication; focused HOST/sanitizer checks pass, and
 that correction is awaiting GPU qualification. Measurements use 8K input in
 a logical 256K window, rather than a 256K prompt.
 
+Current source also moves original prompt/round selection into the shared C17
+core: foreground/shortest priority, stable arrivals, the eight-pass starvation
+guard, live/idle row bounds and decode-share EWMA. The benchmark consumes core
+selections, including actual prompt-join order for decode. Six focused Debug/
+sanitizer CTests and 16 original selections/six timing observations pass;
+this later scheduling increment awaits its own SDK/GPU comparison.
+
 The entries below describe historical component checkpoints.
 
 Original five-State startup now has a C17 resource owner composing the complete

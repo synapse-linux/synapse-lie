@@ -12,7 +12,8 @@ REPLACEMENTS = {'lie_cuda_qwen_collective': [
     'src/cuda_qwen_collective.c', 'src/cuda_qwen_collective_forward.c',
     'src/cuda_qwen_collective_policy.c']}
 ADDITIONS = {'lie_cache_policy': ['src/cache_policy.c'],
-             'lie_memory_gate': ['src/memory_gate.c']}
+             'lie_memory_gate': ['src/memory_gate.c'],
+             'lie_prompt_policy': ['src/prompt_policy.c']}
 
 
 def digest(path):
@@ -62,7 +63,8 @@ def build(source, sdk, old_source, artifacts_path, output):
     (output/'retained-dependencies.json').write_text(json.dumps(dependencies, indent=2, sort_keys=True)+'\n')
 
     def compile_object(target, name):
-        flag_file = sdk/'CMakeFiles'/(target+'.dir')/'flags.make'
+        flags_target = 'lie_memory_gate' if target == 'lie_prompt_policy' else target
+        flag_file = sdk/'CMakeFiles'/(flags_target+'.dir')/'flags.make'
         fields = dict(line.split(' = ', 1) for line in flag_file.read_text().splitlines() if ' = ' in line)
         assert '-std=c17' in fields['C_FLAGS'], 'Expected qualified C17 compiler options'
         obj = output/'objects'/target/(Path(name).name+'.o')
@@ -70,6 +72,8 @@ def build(source, sdk, old_source, artifacts_path, output):
         argv = ['/usr/bin/cc']
         for field in ('C_DEFINES', 'C_INCLUDES', 'C_FLAGS'):
             argv += shlex.split(fields[field].replace(str(old_source), str(source)))
+        if target == 'lie_prompt_policy':
+            argv += ['-fno-fast-math', '-ffp-contract=off']
         run(argv+['-c', str(source/name), '-o', str(obj)])
         compiled.append({'target': target, 'source': name, 'language': 'C17',
                          'flags_file_sha256': digest(flag_file), 'object_sha256': digest(obj)})
@@ -146,7 +150,7 @@ def build(source, sdk, old_source, artifacts_path, output):
                if p.is_file() and (p.suffix == '.a' or p.name == 'synapse-lie-bench')}
     changed = sorted(n for n, h in baseline.items() if current[n] != h)
     assert changed == ['liblie_cuda_qwen_collective.a'], 'Unexpected changed qualified archive'
-    assert len(compiled) == 6, 'Unexpected C17 compilation inventory'
+    assert len(compiled) == 7, 'Unexpected C17 compilation inventory'
     summary = {'exit_code': 0, 'compiled': compiled, 'compiled_c17_units': len(compiled),
                'numerical_units_recompiled': 0, 'changed_archives': changed,
                'added_archives': sorted('lib'+target+'.a' for target in ADDITIONS),

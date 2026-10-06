@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Original prompt/round scheduling now feeds actual collective inference from
+the shared C17 core rather than a fixed benchmark-client loop. Priority,
+starvation, live/idle row bounds, decode-share EWMA and actual prompt-join
+decode order are integrated. Sixteen unchanged-original selections and six
+EWMA observations match in focused HOST controls; owner/sanitizer checks pass.
+SDK/model/state/pressure and matched performance qualification of this source
+increment remain open. This does not replace the MTP-dependent cut/prefix
+snapshot path or original synthetic startup. Preceding GPU observations follow.
+
 Current source connects original request admission and MemoryGate to actual
 collective State/allocator owners: full-prompt growth, count clipping, LIFO
 slots, take/give/shrink/empty and oldest-first/newest-first pressure decisions.

@@ -26,6 +26,14 @@ A waiting pending stream cannot be omitted from shared scratch
 without retirement; full-cohort refusal remains. HOST controls qualify this
 binding; full GPU state/pressure comparison remains open.
 
+Collective scheduling metadata is owned by the inference core: each physical
+slot's background/skipped-pass state resets on admission, and prompt completion
+records its actual decode join order. Planning is read-only; original timing
+estimates persist across requests on the same owner. No cache row, recurrent
+state, pending acceptance or ngram history changes during planning. Numerical
+state still requires the existing actual completion frontiers and full pending
+cohort; this scheduling increment has no additional GPU state qualification.
+
 Historical component contracts follow.
 
 The additive original physical State owner uses one CONV allocation, two

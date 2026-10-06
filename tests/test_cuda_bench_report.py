@@ -120,6 +120,18 @@ class CudaReport(unittest.TestCase):
         rows[-2]['failed'] = 1
         with self.assertRaises(ValueError): self.read(rows)
 
+    def test_prompt_schedule_and_decode_share_identity(self):
+        rows = fixture()
+        rows[0].update(prefill_schedule='original-priority', decode_share=0.5)
+        rows[2].update(prefill_schedule='original-priority', decode_share=0.5)
+        self.assertEqual(self.read(rows)['runs'][0]['timing']['decode_share'], 0.5)
+        for values in [dict(prefill_schedule='client-order'), dict(decode_share=0),
+                       dict(decode_share=-1), dict(decode_share=True), dict(decode_share=float('nan'))]:
+            bad = copy.deepcopy(rows); bad[2].update(values)
+            with self.assertRaises(ValueError): self.read(bad)
+        bad = copy.deepcopy(rows); bad[0]['decode_share'] = -1
+        with self.assertRaises(ValueError): self.read(bad)
+
     def test_exact_metrics_and_no_inferred_identity(self):
         r = self.read(fixture(2));run = r['runs'][0]
         self.assertIsNone(r['identity']['synthetic'])

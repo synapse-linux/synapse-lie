@@ -101,6 +101,37 @@ algorithms remain with their separate forks.
 
 ## Execution and ownership
 
+Original round selection is now owned by the core. The model/platform-neutral
+`lie_prompt_policy` reproduces `pass_limit`, `_order`, `_pieces` and `_timed`:
+overdue prompts first after eight skipped passes, then foreground, fewer rows
+remaining and stable arrival; a pass ends at its next stop and at most 16 prompt
+endings. Actual collective request positions and priorities feed this policy.
+Read-only selection advances no counters. An actually submitted nonempty pass
+resets selected counters and increments excluded filling requests, as original
+`_note_passed`; completed prompt pieces join decode in their actual completion
+order rather than request-index order.
+
+Idle passes use the configured prompt workspace; live replies retain the
+original 2,048-row ceiling. `--decode-share` defaults to 0, matching upstream. A
+positive share uses measured decode/mixed rounds and the original .7/.3 EWMA,
+64-row rounding and 128-row minimum. Standalone prompt passes do not update the
+EWMA. Core APIs select prompt pieces/LIVE slots, set foreground/background or
+share, accept actual round durations and snapshot policy observations. The
+benchmark attaches input IDs and reports timings; it implements no selection
+formula. No HTTP dependency, model arithmetic, worker, wait or queue is added
+by scheduling policy. `prefill_schedule`/`decode_share` identity is retained in
+plan/run records and report drift is refused.
+
+Focused Debug and ASan/UBSan/LeakSanitizer owner/policy tests pass. Sixteen
+selections and six EWMA observations match unchanged frozen original function
+bodies using integer/time metadata only. The actual owner tests background
+priority, eight real submitted starvation passes, repeated read-only selection,
+non-arrival decode join order and duplicate timing refusal. The client compiles
+against HOST CUDA interfaces and 23 fabricated report cases pass. This source
+increment has no new SDK/GPU/model/throughput qualification yet; the admission
+timings above remain bound to preceding source. MTP-dependent cut/prefix
+snapshots and waiting pending-stream suspension still require integration.
+
 One existing CUDA queue executes a layer's decode pre-MoE work, prompt
 pre-MoE work, then one joined MoE. Decode uses the complete active cohort;
 prefill preserves per-State segments and 256-row attention tiles. GDN prompt

@@ -154,9 +154,16 @@ lie_status lie_cuda_qwen_collective_begin(lie_cuda_qwen_collective *p,const lie_
         for(uint32_t j=0;j<w->rows;++j)if(w->tokens[j]<0 || (uint32_t)w->tokens[j]>=p->c->vocab)return fail(e,LIE_INVALID,"Collective token is outside vocabulary");
     }
     if(rows[1]>p->options.prefill_rows || rows[0]>p->view.layout->gdn.core.max_rows || ends>16)return fail(e,LIE_RESOURCE_LIMIT,"Collective row capacity exceeded");
+    if(ends>UINT64_MAX-p->next_join_id)return fail(e,LIE_RESOURCE_LIMIT,"Collective join order exhausted");
     for(uint32_t i=0;i<p->options.slots;++i)if(p->pending_kept[i] && !(used&(1u<<i)))return fail(e,LIE_RESOURCE_LIMIT,"Every pending stream must join the collective");
     /* Everything below can submit ordered copies: uncertain failure poisons. */
     p->phase=LIE_QCOL_FAILED;
+    if(rows[1])for(uint32_t i=0;i<p->options.slots;++i) {
+        lie_cache_slot_status s;TRY(lie_cache_policy_slot(p->policy,i,&s,e));
+        if(s.phase==LIE_CACHE_SLOT_FILLING) {
+            p->passed[i]=used&(1u<<i)?0:p->passed[i]==UINT64_MAX?UINT64_MAX:p->passed[i]+1;
+        } else p->passed[i]=0;
+    }
     for(unsigned r=0;r<2;++r) {lie_qcol_batch *b=p->batch+r;b->rows=b->count=b->ends_count=b->pending_active=b->staged=0;b->pending=(lie_cuda_hc_writeback_args){0};}
     p->layer=p->linear=p->embedded=p->head_rows[0]=p->head_rows[1]=p->commit_queued=0;
     for(uint32_t i=0;i<count;++i) {const lie_cuda_qwen_collective_window *w=windows+i;lie_qcol_batch *b=p->batch+w->prefill;
@@ -211,6 +218,7 @@ static lie_status finish_commit(lie_cuda_qwen_collective *p,lie_error *e) {
             for(uint32_t j=0;j<n;++j) {int64_t at=(int64_t)s.rows-n+j;history[j]=at>=0?ids[at]:history[n+at];}}
         p->positions[s.slot]+=s.rows;p->pending_kept[s.slot]=r?0:s.rows;
         if(r && p->positions[s.slot]==p->prompt_rows[s.slot]) {
+            p->joined[s.slot]=p->next_join_id++;
             lie_cache_slot_status request;TRY(lie_cache_policy_slot(p->policy,s.slot,&request,e));request.phase=LIE_CACHE_SLOT_LIVE;
             TRY(lie_cache_policy_set_slot(p->policy,s.slot,&request,e));
         }

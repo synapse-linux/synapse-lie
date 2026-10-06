@@ -41,6 +41,10 @@ struct lie_cuda_qwen_collective {
     lie_cache_policy *policy;lie_memory_live_options live_options;
     uint32_t prompt_rows[LIE_QCOL_SLOTS],output_limits[LIE_QCOL_SLOTS],ended_mask;
     uint64_t next_stream_id;
+    uint64_t passed[LIE_QCOL_SLOTS],timed_round;
+    uint32_t background[LIE_QCOL_SLOTS];double decode_share;
+    lie_prompt_policy_timing prompt_timing;
+    uint64_t joined[LIE_QCOL_SLOTS],next_join_id;
     uint32_t weights_pinned,memory_pinned,pipeline_pinned,slots_held,drained;
     lie_cuda_completion *completion;
     lie_cuda_completion_ticket completion_ticket;

@@ -1,0 +1,34 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_PROMPT_POLICY_H
+#define LIE_PROMPT_POLICY_H
+#include "lie/core.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+#define LIE_PROMPT_POLICY_MAX 16u
+typedef struct {
+    uint32_t rows,live_rows,minimum,ends,guard;
+    double share;
+} lie_prompt_policy_options;
+typedef struct {
+    double round_seconds,row_seconds;
+    uint32_t has_round,has_row;
+} lie_prompt_policy_timing;
+typedef struct {
+    uint32_t slot,start,length,next_stop,background;
+    uint64_t arrival,passed;
+} lie_prompt_policy_request;
+typedef struct {uint32_t slot,start,rows,logits;} lie_prompt_policy_piece;
+/* Model/platform-independent original pass_limit, _order, _pieces and _timed.
+ * Caller owns request/state metadata; these functions allocate no memory and
+ * perform no model arithmetic, I/O, wait or worker submission. Stable arrival
+ * breaks equal priority/remaining-row keys. next_stop=0 means the prompt end.
+ * Selection is read-only: only the actual submitted pass advances passed.
+ * Refusal preserves destinations, including *count and timing observations. */
+lie_status lie_prompt_policy_limit(const lie_prompt_policy_options *,const lie_prompt_policy_timing *,uint32_t live,uint32_t *,lie_error *);
+lie_status lie_prompt_policy_select(const lie_prompt_policy_options *,const lie_prompt_policy_timing *,uint32_t live,const lie_prompt_policy_request *,uint32_t,lie_prompt_policy_piece *,uint32_t capacity,uint32_t *count,lie_error *);
+lie_status lie_prompt_policy_timed(lie_prompt_policy_timing *,double seconds,uint32_t prompt_rows,lie_error *);
+#ifdef __cplusplus
+}
+#endif
+#endif

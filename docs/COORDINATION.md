@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Prompt/round scheduling HOST scope — 2026-10-06
+
+The shared policy and actual collective/bench integration were developed only
+in feature/dgx-spark with focused local inert DEVICE/metadata fixtures. No own
+remote job/client/build/lease/waiter/reservation/handle/standing admission was
+started for this increment. .157/.161/DS4 remain unused. A following dedicated
+.158 SDK/model plan is not admission: it still requires fresh original lease,
+process/reference, host/memory and firmware-margin thermal checks. Main-root
+messages confirm its separate .161 r33 preparation without .157/.158 use;
+unobserved peer reports are not adopted as DGX evidence.
+
 ## Admission incremental SDK/model closure — 2026-10-06
 
 The dedicated .158 original lease device 66306/inode 35395086 was freshly

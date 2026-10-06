@@ -1,5 +1,13 @@
 # Provenance and dependency boundaries
 
+The first-party MIT model/platform-neutral prompt policy independently
+translates frozen TensorFold `prompt_plan.pass_limit` and MultiDecoder
+`_order`/`_pieces`/`_timed`; production collective bindings own passed counters
+and actual prompt-join order. Unchanged original bodies execute only over
+integer/time HOST scheduling metadata, with no Torch/model runtime. Source pin
+17c73e18 and upstream notices remain unchanged. Focused HOST/sanitizer checks
+qualify scheduling/ownership; this later increment has no new GPU qualification.
+
 The shared C17 collective executor independently translates the official frozen
 TensorFold v0.6.1 `multi.py`/`forward.py` orchestration, composing the existing
 attributed numerical ports and original buffer/GDN/State owners. Upstream pin

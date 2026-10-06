@@ -35,6 +35,14 @@ exit 1); standalone native exports succeed. Explicit comparison plots remain
 observational and bind retained source-qualified records externally.
 [Timings, exports and limits](CUDA-QWEN-COLLECTIVE.md#admission-gpu-result-and-observed-improvements).
 
+Current collective plan/run records identify `prefill_schedule=original-priority`
+and explicit `decode_share`; reports reject plan/run or resident-trial drift.
+The additive core prompt snapshot exposes original EWMA round/row seconds,
+their initialized flags, per-slot background/skipped-pass counters, current
+row bound and last timed round. These are scheduling observations, not device
+time, utilization, model correctness or reactive speedup. The latest policy
+increment is HOST-qualified; preceding GPU timing claims retain their source.
+
 Historical component contracts follow.
 
 Original shared startup now separately plans exact initial requested payload,

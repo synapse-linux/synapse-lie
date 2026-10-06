@@ -38,6 +38,7 @@ struct bench_options {
     uint32_t context,chunk,outputs,users,kv_bits,timeout,plan_only,ignore_eos,keep_prefill_logits,io_workers;
     uint32_t resident,warmups,repetitions,host_sampling,original_gdn;
     uint64_t budget;
+    double decode_share;
     lie_sampling sampling;
 };
 static int integer(const char *s,uint64_t maximum,uint64_t *out) {
@@ -57,6 +58,7 @@ static int real(const char *s,double *out) {
 }
 static int options(int argc,char **argv,struct bench_options *out) {
     struct bench_options o={.output="-",.context=8192,.chunk=256,.outputs=32,.users=1,.kv_bits=8,.timeout=600,.io_workers=16,.repetitions=1,.sampling={1234,1,.95,20}};
+    uint32_t share_requested=0;
     for(int i=1;i<argc;++i) {
         const char *key=argv[i];
         if(!strcmp(key,"--prefill-heads")) { o.keep_prefill_logits=1;continue; }
@@ -68,6 +70,7 @@ static int options(int argc,char **argv,struct bench_options *out) {
         else if(!strcmp(key,"--tokens"))o.tokens=v;
         else if(!strcmp(key,"--output"))o.output=v;
         else if(!strcmp(key,"--temperature")) { if(!real(v,&o.sampling.temperature))return 0; }
+        else if(!strcmp(key,"--decode-share")) { if(!real(v,&o.decode_share) || o.decode_share<0)return 0;share_requested=1; }
         else if(!strcmp(key,"--top-p")) { if(!real(v,&o.sampling.top_p) || o.sampling.top_p<0 || o.sampling.top_p>1)return 0; }
         else if(!strcmp(key,"--seed")) { if(!integer(v,UINT64_MAX,&o.sampling.seed))return 0; }
         else if(!strcmp(key,"--sampling")) { if(!strcmp(v,"host"))o.host_sampling=1;else if(!strcmp(v,"device"))o.host_sampling=0;else return 0; }
@@ -96,7 +99,8 @@ static int options(int argc,char **argv,struct bench_options *out) {
        !o.repetitions || o.repetitions>BENCH_TRIALS || o.warmups>BENCH_TRIALS-o.repetitions ||
        !o.io_workers || o.io_workers>64 || !o.context || o.context>BENCH_CONTEXT || !o.chunk || o.chunk>o.context ||
        !o.outputs || o.outputs>BENCH_OUTPUT || o.outputs>=o.context || !o.users || o.users>BENCH_USERS ||
-       (o.kv_bits!=8 && o.kv_bits!=16) || !o.timeout || o.timeout>7200 || (!o.plan_only && !o.budget))return 0;
+       (o.kv_bits!=8 && o.kv_bits!=16) || !o.timeout || o.timeout>7200 || (!o.plan_only && !o.budget) ||
+       (share_requested && o.original_gdn!=2))return 0;
     *out=o;return 1;
 }
 static int whitespace(int c) { return c==' ' || c=='\n' || c=='\r' || c=='\t' || c=='\v' || c=='\f'; }
@@ -385,6 +389,7 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     fprintf(out,",\"gdn_flow\":\"%s\",\"cache_reserve_positions\":%u,\"cache_physical_positions\":%u,\"qsa_block_stride\":%u",o->original_gdn==2?"collective":o->original_gdn?"original-pending":"eager",p.cache_reserve,p.cache_capacity,p.qsa_blocks);
 #ifdef LIE_CUDA_COLLECTIVE
     if(o->original_gdn==2)fprintf(out,",\"collective_slots\":%u,\"collective_device_bytes\":%"PRIu64",\"collective_pinned_bytes\":%"PRIu64",\"collective_metadata_bytes\":%"PRIu64,p.collective.slots,p.collective_sizes.device_bytes,p.collective_sizes.pinned_bytes,p.collective_sizes.metadata_bytes);
+    if(o->original_gdn==2)fprintf(out,",\"prefill_schedule\":\"original-priority\",\"decode_share\":%.17g",o->decode_share);
 #endif
     fprintf(out,",\"cache_policy\":\"%s\",\"cache_initial_positions\":%u,\"cache_growth_positions\":%u,\"cache_admission_extra_positions\":%u",o->original_gdn?"native-dynamic":"fixed",o->original_gdn && p.cache_capacity>256?256:p.cache_capacity,o->original_gdn?8192:0,o->original_gdn?8:0);
     fprintf(out,",\"memory_policy\":\"%s\",\"compute_queue\":\"%s\",\"memory_metadata_bytes\":%"PRIu64,o->original_gdn?"shared-native-pool":"private-arenas",o->original_gdn?"shared-ordered":"private-per-session",p.memory_metadata);
@@ -509,6 +514,7 @@ static void usage(void) {
           "  --gdn-flow eager|original  Original retained pending decode (qualification opt-in)\n"
 #ifdef LIE_CUDA_COLLECTIVE
           "  --gdn-flow collective  Shared five-State mixed decode/prefill path (qualification opt-in)\n"
+          "  --decode-share N      Original live decode/pass time share (default 0; collective only)\n"
 #endif
           "  --warmups N --repetitions N  Resident trials, one weight load (total <=128); original flow reuses slots\n"
           "  --prefill-heads  Compute unused intermediate prompt logits for comparison\n"

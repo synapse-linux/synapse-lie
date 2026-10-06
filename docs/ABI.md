@@ -21,6 +21,15 @@ cycles, without changing public layouts. The benchmark opt-in uses this ABI;
 HTTP integration and complete model qualification remain open.
 [Contract](CUDA-QWEN-COLLECTIVE.md).
 
+Additive collective prompt/decode selection, priority/share, timing and policy
+snapshot functions preserve options ABI2 and all existing public layouts.
+The pure C17 `lie_prompt_policy` contract is model/platform-independent; its
+read-only selection preserves outputs on refusal. Actual begin alone advances
+starvation counters; only completed decode rounds accept one EWMA observation.
+Clients attach token IDs to selected pieces; policy owns no HTTP or token loan.
+Original prompt-join order determines LIVE decode order. These additions have
+focused HOST/sanitizer and original scheduling metadata qualification only.
+
 Historical component contracts follow.
 
 Additive Qwen-slots ABI1 exposes complete shared startup and original typed

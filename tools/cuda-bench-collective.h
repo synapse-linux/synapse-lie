@@ -18,6 +18,7 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
 #define COLLECT(call,label) do {r=(call);if(r!=LIE_OK) {diagnostic(label,r,&error);status=3;goto done;} } while(0)
 #define CUDA_COLLECT(call,label) do {cudaError_t ce_=(call);if(ce_!=cudaSuccess) {snprintf(error.message,sizeof(error.message),"%s",cudaGetErrorString(ce_));diagnostic(label,LIE_BACKEND_FAILED,&error);status=3;goto done;} } while(0)
     if(!*owner)COLLECT(lie_cuda_qwen_collective_create_with_memory(weights,memory,io,pipeline,&plan->collective,live_options,owner,&error),"collective creation");
+    COLLECT(lie_cuda_qwen_collective_prompt_share(*owner,o->decode_share,&error),"collective prompt share");
     COLLECT(lie_cuda_qwen_collective_snapshot(*owner,&initial,&error),"collective counters");
     COLLECT(lie_cuda_qwen_collective_admission_snapshot(*owner,&initial_admission,&error),"initial admission counters");
     for(unsigned i=0;i<16;++i)user_for_slot[i]=UINT32_MAX;
@@ -48,12 +49,19 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
         }
         if(finished==o->users)break;
         lie_cuda_qwen_collective_window windows[BENCH_USERS];uint32_t wn=0,role_rows[2]={0},slot_row[BENCH_USERS],slot_role[BENCH_USERS];
-        uint32_t prompt_budget=o->chunk;
-        for(uint32_t i=0;i<o->users;++i)if(admitted[i] && !done[i] && !admission.slots[slot[i]].waiting && prompt[i]==n) {slot_row[i]=role_rows[0]++;slot_role[i]=0;windows[wn++]=(lie_cuda_qwen_collective_window){slot[i],0,1,1,next+i};}
-        for(uint32_t i=0;i<o->users && prompt_budget;++i)if(admitted[i] && !done[i] && prompt[i]<n) {
-            uint32_t take=n-prompt[i];if(take>prompt_budget)take=prompt_budget;
-            uint32_t last=take==n-prompt[i];slot_role[i]=1;slot_row[i]=role_rows[1];role_rows[1]+=last;
-            windows[wn++]=(lie_cuda_qwen_collective_window){slot[i],1,take,last,ids+prompt[i]};prompt_budget-=take;
+        uint32_t live_slots[BENCH_USERS],live_n=0;
+        COLLECT(lie_cuda_qwen_collective_decode_select(*owner,live_slots,BENCH_USERS,&live_n,&error),"original decode selection");
+        for(uint32_t j=0;j<live_n;++j) {
+            uint32_t i=user_for_slot[live_slots[j]];if(i>=o->users || !admitted[i] || done[i] || prompt[i]!=n) {status=3;goto done;}
+            slot_row[i]=role_rows[0]++;slot_role[i]=0;windows[wn++]=(lie_cuda_qwen_collective_window){slot[i],0,1,1,next+i};
+        }
+        lie_prompt_policy_piece pieces[BENCH_USERS];uint32_t pieces_n=0;
+        COLLECT(lie_cuda_qwen_collective_prompt_select(*owner,pieces,BENCH_USERS,&pieces_n,&error),"original prompt selection");
+        for(uint32_t j=0;j<pieces_n;++j) {
+            lie_prompt_policy_piece piece=pieces[j];uint32_t i=user_for_slot[piece.slot];
+            if(i>=o->users || !admitted[i] || done[i] || piece.start!=prompt[i]) {status=3;goto done;}
+            slot_role[i]=1;slot_row[i]=role_rows[1];role_rows[1]+=piece.logits;
+            windows[wn++]=(lie_cuda_qwen_collective_window){piece.slot,1,piece.rows,piece.logits,ids+piece.start};
         }
         if(!wn) {fputs("Collective has no runnable admitted request\n",stderr);status=3;goto done;}
         uint64_t round_start=now_ns();COLLECT(lie_cuda_qwen_collective_begin(*owner,windows,wn,&error),"collective begin");
@@ -96,8 +104,11 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
                 struct pollfd fd={lie_cuda_qwen_collective_fd(*owner),POLLIN,0};if(wait_for(&fd,1,10)<0) {status=3;goto done;}
             }
         } while(snapshot.phase!=LIE_QCOL_IDLE);
-        uint64_t published=now_ns()-start;
+        uint64_t published=now_ns()-start;uint32_t timed=0;
         for(uint32_t j=0;j<sn;++j) {uint32_t i=sample_slots[j];int32_t token;
+            if(slot_role[i]==1 && role_rows[0] && !timed) {
+                COLLECT(lie_cuda_qwen_collective_prompt_timed(*owner,now_ns()-round_start,&error),"original mixed round timing");timed=1;
+            }
             if(device_sample) {lie_cuda_sampling_result s=((lie_cuda_sampling_result *)sample_host)[i];if(s.status || s.token<0) {status=3;goto done;}token=s.token;}
             else COLLECT(lie_sampler_bf16(sampler,(uint16_t *)sample_host+(size_t)i*c->vocab,c->vocab,counts[i],&token,&error),"host sampling");
             if(!counts[i])prefill_ns[i]=published;
@@ -107,6 +118,7 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
             positions[i]=snapshot.positions[slot[i]];
             if(counts[i]==limits[i] || eos) {done[i]=1;finish[i]=eos?1:2;end_ns[i]=published;++finished;COLLECT(lie_cuda_qwen_collective_reset(*owner,slot[i],&error),"completed slot retirement");}
         }
+        if(role_rows[0] && !timed)COLLECT(lie_cuda_qwen_collective_prompt_timed(*owner,now_ns()-round_start,&error),"original decode round timing");
     }
     if(memory_ends)status=3;
     end=now_ns();rounds=snapshot.rounds-initial.rounds;moes=snapshot.moe_launches-initial.moe_launches;mixed=snapshot.mixed_layers-initial.mixed_layers;
@@ -121,6 +133,7 @@ done:
     if(!o->resident) {fputs("{\"event\":\"input\",\"ids\":[",out);for(uint32_t i=0;i<n;++i)fprintf(out,"%s%d",i?",":"",ids[i]);fputs("]}\n",out);}
     fprintf(out,"{\"event\":\"run\",\"status\":%d,\"mode\":\"ar\",\"gdn_flow\":\"collective\",\"sampling_backend\":\"%s\",\"prefill_logits\":\"last\",\"seed\":%"PRIu64",\"temperature\":%.17g,\"top_k\":%u,\"top_p\":%.17g,\"ignore_eos\":%s,\"setup_ns\":%"PRIu64",\"generation_ns\":%"PRIu64",\"collective_rounds\":%"PRIu64",\"mixed_layers\":%"PRIu64",\"moe_launches\":%"PRIu64,status,device_sample?"device":"host",o->sampling.seed,o->sampling.temperature,o->sampling.top_k,o->sampling.top_p,o->ignore_eos?"true":"false",setup_ns,start?end-start:0,rounds,mixed,moes);
     if(o->resident)fprintf(out,",\"retirement_ns\":%"PRIu64,now_ns()-end);else fprintf(out,",\"load_ns\":%"PRIu64,load_ns);
+    fprintf(out,",\"prefill_schedule\":\"original-priority\",\"decode_share\":%.17g",o->decode_share);
     fprintf(out,",\"admission\":{\"policy\":\"original-cache-policy\",\"room_bytes\":%"PRIu64",\"reserve_bytes\":%"PRIu64",\"held_bytes\":%"PRIu64",\"peak_held_bytes\":%"PRIu64",\"waits\":%"PRIu64",\"ends\":%"PRIu64",\"free_slots\":%u,\"peak_capacity\":%u}}\n",admission.policy.gate.room_bytes,admission.policy.gate.reserve_bytes,admission.policy.gate.held_bytes,peak_held,admission.policy.gate.waits-initial_admission.policy.gate.waits,admission.policy.gate.ends-initial_admission.policy.gate.ends,admission.policy.free_slots,peak_capacity);
     for(uint32_t i=0;i<o->users;++i) {
         uint64_t first=counts[i]?times[(size_t)i*o->outputs]:0,last=counts[i]?times[(size_t)i*o->outputs+counts[i]-1]:0;
