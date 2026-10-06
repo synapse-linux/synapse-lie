@@ -1,5 +1,17 @@
 # C17 prefix state and RAM cache
 
+The additive dynamic CUDA state owns shared C17 ordered storage/pool policy.
+Initial256/8192-step growth copies accepted cache prefixes while preserving
+history/position and recurrent/convolution/PLE banks. Grow only IDLE/no holds;
+begin refuses unallocated space and never substitutes per-piece growth for
+whole-prompt admission. Metadata snapshot exposes published capacity/version
+and separate accounting/payload/allocated/reserved bytes; unpublished failed
+construction reports capacity0. Partial allocations remain owned on failure.
+The storage graph borrows exact actual extents against its fixed workspace
+limit; capacity/table/cache loans survive until completion/failed draining.
+36 focused HOST executions pass. Original pending-cycle/session/execution
+selection and fresh GPU/model evidence remain. [Scope](CACHE-STORAGE.md#dynamic-cuda-state-and-graph-host-checkpoint).
+
 The additive ordered cache owner publishes capacity/version after all groups
 are submitted in backend queue order. Old buffers retire after preceding
 readers without an intervening device wait. Holds prevent relocation; failure

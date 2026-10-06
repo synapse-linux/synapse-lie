@@ -29,6 +29,8 @@ typedef struct {
     lie_row_pointer_loan loans[LIE_QWEN_MLX_LAYERS*6];
     lie_cuda_span positions[1];
     lie_cuda_attn_multi_binding bindings[LIE_QWEN_MLX_LAYERS];
+    uint32_t capacities[1];
+    lie_cuda_attn_multi_storage_binding storage_bindings[LIE_QWEN_MLX_LAYERS];
     lie_row_tables_info info;
 } lie_qwen_graph_tables;
 #ifdef __cplusplus
@@ -46,7 +48,11 @@ lie_status lie_qwen_graph_attention(lie_qwen_graph_build *,uint32_t,const lie_cu
 lie_status lie_qwen_graph_ple(lie_qwen_graph_build *,uint32_t,const lie_cuda_qwen_ple_weights *,lie_cuda_ple_args *,lie_cuda_span *,lie_affine4_layout *,lie_error *);
 lie_status lie_qwen_graph_head(lie_qwen_graph_build *,const lie_cuda_qwen_global_weights *,lie_cuda_head_args *,lie_error *);
 lie_status lie_qwen_graph_tables_plan(const lie_qwen_mlx_config *,const lie_cuda_qwen_graph_options *,lie_qwen_graph_table_sizes *,lie_error *);
+lie_status lie_qwen_graph_tables_storage_plan(const lie_qwen_mlx_config *,const lie_cuda_qwen_graph_options *,lie_qwen_graph_table_sizes *,lie_error *);
 lie_status lie_qwen_graph_tables_prepare(const lie_qwen_mlx_config *,const lie_cuda_qwen_graph_options *,
+    const lie_cuda_qwen_state_view *,uint32_t position,uint32_t rows,const lie_qwen_graph_table_sizes *,
+    void *pinned,lie_cuda_span device_ints,lie_cuda_span device_pointers,lie_qwen_graph_tables *,lie_error *);
+lie_status lie_qwen_graph_tables_storage_prepare(const lie_qwen_mlx_config *,const lie_cuda_qwen_graph_options *,uint32_t cache_capacity,
     const lie_cuda_qwen_state_view *,uint32_t position,uint32_t rows,const lie_qwen_graph_table_sizes *,
     void *pinned,lie_cuda_span device_ints,lie_cuda_span device_pointers,lie_qwen_graph_tables *,lie_error *);
 #endif

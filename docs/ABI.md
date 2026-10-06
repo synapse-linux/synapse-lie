@@ -1,5 +1,17 @@
 # Experimental transitional execution ABI 2
 
+Additive cache-pool ABI1, dynamic state constructors/planner/snapshot/ensure
+and storage graph constructors/planner preserve existing public option/size/
+state/view layouts and execution ABI3. The pool is creator-owned on a single
+immutable ordered queue. State growth requires IDLE/no holds; existing borrowed
+cache views end on growth. Published capacity/version are separate from fixed
+logical/physical limits and conservative planning budgets. The storage graph
+checks the limit plus exact actual loans and owns separate immutable capacity
+metadata through READY/failed drain, included in two existing table uploads.
+The dynamic constructor requires the original cycle at graph begin; session/
+execution/bench selection is pending.36 focused HOST executions pass; no new
+GPU/model or performance acceptance. [Contracts](CACHE-STORAGE.md#dynamic-cuda-state-and-graph-host-checkpoint).
+
 Cache-storage ABI1 gains an additive ordered-ops type/constructor without
 changing legacy options/status/ops structs or its completion-fenced contract.
 The backend's retire callback must enqueue safe reclamation after all preceding

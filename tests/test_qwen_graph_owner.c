@@ -17,6 +17,7 @@ static const lie_qwen_model_weights *catalogue;
 static int preparation_fixture,flow_config_fixture;static unsigned private_streams,prepare_calls,readouts,boundary_flushes,finish_copies;
 static lie_qwen_mlx_config flow_config;
 static int multi_fixture,multi_decode;static unsigned multi_layers,prefill_layers,table_uploads,table_completions,table_queued,sync_calls;
+static int storage_fixture;static uint32_t actual_capacity;
 static void *host_pin;static size_t host_pin_bytes;
 static struct { void *dst;const void *src;size_t bytes;unsigned char saved[8192]; } table_copy[2];
 static lie_cuda_attn_multi_binding table_bindings[2];
@@ -142,7 +143,8 @@ lie_status lie_cuda_qwen_cycle_begin(lie_cuda_qwen_state *s,lie_cuda_qwen_state_
 lie_status lie_cuda_qwen_cycle_layer(lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,uint32_t li,const lie_cuda_gdn_cycle_weights *w,lie_cuda_gdn_round_args *out,lie_error *e){(void)s;(void)t;(void)li;(void)w;(void)out;(void)e;assert(0);return LIE_INVALID;}
 lie_status lie_qwen_cycle_binding(lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,lie_cuda_gdn_cycle **out,lie_pending_rows_ticket *pending,lie_error *e){(void)s;(void)t;(void)out;(void)pending;(void)e;assert(0);return LIE_INVALID;}
 lie_status lie_cuda_linear_cycle_enqueue(const lie_cuda_linear_cycle_args *a,lie_cuda_gdn_cycle *c,lie_pending_rows_ticket t,uint32_t li,const lie_cuda_hc_writeback_args *in,const lie_cuda_hc_prompt_profile p[2],uint32_t q,lie_cuda_span g,lie_cuda_hc_writeback_args *out,lie_error *e){(void)a;(void)c;(void)t;(void)li;(void)in;(void)p;(void)q;(void)g;(void)out;(void)e;assert(0);return LIE_INVALID;}
-lie_status lie_cuda_qwen_state_cache_capacity(lie_cuda_qwen_state *s,uint32_t *out,lie_error *e) { (void)e;assert(s==&state);*out=s->layout.cache_capacity;return LIE_OK; }
+lie_status lie_cuda_qwen_state_cache_capacity(lie_cuda_qwen_state *s,uint32_t *out,lie_error *e) { (void)e;assert(s==&state);*out=storage_fixture?actual_capacity:s->layout.cache_capacity;return LIE_OK; }
+lie_status lie_cuda_qwen_state_cache_snapshot(lie_cuda_qwen_state *s,lie_cuda_qwen_cache_status *out,lie_error *e) { (void)e;assert(s==&state && storage_fixture);*out=(lie_cuda_qwen_cache_status){.capacity=actual_capacity,.limit=s->layout.cache_capacity};return LIE_OK; }
 lie_status lie_cuda_qwen_state_configuration(lie_cuda_qwen_state *s,const lie_qwen_mlx_config **c,const lie_cuda_qwen_state_options **o,lie_error *e) { (void)e;assert(s==&state);*c=&s->config;*o=&s->options;return LIE_OK; }
 lie_status lie_cuda_qwen_state_borrow(lie_cuda_qwen_state *s,lie_cuda_qwen_state_view *out,lie_error *e) { (void)e;assert(s==&state);*out=(lie_cuda_qwen_state_view){.stream=s->stream,.position={(char*)s->arena+s->layout.position.offset,4},.ids={(char*)s->arena+s->layout.ids.offset,s->layout.ids.bytes},.layers=s->layer,.ple=s->ple,.rows=s->status.rows,.current=s->status.current};return LIE_OK; }
 lie_status lie_cuda_qwen_state_hold(lie_cuda_qwen_state *s,lie_error *e) { (void)e;assert(s==&state);if(fault())return LIE_BACKEND_FAILED;++s->status.holds;return LIE_OK; }
@@ -178,14 +180,14 @@ lie_status lie_cuda_attn_layer_deferred_enqueue(const lie_cuda_attn_layer_args *
 lie_status lie_cuda_attn_layer_deferred_prefill_storage_enqueue(const lie_cuda_attn_layer_args *a,uint32_t capacity,
     const lie_cuda_hc_writeback_args *incoming,const lie_cuda_hc_prompt_profile p[2],uint32_t qualified,
     lie_cuda_span guard,lie_cuda_hc_writeback_args *out,lie_error *e) {
-    assert(multi_fixture && !multi_decode && !table_queued && capacity==state.layout.cache_capacity);
+    assert(multi_fixture && !multi_decode && !table_queued && capacity==(storage_fixture?actual_capacity:state.layout.cache_capacity));
     assert(a->attention.prep.rows==state.status.rows && a->attention.tile_rows==(state.status.rows<256?state.status.rows:256));
-    assert(a->attention.prep.capacity==capacity && a->attention.prep.context==state.status.position+state.status.rows);
+    assert(a->attention.prep.capacity==state.layout.cache_capacity && a->attention.prep.context==state.status.position+state.status.rows);
     assert(!a->attention.output.output_f32 && !qualified && !p[0].upmix && !p[1].upmix && branch_live==(incoming!=NULL));
     if(incoming)assert(!memcmp(incoming,&branch_loan,sizeof(branch_loan)));
     lie_cuda_attention_sizes sizes;assert(lie_cuda_attention_storage_layout(&a->attention.attention,capacity,&sizes,e)==LIE_OK);
     assert(a->attention.attention.partial_o.bytes==sizes.partial_o && a->attention.attention.partial_m.bytes==sizes.partial_m);
-    if(capacity<=2048)assert(!a->attention.index.scores.data && !a->attention.selection.scores.data);
+    if(a->attention.prep.capacity<=2048)assert(!a->attention.index.scores.data && !a->attention.selection.scores.data);
     lie_status result=lie_cuda_attn_layer_deferred_prefill_storage_validate(a,capacity,incoming,p,qualified,guard,e);
     assert(result==LIE_OK);
     result=lie_cuda_attn_layer_prefill_pending_validate(a,capacity,incoming,p,guard,out,e);
@@ -193,7 +195,7 @@ lie_status lie_cuda_attn_layer_deferred_prefill_storage_enqueue(const lie_cuda_a
     if(result==LIE_OK) { lie_cuda_hc_writeback_args w[3];lie_cuda_attn_layer_writebacks(a,w);*out=branch_loan=w[2];branch_live=1;++prefill_layers; }
     return result;
 }
-lie_status lie_cuda_attn_layer_deferred_multi_enqueue(const lie_cuda_attn_layer_args *a,const lie_cuda_attn_multi_binding *b,
+static lie_status multi_enqueue(const lie_cuda_attn_layer_args *a,const lie_cuda_attn_multi_binding *b,const lie_cuda_attn_multi_storage_binding *storage,
     const lie_cuda_hc_writeback_args *incoming,const lie_cuda_hc_prompt_profile p[2],uint32_t qualified,
     lie_cuda_span guard,lie_cuda_hc_writeback_args *out,lie_error *e) {
     assert(multi_fixture && multi_decode && table_queued==2 && b->layer<2 && b->tables.layers==2 && b->tables.streams==1);
@@ -208,16 +210,38 @@ lie_status lie_cuda_attn_layer_deferred_multi_enqueue(const lie_cuda_attn_layer_
         const lie_cuda_span cache[]={s->k,s->v,s->k_scales,s->v_scales,s->index_keys,s->pooled};
         for(unsigned f=0;f<6;++f)assert(loans[i*6+f].address==(uintptr_t)cache[f].data && loans[i*6+f].bytes==cache[f].bytes);
     }
-    assert(b->device_ints.data==table_copy[0].dst && b->device_ints.bytes==table_copy[0].bytes);
+    assert(b->device_ints.data==table_copy[0].dst && b->device_ints.bytes+(storage?4:0)==table_copy[0].bytes);
     assert(b->device_pointers.data==table_copy[1].dst && b->device_pointers.bytes==table_copy[1].bytes);
     const int32_t *ints=table_copy[0].src;unsigned r=state.status.rows;
     for(unsigned i=0;i<r;++i)assert(ints[i]==(int32_t)(segment->first+i) && !ints[r+i]);
     assert(ints[2*r]==(int32_t)segment->first && ints[2*r+1]==(int32_t)r);
     const uint64_t *pointers=table_copy[1].src;for(unsigned i=0;i<12;++i)assert(pointers[i]==loans[i].address);
+    assert(a->attention.prep.capacity==state.layout.cache_capacity);
+    if(storage) {
+        assert(storage_fixture && storage->capacities.bytes==4 && *(const uint32_t*)storage->capacities.data==actual_capacity);
+        assert(storage->device_capacities.data==(char*)table_copy[0].dst+b->device_ints.bytes && storage->device_capacities.bytes==4);
+        uint32_t sealed;memcpy(&sealed,(const char*)table_copy[0].src+b->device_ints.bytes,4);assert(sealed==actual_capacity);
+        lie_cuda_attention_sizes compact;assert(lie_cuda_attention_storage_layout(&a->attention.attention,actual_capacity,&compact,e)==LIE_OK);
+        assert(a->attention.attention.partial_o.bytes==compact.partial_o && a->attention.attention.partial_m.bytes==compact.partial_m);
+    } else assert(!storage_fixture);
     table_bindings[b->layer]=*b;
-    lie_status result=operation(lie_cuda_attn_layer_deferred_multi_validate(a,b,incoming,p,qualified,guard,e));
+    lie_status validation=storage?lie_cuda_attn_layer_deferred_multi_storage_validate(a,storage,incoming,p,qualified,guard,e):
+        lie_cuda_attn_layer_deferred_multi_validate(a,b,incoming,p,qualified,guard,e);
+    if(validation!=LIE_OK)fprintf(stderr,"Multi validation: %s\n",e->message);
+    if(storage && validation==LIE_OK)validation=lie_cuda_attn_layer_storage_pending_validate(a,storage,incoming,p,guard,out,e);
+    lie_status result=operation(validation);
     if(result==LIE_OK) { lie_cuda_hc_writeback_args w[3];lie_cuda_attn_layer_writebacks(a,w);*out=branch_loan=w[2];branch_live=1;++multi_layers; }
     return result;
+}
+lie_status lie_cuda_attn_layer_deferred_multi_enqueue(const lie_cuda_attn_layer_args *a,const lie_cuda_attn_multi_binding *b,
+    const lie_cuda_hc_writeback_args *incoming,const lie_cuda_hc_prompt_profile p[2],uint32_t qualified,
+    lie_cuda_span guard,lie_cuda_hc_writeback_args *out,lie_error *e) {
+    return multi_enqueue(a,b,NULL,incoming,p,qualified,guard,out,e);
+}
+lie_status lie_cuda_attn_layer_deferred_multi_storage_enqueue(const lie_cuda_attn_layer_args *a,const lie_cuda_attn_multi_storage_binding *b,
+    const lie_cuda_hc_writeback_args *incoming,const lie_cuda_hc_prompt_profile p[2],uint32_t qualified,
+    lie_cuda_span guard,lie_cuda_hc_writeback_args *out,lie_error *e) {
+    return multi_enqueue(a,b->binding,b,incoming,p,qualified,guard,out,e);
 }
 lie_status lie_cuda_hc_writeback_guard_enqueue(const lie_cuda_hc_writeback_args *a,lie_cuda_span guard,lie_error *e) {
     assert(branch_live && a->mode==2 && a->h.data==a->hout.data && a->y.data==branch_loan.y.data && a->weights.data==branch_loan.weights.data && a->inject.data==branch_loan.inject.data);
@@ -255,6 +279,15 @@ static void init_state_reserved(const lie_qwen_mlx_config *c,unsigned rows,unsig
 #undef S
 }
 static void init_state_options(const lie_qwen_mlx_config *c,unsigned rows,unsigned bits,unsigned capacity,unsigned max_rows) { init_state_reserved(c,rows,bits,capacity,max_rows,0); }
+static void cache_loans(uint32_t capacity) {
+    actual_capacity=capacity;
+    lie_cuda_attn_prep_args a={.abi_version=1,.struct_bytes=sizeof(a),.rows=state.status.rows,.capacity=capacity,.context=capacity,.bits=state.options.kv_bits,.epsilon=(float)state.config.rms_epsilon};
+    lie_cuda_qsa_score_args q={.abi_version=1,.struct_bytes=sizeof(q),.rows=state.status.rows,.capacity=capacity,.context=capacity,.budget=state.config.index_budget,.epsilon=(float)state.config.rms_epsilon};
+    lie_cuda_attn_prep_sizes z;lie_cuda_qsa_score_sizes qs;
+    assert(lie_cuda_attn_prep_layout(&a,&z,NULL)==LIE_OK && lie_cuda_qsa_score_layout(&q,&qs,NULL)==LIE_OK);
+    for(unsigned i=0;i<state.config.layers;++i)if(state.config.layer_types[i]==LIE_QWEN_ATTENTION)
+        state.layer[i]=(lie_cuda_qwen_layer_state){.k=fake(z.k),.v=fake(z.v),.k_scales=fake(z.k_scales),.v_scales=fake(z.v_scales),.index_keys=fake(z.index_keys),.pooled=fake(qs.pooled)};
+}
 static void init_state(const lie_qwen_mlx_config *c,unsigned rows,unsigned bits) { init_state_options(c,rows,bits,64,33); }
 static lie_error error;
 static void ok(lie_status s) { if(s!=LIE_OK)fprintf(stderr,"LIE: %s\n",error.message);assert(s==LIE_OK); }
@@ -504,6 +537,59 @@ int main(void) {
     assert(lie_cuda_qwen_graph_close(&g,&error)==LIE_BACKEND_FAILED && g && host_pin && allocations==2 && pins==1);
     cleanup(&g,NULL);++multi_faults;multi_fixture=multi_decode=flow_config_fixture=0;
     printf("Multi graph tables: %u BF16/KV8 PP/decode cases, current/moved cache loans, exact queued prefixes, no step wait/allocation, %u failure boundaries: PASS (CPU STUB ONLY)\n",multi_cases,multi_faults);
+    /* Dynamic current loans remain distinct from fixed score/workspace limits.
+     * Rebind three extents on one graph, with the capacity in the first of
+     * exactly two immutable uploads. These are metadata/lifetime fixtures. */
+    flow_config_fixture=multi_fixture=storage_fixture=1;
+    unsigned storage_cases=0,storage_faults=0;
+    const unsigned dynamic_rows[]={1,17,33};
+    mo.max_rows=33;
+    for(unsigned ci=0;ci<3;++ci)for(unsigned bits=0;bits<=8;bits+=8)for(unsigned mode=0;mode<2;++mode) {
+        mo.capacity=physical_limits[ci];mo.kv_bits=bits;
+        ok(lie_cuda_qwen_graph_multi_storage_plan_reserved(host,&mo,7,&mz,&error));mo.device_budget_bytes=mz.graph.device_bytes;
+        ok(lie_cuda_qwen_graph_multi_storage_create_reserved(store,&mo,7,mz.pinned_bytes,&g,&error));
+        init_state_reserved(&flow_config,1,bits,mo.capacity,mo.max_rows,7);
+        const unsigned extents[]={256,ci?139264:8192,mo.capacity+7};
+        for(unsigned step=0;step<3;++step) {
+            state.status.rows=dynamic_rows[step];state.status.phase=LIE_QWEN_STATE_ACTIVE;state.status.generation=step+1;
+            cache_loans(extents[step]);state.status.position=(actual_capacity<mo.capacity?actual_capacity:mo.capacity)-state.status.rows;
+            unsigned uploads_before=table_uploads,sync_before=sync_calls,completions_before=table_completions;
+            unsigned char intact_pin[8192];assert(host_pin_bytes<=sizeof(intact_pin));memcpy(intact_pin,host_pin,host_pin_bytes);
+            ++state.layout.cache_capacity;
+            assert(lie_cuda_qwen_graph_begin(g,&state,(lie_cuda_qwen_state_ticket){&state,step+1},mode,LIE_QWEN_HEAD_LAST,&error)==LIE_INVALID);
+            --state.layout.cache_capacity;assert(!state.status.holds && !table_queued && !memcmp(intact_pin,host_pin,host_pin_bytes));
+            /* A logical window cannot use a cache row not yet allocated. */
+            uint32_t position=state.status.position;state.status.position=actual_capacity;
+            assert(lie_cuda_qwen_graph_begin(g,&state,(lie_cuda_qwen_state_ticket){&state,step+1},mode,LIE_QWEN_HEAD_LAST,&error)==LIE_INVALID);
+            state.status.position=position;
+            ok(lie_cuda_qwen_graph_begin(g,&state,(lie_cuda_qwen_state_ticket){&state,step+1},mode,LIE_QWEN_HEAD_LAST,&error));
+            memcpy(intact_pin,host_pin,host_pin_bytes);input=NULL;ok(run(g,&input));
+            assert(!input && table_uploads==uploads_before+(mode?0:2) && sync_calls==sync_before && table_completions==completions_before);
+            assert(!memcmp(intact_pin,host_pin,host_pin_bytes));
+            if(!mode)assert(table_copy[0].bytes==(uint64_t)(2*state.status.rows+2)*4+4 && table_copy[1].bytes==12*8);
+            assert(cudaStreamSynchronize(state.stream)==cudaSuccess);state.status.phase=LIE_QWEN_STATE_READY;
+            if(!mode)for(unsigned i=0;i<2;++i)assert(!memcmp(table_copy[i].dst,table_copy[i].saved,table_copy[i].bytes));
+            ok(lie_cuda_qwen_graph_retire(g,&error));++storage_cases;
+        }
+        cleanup(&g,NULL);
+    }
+    mo.capacity=8192;mo.kv_bits=8;
+    ok(lie_cuda_qwen_graph_multi_storage_plan_reserved(host,&mo,7,&mz,&error));mo.device_budget_bytes=mz.graph.device_bytes;
+    for(unsigned mode=0;mode<2;++mode) {
+        calls=fail_at=0;init_state_reserved(&flow_config,17,8,mo.capacity,mo.max_rows,7);cache_loans(256);
+        ok(lie_cuda_qwen_graph_multi_storage_create_reserved(store,&mo,7,mz.pinned_bytes,&g,&error));
+        ok(lie_cuda_qwen_graph_begin(g,&state,(lie_cuda_qwen_state_ticket){&state,1},mode,LIE_QWEN_HEAD_LAST,&error));
+        input=NULL;ok(run(g,&input));unsigned boundaries=calls;cleanup(&g,NULL);
+        for(unsigned at=1;at<=boundaries;++at) {
+            calls=0;fail_at=at;init_state_reserved(&flow_config,17,8,mo.capacity,mo.max_rows,7);cache_loans(256);g=NULL;input=NULL;
+            lie_status result=lie_cuda_qwen_graph_multi_storage_create_reserved(store,&mo,7,mz.pinned_bytes,&g,&error);
+            if(result==LIE_OK)result=lie_cuda_qwen_graph_begin(g,&state,(lie_cuda_qwen_state_ticket){&state,1},mode,LIE_QWEN_HEAD_LAST,&error);
+            if(result==LIE_OK)result=run(g,&input);
+            assert(result!=LIE_OK);cleanup(&g,input);++storage_faults;
+        }
+    }
+    storage_fixture=multi_fixture=multi_decode=flow_config_fixture=0;
+    printf("Dynamic storage graph: %u BF16/KV8 PP/decode extent cases, %u failure boundaries, exact capacity/table uploads: PASS (HOST STUB ONLY)\n",storage_cases,storage_faults);
     /* New startup stream lifetime: no inference stage/transaction runs here. */
     preparation_config=f.config;preparation_config.hidden=2560;preparation_config.hc_streams=4;preparation_config.hc_lowrank=320;
     preparation_fixture=1;lie_cuda_qwen_graph_options po={512,1024,8,1,128u*1024u*1024u};calls=0;prepare_calls=0;

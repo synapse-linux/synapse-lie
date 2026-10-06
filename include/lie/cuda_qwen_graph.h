@@ -36,6 +36,14 @@ lie_status lie_cuda_qwen_graph_multi_plan(const lie_qwen_model_weights *,const l
  * both extents before a state hold or table mutation. Legacy reserve is zero. */
 lie_status lie_cuda_qwen_graph_multi_plan_reserved(const lie_qwen_model_weights *,const lie_cuda_qwen_graph_options *,uint32_t reserve_positions,lie_cuda_qwen_graph_multi_sizes *,lie_error *);
 lie_status lie_cuda_qwen_graph_multi_create_reserved(lie_cuda_qwen_weights *,const lie_cuda_qwen_graph_options *,uint32_t reserve_positions,uint64_t pinned_budget_bytes,lie_cuda_qwen_graph **,lie_error *);
+/* Additive dynamic cache selection. Workspace capacity remains the physical
+ * limit; ACTIVE state cache loans may have a smaller exact actual capacity.
+ * Decode queues the current capacity with the used integer table prefix in
+ * the same upload, then current cache pointers in a second upload. No extra
+ * stream, allocation or wait at begin/step. State growth must precede begin.
+ * Existing fixed-cache constructors and public size layouts are unchanged. */
+lie_status lie_cuda_qwen_graph_multi_storage_plan_reserved(const lie_qwen_model_weights *,const lie_cuda_qwen_graph_options *,uint32_t reserve_positions,lie_cuda_qwen_graph_multi_sizes *,lie_error *);
+lie_status lie_cuda_qwen_graph_multi_storage_create_reserved(lie_cuda_qwen_weights *,const lie_cuda_qwen_graph_options *,uint32_t reserve_positions,uint64_t pinned_budget_bytes,lie_cuda_qwen_graph **,lie_error *);
 /* All text groups must be resident. Owns a weight-store pin until close.
  * Creator thread/device only. Eligible GB10 prompt models qualify HC once per
  * device on a temporary private preparation stream; no inference thread.

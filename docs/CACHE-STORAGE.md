@@ -1,6 +1,61 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Reactive cache byte-storage ownership
 
+## Dynamic CUDA state and graph HOST checkpoint
+
+`lie_cache_pool` is shared C17 policy, independent of HTTP and numerical
+backend types. Its default single-queue native profile rounds requests to512
+bytes, uses separate <=1MiB and large pools, requests2MiB small segments,
+20MiB segments below10MiB, otherwise2MiB-rounded segments, chooses best fit,
+splits prefixes and merges idle neighbors. Retirement allows subsequent
+same-queue reuse without claiming GPU completion. Empty releases whole idle
+large segments before small; backend native free supplies safe deallocation
+and may implicitly synchronize. Null-output resource OOM empties/retries once
+and remains recoverable at pool level; failed model relocation still poisons
+the byte/state owner. Raw outputs on failure remain owned for checked close.
+Metadata, partial-segment ownership and drain/release failures are tested.
+Nondefault configurations, capture, cross-stream event recording and full
+Torch global allocator equivalence are outside this profile's qualification.
+
+`lie_cuda_qwen_state_*_dynamic_reserved` owns this pool and the ordered byte
+owner. Actual capacity starts at min(256,physical limit), increases by8192
+and clips at the physical limit. IDLE/no holds is required for explicit ensure;
+begin refuses an unallocated window before copying IDs/publishing a ticket.
+Accepted prefix, position/history and recurrent/convolution/PLE banks survive
+growth. The caller must admit the entire prompt once, then check each decode
+round as upstream Core does; growth at each prompt piece is not equivalent.
+After actual growth, idle cached segments are emptied. No explicit per-group
+event/wait or inference thread is introduced. BF16 dummy physical scales are
+initialized/retired but stay absent from unused numerical descriptors.
+
+`lie_cuda_qwen_graph_multi_storage_*_reserved` keeps fixed workspace capacity
+separate from the published actual cache extent. The state limit must still
+match the graph; exact actual plane lengths are checked before holds. Prefill
+receives actual capacity directly. Decode keeps immutable HOST/DEVICE capacity
+loans and uses the storage multi layer. The used integer table prefix carries
+one additional U32 capacity, then the original pointer prefix follows as the
+second upload. This is explicit LIE metadata work, not a byte-identical claim
+for original transfers. No third upload, per-step allocation/wait/worker is
+added. Growth/moved cache pointers repack between completed windows on the
+same graph. Legacy fixed APIs/options/layouts remain unchanged.
+
+Twelve focused CTests in Debug/Release/ASan/UBSan/LSan pass36 executions. Per
+configuration:36 BF16/KV8 prefill/decode graph extents and58 injection points,
+33 state creation/copy/OOM cases, plus pool policy and retained-error controls.
+Synthetic graph limits through1M+7 are not actual1M context/memory-fit evidence.
+Raw records: `evidence/dynamic-cache-host-r3`, `dynamic-cache-san-r1`.
+The [receipt](benchmarks/2026-10-06/read-ahead/dynamic-cache-state-graph-host-qualified.json)
+binds124 source/reference files,207 artifacts,11 final records and20 preserved
+preparation files, including compiler2 and test8 followed by corrected0.
+The source bodies checked by the retained legacy audit remain unchanged.
+
+There is no new remote build or GPU inference witness. The original pending
+cycle/session/execution and bench still select their qualified fixed-cache
+constructors. They must select this new state/graph and whole-prompt/decode
+admission, then pass fresh source-bound SDK/operator/model tests. The preceding
+128K numerical receipt cannot qualify these changed sources. Global memory
+gate/eviction, shared buffers/banks/transfers/batching and timing remain open.
+
 ## Same-queue retirement and original CUDA storage
 
 The additive `lie_cache_storage_create_ordered` constructor accepts backend
@@ -425,14 +480,15 @@ their original source identities and do not qualify this new composition.
 ## Integration gates
 
 The primitive/multi/block/deferred-layer splits are HOST-qualified above.
-Current model state/graph/session still select fixed final allocations and
-legacy entries. Actual cache extents must reach the original prefill pipeline
-and dynamic state. New per-stream DEVICE
+The additive CUDA state/graph now implement the dynamic path above; the
+qualified model session/execution/bench still select fixed final allocations.
+Whole-prompt/decode-round admission must bind the new path. New per-stream DEVICE
 guards still need compilation and actual fault qualification. An undersized
 allocation must never be represented as an oversized span.
 
-Subsequent work binds real CUDA allocation/copy/events/retirement and the model
-state; refreshes tables on completed cache versions; restores original memory
+Real CUDA allocation/zero/copy/ordered retirement and current-version graph
+tables are implemented but HOST-qualified only. Subsequent work binds the
+original pending-cycle session and actual model; restores original memory
 gate/kept-prefix eviction, shared35/7/2083-row buffers, physical banks, transfer
 placement and converged batching; then obtains fresh source-bound ARM64/SM121
 whole-model and fault evidence. Matched uninstrumented PP/TG and reactive

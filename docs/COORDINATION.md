@@ -1,5 +1,16 @@
 # DS4 / synapse-lie coordination
 
+## Dynamic state/graph local HOST checkpoint — 2026-10-06
+
+Only feature/dgx-spark local C17 source and persistent HOST evidence change.
+Debug/Release and ASan/UBSan/LSan controls finish0 and are reaped. No remote
+GPU/CPU build/client/job/lease/waiter/reservation or .157/.161/DS4 action is
+started here. Fresh own non-use is communicated to main for its independent
+functional windows; it does not replace global admission. No model files,
+reference process/configuration, MTP/vision, dependencies or tuning change.
+Any future `.158` build/run needs fresh original-device lease/global/thermal
+checks; old closed leases are not availability. [HOST receipt](benchmarks/2026-10-06/read-ahead/dynamic-cache-state-graph-host-qualified.json).
+
 ## Original CUDA storage witness retired — 2026-10-06
 
 Dedicated `.158` `original-cache-cuda-r1`/capsule33d478da289f6057 completes0

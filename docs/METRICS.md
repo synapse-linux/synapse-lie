@@ -1,5 +1,17 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Dynamic CUDA cache snapshots separate published capacity/version, original
+State accounting, live/partial payload, allocated pool blocks and reserved
+physical segments. BF16 physical dummy scales contribute4 bytes per attention
+layer to payload but are excluded from original source accounting. Requested
+plan budgets are conservative upper bounds and are not resident measurements.
+Snapshots exclude fixed state/graph/weights/runtime; failed unpublished cache
+reports capacity0. No HTTP metric ABI changes or speedup claim follow.36 local
+HOST executions,36 graph extents/58 injection cases and33 state injection cases
+per configuration are qualification counts. Two decode uploads include an
+additional4-byte LIE capacity guard. New GPU residency/PP/TG/reactive evidence
+is pending. [Scope](CACHE-STORAGE.md#dynamic-cuda-state-and-graph-host-checkpoint).
+
 Ordered cache snapshots count payload ownership at submission. Retired buffers
 may still be physically held by the backend queue/pool; live/observed-peak
 payload counts are not device-resident bytes or memory-fit evidence. READY is

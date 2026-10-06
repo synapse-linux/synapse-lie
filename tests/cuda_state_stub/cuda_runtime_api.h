@@ -8,9 +8,10 @@ typedef struct test_event *cudaEvent_t;
 typedef int cudaError_t;
 #define cudaStreamLegacy ((cudaStream_t)1)
 #define cudaStreamPerThread ((cudaStream_t)2)
-enum { cudaSuccess=0,cudaErrorUnknown=1,cudaErrorNotReady=2,cudaStreamNonBlocking=1,cudaEventDisableTiming=2,
-       cudaMemcpyHostToDevice=1,cudaMemcpyDeviceToHost=2 };
+enum { cudaSuccess=0,cudaErrorUnknown=1,cudaErrorNotReady=2,cudaErrorMemoryAllocation=3,cudaStreamNonBlocking=1,cudaEventDisableTiming=2,
+       cudaMemcpyHostToDevice=1,cudaMemcpyDeviceToHost=2,cudaMemcpyDeviceToDevice=3 };
 cudaError_t cudaGetDevice(int *);
+cudaError_t cudaGetLastError(void);
 const char *cudaGetErrorString(cudaError_t);
 cudaError_t cudaStreamCreateWithFlags(cudaStream_t *,unsigned);
 cudaError_t cudaStreamSynchronize(cudaStream_t);

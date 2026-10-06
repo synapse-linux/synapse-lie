@@ -1,5 +1,54 @@
 # Isolated OpenAI reactive API increment
 
+## Dynamic CUDA state and graph HOST checkpoint — 2026-10-06
+
+The shared first-party C17 `lie_cache_pool` implements the default single-queue
+native allocator's request/segment rounding, separate small/large pools, best
+fit, prefix split, neighbor coalescing and idle segment release. Recoverable
+OOM releases idle segments and retries once; CUDA OOM clears its last-error
+state before retry. This follows independently fetched read-only PyTorch
+9186a08b2c12b534aa935ca92e3f94834939c06a reference files and retained LICENSE;
+Torch is not compiled or required by production C. Nondefault settings,
+cross-stream records, capture/global allocator equivalence remain unqualified.
+
+Additive dynamic state initializes min(256,physical limit), grows in8192-row
+steps, preserves accepted position/history/banks and copies only the accepted
+prefix. Real CUDA callbacks allocate/zero/copy on the state compute queue.
+No per-layer explicit fence/event/wait/worker is added. Actual growth empties
+idle pool segments; native free may implicitly synchronize. Plans admit a
+conservative pool/relocation upper bound, not measured residency. Distinct
+published capacity/version, source accounting, payload, allocated block and
+reserved segment snapshots include honest failed-construction capacity0.
+BF16 physically owns its two2-byte dummy scales per attention layer while
+the existing numerical descriptor retains empty unused scale loans.
+
+The additive graph keeps the fixed physical workspace limit but binds exact
+actual cache loans and compact storage partials. Each decode packs capacity
+after the current used integer prefix and queues it with that prefix, then
+queues current pointers: exactly two uploads, no third transfer or step wait.
+State holds retain all loans through actual completion or failed drain. The
+existing fixed constructors/options/size layouts and selected bench are kept.
+
+Twelve focused CTests pass in gcc Debug, clang Release and gcc ASan/UBSan/LSan
+with leak detection:36 executions. Per configuration, the graph checks36
+BF16/KV8 prefill/decode actual-extent cases through synthetic1M+7 bounds and58
+injected failures; state checks33 creation/copy/OOM cases, full byte prefixes,
+slack, preserved banks/history, refused growth while held and checked close.
+Pool policy/OOM/retained failure tests pass; old session/PLE controls pass.
+Final sources124, artifacts207 and raw files11 are bound by the
+[HOST receipt](benchmarks/2026-10-06/read-ahead/dynamic-cache-state-graph-host-qualified.json),
+SHA0a83832bc66a3a97571564ab651d60456ec33a2ec459b3781b01177c65dc8646.
+Twenty preparation files preserve compiler failure2 (wrong fixture type),
+corrected graph0 and test failure8 (incorrect expected relocation error),
+with final corrected controls0. No remote build/GPU/weights/model run occurs.
+
+Next: bind dynamic state to the original pending cycle and shared session/
+execution, grow once for the complete prompt at admission (prompt+depth+2),
+then check room before decode rounds. Per-chunk growth would change the source
+algorithm. Refresh the source-bound SM121 SDK and original/native model witness
+before timing. Global memory gate/kept-prefix eviction, shared35/7/2083-row
+buffers, physical banks/transfers/batching and matched PP/TG remain open.
+
 ## Ordered cache ownership and original CUDA allocation witness — 2026-10-06
 
 `lie_cache_storage_create_ordered` adds same-queue allocation/zero/copy/deferred

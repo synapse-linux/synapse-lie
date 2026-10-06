@@ -30,7 +30,9 @@ typedef struct {
  * kernels may read current recurrent/conv/PLE banks and write bank 1-current.
  * KV/index/pooled writes are append-only above the committed frontier (pooled:
  * above floor(position/4)); never change the accepted prefix. Unused cache
- * rows are deliberately uninitialized. This is text state, not MTP/vision.
+ * rows are uninitialized in fixed state; dynamic state zeroes new cache planes.
+ * Dynamic cache views also end on successful cache_ensure growth. This is text
+ * state, not MTP/vision.
  * With the original cycle constructor, current is PLE parity; decode uses the
  * cycle-owned selected recurrent/conv loans rather than deriving them from it.
  * Device IDs/position are staged by begin. Host tokens/history are immutable.
@@ -54,8 +56,33 @@ lie_status lie_cuda_qwen_state_plan(const lie_qwen_mlx_config *,const lie_cuda_q
  * KV/index/pool/RoPE storage uses capacity + reserve_positions (0..16).
  * Old constructors/planners use zero reserve and keep their public layouts. */
 lie_status lie_cuda_qwen_state_plan_reserved(const lie_qwen_mlx_config *,const lie_cuda_qwen_state_options *,uint32_t reserve_positions,lie_cuda_qwen_state_sizes *,lie_error *);
+/* Additive original-profile dynamic cache: initial min(256,physical limit),
+ * growth8192 and per-layer zero/copy/retirement on the compute queue. Plans
+ * admit fixed state plus maximum cache relocation/pool overhead, not an actual
+ * resident-memory measurement. BF16 owns two fixed dummy scale allocations;
+ * they stay hidden from numerical descriptors which do not consume scales. */
+lie_status lie_cuda_qwen_state_plan_dynamic_reserved(const lie_qwen_mlx_config *,const lie_cuda_qwen_state_options *,uint32_t reserve_positions,lie_cuda_qwen_state_sizes *,lie_error *);
+lie_status lie_cuda_qwen_state_create_dynamic_reserved(const lie_qwen_mlx_config *,const lie_cuda_qwen_state_options *,uint32_t reserve_positions,lie_cuda_qwen_state **,lie_error *);
+typedef struct {
+    uint32_t capacity,limit;
+    uint64_t version,accounted_bytes,payload_bytes,allocated_bytes,reserved_bytes;
+} lie_cuda_qwen_cache_status;
+/* Owner/device metadata only. capacity/version are published extents; a
+ * failed dynamic construction before initial publication reports capacity0.
+ * accounted_bytes follows original State.cache_bytes (BF16 dummy scales
+ * excluded); payload includes all currently owned/partial cache allocations.
+ * allocated/reserved are pool block/segment bytes, excluding fixed state,
+ * graph, weights and CUDA runtime. No whole-process resident-memory claim. */
+lie_status lie_cuda_qwen_state_cache_snapshot(lie_cuda_qwen_state *,lie_cuda_qwen_cache_status *,lie_error *);
+/* IDLE/no holds. Caller chooses whole-prompt/decode-round admission need as in
+ * Core._grow; this must not be substituted with per-chunk prefill growth.
+ * Actual growth empties wholly idle pool segments after ordered submission.
+ * No per-layer device wait/event/worker or accepted-frontier change. Logical
+ * begin limits stay unchanged. Current borrowed cache views end on growth. */
+lie_status lie_cuda_qwen_state_cache_ensure(lie_cuda_qwen_state *,uint32_t needed,lie_error *);
 /* All methods are creator-thread/current-device only. Private nondefault
- * compute stream, one device arena and one pinned control/token allocation.
+ * compute stream, one fixed-state arena and one pinned control/token allocation.
+ * The dynamic constructor also owns its cache pool segments.
  * Initialization zeros recurrent/conv/PLE banks and drains before returning.
  * On partial creation failure, a nonnull poisoned handle must be closed.
  * No inference worker or completion thread is created. */

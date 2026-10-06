@@ -1,12 +1,24 @@
 # synapse-lie — Local Inference Engine
 
+The shared C17 native cache pool and additive CUDA state now support initial
+256-row caches, 8192-row growth and ordered zero/copy/retirement. An additive
+graph constructor binds actual KV/index/pool extents independently of fixed
+workspace/score strides, including prefill and dynamic-storage decode.36
+focused Debug/Release/ASan/UBSan/LSan HOST executions pass, including36 graph
+geometries/58 injected failures and33 state injection cases per configuration.
+These are byte/metadata/lifetime fixtures. Original cycle/session/execution
+admission and bench selection remain pending; the new path has no GPU/model
+or matched-performance qualification yet. The preceding 128K model witness
+remains bound to its fixed-cache source checkpoint.
+[Dynamic state/graph scope](docs/CACHE-STORAGE.md#dynamic-cuda-state-and-graph-host-checkpoint).
+
 The shared C17 cache owner now supports same-queue deferred retirement without
 per-group fences or polls. Six HOST tests,108 retained original comparisons
 and72 new ordered failure cases per configuration pass. A separate leased
 original CUDA storage campaign passes14 KV8/BF16 growth/shrink cases up to
 262151 rows and records the actual Python3.12/Torch native allocator order.
-The new owner is not yet selected by the model; dynamic CUDA state/allocator/
-graph integration and whole performance remain open. [Scope and receipt](docs/CACHE-STORAGE.md#same-queue-retirement-and-original-cuda-storage).
+The ordered owner now backs the additive dynamic CUDA state above; actual
+model selection and whole performance remain open. [Scope and receipt](docs/CACHE-STORAGE.md#same-queue-retirement-and-original-cuda-storage).
 
 Text prefill now has an additive C17 path for actual KV/index/pool extents,
 fixed QSA score stride and original 256-row attention windows. It pools once

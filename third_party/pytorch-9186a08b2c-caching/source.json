@@ -1,0 +1,37 @@
+{
+  "upstream": "pytorch/pytorch",
+  "commit": "9186a08b2c12b534aa935ca92e3f94834939c06a",
+  "files": {
+    "CUDACachingAllocator.cpp": {
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/c10/cuda/CUDACachingAllocator.cpp",
+      "bytes": 197981,
+      "sha256": "53e1b9ae36357051c458ad425dff7fd4394293a3a4bd5fe5e3bea35125ecb878"
+    },
+    "LICENSE": {
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/LICENSE",
+      "bytes": 3464,
+      "sha256": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43"
+    },
+    "CUDACachingAllocator.h": {
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/c10/cuda/CUDACachingAllocator.h",
+      "bytes": 17301,
+      "sha256": "58bf419e7584e405f880ea1d07222e2101738f07e83a44572122f57d4c538c48"
+    },
+    "CachingDeviceAllocator.h": {
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/c10/core/CachingDeviceAllocator.h",
+      "bytes": 9586,
+      "sha256": "7df9fa8884e235c85cef0ae32df3dc7376be935512a8e183a45a85c6c6ad39a4"
+    },
+    "AllocatorConfig.cpp": {
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/c10/core/AllocatorConfig.cpp",
+      "bytes": 11716,
+      "sha256": "c54938d0b03ef62786dbdf5d441c1b0df6b41079fada102059311cc72d8d4979"
+    },
+    "AllocatorConfig.h": {
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/c10/core/AllocatorConfig.h",
+      "bytes": 15250,
+      "sha256": "c41e7400e0ef4a464cb5aeeee128d308d6d4691ac91876257e7fbb035249d7c2"
+    }
+  },
+  "scope": "Read-only allocator reference for installed Torch2.13nv26.07; no compiled dependency"
+}

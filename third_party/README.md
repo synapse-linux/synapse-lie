@@ -1,5 +1,18 @@
 # Provenance and dependency boundaries
 
+PyTorch native allocator reference is independently fetched at official commit
+9186a08b2c12b534aa935ca92e3f94834939c06a, matching the recorded installed Torch
+2.13.0a0+9186a08b2c.nv26.07 source identity. Six read-only upstream files and
+full LICENSE are retained in `pytorch-9186a08b2c-caching/`, with URLs/byte counts/
+SHA256 in source.json. They are not compiled, relabeled or a production Torch
+dependency. Independent first-party MIT C17 pool policy follows the default
+single-queue request/segment rounding, best-fit/split/coalesce/empty/OOM retry
+algorithms. Dynamic CUDA state callbacks and graph selection are also MIT;
+attributed numerical kernels and TensorFold frozen files are unchanged.
+36 HOST controls qualify byte/metadata/lifetime behavior only; full native
+allocator settings/global equivalence and GPU/model/performance remain open.
+[Scope](../docs/CACHE-STORAGE.md#dynamic-cuda-state-and-graph-host-checkpoint).
+
 The additive shared C17 ordered cache ownership contract and deferred queue
 lifetime fixtures are first-party MIT. Source operation grouping/growth follow
 attributed frozen TensorFold17c73e18 State/KVCache. A separate real CUDA byte

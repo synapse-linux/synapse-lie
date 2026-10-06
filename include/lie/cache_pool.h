@@ -1,0 +1,54 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_CACHE_POOL_H
+#define LIE_CACHE_POOL_H
+#include "lie/cache_storage.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* Creator-owned, single ordered backend queue. Default native Torch policy at
+ * 9186a08b2c: 512-byte requests, separate <=1MiB and large pools, 2MiB/20MiB/
+ * rounded2MiB segments, best fit, prefix split and neighbor coalescing.
+ * This is independent C17 policy, not a Torch compiled dependency. Explicit
+ * nondefault allocator configurations/capture/cross-queue event recording are
+ * outside this constructor's contract. Backend queue identity is immutable.
+ * Pointer retirement makes storage reusable only by subsequent same-queue
+ * work; it does not signify device completion or physical release. */
+#define LIE_CACHE_POOL_ABI 1u
+typedef struct lie_cache_pool lie_cache_pool;
+typedef struct {
+    uint32_t abi_version,struct_bytes,max_blocks,max_segments;
+    uint64_t budget_bytes;
+} lie_cache_pool_options;
+typedef struct {
+    uint32_t abi_version,struct_bytes;
+    /* LIE_RESOURCE_LIMIT with NULL output denotes recoverable device OOM;
+     * empty wholly idle segments and retry once, as the native default profile.
+     * Other failures poison the pool. An output on failure stays owned.
+     * release must safely deallocate a wholly idle segment despite preceding
+     * queued readers (native CUDA free provides this ordering). Failed release
+     * retains the segment. No unordered consumer may use pooled storage. */
+    lie_status (*allocate)(void *,uint64_t,void **,lie_error *);
+    lie_status (*release)(void *,lie_cache_buffer,lie_error *);
+    lie_status (*drain)(void *,lie_error *);
+} lie_cache_pool_ops;
+typedef struct {
+    uint64_t requested_bytes,allocated_bytes,reserved_bytes,peak_reserved_bytes;
+    uint32_t segments,blocks,failed;
+} lie_cache_pool_status;
+/* Metadata only; no raw allocation or device work during creation. */
+lie_status lie_cache_pool_create(const lie_cache_pool_options *,const lie_cache_pool_ops *,void *,lie_cache_pool **,lie_error *);
+/* Pure bounded metadata accounting; does not allocate or call the backend. */
+lie_status lie_cache_pool_metadata(const lie_cache_pool_options *,uint64_t *,lie_error *);
+lie_status lie_cache_pool_allocate(lie_cache_pool *,uint64_t,void **,lie_error *);
+lie_status lie_cache_pool_retire(lie_cache_pool *,lie_cache_buffer,lie_error *);
+/* Releases wholly idle large segments first, then small, in size/address order.
+ * Split segments with any live allocation stay reserved. No extra group wait
+ * is inserted by the pool; backend release supplies deallocation safety. */
+lie_status lie_cache_pool_empty(lie_cache_pool *,lie_error *);
+lie_status lie_cache_pool_snapshot(lie_cache_pool *,lie_cache_pool_status *,lie_error *);
+/* No outstanding allocation loans. Drain/release errors retain the handle. */
+lie_status lie_cache_pool_close(lie_cache_pool **,lie_error *);
+#ifdef __cplusplus
+}
+#endif
+#endif

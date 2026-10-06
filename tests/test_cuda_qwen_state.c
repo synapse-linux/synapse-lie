@@ -15,15 +15,20 @@ typedef struct { void *dst;const void *src;size_t n;int value; } op;
 struct test_stream { op ops[2048];unsigned issued,completed; };
 struct test_event { cudaStream_t stream;unsigned target; };
 static cudaStream_t active;
+static int dynamic_fixture;
+static unsigned cache_oom,oom_clears;static cudaError_t last_error;
 static int reject(unsigned kind) { return ++calls[kind]==failures[kind]; }
 void *__real_calloc(size_t,size_t);
 void *__wrap_calloc(size_t n,size_t m) { return reject(HEAP)?NULL:__real_calloc(n,m); }
 cudaError_t cudaGetDevice(int *p) { if(reject(GET))return cudaErrorUnknown;*p=device;return cudaSuccess; }
+cudaError_t cudaGetLastError(void) { cudaError_t e=last_error;last_error=cudaSuccess;++oom_clears;return e; }
 const char *cudaGetErrorString(cudaError_t c) { (void)c;return "Injected runtime failure"; }
 cudaError_t cudaStreamCreateWithFlags(cudaStream_t *p,unsigned f) { assert(!active && f==cudaStreamNonBlocking);if(reject(STREAM))return cudaErrorUnknown;active=*p=__real_calloc(1,sizeof(**p));assert(*p);++streams;return cudaSuccess; }
-cudaError_t cudaStreamSynchronize(cudaStream_t s) {
-    assert(s==active);if(reject(DRAIN))return cudaErrorUnknown;
+static void complete_ops(cudaStream_t s) {
     while(s->completed<s->issued) { op *p=&s->ops[s->completed++];if(p->src)memcpy(p->dst,p->src,p->n);else memset(p->dst,p->value,p->n); }
+}
+cudaError_t cudaStreamSynchronize(cudaStream_t s) {
+    assert(s==active);if(reject(DRAIN))return cudaErrorUnknown;complete_ops(s);
     return cudaSuccess;
 }
 cudaError_t cudaStreamDestroy(cudaStream_t s) { assert(s==active && s->completed==s->issued);if(reject(UNSTREAM))return cudaErrorUnknown;free(s);active=NULL;--streams;return cudaSuccess; }
@@ -31,13 +36,13 @@ cudaError_t cudaEventCreateWithFlags(cudaEvent_t *p,unsigned f) { assert(f==cuda
 cudaError_t cudaEventRecord(cudaEvent_t e,cudaStream_t s) { if(reject(RECORD))return cudaErrorUnknown;e->stream=s;e->target=s->issued;return cudaSuccess; }
 cudaError_t cudaEventQuery(cudaEvent_t e) { if(reject(QUERY))return cudaErrorUnknown;assert(e->stream);return e->stream->completed>=e->target?cudaSuccess:cudaErrorNotReady; }
 cudaError_t cudaEventDestroy(cudaEvent_t e) { if(reject(UNEVENT))return cudaErrorUnknown;free(e);--events;return cudaSuccess; }
-cudaError_t cudaMalloc(void **p,size_t n) { if(reject(ALLOC))return cudaErrorUnknown;*p=aligned_alloc(256,(n+255u)&~(size_t)255);assert(*p);memset(*p,0xa5,n);++allocations;return cudaSuccess; }
+cudaError_t cudaMalloc(void **p,size_t n) { if(reject(ALLOC))return cudaErrorUnknown;if(cache_oom) { --cache_oom;last_error=cudaErrorMemoryAllocation;return last_error; }assert(last_error==cudaSuccess);*p=aligned_alloc(256,(n+255u)&~(size_t)255);assert(*p);memset(*p,0xa5,n);++allocations;return cudaSuccess; }
 cudaError_t cudaMallocHost(void **p,size_t n) { if(reject(PIN))return cudaErrorUnknown;*p=malloc(n);assert(*p);++allocations;return cudaSuccess; }
-cudaError_t cudaFree(void *p) { assert(!active || active->issued==active->completed);if(reject(FREE))return cudaErrorUnknown;free(p);--allocations;return cudaSuccess; }
+cudaError_t cudaFree(void *p) { if(dynamic_fixture && active)complete_ops(active);assert(!active || active->issued==active->completed);if(reject(FREE))return cudaErrorUnknown;free(p);--allocations;return cudaSuccess; }
 cudaError_t cudaFreeHost(void *p) { assert(!active || active->issued==active->completed);if(reject(UNPIN))return cudaErrorUnknown;free(p);--allocations;return cudaSuccess; }
-cudaError_t cudaMemcpyAsync(void *d,const void *s,size_t n,int kind,cudaStream_t st) { assert(st==active && st->issued<2048 && (kind==cudaMemcpyHostToDevice || kind==cudaMemcpyDeviceToHost));if(reject(COPY))return cudaErrorUnknown;st->ops[st->issued++]=(op){d,s,n,0};return cudaSuccess; }
+cudaError_t cudaMemcpyAsync(void *d,const void *s,size_t n,int kind,cudaStream_t st) { assert(st==active && st->issued<2048 && (kind==cudaMemcpyHostToDevice || kind==cudaMemcpyDeviceToHost || (dynamic_fixture && kind==cudaMemcpyDeviceToDevice)));if(reject(COPY))return cudaErrorUnknown;st->ops[st->issued++]=(op){d,s,n,0};return cudaSuccess; }
 cudaError_t cudaMemsetAsync(void *d,int value,size_t n,cudaStream_t st) { assert(st==active && st->issued<2048);if(reject(ZERO))return cudaErrorUnknown;st->ops[st->issued++]=(op){d,NULL,n,value};return cudaSuccess; }
-static void reset(void) { assert(!allocations && !streams && !events && !active);memset(calls,0,sizeof(calls));memset(failures,0,sizeof(failures));device=0; }
+static void reset(void) { assert(!allocations && !streams && !events && !active && !cache_oom && last_error==cudaSuccess);memset(calls,0,sizeof(calls));memset(failures,0,sizeof(failures));oom_clears=0;device=0; }
 #endif
 #define CUDA(x) do { cudaError_t ce=(x);if(ce!=cudaSuccess)fprintf(stderr,"CUDA: %s\n",cudaGetErrorString(ce));assert(ce==cudaSuccess); } while(0)
 static lie_error error;
@@ -254,6 +259,90 @@ static unsigned faults(void) {
     }
     s=create();device=1;assert(lie_cuda_qwen_state_close(&s,&error)==LIE_WRONG_OWNER && s);device=0;ok(lie_cuda_qwen_state_close(&s,&error));reset();return cases;
 }
+static lie_cuda_qwen_state *dynamic_create(unsigned bits) {
+    lie_qwen_mlx_config c=config();lie_cuda_qwen_state_options o={8192,33,bits,0,0,4096};
+    lie_cuda_qwen_state_sizes sizes;ok(lie_cuda_qwen_state_plan_dynamic_reserved(&c,&o,7,&sizes,&error));o.device_budget_bytes=sizes.device_bytes;
+    lie_cuda_qwen_state *s=NULL;ok(lie_cuda_qwen_state_create_dynamic_reserved(&c,&o,7,&s,&error));return s;
+}
+static void dynamic_bytes(lie_cuda_qwen_state *s,unsigned keep,unsigned value) {
+    lie_cuda_qwen_state_view v=view(s);lie_cuda_qwen_cache_status z;ok(lie_cuda_qwen_state_cache_snapshot(s,&z,&error));
+    const lie_cuda_qwen_layer_state *l=&v.layers[1];lie_cuda_span p[]={l->k,l->v,l->k_scales,l->v_scales,l->index_keys,l->pooled};
+    for(unsigned f=0;f<6;++f)if(p[f].bytes) {
+        uint64_t width=f==5?256:p[f].bytes/z.capacity,prefix=(f==5?(keep+3u)/4u:keep)*width;
+        unsigned char *data=malloc((size_t)p[f].bytes);assert(data);
+        CUDA(cudaMemcpyAsync(data,p[f].data,(size_t)p[f].bytes,cudaMemcpyDeviceToHost,v.stream));CUDA(cudaStreamSynchronize(v.stream));
+        for(uint64_t i=0;i<p[f].bytes;++i)assert(data[i]==(i<prefix?value:0));
+        free(data);
+    }
+}
+static void dynamic_lifecycle(void) {
+    dynamic_fixture=1;
+    for(unsigned bits=0;bits<=8;bits+=8) {
+        lie_cuda_qwen_state *s=dynamic_create(bits);lie_cuda_qwen_cache_status cache;
+        ok(lie_cuda_qwen_state_cache_snapshot(s,&cache,&error));assert(cache.capacity==256 && cache.limit==8199 && !cache.version);
+        uint64_t accounted=(uint64_t)256*(bits?1408u:2368u);
+        assert(cache.accounted_bytes==accounted && cache.payload_bytes==accounted+(bits?0:4) && cache.reserved_bytes>=cache.allocated_bytes && cache.allocated_bytes>=cache.payload_bytes);
+        dynamic_bytes(s,0,0);
+        int32_t ids[17];for(unsigned i=0;i<17;++i)ids[i]=(int32_t)i;
+        lie_cuda_qwen_state_ticket ticket;ok(lie_cuda_qwen_state_begin(s,ids,17,&ticket,&error));lie_cuda_qwen_state_view v=view(s);
+        const lie_cuda_qwen_layer_state *l=&v.layers[1];lie_cuda_span p[]={l->k,l->v,l->k_scales,l->v_scales,l->index_keys,l->pooled};
+        for(unsigned f=0;f<6;++f)if(p[f].bytes) { size_t width=f==5?256:(size_t)p[f].bytes/256;CUDA(cudaMemsetAsync(p[f].data,0x37,(f==5?5u:17u)*width,v.stream)); }
+        write_candidate(v,0x4b);lie_cuda_span flag={0};CUDA(cudaMalloc(&flag.data,4));flag.bytes=4;CUDA(cudaMemsetAsync(flag.data,0,4,v.stream));
+        ok(lie_cuda_qwen_state_seal(s,ticket,flag,&error));complete(s,ticket,v);ok(lie_cuda_qwen_state_resolve(s,ticket,1,&error));
+        unsigned n=calls[ALLOC],drains=calls[DRAIN];
+        ok(lie_cuda_qwen_state_cache_ensure(s,256,&error));assert(calls[ALLOC]==n && calls[DRAIN]==drains);
+        ok(lie_cuda_qwen_state_hold(s,&error));assert(lie_cuda_qwen_state_cache_ensure(s,257,&error)==LIE_INVALID);ok(lie_cuda_qwen_state_release(s,&error));
+        ok(lie_cuda_qwen_state_cache_ensure(s,257,&error));assert(calls[DRAIN]==drains);
+        ok(lie_cuda_qwen_state_cache_snapshot(s,&cache,&error));assert(cache.capacity==8192 && cache.version==1 && cache.limit==8199);
+        assert(state(s).position==17 && state(s).current==1 && state(s).generation==1);dynamic_bytes(s,17,0x37);check_bank(view(s),1,0x4b);
+        ok(lie_cuda_qwen_state_cache_ensure(s,8199,&error));ok(lie_cuda_qwen_state_cache_snapshot(s,&cache,&error));assert(cache.capacity==8199 && cache.version==2);
+        dynamic_bytes(s,17,0x37);assert(lie_cuda_qwen_state_cache_ensure(s,8200,&error)==LIE_INVALID);
+        ok(lie_cuda_qwen_state_close(&s,&error));CUDA(cudaFree(flag.data));reset();
+    }
+    /* A chunk cannot grow implicitly: full-request admission owns growth. */
+    lie_cuda_qwen_state *s=dynamic_create(8);int32_t ids[33]={0};lie_cuda_qwen_state_ticket ticket;
+    for(unsigned window=0;window<7;++window) {
+        ok(lie_cuda_qwen_state_begin(s,ids,33,&ticket,&error));lie_cuda_qwen_state_view v=view(s);
+        lie_cuda_span flag={0};CUDA(cudaMalloc(&flag.data,4));flag.bytes=4;CUDA(cudaMemsetAsync(flag.data,0,4,v.stream));
+        ok(lie_cuda_qwen_state_seal(s,ticket,flag,&error));complete(s,ticket,v);ok(lie_cuda_qwen_state_resolve(s,ticket,1,&error));CUDA(cudaFree(flag.data));
+    }
+    ticket=(lie_cuda_qwen_state_ticket){0};assert(state(s).position==231);
+    assert(lie_cuda_qwen_state_begin(s,ids,33,&ticket,&error)==LIE_RESOURCE_LIMIT && !ticket.generation && state(s).phase==LIE_QWEN_STATE_IDLE);
+    ok(lie_cuda_qwen_state_cache_ensure(s,264,&error));ok(lie_cuda_qwen_state_begin(s,ids,33,&ticket,&error));
+    ok(lie_cuda_qwen_state_seal(s,ticket,(lie_cuda_span){0},&error));complete(s,ticket,view(s));ok(lie_cuda_qwen_state_resolve(s,ticket,0,&error));
+    ok(lie_cuda_qwen_state_close(&s,&error));reset();dynamic_fixture=0;
+}
+static unsigned dynamic_failures(void) {
+    dynamic_fixture=1;lie_cuda_qwen_state *s=dynamic_create(8);unsigned totals[NCALLS];memcpy(totals,calls,sizeof(totals));
+    ok(lie_cuda_qwen_state_close(&s,&error));reset();unsigned cases=0;
+    const unsigned kinds[]={STREAM,EVENT,ALLOC,PIN,ZERO,DRAIN,HEAP};
+    for(unsigned k=0;k<sizeof(kinds)/sizeof(kinds[0]);++k)for(unsigned at=1;at<=totals[kinds[k]];++at) {
+        lie_qwen_mlx_config c=config();lie_cuda_qwen_state_options o={8192,33,8,0,UINT64_MAX,4096};s=NULL;failures[kinds[k]]=at;
+        lie_status r=lie_cuda_qwen_state_create_dynamic_reserved(&c,&o,7,&s,&error);assert(r!=LIE_OK);
+        memset(failures,0,sizeof(failures));if(s) {
+            lie_cuda_qwen_cache_status z;ok(lie_cuda_qwen_state_cache_snapshot(s,&z,&error));assert(z.accounted_bytes<UINT64_C(1)<<32);
+            assert(z.limit==8199 && z.capacity<=256 && (!z.capacity || z.accounted_bytes));
+            ok(lie_cuda_qwen_state_close(&s,&error));
+        }
+        reset();++cases;
+    }
+    s=dynamic_create(8);failures[COPY]=calls[COPY]+1;
+    /* No committed prefix => no copy. Create one accepted row first. */
+    memset(failures,0,sizeof(failures));int32_t id=1;lie_cuda_qwen_state_ticket t;ok(lie_cuda_qwen_state_begin(s,&id,1,&t,&error));
+    lie_cuda_span flag={0};CUDA(cudaMalloc(&flag.data,4));flag.bytes=4;CUDA(cudaMemsetAsync(flag.data,0,4,view(s).stream));
+    ok(lie_cuda_qwen_state_seal(s,t,flag,&error));complete(s,t,view(s));ok(lie_cuda_qwen_state_resolve(s,t,1,&error));
+    failures[COPY]=calls[COPY]+1;assert(lie_cuda_qwen_state_cache_ensure(s,257,&error)==LIE_BACKEND_FAILED && state(s).phase==LIE_QWEN_STATE_FAILED);
+    memset(failures,0,sizeof(failures));ok(lie_cuda_qwen_state_close(&s,&error));CUDA(cudaFree(flag.data));reset();++cases;
+    s=dynamic_create(8);cache_oom=1;ok(lie_cuda_qwen_state_cache_ensure(s,257,&error));
+    assert(oom_clears==1 && last_error==cudaSuccess && state(s).phase==LIE_QWEN_STATE_IDLE);
+    ok(lie_cuda_qwen_state_close(&s,&error));reset();++cases;
+    /* A failed relocation poisons the byte owner, even when its pool reports
+     * recoverable OOM; partial model state is retained for checked close. */
+    s=dynamic_create(8);cache_oom=2;assert(lie_cuda_qwen_state_cache_ensure(s,257,&error)==LIE_BACKEND_FAILED);
+    assert(oom_clears==2 && last_error==cudaSuccess && state(s).phase==LIE_QWEN_STATE_FAILED);
+    ok(lie_cuda_qwen_state_close(&s,&error));reset();++cases;
+    dynamic_fixture=0;return cases;
+}
 #endif
 int main(void) {
     plans();lifecycle();
@@ -261,6 +350,7 @@ int main(void) {
     reserved_lifecycle();
     original_lifecycle();
     unsigned cases=faults();printf("Session banks/frontier/history, completion/cancellation and %u failure boundaries: PASS (CPU STUB ONLY)\n",cases);
+    dynamic_lifecycle();printf("Dynamic same-queue cache state and %u creation/copy failures: PASS (CPU BYTE STUB ONLY)\n",dynamic_failures());
 #else
     puts("Session banks/frontier/history and completion/cancellation: PASS (GPU BYTE FIXTURE, NOT INFERENCE)");
 #endif
