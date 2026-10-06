@@ -24,6 +24,7 @@ struct lie_cuda_qwen_graph {
     uint32_t multi_enabled,multi_active,tables_queued,position,cache_capacity,actual_capacity;
     lie_qwen_graph_table_sizes table_sizes;lie_qwen_graph_tables tables;
     void *table_pinned;lie_cuda_span table_ints,table_pointers;
+    lie_cuda_memory *memory;void *memory_stream;
 };
 static lie_status fail(lie_error *e,lie_status s,const char *m) { if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s; }
 size_t lie_cuda_qwen_graph_storage(void) { return sizeof(lie_cuda_qwen_graph); }
@@ -57,17 +58,18 @@ static int geometry(const lie_qwen_mlx_config *a,const lie_qwen_mlx_config *b) {
 static lie_status retire_preparation(lie_cuda_qwen_graph *g,lie_error *e) {
     if(!g->preparation_stream)return LIE_OK;
     lie_status s=cuda_result(g,cudaStreamSynchronize(g->preparation_stream),e);if(s!=LIE_OK)return s;
-    s=cuda_result(g,cudaStreamDestroy(g->preparation_stream),e);if(s!=LIE_OK)return s;
+    if(!g->memory) { s=cuda_result(g,cudaStreamDestroy(g->preparation_stream),e);if(s!=LIE_OK)return s; }
     g->preparation_stream=NULL;return LIE_OK;
 }
 static lie_status prepare_hc(lie_cuda_qwen_graph *g,lie_error *e) {
     if(g->options.max_rows<=16)return LIE_OK;
     int major,minor,sms=0,threads=0;lie_status s;
+    if(g->memory)g->preparation_stream=g->memory_stream;
 #define ATTRIBUTE(out,kind) do { s=cuda_result(g,cudaDeviceGetAttribute(&(out),(kind),g->device),e);if(s!=LIE_OK)return s; } while(0)
     ATTRIBUTE(major,cudaDevAttrComputeCapabilityMajor);ATTRIBUTE(minor,cudaDevAttrComputeCapabilityMinor);
     if(major==12 && minor==1) {
         ATTRIBUTE(sms,cudaDevAttrMultiProcessorCount);ATTRIBUTE(threads,cudaDevAttrMaxThreadsPerMultiProcessor);
-        s=cuda_result(g,cudaStreamCreateWithFlags(&g->preparation_stream,cudaStreamNonBlocking),e);if(s!=LIE_OK)return s;
+        if(!g->memory) { s=cuda_result(g,cudaStreamCreateWithFlags(&g->preparation_stream,cudaStreamNonBlocking),e);if(s!=LIE_OK)return s; }
     }
 #undef ATTRIBUTE
     s=lie_cuda_hc_write_norm_prepare(g->device,major,minor,(uint32_t)sms,(uint32_t)threads,g->preparation_stream,g->working,&g->write_norm,e);
@@ -95,7 +97,7 @@ static lie_cuda_hc_prompt_profile prompt_profile(lie_cuda_qwen_graph *g,const li
     }
     return p;
 }
-static lie_status create(lie_cuda_qwen_weights *w,const lie_cuda_qwen_graph_options *o,uint32_t multi,uint32_t reserve,uint64_t pinned_budget,
+static lie_status create(lie_cuda_qwen_weights *w,const lie_cuda_qwen_graph_options *o,uint32_t multi,uint32_t reserve,uint64_t pinned_budget,lie_cuda_memory *memory,
     lie_cuda_qwen_graph **out,lie_error *e) {
     if(!o || !out || *out)return fail(e,LIE_INVALID,"Invalid Qwen graph destination");
     lie_cuda_qwen_weight_state status;lie_status r=lie_cuda_qwen_weights_snapshot(w,&status,e);if(r!=LIE_OK)return r;
@@ -116,8 +118,9 @@ static lie_status create(lie_cuda_qwen_weights *w,const lie_cuda_qwen_graph_opti
     lie_cache_extent extent;r=lie_cache_extent_plan(o->capacity,reserve,0,4,&extent,e);if(r!=LIE_OK)return r;g->cache_capacity=extent.physical_positions;
     if(multi) { r=multi==2?lie_qwen_graph_tables_storage_plan(g->c,o,&g->table_sizes,e):lie_qwen_graph_tables_plan(g->c,o,&g->table_sizes,e);if(r!=LIE_OK)return r; }
     r=lie_cuda_qwen_weights_pin(w,e);if(r!=LIE_OK)return r;g->pinned=1;
+    if(memory) { r=lie_cuda_memory_pin(memory,&g->memory_stream,e);if(r!=LIE_OK)return r;g->memory=memory; }
     r=lie_cuda_gdn_prepare(&g->gdn_launch,e);if(r!=LIE_OK)return r;r=lie_cuda_experts_prepare(&g->expert_launch,e);if(r!=LIE_OK)return r;
-    r=cuda_result(g,cudaMalloc(&g->arena,(size_t)sizes.device_bytes),e);if(r!=LIE_OK)return r;
+    r=memory?lie_cuda_memory_allocate(memory,sizes.device_bytes,&g->arena,e):cuda_result(g,cudaMalloc(&g->arena,(size_t)sizes.device_bytes),e);if(r!=LIE_OK)return r;
     lie_qwen_graph_arena a={g->arena,0,sizes.device_bytes,0};uint64_t h=(uint64_t)o->max_rows*g->c->hidden*g->c->hc_streams*2,pss=(uint64_t)o->max_rows*(g->c->hidden/256)*g->c->hc_streams*4;
     g->h[0]=lie_qwen_graph_reserve(&a,h);g->h[1]=lie_qwen_graph_reserve(&a,h);g->pss=lie_qwen_graph_reserve(&a,pss);
     g->flags[0]=lie_qwen_graph_reserve(&a,4);g->flags[1]=lie_qwen_graph_reserve(&a,4);g->logits=lie_qwen_graph_reserve(&a,sizes.logits_bytes);g->working=lie_qwen_graph_reserve(&a,sizes.working_bytes);
@@ -131,16 +134,20 @@ static lie_status create(lie_cuda_qwen_weights *w,const lie_cuda_qwen_graph_opti
     g->failed=0;return LIE_OK;
 }
 lie_status lie_cuda_qwen_graph_create(lie_cuda_qwen_weights *w,const lie_cuda_qwen_graph_options *o,lie_cuda_qwen_graph **out,lie_error *e) {
-    return create(w,o,0,0,0,out,e);
+    return create(w,o,0,0,0,NULL,out,e);
 }
 lie_status lie_cuda_qwen_graph_multi_create(lie_cuda_qwen_weights *w,const lie_cuda_qwen_graph_options *o,uint64_t pinned_budget,lie_cuda_qwen_graph **out,lie_error *e) {
-    return create(w,o,1,0,pinned_budget,out,e);
+    return create(w,o,1,0,pinned_budget,NULL,out,e);
 }
 lie_status lie_cuda_qwen_graph_multi_create_reserved(lie_cuda_qwen_weights *w,const lie_cuda_qwen_graph_options *o,uint32_t reserve,uint64_t pinned_budget,lie_cuda_qwen_graph **out,lie_error *e) {
-    return create(w,o,1,reserve,pinned_budget,out,e);
+    return create(w,o,1,reserve,pinned_budget,NULL,out,e);
 }
 lie_status lie_cuda_qwen_graph_multi_storage_create_reserved(lie_cuda_qwen_weights *w,const lie_cuda_qwen_graph_options *o,uint32_t reserve,uint64_t pinned_budget,lie_cuda_qwen_graph **out,lie_error *e) {
-    return create(w,o,2,reserve,pinned_budget,out,e);
+    return create(w,o,2,reserve,pinned_budget,NULL,out,e);
+}
+lie_status lie_cuda_qwen_graph_multi_storage_create_shared_reserved(lie_cuda_qwen_weights *w,const lie_cuda_qwen_graph_options *o,uint32_t reserve,uint64_t pinned_budget,lie_cuda_memory *memory,lie_cuda_qwen_graph **out,lie_error *e) {
+    if(!memory)return fail(e,LIE_INVALID,"Missing shared CUDA graph memory");
+    return create(w,o,2,reserve,pinned_budget,memory,out,e);
 }
 lie_status lie_cuda_qwen_graph_begin(lie_cuda_qwen_graph *g,lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,uint32_t mode,uint32_t head,lie_error *e) {
     lie_status r=check(g,0,e);if(r!=LIE_OK)return r;
@@ -159,6 +166,7 @@ lie_status lie_cuda_qwen_graph_begin(lie_cuda_qwen_graph *g,lie_cuda_qwen_state 
         if(z.limit!=g->cache_capacity || z.capacity!=capacity)return fail(e,LIE_INVALID,"Qwen graph and state cache limit differ");
     }
     lie_cuda_qwen_state_view v;r=lie_cuda_qwen_state_borrow(s,&v,e);if(r!=LIE_OK)return r;
+    if(g->memory && v.stream!=g->memory_stream)return fail(e,LIE_INVALID,"Shared Qwen graph and state queues differ");
     if(g->multi_enabled && !mode && g->table_sizes.layers) {
         lie_cuda_qwen_graph_options physical=g->options;physical.capacity=g->cache_capacity;
         r=g->multi_enabled==2?lie_qwen_graph_tables_storage_prepare(g->c,&physical,capacity,&v,status.position,status.rows,&g->table_sizes,
@@ -320,7 +328,8 @@ lie_status lie_cuda_qwen_graph_close(lie_cuda_qwen_graph **handle,lie_error *e) 
     }
     g->failed=1;r=retire_preparation(g,e);if(r!=LIE_OK)return r;
     if(g->table_pinned) { r=cuda_result(g,cudaFreeHost(g->table_pinned),e);if(r!=LIE_OK)return r;g->table_pinned=NULL; }
-    if(g->arena) { r=cuda_result(g,cudaFree(g->arena),e);if(r!=LIE_OK)return r;g->arena=NULL; }
+    if(g->arena) { r=g->memory?lie_cuda_memory_retire(g->memory,(lie_cache_buffer){g->arena,g->sizes.device_bytes},e):cuda_result(g,cudaFree(g->arena),e);if(r!=LIE_OK)return r;g->arena=NULL; }
     if(g->pinned) { r=lie_cuda_qwen_weights_unpin(g->weights,e);if(r!=LIE_OK)return r;g->pinned=0; }
+    if(g->memory) { r=lie_cuda_memory_unpin(g->memory,e);if(r!=LIE_OK)return r;g->memory=NULL;g->memory_stream=NULL; }
     free(g);*handle=NULL;return LIE_OK;
 }

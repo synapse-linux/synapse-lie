@@ -1,10 +1,18 @@
 # synapse-lie — Local Inference Engine
 
+Original-profile CUDA bench weights, graphs, state/cache, pending scratch and
+sampling now share one C17 native allocator and ordered compute queue. 48 HOST
+CTest executions pass in Debug/Release/ASan/UBSan/LSan, including real owner
+fault/reuse tests and unchanged-original cache/admission controls. This source
+has no fresh GPU or performance qualification. Whole-cohort memory policy,
+original shared buffers/batching and startup warmup remain open.
+[Resource ownership and remaining gates](docs/CUDA-MEMORY.md).
+
 Shared C17 cache resource policy now reproduces original growth, idle kept-slot
 eviction, alone admission, newest-stream termination, finish and output-count
 clipping.12 HOST CTests compare447 resource records and6144 gate operations
 with unchanged original Python methods in Debug/Release/ASan/UBSan/LSan.
-The core adds no inference thread or wait. CUDA runtime selection and matched
+The core adds no inference thread or wait. CUDA cohort-policy selection and matched
 GPU/performance qualification remain open. [Policy and exact scope](docs/CACHE-POLICY.md).
 
 The dynamic C17 text executor now supports retired-slot reset/shrink/rebind.

@@ -5,7 +5,8 @@
 #include <stddef.h>
 typedef struct test_cuda_stream *cudaStream_t;
 typedef int cudaError_t;
-enum { cudaSuccess=0,cudaErrorUnknown=1,cudaStreamNonBlocking=1,cudaMemcpyHostToDevice=1 };
+enum { cudaSuccess=0,cudaErrorUnknown=1,cudaErrorMemoryAllocation=3,cudaStreamNonBlocking=1,cudaMemcpyHostToDevice=1 };
+cudaError_t cudaGetLastError(void);
 cudaError_t cudaGetDevice(int *);
 const char *cudaGetErrorString(cudaError_t);
 cudaError_t cudaStreamCreateWithFlags(cudaStream_t *,unsigned);

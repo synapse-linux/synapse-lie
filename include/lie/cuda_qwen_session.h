@@ -58,6 +58,9 @@ lie_status lie_cuda_qwen_session_ahead_create_reserved(lie_cuda_qwen_weights *,l
  * native segment allocation/free can synchronize as in the original allocator. */
 lie_status lie_cuda_qwen_session_ahead_dynamic_plan_reserved(const lie_qwen_model_weights *,const lie_cuda_qwen_session_options *,uint32_t reserve_positions,lie_cuda_qwen_session_sizes *,lie_error *);
 lie_status lie_cuda_qwen_session_ahead_dynamic_create_reserved(lie_cuda_qwen_weights *,lie_io *,lie_qwen_ple_pipeline *,const lie_cuda_qwen_session_options *,uint32_t reserve_positions,lie_cuda_qwen_session **,lie_error *);
+/* Same full original-profile session with graph/state/pending/sampling device
+ * allocations and compute on the borrowed model-wide native pool/queue. */
+lie_status lie_cuda_qwen_session_ahead_dynamic_create_shared_reserved(lie_cuda_qwen_weights *,lie_io *,lie_qwen_ple_pipeline *,const lie_cuda_qwen_session_options *,uint32_t,lie_cuda_memory *,lie_cuda_qwen_session **,lie_error *);
 /* Creator/device, IDLE empty session, once per request. Frozen depth6 profile
  * prepares min(physical limit,prompt_tokens+8), before any chunk/graph/I/O.
  * No accepted token/history/frontier mutation. Failure may retain partial

@@ -21,6 +21,7 @@ ssize_t __real_pread(int,void*,size_t,off_t);
 ssize_t __wrap_pread(int fd,void *p,size_t n,off_t at) { if(++reads==fail_read) { errno=EIO;return -1; }return __real_pread(fd,p,n,at); }
 cudaError_t cudaGetDevice(int *p) { *p=device;return cudaSuccess; }
 const char *cudaGetErrorString(cudaError_t c) { (void)c;return "Injected failure"; }
+cudaError_t cudaGetLastError(void) { return cudaSuccess; }
 cudaError_t cudaStreamCreateWithFlags(cudaStream_t *p,unsigned flags) {
     assert(flags==cudaStreamNonBlocking && !active);if(rejected(CREATE))return cudaErrorUnknown;
     *p=calloc(1,sizeof(**p));assert(*p);active=*p;++streams;return cudaSuccess;
@@ -51,6 +52,48 @@ static void *wrong_thread(void *arg) {
     lie_cuda_qwen_weights *w=arg;lie_cuda_qwen_weight_state state;
     assert(lie_cuda_qwen_weights_snapshot(w,&state,NULL)==LIE_WRONG_OWNER);
     assert(lie_cuda_qwen_weights_pin(w,NULL)==LIE_WRONG_OWNER && lie_cuda_qwen_weights_close(&w,NULL)==LIE_WRONG_OWNER);return NULL;
+}
+static lie_cuda_memory *shared_memory(void) {
+    lie_cuda_memory_options o={.abi_version=LIE_CUDA_MEMORY_ABI,.struct_bytes=sizeof(o),
+        .pool={LIE_CACHE_POOL_ABI,sizeof(lie_cache_pool_options),512,512,256u*1024u*1024u},.metadata_budget_bytes=UINT64_MAX};
+    uint64_t bytes;assert(lie_cuda_memory_plan(&o,&bytes,&error)==LIE_OK);o.metadata_budget_bytes=bytes;
+    lie_cuda_memory *m=NULL;assert(lie_cuda_memory_create(&o,&m,&error)==LIE_OK);return m;
+}
+static void shared_weights(lie_qwen_model_weights *host) {
+    reset();lie_cuda_memory *m=shared_memory();lie_cuda_qwen_weights *w=NULL,*peer=NULL;
+    assert(lie_cuda_qwen_weights_create_shared(host,&budgets,m,&w,&error)==LIE_OK);
+    assert(lie_cuda_qwen_weights_create_shared(host,&budgets,m,&peer,&error)==LIE_OK && calls[CREATE]==1);
+    lie_cuda_memory_status memory;assert(lie_cuda_memory_snapshot(m,&memory,&error)==LIE_OK && memory.pins==2);
+    assert(lie_cuda_memory_close(&m,&error)==LIE_INVALID && m);
+    for(unsigned group=0;group<4;++group)assert(lie_cuda_qwen_weights_load(w,group,&error)==LIE_OK);
+    assert(lie_cuda_qwen_weights_load(peer,1,&error)==LIE_OK);
+    lie_cuda_qwen_weight_state a,b;
+    assert(lie_cuda_qwen_weights_snapshot(w,&a,&error)==LIE_OK && a.ready);
+    assert(lie_cuda_qwen_weights_snapshot(peer,&b,&error)==LIE_OK && !b.ready);
+    assert(lie_cuda_memory_snapshot(m,&memory,&error)==LIE_OK && memory.pool.requested_bytes==a.device_bytes+b.device_bytes);
+    assert(!calls[FREE] && !calls[DESTROY]); /* Temporary loans stay in the global pool. */
+    unsigned raw=calls[ALLOC];assert(lie_cuda_qwen_weights_unload(peer,1,&error)==LIE_OK);
+    assert(lie_cuda_qwen_weights_load(peer,1,&error)==LIE_OK && calls[ALLOC]==raw);
+    assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK && !w && calls[DESTROY]==0);
+    assert(lie_cuda_memory_snapshot(m,&memory,&error)==LIE_OK && memory.pins==1 && memory.pool.requested_bytes==b.device_bytes);
+    assert(lie_cuda_qwen_weights_layer(peer,0)==NULL); /* Access still requires its own weight pin. */
+    assert(lie_cuda_qwen_weights_pin(peer,&error)==LIE_OK && lie_cuda_qwen_weights_layer(peer,0));
+    assert(lie_cuda_qwen_weights_unpin(peer,&error)==LIE_OK && lie_cuda_qwen_weights_close(&peer,&error)==LIE_OK);
+    assert(lie_cuda_memory_snapshot(m,&memory,&error)==LIE_OK && !memory.pins && !memory.pool.allocated_bytes && memory.pool.reserved_bytes);
+    assert(lie_cuda_memory_close(&m,&error)==LIE_OK && calls[DESTROY]==1);reset();
+    m=shared_memory();assert(lie_cuda_qwen_weights_create_shared(host,&budgets,m,&w,&error)==LIE_OK);
+    unsigned before[NCALLS],count[NCALLS];memcpy(before,calls,sizeof(before));
+    assert(lie_cuda_qwen_weights_load(w,1,&error)==LIE_OK);for(unsigned k=0;k<NCALLS;++k)count[k]=calls[k]-before[k];
+    assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK && lie_cuda_memory_close(&m,&error)==LIE_OK);reset();unsigned faults=0;
+    const unsigned kinds[]={ALLOC,COPY,DRAIN,EXPAND};
+    for(unsigned k=0;k<4;++k)for(unsigned at=1;at<=count[kinds[k]];++at) {
+        m=shared_memory();assert(lie_cuda_qwen_weights_create_shared(host,&budgets,m,&w,&error)==LIE_OK);failure[kinds[k]]=calls[kinds[k]]+at;
+        assert(lie_cuda_qwen_weights_load(w,1,&error)==LIE_BACKEND_FAILED);
+        memset(failure,0,sizeof(failure));assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK && !w && !calls[DESTROY]);
+        assert(lie_cuda_memory_snapshot(m,&memory,&error)==LIE_OK && !memory.pins && !memory.pool.allocated_bytes);
+        assert(lie_cuda_memory_close(&m,&error)==LIE_OK);reset();++faults;
+    }
+    printf("Shared weight owner: one queue, cross-owner accounting, retained/reused blocks and %u deferred load faults PASS (HOST STUB ONLY)\n",faults);
 }
 int main(void) {
     qwen_model_fixture f;qwen_model_fixture_create(&f);lie_weight_index *idx=NULL;lie_qwen_model_weights *host=NULL;
@@ -107,6 +150,7 @@ int main(void) {
     }
     w=create(host);fail_read=reads+2;assert(lie_cuda_qwen_weights_load(w,0,&error)==LIE_BACKEND_FAILED);fail_read=0;assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK);reset();
     failure[CREATE]=1;assert(lie_cuda_qwen_weights_create(host,&budgets,&w,&error)==LIE_BACKEND_FAILED && !w);reset();
+    shared_weights(host);
     lie_qwen_model_weights_close(&host);lie_weight_index_close(&idx);qwen_model_fixture_close(&f);
     printf("Weight owner deferred transfers, pins, budgets and %u runtime failure boundaries: PASS (CPU STUB ONLY)\n",cases);return 0;
 }

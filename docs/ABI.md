@@ -1,5 +1,17 @@
 # Experimental transitional execution ABI 2
 
+Additive `lie_cuda_memory` ABI1 owns bounded native-pool metadata and one
+creator/current-device ordered CUDA queue. Queue pins and exact allocation
+loans are independent close guards; backend retirement failures retain the
+owner. Shared constructors preserve existing public Qwen option/status/view
+layouts and execution ABI3; opaque storage planners include their new fields.
+State byte geometry preserves outputs on refusal; explicit retired resize
+advances the actual epoch even at the same capacity. Shared graph begin
+checks queue identity before acquiring consumers. Existing dynamic planners
+remain conservative private-resource upper bounds.48 HOST controls pass;
+new CUDA SDK/model/performance and full cohort selection remain open.
+[Resource and lifetime contract](CUDA-MEMORY.md).
+
 Additive `lie_cache_policy` ABI1 is a shared C17 metadata owner with copied
 options/operations, borrowed backend context and creator-thread operations.
 Plan/budget/snapshot include both owned allocations; the additive

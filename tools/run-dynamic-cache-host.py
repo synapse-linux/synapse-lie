@@ -46,15 +46,21 @@ def main():
         'third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/kvcache.py',
         'third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/multi.py',
         'src/cuda_gdn_cycle.c', 'src/cuda_gdn_cycle_contract.c', 'src/cuda_gdn_round.c']))
+    sources = sorted(set(sources+[
+        'include/lie/cuda_memory.h', 'src/cuda_memory_internal.h',
+        'src/cuda_memory_contract.c', 'src/cuda_memory.c',
+        'include/lie/cuda_qwen_weights.h', 'src/cuda_qwen_weights.c',
+        'tests/test_cuda_weight_owner.c', 'tests/cuda_weight_stub/cuda_runtime_api.h',
+        'tests/cuda_graph_stub/cuda_runtime_api.h']))
     sources += sorted(str(p.relative_to(ROOT)) for p in (ROOT/'third_party/pytorch-9186a08b2c-caching').iterdir() if p.is_file())
     hashes = {name: hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in sources}
     bodies, runtime = prefill.legacy_audit()
     records = []
     configs = [('san', 'gcc', 'Debug')] if args.san else [('debug', 'gcc', 'Debug'), ('release', 'clang', 'Release')]
-    targets = ['lie_core', 'test-cache-pool', 'test-cache-extent', 'test-cache-storage', 'test-cuda-state-owner',
+    targets = ['lie_core', 'test-cuda-weight-owner', 'test-cache-pool', 'test-cache-extent', 'test-cache-storage', 'test-cuda-state-owner',
                'test-qwen-graph-owner', 'test-qwen-session-owner', 'test-ple-pipeline', 'test-attn-multi-composition',
                'test-attn-multi', 'test-row-tables', 'test-prefill-storage', 'test-prefill-layer-storage']
-    names = ['cache-pool-owner-cpu', 'cache-extent-contract-cpu', 'cache-storage-owner-cpu', 'cuda-state-owner-cpu',
+    names = ['cuda-weight-owner-cpu-fixture', 'cache-pool-owner-cpu', 'cache-extent-contract-cpu', 'cache-storage-owner-cpu', 'cuda-state-owner-cpu',
              'qwen-graph-owner-cpu', 'qwen-session-owner-cpu', 'ple-pipeline-owner-cpu', 'attn-multi-composition-contract-cpu',
              'attn-multi-contract-cpu', 'row-tables-contract-cpu', 'prefill-storage-contract-cpu', 'prefill-layer-storage-contract-cpu']
     if args.integration:

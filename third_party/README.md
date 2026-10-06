@@ -1,5 +1,14 @@
 # Provenance and dependency boundaries
 
+The shared CUDA queue/allocator owner and additive resource constructors are
+first-party MIT C17. The underlying default native allocator algorithm remains
+attributed to the recorded PyTorch9186a08b2c source/license; no Torch dependency
+or Python model executor is introduced. Existing official TensorFold model/
+recipe pins, frozen sources/notices and numerical CUDA bodies remain unchanged.
+48 HOST CTests and 72 unchanged-original cache/three admission controls qualify
+resource ownership; exact allocation layouts, full algorithm and fresh GPU/
+performance acceptance remain open. [Contract](../docs/CUDA-MEMORY.md).
+
 The shared C17 cache resource policy independently reproduces original
 MultiDecoder growth/shrink/kept-eviction/room-pressure/finish/output clipping.
 Eight original methods compile with unchanged bodies/decorators; MemoryGate

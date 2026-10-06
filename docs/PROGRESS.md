@@ -1,5 +1,34 @@
 # Isolated OpenAI reactive API increment
 
+## Global native CUDA pool/queue selected in original bench; HOST-qualified — 2026-10-06
+
+Additive model/platform resource owner `lie_cuda_memory` now supplies one
+creator/device compute queue and native pool to weights/loading temporary
+storage, graph arenas/preparation, fixed state/main/head caches, pending
+scratch and sampling. Session/execution propagate it; original bench creates
+it before weights and closes it after all consumers. Consumer close returns
+loans/pins without destroying another slot's queue. Wrong graph/state queues
+are refused before a hold/table upload. Explicit State cache resize and byte
+geometry prepare the policy callbacks, preserving real cache epochs.
+
+All 16 focused HOST CTests pass GCC Debug, Clang Release and GCC ASan/UBSan/LSan:
+48 executions with leak detection enabled. Eight memory-owner, 57 shared-cycle,
+46 shared-weight-load and 64 shared-graph fault boundaries retire without leaks.
+Four five-slot state groups cover KV8/BF16 and auxiliary head presence; graph
+PP/decode controls and C1/C2 resident/nonresident requests verify the common
+queue and complete outputs. 72 unchanged-original cache byte/operation cases
+and three original admission/round controls also pass. Two compilation failures (exit 2) failures
+and exact changed failed sources are preserved. All local launcher handles
+82798/61026/84504/10938/21180/5542 are collected with exit codes 2/0/0/2/0/0.
+[Resource contract](CUDA-MEMORY.md), [HOST receipt](benchmarks/2026-10-06/read-ahead/shared-cuda-memory-host-qualified.json).
+
+Allocator/queue sharing is selected in source, while whole-cohort policy/live
+query/output clipping, original shared35/7/2083 buffers, physical banks and
+transfers, converged batching/five-slot startup and original warmup remain
+open. Existing arena layouts and conservative resource plans remain distinct
+from exact source allocation layout. No remote build/model/GPU/lease or timing
+run occurred; fresh SDK/model/algorithm and matched PP/TG gates are pending.
+
 ## Shared original cache-pressure policy HOST-qualified — 2026-10-06
 
 Additive model/platform-neutral `lie_cache_policy` is linked through `lie_core`.

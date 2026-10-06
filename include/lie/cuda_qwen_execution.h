@@ -32,6 +32,8 @@ lie_status lie_cuda_qwen_execution_ahead_dynamic_create_reserved(lie_cuda_qwen_w
  * cannot rebind. This is one reusable slot; it does not supply the original
  * five-slot/shared-buffer/converged-batch scheduler or its MTP warmup. */
 lie_status lie_cuda_qwen_execution_ahead_reusable_create_reserved(lie_cuda_qwen_weights *,lie_io *,lie_qwen_ple_pipeline *,const lie_cuda_qwen_session_options *,uint32_t reserve_positions,lie_cuda_qwen_execution **,lie_execution *,lie_execution_prompt_window *,lie_execution_admission *,lie_error *);
+/* Reusable execution on the model-wide shared pool/compute queue. */
+lie_status lie_cuda_qwen_execution_ahead_reusable_create_shared_reserved(lie_cuda_qwen_weights *,lie_io *,lie_qwen_ple_pipeline *,const lie_cuda_qwen_session_options *,uint32_t,lie_cuda_memory *,lie_cuda_qwen_execution **,lie_execution *,lie_execution_prompt_window *,lie_execution_admission *,lie_error *);
 /* After actual request retirement AND closing all generators/descriptor
  * borrowers, obtain a fresh binding to the retained empty slot. Outputs are
  * assigned together only on success. Active, failed and already rebound

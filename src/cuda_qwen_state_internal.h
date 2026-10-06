@@ -25,6 +25,7 @@ struct lie_cuda_qwen_state {
     int32_t history[LIE_QWEN_NGRAM_MAX-1],candidate_history[LIE_QWEN_NGRAM_MAX-1];
     lie_qwen_state_cycle *cycle;
     lie_cache_pool *cache_pool;lie_cache_storage *cache_owner;uint32_t dynamic_cache;
+    lie_cuda_memory *memory;
 };
 lie_status lie_cuda_qwen_state_layout(const lie_qwen_mlx_config *,const lie_cuda_qwen_state_options *,lie_qwen_state_layout *,lie_error *);
 lie_status lie_cuda_qwen_state_layout_reserved(const lie_qwen_mlx_config *,const lie_cuda_qwen_state_options *,uint32_t,lie_qwen_state_layout *,lie_error *);

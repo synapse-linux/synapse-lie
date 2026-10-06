@@ -17,6 +17,7 @@ struct lie_cuda_qwen_weights {
     lie_cuda_qwen_global_weights global;lie_cuda_qwen_layer_weights layer[LIE_QWEN_MLX_LAYERS];
     lie_cuda_qwen_ple_weights ple[LIE_QWEN_MLX_PLE_LAYERS];
     unsigned char *staging;size_t staging_bytes,cursor;uint32_t current;
+    lie_cuda_memory *memory;
 };
 static lie_status fail(lie_error *e,lie_status s,const char *m) { if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s; }
 static lie_status cuda_error(cudaError_t c,lie_error *e) { if(c==cudaSuccess)return LIE_OK;if(e)snprintf(e->message,sizeof(e->message),"CUDA weight operation failed: %s",cudaGetErrorString(c));return LIE_BACKEND_FAILED; }
@@ -145,14 +146,14 @@ static lie_status ple(lie_cuda_qwen_weights *w,unsigned ordinal,lie_error *e) {
     s=reserve(w,l.parameter_bytes,&out->parameters,e);return s==LIE_OK?upload(w,out->parameters,w->staging,l.parameter_bytes,e):s;
 }
 static lie_status allocate(lie_cuda_qwen_weights *w,lie_cuda_span *out,size_t bytes,lie_error *e) {
-    void *p=NULL;cudaError_t c=cudaMalloc(&p,bytes);if(c!=cudaSuccess)return cuda_error(c,e);
+    void *p=NULL;lie_status r=w->memory?lie_cuda_memory_allocate(w->memory,bytes,&p,e):cuda_error(cudaMalloc(&p,bytes),e);if(r!=LIE_OK)return r;
     *out=(lie_cuda_span){p,bytes};w->state.device_bytes+=bytes;
     if(w->state.device_bytes>w->state.peak_device_bytes)w->state.peak_device_bytes=w->state.device_bytes;
     return LIE_OK;
 }
 static lie_status release(lie_cuda_qwen_weights *w,lie_cuda_span *p,lie_error *e) {
     if(!p->data)return LIE_OK;
-    lie_status s=cuda_error(cudaFree(p->data),e);if(s!=LIE_OK)return s;
+    lie_status s=w->memory?lie_cuda_memory_retire(w->memory,(lie_cache_buffer){p->data,p->bytes},e):cuda_error(cudaFree(p->data),e);if(s!=LIE_OK)return s;
     w->state.device_bytes-=p->bytes;*p=(lie_cuda_span){0};return LIE_OK;
 }
 static void forget(lie_cuda_qwen_weights *w,unsigned group) {
@@ -162,7 +163,7 @@ static void forget(lie_cuda_qwen_weights *w,unsigned group) {
     else if(group<=w->config->layers)memset(&w->layer[group-1],0,sizeof(w->layer[0]));
     else memset(&w->ple[group-1-w->config->layers],0,sizeof(w->ple[0]));
 }
-lie_status lie_cuda_qwen_weights_create(const lie_qwen_model_weights *host,const lie_cuda_qwen_weight_options *options,lie_cuda_qwen_weights **out,lie_error *e) {
+static lie_status create(const lie_qwen_model_weights *host,const lie_cuda_qwen_weight_options *options,lie_cuda_memory *memory,lie_cuda_qwen_weights **out,lie_error *e) {
     if(!host || !options || !out || *out || !options->device_budget_bytes || !options->staging_budget_bytes)
         return fail(e,LIE_INVALID,"Invalid CUDA weight store request");
     lie_qwen_norm_convention norm;lie_status s=lie_qwen_model_weights_norm(host,&norm,e);if(s!=LIE_OK)return s;
@@ -170,8 +171,17 @@ lie_status lie_cuda_qwen_weights_create(const lie_qwen_model_weights *host,const
     w->host=host;w->config=lie_qwen_model_weights_config(host);w->norm=norm;w->options=*options;w->owner=pthread_self();
     w->state.total_groups=1+w->config->layers+w->config->ple_count;
     s=cuda_error(cudaGetDevice(&w->device),e);if(s!=LIE_OK) { free(w);return s; }
-    s=cuda_error(cudaStreamCreateWithFlags(&w->stream,cudaStreamNonBlocking),e);if(s!=LIE_OK) { free(w);return s; }
+    if(memory) { void *stream=NULL;s=lie_cuda_memory_pin(memory,&stream,e);if(s==LIE_OK) { w->stream=stream;w->memory=memory; } }
+    else s=cuda_error(cudaStreamCreateWithFlags(&w->stream,cudaStreamNonBlocking),e);
+    if(s!=LIE_OK) { free(w);return s; }
     *out=w;return LIE_OK;
+}
+lie_status lie_cuda_qwen_weights_create(const lie_qwen_model_weights *host,const lie_cuda_qwen_weight_options *options,lie_cuda_qwen_weights **out,lie_error *e) {
+    return create(host,options,NULL,out,e);
+}
+lie_status lie_cuda_qwen_weights_create_shared(const lie_qwen_model_weights *host,const lie_cuda_qwen_weight_options *options,lie_cuda_memory *memory,lie_cuda_qwen_weights **out,lie_error *e) {
+    if(!memory)return fail(e,LIE_INVALID,"Missing shared CUDA weight allocator");
+    return create(host,options,memory,out,e);
 }
 lie_status lie_cuda_qwen_weights_load(lie_cuda_qwen_weights *w,uint32_t group,lie_error *e) {
     lie_status s=check(w,0,e);if(s!=LIE_OK)return s;
@@ -243,7 +253,7 @@ lie_status lie_cuda_qwen_weights_close(lie_cuda_qwen_weights **out,lie_error *e)
     free(w->staging);w->staging=NULL;w->staging_bytes=0;
     s=release(w,&w->temporary,e);if(s!=LIE_OK)goto failed;
     for(unsigned i=0;i<w->state.total_groups;++i) { s=release(w,&w->groups[i],e);if(s!=LIE_OK)goto failed;forget(w,i); }
-    s=cuda_error(cudaStreamDestroy(w->stream),e);if(s!=LIE_OK)goto failed;
+    s=w->memory?lie_cuda_memory_unpin(w->memory,e):cuda_error(cudaStreamDestroy(w->stream),e);if(s!=LIE_OK)goto failed;
     free(w);*out=NULL;return LIE_OK;
 failed:w->state.failed=1;w->state.ready=0;return s;
 }

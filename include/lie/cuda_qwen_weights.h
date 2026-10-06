@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #ifndef LIE_CUDA_QWEN_WEIGHTS_H
 #define LIE_CUDA_QWEN_WEIGHTS_H
+#include "lie/cuda_memory.h"
 #include "lie/qwen_model_weights.h"
 #include "lie/cuda_qmm.h"
 #ifdef __cplusplus
@@ -32,6 +33,8 @@ typedef struct { uint64_t device_bytes,peak_device_bytes,peak_staging_bytes,sour
  * Explicit load groups permit bounded preparation/testing. READY means every
  * catalogue group is resident; it does not advertise MTP/vision/full inference. */
 lie_status lie_cuda_qwen_weights_create(const lie_qwen_model_weights *,const lie_cuda_qwen_weight_options *,lie_cuda_qwen_weights **,lie_error *);
+/* Resident/loading allocations on one pinned model-wide native pool/queue. */
+lie_status lie_cuda_qwen_weights_create_shared(const lie_qwen_model_weights *,const lie_cuda_qwen_weight_options *,lie_cuda_memory *,lie_cuda_qwen_weights **,lie_error *);
 /* Blocking initialization only: uploads drain before staging reuse/publication.
  * Full packed matrices remain bit-preserving; shared router row expands only
  * on GPU. Table rows stay on disk. Budget/pin/already-loaded refusals precede

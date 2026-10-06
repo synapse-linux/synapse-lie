@@ -110,10 +110,12 @@ real State buffers, CUDA allocator or memory fit. The first completed HOST
 campaign is retained separately with its frozen source snapshot; it is not
 substituted for the newer fault-qualified source.
 
-Actual runtime selection still requires global native allocator/live-memory
-ownership, initial room after every original buffer/slot, model prefix and
-request callbacks, retired cohort integration and output clipping selection.
-The present native allocator is per-state KV-only. Original shared35/7/2083
+The original-profile bench now selects a [global native allocator and ordered
+queue](CUDA-MEMORY.md) for weights, graphs, state/cache, pending scratch and
+sampling, with separately qualified HOST ownership controls. Actual policy
+selection still requires global live-memory observation, initial room after
+every original buffer/slot, model prefix and request callbacks, retired cohort
+integration and output clipping selection. Original shared35/7/2083
 buffers, bank counts/transfers, five-slot scheduling/converged batching and
 startup warmup remain open. The selected CUDA SDK is still the older source;
 there is no fresh GPU, whole-algorithm or matched PP/TG qualification here.

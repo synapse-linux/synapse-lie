@@ -1,12 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Original-profile native CUDA allocations now share a C17 pool and ordered
+queue across weights, graph/preparation, state/cache, pending scratch and
+sampling. 48 focused HOST executions qualify actual owner lifetime/reuse/fault
+controls and retain 72 original cache/three admission controls. Global pool
+selection is real in bench source; whole-cohort live admission/eviction,
+source buffer layouts/banks/transfers, converged batches/five-slot startup,
+original warmup and fresh CUDA model/performance acceptance remain open.
+No full algorithm/performance parity is inferred.
+[Current resource scope](CUDA-MEMORY.md).
+
 Shared C17 cache-pressure policy now separately passes12 HOST CTests,447
 complete resource records and6144 MemoryGate operations against unchanged
 original methods. Growth/eviction/alone/shrink/finish/oldest-first room pressure
 and output clipping are qualified for explicit callback metadata, including
 authoritative failures. The policy is available through the core, but is not
-selected by the CUDA model runtime; global allocator/live memory, model prefix
+selected by the CUDA model runtime; global live memory, model prefix
 integration and retired-round cohort ownership remain open. No new native
 GPU or performance qualification follows. [Exact policy scope](CACHE-POLICY.md).
 

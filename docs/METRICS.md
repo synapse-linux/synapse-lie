@@ -1,5 +1,20 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Original CUDA bench plans emit `memory_policy=shared-native-pool`,
+`compute_queue=shared-ordered` and exact shared-owner `memory_metadata_bytes`.
+Eager plans emit `private-arenas`/`private-per-session`. Final `native_memory`
+reports global pool allocated/reserved/peak-reserved bytes, remaining queue
+pins and failure state before checked close. These values cover allocations
+made through that owner, excluding foreign process/runtime/pinned-host memory.
+Allocated bytes include native rounding and consumed split remainders;
+reserved bytes count raw retained segments, not measured system availability.
+State `accounted_bytes`/`payload_bytes` remain slot-cache values, while a shared
+constructor's `allocated_bytes`/`reserved_bytes` refer to its global owner,
+including weight/graph/scratch/sampling loans. Legacy private snapshots retain
+their earlier scope. 48 HOST executions qualify these lifetime counters;
+no fresh GPU residency, PP/TG or reactive speedup measurement follows.
+[Ownership and measurement boundary](CUDA-MEMORY.md).
+
 Shared cache-policy snapshots expose room/reserve/held bytes, wait/end counters,
 slot/free/kept counts and exact owned metadata bytes. Initial cache allocations
 are not gate-held. Ends count actual newest-stream pressure terminations;
@@ -42,7 +57,7 @@ State accounting, live/partial payload, allocated pool blocks and reserved
 physical segments. BF16 physical dummy scales contribute4 bytes per attention
 layer to payload but are excluded from original source accounting. Requested
 plan budgets are conservative upper bounds and are not resident measurements.
-Snapshots exclude fixed state/graph/weights/runtime; failed unpublished cache
+Legacy private snapshots exclude fixed state/graph/weights/runtime; failed unpublished cache
 reports capacity0. No HTTP metric ABI changes or speedup claim follow.36 local
 HOST executions,36 graph extents/58 injection cases and33 state injection cases
 per configuration are qualification counts. Two decode uploads include an

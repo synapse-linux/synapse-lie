@@ -41,10 +41,12 @@ static lie_status cache_drain(void *ctx,lie_error *e) {
     lie_cuda_qwen_state *s=ctx;return result(s,cudaStreamSynchronize(s->stream),e);
 }
 static lie_status cache_allocate(void *ctx,uint64_t bytes,void **out,lie_error *e) {
-    return lie_cache_pool_allocate(((lie_cuda_qwen_state*)ctx)->cache_pool,bytes,out,e);
+    lie_cuda_qwen_state *s=ctx;
+    return s->memory?lie_cuda_memory_allocate(s->memory,bytes,out,e):lie_cache_pool_allocate(s->cache_pool,bytes,out,e);
 }
 static lie_status cache_retire(void *ctx,lie_cache_buffer v,lie_error *e) {
-    return lie_cache_pool_retire(((lie_cuda_qwen_state*)ctx)->cache_pool,v,e);
+    lie_cuda_qwen_state *s=ctx;
+    return s->memory?lie_cuda_memory_retire(s->memory,v,e):lie_cache_pool_retire(s->cache_pool,v,e);
 }
 static lie_status cache_zero(void *ctx,lie_cache_buffer v,lie_error *e) {
     lie_cuda_qwen_state *s=ctx;return result(s,cudaMemsetAsync(v.data,0,(size_t)v.bytes,s->stream),e);
@@ -80,14 +82,14 @@ static lie_status cache_create(lie_cuda_qwen_state *s,lie_error *e) {
     lie_cache_storage_options o;lie_cache_plane planes[6];lie_cache_pool_options pool;uint64_t metadata;
     lie_status r=lie_qwen_cache_geometry(&s->config,&s->options,s->layout.cache_capacity,&o,planes,&pool,&metadata,e);if(r!=LIE_OK)return r;
     lie_cache_pool_ops p={1,sizeof(p),raw_allocate,raw_release,cache_drain};
-    r=lie_cache_pool_create(&pool,&p,s,&s->cache_pool,e);if(r!=LIE_OK)return r;
+    if(!s->memory) { r=lie_cache_pool_create(&pool,&p,s,&s->cache_pool,e);if(r!=LIE_OK)return r; }
     lie_cache_storage_ordered_ops ops={1,sizeof(ops),cache_allocate,cache_zero,cache_copy,cache_drain,cache_retire};
     uint32_t parts[2]={s->layout.sizes.attention_layers,1};
     r=s->config.mtp_layers?lie_cache_storage_create_ordered_partitioned(&o,planes,parts,2,&ops,s,&s->cache_owner,e):
         lie_cache_storage_create_ordered(&o,planes,&ops,s,&s->cache_owner,e);
     return r==LIE_OK?cache_submit(s,e):r;
 }
-static lie_status create(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,uint32_t reserve,uint32_t dynamic,lie_cuda_qwen_state **out,lie_error *e) {
+static lie_status create(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,uint32_t reserve,uint32_t dynamic,lie_cuda_memory *memory,lie_cuda_qwen_state **out,lie_error *e) {
     if(!out || *out)return fail(e,LIE_INVALID,"Invalid CUDA session destination");
     lie_qwen_state_layout layout;lie_status r=dynamic?lie_cuda_qwen_state_layout_dynamic(c,o,reserve,&layout,e):lie_cuda_qwen_state_layout_reserved(c,o,reserve,&layout,e);if(r!=LIE_OK)return r;
     lie_cuda_qwen_state_sizes total=layout.sizes;
@@ -97,9 +99,10 @@ static lie_status create(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_
     lie_cuda_qwen_state *s=calloc(1,sizeof(*s));if(!s)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate CUDA session metadata");
     s->config=*c;s->options=*o;s->layout=layout;s->owner=pthread_self();s->device=device;s->dynamic_cache=dynamic;s->status.phase=LIE_QWEN_STATE_FAILED;*out=s;
     cudaStream_t stream=NULL;cudaEvent_t event=NULL;
-    r=result(s,cudaStreamCreateWithFlags(&stream,cudaStreamNonBlocking),e);s->stream=stream;if(r!=LIE_OK)return r;
+    if(memory) { r=lie_cuda_memory_pin(memory,&s->stream,e);if(r!=LIE_OK)return r;s->memory=memory; }
+    else { r=result(s,cudaStreamCreateWithFlags(&stream,cudaStreamNonBlocking),e);s->stream=stream;if(r!=LIE_OK)return r; }
     r=result(s,cudaEventCreateWithFlags(&event,cudaEventDisableTiming),e);s->event=event;if(r!=LIE_OK)return r;
-    r=result(s,cudaMalloc(&s->arena,(size_t)layout.sizes.device_bytes),e);if(r!=LIE_OK)return r;
+    r=memory?lie_cuda_memory_allocate(memory,layout.sizes.device_bytes,&s->arena,e):result(s,cudaMalloc(&s->arena,(size_t)layout.sizes.device_bytes),e);if(r!=LIE_OK)return r;
     r=result(s,cudaMallocHost((void**)&s->host,(size_t)layout.sizes.pinned_bytes),e);if(r!=LIE_OK)return r;
     memset(s->host,0,(size_t)layout.sizes.pinned_bytes);
     r=zero(s,layout.position,e);if(r!=LIE_OK)return r;
@@ -120,10 +123,14 @@ static lie_status create(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_
     s->status.phase=LIE_QWEN_STATE_IDLE;return LIE_OK;
 }
 lie_status lie_cuda_qwen_state_create_reserved(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,uint32_t reserve,lie_cuda_qwen_state **out,lie_error *e) {
-    return create(c,o,reserve,0,out,e);
+    return create(c,o,reserve,0,NULL,out,e);
 }
 lie_status lie_cuda_qwen_state_create_dynamic_reserved(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,uint32_t reserve,lie_cuda_qwen_state **out,lie_error *e) {
-    return create(c,o,reserve,1,out,e);
+    return create(c,o,reserve,1,NULL,out,e);
+}
+lie_status lie_cuda_qwen_state_create_dynamic_shared_reserved(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,uint32_t reserve,lie_cuda_memory *memory,lie_cuda_qwen_state **out,lie_error *e) {
+    if(!memory)return fail(e,LIE_INVALID,"Missing shared CUDA memory owner");
+    return create(c,o,reserve,1,memory,out,e);
 }
 lie_status lie_cuda_qwen_state_create(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,lie_cuda_qwen_state **out,lie_error *e) {
     return lie_cuda_qwen_state_create_reserved(c,o,0,out,e);
@@ -143,7 +150,9 @@ lie_status lie_cuda_qwen_state_cache_snapshot(lie_cuda_qwen_state *s,lie_cuda_qw
     if(s->cache_owner) {
         lie_cache_storage_status a;lie_cache_pool_status p;
         r=lie_cache_storage_snapshot(s->cache_owner,&a,e);if(r!=LIE_OK)return r;
-        r=lie_cache_pool_snapshot(s->cache_pool,&p,e);if(r!=LIE_OK)return r;
+        if(s->memory) { lie_cuda_memory_status m;r=lie_cuda_memory_snapshot(s->memory,&m,e);if(r!=LIE_OK)return r;p=m.pool; }
+        else r=lie_cache_pool_snapshot(s->cache_pool,&p,e);
+        if(r!=LIE_OK)return r;
         z.capacity=a.positions;z.version=a.version;z.payload_bytes=a.live_bytes;
         uint64_t layers=s->layout.sizes.attention_layers+(s->config.mtp_layers!=0),row=s->options.kv_bits?1344u:2304u;
         z.accounted_bytes=layers*((uint64_t)a.positions*row+((uint64_t)a.positions+3u)/4u*256u);
@@ -164,8 +173,30 @@ lie_status lie_cuda_qwen_state_cache_ensure(lie_cuda_qwen_state *s,uint32_t need
     if(s->config.mtp_layers)keep[layers++]=0;
     r=lie_cache_storage_ensure_layers(s->cache_owner,needed,keep,layers,e);if(r!=LIE_OK)return r;
     if(needed<=before.positions)return LIE_OK;
-    r=cache_submit(s,e);if(r==LIE_OK)r=lie_cache_pool_empty(s->cache_pool,e);
+    r=cache_submit(s,e);if(r==LIE_OK)r=s->memory?lie_cuda_memory_empty(s->memory,e):lie_cache_pool_empty(s->cache_pool,e);
     if(r!=LIE_OK)s->status.phase=LIE_QWEN_STATE_FAILED;
+    return r;
+}
+lie_status lie_cuda_qwen_state_cache_bytes(lie_cuda_qwen_state *s,uint32_t capacity,uint64_t *total,uint64_t *layer,lie_error *e) {
+    lie_status r=owner(s,0,e);if(r!=LIE_OK)return r;
+    if(!s->dynamic_cache || !total || !layer || total==layer || capacity>s->layout.cache_capacity)
+        return fail(e,LIE_INVALID,"Invalid original CUDA cache byte geometry");
+    uint64_t row=s->options.kv_bits?1344u:2304u;
+    uint64_t one=(uint64_t)capacity*row+((uint64_t)capacity+3u)/4u*256u;
+    *total=one*(s->layout.sizes.attention_layers+(s->config.mtp_layers!=0));*layer=one;return LIE_OK;
+}
+lie_status lie_cuda_qwen_state_cache_resize(lie_cuda_qwen_state *s,uint32_t capacity,lie_error *e) {
+    lie_status r=owner(s,0,e);if(r!=LIE_OK)return r;
+    uint32_t first=s->layout.cache_capacity<256?s->layout.cache_capacity:256;
+    if(!s->dynamic_cache || !s->cache_owner || s->status.phase!=LIE_QWEN_STATE_IDLE || s->status.holds ||
+       capacity<first || capacity>s->layout.cache_capacity || capacity<s->status.position)
+        return fail(e,LIE_INVALID,"CUDA cache resize requires retired work and a valid accepted frontier");
+    uint32_t keep[LIE_QWEN_MLX_LAYERS+1],layers=s->layout.sizes.attention_layers;
+    for(uint32_t i=0;i<layers;++i)keep[i]=s->status.position;
+    if(s->config.mtp_layers)keep[layers++]=0;
+    r=lie_cache_storage_resize_layers(s->cache_owner,capacity,keep,layers,e);
+    if(r==LIE_OK)r=cache_submit(s,e);
+    if(r!=LIE_OK && r!=LIE_INVALID && r!=LIE_RESOURCE_LIMIT)s->status.phase=LIE_QWEN_STATE_FAILED;
     return r;
 }
 lie_status lie_cuda_qwen_state_reset(lie_cuda_qwen_state *s,lie_error *e) {
@@ -315,10 +346,11 @@ lie_status lie_cuda_qwen_state_close(lie_cuda_qwen_state **handle,lie_error *e) 
         if(z.phase==LIE_CACHE_STORAGE_INITIALIZING || z.phase==LIE_CACHE_STORAGE_RESIZING) { r=lie_cache_storage_cancel(s->cache_owner,e);if(r!=LIE_OK)return r; }
         r=lie_cache_storage_close(&s->cache_owner,e);if(r!=LIE_OK)return r;
     }
-    r=lie_cache_pool_close(&s->cache_pool,e);if(r!=LIE_OK)return r;
-    if(s->arena) { r=result(s,cudaFree(s->arena),e);if(r!=LIE_OK)return r;s->arena=NULL; }
+    if(!s->memory) { r=lie_cache_pool_close(&s->cache_pool,e);if(r!=LIE_OK)return r; }
+    if(s->arena) { r=s->memory?lie_cuda_memory_retire(s->memory,(lie_cache_buffer){s->arena,s->layout.sizes.device_bytes},e):result(s,cudaFree(s->arena),e);if(r!=LIE_OK)return r;s->arena=NULL; }
     if(s->host) { r=result(s,cudaFreeHost(s->host),e);if(r!=LIE_OK)return r;s->host=NULL; }
     if(s->event) { r=result(s,cudaEventDestroy(s->event),e);if(r!=LIE_OK)return r;s->event=NULL; }
-    if(s->stream) { r=result(s,cudaStreamDestroy(s->stream),e);if(r!=LIE_OK)return r;s->stream=NULL; }
+    if(s->memory) { r=lie_cuda_memory_unpin(s->memory,e);if(r!=LIE_OK)return r;s->memory=NULL;s->stream=NULL; }
+    else if(s->stream) { r=result(s,cudaStreamDestroy(s->stream),e);if(r!=LIE_OK)return r;s->stream=NULL; }
     free(s);*handle=NULL;return LIE_OK;
 }

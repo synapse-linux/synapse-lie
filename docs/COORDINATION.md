@@ -1,5 +1,21 @@
 # DS4 / synapse-lie coordination
 
+## Shared CUDA memory local HOST closure — 2026-10-06
+
+Current dgx-spark source selects one native pool/ordered queue across the
+original bench's weights, graph, state/cache, pending scratch and sampling.
+All 48 local Debug/Release/ASan/UBSan/LSan CTest executions and 72 original
+cache/three admission controls pass. Two failed compilations (exit 2) preparations retain
+logs and exact changed sources. Local handles 82798/61026/84504/10938/21180/5542
+are collected with exit codes 2/0/0/2/0/0. No remote job/client/CPU/GPU/build/lease/waiter/
+reservation was started on .158/.157/.161. Fresh own-scope non-use was sent
+to the main coordinator without user confirmation; its .161 jobs/resources
+remain outside this branch. DS4/MTP/vision/TB and foreign services/artifacts
+were not modified. A future .158 SDK/model/verifier requires fresh global,
+peer, original EX|NB lease and thermal admission.
+[Contract and remaining gates](CUDA-MEMORY.md),
+[HOST receipt](benchmarks/2026-10-06/read-ahead/shared-cuda-memory-host-qualified.json).
+
 ## Shared cache-pressure policy local HOST closure — 2026-10-06
 
 Only feature/dgx-spark local C17 source/fixtures/documentation changed.

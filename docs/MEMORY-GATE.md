@@ -73,3 +73,10 @@ campaigns also rerun the modified gate source in three modes:6144 unchanged-
 original gate operations. These extend the HOST policy boundary; neither
 component is yet selected by the global CUDA model runtime. The earlier gate
 receipt remains bound to its frozen source.
+
+The original-profile bench now selects a separate C17 [global native allocator
+and ordered queue](CUDA-MEMORY.md). Shared state cache byte geometry and
+explicit retired resize are available for callbacks. This resource increment
+is HOST-qualified; global live calculation, initial room and whole-cohort
+MemoryGate/cache-policy selection remain open. There is no new GPU or matched
+performance qualification.

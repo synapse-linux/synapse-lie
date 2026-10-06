@@ -83,30 +83,31 @@ static lie_status retire(void *ctx,uint32_t *done,lie_execution_phase *wait,lie_
     return r;
 }
 size_t lie_cuda_qwen_execution_storage(void) { return sizeof(lie_cuda_qwen_execution); }
-static lie_status create(lie_cuda_qwen_weights *weights,lie_io *io,const lie_cuda_qwen_session_options *o,lie_cuda_qwen_execution **out,lie_execution *binding,uint32_t original,lie_qwen_ple_pipeline *pipeline,lie_execution_prompt_window *window,uint32_t reserve,lie_error *e) {
+static lie_status create(lie_cuda_qwen_weights *weights,lie_io *io,const lie_cuda_qwen_session_options *o,lie_cuda_qwen_execution **out,lie_execution *binding,uint32_t original,lie_qwen_ple_pipeline *pipeline,lie_execution_prompt_window *window,uint32_t reserve,lie_cuda_memory *memory,lie_error *e) {
     if(!out || *out || !binding || !o)return LIE_INVALID;
     const lie_qwen_model_weights *host=lie_cuda_qwen_weights_catalogue(weights);const lie_qwen_mlx_config *c=lie_qwen_model_weights_config(host);if(!c)return LIE_INVALID;
     lie_cuda_qwen_execution *x=calloc(1,sizeof(*x));if(!x)return LIE_RESOURCE_LIMIT;
     x->owner=pthread_self();x->io=io;x->pipeline=pipeline;x->ple_count=c->ple_count;x->vocab=c->vocab;x->capacity=o->capacity;x->max_rows=o->max_rows;*out=x;
-    lie_status r=original==2?lie_cuda_qwen_session_ahead_dynamic_create_reserved(weights,io,pipeline,o,reserve,&x->session,e):
+    lie_status r=memory?lie_cuda_qwen_session_ahead_dynamic_create_shared_reserved(weights,io,pipeline,o,reserve,memory,&x->session,e):
+        original==2?lie_cuda_qwen_session_ahead_dynamic_create_reserved(weights,io,pipeline,o,reserve,&x->session,e):
         pipeline?lie_cuda_qwen_session_ahead_create_reserved(weights,io,pipeline,o,reserve,&x->session,e):original?lie_cuda_qwen_session_cycle_create(weights,io,o,&x->session,e):lie_cuda_qwen_session_create(weights,io,o,&x->session,e);if(r!=LIE_OK)return r;
     *binding=(lie_execution){LIE_EXECUTION_ABI,sizeof(lie_execution),c->vocab,o->capacity,o->max_rows,x,io,snapshot,begin,advance,cancel,logits,resolve,retire,descriptor,sampling};
     if(window)*window=(lie_execution_prompt_window){LIE_EXECUTION_PROMPT_WINDOW_ABI,sizeof(*window),x,lie_qwen_ple_pipeline_wake(pipeline),begin_next};
     return LIE_OK;
 }
-lie_status lie_cuda_qwen_execution_create(lie_cuda_qwen_weights *w,lie_io *io,const lie_cuda_qwen_session_options *o,lie_cuda_qwen_execution **out,lie_execution *binding,lie_error *e){return create(w,io,o,out,binding,0,NULL,NULL,0,e);}
-lie_status lie_cuda_qwen_execution_cycle_create(lie_cuda_qwen_weights *w,lie_io *io,const lie_cuda_qwen_session_options *o,lie_cuda_qwen_execution **out,lie_execution *binding,lie_error *e){return create(w,io,o,out,binding,1,NULL,NULL,0,e);}
+lie_status lie_cuda_qwen_execution_create(lie_cuda_qwen_weights *w,lie_io *io,const lie_cuda_qwen_session_options *o,lie_cuda_qwen_execution **out,lie_execution *binding,lie_error *e){return create(w,io,o,out,binding,0,NULL,NULL,0,NULL,e);}
+lie_status lie_cuda_qwen_execution_cycle_create(lie_cuda_qwen_weights *w,lie_io *io,const lie_cuda_qwen_session_options *o,lie_cuda_qwen_execution **out,lie_execution *binding,lie_error *e){return create(w,io,o,out,binding,1,NULL,NULL,0,NULL,e);}
 lie_status lie_cuda_qwen_execution_ahead_create(lie_cuda_qwen_weights *w,lie_io *io,lie_qwen_ple_pipeline *p,const lie_cuda_qwen_session_options *o,lie_cuda_qwen_execution **out,lie_execution *binding,lie_execution_prompt_window *window,lie_error *e) {
     if(!p || !window)return LIE_INVALID;
-    return create(w,io,o,out,binding,1,p,window,0,e);
+    return create(w,io,o,out,binding,1,p,window,0,NULL,e);
 }
 lie_status lie_cuda_qwen_execution_ahead_create_reserved(lie_cuda_qwen_weights *w,lie_io *io,lie_qwen_ple_pipeline *p,const lie_cuda_qwen_session_options *o,uint32_t reserve,lie_cuda_qwen_execution **out,lie_execution *binding,lie_execution_prompt_window *window,lie_error *e) {
     if(!p || !window)return LIE_INVALID;
-    return create(w,io,o,out,binding,1,p,window,reserve,e);
+    return create(w,io,o,out,binding,1,p,window,reserve,NULL,e);
 }
 lie_status lie_cuda_qwen_execution_ahead_dynamic_create_reserved(lie_cuda_qwen_weights *w,lie_io *io,lie_qwen_ple_pipeline *p,const lie_cuda_qwen_session_options *o,uint32_t reserve,lie_cuda_qwen_execution **out,lie_execution *binding,lie_execution_prompt_window *window,lie_execution_admission *admission,lie_error *e) {
     if(!p || !window || !admission)return LIE_INVALID;
-    lie_status r=create(w,io,o,out,binding,2,p,window,reserve,e);
+    lie_status r=create(w,io,o,out,binding,2,p,window,reserve,NULL,e);
     if(r==LIE_OK)*admission=(lie_execution_admission){LIE_EXECUTION_ADMISSION_ABI,sizeof(*admission),(*out),prepare};
     return r;
 }
@@ -118,6 +119,12 @@ lie_status lie_cuda_qwen_execution_cache_snapshot(lie_cuda_qwen_execution *x,lie
 lie_status lie_cuda_qwen_execution_ahead_reusable_create_reserved(lie_cuda_qwen_weights *w,lie_io *io,lie_qwen_ple_pipeline *p,const lie_cuda_qwen_session_options *o,uint32_t reserve,lie_cuda_qwen_execution **out,lie_execution *binding,lie_execution_prompt_window *window,lie_execution_admission *admission,lie_error *e) {
     lie_status r=lie_cuda_qwen_execution_ahead_dynamic_create_reserved(w,io,p,o,reserve,out,binding,window,admission,e);
     if(r==LIE_OK)(*out)->reusable=1;
+    return r;
+}
+lie_status lie_cuda_qwen_execution_ahead_reusable_create_shared_reserved(lie_cuda_qwen_weights *w,lie_io *io,lie_qwen_ple_pipeline *p,const lie_cuda_qwen_session_options *o,uint32_t reserve,lie_cuda_memory *memory,lie_cuda_qwen_execution **out,lie_execution *binding,lie_execution_prompt_window *window,lie_execution_admission *admission,lie_error *e) {
+    if(!p || !window || !admission || !memory)return LIE_INVALID;
+    lie_status r=create(w,io,o,out,binding,2,p,window,reserve,memory,e);
+    if(r==LIE_OK) { (*out)->reusable=1;*admission=(lie_execution_admission){LIE_EXECUTION_ADMISSION_ABI,sizeof(*admission),(*out),prepare}; }
     return r;
 }
 lie_status lie_cuda_qwen_execution_rebind(lie_cuda_qwen_execution *x,lie_execution *binding,lie_execution_prompt_window *window,lie_execution_admission *admission,lie_error *e) {

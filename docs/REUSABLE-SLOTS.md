@@ -60,8 +60,13 @@ independent full-binary postflight remains pending.
 [Retained diagnostic and exact limits](benchmarks/2026-10-06/read-ahead/qwen-dynamic-head-model-diagnostic.json).
 
 The next integration gates remain original startup warmup, the complete
-five-slot/shared35/7/2083 buffer owner, global allocator/MemoryGate/kept-slot
+five-slot/shared35/7/2083 buffer owner, global live MemoryGate/kept-slot
 eviction, output clipping, physical banks/transfers and converged batching.
 Fresh source-bound GPU model comparisons and uninstrumented matched PP/TG
 are required after runtime integration. No whole-engine or throughput parity
 is inferred from reset counters, byte fixtures or a reusable API alone.
+
+The newer [shared CUDA resource owner](CUDA-MEMORY.md) is selected by original
+bench source and passes its HOST ownership controls. It provides one native
+pool/queue for all major C-owned device arenas without closing a peer slot's
+queue. Existing buffer layouts and the open gates above remain separate.

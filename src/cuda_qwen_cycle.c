@@ -21,7 +21,7 @@ static lie_status check(lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,lie_
     if(st.phase==LIE_QWEN_STATE_FAILED)return fail(e,LIE_BACKEND_FAILED,"Original model state is poisoned");
     return LIE_OK;
 }
-static lie_status create(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,uint32_t reserve,uint32_t dynamic,
+static lie_status create(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,uint32_t reserve,uint32_t dynamic,lie_cuda_memory *memory,
                                      lie_cuda_qwen_state **out,lie_error *e) {
     if(!out || *out)return fail(e,LIE_INVALID,"Invalid original model state destination");
     lie_cuda_qwen_state_sizes total;lie_cuda_gdn_cycle_sizes z;lie_pending_rows_options p;
@@ -29,14 +29,15 @@ static lie_status create(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_
     if(total.device_bytes>o->device_budget_bytes || total.pinned_bytes>o->pinned_budget_bytes)
         return fail(e,LIE_RESOURCE_LIMIT,"Original model cycle exceeds state budget");
     r=lie_qwen_cycle_plan_reserved(c,o,reserve,&z,&p,e);if(r!=LIE_OK)return r;
-    r=dynamic?lie_cuda_qwen_state_create_dynamic_reserved(c,o,reserve,out,e):lie_cuda_qwen_state_create_reserved(c,o,reserve,out,e);if(r!=LIE_OK)return r;
+    r=memory?lie_cuda_qwen_state_create_dynamic_shared_reserved(c,o,reserve,memory,out,e):
+        dynamic?lie_cuda_qwen_state_create_dynamic_reserved(c,o,reserve,out,e):lie_cuda_qwen_state_create_reserved(c,o,reserve,out,e);if(r!=LIE_OK)return r;
     lie_cuda_qwen_state *s=*out;s->status.phase=LIE_QWEN_STATE_FAILED;
     s->cycle=calloc(1,sizeof(*s->cycle));if(!s->cycle)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate original model cycle metadata");
     lie_qwen_state_cycle *x=s->cycle;x->sizes=z;x->layers=p.layers;x->mode=1;
     r=lie_pending_rows_create(&p,&x->core,e);if(r!=LIE_OK)return r;
     r=lie_pending_rows_add(x->core,1,e);if(r!=LIE_OK)return r;
     uint64_t at=(z.device_bytes+3u)&~UINT64_C(3);
-    r=result(s,cudaMalloc(&x->arena,(size_t)at+4u),e);if(r!=LIE_OK)return r;
+    r=memory?lie_cuda_memory_allocate(memory,at+4u,&x->arena,e):result(s,cudaMalloc(&x->arena,(size_t)at+4u),e);if(r!=LIE_OK)return r;
     x->status=(lie_cuda_span){(char *)x->arena+at,4};
     r=result(s,cudaMemsetAsync(x->status.data,0,4,s->stream),e);if(r!=LIE_OK)return r;
     r=lie_cuda_gdn_cycle_create(x->core,c->key_heads,c->value_heads,(lie_cuda_span){x->arena,z.device_bytes},
@@ -44,8 +45,12 @@ static lie_status create(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_
     r=result(s,cudaStreamSynchronize(s->stream),e);if(r!=LIE_OK)return r;
     s->status.phase=LIE_QWEN_STATE_IDLE;return LIE_OK;
 }
-lie_status lie_cuda_qwen_cycle_create_reserved(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,uint32_t reserve,lie_cuda_qwen_state **out,lie_error *e) { return create(c,o,reserve,0,out,e); }
-lie_status lie_cuda_qwen_cycle_create_dynamic_reserved(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,uint32_t reserve,lie_cuda_qwen_state **out,lie_error *e) { return create(c,o,reserve,1,out,e); }
+lie_status lie_cuda_qwen_cycle_create_reserved(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,uint32_t reserve,lie_cuda_qwen_state **out,lie_error *e) { return create(c,o,reserve,0,NULL,out,e); }
+lie_status lie_cuda_qwen_cycle_create_dynamic_reserved(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,uint32_t reserve,lie_cuda_qwen_state **out,lie_error *e) { return create(c,o,reserve,1,NULL,out,e); }
+lie_status lie_cuda_qwen_cycle_create_dynamic_shared_reserved(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,uint32_t reserve,lie_cuda_memory *memory,lie_cuda_qwen_state **out,lie_error *e) {
+    if(!memory)return fail(e,LIE_INVALID,"Missing shared original CUDA allocator");
+    return create(c,o,reserve,1,memory,out,e);
+}
 lie_status lie_cuda_qwen_cycle_create(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_options *o,
     lie_cuda_qwen_state **out,lie_error *e) {
     return lie_cuda_qwen_cycle_create_reserved(c,o,0,out,e);
@@ -171,6 +176,11 @@ lie_status lie_qwen_cycle_close(lie_cuda_qwen_state *s,lie_error *e) {
     }
     r=lie_cuda_gdn_cycle_close(&x->owner,e);if(r!=LIE_OK)return r;
     r=lie_pending_rows_close(&x->core,e);if(r!=LIE_OK)return r;
-    if(x->arena){r=result(s,cudaFree(x->arena),e);if(r!=LIE_OK)return r;x->arena=NULL;}
+    if(x->arena) {
+        uint64_t bytes=((x->sizes.device_bytes+3u)&~UINT64_C(3))+4u;
+        r=s->memory?lie_cuda_memory_retire(s->memory,(lie_cache_buffer){x->arena,bytes},e):result(s,cudaFree(x->arena),e);
+        if(r!=LIE_OK)return r;
+        x->arena=NULL;
+    }
     free(x);s->cycle=NULL;return LIE_OK;
 }

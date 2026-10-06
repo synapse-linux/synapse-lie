@@ -442,6 +442,121 @@ static unsigned dynamic_cycle_failures(void) {
     }
     original_dynamic=dynamic_fixture=0;return cases;
 }
+static lie_cuda_memory_options shared_options(void) {
+    lie_cuda_memory_options o={.abi_version=LIE_CUDA_MEMORY_ABI,.struct_bytes=sizeof(o),
+        .pool={LIE_CACHE_POOL_ABI,sizeof(lie_cache_pool_options),512,512,256u*1024u*1024u},.metadata_budget_bytes=UINT64_MAX};
+    uint64_t bytes;ok(lie_cuda_memory_plan(&o,&bytes,&error));o.metadata_budget_bytes=bytes;return o;
+}
+static lie_cuda_memory *shared_create(void) {
+    lie_cuda_memory_options o=shared_options();lie_cuda_memory *m=NULL;ok(lie_cuda_memory_create(&o,&m,&error));return m;
+}
+static lie_cuda_memory_status shared_status(lie_cuda_memory *m) {
+    lie_cuda_memory_status z;ok(lie_cuda_memory_snapshot(m,&z,&error));return z;
+}
+static void *shared_other(void *p) {
+    lie_cuda_memory *m=p;lie_cuda_memory_status z;void *queue=(void*)(uintptr_t)17;
+    assert(lie_cuda_memory_pin(m,&queue,NULL)==LIE_WRONG_OWNER && queue==(void*)(uintptr_t)17);
+    assert(lie_cuda_memory_snapshot(m,&z,NULL)==LIE_WRONG_OWNER);
+    assert(lie_cuda_memory_close(&m,NULL)==LIE_WRONG_OWNER && m==p);return NULL;
+}
+static void shared_memory_lifecycle(void) {
+    reset();dynamic_fixture=1;lie_cuda_memory_options o=shared_options();uint64_t unchanged=17;
+    --o.metadata_budget_bytes;assert(lie_cuda_memory_plan(&o,&unchanged,&error)==LIE_RESOURCE_LIMIT && unchanged==17);++o.metadata_budget_bytes;
+    lie_cuda_memory *m=shared_create();assert(streams==1 && !allocations && !calls[EVENT]);
+    assert(shared_status(m).metadata_bytes==o.metadata_budget_bytes && !shared_status(m).pool.reserved_bytes);
+    pthread_t thread;assert(!pthread_create(&thread,NULL,shared_other,m) && !pthread_join(thread,NULL));
+    void *queue=NULL;ok(lie_cuda_memory_pin(m,&queue,&error));assert(queue==active && shared_status(m).pins==1);
+    assert(lie_cuda_memory_close(&m,&error)==LIE_INVALID && m);
+    device=1;void *sentinel=(void*)(uintptr_t)17;
+    assert(lie_cuda_memory_pin(m,&sentinel,&error)==LIE_WRONG_OWNER && sentinel==(void*)(uintptr_t)17);
+    assert(lie_cuda_memory_unpin(m,&error)==LIE_WRONG_OWNER && lie_cuda_memory_close(&m,&error)==LIE_WRONG_OWNER);device=0;
+    void *a=NULL,*b=NULL;ok(lie_cuda_memory_allocate(m,4096,&a,&error));ok(lie_cuda_memory_allocate(m,4096,&b,&error));
+    assert(shared_status(m).pool.requested_bytes==8192 && shared_status(m).pool.reserved_bytes==2u*1024u*1024u);
+    assert(lie_cuda_memory_retire(m,(lie_cache_buffer){a,4095},&error)==LIE_INVALID);
+    unsigned drains=calls[DRAIN],raw=calls[ALLOC],destroyed=calls[UNSTREAM],ev=calls[EVENT];
+    CUDA(cudaMemsetAsync(a,0x37,4096,queue));CUDA(cudaMemcpyAsync(b,a,4096,cudaMemcpyDeviceToDevice,queue));
+    ok(lie_cuda_memory_retire(m,(lie_cache_buffer){a,4096},&error));void *c=NULL;ok(lie_cuda_memory_allocate(m,4096,&c,&error));assert(c==a);
+    CUDA(cudaMemsetAsync(c,0x55,4096,queue));ok(lie_cuda_memory_empty(m,&error));
+    assert(calls[DRAIN]==drains && calls[ALLOC]==raw && calls[UNSTREAM]==destroyed && calls[EVENT]==ev);
+    assert(active->completed<active->issued);CUDA(cudaStreamSynchronize(queue));
+    for(unsigned i=0;i<4096;++i)assert(((unsigned char*)b)[i]==0x37 && ((unsigned char*)c)[i]==0x55);
+    ok(lie_cuda_memory_unpin(m,&error));assert(lie_cuda_memory_unpin(m,&error)==LIE_INVALID);
+    assert(lie_cuda_memory_close(&m,&error)==LIE_INVALID && m); /* Actual loans outlive queue pins. */
+    ok(lie_cuda_memory_retire(m,(lie_cache_buffer){b,4096},&error));ok(lie_cuda_memory_retire(m,(lie_cache_buffer){c,4096},&error));
+    assert(!shared_status(m).pool.allocated_bytes);ok(lie_cuda_memory_empty(m,&error));assert(!shared_status(m).pool.reserved_bytes);
+    ok(lie_cuda_memory_close(&m,&error));reset();
+    /* One raw OOM releases wholly idle segments before retry; repeated OOM
+     * creates no output loan and leaves the allocator recoverable. */
+    m=shared_create();a=NULL;ok(lie_cuda_memory_allocate(m,4096,&a,&error));ok(lie_cuda_memory_retire(m,(lie_cache_buffer){a,4096},&error));
+    cache_oom=1;b=NULL;ok(lie_cuda_memory_allocate(m,2u*1024u*1024u,&b,&error));
+    assert(oom_clears==1 && calls[ALLOC]==3 && shared_status(m).pool.reserved_bytes==20u*1024u*1024u);
+    ok(lie_cuda_memory_retire(m,(lie_cache_buffer){b,2u*1024u*1024u},&error));ok(lie_cuda_memory_empty(m,&error));
+    cache_oom=2;b=NULL;assert(lie_cuda_memory_allocate(m,2u*1024u*1024u,&b,&error)==LIE_RESOURCE_LIMIT && !b);
+    assert(oom_clears==3 && !shared_status(m).failed && !shared_status(m).pool.reserved_bytes);
+    ok(lie_cuda_memory_allocate(m,4096,&b,&error));ok(lie_cuda_memory_retire(m,(lie_cache_buffer){b,4096},&error));ok(lie_cuda_memory_close(&m,&error));reset();
+    const unsigned close_faults[]={DRAIN,FREE,UNSTREAM};
+    for(unsigned i=0;i<3;++i) {
+        m=shared_create();a=NULL;ok(lie_cuda_memory_allocate(m,4096,&a,&error));ok(lie_cuda_memory_retire(m,(lie_cache_buffer){a,4096},&error));
+        failures[close_faults[i]]=calls[close_faults[i]]+1;
+        assert(lie_cuda_memory_close(&m,&error)==LIE_BACKEND_FAILED && m);sentinel=(void*)(uintptr_t)17;
+        assert(lie_cuda_memory_pin(m,&sentinel,&error)==LIE_BACKEND_FAILED && sentinel==(void*)(uintptr_t)17);
+        memset(failures,0,sizeof(failures));ok(lie_cuda_memory_close(&m,&error));reset();
+    }
+    for(unsigned i=1;i<=4;++i) {
+        failures[HEAP]=i;assert(lie_cuda_memory_create(&o,&m,&error)==LIE_RESOURCE_LIMIT);
+        memset(failures,0,sizeof(failures));ok(lie_cuda_memory_close(&m,&error));reset();
+    }
+    failures[STREAM]=1;assert(lie_cuda_memory_create(&o,&m,&error)==LIE_BACKEND_FAILED && m);
+    memset(failures,0,sizeof(failures));ok(lie_cuda_memory_close(&m,&error));reset();dynamic_fixture=0;
+    puts("Shared CUDA memory: exact budgets, ordered byte reuse, pins, wrong owner/device, OOM retry and 8 creation/retirement faults PASS (HOST STUB ONLY)");
+}
+static void shared_state_lifecycle(void) {
+    unsigned fault_cases=0;
+    for(unsigned head=0;head<2;++head)for(unsigned bits=0;bits<=8;bits+=8) {
+        reset();dynamic_fixture=1;dynamic_head=head;lie_cuda_memory *m=shared_create();lie_cuda_qwen_state *slots[5]={0};
+        lie_qwen_mlx_config cfg=config();lie_cuda_qwen_state_options o={8192,33,bits,0,UINT64_MAX,4096};
+        for(unsigned i=0;i<5;++i) {
+            ok(lie_cuda_qwen_state_create_dynamic_shared_reserved(&cfg,&o,7,m,&slots[i],&error));
+            assert(view(slots[i]).stream==active && shared_status(m).pins==i+1 && calls[STREAM]==1);
+            dynamic_bytes(slots[i],0,0);
+        }
+        assert(lie_cuda_memory_close(&m,&error)==LIE_INVALID && m);
+        uint64_t total=0,layer=0;ok(lie_cuda_qwen_state_cache_bytes(slots[0],8199,&total,&layer,&error));
+        assert(layer==(uint64_t)8199*(bits?1344:2304)+2050u*256u && total==layer*(1u+head));
+        total=17;layer=19;assert(lie_cuda_qwen_state_cache_bytes(slots[0],8200,&total,&layer,&error)==LIE_INVALID && total==17 && layer==19);
+        assert(lie_cuda_qwen_state_cache_bytes(slots[0],1,&total,&total,&error)==LIE_INVALID && total==17);
+        unsigned drains=calls[DRAIN],ev=calls[EVENT],stream_calls=calls[STREAM];
+        ok(lie_cuda_qwen_state_hold(slots[0],&error));assert(lie_cuda_qwen_state_cache_resize(slots[0],256,&error)==LIE_INVALID);
+        ok(lie_cuda_qwen_state_release(slots[0],&error));
+        ok(lie_cuda_qwen_state_cache_resize(slots[0],256,&error));lie_cuda_qwen_cache_status z;ok(lie_cuda_qwen_state_cache_snapshot(slots[0],&z,&error));
+        assert(z.version==1 && z.capacity==256 && z.allocated_bytes==shared_status(m).pool.allocated_bytes);
+        ok(lie_cuda_qwen_state_cache_ensure(slots[0],256,&error));ok(lie_cuda_qwen_state_cache_snapshot(slots[0],&z,&error));assert(z.version==1);
+        ok(lie_cuda_qwen_state_cache_ensure(slots[0],257,&error));ok(lie_cuda_qwen_state_cache_snapshot(slots[0],&z,&error));assert(z.version==2 && z.capacity==8192);
+        ok(lie_cuda_qwen_state_reset(slots[0],&error));ok(lie_cuda_qwen_state_cache_resize(slots[0],256,&error));
+        ok(lie_cuda_qwen_state_cache_snapshot(slots[0],&z,&error));assert(z.version==3 && z.capacity==256);
+        assert(calls[DRAIN]==drains && calls[EVENT]==ev && calls[STREAM]==stream_calls);
+        dynamic_bytes(slots[1],0,0); /* Another slot's loans survive grow/empty/shrink. */
+        ok(lie_cuda_qwen_state_close(&slots[0],&error));assert(shared_status(m).pins==4 && calls[UNSTREAM]==0);
+        ok(lie_cuda_qwen_state_create_dynamic_shared_reserved(&cfg,&o,7,m,&slots[0],&error));assert(calls[STREAM]==1);
+        for(unsigned i=0;i<5;++i)ok(lie_cuda_qwen_state_close(&slots[i],&error));
+        assert(!shared_status(m).pins && !shared_status(m).pool.allocated_bytes && shared_status(m).pool.reserved_bytes);
+        ok(lie_cuda_memory_close(&m,&error));assert(calls[UNSTREAM]==1);reset();
+    }
+    dynamic_head=1;dynamic_fixture=1;lie_qwen_mlx_config cfg=config();lie_cuda_qwen_state_options o={8192,33,8,0,UINT64_MAX,4096};
+    lie_cuda_memory *m=shared_create();unsigned before[NCALLS],counts[NCALLS];memcpy(before,calls,sizeof(before));lie_cuda_qwen_state *s=NULL;
+    ok(lie_cuda_qwen_cycle_create_dynamic_shared_reserved(&cfg,&o,7,m,&s,&error));
+    for(unsigned i=0;i<NCALLS;++i)counts[i]=calls[i]-before[i];
+    ok(lie_cuda_qwen_state_close(&s,&error));ok(lie_cuda_memory_close(&m,&error));reset();
+    const unsigned kinds[]={GET,EVENT,ALLOC,PIN,ZERO,COPY,DRAIN,HEAP};
+    for(unsigned k=0;k<sizeof(kinds)/sizeof(kinds[0]);++k)for(unsigned at=1;at<=counts[kinds[k]];++at) {
+        m=shared_create();failures[kinds[k]]=calls[kinds[k]]+at;
+        assert(lie_cuda_qwen_cycle_create_dynamic_shared_reserved(&cfg,&o,7,m,&s,&error)!=LIE_OK);
+        memset(failures,0,sizeof(failures));ok(lie_cuda_qwen_state_close(&s,&error));
+        assert(!shared_status(m).pins && !shared_status(m).pool.allocated_bytes);ok(lie_cuda_memory_close(&m,&error));reset();++fault_cases;
+    }
+    dynamic_head=dynamic_fixture=0;
+    printf("Shared CUDA state: 20 five-slot BF16/KV8/head ownership cases, force/no-op epochs, no resize wait/event, %u partial-cycle faults PASS (HOST STUB ONLY)\n",fault_cases);
+}
 #endif
 int main(void) {
     plans();lifecycle();
@@ -456,6 +571,7 @@ int main(void) {
     dynamic_head=1;dynamic_lifecycle();recycled_slots();
     printf("Dynamic auxiliary head cache: %u creation/copy failures, physically owned zero-frontier KV8/BF16 planes PASS (HOST BYTE STUB ONLY)\n",dynamic_failures());
     printf("Dynamic original cycle with auxiliary head: %u partial-creation boundaries retained/closed PASS (HOST STUB ONLY)\n",dynamic_cycle_failures());dynamic_head=0;
+    shared_memory_lifecycle();shared_state_lifecycle();
 #else
     puts("Session banks/frontier/history and completion/cancellation: PASS (GPU BYTE FIXTURE, NOT INFERENCE)");
 #endif

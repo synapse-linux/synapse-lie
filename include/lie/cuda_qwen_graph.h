@@ -44,6 +44,9 @@ lie_status lie_cuda_qwen_graph_multi_create_reserved(lie_cuda_qwen_weights *,con
  * Existing fixed-cache constructors and public size layouts are unchanged. */
 lie_status lie_cuda_qwen_graph_multi_storage_plan_reserved(const lie_qwen_model_weights *,const lie_cuda_qwen_graph_options *,uint32_t reserve_positions,lie_cuda_qwen_graph_multi_sizes *,lie_error *);
 lie_status lie_cuda_qwen_graph_multi_storage_create_reserved(lie_cuda_qwen_weights *,const lie_cuda_qwen_graph_options *,uint32_t reserve_positions,uint64_t pinned_budget_bytes,lie_cuda_qwen_graph **,lie_error *);
+/* Same numerical graph, shared arena/queue owner pinned through checked close.
+ * Preparation and attached state must use this exact ordered queue. */
+lie_status lie_cuda_qwen_graph_multi_storage_create_shared_reserved(lie_cuda_qwen_weights *,const lie_cuda_qwen_graph_options *,uint32_t,uint64_t,lie_cuda_memory *,lie_cuda_qwen_graph **,lie_error *);
 /* All text groups must be resident. Owns a weight-store pin until close.
  * Creator thread/device only. Eligible GB10 prompt models qualify HC once per
  * device on a temporary private preparation stream; no inference thread.

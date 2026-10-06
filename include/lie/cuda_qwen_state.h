@@ -4,6 +4,7 @@
 #include "lie/qwen_mlx.h"
 #include "lie/qwen_ngram.h"
 #include "lie/cuda_qmm.h"
+#include "lie/cuda_memory.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -63,6 +64,12 @@ lie_status lie_cuda_qwen_state_plan_reserved(const lie_qwen_mlx_config *,const l
  * they stay hidden from numerical descriptors which do not consume scales. */
 lie_status lie_cuda_qwen_state_plan_dynamic_reserved(const lie_qwen_mlx_config *,const lie_cuda_qwen_state_options *,uint32_t reserve_positions,lie_cuda_qwen_state_sizes *,lie_error *);
 lie_status lie_cuda_qwen_state_create_dynamic_reserved(const lie_qwen_mlx_config *,const lie_cuda_qwen_state_options *,uint32_t reserve_positions,lie_cuda_qwen_state **,lie_error *);
+/* Additive shared original-profile owner. Fixed arena and cache planes use
+ * this allocator/queue. The state pins memory until checked close; it never
+ * closes a borrowed allocator or queue. Its cache allocated/reserved snapshot
+ * reports the shared pool scope; accounted/payload remain this slot's cache.
+ * Existing constructor and option/status layouts remain unchanged. */
+lie_status lie_cuda_qwen_state_create_dynamic_shared_reserved(const lie_qwen_mlx_config *,const lie_cuda_qwen_state_options *,uint32_t,lie_cuda_memory *,lie_cuda_qwen_state **,lie_error *);
 /* Dynamic original-profile state physically owns an additional head cache
  * when model configuration has MTP layers, even with drafting disabled.
  * Index0 borrows that auxiliary cache under the same queue/hold/growth loan
@@ -89,6 +96,12 @@ lie_status lie_cuda_qwen_state_cache_snapshot(lie_cuda_qwen_state *,lie_cuda_qwe
  * No per-layer device wait/event/worker or accepted-frontier change. Logical
  * begin limits stay unchanged. Current borrowed cache views end on growth. */
 lie_status lie_cuda_qwen_state_cache_ensure(lie_cuda_qwen_state *,uint32_t needed,lie_error *);
+/* Exact explicit State.resize: IDLE/no loans, capacity in initial..limit and
+ * at least the accepted frontier. Same-size resize changes the actual epoch.
+ * Does not reset, empty the allocator, wait or publish accepted history. */
+lie_status lie_cuda_qwen_state_cache_resize(lie_cuda_qwen_state *,uint32_t capacity,lie_error *);
+/* Original complete-cache and one-layer geometry, no allocation/forward. */
+lie_status lie_cuda_qwen_state_cache_bytes(lie_cuda_qwen_state *,uint32_t capacity,uint64_t *total,uint64_t *layer,lie_error *);
 /* Retired IDLE/no holds only. Reset accepted recurrent/conv/PLE state and
  * history on the same compute queue, retaining cache allocations and their
  * version. Pending decode operands of the retired context are explicitly
