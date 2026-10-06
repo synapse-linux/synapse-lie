@@ -10,6 +10,11 @@ ABI2 explicitly requires admission before windows; existing public layouts
 are unchanged, and old ABI1 options refuse safely. An explicit memory-options
 constructor keeps environment parsing in the client. Policy/gate metadata
 joins owned accounting and retirement; request snapshots are additive.
+Successful admission now orders State growth then reset before publication,
+matching original prefill_begin. Partial reset failure leaves caller outputs
+unchanged and retains the poisoned owner's checked-close obligation. This
+private correction changes no public layout and is HOST/sanitizer-qualified;
+the latest C1 GPU result qualifies the preceding ABI2 admission checkpoint.
 READY logits remain DEVICE loans through acceptance; IDLE follows the actual
 commit frontier. Existing GDN ABI gains checked abort for abandoned mutable
 cycles, without changing public layouts. The benchmark opt-in uses this ABI;

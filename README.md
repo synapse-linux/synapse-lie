@@ -6,19 +6,26 @@ executor over the original buffer/GDN/State group. It composes collective
 decode, segmented prefill, joined MoE, sparse PLE read-ahead, dynamic caches
 and asynchronous full-window acceptance outside the HTTP/client layer.
 Focused HOST ownership/sanitizer and report checks pass. The actual CUDA
-checkpoint builds on .158 and its first C1 8K/256 run matches all 256 greedy
-output IDs from unchanged TensorFold. Full logit/state/algorithm comparison
-and matched performance acceptance remain open; raw first-trial decode is
-still slower. No concurrency or reactive gain follows from this C1 result.
+checkpoint builds on .158 and its C1 8K/256 runs match all 256 greedy output
+IDs from unchanged TensorFold. The one-to-one conversion now also shows
+positive same-input observations after integrating original request/cache
+admission: prompt-to-first-sample throughput moves from
+**2,296.66 to 2,312.43 token/s (+0.69%)**
+and inter-output decode from **21.18 to 22.54 token/s (+6.44%)**. Each result is
+one first trial; full logit/state/algorithm comparison and matched performance
+acceptance remain open. Retained original rates are 2,722.83/33.10 token/s.
+No concurrency or reactive gain follows from this C1 result.
 [Current integration and remaining gates](docs/CUDA-QWEN-COLLECTIVE.md).
 
-The next source increment connects original request/cache admission to the
-actual core State owners: full-prompt growth before prefill, shared MemoryGate,
+The GPU-tested admission increment connects original request/cache admission
+to actual core State owners: full-prompt growth before prefill, shared MemoryGate,
 LIFO slots, shrink/accounting and newest-request pressure retirement. The
 benchmark now preserves the original seven additional physical cache rows.
-Focused HOST/sanitizer checks pass; a fresh CUDA/model comparison of this
-increment is pending. These are concrete improvements in algorithm parity;
-an increase in measured prefill must be established at the same context.
+The incremental SDK build reuses verified numerical objects and compiles six
+C17 units. A subsequent source correction restores original grow-then-reset
+ordering before request publication; focused HOST/sanitizer checks pass, and
+that correction is awaiting GPU qualification. Measurements use 8K input in
+a logical 256K window, rather than a 256K prompt.
 
 The entries below describe historical component checkpoints.
 

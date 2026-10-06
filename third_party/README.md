@@ -19,8 +19,14 @@ MultiDecoder admission/count/growth ordering and State cache-byte geometry
 at that same frozen pin to the existing generic C17 cache policy. Original
 sources/licenses/numerical kernels remain unchanged; production introduces
 no Python environment/runtime access. ABI2 makes request admission explicit.
-This binding has focused HOST/sanitizer qualification, pending fresh GPU
-model/pressure/whole-algorithm and performance comparison.
+Source `872ef87f` builds/runs on the real SDK and preserves 256/256 original
+outputs at C1 8K/256. Its incremental builder retains 102 verified archives
+and 255 project dependencies, compiles six C17 units and recompiles no numerical
+CUDA source. Positive first-trial timing observations do not establish whole-
+algorithm/performance parity. A later first-party correction preserves the
+original grow-then-reset order before admission publication; only focused
+HOST/sanitizer qualification applies to that correction. Frozen sources and
+upstream licenses remain unchanged; GPU pressure/full-state gates stay open.
 
 The complete original window geometry and C17 resource group independently
 translate official TensorFold state.py Buffers/_MoECfg, attention.py

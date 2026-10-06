@@ -215,6 +215,13 @@ int main(void) {
     live_room=UINT64_C(64)<<30;lie_cuda_qwen_collective_window survivor={a,0,1,1,ids};round_trip(p,&survivor,1);assert(p->positions[a]==250);
     require(lie_cuda_qwen_collective_reset(p,a,&e),&e);require(lie_cuda_qwen_collective_admission_snapshot(p,&policy,&e),&e);assert(!policy.policy.gate.held_bytes && policy.policy.free_slots==5);
     require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&m);
+    /* A failure in original prefill_begin/reset after growth cannot publish
+     * a request or release a possibly submitted state without checked drain. */
+    require(lie_cuda_memory_create(&mem,&m,&e),&e);require(lie_cuda_qwen_collective_create((lie_cuda_qwen_weights *)(uintptr_t)1,m,(lie_io *)(uintptr_t)1,(lie_qwen_ple_pipeline *)(uintptr_t)1,&o,&p,&e),&e);
+    refused=99;refused_limit=88;accepted=7;fail_at=calls+2;
+    assert(lie_cuda_qwen_collective_admit(p,1,8,&refused,&refused_limit,&accepted,&e)==LIE_BACKEND_FAILED);
+    assert(refused==99 && refused_limit==88 && accepted==7 && p->phase==LIE_QCOL_FAILED && !p->next_stream_id);
+    fail_at=0;require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&m);assert(!weight_pins && !pipeline_pins);
     for(unsigned boundary=0;boundary<4;++boundary) {
         require(lie_cuda_memory_create(&mem,&m,&e),&e);require(lie_cuda_qwen_collective_create((lie_cuda_qwen_weights *)(uintptr_t)1,m,(lie_io *)(uintptr_t)1,(lie_qwen_ple_pipeline *)(uintptr_t)1,&o,&p,&e),&e);
         a=admit(p,1,8);lie_cuda_qwen_collective_window warm={a,1,1,1,ids};round_trip(p,&warm,1);b=admit(p,512,8);

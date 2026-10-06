@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Admission incremental SDK/model closure — 2026-10-06
+
+The dedicated .158 original lease device 66306/inode 35395086 was freshly
+acquired separately for incremental SDK and original-weight C1 8K/256 model
+arms, with current host/memory/thermal preflight. Both controller/arm exits
+are 0. Final status observes SDK supervisor 1465610 and model supervisor
+1466505/start99497238 absent; recorded container processes are retired and
+containers removed. In-lease postflight records GPU clients absent, preserved
+source/binary/model metadata, and the reference stopped/configuration unchanged.
+
+No remote job, waiter/reservation, lease or standing admission remains. Future
+GPU work requires fresh admission. The later ordered-reset correction is local
+HOST-only. No model download/conversion, reference restart, installation,
+tuning, foreign signal or .157/.161/DS4 change occurred.
+[Source-bound result](CUDA-QWEN-COLLECTIVE.md#admission-gpu-result-and-observed-improvements).
+Earlier sections retain their historical scope.
+
 ## Collective SDK/model GPU closure — 2026-10-06
 
 The dedicated .158 original lease (device 66306/inode 35395086) was freshly

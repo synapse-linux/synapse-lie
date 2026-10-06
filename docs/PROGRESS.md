@@ -1,6 +1,42 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## One-to-one admission conversion: positive GPU observations — 2026-10-06
+
+The original request/cache admission integration at `872ef87f` now builds
+and runs on dedicated .158. All **256/256 greedy outputs match** the retained
+same-input original and previous native controls. At 8,192 input tokens,
+prompt-to-first-sample throughput improves **2,296.66 → 2,312.43 token/s
+(+0.69%)**, and inter-output decode improves **21.18 → 22.54 token/s (+6.44%)**.
+These are concrete observed improvements during the one-to-one conversion.
+Each checkpoint has one first trial; the gain's cause and repeatability remain
+unqualified. Original retained rates are 2,722.83/33.10 token/s, so performance
+parity remains open. Logical context is 256K, rather than 256K input.
+
+The incremental SDK build compiles six C17 units and retains verified numerical
+objects: 102 unchanged archives, 255 project dependency checks, zero numerical
+CUDA recompilations. SDK/model controller and arm exits are 0. Actual native
+records export JSON/CSV/plots; cross-build automatic ranking correctly refuses
+missing embedded qualification identity, with its exit 1 retained. Explicit
+observational comparison plots are available in the
+[current GPU result](CUDA-QWEN-COLLECTIVE.md#admission-gpu-result-and-observed-improvements).
+
+After that GPU run, source inspection found original grow-then-reset ordering
+before prefill/request publication. The core now performs that ordered reset;
+the focused owner passes Debug and ASan/UBSan/LeakSanitizer, including partial
+reset failure with unchanged admission outputs and checked-close retirement.
+The initial fixture compile typo and actual exit 2 are retained. This later
+correction has HOST qualification only and is not included in the GPU timings.
+
+Original synthetic warmup/cut (including CUDA MTP warm even for AR), remembered
+prefixes, pending-stream suspension, full logits/state, GPU pressure and matched
+steady timing remain open. MTP/vision algorithms stay with their existing forks;
+their HIP qualification does not establish CUDA/GB10 qualification. Both .158
+jobs/containers are terminal, the original lease is released and the reference
+remains stopped/configuration unchanged. No new .157/.161/DS4 work occurred.
+[Source/result receipt](benchmarks/2026-10-06/collective-admission-gpu/verification.json).
+The following sections retain their earlier checkpoint scope.
+
 ## Original request/cache admission connected to collective State owners — 2026-10-06
 
 Current C17 source connects the already-qualified shared `lie_cache_policy`

@@ -10,18 +10,32 @@ The HTTP layer is not involved.
 ## Verified progress toward one-to-one conversion
 
 The conversion now has a complete shared resource owner and an actual C17
-collective forward connected to the benchmark. The preceding CUDA checkpoint
-matches **256/256 output tokens** against unchanged TensorFold at 8K. Current
-source additionally connects the existing shared original cache policy to
-those actual State/allocator owners: admission grows for the entire prompt,
-round decisions follow original ordering, and finish returns cache bytes to
-the gate. These are concrete algorithm/integration improvements.
+collective forward connected to the benchmark. CUDA source `872ef87f` also
+connects the original cache policy to actual State/allocator owners: admission
+grows for the entire prompt, round decisions follow original ordering, and
+finish returns cache bytes to the gate. Both C1 8K/256 native checkpoints match
+**256/256 output tokens** against unchanged TensorFold.
+
+The one-to-one conversion shows positive observations at the same input:
+
+| First-trial observation, 8,192 input / 256 output | Previous LIE | Admission LIE | Change | Original retained control |
+| --- | ---: | ---: | ---: | ---: |
+| Prompt tokens / time to first sample | 2,296.66 token/s | **2,312.43 token/s** | **+0.69%** | 2,722.83 token/s |
+| Inter-output decode throughput | 21.18 token/s | **22.54 token/s** | **+6.44%** | 33.10 token/s |
+| Time to first sample | 3.5669 s | 3.5426 s | -0.68% | 3.0086 s |
+
+These are measured improvements while moving toward original algorithms;
+single first trials do not attribute the difference to admission or establish
+performance parity. The original control was retained, not rerun. Original
+constructor warmup and loading/filesystem history still differ. Input is 8K;
+the logical window is 256K. Prefill here includes time through first sampling.
+[Current GPU result and exports](#admission-gpu-result-and-observed-improvements).
 
 At 8K, original admission requests `8192+6+2` rows and grows once from 256
 to 16,384. The preceding window-by-window path grew first to 8,192 and later
 to 16,384 during prefill. Current `begin` performs no cache resize. This removes
-that extra relocation from the prompt passes; its performance effect still
-requires a fresh matched GPU measurement. The client also now preserves the
+that extra relocation from the prompt passes. The observations above do not
+isolate its performance effect. The client also now preserves the
 original logical+7 physical limit rather than rejecting valid near-limit
 requests. Numerical operators and the reactive layer quantum are unchanged.
 
@@ -48,6 +62,13 @@ depth+2 margin; an alone request retains the original failed-fit bypass.
 Growth/shrink callbacks use actual queue-ordered cache owners; accounting and
 empty ordering come from the already-qualified `lie_cache_policy`.
 
+Current source also restores the original ordered reset after successful
+growth and before request publication. A partial reset poisons the cohort and
+leaves caller admission outputs unchanged, retaining checked-close ownership.
+This later correction passes the focused owner in Debug and ASan/UBSan/
+LeakSanitizer, including an injected reset failure. Its GPU qualification is
+pending: the admission GPU result below predates this correction.
+
 `make_room` applies oldest-first growth/newest-first termination through actual
 State reset and pending-row retirement callbacks. Status identifies physical
 slots, request IDs, capacities, limits, waiting/ended requests and gate counters.
@@ -69,9 +90,10 @@ production gains no extra explicit drain.
 [Source, artifact and command/exit receipt](benchmarks/2026-10-06/collective-admission/verification.json)
 binds this HOST increment. It supplies no additional GPU timing.
 
-Remaining gates include a fresh CUDA build/model comparison of this admission
-increment, original synthetic warmup/cut, remembered-prefix integration and
-pressure behavior on GPU. Suspending a waiting stream that still owns pending
+The CUDA build and C1 output comparison of admission are now complete at
+`872ef87f`. Remaining gates include the later ordered-reset GPU check,
+original synthetic warmup/cut, remembered-prefix integration and pressure
+behavior on GPU. Suspending a waiting stream that still owns pending
 shared scratch is not qualified: `begin` retains its full-cohort refusal and
 never erases accepted rows to admit peers. Conservative worst-window planning
 also remains distinct from original dynamic physical memory fit. MTP/vision
@@ -154,12 +176,52 @@ outside ptrace. These checks are HOST ownership/format evidence only.
 The first CUDA build and C1 model result are recorded below. Full logit/state
 comparison and matched performance acceptance remain open.
 Full algorithm acceptance also requires original synthetic warmup/cut,
-fresh GPU admission/pressure qualification and complete prefix policy. The
+GPU pressure qualification and complete prefix policy. The
 bench's repeated request warmups currently differ from original startup.
 LIE fault/status observations add work that must be included when comparing
 uninstrumented PP/TG against the frozen original. MTP/vision remain in their
 separate forks. Do not repeat historical exhaustive constructor campaigns
 unless a relevant regression or change justifies them.
+
+## Admission GPU result and observed improvements
+
+Source `872ef87f` plus the incremental SDK builder forms the 319-file capsule
+`445e05af964d3a50`. The ARM64/SM121 binary SHA-256 is
+`d88cb51ea9abe06ab0b444b4f4848f0c698e48ae9e08c689fd53ac3c39a62eb7`.
+Both SDK and model controller/arm exits are 0. The builder compiles six C17
+units, retains 102 archive files after verifying 255 project dependencies,
+and recompiles no numerical CUDA unit. All 106 resulting artifacts are bound
+before the model run. The already-downloaded model is mounted read-only.
+
+Same-input controls retain 8,192 prompt token IDs and 256 greedy outputs;
+all output IDs match both previous native and unchanged original. Parameters
+remain C1, logical context 262,144, chunk 2,048, KV8, five States, depth six,
+16 gather workers, one direct and one future worker, temperature zero,
+top-k 20, top-p .95, seed 1234, EOS ignored, zero request warmups and one trial.
+Physical capacity now follows original 262,151, rather than previous 262,144.
+
+Native prompt-to-sample time is 3.542599066 s and 255 inter-output intervals
+total 11.310816665 s. Shared prefill/decode windows are 3.528840206/11.271700492 s;
+their timing scope differs from the original's internal prefill statistic.
+The gate records room 41,227,132,928, reserve 2,147,483,648 and peak held
+295,206,912 bytes, zero waits/ends, five free slots and capacity 16,384 at
+finish. This C1 case exercises no pressure termination. The native pool reports
+zero remaining allocations/pins/failures and peak reserved 82,084,626,432 bytes.
+These observations establish no long-context or concurrency capacity.
+
+Actual JSON/CSV/plots export under
+`evidence/collective-admission-model-r1/report-native/`. Automatic cross-build
+ranking was refused at exit 1 because raw CUDA records lack embedded build/
+qualification identity; that failure is retained. No raw identity was invented
+and no report gate was weakened. A separately labeled observational plot
+binds the three source-qualified records through `comparison.json`:
+[PNG](benchmarks/2026-10-06/collective-admission-gpu/observations.png),
+[SVG](benchmarks/2026-10-06/collective-admission-gpu/observations.svg),
+[complete observation CSV](benchmarks/2026-10-06/collective-admission-gpu/observations.csv).
+[Tracked receipt](benchmarks/2026-10-06/collective-admission-gpu/verification.json)
+binds source, commands/exits, artifacts and results, and separately identifies
+the later HOST-only ordered-reset correction. Full logits/state, original
+warmup/cut, prefixes, GPU pressure and matched performance remain open.
 
 ## First GPU integration result
 

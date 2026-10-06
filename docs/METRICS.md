@@ -25,6 +25,16 @@ peaks. JSON reports preserve the object; timing CSV/graphs retain their
 existing scopes. A pressure termination makes the trial unsuccessful rather
 than entering a throughput aggregate.
 
+The actual ABI2 8K/256 record now exports that object: room 41,227,132,928,
+reserve 2,147,483,648, peak held 295,206,912 bytes, waits/ends zero, free slots
+five and peak capacity 16,384. Before/after first-trial observations improve
+prompt-to-first-sample throughput by 0.69% and decode by 6.44%; full parity and
+a reactive benefit remain unqualified. Automatic cross-build ranking refuses
+raw CUDA records lacking embedded build/qualification identity (retained
+exit 1); standalone native exports succeed. Explicit comparison plots remain
+observational and bind retained source-qualified records externally.
+[Timings, exports and limits](CUDA-QWEN-COLLECTIVE.md#admission-gpu-result-and-observed-improvements).
+
 Historical component contracts follow.
 
 Original shared startup now separately plans exact initial requested payload,

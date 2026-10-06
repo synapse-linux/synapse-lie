@@ -17,10 +17,14 @@ States: full-prompt growth, LIFO slot ownership, live gate accounting and
 oldest-first room/newest-first termination. Completed requests reset/shrink
 once and release their slots. Physical capacity includes the original depth+1
 reserve; the benchmark keeps its separate logical limit. Request metadata is
-published only on successful admission, and no-room leaves result outputs
-unchanged. A waiting pending stream cannot be omitted from shared scratch
+published only after successful growth followed by original prefill_begin
+reset; no-room or partial-reset failure leaves result outputs unchanged.
+Partial reset failure poisons the owner until checked close drains it. This
+latest reset correction passes focused HOST/sanitizer checks and awaits GPU
+qualification. The preceding ABI2 admission GPU run matches 256/256 outputs.
+A waiting pending stream cannot be omitted from shared scratch
 without retirement; full-cohort refusal remains. HOST controls qualify this
-binding; fresh GPU state/pressure comparison remains open.
+binding; full GPU state/pressure comparison remains open.
 
 Historical component contracts follow.
 

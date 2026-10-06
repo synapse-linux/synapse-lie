@@ -5,10 +5,19 @@ Current source connects original request admission and MemoryGate to actual
 collective State/allocator owners: full-prompt growth, count clipping, LIFO
 slots, take/give/shrink/empty and oldest-first/newest-first pressure decisions.
 The benchmark now uses the original logical+7 physical window. Focused HOST
-owner/sanitizer and report checks pass; this increment needs a fresh CUDA/model
-control. Original synthetic warmup/cut, remembered prefixes, waiting pending
-stream suspension and full GPU state/logit/pressure qualification remain open.
-The next section describes the preceding GPU checkpoint.
+owner/sanitizer and report checks pass. This admission increment at `872ef87f`
+now builds on the CUDA SDK and matches 256/256 same-input greedy outputs.
+The one-to-one conversion has positive measured observations at 8K: prefill
+to first sample improves 2,296.66 → 2,312.43 token/s (+0.69%) and decode
+21.18 → 22.54 token/s (+6.44%). One first trial per checkpoint cannot establish
+repeatability or performance parity; retained original rates are 2,722.83/
+33.10 token/s. A later source correction restores grow-then-reset ordering
+before request publication; it is focused HOST/sanitizer-qualified only and
+is absent from the reported GPU timings. Original synthetic warmup/cut,
+remembered prefixes, waiting pending-stream suspension and full GPU state/
+logit/pressure qualification remain open.
+[Current result and exact scope](CUDA-QWEN-COLLECTIVE.md#admission-gpu-result-and-observed-improvements).
+The following sections describe preceding checkpoints.
 
 The actual collective CUDA benchmark at `7cb4366d` now passes one C1 8K/256
 greedy-output comparison: all 256 IDs match unchanged TensorFold. This does

@@ -80,6 +80,10 @@ lie_status lie_cuda_qwen_collective_admit(lie_cuda_qwen_collective *p,uint32_t p
         lie_cache_slot_status free_slot={.phase=LIE_CACHE_SLOT_FREE};TRY(lie_cache_policy_set_slot(p->policy,at,&free_slot,e));
         p->phase=LIE_QCOL_IDLE;*accepted=0;return LIE_OK;
     }
+    /* Original admit grows first, then prefill_begin performs e.reset even
+     * for a newly constructed/free State. Keep that ordered reset here too;
+     * a partial reset must not publish a successfully admitted request. */
+    TRY(lie_qcol_state_reset(p,at,e));
     lie_cache_slot_status filling={.phase=LIE_CACHE_SLOT_FILLING,.stream_id=p->next_stream_id};
     TRY(lie_cache_policy_set_slot(p->policy,at,&filling,e));
     ++p->next_stream_id;p->prompt_rows[at]=prompt;p->output_limits[at]=count;p->ended_mask&=~(1u<<at);
