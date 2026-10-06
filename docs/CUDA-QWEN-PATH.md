@@ -6,9 +6,13 @@ extra first-decode room check exposed by the65996ae7 diagnostic. Shared C17
 storage owns partitioned initialization and independent frontiers; the head
 remains empty in AR.45 HOST CTests,72 unchanged-original State/KV byte-operation
 comparisons and three original round/_fill controls pass with sanitizers.
-The numerical CUDA bodies remain unchanged. This correction needs a fresh
-source-bound SDK and actual native/original model witness before timing.
+The numerical CUDA bodies remain unchanged. Its fresh source-bound SDK passes
+58 ARM64 HOST tests,13 C17 units and actual bench linking: four archives change,
+85 remain identical. A fresh128K native/original model witness is active and
+requires complete dormant-head bytes and exact255 room controls before model
+acceptance. Timings are diagnostic and unusable for performance comparison.
 [Current HOST receipt](benchmarks/2026-10-06/read-ahead/dynamic-head-round-host-qualified.json).
+[Current SDK receipt](benchmarks/2026-10-06/read-ahead/qwen-dynamic-head-sdk-qualified.json).
 
 The original-profile bench source now selects the dynamic pool/state/storage
 graph through its pending cycle and shared read-ahead session/execution.

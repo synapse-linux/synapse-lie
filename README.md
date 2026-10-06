@@ -7,11 +7,16 @@ their committed text, the dormant head keeps zero rows. The first decode joins
 whole-prompt admission without an extra room check, matching original round.
 All45 focused HOST CTests,72 unchanged-original State/KV byte-and-operation
 comparisons and three original round/_fill control comparisons pass, including
-ASan/UBSan/LSan. This candidate still needs a fresh SDK/GPU model witness.
+ASan/UBSan/LSan. Its fresh source-bound ARM64/SM121 SDK passes58 ARM64 HOST
+tests and recompiles13 C17 units; four ownership/admission archives change,
+85 archives and all numerical CUDA members stay identical. A fresh128K/256-
+output GPU model comparison is running, adding complete inactive-head bytes
+and exact255-call round controls; its outcome remains pending.
 The earlier65996ae7 numerical match/cache-gate125 below remains its separate
 source-bound evidence. Full global memory policy, shared35/7/2083 buffers,
 physical banks/transfers/converged batching and matched PP/TG remain open.
 [Corrected HOST scope](docs/benchmarks/2026-10-06/read-ahead/dynamic-head-round-host-qualified.json).
+[Corrected source-bound SDK](docs/benchmarks/2026-10-06/read-ahead/qwen-dynamic-head-sdk-qualified.json).
 
 The original-profile C17 bench now selects dynamic cache ownership through
 the pending cycle, shared session/execution and reactive generator. Caches

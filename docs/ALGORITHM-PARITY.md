@@ -7,10 +7,14 @@ check. Shared storage now partitions initialization and copies independent
 per-layer frontiers; the AR head retains zero rows. All45 HOST CTests,72
 unchanged-original State/KV byte/operation comparisons and three original
 round/_fill-to-pre-forward comparisons pass. Existing method bodies and
-numerical CUDA kernels remain unchanged. Fresh source-bound SDK/GPU witness
-is still required. Whole global allocator/MemoryGate/eviction/output clipping,
+numerical CUDA kernels remain unchanged. Its fresh source-bound SDK now passes
+58 ARM64 HOST tests,13 C17 compilation units and actual bench linking; four
+archives change and85 remain identical. A fresh128K GPU witness is active,
+requiring complete inactive-head bytes and exact255 room checks. Its model
+outcome remains pending. Whole global allocator/MemoryGate/eviction/output clipping,
 shared35/7/2083 buffers/banks/transfers/converged batching and matched PP/TG
 remain open. [Current HOST receipt](benchmarks/2026-10-06/read-ahead/dynamic-head-round-host-qualified.json).
+[Current SDK receipt](benchmarks/2026-10-06/read-ahead/qwen-dynamic-head-sdk-qualified.json).
 
 The following GPU diagnostic remains bound to its earlier65996ae7 source.
 

@@ -9,8 +9,15 @@ No original tensor/GPU/numerical runtime is fabricated or imported for productio
 The model/recipe pins, read-only sources/licenses/notices and numerical CUDA
 bodies stay unchanged.45 HOST CTests,72 State/KV byte/operation and three round
 controls pass;39 auxiliary creation/copy and47 cycle creation faults per mode
-retire without leaks. Fresh source-bound SDK/GPU/whole algorithm/performance
-qualification remains. [HOST receipt](../docs/benchmarks/2026-10-06/read-ahead/dynamic-head-round-host-qualified.json).
+retire without leaks. Its fresh source-bound SDK now passes58 ARM64 HOST tests,
+recompiles13 first-party MIT C17 units and links the bench. Four archives
+change,85 archives and all numerical CUDA members remain identical. A fresh
+128K model witness is active; additive MIT observers capture full inactive-head
+storage and actual round controls while unchanged original algorithms execute.
+Their readbacks/waits are excluded from performance. GPU model outcome and
+whole algorithm/performance qualification remain pending.
+[HOST receipt](../docs/benchmarks/2026-10-06/read-ahead/dynamic-head-round-host-qualified.json).
+[Current SDK receipt](../docs/benchmarks/2026-10-06/read-ahead/qwen-dynamic-head-sdk-qualified.json).
 
 The selected dynamic cache/session/admission SDK passes58 ARM64 HOST controls
 and compiles13 first-party MIT C17 units with frozen SDK flags. Nine C17

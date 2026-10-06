@@ -1,5 +1,41 @@
 # Isolated OpenAI reactive API increment
 
+## Auxiliary-cache/round SDK qualified; fresh 128K model witness active — 2026-10-06
+
+Dedicated `.158` `native-qwen-dynamic-head-build-r1` completes0 at05:54:49UTC
+under the original device66306/inode35395086 EX|NB lease. Production C17 source
+is44ca1a18; its584-file manifest is50ab2ccebe3078f8d667058948278226ba68e41808a185c7a4d8a465acf08c49.
+All29 Release and29 ASan/UBSan/LSan ARM64 HOST tests pass. Thirteen C17 units
+compile and the actual bench links: four archives change,85 remain identical,
+no archive is added and90 artifacts are bound. All numerical CUDA members
+remain unchanged. Supervisor1056099/start96150512 is absent, all three owned
+containers are removed, launcher0 is reaped and its lease closes. Source/
+artifact/reference STOP/configuration/free-GPU postflight passes.
+
+[SDK receipt](benchmarks/2026-10-06/read-ahead/qwen-dynamic-head-sdk-qualified.json)
+SHAeae53853bf78dc61acc38be9f254a9042de940c49dd4b0c6b6c9a9fa61a81be4
+binds23 raw records,13 current helper/delta sources, the complete584-file
+manifest and90 artifacts. Actual SDK result SHAe1610cf7c5927d012dfd4c727d43d7e3f8f0924462448069edb7277c7dbdb006.
+The earlier65996ae7 model/cache-gate125 remains unchanged evidence.
+
+Fresh `native-qwen-dynamic-head-model-r1`/capsuleed4918fbbfedd9da independently
+acquires the same original lease. Supervisor1140036/start96270957 is active:
+observer-build, trace-control and runtime-control complete0; the native model
+arm runs before unchanged-original. C1/prompt131072/output256/logical262144/
+physical262151/chunk2048/KV8/IO16/AR remain fixed. Additive diagnostic observers
+capture six physically owned inactive-head planes immediately after initial
+growth and before native close/original process end, including187MiB per
+snapshot and all zero bytes. Expected coverage is2102 fields/3221437840 bytes,
+255 exact actual room checks and13 owned groups per backend. This coverage is
+an acceptance condition, not a completed result. Readbacks/diagnostic waits
+make timings unusable; neither MTP forward nor a new inference worker is added.
+
+An independent read-only byte verifier is prepared; its immutable inputs can
+only bind an actual completed/collected/retired model result. GPU model outcome,
+whole algorithm and performance acceptance remain pending. Global MemoryGate/
+allocator/eviction/output clipping, shared35/7/2083 buffers, physical banks/
+transfers/converged batching and matched uninstrumented PP/TG remain open.
+
 ## Auxiliary head ownership and original first-round placement corrected — 2026-10-06
 
 The two differences observed on real `.158` model source65996ae7 are corrected
