@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "upstream_commit": "9186a08b2c12b534aa935ca92e3f94834939c06a",
+  "definitions": [
+    {
+      "capsule": "pytorch-9186a08b2c-logprobs",
+      "path": "aten/src/ATen/native/cuda/CompareKernels.cu",
+      "needle": "enum class OpType",
+      "nvidia_section": false,
+      "kernel_guard_added": false,
+      "original_sha256": "6a805b71f3756df582b536ff0f95fe71a01cd083eeb9d691862d5c5c59148c08",
+      "materialized_sha256": "6a805b71f3756df582b536ff0f95fe71a01cd083eeb9d691862d5c5c59148c08"
+    },
+    {
+      "capsule": "pytorch-9186a08b2c-logprobs",
+      "path": "aten/src/ATen/native/cuda/CompareKernels.cu",
+      "needle": "template<typename scalar_t>\nstruct CompareFunctor",
+      "nvidia_section": false,
+      "kernel_guard_added": false,
+      "original_sha256": "2c1a3b437caaccf3c90d7131d4b09725a906b99a83676115b8ae3f374f6a37d6",
+      "materialized_sha256": "2c1a3b437caaccf3c90d7131d4b09725a906b99a83676115b8ae3f374f6a37d6"
+    },
+    {
+      "capsule": "pytorch-9186a08b2c-logprobs",
+      "path": "aten/src/ATen/native/cuda/CompareEQKernel.cu",
+      "needle": "enum class EqOpType",
+      "nvidia_section": false,
+      "kernel_guard_added": false,
+      "original_sha256": "8405370340b83ea6743e2a5cf309b8104a51b816115d8652b89b671516216fff",
+      "materialized_sha256": "8405370340b83ea6743e2a5cf309b8104a51b816115d8652b89b671516216fff"
+    },
+    {
+      "capsule": "pytorch-9186a08b2c-logprobs",
+      "path": "aten/src/ATen/native/cuda/CompareEQKernel.cu",
+      "needle": "template<typename scalar_t>\nstruct CompareEqFunctor",
+      "nvidia_section": false,
+      "kernel_guard_added": false,
+      "original_sha256": "b61b59bda6c430e1f2a61f6c71af4372e1454f468252c35044013980c111030f",
+      "materialized_sha256": "b61b59bda6c430e1f2a61f6c71af4372e1454f468252c35044013980c111030f"
+    },
+    {
+      "capsule": "pytorch-9186a08b2c-logprobs",
+      "path": "aten/src/ATen/native/cuda/BinaryBitwiseOpsKernels.cu",
+      "needle": "template<typename scalar_t>\nstruct BitwiseOrFunctor",
+      "nvidia_section": false,
+      "kernel_guard_added": false,
+      "original_sha256": "e615286abeaef3579d9c60a587442d16414fbe762d72bf219bdc2c24ffe543b1",
+      "materialized_sha256": "e615286abeaef3579d9c60a587442d16414fbe762d72bf219bdc2c24ffe543b1"
+    },
+    {
+      "capsule": "pytorch-9186a08b2c-logprobs",
+      "path": "aten/src/ATen/native/cuda/BinaryBitwiseOpsKernels.cu",
+      "needle": "template<typename scalar_t>\nstruct BitwiseXorFunctor",
+      "nvidia_section": false,
+      "kernel_guard_added": false,
+      "original_sha256": "b65b703f99dced2de36350681d326a8775a4a10d15ace75464026a2ac5b9eaf7",
+      "materialized_sha256": "b65b703f99dced2de36350681d326a8775a4a10d15ace75464026a2ac5b9eaf7"
+    },
+    {
+      "capsule": "pytorch-9186a08b2c-candidates",
+      "path": "aten/src/ATen/native/cuda/Loops.cuh",
+      "needle": "template <typename arg1_t, typename arg2_t, typename return_t, typename func_t>\nstruct BinaryFunctor",
+      "nvidia_section": false,
+      "kernel_guard_added": false,
+      "original_sha256": "482270bd806973e6372a63aed6df634ab1655b1f3dfd1d5bda909c1e5cb0aadf",
+      "materialized_sha256": "482270bd806973e6372a63aed6df634ab1655b1f3dfd1d5bda909c1e5cb0aadf"
+    },
+    {
+      "capsule": "pytorch-9186a08b2c-candidates",
+      "path": "aten/src/ATen/native/cuda/Copy.cu",
+      "needle": "[] GPU_LAMBDA(scalar_t x)",
+      "nvidia_section": false,
+      "kernel_guard_added": false,
+      "original_sha256": "cfac939a40ca2f5a152f30845c492357e1a2eb47e635931f67ba2d3dbc8b1d4c",
+      "materialized_sha256": "cfac939a40ca2f5a152f30845c492357e1a2eb47e635931f67ba2d3dbc8b1d4c"
+    },
+    {
+      "capsule": "pytorch-9186a08b2c-logprobs",
+      "path": "aten/src/ATen/native/cuda/CompareKernels.cu",
+      "needle": "[=] GPU_LAMBDA (scalar_t lhs) -> bool",
+      "nvidia_section": false,
+      "kernel_guard_added": false,
+      "original_sha256": "657f60a137b56b59f7d290b90aa2113d8650f80fdff504ce1456483425080f44",
+      "materialized_sha256": "657f60a137b56b59f7d290b90aa2113d8650f80fdff504ce1456483425080f44"
+    },
+    {
+      "capsule": "pytorch-9186a08b2c-logprobs",
+      "path": "aten/src/ATen/native/cuda/UnaryOpsKernel.cu",
+      "needle": "[]GPU_LAMBDA(scalar_t a) -> scalar_t",
+      "nvidia_section": false,
+      "kernel_guard_added": false,
+      "original_sha256": "747f66ebb16eceba0d3131d94873963e0c1d2f7edee6a43c511436e4719ef1b8",
+      "materialized_sha256": "747f66ebb16eceba0d3131d94873963e0c1d2f7edee6a43c511436e4719ef1b8"
+    },
+    {
+      "capsule": "pytorch-9186a08b2c-logprobs",
+      "path": "aten/src/ATen/native/cuda/BinaryShiftOpsKernels.cu",
+      "needle": "[]GPU_LAMBDA(scalar_t a, scalar_t b) -> scalar_t",
+      "nvidia_section": false,
+      "kernel_guard_added": false,
+      "original_sha256": "e46f326dc0475d3a803a9a6d59c9a31574ccf25c1eb72a389cb26d2aefe4b4e4",
+      "materialized_sha256": "e46f326dc0475d3a803a9a6d59c9a31574ccf25c1eb72a389cb26d2aefe4b4e4"
+    },
+    {
+      "capsule": "pytorch-9186a08b2c-logprobs",
+      "path": "aten/src/ATen/native/cuda/TensorCompare.cu",
+      "needle": "[=] GPU_LAMBDA (bool cond_val, scalar_t self_val, scalar_t other_val) -> scalar_t",
+      "nvidia_section": false,
+      "kernel_guard_added": false,
+      "original_sha256": "f92174e28dc27d624ee39049d5eb945dfa904496cad2501f738d8fc818680e47",
+      "materialized_sha256": "f92174e28dc27d624ee39049d5eb945dfa904496cad2501f738d8fc818680e47"
+    },
+    {
+      "capsule": "pytorch-9186a08b2c-logprobs",
+      "path": "aten/src/ATen/native/cuda/RangeFactories.cu",
+      "needle": "constexpr int num_threads()",
+      "nvidia_section": true,
+      "kernel_guard_added": false,
+      "original_sha256": "deeb873c3310f9c0661dba09e899727706919b370bbcda7d494d727f0cdd5a4a",
+      "materialized_sha256": "deeb873c3310f9c0661dba09e899727706919b370bbcda7d494d727f0cdd5a4a"
+    },
+    {
+      "capsule": "pytorch-9186a08b2c-logprobs",
+      "path": "aten/src/ATen/native/cuda/RangeFactories.cu",
+      "needle": "template<typename index_t, typename func_t>\nC10_LAUNCH_BOUNDS_1(num_threads())",
+      "nvidia_section": false,
+      "kernel_guard_added": true,
+      "original_sha256": "d311376b88a1b14f0eaed0ee13e572e6cdf549e615f198cb5525a34f4e8cb0c9",
+      "materialized_sha256": "08b3efea13f1c229d2b51a9975ede65bade2dcee027e13157eada41e4c76dc73"
+    },
+    {
+      "capsule": "pytorch-9186a08b2c-logprobs",
+      "path": "aten/src/ATen/native/cuda/RangeFactories.cu",
+      "needle": "[xstart, xstep]GPU_LAMBDA(int64_t ind) -> scalar_t",
+      "nvidia_section": false,
+      "kernel_guard_added": false,
+      "original_sha256": "66367fc608b76736bdee044ed704c4ed6ab439bdc33a28073442a519d033036b",
+      "materialized_sha256": "66367fc608b76736bdee044ed704c4ed6ab439bdc33a28073442a519d033036b"
+    }
+  ],
+  "header_sha256": "32d96fa54cf1ac46b2fc5e4f9abf0ff1258606e893d4bd314f8b09690983103d",
+  "runtime": "Private attributed CUDA templates; C17 admission/dispatch; no Torch runtime",
+  "compiled": false,
+  "tested": false,
+  "gpu_numerical_accepted": false
+}

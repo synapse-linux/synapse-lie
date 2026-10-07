@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+New raw-logprob numerical APIs borrow read-only source logits and private
+temporary/output spans through checked retirement. They publish no model State,
+collector row, accepted token or commit. Their whole key program protects live
+aliases before submission; a partial failure retains all loans. The enclosing
+capture owner and its three HOST frontiers still need integration BEFORE every
+selected request's State commit/grammar advance/emission.
+[Current source boundary](CUDA-LOGPROB-NUMERICAL.md).
+
 Request output/context/committed/replay metadata now lives in shared C17 source.
 Completed sampled IDs select acceptance; committed input prefixes and grammar
 advance follow checked partial model State publication, and all eligible MTP

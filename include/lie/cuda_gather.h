@@ -29,6 +29,11 @@ lie_status lie_cuda_gather_i64_validate(const lie_cuda_gather_args *,lie_cuda_ga
  * readback. No allocation, query, event, worker, wait or State publication.
  * All loans remain owned until retirement, including partial failure. */
 lie_status lie_cuda_gather_i64_enqueue(const lie_cuda_gather_args *,lie_error *);
+/* Same original last-dimension scatter/gather, instantiated for opaque BF16
+ * bytes. I64 indices remain I64; gather precedes the separate F32 cast. */
+lie_status lie_cuda_gather_bf16_plan(uint32_t,uint32_t,uint32_t,lie_cuda_gather_sizes *,lie_error *);
+lie_status lie_cuda_gather_bf16_validate(const lie_cuda_gather_args *,lie_cuda_gather_sizes *,lie_error *);
+lie_status lie_cuda_gather_bf16_enqueue(const lie_cuda_gather_args *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

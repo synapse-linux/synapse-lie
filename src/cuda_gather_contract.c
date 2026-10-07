@@ -8,17 +8,17 @@ static lie_status fail(lie_error *e,const char *m) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",m);
     return LIE_INVALID;
 }
-lie_status lie_cuda_gather_i64_plan(uint32_t rows,uint32_t source_columns,uint32_t columns,
+static lie_status plan(uint32_t rows,uint32_t source_columns,uint32_t columns,uint32_t scalar,
     lie_cuda_gather_sizes *out,lie_error *e) {
     uint64_t input=(uint64_t)rows*source_columns;
     if(!out || !rows || rows>65535 || !source_columns || !columns || columns>source_columns ||
-       input>((uint64_t)INT32_MAX+7u)/8u)
-        return fail(e,"Invalid original contiguous I64 gather shape or byte indexing");
+       input>((uint64_t)INT32_MAX+scalar-1u)/scalar || (uint64_t)rows*columns>((uint64_t)INT32_MAX+7u)/8u)
+        return fail(e,"Invalid original contiguous gather shape or byte indexing");
     uint64_t elements=(uint64_t)rows*columns;
     lie_cuda_gather_sizes z={.rows=rows,.source_columns=source_columns,.columns=columns,
         .dimensions=2,.block_threads=128,.thread_work=8,.grid_x=(uint32_t)((elements+1023u)/1024u),
-        .elements=elements,.input_bytes=input*8,.index_bytes=elements*8,.output_bytes=elements*8,
-        .shape={columns,rows},.strides={{8,(int64_t)columns*8},{0,(int64_t)source_columns*8},{8,(int64_t)columns*8}}};
+        .elements=elements,.input_bytes=input*scalar,.index_bytes=elements*8,.output_bytes=elements*scalar,
+        .shape={columns,rows},.strides={{scalar,(int64_t)columns*scalar},{0,(int64_t)source_columns*scalar},{8,(int64_t)columns*8}}};
     /* Original reorder starts with columns,rows. Output stride8 is less than
      * columns*8; when columns=1 the equal-stride shape tie cannot swap1,rows.
      * Original coalesce merges singleton axes; a unit fastest axis adopts all
@@ -38,23 +38,36 @@ lie_status lie_cuda_gather_i64_plan(uint32_t rows,uint32_t source_columns,uint32
     }
     *out=z;return LIE_OK;
 }
+lie_status lie_cuda_gather_i64_plan(uint32_t rows,uint32_t source,uint32_t columns,lie_cuda_gather_sizes *out,lie_error *e) {
+    return plan(rows,source,columns,8,out,e);
+}
+lie_status lie_cuda_gather_bf16_plan(uint32_t rows,uint32_t source,uint32_t columns,lie_cuda_gather_sizes *out,lie_error *e) {
+    return plan(rows,source,columns,2,out,e);
+}
 static int span(lie_cuda_span s,uint64_t bytes,uint32_t alignment) {
     uintptr_t p=(uintptr_t)s.data;
     return p && p%alignment==0 && bytes<=s.bytes && bytes<=SIZE_MAX && bytes<=UINTPTR_MAX-p;
 }
-lie_status lie_cuda_gather_i64_validate(const lie_cuda_gather_args *a,lie_cuda_gather_sizes *out,lie_error *e) {
+static lie_status validate(const lie_cuda_gather_args *a,uint32_t scalar,lie_cuda_gather_sizes *out,lie_error *e) {
     if(!a || !out || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) || !a->stream)
-        return fail(e,"Invalid CUDA I64 gather ABI or stream");
+        return fail(e,"Invalid CUDA gather ABI or stream");
     lie_cuda_gather_sizes z;
-    lie_status r=lie_cuda_gather_i64_plan(a->rows,a->source_columns,a->columns,&z,e);
+    lie_status r=plan(a->rows,a->source_columns,a->columns,scalar,&z,e);
     if(r!=LIE_OK)return r;
     lie_cuda_span loans[]={a->output,a->input,a->indices,a->guard};
     uint64_t bytes[]={z.output_bytes,z.input_bytes,z.index_bytes,4};
-    for(uint32_t i=0;i<4;++i)if(!span(loans[i],bytes[i],i==3?4:8))
-        return fail(e,"Invalid CUDA I64 gather loan");
+    const uint32_t alignments[]={scalar,scalar,8,4};
+    for(uint32_t i=0;i<4;++i)if(!span(loans[i],bytes[i],alignments[i]))
+        return fail(e,"Invalid CUDA gather loan");
     for(uint32_t i=0;i<4;++i)for(uint32_t j=i+1;j<4;++j) {
         uintptr_t x=(uintptr_t)loans[i].data,y=(uintptr_t)loans[j].data;
-        if(x<y+bytes[j] && y<x+bytes[i])return fail(e,"Overlapping CUDA I64 gather loans");
+        if(x<y+bytes[j] && y<x+bytes[i])return fail(e,"Overlapping CUDA gather loans");
     }
     *out=z;return LIE_OK;
+}
+lie_status lie_cuda_gather_i64_validate(const lie_cuda_gather_args *a,lie_cuda_gather_sizes *out,lie_error *e) {
+    return validate(a,8,out,e);
+}
+lie_status lie_cuda_gather_bf16_validate(const lie_cuda_gather_args *a,lie_cuda_gather_sizes *out,lie_error *e) {
+    return validate(a,2,out,e);
 }

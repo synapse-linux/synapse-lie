@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Raw-logprob source now provides original LSE artifact C17 ownership and the
+separate original BF16 gather/SmallIndex and14 key operations. Installed
+artifacts/SDK/device arithmetic and the complete capture-before-commit provider
+remain unqualified/incomplete. No whole-path parity or performance follows;
+broader >16 selected-row shapes need the original gather branch.
+[Numerical source and remaining gates](CUDA-LOGPROB-NUMERICAL.md).
+
 New source supplies original signed-I64 top-k/sort bindings and concrete shared
 C17 probability collection, retaining integer padding/radix/order and strict
 finite/replay/emitted semantics with sequential partial effects. Complete GPU

@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Unqualified raw-logprob numerical source now includes the original Triton LSE
+artifact C17 owner, BF16 gather/small-index selection and fourteen separate
+original key operations. Complete capture ownership, three HOST frontiers and
+commit binding remain unfinished; no build/test/performance claim follows.
+[Current scope](docs/CUDA-LOGPROB-NUMERICAL.md).
+
 Current unqualified source also supplies signed-I64 original selection/sort
 and a shared bounded probability collector with finite/replay/emitted checks.
 Complete raw logprob GPU capture and its commit binding remain unfinished.

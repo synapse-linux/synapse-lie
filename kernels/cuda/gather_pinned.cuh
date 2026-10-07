@@ -200,13 +200,14 @@ __global__ void _scatter_gather_elementwise_kernel(const uint32_t *lie_guard, in
     }
   }
 }
+template<int scalar_bytes>
 static cudaError_t launch_original(const lie_cuda_gather_args *a,const lie_cuda_gather_sizes *z) {
     const int64_t *strides[]={z->strides[0],z->strides[1],z->strides[2]};
     OffsetCalculator<3> offset_calc((int)z->dimensions,z->shape,strides);
     char *self_ptr=(char *)a->output.data,*src_ptr=(char *)a->input.data,*index_ptr=(char *)a->indices.data;
     int64_t index_size=z->source_columns,index_stride=1,numel=(int64_t)z->elements;
     constexpr bool is_scatter_like=false;
-    using scalar_t=OpaqueType<8>;
+    using scalar_t=OpaqueType<scalar_bytes>;
     using index_t=int64_t;
     const TensorAssign f;
 auto loop = [=]C10_DEVICE(int i) {

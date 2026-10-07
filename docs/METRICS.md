@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Raw-LSE source status reports owner metadata, immutable binary file extents,
+successful driver submissions and poison state. Artifact bytes are not GPU
+allocation bytes; module/context loading must be included in eventual native
+fit. Submissions are not completions or measured latency/throughput. Key role
+extents/lifetimes are not allocator totals. No inference logprob/PP/TG metric or
+reactive gain is established by the new uncompiled/untested numerical components.
+[Source-only observation boundary](CUDA-LOGPROB-NUMERICAL.md).
+
 Shared Stream counters now record verified rounds/full drafted-window rows,
 accepted outputs beyond each round's own token, minimum rows and replay carry.
 Request snapshots expose physical done/error masks and actual draft cohort

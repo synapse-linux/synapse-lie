@@ -6,6 +6,7 @@
 extern "C" {
 #endif
 lie_status lie_cuda_gather_i64_launch(const lie_cuda_gather_args *,const lie_cuda_gather_sizes *,lie_error *);
+lie_status lie_cuda_gather_bf16_launch(const lie_cuda_gather_args *,const lie_cuda_gather_sizes *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

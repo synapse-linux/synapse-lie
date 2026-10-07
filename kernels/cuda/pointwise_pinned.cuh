@@ -2,7 +2,7 @@
 /* Generated from PyTorch9186a08b2c. Original BSD3 notice:
  * third_party/pytorch-9186a08b2c-candidates/LICENSE.
  * Sampling-path numerical bodies unchanged; uniform execution guards only.
- * NO Torch/ATen runtime. Supported cast domain BF16/F32/F64/I64. */
+ * NO Torch/ATen runtime. Supported cast domain BOOL/BF16/I32/F32/F64/I64. */
 #ifndef LIE_CUDA_POINTWISE_PINNED_CUH
 #define LIE_CUDA_POINTWISE_PINNED_CUH
 #include <cuda_runtime.h>
@@ -192,11 +192,12 @@ inline C10_HOST_DEVICE BFloat16::operator __nv_bfloat16() const {
 }
 #endif
 // Private recorded ScalarType values; no upstream type crosses C ABI.
-enum class ScalarType:uint8_t {Long=4,Float=6,Double=7,BFloat16=15,UInt16=27,UInt32=28,UInt64=29};
+enum class ScalarType:uint8_t {Int=3,Long=4,Float=6,Double=7,Bool=11,BFloat16=15,UInt16=27,UInt32=28,UInt64=29};
 inline uint32_t elementSize(ScalarType t) {
     switch(t) {
     case ScalarType::BFloat16:case ScalarType::UInt16:return 2;
-    case ScalarType::Float:case ScalarType::UInt32:return 4;
+    case ScalarType::Int:case ScalarType::Float:case ScalarType::UInt32:return 4;
+    case ScalarType::Bool:return 1;
     default:return 8;
     }
 }
@@ -252,7 +253,7 @@ C10_HOST_DEVICE To convert(From f) {
 }
 // Original DynamicCast methods over the admitted sampling dtype domain.
 #define AT_FORALL_SCALAR_TYPES_WITH_COMPLEX(_) \
- _(int64_t,Long) _(float,Float) _(double,Double) _(c10::BFloat16,BFloat16)
+ _(bool,Bool) _(int32_t,Int) _(int64_t,Long) _(float,Float) _(double,Double) _(c10::BFloat16,BFloat16)
 #define ERROR_UNSUPPORTED_CAST CUDA_KERNEL_ASSERT(false);
 #define FETCH_AND_CAST_CASE(type,scalartype) \
  case ScalarType::scalartype:return c10::convert<dest_t>(c10::load<type>(ptr));
@@ -456,7 +457,7 @@ struct TrivialOffsetCalculator {
 // Dtype-only facade for original loader/storer constructors. No allocation,
 // TensorIterator runtime, payload access, GPU query or host shape reordering.
 struct TensorIteratorBase {
-    int inputs;std::array<at::ScalarType,3> types;
+    int inputs;std::array<at::ScalarType,4> types;
     int ninputs()const{return inputs;}int noutputs()const{return 1;}
     at::ScalarType dtype(int i)const{return types[i];}
 };

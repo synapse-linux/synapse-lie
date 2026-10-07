@@ -91,13 +91,14 @@ namespace at {namespace cuda {namespace detail {
     for needle in ('class TensorAssign {', 'template <int N> struct alignas(N) OpaqueType',
                    'template <int nt, int vt, typename func_t>\nC10_LAUNCH_BOUNDS_2(nt, vt)'):
         header += take('native/cuda/ScatterGatherKernel.cu', needle, guard='C10_LAUNCH_BOUNDS' in needle)
-    header += '''static cudaError_t launch_original(const lie_cuda_gather_args *a,const lie_cuda_gather_sizes *z) {
+    header += '''template<int scalar_bytes>
+static cudaError_t launch_original(const lie_cuda_gather_args *a,const lie_cuda_gather_sizes *z) {
     const int64_t *strides[]={z->strides[0],z->strides[1],z->strides[2]};
     OffsetCalculator<3> offset_calc((int)z->dimensions,z->shape,strides);
     char *self_ptr=(char *)a->output.data,*src_ptr=(char *)a->input.data,*index_ptr=(char *)a->indices.data;
     int64_t index_size=z->source_columns,index_stride=1,numel=(int64_t)z->elements;
     constexpr bool is_scatter_like=false;
-    using scalar_t=OpaqueType<8>;
+    using scalar_t=OpaqueType<scalar_bytes>;
     using index_t=int64_t;
     const TensorAssign f;
 '''
@@ -122,7 +123,7 @@ namespace at {namespace cuda {namespace detail {
     assert len(records) == 10
     return header, {'schema': 1, 'upstream_commit': original.PIN, 'definitions': records,
                     'header_sha256': hashlib.sha256(header.encode()).hexdigest(),
-                    'launch_bounds': [128, 8], 'scope': 'NVIDIA contiguous last-dimension I64 gather',
+                    'launch_bounds': [128, 8], 'scope': 'NVIDIA contiguous last-dimension I64/BF16 gather',
                     'cuda_compiled': False, 'gpu_arithmetic_tested': False,
                     'main_sampler_selected': False, 'whole_algorithm_parity': False}
 

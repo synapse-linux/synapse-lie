@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Additive raw-logprob LSE/pointwise/rows/keys ABI1 APIs own bounded numerical
+admission/dispatch without upstream types. The LSE descriptor borrows immutable
+qualified original CUDA artifacts until checked queue-draining close. Keys
+validate the full14-operation program/lifetime aliases before submission;
+pointwise supports three explicit inputs, with BOOL/I32 private dtype binding.
+BF16 gather adds typed entry points without changing existing ABI1 layouts.
+Original SmallIndex covers<=16 rows; larger selected-row paths refuse. These
+uncompiled/untested APIs do not yet implement complete capture/commit ownership.
+[Contracts and qualification gates](CUDA-LOGPROB-NUMERICAL.md).
+
 Additive probabilities.h ABI1 owns bounded absolute-position metadata,
 completed F32 observations/I64 alternatives, emitted loans and provider holds.
 Failure preserves prior sequential add effects; close refuses holds. Additive

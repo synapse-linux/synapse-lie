@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "upstream": "pytorch/pytorch",
+  "commit": "9186a08b2c12b534aa935ca92e3f94834939c06a",
+  "created_utc": "2026-10-07T07:27:16.470719+00:00",
+  "scope": "Official raw-logprob operator source; no compiled runtime dependency",
+  "files": {
+    "LICENSE": {
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/LICENSE",
+      "bytes": 3464,
+      "sha256": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43"
+    },
+    "aten/src/ATen/native/cuda/Indexing.cu": {
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/Indexing.cu",
+      "bytes": 84793,
+      "sha256": "f02a7a8e00aa418a5c0c6060dadcae94032975b3bd450d80a475142c55944ca9"
+    },
+    "aten/src/ATen/native/cuda/CompareKernels.cu": {
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/CompareKernels.cu",
+      "bytes": 3021,
+      "sha256": "21b829ab302b7d0d58d066923c46f4a069c8f03a13745aecc8507bdf4c3e3fd8"
+    },
+    "aten/src/ATen/native/cuda/TensorCompare.cu": {
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/TensorCompare.cu",
+      "bytes": 5335,
+      "sha256": "3cdbb5fee54b1d3c51d59deb721927682133415b1fa58e699e44860340f08f60"
+    },
+    "aten/src/ATen/native/cuda/BinaryBitwiseOpsKernels.cu": {
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/BinaryBitwiseOpsKernels.cu",
+      "bytes": 2210,
+      "sha256": "04518ada2716a7463c12a983920cf1a53b61180c720757641a26625aab79cdec"
+    },
+    "aten/src/ATen/native/cuda/BinaryShiftOpsKernels.cu": {
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/BinaryShiftOpsKernels.cu",
+      "bytes": 1522,
+      "sha256": "832d627fd067489edb077bd29028bdab70728b78712f6f1ed71752da3950a850"
+    },
+    "aten/src/ATen/native/cuda/UnaryOpsKernel.cu": {
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/UnaryOpsKernel.cu",
+      "bytes": 10101,
+      "sha256": "ae9e870121de229ffb5cac1cfccab0bde4184d1c6da91dcd2c10de3ddaa9a4e5"
+    },
+    "aten/src/ATen/native/cuda/RangeFactories.cu": {
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/RangeFactories.cu",
+      "bytes": 11472,
+      "sha256": "08bae63562e6ad8b958e51cb444946bce09d832cb0577c6a4c42eb1ccc24bfcf"
+    },
+    "aten/src/ATen/native/cuda/CompareEQKernel.cu": {
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/CompareEQKernel.cu",
+      "bytes": 1476,
+      "sha256": "db1e028a0545526290d55c0b411b8b13e35ea2057b93b1377161d8e9b53007c4"
+    },
+    "aten/src/ATen/native/TensorCompare.cpp": {
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/TensorCompare.cpp",
+      "bytes": 34179,
+      "sha256": "f503d99ed13fbe4d62435d51631a7d95c7303a66fdc23eb832acd8911f8ee6fb"
+    }
+  },
+  "complete": true,
+  "errors": []
+}

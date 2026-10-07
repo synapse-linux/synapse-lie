@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+Raw-logprob numerical source independently retains ten official fixed-pin
+PyTorch files in pytorch-9186a08b2c-logprobs, including LICENSE/URL/bytes/SHA256.
+New materializations retain original worklets/SmallIndex and uniform guards,
+under MIT AND BSD-3-Clause with exact selected-text hashes. Existing frozen
+vendor bytes remain unchanged. The original TensorFold raw LSE source is not
+rewritten: a prepared build-only generator emits unchanged compiled numerical
+artifacts and C17 descriptors. It is NOT executed/qualified here; no Python/
+Triton/ATen runtime inference dependency is introduced. Installed compiler/
+artifact/SDK/numerical/native-fit acceptance and complete capture remain open.
+[Source and dependency boundaries](../docs/CUDA-LOGPROB-NUMERICAL.md).
+
 Unqualified logprob prerequisites add signed-I64 selection/sort using retained
 PyTorch9186a08b2c integer radix trait, integral _isnan and Sort/NumericLimits
 bounds. Frozen source/license bytes and pinned numerical bodies stay unchanged;

@@ -7,7 +7,15 @@
 extern "C" lie_status lie_cuda_gather_i64_launch(const lie_cuda_gather_args *a,
     const lie_cuda_gather_sizes *z,lie_error *e) {
     using namespace lie_gather_pinned;
-    cudaError_t status=launch_original(a,z);
+    cudaError_t status=launch_original<8>(a,z);
+    if(status==cudaSuccess)return LIE_OK;
+    if(e)std::snprintf(e->message,sizeof(e->message),"%s",cudaGetErrorString(status));
+    return LIE_BACKEND_FAILED;
+}
+extern "C" lie_status lie_cuda_gather_bf16_launch(const lie_cuda_gather_args *a,
+    const lie_cuda_gather_sizes *z,lie_error *e) {
+    using namespace lie_gather_pinned;
+    cudaError_t status=launch_original<2>(a,z);
     if(status==cudaSuccess)return LIE_OK;
     if(e)std::snprintf(e->message,sizeof(e->message),"%s",cudaGetErrorString(status));
     return LIE_BACKEND_FAILED;

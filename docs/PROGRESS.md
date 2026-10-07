@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Raw logprob numerical path — source WIP, 2026-10-07
+
+Adds C17 ownership/launch for the unchanged original Triton FP32 raw-LSE build
+artifacts, BF16 last-dimension gather, original SmallIndex selected rows and the
+complete fourteen-operation key expression. Typed original PyTorch worklets,
+literal creation, dtype/view/broadcast/order and lifetime admission are retained.
+Ten official fixed-pin files are independently retained; no existing vendor
+bytes change. Complete capture owner/three HOST frontiers/commit binding still
+remain. No compile/test/sanitizer/SDK/GPU/model/performance run; build-only LSE
+generator is not executed. [Scope and remaining integration](CUDA-LOGPROB-NUMERICAL.md).
+
 ## Logprob integer selection and shared collector — source WIP, 2026-10-07
 
 Adds signed-I64 original top-k/sort bindings: integer radix/eight passes, typed

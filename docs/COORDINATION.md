@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Raw logprob numerical source WIP — 2026-10-07
+
+feature/dgx-spark continues functional source before grouped checks. Only
+fixed-pin official PyTorch source downloads/materialization and local source
+identity/format/archive work occur. No own compile/test/sanitizer/SDK/GPU/model/
+hash/conversion/download/install/tuning/reference restart or remote action.
+The original LSE builder is prepared but NOT executed; it later needs fresh
+admission/ownership/lease even though warmup launches no kernels.
+No own .157/.158/.161/TB job/build/client/handle/lease/window/waiter/reservation
+exists or is proposed. Peer root r48 .161 release07:39:39UTC remains peer-owned
+information, conferring no grant or future reservation on this worktree.
+[Current source/receipt](CUDA-LOGPROB-NUMERICAL.md).
+
 ## Logprob component source WIP — 2026-10-07
 
 feature/dgx-spark continues local source/retained-trait audit before grouped
