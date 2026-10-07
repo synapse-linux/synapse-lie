@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+## Whole text-loading accounting
+
+Complete text loading admits total packed resident bytes plus the maximum
+temporary device group, and peak host staging, before reading weights. Existing
+group/source metrics remain unchanged: `source_bytes` counts fully published
+groups, so the held embedding does not count until mixer/head publish group0.
+Failed attempts retain allocation counters for checked retirement. Loaded MTP
+counts and State plans use effective presence, separately from checkpoint
+capability. These are requested allocation/loading values, not SDK overhead,
+physical fit, throughput or full original-algorithm parity. No new performance
+measurement follows from HOST loading-order/byte/lifetime controls.
+
 ## Original table-page planning
 
 Table-page plans expose exact source bytes, logical 16 MiB jobs, admitted readers

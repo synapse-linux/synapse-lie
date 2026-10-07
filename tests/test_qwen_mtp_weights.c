@@ -28,9 +28,18 @@ int main(void) {
     assert(v.layer && v.layer->attention && !v.layer->gdn && v.layer->moe && v.mixer);
     assert(v.fc_raw[0].rows==512 && v.fc_raw[1].columns==512 && v.norm_bytes[0]==2048 && v.norm_bytes[1]==2048);
     assert(v.layer->hc_layout[0].down_raw.rows==33 && v.layer->hc_layout[1].down_raw.rows==33 && v.mixer_layout.down_raw.rows==32);
-    lie_qwen_mlx_config config=f.config;config.mtp_layers=0;
-    require(lie_qwen_model_weights_bind(idx,&config,&base,&e),&e);
+    lie_qwen_mlx_config config=f.config;
+    lie_qwen_draft_selection unused={.abi_version=99};
+    require(lie_qwen_model_weights_bind_load(idx,&config,0,&unused,&base,&e),&e);
     assert(reads==before && lie_qwen_model_weights_groups(base)==4 && !lie_qwen_model_weights_mtp(base));
+    assert(config.mtp_layers==1 && lie_qwen_model_weights_checkpoint_config(base)->mtp_layers==1);
+    assert(lie_qwen_model_weights_config(base)->mtp_layers==0);
+    assert(lie_qwen_model_weights_config(model)->mtp_layers==1 && lie_qwen_model_weights_checkpoint_config(model)->mtp_layers==1);
+    config.mtp_layers=0;assert(lie_qwen_model_weights_checkpoint_config(base)->mtp_layers==1);
+    assert(!lie_qwen_model_weights_checkpoint_config(NULL));
+    lie_qwen_model_weights *rejected=NULL;
+    assert(lie_qwen_model_weights_bind_load(idx,&f.config,2,NULL,&rejected,&e)==LIE_INVALID && !rejected && reads==before);
+    assert(lie_qwen_model_weights_bind_load(idx,&f.config,1,&unused,&rejected,&e)==LIE_INVALID && !rejected && reads==before);
     for(unsigned i=0;i<4;++i) {
         lie_qwen_model_weight_group a,b;require(lie_qwen_model_weights_group(model,i,&a,&e),&e);require(lie_qwen_model_weights_group(base,i,&b,&e),&e);
         assert(a.payload_bytes==b.payload_bytes && a.packed_bytes==b.packed_bytes && a.staging_bytes==b.staging_bytes && a.temporary_device_bytes==b.temporary_device_bytes);
@@ -82,6 +91,10 @@ int main(void) {
 
     qwen_model_fixture_create(&f);require(lie_weight_index_open(f.directory,&idx,&e),&e);f.config.mtp_layers=1;before=reads;
     assert(lie_qwen_model_weights_bind(idx,&f.config,&model,&e)==LIE_INVALID && !model && reads==before);
+    require(lie_qwen_model_weights_bind_load(idx,&f.config,0,&unused,&model,&e),&e);
+    assert(!lie_qwen_model_weights_mtp(model) && !lie_qwen_model_weights_draft(model) && reads==before);
+    assert(lie_qwen_model_weights_checkpoint_config(model)->mtp_layers==1 && lie_qwen_model_weights_config(model)->mtp_layers==0);
+    lie_qwen_model_weights_close(&model);
     lie_weight_index_close(&idx);qwen_model_fixture_close(&f);free(out);free(original);
     puts("Complete MTP catalogue, unchanged main groups, raw FC bytes, norms and ownership faults PASS (HOST BYTES ONLY)");return 0;
 }

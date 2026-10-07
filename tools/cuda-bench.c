@@ -39,6 +39,15 @@ static uint64_t now_ns(void) {
     if(clock_gettime(CLOCK_MONOTONIC,&t))return 0;
     return (uint64_t)t.tv_sec*UINT64_C(1000000000)+(uint64_t)t.tv_nsec;
 }
+struct weight_loading {uint64_t started_ns;uint32_t timeout;};
+static lie_status weight_loading_before(void *context,lie_cuda_qwen_weight_load_phase phase,uint32_t ordinal,lie_error *e) {
+    (void)phase;(void)ordinal;const struct weight_loading *w=context;uint64_t now=now_ns();
+    if(!now) {if(e)snprintf(e->message,sizeof(e->message),"Cannot observe the weight-loading clock");return LIE_BACKEND_FAILED;}
+    if(interrupted || now-w->started_ns>(uint64_t)w->timeout*1000000000) {
+        if(e)snprintf(e->message,sizeof(e->message),"Weight loading was cancelled or exceeded its deadline");return LIE_CANCELLED;
+    }
+    return LIE_OK;
+}
 struct bench_options {
     const char *model,*tokens,*output,*grammar_tokenizer_info,*grammar_spec_file,*grammar_fields_file;
     const char *draft_ids_file;
@@ -586,7 +595,12 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     CHECK(lie_qwen_model_weights_verify(host,&error),"calibration");
     if(o->original_gdn)CHECK(lie_cuda_memory_create(&p.memory,&memory,&error),"shared CUDA memory creation");
     CHECK(memory?lie_cuda_qwen_weights_create_shared(host,&p.weights,memory,&weights,&error):lie_cuda_qwen_weights_create(host,&p.weights,&weights,&error),"weight creation");
-    for(uint32_t i=0;i<lie_qwen_model_weights_groups(host);++i) {
+    if(o->original_gdn==3) {
+        struct weight_loading loading={load_start,o->timeout};
+        lie_cuda_qwen_weight_load_control control={1,sizeof(control),&loading,weight_loading_before};
+        r=lie_cuda_qwen_weights_load_text(weights,&control,&error);
+        if(r!=LIE_OK) {diagnostic("original text weight loading",r,&error);status=interrupted?130:r==LIE_CANCELLED?124:3;goto cleanup;}
+    } else for(uint32_t i=0;i<lie_qwen_model_weights_groups(host);++i) {
         if(interrupted || now_ns()-load_start>(uint64_t)o->timeout*1000000000) { status=interrupted?130:124;goto cleanup; }
         CHECK(lie_cuda_qwen_weights_load(weights,i,&error),"weight loading");
     }
@@ -701,12 +715,12 @@ int main(int argc,char **argv) {
     lie_status r=lie_weight_index_open(o.model,&index,&error);
     if(r==LIE_OK)r=lie_qwen_mlx_config_load(index,&config,&error);
     int64_t *draft_ids=NULL;size_t draft_count=0;
-    /* Original depth0 omits MTP load regardless of the request's AR/MTP flag. */
-    if(r==LIE_OK && !o.mtp_depth)config.mtp_layers=0;
-    if(r==LIE_OK && config.mtp_layers && o.draft_ids_file)r=draft_ids_load(o.draft_ids_file,&draft_ids,&draft_count,&error);
+    /* Loading is selected in the shared core without rewriting checkpoint
+     * capability. Depth0 also skips an unused draft-vocabulary artifact. */
+    if(r==LIE_OK && o.mtp_depth && config.mtp_layers && o.draft_ids_file)r=draft_ids_load(o.draft_ids_file,&draft_ids,&draft_count,&error);
     lie_qwen_draft_selection selection={1,sizeof(selection),o.draft_selection,o.draft_prefix,draft_ids,draft_count,
         o.budget && o.budget<SIZE_MAX?(size_t)o.budget:SIZE_MAX};
-    if(r==LIE_OK)r=lie_qwen_model_weights_bind_selected(index,&config,&selection,&host,&error);
+    if(r==LIE_OK)r=lie_qwen_model_weights_bind_load(index,&config,o.mtp_depth!=0,&selection,&host,&error);
     free(draft_ids);draft_ids=NULL;
     if(r!=LIE_OK) { diagnostic("metadata",r,&error);lie_weight_index_close(&index);return 2; }
     int32_t *ids=NULL;uint32_t n=0;int status=2,markers_valid=1;

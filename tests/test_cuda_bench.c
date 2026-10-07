@@ -144,7 +144,7 @@ int main(void) {
 #endif
     /* Actual shared generator/client with delayed acceptance stubs. This is
      * protocol/lifetime evidence only; there is no numerical CPU model. */
-    o.original_gdn=1;o.resident=0;o.warmups=0;o.repetitions=1;o.keep_prefill_logits=0;o.budget=UINT64_MAX;
+    o.original_gdn=1;o.mtp_depth=6;o.resident=0;o.warmups=0;o.repetitions=1;o.keep_prefill_logits=0;o.budget=UINT64_MAX;
 #ifdef LIE_SESSION_STUB
     extern unsigned session_test_queue_creates,session_test_queue_destroys,session_test_shared_graphs;
     extern unsigned session_test_live_queries,session_test_live_query_states[512];

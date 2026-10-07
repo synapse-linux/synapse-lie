@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 struct lie_qwen_model_weights {
-    const lie_weight_index *index;lie_qwen_mlx_config config;lie_qwen_model_weight_info info;
+    const lie_weight_index *index;lie_qwen_mlx_config config,checkpoint;lie_qwen_model_weight_info info;
     lie_qwen_io_weights *io;lie_qwen_hc_weights *mixer;
     lie_qwen_mtp_weights *mtp;lie_qwen_draft_weights *draft;uint32_t groups;
     lie_qwen_ple_weights *ple[LIE_QWEN_MLX_PLE_LAYERS];
@@ -70,12 +70,17 @@ lie_status lie_qwen_model_weights_bind(const lie_weight_index *idx,const lie_qwe
     return lie_qwen_model_weights_bind_selected(idx,c,NULL,out,e);
 }
 lie_status lie_qwen_model_weights_bind_selected(const lie_weight_index *idx,const lie_qwen_mlx_config *c,const lie_qwen_draft_selection *selected,lie_qwen_model_weights **out,lie_error *e) {
-    if(!idx || !c || !out || *out || !c->layers || c->layers>LIE_QWEN_MLX_LAYERS || c->ple_count>LIE_QWEN_MLX_PLE_LAYERS || c->mtp_layers>1)
+    return lie_qwen_model_weights_bind_load(idx,c,1,selected,out,e);
+}
+lie_status lie_qwen_model_weights_bind_load(const lie_weight_index *idx,const lie_qwen_mlx_config *checkpoint,uint32_t load_mtp,const lie_qwen_draft_selection *selected,lie_qwen_model_weights **out,lie_error *e) {
+    if(!idx || !checkpoint || !out || *out || load_mtp>1 || !checkpoint->layers || checkpoint->layers>LIE_QWEN_MLX_LAYERS || checkpoint->ple_count>LIE_QWEN_MLX_PLE_LAYERS || checkpoint->mtp_layers>1)
         return fail(e,LIE_INVALID,"Invalid Qwen model catalogue request");
+    lie_qwen_mlx_config loaded=*checkpoint;if(!load_mtp)loaded.mtp_layers=0;
+    const lie_qwen_mlx_config *c=&loaded;
     for(unsigned i=0;i<c->layers;++i)if(c->layer_types[i]!=LIE_QWEN_LINEAR && c->layer_types[i]!=LIE_QWEN_ATTENTION)return fail(e,LIE_INVALID,"Invalid Qwen decoder layer kind");
     for(unsigned i=0;i<c->ple_count;++i)if(c->ple_layers[i]>=c->layers || (i && c->ple_layers[i]<=c->ple_layers[i-1]))return fail(e,LIE_INVALID,"PLE layers must be sorted and unique");
     lie_qwen_model_weights *w=calloc(1,sizeof(*w));if(!w)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate Qwen model catalogue");
-    w->index=idx;w->config=*c;w->groups=1+c->layers+c->ple_count+(c->mtp_layers!=0);
+    w->index=idx;w->config=*c;w->checkpoint=*checkpoint;w->groups=1+c->layers+c->ple_count+(c->mtp_layers!=0);
     lie_status s=lie_qwen_io_weights_open(idx,c,&w->io,e);if(s!=LIE_OK)goto error;
     s=lie_qwen_hc_weights_open(idx,c,"language_model.model.hyper_connection_mixer",0,&w->mixer,e);if(s!=LIE_OK)goto error;
     for(unsigned layer=0;layer<c->layers;++layer) {
@@ -107,6 +112,7 @@ lie_status lie_qwen_model_weights_bind_selected(const lie_weight_index *idx,cons
 error:lie_qwen_model_weights_close(&w);return s;
 }
 const lie_qwen_mlx_config *lie_qwen_model_weights_config(const lie_qwen_model_weights *w) { return w?&w->config:NULL; }
+const lie_qwen_mlx_config *lie_qwen_model_weights_checkpoint_config(const lie_qwen_model_weights *w) { return w?&w->checkpoint:NULL; }
 const lie_qwen_layer_weights *lie_qwen_model_weights_layer(const lie_qwen_model_weights *w,uint32_t layer) { return w && layer<w->config.layers?&w->layer[layer]:NULL; }
 const lie_qwen_io_weights *lie_qwen_model_weights_io(const lie_qwen_model_weights *w) { return w?w->io:NULL; }
 const lie_qwen_hc_weights *lie_qwen_model_weights_mixer(const lie_qwen_model_weights *w) { return w?w->mixer:NULL; }

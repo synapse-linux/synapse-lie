@@ -16,12 +16,17 @@
 enum { ALLOC,COPY,DRAIN,FREE,DESTROY,EXPAND,CREATE,NCALLS };
 static unsigned calls[NCALLS],failure[NCALLS],allocations,streams;static int device;
 static size_t reads,fail_read;
+typedef struct {int fd;off_t at;size_t bytes;} source_read;
+static source_read source_trace[4096];static unsigned source_count,trace_source;
 struct test_cuda_stream { struct { void *dst;const void *src;size_t bytes; } jobs[2];unsigned count; };
 static unsigned max_pending,next_copy_after_expand;
 static cudaStream_t active;
 static int rejected(unsigned kind) { return ++calls[kind]==failure[kind]; }
 ssize_t __real_pread(int,void*,size_t,off_t);
-ssize_t __wrap_pread(int fd,void *p,size_t n,off_t at) { if(++reads==fail_read) { errno=EIO;return -1; }return __real_pread(fd,p,n,at); }
+ssize_t __wrap_pread(int fd,void *p,size_t n,off_t at) {
+    if(trace_source) {assert(source_count<4096);source_trace[source_count++]=(source_read){fd,at,n};}
+    if(++reads==fail_read) { errno=EIO;return -1; }return __real_pread(fd,p,n,at);
+}
 cudaError_t cudaGetDevice(int *p) { *p=device;return cudaSuccess; }
 const char *cudaGetErrorString(cudaError_t c) { (void)c;return "Injected failure"; }
 cudaError_t cudaGetLastError(void) { return cudaSuccess; }
@@ -53,6 +58,122 @@ static lie_error error;
 static const lie_cuda_qwen_weight_options budgets={128u*1024u*1024u,32u*1024u*1024u};
 static lie_cuda_qwen_weights *create(lie_qwen_model_weights *host) {
     lie_cuda_qwen_weights *w=NULL;assert(lie_cuda_qwen_weights_create(host,&budgets,&w,&error)==LIE_OK);return w;
+}
+typedef struct {unsigned char *data;size_t bytes;} saved_span;
+typedef struct {saved_span spans[256];uint32_t count,at,compare;} saved_weights;
+static void saved_add(saved_weights *saved,lie_cuda_span span) {
+    if(!span.bytes)return;assert(span.data && saved->at<256);
+    saved_span *s=saved->spans+saved->at++;
+    if(saved->compare)assert(s->bytes==span.bytes && !memcmp(s->data,span.data,span.bytes));
+    else {s->data=malloc(span.bytes);assert(s->data);s->bytes=span.bytes;memcpy(s->data,span.data,span.bytes);}
+}
+static void saved_matrix(saved_weights *saved,const lie_cuda_qwen_matrix *m) {
+    saved_add(saved,m->words);saved_add(saved,m->scales);saved_add(saved,m->biases);
+}
+static void saved_hc(saved_weights *saved,const lie_cuda_qwen_hc_weights *hc) {
+    saved_matrix(saved,&hc->down);saved_matrix(saved,&hc->up);
+    saved_matrix(saved,&hc->down_tiled);saved_matrix(saved,&hc->up_tiled);saved_add(saved,hc->scale);
+}
+static void saved_layer(saved_weights *saved,const lie_cuda_qwen_layer_weights *l) {
+    saved_hc(saved,&l->hc[0]);saved_hc(saved,&l->hc[1]);saved_matrix(saved,&l->branch.input);saved_matrix(saved,&l->branch.output);
+    saved_add(saved,l->branch.parameters);saved_add(saved,l->router);saved_add(saved,l->gate_up);saved_add(saved,l->down);
+}
+static void saved_collect(saved_weights *saved,lie_cuda_qwen_weights *w,const lie_qwen_mlx_config *c) {
+    saved->at=0;assert(lie_cuda_qwen_weights_pin(w,&error)==LIE_OK);
+    const lie_cuda_qwen_global_weights *g=lie_cuda_qwen_weights_global(w);assert(g);
+    saved_matrix(saved,&g->embedding);saved_matrix(saved,&g->head);saved_hc(saved,&g->mixer);
+    for(uint32_t i=0;i<c->layers;++i)saved_layer(saved,lie_cuda_qwen_weights_layer(w,i));
+    for(uint32_t i=0;i<c->ple_count;++i) {const lie_cuda_qwen_ple_weights *p=lie_cuda_qwen_weights_ple(w,i);assert(p);
+        saved_matrix(saved,&p->key);saved_matrix(saved,&p->value);saved_add(saved,p->parameters);}
+    if(c->mtp_layers) {
+        const lie_cuda_qwen_mtp_weights *m=lie_cuda_qwen_weights_mtp(w);assert(m);
+        for(uint32_t i=0;i<2;++i) {saved_matrix(saved,&m->fc[i]);saved_add(saved,m->norms[i]);}
+        saved_layer(saved,&m->layer);saved_hc(saved,&m->mixer);
+        const lie_cuda_qwen_draft_weights *d=lie_cuda_qwen_weights_draft(w);assert(d);saved_matrix(saved,&d->head);saved_add(saved,d->ids);
+    }
+    if(saved->compare)assert(saved->at==saved->count);else saved->count=saved->at;
+    assert(lie_cuda_qwen_weights_unpin(w,&error)==LIE_OK);
+}
+typedef struct {
+    lie_cuda_qwen_weights *w;unsigned calls,cancel_at,fault_kind,fault_at;
+    lie_cuda_qwen_weight_load_phase phases[16];uint32_t ordinals[16];
+} load_boundaries;
+static lie_status before_text(void *context,lie_cuda_qwen_weight_load_phase phase,uint32_t ordinal,lie_error *e) {
+    load_boundaries *b=context;assert(b->calls<16);b->phases[b->calls]=phase;b->ordinals[b->calls]=ordinal;++b->calls;
+    lie_cuda_qwen_weight_state a,z;lie_error local={0};lie_cuda_qwen_weights *loan=b->w;
+    assert(lie_cuda_qwen_weights_snapshot(b->w,&a,&local)==LIE_OK);
+    assert(lie_cuda_qwen_weights_pin(b->w,&local)==LIE_INVALID && lie_cuda_qwen_weights_load(b->w,0,&local)==LIE_INVALID);
+    assert(lie_cuda_qwen_weights_load_text(b->w,NULL,&local)==LIE_INVALID);
+    assert(lie_cuda_qwen_weights_close(&loan,&local)==LIE_INVALID && loan==b->w);
+    assert(lie_cuda_qwen_weights_snapshot(b->w,&z,&local)==LIE_OK && !memcmp(&a,&z,sizeof(a)));
+    if(b->calls==b->fault_at) {assert(b->fault_kind<NCALLS);failure[b->fault_kind]=calls[b->fault_kind]+1;}
+    if(b->calls==b->cancel_at) {if(e)strcpy(e->message,"Synthetic cold-loading cancellation");return LIE_CANCELLED;}
+    return LIE_OK;
+}
+static source_read named_read(lie_status status) {
+    assert(status==LIE_OK && source_count);trace_source=0;return source_trace[0];
+}
+static unsigned read_position(source_read role) {
+    for(unsigned i=0;i<source_count;++i)if(role.fd==source_trace[i].fd && role.at==source_trace[i].at && role.bytes==source_trace[i].bytes)return i;
+    assert(!"Named weight read missing from actual cold loader");return 0;
+}
+static void original_text_loading(lie_qwen_model_weights *host) {
+    const lie_qwen_mlx_config *c=lie_qwen_model_weights_config(host);assert(c->layers==2 && c->ple_count==1);
+    lie_qwen_model_weight_info info;assert(lie_qwen_model_weights_info(host,&info,&error)==LIE_OK);
+    saved_weights saved={0};reset();lie_cuda_qwen_weights *w=create(host);
+    for(uint32_t i=0;i<lie_qwen_model_weights_groups(host);++i)assert(lie_cuda_qwen_weights_load(w,i,&error)==LIE_OK);
+    saved_collect(&saved,w,c);assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK);reset();
+    /* Name actual file/range reads independently using the public bindings.
+     * The later assertion observes real pread order, not callback labels. */
+    void *raw=malloc((size_t)info.staging_bytes);assert(raw);source_read embedding,head,mixer,decoder[2],ple,mtp={0};
+    const lie_qwen_io_weights *io=lie_qwen_model_weights_io(host);lie_qwen_io_weight_layout shape;
+    assert(lie_qwen_io_weights_layout(io,&shape,&error)==LIE_OK);
+    source_count=0;trace_source=1;embedding=named_read(lie_qwen_io_weights_read(io,0,0,c->vocab,raw,(size_t)info.staging_bytes,&error));
+    source_count=0;trace_source=1;head=named_read(lie_qwen_io_weights_read(io,1,0,c->vocab,raw,(size_t)info.staging_bytes,&error));
+    source_count=0;trace_source=1;mixer=named_read(lie_qwen_hc_weights_matrix(lie_qwen_model_weights_mixer(host),0,raw,(size_t)info.staging_bytes,&error));
+    for(uint32_t i=0;i<2;++i) {source_count=0;trace_source=1;
+        decoder[i]=named_read(lie_qwen_hc_weights_matrix(lie_qwen_model_weights_layer(host,i)->hc[0],0,raw,(size_t)info.staging_bytes,&error));}
+    source_count=0;trace_source=1;ple=named_read(lie_qwen_ple_weights_matrix(lie_qwen_model_weights_ple(host,0),0,raw,(size_t)info.staging_bytes,&error));
+    if(c->mtp_layers) {source_count=0;trace_source=1;mtp=named_read(lie_qwen_mtp_weights_matrix(lie_qwen_model_weights_mtp(host),0,raw,(size_t)info.staging_bytes,&error));}
+    free(raw);source_count=0;trace_source=1;w=create(host);
+    load_boundaries b={.w=w,.fault_kind=NCALLS};lie_cuda_qwen_weight_load_control control={1,sizeof(control),&b,before_text};
+    assert(lie_cuda_qwen_weights_load_text(w,&control,&error)==LIE_OK);trace_source=0;
+    unsigned embed_at=read_position(embedding),head_at=read_position(head),mix_at=read_position(mixer),ple_at=read_position(ple);
+    unsigned dec_at[]={read_position(decoder[0]),read_position(decoder[1])};
+    assert(embed_at==0 && dec_at[0]>embed_at && dec_at[1]>dec_at[0] && mix_at>dec_at[1] && head_at>mix_at);
+    assert(ple_at>dec_at[c->ple_layers[0]] && ple_at<(c->ple_layers[0]==0?dec_at[1]:mix_at));
+    if(c->mtp_layers)assert(read_position(mtp)>head_at);
+    unsigned boundaries=b.calls;assert(boundaries==c->layers+c->ple_count+3+(c->mtp_layers!=0));
+    saved.compare=1;saved_collect(&saved,w,c);lie_cuda_qwen_weight_state state;
+    assert(lie_cuda_qwen_weights_snapshot(w,&state,&error)==LIE_OK && state.ready && !state.failed && state.device_bytes==info.packed_bytes && state.source_bytes==info.payload_bytes);
+    assert(lie_cuda_qwen_weights_load_text(w,&control,&error)==LIE_INVALID && b.calls==boundaries);
+    assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK);reset();
+    for(unsigned at=1;at<=boundaries;++at) {
+        w=create(host);b=(load_boundaries){.w=w,.cancel_at=at,.fault_kind=NCALLS};
+        assert(lie_cuda_qwen_weights_load_text(w,&control,&error)==LIE_CANCELLED && b.calls==at);
+        assert(lie_cuda_qwen_weights_snapshot(w,&state,&error)==LIE_OK && state.failed && !state.ready && !state.pins);
+        assert(lie_cuda_qwen_weights_load_text(w,NULL,&error)==LIE_BACKEND_FAILED);
+        assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK);reset();
+    }
+    /* A transfer/drain failure at each actual loading stage retains every
+     * unpublished arena/staging loan through a failing cleanup drain/retry. */
+    const unsigned kinds[]={COPY,DRAIN};
+    for(unsigned kind=0;kind<2;++kind)for(unsigned at=1;at<=boundaries;++at) {
+        w=create(host);b=(load_boundaries){.w=w,.fault_kind=kinds[kind],.fault_at=at};
+        assert(lie_cuda_qwen_weights_load_text(w,&control,&error)==LIE_BACKEND_FAILED);
+        memset(failure,0,sizeof(failure));failure[DRAIN]=calls[DRAIN]+1;
+        assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_BACKEND_FAILED && w);
+        memset(failure,0,sizeof(failure));assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK);reset();
+    }
+    for(unsigned budget=0;budget<2;++budget) {
+        lie_cuda_qwen_weight_options small=budgets;if(budget)small.staging_budget_bytes=info.staging_bytes-1;else small.device_budget_bytes=info.packed_bytes-1;
+        assert(lie_cuda_qwen_weights_create(host,&small,&w,&error)==LIE_OK);size_t before=reads;b=(load_boundaries){.w=w,.fault_kind=NCALLS};
+        assert(lie_cuda_qwen_weights_load_text(w,&control,&error)==LIE_RESOURCE_LIMIT && !b.calls && reads==before && !allocations);
+        assert(lie_cuda_qwen_weights_snapshot(w,&state,&error)==LIE_OK && !state.failed && !state.device_bytes);
+        assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK);reset();
+    }
+    for(uint32_t i=0;i<saved.count;++i)free(saved.spans[i].data);
+    printf("Original whole text loading: named source read order, %u exact resident spans, %u cancellation/transfer/drain controls and complete budget preflight PASS (HOST STUB ONLY)\n",saved.count,boundaries*3);
 }
 static void *wrong_thread(void *arg) {
     lie_cuda_qwen_weights *w=arg;lie_cuda_qwen_weight_state state;
@@ -172,6 +293,7 @@ static void mtp_weights(void) {
     assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK);
     assert(lie_cuda_memory_snapshot(memory,&status,&error)==LIE_OK && !status.pins && !status.pool.allocated_bytes);
     assert(lie_cuda_memory_close(&memory,&error)==LIE_OK);reset();
+    original_text_loading(host);
     lie_qwen_model_weights_close(&host);lie_weight_index_close(&idx);qwen_model_fixture_close(&f);
     puts("Complete MTP/default-draft loader: private/shared queue, exact bytes/ID map, norms, pins, reload and eleven failure/retirement controls PASS (HOST STUB ONLY)");
 }
@@ -231,6 +353,7 @@ int main(void) {
     w=create(host);fail_read=reads+2;assert(lie_cuda_qwen_weights_load(w,0,&error)==LIE_BACKEND_FAILED);fail_read=0;assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK);reset();
     failure[CREATE]=1;assert(lie_cuda_qwen_weights_create(host,&budgets,&w,&error)==LIE_BACKEND_FAILED && !w);reset();
     shared_weights(host);
+    original_text_loading(host);
     lie_qwen_model_weights_close(&host);lie_weight_index_close(&idx);qwen_model_fixture_close(&f);
     mtp_weights();
     printf("Weight owner deferred transfers, pins, budgets and %u runtime failure boundaries: PASS (CPU STUB ONLY)\n",cases);return 0;

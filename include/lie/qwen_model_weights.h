@@ -44,8 +44,16 @@ lie_status lie_qwen_model_weights_bind(const lie_weight_index *,const lie_qwen_m
 /* Additive original draft-vocabulary selection. NULL retains default. ALL
  * keeps no second lm_head catalogue/packing/ID map; MTP uses main head. */
 lie_status lie_qwen_model_weights_bind_selected(const lie_weight_index *,const lie_qwen_mlx_config *,const lie_qwen_draft_selection *,lie_qwen_model_weights **,lie_error *);
+/* Explicit original loading choice, independent of a request's AR/MTP mode.
+ * load_mtp is 0 or 1; depth0 selects 0, every positive engine depth selects 1.
+ * With 0, neither MTP nor the unused draft selection is inspected/bound.
+ * Checkpoint capability is copied unchanged, while config() describes the
+ * modules actually bound for State/workspace planning. Legacy bind functions
+ * select 1 and keep their existing default behavior. Metadata-only. */
+lie_status lie_qwen_model_weights_bind_load(const lie_weight_index *,const lie_qwen_mlx_config *,uint32_t load_mtp,const lie_qwen_draft_selection *,lie_qwen_model_weights **,lie_error *);
 void lie_qwen_model_weights_close(lie_qwen_model_weights **);
 const lie_qwen_mlx_config *lie_qwen_model_weights_config(const lie_qwen_model_weights *);
+const lie_qwen_mlx_config *lie_qwen_model_weights_checkpoint_config(const lie_qwen_model_weights *);
 lie_status lie_qwen_model_weights_info(const lie_qwen_model_weights *,lie_qwen_model_weight_info *,lie_error *);
 /* Arena bytes include 16-byte alignment between objects. Staging is the peak
  * requested host allocation; temporary_device_bytes is additional to the arena.

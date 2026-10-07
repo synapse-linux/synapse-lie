@@ -81,6 +81,15 @@ lie_status lie_cuda_qwen_weights_create_shared(const lie_qwen_model_weights *h,c
     assert(queue(stream));r=lie_cuda_qwen_weights_create(h,o,out,e);assert(r==LIE_OK);(*out)->memory=m;return r;
 }
 lie_status lie_cuda_qwen_weights_load(lie_cuda_qwen_weights *w,uint32_t i,lie_error *e) { (void)w;(void)i;(void)e;++session_test_weight_loads;return LIE_OK; }
+/* Link/control fixture only. Actual original-order loading is exercised by
+ * test-cuda-weight-owner with the real C loading body and deferred copies. */
+lie_status lie_cuda_qwen_weights_load_text(lie_cuda_qwen_weights *w,const lie_cuda_qwen_weight_load_control *c,lie_error *e) {
+    (void)c;
+    for(uint32_t i=0;i<lie_qwen_model_weights_groups(w->host);++i) {
+        lie_status r=lie_cuda_qwen_weights_load(w,i,e);if(r!=LIE_OK)return r;
+    }
+    return LIE_OK;
+}
 lie_status lie_cuda_qwen_weights_snapshot(lie_cuda_qwen_weights *w,lie_cuda_qwen_weight_state *out,lie_error *e) { (void)e;*out=(lie_cuda_qwen_weight_state){.ready=1,.pins=w->pins};return LIE_OK; }
 const lie_qwen_model_weights *lie_cuda_qwen_weights_catalogue(const lie_cuda_qwen_weights *w) { return w->host; }
 lie_status lie_cuda_qwen_weights_pin(lie_cuda_qwen_weights *w,lie_error *e) { (void)e;if(reject(PIN))return LIE_BACKEND_FAILED;++w->pins;return LIE_OK; }

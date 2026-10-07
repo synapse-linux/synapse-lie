@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The serial client now uses shared C17 MTP load selection and the original outer
+weight-loading order: embedding, decoder with attached PLE, mixer, head and MTP.
+Checkpoint metadata stays intact; State plans use actual loaded presence.
+Seven affected HOST controls pass, also with ASan/UBSan. Complete overlapping
+cold loading and whole-model performance parity remain pending.
+[Current loading scope](docs/CUDA-SERIAL-LOADING.md).
+
 The shared C17 [original table-page helpers](docs/CUDA-SERIAL-LOADING.md) now
 compile and pass focused HOST/ASan/UBSan controls. They preserve original
 16 MiB buffered spans, bounded eight-reader policy and best-effort lock rollback.

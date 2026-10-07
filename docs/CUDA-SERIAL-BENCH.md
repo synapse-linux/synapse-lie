@@ -95,6 +95,11 @@ codes under `evidence/serial-bench-integration-r1`. The fixture was corrected to
 inspect owned State before compute-view borrowing. Current passing tests do
 not erase those failures. Compiler substitution does not establish a GCC build.
 
+The serial client now selects shared MTP loading without changing checkpoint
+metadata and the original outer embedding/decoder-with-PLE/mixer/head/MTP order.
+Seven affected HOST controls pass, also with ASan/UBSan. This does not select
+the original weight-reader/GPU overlap or complete table startup.
+
 Remaining work includes the exact original cold weight/table loading and
 whole-table prefetch/pinning path, installed original tokenizer/LSE/XGrammar
 artifacts, broader actual hot-controller fault/order/cancellation controls,

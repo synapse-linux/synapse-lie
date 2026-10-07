@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Shared C17 Qwen weight catalogue and CUDA loading owner
 
+The additive `bind_load` catalogue entry now selects actual MTP presence while
+preserving copied checkpoint capability separately. The serial benchmark uses
+the shared whole `load_text` operation: embedding, decoder with attached PLE,
+final mixer, head and optional MTP. Existing groups, arena layouts and requested
+accounting stay compatible. Seven focused HOST controls pass, also with
+ASan/UBSan. Original reader/staging/GPU overlap and complete cold-table startup
+remain pending. [Current order and remaining scope](CUDA-SERIAL-LOADING.md).
+
 `lie_qwen_model_weights` owns the complete text-backbone catalogue: independent
 embedding/head, final HC mixer, both HCs and GDN/attention plus MoE for every
 decoder layer, and each configured PLE branch. Binding reads no tensor payload.

@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+## Loaded MTP and outer weight-loading ownership
+
+The catalogue retains checkpoint capability separately from effective loaded
+presence. Depth0 State/workspace geometry excludes MTP, while positive-depth AR
+keeps the primary MTP geometry for the independent no-draft twin contract.
+The caller's checkpoint is never rewritten by selection.
+
+Whole text loading holds the embedding in an unpublished global arena while
+decoder/attached PLE groups load. Mixer then head fill their existing offsets;
+only complete global success publishes group0. A failed later load keeps every
+partial arena/staging buffer alive through checked stream drain and close.
+Creator callbacks cannot acquire a consumer pin or retire the loading owner.
+Synthetic deferred-copy controls cover this storage ownership, not GPU model
+State or numerical parity. Complete cold-table ownership remains pending.
+
 ## Original table-page loading state
 
 Table-page locks are separate from neural attention KV State and prefix reuse.

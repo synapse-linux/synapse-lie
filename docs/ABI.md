@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+## Shared loaded-model and whole text-loading contracts
+
+`lie_qwen_model_weights_bind_load` adds explicit Boolean MTP loading selection.
+`config()` returns effective bound-module geometry; `checkpoint_config()` returns
+the unchanged copied checkpoint geometry. With loading disabled, unused draft
+selection is not inspected. Existing bind functions retain their default MTP
+behavior. Public config/group layouts and group IDs remain unchanged.
+
+`lie_cuda_qwen_weights_load_text` adds a creator-owned whole loading operation
+and optional copied ABI1 `lie_cuda_qwen_weight_load_control`. Its callback runs
+before each named outer component, can inspect snapshots, and cannot load,
+unload, pin or close the same store. Callback cancellation and execution failure
+poison the operation without retry; close retains concrete allocations through
+actual stream retirement. Complete budget refusal precedes reads/mutation.
+External table I/O submitted by a callback remains its owner's responsibility;
+this operation alone does not implement whole cold-table startup.
+
 ## Shared original table-page helpers
 
 `table_pages.h` adds generic mapped component ranges, exact page-read plans and

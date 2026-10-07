@@ -50,6 +50,27 @@ lie_status lie_cuda_qwen_weights_create_shared(const lie_qwen_model_weights *,co
  * Group 0 = embedding/head/mixer; 1..layers = decoder; layers+1.. = PLE ordinal;
  * a configured MTP module is the final additional group. Existing IDs persist. */
 lie_status lie_cuda_qwen_weights_load(lie_cuda_qwen_weights *,uint32_t group,lie_error *);
+typedef enum {
+    LIE_QW_LOAD_EMBEDDING,LIE_QW_LOAD_DECODER,LIE_QW_LOAD_PLE,
+    LIE_QW_LOAD_MIXER,LIE_QW_LOAD_HEAD,LIE_QW_LOAD_MTP
+} lie_cuda_qwen_weight_load_phase;
+typedef struct {
+    uint32_t abi_version,struct_bytes;
+    void *context;
+    lie_status (*before)(void *,lie_cuda_qwen_weight_load_phase,uint32_t ordinal,lie_error *);
+} lie_cuda_qwen_weight_load_control;
+/* Whole text-backbone loading order from original weights.load: embedding,
+ * each decoder and its attached PLE, final mixer, head and optional MTP.
+ * The embedding's global arena remains unpublished through later loading.
+ * Existing group IDs/arena byte layouts remain unchanged. Requires a fresh,
+ * unpinned store; admits the complete resident/staging envelope before reads.
+ * Optional creator callback supports startup cancellation/observability and
+ * submitting table page I/O immediately before a PLE load. It must not mutate,
+ * pin or close this store; independent I/O loans outlive their actual reads.
+ * This is blocking initialization, not inference. It still uses the bounded
+ * group reader/packing/upload path; original O_DIRECT/read-ahead and two-layer
+ * GPU overlap are separate remaining work, not implied by loading order. */
+lie_status lie_cuda_qwen_weights_load_text(lie_cuda_qwen_weights *,const lie_cuda_qwen_weight_load_control *,lie_error *);
 lie_status lie_cuda_qwen_weights_unload(lie_cuda_qwen_weights *,uint32_t group,lie_error *);
 lie_status lie_cuda_qwen_weights_snapshot(lie_cuda_qwen_weights *,lie_cuda_qwen_weight_state *,lie_error *);
 /* A pin prevents load/unload/close. Release only after every consuming GPU

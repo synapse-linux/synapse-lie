@@ -1,6 +1,37 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Shared MTP load selection and outer text-loading order — 2026-10-07
+
+`lie_qwen_model_weights_bind_load` owns explicit MTP selection without rewriting
+the checkpoint config. Depth0 omits MTP/draft bindings and unused selection;
+positive-depth AR still binds primary MTP. Runtime State/resource consumers use
+the effective loaded config; the original checkpoint config remains available.
+
+`lie_cuda_qwen_weights_load_text` now owns complete outer loading order in C17:
+embedding, each decoder with its attached PLE, final mixer, head and optional
+MTP. The serial bench selects this function. Global arena offsets and packed
+bytes stay compatible; embedding remains unpublished until mixer/head complete.
+Complete resident/staging admission precedes reads, and creator callbacks cannot
+reenter loading, pin or close the owner. Failure retains unpublished arenas and
+staging through checked retirement.
+
+Seven affected controls pass in ordinary Clang and Debug ASan/UBSan with unchanged
+leak/halt settings. Real synthetic-file pread traces verify outer order; deferred
+HOST copies verify 98 base and 159 MTP resident spans against the existing group
+loader. Thirty-nine stage cancellation/transfer/drain controls and failed-close
+retry retain all concrete owners. The initial grouped CTest exit8 is preserved:
+one older bench fixture assumed depth6 but left it zero. Setting the intended
+depth explicitly fixes that fixture; only its affected ordinary test is repeated.
+The sanitizer campaign passes all seven. No new build trees or remote GPU runs.
+
+This does not complete cold loading: mapped PLE prefetch/retirement and locking
+after State, original O_DIRECT/staging/read-ahead/two-layer GPU overlap and finer
+component read/pack ordering still need integration. Full SDK/model State/logit/
+token/grammar/failure parity and matched repeated performance remain required.
+[Source and acceptance scope](CUDA-SERIAL-LOADING.md);
+`evidence/text-loading-dev-r1` retains actual commands, failures and exits.
+
 ## Original table-page operations in the shared C core — 2026-10-07
 
 The actual serial client and 18 grouped HOST/ASan/UBSan controls are checkpointed
