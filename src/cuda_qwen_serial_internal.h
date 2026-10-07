@@ -10,6 +10,7 @@
 #include "cuda_qwen_serial_kept_internal.h"
 #include "cuda_qwen_serial_prefill_internal.h"
 #include "cuda_qwen_serial_cache_internal.h"
+#include "cuda_qwen_serial_sample_internal.h"
 struct lie_cuda_qwen_serial {
     lie_cuda_qwen_collective compute;
     lie_cuda_qwen_serial_options options;
@@ -40,6 +41,8 @@ struct lie_cuda_qwen_serial {
     uint32_t prefill_active,prefill_enter;
     lie_cuda_qwen_serial_cache *cache;
     uint32_t cache_active,cache_enter;
+    lie_cuda_qwen_serial_sample *sample;
+    uint32_t sample_active,sample_enter;
 };
 /* Capturable compute only; IDs/PLE/MTP staging remains outside the graph.
  * The original completion bridge is borrowed only at a missing-key warmup

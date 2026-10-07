@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+## Original serial first/main consumer projections — source WIP
+
+Status reports phase/rows/keep/emitted/first, HOST result loan, stage polling,
+round/first-token counts and owned family reservation bytes. Serial status adds
+consumer presence/activity. Failed SDK construction retains its full reserved
+ceiling; this is not actual allocation, residency or fit. Main result point
+precedes queued commit; round counts imply no generation-end completion/timing.
+No new prefill/decode/reactive speedup result. Uncompiled/unrun/unqualified.
+[Metric/lifetime boundaries](CUDA-SERIAL-SAMPLE.md).
+
 ## Current grammar collective/controller projections — source WIP
 
 Resource API reports owned/borrowed reply/compiler/tokenizer C bytes, private mask

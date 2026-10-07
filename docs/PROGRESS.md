@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original serial first/main consumers — source WIP, 2026-10-07
+
+Shared C17 source now selects actual prefill/cache and main forward, original
+sample_rows single ordering/positions, mask/direct raw capture, keep/EOS, commit
+and full grammar advance. First advance precedes final same-object remember.
+Actual consumer/family reservations, completion retirement and retained failure/
+close are explicit. No new queue/event/worker. All new serial source is uncompiled/
+unrun. Full draft/decode/last-absorb/timing, fallback, synthetic warm and client
+selection remain before ONE grouped campaign. No new GPU/performance result.
+[Scope and gates](CUDA-SERIAL-SAMPLE.md). Earlier checkpoint scopes follow.
+
 ## Original serial request prefix cache — source WIP, 2026-10-07
 
 Shared C17 source now selects longest strict physical-token prefix, removes

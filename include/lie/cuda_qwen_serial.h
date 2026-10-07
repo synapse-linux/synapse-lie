@@ -37,7 +37,7 @@ typedef struct {
 } lie_cuda_qwen_serial_output;
 typedef struct {
     lie_cuda_qwen_serial_phase phase;
-    uint32_t twin,children,rows,layer,position,output_borrowed,resource_borrowed,io_pending,closing,poll_required,kept,kept_active,prefill,prefill_active,cache,cache_active,cached_prefixes;
+    uint32_t twin,children,rows,layer,position,output_borrowed,resource_borrowed,io_pending,closing,poll_required,kept,kept_active,prefill,prefill_active,cache,cache_active,cached_prefixes,sample,sample_active;
     uint64_t generation,windows,commits,ple_reads,prefetches,stage_queries;
     uint64_t device_bytes,pinned_bytes,metadata_bytes;
     uint64_t family_device_bytes,family_pinned_bytes,family_metadata_bytes;

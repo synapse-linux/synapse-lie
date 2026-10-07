@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Current C17 source connects original serial first-token/main-round mask,
+sample_rows single ordering, direct raw capture, accepted-prefix commit and
+grammar advance. Whole draft/decode/fallback, synthetic warm and client remain.
+All new serial source is uncompiled/unrun; no new GPU/performance result.
+[Source and gates](docs/CUDA-SERIAL-SAMPLE.md). Earlier checkpoint scopes follow.
+
 Current unqualified C17 source connects original serial prefix lookup/branch
 invalidation, four-key replacement, template marker decisions and cache-backed
 prefill callbacks. The API preserves final-prefix reuse without markers;

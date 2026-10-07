@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+## Original serial first/main consumer ABI — source WIP
+
+`cuda_qwen_serial_sample.h` adds shared typed ABI1 options, exact first/main
+admission, progress, completed HOST result/release, status/abort/close. Serial
+status appends consumer presence/activity; primitive options/windows/tickets
+stay unchanged. Result point precedes queued main commit, not a generation-end
+fence. Borrowed reply/artifact and owned concrete profiles are explicit.
+Uncompiled/unrun/unqualified. [Contract](CUDA-SERIAL-SAMPLE.md).
+
 ## Original serial cache ABI — source WIP
 
 `cuda_qwen_serial_cache.h` adds typed ABI1 copied markers/prompt override,

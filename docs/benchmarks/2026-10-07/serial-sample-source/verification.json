@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "created_utc": "2026-10-07T16:22:12.081638+00:00",
+  "branch": "feature/dgx-spark",
+  "parent_checkpoint": "91e763f26f35c065d6e3525e7efef1c8ca4498d6",
+  "scope": "Actual shared C17 serial first-token/main forward, original single sampler/mask/direct raw capture/keep/commit/advance and final cache remember; source only",
+  "original_tensorfold_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "original_recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "original_license": "Apache-2.0 with retained MIT and third-party notices; see LICENSE, NOTICE, LICENSES",
+  "original_reference_sha256": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "NOTICE": "74b59811a5ebc3c28e7fc89f8f189854b6ca6d44392a98394950b24ba3c1b8e7",
+    "LICENSES/MIT.txt": "be6a9ee4462784a762b21790954b8e76c4dcacc9fb6da2a40d03a8a9bddec93e",
+    "src/tensorfold/families/qwen4_exp/cuda/state.py": "e37bdf97b2b04d2ad53242394a575bad4af3a4cc6ffd6d1e6189db0653d6868c",
+    "src/tensorfold/families/qwen4_exp/cuda/gdn.py": "7f4f7deed17e0d0e764828a543be29b140476714f0f85992507a8b2dfd31f0a6",
+    "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+    "src/tensorfold/families/qwen4_exp/cuda/decode.py": "9415e0a5a463245266dedc441f69720ec8aea0a784306db8cc268197835633f0",
+    "src/tensorfold/families/qwen4_exp/cuda/engine.py": "5d0f6d58c4f8e879d523f38352e392bcdb77266ba03d01b98a2c2370d05c065d",
+    "src/tensorfold/families/qwen4_exp/cuda/graphs.py": "dc8b583b55e8c9bbc21b0100c0a24c68747027551ce52dc60e2db69508be647f",
+    "src/tensorfold/families/qwen4_exp/cuda/mtp.py": "f30169ad2053e17d557bb84b40f11be240ec70a63ce6a2f2ec996380ec08abd7",
+    "src/tensorfold/cuda/markers.py": "6bacc2d9536a4339cd16d1066d54efb84d1c5eec41aa875283f3e8bc603e6f24",
+    "src/tensorfold/engine/prefill_plan.py": "28f917f14f9e33ffa4e88c4ec81267bde99cb1520633e9718f3a14d1d7625c1d",
+    "src/tensorfold/cuda/sampling.py": "3b1ca5ff6f034a97dc0166fdc525d81c928c96d2b09d18f04b7e58c4e8ffdd7b",
+    "src/tensorfold/cuda/logprobs.py": "bc1681e7c53a6a322cb3b12ff0c3a208b17456662d84a822279de49e84ee3d42",
+    "src/tensorfold/engine/probabilities.py": "5dd98df214ee4a477db38f7503d79b3eac153e2c1e0a356e513c56428741bb90"
+  },
+  "compiled": false,
+  "tests_run": false,
+  "sanitizers_run": false,
+  "sdk_initialized": false,
+  "gpu_run": false,
+  "model_payload_read": false,
+  "performance_qualified": false,
+  "original_sample_rows_single_all_main_windows_source_selected": true,
+  "original_first_token_and_final_remember_order_source_selected": true,
+  "original_serial_none_mask_after_forward_source_selected": true,
+  "original_speculative_chain_grammar_before_forward_source_selected": true,
+  "original_direct_capture_prefix_before_commit_source_selected": true,
+  "original_full_keep_grammar_overshoot_advance_source_selected": true,
+  "actual_existing_consumer_completion_retirement_source_present": true,
+  "partial_profile_reservation_and_reply_holds_source_present": true,
+  "complete_draft_decode_last_absorb_timing_selected": false,
+  "independent_no_draft_fallback_selected": false,
+  "original_synthetic_prompt_warm_selected": false,
+  "complete_request_graph_client_selected": false,
+  "new_queue_worker_completion_event": false,
+  "remaining": [
+    "Complete actual draft/decode/last-absorb/timing, lazy independent serial fallback, synthetic warm and real client/default selection",
+    "One grouped coherent build/focused actual-controller lifetime/fault/order/alias/cancel/partial-close controls, CTest/ASan/UBSan",
+    "Installed original SDK/tokenizer/LSE artifacts and Torch graph differences under fresh admission",
+    "Actual original-weight full State/logit/token/grammar/failure parity",
+    "Matched repeated original/native performance",
+    "Terminal Bench last"
+  ],
+  "source_read_and_patch_observations": [
+    {
+      "kind": "read_failure",
+      "command": "cat include/lie/cuda_qwen_logprobs.h include/lie/cuda_grammar_mask.h include/lie/grammar_request.h; rg --files src include/lie -g '*draft*' -g '*capture*'; head -n 110 src/cuda_qwen_collective_sample.c",
+      "missing": "include/lie/cuda_qwen_logprobs.h",
+      "combined_command_exit_code": 0,
+      "missing_header_read_qualified": false,
+      "recovery": "Correct cuda_logprob_capture.h located using rg --files and read successfully; no compilation attempted."
+    },
+    {
+      "kind": "read_failure",
+      "command": "cat /home/paperboy/workspace/AGENTS.md /home/paperboy/workspace/projects/AGENTS.md /home/paperboy/workspace/projects/synapse-linux/AGENTS.md AGENTS.md",
+      "missing": [
+        "/home/paperboy/workspace/AGENTS.md",
+        "/home/paperboy/workspace/projects/AGENTS.md"
+      ],
+      "exit_code": 1,
+      "recovery": "Applicable parent Synapse and repository policies were present and read; own worktree AGENTS was read separately successfully."
+    },
+    {
+      "kind": "patch_failure",
+      "message": "apply_patch verification failed: Failed to find expected lines in docs/METRICS.md: #",
+      "os_exit_code": null,
+      "source_mutated": false,
+      "recovery": "Read actual metrics title and reapplied complete patch successfully; no build/test failure."
+    },
+    {
+      "kind": "read_failure",
+      "command_tail": "head -n 16 docs/CUDA-SERIAL-SAMPLE.md",
+      "missing": "docs/CUDA-SERIAL-SAMPLE.md",
+      "exit_code": 1,
+      "reason": "Preceding atomic documentation patch had failed; subsequent successful patch created the file."
+    },
+    {
+      "kind": "source_review",
+      "finding": "Use local primitive ticket destination rather than protected consumer fields; publish ticket only after accepted forward. Check another State's active scratch before sampler construction/round admission.",
+      "compiled": false,
+      "tests_run": false
+    },
+    {
+      "kind": "disk_inventory",
+      "scope": "Own dgx-spark local build/evidence only; filesystem metadata and small existing receipts, no payload hashing",
+      "build_directories": 255,
+      "visible_process_references_to_build": 0,
+      "build_allocated_bytes": 5378244608,
+      "evidence_allocated_bytes": 72603799552,
+      "evidence_extension_class_bytes": {
+        "archives": 42739052544,
+        "text": 1877192704,
+        "other": 27986096128
+      },
+      "largest_sample_raw_binary": "evidence/native-gdn-multi-packets-collection-r1/verified-r1/raw/native-gdn-multi-qualification-r1/original-fixtures/case-032.bin",
+      "largest_sample_raw_binary_allocated_bytes": 878891008,
+      "deleted_files": 0,
+      "gpu_activity": false
+    }
+  ]
+}

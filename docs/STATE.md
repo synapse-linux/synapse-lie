@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+## Original serial first/main consumers — source WIP
+
+Actual consumers retain producer logits/guard through original sampler/mask/
+capture. Speculative pruning precedes forward; direct prefix capture precedes
+accepted commit and full grammar advance. First advance precedes final remember.
+Family admission blocks unrelated advancement; parent close refuses the consumer.
+HOST result and GPU producer loans are distinct. Draft residual ownership/final
+absorb and outer request remain. Uncompiled/unrun. [Scope](CUDA-SERIAL-SAMPLE.md).
+
 ## Original serial request prefix cache — source WIP
 
 Shared C17 source now owns four token-prefix keys, strict longest-prefix lookup,

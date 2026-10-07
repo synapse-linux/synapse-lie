@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Original serial first/main consumer source — 2026-10-07
+
+feature/dgx-spark advances local C17 consumer/source sealing only. No build/test/
+SDK/GPU/model payload/performance activity or own remote job/build/client/handle/
+lease/window/waiter/reservation/pending plan on .161/.157/.158/TB. Peer r65
+device-hidden build proposal receives informational no-conflict state, not global
+admission/qualification. No peer/DS4 import. Local disk inventory is read-only;
+no build/evidence deletion. Full source precedes one grouped campaign and fresh
+global coordination/original leases precede remote work. Terminal Bench last.
+[Scope](CUDA-SERIAL-SAMPLE.md).
+
 ## Original serial cache source — 2026-10-07
 
 feature/dgx-spark advances local C17 cache/marker/prefill source and prepares an

@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Current original serial first/main consumers — source WIP
+
+Source now preserves sample_rows single1 for every main window, None-mask after
+serial forward versus speculative pruning before forward, absolute positions,
+direct prefix capture before commit, full overshoot grammar advance and first
+advance before final remember. Complete draft/decode/final absorb/timing,
+fallback/startup and client remain. Uncompiled/unrun; no whole-engine1:1 or
+performance claim. [Scope](CUDA-SERIAL-SAMPLE.md). Earlier checkpoints follow.
+
 ## Current original serial cache/request prefill — source WIP
 
 Dedicated shared C17 source now preserves original longest strict prefix/ties,
