@@ -53,10 +53,22 @@ static lie_status active(lie_sequence *s, lie_error *e) {
         status = fail(e, LIE_CANCELLED, "GLM sequence cancelled");
     return status;
 }
-const char *lie_backend_name(void) { return "LIE-owned-GLM53-HIP"; }
+const char *lie_backend_name(void) {
+#if LIE_GLM53_QWEN_PROJECTIONS
+    return "LIE-owned-GLM53-HIP-QwenQ8_1-candidate";
+#else
+    return "LIE-owned-GLM53-HIP";
+#endif
+}
 const char *lie_backend_ownership(void) { return "C17 GLM graph/state/contracts; selected HIP operators"; }
 const char *lie_backend_dense_sampling(void) { return "owned-C17-greedy; GLM-template-Low"; }
-const char *lie_backend_source_pin(void) { return "GLM numerical provenance: antirez b1b4ea03645434423e5cb4f39818fdc075e49825"; }
+const char *lie_backend_source_pin(void) {
+#if LIE_GLM53_QWEN_PROJECTIONS
+    return "Qwen projections: Gufo f783fedb9bea2ec7de941f6da4e02f4a4596b29e + retained LIE; other GLM ports: antirez b1b4ea03645434423e5cb4f39818fdc075e49825";
+#else
+    return "GLM numerical provenance: antirez b1b4ea03645434423e5cb4f39818fdc075e49825";
+#endif
+}
 int lie_backend_is_synthetic(void) { return 0; }
 lie_status lie_backend_open(const char *path, const lie_model_options *o,
                             lie_model **out, lie_error *e) {

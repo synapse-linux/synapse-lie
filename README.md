@@ -29,9 +29,11 @@ sequential GLM baseline, not a gain over Qwen. Native graphs and full timings
 are linked in the benchmark documentation. The separate .155 ROCr-origin
 408-byte GPU LeakSanitizer failure remains preserved and unsuppressed.
 Selected Qwen IQ2_XXS/Q2_K/Q8_0 numerical kernels are now copied byte-for-byte
-and build through a private LIE launch wrapper. They are an explicit candidate,
-not yet dispatched by GLM or GPU/performance qualified. Their Q8_1 activation
-preparation needs separate GLM quality checks. See the [reuse map and specific
+and build through a private LIE launch wrapper. The explicit
+`LIE_GLM53_QWEN_PROJECTIONS=ON` graph composition uses
+shared prepared gate/up inputs. Its759 new synthetic GPU checks pass; original
+model quality and performance remain separate gates. Q8_1 activation
+preparation needs separate GLM quality checks. See the [graph integration](docs/GLM53-QWEN-PROJECTIONS.md), [reuse map and specific
 GLM operators](docs/GLM53-Q2-REUSE.md) and [source receipt](config/glm53-qwen-quant-port.json).
 
 Reference order is LIE/Qwen, then Gufo including its DeepSeek antirez port,

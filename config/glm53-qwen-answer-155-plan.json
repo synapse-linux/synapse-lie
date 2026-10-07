@@ -1,0 +1,71 @@
+{
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "host": "192.168.5.155",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "previous_registry_sha256": "8fe4523d74566db5b58f40029fa2495c0706ae3904ffe68c3c9f76681129bea6",
+  "run_id": "glm53-qwen-first-answer-r1",
+  "command": [
+    ".deps/glm53-qwen-group-on/synapse-lie-glm53",
+    "--model",
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+    "--prompt",
+    "What is 2 + 2? Reply in English.",
+    "--context",
+    "256",
+    "--max-new-tokens",
+    "96"
+  ],
+  "executable_sha256": "08ca28c1c4b1f19075df75f5fd5a84b5d5f6f2ea1efac9cb7f2d17dd6ffa9ba1",
+  "timeout_seconds": 1200,
+  "cpu_limit_celsius": 98,
+  "source": {
+    "cmake/glm53/CMakeLists.txt": "5bcce6fb626ef086d0d758e935bce323a4a02faa340b75fa4cff6fa0754da694",
+    "include/lie/gguf.h": "8b222cd09e0bae112cf77ea6b4d15430939452d22d21f4adb3384ada0b2b3aa1",
+    "include/lie/glm53.h": "edc824658bb5e47408295aed222127f7d772121534c68775287d78a9eb0bbd51",
+    "include/lie/glm53_roles.def": "cf040b1019298971ab6b72f4c67a42db734f7f14d900fdb0173b90af2c064c29",
+    "include/lie/glm53_session.h": "8ed4ab1e6fb81a5a23e03c59b11572f4c677662316b56833ec18cb45d98c4218",
+    "include/lie/glm53_tokenizer.h": "a9949b31730f5fee02ca584957bcb74120ad9bd69dc7b01a39a5de95280c9a46",
+    "src/gguf.c": "521bc18bdfbcacaff870a1d2f67d32d03887232ccff0f2a6f7c67ce98e53284a",
+    "src/models/glm53.c": "18c70e0ce5e9e11caa4020961702469da42a3b30fd0aea6c2cacf88b86eedf41",
+    "src/models/glm53/session.c": "92dc2d35b89f1679b5e911d2d985b4e8c26ea1a9f9e1cc50d6f3fad256700193",
+    "src/models/glm53/tokenizer.c": "38e24039aa6f7acc1780afd92313c13d2d494f9ccaf85ffbae7896192f5e4325",
+    "src/models/glm53/gpu.hip.cpp": "87049e13d064cc360416a481eaeece01ac32a6ac604adc012446739731bdb602",
+    "src/models/glm53/gpu_internal.h": "bdd2cbeef6dd911d7c82055acfdda668445c8c696e816ef9e9da925a343de58e",
+    "src/models/glm53/numeric.hip.inc": "c3f1f94ffedfec0d2c489b1a6239c41b999e90fa47fe59bc88fab8407797ed9d",
+    "src/models/glm53/dsa.hip.inc": "79bcad57e86161bf92cdee15c48ae2c70259f6880fafa4c3c40c1b8d3681cfed",
+    "src/models/glm53/iq2_grid.inc": "0088cbc603ab06b1537ad571317bb9425d03a0fc1b925ee587d824aa2397f75a",
+    "src/models/glm53/kda_kernel.hip.inc": "d969305bd80662f1c5fa78bca0df8e1de85c4602b9134d4f9ef2c95df5aa3844",
+    "tools/glm53_generate.c": "f071d45761f196830cf9464f4de554cbb71c513bd976ae2f51ccfffa472ebec0",
+    "tools/run-glm53-gpu-155.py": "a8db0756cf30a4c3d65f2a19a11865c160fb1cb090745c56a1cabb6b244dfd51",
+    "src/models/glm53/qwen_quant.hip.cpp": "6a130498a80e3a8a4bd36a447164f898534d8606e5031763e83b9bceb5b7f8dd",
+    "src/models/glm53/qwen_quant_internal.h": "e8cf1e3dfdcaa81a09d4cae82489cff0a7455c66d0da7c820a78fab02911d037",
+    "src/models/glm53/qwen_quant_wrapper.hip.inc": "14c8297f8b69fbf02ce6511cf6d5cc0703cac35d9d007a4a9a29bdf9f44c44af",
+    "config/glm53-qwen-quant-port.json": "7bd72c57001efeaf2ca634874ca2e61712de80b142448b0e1dca98afd450bf3e"
+  },
+  "models": {
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf": {
+      "st_dev": 2051,
+      "st_ino": 219741,
+      "st_size": 96505816384,
+      "st_mtime_ns": 1788618853720000000,
+      "st_ctime_ns": 1788618853720000000,
+      "st_atime_ns": 1791395604000000000
+    }
+  },
+  "original_weight_access": true,
+  "host_checks": [
+    "evidence/glm53-qwen-group-host-r4/on-build.json",
+    "evidence/glm53-qwen-group-host-r4/on-ctest.json",
+    "evidence/glm53-qwen-group-host-r3/ctest.json",
+    "evidence/glm53-qwen-group-functional-r1/command.json"
+  ],
+  "scope": "Explicit Qwen Q8_1 projections and shared prepared gate/up input in original GLM5.3-Flash all45 trunk graph. Same retained 24-token 2+2 functional prompt and max96, .155 USB, original GGUF no conversion. One answer/stop only, no broad quality/performance/HTTP/MTP/vision claim.",
+  "bench": false,
+  "environment": {},
+  "reference_policy": "config/glm53-reference-policy.json"
+}

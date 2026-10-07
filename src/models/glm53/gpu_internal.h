@@ -43,6 +43,19 @@ lie_status lie_glm53_gpu_qwen_matvec(lie_glm53_gpu *, lie_glm53_gpu_buffer *out,
     uint32_t type, uint32_t columns, uint32_t rows, uint32_t banks,
     uint32_t bank, const lie_glm53_gpu_buffer *x, uint32_t rows_per_wave,
     lie_error *);
+/* An explicit bounded group shares one prepared input. All descriptors and
+ * aliases are checked before any launch; one completion covers the group.
+ * No pointer-based activation cache survives this call. Original GGUF weight
+ * types may differ; input width/encoding must match. At most16 projections. */
+typedef struct lie_glm53_qwen_projection {
+    lie_glm53_gpu_buffer *out;
+    const lie_glm53_gpu_buffer *weights;
+    uint32_t type, rows, banks, bank, rows_per_wave;
+} lie_glm53_qwen_projection;
+lie_status lie_glm53_gpu_qwen_matvecs(lie_glm53_gpu *,
+    lie_glm53_gpu_buffer *scratch, const lie_glm53_gpu_buffer *x,
+    uint32_t columns, const lie_glm53_qwen_projection *, uint32_t count,
+    lie_error *);
 lie_status lie_glm53_gpu_embedding(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
     const lie_glm53_gpu_buffer *, uint32_t type, uint32_t width,
     uint32_t vocab, uint32_t token, lie_error *);

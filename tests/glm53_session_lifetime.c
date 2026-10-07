@@ -20,7 +20,7 @@ lie_status lie_glm53_gpu_close(lie_glm53_gpu **out,lie_error *e) {
     free(*out);*out=NULL;return LIE_OK;
 }
 static lie_status handle(lie_glm53_gpu *g,lie_glm53_gpu_buffer **out) {
-    *out=NULL;if(fail_after && ++allocations==fail_after)return LIE_RESOURCE_LIMIT;
+    *out=NULL;++allocations;if(fail_after && allocations==fail_after)return LIE_RESOURCE_LIMIT;
     lie_glm53_gpu_buffer *b=calloc(1,sizeof(*b));if(!b)return LIE_RESOURCE_LIMIT;
     b->next=g->buffers;g->buffers=b;*out=b;++live_handles;return LIE_OK;
 }
@@ -32,6 +32,8 @@ lie_status lie_glm53_gpu_view(lie_glm53_gpu *g,lie_glm53_gpu_buffer *base,size_t
 #define STUB(name,...) lie_status name(__VA_ARGS__) {++numeric_calls;return LIE_UNSUPPORTED;}
 STUB(lie_glm53_gpu_embedding,lie_glm53_gpu *g,lie_glm53_gpu_buffer *o,const lie_glm53_gpu_buffer *w,uint32_t type,uint32_t width,uint32_t vocab,uint32_t token,lie_error *e)
 STUB(lie_glm53_gpu_matvec,lie_glm53_gpu *g,lie_glm53_gpu_buffer *o,const lie_glm53_gpu_buffer *w,uint32_t type,uint32_t k,uint32_t m,uint32_t banks,uint32_t bank,const lie_glm53_gpu_buffer *x,int round,lie_error *e)
+STUB(lie_glm53_gpu_qwen_matvec,lie_glm53_gpu *g,lie_glm53_gpu_buffer *o,lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *w,uint32_t type,uint32_t k,uint32_t m,uint32_t banks,uint32_t bank,const lie_glm53_gpu_buffer *x,uint32_t rows,lie_error *e)
+STUB(lie_glm53_gpu_qwen_matvecs,lie_glm53_gpu *g,lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *x,uint32_t k,const lie_glm53_qwen_projection *p,uint32_t count,lie_error *e)
 STUB(lie_glm53_gpu_rms,lie_glm53_gpu *g,lie_glm53_gpu_buffer *o,const lie_glm53_gpu_buffer *x,const lie_glm53_gpu_buffer *w,uint32_t n,float eps,lie_error *e)
 STUB(lie_glm53_gpu_swiglu,lie_glm53_gpu *g,lie_glm53_gpu_buffer *o,const lie_glm53_gpu_buffer *x,const lie_glm53_gpu_buffer *y,uint32_t n,float limit,lie_error *e)
 STUB(lie_glm53_gpu_add,lie_glm53_gpu *g,lie_glm53_gpu_buffer *o,const lie_glm53_gpu_buffer *x,const lie_glm53_gpu_buffer *y,uint32_t n,float scale,lie_error *e)
@@ -64,7 +66,14 @@ int main(int argc,char **argv) {
     for(mode=1;mode<=2;++mode){CHECK(lie_glm53_session_open(m,256,&s,&e)!=LIE_OK && !s);CHECK(!live_handles);}
     mode=0;const unsigned failures[]={1,100,1200};
     for(unsigned i=0;i<3;++i){allocations=0;fail_after=failures[i];CHECK(lie_glm53_session_open(m,256,&s,&e)==LIE_RESOURCE_LIMIT && !s);CHECK(!live_handles);}
-    fail_after=0;CHECK(lie_glm53_session_open(m,256,&s,&e)==LIE_OK);CHECK(live_handles && !numeric_calls);
+    fail_after=0;allocations=0;CHECK(lie_glm53_session_open(m,256,&s,&e)==LIE_OK);CHECK(live_handles && !numeric_calls);
+    unsigned last_allocation=allocations;
+    CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !s && !live_handles);
+    for(unsigned last=last_allocation-1;last<=last_allocation;++last) {
+        allocations=0;fail_after=last;
+        CHECK(lie_glm53_session_open(m,256,&s,&e)==LIE_RESOURCE_LIMIT && !s && !live_handles && !numeric_calls);
+    }
+    fail_after=0;CHECK(lie_glm53_session_open(m,256,&s,&e)==LIE_OK);
     float output=-123;CHECK(lie_glm53_session_step(s,0,&output,1,&e)==LIE_BUFFER_SMALL && output==-123 && !numeric_calls);
     CHECK(lie_glm53_session_step(s,-1,&output,154880,&e)==LIE_INVALID && !numeric_calls);
     shared=s;pthread_t t;CHECK(!pthread_create(&t,NULL,wrong_thread,NULL));CHECK(!pthread_join(t,NULL));

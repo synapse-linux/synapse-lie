@@ -1,0 +1,349 @@
+{
+  "schema": "synapse-lie.glm53-qwen-group-qualification.v1",
+  "source": {
+    "cmake/glm53/CMakeLists.txt": "5bcce6fb626ef086d0d758e935bce323a4a02faa340b75fa4cff6fa0754da694",
+    "cmake/glm53/ExistingBench.cmake": "e19817d61f95060ae78d648ffb83bf2d97bbeed70aeb491babae819fa86cba8a",
+    "src/models/glm53/session.c": "92dc2d35b89f1679b5e911d2d985b4e8c26ea1a9f9e1cc50d6f3fad256700193",
+    "src/models/glm53/executor.c": "b6bd7fde2aed8947ddb0d2bd34f185b81881c3781cd3c5720702b0b7223dc0c7",
+    "src/models/glm53/gpu_internal.h": "bdd2cbeef6dd911d7c82055acfdda668445c8c696e816ef9e9da925a343de58e",
+    "src/models/glm53/qwen_quant_wrapper.hip.inc": "14c8297f8b69fbf02ce6511cf6d5cc0703cac35d9d007a4a9a29bdf9f44c44af",
+    "tests/glm53_numeric_gpu.c": "ad1f29d0f1965da9e3747f2afeae0064b24fe4b8ab9eadcddd7353c709d02ae7",
+    "tests/glm53_session_lifetime.c": "7eb5d0a39c8dcbb4ddc4e9cd974cc8fdb718123d929cb3f2e0059277df56fd34",
+    "tools/glm53_generate.c": "f071d45761f196830cf9464f4de554cbb71c513bd976ae2f51ccfffa472ebec0"
+  },
+  "candidate_option": "LIE_GLM53_QWEN_PROJECTIONS",
+  "default": false,
+  "shared_input_group_limit": 16,
+  "scratch_bytes": 18436,
+  "imported_numerical_bodies_unchanged": true,
+  "gpu_operator_run": true,
+  "gpu_operator_checks": 759,
+  "max_abs_error": 5.401670932769775e-07,
+  "grouped_separate_byte_exact": true,
+  "one_four_row_byte_exact": true,
+  "original_weight_run": false,
+  "model_quality_qualified": false,
+  "performance_qualified": false,
+  "phases": {
+    "evidence/glm53-qwen-group-host-r1/build.json": {
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-qwen-quant-candidate",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "seconds": 1.6700253169983625,
+      "at": "2026-10-07T23:12:43.857775+00:00",
+      "gpu_access": false
+    },
+    "evidence/glm53-qwen-group-host-r2/on-build.json": {
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-qwen-group-on",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "seconds": 4.028260814957321,
+      "at": "2026-10-07T23:15:21.189881+00:00",
+      "gpu_access": false
+    },
+    "evidence/glm53-qwen-group-host-r2/on-configure.json": {
+      "command": [
+        "cmake",
+        "-S",
+        "cmake/glm53",
+        "-B",
+        ".deps/glm53-qwen-group-on",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DLIE_GLM53_HIP=ON",
+        "-DLIE_GLM53_BENCH=ON",
+        "-DLIE_GLM53_QWEN_PROJECTIONS=ON",
+        "-DCMAKE_C_COMPILER=/opt/rocm/llvm/bin/clang",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DBUILD_TESTING=ON"
+      ],
+      "exit_code": 0,
+      "seconds": 1.2838875576853752,
+      "at": "2026-10-07T23:15:17.161455+00:00",
+      "gpu_access": false
+    },
+    "evidence/glm53-qwen-group-host-r2/on-ctest.json": {
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-qwen-group-on",
+        "-R",
+        "^glm53_",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "seconds": 0.6135938484221697,
+      "at": "2026-10-07T23:15:21.803593+00:00",
+      "gpu_access": false
+    },
+    "evidence/glm53-qwen-group-host-r2/sanitized-build.json": {
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-qwen-quant-host-sanitized",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "seconds": 0.22800047881901264,
+      "at": "2026-10-07T23:15:22.126551+00:00",
+      "gpu_access": false
+    },
+    "evidence/glm53-qwen-group-host-r2/sanitized-configure.json": {
+      "command": [
+        "cmake",
+        "-S",
+        "cmake/glm53",
+        "-B",
+        ".deps/glm53-qwen-quant-host-sanitized",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_SANITIZERS=ON",
+        "-DLIE_GLM53_QWEN_PROJECTIONS=ON",
+        "-DBUILD_TESTING=ON"
+      ],
+      "exit_code": 0,
+      "seconds": 0.09466599579900503,
+      "at": "2026-10-07T23:15:21.898402+00:00",
+      "gpu_access": false
+    },
+    "evidence/glm53-qwen-group-host-r3/ctest.json": {
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-qwen-quant-host-sanitized",
+        "-R",
+        "^glm53_",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "seconds": 1.753243999555707,
+      "at": "2026-10-07T23:16:14.554045+00:00",
+      "gpu_access": false,
+      "leak_detection": true,
+      "suppression": false
+    },
+    "evidence/glm53-qwen-group-host-r4/off-build.json": {
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-qwen-quant-candidate",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "seconds": 1.0886051021516323,
+      "at": "2026-10-07T23:17:49.531568+00:00",
+      "gpu_access": false
+    },
+    "evidence/glm53-qwen-group-host-r4/off-ctest.json": {
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-qwen-quant-candidate",
+        "-R",
+        "^glm53_",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "seconds": 0.6148754209280014,
+      "at": "2026-10-07T23:17:50.146549+00:00",
+      "gpu_access": false
+    },
+    "evidence/glm53-qwen-group-host-r4/on-build.json": {
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-qwen-group-on",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "seconds": 0.364317593164742,
+      "at": "2026-10-07T23:17:47.844205+00:00",
+      "gpu_access": false
+    },
+    "evidence/glm53-qwen-group-host-r4/on-ctest.json": {
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-qwen-group-on",
+        "-R",
+        "^glm53_",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "seconds": 0.5984804760664701,
+      "at": "2026-10-07T23:17:48.442814+00:00",
+      "gpu_access": false
+    },
+    "evidence/glm53-qwen-group-host-r4/sanitized-build.json": {
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-qwen-quant-host-sanitized",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "seconds": 0.17061261739581823,
+      "at": "2026-10-07T23:17:50.317274+00:00",
+      "gpu_access": false
+    },
+    "evidence/glm53-qwen-group-host-r5/off-build.json": {
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-qwen-quant-candidate",
+        "--target",
+        "test_glm53_session_lifetime",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "seconds": 0.13085243292152882,
+      "at": "2026-10-07T23:19:13.896018+00:00",
+      "gpu_access": false
+    },
+    "evidence/glm53-qwen-group-host-r5/off-ctest.json": {
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-qwen-quant-candidate",
+        "-R",
+        "^glm53_session_lifetime$",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "seconds": 0.13157633692026138,
+      "at": "2026-10-07T23:19:14.027701+00:00",
+      "gpu_access": false
+    },
+    "evidence/glm53-qwen-group-host-r5/on-build.json": {
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-qwen-group-on",
+        "--target",
+        "test_glm53_session_lifetime",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "seconds": 0.11888529919087887,
+      "at": "2026-10-07T23:19:13.637560+00:00",
+      "gpu_access": false
+    },
+    "evidence/glm53-qwen-group-host-r5/on-ctest.json": {
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-qwen-group-on",
+        "-R",
+        "^glm53_session_lifetime$",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "seconds": 0.12736117374151945,
+      "at": "2026-10-07T23:19:13.765048+00:00",
+      "gpu_access": false
+    },
+    "evidence/glm53-qwen-group-host-r5/sanitized-build.json": {
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-qwen-quant-host-sanitized",
+        "--target",
+        "test_glm53_session_lifetime",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "seconds": 0.1173082822933793,
+      "at": "2026-10-07T23:19:14.145133+00:00",
+      "gpu_access": false
+    },
+    "evidence/glm53-qwen-group-host-r6/ctest.json": {
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-qwen-quant-host-sanitized",
+        "-R",
+        "^glm53_session_lifetime$",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "seconds": 0.151007242500782,
+      "at": "2026-10-07T23:19:53.351550+00:00",
+      "gpu_access": false,
+      "leak_detection": true,
+      "suppression": false
+    }
+  },
+  "artifacts": {
+    "evidence/glm53-qwen-group-host-r1/build.stdout": "ac530b71682139e43ee2da23c159ced462a0ad7eb7849232f7bf0c554a47ae6a",
+    "evidence/glm53-qwen-group-host-r1/build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-group-host-r1/build.json": "e60198a0ae77cf64189ce19983992e17a487618ab088047d456e3f0ddeca627f",
+    "evidence/glm53-qwen-group-host-r2/on-configure.stdout": "a3cdf8254d268a64187df69b53063cfde7f0dd39a8619a770abd3c1987d96f55",
+    "evidence/glm53-qwen-group-host-r2/on-configure.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-group-host-r2/on-configure.json": "954ef0fd455b962e56829f29429ac78db83207449b4a77c7e3ea8c15f66d5d10",
+    "evidence/glm53-qwen-group-host-r2/on-build.stdout": "e4bfc49583753d3573400969ac8045fb6c7cb0964db40c67190c48909cac8172",
+    "evidence/glm53-qwen-group-host-r2/on-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-group-host-r2/on-build.json": "09919ffd424d40369016fd214f5234b835dfcee32fc29f79d63a03d1cfe22a3c",
+    "evidence/glm53-qwen-group-host-r2/on-ctest.stdout": "5c3c5da854fc938cbcec0fdf0a355a5a307224cbcb3fca78d5d50f1f6a355da5",
+    "evidence/glm53-qwen-group-host-r2/on-ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-group-host-r2/on-ctest.json": "2ffa6e5daf51e996eb92e037db67d48ebb4b3f584540d9f44d66e2e740edd55e",
+    "evidence/glm53-qwen-group-host-r2/sanitized-configure.stdout": "0df4e877bc2a48734079127b800d9c0ac85f32c703cab63ea6a6649c408c68c5",
+    "evidence/glm53-qwen-group-host-r2/sanitized-configure.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-group-host-r2/sanitized-configure.json": "6c30750c763e86f594b13cd4a463f674c135e324bb0bd18d7a8d2849835117b2",
+    "evidence/glm53-qwen-group-host-r2/sanitized-build.stdout": "dbb6ad1d4fde6e0ce75ef3314b13e3838051dd1d44f3262b6f4d7e3692ac6162",
+    "evidence/glm53-qwen-group-host-r2/sanitized-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-group-host-r2/sanitized-build.json": "cf8fbea01b80d6868dcafe41f565936cd608985492ce454d7f1b9505d1368d48",
+    "evidence/glm53-qwen-group-host-r3/ctest.stdout": "f1fd5c5aa8810fd7bdf8e682107859e6c404ce1476a19023280b0af8d2ef8ca2",
+    "evidence/glm53-qwen-group-host-r3/ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-group-host-r3/ctest.json": "8a83fd510e758af3bc2cf5e1501355d9ce3e92c96aa785f7b5e6011ef3250ece",
+    "evidence/glm53-qwen-group-host-r4/on-build.stdout": "8b9256524a8374f21720802efa1a43fa2db8ae2741454fc6c32cc65e9b3423cd",
+    "evidence/glm53-qwen-group-host-r4/on-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-group-host-r4/on-build.json": "dc44f1b0ea79b0fd41e4df620461f0d1088828ebabb9746a286b86bc4d4e4446",
+    "evidence/glm53-qwen-group-host-r4/on-ctest.stdout": "1080b2a7cb8d88c2e853a3ecfa1a0c05c02ebc921188509ef523ed160579a6bc",
+    "evidence/glm53-qwen-group-host-r4/on-ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-group-host-r4/on-ctest.json": "6b544af31b1945b900002703b60e25bfe793a439e321ece34f16a8c747ebda8a",
+    "evidence/glm53-qwen-group-host-r4/off-build.stdout": "24cc2aa6e7b3939ec4196d4c7c8d727c1379525caff829f97becf3cab3516e37",
+    "evidence/glm53-qwen-group-host-r4/off-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-group-host-r4/off-build.json": "607397a65f205ea6d30e2689f3c794ee2570a935ff61bfe9ffe7d58e9c90ee4d",
+    "evidence/glm53-qwen-group-host-r4/off-ctest.stdout": "0a7c5bef86f0ee1221a689b8dfbe2fb8f820ef6ece2a5287575dfb6b356ed8a7",
+    "evidence/glm53-qwen-group-host-r4/off-ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-group-host-r4/off-ctest.json": "22d4996d17f04c673d03e7d7d29da643b4e854d0dc78fc4ed2f5d6dece43595e",
+    "evidence/glm53-qwen-group-host-r4/sanitized-build.stdout": "dd9e08a921d3222560a29c07ed7e9a3360d74085b01f82114f126ba2612b1ec0",
+    "evidence/glm53-qwen-group-host-r4/sanitized-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-group-host-r4/sanitized-build.json": "63ce6761a318a6c392ebdd8560e9536b0baa8ad0edfdae5e67e8d2d5c6fcf056",
+    "evidence/glm53-qwen-group-host-r5/on-build.stdout": "af546ea7ec4de33693c9ef9f1c61bc33a3c7eb92b9831ee9823c87edd6ad140d",
+    "evidence/glm53-qwen-group-host-r5/on-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-group-host-r5/on-build.json": "7d1685e210d4bdef9f1779b1ae264477906b7b4dca73c1a0733f3013ce13c650",
+    "evidence/glm53-qwen-group-host-r5/on-ctest.stdout": "5041fdf232b81ff0e950615fb9da2d72e8658446e7f60f428064a10108435996",
+    "evidence/glm53-qwen-group-host-r5/on-ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-group-host-r5/on-ctest.json": "f9bd6ac62bfffe13b0fde591686b1b441fff734aecbe7267a518c19f75f50586",
+    "evidence/glm53-qwen-group-host-r5/off-build.stdout": "af546ea7ec4de33693c9ef9f1c61bc33a3c7eb92b9831ee9823c87edd6ad140d",
+    "evidence/glm53-qwen-group-host-r5/off-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-group-host-r5/off-build.json": "9810f566bf531502c65c9dcfe194194818f5641926c51bc8a5dc34f39b5c433d",
+    "evidence/glm53-qwen-group-host-r5/off-ctest.stdout": "b2a2d9f3b26eb307e4264da4e1e79fe7828509cda526d2f9b10418faa3431819",
+    "evidence/glm53-qwen-group-host-r5/off-ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-group-host-r5/off-ctest.json": "44f65fe1a88dbccaa0b6175a2fed09b1c4e14b1edf49b9a0d8590dd9f97d17eb",
+    "evidence/glm53-qwen-group-host-r5/sanitized-build.stdout": "af546ea7ec4de33693c9ef9f1c61bc33a3c7eb92b9831ee9823c87edd6ad140d",
+    "evidence/glm53-qwen-group-host-r5/sanitized-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-group-host-r5/sanitized-build.json": "ea4006c8da7d1da7cbe9ee89480b8ea16842546a5d70353ee40c4a5dc688f2ea",
+    "evidence/glm53-qwen-group-host-r6/ctest.stdout": "811b6c3f554a1d544e28981ff4048cbb54f31ae78cf23ee26a7f7a3c46c863df",
+    "evidence/glm53-qwen-group-host-r6/ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-group-host-r6/ctest.json": "30890b76ecbd9c59e535d25b86cb0d52fa190b850b45d8032ba116f601e7b13e",
+    "evidence/glm53-qwen-group-functional-r1/preflight.json": "a3c235fc26ab67e67f41a87c00e108c3b500ee38699c8c24182f76f35a5b3d4d",
+    "evidence/glm53-qwen-group-functional-r1/admission.json": "1480c2bb906d80e216cb26a769c172ea03f18c1f724abfd13d8868f197223cfb",
+    "evidence/glm53-qwen-group-functional-r1/command.stdout": "ac26232a1234d9d689cc00b2964453fc2378faaeb09c7df1f350f1e9ef44eefc",
+    "evidence/glm53-qwen-group-functional-r1/command.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-group-functional-r1/child.json": "6c9d34cae2cce0637dc21408666e023c41c0901c8dbfb16daf23f3a965661bce",
+    "evidence/glm53-qwen-group-functional-r1/command.json": "910bd4f889514bcd0d8c6572e83f391670add76a16ff1d5541a4304e40b4cedf",
+    "evidence/glm53-qwen-group-functional-r1/postflight.json": "b6a373249e1c10aff04cc96f6a336cd2cedc50fe826158a8396b7a791f5a4d72",
+    "evidence/glm53-qwen-group-functional-r1/collection.json": "ecc4e7e3c8f4f1283a25b6ae5e397165d85060e97311848998a77415405ce94b",
+    "evidence/glm53-qwen-group-functional-r1/release.json": "fe3432e425ac7330ce91ef2b7086b0cd9de008b67c09c550aa396d076a7ed7a6",
+    "evidence/glm53-qwen-group-functional-r1/strong-closure.json": "0efddfe3e64450473ce7983e6494a65dc365e865a6a718912f48f6d465052cb2"
+  }
+}

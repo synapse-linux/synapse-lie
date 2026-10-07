@@ -7,6 +7,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifndef LIE_GLM53_QWEN_PROJECTIONS
+#define LIE_GLM53_QWEN_PROJECTIONS 0
+#endif
 
 typedef lie_glm53_gpu_buffer buffer;
 struct lie_glm53_session {
@@ -21,6 +24,7 @@ struct lie_glm53_session {
     buffer *q_rank,*q_rank_norm,*dsa_q,*kv,*kv_norm,*q_low,*attended,*heads;
     buffer *index_raw,*index_gate,*index_q,*index_weights,*scores,*selected;
     buffer *ff_gate,*ff_up,*ff_mid,*ff_shared,*ff_expert,*route_logits,*route_ids,*route_weights,*logits;
+    buffer *qwen_scratch;
     uint32_t context,position;
     pthread_t owner;
     atomic_bool cancelled;
@@ -77,6 +81,7 @@ lie_status lie_glm53_session_open(const lie_glm53_model *model,uint32_t context,
     ALLOC(scores,(uint64_t)(context/4?context/4:1)*4);ALLOC(selected,2051*4);
     ALLOC(ff_gate,12288*4);ALLOC(ff_up,12288*4);ALLOC(ff_mid,12288*4);ALLOC(ff_shared,4096*4);ALLOC(ff_expert,4096*4);
     ALLOC(route_logits,288*4);ALLOC(route_ids,8*4);ALLOC(route_weights,8*4);ALLOC(logits,154880*4);
+    if(LIE_GLM53_QWEN_PROJECTIONS)ALLOC(qwen_scratch,16384/32*36+4);
 #undef ALLOC
     if(status==LIE_OK)status=lie_gguf_payload_check_identity(s->payload,e);
     if(status!=LIE_OK) {lie_glm53_session_close(&s,NULL);return status;}
@@ -86,7 +91,31 @@ static lie_status matrix(lie_glm53_session *s,unsigned layer,lie_glm53_role role
     const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,role);
     if(!t || t->rank<2 || t->rank>3)return fail(e,LIE_BACKEND_FAILED,"Missing GLM matrix binding");
     const buffer *w=layer==LIE_GLM53_GLOBAL_LAYER?s->global[role]:s->weights[layer][role];
+#if LIE_GLM53_QWEN_PROJECTIONS
+    if((t->type==8 || t->type==10 || t->type==16) && !(t->ne[0]%256))
+        return lie_glm53_gpu_qwen_matvec(s->gpu,out,s->qwen_scratch,w,t->type,
+            (uint32_t)t->ne[0],(uint32_t)t->ne[1],t->rank==3?(uint32_t)t->ne[2]:1,
+            bank,x,1,e);
+#endif
     return lie_glm53_gpu_matvec(s->gpu,out,w,t->type,(uint32_t)t->ne[0],(uint32_t)t->ne[1],t->rank==3?(uint32_t)t->ne[2]:1,bank,x,0,e);
+}
+static lie_status matrix_pair(lie_glm53_session *s,unsigned layer,
+    lie_glm53_role a,lie_glm53_role b,buffer *out_a,buffer *out_b,
+    const buffer *x,unsigned bank,lie_error *e) {
+#if LIE_GLM53_QWEN_PROJECTIONS
+    const lie_gguf_tensor *ta=lie_glm53_weight(s->model,layer,a),*tb=lie_glm53_weight(s->model,layer,b);
+    if(!ta || !tb || ta->rank<2 || ta->rank>3 || tb->rank<2 || tb->rank>3)
+        return fail(e,LIE_BACKEND_FAILED,"Missing GLM paired matrix binding");
+    if((ta->type==8 || ta->type==10 || ta->type==16) &&
+       (tb->type==8 || tb->type==10 || tb->type==16) && ta->ne[0]==tb->ne[0] && !(ta->ne[0]%256)) {
+        const lie_glm53_qwen_projection p[2]={
+            {out_a,s->weights[layer][a],ta->type,(uint32_t)ta->ne[1],ta->rank==3?(uint32_t)ta->ne[2]:1,bank,1},
+            {out_b,s->weights[layer][b],tb->type,(uint32_t)tb->ne[1],tb->rank==3?(uint32_t)tb->ne[2]:1,bank,1}};
+        return lie_glm53_gpu_qwen_matvecs(s->gpu,s->qwen_scratch,x,(uint32_t)ta->ne[0],p,2,e);
+    }
+#endif
+    lie_status status=matrix(s,layer,a,out_a,x,bank,e);
+    return status==LIE_OK?matrix(s,layer,b,out_b,x,bank,e):status;
 }
 #define DO(call) do {lie_status result=(call);if(result!=LIE_OK)return result;} while(0)
 static lie_status hc_pre(lie_glm53_session *s,unsigned layer,buffer *residual,int ffn,lie_error *e) {
@@ -124,11 +153,11 @@ static lie_status dsa(lie_glm53_session *s,unsigned layer,lie_error *e) {
 }
 static lie_status feed_forward(lie_glm53_session *s,unsigned layer,lie_error *e) {
     if(layer<3) {
-        DO(matrix(s,layer,LIE_GLM53_FFN_GATE,s->ff_gate,s->norm,0,e));DO(matrix(s,layer,LIE_GLM53_FFN_UP,s->ff_up,s->norm,0,e));
+        DO(matrix_pair(s,layer,LIE_GLM53_FFN_GATE,LIE_GLM53_FFN_UP,s->ff_gate,s->ff_up,s->norm,0,e));
         DO(lie_glm53_gpu_swiglu(s->gpu,s->ff_mid,s->ff_gate,s->ff_up,12288,10,e));
         return matrix(s,layer,LIE_GLM53_FFN_DOWN,s->ffn,s->ff_mid,0,e);
     }
-    DO(matrix(s,layer,LIE_GLM53_FFN_GATE_SHEXP,s->ff_gate,s->norm,0,e));DO(matrix(s,layer,LIE_GLM53_FFN_UP_SHEXP,s->ff_up,s->norm,0,e));
+    DO(matrix_pair(s,layer,LIE_GLM53_FFN_GATE_SHEXP,LIE_GLM53_FFN_UP_SHEXP,s->ff_gate,s->ff_up,s->norm,0,e));
     DO(lie_glm53_gpu_swiglu(s->gpu,s->ff_mid,s->ff_gate,s->ff_up,2048,10,e));DO(matrix(s,layer,LIE_GLM53_FFN_DOWN_SHEXP,s->ff_shared,s->ff_mid,0,e));
     DO(matrix(s,layer,LIE_GLM53_FFN_GATE_INP,s->route_logits,s->norm,0,e));
     DO(lie_glm53_gpu_route(s->gpu,s->route_ids,s->route_weights,s->route_logits,s->weights[layer][LIE_GLM53_EXP_PROBS_B_BIAS],e));
@@ -136,7 +165,7 @@ static lie_status feed_forward(lie_glm53_session *s,unsigned layer,lie_error *e)
     DO(lie_glm53_gpu_read(s->gpu,s->route_ids,ids,sizeof(ids),e));DO(lie_glm53_gpu_read(s->gpu,s->route_weights,weights,sizeof(weights),e));
     for(unsigned slot=0;slot<8;++slot) {
         if(ids[slot]<0 || ids[slot]>=288 || !isfinite(weights[slot]))return fail(e,LIE_BACKEND_FAILED,"Invalid GLM expert selection");
-        DO(matrix(s,layer,LIE_GLM53_FFN_GATE_EXPS,s->ff_gate,s->norm,(unsigned)ids[slot],e));DO(matrix(s,layer,LIE_GLM53_FFN_UP_EXPS,s->ff_up,s->norm,(unsigned)ids[slot],e));
+        DO(matrix_pair(s,layer,LIE_GLM53_FFN_GATE_EXPS,LIE_GLM53_FFN_UP_EXPS,s->ff_gate,s->ff_up,s->norm,(unsigned)ids[slot],e));
         DO(lie_glm53_gpu_swiglu(s->gpu,s->ff_mid,s->ff_gate,s->ff_up,2048,10,e));DO(matrix(s,layer,LIE_GLM53_FFN_DOWN_EXPS,s->ff_expert,s->ff_mid,(unsigned)ids[slot],e));
         DO(lie_glm53_gpu_add(s->gpu,s->ffn,slot?s->ffn:s->zero,s->ff_expert,4096,weights[slot],e));
     }

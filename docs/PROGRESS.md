@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Shared Qwen projection input reaches the owned Flash graph — 2026-10-08.
+The explicit `LIE_GLM53_QWEN_PROJECTIONS=ON` build now selects copied
+IQ2_XXS/Q2_K/Q8_0 projections in the C17 executor. Dense/shared/routed gate/up
+pairs reuse one prepared input and complete once; one18436-byte scratch
+allocation belongs to the session. The bounded group rejects all descriptor
+and cross-buffer alias errors before launch. Q4/BF16/F32 and128-wide KDA
+projections keep their existing path. Candidate metadata is distinct in the
+existing benchmark; no new benchmark/workload is introduced. Release ON/OFF
+host CTest5/5 and native ASan/UBSan/LSan5/5 pass, followed by focused
+late-allocation cleanup checks. New-only .155 synthetic GPU qualification
+passes759 checks, max independent absolute error5.40167e-7, one/four-row and
+grouped/separate outputs byte-exact. Releasefe3432e4 and strong23:16:09UTC
+verify artifacts, retired identities/groups, empty KFD and original lease free.
+Original-model quality and .157 token throughput are not inferred from these
+operator checks; the default composition is unchanged.
+[Graph slice and evidence](GLM53-QWEN-PROJECTIONS.md),
+[qualification](../config/glm53-qwen-group-qualification.json).
+
 Owner fixes the reference order and exclusive target — 2026-10-08. New kernel
 selection must follow LIE/Qwen, then independently fetched Gufo including its
 antirez DeepSeek port, then kyuz0/ds4 `main-gfx1151` specifically for

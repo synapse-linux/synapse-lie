@@ -113,16 +113,47 @@ static void qwen_projection(lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer
             close_value(control[r],expected,"Qwen quantized-activation projection");
         }
     }
+    lie_glm53_gpu_buffer *outputs[3];lie_glm53_qwen_projection group[3];
+    CHECK(banks==3);
+    for(unsigned bank=0;bank<banks;++bank) {
+        outputs[bank]=alloc(m*4,NULL);
+        group[bank]=(lie_glm53_qwen_projection){outputs[bank],w,type,m,banks,bank,bank%2?4:1};
+    }
+    CHECK(lie_glm53_gpu_qwen_matvecs(gpu,scratch,x,k,group,banks,&error)==LIE_OK);
+    for(unsigned bank=0;bank<banks;++bank) {
+        CHECK(lie_glm53_gpu_qwen_matvec(gpu,out,scratch,w,type,k,m,banks,bank,x,1,&error)==LIE_OK);
+        CHECK(lie_glm53_gpu_read(gpu,out,control,m*4,&error)==LIE_OK);
+        CHECK(lie_glm53_gpu_read(gpu,outputs[bank],candidate,m*4,&error)==LIE_OK);
+        CHECK(memcmp(control,candidate,m*4)==0);
+    }
+    /* Late invalid descriptors must reject before packing or any output write. */
+    CHECK(lie_glm53_gpu_read(gpu,outputs[0],control,m*4,&error)==LIE_OK);
+    group[2].bank=banks;
+    CHECK(lie_glm53_gpu_qwen_matvecs(gpu,scratch,x,k,group,banks,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_read(gpu,outputs[0],candidate,m*4,&error)==LIE_OK);
+    CHECK(memcmp(control,candidate,m*4)==0);group[2].bank=2;
+    group[2].out=outputs[0];
+    CHECK(lie_glm53_gpu_qwen_matvecs(gpu,scratch,x,k,group,banks,&error)==LIE_INVALID);
+    group[2].out=outputs[2];group[2].weights=outputs[0];group[2].rows=1;group[2].banks=1;group[2].bank=0;
+    /* A mutable weight view into a larger output tests cross-operation aliasing. */
+    lie_glm53_gpu_buffer *large=alloc(row*m*banks+4096,NULL),*weight_view=NULL;
+    CHECK(lie_glm53_gpu_view(gpu,large,0,row*m*banks,&weight_view,&error)==LIE_OK);
+    group[0].out=large;group[2]=(lie_glm53_qwen_projection){outputs[2],weight_view,type,m,banks,2,1};
+    CHECK(lie_glm53_gpu_qwen_matvecs(gpu,scratch,x,k,group,banks,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_qwen_matvecs(gpu,scratch,x,k,NULL,1,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_qwen_matvecs(gpu,scratch,x,k,group,0,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_qwen_matvecs(gpu,scratch,x,k,group,17,&error)==LIE_INVALID);
     CHECK(lie_glm53_gpu_qwen_matvec(gpu,out,scratch,w,type,k,m,banks,banks,x,4,&error)==LIE_INVALID);
     CHECK(lie_glm53_gpu_qwen_matvec(gpu,out,out,w,type,k,m,banks,0,x,4,&error)==LIE_INVALID);
     CHECK(lie_glm53_gpu_qwen_matvec(gpu,out,scratch,w,type,k,m,banks,0,x,2,&error)==LIE_INVALID);
     CHECK(lie_glm53_gpu_qwen_matvec(gpu,out,scratch,w,30,k,m,banks,0,x,1,&error)==LIE_UNSUPPORTED);
     free(control);free(candidate);free(prepared);
 }
-static void projections(void) {
+static void projections(int qwen_only) {
     const unsigned types[]={0,30,8,10,12,16};
     for(unsigned t=0;t<6;++t) for(unsigned geometry=0;geometry<2;++geometry) {
         unsigned type=types[t],k=geometry?4096:256,m=geometry?37:9,banks=3;
+        if(qwen_only && type!=8 && type!=10 && type!=16)continue;
         size_t row=stride(type,k),bytes=row*m*banks;
         unsigned char *w=calloc(bytes,1); float *x=malloc(k*4),*actual=malloc(m*4);
         CHECK(w && x && actual);
@@ -142,7 +173,7 @@ static void projections(void) {
             if(type==10 || type==12) { p[scale+2]=0; p[scale+3]=0x18; }
         }
         lie_glm53_gpu_buffer *dw=alloc(bytes,w),*dx=alloc(k*4,x),*out=alloc(m*4,NULL);
-        for(unsigned bank=0;bank<banks;++bank) for(unsigned mode=0;mode<(type==30?2u:1u);++mode) {
+        for(unsigned bank=0;!qwen_only && bank<banks;++bank) for(unsigned mode=0;mode<(type==30?2u:1u);++mode) {
             CHECK(lie_glm53_gpu_matvec(gpu,out,dw,type,k,m,banks,bank,dx,(int)mode,&error)==LIE_OK);
             CHECK(lie_glm53_gpu_read(gpu,out,actual,m*4,&error)==LIE_OK);
             for(unsigned r=0;r<m;++r) {
@@ -155,6 +186,7 @@ static void projections(void) {
         CHECK(lie_glm53_gpu_matvec(gpu,dx,dw,type,k,m,banks,0,dx,0,&error)==LIE_INVALID);
         if(type==8 || type==10 || type==16)
             qwen_projection(out,dw,dx,w,x,type,k,m,banks,row);
+        if(qwen_only) {free(w);free(x);free(actual);continue;}
         lie_glm53_gpu_buffer *view=NULL;
         CHECK(lie_glm53_gpu_view(gpu,dw,row,bytes-row,&view,&error)==LIE_OK);
         lie_glm53_gpu_buffer *emb=alloc(k*4,NULL);
@@ -246,11 +278,14 @@ static void read_only_mapping(void) {
     CHECK(lie_glm53_gpu_read(gpu,out,actual,sizeof(actual),&error)==LIE_OK);
     for(unsigned row=0;row<M;++row) { double expected=0;for(unsigned i=0;i<K;++i)expected+=weights[row*K+i]*(double)input[i];close_value(actual[row],expected,"read-only mapped projection"); }
 }
-int main(void) {
+int main(int argc,char **argv) {
+    int qwen_only=argc==2 && !strcmp(argv[1],"--qwen-only");
+    CHECK(argc==1 || qwen_only);
     CHECK(lie_glm53_gpu_open(&gpu,&error)==LIE_OK);
-    projections(); composition(); router(); read_only_mapping();
+    projections(qwen_only);
+    if(!qwen_only) {composition();router();read_only_mapping();}
     CHECK(lie_glm53_gpu_close(&gpu,&error)==LIE_OK);
-    CHECK(munmap(registered_host,registered_bytes)==0);
-    printf("{\"checks\":%zu,\"max_abs_error\":%.17g,\"original_formats\":6,\"model_forward\":false,\"pass\":true}\n",checks,peak);
+    if(!qwen_only)CHECK(munmap(registered_host,registered_bytes)==0);
+    printf("{\"checks\":%zu,\"max_abs_error\":%.17g,\"original_formats\":%u,\"qwen_only\":%s,\"model_forward\":false,\"pass\":true}\n",checks,peak,qwen_only?3:6,qwen_only?"true":"false");
     return 0;
 }

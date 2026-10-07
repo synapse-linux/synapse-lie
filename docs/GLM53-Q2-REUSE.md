@@ -50,12 +50,17 @@ and scalars; LIE owns scratch, stream, resources and completion. The copied
 one-row kernel is its control; four rows test the retained grouping mechanism.
 GLM's unchanged original rank3 banks are selected by the checked LIE wrapper.
 
-The explicit candidate is not dispatched by the GLM graph. It retains Qwen's
+The explicit `LIE_GLM53_QWEN_PROJECTIONS=ON` candidate is now wired to GLM's
+C17 matrix dispatch, with shared prepared gate/up inputs and session-owned
+scratch. The default graph remains the recorded control. It retains Qwen's
 Q8_1 activation conversion, which differs from the current scalar F32 graph;
 original weights alone do not establish numerical parity. No uncapped Qwen
 gated epilogue is instantiated. GLM clamp10 and router rules remain in the owned
 graph. Compilation/host fixtures are separate from numerical, original-model
-quality and end-to-end speed qualification. No candidate GPU run has occurred.
+quality and end-to-end speed qualification. The new synthetic .155 GPU checks
+pass759 comparisons, including grouped/separate and one/four-row byte equality;
+maximum independent absolute error5.40167e-7. This is not model quality or speed
+qualification. [Graph integration and evidence](GLM53-QWEN-PROJECTIONS.md).
 
 Source receipt: [selected kernels](../config/glm53-qwen-quant-port.json).
 Prepare with `python tools/prepare-glm53-qwen-kernels.py QWEN-SOURCE`, or verify
