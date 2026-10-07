@@ -49,6 +49,12 @@ static int destination(lie_cuda_qwen_serial *p,const void *out,size_t n,size_t a
                overlap(out,n,s->parents,(uint64_t)s->maximum_rows*4) || overlap(out,n,s->picks,(uint64_t)s->maximum_rows*4) ||
                overlap(out,n,s->positions,(uint64_t)s->maximum_rows*8)))return 0;
         }
+        if(q->draft && (overlap(out,n,q->draft,sizeof(*q->draft)) ||
+           overlap(out,n,q->draft->host_ids.data,q->draft->host_ids.bytes)))return 0;
+        if(q->decode && (overlap(out,n,q->decode,sizeof(*q->decode)) ||
+           overlap(out,n,q->decode->tokens,(uint64_t)q->decode->token_capacity*4) ||
+           overlap(out,n,q->decode->keeps,(uint64_t)(q->decode->options.maximum_tokens-1)*4) ||
+           overlap(out,n,q->decode->widths,(uint64_t)(q->decode->options.maximum_tokens-1)*4)))return 0;
         for(lie_cuda_qwen_serial_kept *s=q->kept;s;s=s->next) {
             if(overlap(out,n,s,sizeof(*s)))return 0;
             lie_cuda_span held[]={s->value.rec,s->value.conv,s->value.ple_tail,s->value.tail};
@@ -65,6 +71,8 @@ static lie_status owner(lie_cuda_qwen_serial *p,uint32_t failed,lie_error *e) {
     if(!p)return fail(e,LIE_INVALID,"Missing original serial controller");
     TRY(lie_qcol_owner(&p->compute,1,e));
     lie_cuda_qwen_serial *base=primary(p);
+    for(lie_cuda_qwen_serial *q=base;q;q=q==base?base->children:q->next)
+        if(q->decode && q->decode->callback_active)return fail(e,LIE_INVALID,"Original serial family refuses callback reentry");
     if(!failed && (p->phase==LIE_QSER_FAILED || p->closing || base->phase==LIE_QSER_FAILED || base->closing))
         return fail(e,LIE_BACKEND_FAILED,"Original serial controller family is poisoned or closing");
     if(!failed)for(lie_cuda_qwen_serial *q=base->children;q;q=q->next)
@@ -73,6 +81,10 @@ static lie_status owner(lie_cuda_qwen_serial *p,uint32_t failed,lie_error *e) {
         for(lie_cuda_qwen_serial_kept *s=q->kept;s;s=s->next)if(s->closing)
             return fail(e,LIE_BACKEND_FAILED,"Original serial family retains unfinished kept-State cleanup");
     if(!failed)for(lie_cuda_qwen_serial *q=base;q;q=q==base?base->children:q->next) {
+        if(q->decode && q->decode->closing)return fail(e,LIE_BACKEND_FAILED,"Original serial family retains unfinished decode cleanup");
+        if(q->decode_active && !(q==p && q->decode_enter))return fail(e,LIE_INVALID,"Original serial decode owns this family's numerical advancement");
+        if(q->draft && q->draft->closing)return fail(e,LIE_BACKEND_FAILED,"Original serial family retains unfinished draft cleanup");
+        if(q->draft_active && !(q==p && q->draft_enter))return fail(e,LIE_INVALID,"Original serial draft owns this family's numerical advancement");
         if(q->sample && q->sample->closing)return fail(e,LIE_BACKEND_FAILED,"Original serial family retains unfinished sampling cleanup");
         if(q->sample_active && !(q==p && q->sample_enter))return fail(e,LIE_INVALID,"Original serial sampling owns this family's numerical advancement");
         if(q->cache && q->cache->closing)return fail(e,LIE_BACKEND_FAILED,"Original serial family retains unfinished cache cleanup");
@@ -448,6 +460,20 @@ static lie_status resource_retire(lie_cuda_qwen_serial *p,lie_error *e) {
     for(unsigned i=0;i<2;++i) {p->compute.batch[i].rows=p->compute.batch[i].count=p->compute.batch[i].ends_count=0;}
     p->compute.serial_tokens=NULL;p->compute.serial_finished=p->compute.serial_committed=0;return LIE_OK;
 }
+lie_status lie_qser_decode_final_ordered(lie_cuda_qwen_serial *p,lie_error *e) {
+    TRY(owner(p,0,e));lie_cuda_qwen_serial_decode *d=p->decode;
+    if(!d || !p->decode_enter || !p->decode_active || d->phase!=LIE_QDEC_FINAL || !d->end_ns ||
+       !p->draft || d->draft!=p->draft || p->draft->phase!=LIE_QSD_IDLE || p->draft->limit || !p->draft->source_pending ||
+       p->draft->prefill || p->draft_active || p->sample_active || p->prefill_active || p->cache_active || p->warm_active ||
+       p->output_borrowed || p->mtp_output_borrowed || p->mtp_phase!=LIE_QSER_MTP_IDLE || p->finish_queued ||
+       (p->phase!=LIE_QSER_IDLE && p->phase!=LIE_QSER_COMMITTED) || p->compute.batch[0].io_active || p->compute.batch[1].io_active ||
+       !p->resource_borrowed || p->compute.stream!=p->resources->stream)
+        return fail(e,LIE_INVALID,"Only the original fully submitted post-timer absorb can release ordered scratch eligibility");
+    /* No allocation or source is released. The next original same-queue
+     * reader/writer runs after this already submitted head; State is distinct
+     * in a twin. HOST eligibility is not a GPU-completion claim. */
+    TRY(resource_retire(p,e));p->phase=LIE_QSER_IDLE;p->drained=0;return LIE_OK;
+}
 lie_status lie_cuda_qwen_serial_finish(lie_cuda_qwen_serial *p,lie_cuda_completion_ticket point,uint32_t *ready,lie_error *e) {
     TRY(owner(p,0,e));
     if(!destination(p,ready,sizeof(*ready),_Alignof(uint32_t)) || (p->phase!=LIE_QSER_IDLE && p->phase!=LIE_QSER_COMMITTED) || p->output_borrowed || p->warm_active || p->active_kept || p->mtp_phase!=LIE_QSER_MTP_IDLE ||
@@ -477,6 +503,8 @@ lie_status lie_cuda_qwen_serial_snapshot(lie_cuda_qwen_serial *p,lie_cuda_qwen_s
         .kept=p->kept_count,.kept_active=p->active_kept!=NULL,.prefill=p->prefill!=NULL,.prefill_active=p->prefill_active,
         .cache=p->cache!=NULL,.cache_active=p->cache_active,.cached_prefixes=p->cache?p->cache->count:0,
         .sample=p->sample!=NULL,.sample_active=p->sample_active,
+        .draft=p->draft!=NULL,.draft_active=p->draft_active,.draft_source_pending=p->draft?p->draft->source_pending:0,
+        .decode=p->decode!=NULL,.decode_active=p->decode_active,
         .generation=p->generation,.windows=p->windows,.commits=p->commits,.ple_reads=p->ple_reads,.prefetches=p->prefetches,.stage_queries=p->stage_queries,
         .device_bytes=p->sizes.device_bytes,.pinned_bytes=p->sizes.pinned_bytes,.metadata_bytes=p->sizes.metadata_bytes,
         .family_device_bytes=d,.family_pinned_bytes=h,.family_metadata_bytes=m};return LIE_OK;
@@ -510,13 +538,15 @@ static lie_status drain(lie_cuda_qwen_serial *p,lie_error *e) {
 }
 lie_status lie_cuda_qwen_serial_abort(lie_cuda_qwen_serial *p,lie_error *e) {
     TRY(owner(p,1,e));
+    if(p->decode_active && !p->decode_enter)return fail(e,LIE_INVALID,"Abort original serial decode before model teardown");
     if(p->sample && p->sample_active && !p->sample_enter)return fail(e,LIE_INVALID,"Abort original serial sampling consumers before model teardown");
+    if(p->draft && (p->draft_active || p->draft->source_pending) && !p->draft_enter)return fail(e,LIE_INVALID,"Abort original serial draft consumers before model teardown");
     TRY(drain(p,e));return poison(p,LIE_OK);
 }
 lie_status lie_cuda_qwen_serial_close(lie_cuda_qwen_serial **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing original serial controller handle");lie_cuda_qwen_serial *p=*out;if(!p)return LIE_OK;
     TRY(owner(p,1,e));
-    if(!destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial *)) || p->children_count || p->kept_count || p->prefill || p->cache || p->sample ||
+    if(!destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial *)) || p->children_count || p->kept_count || p->prefill || p->cache || p->sample || p->draft || p->decode ||
        ((p->output_borrowed || p->mtp_output_borrowed) && p->phase!=LIE_QSER_FAILED))return fail(e,LIE_INVALID,"Original serial close retains twins or external output consumers");
     TRY(drain(p,e));p->closing=1;
     /* Captured pointers outlive every replay. Destroy every exec/graph before
@@ -634,6 +664,22 @@ static lie_status mtp_progress(lie_cuda_qwen_serial *p,uint32_t emit_diagnostic,
 lie_status lie_cuda_qwen_serial_mtp_step(lie_cuda_qwen_serial *p,lie_error *e) {
     TRY(owner(p,0,e));if(p->warm_active)return fail(e,LIE_INVALID,"Original serial graph warmup owns MTP progress");
     uint32_t ready=0;lie_status r=mtp_progress(p,1,&ready,e);return r==LIE_OK?r:poison(p,r);
+}
+lie_status lie_qser_mtp_step_unused(lie_cuda_qwen_serial *p,lie_error *e) {
+    TRY(owner(p,0,e));
+    if(p->warm_active || p->mtp_window.kind!=LIE_QSER_MTP_ABSORB || p->mtp_window.prefill || !p->mtp_window.last_only ||
+       !p->mtp_window.logits || p->mtp_output_borrowed || p->mtp_diagnostic_queued || p->mtp_phase==LIE_QSER_MTP_IDLE)
+        return fail(e,LIE_INVALID,"Only original unused absorb may suppress its sampling diagnostic");
+    uint32_t ready=0;lie_status r=mtp_progress(p,0,&ready,e);return r==LIE_OK?r:poison(p,r);
+}
+lie_status lie_qser_mtp_discard_ordered(lie_cuda_qwen_serial *p,lie_cuda_qwen_serial_mtp_ticket t,lie_error *e) {
+    TRY(owner(p,0,e));TRY(mtp_ticket(p,t,e));
+    if(p->warm_active || p->mtp_phase!=LIE_QSER_MTP_OUTPUT || p->mtp_window.kind!=LIE_QSER_MTP_ABSORB || p->mtp_window.prefill ||
+       !p->mtp_window.last_only || !p->mtp_window.logits || p->mtp_output_borrowed || p->mtp_diagnostic_queued)
+        return fail(e,LIE_INVALID,"Original unused absorb retains a consumer or sampling diagnostic");
+    /* Source and actual allocations remain owned by the concrete draft/model
+     * until a later existing frontier or checked cold drain. No HOST fence. */
+    mtp_clear(p);return LIE_OK;
 }
 lie_status lie_cuda_qwen_serial_mtp_output_get(lie_cuda_qwen_serial *p,lie_cuda_qwen_serial_mtp_ticket t,lie_cuda_qwen_serial_mtp_output *out,lie_error *e) {
     TRY(owner(p,0,e));TRY(mtp_ticket(p,t,e));

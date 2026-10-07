@@ -1,6 +1,45 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Original serial/MTP outer decode source — 2026-10-07
+
+feature/dgx-spark advances local C17 source and metadata/source sealing only.
+No own compile/test/SDK/GPU/model payload/performance activity or own remote
+job/build/client/handle/lease/window/waiter/reservation/pending plan on .161/.157/
+.158/TB. Root reports r65 .161 build/collection exit0, original lease released
+16:49:06 UTC and strong closure16:54:50 UTC; it declares no current remote
+activity/reservation/pending admission. Those reports remain peer-owned
+information, not our evidence/admission. No peer/DS4 artifact import. Owner-authorized local cleanup is recorded
+below; it does not qualify source. Full source precedes one grouped campaign;
+fresh global coordination/original leases precede remote activity. Terminal Bench
+last. [Scope](CUDA-SERIAL-DECODE.md).
+
+## Owner-authorized local cleanup — 2026-10-07
+
+Only feature/dgx-spark's obsolete generated builds and archive-verified duplicate
+binary fixture extractions were removed. Source, model weights, dependencies,
+other worktrees/peer artifacts, original archives and qualification reports were
+preserved. Local receipts are under `evidence/local-cleanup-r1/`; no own GPU/model/
+build/test/remote activity or .161/.157/.158/TB job/build/client/handle/lease/window/
+waiter/reservation/pending remote plan. Current explicit no-conflict information
+was sent directly to root under existing authorization; it is not global admission.
+Root subsequently reports r65 .161 device-hidden build admitted/running under
+its original lease. That activity and its evidence remain peer-owned. Fresh
+global coordination/original leases still precede any own remote campaign.
+Terminal Bench remains last.
+
+## Original serial absorb/draft source — 2026-10-07
+
+feature/dgx-spark advances local C17 source and source sealing only. No build/
+test/SDK/GPU/model payload/performance activity or own remote job/build/client/
+handle/lease/window/waiter/reservation/pending plan on .161/.157/.158/TB. Peer
+r65 admission/build is peer-owned information; its cleanup is separate from this
+owner. No peer/DS4 artifact import. Subsequent owner-authorized local storage
+cleanup is recorded above, separately from this source increment.
+Full source precedes one grouped campaign; fresh global coordination/original
+leases precede remote work. Terminal Bench remains last.
+[Scope](CUDA-SERIAL-DRAFT.md).
+
 ## Original serial first/main consumer source — 2026-10-07
 
 feature/dgx-spark advances local C17 consumer/source sealing only. No build/test/

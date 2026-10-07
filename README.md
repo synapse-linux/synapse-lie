@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Current C17 source connects the actual serial/MTP outer decode loop: original
+initial draft, trimmed verification, full keep/grammar/output ordering, bounded
+callback emission, returned versus committed prefixes and end-clock-before-final
+absorb. Existing wakes/queue/bridge are reused; original device sync boundaries
+remain. Fallback, synthetic warm and real constructor/request/client selection
+remain before one grouped campaign. All new serial source is uncompiled/unrun;
+no whole-engine parity or performance claim. [Scope](docs/CUDA-SERIAL-DECODE.md).
+
+Current C17 source connects original serial absorb/chained draft with actual
+mapped/unmapped confidence0 and original confidence packet/full top_k0. Lazy map
+HOST transfer and zero-count unused head/source lifetime are preserved. The outer
+decode source is described above; fallback, synthetic warm and client remain. All new serial source
+is uncompiled/unrun; no new GPU/performance result.
+[Source and gates](docs/CUDA-SERIAL-DRAFT.md).
+
 Current C17 source connects original serial first-token/main-round mask,
 sample_rows single ordering, direct raw capture, accepted-prefix commit and
 grammar advance. Whole draft/decode/fallback, synthetic warm and client remain.

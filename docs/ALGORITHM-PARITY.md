@@ -1,6 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Current original serial/MTP outer loop — source WIP
+
+Shared C17 source now selects actual initial draft before loop/EOS/count1 checks,
+original trimmed window/main sampler, direct capture/commit, serial versus MTP
+bookkeeping/advance/output order, full hidden overshoot and bounded callbacks.
+Device start/end sync and clock order precede final unused absorb; committed and
+returned prefixes remain distinct. Final same-queue HOST eligibility retirement
+retains actual sources; no new inference queue/worker/event. All serial additions
+remain uncompiled/unrun. Independent fallback, full synthetic warm, actual
+constructor/request/client and one grouped SDK/real-weight/performance campaign
+remain. Whole-engine1:1 is unproven. [Scope](CUDA-SERIAL-DECODE.md).
+
+## Current original serial absorb/draft — source WIP
+
+Source now connects original absorb/rewind/appends, mapped or ALL sample for
+confidence0, original confidence packet including full positive top_k0, lazy
+original map frontier, first/later low decisions and chained residual rows.
+Count0 retains original head but adds no hot fence/readback; actual sources stay
+held. Outer decode/final-absorb timing source is now connected as above; fallback/startup/client and grouped SDK/
+real-weight/performance acceptance remain. Uncompiled/unrun; whole-engine1:1
+is unproven. [Exact scope](CUDA-SERIAL-DRAFT.md).
+
 ## Current original serial first/main consumers — source WIP
 
 Source now preserves sample_rows single1 for every main window, None-mask after

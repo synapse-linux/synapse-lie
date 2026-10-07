@@ -11,6 +11,8 @@
 #include "cuda_qwen_serial_prefill_internal.h"
 #include "cuda_qwen_serial_cache_internal.h"
 #include "cuda_qwen_serial_sample_internal.h"
+#include "cuda_qwen_serial_draft_internal.h"
+#include "cuda_qwen_serial_decode_internal.h"
 struct lie_cuda_qwen_serial {
     lie_cuda_qwen_collective compute;
     lie_cuda_qwen_serial_options options;
@@ -43,6 +45,10 @@ struct lie_cuda_qwen_serial {
     uint32_t cache_active,cache_enter;
     lie_cuda_qwen_serial_sample *sample;
     uint32_t sample_active,sample_enter;
+    lie_cuda_qwen_serial_draft *draft;
+    uint32_t draft_active,draft_enter,draft_map_ready;
+    lie_cuda_qwen_serial_decode *decode;
+    uint32_t decode_active,decode_enter;
 };
 /* Capturable compute only; IDs/PLE/MTP staging remains outside the graph.
  * The original completion bridge is borrowed only at a missing-key warmup
@@ -56,4 +62,17 @@ lie_status lie_qser_owner(lie_cuda_qwen_serial *,uint32_t failed,lie_error *);
 int lie_qser_destination(lie_cuda_qwen_serial *,const void *,size_t,size_t);
 lie_status lie_qser_poison(lie_cuda_qwen_serial *,lie_status);
 lie_status lie_qser_completed(lie_cuda_qwen_serial *,lie_cuda_completion_ticket,uint64_t,uint64_t,uint32_t *,lie_error *);
+lie_status lie_qser_reserve(lie_cuda_qwen_serial *,lie_qss_reservation,lie_error *);
+void lie_qser_unreserve(lie_cuda_qwen_serial *,lie_qss_reservation *);
+lie_status lie_qser_reserve_profile(lie_cuda_qwen_serial *,lie_qss_reservation *,lie_error *);
+lie_status lie_qser_shrink(lie_cuda_qwen_serial *,lie_qss_reservation *,lie_qss_reservation,lie_error *);
+/* Original absorb with discarded logits. Suppress the sampler diagnostic and
+ * retire HOST eligibility by same-queue order, retaining all actual sources
+ * and allocations until a later existing completion or checked cold drain. */
+lie_status lie_qser_mtp_step_unused(lie_cuda_qwen_serial *,lie_error *);
+lie_status lie_qser_mtp_discard_ordered(lie_cuda_qwen_serial *,lie_cuda_qwen_serial_mtp_ticket,lie_error *);
+/* Post-timer unused absorb has submitted every reader on the SAME queue.
+ * Release only HOST scratch eligibility, retaining the draft/model allocations
+ * and pending source until the next actual consumer frontier/cold drain. */
+lie_status lie_qser_decode_final_ordered(lie_cuda_qwen_serial *,lie_error *);
 #endif

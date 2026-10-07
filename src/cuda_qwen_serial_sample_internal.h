@@ -22,6 +22,7 @@ struct lie_cuda_qwen_serial_sample {
     lie_cuda_span logits,guard;
     uint32_t maximum_rows,rows,remaining,stop_eos,speculative,first,kept,emitted;
     uint32_t grammar_held,probabilities_held,mask_pending,borrowed,closing,aborted;
+    uint32_t draft_holds,decode_holds;
     uint64_t rounds,first_tokens,frontier_generation,frontier_completed;
 };
 #endif

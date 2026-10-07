@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+## Original serial decode ABI — source WIP
+
+`cuda_qwen_serial_decode.h` adds typed ABI1 admitted storage/options, current-first
+begin, bounded progress, HOST result/release, status/FD/abort/close. Results expose
+returned and committed counts, full internal output count, original counters,
+keeps/widths, seconds/TPS and pending source. Serial status adds decode presence/
+activity. `sample_unborrow` returns only a result loan while retaining DONE.
+Consumer holds/callback reentry refusal and same-queue final-source ownership are
+explicit. Original start/end device sync remains blocking. Uncompiled/unrun.
+[Contract](CUDA-SERIAL-DECODE.md).
+
+## Original serial draft ABI — source WIP
+
+`cuda_qwen_serial_draft.h` adds typed ABI1 confidence options, actual current
+first/main-source begin, bounded progress, HOST proposals/release, later original
+source retirement, status/abort/close. Serial status appends draft presence/activity/
+pending source. Existing primitive options/tickets stay unchanged. Main profile
+holds and prefill pins prevent premature close; unused-source retirement never
+creates or steals an event. Uncompiled/unrun. [Contract](CUDA-SERIAL-DRAFT.md).
+
 ## Original serial first/main consumer ABI — source WIP
 
 `cuda_qwen_serial_sample.h` adds shared typed ABI1 options, exact first/main

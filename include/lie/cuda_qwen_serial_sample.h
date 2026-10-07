@@ -62,6 +62,9 @@ lie_status lie_cuda_qwen_serial_sample_step(lie_cuda_qwen_serial_sample *,lie_er
  * API supplies no residual DEVICE loan; future draft owner must retain its
  * actual prefill/main producer before advancing the model scratch. */
 lie_status lie_cuda_qwen_serial_sample_result_get(lie_cuda_qwen_serial_sample *,lie_cuda_qwen_serial_sample_result *,lie_error *);
+/* Return only the HOST result loan; keep the completed producer available to
+ * the original draft/decode. release below also rearms the sampler to IDLE. */
+lie_status lie_cuda_qwen_serial_sample_unborrow(lie_cuda_qwen_serial_sample *,lie_error *);
 lie_status lie_cuda_qwen_serial_sample_release(lie_cuda_qwen_serial_sample *,lie_error *);
 lie_status lie_cuda_qwen_serial_sample_snapshot(lie_cuda_qwen_serial_sample *,lie_cuda_qwen_serial_sample_status *,lie_error *);
 /* Fault/cancellation: retire only these concrete consumers, then drain the

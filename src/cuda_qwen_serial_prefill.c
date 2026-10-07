@@ -245,7 +245,7 @@ static int retained_kept_consumer(lie_cuda_qwen_serial_prefill *f) {
 lie_status lie_cuda_qwen_serial_prefill_close(lie_cuda_qwen_serial_prefill **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing original serial prefill handle");lie_cuda_qwen_serial_prefill *f=*out;if(!f)return LIE_OK;
     TRY(checked(f,1,e));lie_cuda_qwen_serial *p=f->owner;
-    if(!lie_qser_destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_prefill *)) || live_source(f) || retained_kept_consumer(f) ||
+    if(!lie_qser_destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_prefill *)) || f->draft_pins || live_source(f) || retained_kept_consumer(f) ||
        (f->phase!=LIE_QPREF_DONE && !(p->phase==LIE_QSER_FAILED && p->drained)))
         return fail(e,LIE_INVALID,"Original serial prefill close retains numerical/view/MTP consumers");
     f->closing=1;

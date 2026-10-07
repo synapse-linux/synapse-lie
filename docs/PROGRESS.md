@@ -1,6 +1,45 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original serial/MTP outer decode — source WIP, 2026-10-07
+
+Shared C17 now connects actual initial draft even for EOS/count1, main verification,
+serial append-before-advance versus MTP counters/advance/full output, bounded
+callback stop and returned/committed prefixes. Original global start/end sync and
+monotonic clock order are explicit; final unused MTP absorb follows the end clock.
+Same-queue HOST scratch eligibility can retire while actual source allocations
+remain pending. Decode/main/draft holds, source loans and callback reentry refusal
+are explicit. All new serial source is uncompiled/unrun. Fallback, original full
+synthetic warm/reset and constructor/request/client selection remain before ONE
+grouped campaign; no new GPU/performance result. [Scope](CUDA-SERIAL-DECODE.md).
+
+## Owner-authorized local storage cleanup — 2026-10-07
+
+Removed 251 obsolete generated build trees, retaining four reference/control
+trees (178 MiB total). Configuration/build instructions and test/failure logs
+were archived and read back against their per-file manifest before removal.
+Removed 2,480 duplicate binary fixtures only after fully verifying eight retained
+original archives and comparing corresponding extracted bytes. Original reports,
+failed/negative results, manifests and archives remain; packet reconstructions
+are recoverable from the retained original packets. Net reclaimed space was
+22.2 GiB. Dirty source hashes were identical before and after cleanup. Actual
+cleanup exit0; initial overbroad open-log reference refusal/exit125 is preserved.
+Local receipts: `evidence/local-cleanup-r1/summary.json`, `result.json` and README.
+No compilation, test campaign, model inference or remote action was performed.
+
+## Original serial absorb/chained draft — source WIP, 2026-10-07
+
+Shared C17 now selects actual kept IDs/prefill-or-main residuals, drafted rewind,
+MTP absorb, mapped/ALL confidence0 and original confidence packet/full top_k0,
+lazy once-per-engine map readback and first/later low-confidence distinction.
+Further head residual/position/drafted ordering is original. Count0 runs the
+original unused head without added hot readback/fence, retaining sources through
+actual completion/cold drain. Main/profile/source holds and family reservations
+are explicit. No new worker/queue/event; all new serial source is uncompiled/unrun.
+Outer decode source is now connected as described above; fallback/startup/client
+remain before ONE grouped campaign.
+[Scope](CUDA-SERIAL-DRAFT.md). Earlier checkpoints follow.
+
 ## Original serial first/main consumers — source WIP, 2026-10-07
 
 Shared C17 source now selects actual prefill/cache and main forward, original

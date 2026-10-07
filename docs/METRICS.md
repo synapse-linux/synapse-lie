@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+## Original serial/MTP decode projections — source WIP
+
+Source exposes original returned/internal/committed token counts, rounds, trimmed
+drafted and accepted counts, keeps/widths and `(returned-1)/seconds`. Start/end
+clocks bracket the original device synchronization boundaries; final unused MTP
+absorb is outside decode seconds. Status distinguishes stage polling, PLE IO,
+completion waiting, callback activity, pending source, HOST result loan and exact
+metadata reservation. Pending source can outlive scratch eligibility; logical
+DONE/counters are not GPU/whole-model acceptance. Original boundaries block and
+LIE guard/bridge overhead still requires measurement. Uncompiled/unrun; no new
+prefill/decode/reactive speedup result. [Scope](CUDA-SERIAL-DECODE.md).
+
+## Original serial draft projections — source WIP
+
+Status reports logical proposals/limit/kept source rows/mapped/pending source,
+HOST result loan, stage polling, chain/pick/once-map counts and exact reservations.
+Private constructor failure retains the charged ceiling. Count0 can be logically
+DONE while source is pending; this is not GPU-completed State or a decode timing
+point. No new throughput, fit or reactive gain result. Uncompiled/unrun.
+[Boundaries](CUDA-SERIAL-DRAFT.md).
+
 ## Original serial first/main consumer projections — source WIP
 
 Status reports phase/rows/keep/emitted/first, HOST result loan, stage polling,

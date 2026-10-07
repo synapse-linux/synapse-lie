@@ -36,9 +36,9 @@ static void unreserve(lie_cuda_qwen_serial *p,lie_qss_reservation *z) {
 }
 static lie_status reserve_profile(lie_cuda_qwen_serial *p,lie_qss_reservation *z,lie_error *e) {
     lie_cuda_qwen_serial_resources *b=family(p);
-    *z=(lie_qss_reservation){b->layout.options.device_budget_bytes-b->reserved_device,
+    lie_qss_reservation next={b->layout.options.device_budget_bytes-b->reserved_device,
         b->layout.options.pinned_budget_bytes-b->reserved_pinned,b->layout.options.metadata_budget_bytes-b->reserved_metadata};
-    return reserve(p,*z,e);
+    TRY(reserve(p,next,e));*z=next;return LIE_OK;
 }
 static lie_status shrink(lie_cuda_qwen_serial *p,lie_qss_reservation *z,lie_qss_reservation exact,lie_error *e) {
     if(exact.device>z->device || exact.pinned>z->pinned || exact.metadata>z->metadata)
@@ -78,6 +78,10 @@ static lie_status profiles(lie_cuda_qwen_serial_sample *s,lie_error *e) {
     }
     return LIE_OK;
 }
+lie_status lie_qser_reserve(lie_cuda_qwen_serial *p,lie_qss_reservation z,lie_error *e) {return reserve(p,z,e);}
+void lie_qser_unreserve(lie_cuda_qwen_serial *p,lie_qss_reservation *z) {unreserve(p,z);}
+lie_status lie_qser_reserve_profile(lie_cuda_qwen_serial *p,lie_qss_reservation *z,lie_error *e) {return reserve_profile(p,z,e);}
+lie_status lie_qser_shrink(lie_cuda_qwen_serial *p,lie_qss_reservation *z,lie_qss_reservation exact,lie_error *e) {return shrink(p,z,exact,e);}
 lie_status lie_cuda_qwen_serial_sample_create(lie_cuda_qwen_serial *p,const lie_cuda_qwen_serial_sample_options *o,
     lie_cuda_qwen_serial_sample **out,lie_error *e) {
     TRY(lie_qser_owner(p,0,e));
@@ -151,7 +155,7 @@ static lie_status begin(lie_cuda_qwen_serial_sample *s,const lie_cuda_qwen_seria
 }
 lie_status lie_cuda_qwen_serial_sample_begin(lie_cuda_qwen_serial_sample *s,const lie_cuda_qwen_serial_sample_window *w,lie_error *e) {
     TRY(checked(s,0,e));lie_cuda_qwen_serial *p=s->owner;
-    if(s->phase!=LIE_QSS_IDLE || s->borrowed || p->prefill_active || p->cache_active || p->output_borrowed ||
+    if(s->phase!=LIE_QSS_IDLE || s->borrowed || (s->decode_holds && !p->decode_enter) || p->prefill_active || p->cache_active || p->output_borrowed ||
        p->warm_active || p->mtp_phase!=LIE_QSER_MTP_IDLE || p->finish_queued || (p->phase!=LIE_QSER_IDLE && p->phase!=LIE_QSER_COMMITTED) ||
        !lie_qser_destination(p,w,sizeof(*w),_Alignof(lie_cuda_qwen_serial_sample_window)) || w->abi_version!=1 || w->struct_bytes!=sizeof(*w) ||
        !w->rows || w->rows>s->maximum_rows || !w->remaining || w->stop_eos>1 || w->speculative>1 || (!w->speculative && w->rows!=1) ||
@@ -250,6 +254,12 @@ lie_status lie_cuda_qwen_serial_sample_release(lie_cuda_qwen_serial_sample *s,li
         s->sample_ticket=(lie_cuda_sampling_streams_ticket){0};s->point=(lie_cuda_completion_ticket){0};}
     return LIE_OK;
 }
+lie_status lie_cuda_qwen_serial_sample_unborrow(lie_cuda_qwen_serial_sample *s,lie_error *e) {
+    TRY(checked(s,1,e));
+    if(!s->borrowed || (s->phase!=LIE_QSS_DONE && s->phase!=LIE_QSS_FAILED))
+        return fail(e,LIE_INVALID,"Original serial sampling has no completed HOST loan to return");
+    s->borrowed=0;return LIE_OK;
+}
 lie_status lie_cuda_qwen_serial_sample_snapshot(lie_cuda_qwen_serial_sample *s,lie_cuda_qwen_serial_sample_status *out,lie_error *e) {
     TRY(checked(s,1,e));lie_cuda_qwen_serial *p=s->owner;
     if(!lie_qser_destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_sample_status)))return fail(e,LIE_INVALID,"Invalid original serial sampling status destination");
@@ -272,7 +282,7 @@ lie_status lie_cuda_qwen_serial_sample_abort(lie_cuda_qwen_serial_sample *s,lie_
 lie_status lie_cuda_qwen_serial_sample_close(lie_cuda_qwen_serial_sample **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing original serial sampling handle");lie_cuda_qwen_serial_sample *s=*out;if(!s)return LIE_OK;
     TRY(checked(s,1,e));lie_cuda_qwen_serial *p=s->owner;
-    if(!lie_qser_destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_sample *)) || s->borrowed ||
+    if(!lie_qser_destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_sample *)) || s->borrowed || s->draft_holds || s->decode_holds ||
        (s->phase!=LIE_QSS_IDLE && s->phase!=LIE_QSS_DONE && s->phase!=LIE_QSS_FAILED))
         return fail(e,LIE_INVALID,"Original serial sampling close retains an active consumer or result loan");
     if((s->phase==LIE_QSS_FAILED || p->phase==LIE_QSER_FAILED) && !s->aborted)TRY(lie_cuda_qwen_serial_sample_abort(s,e));

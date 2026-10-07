@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+## Original outer decode State — source WIP
+
+The actual outer owner retains current first/main/draft producers, whole-request
+family admission and completed HOST output. Full kept samples determine State
+position/committed prefix even when returned output is truncated. Serial append
+and MTP full grammar/output order differ as in the original. End clock precedes
+final unused absorption. Same-queue ordered scratch eligibility can retire while
+draft/model/source allocations remain held through a later original consumer or
+cold drain. Pending source does not prove completion. Callback reentry and early
+close are refused. Uncompiled/unrun. [Ownership](CUDA-SERIAL-DECODE.md).
+
+## Original serial absorb/draft State — source WIP
+
+Actual kept IDs and prefill/main residuals feed original drafted rewind and MTP
+append. Further head residual row/position/drafted counts preserve the chain.
+Real sampler completion retires output/source; initial prefill remains pinned.
+Count0 releases eligibility only and retains source until a strictly later actual
+point or cold drain. Parent/main/profile/prefill lifetimes and family reservations
+are explicit. Outer decode/final timing remain; uncompiled/unrun.
+[State/ownership](CUDA-SERIAL-DRAFT.md).
+
 ## Original serial first/main consumers — source WIP
 
 Actual consumers retain producer logits/guard through original sampler/mask/

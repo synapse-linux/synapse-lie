@@ -15,6 +15,7 @@ struct lie_cuda_qwen_serial_prefill {
     int32_t *tokens;
     uint32_t *stops;
     uint32_t stop_count,start,end,point,use_mtp,borrowed,closing,resume_pinned,saved_pinned,saved_owned;
+    uint32_t draft_pins;
     uint64_t chunks,frontier_generation,frontier_completed;
     lie_cuda_qwen_serial_ticket main_ticket;
     lie_cuda_qwen_serial_mtp_ticket mtp_ticket;
