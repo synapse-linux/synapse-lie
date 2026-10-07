@@ -1,19 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 This branch is integrating GLM5.3-Flash from the retained Q2 checkpoint.
-**The full C17 GLM layer graph is connected; original-weight generation is
-being verified. A correct first response precedes optimization and benchmarks.**
+**GLM now generates a correct first response from the original weights on
+.155, through all45 GPU layers and the owned C17 session.**
 
 Implemented: C17 GGUF catalog and exact original-format binding, KDA/DSA state
 contracts, glm4 byte-BPE tokenization, original-format projections, KDA/DSA
 GPU operators, mHC/experts and an owned C17 session/greedy generation CLI.
 On .155 the original USB vocabulary passes96 serial-reference/roundtrip cases;
-Debug and native ASan/UBSan/LSan CTest pass3/3. The GPU KDA operator passes17
+Five host CTest entries cover parser/tokenizer/state, session lifetime and the
+common executor ABI; native ASan/UBSan/LSan qualification is recorded separately.
+The GPU KDA operator passes17
 causal steps at1/2/64 heads, comparing outputs and full states. These component
-results do not qualify model generation, HTTP, quality or throughput.
+results are separate from the first original-model response:24 prompt tokens,
+13 generated, correct2+2 answer and genuine stop, GPU/runner0. Broad task
+quality, HTTP and .157 throughput remain unqualified.
 [Functional integration](docs/GLM53-FIRST-GENERATION.md),
 [build and contracts](docs/GLM53-CONTRACT.md),
 [upstream numerical provenance](THIRD_PARTY_GLM.md).
+The owned GLM provider now links into the existing
+[`synapse-lie-bench`](docs/GLM53-LIE-BENCH.md), with its original C17 core,
+report and graph sources. No separate GLM benchmark executable is introduced.
 The Q2 history below is reference evidence, not GLM execution evidence.
 
 The four-row Q2 down model candidate now has explicit non-prefill dispatch;

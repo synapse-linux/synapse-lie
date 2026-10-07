@@ -1,9 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # First GLM5.3 generation
 
-The active acceptance target is a correct text response from the original GLM
-GGUF on .155. **That target is not complete.** Optimization, reuse experiments,
-throughput comparisons and .157 performance work follow working generation.
+The first original-weight response is now working on .155. All45 trunk layers
+run on GPU through the owned C17 session. The retained prompt is "What is 2 + 2?
+Reply in English." and the model outputs `Simple: 4</think>2 + 2 = **4**`, then an original stop token.
+This proves one correct short response and termination, not broad task quality,
+HTTP readiness or long-context/performance qualification. Next come additional
+functional cases and a separately coordinated .157 benchmark.
 
 ## Implemented and checked
 
@@ -16,7 +19,7 @@ throughput comparisons and .157 performance work follow working generation.
 | Original-format GPU projections and mHC/FFN/router |56137 independent scalar/double checks pass, GPU exit0. Recovered closure preserves outer runner1 from brief KFD teardown lag. |
 | DSA operators |274387 checks pass:64 head banks, pool4, causal top512 pools plus tail through2052, original F16 latent storage and attention. GPU/runner0, release and strong closure verified. |
 | C17 session lifecycle |32 synthetic checks in Debug and ASan/UBSan/LSan; every numerical mock operation returns unsupported. Cleanup, wrong owner, cancellation and poisoned session are checked without a CPU model forward. |
-| Full model generation | Complete45-layer C17 graph and CLI are connected; actual original-weight answer remains pending. First sanitized launch fails before main because of mixed GCC/Clang ASan runtimes; no inference occurs. |
+| Full model generation | Original USB GLM all45 trunk layers,24 prompt tokens/13 generated, correct2+2 answer and genuine stop. GPU/runner0; release/strong closure/model stats verified. No performance or HTTP qualification. |
 
 The tokenizer stores byte strings and token-pair merge ranks in owned tables.
 A linked sequence plus priority queue preserves lowest rank and leftmost ties.
@@ -114,7 +117,7 @@ not supplied by this initial session. Static catalog `ar_ready` remains0: catalo
 admission alone is never an execution qualification.
 
 `tools/glm53_generate.c` provides `synapse-lie-glm53 --model GGUF --prompt TEXT
---context256 --max-new-tokens96` (options and values are separate shell arguments).
+--context 256 --max-new-tokens 96`.
 It greedily selects tokens, emits original raw token bytes and stops at original
 stop IDs. `--rendered` is an explicit already-rendered prompt alternative.
 Its load/PP/TG durations are functional diagnostics on .155, not performance
@@ -123,11 +126,33 @@ qualification. Performance work remains on .157 after working generation.
 The first original-weight launch exits1 before main: HIP Clang's linker adds
 compiler-rt ASan while GCC's implicit libraries add libasan/libubsan. Preserve
 that result in `evidence/glm53-first-generation-r1`; it is neither an inference
-numerical failure nor a sanitizer pass. Native HIP composition is the next
-generation attempt; future complete sanitization uses matching C/HIP Clang.
-C17 lifetime fixtures and host-only sanitized CTest already pass separately.
+numerical failure nor a sanitizer pass. Native HIP composition subsequently
+generates the recorded answer. Matching C/HIP Clang resolves runtime mixing;
+host C17 lifetime/ABI fixtures pass separately. GPU device sanitizer coverage
+is not claimed on gfx1151.
 
-Original-weight generation, meaningful answer/termination and full model
-quality remain acceptance work. No component result is promoted to a token
+Original-weight answer and termination are recorded in
+[first generation](../config/glm53-first-generation-qualification.json). GPU
+command and runner exit0; CPU peak93.5°C stays below inclusive98°C guard.
+Release19:58:29.795827UTC/SHA
+caa3a4397053ac480f918f7ba3f3e637f3ade03b3517b26f39e6a796de56bc3d,
+strong closure19:59:03.308219 verifies all owned process/group identities absent,
+empty global KFD, original lease free, artifact hashes and unchanged model stats.
+One answer does not close general model quality or long-context acceptance.
+The observed .155 load/PP/TG durations are deliberately not promoted to a .157
+benchmark or compared with unrelated Qwen/Gufo rates. No component result is promoted to a token
 rate or HTTP-ready capability. Numerical receipts are in
 [qualification](../config/glm53-numerical-qualification.json).
+
+The additional matched-Clang Debug generation (`glm53-generation-clang-asan-r1`)
+loads the model in31.637s but times out at1200s without completing prefill or
+writing output. Actual child exit-15/runner1 is preserved, with no sanitizer
+report. Release20:31:26.646631UTC/SHAba762638, strong20:42:44.463350 confirms
+all processes/groups retired, empty KFD and original lease free. It is not
+another successful answer or a numerical-error result. That build used
+unoptimized GPU instructions; the next optimized-device/host-sanitized path
+must be qualified, not inferred correct from a successful compile.
+
+The [existing synapse-lie-bench binding](GLM53-LIE-BENCH.md) now exposes this
+owned GLM graph through the common C17 executor ABI. No GLM-specific benchmark
+tool is kept, and no .155 duration is promoted to .157 performance evidence.

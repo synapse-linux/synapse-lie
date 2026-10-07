@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: MIT
+# Compile the retained existing first-party benchmark without altering its
+# workload, timing, reactive core, reports or qualified source snapshot.
+set(glm_bench_core "${LIE_ROOT}/.deps/glm53-lie-bench-core")
+file(READ "${LIE_ROOT}/config/glm53-lie-bench-source.json" glm_bench_manifest)
+string(JSON glm_bench_count LENGTH "${glm_bench_manifest}" files)
+math(EXPR glm_bench_last "${glm_bench_count}-1")
+foreach(i RANGE 0 ${glm_bench_last})
+  string(JSON name MEMBER "${glm_bench_manifest}" files ${i})
+  string(JSON expected GET "${glm_bench_manifest}" files "${name}")
+  file(SHA256 "${glm_bench_core}/${name}" actual)
+  if(NOT actual STREQUAL expected)
+    message(FATAL_ERROR "Frozen existing LIE benchmark source differs: ${name}")
+  endif()
+endforeach()
+set(LIE_CORE_ONLY ON CACHE BOOL "" FORCE)
+set(LIE_GUFO_RUNTIME OFF CACHE BOOL "" FORCE)
+set(LIE_GUFO_HEADER_CHECK OFF CACHE BOOL "" FORCE)
+set(LIE_MTP OFF CACHE BOOL "" FORCE)
+set(LIE_VISION OFF CACHE BOOL "" FORCE)
+set(LIE_KVC_INTERCHANGE OFF CACHE BOOL "" FORCE)
+set(LIE_DS4_RUNTIME_CACHE OFF CACHE BOOL "" FORCE)
+set(LIE_BUILD_ID glm53-owned-existing-bench CACHE STRING "" FORCE)
+set(glm_bench_saved_testing "${BUILD_TESTING}")
+set(BUILD_TESTING OFF)
+add_subdirectory("${glm_bench_core}" existing-core EXCLUDE_FROM_ALL)
+set(BUILD_TESTING "${glm_bench_saved_testing}")
+pkg_check_modules(GLM_BENCH_JSON REQUIRED IMPORTED_TARGET json-c)
+pkg_check_modules(GLM_BENCH_CURL REQUIRED IMPORTED_TARGET libcurl)
+find_package(PNG REQUIRED)
+find_package(OpenSSL REQUIRED COMPONENTS Crypto)
+add_library(lie_glm53_provider STATIC "${LIE_ROOT}/src/models/glm53/executor.c"
+  "${LIE_ROOT}/src/models/glm53/capabilities.c")
+target_include_directories(lie_glm53_provider PRIVATE "${glm_bench_core}/include")
+target_link_libraries(lie_glm53_provider PUBLIC lie_glm53_executor)
+add_library(lie_glm53_bench_native STATIC
+  "${glm_bench_core}/tools/native/common.c"
+  "${glm_bench_core}/tools/native/http_transport.c"
+  "${glm_bench_core}/tools/native/http_bench.c"
+  "${glm_bench_core}/tools/native/ssd_bench.c"
+  "${glm_bench_core}/tools/native/report.c"
+  "${glm_bench_core}/tools/native/plot.c")
+target_include_directories(lie_glm53_bench_native PUBLIC "${glm_bench_core}/tools/native")
+target_compile_definitions(lie_glm53_bench_native PRIVATE _POSIX_C_SOURCE=200809L)
+target_link_libraries(lie_glm53_bench_native PUBLIC PkgConfig::GLM_BENCH_JSON
+  PkgConfig::GLM_BENCH_CURL OpenSSL::Crypto PNG::PNG Threads::Threads m)
+add_executable(synapse-lie-bench "${glm_bench_core}/tools/lie-bench.c"
+  "${glm_bench_core}/tools/core-bench.c" "${glm_bench_core}/tools/state-bench.c")
+target_compile_definitions(synapse-lie-bench PRIVATE _POSIX_C_SOURCE=200809L
+  LIE_BUILD_ID="${LIE_BUILD_ID}" LIE_MTP=0 LIE_VISION=0)
+target_link_libraries(synapse-lie-bench PRIVATE lie_core lie_glm53_provider
+  lie_glm53_bench_native)

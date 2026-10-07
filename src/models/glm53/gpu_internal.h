@@ -8,7 +8,8 @@ extern "C" {
 /* Private numerical shim, not an executor/provider or a GPU admission grant.
  * Single calling thread. Operations complete before success. A device failure
  * poisons the context; only close is subsequently permitted. No global stream,
- * CPU-forward fallback, registration of model files, or default device reset. */
+ * CPU-forward fallback or default device reset. Model registration is an
+ * explicit operation under caller admission, never implicit at GPU open. */
 typedef struct lie_glm53_gpu lie_glm53_gpu;
 typedef struct lie_glm53_gpu_buffer lie_glm53_gpu_buffer;
 lie_status lie_glm53_gpu_open(lie_glm53_gpu **, lie_error *);

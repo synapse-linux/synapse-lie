@@ -43,7 +43,7 @@ def main():
     pre=probe();save('preflight.json',pre);assert not pre['kfd_clients']
     for name,h in p['source'].items():assert digest(ROOT/name)==h,name
     command=p['command'];exe=(ROOT/command[0]).resolve()
-    assert exe.is_relative_to(ROOT/'.deps') and exe.name in ('test_glm53_numeric_gpu','synapse-lie-glm53','test_glm53_dsa_gpu')
+    assert exe.is_relative_to(ROOT/'.deps') and exe.name in ('test_glm53_numeric_gpu','synapse-lie-glm53','test_glm53_dsa_gpu','synapse-lie-bench')
     assert digest(exe)==p['executable_sha256'];command=[str(exe),*command[1:]]
     for item in p.get('host_checks',[]):assert json.loads((ROOT/item).read_text())['exit_code']==0,item
     models={}

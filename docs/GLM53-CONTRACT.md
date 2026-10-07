@@ -3,9 +3,9 @@
 
 This is the first implemented integration slice, qualified on .157 on2026-10-07.
 It provides a reusable C17 static library and an inspection executable. There is
-no GLM model forward, HTTP provider or prefix transfer yet. A separately opted-in
-KDA numerical GPU component and the C17 tokenizer now have .155 functional
-checks; see [first-generation integration](GLM53-FIRST-GENERATION.md).
+no forward in this catalog-only library. The separate opt-in C17 session now
+executes the full GLM GPU graph and generates a correct first response on .155.
+HTTP provider and prefix transfer remain open; see [first-generation integration](GLM53-FIRST-GENERATION.md).
 
 ## Build and qualification
 
@@ -131,11 +131,13 @@ stop/padding IDs and persistent-state categories. It explicitly reports
 `memory_fit_verified:false`. It publishes no token-rate or inference metric.
 The shared HTTP and reactive flow remain unchanged by this slice.
 
-Next: connect the remaining original-format projections, mHC, MoE/shared FFN
-and latent MLA/DSA with the now-checked tokenizer and KDA component in the C17
-model executor. GLM chat rendering and original-weight AR generation remain
-open. Every new GPU component or model run requires fresh coordinated admission;
-performance follows correct first generation.
+The owned C17 graph now connects original-format projections, mHC, MoE/shared
+FFN, KDA and latent MLA/DSA through all45 trunk layers; the first original-weight
+answer and stop pass on .155. The single-user Low renderer is checked against
+the original template. The [common executor provider](GLM53-LIE-BENCH.md) now
+links to the existing benchmark, admitting C1 with explicit unsupported
+capabilities. Every new GPU component or model run requires fresh coordinated
+admission; .157 performance and broader quality still require execution.
 State transfers/rollback, MTP and vision require their own later qualification.
 
 ## Provenance

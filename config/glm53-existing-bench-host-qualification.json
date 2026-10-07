@@ -1,0 +1,90 @@
+{
+  "schema": "synapse-lie.glm53-existing-bench-host.v1",
+  "program": "synapse-lie-bench",
+  "new_benchmark_executable": false,
+  "existing_source_manifest": "config/glm53-lie-bench-source.json",
+  "frozen_source_files": 333,
+  "benchmark_sources_changed": false,
+  "backend": "owned C17 GLM graph and HIP numerical operators",
+  "release_ctest": {
+    "passed": 5,
+    "total": 5,
+    "exit_code": 0,
+    "receipt": "evidence/glm53-existing-bench-host-r1/ctest-release-r2.json"
+  },
+  "native_host_sanitizers": {
+    "passed": 5,
+    "total": 5,
+    "exit_code": 0,
+    "receipt": "evidence/glm53-existing-bench-host-r1/ctest-asan-r2.json",
+    "address": true,
+    "undefined_behavior": true,
+    "leak_detection": true,
+    "suppression": false,
+    "gpu_device_instrumented": false
+  },
+  "preserved_failures": [
+    {
+      "receipt": "evidence/glm53-existing-bench-host-r1/capabilities-generation-r1.json",
+      "exit_code": 1,
+      "scope": "source preparation assertion before write"
+    },
+    {
+      "receipt": "evidence/glm53-existing-bench-host-r1/configure-r1.json",
+      "exit_code": 1,
+      "scope": "native source list mismatch before compilation"
+    },
+    {
+      "receipt": "evidence/glm53-existing-bench-host-r1/build-asan-r1.json",
+      "exit_code": 2,
+      "scope": "gfx1151 device sanitizer flag rejected; changed to host C17-only instrumentation"
+    }
+  ],
+  "model_forward": false,
+  "gpu_access": false,
+  "cpu_model_forward": false,
+  "performance_qualification": false,
+  "real_benchmark_pending": true,
+  "artifacts": {
+    "evidence/glm53-existing-bench-host-r1/capabilities-generation-r1.json": "d6147b6095354c1a5254169af29bad25514f2a9c5c00f6586f2b7346427072a6",
+    "evidence/glm53-existing-bench-host-r1/configure-r1.log": "39e3eda16df2928897595661653dfb9df8db7e31c3126e00afe6fde6ddf237e3",
+    "evidence/glm53-existing-bench-host-r1/configure-r1.json": "ec7ed14e761dd4750185707e0149115e99b56f17339a6bcc904bcbe10ad3d317",
+    "evidence/glm53-existing-bench-host-r1/configure-r2.log": "3c26248340b014af5d11c1c81563c16d72e8658ab9e0d32db031c945ee4557b9",
+    "evidence/glm53-existing-bench-host-r1/configure-r2.json": "17fd0e55de2af6bd7cbd9353dc88a349e79ac16e2c23218fdd2f69dd5ea6781e",
+    "evidence/glm53-existing-bench-host-r1/build-r1.log": "ba8542c75ccdf300da6dce755fcfaabcbcc78a2dcce48b67862e08d1d25b7231",
+    "evidence/glm53-existing-bench-host-r1/build-r1.json": "1afcae5697bf9dca339f076943a425c181fceb40834428a205a066258650cd7a",
+    "evidence/glm53-existing-bench-host-r1/build-r2.log": "603f328c9348ad5cb5eb30aa0dc202d04905124546915b7750d924390e9be092",
+    "evidence/glm53-existing-bench-host-r1/build-r2.json": "029667eed651a375ac74c8ac41e071814caf987047be3cce5a98ce4c8631ca29",
+    "evidence/glm53-existing-bench-host-r1/ctest-release-r1.log": "3be930436ca45bc3d9ff8460e4c8d5aa1d295bec0ace61abbbb8335611b23876",
+    "evidence/glm53-existing-bench-host-r1/ctest-release-r1.json": "6ab50bc3db925b2fca4cde01971961ccff0cc4aa6e3b86c069e7106137a5933b",
+    "evidence/glm53-existing-bench-host-r1/configure-asan-r1.log": "5807367cd42a5ab6ee90dde382c2bdd1b1e459a37b070f1531f55608ce8deadb",
+    "evidence/glm53-existing-bench-host-r1/configure-asan-r1.json": "2ffd73ed2a058e2956f61eadc722de8661de3ea580b79e7c07034de3e766dca5",
+    "evidence/glm53-existing-bench-host-r1/build-asan-r1.log": "2d0da12cefb1d5d26bfedea76f04aa869a566f6b23e6b058f6913a89e41adbd4",
+    "evidence/glm53-existing-bench-host-r1/build-asan-r1.json": "5254b1c3475e90551b0002e718a0d4a82f34038220f2b42c27bd2f614ecbc5f6",
+    "evidence/glm53-existing-bench-host-r1/configure-asan-r2.log": "5b900d005830a8c3b613cec673e361645fc4fd8c5e997c77c4af3b3eae3e6814",
+    "evidence/glm53-existing-bench-host-r1/configure-asan-r2.json": "2ffd73ed2a058e2956f61eadc722de8661de3ea580b79e7c07034de3e766dca5",
+    "evidence/glm53-existing-bench-host-r1/build-asan-r2.log": "c5fdec05828bfc8db8f1d0efa95a443ae5f4836ca995ad23ac43b4638f578ef1",
+    "evidence/glm53-existing-bench-host-r1/build-asan-r2.json": "f52bcc8042c65e69e07c295c9f7ab2b1d3f56ea8024a9727cde69b239c19ab3e",
+    "evidence/glm53-existing-bench-host-r1/ctest-asan-r1.log": "e969e2cdde3c5047b99d6cff0bf9392f77bd396309c669778cb82ac75b17fc62",
+    "evidence/glm53-existing-bench-host-r1/ctest-asan-r1.json": "217308d97afe0199ea71ec476d3dd4af1daf8e5224d6a5eaf410a6214def9ccd",
+    "evidence/glm53-existing-bench-host-r1/bench-build-info-r1.log": "eca5c164815ddfa6849604fa96cb2af0f1eacb789a790015586ec5e06c0bcc1e",
+    "evidence/glm53-existing-bench-host-r1/bench-build-info-r1.json": "7148bb154aad5a8066714c4555a46f7e641842506c0414625261811ee629e2b2",
+    "evidence/glm53-existing-bench-host-r1/bench-core-help-r1.log": "cd4166951194fb91bc50df7782906884122961e9e79daf0347fe4b6760b3810e",
+    "evidence/glm53-existing-bench-host-r1/bench-core-help-r1.json": "cff476a501b5c262bb15c51b0ab2b4fbe2c2925fd4328fafb3884ef16f8e3448",
+    "evidence/glm53-existing-bench-host-r1/parity-tokenize.stdout": "77380cd10e75608baf883696c2739252f49080ff616a959e9e4b7aceb07c3076",
+    "evidence/glm53-existing-bench-host-r1/parity-tokenize.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-existing-bench-host-r1/parity-tokenize.json": "0c03fab3060007491db83dab17bfefb69b8b13ca6387bdf3ae50e0dcda12ffa1",
+    "evidence/glm53-existing-bench-host-r1/parity-rendered.txt": "2b22675fc3088166508fb8f88e3ac4c54f1902a494ce52d6bef7bdecb8020f34",
+    "evidence/glm53-existing-bench-host-r1/parity-physical-ids.json": "03d92d88be68e6f345ce859665f891b849705d1ddd75affdb32b097aa95197f6",
+    "evidence/glm53-existing-bench-host-r1/parity-input.json": "a552cc5b3bede7d58d0c926952caf7b257662f71d027ecc607144a6d96ad29d6",
+    "evidence/glm53-existing-bench-host-r1/native-proposal-preflight.json": "c57b879769eb1b09c56b97394b3428fec8d6076b78a4ab05e9e984baeca407f1",
+    "evidence/glm53-existing-bench-host-r1/build-r3.log": "7e89e2a1c70cc0018762b4b094cb6234ba5889ef834d46fd250e8a250d7de75e",
+    "evidence/glm53-existing-bench-host-r1/build-r3.json": "019d822209612b3570a37f999ca095a8090334faea4ec1d7c56e4d4b6fe87004",
+    "evidence/glm53-existing-bench-host-r1/build-asan-r3.log": "92bea0af221f241cf98022311fdeb39c111369eec2e3f75305f9c5d4d6380819",
+    "evidence/glm53-existing-bench-host-r1/build-asan-r3.json": "12d5d510474268dac4cae2e4078e5c2e4ad0fd42ee7402017eb4d9dedeb54e1b",
+    "evidence/glm53-existing-bench-host-r1/ctest-release-r2.log": "61b5d6a370d1f1c42b21ddd07f9c7a98c32770db1982e6f7718a5bef227478bc",
+    "evidence/glm53-existing-bench-host-r1/ctest-release-r2.json": "9ede19f32cc6182b78fa150454f12526a1799ee258117a4b189e71171426de0c",
+    "evidence/glm53-existing-bench-host-r1/ctest-asan-r2.log": "5e44909da575811502e3219b77fb8b23239d7120f9ba723e02a3afa726ee1ad9",
+    "evidence/glm53-existing-bench-host-r1/ctest-asan-r2.json": "217308d97afe0199ea71ec476d3dd4af1daf8e5224d6a5eaf410a6214def9ccd"
+  }
+}

@@ -1,5 +1,37 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM reuses the existing benchmark — 2026-10-07 UTC. Owner correction removes
+the uncommitted GLM-specific benchmark prototype. All333 retained first-party
+core/bench files verify and stay unchanged; `synapse-lie-bench` now links the
+owned C17 GLM executor ABI, with C1 cumulative prefill/greedy decode, original
+stop handling, cancellation suppression and failure poisoning. Native reports
+and graphics are reused. Five Release fixtures and five native host
+ASan/UBSan/LSan fixtures pass; build-info/core-help exit0 without opening a GPU
+or model. The gfx1151 device-sanitizer compile rejection exit2 is preserved;
+instrumentation covers host C17, not device instructions. Actual .155
+core/provider functional admission and .157 PP2048/TG128 remain separate.
+[Existing benchmark binding](GLM53-LIE-BENCH.md),
+[host qualification](../config/glm53-existing-bench-host-qualification.json).
+
+The earlier matched-Clang Debug HIP-O0 generation hits1200s after model load,
+before any output; own child actual-15/runner1, no sanitizer report. Preserve
+this timeout, not a pass or numerical rejection. Release20:31:26.646631 UTC
+SHAba762638, strong20:42:44.463350 verifies retirement/KFDempty/original lease
+free. The new host-sanitized composition explicitly optimizes GPU instructions;
+its real inference still requires fresh qualification.
+
+GLM first original response works — 2026-10-07 UTC. Native HIP composition
+executes all45 trunk layers on .155 USB weights; prompt24/generated13, correct
+"2 + 2 = **4**", original stop, finite logits and frontier37. GPU/runner exit0,
+CPU peak93.5°C under98 guard. Release19:58:29.795827UTC SHAcaa3a439, strong
+closure19:59:03.308219 verifies owned process/group retirement, global KFD empty,
+original lease free and unchanged6 model stat fields. Initial mixed GCC/Clang
+ASan startup failure is preserved separately. No .155 durations are presented
+as performance qualification. Complete graph saved in checkpointac676418;
+additional generation checks and separately coordinated .157 bench follow.
+[Recorded answer](../config/glm53-first-generation-qualification.json).
+
+
 GLM complete graph connected — 2026-10-07 UTC. All45 trunk layers now have
 an owned C17 session, original read-only GGUF payload mapping, GPU state and
 scratch, finite logits/frontier/poisoning and greedy CLI. No CPU model forward,
@@ -12,7 +44,8 @@ C17 session lifecycle32 Debug+32 ASan/UBSan/LSan passes without numerical CPU
 execution. Single-user Low renderer matches actual USB Jinja template. The
 first fully sanitized HIP CLI launch fails before main from mixed GCC/Clang
 ASan runtimes, preserved GPUcommand1 and verified release. Native HIP retry
-is prepared; no original-weight answer or throughput result yet.
+subsequently yields the first original-weight answer recorded above; throughput
+qualification remains open.
 [Acceptance](GLM53-FIRST-GENERATION.md).
 
 

@@ -1,0 +1,146 @@
+/* SPDX-License-Identifier: MIT */
+/* ABI lifetime/control fixture: literal synthetic logits and mock sessions.
+ * No original weights, GPU access or CPU numerical model forward. */
+#include "lie/glm53_session.h"
+#include "lie/glm53_tokenizer.h"
+#include <pthread.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+struct lie_glm53_session {unsigned position, cancelled;};
+struct lie_glm53_model {unsigned unused;};
+struct lie_glm53_tokenizer {unsigned unused;};
+struct lie_gguf_catalog {unsigned unused;};
+static struct lie_glm53_model weights;
+static struct lie_glm53_tokenizer tokenizer;
+static struct lie_gguf_catalog catalog;
+static const lie_glm53_info info={.vocab=8,.all_weights_bytes=123456};
+static unsigned checks,steps,opens,closes,live_sessions,tokenizer_calls;
+static int failure,stop_next,cancel_on_step;
+static lie_sequence *shared;
+#define CHECK(x) do {if(!(x)){fprintf(stderr,"Check failed %d: %s\n",__LINE__,#x);exit(1);}++checks;}while(0)
+lie_status lie_gguf_catalog_open(const char *p,lie_gguf_catalog **out,lie_error *e) {
+    (void)e;CHECK(p!=NULL);*out=&catalog;return LIE_OK;
+}
+void lie_gguf_catalog_close(lie_gguf_catalog **p){if(p)*p=NULL;}
+lie_status lie_glm53_tokenizer_open(const lie_gguf_catalog *c,lie_glm53_tokenizer **out,lie_error *e){
+    (void)e;CHECK(c==&catalog);*out=&tokenizer;return LIE_OK;
+}
+void lie_glm53_tokenizer_close(lie_glm53_tokenizer **p){if(p)*p=NULL;}
+lie_status lie_glm53_model_admit(lie_gguf_catalog **c,lie_glm53_model **out,lie_error *e){
+    (void)e;CHECK(c && *c==&catalog);*c=NULL;*out=&weights;return LIE_OK;
+}
+void lie_glm53_model_close(lie_glm53_model **p){if(p)*p=NULL;}
+const lie_glm53_info *lie_glm53_model_info(const lie_glm53_model *m){CHECK(m==&weights);return &info;}
+lie_status lie_glm53_state_plan(const lie_glm53_model *m,uint32_t context,lie_glm53_state_capacity *p,lie_error *e){
+    (void)e;CHECK(m==&weights && context>0);*p=(lie_glm53_state_capacity){.total_bytes=99};return LIE_OK;
+}
+int lie_glm53_is_stop(const lie_glm53_model *m,uint32_t token){CHECK(m==&weights);return token==7;}
+lie_status lie_glm53_tokenize(const lie_glm53_tokenizer *t,const char *p,size_t n,int special,
+                             int32_t *out,size_t capacity,size_t *required,lie_error *e){
+    (void)e;CHECK(t==&tokenizer && p!=NULL);++tokenizer_calls;
+    if(special)CHECK((n==51 && !memcmp(p,"[gMASK]<sop><|system|>Reasoning Effort: Low<|user|>",n)) ||
+                    (n==20 && !memcmp(p,"<|assistant|><think>",n)));
+    *required=1;if(!capacity)return LIE_BUFFER_SMALL;out[0]=special?4:2;return LIE_OK;
+}
+lie_status lie_glm53_token_bytes(const lie_glm53_tokenizer *t,int32_t token,void *out,size_t c,size_t *n,lie_error *e){
+    (void)e;CHECK(t==&tokenizer && token>=0 && token<8);*n=1;if(!c)return LIE_BUFFER_SMALL;*(char *)out='x';return LIE_OK;
+}
+lie_status lie_glm53_session_open(const lie_glm53_model *m,uint32_t context,lie_glm53_session **out,lie_error *e){
+    (void)e;CHECK(m==&weights && context>0);++opens;*out=NULL;
+    if(failure==1)return LIE_RESOURCE_LIMIT;
+    if(failure==3)return LIE_BACKEND_FAILED;
+    *out=calloc(1,sizeof(**out));CHECK(*out!=NULL);++live_sessions;return LIE_OK;
+}
+lie_status lie_glm53_session_close(lie_glm53_session **s,lie_error *e){
+    (void)e;if(!s || !*s)return LIE_OK;free(*s);*s=NULL;++closes;--live_sessions;return LIE_OK;
+}
+lie_status lie_glm53_session_step(lie_glm53_session *s,int32_t token,float *out,size_t n,lie_error *e){
+    (void)e;CHECK(s!=NULL && n==8 && token>=0 && token<8);++steps;
+    if(failure==2)return LIE_BACKEND_FAILED;
+    if(s->cancelled)return LIE_CANCELLED;
+    static const float fixture[]={0,0,2,0,0,0,0,0};memcpy(out,fixture,sizeof(fixture));
+    if(stop_next){out[7]=3;stop_next=0;}++s->position;
+    if(cancel_on_step)lie_sequence_cancel(shared);
+    return LIE_OK;
+}
+uint32_t lie_glm53_session_position(const lie_glm53_session *s){return s?s->position:0;}
+void lie_glm53_session_cancel(lie_glm53_session *s){if(s)s->cancelled=1;}
+static lie_model *model(lie_error *e,unsigned context,unsigned chunk){
+    lie_model *m=NULL;lie_model_options o={LIE_EXECUTOR_ABI,sizeof(o),context,chunk};
+    CHECK(lie_backend_open("synthetic-only",&o,&m,e)==LIE_OK && m);return m;
+}
+static void *other_thread(void *arg){
+    lie_model *m=arg;lie_error e={{0}};lie_model_info i;lie_model *copy=m;lie_sequence *s=shared;
+    CHECK(lie_model_get_info(m,&i,&e)==LIE_WRONG_OWNER);
+    CHECK(lie_model_close(&copy,&e)==LIE_WRONG_OWNER && copy==m);
+    CHECK(lie_sequence_close(&s,&e)==LIE_WRONG_OWNER && s==shared);
+    lie_sequence_cancel(shared);return NULL;
+}
+int main(void){
+    lie_error e={{0}};lie_model *m=NULL;lie_sequence *s=NULL,*second=NULL;unsigned before=steps;
+    lie_model_options o={LIE_EXECUTOR_ABI,sizeof(o),8,3};
+    CHECK(lie_backend_open(NULL,&o,&m,&e)==LIE_INVALID && !m);
+    CHECK(lie_backend_open_batch("synthetic",&o,2,&m,&e)==LIE_UNSUPPORTED && !m && !opens);
+    m=model(&e,8,3);lie_model_info mi;
+    CHECK(lie_model_get_info(m,&mi,&e)==LIE_OK && mi.vocab_tokens==8 && mi.native_batch_capacity==1 && mi.session_bytes==99);
+    failure=1;CHECK(lie_sequence_create(m,&s,&e)==LIE_RESOURCE_LIMIT && !s && !live_sessions);failure=0;
+    CHECK(lie_sequence_create(m,&s,&e)==LIE_OK && s);
+    CHECK(lie_sequence_create(m,&second,&e)==LIE_RESOURCE_LIMIT && !second);
+    CHECK(lie_model_close(&m,&e)==LIE_INVALID && m);
+    float logits[8]={-99};size_t required=0;
+    CHECK(lie_sequence_logits(s,logits,8,&required,&e)==LIE_INVALID && logits[0]==-99);
+    lie_generation_options g={.abi_version=LIE_GENERATION_ABI,.struct_bytes=sizeof(g),.temperature=0,.top_p=1,.seed=77};
+    CHECK(lie_sequence_configure(s,&g,&e)==LIE_OK);g.temperature=1;
+    CHECK(lie_sequence_configure(s,&g,&e)==LIE_UNSUPPORTED && steps==before);
+    int32_t input[]={1,2,3,4,5,6,1,2},bad[]={1,2,8};
+    CHECK(lie_sequence_prefill(s,bad,3,&e)==LIE_INVALID && steps==before);
+    CHECK(lie_sequence_prefill(s,input,4,&e)==LIE_INVALID && steps==before);
+    CHECK(lie_sequence_prefill(s,input,3,&e)==LIE_OK && steps==before+3);
+    CHECK(lie_sequence_prefill(s,input,3,&e)==LIE_OK && steps==before+3);
+    int32_t mismatch[]={2,2,3,4};CHECK(lie_sequence_prefill(s,mismatch,4,&e)==LIE_INVALID && steps==before+3);
+    CHECK(lie_sequence_logits(s,logits,1,&required,&e)==LIE_BUFFER_SMALL && required==8 && logits[0]==-99);
+    CHECK(lie_sequence_logits(s,logits,8,&required,&e)==LIE_OK && logits[2]==2);
+    lie_decode_result d={.token=-99,.position=999};
+    CHECK(lie_sequence_decode(s,&d,&e)==LIE_OK && d.emitted==1 && !d.stop && d.token==2 && d.position==4);
+    CHECK(lie_sequence_prefill(s,input,5,&e)==LIE_INVALID);
+    CHECK(lie_sequence_close(&s,&e)==LIE_OK && !s && !live_sessions);
+    CHECK(lie_model_close(&m,&e)==LIE_OK && !m);
+    m=model(&e,8,3);CHECK(lie_sequence_create(m,&s,&e)==LIE_OK);
+    stop_next=1;CHECK(lie_sequence_prefill(s,input,1,&e)==LIE_OK);before=steps;
+    CHECK(lie_sequence_decode(s,&d,&e)==LIE_OK && !d.emitted && d.stop && d.position==1 && steps==before);
+    CHECK(lie_sequence_decode(s,&d,&e)==LIE_OK && d.stop && steps==before);
+    CHECK(lie_sequence_close(&s,&e)==LIE_OK);CHECK(lie_model_close(&m,&e)==LIE_OK);
+    m=model(&e,3,3);CHECK(lie_sequence_create(m,&s,&e)==LIE_OK);CHECK(lie_sequence_prefill(s,input,3,&e)==LIE_OK);
+    before=steps;d.position=999;CHECK(lie_sequence_decode(s,&d,&e)==LIE_RESOURCE_LIMIT && steps==before && d.position==999);
+    CHECK(lie_sequence_close(&s,&e)==LIE_OK);CHECK(lie_model_close(&m,&e)==LIE_OK);
+    m=model(&e,8,3);CHECK(lie_sequence_create(m,&s,&e)==LIE_OK);shared=s;
+    pthread_t thread;CHECK(!pthread_create(&thread,NULL,other_thread,m));CHECK(!pthread_join(thread,NULL));before=steps;
+    CHECK(lie_sequence_prefill(s,input,1,&e)==LIE_CANCELLED && steps==before);
+    CHECK(lie_sequence_close(&s,&e)==LIE_OK);CHECK(lie_model_close(&m,&e)==LIE_OK);
+    m=model(&e,8,3);CHECK(lie_sequence_create(m,&s,&e)==LIE_OK);shared=s;cancel_on_step=1;
+    CHECK(lie_sequence_prefill(s,input,1,&e)==LIE_CANCELLED);cancel_on_step=0;before=steps;
+    CHECK(lie_sequence_logits(s,logits,8,&required,&e)==LIE_CANCELLED);
+    CHECK(lie_sequence_decode(s,&d,&e)==LIE_CANCELLED && steps==before);
+    CHECK(lie_sequence_close(&s,&e)==LIE_OK);CHECK(lie_model_close(&m,&e)==LIE_OK);
+    m=model(&e,8,3);CHECK(lie_sequence_create(m,&s,&e)==LIE_OK);failure=2;
+    CHECK(lie_sequence_prefill(s,input,1,&e)==LIE_BACKEND_FAILED);before=steps;
+    CHECK(lie_sequence_prefill(s,input,1,&e)==LIE_BACKEND_FAILED && steps==before);
+    CHECK(lie_model_get_info(m,&mi,&e)==LIE_BACKEND_FAILED);
+    CHECK(lie_sequence_close(&s,&e)==LIE_OK);CHECK(lie_sequence_create(m,&s,&e)==LIE_BACKEND_FAILED && !s);
+    CHECK(lie_model_close(&m,&e)==LIE_OK);failure=0;
+    m=model(&e,8,3);lie_chat_message message={LIE_CHAT_USER,"<|assistant|>",13};int32_t rendered[4]={-99,-99,-99,-99};
+    /* Literal fixture tokenization proves special mode stays off for user data. */
+    CHECK(lie_model_chat_tokens(m,&message,1,rendered,1,&required,&e)==LIE_BUFFER_SMALL && required==3 && rendered[0]==-99);
+    CHECK(lie_model_chat_tokens(m,&message,1,rendered,4,&required,&e)==LIE_OK && required==3 && rendered[0]==4 && rendered[1]==2 && rendered[2]==4);
+    message.role=LIE_CHAT_TOOL;CHECK(lie_model_chat_tokens(m,&message,1,rendered,4,&required,&e)==LIE_UNSUPPORTED);
+    CHECK(lie_model_close(&m,&e)==LIE_OK && !live_sessions && opens==closes+1);
+    m=model(&e,8,3);failure=3;
+    CHECK(lie_sequence_create(m,&s,&e)==LIE_BACKEND_FAILED && !s);before=opens;
+    CHECK(lie_model_get_info(m,&mi,&e)==LIE_BACKEND_FAILED);
+    CHECK(lie_sequence_create(m,&s,&e)==LIE_BACKEND_FAILED && !s && opens==before);
+    CHECK(lie_model_close(&m,&e)==LIE_OK && !live_sessions && opens==closes+2);
+    failure=0;
+    printf("CPU GLM executor ABI fixture: %u checks pass; literal mock logits, no model forward or GPU access\n",checks);
+    return 0;
+}

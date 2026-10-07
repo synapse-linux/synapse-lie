@@ -6,8 +6,12 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
 option(LIE_SANITIZERS "Enable address and undefined behavior sanitizers" OFF)
 option(LIE_GLM53_HIP "Build the explicit C17 GLM executor with HIP numerical ports" OFF)
+option(LIE_GLM53_BENCH "Link the owned GLM provider into the existing synapse-lie-bench" OFF)
 if(LIE_SANITIZERS)
-  add_compile_options(-fsanitize=address,undefined -fno-omit-frame-pointer)
+  # Host C17 instrumentation; gfx1151 device ASan is not supported. Numerical
+  # GPU qualification is separate, never reported as device sanitizer coverage.
+  add_compile_options("$<$<COMPILE_LANGUAGE:C>:-fsanitize=address,undefined>"
+    "$<$<COMPILE_LANGUAGE:C>:-fno-omit-frame-pointer>")
   add_link_options(-fsanitize=address,undefined)
 endif()
 add_compile_options(-Wall -Wextra -Wpedantic -Werror -fno-common)
@@ -49,11 +53,18 @@ if(LIE_GLM53_HIP)
   target_link_libraries(lie_glm53_executor PUBLIC lie_glm53 lie_glm53_gpu Threads::Threads m)
   add_executable(synapse-lie-glm53 "${LIE_ROOT}/tools/glm53_generate.c")
   target_link_libraries(synapse-lie-glm53 PRIVATE lie_glm53_executor)
+  if(LIE_GLM53_BENCH)
+    include("${CMAKE_CURRENT_LIST_DIR}/ExistingBench.cmake")
+  endif()
   # Deliberately not a CTest entry: running requires a fresh GPU lease.
+endif()
+if(LIE_GLM53_BENCH AND NOT LIE_GLM53_HIP)
+  message(FATAL_ERROR "The GLM benchmark provider requires explicit HIP admission")
 endif()
 include(CTest)
 if(BUILD_TESTING)
   find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  find_package(Threads REQUIRED)
   add_executable(test_gguf "${LIE_ROOT}/tests/gguf.c")
   target_link_libraries(test_gguf PRIVATE lie_glm53)
   add_test(NAME glm53_gguf_parser COMMAND test_gguf)
@@ -67,5 +78,19 @@ if(BUILD_TESTING)
   add_test(NAME glm53_binding_state COMMAND "${Python3_EXECUTABLE}"
     "${LIE_ROOT}/tests/glm53_fixture_test.py" "$<TARGET_FILE:test_glm53_fixture>"
     "${CMAKE_CURRENT_BINARY_DIR}/fixtures")
+  add_executable(test_glm53_session_lifetime "${LIE_ROOT}/src/models/glm53/session.c"
+    "${LIE_ROOT}/tests/glm53_session_lifetime.c")
+  set_source_files_properties("${LIE_ROOT}/tests/glm53_session_lifetime.c"
+    PROPERTIES COMPILE_OPTIONS "-Wno-unused-parameter")
+  target_link_libraries(test_glm53_session_lifetime PRIVATE lie_glm53 Threads::Threads m)
+  add_test(NAME glm53_session_lifetime COMMAND "${Python3_EXECUTABLE}"
+    "${LIE_ROOT}/tests/glm53_session_lifetime_test.py" "$<TARGET_FILE:test_glm53_session_lifetime>"
+    "${CMAKE_CURRENT_BINARY_DIR}/session-fixtures")
+  add_executable(test_glm53_executor_contract "${LIE_ROOT}/src/models/glm53/executor.c"
+    "${LIE_ROOT}/tests/glm53_executor_contract.c")
+  target_include_directories(test_glm53_executor_contract PRIVATE "${LIE_ROOT}/include")
+  target_link_libraries(test_glm53_executor_contract PRIVATE Threads::Threads m)
+  add_test(NAME glm53_executor_contract COMMAND test_glm53_executor_contract)
   set_tests_properties(glm53_gguf_parser glm53_binding_state PROPERTIES TIMEOUT 120)
+  set_tests_properties(glm53_session_lifetime PROPERTIES TIMEOUT 120)
 endif()

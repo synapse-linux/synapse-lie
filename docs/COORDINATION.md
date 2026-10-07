@@ -4981,3 +4981,20 @@ supervisor3277171/start163236329 and server3279093/start163254848. It explicitly
 leaves `.157` with Q2, performs no staging/run and will not interleave its
 ten prepared arms before verified closure. The active window continues with
 the separate profiles; release will include process/KFD/four-lease checks.
+
+GLM .155 functional windows on2026-10-07 use original epoch
+`0313add9-6287-4d22-badd-990e2a37d6fb`, lease52/110474256 and its append-only
+registry. DSA release19:47:08.612562/SHAce74d6dc and strong19:48:02.470371
+preserve274387 independent checks/GPU0. Mixed-runtime generation exits1 before
+main, release19:50:25.644069/SHA566b6b48, strong19:50:38.091901. Native real
+generation exits0, release19:58:29.795827/SHAcaa3a439, strong19:59:03.308219.
+All owned identities/groups are retired, global KFD empty, original lease free
+and original model six-field stat identity unchanged at each closure.
+
+Matched-Clang Debug HIP-O0 generation times out1200s; actual child-15/runner1,
+no output or sanitizer acceptance. Release20:31:26.646631/SHAba762638 and
+strong20:42:44.463350 verify exact closure. Peers receive the timeout and current
+non-use separately; no performance/GPU reservation follows. The next existing
+`synapse-lie-bench` GLM C1 functional proposal has its own frozen plan and needs
+new peer declarations, source/exe/model/boot/registry/KFD checks and EX|NB on
+the same original inode. None of these .155 windows admits .157 performance.

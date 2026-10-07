@@ -2,8 +2,8 @@
 # GLM5.3-Flash with the existing antirez compression
 
 Current priority: **first correct GLM generation, then optimization**. The
-[tokenizer and KDA functional slice](GLM53-FIRST-GENERATION.md) is implemented
-and checked on .155; full model forward is still absent. Earlier reuse/performance
+[complete C17 GPU graph](GLM53-FIRST-GENERATION.md) now generates a correct
+first original-weight response on .155, with genuine stop and verified closure. Earlier reuse/performance
 candidates below are retained hypotheses, not the active work order.
 
 This worktree starts from Q2 checkpoint
@@ -11,7 +11,8 @@ This worktree starts from Q2 checkpoint
 component completed and its .157 GPU window was released. The owner
 explicitly requested this current-branch fork. Branch:
 `feature/glm53-flash-antirez`. The compatibility audit and first C17 loader/state
-slice are complete. GLM GPU model execution is not implemented or qualified.
+slice are complete. The newer complete GPU graph now supplies the first real
+original-weight answer; this historical catalog audit alone does not qualify it.
 
 The owner authorized implementation with the existing material. Task-owned
 `src/gguf.c` and `src/models/glm53.c` now read and bind the original mixed-format

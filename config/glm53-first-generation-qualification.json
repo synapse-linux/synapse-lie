@@ -1,0 +1,57 @@
+{
+  "schema": "synapse-lie.glm53-first-generation.v1",
+  "plan": "config/glm53-first-generation-155-r2-plan.json",
+  "host": "192.168.5.155",
+  "original_weights": true,
+  "full_trunk_layers": 45,
+  "gpu_model_forward": true,
+  "cpu_model_forward": false,
+  "prompt": "What is 2 + 2? Reply in English.",
+  "raw_output": "Simple: 4</think>2 + 2 = **4**",
+  "metrics": {
+    "status": 0,
+    "prompt_tokens": 24,
+    "generated_tokens": 13,
+    "position": 37,
+    "stop": true,
+    "load_seconds": 247.028757,
+    "prefill_seconds": 15.066032,
+    "decode_seconds": 4.184395,
+    "sampling": "greedy",
+    "model_forward": true,
+    "performance_qualification": false
+  },
+  "command": {
+    "command": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-hip/synapse-lie-glm53",
+      "--model",
+      "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+      "--prompt",
+      "What is 2 + 2? Reply in English.",
+      "--context",
+      "256",
+      "--max-new-tokens",
+      "96"
+    ],
+    "exit_code": 0,
+    "guard_reason": null,
+    "cpu_peak": 93.5,
+    "finished": "2026-10-07T19:58:29.762399+00:00"
+  },
+  "closure": {
+    "at": "2026-10-07T19:59:03.308219+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "release_sha256": "caa3a4397053ac480f918f7ba3f3e637f3ade03b3517b26f39e6a796de56bc3d",
+    "supervisor_retired": true,
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "original_lease_free": true,
+    "artifacts_verified": true,
+    "actual_gpu_exit_code": 0
+  },
+  "stdout_sha256": "803f9682e5b7232f32e1062baa7f154a0d84bacb7ba2f7de8225f40c3da0f438",
+  "stderr_sha256": "4361fffa0c27ece109796866fe15bd12d28605abd076139c30f4437056e3378f",
+  "quality_scope": "One short correct arithmetic answer with genuine original stop termination; not general task quality, HTTP, long context or performance qualification.",
+  "previous_failure": "r1 exits1 before main due mixed GCC/Clang ASan runtimes, kept separately; no original model forward"
+}
