@@ -24,10 +24,19 @@ typedef enum {LIE_QREQUEST_IDLE,LIE_QREQUEST_COMMIT,LIE_QREQUEST_DRAFT,LIE_QREQU
     LIE_QREQUEST_PROMPT_SAMPLE,LIE_QREQUEST_PROMPT_CAPTURE,LIE_QREQUEST_PROMPT_DRAFT} lie_cuda_qwen_request_phase;
 typedef struct {lie_cuda_qwen_request request;lie_qwen_mask mask;} lie_cuda_qwen_prompt_request;
 typedef struct {lie_cuda_qwen_request_phase phase;uint32_t streams,done_mask,error_mask,draft_streams;uint64_t round;} lie_cuda_qwen_request_status;
+/* Original MultiDecoder.copy configuration, default0. Exclusive startup before
+ * warmup/first request; no environment read or allocation in the engine. Every
+ * drafting Stream must prepare its min_match8 shared index before admission
+ * timing/prefill; AR Streams have none. Warmup follows this same configuration.
+ * Existing request/Stream option layouts are unchanged. */
+lie_status lie_cuda_qwen_requests_copy_configure(lie_cuda_qwen_collective *,uint32_t enabled,lie_error *);
 /* SAMPLED decode cohort only. Validate/copy bindings in original segment
  * order, retain each stream, plan original acceptance, capture chosen logits
  * BEFORE commit, then submit the existing partial State commit. Streams,
  * callback contexts and optional copy continuations survive DONE/checked close.
+ * Owned CopyIndex proposals run after the first MTP compute submission and
+ * length update, before head row selection; explicit copies cannot coexist
+ * with an owned index. No initial serial prompt copy query is introduced.
  * No new allocation/query/completion/queue/worker. Capture is an optional
  * same-queue C provider; no HOST wait or client token emission in begin. */
 lie_status lie_cuda_qwen_requests_begin(lie_cuda_qwen_collective *,const lie_cuda_qwen_request *,uint32_t,double confidence,lie_error *);

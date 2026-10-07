@@ -152,10 +152,15 @@ lie_status lie_qcol_draft_step(lie_cuda_qwen_collective *p,lie_error *e) {
         uint32_t ready;TRY(lie_qcol_mtp_stage(p,&p->mtp,windows,count,&ready,e));if(!ready)return LIE_OK;
         if(!p->draft_initial)TRY(lie_qcol_mtp_tables(p,&p->mtp,e));
         TRY(lie_qcol_mtp_compute(p,&p->mtp,1,1,e));
-        TRY(lie_draft_chain_computed(p->draft_chain,e));
+        TRY(lie_draft_chain_computed_begin(p->draft_chain,e));
         const lie_draft_chain_result *frontiers;uint32_t n;TRY(lie_draft_chain_results(p->draft_chain,&frontiers,&n,e));
         for(uint32_t i=0;i<n;++i)p->draft_positions[frontiers[i].slot]=frontiers[i].mtp_len;
         for(uint32_t i=0;i<count;++i)TRY(lie_qcol_fill(p->view.states[rows[i].slot].mtp_pos,p->draft_positions[rows[i].slot],4,p->stream,e));
+        /* Original _draft_all: compute/advance ALL accepted MTP contexts,
+         * then query copies, then pick only peers without a continuation.
+         * Python's CPU index runs after enqueue, without an extra GPU wait. */
+        if(!p->draft_initial && rows[0].source==LIE_DRAFT_MAIN_STREAMS)TRY(lie_qcol_requests_copies(p,rows,count,e));
+        TRY(lie_draft_chain_computed_finish(p->draft_chain,e));
         p->draft_packet_pending=p->initial_sample_pending=0;
         lie_cuda_draft_packet *packet=p->draft_initial?p->initial_packet:p->draft_packet;
         if(p->draft_initial && p->initial_confidence==0 && lie_draft_chain_state(p->draft_chain)==LIE_DRAFT_PICKS) {

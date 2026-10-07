@@ -12,6 +12,7 @@ _Static_assert(sizeof(double)==8 && FLT_RADIX==2 && DBL_MANT_DIG==53 && DBL_MAX_
                "Original Stream statistics require IEEE binary64");
 struct lie_stream {
     lie_stream_options options;size_t bytes;
+    lie_copy_index *copies;size_t copy_bytes;uint32_t copy_match;
     int32_t *prompt,*out,*context,*committed,*owed,*proposals,*window,*fresh;
     uint32_t out_n,context_n,committed_n,owed_at,owed_n,proposal_n,started,done,error,held,callback;
     uint64_t started_ns,finished_ns;
@@ -22,7 +23,9 @@ struct lie_stream {
 static lie_status fail(lie_error *e,const char *m) {if(e)snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID;}
 static int loan(const void *p,size_t n,size_t align) {uintptr_t at=(uintptr_t)p;return !n || (p && at%align==0 && n<=UINTPTR_MAX-at);}
 static int overlap(const void *a,size_t n,const void *b,size_t m) {uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;return n && m && (x<=y?y-x<n:x-y<m);}
-static int external(lie_stream *p,const void *v,size_t n,size_t align) {return loan(v,n,align) && !overlap(v,n,p,p->bytes);}
+static int external(lie_stream *p,const void *v,size_t n,size_t align) {
+    return loan(v,n,align) && !overlap(v,n,p,p->bytes) && !overlap(v,n,p->copies,p->copy_bytes);
+}
 static lie_status owner(lie_stream *p,lie_error *e) {return p && !p->callback?LIE_OK:fail(e,"Missing or callback-active request stream");}
 static int tokens(lie_stream *p,const int32_t *v,uint32_t n) {
     if(!external(p,v,(size_t)n*4,4))return 0;
@@ -48,6 +51,43 @@ lie_status lie_stream_create(const lie_stream_options *o,lie_stream **out,lie_er
     p->context=p->out+o->count;p->committed=p->context+o->prompt_rows+o->count;p->owed=p->committed+o->count;
     p->proposals=p->owed+o->count;p->window=p->proposals+o->depth;p->fresh=p->window+o->depth+1;
     memcpy(p->prompt,o->prompt,(size_t)o->prompt_rows*4);p->options.prompt=p->prompt;*out=p;return LIE_OK;
+}
+static lie_copy_index_options copy_options(const lie_stream_options *o,uint32_t min_match,size_t budget) {
+    return (lie_copy_index_options){LIE_COPY_INDEX_ABI,sizeof(lie_copy_index_options),o->prompt_rows+o->count,min_match,
+        o->depth>min_match?o->depth:min_match,budget};
+}
+lie_status lie_stream_copy_plan(const lie_stream_options *o,uint32_t min_match,size_t *out,lie_error *e) {
+    if(!out)return fail(e,"Missing original copy Stream size result");
+    size_t base;TRY(lie_stream_plan(o,&base,e));
+    if(!o->draft || !min_match)return fail(e,"Original copy drafting requires a drafting Stream and positive match length");
+    lie_copy_index_options index=copy_options(o,min_match,o->metadata_budget_bytes-base);size_t extra;
+    TRY(lie_copy_index_plan(&index,&extra,e));*out=base+extra;return LIE_OK;
+}
+lie_status lie_stream_copy_prepare(lie_stream *p,uint32_t min_match,lie_error *e) {
+    TRY(owner(p,e));if(p->started || p->done || p->held || p->copies)return fail(e,"Original copy index requires an unstarted unretained Stream");
+    size_t total;TRY(lie_stream_copy_plan(&p->options,min_match,&total,e));
+    lie_copy_index_options index=copy_options(&p->options,min_match,p->options.metadata_budget_bytes-p->bytes);
+    TRY(lie_copy_index_create(&index,&p->copies,e));p->copy_bytes=total-p->bytes;p->copy_match=min_match;return LIE_OK;
+}
+lie_status lie_stream_resources_get(lie_stream *p,lie_stream_resources *out,lie_error *e) {
+    TRY(owner(p,e));if(!external(p,out,sizeof(*out),_Alignof(lie_stream_resources)))return fail(e,"Invalid original Stream resource result");
+    lie_stream_resources r={.metadata_bytes=p->bytes+p->copy_bytes};
+    if(p->copies)TRY(lie_copy_index_snapshot(p->copies,&r.copies,e));*out=r;return LIE_OK;
+}
+lie_status lie_stream_copy_propose(lie_stream *p,const int32_t *fresh,uint32_t n,uint32_t room,const int32_t **out,uint32_t *count,lie_error *e) {
+    TRY(owner(p,e));
+    if(!p->started || p->done || !n || n>p->options.depth+1 || n>p->options.count-p->out_n || room>p->options.depth ||
+       room>p->options.count-p->out_n-n || !tokens(p,fresh,n) ||
+       !external(p,out,sizeof(*out),_Alignof(int32_t *)) || !external(p,count,sizeof(*count),_Alignof(uint32_t)) ||
+       overlap(out,sizeof(*out),count,sizeof(*count)) || overlap(out,sizeof(*out),fresh,(size_t)n*4) || overlap(count,sizeof(*count),fresh,(size_t)n*4))
+        return fail(e,"Invalid original temporary copy context");
+    if(!p->copies || !room){*out=NULL;*count=0;return LIE_OK;}
+    memcpy(p->context+p->context_n,fresh,(size_t)n*4);
+    uint32_t proposed;const int32_t *proposal;
+    TRY(lie_copy_index_propose(p->copies,p->context,p->context_n+n,room>p->copy_match?room:p->copy_match,&proposal,&proposed,e));
+    /* context_n never changes: Python removes the temporary fresh suffix
+     * after querying. The retained index DOES keep these newly indexed grams. */
+    *out=proposal;*count=proposed<room?proposed:room;return LIE_OK;
 }
 lie_status lie_stream_start(lie_stream *p,uint64_t now,lie_error *e) {
     TRY(owner(p,e));if(p->started || p->done)return fail(e,"Original stream has already started");
@@ -155,5 +195,6 @@ lie_status lie_stream_hold(lie_stream *p,lie_error *e) {TRY(owner(p,e));if(p->he
 lie_status lie_stream_release(lie_stream *p,lie_error *e) {TRY(owner(p,e));if(!p->held)return fail(e,"Original stream is not retained");p->held=0;return LIE_OK;}
 lie_status lie_stream_close(lie_stream **out,lie_error *e) {
     if(!out)return fail(e,"Missing original stream close result");
-    lie_stream *p=*out;if(!p)return LIE_OK;TRY(owner(p,e));if(p->held)return fail(e,"Original request stream is still retained");free(p);*out=NULL;return LIE_OK;
+    lie_stream *p=*out;if(!p)return LIE_OK;TRY(owner(p,e));if(p->held)return fail(e,"Original request stream is still retained");
+    lie_copy_index_close(&p->copies);free(p);*out=NULL;return LIE_OK;
 }

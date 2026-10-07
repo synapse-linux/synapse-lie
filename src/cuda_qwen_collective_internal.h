@@ -122,7 +122,7 @@ struct lie_cuda_qwen_collective {
     lie_qwen_mask prompt_masks[LIE_QCOL_SLOTS];
     lie_cuda_span prompt_logits[LIE_QCOL_SLOTS];
     lie_cuda_qwen_request_status request_status;
-    uint32_t request_retained,request_callback,request_prompt,request_index;
+    uint32_t request_retained,request_callback,request_prompt,request_index,copy_enabled;
     double request_confidence;
     uint64_t *ngram_ids;
     lie_qcol_batch batch[2];
@@ -183,6 +183,7 @@ lie_status lie_qcol_sample_step(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_prompt_sample(lie_cuda_qwen_collective *,lie_cuda_span,lie_error *);
 lie_status lie_qcol_verify_plan(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_verification *,uint32_t,lie_error *);
 lie_status lie_qcol_requests_release(lie_cuda_qwen_collective *,lie_error *);
+lie_status lie_qcol_requests_copies(lie_cuda_qwen_collective *,const lie_draft_chain_window *,uint32_t,lie_error *);
 static inline int lie_qcol_request_active(const lie_cuda_qwen_collective *p) {
     return p->request_retained!=0;
 }

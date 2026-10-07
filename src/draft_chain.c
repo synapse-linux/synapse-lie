@@ -70,19 +70,36 @@ lie_status lie_draft_chain_next(lie_draft_chain *c,const lie_draft_chain_window 
     if(!c || c->phase!=LIE_DRAFT_NEXT || !out || !n)return fail(e,LIE_INVALID,"Draft numerical windows are not ready");
     *out=c->next;*n=c->next_count;return LIE_OK;
 }
-lie_status lie_draft_chain_computed(lie_draft_chain *c,lie_error *e) {
+lie_status lie_draft_chain_computed_begin(lie_draft_chain *c,lie_error *e) {
     if(!c || c->phase!=LIE_DRAFT_NEXT)return fail(e,LIE_INVALID,"No submitted draft computation");
     for(uint32_t i=0;i<c->next_count;++i) {lie_draft_chain_window w=c->next[i];lie_draft_chain_result *r=c->results+c->by_slot[w.slot];
         if(w.rows>c->capacity[w.slot]-r->mtp_len)return fail(e,LIE_RESOURCE_LIMIT,"Draft head context exceeds cache capacity");
     }
-    c->pick_count=0;uint32_t at=0;
     for(uint32_t i=0;i<c->next_count;++i) {lie_draft_chain_window w=c->next[i];lie_draft_chain_result *r=c->results+c->by_slot[w.slot];
         r->mtp_len+=w.rows;if(!c->initial)++r->mtp_drafted;
+    }
+    c->phase=LIE_DRAFT_ABSORBED;return LIE_OK;
+}
+lie_status lie_draft_chain_copies(lie_draft_chain *c,uint32_t slot,const int32_t *tokens,uint32_t n,lie_error *e) {
+    if(!c || c->phase!=LIE_DRAFT_ABSORBED || !c->initial || slot>=c->options.slots || c->by_slot[slot]==UINT32_MAX ||
+       !c->room[slot] || n>c->room[slot] || (n && !input(c,tokens,(size_t)n*4,_Alignof(int32_t))))
+        return fail(e,LIE_INVALID,"Copy proposals require the first submitted MTP absorption");
+    for(uint32_t i=0;i<n;++i)if(tokens[i]<0 || (uint32_t)tokens[i]>=c->options.vocabulary)return fail(e,LIE_INVALID,"Copy proposal is outside vocabulary");
+    if(n)memcpy(c->tokens+(size_t)slot*c->options.depth,tokens,(size_t)n*4);
+    c->copies[slot]=n;return LIE_OK;
+}
+lie_status lie_draft_chain_computed_finish(lie_draft_chain *c,lie_error *e) {
+    if(!c || c->phase!=LIE_DRAFT_ABSORBED)return fail(e,LIE_INVALID,"No absorbed draft cohort awaits row selection");
+    c->pick_count=0;uint32_t at=0;
+    for(uint32_t i=0;i<c->next_count;++i) {lie_draft_chain_window w=c->next[i];lie_draft_chain_result *r=c->results+c->by_slot[w.slot];
         if(c->initial && c->copies[w.slot])r->count=c->copies[w.slot];
         else c->picks[c->pick_count++]=(lie_draft_chain_pick_row){w.slot,i,at+w.rows-1,c->positions[w.slot]+1+c->generation};
         at+=w.rows;
     }
     c->initial=0;c->phase=c->pick_count?LIE_DRAFT_PICKS:LIE_DRAFT_DONE;return LIE_OK;
+}
+lie_status lie_draft_chain_computed(lie_draft_chain *c,lie_error *e) {
+    lie_status r=lie_draft_chain_computed_begin(c,e);return r==LIE_OK?lie_draft_chain_computed_finish(c,e):r;
 }
 lie_status lie_draft_chain_pick_rows(lie_draft_chain *c,const lie_draft_chain_pick_row **out,uint32_t *n,lie_error *e) {
     if(!c || c->phase!=LIE_DRAFT_PICKS || !out || !n)return fail(e,LIE_INVALID,"Draft candidate rows are not ready");

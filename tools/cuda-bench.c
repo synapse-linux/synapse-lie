@@ -39,7 +39,7 @@ static uint64_t now_ns(void) {
 struct bench_options {
     const char *model,*tokens,*output;
     uint32_t context,chunk,outputs,users,kv_bits,timeout,plan_only,ignore_eos,keep_prefill_logits,io_workers;
-    uint32_t resident,warmups,repetitions,host_sampling,original_gdn,draft;
+    uint32_t resident,warmups,repetitions,host_sampling,original_gdn,draft,mtp_copy;
     uint64_t budget;
     double decode_share,confidence;
     lie_sampling sampling;
@@ -61,6 +61,7 @@ static int real(const char *s,double *out) {
 }
 static int options(int argc,char **argv,struct bench_options *out) {
     struct bench_options o={.output="-",.context=8192,.chunk=256,.outputs=32,.users=1,.kv_bits=8,.timeout=600,.io_workers=16,.repetitions=1,.confidence=.7,.sampling={1234,1,.95,20}};
+    const char *copy_environment=getenv("TENSORFOLD_MTP_COPY");o.mtp_copy=copy_environment && !strcmp(copy_environment,"1");
     uint32_t share_requested=0;
     for(int i=1;i<argc;++i) {
         const char *key=argv[i];
@@ -96,6 +97,7 @@ static int options(int argc,char **argv,struct bench_options *out) {
             else if(!strcmp(key,"--repetitions")) { o.repetitions=(uint32_t)n;o.resident=1; }
             else if(!strcmp(key,"--timeout"))o.timeout=(uint32_t)n;
             else if(!strcmp(key,"--top-k"))o.sampling.top_k=(uint32_t)n;
+            else if(!strcmp(key,"--mtp-copy")) {if(n>1)return 0;o.mtp_copy=(uint32_t)n;}
             else if(!strcmp(key,"--memory-budget-mib"))o.budget=n*MIB;
             else return 0;
         }
@@ -105,7 +107,7 @@ static int options(int argc,char **argv,struct bench_options *out) {
        !o.io_workers || o.io_workers>64 || !o.context || o.context>BENCH_CONTEXT || !o.chunk || o.chunk>o.context ||
        !o.outputs || o.outputs>BENCH_OUTPUT || o.outputs>=o.context || !o.users || o.users>BENCH_USERS ||
        (o.kv_bits!=8 && o.kv_bits!=16) || !o.timeout || o.timeout>7200 || (!o.plan_only && !o.budget) ||
-       (share_requested && o.original_gdn!=2) || (o.draft && (o.original_gdn!=2 || o.host_sampling)))return 0;
+       (share_requested && o.original_gdn!=2) || ((o.draft || o.mtp_copy) && (o.original_gdn!=2 || o.host_sampling)))return 0;
     *out=o;return 1;
 }
 static int whitespace(int c) { return c==' ' || c=='\n' || c=='\r' || c=='\t' || c=='\v' || c=='\f'; }
@@ -216,7 +218,7 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
         if(!o->host_sampling) {
             lie_stream_options stream={.abi_version=1,.struct_bytes=sizeof(stream),.prompt_rows=n,.count=o->outputs,
                 .depth=p->collective.depth,.vocabulary=c->vocab,.draft=o->draft,.stop_eos=!o->ignore_eos,.metadata_budget_bytes=SIZE_MAX};
-            size_t bytes;r=lie_stream_plan(&stream,&bytes,e);if(r!=LIE_OK)return r;
+            size_t bytes;r=o->mtp_copy && o->draft?lie_stream_copy_plan(&stream,8,&bytes,e):lie_stream_plan(&stream,&bytes,e);if(r!=LIE_OK)return r;
             if(bytes>UINT64_MAX/o->users || !add(&p->accounted,(uint64_t)bytes*o->users))return LIE_RESOURCE_LIMIT;
         }
     }
@@ -538,6 +540,7 @@ static void usage(void) {
           "  --decode-share N      Original live decode/pass time share (default 0; collective only)\n"
           "  --mode ar|mtp         Shared original Stream requests (default ar; collective/device only)\n"
           "  --mtp-confidence N    Original initial/grouped MTP threshold, 0..1 (default 0.7)\n"
+          "  --mtp-copy 0|1        Original indexed copy drafts (default 0; TENSORFOLD_MTP_COPY=1 enables)\n"
 #endif
           "  --warmups N --repetitions N  Resident trials, one weight load (total <=128); original flow reuses slots\n"
           "  --prefill-heads  Compute unused intermediate prompt logits for comparison\n"

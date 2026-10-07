@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Additive copy_index.h ABI1 owns bounded frozen-key/occurrence token metadata
+and borrowed continuation output. Stream adds copy_plan/prepare/propose/
+resources_get without changing ABI1 option/status layouts. Its total ceiling
+includes the index, with no hot allocation; continued() does not carry it.
+Draft chain appends ABSORBED and splits frontier accounting, copy injection and
+row selection; existing computed remains their composition. Startup-only
+requests_copy_configure defaults0. Actual warm/controller/bench binding queries
+after MTP enqueue with no new queue/event/wait. Private sizes and new archive
+lie_copy_index require coherent rebuild. Links remain uncompiled/untested.
+[Ownership and qualification limits](CUDA-COPY-DRAFTING.md).
+
 Additive pending_rows replay ownership APIs transfer accepted rows to an exact
 caller-retained operand loan and attach their count at a disjoint restored
 preceding-bank range. Stable owner/ID/nonwrapping serial refuses stale tickets.

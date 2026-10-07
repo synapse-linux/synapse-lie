@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Current functional C17 source supplies original indexed copy drafting in the
+shared core/Stream after first MTP enqueue and before remaining head sampling.
+It retains original min_match8 and longest/latest selection, with bounded
+metadata admission and no new worker/event/wait. Default remains0; the device
+collective bench accepts --mtp-copy and original environment, including warmup.
+Source is uncompiled/untested: native fit, whole-engine parity and performance
+remain pending after other functional blocks and grouped checks.
+[Scope](docs/CUDA-COPY-DRAFTING.md).
+
 Current functional C17 source also preserves accepted GDN K/V/G/beta operands
 of omitted/waiting streams across shared-scratch generations, then restores
 those exact inputs to the original tree. Ordinary all-selected rounds add no

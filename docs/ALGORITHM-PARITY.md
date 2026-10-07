@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Current functional source adds the concrete shared C17 original CopyIndex:
+frozen keys/chronological occurrences, longest/latest continuation and
+max(room,8) before clipping. Actual request control queries after initial MTP
+enqueue/length updates, preserving absorption for copied peers. Startup/warm/
+bench configuration and finite metadata ownership are connected. No new wait,
+event, queue or worker; no compile/test/sanitizer/SDK/model/GPU/performance run.
+Logprob/grammar/window/configuration blocks remain before grouped checks.
+[Unqualified scope and memory-fit gate](CUDA-COPY-DRAFTING.md).
+
 Current functional C17 source also preserves accepted GDN K/V/G/beta operands
 of omitted/waiting streams across shared-scratch generations, then restores
 those exact inputs to the original tree. Ordinary all-selected rounds add no

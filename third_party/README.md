@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+Unqualified MIT C17 copy-index/Stream/request control translates frozen
+TensorFold17c73e18 qwen3_5.cuda.decode.CopyIndex and its qwen4_exp.cuda.multi
+admit/_draft_all call sites. Frozen bytes and TensorFold-LICENSE stay unchanged.
+Open-addressing storage retains original immutable tuple/occurrence semantics;
+it adds no Python/NumPy/ATen runtime, GPU numerical kernel or HTTP-owned state.
+The shared warm/bench source selects default0 configuration, not a qualified
+performance gain. [Scope](../docs/CUDA-COPY-DRAFTING.md).
+
 Current unqualified serial prompt/initial-MTP and confidence0 mapped sampling
 control translates frozen TensorFold17c73e18 `_joined`, `draft`, `absorb` and
 `sample_mapped`. New numerical vector indexing translates selected

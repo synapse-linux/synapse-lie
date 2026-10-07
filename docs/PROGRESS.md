@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original indexed copy drafting — source WIP, 2026-10-07
+
+Shared C17 CopyIndex owns frozen keys and chronological occurrences, with
+original longest/latest selection and incremental indexing that does not
+rewind. Stream owns admitted storage and temporary accepted-token extension;
+max(room,8) precedes clipping. Actual request control queries after first MTP
+enqueue/length update, before remaining head row selection. Copied peers still
+perform initial absorption; no extra worker, queue, event or synchronization.
+
+Startup configuration retains default0. Warmup and actual collective bench
+prepare/retire indexes; --mtp-copy and original environment select the option.
+Plans/resources/JSONL expose metadata. Source is uncompiled/untested: no build/
+test/sanitizer/SDK/model/GPU/performance run. Logprob/grammar/window/configuration
+blocks remain before grouped checks and integrated qualification.
+[Scope, memory reservation and remaining gates](CUDA-COPY-DRAFTING.md).
+
 ## Accepted GDN operands while waiting — source WIP, 2026-10-07
 
 Adds model/device-independent replay ownership metadata to the shared C17 core

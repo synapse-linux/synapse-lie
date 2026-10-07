@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Original indexed copy drafting source WIP — 2026-10-07
+
+feature/dgx-spark advances local functional source before grouped checks, per
+owner instruction. No build/test/sanitizer/SDK/GPU/model/hash/conversion/fetch,
+installation/tuning/reference restart or remote action occurs. No own .157/
+.158/.161/TB job/build/client/handle/lease/window/waiter/reservation exists or is
+proposed. Peer root r46 .161 and Q2 .157 verified releases remain peer receipts,
+not admission for this worktree. Fresh global admission/ownership/lease precedes
+eventual own GPU work. [Source and receipt](CUDA-COPY-DRAFTING.md).
+
 ## Accepted waiting GDN operand source WIP — 2026-10-07
 
 feature/dgx-spark continues local functional C17 ownership/plane binding before

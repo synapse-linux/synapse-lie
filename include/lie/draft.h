@@ -31,7 +31,7 @@ typedef struct {
     uint32_t slot,mtp_len,mtp_drafted,count;
     const int32_t *tokens;
 } lie_draft_chain_result;
-typedef enum {LIE_DRAFT_IDLE,LIE_DRAFT_NEXT,LIE_DRAFT_PICKS,LIE_DRAFT_DONE} lie_draft_chain_phase;
+typedef enum {LIE_DRAFT_IDLE,LIE_DRAFT_NEXT,LIE_DRAFT_PICKS,LIE_DRAFT_DONE,LIE_DRAFT_ABSORBED} lie_draft_chain_phase;
 /* Exclusive caller, bounded metadata only. Exact original _draft_all policy;
  * no worker, numerical execution, wait, State commit or output publication.
  * Numerical owner must stage/execute each NEXT window before computed, and
@@ -43,6 +43,13 @@ lie_status lie_draft_chain_create(const lie_draft_chain_options *,lie_draft_chai
 lie_status lie_draft_chain_begin(lie_draft_chain *,const lie_draft_chain_stream *,uint32_t,double confidence,lie_error *);
 lie_status lie_draft_chain_next(lie_draft_chain *,const lie_draft_chain_window **,uint32_t *,lie_error *);
 lie_status lie_draft_chain_computed(lie_draft_chain *,lie_error *);
+/* Additive split of computed: publish independent logical MTP frontiers,
+ * permit original CPU copy proposals after first absorption, then select
+ * remaining head rows. No numerical completion or HOST synchronization is
+ * implied. Existing computed is the same begin+finish with supplied copies. */
+lie_status lie_draft_chain_computed_begin(lie_draft_chain *,lie_error *);
+lie_status lie_draft_chain_copies(lie_draft_chain *,uint32_t slot,const int32_t *,uint32_t,lie_error *);
+lie_status lie_draft_chain_computed_finish(lie_draft_chain *,lie_error *);
 lie_status lie_draft_chain_pick_rows(lie_draft_chain *,const lie_draft_chain_pick_row **,uint32_t *,lie_error *);
 lie_status lie_draft_chain_picked(lie_draft_chain *,const lie_draft_pick *,uint32_t,lie_error *);
 lie_status lie_draft_chain_results(lie_draft_chain *,const lie_draft_chain_result **,uint32_t *,lie_error *);

@@ -2,6 +2,7 @@
 #ifndef LIE_STREAM_H
 #define LIE_STREAM_H
 #include "lie/executor.h"
+#include "lie/copy_index.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -29,12 +30,26 @@ typedef struct {
     uint32_t outputs,context_rows,committed,proposals,owed,started,done,error;
     lie_stream_stats stats;
 } lie_stream_status;
+typedef struct {size_t metadata_bytes;lie_copy_index_status copies;} lie_stream_resources;
 /* Original CUDA Stream bookkeeping, shared by every client. Bounded HOST
  * metadata only; prompt is copied at admission. No model forward, sampling,
  * worker, device, allocation during take/count/commit/window or implicit clock.
  * Exclusive caller; supplied timestamps are monotonic nanoseconds. */
 lie_status lie_stream_plan(const lie_stream_options *,size_t *,lie_error *);
 lie_status lie_stream_create(const lie_stream_options *,lie_stream **,lie_error *);
+/* Optional original CopyIndex, prepared once before admission timing/start.
+ * Plan returns TOTAL Stream+index storage; prepare uses the Stream's existing
+ * total metadata ceiling. Disabled Streams allocate no index. continued()
+ * deliberately starts with no index, as the original newly admitted Stream. */
+lie_status lie_stream_copy_plan(const lie_stream_options *,uint32_t min_match,size_t *,lie_error *);
+lie_status lie_stream_copy_prepare(lie_stream *,uint32_t min_match,lie_error *);
+lie_status lie_stream_resources_get(lie_stream *,lie_stream_resources *,lie_error *);
+/* After first collective MTP absorption, before take: temporarily append fresh
+ * accepted tokens to context, propose(max(room,min_match)), clip to room, then
+ * remove the temporary context extension. Preserves the original minimum-match
+ * rule even when room<min_match. Output is borrowed until propose/close; no
+ * output/count/context publication, callback, allocation or model operation. */
+lie_status lie_stream_copy_propose(lie_stream *,const int32_t *fresh,uint32_t,uint32_t room,const int32_t **,uint32_t *,lie_error *);
 lie_status lie_stream_start(lie_stream *,uint64_t now_ns,lie_error *);
 /* Same original out/context extension, accepted count, owed-prefix check,
  * fresh-only emission and error/stop/count/EOS completion order. Validation

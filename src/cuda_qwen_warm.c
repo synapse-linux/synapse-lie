@@ -16,7 +16,7 @@ struct lie_qcol_warm {
     lie_stream *request;
     int32_t *prompt;
     uint32_t filling,ending,limit,cached,admission_timed;
-    uint64_t bytes,stream_bytes,prompt_bytes,last_ns,decode_started,prefill_started;
+    uint64_t bytes,stream_bytes,stream_base_bytes,prompt_bytes,last_ns,decode_started,prefill_started;
 };
 static lie_status fail(lie_error *e,lie_status r,const char *m) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",m);return r;
@@ -32,7 +32,7 @@ static int overlaps(const void *a,uint64_t n,const void *b,uint64_t m) {
 static int output(lie_cuda_qwen_collective *p,const void *v,uint64_t bytes,uint32_t align) {
     uintptr_t at=(uintptr_t)v;return v && at%align==0 && bytes<=UINTPTR_MAX-at &&
         !overlaps(v,bytes,p,sizeof(*p)) && (!p->warm || (!overlaps(v,bytes,p->warm,sizeof(*p->warm)) &&
-        !overlaps(v,bytes,p->warm->prompt,p->warm->prompt_bytes) && !overlaps(v,bytes,p->warm->request,p->warm->stream_bytes)));
+        !overlaps(v,bytes,p->warm->prompt,p->warm->prompt_bytes) && !overlaps(v,bytes,p->warm->request,p->warm->stream_base_bytes)));
 }
 static lie_status free_request(lie_cuda_qwen_collective *p,lie_error *e) {
     lie_qcol_warm *w=p->warm;
@@ -64,16 +64,19 @@ lie_status lie_cuda_qwen_warm_begin(lie_cuda_qwen_collective *p,const lie_cuda_q
     uint32_t n=(uint32_t)(original<room?original:room),limit;
     TRY(lie_cache_policy_output_limit(p->options.capacity,n,p->options.depth,2,&limit,e));
     lie_stream_options stream={1,sizeof(stream),n,limit,p->options.depth,p->c->vocab,1,o->stop_eos,NULL,NULL,NULL,SIZE_MAX};
-    size_t stream_bytes;TRY(lie_stream_plan(&stream,&stream_bytes,e));
+    size_t stream_bytes,base_bytes;TRY(lie_stream_plan(&stream,&base_bytes,e));
+    if(p->copy_enabled)TRY(lie_stream_copy_plan(&stream,8,&stream_bytes,e));else stream_bytes=base_bytes;
+    stream.metadata_budget_bytes=stream_bytes;
     uint64_t bytes=sizeof(lie_qcol_warm)+(uint64_t)n*4+stream_bytes;
     if(bytes>SIZE_MAX || bytes>p->options.metadata_budget_bytes-p->sizes.metadata_bytes)
         return fail(e,LIE_RESOURCE_LIMIT,"Original warmup metadata exceeds collective budget");
     lie_qcol_warm *w=calloc(1,sizeof(*w));if(!w)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate original warmup ownership");
-    p->warm=w;w->options=*o;w->bytes=bytes;w->prompt_bytes=(uint64_t)n*4;w->stream_bytes=stream_bytes;
+    p->warm=w;w->options=*o;w->bytes=bytes;w->prompt_bytes=(uint64_t)n*4;w->stream_bytes=stream_bytes;w->stream_base_bytes=base_bytes;
     p->sizes.metadata_bytes+=bytes;w->last_ns=now;w->status=(lie_cuda_qwen_warm_status){.phase=LIE_QWARM_FILL,.prompt_rows=n,.started_ns=now};
     memcpy(w->saved,p->main_sampling,(size_t)p->options.slots*sizeof(*w->saved));
     w->prompt=calloc(n,4);if(!w->prompt){p->phase=LIE_QCOL_FAILED;w->status.phase=LIE_QWARM_FAILED;return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate original zero-token warm prompt");}
     stream.prompt=w->prompt;lie_status r=lie_stream_create(&stream,&w->request,e);
+    if(r==LIE_OK && p->copy_enabled)r=lie_stream_copy_prepare(w->request,8,e);
     if(r!=LIE_OK){p->phase=LIE_QCOL_FAILED;w->status.phase=LIE_QWARM_FAILED;return r;}
     lie_draft_sampling greedy[LIE_QCOL_SLOTS]={0};p->warm_active=p->warm_call=1;
     r=lie_cuda_qwen_collective_sampling_configure(p,greedy,p->options.slots,e);

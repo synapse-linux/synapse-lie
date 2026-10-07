@@ -14,9 +14,38 @@ static int loan(lie_cuda_qwen_collective *p,const void *v,size_t n,size_t align)
 static uint32_t ends(const lie_cuda_qwen_collective *p,lie_stream_status s,const int32_t **eos) {
     *eos=(const int32_t *)p->c->eos;return s.stop_eos?p->c->eos_count:0;
 }
+lie_status lie_cuda_qwen_requests_copy_configure(lie_cuda_qwen_collective *p,uint32_t enabled,lie_error *e) {
+    TRY(lie_qcol_owner(p,0,e));
+    if(enabled>1 || p->phase!=LIE_QCOL_IDLE || p->warm || p->rounds || p->next_stream_id || lie_qcol_request_active(p))
+        return fail(e,"Original copy drafting configuration requires exclusive startup");
+    p->copy_enabled=enabled;return LIE_OK;
+}
+static lie_status copy_binding(lie_cuda_qwen_collective *p,lie_stream_status s,lie_stream_resources resources,lie_error *e) {
+    if((resources.copies.metadata_bytes && (!p->copy_enabled || !s.draft || resources.copies.min_match!=8)) ||
+       (p->copy_enabled && s.draft && !resources.copies.metadata_bytes))
+        return fail(e,"Request copy index differs from the original engine configuration");
+    return LIE_OK;
+}
 lie_status lie_qcol_requests_release(lie_cuda_qwen_collective *p,lie_error *e) {
     for(uint32_t i=0;i<p->request_status.streams;++i)if(p->request_retained&(1u<<i)) {
         TRY(lie_stream_release(p->requests[i].stream,e));p->request_retained&=~(1u<<i);
+    }
+    return LIE_OK;
+}
+lie_status lie_qcol_requests_copies(lie_cuda_qwen_collective *p,const lie_draft_chain_window *windows,uint32_t n,lie_error *e) {
+    if(!p->copy_enabled || p->request_status.phase!=LIE_QREQUEST_DRAFT)return LIE_OK;
+    for(uint32_t j=0;j<n;++j) {
+        uint32_t i=0;while(i<p->request_status.streams && p->requests[i].slot!=windows[j].slot)++i;
+        if(i==p->request_status.streams)return fail(e,"Absorbed draft has no retained original request");
+        const lie_cuda_qwen_request *r=p->requests+i;
+        if(r->copy_count)continue; /* Explicit lower-level proposal, no owned index. */
+        lie_stream_status state;TRY(lie_stream_snapshot(r->stream,&state,e));
+        const lie_cuda_qwen_collective_verified *v=p->verified+i;
+        if(state.count-state.outputs<v->kept)return fail(e,"Copy context exceeds the remaining output count");
+        uint32_t room=state.count-state.outputs-v->kept;if(room>p->options.depth)room=p->options.depth;
+        const int32_t *tokens;uint32_t count;
+        TRY(lie_stream_copy_propose(r->stream,v->tokens,v->kept,room,&tokens,&count,e));
+        TRY(lie_draft_chain_copies(p->draft_chain,r->slot,tokens,count,e));
     }
     return LIE_OK;
 }
@@ -28,9 +57,11 @@ static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_request 
     for(uint32_t i=0;i<n;++i) {
         lie_qcol_segment s=p->batch[0].segments[i];const lie_cuda_qwen_request *r=requests+i;
         lie_stream_status state;TRY(lie_stream_snapshot(r->stream,&state,e));
+        lie_stream_resources resources;TRY(lie_stream_resources_get(r->stream,&resources,e));
+        TRY(copy_binding(p,state,resources,e));
         if(r->slot!=s.slot || state.done || !state.started || !state.outputs || state.vocabulary!=p->c->vocab || state.depth!=p->options.depth ||
            state.prompt_rows!=p->prompt_rows[s.slot] || state.count>p->output_limits[s.slot] || state.outputs>=state.count ||
-           r->copy_count>p->options.depth || (r->copy_count && !loan(p,r->copy_tokens,(size_t)r->copy_count*4,4)))return fail(e,"Original request metadata differs from its sampled State");
+           r->copy_count>p->options.depth || (r->copy_count && (!loan(p,r->copy_tokens,(size_t)r->copy_count*4,4) || resources.copies.metadata_bytes)))return fail(e,"Original request metadata differs from its sampled State");
         const int32_t *window;uint32_t rows;TRY(lie_stream_window(r->stream,&window,&rows,e));
         const int32_t *ids=(const int32_t *)p->batch[0].b.tensors[LIE_QWB_IDS_HOST].data+s.at;
         if(rows!=s.rows || memcmp(window,ids,(size_t)rows*4))return fail(e,"Original request window differs from executed tokens");
@@ -87,6 +118,7 @@ lie_status lie_cuda_qwen_prompts_begin(lie_cuda_qwen_collective *p,const lie_cud
     for(uint32_t j=0;j<p->batch[1].count;++j)if(p->batch[1].segments[j].logits) {
         uint32_t slot=p->batch[1].segments[j].slot;const lie_cuda_qwen_request *r=&requests[i].request;
         lie_stream_status state;TRY(lie_stream_snapshot(r->stream,&state,e));
+        lie_stream_resources resources;TRY(lie_stream_resources_get(r->stream,&resources,e));TRY(copy_binding(p,state,resources,e));
         if(r->slot!=slot || state.started || state.done || state.outputs || state.vocabulary!=p->c->vocab || state.depth!=p->options.depth ||
            state.prompt_rows!=p->prompt_rows[slot] || state.count>p->output_limits[slot] || r->copy_count)
             return fail(e,"Prompt stream metadata differs from its retired State");
