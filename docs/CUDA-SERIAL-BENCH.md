@@ -104,3 +104,8 @@ the original loaded model rather than infer success from config metadata. Fresh
 global coordination and original host leases precede SDK/artifact/remote/GPU
 activity. Terminal Bench remains last. No whole-engine parity, memory fit or new
 PP/TG result is claimed by this checkpoint.
+
+The following shared [table-page helper checkpoint](CUDA-SERIAL-LOADING.md)
+compiles and passes four focused HOST and ASan/UBSan controls. It implements
+original buffered spans and lock rollback independently of HTTP/model policy;
+complete overlapping loader selection remains pending.

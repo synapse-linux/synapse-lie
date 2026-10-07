@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+## Original table-page loading state
+
+Table-page locks are separate from neural attention KV State and prefix reuse.
+A caller-owned lock set retains the concrete component prefix through failed
+rollback/unlock. Its ranges, mapping views and pinned FD survive until checked
+retirement. Mapped-PLE close checks every group for outstanding locks before
+unmapping any group. Standalone HOST controls do not qualify OS pinning or model
+State; full overlapping cold-loader selection is still pending.
+
 ## Serial benchmark State projection
 
 The actual serial client freezes returned and committed IDs, full internal

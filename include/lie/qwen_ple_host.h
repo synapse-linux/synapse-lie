@@ -2,6 +2,7 @@
 #ifndef LIE_QWEN_PLE_HOST_H
 #define LIE_QWEN_PLE_HOST_H
 #include "lie/qwen_ple_weights.h"
+#include "lie/table_pages.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -17,6 +18,11 @@ typedef struct {
  * Plans are metadata-only; virtual bytes are not resident/page-cache bytes. */
 lie_status lie_qwen_ple_host_plan(const lie_qwen_ple_weights *,uint32_t count,uint32_t workers,lie_qwen_ple_host_sizes *,lie_error *);
 lie_status lie_qwen_ple_host_create(const lie_qwen_ple_weights *,uint32_t workers,uint64_t heap_budget,lie_qwen_ple_host **,lie_error *);
+/* Original startup array order: all shard words, then scales, then biases.
+ * Returns borrowed ranges into the existing mappings without payload access.
+ * Host/mappings remain alive through page reads and checked lock retirement.
+ * count==NULL or insufficient range capacity refuses before output writes. */
+lie_status lie_qwen_ple_host_page_ranges(const lie_qwen_ple_host *,lie_table_page_range *,uint32_t capacity,uint32_t *count,lie_error *);
 /* Same plan from immutable retained groups; avoids regrouping file metadata
  * on the hot current/future reader path. */
 lie_status lie_qwen_ple_host_gather_layout(const lie_qwen_ple_host *,uint32_t count,lie_qwen_ple_host_sizes *,lie_error *);

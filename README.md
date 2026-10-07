@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The shared C17 [original table-page helpers](docs/CUDA-SERIAL-LOADING.md) now
+compile and pass focused HOST/ASan/UBSan controls. They preserve original
+16 MiB buffered spans, bounded eight-reader policy and best-effort lock rollback.
+Complete overlapping cold loading and real model/GPU parity remain pending.
+
 The benchmark now selects the shared C17 serial engine with `--gdn-flow serial`,
 including startup/warm, cached prefill, first output, AR/MTP and a lazy independent
 no-draft twin. It reports original raw PP/TG windows, cache counts and actual

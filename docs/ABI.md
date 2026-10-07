@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+## Shared original table-page helpers
+
+`table_pages.h` adds generic mapped component ranges, exact page-read plans and
+caller-owned lock sets. Prefetch borrows scratch/ranges and a bounded dispatcher
+through full completion. The dispatcher admits the planned jobs, executes each
+once with at most the admitted readers concurrently and drains every invoked
+item on error. The helper allocates nothing and creates no threads. Existing
+public structure layouts stay unchanged; private mapping storage grows for
+outstanding locks, reported by its storage planner. Checked mapping and
+mapped-PLE close refuse those locks. Whole cold-loader selection is pending.
+
 ## Serial client metadata and dependency ABI
 
 Engine metadata planning exposes complete primary/optional twin/cache/request/

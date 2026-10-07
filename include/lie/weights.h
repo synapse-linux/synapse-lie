@@ -49,6 +49,18 @@ lie_status lie_weight_mapping_open(const lie_weight_file *,lie_weight_mapping **
 const lie_weight_file *lie_weight_mapping_file(const lie_weight_mapping *);
 lie_status lie_weight_mapping_view(const lie_weight_mapping *,size_t tensor,uint64_t offset,size_t bytes,const void **,lie_error *);
 lie_status lie_weight_mapping_check(const lie_weight_mapping *,lie_error *);
+/* Whole-table startup page reads use the already-owned file descriptor and
+ * buffered pread, preserving page-cache warming under RANDOM mappings. These
+ * helpers validate a borrowed mapping span; they never read through its pages
+ * or create workers. Read destinations must not overlap the mapping. */
+lie_status lie_weight_mapping_span_check(const lie_weight_mapping *,const void *,size_t,lie_error *);
+lie_status lie_weight_mapping_read_span(const lie_weight_mapping *,const void *,size_t,void *,lie_error *);
+/* Creator-owned best-effort mlock: a system refusal returns OK/locked0. Each
+ * successful lock must be unlocked before checked mapping close. An unlock
+ * failure keeps that concrete lock and mapping alive for a checked retry. */
+lie_status lie_weight_mapping_lock_span(lie_weight_mapping *,const void *,size_t,uint32_t *locked,lie_error *);
+lie_status lie_weight_mapping_unlock_span(lie_weight_mapping *,const void *,size_t,lie_error *);
+uint64_t lie_weight_mapping_locked_views(const lie_weight_mapping *);
 /* Failed munmap retains the live mapping/borrowed file for a checked retry. */
 lie_status lie_weight_mapping_close(lie_weight_mapping **,lie_error *);
 

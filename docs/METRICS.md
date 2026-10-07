@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+## Original table-page planning
+
+Table-page plans expose exact source bytes, logical 16 MiB jobs, admitted readers
+and requested scratch bytes. Scratch includes descriptors and up to eight
+16 MiB buffers for the original policy. These are loading-plan values, not RSS,
+pinned CUDA bytes or physical fit. Lock refusal/retained rollback state differs
+from prefetch success. Synthetic-file/fake-lock controls establish no model
+PP/TG throughput or reactive speedup; full cold-loader integration is pending.
+
 ## Serial benchmark timing and wire validation
 
 Actual serial records retain unrounded original prefill/decode windows, cached

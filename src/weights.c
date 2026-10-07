@@ -158,10 +158,11 @@ static bool same_file(int fd, const struct stat *identity) {
         s.st_ctim.tv_sec==identity->st_ctim.tv_sec && s.st_ctim.tv_nsec==identity->st_ctim.tv_nsec;
 }
 static bool unchanged(const lie_weight_file *f) { return same_file(f->fd,&f->identity); }
-struct lie_weight_mapping { const lie_weight_file *file;pthread_t owner;void *base;size_t bytes; };
+struct lie_weight_mapping { const lie_weight_file *file;pthread_t owner;void *base;size_t bytes;uint64_t locked_views; };
 size_t lie_weight_mapping_storage(void) { return sizeof(lie_weight_mapping); }
 uint64_t lie_weight_mapping_extent(const lie_weight_file *f) { return f && f->identity.st_size>0?(uint64_t)f->identity.st_size:0; }
 const lie_weight_file *lie_weight_mapping_file(const lie_weight_mapping *m) { return m?m->file:NULL; }
+uint64_t lie_weight_mapping_locked_views(const lie_weight_mapping *m) {return m?m->locked_views:0;}
 lie_status lie_weight_mapping_check(const lie_weight_mapping *m,lie_error *e) {
     if(!m || !m->base || !m->file)return fail(e,LIE_INVALID,"Missing read-only weight mapping");
     return unchanged(m->file)?LIE_OK:fail(e,LIE_BACKEND_FAILED,"Mapped weight file changed");
@@ -170,6 +171,7 @@ lie_status lie_weight_mapping_close(lie_weight_mapping **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing weight mapping handle");
     lie_weight_mapping *m=*out;if(!m)return LIE_OK;
     if(!pthread_equal(m->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Weight mapping belongs to another creator");
+    if(m->locked_views)return fail(e,LIE_INVALID,"Weight mapping still has locked table views");
     if(m->base && munmap(m->base,m->bytes))return fail(e,LIE_BACKEND_FAILED,"Cannot retire read-only weight mapping");
     free(m);*out=NULL;return LIE_OK;
 }
@@ -208,6 +210,55 @@ static bool read_all(int fd, uint64_t offset, void *dst, size_t bytes) {
         p+=n; bytes-=(size_t)n; offset+=(uint64_t)n;
     }
     return true;
+}
+lie_status lie_weight_mapping_span_check(const lie_weight_mapping *m,const void *p,size_t bytes,lie_error *e) {
+    if(!m || !m->base || !p)return fail(e,LIE_INVALID,"Invalid mapped page range");
+    uintptr_t at=(uintptr_t)p,base=(uintptr_t)m->base;
+    if(at<base || at-base>m->bytes || bytes>m->bytes-(at-base))
+        return fail(e,LIE_INVALID,"Mapped page range exceeds the file view");
+    return lie_weight_mapping_check(m,e);
+}
+static int page_destination(const lie_weight_mapping *m,const void *out,size_t bytes,size_t alignment) {
+    if(!bytes)return 1;
+    uintptr_t x=(uintptr_t)out;
+    if(!x || x%alignment || bytes>UINTPTR_MAX-x)return 0;
+    const void *objects[]={m,m->file,m->base};
+    const size_t sizes[]={sizeof(*m),sizeof(*m->file),m->bytes};
+    for(unsigned i=0;i<3;++i) {
+        uintptr_t y=(uintptr_t)objects[i];
+        if(x<=y?y-x<bytes:x-y<sizes[i])return 0;
+    }
+    return 1;
+}
+lie_status lie_weight_mapping_read_span(const lie_weight_mapping *m,const void *p,size_t bytes,void *out,lie_error *e) {
+    lie_status r=lie_weight_mapping_span_check(m,p,bytes,e);if(r!=LIE_OK)return r;
+    uintptr_t base=(uintptr_t)m->base;
+    if(!page_destination(m,out,bytes,1))
+        return fail(e,LIE_INVALID,"Invalid or overlapping buffered page destination");
+    if(!read_all(m->file->fd,(uintptr_t)p-base,out,bytes) || !unchanged(m->file))
+        return fail(e,LIE_BACKEND_FAILED,"Buffered table page read failed or the file changed");
+    return LIE_OK;
+}
+lie_status lie_weight_mapping_lock_span(lie_weight_mapping *m,const void *p,size_t bytes,uint32_t *locked,lie_error *e) {
+    if(!m || !locked || !bytes)return fail(e,LIE_INVALID,"Invalid table page lock request");
+    if(!pthread_equal(m->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Page locking belongs to the mapping creator");
+    lie_status r=lie_weight_mapping_span_check(m,p,bytes,e);if(r!=LIE_OK)return r;
+    if(!page_destination(m,locked,sizeof(*locked),_Alignof(uint32_t)))
+        return fail(e,LIE_INVALID,"Page lock output aliases retained metadata or mapped data");
+    if(m->locked_views==UINT64_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Table page lock counter is exhausted");
+    *locked=0;
+    if(mlock(p,bytes)==0) {++m->locked_views;*locked=1;}
+    return LIE_OK;
+}
+lie_status lie_weight_mapping_unlock_span(lie_weight_mapping *m,const void *p,size_t bytes,lie_error *e) {
+    if(!m || !p || !bytes || !m->locked_views)return fail(e,LIE_INVALID,"Invalid table page unlock request");
+    if(!pthread_equal(m->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Page unlocking belongs to the mapping creator");
+    uintptr_t at=(uintptr_t)p,base=(uintptr_t)m->base;
+    if(at<base || at-base>m->bytes || bytes>m->bytes-(at-base))
+        return fail(e,LIE_INVALID,"Table page unlock exceeds the file view");
+    /* A changed file must not prevent retirement of already-locked pages. */
+    if(munlock(p,bytes))return fail(e,LIE_BACKEND_FAILED,"Cannot retire locked table pages");
+    --m->locked_views;return LIE_OK;
 }
 void lie_weight_close(lie_weight_file **p) {
     if (!p || !*p) return;

@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original table-page operations in the shared C core — 2026-10-07
+
+The actual serial client and 18 grouped HOST/ASan/UBSan controls are checkpointed
+at 6502e84f; the affected 24 constructor-failure controls also pass with unchanged
+leak/halt settings. The next table-page block adds generic bounded buffered
+prefetch, component-lock rollback/retry and checked mapping/PLE parent refusal,
+with original 16 MiB spans and eight-reader policy. Four focused HOST and four
+ASan/UBSan tests pass. Actual byte I/O uses synthetic files; page-lock syscalls
+are deterministic fixture endpoints. No new build tree is created.
+
+The full cold loader remains incomplete: bench weights still load before the
+sparse PLE pipeline. This block does not establish overlapping load selection,
+MTP load selection in the core, physical RAM locking/fit, SDK, original model
+State/token/logit parity or PP/TG performance. See
+[CUDA-SERIAL-LOADING.md](CUDA-SERIAL-LOADING.md) and local
+`evidence/table-pages-dev-r1` for actual source/build/failure/test scope.
+
 ## Original serial client and grouped HOST controls — 2026-10-07
 
 Actual `--gdn-flow serial` client now selects the shared whole C17 engine,

@@ -184,10 +184,35 @@ lie_status lie_qwen_ple_host_gather_layout(const lie_qwen_ple_host *h,uint32_t c
     if(!h)return fail(e,LIE_INVALID,"Missing mapped PLE layout binding");
     return host_plan_known(h->weights,h->groups,h->mapped_virtual_bytes,count,h->workers,out,e);
 }
+lie_status lie_qwen_ple_host_page_ranges(const lie_qwen_ple_host *h,lie_table_page_range *out,uint32_t capacity,uint32_t *count,lie_error *e) {
+    if(!h || !out || !count)return fail(e,LIE_INVALID,"Missing original table page range destination");
+    uint32_t n=h->weights->shards*3;
+    if(capacity<n)return fail(e,LIE_BUFFER_SMALL,"Original table page range destination is too small");
+    size_t bytes=(size_t)n*sizeof(*out);
+    if((uintptr_t)out%_Alignof(lie_table_page_range) || bytes>UINTPTR_MAX-(uintptr_t)out ||
+       (uintptr_t)count%_Alignof(uint32_t) || sizeof(*count)>UINTPTR_MAX-(uintptr_t)count ||
+       overlaps(out,bytes,count,sizeof(*count)) || overlaps(out,bytes,h,h->metadata_bytes) ||
+       overlaps(count,sizeof(*count),h,h->metadata_bytes))
+        return fail(e,LIE_INVALID,"Original table page range destination aliases metadata");
+    for(uint32_t i=0;i<h->weights->shards;++i)for(uint32_t k=0;k<3;++k)
+        if(overlaps(out,bytes,h->sources[i].planes[k],h->sources[i].plane_bytes[k]) ||
+           overlaps(count,sizeof(*count),h->sources[i].planes[k],h->sources[i].plane_bytes[k]))
+            return fail(e,LIE_INVALID,"Original table page range output overlaps mapped data");
+    for(uint32_t g=0;g<h->groups;++g) {
+        lie_status r=lie_weight_mapping_check(h->maps[g],e);if(r!=LIE_OK)return r;
+    }
+    for(uint32_t k=0;k<3;++k)for(uint32_t i=0;i<h->weights->shards;++i) {
+        const lie_row_source *s=h->sources+i;
+        out[k*h->weights->shards+i]=(lie_table_page_range){h->maps[s->group],s->planes[k],s->plane_bytes[k]};
+    }
+    *count=n;return LIE_OK;
+}
 lie_status lie_qwen_ple_host_close(lie_qwen_ple_host **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing mapped PLE handle");
     lie_qwen_ple_host *h=*out;if(!h)return LIE_OK;
     if(!pthread_equal(h->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Mapped PLE belongs to another creator");
+    for(uint32_t g=0;g<h->groups;++g)if(lie_weight_mapping_locked_views(h->maps[g]))
+        return fail(e,LIE_INVALID,"Mapped PLE still has startup page locks");
     for(uint32_t g=0;g<h->groups;++g) { lie_status r=lie_weight_mapping_close(&h->maps[g],e);if(r!=LIE_OK)return r; }
     free(h);*out=NULL;return LIE_OK;
 }
