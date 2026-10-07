@@ -1,6 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original complete candidate order selected by draft consumer — 2026-10-07
+
+choose_rows.h ABI1 now preserves original I64-ID then F32-negative-value stable
+indirect sort, ordered take/prefix/F64 scaling, keyed score before top_p/min_p
+masks and first-index argmax. All -infinity candidates remain. Actual prepared
+draft sampling selects it with I64 mapped IDs and complete budget accounting.
+Original NumPy v2.4.3 numeric indirect sorts are mechanically translated to C17:
+natural runs/insertion/gallop/powersort/merge decisions remain; preadmitted
+scratch replaces allocator ownership. Raw official source/license/hash records
+are retained. No production C++/Python/NumPy dependency or hot allocation.
+
+Debug3/sanitizer3 and221 unchanged-original HOST cohorts/331 tokens pass.
+Real local NumPy2.5.3 lexsort matches52 complete permutations/1,333,380 indices,
+including both actual vocabularies. Selected draft picks match128 physical
+tokens/128 confidence bits at0 ULP and8 original chain traces. Two original
+reference failures preserve initial sources/binaries: Python mixed I64/U64
+position-sequence F64 promotion and the upper-edge NumPy U64 saturating cast
+are restored. A mistaken upstream header404 is retained. Existing65 numerical
+hashes remain unchanged; no CUDA/math/model/remote/performance action occurs.
+Original installed vendor/libm, main grouped/request binding and full acceptance
+remain; bench stays AR. [Contract and receipt](CHOOSE-ROWS.md).
+
 ## Original nucleus controller reuses reactive completion — 2026-10-07
 
 cuda_nucleus_flow.h ABI1 now connects the actual shared C17 mass, shares,

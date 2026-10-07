@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Local original completed-packet sampling checkpoint — 2026-10-07
+
+feature/dgx-spark preserves complete original HOST candidate ordering/score
+flow and selects it in prepared draft sampling. Only necessary focused local
+source/ownership/sanitizer/original controls run. Small official NumPy source/
+license files are independently fetched; initial header404 remains recorded.
+No CUDA compile, model/GPU/performance campaign or remote action occurs.
+No own .158/.161/.157/TB job/build/client/lease/window/waiter/reservation/live
+handle is created. Functional source first, integrated original-weight GPU
+qualification next, comparative benchmarks after it and Terminal Bench last.
+Peer closures/rejections are not admission. [Receipt](CHOOSE-ROWS.md).
+
 ## Local original nucleus reactive controller checkpoint — 2026-10-07
 
 feature/dgx-spark connects original mass/shares/draw/retry with the existing

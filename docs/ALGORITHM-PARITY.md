@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Original exact_sampling.choose_rows now has shared C17 full two-pass stable
+I64/F32 indirect sort, original keyed score/mask order and first-index argmax.
+The actual draft packet consumer selects it; heap candidate selection/mask
+removal are not used there. Debug3/sanitizer3 and221 original HOST cohorts/
+331 tokens/52 complete permutations pass;128 mapped draft tokens/confidence
+bits also match. NumPy2.4.3 source is retained and local NumPy2.5.3 reference
+scope is explicit. Main grouped/request selection, original installed vendor/
+GPU and whole-engine/performance acceptance remain. [Scope](CHOOSE-ROWS.md).
+
 Original one-rank unmapped nucleus_rows now has actual C17 mass/shares/draw/
 whole-stream retry composition through the existing borrowed reactive
 completion. Both original transfer frontiers remain; retry reuses mass and

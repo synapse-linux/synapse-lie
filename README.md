@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Original completed-packet choose_rows now has shared C17 full I64/F32 stable
+lexsort, original score/mask order and keyed draws. The prepared draft consumer
+selects it instead of heap candidate selection. Debug/sanitizer3 and221 original
+HOST packet cohorts/331 tokens pass;52 complete order cases include both actual
+vocabularies. This advances1:1 source conversion without a new performance
+claim. Main group/request binding and GPU acceptance remain. [Scope](docs/CHOOSE-ROWS.md).
+
 Original one-rank nucleus mass, shares, HOST draw and whole-stream retry now
 have one shared C17 controller. It borrows the existing completion/event/queue,
 preserves both transfer frontiers and reuses mass on retry. Three focused Debug

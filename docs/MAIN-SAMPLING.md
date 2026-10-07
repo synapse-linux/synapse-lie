@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original main sampling control and nucleus HOST rule
 
+Completed F32/I64 packets now use a shared C17 original choose_rows consumer:
+both stable key sorts precede top-k clipping, keyed scores precede masks and
+negative-infinity candidates remain. The actual draft consumer selects it;
+main grouped/request selection still needs binding to its producer.
+[Original complete-order boundary](CHOOSE-ROWS.md).
+
 The original one-rank mass/shares/draw/whole-stream retry now has an actual
 shared C17 owner borrowing the existing reactive completion/event/queue.
 Both transfer frontiers remain; HOST-only controller qualification covers216

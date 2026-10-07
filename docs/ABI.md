@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Independent choose_rows.h ABI1 owns bounded HOST complete-order/sort/score and
+staged-output storage. F32 values and optional I64 physical-ID planes use
+explicit element row strides; ID stride0 broadcasts and NULL IDs produce
+original arange. Positive sampling and original Python position-sequence dtype
+inference are preserved. Draw has no allocation/device/State publication and
+copies results only after every row succeeds. Caller use is exclusive; input/
+output loans cannot alias owner storage. Prepared draft consumer now selects
+this entry and admits full-order storage/I64 map bytes; public draft layouts
+remain. Main GPU/request binding and installed-vendor acceptance remain open.
+[Scope](CHOOSE-ROWS.md).
+
 Independent cuda_nucleus_flow.h ABI1 owns bounded HOST control/draw/pick storage
 and exclusively borrows an existing completion/queue plus mass/shares/status
 loans. Creator/current-device use, both-frame admission and compiled SDK checks

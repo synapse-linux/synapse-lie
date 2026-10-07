@@ -705,6 +705,17 @@ under their publisher's terms. A C API wrapper does not relicense its dependenci
 
 ## Actual external dependencies
 
+The shared completed-packet choose_rows consumer additionally preserves
+NumPy v2.4.3's I64/F32 stable indirect numeric sorts in C17. Untouched official
+source, comparison/descriptor dispatch and BSD-3-Clause license files are
+retained in numpy-v243-sampling with URL/bytes/SHA records. The mechanical
+generator preserves original run/insertion/gallop/powersort/merge decisions;
+preadmitted caller scratch replaces allocator ownership. Generated private
+sort/reduction headers retain BSD markers; first-party storage/control is MIT.
+No NumPy/Python/C++ production runtime is linked. Local NumPy2.5.3 original
+HOST references do not qualify the installed GPU reference provider or libm.
+[Contract and source-bound evidence](../docs/CHOOSE-ROWS.md).
+
 The shared C17 sampler derives the keyed uniform/Gumbel, top-k/top-p and prompt
 seed rule from TensorFold `engine/exact_sampling.py` at the pin below. Its MIT
 notice and original hash are retained in `TensorFold-LICENSE` and

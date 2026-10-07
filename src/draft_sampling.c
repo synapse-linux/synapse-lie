@@ -2,6 +2,7 @@
 /* Original MultiDecoder._picks HOST consumer at TensorFold17c73e18.
  * TensorFold contributors' MIT notice: third_party/TensorFold-LICENSE. */
 #include "lie/draft.h"
+#include "lie/choose_rows.h"
 #include <fenv.h>
 #include <math.h>
 #include <stdio.h>
@@ -11,8 +12,8 @@ struct lie_draft_sampler {
     uint32_t vocabulary,physical_vocabulary,slots,maximum;
     const uint32_t *id_map;
     lie_draft_sampling sampling[LIE_DRAFT_MAX_SLOTS];
-    lie_sampler *samplers[LIE_DRAFT_MAX_SLOTS];
-    int32_t *mapped;
+    lie_choose_rows *samplers[LIE_DRAFT_MAX_SLOTS];
+    int64_t *mapped;
 };
 static lie_status fail(lie_error *e,lie_status s,const char *m) {if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s;}
 static int overlap(const void *a,size_t n,const void *b,size_t m) {uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;return x<=y?y-x<n:x-y<m;}
@@ -29,9 +30,10 @@ lie_status lie_draft_sampler_plan(const lie_draft_sampler_options *o,size_t *out
         if(s->present) {lie_status r=lie_sampler_plan(o->vocabulary,&s->options,&bytes,e);if(r!=LIE_OK)return r;}
         uint32_t w=width(o->vocabulary,s);if(w>k)k=w;
     }
-    size_t bytes=sizeof(lie_draft_sampler)+(size_t)k*4;
+    size_t bytes=sizeof(lie_draft_sampler)+(size_t)k*8;
     for(uint32_t i=0;i<o->slots;++i)if(o->sampling[i].present && o->sampling[i].options.temperature>0) {
-        size_t n;lie_status r=lie_sampler_plan(k,&o->sampling[i].options,&n,e);if(r!=LIE_OK)return r;
+        lie_choose_rows_options admission={1,sizeof(admission),1,k,o->physical_vocabulary,SIZE_MAX};
+        size_t n;lie_status r=lie_choose_rows_plan(&admission,&n,e);if(r!=LIE_OK)return r;
         if(n>SIZE_MAX-bytes)return fail(e,LIE_RESOURCE_LIMIT,"Draft sampling metadata overflows");
         bytes+=n;
     }
@@ -43,11 +45,12 @@ lie_status lie_draft_sampler_create(const lie_draft_sampler_options *o,lie_draft
     size_t bytes;lie_status r=lie_draft_sampler_plan(o,&bytes,e);if(r!=LIE_OK)return r;
     if(o->id_map)for(uint32_t i=0;i<o->vocabulary;++i)if(o->id_map[i]>=o->physical_vocabulary)return fail(e,LIE_INVALID,"Draft map token outside physical vocabulary");
     uint32_t k=1;for(uint32_t i=0;i<o->slots;++i) {uint32_t w=width(o->vocabulary,o->sampling+i);if(w>k)k=w;}
-    lie_draft_sampler *s=calloc(1,sizeof(*s)+(size_t)k*4);if(!s)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate draft sampling metadata");
-    s->vocabulary=o->vocabulary;s->physical_vocabulary=o->physical_vocabulary;s->slots=o->slots;s->maximum=k;s->id_map=o->id_map;s->mapped=(int32_t*)(s+1);
+    lie_draft_sampler *s=calloc(1,sizeof(*s)+(size_t)k*8);if(!s)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate draft sampling metadata");
+    s->vocabulary=o->vocabulary;s->physical_vocabulary=o->physical_vocabulary;s->slots=o->slots;s->maximum=k;s->id_map=o->id_map;s->mapped=(int64_t*)(s+1);
     memcpy(s->sampling,o->sampling,(size_t)o->slots*sizeof(*o->sampling));
     for(uint32_t i=0;i<s->slots;++i)if(s->sampling[i].present && s->sampling[i].options.temperature>0) {
-        r=lie_sampler_create(k,&s->sampling[i].options,SIZE_MAX,s->samplers+i,e);if(r!=LIE_OK) {lie_draft_sampler_close(&s);return r;}
+        lie_choose_rows_options admission={1,sizeof(admission),1,k,o->physical_vocabulary,SIZE_MAX};
+        r=lie_choose_rows_create(&admission,s->samplers+i,e);if(r!=LIE_OK) {lie_draft_sampler_close(&s);return r;}
     }
     *out=s;return LIE_OK;
 }
@@ -76,12 +79,15 @@ lie_status lie_draft_sampler_pick(lie_draft_sampler *s,const uint32_t *slots,con
     for(uint32_t i=0;i<n;++i) {const lie_draft_candidates *a=rows+i;const lie_draft_sampling *p=s->sampling+slots[i];float raw=a->top;int32_t token;
         if(!p->present || p->options.temperature<=0)token=(int32_t)(s->id_map?s->id_map[a->top_column]:a->top_column);
         else {
-            for(uint32_t j=0;j<k;++j)s->mapped[j]=(int32_t)(s->id_map?s->id_map[a->columns[j]]:(uint32_t)a->columns[j]);
-            r=lie_sampler_candidates_f32(s->samplers[slots[i]],a->values,s->mapped,k,positions[i],p->min_p,&token,e);if(r!=LIE_OK)return r;
+            for(uint32_t j=0;j<k;++j)s->mapped[j]=(int64_t)(s->id_map?s->id_map[a->columns[j]]:(uint32_t)a->columns[j]);
+            lie_choose_rows_args draw={.abi_version=1,.struct_bytes=sizeof(draw),.rows=1,.candidates=k,
+                .values=a->values,.ids=s->mapped,.value_row_stride=k,.id_row_stride=k,
+                .positions=positions+i,.sampling=p->options,.min_p=p->min_p};
+            r=lie_choose_rows_draw(s->samplers[slots[i]],&draw,&token,e);if(r!=LIE_OK)return r;
             raw=-INFINITY;for(uint32_t j=0;j<k;++j)if(s->mapped[j]==token) {raw=a->values[j];break;}
         }
         selected[i]=(lie_draft_pick){token,exp((double)raw-(double)a->logsumexp)};
     }
     memcpy(out,selected,(size_t)n*sizeof(*out));return LIE_OK;
 }
-void lie_draft_sampler_close(lie_draft_sampler **s) {if(s && *s) {for(uint32_t i=0;i<(*s)->slots;++i)lie_sampler_destroy((*s)->samplers+i);free(*s);*s=NULL;}}
+void lie_draft_sampler_close(lie_draft_sampler **s) {if(s && *s) {for(uint32_t i=0;i<(*s)->slots;++i)lie_choose_rows_close((*s)->samplers+i);free(*s);*s=NULL;}}
