@@ -16,7 +16,7 @@ typedef struct {
 } lie_cuda_qwen_serial_kept_view;
 typedef struct {
     lie_cuda_qwen_serial_kept_phase phase;
-    uint32_t position,mtp_length,point,interior,layers,use_mtp,borrowed,failed,closing;
+    uint32_t position,mtp_length,point,interior,layers,use_mtp,borrowed,failed,closing,pins;
     uint64_t window_generation,device_bytes,metadata_bytes;
 } lie_cuda_qwen_serial_kept_status;
 /* Metadata only: one original rec bank/conv/PLE-tail and optional residual

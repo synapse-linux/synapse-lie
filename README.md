@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Current unqualified C17 source connects original fresh/resumed prefill, chunk/
+stop/Cut decisions, clone-before-MTP order, shifted MTP, full commit and kept
+callbacks. It returns original DEVICE clones before grammar/first sampling.
+Request cache/consumers, synthetic warm and client adoption remain. All additions
+are uncompiled/unrun. [Current scope](docs/CUDA-SERIAL-PREFILL.md).
+
 Current unqualified C17 source adds original serial Cut/snapshot/restore and
 accepted main/MTP cache-prefix copy. Snapshot order preserves lazy allocation,
 pre-MTP clones and post-commit boundary copies; no KV clone or new HOST wait.

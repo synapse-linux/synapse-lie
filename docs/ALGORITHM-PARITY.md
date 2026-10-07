@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Current original serial prefill loop — source WIP
+
+Dedicated C17 source now selects original fresh/resume-tail MTP, chunk/stops/
+interior Cut, clone-before-pbuf-reuse, shifted MTP, full main commit and kept
+callback/final-State order. Original final logits/residual clones remain for
+grammar/first sampling/capture/advance. Shared lifetime/admission/fault control
+is explicit; no intermediate HOST frontier. Complete request cache/consumers,
+synthetic warm and real client/default selection remain. All additions remain
+uncompiled/unrun and whole-path algorithm/SDK/numerical/performance parity is
+unproven. [Source and gates](CUDA-SERIAL-PREFILL.md).
+
 ## Current original serial kept State — source WIP
 
 Source now preserves Cut's prefix/back/lazy-allocation/copy/suffix order, pre-MTP

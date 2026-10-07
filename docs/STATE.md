@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+## Original serial prefill State — source WIP
+
+Shared source now orchestrates fresh reset or same-State kept restore/resume-tail
+MTP, exact prompt pieces/stops/Cut, pre-MTP copies, full commit and kept callbacks.
+Final/resume references remain pinned; callbacks can transfer other snapshots to
+finite request cache ownership without keeping every old snapshot. Final cloned
+logits/residuals retain their owner through actual consumers/completion and
+checked close. Prefix lookup/invalidation and request consumers remain; SSD is
+separate optional/default-off. Uncompiled/unrun/unqualified.
+[State, ownership and gates](CUDA-SERIAL-PREFILL.md).
+
 ## Original serial kept State — source WIP
 
 Dedicated serial source retains one original rec bank/conv/PLE history/tail and

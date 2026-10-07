@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+## Original serial prefill ABI — source WIP
+
+`cuda_qwen_serial_prefill.h` adds typed ABI1 immutable prompt/stops, same-State
+resume, bounded progress, callback handle transfer, queued clone view and later
+original-sampler retirement/status/abort/close. Serial/kept status append prefill
+retention/activity and reference pins. Raw family advancement refuses an active
+prefill owner; parent close refuses its retained handle. No main options/window/
+ticket change. Uncompiled/unrun/unqualified. [Contract](CUDA-SERIAL-PREFILL.md).
+
 ## Original serial kept-State ABI — source WIP
 
 `cuda_qwen_serial_kept.h` adds typed ABI1 plan/bind/prepare/finalize, queued view,

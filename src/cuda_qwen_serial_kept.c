@@ -193,13 +193,13 @@ lie_status lie_cuda_qwen_serial_kept_snapshot(lie_cuda_qwen_serial_kept *s,lie_c
     if(!lie_qser_destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_kept_status)))return fail(e,LIE_INVALID,"Invalid original serial kept-State status destination");
     *out=(lie_cuda_qwen_serial_kept_status){.phase=s->phase,.position=s->value.position,.mtp_length=s->value.mtp_length,
         .point=s->value.row,.interior=s->value.interior,.layers=s->value.layers,.use_mtp=s->use_mtp,.borrowed=s->borrowed,
-        .failed=p->phase==LIE_QSER_FAILED || s->closing,.closing=s->closing,.window_generation=s->generation,
+        .failed=p->phase==LIE_QSER_FAILED || s->closing,.closing=s->closing,.pins=s->pins,.window_generation=s->generation,
         .device_bytes=s->sizes.device_bytes,.metadata_bytes=s->sizes.metadata_bytes};return LIE_OK;
 }
 lie_status lie_cuda_qwen_serial_kept_close(lie_cuda_qwen_serial_kept **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing original serial kept-State handle");lie_cuda_qwen_serial_kept *s=*out;if(!s)return LIE_OK;
     TRY(checked(s,1,e));lie_cuda_qwen_serial *p=s->owner;
-    if(!lie_qser_destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_kept *)) ||
+    if(!lie_qser_destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_kept *)) || s->pins ||
        ((s->borrowed || p->active_kept==s) && !(p->phase==LIE_QSER_FAILED && p->drained)))
         return fail(e,LIE_INVALID,"Original serial kept-State close retains bound numerical or view consumers");
     lie_cuda_qwen_serial *base_owner=family(p);

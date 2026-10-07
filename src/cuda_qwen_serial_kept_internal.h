@@ -9,6 +9,6 @@ struct lie_cuda_qwen_serial_kept {
     lie_cuda_qwen_serial_kept_sizes sizes;
     lie_cuda_qwen_serial_kept_phase phase;
     uint64_t generation;
-    uint32_t use_mtp,borrowed,closing;
+    uint32_t use_mtp,borrowed,closing,pins;
 };
 #endif

@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Original serial prefill source — 2026-10-07
+
+feature/dgx-spark advances local C17 fresh/resumed prompt orchestration, kept
+callbacks, clone/MTP/commit order and source metadata sealing only. No build/test/
+SDK/GPU/model payload/performance activity, remote job/build/client/handle/lease/
+window/waiter/reservation or pending remote plan on .161/.157/.158/TB. Peer r62
+build/closure and proposed r63 AR are information, not our admission or evidence.
+No peer/DS4 artifact import. Request consumers/cache/startup/client source still
+precedes one grouped campaign; remote work requires fresh global coordination/
+original leases. Terminal Bench remains last. [Scope](CUDA-SERIAL-PREFILL.md).
+
 ## Original serial kept-State source — 2026-10-07
 
 feature/dgx-spark advances local shared C17 Cut/snapshot/restore/prefix-copy

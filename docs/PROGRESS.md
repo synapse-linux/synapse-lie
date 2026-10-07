@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original complete serial prompt loop — source WIP, 2026-10-07
+
+Shared C17 prefill now drives fresh reset or same-State restore/resume-tail MTP,
+sorted unique stops/original chunk shortening, read-ahead, final-only head,
+logits/last-residual/point clone order, shifted MTP before full main commit and
+Cut/boundary snapshot finalization. Kept callbacks transfer handles into a future
+request cache; resume/final pins protect references. Actual original +18+1 warm
+tail decisions are preserved. No new worker/queue/event or per-piece HOST wait.
+
+Final queued clones stop before actual grammar/first-sample/capture/advance.
+One final guard readback uses the original sampler's later completion. Finite
+reservations and partial-close/fault lifetimes remain in the shared owner.
+Prepared36 metadata shapes/seven piece traces are uncompiled/unrun; no SDK/GPU/
+model payload/performance activity. Request cache/consumers, synthetic full warm
+and real client/default selection remain before the grouped campaign.
+[Contracts, provenance, remaining gates and receipt](CUDA-SERIAL-PREFILL.md).
+
 ## Original serial Cut/snapshot/restore/prefix copy — source WIP, 2026-10-07
 
 C17 now owns one kept point per prompt piece, original lazy rec/conv snapshots,
