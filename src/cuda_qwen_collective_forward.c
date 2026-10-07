@@ -83,6 +83,13 @@ lie_status lie_qcol_shift_window(lie_cuda_qwen_collective *p,lie_qcol_batch *b,l
     return lie_cuda_window_shift_guard_enqueue(&a,guard(b),e);
 }
 static lie_status shift_one(lie_cuda_qwen_collective *p,lie_qcol_batch *b,uint32_t slot,uint32_t plane,lie_cuda_span rows,uint32_t n,uint32_t channels,uint32_t taps,uint32_t stride,lie_error *e) {
+    if(p->serial_resources) {
+        if(slot || !b->serial)return LIE_INVALID;
+        lie_cuda_window_shift_serial_args a={.abi_version=1,.struct_bytes=sizeof(a),.layers=1,.rows=n,.max_rows=n,
+            .keep=(uint32_t)p->kept[0],.channels=channels,.taps=taps,.row_stride=stride,.layer_stride=(uint64_t)n*stride,
+            .launch=p->shift,.stream=p->stream,.old=p->windows[0][plane],.new_rows=rows};
+        return lie_cuda_window_shift_serial_guard_enqueue(&a,guard(b),e);
+    }
     return lie_qcol_shift_window(p,b,&p->windows[slot][plane],p->kept+slot,p->starts[slot],rows,n,channels,taps,stride,e);
 }
 /* Slice only the already produced front tensors. Splitting the original
@@ -149,8 +156,15 @@ static lie_status gdn_prefill(lie_cuda_qwen_collective *p,lie_qcol_batch *b,cons
             }
             TRY(copy(p,sub(cut->rec,(uint64_t)p->linear*rec_bytes,rec_bytes),mid,rec_bytes,e));
             TRY(copy(p,cut->conv_windows[p->linear],conv,conv_bytes,e));
-            TRY(lie_qcol_shift_window(p,b,&cut->conv_windows[p->linear],&cut->kept,cut->starts,
-                sub(f.buffers[LIE_GDN_IO_P],0,(uint64_t)cut->row*pw*2),cut->row,cw,3,pw,e));
+            lie_cuda_span prefix=sub(f.buffers[LIE_GDN_IO_P],0,(uint64_t)cut->row*pw*2);
+            if(p->serial_resources) {
+                lie_cuda_window_shift_serial_args shift={.abi_version=1,.struct_bytes=sizeof(shift),.layers=1,
+                    .rows=cut->row,.max_rows=cut->row,.keep=cut->row,.channels=cw,.taps=3,.row_stride=pw,
+                    .layer_stride=(uint64_t)cut->row*pw,.launch=p->shift,.stream=p->stream,
+                    .old=cut->conv_windows[p->linear],.new_rows=prefix};
+                TRY(lie_cuda_window_shift_serial_guard_enqueue(&shift,guard(b),e));
+            } else TRY(lie_qcol_shift_window(p,b,&cut->conv_windows[p->linear],&cut->kept,cut->starts,
+                prefix,cut->row,cw,3,pw,e));
             TRY(prefill_part(p,b,&chain,&back,cut->row,s.rows-cut->row,mid,old,e));
             ++cut->layers;cur=1-cur;
         } else TRY(prefill_part(p,b,&chain,&back,0,s.rows,chain.buffers[LIE_GDN_STATE_IN],chain.buffers[LIE_GDN_STATE_OUT],e));
@@ -170,6 +184,16 @@ static lie_status linear(lie_cuda_qwen_collective *p,lie_qcol_batch *b,const lie
     lie_cuda_qmm_args a=mm(p,b,pw,p->c->hidden,&w->branch.input,tensor(b,LIE_QWB_MIXED),tensor(b,LIE_QWB_XS_MIXED),proj);
     TRY(lie_cuda_qmm_guarded_enqueue_summed(&a,guard(b),e));
     if(b->b.layout->options.prefill)TRY(gdn_prefill(p,b,&weights,e));
+    else if(p->serial_resources) {
+        if(!b->serial || b->count!=1 || b->segments[0].slot || b->segments[0].at ||
+           b->segments[0].rows!=b->rows)return LIE_INVALID;
+        TRY(lie_cuda_qwen_serial_resources_gdn_chain(p->serial_resources,p->serial_ticket,p->layer,b->rows,&p->gdn_launch,guard(b),e));
+        const lie_cuda_qwen_slot_view *st=p->view.states;
+        uint64_t rec=(uint64_t)nv*128*128*4;
+        const lie_cuda_span checked[]={sub(st->rec,((uint64_t)(1-st->cur[p->linear])*p->view.layout->state.linear_layers+p->linear)*rec,rec),
+            sub(tensor(b,LIE_QWB_GOUT),0,(uint64_t)b->rows*nv*256),sub(tensor(b,LIE_QWB_GXS),0,(uint64_t)b->rows*nv*16)};
+        const uint32_t types[]={0,1,0};TRY(lie_qcol_finite(checked,types,3,guard(b),p->stream,e));
+    }
     else {
         lie_cuda_gdn_round_args round;TRY(lie_cuda_gdn_cycle_layer(p->view.gdn.cycle,p->ticket,p->linear,&weights,&round,e));
         if(round.front.buffers[LIE_GDN_IO_P].data!=proj.data)return LIE_INVALID;
@@ -248,14 +272,19 @@ static lie_status attention_prompt(lie_cuda_qwen_collective *p,lie_qcol_batch *b
     }
     return LIE_OK;
 }
-/* Engine.mtp_forward has no attn_step. Preserve its serial prep/pool/score/
+/* Original Engine.forward and Engine.mtp_forward have no attn_step. Preserve
+ * their serial prep/pool/score/
  * select/attention launches even when the multi path has only one member.
  * Cache capacity is physical; scratch strides retain the original shared
  * buffer capacity. No multi tables or prefill tile-position copies belong to
  * this path. Accepted MTP metadata is still published by checked completion. */
 static lie_status attention_serial(lie_cuda_qwen_collective *p,lie_qcol_batch *b,lie_cuda_attn_block_args *a,lie_error *e) {
-    if(!b->mtp || b->count!=1 || b->segments[0].at || b->segments[0].rows!=b->rows)return LIE_INVALID;
-    uint32_t slot=b->segments[0].slot,cap=p->capacities[slot],first=lie_qcol_mtp_first(p,b,slot),end=first+b->rows;
+    if((!b->mtp && !p->serial_resources) || b->count!=1 || b->segments[0].at || b->segments[0].rows!=b->rows)return LIE_INVALID;
+    uint32_t slot=b->segments[0].slot;
+    if(slot>=p->options.slots)return LIE_INVALID;
+    uint32_t cap=p->capacities[slot],first=b->mtp?lie_qcol_mtp_first(p,b,slot):p->positions[slot];
+    if(first>cap || b->rows>cap-first)return LIE_INVALID;
+    uint32_t end=first+b->rows;
     a->prep.capacity=cap;a->prep.context=end;
     a->index.context=a->selection.context=a->attention.context=end;
     TRY(lie_cuda_attn_prep_guard_enqueue(&a->prep,guard(b),e));
@@ -382,10 +411,11 @@ static lie_status finish_batch(lie_cuda_qwen_collective *p,lie_qcol_batch *b,con
 lie_status lie_qcol_finish(lie_cuda_qwen_collective *p,lie_error *e) {
     const lie_cuda_qwen_global_weights *w=lie_cuda_qwen_weights_global(p->weights);if(!w)return LIE_INVALID;
     for(unsigned role=0;role<2;++role) {lie_qcol_batch *b=p->batch+role;if(!b->rows)continue;
-        uint32_t project=!role || b->ends_count;
+        uint32_t project=p->serial_resources?p->serial_logits:(!role || b->ends_count);
         TRY(finish_batch(p,b,&w->mixer,&w->head,project,e));p->head_rows[role]=project?(role?b->ends_count:b->rows):0;
     }
     if(p->batch[0].rows && p->batch[1].rows)TRY(sticky(p,p->batch,guard(p->batch+1),1,e));
+    if(p->serial_resources)p->serial_finished=1;
     return LIE_OK;
 }
 static lie_status mtp_compute(lie_cuda_qwen_collective *p,lie_qcol_batch *b,uint32_t last_only,uint32_t logits,uint32_t *submitted,lie_error *e) {

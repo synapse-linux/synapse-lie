@@ -12,6 +12,7 @@
 #include "lie/cuda_window_shift.h"
 #include "lie/cuda_memory_live.h"
 #include "lie/cuda_mapped_sample.h"
+#include "lie/cuda_qwen_serial_resources.h"
 #include "cuda_qwen_slots_internal.h"
 #include <pthread.h>
 #define LIE_QCOL_SLOTS 16u
@@ -156,6 +157,13 @@ struct lie_cuda_qwen_collective {
     uint64_t rounds,mixed_layers,moe_launches;
     lie_pending_rows_ticket ticket;
     uint32_t cycle_active;
+    /* Original forward.compute is shared by Python Engine and MultiDecoder.
+     * A dedicated serial controller binds State-only resources here; it never
+     * constructs/starts a collective scheduler or pending-tree Scratch. */
+    lie_cuda_qwen_serial_resources *serial_resources;
+    lie_cuda_qwen_serial_resource_ticket serial_ticket;
+    uint32_t serial_logits,serial_finished,serial_committed;
+    const int32_t *serial_tokens; /* Original immutable ple_last tokens loan. */
     lie_cuda_gdn_pending_state gdn_states[LIE_QCOL_SLOTS];
     lie_cuda_span conv[LIE_QCOL_SLOTS][LIE_QWEN_MLX_LAYERS],rec[LIE_QCOL_SLOTS][LIE_QWEN_MLX_LAYERS];
     lie_cuda_span windows[LIE_QCOL_SLOTS][LIE_QWEN_MLX_LAYERS+1];
@@ -182,6 +190,15 @@ struct lie_cuda_qwen_collective {
 lie_status lie_qcol_embed(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_layer(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_finish(lie_cuda_qwen_collective *,lie_error *);
+/* Private original serial compute/commit binding. The enclosing dedicated
+ * controller owns allocations, exact staging, prefill/cut/request/graph state,
+ * original sampling HOST frontiers and every actual completion/drain. It must
+ * retain the resource ticket and all flags/weights/tensors across consumers.
+ * These methods submit on the existing queue; they create no owner/scheduler,
+ * completion event, worker or GPU wait and do not retire resource loans. */
+lie_status lie_qcol_serial_bind(lie_cuda_qwen_collective *,lie_cuda_qwen_serial_resources *,lie_cuda_qwen_serial_resource_ticket,lie_error *);
+lie_status lie_qcol_serial_begin(lie_cuda_qwen_collective *,uint32_t prefill,const int32_t *tokens,uint32_t rows,uint32_t logits,lie_error *);
+lie_status lie_qcol_serial_commit(lie_cuda_qwen_collective *,uint32_t keep,lie_error *);
 lie_status lie_qcol_commit(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_accept_prefix(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_commit_prompt(lie_cuda_qwen_collective *,lie_error *);

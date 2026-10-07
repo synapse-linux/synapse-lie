@@ -7,6 +7,11 @@ bindings. It is uncompiled/unrun and does not yet implement the entire serial
 forward/request/graph path. A one-member MultiDecoder is not substituted for
 the serial reference. Historical GPU results do not qualify these additions.
 
+The subsequent private numerical increment binds common forward.compute,
+serial main attention and accepted-prefix commit to these actual resources.
+It remains uncompiled/unrun and still lacks its dedicated reactive controller
+and client adoption. [Current numerical source scope](CUDA-SERIAL-FORWARD.md).
+
 ## Original reference and preserved geometry
 
 The independently retained TensorFold v0.6.1 source pin is

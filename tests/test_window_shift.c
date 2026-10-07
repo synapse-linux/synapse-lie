@@ -16,7 +16,43 @@ static void reject(const lie_cuda_window_shift_args *a) {
     lie_cuda_window_shift_sizes out;memset(&out,0x5a,sizeof(out));lie_cuda_window_shift_sizes old=out;
     assert(lie_cuda_window_shift_validate(a,&out,NULL)==LIE_INVALID && !memcmp(&out,&old,sizeof(out)));++refused;
 }
+static void serial_reject(const lie_cuda_window_shift_serial_args *a) {
+    lie_cuda_window_shift_sizes out;memset(&out,0x5a,sizeof(out));lie_cuda_window_shift_sizes old=out;
+    assert(lie_cuda_window_shift_serial_validate(a,&out,NULL)==LIE_INVALID && !memcmp(&out,&old,sizeof(out)));++refused;
+}
+static unsigned serial_contract(void) {
+    const unsigned taps[]={1,2,3,4,7,9,16,31,32};unsigned count=0;
+    for(unsigned layers=1;layers<=2;++layers)for(unsigned ti=0;ti<9;++ti)for(unsigned keep=0;keep<=3;++keep) {
+        lie_cuda_window_shift_serial_args a={.abi_version=1,.struct_bytes=sizeof(a),.layers=layers,.rows=3,.max_rows=8,
+            .keep=keep,.channels=5120,.taps=taps[ti],.row_stride=8240,.layer_stride=8*8240,.stream=(void *)16,
+            .launch={1,sizeof(lie_cuda_window_shift_launch),0,INT32_MAX,65535,65535,1024}};
+        lie_cuda_window_shift_sizes s;assert(lie_cuda_window_shift_serial_layout(&a,&s,NULL)==LIE_OK);
+        assert(s.threads==128 && s.grid_x==layers && s.grid_y==20 && s.grid_z==1 && s.padded_taps>=a.taps);
+        assert(!s.bytes[LIE_WINDOW_SHIFT_TABLE] && !s.bytes[LIE_WINDOW_SHIFT_COUNTS] && !s.bytes[LIE_WINDOW_SHIFT_STARTS]);
+        assert(s.bytes[LIE_WINDOW_SHIFT_NEW]==((uint64_t)(layers-1)*a.layer_stride+2u*a.row_stride+a.channels)*2);
+        a.old=device(8,s.window_bytes*layers);a.new_rows=device(0,s.bytes[LIE_WINDOW_SHIFT_NEW]);
+        assert(lie_cuda_window_shift_serial_validate(&a,&s,NULL)==LIE_OK);
+        assert(lie_cuda_window_shift_serial_guard_validate(&a,device(32,4),NULL)==LIE_OK);++count;
+        lie_cuda_window_shift_serial_args bad=a;
+        bad.keep=4;serial_reject(&bad);bad=a;bad.old.bytes--;serial_reject(&bad);
+        bad=a;bad.new_rows.bytes--;serial_reject(&bad);bad=a;bad.new_rows=a.old;serial_reject(&bad);
+        bad=a;bad.row_stride=5119;serial_reject(&bad);bad=a;bad.layer_stride--;serial_reject(&bad);
+        bad=a;bad.max_rows=2;serial_reject(&bad);bad=a;bad.launch.grid_y=19;serial_reject(&bad);
+        bad=a;bad.taps=33;serial_reject(&bad);bad=a;bad.launch.threads=127;serial_reject(&bad);
+        assert(lie_cuda_window_shift_serial_guard_validate(&a,(lie_cuda_span){a.old.data,4},NULL)==LIE_INVALID);
+        assert(lie_cuda_window_shift_serial_guard_validate(&a,(lie_cuda_span){a.new_rows.data,4},NULL)==LIE_INVALID);
+        assert(lie_cuda_window_shift_serial_validate(&a,(lie_cuda_window_shift_sizes *)&a,NULL)==LIE_INVALID);
+        /* HOST overlap must refuse without changing any output byte. */
+        lie_cuda_window_shift_sizes out;memset(&out,0x5a,sizeof(out));lie_cuda_window_shift_sizes old=out;
+        bad=a;bad.old=host(&out,sizeof(out));
+        assert(lie_cuda_window_shift_serial_validate(&bad,&out,NULL)==LIE_INVALID && !memcmp(&out,&old,sizeof(out)));
+        bad=a;bad.layers=65535;bad.layer_stride=UINT64_MAX;
+        assert(lie_cuda_window_shift_serial_layout(&bad,&out,NULL)==LIE_INVALID && !memcmp(&out,&old,sizeof(out)));
+    }
+    return count;
+}
 int main(void) {
+    unsigned serial=serial_contract();
     const unsigned taps[]={1,2,3,4,7,9,16,31,32};unsigned geometries=0;
     for(unsigned li=1;li<=2;++li)for(unsigned n=1;n<=3;n+=2)for(unsigned ti=0;ti<9;++ti) {
         lie_cuda_window_shift_args a={.abi_version=1,.struct_bytes=sizeof(a),.layers=li,.streams=n,
@@ -71,6 +107,6 @@ int main(void) {
         .rows=1,.max_rows=1,.channels=256,.taps=3,.row_stride=256,.layer_stride=UINT64_MAX};
     lie_cuda_window_shift_sizes out;memset(&out,0x5a,sizeof(out));lie_cuda_window_shift_sizes old=out;
     assert(lie_cuda_window_shift_layout(&huge,&out,NULL)==LIE_INVALID && !memcmp(&out,&old,sizeof(out)));
-    printf("CPU window-shift contract: %u geometries and %u unchanged-size refusals; sealed metadata/loans only, no GPU/model arithmetic\n",geometries,refused);
+    printf("CPU window-shift contract: %u concurrent and %u serial geometries, %u unchanged-size refusals; metadata/loans only, no GPU/model arithmetic\n",geometries,serial,refused);
     return 0;
 }

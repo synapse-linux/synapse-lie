@@ -112,3 +112,43 @@ lie_status lie_cuda_window_shift_guard_validate(const lie_cuda_window_shift_args
         if(overlap(guard,4,windows[i],s.window_bytes))return bad(e,"Window-shift guard overlaps mutable state");
     return LIE_OK;
 }
+
+static int serial_output(const lie_cuda_window_shift_serial_args *a,lie_cuda_window_shift_sizes *out) {
+    return loan(host(out,sizeof(*out)),sizeof(*out),_Alignof(lie_cuda_window_shift_sizes)) &&
+        !overlap(host(a,sizeof(*a)),sizeof(*a),host(out,sizeof(*out)),sizeof(*out));
+}
+lie_status lie_cuda_window_shift_serial_layout(const lie_cuda_window_shift_serial_args *a,lie_cuda_window_shift_sizes *out,lie_error *e) {
+    if(!loan(host(a,sizeof(*a)),sizeof(*a),_Alignof(lie_cuda_window_shift_serial_args)) || !serial_output(a,out) ||
+       a->abi_version!=1 || a->struct_bytes!=sizeof(*a) || a->keep>a->rows)
+        return bad(e,"Invalid original serial window-shift geometry or destination");
+    lie_cuda_window_shift_args shape={.abi_version=1,.struct_bytes=sizeof(shape),.layers=a->layers,.streams=1,
+        .rows=a->rows,.max_rows=a->max_rows,.channels=a->channels,.taps=a->taps,.row_stride=a->row_stride,.layer_stride=a->layer_stride};
+    lie_cuda_window_shift_sizes s;lie_status r=lie_cuda_window_shift_layout(&shape,&s,e);if(r!=LIE_OK)return r;
+    if(s.window_bytes>SIZE_MAX/a->layers)return bad(e,"Serial window-shift State exceeds address space");
+    /* TABLE/COUNTS/STARTS genuinely do not exist on the serial route. */
+    s.bytes[LIE_WINDOW_SHIFT_TABLE]=s.bytes[LIE_WINDOW_SHIFT_COUNTS]=s.bytes[LIE_WINDOW_SHIFT_STARTS]=0;
+    *out=s;return LIE_OK;
+}
+lie_status lie_cuda_window_shift_serial_validate(const lie_cuda_window_shift_serial_args *a,lie_cuda_window_shift_sizes *out,lie_error *e) {
+    lie_cuda_window_shift_sizes s;lie_status r=lie_cuda_window_shift_serial_layout(a,&s,e);if(r!=LIE_OK)return r;
+    uint64_t old_bytes=s.window_bytes*a->layers,new_bytes=s.bytes[LIE_WINDOW_SHIFT_NEW];
+    if(!serial_output(a,out) || !a->stream || (uintptr_t)a->stream<=2u || a->launch.abi_version!=1 ||
+       a->launch.struct_bytes!=sizeof(a->launch) || a->launch.device<0 || a->launch.threads<s.threads ||
+       a->launch.grid_x<s.grid_x || a->launch.grid_y<s.grid_y || a->launch.grid_z<s.grid_z ||
+       !loan(a->old,old_bytes,2u) || !loan(a->new_rows,new_bytes,2u))
+        return bad(e,"Invalid explicit original serial window-shift launch or DEVICE loans");
+    if(overlap(a->old,old_bytes,a->new_rows,new_bytes) ||
+       overlap(a->old,old_bytes,host(a,sizeof(*a)),sizeof(*a)) ||
+       overlap(a->new_rows,new_bytes,host(a,sizeof(*a)),sizeof(*a)) ||
+       overlap(a->old,old_bytes,host(out,sizeof(*out)),sizeof(*out)) ||
+       overlap(a->new_rows,new_bytes,host(out,sizeof(*out)),sizeof(*out)))
+        return bad(e,"Serial window-shift State/source/output loans overlap");
+    *out=s;return LIE_OK;
+}
+lie_status lie_cuda_window_shift_serial_guard_validate(const lie_cuda_window_shift_serial_args *a,lie_cuda_span guard,lie_error *e) {
+    lie_cuda_window_shift_sizes s;lie_status r=lie_cuda_window_shift_serial_validate(a,&s,e);if(r!=LIE_OK)return r;
+    if(guard.bytes!=4 || !loan(guard,4,4) || overlap(guard,4,host(a,sizeof(*a)),sizeof(*a)) ||
+       overlap(guard,4,a->old,s.window_bytes*a->layers) || overlap(guard,4,a->new_rows,s.bytes[LIE_WINDOW_SHIFT_NEW]))
+        return bad(e,"Invalid or overlapping original serial window-shift guard");
+    return LIE_OK;
+}

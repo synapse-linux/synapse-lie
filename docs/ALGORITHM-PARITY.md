@@ -1,7 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
-## Current dedicated serial resources and original GDN — source WIP
+## Current original serial compute and commit binding — source WIP
+
+The original forward.compute helpers now have a private dedicated-State binding:
+serial GDN, main serial attention, original HC/MoE/final mixer/head and optional
+head suppression. Original accepted-prefix commit and a single contiguous
+all-layer shift are present in source. Success means submissions and HOST
+metadata only. No dedicated reactive owner/client selects the complete path
+yet; staging/read-ahead, checked lifetimes, prefill/request adoption, graphs and
+startup remain. New source and prepared metadata controls are uncompiled/unrun;
+no State/logit/token/performance parity is inferred from this source block.
+[Exact source scope and remaining gates](CUDA-SERIAL-FORWARD.md).
+
+## Earlier dedicated serial resources and original GDN — source WIP
 
 Current C17 source has independent full-capacity serial State, original
 max(8,depth+1) buffer geometry, shared-scratch twin ownership and actual

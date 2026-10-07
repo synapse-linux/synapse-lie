@@ -31,6 +31,25 @@ typedef struct {
     uint64_t window_bytes;
     uint64_t bytes[LIE_WINDOW_SHIFT_BUFFER_COUNT];
 } lie_cuda_window_shift_sizes;
+/* Original serial shift_windows(old[L,T,C],new[L,R,W],keep,C).
+ * Contiguous State windows and HOST launch values replace the concurrent
+ * pointer/count/start tables. max_rows preserves the actual NEW_L pitch.
+ * old/new/guard are DEVICE loans on the existing ordered queue. */
+typedef struct {
+    uint32_t abi_version,struct_bytes,layers,rows,max_rows,keep,channels,taps,row_stride;
+    uint64_t layer_stride;
+    lie_cuda_window_shift_launch launch;
+    void *stream;
+    lie_cuda_span old,new_rows;
+} lie_cuda_window_shift_serial_args;
+lie_status lie_cuda_window_shift_serial_layout(const lie_cuda_window_shift_serial_args *,lie_cuda_window_shift_sizes *,lie_error *);
+lie_status lie_cuda_window_shift_serial_validate(const lie_cuda_window_shift_serial_args *,lie_cuda_window_shift_sizes *,lie_error *);
+lie_status lie_cuda_window_shift_serial_guard_validate(const lie_cuda_window_shift_serial_args *,lie_cuda_span,lie_error *);
+/* One original all-layer copy/barrier/store launch; no table construction,
+ * allocation, host synchronization or completion event. Success means queued.
+ * The caller retains every State/source/guard loan through actual retirement. */
+lie_status lie_cuda_window_shift_serial_enqueue(const lie_cuda_window_shift_serial_args *,lie_error *);
+lie_status lie_cuda_window_shift_serial_guard_enqueue(const lie_cuda_window_shift_serial_args *,lie_cuda_span,lie_error *);
 /* Pure C17 metadata only: original 256-channel blocks/4 warps and T<=32.
  * The original kernel has no channel-tail mask: channels must be divisible by256.
  * No numerical reads, allocations, CUDA calls or publication. Outputs/error

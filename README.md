@@ -1,13 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
-Current unqualified source adds dedicated serial Engine buffer/State ownership,
-twin shared scratch with independent full State, and original serial GDN
-chain/replay bindings without an early convolution-window shift. Existing
-reactive queue/allocator ownership is preserved. Full serial forward/commit,
-request integration, graphs and remaining initialization still precede grouped
-checks and original-weight parity/performance; no new GPU result.
-[Source, lifetime and accounting boundaries](docs/CUDA-SERIAL-RESOURCES.md).
+Current unqualified source binds original serial GDN and main attention to the
+shared forward.compute numerical helpers and adds accepted-prefix commit with
+one original all-layer window shift. Independent full State/twin resources
+were saved in 543e6140. The private numerical binding creates no scheduler,
+worker, compute queue or completion event. A dedicated reactive controller,
+exact staging/prefill/request integration, graphs and remaining initialization
+still precede grouped checks and original-weight parity/performance. These
+additions are uncompiled/unrun; no new GPU result.
+[Source and remaining integration](docs/CUDA-SERIAL-FORWARD.md).
 
 Earlier source checkpoint adds original default/prefix/file/ALL draft-head
 selection and MTP depth0..15. ALL borrows the existing main head and retains

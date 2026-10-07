@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Private serial numerical source WIP — 2026-10-07
+
+feature/dgx-spark continues local C17 source before the grouped checks: original
+serial compute/attention binding, accepted-prefix commit and contiguous original
+window shift. No own build/test/SAN/SDK/GPU/model payload/hash/conversion/install/
+tuning or remote action occurs. No own job/build/client/handle/lease/window/
+waiter/reservation or pending remote plan exists on .158/.157/.161/Terminal Bench.
+Peer root reports r58 .161 capture0 and closure12:46:43.901460Z, with local
+replay continuing; that evidence and its explicit unknown InitPID remain
+peer-owned. An informational reply was sent under existing authorization.
+This is neither own qualification nor a future lease/grant/reservation.
+Fresh global admission and original lease remain required before own SDK/GPU
+work. Terminal Bench remains last. [Current source scope](CUDA-SERIAL-FORWARD.md).
+
 ## Dedicated serial source WIP — 2026-10-07
 
 feature/dgx-spark continues only local C17 source: serial Engine/State/twin

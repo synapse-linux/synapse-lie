@@ -49,6 +49,58 @@ static void launch(const lie_cuda_window_shift_args *a,lie_cuda_span guard,dim3 
         (const int32_t *)a->buffers[LIE_WINDOW_SHIFT_COUNTS].data,(const int32_t *)a->buffers[LIE_WINDOW_SHIFT_STARTS].data,
         a->layers,a->streams,a->channels,a->taps,a->row_stride,a->layer_stride,(const unsigned *)guard.data);
 }
+/* The serial reference passes keep and the original contiguous strides by
+ * value. Preserve the same complete load/barrier/store algorithm in one
+ * all-layer launch, without introducing MultiDecoder pointer/count tables. */
+template<unsigned TP,bool GUARDED>
+__global__ void __launch_bounds__(128) serial_shift(uint16_t *old,const uint16_t *new_rows,
+    unsigned keep,unsigned channels,unsigned taps,unsigned row_stride,uint64_t layer_stride,const unsigned *guard) {
+    if constexpr(GUARDED){if(*guard)return;}
+    const unsigned li=blockIdx.x,cb=blockIdx.y,t=threadIdx.x;
+    old+=(uint64_t)li*taps*channels;
+    uint16_t values[2][TP]={{0}};
+#pragma unroll
+    for(unsigned part=0;part<2;++part) {
+        const unsigned ch=cb*256u+t+part*128u;
+#pragma unroll
+        for(unsigned j=0;j<TP;++j)if(j<taps) {
+            const unsigned src=keep+j;
+            values[part][j]=src<taps?old[(uint64_t)src*channels+ch]:
+                new_rows[(uint64_t)li*layer_stride+(uint64_t)(src-taps)*row_stride+ch];
+        }
+    }
+    __syncthreads();
+#pragma unroll
+    for(unsigned part=0;part<2;++part) {
+        const unsigned ch=cb*256u+t+part*128u;
+#pragma unroll
+        for(unsigned j=0;j<TP;++j)if(j<taps)old[(uint64_t)j*channels+ch]=values[part][j];
+    }
+}
+template<unsigned TP,bool GUARDED>
+static void serial_launch(const lie_cuda_window_shift_serial_args *a,lie_cuda_span guard,dim3 grid) {
+    serial_shift<TP,GUARDED><<<grid,128,0,(cudaStream_t)a->stream>>>((uint16_t *)a->old.data,
+        (const uint16_t *)a->new_rows.data,a->keep,a->channels,a->taps,a->row_stride,a->layer_stride,(const unsigned *)guard.data);
+}
+template<bool GUARDED>
+static lie_status serial_enqueue(const lie_cuda_window_shift_serial_args *a,lie_cuda_span guard,lie_error *e) {
+    lie_cuda_window_shift_sizes s;lie_status r=lie_cuda_window_shift_serial_validate(a,&s,e);if(r!=LIE_OK)return r;
+    if constexpr(GUARDED){r=lie_cuda_window_shift_serial_guard_validate(a,guard,e);if(r!=LIE_OK)return r;}
+    int device;cudaError_t code=cudaGetDevice(&device);
+    if(code!=cudaSuccess)return error(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
+    if(device!=a->launch.device)return error(e,LIE_WRONG_OWNER,"Serial window-shift launch belongs to another device");
+    dim3 grid(s.grid_x,s.grid_y,1);
+    switch(s.padded_taps) {
+    case 1:serial_launch<1,GUARDED>(a,guard,grid);break;
+    case 2:serial_launch<2,GUARDED>(a,guard,grid);break;
+    case 4:serial_launch<4,GUARDED>(a,guard,grid);break;
+    case 8:serial_launch<8,GUARDED>(a,guard,grid);break;
+    case 16:serial_launch<16,GUARDED>(a,guard,grid);break;
+    case 32:serial_launch<32,GUARDED>(a,guard,grid);break;
+    default:return error(e,LIE_INVALID,"Invalid original serial padded window tap count");
+    }
+    code=cudaGetLastError();return code==cudaSuccess?LIE_OK:error(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
+}
 template<bool GUARDED>
 static lie_status enqueue(const lie_cuda_window_shift_args *a,lie_cuda_span guard,lie_error *e) {
     lie_cuda_window_shift_sizes s;lie_status r=lie_cuda_window_shift_validate(a,&s,e);if(r!=LIE_OK)return r;
@@ -83,4 +135,10 @@ extern "C" lie_status lie_cuda_window_shift_enqueue(const lie_cuda_window_shift_
 }
 extern "C" lie_status lie_cuda_window_shift_guard_enqueue(const lie_cuda_window_shift_args *a,lie_cuda_span guard,lie_error *e) {
     return lie_original_window_shift::enqueue<true>(a,guard,e);
+}
+extern "C" lie_status lie_cuda_window_shift_serial_enqueue(const lie_cuda_window_shift_serial_args *a,lie_error *e) {
+    return lie_original_window_shift::serial_enqueue<false>(a,{},e);
+}
+extern "C" lie_status lie_cuda_window_shift_serial_guard_enqueue(const lie_cuda_window_shift_serial_args *a,lie_cuda_span guard,lie_error *e) {
+    return lie_original_window_shift::serial_enqueue<true>(a,guard,e);
 }

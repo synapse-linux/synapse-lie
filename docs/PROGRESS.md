@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original serial numerical forward and accepted-prefix commit — source WIP, 2026-10-07
+
+Private C17 binding now connects the original shared compute helpers to the
+dedicated full-capacity State and main/prompt buffers from 543e6140. Decode
+uses actual serial GDN chain and main serial prep/pool/score/select/attention;
+prefill retains its original front/chain/back and interior cut order. HC,
+MoE and final mixer/head reuse the original common numerical path, including
+logits=False. Accepted-prefix commit replays only shorter windows, flips banks,
+shifts all convolution layers in one original launch, then PLE history/tail and
+position. The serial shift passes contiguous State/source strides and keep by
+value; it allocates no concurrent tables and submits no table-fill kernels.
+
+This is private numerical source, without an actual dedicated reactive owner
+or client selection yet. Exact staging/read-ahead, checked lifetimes/retirement,
+prefill/kept-state/request adoption, graphs and startup still remain. New and
+inherited additions remain uncompiled/unrun/unqualified. Prepared serial window
+admission controls are not arithmetic evidence. No build/test/SAN/SDK/GPU/model
+payload/performance run occurs. Finish functional source before the grouped
+coherent checks, original-weight parity and matched repeated performance.
+[Source, loans, algorithm order and remaining gates](CUDA-SERIAL-FORWARD.md).
+
 ## Dedicated serial Engine/State/twin and original GDN — source WIP, 2026-10-07
 
 Shared C17 source now constructs original max(8,depth+1) buf/mbuf plus pbuf,
