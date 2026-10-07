@@ -15,6 +15,11 @@ struct lie_original_bench {
     uint64_t stream_metadata_bytes,collector_metadata_bytes;
     char *grammar_text,*grammar_tokenizer_info;
     size_t grammar_text_bytes,grammar_tokenizer_info_bytes;
+    lie_grammar_request *grammar_request;
+    lie_grammar_spec typed_spec;
+    const lie_grammar_spec *grammar_spec;
+    const char *grammar_field;
+    lie_grammar_request_status grammar_request_status;
     uint64_t prefill_ns[BENCH_USERS],pp_ns[BENCH_USERS],tg_ns[BENCH_USERS],end_ns[BENCH_USERS];
     int32_t *outputs;uint64_t *times;
 };
@@ -102,11 +107,29 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
     if(o->logprobs && !logprob_bundle){fputs("Raw target logprobs require the original LSE build bundle\n",stderr);status=3;goto done;}
     if(o->grammar_enabled) {
         size_t maximum=o->budget<SIZE_MAX?(size_t)o->budget:SIZE_MAX;if(maximum>(UINT64_C(64)<<20))maximum=UINT64_C(64)<<20;
-        ORIGINAL(original_grammar_read(o->grammar_tokenizer_info,maximum,&b->grammar_tokenizer_info,&b->grammar_tokenizer_info_bytes,&error),"original grammar TokenizerInfo artifact");
-        if(o->grammar_kind){size_t limit=maximum;if(limit>(UINT64_C(16)<<20))limit=UINT64_C(16)<<20;
-            ORIGINAL(original_grammar_read(o->grammar_spec_file,limit,&b->grammar_text,&b->grammar_text_bytes,&error),"original grammar specification");}
+        if(o->grammar_fields_file) {
+            size_t limit=maximum;if(limit>(UINT64_C(16)<<20))limit=UINT64_C(16)<<20;
+            ORIGINAL(original_grammar_read(o->grammar_fields_file,limit,&b->grammar_text,&b->grammar_text_bytes,&error),"original grammar request fields");
+            lie_grammar_request_options request={1,sizeof(request),65535,256,b->grammar_text_bytes,
+                UINT64_C(16)<<20,4300,(size_t)o->budget,UINT64_C(4)<<20};
+            ORIGINAL(lie_grammar_request_parse(&request,b->grammar_text,b->grammar_text_bytes,&b->grammar_request,&error),"original grammar request normalization and required-tool refusal");
+            ORIGINAL(lie_grammar_request_get(b->grammar_request,&b->grammar_spec,&b->grammar_field,&error),"original normalized grammar request");
+            ORIGINAL(lie_grammar_request_snapshot(b->grammar_request,&b->grammar_request_status,&error),"original grammar request resources");
+            free(b->grammar_text);b->grammar_text=NULL;b->grammar_text_bytes=0;
+        }
+        else {
+            if(o->grammar_kind){size_t limit=maximum;if(limit>(UINT64_C(16)<<20))limit=UINT64_C(16)<<20;
+                ORIGINAL(original_grammar_read(o->grammar_spec_file,limit,&b->grammar_text,&b->grammar_text_bytes,&error),"original grammar specification");}
+            b->typed_spec=(lie_grammar_spec){(lie_grammar_kind)o->grammar_kind,b->grammar_text,b->grammar_text_bytes};
+            b->grammar_spec=&b->typed_spec;b->grammar_field="typed-spec";
+        }
+        if(b->grammar_spec) {
+            if(!o->grammar_tokenizer_info || !*o->grammar_tokenizer_info){fputs("Structured request requires --grammar-tokenizer-info\n",stderr);status=3;goto done;}
+            ORIGINAL(original_grammar_read(o->grammar_tokenizer_info,maximum,&b->grammar_tokenizer_info,&b->grammar_tokenizer_info_bytes,&error),"original grammar TokenizerInfo artifact");
+        }
     }
-    if(b->grammar_tokenizer_info_bytes>o->budget || b->grammar_text_bytes>o->budget-b->grammar_tokenizer_info_bytes){status=3;goto done;}
+    uint64_t grammar_metadata=b->grammar_request_status.metadata_bytes;
+    if(!add(&grammar_metadata,b->grammar_tokenizer_info_bytes) || !add(&grammar_metadata,b->grammar_text_bytes) || grammar_metadata>o->budget){status=3;goto done;}
     if(!*owner) {
         lie_cuda_qwen_collective_options options=plan->collective;
         options.device_budget_bytes=options.pinned_budget_bytes=options.metadata_budget_bytes=o->budget;
@@ -125,11 +148,12 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
         warmup_ns=now_ns()-started;warmup_performed=1;
     }
     ORIGINAL(lie_cuda_qwen_warm_snapshot(*owner,&warmup,&error),"original startup warm status");
-    if(o->grammar_enabled) {
+    if(b->grammar_spec) {
         lie_cuda_qwen_collective_sizes sizes;ORIGINAL(lie_cuda_qwen_collective_sizes_get(*owner,&sizes,&error),"original grammar shared budget");
         lie_grammar_compiler_options grammar={1,sizeof(grammar),c->vocab,b->grammar_tokenizer_info,b->grammar_tokenizer_info_bytes,
             UINT64_C(16)<<20,(size_t)(o->budget-sizes.metadata_bytes)};
         ORIGINAL(lie_cuda_qwen_requests_grammar_configure(*owner,&grammar,&error),"original model grammar configuration");
+        ORIGINAL(lie_cuda_qwen_requests_grammar_validate_spec(*owner,b->grammar_spec,&error),"original grammar cached compiler refusal preflight");
         free(b->grammar_tokenizer_info);b->grammar_tokenizer_info=NULL;
     }
     lie_draft_sampling profiles[16];for(uint32_t i=0;i<plan->collective.slots;++i)profiles[i]=(lie_draft_sampling){o->sampling,0,1};
@@ -162,9 +186,8 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
             }
             lie_stream_options stream={1,sizeof(stream),n,b->limits[i],plan->collective.depth,c->vocab,o->draft,!o->ignore_eos,ids,original_emit,b->emit+i,(size_t)o->budget};
             ORIGINAL(lie_stream_create(&stream,b->requests+i,&error),"original Stream admission");
-            if(o->grammar_enabled) {
-                lie_grammar_spec grammar={(lie_grammar_kind)o->grammar_kind,b->grammar_text,b->grammar_text_bytes};
-                ORIGINAL(lie_cuda_qwen_requests_grammar_create(*owner,b->slot[i],b->requests[i],&grammar,o->grammar_think_end,&error),"original reply grammar admission");
+            if(b->grammar_spec) {
+                ORIGINAL(lie_cuda_qwen_requests_grammar_create(*owner,b->slot[i],b->requests[i],b->grammar_spec,o->grammar_think_end,&error),"original reply grammar admission");
             }
             if(o->mtp_copy && o->draft)ORIGINAL(lie_stream_copy_prepare(b->requests[i],8,&error),"original Stream copy index admission");
             lie_stream_resources resources;ORIGINAL(lie_stream_resources_get(b->requests[i],&resources,&error),"original Stream resource accounting");
@@ -286,8 +309,12 @@ done:
         if(!add(&retained_metadata,resources.metadata_bytes))return 4;
     }
     fprintf(out,"{\"event\":\"copy_drafting\",\"enabled\":%s,\"min_match\":8,\"query_phase\":\"after-mtp-absorption\",\"stream_metadata_bytes\":%"PRIu64"}\n",o->mtp_copy?"true":"false",retained_metadata);
+    fprintf(out,"{\"event\":\"grammar_request\",\"wire_fields\":%s,\"present\":%s,\"field\":\"%s\",\"nodes\":%u,\"normalized_spec_bytes\":%zu,\"client_metadata_bytes\":%zu,\"original_float_scratch_peak_bytes\":%zu}\n",
+        o->grammar_fields_file?"true":"false",b->grammar_spec?"true":"false",b->grammar_field?b->grammar_field:"",
+        b->grammar_request_status.nodes,b->grammar_spec?b->grammar_spec->text_bytes:0,
+        b->grammar_request_status.metadata_bytes,b->grammar_request_status.float_scratch_peak_bytes);
     fprintf(out,"{\"event\":\"grammar\",\"enabled\":%s,\"kind\":%u,\"think_end\":%d,\"observed\":%s,\"bindings\":%u,\"owners\":%u,\"incomplete_owners\":%u,\"pending_masks\":%u,\"device_bytes\":%"PRIu64",\"pinned_bytes\":%"PRIu64",\"metadata_bytes\":%"PRIu64",\"external_exact_bytes_known\":false,\"peak_mask_device_bytes\":%"PRIu64",\"peak_mask_pinned_bytes\":%"PRIu64",\"peak_mask_metadata_bytes\":%"PRIu64",\"compiler_cache_estimated_bytes\":%"PRIu64",\"calls\":%"PRIu64",\"skipped\":%"PRIu64",\"kernel_submissions\":%"PRIu64",\"device_copy_submissions\":%"PRIu64",\"host_frontiers\":%"PRIu64",\"completed_masks\":%"PRIu64"}\n",
-        o->grammar_enabled?"true":"false",o->grammar_kind,o->grammar_think_end,grammars_observed?"true":"false",grammars.bindings,grammars.owners,grammars.incomplete_owners,grammars.pending_masks,
+        b->grammar_spec?"true":"false",b->grammar_spec?(unsigned)b->grammar_spec->kind:0,o->grammar_think_end,grammars_observed?"true":"false",grammars.bindings,grammars.owners,grammars.incomplete_owners,grammars.pending_masks,
         grammars.device_bytes,grammars.pinned_bytes,grammars.metadata_bytes,grammars.peak_mask_device_bytes,grammars.peak_mask_pinned_bytes,grammars.peak_mask_metadata_bytes,grammars.compiler_cache_estimated_bytes,
         grammars.calls>=initial_grammars.calls?grammars.calls-initial_grammars.calls:0,grammars.skipped>=initial_grammars.skipped?grammars.skipped-initial_grammars.skipped:0,grammars.kernel_submissions>=initial_grammars.kernel_submissions?grammars.kernel_submissions-initial_grammars.kernel_submissions:0,
         grammars.device_copy_submissions>=initial_grammars.device_copy_submissions?grammars.device_copy_submissions-initial_grammars.device_copy_submissions:0,grammars.host_frontiers>=initial_grammars.host_frontiers?grammars.host_frontiers-initial_grammars.host_frontiers:0,grammars.completed_masks>=initial_grammars.completed_masks?grammars.completed_masks-initial_grammars.completed_masks:0);
@@ -325,6 +352,7 @@ done:
         }
         if(b->requests[i]){r=lie_stream_close(b->requests+i,&error);if(r!=LIE_OK)return 4;}
     }
+    r=lie_grammar_request_close(&b->grammar_request,&error);if(r!=LIE_OK){diagnostic("original grammar request retirement",r,&error);return 4;}
     free(b->grammar_text);free(b->grammar_tokenizer_info);free(b->outputs);free(b->times);free(b);if(fflush(out))status=3;return status;
 #undef ORIGINAL
 }

@@ -1,7 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
-New unqualified source connects original grammar window/masking/advance to the
+New unqualified source supplies shared C17 original structured request selection,
+schema/choice normalization and tool-call refusal, with --grammar-fields in the
+actual benchmark and cached compiler preflight in the model core. Original
+CPython3.12.3 number parsing/shortest formatting is retained without a Python
+interpreter. Existing reactive inference still owns its queue and completion.
+Remaining configuration/single-engine source precedes grouped compilation,
+sanitizers, original-weight parity and repeated performance; no new GPU evidence.
+[Current source/ABI/provenance/acceptance boundaries](docs/GRAMMAR-REQUEST.md).
+
+Earlier source checkpoint: unqualified source connects original grammar window/masking/advance to the
 shared C17 collective/controller and actual CUDA benchmark. Per-model compiler
 reuse is lazy; reply-owned masks use the existing queue/completion, with no new
 inference workers/events. Source includes structured bench options and scoped

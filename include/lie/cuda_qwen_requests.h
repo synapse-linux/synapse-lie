@@ -63,6 +63,9 @@ lie_status lie_cuda_qwen_requests_grammar_bind(lie_cuda_qwen_collective *,uint32
  * and original bounded compiled-grammar cache across replies/resident trials.
  * Configured vocabulary must equal the checkpoint logits width. */
 lie_status lie_cuda_qwen_requests_grammar_configure(lie_cuda_qwen_collective *,const lie_grammar_compiler_options *,lie_error *);
+/* Original request refusal's model preflight. Reuses lazy model compiler and
+ * cache; constructs no matcher, reply mask, Stream, CUDA work or worker. */
+lie_status lie_cuda_qwen_requests_grammar_validate_spec(lie_cuda_qwen_collective *,const lie_grammar_spec *,lie_error *);
 /* Create and bind a fresh core-owned reply constraint from that shared model
  * compiler. Spec is consumed synchronously. Reset/forget/checked close destroy
  * the constraint and mask, retaining the reusable model compiler. think_end=-1

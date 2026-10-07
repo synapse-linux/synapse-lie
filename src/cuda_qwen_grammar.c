@@ -127,18 +127,29 @@ lie_status lie_cuda_qwen_requests_grammar_configure(lie_cuda_qwen_collective *p,
     memcpy(data,o->tokenizer_info_json,o->tokenizer_info_bytes);p->grammar_tokenizer_info=data;p->grammar_compiler_options=*o;
     p->grammar_compiler_options.tokenizer_info_json=data;p->sizes.metadata_bytes+=o->tokenizer_info_bytes;return LIE_OK;
 }
-lie_status lie_cuda_qwen_requests_grammar_create(lie_cuda_qwen_collective *p,uint32_t slot,lie_stream *stream,
-    const lie_grammar_spec *spec,int32_t think_end,lie_error *e) {
-    TRY(lie_qcol_owner(p,0,e));
-    if(slot>=p->options.slots || p->phase!=LIE_QCOL_IDLE || lie_qcol_request_active(p) || p->warm_active || p->grammar_pending ||
-       !p->grammar_tokenizer_info || p->grammars[slot] || think_end< -1)
-        return fail(e,LIE_INVALID,"Fresh original reply grammar requires configured exclusive admission");
+static lie_status compiler_prepare(lie_cuda_qwen_collective *p,lie_error *e) {
     if(!p->grammar_compiler) {
         lie_grammar_compiler_options o=p->grammar_compiler_options;
         o.metadata_budget_bytes=p->options.metadata_budget_bytes-p->sizes.metadata_bytes;
         TRY(lie_grammar_compiler_create(&o,&p->grammar_compiler,e));p->sizes.metadata_bytes+=lie_grammar_compiler_storage();
     }
     TRY(lie_grammar_compiler_stops(p->grammar_compiler,(const int32_t *)p->c->eos,p->c->eos_count,e));
+    return LIE_OK;
+}
+lie_status lie_cuda_qwen_requests_grammar_validate_spec(lie_cuda_qwen_collective *p,const lie_grammar_spec *spec,lie_error *e) {
+    TRY(lie_qcol_owner(p,0,e));
+    if(p->phase!=LIE_QCOL_IDLE || lie_qcol_request_active(p) || p->warm_active || p->grammar_pending || !p->grammar_tokenizer_info)
+        return fail(e,LIE_INVALID,"Original grammar refusal requires configured exclusive admission");
+    TRY(compiler_prepare(p,e));
+    return lie_grammar_compiler_validate_spec(p->grammar_compiler,spec,e);
+}
+lie_status lie_cuda_qwen_requests_grammar_create(lie_cuda_qwen_collective *p,uint32_t slot,lie_stream *stream,
+    const lie_grammar_spec *spec,int32_t think_end,lie_error *e) {
+    TRY(lie_qcol_owner(p,0,e));
+    if(slot>=p->options.slots || p->phase!=LIE_QCOL_IDLE || lie_qcol_request_active(p) || p->warm_active || p->grammar_pending ||
+       !p->grammar_tokenizer_info || p->grammars[slot] || think_end< -1)
+        return fail(e,LIE_INVALID,"Fresh original reply grammar requires configured exclusive admission");
+    TRY(compiler_prepare(p,e));
     lie_grammar_options o={1,sizeof(o),p->options.depth+1,think_end,(size_t)(p->options.metadata_budget_bytes-p->sizes.metadata_bytes)};
     size_t bytes;TRY(lie_grammar_plan(&o,p->c->vocab,&bytes,e));
     lie_grammar *g=NULL;TRY(lie_grammar_create(p->grammar_compiler,spec,&o,&g,e));p->sizes.metadata_bytes+=bytes;

@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original grammar request/refusal and JSON normalization — source WIP, 2026-10-07
+
+Shared C17 request admission now preserves original response_format/guided_*/
+structured_outputs precedence, schema/choice readers, duplicate-key order and
+required/named-tool refusal. The actual benchmark consumes --grammar-fields;
+core compiler preflight caches the same original compilation without a matcher,
+and actual reply creation reuses it. Counted UTF8/NUL, large integer digits and
+original JSON whitespace are preserved within finite explicit admission bounds.
+Ten exact official CPython3.12.3 files/licenses are independently retained;
+whole original dtoa and unchanged shortest-formatting definitions are bound to
+finite C17 request storage without a Python interpreter. Model arithmetic and
+existing queue/event/worker/reactive scheduling are unchanged.
+
+Source materialization exits0, preserving original file/slice hashes. All new
+source remains uncompiled/unrun/unqualified; prepared CPU controls are not
+runtime evidence. No SDK/GPU/model payload/build/conversion or performance run.
+Remaining configuration/single-engine branches precede one grouped focused
+build/CTest/sanitizer campaign, installed original SDK/tokenizer qualification,
+full original-weight parity and matched repeated performance; Terminal Bench last.
+[Source, ABI, metrics, provenance and limits](GRAMMAR-REQUEST.md).
+
 ## Original grammar core/controller/client binding — source WIP, 2026-10-07
 
 Actual shared C17 source now prepares/prunes decode windows before forward,

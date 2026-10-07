@@ -8,6 +8,7 @@
 #include "lie/cuda_qwen_collective.h"
 #include "lie/cuda_qwen_requests.h"
 #include "lie/cuda_qwen_warm.h"
+#include "lie/grammar_request.h"
 #endif
 #include <errno.h>
 #include <fcntl.h>
@@ -37,13 +38,13 @@ static uint64_t now_ns(void) {
     return (uint64_t)t.tv_sec*UINT64_C(1000000000)+(uint64_t)t.tv_nsec;
 }
 struct bench_options {
-    const char *model,*tokens,*output,*grammar_tokenizer_info,*grammar_spec_file;
+    const char *model,*tokens,*output,*grammar_tokenizer_info,*grammar_spec_file,*grammar_fields_file;
     uint32_t context,chunk,outputs,users,kv_bits,timeout,plan_only,ignore_eos,keep_prefill_logits,io_workers;
     uint32_t resident,warmups,repetitions,host_sampling,original_gdn,draft,mtp_copy,logprobs,logprob_top;
     uint64_t budget;
     double decode_share,confidence;
     lie_sampling sampling;
-    uint32_t grammar_enabled,grammar_kind;
+    uint32_t grammar_enabled,grammar_kind,grammar_typed;
     int32_t grammar_think_end;
 };
 static int integer(const char *s,uint64_t maximum,uint64_t *out) {
@@ -77,9 +78,10 @@ static int options(int argc,char **argv,struct bench_options *out) {
         else if(!strcmp(key,"--output"))o.output=v;
         else if(!strcmp(key,"--grammar-tokenizer-info"))o.grammar_tokenizer_info=v;
         else if(!strcmp(key,"--grammar-spec"))o.grammar_spec_file=v;
+        else if(!strcmp(key,"--grammar-fields")){o.grammar_fields_file=v;o.grammar_enabled=1;}
         else if(!strcmp(key,"--grammar-kind")) {
             static const char *const names[]={"json","json_schema","regex","choice","grammar"};uint32_t k=0;
-            while(k<5 && strcmp(v,names[k]))++k;if(k==5)return 0;o.grammar_kind=k;o.grammar_enabled=1;
+            while(k<5 && strcmp(v,names[k]))++k;if(k==5)return 0;o.grammar_kind=k;o.grammar_enabled=1;o.grammar_typed=1;
         }
         else if(!strcmp(key,"--grammar-think-end")) {
             if(!strcmp(v,"-1"))o.grammar_think_end=-1;
@@ -122,8 +124,9 @@ static int options(int argc,char **argv,struct bench_options *out) {
        !o.outputs || o.outputs>BENCH_OUTPUT || o.outputs>=o.context || !o.users || o.users>BENCH_USERS ||
        (o.kv_bits!=8 && o.kv_bits!=16) || !o.timeout || o.timeout>7200 || (!o.plan_only && !o.budget) ||
        (share_requested && o.original_gdn!=2) || ((o.draft || o.mtp_copy || o.logprobs || o.grammar_enabled) && (o.original_gdn!=2 || o.host_sampling)) ||
-       (o.grammar_enabled && (!o.grammar_tokenizer_info || !*o.grammar_tokenizer_info ||
-        (o.grammar_kind && (!o.grammar_spec_file || !*o.grammar_spec_file)) || (!o.grammar_kind && o.grammar_spec_file))) ||
+       (o.grammar_enabled && ((o.grammar_fields_file && (!*o.grammar_fields_file || o.grammar_typed || o.grammar_spec_file)) ||
+        (o.grammar_typed && (!o.grammar_tokenizer_info || !*o.grammar_tokenizer_info ||
+         (o.grammar_kind && (!o.grammar_spec_file || !*o.grammar_spec_file)) || (!o.grammar_kind && o.grammar_spec_file))))) ||
        (!o.grammar_enabled && (o.grammar_tokenizer_info || o.grammar_spec_file || grammar_think_requested)))return 0;
 #ifndef LIE_CUDA_COLLECTIVE
     if(o.logprobs || o.grammar_enabled)return 0;
@@ -583,6 +586,7 @@ static void usage(void) {
           "  --grammar-kind json|json_schema|regex|choice|grammar  Original structured reply constraint\n"
           "  --grammar-tokenizer-info FILE  Exact serialized original HF/XGrammar tokenizer (required)\n"
           "  --grammar-spec FILE    Counted original specification; required except kind json\n"
+          "  --grammar-fields FILE  Original JSON request fields, precedence and required-tool refusal\n"
           "  --grammar-think-end N  Activate after this physical token; -1 immediately (default)\n"
 #endif
           "  --warmups N --repetitions N  Resident trials, one weight load (total <=128); original flow reuses slots\n"

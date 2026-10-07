@@ -57,6 +57,9 @@ lie_status lie_grammar_compiler_snapshot(lie_grammar_compiler *,lie_grammar_comp
 /* Verify this original TokenizerInfo's stop IDs against the checkpoint's
  * ordered original list, before a reply is created. No matcher or CUDA work. */
 lie_status lie_grammar_compiler_stops(lie_grammar_compiler *,const int32_t *,uint32_t,lie_error *);
+/* Original refusal preflight: compile/cache the same spec without constructing
+ * a matcher/reply/window. Actual reply creation reuses this model compiler. */
+lie_status lie_grammar_compiler_validate_spec(lie_grammar_compiler *,const lie_grammar_spec *,lie_error *);
 lie_status lie_grammar_compiler_close(lie_grammar_compiler **,lie_error *);
 lie_status lie_grammar_plan(const lie_grammar_options *,uint32_t vocabulary,size_t *,lie_error *);
 lie_status lie_grammar_create(lie_grammar_compiler *,const lie_grammar_spec *,const lie_grammar_options *,lie_grammar **,lie_error *);

@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Original grammar request/refusal source WIP — 2026-10-07
+
+feature/dgx-spark continues owner-requested source completion before grouped
+checks. Request normalization, original numerical JSON admission and actual
+core/client compiler preflight introduce no remote action, model payload hash,
+model conversion, SDK initialization, dependency installation or GPU build/run.
+No own job/build/client/handle/lease/window/waiter/reservation or pending remote
+plan exists on .158/.157/.161/Terminal Bench. Informational peer source report
+0e60ab64 is received without importing its source or treating it as admission.
+Future remote numerical work still requires fresh global ownership/lease
+protocol; Terminal Bench remains last. [Source boundary](GRAMMAR-REQUEST.md).
+
 ## Original grammar controller/client source WIP — 2026-10-07
 
 feature/dgx-spark continues authorized local functional blocks before grouped

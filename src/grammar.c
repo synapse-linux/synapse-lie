@@ -150,9 +150,20 @@ static lie_status choices(lie_grammar_compiler *p,const lie_grammar_spec *s,char
     if(!choice_text(&j) || j.size!=bytes){free(text);return fail(e,LIE_INVALID,"Original grammar choice changed during admission");}
     *out=text;*length=bytes;return LIE_OK;
 }
+static int valid_spec(lie_grammar_compiler *c,const lie_grammar_spec *s) {
+    return c && s && s->kind>=LIE_GRAMMAR_JSON && s->kind<=LIE_GRAMMAR_EBNF &&
+        (s->kind==LIE_GRAMMAR_JSON || (s->text_bytes && s->text_bytes<=c->max_spec && span(s->text,s->text_bytes,1)));
+}
+lie_status lie_grammar_compiler_validate_spec(lie_grammar_compiler *c,const lie_grammar_spec *s,lie_error *e) {
+    if(!valid_spec(c,s))return fail(e,LIE_INVALID,"Invalid original grammar specification");
+    char *choice=NULL;size_t length=s->text_bytes;const char *text=s->text;lie_status r=LIE_OK;
+    pthread_mutex_lock(&c->lock);
+    if(s->kind==LIE_GRAMMAR_CHOICE){r=choices(c,s,&choice,&length,e);text=choice;}
+    if(r==LIE_OK)r=lie_xgrammar_validate(c->backend,s->kind,text,length,e);
+    pthread_mutex_unlock(&c->lock);free(choice);return r;
+}
 lie_status lie_grammar_create(lie_grammar_compiler *c,const lie_grammar_spec *s,const lie_grammar_options *o,lie_grammar **out,lie_error *e) {
-    if(!c || !s || !span(out,sizeof(*out),_Alignof(lie_grammar *)) || *out || s->kind>LIE_GRAMMAR_EBNF || s->kind<LIE_GRAMMAR_JSON ||
-       (s->kind!=LIE_GRAMMAR_JSON && (!s->text_bytes || s->text_bytes>c->max_spec || !span(s->text,s->text_bytes,1) || memchr(s->text,0,s->text_bytes))))
+    if(!valid_spec(c,s) || !span(out,sizeof(*out),_Alignof(lie_grammar *)) || *out)
         return fail(e,LIE_INVALID,"Invalid original grammar specification");
     size_t bytes;TRY(lie_grammar_plan(o,c->vocabulary,&bytes,e));
     lie_grammar *p=calloc(1,bytes);if(!p)return fail(e,LIE_RESOURCE_LIMIT,"Original grammar scratch allocation failed");

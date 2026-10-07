@@ -20,6 +20,14 @@ struct Matcher {
     xgrammar::GrammarMatcher matcher;
     explicit Matcher(xgrammar::CompiledGrammar v):compiled(std::move(v)),matcher(compiled){}
 };
+static xgrammar::CompiledGrammar compile(Compiler *owner,lie_grammar_kind kind,const char *text,size_t bytes) {
+    auto &compiler=owner->compiler;
+    if(kind==LIE_GRAMMAR_JSON)return compiler.CompileJSONSchema("{\"type\": \"object\"}",true,std::nullopt,std::nullopt,true,32);
+    std::string source(text,bytes);
+    if(kind==LIE_GRAMMAR_JSON_SCHEMA)return compiler.CompileJSONSchema(source,true,std::nullopt,std::nullopt,true,32);
+    if(kind==LIE_GRAMMAR_REGEX)return compiler.CompileRegex(source);
+    return compiler.CompileGrammar(source); /* choice has original root alternatives */
+}
 static bool blank(char c) {return c==' ' || c=='\t' || c=='\r' || c=='\n';}
 /* Original _message: first trimmed line, strip optional timestamp/source/line
  * prefix. Keep diagnostics locale-neutral without allocating while catching. */
@@ -60,16 +68,12 @@ extern "C" lie_status lie_xgrammar_compiler_create(const char *json,size_t bytes
     },e,LIE_INVALID);
 }
 extern "C" lie_status lie_xgrammar_compile(void *owner,lie_grammar_kind kind,const char *text,size_t bytes,void **out,uint64_t *estimate,lie_error *e) {
-    return protect([&]{auto &compiler=((Compiler *)owner)->compiler;
-        auto compiled=[&]()->xgrammar::CompiledGrammar {
-            if(kind==LIE_GRAMMAR_JSON)return compiler.CompileJSONSchema("{\"type\": \"object\"}",true,std::nullopt,std::nullopt,true,32);
-            std::string source(text,bytes);
-            if(kind==LIE_GRAMMAR_JSON_SCHEMA)return compiler.CompileJSONSchema(source,true,std::nullopt,std::nullopt,true,32);
-            if(kind==LIE_GRAMMAR_REGEX)return compiler.CompileRegex(source);
-            return compiler.CompileGrammar(source); /* choice already has original root alternatives */
-        }();
+    return protect([&]{auto compiled=compile((Compiler *)owner,kind,text,bytes);
         uint64_t size=compiled.MemorySizeBytes();auto matcher=new Matcher(std::move(compiled));*estimate=size;*out=matcher;
     },e,LIE_INVALID);
+}
+extern "C" lie_status lie_xgrammar_validate(void *owner,lie_grammar_kind kind,const char *text,size_t bytes,lie_error *e) {
+    return protect([&]{(void)compile((Compiler *)owner,kind,text,bytes);},e,LIE_INVALID);
 }
 extern "C" lie_status lie_xgrammar_cache(void *owner,uint64_t *out,lie_error *e) {
     return protect([&]{int64_t size=((Compiler *)owner)->compiler.GetCacheSizeBytes();if(size<0)throw std::runtime_error("Negative grammar cache estimate");*out=(uint64_t)size;},e);
