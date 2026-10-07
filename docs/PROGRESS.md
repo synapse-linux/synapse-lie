@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Dedicated serial Engine/State/twin and original GDN — source WIP, 2026-10-07
+
+Shared C17 source now constructs original max(8,depth+1) buf/mbuf plus pbuf,
+then an independent State at full initial cache capacity, with no MultiDecoder
+Scratch. A twin shares actual main/prompt buffers and weights but owns a full
+independent State and no mbuf. Finite family reservations, exclusive scratch
+tickets and partial-failure/checked-close lifetimes are implemented in source.
+Original serial chain/replay bind real recurrent banks and saved K/V/G/beta;
+they omit the older convenience tail submission and skip full-window replay.
+CUDA numerical bodies and existing compute queue/allocator remain unchanged.
+
+All additions and prepared CPU lifetime/order controls remain uncompiled/unrun.
+No build/test/sanitizer/SDK/GPU/model payload/performance run occurs here.
+Complete serial forward/accepted-prefix commit, prefill/request integration,
+graphs and remaining constructor settings, then one grouped coherent focused
+build/CTest/ASan/UBSan campaign followed by installed original SDK/tokenizer/
+artifacts, full original-weight parity and matched repeated performance.
+Terminal Bench remains last; whole-engine1:1 is incomplete.
+[Source, ABI, resources and remaining gates](CUDA-SERIAL-RESOURCES.md).
+
 ## Original configurable draft head and MTP depth — source WIP, 2026-10-07
 
 Shared C17 source now selects exact default, integer prefix, sorted unique file

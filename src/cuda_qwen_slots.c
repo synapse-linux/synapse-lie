@@ -93,31 +93,42 @@ static lie_status create_state(lie_cuda_qwen_slots *p,const lie_qwen_mlx_config 
     r=create_tensor(p,&s->mtp_pos,&v->mtp_pos,e);if(r!=LIE_OK)return r;
     return create_cache(p,&s->head_options,&st->head,&v->head_cache,e);
 }
-lie_status lie_cuda_qwen_slots_create(const lie_qwen_mlx_config *c,const lie_cuda_qwen_slots_options *o,lie_cuda_memory *memory,
-                                     lie_cuda_qwen_slots **out,lie_error *e) {
+static lie_status create(const lie_qwen_mlx_config *c,const lie_cuda_qwen_slots_options *o,lie_cuda_memory *memory,
+                         lie_cuda_qwen_slots **out,uint32_t independent,lie_error *e) {
     uintptr_t at=(uintptr_t)out;
     if(!memory || !out || at%_Alignof(lie_cuda_qwen_slots *) || sizeof(*out)>UINTPTR_MAX-at ||
        intersects(out,sizeof(*out),c,sizeof(*c)) || intersects(out,sizeof(*out),o,sizeof(*o)) || *out)
         return fail(e,LIE_INVALID,"Invalid original slots destination");
-    lie_cuda_qwen_slots_layout layout;lie_status r=lie_cuda_qwen_slots_plan(c,o,&layout,e);if(r!=LIE_OK)return r;
+    lie_cuda_qwen_slots_layout layout;
+    lie_status r=independent?lie_cuda_qwen_slots_state_plan(c,o,&layout,e):lie_cuda_qwen_slots_plan(c,o,&layout,e);if(r!=LIE_OK)return r;
     int device;if(cudaGetDevice(&device)!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,"Cannot determine original slots device");
     lie_cuda_qwen_slots *p=calloc(1,sizeof(*p));if(!p)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate original slots metadata");
     p->owner=pthread_self();p->device=device;p->memory=memory;p->layout=layout;p->failed=1;*out=p;
     p->states=calloc(o->slots,sizeof(*p->states));if(!p->states)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate original State metadata");
     p->views=calloc(o->slots,sizeof(*p->views));if(!p->views)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate original State loans");
     r=lie_cuda_memory_pin(memory,&p->stream,e);if(r!=LIE_OK)return r;p->memory_pinned=1;
-    lie_cuda_qwen_buffers_group_options b={1,sizeof(b),o->slots,o->depth,o->prefill_rows,o->capacity,c->mtp_layers!=0,o->converged,c->vocab,UINT64_MAX,UINT64_MAX,UINT64_MAX};
-    r=lie_cuda_qwen_buffers_group_create(c,&b,memory,&p->buffers,e);if(r!=LIE_OK)return r;
-    lie_cuda_qwen_gdn_options g={1,sizeof(g),o->slots,layout.gdn.core.max_rows,UINT64_MAX,UINT64_MAX,UINT64_MAX};
-    r=lie_cuda_qwen_gdn_create(c,&g,memory,p->buffers,&p->gdn,e);if(r!=LIE_OK)return r;
+    if(!independent) {
+        lie_cuda_qwen_buffers_group_options b={1,sizeof(b),o->slots,o->depth,o->prefill_rows,o->capacity,c->mtp_layers!=0,o->converged,c->vocab,UINT64_MAX,UINT64_MAX,UINT64_MAX};
+        r=lie_cuda_qwen_buffers_group_create(c,&b,memory,&p->buffers,e);if(r!=LIE_OK)return r;
+        lie_cuda_qwen_gdn_options g={1,sizeof(g),o->slots,layout.gdn.core.max_rows,UINT64_MAX,UINT64_MAX,UINT64_MAX};
+        r=lie_cuda_qwen_gdn_create(c,&g,memory,p->buffers,&p->gdn,e);if(r!=LIE_OK)return r;
+    }
     for(unsigned role=0;role<LIE_QWB_GROUP_COUNT;++role)if(layout.buffers.present[role]) {
         r=lie_cuda_qwen_buffers_group_hold(p->buffers,role,&p->buffer_views[role],e);if(r!=LIE_OK)return r;p->buffer_held[role]=1;
         if(p->buffer_views[role].stream!=p->stream)return fail(e,LIE_INVALID,"Original slots buffer queue mismatch");
     }
-    r=lie_cuda_qwen_gdn_hold(p->gdn,&p->gdn_view,e);if(r!=LIE_OK)return r;p->gdn_held=1;
-    if(p->gdn_view.stream!=p->stream)return fail(e,LIE_INVALID,"Original slots GDN queue mismatch");
+    if(!independent) {
+        r=lie_cuda_qwen_gdn_hold(p->gdn,&p->gdn_view,e);if(r!=LIE_OK)return r;p->gdn_held=1;
+        if(p->gdn_view.stream!=p->stream)return fail(e,LIE_INVALID,"Original slots GDN queue mismatch");
+    }
     for(uint32_t slot=0;slot<o->slots;++slot) {r=create_state(p,c,slot,e);if(r!=LIE_OK)return r;++p->constructed_slots;}
     p->failed=0;return LIE_OK;
+}
+lie_status lie_cuda_qwen_slots_create(const lie_qwen_mlx_config *c,const lie_cuda_qwen_slots_options *o,lie_cuda_memory *m,lie_cuda_qwen_slots **out,lie_error *e) {
+    return create(c,o,m,out,0,e);
+}
+lie_status lie_cuda_qwen_slots_state_create(const lie_qwen_mlx_config *c,const lie_cuda_qwen_slots_options *o,lie_cuda_memory *m,lie_cuda_qwen_slots **out,lie_error *e) {
+    return create(c,o,m,out,1,e);
 }
 lie_status lie_cuda_qwen_slots_hold(lie_cuda_qwen_slots *p,lie_cuda_qwen_slots_view *out,lie_error *e) {
     lie_status r=check(p,0,e);if(r!=LIE_OK)return r;

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "created_utc": "2026-10-07T12:28:58.119923+00:00",
+  "branch": "feature/dgx-spark",
+  "parent_checkpoint": "ccbff68fd3f8867e75dabb6ce309f58b1948cd06",
+  "scope": "Original dedicated world1 MLX Engine resources, full State, shared-scratch twin and actual serial GDN chain/replay binding; source only",
+  "original_tensorfold_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "original_recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "original_license": "Apache-2.0 with retained MIT and third-party notices; see LICENSE, NOTICE, LICENSES",
+  "original_reference_sha256": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "NOTICE": "74b59811a5ebc3c28e7fc89f8f189854b6ca6d44392a98394950b24ba3c1b8e7",
+    "LICENSES/MIT.txt": "be6a9ee4462784a762b21790954b8e76c4dcacc9fb6da2a40d03a8a9bddec93e",
+    "src/tensorfold/families/qwen4_exp/cuda/state.py": "e37bdf97b2b04d2ad53242394a575bad4af3a4cc6ffd6d1e6189db0653d6868c",
+    "src/tensorfold/families/qwen4_exp/cuda/gdn.py": "7f4f7deed17e0d0e764828a543be29b140476714f0f85992507a8b2dfd31f0a6",
+    "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+    "src/tensorfold/families/qwen4_exp/cuda/decode.py": "9415e0a5a463245266dedc441f69720ec8aea0a784306db8cc268197835633f0",
+    "src/tensorfold/families/qwen4_exp/cuda/engine.py": "5d0f6d58c4f8e879d523f38352e392bcdb77266ba03d01b98a2c2370d05c065d"
+  },
+  "compiled": false,
+  "tests_run": false,
+  "sanitizers_run": false,
+  "sdk_initialized": false,
+  "gpu_run": false,
+  "model_payload_read": false,
+  "performance_qualified": false,
+  "prepared_controls": [
+    "tests/test_qwen_serial_resources.c",
+    "tests/test_gdn.c"
+  ],
+  "admission_boundaries": [
+    "Selected text affine4 world1 with admitted BF16/KV8/KV4 metadata",
+    "max(8,depth+1) serial rows, depth0..15; full initial State capacity",
+    "Tickets and counters describe HOST ownership and submissions, not GPU completion"
+  ],
+  "remaining": [
+    "Dedicated serial forward/accepted-prefix commit/request integration, graphs and remaining startup source",
+    "One grouped coherent build/focused CTest/ASan/UBSan",
+    "Installed original SDK/tokenizer/LSE artifacts under fresh admission",
+    "Actual original-weight State/logit/token/grammar/failure parity",
+    "Matched repeated original/native performance",
+    "Terminal Bench last"
+  ],
+  "source_read_and_patch_observations": [
+    {
+      "kind": "missing_guessed_source_read_paths",
+      "paths": [
+        "docs/CUDA-EXECUTION-PATH.md",
+        "src/cuda_qwen_collective_plan.c",
+        "src/cuda_qwen_buffers_group.c",
+        "src/cuda_qwen_buffers_group_contract.c",
+        "tests/test_gdn_contract.c"
+      ],
+      "details": "Read-only sed/wc discovery warnings. Compound commands ended0 or2 as shown in session; no compiler/test/process-runtime failure. Correct paths and shared definitions were located with rg --files/rg."
+    }
+  ]
+}

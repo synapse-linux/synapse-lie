@@ -45,6 +45,17 @@ typedef struct {
 lie_status lie_cuda_gdn_prepare(lie_cuda_gdn_launch *,lie_error *);
 lie_status lie_cuda_gdn_layout(const lie_cuda_gdn_args *,lie_cuda_gdn_sizes *,lie_error *);
 lie_status lie_cuda_gdn_validate(const lie_cuda_gdn_args *,lie_cuda_gdn_sizes *,lie_error *);
+/* Original serial gdn.chain/replay only. mode is DECODE or REPLAY; CONV_OUT
+ * is absent, since forward.commit shifts original convolution windows later.
+ * REPLAY also has no projection/CONV_IN. The same numerical chain/replay
+ * kernels, saved K/V/G/beta and row order are used without a tail submission.
+ * All candidate state/scratch/output loans remain retained until completion.
+ * This primitive does not flip State.cur or publish accepted state. */
+lie_status lie_cuda_gdn_serial_layout(const lie_cuda_gdn_args *,lie_cuda_gdn_sizes *,lie_error *);
+lie_status lie_cuda_gdn_serial_validate(const lie_cuda_gdn_args *,lie_cuda_gdn_sizes *,lie_error *);
+lie_status lie_cuda_gdn_serial_guard_validate(const lie_cuda_gdn_args *,lie_cuda_span,lie_error *);
+lie_status lie_cuda_gdn_serial_enqueue(const lie_cuda_gdn_args *,lie_error *);
+lie_status lie_cuda_gdn_serial_guard_enqueue(const lie_cuda_gdn_args *,lie_cuda_span,lie_error *);
 /* One sequence per call, nk/nv = 16/48 or 8/24. No allocation, host wait or
  * mutation of inputs. Required spans are 16-byte aligned and disjoint; unused
  * spans must be zero. rows=0 is allowed only for replay (copy initial states).

@@ -1,7 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
-Current unqualified source adds original default/prefix/file/ALL draft-head
+Current unqualified source adds dedicated serial Engine buffer/State ownership,
+twin shared scratch with independent full State, and original serial GDN
+chain/replay bindings without an early convolution-window shift. Existing
+reactive queue/allocator ownership is preserved. Full serial forward/commit,
+request integration, graphs and remaining initialization still precede grouped
+checks and original-weight parity/performance; no new GPU result.
+[Source, lifetime and accounting boundaries](docs/CUDA-SERIAL-RESOURCES.md).
+
+Earlier source checkpoint adds original default/prefix/file/ALL draft-head
 selection and MTP depth0..15. ALL borrows the existing main head and retains
 the original unmapped initial sampler on the same reactive queue/completion.
 The actual CUDA benchmark exposes the options and resource plans. Dedicated

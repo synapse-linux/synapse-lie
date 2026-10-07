@@ -15,8 +15,8 @@ static int tensor(lie_cuda_qwen_slot_tensor *t,uint32_t type,uint32_t zero,uint3
     for(uint32_t i=0;i<rank;++i) {t->shape[i]=shape[i];if(!multiply(bytes,shape[i],&bytes))return 0;}
     t->bytes=bytes;return bytes<=SIZE_MAX && add(total,bytes);
 }
-static lie_status state_plan(const lie_qwen_mlx_config *c,const lie_cuda_qwen_slots_options *o,lie_cuda_qwen_slot_layout *s,lie_error *e) {
-    s->rows=o->depth+1;s->initial_capacity=o->capacity<256?o->capacity:256;s->has_mtp=c->mtp_layers!=0;
+static lie_status state_plan(const lie_qwen_mlx_config *c,const lie_cuda_qwen_slots_options *o,uint32_t initial,lie_cuda_qwen_slot_layout *s,lie_error *e) {
+    s->rows=o->depth+1;s->initial_capacity=initial;s->has_mtp=c->mtp_layers!=0;
     if(c->ple_count>LIE_QWEN_MLX_PLE_LAYERS || !c->ple_kernel || !c->ngram_size || c->ngram_size>33 ||
        !c->kv_heads || !c->head_dim || c->head_dim%32u || !c->index_dim || !c->index_ratio || !c->hc_streams || !c->hidden)
         return bad(e,LIE_INVALID,"Invalid original State geometry");
@@ -77,7 +77,7 @@ lie_status lie_cuda_qwen_slots_plan(const lie_qwen_mlx_config *c,const lie_cuda_
     lie_status r=lie_cuda_qwen_buffers_group_plan(c,&b,&z.buffers,e);if(r!=LIE_OK)return r;
     lie_cuda_qwen_gdn_options g={1,sizeof(g),o->slots,z.buffers.roles[LIE_QWB_DECODE].options.rows,UINT64_MAX,UINT64_MAX,UINT64_MAX};
     r=lie_cuda_qwen_gdn_plan(c,&g,&z.gdn,e);if(r!=LIE_OK)return r;
-    r=state_plan(c,o,&z.state,e);if(r!=LIE_OK)return r;
+    r=state_plan(c,o,o->capacity<256?o->capacity:256,&z.state,e);if(r!=LIE_OK)return r;
     z.initial_device_bytes=z.buffers.device_allocation_bytes;z.admitted_device_bytes=z.buffers.device_allocation_bytes;
     z.pinned_bytes=z.buffers.pinned_bytes;z.metadata_bytes=sizeof(lie_cuda_qwen_slots);
     uint64_t initial,admitted,metadata;
@@ -91,5 +91,25 @@ lie_status lie_cuda_qwen_slots_plan(const lie_qwen_mlx_config *c,const lie_cuda_
     if(z.initial_device_bytes>SIZE_MAX || z.admitted_device_bytes>SIZE_MAX || z.metadata_bytes>SIZE_MAX || z.pinned_bytes>SIZE_MAX ||
        z.admitted_device_bytes>o->device_budget_bytes || z.pinned_bytes>o->pinned_budget_bytes || z.metadata_bytes>o->metadata_budget_bytes)
         return bad(e,LIE_RESOURCE_LIMIT,"Original five-slot startup exceeds resource budgets");
+    *out=z;return LIE_OK;
+}
+lie_status lie_cuda_qwen_slots_state_plan(const lie_qwen_mlx_config *c,const lie_cuda_qwen_slots_options *o,lie_cuda_qwen_slots_layout *out,lie_error *e) {
+    if(!valid(c,sizeof(*c),_Alignof(lie_qwen_mlx_config)) || !valid(o,sizeof(*o),_Alignof(lie_cuda_qwen_slots_options)) ||
+       !valid(out,sizeof(*out),_Alignof(lie_cuda_qwen_slots_layout)) || overlap(c,sizeof(*c),out,sizeof(*out)) || overlap(o,sizeof(*o),out,sizeof(*out)) ||
+       o->abi_version!=1 || o->struct_bytes!=sizeof(*o) || o->slots!=1 || o->depth>15 || !o->capacity || o->capacity>INT32_MAX ||
+       (o->kv_bits && o->kv_bits!=4 && o->kv_bits!=8) || o->converged || c->mtp_layers>1 || c->conv_kernel!=4 ||
+       (c->key_heads!=8 && c->key_heads!=16) || c->value_heads!=3*c->key_heads)
+        return bad(e,LIE_INVALID,"Invalid original independent serial State admission");
+    /* Reuse the complete admitted configuration validator without allocating
+     * its temporary planning descriptor or any actual buffer. */
+    lie_cuda_qwen_buffers_options validator={1,sizeof(validator),1,o->capacity,0,0,1,c->vocab,UINT64_MAX,UINT64_MAX,UINT64_MAX};
+    lie_cuda_qwen_buffers_layout checked;lie_status r=lie_cuda_qwen_buffers_plan(c,&validator,&checked,e);if(r!=LIE_OK)return r;
+    lie_cuda_qwen_slots_layout z={.options=*o};
+    r=state_plan(c,o,o->capacity,&z.state,e);if(r!=LIE_OK)return r;
+    z.initial_device_bytes=z.state.initial_bytes;z.admitted_device_bytes=z.state.admitted_bytes;
+    z.metadata_bytes=sizeof(lie_cuda_qwen_slots);
+    if(!add(&z.metadata_bytes,z.state.metadata_bytes) || z.initial_device_bytes>SIZE_MAX || z.admitted_device_bytes>SIZE_MAX ||
+       z.metadata_bytes>SIZE_MAX || z.admitted_device_bytes>o->device_budget_bytes || z.metadata_bytes>o->metadata_budget_bytes)
+        return bad(e,LIE_RESOURCE_LIMIT,"Original independent serial State exceeds resource budgets");
     *out=z;return LIE_OK;
 }

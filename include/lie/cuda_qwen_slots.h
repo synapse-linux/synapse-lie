@@ -51,10 +51,17 @@ typedef struct { uint32_t holds,failed,closing,constructed_slots; } lie_cuda_qwe
  * All group budgets are admitted before backend work. Native pool physical
  * segment overhead is separately bounded by its owner, not a fit claim. */
 lie_status lie_cuda_qwen_slots_plan(const lie_qwen_mlx_config *,const lie_cuda_qwen_slots_options *,lie_cuda_qwen_slots_layout *,lie_error *);
+/* Original independent serial State only: exactly one State, full initial
+ * capacity and depth+1 replay rows; no Buffers or shared MultiDecoder Scratch.
+ * The dedicated Engine supplies max(8,depth+1) via this row bound. Its twin
+ * still has the original model's MTP cache even though it has no MTP buffer.
+ * Existing slots/options/layout ABIs and MultiDecoder constructors stay intact. */
+lie_status lie_cuda_qwen_slots_state_plan(const lie_qwen_mlx_config *,const lie_cuda_qwen_slots_options *,lie_cuda_qwen_slots_layout *,lie_error *);
 /* One existing shared allocator/compute queue. No new worker/stream/event or
  * per-State startup drain. Initialization is submitted, not HOST-completed;
  * consumers must stay on this queue. Partial failure retains a poisoned owner. */
 lie_status lie_cuda_qwen_slots_create(const lie_qwen_mlx_config *,const lie_cuda_qwen_slots_options *,lie_cuda_memory *,lie_cuda_qwen_slots **,lie_error *);
+lie_status lie_cuda_qwen_slots_state_create(const lie_qwen_mlx_config *,const lie_cuda_qwen_slots_options *,lie_cuda_memory *,lie_cuda_qwen_slots **,lie_error *);
 /* A whole-group loan, including immutable metadata and all mutable tensors.
  * Caller must retire actual GPU/I/O consumers before release. A hold counter
  * is not a device completion proof. No collective graph is selected here. */

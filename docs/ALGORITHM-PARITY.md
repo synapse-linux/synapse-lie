@@ -1,7 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
-## Current configurable draft projection and request normalization — source WIP
+## Current dedicated serial resources and original GDN — source WIP
+
+Current C17 source has independent full-capacity serial State, original
+max(8,depth+1) buffer geometry, shared-scratch twin ownership and actual
+serial chain/replay bindings without the early convolution-tail convenience
+submission. Full serial forward/accepted-prefix commit, request integration,
+graphs and remaining initialization remain. New source and prepared controls
+are uncompiled/unrun; no historical GPU qualification extends to this block.
+[Exact scope and remaining gates](CUDA-SERIAL-RESOURCES.md).
+
+## Earlier configurable draft projection and request normalization — source WIP
 
 Current C17 source selects the original default/prefix/file/ALL projection and
 MTP depth0..15. ALL borrows the actual main head and preserves original
@@ -361,7 +371,9 @@ Those source advances do not extend historical GPU qualification.
 Current unqualified source also connects original grammar/xgrammar window
 pruning, pre-sampling masks and failure lifecycle, request normalization and
 compiler reuse, configurable draft projection and original larger selected-row
-gather. Functional completion still requires dedicated SingleEngine/twin and
+gather. Dedicated serial resources/twin ownership and chain/replay bindings
+are also present in unqualified source. Functional completion still requires
+full serial forward/accepted-prefix commit, request integration, graphs and
 remaining constructor/startup branches. Then perform one grouped coherent build/control/lifetime/
 parser/metrics/ASan/UBSan pass covering the preceding unqualified blocks.
 Installed original LSE artifacts/SDK, full intermediate numerical identity,
