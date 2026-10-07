@@ -27,10 +27,42 @@ static lie_status copy_binding(lie_cuda_qwen_collective *p,lie_stream_status s,l
     return LIE_OK;
 }
 lie_status lie_qcol_requests_release(lie_cuda_qwen_collective *p,lie_error *e) {
+    if(p->active_capture) {
+        if(p->phase!=LIE_QCOL_FAILED)return fail(e,"Original capture still retains the request source");
+        TRY(lie_cuda_logprob_capture_abort(p->active_capture,e));p->active_capture=NULL;
+    }
     for(uint32_t i=0;i<p->request_status.streams;++i)if(p->request_retained&(1u<<i)) {
         TRY(lie_stream_release(p->requests[i].stream,e));p->request_retained&=~(1u<<i);
     }
     return LIE_OK;
+}
+static lie_status decode_capture_next(lie_cuda_qwen_collective *p,lie_error *e) {
+    while(p->request_index<p->request_status.streams) {
+        uint32_t i=p->request_index;const lie_cuda_qwen_request *r=p->requests+i;
+        lie_qcol_segment s=p->batch[0].segments[i];uint32_t kept=p->verified[i].kept;
+        if(p->probabilities[r->slot]) {
+            size_t at=(size_t)r->slot*(p->options.depth+1);
+            lie_cuda_span logits=lie_qcol_slice(p->batch[0].b.tensors[LIE_QWB_LOGITS],0,(uint64_t)p->head_rows[0]*p->c->vocab*2);
+            p->active_capture=p->logprob_slots[r->slot];
+            TRY(lie_cuda_logprob_capture_begin(p->active_capture,logits,p->head_rows[0],p->verified[i].tokens,p->verify_positions+at,
+                p->verify_rows+at,kept,p->batch[0].flags[0],p->probabilities[r->slot],e));
+            p->request_status.phase=LIE_QREQUEST_CAPTURE;return LIE_OK;
+        }
+        if(r->capture) {
+            lie_cuda_span logits=lie_qcol_slice(p->batch[0].b.tensors[LIE_QWB_LOGITS],(uint64_t)s.at*p->c->vocab*2,(uint64_t)kept*p->c->vocab*2);
+            p->request_callback=1;lie_status captured=r->capture(r->user,logits,p->verified[i].tokens,p->sampling_positions+s.at,kept,e);p->request_callback=0;TRY(captured);
+        }
+        ++p->request_index;
+    }
+    /* Every concrete collector has completed ALL original HOST frontiers.
+     * Only now may keep/State commit publish any selected request. */
+    p->request_status.phase=LIE_QREQUEST_COMMIT;return lie_qcol_accept_prefix(p,e);
+}
+static lie_status decode_capture_step(lie_cuda_qwen_collective *p,lie_error *e) {
+    if(!p->active_capture)return fail(e,"Original decode capture has no retained owner");
+    uint32_t ready;TRY(lie_cuda_logprob_capture_observe(p->active_capture,&ready,e));if(!ready)return LIE_OK;
+    TRY(lie_cuda_logprob_capture_take(p->active_capture,e));p->active_capture=NULL;++p->request_index;
+    return decode_capture_next(p,e);
 }
 lie_status lie_qcol_requests_copies(lie_cuda_qwen_collective *p,const lie_draft_chain_window *windows,uint32_t n,lie_error *e) {
     if(!p->copy_enabled || p->request_status.phase!=LIE_QREQUEST_DRAFT)return LIE_OK;
@@ -56,9 +88,14 @@ static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_request 
     lie_cuda_qwen_collective_verification v[LIE_QCOL_SLOTS];
     for(uint32_t i=0;i<n;++i) {
         lie_qcol_segment s=p->batch[0].segments[i];const lie_cuda_qwen_request *r=requests+i;
+        if(r->slot!=s.slot || r->slot>=p->options.slots)return fail(e,"Original request slot differs from its sampled State");
         lie_stream_status state;TRY(lie_stream_snapshot(r->stream,&state,e));
         lie_stream_resources resources;TRY(lie_stream_resources_get(r->stream,&resources,e));
         TRY(copy_binding(p,state,resources,e));
+        if(p->probabilities[r->slot]) {
+            if(r->capture)return fail(e,"Concrete probabilities cannot coexist with a legacy capture hook");
+            TRY(lie_cuda_logprob_capture_binding(p->logprob_slots[r->slot],p->memory,p->completion,p->c->vocab,s.rows,p->head_rows[0],p->probabilities[r->slot],e));
+        }
         if(r->slot!=s.slot || state.done || !state.started || !state.outputs || state.vocabulary!=p->c->vocab || state.depth!=p->options.depth ||
            state.prompt_rows!=p->prompt_rows[s.slot] || state.count>p->output_limits[s.slot] || state.outputs>=state.count ||
            r->copy_count>p->options.depth || (r->copy_count && (!loan(p,r->copy_tokens,(size_t)r->copy_count*4,4) || resources.copies.metadata_bytes)))return fail(e,"Original request metadata differs from its sampled State");
@@ -72,17 +109,12 @@ static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_request 
         const int32_t *eos;uint32_t eos_n=ends(p,state,&eos);
         v[i]=(lie_cuda_qwen_collective_verification){s.slot,s.rows,state.count-state.outputs,eos_n,p->sampling_tokens+s.at,eos};
     }
-    p->request_status=(lie_cuda_qwen_request_status){.phase=LIE_QREQUEST_COMMIT,.streams=n,.round=p->rounds+1};p->request_confidence=confidence;
+    p->request_status=(lie_cuda_qwen_request_status){.phase=LIE_QREQUEST_CAPTURE,.streams=n,.round=p->rounds+1};p->request_confidence=confidence;
     p->request_prompt=p->request_index=0;
     memcpy(p->requests,requests,(size_t)n*sizeof(*requests));
     for(uint32_t i=0;i<n;++i){TRY(lie_stream_hold(p->requests[i].stream,e));p->request_retained|=1u<<i;}
     TRY(lie_qcol_verify_plan(p,v,n,e));
-    for(uint32_t i=0;i<n;++i)if(p->requests[i].capture) {
-        lie_qcol_segment s=p->batch[0].segments[i];uint32_t kept=p->verified[i].kept;
-        lie_cuda_span logits=lie_qcol_slice(p->batch[0].b.tensors[LIE_QWB_LOGITS],(uint64_t)s.at*p->c->vocab*2,(uint64_t)kept*p->c->vocab*2);
-        p->request_callback=1;lie_status r=p->requests[i].capture(p->requests[i].user,logits,p->verified[i].tokens,p->sampling_positions+s.at,kept,e);p->request_callback=0;TRY(r);
-    }
-    return lie_qcol_accept_prefix(p,e);
+    return decode_capture_next(p,e);
 }
 lie_status lie_cuda_qwen_requests_begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_request *requests,uint32_t n,double confidence,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));lie_status r=begin(p,requests,n,confidence,e);
@@ -117,8 +149,13 @@ lie_status lie_cuda_qwen_prompts_begin(lie_cuda_qwen_collective *p,const lie_cud
     uint32_t i=0;
     for(uint32_t j=0;j<p->batch[1].count;++j)if(p->batch[1].segments[j].logits) {
         uint32_t slot=p->batch[1].segments[j].slot;const lie_cuda_qwen_request *r=&requests[i].request;
+        if(r->slot!=slot || r->slot>=p->options.slots)return fail(e,"Prompt request slot differs from its retired State");
         lie_stream_status state;TRY(lie_stream_snapshot(r->stream,&state,e));
         lie_stream_resources resources;TRY(lie_stream_resources_get(r->stream,&resources,e));TRY(copy_binding(p,state,resources,e));
+        if(p->probabilities[r->slot]) {
+            if(r->capture)return fail(e,"Concrete prompt probabilities cannot coexist with a legacy capture hook");
+            TRY(lie_cuda_logprob_capture_binding(p->logprob_slots[r->slot],p->memory,p->completion,p->c->vocab,1,1,p->probabilities[r->slot],e));
+        }
         if(r->slot!=slot || state.started || state.done || state.outputs || state.vocabulary!=p->c->vocab || state.depth!=p->options.depth ||
            state.prompt_rows!=p->prompt_rows[slot] || state.count>p->output_limits[slot] || r->copy_count)
             return fail(e,"Prompt stream metadata differs from its retired State");
@@ -142,7 +179,11 @@ static lie_status prompt_capture(lie_cuda_qwen_collective *p,lie_error *e) {
     uint32_t i=p->request_index,at=p->head_rows[0]+i;const lie_cuda_qwen_request *r=p->requests+i;
     if(!p->sample_valid || p->sampling_prompt!=i+1 || p->samples[at].slot!=r->slot)return fail(e,"Prompt sample has no current request");
     const int32_t first=p->sampling_tokens[at];const uint64_t position=p->sampling_positions[at];
-    if(r->capture) {
+    if(p->probabilities[r->slot]) {
+        p->active_capture=p->logprob_slots[r->slot];
+        TRY(lie_cuda_logprob_capture_begin(p->active_capture,p->prompt_logits[i],1,&first,&position,NULL,1,
+            p->batch[p->batch[0].rows?0:1].flags[0],p->probabilities[r->slot],e));
+    } else if(r->capture) {
         p->request_callback=1;lie_status capture=r->capture(r->user,p->prompt_logits[i],&first,&position,1,e);p->request_callback=0;TRY(capture);
         /* Original capture completes its HOST result before grammar/take.
          * A nonblocking C provider uses the existing completion for that
@@ -156,6 +197,10 @@ static lie_status prompt_capture(lie_cuda_qwen_collective *p,lie_error *e) {
 }
 static lie_status prompt_take(lie_cuda_qwen_collective *p,uint64_t now,lie_error *e) {
     uint32_t i=p->request_index,at=p->head_rows[0]+i;const lie_cuda_qwen_request *r=p->requests+i;
+    if(p->active_capture) {
+        uint32_t ready;TRY(lie_cuda_logprob_capture_observe(p->active_capture,&ready,e));if(!ready)return LIE_OK;
+        TRY(lie_cuda_logprob_capture_take(p->active_capture,e));p->active_capture=NULL;
+    }
     if(p->completion_ticket.owner) {
         uint32_t done;TRY(lie_cuda_completion_observe(p->completion,p->completion_ticket,&done,e));if(!done)return LIE_OK;
         TRY(lie_cuda_completion_retire(p->completion,p->completion_ticket,e));p->completion_ticket=(lie_cuda_completion_ticket){0};
@@ -229,7 +274,8 @@ lie_status lie_cuda_qwen_requests_step(lie_cuda_qwen_collective *p,uint64_t now,
     if(p->request_status.phase==LIE_QREQUEST_DONE){*ready=1;return LIE_OK;}
     if(!lie_qcol_request_active(p))return fail(e,"No original request completion is active");
     lie_status r=LIE_OK;
-    if(p->request_status.phase==LIE_QREQUEST_PROMPT_SAMPLE){if(p->phase!=LIE_QCOL_IDLE)r=lie_cuda_qwen_collective_step(p,e);else r=prompt_capture(p,e);}
+    if(p->request_status.phase==LIE_QREQUEST_CAPTURE)r=decode_capture_step(p,e);
+    else if(p->request_status.phase==LIE_QREQUEST_PROMPT_SAMPLE){if(p->phase!=LIE_QCOL_IDLE)r=lie_cuda_qwen_collective_step(p,e);else r=prompt_capture(p,e);}
     else if(p->request_status.phase==LIE_QREQUEST_PROMPT_CAPTURE)r=prompt_take(p,now,e);
     else if(p->request_status.phase==LIE_QREQUEST_PROMPT_DRAFT){if(p->phase!=LIE_QCOL_IDLE)r=lie_cuda_qwen_collective_step(p,e);else r=prompt_drafted(p,e);}
     else if(p->request_status.phase==LIE_QREQUEST_COMMIT){if(p->phase!=LIE_QCOL_IDLE)r=lie_cuda_qwen_collective_step(p,e);else r=committed(p,e);}

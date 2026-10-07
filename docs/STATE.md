@@ -5,9 +5,13 @@ New raw-logprob numerical APIs borrow read-only source logits and private
 temporary/output spans through checked retirement. They publish no model State,
 collector row, accepted token or commit. Their whole key program protects live
 aliases before submission; a partial failure retains all loans. The enclosing
-capture owner and its three HOST frontiers still need integration BEFORE every
-selected request's State commit/grammar advance/emission.
-[Current source boundary](CUDA-LOGPROB-NUMERICAL.md).
+C17 capture owner now completes chosen/scores/IDs HOST frontiers and collector
+add BEFORE every selected request's State commit/grammar advance/emission.
+It retains the actual accepted path's source indices/positions and serial prompt
+masked row, without a new queue/event/worker. Slots hold registered collectors;
+reset/forget unbind and checked close preserves failed loans. Partial collector
+effects remain, and capture take itself commits/emits no model State/token.
+This source is uncompiled/untested. [Boundary](CUDA-LOGPROB-CAPTURE.md).
 
 Request output/context/committed/replay metadata now lives in shared C17 source.
 Completed sampled IDs select acceptance; committed input prefixes and grammar

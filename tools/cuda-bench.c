@@ -39,7 +39,7 @@ static uint64_t now_ns(void) {
 struct bench_options {
     const char *model,*tokens,*output;
     uint32_t context,chunk,outputs,users,kv_bits,timeout,plan_only,ignore_eos,keep_prefill_logits,io_workers;
-    uint32_t resident,warmups,repetitions,host_sampling,original_gdn,draft,mtp_copy;
+    uint32_t resident,warmups,repetitions,host_sampling,original_gdn,draft,mtp_copy,logprobs,logprob_top;
     uint64_t budget;
     double decode_share,confidence;
     lie_sampling sampling;
@@ -98,6 +98,7 @@ static int options(int argc,char **argv,struct bench_options *out) {
             else if(!strcmp(key,"--timeout"))o.timeout=(uint32_t)n;
             else if(!strcmp(key,"--top-k"))o.sampling.top_k=(uint32_t)n;
             else if(!strcmp(key,"--mtp-copy")) {if(n>1)return 0;o.mtp_copy=(uint32_t)n;}
+            else if(!strcmp(key,"--logprobs")) {o.logprobs=1;o.logprob_top=(uint32_t)n;}
             else if(!strcmp(key,"--memory-budget-mib"))o.budget=n*MIB;
             else return 0;
         }
@@ -107,7 +108,10 @@ static int options(int argc,char **argv,struct bench_options *out) {
        !o.io_workers || o.io_workers>64 || !o.context || o.context>BENCH_CONTEXT || !o.chunk || o.chunk>o.context ||
        !o.outputs || o.outputs>BENCH_OUTPUT || o.outputs>=o.context || !o.users || o.users>BENCH_USERS ||
        (o.kv_bits!=8 && o.kv_bits!=16) || !o.timeout || o.timeout>7200 || (!o.plan_only && !o.budget) ||
-       (share_requested && o.original_gdn!=2) || ((o.draft || o.mtp_copy) && (o.original_gdn!=2 || o.host_sampling)))return 0;
+       (share_requested && o.original_gdn!=2) || ((o.draft || o.mtp_copy || o.logprobs) && (o.original_gdn!=2 || o.host_sampling)))return 0;
+#ifndef LIE_CUDA_COLLECTIVE
+    if(o.logprobs)return 0;
+#endif
     *out=o;return 1;
 }
 static int whitespace(int c) { return c==' ' || c=='\n' || c=='\r' || c=='\t' || c=='\v' || c=='\f'; }
@@ -408,6 +412,7 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     fprintf(out,"{\"event\":\"plan\",\"schema\":\"%s\",\"engine\":\"lie-owned-cuda\",\"prompt_tokens\":%u,\"output_limit\":%u,\"context\":%u,\"chunk\":%u,\"concurrency\":%u,\"kv_bits\":%u,\"weights_bytes\":%"PRIu64",\"loading_peak_device_bytes\":%"PRIu64",\"loading_staging_bytes\":%"PRIu64",\"session_device_bytes\":%"PRIu64",\"session_pinned_bytes\":%"PRIu64",\"session_host_bytes\":%"PRIu64",\"accounted_bytes\":%"PRIu64",\"memory_budget_bytes\":%"PRIu64",\"io_workers\":%u,\"io_worker_stack_bytes\":%"PRIu64",\"metadata_only\":%s",o->resident?"synapse-lie.cuda-bench.v2":"synapse-lie.cuda-bench.v1",n,o->outputs,o->context,p.session.max_rows,o->users,o->kv_bits,p.resident,p.weights.device_budget_bytes,p.weights.staging_budget_bytes,p.sizes.device_bytes,p.sizes.pinned_bytes,p.sizes.host_bytes,p.accounted,o->budget,p.io.workers,(uint64_t)p.io.workers*LIE_IO_WORKER_STACK_BYTES,o->plan_only?"true":"false");
     fprintf(out,",\"weight_groups\":%u,\"mtp_weight_groups\":%u",lie_qwen_model_weights_groups(host),lie_qwen_model_weights_mtp(host)?1u:0u);
     fprintf(out,",\"draft_head_rows\":%u,\"draft_metadata_bytes\":%"PRIu64,p.draft_rows,p.draft_metadata);
+    fprintf(out,",\"logprobs\":%s,\"logprob_top\":%u,\"logprob_resource_scope\":\"startup-admitted-in-run\"",o->logprobs?"true":"false",o->logprob_top);
     fprintf(out,",\"gdn_flow\":\"%s\",\"cache_reserve_positions\":%u,\"cache_physical_positions\":%u,\"qsa_block_stride\":%u",o->original_gdn==2?"collective":o->original_gdn?"original-pending":"eager",p.cache_reserve,p.cache_capacity,p.qsa_blocks);
 #ifdef LIE_CUDA_COLLECTIVE
     if(o->original_gdn==2)fprintf(out,",\"collective_slots\":%u,\"collective_device_bytes\":%"PRIu64",\"collective_pinned_bytes\":%"PRIu64",\"collective_metadata_bytes\":%"PRIu64,p.collective.slots,p.collective_sizes.device_bytes,p.collective_sizes.pinned_bytes,p.collective_sizes.metadata_bytes);
@@ -424,6 +429,19 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     fputs("}\n",out);
     if(fflush(out))return 3;
     if(o->plan_only)return 0;
+#ifdef LIE_CUDA_COLLECTIVE
+    if(o->logprobs) {
+#ifdef LIE_CUDA_LOGPROB_LSE_BUNDLE_AVAILABLE
+        const lie_cuda_logprob_lse_bundle *bundle=lie_cuda_logprob_lse_generated();lie_cuda_logprob_lse_sizes sizes;
+        if(!bundle || bundle->columns!=lie_qwen_model_weights_config(host)->vocab) {
+            fputs("Original LSE build bundle differs from the model vocabulary\n",stderr);return 2;
+        }
+        r=lie_cuda_logprob_lse_plan(bundle,1,&sizes,&error);if(r!=LIE_OK){diagnostic("original LSE bundle admission",r,&error);return 2;}
+#else
+        fputs("Raw target logprobs require the original LSE build bundle\n",stderr);return 2;
+#endif
+    }
+#endif
     if(p.accounted>o->budget) { fputs("Declared memory budget is smaller than the accounted plan\n",stderr);return 2; }
     lie_memory_live_options live_options;
     if(o->original_gdn) {
@@ -541,6 +559,8 @@ static void usage(void) {
           "  --mode ar|mtp         Shared original Stream requests (default ar; collective/device only)\n"
           "  --mtp-confidence N    Original initial/grouped MTP threshold, 0..1 (default 0.7)\n"
           "  --mtp-copy 0|1        Original indexed copy drafts (default 0; TENSORFOLD_MTP_COPY=1 enables)\n"
+          "  --logprobs N          Raw target logprobs and N alternatives (0 = chosen only; collective/device)\n"
+          "                        Requires a built original LSE bundle; no approximate fallback\n"
 #endif
           "  --warmups N --repetitions N  Resident trials, one weight load (total <=128); original flow reuses slots\n"
           "  --prefill-heads  Compute unused intermediate prompt logits for comparison\n"

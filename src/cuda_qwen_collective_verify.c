@@ -20,7 +20,8 @@ static int private_alias(lie_cuda_qwen_collective *p,const void *v,size_t n) {
     size_t width=(size_t)p->options.depth+1;
     return overlap(v,n,p,sizeof(*p)) || overlap(v,n,p->verify_workspace,p->verify_workspace_bytes) ||
         overlap(v,n,p->verify_parents,width*4) || overlap(v,n,p->verify_path,width*4) ||
-        overlap(v,n,p->verify_tokens,(size_t)p->options.slots*width*4);
+        overlap(v,n,p->verify_tokens,(size_t)p->options.slots*width*4) ||
+        overlap(v,n,p->verify_rows,(size_t)p->options.slots*width*8) || overlap(v,n,p->verify_positions,(size_t)p->options.slots*width*8);
 }
 lie_status lie_qcol_verify_plan(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_verification *requests,uint32_t count,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));lie_qcol_batch *b=p->batch;
@@ -49,6 +50,12 @@ lie_status lie_qcol_verify_plan(lie_cuda_qwen_collective *p,const lie_cuda_qwen_
             .path=p->verify_path,.path_capacity=p->options.depth+1};
         lie_draft_accept_result result;TRY(lie_draft_accept(&a,&result,e));
         int32_t *out=p->verify_tokens+(size_t)s.slot*(p->options.depth+1);
+        int64_t *accepted=p->verify_rows+(size_t)s.slot*(p->options.depth+1);
+        uint64_t *positions=p->verify_positions+(size_t)s.slot*(p->options.depth+1);
+        for(uint32_t j=0;j<result.kept;++j) {
+            uint32_t row=s.at+p->verify_path[j];accepted[j]=row;
+            positions[j]=p->phase==LIE_QCOL_SAMPLED?p->sampling_positions[row]:(uint64_t)p->positions[s.slot]+p->verify_path[j]+1;
+        }
         for(uint32_t j=1;j<result.kept;++j)out[j-1]=tokens[p->verify_path[j]];
         out[result.kept-1]=result.terminal;counts[i]=(int32_t)result.kept;
         p->verified[i]=(lie_cuda_qwen_collective_verified){s.slot,s.rows,result.kept,result.kept-1,out};
@@ -58,6 +65,7 @@ lie_status lie_qcol_verify_plan(lie_cuda_qwen_collective *p,const lie_cuda_qwen_
     return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_verify(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_verification *requests,uint32_t count,lie_error *e) {
+    TRY(lie_qcol_owner(p,0,e));if(lie_qcol_request_active(p))return fail(e,"Original requests retain verification and capture");
     TRY(lie_qcol_verify_plan(p,requests,count,e));
     return lie_qcol_accept_prefix(p,e);
 }

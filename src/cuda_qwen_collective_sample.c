@@ -36,7 +36,7 @@ static lie_cuda_span guard(lie_cuda_qwen_collective *p) {
 }
 lie_status lie_cuda_qwen_collective_sample_begin(lie_cuda_qwen_collective *p,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));
-    if(p->phase!=LIE_QCOL_READY || !p->sampler || p->sample_valid)return fail(e,"Original collective sampling cannot begin");
+    if(p->phase!=LIE_QCOL_READY || lie_qcol_request_active(p) || !p->sampler || p->sample_valid)return fail(e,"Original collective sampling cannot begin");
     int32_t starts[LIE_QCOL_SLOTS+1]={0};uint32_t slots[LIE_QCOL_SLOTS];lie_qcol_batch *b=p->batch;
     for(uint32_t i=0;i<b->count;++i) {
         const lie_qcol_segment s=b->segments[i];if(!s.logits || s.at!=(uint32_t)starts[i])return fail(e,"Main sampling rows differ from original decode segments");
@@ -72,7 +72,7 @@ static lie_status prompt_next(lie_cuda_qwen_collective *p,lie_cuda_span masked,l
 }
 lie_status lie_cuda_qwen_collective_sample_join_begin(lie_cuda_qwen_collective *p,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));
-    if(p->phase!=LIE_QCOL_IDLE || !p->sampler || !p->sample_valid || p->sample_joined || p->sample_round==UINT64_MAX || p->rounds!=p->sample_round+1)
+    if(p->phase!=LIE_QCOL_IDLE || lie_qcol_request_active(p) || !p->sampler || !p->sample_valid || p->sample_joined || p->sample_round==UINT64_MAX || p->rounds!=p->sample_round+1)
         return fail(e,"Prompt joining requires checked original main commit");
     p->sampling_role=1;p->sampling_prompt=p->sample_serial=0;p->sample_valid=0;
     lie_status r=prompt_next(p,(lie_cuda_span){0},e);if(r!=LIE_OK)p->phase=LIE_QCOL_FAILED;return r;

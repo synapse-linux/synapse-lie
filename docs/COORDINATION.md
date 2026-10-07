@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Concrete logprob capture source WIP — 2026-10-07
+
+feature/dgx-spark advances the complete C17 capture/controller/core/bench source
+before grouped checks. No own build/test/SAN/SDK/GPU/model/hash/conversion/model
+download/install/tuning/reference restart occurs. The original LSE builder
+remains unexecuted; its eventual SDK admission needs fresh ownership/lease.
+No own .157/.158/.161/TB job/build/client/handle/lease/window/waiter/reservation
+exists or is planned. Received peer root r49 checkpoint8872d5ea/strict closure
+08:01:37UTC remains peer-owned evidence; it confers no grant or standing window.
+Informational cross-thread messages are already authorized; no ACK is requested.
+[Current source/receipt](CUDA-LOGPROB-CAPTURE.md).
+
 ## Raw logprob numerical source WIP — 2026-10-07
 
 feature/dgx-spark continues functional source before grouped checks. Only

@@ -1,17 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
-Unqualified raw-logprob numerical source now includes the original Triton LSE
-artifact C17 owner, BF16 gather/small-index selection and fourteen separate
-original key operations. Complete capture ownership, three HOST frontiers and
-commit binding remain unfinished; no build/test/performance claim follows.
-[Current scope](docs/CUDA-LOGPROB-NUMERICAL.md).
-
-Current unqualified source also supplies signed-I64 original selection/sort
-and a shared bounded probability collector with finite/replay/emitted checks.
-Complete raw logprob GPU capture and its commit binding remain unfinished.
-Components are uncompiled/untested; no performance gain is inferred.
-[Boundary](docs/CUDA-LOGPROB-COMPONENTS.md).
+Unqualified C17 source now connects original raw-target logprob capture to the
+shared inference core. It preserves original chunking, selected rows, LSE,
+gather/key/I64 top-k order and three separate HOST frontiers before State commit.
+The collective bench selects --logprobs N and exports completed physical-token
+rows/resources. It reuses the existing completion/queue, without another worker.
+Source remains uncompiled/untested; original LSE artifacts, wider selected-row
+branches and full algorithm/performance qualification remain.
+[Current scope and grouped verification gates](docs/CUDA-LOGPROB-CAPTURE.md).
 
 Current functional C17 source supplies original indexed copy drafting in the
 shared core/Stream after first MTP enqueue and before remaining head sampling.

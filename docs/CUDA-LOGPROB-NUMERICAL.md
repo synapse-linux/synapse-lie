@@ -4,7 +4,8 @@
 This block follows87aacbe8 on feature/dgx-spark. It adds the concrete numerical
 operations needed by original TensorFold17c73e18 cuda/logprobs.py: raw FP32 LSE
 artifact admission/launch, BF16 gathers, selected source rows and the complete
-integer-key expression. It does **not yet connect a complete capture owner to
+integer-key expression. The9de49759 checkpoint did **not connect a complete
+capture owner to
 inference**, nor implement its three completed HOST frontiers before commit.
 No compilation, test, sanitizer, installed SDK build, GPU/model or performance
 run occurs. Functional source precedes the owner's grouped verification pass.
@@ -96,6 +97,10 @@ loan until checked retirement. These components allocate/read back/publish no
 collector or model state and add no worker/event/queue/wait.
 
 ## Remaining integration and acceptance
+
+The later [concrete capture source](CUDA-LOGPROB-CAPTURE.md) now advances the
+owner/frontier/commit integration described below. The9de49759 receipt keeps its
+original source-only component scope; it is not retroactively qualified.
 
 Complete capture still requires a concrete bounded owner, original chunk order,
 accepted DEVICE row indices, LSE/gather/key/typed top-k wiring, and the separate

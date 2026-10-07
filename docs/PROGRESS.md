@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Concrete raw logprob capture and core/bench binding — source WIP, 2026-10-07
+
+Adds the C17 bounded capture owner, exact original chunk/order and separate
+chosen/scores/I64 IDs HOST frontiers on the EXISTING completion. Every selected
+collector completes before GDN keep/State commit, grammar advance or emission.
+Core registry/slot holds/reset/forget/checked close account profiles and preserve
+failed loans. Actual collective benchmark adds --logprobs N, emitted-token
+checks, JSONL rows and explicit profile/collector resource/counter scopes.
+
+No build/test/SAN/SDK/GPU/model/performance run; original LSE builder is still
+unexecuted. Refusing HOST fixture endpoints do not qualify capture. Wider
+selected-row gather, grammar/window/configuration/single-engine branches and
+grouped integrated qualification remain. [Current source](CUDA-LOGPROB-CAPTURE.md).
+
 ## Raw logprob numerical path — source WIP, 2026-10-07
 
 Adds C17 ownership/launch for the unchanged original Triton FP32 raw-LSE build

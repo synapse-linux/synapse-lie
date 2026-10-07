@@ -1,18 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
-Raw-logprob source now provides original LSE artifact C17 ownership and the
+Current unqualified C17 source connects a concrete original raw-logprob capture
+owner, original chunk/select/LSE/gather/key/I64 top-k order, three separate HOST
+frontiers and collector.add for every selected Stream BEFORE State commit.
+Slot/profile admission, prompt/decode control, close and actual bench selection/
+output are connected. No build/test/SAN/SDK/GPU/model/performance run follows;
+the original LSE builder is still unexecuted and wider selected rows refuse.
+[Source advancement and remaining grouped gates](CUDA-LOGPROB-CAPTURE.md).
+
+The9de49759 numerical checkpoint provides original LSE artifact C17 ownership and the
 separate original BF16 gather/SmallIndex and14 key operations. Installed
-artifacts/SDK/device arithmetic and the complete capture-before-commit provider
-remain unqualified/incomplete. No whole-path parity or performance follows;
+artifacts/SDK/device arithmetic remain unqualified. The complete capture provider
+was not supplied by that checkpoint alone. No whole-path parity/performance follows;
 broader >16 selected-row shapes need the original gather branch.
 [Numerical source and remaining gates](CUDA-LOGPROB-NUMERICAL.md).
 
 New source supplies original signed-I64 top-k/sort bindings and concrete shared
 C17 probability collection, retaining integer padding/radix/order and strict
 finite/replay/emitted semantics with sequential partial effects. Complete GPU
-capture is not selected: raw Triton LSE, keys/gathers and three HOST frontiers
-before commit remain. No compile/test/sanitizer/SDK/GPU/model/performance run.
+capture was not selected at87aacbe8 alone; the concrete owner above now connects
+the raw Triton LSE, keys/gathers and three HOST frontiers before commit in source.
+No compile/test/sanitizer/SDK/GPU/model/performance run follows.
 [Unqualified source and remaining provider](CUDA-LOGPROB-COMPONENTS.md).
 
 Current functional source adds the concrete shared C17 original CopyIndex:
@@ -294,23 +303,19 @@ The running C17 AR path now includes shared model/State/GDN resources,
 collective decode, segmented prefill and joined MoE, original admission/reset,
 prompt priority/starvation/share and selected-prompt PLE read-ahead. C1/C2
 greedy output matches qualify those recorded executions, not every original
-branch. Three substantial functional groups remain:
+branch. Current unqualified source now includes actual AR/MTP request/client
+selection, serial prompt joining/initial drafting, indexed copies, sampling
+reconfiguration, constructor synthetic warmup/reset, interior prefix snapshots/
+restore and waiting GDN operand preservation, plus concrete raw-logprob capture.
+Those source advances do not extend historical GPU qualification.
 
-1. Complete request/client adoption, pre-forward grammar and actual capture/
-   copy providers, serial prompt initial draft selection and configuration.
-   Decode capture/checked commit/advance/chains/emission/done now have shared
-   source; the corrected MTP operands have full-round HOST control. Actual
-   main grouped/nucleus producer
-   and collective verification binding are now selected in source, but the
-   bench still runs AR and GPU qualification is open. Sampling
-   reconfiguration, copy-index/single-engine draft branches and original
-   constructor synthetic warmup, partial cut and retirement/reset sequence.
-2. Connect remembered-prefix ownership, snapshot/restore and speculative
-   acceptance to the actual model State and resource policy. The current AR
-   policy intentionally registers no remembered-prefix references.
-3. Preserve pending State/scratch while suspending and resuming waiting
-   streams under memory pressure, rather than using the current full-cohort
-   refusal; qualify eviction and newest-request termination on the GPU.
+Functional completion still requires concrete grammar/xgrammar window pruning,
+pre-sampling masks and failure lifecycle, remaining configuration/head and
+single-engine branches, and original larger selected-row gather for broader
+admitted shapes. Then perform one grouped coherent build/control/lifetime/
+parser/metrics/ASan/UBSan pass covering the preceding unqualified blocks.
+Installed original LSE artifacts/SDK, full intermediate numerical identity,
+native fit, eviction and newest-request termination require GPU qualification.
 
 Completion then requires a current source-bound stage/branch review and
 equal-input intermediate State/logit/sampling checks, including temperature>0,

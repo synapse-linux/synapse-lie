@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+The unqualified C17 concrete raw-logprob capture/controller translates the
+retained TensorFold17c73e18 cuda.logprobs.capture and qwen4_exp.cuda.multi
+capture-before-commit/_joined order. It composes the existing attributed
+PyTorch9186a08b2c numerical bindings and unchanged original LSE artifacts.
+No frozen vendor bytes change and no new runtime Python/ATen dependency enters.
+Core admission/lifetime/reactive completion and client selection are first-party
+MIT; numerical methods retain their original MIT/BSD3 notices. Source completion
+does not establish installed artifact/SDK/GPU/whole-algorithm acceptance.
+[Current composition boundary](../docs/CUDA-LOGPROB-CAPTURE.md).
+
 Raw-logprob numerical source independently retains ten official fixed-pin
 PyTorch files in pytorch-9186a08b2c-logprobs, including LICENSE/URL/bytes/SHA256.
 New materializations retain original worklets/SmallIndex and uniform guards,
@@ -9,7 +19,8 @@ vendor bytes remain unchanged. The original TensorFold raw LSE source is not
 rewritten: a prepared build-only generator emits unchanged compiled numerical
 artifacts and C17 descriptors. It is NOT executed/qualified here; no Python/
 Triton/ATen runtime inference dependency is introduced. Installed compiler/
-artifact/SDK/numerical/native-fit acceptance and complete capture remain open.
+artifact/SDK/numerical/native-fit acceptance remain open; the concrete capture
+owner above now advances the integration gap in source.
 [Source and dependency boundaries](../docs/CUDA-LOGPROB-NUMERICAL.md).
 
 Unqualified logprob prerequisites add signed-I64 selection/sort using retained
@@ -17,7 +28,8 @@ PyTorch9186a08b2c integer radix trait, integral _isnan and Sort/NumericLimits
 bounds. Frozen source/license bytes and pinned numerical bodies stay unchanged;
 source/text hashes/transforms are in kernels/cuda/logprob_i64_source.json. The
 MIT C17 collector translates TensorFold17c73e18 engine.probabilities.Probabilities.
-No ATen/Python runtime enters its API; complete GPU capture remains missing.
+No ATen/Python runtime enters its API; that87aacbe8 component checkpoint alone
+did not supply complete GPU capture.
 [Unqualified scope](../docs/CUDA-LOGPROB-COMPONENTS.md).
 
 Unqualified MIT C17 copy-index/Stream/request control translates frozen

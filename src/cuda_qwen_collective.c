@@ -38,7 +38,7 @@ lie_status lie_cuda_qwen_collective_plan(const lie_qwen_model_weights *host,cons
     uint64_t policy;TRY(lie_qcol_policy_plan(o->slots,o->depth,&policy,e));
     z.metadata_bytes=z.slots.metadata_bytes+sizeof(lie_cuda_qwen_collective)+(uint64_t)z.slots.buffers.roles[LIE_QWB_PREFILL].options.rows*c->ngram_heads*2*8+lie_cuda_completion_storage()+lie_wake_storage()+policy;
     size_t verification;TRY(lie_draft_accept_plan(o->depth+1,&verification,e));
-    z.metadata_bytes+=verification+(uint64_t)(o->depth+1)*(2+o->slots)*4;
+    z.metadata_bytes+=verification+(uint64_t)(o->depth+1)*(2+o->slots)*4+(uint64_t)o->slots*(o->depth+1)*16;
     if(z.slots.state.has_mtp)z.metadata_bytes+=(uint64_t)o->prefill_rows*2*4;
     if(z.slots.state.has_mtp) {
         lie_draft_chain_options d={LIE_DRAFT_ABI,sizeof(d),o->slots,o->depth,c->vocab,SIZE_MAX};size_t n;
@@ -108,7 +108,9 @@ lie_status lie_cuda_qwen_collective_create_with_memory(lie_cuda_qwen_weights *we
     p->verify_parents=calloc((size_t)o->depth+1,sizeof(int32_t));
     p->verify_path=calloc((size_t)o->depth+1,sizeof(uint32_t));
     p->verify_tokens=calloc((size_t)o->slots*(o->depth+1),sizeof(int32_t));
-    if(!p->verify_workspace || !p->verify_parents || !p->verify_path || !p->verify_tokens)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate collective verification metadata");
+    p->verify_rows=calloc((size_t)o->slots*(o->depth+1),sizeof(int64_t));
+    p->verify_positions=calloc((size_t)o->slots*(o->depth+1),sizeof(uint64_t));
+    if(!p->verify_workspace || !p->verify_parents || !p->verify_path || !p->verify_tokens || !p->verify_rows || !p->verify_positions)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate collective verification metadata");
     for(uint32_t i=0;i<=o->depth;++i)p->verify_parents[i]=(int32_t)i-1;
     if(sizes.slots.state.has_mtp) {p->absorb_tokens=calloc((size_t)o->prefill_rows*2,sizeof(int32_t));if(!p->absorb_tokens)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate immutable prompt MTP metadata");p->prompt_tokens=p->absorb_tokens+o->prefill_rows;}
     if(sizes.slots.state.has_mtp) {
@@ -371,7 +373,7 @@ lie_status lie_qcol_accept_prefix(lie_cuda_qwen_collective *p,lie_error *e) {
     TRY(arm(p,e));p->phase=LIE_QCOL_COMMIT;return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_accept(lie_cuda_qwen_collective *p,lie_error *e) {
-    TRY(lie_qcol_owner(p,0,e));if(p->phase!=LIE_QCOL_READY && p->phase!=LIE_QCOL_SAMPLED)return fail(e,LIE_INVALID,"Collective candidate is not ready");
+    TRY(lie_qcol_owner(p,0,e));if(lie_qcol_request_active(p) || (p->phase!=LIE_QCOL_READY && p->phase!=LIE_QCOL_SAMPLED))return fail(e,LIE_INVALID,"Collective candidate is not ready or requests retain it");
     p->verify_valid=p->verify_pending=0;
     return lie_qcol_accept_prefix(p,e);
 }
@@ -410,6 +412,7 @@ lie_status lie_qcol_state_reset(lie_cuda_qwen_collective *p,uint32_t slot,lie_er
 }
 lie_status lie_cuda_qwen_collective_reset(lie_cuda_qwen_collective *p,uint32_t slot,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));if(p->phase!=LIE_QCOL_IDLE || lie_qcol_request_active(p) || slot>=p->options.slots)return fail(e,LIE_INVALID,"Collective State is not idle");p->phase=LIE_QCOL_FAILED;
+    TRY(lie_qcol_logprob_unbind(p,slot,e));
     TRY(lie_cache_policy_finish(p->policy,slot,e));
     TRY(lie_qcol_prefix_check(p,e));TRY(lie_qcol_prefix_release_request(p,slot,e));
     /* Original _round drops held rows of finished streams even when their
@@ -424,7 +427,7 @@ lie_status lie_cuda_qwen_collective_reset(lie_cuda_qwen_collective *p,uint32_t s
 lie_status lie_cuda_qwen_collective_forget(lie_cuda_qwen_collective *p,uint32_t slot,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));
     if(p->phase!=LIE_QCOL_IDLE || lie_qcol_request_active(p) || slot>=p->options.slots)return fail(e,LIE_INVALID,"Original State cannot be forgotten while active");
-    p->phase=LIE_QCOL_FAILED;TRY(lie_qcol_prefix_forget(p,slot,e));
+    p->phase=LIE_QCOL_FAILED;TRY(lie_qcol_logprob_unbind(p,slot,e));TRY(lie_qcol_prefix_forget(p,slot,e));
     /* warm/drop always shrink, even if this State was already returned free. */
     lie_cache_slot_status s;TRY(lie_cache_policy_slot(p->policy,slot,&s,e));s.phase=LIE_CACHE_SLOT_RETIRED;
     TRY(lie_cache_policy_set_slot(p->policy,slot,&s,e));TRY(lie_cache_policy_finish(p->policy,slot,e));
@@ -450,6 +453,7 @@ lie_status lie_cuda_qwen_collective_close(lie_cuda_qwen_collective **out,lie_err
     }
     if(p->sampler){TRY(lie_cuda_sampling_streams_abort(p->sampler,e));TRY(lie_cuda_sampling_streams_close(&p->sampler,e));}
     if(p->initial_sample){TRY(lie_cuda_mapped_sample_abort(p->initial_sample,e));TRY(lie_cuda_mapped_sample_close(&p->initial_sample,e));}
+    TRY(lie_qcol_logprobs_close(p,e));
     TRY(lie_cuda_completion_close(&p->completion,e));TRY(lie_cache_policy_close(&p->policy,e));
     /* Failed numerical work cannot reuse a pending context. The cycle's
      * failure/retirement machinery must drain it before States are freed. */
@@ -471,6 +475,7 @@ lie_status lie_cuda_qwen_collective_close(lie_cuda_qwen_collective **out,lie_err
     if(p->memory_pinned) {TRY(lie_cuda_memory_unpin(p->memory,e));p->memory_pinned=0;}
     lie_draft_chain_close(&p->draft_chain);free(p->draft_keep);free(p->draft_map);
     free(p->verify_workspace);free(p->verify_parents);free(p->verify_path);free(p->verify_tokens);
+    free(p->verify_rows);free(p->verify_positions);
     free(p->sampling_positions);free(p->sampling_tokens);free(p->samples);
     free(p->ngram_ids);free(p->absorb_tokens);free(p);*out=NULL;return LIE_OK;
 }

@@ -88,6 +88,10 @@ lie_status lie_probabilities_hold(lie_probabilities *p,lie_error *e) {
     if(!p || p->holds==UINT32_MAX)return fail(e,LIE_INVALID,"Probability collector retention exceeds its bounded count");
     ++p->holds;return LIE_OK;
 }
+lie_status lie_probabilities_vocabulary(lie_probabilities *p,uint32_t *out,lie_error *e) {
+    if(!p || !external(p,out,sizeof(*out),_Alignof(uint32_t)))return fail(e,LIE_INVALID,"Invalid probability vocabulary destination");
+    *out=p->options.vocabulary;return LIE_OK;
+}
 lie_status lie_probabilities_release(lie_probabilities *p,lie_error *e) {
     if(!p || !p->holds)return fail(e,LIE_INVALID,"Probability collector is not retained");--p->holds;return LIE_OK;
 }

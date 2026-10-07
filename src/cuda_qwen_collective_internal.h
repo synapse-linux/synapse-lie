@@ -113,6 +113,8 @@ struct lie_cuda_qwen_collective {
     double initial_confidence;
     uint64_t draft_round;
     int32_t *verify_parents,*verify_tokens;
+    int64_t *verify_rows;
+    uint64_t *verify_positions;
     uint32_t *verify_path;
     void *verify_workspace;
     size_t verify_workspace_bytes;
@@ -123,6 +125,11 @@ struct lie_cuda_qwen_collective {
     lie_cuda_span prompt_logits[LIE_QCOL_SLOTS];
     lie_cuda_qwen_request_status request_status;
     uint32_t request_retained,request_callback,request_prompt,request_index,copy_enabled;
+    lie_cuda_logprob_capture *logprob_profiles[LIE_QCOL_SLOTS],*logprob_slots[LIE_QCOL_SLOTS],*active_capture;
+    lie_cuda_logprob_capture_sizes logprob_sizes[LIE_QCOL_SLOTS];
+    const lie_cuda_logprob_lse_bundle *logprob_bundles[LIE_QCOL_SLOTS];
+    lie_probabilities *probabilities[LIE_QCOL_SLOTS];
+    uint32_t probability_retained,capture_retained;
     double request_confidence;
     uint64_t *ngram_ids;
     lie_qcol_batch batch[2];
@@ -183,6 +190,8 @@ lie_status lie_qcol_sample_step(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_prompt_sample(lie_cuda_qwen_collective *,lie_cuda_span,lie_error *);
 lie_status lie_qcol_verify_plan(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_verification *,uint32_t,lie_error *);
 lie_status lie_qcol_requests_release(lie_cuda_qwen_collective *,lie_error *);
+lie_status lie_qcol_logprobs_close(lie_cuda_qwen_collective *,lie_error *);
+lie_status lie_qcol_logprob_unbind(lie_cuda_qwen_collective *,uint32_t,lie_error *);
 lie_status lie_qcol_requests_copies(lie_cuda_qwen_collective *,const lie_draft_chain_window *,uint32_t,lie_error *);
 static inline int lie_qcol_request_active(const lie_cuda_qwen_collective *p) {
     return p->request_retained!=0;

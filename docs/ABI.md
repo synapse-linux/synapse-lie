@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Additive cuda_logprob_capture.h ABI1 owns finite startup buffers and borrowed
+existing completion/queue/immutable LSE bundle. begin retains private HOST
+metadata and immutable DEVICE source/guard through take/checked abort; registered
+holds prevent close. The core adds probabilities_bind/logprob_resources without
+changing existing request/Stream option layouts; CAPTURE appends to the request
+phase enum. Reset/forget release slot bindings, while prepared profiles can
+survive resident trials. Wider original selected batches still refuse.
+The probabilities vocabulary getter is additive. All new APIs are uncompiled/
+untested; [complete source contract and gates](CUDA-LOGPROB-CAPTURE.md).
+
 Additive raw-logprob LSE/pointwise/rows/keys ABI1 APIs own bounded numerical
 admission/dispatch without upstream types. The LSE descriptor borrows immutable
 qualified original CUDA artifacts until checked queue-draining close. Keys
@@ -8,7 +18,8 @@ validate the full14-operation program/lifetime aliases before submission;
 pointwise supports three explicit inputs, with BOOL/I32 private dtype binding.
 BF16 gather adds typed entry points without changing existing ABI1 layouts.
 Original SmallIndex covers<=16 rows; larger selected-row paths refuse. These
-uncompiled/untested APIs do not yet implement complete capture/commit ownership.
+uncompiled/untested numerical APIs are now connected by the concrete capture
+owner above; the9de49759 numerical checkpoint alone did not supply that owner.
 [Contracts and qualification gates](CUDA-LOGPROB-NUMERICAL.md).
 
 Additive probabilities.h ABI1 owns bounded absolute-position metadata,
@@ -17,7 +28,8 @@ Failure preserves prior sequential add effects; close refuses holds. Additive
 I64 top-k/sort/ordered entries retain ABI1 layouts; eight-byte geometry does
 not encode scalar identity, so typed SDK query/execution must consistently use
 I64. Original integer traits/bounds extend unchanged pinned numerical bodies.
-This source is uncompiled/untested; a complete capture provider remains missing.
+This component source remains uncompiled/untested; the87aacbe8 checkpoint alone
+did not supply a complete capture provider.
 [Contract and pending frontiers](CUDA-LOGPROB-COMPONENTS.md).
 
 Additive copy_index.h ABI1 owns bounded frozen-key/occurrence token metadata

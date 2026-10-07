@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "created_utc": "2026-10-07T08:23:50.415137+00:00",
+  "source_parent": "9de4975911883d92f770a4c94c47d4be013c9457",
+  "branch": "feature/dgx-spark",
+  "status": "functional-capture-controller-core-bench-source-wip-unqualified",
+  "scope": [
+    "Concrete C17 original chunk/selected-row/LSE/gather/key/I64 sorted top-k capture owner for admitted SmallIndex<=16 batches",
+    "Original separate chosen->scores->alternative I64 ID HOST frontiers on existing shared completion",
+    "Collector.add for all selected decode requests before GDN keep/State commit; prompt capture before advance/start/take/initial drafting",
+    "Core typed profile/slot/collector holds, exact accepted path rows/positions, finite resources and checked failure/close retirement",
+    "Actual collective/device benchmark --logprobs N, emitted-token checks, JSONL rows/resources and polling existing notice/completion"
+  ],
+  "source_archive": "evidence/logprob-capture-dev-r1/source-checkpoint-r1/manifest.json",
+  "source_archive_files": 25,
+  "source_identity": "evidence/logprob-capture-dev-r1/source-identity.json",
+  "commands": [
+    {
+      "record": "evidence/logprob-capture-dev-r1/source-format-r1.command.json",
+      "actual_exit_code": 0,
+      "scope": "source identity/format/archive only"
+    },
+    {
+      "record": "evidence/logprob-capture-dev-r1/source-identity-r1.command.json",
+      "actual_exit_code": 0,
+      "scope": "source identity/format/archive only"
+    },
+    {
+      "record": "evidence/logprob-capture-dev-r1/archive-source-r1.command.json",
+      "actual_exit_code": 0,
+      "scope": "source identity/format/archive only"
+    }
+  ],
+  "failures": "evidence/logprob-capture-dev-r1/source-read-failures-r1.json",
+  "existing_frozen_vendor_bytes_modified": false,
+  "official_source_fetched_in_this_block": false,
+  "compiled": false,
+  "tests_run": false,
+  "sanitizers_run": false,
+  "cuda_sdk_build": false,
+  "original_lse_builder_executed": false,
+  "original_lse_artifacts_generated": false,
+  "complete_logprob_capture_controller_source": true,
+  "capture_selected_optionally_by_inference_source": true,
+  "capture_three_host_frontiers_source": true,
+  "capture_before_commit_source": true,
+  "benchmark_client_selection_source": true,
+  "complete_gpu_capture_accepted": false,
+  "device_integer_order_accepted": false,
+  "raw_triton_lse_accepted": false,
+  "installed_vendor_accepted": false,
+  "model_state_logit_token_accepted": false,
+  "fault_pressure_accepted": false,
+  "native_memory_fit_accepted": false,
+  "whole_algorithm_parity_accepted": false,
+  "performance_accepted": false,
+  "model_hash_conversion_download": false,
+  "dependency_installation": false,
+  "remote_action": false,
+  "sequencing": "Complete functional blocks, then grouped coherent build/control/lifetime/parser/metric/sanitizer checks, installed SDK/original-weight GPU, matched repeated performance, Terminal Bench last.",
+  "remaining": [
+    "original >16 selected-row gather branch for broader shapes; current admitted default-depth Qwen path has at most7 accepted rows",
+    "concrete grammar/xgrammar/window pruning/masking/failure lifecycle",
+    "remaining configuration/head/single-engine branches",
+    "grouped verification of this and all preceding unqualified sources",
+    "installed reference compiler/binary/SDK and original-weight numerical/fault/fit qualification",
+    "matched repeated original/native startup/warmup/performance; Terminal Bench last"
+  ],
+  "own_remote_state": {
+    "jobs": [],
+    "builds": [],
+    "clients": [],
+    "live_handles": [],
+    "leases": [],
+    "windows": [],
+    "waiters": [],
+    "reservations": []
+  },
+  "peer_state_observed": "Root r49 .161 checkpoint8872d5ea and strict closure08:01:37UTC are peer-owned information, not admission/grant or a standing window for this worktree.",
+  "notes": [
+    "No build/test/sanitizer/SDK/GPU/benchmark campaign in this block.",
+    "Legacy optional capture hook return does not establish concrete collector completion; typed collector and hook cannot coexist.",
+    "HOST collective link fixture refuses all selected captures and does not qualify the concrete owner.",
+    "Metadata-only benchmark plan explicitly defers exact capture profile admission to run; it is not native memory-fit evidence.",
+    "Profile counters cover currently retained profiles; incomplete admissions and separately borrowed collector metadata are explicit.",
+    "Receipt follows the25-file source archive and is archived separately, not self-hashed within the original manifest."
+  ]
+}

@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Concrete capture status distinguishes accepted/completed/current chunk rows,
+owner/collector holds and successful capture/chunk/checked HOST frontier counts.
+Core logprob_resources sums currently retained profiles, admitted DEVICE/pinned/
+metadata bytes and separately borrowed unique-collector metadata. Incomplete
+profile counts expose failed admission; their partial buffers remain visible in
+the shared allocator, not a fabricated complete profile total. Replacing an
+unbound profile may remove its counters: these are not monotonic whole-engine
+lifetime counters. Bench JSONL records raw-target rows and profile counters,
+independently of sampling policy. No measured PP/TG/reactive gain or native fit
+is established by this uncompiled/untested source.
+[Current owner/observation contract](CUDA-LOGPROB-CAPTURE.md).
+
 Raw-LSE source status reports owner metadata, immutable binary file extents,
 successful driver submissions and poison state. Artifact bytes are not GPU
 allocation bytes; module/context loading must be included in eventual native

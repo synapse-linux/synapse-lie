@@ -49,6 +49,7 @@ lie_status lie_probabilities_add(lie_probabilities *,const lie_probability_obser
  * tokens. Output/inner rows are borrowed until add/close; refusal preserves it. */
 lie_status lie_probabilities_emitted(lie_probabilities *,const int32_t *,uint32_t,const lie_probability_row **,lie_error *);
 lie_status lie_probabilities_snapshot(lie_probabilities *,lie_probabilities_status *,lie_error *);
+lie_status lie_probabilities_vocabulary(lie_probabilities *,uint32_t *,lie_error *);
 /* Retained provider owners prevent premature collector close. Shared across
  * continued Streams: they replay into the SAME collector, unlike CopyIndex. */
 lie_status lie_probabilities_hold(lie_probabilities *,lie_error *);
