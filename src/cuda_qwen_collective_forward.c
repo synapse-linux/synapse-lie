@@ -285,6 +285,10 @@ static lie_status attention_serial(lie_cuda_qwen_collective *p,lie_qcol_batch *b
     uint32_t cap=p->capacities[slot],first=b->mtp?lie_qcol_mtp_first(p,b,slot):p->positions[slot];
     if(first>cap || b->rows>cap-first)return LIE_INVALID;
     uint32_t end=first+b->rows;
+    if(p->serial_resources && p->serial_graph_context) {
+        if(p->serial_graph_context<end || p->serial_graph_context>cap)return LIE_INVALID;
+        end=p->serial_graph_context;
+    }
     a->prep.capacity=cap;a->prep.context=end;
     a->index.context=a->selection.context=a->attention.context=end;
     TRY(lie_cuda_attn_prep_guard_enqueue(&a->prep,guard(b),e));

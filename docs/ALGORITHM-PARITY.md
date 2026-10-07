@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Current original serial graph cache/compute — source WIP
+
+C17 now supplies original main/MTP keys, 8K/power-of-two/clipped-capacity buckets,
+finite table admission, actual CUDA capture/replay/destruction and main serial
+dispatch after staging. DEVICE positions remain dynamic inside captured bucket
+launches; main saved GDN eligibility is published after successful submission.
+Cached replay adds no HOST frontier or worker. The existing completion bridge
+qualifies eager warmup. Torch global-barrier/pool/capture-stream SDK behavior has
+not been qualified against that borrowed-queue boundary.
+
+All new/inherited serial source is uncompiled/unrun. Dedicated MTP/full request,
+original startup warm and real client selection remain, followed by one grouped
+build/lifetime/sanitizer/SDK/original-weight parity and repeated performance
+campaign. [Detailed scope and acceptance gates](CUDA-SERIAL-GRAPHS.md).
+
 ## Current dedicated serial reactive owner/staging — source WIP
 
 Current C17 source now owns independent serial/twin resources, complete finite

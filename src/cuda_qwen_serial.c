@@ -19,6 +19,8 @@ static int destination(lie_cuda_qwen_serial *p,const void *out,size_t n,size_t a
     for(lie_cuda_qwen_serial *q=base;q;q=q==base?base->children:q->next) {
         if(overlap(out,n,q,sizeof(*q)) || overlap(out,n,q->tokens,(uint64_t)q->sizes.max_rows*4) ||
            overlap(out,n,q->compute.ngram_ids,q->compute.c && q->compute.c->ple_count?(uint64_t)q->sizes.max_rows*q->compute.c->ngram_heads*16:0))return 0;
+        if(q->graphs && (overlap(out,n,q->graphs,sizeof(*q->graphs)) ||
+           overlap(out,n,q->graphs->entries,(uint64_t)q->graphs->layout.entries*sizeof(*q->graphs->entries))))return 0;
         lie_cuda_span spans[]={q->compute.controls,q->compute.pinned};
         for(unsigned i=0;i<2;++i)if(overlap(out,n,spans[i].data,spans[i].bytes))return 0;
         for(unsigned i=0;i<6;++i)if(overlap(out,n,q->compute.temporary[i].data,q->compute.temporary[i].bytes))return 0;
@@ -37,7 +39,8 @@ static lie_status owner(lie_cuda_qwen_serial *p,uint32_t failed,lie_error *e) {
     return LIE_OK;
 }
 static lie_status poison(lie_cuda_qwen_serial *p,lie_status r) {
-    p->phase=LIE_QSER_FAILED;p->compute.phase=LIE_QCOL_FAILED;if(p->resources)p->resources->failed=1;return r;
+    p->phase=LIE_QSER_FAILED;p->compute.phase=LIE_QCOL_FAILED;if(p->resources)p->resources->failed=1;
+    if(p->graphs)p->graphs->phase=LIE_QGRAPH_FAILED;return r;
 }
 static lie_qcol_batch *batch(lie_cuda_qwen_serial *p) {return p->compute.batch+p->role;}
 static lie_cuda_span guard(lie_cuda_qwen_serial *p) {return lie_qcol_slice(p->compute.batch[0].flags[0],0,4);}
@@ -151,6 +154,43 @@ static lie_status borrow(lie_cuda_qwen_serial *p,lie_error *e) {
     lie_cuda_qwen_serial_resource_view view;TRY(lie_cuda_qwen_serial_resources_borrow(p->resources,&view,&p->resource_ticket,e));
     p->resource_borrowed=1;return lie_qcol_serial_bind(&p->compute,p->resources,p->resource_ticket,e);
 }
+lie_status lie_cuda_qwen_serial_graphs_enable(lie_cuda_qwen_serial *p,lie_error *e) {
+    TRY(owner(p,0,e));
+    if(p->parent || p->graphs || p->phase!=LIE_QSER_IDLE || p->resource_borrowed || p->output_borrowed ||
+       p->finish_queued || !p->resources || p->resources->active)
+        return fail(e,LIE_INVALID,"Original serial graph attachment requires an idle unborrowed primary");
+    lie_cuda_completion_state cs;TRY(completion_state(p,&cs,e));
+    if(cs.phase!=LIE_CUDA_COMPLETION_IDLE)return fail(e,LIE_INVALID,"Original serial graph attachment requires an idle original completion");
+    lie_cuda_qwen_serial_graph_layout layout;
+    TRY(lie_cuda_qwen_serial_graph_plan(p->options.resources.capacity,p->sizes.resources.max_rows,
+        p->resources->buffer_views[LIE_QWB_DRAFT].layout!=NULL,&layout,e));
+    lie_cuda_qwen_serial_resources *base=p->resources;
+    if(layout.metadata_bytes>base->layout.options.metadata_budget_bytes-base->reserved_metadata ||
+       layout.metadata_bytes>UINT64_MAX-p->sizes.metadata_bytes)
+        return fail(e,LIE_RESOURCE_LIMIT,"Original serial graph key table exceeds the family's remaining HOST reservation");
+    /* Retain the full admission even if either HOST allocation fails. Source
+     * metadata accounting deliberately excludes opaque CUDA SDK resources. */
+    base->reserved_metadata+=layout.metadata_bytes;p->sizes.metadata_bytes+=layout.metadata_bytes;
+    p->family_metadata_bytes=base->reserved_metadata;
+    p->graphs=calloc(1,sizeof(*p->graphs));
+    if(!p->graphs)return poison(p,fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate original serial graph-cache metadata"));
+    p->graphs->layout=layout;p->graphs->phase=LIE_QGRAPH_FAILED;
+    p->graphs->entries=calloc(layout.entries,sizeof(*p->graphs->entries));
+    if(!p->graphs->entries)return poison(p,fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate the original serial graph key table"));
+    p->graphs->phase=LIE_QGRAPH_IDLE;return LIE_OK;
+}
+lie_status lie_cuda_qwen_serial_graphs_snapshot(lie_cuda_qwen_serial *p,lie_cuda_qwen_serial_graph_status *out,lie_error *e) {
+    TRY(owner(p,1,e));if(!destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_graph_status)))
+        return fail(e,LIE_INVALID,"Invalid original serial graph status destination");
+    lie_qser_graphs *g=p->graphs;
+    *out=(lie_cuda_qwen_serial_graph_status){.phase=g?g->phase:LIE_QGRAPH_DISABLED};
+    if(g) {
+        out->max_rows=g->layout.max_rows;out->buckets=g->layout.buckets;out->entries=g->layout.entries;
+        out->metadata_bytes=g->layout.metadata_bytes;out->captures=g->captures;out->replays=g->replays;out->eager_warmups=g->eager_warmups;
+        if(g->active) {out->active_rows=g->active->rows;out->active_context=g->active->context;out->active_mtp=g->active->mtp;}
+    }
+    return LIE_OK;
+}
 static lie_status ngram(lie_cuda_qwen_serial *p,lie_qwen_ngram_info *ni,const lie_qwen_ngram **out,lie_error *e) {
     const lie_qwen_ple_weights *w=lie_qwen_model_weights_ple(p->compute.host,0);*out=lie_qwen_ple_weights_ngram(w);
     TRY(lie_qwen_ngram_get_info(*out,ni,e));
@@ -254,6 +294,10 @@ static lie_status step(lie_cuda_qwen_serial *p,lie_error *e) {
     if(p->phase==LIE_QSER_PLE) {uint32_t ready=0;return stage_ple(p,&ready,e);}
     if(p->phase!=LIE_QSER_RUNNABLE)return LIE_OK;
     lie_cuda_qwen_collective *c=&p->compute;
+    if(p->graphs && !p->role && p->logits && p->rows<=p->graphs->layout.max_rows) {
+        uint32_t ready=0;TRY(lie_qser_graph_step(p,0,&ready,e));if(!ready)return LIE_OK;
+        TRY(diagnostic(p,e));p->phase=LIE_QSER_OUTPUT;return LIE_OK;
+    }
     if(!c->embedded) {TRY(lie_qcol_embed(c,e));c->embedded=1;return LIE_OK;}
     if(c->layer<c->c->layers)return lie_qcol_layer(c,e);
     TRY(lie_qcol_finish(c,e));
@@ -382,6 +426,7 @@ static lie_status drain(lie_cuda_qwen_serial *p,lie_error *e) {
         lie_cuda_qwen_serial_resources *base=p->resources->parent?p->resources->parent:p->resources;
         if(base->active && base->active!=p->resources)return fail(e,LIE_INVALID,"Original serial teardown refuses another twin's live scratch loan");
     }
+    TRY(lie_qser_graph_abort(p,e));
     lie_cuda_completion_state cs;TRY(completion_state(p,&cs,e));
     if(cs.phase!=LIE_CUDA_COMPLETION_IDLE && cs.phase!=LIE_CUDA_COMPLETION_FAILED)
         return fail(e,LIE_INVALID,"Abort external original sampler/capture borrowers before serial teardown");
@@ -395,8 +440,7 @@ static lie_status drain(lie_cuda_qwen_serial *p,lie_error *e) {
     p->output_borrowed=0;return resource_retire(p,e);
 }
 lie_status lie_cuda_qwen_serial_abort(lie_cuda_qwen_serial *p,lie_error *e) {
-    TRY(owner(p,1,e));TRY(drain(p,e));p->phase=LIE_QSER_FAILED;p->compute.phase=LIE_QCOL_FAILED;
-    if(p->resources)p->resources->failed=1;return LIE_OK;
+    TRY(owner(p,1,e));TRY(drain(p,e));return poison(p,LIE_OK);
 }
 lie_status lie_cuda_qwen_serial_close(lie_cuda_qwen_serial **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing original serial controller handle");lie_cuda_qwen_serial *p=*out;if(!p)return LIE_OK;
@@ -404,6 +448,9 @@ lie_status lie_cuda_qwen_serial_close(lie_cuda_qwen_serial **out,lie_error *e) {
     if(!destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial *)) || p->children_count ||
        (p->output_borrowed && p->phase!=LIE_QSER_FAILED))return fail(e,LIE_INVALID,"Original serial close retains twins or external output consumers");
     TRY(drain(p,e));p->closing=1;
+    /* Captured pointers outlive every replay. Destroy every exec/graph before
+     * releasing controls, State, buffers, model pins or the retained queue. */
+    TRY(lie_qser_graph_close(p,e));
     for(unsigned i=0;i<6;++i)TRY(lie_qcol_retire(&p->compute,p->compute.temporary+i,e));
     TRY(lie_qcol_retire(&p->compute,&p->compute.controls,e));
     if(p->compute.pinned.data) {TRY(cuda_result(cudaFreeHost(p->compute.pinned.data),e));p->compute.pinned=(lie_cuda_span){0};}

@@ -163,6 +163,9 @@ struct lie_cuda_qwen_collective {
     lie_cuda_qwen_serial_resources *serial_resources;
     lie_cuda_qwen_serial_resource_ticket serial_ticket;
     uint32_t serial_logits,serial_finished,serial_committed,serial_guard_initialized;
+    /* Nonzero only while original serial graph compute is being prepared.
+     * Captured attention reads DEVICE pos dynamically within this bucket. */
+    uint32_t serial_graph_context;
     const int32_t *serial_tokens; /* Original immutable ple_last tokens loan. */
     lie_cuda_gdn_pending_state gdn_states[LIE_QCOL_SLOTS];
     lie_cuda_span conv[LIE_QCOL_SLOTS][LIE_QWEN_MLX_LAYERS],rec[LIE_QCOL_SLOTS][LIE_QWEN_MLX_LAYERS];

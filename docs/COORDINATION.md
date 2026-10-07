@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Original serial graph source WIP — 2026-10-07
+
+feature/dgx-spark adds local C17 main/MTP graph keys, context buckets, actual
+capture/replay/lifetime source and main serial dispatch. Source metadata/format
+sealing only; no compiler/test/SDK/GPU/model-payload/performance work, remote
+job/build/client/handle/lease/window/waiter/reservation or pending remote plan on
+.161/.157/.158/TB. Peer r60 .161 admission/status is informational and is not our
+qualification or ownership. No peer/DS4 source/artifact import or modification.
+Original startup/full serial request/client source remains before one grouped
+campaign; actual GPU work needs fresh global coordination and original leases.
+Terminal Bench remains last. [Current source scope](CUDA-SERIAL-GRAPHS.md).
+
 ## Dedicated serial reactive controller source WIP — 2026-10-07
 
 feature/dgx-spark continues local C17 source: independent serial owner/twin,

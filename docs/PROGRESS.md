@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original serial graph cache/capture/replay — source WIP, 2026-10-07
+
+Shared C17 source now supplies exact original main/MTP keys and context buckets,
+finite family HOST admission, same-queue eager warm/capture/replay, and graph/exec
+retention/destruction before releasing buffers or model pins. Main serial decode
+selects an attached cache after original staging; private MTP compute supports
+the same cache. Bucket launches read advancing DEVICE positions. Cached replay
+adds no HOST frontier, event, queue or inference worker. Actual SDK differences
+from Torch's global barriers/pool/capture-stream context remain unqualified.
+
+Original all-window/both-parity/MTP startup warm, complete serial MTP/prefill/
+kept-state/request/sampling/grammar adoption and real client/default selection
+remain before the grouped build/focused controller and graph lifetime/CTest/
+ASan/UBSan campaign, installed SDK and original-weight parity/performance. All
+new/inherited serial additions are uncompiled/unrun. Prepared graph metadata
+controls cover 36 shapes only; no build/test/SDK/GPU/model/performance run here.
+[Contracts, boundaries and source receipt](CUDA-SERIAL-GRAPHS.md).
+
 ## Dedicated serial reactive owner and original staging — source WIP, 2026-10-07
 
 Public shared C17 source now owns original serial resources and finite controls,

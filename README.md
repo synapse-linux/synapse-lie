@@ -1,7 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
-Current unqualified source adds a shared C17 serial reactive owner with finite
+Current unqualified source adds original serial graph keys/buckets and actual
+CUDA capture/replay/destruction to the shared C17 owner. Main decode selects
+the attached cache after staging; private MTP compute supports the same cache.
+Original startup warm, complete serial MTP/request adoption and client selection
+remain. All new/inherited serial source is uncompiled/unrun; no new GPU result.
+[Scope, SDK differences and remaining gates](docs/CUDA-SERIAL-GRAPHS.md).
+
+Earlier unqualified source adds a shared C17 serial reactive owner with finite
 family admission, exact original token/PLE stage and prompt read-ahead, bounded
 numerical advancement, queued output loans and checked consumer retirement.
 It uses original serial State/forward/commit and the existing queue/completion;

@@ -18,6 +18,11 @@ older MIT notices and third-party notices remain authoritative; first-party
 controller source is MIT. No model payload, SDK initialization or GPU run
 occurs in this increment.
 
+The subsequent unqualified graph source increment adds actual cache/capture/
+replay/destruction and main serial dispatch, with exact original keys/buckets.
+Full serial MTP/request/startup/client adoption remains; SDK queue-scope
+differences are explicit. [Current graph source](CUDA-SERIAL-GRAPHS.md).
+
 `lie_cuda_qwen_serial` is a public C17 primitive owner independent of HTTP and
 client transport. It owns original dedicated resources, private shared compute
 context, admitted controls, immutable original IDs, n-gram keys and four pinned
