@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original serial request prefix cache — source WIP, 2026-10-07
+
+Shared C17 source now selects longest strict physical-token prefix, removes
+overwritten branches before prefill, preserves original four-key/duplicate
+replacement and marker/MIN_GAP decisions, and drives new reactive prefill/kept
+callbacks. Final remember preserves the same object/order after first-token
+consumers. Cache/resume/final pins, deferred evicted resume and exact family
+reservations remain owned; no KV clone/new inference worker/queue/event.
+
+Prepared original tokenizer/template marker extraction is build-only/unrun.
+Prepared18 metadata shapes/key/marker cases and all new serial additions remain
+uncompiled/unrun; no SDK/GPU/model payload/performance activity. Actual request
+sampler/grammar/logprob/draft/decode, serial fallback, synthetic warm and client
+selection remain before the grouped campaign. [Source/gates](CUDA-SERIAL-CACHE.md).
+
 ## Original complete serial prompt loop — source WIP, 2026-10-07
 
 Shared C17 prefill now drives fresh reset or same-State restore/resume-tail MTP,

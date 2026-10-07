@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+## Original serial cache ABI — source WIP
+
+`cuda_qwen_serial_cache.h` adds typed ABI1 copied markers/prompt override,
+create/begin/bounded progress/queued output/later consumer retirement/release/
+status/abort/close. Additive serial status reports cache presence/activity/keys.
+Options/windows/tickets stay unchanged. Cache/State branch invalidation and
+snapshot pins are core-owned; counts/READY remain HOST ownership, not completed
+DEVICE evidence. Uncompiled/unrun/unqualified. [Contract](CUDA-SERIAL-CACHE.md).
+
 ## Original serial prefill ABI — source WIP
 
 `cuda_qwen_serial_prefill.h` adds typed ABI1 immutable prompt/stops, same-State

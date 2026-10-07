@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+## Original serial request prefix cache — source WIP
+
+Shared C17 source now owns four token-prefix keys, strict longest-prefix lookup,
+ancestor/branch invalidation before overwriting State, duplicate replacement,
+original marker/MIN_GAP and cache-backed prefill. Cache/resume/final references
+pin snapshots; evicted resume survives until actual prefill release. Primary
+reset/restore/overwrite refuses without branch invalidation while keys remain.
+Queued clone consumers retain actual owners. No KV clone or SSD persistence.
+Actual complete request consumers/fallback/startup/client remain; uncompiled/
+unrun/unqualified. [State and lifetimes](CUDA-SERIAL-CACHE.md).
+
 ## Original serial prefill State — source WIP
 
 Shared source now orchestrates fresh reset or same-State kept restore/resume-tail

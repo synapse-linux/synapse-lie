@@ -1,0 +1,23 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_CUDA_QWEN_SERIAL_CACHE_INTERNAL_H
+#define LIE_CUDA_QWEN_SERIAL_CACHE_INTERNAL_H
+#include "lie/cuda_qwen_serial_cache.h"
+typedef struct {uint32_t count,pinned;int32_t *ids;lie_cuda_qwen_serial_kept *kept;} lie_qser_cache_entry;
+struct lie_cuda_qwen_serial_cache {
+    lie_cuda_qwen_serial *owner;
+    lie_cuda_qwen_serial_cache_sizes sizes;
+    lie_cuda_qwen_serial_cache_phase phase;
+    lie_cuda_qwen_serial_prefill *prefill;
+    lie_qser_cache_entry entries[LIE_QSER_KEEP_SERIAL+1];
+    uint32_t order[LIE_QSER_KEEP_SERIAL],count,cached,point,closing;
+    int32_t *keys,*openers,*assistant;
+    uint8_t *match;
+    uint32_t opener_count,opener_capacity,assistant_count;
+    lie_cuda_qwen_serial_kept *incoming,*deferred;
+    uint64_t lookups,hits,remembers,invalidations;
+};
+/* Metadata decisions shared by production and focused prepared controls. */
+uint32_t lie_qser_cache_longest(const lie_qser_cache_entry *,const uint32_t *,uint32_t,const int32_t *,uint32_t);
+uint32_t lie_qser_cache_ancestors(const lie_qser_cache_entry *,const uint32_t *,uint32_t,uint32_t,uint32_t *);
+lie_status lie_qser_cache_points(const lie_cuda_qwen_serial_cache_markers *,const int32_t *,uint32_t,uint8_t *,size_t,int64_t [2],uint32_t *,lie_error *);
+#endif

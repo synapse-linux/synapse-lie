@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Original serial cache source — 2026-10-07
+
+feature/dgx-spark advances local C17 cache/marker/prefill source and prepares an
+original tokenizer metadata helper; source/format sealing only. No build/test/
+SDK/GPU/model payload/performance activity, remote job/build/client/handle/lease/
+window/waiter/reservation or pending remote plan on .161/.157/.158/TB. Peer r63
+AR terminal/failure/closure is information, not our qualification or admission.
+No peer/DS4 artifact import or modification. Actual consumers/startup/client
+source still precedes one grouped campaign; fresh global coordination/original
+leases precede remote SDK/GPU work. Terminal Bench remains last.
+[Scope](CUDA-SERIAL-CACHE.md).
+
 ## Original serial prefill source — 2026-10-07
 
 feature/dgx-spark advances local C17 fresh/resumed prompt orchestration, kept

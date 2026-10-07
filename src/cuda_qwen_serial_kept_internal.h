@@ -11,4 +11,7 @@ struct lie_cuda_qwen_serial_kept {
     uint64_t generation;
     uint32_t use_mtp,borrowed,closing,pins;
 };
+/* Check teardown before dropping an owner's pins or latching cleanup; this
+ * preserves live consumers' ability to progress after a normal refusal. */
+lie_status lie_qser_kept_close_admit(lie_cuda_qwen_serial_kept *,uint32_t release_pins,lie_error *);
 #endif

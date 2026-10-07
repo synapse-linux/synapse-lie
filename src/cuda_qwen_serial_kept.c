@@ -155,6 +155,7 @@ static lie_status restore(lie_cuda_qwen_serial *p,const lie_cuda_qwen_serial_kep
 }
 lie_status lie_cuda_qwen_serial_kept_restore(lie_cuda_qwen_serial *p,lie_cuda_qwen_serial_kept *s,lie_error *e) {
     TRY(checked(s,0,e));TRY(eligible(p,e));
+    if(p->cache && p->cache->count && !p->cache_enter)return fail(e,LIE_INVALID,"Original serial cache must invalidate branches before State restore");
     if(s->owner!=p || s->phase!=LIE_QKEPT_READY || s->borrowed || s->value.position>p->options.resources.capacity ||
        s->value.mtp_length>p->options.resources.capacity)return fail(e,LIE_INVALID,"Original serial restore needs its own retained ready snapshot");
     lie_status r=restore(p,s,e);return r==LIE_OK?r:lie_qser_poison(p,r);
@@ -178,6 +179,7 @@ static lie_status prefix(lie_cuda_qwen_serial *p,const lie_cuda_qwen_serial_kept
 }
 lie_status lie_cuda_qwen_serial_kept_copy_to(lie_cuda_qwen_serial *p,lie_cuda_qwen_serial_kept *s,lie_error *e) {
     TRY(checked(s,0,e));TRY(eligible(p,e));TRY(eligible(s->owner,e));lie_cuda_qwen_serial *source=s->owner;
+    if(p->cache && p->cache->count && !p->cache_enter)return fail(e,LIE_INVALID,"Original serial cache must invalidate branches before prefix overwrite");
     if(p==source || s->phase!=LIE_QKEPT_READY || s->borrowed || p->compute.weights!=source->compute.weights ||
        p->compute.memory!=source->compute.memory || p->compute.stream!=source->compute.stream ||
        p->options.resources.kv_bits!=source->options.resources.kv_bits || s->value.position>p->options.resources.capacity ||
@@ -196,10 +198,9 @@ lie_status lie_cuda_qwen_serial_kept_snapshot(lie_cuda_qwen_serial_kept *s,lie_c
         .failed=p->phase==LIE_QSER_FAILED || s->closing,.closing=s->closing,.pins=s->pins,.window_generation=s->generation,
         .device_bytes=s->sizes.device_bytes,.metadata_bytes=s->sizes.metadata_bytes};return LIE_OK;
 }
-lie_status lie_cuda_qwen_serial_kept_close(lie_cuda_qwen_serial_kept **out,lie_error *e) {
-    if(!out)return fail(e,LIE_INVALID,"Missing original serial kept-State handle");lie_cuda_qwen_serial_kept *s=*out;if(!s)return LIE_OK;
+lie_status lie_qser_kept_close_admit(lie_cuda_qwen_serial_kept *s,uint32_t release_pins,lie_error *e) {
     TRY(checked(s,1,e));lie_cuda_qwen_serial *p=s->owner;
-    if(!lie_qser_destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_kept *)) || s->pins ||
+    if(s->pins!=release_pins ||
        ((s->borrowed || p->active_kept==s) && !(p->phase==LIE_QSER_FAILED && p->drained)))
         return fail(e,LIE_INVALID,"Original serial kept-State close retains bound numerical or view consumers");
     lie_cuda_qwen_serial *base_owner=family(p);
@@ -208,6 +209,13 @@ lie_status lie_cuda_qwen_serial_kept_close(lie_cuda_qwen_serial_kept **out,lie_e
         for(unsigned i=0;i<4;++i)if(overlap(spans[i].data,spans[i].bytes,q->mtp_window.streams.data,q->mtp_window.streams.bytes))
             return fail(e,LIE_INVALID,"Original serial kept-State close retains a live MTP source");
     }
+    return LIE_OK;
+}
+lie_status lie_cuda_qwen_serial_kept_close(lie_cuda_qwen_serial_kept **out,lie_error *e) {
+    if(!out)return fail(e,LIE_INVALID,"Missing original serial kept-State handle");lie_cuda_qwen_serial_kept *s=*out;if(!s)return LIE_OK;
+    TRY(checked(s,1,e));lie_cuda_qwen_serial *p=s->owner;
+    if(!lie_qser_destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_kept *)))return fail(e,LIE_INVALID,"Original serial kept-State close destination aliases retained storage");
+    TRY(lie_qser_kept_close_admit(s,0,e));
     s->closing=1;
     TRY(lie_qcol_retire(&p->compute,&s->value.rec,e));TRY(lie_qcol_retire(&p->compute,&s->value.conv,e));
     TRY(lie_qcol_retire(&p->compute,&s->value.ple_tail,e));TRY(lie_qcol_retire(&p->compute,&s->value.tail,e));

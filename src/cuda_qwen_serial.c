@@ -24,6 +24,12 @@ static int destination(lie_cuda_qwen_serial *p,const void *out,size_t n,size_t a
            overlap(out,n,q->compute.ngram_ids,q->compute.c && q->compute.c->ple_count?(uint64_t)q->sizes.max_rows*q->compute.c->ngram_heads*16:0))return 0;
         if(q->graphs && (overlap(out,n,q->graphs,sizeof(*q->graphs)) ||
            overlap(out,n,q->graphs->entries,(uint64_t)q->graphs->layout.entries*sizeof(*q->graphs->entries))))return 0;
+        if(q->cache) {
+            lie_cuda_qwen_serial_cache *c=q->cache;
+            if(overlap(out,n,c,sizeof(*c)) || overlap(out,n,c->keys,(uint64_t)q->options.resources.capacity*(LIE_QSER_KEEP_SERIAL+1)*4) ||
+               overlap(out,n,c->openers,(uint64_t)c->opener_capacity*4) || overlap(out,n,c->assistant,(uint64_t)c->assistant_count*4) ||
+               overlap(out,n,c->match,q->options.resources.capacity))return 0;
+        }
         if(q->prefill) {
             lie_cuda_qwen_serial_prefill *f=q->prefill;
             if(overlap(out,n,f,sizeof(*f)))return 0;
@@ -58,6 +64,8 @@ static lie_status owner(lie_cuda_qwen_serial *p,uint32_t failed,lie_error *e) {
         for(lie_cuda_qwen_serial_kept *s=q->kept;s;s=s->next)if(s->closing)
             return fail(e,LIE_BACKEND_FAILED,"Original serial family retains unfinished kept-State cleanup");
     if(!failed)for(lie_cuda_qwen_serial *q=base;q;q=q==base?base->children:q->next) {
+        if(q->cache && q->cache->closing)return fail(e,LIE_BACKEND_FAILED,"Original serial family retains unfinished cache cleanup");
+        if(q->cache_active && !(q==p && q->cache_enter))return fail(e,LIE_INVALID,"Original serial cache owns this family's prompt advancement");
         if(q->prefill && q->prefill->closing)return fail(e,LIE_BACKEND_FAILED,"Original serial family retains unfinished prefill cleanup");
         if(q->prefill_active && !(q==p && q->prefill_enter))return fail(e,LIE_INVALID,"Original serial prefill owns this family's numerical advancement");
     }
@@ -402,6 +410,7 @@ lie_status lie_cuda_qwen_serial_commit(lie_cuda_qwen_serial *p,lie_cuda_qwen_ser
 }
 lie_status lie_cuda_qwen_serial_reset(lie_cuda_qwen_serial *p,lie_error *e) {
     TRY(owner(p,0,e));
+    if(p->cache && p->cache->count && !p->cache_enter)return fail(e,LIE_INVALID,"Original serial cache must invalidate branches before State reset");
     if((p->phase!=LIE_QSER_IDLE && p->phase!=LIE_QSER_COMMITTED) || p->output_borrowed || p->finish_queued || p->warm_active || p->active_kept || p->mtp_phase!=LIE_QSER_MTP_IDLE)
         return fail(e,LIE_INVALID,"Original serial reset retains active output or numerical work");
     lie_cuda_completion_state cs;TRY(completion_state(p,&cs,e));
@@ -455,6 +464,7 @@ lie_status lie_cuda_qwen_serial_snapshot(lie_cuda_qwen_serial *p,lie_cuda_qwen_s
         .position=p->compute.positions[0],.output_borrowed=p->output_borrowed,.resource_borrowed=p->resource_borrowed,
         .io_pending=p->compute.batch[0].io_active+p->compute.batch[1].io_active,.closing=p->closing,.poll_required=p->phase==LIE_QSER_STAGE,
         .kept=p->kept_count,.kept_active=p->active_kept!=NULL,.prefill=p->prefill!=NULL,.prefill_active=p->prefill_active,
+        .cache=p->cache!=NULL,.cache_active=p->cache_active,.cached_prefixes=p->cache?p->cache->count:0,
         .generation=p->generation,.windows=p->windows,.commits=p->commits,.ple_reads=p->ple_reads,.prefetches=p->prefetches,.stage_queries=p->stage_queries,
         .device_bytes=p->sizes.device_bytes,.pinned_bytes=p->sizes.pinned_bytes,.metadata_bytes=p->sizes.metadata_bytes,
         .family_device_bytes=d,.family_pinned_bytes=h,.family_metadata_bytes=m};return LIE_OK;
@@ -492,7 +502,7 @@ lie_status lie_cuda_qwen_serial_abort(lie_cuda_qwen_serial *p,lie_error *e) {
 lie_status lie_cuda_qwen_serial_close(lie_cuda_qwen_serial **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing original serial controller handle");lie_cuda_qwen_serial *p=*out;if(!p)return LIE_OK;
     TRY(owner(p,1,e));
-    if(!destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial *)) || p->children_count || p->kept_count || p->prefill ||
+    if(!destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial *)) || p->children_count || p->kept_count || p->prefill || p->cache ||
        ((p->output_borrowed || p->mtp_output_borrowed) && p->phase!=LIE_QSER_FAILED))return fail(e,LIE_INVALID,"Original serial close retains twins or external output consumers");
     TRY(drain(p,e));p->closing=1;
     /* Captured pointers outlive every replay. Destroy every exec/graph before

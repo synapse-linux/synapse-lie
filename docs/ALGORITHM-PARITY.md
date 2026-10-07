@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Current original serial cache/request prefill — source WIP
+
+Dedicated shared C17 source now preserves original longest strict prefix/ties,
+ancestor/hit retention, branch invalidation, last-three-plus-new replacement,
+marker/assistant Boolean-mask decisions, MIN_GAP and kept callback/final remember
+order through actual serial prefill. No Multi cache policy or KV snapshot clone.
+Build-only original marker extraction is prepared. Actual sampler/grammar/
+logprob/draft/decode, fallback/startup and client/default selection remain; all
+source is uncompiled/unrun and whole-path parity/performance is unproven.
+[Provenance, decisions and gates](CUDA-SERIAL-CACHE.md).
+
 ## Current original serial prefill loop — source WIP
 
 Dedicated C17 source now selects original fresh/resume-tail MTP, chunk/stops/

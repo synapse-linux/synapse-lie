@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Current unqualified C17 source connects original serial prefix lookup/branch
+invalidation, four-key replacement, template marker decisions and cache-backed
+prefill callbacks. The API preserves final-prefix reuse without markers;
+real constructor/client, first-token/decode consumers and full warm remain.
+All new source is uncompiled/unrun. [Scope](docs/CUDA-SERIAL-CACHE.md).
+
 Current unqualified C17 source connects original fresh/resumed prefill, chunk/
 stop/Cut decisions, clone-before-MTP order, shifted MTP, full commit and kept
 callbacks. It returns original DEVICE clones before grammar/first sampling.

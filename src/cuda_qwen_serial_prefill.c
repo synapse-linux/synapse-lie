@@ -30,6 +30,7 @@ static int retained(lie_cuda_qwen_serial *p,lie_cuda_qwen_serial_kept *s) {
 lie_status lie_cuda_qwen_serial_prefill_begin(lie_cuda_qwen_serial *p,const lie_cuda_qwen_serial_prefill_options *o,
     lie_cuda_qwen_serial_prefill **out,lie_error *e) {
     TRY(lie_qser_owner(p,0,e));
+    if(p->cache && p->cache->count && !p->cache_enter)return fail(e,LIE_INVALID,"Original serial cache must select/invalidate before a fresh or resumed prefill");
     if(!lie_qser_destination(p,o,sizeof(*o),_Alignof(lie_cuda_qwen_serial_prefill_options)) ||
        !lie_qser_destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_prefill *)) || *out ||
        overlap(o,sizeof(*o),out,sizeof(*out)) || o->abi_version!=1 || o->struct_bytes!=sizeof(*o) ||
