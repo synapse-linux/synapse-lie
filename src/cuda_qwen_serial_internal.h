@@ -5,6 +5,8 @@
 #include "cuda_qwen_collective_internal.h"
 #include "cuda_qwen_serial_resources_internal.h"
 #include "cuda_qwen_serial_graphs_internal.h"
+#include "lie/cuda_qwen_serial_mtp.h"
+#include "lie/cuda_qwen_serial_warm.h"
 struct lie_cuda_qwen_serial {
     lie_cuda_qwen_collective compute;
     lie_cuda_qwen_serial_options options;
@@ -12,7 +14,7 @@ struct lie_cuda_qwen_serial {
     lie_cuda_qwen_serial_resources *resources;
     lie_cuda_qwen_serial_resource_ticket resource_ticket;
     struct lie_cuda_qwen_serial *parent,*children,*next;
-    int32_t *tokens;
+    int32_t *tokens,*mtp_tokens;
     uint32_t children_count,resource_borrowed,pipeline_pinned,memory_pinned,weights_pinned,extra_charged,attached,closing,drained;
     lie_cuda_qwen_serial_phase phase;
     uint32_t role,rows,logits,ids_staged,output_borrowed,diagnostic_queued,finish_queued;
@@ -20,6 +22,15 @@ struct lie_cuda_qwen_serial {
     uint64_t frontier_generation,frontier_completed,commit_generation,commit_completed;
     uint64_t family_device_bytes,family_pinned_bytes,family_metadata_bytes;
     lie_qser_graphs *graphs;
+    lie_cuda_qwen_serial_mtp_window mtp_window;
+    lie_cuda_qwen_serial_mtp_phase mtp_phase;
+    uint32_t mtp_base,mtp_output_borrowed,mtp_diagnostic_queued;
+    uint64_t mtp_generation,mtp_forwards,mtp_frontier_generation,mtp_frontier_completed;
+    lie_cuda_qwen_serial_warm_phase warm_phase;
+    uint32_t warm_active,warm_rows,warm_next,warm_parity,warm_issued,warm_frontier_owned;
+    uint32_t warm_cur[LIE_QWEN_MLX_LAYERS];
+    uint64_t warm_before,warm_captures;
+    lie_cuda_completion_ticket warm_frontier;
 };
 /* Capturable compute only; IDs/PLE/MTP staging remains outside the graph.
  * The original completion bridge is borrowed only at a missing-key warmup

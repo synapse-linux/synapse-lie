@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "created_utc": "2026-10-07T14:38:48.335006+00:00",
+  "branch": "feature/dgx-spark",
+  "parent_checkpoint": "5bbc367aa3fe25da899f1efe9ce8e560f323ca06",
+  "scope": "Original serial primitive MTP staging/compute/graph and prefill/absorb/draft position order, independent immutable IDs, cloned-prefill retirement and both-parity/main/MTP graph warm; source only, full prefill/request/synthetic-startup/client adoption remains",
+  "original_tensorfold_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "original_recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "original_license": "Apache-2.0 with retained MIT and third-party notices; see LICENSE, NOTICE, LICENSES",
+  "original_reference_sha256": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "NOTICE": "74b59811a5ebc3c28e7fc89f8f189854b6ca6d44392a98394950b24ba3c1b8e7",
+    "LICENSES/MIT.txt": "be6a9ee4462784a762b21790954b8e76c4dcacc9fb6da2a40d03a8a9bddec93e",
+    "src/tensorfold/families/qwen4_exp/cuda/state.py": "e37bdf97b2b04d2ad53242394a575bad4af3a4cc6ffd6d1e6189db0653d6868c",
+    "src/tensorfold/families/qwen4_exp/cuda/gdn.py": "7f4f7deed17e0d0e764828a543be29b140476714f0f85992507a8b2dfd31f0a6",
+    "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+    "src/tensorfold/families/qwen4_exp/cuda/decode.py": "9415e0a5a463245266dedc441f69720ec8aea0a784306db8cc268197835633f0",
+    "src/tensorfold/families/qwen4_exp/cuda/engine.py": "5d0f6d58c4f8e879d523f38352e392bcdb77266ba03d01b98a2c2370d05c065d",
+    "src/tensorfold/families/qwen4_exp/cuda/graphs.py": "dc8b583b55e8c9bbc21b0100c0a24c68747027551ce52dc60e2db69508be647f",
+    "src/tensorfold/families/qwen4_exp/cuda/mtp.py": "f30169ad2053e17d557bb84b40f11be240ec70a63ce6a2f2ec996380ec08abd7"
+  },
+  "compiled": false,
+  "tests_run": false,
+  "sanitizers_run": false,
+  "sdk_initialized": false,
+  "gpu_run": false,
+  "model_payload_read": false,
+  "performance_qualified": false,
+  "prepared_controls": [
+    "tests/test_qwen_serial_plan.c",
+    "tests/test_qwen_serial_graph_plan.c"
+  ],
+  "admission_boundaries": [
+    "Selected text affine4 world1 BF16 baseline; KV8 remains unqualified and KV4 is metadata only",
+    "max(8,depth+1) serial rows, depth0..15; full initial State capacity",
+    "Tickets and counters describe HOST ownership and submissions, not GPU completion"
+  ],
+  "remaining": [
+    "Complete serial prefill/kept-state/request/sampling/grammar adoption, original synthetic prompt warm/reset and real client/default selection; qualify Torch barrier/pool/capture-stream differences",
+    "One grouped coherent build/focused controller lifetime/fault/order/alias/cancel/partial-close controls, CTest/ASan/UBSan",
+    "Installed original SDK/tokenizer/LSE artifacts under fresh admission",
+    "Actual original-weight State/logit/token/grammar/failure parity",
+    "Matched repeated original/native performance",
+    "Terminal Bench last"
+  ],
+  "source_read_and_patch_observations": [
+    {
+      "kind": "missing_guessed_source_reads",
+      "actual_compound_exit_code": 0,
+      "paths": [
+        "src/cuda_qwen_collective_snapshot.c",
+        "src/cuda_qwen_collective_warm.c"
+      ],
+      "details": "Initial rg mentioned two absent guessed sources; later rg --files located collective_prefix.c and cuda_qwen_warm.c. The compound read ended0 due its final successful sed; no compiler/test/runtime operation."
+    },
+    {
+      "kind": "document_patch_refusal",
+      "tool": "apply_patch",
+      "os_exit_code": null,
+      "details": "Atomic documentation patch rejected before writes because a final CUDA-SERIAL-GRAPHS.md context did not match. Corrected patch succeeded; no source/runtime failure."
+    },
+    {
+      "kind": "source_read_output_truncation",
+      "details": "Some successful metadata/source reads were truncated. Focused reads followed; no compiler/test/SDK/inference activity."
+    }
+  ],
+  "existing_concurrent_shift_body_sha256": "85a8a66a31e467b98cd15cfd5598ad1afa125e7a3343392f27ed2a3ac324e86c",
+  "dedicated_primitive_controller_source_present": true,
+  "serial_main_graph_source_selected_when_attached": true,
+  "serial_mtp_graph_private_source_present": true,
+  "serial_mtp_graph_full_request_selected": false,
+  "original_startup_graph_warm_selected": true,
+  "serial_mtp_primitive_graph_source_selected": true,
+  "original_synthetic_prompt_warm_selected": false,
+  "main_mtp_immutable_ids_distinct": true,
+  "cloned_prefill_retirement_source_present": true,
+  "opaque_graph_sdk_bytes_in_reservations": false,
+  "complete_request_graph_client_selected": false,
+  "new_queue_worker_completion_event": false
+}

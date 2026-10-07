@@ -444,7 +444,7 @@ static lie_status mtp_compute(lie_cuda_qwen_collective *p,lie_qcol_batch *b,uint
     const lie_cuda_qwen_global_weights *g=lie_cuda_qwen_weights_global(p->weights);
     const lie_cuda_qwen_mtp_weights *m=lie_cuda_qwen_weights_mtp(p->weights);
     const lie_cuda_qwen_draft_weights *d=lie_cuda_qwen_weights_draft(p->weights);
-    if(!g || !m || (logits && last_only && !d))return LIE_INVALID;
+    if(!g || !m)return LIE_INVALID;
     uint32_t projected_rows=last_only?(b->b.layout->options.prefill?1:b->count):b->rows;
     const lie_cuda_qwen_matrix *head=last_only && d?&d->head:&g->head;
     uint32_t vocab=last_only && d?head->layout.rows:p->c->vocab;

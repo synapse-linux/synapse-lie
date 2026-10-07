@@ -1,7 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
-Current unqualified source adds original serial graph keys/buckets and actual
+Current unqualified source adds serial MTP stage/compute/graph dispatch, original
+absorb rewind/prefill/draft length order and consumer retirement. Graph warm runs
+both recurrent parities/all main windows, restores cur, then warms MTP windows
+on the existing queue. Full serial prefill/kept-state/request, synthetic prompt
+warm/reset and client selection remain. All new source is uncompiled/unrun.
+[Current scope and gates](docs/CUDA-SERIAL-MTP-WARM.md).
+
+Earlier unqualified source adds original serial graph keys/buckets and actual
 CUDA capture/replay/destruction to the shared C17 owner. Main decode selects
 the attached cache after staging; private MTP compute supports the same cache.
 Original startup warm, complete serial MTP/request adoption and client selection

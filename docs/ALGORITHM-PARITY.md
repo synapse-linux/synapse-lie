@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Current serial MTP and original graph warm — source WIP
+
+Primitive source now owns MTP stage/compute/graph dispatch, independent immutable
+IDs and original drafted rewind/prefill/absorb/draft length ordering. Final
+prefill clones can release pbuf eligibility before MTP/commit without a HOST
+wait. Original graph warm runs both cur parities/all main windows, restores cur,
+then all MTP windows without changing positions, on existing queue/I/O/completion.
+
+Full serial prefill/kept-state/request/sampling/grammar, original synthetic prompt
+warm/reset and client selection remain. All new/inherited serial source is
+uncompiled/unrun; whole-path SDK/State/logit/token/performance parity is unproven.
+[Scope and gates](CUDA-SERIAL-MTP-WARM.md).
+
 ## Current original serial graph cache/compute — source WIP
 
 C17 now supplies original main/MTP keys, 8K/power-of-two/clipped-capacity buckets,

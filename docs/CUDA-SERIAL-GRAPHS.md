@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Serial CUDA graph cache — source WIP
 
+The subsequent unqualified source increment adds actual primitive serial MTP
+dispatch and original both-parity/main/MTP graph warm. Full request, synthetic
+prompt warm/reset and client adoption remain.
+[Current MTP/warm contracts](CUDA-SERIAL-MTP-WARM.md).
+
 The shared C17 serial owner now contains the original graph keys/buckets and
 actual CUDA capture/instantiate/replay/destruction source. Main decode selects
 the attached cache after exact staging. Private MTP compute supports the same

@@ -32,6 +32,7 @@ lie_status lie_cuda_qwen_serial_plan(const lie_qwen_model_weights *host,const li
     s.device_bytes=s.resources.device_bytes+s.controls_bytes+s.temporary_bytes;
     s.pinned_bytes=s.resources.pinned_bytes+4;
     s.metadata_bytes=s.resources.metadata_bytes+sizeof(lie_cuda_qwen_serial)+(uint64_t)s.max_rows*4;
+    if(!twin && buffers.present[LIE_QWB_DRAFT])s.metadata_bytes+=(uint64_t)s.max_rows*4;
     if(c->ple_count)s.metadata_bytes+=(uint64_t)s.max_rows*c->ngram_heads*2*8;
     if(s.device_bytes<s.resources.device_bytes || s.pinned_bytes<s.resources.pinned_bytes || s.metadata_bytes<s.resources.metadata_bytes ||
        s.device_bytes>SIZE_MAX || s.pinned_bytes>SIZE_MAX || s.metadata_bytes>SIZE_MAX ||

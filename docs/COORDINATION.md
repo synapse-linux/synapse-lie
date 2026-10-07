@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Original serial MTP/graph warm source — 2026-10-07
+
+feature/dgx-spark continues local C17 source: original primitive MTP dispatch,
+cache position/drafted order, cloned-prefill eligibility and both-parity/main/MTP
+graph warm. Metadata/format/source sealing only; no build/test/SDK/GPU/model-
+payload/performance activity, remote job/build/client/handle/lease/window/waiter/
+reservation or pending remote plan on .161/.157/.158/TB. No peer/DS4 artifact or
+qualification import. Full serial prefill/request/startup/client remains before
+one grouped campaign; GPU work needs fresh global coordination/original leases.
+Terminal Bench remains last. [Source scope](CUDA-SERIAL-MTP-WARM.md).
+
 ## Original serial graph source WIP — 2026-10-07
 
 feature/dgx-spark adds local C17 main/MTP graph keys, context buckets, actual

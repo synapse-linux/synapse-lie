@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original serial MTP and graph warm — source WIP, 2026-10-07
+
+C17 now owns original MTP stage/compute/graph dispatch, drafted-row rewind,
+prefill/absorb/draft cache-length order and separate immutable IDs. Final prefill
+can retire its original views after queued clones before MTP/commit, with copies
+held through the later original sampler; no new intermediate HOST wait.
+
+Graphs.warm runs all main windows at both cur parities, restores cur, then all
+MTP windows without position changes. The existing final completion retires
+scratch; no new queue/event/thread. State remains dirty. Complete serial prefill/
+kept-state/request, synthetic prompt warm/reset and client selection precede
+grouped checks. All additions remain uncompiled/unrun; no SDK/GPU/model/performance
+activity. [Current contracts and source receipt](CUDA-SERIAL-MTP-WARM.md).
+
 ## Original serial graph cache/capture/replay — source WIP, 2026-10-07
 
 Shared C17 source now supplies exact original main/MTP keys and context buckets,
