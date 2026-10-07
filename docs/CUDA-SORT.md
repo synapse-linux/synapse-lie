@@ -68,6 +68,11 @@ files are independently fetched at the same recorded pin/BSD3 notice; one wrong
 SortKeys header URL404/exit1 is preserved.
 [Source-bound HOST receipt](benchmarks/2026-10-07/sort/verification.json).
 
+A source-only guard-declaration formatting correction preserves all21 original
+definition hashes, C17/test sources and prior numerical bodies. The staged
+whitespace exit2 is retained; corrected source regeneration/check exits0.
+No HOST suite is repeated. [Correction receipt](benchmarks/2026-10-07/sort-format/verification.json).
+
 Main integration must preserve unsorted top-k -> sort values/column permutation
 -> gather existing top-k IDs -> separate ID/value copies. Existing sorted top-k
 entries still accept129..4096 only and retain their layouts/behavior. Main BF16

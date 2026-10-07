@@ -107,7 +107,7 @@
     },
     {
       "kernel_guard_added": true,
-      "materialized_sha256": "09ee17bffaac359f7f7ec7e7344c4f442f8a1d98eebb28bd0c601c76a3366320",
+      "materialized_sha256": "01ea5943e046802221f9cc9379b06ce75f78f59434dde97ee41e7348c04647f1",
       "needle": "template <int KeyDims, int ValueDims, int sort_size, int max_block_dim_y,",
       "original_sha256": "45f322996f7cf0d328ca49e75eb8b71c1f111934547e3c4a3db169743c937a63",
       "path": "aten/src/ATen/native/cuda/SortUtils.cuh",
@@ -147,7 +147,7 @@
     },
     {
       "kernel_guard_added": true,
-      "materialized_sha256": "8b9c4c72d9b2f0d2d1f75145cc7b0b8d091ffd3847de746c648a751322eb1b52",
+      "materialized_sha256": "9acfe71836de6bb6884a4d16b1c48302662b6eeed22411bd0e336576cb3551be",
       "needle": "template <typename scalar_t>\n__global__ void sort_postprocess_kernel(",
       "original_sha256": "61bf584766d2862fa0f72842987e01ac0b78302cdff74c8315f9348633fb48c5",
       "path": "aten/src/ATen/native/cuda/SortStable.cu",
@@ -155,7 +155,7 @@
     },
     {
       "kernel_guard_added": true,
-      "materialized_sha256": "4cb9f02881bdceeb240d8d7ddfbdddfd0ff322f4e00e03657fa03abb89805584",
+      "materialized_sha256": "31d1c1d684c02ce1ff8ac39ba0c1dc733a2917b729dfca105266228447844442",
       "needle": "C10_LAUNCH_BOUNDS_1(at::cuda::detail::CUDA_NUM_THREADS)\n__global__ void fill_index_and_segment_kernel(",
       "original_sha256": "1c7d9373d0b0ad4aa1d12f004cb21447ee9244028eaa5ab5975de86caf835cdf",
       "path": "aten/src/ATen/native/cuda/SortStable.cu",
@@ -163,7 +163,7 @@
     },
     {
       "kernel_guard_added": true,
-      "materialized_sha256": "d0a998d56c42bda1d3654c593d45842e5a708cdd50d7bcaf7b347c9ee8c014f0",
+      "materialized_sha256": "934c1e30d096c0545c9c818e13d76d14394fb36c0aedf9ed0618e3f42a9fe3c5",
       "needle": "C10_LAUNCH_BOUNDS_1(at::cuda::detail::CUDA_NUM_THREADS)\n__global__ void fill_reverse_indices_kernel(",
       "original_sha256": "5375aea9182267bf0f325e95f2b9a77159a2e3a9a88184c07c41aed1235f3e05",
       "path": "aten/src/ATen/native/cuda/SortStable.cu",
@@ -171,7 +171,7 @@
     }
   ],
   "gpu_arithmetic_tested": false,
-  "header_sha256": "77bff89f5ab5753c4fb6deb079a2eb2e3ee649ca184bc02cb4b30662d9138d71",
+  "header_sha256": "583e6d1071bf6d14fddc87d370409fb0591729b7bc1c93cae51814fbbe5a61b8",
   "schema": 1,
   "upstream_commit": "9186a08b2c12b534aa935ca92e3f94834939c06a",
   "whole_algorithm_parity": false

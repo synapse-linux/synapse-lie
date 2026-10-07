@@ -33,7 +33,8 @@ def generate(root):
         if guard:
             function = re.search(r'__global__\s+void\s+', result).start()
             opened = result.index('(', function)
-            result = result[:opened + 1] + 'const uint32_t *lie_guard, ' + result[opened + 1:]
+            separator = '' if result[opened + 1:opened + 2] == '\n' else ' '
+            result = result[:opened + 1] + 'const uint32_t *lie_guard,' + separator + result[opened + 1:]
             start = result.index('{', opened)
             result = result[:start + 1] + '\n  if (*lie_guard) return;\n' + result[start + 1:]
         records.append({'path': full, 'needle': needle, 'purpose': purpose,

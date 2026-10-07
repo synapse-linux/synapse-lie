@@ -3,6 +3,12 @@
 
 ## Original small and whole-shard backup sort under C17 control — 2026-10-07
 
+After8df9bfab, the generator omits a space before original newline arguments.
+Four added guard declarations are corrected; all21 original definition hashes,
+C17/tests and prior numerical sources remain unchanged. Staged whitespace2 is
+preserved; regeneration/check0 and current whitespace0 qualify this source-only
+correction. No HOST/GPU suite is repeated. [Receipt](benchmarks/2026-10-07/sort-format/verification.json).
+
 Independent ABI1 exposes bitonic/warp/block radix and three original stable
 backup branches for admitted contiguous F32/F64 cohorts. C17 preserves separate
 fill/per-row/global pair/segment-key/postprocess order, original OpaqueType<8>,

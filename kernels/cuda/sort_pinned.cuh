@@ -263,7 +263,7 @@ template <int KeyDims, int ValueDims, int sort_size, int max_block_dim_y,
           int WARP_SIZE>
 C10_LAUNCH_BOUNDS_1(WARP_SIZE * max_block_dim_y)
 __global__ void
-warpMergeSortKVInPlace(const uint32_t *lie_guard, 
+warpMergeSortKVInPlace(const uint32_t *lie_guard,
     at::cuda::detail::TensorInfo<K, IndexType> keys,
     IndexType keySlices,
     IndexType keySliceSize,
@@ -612,7 +612,7 @@ struct offset_t {
 #endif
 };
 template <typename scalar_t>
-__global__ void sort_postprocess_kernel(const uint32_t *lie_guard, 
+__global__ void sort_postprocess_kernel(const uint32_t *lie_guard,
     const scalar_t* in,
     scalar_t* out,
     int64_t* index,
@@ -637,7 +637,7 @@ __global__ void sort_postprocess_kernel(const uint32_t *lie_guard,
   }
 }
 C10_LAUNCH_BOUNDS_1(at::cuda::detail::CUDA_NUM_THREADS)
-__global__ void fill_index_and_segment_kernel(const uint32_t *lie_guard, 
+__global__ void fill_index_and_segment_kernel(const uint32_t *lie_guard,
     int2* data,
     int numel,
     at::cuda::detail::IntDivider<uint32_t> nsort_divider) {
@@ -651,7 +651,7 @@ __global__ void fill_index_and_segment_kernel(const uint32_t *lie_guard,
   }
 }
 C10_LAUNCH_BOUNDS_1(at::cuda::detail::CUDA_NUM_THREADS)
-__global__ void fill_reverse_indices_kernel(const uint32_t *lie_guard, 
+__global__ void fill_reverse_indices_kernel(const uint32_t *lie_guard,
     int64_t* data,
     int numel,
     at::cuda::detail::IntDivider<uint32_t> nsort_divider) {
