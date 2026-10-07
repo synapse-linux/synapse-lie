@@ -67,6 +67,39 @@ an early original stop cannot be described as TG128. The older direct-suite
 prompt calibration allows a shortfall; it is not used to silently replace the
 owner's exact2048 reference. Do not change or rerun qualified Q2/UD controls.
 
+The first native .157 baseline uses the current benchmark's project-note lead,
+district/team survey paragraphs and substantial-prose request. GLM's checked
+Low renderer and original tokenizer produce exactly 2048 physical tokens from
+a paragraph prefix of 10815 bytes. Full decode-to-text and independently segmented
+template tokenization agree. The preparation reads only the bounded original
+USB catalog, performs no model forward and preserves all six file stat fields.
+[Input receipt](../config/glm53-existing-bench-input-2048.json) records every
+calibration probe, real text/ID hashes and physical-ID little-endian SHA622f01dc.
+The older unrun counting prompt is not this baseline. Preparing model-specific
+real IDs does not change the common benchmark or make GLM and Qwen rates comparable.
+
+[Frozen .157 r3 plan](../config/glm53-existing-bench-native2048-r3-157-plan.json)
+binds source checkpointbfa3b732, unchanged333-file benchmark/core snapshot,
+Release build and five host fixtures, original model, one 2048-token prefill,
+C1/greedy/128-token output limit, zero warmups, one repetition and disabled
+prefix cache. It retains original stop behavior and existing native graphs.
+The native process acceptance and rates are pending until collection/release
+and independent closure; the .155 GPU LeakSanitizer failure remains separate.
+The first .157 source package omitted `src/models/glm53.c`: CMake generate
+exits 1 before compilation or GPU/model execution. Runner 1 and SSH transport 0
+are recorded separately. Ten artifacts verify before release21:41:43/SHA3bdc117f;
+strong21:43:14 confirms 24 identities/groups retired, empty KFD, five original
+leases free and unchanged model stats. R2 changes only packaging, includes the
+missing file and checks 26 explicit CMake references; runtime source and input
+are unchanged. The first failure remains preserved, not counted as a model test.
+R2 configures successfully but build exits 2 because `src/state_internal.h`
+was absent. No GPU/model forward occurs. Runner and SSH exit 1; release21:48:32
+/SHA19467176 and independent strong21:51:16 verify 27 identities/groups retired,
+empty KFD, original leases free and unchanged model stats. R3 includes all
+89 normalized first-party dependencies from 53 compiler-generated dependency
+files of the passing local build. Both earlier source-preparation failures
+remain separate from inference qualification; the GLM graph and prompt do not change.
+
 The existing bench records completed prefill/decode calls separately from
 client wall/first-token latency. Session admission currently includes original
 weight mapping/registration and scratch allocation; its persistent-state byte

@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM native benchmark input is frozen — 2026-10-07 UTC. The existing project-note
+workload and original GLM Low template/tokenizer yield exactly 2048 real tokens;
+roundtrip and segmented rendering agree, with no token padding or stop override.
+The .157 source-only r1 package omitted `src/models/glm53.c` (configure1), and
+r2 omitted `src/state_internal.h` (configure0/build2). Neither runs a model;
+actual failures and independent closure remain retained. R3 includes all
+89 first-party dependencies from the passing local compiler records, with
+unchanged graph, C benchmark and prompt. Fresh original five-lease admission,
+native host fixtures and the first .157 PP/TG baseline are still required.
+[Frozen real input](../config/glm53-existing-bench-input-2048.json),
+[existing benchmark protocol](GLM53-LIE-BENCH.md).
+
 GLM common benchmark r2 finishes its core job — 2026-10-07 UTC. Caller signal
 stack restoration removes the previous ASan thread-destruction error; original
 30-token input/49-token correct answer/stop remain exact. Bench JSON emits
