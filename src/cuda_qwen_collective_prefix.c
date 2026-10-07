@@ -44,6 +44,9 @@ static lie_status refs(lie_cuda_qwen_collective *p,lie_error *e) {
     uint32_t slots[LIE_QCOL_KEPT];for(uint32_t i=0;i<p->prefix_count;++i)slots[i]=p->prefixes[i].slot;
     return lie_cache_policy_set_kept(p->policy,slots,p->prefix_count,e);
 }
+lie_status lie_qcol_prefix_forget(lie_cuda_qwen_collective *p,uint32_t slot,lie_error *e) {
+    lie_qcol_prefix_drop(p,slot);TRY(lie_qcol_prefix_check(p,e));return refs(p,e);
+}
 static void remove_entry(lie_cuda_qwen_collective *p,uint32_t at) {
     lie_qcol_prefix v=p->prefixes[at];unref(v.snapshot);
     p->sizes.metadata_bytes-=(uint64_t)v.count*4;free(v.ids);
@@ -82,7 +85,7 @@ static uint32_t point(const lie_cuda_qwen_collective *p,uint32_t slot,uint32_t s
 static lie_status snapshot_new(lie_cuda_qwen_collective *p,lie_qcol_segment piece,uint32_t row,lie_error *e) {
     const lie_cuda_qwen_slot_view *v=p->view.states+piece.slot;
     uint64_t bytes=v->rec.bytes/2+v->conv.bytes+v->ple_tail.bytes;
-    if(p->sizes.slots.state.has_mtp)bytes+=(uint64_t)p->c->hidden*p->c->hc_streams*2;
+    if(p->sizes.slots.state.has_mtp && p->options.depth)bytes+=(uint64_t)p->c->hidden*p->c->hc_streams*2;
     if(bytes>p->options.device_budget_bytes-p->sizes.device_bytes || sizeof(lie_qcol_snapshot)>p->options.metadata_budget_bytes-p->sizes.metadata_bytes)
         return fail(e,LIE_RESOURCE_LIMIT,"Original kept State exceeds collective budgets");
     lie_qcol_snapshot *s=calloc(1,sizeof(*s));if(!s)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate kept State ownership");
@@ -117,7 +120,7 @@ lie_status lie_qcol_checkpoints_prepare(lie_cuda_qwen_collective *p,lie_error *e
     lie_qcol_batch *b=p->batch+1;uint64_t wide=(uint64_t)p->c->hidden*p->c->hc_streams*2;
     for(uint32_t i=0;i<b->count;++i) {
         lie_qcol_segment piece=b->segments[i];lie_qcol_snapshot *s=p->checkpoints[piece.slot];if(!s)continue;
-        uint32_t mtp=p->source_draft[s->slot] && p->sizes.slots.state.has_mtp;
+        uint32_t mtp=p->source_draft[s->slot] && p->options.depth && p->sizes.slots.state.has_mtp;
         s->mtp_length=mtp?p->mtp_positions[s->slot]+s->row-1:p->mtp_positions[s->slot];
         if(mtp)TRY(clone(p,lie_qcol_slice(b->b.tensors[LIE_QWB_STREAMS],(uint64_t)(piece.at+s->row-1)*wide,wide),&s->tail,e));
         if(s->interior) {
@@ -325,7 +328,7 @@ lie_status lie_cuda_qwen_collective_admit_text(lie_cuda_qwen_collective *p,const
     if(resume) {
         p->resume_slot=slot;p->resume_position=begin;p->resume_mtp=resume->mtp_length;p->resume_token=prompt[begin];p->resume_staged=0;
         p->resume=(lie_qcol_batch){.b=p->batch[1].b,.mtp=1};memcpy(p->resume.flags,p->batch[1].flags,sizeof(p->resume.flags));
-        if(!request->draft || !p->sizes.slots.state.has_mtp)p->resume_token=-1;
+        if(!request->draft || !p->options.depth || !p->sizes.slots.state.has_mtp)p->resume_token=-1;
         p->phase=LIE_QCOL_RESUME_STAGE;
     }else p->phase=LIE_QCOL_IDLE;
     *out=slot;*limit=count;*cached=begin;*accepted=1;return LIE_OK;

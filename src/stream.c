@@ -2,16 +2,22 @@
 /* Frozen TensorFold17c73e18 cuda.streams.Stream control; HOST metadata only. */
 #include "lie/stream.h"
 #include <limits.h>
+#include <float.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #define TRY(x) do {lie_status r_=(x);if(r_!=LIE_OK)return r_;} while(0)
+_Static_assert(sizeof(double)==8 && FLT_RADIX==2 && DBL_MANT_DIG==53 && DBL_MAX_EXP==1024,
+               "Original Stream statistics require IEEE binary64");
 struct lie_stream {
     lie_stream_options options;size_t bytes;
     int32_t *prompt,*out,*context,*committed,*owed,*proposals,*window,*fresh;
     uint32_t out_n,context_n,committed_n,owed_at,owed_n,proposal_n,started,done,error,held,callback;
     uint64_t started_ns,finished_ns;
     lie_stream_stats own,carry;uint32_t has_carry;
+    double prefill_s;uint32_t prefill_accounted;
+    lie_stream_original_stats original_carry;
 };
 static lie_status fail(lie_error *e,const char *m) {if(e)snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID;}
 static int loan(const void *p,size_t n,size_t align) {uintptr_t at=(uintptr_t)p;return !n || (p && at%align==0 && n<=UINTPTR_MAX-at);}
@@ -93,17 +99,54 @@ lie_status lie_stream_committed(lie_stream *p,const int32_t **out,uint32_t *coun
 lie_status lie_stream_snapshot(lie_stream *p,lie_stream_status *out,lie_error *e) {
     TRY(owner(p,e));if(!external(p,out,sizeof(*out),_Alignof(lie_stream_status)))return fail(e,"Invalid original stream status result");
     lie_stream_stats stats=p->own;stats.decode_ns=p->finished_ns>p->started_ns?p->finished_ns-p->started_ns:0;
-    if(p->has_carry){stats.rounds+=p->carry.rounds;stats.drafted+=p->carry.drafted;stats.accepted+=p->carry.accepted;
+    if(p->has_carry){
+        if(stats.rounds>UINT64_MAX-p->carry.rounds || stats.drafted>UINT64_MAX-p->carry.drafted || stats.accepted>UINT64_MAX-p->carry.accepted ||
+           stats.prefill_ns>UINT64_MAX-p->carry.prefill_ns || stats.decode_ns>UINT64_MAX-p->carry.decode_ns)
+            return fail(e,"Original continued statistics exceed bounded counters");
+        stats.rounds+=p->carry.rounds;stats.drafted+=p->carry.drafted;stats.accepted+=p->carry.accepted;
         stats.prefill_ns+=p->carry.prefill_ns;stats.decode_ns+=p->carry.decode_ns;stats.cached=p->carry.cached;
         if(p->carry.min_rows && (!stats.min_rows || p->carry.min_rows<stats.min_rows))stats.min_rows=p->carry.min_rows;}
     *out=(lie_stream_status){p->options.prompt_rows,p->options.count,p->options.depth,p->options.vocabulary,p->options.draft,p->options.stop_eos,
         p->out_n,p->context_n,p->committed_n,p->proposal_n,p->owed_n-p->owed_at,p->started,p->done,p->error,stats};return LIE_OK;
 }
+lie_status lie_stream_prefill(lie_stream *p,double spent,uint32_t cached,lie_error *e) {
+    TRY(owner(p,e));
+    if(p->started || p->done || !isfinite(spent) || spent<0 || cached>=p->options.prompt_rows ||
+       (p->prefill_accounted && cached!=p->own.cached))return fail(e,"Invalid original prompt timing/cache accounting");
+    double total=p->prefill_s+spent,ns=total*1e9;
+    if(!isfinite(ns) || ns>=0x1p64)return fail(e,"Original prompt timing exceeds bounded nanoseconds");
+    p->prefill_s=total;p->own.prefill_ns=(uint64_t)ns;p->own.cached=cached;p->prefill_accounted=1;return LIE_OK;
+}
+/* For bounded ns durations, numerator fits U64 and its rounded decimal
+ * integer fits binary64 exactly. Multiplying the significand by 625 and
+ * shifting by 2^4 computes x*10000 as an exact rational. A floating multiply
+ * could manufacture a half tie which CPython round(x,4) never saw. */
+static double decimal4(double value) {
+    uint64_t bits;memcpy(&bits,&value,8);
+    uint32_t exponent=(uint32_t)(bits>>52)&2047u;
+    if(!exponent)return 0;
+    uint64_t numerator=((bits&UINT64_C(0xfffffffffffff))|UINT64_C(0x10000000000000))*625u;
+    uint32_t shift=1071u-exponent;
+    if(shift>63)return 0;
+    uint64_t q=numerator>>shift,rest=numerator&((UINT64_C(1)<<shift)-1),half=UINT64_C(1)<<(shift-1);
+    if(rest>half || (rest==half && (q&1)))++q;
+    return (double)q/10000.;
+}
+lie_status lie_stream_stats_original(lie_stream *p,lie_stream_original_stats *out,lie_error *e) {
+    TRY(owner(p,e));if(!external(p,out,sizeof(*out),_Alignof(lie_stream_original_stats)))return fail(e,"Invalid original rounded statistics result");
+    lie_stream_status raw;TRY(lie_stream_snapshot(p,&raw,e));
+    double decode=p->finished_ns>p->started_ns?(double)p->finished_ns/1e9-(double)p->started_ns/1e9:0;
+    lie_stream_original_stats own={decimal4(p->prefill_s),decimal4(decode),raw.stats.rounds,raw.stats.drafted,raw.stats.accepted,
+        p->options.draft,raw.stats.cached,raw.stats.min_rows};
+    if(p->has_carry){own.prefill_s=decimal4(p->original_carry.prefill_s+own.prefill_s);own.decode_s=decimal4(p->original_carry.decode_s+own.decode_s);}
+    *out=own;return LIE_OK;
+}
 lie_status lie_stream_fail(lie_stream *p,lie_error *e) {TRY(owner(p,e));p->error=p->done=1;return LIE_OK;}
 lie_status lie_stream_continued(lie_stream *p,size_t budget,lie_stream **out,lie_error *e) {
     TRY(owner(p,e));if(!external(p,out,sizeof(*out),_Alignof(lie_stream *)) || *out || (uint64_t)p->out_n+p->owed_n-p->owed_at>p->options.count)return fail(e,"Invalid original replay admission");
-    lie_stream_status status;TRY(lie_stream_snapshot(p,&status,e));lie_stream_options o=p->options;o.metadata_budget_bytes=budget;
-    TRY(lie_stream_create(&o,out,e));lie_stream *q=*out;q->carry=status.stats;q->has_carry=1;
+    lie_stream_status status;TRY(lie_stream_snapshot(p,&status,e));lie_stream_original_stats original;TRY(lie_stream_stats_original(p,&original,e));
+    lie_stream_options o=p->options;o.metadata_budget_bytes=budget;
+    TRY(lie_stream_create(&o,out,e));lie_stream *q=*out;q->carry=status.stats;q->original_carry=original;q->has_carry=1;
     q->owed_n=p->out_n+(p->owed_n-p->owed_at);memcpy(q->owed,p->out,(size_t)p->out_n*4);
     if(p->owed_n>p->owed_at)memcpy(q->owed+p->out_n,p->owed+p->owed_at,(size_t)(p->owed_n-p->owed_at)*4);
     return LIE_OK;

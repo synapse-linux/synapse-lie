@@ -90,7 +90,7 @@ lie_status lie_cuda_qwen_prompts_begin(lie_cuda_qwen_collective *p,const lie_cud
         if(r->slot!=slot || state.started || state.done || state.outputs || state.vocabulary!=p->c->vocab || state.depth!=p->options.depth ||
            state.prompt_rows!=p->prompt_rows[slot] || state.count>p->output_limits[slot] || r->copy_count)
             return fail(e,"Prompt stream metadata differs from its retired State");
-        if(state.draft && state.count>1 && p->options.depth && (!p->initial_packet || !p->initial_sample ||
+        if(state.draft && state.count>1 && p->options.depth && p->sizes.slots.state.has_mtp && (!p->initial_packet || !p->initial_sample ||
            !p->absorb_complete || !p->prompt_lasts[slot].data))return fail(e,"Original initial draft producer is not admitted");
         for(uint32_t k=0;k<i;++k)if(r->stream==requests[k].request.stream)return fail(e,"Prompt streams must be distinct");
         ++i;
@@ -139,7 +139,7 @@ static lie_status prompt_take(lie_cuda_qwen_collective *p,uint64_t now,lie_error
     TRY(lie_stream_snapshot(r->stream,&state,e));
     if(state.done)p->request_status.done_mask|=1u<<r->slot;
     if(state.error)p->request_status.error_mask|=1u<<r->slot;
-    if(state.draft && !state.done && state.count>1 && p->options.depth) {
+    if(state.draft && !state.done && state.count>1 && p->options.depth && p->sizes.slots.state.has_mtp) {
         TRY(lie_cuda_qwen_collective_initial_draft_begin(p,r->slot,first,state.count,p->request_confidence,e));
         ++p->request_status.draft_streams;p->request_status.phase=LIE_QREQUEST_PROMPT_DRAFT;return LIE_OK;
     }

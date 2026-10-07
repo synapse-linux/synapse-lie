@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original startup, sampling configuration and statistics — source WIP, 2026-10-07
+
+Adds a shared nonblocking C17 MultiDecoder.warm controller over the actual
+collective owners: zero IDs, absent sampling, original full/partial prefill,
+kept-point cut, serial prompt joining/initial drafting and at most one live
+round, followed by forgetting and FIRST256 reset. MTP warms even for a following
+AR workload; count clipping/EOS can skip decode. Temporary sampling configuration
+restores coherent original per-Stream profiles. Reconfiguration re-admits only
+private producers, preserving model/State/buffers/cache room/queue/completion.
+Partial resource failures remain poisoned and attached for checked close.
+
+Original Stream.stats now rounds binary64 durations to four decimal places,
+rounds before continued() carry, and preserves original counter/cache/min_rows
+rules. Prompt durations are caller-supplied, including original spent/piece
+accounting. The bench records warmup metadata separately, reports original_stats
+and moves decode timing before serial prompt joining as in MultiDecoder.round.
+No compile/test/sanitizer/SDK/model/GPU/performance run occurs in this block;
+source work precedes the owner's grouped checks. Pressure-State operands,
+concrete optional providers/configurations and coherent acceptance remain open.
+[Detailed scope and receipt](CUDA-ORIGINAL-WARM.md).
+
 ## Original text prefix/cut/State resume — source WIP, 2026-10-07
 
 The shared C17 collective now owns eight remembered prefixes, original

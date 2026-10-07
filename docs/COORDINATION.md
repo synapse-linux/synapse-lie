@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Original startup/configuration/statistics source WIP — 2026-10-07
+
+feature/dgx-spark advances local C17 functional source before grouped checks,
+per owner instruction. No build/test/SDK/GPU/model/hash/conversion/fetch,
+reference restart, dependency installation, tuning or remote action occurs.
+No own .157/.158/.161/TB process/build/client/handle/lease/window/waiter/
+reservation exists or is proposed. Root's r45 build and its new qualification
+proposal remain peer-owned; current own-state replies confer no grant,
+reservation or admission. Fresh global admission/ownership/lease still precede
+later own GPU work. [Source and receipt](CUDA-ORIGINAL-WARM.md).
+
 ## Text prefix/cut/State source WIP — 2026-10-07
 
 feature/dgx-spark continues functional C17 source before grouped verification,

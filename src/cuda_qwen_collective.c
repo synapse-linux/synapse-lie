@@ -54,6 +54,7 @@ lie_status lie_qcol_owner(lie_cuda_qwen_collective *p,uint32_t failed,lie_error 
     if(!pthread_equal(p->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Original collective belongs to another thread");
     int d;TRY(result(cudaGetDevice(&d),e));if(d!=p->device)return fail(e,LIE_WRONG_OWNER,"Original collective belongs to another device");
     if(!failed && p->phase==LIE_QCOL_FAILED)return fail(e,LIE_BACKEND_FAILED,"Original collective is poisoned");
+    if(!failed && p->warm_active && !p->warm_call)return fail(e,LIE_INVALID,"Original warmup exclusively owns inference progress");
     return LIE_OK;
 }
 lie_status lie_qcol_allocate(lie_cuda_qwen_collective *p,uint64_t n,lie_cuda_span *s,lie_error *e) {
@@ -418,6 +419,17 @@ lie_status lie_cuda_qwen_collective_reset(lie_cuda_qwen_collective *p,uint32_t s
     p->prompt_rows[slot]=p->output_limits[slot]=0;p->ended_mask&=~(1u<<slot);
     p->phase=LIE_QCOL_IDLE;return LIE_OK;
 }
+lie_status lie_cuda_qwen_collective_forget(lie_cuda_qwen_collective *p,uint32_t slot,lie_error *e) {
+    TRY(lie_qcol_owner(p,0,e));
+    if(p->phase!=LIE_QCOL_IDLE || lie_qcol_request_active(p) || slot>=p->options.slots)return fail(e,LIE_INVALID,"Original State cannot be forgotten while active");
+    p->phase=LIE_QCOL_FAILED;TRY(lie_qcol_prefix_forget(p,slot,e));
+    /* warm/drop always shrink, even if this State was already returned free. */
+    lie_cache_slot_status s;TRY(lie_cache_policy_slot(p->policy,slot,&s,e));s.phase=LIE_CACHE_SLOT_RETIRED;
+    TRY(lie_cache_policy_set_slot(p->policy,slot,&s,e));TRY(lie_cache_policy_finish(p->policy,slot,e));
+    TRY(lie_qcol_prefix_check(p,e));TRY(lie_qcol_prefix_release_request(p,slot,e));
+    p->prompt_rows[slot]=p->output_limits[slot]=0;p->ended_mask&=~(1u<<slot);
+    p->phase=LIE_QCOL_IDLE;return LIE_OK;
+}
 lie_status lie_cuda_qwen_collective_close(lie_cuda_qwen_collective **out,lie_error *e) {
     if(!out)return LIE_INVALID;
     lie_cuda_qwen_collective *p=*out;if(!p)return LIE_OK;TRY(lie_qcol_owner(p,1,e));
@@ -425,6 +437,7 @@ lie_status lie_cuda_qwen_collective_close(lie_cuda_qwen_collective **out,lie_err
     if(p->stream && !p->drained) {TRY(result(cudaStreamSynchronize(p->stream),e));p->drained=1;}
     TRY(lie_qcol_prefix_close(p,e));
     TRY(lie_qcol_requests_release(p,e));
+    TRY(lie_qcol_warm_close(p,e));
     for(unsigned r=0;r<2;++r) {lie_qcol_batch *b=p->batch+r;if(b->io_active) {TRY(lie_qwen_ple_pipeline_cancel(p->pipeline,b->io,e));lie_qwen_ple_pipeline_result v;TRY(lie_qwen_ple_pipeline_observe(p->pipeline,b->io,&v,e));
         if(!v.ready)return fail(e,LIE_INVALID,"Collective is waiting for PLE retirement");
         TRY(lie_qwen_ple_pipeline_release(p->pipeline,b->io,e));b->io_active=0;}}

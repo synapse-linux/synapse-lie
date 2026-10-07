@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Current functional source also selects original MultiDecoder.warm in the shared
+C17 core, with exclusive startup, synthetic greedy/MTP prefill/cut/join/one-round
+and drop/shrink/free. Per-Stream sampling reconfiguration retains model State,
+buffers, queue/completion and cache policy. Original rounded Stream statistics
+and continued() carry are exposed beside raw timings; the device bench reports
+warmup separately and times decode before prompt joining. This source remains
+uncompiled/untested pending the remaining functional blocks and grouped checks.
+[Current source, contracts and remaining gates](docs/CUDA-ORIGINAL-WARM.md).
+
 Current unqualified source also selects original text prefix admission,
 interior prefill cuts, owned snapshots, cache-prefix copies and asynchronous
 State restore in the shared C17 core and device collective bench. Numerical

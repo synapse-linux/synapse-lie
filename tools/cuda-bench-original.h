@@ -42,12 +42,26 @@ static lie_status original_drive(lie_cuda_qwen_collective *p,lie_original_bench 
         }
     }
 }
+static lie_status original_warm_drive(lie_cuda_qwen_collective *p,lie_wake *notice,uint64_t deadline,lie_error *e) {
+    for(;;) {
+        if(interrupted || now_ns()>deadline){if(e)snprintf(e->message,sizeof(e->message),"Original warm deadline or interruption");return LIE_CANCELLED;}
+        uint32_t done;lie_status r=lie_cuda_qwen_warm_step(p,now_ns(),&done,e);if(r!=LIE_OK || done)return r;
+        lie_cuda_qwen_warm_status s;r=lie_cuda_qwen_warm_snapshot(p,&s,e);if(r!=LIE_OK)return r;
+        if(s.collective_phase==LIE_QCOL_IO || s.collective_phase==LIE_QCOL_DEVICE || s.collective_phase==LIE_QCOL_COMMIT ||
+           s.collective_phase==LIE_QCOL_SAMPLING || s.collective_phase==LIE_QCOL_DRAFT_DEVICE) {
+            struct pollfd fds[2]={{lie_wake_fd(notice,LIE_WAKE_NOTICE),POLLIN,0},{lie_cuda_qwen_collective_fd(p),POLLIN,0}};
+            if(wait_for(fds,2,10)<0)return LIE_BACKEND_FAILED;
+            lie_wake_events events;r=lie_wake_drain(notice,&events,e);if(r!=LIE_OK)return r;
+        }
+    }
+}
 static int run_collective_trial(const struct bench_options *o,const struct bench_plan *plan,
     lie_cuda_qwen_weights *weights,lie_io *io,lie_qwen_ple_pipeline *pipeline,lie_wake *notice,
     const int32_t *ids,uint32_t n,FILE *out,uint64_t load_ns,lie_cuda_memory *memory,const lie_memory_live_options *live_options,lie_cuda_qwen_collective **owner) {
     if(o->host_sampling)return run_collective_host_trial(o,plan,weights,io,pipeline,notice,ids,n,out,load_ns,memory,live_options,owner);
     const lie_qwen_mlx_config *c=lie_qwen_model_weights_config(lie_cuda_qwen_weights_catalogue(weights));
-    lie_error error={0};lie_status r;int status=0;uint64_t setup=now_ns(),end=0,setup_ns=0;
+    lie_error error={0};lie_status r;int status=0;uint64_t setup=now_ns(),end=0,setup_ns=0,warmup_ns=0;
+    uint32_t warmup_performed=0;lie_cuda_qwen_warm_status warmup={0};
     lie_cuda_qwen_collective_status initial={0},snapshot={0};lie_cuda_qwen_collective_admission_status admission={0},initial_admission={0};
     lie_cuda_sampling_streams_sizes sampling={0};uint64_t peak_held=0;uint32_t peak_capacity=0,memory_ends=0;
     lie_original_bench *b=calloc(1,sizeof(*b));if(!b)return 3;b->options=o;
@@ -58,11 +72,21 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
         lie_cuda_qwen_collective_options options=plan->collective;
         options.device_budget_bytes=options.pinned_budget_bytes=options.metadata_budget_bytes=o->budget;
         ORIGINAL(lie_cuda_qwen_collective_create_with_memory(weights,memory,io,pipeline,&options,live_options,owner,&error),"original collective creation");
-        lie_draft_sampling profiles[16];for(uint32_t i=0;i<options.slots;++i)profiles[i]=(lie_draft_sampling){o->sampling,0,1};
+        /* Original MultiDecoder.warm uses Stream(synthetic,2)'s absent/greedy
+         * sampling and MTP, independently of the following request's AR flag. */
+        lie_draft_sampling profiles[16]={0};
         ORIGINAL(lie_cuda_qwen_collective_sample_prepare(*owner,profiles,options.slots,&error),"original main sampling admission");
-        if(o->draft){ORIGINAL(lie_cuda_qwen_collective_draft_prepare(*owner,profiles,options.slots,&error),"original grouped MTP admission");
+        if(c->mtp_layers && options.depth){ORIGINAL(lie_cuda_qwen_collective_draft_prepare(*owner,profiles,options.slots,&error),"original grouped MTP admission");
             ORIGINAL(lie_cuda_qwen_collective_initial_draft_prepare(*owner,&error),"original initial MTP admission");}
+        ORIGINAL(lie_cuda_qwen_collective_prompt_share(*owner,o->decode_share,&error),"original startup prompt share");
+        const lie_cuda_qwen_warm_options warm_options={1,sizeof(warm_options),1,o->confidence};uint64_t started=now_ns();
+        ORIGINAL(lie_cuda_qwen_warm_begin(*owner,&warm_options,started,&error),"original synthetic warm admission");
+        ORIGINAL(original_warm_drive(*owner,notice,started+(uint64_t)o->timeout*1000000000,&error),"original warm prefill cut MTP round and reset");
+        warmup_ns=now_ns()-started;warmup_performed=1;
     }
+    ORIGINAL(lie_cuda_qwen_warm_snapshot(*owner,&warmup,&error),"original startup warm status");
+    lie_draft_sampling profiles[16];for(uint32_t i=0;i<plan->collective.slots;++i)profiles[i]=(lie_draft_sampling){o->sampling,0,1};
+    ORIGINAL(lie_cuda_qwen_collective_sampling_configure(*owner,profiles,plan->collective.slots,&error),"original request sampling configuration");
     ORIGINAL(lie_cuda_qwen_collective_prompt_share(*owner,o->decode_share,&error),"original prompt share");
     ORIGINAL(lie_cuda_qwen_collective_sample_resources(*owner,&sampling,&error),"original sampler resources");
     ORIGINAL(lie_cuda_qwen_collective_snapshot(*owner,&initial,&error),"initial original counters");
@@ -72,12 +96,14 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
     for(uint32_t finished=0;finished<o->users;) {
         if(interrupted || now_ns()>b->deadline){status=interrupted?130:124;goto done;}
         for(uint32_t i=0;i<o->users;++i)if(!b->done[i] && !b->admitted[i]) {
+            uint64_t admission_start=now_ns();
             lie_cuda_qwen_text_request text={1,sizeof(text),n,o->outputs,o->draft,0,ids,NULL};
             uint32_t accepted;ORIGINAL(lie_cuda_qwen_collective_admit_text(*owner,&text,b->slot+i,b->limits+i,b->cached+i,&accepted,&error),"original text and prefix admission");
             if(!accepted)break;b->admitted[i]=1;b->user_for_slot[b->slot[i]]=i;b->emit[i]=(lie_original_emit){b,i};
             ORIGINAL(original_drive(*owner,b,notice,0,LIE_QCOL_IDLE,&error),"original prefix restore retirement");b->prompt[i]=b->cached[i];
             lie_stream_options stream={1,sizeof(stream),n,b->limits[i],plan->collective.depth,c->vocab,o->draft,!o->ignore_eos,ids,original_emit,b->emit+i,SIZE_MAX};
             ORIGINAL(lie_stream_create(&stream,b->requests+i,&error),"original Stream admission");
+            ORIGINAL(lie_stream_prefill(b->requests[i],(double)now_ns()/1e9-(double)admission_start/1e9,b->cached[i],&error),"original admission timing and cached tokens");
         }
         ORIGINAL(lie_cuda_qwen_collective_make_room(*owner,&error),"original round room");
         ORIGINAL(lie_cuda_qwen_collective_admission_snapshot(*owner,&admission,&error),"original admission progress");
@@ -128,13 +154,21 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
             ORIGINAL(lie_cuda_qwen_collective_accept(*owner,&error),"original prompt-only commit");
             ORIGINAL(original_drive(*owner,b,notice,0,LIE_QCOL_IDLE,&error),"original prompt commit retirement");
         }
+        uint64_t completed=now_ns();
+        if(live_n)ORIGINAL(lie_cuda_qwen_collective_prompt_timed(*owner,completed-round_start,&error),"original decode pass timing");
+        if(pn) {
+            double spent=((double)completed/1e9-(double)round_start/1e9)/pn;
+            for(uint32_t j=0;j<wn;++j)if(windows[j].prefill) {
+                uint32_t i=b->user_for_slot[windows[j].slot];
+                ORIGINAL(lie_stream_prefill(b->requests[i],spent,b->cached[i],&error),"original shared prompt pass timing");
+            }
+        }
         if(jn) {
             ORIGINAL(lie_cuda_qwen_prompts_begin(*owner,joins,jn,o->confidence,&error),"original serial prompt joining");
             ORIGINAL(original_drive(*owner,b,notice,1,LIE_QCOL_IDLE,&error),"original first take and initial drafting");
         }
         if(b->emission_failed){status=3;goto done;}
         ORIGINAL(lie_cuda_qwen_collective_snapshot(*owner,&snapshot,&error),"original completed round");
-        if(live_n)ORIGINAL(lie_cuda_qwen_collective_prompt_timed(*owner,now_ns()-round_start,&error),"original decode pass timing");
         for(uint32_t i=0;i<o->users;++i)if(b->admitted[i] && !b->done[i]) {
             b->positions[i]=snapshot.positions[b->slot[i]];
             lie_stream_status stream;ORIGINAL(lie_stream_snapshot(b->requests[i],&stream,&error),"original Stream progress");
@@ -164,11 +198,13 @@ done:
         }
     }
     if(!o->resident){fputs("{\"event\":\"input\",\"ids\":[",out);for(uint32_t i=0;i<n;++i)fprintf(out,"%s%d",i?",":"",ids[i]);fputs("]}\n",out);}
-    fprintf(out,"{\"event\":\"run\",\"status\":%d,\"mode\":\"%s\",\"gdn_flow\":\"collective\",\"request_flow\":\"original-shared-stream\",\"sampling_backend\":\"device\",\"sampling_rule\":\"original-streams\",\"sampling_position\":\"absolute-state-position\",\"prefill_schedule\":\"original-priority\",\"prefetch_schedule\":\"original-selected-prompt\",\"prefill_logits\":\"last\",\"seed\":%"PRIu64",\"temperature\":%.17g,\"top_k\":%u,\"top_p\":%.17g,\"mtp_confidence\":%.17g,\"ignore_eos\":%s,\"setup_ns\":%"PRIu64",\"generation_ns\":%"PRIu64",\"collective_rounds\":%"PRIu64",\"mixed_layers\":%"PRIu64",\"moe_launches\":%"PRIu64",\"sampling_device_bytes\":%"PRIu64",\"sampling_pinned_bytes\":%"PRIu64",\"sampling_metadata_bytes\":%"PRIu64",\"load_ns\":%"PRIu64",\"decode_share\":%.17g,\"admission\":{\"policy\":\"original-cache-policy\",\"room_bytes\":%"PRIu64",\"reserve_bytes\":%"PRIu64",\"held_bytes\":%"PRIu64",\"peak_held_bytes\":%"PRIu64",\"free_slots\":%u,\"peak_capacity\":%u,\"waits\":%"PRIu64",\"ends\":%"PRIu64"}}\n",status,o->draft?"mtp":"ar",o->sampling.seed,o->sampling.temperature,o->sampling.top_k,o->sampling.top_p,o->confidence,o->ignore_eos?"true":"false",setup_ns,b->start?end-b->start:0,snapshot.rounds-initial.rounds,snapshot.mixed_layers-initial.mixed_layers,snapshot.moe_launches-initial.moe_launches,sampling.device_bytes,sampling.pinned_bytes,sampling.metadata_bytes,load_ns,o->decode_share,admission.policy.gate.room_bytes,admission.policy.gate.reserve_bytes,admission.policy.gate.held_bytes,peak_held,admission.policy.free_slots,peak_capacity,admission.policy.gate.waits-initial_admission.policy.gate.waits,admission.policy.gate.ends-initial_admission.policy.gate.ends);
+    fprintf(out,"{\"event\":\"run\",\"status\":%d,\"mode\":\"%s\",\"gdn_flow\":\"collective\",\"request_flow\":\"original-shared-stream\",\"sampling_backend\":\"device\",\"sampling_rule\":\"original-streams\",\"sampling_position\":\"absolute-state-position\",\"prefill_schedule\":\"original-priority\",\"prefetch_schedule\":\"original-selected-prompt\",\"prefill_logits\":\"last\",\"seed\":%"PRIu64",\"temperature\":%.17g,\"top_k\":%u,\"top_p\":%.17g,\"mtp_confidence\":%.17g,\"ignore_eos\":%s,\"setup_ns\":%"PRIu64",\"generation_ns\":%"PRIu64",\"collective_rounds\":%"PRIu64",\"mixed_layers\":%"PRIu64",\"moe_launches\":%"PRIu64",\"sampling_device_bytes\":%"PRIu64",\"sampling_pinned_bytes\":%"PRIu64",\"sampling_metadata_bytes\":%"PRIu64",\"warmup_flow\":\"original-multidecoder\",\"warmup_performed\":%s,\"warmup_ns\":%"PRIu64",\"warmup_prompt_rows\":%u,\"warmup_prefill_passes\":%u,\"warmup_interior_cuts\":%u,\"warmup_decode_rounds\":%u,\"warmup_outputs\":%u,\"load_ns\":%"PRIu64",\"decode_share\":%.17g,\"admission\":{\"policy\":\"original-cache-policy\",\"room_bytes\":%"PRIu64",\"reserve_bytes\":%"PRIu64",\"held_bytes\":%"PRIu64",\"peak_held_bytes\":%"PRIu64",\"free_slots\":%u,\"peak_capacity\":%u,\"waits\":%"PRIu64",\"ends\":%"PRIu64"}}\n",status,o->draft?"mtp":"ar",o->sampling.seed,o->sampling.temperature,o->sampling.top_k,o->sampling.top_p,o->confidence,o->ignore_eos?"true":"false",setup_ns,b->start?end-b->start:0,snapshot.rounds-initial.rounds,snapshot.mixed_layers-initial.mixed_layers,snapshot.moe_launches-initial.moe_launches,sampling.device_bytes,sampling.pinned_bytes,sampling.metadata_bytes,warmup_performed?"true":"false",warmup_ns,warmup.prompt_rows,warmup.prefill_passes,warmup.interior_cuts,warmup.decode_rounds,warmup.outputs,load_ns,o->decode_share,admission.policy.gate.room_bytes,admission.policy.gate.reserve_bytes,admission.policy.gate.held_bytes,peak_held,admission.policy.free_slots,peak_capacity,admission.policy.gate.waits-initial_admission.policy.gate.waits,admission.policy.gate.ends-initial_admission.policy.gate.ends);
     for(uint32_t i=0;i<o->users;++i) {
-        lie_stream_status stream={0};if(b->requests[i]){r=lie_stream_snapshot(b->requests[i],&stream,&error);if(r!=LIE_OK)return 4;}
+        lie_stream_status stream={0};lie_stream_original_stats stats={0};
+        if(b->requests[i]){r=lie_stream_snapshot(b->requests[i],&stream,&error);if(r!=LIE_OK)return 4;
+            r=lie_stream_stats_original(b->requests[i],&stats,&error);if(r!=LIE_OK)return 4;}
         uint64_t first=b->counts[i]?b->times[(size_t)i*o->outputs]:0,last=b->counts[i]?b->times[(size_t)i*o->outputs+b->counts[i]-1]:0;
-        fprintf(out,"{\"event\":\"request\",\"request\":%u,\"prompt_tokens\":%u,\"cached_tokens\":%u,\"outputs\":%u,\"position\":%u,\"finish\":%u,\"outcome\":%u,\"decode_windows\":%"PRIu64",\"drafted\":%"PRIu64",\"accepted\":%"PRIu64",\"timing_scope\":\"shared-round-wall\",\"prefill_window_ns\":%"PRIu64",\"decode_window_ns\":%"PRIu64",\"prefill_to_sample_ns\":%"PRIu64",\"ttft_ns\":%"PRIu64",\"last_output_ns\":%"PRIu64",\"end_ns\":%"PRIu64",\"ids\":[",i,n,b->cached[i],b->counts[i],b->positions[i],b->finish[i],b->request_failed[i] || (status && !b->done[i])?1:0,stream.stats.rounds,stream.stats.drafted,stream.stats.accepted,b->pp_ns[i],b->tg_ns[i],b->prefill_ns[i],first,last,b->end_ns[i]);
+        fprintf(out,"{\"event\":\"request\",\"request\":%u,\"prompt_tokens\":%u,\"cached_tokens\":%u,\"outputs\":%u,\"position\":%u,\"finish\":%u,\"outcome\":%u,\"decode_windows\":%"PRIu64",\"drafted\":%"PRIu64",\"accepted\":%"PRIu64",\"original_stats\":{\"prefill_s\":%.4f,\"decode_s\":%.4f,\"rounds\":%"PRIu64",\"drafts\":%s,\"cached\":%u,\"min_rows\":%u,\"drafted\":%"PRIu64",\"accepted\":%"PRIu64"},\"timing_scope\":\"shared-round-wall\",\"prefill_window_ns\":%"PRIu64",\"decode_window_ns\":%"PRIu64",\"prefill_to_sample_ns\":%"PRIu64",\"ttft_ns\":%"PRIu64",\"last_output_ns\":%"PRIu64",\"end_ns\":%"PRIu64",\"ids\":[",i,n,b->cached[i],b->counts[i],b->positions[i],b->finish[i],b->request_failed[i] || (status && !b->done[i])?1:0,stream.stats.rounds,stream.stats.drafted,stream.stats.accepted,stats.prefill_s,stats.decode_s,stats.rounds,stats.drafts?"true":"false",stats.cached,stats.min_rows,stats.drafted,stats.accepted,b->pp_ns[i],b->tg_ns[i],b->prefill_ns[i],first,last,b->end_ns[i]);
         for(uint32_t j=0;j<b->counts[i];++j)fprintf(out,"%s%d",j?",":"",b->outputs[(size_t)i*o->outputs+j]);
         fputs("],\"token_ns\":[",out);for(uint32_t j=0;j<b->counts[i];++j)fprintf(out,"%s%"PRIu64,j?",":"",b->times[(size_t)i*o->outputs+j]);fputs("]}\n",out);
         if(b->requests[i]){r=lie_stream_close(b->requests+i,&error);if(r!=LIE_OK)return 4;}

@@ -51,6 +51,7 @@ typedef struct {
     const int32_t *tokens;
     lie_cuda_span streams;
 } lie_qcol_mtp_window;
+typedef struct lie_qcol_warm lie_qcol_warm;
 struct lie_cuda_qwen_collective {
     pthread_t owner;int device;
     lie_cuda_qwen_collective_phase phase;
@@ -81,6 +82,8 @@ struct lie_cuda_qwen_collective {
     lie_cuda_completion *completion;
     lie_cuda_completion_ticket completion_ticket;
     lie_cuda_sampling_streams *sampler;
+    lie_draft_sampling main_sampling[LIE_QCOL_SLOTS];
+    lie_qcol_warm *warm;uint32_t warm_active,warm_call;
     lie_cuda_sampling_streams_ticket sampling_ticket;
     uint64_t *sampling_positions;
     int32_t *sampling_tokens;
@@ -189,6 +192,8 @@ lie_status lie_qcol_checkpoints_prepare(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_checkpoints_boundary(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_checkpoints_remember(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_prefix_close(lie_cuda_qwen_collective *,lie_error *);
+lie_status lie_qcol_prefix_forget(lie_cuda_qwen_collective *,uint32_t,lie_error *);
+lie_status lie_qcol_warm_close(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_resume_step(lie_cuda_qwen_collective *,lie_error *);
 /* Explicit borrowed window/keep descriptors, retained by their snapshot or
  * State owner through completion. Uses the same original shift kernel. */

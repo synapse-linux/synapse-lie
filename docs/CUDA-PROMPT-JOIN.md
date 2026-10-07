@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Serial prompt joining and initial MTP — unqualified source
 
+Later unqualified functional source connects shared original startup/warmup,
+per-Stream sampling reconfiguration and rounded statistics. The remaining-work
+lists below retain this checkpoint's scope; they do not qualify the later links.
+[Current advancement](CUDA-ORIGINAL-WARM.md).
+
 Subsequent source work connects original interior cut and remembered text
 prefix/snapshot/restore/cache-copy/resume ownership, still unqualified.
 [Updated implemented and remaining boundary](CUDA-PREFIX-STATE.md). The

@@ -20,6 +20,11 @@ typedef struct {
     uint32_t min_rows,cached;
 } lie_stream_stats;
 typedef struct {
+    double prefill_s,decode_s;
+    uint64_t rounds,drafted,accepted;
+    uint32_t drafts,cached,min_rows;
+} lie_stream_original_stats;
+typedef struct {
     uint32_t prompt_rows,count,depth,vocabulary,draft,stop_eos;
     uint32_t outputs,context_rows,committed,proposals,owed,started,done,error;
     lie_stream_stats stats;
@@ -46,6 +51,18 @@ lie_status lie_stream_outputs(lie_stream *,const int32_t **,uint32_t *,lie_error
 lie_status lie_stream_context(lie_stream *,const int32_t **,uint32_t *,lie_error *);
 lie_status lie_stream_committed(lie_stream *,const int32_t **,uint32_t *,lie_error *);
 lie_status lie_stream_snapshot(lie_stream *,lie_stream_status *,lie_error *);
+/* Original admission/_joined accounting, before Stream.start. Caller supplies
+ * one admission duration, then each pass's shared wall seconds / piece count.
+ * Keeps their original ordered double additions; cached is immutable after
+ * the first account. Raw snapshot projects their sum to whole nanoseconds.
+ * No implicit clock, model/HTTP types or allocation. */
+lie_status lie_stream_prefill(lie_stream *,double spent_s,uint32_t cached,lie_error *);
+/* Original Stream.stats(): round own durations to four decimal places first,
+ * then add an already rounded continued() carry and round again; counters
+ * add, cached comes from carry, and min_rows ignores zero. Ties to even uses
+ * the actual binary64 value, without a locale/decimal string or scaled-double
+ * tie approximation. Raw nanosecond snapshot remains separately available. */
+lie_status lie_stream_stats_original(lie_stream *,lie_stream_original_stats *,lie_error *);
 /* Grammar failure after accepted commit: no take/emit; original round marks
  * done without setting its normal take completion timestamp. */
 lie_status lie_stream_fail(lie_stream *,lie_error *);

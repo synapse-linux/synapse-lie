@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original text prefix State — functional source WIP
 
+Later unqualified functional source connects shared original startup/warmup,
+per-Stream sampling reconfiguration and rounded statistics. The remaining-work
+lists below retain this checkpoint's scope; they do not qualify the later links.
+[Current advancement](CUDA-ORIGINAL-WARM.md).
+
 This source follows checkpoint9222e4d5 on feature/dgx-spark. The owner requests
 completion of functional blocks before grouped verification. This block has
 **not been compiled, tested, sanitized or executed with CUDA/model weights**.

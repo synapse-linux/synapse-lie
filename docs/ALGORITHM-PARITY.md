@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Current functional source also selects original MultiDecoder.warm in the shared
+C17 core, with exclusive startup, synthetic greedy/MTP prefill/cut/join/one-round
+and drop/shrink/free. Per-Stream sampling reconfiguration retains model State,
+buffers, queue/completion and cache policy. Original rounded Stream statistics
+and continued() carry are exposed beside raw timings; the device bench reports
+warmup separately and times decode before prompt joining. This source remains
+uncompiled/untested pending the remaining functional blocks and grouped checks.
+[Current source, contracts and remaining gates](CUDA-ORIGINAL-WARM.md).
+
 Original text prefix admission, complete-front/interior GDN cut, owned
 snapshot/restore/copy-prefix and saved-tail resume now select actual shared
 C17 State/buffers and the device bench. This advances1:1 functional source

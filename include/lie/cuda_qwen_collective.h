@@ -230,6 +230,17 @@ typedef struct {uint32_t slot,role,row;int32_t token;uint64_t position;} lie_cud
  * No numerical payload is executed. Sampling reconfiguration is separate. */
 lie_status lie_cuda_qwen_collective_sample_prepare(lie_cuda_qwen_collective *,const lie_draft_sampling *,uint32_t,lie_error *);
 lie_status lie_cuda_qwen_collective_sample_resources(lie_cuda_qwen_collective *,lie_cuda_sampling_streams_sizes *,lie_error *);
+/* Between retired rounds. Copies per-physical-slot profiles; changing a
+ * FILLING/LIVE slot's profile is refused so active Stream sampling remains
+ * immutable. Unchanged profiles are a no-op. Changed profiles re-admit only
+ * private main/initial/grouped/mapped sampling producers, with exact reachable
+ * SDK shapes/budgets; weights, State, buffers, pending rows, queue/completion
+ * and the original cache gate are retained. No numerical forward/readback.
+ * Previous sample/verification/draft result loans expire. Partial resource
+ * replacement poisons a closable owner; it never publishes mixed profiles.
+ * Configuration admission occurs outside numerical inference. The retained
+ * producers create no stream/event/worker. */
+lie_status lie_cuda_qwen_collective_sampling_configure(lie_cuda_qwen_collective *,const lie_draft_sampling *,uint32_t,lie_error *);
 /* READY -> SAMPLING -> SAMPLED: original decode sample_streams over real
  * collective BF16 logits, original stream order and absolute positions.
  * Continue step/fd observation; no new worker/event or hot allocation. Picks
@@ -277,6 +288,12 @@ lie_status lie_cuda_qwen_collective_verify_sampled(lie_cuda_qwen_collective *,co
  * are verified but are not yet delivered by a request/output controller. */
 lie_status lie_cuda_qwen_collective_verified_get(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_verified **,uint32_t *,lie_error *);
 lie_status lie_cuda_qwen_collective_reset(lie_cuda_qwen_collective *,uint32_t slot,lie_error *);
+/* IDLE request retirement plus original drop_kept/shrink: discard all prefix
+ * entries of this State, reset accepted/draft/window metadata, shrink to FIRST
+ * and return the State to the original free stack. Shared by warm/drop clients.
+ * Failure retains closable ownership; reset's ordinary kept-State finish
+ * behavior remains unchanged. */
+lie_status lie_cuda_qwen_collective_forget(lie_cuda_qwen_collective *,uint32_t,lie_error *);
 /* Stops future submission; close performs actual retirement. Cancellation of
  * this mutable original flow abandons all contexts owned by the cohort. */
 lie_status lie_cuda_qwen_collective_cancel(lie_cuda_qwen_collective *,lie_error *);

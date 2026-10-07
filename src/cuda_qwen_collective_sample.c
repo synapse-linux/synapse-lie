@@ -3,6 +3,7 @@
 #include "cuda_qwen_collective_internal.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #define TRY(x) do {lie_status r_=(x);if(r_!=LIE_OK)return r_;} while(0)
 static lie_status fail(lie_error *e,const char *m) {if(e)snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID;}
 static uint32_t maximum(const lie_cuda_qwen_collective *p) {return p->sizes.slots.buffers.roles[LIE_QWB_DECODE].options.rows+p->options.slots;}
@@ -21,6 +22,7 @@ lie_status lie_cuda_qwen_collective_sample_prepare(lie_cuda_qwen_collective *p,c
     if(!p->sampling_positions || !p->sampling_tokens || !p->samples)return fail(e,"Cannot allocate original collective sampling metadata");
     lie_cuda_sampling_streams_sizes z;TRY(lie_cuda_sampling_streams_sizes_get(p->sampler,&z,e));
     p->sizes.device_bytes+=z.device_bytes;p->sizes.pinned_bytes+=z.pinned_bytes;p->sizes.metadata_bytes+=z.metadata_bytes+metadata;
+    memcpy(p->main_sampling,sampling,(size_t)n*sizeof(*sampling));
     /* Original room is captured after shared startup allocations. No request
      * or gate-held State exists yet; this does not reset a live policy. */
     TRY(lie_cache_policy_close(&p->policy,e));TRY(lie_qcol_policy_create(p,e));p->phase=LIE_QCOL_IDLE;return LIE_OK;

@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Additive cuda_qwen_warm.h ABI1 drives exclusive original startup over existing
+collective owners with supplied monotonic timestamps and borrowed fd/wake
+observation. Other inference mutation is refused until DONE; cancel/checked
+close retain and retire the helper's owned Stream/prompt on the same queue.
+Additive sampling_configure copies coherent per-slot profiles between retired
+rounds, preserves State/shared resources/policy, expires prior sampled loans
+and poisons partial replacements without publishing mixed profiles. Additive
+forget drops real prefixes and resets/shrinks/frees even an already idle State.
+
+stream.h adds rounded original statistics and prefill timing/cache accounting.
+Existing public structures retain their ABI1 layouts. continued() retains both
+raw and rounded carry internally; counter overflow refuses a snapshot. Timing
+has no implicit core clock and binary64 additions are compiled without fast
+math/contraction. All changed private sizes/link closure require coherent
+rebuild; these sources are uncompiled/untested WIP.
+[Ownership, statistics and validation limits](CUDA-ORIGINAL-WARM.md).
+
 Additive cuda_qwen_text_request/admit_text owns prompt/point metadata and
 selects the original bounded text-prefix State path. RESUME_STAGE/RESUME_DEVICE
 are appended; existing public layouts remain unchanged. Snapshot ownership

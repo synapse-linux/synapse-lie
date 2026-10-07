@@ -7,6 +7,7 @@
 #ifdef LIE_CUDA_COLLECTIVE
 #include "lie/cuda_qwen_collective.h"
 #include "lie/cuda_qwen_requests.h"
+#include "lie/cuda_qwen_warm.h"
 #endif
 #include <errno.h>
 #include <fcntl.h>
