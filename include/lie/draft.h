@@ -73,6 +73,12 @@ typedef struct {
  * neither extracts GPU candidates nor substitutes full-row HOST logits. */
 lie_status lie_draft_sampler_plan(const lie_draft_sampler_options *,size_t *,lie_error *);
 lie_status lie_draft_sampler_create(const lie_draft_sampler_options *,lie_draft_sampler **,lie_error *);
+/* Additive Engine.sample_draft HOST consumer: a SINGLE slot, k=full
+ * vocabulary for positive-temperature top_k0. Greedy uses first max, positive
+ * draws use original choose_rows. Original raw-logit confidence remains.
+ * Same ABI1 options; no collective _picks width/order is substituted. */
+lie_status lie_draft_initial_sampler_plan(const lie_draft_sampler_options *,size_t *,lie_error *);
+lie_status lie_draft_initial_sampler_create(const lie_draft_sampler_options *,lie_draft_sampler **,lie_error *);
 lie_status lie_draft_sampler_width(lie_draft_sampler *,const uint32_t *,uint32_t,uint32_t *,lie_error *);
 /* Atomic cohort output, disjoint from every input. No allocation/RNG advance. */
 lie_status lie_draft_sampler_pick(lie_draft_sampler *,const uint32_t *,const uint64_t *,const lie_draft_candidates *,uint32_t,lie_draft_pick *,lie_error *);

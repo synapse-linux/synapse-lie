@@ -24,9 +24,8 @@ lie_status lie_cuda_row_reduce_launch(uint32_t op,const lie_cuda_row_reduce_args
     assert(op<LIE_ROW_STEPS && launches<LIE_ROW_STEPS);
     assert(!memcmp(a,&expected,sizeof(*a)) && !memcmp(z,&expected_sizes,sizeof(*z)));
     observed[launches++]=op;
-    if(op==LIE_ROW_MAX_INDEX)assert(resets==(z->semaphore_bytes?1u:0u));
-    if(op==LIE_ROW_AMAX)assert(resets==(z->semaphore_bytes?2u:0u));
-    if(op>=LIE_ROW_SUM)assert(resets==(z->semaphore_bytes?3u:0u));
+    uint32_t clears=0;for(uint32_t i=0;i<launches;++i)clears+=observed[i]==LIE_ROW_MAX_INDEX || observed[i]==LIE_ROW_AMAX || observed[i]==LIE_ROW_SUM;
+    assert(resets==(z->semaphore_bytes?clears:0));
     return launches==fail_launch?LIE_BACKEND_FAILED:LIE_OK;
 }
 static const lie_cuda_row_reduce_device devices[]={{48,1536},{132,2048},{1,512}};
@@ -118,11 +117,26 @@ static void refusal(void) {
     launches=resets=0;a.maximum.data=a.scratch.data;
     assert(lie_cuda_row_reduce_enqueue(&a,&e)==LIE_INVALID && !launches && !resets);
 }
+static void separate(lie_cuda_row_reduce_args a) {
+    lie_error e={0};expected=a;assert(lie_cuda_row_reduce_validate(&a,&expected_sizes,&e)==LIE_OK);
+    launches=resets=fail_launch=fail_reset=0;
+    assert(lie_cuda_row_reduce_enqueue_lse(&a,&e)==LIE_OK && launches==9);
+    for(uint32_t i=0;i<9;++i)assert(observed[i]==i+1);
+    assert(lie_cuda_row_reduce_enqueue_max_index(&a,&e)==LIE_OK && launches==10 && observed[9]==0);
+    assert(resets==(expected_sizes.semaphore_bytes?3u:0u));
+    for(uint32_t failure=1;failure<=9;++failure){launches=resets=0;fail_launch=failure;
+        assert(lie_cuda_row_reduce_enqueue_lse(&a,&e)==LIE_BACKEND_FAILED && launches==failure);}
+    launches=resets=0;fail_launch=1;assert(lie_cuda_row_reduce_enqueue_max_index(&a,&e)==LIE_BACKEND_FAILED && launches==1);
+    fail_launch=0;launches=resets=0;a.maximum.data=a.scratch.data;
+    assert(lie_cuda_row_reduce_enqueue_lse(&a,&e)==LIE_INVALID && !launches && !resets);
+    assert(lie_cuda_row_reduce_enqueue_max_index(&a,&e)==LIE_INVALID && !launches && !resets);
+}
 int main(int argc,char **argv) {
     if(argc==2 && !strcmp(argv[1],"--plan-json")) {plan_rows();return 0;}
     assert(argc==1);refusal();
     execute(args(1,79591));execute(args(16,79591));execute(args(2,248320));
     execute(args(7,127));execute(args(16,1));
+    separate(args(1,79591));separate(args(1,37));
     puts("Original F32 reduction geometry, loans, C17 enqueue order/failures PASS (HOST ONLY; NO CUDA ARITHMETIC)");
     return 0;
 }

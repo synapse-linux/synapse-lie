@@ -33,9 +33,17 @@ typedef struct {
  * immutable physical-ID map is borrowed through close. Errors can retain a
  * partially constructed handle, which close must retire. No model is loaded. */
 lie_status lie_cuda_draft_packet_create(lie_cuda_memory *,const lie_cuda_draft_packet_options *,lie_cuda_draft_packet **,lie_error *);
+/* Additive world1 Engine.sample_draft owner. Same ABI1 construction/options;
+ * physical slot settings are copied, only one source/head row is submitted.
+ * Positive top_k0 admits the full draft vocabulary. Submit below selects the
+ * original F32 -> LSE -> (first-max OR unsorted top-k) -> exact serial packet
+ * -> ONE readback. It does not implement confidence0 Engine.sample/mapped. */
+lie_status lie_cuda_draft_initial_packet_create(lie_cuda_memory *,const lie_cuda_draft_packet_options *,lie_cuda_draft_packet **,lie_error *);
 lie_status lie_cuda_draft_packet_snapshot(lie_cuda_draft_packet *,lie_cuda_draft_packet_sizes *,lie_error *);
 /* HOST metadata only, original F32 cohort shapes. All output is atomic. */
 lie_status lie_cuda_draft_packet_plan(uint32_t,uint32_t,uint32_t,
+    const lie_cuda_topk_device *,const lie_cuda_row_reduce_device *,lie_cuda_draft_packet_layout *,lie_error *);
+lie_status lie_cuda_draft_initial_packet_plan(uint32_t columns,uint32_t k,uint32_t greedy,
     const lie_cuda_topk_device *,const lie_cuda_row_reduce_device *,lie_cuda_draft_packet_layout *,lie_error *);
 /* Enqueue original optional BF16 row filtering, F32 conversion, top-k,
  * max/logsumexp, two I64->F32 conversions, concatenation and ONE packet/status

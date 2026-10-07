@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+The additive initial packet/sampler source follows unchanged TensorFold
+Engine.sample_draft at17c73e18: separate LSE-before-selection, top_k0 full draft
+vocabulary and3/2*k+1 packet layouts. Reused CUDA reduction/top-k numerical
+source retains its recorded provenance/licenses; the new typed concat is MIT.
+Original AST controls use explicit completed endpoints and frozen bytes, not
+Torch/model forward or GPU/vendor equivalence. [Scope](../docs/CUDA-INITIAL-PACKET.md).
+
 MIT C17 request/Stream control translates frozen TensorFold17c73e18
 cuda.streams.Stream and qwen4_exp.cuda.multi.MultiDecoder.round ordering.
 Unchanged original AST runs only HOST metadata and inert numerical/grammar

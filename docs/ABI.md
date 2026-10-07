@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Additive initial packet/sampler constructors preserve public ABI1 layouts and
+use the existing submit/retired consumer/close contract. Physical-slot options
+are copied, the immutable ID map borrowed, and one serial source/head row is
+accepted. LSE-only and max-index numerical entries keep existing row-reduction
+ABI1 spans/layouts. Private sampler/packet storage and the numerical link closure
+changed; coherent core/SDK/client rebuild is required before GPU qualification.
+Existing _picks entries retain their behavior. [Scope](CUDA-INITIAL-PACKET.md).
+
 Independent stream.h ABI1 admits copied bounded prompt/output/context/commit/
 owed/proposal/window metadata with explicit timestamps and fresh-only callback
 emission. Borrowed views expire on mutation/close; retained or callback-active

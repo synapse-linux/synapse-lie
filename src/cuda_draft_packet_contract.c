@@ -29,3 +29,13 @@ lie_status lie_cuda_draft_packet_plan(uint32_t rows,uint32_t columns,uint32_t k,
 #undef FIELD
     z.arena_bytes=at;*out=z;return LIE_OK;
 }
+lie_status lie_cuda_draft_initial_packet_plan(uint32_t columns,uint32_t k,uint32_t greedy,
+    const lie_cuda_topk_device *topk,const lie_cuda_row_reduce_device *reduce,
+    lie_cuda_draft_packet_layout *out,lie_error *e) {
+    if(!out || greedy>1 || (greedy && k!=1)) {if(e)snprintf(e->message,sizeof(e->message),"Invalid initial draft packet layout");return LIE_INVALID;}
+    lie_cuda_draft_packet_layout z;
+    lie_status r=lie_cuda_draft_packet_plan(1,columns,k,topk,reduce,&z,e);if(r!=LIE_OK)return r;
+    z.packet_bytes=(greedy?3u:2*(uint64_t)k+1)*4;
+    z.readback_bytes=z.packet_bytes+4;z.arena_bytes=aligned(z.packet_offset+z.readback_bytes);
+    *out=z;return LIE_OK;
+}

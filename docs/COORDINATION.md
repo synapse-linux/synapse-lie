@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Local original initial packet producer — 2026-10-07
+
+feature/dgx-spark converts the distinct world1 Engine.sample_draft candidate
+flow with shared C17 ownership, separate original LSE/max dispatch and additive
+typed CUDA packet source. Only local HOST/control/original-endpoint/sanitizer/
+syntax checks run; no CUDA SDK build, remote process, GPU/model/performance
+campaign, reference restart, dependency install or fetch occurs. No own
+.157/.158/.161/TB job/client/build/handle/lease/window/waiter/reservation is
+created. Root peer receipts remain peer-owned and are not future admission.
+Complete prompt/request and other functional source branches first, integrated
+original-weight GPU qualification next, matched performance after it, Terminal
+Bench last. [Contract and receipt](CUDA-INITIAL-PACKET.md).
+
 ## Local original decode request controller and token correction — 2026-10-07
 
 feature/dgx-spark adds shared C17 request/Stream metadata and actual collective

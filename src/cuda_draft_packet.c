@@ -21,7 +21,9 @@ lie_status lie_cuda_draft_packet_submit(lie_cuda_draft_packet *p,lie_cuda_span s
         return fail(e,LIE_INVALID,"Invalid draft packet cohort or active frontier");
     uint32_t k;TRY(lie_draft_sampler_width(p->sampler,slots,rows,&k,e));
     lie_cuda_draft_packet_launch_args args={.source=source,.source_rows=source_rows,.arena=p->arena,.guard=guard,.stream=p->stream};
-    TRY(lie_cuda_draft_packet_plan(rows,p->sizes.vocabulary,k,&p->topk_device,&p->reduce_device,&args.layout,e));
+    args.serial_greedy=!p->sampling[slots[0]].present || p->sampling[slots[0]].options.temperature<=0;
+    TRY(p->serial?lie_cuda_draft_initial_packet_plan(p->sizes.vocabulary,k,args.serial_greedy,&p->topk_device,&p->reduce_device,&args.layout,e):
+        lie_cuda_draft_packet_plan(rows,p->sizes.vocabulary,k,&p->topk_device,&p->reduce_device,&args.layout,e));
     for(uint32_t i=0;i<rows;++i) {
         if(selected[i]>=source_rows || (i && selected[i]<=selected[i-1]))return fail(e,LIE_INVALID,"Draft selected rows must preserve original ordered filtering");
         args.selected[i]=selected[i];
@@ -44,17 +46,30 @@ lie_status lie_cuda_draft_packet_submit(lie_cuda_draft_packet *p,lie_cuda_span s
         .first_index=lie_packet_slice(p->arena,z->column_offset,z->reduce.index_bytes),
         .logsumexp=lie_packet_slice(p->arena,z->lse_offset,z->reduce.lse_bytes),.guard=guard};
     lie_cuda_topk_sizes ts;lie_cuda_row_reduce_sizes rs;
-    TRY(lie_cuda_topk_validate(&top,&ts,e));TRY(lie_cuda_row_reduce_validate(&reduce,&rs,e));
+    if(!p->serial || !args.serial_greedy)TRY(lie_cuda_topk_validate(&top,&ts,e));
+    TRY(lie_cuda_row_reduce_validate(&reduce,&rs,e));
     /* Version refusal must precede even the input gather/conversion. */
-    if(ts.multiblock) {extern lie_status lie_cuda_topk_scan_check(const lie_cuda_topk_scan_plan *,lie_error *);TRY(lie_cuda_topk_scan_check(&top.scan,e));}
+    if((!p->serial || !args.serial_greedy) && ts.multiblock) {extern lie_status lie_cuda_topk_scan_check(const lie_cuda_topk_scan_plan *,lie_error *);TRY(lie_cuda_topk_scan_check(&top.scan,e));}
     p->args=args;memcpy(p->slots,slots,(size_t)rows*4);memcpy(p->positions,positions,(size_t)rows*8);
     p->busy=1;p->failed=1; /* from here every partial error retains all loans */
     if(rows!=source_rows)TRY(lie_cuda_draft_packet_launch(LIE_PACKET_FILTER,&p->args,e));
     TRY(lie_cuda_draft_packet_launch(LIE_PACKET_F32,&p->args,e));
-    TRY(lie_cuda_topk_enqueue(&top,e));TRY(lie_cuda_row_reduce_enqueue(&reduce,e));
-    TRY(lie_cuda_draft_packet_launch(LIE_PACKET_INDEX_F32,&p->args,e));
-    TRY(lie_cuda_draft_packet_launch(LIE_PACKET_COLUMN_F32,&p->args,e));
-    TRY(lie_cuda_draft_packet_launch(LIE_PACKET_CAT,&p->args,e));
+    if(p->serial) {
+        TRY(lie_cuda_row_reduce_enqueue_lse(&reduce,e));
+        if(args.serial_greedy) {
+            TRY(lie_cuda_row_reduce_enqueue_max_index(&reduce,e));
+            TRY(lie_cuda_draft_packet_launch(LIE_PACKET_COLUMN_F32,&p->args,e));
+        } else {
+            TRY(lie_cuda_topk_enqueue(&top,e));
+            TRY(lie_cuda_draft_packet_launch(LIE_PACKET_INDEX_F32,&p->args,e));
+        }
+        TRY(lie_cuda_draft_initial_packet_launch(&p->args,e));
+    } else {
+        TRY(lie_cuda_topk_enqueue(&top,e));TRY(lie_cuda_row_reduce_enqueue(&reduce,e));
+        TRY(lie_cuda_draft_packet_launch(LIE_PACKET_INDEX_F32,&p->args,e));
+        TRY(lie_cuda_draft_packet_launch(LIE_PACKET_COLUMN_F32,&p->args,e));
+        TRY(lie_cuda_draft_packet_launch(LIE_PACKET_CAT,&p->args,e));
+    }
     TRY(lie_cuda_draft_packet_launch(LIE_PACKET_STATUS,&p->args,e));
     cudaError_t status=cudaMemcpyAsync(p->host.data,(char *)p->arena.data+z->packet_offset,(size_t)z->readback_bytes,cudaMemcpyDeviceToHost,p->stream);
     if(status!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(status));
@@ -71,6 +86,17 @@ lie_status lie_cuda_draft_packet_sample_retired(lie_cuda_draft_packet *p,lie_dra
        overlap((lie_cuda_span){out,(uint64_t)n*sizeof(*out)},(uint64_t)n*sizeof(*out),(lie_cuda_span){p->columns,(uint64_t)p->sizes.max_rows*p->sizes.maximum_k*4},(uint64_t)p->sizes.max_rows*p->sizes.maximum_k*4))
         return fail(e,LIE_INVALID,"Draft picks alias owner or packet storage");
     const float *packet=p->host.data;lie_draft_candidates candidates[16];uint64_t stride=(uint64_t)z->k*2+3;
+    if(p->serial) {
+        uint32_t greedy=p->args.serial_greedy;int32_t *columns=p->columns;uint32_t col=0;
+        for(uint32_t j=0;j<(greedy?1:z->k);++j) {
+            float v=packet[greedy?2:z->k+1+j];
+            if(!isfinite(v) || v<0 || (double)v>=z->columns || truncf(v)!=v) {p->failed=1;return fail(e,LIE_BACKEND_FAILED,"Invalid completed initial draft column conversion");}
+            columns[j]=(int32_t)v;if(greedy)col=(uint32_t)v;
+        }
+        candidates[0]=(lie_draft_candidates){z->k,col,0,packet,columns,greedy?packet[0]:0,packet[greedy?1:z->k]};
+        lie_status r=lie_draft_sampler_pick(p->sampler,p->slots,p->positions,candidates,1,out,e);
+        if(r!=LIE_OK){p->failed=1;return r;}p->busy=0;return LIE_OK;
+    }
     /* Validate every float index before C integer conversion (including NaN).
      * Original idx.float()/col.float() may round for a wider vocabulary; the
      * resulting integer, rather than pre-conversion I64, is authoritative. */

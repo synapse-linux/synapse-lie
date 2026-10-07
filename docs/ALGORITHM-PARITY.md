@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Original initial world1 Engine.sample_draft now has a distinct shared C17
+producer/consumer. LSE precedes greedy max or unsorted top-k; top_k0 selects
+full vocabulary, with original3/2*k+1 serial packets. Eight unchanged original
+HOST endpoint controls match token/confidence bits; focused sanitizer11 pass.
+This advances1:1 source conversion without CUDA/model/performance acceptance.
+Prompt serial join/initial chain, serial attention/confidence0 mapped branches
+and remaining whole-engine gates remain. [Scope](CUDA-INITIAL-PACKET.md).
+
 Original decode request capture/commit/advance/draft/take order now has shared
 C17 control and original Stream replay/counter metadata. The previous MTP
 caller input was wrong: held GDN row indices are separate from sampled-token

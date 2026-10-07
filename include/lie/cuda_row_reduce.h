@@ -47,6 +47,12 @@ lie_status lie_cuda_row_reduce_validate(const lie_cuda_row_reduce_args *,
  * CUDA compilation, GPU arithmetic and producer integration require separate
  * qualification; HOST contracts do not establish those properties. */
 lie_status lie_cuda_row_reduce_enqueue(const lie_cuda_row_reduce_args *, lie_error *);
+/* Additive original separate operators. LSE preserves the amax..add stages,
+ * max_index preserves only max/first-index. Enqueue LSE THEN max_index for
+ * Engine.sample_draft; existing combined _picks enqueue order is unchanged.
+ * The complete existing ABI1 loans are validated for either operator. */
+lie_status lie_cuda_row_reduce_enqueue_lse(const lie_cuda_row_reduce_args *, lie_error *);
+lie_status lie_cuda_row_reduce_enqueue_max_index(const lie_cuda_row_reduce_args *, lie_error *);
 #ifdef __cplusplus
 }
 #endif

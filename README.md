@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Original world1 initial-draft sampling now has an additive shared C17 packet
+producer: LSE precedes greedy first-max or unsorted top-k; positive top_k0 uses
+the full draft vocabulary. Eight unchanged original sample_draft controls match
+physical tokens and confidence bits, and11 focused sanitizer suites pass.
+This advances the1:1 conversion; serial prompt/draft/client orchestration and
+GPU/performance acceptance remain open. [Scope](docs/CUDA-INITIAL-PACKET.md).
+
 Original decode request completion now runs in shared C17 source: chosen-row
 capture precedes checked partial State commit, then grammar advance and all
 eligible MTP drafts precede emission. Shared Stream metadata preserves replay,

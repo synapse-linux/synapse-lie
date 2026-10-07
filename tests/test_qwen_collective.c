@@ -96,6 +96,12 @@ static cudaError_t packet_fixture_copy(void *dst,const void *src,size_t n) {
     const lie_cuda_draft_packet_layout *z=&packet_args.layout;
     assert((const char *)src==(const char *)packet_args.arena.data+z->packet_offset && n==z->readback_bytes);
     packet_event(8);if(packet_fail==packet_op_count)return cudaErrorUnknown;
+    if(z->packet_bytes<(uint64_t)z->rows*(2*(uint64_t)z->k+3)*4) {
+        float *row=dst;uint32_t greedy=packet_args.serial_greedy;
+        if(greedy){row[0]=2;row[1]=2.03125f;row[2]=(float)(z->columns-1);if(packet_bad_column)row[2]=NAN;}
+        else {for(uint32_t j=0;j<z->k;++j){row[j]=2.0f-(float)j*.125f;row[z->k+1+j]=(float)(z->columns-1-j);}row[z->k]=2.03125f;if(packet_bad_column)row[z->k+1]=NAN;}
+        memcpy((char *)dst+z->packet_bytes,&draft_status_fault,4);++packet_reads;++queued;return cudaSuccess;
+    }
     float *out=dst;uint64_t stride=(uint64_t)z->k*2+3;
     for(uint32_t i=0;i<z->rows;++i) {float *row=out+(uint64_t)i*stride;
         for(uint32_t j=0;j<z->k;++j) {row[j]=2.0f-(float)j*.125f;row[z->k+j]=(float)(z->columns-1-j);}
@@ -180,6 +186,18 @@ lie_status lie_cuda_topk_enqueue(const lie_cuda_topk_args *a,lie_error *e) {
 lie_status lie_cuda_row_reduce_enqueue(const lie_cuda_row_reduce_args *a,lie_error *e) {
     lie_cuda_row_reduce_sizes z;require(lie_cuda_row_reduce_validate(a,&z,e),e);assert(a->rows==packet_args.layout.rows && a->columns==packet_args.layout.columns);
     packet_event(7);++queued;return packet_fail==packet_op_count?LIE_BACKEND_FAILED:LIE_OK;
+}
+lie_status lie_cuda_row_reduce_enqueue_lse(const lie_cuda_row_reduce_args *a,lie_error *e) {
+    lie_cuda_row_reduce_sizes z;require(lie_cuda_row_reduce_validate(a,&z,e),e);assert(a->rows==1 && a->columns==packet_args.layout.columns);
+    packet_event(9);++queued;return packet_fail==packet_op_count?LIE_BACKEND_FAILED:LIE_OK;
+}
+lie_status lie_cuda_row_reduce_enqueue_max_index(const lie_cuda_row_reduce_args *a,lie_error *e) {
+    lie_cuda_row_reduce_sizes z;require(lie_cuda_row_reduce_validate(a,&z,e),e);assert(a->rows==1 && packet_args.serial_greedy);
+    packet_event(10);++queued;return packet_fail==packet_op_count?LIE_BACKEND_FAILED:LIE_OK;
+}
+lie_status lie_cuda_draft_initial_packet_launch(const lie_cuda_draft_packet_launch_args *a,lie_error *e) {
+    (void)e;assert(a->layout.rows==1 && a->stream==compute_stream && inside(a->arena.data,a->layout.arena_bytes));
+    packet_args=*a;packet_event(11);++queued;return packet_fail==packet_op_count?LIE_BACKEND_FAILED:LIE_OK;
 }
 lie_status lie_cuda_draft_packet_launch(uint32_t op,const lie_cuda_draft_packet_launch_args *a,lie_error *e) {
     (void)e;assert(op<=LIE_PACKET_STATUS && a->stream==compute_stream && inside(a->source.data,a->source.bytes) && inside(a->arena.data,a->layout.arena_bytes));
@@ -603,6 +621,7 @@ static void mtp_draft_controls(unsigned quiet) {
     }
     puts("Original collective draft binding: sixteen BF16/KV8 traces, sampled physical tokens, independent frontiers, staged/completion retry and eleven failure retirements PASS (HOST ONLY)");
 }
+#include "initial_packet_collective_fixture.h"
 static void packet_storage_controls(void) {
     lie_error e={0};unsigned failures=0;
     for(unsigned kind=0;kind<2;++kind) {
@@ -846,6 +865,7 @@ int main(int argc,char **argv) {
     if(argc==2 && !strcmp(argv[1],"--sampling")) {model();main_sampling_controls();lie_qwen_ngram_destroy(&ngram);return 0;}
     if(argc==2 && (!strcmp(argv[1],"--verify") || !strcmp(argv[1],"--verification-traces"))) {model();verification_controls(!strcmp(argv[1],"--verification-traces"));lie_qwen_ngram_destroy(&ngram);return 0;}
     if(argc==2 && (!strcmp(argv[1],"--packets") || !strcmp(argv[1],"--packet-traces"))) {model();packet_controls(!strcmp(argv[1],"--packet-traces"));lie_qwen_ngram_destroy(&ngram);return 0;}
+    if(argc==2 && (!strcmp(argv[1],"--initial-packets") || !strcmp(argv[1],"--initial-packet-traces"))) {model();initial_packet_controls(!strcmp(argv[1],"--initial-packet-traces"));lie_qwen_ngram_destroy(&ngram);return 0;}
     if(argc==2 && (!strcmp(argv[1],"--draft") || !strcmp(argv[1],"--chains"))) {model();mtp_draft_controls(!strcmp(argv[1],"--chains"));lie_qwen_ngram_destroy(&ngram);return 0;}
     if(argc==2 && !strcmp(argv[1],"--absorb")) {model();mtp_absorb_controls();lie_qwen_ngram_destroy(&ngram);return 0;}
     if(argc==2 && !strcmp(argv[1],"--mtp")) {model();mtp_forward_controls();lie_qwen_ngram_destroy(&ngram);return 0;}

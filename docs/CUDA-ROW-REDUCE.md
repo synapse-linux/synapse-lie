@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original F32 candidate reductions as a standalone numerical component
 
+Additive LSE-only and max/first-index C17 entries now preserve separate
+original operators. Engine.sample_draft uses LSE BEFORE selection, while the
+existing collective _picks retains its combined ten-stage order. Actual HOST
+dispatch/fault/loan controls pass; numerical CUDA source remains unchanged and
+new GPU arithmetic is unqualified. [Initial producer](CUDA-INITIAL-PACKET.md).
+
 Current selected CUDA source now uses the complete mechanically preserved
 original ReduceOp shared with BF16/F64/I64 reductions. F32 public layouts and
 ten stages remain unchanged; prior private row_reduce.cuh is unselected.

@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original draft packet flow in the shared C17 core
 
+The initial chain now has a DISTINCT additive world1 Engine.sample_draft
+producer/consumer: LSE first, greedy max OR unsorted top-k, positive top_k0
+full vocabulary, and original3/2*k+1 serial packets. Existing collective
+_picks described below keeps its original order/width. Initial prompt/controller
+adoption, confidence0 mapped sample and GPU acceptance remain open.
+[Current initial producer](CUDA-INITIAL-PACKET.md).
+
 `cuda_draft_packet.h` ABI1 composes the original TensorFold `_picks` sequence
 over model-independent CUDA loans. `lie_cuda_qwen_collective_draft_prepare`
 admits its configured sampling and the original default head map into the

@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original initial-draft candidate sampling — 2026-10-07
+
+Added the shared world1 Engine.sample_draft producer and HOST consumer. LSE
+runs before first-max or unsorted top-k; greedy submits no top-k, and positive
+top_k0 submits the full vocabulary. Serial packets are exactly3 or2*k+1 F32
+values plus the separate LIE fault suffix, with one D2H and caller-retired
+completion. Immutable per-slot settings/map and admission/storage budgets
+remain shared; no hot allocation/query/extra event/queue/worker is added.
+Existing collective _picks source behavior and65 numerical files are unchanged.
+
+Ten existing/current Debug controls plus the new focused initial-packet check
+pass; sanitizer11 pass. Unchanged original sample_draft AST matches8 branches,
+physical tokens and confidence bits over explicit completed numerical endpoints,
+including37/79591-column top_k0, greedy, clipping, min-p and physical maps.
+LSE-only/max-index dispatch controls and HOST-only CUDA source syntax pass.
+Two fixture failures, their source/artifacts and actual exits are retained.
+No new CUDA SDK/GPU/math/model/performance evidence follows. Prompt serial
+first-take/draft orchestration, distinct serial MTP attention/confidence0 mapped
+sample branches, providers/configuration/warm/cut/prefix/pressure and integrated
+acceptance remain. [Current source contract](CUDA-INITIAL-PACKET.md).
+
 ## Original decode request completion and MTP input correction — 2026-10-07
 
 Shared C17 Stream/request control now connects completed main picks to capture

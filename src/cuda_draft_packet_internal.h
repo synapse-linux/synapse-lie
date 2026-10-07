@@ -10,12 +10,13 @@ typedef enum {
 typedef struct {
     lie_cuda_draft_packet_layout layout;
     lie_cuda_span source,arena,guard;
-    uint32_t source_rows,selected[16];
+    uint32_t source_rows,selected[16],serial_greedy;
     void *stream;
 } lie_cuda_draft_packet_launch_args;
 struct lie_cuda_draft_packet {
     pthread_t owner;int device;
-    lie_cuda_memory *memory;void *stream;uint32_t pinned,failed,busy;
+    lie_cuda_memory *memory;void *stream;uint32_t pinned,failed,busy,serial;
+    lie_draft_sampling sampling[16];
     lie_draft_sampler *sampler;
     lie_cuda_topk_device topk_device;
     lie_cuda_row_reduce_device reduce_device;
@@ -30,6 +31,7 @@ struct lie_cuda_draft_packet {
 extern "C" {
 #endif
 lie_status lie_cuda_draft_packet_launch(uint32_t,const lie_cuda_draft_packet_launch_args *,lie_error *);
+lie_status lie_cuda_draft_initial_packet_launch(const lie_cuda_draft_packet_launch_args *,lie_error *);
 #ifdef __cplusplus
 }
 #endif
