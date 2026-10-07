@@ -1,6 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original nucleus mass composed in shared C17 source — 2026-10-07
+
+cuda_nucleus_mass.h ABI1 queues all ten original one-rank operations, including
+BF16/F32/F64 conversions, HOST temperature clamp/reciprocal, both row/world
+maximum reductions with discarded indices, subtraction/exp/MASS/floor and I64
+conversion. Existing numerical bodies remain unchanged; no fusion or singleton
+max shortcut is added. Every component and cross-stage consumed loan validates
+before submission. Two explicit temporal bindings reuse dead full-vocabulary
+planes; indices/reduction scratch reuse is ordered. Scaled/mass survive for
+shares. No hot allocation/query/readback/event/worker/wait or State publication.
+
+Debug1 and ASan/UBSan/LeakSanitizer1 pass outside ptrace, covering actual C17
+composition and all ten failure frontiers. Unchanged original TensorFold AST
+control matches240 HOST cohorts/2400 operation traces. Independently compiled
+unchanged original TensorIterator reorder/coalesce matches65535 world-axis
+layouts. Initial oracle negative-axis facade assertion1 remains; corrected
+oracle0. All evidence is control/metadata only; no tensor arithmetic, GPU/model
+or remote action occurs. Main selection remains unconnected and bench stays AR.
+Shares/cat/packet/retry, request/warm/cut/prefix/pressure and current coherent
+SDK/GPU/State/logit/stochastic/performance gates remain open.
+[Contract and receipt](CUDA-NUCLEUS-MASS.md).
+
 ## Original sampling elementwise source and C17 control — 2026-10-07
 
 Shared cuda_pointwise.h ABI1 supplies twelve original sampling-path operations,

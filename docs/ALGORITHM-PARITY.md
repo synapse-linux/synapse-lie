@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Original one-rank nucleus mass now has actual shared C17 composition of ten
+separate stages, including both maxima and original temporal workspace reuse.
+Debug/sanitizer controls and240 original HOST cohorts/2400 operation traces
+pass;65535 original singleton-world metadata layouts match. Scaled/mass are
+retained for shares, but main selection and CUDA arithmetic remain unqualified.
+Padded shares/packet/retry, request/warm/cut/prefix/pressure and integrated
+SDK/GPU/performance gates remain open. [Current scope](CUDA-NUCLEUS-MASS.md).
+
 Original sampling elementwise source now supplies63 definitions and shared
 C17 control for conversions/scaling/broadcast/exp/floor/fills. Separate NVIDIA
 dispatch paths and HOST reciprocal lifting remain. One Debug/sanitizer control

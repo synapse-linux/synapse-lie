@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original main sampling control and nucleus HOST rule
 
+The original one-rank mass producer now has C17 composition: all ten separate
+stages, both maximum reductions, original temperature clamp/reciprocal and
+explicit temporary-buffer reuse. HOST source/order checks pass; scaled/mass
+outputs are prepared for shares. CUDA arithmetic, shares/packet/retry and main
+request selection remain open. [Exact scope](CUDA-NUCLEUS-MASS.md).
+
 Standalone original pointwise source and C17 control now provide conversions,
 HOST reciprocal/GPU multiply, row subtraction, exp/floor and fill operations.
 This supplies another dependency for original mass/shares composition; main
@@ -77,8 +83,8 @@ atomic outputs and rounding-mode/payload errors. All command exits are0.
 
 This qualifies HOST sampling/control only. The original main GPU producer
 still needs BF16 greedy argmax, BF16 concat/F32 selection or full-row readback
-integration, and nucleus BF16->F32->F64 scaling, F64 maxima/exp/floor, I64 mass
-sums, original padded shares/readback and whole-shard retry. Original F64
+integration, and main selection/qualification of the nucleus mass composition,
+I64 mass sums, original padded shares/readback and whole-shard retry. Original F64
 top-k/medium sorted1024 source exists; small and whole-shard large sorts now
 have standalone original source/C17 control. An additive ordered entry now
 provides the original large-sort column permutation -> existing-ID gather ->

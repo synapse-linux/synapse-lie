@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Local original nucleus mass source checkpoint — 2026-10-07
+
+feature/dgx-spark composes the ten original one-rank mass operations in C17.
+Debug/sanitizer controls and original HOST AST/iterator metadata checks pass;
+no tensor arithmetic, CUDA compile, model/performance or remote action occurs.
+No own .158/.161/.157/TB job, build, client, lease, window, waiter, reservation
+or live handle is created. Source integration still precedes GPU/evaluation
+campaigns; prior closures/ACKs are not fresh admission. [Source/receipt](CUDA-NUCLEUS-MASS.md).
+
 ## Local original pointwise source checkpoint — 2026-10-07
 
 feature/dgx-spark adds twelve sampling-path elementwise operations under C17

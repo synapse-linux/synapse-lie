@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+MIT C17 nucleus mass composition translates the unchanged TensorFold17c73e18
+`cuda.sampling.nucleus_rows` prefix through its shared numerical components.
+No existing CUDA numerical body or runtime dependency changes. Original
+TensorFold AST runs over inert shape/dtype facades only; independently compiled
+original PyTorch9186a08b2c TensorIterator metadata retains BSD3 attribution in
+its persistent HOST fixture. Controls/source hashes do not qualify CUDA math,
+main request integration, model fit or performance. [Scope](../docs/CUDA-NUCLEUS-MASS.md).
+
 Original PyTorch9186a08b2c pointwise/CUDALoops numeric source now retains63
 definitions across18 official files. Twenty-two untouched source files extend
 the same recorded URL/byte/SHA inventory, including BFloat16 header-only

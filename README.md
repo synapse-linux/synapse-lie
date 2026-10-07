@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Original nucleus mass now has a shared C17 ten-operation composition, retaining
+both maxima, separate numerical stages and explicit temporary-buffer lifetimes.
+One Debug/sanitizer control passes;240 original HOST cohorts match2400 operation
+traces and65535 original singleton-axis layouts match. Shares/packet/main
+selection and CUDA/model/performance acceptance remain open. [Exact scope](docs/CUDA-NUCLEUS-MASS.md).
+
 Original sampling casts, scalar scaling, row subtraction, exp/floor and fills
 now have a standalone C17 contract and63 preserved numerical definitions.
 One Debug and one sanitizer control pass; HOST template syntax passes. CUDA

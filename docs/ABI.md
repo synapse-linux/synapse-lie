@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Independent cuda_nucleus_mass.h ABI1 composes ten original one-rank stages on
+the borrowed stream. Checked component and cross-stage bindings precede any
+submission. Only documented exact temporal bindings may overlap; scaled/mass
+survive for shares and every private loan survives caller completion/drain.
+No allocation/query/readback/event/worker/wait, capability or accepted State
+publication is added. Existing component layouts/bodies remain unchanged.
+Main request selection and coherent SDK/GPU acceptance stay open. [Scope](CUDA-NUCLEUS-MASS.md).
+
 Independent cuda_pointwise.h ABI1 adds twelve sampling-domain cast/scalar/
 broadcast/exp/floor/fill operations. Private type facades stay inside numerical
 CUDA; C17 owns actual-pointer geometry, reciprocal scaling, stream/extent/
