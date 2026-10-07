@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+## Shared original grammar constraint ABI — source WIP
+
+`grammar.h` adds ABI1 options and independent model compiler/reply owners.
+Original XGrammar C++ types stay private; compiler/model/window/advance contracts
+are C17 and HTTP-independent. `LIE_XGRAMMAR=ON` selects the actual pinned
+external library; absence explicitly refuses creation. TokenizerInfo is the
+original serialized HF-derived object, prepared by an unexecuted build-only
+tool. Candidate dependency pin does not prove installed reference identity.
+
+Reply windows borrow immutable kept tokens/parents/sorted row indices/I32 bit
+arrays until next window/advance/close. Explicit holds prevent close; constraints
+retain the compiler. Compiler close is exclusive. Parent-first trees and finite
+first-party scratch admission are checked before walking; original matcher
+errors poison only the reply. Original opaque allocation estimates/unknown
+flags are separate from exact first-party bytes. No prior engine layout changes
+and no complete native CUDA mask/controller/client capability is established.
+[Scope and remaining gates](GRAMMAR-CONSTRAINT.md).
+
 Additive rows_gather ABI1 wraps existing selected-row args plus admitted
 max_grid_y; reports exact original iterator and vectorized16/generic128x8
 selection. Existing SmallIndex and last-axis gather public layouts/entries stay

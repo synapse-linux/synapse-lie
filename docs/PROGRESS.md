@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original grammar constraint/window control — source WIP, 2026-10-07
+
+Adds shared C17 compiler ownership, original DFS/rollback/reindex/think-end/
+advance control and concrete Stream draft pruning before forward. The actual
+original optional XGrammar compiler/matcher is isolated behind a C ABI; all271
+official original files and37 exact DLPack gitlink files/licenses are imported
+independently. Candidate version0.2.8 is not installed reference identity.
+Counted choice JSON preserves original quoted alternatives and escaped NUL.
+First-party fixed scratch is budgeted; opaque external bytes are explicitly
+unknown rather than invented exact fit. No inference worker/event/queue/wait.
+
+Only source/provenance/format/archive/checkpoint work occurs; no compile/test/
+SAN/SDK/GPU/model/performance. Prepared real-library CPU fixture and original
+HF tokenizer artifact builder remain unrun. CUDA original Torch mask,
+controller/client admission, request specs/compiler reuse, configuration/
+single-engine and grouped qualification still remain.
+[Current scope and remaining full path](GRAMMAR-CONSTRAINT.md).
+
 ## Original wider selected-row gather fallback — source WIP, 2026-10-07
 
 Concrete capture now selects original gather_out for>16 indices or non32-bit

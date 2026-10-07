@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+## Original grammar reply state — source WIP
+
+A shared C17 constraint owns one original optional XGrammar matcher, an owner
+thread and bounded DFS scratch. An active matcher has already taken the pending
+root. Original speculative accept/fill/rollback restores it after a successful
+window, including rollback of terminal children which are not kept. Inactive
+paths activate only after think_end; speculative activation is local to that
+path and does not publish permanent active state. Original chosen-token advance
+can mutate a prefix before failure; failed constraints remain closable and are
+never replayed or silently replaced.
+
+Stream preparation trims the actual draft list before forwarding. A matcher
+error marks only that Stream failed; the collective caller still must drop its
+held GDN rows and finish its physical slot. Window loans expire on the next
+prepare/advance/close; retained constraints prevent compiler/reply destruction.
+These new sources remain uncompiled/unrun; CUDA mask/controller/client and
+original tokenizer identity qualification remain. [Scope](GRAMMAR-CONSTRAINT.md).
+
 Original wider selected-row gather now reads the same immutable full source
 through capture retirement, using original vectorized16 or generic scatter/
 gather. Original chunk order, three HOST frontiers and capture-before-State

@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+## Shared grammar resource/control projections — source WIP
+
+The new library exposes exact first-party compiler and reply scratch metadata
+bytes, serialized tokenizer input bytes, bounded row/vocabulary geometry,
+constraint/hold counts, original active/finished/failed state and successful
+window input/kept/constrained rows. `advanced_tokens` counts successful ignored
+inactive tokens and matcher accepts before a terminal/failure; ignored tokens
+after termination do not increment it. A failed DFS can mutate its matcher
+without publishing a completed window or incrementing window success counters.
+
+Original compiler cache/compiled grammar bytes are estimates. External live
+tokenizer/matcher/allocator bytes remain unknown, with explicit zero known
+flags; never add them as exact aggregate fit. Compiler max_threads8 is original
+compilation policy, not inference parallelism. These library fields are not
+HTTP metrics, successful GPU masks/tokens, throughput or reactive gain. Native
+controller/client exports and grouped checks remain. [Scope](GRAMMAR-CONSTRAINT.md).
+
 Selected-row gather plans now report original iterator dimensions/strides,
 actual vectorized16/generic128x8 launch and admitted hardware grid cap. Capture
 metadata includes the actual bounded SDK profile count through maximum_batch,

@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+New unqualified source converts original grammar constraint/window/advance
+control to a shared C17 library with the same optional original XGrammar
+compiler/matcher behind a private ABI. It preserves draft pruning before
+forward, speculative rollback, thinking activation and reply-local failures.
+Frozen official dependency sources/licenses are retained independently. CUDA
+logit masking and collective/client wiring remain; prepared controls and the
+original tokenizer artifact tool are uncompiled/unrun. No native structured
+serving, GPU parity or performance follows. [Scope](docs/GRAMMAR-CONSTRAINT.md).
+
 Unqualified C17 source now connects original raw-target logprob capture to the
 shared inference core. It preserves original chunking, selected rows, LSE,
 gather/key/I64 top-k order and three separate HOST frontiers before State commit.

@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Original grammar control now has shared C17 source for compiler ownership,
+Constraint._window DFS, exact speculative rollback/reindex/think-end and
+advance, with concrete Stream draft pruning before forward. The actual optional
+original XGrammar dependency is retained, without a surrogate matcher or
+TraverseDraftTree shortcut. Candidate0.2.8 source is independently pinned;
+installed reference versions remain unknown. Original CUDA Torch masks and
+collective/client/request-spec/model-compiler-reuse wiring remain, followed by
+grouped checks; prepared source is uncompiled/unrun and implies no native
+structured output, whole-engine parity or throughput. [Scope](GRAMMAR-CONSTRAINT.md).
+
 Selected-row source now connects original first-dimension vectorized16 and
 generic128x8 gather_out fallback beyond SmallIndex, with original eligibility/
 geometry/byte-offset/load/store bodies and unchanged original chunk widths.

@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Original grammar constraint source WIP — 2026-10-07
+
+feature/dgx-spark continues functional source before grouped checks. Only
+independent official fixed-pin XGrammar/DLPack source acquisition and local
+source/provenance/format/archive/checkpoint work occurs. No own build/test/SAN/
+SDK/GPU/model/hash/conversion/model download/install/tuning/reference restart
+or remote action. No own .157/.158/.161/TB job/build/client/handle/lease/window/
+waiter/reservation exists or is planned. Root peer r50 .161 build remains
+peer-owned, with no own grant or standing window. Informational cross-thread
+messages are already authorized, requiring no new ACK. Fresh ownership/lease
+still precedes eventual own SDK/GPU work. [Source scope](GRAMMAR-CONSTRAINT.md).
+
 ## Original selected-row gather source WIP — 2026-10-07
 
 feature/dgx-spark continues source blocks before grouped checks. Only official

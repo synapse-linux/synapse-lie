@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+Original optional XGrammar0.2.8, commit97787376faee5ed8466cfad57c99855e4ce2f6aa,
+is retained independently in xgrammar-97787376fa:271 unchanged official files
+and Apache2 license, including picojson's original embedded BSD2 notice. Its
+mandatory DLPack gitlinkbbd2f4d32427e548797929af08cfe2a9cbb3cf12 supplies37
+unchanged official files/Apache2 license. source.json inventories retain each
+path/bytes/SHA256 and archive/URL identity; no frozen vendor byte is patched.
+Only original non-TVM C++ compiler/matcher sources are optionally built behind
+a private C ABI; C17 owns control/window/lifetimes. Default absence refuses
+compilation, never substitutes another matcher. No dependency installation or
+compile/SDK/GPU/model acceptance occurs. Candidate version is not installed
+reference identity. [Source and qualification boundary](../docs/GRAMMAR-CONSTRAINT.md).
+
 Original first-dimension vectorized gather now retains independently fetched
 IndexKernelUtils.cu/LICENSE at PyTorch9186a08b2c in the index-gather capsule,
 with exact official URL/bytes/SHA256. Ten selected memory/eligibility/vector
