@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Local original concatenation source checkpoint — 2026-10-07
+
+feature/dgx-spark adds original sampling cat source/C17 control. Debug/sanitizer,
+original HOST metadata and template syntax pass; no tensor/CUDA math or model
+action occurs. Three small official files are fetched at the recorded pin.
+No own .158/.161/.157/TB job/build/client/lease/window/waiter/reservation/live
+handle is created. Root's separately admitted .161 captures/closures are peer
+information, not this worktree's qualification or future admission. Functional
+integration still precedes new GPU/evaluation campaigns. [Source/receipt](CUDA-CAT.md).
+
 ## Local original nucleus mass source checkpoint — 2026-10-07
 
 feature/dgx-spark composes the ten original one-rank mass operations in C17.

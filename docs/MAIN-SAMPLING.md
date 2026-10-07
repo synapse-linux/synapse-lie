@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original main sampling control and nucleus HOST rule
 
+Original2-D cat source and C17 control now support BF16 group concatenation,
+F32 packets and opaque8-byte padding/packed shares, including expanded shard
+widths. All original NVIDIA paths/batch metadata remain; HOST checks pass.
+Shares/packet binding, group/main selection and CUDA bit-copy remain open.
+[Exact scope](CUDA-CAT.md).
+
 The original one-rank mass producer now has C17 composition: all ten separate
 stages, both maximum reductions, original temperature clamp/reciprocal and
 explicit temporary-buffer reuse. HOST source/order checks pass; scaled/mass

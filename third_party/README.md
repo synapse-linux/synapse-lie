@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+Original PyTorch9186a08b2c cat source retains17 definitions from Shape.cu and
+MemoryAccess.cuh; four execution kernels gain uniform guards. Three untouched
+official indexing files extend the URL/bytes/SHA inventory at the same pin.
+Generated numerical source/translated C17 selectors retain MIT AND BSD-3-Clause
+and original BSD3 notice. Private opaque types/metadata remain inside numerical
+code; no ATen runtime or upstream type is added to the C ABI. Original HOST
+methods compile over inert endpoints only; template syntax/source hashes do
+not confer CUDA bit-copy, model, main sampling or performance parity.
+[Current scope](../docs/CUDA-CAT.md).
+
 MIT C17 nucleus mass composition translates the unchanged TensorFold17c73e18
 `cuda.sampling.nucleus_rows` prefix through its shared numerical components.
 No existing CUDA numerical body or runtime dependency changes. Original

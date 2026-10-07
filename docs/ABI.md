@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Independent cuda_cat.h ABI1 supplies2-D equal-width scalar2/4/8 concatenation
+on axis0/1. HOST descriptors are immutable through return, and every used GPU
+loan survives completion/drain. Read-only input overlap is allowed; output/
+guard alias is refused before submission across all batches. Original prefix
+alignment/max/offset metadata is C17-owned. No existing layout, capability,
+hot allocation/query/readback/event/worker/wait or State publication changes.
+New numerical source/main selection need coherent later acceptance. [Scope](CUDA-CAT.md).
+
 Independent cuda_nucleus_mass.h ABI1 composes ten original one-rank stages on
 the borrowed stream. Checked component and cross-stage bindings precede any
 submission. Only documented exact temporal bindings may overlap; scaled/mass

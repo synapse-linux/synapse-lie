@@ -1,6 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original sampling concatenation under C17 control — 2026-10-07
+
+cuda_cat.h ABI1 supports original2-D BF16/F32/opaque8 domains on axis0/1,
+including expanded shard widths, empty inputs and read-only input aliases.
+Generated source retains17 original definitions and four guarded kernels.
+Contiguous128-input/noncontiguous64-input metadata, vector16-byte, aligned
+load16/8-byte, scalar and strided paths retain original grids and persistent
+alignment/max-elements/offset state across batches. All loans validate before
+any submission, including late-batch refusal. No hot allocation/query/readback/
+event/worker/wait or accepted State publication is added.
+
+Debug1 and ASan/UBSan/LeakSanitizer1 pass outside ptrace. Original HOST driver/
+helpers/index predicate match4431 cases/5841 batches, including original capped
+grids at actual full/reduced vocabularies and axis0 expanded-row inputs.
+The initial leading-empty
+recorder assertion1 is preserved; corrected oracle0. HOST template syntax0;
+source regeneration/check0. Three official indexing files extend the same
+pinned inventory. No CUDA compile, tensor arithmetic, model/remote/performance
+action occurs. Shares/packet/main selection and request/warm/cut/prefix/pressure
+precede later coherent SDK/GPU/performance acceptance; bench remains AR.
+[Contract and receipt](CUDA-CAT.md).
+
 ## Original nucleus mass composed in shared C17 source — 2026-10-07
 
 cuda_nucleus_mass.h ABI1 queues all ten original one-rank operations, including

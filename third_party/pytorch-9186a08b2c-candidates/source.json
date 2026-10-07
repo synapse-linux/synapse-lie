@@ -81,6 +81,11 @@
       "sha256": "be9c18a6781072348934c6b6429572f251a500046ef53ef62c801234ae98024b",
       "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/cuda/cub.h"
     },
+    "aten/src/ATen/cuda/detail/IndexUtils.cuh": {
+      "bytes": 1729,
+      "sha256": "ef772a733f453eb9ecd269f83a3728ff4272205273c25786ec774cd79e6c1ce4",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/cuda/detail/IndexUtils.cuh"
+    },
     "aten/src/ATen/cuda/detail/IntegerDivider.cuh": {
       "bytes": 4019,
       "sha256": "a8f25f13f760d958eb33c96036ded8540ee5b5183e5f5aadf765c90925bec3fa",
@@ -110,6 +115,16 @@
       "bytes": 62685,
       "sha256": "95cfe8f690e107b2b24983fa6096ebcedbf91b6d2d94e040339202ede275515d",
       "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/BinaryOps.cpp"
+    },
+    "aten/src/ATen/native/CanUse32BitIndexMath.h": {
+      "bytes": 242,
+      "sha256": "80700ea1dc752ac7a4b5582696538a017e27d50bc625f2b2cf1f2a48613c1839",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/CanUse32BitIndexMath.h"
+    },
+    "aten/src/ATen/native/IndexingUtils.cpp": {
+      "bytes": 745,
+      "sha256": "4020a97d09b277d01236e0dacb2f246e931b9f8f3358ad47e84f4fa8edc2e4f7",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/IndexingUtils.cpp"
     },
     "aten/src/ATen/native/ReduceOps.cpp": {
       "bytes": 85677,

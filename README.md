@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Original2-D BF16/F32/8-byte concatenation now has shared C17 control, all four
+original NVIDIA dispatch paths and17 retained definitions. Debug/sanitizer
+controls pass;4431 original HOST cases match5841 batches. CUDA bit-copy and
+shares/main selection remain open. [Exact scope](docs/CUDA-CAT.md).
+
 Original nucleus mass now has a shared C17 ten-operation composition, retaining
 both maxima, separate numerical stages and explicit temporary-buffer lifetimes.
 One Debug/sanitizer control passes;240 original HOST cohorts match2400 operation

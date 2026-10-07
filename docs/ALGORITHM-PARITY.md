@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Original sampling cat now has C17 batched control and17 retained numerical
+definitions. All four NVIDIA paths and original cumulative metadata remain.
+Debug/sanitizer and4431 original HOST cases/5841 batch plans pass; HOST template
+syntax passes. CUDA bit-copy and actual shares/group/main selection remain
+unqualified, followed by request/warm/cut/prefix/pressure and integrated
+SDK/GPU/performance gates. [Current scope](CUDA-CAT.md).
+
 Original one-rank nucleus mass now has actual shared C17 composition of ten
 separate stages, including both maxima and original temporal workspace reuse.
 Debug/sanitizer controls and240 original HOST cohorts/2400 operation traces
