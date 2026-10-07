@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Original CUDA grammar mask source WIP — 2026-10-07
+
+feature/dgx-spark continues functional source before grouped checks. Only
+independent official small fixed-pin Torch source/license acquisition and local
+materialization/identity/format/archive/checkpoint work occurs. No own build/
+test/SAN/SDK/GPU/model/hash/conversion/model download/install/tuning/reference
+restart or remote action. No own .157/.158/.161/TB job/build/client/handle/lease/
+window/waiter/reservation exists or is planned. Root r51/r52 .161 gates remain
+peer-owned; own non-use replies confer no grant or standing window. Fresh own
+SDK/GPU admission/ownership/lease still precedes later runtime work. Informational
+cross-thread messages are already authorized, needing no new ACK.
+[Source and boundaries](CUDA-GRAMMAR-MASK.md).
+
 ## Original grammar constraint source WIP — 2026-10-07
 
 feature/dgx-spark continues functional source before grouped checks. Only

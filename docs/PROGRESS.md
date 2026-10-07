@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original Torch CUDA grammar mask — source WIP, 2026-10-07
+
+Adds separate original U8 arange/shift/AND, bool conversion/padding/inversion,
+BF16 clone/masked fill and original advanced index gather/scatter. C17 owns
+exact iterator/alignment/launch policy and the finite shared-queue mask owner.
+The original bits/index HOST transfer frontiers use the existing completion;
+parent sampling's checked later generation retires final mask work, without
+a new final mask event. Actual allocations/submissions/completions stay distinct.
+Four official fixed-pin files/licenses are independently retained;16 new and63
+inherited numerical definitions preserve original bodies/guards. First failed
+materialization1 and corrected0 are retained. No compile/test/SAN/SDK/GPU/model/
+performance occurs. Controller/client/spec/compiler reuse/configuration/single
+engine and all grouped qualification remain. [Scope](CUDA-GRAMMAR-MASK.md).
+
 ## Original grammar constraint/window control — source WIP, 2026-10-07
 
 Adds shared C17 compiler ownership, original DFS/rollback/reindex/think-end/

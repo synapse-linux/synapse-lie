@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+The original Torch grammar CUDA mask now materializes16 selected definitions
+plus63 inherited pointwise bodies, with only uniform kernel guards and an
+additive private Byte=0/U8 cast facade. Four official pinned files (LICENSE,
+TensorAdvancedIndexing.cpp, PadNd.cpp, AccumulateType.h) are independently fetched
+in pytorch-9186a08b2c-grammar-mask with URL/bytes/SHA256. All previous frozen
+PyTorch/TensorFold/XGrammar/DLPack bytes and materializations remain unchanged.
+Original clone/pad/memcpy/advanced index/control are retained; no fused mask,
+ATen runtime or CPU numerical model operation. First-party C17 lifetime/resource
+policy is MIT; original numerical source keeps BSD3 attribution. The initial
+failed materialization1 is preserved; corrected source0 is not compile/SDK/GPU/
+algorithm/performance acceptance. [Scope](../docs/CUDA-GRAMMAR-MASK.md).
+
 Original optional XGrammar0.2.8, commit97787376faee5ed8466cfad57c99855e4ce2f6aa,
 is retained independently in xgrammar-97787376fa:271 unchanged official files
 and Apache2 license, including picojson's original embedded BSD2 notice. Its

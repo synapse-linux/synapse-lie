@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Original Torch grammar masking now has a concrete C17 shared-queue owner and
+separate original CUDA operators in source. It preserves U8/bool/BF16 dispatch,
+memcpy for contiguous clones/copies, original128x4 advanced indexing, eligible
+vectorized16 and original bits/index transfer HOST frontiers. Final mask loans
+retire only after a newer checked parent generation on the same bridge, with
+no extra final mask event. Controller/client/spec/compiler reuse/configuration
+still remain; new and preceding sources are uncompiled/unrun/unqualified.
+[Coverage and grouped acceptance gates](CUDA-GRAMMAR-MASK.md).
+
 Original grammar control now has shared C17 source for compiler ownership,
 Constraint._window DFS, exact speculative rollback/reindex/think-end and
 advance, with concrete Stream draft pruning before forward. The actual optional

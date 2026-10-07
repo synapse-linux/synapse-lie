@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+## Original CUDA grammar mask state — source WIP
+
+An admitted C17 owner retains private bit/index/mask/clone storage and mutable
+DEVICE logits/immutable guard. BITS and optional ROWS preserve the separate
+original transfer HOST frontiers using the existing completion. SUBMITTED
+retains final GPU loans until a strictly newer checked/retired parent generation
+on that same ordered bridge. No-mask windows submit nothing. Runtime faults
+poison the owner; abort drains only its queue, never retires parent tickets or
+rolls back mutated logits. Holds and failed drains prevent unsafe close.
+
+Constraint window/advance and actual CUDA masking are now concrete shared
+libraries in source, but collective/controller/client admission remains to be
+connected. All new/preceding source runtime, lifetime and numerical qualification
+is pending grouped checks. [Scope](CUDA-GRAMMAR-MASK.md).
+
 ## Original grammar reply state — source WIP
 
 A shared C17 constraint owns one original optional XGrammar matcher, an owner

@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "created_utc": "2026-10-07T09:54:52.500310+00:00",
+  "branch": "feature/dgx-spark",
+  "source_parent": "89e8a66200eb3b98a70f545e87a7e93b51c493cb",
+  "status": "uncompiled-untested-functional-source",
+  "source_scope": [
+    "Original separate Torch CUDA grammar operations, advanced gather/clone/masked-fill/scatter",
+    "Shared bounded C17 reactive mask owner borrowing inference allocator and completion",
+    "Prepared CPU dispatch metadata controls; not executed"
+  ],
+  "original_vendor_inventories_verified": {
+    "pytorch-9186a08b2c-candidates": 80,
+    "pytorch-9186a08b2c-logprobs": 10,
+    "pytorch-9186a08b2c-index-gather": 2,
+    "pytorch-9186a08b2c-grammar-mask": 4,
+    "third_party/xgrammar-97787376fa": 271,
+    "third_party/xgrammar-97787376fa/3rdparty/dlpack": 37
+  },
+  "inherited_original_definitions": 63,
+  "additional_original_definitions": 16,
+  "new_uniform_guard_additions": 2,
+  "inference_workers_added": 0,
+  "events_added": 0,
+  "queues_added": 0,
+  "actual_handles_and_plans_reported_separately": true,
+  "external_tokenizer_matcher_exact_bytes_known": false,
+  "source_command_exits": {
+    "acquire-original-accumulate-r1": 0,
+    "acquire-original-mask-source-r1": 0,
+    "archive-source-r1": 0,
+    "materialize-original-grammar-ops-r1": 1,
+    "materialize-original-grammar-ops-r2": 0,
+    "source-format-r1": 0,
+    "source-identity-r1": 0
+  },
+  "retained_failure": "materialize-original-grammar-ops-r1: incorrect whitespace/macro source anchor, exit1; exact original anchor corrected in r2 exit0",
+  "source_archive": "evidence/grammar-cuda-mask-dev-r1/source-checkpoint-r1",
+  "source_checkpoint_manifest_sha256": "8c29497ebb7bb6ce0f3872100b70d046df2bae20ebf3ef4b5d257a10440ba86b",
+  "archived_source_files_before_receipt": 31,
+  "all_archived_members_verified": true,
+  "evidence_directory": "evidence/grammar-cuda-mask-dev-r1",
+  "remaining": [
+    "Collective/controller/client prompt and decode grammar wiring",
+    "Request specification/refusal/model compiler reuse and remaining configuration/single-engine branches",
+    "Grouped CTest/lifetime/parser/metrics and ASan/UBSan",
+    "Installed original SDK/tokenizer/backend verification",
+    "Original-weight whole-path State/logits/tokens long/mixed/stochastic/fault/pressure parity",
+    "Matched repeated original/native performance; Terminal Bench last"
+  ],
+  "compiled": false,
+  "tests_run": false,
+  "sanitizers_run": false,
+  "cuda_sdk_build": false,
+  "gpu_run": false,
+  "model_acceptance": false,
+  "native_structured_output_acceptance": false,
+  "numerical_acceptance": false,
+  "fault_acceptance": false,
+  "native_memory_fit_acceptance": false,
+  "performance_acceptance": false,
+  "whole_algorithm_parity_acceptance": false
+}

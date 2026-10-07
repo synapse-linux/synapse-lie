@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+## Original CUDA grammar mask projections — source WIP
+
+Mask plans report admitted DEVICE/pinned/C metadata bytes, distinct from actual
+allocation handles/pin shown in status for partial creation. Allocator physical
+segment overhead remains separately authoritative. Counters distinguish calls,
+no-mask skips, successful kernel/device-copy submissions, checked original
+transfer HOST frontiers and masks completed after parent retirement. The mask
+adds no queue/event/inference worker. These library fields are not HTTP metrics,
+confirmed neural tokens, GPU numerical acceptance, native fit or reactive gains.
+Core/client aggregate admission/export and grouped qualification remain.
+[Scope](CUDA-GRAMMAR-MASK.md).
+
 ## Shared grammar resource/control projections — source WIP
 
 The new library exposes exact first-party compiler and reply scratch metadata

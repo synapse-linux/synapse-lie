@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+## Original CUDA grammar operation/mask ABI — source WIP
+
+`cuda_grammar_ops.h` adds independent ABI1 original U8/bool/BF16 pointwise and
+I64/opaque BF16 advanced indexing contracts. Iterator byte32 eligibility and
+alignment are checked C17 metadata; split64-bit cases refuse. Only original
+masked_fill_ self/output alias is permitted; other used spans/guard are disjoint.
+Contiguous same-dtype copies preserve original CUDA memcpy selection.
+
+`cuda_grammar_mask.h` adds a bounded owner on the SAME borrowed allocator queue/
+completion, per constraint/device lazy shifts, private HOST metadata copies and
+nonblocking original bits/index transfer frontiers. SUBMITTED is not completed;
+take requires a newer checked/retired SAME bridge generation. Abort drains only
+this queue and never retires parent tickets. Partial creation/failed loans remain
+closable only after checked retirement. No existing public layouts change and
+no complete native controller/client capability is established by this source.
+[Scope and remaining gates](CUDA-GRAMMAR-MASK.md).
+
 ## Shared original grammar constraint ABI — source WIP
 
 `grammar.h` adds ABI1 options and independent model compiler/reply owners.

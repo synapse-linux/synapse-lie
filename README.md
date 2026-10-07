@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+New unqualified source supplies the original separate Torch CUDA grammar mask
+sequence and C17 reactive owner: unpack/cast/pad and original advanced gather,
+invert, clone, masked fill and scatter. It preserves the original transfer HOST
+frontiers using the existing completion, with final retirement covered by parent
+sampling. No new event/queue/worker, fused mask or CPU logits operation. Core/
+controller/client wiring and all grouped runtime/GPU/performance gates remain.
+[Current source boundary](docs/CUDA-GRAMMAR-MASK.md).
+
 New unqualified source converts original grammar constraint/window/advance
 control to a shared C17 library with the same optional original XGrammar
 compiler/matcher behind a private ABI. It preserves draft pruning before

@@ -10,6 +10,12 @@ connected by this checkpoint**. It does not establish working native structured
 output, full algorithm parity, device arithmetic, native memory fit or performance.
 No compile, CTest, sanitizer, installed SDK, model or GPU run occurs here.
 
+The subsequent [CUDA mask source](CUDA-GRAMMAR-MASK.md) supplies the separate
+original Torch numerical operators and C17 transfer/frontier owner described
+as remaining below. That advances source coverage only: controller/client/spec/
+compiler reuse and all grouped/installed/GPU acceptance still remain. Historical
+statements below describe this constraint checkpoint alone.
+
 ## Original dependency
 
 TensorFold's optional grammar dependency declares `xgrammar>=0.2.8,<0.3`.
