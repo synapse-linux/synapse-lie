@@ -73,15 +73,37 @@ static lie_status out_projection(lie_cuda_qwen_collective *p,lie_qcol_batch *b,c
 }
 /* Exact original in-place [old;new[:keep]] window update, for one State.
  * The retained control storage is private to this ordered owner. */
-static lie_status shift_one(lie_cuda_qwen_collective *p,lie_qcol_batch *b,uint32_t slot,uint32_t plane,lie_cuda_span rows,uint32_t n,uint32_t channels,uint32_t taps,uint32_t stride,lie_error *e) {
-    lie_cuda_span *window=&p->windows[slot][plane];
+lie_status lie_qcol_shift_window(lie_cuda_qwen_collective *p,lie_qcol_batch *b,lie_cuda_span *window,const int32_t *kept,const int32_t *host_starts,lie_cuda_span rows,uint32_t n,uint32_t channels,uint32_t taps,uint32_t stride,lie_error *e) {
     lie_cuda_span ptr=sub(b->flags[15],0,8),count=sub(b->flags[16],0,4),starts=sub(b->flags[17],0,8);
     TRY(lie_qcol_fill(ptr,(uint64_t)(uintptr_t)window->data,8,p->stream,e));
-    TRY(lie_qcol_fill(count,(uint32_t)p->kept[slot],4,p->stream,e));TRY(lie_qcol_fill(starts,(uint64_t)n<<32,8,p->stream,e));
+    TRY(lie_qcol_fill(count,(uint32_t)*kept,4,p->stream,e));TRY(lie_qcol_fill(starts,(uint64_t)n<<32,8,p->stream,e));
     lie_cuda_window_shift_args a={.abi_version=1,.struct_bytes=sizeof(a),.layers=1,.streams=1,.rows=n,.max_rows=n,.channels=channels,.taps=taps,.row_stride=stride,.layer_stride=(uint64_t)n*stride,
-        .launch=p->shift,.stream=p->stream,.window_loans={window,sizeof(*window)},.kept={p->kept+slot,4},.starts={p->starts[slot],8}};
+        .launch=p->shift,.stream=p->stream,.window_loans={window,sizeof(*window)},.kept={(void *)kept,4},.starts={(void *)host_starts,8}};
     a.buffers[LIE_WINDOW_SHIFT_NEW]=rows;a.buffers[LIE_WINDOW_SHIFT_TABLE]=ptr;a.buffers[LIE_WINDOW_SHIFT_COUNTS]=count;a.buffers[LIE_WINDOW_SHIFT_STARTS]=starts;
     return lie_cuda_window_shift_guard_enqueue(&a,guard(b),e);
+}
+static lie_status shift_one(lie_cuda_qwen_collective *p,lie_qcol_batch *b,uint32_t slot,uint32_t plane,lie_cuda_span rows,uint32_t n,uint32_t channels,uint32_t taps,uint32_t stride,lie_error *e) {
+    return lie_qcol_shift_window(p,b,&p->windows[slot][plane],p->kept+slot,p->starts[slot],rows,n,channels,taps,stride,e);
+}
+/* Slice only the already produced front tensors. Splitting the original
+ * prefill chain does not split/recompute front or the main layer projection. */
+static lie_status prefill_part(lie_cuda_qwen_collective *p,lie_qcol_batch *b,const lie_cuda_gdn_args *whole,const lie_cuda_gdn_io_args *back,
+    uint32_t at,uint32_t rows,lie_cuda_span in,lie_cuda_span out,lie_error *e) {
+    lie_cuda_gdn_args chain=*whole;chain.rows=rows;
+    const unsigned fields[]={LIE_GDN_Q,LIE_GDN_K,LIE_GDN_V,LIE_GDN_G,LIE_GDN_BETA,LIE_GDN_Y};
+    const uint64_t strides[]={(uint64_t)chain.nk*128*4,(uint64_t)chain.nk*128*4,(uint64_t)chain.nv*128*2,(uint64_t)chain.nv*4,(uint64_t)chain.nv*4,(uint64_t)chain.nv*128*2};
+    for(unsigned j=0;j<6;++j)chain.buffers[fields[j]]=sub(whole->buffers[fields[j]],(uint64_t)at*strides[j],(uint64_t)rows*strides[j]);
+    chain.buffers[LIE_GDN_STATE_IN]=in;chain.buffers[LIE_GDN_STATE_OUT]=out;
+    TRY(lie_cuda_gdn_prefill(&chain,guard(b),e));
+    lie_cuda_gdn_io_args part=*back;part.rows=rows;
+    uint64_t pitch=(uint64_t)b->b.layout->projection_width*2;
+    part.buffers[LIE_GDN_IO_P]=sub(back->buffers[LIE_GDN_IO_P],(uint64_t)at*pitch,(uint64_t)rows*pitch);
+    part.buffers[LIE_GDN_IO_Y]=chain.buffers[LIE_GDN_Y];
+    part.buffers[LIE_GDN_IO_OUT]=sub(back->buffers[LIE_GDN_IO_OUT],(uint64_t)at*chain.nv*256,(uint64_t)rows*chain.nv*256);
+    part.buffers[LIE_GDN_IO_XS]=sub(back->buffers[LIE_GDN_IO_XS],(uint64_t)at*chain.nv*16,(uint64_t)rows*chain.nv*16);
+    TRY(lie_cuda_gdn_io_guard_enqueue(&part,guard(b),e));
+    const lie_cuda_span checked[]={out,part.buffers[LIE_GDN_IO_OUT],part.buffers[LIE_GDN_IO_XS]};const uint32_t types[]={0,1,0};
+    return lie_qcol_finite(checked,types,3,guard(b),p->stream,e);
 }
 static lie_status gdn_prefill(lie_cuda_qwen_collective *p,lie_qcol_batch *b,const lie_cuda_gdn_cycle_weights *w,lie_error *e) {
     const uint32_t nk=p->c->key_heads,nv=p->c->value_heads,pw=b->b.layout->projection_width,cw=(2*nk+nv)*128;
@@ -110,14 +132,28 @@ static lie_status gdn_prefill(lie_cuda_qwen_collective *p,lie_qcol_batch *b,cons
         /* Internal chain is the unchanged full original prefill kernel. Front
          * and back validate their complete operands; state banks are derived
          * from the held typed State, never supplied by an external caller. */
-        TRY(lie_cuda_gdn_prefill(&chain,guard(b),e));
         lie_cuda_gdn_io_args back={.abi_version=1,.struct_bytes=sizeof(back),.kind=LIE_GDN_IO_BACK,.rows=s.rows,.nk=nk,.nv=nv,.epsilon=w->epsilon,.launch=p->gdn_io_launch,.stream=p->stream};
         back.buffers[LIE_GDN_IO_P]=f.buffers[LIE_GDN_IO_P];back.buffers[LIE_GDN_IO_Y]=p->temporary[5];back.buffers[LIE_GDN_IO_NORM_W]=w->norm_w;
         back.buffers[LIE_GDN_IO_OUT]=sub(tensor(b,LIE_QWB_GOUT),(uint64_t)s.at*nv*256,(uint64_t)s.rows*nv*256);
         back.buffers[LIE_GDN_IO_XS]=sub(tensor(b,LIE_QWB_GXS),(uint64_t)s.at*nv*16,(uint64_t)s.rows*nv*16);
-        TRY(lie_cuda_gdn_io_guard_enqueue(&back,guard(b),e));
-        const lie_cuda_span checked[]={chain.buffers[LIE_GDN_STATE_OUT],back.buffers[LIE_GDN_IO_OUT],back.buffers[LIE_GDN_IO_XS]};const uint32_t types[]={0,1,0};
-        TRY(lie_qcol_finite(checked,types,3,guard(b),p->stream,e));
+        lie_qcol_snapshot *cut=p->checkpoints[s.slot];
+        if(cut && cut->interior) {
+            if(cut->at!=s.at || !cut->row || cut->row>=s.rows || cut->layers!=p->linear)return LIE_INVALID;
+            lie_cuda_span old=chain.buffers[LIE_GDN_STATE_IN],mid=chain.buffers[LIE_GDN_STATE_OUT];
+            TRY(prefill_part(p,b,&chain,&back,0,cut->row,old,mid,e));
+            /* Original lazy allocation is AFTER the first prefix back. The
+             * prefix state is copied before suffix overwrites the old bank. */
+            if(!cut->rec.data) {
+                TRY(lie_qcol_allocate(p,st->rec.bytes/2,&cut->rec,e));TRY(lie_qcol_allocate(p,st->conv.bytes,&cut->conv,e));
+                for(uint32_t li=0;li<p->view.layout->state.linear_layers;++li)cut->conv_windows[li]=sub(cut->conv,(uint64_t)li*conv_bytes,conv_bytes);
+            }
+            TRY(copy(p,sub(cut->rec,(uint64_t)p->linear*rec_bytes,rec_bytes),mid,rec_bytes,e));
+            TRY(copy(p,cut->conv_windows[p->linear],conv,conv_bytes,e));
+            TRY(lie_qcol_shift_window(p,b,&cut->conv_windows[p->linear],&cut->kept,cut->starts,
+                sub(f.buffers[LIE_GDN_IO_P],0,(uint64_t)cut->row*pw*2),cut->row,cw,3,pw,e));
+            TRY(prefill_part(p,b,&chain,&back,cut->row,s.rows-cut->row,mid,old,e));
+            ++cut->layers;cur=1-cur;
+        } else TRY(prefill_part(p,b,&chain,&back,0,s.rows,chain.buffers[LIE_GDN_STATE_IN],chain.buffers[LIE_GDN_STATE_OUT],e));
         TRY(shift_one(p,b,s.slot,p->linear,f.buffers[LIE_GDN_IO_P],s.rows,cw,3,pw,e));
         p->slots->states[s.slot].cur[p->linear]=1-cur;
         for(unsigned j=0;j<6;++j)TRY(lie_qcol_retire(p,p->temporary+j,e));
@@ -414,8 +450,8 @@ static lie_status commit_role(lie_cuda_qwen_collective *p,unsigned role,lie_erro
 }
 lie_status lie_qcol_commit_prompt(lie_cuda_qwen_collective *p,lie_error *e) {
     if(p->prompt_committed)return LIE_INVALID;
-    TRY(commit_role(p,1,e));p->prompt_committed=1;return LIE_OK;
+    TRY(commit_role(p,1,e));TRY(lie_qcol_checkpoints_boundary(p,e));p->prompt_committed=1;return LIE_OK;
 }
 lie_status lie_qcol_commit(lie_cuda_qwen_collective *p,lie_error *e) {
-    TRY(commit_role(p,0,e));return p->prompt_committed?LIE_OK:commit_role(p,1,e);
+    TRY(commit_role(p,0,e));return p->prompt_committed?LIE_OK:lie_qcol_commit_prompt(p,e);
 }

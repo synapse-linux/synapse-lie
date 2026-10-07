@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Original text prefix admission, complete-front/interior GDN cut, owned
+snapshot/restore/copy-prefix and saved-tail resume now select actual shared
+C17 State/buffers and the device bench. This advances1:1 functional source
+beyond9222e4d5 without build/test/sanitizer/SDK/GPU/model/performance acceptance.
+Startup/warmup, pressure and remaining providers/configuration/statistics still
+precede grouped verification. [Exact current scope](CUDA-PREFIX-STATE.md).
+
 Current unqualified source now selects initial serial MTP in shared prompt
 request control and both positive-confidence/confidence0 mapped producers.
 The device collective bench adopts shared Stream/request completion for AR/MTP.

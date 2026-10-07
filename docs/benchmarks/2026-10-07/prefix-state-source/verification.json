@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "source_parent": "9222e4d55581ecd801f669af45fcf8302627b903",
+  "branch": "feature/dgx-spark",
+  "status": "functional-source-wip-unqualified",
+  "scope": [
+    "original world1 text longest-prefix/spare-copy/in-place admission",
+    "original full-front prefill prefix/suffix cut and bank parity",
+    "bounded owned recurrent/conv/PLE/history/tail snapshots",
+    "main/MTP cache-prefix copies with floor complete pool blocks",
+    "same-queue restore and saved-tail absorption with checked resume publication",
+    "actual device bench admit_text and cached_tokens output"
+  ],
+  "source_archive": "evidence/prefix-state-dev-r1/source-checkpoint-r1/manifest.json",
+  "source_archive_files": 16,
+  "commands": [
+    {
+      "record": "evidence/prefix-state-dev-r1/source-format-r1.command.json",
+      "actual_exit_code": 0,
+      "scope": "source whitespace check only"
+    },
+    {
+      "record": "evidence/prefix-state-dev-r1/archive-source-r1.command.json",
+      "actual_exit_code": 0,
+      "scope": "persistent local source archive only"
+    }
+  ],
+  "failures": "evidence/prefix-state-dev-r1/source-read-and-patch-failures-r1.json",
+  "compiled": false,
+  "tests_run": false,
+  "sanitizers_run": false,
+  "cuda_sdk_build": false,
+  "device_math_accepted": false,
+  "model_state_logit_token_accepted": false,
+  "fault_pressure_accepted": false,
+  "performance_accepted": false,
+  "numerical_cuda_bodies_modified": false,
+  "upstream_fetched": false,
+  "model_hash_conversion_download": false,
+  "sequencing": "Complete remaining functional blocks, grouped build/control/sanitizer checks, integrated original-weight GPU, matched repeated performance, Terminal Bench last.",
+  "remaining": [
+    "constructor warm/full-chunk/partial-cut/one-round/reset selection",
+    "sampling reconfiguration and concrete grammar/logprob/copy providers",
+    "original rounded statistics",
+    "waiting-State scratch suspension/resume and actual pressure/fault qualification",
+    "coherent SDK/vendor rebuild and whole integrated acceptance"
+  ],
+  "own_remote_state": {
+    "jobs": [],
+    "builds": [],
+    "clients": [],
+    "live_handles": [],
+    "leases": [],
+    "windows": [],
+    "waiters": [],
+    "reservations": []
+  },
+  "notes": [
+    "No new test or benchmark campaign; owner directs functional blocks before grouped checks.",
+    "Earlier component/GPU qualification remains source-bound; this checkpoint does not inherit it.",
+    "Receipt is written after the16-file source archive and is not self-hashed within that archive."
+  ]
+}

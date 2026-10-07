@@ -10,6 +10,7 @@ struct lie_original_bench {
     lie_stream *requests[BENCH_USERS];lie_original_emit emit[BENCH_USERS];
     uint32_t slot[BENCH_USERS],limits[BENCH_USERS],admitted[BENCH_USERS],done[BENCH_USERS],counts[BENCH_USERS],finish[BENCH_USERS];
     uint32_t prompt[BENCH_USERS],positions[BENCH_USERS],request_failed[BENCH_USERS],user_for_slot[16];
+    uint32_t cached[BENCH_USERS];
     uint64_t prefill_ns[BENCH_USERS],pp_ns[BENCH_USERS],tg_ns[BENCH_USERS],end_ns[BENCH_USERS];
     int32_t *outputs;uint64_t *times;
 };
@@ -34,7 +35,7 @@ static lie_status original_drive(lie_cuda_qwen_collective *p,lie_original_bench 
         r=lie_cuda_qwen_collective_snapshot(p,&state,e);if(r!=LIE_OK)return r;
         if(!request && state.phase==target)return LIE_OK;
         if(state.phase==LIE_QCOL_IO || state.phase==LIE_QCOL_DEVICE || state.phase==LIE_QCOL_COMMIT ||
-           state.phase==LIE_QCOL_SAMPLING || state.phase==LIE_QCOL_DRAFT_DEVICE) {
+           state.phase==LIE_QCOL_SAMPLING || state.phase==LIE_QCOL_DRAFT_DEVICE || state.phase==LIE_QCOL_RESUME_DEVICE) {
             struct pollfd fds[2]={{lie_wake_fd(notice,LIE_WAKE_NOTICE),POLLIN,0},{lie_cuda_qwen_collective_fd(p),POLLIN,0}};
             if(wait_for(fds,2,10)<0)return LIE_BACKEND_FAILED;
             lie_wake_events events;r=lie_wake_drain(notice,&events,e);if(r!=LIE_OK)return r;
@@ -71,8 +72,10 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
     for(uint32_t finished=0;finished<o->users;) {
         if(interrupted || now_ns()>b->deadline){status=interrupted?130:124;goto done;}
         for(uint32_t i=0;i<o->users;++i)if(!b->done[i] && !b->admitted[i]) {
-            uint32_t accepted;ORIGINAL(lie_cuda_qwen_collective_admit(*owner,n,o->outputs,b->slot+i,b->limits+i,&accepted,&error),"original request admission");
+            lie_cuda_qwen_text_request text={1,sizeof(text),n,o->outputs,o->draft,0,ids,NULL};
+            uint32_t accepted;ORIGINAL(lie_cuda_qwen_collective_admit_text(*owner,&text,b->slot+i,b->limits+i,b->cached+i,&accepted,&error),"original text and prefix admission");
             if(!accepted)break;b->admitted[i]=1;b->user_for_slot[b->slot[i]]=i;b->emit[i]=(lie_original_emit){b,i};
+            ORIGINAL(original_drive(*owner,b,notice,0,LIE_QCOL_IDLE,&error),"original prefix restore retirement");b->prompt[i]=b->cached[i];
             lie_stream_options stream={1,sizeof(stream),n,b->limits[i],plan->collective.depth,c->vocab,o->draft,!o->ignore_eos,ids,original_emit,b->emit+i,SIZE_MAX};
             ORIGINAL(lie_stream_create(&stream,b->requests+i,&error),"original Stream admission");
         }
@@ -165,7 +168,7 @@ done:
     for(uint32_t i=0;i<o->users;++i) {
         lie_stream_status stream={0};if(b->requests[i]){r=lie_stream_snapshot(b->requests[i],&stream,&error);if(r!=LIE_OK)return 4;}
         uint64_t first=b->counts[i]?b->times[(size_t)i*o->outputs]:0,last=b->counts[i]?b->times[(size_t)i*o->outputs+b->counts[i]-1]:0;
-        fprintf(out,"{\"event\":\"request\",\"request\":%u,\"prompt_tokens\":%u,\"outputs\":%u,\"position\":%u,\"finish\":%u,\"outcome\":%u,\"decode_windows\":%"PRIu64",\"drafted\":%"PRIu64",\"accepted\":%"PRIu64",\"timing_scope\":\"shared-round-wall\",\"prefill_window_ns\":%"PRIu64",\"decode_window_ns\":%"PRIu64",\"prefill_to_sample_ns\":%"PRIu64",\"ttft_ns\":%"PRIu64",\"last_output_ns\":%"PRIu64",\"end_ns\":%"PRIu64",\"ids\":[",i,n,b->counts[i],b->positions[i],b->finish[i],b->request_failed[i] || (status && !b->done[i])?1:0,stream.stats.rounds,stream.stats.drafted,stream.stats.accepted,b->pp_ns[i],b->tg_ns[i],b->prefill_ns[i],first,last,b->end_ns[i]);
+        fprintf(out,"{\"event\":\"request\",\"request\":%u,\"prompt_tokens\":%u,\"cached_tokens\":%u,\"outputs\":%u,\"position\":%u,\"finish\":%u,\"outcome\":%u,\"decode_windows\":%"PRIu64",\"drafted\":%"PRIu64",\"accepted\":%"PRIu64",\"timing_scope\":\"shared-round-wall\",\"prefill_window_ns\":%"PRIu64",\"decode_window_ns\":%"PRIu64",\"prefill_to_sample_ns\":%"PRIu64",\"ttft_ns\":%"PRIu64",\"last_output_ns\":%"PRIu64",\"end_ns\":%"PRIu64",\"ids\":[",i,n,b->cached[i],b->counts[i],b->positions[i],b->finish[i],b->request_failed[i] || (status && !b->done[i])?1:0,stream.stats.rounds,stream.stats.drafted,stream.stats.accepted,b->pp_ns[i],b->tg_ns[i],b->prefill_ns[i],first,last,b->end_ns[i]);
         for(uint32_t j=0;j<b->counts[i];++j)fprintf(out,"%s%d",j?",":"",b->outputs[(size_t)i*o->outputs+j]);
         fputs("],\"token_ns\":[",out);for(uint32_t j=0;j<b->counts[i];++j)fprintf(out,"%s%"PRIu64,j?",":"",b->times[(size_t)i*o->outputs+j]);fputs("]}\n",out);
         if(b->requests[i]){r=lie_stream_close(b->requests+i,&error);if(r!=LIE_OK)return 4;}

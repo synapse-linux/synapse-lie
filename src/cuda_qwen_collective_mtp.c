@@ -104,6 +104,7 @@ lie_status lie_qcol_absorb_finish(lie_cuda_qwen_collective *p,uint32_t *ready,li
         }
         p->absorb_saved=1;
     }
+    TRY(lie_qcol_checkpoints_prepare(p,e));
     /* A one-token ending has no shifted rows, but _joined still requires
      * its saved last residual for the first-token MTP absorption. */
     if(!b->count) {p->absorb_complete=1;*ready=1;return LIE_OK;}

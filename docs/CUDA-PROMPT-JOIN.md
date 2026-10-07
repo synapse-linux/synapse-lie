@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Serial prompt joining and initial MTP — unqualified source
 
+Subsequent source work connects original interior cut and remembered text
+prefix/snapshot/restore/cache-copy/resume ownership, still unqualified.
+[Updated implemented and remaining boundary](CUDA-PREFIX-STATE.md). The
+following describes the preceding prompt/initial-MTP source checkpoint.
+
 This is functional source WIP on feature/dgx-spark, following checkpoint
 c2afce26. The owner requests completion of the functional blocks before grouped
 checks. No new compilation, HOST/original control, sanitizer, CUDA SDK, device

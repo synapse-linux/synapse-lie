@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original text prefix/cut/State resume — source WIP, 2026-10-07
+
+The shared C17 collective now owns eight remembered prefixes, original
+longest-match/busy-or-longer-State copy fallback and LIFO order, and registers
+actual kept references with the existing cache policy. Interior prefill cuts
+keep complete projection/front, separate prefix/suffix chains and backs, lazy
+rec/conv snapshot allocation and bank parity. PLE/history/tail snapshots follow
+original absorb/commit order. Cache copies use floor complete pooled blocks
+and separate MTP lengths. State restore and saved-tail MTP use the existing
+queue/completion with appended resume phases. Finished streams discard held
+rows even when a prompt State is retained. The device bench selects admit_text
+and reports cached_tokens.
+
+This advances functional1:1 conversion without new qualification: no compile,
+test, sanitizer, SDK, model/GPU or performance execution. Per owner instruction,
+startup/warmup, pressure-State suspension and remaining providers/configuration/
+statistics precede grouped checks and integrated GPU acceptance. Historical
+evidence retains its recorded scope. [Boundary](CUDA-PREFIX-STATE.md).
+
 ## Serial prompt/initial MTP and shared bench requests — source WIP, 2026-10-07
 
 Connects per-prompt sample/capture/advance/start/first-take/initial-draft order

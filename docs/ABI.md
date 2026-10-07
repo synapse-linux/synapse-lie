@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Additive cuda_qwen_text_request/admit_text owns prompt/point metadata and
+selects the original bounded text-prefix State path. RESUME_STAGE/RESUME_DEVICE
+are appended; existing public layouts remain unchanged. Snapshot ownership
+stays in the C core, retained through same-queue completion/checked failure
+drain. Device/metadata budgets precede mutation. Coherent rebuild and grouped
+control/sanitizer/GPU qualification remain pending.
+[Unqualified contract and limits](CUDA-PREFIX-STATE.md).
+
 Unqualified additive source introduces cuda_index.h and cuda_mapped_sample.h,
 original serial prompt request binding and initial-draft admission/begin.
 Existing public options/status/request structures retain their layouts; new

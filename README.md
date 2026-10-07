@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Current unqualified source also selects original text prefix admission,
+interior prefill cuts, owned snapshots, cache-prefix copies and asynchronous
+State restore in the shared C17 core and device collective bench. Numerical
+CUDA bodies are unchanged. This block remains uncompiled/untested until the
+remaining functional blocks precede grouped checks and integrated GPU tests.
+[Implemented source and remaining gates](docs/CUDA-PREFIX-STATE.md).
+
 The current source work connects serial prompt first-token emission and
 initial MTP drafting to shared C17 request control, including serial attention
 and distinct positive-confidence/confidence0 mapped sampling. The device

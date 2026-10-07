@@ -12,11 +12,12 @@ static lie_status fail(lie_error *e,lie_status r,const char *m) {
     return r;
 }
 lie_status lie_qcol_policy_plan(uint32_t slots,uint32_t depth,uint64_t *out,lie_error *e) {
-    lie_cache_policy_options o={1,sizeof(o),slots,0,256,8192,depth,0,UINT64_C(2)<<30,UINT64_MAX};
+    lie_cache_policy_options o={1,sizeof(o),slots,LIE_QCOL_KEPT,256,8192,depth,0,UINT64_C(2)<<30,UINT64_MAX};
     return lie_cache_policy_plan(&o,out,e);
 }
 static lie_status live(void *ctx,uint64_t *out,lie_error *e) {
     lie_cuda_qwen_collective *p=ctx;lie_memory_live_result v;
+    TRY(lie_qcol_prefix_check(p,e));
     TRY(lie_cuda_memory_live_snapshot(p->memory,&p->live_options,&v,e));
     *out=v.live_bytes;return LIE_OK;
 }
@@ -44,9 +45,7 @@ static lie_status reset(void *ctx,uint32_t slot,lie_error *e) {
     return lie_qcol_state_reset(ctx,slot,e);
 }
 static void drop_kept(void *ctx,uint32_t slot) {
-    /* This AR entry has no remembered-prefix owner yet. No fabricated prefix
-     * references are registered with the policy. */
-    (void)ctx;(void)slot;
+    lie_qcol_prefix_drop(ctx,slot);
 }
 static void ended(void *ctx,uint32_t slot,uint64_t sid) {
     lie_cuda_qwen_collective *p=ctx;(void)sid;p->ended_mask|=1u<<slot;
@@ -56,7 +55,7 @@ static lie_status empty(void *ctx,lie_error *e) {
 }
 lie_status lie_qcol_policy_create(lie_cuda_qwen_collective *p,lie_error *e) {
     uint64_t room,metadata;TRY(live(p,&room,e));TRY(lie_qcol_policy_plan(p->options.slots,p->options.depth,&metadata,e));
-    lie_cache_policy_options o={1,sizeof(o),p->options.slots,0,256,8192,p->options.depth,room,UINT64_C(2)<<30,metadata};
+    lie_cache_policy_options o={1,sizeof(o),p->options.slots,LIE_QCOL_KEPT,256,8192,p->options.depth,room,UINT64_C(2)<<30,metadata};
     lie_cache_policy_ops ops={1,sizeof(ops),live,observe,bytes,resize,reset,drop_kept,ended,empty};
     return lie_cache_policy_create(&o,&ops,p,&p->policy,e);
 }
@@ -96,6 +95,7 @@ lie_status lie_cuda_qwen_collective_make_room(lie_cuda_qwen_collective *p,lie_er
     p->verify_valid=p->sample_valid=0;
     p->phase=LIE_QCOL_FAILED;const uint32_t *ended_slots;uint32_t count;
     TRY(lie_cache_policy_make_room(p->policy,&ended_slots,&count,e));
+    TRY(lie_qcol_prefix_check(p,e));
     (void)ended_slots;(void)count;p->phase=LIE_QCOL_IDLE;return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_admission_snapshot(lie_cuda_qwen_collective *p,lie_cuda_qwen_collective_admission_status *out,lie_error *e) {
@@ -115,7 +115,7 @@ lie_status lie_cuda_qwen_collective_prompt_select(lie_cuda_qwen_collective *p,li
     for(uint32_t i=0;i<p->options.slots;++i) {
         lie_cache_slot_status s;TRY(lie_cache_policy_slot(p->policy,i,&s,e));
         live|=s.phase==LIE_CACHE_SLOT_LIVE && !s.done;
-        if(s.phase==LIE_CACHE_SLOT_FILLING)requests[n++]=(lie_prompt_policy_request){i,p->positions[i],p->prompt_rows[i],0,p->background[i],s.stream_id,p->passed[i]};
+        if(s.phase==LIE_CACHE_SLOT_FILLING)requests[n++]=(lie_prompt_policy_request){i,p->positions[i],p->prompt_rows[i],lie_qcol_prefix_stop(p,i,p->positions[i]),p->background[i],s.stream_id,p->passed[i]};
     }
     lie_prompt_policy_options o=prompt_options(p);return lie_prompt_policy_select(&o,&p->prompt_timing,live,requests,n,out,capacity,count,e);
 }

@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Text prefix/cut/State source WIP — 2026-10-07
+
+feature/dgx-spark continues functional C17 source before grouped verification,
+per owner instruction. Only local source reads/edits/checkpoints: no build/
+test/SDK/model/hash/conversion/GPU campaign, upstream fetch, reference restart,
+dependency installation or remote action. No own .157/.158/.161/TB process/
+build/client/handle/lease/window/waiter/reservation exists or is proposed.
+Peer configuration/source remains peer-owned; fresh global admission/ownership/
+lease still precede later own GPU work. [Scope](CUDA-PREFIX-STATE.md).
+
 ## Serial prompt/initial MTP source WIP — 2026-10-07
 
 feature/dgx-spark proceeds with functional C17 request/initial-MTP/mapped

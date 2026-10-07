@@ -35,7 +35,8 @@ typedef enum {
     LIE_QCOL_IDLE,LIE_QCOL_IO,LIE_QCOL_RUNNABLE,LIE_QCOL_DEVICE,
     LIE_QCOL_READY,LIE_QCOL_COMMIT,LIE_QCOL_FAILED,
     LIE_QCOL_DRAFT_STAGE,LIE_QCOL_DRAFT_DEVICE,LIE_QCOL_DRAFT_PICKS,
-    LIE_QCOL_SAMPLING,LIE_QCOL_SAMPLED
+    LIE_QCOL_SAMPLING,LIE_QCOL_SAMPLED,
+    LIE_QCOL_RESUME_STAGE,LIE_QCOL_RESUME_DEVICE
 } lie_cuda_qwen_collective_phase;
 typedef struct {
     lie_cuda_qwen_collective_phase phase;
@@ -75,6 +76,24 @@ lie_status lie_cuda_qwen_collective_create_with_memory(lie_cuda_qwen_weights *,l
  * A successful request owns the returned physical slot until reset/termination.
  * Empty prompts are outside this text-forward entry. */
 lie_status lie_cuda_qwen_collective_admit(lie_cuda_qwen_collective *,uint32_t prompt_rows,uint32_t requested_outputs,uint32_t *slot,uint32_t *output_limit,uint32_t *accepted,lie_error *);
+/* Full original text/prefix admission. Copies immutable physical prompt IDs
+ * and caller-computed message-start points. Points are sorted/unique and
+ * filtered by the original begin+256 <= point < max(1,prompt_rows-1) rule.
+ * draft enables remembered prompt states even when this model has no MTP;
+ * actual MTP absorption requires a resident head. The bounded original
+ * default keeps eight prefixes, with longest-match, busy/longer-State fork,
+ * LIFO free slots, complete pooled blocks and same-queue snapshot restore.
+ * cached reports the main prefix length, never extra generated output.
+ * A successful cached admission can enter RESUME_STAGE/RESUME_DEVICE;
+ * step/fd must retire it to IDLE before another admission or forward. No new
+ * worker/queue, CPU forward or SSD cache is involved. Existing length-only
+ * admission retains its uncached behavior and public layout. */
+typedef struct {
+    uint32_t abi_version,struct_bytes,prompt_rows,requested_outputs,draft,point_count;
+    const int32_t *prompt;
+    const uint32_t *points;
+} lie_cuda_qwen_text_request;
+lie_status lie_cuda_qwen_collective_admit_text(lie_cuda_qwen_collective *,const lie_cuda_qwen_text_request *,uint32_t *slot,uint32_t *output_limit,uint32_t *cached,uint32_t *accepted,lie_error *);
 /* Between retired rounds, before selecting windows: original oldest-first
  * cache growth and newest-stream termination on pressure. Admission snapshot
  * identifies waiting/ended slots. Waiting pending operands still require

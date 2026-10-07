@@ -16,6 +16,22 @@
 #include <pthread.h>
 #define LIE_QCOL_SLOTS 16u
 #define LIE_QCOL_FLAGS 20u
+#define LIE_QCOL_KEPT 8u
+typedef struct lie_qcol_snapshot {
+    struct lie_qcol_snapshot *next;
+    uint32_t refs,slot,position,mtp_length,row,at,layers,interior,prepared;
+    uint64_t device_bytes;
+    lie_cuda_span rec,conv,ple_tail,tail;
+    /* Retained HOST descriptors for the original window-shift launch. */
+    lie_cuda_span conv_windows[LIE_QWEN_MLX_LAYERS];
+    int32_t kept,starts[2];
+    int64_t history[32];
+} lie_qcol_snapshot;
+typedef struct {
+    uint32_t slot,count;
+    int32_t *ids;
+    lie_qcol_snapshot *snapshot;
+} lie_qcol_prefix;
 typedef struct {
     uint32_t slot,at,rows,logits;
 } lie_qcol_segment;
@@ -47,6 +63,14 @@ struct lie_cuda_qwen_collective {
     lie_io *io;lie_qwen_ple_pipeline *pipeline;
     lie_cuda_qwen_slots *slots;lie_cuda_qwen_slots_view view;
     lie_cache_policy *policy;lie_memory_live_options live_options;
+    lie_qcol_snapshot *snapshots,*checkpoints[LIE_QCOL_SLOTS],*resume_snapshot;
+    lie_qcol_prefix prefixes[LIE_QCOL_KEPT];uint32_t prefix_count;
+    int32_t *source_prompts[LIE_QCOL_SLOTS];
+    uint32_t *source_stops[LIE_QCOL_SLOTS],stop_counts[LIE_QCOL_SLOTS],stop_allocated[LIE_QCOL_SLOTS];
+    uint32_t source_counts[LIE_QCOL_SLOTS],source_draft[LIE_QCOL_SLOTS],cached[LIE_QCOL_SLOTS];
+    lie_status prefix_cleanup_status;lie_error prefix_cleanup_error;
+    uint32_t checkpoint_prepared,checkpoint_boundaries,resume_slot,resume_position,resume_mtp,resume_staged;
+    int32_t resume_token;
     uint32_t prompt_rows[LIE_QCOL_SLOTS],output_limits[LIE_QCOL_SLOTS],ended_mask;
     uint64_t next_stream_id;
     uint64_t passed[LIE_QCOL_SLOTS],timed_round;
@@ -93,6 +117,7 @@ struct lie_cuda_qwen_collective {
     lie_qcol_batch batch[2];
     lie_qcol_batch mtp;
     lie_qcol_batch absorb;
+    lie_qcol_batch resume;
     int32_t *absorb_tokens,*prompt_tokens;
     uint32_t absorb_source[LIE_QCOL_SLOTS],absorb_next[LIE_QCOL_SLOTS];
     lie_cuda_span prompt_lasts[LIE_QCOL_SLOTS];
@@ -155,6 +180,19 @@ lie_status lie_qcol_retire(lie_cuda_qwen_collective *,lie_cuda_span *,lie_error 
 lie_status lie_qcol_owner(lie_cuda_qwen_collective *,uint32_t,lie_error *);
 lie_status lie_qcol_cache_resize(lie_cuda_qwen_collective *,uint32_t,uint32_t,lie_error *);
 lie_status lie_qcol_state_reset(lie_cuda_qwen_collective *,uint32_t,lie_error *);
+lie_status lie_qcol_prefix_check(lie_cuda_qwen_collective *,lie_error *);
+void lie_qcol_prefix_drop(lie_cuda_qwen_collective *,uint32_t);
+lie_status lie_qcol_prefix_release_request(lie_cuda_qwen_collective *,uint32_t,lie_error *);
+uint32_t lie_qcol_prefix_stop(const lie_cuda_qwen_collective *,uint32_t,uint32_t);
+lie_status lie_qcol_checkpoints_begin(lie_cuda_qwen_collective *,lie_error *);
+lie_status lie_qcol_checkpoints_prepare(lie_cuda_qwen_collective *,lie_error *);
+lie_status lie_qcol_checkpoints_boundary(lie_cuda_qwen_collective *,lie_error *);
+lie_status lie_qcol_checkpoints_remember(lie_cuda_qwen_collective *,lie_error *);
+lie_status lie_qcol_prefix_close(lie_cuda_qwen_collective *,lie_error *);
+lie_status lie_qcol_resume_step(lie_cuda_qwen_collective *,lie_error *);
+/* Explicit borrowed window/keep descriptors, retained by their snapshot or
+ * State owner through completion. Uses the same original shift kernel. */
+lie_status lie_qcol_shift_window(lie_cuda_qwen_collective *,lie_qcol_batch *,lie_cuda_span *,const int32_t *,const int32_t *,lie_cuda_span,uint32_t,uint32_t,uint32_t,uint32_t,lie_error *);
 lie_status lie_qcol_policy_plan(uint32_t,uint32_t,uint64_t *,lie_error *);
 lie_status lie_qcol_policy_create(lie_cuda_qwen_collective *,lie_error *);
 /* Small DEVICE control operations. Numerical operators remain the existing
@@ -174,6 +212,7 @@ static inline lie_cuda_span lie_qcol_slice(lie_cuda_span s,uint64_t at,uint64_t 
     return (lie_cuda_span){(char *)s.data+at,bytes};
 }
 static inline uint32_t lie_qcol_mtp_first(const lie_cuda_qwen_collective *p,const lie_qcol_batch *b,uint32_t slot) {
+    if(b==&p->resume && slot==p->resume_slot)return p->resume_mtp;
     return b==&p->mtp && p->draft_active?p->draft_positions[slot]:p->mtp_positions[slot];
 }
 #endif
