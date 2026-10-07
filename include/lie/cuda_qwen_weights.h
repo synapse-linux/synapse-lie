@@ -71,6 +71,13 @@ typedef struct {
  * group reader/packing/upload path; original O_DIRECT/read-ahead and two-layer
  * GPU overlap are separate remaining work, not implied by loading order. */
 lie_status lie_cuda_qwen_weights_load_text(lie_cuda_qwen_weights *,const lie_cuda_qwen_weight_load_control *,lie_error *);
+typedef struct lie_qwen_ple_pipeline lie_qwen_ple_pipeline;
+/* Shared cold loader facade. Starts complete-table page reads at each PLE
+ * point and seals startup on success/failure. Caller then waits/polls the
+ * pipeline on its existing wake BEFORE State construction, also on failure.
+ * Read errors are consumed after all started reads retire; this function does
+ * not cancel those reads or move this engine policy into a bench/HTTP client. */
+lie_status lie_cuda_qwen_weights_load_text_tables(lie_cuda_qwen_weights *,lie_qwen_ple_pipeline *,const lie_cuda_qwen_weight_load_control *,lie_error *);
 lie_status lie_cuda_qwen_weights_unload(lie_cuda_qwen_weights *,uint32_t group,lie_error *);
 lie_status lie_cuda_qwen_weights_snapshot(lie_cuda_qwen_weights *,lie_cuda_qwen_weight_state *,lie_error *);
 /* A pin prevents load/unload/close. Release only after every consuming GPU

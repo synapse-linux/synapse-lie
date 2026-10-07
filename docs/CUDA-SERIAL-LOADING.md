@@ -44,6 +44,44 @@ locking. Graph warm, synthetic prompt warm/reset and prefix cache follow.
 
 ## Shared C core and actual acceptance
 
+The actual serial bench now creates its notified sparse pipeline before weight
+loading and enables complete-table startup. `lie_cuda_qwen_weights_load_text_tables`
+starts each table at its PLE loading point, checks completed earlier operations
+at subsequent outer loading boundaries and seals success/failure. The client
+waits on the existing shared wake. Errors are consumed only after all started
+reads and temporary workers retire; failed loading closes through the same
+real retirement without abandoning a read at an arbitrary cleanup deadline.
+
+Generic `lie_table_pages_io` owns queue admission, scratch and temporary pool
+retirement; the PLE pipeline retains mapped parent/range ownership. Its metadata
+shape plan agrees with actual range lengths, without planning allocation or
+mapping/payload access. Every simultaneously live temporary buffer/pool/stack
+is admitted before weight loading. After actual callback completion scratch is
+freed; temporary worker close is advanced by the creator on real queue notices.
+All those workers are gone before State. Original temporary pool exit happens
+inside its background prefetch callback; C retirement is creator-driven.
+
+`lie_cuda_qwen_serial_engine_create_tables` refuses incomplete/failed reads
+before State. Its first PAGES step applies best-effort locks after complete
+State and before graph/synthetic warm. The eligibility expression preserves
+the original all-table byte sum and `budget-total_estimate` predicate; the
+serial client's total estimate is its conservative C admitted envelope, not
+yet the exact original max(startup_peak,serving_peak) capacity estimator.
+Current mapped host objects are distinct per PLE ordinal, so table identity
+already matches the original distinct constructed table objects.
+
+Six focused HOST and six Debug ASan/UBSan controls pass. Tests exercise actual
+synthetic mapped-file reads and the actual original-order resident loader with
+deferred/inert numerical endpoints. Gated reads verify incomplete startup and
+failed loading retain parents; other controls cover normal/read-error draining,
+unrelated result preservation, failed borrowed-release retry, capacity lock
+refusal, partial rollback and failed-close retry. Fake lock syscalls establish
+no OS pinning/fit or GPU inference. `evidence/table-startup-dev-r1` records the
+initial six-pass ordinary campaign, the final four affected controls after
+adding release-retry validation, and the single six-test sanitizer campaign.
+
+Earlier helper/loading controls below retain their historical scope.
+
 `lie_table_pages_plan/prefetch/lock/unlock` in `src/table_pages.c` implement the
 array operations independently of model, HTTP and CUDA. A supplied bounded
 I/O dispatcher owns its workers. The helper creates no threads and allocates
@@ -81,16 +119,17 @@ separately and changed no source.
 
 ## Remaining whole-loader integration
 
-The current benchmark still loads resident weights before constructing the
-sparse PLE pipeline. The standalone helper checkpoint does not select the
-complete overlapping cold path. Remaining work is transient reader-buffer/
-stack admission, submission/retirement during actual weight loading, failed
-startup parent retention, and conditional locking after State construction and
-before graph warm. Original weight read-ahead (eight readers, 128 MiB runs),
+The page lifecycle is now selected by the actual shared serial client. Original
+weight read-ahead (eight readers, 128 MiB runs),
 O_DIRECT 64 MiB pieces/two pinned staging pieces, at most two decoder layers
 queued ahead of GPU work, fine-grained component read/pack order and RoPE
 inverse placement are still separate requirements. Per-matrix/group drains in
 the current bounded reader are not those original overlap boundaries.
+Exact original capacity-estimator selection remains. Whole-file mappings share
+virtual pages between adjacent component ranges, unlike original separate
+array maps. A failed partial munlock can therefore affect a logically retained
+component's rounded page. Original component-map or equivalent page-reference
+ownership must be preserved before accepting physical lock/rollback parity.
 
 Seven affected local controls pass, also in ASan/UBSan with leak/halt settings
 unchanged. Actual synthetic-file pread traces verify the outer component order;

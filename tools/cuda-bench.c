@@ -207,6 +207,7 @@ struct bench_plan {
     lie_flow_options flow;
     lie_qwen_ple_pipeline_options pipeline;
     lie_qwen_ple_pipeline_sizes pipeline_sizes;
+    lie_qwen_ple_startup_sizes table_startup;
     lie_cuda_memory_options memory;uint64_t memory_metadata;
     uint64_t resident,accounted,draft_metadata;
     uint32_t draft_rows;
@@ -271,12 +272,19 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
         p->pipeline.host_budget_bytes=UINT64_MAX;r=lie_qwen_ple_pipeline_plan(host,&p->pipeline,&p->pipeline_sizes,e);if(r!=LIE_OK)return r;p->pipeline.host_budget_bytes=p->pipeline_sizes.total_bytes;
     }
 #endif
+    uint64_t maximum_temporary=0;
     for(uint32_t i=0;i<lie_qwen_model_weights_groups(host);++i) {
         lie_qwen_model_weight_group g;r=lie_qwen_model_weights_group(host,i,&g,e);if(r!=LIE_OK)return r;
         if(!add(&p->resident,g.packed_bytes) || g.temporary_device_bytes>UINT64_MAX-p->resident)return LIE_RESOURCE_LIMIT;
         uint64_t peak=p->resident+g.temporary_device_bytes;
         if(peak>p->weights.device_budget_bytes)p->weights.device_budget_bytes=peak;
         if(g.staging_bytes>p->weights.staging_budget_bytes)p->weights.staging_budget_bytes=g.staging_bytes;
+        if(g.temporary_device_bytes>maximum_temporary)maximum_temporary=g.temporary_device_bytes;
+    }
+    if(o->original_gdn==3) {
+        if(maximum_temporary>UINT64_MAX-p->resident)return LIE_RESOURCE_LIMIT;
+        p->weights.device_budget_bytes=p->resident+maximum_temporary;
+        r=lie_qwen_ple_pipeline_startup_plan(host,&p->table_startup,e);if(r!=LIE_OK)return r;
     }
     size_t sampler;r=lie_sampler_plan(c->vocab,&o->sampling,&sampler,e);if(r!=LIE_OK)return r;
     /* Explicit 64 KiB/request allowance for controller and client metadata;
@@ -326,7 +334,8 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
     }
     if(o->original_gdn && (!add(&p->accounted,p->pipeline_sizes.total_bytes) || !add(&p->accounted,lie_wake_storage())))return LIE_RESOURCE_LIMIT;
     if(!add(&p->accounted,p->weights.device_budget_bytes) || !add(&p->accounted,p->weights.staging_budget_bytes) ||
-       !add(&p->accounted,p->draft_metadata) || !add(&p->accounted,io) || !add(&p->accounted,(uint64_t)p->io.workers*LIE_IO_WORKER_STACK_BYTES) || !add(&p->accounted,(uint64_t)(o->context-o->outputs)*4))return LIE_RESOURCE_LIMIT;
+       !add(&p->accounted,p->draft_metadata) || !add(&p->accounted,io) || !add(&p->accounted,(uint64_t)p->io.workers*LIE_IO_WORKER_STACK_BYTES) || !add(&p->accounted,(uint64_t)(o->context-o->outputs)*4) ||
+       !add(&p->accounted,p->table_startup.total_bytes))return LIE_RESOURCE_LIMIT;
     return LIE_OK;
 }
 struct bench_request {
@@ -499,12 +508,14 @@ done:
     return r;
 }
 static int close_shared(lie_io **io,lie_cuda_qwen_weights **weights,lie_qwen_ple_pipeline **pipeline,lie_wake **notice,lie_error *error) {
-    uint64_t deadline=now_ns()+UINT64_C(30000000000);
     while(*pipeline) {
         lie_wake_events events;if(lie_wake_drain(*notice,&events,error)!=LIE_OK)return 4;
-        lie_status r=lie_qwen_ple_pipeline_close(pipeline,error);if(r==LIE_OK)break;if(r!=LIE_INVALID || now_ns()>=deadline)return 4;
-        struct pollfd fd={lie_wake_fd(*notice,LIE_WAKE_NOTICE),POLLIN,0};if(wait_for(&fd,1,100))return 4;
+        lie_status r=lie_qwen_ple_pipeline_close(pipeline,error);if(r==LIE_OK)break;if(r!=LIE_INVALID)return 4;
+        /* Original failed load waits for every started table read. Timeout or
+         * cancellation cannot free a mapping under nonpreemptible I/O. */
+        struct pollfd fd={lie_wake_fd(*notice,LIE_WAKE_NOTICE),POLLIN,0};if(wait_for(&fd,1,-1))return 4;
     }
+    uint64_t deadline=now_ns()+UINT64_C(30000000000);
     if(*io) {
         if(lie_io_stop(*io)!=LIE_IO_OK)return 4;
         for(;;) {
@@ -582,7 +593,7 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     lie_serial_bench *serial=NULL;
 #endif
     lie_cuda_qwen_execution *slots[BENCH_USERS]={0};
-    int status=0;uint32_t trials=0;uint64_t begin=now_ns(),load_end=0,io_end=0;
+    int status=0;uint32_t trials=0;uint64_t begin=now_ns(),load_end=0,io_end=0,shared_setup_ns=0;
     if(!begin)return 3;
     if(o->resident) {
         fputs("{\"event\":\"input\",\"ids\":[",out);
@@ -593,26 +604,47 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     uint64_t load_start=now_ns();
 #define CHECK(call,label) do { r=(call);if(r!=LIE_OK) { diagnostic(label,r,&error);status=3;goto cleanup; } } while(0)
     CHECK(lie_qwen_model_weights_verify(host,&error),"calibration");
+    if(o->original_gdn==3) {
+        uint64_t setup=now_ns();lie_wake_options wake={10,lie_wake_storage()};
+        CHECK(lie_wake_create(&wake,&notice,&error),"shared read wake");
+        if(lie_io_create_notified(&p.io,notice,&io)!=LIE_IO_OK) {status=3;goto cleanup;}
+        CHECK(lie_qwen_ple_pipeline_create(host,io,notice,&p.pipeline,&pipeline,&error),"shared PLE pipeline");
+        CHECK(lie_qwen_ple_pipeline_startup_enable(pipeline,p.table_startup.total_bytes,&error),"original table startup admission");
+        shared_setup_ns=now_ns()-setup;
+        fprintf(out,"{\"event\":\"table_startup_plan\",\"scope\":\"cold-temporary-readers\",\"tables\":%u,\"readers\":%u,\"source_bytes\":%"PRIu64",\"metadata_bytes\":%"PRIu64",\"scratch_bytes\":%"PRIu64",\"worker_stack_bytes\":%"PRIu64"}\n",
+            p.table_startup.tables,p.table_startup.readers,p.table_startup.source_bytes,p.table_startup.own_bytes+p.table_startup.reader_metadata_bytes,p.table_startup.scratch_bytes,p.table_startup.worker_stack_bytes);
+    }
     if(o->original_gdn)CHECK(lie_cuda_memory_create(&p.memory,&memory,&error),"shared CUDA memory creation");
     CHECK(memory?lie_cuda_qwen_weights_create_shared(host,&p.weights,memory,&weights,&error):lie_cuda_qwen_weights_create(host,&p.weights,&weights,&error),"weight creation");
     if(o->original_gdn==3) {
         struct weight_loading loading={load_start,o->timeout};
         lie_cuda_qwen_weight_load_control control={1,sizeof(control),&loading,weight_loading_before};
-        r=lie_cuda_qwen_weights_load_text(weights,&control,&error);
+        r=lie_cuda_qwen_weights_load_text_tables(weights,pipeline,&control,&error);
         if(r!=LIE_OK) {diagnostic("original text weight loading",r,&error);status=interrupted?130:r==LIE_CANCELLED?124:3;goto cleanup;}
+        for(;;) {
+            lie_wake_events events;CHECK(lie_wake_drain(notice,&events,&error),"table startup notice");
+            uint32_t ready;CHECK(lie_qwen_ple_pipeline_startup_poll(pipeline,&ready,&error),"table startup retirement");
+            if(ready)break;
+            if(interrupted || now_ns()-load_start>(uint64_t)o->timeout*1000000000) {status=interrupted?130:124;goto cleanup;}
+            struct pollfd fd={lie_wake_fd(notice,LIE_WAKE_NOTICE),POLLIN,0};if(wait_for(&fd,1,-1)) {status=3;goto cleanup;}
+        }
+        CHECK(lie_qwen_ple_pipeline_startup_ready(pipeline,&error),"original table reads before State");
+        lie_qwen_ple_startup_state tables;CHECK(lie_qwen_ple_pipeline_startup_snapshot(pipeline,&tables,&error),"retired table startup");
+        fprintf(out,"{\"event\":\"table_startup_retired\",\"started\":%u,\"complete\":%u,\"pending\":%u,\"live_scratch_bytes\":%"PRIu64",\"status\":%u}\n",tables.started,tables.complete,tables.pending,tables.live_scratch_bytes,(unsigned)tables.status);
     } else for(uint32_t i=0;i<lie_qwen_model_weights_groups(host);++i) {
         if(interrupted || now_ns()-load_start>(uint64_t)o->timeout*1000000000) { status=interrupted?130:124;goto cleanup; }
         CHECK(lie_cuda_qwen_weights_load(weights,i,&error),"weight loading");
     }
     load_end=now_ns();
-    if(o->original_gdn) {
+    if(o->original_gdn && o->original_gdn!=3) {
         lie_wake_options wake={10,lie_wake_storage()};CHECK(lie_wake_create(&wake,&notice,&error),"shared read wake");
         if(lie_io_create_notified(&p.io,notice,&io)!=LIE_IO_OK) { status=3;goto cleanup; }
         CHECK(lie_qwen_ple_pipeline_create(host,io,notice,&p.pipeline,&pipeline,&error),"shared PLE pipeline");
-    } else if(lie_io_create(&p.io,&io)!=LIE_IO_OK) { status=3;goto cleanup; }
+    } else if(!o->original_gdn && lie_io_create(&p.io,&io)!=LIE_IO_OK) { status=3;goto cleanup; }
     io_end=now_ns();
+    if(o->original_gdn!=3)shared_setup_ns=io_end-load_end;
     if(o->resident) {
-        fprintf(out,"{\"event\":\"loaded\",\"status\":0,\"load_ns\":%"PRIu64",\"shared_setup_ns\":%"PRIu64"}\n",load_end-load_start,io_end-load_end);
+        fprintf(out,"{\"event\":\"loaded\",\"status\":0,\"load_ns\":%"PRIu64",\"shared_setup_ns\":%"PRIu64"}\n",load_end-load_start,shared_setup_ns);
         if(fflush(out)) { status=3;goto cleanup; }
     }
     uint32_t total=o->resident?o->warmups+o->repetitions:1;

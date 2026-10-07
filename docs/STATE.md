@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+## Selected complete-table startup ownership
+
+Cold table I/O owns an exact future-queue ticket and temporary reader pool.
+Ranges and mapped parents survive all invoked reads, including weight-loading
+failure. Callback completion frees scratch; creator retirement consumes only
+that named result, retries a retained failed release, stops the temporary pool
+and observes its actual worker retirement. Every started operation is drained
+before State. Cold page errors refuse State even when resident weights loaded.
+
+After complete State, shared engine phase PAGES applies conditional best-effort
+locks before GRAPHS. The pipeline owns component lock sets through model usage;
+its borrower gate prevents early parent close. Failed rollback/unlock preserves
+the concrete logical prefix for retry. Whole-file component mappings can share
+rounded OS pages, so retained logical locks are not proof that each physical
+page remains pinned after a failed partial unlock. No pin/fit or DEVICE State
+qualification is inferred from synthetic mapped-file/fake-lock controls.
+
 ## Loaded MTP and outer weight-loading ownership
 
 The catalogue retains checkpoint capability separately from effective loaded

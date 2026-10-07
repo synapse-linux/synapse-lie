@@ -13,6 +13,11 @@ extern "C" {
 typedef struct {lie_weight_mapping *mapping;const void *data;size_t bytes;} lie_table_page_range;
 typedef struct {uint64_t source_bytes;size_t scratch_bytes;uint32_t jobs,readers;} lie_table_page_sizes;
 typedef struct {const lie_table_page_range *ranges;uint32_t count,held,complete;} lie_table_page_locks;
+/* Metadata-only shape accumulation for admission before mappings exist.
+ * Start with a zeroed shape, add each immutable component byte length, then
+ * finish once. The resulting envelope equals the mapped-range plan. */
+lie_status lie_table_pages_shape_add(lie_table_page_sizes *,size_t,lie_error *);
+lie_status lie_table_pages_shape_finish(lie_table_page_sizes *,uint32_t readers,lie_error *);
 /* Pure metadata/FD stat checks; no payload read, page fault, allocation or
  * worker. Ranges retain supplied array order. Every range is split at 16 MiB.
  * Scratch includes exact per-job descriptors and one buffer per possible

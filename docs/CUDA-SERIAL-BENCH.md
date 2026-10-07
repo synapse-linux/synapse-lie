@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original serial benchmark integration
 
+The serial client now selects shared complete-table cold loading: early notified
+pipeline, page reads at the PLE weight-loading point, full retirement before
+State and conditional locks in engine phase PAGES before graphs. The client
+only drives shared lifecycle/wake APIs. Temporary cold reader memory/stacks are
+included in admission and reported separately from sparse gather. Original
+weight-reader/GPU overlap, exact capacity-estimator and full SDK/model/performance
+acceptance remain. [Cold loading contract](CUDA-SERIAL-LOADING.md).
+
 `synapse-lie-bench --gdn-flow serial` now selects the actual shared C17 serial
 engine. Its thin client uses startup/warm, primary cached prefill, first output,
 AR/MTP selection and the lazy independent no-draft twin. Controller, State,

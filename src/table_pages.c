@@ -24,6 +24,27 @@ static int overlap(const void *a,size_t n,const void *b,size_t m) {
     uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;
     return n && m && (x<=y?y-x<n:x-y<m);
 }
+lie_status lie_table_pages_shape_add(lie_table_page_sizes *out,size_t bytes,lie_error *e) {
+    if(!valid_span(out,sizeof(*out),_Alignof(lie_table_page_sizes)) || !bytes ||
+       out->readers || out->scratch_bytes || out->jobs>1048576)
+        return fail(e,LIE_INVALID,"Invalid unfinished table page shape");
+    uint64_t jobs=1+(bytes-1)/LIE_TABLE_PREFETCH_READ_BYTES;
+    if(jobs>1048576-out->jobs || bytes>UINT64_MAX-out->source_bytes)
+        return fail(e,LIE_RESOURCE_LIMIT,"Mapped table page plan exceeds bounded jobs");
+    out->jobs+=(uint32_t)jobs;out->source_bytes+=bytes;return LIE_OK;
+}
+lie_status lie_table_pages_shape_finish(lie_table_page_sizes *out,uint32_t readers,lie_error *e) {
+    if(!valid_span(out,sizeof(*out),_Alignof(lie_table_page_sizes)) || !readers || readers>64 ||
+       !out->jobs || out->jobs>1048576 || out->source_bytes<out->jobs || out->readers || out->scratch_bytes)
+        return fail(e,LIE_INVALID,"Invalid table page shape completion");
+    lie_table_page_sizes s=*out;s.readers=readers<s.jobs?readers:s.jobs;
+    size_t jobs=(size_t)s.jobs*sizeof(page_job);
+    if(jobs>SIZE_MAX-15)return fail(e,LIE_RESOURCE_LIMIT,"Page descriptor storage overflows");
+    jobs=(jobs+15)&~(size_t)15;
+    uint64_t buffers=(uint64_t)s.readers*LIE_TABLE_PREFETCH_READ_BYTES;
+    if(buffers>SIZE_MAX-jobs)return fail(e,LIE_RESOURCE_LIMIT,"Page reader storage overflows");
+    s.scratch_bytes=jobs+(size_t)buffers;*out=s;return LIE_OK;
+}
 lie_status lie_table_pages_plan(const lie_table_page_range *ranges,uint32_t count,uint32_t readers,lie_table_page_sizes *out,lie_error *e) {
     if(!count || count>65536 || !readers || readers>64 ||
        !valid_span(ranges,(size_t)count*sizeof(*ranges),_Alignof(lie_table_page_range)) ||
@@ -37,18 +58,9 @@ lie_status lie_table_pages_plan(const lie_table_page_range *ranges,uint32_t coun
         if(r!=LIE_OK)return r;
         if(overlap(ranges[i].data,ranges[i].bytes,out,sizeof(*out)))
             return fail(e,LIE_INVALID,"Page plan output overlaps immutable table data");
-        uint64_t jobs=1+(ranges[i].bytes-1)/LIE_TABLE_PREFETCH_READ_BYTES;
-        if(jobs>1048576-s.jobs || ranges[i].bytes>UINT64_MAX-s.source_bytes)
-            return fail(e,LIE_RESOURCE_LIMIT,"Mapped table page plan exceeds bounded jobs");
-        s.jobs+=(uint32_t)jobs;s.source_bytes+=ranges[i].bytes;
+        r=lie_table_pages_shape_add(&s,ranges[i].bytes,e);if(r!=LIE_OK)return r;
     }
-    s.readers=readers<s.jobs?readers:s.jobs;
-    size_t jobs=(size_t)s.jobs*sizeof(page_job);
-    if(jobs>SIZE_MAX-15)return fail(e,LIE_RESOURCE_LIMIT,"Page descriptor storage overflows");
-    jobs=(jobs+15)&~(size_t)15;
-    uint64_t buffers=(uint64_t)s.readers*LIE_TABLE_PREFETCH_READ_BYTES;
-    if(buffers>SIZE_MAX-jobs)return fail(e,LIE_RESOURCE_LIMIT,"Page reader storage overflows");
-    s.scratch_bytes=jobs+(size_t)buffers;*out=s;return LIE_OK;
+    lie_status r=lie_table_pages_shape_finish(&s,readers,e);if(r!=LIE_OK)return r;*out=s;return LIE_OK;
 }
 static lie_status read_piece(void *context,uint32_t i,lie_error *e) {
     read_batch *b=context;

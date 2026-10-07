@@ -18,6 +18,10 @@ typedef struct {
  * Plans are metadata-only; virtual bytes are not resident/page-cache bytes. */
 lie_status lie_qwen_ple_host_plan(const lie_qwen_ple_weights *,uint32_t count,uint32_t workers,lie_qwen_ple_host_sizes *,lie_error *);
 lie_status lie_qwen_ple_host_create(const lie_qwen_ple_weights *,uint32_t workers,uint64_t heap_budget,lie_qwen_ple_host **,lie_error *);
+/* Metadata-only whole-table startup envelope, before any map or GPU owner.
+ * Uses exactly the same component lengths as page_ranges, without a VLA or
+ * planning allocation. Original reader bound is eight per table. */
+lie_status lie_qwen_ple_host_page_plan(const lie_qwen_ple_weights *,lie_table_page_sizes *,uint32_t *ranges,lie_error *);
 /* Original startup array order: all shard words, then scales, then biases.
  * Returns borrowed ranges into the existing mappings without payload access.
  * Host/mappings remain alive through page reads and checked lock retirement.

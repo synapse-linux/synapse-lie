@@ -84,10 +84,19 @@ lie_status lie_cuda_qwen_weights_load(lie_cuda_qwen_weights *w,uint32_t i,lie_er
 /* Link/control fixture only. Actual original-order loading is exercised by
  * test-cuda-weight-owner with the real C loading body and deferred copies. */
 lie_status lie_cuda_qwen_weights_load_text(lie_cuda_qwen_weights *w,const lie_cuda_qwen_weight_load_control *c,lie_error *e) {
-    (void)c;
-    for(uint32_t i=0;i<lie_qwen_model_weights_groups(w->host);++i) {
-        lie_status r=lie_cuda_qwen_weights_load(w,i,e);if(r!=LIE_OK)return r;
+    const lie_qwen_mlx_config *config=lie_qwen_model_weights_config(w->host);lie_status r;
+#define STUB_BEFORE(phase,ordinal) do {if(c && c->before) {r=c->before(c->context,phase,ordinal,e);if(r!=LIE_OK)return r;}} while(0)
+    STUB_BEFORE(LIE_QW_LOAD_EMBEDDING,0);r=lie_cuda_qwen_weights_load(w,0,e);if(r!=LIE_OK)return r;
+    uint32_t ple=0;
+    for(uint32_t i=0;i<config->layers;++i) {
+        STUB_BEFORE(LIE_QW_LOAD_DECODER,i);r=lie_cuda_qwen_weights_load(w,i+1,e);if(r!=LIE_OK)return r;
+        if(ple<config->ple_count && config->ple_layers[ple]==i) {
+            STUB_BEFORE(LIE_QW_LOAD_PLE,ple);r=lie_cuda_qwen_weights_load(w,1+config->layers+ple,e);if(r!=LIE_OK)return r;++ple;
+        }
     }
+    STUB_BEFORE(LIE_QW_LOAD_MIXER,0);STUB_BEFORE(LIE_QW_LOAD_HEAD,0);
+    if(config->mtp_layers) {STUB_BEFORE(LIE_QW_LOAD_MTP,0);r=lie_cuda_qwen_weights_load(w,lie_qwen_model_weights_groups(w->host)-1,e);if(r!=LIE_OK)return r;}
+#undef STUB_BEFORE
     return LIE_OK;
 }
 lie_status lie_cuda_qwen_weights_snapshot(lie_cuda_qwen_weights *w,lie_cuda_qwen_weight_state *out,lie_error *e) { (void)e;*out=(lie_cuda_qwen_weight_state){.ready=1,.pins=w->pins};return LIE_OK; }

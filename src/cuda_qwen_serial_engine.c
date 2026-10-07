@@ -16,9 +16,9 @@ static lie_status checked(lie_cuda_qwen_serial_engine *g,uint32_t failed,lie_err
     return LIE_OK;
 }
 static lie_status poison(lie_cuda_qwen_serial_engine *g,lie_status r) {g->phase=LIE_QENGINE_FAILED;return lie_qser_poison(g->model,r);}
-lie_status lie_cuda_qwen_serial_engine_create(lie_cuda_qwen_weights *w,lie_cuda_memory *memory,lie_io *io,
+static lie_status create_engine(lie_cuda_qwen_weights *w,lie_cuda_memory *memory,lie_io *io,
     lie_qwen_ple_pipeline *pipeline,lie_cuda_completion *completion,const lie_cuda_qwen_serial_engine_options *o,
-    const lie_cuda_qwen_serial_cache_markers *m,lie_cuda_qwen_serial_engine **out,lie_error *e) {
+    const lie_cuda_qwen_serial_cache_markers *m,uint32_t tables,uint64_t budget,uint64_t estimate,lie_cuda_qwen_serial_engine **out,lie_error *e) {
     if(!w || !memory || !io || !pipeline || !completion || !span(o,sizeof(*o),_Alignof(lie_cuda_qwen_serial_engine_options)) ||
        o->abi_version!=1 || o->struct_bytes!=sizeof(*o) || o->graphs>1 ||
        !span(out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_engine *)) || *out || overlap(o,sizeof(*o),out,sizeof(*out)))
@@ -46,16 +46,35 @@ lie_status lie_cuda_qwen_serial_engine_create(lie_cuda_qwen_weights *w,lie_cuda_
        cache.kept_peak_metadata_bytes>remaining-cache.metadata_bytes-request_bytes ||
        cache.kept_peak_device_bytes>serial.resources.device_budget_bytes-sizes.device_bytes)
         return fail(e,LIE_RESOURCE_LIMIT,"Original engine cache/request/snapshot envelope exceeds admitted family ceilings");
+    if(tables) {
+        if(budget<estimate)return fail(e,LIE_INVALID,"Original engine table lock capacity receipt underflows");
+        TRY(lie_qwen_ple_pipeline_startup_ready(pipeline,e));
+    }
     lie_cuda_qwen_serial_engine *g=calloc(1,(size_t)bytes);if(!g)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate original engine facade");
     g->options=*o;g->options.serial=serial;g->metadata_bytes=bytes;g->has_markers=m!=NULL;g->markers=*markers;g->marker_ids=(int32_t *)(g+1);
+    if(tables) {g->pages_pipeline=pipeline;g->page_budget=budget;g->page_estimate=estimate;}
     g->markers.openers=g->marker_ids;g->markers.assistant=g->marker_ids+markers->opener_count;
     if(markers->opener_count)memcpy(g->marker_ids,markers->openers,(size_t)markers->opener_count*4);
     if(markers->assistant_count)memcpy(g->marker_ids+markers->opener_count,markers->assistant,(size_t)markers->assistant_count*4);
     lie_cuda_qwen_serial *p=NULL;lie_status r=lie_cuda_qwen_serial_create(w,memory,io,pipeline,completion,&serial,&p,e);g->model=p;
     if(!p) {free(g);return r;}p->engine=g;*out=g;
-    if(r!=LIE_OK) {g->phase=LIE_QENGINE_FAILED;return r;}g->phase=LIE_QENGINE_GRAPHS;g->active=1;return LIE_OK;
+    if(r!=LIE_OK) {g->phase=LIE_QENGINE_FAILED;return r;}g->phase=tables?LIE_QENGINE_PAGES:LIE_QENGINE_GRAPHS;g->active=1;return LIE_OK;
+}
+lie_status lie_cuda_qwen_serial_engine_create(lie_cuda_qwen_weights *w,lie_cuda_memory *memory,lie_io *io,
+    lie_qwen_ple_pipeline *pipeline,lie_cuda_completion *completion,const lie_cuda_qwen_serial_engine_options *o,
+    const lie_cuda_qwen_serial_cache_markers *m,lie_cuda_qwen_serial_engine **out,lie_error *e) {
+    return create_engine(w,memory,io,pipeline,completion,o,m,0,0,0,out,e);
+}
+lie_status lie_cuda_qwen_serial_engine_create_tables(lie_cuda_qwen_weights *w,lie_cuda_memory *memory,lie_io *io,
+    lie_qwen_ple_pipeline *pipeline,lie_cuda_completion *completion,const lie_cuda_qwen_serial_engine_options *o,
+    const lie_cuda_qwen_serial_cache_markers *m,uint64_t budget,uint64_t estimate,lie_cuda_qwen_serial_engine **out,lie_error *e) {
+    return create_engine(w,memory,io,pipeline,completion,o,m,1,budget,estimate,out,e);
 }
 static lie_status progress(lie_cuda_qwen_serial_engine *g,lie_error *e) {
+    if(g->phase==LIE_QENGINE_PAGES) {
+        TRY(lie_qwen_ple_pipeline_startup_lock(g->pages_pipeline,g->page_budget,g->page_estimate,e));
+        g->phase=LIE_QENGINE_GRAPHS;return LIE_OK;
+    }
     if(g->phase==LIE_QENGINE_GRAPHS) {
         if(g->options.graphs)TRY(lie_cuda_qwen_serial_graphs_enable(g->model,e));g->phase=LIE_QENGINE_WARM_BEGIN;return LIE_OK;
     }

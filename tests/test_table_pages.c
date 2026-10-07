@@ -3,6 +3,7 @@
  * mlock/munlock are deterministic HOST controls, not RAM-fit evidence. */
 #include "lie/table_pages.h"
 #include "lie/qwen_ple_host.h"
+#include "lie/qwen_ple_pipeline.h"
 #include "lie/io_pool.h"
 #include "lie/io.h"
 #include "qwen_model_fixture.h"
@@ -21,6 +22,16 @@ static unsigned lock_calls,unlock_calls,refuse_lock,refuse_unlock;
 static atomic_uint preads;
 static atomic_uint_fast64_t bytes_read;
 static uint64_t read_fail_offset;
+static atomic_uint fail_once,gate_reads;
+static pthread_mutex_t gate_mutex=PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t gate_changed=PTHREAD_COND_INITIALIZER;
+static unsigned gate_entered;
+static uint32_t refuse_release;
+lie_io_status __real_lie_io_release(lie_io *,lie_io_ticket);
+lie_io_status __wrap_lie_io_release(lie_io *io,lie_io_ticket ticket) {
+    if(refuse_release) {refuse_release=0;return LIE_IO_FAILED;}
+    return __real_lie_io_release(io,ticket);
+}
 int __wrap_mlock(const void *p,size_t n) {
     assert(p && n);++lock_calls;
     if(lock_calls==refuse_lock) {errno=ENOMEM;return -1;}
@@ -34,6 +45,12 @@ int __wrap_munlock(const void *p,size_t n) {
 ssize_t __real_pread(int,void *,size_t,off_t);
 ssize_t __wrap_pread(int fd,void *p,size_t n,off_t at) {
     atomic_fetch_add(&preads,1);atomic_fetch_add(&bytes_read,n);
+    if(atomic_load(&gate_reads)) {
+        assert(!pthread_mutex_lock(&gate_mutex));++gate_entered;assert(!pthread_cond_broadcast(&gate_changed));
+        while(atomic_load(&gate_reads))assert(!pthread_cond_wait(&gate_changed,&gate_mutex));
+        assert(!pthread_mutex_unlock(&gate_mutex));
+    }
+    if(atomic_exchange(&fail_once,0)) {errno=EIO;return -1;}
     if(read_fail_offset && (uint64_t)at==read_fail_offset) {errno=EIO;return -1;}
     return __real_pread(fd,p,n,at);
 }
@@ -57,6 +74,82 @@ static void wait_notice(lie_wake *wake) {
 }
 static void drain(lie_wake *wake) {
     lie_wake_events events;ok(lie_wake_drain(wake,&events,&error));
+}
+static void gate_begin(void) {assert(!pthread_mutex_lock(&gate_mutex));gate_entered=0;atomic_store(&gate_reads,1);assert(!pthread_mutex_unlock(&gate_mutex));}
+static void gate_wait(unsigned n) {assert(!pthread_mutex_lock(&gate_mutex));while(gate_entered<n)assert(!pthread_cond_wait(&gate_changed,&gate_mutex));assert(!pthread_mutex_unlock(&gate_mutex));}
+static void gate_end(void) {assert(!pthread_mutex_lock(&gate_mutex));atomic_store(&gate_reads,0);assert(!pthread_cond_broadcast(&gate_changed));assert(!pthread_mutex_unlock(&gate_mutex));}
+static lie_status peer(const lie_io_task *task,void *copy,size_t bytes,lie_error *e) {(void)task;(void)e;assert(copy && bytes==4);return LIE_OK;}
+static void close_queue(lie_io **io,lie_wake *wake) {
+    assert(lie_io_stop(*io)==LIE_IO_OK);
+    for(;;) {drain(wake);lie_io_status r=lie_io_close(io);if(r==LIE_IO_OK)break;assert(r==LIE_IO_BUSY);wait_notice(wake);}
+}
+static void async_pages(lie_weight_mapping *m,const void *data,size_t n) {
+    lie_table_page_range range={m,data,n};lie_table_page_sizes shape={0},mapped;
+    ok(lie_table_pages_shape_add(&shape,n,&error));ok(lie_table_pages_shape_finish(&shape,8,&error));
+    ok(lie_table_pages_plan(&range,1,8,&mapped,&error));assert(!memcmp(&shape,&mapped,sizeof(shape)));
+    lie_table_pages_io_sizes s;ok(lie_table_pages_io_plan(&shape,&s,&error));
+    lie_wake *wake=NULL;lie_wake_options wo={8,lie_wake_storage()};ok(lie_wake_create(&wo,&wake,&error));
+    lie_io *io=NULL;lie_io_options qo={2,128,SIZE_MAX,1};assert(lie_io_create_notified(&qo,wake,&io)==LIE_IO_OK);
+    lie_table_pages_io *p=NULL;unsigned before=atomic_load(&preads);
+    assert(lie_table_pages_io_create(&range,1,8,io,s.total_bytes-1,&p,&error)==LIE_RESOURCE_LIMIT && !p);
+    ok(lie_table_pages_io_create(&range,1,8,io,s.total_bytes,&p,&error));assert(atomic_load(&preads)==before);
+    uint32_t argument=77;lie_io_ticket other;assert(lie_io_submit(io,peer,&argument,4,&other)==LIE_IO_OK);
+    gate_begin();ok(lie_table_pages_io_start(p,&error));gate_wait(2);
+    lie_table_pages_io_state state;ok(lie_table_pages_io_snapshot(p,&state,&error));assert(state.started && state.pending && !state.done && state.live_scratch_bytes==shape.scratch_bytes);
+    assert(lie_table_pages_io_start(p,&error)==LIE_INVALID);
+    assert(lie_table_pages_io_close(&p,&error)==LIE_INVALID && p);
+    lie_io_state q;assert(lie_io_snapshot(io,&q)==LIE_IO_OK && !q.stopping);
+    refuse_release=1;gate_end();uint32_t release_failed=0;
+    for(;;) {drain(wake);lie_status r=lie_table_pages_io_step(p,&error);
+        if(r==LIE_BACKEND_FAILED) {assert(!refuse_release && !release_failed++ && p);assert(lie_io_snapshot(io,&q)==LIE_IO_OK && q.borrowed==1);continue;}
+        ok(r);ok(lie_table_pages_io_snapshot(p,&state,&error));if(state.done)break;wait_notice(wake);}
+    assert(release_failed==1);
+    assert(state.status==LIE_OK && !state.pending && !state.retiring && !state.live_scratch_bytes);
+    lie_io_result result;assert(lie_io_take_ticket(io,other,&result)==LIE_IO_OK && result.status==LIE_OK && *(const uint32_t*)result.arguments==77);
+    assert(lie_io_release(io,other)==LIE_IO_OK);ok(lie_table_pages_io_close(&p,&error));assert(!p);
+    close_queue(&io,wake);ok(lie_wake_close(&wake,&error));
+}
+static void pipeline_startup(void) {
+    qwen_model_fixture f;qwen_model_fixture_create(&f);lie_weight_index *index=NULL;lie_qwen_model_weights *model=NULL;
+    ok(lie_weight_index_open(f.directory,&index,&error));ok(lie_qwen_model_weights_bind(index,&f.config,&model,&error));ok(lie_qwen_model_weights_verify(model,&error));
+    lie_qwen_ple_startup_sizes sizes;ok(lie_qwen_ple_pipeline_startup_plan(model,&sizes,&error));assert(sizes.tables==1 && sizes.readers==6 && sizes.source_bytes==720);
+    for(unsigned mode=0;mode<6;++mode) {
+        lie_wake *wake=NULL;lie_wake_options wo={8,lie_wake_storage()};ok(lie_wake_create(&wo,&wake,&error));
+        lie_io *direct=NULL;lie_io_options qo={2,128,SIZE_MAX,1};assert(lie_io_create_notified(&qo,wake,&direct)==LIE_IO_OK);
+        lie_qwen_ple_pipeline *p=NULL;lie_qwen_ple_pipeline_options o={8,4,4,UINT64_MAX};ok(lie_qwen_ple_pipeline_create(model,direct,wake,&o,&p,&error));
+        assert(lie_qwen_ple_pipeline_startup_enable(p,sizes.total_bytes-1,&error)==LIE_RESOURCE_LIMIT);
+        ok(lie_qwen_ple_pipeline_startup_enable(p,sizes.total_bytes,&error));ok(lie_qwen_ple_pipeline_startup_bind(p,model,&error));
+        assert(lie_qwen_ple_pipeline_startup_start(p,1,&error)==LIE_INVALID);
+        atomic_store(&preads,0);atomic_store(&bytes_read,0);if(mode==1)atomic_store(&fail_once,1);
+        gate_begin();ok(lie_qwen_ple_pipeline_startup_start(p,0,&error));gate_wait(6);
+        assert(lie_qwen_ple_pipeline_pin(p,model,direct,8,&error)==LIE_INVALID);
+        ok(lie_qwen_ple_pipeline_startup_seal(p,mode!=5,&error));
+        if(mode==5)assert(lie_qwen_ple_pipeline_close(&p,&error)==LIE_INVALID && p);
+        gate_end();uint32_t ready=0;
+        for(;;) {drain(wake);ok(lie_qwen_ple_pipeline_startup_poll(p,&ready,&error));if(ready)break;wait_notice(wake);}
+        lie_qwen_ple_startup_state state;ok(lie_qwen_ple_pipeline_startup_snapshot(p,&state,&error));
+        assert(state.started==1 && state.complete==1 && !state.pending && !state.live_scratch_bytes);
+        assert(atomic_load(&preads)==6 && atomic_load(&bytes_read)==sizes.source_bytes);
+        if(mode==1)assert(lie_qwen_ple_pipeline_startup_ready(p,&error)==LIE_BACKEND_FAILED);
+        else if(mode==5)assert(lie_qwen_ple_pipeline_startup_ready(p,&error)==LIE_INVALID);
+        else {
+            ok(lie_qwen_ple_pipeline_startup_ready(p,&error));lock_calls=unlock_calls=0;refuse_lock=mode==2 || mode==3?4:0;refuse_unlock=mode==3?1:0;
+            lie_status r=lie_qwen_ple_pipeline_startup_lock(p,720,mode==4?1:0,&error);
+            assert(r==(mode==3?LIE_BACKEND_FAILED:LIE_OK));
+            ok(lie_qwen_ple_pipeline_startup_snapshot(p,&state,&error));
+            assert(state.locked_tables==(mode==0?1u:0u));assert(state.retained_locks==(mode==0?6u:mode==3?3u:0u));
+            if(mode==4)assert(!lock_calls);
+            if(mode==3) {refuse_unlock=unlock_calls+1;assert(lie_qwen_ple_pipeline_close(&p,&error)==LIE_BACKEND_FAILED && p);refuse_unlock=0;}
+            else {
+                unsigned calls=lock_calls;ok(lie_qwen_ple_pipeline_startup_lock(p,720,0,&error));assert(lock_calls==calls);
+                ok(lie_qwen_ple_pipeline_pin(p,model,direct,8,&error));assert(lie_qwen_ple_pipeline_close(&p,&error)==LIE_INVALID && p);ok(lie_qwen_ple_pipeline_unpin(p,&error));
+            }
+        }
+        refuse_lock=refuse_unlock=0;
+        for(;;) {drain(wake);lie_status r=lie_qwen_ple_pipeline_close(&p,&error);if(r==LIE_OK)break;assert(r==LIE_INVALID);wait_notice(wake);}
+        close_queue(&direct,wake);ok(lie_wake_close(&wake,&error));
+    }
+    lie_qwen_model_weights_close(&model);lie_weight_index_close(&index);qwen_model_fixture_close(&f);
 }
 static lie_status submit(lie_io *io,lie_wake *wake,const request *r) {
     lie_io_ticket t;assert(lie_io_submit(io,run,r,sizeof(*r),&t)==LIE_IO_OK);
@@ -135,6 +228,7 @@ static void ple_array_order(void) {
     for(unsigned i=2;i<6;++i)assert(ranges[i].bytes==(i%2?29u:7u)*2);
     lie_qwen_ple_weight_layout l;ok(lie_qwen_ple_weights_layout(w,&l,&error));
     lie_table_page_sizes s;ok(lie_table_pages_plan(ranges,6,8,&s,&error));assert(s.source_bytes==l.table_bytes && s.jobs==6);
+    lie_table_page_sizes shape;uint32_t planned;ok(lie_qwen_ple_host_page_plan(w,&shape,&planned,&error));assert(planned==count && !memcmp(&shape,&s,sizeof(s)));
     lie_table_page_locks locks={0};uint32_t locked;ok(lie_table_pages_lock(ranges,6,&locks,&locked,&error));assert(locked);
     assert(lie_qwen_ple_host_close(&host,&error)==LIE_INVALID && host);
     ok(lie_table_pages_unlock(&locks,&error));ok(lie_qwen_ple_host_close(&host,&error));
@@ -152,6 +246,7 @@ int main(void) {
     lie_weight_file *file=NULL;lie_weight_mapping *mapping=NULL;const void *data=NULL;
     ok(lie_weight_open(path,&file,&error));ok(lie_weight_mapping_open(file,&mapping,&error));
     ok(lie_weight_mapping_view(mapping,0,0,n,&data,&error));mapped_ranges(mapping,data,n,8+(uint64_t)len);
+    async_pages(mapping,data,n);
     ok(lie_weight_mapping_close(&mapping,&error));lie_weight_close(&file);assert(close(fd)==0 && unlink(path)==0);
-    ple_array_order();return 0;
+    ple_array_order();pipeline_startup();puts("Whole-table asynchronous owner, exact shapes, queue loans, six cold/error/lock retirement controls PASS (HOST ONLY)");return 0;
 }

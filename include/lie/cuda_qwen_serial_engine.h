@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 typedef struct lie_cuda_qwen_serial_engine lie_cuda_qwen_serial_engine;
-typedef enum {LIE_QENGINE_GRAPHS,LIE_QENGINE_WARM_BEGIN,LIE_QENGINE_WARM,LIE_QENGINE_WARM_CLOSE,LIE_QENGINE_REQUEST,LIE_QENGINE_READY,LIE_QENGINE_FAILED} lie_cuda_qwen_serial_engine_phase;
+typedef enum {LIE_QENGINE_GRAPHS,LIE_QENGINE_WARM_BEGIN,LIE_QENGINE_WARM,LIE_QENGINE_WARM_CLOSE,LIE_QENGINE_REQUEST,LIE_QENGINE_READY,LIE_QENGINE_FAILED,LIE_QENGINE_PAGES} lie_cuda_qwen_serial_engine_phase;
 typedef struct {
     uint32_t abi_version,struct_bytes,graphs;
     lie_cuda_qwen_serial_options serial;
@@ -42,6 +42,12 @@ lie_status lie_cuda_qwen_serial_engine_plan(const lie_qwen_model_weights *,const
  * queue/thread/event or CPU model forward. Local HOST source/lifetime controls
  * are separate from pending installed SDK/GPU/whole-model qualification. */
 lie_status lie_cuda_qwen_serial_engine_create(lie_cuda_qwen_weights *,lie_cuda_memory *,lie_io *,lie_qwen_ple_pipeline *,lie_cuda_completion *,const lie_cuda_qwen_serial_engine_options *,const lie_cuda_qwen_serial_cache_markers *,lie_cuda_qwen_serial_engine **,lie_error *);
+/* Selected original cold startup: requires the successful sealed/fully
+ * retired table reads before creating complete State. The first engine step
+ * applies the original conditional best-effort page locks after State and
+ * before graphs. Budget/estimate are an admitted capacity receipt, not runtime
+ * RSS or proof that model/context physically fits. Legacy create is unchanged. */
+lie_status lie_cuda_qwen_serial_engine_create_tables(lie_cuda_qwen_weights *,lie_cuda_memory *,lie_io *,lie_qwen_ple_pipeline *,lie_cuda_completion *,const lie_cuda_qwen_serial_engine_options *,const lie_cuda_qwen_serial_cache_markers *,uint64_t budget,uint64_t total_estimate,lie_cuda_qwen_serial_engine **,lie_error *);
 /* Bounded startup/actual request transition; original device-sync boundaries
  * remain explicit blocking original boundaries, not extra inference workers. */
 lie_status lie_cuda_qwen_serial_engine_step(lie_cuda_qwen_serial_engine *,lie_error *);

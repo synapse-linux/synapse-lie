@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+## Selected shared cold-table lifecycle
+
+`table_pages_io.h` adds an opaque creator-owned operation with metadata-only
+admission, start, nonblocking named-result/reader retirement, snapshot and
+checked close. It borrows immutable range/mapping/FDs and a notified queue.
+Read failure is reported only after the invoked work retires. A failed result
+release retains its exact borrowed ticket for retry, never a second take.
+
+Additive PLE pipeline startup APIs own those operations and their ranges,
+seal loading success/failure and drain every started read before State. Sparse
+lookup/session pins refuse incomplete or failed startup. Close preserves maps
+through active reads and failed component unlock. Public sparse option/status
+layouts and legacy creation remain unchanged; private storage growth is planned.
+
+`lie_cuda_qwen_weights_load_text_tables` composes the existing loader and table
+startup in the shared core. `lie_cuda_qwen_serial_engine_create_tables` requires
+successful retirement before State and selects PAGES before GRAPHS. PAGES is
+appended to the phase enum without changing prior phase values. Private engine
+metadata growth is included in its plan. Legacy engine create remains unchanged.
+These contracts do not establish full cold/SDK/model/performance parity.
+
 ## Shared loaded-model and whole text-loading contracts
 
 `lie_qwen_model_weights_bind_load` adds explicit Boolean MTP loading selection.

@@ -6,6 +6,7 @@ struct lie_cuda_qwen_serial_engine {
     lie_cuda_qwen_serial *model;
     lie_cuda_qwen_serial_prompt_warm *warm;
     lie_cuda_qwen_serial_request *request;
+    lie_qwen_ple_pipeline *pages_pipeline;uint64_t page_budget,page_estimate;
     lie_cuda_qwen_serial_engine_options options;
     lie_cuda_qwen_serial_cache_markers markers;
     lie_cuda_qwen_serial_engine_phase phase;

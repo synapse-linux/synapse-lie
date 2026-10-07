@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The serial client now selects shared C17 whole-table PLE startup during weight
+loading. Temporary page buffers/readers retire before complete State; the
+shared engine applies conditional best-effort page locks before graph warm.
+Six focused HOST controls pass, also with Debug ASan/UBSan. Original weight
+O_DIRECT/read-ahead/GPU overlap, installed SDK/model and matched performance
+acceptance remain. [Current loading scope](docs/CUDA-SERIAL-LOADING.md).
+
+Earlier source checkpoints below retain their historical scope.
+
 The serial client now uses shared C17 MTP load selection and the original outer
 weight-loading order: embedding, decoder with attached PLE, mixer, head and MTP.
 Checkpoint metadata stays intact; State plans use actual loaded presence.

@@ -20,6 +20,13 @@ lie_status lie_cuda_window_shift_serial_guard_enqueue(const lie_cuda_window_shif
     (void)a;(void)g;if(e)snprintf(e->message,sizeof(e->message),"Serial numerical window shift is unselected in this HOST owner fixture");return LIE_BACKEND_FAILED;
 }
 lie_wake *lie_qwen_ple_pipeline_wake(const lie_qwen_ple_pipeline *p) {(void)p;return NULL;}
+static unsigned pages_ready,pages_locked;static lie_status pages_lock_status;
+/* Explicit phase-only endpoint. Real mapping/I/O/lock bodies are independently
+ * exercised by table-pages-original-startup-cpu, never by this inert State. */
+lie_status lie_qwen_ple_pipeline_startup_ready(lie_qwen_ple_pipeline *p,lie_error *e) {(void)e;assert(p==(void *)3);return pages_ready?LIE_OK:LIE_INVALID;}
+lie_status lie_qwen_ple_pipeline_startup_lock(lie_qwen_ple_pipeline *p,uint64_t budget,uint64_t estimate,lie_error *e) {
+    (void)e;assert(p==(void *)3 && budget==100 && estimate==90 && streams==1 && weight_pins && pipeline_pins);++pages_locked;return pages_lock_status;
+}
 lie_status lie_qwen_ple_pipeline_admit(lie_qwen_ple_pipeline *p,uint32_t next,uint32_t *yes,lie_error *e) {
     (void)p;(void)e;assert(next<=1);*yes=!(reads[0].active || reads[1].active);return LIE_OK;
 }
@@ -35,6 +42,20 @@ static void *foreign_serial(void *arg) {
 }
 int main(void) {
     model();lie_error e={0};unsigned boundaries=0;
+    for(unsigned failed=0;failed<2;++failed) {
+        lie_cuda_memory *m=memory();lie_cuda_completion *completion=serial_completion();lie_cuda_qwen_serial_engine *g=NULL;
+        lie_cuda_qwen_serial_engine_options o={.abi_version=1,.struct_bytes=sizeof(o),.serial=serial_options(),.request={1,sizeof(o.request),16,2,.7}};
+        pages_ready=0;pages_locked=0;
+        assert(lie_cuda_qwen_serial_engine_create_tables((void *)1,m,(void *)2,(void *)3,completion,&o,NULL,100,90,&g,&e)==LIE_INVALID && !g && !weight_pins && !pipeline_pins);
+        pages_ready=1;assert(lie_cuda_qwen_serial_engine_create_tables((void *)1,m,(void *)2,(void *)3,completion,&o,NULL,89,90,&g,&e)==LIE_INVALID && !g);
+        require(lie_cuda_qwen_serial_engine_create_tables((void *)1,m,(void *)2,(void *)3,completion,&o,NULL,100,90,&g,&e),&e);
+        assert(g->phase==LIE_QENGINE_PAGES && !g->warm && !g->request && !pages_locked);
+        pages_lock_status=failed?LIE_BACKEND_FAILED:LIE_OK;
+        assert(lie_cuda_qwen_serial_engine_step(g,&e)==pages_lock_status && pages_locked==1);
+        assert(g->phase==(failed?LIE_QENGINE_FAILED:LIE_QENGINE_GRAPHS) && !g->warm && !g->request);
+        require(lie_cuda_qwen_serial_engine_abort(g,&e),&e);require(lie_cuda_qwen_serial_engine_close(&g,&e),&e);
+        require(lie_cuda_completion_close(&completion,&e),&e);clean(&m);assert(!weight_pins && !pipeline_pins);
+    }
     for(unsigned graphs=0;graphs<2;++graphs)for(unsigned steps=0;steps<3;++steps) {
         lie_cuda_memory *m=memory();lie_cuda_completion *completion=serial_completion();lie_cuda_qwen_serial_engine *g=NULL;
         lie_cuda_qwen_serial_engine_options o={.abi_version=1,.struct_bytes=sizeof(o),.graphs=graphs,

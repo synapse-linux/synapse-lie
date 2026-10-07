@@ -184,6 +184,17 @@ lie_status lie_qwen_ple_host_gather_layout(const lie_qwen_ple_host *h,uint32_t c
     if(!h)return fail(e,LIE_INVALID,"Missing mapped PLE layout binding");
     return host_plan_known(h->weights,h->groups,h->mapped_virtual_bytes,count,h->workers,out,e);
 }
+lie_status lie_qwen_ple_host_page_plan(const lie_qwen_ple_weights *w,lie_table_page_sizes *out,uint32_t *ranges,lie_error *e) {
+    if(!w || !out || !ranges || !w->shards)return fail(e,LIE_INVALID,"Missing PLE table page shape");
+    lie_table_page_sizes s={0};
+    for(uint32_t i=0;i<w->shards;++i) {
+        lie_affine4_layout raw;lie_status r=lie_affine4_plan(lie_affine4_rows(w->table[i]),w->head_dim,0,&raw,e);if(r!=LIE_OK)return r;
+        const size_t lengths[]={raw.words_bytes,raw.biases_offset-raw.scales_offset,raw.bytes-raw.biases_offset};
+        for(uint32_t k=0;k<3;++k) {r=lie_table_pages_shape_add(&s,lengths[k],e);if(r!=LIE_OK)return r;}
+    }
+    lie_status r=lie_table_pages_shape_finish(&s,LIE_TABLE_PREFETCH_READERS,e);if(r!=LIE_OK)return r;
+    *out=s;*ranges=w->shards*3;return LIE_OK;
+}
 lie_status lie_qwen_ple_host_page_ranges(const lie_qwen_ple_host *h,lie_table_page_range *out,uint32_t capacity,uint32_t *count,lie_error *e) {
     if(!h || !out || !count)return fail(e,LIE_INVALID,"Missing original table page range destination");
     uint32_t n=h->weights->shards*3;

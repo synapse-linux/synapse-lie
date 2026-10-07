@@ -4,18 +4,21 @@
 #include "lie/cuda_affine4.h"
 #include "lie/qwen_mtp_weights.h"
 #include "lie/qwen_draft_weights.h"
+#include "lie/qwen_ple_pipeline.h"
 #include "qwen_model_fixture.h"
 #include <cuda_runtime_api.h>
 #include <assert.h>
 #include <errno.h>
 #include <pthread.h>
+#include <poll.h>
+#include <stdatomic.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
 enum { ALLOC,COPY,DRAIN,FREE,DESTROY,EXPAND,CREATE,NCALLS };
 static unsigned calls[NCALLS],failure[NCALLS],allocations,streams;static int device;
-static size_t reads,fail_read;
+static atomic_size_t reads;static size_t fail_read;
 typedef struct {int fd;off_t at;size_t bytes;} source_read;
 static source_read source_trace[4096];static unsigned source_count,trace_source;
 struct test_cuda_stream { struct { void *dst;const void *src;size_t bytes; } jobs[2];unsigned count; };
@@ -174,6 +177,42 @@ static void original_text_loading(lie_qwen_model_weights *host) {
     }
     for(uint32_t i=0;i<saved.count;++i)free(saved.spans[i].data);
     printf("Original whole text loading: named source read order, %u exact resident spans, %u cancellation/transfer/drain controls and complete budget preflight PASS (HOST STUB ONLY)\n",saved.count,boundaries*3);
+}
+typedef struct {lie_qwen_ple_pipeline *pipeline;uint32_t fail_head,saw_ple,saw_head;} cold_control;
+static lie_status cold_before(void *context,lie_cuda_qwen_weight_load_phase phase,uint32_t ordinal,lie_error *e) {
+    (void)e;cold_control *c=context;lie_qwen_ple_startup_state state;
+    assert(lie_qwen_ple_pipeline_startup_snapshot(c->pipeline,&state,&error)==LIE_OK);
+    if(phase==LIE_QW_LOAD_PLE) {assert(ordinal==0 && !state.started);++c->saw_ple;}
+    if(phase==LIE_QW_LOAD_HEAD) {assert(state.started==1);++c->saw_head;if(c->fail_head)return LIE_CANCELLED;}
+    return LIE_OK;
+}
+static void cold_notice(lie_wake *wake) {
+    struct pollfd fd={lie_wake_fd(wake,LIE_WAKE_NOTICE),POLLIN,0};int r;do {r=poll(&fd,1,5000);} while(r<0 && errno==EINTR);assert(r==1);
+}
+static void cold_loading(lie_qwen_model_weights *host) {
+    for(unsigned failure_case=0;failure_case<2;++failure_case) {
+        reset();trace_source=0;lie_wake *wake=NULL;lie_wake_options wo={8,lie_wake_storage()};assert(lie_wake_create(&wo,&wake,&error)==LIE_OK);
+        lie_io *direct=NULL;lie_io_options qo={2,128,SIZE_MAX,1};assert(lie_io_create_notified(&qo,wake,&direct)==LIE_IO_OK);
+        lie_qwen_ple_pipeline *pipeline=NULL;lie_qwen_ple_pipeline_options po={8,4,4,UINT64_MAX};assert(lie_qwen_ple_pipeline_create(host,direct,wake,&po,&pipeline,&error)==LIE_OK);
+        lie_qwen_ple_startup_sizes plan;assert(lie_qwen_ple_pipeline_startup_plan(host,&plan,&error)==LIE_OK);
+        assert(lie_qwen_ple_pipeline_startup_enable(pipeline,plan.total_bytes,&error)==LIE_OK);
+        lie_cuda_qwen_weights *w=create(host);cold_control c={.pipeline=pipeline,.fail_head=failure_case};
+        lie_cuda_qwen_weight_load_control control={1,sizeof(control),&c,cold_before};
+        assert(lie_cuda_qwen_weights_load_text_tables(w,pipeline,&control,&error)==(failure_case?LIE_CANCELLED:LIE_OK));
+        assert(c.saw_ple==1 && c.saw_head==1);uint32_t ready=0;
+        for(;;) {lie_wake_events events;assert(lie_wake_drain(wake,&events,&error)==LIE_OK);
+            assert(lie_qwen_ple_pipeline_startup_poll(pipeline,&ready,&error)==LIE_OK);if(ready)break;cold_notice(wake);}
+        lie_qwen_ple_startup_state state;assert(lie_qwen_ple_pipeline_startup_snapshot(pipeline,&state,&error)==LIE_OK);
+        assert(state.sealed && state.loaded==!failure_case && state.started==1 && state.complete==1 && !state.pending && !state.live_scratch_bytes);
+        assert(lie_qwen_ple_pipeline_startup_ready(pipeline,&error)==(failure_case?LIE_INVALID:LIE_OK));
+        for(;;) {lie_wake_events events;assert(lie_wake_drain(wake,&events,&error)==LIE_OK);
+            lie_status r=lie_qwen_ple_pipeline_close(&pipeline,&error);if(r==LIE_OK)break;assert(r==LIE_INVALID);cold_notice(wake);}
+        assert(lie_io_stop(direct)==LIE_IO_OK);
+        for(;;) {lie_wake_events events;assert(lie_wake_drain(wake,&events,&error)==LIE_OK);
+            lie_io_status r=lie_io_close(&direct);if(r==LIE_IO_OK)break;assert(r==LIE_IO_BUSY);cold_notice(wake);}
+        assert(lie_wake_close(&wake,&error)==LIE_OK && lie_cuda_qwen_weights_close(&w,&error)==LIE_OK);reset();
+    }
+    puts("Actual original-order weight body selects full-table startup at PLE and drains loading failure: PASS (HOST ONLY)");
 }
 static void *wrong_thread(void *arg) {
     lie_cuda_qwen_weights *w=arg;lie_cuda_qwen_weight_state state;
@@ -354,6 +393,7 @@ int main(void) {
     failure[CREATE]=1;assert(lie_cuda_qwen_weights_create(host,&budgets,&w,&error)==LIE_BACKEND_FAILED && !w);reset();
     shared_weights(host);
     original_text_loading(host);
+    cold_loading(host);
     lie_qwen_model_weights_close(&host);lie_weight_index_close(&idx);qwen_model_fixture_close(&f);
     mtp_weights();
     printf("Weight owner deferred transfers, pins, budgets and %u runtime failure boundaries: PASS (CPU STUB ONLY)\n",cases);return 0;

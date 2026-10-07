@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+## Selected complete-table startup accounting
+
+The cold plan separately counts range metadata, temporary reader metadata,
+scratch buffers, requested reader stacks, source bytes and table/reader bounds.
+All simultaneously live temporary readers are admitted before loading. Temporary
+stack bytes exclude guards/TLS; planned source bytes are neither physical SSD
+traffic nor resident RAM. Sparse gather metrics remain separate from cold reads.
+
+Serial client records `table_startup_plan` and `table_startup_retired`. The latter
+reports completed operations, pending operations and live scratch after actual
+retirement; these are lifecycle counts, not throughput or GPU evidence. Typed
+startup snapshots also expose attempted locks, completely locked tables and
+retained logical component locks. Pin eligibility uses an admitted C envelope;
+exact Python capacity-estimator equivalence remains required. Cold `load_ns`
+includes early shared setup and table retirement; `shared_setup_ns` names that
+setup subset and must not be added to cold load again for serial mode.
+
 ## Whole text-loading accounting
 
 Complete text loading admits total packed resident bytes plus the maximum

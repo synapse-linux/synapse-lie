@@ -4,6 +4,7 @@
 #include "lie/qwen_model_weights.h"
 #include "lie/read_ahead.h"
 #include "lie/io_pool.h"
+#include "lie/table_pages_io.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -25,6 +26,35 @@ typedef struct {
     uint32_t borrowers,cached,pending,ready,consumers,retiring,stopping;
     uint64_t submitted,hits,misses,duplicates,evicted,source_bytes,staged_bytes;
 } lie_qwen_ple_pipeline_state;
+typedef struct {
+    uint64_t own_bytes,reader_metadata_bytes,scratch_bytes,worker_stack_bytes,total_bytes,source_bytes;
+    uint32_t tables,readers;
+} lie_qwen_ple_startup_sizes;
+typedef struct {
+    uint32_t enabled,sealed,loaded,started,complete,pending,locks_attempted,locked_tables,retained_locks;
+    uint64_t source_bytes,live_scratch_bytes;
+    lie_status status;lie_error error;
+} lie_qwen_ple_startup_state;
+/* Original complete-table cold startup, separate from sparse row futures.
+ * Plan admits all simultaneously live temporary readers/buffers/stacks before
+ * GPU/weight loading. Enable creates metadata only. Each table starts at its
+ * original attached PLE weight-loading point, through its existing future
+ * queue and shared wake; no per-request or extra inference worker is created.
+ * Seal on BOTH loading success and failure; poll drains all started reads
+ * before reporting readiness. Started reads are never cancelled on failure. */
+lie_status lie_qwen_ple_pipeline_startup_plan(const lie_qwen_model_weights *,lie_qwen_ple_startup_sizes *,lie_error *);
+lie_status lie_qwen_ple_pipeline_startup_enable(lie_qwen_ple_pipeline *,uint64_t budget,lie_error *);
+lie_status lie_qwen_ple_pipeline_startup_bind(lie_qwen_ple_pipeline *,const lie_qwen_model_weights *,lie_error *);
+lie_status lie_qwen_ple_pipeline_startup_start(lie_qwen_ple_pipeline *,uint32_t ordinal,lie_error *);
+lie_status lie_qwen_ple_pipeline_startup_seal(lie_qwen_ple_pipeline *,uint32_t loaded,lie_error *);
+lie_status lie_qwen_ple_pipeline_startup_poll(lie_qwen_ple_pipeline *,uint32_t *ready,lie_error *);
+lie_status lie_qwen_ple_pipeline_startup_ready(lie_qwen_ple_pipeline *,lie_error *);
+/* Called by the shared engine AFTER complete State and BEFORE Graphs.warm.
+ * Original eligibility is budget-total_estimate >= every unique table's
+ * component bytes. Lock refusal is best effort; failed unlock retains its
+ * concrete prefix/mappings through checked pipeline close. */
+lie_status lie_qwen_ple_pipeline_startup_lock(lie_qwen_ple_pipeline *,uint64_t budget,uint64_t total_estimate,lie_error *);
+lie_status lie_qwen_ple_pipeline_startup_snapshot(lie_qwen_ple_pipeline *,lie_qwen_ple_startup_state *,lie_error *);
 /* Model-wide sparse table futures, never per HTTP request. Metadata-only plan;
  * no payload/hash, GPU or worker. Includes raw result/scratch/key pools, one
  * one-worker future queue and lazy shared gather pool per PLE table, including

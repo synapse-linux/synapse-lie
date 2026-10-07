@@ -118,8 +118,9 @@ static lie_status serial_client_create(const struct bench_options *o,const struc
     lie_cuda_qwen_serial_engine_options options=p->serial;
     options.serial.resources.device_budget_bytes=options.serial.resources.pinned_budget_bytes=options.serial.resources.metadata_budget_bytes=o->budget;
     lie_cuda_qwen_serial_cache_markers markers={1,sizeof(markers),b->opener_count,b->assistant_count,b->marker_openers,b->marker_assistant};
-    r=lie_cuda_qwen_serial_engine_create(w,memory,io,pipeline,b->completion,&options,
-        o->marker_openers_file || o->marker_assistant_file?&markers:NULL,&b->engine,e);if(r!=LIE_OK)return r;
+    r=lie_cuda_qwen_serial_engine_create_tables(w,memory,io,pipeline,b->completion,&options,
+        o->marker_openers_file || o->marker_assistant_file?&markers:NULL,o->budget,
+        p->accounted-p->table_startup.total_bytes+p->table_startup.own_bytes,&b->engine,e);if(r!=LIE_OK)return r;
     b->deadline=now_ns()+(uint64_t)o->timeout*UINT64_C(1000000000);return serial_drive(b,notice,1,e);
 }
 static int close_serial_bench(lie_serial_bench **out,lie_wake *notice,uint32_t failed,lie_error *e) {

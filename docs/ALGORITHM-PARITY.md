@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Current selected C17 startup/request path
+
+The actual serial client now selects C17 startup/request/decode and complete-
+table cold reads during weight loading, followed by full read/reader retirement,
+State, conditional page locks, graphs and synthetic warm/reset. Focused HOST
+source/ownership and ASan/UBSan controls pass. Original O_DIRECT/staging/weight
+read-ahead/two-layer GPU overlap, fine component/RoPE order, exact original
+capacity estimator and component-map partial-lock semantics remain. No whole
+algorithmic, installed SDK/original model or matched performance acceptance
+follows from these controls. [Current loading scope](CUDA-SERIAL-LOADING.md).
+
+Earlier checkpoint descriptions below retain their historical evidence scope.
+
 ## Current original serial/MTP outer loop — source WIP
 
 Shared C17 source now selects actual initial draft before loop/EOS/count1 checks,

@@ -1,6 +1,43 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Shared original whole-table startup selected — 2026-10-07
+
+`lie_table_pages_io` owns temporary complete-table reads through the existing
+future queue and shared wake. Generic page planning is reusable C17, without
+model/HTTP/CUDA policy. It admits every 16 MiB reader buffer, descriptor, pool
+metadata and 512 KiB reader stack before allocation or payload access. Queue
+pressure refuses before submission. Named-ticket consumption preserves other
+consumers and retains a borrowed result through a failed release/retry.
+
+The PLE pipeline owns the mapped ranges and page operations. Each starts at its
+actual PLE point through `lie_cuda_qwen_weights_load_text_tables`; started reads
+survive loading failure. All reads, temporary buffers and pool workers retire
+before successful State construction. `create_tables` then creates full State
+and enters the distinct PAGES phase before graph warm. That phase applies the
+original `budget-estimate >= all table bytes` lock predicate. Existing inference
+queues, callbacks and threads remain; only temporary cold I/O readers are added.
+
+Six strict Clang HOST controls and six Debug ASan/UBSan controls pass with leak/
+halt settings unchanged. Actual mapped-file and original-order weight-loader
+bodies are exercised over synthetic fixtures, including gated pending reads,
+loading failure, page-read error, budget rejection, best-effort lock refusal,
+failed rollback/close retry and borrowed-parent refusal. The final release-retry
+control adds validation after the initial ordinary campaign; only the four
+affected ordinary controls are repeated. Both existing build trees are reused.
+
+This completes selection of the page-read/State/lock lifecycle, not the entire
+original cold algorithm. Original O_DIRECT/two-piece pinned staging, weight
+read-ahead, two-layer GPU overlap, fine-grained component/RoPE ordering and the
+exact original capacity estimator remain. Whole-file map overlap during failed
+partial unlock remains a physical pinning limitation. Installed SDK/original
+model State/logit/token/grammar/failure and matched performance acceptance remain
+required. No GPU/remote run or performance claim follows from these HOST checks.
+`evidence/table-startup-dev-r1` preserves actual source, commands, exits and
+checks; [loading contract and limits](CUDA-SERIAL-LOADING.md).
+
+Earlier entries retain the scope of their historical checkpoints.
+
 ## Shared MTP load selection and outer text-loading order — 2026-10-07
 
 `lie_qwen_model_weights_bind_load` owns explicit MTP selection without rewriting
