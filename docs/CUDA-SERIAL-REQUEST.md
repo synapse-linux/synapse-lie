@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original serial engine startup and requests — source WIP
 
+The actual serial bench client is now connected. Strict Clang compilation and
+18 focused local HOST CTests/ASan/UBSan pass with the scope recorded in
+[CUDA-SERIAL-BENCH.md](CUDA-SERIAL-BENCH.md). Installed SDK/GPU, broader hot
+controller qualification, whole-model parity and matched performance remain.
+The source-only checkpoint text below describes its earlier acceptance state.
+
 Shared C17 source now connects complete serial State construction, optional
 graphs, actual synthetic prompt warm/reset, primary cached prefill/first token,
 AR/MTP decode and the lazy independent no-draft twin. These are executable

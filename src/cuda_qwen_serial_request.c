@@ -45,7 +45,8 @@ static lie_status foreign(lie_cuda_qwen_serial_request *r,lie_error *e) {
     if(p->cache!=r->cache || p->sample!=r->sample || p->draft!=r->draft || p->decode!=r->decode || p->fallback!=r->fallback ||
        p->prefill!=(r->cache?r->cache->prefill:NULL) || p->prompt_warm || p->warm_active ||
        (p->resources->active && p->resources->active!=p->resources && (!r->fallback || !r->fallback->twin || p->resources->active!=r->fallback->twin->resources)))
-        return fail(e,LIE_INVALID,"Original request teardown refuses foreign concrete consumers or scratch");return LIE_OK;
+        return fail(e,LIE_INVALID,"Original request teardown refuses foreign concrete consumers or scratch");
+    return LIE_OK;
 }
 lie_status lie_cuda_qwen_serial_request_create(lie_cuda_qwen_serial *p,const lie_cuda_qwen_serial_request_options *o,
     const lie_cuda_qwen_serial_cache_markers *m,lie_cuda_qwen_serial_request **out,lie_error *e) {
@@ -234,6 +235,8 @@ lie_status lie_cuda_qwen_serial_request_snapshot(lie_cuda_qwen_serial_request *r
         .poll_required=p->phase==LIE_QSER_STAGE || p->mtp_phase==LIE_QSER_MTP_STAGE,
         .io_pending=p->compute.batch[0].io_active+p->compute.batch[1].io_active,.completion_pending=cs.phase==LIE_CUDA_COMPLETION_ARMED,
         .callback_active=r->callback_active,.closing=r->closing,.tail_pending=r->owner->tail_pending,
+        .io_waiting=p->phase==LIE_QSER_PLE,
+        .position=p->compute.positions[0],
         .lazy_twin=r->fallback && r->fallback->twin,.metadata_bytes=r->own.metadata};return LIE_OK;
 }
 int lie_cuda_qwen_serial_request_fd(const lie_cuda_qwen_serial_request *r,uint32_t io,uint32_t kind) {

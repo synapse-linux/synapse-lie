@@ -12,7 +12,8 @@ static lie_status checked(lie_cuda_qwen_serial_engine *g,uint32_t failed,lie_err
     if(!g || !g->model)return fail(e,LIE_INVALID,"Missing original serial engine facade");TRY(lie_qser_owner(g->model,1,e));
     if(g->model->engine!=g || g->enter)return fail(e,LIE_INVALID,"Original serial engine is detached or reentered");
     if(!failed && (g->phase==LIE_QENGINE_FAILED || g->closing || g->model->phase==LIE_QSER_FAILED))
-        return fail(e,LIE_BACKEND_FAILED,"Original serial engine is poisoned or closing");return LIE_OK;
+        return fail(e,LIE_BACKEND_FAILED,"Original serial engine is poisoned or closing");
+    return LIE_OK;
 }
 static lie_status poison(lie_cuda_qwen_serial_engine *g,lie_status r) {g->phase=LIE_QENGINE_FAILED;return lie_qser_poison(g->model,r);}
 lie_status lie_cuda_qwen_serial_engine_create(lie_cuda_qwen_weights *w,lie_cuda_memory *memory,lie_io *io,
@@ -91,6 +92,12 @@ lie_status lie_cuda_qwen_serial_engine_release(lie_cuda_qwen_serial_engine *g,li
     TRY(checked(g,1,e));if(!g->request)return fail(e,LIE_INVALID,"Original engine has no reply to release");
     g->enter=1;lie_status r=lie_cuda_qwen_serial_request_release(g->request,e);g->enter=0;return r;
 }
+lie_status lie_cuda_qwen_serial_engine_clear_prefixes(lie_cuda_qwen_serial_engine *g,lie_error *e) {
+    TRY(checked(g,0,e));
+    if(g->phase!=LIE_QENGINE_READY || !g->request || g->request->phase!=LIE_QREQ_IDLE || g->request->borrowed)
+        return fail(e,LIE_INVALID,"Original engine prefix clear requires an idle unborrowed reply");
+    g->enter=1;lie_status r=lie_cuda_qwen_serial_cache_clear(g->request->cache,e);g->enter=0;return r;
+}
 lie_status lie_cuda_qwen_serial_engine_snapshot(lie_cuda_qwen_serial_engine *g,lie_cuda_qwen_serial_engine_status *out,lie_error *e) {
     TRY(checked(g,1,e));
     if(!lie_qser_destination(g->model,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_engine_status)))return fail(e,LIE_INVALID,"Invalid original engine status destination");
@@ -99,10 +106,11 @@ lie_status lie_cuda_qwen_serial_engine_snapshot(lie_cuda_qwen_serial_engine *g,l
         .family_device_bytes=model.family_device_bytes,.family_pinned_bytes=model.family_pinned_bytes,.total_metadata_bytes=model.family_metadata_bytes+g->metadata_bytes};
     if(g->request) {
         g->enter=1;lie_status r=lie_cuda_qwen_serial_request_snapshot(g->request,&s.reply,e);g->enter=0;TRY(r);
-        s.poll_required=s.reply.poll_required;s.io_pending=s.reply.io_pending;s.completion_pending=s.reply.completion_pending;
+        s.poll_required=s.reply.poll_required;s.io_pending=s.reply.io_pending;s.completion_pending=s.reply.completion_pending;s.io_waiting=s.reply.io_waiting;
     } else {
         lie_cuda_completion_state cs;TRY(lie_cuda_completion_snapshot(g->model->compute.completion,&cs,e));
         s.poll_required=g->model->phase==LIE_QSER_STAGE || g->model->mtp_phase==LIE_QSER_MTP_STAGE;
+        s.io_waiting=g->model->phase==LIE_QSER_PLE;
         s.io_pending=model.io_pending;s.completion_pending=cs.phase==LIE_CUDA_COMPLETION_ARMED;
     }
     *out=s;return LIE_OK;

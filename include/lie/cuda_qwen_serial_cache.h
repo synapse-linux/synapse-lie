@@ -43,6 +43,7 @@ lie_status lie_cuda_qwen_serial_cache_output_retire(lie_cuda_qwen_serial_cache *
 /* DONE only; caller retains residuals through initial draft readers. Closes
  * the prefill owner and deferred evicted resume; keeps four cache entries. */
 lie_status lie_cuda_qwen_serial_cache_release(lie_cuda_qwen_serial_cache *,lie_error *);
+lie_status lie_cuda_qwen_serial_cache_clear(lie_cuda_qwen_serial_cache *,lie_error *);
 lie_status lie_cuda_qwen_serial_cache_snapshot(lie_cuda_qwen_serial_cache *,lie_cuda_qwen_serial_cache_status *,lie_error *);
 lie_status lie_cuda_qwen_serial_cache_abort(lie_cuda_qwen_serial_cache *,lie_error *);
 /* Refuses active consumers before latching cleanup. Failures retain exact

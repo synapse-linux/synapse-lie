@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original serial client and grouped HOST controls — 2026-10-07
+
+Actual `--gdn-flow serial` client now selects the shared whole C17 engine,
+AR/MTP, original graphs/prefix policy and physical marker/grammar/probability
+inputs. Known metadata admission includes the lazy fallback and actual report
+storage. Genuine PLE dependency is distinct from runnable speculative read-ahead.
+Reports retain raw original PP/TG windows, physical State position and returned/
+committed/internal tokens, including MTP hidden suffixes/grouped callbacks.
+
+All actual serial controller bodies and the client compile with strict Clang
+C17. 18 focused ordinary HOST CTests and 18 ASan/UBSan CTests pass. Controls cover
+actual cold startup/twin/request ownership and fabricated wire/metrics only;
+hot-model lifetimes, SDK/numerics/performance remain unqualified. Initial GCC
+indentation failure, Clang fixture/link failures, failed CTest and UBSan null-view
+diagnosis remain with actual exits. The fixture now inspects owned State before
+compute-view borrowing. GCC acceptance remains separate. No remote/GPU/model
+activity or whole-engine performance result occurred.
+[Current client and remaining full acceptance](CUDA-SERIAL-BENCH.md).
+
 ## Original serial startup and full request source — 2026-10-07
 
 Actual shared C17 now connects the original complete State constructor, optional

@@ -30,7 +30,7 @@ typedef lie_cuda_qwen_serial_fallback_result lie_cuda_qwen_serial_request_result
 typedef struct {
     lie_cuda_qwen_serial_request_phase phase;
     uint32_t rows,count,drafts,cached,borrowed,poll_required,io_pending,completion_pending;
-    uint32_t callback_active,closing,tail_pending,lazy_twin;
+    uint32_t callback_active,closing,tail_pending,lazy_twin,io_waiting,position;
     uint64_t metadata_bytes;
 } lie_cuda_qwen_serial_request_status;
 /* Original single-GPU MLX text FlashNextEngine.generate/_decode/_serial.
@@ -39,7 +39,8 @@ typedef struct {
  * Metadata ceilings are admission limits, never silent output/point truncation.
  * Immutable prompt/points and held reply consumers survive waiting steps.
  * Numerical profiles are reply-owned; no HTTP policy/new queue/worker/event.
- * All new serial source remains uncompiled/unrun until grouped qualification. */
+ * C17 source has local HOST build/lifetime controls; installed SDK/GPU and
+ * whole-model numerical/performance parity remain unqualified. */
 lie_status lie_cuda_qwen_serial_request_create(lie_cuda_qwen_serial *,const lie_cuda_qwen_serial_request_options *,const lie_cuda_qwen_serial_cache_markers *,lie_cuda_qwen_serial_request **,lie_error *);
 lie_status lie_cuda_qwen_serial_request_begin(lie_cuda_qwen_serial_request *,const lie_cuda_qwen_serial_request_input *,lie_error *);
 lie_status lie_cuda_qwen_serial_request_step(lie_cuda_qwen_serial_request *,lie_error *);

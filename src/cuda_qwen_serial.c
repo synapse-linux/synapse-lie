@@ -279,7 +279,8 @@ static lie_status ngram(lie_cuda_qwen_serial *p,lie_qwen_ngram_info *ni,const li
     const lie_qwen_ple_weights *w=lie_qwen_model_weights_ple(p->compute.host,0);*out=lie_qwen_ple_weights_ngram(w);
     TRY(lie_qwen_ngram_get_info(*out,ni,e));
     if(ni->heads!=p->compute.c->ngram_heads || ni->n!=p->resources->layout.state.state.history_rows+1)
-        return fail(e,LIE_BACKEND_FAILED,"Original serial n-gram geometry changed");return LIE_OK;
+        return fail(e,LIE_BACKEND_FAILED,"Original serial n-gram geometry changed");
+    return LIE_OK;
 }
 static lie_status forecast(lie_cuda_qwen_serial *p,const lie_cuda_qwen_serial_window *w,lie_error *e) {
     if(!w->next_rows || !p->options.prefetch || !p->compute.c->ple_count)return LIE_OK;

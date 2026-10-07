@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+## Serial benchmark timing and wire validation
+
+Actual serial records retain unrounded original prefill/decode windows, cached
+rows, client callback timestamps and separate retirement duration. Rates use
+fresh prefill rows and returned decode tokens; MTP full committed/internal counts
+stay explicit. Grouped callbacks can share a timestamp. First-only output has no
+decode rate. Strict wire/CSV controls use fabricated data only; local controller
+build/lifetime checks and sanitizers pass. No model throughput, reactive gain or
+physical memory-fit result is implied. [Exact boundaries](CUDA-SERIAL-BENCH.md).
+
 ## Original serial request/startup projections — source WIP
 
 Results expose unrounded prefill seconds, original cached rows/drafts flag and

@@ -1,0 +1,106 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Original serial benchmark integration
+
+`synapse-lie-bench --gdn-flow serial` now selects the actual shared C17 serial
+engine. Its thin client uses startup/warm, primary cached prefill, first output,
+AR/MTP selection and the lazy independent no-draft twin. Controller, State,
+cache, sampling, drafting and decode policy reside in the shared engine. HTTP
+and future chat/eval clients can use the same public API. This opt-in path has
+local HOST build and lifetime controls; whole-engine SDK/GPU numerical and
+performance parity is still unproven.
+
+The independently retained TensorFold source is
+17c73e189f5e6a5304cda7ea37f086f9c49b4788, with recipe
+4c0dea8ebe93a1d445d6a716b5a38995ff6e9362. Vendor/numerical bodies and original
+licenses are unchanged. The C17 client/controllers are MIT. No peer or sibling
+project code/artifact is imported.
+
+## Selection and inputs
+
+The serial client requires C1, device sampling and final-only prefill heads.
+`--mode mtp` selects the primary original path; `--mode ar` selects the lazy
+full-State twin. Primary depth is reserved on both paths. `--graphs 0|1`
+defaults to 1. `--prefix-cache fresh|reuse` defaults to fresh for comparable
+prefill trials; the engine's normal four-prefix reuse stays available. Fresh
+policy drops kept prefixes and does not disable attention KV State. SSD KV
+storage remains a separate policy and is not selected by these flags.
+
+Physical prompt and marker files are bounded ASCII integer sequences. The
+client does not invoke Python or a tokenizer during requests. The build-only
+`tools/tensorfold-v061/build-original-serial-markers.py` uses the frozen original
+TemplateTokens/ChatTemplate/message_markers and can emit exclusive
+`--openers-output` and `--assistant-output` files for `--marker-openers` and
+`--marker-assistant`. Its JSON records exact source/metadata/SDK identities and
+ASCII artifact hashes. Empty original sequences produce no ASCII file; omit
+the corresponding client option. This extractor has not yet been run against
+the installed original SDK/model in the current campaign.
+
+Grammar and raw probabilities are mutually exclusive, as in original world1.
+Grammar uses the original TokenizerInfo artifact and installed XGrammar bridge,
+shared compiler and a fresh grammar per reply. Raw probabilities require the
+original generated LSE build bundle. Absent build backends/artifacts refuse
+execution before the client starts GPU work. Sampled returned rows and physical
+positions are preserved in the report. Successful HOST fixtures do not establish
+these real numerical/SDK paths.
+
+The CLI ceiling is 1M positions, subject to the selected model's actual context
+and whole-family budgets. Original room requires
+`prompt_rows+output_limit+depth+1<=capacity`. Metadata planning includes complete
+primary and optional twin State, four prefixes plus an in-flight snapshot,
+cache/request/graph/fallback metadata and actual client output/probability
+storage. QSA stride follows full State capacity. Opaque SDK/allocator storage
+and transient warm/prefill reservations remain separately admitted at runtime.
+The plan is not physical memory-fit evidence.
+
+## Reactor and timing
+
+One existing ordered compute queue and completion bridge are used. The client
+parks on actual PLE dependency, an original stage polling deadline or pending
+consumer completion. Speculative read-ahead alone does not park runnable
+inference. Original global device synchronization boundaries remain blocking;
+callbacks or extra threads do not establish a throughput improvement.
+
+Reports retain original unrounded PP/TG seconds, rounded original stats,
+cached/fresh rows, actual State position, returned/committed/internal token
+counts, widths/keeps and drafted/accepted totals. MTP may commit an unreturned
+suffix and emit several outputs at one callback timestamp. First-output returns
+have no invented decode timer. Fully submitted unused final absorb remains
+outside original TG timing; reply retirement has its own duration.
+
+`tools/bench-report.py` validates those relationships before JSON/CSV export.
+Original prefill rate is `(prompt_rows-cached_rows)/prefill_s_raw`; original
+decode rate is `(returned_rows-1)/decode_s_raw`. Client TTFT and generation-wall
+rate remain distinct. Serial plots use original raw windows and exclude reused
+prefill rows from the fresh-prefill plot. Mixed legacy/serial CSV exports mark
+unavailable fields explicitly. Plotting requires installed matplotlib;
+automatic model/build performance ranking remains refused without qualified
+comparison identity.
+
+## Actual local evidence and remaining acceptance
+
+Strict Clang C17 compilation covers all actual serial controller bodies and the
+client. 18 focused CTests pass in the ordinary HOST build and ASan/UBSan build
+with leak detection and halt-on-error unchanged. Actual owner controls exercise
+six startup abort boundaries, independent primary/twin storage, creator-thread
+ownership, request input copying/exclusivity, prefix clear refusal, 24 injected
+constructor failures and checked
+abort/close. Numerical DEVICE endpoints are inert or explicitly refusing;
+no CPU neural forward, installed SDK or real model runs occur. Report controls
+use clearly fabricated timing data. These scopes cannot qualify complete hot
+decode/fault ordering or GPU performance.
+
+Initial GCC indentation diagnostics, Clang fixture/link diagnostics, a failed
+CTest and its UBSan null-view diagnosis are retained with actual command exit
+codes under `evidence/serial-bench-integration-r1`. The fixture was corrected to
+inspect owned State before compute-view borrowing. Current passing tests do
+not erase those failures. Compiler substitution does not establish a GCC build.
+
+Remaining work includes the exact original cold weight/table loading and
+whole-table prefetch/pinning path, installed original tokenizer/LSE/XGrammar
+artifacts, broader actual hot-controller fault/order/cancellation controls,
+original-weight full State/logit/token/grammar/failure parity and matched repeated
+original/native performance. Startup MTP presence, depth0 and dtype must follow
+the original loaded model rather than infer success from config metadata. Fresh
+global coordination and original host leases precede SDK/artifact/remote/GPU
+activity. Terminal Bench remains last. No whole-engine parity, memory fit or new
+PP/TG result is claimed by this checkpoint.

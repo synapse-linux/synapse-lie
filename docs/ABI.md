@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+## Serial client metadata and dependency ABI
+
+Engine metadata planning exposes complete primary/optional twin/cache/request/
+graph/fallback known envelopes and explicitly unknown runtime SDK storage.
+Request/engine status appends actual State position and `io_waiting`, distinct
+from speculative `io_pending`. Idle checked prefix clear drops reuse without
+disabling attention KV State. The shared core is selected by the serial bench;
+local HOST compilation/limited lifecycle controls pass. Installed SDK/GPU and
+whole-model acceptance remain. [Current scope](CUDA-SERIAL-BENCH.md).
+
 ## Original serial engine/request ABI — source WIP
 
 Typed ABI1 engine, request, prompt-warm and fallback headers now expose actual

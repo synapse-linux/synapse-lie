@@ -254,7 +254,9 @@ static lie_status foreign(lie_cuda_qwen_serial_draft *d,lie_error *e) {
     lie_cuda_qwen_serial *p=d->owner;
     if(p->sample_active || p->prefill_active || p->cache_active || p->warm_active || p->output_borrowed ||
        (!p->draft_active && p->mtp_phase!=LIE_QSER_MTP_IDLE) ||
-       (p->resources->active && p->resources->active!=p->resources))return fail(e,LIE_INVALID,"Original draft teardown refuses another consumer's live work");return LIE_OK;
+       (p->resources->active && p->resources->active!=p->resources))
+        return fail(e,LIE_INVALID,"Original draft teardown refuses another consumer's live work");
+    return LIE_OK;
 }
 lie_status lie_cuda_qwen_serial_draft_abort(lie_cuda_qwen_serial_draft *d,lie_error *e) {
     TRY(checked(d,1,e));TRY(foreign(d,e));lie_cuda_qwen_serial *p=d->owner;

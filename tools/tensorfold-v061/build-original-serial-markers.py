@@ -14,8 +14,12 @@ p.add_argument('--source',type=Path,required=True)
 p.add_argument('--model',type=Path,required=True)
 p.add_argument('--vocabulary',type=int,required=True)
 p.add_argument('--output',type=Path,required=True)
+p.add_argument('--openers-output',type=Path,help='Optional bounded ASCII physical IDs for --marker-openers')
+p.add_argument('--assistant-output',type=Path,help='Optional bounded ASCII physical IDs for --marker-assistant')
 a=p.parse_args()
-if not 0<a.vocabulary<=2147483647 or a.output.exists():
+outputs=[path for path in (a.output,a.openers_output,a.assistant_output) if path is not None]
+if (not 0<a.vocabulary<=2147483647 or any(path.exists() or path.is_symlink() for path in outputs)
+        or len({path.resolve() for path in outputs})!=len(outputs)):
     raise ValueError('Invalid physical vocabulary or occupied output path')
 source=a.source.resolve();model=a.model.resolve()
 manifest=json.loads((source/'manifest.json').read_text())
@@ -51,7 +55,7 @@ else:
     except (OSError,ValueError,KeyError) as exc:
         reason=type(exc).__name__+': '+str(exc)
 openers=list(map(int,openers));assistant=list(map(int,assistant))
-if any(t<0 or t>=a.vocabulary for t in openers+assistant) or len(assistant)>2048:
+if any(t<0 or t>=a.vocabulary for t in openers+assistant) or len(openers)>a.vocabulary or len(assistant)>2048:
     raise ValueError('Original markers exceed the selected physical vocabulary/plan')
 for name,module in list(sys.modules.items()):
     path=getattr(module,'__file__',None)
@@ -71,6 +75,16 @@ result={'schema':1,'source_pin':manifest['source_pin'],'recipe_pin':manifest['re
         'physical_vocabulary':a.vocabulary,'available':available,'original_fallback_reason':reason,
         'openers':openers,'assistant':assistant,'source_sha256':hashes,'token_metadata_sha256':metadata,
         'sdk_versions':versions,'weights_read':False,'cuda_initialized':False}
+result['ascii_artifacts']={}
+for name,path,ids in (('openers',a.openers_output,openers),('assistant',a.assistant_output,assistant)):
+    if path is None:continue
+    if not ids:
+        result['ascii_artifacts'][name]={'path':None,'tokens':0,'reason':'Original marker sequence is empty; omit this CLI option'}
+        continue
+    data=(' '.join(map(str,ids))+'\n').encode('ascii')
+    if len(data)>16*1024**2:raise ValueError('Original ASCII marker artifact exceeds the client bound')
+    with path.open('xb') as f:f.write(data)
+    result['ascii_artifacts'][name]={'path':str(path),'tokens':len(ids),'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}
 with a.output.open('x') as f:json.dump(result,f,indent=2);f.write('\n')
 print(json.dumps({'output':str(a.output),'available':available,'openers':len(openers),'assistant':len(assistant),
                   'weights_read':False,'cuda_initialized':False}))

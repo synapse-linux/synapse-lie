@@ -74,6 +74,17 @@ static lie_status start_from(lie_cuda_qwen_serial_cache *c,uint32_t hit,lie_erro
     }
     memcpy(c->order,next,(size_t)count*4);c->count=count;return LIE_OK;
 }
+lie_status lie_cuda_qwen_serial_cache_clear(lie_cuda_qwen_serial_cache *c,lie_error *e) {
+    TRY(checked(c,0,e));lie_cuda_qwen_serial *p=c->owner;
+    if(c->phase!=LIE_QSCACHE_IDLE || c->selected || c->prefill || c->incoming || c->deferred ||
+       p->sample_active || p->draft_active || p->decode_active || p->prefill_active || p->output_borrowed ||
+       p->mtp_phase!=LIE_QSER_MTP_IDLE || p->finish_queued || (p->resources->active && p->resources->active!=p->resources))
+        return fail(e,LIE_INVALID,"Original prefix clear retains active producers or a selected prompt");
+    if(c->invalidations>UINT64_MAX-LIE_QSER_KEEP_SERIAL)return fail(e,LIE_RESOURCE_LIMIT,"Original prefix invalidation counter exhausted");
+    lie_cuda_completion_state cs;TRY(lie_cuda_completion_snapshot(p->compute.completion,&cs,e));
+    if(cs.phase!=LIE_CUDA_COMPLETION_IDLE)return fail(e,LIE_INVALID,"Original prefix clear retains a foreign completion");
+    p->cache_enter=1;lie_status r=start_from(c,UINT32_MAX,e);p->cache_enter=0;return r==LIE_OK?r:poison(c,r);
+}
 static lie_status begin(lie_cuda_qwen_serial_cache *c,const lie_cuda_qwen_serial_cache_prompt *w,uint32_t hit,lie_error *e) {
     lie_cuda_qwen_serial *p=c->owner;uint32_t cached=hit==UINT32_MAX?0:c->entries[hit].count,end=w->rows>1?w->rows-1:1;
     TRY(start_from(c,hit,e)); /* Original _decode invalidates before markers. */

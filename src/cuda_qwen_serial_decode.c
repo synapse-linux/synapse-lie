@@ -246,7 +246,8 @@ static lie_status foreign(lie_cuda_qwen_serial_decode *d,lie_error *e) {
        (p->mtp_phase!=LIE_QSER_MTP_IDLE && !d->draft_owned) ||
        (p->draft && p->draft->source_pending && ((!d->source_owned && !d->draft_owned) || p->draft!=d->draft)) ||
        (family(p)->active && family(p)->active!=p->resources))
-        return fail(e,LIE_INVALID,"Original decode teardown refuses a foreign producer/consumer/source");return LIE_OK;
+        return fail(e,LIE_INVALID,"Original decode teardown refuses a foreign producer/consumer/source");
+    return LIE_OK;
 }
 static lie_status abort_owned(lie_cuda_qwen_serial_decode *d,lie_error *e) {
     lie_cuda_qwen_serial *p=d->owner;TRY(foreign(d,e));

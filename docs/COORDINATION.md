@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Serial bench local grouped build/control window — 2026-10-07
+
+feature/dgx-spark connects the actual serial client and runs one grouped local
+strict Clang build / 18 focused CTests plus ASan/UBSan. Failures and actual exits
+are retained; corrections rebuild only affected targets. No SDK, GPU, model
+payload, remote build or own job/client/handle/lease/window/waiter/reservation/
+pending admission on .161/.157/.158/.155/TB. Local command handles are terminal.
+No foreign process/service/cache/source is altered. Storage cleanup also
+compresses 432 obsolete synthetic HOST fixtures into 32 verified payloads / 3.3 MiB;
+another 3.9 GiB is reclaimed, source/report/original GPU archive bytes preserved.
+
+Root reports r69 original AR and MTP .161 passes and strong verified release at
+18:44:36.270371 UTC of original lease 66308/105946405; all its remote jobs/handles/
+reservations are absent. These remain peer-owned information, not imported code,
+our qualification or any future grant. Fresh coordination/original host leases
+still precede our SDK/artifact/remote/GPU work. [Remaining full scope](CUDA-SERIAL-BENCH.md).
+
 ## Original serial engine/request source — 2026-10-07
 
 feature/dgx-spark advances local C17 startup/request/warm/fallback source and

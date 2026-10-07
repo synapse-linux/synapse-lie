@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+## Serial benchmark State projection
+
+The actual serial client freezes returned and committed IDs, full internal
+counts and original widths/keeps before returning its HOST result loan. State
+position comes from the actual request owner, including the lazy twin. MTP may
+retain an unreturned accepted suffix. Idle prefix-clear policy leaves neural KV
+State intact. Cold owner controls pass locally; these HOST projections and
+pending source flags do not prove full DEVICE State parity or completion.
+[Current ownership and acceptance](CUDA-SERIAL-BENCH.md).
+
 ## Original full serial request ownership — source WIP
 
 Engine owns complete serial State, optional graph cache, synthetic warm and

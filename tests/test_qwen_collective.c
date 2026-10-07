@@ -202,6 +202,9 @@ lie_status lie_cuda_topk_enqueue(const lie_cuda_topk_args *a,lie_error *e) {
     lie_cuda_topk_sizes z;require(lie_cuda_topk_validate(a,&z,e),e);assert(a->input.data==(char *)packet_args.arena.data+packet_args.layout.f32_offset);
     packet_event(6);++queued;return packet_fail==packet_op_count?LIE_BACKEND_FAILED:LIE_OK;
 }
+lie_status lie_cuda_topk_i64_enqueue(const lie_cuda_topk_args *a,lie_error *e) {
+    lie_cuda_topk_sizes z;require(lie_cuda_topk_i64_validate(a,&z,e),e);++queued;return LIE_OK;
+}
 lie_status lie_cuda_row_reduce_enqueue(const lie_cuda_row_reduce_args *a,lie_error *e) {
     lie_cuda_row_reduce_sizes z;require(lie_cuda_row_reduce_validate(a,&z,e),e);assert(a->rows==packet_args.layout.rows && a->columns==packet_args.layout.columns);
     packet_event(7);++queued;return packet_fail==packet_op_count?LIE_BACKEND_FAILED:LIE_OK;
@@ -879,7 +882,10 @@ static void verification_controls(unsigned quiet) {
 }
 #include "sampling_streams_collective_fixture.h"
 #include "request_round_collective_fixture.h"
-int main(int argc,char **argv) {
+#ifndef LIE_QWEN_COLLECTIVE_FIXTURE_MAIN
+#define LIE_QWEN_COLLECTIVE_FIXTURE_MAIN main
+#endif
+int LIE_QWEN_COLLECTIVE_FIXTURE_MAIN(int argc,char **argv) {
     if(argc==2 && (!strcmp(argv[1],"--requests") || !strcmp(argv[1],"--request-traces"))) {model();request_round_controls(!strcmp(argv[1],"--request-traces"));lie_qwen_ngram_destroy(&ngram);return 0;}
     if(argc==2 && !strcmp(argv[1],"--sampling")) {model();main_sampling_controls();lie_qwen_ngram_destroy(&ngram);return 0;}
     if(argc==2 && (!strcmp(argv[1],"--verify") || !strcmp(argv[1],"--verification-traces"))) {model();verification_controls(!strcmp(argv[1],"--verification-traces"));lie_qwen_ngram_destroy(&ngram);return 0;}
@@ -1009,5 +1015,6 @@ int main(int argc,char **argv) {
         assert(p->positions[a]==1 && p->positions[b]==0);require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&m);
         assert(!weight_pins && !pipeline_pins && !reads[0].active && !reads[1].active);
     }
+    assert(embeds && attentions);
     lie_qwen_ngram_destroy(&ngram);puts("Collective: request admission, original gate, prompt, mixed MoE, pending replay and retirement passed (HOST metadata only)");return 0;
 }

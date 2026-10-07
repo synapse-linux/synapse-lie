@@ -328,7 +328,170 @@ def cuda_invalid_constant(_):
     raise ValueError('nonfinite CUDA JSON constant')
 
 
+def validate_cuda_serial_run(plan, inp, timing, request_rows, resident=False):
+    """Validate actual serial wire/timing scope; never qualify model arithmetic."""
+    if (plan['event'] != 'plan' or plan['schema'] != (CUDA_RESIDENT_SCHEMA if resident else CUDA_SCHEMA)
+            or plan['engine'] != 'lie-owned-cuda' or plan.get('gdn_flow') != 'serial'
+            or plan.get('metadata_only') is not False or plan.get('runtime_sdk_bytes_unknown') is not True):
+        raise ValueError('invalid original serial plan identity/scope')
+    users = cuda_int(plan['concurrency'], 1, 1)
+    count = cuda_int(plan['prompt_tokens'], 1, 1048576)
+    limit = cuda_int(plan['output_limit'], 1, 4096)
+    capacity = cuda_int(plan['context'], 1, 1048576)
+    depth = cuda_int(plan['mtp_depth'], 0, 15)
+    vocabulary = cuda_int(plan['physical_vocabulary'], 1, 2147483647)
+    cuda_int(plan['chunk'], 1, capacity)
+    if count + limit + depth + 1 > capacity or cuda_int(plan['context_window'], 1, capacity) != capacity-depth-1:
+        raise ValueError('original serial speculative room mismatch')
+    if type(plan['kv_bits']) is not int or plan['kv_bits'] not in (8, 16):
+        raise ValueError('invalid original serial KV dtype')
+    if type(plan['graphs']) is not bool or plan['prefix_cache'] not in ('fresh', 'reuse'):
+        raise ValueError('invalid original serial graph/prefix policy')
+    if type(plan['logprobs']) is not bool:
+        raise ValueError('invalid original serial raw probability selection')
+    cuda_int(plan['logprob_top'], 0, 2**32-1)
+    for key in ('weights_bytes', 'loading_peak_device_bytes', 'loading_staging_bytes',
+                'session_device_bytes', 'session_pinned_bytes', 'session_host_bytes',
+                'accounted_bytes', 'memory_budget_bytes'):
+        cuda_int(plan[key], 1)
+    minimum = max(plan['weights_bytes'], plan['loading_peak_device_bytes']) + plan['loading_staging_bytes']
+    minimum += sum(plan[k] for k in ('session_device_bytes', 'session_pinned_bytes', 'session_host_bytes'))
+    minimum += cuda_int(plan['serial_client_metadata_bytes'], 1)
+    if 'io_workers' in plan or 'io_worker_stack_bytes' in plan:
+        workers = cuda_int(plan['io_workers'], 1, 64)
+        minimum += cuda_int(plan['io_worker_stack_bytes'], workers*524288, workers*524288)
+    if not minimum <= plan['accounted_bytes'] <= plan['memory_budget_bytes']:
+        raise ValueError('unadmitted original serial known memory envelope')
+    if type(inp['ids']) is not list or len(inp['ids']) != count:
+        raise ValueError('original serial physical input count')
+    for token in inp['ids']:
+        cuda_int(token, 0, vocabulary-1)
+    if cuda_int(timing['status']) != 0 or timing['mode'] not in ('ar', 'mtp') or type(timing['ignore_eos']) is not bool:
+        raise ValueError('failed/unsupported original serial run')
+    for key in ('gdn_flow', 'graphs', 'prefix_cache', 'prefill_schedule', 'sampling_position', 'prefetch_schedule'):
+        if timing.get(key) != plan.get(key):
+            raise ValueError('original serial startup/schedule settings drift')
+    if type(timing['graphs']) is not bool:
+        raise ValueError('invalid original serial runtime graph selection')
+    if timing.get('sampling_backend') != 'device' or timing.get('prefill_logits') != 'last':
+        raise ValueError('original serial consumer/head policy mismatch')
+    cuda_int(timing['seed']); cuda_int(timing['top_k'], 0, 2**32-1)
+    cuda_finite(timing['temperature'])
+    if not 0 <= cuda_finite(timing['top_p']) <= 1:
+        raise ValueError('invalid original serial top-p')
+    for key in (('setup_ns', 'generation_ns', 'retirement_ns') if resident else ('load_ns', 'setup_ns', 'generation_ns')):
+        cuda_int(timing[key], 1)
+    if len(request_rows) != users:
+        raise ValueError('original serial reply count mismatch')
+    row = request_rows[0]
+    if cuda_int(row['request']) != 0 or cuda_int(row['prompt_tokens']) != count or cuda_int(row['outcome']) != 0:
+        raise ValueError('original serial request identity/outcome mismatch')
+    emitted = cuda_int(row['outputs'], 1, limit)
+    cached = cuda_int(row['cached_tokens'], 0, count-1)
+    if (plan['prefix_cache'] == 'fresh' or timing['mode'] == 'ar') and cached:
+        raise ValueError('fresh/fallback serial prefill cannot report reused rows')
+    finish = cuda_int(row['finish'], 1, 2)
+    if (finish == 2 and emitted != limit) or (finish == 1 and (emitted >= limit or timing['ignore_eos'])):
+        raise ValueError('original serial output/stop mismatch')
+    if type(row['has_decode']) is not bool or type(row['request_drafts']) is not bool or type(row['source_pending']) is not bool:
+        raise ValueError('invalid original serial result flags')
+    if row['has_decode'] != (emitted > 1) or row['request_drafts'] != (timing['mode'] == 'mtp'):
+        raise ValueError('original serial early-return/selection mismatch')
+    rounds = cuda_int(row['decode_windows'], 0, limit-1)
+    committed = cuda_int(row['committed_count'], 0, limit+15)
+    internal = cuda_int(row['internal_token_count'], emitted, limit+16)
+    drafted = cuda_int(row['drafted']); accepted = cuda_int(row['accepted'])
+    if cuda_int(row['position']) != count+committed or internal != committed+1:
+        raise ValueError('original serial accepted State/output frontier mismatch')
+    for key, length in (('ids', emitted), ('token_ns', emitted), ('committed_ids', committed), ('widths', rounds)):
+        if type(row[key]) is not list or len(row[key]) != length:
+            raise ValueError('original serial output/round record length mismatch')
+    for token in row['ids'] + row['committed_ids']:
+        cuda_int(token, 0, vocabulary-1)
+    shared = min(committed, emitted)
+    if row['committed_ids'][:shared] != row['ids'][:shared]:
+        raise ValueError('original serial returned/committed prefix mismatch')
+    mtp = row['request_drafts'] and depth > 0
+    for width in row['widths']:
+        cuda_int(width, 1, depth+1 if mtp else 1)
+    if type(row['keeps']) is not list:
+        raise ValueError('invalid original serial keeps')
+    if mtp:
+        if len(row['keeps']) != rounds:
+            raise ValueError('original MTP keep count mismatch')
+        for keep, width in zip(row['keeps'], row['widths']):
+            cuda_int(keep, 1, width)
+        if committed != sum(row['keeps']) or accepted != sum(k-1 for k in row['keeps']) or accepted > drafted or internal-emitted > depth:
+            raise ValueError('original MTP acceptance/overshoot mismatch')
+    elif row['keeps'] or committed != rounds or internal != emitted or drafted or accepted or row['source_pending']:
+        raise ValueError('original AR counters/source mismatch')
+    if not row['has_decode'] and (rounds or committed or row['source_pending']):
+        raise ValueError('original first-token return invented decode work')
+    if row['has_decode'] and not rounds:
+        raise ValueError('original serial decoded reply has no actual round')
+    pp = cuda_finite(row['prefill_s_raw']); tg = cuda_finite(row['decode_s_raw'])
+    if pp <= 0 or (tg <= 0 if row['has_decode'] else tg != 0):
+        raise ValueError('invalid original serial phase duration')
+    for key, seconds in (('prefill_window_ns', pp), ('decode_window_ns', tg)):
+        if abs(cuda_int(row[key])-seconds*1e9) > .501:
+            raise ValueError('original serial raw second/nanosecond mismatch')
+    stats = row['original_stats']
+    if type(stats) is not dict or cuda_int(stats['cached'], 0, count-1) != cached or stats.get('drafts') is not row['request_drafts'] or abs(cuda_finite(stats['prefill_s'])-pp) > .000050001:
+        raise ValueError('original serial prefill stats mismatch')
+    if row['has_decode']:
+        expected_tps = (emitted-1)/tg
+        if (cuda_int(stats['rounds']) != rounds or abs(cuda_finite(stats['decode_s'])-tg) > .000050001
+                or abs(cuda_finite(stats['decode_tps'])-expected_tps) > .005001):
+            raise ValueError('original serial decode stats mismatch')
+        if mtp and (cuda_int(stats['drafted']) != drafted or cuda_int(stats['accepted']) != accepted or cuda_int(stats['min_rows']) != min(row['widths'], default=0)):
+            raise ValueError('original MTP stats mismatch')
+    elif any(k in stats for k in ('decode_s', 'decode_tps', 'rounds', 'drafted', 'accepted', 'min_rows')):
+        raise ValueError('original first-token stats invented a decode timer')
+    for key in ('prefill_to_sample_ns', 'ttft_ns', 'last_output_ns', 'end_ns'):
+        cuda_int(row[key], 1)
+    if not row['prefill_window_ns'] <= row['prefill_to_sample_ns'] == row['ttft_ns'] == row['token_ns'][0] <= row['last_output_ns'] == row['token_ns'][-1] <= row['end_ns'] <= timing['generation_ns']:
+        raise ValueError('original serial callback timing bounds')
+    if (pp+tg)*1e9 > row['end_ns']+1:
+        raise ValueError('original serial phase timers exceed request wall')
+    for at in row['token_ns']:
+        cuda_int(at, row['ttft_ns'], row['end_ns'])
+    if any(a > b for a, b in zip(row['token_ns'], row['token_ns'][1:])):
+        raise ValueError('original serial callback times moved backwards')
+    if not mtp and any(a >= b for a, b in zip(row['token_ns'], row['token_ns'][1:])):
+        raise ValueError('original AR callbacks have duplicate times')
+    if type(row['probabilities']) is not list or len(row['probabilities']) != (emitted if plan.get('logprobs') else 0):
+        raise ValueError('original serial raw probability count mismatch')
+    for index, observation in enumerate(row['probabilities']):
+        if cuda_int(observation['position']) != count+index or cuda_int(observation['id'], 0, vocabulary-1) != row['ids'][index]:
+            raise ValueError('original serial probability physical position/token mismatch')
+        cuda_finite(observation['logprob'])
+        if type(observation['top']) is not list or len(observation['top']) > cuda_int(plan['logprob_top']):
+            raise ValueError('invalid original serial probability alternatives')
+        seen = set()
+        for pair in observation['top']:
+            if type(pair) is not list or len(pair) != 2:
+                raise ValueError('invalid original serial top probability pair')
+            token = cuda_int(pair[0], 0, vocabulary-1); cuda_finite(pair[1])
+            if token in seen:
+                raise ValueError('duplicate original serial probability alternative')
+            seen.add(token)
+    interval = row['last_output_ns']-row['ttft_ns'] if emitted > 1 else None
+    if interval is not None and interval <= 0:
+        raise ValueError('original serial inter-output interval is empty')
+    result_row = {**row, 'full_output_budget': emitted == limit, 'fresh_prefill_tokens': count-cached,
+                  'prefill_to_sample_tps': (count-cached)*1e9/row['prefill_to_sample_ns'],
+                  'prefill_original_tps': (count-cached)/pp,
+                  'decode_original_tps': (emitted-1)/tg if row['has_decode'] else None,
+                  'inter_output_ns': interval, 'inter_output_tps': (emitted-1)*1e9/interval if interval is not None else None,
+                  'inter_token_ns': [b-a for a, b in zip(row['token_ns'], row['token_ns'][1:])]}
+    packed = b''.join(i.to_bytes(4, 'little') for i in inp['ids'])
+    return {'plan': plan, 'input': inp, 'physical_ids_sha256': hashlib.sha256(packed).hexdigest(),
+            'timing': timing, 'requests': [result_row], 'output_per_generation_wall_tps': emitted*1e9/timing['generation_ns']}
+
+
 def validate_cuda_run(plan, inp, timing, request_rows, resident=False):
+    if plan.get('gdn_flow') == 'serial':
+        return validate_cuda_serial_run(plan, inp, timing, request_rows, resident)
     if plan['event'] != 'plan' or plan['schema'] != (CUDA_RESIDENT_SCHEMA if resident else CUDA_SCHEMA) or plan['engine'] != 'lie-owned-cuda':
         raise ValueError('invalid CUDA plan identity')
     if plan['metadata_only'] is not False:
@@ -452,10 +615,12 @@ def read_cuda_result(path):
             plan = rows[0]
             warmups = cuda_int(plan['warmups'], 0, 127)
             repetitions = cuda_int(plan['repetitions'], 1, 128 - warmups)
-            if plan['state_policy'] not in ('fresh-session-per-trial', 'reusable-slot-per-user', 'shared-original-slots'):
+            if plan['state_policy'] not in ('fresh-session-per-trial', 'reusable-slot-per-user', 'shared-original-slots', 'original-serial-engine'):
                 raise ValueError('unsupported resident state policy')
             if (plan['state_policy'] == 'shared-original-slots') != (plan.get('gdn_flow') == 'collective'):
                 raise ValueError('collective state policy mismatch')
+            if (plan['state_policy'] == 'original-serial-engine') != (plan.get('gdn_flow') == 'serial'):
+                raise ValueError('original serial state policy mismatch')
             users = cuda_int(plan['concurrency'], 1, 8)
             total = warmups + repetitions
             if len(rows) != 4 + total * (users + 3) or [r.get('event') for r in rows[:3]] != ['plan', 'input', 'loaded']:
@@ -489,6 +654,8 @@ def read_cuda_result(path):
                 current['sampling_position'] = timing.get('sampling_position', 'unspecified')
                 current['prefetch_schedule'] = timing.get('prefetch_schedule', 'unspecified')
                 current['decode_share'] = timing.get('decode_share', 0)
+                current['graphs'] = timing.get('graphs')
+                current['prefix_cache'] = timing.get('prefix_cache')
                 if settings is not None and current != settings:
                     raise ValueError('resident sampling/prefill settings drift')
                 settings = current
@@ -524,6 +691,8 @@ def read_cuda_result(path):
               'runs': runs, 'aggregation': 'Explicit measured trials only; fresh sessions, one weight load' if resident else 'No repeat/warmup inference or sample averaging',
               'timing_scope': 'Direct client; prefill includes sampling/readback/scheduling. Inter-output rate excludes first token. Generation-wall rate includes prefill; it is not decode throughput.'}
     result['observations'] = observations
+    if any(r['plan'].get('gdn_flow') == 'serial' for r in runs):
+        result['timing_scope'] += ' Original serial records also retain unrounded original prefill/decode device-sync windows, cache counts and returned/committed output scopes; arithmetic/performance qualification remains external.'
     if resident:
         result['aggregation'] = 'Explicit measured trials only; one weight load; state policy: ' + rows[0]['state_policy']
     if resident:
@@ -535,7 +704,8 @@ def read_cuda_result(path):
             'requests': [{
                 'request': peer,
                 **{key: distribution([r['requests'][peer][key] for r in measured if r['requests'][peer][key] is not None and (key != 'ttft_ns' or r['requests'][peer]['outputs'])])
-                   for key in ('prefill_to_sample_tps', 'inter_output_tps', 'ttft_ns')}
+                   for key in (('prefill_to_sample_tps', 'inter_output_tps', 'ttft_ns', 'prefill_original_tps', 'decode_original_tps')
+                               if rows[0].get('gdn_flow') == 'serial' else ('prefill_to_sample_tps', 'inter_output_tps', 'ttft_ns'))}
             } for peer in range(users)]}
     return result
 
@@ -557,6 +727,10 @@ def export_cuda(result, out, label, reference=None, plots=True):
     request_keys = ['request', 'prompt_tokens', 'outputs', 'full_output_budget', 'position', 'finish',
                     'decode_windows', 'prefill_to_sample_ns', 'prefill_to_sample_tps', 'ttft_ns',
                     'last_output_ns', 'end_ns', 'inter_output_ns', 'inter_output_tps']
+    if any(r['plan'].get('gdn_flow') == 'serial' for r in result['runs']):
+        request_keys += ['cached_tokens', 'fresh_prefill_tokens', 'has_decode', 'request_drafts', 'committed_count',
+                         'internal_token_count', 'drafted', 'accepted', 'prefill_s_raw', 'decode_s_raw',
+                         'prefill_original_tps', 'decode_original_tps']
     with (out / 'summary.csv').open('x', newline='') as f:
         w = csv.writer(f)
         w.writerow(['label', 'scope', 'run', 'context', 'chunk', 'concurrency', 'kv_bits',
@@ -565,7 +739,7 @@ def export_cuda(result, out, label, reference=None, plots=True):
             plan = run['plan']
             for row in run['requests']:
                 w.writerow([label, CUDA_SCOPE, run['run'], *[plan[k] for k in ('context', 'chunk', 'concurrency', 'kv_bits', 'output_limit')],
-                            run['physical_ids_sha256'], run.get('trial', 'unspecified'), run.get('warmup', 'unspecified'), run['timing'].get('sampling_backend', 'host'), *[row[k] for k in request_keys],
+                            run['physical_ids_sha256'], run.get('trial', 'unspecified'), run.get('warmup', 'unspecified'), run['timing'].get('sampling_backend', 'host'), *[row.get(k, 'unavailable') for k in request_keys],
                             *[json.dumps(row[k]) for k in ('ids', 'token_ns', 'inter_token_ns')]])
     with (out / 'runs.csv').open('x', newline='') as f:
         w = csv.writer(f)
@@ -588,7 +762,7 @@ def export_cuda(result, out, label, reference=None, plots=True):
             w = csv.writer(f); w.writerow(['label', 'request', 'metric', 'samples', 'median', 'min', 'max', 'all'])
             groups = [('all', 'output_per_generation_wall_tps', result['distributions']['output_per_generation_wall_tps'])]
             groups += [(row['request'], key, row[key]) for row in result['distributions']['requests']
-                       for key in ('prefill_to_sample_tps', 'inter_output_tps', 'ttft_ns')]
+                       for key in row if key != 'request']
             for peer, key, values in groups:
                 if values:
                     w.writerow([label, peer, key, len(values['all']), values['median'], values['min'], values['max'], json.dumps(values['all'])])
@@ -598,18 +772,22 @@ def export_cuda(result, out, label, reference=None, plots=True):
         matplotlib.use('Agg')
         import matplotlib.pyplot as plt
         fig, axes = plt.subplots(2, 2, figsize=(12, 8), layout='constrained')
+        serial_only = all(r['plan'].get('gdn_flow') == 'serial' for r in result['runs'])
         for run in result['runs']:
-            name = f'run {run["run"]}, C{run["plan"]["concurrency"]}' + (' warmup' if run.get('warmup') else '')
+            name = f'{run["timing"]["mode"]} run {run["run"]}, C{run["plan"]["concurrency"]}' + (' warmup' if run.get('warmup') else '')
             x = run['plan']['prompt_tokens']
             for row in run['requests']:
-                for ax, value in [(axes[0, 0], row['prefill_to_sample_tps']),
-                                  (axes[0, 1], row['inter_output_tps']),
+                for ax, value in [(axes[0, 0], (row['prefill_original_tps'] if not row['cached_tokens'] else None) if serial_only else row['prefill_to_sample_tps']),
+                                  (axes[0, 1], row['decode_original_tps'] if serial_only else row['inter_output_tps']),
                                   (axes[1, 0], row['ttft_ns'] / 1e9 if row['outputs'] else None)]:
                     if value is not None:
                         ax.scatter([x], [value], marker=('o', 's', '^', 'D', 'v', 'P', 'X', '*')[row['request']], facecolors='none', edgecolors=f'C{(run["run"] + row["request"]) % 10}', linewidths=1.4, s=55, label=name + f' request {row["request"]}')
             axes[1, 1].scatter([x], [run['output_per_generation_wall_tps']], label=name)
         labels = ['Prefill to sample tokens/s\n(includes host work)', 'Inter-output tokens/s\n(first token excluded)',
                   'Direct-client TTFT (seconds)\n(emitting requests)', 'Output tokens/s over generation wall\n(includes prefill)']
+        if serial_only:
+            labels[:2] = ['Fresh prefill tokens/s\n(original prefill timer, reused rows excluded)',
+                          'Decode tokens/s\n(original decode timer, first token excluded)']
         for ax, ylabel in zip(axes.flat, labels):
             ax.set_xlabel('Physical prompt tokens'); ax.set_ylabel(ylabel); ax.grid(alpha=.25)
             sizes = sorted({r['plan']['prompt_tokens'] for r in result['runs']})

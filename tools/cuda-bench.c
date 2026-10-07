@@ -10,6 +10,7 @@
 #include "lie/cuda_qwen_requests.h"
 #include "lie/cuda_qwen_warm.h"
 #include "lie/grammar_request.h"
+#include "lie/cuda_qwen_serial_engine.h"
 #endif
 #include <errno.h>
 #include <fcntl.h>
@@ -41,6 +42,9 @@ static uint64_t now_ns(void) {
 struct bench_options {
     const char *model,*tokens,*output,*grammar_tokenizer_info,*grammar_spec_file,*grammar_fields_file;
     const char *draft_ids_file;
+    const char *marker_openers_file,*marker_assistant_file;
+    int32_t *marker_openers_ids,*marker_assistant_ids;
+    uint32_t marker_opener_count,marker_assistant_count;
     uint32_t context,chunk,outputs,users,kv_bits,timeout,plan_only,ignore_eos,keep_prefill_logits,io_workers;
     uint32_t resident,warmups,repetitions,host_sampling,original_gdn,draft,mtp_copy,logprobs,logprob_top;
     uint64_t budget;
@@ -48,9 +52,13 @@ struct bench_options {
     lie_sampling sampling;
     uint32_t grammar_enabled,grammar_kind,grammar_typed;
     uint32_t mtp_depth,draft_prefix;
+    uint32_t graphs,prefix_reuse;
     lie_qwen_draft_selection_kind draft_selection;
     int32_t grammar_think_end;
 };
+#ifdef LIE_CUDA_COLLECTIVE
+static lie_status serial_client_storage(const struct bench_options *,const lie_qwen_mlx_config *,uint64_t *,lie_error *);
+#endif
 static int integer(const char *s,uint64_t maximum,uint64_t *out) {
     if(!s || !*s)return 0;
     uint64_t n=0;
@@ -67,9 +75,9 @@ static int real(const char *s,double *out) {
     *out=n;return 1;
 }
 static int options(int argc,char **argv,struct bench_options *out) {
-    struct bench_options o={.output="-",.context=8192,.chunk=256,.outputs=32,.users=1,.kv_bits=8,.timeout=600,.io_workers=16,.repetitions=1,.confidence=.7,.sampling={1234,1,.95,20},.grammar_think_end=-1,.mtp_depth=6};
+    struct bench_options o={.output="-",.context=8192,.chunk=256,.outputs=32,.users=1,.kv_bits=8,.timeout=600,.io_workers=16,.repetitions=1,.confidence=.7,.sampling={1234,1,.95,20},.grammar_think_end=-1,.mtp_depth=6,.graphs=1};
     const char *copy_environment=getenv("TENSORFOLD_MTP_COPY");o.mtp_copy=copy_environment && !strcmp(copy_environment,"1");
-    uint32_t share_requested=0,grammar_think_requested=0,draft_vocab_requested=0;
+    uint32_t share_requested=0,grammar_think_requested=0,draft_vocab_requested=0,serial_requested=0;
     for(int i=1;i<argc;++i) {
         const char *key=argv[i];
         if(!strcmp(key,"--prefill-heads")) { o.keep_prefill_logits=1;continue; }
@@ -83,6 +91,9 @@ static int options(int argc,char **argv,struct bench_options *out) {
         else if(!strcmp(key,"--grammar-tokenizer-info"))o.grammar_tokenizer_info=v;
         else if(!strcmp(key,"--grammar-spec"))o.grammar_spec_file=v;
         else if(!strcmp(key,"--grammar-fields")){o.grammar_fields_file=v;o.grammar_enabled=1;}
+        else if(!strcmp(key,"--marker-openers")){o.marker_openers_file=v;serial_requested=1;}
+        else if(!strcmp(key,"--marker-assistant")){o.marker_assistant_file=v;serial_requested=1;}
+        else if(!strcmp(key,"--prefix-cache")){if(!strcmp(v,"reuse"))o.prefix_reuse=1;else if(!strcmp(v,"fresh"))o.prefix_reuse=0;else return 0;serial_requested=1;}
         else if(!strcmp(key,"--grammar-kind")) {
             static const char *const names[]={"json","json_schema","regex","choice","grammar"};uint32_t k=0;
             while(k<5 && strcmp(v,names[k]))++k;if(k==5)return 0;o.grammar_kind=k;o.grammar_enabled=1;o.grammar_typed=1;
@@ -114,6 +125,7 @@ static int options(int argc,char **argv,struct bench_options *out) {
         else if(!strcmp(key,"--gdn-flow")) {if(!strcmp(v,"original"))o.original_gdn=1;else if(!strcmp(v,"eager"))o.original_gdn=0;
 #ifdef LIE_CUDA_COLLECTIVE
             else if(!strcmp(v,"collective"))o.original_gdn=2;
+            else if(!strcmp(v,"serial"))o.original_gdn=3;
 #endif
             else return 0;}
         else {
@@ -130,6 +142,7 @@ static int options(int argc,char **argv,struct bench_options *out) {
             else if(!strcmp(key,"--top-k"))o.sampling.top_k=(uint32_t)n;
             else if(!strcmp(key,"--mtp-copy")) {if(n>1)return 0;o.mtp_copy=(uint32_t)n;}
             else if(!strcmp(key,"--logprobs")) {o.logprobs=1;o.logprob_top=(uint32_t)n;}
+            else if(!strcmp(key,"--graphs")) {if(n>1)return 0;o.graphs=(uint32_t)n;serial_requested=1;}
             else if(!strcmp(key,"--memory-budget-mib"))o.budget=n*MIB;
             else return 0;
         }
@@ -139,7 +152,10 @@ static int options(int argc,char **argv,struct bench_options *out) {
        !o.io_workers || o.io_workers>64 || !o.context || o.context>BENCH_CONTEXT || !o.chunk || o.chunk>o.context ||
        !o.outputs || o.outputs>BENCH_OUTPUT || o.outputs>=o.context || !o.users || o.users>BENCH_USERS ||
        (o.kv_bits!=8 && o.kv_bits!=16) || !o.timeout || o.timeout>7200 || (!o.plan_only && !o.budget) ||
-       (share_requested && o.original_gdn!=2) || ((o.draft || o.mtp_copy || o.logprobs || o.grammar_enabled) && (o.original_gdn!=2 || o.host_sampling)) ||
+       (share_requested && o.original_gdn!=2) || ((o.draft || o.logprobs || o.grammar_enabled) && ((o.original_gdn!=2 && o.original_gdn!=3) || o.host_sampling)) ||
+       (o.mtp_copy && (o.original_gdn!=2 || o.host_sampling)) || (serial_requested && o.original_gdn!=3) ||
+       (o.original_gdn==3 && (o.users!=1 || o.host_sampling || o.keep_prefill_logits || (o.grammar_enabled && o.logprobs))) ||
+       (o.marker_openers_file && !*o.marker_openers_file) || (o.marker_assistant_file && !*o.marker_assistant_file) ||
        (o.grammar_enabled && ((o.grammar_fields_file && (!*o.grammar_fields_file || o.grammar_typed || o.grammar_spec_file)) ||
         (o.grammar_typed && (!o.grammar_tokenizer_info || !*o.grammar_tokenizer_info ||
          (o.grammar_kind && (!o.grammar_spec_file || !*o.grammar_spec_file)) || (!o.grammar_kind && o.grammar_spec_file))))) ||
@@ -189,6 +205,9 @@ struct bench_plan {
 #ifdef LIE_CUDA_COLLECTIVE
     lie_cuda_qwen_collective_options collective;
     lie_cuda_qwen_collective_sizes collective_sizes;
+    lie_cuda_qwen_serial_engine_options serial;
+    lie_cuda_qwen_serial_engine_sizes serial_sizes;
+    uint64_t serial_client_bytes;
 #endif
 };
 static int add(uint64_t *a,uint64_t b) { if(*a>UINT64_MAX-b)return 0;*a+=b;return 1; }
@@ -206,7 +225,9 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
     p->cache_reserve=o->original_gdn?o->mtp_depth+1:0;
     lie_cache_extent extent;lie_status r=lie_cache_extent_plan(o->context,p->cache_reserve,0,4,&extent,e);if(r!=LIE_OK)return r;
     p->cache_capacity=extent.physical_positions;p->qsa_blocks=extent.blocks;
-    r=o->original_gdn?lie_cuda_qwen_session_ahead_dynamic_plan_reserved(host,&p->session,p->cache_reserve,&p->sizes,e):lie_cuda_qwen_session_plan(host,&p->session,&p->sizes,e);if(r!=LIE_OK)return r;
+    if(o->original_gdn!=3) {
+        r=o->original_gdn?lie_cuda_qwen_session_ahead_dynamic_plan_reserved(host,&p->session,p->cache_reserve,&p->sizes,e):lie_cuda_qwen_session_plan(host,&p->session,&p->sizes,e);if(r!=LIE_OK)return r;
+    }
     if(o->original_gdn) {
         p->pipeline=(lie_qwen_ple_pipeline_options){p->session.max_rows,2+2*o->users,o->io_workers,UINT64_MAX};
         r=lie_qwen_ple_pipeline_plan(host,&p->pipeline,&p->pipeline_sizes,e);if(r!=LIE_OK)return r;
@@ -214,6 +235,22 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
     }
     p->session.device_budget_bytes=p->sizes.device_bytes;p->session.pinned_budget_bytes=p->sizes.pinned_bytes;p->session.host_budget_bytes=p->sizes.host_bytes;
 #ifdef LIE_CUDA_COLLECTIVE
+    if(o->original_gdn==3) {
+        if((uint64_t)n+o->outputs+o->mtp_depth+1>o->context)return LIE_RESOURCE_LIMIT;
+        p->cache_capacity=o->context;
+        p->qsa_blocks=(o->context+c->index_ratio-1)/c->index_ratio;
+        p->serial=(lie_cuda_qwen_serial_engine_options){.abi_version=1,.struct_bytes=sizeof(p->serial),.graphs=o->graphs,
+            .serial={.abi_version=1,.struct_bytes=sizeof(lie_cuda_qwen_serial_options),.prefetch=1,
+                .resources={1,sizeof(lie_cuda_qwen_serial_resource_options),o->context,o->mtp_depth,o->chunk,o->kv_bits==16?0:8,UINT64_MAX,UINT64_MAX,UINT64_MAX}},
+            .request={1,sizeof(lie_cuda_qwen_serial_request_options),o->outputs,0,o->confidence}};
+        lie_cuda_qwen_serial_cache_markers markers={1,sizeof(markers),o->marker_opener_count,o->marker_assistant_count,o->marker_openers_ids,o->marker_assistant_ids};
+        r=lie_cuda_qwen_serial_engine_plan(host,&p->serial,&markers,!o->draft,&p->serial_sizes,e);if(r!=LIE_OK)return r;
+        r=serial_client_storage(o,c,&p->serial_client_bytes,e);if(r!=LIE_OK)return r;
+        p->sizes.device_bytes=p->serial_sizes.known_device_envelope_bytes;p->sizes.pinned_bytes=p->serial_sizes.known_pinned_envelope_bytes;
+        p->sizes.host_bytes=p->serial_sizes.known_metadata_envelope_bytes;p->session.max_rows=o->chunk;
+        p->pipeline.max_rows=p->serial_sizes.model.max_rows;p->pipeline.host_budget_bytes=UINT64_MAX;
+        r=lie_qwen_ple_pipeline_plan(host,&p->pipeline,&p->pipeline_sizes,e);if(r!=LIE_OK)return r;p->pipeline.host_budget_bytes=p->pipeline_sizes.total_bytes;
+    }
     if(o->original_gdn==2) {
         if(o->keep_prefill_logits)return LIE_INVALID;
         p->collective=(lie_cuda_qwen_collective_options){LIE_CUDA_QWEN_COLLECTIVE_ABI,sizeof(p->collective),o->users<5?5:o->users,o->mtp_depth,o->chunk,p->cache_capacity,o->kv_bits==16?0:8,UINT64_MAX,UINT64_MAX,UINT64_MAX};
@@ -249,6 +286,11 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
        !add(&per,flow) || !add(&per,lie_cuda_qwen_execution_storage()) || !add(&per,(uint64_t)o->outputs*16) || per>UINT64_MAX/o->users)return LIE_RESOURCE_LIMIT;
     p->accounted=per*o->users;
 #ifdef LIE_CUDA_COLLECTIVE
+    if(o->original_gdn==3) {
+        p->accounted=p->sizes.device_bytes;
+        if(!add(&p->accounted,p->sizes.pinned_bytes) || !add(&p->accounted,p->sizes.host_bytes) ||
+           !add(&p->accounted,p->serial_client_bytes))return LIE_RESOURCE_LIMIT;
+    }
     if(o->original_gdn==2) {
         lie_cuda_sampling_sizes ss;r=lie_cuda_sampling_plan(c->vocab,&ss,e);if(r!=LIE_OK)return r;
         p->accounted=p->collective_sizes.device_bytes+p->collective_sizes.pinned_bytes+p->collective_sizes.metadata_bytes+
@@ -266,7 +308,7 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
         for(uint32_t i=0;i<c->layers;++i)layers+=c->layer_types[i]==LIE_QWEN_ATTENTION;
         uint32_t blocks=o->users*(18u*layers+32u)+4u*lie_qwen_model_weights_groups(host)+64u;
 #ifdef LIE_CUDA_COLLECTIVE
-        if(o->original_gdn==2)blocks=8192;
+        if(o->original_gdn==2 || o->original_gdn==3)blocks=8192;
 #endif
         p->memory=(lie_cuda_memory_options){1,sizeof(p->memory),{1,sizeof(lie_cache_pool_options),blocks,blocks,o->budget},UINT64_MAX};
         r=lie_cuda_memory_plan(&p->memory,&p->memory_metadata,e);if(r!=LIE_OK)return r;
@@ -418,6 +460,7 @@ cleanup:
 #ifdef LIE_CUDA_COLLECTIVE
 #include "cuda-bench-collective.h"
 #include "cuda-bench-original.h"
+#include "cuda-bench-serial.h"
 #endif
 /* Loading-owner ID-table admission. No model payload, CUDA or Python. */
 static lie_status draft_ids_load(const char *path,int64_t **out,size_t *count,lie_error *e) {
@@ -475,19 +518,20 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     fprintf(out,",\"draft_head_rows\":%u,\"draft_metadata_bytes\":%"PRIu64,p.draft_rows,p.draft_metadata);
     fprintf(out,",\"mtp_depth\":%u,\"draft_selection\":%u,\"draft_prefix\":%u,\"draft_mapped\":%s",o->mtp_depth,(unsigned)o->draft_selection,o->draft_prefix,lie_qwen_model_weights_draft(host)?"true":"false");
     fprintf(out,",\"logprobs\":%s,\"logprob_top\":%u,\"logprob_resource_scope\":\"startup-admitted-in-run\"",o->logprobs?"true":"false",o->logprob_top);
-    fprintf(out,",\"gdn_flow\":\"%s\",\"cache_reserve_positions\":%u,\"cache_physical_positions\":%u,\"qsa_block_stride\":%u",o->original_gdn==2?"collective":o->original_gdn?"original-pending":"eager",p.cache_reserve,p.cache_capacity,p.qsa_blocks);
+    fprintf(out,",\"gdn_flow\":\"%s\",\"cache_reserve_positions\":%u,\"cache_physical_positions\":%u,\"qsa_block_stride\":%u",o->original_gdn==3?"serial":o->original_gdn==2?"collective":o->original_gdn?"original-pending":"eager",p.cache_reserve,p.cache_capacity,p.qsa_blocks);
 #ifdef LIE_CUDA_COLLECTIVE
     if(o->original_gdn==2)fprintf(out,",\"collective_slots\":%u,\"collective_device_bytes\":%"PRIu64",\"collective_pinned_bytes\":%"PRIu64",\"collective_metadata_bytes\":%"PRIu64,p.collective.slots,p.collective_sizes.device_bytes,p.collective_sizes.pinned_bytes,p.collective_sizes.metadata_bytes);
     if(o->original_gdn==2)fprintf(out,",\"prefill_schedule\":\"original-priority\",\"decode_share\":%.17g",o->decode_share);
     if(o->original_gdn==2)fputs(",\"sampling_position\":\"absolute-state-position\"",out);
     if(o->original_gdn==2)fputs(",\"prefetch_schedule\":\"original-selected-prompt\"",out);
+    if(o->original_gdn==3)fprintf(out,",\"serial_engine\":true,\"physical_vocabulary\":%u,\"serial_client_metadata_bytes\":%"PRIu64",\"graphs\":%s,\"prefix_cache\":\"%s\",\"context_window\":%u,\"runtime_sdk_bytes_unknown\":true,\"prefill_schedule\":\"original-serial\",\"sampling_position\":\"absolute-state-position\",\"prefetch_schedule\":\"original-selected-prompt\"",lie_qwen_model_weights_config(host)->vocab,p.serial_client_bytes,o->graphs?"true":"false",o->prefix_reuse?"reuse":"fresh",o->context-o->mtp_depth-1);
 #endif
-    fprintf(out,",\"cache_policy\":\"%s\",\"cache_initial_positions\":%u,\"cache_growth_positions\":%u,\"cache_admission_extra_positions\":%u",o->original_gdn?"native-dynamic":"fixed",o->original_gdn && p.cache_capacity>256?256:p.cache_capacity,o->original_gdn?8192:0,o->original_gdn?8:0);
+    fprintf(out,",\"cache_policy\":\"%s\",\"cache_initial_positions\":%u,\"cache_growth_positions\":%u,\"cache_admission_extra_positions\":%u",o->original_gdn==3?"original-full-state":o->original_gdn?"native-dynamic":"fixed",o->original_gdn==3?p.cache_capacity:o->original_gdn && p.cache_capacity>256?256:p.cache_capacity,o->original_gdn && o->original_gdn!=3?8192:0,o->original_gdn && o->original_gdn!=3?8:0);
     fprintf(out,",\"memory_policy\":\"%s\",\"compute_queue\":\"%s\",\"memory_metadata_bytes\":%"PRIu64,o->original_gdn?"shared-native-pool":"private-arenas",o->original_gdn?"shared-ordered":"private-per-session",p.memory_metadata);
     fprintf(out,",\"ple_flow\":\"%s\",\"future_io_queues\":%u,\"future_io_workers\":%u,\"future_io_worker_stack_bytes\":%"PRIu64",\"gather_pool_workers\":%u,\"gather_pool_worker_stack_bytes\":%"PRIu64",\"direct_io_workers\":%u,\"future_host_bytes\":%"PRIu64",\"future_queue_bytes\":%"PRIu64,
             o->original_gdn?"original-read-ahead":"current-window",p.pipeline_sizes.tables,p.pipeline_sizes.tables,(uint64_t)p.pipeline_sizes.tables*LIE_IO_WORKER_STACK_BYTES,
             p.pipeline_sizes.tables*o->io_workers,(uint64_t)p.pipeline_sizes.tables*o->io_workers*LIE_IO_WORKER_STACK_BYTES,p.io.workers,p.pipeline_sizes.own_host_bytes,p.pipeline_sizes.queue_bytes);
-    if(o->resident)fprintf(out,",\"warmups\":%u,\"repetitions\":%u,\"state_policy\":\"%s\"",o->warmups,o->repetitions,o->original_gdn==2?"shared-original-slots":o->original_gdn?"reusable-slot-per-user":"fresh-session-per-trial");
+    if(o->resident)fprintf(out,",\"warmups\":%u,\"repetitions\":%u,\"state_policy\":\"%s\"",o->warmups,o->repetitions,o->original_gdn==3?"original-serial-engine":o->original_gdn==2?"shared-original-slots":o->original_gdn?"reusable-slot-per-user":"fresh-session-per-trial");
     fputs("}\n",out);
     if(fflush(out))return 3;
     if(o->plan_only)return 0;
@@ -526,6 +570,7 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     lie_cuda_memory *memory=NULL;
 #ifdef LIE_CUDA_COLLECTIVE
     lie_cuda_qwen_collective *collective=NULL;
+    lie_serial_bench *serial=NULL;
 #endif
     lie_cuda_qwen_execution *slots[BENCH_USERS]={0};
     int status=0;uint32_t trials=0;uint64_t begin=now_ns(),load_end=0,io_end=0;
@@ -564,6 +609,8 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
             if(fflush(out)) { status=3;break; }
         }
 #ifdef LIE_CUDA_COLLECTIVE
+        if(o->original_gdn==3)status=run_serial_trial(o,&p,weights,io,pipeline,notice,ids,n,out,load_end-load_start,memory,&serial);
+        else
         if(o->original_gdn==2)status=run_collective_trial(o,&p,weights,io,pipeline,notice,ids,n,out,load_end-load_start,memory,&live_options,&collective);
         else
 #endif
@@ -576,6 +623,7 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     }
 cleanup:
 #ifdef LIE_CUDA_COLLECTIVE
+    if(serial && close_serial_bench(&serial,notice,status!=0,&error))return 4;
     if(collective) {
         if(status && lie_cuda_qwen_collective_cancel(collective,&error)!=LIE_OK)return 4;
         for(;;) {r=lie_cuda_qwen_collective_close(&collective,&error);if(r==LIE_OK)break;
@@ -623,6 +671,10 @@ static void usage(void) {
           "  --gdn-flow eager|original  Original retained pending decode (qualification opt-in)\n"
 #ifdef LIE_CUDA_COLLECTIVE
           "  --gdn-flow collective  Shared five-State mixed decode/prefill path (qualification opt-in)\n"
+          "  --gdn-flow serial      Original complete serial C17 engine startup/request path (qualification opt-in, C1/device)\n"
+          "  --graphs 0|1          Original serial graphs (default 1)\n"
+          "  --prefix-cache fresh|reuse  Serial kept-prefix policy (default fresh; attention KV remains enabled)\n"
+          "  --marker-openers FILE --marker-assistant FILE  Exact original template marker IDs, bounded ASCII\n"
           "  --decode-share N      Original live decode/pass time share (default 0; collective only)\n"
           "  --mode ar|mtp         Shared original Stream requests (default ar; collective/device only)\n"
           "  --mtp-confidence N    Original initial/grouped MTP threshold, 0..1 (default 0.7)\n"
@@ -657,13 +709,16 @@ int main(int argc,char **argv) {
     if(r==LIE_OK)r=lie_qwen_model_weights_bind_selected(index,&config,&selection,&host,&error);
     free(draft_ids);draft_ids=NULL;
     if(r!=LIE_OK) { diagnostic("metadata",r,&error);lie_weight_index_close(&index);return 2; }
-    int32_t *ids=NULL;uint32_t n=0;int status=2;
-    if(!read_tokens(o.tokens,o.context-o.outputs,config.vocab,&ids,&n))fputs("Invalid or oversized physical-token file\n",stderr);
+    int32_t *ids=NULL;uint32_t n=0;int status=2,markers_valid=1;
+    if(o.marker_openers_file && !read_tokens(o.marker_openers_file,config.vocab,config.vocab,&o.marker_openers_ids,&o.marker_opener_count))markers_valid=0;
+    if(markers_valid && o.marker_assistant_file && !read_tokens(o.marker_assistant_file,2048,config.vocab,&o.marker_assistant_ids,&o.marker_assistant_count))markers_valid=0;
+    if(!markers_valid)fputs("Invalid original template marker ID artifact\n",stderr);
+    else if(!read_tokens(o.tokens,o.context-o.outputs,config.vocab,&ids,&n))fputs("Invalid or oversized physical-token file\n",stderr);
     else {
         FILE *out=!strcmp(o.output,"-")?stdout:fopen(o.output,"wx");
         if(!out)fputs("Cannot create exclusive benchmark output\n",stderr);
         else { status=execute(&o,host,ids,n,out);if(out!=stdout && fclose(out))status=status?status:3; }
     }
     if(status==4)return 4; /* Failed retirement: do not invalidate borrowed metadata. */
-    free(ids);lie_qwen_model_weights_close(&host);lie_weight_index_close(&index);return status;
+    free(o.marker_openers_ids);free(o.marker_assistant_ids);free(ids);lie_qwen_model_weights_close(&host);lie_weight_index_close(&index);return status;
 }

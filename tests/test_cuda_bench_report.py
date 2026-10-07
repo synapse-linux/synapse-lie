@@ -61,6 +61,38 @@ def resident_fixture(users=1, warmups=1, repetitions=3, emitted=3, stop=False):
     return rows
 
 
+def serial_fixture(mtp=True, first_only=False):
+    """Fabricated protocol only; MTP can commit an unreturned output suffix."""
+    rows = fixture()
+    plan, timing, row = rows[0], rows[2], rows[3]
+    limit = 1 if first_only else 5 if mtp else 3
+    plan.update(gdn_flow='serial', serial_engine=True, runtime_sdk_bytes_unknown=True,
+                physical_vocabulary=32, serial_client_metadata_bytes=40, mtp_depth=2,
+                output_limit=limit, context_window=61, graphs=True, prefix_cache='fresh',
+                logprobs=False, logprob_top=0, prefill_schedule='original-serial',
+                sampling_position='absolute-state-position', prefetch_schedule='original-selected-prompt')
+    timing.update(mode='mtp' if mtp else 'ar', gdn_flow='serial', graphs=True,
+                  prefix_cache='fresh', sampling_backend='device', prefill_logits='last',
+                  prefill_schedule='original-serial', sampling_position='absolute-state-position',
+                  prefetch_schedule='original-selected-prompt', retirement_ns=100)
+    committed = 0 if first_only else 6 if mtp else 2
+    times = [1_000_000_000] if first_only else [1_000_000_000, 2_000_000_000, 2_000_000_000, 2_000_000_000, 3_000_000_000] if mtp else [1_000_000_000, 2_000_000_000, 3_000_000_000]
+    row.update(outputs=limit, position=4+committed, decode_windows=0 if first_only else 2,
+               cached_tokens=0, has_decode=not first_only, request_drafts=mtp,
+               committed_count=committed, internal_token_count=committed+1,
+               source_pending=mtp and not first_only, drafted=4 if mtp and not first_only else 0,
+               accepted=4 if mtp and not first_only else 0, ids=list(range(limit)), token_ns=times,
+               committed_ids=list(range(committed)), widths=[] if first_only else [3, 3] if mtp else [1, 1],
+               keeps=[3, 3] if mtp and not first_only else [], probabilities=[],
+               prefill_s_raw=.8, decode_s_raw=0 if first_only else 2.,
+               prefill_window_ns=800_000_000, decode_window_ns=0 if first_only else 2_000_000_000,
+               ttft_ns=times[0], last_output_ns=times[-1], original_stats=dict(prefill_s=.8, cached=0, drafts=mtp))
+    if not first_only:
+        row['original_stats'].update(decode_s=2., decode_tps=(limit-1)/2., rounds=2)
+        if mtp: row['original_stats'].update(drafted=4, accepted=4, min_rows=3)
+    return rows
+
+
 class CudaReport(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix='lie-cuda-report-')
@@ -73,6 +105,89 @@ class CudaReport(unittest.TestCase):
     def read(self, rows):
         self.path.write_text(''.join(json.dumps(r) + '\n' for r in rows))
         return REPORT['read_result'](self.path)
+
+    def test_original_serial_mtp_commit_and_callback_scope(self):
+        result = self.read(serial_fixture())
+        row = result['runs'][0]['requests'][0]
+        self.assertEqual(row['committed_count'], 6)
+        self.assertEqual(row['outputs'], 5)
+        self.assertEqual(row['internal_token_count'], 7)
+        self.assertEqual(row['inter_token_ns'], [1_000_000_000, 0, 0, 1_000_000_000])
+        self.assertEqual(row['prefill_original_tps'], 5)
+        self.assertEqual(row['decode_original_tps'], 2)
+
+    def test_original_serial_first_return_and_fresh_rate(self):
+        row = self.read(serial_fixture(first_only=True))['runs'][0]['requests'][0]
+        self.assertIsNone(row['decode_original_tps'])
+        self.assertIsNone(row['inter_output_tps'])
+        rows = serial_fixture(); rows[0]['prefix_cache'] = rows[2]['prefix_cache'] = 'reuse'
+        rows[3]['cached_tokens'] = rows[3]['original_stats']['cached'] = 2
+        row = self.read(rows)['runs'][0]['requests'][0]
+        self.assertEqual(row['fresh_prefill_tokens'], 2)
+        self.assertEqual(row['prefill_original_tps'], 2.5)
+        self.assertEqual(row['prefill_to_sample_tps'], 2)
+
+    def test_original_serial_rejects_drift_and_false_integer_aliases(self):
+        cases = [(0, 'context_window', True), (0, 'physical_vocabulary', 4),
+                 (0, 'logprobs', 1), (2, 'graphs', 1), (3, 'position', 9),
+                 (3, 'accepted', 3), (3, 'keeps', [3, 2]),
+                 (3, 'internal_token_count', 6), (3, 'committed_ids', [1, 1, 2, 3, 4, 5]),
+                 (3, 'prefill_window_ns', 1), (3, 'widths', [4, 3])]
+        for index, key, value in cases:
+            with self.subTest(key=key):
+                rows = serial_fixture(); rows[index][key] = value
+                with self.assertRaises(ValueError): self.read(rows)
+        rows = serial_fixture(); rows[3]['original_stats']['cached'] = False
+        with self.assertRaises(ValueError): self.read(rows)
+        rows = serial_fixture(mtp=False); rows[3]['token_ns'][2] = rows[3]['token_ns'][1]
+        rows[3]['last_output_ns'] = rows[3]['token_ns'][-1]
+        with self.assertRaises(ValueError): self.read(rows)
+
+    def test_original_serial_probabilities_and_mixed_csv(self):
+        rows = serial_fixture(); rows[0].update(logprobs=True, logprob_top=1)
+        rows[3]['probabilities'] = [dict(position=4+i, id=i, logprob=-1., top=[[i, -1.]]) for i in range(5)]
+        self.read(rows)
+        rows[3]['probabilities'][1]['id'] = True
+        with self.assertRaises(ValueError): self.read(rows)
+        result = self.read(serial_fixture() + fixture())
+        out = self.root/'serial-mixed-export'
+        REPORT['export_cuda'](result, out, 'Fabricated serial/legacy wire only', plots=False)
+        with (out/'summary.csv').open() as f: csv_rows = list(csv.DictReader(f))
+        self.assertEqual(csv_rows[0]['committed_count'], '6')
+        self.assertEqual(csv_rows[1]['committed_count'], 'unavailable')
+
+    @unittest.skipUnless(importlib.util.find_spec('matplotlib'), 'matplotlib is not installed')
+    def test_original_serial_figures_preserve_raw_scope(self):
+        result = self.read(serial_fixture())
+        out = self.root/'serial-figures'
+        REPORT['export_cuda'](result, out, 'Fabricated original serial wire only')
+        self.assertTrue((out/'benchmark.png').stat().st_size)
+        svg = (out/'benchmark.svg').read_text()
+        self.assertIn('original prefill timer', svg)
+        self.assertIn('original decode timer', svg)
+
+    def test_original_serial_resident_policy_and_raw_distributions(self):
+        base = serial_fixture(); plan = base[0]
+        plan.update(schema='synapse-lie.cuda-bench.v2', warmups=1, repetitions=2,
+                    state_policy='original-serial-engine')
+        loaded = dict(event='loaded', status=0, load_ns=base[2].pop('load_ns'), shared_setup_ns=1000)
+        rows = base[:2] + [loaded]
+        for trial in range(3):
+            rows += [dict(event='trial', trial=trial, warmup=trial==0),
+                     copy.deepcopy(base[2]), copy.deepcopy(base[3]),
+                     dict(event='trial_complete', trial=trial, exit_code=0)]
+        elapsed = loaded['load_ns']+loaded['shared_setup_ns']+3*sum(base[2][k] for k in ('setup_ns','generation_ns','retirement_ns'))
+        rows.append(dict(event='complete', exit_code=0, trials=3, campaign_ns=elapsed+1000))
+        result = self.read(rows)
+        groups = result['distributions']['requests'][0]
+        self.assertEqual(groups['prefill_original_tps']['all'], [5., 5.])
+        self.assertEqual(groups['decode_original_tps']['all'], [2., 2.])
+        out = self.root/'serial-resident-export'
+        REPORT['export_cuda'](result, out, 'Fabricated original serial resident wire only', plots=False)
+        with (out/'distributions.csv').open() as f: exported = list(csv.DictReader(f))
+        self.assertTrue(any(r['metric']=='decode_original_tps' and r['samples']=='2' for r in exported))
+        rows[0]['state_policy']='reusable-slot-per-user'
+        with self.assertRaises(ValueError): self.read(rows)
 
     def test_io_pool_accounting(self):
         rows = fixture(); rows[0].update(io_workers=16, io_worker_stack_bytes=16*524288,

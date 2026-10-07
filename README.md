@@ -1,7 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
-Current shared C17 source connects original serial startup (complete State,
+The benchmark now selects the shared C17 serial engine with `--gdn-flow serial`,
+including startup/warm, cached prefill, first output, AR/MTP and a lazy independent
+no-draft twin. It reports original raw PP/TG windows, cache counts and actual
+returned/committed outputs. Strict local Clang builds and 18 focused HOST CTests
+pass, also with ASan/UBSan; real SDK/model/GPU and matched performance acceptance
+remain. [Current client, controls and remaining gates](docs/CUDA-SERIAL-BENCH.md).
+
+Earlier source checkpoints below retain their historical scope.
+
+Earlier shared C17 source connects original serial startup (complete State,
 graphs and synthetic warm/reset), primary cached prefill/first-token/AR-MTP
 request selection and the lazy independent no-draft twin. Reply-specific profiles
 can change while a fully queued final unused absorb stays model-owned; its guard
