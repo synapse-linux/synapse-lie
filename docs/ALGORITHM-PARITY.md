@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Current original serial kept State — source WIP
+
+Source now preserves Cut's prefix/back/lazy-allocation/copy/suffix order, pre-MTP
+point residual/PLE clones, post-commit boundary snapshots, bank0 restore and
+accepted main/MTP cache-prefix copies including FLOOR pooled blocks. Numerical
+bodies remain unchanged. Separate LIE admission/loan/guard/retirement work is
+explicit. Full prefill/cache/resume/request/synthetic warm/client adoption remains;
+all additions are uncompiled/unrun and whole-path parity is unproven.
+[Contract, provenance and gates](CUDA-SERIAL-KEPT.md).
+
 ## Current serial MTP and original graph warm — source WIP
 
 Primitive source now owns MTP stage/compute/graph dispatch, independent immutable

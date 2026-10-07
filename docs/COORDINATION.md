@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Original serial kept-State source — 2026-10-07
+
+feature/dgx-spark advances local shared C17 Cut/snapshot/restore/prefix-copy
+source and metadata-only sealing. No build/test/SDK/GPU/model payload/performance
+activity, remote job/build/client/handle/lease/window/waiter/reservation or pending
+remote plan on .161/.157/.158/TB. Peer r62 boot/mount identity corrections and
+device-hidden build plans are informational, not our admission or qualification.
+No peer/DS4 artifacts are imported. Source completion precedes one grouped
+campaign; fresh global coordination/original leases precede remote activity.
+Terminal Bench remains last. [Scope](CUDA-SERIAL-KEPT.md).
+
 ## Original serial MTP/graph warm source — 2026-10-07
 
 feature/dgx-spark continues local C17 source: original primitive MTP dispatch,

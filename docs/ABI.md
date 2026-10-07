@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+## Original serial kept-State ABI — source WIP
+
+`cuda_qwen_serial_kept.h` adds typed ABI1 plan/bind/prepare/finalize, queued view,
+ordered eligibility, restore/copy/status and checked-close contracts. Parent
+serial status appends kept counts; options/window/tickets remain unchanged.
+Snapshots retain original lazy allocation order and exact family reservations;
+READY is HOST ownership, not completed DEVICE data. Uncompiled/unrun/unqualified.
+[ABI and lifetime boundaries](CUDA-SERIAL-KEPT.md).
+
 ## Current grammar collective/controller/client ABI — source WIP
 
 Additive grammar configure/create/bind/window/resource APIs belong to the shared

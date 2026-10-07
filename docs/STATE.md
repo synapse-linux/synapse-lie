@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+## Original serial kept State — source WIP
+
+Dedicated serial source retains one original rec bank/conv/PLE history/tail and
+optional point residual; snapshots omit KV payload. Interior Cut preparation
+precedes MTP, boundary copies follow full commit. Restore uses bank0/cur0 and
+restores exact positions; distinct-State copy transfers accepted main/MTP KV,
+scales/index keys and FLOOR complete pools before restore. Caller must preserve
+prefix residency. Request-cache lookup/branch invalidation/resume and SSD remain
+separate. Uncompiled/unrun/unqualified. [State and lifetimes](CUDA-SERIAL-KEPT.md).
+
 ## Current grammar collective/controller state — source WIP
 
 Per-slot masks retain exact Streams/constraints; pre-forward windows are generation

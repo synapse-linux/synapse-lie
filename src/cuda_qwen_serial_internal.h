@@ -7,6 +7,7 @@
 #include "cuda_qwen_serial_graphs_internal.h"
 #include "lie/cuda_qwen_serial_mtp.h"
 #include "lie/cuda_qwen_serial_warm.h"
+#include "cuda_qwen_serial_kept_internal.h"
 struct lie_cuda_qwen_serial {
     lie_cuda_qwen_collective compute;
     lie_cuda_qwen_serial_options options;
@@ -31,6 +32,8 @@ struct lie_cuda_qwen_serial {
     uint32_t warm_cur[LIE_QWEN_MLX_LAYERS];
     uint64_t warm_before,warm_captures;
     lie_cuda_completion_ticket warm_frontier;
+    lie_cuda_qwen_serial_kept *kept,*active_kept;
+    uint32_t kept_count;
 };
 /* Capturable compute only; IDs/PLE/MTP staging remains outside the graph.
  * The original completion bridge is borrowed only at a missing-key warmup
@@ -40,4 +43,7 @@ struct lie_cuda_qwen_serial {
 lie_status lie_qser_graph_step(lie_cuda_qwen_serial *,uint32_t mtp,uint32_t *ready,lie_error *);
 lie_status lie_qser_graph_abort(lie_cuda_qwen_serial *,lie_error *);
 lie_status lie_qser_graph_close(lie_cuda_qwen_serial *,lie_error *);
+lie_status lie_qser_owner(lie_cuda_qwen_serial *,uint32_t failed,lie_error *);
+int lie_qser_destination(lie_cuda_qwen_serial *,const void *,size_t,size_t);
+lie_status lie_qser_poison(lie_cuda_qwen_serial *,lie_status);
 #endif

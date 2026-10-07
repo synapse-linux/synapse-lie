@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Current unqualified C17 source adds original serial Cut/snapshot/restore and
+accepted main/MTP cache-prefix copy. Snapshot order preserves lazy allocation,
+pre-MTP clones and post-commit boundary copies; no KV clone or new HOST wait.
+Full prefill/request prefix reuse, synthetic warm and client adoption remain.
+All additions are uncompiled/unrun. [Scope](docs/CUDA-SERIAL-KEPT.md).
+
 Current unqualified source adds serial MTP stage/compute/graph dispatch, original
 absorb rewind/prefill/draft length order and consumer retirement. Graph warm runs
 both recurrent parities/all main windows, restores cur, then warms MTP windows

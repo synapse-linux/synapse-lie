@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original serial Cut/snapshot/restore/prefix copy — source WIP, 2026-10-07
+
+C17 now owns one kept point per prompt piece, original lazy rec/conv snapshots,
+point residual and PLE prefix clones before MTP, boundary State copies after
+full commit, bank0 restore and accepted main/MTP KV/scales/index prefix copy.
+Complete pooled blocks use FLOOR. Queued views/ordered eligibility, finite whole
+family reservations, sticky copy faults and partial-close retention stay in the
+shared engine. No new inference worker/queue/event or intermediate HOST wait.
+
+Prepared metadata controls cover 45 valid shapes, not arithmetic/lifetime evidence.
+All new/inherited serial source is uncompiled/unrun. Full prefill/stops/kept-cache/
+resume/request/sampling/grammar, synthetic warm/reset and client selection remain
+before one grouped campaign. No build/test/SDK/GPU/model payload/performance run.
+[ABI, State, provenance and source receipt](CUDA-SERIAL-KEPT.md).
+
 ## Original serial MTP and graph warm — source WIP, 2026-10-07
 
 C17 now owns original MTP stage/compute/graph dispatch, drafted-row rewind,
