@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+## Original full serial request ownership — source WIP
+
+Engine owns complete serial State, optional graph cache, synthetic warm and
+request facade. Four-prefix cache stays on primary; the lazy no-draft twin owns
+independent State and shares exact queued model scratch/weights. Immutable copied
+prompts/points and pending grammar/collector holds survive waiting. Actual reply
+sampler/draft/decoder owners close after output loan return. Fully submitted
+final main-buffer-only unused absorb transfers to retained model allocations;
+no extra explicit sync. Sticky guard plus one same-queue readback preserves
+faults across reset and next twin/primary consumer. Original consumer point or
+checked cold drain supplies completion; tail-pending never does. Partial close
+retains remaining exact owners. Uncompiled/unrun. [Scope](CUDA-SERIAL-REQUEST.md).
+
 ## Original outer decode State — source WIP
 
 The actual outer owner retains current first/main/draft producers, whole-request

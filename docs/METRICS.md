@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+## Original serial request/startup projections — source WIP
+
+Results expose unrounded prefill seconds, original cached rows/drafts flag and
+has_decode; first-token early returns supply no invented decode throughput.
+Prefix lookup precedes the timer; branch invalidation/markers/prefill/first
+consumers and original end synchronization are timed. Lazy twin creation is
+outside the fallback prefill timer. Engine/request/warm/fallback status exposes
+actual phases, copied rows/limited count, HOST loan, stage/I/O/completion waits,
+lazy twin and pending model tail. Facade metadata plus model-family reserved
+metadata forms the total; runtime SDK opaque storage and physical fit remain
+separate. No new performance/reactive gain measurement. Uncompiled/unrun.
+[Boundaries](CUDA-SERIAL-REQUEST.md).
+
 ## Original serial/MTP decode projections — source WIP
 
 Source exposes original returned/internal/committed token counts, rounds, trimmed

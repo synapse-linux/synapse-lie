@@ -233,7 +233,7 @@ static lie_status progress(lie_cuda_qwen_serial_sample *s,lie_error *e) {
         uint32_t ready=0;
         if(s->cache)TRY(lie_cuda_qwen_serial_cache_output_retire(s->cache,s->point,&ready,e));
         else TRY(lie_cuda_qwen_serial_prefill_output_retire(s->prefill,s->point,&ready,e));
-        if(ready) {++s->first_tokens;s->phase=LIE_QSS_DONE;p->sample_active=0;}return LIE_OK;
+        if(ready) {TRY(lie_qser_tail_observe(p,s->point,e));++s->first_tokens;s->phase=LIE_QSS_DONE;p->sample_active=0;}return LIE_OK;
     }
     return LIE_OK;
 }

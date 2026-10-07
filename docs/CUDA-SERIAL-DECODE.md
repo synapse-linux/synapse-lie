@@ -3,9 +3,10 @@
 
 Shared C17 now connects the actual first/main sampler, original absorb/chained
 draft and original serial_decode/mtp_decode outer loop. This is functional source,
-uncompiled/unrun. Whole-engine parity and performance remain unproven. Lazy
-independent no-draft selection, complete synthetic warm/reset, real constructor/
-request/client selection and the grouped acceptance campaign remain.
+uncompiled/unrun. Whole-engine parity and performance remain unproven. Actual
+startup/warm/fallback/request source is now connected in
+[CUDA-SERIAL-REQUEST.md](CUDA-SERIAL-REQUEST.md). Real client selection and the
+grouped acceptance campaign remain.
 
 ## Provenance and shared core
 

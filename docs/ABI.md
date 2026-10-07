@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+## Original serial engine/request ABI — source WIP
+
+Typed ABI1 engine, request, prompt-warm and fallback headers now expose actual
+startup, copied/held input admission, bounded progress, HOST results/release,
+status/FD/abort/close. Engine borrows resident weights/allocator/I/O/pipeline/
+completion; facade/marker metadata has a separate exact admission deducted from
+the model-family ceiling. Request result preserves prefill/cached/drafts and
+optional decode stats. Serial status appends warm/fallback/request/lazy-twin/
+tail presence/activity. Primitive tickets remain unchanged. Callback reentry,
+unfinished startup and HOST-loan close are refused. Uncompiled/unrun.
+[Contracts](CUDA-SERIAL-REQUEST.md).
+
 ## Original serial decode ABI — source WIP
 
 `cuda_qwen_serial_decode.h` adds typed ABI1 admitted storage/options, current-first

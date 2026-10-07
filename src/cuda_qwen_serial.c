@@ -55,6 +55,15 @@ static int destination(lie_cuda_qwen_serial *p,const void *out,size_t n,size_t a
            overlap(out,n,q->decode->tokens,(uint64_t)q->decode->token_capacity*4) ||
            overlap(out,n,q->decode->keeps,(uint64_t)(q->decode->options.maximum_tokens-1)*4) ||
            overlap(out,n,q->decode->widths,(uint64_t)(q->decode->options.maximum_tokens-1)*4)))return 0;
+        if(q->prompt_warm && (overlap(out,n,q->prompt_warm,sizeof(*q->prompt_warm)) ||
+           (!q->prompt_warm_enter && overlap(out,n,q->prompt_warm->tokens,(uint64_t)q->prompt_warm->rows*4))))return 0;
+        if(q->fallback && (overlap(out,n,q->fallback,sizeof(*q->fallback)) ||
+           (!q->fallback->enter && overlap(out,n,q->fallback->tokens,(uint64_t)q->options.resources.capacity*4))))return 0;
+        if(q->request && (overlap(out,n,q->request,sizeof(*q->request)) ||
+           (!q->request->enter && (overlap(out,n,q->request->tokens,(uint64_t)q->options.resources.capacity*4) ||
+            overlap(out,n,q->request->points,(uint64_t)q->request->options.maximum_points*8)))))return 0;
+        if(q->engine && (overlap(out,n,q->engine,sizeof(*q->engine)) ||
+           (!q->engine->enter && overlap(out,n,q->engine->marker_ids,q->engine->metadata_bytes-sizeof(*q->engine)))))return 0;
         for(lie_cuda_qwen_serial_kept *s=q->kept;s;s=s->next) {
             if(overlap(out,n,s,sizeof(*s)))return 0;
             lie_cuda_span held[]={s->value.rec,s->value.conv,s->value.ple_tail,s->value.tail};
@@ -73,6 +82,9 @@ static lie_status owner(lie_cuda_qwen_serial *p,uint32_t failed,lie_error *e) {
     lie_cuda_qwen_serial *base=primary(p);
     for(lie_cuda_qwen_serial *q=base;q;q=q==base?base->children:q->next)
         if(q->decode && q->decode->callback_active)return fail(e,LIE_INVALID,"Original serial family refuses callback reentry");
+    for(lie_cuda_qwen_serial *q=base;q;q=q==base?base->children:q->next)
+        if(q->fallback && q->fallback->callback_active)return fail(e,LIE_INVALID,"Original serial family refuses first-token callback reentry");
+    if(base->request && base->request->callback_active)return fail(e,LIE_INVALID,"Original serial request refuses callback reentry");
     if(!failed && (p->phase==LIE_QSER_FAILED || p->closing || base->phase==LIE_QSER_FAILED || base->closing))
         return fail(e,LIE_BACKEND_FAILED,"Original serial controller family is poisoned or closing");
     if(!failed)for(lie_cuda_qwen_serial *q=base->children;q;q=q->next)
@@ -81,6 +93,14 @@ static lie_status owner(lie_cuda_qwen_serial *p,uint32_t failed,lie_error *e) {
         for(lie_cuda_qwen_serial_kept *s=q->kept;s;s=s->next)if(s->closing)
             return fail(e,LIE_BACKEND_FAILED,"Original serial family retains unfinished kept-State cleanup");
     if(!failed)for(lie_cuda_qwen_serial *q=base;q;q=q==base?base->children:q->next) {
+        if(q->engine && q->engine->closing)return fail(e,LIE_BACKEND_FAILED,"Original serial family retains unfinished engine cleanup");
+        if(q->engine && q->engine->active && !q->engine->enter)return fail(e,LIE_INVALID,"Original serial engine owns this family's startup");
+        if(q->request && q->request->closing)return fail(e,LIE_BACKEND_FAILED,"Original serial family retains unfinished request cleanup");
+        if(q->request && q->request->active && !q->request->enter)return fail(e,LIE_INVALID,"Original serial request owns this family's numerical advancement");
+        if(q->fallback && q->fallback->closing)return fail(e,LIE_BACKEND_FAILED,"Original serial family retains unfinished fallback cleanup");
+        if(q->fallback && q->fallback->active && !q->fallback->enter)return fail(e,LIE_INVALID,"Original serial fallback owns this family's numerical advancement");
+        if(q->prompt_warm && q->prompt_warm->closing)return fail(e,LIE_BACKEND_FAILED,"Original serial family retains unfinished prompt warm cleanup");
+        if(q->prompt_warm_active && !(q==p && q->prompt_warm_enter))return fail(e,LIE_INVALID,"Original prompt warm owns this family's numerical advancement");
         if(q->decode && q->decode->closing)return fail(e,LIE_BACKEND_FAILED,"Original serial family retains unfinished decode cleanup");
         if(q->decode_active && !(q==p && q->decode_enter))return fail(e,LIE_INVALID,"Original serial decode owns this family's numerical advancement");
         if(q->draft && q->draft->closing)return fail(e,LIE_BACKEND_FAILED,"Original serial family retains unfinished draft cleanup");
@@ -446,8 +466,11 @@ lie_status lie_cuda_qwen_serial_reset(lie_cuda_qwen_serial *p,lie_error *e) {
     for(unsigned i=0;i<3;++i)if(zero[i].bytes) {r=cuda_result(cudaMemsetAsync(zero[i].data,0,(size_t)zero[i].bytes,p->compute.stream),e);if(r!=LIE_OK)return poison(p,r);}
     memset(p->resources->state->states[0].cur,0,sizeof(p->resources->state->states[0].cur));
     for(uint32_t j=0;j<p->resources->layout.state.state.history_rows;++j)p->resources->state->states[0].history[j]=p->compute.c->ple_eos;
-    lie_cuda_span positions[]={st->pos,st->rope_delta,st->mtp_pos,guard(p)};
-    for(unsigned i=0;i<4;++i) {r=lie_qcol_fill(positions[i],0,4,p->compute.stream,e);if(r!=LIE_OK)return poison(p,r);}
+    /* Neural State reset must not erase a preceding queued unused absorb's
+     * numerical fault. The LIE diagnostic guard is initialized once and stays
+     * sticky for this owner, including fresh prompts on the same queue. */
+    lie_cuda_span positions[]={st->pos,st->rope_delta,st->mtp_pos};
+    for(unsigned i=0;i<3;++i) {r=lie_qcol_fill(positions[i],0,4,p->compute.stream,e);if(r!=LIE_OK)return poison(p,r);}
     p->compute.positions[0]=p->compute.mtp_positions[0]=p->compute.mtp_drafted[0]=0;
     for(unsigned i=0;i<2;++i) {p->compute.batch[i].rows=p->compute.batch[i].count=p->compute.batch[i].ends_count=0;p->compute.batch[i].pending_active=0;}
     memset(p->resources->chain_rows,0,sizeof(p->resources->chain_rows));
@@ -459,6 +482,37 @@ static lie_status resource_retire(lie_cuda_qwen_serial *p,lie_error *e) {
     p->compute.serial_resources=NULL;p->compute.serial_ticket=(lie_cuda_qwen_serial_resource_ticket){0};
     for(unsigned i=0;i<2;++i) {p->compute.batch[i].rows=p->compute.batch[i].count=p->compute.batch[i].ends_count=0;}
     p->compute.serial_tokens=NULL;p->compute.serial_finished=p->compute.serial_committed=0;return LIE_OK;
+}
+lie_status lie_qser_first_finish(lie_cuda_qwen_serial *p,lie_error *e) {
+    TRY(owner(p,0,e));lie_cuda_qwen_serial_sample *s=p->sample;
+    if(!s || s->phase!=LIE_QSS_DONE || !s->first || s->kept!=1 || s->borrowed || p->sample_active ||
+       p->prefill_active || p->cache_active || p->warm_active || p->prompt_warm_active || p->decode_active || p->draft_active ||
+       p->mtp_phase!=LIE_QSER_MTP_IDLE || p->output_borrowed || p->finish_queued ||
+       (p->phase!=LIE_QSER_IDLE && p->phase!=LIE_QSER_COMMITTED) || p->compute.batch[0].io_active || p->compute.batch[1].io_active)
+        return fail(e,LIE_INVALID,"Original early stop requires this State's completed first-token consumer");
+    uint32_t ready=0;TRY(completed(p,s->point,p->commit_generation,p->commit_completed,&ready,e));
+    if(!ready)return fail(e,LIE_INVALID,"Original early first-token stop retains prompt commit");
+    TRY(resource_retire(p,e));p->phase=LIE_QSER_IDLE;p->drained=1;return LIE_OK;
+}
+lie_status lie_qser_tail_observe(lie_cuda_qwen_serial *p,lie_cuda_completion_ticket point,lie_error *e) {
+    lie_cuda_qwen_serial *base=primary(p);if(!base->tail_pending)return LIE_OK;
+    uint32_t ready=0;TRY(completed(base,point,base->tail_generation,base->tail_completed,&ready,e));
+    if(!ready)return fail(e,LIE_INVALID,"Original previous unused absorb has no later completed consumer");
+    uint32_t status;memcpy(&status,base->compute.pinned.data,4);
+    if(status)return poison(base,fail(e,LIE_BACKEND_FAILED,"Original previous unused absorb numerical guard rejected queued work"));
+    base->tail_pending=0;return LIE_OK;
+}
+lie_status lie_qser_prompt_warm_reset_ordered(lie_cuda_qwen_serial *p,lie_error *e) {
+    TRY(owner(p,0,e));lie_cuda_qwen_serial_prompt_warm *w=p->prompt_warm;
+    if(!w || !p->prompt_warm_enter || !p->prompt_warm_active || w->phase!=LIE_QPW_RESET || !w->reset_queued ||
+       p->sample || p->prefill || p->cache || p->draft || p->decode || p->kept_count || p->warm_active ||
+       p->mtp_phase!=LIE_QSER_MTP_IDLE || p->output_borrowed || p->finish_queued || p->phase!=LIE_QSER_IDLE ||
+       p->compute.positions[0] || p->compute.mtp_positions[0] || p->compute.mtp_drafted[0] ||
+       p->compute.batch[0].io_active || p->compute.batch[1].io_active || !p->resource_borrowed || p->compute.stream!=p->resources->stream)
+        return fail(e,LIE_INVALID,"Only the original queued synthetic warm reset can release ordered scratch eligibility");
+    /* Actual State zeros remain on the existing queue. Their allocation owner
+     * survives; the next request's same-queue reset/forward is ordered after. */
+    TRY(resource_retire(p,e));p->drained=0;return LIE_OK;
 }
 lie_status lie_qser_decode_final_ordered(lie_cuda_qwen_serial *p,lie_error *e) {
     TRY(owner(p,0,e));lie_cuda_qwen_serial_decode *d=p->decode;
@@ -505,6 +559,9 @@ lie_status lie_cuda_qwen_serial_snapshot(lie_cuda_qwen_serial *p,lie_cuda_qwen_s
         .sample=p->sample!=NULL,.sample_active=p->sample_active,
         .draft=p->draft!=NULL,.draft_active=p->draft_active,.draft_source_pending=p->draft?p->draft->source_pending:0,
         .decode=p->decode!=NULL,.decode_active=p->decode_active,
+        .prompt_warm=p->prompt_warm!=NULL,.prompt_warm_active=p->prompt_warm_active,
+        .fallback=p->fallback!=NULL,.fallback_active=p->fallback?p->fallback->active:0,.lazy_twin=p->fallback && p->fallback->twin,
+        .request=p->request!=NULL,.request_active=p->request?p->request->active:0,.tail_pending=base->tail_pending,
         .generation=p->generation,.windows=p->windows,.commits=p->commits,.ple_reads=p->ple_reads,.prefetches=p->prefetches,.stage_queries=p->stage_queries,
         .device_bytes=p->sizes.device_bytes,.pinned_bytes=p->sizes.pinned_bytes,.metadata_bytes=p->sizes.metadata_bytes,
         .family_device_bytes=d,.family_pinned_bytes=h,.family_metadata_bytes=m};return LIE_OK;
@@ -538,15 +595,19 @@ static lie_status drain(lie_cuda_qwen_serial *p,lie_error *e) {
 }
 lie_status lie_cuda_qwen_serial_abort(lie_cuda_qwen_serial *p,lie_error *e) {
     TRY(owner(p,1,e));
+    if(p->engine && p->engine->active && !p->engine->enter)return fail(e,LIE_INVALID,"Abort original engine startup before model teardown");
+    if(p->request && p->request->active && !p->request->enter)return fail(e,LIE_INVALID,"Abort original serial request before model teardown");
+    if(p->fallback && p->fallback->active && !p->fallback->enter)return fail(e,LIE_INVALID,"Abort original serial fallback before model teardown");
+    if(p->prompt_warm_active && !p->prompt_warm_enter)return fail(e,LIE_INVALID,"Abort original prompt warm before model teardown");
     if(p->decode_active && !p->decode_enter)return fail(e,LIE_INVALID,"Abort original serial decode before model teardown");
     if(p->sample && p->sample_active && !p->sample_enter)return fail(e,LIE_INVALID,"Abort original serial sampling consumers before model teardown");
     if(p->draft && (p->draft_active || p->draft->source_pending) && !p->draft_enter)return fail(e,LIE_INVALID,"Abort original serial draft consumers before model teardown");
-    TRY(drain(p,e));return poison(p,LIE_OK);
+    TRY(drain(p,e));p->tail_pending=0;return poison(p,LIE_OK);
 }
 lie_status lie_cuda_qwen_serial_close(lie_cuda_qwen_serial **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing original serial controller handle");lie_cuda_qwen_serial *p=*out;if(!p)return LIE_OK;
     TRY(owner(p,1,e));
-    if(!destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial *)) || p->children_count || p->kept_count || p->prefill || p->cache || p->sample || p->draft || p->decode ||
+    if(!destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial *)) || p->children_count || p->kept_count || p->prefill || p->cache || p->sample || p->draft || p->decode || p->prompt_warm || p->fallback || p->request || p->engine ||
        ((p->output_borrowed || p->mtp_output_borrowed) && p->phase!=LIE_QSER_FAILED))return fail(e,LIE_INVALID,"Original serial close retains twins or external output consumers");
     TRY(drain(p,e));p->closing=1;
     /* Captured pointers outlive every replay. Destroy every exec/graph before

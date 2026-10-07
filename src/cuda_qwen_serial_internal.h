@@ -13,6 +13,10 @@
 #include "cuda_qwen_serial_sample_internal.h"
 #include "cuda_qwen_serial_draft_internal.h"
 #include "cuda_qwen_serial_decode_internal.h"
+#include "cuda_qwen_serial_prompt_warm_internal.h"
+#include "cuda_qwen_serial_fallback_internal.h"
+#include "cuda_qwen_serial_request_internal.h"
+#include "cuda_qwen_serial_engine_internal.h"
 struct lie_cuda_qwen_serial {
     lie_cuda_qwen_collective compute;
     lie_cuda_qwen_serial_options options;
@@ -49,6 +53,13 @@ struct lie_cuda_qwen_serial {
     uint32_t draft_active,draft_enter,draft_map_ready;
     lie_cuda_qwen_serial_decode *decode;
     uint32_t decode_active,decode_enter;
+    lie_cuda_qwen_serial_prompt_warm *prompt_warm;
+    uint32_t prompt_warm_active,prompt_warm_enter;
+    lie_cuda_qwen_serial_fallback *fallback;
+    lie_cuda_qwen_serial_request *request;
+    lie_cuda_qwen_serial_engine *engine;
+    uint32_t tail_pending;
+    uint64_t tail_generation,tail_completed;
 };
 /* Capturable compute only; IDs/PLE/MTP staging remains outside the graph.
  * The original completion bridge is borrowed only at a missing-key warmup
@@ -75,4 +86,15 @@ lie_status lie_qser_mtp_discard_ordered(lie_cuda_qwen_serial *,lie_cuda_qwen_ser
  * Release only HOST scratch eligibility, retaining the draft/model allocations
  * and pending source until the next actual consumer frontier/cold drain. */
 lie_status lie_qser_decode_final_ordered(lie_cuda_qwen_serial *,lie_error *);
+/* Original warm.reset enqueues its zeros without another HOST fence. Retire
+ * only same-queue HOST scratch eligibility; model allocations remain owned. */
+lie_status lie_qser_prompt_warm_reset_ordered(lie_cuda_qwen_serial *,lie_error *);
+/* Original early first-token stop follows the prefill HOST frontier and does
+ * not call a decoder. Retire covered scratch at that existing actual point. */
+lie_status lie_qser_first_finish(lie_cuda_qwen_serial *,lie_error *);
+/* Transfer only a fully submitted, main-buffer-only final unused absorb to
+ * the model allocation owner. Its existing sticky guard is read back on the
+ * same queue and observed at the next actual sampler, with no extra fence. */
+lie_status lie_qser_draft_tail_detach(lie_cuda_qwen_serial_draft *,lie_error *);
+lie_status lie_qser_tail_observe(lie_cuda_qwen_serial *,lie_cuda_completion_ticket,lie_error *);
 #endif

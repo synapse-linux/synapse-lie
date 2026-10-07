@@ -76,6 +76,7 @@ static lie_status start_from(lie_cuda_qwen_serial_cache *c,uint32_t hit,lie_erro
 }
 static lie_status begin(lie_cuda_qwen_serial_cache *c,const lie_cuda_qwen_serial_cache_prompt *w,uint32_t hit,lie_error *e) {
     lie_cuda_qwen_serial *p=c->owner;uint32_t cached=hit==UINT32_MAX?0:c->entries[hit].count,end=w->rows>1?w->rows-1:1;
+    TRY(start_from(c,hit,e)); /* Original _decode invalidates before markers. */
     int64_t automatic[2];uint32_t n=0;const int64_t *points=w->points;
     if(!w->points_provided) {
         lie_cuda_qwen_serial_cache_markers m={1,sizeof(m),c->opener_count,c->assistant_count,c->openers,c->assistant};
@@ -93,20 +94,17 @@ static lie_status begin(lie_cuda_qwen_serial_cache *c,const lie_cuda_qwen_serial
             return fail(e,LIE_RESOURCE_LIMIT,"Cannot filter original serial request points");
         }
         for(uint32_t i=0;i<n;++i)if(points[i]>=(int64_t)cached+LIE_QSER_MIN_GAP && points[i]<end)filtered[count++]=points[i];}
-    lie_status r=start_from(c,hit,e);if(r!=LIE_OK) {
-        free(filtered);p->resources->reserved_metadata-=temporary;p->sizes.metadata_bytes-=temporary;return r;
-    }
     lie_cuda_qwen_serial_prefill_options o={.abi_version=1,.struct_bytes=sizeof(o),.rows=w->rows,.mtp=1,
         .has_keep_at=1,.keep_at=end,.stop_count=count,.emit_kept=1,.tokens=w->tokens,.stops=filtered,
         .resume=hit==UINT32_MAX?NULL:c->entries[hit].kept};
-    lie_cuda_qwen_serial_prefill *f=NULL;r=lie_cuda_qwen_serial_prefill_begin(p,&o,&f,e);c->prefill=f;free(filtered);
+    lie_cuda_qwen_serial_prefill *f=NULL;lie_status r=lie_cuda_qwen_serial_prefill_begin(p,&o,&f,e);c->prefill=f;free(filtered);
     p->resources->reserved_metadata-=temporary;p->sizes.metadata_bytes-=temporary;
     if(r!=LIE_OK)return r;c->cached=cached;c->point=0;c->phase=LIE_QSCACHE_PREFILL;p->cache_active=1;
     ++c->lookups;if(hit!=UINT32_MAX)++c->hits;return LIE_OK;
 }
-lie_status lie_cuda_qwen_serial_cache_begin(lie_cuda_qwen_serial_cache *c,const lie_cuda_qwen_serial_cache_prompt *w,lie_error *e) {
+lie_status lie_qser_cache_select(lie_cuda_qwen_serial_cache *c,const lie_cuda_qwen_serial_cache_prompt *w,lie_error *e) {
     TRY(checked(c,0,e));lie_cuda_qwen_serial *p=c->owner;
-    if(c->phase!=LIE_QSCACHE_IDLE || c->prefill || c->incoming || c->deferred ||
+    if(c->phase!=LIE_QSCACHE_IDLE || c->selected || c->prefill || c->incoming || c->deferred ||
        !lie_qser_destination(p,w,sizeof(*w),_Alignof(lie_cuda_qwen_serial_cache_prompt)) || w->abi_version!=1 || w->struct_bytes!=sizeof(*w) ||
        !w->rows || w->rows>p->options.resources.capacity || w->points_provided>1 || (!w->points_provided && w->point_count) ||
        !lie_qser_destination(p,w->tokens,(size_t)w->rows*4,_Alignof(int32_t)) ||
@@ -125,9 +123,20 @@ lie_status lie_cuda_qwen_serial_cache_begin(lie_cuda_qwen_serial_cache *c,const 
         if(!q->kept || q->kept->borrowed || q->kept->pins!=q->pinned || q->kept->phase!=LIE_QKEPT_READY)
             return fail(e,LIE_INVALID,"Original cached prompt retains snapshot views or other owners");
     }
-    uint32_t hit=lie_qser_cache_longest(c->entries,c->order,c->count,w->tokens,w->rows);
-    p->cache_enter=1;lie_status r=begin(c,w,hit,e);p->cache_enter=0;
+    c->selected_hit=lie_qser_cache_longest(c->entries,c->order,c->count,w->tokens,w->rows);
+    c->selected_rows=w->rows;c->selected=1;return LIE_OK;
+}
+lie_status lie_qser_cache_begin_selected(lie_cuda_qwen_serial_cache *c,const lie_cuda_qwen_serial_cache_prompt *w,lie_error *e) {
+    TRY(checked(c,0,e));lie_cuda_qwen_serial *p=c->owner;
+    if(!c->selected || c->phase!=LIE_QSCACHE_IDLE || c->prefill || c->incoming || c->deferred ||
+       !lie_qser_destination(p,w,sizeof(*w),_Alignof(lie_cuda_qwen_serial_cache_prompt)) || w->rows!=c->selected_rows)
+        return fail(e,LIE_INVALID,"Original cached prefill has no exclusive selected physical prompt");
+    p->cache_enter=1;lie_status r=begin(c,w,c->selected_hit,e);p->cache_enter=0;
+    if(r==LIE_OK)c->selected=0;
     return r==LIE_OK?r:poison(c,r);
+}
+lie_status lie_cuda_qwen_serial_cache_begin(lie_cuda_qwen_serial_cache *c,const lie_cuda_qwen_serial_cache_prompt *w,lie_error *e) {
+    TRY(lie_qser_cache_select(c,w,e));return lie_qser_cache_begin_selected(c,w,e);
 }
 static int same(const lie_qser_cache_entry *q,const int32_t *ids,uint32_t n) {return q->count==n && !memcmp(q->ids,ids,(size_t)n*4);}
 static lie_status remember(lie_cuda_qwen_serial_cache *c,const int32_t *ids,uint32_t n,lie_cuda_qwen_serial_kept *s,lie_error *e) {

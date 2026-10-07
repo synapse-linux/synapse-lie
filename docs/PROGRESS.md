@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original serial startup and full request source — 2026-10-07
+
+Actual shared C17 now connects the original complete State constructor, optional
+graphs/synthetic warm/reset, primary cached prefill/first token/AR-MTP selection,
+and lazy independent no-draft twin. Longest strict prefix lookup precedes the
+prefill timer; branch invalidation precedes markers. First callback/EOS/count1
+returns before decode. Waiting reply holds and actual profile/decoder/cache/twin
+cleanup are explicit. Fully submitted final main-buffer absorb can transfer to
+the model without another explicit sync; a sticky guard/readback at the next
+actual consumer preserves faults across fresh reset and twin requests.
+
+All new serial source is uncompiled/unrun. No test/SAN/SDK/GPU/model payload or
+performance activity occurred. Source-only sealing/local commit preserves the
+checkpoint. Actual bench/client selection and original artifacts precede ONE
+grouped coherent focused controller CTest/ASan/UBSan and actual SDK/weight full
+State/logit/token/grammar/failure parity plus repeated matched performance.
+[Current contracts and gates](CUDA-SERIAL-REQUEST.md). Historical scopes follow.
+
 ## Original serial/MTP outer decode — source WIP, 2026-10-07
 
 Shared C17 now connects actual initial draft even for EOS/count1, main verification,
@@ -9,8 +27,8 @@ callback stop and returned/committed prefixes. Original global start/end sync an
 monotonic clock order are explicit; final unused MTP absorb follows the end clock.
 Same-queue HOST scratch eligibility can retire while actual source allocations
 remain pending. Decode/main/draft holds, source loans and callback reentry refusal
-are explicit. All new serial source is uncompiled/unrun. Fallback, original full
-synthetic warm/reset and constructor/request/client selection remain before ONE
+are explicit. All new serial source is uncompiled/unrun. Startup/request/fallback
+source is now connected above; actual client selection remains before ONE
 grouped campaign; no new GPU/performance result. [Scope](CUDA-SERIAL-DECODE.md).
 
 ## Owner-authorized local storage cleanup — 2026-10-07

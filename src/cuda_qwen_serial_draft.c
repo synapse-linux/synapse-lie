@@ -222,6 +222,25 @@ lie_status lie_cuda_qwen_serial_draft_source_retire(lie_cuda_qwen_serial_draft *
     uint32_t done=0;TRY(lie_qser_completed(d->owner,point,d->frontier_generation,d->frontier_completed,&done,e));
     if(done)source_release(d);*ready=done;return LIE_OK;
 }
+lie_status lie_qser_draft_tail_detach(lie_cuda_qwen_serial_draft *d,lie_error *e) {
+    TRY(checked(d,0,e));lie_cuda_qwen_serial *p=d->owner;
+    if(p->parent || p->tail_pending || p->decode || d->decode_holds || d->borrowed || d->prefill || d->limit ||
+       !d->source_pending || d->phase!=LIE_QSD_IDLE || d->point_owned || d->sampler_active || p->draft_active ||
+       p->sample_active || p->cache_active || p->prefill_active || p->warm_active || p->output_borrowed || p->resource_borrowed ||
+       p->mtp_phase!=LIE_QSER_MTP_IDLE || p->finish_queued || p->compute.batch[0].io_active || p->compute.batch[1].io_active ||
+       d->source.data!=p->compute.batch[0].b.tensors[LIE_QWB_STREAMS].data ||
+       d->source.bytes>(uint64_t)p->sizes.max_rows*p->compute.c->hidden*p->compute.c->hc_streams*2)
+        return fail(e,LIE_INVALID,"Only a fully submitted final main-buffer absorb can transfer to the model owner");
+    lie_cuda_completion_state cs;TRY(lie_cuda_completion_snapshot(p->compute.completion,&cs,e));
+    if(cs.phase!=LIE_CUDA_COMPLETION_IDLE || (p->resources->active && p->resources->active!=p->resources))
+        return fail(e,LIE_INVALID,"Original final absorb transfer retains foreign completion or scratch");
+    /* This tail reads model State/main/MTP buffers only: SDK sampling/mask/
+     * capture/packet allocations were retired at the original end boundary.
+     * Keep its guard observable even if the next request uses the lazy twin. */
+    TRY(result(cudaMemcpyAsync(p->compute.pinned.data,p->compute.batch[0].flags[0].data,4,cudaMemcpyDeviceToHost,p->compute.stream),e));
+    p->tail_generation=d->frontier_generation;p->tail_completed=d->frontier_completed;p->tail_pending=1;p->drained=0;
+    source_release(d);return LIE_OK;
+}
 lie_status lie_cuda_qwen_serial_draft_snapshot(lie_cuda_qwen_serial_draft *d,lie_cuda_qwen_serial_draft_status *out,lie_error *e) {
     TRY(checked(d,1,e));
     if(!lie_qser_destination(d->owner,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_draft_status)))return fail(e,LIE_INVALID,"Invalid original serial draft status destination");

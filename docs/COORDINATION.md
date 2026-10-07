@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Original serial engine/request source — 2026-10-07
+
+feature/dgx-spark advances local C17 startup/request/warm/fallback source and
+source-only sealing/checkpoint. No own compile/test/SAN/SDK/GPU/model payload or
+remote job/build/client/handle/lease/window/waiter/reservation/pending admission
+on .161/.157/.158/.155/TB. Existing communication authorization was used for
+CURRENT OWN no-conflict information only; no approval was requested from user.
+Root reports r68 device-hidden .161 build/collection all0, original66308/
+105946405 lease released17:51:33.282257UTC and strong closure17:53:36.417574UTC.
+Those are peer-owned reports, not imported evidence or our admission. Root r69
+original AR HTTP proposal needs its own fresh admission; it grants us none.
+Actual client source precedes ONE grouped campaign; fresh global coordination/
+original leases precede our GPU or remote build activity. Terminal Bench last.
+[Contracts and gates](CUDA-SERIAL-REQUEST.md).
+
 ## Original serial/MTP outer decode source — 2026-10-07
 
 feature/dgx-spark advances local C17 source and metadata/source sealing only.

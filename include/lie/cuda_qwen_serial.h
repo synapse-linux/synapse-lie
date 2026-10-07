@@ -38,6 +38,7 @@ typedef struct {
 typedef struct {
     lie_cuda_qwen_serial_phase phase;
     uint32_t twin,children,rows,layer,position,output_borrowed,resource_borrowed,io_pending,closing,poll_required,kept,kept_active,prefill,prefill_active,cache,cache_active,cached_prefixes,sample,sample_active,draft,draft_active,draft_source_pending,decode,decode_active;
+    uint32_t prompt_warm,prompt_warm_active,fallback,fallback_active,lazy_twin,request,request_active,tail_pending;
     uint64_t generation,windows,commits,ple_reads,prefetches,stage_queries;
     uint64_t device_bytes,pinned_bytes,metadata_bytes;
     uint64_t family_device_bytes,family_pinned_bytes,family_metadata_bytes;
