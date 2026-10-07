@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM complete graph connected — 2026-10-07 UTC. All45 trunk layers now have
+an owned C17 session, original read-only GGUF payload mapping, GPU state and
+scratch, finite logits/frontier/poisoning and greedy CLI. No CPU model forward,
+new weight quantization, MTP, HTTP or reactive benefit claim. Original-format
+projections/mHC/FFN/router pass56137 checks on .155 (GPU0, preserved runner1
+KFD teardown recovery). DSA passes274387 independent checks (GPU/runner0):
+64 head banks, pool4, top512 pools plus tails, causal frontiers through2052,
+F16 latent attention. Both windows are collected/released/strongly closed.
+C17 session lifecycle32 Debug+32 ASan/UBSan/LSan passes without numerical CPU
+execution. Single-user Low renderer matches actual USB Jinja template. The
+first fully sanitized HIP CLI launch fails before main from mixed GCC/Clang
+ASan runtimes, preserved GPUcommand1 and verified release. Native HIP retry
+is prepared; no original-weight answer or throughput result yet.
+[Acceptance](GLM53-FIRST-GENERATION.md).
+
+
 GLM functional path takes priority — 2026-10-07 UTC. Owner explicitly requires
 working GLM before optimization. No proposed LDS model test starts. The new C17
 glm4 tokenizer owns its vocabulary/merge tables, uses exact Unicode splitting,
@@ -19,8 +35,8 @@ convolution exact. GPU command0; artifacts collect/hash before18:55:31.124106UTC
 release e75c2130, strong closure18:56:27.301609 confirms supervisor/child/group
 retirement, empty global KFD and free persistent lease52/110474256. No original
 tensor payload, CPU model forward, service change, benchmark or .157 work.
-Full GLM generation remains unimplemented; projections, mHC/DSA/experts and
-complete C17 execution still need connection. [Functional result](GLM53-FIRST-GENERATION.md).
+At this historical checkpoint full generation was unimplemented; the newer
+complete-graph connection is recorded above. [Functional result](GLM53-FIRST-GENERATION.md).
 
 
 GLM reuse priorities follow new Q2 model evidence — 2026-10-07 UTC. The other

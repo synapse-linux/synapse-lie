@@ -1,0 +1,47 @@
+{
+  "schema": "synapse-lie.glm53-numerical-qualification.v1",
+  "original_weight_access": false,
+  "model_forward": false,
+  "bench": false,
+  "numeric": {
+    "plan": "config/glm53-numeric-155-plan.json",
+    "result": {
+      "checks": 56137,
+      "max_abs_error": 5.571032190232472e-06,
+      "original_formats": 6,
+      "model_forward": false,
+      "pass": true
+    },
+    "actual_gpu_exit": 0,
+    "runner_exit": 1,
+    "closure_recovery_preserves_failed_postflight": true,
+    "release_sha256": "a0fd27cc0bbb38b88d3557585622ed2ed325f1038640a1b6e226b7109b16396f"
+  },
+  "dsa": {
+    "plan": "config/glm53-dsa-155-plan.json",
+    "result": {
+      "passed": 274387,
+      "max_abs_error": 0.00048224940545549266,
+      "original_weight_access": false,
+      "model_forward": false,
+      "bench": false
+    },
+    "actual_gpu_exit": 0,
+    "runner_exit": 0,
+    "release_sha256": "ce74d6dce0e27e33cc1b9aca639abb8870cc4a0e422420cbb901804cfa8fcbb5",
+    "strong_closure": {
+      "at": "2026-10-07T19:48:02.470371+00:00",
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "release_sha256": "ce74d6dce0e27e33cc1b9aca639abb8870cc4a0e422420cbb901804cfa8fcbb5",
+      "supervisor_retired": true,
+      "child_retired": true,
+      "group_retired": true,
+      "kfd_clients": [],
+      "original_lease_free": true,
+      "artifacts_verified": true,
+      "actual_gpu_exit_code": 0
+    },
+    "pool_error_includes_original_F16_rounding": true
+  },
+  "interpretation": "Independent scalar decoding/double operator fixtures, not model quality or source-runtime bitwise equivalence. Native AR projections retain F32 activations; no added weight quantization."
+}

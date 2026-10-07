@@ -1,11 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 This branch is integrating GLM5.3-Flash from the retained Q2 checkpoint.
-**Full GLM generation is not connected yet. The priority is a correct first
-response from the original weights, before optimization or benchmarks.**
+**The full C17 GLM layer graph is connected; original-weight generation is
+being verified. A correct first response precedes optimization and benchmarks.**
 
 Implemented: C17 GGUF catalog and exact original-format binding, KDA/DSA state
-contracts, glm4 byte-BPE tokenization, and the selected antirez KDA GPU kernel.
+contracts, glm4 byte-BPE tokenization, original-format projections, KDA/DSA
+GPU operators, mHC/experts and an owned C17 session/greedy generation CLI.
 On .155 the original USB vocabulary passes96 serial-reference/roundtrip cases;
 Debug and native ASan/UBSan/LSan CTest pass3/3. The GPU KDA operator passes17
 causal steps at1/2/64 heads, comparing outputs and full states. These component

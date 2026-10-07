@@ -1,0 +1,179 @@
+/* SPDX-License-Identifier: MIT */
+#include "lie/glm53_session.h"
+#include "gpu_internal.h"
+#include <math.h>
+#include <pthread.h>
+#include <stdatomic.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef lie_glm53_gpu_buffer buffer;
+struct lie_glm53_session {
+    const lie_glm53_model *model;
+    lie_gguf_payload *payload;
+    lie_glm53_gpu *gpu;
+    buffer *mapping,*weights[LIE_GLM53_LAYERS][LIE_GLM53_ROLE_COUNT],*global[LIE_GLM53_ROLE_COUNT];
+    buffer *conv[LIE_GLM53_TRUNK],*recurrent[LIE_GLM53_TRUNK];
+    buffer *latent[LIE_GLM53_TRUNK],*pool[LIE_GLM53_TRUNK],*tail[LIE_GLM53_TRUNK];
+    buffer *hc[3],*flat,*mix,*split,*collapsed,*norm,*attention,*ffn,*zero;
+    buffer *q,*k,*v,*gate,*beta,*out_gate,*kda_out,*lowrank;
+    buffer *q_rank,*q_rank_norm,*dsa_q,*kv,*kv_norm,*q_low,*attended,*heads;
+    buffer *index_raw,*index_gate,*index_q,*index_weights,*scores,*selected;
+    buffer *ff_gate,*ff_up,*ff_mid,*ff_shared,*ff_expert,*route_logits,*route_ids,*route_weights,*logits;
+    uint32_t context,position;
+    pthread_t owner;
+    atomic_bool cancelled;
+    int failed;
+};
+static lie_status fail(lie_error *e,lie_status s,const char *message) {
+    if(e)snprintf(e->message,sizeof(e->message),"%s",message);
+    return s;
+}
+static lie_status allocate(lie_glm53_session *s,buffer **out,size_t bytes,lie_error *e) {
+    return lie_glm53_gpu_alloc(s->gpu,bytes,out,e);
+}
+lie_status lie_glm53_session_close(lie_glm53_session **ptr,lie_error *e) {
+    if(!ptr || !*ptr)return LIE_OK;
+    lie_glm53_session *s=*ptr;
+    if(!pthread_equal(s->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Wrong GLM session calling thread");
+    lie_status status=lie_glm53_gpu_close(&s->gpu,e);
+    lie_gguf_payload_close(&s->payload);free(s);*ptr=NULL;return status;
+}
+lie_status lie_glm53_session_open(const lie_glm53_model *model,uint32_t context,lie_glm53_session **out,lie_error *e) {
+    if(!out)return fail(e,LIE_INVALID,"Missing GLM session output");
+    *out=NULL;
+    lie_glm53_state_capacity plan;
+    lie_status status=lie_glm53_state_plan(model,context,&plan,e);if(status!=LIE_OK)return status;
+    lie_glm53_session *s=calloc(1,sizeof(*s));
+    if(!s)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate GLM session");
+    s->owner=pthread_self();s->model=model;s->context=context;atomic_init(&s->cancelled,0);
+    status=lie_gguf_payload_open(lie_glm53_model_catalog(model),&s->payload,e);
+    if(status==LIE_OK)status=lie_glm53_gpu_open(&s->gpu,e);
+    size_t map_bytes=0;const void *map=lie_gguf_payload_data(s->payload,&map_bytes);
+    if(status==LIE_OK)status=lie_glm53_gpu_register(s->gpu,map,map_bytes,&s->mapping,e);
+    for(uint32_t layer=0;status==LIE_OK && layer<=LIE_GLM53_TRUNK;++layer) {
+        for(unsigned role=0;status==LIE_OK && role<LIE_GLM53_ROLE_COUNT;++role) {
+            const lie_gguf_tensor *t=lie_glm53_weight(model,layer==LIE_GLM53_TRUNK?LIE_GLM53_GLOBAL_LAYER:layer,(lie_glm53_role)role);
+            if(!t)continue;
+            const void *data=NULL;size_t bytes=0;
+            status=lie_gguf_payload_tensor(s->payload,t->name,&data,&bytes,e);
+            buffer **target=layer==LIE_GLM53_TRUNK?&s->global[role]:&s->weights[layer][role];
+            if(status==LIE_OK)status=lie_glm53_gpu_view(s->gpu,s->mapping,(size_t)((const unsigned char *)data-(const unsigned char *)map),bytes,target,e);
+        }
+    }
+#define ALLOC(field,bytes) do { if(status==LIE_OK)status=allocate(s,&s->field,(size_t)(bytes),e); } while(0)
+    for(unsigned layer=0;layer<LIE_GLM53_TRUNK;++layer) {
+        if(layer%4!=3) {ALLOC(conv[layer],9*8192*4);ALLOC(recurrent[layer],64*128*128*4);}
+        else {ALLOC(latent[layer],(uint64_t)context*512*2);ALLOC(pool[layer],(uint64_t)(context/4?context/4:1)*128*2);ALLOC(tail[layer],2*4*128*4);}
+    }
+    for(unsigned i=0;i<3;++i)ALLOC(hc[i],4*4096*4);
+    ALLOC(flat,4*4096*4);ALLOC(mix,24*4);ALLOC(split,24*4);ALLOC(collapsed,4096*4);ALLOC(norm,4096*4);
+    ALLOC(attention,4096*4);ALLOC(ffn,4096*4);ALLOC(zero,4096*4);
+    ALLOC(q,8192*4);ALLOC(k,8192*4);ALLOC(v,8192*4);ALLOC(gate,8192*4);ALLOC(beta,64*4);ALLOC(out_gate,8192*4);ALLOC(kda_out,8192*4);ALLOC(lowrank,128*4);
+    ALLOC(q_rank,1536*4);ALLOC(q_rank_norm,1536*4);ALLOC(dsa_q,64*256*4);ALLOC(kv,512*4);ALLOC(kv_norm,512*4);
+    ALLOC(q_low,64*512*4);ALLOC(attended,64*512*4);ALLOC(heads,64*256*4);
+    ALLOC(index_raw,128*4);ALLOC(index_gate,128*4);ALLOC(index_q,32*128*4);ALLOC(index_weights,32*4);
+    ALLOC(scores,(uint64_t)(context/4?context/4:1)*4);ALLOC(selected,2051*4);
+    ALLOC(ff_gate,12288*4);ALLOC(ff_up,12288*4);ALLOC(ff_mid,12288*4);ALLOC(ff_shared,4096*4);ALLOC(ff_expert,4096*4);
+    ALLOC(route_logits,288*4);ALLOC(route_ids,8*4);ALLOC(route_weights,8*4);ALLOC(logits,154880*4);
+#undef ALLOC
+    if(status==LIE_OK)status=lie_gguf_payload_check_identity(s->payload,e);
+    if(status!=LIE_OK) {lie_glm53_session_close(&s,NULL);return status;}
+    *out=s;return LIE_OK;
+}
+static lie_status matrix(lie_glm53_session *s,unsigned layer,lie_glm53_role role,buffer *out,const buffer *x,unsigned bank,lie_error *e) {
+    const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,role);
+    if(!t || t->rank<2 || t->rank>3)return fail(e,LIE_BACKEND_FAILED,"Missing GLM matrix binding");
+    const buffer *w=layer==LIE_GLM53_GLOBAL_LAYER?s->global[role]:s->weights[layer][role];
+    return lie_glm53_gpu_matvec(s->gpu,out,w,t->type,(uint32_t)t->ne[0],(uint32_t)t->ne[1],t->rank==3?(uint32_t)t->ne[2]:1,bank,x,0,e);
+}
+#define DO(call) do {lie_status result=(call);if(result!=LIE_OK)return result;} while(0)
+static lie_status hc_pre(lie_glm53_session *s,unsigned layer,buffer *residual,int ffn,lie_error *e) {
+    DO(lie_glm53_gpu_rms(s->gpu,s->flat,residual,NULL,16384,1e-5f,e));
+    DO(matrix(s,layer,ffn?LIE_GLM53_HC_FFN_FN:LIE_GLM53_HC_ATTN_FN,s->mix,s->flat,0,e));
+    DO(lie_glm53_gpu_hc_split(s->gpu,s->split,s->mix,s->weights[layer][ffn?LIE_GLM53_HC_FFN_SCALE:LIE_GLM53_HC_ATTN_SCALE],s->weights[layer][ffn?LIE_GLM53_HC_FFN_BASE:LIE_GLM53_HC_ATTN_BASE],e));
+    DO(lie_glm53_gpu_hc_collapse(s->gpu,s->collapsed,residual,s->split,4096,0,e));
+    return lie_glm53_gpu_rms(s->gpu,s->norm,s->collapsed,s->weights[layer][ffn?LIE_GLM53_FFN_NORM:LIE_GLM53_ATTN_NORM],4096,1e-5f,e);
+}
+static lie_status kda(lie_glm53_session *s,unsigned layer,lie_error *e) {
+    DO(matrix(s,layer,LIE_GLM53_KDA_Q,s->q,s->norm,0,e));DO(matrix(s,layer,LIE_GLM53_KDA_K,s->k,s->norm,0,e));DO(matrix(s,layer,LIE_GLM53_KDA_V,s->v,s->norm,0,e));
+    DO(matrix(s,layer,LIE_GLM53_KDA_F_A,s->lowrank,s->norm,0,e));DO(matrix(s,layer,LIE_GLM53_KDA_F_B,s->gate,s->lowrank,0,e));
+    DO(matrix(s,layer,LIE_GLM53_KDA_BETA,s->beta,s->norm,0,e));
+    DO(matrix(s,layer,LIE_GLM53_KDA_G_A,s->lowrank,s->norm,0,e));DO(matrix(s,layer,LIE_GLM53_KDA_G_B,s->out_gate,s->lowrank,0,e));
+    buffer *inputs[GLM_KDA_BUFFERS]={s->kda_out,s->conv[layer],s->recurrent[layer],s->q,s->k,s->v,s->gate,s->beta,s->out_gate,
+        s->weights[layer][LIE_GLM53_KDA_Q_CONV],s->weights[layer][LIE_GLM53_KDA_K_CONV],s->weights[layer][LIE_GLM53_KDA_V_CONV],s->weights[layer][LIE_GLM53_KDA_A_LOG],s->weights[layer][LIE_GLM53_KDA_DT_BIAS],s->weights[layer][LIE_GLM53_KDA_O_NORM]};
+    DO(lie_glm53_gpu_kda(s->gpu,inputs,64,e));
+    return matrix(s,layer,LIE_GLM53_KDA_OUTPUT,s->attention,s->kda_out,0,e);
+}
+static lie_status dsa(lie_glm53_session *s,unsigned layer,lie_error *e) {
+    DO(matrix(s,layer,LIE_GLM53_ATTN_Q_A,s->q_rank,s->norm,0,e));
+    DO(lie_glm53_gpu_rms(s->gpu,s->q_rank_norm,s->q_rank,s->weights[layer][LIE_GLM53_ATTN_Q_A_NORM],1536,1e-5f,e));
+    DO(matrix(s,layer,LIE_GLM53_ATTN_Q_B,s->dsa_q,s->q_rank_norm,0,e));
+    DO(matrix(s,layer,LIE_GLM53_ATTN_KV_A_MQA,s->kv,s->norm,0,e));
+    DO(lie_glm53_gpu_rms(s->gpu,s->kv_norm,s->kv,s->weights[layer][LIE_GLM53_ATTN_KV_A_NORM],512,1e-5f,e));
+    DO(lie_glm53_gpu_store_latent(s->gpu,s->latent[layer],s->kv_norm,s->position,s->context,e));
+    DO(matrix(s,layer,LIE_GLM53_INDEXER_ATTN_K,s->index_raw,s->norm,0,e));DO(matrix(s,layer,LIE_GLM53_INDEXER_POOL_GATE,s->index_gate,s->norm,0,e));
+    DO(lie_glm53_gpu_pool(s->gpu,s->pool[layer],s->tail[layer],s->index_raw,s->index_gate,s->weights[layer][LIE_GLM53_INDEXER_K_NORM],s->weights[layer][LIE_GLM53_INDEXER_K_NORM_BIAS],s->weights[layer][LIE_GLM53_INDEXER_POOL_APE],s->position,s->context,e));
+    if(s->position+1>2048) {DO(matrix(s,layer,LIE_GLM53_INDEXER_ATTN_Q_B,s->index_q,s->q_rank_norm,0,e));DO(matrix(s,layer,LIE_GLM53_INDEXER_PROJ,s->index_weights,s->norm,0,e));}
+    DO(lie_glm53_gpu_index(s->gpu,s->selected,s->scores,s->pool[layer],s->index_q,s->index_weights,s->position+1,s->context,e));
+    DO(lie_glm53_gpu_project_heads(s->gpu,s->q_low,s->weights[layer][LIE_GLM53_ATTN_K_B],8,256,512,64,s->dsa_q,e));
+    DO(lie_glm53_gpu_latent_attention(s->gpu,s->attended,s->q_low,s->latent[layer],s->selected,s->position+1,s->context,e));
+    DO(lie_glm53_gpu_project_heads(s->gpu,s->heads,s->weights[layer][LIE_GLM53_ATTN_V_B],8,512,256,64,s->attended,e));
+    return matrix(s,layer,LIE_GLM53_ATTN_OUTPUT,s->attention,s->heads,0,e);
+}
+static lie_status feed_forward(lie_glm53_session *s,unsigned layer,lie_error *e) {
+    if(layer<3) {
+        DO(matrix(s,layer,LIE_GLM53_FFN_GATE,s->ff_gate,s->norm,0,e));DO(matrix(s,layer,LIE_GLM53_FFN_UP,s->ff_up,s->norm,0,e));
+        DO(lie_glm53_gpu_swiglu(s->gpu,s->ff_mid,s->ff_gate,s->ff_up,12288,10,e));
+        return matrix(s,layer,LIE_GLM53_FFN_DOWN,s->ffn,s->ff_mid,0,e);
+    }
+    DO(matrix(s,layer,LIE_GLM53_FFN_GATE_SHEXP,s->ff_gate,s->norm,0,e));DO(matrix(s,layer,LIE_GLM53_FFN_UP_SHEXP,s->ff_up,s->norm,0,e));
+    DO(lie_glm53_gpu_swiglu(s->gpu,s->ff_mid,s->ff_gate,s->ff_up,2048,10,e));DO(matrix(s,layer,LIE_GLM53_FFN_DOWN_SHEXP,s->ff_shared,s->ff_mid,0,e));
+    DO(matrix(s,layer,LIE_GLM53_FFN_GATE_INP,s->route_logits,s->norm,0,e));
+    DO(lie_glm53_gpu_route(s->gpu,s->route_ids,s->route_weights,s->route_logits,s->weights[layer][LIE_GLM53_EXP_PROBS_B_BIAS],e));
+    int32_t ids[8];float weights[8];
+    DO(lie_glm53_gpu_read(s->gpu,s->route_ids,ids,sizeof(ids),e));DO(lie_glm53_gpu_read(s->gpu,s->route_weights,weights,sizeof(weights),e));
+    for(unsigned slot=0;slot<8;++slot) {
+        if(ids[slot]<0 || ids[slot]>=288 || !isfinite(weights[slot]))return fail(e,LIE_BACKEND_FAILED,"Invalid GLM expert selection");
+        DO(matrix(s,layer,LIE_GLM53_FFN_GATE_EXPS,s->ff_gate,s->norm,(unsigned)ids[slot],e));DO(matrix(s,layer,LIE_GLM53_FFN_UP_EXPS,s->ff_up,s->norm,(unsigned)ids[slot],e));
+        DO(lie_glm53_gpu_swiglu(s->gpu,s->ff_mid,s->ff_gate,s->ff_up,2048,10,e));DO(matrix(s,layer,LIE_GLM53_FFN_DOWN_EXPS,s->ff_expert,s->ff_mid,(unsigned)ids[slot],e));
+        DO(lie_glm53_gpu_add(s->gpu,s->ffn,slot?s->ffn:s->zero,s->ff_expert,4096,weights[slot],e));
+    }
+    return lie_glm53_gpu_add(s->gpu,s->ffn,s->ffn,s->ff_shared,4096,1,e);
+}
+#undef DO
+uint32_t lie_glm53_session_position(const lie_glm53_session *s) {return s?s->position:0;}
+void lie_glm53_session_cancel(lie_glm53_session *s) {if(s)atomic_store_explicit(&s->cancelled,1,memory_order_release);}
+lie_status lie_glm53_session_step(lie_glm53_session *s,int32_t token,float *logits,size_t capacity,lie_error *e) {
+    if(!s || !logits || token<0 || token>=154880)return fail(e,LIE_INVALID,"Invalid GLM token or logits output");
+    if(!pthread_equal(s->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Wrong GLM session calling thread");
+    if(s->failed)return fail(e,LIE_BACKEND_FAILED,"GLM session is poisoned");
+    if(capacity<154880)return fail(e,LIE_BUFFER_SMALL,"GLM logits buffer is too small");
+    if(s->position>=s->context)return fail(e,LIE_RESOURCE_LIMIT,"GLM context is full");
+    if(atomic_load_explicit(&s->cancelled,memory_order_acquire))return fail(e,LIE_CANCELLED,"GLM session cancelled");
+    lie_status status=lie_gguf_payload_check_identity(s->payload,e);
+    if(status==LIE_OK)status=lie_glm53_gpu_embedding(s->gpu,s->collapsed,s->global[LIE_GLM53_TOKEN_EMBD],8,4096,154880,(uint32_t)token,e);
+    if(status==LIE_OK)status=lie_glm53_gpu_hc_repeat(s->gpu,s->hc[0],s->collapsed,4096,e);
+    for(unsigned layer=0;status==LIE_OK && layer<LIE_GLM53_TRUNK;++layer) {
+        if(atomic_load_explicit(&s->cancelled,memory_order_acquire)) {status=fail(e,LIE_CANCELLED,"GLM session cancelled during layer graph");break;}
+        status=hc_pre(s,layer,s->hc[0],0,e);
+        if(status==LIE_OK)status=layer%4==3?dsa(s,layer,e):kda(s,layer,e);
+        if(status==LIE_OK)status=lie_glm53_gpu_hc_expand(s->gpu,s->hc[1],s->attention,s->hc[0],s->split,4096,e);
+        if(status==LIE_OK)status=hc_pre(s,layer,s->hc[1],1,e);
+        if(status==LIE_OK)status=feed_forward(s,layer,e);
+        if(status==LIE_OK)status=lie_glm53_gpu_hc_expand(s->gpu,s->hc[2],s->ffn,s->hc[1],s->split,4096,e);
+        if(status==LIE_OK) {buffer *temporary=s->hc[0];s->hc[0]=s->hc[2];s->hc[2]=temporary;}
+        if(status!=LIE_OK && e) {
+            char detail[sizeof(e->message)];memcpy(detail,e->message,sizeof(detail));detail[sizeof(detail)-1]=0;
+            snprintf(e->message,sizeof(e->message),"GLM layer %u: %.220s",layer,detail);
+        }
+    }
+    if(status==LIE_OK)status=lie_glm53_gpu_hc_collapse(s->gpu,s->collapsed,s->hc[0],NULL,4096,1,e);
+    if(status==LIE_OK)status=lie_glm53_gpu_rms(s->gpu,s->norm,s->collapsed,s->global[LIE_GLM53_OUTPUT_NORM],4096,1e-5f,e);
+    if(status==LIE_OK)status=matrix(s,LIE_GLM53_GLOBAL_LAYER,LIE_GLM53_OUTPUT,s->logits,s->norm,0,e);
+    if(status==LIE_OK)status=lie_glm53_gpu_read(s->gpu,s->logits,logits,154880*4,e);
+    if(status==LIE_OK)for(unsigned i=0;i<154880;++i)if(!isfinite(logits[i])) {status=fail(e,LIE_BACKEND_FAILED,"Non-finite GLM logits");break;}
+    if(status==LIE_OK)++s->position;else s->failed=1;
+    return status;
+}

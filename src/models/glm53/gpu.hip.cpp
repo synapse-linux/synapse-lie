@@ -1,6 +1,9 @@
 /* SPDX-License-Identifier: MIT */
 #include "gpu_internal.h"
 #include <hip/hip_runtime.h>
+#include <hip/hip_fp16.h>
+#include <cmath>
+#include <cstdint>
 #include <pthread.h>
 #include <cstdio>
 #include <cstdlib>
@@ -10,6 +13,9 @@ struct lie_glm53_gpu_buffer {
     lie_glm53_gpu_buffer *next;
     float *data;
     size_t bytes;
+    unsigned kind; /* 0=allocation, 1=registered host, 2=view */
+    const void *host;
+    bool readonly;
 };
 struct lie_glm53_gpu {
     hipStream_t stream;
@@ -53,7 +59,8 @@ extern "C" lie_status lie_glm53_gpu_close(lie_glm53_gpu **ptr, lie_error *e) {
     hipError_t first=hipStreamSynchronize(g->stream);
     while (g->buffers) {
         auto *b=g->buffers; g->buffers=b->next;
-        hipError_t rc=hipFree(b->data);
+        hipError_t rc=b->kind==1 ? hipHostUnregister(const_cast<void *>(b->host)) :
+                      b->kind==2 ? hipSuccess : hipFree(b->data);
         if (first==hipSuccess) first=rc;
         std::free(b);
     }
@@ -65,7 +72,7 @@ extern "C" lie_status lie_glm53_gpu_close(lie_glm53_gpu **ptr, lie_error *e) {
 extern "C" lie_status lie_glm53_gpu_alloc(lie_glm53_gpu *g, size_t bytes, lie_glm53_gpu_buffer **out, lie_error *e) {
     if (!out) return fail(e,LIE_INVALID,"Missing GPU buffer output");
     *out=nullptr; lie_status s=owned(g,e); if (s!=LIE_OK) return s;
-    if (!bytes || bytes>64u*1024u*1024u) return fail(e,LIE_RESOURCE_LIMIT,"GPU operator buffer size exceeds limit");
+    if (!bytes || bytes>UINT64_C(2147483648)) return fail(e,LIE_RESOURCE_LIMIT,"GPU operator buffer size exceeds limit");
     auto *b=static_cast<lie_glm53_gpu_buffer *>(std::calloc(1,sizeof(lie_glm53_gpu_buffer)));
     if (!b) return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate GPU buffer handle");
     hipError_t rc=hipMalloc(reinterpret_cast<void **>(&b->data),bytes);
@@ -77,7 +84,7 @@ extern "C" lie_status lie_glm53_gpu_alloc(lie_glm53_gpu *g, size_t bytes, lie_gl
 }
 static lie_status transfer(lie_glm53_gpu *g, const lie_glm53_gpu_buffer *b, void *host, size_t bytes, bool upload, lie_error *e) {
     lie_status s=owned(g,e); if (s!=LIE_OK) return s;
-    if (!b || b->owner!=g || !host || !bytes || bytes>b->bytes) return fail(e,LIE_INVALID,"Invalid GPU buffer transfer");
+    if (!b || b->owner!=g || !host || !bytes || bytes>b->bytes || (upload && b->readonly)) return fail(e,LIE_INVALID,"Invalid GPU buffer transfer");
     hipError_t rc=upload ? hipMemcpyAsync(b->data,host,bytes,hipMemcpyHostToDevice,g->stream) :
                          hipMemcpyAsync(host,b->data,bytes,hipMemcpyDeviceToHost,g->stream);
     if (rc==hipSuccess) rc=hipStreamSynchronize(g->stream);
@@ -105,8 +112,10 @@ extern "C" lie_status lie_glm53_gpu_kda(lie_glm53_gpu *g, lie_glm53_gpu_buffer *
     size_t p=(size_t)heads*128;
     const size_t count[GLM_KDA_BUFFERS]={p,9*p,128*p,p,p,p,p,heads,p,4*p,4*p,4*p,heads,p,128};
     for (unsigned i=0;i<GLM_KDA_BUFFERS;++i) {
-        if (!b[i] || b[i]->owner!=g || b[i]->bytes!=count[i]*sizeof(float)) return fail(e,LIE_INVALID,"Invalid KDA buffer extent or owner");
-        for (unsigned j=0;j<i;++j) if (b[j]==b[i]) return fail(e,LIE_INVALID,"Aliased KDA buffers");
+        if (!b[i] || b[i]->owner!=g || b[i]->bytes!=count[i]*sizeof(float) || (reinterpret_cast<uintptr_t>(b[i]->data)&15)) return fail(e,LIE_INVALID,"Invalid KDA buffer extent or owner");
+        if (i<3 && b[i]->readonly) return fail(e,LIE_INVALID,"Read-only KDA output");
+        for (unsigned j=0;j<i;++j) if (reinterpret_cast<uintptr_t>(b[j]->data)<reinterpret_cast<uintptr_t>(b[i]->data)+b[i]->bytes &&
+            reinterpret_cast<uintptr_t>(b[i]->data)<reinterpret_cast<uintptr_t>(b[j]->data)+b[j]->bytes) return fail(e,LIE_INVALID,"Aliased KDA buffers");
     }
     hipLaunchKernelGGL(glm53_rocm_kda_decode_kernel,dim3(1,heads),dim3(128),0,g->stream,
         b[0]->data,b[1]->data,b[2]->data,b[3]->data,b[4]->data,b[5]->data,b[6]->data,b[7]->data,
@@ -116,3 +125,7 @@ extern "C" lie_status lie_glm53_gpu_kda(lie_glm53_gpu *g, lie_glm53_gpu_buffer *
     if (rc==hipSuccess) rc=hipStreamSynchronize(g->stream);
     return checked(g,rc,e);
 }
+
+#include "numeric.hip.inc"
+
+#include "dsa.hip.inc"

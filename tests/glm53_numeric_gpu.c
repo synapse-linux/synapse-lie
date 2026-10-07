@@ -1,0 +1,219 @@
+/* SPDX-License-Identifier: MIT */
+/* Independent scalar GGUF decoding and double operator fixtures, no model forward. */
+#define _GNU_SOURCE
+#include "gpu_internal.h"
+#include <math.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mman.h>
+#include <unistd.h>
+#define GLM_IQ2_TABLE_STORAGE static const
+#include "../src/models/glm53/iq2_grid.inc"
+#undef GLM_IQ2_TABLE_STORAGE
+static lie_error error;
+static lie_glm53_gpu *gpu;
+static size_t checks;
+static double peak;
+static void *registered_host;
+static size_t registered_bytes;
+#define CHECK(x) do { if (!(x)) { fprintf(stderr,"Check failed at line %d: %s (%s)\n",__LINE__,#x,error.message); exit(1); } ++checks; } while(0)
+static uint32_t seed=531;
+static unsigned random_byte(void) { seed^=seed<<13; seed^=seed>>17; seed^=seed<<5; return seed&255; }
+static float value(unsigned i) { return (float)((int)((i*37)%203)-101)/37; }
+static unsigned word16(const unsigned char *p) { return p[0]+256u*p[1]; }
+static uint32_t word32(const unsigned char *p) { return p[0]+256u*p[1]+65536u*p[2]+16777216u*p[3]; }
+static double half(unsigned bits) {
+    unsigned sign=bits>>15,exponent=(bits>>10)&31,fraction=bits&1023;
+    double v=exponent ? ldexp(1+fraction/1024.0,(int)exponent-15) : ldexp(fraction/1024.0,-14);
+    return sign ? -v : v;
+}
+static size_t stride(unsigned type,unsigned n) {
+    switch(type) { case 0:return n*4; case 30:return n*2; case 8:return n/32*34; case 10:return n/256*84; case 12:return n/256*144; default:return n/256*66; }
+}
+static double decode(const unsigned char *row,unsigned type,unsigned i) {
+    if (type==0) { float f; memcpy(&f,row+4*i,4); return f; }
+    if (type==30) { uint32_t bits=word16(row+2*i)<<16; float f; memcpy(&f,&bits,4); return f; }
+    if (type==8) {
+        const unsigned char *p=row+(i/32)*34;
+        int q=p[2+i%32]; if(q>127) q-=256;
+        return half(word16(p))*q;
+    }
+    unsigned local=i%256;
+    if(type==10) {
+        const unsigned char *p=row+(i/256)*84;
+        unsigned half_block=local/128,within=local%128,group=within/16;
+        unsigned packed_index=half_block*32+(group%2)*16+within%16;
+        unsigned quant=(p[16+packed_index]>>(2*(group/2)))&3;
+        unsigned scale=p[half_block*8+group];
+        return half(word16(p+80))*(scale%16)*quant-half(word16(p+82))*(scale/16);
+    }
+    if(type==12) {
+        const unsigned char *p=row+(i/256)*144;
+        unsigned scales[8],mins[8];
+        for(unsigned g=0;g<4;++g) { scales[g]=p[4+g]%64; mins[g]=p[8+g]%64; scales[g+4]=p[12+g]%16+16*(p[4+g]/64); mins[g+4]=p[12+g]/16+16*(p[8+g]/64); }
+        unsigned group=local/32,byte=p[16+(group/2)*32+local%32];
+        unsigned quant=group%2 ? byte/16 : byte%16;
+        return half(word16(p))*scales[group]*quant-half(word16(p+2))*mins[group];
+    }
+    const unsigned char *p=row+(i/256)*66,*q=p+2+(local/32)*8;
+    unsigned group8=(local%32)/8;
+    unsigned grid_id=q[group8];
+    uint32_t packed=word32(q+4),sign_bits=(packed>>(7*group8))%128;
+    unsigned parity=0; for(unsigned j=0;j<7;++j) parity^=(sign_bits>>j)&1;
+    unsigned signs=sign_bits+128*parity;
+    double result=(double)((glm_iq2_grid[grid_id]>>(8*(local%8)))&255);
+    if ((signs>>(local%8))&1) result=-result;
+    return half(word16(p))*((packed>>28)+0.5)/4*result;
+}
+static lie_glm53_gpu_buffer *alloc(size_t n,const void *source) {
+    lie_glm53_gpu_buffer *b=NULL;
+    CHECK(lie_glm53_gpu_alloc(gpu,n,&b,&error)==LIE_OK);
+    if(source) CHECK(lie_glm53_gpu_write(gpu,b,source,n,&error)==LIE_OK);
+    return b;
+}
+static void close_value(float actual,double expected,const char *name) {
+    double delta=fabs(actual-expected);
+    if(delta>peak) peak=delta;
+    if(!isfinite(actual) || delta>8e-5+5e-5*fabs(expected)) {
+        fprintf(stderr,"%s actual %.9g expected %.17g delta %.9g\n",name,actual,expected,delta); exit(1);
+    }
+    ++checks;
+}
+static float rounded_bf16(float x) {
+    uint32_t u; memcpy(&u,&x,4); u+=32767+((u>>16)&1); u&=0xffff0000u; memcpy(&x,&u,4); return x;
+}
+static void projections(void) {
+    const unsigned types[]={0,30,8,10,12,16};
+    for(unsigned t=0;t<6;++t) for(unsigned geometry=0;geometry<2;++geometry) {
+        unsigned type=types[t],k=geometry?4096:256,m=geometry?37:9,banks=3;
+        size_t row=stride(type,k),bytes=row*m*banks;
+        unsigned char *w=calloc(bytes,1); float *x=malloc(k*4),*actual=malloc(m*4);
+        CHECK(w && x && actual);
+        for(unsigned i=0;i<k;++i) x[i]=value(i)/31;
+        if(type==0 || type==30) {
+            for(size_t i=0;i<(size_t)k*m*banks;++i) {
+                float f=value((unsigned)i)/19; uint32_t bits; memcpy(&bits,&f,4);
+                if(type==0) memcpy(w+4*i,&bits,4);
+                else { w[2*i]=(unsigned char)(bits>>16); w[2*i+1]=(unsigned char)(bits>>24); }
+            }
+        } else for(unsigned bank=0;bank<banks;++bank) for(unsigned r=0;r<m;++r) for(unsigned block=0;block<k/(type==8?32:256);++block) {
+            size_t block_size=type==8?34:type==10?84:type==12?144:66;
+            unsigned char *p=w+(bank*m+r)*row+block*block_size;
+            for(size_t j=0;j<block_size;++j) p[j]=(unsigned char)random_byte();
+            size_t scale=type==10?80:0;
+            p[scale]=0; p[scale+1]=0x20; /* d=2^-7, exact */
+            if(type==10 || type==12) { p[scale+2]=0; p[scale+3]=0x18; }
+        }
+        lie_glm53_gpu_buffer *dw=alloc(bytes,w),*dx=alloc(k*4,x),*out=alloc(m*4,NULL);
+        for(unsigned bank=0;bank<banks;++bank) for(unsigned mode=0;mode<(type==30?2u:1u);++mode) {
+            CHECK(lie_glm53_gpu_matvec(gpu,out,dw,type,k,m,banks,bank,dx,(int)mode,&error)==LIE_OK);
+            CHECK(lie_glm53_gpu_read(gpu,out,actual,m*4,&error)==LIE_OK);
+            for(unsigned r=0;r<m;++r) {
+                double expected=0;
+                for(unsigned i=0;i<k;++i) expected+=decode(w+(bank*m+r)*row,type,i)*(mode?rounded_bf16(x[i]):x[i]);
+                close_value(actual[r],expected,"matrix-vector");
+            }
+        }
+        CHECK(lie_glm53_gpu_matvec(gpu,out,dw,type,k,m,banks,banks,dx,0,&error)==LIE_INVALID);
+        CHECK(lie_glm53_gpu_matvec(gpu,dx,dw,type,k,m,banks,0,dx,0,&error)==LIE_INVALID);
+        lie_glm53_gpu_buffer *view=NULL;
+        CHECK(lie_glm53_gpu_view(gpu,dw,row,bytes-row,&view,&error)==LIE_OK);
+        lie_glm53_gpu_buffer *emb=alloc(k*4,NULL);
+        CHECK(lie_glm53_gpu_embedding(gpu,emb,dw,type,k,m*banks,m+1,&error)==LIE_OK);
+        CHECK(lie_glm53_gpu_read(gpu,emb,x,k*4,&error)==LIE_OK);
+        for(unsigned i=0;i<k;++i) close_value(x[i],decode(w+(m+1)*row,type,i),"embedding");
+        CHECK(lie_glm53_gpu_view(gpu,dw,bytes,1,&view,&error)==LIE_INVALID && !view);
+        free(w); free(x); free(actual);
+    }
+}
+static double sigmoid(double x) { return 1/(1+exp(-x)); }
+static void composition(void) {
+    enum {N=4096};
+    float *res=malloc(N*4*4),*block=malloc(N*4),*actual=malloc(N*4*4),*rms_weight=malloc(N*4);
+    CHECK(res && block && actual && rms_weight);
+    float mix[24],base[24],scale[3]={0.3f,0.2f,0.5f},split[24]; double expected[24];
+    for(unsigned i=0;i<24;++i) { mix[i]=value(i*11)/7; base[i]=value(i*29)/13; }
+    for(unsigned i=0;i<4*N;++i) res[i]=value(i)/7;
+    for(unsigned i=0;i<N;++i) { block[i]=value(i*7)/13; rms_weight[i]=0.5f+value(i)/17; }
+    for(unsigned i=0;i<4;++i) { expected[i]=sigmoid(mix[i]*(double)scale[0]+base[i])+1e-6; expected[4+i]=2*sigmoid(mix[4+i]*(double)scale[1]+base[4+i]); }
+    double c[16];
+    for(unsigned r=0;r<4;++r) {
+        double maximum=-INFINITY,sum=0;
+        for(unsigned j=0;j<4;++j) { c[4*r+j]=mix[8+4*r+j]*(double)scale[2]+base[8+4*r+j]; if(c[4*r+j]>maximum)maximum=c[4*r+j]; }
+        for(unsigned j=0;j<4;++j) { c[4*r+j]=exp(c[4*r+j]-maximum); sum+=c[4*r+j]; }
+        for(unsigned j=0;j<4;++j) c[4*r+j]=c[4*r+j]/sum+1e-6;
+    }
+    for(unsigned pass=0;pass<20;++pass) {
+        if(pass) for(unsigned r=0;r<4;++r) { double sum=1e-6; for(unsigned j=0;j<4;++j)sum+=c[4*r+j]; for(unsigned j=0;j<4;++j)c[4*r+j]/=sum; }
+        for(unsigned j=0;j<4;++j) { double sum=1e-6; for(unsigned r=0;r<4;++r)sum+=c[4*r+j]; for(unsigned r=0;r<4;++r)c[4*r+j]/=sum; }
+    }
+    for(unsigned i=0;i<16;++i)expected[8+i]=c[i];
+    lie_glm53_gpu_buffer *dm=alloc(sizeof(mix),mix),*db=alloc(sizeof(base),base),*ds=alloc(sizeof(scale),scale),*dsp=alloc(sizeof(split),NULL),*dr=alloc(N*16,res),*do_=alloc(N*16,NULL),*dv=alloc(N*4,block),*dw=alloc(N*4,rms_weight);
+    CHECK(lie_glm53_gpu_hc_split(gpu,dsp,dm,ds,db,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_read(gpu,dsp,split,sizeof(split),&error)==LIE_OK);
+    for(unsigned i=0;i<24;++i)close_value(split[i],expected[i],"mHC split");
+    CHECK(lie_glm53_gpu_hc_collapse(gpu,do_,dr,dsp,N,0,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_read(gpu,do_,actual,N*4,&error)==LIE_OK);
+    for(unsigned i=0;i<N;++i) { double sum=0; for(unsigned h=0;h<4;++h)sum+=res[h*N+i]*expected[h]; close_value(actual[i],sum,"mHC collapse"); }
+    CHECK(lie_glm53_gpu_hc_expand(gpu,do_,dv,dr,dsp,N,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_read(gpu,do_,actual,N*16,&error)==LIE_OK);
+    for(unsigned h=0;h<4;++h)for(unsigned i=0;i<N;++i) { double sum=block[i]*expected[4+h]; for(unsigned src=0;src<4;++src)sum+=res[src*N+i]*expected[8+4*src+h]; close_value(actual[h*N+i],sum,"mHC expansion"); }
+    CHECK(lie_glm53_gpu_hc_expand(gpu,dr,dv,dr,dsp,N,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_rms(gpu,do_,dv,dw,N,1e-5f,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_read(gpu,do_,actual,N*4,&error)==LIE_OK);
+    double sum=0; for(unsigned i=0;i<N;++i)sum+=block[i]*(double)block[i];
+    for(unsigned i=0;i<N;++i)close_value(actual[i],block[i]/sqrt(sum/N+1e-5)*rms_weight[i],"RMS");
+    float *a=malloc(N*4),*b=malloc(N*4);CHECK(a&&b);
+    for(unsigned i=0;i<N;++i) { a[i]=value(i)*17; b[i]=value(i*13)*13; }
+    lie_glm53_gpu_buffer *da=alloc(N*4,a),*dup=alloc(N*4,b);
+    CHECK(lie_glm53_gpu_swiglu(gpu,do_,da,dup,N,10,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_read(gpu,do_,actual,N*4,&error)==LIE_OK);
+    for(unsigned i=0;i<N;++i) { double gate=fmin(a[i],10),up=fmax(-10,fmin(b[i],10)); close_value(actual[i],gate*sigmoid(gate)*up,"bounded SwiGLU"); }
+    free(res);free(block);free(actual);free(rms_weight);free(a);free(b);
+}
+static void router(void) {
+    float log[288],bias[288],weights[8]; int32_t ids[8];
+    for(unsigned i=0;i<288;++i) { log[i]=0; bias[i]=0; }
+    lie_glm53_gpu_buffer *dl=alloc(sizeof(log),log),*db=alloc(sizeof(bias),bias),*di=alloc(sizeof(ids),NULL),*dw=alloc(sizeof(weights),NULL);
+    for(unsigned mode=0;mode<3;++mode) {
+        if(mode) for(unsigned i=0;i<288;++i) { log[i]=mode==2?-100:value(i); bias[i]=value(i*13)/31; }
+        CHECK(lie_glm53_gpu_write(gpu,dl,log,sizeof(log),&error)==LIE_OK);
+        CHECK(lie_glm53_gpu_write(gpu,db,bias,sizeof(bias),&error)==LIE_OK);
+        CHECK(lie_glm53_gpu_route(gpu,di,dw,dl,db,&error)==LIE_OK);
+        CHECK(lie_glm53_gpu_read(gpu,di,ids,sizeof(ids),&error)==LIE_OK);
+        CHECK(lie_glm53_gpu_read(gpu,dw,weights,sizeof(weights),&error)==LIE_OK);
+        double score[288],prob[288],selected[8],total=0;
+        for(unsigned i=0;i<288;++i) { prob[i]=sigmoid(log[i]);score[i]=prob[i]+bias[i]; }
+        for(unsigned slot=0;slot<8;++slot) { unsigned best=0;for(unsigned i=1;i<288;++i)if(score[i]>score[best])best=i;CHECK(ids[slot]==(int32_t)best);selected[slot]=prob[best];total+=selected[slot];score[best]=-INFINITY; }
+        total=fmax(total,1.0/16384);
+        for(unsigned slot=0;slot<8;++slot)close_value(weights[slot],selected[slot]/total*2.5,"router weights");
+    }
+}
+static void read_only_mapping(void) {
+    enum { K=256, M=9 };
+    long page=sysconf(_SC_PAGESIZE); CHECK(page>0);
+    registered_bytes=((K*M*4+(size_t)page-1)/(size_t)page)*(size_t)page;
+    registered_host=mmap(NULL,registered_bytes,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);
+    CHECK(registered_host!=MAP_FAILED);
+    float *weights=registered_host,input[K],actual[M];
+    for(unsigned i=0;i<K*M;++i) weights[i]=value(i)/17;
+    for(unsigned i=0;i<K;++i) input[i]=value(i)/31;
+    CHECK(mprotect(registered_host,registered_bytes,PROT_READ)==0);
+    lie_glm53_gpu_buffer *mapped=NULL,*view=NULL,*x=alloc(sizeof(input),input),*out=alloc(sizeof(actual),NULL);
+    CHECK(lie_glm53_gpu_register(gpu,registered_host,registered_bytes,&mapped,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_view(gpu,mapped,0,K*M*4,&view,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_write(gpu,view,input,sizeof(input),&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_matvec(gpu,out,view,0,K,M,1,0,x,0,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_read(gpu,out,actual,sizeof(actual),&error)==LIE_OK);
+    for(unsigned row=0;row<M;++row) { double expected=0;for(unsigned i=0;i<K;++i)expected+=weights[row*K+i]*(double)input[i];close_value(actual[row],expected,"read-only mapped projection"); }
+}
+int main(void) {
+    CHECK(lie_glm53_gpu_open(&gpu,&error)==LIE_OK);
+    projections(); composition(); router(); read_only_mapping();
+    CHECK(lie_glm53_gpu_close(&gpu,&error)==LIE_OK);
+    CHECK(munmap(registered_host,registered_bytes)==0);
+    printf("{\"checks\":%zu,\"max_abs_error\":%.17g,\"original_formats\":6,\"model_forward\":false,\"pass\":true}\n",checks,peak);
+    return 0;
+}

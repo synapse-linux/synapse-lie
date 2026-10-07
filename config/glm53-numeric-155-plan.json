@@ -1,0 +1,34 @@
+{
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "host": "192.168.5.155",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "previous_registry_sha256": "bbf1fab020d583e149c3b8edfe6eeb5fdd93b3ad7d1e121d3d671b72a739b9d2",
+  "run_id": "glm53-numeric-functional-r1",
+  "command": [
+    ".deps/glm53-hip/test_glm53_numeric_gpu"
+  ],
+  "executable_sha256": "399a57d08d134e33b2f5a73d52c0a108fb73a5b75e18e68cce8f021edbd98895",
+  "timeout_seconds": 120,
+  "cpu_limit_celsius": 98,
+  "source": {
+    "src/models/glm53/gpu.hip.cpp": "c82c3f7a32151134d6455ddd22d53c53d365e25e5ea0be064e8605b47c3f6d34",
+    "src/models/glm53/gpu_internal.h": "9e9dbddcaaf9464d6143745cff1aa7c31f7443bae3f32295c73200cad81b7dce",
+    "src/models/glm53/numeric.hip.inc": "58d62a09d527e326b6ece1cb18a7e4a13fe3ae5fcee0da7b5b7107dc64f673f4",
+    "src/models/glm53/iq2_grid.inc": "0088cbc603ab06b1537ad571317bb9425d03a0fc1b925ee587d824aa2397f75a",
+    "src/models/glm53/kda_kernel.hip.inc": "d969305bd80662f1c5fa78bca0df8e1de85c4602b9134d4f9ef2c95df5aa3844",
+    "tests/glm53_numeric_gpu.c": "2e50c1327e03435c587c865f31fe6c7abbb4a18154e71e2efbb67ff0b33222ba",
+    "tools/run-glm53-gpu-155.py": "df6c9e6157e8dc28ae7834312438dff7fdbde368c6dc55b323ab4636af19700a"
+  },
+  "models": {},
+  "original_weight_access": false,
+  "host_checks": [
+    "evidence/glm53-numeric-host-r1/sanitized-command.json"
+  ],
+  "scope": "Original six formats, rank3 banks, embedding, mHC, RMS, bounded SwiGLU and GLM router synthetic correctness only",
+  "bench": false
+}

@@ -10,6 +10,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <sys/mman.h>
 #include <unistd.h>
 
 typedef struct {
@@ -377,4 +378,69 @@ int lie_gguf_float(const lie_gguf_value *v, double *out) {
 }
 int lie_gguf_string_equal(const lie_gguf_value *v, const char *s) {
     return v && s && v->data && v->type == 8 && strlen(s) == v->bytes && !memcmp(v->data, s, v->bytes);
+}
+
+struct lie_gguf_payload {
+    void *data;
+    size_t bytes;
+    uint64_t data_offset;
+    lie_gguf_tensor *tensors;
+    uint32_t tensor_count;
+    int fd;
+    struct stat identity;
+};
+void lie_gguf_payload_close(lie_gguf_payload **ptr) {
+    if (!ptr || !*ptr) return;
+    lie_gguf_payload *p=*ptr; *ptr=NULL;
+    if (p->data && p->data!=MAP_FAILED) munmap(p->data,p->bytes);
+    if (p->fd>=0) close(p->fd);
+    free(p->tensors); free(p);
+}
+lie_status lie_gguf_payload_check_identity(const lie_gguf_payload *p,lie_error *e) {
+    if (!p || p->fd<0) return fail(e,LIE_INVALID,"Missing GGUF weight mapping");
+    struct stat now;
+    if (fstat(p->fd,&now) || !same_stat(&p->identity,&now)) return fail(e,LIE_INVALID,"GGUF mapped file identity changed");
+    return LIE_OK;
+}
+lie_status lie_gguf_payload_open(const lie_gguf_catalog *c,lie_gguf_payload **out,lie_error *e) {
+    if (!out) return fail(e,LIE_INVALID,"Missing GGUF mapping output");
+    *out=NULL;
+    if (!c || c->fd<0) return fail(e,LIE_UNSUPPORTED,"Only file catalogs can map weights");
+    lie_status s=lie_gguf_catalog_check_identity(c,e); if(s!=LIE_OK) return s;
+    if(c->info.file_bytes>SIZE_MAX) return fail(e,LIE_RESOURCE_LIMIT,"GGUF mapping exceeds address space");
+    lie_gguf_payload *p=calloc(1,sizeof(*p));
+    if (!p) return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate GGUF mapping");
+    p->fd=-1;p->bytes=(size_t)c->info.file_bytes;p->identity=c->identity;
+    p->data_offset=c->info.data_offset;p->tensor_count=c->info.tensor_count;
+    p->tensors=malloc((size_t)p->tensor_count*sizeof(*p->tensors));
+    if(!p->tensors) { lie_gguf_payload_close(&p); return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate mapped tensor index"); }
+    memcpy(p->tensors,c->tensors,(size_t)p->tensor_count*sizeof(*p->tensors));
+    p->fd=fcntl(c->fd,F_DUPFD_CLOEXEC,0);
+    if(p->fd<0) { lie_gguf_payload_close(&p); return fail(e,LIE_RESOURCE_LIMIT,"Cannot duplicate read-only GGUF descriptor"); }
+    p->data=mmap(NULL,p->bytes,PROT_READ,MAP_PRIVATE,p->fd,0);
+    if(p->data==MAP_FAILED) { lie_gguf_payload_close(&p); return fail(e,LIE_RESOURCE_LIMIT,"Cannot map original GGUF weights"); }
+    s=lie_gguf_payload_check_identity(p,e);
+    if(s!=LIE_OK) lie_gguf_payload_close(&p);
+    *out=p;return s;
+}
+const void *lie_gguf_payload_data(const lie_gguf_payload *p,size_t *bytes) {
+    if(bytes) *bytes=p?p->bytes:0;
+    return p?p->data:NULL;
+}
+lie_status lie_gguf_payload_tensor(const lie_gguf_payload *p,const char *name,const void **data,size_t *bytes,lie_error *e) {
+    if(data) *data=NULL;
+    if(bytes) *bytes=0;
+    if(!p || !name || !data || !bytes) return fail(e,LIE_INVALID,"Invalid mapped tensor arguments");
+    uint32_t lo=0,hi=p->tensor_count;
+    while(lo<hi) {
+        uint32_t mid=lo+(hi-lo)/2;const lie_gguf_tensor *t=p->tensors+mid;
+        int order=strcmp(name,t->name);
+        if(!order) {
+            if(t->offset>p->bytes-p->data_offset || t->bytes>p->bytes-p->data_offset-t->offset)
+                return fail(e,LIE_INVALID,"Mapped tensor exceeds original file");
+            *data=(const unsigned char *)p->data+p->data_offset+t->offset;*bytes=(size_t)t->bytes;return LIE_OK;
+        }
+        if(order<0) hi=mid;else lo=mid+1;
+    }
+    return fail(e,LIE_INVALID,"Unknown original tensor: %s",name);
 }

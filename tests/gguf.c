@@ -49,6 +49,8 @@ int main(void) {
     CHECK(lie_gguf_metadata(c,"general.architecture",&v));
     CHECK(lie_gguf_string_equal(&v,"glm5-next"));
     CHECK(lie_gguf_catalog_check_identity(c,NULL)==LIE_UNSUPPORTED);
+    lie_gguf_payload *payload=NULL;
+    CHECK(lie_gguf_payload_open(c,&payload,NULL)==LIE_UNSUPPORTED && !payload);
     lie_gguf_catalog_close(&c); lie_gguf_catalog_close(&c);
     for (size_t n=0; n<header; ++n) {
         lie_error e;
@@ -80,9 +82,20 @@ int main(void) {
     CHECK(write(fd,b.bytes,b.len)==(ssize_t)b.len);
     CHECK(lie_gguf_catalog_open(path,&c,NULL)==LIE_OK);
     CHECK(lie_gguf_catalog_check_identity(c,NULL)==LIE_OK);
+    CHECK(lie_gguf_payload_open(c,&payload,NULL)==LIE_OK);
+    const void *weight=NULL; size_t weight_bytes=0;
+    CHECK(lie_gguf_payload_tensor(payload,"weight",&weight,&weight_bytes,NULL)==LIE_OK);
+    CHECK(weight_bytes==16 && !memcmp(weight,"\0\0\0\0",4));
+    CHECK(lie_gguf_payload_tensor(payload,"missing",&weight,&weight_bytes,NULL)==LIE_INVALID);
+    CHECK(!weight && weight_bytes==0);
+    CHECK(lie_gguf_payload_check_identity(payload,NULL)==LIE_OK);
     CHECK(write(fd,"x",1)==1);
     CHECK(lie_gguf_catalog_check_identity(c,NULL)==LIE_INVALID);
+    CHECK(lie_gguf_payload_check_identity(payload,NULL)==LIE_INVALID);
     lie_gguf_catalog_close(&c); CHECK(close(fd)==0);
+    CHECK(lie_gguf_payload_tensor(payload,"weight",&weight,&weight_bytes,NULL)==LIE_OK);
+    CHECK(weight_bytes==16 && !memcmp(weight,"\0\0\0\0",4));
+    lie_gguf_payload_close(&payload); lie_gguf_payload_close(&payload);
     char link[128]; snprintf(link,sizeof(link),"%s.link",path);
     CHECK(symlink(path,link)==0);
     CHECK(lie_gguf_catalog_open(link,&c,NULL)!=LIE_OK); CHECK(!c);

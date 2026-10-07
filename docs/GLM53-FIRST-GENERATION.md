@@ -13,7 +13,10 @@ throughput comparisons and .157 performance work follow working generation.
 | C17 glm4 tokenizer |96 original-vocabulary cases match an independent serial merge reference and reproduce original bytes, with special recognition both enabled and disabled. |
 | Parser/tokenizer/state host checks | Debug3/3 and native ASan/UBSan/LSan3/3 on .155;96 original-vocabulary comparisons also pass with sanitizers, no suppressions. |
 | HIP KDA single-token operator |51 causal updates at1/2/64 heads; output, convolution history and recurrent state checked against independent double equations. Max errors7.24365e-7/0/1.06299e-7 respectively. |
-| Full model generation | Not connected. No generated answer, model quality, HTTP compatibility or token-rate result yet. |
+| Original-format GPU projections and mHC/FFN/router |56137 independent scalar/double checks pass, GPU exit0. Recovered closure preserves outer runner1 from brief KFD teardown lag. |
+| DSA operators |274387 checks pass:64 head banks, pool4, causal top512 pools plus tail through2052, original F16 latent storage and attention. GPU/runner0, release and strong closure verified. |
+| C17 session lifecycle |32 synthetic checks in Debug and ASan/UBSan/LSan; every numerical mock operation returns unsupported. Cleanup, wrong owner, cancellation and poisoned session are checked without a CPU model forward. |
+| Full model generation | Complete45-layer C17 graph and CLI are connected; actual original-weight answer remains pending. First sanitized launch fails before main because of mixed GCC/Clang ASan runtimes; no inference occurs. |
 
 The tokenizer stores byte strings and token-pair merge ranks in owned tables.
 A linked sequence plus priority queue preserves lowest rank and leftmost ties.
@@ -23,7 +26,9 @@ without partial output. Calls keep private scratch; the catalog may be closed
 before tokenization. Raw token bytes can contain NUL or incomplete UTF-8.
 Special-token recognition is opt-in for an already rendered prompt; user text
 does not receive that privilege implicitly. No BOS/EOS or chat template is
-silently added. Rendering the real GLM chat template remains separate work.
+silently added. The CLI single-user renderer uses the real template with Low reasoning effort;
+its exact output is checked against existing Jinja2 and the USB template.
+Tools, multi-turn templates and general HTTP rendering remain separate work.
 
 Unicode splitting uses the existing PCRE2 library (observed10.49), with glm4's
 llama3-style expression described by the pinned antirez tokenizer. The independent
@@ -82,13 +87,47 @@ cannot see all other users' processes. All evidence was hashed before release;
 supervisor retirement and unchanged lease availability were checked afterward.
 Raw evidence: `evidence/glm53-kda-functional-r1`. No model tensor was accessed.
 
-## Remaining path to a response
+## Owned execution and remaining acceptance
 
-Connect the actual Q8/Q4/IQ2/Q2/BF16 projections, mHC, no-RoPE DSA/latent attention
-and routed/shared experts through the C17 layer graph. Preserve original formats,
-BF16 activation semantics, routed top8 normalization×2.5 and SwiGLU clamp10. Then
-connect state allocation, token frontier, logits and generation termination,
-and test short text generation from the original USB weights under a new .155
-admission. A successful component test cannot set `ar_ready` or bypass these
-missing operations. Full model state transfer, HTTP and performance remain
-separate acceptance steps after a correct first response.
+`include/lie/glm53_session.h` exposes the opt-in owned C17 causal session. The
+model catalog is borrowed and must outlive it. Original file payload is mapped
+read-only with its own O_NOATIME descriptor, registered explicitly with HIP,
+and unregistered before unmapping. No extra weight representation or CPU
+forward is introduced. Views and scratch/state handles are created at open;
+repeating embeddings across4 HC streams allocates no per-token handles.
+
+The graph covers all45 trunk layers:34 KDA,11 no-RoPE DSA, the3 initial dense
+FFNs, routed top8/288 experts and shared experts, mHC and the output head.
+Original Q4/Q8/IQ2/Q2/BF16/F32 weights are decoded on GPU with F32 AR
+activations. BF16 weight storage does not imply narrowing F32 activations;
+batch BF16 activation paths are separate future choices. DSA retains original
+F16 latent/key precision. SwiGLU clamp10 applies to dense/shared/routed FFNs.
+Routing IDs/weights and greedy logits sampling are control operations on host;
+all matrix/vector model computation stays on GPU.
+
+Step validates token, capacity, owner and frontier before mutation. Errors
+after graph mutation poison the session rather than retry a partially updated
+token. Cross-thread cancellation is atomic; cancellation observed during the
+graph also poisons state. Position advances only after a complete finite logit
+vector. State transfer/rollback, MTP, vision, reactive scheduling and HTTP are
+not supplied by this initial session. Static catalog `ar_ready` remains0: catalog
+admission alone is never an execution qualification.
+
+`tools/glm53_generate.c` provides `synapse-lie-glm53 --model GGUF --prompt TEXT
+--context256 --max-new-tokens96` (options and values are separate shell arguments).
+It greedily selects tokens, emits original raw token bytes and stops at original
+stop IDs. `--rendered` is an explicit already-rendered prompt alternative.
+Its load/PP/TG durations are functional diagnostics on .155, not performance
+qualification. Performance work remains on .157 after working generation.
+
+The first original-weight launch exits1 before main: HIP Clang's linker adds
+compiler-rt ASan while GCC's implicit libraries add libasan/libubsan. Preserve
+that result in `evidence/glm53-first-generation-r1`; it is neither an inference
+numerical failure nor a sanitizer pass. Native HIP composition is the next
+generation attempt; future complete sanitization uses matching C/HIP Clang.
+C17 lifetime fixtures and host-only sanitized CTest already pass separately.
+
+Original-weight generation, meaningful answer/termination and full model
+quality remain acceptance work. No component result is promoted to a token
+rate or HTTP-ready capability. Numerical receipts are in
+[qualification](../config/glm53-numerical-qualification.json).

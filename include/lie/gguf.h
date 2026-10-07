@@ -42,6 +42,18 @@ int lie_gguf_metadata(const lie_gguf_catalog *, const char *, lie_gguf_value *);
 int lie_gguf_unsigned(const lie_gguf_value *, uint64_t *);
 int lie_gguf_float(const lie_gguf_value *, double *);
 int lie_gguf_string_equal(const lie_gguf_value *, const char *);
+/* Explicit read-only weight mapping; separate from catalog admission. Opening
+ * this on original weights requires the coordinated inference window. Owns a
+ * duplicate O_NOATIME descriptor, tensor index and mapping, so the catalog may
+ * close first. GPU registrations must close before payload_close. No conversion,
+ * eager payload read, CPU forward or full-model checksum is performed. */
+typedef struct lie_gguf_payload lie_gguf_payload;
+lie_status lie_gguf_payload_open(const lie_gguf_catalog *, lie_gguf_payload **, lie_error *);
+void lie_gguf_payload_close(lie_gguf_payload **);
+lie_status lie_gguf_payload_check_identity(const lie_gguf_payload *, lie_error *);
+const void *lie_gguf_payload_data(const lie_gguf_payload *, size_t *bytes);
+lie_status lie_gguf_payload_tensor(const lie_gguf_payload *, const char *,
+                                 const void **, size_t *, lie_error *);
 #ifdef __cplusplus
 }
 #endif

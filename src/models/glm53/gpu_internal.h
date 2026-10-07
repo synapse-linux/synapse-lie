@@ -16,6 +16,73 @@ lie_status lie_glm53_gpu_close(lie_glm53_gpu **, lie_error *);
 lie_status lie_glm53_gpu_alloc(lie_glm53_gpu *, size_t, lie_glm53_gpu_buffer **, lie_error *);
 lie_status lie_glm53_gpu_write(lie_glm53_gpu *, lie_glm53_gpu_buffer *, const void *, size_t, lie_error *);
 lie_status lie_glm53_gpu_read(lie_glm53_gpu *, const lie_glm53_gpu_buffer *, void *, size_t, lie_error *);
+/* Borrowed subrange of an owned allocation. Shares its lifetime; no new device
+ * allocation. Read-only mapped weights cannot be used as mutable output. */
+lie_status lie_glm53_gpu_view(lie_glm53_gpu *, lie_glm53_gpu_buffer *, size_t, size_t,
+                            lie_glm53_gpu_buffer **, lie_error *);
+/* Explicit host mapping registration. Caller keeps the original read-only
+ * mapping alive until GPU close has completed. Only called under GPU admission. */
+lie_status lie_glm53_gpu_register(lie_glm53_gpu *, const void *, size_t,
+                                lie_glm53_gpu_buffer **, lie_error *);
+lie_status lie_glm53_gpu_copy(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
+                            const lie_glm53_gpu_buffer *, size_t, lie_error *);
+/* Original GGUF weights, ne[0] contiguous. For rank3, bank selects one matrix.
+ * AR BF16 projections retain F32 activations; explicit bf16_x rounds them for
+ * a separately selected BF16 activation path. Never changes stored weights. */
+lie_status lie_glm53_gpu_matvec(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
+    const lie_glm53_gpu_buffer *, uint32_t type, uint32_t columns, uint32_t rows,
+    uint32_t banks, uint32_t bank, const lie_glm53_gpu_buffer *, int bf16_x, lie_error *);
+lie_status lie_glm53_gpu_embedding(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
+    const lie_glm53_gpu_buffer *, uint32_t type, uint32_t width,
+    uint32_t vocab, uint32_t token, lie_error *);
+lie_status lie_glm53_gpu_rms(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
+    const lie_glm53_gpu_buffer *, const lie_glm53_gpu_buffer *weight,
+    uint32_t width, float epsilon, lie_error *);
+lie_status lie_glm53_gpu_swiglu(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
+    const lie_glm53_gpu_buffer *, const lie_glm53_gpu_buffer *, uint32_t width,
+    float limit, lie_error *);
+lie_status lie_glm53_gpu_add(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
+    const lie_glm53_gpu_buffer *, const lie_glm53_gpu_buffer *, uint32_t width,
+    float b_scale, lie_error *);
+/* Four-stream mHC, learned coefficients and 20 Sinkhorn rounds. Split has24
+ * values (pre4/post4/comb16); residual is[4,width]. No residual alias on expand. */
+lie_status lie_glm53_gpu_hc_split(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
+    const lie_glm53_gpu_buffer *mix, const lie_glm53_gpu_buffer *scale,
+    const lie_glm53_gpu_buffer *base, lie_error *);
+lie_status lie_glm53_gpu_hc_collapse(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
+    const lie_glm53_gpu_buffer *residual, const lie_glm53_gpu_buffer *split,
+    uint32_t width, int mean, lie_error *);
+lie_status lie_glm53_gpu_hc_expand(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
+    const lie_glm53_gpu_buffer *block, const lie_glm53_gpu_buffer *residual,
+    const lie_glm53_gpu_buffer *split, uint32_t width, lie_error *);
+lie_status lie_glm53_gpu_hc_repeat(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
+    const lie_glm53_gpu_buffer *, uint32_t width, lie_error *);
+/* GLM sigmoid router:288 experts/top8, bias affects selection only; lower ID
+ * wins ties, selected probabilities normalized with floor2^-14 and scale2.5. */
+lie_status lie_glm53_gpu_route(lie_glm53_gpu *, lie_glm53_gpu_buffer *ids,
+    lie_glm53_gpu_buffer *weights, const lie_glm53_gpu_buffer *logits,
+    const lie_glm53_gpu_buffer *bias, lie_error *);
+lie_status lie_glm53_gpu_project_heads(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
+    const lie_glm53_gpu_buffer *, uint32_t type, uint32_t columns, uint32_t rows,
+    uint32_t heads, const lie_glm53_gpu_buffer *, lie_error *);
+/* Original GLM no-RoPE DSA:512 latent values stored in F16, index keys128 in
+ * F16, pool4 with layer norm epsilon1e-6, top512 pools plus up to3 tail tokens.
+ * Context/frontier checked before mutation. Attention scale=1/sqrt(256). */
+lie_status lie_glm53_gpu_store_latent(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
+    const lie_glm53_gpu_buffer *, uint32_t position, uint32_t capacity, lie_error *);
+lie_status lie_glm53_gpu_pool(lie_glm53_gpu *, lie_glm53_gpu_buffer *pool,
+    lie_glm53_gpu_buffer *tail, const lie_glm53_gpu_buffer *raw_key,
+    const lie_glm53_gpu_buffer *gate, const lie_glm53_gpu_buffer *norm,
+    const lie_glm53_gpu_buffer *bias, const lie_glm53_gpu_buffer *ape_bf16,
+    uint32_t position, uint32_t capacity, lie_error *);
+lie_status lie_glm53_gpu_index(lie_glm53_gpu *, lie_glm53_gpu_buffer *selected,
+    lie_glm53_gpu_buffer *scores, const lie_glm53_gpu_buffer *pool,
+    const lie_glm53_gpu_buffer *q, const lie_glm53_gpu_buffer *weights,
+    uint32_t visible, uint32_t capacity, lie_error *);
+lie_status lie_glm53_gpu_latent_attention(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
+    const lie_glm53_gpu_buffer *qk_low, const lie_glm53_gpu_buffer *latent,
+    const lie_glm53_gpu_buffer *selected, uint32_t visible, uint32_t capacity,
+    lie_error *);
 /* All buffers belong to the context; close frees them. Kernels mutate only
  * OUT, CONV and STATE. Exact buffer extents and non-aliasing are checked before
  * launch. A call is one causal token, never a batch of consecutive tokens. */

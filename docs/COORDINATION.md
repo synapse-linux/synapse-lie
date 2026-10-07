@@ -29,6 +29,18 @@ artifact hashes and original lease EX|NB/free. Both peers receive verified
 closure. No .155/.157/.161/.158/TB GPU job, window, waiter or reservation remains.
 
 
+The second window qualifies original-format projections and mHC/FFN/router on
+synthetic inputs. GPU command0 completes19:25:03.642615UTC:56137 checks, maximum
+absolute error5.57104e-6. The first postflight retains an already-reaped own PID
+briefly in KFD; the runner exits1 and this failure is preserved. An independent
+recovery checks that PID/start/group and supervisor retired, empty global KFD,
+original lease EX|NB and all hashes, then appends recovered release at
+19:26:17.538304UTC, SHAa0fd27cc0bbb38b88d3557585622ed2ed325f1038640a1b6e226b7109b16396f.
+No GPU test is rerun or counted twice. The reusable runner now permits up to3s
+observation of that exact retired child only; a foreign KFD PID still fails.
+[Executed plan](../config/glm53-numeric-155-plan.json).
+
+
 
 IQ2 scalar LDS component released — 2026-10-07 UTC: plan6d025486,
 source d61b1395, .157 CPU fixture/verify/admit/run/release exit0. Admitted

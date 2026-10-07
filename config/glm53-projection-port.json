@@ -1,0 +1,20 @@
+{
+  "schema": "synapse-lie.glm53-projection-port.v1",
+  "upstream": "https://github.com/antirez/ds4",
+  "revision": "b1b4ea03645434423e5cb4f39818fdc075e49825",
+  "source": "ds4.c",
+  "source_sha256": "275b040fd2e1f5b5600e530f83a57870c574c6b5ce00b20b42ada304b0c1fc88",
+  "codebook_line": 966,
+  "codebook_sha256": "0088cbc603ab06b1537ad571317bb9425d03a0fc1b925ee587d824aa2397f75a",
+  "scope": "Original-format GPU decode projections and mHC/FFN operators, no model executor import",
+  "formats": [
+    "F32",
+    "BF16",
+    "Q8_0",
+    "Q4_K",
+    "Q2_K",
+    "IQ2_XXS"
+  ],
+  "activation": "F32 AR; optional explicit BF16 activation rounding, no new lossy weight format",
+  "qualification": "Synthetic numerical windows complete; see glm53-numerical-qualification.json. Full model quality and performance remain separate."
+}

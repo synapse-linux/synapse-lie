@@ -7,6 +7,13 @@ commit `b1b4ea03645434423e5cb4f39818fdc075e49825`. The extraction receipt
 is `config/glm53-kda-port.json`. The new C boundary and GPU resource wrapper
 are LIE-owned; no upstream model executor, CPU forward, loader or service is imported.
 
+The original-format GPU projections and DSA/mHC equations follow this same
+pinned upstream. `iq2_grid.inc` is the selected256-entry IQ2_XXS codebook from
+`ds4.c`; `config/glm53-projection-port.json` records its exact source/hash.
+`numeric.hip.inc` and `dsa.hip.inc` are private numerical implementations; the
+C17 layer/session graph is LIE-owned. No complete upstream executor is imported.
+All selected constants/ports remain covered by the notices below.
+
 Upstream license:
 
 ```text

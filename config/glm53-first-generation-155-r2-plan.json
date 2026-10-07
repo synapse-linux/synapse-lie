@@ -1,0 +1,65 @@
+{
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "host": "192.168.5.155",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "previous_registry_sha256": "1ce6f77764a58d868516de970050932f02972d86a5d0a9aef2fa55d1dae69d6c",
+  "run_id": "glm53-first-generation-r2",
+  "command": [
+    ".deps/glm53-hip/synapse-lie-glm53",
+    "--model",
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+    "--prompt",
+    "What is 2 + 2? Reply in English.",
+    "--context",
+    "256",
+    "--max-new-tokens",
+    "96"
+  ],
+  "executable_sha256": "8385838bec56fce74dac433c4ff9a34af254d2d4f9e38cdc54170bba3ee46641",
+  "timeout_seconds": 1200,
+  "cpu_limit_celsius": 98,
+  "source": {
+    "cmake/glm53/CMakeLists.txt": "468efc561bbd2d5b64582f4e96e29e90efafde65433e0e0f1c60c60bd49ea71c",
+    "include/lie/gguf.h": "8b222cd09e0bae112cf77ea6b4d15430939452d22d21f4adb3384ada0b2b3aa1",
+    "include/lie/glm53.h": "edc824658bb5e47408295aed222127f7d772121534c68775287d78a9eb0bbd51",
+    "include/lie/glm53_roles.def": "cf040b1019298971ab6b72f4c67a42db734f7f14d900fdb0173b90af2c064c29",
+    "include/lie/glm53_session.h": "8ed4ab1e6fb81a5a23e03c59b11572f4c677662316b56833ec18cb45d98c4218",
+    "include/lie/glm53_tokenizer.h": "a9949b31730f5fee02ca584957bcb74120ad9bd69dc7b01a39a5de95280c9a46",
+    "src/gguf.c": "521bc18bdfbcacaff870a1d2f67d32d03887232ccff0f2a6f7c67ce98e53284a",
+    "src/models/glm53.c": "18c70e0ce5e9e11caa4020961702469da42a3b30fd0aea6c2cacf88b86eedf41",
+    "src/models/glm53/session.c": "b874ee991a21b55c45e246d3f847ed9ae941cb9c8c90cfb45135ec010e2b69bd",
+    "src/models/glm53/tokenizer.c": "38e24039aa6f7acc1780afd92313c13d2d494f9ccaf85ffbae7896192f5e4325",
+    "src/models/glm53/gpu.hip.cpp": "87e04a3787871b5c993a62259aef969921c1ad1625747c5016951c0beb615c51",
+    "src/models/glm53/gpu_internal.h": "13161a18d1803045f598ab5673f3b2bf35d7e742f7f631d4e43ec4420883da03",
+    "src/models/glm53/numeric.hip.inc": "c3f1f94ffedfec0d2c489b1a6239c41b999e90fa47fe59bc88fab8407797ed9d",
+    "src/models/glm53/dsa.hip.inc": "79bcad57e86161bf92cdee15c48ae2c70259f6880fafa4c3c40c1b8d3681cfed",
+    "src/models/glm53/iq2_grid.inc": "0088cbc603ab06b1537ad571317bb9425d03a0fc1b925ee587d824aa2397f75a",
+    "src/models/glm53/kda_kernel.hip.inc": "d969305bd80662f1c5fa78bca0df8e1de85c4602b9134d4f9ef2c95df5aa3844",
+    "tools/glm53_generate.c": "4b5f6502997ccec406c5c1677f05a1a05a70f49fe02c5cbbff8bf51f168276e8",
+    "tools/run-glm53-gpu-155.py": "46e3cc387eafaa091e6e1429d2a272eb0f4fe40bb1d86846a7900f3e91cdb908"
+  },
+  "models": {
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf": {
+      "st_dev": 2051,
+      "st_ino": 219741,
+      "st_size": 96505816384,
+      "st_mtime_ns": 1788618853720000000,
+      "st_ctime_ns": 1788618853720000000,
+      "st_atime_ns": 1791395604000000000
+    }
+  },
+  "original_weight_access": true,
+  "host_checks": [
+    "evidence/glm53-session-host-r1/native-final-build.json",
+    "evidence/glm53-session-host-r1/sanitized.json",
+    "evidence/glm53-dsa-functional-r1/command.json"
+  ],
+  "scope": "First complete original GLM causal text generation, all45 trunk layers on GPU, original Q8/Q4/IQ2/Q2/BF16/F32 weights and F16 latent; C17 session/tokenizer/greedy sampling, independent lifecycle32debug+32ASan/UBSan/LSan passed; native HIP runtime composition, original Low chat template verified. .155 functional only, no benchmark/CPU forward/MTP/vision/HTTP.",
+  "bench": false,
+  "environment": {}
+}
