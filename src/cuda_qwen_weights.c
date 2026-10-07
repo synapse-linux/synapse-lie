@@ -23,6 +23,7 @@ struct lie_cuda_qwen_weights {
     lie_cuda_qwen_draft_weights draft;
     unsigned char *staging;size_t staging_bytes,cursor;uint32_t current,loading;
     lie_cuda_memory *memory;
+    lie_direct_reader *reader;cudaEvent_t read_events[2];uint32_t read_recorded[2];
 };
 static lie_status fail(lie_error *e,lie_status s,const char *m) { if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s; }
 static lie_status cuda_error(cudaError_t c,lie_error *e) { if(c==cudaSuccess)return LIE_OK;if(e)snprintf(e->message,sizeof(e->message),"CUDA weight operation failed: %s",cudaGetErrorString(c));return LIE_BACKEND_FAILED; }
@@ -33,6 +34,44 @@ static lie_status check(const lie_cuda_qwen_weights *w,int allow_failed,lie_erro
     int device;lie_status s=cuda_error(cudaGetDevice(&device),e);if(s!=LIE_OK)return s;
     if(device!=w->device)return fail(e,LIE_WRONG_OWNER,"CUDA weights belong to another device");
     if(w->state.failed && !allow_failed)return fail(e,LIE_BACKEND_FAILED,"CUDA weight store is poisoned");
+    return LIE_OK;
+}
+static lie_status direct_allocate(void *context,size_t bytes,uint32_t pinned,void **out,lie_error *e) {
+    (void)context;
+    if(pinned)return cuda_error(cudaMallocHost(out,bytes),e);
+    *out=malloc(bytes);return *out?LIE_OK:fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate original buffered weight source");
+}
+static lie_status direct_release(void *context,void *p,uint32_t pinned,lie_error *e) {
+    (void)context;if(pinned)return cuda_error(cudaFreeHost(p),e);free(p);return LIE_OK;
+}
+static lie_status direct_copy(void *context,void *device,const void *host,size_t bytes,uint32_t blocking,uint32_t slot,lie_error *e) {
+    lie_cuda_qwen_weights *w=context;
+    if(!blocking) {if(slot>=2)return fail(e,LIE_INVALID,"Invalid original weight upload slot");w->read_recorded[slot]=0;}
+    lie_status s=cuda_error(cudaMemcpyAsync(device,host,bytes,cudaMemcpyHostToDevice,w->stream),e);if(s!=LIE_OK)return s;
+    return blocking?cuda_error(cudaStreamSynchronize(w->stream),e):LIE_OK;
+}
+static lie_status direct_record(void *context,uint32_t slot,lie_error *e) {
+    lie_cuda_qwen_weights *w=context;if(slot>=2)return fail(e,LIE_INVALID,"Invalid original weight copy event slot");
+    lie_status s;
+    /* Original Reader creates a new event for each copy. Prior slot work was
+     * already waited before reuse; failed replacement retains the old event. */
+    if(w->read_events[slot]) {
+        s=cuda_error(cudaEventDestroy(w->read_events[slot]),e);if(s!=LIE_OK)return s;w->read_events[slot]=NULL;
+    }
+    s=cuda_error(cudaEventCreateWithFlags(&w->read_events[slot],cudaEventDisableTiming),e);if(s!=LIE_OK)return s;
+    s=cuda_error(cudaEventRecord(w->read_events[slot],w->stream),e);if(s==LIE_OK)w->read_recorded[slot]=1;return s;
+}
+static lie_status direct_wait(void *context,uint32_t slot,lie_error *e) {
+    lie_cuda_qwen_weights *w=context;if(slot>=2)return fail(e,LIE_INVALID,"Invalid original weight wait slot");
+    return cuda_error(w->read_recorded[slot]?cudaEventSynchronize(w->read_events[slot]):cudaStreamSynchronize(w->stream),e);
+}
+static lie_status direct_drain(void *context,lie_error *e) {return cuda_error(cudaStreamSynchronize(((lie_cuda_qwen_weights*)context)->stream),e);}
+static lie_status direct_close(lie_cuda_qwen_weights *w,lie_error *e) {
+    lie_status s=lie_direct_reader_close(&w->reader,e);if(s!=LIE_OK)return s;
+    for(unsigned i=0;i<2;++i)if(w->read_events[i]) {
+        s=cuda_error(cudaEventDestroy(w->read_events[i]),e);if(s!=LIE_OK)return s;
+        w->read_events[i]=NULL;w->read_recorded[i]=0;
+    }
     return LIE_OK;
 }
 static lie_status reserve(lie_cuda_qwen_weights *w,size_t n,lie_cuda_span *out,lie_error *e) {
@@ -80,6 +119,19 @@ static lie_status matrix(lie_cuda_qwen_weights *w,unsigned kind,const void *bind
     else s=lie_qwen_io_weights_read(binding,which,0,raw.rows,w->staging,raw.bytes,e);
     if(s!=LIE_OK)return s;
     return pack_upload(w,raw,packed,(unsigned)fragment,out,e);
+}
+static lie_status direct_embedding(lie_cuda_qwen_weights *w,const lie_qwen_io_weights *binding,lie_affine4_layout raw,lie_error *e) {
+    lie_weight_source sources[3];lie_status s=lie_affine4_sources(lie_qwen_io_weights_embedding(binding),sources,e);if(s!=LIE_OK)return s;
+    lie_cuda_span all;s=reserve(w,raw.bytes,&all,e);if(s!=LIE_OK)return s;
+    size_t offsets[]={0,raw.scales_offset,raw.biases_offset};
+    size_t bytes[]={raw.words_bytes,raw.biases_offset-raw.scales_offset,raw.bytes-raw.biases_offset};
+    for(unsigned i=0;i<3;++i) {
+        if(sources[i].bytes!=bytes[i])return fail(e,LIE_INVALID,"Direct embedding plane differs from raw matrix layout");
+        s=lie_direct_reader_device(w->reader,sources+i,(unsigned char*)all.data+offsets[i],bytes[i],e);if(s!=LIE_OK)return s;
+    }
+    for(unsigned i=0;i<3;++i) {s=lie_weight_source_check(sources+i,e);if(s!=LIE_OK)return s;}
+    w->global.embedding=(lie_cuda_qwen_matrix){raw,slice(all,0,bytes[0]),slice(all,offsets[1],bytes[1]),slice(all,offsets[2],bytes[2])};
+    return LIE_OK;
 }
 static lie_status hc(lie_cuda_qwen_weights *w,const lie_qwen_hc_weights *host,lie_cuda_qwen_hc_weights *out,lie_error *e) {
     lie_qwen_hc_weight_layout l;lie_status s=lie_qwen_hc_weights_layout(host,&l,e);if(s!=LIE_OK)return s;
@@ -273,7 +325,7 @@ lie_status lie_cuda_qwen_weights_load(lie_cuda_qwen_weights *w,uint32_t group,li
 static lie_status load_notice(const lie_cuda_qwen_weight_load_control *c,lie_cuda_qwen_weight_load_phase phase,uint32_t ordinal,lie_error *e) {
     return c && c->before?c->before(c->context,phase,ordinal,e):LIE_OK;
 }
-lie_status lie_cuda_qwen_weights_load_text(lie_cuda_qwen_weights *w,const lie_cuda_qwen_weight_load_control *input,lie_error *e) {
+static lie_status load_text(lie_cuda_qwen_weights *w,const lie_cuda_qwen_weight_load_control *input,uint32_t direct,uint64_t reader_budget,lie_error *e) {
     lie_status s=check(w,0,e);if(s!=LIE_OK)return s;
     if(w->loading || w->state.pins || w->state.loaded_groups || w->state.device_bytes || w->staging ||
        (input && ((uintptr_t)input%_Alignof(lie_cuda_qwen_weight_load_control) ||
@@ -289,14 +341,27 @@ lie_status lie_cuda_qwen_weights_load_text(lie_cuda_qwen_weights *w,const lie_cu
     if(info.packed_bytes>w->options.device_budget_bytes || temporary>w->options.device_budget_bytes-info.packed_bytes ||
        info.staging_bytes>w->options.staging_budget_bytes || info.payload_bytes>UINT64_MAX-w->state.source_bytes)
         return fail(e,LIE_RESOURCE_LIMIT,"Whole text weights exceed the complete loading envelope");
+    lie_cuda_qwen_weight_reader_sizes reader_plan;
+    if(direct) {
+        s=lie_cuda_qwen_weights_reader_plan(w->host,&reader_plan,e);if(s!=LIE_OK)return s;
+        if(reader_budget<reader_plan.total_bytes)return fail(e,LIE_RESOURCE_LIMIT,"Whole text loading excludes the original direct reader envelope");
+    }
     w->loading=1;lie_qwen_model_weight_group global_group;lie_qwen_io_weight_layout io;
 #define LOAD_TRY(x) do {s=(x);if(s!=LIE_OK)goto failed_text;} while(0)
+    if(direct) {
+        lie_direct_reader_backend b={1,sizeof(b),w,direct_allocate,direct_release,direct_copy,direct_record,direct_wait,direct_drain};
+        LOAD_TRY(lie_direct_reader_create(&b,reader_budget,&w->reader,e));
+    }
     LOAD_TRY(load_notice(&control,LIE_QW_LOAD_EMBEDDING,0,e));
-    LOAD_TRY(group_begin(w,0,&global_group,e));
+    if(direct) {
+        LOAD_TRY(lie_qwen_model_weights_group(w->host,0,&global_group,e));w->current=0;w->cursor=0;
+        LOAD_TRY(allocate(w,&w->groups[0],(size_t)global_group.packed_bytes,e));
+    } else LOAD_TRY(group_begin(w,0,&global_group,e));
     const lie_qwen_io_weights *binding=lie_qwen_model_weights_io(w->host);
     LOAD_TRY(lie_qwen_io_weights_layout(binding,&io,e));
-    LOAD_TRY(matrix(w,READ_IO,binding,0,io.embedding_raw,io.embedding_raw,0,&w->global.embedding,e));
-    size_t embedding_end=w->cursor;LOAD_TRY(staging_end(w,e));
+    if(direct)LOAD_TRY(direct_embedding(w,binding,io.embedding_raw,e));
+    else LOAD_TRY(matrix(w,READ_IO,binding,0,io.embedding_raw,io.embedding_raw,0,&w->global.embedding,e));
+    size_t embedding_end=w->cursor;if(!direct)LOAD_TRY(staging_end(w,e));
     uint32_t ordinal=0;
     for(uint32_t i=0;i<w->config->layers;++i) {
         LOAD_TRY(load_notice(&control,LIE_QW_LOAD_DECODER,i,e));LOAD_TRY(load_group(w,i+1,e));
@@ -317,9 +382,16 @@ lie_status lie_cuda_qwen_weights_load_text(lie_cuda_qwen_weights *w,const lie_cu
     if(w->cursor>mixer_at) {s=fail(e,LIE_INVALID,"Text head overlaps final mixer storage");goto failed_text;}
     w->cursor=global_end;LOAD_TRY(group_end(w,0,&global_group,e));
     if(w->mtp_group!=UINT32_MAX) {LOAD_TRY(load_notice(&control,LIE_QW_LOAD_MTP,0,e));LOAD_TRY(load_group(w,w->mtp_group,e));}
+    if(direct)LOAD_TRY(direct_close(w,e));
     w->loading=0;return LIE_OK;
 failed_text:w->loading=0;w->state.failed=1;w->state.ready=0;return s;
 #undef LOAD_TRY
+}
+lie_status lie_cuda_qwen_weights_load_text(lie_cuda_qwen_weights *w,const lie_cuda_qwen_weight_load_control *input,lie_error *e) {
+    return load_text(w,input,0,0,e);
+}
+lie_status lie_cuda_qwen_weights_load_text_direct(lie_cuda_qwen_weights *w,const lie_cuda_qwen_weight_load_control *input,uint64_t budget,lie_error *e) {
+    return load_text(w,input,1,budget,e);
 }
 lie_status lie_cuda_qwen_weights_unload(lie_cuda_qwen_weights *w,uint32_t group,lie_error *e) {
     lie_status s=check(w,0,e);if(s!=LIE_OK)return s;
@@ -384,6 +456,7 @@ lie_status lie_cuda_qwen_weights_close(lie_cuda_qwen_weights **out,lie_error *e)
     lie_cuda_qwen_weights *w=*out;lie_status s=check(w,1,e);if(s!=LIE_OK)return s;
     if(w->loading || w->state.pins)return fail(e,LIE_INVALID,"CUDA weights have active consumers or loading work");
     s=cuda_error(cudaStreamSynchronize(w->stream),e);if(s!=LIE_OK)goto failed;
+    s=direct_close(w,e);if(s!=LIE_OK)goto failed;
     free(w->staging);w->staging=NULL;w->staging_bytes=0;
     s=release(w,&w->temporary,e);if(s!=LIE_OK)goto failed;
     for(unsigned i=0;i<w->state.total_groups;++i) { s=release(w,&w->groups[i],e);if(s!=LIE_OK)goto failed;forget(w,i); }

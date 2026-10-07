@@ -208,6 +208,7 @@ struct bench_plan {
     lie_qwen_ple_pipeline_options pipeline;
     lie_qwen_ple_pipeline_sizes pipeline_sizes;
     lie_qwen_ple_startup_sizes table_startup;
+    lie_cuda_qwen_weight_reader_sizes weight_reader;
     lie_cuda_memory_options memory;uint64_t memory_metadata;
     uint64_t resident,accounted,draft_metadata;
     uint32_t draft_rows;
@@ -285,6 +286,7 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
         if(maximum_temporary>UINT64_MAX-p->resident)return LIE_RESOURCE_LIMIT;
         p->weights.device_budget_bytes=p->resident+maximum_temporary;
         r=lie_qwen_ple_pipeline_startup_plan(host,&p->table_startup,e);if(r!=LIE_OK)return r;
+        r=lie_cuda_qwen_weights_reader_plan(host,&p->weight_reader,e);if(r!=LIE_OK)return r;
     }
     size_t sampler;r=lie_sampler_plan(c->vocab,&o->sampling,&sampler,e);if(r!=LIE_OK)return r;
     /* Explicit 64 KiB/request allowance for controller and client metadata;
@@ -335,7 +337,7 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
     if(o->original_gdn && (!add(&p->accounted,p->pipeline_sizes.total_bytes) || !add(&p->accounted,lie_wake_storage())))return LIE_RESOURCE_LIMIT;
     if(!add(&p->accounted,p->weights.device_budget_bytes) || !add(&p->accounted,p->weights.staging_budget_bytes) ||
        !add(&p->accounted,p->draft_metadata) || !add(&p->accounted,io) || !add(&p->accounted,(uint64_t)p->io.workers*LIE_IO_WORKER_STACK_BYTES) || !add(&p->accounted,(uint64_t)(o->context-o->outputs)*4) ||
-       !add(&p->accounted,p->table_startup.total_bytes))return LIE_RESOURCE_LIMIT;
+       !add(&p->accounted,p->table_startup.total_bytes) || !add(&p->accounted,p->weight_reader.total_bytes))return LIE_RESOURCE_LIMIT;
     return LIE_OK;
 }
 struct bench_request {
@@ -618,6 +620,8 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     CHECK(memory?lie_cuda_qwen_weights_create_shared(host,&p.weights,memory,&weights,&error):lie_cuda_qwen_weights_create(host,&p.weights,&weights,&error),"weight creation");
     if(o->original_gdn==3) {
         struct weight_loading loading={load_start,o->timeout};
+        fprintf(out,"{\"event\":\"weight_reader_plan\",\"scope\":\"cold-embedding-original-reader\",\"piece_bytes\":%u,\"slots\":2,\"metadata_bytes\":%"PRIu64",\"pinned_bytes\":%"PRIu64",\"fallback_bytes\":%"PRIu64"}\n",
+            LIE_DIRECT_READ_PIECE,p.weight_reader.reader.metadata_bytes,p.weight_reader.reader.pinned_bytes,p.weight_reader.fallback_bytes);
         lie_cuda_qwen_weight_load_control control={1,sizeof(control),&loading,weight_loading_before};
         r=lie_cuda_qwen_weights_load_text_tables(weights,pipeline,&control,&error);
         if(r!=LIE_OK) {diagnostic("original text weight loading",r,&error);status=interrupted?130:r==LIE_CANCELLED?124:3;goto cleanup;}

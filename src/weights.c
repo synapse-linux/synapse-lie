@@ -1,5 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 /* Narrow Safetensors JSON grammar; no model or HTTP dependencies. */
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE 1
+#endif
 #include "lie/weights.h"
 #include <errno.h>
 #include <fcntl.h>
@@ -158,6 +161,32 @@ static bool same_file(int fd, const struct stat *identity) {
         s.st_ctim.tv_sec==identity->st_ctim.tv_sec && s.st_ctim.tv_nsec==identity->st_ctim.tv_nsec;
 }
 static bool unchanged(const lie_weight_file *f) { return same_file(f->fd,&f->identity); }
+lie_status lie_weight_source_check(const lie_weight_source *s,lie_error *e) {
+    if(!s || !s->file || s->offset>(uint64_t)s->file->identity.st_size || s->bytes>(uint64_t)s->file->identity.st_size-s->offset)
+        return fail(e,LIE_INVALID,"Invalid immutable checkpoint source extent");
+    return unchanged(s->file)?LIE_OK:fail(e,LIE_BACKEND_FAILED,"Checkpoint source file changed");
+}
+uint64_t lie_weight_source_file_bytes(const lie_weight_source *s) {return s && s->file?(uint64_t)s->file->identity.st_size:0;}
+lie_status lie_weight_source_tensor(const lie_weight_file *f,size_t i,uint64_t offset,size_t bytes,lie_weight_source *out,lie_error *e) {
+    if(!f || !out || i>=f->count || offset>f->tensors[i].info.bytes || bytes>f->tensors[i].info.bytes-offset)
+        return fail(e,LIE_INVALID,"Invalid checkpoint tensor source selection");
+    lie_weight_source s={f,f->data_offset+f->tensors[i].offset+offset,bytes};
+    lie_status r=lie_weight_source_check(&s,e);if(r==LIE_OK)*out=s;return r;
+}
+lie_status lie_weight_source_open_direct(const lie_weight_source *s,int *out,uint32_t *refused,lie_error *e) {
+    if(!out || !refused)return fail(e,LIE_INVALID,"Missing direct checkpoint descriptor destination");
+    lie_status r=lie_weight_source_check(s,e);if(r!=LIE_OK)return r;*refused=0;
+#ifdef O_DIRECT
+    char path[64];int n=snprintf(path,sizeof(path),"/proc/self/fd/%d",s->file->fd);
+    if(n<=0 || (size_t)n>=sizeof(path))return fail(e,LIE_INVALID,"Pinned checkpoint descriptor path overflows");
+    int fd=open(path,O_RDONLY|O_CLOEXEC|O_DIRECT);
+    if(fd<0) {if(errno==EINVAL) {*refused=1;return LIE_OK;}return fail(e,LIE_BACKEND_FAILED,"Cannot open pinned checkpoint with O_DIRECT");}
+    if(!same_file(fd,&s->file->identity)) {close(fd);return fail(e,LIE_BACKEND_FAILED,"Direct checkpoint identity changed");}
+    *out=fd;return LIE_OK;
+#else
+    *refused=1;return LIE_OK;
+#endif
+}
 struct lie_weight_mapping { const lie_weight_file *file;pthread_t owner;void *base;size_t bytes;uint64_t locked_views; };
 size_t lie_weight_mapping_storage(void) { return sizeof(lie_weight_mapping); }
 uint64_t lie_weight_mapping_extent(const lie_weight_file *f) { return f && f->identity.st_size>0?(uint64_t)f->identity.st_size:0; }
@@ -210,6 +239,14 @@ static bool read_all(int fd, uint64_t offset, void *dst, size_t bytes) {
         p+=n; bytes-=(size_t)n; offset+=(uint64_t)n;
     }
     return true;
+}
+lie_status lie_weight_source_read(const lie_weight_source *s,uint64_t offset,void *dst,size_t bytes,lie_error *e) {
+    lie_status r=lie_weight_source_check(s,e);if(r!=LIE_OK)return r;
+    if((!dst && bytes) || offset>s->bytes || bytes>s->bytes-offset)
+        return fail(e,LIE_INVALID,"Checkpoint buffered read exceeds its source extent");
+    if(!read_all(s->file->fd,s->offset+offset,dst,bytes) || !unchanged(s->file))
+        return fail(e,LIE_BACKEND_FAILED,"Buffered checkpoint read failed or its identity changed");
+    return LIE_OK;
 }
 lie_status lie_weight_mapping_span_check(const lie_weight_mapping *m,const void *p,size_t bytes,lie_error *e) {
     if(!m || !m->base || !p)return fail(e,LIE_INVALID,"Invalid mapped page range");

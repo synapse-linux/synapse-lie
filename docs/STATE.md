@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+## Original checkpoint-reader ownership
+
+Cold Reader slots retain pinned source blocks through actual per-slot copy
+event completion. Reuse waits the same slot only. A possibly submitted copy
+without a valid new event retains its block through concrete-stream drain;
+failed waits/releases preserve the owner for close retry. Whole-range pageable
+fallback is similarly retained after an uncertain blocking copy failure.
+
+Host reads have a creator-held reader borrow and checked allocation loans.
+Callbacks and loans survive failure until actual release; close refuses them
+before freeing any reader metadata. Checkpoint descriptors refer to the
+already-owned read-only inode, and source metadata outlives queued reads.
+Actual embedding uploads keep both slots through complete weight loading.
+No inference State or KV data is owned by this byte reader. Its failure cannot
+publish a partly loaded resident weight store. [Contract](CUDA-SERIAL-LOADING.md).
+
 ## Selected complete-table startup ownership
 
 Cold table I/O owns an exact future-queue ticket and temporary reader pool.

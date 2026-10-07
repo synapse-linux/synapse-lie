@@ -16,12 +16,14 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
-enum { ALLOC,COPY,DRAIN,FREE,DESTROY,EXPAND,CREATE,NCALLS };
+enum { ALLOC,COPY,DRAIN,FREE,DESTROY,EXPAND,CREATE,HOST_ALLOC,HOST_FREE,EVENT_CREATE,EVENT_RECORD,EVENT_WAIT,EVENT_FREE,NCALLS };
 static unsigned calls[NCALLS],failure[NCALLS],allocations,streams;static int device;
 static atomic_size_t reads;static size_t fail_read;
 typedef struct {int fd;off_t at;size_t bytes;} source_read;
 static source_read source_trace[4096];static unsigned source_count,trace_source;
-struct test_cuda_stream { struct { void *dst;const void *src;size_t bytes; } jobs[2];unsigned count; };
+struct test_cuda_stream { struct { void *dst;const void *src;size_t bytes; } jobs[8];unsigned count;uint64_t issued,completed; };
+struct test_cuda_event {cudaStream_t stream;uint64_t target;};
+static unsigned host_allocations,events;
 static unsigned max_pending,next_copy_after_expand;
 static cudaStream_t active;
 static int rejected(unsigned kind) { return ++calls[kind]==failure[kind]; }
@@ -37,26 +39,36 @@ cudaError_t cudaStreamCreateWithFlags(cudaStream_t *p,unsigned flags) {
     assert(flags==cudaStreamNonBlocking && !active);if(rejected(CREATE))return cudaErrorUnknown;
     *p=calloc(1,sizeof(**p));assert(*p);active=*p;++streams;return cudaSuccess;
 }
-cudaError_t cudaStreamSynchronize(cudaStream_t s) {
-    assert(s==active);if(rejected(DRAIN))return cudaErrorUnknown;
-    for(unsigned i=0;i<s->count;++i) { if(s->jobs[i].src)memcpy(s->jobs[i].dst,s->jobs[i].src,s->jobs[i].bytes);else memset(s->jobs[i].dst,0,s->jobs[i].bytes); }
-    s->count=0;return cudaSuccess;
+static void complete_to(cudaStream_t s,uint64_t target) {
+    assert(s==active && target<=s->issued);
+    while(s->completed<target) {
+        assert(s->count);if(s->jobs[0].src)memcpy(s->jobs[0].dst,s->jobs[0].src,s->jobs[0].bytes);else memset(s->jobs[0].dst,0,s->jobs[0].bytes);
+        --s->count;++s->completed;memmove(s->jobs,s->jobs+1,s->count*sizeof(s->jobs[0]));
+    }
 }
+cudaError_t cudaStreamSynchronize(cudaStream_t s) {assert(s==active);if(rejected(DRAIN))return cudaErrorUnknown;complete_to(s,s->issued);return cudaSuccess;}
 cudaError_t cudaStreamDestroy(cudaStream_t s) { assert(s==active && !s->count);if(rejected(DESTROY))return cudaErrorUnknown;free(s);active=NULL;--streams;return cudaSuccess; }
 cudaError_t cudaMalloc(void **p,size_t n) { if(rejected(ALLOC))return cudaErrorUnknown;*p=malloc(n);assert(*p);++allocations;return cudaSuccess; }
 cudaError_t cudaFree(void *p) { assert(p && active && !active->count);if(rejected(FREE))return cudaErrorUnknown;free(p);--allocations;return cudaSuccess; }
 cudaError_t cudaMemcpyAsync(void *d,const void *s,size_t n,int kind,cudaStream_t stream) {
-    assert(stream==active && stream->count<2 && kind==cudaMemcpyHostToDevice);if(rejected(COPY))return cudaErrorUnknown;
+    assert(stream==active && stream->count<8 && kind==cudaMemcpyHostToDevice);if(rejected(COPY))return cudaErrorUnknown;
     unsigned at=stream->count++;stream->jobs[at].dst=d;stream->jobs[at].src=s;stream->jobs[at].bytes=n;
     if(stream->count>max_pending)max_pending=stream->count;
+    ++stream->issued;
     return cudaSuccess;
 }
+cudaError_t cudaMallocHost(void **p,size_t n) {if(rejected(HOST_ALLOC))return cudaErrorUnknown;*p=malloc(n);assert(*p);++host_allocations;return cudaSuccess;}
+cudaError_t cudaFreeHost(void *p) {assert(p && active && !active->count);if(rejected(HOST_FREE))return cudaErrorUnknown;free(p);--host_allocations;return cudaSuccess;}
+cudaError_t cudaEventCreateWithFlags(cudaEvent_t *out,unsigned flags) {assert(flags==cudaEventDisableTiming);if(rejected(EVENT_CREATE))return cudaErrorUnknown;*out=calloc(1,sizeof(**out));assert(*out);++events;return cudaSuccess;}
+cudaError_t cudaEventRecord(cudaEvent_t event,cudaStream_t stream) {assert(stream==active);if(rejected(EVENT_RECORD))return cudaErrorUnknown;event->stream=stream;event->target=stream->issued;return cudaSuccess;}
+cudaError_t cudaEventSynchronize(cudaEvent_t event) {assert(event && event->stream==active);if(rejected(EVENT_WAIT))return cudaErrorUnknown;complete_to(event->stream,event->target);return cudaSuccess;}
+cudaError_t cudaEventDestroy(cudaEvent_t event) {assert(event);if(rejected(EVENT_FREE))return cudaErrorUnknown;free(event);--events;return cudaSuccess;}
 lie_status lie_cuda_affine4_expand_enqueue(const lie_cuda_affine4_expand_args *a,lie_error *e) {
     (void)e;assert(a->stream==active && active->count<2);if(rejected(EXPAND))return LIE_BACKEND_FAILED;
     unsigned at=active->count++;active->jobs[at].dst=a->output.data;active->jobs[at].bytes=a->output.bytes;active->jobs[at].src=NULL;
-    next_copy_after_expand=calls[COPY]+1;if(active->count>max_pending)max_pending=active->count;return LIE_OK;
+    ++active->issued;next_copy_after_expand=calls[COPY]+1;if(active->count>max_pending)max_pending=active->count;return LIE_OK;
 }
-static void reset(void) { assert(!allocations && !streams && !active);memset(calls,0,sizeof(calls));memset(failure,0,sizeof(failure));fail_read=0;device=0;max_pending=0;next_copy_after_expand=0; }
+static void reset(void) { assert(!allocations && !streams && !active && !host_allocations && !events);memset(calls,0,sizeof(calls));memset(failure,0,sizeof(failure));fail_read=0;device=0;max_pending=0;next_copy_after_expand=0; }
 static lie_error error;
 static const lie_cuda_qwen_weight_options budgets={128u*1024u*1024u,32u*1024u*1024u};
 static lie_cuda_qwen_weights *create(lie_qwen_model_weights *host) {
@@ -214,6 +226,35 @@ static void cold_loading(lie_qwen_model_weights *host) {
     }
     puts("Actual original-order weight body selects full-table startup at PLE and drains loading failure: PASS (HOST ONLY)");
 }
+static void direct_loading(lie_qwen_model_weights *host) {
+    lie_cuda_qwen_weight_reader_sizes plan;assert(lie_cuda_qwen_weights_reader_plan(host,&plan,&error)==LIE_OK);
+    assert(plan.reader.pinned_bytes==2ull*LIE_DIRECT_READ_SLOT_BYTES && plan.total_bytes==plan.reader.total_bytes+plan.fallback_bytes);
+    reset();lie_cuda_qwen_weights *w=create(host);size_t before=reads;
+    assert(lie_cuda_qwen_weights_load_text_direct(w,NULL,plan.total_bytes-1,&error)==LIE_RESOURCE_LIMIT);
+    assert(reads==before && !allocations && !host_allocations && !events);
+    assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK);reset();
+    saved_weights saved={0};w=create(host);assert(lie_cuda_qwen_weights_load_text(w,NULL,&error)==LIE_OK);
+    saved_collect(&saved,w,lie_qwen_model_weights_config(host));assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK);reset();
+    w=create(host);assert(lie_cuda_qwen_weights_load_text_direct(w,NULL,plan.total_bytes,&error)==LIE_OK);
+    /* Three raw planes alternate the original two slots; the third waits the
+     * first copy, leaving the second in flight. No per-plane stream drain. */
+    assert(calls[HOST_ALLOC]==2 && calls[HOST_FREE]==2 && calls[EVENT_CREATE]==3 && calls[EVENT_RECORD]==3);
+    assert(calls[EVENT_WAIT]==3 && calls[EVENT_FREE]==3 && max_pending>=3 && !host_allocations && !events);
+    saved.compare=1;saved_collect(&saved,w,lie_qwen_model_weights_config(host));
+    assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK);reset();
+    const unsigned kinds[]={HOST_ALLOC,EVENT_CREATE,EVENT_RECORD,EVENT_WAIT,EVENT_FREE,COPY};
+    for(unsigned k=0;k<sizeof(kinds)/sizeof(*kinds);++k) {
+        w=create(host);failure[kinds[k]]=1;
+        assert(lie_cuda_qwen_weights_load_text_direct(w,NULL,plan.total_bytes,&error)==LIE_BACKEND_FAILED);
+        memset(failure,0,sizeof(failure));failure[DRAIN]=calls[DRAIN]+1;
+        unsigned held=host_allocations;assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_BACKEND_FAILED && w && host_allocations==held);
+        memset(failure,0,sizeof(failure));assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK);reset();
+    }
+    w=create(host);failure[HOST_FREE]=1;assert(lie_cuda_qwen_weights_load_text_direct(w,NULL,plan.total_bytes,&error)==LIE_BACKEND_FAILED && host_allocations);
+    memset(failure,0,sizeof(failure));assert(lie_cuda_qwen_weights_close(&w,&error)==LIE_OK);reset();
+    for(uint32_t i=0;i<saved.count;++i)free(saved.spans[i].data);
+    puts("Actual raw embedding selects original two pinned slots/events and byte-identical resident weights: PASS (HOST ONLY)");
+}
 static void *wrong_thread(void *arg) {
     lie_cuda_qwen_weights *w=arg;lie_cuda_qwen_weight_state state;
     assert(lie_cuda_qwen_weights_snapshot(w,&state,NULL)==LIE_WRONG_OWNER);
@@ -333,6 +374,7 @@ static void mtp_weights(void) {
     assert(lie_cuda_memory_snapshot(memory,&status,&error)==LIE_OK && !status.pins && !status.pool.allocated_bytes);
     assert(lie_cuda_memory_close(&memory,&error)==LIE_OK);reset();
     original_text_loading(host);
+    direct_loading(host);
     lie_qwen_model_weights_close(&host);lie_weight_index_close(&idx);qwen_model_fixture_close(&f);
     puts("Complete MTP/default-draft loader: private/shared queue, exact bytes/ID map, norms, pins, reload and eleven failure/retirement controls PASS (HOST STUB ONLY)");
 }

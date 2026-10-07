@@ -37,6 +37,16 @@ const lie_weight_info *lie_weight_at(const lie_weight_file *, size_t);
 size_t lie_weight_find(const lie_weight_file *, const char *);
 lie_status lie_weight_read(const lie_weight_file *, size_t index, uint64_t offset,
                            void *out, size_t bytes, lie_error *);
+/* Immutable physical source extent for original checkpoint I/O. Metadata
+ * only; source/file/index outlive reads. Direct descriptors are independent
+ * read-only opens of the pinned inode, never a reopening of the current path.
+ * Only EINVAL refuses O_DIRECT; every other error is an actual failure. */
+typedef struct {const lie_weight_file *file;uint64_t offset,bytes;} lie_weight_source;
+lie_status lie_weight_source_tensor(const lie_weight_file *,size_t,uint64_t offset,size_t bytes,lie_weight_source *,lie_error *);
+lie_status lie_weight_source_check(const lie_weight_source *,lie_error *);
+uint64_t lie_weight_source_file_bytes(const lie_weight_source *);
+lie_status lie_weight_source_open_direct(const lie_weight_source *,int *fd,uint32_t *refused,lie_error *);
+lie_status lie_weight_source_read(const lie_weight_source *,uint64_t offset,void *,size_t,lie_error *);
 /* Read-only whole-file mapping of the existing owned FD. Maps address space,
  * never eagerly reads/locks/prefetches payload. RANDOM advice is best effort.
  * File metadata and FD remain borrowed until checked creator-owned close.
@@ -84,6 +94,9 @@ uint32_t lie_affine4_columns(const lie_affine4 *);
 /* Original mapped-file gather requires all three components in one file.
  * NULL means split components; legacy sparse pread remains separately named. */
 const lie_weight_file *lie_affine4_shared_file(const lie_affine4 *);
+/* Entire selected matrix plane extents, in original words/scales/biases
+ * order. No payload read or allocation; supports rank-3 expert plane views. */
+lie_status lie_affine4_sources(const lie_affine4 *,lie_weight_source out[3],lie_error *);
 lie_status lie_affine4_mapped_rows(const lie_affine4 *,const lie_weight_mapping *,uint32_t group,lie_row_source *,lie_error *);
 typedef struct {
     uint32_t rows, columns, padded_rows;

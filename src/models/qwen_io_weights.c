@@ -4,6 +4,7 @@
 #include <stdlib.h>
 struct lie_qwen_io_weights { lie_affine4 *matrix[2];lie_qwen_io_weight_layout layout; };
 const lie_affine4 *lie_qwen_io_weights_head(const lie_qwen_io_weights *w) { return w?w->matrix[1]:NULL; }
+const lie_affine4 *lie_qwen_io_weights_embedding(const lie_qwen_io_weights *w) { return w?w->matrix[0]:NULL; }
 static lie_status fail(lie_error *e,lie_status s,const char *m) { if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s; }
 void lie_qwen_io_weights_close(lie_qwen_io_weights **p) {
     if(p && *p) { lie_affine4_close(&(*p)->matrix[0]);lie_affine4_close(&(*p)->matrix[1]);free(*p);*p=NULL; }

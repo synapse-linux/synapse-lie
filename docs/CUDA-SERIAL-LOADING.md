@@ -6,6 +6,13 @@ The frozen original `qwen4_exp/cuda/engine.py`, `weights.py` and
 17c73e189f5e6a5304cda7ea37f086f9c49b4788, recipe
 4c0dea8ebe93a1d445d6a716b5a38995ff6e9362. This scope is text MLX world1.
 
+The Reader algorithm reference is frozen `src/tensorfold/cuda/direct_read.py`.
+Its original distribution is Apache-2.0 with retained MIT and third-party
+notices; `third_party/tensorfold-v061-path/{LICENSE,NOTICE,LICENSES}` and its
+815-file manifest remain authoritative and unchanged. New C17 ABI, ownership,
+resource admission and error handling are first-party MIT. No vendor or
+numerical source is changed by this checkpoint.
+
 ## Required original order
 
 Depth determines whether MTP weights and draft-vocabulary selection are loaded,
@@ -43,6 +50,48 @@ If no background reads were submitted, startup prefetches at this point before
 locking. Graph warm, synthetic prompt warm/reset and prefix cache follow.
 
 ## Shared C core and actual acceptance
+
+The original generic Reader byte flow is now C17 in `src/direct_reader.c`, with
+an isolated CUDA allocation/copy/event backend in the resident weight owner.
+Device reads use exactly two lazy `64 MiB+3*4096` pinned allocations and aligned
+64 MiB logical pieces. Reuse waits only the previous event of that slot; each
+successful CUDA copy creates/records a new event as in the original. Uncertain
+copy/record failures retain the source through checked concrete-stream drain.
+Only EINVAL from O_DIRECT open/read selects sticky buffered fallback; Linux
+fallback allocates the entire logical range pageable and its copy is blocking.
+No per-piece stream fence is added on the direct path.
+
+Host reads preserve aligned expanded spans, optional pinning, unpinned
+eight-byte alignment clones and pageable fallback. Creator-held borrows and
+checked allocation loans retain the reader across foreign I/O callbacks.
+Close refuses outstanding users; failed releases/drains retain concrete
+allocations for retry. Independent read-only descriptors reopen the already-
+owned inode through `/proc/self/fd`, rather than a replaceable checkpoint path.
+Immutable extent/stat checks add the existing LIE source-lifetime guarantee.
+
+`load_text_direct` selects that algorithm for the actual embedding's three raw
+planes. The shared `load_text_tables` facade and serial benchmark now select
+this entry. Embedding avoids the old full CPU matrix staging and immediate
+stream drain; its original two slots persist through complete weight loading
+and retire before successful return. Resident bytes remain identical to the
+legacy loader. The metadata-only reader plan includes both complete slots and
+the largest complete embedding-plane fallback before source access; the client
+adds it to its admitted envelope and reports `weight_reader_plan`. This remains
+a conservative C capacity envelope, not the original capacity estimator.
+
+Focused HOST controls exercise actual O_DIRECT on a sparse synthetic extent
+larger than two pieces, including EOF padding, EINTR, EINVAL before/after a
+submitted copy, sticky fallback, ordinary read errors and failed copy/event/
+release retirement. The real C resident-loading body runs against deferred
+CUDA endpoints, comparing all published bytes against legacy loading, with
+three plane copies/two slots and event/allocator failure retention. These are
+byte-flow/lifetime controls, not original-weight GPU performance acceptance.
+Actual command/source/failure scope is retained in `evidence/direct-reader-dev-r1`.
+
+Other component loading remains bounded CPU byte preparation/upload. Original
+weight ReadAhead grouping/side-stream GPU cuts, current/next layer queue/drop,
+two-layer GPU event ring, GPU packing and fine component/RoPE preparation order
+remain before complete cold-algorithm acceptance.
 
 The actual serial bench now creates its notified sparse pipeline before weight
 loading and enables complete-table startup. `lie_cuda_qwen_weights_load_text_tables`

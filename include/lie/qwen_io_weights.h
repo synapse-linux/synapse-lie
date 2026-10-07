@@ -20,6 +20,8 @@ lie_status lie_qwen_io_weights_read(const lie_qwen_io_weights *,unsigned head,ui
 /* Immutable metadata loan for exact sparse draft-head selection. No payload
  * read or new owner; valid until IO close, never close this loan individually. */
 const lie_affine4 *lie_qwen_io_weights_head(const lie_qwen_io_weights *);
+/* Same immutable loan for original direct embedding upload; no payload read. */
+const lie_affine4 *lie_qwen_io_weights_embedding(const lie_qwen_io_weights *);
 #ifdef __cplusplus
 }
 #endif

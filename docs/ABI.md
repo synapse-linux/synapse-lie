@@ -1,6 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+## Selected original checkpoint reader
+
+`direct_reader.h` adds an opaque C17 host/device byte reader with an explicit
+ABI1 allocation/copy/event backend. Planning includes metadata and exactly two
+full pinned pieces; device admission also reserves a complete pageable fallback.
+The backend sees the copy's slot before submission, so a failed copy or event
+record can invalidate its old event and require checked stream retirement.
+Blocking fallback uses `slot=UINT32_MAX` and retires before successful return.
+
+Pin/unpin belongs to the creator; a borrow permits foreign host reads and
+checked host allocation loans. Loans/callbacks prevent reader close. A failed
+host read can return a nonnull allocation handle if cleanup release also failed;
+that handle must be retired before the reader. Source/file parents remain
+borrowed until all reads retire. No model, thread pool or HTTP types cross this
+ABI. Existing executor/weight option/state layouts are unchanged.
+
+`weights.h` adds immutable physical source extents and exact affine-plane
+projection; these metadata operations read no tensor payload. CUDA weight
+reader planning and `load_text_direct` are additive. The shared table loader
+and serial client select direct embedding upload; remaining original weight
+ReadAhead/GPU packing/overlap is not implied. [Scope](CUDA-SERIAL-LOADING.md).
+
 ## Selected shared cold-table lifecycle
 
 `table_pages_io.h` adds an opaque creator-owned operation with metadata-only

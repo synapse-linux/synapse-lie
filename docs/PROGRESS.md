@@ -1,6 +1,34 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original Reader byte flow selects actual embedding — 2026-10-08
+
+Shared C17 `lie_direct_reader` preserves host/device O_DIRECT alignment,
+64 MiB pieces, exactly two lazy pinned slots, alternating previous-event waits,
+new CUDA copy events and EINVAL-only sticky pageable fallback. Borrowed host
+reads/loans and uncertain device work survive failed checked retirement.
+Independent descriptor opens preserve already-owned checkpoint inode identity.
+
+Actual `load_text_tables`/serial client now select `load_text_direct` for the
+embedding's words/scales/biases. This eliminates the old full CPU embedding
+staging and per-plane/global immediate drain. Its slots persist through cold
+loading; shared metadata planning admits/reports slots and complete fallback.
+Six focused strict Clang HOST tests pass, with actual synthetic O_DIRECT and
+the real weight body/deferred CUDA copies, exact published-byte comparison,
+slot/event sequence and copy/record/read/release/close fault retention.
+The same six controls pass once in Debug ASan/UBSan with leak detection and
+halt-on-error unchanged. The two existing build caches are reused after the
+owner-authorized generated-file cleanup; no additional build tree is created.
+No remote, installed CUDA SDK, original model or performance test follows.
+
+Complete weight ReadAhead/current-next layer grouping, side-stream GPU cuts,
+two-layer events, GPU packing, fine component/RoPE order, original capacity
+estimate and equivalent physical partial-lock mapping remain. Whole-current-
+model State/logit/token/grammar/probability/fault parity and repeated matched
+long-context performance remain required. The owner-requested checklist is in
+[ALGORITHM-PARITY.md](ALGORITHM-PARITY.md#conversion-checklist-2026-10-08).
+Actual sources/commands/exits: `evidence/direct-reader-dev-r1`.
+
 ## Shared original whole-table startup selected — 2026-10-07
 
 `lie_table_pages_io` owns temporary complete-table reads through the existing

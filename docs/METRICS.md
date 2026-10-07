@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+## Original checkpoint-reader accounting
+
+Serial `weight_reader_plan` reports a metadata/admission bound: 64 MiB logical
+pieces, two pinned slots, reader metadata and the largest complete embedding-
+plane pageable fallback. The client includes the complete bound in accounted
+bytes before payload reads. The legacy peak-staging field continues to describe
+its existing CPU preparation buffer, not these separately reported pinned slots.
+Plan bytes are not actual RSS, CUDA context/event overhead or throughput.
+
+The generic reader snapshot separates direct/failed mode, turn, uncertain
+pending slots, creator borrows, active host calls and allocation loans. Read
+counters count successful logical returns and source bytes; direct/buffered
+piece counts include completed pieces in a later failed attempt. EINVAL
+refusals count observed transitions/refusals, not ordinary I/O errors. Reader
+source bytes and the resident owner's complete catalogue-load source bytes
+have different scopes and must not be added as unique physical traffic.
+Submission/event recording does not establish GPU completion or performance.
+
 ## Selected complete-table startup accounting
 
 The cold plan separately counts range metadata, temporary reader metadata,

@@ -100,6 +100,11 @@ lie_status lie_cuda_qwen_weights_load_text(lie_cuda_qwen_weights *w,const lie_cu
     return LIE_OK;
 }
 lie_status lie_cuda_qwen_weights_snapshot(lie_cuda_qwen_weights *w,lie_cuda_qwen_weight_state *out,lie_error *e) { (void)e;*out=(lie_cuda_qwen_weight_state){.ready=1,.pins=w->pins};return LIE_OK; }
+/* Phase/link control only; does not emulate original reader allocations/I/O. */
+lie_status lie_cuda_qwen_weights_load_text_direct(lie_cuda_qwen_weights *w,const lie_cuda_qwen_weight_load_control *c,uint64_t budget,lie_error *e) {
+    lie_cuda_qwen_weight_reader_sizes p;lie_status r=lie_cuda_qwen_weights_reader_plan(w->host,&p,e);if(r!=LIE_OK)return r;
+    return budget<p.total_bytes?LIE_RESOURCE_LIMIT:lie_cuda_qwen_weights_load_text(w,c,e);
+}
 const lie_qwen_model_weights *lie_cuda_qwen_weights_catalogue(const lie_cuda_qwen_weights *w) { return w->host; }
 lie_status lie_cuda_qwen_weights_pin(lie_cuda_qwen_weights *w,lie_error *e) { (void)e;if(reject(PIN))return LIE_BACKEND_FAILED;++w->pins;return LIE_OK; }
 lie_status lie_cuda_qwen_weights_unpin(lie_cuda_qwen_weights *w,lie_error *e) { (void)e;if(reject(UNPIN))return LIE_BACKEND_FAILED;assert(w->pins);--w->pins;return LIE_OK; }

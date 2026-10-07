@@ -1,11 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The actual serial loader now selects the original C17 O_DIRECT Reader for raw
+embedding upload: 64 MiB pieces, two pinned slots, alternating event reuse and
+EINVAL-only buffered fallback. Shared HOST/device byte-flow and retirement
+controls pass, also with Debug ASan/UBSan. Complete weight ReadAhead/GPU
+packing/overlap and whole-model
+performance acceptance remain. [Conversion checklist](docs/ALGORITHM-PARITY.md#conversion-checklist-2026-10-08),
+[loading contract](docs/CUDA-SERIAL-LOADING.md).
+
 The serial client now selects shared C17 whole-table PLE startup during weight
 loading. Temporary page buffers/readers retire before complete State; the
 shared engine applies conditional best-effort page locks before graph warm.
-Six focused HOST controls pass, also with Debug ASan/UBSan. Original weight
-O_DIRECT/read-ahead/GPU overlap, installed SDK/model and matched performance
+Six focused HOST controls pass, also with Debug ASan/UBSan. Complete weight
+read-ahead/GPU overlap, installed SDK/model and matched performance
 acceptance remain. [Current loading scope](docs/CUDA-SERIAL-LOADING.md).
 
 Earlier source checkpoints below retain their historical scope.

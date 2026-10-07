@@ -1,13 +1,68 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Conversion checklist, 2026-10-08
+
+Checked entries mean C17 implementation selected by the actual client and
+qualified by focused HOST controls. They do not establish current installed
+CUDA SDK, original-weight numerical identity or matched performance. Numerical
+CUDA/C++ ports remain isolated from C17 control; full CUDA removal is not claimed.
+
+- [x] Shared engine/resource/State ownership and reactive scheduling, independent
+  of HTTP and reusable by the benchmark and additional clients.
+- [x] Original dedicated serial State, GDN chain/replay, main forward and
+  accepted-prefix commit, with independent lazy AR twin and shared scratch.
+- [x] Serial graph keys/buckets, capture/replay ownership and original warm/reset
+  control; concrete Torch SDK capture/barrier equivalence remains below.
+- [x] Original chunked prefill, kept State/Cut/snapshot/restore and four-prefix
+  cache lookup/invalidation/marker control.
+- [x] First-token sampling and complete AR/MTP outer loop, absorb/rewind/chained
+  draft, accepted/returned/committed output order and final unused absorb timing.
+- [x] Original request/draft configuration, depth0 load omission and effective
+  loaded versus immutable checkpoint metadata.
+- [x] Outer text weight-loading order: embedding, decoder with attached PLE,
+  final mixer, head and optional MTP, with retained failed partial ownership.
+- [x] Whole-table PLE startup: original 16 MiB/eight-reader page reads, all
+  submitted work retired before State, conditional best-effort locks afterward.
+- [x] Original Reader host/device byte flow: 64 MiB O_DIRECT, 4096 alignment,
+  two pinned upload slots, alternating event reuse and EINVAL-only sticky
+  buffered fallback. Actual embedding words/scales/biases select this path;
+  other weight components still use bounded preparation.
+- [x] Serial client, raw original PP/TG reporting and CSV/plot export.
+- [ ] Complete original weight ReadAhead: eight workers, 128 MiB runs/1 MiB
+  gaps, current/next-layer queue, side-stream uploads, per-tensor GPU cuts,
+  take/drop and completed-work retirement.
+- [ ] Original GPU weight packing/stacking/tile preparation and two-layer
+  event ring throughout cold loading.
+- [ ] Exact fine-grained HC/GDN/MoE/PLE/MTP component loading/calibration order
+  and FP64-to-F32 RoPE preparation before MTP loading.
+- [ ] Original max(startup_peak,serving_peak) capacity estimator and equivalent
+  separate-array mapping/partial physical page-lock ownership.
+- [ ] Current installed tokenizer/template-marker, generated Triton LSE and
+  XGrammar artifact/version integration; source ports alone are insufficient.
+- [ ] Whole current serial/collective State/logit/token parity, nonzero-
+  temperature sampling, grammar/probability branches and pressure/fault cases
+  on the original model and CUDA SDK.
+- [ ] Matched repeated original/native cold/warm PP/TG performance, including
+  the required long physical prompts and actual fit/quality boundaries.
+
+Grammar, probability capture, sampling/reduction and copy-drafting source
+ports are present in the shared implementation and selected request path;
+their complete installed numerical/artifact acceptance stays unchecked above.
+Historical C1/C2 GPU matches qualify only their recorded source/input branches.
+Vision remains with its separate fork and requires separate integration.
+See [the current loading contract](CUDA-SERIAL-LOADING.md),
+[serial client acceptance](CUDA-SERIAL-BENCH.md) and
+[historical GPU observations](CUDA-QWEN-COLLECTIVE.md).
+
 ## Current selected C17 startup/request path
 
 The actual serial client now selects C17 startup/request/decode and complete-
 table cold reads during weight loading, followed by full read/reader retirement,
 State, conditional page locks, graphs and synthetic warm/reset. Focused HOST
-source/ownership and ASan/UBSan controls pass. Original O_DIRECT/staging/weight
-read-ahead/two-layer GPU overlap, fine component/RoPE order, exact original
+source/ownership and ASan/UBSan controls pass. Original O_DIRECT/two-slot staging
+now selects actual embedding; complete weight read-ahead/two-layer GPU overlap,
+fine component/RoPE order, exact original
 capacity estimator and component-map partial-lock semantics remain. No whole
 algorithmic, installed SDK/original model or matched performance acceptance
 follows from these controls. [Current loading scope](CUDA-SERIAL-LOADING.md).

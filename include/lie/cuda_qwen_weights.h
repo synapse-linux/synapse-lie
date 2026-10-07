@@ -4,6 +4,7 @@
 #include "lie/cuda_memory.h"
 #include "lie/qwen_model_weights.h"
 #include "lie/cuda_qmm.h"
+#include "lie/direct_reader.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -71,6 +72,16 @@ typedef struct {
  * group reader/packing/upload path; original O_DIRECT/read-ahead and two-layer
  * GPU overlap are separate remaining work, not implied by loading order. */
 lie_status lie_cuda_qwen_weights_load_text(lie_cuda_qwen_weights *,const lie_cuda_qwen_weight_load_control *,lie_error *);
+typedef struct {lie_direct_reader_sizes reader;uint64_t fallback_bytes,total_bytes;} lie_cuda_qwen_weight_reader_sizes;
+/* Metadata-only plan: two original pinned slots plus the largest complete
+ * embedding-plane fallback. It is additional to the legacy weight/staging
+ * plan; CUDA context/event/allocator overhead is separate. */
+lie_status lie_cuda_qwen_weights_reader_plan(const lie_qwen_model_weights *,lie_cuda_qwen_weight_reader_sizes *,lie_error *);
+/* Actual original Reader upload for embedding's words/scales/biases. Remaining
+ * components still select bounded preparation; complete weight read-ahead,
+ * GPU packing and two-layer overlap are not implied. Requires reader_budget
+ * at least the full metadata-only plan, before allocation or source reads. */
+lie_status lie_cuda_qwen_weights_load_text_direct(lie_cuda_qwen_weights *,const lie_cuda_qwen_weight_load_control *,uint64_t reader_budget,lie_error *);
 typedef struct lie_qwen_ple_pipeline lie_qwen_ple_pipeline;
 /* Shared cold loader facade. Starts complete-table page reads at each PLE
  * point and seals startup on success/failure. Caller then waits/polls the

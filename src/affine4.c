@@ -63,6 +63,16 @@ void lie_affine4_close(lie_affine4 **a) { if (a) { free(*a); *a=NULL; } }
 uint32_t lie_affine4_rows(const lie_affine4 *a) { return a?a->rows:0; }
 uint32_t lie_affine4_columns(const lie_affine4 *a) { return a?a->columns:0; }
 const lie_weight_file *lie_affine4_shared_file(const lie_affine4 *a) { return a && a->files[0]==a->files[1] && a->files[0]==a->files[2]?a->files[0]:NULL; }
+lie_status lie_affine4_sources(const lie_affine4 *a,lie_weight_source out[3],lie_error *e) {
+    if(!a || !out)return fail(e,LIE_INVALID,"Missing affine checkpoint source destination");
+    lie_weight_source s[3];
+    for(unsigned i=0;i<3;++i) {
+        uint64_t row_bytes=a->columns/(i?16u:2u),bytes=(uint64_t)a->rows*row_bytes;
+        if(bytes>SIZE_MAX || a->first_row>UINT64_MAX/row_bytes)return fail(e,LIE_RESOURCE_LIMIT,"Affine checkpoint plane extent overflows");
+        lie_status r=lie_weight_source_tensor(a->files[i],a->indices[i],a->first_row*row_bytes,(size_t)bytes,s+i,e);if(r!=LIE_OK)return r;
+    }
+    memcpy(out,s,sizeof(s));return LIE_OK;
+}
 lie_status lie_affine4_mapped_rows(const lie_affine4 *a,const lie_weight_mapping *m,uint32_t group,lie_row_source *out,lie_error *e) {
     const lie_weight_file *f=lie_affine4_shared_file(a);
     if(!f || !m || !out || lie_weight_mapping_file(m)!=f)return fail(e,LIE_INVALID,"Affine4 components do not share this mapped file");
