@@ -11,7 +11,7 @@ extern "C" lie_status lie_glm53_gpu_qwen_matvecs(lie_glm53_gpu *g,
         return fail(e,LIE_INVALID,"Invalid Qwen GLM projection buffers");
     for(uint32_t i=0;i<count;++i) {
         const auto &d=p[i];
-        if(d.type!=8 && d.type!=10 && d.type!=16)
+        if(d.type!=8 && d.type!=10 && d.type!=12 && d.type!=16)
             return fail(e,LIE_UNSUPPORTED,"Unsupported Qwen GLM projection format");
         if(!d.rows || d.rows>154880 || !d.banks || d.banks>288 || d.bank>=d.banks ||
            (d.rows_per_wave!=1 && d.rows_per_wave!=4))

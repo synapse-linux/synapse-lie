@@ -48,6 +48,7 @@ extern "C" int lie_glm53_qwen_project_launch(void *stream,const void *weights,
     switch(type) {
     case 8:project<glm53_qwen::GGML_TYPE_Q8_0>(static_cast<hipStream_t>(stream),weights,packed,ids,out,columns,rows,row_group);break;
     case 10:project<glm53_qwen::GGML_TYPE_Q2_K>(static_cast<hipStream_t>(stream),weights,packed,ids,out,columns,rows,row_group);break;
+    case 12:project<glm53_qwen::GGML_TYPE_Q4_K>(static_cast<hipStream_t>(stream),weights,packed,ids,out,columns,rows,row_group);break;
     case 16:project<glm53_qwen::GGML_TYPE_IQ2_XXS>(static_cast<hipStream_t>(stream),weights,packed,ids,out,columns,rows,row_group);break;
     default:return static_cast<int>(hipErrorInvalidValue);
     }

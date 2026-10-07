@@ -18,6 +18,7 @@ static struct lie_glm53_tokenizer tokenizer;
 static struct lie_gguf_catalog catalog;
 static const lie_glm53_info info={.vocab=8,.all_weights_bytes=123456};
 static unsigned checks,steps,opens,closes,live_sessions,tokenizer_calls;
+static unsigned prefill_steps,decode_steps;
 static int failure,stop_next,cancel_on_step;
 static void *library_stack;
 static lie_sequence *shared;
@@ -64,8 +65,10 @@ lie_status lie_glm53_session_open(const lie_glm53_model *m,uint32_t context,lie_
 lie_status lie_glm53_session_close(lie_glm53_session **s,lie_error *e){
     (void)e;if(!s || !*s)return LIE_OK;free(*s);*s=NULL;++closes;--live_sessions;return LIE_OK;
 }
-lie_status lie_glm53_session_step(lie_glm53_session *s,int32_t token,float *out,size_t n,lie_error *e){
+lie_status lie_glm53_session_step_phase(lie_glm53_session *s,lie_glm53_phase phase,int32_t token,float *out,size_t n,lie_error *e){
     (void)e;CHECK(s!=NULL && n==8 && token>=0 && token<8);++steps;
+    CHECK(phase==LIE_GLM53_PREFILL || phase==LIE_GLM53_DECODE);
+    if(phase==LIE_GLM53_PREFILL)++prefill_steps;else ++decode_steps;
     if(failure==2)return LIE_BACKEND_FAILED;
     if(s->cancelled)return LIE_CANCELLED;
     static const float fixture[]={0,0,2,0,0,0,0,0};memcpy(out,fixture,sizeof(fixture));
@@ -119,15 +122,26 @@ int main(void){
     CHECK(lie_sequence_prefill(s,bad,3,&e)==LIE_INVALID && steps==before);
     CHECK(lie_sequence_prefill(s,input,4,&e)==LIE_INVALID && steps==before);
     CHECK(lie_sequence_prefill(s,input,3,&e)==LIE_OK && steps==before+3);
+    CHECK(prefill_steps==3 && !decode_steps);
     CHECK(lie_sequence_prefill(s,input,3,&e)==LIE_OK && steps==before+3);
     int32_t mismatch[]={2,2,3,4};CHECK(lie_sequence_prefill(s,mismatch,4,&e)==LIE_INVALID && steps==before+3);
     CHECK(lie_sequence_logits(s,logits,1,&required,&e)==LIE_BUFFER_SMALL && required==8 && logits[0]==-99);
     CHECK(lie_sequence_logits(s,logits,8,&required,&e)==LIE_OK && logits[2]==2);
     lie_decode_result d={.token=-99,.position=999};
     CHECK(lie_sequence_decode(s,&d,&e)==LIE_OK && d.emitted==1 && !d.stop && d.token==2 && d.position==4);
+    CHECK(prefill_steps==3 && decode_steps==1);
     CHECK(lie_sequence_prefill(s,input,5,&e)==LIE_INVALID);
     CHECK(lie_sequence_close(&s,&e)==LIE_OK && !s && !live_sessions);
     CHECK(lie_model_close(&m,&e)==LIE_OK && !m);
+    /* A cumulative prefix adding exactly one token is still prefill. */
+    m=model(&e,8,3);CHECK(lie_sequence_create(m,&s,&e)==LIE_OK);
+    unsigned pp_before=prefill_steps,tg_before=decode_steps;
+    CHECK(lie_sequence_prefill(s,input,3,&e)==LIE_OK);
+    CHECK(lie_sequence_prefill(s,input,4,&e)==LIE_OK);
+    CHECK(prefill_steps==pp_before+4 && decode_steps==tg_before);
+    CHECK(lie_sequence_decode(s,&d,&e)==LIE_OK && d.position==5);
+    CHECK(prefill_steps==pp_before+4 && decode_steps==tg_before+1);
+    CHECK(lie_sequence_close(&s,&e)==LIE_OK);CHECK(lie_model_close(&m,&e)==LIE_OK);
     m=model(&e,8,3);CHECK(lie_sequence_create(m,&s,&e)==LIE_OK);
     stop_next=1;CHECK(lie_sequence_prefill(s,input,1,&e)==LIE_OK);before=steps;
     CHECK(lie_sequence_decode(s,&d,&e)==LIE_OK && !d.emitted && d.stop && d.position==1 && steps==before);

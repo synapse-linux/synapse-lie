@@ -8,6 +8,12 @@ change or convert the original GGUF weights: IQ2_XXS, Q2_K and Q8_0 use their
 retained packed kernels with Q8_1 activation preparation. That activation
 conversion is an arithmetic change requiring original-model qualification.
 
+The source selection now also instantiates the already retained Q4_K core
+for Flash's68 KDA query/key weights; no new quantization or numerical import
+is introduced. These query/key pairs share prepared input. This extension
+has its own actual-geometry GPU checks, separate from the first three-format
+qualification below.
+
 `matrix_pair` groups dense, shared and routed FFN gate/up projections reading
 the same completed normalization output. The private numerical interface
 validates every descriptor, owner, extent and cross-descriptor alias before
@@ -17,13 +23,16 @@ activation survives the call. The session allocates one18436-byte scratch
 buffer at open and reuses it only after device completion; no new per-token
 allocation or weight representation is introduced.
 
-Q4_K, BF16/F32 and Q8 projections whose input is not a multiple of256 retain
+BF16/F32 and Q8 projections whose input is not a multiple of256 retain
 the existing numerical path. In particular, KDA's128-wide low-rank outputs
 must not be sent to the copied candidate's256-column contract. GLM's clamp10,
 sigmoid/bias top8/288 routing, normalization, scale2.5, F16 latent cache and
 FP32 recurrent state remain in the owned graph. The initial graph candidate
-uses the copied one-row projection control; four-row dispatch remains a
-separate measured selection rather than an assumed GLM speedup.
+uses the copied one-row projection control for prefill. The explicit phase
+API selects four-row Q2 routed-down projection only during decode; it never
+infers decode from a one-token prefill tail. Legacy session steps use the
+conservative prefill grouping. Actual GLM row geometry and end-to-end speed
+still require separate qualification; Qwen timings are not inherited.
 
 The existing `synapse-lie-bench` reports a distinct candidate build ID and
 backend name, and preserves its workload and timing definitions. The existing
@@ -49,9 +58,27 @@ new benchmark tool or HTTP transport is required for these tests.
   strong closure23:16:09.615004UTC verifies retired supervisor/child/group,
   empty global KFD, original lease52/110474256 free and all artifact hashes.
   CPU peak49.75°C. No model file is accessed.
+- The new actual-geometry Q2 down2048→4096 and Q4 KDA4096→8192 checks also
+  pass36981 comparisons, maximum independent error2.491287887096405e-6.
+  One/four-row and grouped/separate outputs are byte-exact. These run only
+  the new geometries/formats; earlier Q8/IQ2 suites are not repeated.
+  GPU/supervisor0, CPU peak66.5°C, release23:41:23UTC/SHA8a42ea3a and
+  strong23:42:59UTC verify full closure and artifacts.
+  [Actual-geometry receipt](../config/glm53-qwen-flash-extra-qualification.json).
 
-Original-model response/termination and the unchanged .157 native2048/TG128
-comparison remain acceptance steps. A short answer alone cannot establish
+At checkpoint198fa267, the first three-format graph candidate also completes
+the retained original USB model prompt on .155:24 prompt tokens/eight generated,
+`</think>2 + 2 = 4`, then the original stop. GPU and supervisor exit0;
+release23:24:58.922660UTC/SHAd119a122 and strong23:25:47.815784UTC verify all
+owned identities/groups retired, empty KFD, original lease free, artifact
+hashes and unchanged six-field model identity. CPU peak83°C. Its text differs
+from the earlier F32 control's13 generated tokens; correctness of this answer
+does not establish exact continuation/logit parity or broad task quality.
+The load/PP/TG durations remain .155 functional diagnostics, never a .157
+throughput comparison. [Original-answer receipt](../config/glm53-qwen-answer-qualification.json).
+
+The Q4/phase extension's original response and the unchanged .157 native2048/
+TG128 comparison remain acceptance steps. A short answer alone cannot establish
 broad task quality, long-context behavior or no quality degradation. Sources
 follow the owner order LIE/Qwen → Gufo/DeepSeek → kyuz0 `main-gfx1151`, solely
 for GLM5.3-Flash; this slice requires no further numerical import.

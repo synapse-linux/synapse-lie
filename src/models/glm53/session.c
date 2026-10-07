@@ -26,6 +26,7 @@ struct lie_glm53_session {
     buffer *ff_gate,*ff_up,*ff_mid,*ff_shared,*ff_expert,*route_logits,*route_ids,*route_weights,*logits;
     buffer *qwen_scratch;
     uint32_t context,position;
+    lie_glm53_phase phase;
     pthread_t owner;
     atomic_bool cancelled;
     int failed;
@@ -92,10 +93,10 @@ static lie_status matrix(lie_glm53_session *s,unsigned layer,lie_glm53_role role
     if(!t || t->rank<2 || t->rank>3)return fail(e,LIE_BACKEND_FAILED,"Missing GLM matrix binding");
     const buffer *w=layer==LIE_GLM53_GLOBAL_LAYER?s->global[role]:s->weights[layer][role];
 #if LIE_GLM53_QWEN_PROJECTIONS
-    if((t->type==8 || t->type==10 || t->type==16) && !(t->ne[0]%256))
+    if((t->type==8 || t->type==10 || t->type==12 || t->type==16) && !(t->ne[0]%256))
         return lie_glm53_gpu_qwen_matvec(s->gpu,out,s->qwen_scratch,w,t->type,
             (uint32_t)t->ne[0],(uint32_t)t->ne[1],t->rank==3?(uint32_t)t->ne[2]:1,
-            bank,x,1,e);
+            bank,x,role==LIE_GLM53_FFN_DOWN_EXPS && s->phase==LIE_GLM53_DECODE?4:1,e);
 #endif
     return lie_glm53_gpu_matvec(s->gpu,out,w,t->type,(uint32_t)t->ne[0],(uint32_t)t->ne[1],t->rank==3?(uint32_t)t->ne[2]:1,bank,x,0,e);
 }
@@ -106,8 +107,8 @@ static lie_status matrix_pair(lie_glm53_session *s,unsigned layer,
     const lie_gguf_tensor *ta=lie_glm53_weight(s->model,layer,a),*tb=lie_glm53_weight(s->model,layer,b);
     if(!ta || !tb || ta->rank<2 || ta->rank>3 || tb->rank<2 || tb->rank>3)
         return fail(e,LIE_BACKEND_FAILED,"Missing GLM paired matrix binding");
-    if((ta->type==8 || ta->type==10 || ta->type==16) &&
-       (tb->type==8 || tb->type==10 || tb->type==16) && ta->ne[0]==tb->ne[0] && !(ta->ne[0]%256)) {
+    if((ta->type==8 || ta->type==10 || ta->type==12 || ta->type==16) &&
+       (tb->type==8 || tb->type==10 || tb->type==12 || tb->type==16) && ta->ne[0]==tb->ne[0] && !(ta->ne[0]%256)) {
         const lie_glm53_qwen_projection p[2]={
             {out_a,s->weights[layer][a],ta->type,(uint32_t)ta->ne[1],ta->rank==3?(uint32_t)ta->ne[2]:1,bank,1},
             {out_b,s->weights[layer][b],tb->type,(uint32_t)tb->ne[1],tb->rank==3?(uint32_t)tb->ne[2]:1,bank,1}};
@@ -126,7 +127,7 @@ static lie_status hc_pre(lie_glm53_session *s,unsigned layer,buffer *residual,in
     return lie_glm53_gpu_rms(s->gpu,s->norm,s->collapsed,s->weights[layer][ffn?LIE_GLM53_FFN_NORM:LIE_GLM53_ATTN_NORM],4096,1e-5f,e);
 }
 static lie_status kda(lie_glm53_session *s,unsigned layer,lie_error *e) {
-    DO(matrix(s,layer,LIE_GLM53_KDA_Q,s->q,s->norm,0,e));DO(matrix(s,layer,LIE_GLM53_KDA_K,s->k,s->norm,0,e));DO(matrix(s,layer,LIE_GLM53_KDA_V,s->v,s->norm,0,e));
+    DO(matrix_pair(s,layer,LIE_GLM53_KDA_Q,LIE_GLM53_KDA_K,s->q,s->k,s->norm,0,e));DO(matrix(s,layer,LIE_GLM53_KDA_V,s->v,s->norm,0,e));
     DO(matrix(s,layer,LIE_GLM53_KDA_F_A,s->lowrank,s->norm,0,e));DO(matrix(s,layer,LIE_GLM53_KDA_F_B,s->gate,s->lowrank,0,e));
     DO(matrix(s,layer,LIE_GLM53_KDA_BETA,s->beta,s->norm,0,e));
     DO(matrix(s,layer,LIE_GLM53_KDA_G_A,s->lowrank,s->norm,0,e));DO(matrix(s,layer,LIE_GLM53_KDA_G_B,s->out_gate,s->lowrank,0,e));
@@ -174,13 +175,16 @@ static lie_status feed_forward(lie_glm53_session *s,unsigned layer,lie_error *e)
 #undef DO
 uint32_t lie_glm53_session_position(const lie_glm53_session *s) {return s?s->position:0;}
 void lie_glm53_session_cancel(lie_glm53_session *s) {if(s)atomic_store_explicit(&s->cancelled,1,memory_order_release);}
-lie_status lie_glm53_session_step(lie_glm53_session *s,int32_t token,float *logits,size_t capacity,lie_error *e) {
+lie_status lie_glm53_session_step_phase(lie_glm53_session *s,lie_glm53_phase phase,
+    int32_t token,float *logits,size_t capacity,lie_error *e) {
     if(!s || !logits || token<0 || token>=154880)return fail(e,LIE_INVALID,"Invalid GLM token or logits output");
     if(!pthread_equal(s->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Wrong GLM session calling thread");
+    if(phase!=LIE_GLM53_PREFILL && phase!=LIE_GLM53_DECODE)return fail(e,LIE_INVALID,"Invalid GLM execution phase");
     if(s->failed)return fail(e,LIE_BACKEND_FAILED,"GLM session is poisoned");
     if(capacity<154880)return fail(e,LIE_BUFFER_SMALL,"GLM logits buffer is too small");
     if(s->position>=s->context)return fail(e,LIE_RESOURCE_LIMIT,"GLM context is full");
     if(atomic_load_explicit(&s->cancelled,memory_order_acquire))return fail(e,LIE_CANCELLED,"GLM session cancelled");
+    s->phase=phase;
     lie_status status=lie_gguf_payload_check_identity(s->payload,e);
     if(status==LIE_OK)status=lie_glm53_gpu_embedding(s->gpu,s->collapsed,s->global[LIE_GLM53_TOKEN_EMBD],8,4096,154880,(uint32_t)token,e);
     if(status==LIE_OK)status=lie_glm53_gpu_hc_repeat(s->gpu,s->hc[0],s->collapsed,4096,e);
@@ -205,4 +209,8 @@ lie_status lie_glm53_session_step(lie_glm53_session *s,int32_t token,float *logi
     if(status==LIE_OK)for(unsigned i=0;i<154880;++i)if(!isfinite(logits[i])) {status=fail(e,LIE_BACKEND_FAILED,"Non-finite GLM logits");break;}
     if(status==LIE_OK)++s->position;else s->failed=1;
     return status;
+}
+lie_status lie_glm53_session_step(lie_glm53_session *s,int32_t token,
+    float *logits,size_t capacity,lie_error *e) {
+    return lie_glm53_session_step_phase(s,LIE_GLM53_PREFILL,token,logits,capacity,e);
 }

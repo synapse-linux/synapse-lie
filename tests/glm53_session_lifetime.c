@@ -75,6 +75,7 @@ int main(int argc,char **argv) {
     }
     fail_after=0;CHECK(lie_glm53_session_open(m,256,&s,&e)==LIE_OK);
     float output=-123;CHECK(lie_glm53_session_step(s,0,&output,1,&e)==LIE_BUFFER_SMALL && output==-123 && !numeric_calls);
+    CHECK(lie_glm53_session_step_phase(s,(lie_glm53_phase)2,0,&output,154880,&e)==LIE_INVALID && output==-123 && !numeric_calls);
     CHECK(lie_glm53_session_step(s,-1,&output,154880,&e)==LIE_INVALID && !numeric_calls);
     shared=s;pthread_t t;CHECK(!pthread_create(&t,NULL,wrong_thread,NULL));CHECK(!pthread_join(t,NULL));
     CHECK(lie_glm53_session_step(s,0,&output,154880,&e)==LIE_CANCELLED && !numeric_calls && !lie_glm53_session_position(s));

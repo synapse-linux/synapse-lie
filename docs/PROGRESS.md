@@ -1,5 +1,35 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Actual Flash Q2/Q4 geometry qualifies — 2026-10-08. New-only synthetic GPU
+cases cover routed-down2048→4096 and KDA-Q/K4096→8192, using the selected
+Qwen integer cores with their prepared activation arithmetic. All36981
+checks pass, max independent error2.49129e-6; one/four-row and grouped/
+separate outputs are byte-exact. No previously qualified IQ2/Q8 suite or model
+is rerun in this component. GPU/supervisor0, CPU peak66.5°C, release8a42ea3a
+23:41:23UTC and independent strong23:42:59UTC verify artifacts, retired
+identities/groups, empty KFD and the original lease free. The extended
+Q4/phase original graph and .157 native benchmark remain separate gates.
+[New geometry qualification](../config/glm53-qwen-flash-extra-qualification.json).
+
+Original Qwen-path Flash answer and explicit phase dispatch — 2026-10-08.
+Checkpoint198fa267 completes the retained original .155 prompt:24 input/eight
+generated tokens, `</think>2 + 2 = 4`, genuine stop and actual GPU/supervisor0.
+Release d119a122 at23:24:58UTC and strong23:25:47UTC verify retired identities/
+groups, empty KFD, original lease free, all hashes and unchanged model stats.
+This one answer differs from the F32 control text and does not prove broad
+quality or token speed. New source follows the reuse map with explicit phase:
+prefill, including a final one-token tail, retains one-row projection; decode
+selects four-row routed Q2 down. C17 provider and existing CLI pass the phase
+explicitly. Updated host lifetime/ABI pass2/2 ON/OFF and unsuppressed ASan/
+UBSan/LSan2/2. Q4_K code already in the retained Qwen subset is instantiated
+for Flash's68 KDA Q/K tensors and paired prepared input; no new quantization,
+numerical import or normal GLM model is introduced. Actual Q2/Q4 geometry and
+the extended original graph remain separately GPU-gated. The frozen .157
+PP2048/TG128 workload remains the intended performance comparison, pending
+Q2's independent .157 window closure and fresh admission.
+[Answer receipt](../config/glm53-qwen-answer-qualification.json),
+[phase host qualification](../config/glm53-qwen-phase-host-qualification.json).
+
 Shared Qwen projection input reaches the owned Flash graph — 2026-10-08.
 The explicit `LIE_GLM53_QWEN_PROJECTIONS=ON` build now selects copied
 IQ2_XXS/Q2_K/Q8_0 projections in the C17 executor. Dense/shared/routed gate/up

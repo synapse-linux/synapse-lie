@@ -149,11 +149,16 @@ static void qwen_projection(lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer
     CHECK(lie_glm53_gpu_qwen_matvec(gpu,out,scratch,w,30,k,m,banks,0,x,1,&error)==LIE_UNSUPPORTED);
     free(control);free(candidate);free(prepared);
 }
-static void projections(int qwen_only) {
+static void projections(int qwen_only,int q2_down_only,int flash_extra) {
     const unsigned types[]={0,30,8,10,12,16};
     for(unsigned t=0;t<6;++t) for(unsigned geometry=0;geometry<2;++geometry) {
         unsigned type=types[t],k=geometry?4096:256,m=geometry?37:9,banks=3;
-        if(qwen_only && type!=8 && type!=10 && type!=16)continue;
+        if(q2_down_only || flash_extra) {
+            if((type!=10 && !(flash_extra && type==12)) || geometry)continue;
+            /* Actual Flash routed-down and KDA-Q/K geometry, new-only cases. */
+            k=type==10?2048:4096;m=type==10?4096:8192;
+        }
+        if(qwen_only && type!=8 && type!=10 && type!=16 && !(flash_extra && type==12))continue;
         size_t row=stride(type,k),bytes=row*m*banks;
         unsigned char *w=calloc(bytes,1); float *x=malloc(k*4),*actual=malloc(m*4);
         CHECK(w && x && actual);
@@ -184,7 +189,7 @@ static void projections(int qwen_only) {
         }
         CHECK(lie_glm53_gpu_matvec(gpu,out,dw,type,k,m,banks,banks,dx,0,&error)==LIE_INVALID);
         CHECK(lie_glm53_gpu_matvec(gpu,dx,dw,type,k,m,banks,0,dx,0,&error)==LIE_INVALID);
-        if(type==8 || type==10 || type==16)
+        if(type==8 || type==10 || type==12 || type==16)
             qwen_projection(out,dw,dx,w,x,type,k,m,banks,row);
         if(qwen_only) {free(w);free(x);free(actual);continue;}
         lie_glm53_gpu_buffer *view=NULL;
@@ -279,13 +284,15 @@ static void read_only_mapping(void) {
     for(unsigned row=0;row<M;++row) { double expected=0;for(unsigned i=0;i<K;++i)expected+=weights[row*K+i]*(double)input[i];close_value(actual[row],expected,"read-only mapped projection"); }
 }
 int main(int argc,char **argv) {
-    int qwen_only=argc==2 && !strcmp(argv[1],"--qwen-only");
+    int q2_down_only=argc==2 && !strcmp(argv[1],"--qwen-q2-down");
+    int flash_extra=argc==2 && !strcmp(argv[1],"--qwen-flash-extra");
+    int qwen_only=flash_extra || q2_down_only || (argc==2 && !strcmp(argv[1],"--qwen-only"));
     CHECK(argc==1 || qwen_only);
     CHECK(lie_glm53_gpu_open(&gpu,&error)==LIE_OK);
-    projections(qwen_only);
+    projections(qwen_only,q2_down_only,flash_extra);
     if(!qwen_only) {composition();router();read_only_mapping();}
     CHECK(lie_glm53_gpu_close(&gpu,&error)==LIE_OK);
     if(!qwen_only)CHECK(munmap(registered_host,registered_bytes)==0);
-    printf("{\"checks\":%zu,\"max_abs_error\":%.17g,\"original_formats\":%u,\"qwen_only\":%s,\"model_forward\":false,\"pass\":true}\n",checks,peak,qwen_only?3:6,qwen_only?"true":"false");
+    printf("{\"checks\":%zu,\"max_abs_error\":%.17g,\"original_formats\":%u,\"qwen_only\":%s,\"glm_q2_down_geometry\":%s,\"glm_q4_kda_geometry\":%s,\"model_forward\":false,\"pass\":true}\n",checks,peak,flash_extra?2:q2_down_only?1:qwen_only?3:6,qwen_only?"true":"false",q2_down_only || flash_extra?"true":"false",flash_extra?"true":"false");
     return 0;
 }

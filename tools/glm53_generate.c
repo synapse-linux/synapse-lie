@@ -46,7 +46,7 @@ int main(int argc,char **argv) {
     if(s==LIE_OK && (!count || maximum>context-count)){snprintf(error.message,sizeof(error.message),"Prompt plus generation exceeds context");s=LIE_RESOURCE_LIMIT;}
     if(s==LIE_OK){fprintf(stderr,"Opening GLM session: %zu prompt tokens, context %u\n",count,context);fflush(stderr);s=lie_glm53_session_open(model,context,&session,&error);load=now()-load_start;}
     if(s==LIE_OK){fprintf(stderr,"GLM session loaded in %.3f seconds\n",load);fflush(stderr);pp_start=now();}
-    for(size_t i=0;s==LIE_OK && i<count;++i)s=lie_glm53_session_step(session,ids[i],logits,154880,&error);
+    for(size_t i=0;s==LIE_OK && i<count;++i)s=lie_glm53_session_step_phase(session,LIE_GLM53_PREFILL,ids[i],logits,154880,&error);
     pp=pp_start?now()-pp_start:0;tg_start=now();
     for(unsigned i=0;s==LIE_OK && i<maximum;++i) {
         int32_t best=0;for(int32_t j=1;j<154880;++j)if(logits[j]>logits[best])best=j;
@@ -57,7 +57,7 @@ int main(int argc,char **argv) {
         s=lie_glm53_token_bytes(tok,best,text,bytes,&bytes,&error);
         if(s==LIE_OK && fwrite(text,1,bytes,stdout)!=bytes)s=LIE_BACKEND_FAILED;
         free(text);fflush(stdout);if(s!=LIE_OK)break;++generated;
-        if(i+1<maximum)s=lie_glm53_session_step(session,best,logits,154880,&error);
+        if(i+1<maximum)s=lie_glm53_session_step_phase(session,LIE_GLM53_DECODE,best,logits,154880,&error);
     }
     tg=now()-tg_start;uint32_t position=lie_glm53_session_position(session);
     lie_status close_status=lie_glm53_session_close(&session,s==LIE_OK?&error:NULL);if(s==LIE_OK)s=close_status;

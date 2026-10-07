@@ -220,8 +220,8 @@ lie_status lie_sequence_close(lie_sequence **out, lie_error *e) {
     if(status!=LIE_OK)s->model->failed=1;
     --s->model->sequences; free(s->prefix);free(s->logits);free(s);*out=NULL;return status;
 }
-static lie_status step(lie_sequence *s, int32_t token, lie_error *e) {
-    lie_status status=lie_glm53_session_step(s->session,token,s->logits,
+static lie_status step(lie_sequence *s, int32_t token, lie_glm53_phase phase, lie_error *e) {
+    lie_status status=lie_glm53_session_step_phase(s->session,phase,token,s->logits,
                                            lie_glm53_model_info(s->model->weights)->vocab,e);
     if(status!=LIE_OK){s->frontier=0;if(status!=LIE_CANCELLED)s->model->failed=1;return status==LIE_CANCELLED?status:LIE_BACKEND_FAILED;}
     if(atomic_load_explicit(&s->cancelled,memory_order_acquire)){
@@ -238,7 +238,7 @@ lie_status lie_sequence_prefill(lie_sequence *s, const int32_t *p, size_t n, lie
     uint32_t vocab=lie_glm53_model_info(s->model->weights)->vocab;
     for(size_t i=s->tokens;i<n;++i)if(p[i]<0 || (uint32_t)p[i]>=vocab)
         return fail(e,LIE_INVALID,"Invalid GLM prefill token");
-    while(s->tokens<n){status=step(s,p[s->tokens],e);if(status!=LIE_OK)return status;}
+    while(s->tokens<n){status=step(s,p[s->tokens],LIE_GLM53_PREFILL,e);if(status!=LIE_OK)return status;}
     return LIE_OK;
 }
 lie_status lie_sequence_logits(lie_sequence *s,float *out,size_t capacity,size_t *required,lie_error *e) {
@@ -258,7 +258,7 @@ lie_status lie_sequence_decode(lie_sequence *s,lie_decode_result *out,lie_error 
         s->decoding=1;s->stopped=1;*out=(lie_decode_result){.stop=1,.position=(uint32_t)s->tokens};return LIE_OK;
     }
     if(s->tokens>=s->model->options.context_tokens)return fail(e,LIE_RESOURCE_LIMIT,"GLM context is full");
-    status=step(s,best,e);if(status!=LIE_OK)return status;
+    status=step(s,best,LIE_GLM53_DECODE,e);if(status!=LIE_OK)return status;
     s->decoding=1;*out=(lie_decode_result){.token=best,.emitted=1,.position=(uint32_t)s->tokens};return LIE_OK;
 }
 lie_status lie_sequences_decode(lie_sequence *const *seq,size_t count,lie_decode_outcome *out,lie_error *e) {

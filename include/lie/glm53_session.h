@@ -10,6 +10,10 @@ extern "C" {
  * Model is borrowed and must outlive session. Open touches original weights
  * and GPU resources; caller must hold the coordinated GPU lease. */
 typedef struct lie_glm53_session lie_glm53_session;
+/* Qwen candidate scratch is18436 ephemeral GPU bytes beyond persistent-state
+ * capacity. It is owned until close; prepared groups complete before reuse.
+ * Its Q8_1 activation arithmetic requires separate model qualification. */
+typedef enum lie_glm53_phase {LIE_GLM53_PREFILL, LIE_GLM53_DECODE} lie_glm53_phase;
 lie_status lie_glm53_session_open(const lie_glm53_model *, uint32_t context_tokens,
                                 lie_glm53_session **, lie_error *);
 lie_status lie_glm53_session_close(lie_glm53_session **, lie_error *);
@@ -19,6 +23,12 @@ lie_status lie_glm53_session_close(lie_glm53_session **, lie_error *);
  * recurrent/cache mutations are never silently retried as a fresh token. */
 lie_status lie_glm53_session_step(lie_glm53_session *, int32_t token,
                                 float *logits, size_t capacity, lie_error *);
+/* Explicit operation phase, never inferred from token count or tail length.
+ * Prefill tails retain prefill dispatch even when only one token remains.
+ * Legacy step selects the conservative prefill projection grouping.
+ * The Qwen candidate uses its four-row Q2 down kernel only for decode. */
+lie_status lie_glm53_session_step_phase(lie_glm53_session *, lie_glm53_phase,
+    int32_t token, float *logits, size_t capacity, lie_error *);
 uint32_t lie_glm53_session_position(const lie_glm53_session *);
 /* The only cross-thread operation; close/step remain on the opening thread.
  * Cancellation is observed between completed device operators/layers. */

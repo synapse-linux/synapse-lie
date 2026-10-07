@@ -34,7 +34,7 @@ lie_status lie_glm53_gpu_matvec(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
     const lie_glm53_gpu_buffer *, uint32_t type, uint32_t columns, uint32_t rows,
     uint32_t banks, uint32_t bank, const lie_glm53_gpu_buffer *, int bf16_x, lie_error *);
 /* Explicit unqualified Qwen numerical candidate, not the default graph.
- * Original IQ2_XXS/Q2_K/Q8_0 weights; its original Q8_1 activation preparation
+ * Original IQ2_XXS/Q2_K/Q4_K/Q8_0 weights; its original Q8_1 activation preparation
  * changes the F32 scalar baseline arithmetic and needs GLM qualification.
  * Scratch requires columns/32*36+4 bytes, disjoint from inputs/output.
  * rows_per_wave=1 is the copied control; 4 uses retained Q2 row grouping. */

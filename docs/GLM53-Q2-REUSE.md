@@ -62,6 +62,23 @@ pass759 comparisons, including grouped/separate and one/four-row byte equality;
 maximum independent absolute error5.40167e-7. This is not model quality or speed
 qualification. [Graph integration and evidence](GLM53-QWEN-PROJECTIONS.md).
 
+The first three-format candidate now also answers the retained original24-token
+2+2 prompt correctly on .155 and reaches a genuine stop (eight generated tokens,
+GPU/supervisor0, release d119a122 and independently verified closure). Its text
+differs from the earlier13-token F32 control. This is one functional result,
+not broad quality, logit parity or .157 performance evidence.
+[Original-answer receipt](../config/glm53-qwen-answer-qualification.json).
+
+The next source slice instantiates Q4_K already present in the selected Qwen
+closure for the actual68 Flash KDA Q/K weights, with paired prepared input.
+It also adds explicit prefill/decode dispatch: one-row control remains prefill
+even for its final one-token tail; Q2 routed down uses four rows only in decode.
+Host lifetime/ABI and unsuppressed ASan/UBSan/LSan checks pass2/2 for this
+phase contract. The actual Q2 down2048→4096/Q4 KDA4096→8192 GPU suite passes
+36981 new-only checks, max independent error2.49129e-6, with one/four-row and
+grouped/separate outputs byte-exact. Its extended original-model test remains
+a separate acceptance step. No normal GLM or additional lossy format is added.
+
 Source receipt: [selected kernels](../config/glm53-qwen-quant-port.json).
 Prepare with `python tools/prepare-glm53-qwen-kernels.py QWEN-SOURCE`, or verify
 an existing materialization with the same tool's `--verify` option.
