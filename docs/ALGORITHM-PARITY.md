@@ -1,10 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Original one-rank unmapped nucleus_rows now has actual C17 mass/shares/draw/
+whole-stream retry composition through the existing borrowed reactive
+completion. Both original transfer frontiers remain; retry reuses mass and
+adds no event/stream/worker. Debug3/sanitizer3 and216 unchanged-original HOST
+controller cohorts/432 token-probability bit pairs/90 retries pass over explicit
+synthetic readbacks. This advances1:1 source conversion; it does not measure
+GPU arithmetic or a new performance gain. Main grouped/request selection,
+copy-index/single/warm/cut/prefix/pressure and integrated SDK/GPU acceptance
+still precede whole algorithm and performance qualification.
+[Current source boundary](CUDA-NUCLEUS-FLOW.md).
+
 Original unmapped one_rank shares now has actual C17 top-k/offset/padding/
 mass-gather/shard-copy/sum/packed-readback composition. The original two transfer
 frontiers and contiguous HOST value preparation remain. Debug/sanitizer and360
-original AST cohorts/3384 operations pass. Draw/retry/main selection, mapped-ID
+original AST cohorts/3384 operations pass. Main selection, mapped-ID
 indexing and current coherent SDK/GPU acceptance remain, followed by request/
 warm/cut/prefix/pressure and whole algorithm/performance gates. [Scope](CUDA-NUCLEUS-SHARES.md).
 
@@ -189,7 +200,8 @@ greedy output matches qualify those recorded executions, not every original
 branch. Three substantial functional groups remain:
 
 1. Complete main GPU sampling and request/output speculative integration,
-   using the HOST-qualified grouping/nucleus contracts above;
+   selecting the HOST-qualified grouping/nucleus controller above in the
+   actual collective/request path;
    following the HOST-qualified verification/partial acceptance above; sampling
    reconfiguration, copy-index/single-engine draft branches and original
    constructor synthetic warmup, partial cut and retirement/reset sequence.

@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original main sampling control and nucleus HOST rule
 
+The original one-rank mass/shares/draw/whole-stream retry now has an actual
+shared C17 owner borrowing the existing reactive completion/event/queue.
+Both transfer frontiers remain; HOST-only controller qualification covers216
+synthetic cohorts/432 token-probability bit pairs. Main grouped/request selection
+still needs to connect this owner to real collective logits and request output.
+[Current controller boundary](CUDA-NUCLEUS-FLOW.md).
+
 Unmapped one_rank shares now has C17 composition of original sorted top-k,
 offset ADD0, padding, I64 gather, HOST shard copy, I64 sum, packed cat/readback
 and retired contiguous HOST values. Existing completions must preserve both
@@ -98,7 +105,8 @@ This qualifies HOST sampling/control only. The original main GPU producer
 still needs BF16 greedy argmax, BF16 concat/F32 selection or full-row readback
 integration, and main selection/qualification of the nucleus mass and shares
 compositions. I64 mass sums and original padded shares/readback have the source
-composition above; actual producer selection and whole-shard retry remain. Original F64
+composition above; actual producer selection remains. The controller above
+supplies whole-shard retry. Original F64
 top-k/medium sorted1024 source exists; small and whole-shard large sorts now
 have standalone original source/C17 control. An additive ordered entry now
 provides the original large-sort column permutation -> existing-ID gather ->

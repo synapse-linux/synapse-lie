@@ -75,7 +75,9 @@ static void await(lie_cuda_completion *c,lie_cuda_completion_ticket t) {
         uint32_t done=0;ok(lie_cuda_completion_observe(c,t,&done,&error));if(done)return;
     }
 }
-static void *peer(void *p) { lie_cuda_completion *c=p;lie_cuda_completion_state v;assert(lie_cuda_completion_snapshot(c,&v,NULL)==LIE_WRONG_OWNER);assert(lie_cuda_completion_close(&c,NULL)==LIE_WRONG_OWNER);return NULL; }
+static void *peer(void *p) { lie_cuda_completion *c=p;lie_cuda_completion_state v;void *queue=(void *)1;
+    assert(lie_cuda_completion_stream(c,&queue,NULL)==LIE_WRONG_OWNER && queue==(void *)1);
+    assert(lie_cuda_completion_snapshot(c,&v,NULL)==LIE_WRONG_OWNER);assert(lie_cuda_completion_close(&c,NULL)==LIE_WRONG_OWNER);return NULL; }
 typedef struct { lie_wake *wake; } signal_test;
 static void *signal_peer(void *p) {
     signal_test *t=p;lie_wake *copy=t->wake;
@@ -96,7 +98,9 @@ static void concurrent_notices(void) {
 static void lifecycle(cudaStream_t s,void *device_buffer,unsigned char *host) {
     lie_cuda_completion *c=NULL;lie_wake_options small=options;small.memory_budget_bytes=lie_cuda_completion_storage()-1;
     assert(lie_cuda_completion_create(s,&small,&c,&error)==LIE_RESOURCE_LIMIT && !c);
-    c=create(s);pthread_t t;assert(!pthread_create(&t,NULL,peer,c) && !pthread_join(t,NULL));
+    c=create(s);void *queue=NULL;ok(lie_cuda_completion_stream(c,&queue,&error));assert(queue==(void *)s);
+    assert(lie_cuda_completion_stream(c,NULL,&error)==LIE_INVALID);
+    pthread_t t;assert(!pthread_create(&t,NULL,peer,c) && !pthread_join(t,NULL));
     lie_cuda_completion_ticket old={0};
     for(unsigned i=0;i<32;++i) {
 #ifndef LIE_COMPLETION_STUB

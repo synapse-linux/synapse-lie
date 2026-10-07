@@ -28,6 +28,10 @@ int lie_cuda_completion_fd(const lie_cuda_completion *,unsigned kind);
  * A timer alone never completes or cancels work. READY is sticky until retire. */
 lie_status lie_cuda_completion_observe(lie_cuda_completion *,lie_cuda_completion_ticket,uint32_t *done,lie_error *);
 lie_status lie_cuda_completion_snapshot(lie_cuda_completion *,lie_cuda_completion_state *,lie_error *);
+/* Borrowed original queue identity, checked on creator/current device. Refusal
+ * preserves output; no queue/event/worker is created. The bridge and queue must
+ * outlive every borrower. This does not grant a second concurrent queue owner. */
+lie_status lie_cuda_completion_stream(lie_cuda_completion *,void **,lie_error *);
 lie_status lie_cuda_completion_retire(lie_cuda_completion *,lie_cuda_completion_ticket,lie_error *);
 /* IDLE/FAILED only. Always drain the borrowed stream before freeing callback
  * data, including notices from already-retired generations. Failure retains

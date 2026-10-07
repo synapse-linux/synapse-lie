@@ -43,6 +43,24 @@ void lie_cuda_nucleus_shares_parts_init(const lie_cuda_nucleus_shares_args *a,
         .dimension=1,.count=5,.multiprocessors=t->device.multiprocessors,.inputs=p->inputs[3],
         .stream=t->stream,.output=a->packet,.guard=t->guard};
 }
+void lie_cuda_nucleus_shares_loans(const lie_cuda_nucleus_shares_args *a,
+    const lie_cuda_nucleus_shares_sizes *sizes,lie_cuda_span out[26],uint64_t used[26]) {
+    lie_cuda_nucleus_shares_sizes z=*sizes;
+    const lie_cuda_topk_args *t=&a->ordered.selection;const lie_cuda_sort_args *s=&a->ordered.sort;
+    lie_cuda_span loans[]={t->input,t->values,t->indices,t->scratch,t->scan_scratch,t->guard,
+        s->values,s->indices,s->scratch,s->primary_scratch,s->segment_scratch,a->ordered.gathered_indices,
+        a->mass,a->ids,a->kept,a->padding,a->padded_values,a->padded_ids,a->padded_kept,
+        a->sums,a->reduce_scratch,a->shard,a->host_shard,a->packet,a->host_packet,a->host_values};
+    uint64_t bytes[]={z.ordered.selection.input_bytes,z.ordered.selection.values_bytes,z.ordered.selection.indices_bytes,
+        z.ordered.selection.scratch_bytes,z.ordered.selection.multiblock?(t->scan.bytes?t->scan.bytes:1):0,4,
+        s->mode?z.ordered.sort.values_bytes:0,s->mode?z.ordered.sort.indices_bytes:0,z.ordered.sort.scratch_bytes,
+        s->mode?(s->sdk.primary_bytes?s->sdk.primary_bytes:1):0,
+        z.ordered.sort.kind==LIE_CUDA_SORT_FULL_SEGMENTS?(s->sdk.segment_bytes?s->sdk.segment_bytes:1):0,
+        z.ordered.gather.output_bytes,z.gather.input_bytes,z.points[0].output_bytes,z.gather.output_bytes,
+        z.pad?z.points[1].output_bytes:0,z.pad?z.value_bytes:0,z.pad?z.value_bytes:0,z.pad?z.value_bytes:0,
+        z.sum.values_bytes,z.sum.scratch_bytes,8,8,z.packet_bytes,z.packet_bytes,z.rows>1?z.value_bytes:0};
+    memcpy(out,loans,sizeof(loans));memcpy(used,bytes,sizeof(bytes));
+}
 lie_status lie_cuda_nucleus_shares_validate(const lie_cuda_nucleus_shares_args *a,
     lie_cuda_nucleus_shares_sizes *out,lie_error *e) {
     if(!a || !out || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) || !a->count ||
@@ -68,19 +86,7 @@ lie_status lie_cuda_nucleus_shares_validate(const lie_cuda_nucleus_shares_args *
         status=lie_cuda_cat_validate(&p.cats[i],&z.cats[i],e);if(status!=LIE_OK)return status;
     }
     status=lie_cuda_cat_validate(&p.cats[3],&z.cats[3],e);if(status!=LIE_OK)return status;
-    const lie_cuda_topk_args *t=&a->ordered.selection;const lie_cuda_sort_args *s=&a->ordered.sort;
-    lie_cuda_span loans[]={t->input,t->values,t->indices,t->scratch,t->scan_scratch,t->guard,
-        s->values,s->indices,s->scratch,s->primary_scratch,s->segment_scratch,a->ordered.gathered_indices,
-        a->mass,a->ids,a->kept,a->padding,a->padded_values,a->padded_ids,a->padded_kept,
-        a->sums,a->reduce_scratch,a->shard,a->host_shard,a->packet,a->host_packet,a->host_values};
-    uint64_t bytes[]={z.ordered.selection.input_bytes,z.ordered.selection.values_bytes,z.ordered.selection.indices_bytes,
-        z.ordered.selection.scratch_bytes,z.ordered.selection.multiblock?(t->scan.bytes?t->scan.bytes:1):0,4,
-        s->mode?z.ordered.sort.values_bytes:0,s->mode?z.ordered.sort.indices_bytes:0,z.ordered.sort.scratch_bytes,
-        s->mode?(s->sdk.primary_bytes?s->sdk.primary_bytes:1):0,
-        z.ordered.sort.kind==LIE_CUDA_SORT_FULL_SEGMENTS?(s->sdk.segment_bytes?s->sdk.segment_bytes:1):0,
-        z.ordered.gather.output_bytes,z.gather.input_bytes,z.points[0].output_bytes,z.gather.output_bytes,
-        z.pad?z.points[1].output_bytes:0,z.pad?z.value_bytes:0,z.pad?z.value_bytes:0,z.pad?z.value_bytes:0,
-        z.sum.values_bytes,z.sum.scratch_bytes,8,8,z.packet_bytes,z.packet_bytes,z.rows>1?z.value_bytes:0};
+    lie_cuda_span loans[26];uint64_t bytes[26];lie_cuda_nucleus_shares_loans(a,&z,loans,bytes);
     /* Existing top-k's intentional inplace fields refer to its first loans,
      * so their consumed extents above are0; they must not be required empty. */
     for(uint32_t i=12;i<26;++i)if(!span(loans[i],bytes[i],8))

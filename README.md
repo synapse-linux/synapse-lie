@@ -1,11 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Original one-rank nucleus mass, shares, HOST draw and whole-stream retry now
+have one shared C17 controller. It borrows the existing completion/event/queue,
+preserves both transfer frontiers and reuses mass on retry. Three focused Debug
+and sanitizer controls pass; unchanged original HOST control matches216 synthetic
+cohorts/432 token-probability bit pairs. Main grouped/request selection and
+integrated CUDA/model/performance acceptance remain open. This advances the1:1
+source conversion without a new measured speedup. [Exact scope](docs/CUDA-NUCLEUS-FLOW.md).
+
 Original one-rank unmapped nucleus shares now has shared C17 top-k/offset/
 padding/mass-gather/shard-copy/sum/packed-readback composition. Original transfer
 frontiers and contiguous HOST value preparation remain. Debug/sanitizer and360
-original HOST cohorts/3384 operations pass. Actual draw/retry/main selection and
-CUDA/model/performance acceptance remain open. [Exact scope](docs/CUDA-NUCLEUS-SHARES.md).
+original HOST cohorts/3384 operations pass. The controller above supplies draw/
+retry; main selection and CUDA/model/performance acceptance remain open.
+[Exact scope](docs/CUDA-NUCLEUS-SHARES.md).
 
 Original2-D BF16/F32/8-byte concatenation now has shared C17 control, all four
 original NVIDIA dispatch paths and17 retained definitions. Debug/sanitizer

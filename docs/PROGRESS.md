@@ -1,6 +1,35 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original nucleus controller reuses reactive completion — 2026-10-07
+
+cuda_nucleus_flow.h ABI1 now connects the actual shared C17 mass, shares,
+retired HOST view and draw implementations in one owner. It checks both initial
+count1024 and whole-width SDK/workspace plans before mass submission. The
+original constructor and packet frontiers each arm/observe/retire the existing
+borrowed completion/event/queue. A notice or watchdog alone cannot advance the
+flow. Uncovered rows retry the entire stream at completed HOST max(widths),
+reuse scaled/mass and repeat both frontiers. No hot allocation, extra event,
+stream or worker is added; staged picks do not publish accepted State/tokens.
+Failure retains every queued loan for checked own-queue drain; failed drain
+retains the owner. Dead mass GPU temporaries may be reused in queue order;
+HOST writes cannot overlap queued mass operands.
+
+Debug3 and ASan/UBSan/LeakSanitizer3 pass outside ptrace, including46 runtime/
+numerical submission failure frontiers, SDK refusal before mass, stale/owner/
+device/alias checks, suppressed notifications, checked guards and drain failure.
+Unchanged original nucleus_rows/_draw/_stacked/one_rank and Sampling/_mix/uniform
+AST over inert mass shapes and explicit synthetic packets match216 cohorts,
+432 token/probability bit pairs,90 whole-stream retries and612 completion
+frontiers; mass runs exactly once per cohort. Real NumPy evaluates the original
+packet return views. The shares ledger/fixture extraction still matches360
+cohorts/3384 operations and21 real NumPy bit/stride/alias cases. Initial strict
+fixture compile and linker errors remain recorded; corrected builds/tests exit0.
+Existing65 numerical file hashes remain unchanged. No CUDA compilation/math,
+model/GPU/remote/performance action occurs. Main grouped/request selection,
+copy-index/single/warm/cut/prefix/pressure and integrated acceptance remain;
+bench remains AR. [Contract and receipt](CUDA-NUCLEUS-FLOW.md).
+
 ## Original one-rank nucleus shares composition — 2026-10-07
 
 cuda_nucleus_shares.h ABI1 now queues original sorted F64 top-k, I64 offset

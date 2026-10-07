@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Local original nucleus reactive controller checkpoint — 2026-10-07
+
+feature/dgx-spark connects original mass/shares/draw/retry with the existing
+borrowed completion/event/queue. Necessary focused local HOST ownership,
+sanitizer and unchanged-original control checks pass; no CUDA arithmetic,
+model/GPU/performance campaign, new upstream fetch or remote action occurs.
+No own .158/.161/.157/TB job/build/client/lease/window/waiter/reservation or live
+handle is created. Owner sequencing remains: finish functional integration,
+then integrated original-weight GPU qualification, comparative benchmarks and
+Terminal Bench last. Peer rejection/closure notices confer no admission.
+[Source and receipt](CUDA-NUCLEUS-FLOW.md).
+
 ## Local original nucleus shares source checkpoint — 2026-10-07
 
 feature/dgx-spark composes original unmapped one_rank shares in shared C17.

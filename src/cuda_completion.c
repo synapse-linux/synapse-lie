@@ -68,6 +68,11 @@ lie_status lie_cuda_completion_retire(lie_cuda_completion *c,lie_cuda_completion
     if(!match(c,t) || c->state.phase!=LIE_CUDA_COMPLETION_READY)return fail(e,LIE_INVALID,"CUDA completion is not ready for retirement");
     c->state.phase=LIE_CUDA_COMPLETION_IDLE;return LIE_OK;
 }
+lie_status lie_cuda_completion_stream(lie_cuda_completion *c,void **out,lie_error *e) {
+    lie_status r=check(c,0,e);if(r!=LIE_OK)return r;
+    if(!out)return fail(e,LIE_INVALID,"Missing CUDA completion queue output");
+    *out=c->stream;return LIE_OK;
+}
 lie_status lie_cuda_completion_close(lie_cuda_completion **handle,lie_error *e) {
     if(!handle)return fail(e,LIE_INVALID,"Missing CUDA completion handle");
     lie_cuda_completion *c=*handle;if(!c)return LIE_OK;lie_status r=check(c,1,e);if(r!=LIE_OK)return r;

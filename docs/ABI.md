@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Independent cuda_nucleus_flow.h ABI1 owns bounded HOST control/draw/pick storage
+and exclusively borrows an existing completion/queue plus mass/shares/status
+loans. Creator/current-device use, both-frame admission and compiled SDK checks
+precede submissions. A flow generation spans both original transfer frontiers
+and optional whole-stream retry; each frontier uses a fresh ticket on the same
+bridge/event. Observe is nonblocking and reads HOST packets only after checked
+retirement. Take atomically copies staged picks without accepted ModelState,
+grammar or token emission. Pending/failed drain refuses close. Borrowed storage
+and the bridge outlive the owner; no stream/event/worker is created. The additive
+completion_stream getter checks creator/device and returns that borrowed queue
+identity; existing ABI layouts/capabilities remain unchanged. Main request
+selection and integrated SDK/GPU acceptance stay open. [Scope](CUDA-NUCLEUS-FLOW.md).
+
 Independent cuda_nucleus_shares.h ABI1 binds original unmapped one_rank shares
 in two queue phases at the original HOST-shard transfer frontier, followed by
 retired HOST value preparation and packed integer views. Caller serializes

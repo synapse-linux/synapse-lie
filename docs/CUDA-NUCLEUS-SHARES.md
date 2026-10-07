@@ -37,7 +37,8 @@ view may only run after the second completion and checked guard success. Caller
 uses the existing inference completion mechanism; this component creates no
 event, worker, allocation, runtime query or blocking wait. These entries require
 caller serialization and do not themselves certify retirement. Main engine
-selection and its completion integration remain open.
+selection remains open; the [nucleus flow owner](CUDA-NUCLEUS-FLOW.md) now
+binds these phases to the existing completion.
 
 All component bindings, future stages and cross-stage consumed loans validate
 before prefix submission. Offset, count/k, dtype, sort direction, device, SDK
@@ -72,8 +73,9 @@ this increment introduces no CUDA compilation, installed-vendor/math, model,
 GPU fault, main sampling, memory-fit or performance acceptance.
 [Source-bound receipt](benchmarks/2026-10-07/nucleus-shares/verification.json).
 
-Next, bind the completed mass and shares producers to the actual nucleus
-draw/retry owner and main grouped producer/request selection. Mapped-ID advanced
+The [nucleus flow owner](CUDA-NUCLEUS-FLOW.md) now connects mass/shares/draw/
+retry in shared C17. Next, select it in the actual main grouped producer/request
+path. Mapped-ID advanced
 indexing and multi-rank gathers remain separate original branches to preserve;
 this one-rank entry does not substitute other kernels for them. Original warm/
 cut, remembered-prefix State/snapshot/restore and waiting-stream memory pressure
