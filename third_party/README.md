@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+Original first-dimension vectorized gather now retains independently fetched
+IndexKernelUtils.cu/LICENSE at PyTorch9186a08b2c in the index-gather capsule,
+with exact official URL/bytes/SHA256. Ten selected memory/eligibility/vector
+definitions retain exact source/materialized hashes; original numerical bodies
+are unchanged except a uniform execution guard. Existing generic gather's ten
+numerical definitions/guard transforms remain identical; its private selected
+index-size/stride facade now supports first-dimension metadata too. All existing
+frozen vendor bytes stay unchanged. Plain C17 owns contracts/geometry/dispatch;
+attributed numerical CUDA methods retain BSD3 notices and no ATen/Python runtime.
+No compile/SDK/GPU/numerical/performance acceptance follows.
+[Coverage and pending qualification](../docs/CUDA-LOGPROB-ROW-GATHER.md).
+
 The unqualified C17 concrete raw-logprob capture/controller translates the
 retained TensorFold17c73e18 cuda.logprobs.capture and qwen4_exp.cuda.multi
 capture-before-commit/_joined order. It composes the existing attributed

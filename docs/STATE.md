@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+Original wider selected-row gather now reads the same immutable full source
+through capture retirement, using original vectorized16 or generic scatter/
+gather. Original chunk order, three HOST frontiers and capture-before-State
+commit remain. Startup-bounded variable SDK metadata replaces the16-row cap;
+no extra queue/event/worker or publication is introduced. New source remains
+uncompiled/untested. [Current boundary](CUDA-LOGPROB-ROW-GATHER.md).
+
 New raw-logprob numerical APIs borrow read-only source logits and private
 temporary/output spans through checked retirement. They publish no model State,
 collector row, accepted token or commit. Their whole key program protects live

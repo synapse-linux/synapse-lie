@@ -6,8 +6,10 @@ shared inference core. It preserves original chunking, selected rows, LSE,
 gather/key/I64 top-k order and three separate HOST frontiers before State commit.
 The collective bench selects --logprobs N and exports completed physical-token
 rows/resources. It reuses the existing completion/queue, without another worker.
-Source remains uncompiled/untested; original LSE artifacts, wider selected-row
-branches and full algorithm/performance qualification remain.
+Source remains uncompiled/untested; original LSE artifacts and full algorithm/
+performance qualification remain. The original vectorized/general gather
+fallback now covers selected chunks beyond16 rows without changing chunk size.
+[Selected-row source boundary](docs/CUDA-LOGPROB-ROW-GATHER.md).
 [Current scope and grouped verification gates](docs/CUDA-LOGPROB-CAPTURE.md).
 
 Current functional C17 source supplies original indexed copy drafting in the

@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "created_utc": "2026-10-07T08:40:22.544517+00:00",
+  "source_parent": "78708f2bfcfc4585115ebef648d4acc91d8fd72f",
+  "branch": "feature/dgx-spark",
+  "status": "functional-original-selected-row-gather-source-wip-unqualified",
+  "previous_goal_turn": "progress: committed concrete capture/core/bench source at78708f2b",
+  "scope": [
+    "Original index_select SmallIndex versus gather_out selection in concrete capture",
+    "Original first-dimension vectorized16 gather eligibility, load/store and offset/assertion bodies",
+    "Original ineligible generic128x8 opaque BF16 scatter/gather fallback",
+    "C17 iterator/launch geometry with startup admitted CUDA maxGridDimY",
+    "Bounded variable SDK metadata profiles preserve original chunks beyond16 rows"
+  ],
+  "source_archive": "evidence/logprob-row-gather-dev-r1/source-checkpoint-r1/manifest.json",
+  "source_archive_files": 28,
+  "source_identity": "evidence/logprob-row-gather-dev-r1/source-identity.json",
+  "commands": [
+    {
+      "record": "evidence/logprob-row-gather-dev-r1/discover-official-source-r1.command.json",
+      "actual_exit_code": 0,
+      "scope": "official source discovery/import/materialization/identity/format/archive only"
+    },
+    {
+      "record": "evidence/logprob-row-gather-dev-r1/import-original-vectorized-source-r1.command.json",
+      "actual_exit_code": 0,
+      "scope": "official source discovery/import/materialization/identity/format/archive only"
+    },
+    {
+      "record": "evidence/logprob-row-gather-dev-r1/materialize-original-gather-r1.command.json",
+      "actual_exit_code": 0,
+      "scope": "official source discovery/import/materialization/identity/format/archive only"
+    },
+    {
+      "record": "evidence/logprob-row-gather-dev-r1/materialize-original-vector-gather-r1.command.json",
+      "actual_exit_code": 0,
+      "scope": "official source discovery/import/materialization/identity/format/archive only"
+    },
+    {
+      "record": "evidence/logprob-row-gather-dev-r1/materialize-original-vector-gather-r2.command.json",
+      "actual_exit_code": 0,
+      "scope": "official source discovery/import/materialization/identity/format/archive only"
+    },
+    {
+      "record": "evidence/logprob-row-gather-dev-r1/source-format-r1.command.json",
+      "actual_exit_code": 0,
+      "scope": "official source discovery/import/materialization/identity/format/archive only"
+    },
+    {
+      "record": "evidence/logprob-row-gather-dev-r1/source-identity-r1.command.json",
+      "actual_exit_code": 0,
+      "scope": "official source discovery/import/materialization/identity/format/archive only"
+    },
+    {
+      "record": "evidence/logprob-row-gather-dev-r1/archive-source-r1.command.json",
+      "actual_exit_code": 0,
+      "scope": "official source discovery/import/materialization/identity/format/archive only"
+    }
+  ],
+  "source_read_observations": "evidence/logprob-row-gather-dev-r1/source-read-observations.json",
+  "official_upstream_source_fetched": true,
+  "new_official_files": 2,
+  "existing_frozen_vendor_bytes_modified": false,
+  "existing_generic_gather_definitions_unchanged": 10,
+  "original_vector_gather_definitions_retained": 10,
+  "compiled": false,
+  "tests_run": false,
+  "sanitizers_run": false,
+  "cuda_sdk_build": false,
+  "original_lse_builder_executed": false,
+  "original_lse_artifacts_generated": false,
+  "original_large_selected_row_gather_source": true,
+  "capture_large_selected_row_gather_selected_source": true,
+  "capture_variable_sdk_profiles_source": true,
+  "original_chunking_changed": false,
+  "existing_three_host_frontiers_changed": false,
+  "additional_event_queue_worker": false,
+  "split64_iterator_supported": false,
+  "device_numerical_accepted": false,
+  "installed_vendor_accepted": false,
+  "model_state_logit_token_accepted": false,
+  "fault_pressure_accepted": false,
+  "native_memory_fit_accepted": false,
+  "whole_algorithm_parity_accepted": false,
+  "performance_accepted": false,
+  "model_hash_conversion_download": false,
+  "dependency_installation": false,
+  "remote_gpu_action": false,
+  "sequencing": "Complete functional source blocks, then grouped coherent build/control/lifetime/parser/metric/sanitizer checks, installed SDK/original-weight GPU, matched repeated performance, Terminal Bench last.",
+  "remaining": [
+    "concrete grammar/xgrammar/window pruning/masking/failure lifecycle",
+    "remaining configuration/head/single-engine branches",
+    "grouped verification of this and preceding unqualified sources",
+    "installed original LSE compiler/binary/SDK and original-weight numerical/fault/pressure/fit qualification",
+    "matched repeated original/native startup/warmup/performance; Terminal Bench last"
+  ],
+  "own_remote_state": {
+    "jobs": [],
+    "builds": [],
+    "clients": [],
+    "live_handles": [],
+    "leases": [],
+    "windows": [],
+    "waiters": [],
+    "reservations": []
+  },
+  "notes": [
+    "No build/test/SAN/SDK/GPU/benchmark campaign in this block.",
+    "Official source inventory/fetch is not a model download, dependency installation or GPU run.",
+    "Existing SmallIndex and last-axis gather public layouts/entries stay unchanged; additive fallback descriptor retains original branch selection.",
+    "CUDA module/SDK/native-fit and whole algorithm acceptance remain open despite source coverage.",
+    "Receipt follows the28-file source archive and is archived separately, not self-hashed inside the original manifest."
+  ]
+}

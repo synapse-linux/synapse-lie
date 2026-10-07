@@ -1,12 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Selected-row source now connects original first-dimension vectorized16 and
+generic128x8 gather_out fallback beyond SmallIndex, with original eligibility/
+geometry/byte-offset/load/store bodies and unchanged original chunk widths.
+Capture admits variable bounded SDK profiles rather than refusing>16 rows.
+This removes a functional source gap only; compile/test/SAN/SDK/GPU/model/
+performance and whole-engine1:1 acceptance remain unproven.
+[Source coverage and provenance](CUDA-LOGPROB-ROW-GATHER.md).
+
 Current unqualified C17 source connects a concrete original raw-logprob capture
 owner, original chunk/select/LSE/gather/key/I64 top-k order, three separate HOST
 frontiers and collector.add for every selected Stream BEFORE State commit.
 Slot/profile admission, prompt/decode control, close and actual bench selection/
 output are connected. No build/test/SAN/SDK/GPU/model/performance run follows;
-the original LSE builder is still unexecuted and wider selected rows refuse.
+the original LSE builder is still unexecuted. The newer gather source above
+advances that checkpoint's wider selected-row refusal.
 [Source advancement and remaining grouped gates](CUDA-LOGPROB-CAPTURE.md).
 
 The9de49759 numerical checkpoint provides original LSE artifact C17 ownership and the
@@ -311,8 +320,8 @@ Those source advances do not extend historical GPU qualification.
 
 Functional completion still requires concrete grammar/xgrammar window pruning,
 pre-sampling masks and failure lifecycle, remaining configuration/head and
-single-engine branches, and original larger selected-row gather for broader
-admitted shapes. Then perform one grouped coherent build/control/lifetime/
+single-engine branches. Original larger selected-row gather is now connected
+in unqualified source above. Then perform one grouped coherent build/control/lifetime/
 parser/metrics/ASan/UBSan pass covering the preceding unqualified blocks.
 Installed original LSE artifacts/SDK, full intermediate numerical identity,
 native fit, eviction and newest-request termination require GPU qualification.

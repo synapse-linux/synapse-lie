@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original wider selected-row gather fallback — source WIP, 2026-10-07
+
+Concrete capture now selects original gather_out for>16 indices or non32-bit
+SmallIndex source/result extents, preserving original chunks. Exact original
+vectorized16 kernel/eligibility/load/store methods and generic128x8 scatter/
+gather are connected; launch/iterator policy is C17 and hardware metadata is
+admitted once. SDK profile metadata is bounded by the real chunk rather than16.
+Two official fixed-pin files are independently fetched; frozen capsules stay
+unchanged. Only source materialization/identity/format/archive/checkpoint, no
+build/test/SAN/SDK/GPU/model/performance run. Grammar/window/configuration/
+single-engine and grouped verification remain.
+[Current coverage and qualification boundary](CUDA-LOGPROB-ROW-GATHER.md).
+
 ## Concrete raw logprob capture and core/bench binding — source WIP, 2026-10-07
 
 Adds the C17 bounded capture owner, exact original chunk/order and separate

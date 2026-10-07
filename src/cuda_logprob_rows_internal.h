@@ -6,6 +6,7 @@
 extern "C" {
 #endif
 lie_status lie_cuda_logprob_rows_launch(const lie_cuda_logprob_rows_args *,const lie_cuda_logprob_rows_sizes *,lie_error *);
+lie_status lie_cuda_logprob_rows_gather_launch(const lie_cuda_logprob_rows_gather_args *,const lie_cuda_logprob_rows_gather_sizes *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

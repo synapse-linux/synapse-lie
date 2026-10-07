@@ -1,13 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Additive rows_gather ABI1 wraps existing selected-row args plus admitted
+max_grid_y; reports exact original iterator and vectorized16/generic128x8
+selection. Existing SmallIndex and last-axis gather public layouts/entries stay
+unchanged. Capture now selects the original fallback and owns bounded variable
+SDK profile metadata rather than a16-entry cap. Split64-bit TensorIterator
+cases still refuse. All new source is uncompiled/untested.
+[Source contract and pending gates](CUDA-LOGPROB-ROW-GATHER.md).
+
 Additive cuda_logprob_capture.h ABI1 owns finite startup buffers and borrowed
 existing completion/queue/immutable LSE bundle. begin retains private HOST
 metadata and immutable DEVICE source/guard through take/checked abort; registered
 holds prevent close. The core adds probabilities_bind/logprob_resources without
 changing existing request/Stream option layouts; CAPTURE appends to the request
 phase enum. Reset/forget release slot bindings, while prepared profiles can
-survive resident trials. Wider original selected batches still refuse.
+survive resident trials. The newer original selected-row gather fallback above
+advances78708f2b's wider-batch refusal in source.
 The probabilities vocabulary getter is additive. All new APIs are uncompiled/
 untested; [complete source contract and gates](CUDA-LOGPROB-CAPTURE.md).
 
@@ -17,7 +26,8 @@ qualified original CUDA artifacts until checked queue-draining close. Keys
 validate the full14-operation program/lifetime aliases before submission;
 pointwise supports three explicit inputs, with BOOL/I32 private dtype binding.
 BF16 gather adds typed entry points without changing existing ABI1 layouts.
-Original SmallIndex covers<=16 rows; larger selected-row paths refuse. These
+Original SmallIndex covers<=16 rows; its additive gather fallback covers larger
+selected-row paths. These
 uncompiled/untested numerical APIs are now connected by the concrete capture
 owner above; the9de49759 numerical checkpoint alone did not supply that owner.
 [Contracts and qualification gates](CUDA-LOGPROB-NUMERICAL.md).

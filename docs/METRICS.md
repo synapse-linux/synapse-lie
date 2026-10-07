@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Selected-row gather plans now report original iterator dimensions/strides,
+actual vectorized16/generic128x8 launch and admitted hardware grid cap. Capture
+metadata includes the actual bounded SDK profile count through maximum_batch,
+with no fixed16-entry limitation. These are admitted resource/launch metadata,
+not completion, native-fit, numerical or throughput evidence.
+[Unqualified source scope](CUDA-LOGPROB-ROW-GATHER.md).
+
 Concrete capture status distinguishes accepted/completed/current chunk rows,
 owner/collector holds and successful capture/chunk/checked HOST frontier counts.
 Core logprob_resources sums currently retained profiles, admitted DEVICE/pinned/

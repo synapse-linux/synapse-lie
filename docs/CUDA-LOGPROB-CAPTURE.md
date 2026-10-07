@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original logprob capture in the shared core — source WIP
 
+The later [selected-row gather source](CUDA-LOGPROB-ROW-GATHER.md) connects the
+original vectorized/general fallback and removes the16-row/profile cap described
+at this78708f2b checkpoint. Its historical receipt remains unchanged and
+unqualified; the three HOST frontiers and original chunk sizes are preserved.
+
 This checkpoint connects the numerical source from9de49759 and collector/I64
 selection from87aacbe8 into the original TensorFold17c73e18
 cuda/logprobs.capture control path. The source is **uncompiled and untested**.

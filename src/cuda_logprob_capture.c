@@ -23,8 +23,8 @@ struct lie_cuda_logprob_capture {
     lie_cuda_logprob_lse *lse;const lie_cuda_logprob_lse_bundle *bundle;
     lie_cuda_logprob_capture_options options;lie_cuda_logprob_capture_sizes sizes;
     lie_cuda_logprob_capture_status state;lie_cuda_completion_ticket ticket;
-    lie_cuda_topk_device hardware;profile profiles[16];
-    uint32_t pinned,needs_drain,selected,source_rows,k;
+    lie_cuda_topk_device hardware;profile *profiles;
+    uint32_t pinned,needs_drain,selected,source_rows,k,max_grid_y;
     lie_cuda_span arena,host,logits,guard;
     uint64_t offsets[ROLES],bytes[ROLES],host_tokens,host_rows,host_chosen,host_scores,host_ids,host_guard;
     int32_t *tokens;uint64_t *positions;int64_t *rows;lie_probability_observation *observations;
@@ -103,10 +103,10 @@ lie_status lie_cuda_logprob_capture_create(lie_cuda_memory *memory,lie_cuda_comp
        bundle->columns!=o->columns || bundle->stride!=o->columns)return fail(e,LIE_INVALID,"Invalid original logprob capture admission");
     lie_cuda_logprob_lse_sizes l;TRY(lie_cuda_logprob_lse_plan(bundle,1,&l,e));
     uint32_t maximum=o->max_tokens<l.original_width?o->max_tokens:l.original_width,k=o->top<o->columns?o->top:o->columns;
-    if(maximum>16 || (uint64_t)o->max_source_rows*o->columns>=INT32_MAX)
-        return fail(e,LIE_INVALID,"Original selected logprob rows need unsupported large-index gather");
     uint64_t metadata=sizeof(lie_cuda_logprob_capture)+(uint64_t)o->max_tokens*20;
     metadata=(metadata+7)&~UINT64_C(7);metadata+=(uint64_t)maximum*sizeof(lie_probability_observation);
+    metadata=(metadata+_Alignof(profile)-1)&~(uint64_t)(_Alignof(profile)-1);
+    metadata+=(uint64_t)(k?maximum:0)*sizeof(profile);
     if(metadata>SIZE_MAX-lie_cuda_logprob_lse_storage() || metadata+lie_cuda_logprob_lse_storage()>o->metadata_budget_bytes)
         return fail(e,LIE_RESOURCE_LIMIT,"Original logprob capture exceeds admitted metadata budget");
     lie_cuda_completion_state state;TRY(lie_cuda_completion_snapshot(completion,&state,e));
@@ -117,12 +117,14 @@ lie_status lie_cuda_logprob_capture_create(lie_cuda_memory *memory,lie_cuda_comp
     p->state.phase=LIE_LCAP_FAILED;p->sizes=(lie_cuda_logprob_capture_sizes){0,0,metadata+lie_cuda_logprob_lse_storage(),o->columns,o->top,k,maximum,o->max_tokens,o->max_source_rows};
     p->positions=(uint64_t *)(p+1);p->rows=(int64_t *)(p->positions+o->max_tokens);p->tokens=(int32_t *)(p->rows+o->max_tokens);
     p->observations=(lie_probability_observation *)(((uintptr_t)(p->tokens+o->max_tokens)+7)&~(uintptr_t)7);
+    p->profiles=k?(profile *)(((uintptr_t)(p->observations+maximum)+_Alignof(profile)-1)&~(uintptr_t)(_Alignof(profile)-1)):NULL;
     TRY(lie_cuda_memory_pin(memory,&p->stream,e));p->pinned=1;void *stream;TRY(lie_cuda_completion_stream(completion,&stream,e));
     if(stream!=p->stream)return fail(e,LIE_INVALID,"Original logprob capture completion uses another queue");
-    int sm,registers,blocks;TRY(result(cudaDeviceGetAttribute(&sm,cudaDevAttrMultiProcessorCount,device),e));
+    int sm,registers,blocks,grid_y;TRY(result(cudaDeviceGetAttribute(&sm,cudaDevAttrMultiProcessorCount,device),e));
     TRY(result(cudaDeviceGetAttribute(&registers,cudaDevAttrMaxRegistersPerMultiprocessor,device),e));TRY(result(cudaDeviceGetAttribute(&blocks,cudaDevAttrMaxBlocksPerMultiprocessor,device),e));
-    if(sm<=0 || registers<=0 || blocks<=0)return fail(e,LIE_BACKEND_FAILED,"Invalid original logprob capture hardware attributes");
-    p->hardware=(lie_cuda_topk_device){(uint32_t)sm,(uint32_t)registers,(uint32_t)blocks};TRY(prepare(p,e));
+    TRY(result(cudaDeviceGetAttribute(&grid_y,cudaDevAttrMaxGridDimY,device),e));
+    if(sm<=0 || registers<=0 || blocks<=0 || grid_y<=0)return fail(e,LIE_BACKEND_FAILED,"Invalid original logprob capture hardware attributes");
+    p->max_grid_y=(uint32_t)grid_y;p->hardware=(lie_cuda_topk_device){(uint32_t)sm,(uint32_t)registers,(uint32_t)blocks};TRY(prepare(p,e));
     TRY(lie_cuda_logprob_lse_create(memory,bundle,lie_cuda_logprob_lse_storage(),&p->lse,e));
     void *arena=NULL;lie_status r=lie_cuda_memory_allocate(memory,p->sizes.device_bytes,&arena,e);p->arena=(lie_cuda_span){arena,arena?p->sizes.device_bytes:0};TRY(r);
     void *pinned=NULL;cudaError_t ce=cudaMallocHost(&pinned,(size_t)p->sizes.pinned_bytes);p->host=(lie_cuda_span){pinned,pinned?p->sizes.pinned_bytes:0};TRY(result(ce,e));
@@ -172,8 +174,12 @@ static lie_status chosen(lie_cuda_logprob_capture *p,lie_error *e) {
         lie_cuda_logprob_rows_args select={.abi_version=1,.struct_bytes=sizeof(select),.source_rows=p->source_rows,.rows=n,.columns=p->options.columns,
             .multiprocessors=p->hardware.multiprocessors,.stream=p->stream,.input=p->logits,.indices=lane(p,ROW_IDS,(uint64_t)n*8),
             .output=lane(p,SELECTED,(uint64_t)n*p->options.columns*2),.guard=p->guard};
-        lie_cuda_logprob_rows_sizes z;TRY(lie_cuda_logprob_rows_validate(&select,&z,e));
-        TRY(copied(p,select.indices,h,(uint64_t)n*8,cudaMemcpyHostToDevice,e));TRY(lie_cuda_logprob_rows_enqueue(&select,e));
+        uint32_t small=n<=16 && (uint64_t)p->source_rows*p->options.columns<INT32_MAX && (uint64_t)n*p->options.columns<INT32_MAX;
+        lie_cuda_logprob_rows_gather_args gather={.abi_version=1,.struct_bytes=sizeof(gather),.max_grid_y=p->max_grid_y,.source=select};
+        if(small){lie_cuda_logprob_rows_sizes z;TRY(lie_cuda_logprob_rows_validate(&select,&z,e));}
+        else {lie_cuda_logprob_rows_gather_sizes z;TRY(lie_cuda_logprob_rows_gather_validate(&gather,&z,e));}
+        TRY(copied(p,select.indices,h,(uint64_t)n*8,cudaMemcpyHostToDevice,e));
+        TRY(small?lie_cuda_logprob_rows_enqueue(&select,e):lie_cuda_logprob_rows_gather_enqueue(&gather,e));
     }
     lie_cuda_logprob_lse_sizes z;TRY(lie_cuda_logprob_lse_plan(p->bundle,n,&z,e));
     TRY(lie_cuda_logprob_lse_enqueue(p->lse,n,source(p),lane(p,PARTS,z.parts_bytes),lane(p,LSE,z.lse_bytes),e));

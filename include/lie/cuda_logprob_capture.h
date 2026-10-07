@@ -32,8 +32,10 @@ typedef struct {
  * All allocations are startup-budgeted. Fixed admitted top permits sharing
  * one owner across collectors with that top; different tops need independently
  * prepared owners. Immutable original LSE descriptor must outlive close.
- * Selected rows currently require original SmallIndex<=16 within each exact
- * original chunk; unsupported wider batches REFUSE admission. */
+ * Selected rows retain original SmallIndex<=16 when32-bit element indexing
+ * permits, otherwise original vectorized16/general first-dimension gather.
+ * Split64-bit TensorIterator byte-offset cases still REFUSE. SDK profile
+ * metadata is bounded by the actual original chunk, with no16-row cap. */
 lie_status lie_cuda_logprob_capture_create(lie_cuda_memory *,lie_cuda_completion *,const lie_cuda_logprob_capture_options *,
     const lie_cuda_logprob_lse_bundle *,lie_cuda_logprob_capture **,lie_error *);
 lie_status lie_cuda_logprob_capture_sizes_get(lie_cuda_logprob_capture *,lie_cuda_logprob_capture_sizes *,lie_error *);

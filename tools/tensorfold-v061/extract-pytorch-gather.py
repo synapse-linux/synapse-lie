@@ -92,11 +92,12 @@ namespace at {namespace cuda {namespace detail {
                    'template <int nt, int vt, typename func_t>\nC10_LAUNCH_BOUNDS_2(nt, vt)'):
         header += take('native/cuda/ScatterGatherKernel.cu', needle, guard='C10_LAUNCH_BOUNDS' in needle)
     header += '''template<int scalar_bytes>
-static cudaError_t launch_original(const lie_cuda_gather_args *a,const lie_cuda_gather_sizes *z) {
+static cudaError_t launch_original_indexed(const lie_cuda_gather_args *a,const lie_cuda_gather_sizes *z,
+                                         int64_t index_size,int64_t index_stride) {
     const int64_t *strides[]={z->strides[0],z->strides[1],z->strides[2]};
     OffsetCalculator<3> offset_calc((int)z->dimensions,z->shape,strides);
     char *self_ptr=(char *)a->output.data,*src_ptr=(char *)a->input.data,*index_ptr=(char *)a->indices.data;
-    int64_t index_size=z->source_columns,index_stride=1,numel=(int64_t)z->elements;
+    int64_t numel=(int64_t)z->elements;
     constexpr bool is_scatter_like=false;
     using scalar_t=OpaqueType<scalar_bytes>;
     using index_t=int64_t;
@@ -107,6 +108,10 @@ static cudaError_t launch_original(const lie_cuda_gather_args *a,const lie_cuda_
         <<<z->grid_x,z->block_threads,0,(cudaStream_t)a->stream>>>(
             (const uint32_t *)a->guard.data,(int)z->elements,loop);
     return cudaGetLastError();
+}
+template<int scalar_bytes>
+static cudaError_t launch_original(const lie_cuda_gather_args *a,const lie_cuda_gather_sizes *z) {
+    return launch_original_indexed<scalar_bytes>(a,z,z->source_columns,1);
 }
 }
 #undef CUDA_KERNEL_ASSERT_VERBOSE

@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Original selected-row gather source WIP — 2026-10-07
+
+feature/dgx-spark continues source blocks before grouped checks. Only official
+fixed-pin PyTorch source discovery/import/materialization, local source identity/
+format/archive/checkpoint occur. No own build/test/SAN/SDK/GPU/model/hash/
+conversion/model download/install/tuning/reference restart or remote GPU action.
+No own .157/.158/.161/TB job/build/client/handle/lease/window/waiter/reservation
+exists or is planned. Fresh coordinated admission/ownership/lease still precedes
+eventual installed artifact/SDK/GPU work. Cross-thread information confers no
+grant/standing window and needs no new ACK.
+[Current source/receipt](CUDA-LOGPROB-ROW-GATHER.md).
+
 ## Concrete logprob capture source WIP — 2026-10-07
 
 feature/dgx-spark advances the complete C17 capture/controller/core/bench source
