@@ -1,0 +1,38 @@
+{
+  "schema": "synapse-lie.glm53-q2-reuse-observation.v1",
+  "scope": "Read-only upstream LIE-Q2 evidence, not a GLM measurement",
+  "source_thread": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
+  "reported_release_sha256": "0d852d5f",
+  "source_evidence": {
+    "../antirez-compat-audit/evidence/q2-iq2-decode-lds-native128-r1/results/native-result.json": "bd3c965947bd89867bd4307ef9ac8aeec73de9d779a488c7ec5ef0c905035d2f",
+    "../antirez-compat-audit/evidence/q2-iq2-decode-lds-native128-r1/run-command.json": "c41fa168f6d6b681139b0212f0cbb36bd1e03dee077646ab66d076abf8502761",
+    "../antirez-compat-audit/evidence/q2-iq2-decode-lds-native128-r1/local-collection-check.json": "d9aa3ee395b394d9160bc57bbc06d309f3b39ea3778b8e29e3a80a0e2dc4b93d",
+    "../antirez-compat-audit/evidence/q2-iq2-decode-lds-native128-r1/release.json": "0d852d5fe4a0cebcb2139e20c891d67aa4fa71f06dd51375f7ee443c99925e25"
+  },
+  "run_exit_code": 0,
+  "input_tokens": 130925,
+  "decode_calls": 8,
+  "baseline_file": "config/q2-decode-down-rows-native128-performance-results.json",
+  "baseline": {
+    "prefill_ms": 97853.296131,
+    "prefill_tps": 1337.9723031989197,
+    "decode_ms": 306.494308,
+    "decode_tps": 26.101626657288527
+  },
+  "iq2_lds": {
+    "prefill_ms": 97840.147349,
+    "prefill_tps": 1338.1521139066247,
+    "decode_ms": 306.656405,
+    "decode_tps": 26.087829471554652
+  },
+  "delta_percent": {
+    "prefill_tps": 0.013439045582264164,
+    "decode_tps": -0.05285948617314018
+  },
+  "reported_four_outputs_exact": true,
+  "independent_quality_qualified": false,
+  "sustained_tg128_measured": false,
+  "q2_model_speedup_demonstrated": false,
+  "glm_gpu_tested": false,
+  "decision": "Keep IQ2 LDS as a lower-priority GLM shape-specific hypothesis; prioritize activation/scratch reuse and qualified common mechanisms. Do not describe it as a promoted Q2 model optimization."
+}

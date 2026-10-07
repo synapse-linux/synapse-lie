@@ -12,16 +12,24 @@ start numerical integration. These are transfer candidates, not GLM speedups.
 | Priority | Existing mechanism | GLM adaptation and acceptance |
 |---|---|---|
 |1|Reuse prepared activations and scratch across adjacent projections; pair shared Q8 gate/up|GLM uses4096→2048 shared experts, not2560→640. Reuse only the same activation encoding and completed lifetime; Q8_K and Q8_1 are different. Keep private scratch where routed and shared consumers overlap.|
-|2|IQ2 gate/up codebook in2KiB LDS; coalesced compressed reads|The Q2 component passed906 exact output comparisons; no GLM qualification exists. Test4096 input/2048 output/top8, retain sign/scale and reduction behavior, and implement GLM's routed SwiGLU clamp.|
+|2|Phase-specific dispatch and isolated compilation|Prefill tails remain prefill even at one token. Decode and speculative verification have distinct qualification. Keep compiler changes isolated from already qualified functions.|
 |3|Q2 down input reuse across four output rows|Port the grouping mechanism to2048→4096/top8/288. The current production entry is hardcoded640 logical/768 physical→2560/top10/512 and cannot be reused literally.|
 |4|Prefill routing by expert, shared tile metadata and existing intermediate buffer reuse|Use GLM's actual tile occupancy and288 experts. Scaled F16 intermediates from Qwen remain an arithmetic change requiring separate GLM quality checks, even with unchanged GGUF weights.|
-|5|Phase-specific dispatch and isolated compilation|Prefill tails remain prefill even at one token. Decode and speculative verification have distinct qualification. Keep compiler changes isolated from already qualified functions.|
+|5|IQ2 gate/up codebook in2KiB LDS; coalesced compressed reads|The Q2 component passed906 exact output comparisons, but the subsequent model run demonstrated no throughput gain. Keep a GLM-specific hypothesis for4096 input/2048 output/top8, with original sign/scale/reduction behavior and GLM's routed SwiGLU clamp.|
 
 The retained Qwen down grouping improved complete component latency6.96%; its
 unchanged original128K model trial observed a small decode gain. These facts
 motivate a candidate, not an inherited GLM throughput claim. The IQ2 LDS
-component timings were variable and its full-model gain remained unmeasured
-at this branch's fork. Source/result references:
+component timings were variable. Its new original130925-token/eight-decode
+model run completes on .157 and reports1338.152114 PP/26.087829 TG versus
+saved1337.972303/26.101627: +0.013439% PP and−0.052859% TG. The Q2 thread
+reports all four replies identical and releases at18:08:03UTC. Raw result,
+command exit0 and release hash0d852d5f are read locally without rerunning or
+modifying the Q2 worktree. This single observation demonstrates no model
+speedup; it is not sustained TG128 or independent task-quality qualification.
+LDS remains a lower-priority GLM hypothesis, not a promoted Q2 optimization.
+[New evidence reference](../config/glm53-q2-reuse-observation.json).
+Source/result references:
 [down grouping](Q2-DECODE-DOWN-ROWS.md), [IQ2 LDS](Q2-IQ2-DECODE-LDS.md),
 [phase dispatch](Q2-PHASE-DISPATCH.md).
 

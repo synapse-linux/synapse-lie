@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM reuse priorities follow new Q2 model evidence — 2026-10-07 UTC. The other
+thread's released original130925/8 IQ2 LDS run measures1338.152114 PP and
+26.087829 TG against saved1337.972303/26.101627. Raw result/exit0/release hash
+are checked read-only. No model speedup is demonstrated; keep LDS as a
+lower-priority GLM shape-specific hypothesis, not a promoted Q2 optimization.
+Activation/scratch reuse and phase-correct dispatch remain first. No test,
+GPU admission or parent-worktree modification occurs in this update.
+[Evidence reference](../config/glm53-q2-reuse-observation.json).
+
 Owner-directed GLM source reuse and test split — 2026-10-07 UTC. Functional
 tests may use .155/local workspace and its USB GLM GGUF; benchmark performance
 remains .157. The native C17 catalog admission exits0 on the USB copy, all six
