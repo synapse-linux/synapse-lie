@@ -1,8 +1,10 @@
 /* SPDX-License-Identifier: MIT */
 /* Link-time C17 provider for the existing LIE executor ABI. Numerical work is
  * exclusively the owned GLM session; no Gufo executor or CPU forward fallback. */
+#define _XOPEN_SOURCE 700
 #include "lie/glm53_session.h"
 #include "lie/glm53_tokenizer.h"
+#include "thread_stack.h"
 #include <math.h>
 #include <pthread.h>
 #include <stdatomic.h>
@@ -25,6 +27,7 @@ struct lie_sequence {
     float *logits;
     size_t tokens;
     atomic_bool cancelled;
+    lie_glm53_stack_guard caller_stack;
     int frontier, stopped, decoding;
 };
 static lie_status fail(lie_error *e, lie_status status, const char *message) {
@@ -185,8 +188,12 @@ lie_status lie_sequence_create(lie_model *m, lie_sequence **out, lie_error *e) {
     s->prefix=malloc((size_t)m->options.context_tokens*sizeof(*s->prefix));
     s->logits=malloc((size_t)lie_glm53_model_info(m->weights)->vocab*sizeof(*s->logits));
     if(!s->prefix || !s->logits){free(s->prefix);free(s->logits);free(s);return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate GLM sequence buffers");}
-    status=lie_glm53_session_open(m->weights,m->options.context_tokens,&s->session,e);
+    if(lie_glm53_stack_save(&s->caller_stack)!=0)
+        status=fail(e,LIE_BACKEND_FAILED,"Cannot capture GLM caller signal stack");
+    else status=lie_glm53_session_open(m->weights,m->options.context_tokens,&s->session,e);
     if(status!=LIE_OK){
+        if(lie_glm53_stack_restore(&s->caller_stack)!=0)
+            status=fail(e,LIE_BACKEND_FAILED,"Cannot restore GLM caller signal stack");
         if(status==LIE_BACKEND_FAILED)m->failed=1;
         free(s->prefix);free(s->logits);free(s);return status;
     }
@@ -196,6 +203,8 @@ lie_status lie_sequence_close(lie_sequence **out, lie_error *e) {
     if(!out || !*out)return LIE_OK;
     lie_sequence *s=*out; lie_status status=owner(s->model,e); if(status!=LIE_OK)return status;
     status=lie_glm53_session_close(&s->session,e);
+    if(lie_glm53_stack_restore(&s->caller_stack)!=0)
+        status=fail(e,LIE_BACKEND_FAILED,"Cannot restore GLM caller signal stack");
     if(status!=LIE_OK)s->model->failed=1;
     --s->model->sequences; free(s->prefix);free(s->logits);free(s);*out=NULL;return status;
 }

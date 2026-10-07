@@ -1,5 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM common benchmark r2 finishes its core job — 2026-10-07 UTC. Caller signal
+stack restoration removes the previous ASan thread-destruction error; original
+30-token input/49-token correct answer/stop remain exact. Bench JSON emits
+complete0. Actual process1/runner1 remains from LeakSanitizer408B/6 allocations
+originating in ROCr signals/event pool/queues; no sanitizer suppression, vendor
+patch or device reset. Native host5/5 suites and210 ABI/stack checks pass.
+Release21:21:31.479405UTC/SHAea4163c5, strong21:23:08.586660 retire all owned
+identities/groups, KFDempty, original lease free and unchanged6 model stats.
+Working generation/core binding does not close GPU sanitizer/process acceptance
+or .157 performance. Current GLM all hosts NONE; only source preparation remains.
+[Preserved actual outcomes](../config/glm53-existing-bench-functional-qualification.json).
+
+The first GLM common reactive-core benchmark execution on .155 completes
+30 original prompt tokens,49 output and stop, with the correct parity answer.
+Actual process1/runner1 occurs afterward in ASan alternate signal-stack
+teardown; no numerical-error report. Preserve the failure, release21:09:03.156366
+UTC/SHA2969726a and strong21:09:38.211637; all owned identities retire, KFDempty,
+original lease free/model6stat unchanged. New C17 provider save/restore preserves
+caller signal-stack ownership, without vendor patches or sanitizer suppression.
+Failed/successful mock library replacement on a worker passes with native
+ASan/UBSan/LSan; all5 host fixtures pass. Numerical graph/input/bench unchanged;
+real corrected r2 acceptance and .157 performance remain pending.
+[Functional acceptance](../config/glm53-existing-bench-functional-qualification.json).
+
 GLM reuses the existing benchmark — 2026-10-07 UTC. Owner correction removes
 the uncommitted GLM-specific benchmark prototype. All333 retained first-party
 core/bench files verify and stay unchanged; `synapse-lie-bench` now links the

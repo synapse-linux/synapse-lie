@@ -77,3 +77,50 @@ is a baseline for this model, not a gain relative to a different Qwen model.
 Raw host evidence: `evidence/glm53-existing-bench-host-r1`. The separately
 retained prototype host files do not qualify any model rate. Real GPU acceptance
 and .157 performance are recorded separately when executed.
+
+## First common-core model run and signal-stack ownership
+
+The .155 r1 common-core launch completes the original30-token parity prompt,
+49 confirmed output tokens and genuine stop. The decoded answer correctly
+explains `2k + (2m+1) = 2(k+m)+1`. It records one prefill call and50 AR decode
+calls, no batches/cache. CPU peak89.625°C. The process nevertheless exits1
+during thread destruction: ASan `UnsetAlternateSignalStack` cannot unmap a
+79040-byte non-page-aligned allocation. No numerical or heap-bounds report is
+present; that does not turn this process failure into a successful qualification.
+The unchanged original files, actual exit and independent closure are retained
+in [functional receipt](../config/glm53-existing-bench-functional-qualification.json).
+
+Upstream LLVM [signal-stack initialization](https://github.com/llvm/llvm-project/blob/main/llvm/lib/Support/Unix/Signals.inc)
+can replace a smaller current stack with a heap allocation; current
+[sanitizer teardown](https://github.com/llvm/llvm-project/blob/main/compiler-rt/lib/sanitizer_common/sanitizer_posix_libcdep.cpp)
+tracks ownership before unmapping. The installed runtime traceback uses an
+older no-argument teardown. These source observations suggest conflicting
+stack ownership during HIP/JIT initialization; the exact replacing library in
+this execution has not been instrumented. Downloaded source hashes and the
+decoded original-model answer are separate post-closure diagnostics in
+`evidence/glm53-signal-stack-diagnosis-r1`; no vendor source or driver is patched.
+
+The new provider saves the caller's per-thread signal-stack configuration before
+session admission and restores it after the last session call, including failed
+admission. It never frees another library's allocation or disables sanitizers.
+A native host fixture replaces the stack on a worker thread during both failed
+and successful mock admission, verifies exact restoration and exits cleanly
+under ASan/UBSan/LSan. All five host tests pass. The original numerical graph,
+benchmark source and input are unchanged. The corrected candidate needs its
+own fresh original-model run; host fixtures are not that acceptance.
+
+The corrected r2 original-weight run now finishes the common core benchmark
+with `complete/exit_code:0`, the same49 confirmed tokens/stop and exact saved
+output IDs. The earlier alternate-stack error is absent. CPU peak89.75°C.
+At process exit, LeakSanitizer reports408 bytes in6 allocations with originating
+frames in ROCr HSA signals, interrupt event pool and queue creation. Preserve
+actual process1/runner1 rather than claim a sanitized GPU pass. No suppression,
+driver change or device reset is introduced. The five native host fixtures,
+including210 ABI/stack checks, remain independently passed.
+
+R2 release21:21:31.479405UTC/SHAea4163c5 and strong21:23:08.586660 verify all
+owned identities/groups retired, empty global KFD, original lease free and
+unchanged model stats. Original generation and common-core execution now work;
+complete process sanitizer acceptance and the native .157 performance baseline
+remain separate unfinished qualifications. Nothing from this .155 run is
+reported as a .157 throughput result.

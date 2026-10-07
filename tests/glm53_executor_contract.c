@@ -1,9 +1,11 @@
 /* SPDX-License-Identifier: MIT */
 /* ABI lifetime/control fixture: literal synthetic logits and mock sessions.
  * No original weights, GPU access or CPU numerical model forward. */
+#define _XOPEN_SOURCE 700
 #include "lie/glm53_session.h"
 #include "lie/glm53_tokenizer.h"
 #include <pthread.h>
+#include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -17,6 +19,7 @@ static struct lie_gguf_catalog catalog;
 static const lie_glm53_info info={.vocab=8,.all_weights_bytes=123456};
 static unsigned checks,steps,opens,closes,live_sessions,tokenizer_calls;
 static int failure,stop_next,cancel_on_step;
+static void *library_stack;
 static lie_sequence *shared;
 #define CHECK(x) do {if(!(x)){fprintf(stderr,"Check failed %d: %s\n",__LINE__,#x);exit(1);}++checks;}while(0)
 lie_status lie_gguf_catalog_open(const char *p,lie_gguf_catalog **out,lie_error *e) {
@@ -48,6 +51,12 @@ lie_status lie_glm53_token_bytes(const lie_glm53_tokenizer *t,int32_t token,void
 }
 lie_status lie_glm53_session_open(const lie_glm53_model *m,uint32_t context,lie_glm53_session **out,lie_error *e){
     (void)e;CHECK(m==&weights && context>0);++opens;*out=NULL;
+    if(failure==4 || failure==5){
+        CHECK(!library_stack);library_stack=malloc(79040);CHECK(library_stack!=NULL);
+        stack_t replacement={.ss_sp=library_stack,.ss_size=79040};
+        CHECK(sigaltstack(&replacement,NULL)==0);
+        if(failure==4)return LIE_RESOURCE_LIMIT;
+    }
     if(failure==1)return LIE_RESOURCE_LIMIT;
     if(failure==3)return LIE_BACKEND_FAILED;
     *out=calloc(1,sizeof(**out));CHECK(*out!=NULL);++live_sessions;return LIE_OK;
@@ -76,6 +85,19 @@ static void *other_thread(void *arg){
     CHECK(lie_model_close(&copy,&e)==LIE_WRONG_OWNER && copy==m);
     CHECK(lie_sequence_close(&s,&e)==LIE_WRONG_OWNER && s==shared);
     lie_sequence_cancel(shared);return NULL;
+}
+static void *stack_replacement_thread(void *unused){
+    (void)unused;lie_error e={{0}};stack_t before,after;CHECK(sigaltstack(NULL,&before)==0);
+    for(failure=4;failure<=5;++failure){
+        lie_model *m=model(&e,8,3);lie_sequence *s=NULL;
+        lie_status expected=failure==4?LIE_RESOURCE_LIMIT:LIE_OK;
+        CHECK(lie_sequence_create(m,&s,&e)==expected);
+        if(s)CHECK(lie_sequence_close(&s,&e)==LIE_OK && !s);
+        CHECK(sigaltstack(NULL,&after)==0 && after.ss_sp==before.ss_sp && after.ss_size==before.ss_size &&
+              (after.ss_flags&SS_DISABLE)==(before.ss_flags&SS_DISABLE));
+        free(library_stack);library_stack=NULL;CHECK(lie_model_close(&m,&e)==LIE_OK && !m);
+    }
+    failure=0;return NULL;
 }
 int main(void){
     lie_error e={{0}};lie_model *m=NULL;lie_sequence *s=NULL,*second=NULL;unsigned before=steps;
@@ -141,6 +163,8 @@ int main(void){
     CHECK(lie_sequence_create(m,&s,&e)==LIE_BACKEND_FAILED && !s && opens==before);
     CHECK(lie_model_close(&m,&e)==LIE_OK && !live_sessions && opens==closes+2);
     failure=0;
+    CHECK(!pthread_create(&thread,NULL,stack_replacement_thread,NULL));CHECK(!pthread_join(thread,NULL));
+    CHECK(!library_stack && !live_sessions && opens==closes+3);
     printf("CPU GLM executor ABI fixture: %u checks pass; literal mock logits, no model forward or GPU access\n",checks);
     return 0;
 }

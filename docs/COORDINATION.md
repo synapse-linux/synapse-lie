@@ -4998,3 +4998,14 @@ non-use separately; no performance/GPU reservation follows. The next existing
 `synapse-lie-bench` GLM C1 functional proposal has its own frozen plan and needs
 new peer declarations, source/exe/model/boot/registry/KFD checks and EX|NB on
 the same original inode. None of these .155 windows admits .157 performance.
+
+Existing-bench GLM r1 releases21:09:03.156366UTC/SHA2969726a, strong21:09:38.211637:
+actual process1 from ASan alternate-stack teardown after a completed49-token
+correct answer. Its changed ownership candidate r2 receives fresh core/Q2
+non-use and original lease admission21:20:45.453129. It completes the same
+model/core job, resolves stack teardown, but process1 remains from408-byte ROCr
+LeakSanitizer evidence. Release21:21:31.479405/SHAea4163c5, strong21:23:08.586660
+verify supervisor2528343/start484977464 and child2528350/start484977469/group
+retired, KFDempty, original lease52/110474256 free, artifact hashes and unchanged
+six-field USB model identity. No pass, reset, suppression or .157 admission is
+inferred. Peers receive exact closure and GLM current all-host non-use.
