@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original F64 top-k and medium result sort
 
+Original small/large sort now has a separate C17 component and preserved
+source. Main top-k -> backup sort -> existing-ID gather/copies still needs
+integration. Existing medium sorted entries/layouts remain unchanged.
+[Broader sort boundary](CUDA-SORT.md).
+
 Current F32/F64 top-k and medium-sort numerical source now compiles on the
 ARM64/SM121 SDK after U32 stride deduction and constexpr compiler binding
 corrections. Original35 definition hashes are unchanged; GPU/CUB arithmetic

@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Original small/large backup sort now has standalone C17 control and preserved
+source. Two Debug/sanitizer controls and1470 independent original metadata cases
+pass;21 definitions are retained. Main sort/gather/copy/producer selection and
+new CUDA compilation/arithmetic remain open. Whole-engine/GPU/performance gates
+stay open. [Current scope](CUDA-SORT.md).
+
 Current original sampling numerical components now pass ARM64/SM121 SDK
 compilation, retaining33 reduction/35 top-k definition hashes. This closes
 component compile errors; device arithmetic, installed-vendor, main producer,

@@ -46,10 +46,30 @@
       "sha256": "3a8954dea06c4c9ba9426725e34eec15391ea7167b81d50ee718b58b58814312",
       "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/cuda/ScanUtils.cuh"
     },
+    "aten/src/ATen/cuda/cub-RadixSortKeys.cu": {
+      "bytes": 1780,
+      "sha256": "e57f4881bcc979c521f60c93c71617b8f6a92c3420c90b05584e5b7435f33d23",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/cuda/cub-RadixSortKeys.cu"
+    },
+    "aten/src/ATen/cuda/cub-RadixSortPairs.cuh": {
+      "bytes": 2205,
+      "sha256": "bd441acce468ffc362ce6c4a80bffb9ee276a3489e40fced7acee8c03df2d253",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/cuda/cub-RadixSortPairs.cuh"
+    },
+    "aten/src/ATen/cuda/cub.cu": {
+      "bytes": 1683,
+      "sha256": "d73ecd4c1047b720712175b3c839477cdb903bbb596c6d87f7fde6e97b565e8f",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/cuda/cub.cu"
+    },
     "aten/src/ATen/cuda/cub.cuh": {
       "bytes": 22500,
       "sha256": "cc430d2a7482edaff34b7b4ede7e5330ca18b9caf3333025a5d59aa9fe1ed111",
       "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/cuda/cub.cuh"
+    },
+    "aten/src/ATen/cuda/cub.h": {
+      "bytes": 3762,
+      "sha256": "be9c18a6781072348934c6b6429572f251a500046ef53ef62c801234ae98024b",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/cuda/cub.h"
     },
     "aten/src/ATen/cuda/detail/IntegerDivider.cuh": {
       "bytes": 4019,
@@ -136,6 +156,11 @@
       "sha256": "6c42e91d14b901b0cb26d31b000f0178c35941a355273c5dd0315760a1ccdc9e",
       "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/ScanUtils.cuh"
     },
+    "aten/src/ATen/native/cuda/Sort.cpp": {
+      "bytes": 4549,
+      "sha256": "2fda4881bf8a2ef392451f4d9c030f0629f3845acda86c2cc87f526bf625e6d5",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/Sort.cpp"
+    },
     "aten/src/ATen/native/cuda/Sort.cu": {
       "bytes": 12890,
       "sha256": "c86fc6cb4eebd24c78cdeb4bdc352b852c273d9577a0d83c1ea9396863c03984",
@@ -145,6 +170,11 @@
       "bytes": 401,
       "sha256": "4b6470ad091654aa2368d7e9c8b17a7b9a0ac26058babbdd3bdefea99ea3ba1d",
       "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/Sort.h"
+    },
+    "aten/src/ATen/native/cuda/SortStable.cu": {
+      "bytes": 9088,
+      "sha256": "7e696569ec7350dcf7ba4fd0cb3230224d71731ac1cf29d52dff24eddeb8c32b",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/SortStable.cu"
     },
     "aten/src/ATen/native/cuda/SortUtils.cuh": {
       "bytes": 13211,

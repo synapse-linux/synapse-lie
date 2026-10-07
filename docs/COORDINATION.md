@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Original small/large sort local implementation — 2026-10-07
+
+All work is local in feature/dgx-spark: six small official upstream files at
+the same PyTorch pin, C17 planning/enqueue and preserved numerical source, two
+Debug/two sanitizer CTests and1470 original HOST selector/geometry cases. No
+remote build/job/client/GPU/lease/window/waiter/reservation/handle is started.
+.157/.158/.161/TB/DS4 and stopped TensorFold reference remain unused. New CUDA
+and whole-model acceptance remain open; GPU/evaluation is deferred until the
+remaining functional implementation is complete. [Source/receipt](CUDA-SORT.md).
+
 ## Standalone sampling checker .158 SDK closure; GPU campaign deferred — 2026-10-07
 
 One separately admitted device-free C17 compile/link arm reuses the preserved

@@ -68,8 +68,10 @@ This qualifies HOST sampling/control only. The original main GPU producer
 still needs BF16 greedy argmax, BF16 concat/F32 selection or full-row readback
 integration, and nucleus BF16->F32->F64 scaling, F64 maxima/exp/floor, I64 mass
 sums, original padded shares/readback and whole-shard retry. Original F64
-top-k/medium sorted1024 source exists; original small and whole-shard large
-sorts and GPU arithmetic remain open.
+top-k/medium sorted1024 source exists; small and whole-shard large sorts now
+have standalone original source/C17 control. Main selection still needs the
+original large-sort column permutation -> existing-ID gather -> separate ID/
+value copies; CUDA arithmetic remains open. [Sort scope](CUDA-SORT.md).
 The existing F32 draft packet producer does not implement that nucleus branch.
 Main request sampling reconfiguration, grammar/probabilities/emission/done,
 collective verification selection and original warm/cut/prefix/pressure remain

@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Original small/large sort now has shared C17 control and preserved source:
+bitonic, warp merge, block radix and three original backup branches. Two Debug/
+sanitizer controls and1470 original HOST geometry cases pass. New CUDA/main
+sampling integration remain unqualified. [Exact scope](docs/CUDA-SORT.md).
+
 Current typed/F32 reductions, F32/F64 top-k/sort and draft packet components
 now compile on the ARM64/SM121 SDK:4 CUDA and21 C17 objects,14 archives. This
 is device-free compilation; GPU arithmetic and main/whole-engine integration

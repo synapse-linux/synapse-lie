@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
-# Current original sampling numerical components compile on the Spark SDK
+# Original sampling components: recorded Spark SDK scope
 
-The dedicated .158 ARM64/SM121 build now compiles current original typed/F32
+The recorded .158 ARM64/SM121 R5 build compiles original typed/F32
 reductions, F32/F64 top-k with medium sorted results, and draft packet production.
 Four CUDA and21 C17 objects produce14 component archives. This is compilation
 and artifact preservation; no GPU arithmetic/model forward or whole-engine
@@ -71,10 +71,12 @@ SDK receipt now proves component compilation. HOST12/sanitizer12 and geometry
 comparisons retain their prior source scopes. No additional HOST repetitions
 are needed for these numerical wrapper/flag-only changes.
 
-Next are equal-input original/native GPU operator checks, including actual CUB
-storage queries, BF16/NaN/tie/signed-zero/overflow behavior, then original main
-GPU producer/request integration and coherent whole-engine provider/consumer
-rebuild. Mass/shares/small/large sort/fallback, copy-index/single-engine,
+Next functional work is main producer/request integration, including original
+sort/gather/copy, mass/shares/readbacks/fallback. New standalone small/large sort
+source is HOST-qualified only and absent from R5. [Exact source scope](CUDA-SORT.md).
+After functional implementation, coherent whole-engine provider/consumer SDK
+rebuilding and equal-input original/native GPU operator checks, including CUB
+queries/BF16/NaN/tie/signed-zero/overflow, remain mandatory. Copy-index/single-engine,
 warm/cut/prefix/pressure and State/logit/token/stochastic/mixed/long/fault gates
 remain. Bench is AR; complete algorithm and matched repeated performance
 acceptance have not been achieved.

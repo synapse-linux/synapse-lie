@@ -1,5 +1,15 @@
 # Provenance and dependency boundaries
 
+Original small/large sort gains shared C17 control with21 mechanically retained
+PyTorch9186a08b2c definitions. Six official files (Sort.cpp/SortStable.cu and
+CUB declarations/pair/key wrappers/reference) are independently fetched at the
+same pin, retaining URL/byte/SHA inventory and original BSD3 notice. Generated
+numerical source/translated selectors remain MIT AND BSD-3-Clause; first-party
+contracts/dispatchers are MIT. Two original unguarded kernels are occupancy-only;
+six selected declarations add uniform guards. Existing55 numerical source files
+stay unchanged. No ATen runtime, sibling code, remote/GPU/model action or full
+algorithm/performance acceptance follows. [Current scope](../docs/CUDA-SORT.md).
+
 Current reduction/top-k original numerical source now compiles on the
 ARM64/SM121 SDK, preserving all33/35 extracted original definition hashes.
 Changes are private sum submission wrappers, compiler constexpr/lambda support

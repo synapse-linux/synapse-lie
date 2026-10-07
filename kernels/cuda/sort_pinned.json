@@ -1,0 +1,178 @@
+{
+  "cuda_compiled": false,
+  "definitions": [
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "fece213d93ba0eb48b75abb0845219490bdae3082600a89e5dd6b68795b1888a",
+      "needle": "__device__ __forceinline__ void WARP_SYNC(",
+      "original_sha256": "fece213d93ba0eb48b75abb0845219490bdae3082600a89e5dd6b68795b1888a",
+      "path": "aten/src/ATen/cuda/DeviceUtils.cuh",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "4fa28c4443540fb4d08de7ba3c2b873dc3183e884366686c533686b35794de47",
+      "needle": "template <typename T, std::enable_if_t<std::is_floating_point_v<T>, int> = 0>",
+      "original_sha256": "4fa28c4443540fb4d08de7ba3c2b873dc3183e884366686c533686b35794de47",
+      "path": "aten/src/ATen/NumericUtils.h",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "f8da6b17a31962de6cb4246a01be6aa2ff67c04fda06992f729de57670245872",
+      "needle": "template <typename Value>\nstruct DivMod",
+      "original_sha256": "f8da6b17a31962de6cb4246a01be6aa2ff67c04fda06992f729de57670245872",
+      "path": "aten/src/ATen/cuda/detail/IntegerDivider.cuh",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "a63416ddaa997a4a5be8ce4c28b8a285851669d773417d50ec3f0103fc2462b8",
+      "needle": "template <typename Value>\nstruct IntDivider",
+      "original_sha256": "a63416ddaa997a4a5be8ce4c28b8a285851669d773417d50ec3f0103fc2462b8",
+      "path": "aten/src/ATen/cuda/detail/IntegerDivider.cuh",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "dd1ec63e69ecd2eb0c2bf8bd30af09529fc3d1a4121ca20218d342c93ffa056e",
+      "needle": "template <>\nstruct IntDivider<unsigned int>",
+      "original_sha256": "dd1ec63e69ecd2eb0c2bf8bd30af09529fc3d1a4121ca20218d342c93ffa056e",
+      "path": "aten/src/ATen/cuda/detail/IntegerDivider.cuh",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "e4fa25a20a7489f937602de24471d2430fa035979c9a039dc6a76c4b644af785",
+      "needle": "template <int N> struct alignas(N) OpaqueType",
+      "original_sha256": "e4fa25a20a7489f937602de24471d2430fa035979c9a039dc6a76c4b644af785",
+      "path": "aten/src/ATen/cuda/cub.h",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "0813617b31356f7a1e869961e559067831877c95afe71869902dd1a30567fb97",
+      "needle": "template <> struct alignas(8) OpaqueType<8>",
+      "original_sha256": "0813617b31356f7a1e869961e559067831877c95afe71869902dd1a30567fb97",
+      "path": "aten/src/ATen/cuda/cub.h",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "78f08fab267189d544a74263224e0cf069b88a118f7dcd1fb824c1149a0e531c",
+      "needle": "template <typename scalar_t, bool handleNaN = false>\nstruct GTOp",
+      "original_sha256": "78f08fab267189d544a74263224e0cf069b88a118f7dcd1fb824c1149a0e531c",
+      "path": "aten/src/ATen/native/cuda/SortingCommon.cuh",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "e899ea0f67d3af08e2c74b603ca367c71053dbe64e22a4477a484ce1f947bf22",
+      "needle": "template <typename scalar_t, bool handleNaN = false>\nstruct LTOp",
+      "original_sha256": "e899ea0f67d3af08e2c74b603ca367c71053dbe64e22a4477a484ce1f947bf22",
+      "path": "aten/src/ATen/native/cuda/SortingCommon.cuh",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "e0dd943eb0e0ea8638571236f2ee7686e0136cc3656df5b3075692ee000e7831",
+      "needle": "template <typename T>\n__device__ inline void swapVars(",
+      "original_sha256": "e0dd943eb0e0ea8638571236f2ee7686e0136cc3656df5b3075692ee000e7831",
+      "path": "aten/src/ATen/native/cuda/SortUtils.cuh",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "8e4980865c06536b892522c5f61d5ba572700a48022d943718dc15c5238824ea",
+      "needle": "template <typename Comparator, typename K, typename V>\n__device__ inline void bitonicSwap(",
+      "original_sha256": "8e4980865c06536b892522c5f61d5ba572700a48022d943718dc15c5238824ea",
+      "path": "aten/src/ATen/native/cuda/SortUtils.cuh",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "260730800a14156b64d81135c6075d0b875de86d0273cc6577489723fd6708a7",
+      "needle": "template <int Power2SortSize, typename IndexType, typename Comparator,",
+      "original_sha256": "260730800a14156b64d81135c6075d0b875de86d0273cc6577489723fd6708a7",
+      "path": "aten/src/ATen/native/cuda/SortUtils.cuh",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": true,
+      "materialized_sha256": "ce3df170d8ccf182bbf6cd0ffebf59dcd5c08420970513c165d96ef912a41933",
+      "needle": "template <int KeyDims, int ValueDims, int block_dim_x, int max_block_dim_y,",
+      "original_sha256": "08b67be8c6925475fd08710239fb139acd4fb9eba28321b50ab0ad778df8ddfa",
+      "path": "aten/src/ATen/native/cuda/SortUtils.cuh",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": true,
+      "materialized_sha256": "09ee17bffaac359f7f7ec7e7344c4f442f8a1d98eebb28bd0c601c76a3366320",
+      "needle": "template <int KeyDims, int ValueDims, int sort_size, int max_block_dim_y,",
+      "original_sha256": "45f322996f7cf0d328ca49e75eb8b71c1f111934547e3c4a3db169743c937a63",
+      "path": "aten/src/ATen/native/cuda/SortUtils.cuh",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "08b67be8c6925475fd08710239fb139acd4fb9eba28321b50ab0ad778df8ddfa",
+      "needle": "template <int KeyDims, int ValueDims, int block_dim_x, int max_block_dim_y,",
+      "original_sha256": "08b67be8c6925475fd08710239fb139acd4fb9eba28321b50ab0ad778df8ddfa",
+      "path": "aten/src/ATen/native/cuda/SortUtils.cuh",
+      "purpose": "original occupancy query only"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "45f322996f7cf0d328ca49e75eb8b71c1f111934547e3c4a3db169743c937a63",
+      "needle": "template <int KeyDims, int ValueDims, int sort_size, int max_block_dim_y,",
+      "original_sha256": "45f322996f7cf0d328ca49e75eb8b71c1f111934547e3c4a3db169743c937a63",
+      "path": "aten/src/ATen/native/cuda/SortUtils.cuh",
+      "purpose": "original occupancy query only"
+    },
+    {
+      "kernel_guard_added": true,
+      "materialized_sha256": "d37dd2514ae526067286b0dd8bd6fd9fe4758bd6fcc4634cc4d26784f7bfe4e6",
+      "needle": "template <int KeyDims, int ValueDims,\n          int block_size, int items_per_thread,",
+      "original_sha256": "e9c436ca4692c3a1c3d8254b205e8723f67e9d32da9c325336a67eaf139dae73",
+      "path": "aten/src/ATen/native/cuda/SortUtils.cuh",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "0099f2875089593f69abf6f134f07e8c5dd1b3248a446fde9ea00c100c71c36b",
+      "needle": "struct offset_t {",
+      "original_sha256": "0099f2875089593f69abf6f134f07e8c5dd1b3248a446fde9ea00c100c71c36b",
+      "path": "aten/src/ATen/native/cuda/SortStable.cu",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": true,
+      "materialized_sha256": "8b9c4c72d9b2f0d2d1f75145cc7b0b8d091ffd3847de746c648a751322eb1b52",
+      "needle": "template <typename scalar_t>\n__global__ void sort_postprocess_kernel(",
+      "original_sha256": "61bf584766d2862fa0f72842987e01ac0b78302cdff74c8315f9348633fb48c5",
+      "path": "aten/src/ATen/native/cuda/SortStable.cu",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": true,
+      "materialized_sha256": "4cb9f02881bdceeb240d8d7ddfbdddfd0ff322f4e00e03657fa03abb89805584",
+      "needle": "C10_LAUNCH_BOUNDS_1(at::cuda::detail::CUDA_NUM_THREADS)\n__global__ void fill_index_and_segment_kernel(",
+      "original_sha256": "1c7d9373d0b0ad4aa1d12f004cb21447ee9244028eaa5ab5975de86caf835cdf",
+      "path": "aten/src/ATen/native/cuda/SortStable.cu",
+      "purpose": "execution"
+    },
+    {
+      "kernel_guard_added": true,
+      "materialized_sha256": "d0a998d56c42bda1d3654c593d45842e5a708cdd50d7bcaf7b347c9ee8c014f0",
+      "needle": "C10_LAUNCH_BOUNDS_1(at::cuda::detail::CUDA_NUM_THREADS)\n__global__ void fill_reverse_indices_kernel(",
+      "original_sha256": "5375aea9182267bf0f325e95f2b9a77159a2e3a9a88184c07c41aed1235f3e05",
+      "path": "aten/src/ATen/native/cuda/SortStable.cu",
+      "purpose": "execution"
+    }
+  ],
+  "gpu_arithmetic_tested": false,
+  "header_sha256": "77bff89f5ab5753c4fb6deb079a2eb2e3ee649ca184bc02cb4b30662d9138d71",
+  "schema": 1,
+  "upstream_commit": "9186a08b2c12b534aa935ca92e3f94834939c06a",
+  "whole_algorithm_parity": false
+}

@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original small and whole-shard backup sort under C17 control — 2026-10-07
+
+Independent ABI1 exposes bitonic/warp/block radix and three original stable
+backup branches for admitted contiguous F32/F64 cohorts. C17 preserves separate
+fill/per-row/global pair/segment-key/postprocess order, original OpaqueType<8>,
+I64 segmented/key/count types, IntDivider and bit ranges. Unguarded original
+kernels supply admission-only occupancy; SDK queries/loans are admitted once.
+Execution adds no allocation/query/event/worker/readback/wait or accepted State.
+Private workspace survives partial submission until retirement.
+
+Two Debug and two ASan/UBSan/LeakSanitizer CTests pass outside ptrace. Original
+small/medium methods over inert launch endpoints and unchanged large selector
+match1470 metadata cases. Scratch extents are contract-tested, outside that
+oracle. Generator retains21 original definitions, six uniform guards/two
+unguarded occupancy kernels; all55 previous numerical files remain unchanged.
+Six official files are independently fetched at the same pin; wrong SortKeys
+header404/exit1 is preserved. No remote job/build/lease/model/GPU/performance
+action occurs. Main sort/gather/copy/producer integration and the wider functional
+branches precede later SDK/GPU/performance gates. [Contract and receipt](CUDA-SORT.md).
+
 ## Sampling numerical checker SDK and implementation-first sequencing — 2026-10-07
 
 The standalone C17 checker compiles/links at exit0 against the preserved14 R5

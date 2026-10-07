@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Standalone cuda_sort.h ABI1 adds INPLACE supplied-key/I64-pair sort for1..4096
+and OUT_OF_PLACE sorted-key/row-column-permutation backup for>4096. SDK admission
+binds shape/dtype/direction/mode/occupancy/CUB version/storage. Unused loans are
+empty; used spans are checked/disjoint. Private CUB input/results/scratch can
+still be accessed after guard; retain loans through retirement. No accepted
+State/publication or engine capability follows. Existing public layouts remain;
+new provider/consumers need coherent SDK rebuilding after functional integration.
+[Original sort boundary](CUDA-SORT.md).
+
 Current source's typed/F32 reduction, F32/F64 top-k/sort and draft packet
 component provider archives now compile coherently on ARM64/SM121. Public
 layouts remain unchanged; corrected private CUDA launch bindings/flags still
