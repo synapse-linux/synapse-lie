@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Original sampling elementwise source now supplies63 definitions and shared
+C17 control for conversions/scaling/broadcast/exp/floor/fills. Separate NVIDIA
+dispatch paths and HOST reciprocal lifting remain. One Debug/sanitizer control
+and a HOST-only template syntax check pass. This advances source conversion;
+CUDA arithmetic and actual mass/shares/main producer selection remain open,
+followed by request/warm/cut/prefix/pressure and integrated GPU/performance gates.
+[Current scope](CUDA-POINTWISE.md).
+
 Original ordered top-k now composes unsorted selection, small/backup sort,
 existing-ID gather and separate ID/value copies in shared C17 source. Four
 Debug/sanitizer controls,408 original gather layouts and263 original top-k

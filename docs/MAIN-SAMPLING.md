@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original main sampling control and nucleus HOST rule
 
+Standalone original pointwise source and C17 control now provide conversions,
+HOST reciprocal/GPU multiply, row subtraction, exp/floor and fill operations.
+This supplies another dependency for original mass/shares composition; main
+producer integration and CUDA arithmetic remain open. [Exact scope](CUDA-POINTWISE.md).
+
 Original ordered top-k now composes selection/sort/existing-ID gather and
 separate ID/value copies in C17, with an independent reusable I64 gather for
 the later mass producer. This closes that standalone source dependency; main

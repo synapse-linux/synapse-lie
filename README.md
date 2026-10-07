@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Original sampling casts, scalar scaling, row subtraction, exp/floor and fills
+now have a standalone C17 contract and63 preserved numerical definitions.
+One Debug and one sanitizer control pass; HOST template syntax passes. CUDA
+compilation/arithmetic and main producer selection remain open. This component
+advances source conversion without claiming whole-engine parity or new measured
+performance. [Exact scope](docs/CUDA-POINTWISE.md).
+
 Original sorted top-k now has shared C17 selection/sort/existing-ID gather and
 separate ID/value copies for admitted F32/F64 widths, including full vocabulary.
 Four Debug/sanitizer controls pass;408 original gather layouts and263 original

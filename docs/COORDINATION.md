@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Local original pointwise source checkpoint — 2026-10-07
+
+feature/dgx-spark adds twelve sampling-path elementwise operations under C17
+control and63 original definitions. Debug/sanitizer controls and inert HOST
+template syntax pass; no CUDA arithmetic or model forward occurs. Twenty-two
+small official files are independently fetched at the recorded PyTorch pin.
+No own remote .158/.161/.157/TB job, build, client, container, lease, window,
+waiter, reservation or live handle is created. Prior remote closures and bounded
+peer build ACKs confer no future admission. All remaining functional work still
+precedes new GPU/evaluation campaigns. [Source/receipt](CUDA-POINTWISE.md).
+
 ## Local original gather/top-k ordering source checkpoint — 2026-10-07
 
 feature/dgx-spark adds original I64 gather and ordered F32/F64 top-k composition

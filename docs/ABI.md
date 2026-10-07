@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Independent cuda_pointwise.h ABI1 adds twelve sampling-domain cast/scalar/
+broadcast/exp/floor/fill operations. Private type facades stay inside numerical
+CUDA; C17 owns actual-pointer geometry, reciprocal scaling, stream/extent/
+alignment/alias validation and ordered guarded submission. Refusal is atomic;
+all loans remain private through caller retirement. No existing public layout,
+executor capability or accepted State publication changes. The new optional
+target requires a coherent SDK/provider/consumer build; HOST-only checks do
+not qualify CUDA arithmetic or main sampling selection. [Scope](CUDA-POINTWISE.md).
+
 Independent cuda_gather.h ABI1 and cuda_topk_order.h ABI1 add original contiguous
 I64 last-axis gather and all-admitted-width sorted F32/F64 top-k composition.
 Exact shape/direction/stream/guard/SDK bindings and cross-component consumed

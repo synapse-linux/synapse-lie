@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+Original PyTorch9186a08b2c pointwise/CUDALoops numeric source now retains63
+definitions across18 official files. Twenty-two untouched source files extend
+the same recorded URL/byte/SHA inventory, including BFloat16 header-only
+implementation and original ufunc add/generators. Private sampling-domain dtype
+facades add no ATen runtime or upstream types to C ABI. Three selected kernels
+gain uniform guards. Generated numerical source/translated C17 control remain
+MIT AND BSD-3-Clause, with original BSD3 notice; first-party contracts and
+dispatchers remain MIT. Original scalar reciprocal lifting and separate numeric
+operations are retained. HOST tests/template syntax/source hashes do not confer
+CUDA arithmetic, model, main integration or performance parity.
+[Current scope](../docs/CUDA-POINTWISE.md).
+
 Original PyTorch9186a08b2c scatter/gather assignment, opaque8 type,128x8 kernel,
 OffsetCalculator/dividers and device lambda are mechanically retained in the
 new gather port. Five independently fetched official files (ScatterGatherKernel,

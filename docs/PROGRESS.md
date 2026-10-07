@@ -1,6 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original sampling elementwise source and C17 control — 2026-10-07
+
+Shared cuda_pointwise.h ABI1 supplies twelve original sampling-path operations,
+including BF16/F32/F64/I64 casts, HOST double reciprocal followed by GPU
+multiplication, row-broadcast ufunc add(alpha=-1), exp, floor and fills.
+Generated source retains63 definitions from18 recorded original files; three
+execution kernels gain uniform guards. Dynamic128x4, aligned vector128x8,
+nocast vec1 fallback128x4 and legacy broadcast128x2 remain separate. Actual
+pointer alignment, singleton byte metadata and32-bit indexing are checked;
+used loans remain disjoint/private and unused inputs empty. No hot allocation,
+query/readback/event/worker/wait or accepted State publication is added.
+
+One Debug and one ASan/UBSan/LeakSanitizer CTest pass outside ptrace. HOST-only
+template syntax passes over inert declarations; source is never linked/evaluated.
+Regeneration/check0. Initial fixture compile2 and syntax-transform assertion1
+are preserved. Conditional-brace over-extraction, the NVIDIA source anchor and
+macro materialization are corrected before any CUDA compilation. Twenty-two
+untouched official files extend the same pinned source inventory. No remote
+job/build/lease/GPU/model/performance action occurs. New CUDA is uncompiled;
+mass/shares/main producer selection, request/warm/cut/prefix/pressure and whole
+algorithm/performance acceptance remain open. Bench stays AR.
+[Contract and receipt](CUDA-POINTWISE.md).
+
 ## Original ordered top-k and last-axis I64 gather — 2026-10-07
 
 Shared cuda_topk_order.h ABI1 composes original unsorted F32/F64 selection,
