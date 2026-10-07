@@ -83,8 +83,8 @@ binds source checkpointbfa3b732, unchanged333-file benchmark/core snapshot,
 Release build and five host fixtures, original model, one 2048-token prefill,
 C1/greedy/128-token output limit, zero warmups, one repetition and disabled
 prefix cache. It retains original stop behavior and existing native graphs.
-The native process acceptance and rates are pending until collection/release
-and independent closure; the .155 GPU LeakSanitizer failure remains separate.
+The native process and first .157 baseline pass below. The .155 GPU
+LeakSanitizer failure remains a separate, unsuppressed qualification failure.
 The first .157 source package omitted `src/models/glm53.c`: CMake generate
 exits 1 before compilation or GPU/model execution. Runner 1 and SSH transport 0
 are recorded separately. Ten artifacts verify before release21:41:43/SHA3bdc117f;
@@ -99,6 +99,56 @@ empty KFD, original leases free and unchanged model stats. R3 includes all
 89 normalized first-party dependencies from 53 compiler-generated dependency
 files of the passing local build. Both earlier source-preparation failures
 remain separate from inference qualification; the GLM graph and prompt do not change.
+
+## First native original-weight GLM baseline on .157
+
+R3 completes the existing shared reactive C core benchmark with native process,
+runner and SSH exit 0. Release build, all five host fixtures and actual-model
+tokenization also exit 0. The original physical input hash is exact, all 2048
+tokens are prefilled once and all 128 output tokens are confirmed by completed
+single-row decode calls. Finish is `length`, with original stop handling intact.
+Raw output starts with a planning note, then a structured analysis of the 48
+districts and 17 recurring teams actually represented in the supplied text.
+This coherent sample is functional evidence, not full model quality qualification.
+
+| Measured scope | Tokens | Seconds | Tokens/s |
+|---|---:|---:|---:|
+| Executor prefill | 2048 | 563.318767772 | 3.635596961 |
+| Executor decode | 128 | 54.476670666 | 2.349629638 |
+| Complete core client wall | 128 output | 643.942899861 | 0.198775388 |
+
+First confirmed token is observed after 589.465550533 seconds; this includes
+session admission and prompt work. `core_ready` is metadata readiness, not
+the completion of original weight registration. CPU peak is 82.625°C. There
+is no batch, cache hit, checkpoint capture, state transfer or speculative token.
+The generic compiled-core checkpoint codec flags do not imply an active GLM
+cache: this run has `state_format:none`, cache budget 0 and captures/retained
+bytes 0. One repetition and zero warmups provide an initial sample, not a full
+curve, model comparison, reactive speedup or established optimization gain.
+
+The benchmark's unchanged native [PNG](figures/glm53-native-core-2048.png) and
+[SVG](figures/glm53-native-core-2048.svg) show executor prefill, aggregate output
+per complete client wall and first-token latency. Their middle panel is **not**
+the pure decode rate; the table above derives that rate from the saved job's
+`output_tokens/decode_ns`. Native CSV/JSON and all raw jobs remain in
+`evidence/glm53-existing-bench-native2048-r3/graphs`.
+
+All 36 runtime artifacts (111838 bytes) are collected and hashed remotely
+before release22:09:52.037345UTC/SHAf124b6a8. Independent strong closure at
+22:13:13.090735 verifies 34 recorded identities/groups retired, empty global
+KFD, all five unchanged original leases free and model stat tuples unchanged.
+The local copy then verifies every recorded hash; it is not falsely described
+as having been collected locally before release. Source and evidence are
+persistent and no .157 data is cleaned up. No GLM job, lease or future GPU
+reservation remains. [Qualification receipt](../config/glm53-existing-bench-native2048-qualification.json).
+
+Original generation, common-core execution and this first native baseline now
+work. The separately preserved .155 ROCr-origin 408-byte LeakSanitizer report,
+HTTP integration, multi-message/tool templates, non-greedy sampling, native
+batches, MTP, state transfer and long-context curves remain outside this
+working slice. The current prefill still runs token by token and computes/
+downloads full logits at every position. These are future optimization
+candidates; their removal or any performance gain has not been measured here.
 
 The existing bench records completed prefill/decode calls separately from
 client wall/first-token latency. Session admission currently includes original

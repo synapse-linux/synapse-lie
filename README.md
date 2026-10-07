@@ -2,7 +2,8 @@
 
 This branch is integrating GLM5.3-Flash from the retained Q2 checkpoint.
 **GLM now generates a correct first response from the original weights on
-.155, through all45 GPU layers and the owned C17 session.**
+.155, through all45 GPU layers and the owned C17 session, and completes
+the existing shared-core benchmark on .157.**
 
 Implemented: C17 GGUF catalog and exact original-format binding, KDA/DSA state
 contracts, glm4 byte-BPE tokenization, original-format projections, KDA/DSA
@@ -14,13 +15,19 @@ The GPU KDA operator passes17
 causal steps at1/2/64 heads, comparing outputs and full states. These component
 results are separate from the first original-model response:24 prompt tokens,
 13 generated, correct2+2 answer and genuine stop, GPU/runner0. Broad task
-quality, HTTP and .157 throughput remain unqualified.
+quality, HTTP and long-context curves remain unqualified.
 [Functional integration](docs/GLM53-FIRST-GENERATION.md),
 [build and contracts](docs/GLM53-CONTRACT.md),
 [upstream numerical provenance](THIRD_PARTY_GLM.md).
 The owned GLM provider now links into the existing
 [`synapse-lie-bench`](docs/GLM53-LIE-BENCH.md), with its original C17 core,
 report and graph sources. No separate GLM benchmark executable is introduced.
+The first native .157 sample completes exactly 2048 real prompt tokens and
+128 confirmed output tokens: PP3.635596961/TG2.349629638 tokens/s, process0,
+C1/greedy/Low/cacheoff, one repetition and zero warmups. This is the initial
+sequential GLM baseline, not a gain over Qwen. Native graphs and full timings
+are linked in the benchmark documentation. The separate .155 ROCr-origin
+408-byte GPU LeakSanitizer failure remains preserved and unsuppressed.
 The Q2 history below is reference evidence, not GLM execution evidence.
 
 The four-row Q2 down model candidate now has explicit non-prefill dispatch;

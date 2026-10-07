@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM .157 existing-benchmark r3 is released — 2026-10-07 UTC. Fresh Core/Q2
+non-use follows exact plan257ae875/sourcearchivea27de9ef; admission21:59:01.588626
+holds the five original leases in established order. Native Release build,
+five CPU fixtures and original tokenization pass before the single PP2048/
+TG128 core benchmark. All phase/benchmark/runner/SSH exits are 0. Source and
+artifact directories are under persistent own `run/glm53-existing-bench-native2048-r3`.
+36 artifacts hash remotely before release22:09:52.037345UTC/SHAf124b6a8;
+independent strong22:13:13.090735 verifies34 identities/groups retired,
+global KFDempty, five original leases EX|NB/free and seven reference model
+plus GLM six-stat fields unchanged. Local copied evidence then matches all
+artifact hashes. Core and Q2 receive exact release/path/strong and own non-use.
+No GLM GPU/build/bench client, lease, window, waiter or future reservation remains.
+The .157 source-package r1/r2 failures are preserved pre-inference; they are
+not model runs. No service, device, dependency or existing remote data changes.
+
 ## GLM functional GPU protocol on .155 — 2026-10-07
 
 The owner directs functional GLM tests to local host192.168.5.155 and its USB

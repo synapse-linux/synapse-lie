@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM works in the existing benchmark — 2026-10-07 UTC. Native .157 r3 uses the
+unchanged C17 `synapse-lie-bench` through the shared reactive core and owned
+GLM GPU provider. Configure/build, five host fixtures, original tokenization,
+benchmark/runner/SSH all exit 0. Exactly 2048 real input tokens and 128 completed
+AR output tokens yield PP3.635596961 and TG2.349629638 tokens/s; finish `length`,
+zero cache/batches/MTP, CPU peak82.625°C. This is the first sequential GLM
+baseline, not a Qwen comparison or speedup. Raw output coherently analyzes the
+supplied project notes. Native PNG/SVG and full timings are retained.
+36 artifacts hash before remote release22:09:52.037345/SHAf124b6a8; independent
+strong22:13:13.090735 retires34 identities/groups, KFDempty, five original leases
+free and seven reference+GLM model stats unchanged. Local copy hashes match.
+No owned GPU window or future reservation remains. The separate .155408-byte
+ROCr-origin LSan failure stays unsuppressed; host lifetime sanitizers remain
+5/5 passed. HTTP/MTP/full quality and long-context acceptance are still open.
+[Native GLM result](../config/glm53-existing-bench-native2048-qualification.json),
+[table and existing native graph](GLM53-LIE-BENCH.md).
+
 GLM native benchmark input is frozen — 2026-10-07 UTC. The existing project-note
 workload and original GLM Low template/tokenizer yield exactly 2048 real tokens;
 roundtrip and segmented rendering agree, with no token padding or stop override.

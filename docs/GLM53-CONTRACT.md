@@ -82,8 +82,10 @@ is measured GPU residency or peak process memory.
 
 The model retains BOS154822, padding154821 and all three stop IDs:
 154820/154827/154829. Padding is not silently changed to the official config's
-154820. Tokenizer preprocessing and chat rendering still require implementation
-and comparison; accepting their metadata does not implement those functions.
+154820. This catalog validates metadata only. The separately owned glm4
+byte-BPE tokenizer now passes 96 original-vocabulary serial-reference and
+roundtrip cases, and the single-user Low renderer matches the original template.
+Multi-message/tool templates remain unsupported by the initial provider.
 
 ## State geometry and frontier
 
@@ -92,7 +94,9 @@ representation`0x474c5301`, a live model/configuration domain and separate
 latent/pool/tail component roles. `state_accept` recreates the expected layout
 and checks every field before any future transfer. It refuses foreign domains,
 Qwen layouts, altered precision, MTP state, missing sections and inconsistent
-frontiers. There is no implemented capture, restore, cancellation or rollback.
+frontiers. State capture, restore and rollback remain unimplemented. The
+separate GPU session/provider supports cancellation and suppresses late results;
+it does not turn a mutated cancelled session into a reusable saved checkpoint.
 
 Persistent trunk state follows the pinned antirez GPU graph's precision:
 
@@ -129,7 +133,9 @@ The inspector emits deterministic locale-neutral JSON schema
 stop/padding IDs and persistent-state categories. It explicitly reports
 `tensor_payload_read:false`, `gpu_access:false`, `ar_ready:false` and
 `memory_fit_verified:false`. It publishes no token-rate or inference metric.
-The shared HTTP and reactive flow remain unchanged by this slice.
+The catalog slice does not change HTTP. The separate owned provider now runs
+the existing benchmark through the shared reactive C core; this connection
+alone does not establish an inference speedup or GLM HTTP qualification.
 
 The owned C17 graph now connects original-format projections, mHC, MoE/shared
 FFN, KDA and latent MLA/DSA through all45 trunk layers; the first original-weight
@@ -137,7 +143,9 @@ answer and stop pass on .155. The single-user Low renderer is checked against
 the original template. The [common executor provider](GLM53-LIE-BENCH.md) now
 links to the existing benchmark, admitting C1 with explicit unsupported
 capabilities. Every new GPU component or model run requires fresh coordinated
-admission; .157 performance and broader quality still require execution.
+admission. The first .157 native common-core sample now passes: exact2048
+prefill/128 output, native process0 and verified closure. It is a sequential
+baseline; broader quality and long-context curves still require qualification.
 State transfers/rollback, MTP and vision require their own later qualification.
 
 ## Provenance
