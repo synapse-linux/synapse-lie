@@ -1,0 +1,79 @@
+{
+  "schema": "synapse-lie.glm53-test-targets.v1",
+  "owner_instruction": "Use .155 and its USB model for non-performance tests; retain .157 for performance benchmarks.",
+  "functional": {
+    "host": "192.168.5.155",
+    "access": "local",
+    "model_path": "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+    "observed_boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "model_identity": {
+      "st_dev": 2051,
+      "st_ino": 219741,
+      "st_size": 96505816384,
+      "st_mtime_ns": 1788618853720000000,
+      "st_ctime_ns": 1788618853720000000,
+      "st_atime_ns": 1791395604000000000
+    },
+    "catalog": {
+      "bytes_read": 9515198,
+      "sha256": "05a6c0949b3a03941a977d61eb90b14ac07b63706301abde2079b260dc515f7f",
+      "matches_157_catalog": true,
+      "model_identity_unchanged": true,
+      "tensor_payload_read": false,
+      "full_model_hash": false,
+      "exit_code": 0,
+      "at": "2026-10-07T17:58:05.374909+00:00"
+    },
+    "admission": {
+      "schema": "synapse-lie.glm53-admission.v1",
+      "architecture": "glm5-next",
+      "catalog_bytes": 9515198,
+      "data_offset": 9515200,
+      "tensor_count": 1412,
+      "weights_bytes": 96496299384,
+      "text_weights_bytes": 94219485432,
+      "trunk_layers": 45,
+      "kda_layers": 34,
+      "dsa_layers": 11,
+      "mtp_layers": 1,
+      "context_capacity": 131072,
+      "state_bytes": 1722491904,
+      "kda_bytes": 152633344,
+      "latent_bytes": 1476395008,
+      "pooled_bytes": 92274688,
+      "tail_bytes": 45056,
+      "token_logits_bytes": 1143808,
+      "bos": 154822,
+      "padding": 154821,
+      "stop_ids": [
+        154820,
+        154827,
+        154829
+      ],
+      "tensor_payload_read": false,
+      "gpu_access": false,
+      "ar_ready": false,
+      "mtp_ready": false,
+      "vision_ready": false,
+      "memory_fit_verified": false
+    },
+    "command_exit_code": 0
+  },
+  "performance": {
+    "host": "192.168.5.157",
+    "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+    "no_cross_host_throughput_comparison": true
+  },
+  "gpu_admission_required_for_both": true,
+  "gpu_jobs_started": false,
+  "full_model_payload_identity_verified": false,
+  "historical_157_cpu_runner": "tools/run-glm53-cpu-checks.py",
+  "historical_runner_scope": "Frozen .157 r1 evidence recipe; not a generic target selector; must not be repointed by replacing only the model path.",
+  "evidence": {
+    "evidence/glm53-usb-155-r1/access-discovery.json": "ad624e1a7246b32c01d47623afb4ba69ce8e9f3754e760dc094e611276370aff",
+    "evidence/glm53-usb-155-r1/catalog-hash.json": "1c740d426bd1a1c95f677ebb1d8ce155b64d3dc2bd5b2a264b59b61238ae857f",
+    "evidence/glm53-usb-155-r1/catalog.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-usb-155-r1/catalog.stdout": "8f038e9d41b6170b62a7a7aaccca9dcdacfa1c42fb7551d1dc13194714f05e61",
+    "evidence/glm53-usb-155-r1/command.json": "0d118c1202e418a5eee192066d3dae34fcbcc829e1cc286ce07f884ae3927ac9"
+  }
+}

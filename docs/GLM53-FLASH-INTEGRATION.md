@@ -88,6 +88,13 @@ imported from the sibling CachyOS/DS4 workspace and no DS4 service is changed.
 
 ## Next implementation slices
 
+Follow the owner's [Qwen/Q2 reuse priorities](GLM53-Q2-REUSE.md): common
+compressed projections, activation/scratch reuse and phase dispatch first;
+the already retained antirez source supplies GLM-specific operator semantics.
+Functional/correctness tests may now use .155 and its verified USB catalog;
+performance benchmarks remain on .157. This changes future test placement,
+not the historical .157 qualification evidence.
+
 1. Completed: bounded C17 catalog/config/binder and state description, with
    explicit unavailable execution capabilities. Preserves original GGUF formats
    and read-only/noatime identity. No full-model mapping or registration yet.

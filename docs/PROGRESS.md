@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Owner-directed GLM source reuse and test split — 2026-10-07 UTC. Functional
+tests may use .155/local workspace and its USB GLM GGUF; benchmark performance
+remains .157. The native C17 catalog admission exits0 on the USB copy, all six
+stat fields stay unchanged and the9515198-byte header hash equals .157's
+05a6c094. No payload read/hash or GPU job. Review prioritizes Q2 input/scratch
+reuse, IQ2 codebook LDS, four-row down and phase dispatch, adapted to GLM
+4096/2048/top8/288. Qwen's uncapped SwiGLU must gain the actual GLM clamp;
+its HC/GDN and scaled intermediates cannot be imported as equivalent operations.
+Existing antirez references cover KDA/denseQ4/indexer/MLA; no additional source
+is required to start those ports. [Reuse review](GLM53-Q2-REUSE.md),
+[test target identities](../config/glm53-test-targets.json).
+
 GLM C17 integration starts — 2026-10-07 UTC. Owned bounded GGUF catalog reader,
 exact original mixed-format tensor binder and KDA/DSA state description now
 build independently in `cmake/glm53`. Four verified LIE core ABI/layout files
