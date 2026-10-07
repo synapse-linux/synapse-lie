@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Original main grouped/nucleus sampling now composes the existing numerical
+ports in the shared C17 core and binds actual collective head logits, absolute
+positions and completed producer rows to partial verification. The collective
+bench selects it by default in source; prompt sampling retains original
+post-commit single-row order. Ten focused Debug/sanitizer controls and24 original
+HOST cohorts/102 tokens/182 operations pass over synthetic readbacks. This
+advances1:1 conversion; no new GPU/performance result follows. Full request,
+warm/cut, prefix and pressure branches still precede integrated acceptance.
+[Current main producer boundary](docs/CUDA-MAIN-SAMPLER.md).
+
+The following component checkpoints retain their recorded qualification scope;
+their earlier main-producer selection gaps are advanced by the source above.
+
 Original completed-packet choose_rows now has shared C17 full I64/F32 stable
 lexsort, original score/mask order and keyed draws. The prepared draft consumer
 selects it instead of heap candidate selection. Debug/sanitizer3 and221 original

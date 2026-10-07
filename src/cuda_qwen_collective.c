@@ -238,7 +238,7 @@ static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collecti
     }
     /* Everything below can submit ordered copies: uncertain failure poisons. */
     p->phase=LIE_QCOL_FAILED;
-    p->draft_valid=0;p->verify_valid=p->verify_pending=p->verify_count=0;
+    p->draft_valid=0;p->verify_valid=p->verify_pending=p->verify_count=0;p->sample_valid=p->sample_count=p->sample_joined=0;
     if(rows[1])for(uint32_t i=0;i<p->options.slots;++i) {
         lie_cache_slot_status s;TRY(lie_cache_policy_slot(p->policy,i,&s,e));
         if(s.phase==LIE_CACHE_SLOT_FILLING) {
@@ -326,6 +326,7 @@ static lie_status finish_commit(lie_cuda_qwen_collective *p,lie_error *e) {
     p->cycle_active=0;p->phase=LIE_QCOL_IDLE;++p->rounds;return LIE_OK;
 }
 static lie_status step(lie_cuda_qwen_collective *p,lie_error *e) {
+    if(p->phase==LIE_QCOL_SAMPLING)return lie_qcol_sample_step(p,e);
     if(p->phase==LIE_QCOL_DRAFT_STAGE || p->phase==LIE_QCOL_DRAFT_DEVICE)return lie_qcol_draft_step(p,e);
     if(p->phase==LIE_QCOL_IO) {uint32_t ready[2];for(unsigned r=0;r<2;++r)TRY(stage(p,p->batch+r,ready+r,e));if(ready[0] && ready[1])p->phase=LIE_QCOL_RUNNABLE;return LIE_OK;}
     if(p->phase==LIE_QCOL_RUNNABLE) {
@@ -358,7 +359,7 @@ lie_status lie_qcol_accept_prefix(lie_cuda_qwen_collective *p,lie_error *e) {
     TRY(arm(p,e));p->phase=LIE_QCOL_COMMIT;return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_accept(lie_cuda_qwen_collective *p,lie_error *e) {
-    TRY(lie_qcol_owner(p,0,e));if(p->phase!=LIE_QCOL_READY)return fail(e,LIE_INVALID,"Collective candidate is not ready");
+    TRY(lie_qcol_owner(p,0,e));if(p->phase!=LIE_QCOL_READY && p->phase!=LIE_QCOL_SAMPLED)return fail(e,LIE_INVALID,"Collective candidate is not ready");
     p->verify_valid=p->verify_pending=0;
     return lie_qcol_accept_prefix(p,e);
 }
@@ -384,7 +385,7 @@ lie_status lie_qcol_state_reset(lie_cuda_qwen_collective *p,uint32_t slot,lie_er
     for(unsigned j=0;j<6;++j)if(zero[j].bytes)TRY(result(cudaMemsetAsync(zero[j].data,0,(size_t)zero[j].bytes,p->stream),e));
     memset(p->slots->states[slot].cur,0,sizeof(p->slots->states[slot].cur));for(uint32_t j=0;j<p->view.layout->state.history_rows;++j)p->slots->states[slot].history[j]=p->c->ple_eos;
     TRY(lie_qcol_retire(p,p->prompt_lasts+slot,e));
-    p->positions[slot]=p->pending_kept[slot]=p->mtp_positions[slot]=p->mtp_drafted[slot]=0;p->draft_valid=p->verify_valid=0;
+    p->positions[slot]=p->pending_kept[slot]=p->mtp_positions[slot]=p->mtp_drafted[slot]=0;p->draft_valid=p->verify_valid=p->sample_valid=0;
     return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_reset(lie_cuda_qwen_collective *p,uint32_t slot,lie_error *e) {
@@ -406,6 +407,7 @@ lie_status lie_cuda_qwen_collective_close(lie_cuda_qwen_collective **out,lie_err
         if(s.phase!=LIE_CUDA_COMPLETION_FAILED) {uint32_t done=0;TRY(lie_cuda_completion_observe(p->completion,p->completion_ticket,&done,e));if(done)TRY(lie_cuda_completion_retire(p->completion,p->completion_ticket,e));}
         p->completion_ticket=(lie_cuda_completion_ticket){0};
     }
+    if(p->sampler){TRY(lie_cuda_sampling_streams_abort(p->sampler,e));TRY(lie_cuda_sampling_streams_close(&p->sampler,e));}
     TRY(lie_cuda_completion_close(&p->completion,e));TRY(lie_cache_policy_close(&p->policy,e));
     /* Failed numerical work cannot reuse a pending context. The cycle's
      * failure/retirement machinery must drain it before States are freed. */
@@ -425,6 +427,7 @@ lie_status lie_cuda_qwen_collective_close(lie_cuda_qwen_collective **out,lie_err
     if(p->memory_pinned) {TRY(lie_cuda_memory_unpin(p->memory,e));p->memory_pinned=0;}
     lie_draft_chain_close(&p->draft_chain);free(p->draft_keep);free(p->draft_map);
     free(p->verify_workspace);free(p->verify_parents);free(p->verify_path);free(p->verify_tokens);
+    free(p->sampling_positions);free(p->sampling_tokens);free(p->samples);
     free(p->ngram_ids);free(p->absorb_tokens);free(p);*out=NULL;return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_cancel(lie_cuda_qwen_collective *p,lie_error *e) {

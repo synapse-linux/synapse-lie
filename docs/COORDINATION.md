@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Local original main collective sampler checkpoint — 2026-10-07
+
+feature/dgx-spark selects the shared original grouped/nucleus sampling owner
+in actual collective decode/prompt/partial-verification source and the default
+collective bench. Only necessary focused HOST Debug/sanitizer and unchanged
+original AST/synthetic-readback controls run. No CUDA SDK rebuild, GPU/model/
+performance campaign, upstream fetch, reference restart or remote action occurs.
+No own .158/.161/.157/TB job/build/client/lease/window/waiter/reservation/live
+handle is created. Finish remaining functional request/warm/cut/prefix/pressure
+work before integrated original-weight GPU qualification, matched comparative
+benchmarks and Terminal Bench last. Peer admission/closures remain peer-owned
+information, not this worktree's admission. [Contract and receipt](CUDA-MAIN-SAMPLER.md).
+
 ## Local original completed-packet sampling checkpoint — 2026-10-07
 
 feature/dgx-spark preserves complete original HOST candidate ordering/score

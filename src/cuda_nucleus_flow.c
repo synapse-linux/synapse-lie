@@ -47,10 +47,27 @@ lie_status lie_cuda_nucleus_flow_create(const lie_cuda_nucleus_flow_options *o,l
     lie_cuda_nucleus_flow *p=calloc(1,z.owner_bytes);
     if(!p)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate nucleus flow owner");
     if(lie_nucleus_flow_aliases(o,&z,p,z.owner_bytes)) {free(p);return fail(e,LIE_INVALID,"Nucleus operands alias owned control storage");}
-    p->options=*o;p->sizes=z;p->owner=pthread_self();p->device=device;p->picks=(lie_nucleus_pick *)(p+1);
+    p->options=*o;p->sizes=z;p->admitted=z;p->owner=pthread_self();p->device=device;p->picks=(lie_nucleus_pick *)(p+1);
     p->status=(lie_cuda_nucleus_flow_status){.phase=LIE_NUCLEUS_FLOW_IDLE,.rows=o->mass.rows,.width=o->mass.columns};
     lie_status r=lie_nucleus_create(&z.draw,&p->draw,e);if(r!=LIE_OK){free(p);return r;}
     *out=p;return LIE_OK;
+}
+lie_status lie_cuda_nucleus_flow_bind_idle(lie_cuda_nucleus_flow *p,const lie_cuda_nucleus_flow_options *o,lie_error *e) {
+    TRY(owner(p,e));
+    if(!o || p->status.phase!=LIE_NUCLEUS_FLOW_IDLE || p->status.needs_drain ||
+       o->completion!=p->options.completion || o->mass.stream!=p->options.mass.stream)
+        return fail(e,LIE_INVALID,"Nucleus rebind requires the retired original queue and completion");
+    lie_cuda_nucleus_flow_sizes z;TRY(lie_cuda_nucleus_flow_plan(o,&z,e));
+    if(z.draw.max_rows>p->admitted.draw.max_rows || z.draw.max_candidates>p->admitted.draw.max_candidates ||
+       z.draw.physical_vocabulary!=p->admitted.draw.physical_vocabulary ||
+       lie_nucleus_flow_aliases(o,&z,p,p->admitted.owner_bytes))
+        return fail(e,LIE_INVALID,"Nucleus rebind exceeds or aliases admitted HOST storage");
+    TRY(idle_bridge(p,e));TRY(sdk(o,&z,e));
+    /* Address checks retain the actual allocation extent after a smaller
+     * shape rebind. The draw owner itself retains its creation capacities. */
+    z.owner_bytes=p->admitted.owner_bytes;z.metadata_bytes=p->admitted.metadata_bytes;
+    p->options=*o;p->sizes=z;p->status.rows=o->mass.rows;p->status.width=o->mass.columns;
+    p->positions=NULL;return LIE_OK;
 }
 static int matches(lie_cuda_nucleus_flow *p,lie_cuda_nucleus_flow_ticket t) {
     return t.owner==p && t.generation && t.generation==p->status.generation;
@@ -83,7 +100,7 @@ lie_status lie_cuda_nucleus_flow_begin(lie_cuda_nucleus_flow *p,const uint64_t *
         !positions || pos%_Alignof(uint64_t) || (uint64_t)p->status.rows*8>UINTPTR_MAX-pos ||
         !sampling || !isfinite(sampling->temperature) || sampling->temperature<=0.0 || sampling->top_k ||
         !isfinite(sampling->top_p) || sampling->top_p<0.0 || sampling->top_p>1.0 ||
-        !isfinite(min_p) || min_p<0.0 || min_p>1.0 ||
+        !isfinite(min_p) || min_p<0.0 ||
         lie_nucleus_flow_aliases(&p->options,&p->sizes,positions,(uint64_t)p->status.rows*8) ||
         lie_nucleus_flow_overlap((lie_cuda_span){(void *)positions,0},(uint64_t)p->status.rows*8,(lie_cuda_span){p,0},p->sizes.owner_bytes) ||
         lie_nucleus_flow_overlap((lie_cuda_span){out,0},sizeof(*out),(lie_cuda_span){(void *)positions,0},(uint64_t)p->status.rows*8))

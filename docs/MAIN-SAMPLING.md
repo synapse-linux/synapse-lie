@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original main sampling control and nucleus HOST rule
 
+The grouped/nucleus GPU producer now composes these contracts in an actual
+shared C17 owner. Collective decode and post-commit prompt joins bind original
+BF16 logits/absolute positions; producer IDs select partial verification.
+The bench defaults to this source path, remaining AR. Ten focused Debug/
+sanitizer controls and24 unchanged-original HOST cohorts match102 tokens/182
+operations over synthetic readbacks. Integrated CUDA/model/performance and
+full request/warm/cut/prefix/pressure acceptance remain open.
+[Current producer contract and receipt](CUDA-MAIN-SAMPLER.md).
+
+The following component records retain their earlier qualification scope;
+the producer source above advances their main-selection gaps.
+
 Completed F32/I64 packets now use a shared C17 original choose_rows consumer:
 both stable key sorts precede top-k clipping, keyed scores precede masks and
 negative-infinity candidates remain. The actual draft consumer selects it;

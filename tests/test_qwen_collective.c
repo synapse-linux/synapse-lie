@@ -2,6 +2,7 @@
 /* Actual collective/State/allocator owners, inert DEVICE endpoints. Tests
  * composition, ownership and launch geometry; never numerical CPU inference. */
 #define LIE_QWEN_GDN_FIXTURE_MAIN prior_gdn_main
+#define __wrap_calloc prior_collective_calloc
 #define cudaMemcpyAsync prior_copy
 #define cudaFree prior_free
 #define cudaEventQuery prior_event_query
@@ -11,6 +12,7 @@
 #define lie_cuda_gdn_tree_enqueue prior_tree_enqueue
 #define lie_cuda_gdn_tree_guard_enqueue prior_tree_guard
 #include "test_qwen_gdn.c"
+#undef __wrap_calloc
 #undef cudaMemcpyAsync
 #undef cudaFree
 #undef cudaEventQuery
@@ -26,7 +28,10 @@
 #include "lie/cuda_mtp_input.h"
 #include "lie/qwen_mtp_weights.h"
 #include "cuda_draft_packet_internal.h"
+#include "cuda_sampling_streams_internal.h"
 #include <math.h>
+static unsigned main_heap_calls;
+void *__wrap_calloc(size_t n,size_t m) {++main_heap_calls;return prior_collective_calloc(n,m);}
 static lie_qwen_mlx_config cfg;
 static lie_qwen_layer_weights host_layers[4];
 static lie_cuda_qwen_layer_weights device_layers[4];
@@ -38,6 +43,8 @@ static lie_qcol_batch *mtp_active;
 static lie_cuda_qwen_collective *absorb_owner;
 static lie_cuda_qwen_collective *draft_owner;
 static lie_cuda_qwen_collective *verify_owner;
+static lie_cuda_sampling_streams *main_sampling;
+static int main_sample_read(void *,const void *,size_t);
 static uint32_t verify_device_count,verify_device_start,verify_positions[16],verify_shifts[16];
 static unsigned draft_source_kind[16],draft_source_row[16],draft_source_count;
 static unsigned fail_completion_arm,fail_completion_observe,draft_status_fault;
@@ -99,6 +106,7 @@ static cudaError_t packet_fixture_copy(void *dst,const void *src,size_t n) {
 }
 cudaError_t cudaMemcpyAsync(void *dst,const void *src,size_t n,int kind,cudaStream_t stream) {
     assert(n && stream==compute_stream);if(fault())return cudaErrorUnknown;
+    if(kind==cudaMemcpyDeviceToHost && main_sampling && main_sample_read(dst,src,n))return cudaSuccess;
     if(kind==cudaMemcpyDeviceToHost && n!=4)return packet_fixture_copy(dst,src,n);
     if(draft_owner && kind==cudaMemcpyDeviceToDevice) {
         uintptr_t destination=(uintptr_t)dst,input=(uintptr_t)draft_owner->mtp.b.tensors[LIE_QWB_MTP_IN].data;
@@ -163,6 +171,9 @@ lie_status lie_cuda_topk_scan_prepare(const lie_cuda_topk_sizes *z,void *stream,
 }
 lie_status lie_cuda_topk_scan_check(const lie_cuda_topk_scan_plan *plan,lie_error *e) {(void)e;assert(plan->cub_version==300400);return packet_sdk_fail?LIE_INVALID:LIE_OK;}
 lie_status lie_cuda_topk_enqueue(const lie_cuda_topk_args *a,lie_error *e) {
+    if(main_sampling && a->input.data==lie_ss_device(main_sampling,LIE_SS_F32,(uint64_t)a->rows*a->columns*4).data) {
+        lie_cuda_topk_sizes z;require(lie_cuda_topk_validate(a,&z,e),e);++queued;return LIE_OK;
+    }
     lie_cuda_topk_sizes z;require(lie_cuda_topk_validate(a,&z,e),e);assert(a->input.data==(char *)packet_args.arena.data+packet_args.layout.f32_offset);
     packet_event(6);++queued;return packet_fail==packet_op_count?LIE_BACKEND_FAILED:LIE_OK;
 }
@@ -203,6 +214,7 @@ int lie_cuda_completion_fd(const lie_cuda_completion *p,unsigned kind) {(void)p;
 lie_status lie_cuda_completion_observe(lie_cuda_completion *p,lie_cuda_completion_ticket t,uint32_t *done,lie_error *e) {(void)e;assert(t.owner==p && p->armed);*done=0;if(fail_completion_observe)return LIE_BACKEND_FAILED;if(wait_gpu) {--wait_gpu;return LIE_OK;}queued=0;*done=1;return LIE_OK;}
 lie_status lie_cuda_completion_retire(lie_cuda_completion *p,lie_cuda_completion_ticket t,lie_error *e) {(void)e;assert(t.owner==p && p->armed);p->armed=0;return LIE_OK;}
 lie_status lie_cuda_completion_snapshot(lie_cuda_completion *p,lie_cuda_completion_state *s,lie_error *e) {(void)e;*s=(lie_cuda_completion_state){.phase=p->armed?LIE_CUDA_COMPLETION_ARMED:LIE_CUDA_COMPLETION_IDLE};return LIE_OK;}
+lie_status lie_cuda_completion_stream(lie_cuda_completion *p,void **s,lie_error *e) {(void)e;assert(p && s);*s=compute_stream;return LIE_OK;}
 lie_status lie_cuda_completion_close(lie_cuda_completion **p,lie_error *e) {(void)e;if(*p)assert(!(*p)->armed);free(*p);*p=NULL;return LIE_OK;}
 lie_status lie_cuda_hc_upmix_prepare(int d,int major,int minor,uint32_t sms,uint32_t th,void *s,lie_cuda_span b,lie_cuda_hc_upmix_qualification *out,lie_error *e) {
     (void)d;(void)major;(void)minor;(void)sms;(void)th;(void)s;(void)b;(void)e;*out=(lie_cuda_hc_upmix_qualification){.passed=1};return LIE_OK;}
@@ -821,7 +833,9 @@ static void verification_controls(unsigned quiet) {
     }
     if(!quiet)puts("Collective verify: 20 prefix/mixed controls, next-round operands and five failed-commit retirements passed (HOST metadata only)");
 }
+#include "sampling_streams_collective_fixture.h"
 int main(int argc,char **argv) {
+    if(argc==2 && !strcmp(argv[1],"--sampling")) {model();main_sampling_controls();lie_qwen_ngram_destroy(&ngram);return 0;}
     if(argc==2 && (!strcmp(argv[1],"--verify") || !strcmp(argv[1],"--verification-traces"))) {model();verification_controls(!strcmp(argv[1],"--verification-traces"));lie_qwen_ngram_destroy(&ngram);return 0;}
     if(argc==2 && (!strcmp(argv[1],"--packets") || !strcmp(argv[1],"--packet-traces"))) {model();packet_controls(!strcmp(argv[1],"--packet-traces"));lie_qwen_ngram_destroy(&ngram);return 0;}
     if(argc==2 && (!strcmp(argv[1],"--draft") || !strcmp(argv[1],"--chains"))) {model();mtp_draft_controls(!strcmp(argv[1],"--chains"));lie_qwen_ngram_destroy(&ngram);return 0;}

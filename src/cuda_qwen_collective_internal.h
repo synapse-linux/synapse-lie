@@ -54,6 +54,13 @@ struct lie_cuda_qwen_collective {
     uint32_t weights_pinned,memory_pinned,pipeline_pinned,slots_held,drained;
     lie_cuda_completion *completion;
     lie_cuda_completion_ticket completion_ticket;
+    lie_cuda_sampling_streams *sampler;
+    lie_cuda_sampling_streams_ticket sampling_ticket;
+    uint64_t *sampling_positions;
+    int32_t *sampling_tokens;
+    lie_cuda_qwen_collective_sample *samples;
+    uint32_t sampling_role,sampling_prompt,sample_count,sample_valid,sample_joined;
+    uint64_t sample_round;
     lie_cuda_span controls,pinned,temporary[6];
     uint32_t positions[LIE_QCOL_SLOTS],capacities[LIE_QCOL_SLOTS],pending_kept[LIE_QCOL_SLOTS];
     uint32_t mtp_positions[LIE_QCOL_SLOTS];
@@ -124,6 +131,7 @@ lie_status lie_qcol_absorb_validate(lie_cuda_qwen_collective *,const lie_cuda_qw
 lie_status lie_qcol_absorb_begin(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_window *,uint32_t,const lie_cuda_qwen_collective_absorb *,uint32_t,lie_error *);
 lie_status lie_qcol_absorb_finish(lie_cuda_qwen_collective *,uint32_t *,lie_error *);
 lie_status lie_qcol_draft_step(lie_cuda_qwen_collective *,lie_error *);
+lie_status lie_qcol_sample_step(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_allocate(lie_cuda_qwen_collective *,uint64_t,lie_cuda_span *,lie_error *);
 lie_status lie_qcol_retire(lie_cuda_qwen_collective *,lie_cuda_span *,lie_error *);
 lie_status lie_qcol_owner(lie_cuda_qwen_collective *,uint32_t,lie_error *);

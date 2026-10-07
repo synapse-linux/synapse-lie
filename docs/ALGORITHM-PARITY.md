@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Original sample_streams/sample_rows now have a shared C17 GPU/HOST controller
+selected by the actual collective and default collective bench in source.
+Original nucleus-first/group launch/readback order, complete-order picker,
+absolute State positions and producer-owned partial verification are connected.
+Debug10/sanitizer10 and24 unchanged-original HOST cohorts/102 tokens/182 logical
+operations pass over explicit synthetic readbacks. This advances functional
+1:1 conversion without a new GPU/math/model/performance claim. Full request,
+warm/cut/prefix/pressure and coherent integrated acceptance still remain.
+[Current main selection boundary](CUDA-MAIN-SAMPLER.md).
+
+Earlier component records below retain their original qualification scope;
+the current producer advances their source-selection gaps, not GPU acceptance.
+
 Original exact_sampling.choose_rows now has shared C17 full two-pass stable
 I64/F32 indirect sort, original keyed score/mask order and first-index argmax.
 The actual draft packet consumer selects it; heap candidate selection/mask
@@ -208,10 +221,10 @@ prompt priority/starvation/share and selected-prompt PLE read-ahead. C1/C2
 greedy output matches qualify those recorded executions, not every original
 branch. Three substantial functional groups remain:
 
-1. Complete main GPU sampling and request/output speculative integration,
-   selecting the HOST-qualified grouping/nucleus controller above in the
-   actual collective/request path;
-   following the HOST-qualified verification/partial acceptance above; sampling
+1. Complete request/output speculative orchestration, grammar/capture/emission/
+   done and chained draft selection. The actual main grouped/nucleus producer
+   and collective verification binding are now selected in source, but the
+   bench still runs AR and GPU qualification is open. Sampling
    reconfiguration, copy-index/single-engine draft branches and original
    constructor synthetic warmup, partial cut and retirement/reset sequence.
 2. Connect remembered-prefix ownership, snapshot/restore and speculative

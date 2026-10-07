@@ -26,8 +26,9 @@ typedef struct {
  * BF16 argmax reads BF16 directly, accumulates Float/I64 and outputs I64 only;
  * F64 max keeps both F64 values and I64 indices as original max(...).values;
  * I64 sum accumulates/outputs I64. Whole cohorts are preserved.
- * Input base must align to four scalar elements; per-row unaligned heads/tails
- * remain original. Output vectors in singleton reductions therefore match.
+ * Input-vector/scalar paths accept scalar-aligned base slices and retain the
+ * original head/tail alignment inside ReduceOp. Output-vector paths require
+ * the admitted vector alignment. Singleton reductions retain their geometry.
  * BF16 argmax columns1 uses original fill_, a separate unported branch: refuse
  * explicitly. Other singleton reductions use original coalesced geometry.
  * The original 32-bit byte-index bound is retained; errors preserve output. */

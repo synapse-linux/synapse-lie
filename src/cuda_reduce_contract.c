@@ -37,7 +37,10 @@ lie_status lie_cuda_reduce_validate(const lie_cuda_reduce_args *a,lie_cuda_reduc
     if(r!=LIE_OK)return r;
     lie_cuda_span spans[]={a->input,a->values,a->indices,a->scratch,a->guard};
     uint64_t bytes[]={z.input_bytes,z.values_bytes,z.indices_bytes,z.scratch_bytes,4};
-    uint32_t align[]={z.scalar_bytes*4,8,8,16,4};
+    /* Original ReduceOp aligns each input-vector slice's head itself. Only
+     * output-vector loads require aligned whole base storage; scalar and
+     * input-vector paths accept scalar-aligned sliced rows without a copy. */
+    uint32_t align[]={z.scalar_bytes*z.config.output_vec_size,8,8,16,4};
     for(uint32_t i=0;i<5;++i)if(!span(spans[i],bytes[i],align[i]))return fail(e,"Invalid CUDA typed-reduction loan");
     for(uint32_t i=0;i<5;++i)for(uint32_t j=i+1;j<5;++j)if(bytes[i] && bytes[j]) {
         uintptr_t x=(uintptr_t)spans[i].data,y=(uintptr_t)spans[j].data;

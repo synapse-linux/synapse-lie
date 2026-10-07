@@ -49,6 +49,12 @@ lie_status lie_cuda_nucleus_flow_plan(const lie_cuda_nucleus_flow_options *,lie_
  * Existing bridge is exclusively borrowed; other consumers cannot arm it or
  * mutate queued loans until this owner releases its phase. */
 lie_status lie_cuda_nucleus_flow_create(const lie_cuda_nucleus_flow_options *,lie_cuda_nucleus_flow **,lie_error *);
+/* IDLE-only rebind to another preadmitted shape/loan set. Exact component/SDK
+ * validation precedes replacement; rows/candidates/physical vocabulary cannot
+ * exceed creation capacity. Reuses owned draw/pick storage and the SAME
+ * completion/queue/device. No query/allocation/submission or RNG advancement.
+ * Caller has retired previous loans; refusal preserves the idle binding. */
+lie_status lie_cuda_nucleus_flow_bind_idle(lie_cuda_nucleus_flow *,const lie_cuda_nucleus_flow_options *,lie_error *);
 /* Original mass -> shortlist prefix -> guard D2H -> existing completion.
  * Positions are borrowed immutable until take/abort/close; sampling is copied.
  * No hot allocation/query/worker/wait, State mutation or token publication.

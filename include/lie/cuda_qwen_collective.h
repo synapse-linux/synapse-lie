@@ -9,6 +9,7 @@
 #include "lie/draft.h"
 #include "lie/draft_accept.h"
 #include "lie/cuda_draft_packet.h"
+#include "lie/cuda_sampling_streams.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -33,7 +34,8 @@ typedef struct {
 typedef enum {
     LIE_QCOL_IDLE,LIE_QCOL_IO,LIE_QCOL_RUNNABLE,LIE_QCOL_DEVICE,
     LIE_QCOL_READY,LIE_QCOL_COMMIT,LIE_QCOL_FAILED,
-    LIE_QCOL_DRAFT_STAGE,LIE_QCOL_DRAFT_DEVICE,LIE_QCOL_DRAFT_PICKS
+    LIE_QCOL_DRAFT_STAGE,LIE_QCOL_DRAFT_DEVICE,LIE_QCOL_DRAFT_PICKS,
+    LIE_QCOL_SAMPLING,LIE_QCOL_SAMPLED
 } lie_cuda_qwen_collective_phase;
 typedef struct {
     lie_cuda_qwen_collective_phase phase;
@@ -188,6 +190,25 @@ lie_status lie_cuda_qwen_collective_snapshot(lie_cuda_qwen_collective *,lie_cuda
  * output ordinals. role0 is each DECODE row; role1 is each selected PREFILL
  * ending. Refusal preserves *position; no model mutation or device copy. */
 lie_status lie_cuda_qwen_collective_logit_position(lie_cuda_qwen_collective *,uint32_t role,uint32_t row,uint64_t *position,lie_error *);
+typedef struct {uint32_t slot,role,row;int32_t token;uint64_t position;} lie_cuda_qwen_collective_sample;
+/* Startup IDLE before any request/round. Copies physical-slot sampling and
+ * admits the shared original GPU producer, including every reachable row/SDK
+ * shape. Re-captures initial memory room after these resources are allocated.
+ * No numerical payload is executed. Sampling reconfiguration is separate. */
+lie_status lie_cuda_qwen_collective_sample_prepare(lie_cuda_qwen_collective *,const lie_draft_sampling *,uint32_t,lie_error *);
+lie_status lie_cuda_qwen_collective_sample_resources(lie_cuda_qwen_collective *,lie_cuda_sampling_streams_sizes *,lie_error *);
+/* READY -> SAMPLING -> SAMPLED: original decode sample_streams over real
+ * collective BF16 logits, original stream order and absolute positions.
+ * Continue step/fd observation; no new worker/event or hot allocation. Picks
+ * are staged metadata, not accepted State/output. Empty decode is SAMPLED. */
+lie_status lie_cuda_qwen_collective_sample_begin(lie_cuda_qwen_collective *,lie_error *);
+/* After checked commit, before next begin: sample prompt endings individually
+ * in original _joined order, using sample_rows's values-before-IDs rule.
+ * SAMPLING returns to IDLE; step/fd drive the same borrowed completion. */
+lie_status lie_cuda_qwen_collective_sample_join_begin(lie_cuda_qwen_collective *,lie_error *);
+/* SAMPLED or checked committed IDLE. Owned picks expire at next begin/reset/
+ * make_room/close. Decode picks precede joined prompt picks; no emission. */
+lie_status lie_cuda_qwen_collective_sample_get(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_sample **,uint32_t *,lie_error *);
 int lie_cuda_qwen_collective_fd(const lie_cuda_qwen_collective *);
 /* Accepts the complete windows (AR); numerical prefixes for speculative MTP
  * are intentionally outside this entry. Commit is asynchronous. Continue step
@@ -212,6 +233,11 @@ typedef struct {
  * Prompt pieces retain complete acceptance. No stream emit/grammar mutation
  * or new-output-dependent request termination is performed by this entry. */
 lie_status lie_cuda_qwen_collective_verify(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_verification *,uint32_t,lie_error *);
+/* SAMPLED only: bind each request's original producer-owned completed sampled
+ * rows to verification. Caller supplies slot/rows/remaining/EOS in decode
+ * segment order and leaves sampled=NULL. Original keep/partial State commit
+ * then uses the existing COMMIT frontier. No unretired result may enter it. */
+lie_status lie_cuda_qwen_collective_verify_sampled(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_verification *,uint32_t,lie_error *);
 /* IDLE after checked verification commit. Owned immutable metadata, in decode
  * segment order; output count equals kept. Refusal preserves both outputs.
  * Loans expire at next main begin, reset, make_room or close. These tokens

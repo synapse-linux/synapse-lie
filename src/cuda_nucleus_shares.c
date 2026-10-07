@@ -47,7 +47,7 @@ lie_status lie_cuda_nucleus_shares_view_retired(const lie_cuda_nucleus_shares_ar
     uintptr_t dst=(uintptr_t)out,pos=(uintptr_t)positions;
     if(!out || !positions || !sampling || !isfinite(sampling->temperature) || sampling->temperature<=0.0 ||
         sampling->top_k || !isfinite(sampling->top_p) || sampling->top_p<0.0 || sampling->top_p>1.0 ||
-        !isfinite(min_p) || min_p<0.0 || min_p>1.0 ||
+        !isfinite(min_p) || min_p<0.0 ||
         sizeof(*out)>UINTPTR_MAX-dst || (uint64_t)z.rows*8>UINTPTR_MAX-pos || pos%8)
         goto invalid;
     if(overlaps(a->host_packet,z.packet_bytes,dst,sizeof(*out)) ||

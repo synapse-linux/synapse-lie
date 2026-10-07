@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Independent cuda_sampling_streams.h ABI1 admits immutable per-slot sampling,
+all reachable SDK shapes and bounded private DEVICE/pinned/HOST storage through
+shared resource ownership. It exclusively borrows the existing idle completion/
+queue, copies HOST frame/position metadata and retains BF16/guard loans through
+take or checked abort. Nonblocking observe preserves original nucleus/group/
+single-row transfer order; staged physical picks publish atomically after checked
+retirement, without accepted State/client emission. Failed drain retains loans.
+No new event/stream/worker/hot allocation or SDK query is added. Idle nucleus
+rebinding preserves creation capacity and generation, completion/queue/device.
+
+Additive collective sample_prepare/resources/begin/join_begin/get/verify_sampled
+keep ABI2 layouts and append SAMPLING/SAMPLED enum values. Startup admission
+precedes any request; prompt joining follows checked main commit. Sample records
+borrowed from the core expire at begin/reset/make_room/close. Verification binds
+completed core producer IDs to original partial acceptance; request grammar/
+emission remain separate. Private ownership and dependency changes require a
+coherent provider/core/client SDK rebuild before GPU use. Typed reduction inputs
+now follow actual scalar/output-vector alignment of unchanged numerical source.
+[Actual selected source and HOST-only qualification](CUDA-MAIN-SAMPLER.md).
+
 Independent choose_rows.h ABI1 owns bounded HOST complete-order/sort/score and
 staged-output storage. F32 values and optional I64 physical-ID planes use
 explicit element row strides; ID stride0 broadcasts and NULL IDs produce

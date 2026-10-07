@@ -24,7 +24,7 @@ static int private_alias(lie_cuda_qwen_collective *p,const void *v,size_t n) {
 }
 lie_status lie_cuda_qwen_collective_verify(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_verification *requests,uint32_t count,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));lie_qcol_batch *b=p->batch;
-    if(p->phase!=LIE_QCOL_READY || !count || count!=b->count || !loan(requests,(size_t)count*sizeof(*requests),_Alignof(lie_cuda_qwen_collective_verification)) ||
+    if((p->phase!=LIE_QCOL_READY && p->phase!=LIE_QCOL_SAMPLED) || !count || count!=b->count || !loan(requests,(size_t)count*sizeof(*requests),_Alignof(lie_cuda_qwen_collective_verification)) ||
        private_alias(p,requests,(size_t)count*sizeof(*requests)))return fail(e,"Invalid collective verification cohort");
     /* Validate every caller loan before any private result is overwritten. */
     for(uint32_t i=0;i<count;++i) {

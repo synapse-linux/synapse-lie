@@ -49,6 +49,17 @@ static void execute(lie_cuda_reduce_args a) {
         fail_clear=0;
     }
 }
+static void sliced_inputs(void) {
+    for(uint32_t op=0;op<3;++op)for(uint32_t width=3;width<=1030;width+=1027) {
+        lie_cuda_reduce_args a=args(op,3,width);lie_cuda_reduce_sizes z;lie_error e={0};
+        assert(lie_cuda_reduce_validate(&a,&z,&e)==LIE_OK && z.config.output_vec_size==1);
+        a.input.data=(void *)((uintptr_t)a.input.data+z.scalar_bytes);
+        execute(a); /* Includes the original vectorized head for columns1030. */
+    }
+    lie_cuda_reduce_args a=args(LIE_CUDA_REDUCE_MAX_F64,4,1);lie_cuda_reduce_sizes z;lie_error e={0};
+    a.input.data=(void *)((uintptr_t)a.input.data+8);
+    assert(lie_cuda_reduce_validate(&a,&z,&e)==LIE_INVALID); /* output-vector base */
+}
 static void refuse(void) {
     lie_error e={0};lie_cuda_reduce_sizes marker;memset(&marker,0xa5,sizeof(marker));
     lie_cuda_reduce_sizes z=marker;
@@ -117,7 +128,7 @@ static void plans(void) {
 }
 int main(int argc,char **argv) {
     if(argc==2 && !strcmp(argv[1],"--plan-json")) {plans();return 0;}
-    assert(argc==1);refuse();
+    assert(argc==1);refuse();sliced_inputs();
     for(uint32_t op=0;op<3;++op) {
         execute(args(op,1,2));execute(args(op,3,31));execute(args(op,35,127));
         execute(args(op,35,128));execute(args(op,35,1025));execute(args(op,1,79591));

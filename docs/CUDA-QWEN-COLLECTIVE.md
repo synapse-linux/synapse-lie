@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Shared collective Qwen executor
 
+The core now owns original main GPU/HOST sampling resources and control.
+Decode sampling uses READY→SAMPLING→SAMPLED with actual BF16 head loans and
+absolute positions; completed producer rows feed partial verification. Prompt
+sample_rows follows checked commit and serial original `_joined` order. The
+collective bench uses this path by default in source and reports its admitted
+resource bytes. Requests remain AR. Ten focused Debug/sanitizer controls and24
+original HOST cohorts/102 tokens/182 operations pass over synthetic packets;
+current CUDA/model/performance acceptance remains open.
+[Main sampling ownership, phases and limits](CUDA-MAIN-SAMPLER.md).
+
 An additive core entry selects original staged prompt MTP absorption before
 existing completion/commit, preserving residuals/PLE history and separate MTP
 positions. Debug3/sanitizer3 and four unchanged-original HOST order controls
@@ -16,7 +26,8 @@ is still AR; original warm/cut/chains and CUDA qualification remain open.
 The `lie/cuda_qwen_collective.h` options ABI2 connects the original shared
 buffer/GDN/State ownership to a C17 forward path. `synapse-lie-bench` selects
 it with `--gdn-flow collective`. Model execution and mutable State ownership
-live in the core; the client handles request selection, sampling and reports.
+live in the core; the client handles request selection and reports. Default
+sampling now also lives in the core; explicit HOST sampling is a comparison.
 The HTTP layer is not involved.
 
 ## Verified progress toward one-to-one conversion

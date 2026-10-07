@@ -1,6 +1,34 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original main sampler selected by collective and bench — 2026-10-07
+
+New shared C17 sampling owner composes actual numerical control, original
+nucleus flow and complete-order HOST picker. Per-slot configs and every
+reachable SDK shape are admitted before requests; bounded DEVICE/pinned/HOST
+storage borrows the existing completion/queue without new event/thread. Nucleus
+streams finish first; all other groups launch before DMA, IDs retire before
+values, and prompt single-row sampling reverses that readback order after main
+commit. Original whole-stream fallback reuses mass and an idle nucleus owner
+rebinds to admitted row counts. Scalar-aligned borrowed reduction inputs now
+follow preserved ReduceOp's actual vector-head handling; numerical files remain.
+
+Collective READY→SAMPLING→SAMPLED connects actual BF16 logits and absolute State
+positions. Completed producer picks feed original partial verification/commit;
+prompt `_joined` sampling runs serially after checked commit. The default
+collective bench now uses this core path, with explicit HOST comparison and
+reported sampling resource bytes. It still selects AR requests.
+
+Debug10 and ASan/UBSan/LeakSanitizer10 pass. Only the changed row-shape fixture
+is rebuilt/retested afterward: nucleus3→2→1 remains passing. Unchanged Python
+AST methods match24 cohorts/102 tokens/182 operation records at six widths,
+including both real vocabulary widths, over explicit synthetic readbacks.
+No numerical GPU/model/performance evidence follows. Initial alignment/SDK/
+slice/oracle failures, their exits and source/binaries remain preserved.
+Full request/config/mapped/copy/single/warm/cut/prefix/pressure and integrated
+SDK/State/logit/performance acceptance remain; no remote action occurs.
+[Contract, exact remaining scope and source-bound receipt](CUDA-MAIN-SAMPLER.md).
+
 ## Original complete candidate order selected by draft consumer — 2026-10-07
 
 choose_rows.h ABI1 now preserves original I64-ID then F32-negative-value stable

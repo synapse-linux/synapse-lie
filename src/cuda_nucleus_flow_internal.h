@@ -7,6 +7,7 @@
 struct lie_cuda_nucleus_flow {
     lie_cuda_nucleus_flow_options options;
     lie_cuda_nucleus_flow_sizes sizes;
+    lie_cuda_nucleus_flow_sizes admitted;
     pthread_t owner;
     int device;
     lie_cuda_nucleus_flow_status status;
