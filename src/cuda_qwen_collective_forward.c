@@ -354,7 +354,13 @@ static lie_cuda_hc_writeback_args moe_pending(lie_cuda_qwen_collective *p,lie_qc
 lie_status lie_qcol_embed(lie_cuda_qwen_collective *p,lie_error *e) {
     const lie_cuda_qwen_global_weights *w=lie_cuda_qwen_weights_global(p->weights);if(!w)return LIE_INVALID;
     for(unsigned i=0;i<2;++i) {lie_qcol_batch *b=p->batch+i;if(!b->rows)continue;
-        TRY(lie_qcol_fill(guard(b),0,4,p->stream,e));
+        /* Dedicated serial prompt pieces retain the uniform session guard:
+         * the original path can queue another logits=False piece without a
+         * sampling HOST frontier. Do not erase a preceding asynchronous fault. */
+        if(!p->serial_resources || !p->serial_guard_initialized) {
+            TRY(lie_qcol_fill(guard(b),0,4,p->stream,e));
+            if(p->serial_resources)p->serial_guard_initialized=1;
+        }
         lie_cuda_embedding_args a={.abi_version=1,.struct_bytes=sizeof(a),.rows=b->rows,.vocab=p->c->vocab,.dims=p->c->hidden,.copies=p->c->hc_streams,.stream=p->stream,
             .ids=tensor(b,LIE_QWB_IDS),.words=w->embedding.words,.scales=w->embedding.scales,.biases=w->embedding.biases,.output=tensor(b,LIE_QWB_H),.status=sub(b->flags[1],0,4)};
         TRY(lie_cuda_embedding_enqueue(&a,e));TRY(sticky(p,b,a.status,1,e));

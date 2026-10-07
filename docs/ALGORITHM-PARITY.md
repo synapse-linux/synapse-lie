@@ -1,7 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
-## Current original serial compute and commit binding — source WIP
+## Current dedicated serial reactive owner/staging — source WIP
+
+Current C17 source now owns independent serial/twin resources, complete finite
+controller reservations, original staging/read-ahead and bounded numerical
+progress. Actual consumers retain queued views through later checked original
+completion; no-logits prompt pieces retain allocations while continuing in
+queue order. No new queue/event/inference thread or per-layer HOST frontier.
+Partial failure retains resources, exact own I/O and family reservations.
+
+The actual full request/prefill/kept-state/sampling/grammar path, graph capture/
+replay/warmup/startup and client selection remain. All new source and prepared
+metadata controls are uncompiled/unrun/unqualified; whole-engine1:1 and matched
+performance remain unproven. [Current scope](CUDA-SERIAL-CONTROLLER.md).
+
+## Earlier original serial compute and commit binding — source WIP
 
 The original forward.compute helpers now have a private dedicated-State binding:
 serial GDN, main serial attention, original HC/MoE/final mixer/head and optional

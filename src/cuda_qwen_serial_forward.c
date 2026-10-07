@@ -58,7 +58,7 @@ lie_status lie_qcol_serial_begin(lie_cuda_qwen_collective *p,uint32_t prefill,co
         return fail(e,LIE_INVALID,"Original serial compute exceeds its State or buffer capacity");
     /* Constructor/control admission and exact token/PLE stage belong to the
      * enclosing controller. No inference can borrow an absent guard plane. */
-    for(unsigned f=0;f<LIE_QCOL_FLAGS;++f)if(!b->flags[f].data || b->flags[f].bytes<(uint64_t)(rows+16)*5*4)
+    for(unsigned f=0;f<LIE_QCOL_FLAGS;++f)if(!b->flags[f].data || b->flags[f].bytes<(f?(uint64_t)(rows+16)*5*4:4))
         return fail(e,LIE_INVALID,"Original serial compute controls have not been admitted");
     /* A retained serial resource loan may span successive original windows:
      * commit is ordered before the next compute on the same queue. No host

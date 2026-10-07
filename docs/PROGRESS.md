@@ -1,6 +1,37 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Dedicated serial reactive owner and original staging — source WIP, 2026-10-07
+
+Public shared C17 source now owns original serial resources and finite controls,
+temporary peak, immutable IDs, pinned diagnostics and independent twin State.
+Whole family reservations include controller costs before child State requests
+and retain partial construction/cleanup failures. Actual weights/allocator/
+pipeline are pinned; completion and model queue remain borrowed. Prompt future
+read-ahead uses exact history after the current piece and precedes stage/gather.
+Original staged-event observation protects shared pinned buffers, IDs transfer
+before current PLE gather, then exact raw words/scales/biases staging/record.
+
+Bounded embed/layer/head advances use the original serial numerical path from
+27a6787c. Queued outputs retain every source through checked later original
+sampling generations; intermediate no-logits prefill can retire HOST eligibility
+by same-queue ordering while actual resources stay retained. No per-layer host
+wait or new completion/event/queue/inference thread. Uniform session diagnostics
+preserve prior asynchronous faults across intermediate pieces. Original commit
+precedes next forward; final existing completion/drain retires scratch. Reset
+does not clear KV. Own-I/O cancellation and teardown retain failed consumers.
+
+All new/inherited additions remain uncompiled/unrun/unqualified. Prepared CPU
+plan controls cover 54 shapes and finite admission; existing collective HOST
+fixtures explicitly refuse every unselected serial numerical endpoint. Those
+are not controller runtime, arithmetic or performance qualification. Full serial
+prefill/kept-state/request/sampling/grammar adoption, exact graphs/warmup/startup
+and real client selection still precede the grouped build/focused lifetime/
+CTest/ASan/UBSan campaign, installed original SDK/tokenizer, actual original-
+weight parity and matched repeated performance. No build/test/SDK/GPU/model
+payload/performance run here; Terminal Bench remains last.
+[Source, ABI, lifecycle and remaining gates](CUDA-SERIAL-CONTROLLER.md).
+
 ## Original serial numerical forward and accepted-prefix commit — source WIP, 2026-10-07
 
 Private C17 binding now connects the original shared compute helpers to the

@@ -22,4 +22,5 @@ struct lie_cuda_qwen_serial_resources {
     uint64_t chain_submissions,replay_submissions;
 };
 lie_status lie_qwen_serial_resource_active(lie_cuda_qwen_serial_resources *,lie_cuda_qwen_serial_resource_ticket,lie_error *);
+int lie_qwen_serial_resource_destination(lie_cuda_qwen_serial_resources *,const void *,size_t,size_t);
 #endif

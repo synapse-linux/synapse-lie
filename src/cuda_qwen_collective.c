@@ -65,7 +65,7 @@ lie_status lie_qcol_retire(lie_cuda_qwen_collective *p,lie_cuda_span *s,lie_erro
     if(!s->data)return LIE_OK;
     TRY(lie_cuda_memory_retire(p->memory,(lie_cache_buffer){s->data,s->bytes},e));*s=(lie_cuda_span){0};return LIE_OK;
 }
-static lie_status prepare(lie_cuda_qwen_collective *p,lie_error *e) {
+lie_status lie_qcol_prepare(lie_cuda_qwen_collective *p,lie_error *e) {
     TRY(lie_cuda_gdn_prepare(&p->gdn_launch,e));TRY(lie_cuda_gdn_io_prepare(&p->gdn_io_launch,e));TRY(lie_cuda_experts_prepare(&p->experts,e));TRY(lie_cuda_window_shift_prepare(&p->shift,e));
     int major,minor,sms,threads;
     TRY(result(cudaDeviceGetAttribute(&major,cudaDevAttrComputeCapabilityMajor,p->device),e));TRY(result(cudaDeviceGetAttribute(&minor,cudaDevAttrComputeCapabilityMinor,p->device),e));
@@ -126,7 +126,7 @@ lie_status lie_cuda_qwen_collective_create_with_memory(lie_cuda_qwen_weights *we
         for(uint32_t li=0;li<nl;++li)p->windows[i][li]=lie_qcol_slice(p->view.states[i].conv,li*bytes,bytes);
         p->windows[i][nl]=p->view.states[i].ple_tail;
     }
-    TRY(lie_qcol_policy_create(p,e));TRY(prepare(p,e));p->phase=LIE_QCOL_IDLE;return LIE_OK;
+    TRY(lie_qcol_policy_create(p,e));TRY(lie_qcol_prepare(p,e));p->phase=LIE_QCOL_IDLE;return LIE_OK;
 }
 lie_status lie_qcol_cache_resize(lie_cuda_qwen_collective *p,uint32_t slot,uint32_t need,lie_error *e) {
     TRY(lie_qcol_prefix_check(p,e));

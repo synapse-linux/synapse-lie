@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Dedicated serial reactive controller source WIP — 2026-10-07
+
+feature/dgx-spark continues local C17 source: independent serial owner/twin,
+whole family admission, original staging/read-ahead, bounded numerical progress,
+checked output/completion loans and partial-failure teardown. No own build/test/
+SAN/SDK/GPU/model payload/hash/conversion/install/tuning/remote action occurs.
+No own job/build/client/handle/lease/window/waiter/reservation or pending remote
+plan exists on .158/.157/.161/Terminal Bench. Peer root reports local checkpoint
+6fae35f8/r58 .161 capture/replay/seal closed, all its handles terminal; report
+and explicit unknown InitPID remain peer-owned. An informational reply was
+sent under existing authorization; no source/evidence was imported. No own
+qualification or future lease/grant/reservation follows. Fresh global admission
+and original lease remain required before own SDK/GPU work; Terminal Bench last.
+[Source scope](CUDA-SERIAL-CONTROLLER.md).
+
 ## Private serial numerical source WIP — 2026-10-07
 
 feature/dgx-spark continues local C17 source before the grouped checks: original

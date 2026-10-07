@@ -7,6 +7,11 @@ a dedicated reactive controller or select that path from a client. New source
 and prepared metadata controls remain uncompiled/unrun. Historical GPU results
 do not qualify these additions or prove whole-engine1:1/performance parity.
 
+The subsequent public C17 primitive owner supplies original staging/read-ahead,
+finite family reservations and reactive consumer lifetimes over this numerical
+binding. Full request/graph/client adoption and grouped qualification remain.
+[Current controller source scope](CUDA-SERIAL-CONTROLLER.md).
+
 ## Reference, reuse and source boundaries
 
 The frozen TensorFold v0.6.1 pin is 17c73e189f5e6a5304cda7ea37f086f9c49b4788,

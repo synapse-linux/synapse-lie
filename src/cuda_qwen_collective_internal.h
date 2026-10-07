@@ -162,7 +162,7 @@ struct lie_cuda_qwen_collective {
      * constructs/starts a collective scheduler or pending-tree Scratch. */
     lie_cuda_qwen_serial_resources *serial_resources;
     lie_cuda_qwen_serial_resource_ticket serial_ticket;
-    uint32_t serial_logits,serial_finished,serial_committed;
+    uint32_t serial_logits,serial_finished,serial_committed,serial_guard_initialized;
     const int32_t *serial_tokens; /* Original immutable ple_last tokens loan. */
     lie_cuda_gdn_pending_state gdn_states[LIE_QCOL_SLOTS];
     lie_cuda_span conv[LIE_QCOL_SLOTS][LIE_QWEN_MLX_LAYERS],rec[LIE_QCOL_SLOTS][LIE_QWEN_MLX_LAYERS];
@@ -190,6 +190,7 @@ struct lie_cuda_qwen_collective {
 lie_status lie_qcol_embed(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_layer(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_finish(lie_cuda_qwen_collective *,lie_error *);
+lie_status lie_qcol_prepare(lie_cuda_qwen_collective *,lie_error *);
 /* Private original serial compute/commit binding. The enclosing dedicated
  * controller owns allocations, exact staging, prefill/cut/request/graph state,
  * original sampling HOST frontiers and every actual completion/drain. It must

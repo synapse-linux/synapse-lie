@@ -26,7 +26,7 @@ static int overlap(const void *a,uint64_t n,const void *b,uint64_t m) {
     if(!n || !m || !a || !b)return 0;
     uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;return x<=y?y-x<n:x-y<m;
 }
-static int destination(lie_cuda_qwen_serial_resources *p,const void *out,size_t n,size_t alignment) {
+int lie_qwen_serial_resource_destination(lie_cuda_qwen_serial_resources *p,const void *out,size_t n,size_t alignment) {
     uintptr_t at=(uintptr_t)out;if(!at || at%alignment || n>UINTPTR_MAX-at)return 0;
     lie_cuda_qwen_serial_resources *base=primary(p);
     for(lie_cuda_qwen_serial_resources *q=base;q;q=q==base?base->children:q->next) {
@@ -86,7 +86,7 @@ lie_status lie_cuda_qwen_serial_resources_create(lie_cuda_qwen_weights *weights,
 }
 lie_status lie_cuda_qwen_serial_resources_twin(lie_cuda_qwen_serial_resources *p,lie_cuda_qwen_serial_resources **out,lie_error *e) {
     TRY(check(p,0,e));
-    if(p->parent || p->active || !destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_resources *)) || *out)
+    if(p->parent || p->active || !lie_qwen_serial_resource_destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_resources *)) || *out)
         return fail(e,LIE_INVALID,"Original twin requires an idle primary and external empty destination");
     lie_cuda_qwen_serial_resource_layout layout;
     TRY(lie_cuda_qwen_serial_resources_plan(lie_qwen_model_weights_config(lie_cuda_qwen_weights_catalogue(p->weights)),&p->layout.options,1,&layout,e));
@@ -106,8 +106,8 @@ lie_status lie_cuda_qwen_serial_resources_twin(lie_cuda_qwen_serial_resources *p
 lie_status lie_cuda_qwen_serial_resources_borrow(lie_cuda_qwen_serial_resources *p,lie_cuda_qwen_serial_resource_view *out,
     lie_cuda_qwen_serial_resource_ticket *ticket,lie_error *e) {
     TRY(check(p,0,e));lie_cuda_qwen_serial_resources *base=primary(p);
-    if(base->active || !destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_resource_view)) ||
-       !destination(p,ticket,sizeof(*ticket),_Alignof(lie_cuda_qwen_serial_resource_ticket)) || overlap(out,sizeof(*out),ticket,sizeof(*ticket)))
+    if(base->active || !lie_qwen_serial_resource_destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_resource_view)) ||
+       !lie_qwen_serial_resource_destination(p,ticket,sizeof(*ticket),_Alignof(lie_cuda_qwen_serial_resource_ticket)) || overlap(out,sizeof(*out),ticket,sizeof(*ticket)))
         return fail(e,LIE_INVALID,"Original serial scratch is borrowed or output loans overlap");
     if(p->generation==UINT64_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Original serial resource generation exhausted");
     lie_cuda_qwen_serial_resource_view v={.layout=&p->layout,.weights=p->weights,.state_owner=p->state,
@@ -130,7 +130,7 @@ lie_status lie_cuda_qwen_serial_resources_retire(lie_cuda_qwen_serial_resources 
 }
 lie_status lie_cuda_qwen_serial_resources_snapshot(lie_cuda_qwen_serial_resources *p,lie_cuda_qwen_serial_resource_status *out,lie_error *e) {
     TRY(check(p,1,e));
-    if(!destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_resource_status)))return fail(e,LIE_INVALID,"Invalid original serial resource snapshot destination");
+    if(!lie_qwen_serial_resource_destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_resource_status)))return fail(e,LIE_INVALID,"Invalid original serial resource snapshot destination");
     lie_cuda_qwen_serial_resources *base=primary(p);
     *out=(lie_cuda_qwen_serial_resource_status){p->layout.twin,base->child_count,base->active==p,p->failed,p->closing,p->generation,
         p->layout.device_bytes,p->layout.pinned_bytes,p->layout.metadata_bytes,base->reserved_device,base->reserved_pinned,base->reserved_metadata,
@@ -141,7 +141,7 @@ lie_status lie_cuda_qwen_serial_resources_close(lie_cuda_qwen_serial_resources *
     if(!handle)return fail(e,LIE_INVALID,"Missing original serial resource handle");
     lie_cuda_qwen_serial_resources *p=*handle;if(!p)return LIE_OK;TRY(check(p,1,e));
     lie_cuda_qwen_serial_resources *base=primary(p);
-    if(base->active || p->child_count || !destination(p,handle,sizeof(*handle),_Alignof(lie_cuda_qwen_serial_resources *)))
+    if(base->active || p->child_count || !lie_qwen_serial_resource_destination(p,handle,sizeof(*handle),_Alignof(lie_cuda_qwen_serial_resources *)))
         return fail(e,LIE_INVALID,"Original serial resources retain shared scratch or twins");
     p->closing=1;
     if(p->state_held){TRY(lie_cuda_qwen_slots_release(p->state,e));p->state_held=0;}
