@@ -28,6 +28,12 @@ C1/greedy/Low/cacheoff, one repetition and zero warmups. This is the initial
 sequential GLM baseline, not a gain over Qwen. Native graphs and full timings
 are linked in the benchmark documentation. The separate .155 ROCr-origin
 408-byte GPU LeakSanitizer failure remains preserved and unsuppressed.
+Selected Qwen IQ2_XXS/Q2_K/Q8_0 numerical kernels are now copied byte-for-byte
+and build through a private LIE launch wrapper. They are an explicit candidate,
+not yet dispatched by GLM or GPU/performance qualified. Their Q8_1 activation
+preparation needs separate GLM quality checks. See the [reuse map and specific
+GLM operators](docs/GLM53-Q2-REUSE.md) and [source receipt](config/glm53-qwen-quant-port.json).
+
 The Q2 history below is reference evidence, not GLM execution evidence.
 
 The four-row Q2 down model candidate now has explicit non-prefill dispatch;

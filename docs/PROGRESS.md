@@ -1,5 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Direct Qwen numerical reuse is prepared — 2026-10-08. The owner corrects the
+previous functional-only approach: GLM must reuse the proven Qwen quantized
+paths rather than remain a generic scalar executor. The original vector
+projection and Q8_1 quantizer bodies, plus the retained LIE-Q2 four-row body,
+are copied exactly with verified source/extraction hashes. Fifteen selected
+files total204637 bytes; no executor, loader, global context or scratch pool
+implementation is imported. A private LIE C boundary owns all buffers,
+launches and completion. The explicit IQ2_XXS/Q2_K/Q8_0 candidate compiles and
+links into the existing native benchmark composition, but remains outside the
+default graph pending GPU, original-model quality and performance qualification.
+The existing numerical fixture now includes an independent quantized-activation
+reference, one-row/four-row exact comparison, bank bounds and scratch alias
+rejection; those new GPU cases are compiled, not run. The original-format
+weights are unchanged; Q8_1 activation preparation is an arithmetic change
+from the scalar F32 baseline. The narrow import's first compile fails only on
+an unused upstream-header parameter (actual2); marking retained headers SYSTEM
+allows the unchanged numerical body to compile. Release host CTest5/5 passes.
+Host ASan/UBSan/LSan also passes5/5 with leak detection enabled and no suppression.
+Its initial sandbox run refuses LeakSanitizer under ptrace (CTest8, retained);
+the same host binaries pass outside that sandbox. This is not device coverage.
+No GPU run, lease, service, dependency, model or .157 mutation occurs.
+[Kernel port receipt](../config/glm53-qwen-quant-port.json),
+[exact host results](../config/glm53-qwen-quant-host-qualification.json),
+[reuse and GLM-specific source map](GLM53-Q2-REUSE.md).
+
 GLM works in the existing benchmark — 2026-10-07 UTC. Native .157 r3 uses the
 unchanged C17 `synapse-lie-bench` through the shared reactive core and owned
 GLM GPU provider. Configure/build, five host fixtures, original tokenization,

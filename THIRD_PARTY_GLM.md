@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM numerical ports
 
+The explicit, not-yet-qualified Qwen projection candidate retains selected
+quantizer and MMVQ kernel bodies byte-for-byte from the independently fetched
+Gufo revision `f783fedb9bea2ec7de941f6da4e02f4a4596b29e`, verified against the
+owned LIE-Q2 `q2-curve-source.json` receipt. Gufo's vendored numerical tier derives
+from llama.cpp `5c0e9468378eba6bf3cc1989ff5d62fbbe4d9e3a` (MIT). The generic
+four-row body is the retained first-party LIE Q2 implementation; its fixed Qwen
+dimension launcher is not copied. Exact source/extraction hashes, line ranges
+and upstream notices are retained in `config/glm53-qwen-quant-port.json` and the
+selected source directory. `tools/prepare-glm53-qwen-kernels.py` materializes or
+verifies that bounded 204637-byte numerical subset. No upstream executor, loader,
+context implementation, scratch pool, model type or graph scheduler is linked.
+LIE owns buffers, stream, completion and the private C launch boundary.
+
+These original IQ2_XXS/Q2_K/Q8_0 kernels retain their Q8_1 activation preparation;
+unchanged weight bytes do not imply identical arithmetic to GLM's scalar F32
+baseline. The default session does not dispatch this candidate. Original-model
+quality and matched performance qualification remain required. Selected Gufo
+code is additionally covered by `Copyright (c) 2026 gufo contributors` and the
+same MIT permission/disclaimer below; upstream `LICENSE` and `VENDOR.md` remain
+unchanged in the materialized subset.
+
 `src/models/glm53/kda_kernel.hip.inc` retains the KDA decode kernel from
 [antirez/ds4](https://github.com/antirez/ds4/blob/b1b4ea03645434423e5cb4f39818fdc075e49825/rocm/ds4_rocm_glm.cuh),
 commit `b1b4ea03645434423e5cb4f39818fdc075e49825`. The extraction receipt

@@ -84,6 +84,41 @@ static void close_value(float actual,double expected,const char *name) {
 static float rounded_bf16(float x) {
     uint32_t u; memcpy(&u,&x,4); u+=32767+((u>>16)&1); u&=0xffff0000u; memcpy(&x,&u,4); return x;
 }
+static void qwen_projection(lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *w,
+    const lie_glm53_gpu_buffer *x,const unsigned char *host_w,const float *host_x,
+    unsigned type,unsigned k,unsigned m,unsigned banks,size_t row) {
+    lie_glm53_gpu_buffer *scratch=alloc(k/32*36+4,NULL);
+    float *control=malloc(m*4),*candidate=malloc(m*4);
+    double *prepared=calloc(k,sizeof(*prepared));CHECK(control && candidate && prepared);
+    /* Independent operator reference for the copied activation quantizer.
+     * Retain F32 division/roundf, then binary16 round-to-nearest-even scale.
+     * This is not a CPU model forward or agreement with scalar F32 logits. */
+    for(unsigned block=0;block<k/32;++block) {
+        float maximum=0;for(unsigned i=0;i<32;++i)maximum=fmaxf(maximum,fabsf(host_x[block*32+i]));
+        float d=maximum/127.0f;int exponent=0;frexpf(d,&exponent);
+        double quantum=ldexp(1.0,exponent-1<-14?-24:exponent-11);
+        double rounded=d?nearbyint((double)d/quantum)*quantum:0;
+        for(unsigned i=0;i<32;++i)
+            prepared[block*32+i]=maximum?roundf(host_x[block*32+i]/d)*rounded:0;
+    }
+    for(unsigned bank=0;bank<banks;++bank) {
+        CHECK(lie_glm53_gpu_qwen_matvec(gpu,out,scratch,w,type,k,m,banks,bank,x,1,&error)==LIE_OK);
+        CHECK(lie_glm53_gpu_read(gpu,out,control,m*4,&error)==LIE_OK);
+        CHECK(lie_glm53_gpu_qwen_matvec(gpu,out,scratch,w,type,k,m,banks,bank,x,4,&error)==LIE_OK);
+        CHECK(lie_glm53_gpu_read(gpu,out,candidate,m*4,&error)==LIE_OK);
+        CHECK(memcmp(control,candidate,m*4)==0);
+        for(unsigned r=0;r<m;++r) {
+            double expected=0;
+            for(unsigned i=0;i<k;++i)expected+=decode(host_w+(bank*m+r)*row,type,i)*prepared[i];
+            close_value(control[r],expected,"Qwen quantized-activation projection");
+        }
+    }
+    CHECK(lie_glm53_gpu_qwen_matvec(gpu,out,scratch,w,type,k,m,banks,banks,x,4,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_qwen_matvec(gpu,out,out,w,type,k,m,banks,0,x,4,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_qwen_matvec(gpu,out,scratch,w,type,k,m,banks,0,x,2,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_qwen_matvec(gpu,out,scratch,w,30,k,m,banks,0,x,1,&error)==LIE_UNSUPPORTED);
+    free(control);free(candidate);free(prepared);
+}
 static void projections(void) {
     const unsigned types[]={0,30,8,10,12,16};
     for(unsigned t=0;t<6;++t) for(unsigned geometry=0;geometry<2;++geometry) {
@@ -118,6 +153,8 @@ static void projections(void) {
         }
         CHECK(lie_glm53_gpu_matvec(gpu,out,dw,type,k,m,banks,banks,dx,0,&error)==LIE_INVALID);
         CHECK(lie_glm53_gpu_matvec(gpu,dx,dw,type,k,m,banks,0,dx,0,&error)==LIE_INVALID);
+        if(type==8 || type==10 || type==16)
+            qwen_projection(out,dw,dx,w,x,type,k,m,banks,row);
         lie_glm53_gpu_buffer *view=NULL;
         CHECK(lie_glm53_gpu_view(gpu,dw,row,bytes-row,&view,&error)==LIE_OK);
         lie_glm53_gpu_buffer *emb=alloc(k*4,NULL);

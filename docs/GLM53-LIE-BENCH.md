@@ -28,6 +28,7 @@ template. Catalog `ar_ready=0` still describes catalog-only admission.
 
 ```sh
 python tools/prepare-glm53-lie-bench.py EXISTING-QUALIFIED-LIE-SOURCE
+python tools/prepare-glm53-qwen-kernels.py EXISTING-QUALIFIED-QWEN-SOURCE
 cmake -S cmake/glm53 -B .deps/glm53-existing-bench \
   -DCMAKE_BUILD_TYPE=Release -DLIE_GLM53_HIP=ON -DLIE_GLM53_BENCH=ON \
   -DCMAKE_C_COMPILER=/opt/rocm/llvm/bin/clang \
@@ -39,6 +40,11 @@ ctest --test-dir .deps/glm53-existing-bench -R '^glm53_' --output-on-failure
 
 Source preparation refuses an existing destination and accepts only the exact
 retained first-party files. It is unnecessary when that snapshot already exists.
+The selected numerical Qwen materialization is separate, hash-bound and
+unchanged. Use `prepare-glm53-qwen-kernels.py --verify` if it already exists.
+The copied projection candidate is not dispatched by the default GLM graph;
+this new source composition does not inherit numerical or performance
+qualification from the saved scalar baseline or Qwen model.
 Build and host fixtures do not run a GPU. The five fixtures include real parser,
 tokenizer and state contracts, a mock GPU lifetime fixture and an ABI control
 fixture with literal mock logits. None executes a model on CPU.

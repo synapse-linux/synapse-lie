@@ -148,6 +148,15 @@ prefill/128 output, native process0 and verified closure. It is a sequential
 baseline; broader quality and long-context curves still require qualification.
 State transfers/rollback, MTP and vision require their own later qualification.
 
+The selected Qwen IQ2_XXS/Q2_K/Q8_0 projection port now has a private numerical
+launch ABI, with LIE-owned stream, disjoint bounded scratch and completed calls.
+The original Qwen activation quantizer and vector/four-row kernels remain exact
+selected source bodies. They are an explicit candidate outside default session
+dispatch; their Q8_1 activation conversion is not the scalar F32 baseline.
+Host compilation/fixtures are recorded separately from new GPU/operator/model
+quality and performance qualification. Model/state ownership is unchanged.
+See the [reuse/source map](GLM53-Q2-REUSE.md).
+
 ## Provenance
 
 The four unchanged first-party core files and their hashes are in

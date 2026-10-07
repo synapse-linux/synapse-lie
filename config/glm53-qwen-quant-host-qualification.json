@@ -1,0 +1,193 @@
+{
+  "schema": "synapse-lie.glm53-qwen-quant-host-qualification.v1",
+  "source_manifest": "config/glm53-qwen-quant-port.json",
+  "source_manifest_sha256": "7bd72c57001efeaf2ca634874ca2e61712de80b142448b0e1dca98afd450bf3e",
+  "numerical_source_extractions_exact": true,
+  "build": {
+    "type": "Release",
+    "c_and_hip_compiler": "AMD clang version 22.0.0git (/startdir/rocm-llvm f58b06dce1f9c15707c5f808fd002e18c2accf7e)",
+    "architecture": "gfx1151",
+    "queries_live_gpu": false,
+    "existing_bench_link_exit_code": 0
+  },
+  "release_host_ctest_passed": 5,
+  "asan_ubsan_lsan_host_ctest_passed": 5,
+  "gpu_operator_fixture_compiled": true,
+  "gpu_operator_fixture_run": false,
+  "default_graph_dispatch_changed": false,
+  "original_model_run": false,
+  "model_quality_qualified": false,
+  "performance_qualified": false,
+  "phases": {
+    "evidence/glm53-qwen-quant-host-r1/configure.json": {
+      "command": [
+        "cmake",
+        "-S",
+        "cmake/glm53",
+        "-B",
+        ".deps/glm53-qwen-quant-candidate",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DLIE_GLM53_HIP=ON",
+        "-DLIE_GLM53_BENCH=ON",
+        "-DCMAKE_C_COMPILER=/opt/rocm/llvm/bin/clang",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DBUILD_TESTING=ON"
+      ],
+      "exit_code": 0,
+      "seconds": 1.2778107896447182,
+      "gpu_access": false
+    },
+    "evidence/glm53-qwen-quant-host-r1/build.json": {
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-qwen-quant-candidate",
+        "-j2"
+      ],
+      "exit_code": 2,
+      "seconds": 0.8975922334939241,
+      "gpu_access": false
+    },
+    "evidence/glm53-qwen-quant-host-r2/build.json": {
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-qwen-quant-candidate",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "seconds": 3.7496799677610397,
+      "gpu_access": false
+    },
+    "evidence/glm53-qwen-quant-host-r2/ctest.json": {
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-qwen-quant-candidate",
+        "-R",
+        "^glm53_",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "seconds": 0.6451877998188138,
+      "gpu_access": false
+    },
+    "evidence/glm53-qwen-quant-host-r3/build.json": {
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-qwen-quant-candidate",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "seconds": 0.4117267895489931,
+      "gpu_access": false
+    },
+    "evidence/glm53-qwen-quant-host-r3/asan-configure.json": {
+      "command": [
+        "cmake",
+        "-S",
+        "cmake/glm53",
+        "-B",
+        ".deps/glm53-qwen-quant-host-sanitized",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_SANITIZERS=ON",
+        "-DCMAKE_C_COMPILER=/opt/rocm/llvm/bin/clang",
+        "-DBUILD_TESTING=ON"
+      ],
+      "exit_code": 0,
+      "seconds": 0.2530681574717164,
+      "gpu_access": false
+    },
+    "evidence/glm53-qwen-quant-host-r3/asan-build.json": {
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-qwen-quant-host-sanitized",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "seconds": 0.4590458692982793,
+      "gpu_access": false
+    },
+    "evidence/glm53-qwen-quant-host-r3/asan-ctest.json": {
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-qwen-quant-host-sanitized",
+        "-R",
+        "^glm53_",
+        "--output-on-failure"
+      ],
+      "exit_code": 8,
+      "seconds": 0.2676618043333292,
+      "gpu_access": false
+    },
+    "evidence/glm53-qwen-quant-host-r4/asan-ctest.json": {
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-qwen-quant-host-sanitized",
+        "-R",
+        "^glm53_",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "seconds": 1.7326223850250244,
+      "gpu_access": false,
+      "leak_detection": "enabled",
+      "suppression": false,
+      "reason": "Run outside ptrace sandbox after retained LeakSanitizer runtime refusal"
+    }
+  },
+  "artifacts": {
+    "evidence/glm53-qwen-quant-host-r1/configure.stdout": "304f8017b36187b9714a2559aab36f6fcfb4852e3ca34b636d1c8e0cf7afd36f",
+    "evidence/glm53-qwen-quant-host-r1/configure.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-quant-host-r1/configure.json": "b982ff512c77f89d68a5b8300a4d0e8fb46dffb5ef59065af3e0b8b1c619c4b4",
+    "evidence/glm53-qwen-quant-host-r1/build.stdout": "b5267c6a33b04396acd28a504c3a846268fa8db8cb8081238945543cf387d75b",
+    "evidence/glm53-qwen-quant-host-r1/build.stderr": "cedbcc3cb39f1a6e8edc4f5cc79f0fc959149dcbb39fc7b855aba8ad71100ef1",
+    "evidence/glm53-qwen-quant-host-r1/build.json": "20b539e35ea18ba1cc72f3aa359c6038e1fcaf8ff44e6bc5abc4f8f0e2a9f492",
+    "evidence/glm53-qwen-quant-host-r2/build.stdout": "0b4a856f13cd1a0e1700e2cf2b7bf54dc94ecb92431822b0bdb3d51f2d67ec11",
+    "evidence/glm53-qwen-quant-host-r2/build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-quant-host-r2/build.json": "0c65be14a2fabfec0b3924653dba4ba6d761a59d4c2d0036440a2c3d2bfc41f7",
+    "evidence/glm53-qwen-quant-host-r2/ctest.stdout": "55ee305bcd753f0787189d11e6d4a2484e87b1f6ad19e7908aee4e0289bcdab6",
+    "evidence/glm53-qwen-quant-host-r2/ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-quant-host-r2/ctest.json": "47e6bf335d4078b5f5d24b150e5292aaefab9e05bdad740d44c0465a05de68b7",
+    "evidence/glm53-qwen-quant-host-r3/build.stdout": "efd5f42abbec5f69c823cea275e83e5f05ff5efec8fb0be7da7bc1ececd3f85e",
+    "evidence/glm53-qwen-quant-host-r3/build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-quant-host-r3/build.json": "6471534a57b9330883bc03cf978ca36d9faed12309b7b67043f8fc2a1a8d813c",
+    "evidence/glm53-qwen-quant-host-r3/asan-configure.stdout": "72ae2993968a4bdec74e1b70e91067d14339c90f159d1247e3b94610edd63c75",
+    "evidence/glm53-qwen-quant-host-r3/asan-configure.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-quant-host-r3/asan-configure.json": "4d0eb5c8c6ce2435076e1bb79d0782931d1e4a94b9acad7bd5e3a5674029759a",
+    "evidence/glm53-qwen-quant-host-r3/asan-build.stdout": "83249ce893458e4e9114836bdf8ec3d3d5c7738777e1198e33daa2f23edc8537",
+    "evidence/glm53-qwen-quant-host-r3/asan-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-quant-host-r3/asan-build.json": "ac493262d123ed9d452a8fecbf40b654dabbcca4ce88ad1460afd53c12cfb133",
+    "evidence/glm53-qwen-quant-host-r3/asan-ctest.stdout": "9284cc1f8aa2186c686004b0e1762612d475ee26dd09a8a24be781c749fa6c92",
+    "evidence/glm53-qwen-quant-host-r3/asan-ctest.stderr": "18e00877dc1071c85cd4f479d451bebeef8309022e46cf8c63b0bed5151984a4",
+    "evidence/glm53-qwen-quant-host-r3/asan-ctest.json": "36f04cb52d9bc81f2b40c8e15263b20af5d1e51b8f6c77a499307f8e24ebb987",
+    "evidence/glm53-qwen-quant-host-r4/asan-ctest.stdout": "d86f0811c4913f7b446804affd7dcdb1d070f89e8a4e8d1a6dc0e2bda84872e6",
+    "evidence/glm53-qwen-quant-host-r4/asan-ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-quant-host-r4/asan-ctest.json": "f4c3028ab79d5c5ffda6f6fe9749cd24eb6db3042bbd4446405b685b57da7b93"
+  },
+  "preserved_preparation_failures": [
+    {
+      "exit_code": 1,
+      "cause": "Historical curve128 manifest names a source directory no longer materialized; no model/GPU accessed"
+    },
+    {
+      "exit_code": 1,
+      "cause": "Attempted curve128 hashes do not match the retained curve snapshot vecdotq.hpp; copy stops before mismatching bytes. Correct curve manifest used in successful import."
+    }
+  ],
+  "first_party_files": {
+    "cmake/glm53/CMakeLists.txt": "e432d1333350f2a5b7818a1bea951b6b3f6d7e4aa01621dc73a8dbe52281451f",
+    "src/models/glm53/qwen_quant.hip.cpp": "6a130498a80e3a8a4bd36a447164f898534d8606e5031763e83b9bceb5b7f8dd",
+    "src/models/glm53/qwen_quant_internal.h": "e8cf1e3dfdcaa81a09d4cae82489cff0a7455c66d0da7c820a78fab02911d037",
+    "src/models/glm53/qwen_quant_wrapper.hip.inc": "2560ebe78141799243575c0b1f938b754fd3e4e5fe84b9136a11d8372c398b2f",
+    "src/models/glm53/gpu.hip.cpp": "87049e13d064cc360416a481eaeece01ac32a6ac604adc012446739731bdb602",
+    "src/models/glm53/gpu_internal.h": "b2e337424c019f167bbf585733faa40dda327d856635d8fd65ed5fcd2b21b1fb",
+    "tests/glm53_numeric_gpu.c": "433fd4b35f1b2a979ae6ad3b7c4fa2cf42412fd21aa07291be25801f94071881",
+    "tools/prepare-glm53-qwen-kernels.py": "0d37abe5b0f9a2d633e1a70ef1e498381d40223857a4f05b5943f81261a4dd54"
+  }
+}

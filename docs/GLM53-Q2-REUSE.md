@@ -1,9 +1,54 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Reuse the Qwen Q2 experience for GLM5.3
 
-**Current owner priority: first make GLM generate correctly.** The optimization
-candidates below are deferred. No LDS comparison, performance window or GPU
-reservation follows from this review. Qwen results are not GLM results.
+**Current owner priority: reuse Qwen's working optimized numerical paths.**
+Original-weight GLM generation and its first native benchmark now complete.
+The sequential scalar implementation is a functional baseline; the owner
+explicitly rejects treating it as fulfillment of the requested Qwen reuse.
+Qwen results are not GLM results. No GPU reservation follows from this review.
+
+## Direct kernel reuse now prepared
+
+The original IQ2_XXS, Q2_K and Q8_0 block formats match. Their Qwen numerical
+kernels can be copied directly, retaining packed integer dot products, codebooks
+and scale arithmetic. GLM dimensions, expert strides and model epilogues must be
+bound separately. Copying the entire Qwen executor is unnecessary.
+
+The first bounded numerical port retains the original Qwen Q8_1 activation
+quantizer, generic MMVQ projection and retained LIE-Q2 four-row projection body
+byte-for-byte, with the existing dependency headers. Every selected upstream file
+matches the owned qualified Q2 source manifest. The subset is 204637 bytes,
+not another model/runtime checkout. Its private launch ABI accepts plain pointers
+and scalars; LIE owns scratch, stream, resources and completion. The copied
+one-row kernel is its control; four rows test the retained grouping mechanism.
+GLM's unchanged original rank3 banks are selected by the checked LIE wrapper.
+
+The explicit candidate is not dispatched by the GLM graph. It retains Qwen's
+Q8_1 activation conversion, which differs from the current scalar F32 graph;
+original weights alone do not establish numerical parity. No uncapped Qwen
+gated epilogue is instantiated. GLM clamp10 and router rules remain in the owned
+graph. Compilation/host fixtures are separate from numerical, original-model
+quality and end-to-end speed qualification. No candidate GPU run has occurred.
+
+Source receipt: [selected kernels](../config/glm53-qwen-quant-port.json).
+Prepare with `python tools/prepare-glm53-qwen-kernels.py QWEN-SOURCE`, or verify
+an existing materialization with the same tool's `--verify` option.
+
+## Operators that cannot be substituted by a Qwen kernel
+
+| GLM operation | Why direct substitution fails | Existing independent numerical reference |
+|---|---|---|
+| KDA recurrence and batched prefill | Qwen GDN has different update/gating equations and state ownership. Projection weights can still use common quantized kernels. | antirez `ds4_rocm_glm.cuh`: `ds4_gpu_glm53_kda_decode` (already ported) and `ds4_gpu_glm53_kda_prefill` (not ported). |
+| MLA/DSA latent attention | GLM consumes compressed 512-wide latent KV and indexed positions; Qwen's ordinary attention is a different operator/layout. | antirez GLM low-rank QK/value projection, indexed latent attention and causal batch kernels. |
+| GLM5.3 indexer and pooled cache | Pool4, GLM normalization/APE, selected pools and current tail must retain their model rules. Qwen's selector tuning techniques can transfer, not its complete operator. | `ds4_gpu_glm53_indexer_pool_update_tensor`, `ds4_gpu_glm53_expand_pool_selection_tensor`, `ds4_gpu_glm53_indexer_scores_batch_tensor`. |
+| Direct mHC and Sinkhorn | GLM's BF16 16384→24 mixing and 20-round normalization differ from Qwen's low-rank HC projection/injection. | antirez `ds4_rocm_hc.cuh`: `hc_split_sinkhorn_kernel`, split/collapse/norm fusion. |
+| Router and bounded routed SwiGLU | GLM sigmoid/bias selection, top8 of288, normalized scale2.5 and clamp10 are model rules. Qwen projection cores remain reusable with a GLM epilogue. | antirez router/shared-expert/MoE numerical helpers, matched against original GLM metadata. |
+
+These areas need GLM-aware adaptation rather than new sources immediately.
+Additional references are most useful for a faster **causal KDA prefill**, a
+**gfx1151 sparse latent-attention/indexer** path and **fused mHC/Sinkhorn**. A
+reference must preserve the equations, original formats and cache precision;
+neither a shared model family nor a shared tensor name proves interchangeability.
 
 Owner direction: prioritize the already available Qwen/Q2 optimizations;
 consult additional implementations only for uncovered operators. The independently
