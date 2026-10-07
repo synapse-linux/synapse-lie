@@ -70,6 +70,10 @@ const lie_cuda_qwen_mtp_weights *lie_cuda_qwen_weights_mtp(const lie_cuda_qwen_w
  * ready and pinned, creator/device only. Full global lm_head stays independent.
  * Loading this loan does not enable draft execution or acceptance. */
 const lie_cuda_qwen_draft_weights *lie_cuda_qwen_weights_draft(const lie_cuda_qwen_weights *);
+/* Effective MTP projection above uses main head with ids=NULL for ALL.
+ * This HOST selection loan comes from the same immutable source catalogue;
+ * NULL map means direct physical columns. Loading and map bytes are distinct. */
+lie_status lie_cuda_qwen_weights_draft_map_host(const lie_cuda_qwen_weights *,const uint32_t **,uint32_t *,lie_error *);
 /* Refuses pinned users. Drains own transfers even after failed initialization.
  * Failed drain/free retains the handle and remaining allocations for retirement;
  * it must not release possibly in-flight host storage or silently retry work. */

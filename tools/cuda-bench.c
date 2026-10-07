@@ -4,6 +4,7 @@
 #include "lie/cuda_memory_live.h"
 #include "lie/cache_extent.h"
 #include "lie/qwen_draft_weights.h"
+#include "lie/token_ids.h"
 #ifdef LIE_CUDA_COLLECTIVE
 #include "lie/cuda_qwen_collective.h"
 #include "lie/cuda_qwen_requests.h"
@@ -39,12 +40,15 @@ static uint64_t now_ns(void) {
 }
 struct bench_options {
     const char *model,*tokens,*output,*grammar_tokenizer_info,*grammar_spec_file,*grammar_fields_file;
+    const char *draft_ids_file;
     uint32_t context,chunk,outputs,users,kv_bits,timeout,plan_only,ignore_eos,keep_prefill_logits,io_workers;
     uint32_t resident,warmups,repetitions,host_sampling,original_gdn,draft,mtp_copy,logprobs,logprob_top;
     uint64_t budget;
     double decode_share,confidence;
     lie_sampling sampling;
     uint32_t grammar_enabled,grammar_kind,grammar_typed;
+    uint32_t mtp_depth,draft_prefix;
+    lie_qwen_draft_selection_kind draft_selection;
     int32_t grammar_think_end;
 };
 static int integer(const char *s,uint64_t maximum,uint64_t *out) {
@@ -63,9 +67,9 @@ static int real(const char *s,double *out) {
     *out=n;return 1;
 }
 static int options(int argc,char **argv,struct bench_options *out) {
-    struct bench_options o={.output="-",.context=8192,.chunk=256,.outputs=32,.users=1,.kv_bits=8,.timeout=600,.io_workers=16,.repetitions=1,.confidence=.7,.sampling={1234,1,.95,20},.grammar_think_end=-1};
+    struct bench_options o={.output="-",.context=8192,.chunk=256,.outputs=32,.users=1,.kv_bits=8,.timeout=600,.io_workers=16,.repetitions=1,.confidence=.7,.sampling={1234,1,.95,20},.grammar_think_end=-1,.mtp_depth=6};
     const char *copy_environment=getenv("TENSORFOLD_MTP_COPY");o.mtp_copy=copy_environment && !strcmp(copy_environment,"1");
-    uint32_t share_requested=0,grammar_think_requested=0;
+    uint32_t share_requested=0,grammar_think_requested=0,draft_vocab_requested=0;
     for(int i=1;i<argc;++i) {
         const char *key=argv[i];
         if(!strcmp(key,"--prefill-heads")) { o.keep_prefill_logits=1;continue; }
@@ -91,6 +95,18 @@ static int options(int argc,char **argv,struct bench_options *out) {
         else if(!strcmp(key,"--temperature")) { if(!real(v,&o.sampling.temperature))return 0; }
         else if(!strcmp(key,"--decode-share")) { if(!real(v,&o.decode_share) || o.decode_share<0)return 0;share_requested=1; }
         else if(!strcmp(key,"--mode")) {if(!strcmp(v,"mtp"))o.draft=1;else if(!strcmp(v,"ar"))o.draft=0;else return 0;}
+        else if(!strcmp(key,"--mtp-depth")){if(!integer(v,15,&n))return 0;o.mtp_depth=(uint32_t)n;}
+        else if(!strcmp(key,"--draft-vocab")) {
+            if(draft_vocab_requested)return 0;
+            draft_vocab_requested=1;
+            if(!strcmp(v,"default"))o.draft_selection=LIE_QWEN_DRAFT_DEFAULT;
+            else if(!strcmp(v,"all"))o.draft_selection=LIE_QWEN_DRAFT_ALL;
+            else {if(!integer(v,UINT32_MAX,&n))return 0;o.draft_selection=LIE_QWEN_DRAFT_PREFIX;o.draft_prefix=(uint32_t)n;}
+        }
+        else if(!strcmp(key,"--draft-vocab-file")) {
+            if(draft_vocab_requested || !*v)return 0;
+            draft_vocab_requested=1;o.draft_selection=LIE_QWEN_DRAFT_IDS;o.draft_ids_file=v;
+        }
         else if(!strcmp(key,"--mtp-confidence")) {if(!real(v,&o.confidence) || o.confidence<0 || o.confidence>1)return 0;}
         else if(!strcmp(key,"--top-p")) { if(!real(v,&o.sampling.top_p) || o.sampling.top_p<0 || o.sampling.top_p>1)return 0; }
         else if(!strcmp(key,"--seed")) { if(!integer(v,UINT64_MAX,&o.sampling.seed))return 0; }
@@ -157,8 +173,6 @@ static int read_tokens(const char *path,uint32_t limit,uint32_t vocab,int32_t **
     if(!valid) { free(ids);return 0; }
     *out=ids;*count=n;return 1;
 }
-/* Frozen TensorFold profile: depth6 reserves depth+1 physical positions. */
-enum { BENCH_ORIGINAL_DEPTH=6, BENCH_ORIGINAL_RESERVE=BENCH_ORIGINAL_DEPTH+1 };
 struct bench_plan {
     lie_cuda_qwen_session_options session;
     lie_cuda_qwen_session_sizes sizes;
@@ -187,8 +201,9 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
         lie_qwen_draft_weight_view d;lie_status s=lie_qwen_draft_weights_view(draft,&d,e);if(s!=LIE_OK)return s;
         p->draft_metadata=d.metadata_bytes;p->draft_rows=d.raw.rows;
     }
+    else if(c->mtp_layers)p->draft_rows=c->vocab;
     p->session=(lie_cuda_qwen_session_options){o->context,n<o->chunk?n:o->chunk,o->kv_bits,10,0,0,0};
-    p->cache_reserve=o->original_gdn?BENCH_ORIGINAL_RESERVE:0;
+    p->cache_reserve=o->original_gdn?o->mtp_depth+1:0;
     lie_cache_extent extent;lie_status r=lie_cache_extent_plan(o->context,p->cache_reserve,0,4,&extent,e);if(r!=LIE_OK)return r;
     p->cache_capacity=extent.physical_positions;p->qsa_blocks=extent.blocks;
     r=o->original_gdn?lie_cuda_qwen_session_ahead_dynamic_plan_reserved(host,&p->session,p->cache_reserve,&p->sizes,e):lie_cuda_qwen_session_plan(host,&p->session,&p->sizes,e);if(r!=LIE_OK)return r;
@@ -201,7 +216,7 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
 #ifdef LIE_CUDA_COLLECTIVE
     if(o->original_gdn==2) {
         if(o->keep_prefill_logits)return LIE_INVALID;
-        p->collective=(lie_cuda_qwen_collective_options){LIE_CUDA_QWEN_COLLECTIVE_ABI,sizeof(p->collective),o->users<5?5:o->users,6,o->chunk,p->cache_capacity,o->kv_bits==16?0:8,UINT64_MAX,UINT64_MAX,UINT64_MAX};
+        p->collective=(lie_cuda_qwen_collective_options){LIE_CUDA_QWEN_COLLECTIVE_ABI,sizeof(p->collective),o->users<5?5:o->users,o->mtp_depth,o->chunk,p->cache_capacity,o->kv_bits==16?0:8,UINT64_MAX,UINT64_MAX,UINT64_MAX};
         r=lie_cuda_qwen_collective_plan(host,&p->collective,&p->collective_sizes,e);if(r!=LIE_OK)return r;
         p->collective.device_budget_bytes=p->collective_sizes.device_bytes;p->collective.pinned_budget_bytes=p->collective_sizes.pinned_bytes;p->collective.metadata_budget_bytes=p->collective_sizes.metadata_bytes;
         p->sizes.device_bytes=p->collective_sizes.device_bytes;p->sizes.pinned_bytes=p->collective_sizes.pinned_bytes;p->sizes.host_bytes=p->collective_sizes.metadata_bytes;
@@ -404,6 +419,33 @@ cleanup:
 #include "cuda-bench-collective.h"
 #include "cuda-bench-original.h"
 #endif
+/* Loading-owner ID-table admission. No model payload, CUDA or Python. */
+static lie_status draft_ids_load(const char *path,int64_t **out,size_t *count,lie_error *e) {
+    int fd=open(path,O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_NOFOLLOW);struct stat st;
+    char *text=NULL;int64_t *ids=NULL;lie_status r=LIE_INVALID;size_t required=0;
+    if(fd<0 || fstat(fd,&st) || !S_ISREG(st.st_mode) || st.st_size<=0 || (uint64_t)st.st_size>16*MIB)goto done;
+    size_t n=(size_t)st.st_size;text=malloc(n);if(!text){r=LIE_RESOURCE_LIMIT;goto done;}
+    size_t at=0;
+    while(at<n) {
+        ssize_t got=read(fd,text+at,n-at);if(got<0 && errno==EINTR)continue;
+        if(got<=0)goto done;
+        at+=(size_t)got;
+    }
+    char extra;if(read(fd,&extra,1)!=0)goto done;
+    r=lie_token_ids_text(text,n,NULL,0,&required,e);
+    if(r!=LIE_BUFFER_SMALL)goto done;
+    if(!required || required>1048576){r=LIE_RESOURCE_LIMIT;goto done;}
+    ids=malloc(required*sizeof(*ids));if(!ids){r=LIE_RESOURCE_LIMIT;goto done;}
+    r=lie_token_ids_text(text,n,ids,required,&required,e);
+done:
+    if(fd>=0 && close(fd) && r==LIE_OK)r=LIE_BACKEND_FAILED;
+    free(text);
+    if(r==LIE_OK && ids){*out=ids;*count=required;return LIE_OK;}
+    free(ids);
+    if(r==LIE_BUFFER_SMALL || r==LIE_OK)r=LIE_INVALID;
+    if(e && !e->message[0])snprintf(e->message,sizeof(e->message),"Draft ID input must be a bounded nonempty regular ASCII integer table with at most 1048576 IDs");
+    return r;
+}
 static int close_shared(lie_io **io,lie_cuda_qwen_weights **weights,lie_qwen_ple_pipeline **pipeline,lie_wake **notice,lie_error *error) {
     uint64_t deadline=now_ns()+UINT64_C(30000000000);
     while(*pipeline) {
@@ -431,6 +473,7 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     fprintf(out,"{\"event\":\"plan\",\"schema\":\"%s\",\"engine\":\"lie-owned-cuda\",\"prompt_tokens\":%u,\"output_limit\":%u,\"context\":%u,\"chunk\":%u,\"concurrency\":%u,\"kv_bits\":%u,\"weights_bytes\":%"PRIu64",\"loading_peak_device_bytes\":%"PRIu64",\"loading_staging_bytes\":%"PRIu64",\"session_device_bytes\":%"PRIu64",\"session_pinned_bytes\":%"PRIu64",\"session_host_bytes\":%"PRIu64",\"accounted_bytes\":%"PRIu64",\"memory_budget_bytes\":%"PRIu64",\"io_workers\":%u,\"io_worker_stack_bytes\":%"PRIu64",\"metadata_only\":%s",o->resident?"synapse-lie.cuda-bench.v2":"synapse-lie.cuda-bench.v1",n,o->outputs,o->context,p.session.max_rows,o->users,o->kv_bits,p.resident,p.weights.device_budget_bytes,p.weights.staging_budget_bytes,p.sizes.device_bytes,p.sizes.pinned_bytes,p.sizes.host_bytes,p.accounted,o->budget,p.io.workers,(uint64_t)p.io.workers*LIE_IO_WORKER_STACK_BYTES,o->plan_only?"true":"false");
     fprintf(out,",\"weight_groups\":%u,\"mtp_weight_groups\":%u",lie_qwen_model_weights_groups(host),lie_qwen_model_weights_mtp(host)?1u:0u);
     fprintf(out,",\"draft_head_rows\":%u,\"draft_metadata_bytes\":%"PRIu64,p.draft_rows,p.draft_metadata);
+    fprintf(out,",\"mtp_depth\":%u,\"draft_selection\":%u,\"draft_prefix\":%u,\"draft_mapped\":%s",o->mtp_depth,(unsigned)o->draft_selection,o->draft_prefix,lie_qwen_model_weights_draft(host)?"true":"false");
     fprintf(out,",\"logprobs\":%s,\"logprob_top\":%u,\"logprob_resource_scope\":\"startup-admitted-in-run\"",o->logprobs?"true":"false",o->logprob_top);
     fprintf(out,",\"gdn_flow\":\"%s\",\"cache_reserve_positions\":%u,\"cache_physical_positions\":%u,\"qsa_block_stride\":%u",o->original_gdn==2?"collective":o->original_gdn?"original-pending":"eager",p.cache_reserve,p.cache_capacity,p.qsa_blocks);
 #ifdef LIE_CUDA_COLLECTIVE
@@ -574,6 +617,9 @@ static void usage(void) {
           "  --seed N --temperature N --top-k N --top-p N --ignore-eos --timeout SECONDS\n"
           "  --io-workers N        Fixed I/O workers, 1..64 (default 16); one inference owner\n"
           "  --sampling device|host  Device default; host is an explicit comparison control\n"
+          "  --mtp-depth N         Original chain depth 0..15 (default 6); 0 omits MTP weights\n"
+          "  --draft-vocab default|all|N  Original subset or existing main-head vocabulary\n"
+          "  --draft-vocab-file FILE     Original sorted/unique integer-table IDs (bounded ASCII)\n"
           "  --gdn-flow eager|original  Original retained pending decode (qualification opt-in)\n"
 #ifdef LIE_CUDA_COLLECTIVE
           "  --gdn-flow collective  Shared five-State mixed decode/prefill path (qualification opt-in)\n"
@@ -602,7 +648,14 @@ int main(int argc,char **argv) {
     lie_weight_index *index=NULL;lie_qwen_model_weights *host=NULL;lie_qwen_mlx_config config;lie_error error={0};
     lie_status r=lie_weight_index_open(o.model,&index,&error);
     if(r==LIE_OK)r=lie_qwen_mlx_config_load(index,&config,&error);
-    if(r==LIE_OK)r=lie_qwen_model_weights_bind(index,&config,&host,&error);
+    int64_t *draft_ids=NULL;size_t draft_count=0;
+    /* Original depth0 omits MTP load regardless of the request's AR/MTP flag. */
+    if(r==LIE_OK && !o.mtp_depth)config.mtp_layers=0;
+    if(r==LIE_OK && config.mtp_layers && o.draft_ids_file)r=draft_ids_load(o.draft_ids_file,&draft_ids,&draft_count,&error);
+    lie_qwen_draft_selection selection={1,sizeof(selection),o.draft_selection,o.draft_prefix,draft_ids,draft_count,
+        o.budget && o.budget<SIZE_MAX?(size_t)o.budget:SIZE_MAX};
+    if(r==LIE_OK)r=lie_qwen_model_weights_bind_selected(index,&config,&selection,&host,&error);
+    free(draft_ids);draft_ids=NULL;
     if(r!=LIE_OK) { diagnostic("metadata",r,&error);lie_weight_index_close(&index);return 2; }
     int32_t *ids=NULL;uint32_t n=0;int status=2;
     if(!read_tokens(o.tokens,o.context-o.outputs,config.vocab,&ids,&n))fputs("Invalid or oversized physical-token file\n",stderr);

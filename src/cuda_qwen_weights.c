@@ -150,14 +150,17 @@ static lie_status mtp(lie_cuda_qwen_weights *w,lie_error *e) {
     const lie_qwen_mtp_weights *host=lie_qwen_model_weights_mtp(w->host);lie_qwen_mtp_weight_view v;
     lie_status s=lie_qwen_mtp_weights_view(host,&v,e);if(s!=LIE_OK)return s;
     const lie_qwen_draft_weights *draft=lie_qwen_model_weights_draft(w->host);lie_qwen_draft_weight_view d;
-    s=lie_qwen_draft_weights_view(draft,&d,e);if(s!=LIE_OK)return s;
-    if(d.staging_bytes>w->staging_bytes)return fail(e,LIE_INVALID,"Insufficient default draft staging accounting");
-    size_t scratch_at=(d.raw.bytes+7u)&~(size_t)7u;
-    s=lie_qwen_draft_weights_read(draft,w->staging,d.raw.bytes,w->staging+scratch_at,w->staging_bytes-scratch_at,e);if(s!=LIE_OK)return s;
-    s=pack_upload(w,d.raw,d.fragment,1,&w->draft.head,e);if(s!=LIE_OK)return s;
-    s=lie_qwen_draft_weights_ids(draft,w->staging,w->staging_bytes,e);if(s!=LIE_OK)return s;
-    s=reserve(w,d.ids_bytes,&w->draft.ids,e);if(s!=LIE_OK)return s;
-    s=upload(w,w->draft.ids,w->staging,d.ids_bytes,e);if(s!=LIE_OK)return s;
+    if(draft) {
+        s=lie_qwen_draft_weights_view(draft,&d,e);if(s!=LIE_OK)return s;
+        if(d.staging_bytes>w->staging_bytes)return fail(e,LIE_INVALID,"Insufficient selected draft staging accounting");
+        size_t scratch_at=(d.raw.bytes+7u)&~(size_t)7u;
+        s=lie_qwen_draft_weights_read(draft,w->staging,d.raw.bytes,w->staging+scratch_at,w->staging_bytes-scratch_at,e);if(s!=LIE_OK)return s;
+        s=pack_upload(w,d.raw,d.fragment,1,&w->draft.head,e);if(s!=LIE_OK)return s;
+        s=lie_qwen_draft_weights_ids(draft,w->staging,w->staging_bytes,e);if(s!=LIE_OK)return s;
+        s=reserve(w,d.ids_bytes,&w->draft.ids,e);if(s!=LIE_OK)return s;
+        s=upload(w,w->draft.ids,w->staging,d.ids_bytes,e);if(s!=LIE_OK)return s;
+    }
+    else {w->draft.head=w->global.head;w->draft.ids=(lie_cuda_span){0};}
     for(unsigned i=0;i<2;++i) {
         s=matrix(w,READ_MTP,host,i,v.fc_raw[i],v.fc_frag[i],1,&w->mtp.fc[i],e);if(s!=LIE_OK)return s;
     }
@@ -236,6 +239,10 @@ lie_status lie_cuda_qwen_weights_load(lie_cuda_qwen_weights *w,uint32_t group,li
     s=release(w,&w->temporary,e);if(s!=LIE_OK)goto failed;
     free(w->staging);w->staging=NULL;w->staging_bytes=0;
     w->ready[group]=1;++w->state.loaded_groups;w->state.source_bytes+=g.payload_bytes;
+    /* ALL borrows the actual existing main head. Publish/update the alias only
+     * when both groups are ready, including arbitrary load/reload order. */
+    if(w->mtp_group!=UINT32_MAX && w->ready[0] && w->ready[w->mtp_group] && !lie_qwen_model_weights_draft(w->host))
+        w->draft.head=w->global.head;
     w->state.ready=w->state.loaded_groups==w->state.total_groups;return LIE_OK;
 failed:
     /* No partial group publication. Keep all storage until close has proved the
@@ -281,7 +288,22 @@ const lie_cuda_qwen_mtp_weights *lie_cuda_qwen_weights_mtp(const lie_cuda_qwen_w
     return check(w,0,NULL)==LIE_OK && w->state.pins && w->mtp_group!=UINT32_MAX && w->ready[w->mtp_group]?&w->mtp:NULL;
 }
 const lie_cuda_qwen_draft_weights *lie_cuda_qwen_weights_draft(const lie_cuda_qwen_weights *w) {
-    return check(w,0,NULL)==LIE_OK && w->state.pins && w->mtp_group!=UINT32_MAX && w->ready[w->mtp_group]?&w->draft:NULL;
+    return check(w,0,NULL)==LIE_OK && w->state.pins && w->mtp_group!=UINT32_MAX && w->ready[0] && w->ready[w->mtp_group]?&w->draft:NULL;
+}
+lie_status lie_cuda_qwen_weights_draft_map_host(const lie_cuda_qwen_weights *w,const uint32_t **out,uint32_t *count,lie_error *e) {
+    lie_status r=check(w,0,e);if(r!=LIE_OK)return r;
+    if(!w->state.pins || w->mtp_group==UINT32_MAX || !w->ready[0] || !w->ready[w->mtp_group] || !out || !count ||
+       (uintptr_t)out%_Alignof(uint32_t *) || (uintptr_t)count%_Alignof(uint32_t) ||
+       sizeof(*out)>UINTPTR_MAX-(uintptr_t)out || sizeof(*count)>UINTPTR_MAX-(uintptr_t)count)
+        return fail(e,LIE_INVALID,"Selected draft map requires pinned ready weights and valid output loans");
+    uintptr_t a=(uintptr_t)out,b=(uintptr_t)count;
+    if(a<=b?b-a<sizeof(*out):a-b<sizeof(*count))return fail(e,LIE_INVALID,"Aliased selected draft map outputs");
+    uintptr_t owner=(uintptr_t)w;
+    if((a<=owner?owner-a<sizeof(*out):a-owner<sizeof(*w)) ||
+       (b<=owner?owner-b<sizeof(*count):b-owner<sizeof(*w)))return fail(e,LIE_INVALID,"Selected draft map outputs overlap weight owner");
+    const lie_qwen_draft_weights *draft=lie_qwen_model_weights_draft(w->host);
+    if(draft)return lie_qwen_draft_weights_map_host(draft,out,count,e);
+    *out=NULL;*count=w->config->vocab;return LIE_OK;
 }
 lie_status lie_cuda_qwen_weights_close(lie_cuda_qwen_weights **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing CUDA weight store handle");

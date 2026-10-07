@@ -167,7 +167,7 @@ lie_status lie_cuda_qwen_prompts_begin(lie_cuda_qwen_collective *p,const lie_cud
         if(r->slot!=slot || state.started || state.done || state.outputs || state.vocabulary!=p->c->vocab || state.depth!=p->options.depth ||
            state.prompt_rows!=p->prompt_rows[slot] || state.count>p->output_limits[slot] || r->copy_count)
             return fail(e,"Prompt stream metadata differs from its retired State");
-        if(state.draft && state.count>1 && p->options.depth && p->sizes.slots.state.has_mtp && (!p->initial_packet || !p->initial_sample ||
+        if(state.draft && state.count>1 && p->options.depth && p->sizes.slots.state.has_mtp && (!p->initial_packet || (p->draft_map?!p->initial_sample:!p->sampler) ||
            !p->absorb_complete || !p->prompt_lasts[slot].data))return fail(e,"Original initial draft producer is not admitted");
         for(uint32_t k=0;k<i;++k)if(r->stream==requests[k].request.stream)return fail(e,"Prompt streams must be distinct");
         ++i;

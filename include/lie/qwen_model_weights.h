@@ -6,6 +6,7 @@
 #include "lie/qwen_attn_weights.h"
 #include "lie/qwen_moe_weights.h"
 #include "lie/qwen_ple_weights.h"
+#include "lie/qwen_draft_weights.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -40,6 +41,9 @@ typedef struct {
  * layer/component pointers are immutable loans, never close them individually.
  * Exclusive close follows every loader/session user, before index close. */
 lie_status lie_qwen_model_weights_bind(const lie_weight_index *,const lie_qwen_mlx_config *,lie_qwen_model_weights **,lie_error *);
+/* Additive original draft-vocabulary selection. NULL retains default. ALL
+ * keeps no second lm_head catalogue/packing/ID map; MTP uses main head. */
+lie_status lie_qwen_model_weights_bind_selected(const lie_weight_index *,const lie_qwen_mlx_config *,const lie_qwen_draft_selection *,lie_qwen_model_weights **,lie_error *);
 void lie_qwen_model_weights_close(lie_qwen_model_weights **);
 const lie_qwen_mlx_config *lie_qwen_model_weights_config(const lie_qwen_model_weights *);
 lie_status lie_qwen_model_weights_info(const lie_qwen_model_weights *,lie_qwen_model_weight_info *,lie_error *);

@@ -50,7 +50,8 @@ lie_status lie_cuda_qwen_collective_sampling_configure(lie_cuda_qwen_collective 
     TRY(lie_sampling_groups_plan(&args,&groups,e));
     const lie_cuda_qwen_draft_weights *head=lie_cuda_qwen_weights_draft(p->weights);
     uint32_t grouped=p->draft_packet!=NULL,initial=p->initial_packet!=NULL;
-    if((grouped && (!head || !p->draft_map)) || (initial && (!grouped || !p->initial_sample)))
+    if((grouped && (!head || ((p->draft_map!=NULL)!=(head->ids.data!=NULL)))) ||
+       (initial && (!grouped || (p->draft_map && !p->initial_sample))))
         return fail(e,LIE_INVALID,"Original sampling producer family is incomplete");
     if(grouped) {
         lie_cuda_draft_packet_options o=packet_options(p,copied,head->head.layout.rows);size_t bytes;
@@ -65,13 +66,16 @@ lie_status lie_cuda_qwen_collective_sampling_configure(lie_cuda_qwen_collective 
     lie_cuda_sampling_streams_sizes main;lie_cuda_draft_packet_sizes chain={0},first={0};lie_cuda_mapped_sample_sizes mapped={0};
     TRY(lie_cuda_sampling_streams_sizes_get(p->sampler,&main,e));
     if(grouped)TRY(lie_cuda_draft_packet_snapshot(p->draft_packet,&chain,e));
-    if(initial){TRY(lie_cuda_draft_packet_snapshot(p->initial_packet,&first,e));TRY(lie_cuda_mapped_sample_sizes_get(p->initial_sample,&mapped,e));}
+    if(initial) {
+        TRY(lie_cuda_draft_packet_snapshot(p->initial_packet,&first,e));
+        if(p->initial_sample)TRY(lie_cuda_mapped_sample_sizes_get(p->initial_sample,&mapped,e));
+    }
     /* From the first retirement onward, failure poisons this owner. Each
      * partially retained old/new producer remains attached for checked close.
      * No second set of live sampling arenas is admitted speculatively. */
     p->phase=LIE_QCOL_FAILED;
     if(initial) {
-        TRY(lie_cuda_mapped_sample_close(&p->initial_sample,e));subtract(p,mapped.device_bytes,mapped.pinned_bytes,mapped.metadata_bytes);
+        if(p->initial_sample){TRY(lie_cuda_mapped_sample_close(&p->initial_sample,e));subtract(p,mapped.device_bytes,mapped.pinned_bytes,mapped.metadata_bytes);}
         TRY(lie_cuda_draft_packet_close_retired(&p->initial_packet,e));subtract(p,first.device_bytes,first.pinned_bytes,first.metadata_bytes);
     }
     if(grouped){TRY(lie_cuda_draft_packet_close_retired(&p->draft_packet,e));subtract(p,chain.device_bytes,chain.pinned_bytes,chain.metadata_bytes);}
@@ -87,15 +91,18 @@ lie_status lie_cuda_qwen_collective_sampling_configure(lie_cuda_qwen_collective 
         if(initial) {
             d=packet_options(p,copied,head->head.layout.rows);TRY(lie_cuda_draft_initial_packet_create(p->memory,&d,&p->initial_packet,e));
             TRY(lie_cuda_draft_packet_snapshot(p->initial_packet,&first,e));add(p,first.device_bytes,first.pinned_bytes,first.metadata_bytes);
-            lie_cuda_mapped_sample_options m={1,sizeof(m),head->head.layout.rows,p->c->vocab,n,copied,head->ids,
-                p->options.device_budget_bytes-p->sizes.device_bytes,p->options.pinned_budget_bytes-p->sizes.pinned_bytes,p->options.metadata_budget_bytes-p->sizes.metadata_bytes};
-            TRY(lie_cuda_mapped_sample_create(p->memory,p->completion,&m,&p->initial_sample,e));
-            TRY(lie_cuda_mapped_sample_sizes_get(p->initial_sample,&mapped,e));add(p,mapped.device_bytes,mapped.pinned_bytes,mapped.metadata_bytes);
+            if(p->draft_map) {
+                lie_cuda_mapped_sample_options m={1,sizeof(m),head->head.layout.rows,p->c->vocab,n,copied,head->ids,
+                    p->options.device_budget_bytes-p->sizes.device_bytes,p->options.pinned_budget_bytes-p->sizes.pinned_bytes,p->options.metadata_budget_bytes-p->sizes.metadata_bytes};
+                TRY(lie_cuda_mapped_sample_create(p->memory,p->completion,&m,&p->initial_sample,e));
+                TRY(lie_cuda_mapped_sample_sizes_get(p->initial_sample,&mapped,e));add(p,mapped.device_bytes,mapped.pinned_bytes,mapped.metadata_bytes);
+            }
         }
         memcpy(p->draft_sampling,copied,(size_t)n*sizeof(*copied));
     }
     memcpy(p->main_sampling,copied,(size_t)n*sizeof(*copied));
     p->sampling_ticket=(lie_cuda_sampling_streams_ticket){0};
+    p->initial_unmapped_ticket=(lie_cuda_sampling_streams_ticket){0};
     p->draft_valid=p->verify_valid=p->sample_valid=p->sample_count=p->sample_joined=p->initial_mask=0;
     p->phase=LIE_QCOL_IDLE;return LIE_OK;
 }

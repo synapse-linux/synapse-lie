@@ -55,7 +55,7 @@ lie_status lie_cuda_qwen_warm_begin(lie_cuda_qwen_collective *p,const lie_cuda_q
     lie_cache_policy_status policy;TRY(lie_cache_policy_snapshot(p->policy,&policy,e));
     if(policy.free_slots!=p->options.slots || policy.kept_entries || p->prefix_count)
         return fail(e,LIE_INVALID,"Original warmup requires every State free with no remembered prefix");
-    if(p->options.depth && p->sizes.slots.state.has_mtp && (!p->draft_packet || !p->initial_packet || !p->initial_sample))
+    if(p->options.depth && p->sizes.slots.state.has_mtp && (!p->draft_packet || !p->initial_packet || (p->draft_map && !p->initial_sample)))
         return fail(e,LIE_INVALID,"Original warmup requires the original MTP sampling producers even for AR clients");
     for(uint32_t i=0;i<p->options.slots;++i)if(p->draft_packet && !same_profile(p->main_sampling[i],p->draft_sampling[i]))
         return fail(e,LIE_INVALID,"Original warmup requires one coherent sampling profile per Stream");

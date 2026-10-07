@@ -37,11 +37,13 @@ static lie_status plan(lie_qwen_model_weights *w,lie_error *e) {
     }
     if(w->mtp) {
         lie_qwen_mtp_weight_view m;lie_status s=lie_qwen_mtp_weights_view(w->mtp,&m,e);if(s!=LIE_OK)return s;
-        lie_qwen_draft_weight_view d;s=lie_qwen_draft_weights_view(w->draft,&d,e);if(s!=LIE_OK)return s;
         g=&w->group[w->groups-1];
-        if(!qwp_add(&g->payload_bytes,d.raw.bytes) || !qwp_add(&g->payload_bytes,m.group.payload_bytes) ||
-           !qwp_object(g,d.fragment.bytes,d.staging_bytes) || !qwp_object(g,d.ids_bytes,d.ids_bytes) ||
-           !qwp_object(g,m.group.packed_bytes,m.group.staging_bytes))goto overflow;
+        if(w->draft) {
+            lie_qwen_draft_weight_view d;s=lie_qwen_draft_weights_view(w->draft,&d,e);if(s!=LIE_OK)return s;
+            if(!qwp_add(&g->payload_bytes,d.raw.bytes) || !qwp_object(g,d.fragment.bytes,d.staging_bytes) ||
+               !qwp_object(g,d.ids_bytes,d.ids_bytes))goto overflow;
+        }
+        if(!qwp_add(&g->payload_bytes,m.group.payload_bytes) || !qwp_object(g,m.group.packed_bytes,m.group.staging_bytes))goto overflow;
         g->temporary_device_bytes=m.group.temporary_device_bytes;
     }
     for(unsigned i=0;i<w->groups;++i) {
@@ -65,6 +67,9 @@ void lie_qwen_model_weights_close(lie_qwen_model_weights **out) {
     lie_qwen_io_weights_close(&w->io);lie_qwen_hc_weights_close(&w->mixer);free(w);*out=NULL;
 }
 lie_status lie_qwen_model_weights_bind(const lie_weight_index *idx,const lie_qwen_mlx_config *c,lie_qwen_model_weights **out,lie_error *e) {
+    return lie_qwen_model_weights_bind_selected(idx,c,NULL,out,e);
+}
+lie_status lie_qwen_model_weights_bind_selected(const lie_weight_index *idx,const lie_qwen_mlx_config *c,const lie_qwen_draft_selection *selected,lie_qwen_model_weights **out,lie_error *e) {
     if(!idx || !c || !out || *out || !c->layers || c->layers>LIE_QWEN_MLX_LAYERS || c->ple_count>LIE_QWEN_MLX_PLE_LAYERS || c->mtp_layers>1)
         return fail(e,LIE_INVALID,"Invalid Qwen model catalogue request");
     for(unsigned i=0;i<c->layers;++i)if(c->layer_types[i]!=LIE_QWEN_LINEAR && c->layer_types[i]!=LIE_QWEN_ATTENTION)return fail(e,LIE_INVALID,"Invalid Qwen decoder layer kind");
@@ -94,7 +99,7 @@ lie_status lie_qwen_model_weights_bind(const lie_weight_index *idx,const lie_qwe
         s=lie_qwen_ple_weights_open(idx,c,i,&w->ple[i],e);if(s!=LIE_OK)goto error;
     }
     if(c->mtp_layers) {
-        s=lie_qwen_draft_weights_open(w->io,&w->draft,e);if(s!=LIE_OK)goto error;
+        s=selected?lie_qwen_draft_weights_open_selected(w->io,selected,&w->draft,e):lie_qwen_draft_weights_open(w->io,&w->draft,e);if(s!=LIE_OK)goto error;
         s=lie_qwen_mtp_weights_open(idx,c,&w->mtp,e);if(s!=LIE_OK)goto error;
     }
     s=plan(w,e);if(s!=LIE_OK)goto error;

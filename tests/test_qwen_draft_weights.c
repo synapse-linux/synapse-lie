@@ -54,7 +54,7 @@ int main(int argc,char **argv) {
     assert(lie_weight_index_open(dir,&idx,&e)==LIE_OK);
     lie_qwen_mlx_config c={.hidden=columns,.vocab=vocab,.bits=4,.group_size=32};size_t before=reads;
     assert(lie_qwen_io_weights_open(idx,&c,&io,&e)==LIE_OK && reads==before);
-    for(unsigned at=1;at<=2;++at) { fail_alloc=at;assert(lie_qwen_draft_weights_open(io,&w,&e)==LIE_RESOURCE_LIMIT && !w && reads==before);fail_alloc=0; }
+    for(unsigned at=1;at<=3;++at) { fail_alloc=at;assert(lie_qwen_draft_weights_open(io,&w,&e)==LIE_RESOURCE_LIMIT && !w && reads==before);fail_alloc=0; }
     assert(lie_qwen_draft_weights_open(io,&w,&e)==LIE_OK && reads==before);
     lie_qwen_draft_weight_view v;assert(lie_qwen_draft_weights_view(w,&v,&e)==LIE_OK);
     assert(v.raw.rows<vocab && v.raw.rows>73620 && v.fragment.padded_rows%128==0 && v.ids_bytes==(size_t)v.raw.rows*8);
@@ -92,8 +92,39 @@ int main(int argc,char **argv) {
     }
     for(unsigned at=1;at<=3;++at) { fail_read=reads+at;assert(lie_qwen_draft_weights_read(w,raw,v.raw.bytes,scratch,v.scratch_bytes,&e)==LIE_BACKEND_FAILED);fail_read=0; }
     lie_qwen_draft_weights *saved=w;assert(lie_qwen_draft_weights_open(io,&w,&e)==LIE_INVALID && w==saved);
-    lie_qwen_draft_weights_close(&w);lie_qwen_draft_weights_close(&w);lie_qwen_io_weights_close(&io);lie_weight_index_close(&idx);
+    lie_qwen_draft_weights_close(&w);lie_qwen_draft_weights_close(&w);
+    const int64_t custom[]={9,3,9,0,(int64_t)vocab+5,3};
+    lie_qwen_draft_selection selection={1,sizeof(selection),LIE_QWEN_DRAFT_IDS,0,custom,6,SIZE_MAX};
+    before=reads;assert(lie_qwen_draft_weights_open_selected(io,&selection,&w,&e)==LIE_OK && reads==before);
+    assert(lie_qwen_draft_weights_view(w,&v,&e)==LIE_OK && v.raw.rows==3);
+    assert(lie_qwen_draft_weights_read(w,raw,v.raw.bytes,scratch,v.scratch_bytes,&e)==LIE_OK);
+    assert(lie_qwen_draft_weights_ids(w,ids,v.ids_bytes,&e)==LIE_OK);
+    const uint32_t selected[]={0,3,9};const uint32_t *loan=NULL;uint32_t selected_count=0;
+    assert(lie_qwen_draft_weights_map_host(w,&loan,&selected_count,&e)==LIE_OK && selected_count==3 && !memcmp(loan,selected,sizeof(selected)));
+    for(uint32_t row=0;row<3;++row) {
+        assert(lie_qwen_draft_weights_id(w,row,&id,&e)==LIE_OK && id==selected[row]);
+        for(unsigned b=0;b<8;++b)assert(ids[(size_t)row*8+b]==(b<4?(unsigned char)(id>>(8*b)):0));
+        const size_t selected_offsets[]={0,v.raw.scales_offset,v.raw.biases_offset};
+        for(unsigned plane=0;plane<3;++plane) {
+            size_t bytes=columns/(plane?16:2);
+            assert(!memcmp(raw+selected_offsets[plane]+(size_t)row*bytes,payload+full.head_raw.bytes+full_offsets[plane]+(size_t)id*bytes,bytes));
+        }
+    }
+    lie_qwen_draft_weights_close(&w);
+    selection.kind=LIE_QWEN_DRAFT_PREFIX;selection.prefix=7;
+    assert(lie_qwen_draft_weights_open_selected(io,&selection,&w,&e)==LIE_OK);
+    assert(lie_qwen_draft_weights_view(w,&v,&e)==LIE_OK && v.raw.rows==7);
+    for(uint32_t i=0;i<7;++i)assert(lie_qwen_draft_weights_id(w,i,&id,&e)==LIE_OK && id==i);
+    lie_qwen_draft_weights_close(&w);selection.prefix=0;before=reads;
+    assert(lie_qwen_draft_weights_open_selected(io,&selection,&w,&e)==LIE_OK && !w && reads==before);
+    selection.kind=LIE_QWEN_DRAFT_ALL;
+    assert(lie_qwen_draft_weights_open_selected(io,&selection,&w,&e)==LIE_OK && !w && reads==before);
+    const int64_t negative[]={-1,0};selection.kind=LIE_QWEN_DRAFT_IDS;selection.ids=negative;selection.count=2;
+    assert(lie_qwen_draft_weights_open_selected(io,&selection,&w,&e)==LIE_UNSUPPORTED && !w && reads==before);
+    selection.kind=LIE_QWEN_DRAFT_PREFIX;selection.prefix=7;selection.metadata_budget_bytes=1;
+    assert(lie_qwen_draft_weights_open_selected(io,&selection,&w,&e)==LIE_RESOURCE_LIMIT && !w);
+    lie_qwen_io_weights_close(&io);lie_weight_index_close(&idx);
     free(payload);free(raw);free(scratch);free(ids);free(packed);assert(!close(shard));
     assert(!unlinkat(fd,"all.safetensors",0) && !unlinkat(fd,"model.safetensors.index.json",0) && !close(fd) && !rmdir(dir));
-    puts("Exact default sparse draft-head bytes/ID map, padding, bounded staging and ownership faults PASS (HOST BYTES ONLY)");return 0;
+    puts("Default/custom/prefix draft-head bytes, maps, ALL alias admission and ownership faults PASS (HOST BYTES ONLY)");return 0;
 }

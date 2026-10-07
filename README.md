@@ -1,7 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
-New unqualified source supplies shared C17 original structured request selection,
+Current unqualified source adds original default/prefix/file/ALL draft-head
+selection and MTP depth0..15. ALL borrows the existing main head and retains
+the original unmapped initial sampler on the same reactive queue/completion.
+The actual CUDA benchmark exposes the options and resource plans. Dedicated
+SingleEngine/twin and remaining initialization still precede grouped checks,
+original-weight parity and repeated performance; there is no new GPU result.
+[Source, contracts and input boundaries](docs/CUDA-DRAFT-SELECTION.md).
+
+Earlier source checkpoint supplies shared C17 original structured request selection,
 schema/choice normalization and tool-call refusal, with --grammar-fields in the
 actual benchmark and cached compiler preflight in the model core. Original
 CPython3.12.3 number parsing/shortest formatting is retained without a Python

@@ -1,7 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
-## Current original grammar collective/controller binding — source WIP
+## Current configurable draft projection and request normalization — source WIP
+
+Current C17 source selects the original default/prefix/file/ALL projection and
+MTP depth0..15. ALL borrows the actual main head and preserves original
+unmapped initial sample_rows on the same existing sampler/bridge. Request
+normalization/refusal and cached model compiler preflight were saved in
+4d39906e. These additions are uncompiled/unrun; original dedicated
+SingleEngine/twin and remaining startup still precede grouped qualification.
+[Current source scope](CUDA-DRAFT-SELECTION.md).
+
+## Earlier original grammar collective/controller binding — source WIP
 
 Current source connects original Constraint windows and CUDA masks to actual
 collective/request/bench sampling, masked capture and post-commit advance; model
@@ -348,10 +358,11 @@ reconfiguration, constructor synthetic warmup/reset, interior prefix snapshots/
 restore and waiting GDN operand preservation, plus concrete raw-logprob capture.
 Those source advances do not extend historical GPU qualification.
 
-Functional completion still requires concrete grammar/xgrammar window pruning,
-pre-sampling masks and failure lifecycle, remaining configuration/head and
-single-engine branches. Original larger selected-row gather is now connected
-in unqualified source above. Then perform one grouped coherent build/control/lifetime/
+Current unqualified source also connects original grammar/xgrammar window
+pruning, pre-sampling masks and failure lifecycle, request normalization and
+compiler reuse, configurable draft projection and original larger selected-row
+gather. Functional completion still requires dedicated SingleEngine/twin and
+remaining constructor/startup branches. Then perform one grouped coherent build/control/lifetime/
 parser/metrics/ASan/UBSan pass covering the preceding unqualified blocks.
 Installed original LSE artifacts/SDK, full intermediate numerical identity,
 native fit, eviction and newest-request termination require GPU qualification.

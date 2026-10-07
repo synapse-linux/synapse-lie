@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original configurable draft head and MTP depth — source WIP, 2026-10-07
+
+Shared C17 source now selects exact default, integer prefix, sorted unique file
+IDs or ALL. Mapped selections gather original affine4 byte planes; ALL borrows
+the resident main head without a second head or ID map. Initial confidence0
+preserves the original unmapped sample_rows route through the existing main
+sampler/queue/completion. Startup/reconfiguration, catalogue/CUDA ownership,
+actual metadata accounting and benchmark options are connected in source.
+The benchmark accepts depth0..15; zero omits MTP catalogue loading.
+
+Prepared ID-table/catalogue controls remain uncompiled/unrun. No build/test/
+sanitizer/SDK/GPU/model payload/performance run occurs in this source increment.
+Original dedicated SingleEngine/twin and remaining constructor/startup branches
+precede one grouped focused build/CTest/sanitizer campaign, then installed
+original SDK/tokenizer/artifacts, full original-weight parity and matched
+repeated performance; Terminal Bench last. Whole-engine1:1 remains open.
+[Source, ABI, resources, provenance and explicit input boundaries](CUDA-DRAFT-SELECTION.md).
+
 ## Original grammar request/refusal and JSON normalization — source WIP, 2026-10-07
 
 Shared C17 request admission now preserves original response_format/guided_*/

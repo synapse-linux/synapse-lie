@@ -26,31 +26,40 @@ lie_status lie_cuda_qwen_collective_draft_prepare(lie_cuda_qwen_collective *p,co
     TRY(lie_qcol_owner(p,0,e));
     const lie_cuda_qwen_draft_weights *head=lie_cuda_qwen_weights_draft(p->weights);
     if(p->phase!=LIE_QCOL_IDLE || p->draft_packet || p->draft_map || !sampling || n!=p->options.slots || !p->draft_chain || !head ||
-       head->head.layout.rows!=lie_qwen_draft_default_count(p->c->vocab))return fail(e,LIE_INVALID,"Invalid draft packet admission or default vocabulary");
-    uint64_t map_bytes=(uint64_t)head->head.layout.rows*4;
+       !head->head.layout.rows)return fail(e,LIE_INVALID,"Invalid selected draft packet admission");
+    const uint32_t *host_map=NULL;uint32_t columns=0;
+    TRY(lie_cuda_qwen_weights_draft_map_host(p->weights,&host_map,&columns,e));
+    if(columns!=head->head.layout.rows || (host_map!=NULL)!=(head->ids.data!=NULL) || (!host_map && columns!=p->c->vocab))
+        return fail(e,LIE_INVALID,"Original HOST/DEVICE draft selection and projection differ");
+    uint64_t map_bytes=host_map?(uint64_t)columns*4:0;
     if(map_bytes>p->options.metadata_budget_bytes-p->sizes.metadata_bytes)return fail(e,LIE_RESOURCE_LIMIT,"Draft map exceeds remaining collective metadata budget");
     const uint32_t validation_map=0; /* plan checks metadata, never map payload */
     lie_cuda_draft_packet_options o={.abi_version=1,.struct_bytes=sizeof(o),
-        .sampler={1,sizeof(lie_draft_sampler_options),head->head.layout.rows,p->c->vocab,n,sampling,&validation_map,
+        .sampler={1,sizeof(lie_draft_sampler_options),head->head.layout.rows,p->c->vocab,n,sampling,host_map?&validation_map:NULL,
             (size_t)(p->options.metadata_budget_bytes-p->sizes.metadata_bytes-map_bytes)},
         .device_budget_bytes=p->options.device_budget_bytes-p->sizes.device_bytes,
         .pinned_budget_bytes=p->options.pinned_budget_bytes-p->sizes.pinned_bytes,
         .metadata_budget_bytes=p->options.metadata_budget_bytes-p->sizes.metadata_bytes-map_bytes};
     size_t bytes;TRY(lie_draft_sampler_plan(&o.sampler,&bytes,e));
     /* From here every allocation/query failure retains a closable owner. */
-    p->phase=LIE_QCOL_FAILED;p->draft_map=calloc(head->head.layout.rows,sizeof(uint32_t));
-    if(!p->draft_map)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate original draft vocabulary map");
-    for(uint32_t i=0;i<head->head.layout.rows;++i)TRY(lie_qwen_draft_default_id(p->c->vocab,i,p->draft_map+i,e));
+    p->phase=LIE_QCOL_FAILED;
+    if(host_map) {
+        p->draft_map=calloc(columns,sizeof(uint32_t));
+        if(!p->draft_map)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate selected original draft vocabulary map");
+        memcpy(p->draft_map,host_map,(size_t)map_bytes);
+        p->sizes.metadata_bytes+=map_bytes;
+    }
     o.sampler.id_map=p->draft_map;TRY(lie_cuda_draft_packet_create(p->memory,&o,&p->draft_packet,e));
     lie_cuda_draft_packet_sizes z;TRY(lie_cuda_draft_packet_snapshot(p->draft_packet,&z,e));
-    p->sizes.device_bytes+=z.device_bytes;p->sizes.pinned_bytes+=z.pinned_bytes;p->sizes.metadata_bytes+=z.metadata_bytes+map_bytes;
+    p->sizes.device_bytes+=z.device_bytes;p->sizes.pinned_bytes+=z.pinned_bytes;p->sizes.metadata_bytes+=z.metadata_bytes;
     memcpy(p->draft_sampling,sampling,(size_t)n*sizeof(*sampling));
     p->phase=LIE_QCOL_IDLE;return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_initial_draft_prepare(lie_cuda_qwen_collective *p,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));
     const lie_cuda_qwen_draft_weights *head=lie_cuda_qwen_weights_draft(p->weights);
-    if(p->phase!=LIE_QCOL_IDLE || p->rounds || p->next_stream_id || !p->draft_packet || !p->draft_map || p->initial_packet || p->initial_sample || !head)
+    if(p->phase!=LIE_QCOL_IDLE || p->rounds || p->next_stream_id || !p->draft_packet || p->initial_packet || p->initial_sample || !head || !p->sampler ||
+       ((p->draft_map!=NULL)!=(head->ids.data!=NULL)))
         return fail(e,LIE_INVALID,"Initial drafting requires prepared original startup profiles");
     lie_cuda_draft_packet_options o={.abi_version=1,.struct_bytes=sizeof(o),
         .sampler={1,sizeof(lie_draft_sampler_options),head->head.layout.rows,p->c->vocab,p->options.slots,p->draft_sampling,p->draft_map,
@@ -63,11 +72,13 @@ lie_status lie_cuda_qwen_collective_initial_draft_prepare(lie_cuda_qwen_collecti
     TRY(lie_cuda_draft_initial_packet_create(p->memory,&o,&p->initial_packet,e));
     lie_cuda_draft_packet_sizes z;TRY(lie_cuda_draft_packet_snapshot(p->initial_packet,&z,e));
     p->sizes.device_bytes+=z.device_bytes;p->sizes.pinned_bytes+=z.pinned_bytes;p->sizes.metadata_bytes+=z.metadata_bytes;
-    lie_cuda_mapped_sample_options mapped={1,sizeof(mapped),head->head.layout.rows,p->c->vocab,p->options.slots,p->draft_sampling,head->ids,
-        p->options.device_budget_bytes-p->sizes.device_bytes,p->options.pinned_budget_bytes-p->sizes.pinned_bytes,p->options.metadata_budget_bytes-p->sizes.metadata_bytes};
-    TRY(lie_cuda_mapped_sample_create(p->memory,p->completion,&mapped,&p->initial_sample,e));
-    lie_cuda_mapped_sample_sizes mz;TRY(lie_cuda_mapped_sample_sizes_get(p->initial_sample,&mz,e));
-    p->sizes.device_bytes+=mz.device_bytes;p->sizes.pinned_bytes+=mz.pinned_bytes;p->sizes.metadata_bytes+=mz.metadata_bytes;
+    if(p->draft_map) {
+        lie_cuda_mapped_sample_options mapped={1,sizeof(mapped),head->head.layout.rows,p->c->vocab,p->options.slots,p->draft_sampling,head->ids,
+            p->options.device_budget_bytes-p->sizes.device_bytes,p->options.pinned_budget_bytes-p->sizes.pinned_bytes,p->options.metadata_budget_bytes-p->sizes.metadata_bytes};
+        TRY(lie_cuda_mapped_sample_create(p->memory,p->completion,&mapped,&p->initial_sample,e));
+        lie_cuda_mapped_sample_sizes mz;TRY(lie_cuda_mapped_sample_sizes_get(p->initial_sample,&mz,e));
+        p->sizes.device_bytes+=mz.device_bytes;p->sizes.pinned_bytes+=mz.pinned_bytes;p->sizes.metadata_bytes+=mz.metadata_bytes;
+    }
     /* Startup room includes both distinct original sampling paths. */
     TRY(lie_cache_policy_close(&p->policy,e));TRY(lie_qcol_policy_create(p,e));
     p->phase=LIE_QCOL_IDLE;return LIE_OK;
@@ -86,7 +97,7 @@ static lie_status start(lie_cuda_qwen_collective *p,lie_error *e) {
 }
 lie_status lie_cuda_qwen_collective_initial_draft_begin(lie_cuda_qwen_collective *p,uint32_t slot,int32_t first,uint32_t count,double confidence,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));
-    if(p->phase!=LIE_QCOL_IDLE || slot>=p->options.slots || !p->initial_packet || !p->initial_sample || !p->draft_chain ||
+    if(p->phase!=LIE_QCOL_IDLE || slot>=p->options.slots || !p->initial_packet || (p->draft_map?!p->initial_sample:!p->sampler) || !p->draft_chain ||
        !p->prompt_committed || !p->absorb_complete || !p->absorb_saved || !p->prompt_lasts[slot].data ||
        !count || count>p->output_limits[slot] || first<0 || (uint32_t)first>=p->c->vocab ||
        !isfinite(confidence) || confidence<0 || confidence>1 || (p->initial_mask&(1u<<slot)))
@@ -165,9 +176,18 @@ lie_status lie_qcol_draft_step(lie_cuda_qwen_collective *p,lie_error *e) {
         lie_cuda_draft_packet *packet=p->draft_initial?p->initial_packet:p->draft_packet;
         if(p->draft_initial && p->initial_confidence==0 && lie_draft_chain_state(p->draft_chain)==LIE_DRAFT_PICKS) {
             const lie_draft_chain_pick_row *pick_rows;uint32_t n;TRY(lie_draft_chain_pick_rows(p->draft_chain,&pick_rows,&n,e));
-            if(n!=1 || pick_rows[0].logit_row)return fail(e,LIE_INVALID,"Serial mapped initial sampling requires one head row");
-            TRY(lie_cuda_mapped_sample_begin(p->initial_sample,p->mtp.b.tensors[LIE_QWB_LOGITS],lie_qcol_slice(p->mtp.flags[0],0,4),pick_rows[0].slot,pick_rows[0].position,e));
-            p->initial_sample_pending=1;p->phase=LIE_QCOL_DRAFT_DEVICE;return LIE_OK;
+            if(n!=1 || pick_rows[0].logit_row)return fail(e,LIE_INVALID,"Serial initial sampling requires one head row");
+            if(p->draft_map) {
+                TRY(lie_cuda_mapped_sample_begin(p->initial_sample,p->mtp.b.tensors[LIE_QWB_LOGITS],lie_qcol_slice(p->mtp.flags[0],0,4),pick_rows[0].slot,pick_rows[0].position,e));
+                p->initial_sample_pending=1;
+            }
+            else {
+                const int32_t starts[2]={0,1};uint32_t slot=pick_rows[0].slot;uint64_t position=pick_rows[0].position;
+                lie_cuda_sampling_streams_args args={1,sizeof(args),1,1,1,p->mtp.b.tensors[LIE_QWB_LOGITS],lie_qcol_slice(p->mtp.flags[0],0,4),starts,&slot,&position};
+                TRY(lie_cuda_sampling_streams_begin(p->sampler,&args,&p->initial_unmapped_ticket,e));
+                p->initial_sample_pending=2;
+            }
+            p->phase=LIE_QCOL_DRAFT_DEVICE;return LIE_OK;
         }
         if(packet && lie_draft_chain_state(p->draft_chain)==LIE_DRAFT_PICKS) {
             const lie_draft_chain_pick_row *pick_rows;uint32_t n;
@@ -181,9 +201,14 @@ lie_status lie_qcol_draft_step(lie_cuda_qwen_collective *p,lie_error *e) {
     }
     if(p->phase==LIE_QCOL_DRAFT_DEVICE) {
         if(p->initial_sample_pending) {
-            uint32_t done;TRY(lie_cuda_mapped_sample_observe(p->initial_sample,&done,e));if(!done)return LIE_OK;
+            uint32_t done;
+            if(p->initial_sample_pending==1)TRY(lie_cuda_mapped_sample_observe(p->initial_sample,&done,e));
+            else TRY(lie_cuda_sampling_streams_observe(p->sampler,p->initial_unmapped_ticket,&done,e));
+            if(!done)return LIE_OK;
             lie_draft_pick pick={.probability=1}; /* Confidence0 does not use a probability. */
-            TRY(lie_cuda_mapped_sample_take(p->initial_sample,&pick.token,e));p->initial_sample_pending=0;
+            if(p->initial_sample_pending==1)TRY(lie_cuda_mapped_sample_take(p->initial_sample,&pick.token,e));
+            else {TRY(lie_cuda_sampling_streams_take(p->sampler,p->initial_unmapped_ticket,&pick.token,1,e));p->initial_unmapped_ticket=(lie_cuda_sampling_streams_ticket){0};}
+            p->initial_sample_pending=0;
             TRY(completed(p,e));return lie_cuda_qwen_collective_draft_picked(p,&pick,1,e);
         }
         uint32_t done;TRY(lie_cuda_completion_observe(p->completion,p->completion_ticket,&done,e));if(!done)return LIE_OK;

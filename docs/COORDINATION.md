@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Configurable draft source WIP — 2026-10-07
+
+feature/dgx-spark continues local functional source before grouped checks:
+draft selection/default/prefix/file/ALL and MTP depth0..15. No own build/test/
+SAN/SDK/GPU/model payload/hash/conversion/install/tuning or remote action.
+No own job/build/client/handle/lease/window/waiter/reservation or pending remote
+plan exists on .158/.157/.161/Terminal Bench. Peer root source c6625f09 and
+r56 device-hidden build/strict release11:53:58.226852UTC remain peer-owned;
+the peer reports no model/GPU execution. This is information, not an own
+lease or standing grant. Eventual own SDK/GPU work still requires fresh global
+coordination/admission and original lease. Cross-thread messages are already
+authorized and need no further owner confirmation; Terminal Bench remains last.
+[Current source scope](CUDA-DRAFT-SELECTION.md).
+
 ## Original grammar request/refusal source WIP — 2026-10-07
 
 feature/dgx-spark continues owner-requested source completion before grouped

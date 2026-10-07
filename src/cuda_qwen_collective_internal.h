@@ -106,6 +106,7 @@ struct lie_cuda_qwen_collective {
     lie_cuda_draft_packet *draft_packet;
     lie_cuda_draft_packet *initial_packet;
     lie_cuda_mapped_sample *initial_sample;
+    lie_cuda_sampling_streams_ticket initial_unmapped_ticket;
     lie_draft_sampling draft_sampling[LIE_QCOL_SLOTS];
     uint32_t *draft_map,draft_packet_pending;
     int32_t *draft_keep;

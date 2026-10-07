@@ -182,6 +182,14 @@ lie_status lie_qwen_ple_weights_gather_layout(const lie_qwen_ple_weights *w,uint
 const lie_cuda_qwen_global_weights *lie_cuda_qwen_weights_global(const lie_cuda_qwen_weights *w) {(void)w;return &globals;}
 const lie_cuda_qwen_mtp_weights *lie_cuda_qwen_weights_mtp(const lie_cuda_qwen_weights *w) {(void)w;return &mtp_weights;}
 const lie_cuda_qwen_draft_weights *lie_cuda_qwen_weights_draft(const lie_cuda_qwen_weights *w) {(void)w;return &draft_weights;}
+/* Metadata fixture ONLY: original default HOST IDs, not DEVICE map readback. */
+lie_status lie_cuda_qwen_weights_draft_map_host(const lie_cuda_qwen_weights *w,const uint32_t **out,uint32_t *count,lie_error *e) {
+    (void)w;static uint32_t map[1048576];
+    if(!draft_weights.ids.data){*out=NULL;*count=cfg.vocab;return LIE_OK;}
+    uint32_t n=draft_weights.head.layout.rows;assert(n<=1048576);
+    for(uint32_t i=0;i<n;++i)assert(lie_qwen_draft_default_id(cfg.vocab,i,map+i,e)==LIE_OK);
+    *out=map;*count=n;return LIE_OK;
+}
 lie_status lie_cuda_topk_scan_prepare(const lie_cuda_topk_sizes *z,void *stream,lie_cuda_topk_scan_plan *out,lie_error *e) {
     (void)e;assert(stream==compute_stream);++packet_queries;if(fault())return LIE_BACKEND_FAILED;
     *out=z->multiblock?(lie_cuda_topk_scan_plan){1,sizeof(*out),300400,z->num_blocks,z->blocks_per_slice,4096}:(lie_cuda_topk_scan_plan){0};return LIE_OK;
