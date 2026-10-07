@@ -50,6 +50,7 @@ lie_status lie_cuda_qwen_collective_plan(const lie_qwen_model_weights *host,cons
 }
 lie_status lie_qcol_owner(lie_cuda_qwen_collective *p,uint32_t failed,lie_error *e) {
     if(!p)return fail(e,LIE_INVALID,"Missing original collective owner");
+    if(p->request_callback)return fail(e,LIE_INVALID,"Original request callback cannot reenter the collective");
     if(!pthread_equal(p->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Original collective belongs to another thread");
     int d;TRY(result(cudaGetDevice(&d),e));if(d!=p->device)return fail(e,LIE_WRONG_OWNER,"Original collective belongs to another device");
     if(!failed && p->phase==LIE_QCOL_FAILED)return fail(e,LIE_BACKEND_FAILED,"Original collective is poisoned");
@@ -205,7 +206,7 @@ static lie_status gather(lie_cuda_qwen_collective *p,lie_qcol_batch *b,lie_error
 }
 static lie_status prefetch(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_window *,uint32_t,uint32_t *,lie_error *);
 static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,const lie_cuda_qwen_collective_window *future,uint32_t future_count,uint32_t with_prefetch,const lie_cuda_qwen_collective_absorb *absorb,uint32_t absorb_count,lie_error *e) {
-    TRY(lie_qcol_owner(p,0,e));if(p->phase!=LIE_QCOL_IDLE || !windows || !count || count>p->options.slots)return fail(e,LIE_INVALID,"Collective cannot begin these windows");
+    TRY(lie_qcol_owner(p,0,e));if(p->phase!=LIE_QCOL_IDLE || lie_qcol_request_active(p) || !windows || !count || count>p->options.slots)return fail(e,LIE_INVALID,"Collective cannot begin these windows");
     if(future_count>p->options.slots || (future_count && !future))return fail(e,LIE_INVALID,"Invalid collective forecast windows");
     uint32_t used=0,rows[2]={0},ends=0,forecast_count=0;
     for(uint32_t i=0;i<count;++i) {const lie_cuda_qwen_collective_window *w=windows+i;
@@ -389,7 +390,7 @@ lie_status lie_qcol_state_reset(lie_cuda_qwen_collective *p,uint32_t slot,lie_er
     return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_reset(lie_cuda_qwen_collective *p,uint32_t slot,lie_error *e) {
-    TRY(lie_qcol_owner(p,0,e));if(p->phase!=LIE_QCOL_IDLE || slot>=p->options.slots)return fail(e,LIE_INVALID,"Collective State is not idle");p->phase=LIE_QCOL_FAILED;
+    TRY(lie_qcol_owner(p,0,e));if(p->phase!=LIE_QCOL_IDLE || lie_qcol_request_active(p) || slot>=p->options.slots)return fail(e,LIE_INVALID,"Collective State is not idle");p->phase=LIE_QCOL_FAILED;
     TRY(lie_cache_policy_finish(p->policy,slot,e));
     p->prompt_rows[slot]=p->output_limits[slot]=0;p->ended_mask&=~(1u<<slot);
     p->phase=LIE_QCOL_IDLE;return LIE_OK;
@@ -399,6 +400,7 @@ lie_status lie_cuda_qwen_collective_close(lie_cuda_qwen_collective **out,lie_err
     lie_cuda_qwen_collective *p=*out;if(!p)return LIE_OK;TRY(lie_qcol_owner(p,1,e));
     if(p->phase!=LIE_QCOL_IDLE && p->phase!=LIE_QCOL_FAILED)return fail(e,LIE_INVALID,"Collective still has an active round");
     if(p->stream && !p->drained) {TRY(result(cudaStreamSynchronize(p->stream),e));p->drained=1;}
+    TRY(lie_qcol_requests_release(p,e));
     for(unsigned r=0;r<2;++r) {lie_qcol_batch *b=p->batch+r;if(b->io_active) {TRY(lie_qwen_ple_pipeline_cancel(p->pipeline,b->io,e));lie_qwen_ple_pipeline_result v;TRY(lie_qwen_ple_pipeline_observe(p->pipeline,b->io,&v,e));
         if(!v.ready)return fail(e,LIE_INVALID,"Collective is waiting for PLE retirement");
         TRY(lie_qwen_ple_pipeline_release(p->pipeline,b->io,e));b->io_active=0;}}

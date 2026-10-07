@@ -2,6 +2,7 @@
 #ifndef LIE_CUDA_QWEN_COLLECTIVE_INTERNAL_H
 #define LIE_CUDA_QWEN_COLLECTIVE_INTERNAL_H
 #include "lie/cuda_qwen_collective.h"
+#include "lie/cuda_qwen_requests.h"
 #include "lie/cuda_completion.h"
 #include "lie/cuda_attn_block.h"
 #include "lie/cuda_embedding.h"
@@ -77,6 +78,10 @@ struct lie_cuda_qwen_collective {
     size_t verify_workspace_bytes;
     uint32_t verify_pending,verify_valid,verify_count;
     lie_cuda_qwen_collective_verified verified[LIE_QCOL_SLOTS];
+    lie_cuda_qwen_request requests[LIE_QCOL_SLOTS];
+    lie_cuda_qwen_request_status request_status;
+    uint32_t request_retained,request_callback;
+    double request_confidence;
     uint64_t *ngram_ids;
     lie_qcol_batch batch[2];
     lie_qcol_batch mtp;
@@ -132,6 +137,11 @@ lie_status lie_qcol_absorb_begin(lie_cuda_qwen_collective *,const lie_cuda_qwen_
 lie_status lie_qcol_absorb_finish(lie_cuda_qwen_collective *,uint32_t *,lie_error *);
 lie_status lie_qcol_draft_step(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_sample_step(lie_cuda_qwen_collective *,lie_error *);
+lie_status lie_qcol_verify_plan(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_verification *,uint32_t,lie_error *);
+lie_status lie_qcol_requests_release(lie_cuda_qwen_collective *,lie_error *);
+static inline int lie_qcol_request_active(const lie_cuda_qwen_collective *p) {
+    return p->request_retained!=0;
+}
 lie_status lie_qcol_allocate(lie_cuda_qwen_collective *,uint64_t,lie_cuda_span *,lie_error *);
 lie_status lie_qcol_retire(lie_cuda_qwen_collective *,lie_cuda_span *,lie_error *);
 lie_status lie_qcol_owner(lie_cuda_qwen_collective *,uint32_t,lie_error *);

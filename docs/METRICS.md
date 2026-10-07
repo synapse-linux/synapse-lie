@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Shared Stream counters now record verified rounds/full drafted-window rows,
+accepted outputs beyond each round's own token, minimum rows and replay carry.
+Request snapshots expose physical done/error masks and actual draft cohort
+counts. Capture precedes commit; counters follow checked State publication;
+draft proposals remain unverified and emission follows completed chaining.
+Raw explicit nanosecond timings have no original rounded-clock acceptance yet.
+HOST controls establish no new acceptance-rate/PP/TG/reactive speedup.
+[Current request/metric boundary](CUDA-REQUEST-ROUND.md).
+
 Selected drafts add actual MTP MoE submissions, without increasing main rounds
 or accepted/generated-token metrics. Plans include controller/kept scratch.
 Sixteen HOST traces establish no GPU arithmetic, acceptance rate, PP/TG or

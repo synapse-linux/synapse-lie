@@ -1,6 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original decode request completion and MTP input correction — 2026-10-07
+
+Shared C17 Stream/request control now connects completed main picks to capture
+before partial commit, checked State publication, committed-prefix/counted
+metadata, grammar advance, all eligible original MTP chains and emission.
+No extra queue/event/worker or controller allocation is added; borrowed streams
+survive DONE/checked failure close, and callback reentry/active mutation refuse.
+Stream replay only emits unowed tokens and preserves original mismatch/stop/
+EOS/count/error order. Backend/client/native numerical implementations remain.
+
+Corrected an earlier algorithm error: `_draft_all` takes sampled physical token
+IDs while `gdn_multi.keep` indices only feed held recurrent State. Current draft
+begin requires checked verified tokens. The preceding HOST checker repeated
+the mistaken caller binding; its failure/source and historical receipts are
+preserved, and its assertions now distinguish both inputs.
+
+Seven unaffected Debug collective controls plus two new current-source controls
+pass; sanitizer9 pass, with changed two rerun after alias/error-mask hardening.
+Unchanged original Stream matches8 cases/17 snapshots; full round AST matches6
+scenarios/12 stream outcomes and physical-token absorb/order. Separate original
+`_draft_all` matches16 corrected BF16/KV8 chain traces. Numerical/grammar/model
+endpoints are inert/synthetic, not GPU or whole-engine acceptance. Bench remains
+on its earlier AR completion loop. Prompt first-take/initial draft, actual
+grammar/capture/copy providers/configuration, warm/cut/prefix/pressure and
+integrated SDK/State/logit/performance remain. No remote action occurs.
+[Current core contract, correction and receipt](CUDA-REQUEST-ROUND.md).
+
 ## Original main sampler selected by collective and bench — 2026-10-07
 
 New shared C17 sampling owner composes actual numerical control, original
@@ -386,7 +413,10 @@ GPU rate follows. [Contract and source-bound receipt](CUDA-ROW-REDUCE.md).
 
 ## Draft controller connected to collective numerical flow — 2026-10-06
 
-The core derives literal original `gdn_multi.keep` row operands from retired
+This historical increment's caller operand claim was later disproved and
+corrected by the full-round AST control described above: MTP consumes sampled
+tokens, not held row indices. Its original source/receipt remain preserved.
+The earlier core derived `gdn_multi.keep` row operands from retired
 main windows, stages MAIN/HEAD residuals, packs independent MTP tables and
 submits full MTP/reduced head for each depth. Checked completion/table retirement
 precedes HOST MTP lengths/draft counts. Same queue/completion object, no worker

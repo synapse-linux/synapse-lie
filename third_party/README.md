@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+MIT C17 request/Stream control translates frozen TensorFold17c73e18
+cuda.streams.Stream and qwen4_exp.cuda.multi.MultiDecoder.round ordering.
+Unchanged original AST runs only HOST metadata and inert numerical/grammar
+endpoints. Current MTP absorption corrects a prior caller error: sampled physical
+tokens feed mtp_stage, while gdn_multi.keep indices feed held recurrent State.
+Old source/receipts remain historical; no new third-party code/runtime or
+numerical definitions are imported. [Scope](../docs/CUDA-REQUEST-ROUND.md).
+
 MIT C17 nucleus shares composition translates frozen TensorFold17c73e18
 cuda.sampling._shares one_rank, unmapped control against unchanged numerical
 components. Four untouched official PyTorch9186a08b2c files preserve URL/bytes/
@@ -114,8 +122,9 @@ qualification. CUDA/vendor arithmetic and whole-engine/performance acceptance
 remain open. [Exact scope](../docs/CUDA-DRAFT-PACKET.md).
 
 The MIT C17 collective draft binding translates frozen TensorFold
-17c73e189f5e6a5304cda7ea37f086f9c49b4788 `MultiDecoder._draft_all`, preserving
-literal `gdn_multi.keep` row operands. Attributed numerical ports and TensorFold/
+17c73e189f5e6a5304cda7ea37f086f9c49b4788 `MultiDecoder._draft_all`, now using
+verified sampled physical tokens. The earlier literal `gdn_multi.keep` caller
+binding was wrong; those row operands only feed recurrent State. Attributed numerical ports and TensorFold/
 NumPy notices remain. Original AST methods compare actual C17 staging/table/
 owner traces over inert numerical endpoints and explicit picks. No CPU model
 forward or production Python is added. GPU packet production and complete

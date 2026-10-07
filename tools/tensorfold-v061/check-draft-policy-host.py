@@ -124,7 +124,9 @@ for frame in chain_frames:
     if args.chains_only:
         table = SimpleNamespace(scratch=SimpleNamespace(parity=0), cur=0,
                                 segs=[(None, s["source_row"], s["source_row"] + len(s["tokens"])) for s in frame["streams"]])
-        assert keep_rows(table, [len(s["tokens"]) for s in frame["streams"]]) == [s["tokens"] for s in frame["streams"]]
+        # Recurrent held-row indices and sampled-token MTP operands are
+        # separate outputs of round; the full-round checker binds the latter.
+        assert keep_rows(table, [len(s["tokens"]) for s in frame["streams"]]) == [list(range(s["source_row"], s["source_row"] + len(s["tokens"]))) for s in frame["streams"]]
     steps = []
     generation = [0]
     def stage(w, b, windows):
@@ -179,6 +181,6 @@ with args.output.open("x") as out:
     json.dump(receipt, out, indent=2, sort_keys=True)
     out.write("\n")
 if args.chains_only:
-    print(f"Original gdn_multi.keep/_draft_all match {len(chain_frames)} collective chain traces; candidate sampling is not run (HOST ONLY)")
+    print(f"Original held-row metadata and sampled-token _draft_all match {len(chain_frames)} collective chain traces; candidate sampling is not run (HOST ONLY)")
 else:
     print(f"Original _draft_all matches {len(chain_frames)} complete traces; _picks matches {tokens} physical tokens, {exact_probabilities} exact confidence bits, max {max_probability_ulp} ULP (HOST ONLY)")

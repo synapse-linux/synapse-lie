@@ -1,0 +1,40 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_CUDA_QWEN_REQUESTS_H
+#define LIE_CUDA_QWEN_REQUESTS_H
+#include "lie/cuda_qwen_collective.h"
+#include "lie/stream.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+typedef lie_status (*lie_qwen_capture)(void *,lie_cuda_span,const int32_t *,const uint64_t *,uint32_t,lie_error *);
+typedef lie_status (*lie_qwen_advance)(void *,const int32_t *,uint32_t,lie_error *);
+typedef struct {
+    uint32_t slot;
+    lie_stream *stream;
+    lie_qwen_capture capture;
+    lie_qwen_advance advance;
+    void *user;
+    uint32_t copy_count;
+    const int32_t *copy_tokens;
+} lie_cuda_qwen_request;
+typedef enum {LIE_QREQUEST_IDLE,LIE_QREQUEST_COMMIT,LIE_QREQUEST_DRAFT,LIE_QREQUEST_EMIT,LIE_QREQUEST_DONE,LIE_QREQUEST_FAILED} lie_cuda_qwen_request_phase;
+typedef struct {lie_cuda_qwen_request_phase phase;uint32_t streams,done_mask,error_mask,draft_streams;uint64_t round;} lie_cuda_qwen_request_status;
+/* SAMPLED decode cohort only. Validate/copy bindings in original segment
+ * order, retain each stream, plan original acceptance, capture chosen logits
+ * BEFORE commit, then submit the existing partial State commit. Streams,
+ * callback contexts and optional copy continuations survive DONE/checked close.
+ * No new allocation/query/completion/queue/worker. Capture is an optional
+ * same-queue C provider; no HOST wait or client token emission in begin. */
+lie_status lie_cuda_qwen_requests_begin(lie_cuda_qwen_collective *,const lie_cuda_qwen_request *,uint32_t,double confidence,lie_error *);
+/* Nonblocking existing commit/draft completion. On checked commit: append
+ * original committed input prefix, count verified window, advance grammar;
+ * draft ALL eligible streams before Stream.take emits ANY new tokens. Actual
+ * original packet producer and MTP forward drive chaining on the same queue.
+ * now_ns is supplied by the client's monotonic clock, not an engine wait.
+ * Prompt _joined/initial-draft orchestration remains a separate source path. */
+lie_status lie_cuda_qwen_requests_step(lie_cuda_qwen_collective *,uint64_t now_ns,uint32_t *ready,lie_error *);
+lie_status lie_cuda_qwen_requests_snapshot(lie_cuda_qwen_collective *,lie_cuda_qwen_request_status *,lie_error *);
+#ifdef __cplusplus
+}
+#endif
+#endif

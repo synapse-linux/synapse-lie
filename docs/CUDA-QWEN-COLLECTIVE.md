@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Shared collective Qwen executor
 
+An additive request completion entry now owns original capture-before-commit,
+checked State bookkeeping, grammar advance, all-stream chaining and emission
+order in C17. Original sampled physical tokens feed MTP; the previous row-index
+binding was wrong and is corrected. Shared Stream controls preserve replay/
+fresh-only output. Full-round/Stream HOST AST controls and sanitizers pass;
+bench adoption, serial prompt initial drafting/providers and integrated GPU/
+performance acceptance remain open. [Current scope](CUDA-REQUEST-ROUND.md).
+
 The core now owns original main GPU/HOST sampling resources and control.
 Decode sampling uses READY→SAMPLING→SAMPLED with actual BF16 head loans and
 absolute positions; completed producer rows feed partial verification. Prompt

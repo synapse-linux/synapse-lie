@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original collective draft loop bound to the C17 numerical owner
 
+The previous caller binding confused recurrent held-row indices with sampled
+physical tokens. Current source corrects this and requires checked verification
+before drafting. A full unchanged `round` AST control now proves the caller's
+sampled-token operands, and16 updated `_draft_all` traces pass separately.
+The old receipts below retain their historical scope and do not qualify that
+incorrect caller binding. [Correction and actual request flow](CUDA-REQUEST-ROUND.md).
+
 Prepared owners now connect candidate production and automatic HOST sampling
 before the existing completion. [Current packet integration](CUDA-DRAFT-PACKET.md)
 has focused HOST qualification; CUDA arithmetic and main speculative acceptance
@@ -14,11 +21,12 @@ remain unfinished. No fresh CUDA SDK/model/performance qualification follows.
 
 ## Original operands and selection
 
-At TensorFold17c73e18, `gdn_multi.keep` returns absolute kept **row indices**.
-`MultiDecoder.round` passes those lists to `_draft_all`, which passes them as
-`keep` into `mtp_stage`. This binding preserves that literal choice, deriving
-indices from retired main segments/kept counts and using their corresponding
-`STREAMS` slices. It does not substitute verified token IDs for those operands.
+At TensorFold17c73e18, `gdn_multi.keep` returns absolute kept **row indices**
+for held recurrent-state folding. `MultiDecoder.round` separately passes
+**sampled physical token IDs** as `keep` into `_draft_all`/`mtp_stage`.
+Current source takes them from completed verified output metadata and uses
+the corresponding original main `STREAMS` residual slices. A plain AR accept
+without those original verified tokens cannot begin speculative absorption.
 
 Only live, nonwaiting admitted slots with kept rows from the last retired main
 decode round can begin, once per round. `remaining_outputs` is original
@@ -58,7 +66,10 @@ Sixteen BF16/KV8 traces cover cohort shrinking, copy/confidence branches,
 room/depth zero, copied metadata and a synthetic 128K position. Actual staged
 IDs/LAST, D2D sources, table positions, F32 draft descriptors, publication/waits
 and eleven failure retirements pass. Unchanged `gdn_multi.keep`/`_draft_all`
-AST methods match all sixteen traces. Candidate picks are explicit fixtures;
+AST methods matched sixteen traces over supplied operands, but the earlier
+checker incorrectly equated held row indices with MTP tokens. That historical
+receipt did not prove full round caller parity; the correction above supersedes
+the binding and its assertion. Candidate picks are explicit fixtures;
 GPU arithmetic, long-context model inference and sampling are not tested here.
 [Source, artifacts, actual exits and limits](benchmarks/2026-10-06/draft-binding/verification.json).
 

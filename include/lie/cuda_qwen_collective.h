@@ -141,8 +141,9 @@ typedef struct {
     lie_cuda_span logits; /* Completed contiguous BF16 head rows; DEVICE only. */
 } lie_cuda_qwen_collective_draft_view;
 /* Original _draft_all binding after a retired main decode commit, once per
- * round. Derives keep operands literally from gdn_multi.keep's row indices,
- * with residuals from the corresponding main STREAMS slice. Owns supplied
+ * round after checked original verification. Uses completed sampled token
+ * IDs for keep operands, with residuals from the main STREAMS slice. Original
+ * gdn_multi.keep row indices belong to held recurrent State only. Owns supplied
  * copy continuations; remaining_outputs is count minus already delivered out,
  * before this round's new outputs. No verified tokens are published here.
  * step stages/computes each MTP cohort on the same queue and queries the

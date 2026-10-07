@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+Request output/context/committed/replay metadata now lives in shared C17 source.
+Completed sampled IDs select acceptance; committed input prefixes and grammar
+advance follow checked partial model State publication, and all eligible MTP
+chains finish before new outputs emit. MTP absorption uses sampled physical
+tokens; separate GDN held row indices only reconstruct recurrent State.
+Failed request/capture loans survive checked close; callback reentry and new
+State mutation while a request completion retains streams refuse. Metadata
+replay is not model snapshot/restore or remembered-prefix reuse acceptance.
+[Current request and lifetime contract](CUDA-REQUEST-ROUND.md).
+
 Selected drafting keeps working MTP lengths separate through trim, compute
 and fill submission. HOST lengths/`mtp_drafted` publish after checked completion/
 table retirement; failures do not publish them. Main positions, PLE history

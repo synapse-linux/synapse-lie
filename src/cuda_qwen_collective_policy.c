@@ -63,7 +63,7 @@ lie_status lie_qcol_policy_create(lie_cuda_qwen_collective *p,lie_error *e) {
 lie_status lie_cuda_qwen_collective_admit(lie_cuda_qwen_collective *p,uint32_t prompt,uint32_t requested,
     uint32_t *slot,uint32_t *limit,uint32_t *accepted,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));
-    if(p->phase!=LIE_QCOL_IDLE || !prompt || !slot || !limit || !accepted || slot==limit || slot==accepted || limit==accepted)
+    if(p->phase!=LIE_QCOL_IDLE || lie_qcol_request_active(p) || !prompt || !slot || !limit || !accepted || slot==limit || slot==accepted || limit==accepted)
         return fail(e,LIE_INVALID,"Invalid collective request admission");
     uint32_t count;TRY(lie_cache_policy_output_limit(p->options.capacity,prompt,p->options.depth,requested,&count,e));
     if(p->next_stream_id==UINT64_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Collective request ID exhausted");
@@ -92,7 +92,7 @@ lie_status lie_cuda_qwen_collective_admit(lie_cuda_qwen_collective *p,uint32_t p
     p->phase=LIE_QCOL_IDLE;*slot=at;*limit=count;*accepted=1;return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_make_room(lie_cuda_qwen_collective *p,lie_error *e) {
-    TRY(lie_qcol_owner(p,0,e));if(p->phase!=LIE_QCOL_IDLE)return fail(e,LIE_INVALID,"Collective round has not retired");
+    TRY(lie_qcol_owner(p,0,e));if(p->phase!=LIE_QCOL_IDLE || lie_qcol_request_active(p))return fail(e,LIE_INVALID,"Collective round has not retired");
     p->verify_valid=p->sample_valid=0;
     p->phase=LIE_QCOL_FAILED;const uint32_t *ended_slots;uint32_t count;
     TRY(lie_cache_policy_make_room(p->policy,&ended_slots,&count,e));

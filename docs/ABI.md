@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Independent stream.h ABI1 admits copied bounded prompt/output/context/commit/
+owed/proposal/window metadata with explicit timestamps and fresh-only callback
+emission. Borrowed views expire on mutation/close; retained or callback-active
+streams cannot close. take/count/commit/window have no allocation/device work.
+Additive cuda_qwen_requests.h binds completed collective picks to capture,
+checked commit, optional grammar advance, existing original MTP packet/chains
+and draft-before-emission. Per-cohort bindings retain streams/callback contexts/
+copy continuations through DONE or checked close. Active mutation and callback
+reentry refuse; failures retain loans until drain. Private collective storage
+and C17 dependencies changed, requiring coherent SDK/core/client rebuild.
+Original draft begin now requires completed verified physical tokens and no
+longer fabricates row-index IDs; public draft request layouts remain unchanged.
+[Correction, ownership and HOST-only scope](CUDA-REQUEST-ROUND.md).
+
 Independent cuda_sampling_streams.h ABI1 admits immutable per-slot sampling,
 all reachable SDK shapes and bounded private DEVICE/pinned/HOST storage through
 shared resource ownership. It exclusively borrows the existing idle completion/

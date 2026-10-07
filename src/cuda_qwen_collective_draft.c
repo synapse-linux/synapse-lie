@@ -1,12 +1,13 @@
 /* SPDX-License-Identifier: MIT */
 /* Numerical binding of TensorFold17c73e18 MultiDecoder._draft_all.
- * Preserve literal keep row-index operands from gdn_multi.keep. Numerical
+ * keep operands are sampled token IDs, not gdn_multi.keep row indices. Numerical
  * arithmetic stays in attributed GPU operators; no CPU model forward. */
 #include "cuda_qwen_collective_internal.h"
 #include <cuda_runtime_api.h>
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "lie/qwen_draft_weights.h"
 #define TRY(x) do {lie_status r_=(x);if(r_!=LIE_OK)return r_;} while(0)
 static lie_status fail(lie_error *e,lie_status r,const char *m) {if(e)snprintf(e->message,sizeof(e->message),"%s",m);return r;}
@@ -48,7 +49,7 @@ lie_status lie_cuda_qwen_collective_draft_prepare(lie_cuda_qwen_collective *p,co
 lie_status lie_cuda_qwen_collective_draft_begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_draft_request *requests,uint32_t n,double confidence,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));
     if(p->phase!=LIE_QCOL_IDLE || !p->draft_chain || !requests || !n || n>p->options.slots ||
-       !isfinite(confidence) || confidence<0 || confidence>1 || !p->rounds || p->draft_round==p->rounds || !p->batch[0].rows)
+       !isfinite(confidence) || confidence<0 || confidence>1 || !p->rounds || p->draft_round==p->rounds || !p->batch[0].rows || !p->verify_valid)
         return fail(e,LIE_INVALID,"No retired main round is available for drafting");
     lie_draft_chain_stream streams[LIE_QCOL_SLOTS];uint32_t seen=0;
     for(uint32_t i=0;i<n;++i) {
@@ -61,8 +62,14 @@ lie_status lie_cuda_qwen_collective_draft_begin(lie_cuda_qwen_collective *p,cons
             return fail(e,LIE_INVALID,"Draft request has no live kept rows");
         for(uint32_t j=0;j<p->batch[0].count;++j)if(p->batch[0].segments[j].slot==r->slot)segment=p->batch[0].segments+j;
         if(!segment || p->pending_kept[r->slot]>segment->rows)return fail(e,LIE_INVALID,"Kept draft rows do not belong to the retired window");
+        const lie_cuda_qwen_collective_verified *verified=NULL;
+        for(uint32_t j=0;j<p->verify_count;++j)if(p->verified[j].slot==r->slot)verified=p->verified+j;
         uint32_t rows=p->pending_kept[r->slot];int32_t *keep=p->draft_keep+(size_t)r->slot*(p->options.depth+1);
-        for(uint32_t j=0;j<rows;++j)keep[j]=(int32_t)(segment->at+j);
+        if(!verified || verified->kept!=rows)return fail(e,LIE_INVALID,"Draft absorption requires completed original sampled tokens");
+        /* MultiDecoder.round zips sampled rows here, while gdn_multi.keep's
+         * row indices belong ONLY to held recurrent-state folding. For a
+         * linear accepted path, verified new tokens equal sampled[:keep]. */
+        memcpy(keep,verified->tokens,(size_t)rows*sizeof(*keep));
         streams[i]=(lie_draft_chain_stream){r->slot,rows,r->remaining_outputs,segment->at,p->capacities[r->slot],
             p->mtp_positions[r->slot],p->mtp_drafted[r->slot],p->positions[r->slot],keep,r->copy_count,r->copy_tokens};
     }

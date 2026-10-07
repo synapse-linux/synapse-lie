@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original main sampling in the shared C17 core
 
+The later shared decode request controller now binds completed producer picks
+to capture, checked commit, grammar advance, original MTP chains and emission.
+It corrects sampled-token MTP operands. This advances the earlier request gap
+below; benchmark/prompt/provider/whole-engine acceptance remains separate.
+[Current request boundary](CUDA-REQUEST-ROUND.md).
+
 The frozen TensorFold17c73e18 `sample_streams` and `sample_rows` paths now
 have an actual GPU/HOST controller in `lie/cuda_sampling_streams.h` ABI1.
 It composes the original numerical ports, nucleus controller and complete-order

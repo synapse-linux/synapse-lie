@@ -1,0 +1,112 @@
+/* SPDX-License-Identifier: MIT */
+/* Original MultiDecoder.round acceptance/drafting/emission order. */
+#include "cuda_qwen_collective_internal.h"
+#include <math.h>
+#include <stdio.h>
+#include <string.h>
+#define TRY(x) do {lie_status r_=(x);if(r_!=LIE_OK)return r_;} while(0)
+static lie_status fail(lie_error *e,const char *m) {if(e)snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID;}
+static int loan(lie_cuda_qwen_collective *p,const void *v,size_t n,size_t align) {
+    uintptr_t at=(uintptr_t)v,base=(uintptr_t)p;
+    return v && at%align==0 && n<=UINTPTR_MAX-at && (at<=base?base-at>=n:at-base>=sizeof(*p));
+}
+static uint32_t ends(const lie_cuda_qwen_collective *p,lie_stream_status s,const int32_t **eos) {
+    *eos=(const int32_t *)p->c->eos;return s.stop_eos?p->c->eos_count:0;
+}
+lie_status lie_qcol_requests_release(lie_cuda_qwen_collective *p,lie_error *e) {
+    for(uint32_t i=0;i<p->request_status.streams;++i)if(p->request_retained&(1u<<i)) {
+        TRY(lie_stream_release(p->requests[i].stream,e));p->request_retained&=~(1u<<i);
+    }
+    return LIE_OK;
+}
+static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_request *requests,uint32_t n,double confidence,lie_error *e) {
+    if(p->phase!=LIE_QCOL_SAMPLED || !p->sample_valid || lie_qcol_request_active(p) || !n || n!=p->batch[0].count || n>LIE_QCOL_SLOTS ||
+       !loan(p,requests,(size_t)n*sizeof(*requests),_Alignof(lie_cuda_qwen_request)) || !isfinite(confidence) || confidence<0 || confidence>1)
+        return fail(e,"Original request completion requires a sampled decode cohort");
+    lie_cuda_qwen_collective_verification v[LIE_QCOL_SLOTS];
+    for(uint32_t i=0;i<n;++i) {
+        lie_qcol_segment s=p->batch[0].segments[i];const lie_cuda_qwen_request *r=requests+i;
+        lie_stream_status state;TRY(lie_stream_snapshot(r->stream,&state,e));
+        if(r->slot!=s.slot || state.done || !state.started || !state.outputs || state.vocabulary!=p->c->vocab || state.depth!=p->options.depth ||
+           state.prompt_rows!=p->prompt_rows[s.slot] || state.count>p->output_limits[s.slot] || state.outputs>=state.count ||
+           r->copy_count>p->options.depth || (r->copy_count && !loan(p,r->copy_tokens,(size_t)r->copy_count*4,4)))return fail(e,"Original request metadata differs from its sampled State");
+        const int32_t *window;uint32_t rows;TRY(lie_stream_window(r->stream,&window,&rows,e));
+        const int32_t *ids=(const int32_t *)p->batch[0].b.tensors[LIE_QWB_IDS_HOST].data+s.at;
+        if(rows!=s.rows || memcmp(window,ids,(size_t)rows*4))return fail(e,"Original request window differs from executed tokens");
+        if(state.draft && state.count-state.outputs>1 && p->options.depth && p->draft_chain && !p->draft_packet)
+            return fail(e,"Original chained request sampling is not admitted");
+        for(uint32_t j=0;j<i;++j)if(r->stream==requests[j].stream)return fail(e,"Original request streams must be distinct");
+        for(uint32_t j=0;j<r->copy_count;++j)if(r->copy_tokens[j]<0 || (uint32_t)r->copy_tokens[j]>=p->c->vocab)return fail(e,"Copy proposal is outside vocabulary");
+        const int32_t *eos;uint32_t eos_n=ends(p,state,&eos);
+        v[i]=(lie_cuda_qwen_collective_verification){s.slot,s.rows,state.count-state.outputs,eos_n,p->sampling_tokens+s.at,eos};
+    }
+    p->request_status=(lie_cuda_qwen_request_status){.phase=LIE_QREQUEST_COMMIT,.streams=n,.round=p->rounds+1};p->request_confidence=confidence;
+    memcpy(p->requests,requests,(size_t)n*sizeof(*requests));
+    for(uint32_t i=0;i<n;++i){TRY(lie_stream_hold(p->requests[i].stream,e));p->request_retained|=1u<<i;}
+    TRY(lie_qcol_verify_plan(p,v,n,e));
+    for(uint32_t i=0;i<n;++i)if(p->requests[i].capture) {
+        lie_qcol_segment s=p->batch[0].segments[i];uint32_t kept=p->verified[i].kept;
+        lie_cuda_span logits=lie_qcol_slice(p->batch[0].b.tensors[LIE_QWB_LOGITS],(uint64_t)s.at*p->c->vocab*2,(uint64_t)kept*p->c->vocab*2);
+        p->request_callback=1;lie_status r=p->requests[i].capture(p->requests[i].user,logits,p->verified[i].tokens,p->sampling_positions+s.at,kept,e);p->request_callback=0;TRY(r);
+    }
+    return lie_qcol_accept_prefix(p,e);
+}
+lie_status lie_cuda_qwen_requests_begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_request *requests,uint32_t n,double confidence,lie_error *e) {
+    TRY(lie_qcol_owner(p,0,e));lie_status r=begin(p,requests,n,confidence,e);
+    if(r!=LIE_OK && p->request_retained){p->request_status.phase=LIE_QREQUEST_FAILED;p->phase=LIE_QCOL_FAILED;}return r;
+}
+static lie_status committed(lie_cuda_qwen_collective *p,lie_error *e) {
+    if(!p->verify_valid)return fail(e,"Original request commit has no verified output");
+    lie_cuda_qwen_collective_draft_request drafts[LIE_QCOL_SLOTS];uint32_t dn=0;
+    for(uint32_t i=0;i<p->request_status.streams;++i) {
+        const lie_cuda_qwen_request *r=p->requests+i;lie_qcol_segment seg=p->batch[0].segments[i];const lie_cuda_qwen_collective_verified *v=p->verified+i;
+        const int32_t *inputs=(const int32_t *)p->batch[0].b.tensors[LIE_QWB_IDS_HOST].data+seg.at;
+        TRY(lie_stream_commit(r->stream,inputs,v->kept,e));TRY(lie_stream_counted(r->stream,seg.rows,e));
+        if(r->advance){lie_error grammar={0};p->request_callback=1;lie_status advance=r->advance(r->user,v->tokens,v->kept,&grammar);p->request_callback=0;
+            if(advance!=LIE_OK){TRY(lie_stream_fail(r->stream,e));p->request_status.error_mask|=1u<<r->slot;}}
+        lie_stream_status s;TRY(lie_stream_snapshot(r->stream,&s,e));const int32_t *eos;uint32_t eos_n=ends(p,s,&eos),last=s.error || s.outputs+v->kept>=s.count;
+        for(uint32_t j=0;j<eos_n;++j)last|=v->tokens[v->kept-1]==eos[j];
+        /* Original clears drafts for eligible requests before testing room.
+         * The proposal list of a completed request is never consumed again. */
+        if(s.draft && !last){TRY(lie_stream_propose(r->stream,NULL,0,e));
+            if(p->options.depth && p->draft_chain)drafts[dn++]=(lie_cuda_qwen_collective_draft_request){r->slot,s.count-s.outputs,r->copy_count,r->copy_tokens};}
+    }
+    p->request_status.draft_streams=dn;
+    if(dn){p->request_status.phase=LIE_QREQUEST_DRAFT;TRY(lie_cuda_qwen_collective_draft_begin(p,drafts,dn,p->request_confidence,e));}
+    else p->request_status.phase=LIE_QREQUEST_EMIT;
+    return LIE_OK;
+}
+static lie_status drafted(lie_cuda_qwen_collective *p,lie_error *e) {
+    const lie_draft_chain_result *results;uint32_t n;TRY(lie_cuda_qwen_collective_draft_results(p,&results,&n,e));
+    for(uint32_t j=0;j<n;++j) {
+        lie_stream *stream=NULL;for(uint32_t i=0;i<p->request_status.streams;++i)if(p->requests[i].slot==results[j].slot)stream=p->requests[i].stream;
+        if(!stream)return fail(e,"Draft result has no original request");
+        TRY(lie_stream_propose(stream,results[j].tokens,results[j].count,e));
+    }
+    p->request_status.phase=LIE_QREQUEST_EMIT;return LIE_OK;
+}
+static lie_status emit(lie_cuda_qwen_collective *p,uint64_t now,lie_error *e) {
+    for(uint32_t i=0;i<p->request_status.streams;++i) {
+        lie_stream_status s;lie_stream *stream=p->requests[i].stream;TRY(lie_stream_snapshot(stream,&s,e));
+        if(!s.error){const int32_t *eos;uint32_t eos_n=ends(p,s,&eos);const lie_cuda_qwen_collective_verified *v=p->verified+i;
+            p->request_callback=1;lie_status r=lie_stream_take(stream,v->tokens,v->kept,eos,eos_n,now,e);p->request_callback=0;TRY(r);}
+        TRY(lie_stream_snapshot(stream,&s,e));if(s.done)p->request_status.done_mask|=1u<<p->requests[i].slot;
+        if(s.error)p->request_status.error_mask|=1u<<p->requests[i].slot;
+    }
+    TRY(lie_qcol_requests_release(p,e));p->request_status.phase=LIE_QREQUEST_DONE;return LIE_OK;
+}
+lie_status lie_cuda_qwen_requests_step(lie_cuda_qwen_collective *p,uint64_t now,uint32_t *ready,lie_error *e) {
+    TRY(lie_qcol_owner(p,0,e));if(!loan(p,ready,4,4))return fail(e,"Invalid original request readiness result");
+    if(p->request_status.phase==LIE_QREQUEST_DONE){*ready=1;return LIE_OK;}
+    if(!lie_qcol_request_active(p))return fail(e,"No original request completion is active");
+    lie_status r=LIE_OK;
+    if(p->request_status.phase==LIE_QREQUEST_COMMIT){if(p->phase!=LIE_QCOL_IDLE)r=lie_cuda_qwen_collective_step(p,e);else r=committed(p,e);}
+    else if(p->request_status.phase==LIE_QREQUEST_DRAFT){if(p->phase!=LIE_QCOL_IDLE)r=lie_cuda_qwen_collective_step(p,e);else r=drafted(p,e);}
+    else if(p->request_status.phase==LIE_QREQUEST_EMIT)r=emit(p,now,e);
+    else r=fail(e,"Original request completion is poisoned");
+    if(r!=LIE_OK){p->request_status.phase=LIE_QREQUEST_FAILED;p->phase=LIE_QCOL_FAILED;return r;}
+    *ready=p->request_status.phase==LIE_QREQUEST_DONE;return LIE_OK;
+}
+lie_status lie_cuda_qwen_requests_snapshot(lie_cuda_qwen_collective *p,lie_cuda_qwen_request_status *out,lie_error *e) {
+    TRY(lie_qcol_owner(p,1,e));if(!loan(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_request_status)))return fail(e,"Invalid original request status result");*out=p->request_status;return LIE_OK;
+}

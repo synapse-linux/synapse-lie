@@ -497,6 +497,12 @@ static lie_cuda_qwen_collective *draft_fixture(lie_cuda_memory **memory,unsigned
     int32_t ids[]={10,11,12};lie_cuda_qwen_collective_window w[]={{*a,1,3,1,ids},{*b,1,3,1,ids}};round_trip(p,w,2);
     w[0]=(lie_cuda_qwen_collective_window){*a,0,depth?2:1,1,ids};w[1]=(lie_cuda_qwen_collective_window){*b,0,depth?3:1,1,ids};round_trip(p,w,2);
     p->mtp_positions[*a]=10;p->mtp_positions[*b]=14;p->mtp_drafted[*a]=2;p->mtp_drafted[*b]=3;
+    /* Explicit completed sampled-token fixture; row-index inputs are not
+     * original _draft_all operands. GPU math remains inert. */
+    p->verify_valid=1;p->verify_count=2;
+    for(uint32_t i=0;i<2;++i){lie_qcol_segment s=p->batch[0].segments[i];int32_t *tokens=p->verify_tokens+(size_t)s.slot*(depth+1);
+        for(uint32_t j=0;j<s.rows;++j)tokens[j]=701+(int32_t)s.slot*16+(int32_t)j;
+        p->verified[i]=(lie_cuda_qwen_collective_verified){s.slot,s.rows,s.rows,s.rows-1,tokens};}
     return p;
 }
 static void mtp_draft_controls(unsigned quiet) {
@@ -516,7 +522,7 @@ static void mtp_draft_controls(unsigned quiet) {
         for(unsigned i=0;i<2;++i) {
             lie_qcol_segment s=p->batch[0].segments[i];lie_cuda_qwen_collective_draft_request r=requests[i];
             printf("%s{\"slot\":%u,\"position\":%u,\"mtp_len\":%u,\"mtp_drafted\":%u,\"source_row\":%u,\"remaining\":%u,\"tokens\":[",i?",":"",s.slot,p->positions[s.slot],p->mtp_positions[s.slot],p->mtp_drafted[s.slot],s.at,r.remaining_outputs);
-            for(unsigned j=0;j<s.rows;++j)printf("%s%u",j?",":"",s.at+j);
+            for(unsigned j=0;j<s.rows;++j)printf("%s%d",j?",":"",p->verified[i].tokens[j]);
             printf("],\"copy\":[");for(unsigned j=0;j<r.copy_count;++j)printf("%s%d",j?",":"",r.copy_tokens[j]);printf("]}");
         }
         printf("],\"steps\":[");require(lie_cuda_qwen_collective_draft_begin(p,requests,2,.6,&e),&e);copies[0]=999;other[0]=999;
@@ -595,7 +601,7 @@ static void mtp_draft_controls(unsigned quiet) {
         fail_stage_query=fail_stage_copy=fail_model=fail_fill=fail_completion_arm=fail_completion_observe=draft_status_fault=0;watched_stage=NULL;draft_owner=NULL;mtp_active=NULL;
         require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&memory);
     }
-    puts("Original collective draft binding: sixteen BF16/KV8 traces, literal kept rows, independent frontiers, staged/completion retry and eleven failure retirements PASS (HOST ONLY)");
+    puts("Original collective draft binding: sixteen BF16/KV8 traces, sampled physical tokens, independent frontiers, staged/completion retry and eleven failure retirements PASS (HOST ONLY)");
 }
 static void packet_storage_controls(void) {
     lie_error e={0};unsigned failures=0;
@@ -834,7 +840,9 @@ static void verification_controls(unsigned quiet) {
     if(!quiet)puts("Collective verify: 20 prefix/mixed controls, next-round operands and five failed-commit retirements passed (HOST metadata only)");
 }
 #include "sampling_streams_collective_fixture.h"
+#include "request_round_collective_fixture.h"
 int main(int argc,char **argv) {
+    if(argc==2 && (!strcmp(argv[1],"--requests") || !strcmp(argv[1],"--request-traces"))) {model();request_round_controls(!strcmp(argv[1],"--request-traces"));lie_qwen_ngram_destroy(&ngram);return 0;}
     if(argc==2 && !strcmp(argv[1],"--sampling")) {model();main_sampling_controls();lie_qwen_ngram_destroy(&ngram);return 0;}
     if(argc==2 && (!strcmp(argv[1],"--verify") || !strcmp(argv[1],"--verification-traces"))) {model();verification_controls(!strcmp(argv[1],"--verification-traces"));lie_qwen_ngram_destroy(&ngram);return 0;}
     if(argc==2 && (!strcmp(argv[1],"--packets") || !strcmp(argv[1],"--packet-traces"))) {model();packet_controls(!strcmp(argv[1],"--packet-traces"));lie_qwen_ngram_destroy(&ngram);return 0;}

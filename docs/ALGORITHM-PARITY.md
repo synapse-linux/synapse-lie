@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Original decode request capture/commit/advance/draft/take order now has shared
+C17 control and original Stream replay/counter metadata. The previous MTP
+caller input was wrong: held GDN row indices are separate from sampled-token
+`_draft_all` operands. Current source fixes it, with unchanged full round AST6,
+Stream8/17 snapshots and separate updated chain16 controls, plus sanitizers.
+Bench adoption, prompt initial drafting/providers/configuration and full
+warm/cut/prefix/pressure/SDK/GPU/performance acceptance remain open.
+[Exact correction and request source scope](CUDA-REQUEST-ROUND.md).
+
 Original sample_streams/sample_rows now have a shared C17 GPU/HOST controller
 selected by the actual collective and default collective bench in source.
 Original nucleus-first/group launch/readback order, complete-order picker,
@@ -221,8 +230,11 @@ prompt priority/starvation/share and selected-prompt PLE read-ahead. C1/C2
 greedy output matches qualify those recorded executions, not every original
 branch. Three substantial functional groups remain:
 
-1. Complete request/output speculative orchestration, grammar/capture/emission/
-   done and chained draft selection. The actual main grouped/nucleus producer
+1. Complete request/client adoption, pre-forward grammar and actual capture/
+   copy providers, serial prompt initial draft selection and configuration.
+   Decode capture/checked commit/advance/chains/emission/done now have shared
+   source; the corrected MTP operands have full-round HOST control. Actual
+   main grouped/nucleus producer
    and collective verification binding are now selected in source, but the
    bench still runs AR and GPU qualification is open. Sampling
    reconfiguration, copy-index/single-engine draft branches and original

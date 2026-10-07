@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Local original decode request controller and token correction — 2026-10-07
+
+feature/dgx-spark adds shared C17 request/Stream metadata and actual collective
+capture/verified-commit/advance/MTP-chain/emission order. Prior MTP row-index
+operands are corrected to original sampled physical tokens; unchanged full
+round/Stream and corrected draft AST controls plus focused sanitizers run only
+locally. No CUDA SDK/GPU/model/performance campaign, dependency/fetch, reference
+restart or remote action occurs. No own .161/.157/.158/TB process/build/client/
+handle/lease/window/waiter/reservation exists. Fresh own-state replies to root
+are not global admission or leases for its separately owned .161 builds.
+Functional implementation still precedes integrated original-weight GPU,
+matched comparative performance and Terminal Bench last.
+[Scope and source-bound receipt](CUDA-REQUEST-ROUND.md).
+
 ## Local original main collective sampler checkpoint — 2026-10-07
 
 feature/dgx-spark selects the shared original grouped/nucleus sampling owner

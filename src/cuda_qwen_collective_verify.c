@@ -22,7 +22,7 @@ static int private_alias(lie_cuda_qwen_collective *p,const void *v,size_t n) {
         overlap(v,n,p->verify_parents,width*4) || overlap(v,n,p->verify_path,width*4) ||
         overlap(v,n,p->verify_tokens,(size_t)p->options.slots*width*4);
 }
-lie_status lie_cuda_qwen_collective_verify(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_verification *requests,uint32_t count,lie_error *e) {
+lie_status lie_qcol_verify_plan(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_verification *requests,uint32_t count,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));lie_qcol_batch *b=p->batch;
     if((p->phase!=LIE_QCOL_READY && p->phase!=LIE_QCOL_SAMPLED) || !count || count!=b->count || !loan(requests,(size_t)count*sizeof(*requests),_Alignof(lie_cuda_qwen_collective_verification)) ||
        private_alias(p,requests,(size_t)count*sizeof(*requests)))return fail(e,"Invalid collective verification cohort");
@@ -55,6 +55,10 @@ lie_status lie_cuda_qwen_collective_verify(lie_cuda_qwen_collective *p,const lie
     }
     for(uint32_t i=0;i<count;++i)p->kept[b->segments[i].slot]=counts[i];
     p->verify_pending=1;p->verify_valid=0;p->verify_count=count;
+    return LIE_OK;
+}
+lie_status lie_cuda_qwen_collective_verify(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_verification *requests,uint32_t count,lie_error *e) {
+    TRY(lie_qcol_verify_plan(p,requests,count,e));
     return lie_qcol_accept_prefix(p,e);
 }
 lie_status lie_cuda_qwen_collective_verified_get(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_verified **out,uint32_t *count,lie_error *e) {

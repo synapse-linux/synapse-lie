@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Original decode request completion now runs in shared C17 source: chosen-row
+capture precedes checked partial State commit, then grammar advance and all
+eligible MTP drafts precede emission. Shared Stream metadata preserves replay,
+fresh-only emit and stop/EOS/count/error handling. A previous MTP input error is
+corrected: absorption uses sampled physical tokens, not GDN row indices.
+Unchanged Python round/Stream controls match6 round scenarios/8 stream cases;
+sanitizers pass. Bench request-controller adoption, serial prompt initial
+drafts/providers and remaining whole-engine/GPU/performance gates remain open.
+[Correction, qualification and remaining scope](docs/CUDA-REQUEST-ROUND.md).
+
 Original main grouped/nucleus sampling now composes the existing numerical
 ports in the shared C17 core and binds actual collective head logits, absolute
 positions and completed producer rows to partial verification. The collective
