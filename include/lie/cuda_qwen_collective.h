@@ -45,6 +45,17 @@ typedef struct {
     uint32_t positions[16];
     uint64_t rounds,mixed_layers,moe_launches;
 } lie_cuda_qwen_collective_status;
+typedef struct {
+    uint32_t detached_mask,rows[16];
+    uint64_t device_bytes,peak_device_bytes,detached,restored,copy_submissions,copy_bytes;
+} lie_cuda_qwen_collective_replay_status;
+/* Accepted GDN operand preservation for omitted/waiting streams. Copies only
+ * exact preceding K/V/G/beta bits on the existing queue; resumed prefixes return
+ * to the same original tree, with no eager recurrent fold or extra worker/event.
+ * All-selected ordinary rounds submit no preservation copy/allocation. Snapshot
+ * distinguishes current retained DEVICE loans from submitted copy counters;
+ * neither proves completion or GPU arithmetic/performance parity. */
+lie_status lie_cuda_qwen_collective_replay_snapshot(lie_cuda_qwen_collective *,lie_cuda_qwen_collective_replay_status *,lie_error *);
 /* Additive request/resource snapshot; existing structure layouts are unchanged.
  * ABI2 requires request admission before windows; ABI1 options safely refuse. */
 typedef struct {

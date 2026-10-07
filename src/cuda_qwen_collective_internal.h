@@ -52,6 +52,12 @@ typedef struct {
     lie_cuda_span streams;
 } lie_qcol_mtp_window;
 typedef struct lie_qcol_warm lie_qcol_warm;
+typedef struct {
+    lie_pending_rows_saved saved;
+    lie_cuda_span data;
+    uint32_t rows;
+    uint64_t charged;
+} lie_qcol_saved_rows;
 struct lie_cuda_qwen_collective {
     pthread_t owner;int device;
     lie_cuda_qwen_collective_phase phase;
@@ -92,6 +98,8 @@ struct lie_cuda_qwen_collective {
     uint64_t sample_round;
     lie_cuda_span controls,pinned,temporary[6];
     uint32_t positions[LIE_QCOL_SLOTS],capacities[LIE_QCOL_SLOTS],pending_kept[LIE_QCOL_SLOTS];
+    lie_qcol_saved_rows replay[LIE_QCOL_SLOTS];
+    lie_cuda_qwen_collective_replay_status replay_status;
     uint32_t mtp_positions[LIE_QCOL_SLOTS];
     uint32_t mtp_drafted[LIE_QCOL_SLOTS],draft_positions[LIE_QCOL_SLOTS];
     lie_draft_chain *draft_chain;
@@ -194,6 +202,9 @@ lie_status lie_qcol_checkpoints_remember(lie_cuda_qwen_collective *,lie_error *)
 lie_status lie_qcol_prefix_close(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_prefix_forget(lie_cuda_qwen_collective *,uint32_t,lie_error *);
 lie_status lie_qcol_warm_close(lie_cuda_qwen_collective *,lie_error *);
+lie_status lie_qcol_replay_prepare(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_window *,uint32_t,lie_error *);
+lie_status lie_qcol_replay_drop(lie_cuda_qwen_collective *,uint32_t,lie_error *);
+lie_status lie_qcol_replay_close(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_resume_step(lie_cuda_qwen_collective *,lie_error *);
 /* Explicit borrowed window/keep descriptors, retained by their snapshot or
  * State owner through completion. Uses the same original shift kernel. */

@@ -212,6 +212,7 @@ static lie_status restore(lie_cuda_qwen_collective *p,uint32_t slot,const lie_qc
     if(s->position>p->capacities[slot] || s->mtp_length>p->capacities[slot])return fail(e,LIE_INVALID,"Kept State exceeds restored capacity");
     /* Remove the prior held rows: State.restore resets ple_last and drafted
      * metadata, never replays an old decode chain into restored rec[0]. */
+    TRY(lie_qcol_replay_drop(p,slot,e));
     TRY(lie_pending_rows_remove(p->view.gdn.core,slot+1,1,e));TRY(lie_pending_rows_add(p->view.gdn.core,slot+1,e));
     TRY(copy(p,lie_qcol_slice(v->rec,0,v->rec.bytes/2),s->rec,s->rec.bytes,e));
     memset(p->slots->states[slot].cur,0,sizeof(p->slots->states[slot].cur));

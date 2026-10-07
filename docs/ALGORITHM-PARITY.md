@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Current functional C17 source also preserves accepted GDN K/V/G/beta operands
+of omitted/waiting streams across shared-scratch generations, then restores
+those exact inputs to the original tree. Ordinary all-selected rounds add no
+preservation DEVICE copy/allocation. Shared metadata uses retained serial
+ownership tickets; State reset/restore/close retires the loans. This is a
+waiting-operand lifetime extension with unchanged CUDA numerical bodies, not
+qualified pressure/whole-engine parity or a measured gain. Prepared controls
+remain uncompiled/untested until the remaining functional blocks and grouped
+checks. [Current scope and explicit limits](CUDA-PENDING-PRESERVATION.md).
+
 Current functional source also selects original MultiDecoder.warm in the shared
 C17 core, with exclusive startup, synthetic greedy/MTP prefill/cut/join/one-round
 and drop/shrink/free. Per-Stream sampling reconfiguration retains model State,

@@ -114,6 +114,13 @@ static cudaError_t packet_fixture_copy(void *dst,const void *src,size_t n) {
     }
     memcpy((char *)dst+z->packet_bytes,&draft_status_fault,4);++packet_reads;++queued;return cudaSuccess;
 }
+/* Symbolic loan/queue endpoint only: DEVICE payload is never dereferenced.
+ * Real preservation bits/tree arithmetic remain original-weight GPU gates. */
+cudaError_t cudaMemcpy2DAsync(void *dst,size_t dp,const void *src,size_t sp,size_t width,size_t height,int kind,cudaStream_t stream) {
+    assert(width && height && width<=dp && width<=sp && stream==compute_stream && kind==cudaMemcpyDeviceToDevice);
+    if(fault())return cudaErrorUnknown;
+    assert(inside(dst,(height-1)*dp+width) && inside(src,(height-1)*sp+width));++queued;return cudaSuccess;
+}
 cudaError_t cudaMemcpyAsync(void *dst,const void *src,size_t n,int kind,cudaStream_t stream) {
     assert(n && stream==compute_stream);if(fault())return cudaErrorUnknown;
     if(kind==cudaMemcpyDeviceToHost && main_sampling && main_sample_read(dst,src,n))return cudaSuccess;
@@ -910,8 +917,17 @@ int main(int argc,char **argv) {
     assert(lie_cuda_qwen_collective_prompt_timed(p,1,&e)==LIE_INVALID);
     for(unsigned i=before;i<moes;++i)assert(moe_rows[i]==35);
     assert(trees==3 && chains==9 && convs==5);
-    lie_cuda_qwen_collective_window omitted={c,0,1,1,ids};assert(lie_cuda_qwen_collective_begin(p,&omitted,1,&e)==LIE_RESOURCE_LIMIT && p->phase==LIE_QCOL_IDLE);
-    lie_cuda_qwen_collective_window dec[]={{a,0,1,1,ids},{b,0,1,1,ids},{c,0,1,1,ids}};round_trip(p,dec,3);assert(trees==6 && p->positions[c]==34);
+    /* Omitted accepted contexts now retain their exact operand loans while
+     * the selected peer advances, then rejoin with rebound HELD indices. */
+    lie_cuda_qwen_collective_window omitted={c,0,1,1,ids};round_trip(p,&omitted,1);
+    lie_cuda_qwen_collective_replay_status replay;require(lie_cuda_qwen_collective_replay_snapshot(p,&replay,&e),&e);
+    assert(replay.detached_mask==((1u<<a)|(1u<<b)) && replay.detached==2 && !replay.restored && replay.copy_submissions==8 && replay.device_bytes);
+    assert(p->positions[a]==258 && p->positions[b]==4 && p->positions[c]==34 && p->pending_kept[a]==1 && p->pending_kept[b]==1);
+    round_trip(p,&omitted,1);require(lie_cuda_qwen_collective_replay_snapshot(p,&replay,&e),&e);
+    assert(replay.detached==2 && !replay.restored && replay.copy_submissions==8 && p->positions[c]==35);
+    lie_cuda_qwen_collective_window dec[]={{a,0,1,1,ids},{b,0,1,1,ids},{c,0,1,1,ids}};round_trip(p,dec,3);assert(trees==12 && p->positions[c]==36);
+    require(lie_cuda_qwen_collective_replay_snapshot(p,&replay,&e),&e);
+    assert(!replay.detached_mask && !replay.device_bytes && replay.detached==3 && replay.restored==3 && replay.copy_submissions==24 && replay.peak_device_bytes);
     require(lie_cuda_qwen_collective_reset(p,a,&e),&e);assert(!p->positions[a] && !p->pending_kept[a]);
     assert(p->capacities[a]==256);
     require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&m);assert(!weight_pins && !pipeline_pins && !reads[0].active && !reads[1].active);

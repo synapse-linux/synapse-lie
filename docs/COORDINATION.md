@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Accepted waiting GDN operand source WIP — 2026-10-07
+
+feature/dgx-spark continues local functional C17 ownership/plane binding before
+grouped checks, per owner instruction. New lifetime fixture sources are prepared
+only; no build/test/sanitizer/SDK/GPU/model/hash/conversion/fetch, dependency
+installation, tuning, reference restart or remote action occurs. No own .157/
+.158/.161/TB job/build/client/handle/lease/window/waiter/reservation exists or is
+proposed. Peer root qualification remains peer-owned; no peer proposal/closure
+or own-state message is admission for this worktree. Fresh global admission/
+ownership/lease still precede eventual own GPU work.
+[Source, ownership and receipt](CUDA-PENDING-PRESERVATION.md).
+
 ## Original startup/configuration/statistics source WIP — 2026-10-07
 
 feature/dgx-spark advances local C17 functional source before grouped checks,

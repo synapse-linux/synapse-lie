@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original startup, sampling configuration and statistics — source WIP
 
+Later unqualified source adds accepted GDN operand ownership across omitted/
+waiting cohorts and same-queue restoration into the original tree. The work
+lists below retain this checkpoint's historical scope; new links and pressure
+behavior remain unqualified. [Current advancement](CUDA-PENDING-PRESERVATION.md).
+
 This functional source follows f0410d7c on feature/dgx-spark. Per owner
 instruction, remaining functional blocks precede grouped verification. These
 sources have **not been compiled, tested, sanitized or run with CUDA/model

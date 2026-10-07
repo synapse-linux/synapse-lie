@@ -12,6 +12,11 @@ typedef struct {
     size_t memory_budget_bytes;
 } lie_pending_rows_options;
 typedef struct { const lie_pending_rows *owner; uint64_t generation; } lie_pending_rows_ticket;
+typedef struct { const lie_pending_rows *owner;uint64_t id,serial; } lie_pending_rows_saved;
+typedef struct {
+    uint32_t base,count,bank,detached;
+    lie_pending_rows_saved saved;
+} lie_pending_rows_replay;
 typedef enum { LIE_PENDING_IDLE, LIE_PENDING_ACTIVE, LIE_PENDING_SEALED,
                LIE_PENDING_READY, LIE_PENDING_FAILED,
                LIE_PENDING_COMMITTING } lie_pending_rows_phase;
@@ -62,14 +67,35 @@ lie_status lie_pending_rows_release(lie_pending_rows *, lie_error *);
  * caller must never read/reuse its pending numerical state afterwards. */
 lie_status lie_pending_rows_add(lie_pending_rows *, uint64_t, lie_error *);
 lie_status lie_pending_rows_remove(lie_pending_rows *, uint64_t, uint32_t discard_state, lie_error *);
+/* IDLE accepted replay metadata only. Resident rows identify the preceding
+ * bank (1-current_parity). Detached rows identify an external saved ticket;
+ * base0/bankUINT32_MAX are deliberately not a DEVICE scratch address. */
+lie_status lie_pending_rows_replay_info(lie_pending_rows *,uint64_t id,lie_pending_rows_replay *,lie_error *);
+/* Transfer an accepted prefix's operand ownership to a caller-retained loan.
+ * Caller has first successfully queued a complete exact bit-copy of ALL replay
+ * planes/layers before any scratch overwrite, on the same ordered device queue.
+ * This metadata operation performs no device copy, fold, wait or bank flip.
+ * It never abandons accepted rows. Serial tickets never wrap; stale/foreign
+ * restoration refuses. Detach has no per-call allocation. */
+lie_status lie_pending_rows_replay_detach(lie_pending_rows *,uint64_t id,lie_pending_rows_saved *,lie_error *);
+/* Caller has successfully queued the exact saved operands into the CURRENT
+ * preceding bank at base before its future consumer, on the same ordered queue.
+ * Entire resident range validation precedes mutation; it must not overlap any
+ * other resident accepted prefix. Restores the original held count, with no
+ * numerical fold/state publication. Retain saved DEVICE loans until ordered
+ * retirement/completion. Partial device failure poisons/drains the enclosing
+ * owner; do not try to repair an uncertain transfer by another forward. */
+lie_status lie_pending_rows_replay_attach(lie_pending_rows *,lie_pending_rows_saved,uint32_t base,lie_error *);
 /* Validate the entire cohort before mutation. Every registered stream with
  * pending rows must appear, or begin returns RESOURCE_LIMIT: two scratch banks
  * cannot preserve an omitted stream's old operands indefinitely. The backend
- * must first complete its replay, or explicitly abandon its retired context;
+ * must first complete its replay, detach it to a retained exact operand loan,
+ * or explicitly abandon its retired context;
  * never erase its accepted rows to admit peers. Rows are nonempty contiguous
  * chains and total <= max_rows. Input may not overlap owned storage/outputs.
  * Generation never wraps. A successful begin pins the immutable cohort until
- * completed acceptance/discard; all refusal outputs remain unchanged. */
+ * completed acceptance/discard; all refusal outputs remain unchanged. A
+ * selected detached stream must first restore its operands with attach. */
 lie_status lie_pending_rows_begin(lie_pending_rows *, const lie_pending_rows_input *,
                                   uint32_t, lie_pending_rows_ticket *, lie_error *);
 /* Immutable loan through accept/discard/close. pending_base+[0,count) indexes
@@ -122,8 +148,10 @@ lie_status lie_pending_rows_finish_accept(lie_pending_rows *, lie_pending_rows_t
  * retains them. Never accepts current rows or flips parity. Cancellation by
  * itself does not permit this operation before device completion. */
 lie_status lie_pending_rows_discard(lie_pending_rows *, lie_pending_rows_ticket, lie_error *);
-/* IDLE or completed/drained FAILED only, external borrowers quiescent. No
- * implicit device drain, cancellation, state discard or forced retirement. */
+/* IDLE or completed/drained FAILED only, external borrowers quiescent. An
+ * IDLE detached replay loan refuses close; restore it or explicitly abandon
+ * its retired context with remove(discard_state=1) after consumers retire.
+ * No implicit device drain, cancellation, state discard or forced retirement. */
 lie_status lie_pending_rows_close(lie_pending_rows **, lie_error *);
 #ifdef __cplusplus
 }

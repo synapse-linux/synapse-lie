@@ -8,12 +8,12 @@
 #include <stdlib.h>
 #include <string.h>
 
-typedef struct { uint64_t id; uint32_t base, count; } stream_entry;
+typedef struct { uint64_t id; uint32_t base,count,saved_count;uint64_t saved_serial; } stream_entry;
 struct lie_pending_rows {
     pthread_t owner;
     lie_pending_rows_options options;
     lie_pending_rows_status status;
-    uint32_t outcome, preceding_rows;
+    uint32_t outcome, preceding_rows;uint64_t replay_serial;
     stream_entry *registered;
     lie_pending_rows_segment *active;
     int32_t *prepared;
@@ -82,7 +82,7 @@ lie_status lie_pending_rows_snapshot(lie_pending_rows *p, lie_pending_rows_statu
     if(!range(out,sizeof(*out),_Alignof(lie_pending_rows_status)) || touches(p,out,sizeof(*out)))
         return fail(e,LIE_INVALID,"Invalid pending-row snapshot destination");
     lie_pending_rows_status v=p->status;v.pending_streams=0;
-    for(uint32_t i=0;i<p->options.max_streams;++i)if(p->registered[i].count)++v.pending_streams;
+    for(uint32_t i=0;i<p->options.max_streams;++i)if(p->registered[i].count || p->registered[i].saved_count)++v.pending_streams;
     *out=v;return LIE_OK;
 }
 lie_status lie_pending_rows_configuration(lie_pending_rows *p, lie_pending_rows_options *out, lie_error *e) {
@@ -106,7 +106,7 @@ lie_status lie_pending_rows_add(lie_pending_rows *p, uint64_t id, lie_error *e) 
     if(!id || p->status.phase!=LIE_PENDING_IDLE || find(p,id)!=p->options.max_streams)
         return fail(e,LIE_INVALID,"Pending-row stream is duplicate or owner is active");
     for(uint32_t i=0;i<p->options.max_streams;++i)if(!p->registered[i].id) {
-        p->registered[i]=(stream_entry){id,0,0};++p->status.registered_streams;return LIE_OK;
+        p->registered[i]=(stream_entry){.id=id};++p->status.registered_streams;return LIE_OK;
     }
     return fail(e,LIE_RESOURCE_LIMIT,"Pending-row stream capacity exhausted");
 }
@@ -115,9 +115,47 @@ lie_status lie_pending_rows_remove(lie_pending_rows *p, uint64_t id, uint32_t di
     uint32_t at=find(p,id);
     if(!id || discard>1 || p->status.phase!=LIE_PENDING_IDLE || at==p->options.max_streams)
         return fail(e,LIE_INVALID,"Pending-row stream cannot be removed");
-    if(p->registered[at].count && !discard)
+    if((p->registered[at].count || p->registered[at].saved_count) && !discard)
         return fail(e,LIE_RESOURCE_LIMIT,"Accepted pending rows still retain this context");
     p->registered[at]=(stream_entry){0};--p->status.registered_streams;return LIE_OK;
+}
+lie_status lie_pending_rows_replay_info(lie_pending_rows *p,uint64_t id,lie_pending_rows_replay *out,lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    uint32_t at=find(p,id);
+    if(p->status.phase!=LIE_PENDING_IDLE || !id || at==p->options.max_streams ||
+       !range(out,sizeof(*out),_Alignof(lie_pending_rows_replay)) || touches(p,out,sizeof(*out)))
+        return fail(e,LIE_INVALID,"Invalid idle accepted replay metadata result");
+    stream_entry v=p->registered[at];
+    *out=v.saved_count?(lie_pending_rows_replay){0,v.saved_count,UINT32_MAX,1,{p,id,v.saved_serial}}:
+        (lie_pending_rows_replay){v.base,v.count,1u-p->status.current_parity,0,{0}};
+    return LIE_OK;
+}
+lie_status lie_pending_rows_replay_detach(lie_pending_rows *p,uint64_t id,lie_pending_rows_saved *out,lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    uint32_t at=find(p,id);
+    if(p->status.phase!=LIE_PENDING_IDLE || !id || at==p->options.max_streams ||
+       !range(out,sizeof(*out),_Alignof(lie_pending_rows_saved)) || touches(p,out,sizeof(*out)) ||
+       p->replay_serial==UINT64_MAX || !p->registered[at].count || p->registered[at].saved_count)
+        return fail(e,LIE_INVALID,"Accepted replay cannot transfer to an external operand loan");
+    stream_entry *v=p->registered+at;v->saved_count=v->count;v->count=v->base=0;v->saved_serial=++p->replay_serial;
+    *out=(lie_pending_rows_saved){p,id,v->saved_serial};return LIE_OK;
+}
+lie_status lie_pending_rows_replay_attach(lie_pending_rows *p,lie_pending_rows_saved saved,uint32_t base,lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    uint32_t at=find(p,saved.id);
+    if(p->status.phase!=LIE_PENDING_IDLE || saved.owner!=p || !saved.id || !saved.serial || at==p->options.max_streams)
+        return fail(e,LIE_INVALID,"Invalid saved replay owner or identity");
+    stream_entry *v=p->registered+at;uint32_t count=v->saved_count;
+    if(!count || v->count || saved.serial!=v->saved_serial || base>p->options.max_rows || count>p->options.max_rows-base)
+        return fail(e,LIE_INVALID,"Stale or out-of-range saved replay restoration");
+    for(uint32_t i=0;i<p->options.max_streams;++i) {
+        stream_entry other=p->registered[i];
+        if(other.count && base<other.base+other.count && other.base<base+count)
+            return fail(e,LIE_INVALID,"Saved replay restoration overlaps a resident accepted prefix");
+    }
+    v->base=base;v->count=count;v->saved_count=0;v->saved_serial=0;
+    if(base+count>p->preceding_rows)p->preceding_rows=base+count;
+    return LIE_OK;
 }
 lie_status lie_pending_rows_begin(lie_pending_rows *p, const lie_pending_rows_input *in,
                                  uint32_t n, lie_pending_rows_ticket *out, lie_error *e) {
@@ -133,6 +171,8 @@ lie_status lie_pending_rows_begin(lie_pending_rows *p, const lie_pending_rows_in
             return fail(e,LIE_INVALID,"Invalid pending-row segment or stable identity");
         for(uint32_t j=0;j<i;++j)if(in[j].id==in[i].id)
             return fail(e,LIE_INVALID,"Duplicate pending-row cohort identity");
+        if(p->registered[find(p,in[i].id)].saved_count)
+            return fail(e,LIE_RESOURCE_LIMIT,"A selected stream still owns detached replay operands");
         rows+=in[i].rows;
     }
     for(uint32_t i=0;i<p->options.max_streams;++i)if(p->registered[i].count) {
@@ -233,5 +273,7 @@ lie_status lie_pending_rows_close(lie_pending_rows **out, lie_error *e) {
     lie_status s=check(p,1,e);if(s!=LIE_OK)return s;
     if(touches(p,out,sizeof(*out)) || p->status.holds || (p->status.phase!=LIE_PENDING_IDLE && p->status.phase!=LIE_PENDING_FAILED))
         return fail(e,LIE_INVALID,"Pending-row owner still retains submitted work");
+    if(p->status.phase==LIE_PENDING_IDLE)for(uint32_t i=0;i<p->options.max_streams;++i)if(p->registered[i].saved_count)
+        return fail(e,LIE_RESOURCE_LIMIT,"Detached accepted replay operands still retain this owner");
     free(p);*out=NULL;return LIE_OK;
 }

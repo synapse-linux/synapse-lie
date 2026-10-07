@@ -1,6 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Accepted GDN operands while waiting — source WIP, 2026-10-07
+
+Adds model/device-independent replay ownership metadata to the shared C17 core
+and actual same-queue capture/restore binding for original GDN K/V/G/beta planes.
+A waiting context retains exact accepted operands while peer rounds flip/write
+shared banks. Rejoining restores packed held rows in original decode order;
+all resident sources are captured before any overlapping bank destination is
+written. The original tree/recurrence and actual acceptance frontier remain.
+Normal all-selected and prompt-only passes add no preservation DEVICE work.
+
+This replaces the model's full-pending-cohort refusal with explicit retained
+ownership; the generic core's resident completeness guard remains. Pure budget
+refusals precede mutation; partial submissions poison and retain loans through
+own-queue drain. State reset, prefix restore, finished requests and checked close
+retire them. Bench records snapshot observation, current/peak loans and submitted
+copy counters. New lifetime/control fixture source is prepared but uncompiled/
+untested; no build/test/sanitizer/SDK/model/GPU/performance run occurs here.
+
+The extension preserves numerical operands rather than imitating a potential
+unmodified upstream waiting-bank overwrite. Ordinary algorithm trace, actual
+bit preservation, pressure fit/faults and comparative performance still need
+qualification. Concrete optional providers/configuration branches remain before
+grouped checks. [Detailed scope and receipt](CUDA-PENDING-PRESERVATION.md).
+
 ## Original startup, sampling configuration and statistics — source WIP, 2026-10-07
 
 Adds a shared nonblocking C17 MultiDecoder.warm controller over the actual

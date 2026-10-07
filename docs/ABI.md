@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Additive pending_rows replay ownership APIs transfer accepted rows to an exact
+caller-retained operand loan and attach their count at a disjoint restored
+preceding-bank range. Stable owner/ID/nonwrapping serial refuses stale tickets.
+Logical pending_streams includes detached rows; selected detached contexts must
+restore before begin, and IDLE close refuses external replay loans. Existing
+public structures/layouts stay unchanged; private bounded registration storage
+and its planned metadata size increase. Pure metadata does no device work.
+
+The actual collective adds budgeted same-queue GDN operand capture/restore and
+additive replay_snapshot. Its submitted-copy counters are not completion proof.
+Normal all-selected rounds perform no preservation copies; State reset/restore/
+close retires private loans after consumers. Failed partial work stays poisoned
+through checked own-queue drain. All links remain uncompiled/untested and require
+coherent rebuild and grouped lifetime/metric/sanitizer/GPU qualification.
+[Full contract and numerical/pressure limits](CUDA-PENDING-PRESERVATION.md).
+
 Additive cuda_qwen_warm.h ABI1 drives exclusive original startup over existing
 collective owners with supplied monotonic timestamps and borrowed fd/wake
 observation. Other inference mutation is refused until DONE; cancel/checked

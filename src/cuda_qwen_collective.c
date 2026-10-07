@@ -231,7 +231,6 @@ static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collecti
     if(rows[1]>p->options.prefill_rows || rows[0]>p->view.layout->gdn.core.max_rows || ends>16)return fail(e,LIE_RESOURCE_LIMIT,"Collective row capacity exceeded");
     TRY(lie_qcol_absorb_validate(p,windows,count,absorb,absorb_count,e));
     if(ends>UINT64_MAX-p->next_join_id)return fail(e,LIE_RESOURCE_LIMIT,"Collective join order exhausted");
-    for(uint32_t i=0;i<p->options.slots;++i)if(p->pending_kept[i] && !(used&(1u<<i)))return fail(e,LIE_RESOURCE_LIMIT,"Every pending stream must join the collective");
     if(with_prefetch && future_count!=forecast_count)return fail(e,LIE_INVALID,"Every selected unfinished prompt requires its forecast");
     uint32_t future_used=0;
     for(uint32_t i=0;i<future_count;++i) {
@@ -244,6 +243,7 @@ static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collecti
         future_used|=1u<<f->slot;
     }
     /* Everything below can submit ordered copies: uncertain failure poisons. */
+    TRY(lie_qcol_replay_prepare(p,windows,count,e));
     p->phase=LIE_QCOL_FAILED;
     p->draft_valid=p->draft_initial=p->initial_mask=0;p->verify_valid=p->verify_pending=p->verify_count=0;p->sample_valid=p->sample_count=p->sample_joined=0;
     if(rows[1])for(uint32_t i=0;i<p->options.slots;++i) {
@@ -393,6 +393,7 @@ lie_status lie_cuda_qwen_collective_logit_position(lie_cuda_qwen_collective *p,u
 }
 lie_status lie_qcol_state_reset(lie_cuda_qwen_collective *p,uint32_t slot,lie_error *e) {
     TRY(lie_qcol_prefix_check(p,e));
+    TRY(lie_qcol_replay_drop(p,slot,e));
     TRY(lie_pending_rows_remove(p->view.gdn.core,slot+1,1,e));TRY(lie_pending_rows_add(p->view.gdn.core,slot+1,e));
     lie_cuda_qwen_slot_view *v=p->slots->views+slot;
     if(v->conv.bytes)TRY(result(cudaMemsetAsync(v->conv.data,0,(size_t)v->conv.bytes,p->stream),e));
@@ -414,6 +415,7 @@ lie_status lie_cuda_qwen_collective_reset(lie_cuda_qwen_collective *p,uint32_t s
     /* Original _round drops held rows of finished streams even when their
      * earlier prompt checkpoint keeps the physical cache State alive. */
     if(p->pending_kept[slot]) {
+        TRY(lie_qcol_replay_drop(p,slot,e));
         TRY(lie_pending_rows_remove(p->view.gdn.core,slot+1,1,e));TRY(lie_pending_rows_add(p->view.gdn.core,slot+1,e));p->pending_kept[slot]=0;
     }
     p->prompt_rows[slot]=p->output_limits[slot]=0;p->ended_mask&=~(1u<<slot);
@@ -455,6 +457,7 @@ lie_status lie_cuda_qwen_collective_close(lie_cuda_qwen_collective **out,lie_err
         if(s.phase==LIE_PENDING_READY)TRY(lie_cuda_gdn_cycle_discard(p->view.gdn.cycle,p->ticket,e));
         else if(s.phase!=LIE_PENDING_IDLE)TRY(lie_cuda_gdn_cycle_abort(p->view.gdn.cycle,p->ticket,e));
         p->cycle_active=0;}
+    TRY(lie_qcol_replay_close(p,e));
     for(unsigned j=0;j<6;++j)TRY(lie_qcol_retire(p,p->temporary+j,e));
     for(uint32_t j=0;j<p->options.slots;++j)TRY(lie_qcol_retire(p,p->prompt_lasts+j,e));
     TRY(lie_qcol_retire(p,&p->attn_ints,e));TRY(lie_qcol_retire(p,&p->attn_ptrs,e));TRY(lie_qcol_retire(p,&p->attn_caps,e));TRY(lie_qcol_retire(p,&p->controls,e));

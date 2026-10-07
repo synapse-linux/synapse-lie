@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original text prefix State — functional source WIP
 
+Later unqualified source adds accepted GDN operand ownership across omitted/
+waiting cohorts and same-queue restoration into the original tree. The work
+lists below retain this checkpoint's historical scope; new links and pressure
+behavior remain unqualified. [Current advancement](CUDA-PENDING-PRESERVATION.md).
+
 Later unqualified functional source connects shared original startup/warmup,
 per-Stream sampling reconfiguration and rounded statistics. The remaining-work
 lists below retain this checkpoint's scope; they do not qualify the later links.

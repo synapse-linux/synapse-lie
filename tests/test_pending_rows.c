@@ -35,6 +35,44 @@ static void finish(lie_pending_rows *p,lie_pending_rows_ticket t,unsigned outcom
     assert(lie_pending_rows_seal(p,t,NULL)==LIE_OK);
     assert(lie_pending_rows_complete(p,t,outcome,NULL)==(outcome==LIE_PENDING_UNCERTAIN?LIE_BACKEND_FAILED:LIE_OK));
 }
+/* CPU metadata proof fixture, not DEVICE operand preservation/math evidence.
+ * A waiting context spans multiple accepted peer generations, then rejoins. */
+static void detached_context(void) {
+    lie_pending_rows *p=create();assert(lie_pending_rows_add(p,11,NULL)==LIE_OK && lie_pending_rows_add(p,22,NULL)==LIE_OK);
+    lie_pending_rows_input both[]={{11,2},{22,3}},one[]={{11,1}};lie_pending_rows_ticket t;
+    int32_t kept[]={1,2};assert(lie_pending_rows_begin(p,both,2,&t,NULL)==LIE_OK);finish(p,t,LIE_PENDING_EXECUTED);
+    assert(lie_pending_rows_accept(p,t,kept,2,NULL)==LIE_OK);
+    lie_pending_rows_replay view;
+    assert(lie_pending_rows_replay_info(p,22,&view,NULL)==LIE_OK && view.base==2 && view.count==2 && view.bank==0 && !view.detached);
+    lie_pending_rows_saved saved;assert(lie_pending_rows_replay_detach(p,22,&saved,NULL)==LIE_OK);
+    assert(lie_pending_rows_replay_info(p,22,&view,NULL)==LIE_OK && view.detached && view.count==2 && view.bank==UINT32_MAX && view.saved.serial==saved.serial);
+    assert(status(p).pending_streams==2);
+    assert(lie_pending_rows_begin(p,one,1,&t,NULL)==LIE_OK);finish(p,t,LIE_PENDING_EXECUTED);
+    assert(lie_pending_rows_accept(p,t,kept,1,NULL)==LIE_OK && status(p).current_parity==0 && status(p).pending_streams==2);
+    assert(lie_pending_rows_begin(p,one,1,&t,NULL)==LIE_OK);finish(p,t,LIE_PENDING_EXECUTED);
+    assert(lie_pending_rows_accept(p,t,kept,1,NULL)==LIE_OK && status(p).current_parity==1 && status(p).pending_streams==2);
+    lie_pending_rows_status before=status(p);
+    assert(lie_pending_rows_replay_attach(p,saved,0,NULL)==LIE_INVALID);unchanged(p,before);
+    assert(lie_pending_rows_replay_attach(p,saved,2047,NULL)==LIE_INVALID);unchanged(p,before);
+    assert(lie_pending_rows_begin(p,both,2,&t,NULL)==LIE_RESOURCE_LIMIT);unchanged(p,before);
+    assert(lie_pending_rows_remove(p,22,0,NULL)==LIE_RESOURCE_LIMIT);unchanged(p,before);
+    assert(lie_pending_rows_close(&p,NULL)==LIE_RESOURCE_LIMIT && p);unchanged(p,before);
+    assert(lie_pending_rows_replay_attach(p,saved,1,NULL)==LIE_OK);
+    assert(lie_pending_rows_replay_info(p,22,&view,NULL)==LIE_OK && !view.detached && view.bank==0 && view.count==2 && view.base==1);
+    before=status(p);assert(lie_pending_rows_replay_attach(p,saved,3,NULL)==LIE_INVALID);unchanged(p,before);
+    lie_pending_rows_input reverse[]={{22,1},{11,1}};assert(lie_pending_rows_begin(p,reverse,2,&t,NULL)==LIE_OK);
+    lie_pending_rows_view cohort;assert(lie_pending_rows_borrow(p,t,&cohort,NULL)==LIE_OK);
+    assert(cohort.preceding_rows==3 && cohort.segments[0].pending_base==1 && cohort.segments[0].pending_count==2 && cohort.segments[1].pending_count==1);
+    finish(p,t,LIE_PENDING_EXECUTED);kept[1]=0;assert(lie_pending_rows_accept(p,t,kept,2,NULL)==LIE_OK);
+    lie_pending_rows_saved newer;assert(lie_pending_rows_replay_detach(p,22,&newer,NULL)==LIE_OK && newer.serial!=saved.serial);
+    before=status(p);assert(lie_pending_rows_replay_attach(p,saved,1,NULL)==LIE_INVALID);unchanged(p,before);
+    assert(lie_pending_rows_begin(p,one,1,&t,NULL)==LIE_OK);finish(p,t,LIE_PENDING_SUPPRESSED);
+    assert(lie_pending_rows_discard(p,t,NULL)==LIE_OK && status(p).current_parity==0 && status(p).pending_streams==1);
+    assert(lie_pending_rows_replay_info(p,22,&view,NULL)==LIE_OK && view.detached && view.saved.serial==newer.serial);
+    assert(lie_pending_rows_remove(p,22,1,NULL)==LIE_OK && lie_pending_rows_add(p,22,NULL)==LIE_OK);
+    before=status(p);assert(lie_pending_rows_replay_attach(p,newer,0,NULL)==LIE_INVALID);unchanged(p,before);
+    assert(lie_pending_rows_close(&p,NULL)==LIE_OK && !p);
+}
 static void *foreign(void *arg) {
     lie_pending_rows *p=arg;lie_pending_rows_status out;
     assert(lie_pending_rows_snapshot(p,&out,NULL)==LIE_WRONG_OWNER);
@@ -43,6 +81,7 @@ static void *foreign(void *arg) {
     return NULL;
 }
 int main(void) {
+    detached_context();
     lie_pending_rows *p=create();assert(lie_pending_rows_add(p,11,NULL)==LIE_OK);
     assert(lie_pending_rows_add(p,22,NULL)==LIE_OK);assert(lie_pending_rows_add(p,33,NULL)==LIE_OK);
     pthread_t thread;assert(!pthread_create(&thread,NULL,foreign,p));assert(!pthread_join(thread,NULL));

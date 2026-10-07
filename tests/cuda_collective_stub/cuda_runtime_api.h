@@ -8,4 +8,5 @@ enum {cudaDevAttrComputeCapabilityMajor=100,cudaDevAttrComputeCapabilityMinor=10
       cudaDevAttrMaxRegistersPerMultiprocessor=104,cudaDevAttrMaxBlocksPerMultiprocessor=105};
 cudaError_t cudaDeviceGetAttribute(int *,int,int);
 cudaError_t cudaMemGetInfo(size_t *,size_t *);
+cudaError_t cudaMemcpy2DAsync(void *,size_t,const void *,size_t,size_t,size_t,int,cudaStream_t);
 #endif
