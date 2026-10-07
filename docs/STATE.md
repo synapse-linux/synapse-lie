@@ -3,11 +3,27 @@
 
 ## Weight ReadAhead preparation state — source only
 
+Queued cache blocks retain their origin stream and other recorded consumer
+streams. Allocation retirement with record_stream usage becomes a pending
+event free, not a reusable block. Each consumer FIFO polls its head and stops
+at incomplete work; only concrete completion returns event tokens and allows
+neighbor coalescing/reuse. Failed event insertion retains the allocation loan
+and partially recorded handles for retry. Close refuses worker/allocation
+borrows, drains owned queues and then retires events/segments.
+
+Named CUDA source slots transition FREE → RETAINED → public LOAN. A failed
+take keeps its partial allocation internally; close refuses public loans and
+retires retained slots before parent unpin. GPU preparation owns source loans
+and independent temporary planes through partial submission failures. Ordered
+retirement submits no HOST wait. Source close unpins Reader only after active
+host callbacks quiesce; callers must retain all borrowed parents through retry.
+
 New bounded weight futures transition FREE → QUEUED → RUNNING → READY;
 READY means the preparatory callback returned, not upload completion.
 Keys transition queued → named take/consumer loan or drop. Removing a key
-does not cancel a started read. Consumer loans retain GPU cuts until actual
-original consumer completion; source retirement separately queries/drains the
+does not cancel a started read. Ordinary consumer release requires actual
+completion; ordered release records submitted consumer uses in the shared
+allocator and preserves actual GPU reads with events. Source retirement queries/drains the
 concrete upload event/stream before returning pinned host allocations.
 An uncertain upload/record, host release, GPU retirement or close retains its
 concrete owner for retry. Metadata reservations persist until checked cleanup.

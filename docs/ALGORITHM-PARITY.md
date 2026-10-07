@@ -47,7 +47,11 @@ CUDA/C++ ports remain isolated from C17 control; full CUDA removal is not claime
   the required long physical prompts and actual fit/quality boundaries.
 
 Source-only ReadAhead/packing work now supplies eight per-run futures, original
-insertion-order queue metadata, side-stream GPU cuts and matrix/expert packing.
+insertion-order queue metadata, side-stream GPU cuts, shared native cached
+stream/event retirement, typed whole-tensor projections, named/direct GPU
+consumers and ordered HC/GDN/MTP FC preparation. Matrix/expert packing kernels
+are available; attention/MoE/PLE consumers, RoPE/draft and loading integration
+remain functional work.
 It is uncompiled, untested and not selected by the resident loader; the entries
 above remain unchecked. The owner requested postponing tests until the remaining
 functional blocks are integrated. [Exact scope](CUDA-WEIGHT-READ-AHEAD.md).

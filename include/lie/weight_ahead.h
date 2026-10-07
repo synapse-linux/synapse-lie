@@ -35,6 +35,7 @@ typedef struct {
      * asynchronous; no host fence is introduced for a dropped tensor. */
     lie_status (*discard)(void *,void *packet,uint32_t ordinal,lie_error *);
     lie_status (*retire)(void *,void **packet,lie_error *);
+    uint32_t ordered_consumers; /* view records the original consumer stream. */
 } lie_weight_ahead_backend;
 typedef struct {
     uint32_t max_items;
@@ -66,11 +67,17 @@ size_t lie_weight_tensor_bytes(const lie_weight_tensor *);
 /* Release only after the consumer's actual original layer/event retirement.
  * Removing a loan is not a GPU fence and submits no extra compute operation. */
 lie_status lie_weight_tensor_release(lie_weight_tensor **,lie_error *);
+/* Original record_stream free: all tensor consumers have been submitted on
+ * the recorded compute queue. Backend discard retains actual pending readers
+ * through its allocator events. Requires ordered_consumers; no host fence. */
+lie_status lie_weight_tensor_retire_ordered(lie_weight_tensor **,lie_error *);
 lie_status lie_weight_ahead_drop(lie_weight_ahead *,const uint64_t *keys,uint32_t,lie_error *);
 /* Nonblocking source/unused-result retirement on the creator. Pending work
  * remains admitted and borrowed. Retired loans can free a completed run. */
 lie_status lie_weight_ahead_collect(lie_weight_ahead *,lie_error *);
 lie_status lie_weight_ahead_snapshot(lie_weight_ahead *,lie_weight_ahead_state *,lie_error *);
+/* Immutable creator-only backend capability; no wait or payload access. */
+uint32_t lie_weight_ahead_ordered_consumers(const lie_weight_ahead *);
 /* Refuses live consumer loans. Cancels only not-started reads, lets running
  * workers return, then drains actual uploads. wait=0 can return INVALID while
  * workers retire; wait=1 implements original cold shutdown's bounded ownership

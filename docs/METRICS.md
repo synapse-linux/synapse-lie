@@ -3,6 +3,16 @@
 
 ## Weight preparation counters — unqualified source
 
+`lie_cache_pool_snapshot_queues` adds registered queue/worker-borrow counts,
+pending concrete event slots and unfinished retirement loans. CUDA snapshots
+borrow this metadata; no counter represents event completion by itself.
+`lie_cuda_weight_source_snapshot` reports public/retained tensor slots,
+metadata bytes, successful named/direct acquisitions and source-byte totals.
+Its source bytes publish only after the immutable source recheck succeeds;
+repeated direct rereads count again. Shared physical segment reservation is
+charged once to the parent memory pool; ReadAhead plans admit rounded live
+requests and packet metadata rather than double counting those segments.
+
 `lie_weight_ahead_snapshot` reports started/exited preparatory workers,
 queued/running/READY HOST futures, queued keys, live GPU consumer loans,
 stopping/failure state and complete admitted bytes. READY and notification

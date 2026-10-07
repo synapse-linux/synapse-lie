@@ -97,6 +97,16 @@ const lie_weight_file *lie_affine4_shared_file(const lie_affine4 *);
 /* Entire selected matrix plane extents, in original words/scales/biases
  * order. No payload read or allocation; supports rank-3 expert plane views. */
 lie_status lie_affine4_sources(const lie_affine4 *,lie_weight_source out[3],lie_error *);
+/* Whole checkpoint tensor plus the selected matrix plane, without reading
+ * payload. Whole names are stable ReadAhead keys: routed expert views share
+ * the same rank-3 upload instead of uploading it once per expert. The plane
+ * offset is relative to tensor.offset; bytes excludes all other planes. */
+typedef struct {
+    const char *name;
+    lie_weight_source tensor;
+    uint64_t offset,bytes;
+} lie_affine4_component;
+lie_status lie_affine4_components(const lie_affine4 *,lie_affine4_component out[3],lie_error *);
 lie_status lie_affine4_mapped_rows(const lie_affine4 *,const lie_weight_mapping *,uint32_t group,lie_row_source *,lie_error *);
 typedef struct {
     uint32_t rows, columns, padded_rows;
@@ -166,6 +176,9 @@ const lie_weight_info *lie_weight_index_at(const lie_weight_index *, size_t);
  * existing lookup/binding indices. SIZE_MAX means an invalid ordinal. */
 size_t lie_weight_index_original(const lie_weight_index *,size_t ordinal);
 lie_status lie_weight_index_source(const lie_weight_index *,size_t,lie_weight_source *,lie_error *);
+/* Immutable complete tensor descriptor; caller keeps index/file alive. */
+typedef struct {const lie_weight_info *info;lie_weight_source tensor;} lie_weight_component;
+lie_status lie_weight_index_component(const lie_weight_index *,size_t,lie_weight_component *,lie_error *);
 lie_status lie_weight_index_read(const lie_weight_index *, size_t, uint64_t offset,
                                 void *out, size_t bytes, lie_error *);
 /* Resolve stem.weight, stem.scales and stem.biases across indexed shards. */

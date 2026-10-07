@@ -4,6 +4,7 @@
  * Copyright (c) 2026 TensorFold contributors; third_party/TensorFold-LICENSE.
  * Bounded I/O, layouts and ownership are LIE-owned. */
 #include "lie/qwen_attn_weights.h"
+#include "lie/qwen_weight_sources.h"
 #include <float.h>
 #include <math.h>
 #include <stdio.h>
@@ -59,6 +60,15 @@ lie_status lie_qwen_attn_weights_open(const lie_weight_index *idx,const lie_qwen
         return fail(e,LIE_INVALID,"Unsupported Qwen attention layer");
     char stem[160];snprintf(stem,sizeof(stem),"language_model.model.layers.%u.self_attn",layer);
     return lie_qwen_attn_weights_open_named(idx,c,stem,out,e);
+}
+lie_status lie_qwen_attn_weights_sources(const lie_qwen_attn_weights *w,lie_qwen_branch_sources *out,lie_error *e) {
+    if(!w || !out)return fail(e,LIE_INVALID,"Invalid attention source view request");
+    lie_qwen_branch_sources v={.rope_theta=w->theta};
+    for(unsigned i=0;i<5;++i)v.matrix[i]=w->matrix[i];
+    for(unsigned i=0;i<4;++i) {
+        lie_status s=lie_weight_index_component(w->index,w->parameter[i],v.parameter+i,e);if(s!=LIE_OK)return s;
+    }
+    *out=v;return LIE_OK;
 }
 lie_status lie_qwen_attn_weights_layout(const lie_qwen_attn_weights *w,lie_qwen_attn_weight_layout *out,lie_error *e) {
     if (!w || !out) return fail(e,LIE_INVALID,"Invalid attention weight layout request");

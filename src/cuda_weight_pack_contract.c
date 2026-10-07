@@ -113,3 +113,12 @@ lie_status lie_cuda_expert_stack_validate(const lie_cuda_expert_stack_args *a,li
         return fail(e,LIE_INVALID,"Invalid or overlapping CUDA original expert stack input");
     *out=sizes;return LIE_OK;
 }
+lie_status lie_cuda_weight_norm_validate(const lie_cuda_weight_norm_args *a,lie_error *e) {
+    if(!a || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) || !a->stream ||
+       !a->count || a->count>1048576 || a->add_one>1)
+        return fail(e,LIE_INVALID,"Invalid CUDA original weight normalization geometry");
+    uint64_t input=(uint64_t)a->count*2,output=(uint64_t)a->count*4;
+    if(!span(a->input,input,2) || !span(a->output,output,4) || overlap(a->input,input,a->output,output))
+        return fail(e,LIE_INVALID,"Invalid or overlapping CUDA weight normalization spans");
+    return LIE_OK;
+}

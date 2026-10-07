@@ -1,6 +1,34 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Shared weight allocator and typed GPU consumers — 2026-10-08
+
+Source following `12694687` adds native cached upload/compute stream keys,
+512-byte request rounding, original segment sizing/splitting/coalescing and
+best-fit ties by segment registration then address. Shared C17 metadata uses
+a pool mutex, creator-held preparation-worker borrows and per-consumer event
+FIFOs. record_stream retirement preserves actual readers; completed CUDA
+events return to a bounded reusable pool and final close destroys them.
+
+ReadAhead can now retire consumed cuts immediately after all compute consumers
+are submitted, with actual event retention in the shared allocator. Whole
+checkpoint/selected-plane projections are available for all six typed Qwen
+bindings. The reusable CUDA source takes a named ReadAhead result or performs
+the original direct Reader fallback; GPU tensors feed preparation directly.
+
+GPU HC preparation fetches down/injection/up first, then tiled down/up, norm,
+fragment down/up. Both stack calls preserve separate words/scales/biases cat
+allocations. GDN prepares the input, conv, output triple, A_log/dt_bias/norm,
+then packs output last. MTP prepares both norms before either FC. These are
+source implementations with checked partial ownership, not selected loading
+or numerical/performance evidence. Attention/MoE/PLE consumers, original RoPE,
+draft reread/selection, loading event ring and complete native loader remain.
+
+No configuration, build, CTest, sanitizer, model hash/conversion, remote build
+or GPU run is invoked. The owner reiterated the existing instruction to defer
+tests until functional blocks are completed. Whole-engine acceptance remains
+open. [Detailed scope](CUDA-WEIGHT-READ-AHEAD.md).
+
 ## Original weight ReadAhead and GPU preparation source — 2026-10-08
 
 `lie_weight_runs` preserves first-shard occurrence, stable physical offsets,
@@ -29,9 +57,10 @@ their CUDA launch/intermediate equivalence still needs SDK/model acceptance.
 This is uncompiled, untested source and is not selected by the resident loader.
 The owner explicitly reiterated that tests must wait until functional blocks
 are completed; no configuration, build, CTest, sanitizer, remote or GPU run
-is invoked for this block. Shared cross-stream allocator/event retention,
-actual loader/packing selection, two-layer retirement and fine component/RoPE
-order remain next. Original-weight numerical and repeated matched performance
+is invoked for this block. That checkpoint left shared allocator/event
+retention as functional work; the newer source block above implements it.
+Actual loader/packing selection, two-layer retirement and fine component/RoPE
+order remain. Original-weight numerical and repeated matched performance
 acceptance remains open. [Detailed source contract](CUDA-WEIGHT-READ-AHEAD.md).
 
 ## Original Reader byte flow selects actual embedding — 2026-10-08

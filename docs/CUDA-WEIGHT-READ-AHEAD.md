@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original weight ReadAhead and device preparation
 
-This is source-only work following `9ed9faea`. It is uncompiled, untested and
+This is source-only work following `9ed9faea` and `12694687`. It is uncompiled, untested and
 not selected by the resident loader. No performance or whole-engine algorithmic
 acceptance is inferred. The owner explicitly requested postponing tests until
 the remaining functional blocks are completed.
@@ -41,8 +41,10 @@ then enqueues a compute-stream wait and returns an explicit GPU tensor loan.
 `poll` exposes HOST readiness for reactive cold-load scheduling. Neither call
 waits a GPU event on the host. Serving must not invoke the blocking cold take.
 Drop removes the key but never cancels a started read. Dropped cuts retire on
-their original side queue; consumed loans may release only after actual
-consumer completion. Nonblocking collect queries actual upload retirement
+their original side queue. Ordinary consumed-loan release requires actual
+completion; ordered release instead requires all consumers submitted on the
+recorded compute queue and retains GPU reads through shared allocator events.
+Nonblocking collect queries actual upload retirement
 before returning pinned host storage. Failed release retains concrete handles.
 
 Close refuses consumer loans before mutation, cancels only not-started reads,
@@ -70,15 +72,42 @@ n-gram tables or change the whole-table startup algorithm.
 
 ## Device preparation source
 
-`lie_cuda_weight_ahead` has one lazy nonblocking side stream on the creator's
-device. Its resource callbacks must support preparatory workers and the actual
-side queue. GPU cut tensors remain distinct allocations, as original clone.
+`lie_cuda_weight_ahead` uses the shared memory owner's borrowed nonblocking
+upload queue, or its separately named legacy private queue. Its resource
+callbacks support preparatory workers and the actual side queue. GPU cut
+tensors remain distinct allocations, as original clone.
 No D2H copy is introduced to reuse the old CPU packing path.
 
-The backend deliberately requires a shared native cached allocator. It does
-not silently substitute uncached cudaMalloc/free or call the creator-only
-inference allocator from I/O workers. Complete allocator plan, cross-queue
-record/retirement and concrete pool integration remain functional work.
+The shared native cached allocator is now implemented in source. Allocation
+uses stream-specific pools, 512-byte rounding, native 2 MiB/20 MiB/large-segment
+sizing, best-fit selection, splitting and coalescing. Equal-size ordering uses
+segment registration then address, including inherited split registration.
+A pool mutex serializes metadata and explicit worker borrows admit foreign
+upload callbacks; no model forward runs on those workers. record_stream frees
+insert per-consumer FIFO events. Incomplete events prevent reuse; failed event
+recording retains the exact loan and all partial handles. CUDA events are
+reused only after completion and destroyed during checked final close.
+Allocator capture/private-pool equivalence remains unqualified.
+
+The native allocation adapter counts rounded outstanding raw/cut requests;
+shared physical segment reservation is separately charged to the memory parent
+once. `cuda_weight_source` implements original named get/fallback and keeps
+bounded loans through GPU preparation. Typed immutable projections expose
+whole tensor keys plus relative selected planes for HC/GDN/attention/MoE/PLE/
+MTP. Full routed rank-3 arrays can therefore be consumed once per projection.
+No GPU payload returns to HOST packing. Source and preparation owners pin
+their compute/Reader parents and retain partial resources through close retry.
+
+Typed GPU preparation now implements HC's complete projection-fetch order,
+tiled down/up, cscale, then fragment down/up. Separate raw words/scales/biases
+cat allocations are performed for each original stack call. GDN's input
+stack precedes conv, output-triple fetch, A_log/dt_bias/norm and final output
+pack; at TP1 the conv channel selection is an identity device copy. Both MTP
+norms precede either FC read/pack. BF16-to-F32/cscale runs on the GPU with
+binary32 rounding. Logical transformations/order are source implementations;
+Torch intermediate allocations/launch structure are not asserted identical.
+Resident output arenas remain caller-owned and ordered temporary retirement
+adds no per-tensor HOST fence.
 
 `lie_cuda_weight_pack` supplies original plane cat order followed by separate
 packing: words, scales, biases, each in the supplied matrix order. Fragment
@@ -100,10 +129,11 @@ forward, dequantization or requantization is added.
 The resident weight loader still selects the previously qualified embedding
 Reader and bounded CPU preparation for other weights. Required next changes:
 
-- Shared native cached allocation on the side stream and consumer stream, with
-  original cross-stream lifetime/capture behavior and original empty-cache points.
+- Select the source-implemented shared native cached allocation in full cold
+  loading, retaining original empty-cache points and qualifying capture behavior.
 - Actual current/next queue and named tensor consumers throughout cold loading;
-  raw device views must directly feed GPU stacking, packing and normalization.
+  connect the implemented raw GPU consumer/HC/GDN/MTP preparation and complete
+  attention, MoE and PLE consumers without returning to CPU packing.
 - Original two-layer compute event ring and exact component/calibration order,
   draft-head reread/device selection and FP64-to-F32 RoPE before MTP.
 - Complete peak capacity estimate and original mapping/partial-lock ownership.

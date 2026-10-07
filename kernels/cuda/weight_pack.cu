@@ -4,6 +4,7 @@
 // C ABI/checked composition is first-party MIT. No CPU model forward.
 #include "lie/cuda_weight_pack.h"
 #include <cuda_runtime.h>
+#include <cuda_bf16.h>
 #include <cstdio>
 #include <stdint.h>
 namespace {
@@ -129,4 +130,16 @@ extern "C" lie_status lie_cuda_expert_stack_enqueue(const lie_cuda_expert_stack_
         if(s!=LIE_OK)return s;
     }
     return LIE_OK;
+}
+namespace {
+__global__ void weight_norm(const __nv_bfloat16 *input,float *output,uint32_t count,uint32_t add_one) {
+    uint32_t i=blockIdx.x*256+threadIdx.x;if(i>=count)return;
+    float value=__bfloat162float(input[i]);output[i]=add_one?__fadd_rn(1.0f,value):value;
+}
+}
+extern "C" lie_status lie_cuda_weight_norm_enqueue(const lie_cuda_weight_norm_args *a,lie_error *e) {
+    lie_status s=lie_cuda_weight_norm_validate(a,e);if(s!=LIE_OK)return s;
+    weight_norm<<<(a->count+255)/256,256,0,(cudaStream_t)a->stream>>>(
+        (const __nv_bfloat16*)a->input.data,(float*)a->output.data,a->count,a->add_one);
+    return result(cudaGetLastError(),e);
 }

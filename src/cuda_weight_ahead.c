@@ -15,7 +15,7 @@ typedef struct {
 } packet;
 struct lie_cuda_weight_ahead {
     pthread_t owner;pthread_mutex_t mutex;int device;
-    cudaStream_t side,compute;uint32_t packets;
+    cudaStream_t side,compute;uint32_t packets,side_borrowed;
     lie_cuda_weight_ahead_allocator allocator;lie_weight_ahead_backend operations;
 };
 static lie_status fail(lie_error *e,lie_status s,const char *m) {
@@ -99,6 +99,10 @@ static lie_status view(void *context,void *opaque,uint32_t ordinal,const void **
        !r->tensors[ordinal].made || r->tensors[ordinal].discarded)
         return fail(e,LIE_INVALID,"Invalid CUDA read-ahead consumer view");
     s=result(cudaStreamWaitEvent(p->compute,r->uploaded,0),e);if(s!=LIE_OK)return s;
+    if(p->allocator.record_stream && r->tensors[ordinal].bytes) {
+        s=p->allocator.record_stream(p->allocator.context,r->tensors[ordinal].data,
+            r->tensors[ordinal].bytes,(void*)p->compute,e);if(s!=LIE_OK)return s;
+    }
     *out=r->tensors[ordinal].data;*bytes=r->tensors[ordinal].bytes;return LIE_OK;
 }
 static lie_status source_done(void *context,void *opaque,uint32_t wait,uint32_t *ready,lie_error *e) {
@@ -136,7 +140,7 @@ static lie_status retire(void *context,void **opaque,lie_error *e) {
     pthread_mutex_lock(&p->mutex);--p->packets;pthread_mutex_unlock(&p->mutex);free(r);*opaque=NULL;return LIE_OK;
 }
 size_t lie_cuda_weight_ahead_storage(void) {return sizeof(lie_cuda_weight_ahead);}
-lie_status lie_cuda_weight_ahead_create(void *compute,const lie_cuda_weight_ahead_allocator *a,
+static lie_status create(void *compute,void *side,const lie_cuda_weight_ahead_allocator *a,
     uint64_t budget,lie_cuda_weight_ahead **out,lie_error *e) {
     if(!out || *out || !a || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) || !a->plan || !a->allocate || !a->retire)
         return fail(e,LIE_INVALID,"Invalid CUDA read-ahead allocator or destination");
@@ -145,8 +149,17 @@ lie_status lie_cuda_weight_ahead_create(void *compute,const lie_cuda_weight_ahea
     lie_cuda_weight_ahead *p=calloc(1,sizeof(*p));if(!p)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate CUDA read-ahead backend");
     if(pthread_mutex_init(&p->mutex,NULL)) {free(p);return fail(e,LIE_BACKEND_FAILED,"Cannot initialize CUDA read-ahead stream ownership");}
     p->owner=pthread_self();p->device=device;p->compute=(cudaStream_t)compute;p->allocator=*a;
-    p->operations=(lie_weight_ahead_backend){1,sizeof(p->operations),p,plan,open_packet,clone_cut,record,view,source_done,discard,retire};
+    p->side=(cudaStream_t)side;p->side_borrowed=side!=NULL;
+    p->operations=(lie_weight_ahead_backend){1,sizeof(p->operations),p,plan,open_packet,clone_cut,record,
+        view,source_done,discard,retire,a->record_stream!=NULL};
     *out=p;return LIE_OK;
+}
+lie_status lie_cuda_weight_ahead_create(void *compute,const lie_cuda_weight_ahead_allocator *a,
+    uint64_t budget,lie_cuda_weight_ahead **out,lie_error *e) {return create(compute,NULL,a,budget,out,e);}
+lie_status lie_cuda_weight_ahead_create_shared(void *compute,void *upload,const lie_cuda_weight_ahead_allocator *a,
+    uint64_t budget,lie_cuda_weight_ahead **out,lie_error *e) {
+    if(!upload || compute==upload || !a || !a->record_stream)return fail(e,LIE_INVALID,"Shared weight upload requires distinct borrowed queues and record_stream");
+    return create(compute,upload,a,budget,out,e);
 }
 const lie_weight_ahead_backend *lie_cuda_weight_ahead_operations(const lie_cuda_weight_ahead *p) {return p?&p->operations:NULL;}
 lie_status lie_cuda_weight_ahead_close(lie_cuda_weight_ahead **out,lie_error *e) {
@@ -156,7 +169,7 @@ lie_status lie_cuda_weight_ahead_close(lie_cuda_weight_ahead **out,lie_error *e)
     if(packets)return fail(e,LIE_INVALID,"CUDA read-ahead still has upload packets");
     if(p->side) {
         s=result(cudaStreamSynchronize(p->side),e);if(s!=LIE_OK)return s;
-        s=result(cudaStreamDestroy(p->side),e);if(s!=LIE_OK)return s;p->side=NULL;
+        if(!p->side_borrowed) {s=result(cudaStreamDestroy(p->side),e);if(s!=LIE_OK)return s;}p->side=NULL;
     }
     pthread_mutex_destroy(&p->mutex);free(p);*out=NULL;return LIE_OK;
 }

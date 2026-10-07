@@ -26,6 +26,20 @@ lie_status lie_cuda_memory_plan(const lie_cuda_memory_options *,uint64_t *,lie_e
 /* Creates metadata/queue only, no device segment until allocate. A partial
  * failure can return a nonnull owner, retained for checked close. */
 lie_status lie_cuda_memory_create(const lie_cuda_memory_options *,lie_cuda_memory **,lie_error *);
+/* Additive original native two-stream profile. Metadata admits bounded shared
+ * event tokens, record_stream pending frees and the same cached segment policy.
+ * Upload queue is lazy and owned by this memory context through checked close. */
+lie_status lie_cuda_memory_plan_queued(const lie_cuda_memory_options *,uint32_t max_events,uint64_t *,lie_error *);
+lie_status lie_cuda_memory_create_queued(const lie_cuda_memory_options *,uint32_t max_events,lie_cuda_memory **,lie_error *);
+/* Creator pins before foreign weight preparation; unpins after every callback
+ * and packet retired. Returns the borrowed upload stream, without allocating
+ * a device segment. No model forward may run on these borrowed workers. */
+lie_status lie_cuda_memory_pin_upload(lie_cuda_memory *,void **stream,lie_error *);
+lie_status lie_cuda_memory_unpin_upload(lie_cuda_memory *,lie_error *);
+lie_status lie_cuda_memory_allocate_stream(lie_cuda_memory *,void *stream,uint64_t,void **,lie_error *);
+lie_status lie_cuda_memory_retire_stream(lie_cuda_memory *,void *stream,lie_cache_buffer,lie_error *);
+lie_status lie_cuda_memory_record_stream(lie_cuda_memory *,lie_cache_buffer,void *stream,lie_error *);
+lie_status lie_cuda_memory_snapshot_queues(lie_cuda_memory *,lie_cache_pool_queue_status *,lie_error *);
 lie_status lie_cuda_memory_pin(lie_cuda_memory *,void **stream,lie_error *);
 lie_status lie_cuda_memory_unpin(lie_cuda_memory *,lie_error *);
 lie_status lie_cuda_memory_allocate(lie_cuda_memory *,uint64_t,void **,lie_error *);

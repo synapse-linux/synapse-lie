@@ -3,6 +3,22 @@
 
 ## Weight preparation source extension — unqualified
 
+`cuda_weight_allocator.h`, `cuda_weight_source.h`, `qwen_weight_sources.h` and
+`cuda_qwen_weight_prepare.h` now supply the native shared allocation adapter,
+bounded named GPU tensor loans, metadata-only typed projections and HC/GDN/MTP
+GPU preparation scope. Complete tensor identities and relative plane offsets
+allow one original rank-3 upload rather than per-expert whole-tensor rereads.
+Reader, ReadAhead and preparation borrow the same compute queue; resident
+outputs stay caller-owned. Failed operations retain concrete loans/temporaries.
+
+Queued cache/memory creation is additive. Legacy creator-only entry points
+retain their profile; upload allocation requires explicit creator-held worker
+borrows. Native event callbacks retain failed recordings and recycle only
+completed events. Queued metadata/event bounds are admitted separately from
+shared segment reservation. ReadAhead/backend structs add ordered-consumer
+capability and allocator record_stream; all users must rebuild against these
+unqualified extended ABI1 sizes. Existing executor/HTTP layouts are unchanged.
+
 Additive headers `weight_runs.h`, `weight_ahead.h`, `qwen_weight_ahead.h`,
 `cuda_weight_ahead.h` and `cuda_weight_pack.h` add bounded cold-loading
 preparation contracts. Existing executor/model/state argument layouts stay
@@ -15,7 +31,9 @@ immutable physical source projection without changing name-sorted indices.
 ReadAhead worker callbacks own byte I/O, H2D upload, D2D cuts and upload-event
 recording only. Model forward remains on the inference creator. Named take
 waits its HOST future, then borrows a GPU cut after a compute-stream wait.
-Explicit consumer release requires actual completion and adds no GPU fence.
+Explicit ordinary consumer release requires actual completion and adds no GPU
+fence. Ordered retirement instead requires all consumers submitted on the
+recorded compute stream; native allocator events retain actual GPU readers.
 CUDA allocation callbacks must support the side queue and foreign workers;
 the existing creator-only inference allocator cannot satisfy that contract.
 Packing APIs take disjoint borrowed device spans and enqueue without allocation,

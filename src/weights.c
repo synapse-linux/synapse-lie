@@ -537,6 +537,13 @@ lie_status lie_weight_index_source(const lie_weight_index *idx,size_t i,lie_weig
     if(!info || info->bytes>SIZE_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Checkpoint tensor exceeds source address space");
     return lie_weight_source_tensor(file,entry->tensor_index,0,(size_t)info->bytes,out,e);
 }
+lie_status lie_weight_index_component(const lie_weight_index *idx,size_t i,lie_weight_component *out,lie_error *e) {
+    if(!out)return fail(e,LIE_INVALID,"Missing checkpoint component destination");
+    const lie_weight_info *info=lie_weight_index_at(idx,i);
+    if(!info)return fail(e,LIE_INVALID,"Invalid checkpoint component index");
+    lie_weight_source source;lie_status s=lie_weight_index_source(idx,i,&source,e);if(s!=LIE_OK)return s;
+    *out=(lie_weight_component){info,source};return LIE_OK;
+}
 lie_status lie_weight_index_read(const lie_weight_index *idx,size_t i,uint64_t offset,void *out,size_t bytes,lie_error *e) {
     if (!idx || i>=idx->count) return fail(e,LIE_INVALID,"Invalid checkpoint tensor index");
     const index_entry *entry=&idx->entries[i];

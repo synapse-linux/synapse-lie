@@ -107,7 +107,7 @@ static void *worker(void *context) {
 lie_status lie_weight_ahead_create(const lie_weight_ahead_options *o,lie_direct_reader *reader,lie_wake *notice,
     const lie_weight_ahead_backend *b,lie_weight_ahead **out,lie_error *e) {
     if(!out || *out || !reader || !notice || !b || b->abi_version!=1 || b->struct_bytes!=sizeof(*b) ||
-       !b->plan || !b->open || !b->cut || !b->record || !b->view || !b->source_done || !b->discard || !b->retire)
+       !b->plan || !b->open || !b->cut || !b->record || !b->view || !b->source_done || !b->discard || !b->retire || b->ordered_consumers>1)
         return fail(e,LIE_INVALID,"Invalid weight read-ahead backend or destination");
     lie_weight_ahead_sizes sizes;lie_status s=lie_weight_ahead_plan(o,&sizes,e);if(s!=LIE_OK)return s;
     if(sizes.total_bytes>o->memory_budget_bytes)return fail(e,LIE_RESOURCE_LIMIT,"Weight read-ahead exceeds metadata and stack budget");
@@ -241,6 +241,17 @@ lie_status lie_weight_tensor_release(lie_weight_tensor **out,lie_error *e) {
     if(t->state!=ITEM_LOAN)return fail(e,LIE_INVALID,"Weight tensor is not a consumer loan");
     --t->ahead->runs[t->run].loans;--t->ahead->loans;t->state=ITEM_DROPPED;t->data=NULL;t->bytes=0;*out=NULL;return LIE_OK;
 }
+lie_status lie_weight_tensor_retire_ordered(lie_weight_tensor **out,lie_error *e) {
+    if(!out)return fail(e,LIE_INVALID,"Missing ordered weight tensor loan handle");
+    lie_weight_tensor *t=*out;if(!t)return LIE_OK;lie_weight_ahead *p=t->ahead;
+    lie_status s=owner(p,e);if(s!=LIE_OK)return s;
+    if(t->state!=ITEM_LOAN)return fail(e,LIE_INVALID,"Weight tensor is not a consumer loan");
+    if(!p->backend.ordered_consumers)return fail(e,LIE_UNSUPPORTED,"Weight backend has no recorded consumer retirement");
+    p->entered=1;future *f=p->runs+t->run;
+    s=checked(p->backend.discard(p->backend.context,f->packet,t->ordinal,e),e);p->entered=0;
+    if(s!=LIE_OK)return s;t->cut_retired=1;
+    return lie_weight_tensor_release(out,e);
+}
 lie_status lie_weight_ahead_drop(lie_weight_ahead *p,const uint64_t *keys,uint32_t count,lie_error *e) {
     lie_status s=owner(p,e);if(s!=LIE_OK)return s;if((count && !keys) || count>p->options.max_items)return fail(e,LIE_INVALID,"Invalid weight keys to drop");
     for(uint32_t i=0;i<count;++i) {
@@ -321,4 +332,7 @@ lie_status lie_weight_ahead_close(lie_weight_ahead **out,uint32_t wait,lie_error
     pthread_attr_destroy(&p->attr);pthread_cond_destroy(&p->changed);pthread_cond_destroy(&p->work);pthread_mutex_destroy(&p->mutex);
     free(p);*out=NULL;return LIE_OK;
 retained:p->entered=0;return s;
+}
+uint32_t lie_weight_ahead_ordered_consumers(const lie_weight_ahead *p) {
+    return p && pthread_equal(p->owner,pthread_self())?p->backend.ordered_consumers:0;
 }

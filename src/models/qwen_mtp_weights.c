@@ -4,6 +4,7 @@
  * TensorFold MIT notice is retained in third_party/TensorFold-LICENSE.
  * Bounded C17 catalogue/I/O/arena ownership is first-party. No CPU forward. */
 #include "lie/qwen_mtp_weights.h"
+#include "lie/qwen_weight_sources.h"
 #include "qwen_weight_plan.h"
 #include <float.h>
 #include <math.h>
@@ -75,6 +76,14 @@ lie_status lie_qwen_mtp_weights_open(const lie_weight_index *idx,const lie_qwen_
     w->view.layer=&w->layer;w->view.mixer=w->mixer;*out=w;return LIE_OK;
 overflow:s=fail(e,LIE_RESOURCE_LIMIT,"Qwen MTP weight plan overflows addressable storage");
 error:lie_qwen_mtp_weights_close(&w);return s;
+}
+lie_status lie_qwen_mtp_weights_sources(const lie_qwen_mtp_weights *w,lie_qwen_mtp_sources *out,lie_error *e) {
+    if(!w || !out)return fail(e,LIE_INVALID,"Invalid MTP source view request");
+    lie_qwen_mtp_sources v={.fc={w->fc[0],w->fc[1]}};
+    for(unsigned i=0;i<2;++i) {
+        lie_status s=lie_weight_index_component(w->index,w->norms[i],v.norm+i,e);if(s!=LIE_OK)return s;
+    }
+    *out=v;return LIE_OK;
 }
 lie_status lie_qwen_mtp_weights_view(const lie_qwen_mtp_weights *w,lie_qwen_mtp_weight_view *out,lie_error *e) {
     if(!w || !out)return fail(e,LIE_INVALID,"Invalid Qwen MTP view request");

@@ -3,6 +3,7 @@
  * 191188075bca56a7c71074a79375eb4c1cb22e1c. Bounded C17 ownership/I/O are LIE.
  * Copyright (c) 2026 TensorFold contributors; retained MIT notice. */
 #include "lie/qwen_ple_weights.h"
+#include "lie/qwen_weight_sources.h"
 #include "lie/qwen_ple_host.h"
 #include <pthread.h>
 #include <float.h>
@@ -66,6 +67,17 @@ lie_status lie_qwen_ple_weights_open(const lie_weight_index *idx,const lie_qwen_
 error:lie_qwen_ple_weights_close(&w);return s;
 }
 const lie_qwen_ngram *lie_qwen_ple_weights_ngram(const lie_qwen_ple_weights *w) { return w?w->ngram:NULL; }
+lie_status lie_qwen_ple_weights_sources(const lie_qwen_ple_weights *w,lie_qwen_ple_sources *out,lie_error *e) {
+    if(!w || !out)return fail(e,LIE_INVALID,"Invalid PLE source view request");
+    lie_qwen_ple_sources v={.key=w->matrix[0],.value=w->matrix[1]};
+    for(unsigned i=0;i<4;++i) {
+        lie_status s=lie_weight_index_component(w->index,w->parameter[i],v.parameter+i,e);if(s!=LIE_OK)return s;
+    }
+    for(unsigned i=0;i<3;++i) {
+        lie_status s=lie_weight_index_component(w->index,w->constant[i],v.constant+i,e);if(s!=LIE_OK)return s;
+    }
+    *out=v;return LIE_OK;
+}
 lie_status lie_qwen_ple_weights_layout(const lie_qwen_ple_weights *w,lie_qwen_ple_weight_layout *out,lie_error *e) {
     if(!w || !out)return fail(e,LIE_INVALID,"Invalid PLE layout request");
     *out=w->layout;return LIE_OK;

@@ -3,6 +3,7 @@
  * 191188075bca56a7c71074a79375eb4c1cb22e1c; bounded C I/O/ambiguity guards are
  * LIE-owned. Copyright (c) 2026 TensorFold contributors; see retained MIT notice. */
 #include "lie/qwen_hc_weights.h"
+#include "lie/qwen_weight_sources.h"
 #include <float.h>
 #include <math.h>
 #include <stdio.h>
@@ -95,6 +96,12 @@ lie_status lie_qwen_hc_weights_open(const lie_weight_index *idx,const lie_qwen_m
     w->layout.payload_bytes=w->layout.down_raw.bytes+w->layout.up_raw.bytes+(uint64_t)w->wide*2;
     *out=w;return LIE_OK;
 error:lie_qwen_hc_weights_close(&w);return s;
+}
+lie_status lie_qwen_hc_weights_sources(const lie_qwen_hc_weights *w,lie_qwen_hc_sources *out,lie_error *e) {
+    if(!w || !out)return fail(e,LIE_INVALID,"Invalid HC source view request");
+    lie_qwen_hc_sources v={.down=w->matrix[0],.inject=w->matrix[1],.up=w->matrix[2]};
+    lie_status s=lie_weight_index_component(w->index,w->norm,&v.norm,e);if(s!=LIE_OK)return s;
+    *out=v;return LIE_OK;
 }
 lie_status lie_qwen_hc_weights_layout(const lie_qwen_hc_weights *w,lie_qwen_hc_weight_layout *out,lie_error *e) {
     if (!w || !out) return fail(e,LIE_INVALID,"Invalid HC weight layout request");

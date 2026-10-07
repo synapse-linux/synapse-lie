@@ -2,6 +2,7 @@
 /* Qwen tensor naming/shape facts from the independently audited checkpoint.
  * C17 view ownership and bounded reads are first-party; see provenance. */
 #include "lie/qwen_moe_weights.h"
+#include "lie/qwen_weight_sources.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -53,6 +54,13 @@ lie_status lie_qwen_moe_weights_open(const lie_weight_index *idx,const lie_qwen_
     w->layout.payload_bytes=(uint64_t)w->layout.experts*((uint64_t)w->layout.gate_raw.bytes*2+w->layout.down_raw.bytes)+w->layout.router_source_bytes+w->layout.shared_gate_raw.bytes;
     *out=w;return LIE_OK;
 error:lie_qwen_moe_weights_close(&w);return s;
+}
+lie_status lie_qwen_moe_weights_sources(const lie_qwen_moe_weights *w,lie_qwen_moe_sources *out,lie_error *e) {
+    if(!w || !out || w->layout.experts<2)return fail(e,LIE_INVALID,"Invalid MoE source view request");
+    lie_qwen_moe_sources v={.shared_gate=w->shared_gate,.routed_experts=w->layout.experts-1};
+    for(unsigned i=0;i<3;++i) { v.routed[i]=w->matrix[i];v.shared[i]=w->matrix[(w->layout.experts-1)*3+i]; }
+    lie_status s=lie_weight_index_component(w->index,w->router,&v.router,e);if(s!=LIE_OK)return s;
+    *out=v;return LIE_OK;
 }
 lie_status lie_qwen_moe_weights_layout(const lie_qwen_moe_weights *w,lie_qwen_moe_weight_layout *out,lie_error *e) {
     if (!w || !out) return fail(e,LIE_INVALID,"Invalid MoE weight layout request");

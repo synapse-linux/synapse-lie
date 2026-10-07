@@ -20,6 +20,15 @@ typedef struct {lie_affine4_layout raw,packed;} lie_cuda_weight_pack_sizes;
 lie_status lie_cuda_weight_pack_plan(const lie_cuda_weight_pack_args *,lie_cuda_weight_pack_sizes *,lie_error *);
 lie_status lie_cuda_weight_pack_validate(const lie_cuda_weight_pack_args *,lie_cuda_weight_pack_sizes *,lie_error *);
 lie_status lie_cuda_weight_pack_enqueue(const lie_cuda_weight_pack_args *,lie_error *);
+/* Original cscale: BF16 -> F32, optionally add 1.0 in binary32 round-to-nearest.
+ * Finite classification/calibration is separate. No host conversion/readback,
+ * allocation or wait; input/output disjoint and retained through enqueue. */
+typedef struct {
+    uint32_t abi_version,struct_bytes,count,add_one;void *stream;
+    lie_cuda_span input,output;
+} lie_cuda_weight_norm_args;
+lie_status lie_cuda_weight_norm_validate(const lie_cuda_weight_norm_args *,lie_error *);
+lie_status lie_cuda_weight_norm_enqueue(const lie_cuda_weight_norm_args *,lie_error *);
 /* Original stack_q4: cat words first, then scales, then biases, in supplied
  * matrix order; packing is a separate subsequent operation. Parts are HOST
  * descriptors for GPU spans, borrowed only until enqueue returns. */

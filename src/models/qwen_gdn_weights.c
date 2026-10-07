@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_gdn_weights.h"
+#include "lie/qwen_weight_sources.h"
 #include <stdio.h>
 #include <stdlib.h>
 struct lie_qwen_gdn_weights {
@@ -50,6 +51,15 @@ lie_status lie_qwen_gdn_weights_open(const lie_weight_index *idx,const lie_qwen_
     w->layout.norm_offset=w->layout.dt_bias_offset+c->value_heads*4;w->layout.parameter_bytes=w->layout.norm_offset+128*2;
     *out=w;return LIE_OK;
 error:lie_qwen_gdn_weights_close(&w);return s;
+}
+lie_status lie_qwen_gdn_weights_sources(const lie_qwen_gdn_weights *w,lie_qwen_branch_sources *out,lie_error *e) {
+    if(!w || !out)return fail(e,LIE_INVALID,"Invalid GDN source view request");
+    lie_qwen_branch_sources v={0};
+    for(unsigned i=0;i<5;++i)v.matrix[i]=w->matrix[i];
+    for(unsigned i=0;i<4;++i) {
+        lie_status s=lie_weight_index_component(w->index,w->parameter[i],v.parameter+i,e);if(s!=LIE_OK)return s;
+    }
+    *out=v;return LIE_OK;
 }
 lie_status lie_qwen_gdn_weights_layout(const lie_qwen_gdn_weights *w,lie_qwen_gdn_weight_layout *out,lie_error *e) {
     if (!w || !out) return fail(e,LIE_INVALID,"Invalid DeltaNet weight layout request");

@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+The current uncompiled weight-preparation extension uses only the already
+independently retained TensorFold17c73e189f5e6a5304cda7ea37f086f9c49b4788
+and PyTorch9186a08b2c allocator policy capsule. No upstream or model artifact
+is modified or refetched. C17 native stream pools/events/ownership are MIT;
+algorithmic get/fallback/HC/GDN/MTP translations and selected weight kernels
+carry MIT AND Apache-2.0, referencing the frozen TensorFold LICENSE/NOTICE.
+Typed source projection is first-party metadata code. The standalone shared
+allocator does not link Torch/ATen. No new dependency, build or test is invoked;
+whole-model selection/numerical/performance acceptance remains open.
+[Current weight source scope](../docs/CUDA-WEIGHT-READ-AHEAD.md).
+
 The original Torch grammar CUDA mask now materializes16 selected definitions
 plus63 inherited pointwise bodies, with only uniform kernel guards and an
 additive private Byte=0/U8 cast facade. Four official pinned files (LICENSE,

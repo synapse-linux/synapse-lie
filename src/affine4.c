@@ -85,6 +85,21 @@ lie_status lie_affine4_mapped_rows(const lie_affine4 *a,const lie_weight_mapping
     }
     *out=s;return LIE_OK;
 }
+lie_status lie_affine4_components(const lie_affine4 *a,lie_affine4_component out[3],lie_error *e) {
+    if(!a || !out)return fail(e,LIE_INVALID,"Missing affine checkpoint component destination");
+    lie_weight_source planes[3];lie_status s=lie_affine4_sources(a,planes,e);if(s!=LIE_OK)return s;
+    lie_affine4_component result[3];
+    for(unsigned i=0;i<3;++i) {
+        const lie_weight_info *info=lie_weight_at(a->files[i],a->indices[i]);
+        if(!info || info->bytes>SIZE_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Affine complete tensor exceeds address space");
+        lie_weight_source whole;s=lie_weight_source_tensor(a->files[i],a->indices[i],0,(size_t)info->bytes,&whole,e);if(s!=LIE_OK)return s;
+        if(planes[i].offset<whole.offset || planes[i].offset-whole.offset>whole.bytes ||
+           planes[i].bytes>whole.bytes-(planes[i].offset-whole.offset))
+            return fail(e,LIE_INVALID,"Affine selected plane exceeds complete tensor");
+        result[i]=(lie_affine4_component){info->name,whole,planes[i].offset-whole.offset,planes[i].bytes};
+    }
+    memcpy(out,result,sizeof(result));return LIE_OK;
+}
 lie_status lie_affine4_stack_plan(const lie_affine4 *const *a,size_t count,lie_affine4_layout *out,lie_error *e) {
     if (!a || !count || count>64 || !out || !a[0]) return fail(e,LIE_INVALID,"Invalid affine4 stack");
     uint64_t rows=0;uint32_t k=a[0]->columns;
