@@ -1,4 +1,15 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
+
+Original PyTorch9186a08b2c scatter/gather assignment, opaque8 type,128x8 kernel,
+OffsetCalculator/dividers and device lambda are mechanically retained in the
+new gather port. Five independently fetched official files (ScatterGatherKernel,
+IndexKernelUtils, Copy, Loops, TensorIterator header) extend the recorded source
+inventory at the same commit. Original TensorIterator/TensorTopK control and
+same-device native allocator copy guide the C17 composition; BSD3 notices remain
+in both capsules. No Torch/ATen production runtime is added. HOST checks and
+source hashes confer no CUDA math/vendor/model/performance acceptance.
+[Current scope](../docs/CUDA-TOPK-ORDER.md).
 
 Original small/large sort gains shared C17 control with21 mechanically retained
 PyTorch9186a08b2c definitions. Six official files (Sort.cpp/SortStable.cu and

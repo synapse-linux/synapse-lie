@@ -21,6 +21,11 @@
       "sha256": "8587cb2a9efcc0d7b85951cec640208ef6f94f5bd420dca3cf60ef4a75a17f26",
       "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/TensorIterator.cpp"
     },
+    "aten/src/ATen/TensorIterator.h": {
+      "bytes": 39110,
+      "sha256": "072e417f5c01bb3570b05007915484c92fb195d9bd2155e694af8df0d3c872ee",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/TensorIterator.h"
+    },
     "aten/src/ATen/ceil_div.h": {
       "bytes": 497,
       "sha256": "4ed90a9eace5025a5fce794d0480da3541f10fcab5411111564963f95126e50e",
@@ -116,10 +121,25 @@
       "sha256": "70f3204806cdab9411f33c0a60f6bd98ac5197fd713d0940b14822f93e317ba4",
       "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/StridedRandomAccessor.h"
     },
+    "aten/src/ATen/native/cuda/Copy.cu": {
+      "bytes": 18038,
+      "sha256": "93e1ad1e7113a9576b0d16e9d8f0e9e4164f881104142c8cf3f53923c9aa5740",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/Copy.cu"
+    },
+    "aten/src/ATen/native/cuda/IndexKernelUtils.h": {
+      "bytes": 3675,
+      "sha256": "5f9898840544872aeba424ae553b8346d5d3e6466b733ef503312571be21eef7",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/IndexKernelUtils.h"
+    },
     "aten/src/ATen/native/cuda/KernelUtils.cuh": {
       "bytes": 15367,
       "sha256": "57115b1d64500ef17dd742b276f869de8ce57503de458288110165ed596baae6",
       "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/KernelUtils.cuh"
+    },
+    "aten/src/ATen/native/cuda/Loops.cuh": {
+      "bytes": 12084,
+      "sha256": "322d9633e2cedaaf7f23aadfebbcf6cbff748bc936e435cf3eb13df650f7bf1b",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/Loops.cuh"
     },
     "aten/src/ATen/native/cuda/MemoryAccess.cuh": {
       "bytes": 22427,
@@ -155,6 +175,11 @@
       "bytes": 21396,
       "sha256": "6c42e91d14b901b0cb26d31b000f0178c35941a355273c5dd0315760a1ccdc9e",
       "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/ScanUtils.cuh"
+    },
+    "aten/src/ATen/native/cuda/ScatterGatherKernel.cu": {
+      "bytes": 24167,
+      "sha256": "67ceda733a69b76729ed92f0670419362b3e6bb61f07244e0f55d875def607d6",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/ScatterGatherKernel.cu"
     },
     "aten/src/ATen/native/cuda/Sort.cpp": {
       "bytes": 4549,

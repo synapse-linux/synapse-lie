@@ -73,9 +73,11 @@ definition hashes, C17/test sources and prior numerical bodies. The staged
 whitespace exit2 is retained; corrected source regeneration/check exits0.
 No HOST suite is repeated. [Correction receipt](benchmarks/2026-10-07/sort-format/verification.json).
 
-Main integration must preserve unsorted top-k -> sort values/column permutation
--> gather existing top-k IDs -> separate ID/value copies. Existing sorted top-k
-entries still accept129..4096 only and retain their layouts/behavior. Main BF16
+An additive shared ordered entry now preserves unsorted top-k -> sort values/
+column permutation -> gather existing top-k IDs -> separate ID/value copies.
+It is not yet selected by the main producer. [Current scope](CUDA-TOPK-ORDER.md).
+Existing sorted top-k entries still accept129..4096 only and retain their
+layouts/behavior. Main BF16
 singleton/cat/conversion, mass/shares/readbacks and fallback/request selection
 remain. Owner sequencing defers GPU/evaluation until functional implementation
 is complete. Then coherent SDK/provider/consumer compilation and original/native

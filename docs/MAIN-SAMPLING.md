@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original main sampling control and nucleus HOST rule
 
+Original ordered top-k now composes selection/sort/existing-ID gather and
+separate ID/value copies in C17, with an independent reusable I64 gather for
+the later mass producer. This closes that standalone source dependency; main
+producer selection, mass/shares/cast/cat/readback and GPU arithmetic acceptance
+remain open. [Current ordered component scope](CUDA-TOPK-ORDER.md).
+
 Typed/F32 reductions, F32/F64 top-k/sort and draft packet source now compile
 on ARM64/SM121. Main GPU producer selection and numerical sampling acceptance
 remain open. [Current component SDK scope](CUDA-SAMPLING-SDK.md).
@@ -69,9 +75,10 @@ still needs BF16 greedy argmax, BF16 concat/F32 selection or full-row readback
 integration, and nucleus BF16->F32->F64 scaling, F64 maxima/exp/floor, I64 mass
 sums, original padded shares/readback and whole-shard retry. Original F64
 top-k/medium sorted1024 source exists; small and whole-shard large sorts now
-have standalone original source/C17 control. Main selection still needs the
-original large-sort column permutation -> existing-ID gather -> separate ID/
-value copies; CUDA arithmetic remains open. [Sort scope](CUDA-SORT.md).
+have standalone original source/C17 control. An additive ordered entry now
+provides the original large-sort column permutation -> existing-ID gather ->
+separate ID/value copies; main selection and CUDA arithmetic remain open.
+[Ordered scope](CUDA-TOPK-ORDER.md).
 The existing F32 draft packet producer does not implement that nucleus branch.
 Main request sampling reconfiguration, grammar/probabilities/emission/done,
 collective verification selection and original warm/cut/prefix/pressure remain

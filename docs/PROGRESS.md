@@ -1,6 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original ordered top-k and last-axis I64 gather — 2026-10-07
+
+Shared cuda_topk_order.h ABI1 composes original unsorted F32/F64 selection,
+small/medium or backup sort, original existing-ID gather and separate ID/value
+copies. Whole vocabulary still executes original top-k first. Independent
+cuda_gather.h ABI1 preserves original TensorIterator operand/byte-stride order,
+singleton coalescing, ineligible vectorized path and128x8 launch. Numerical
+source retains10 original definitions with one uniform guard; no new production
+Torch dependency, hot allocation/query/readback/event/worker/wait or accepted
+State publication. All sampling loans remain private through retirement.
+
+Cross-component metadata/SDK refusal precedes any submission. Used extents
+are checked across selection/sort/gather; intentional producer bindings remain.
+Four focused Debug and four ASan/UBSan/LeakSanitizer CTests pass outside ptrace.
+Initial Debug8 and actual failing binaries remain; corrected fixtures compare
+descriptor fields instead of unspecified struct padding. Independent unchanged
+original metadata/control compiles over inert endpoints and matches408 gather
+layouts,263 top-k orders and1224 original byte-offset probes. Regeneration0;
+all55 earlier numerical files unchanged. Five original source files are added
+at the recorded pin; partial extra-fetch1 is retained and both existing source
+records verify. No remote job/build/lease/GPU/model/performance action occurs.
+
+Main producer mass/shares/cast/cat/readback and request/output selection remain,
+followed by warm/cut/prefix/pressure branches and current-source SDK/GPU/State/
+logit/stochastic/performance acceptance. New CUDA is uncompiled; bench stays AR.
+[Contract and receipt](CUDA-TOPK-ORDER.md).
+
 ## Original small and whole-shard backup sort under C17 control — 2026-10-07
 
 After8df9bfab, the generator omits a space before original newline arguments.

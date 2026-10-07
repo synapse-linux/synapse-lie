@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Local original gather/top-k ordering source checkpoint — 2026-10-07
+
+feature/dgx-spark adds original I64 gather and ordered F32/F64 top-k composition
+in the shared C17 core. Four focused Debug/sanitizer controls,408 original
+metadata layouts and263 original source-level orders pass over inert HOST
+endpoints. No remote .158/.161/.157/TB job, build, client, container, lease,
+waiter, reservation, model hash/conversion, GPU run, tuning or reference restart
+is created. Prior remote closures remain historical evidence, not fresh
+admission. New CUDA/main producer and whole algorithm/performance acceptance
+remain open; all functional implementation still precedes new GPU/evaluation
+campaigns. [Source/receipt](CUDA-TOPK-ORDER.md).
+
 ## Original small/large sort local implementation — 2026-10-07
 
 All work is local in feature/dgx-spark: six small official upstream files at

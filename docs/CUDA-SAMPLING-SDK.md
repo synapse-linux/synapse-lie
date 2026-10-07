@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original sampling components: recorded Spark SDK scope
 
+Later standalone small/backup sort and ordered top-k/gather libraries are
+outside the R5 compiled capsule below. Their source/HOST controls pass; new
+CUDA and coherent future provider/consumer compilation remain deferred until
+functional integration completes. [Current addition](CUDA-TOPK-ORDER.md).
+
 The recorded .158 ARM64/SM121 R5 build compiles original typed/F32
 reductions, F32/F64 top-k with medium sorted results, and draft packet production.
 Four CUDA and21 C17 objects produce14 component archives. This is compilation

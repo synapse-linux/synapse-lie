@@ -1,9 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Original ordered top-k now composes unsorted selection, small/backup sort,
+existing-ID gather and separate ID/value copies in shared C17 source. Four
+Debug/sanitizer controls,408 original gather layouts and263 original top-k
+orders pass. The main producer has not yet selected it; mass/shares/cast/cat/
+readback, request/warm/cut/prefix/pressure and integrated SDK/GPU/performance
+gates remain open. [Current scope](CUDA-TOPK-ORDER.md).
+
 Original small/large backup sort now has standalone C17 control and preserved
 source. Two Debug/sanitizer controls and1470 independent original metadata cases
-pass;21 definitions are retained. Main sort/gather/copy/producer selection and
+pass;21 definitions are retained. The additive ordered composition above now
+provides sort/gather/copy source; main producer selection and
 new CUDA compilation/arithmetic remain open. Whole-engine/GPU/performance gates
 stay open. [Current scope](CUDA-SORT.md).
 

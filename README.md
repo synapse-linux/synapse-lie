@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Original sorted top-k now has shared C17 selection/sort/existing-ID gather and
+separate ID/value copies for admitted F32/F64 widths, including full vocabulary.
+Four Debug/sanitizer controls pass;408 original gather layouts and263 original
+orders match. New CUDA arithmetic and main producer/request selection remain
+open. [Exact scope](docs/CUDA-TOPK-ORDER.md).
+
 Original small/large sort now has shared C17 control and preserved source:
 bitonic, warp merge, block radix and three original backup branches. Two Debug/
 sanitizer controls and1470 original HOST geometry cases pass. New CUDA/main
