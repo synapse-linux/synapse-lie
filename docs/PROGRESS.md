@@ -1,6 +1,36 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Serial prompt/initial MTP and shared bench requests — source WIP, 2026-10-07
+
+Connects per-prompt sample/capture/advance/start/first-take/initial-draft order
+to the shared C17 core. First emission precedes initial drafting; the next
+prompt samples only after that chain retires. Initial MTP selects serial
+attention without collective tables. Absorbing one-token endings save their
+last residual despite zero shifted rows. Positive confidence selects the prior
+initial packet owner. Confidence0 now has a separate original mapped-sample
+owner: BF16 argmax/device mapping/physical IDs, or F32 unsorted topk/values
+retirement/device mapping/physical IDs/HOST choose_rows. Map IDs are the
+resident original I64 weights map. Owners borrow the same completion/queue.
+
+The actual device collective bench adopts shared Stream/request control for
+AR and optional MTP, including original pending+draft windows and speculative
+verification. `--mode ar|mtp` defaults AR; MTP requires collective/device.
+`--mtp-confidence` defaults the original0.7 and admits0..1. Core Stream output
+preserves EOS; HOST comparison retains its older separately labelled path.
+Client callbacks/Streams remain owned through checked failure retirement.
+
+Official IndexKernel.cu is retained byte-for-byte at the existing PyTorch pin;
+the selected vector-index CUDA translation keeps128x4/opaque8/negative indexing
+and an always-active device assertion, with an additive uniform guard.
+No existing numerical source is changed. The sole new executed command fetches
+this19,557-byte source (exit0); no build/test/SDK/GPU/model/performance run is
+claimed. Per owner instruction, remaining functional source precedes grouped
+checks. New source is unqualified, not evidence of full1:1/performance parity.
+Providers/configuration/statistics, constructor warm/cut/reset, remembered
+prefix/restore, waiting-State pressure and integrated acceptance remain.
+[Detailed current boundary](CUDA-PROMPT-JOIN.md).
+
 ## Original initial-draft candidate sampling — 2026-10-07
 
 Added the shared world1 Engine.sample_draft producer and HOST consumer. LSE

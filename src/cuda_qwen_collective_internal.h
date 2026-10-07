@@ -11,6 +11,7 @@
 #include "lie/cuda_moe_mixed.h"
 #include "lie/cuda_window_shift.h"
 #include "lie/cuda_memory_live.h"
+#include "lie/cuda_mapped_sample.h"
 #include "cuda_qwen_slots_internal.h"
 #include <pthread.h>
 #define LIE_QCOL_SLOTS 16u
@@ -27,7 +28,7 @@ typedef struct {
     lie_cuda_span flags[LIE_QCOL_FLAGS];
     lie_qwen_ple_pipeline_ticket io;
     uint32_t io_active,staged;
-    uint32_t mtp;
+    uint32_t mtp,serial;
 } lie_qcol_batch;
 typedef struct {
     uint32_t slot,rows;
@@ -60,7 +61,7 @@ struct lie_cuda_qwen_collective {
     uint64_t *sampling_positions;
     int32_t *sampling_tokens;
     lie_cuda_qwen_collective_sample *samples;
-    uint32_t sampling_role,sampling_prompt,sample_count,sample_valid,sample_joined;
+    uint32_t sampling_role,sampling_prompt,sample_count,sample_valid,sample_joined,sample_serial;
     uint64_t sample_round;
     lie_cuda_span controls,pinned,temporary[6];
     uint32_t positions[LIE_QCOL_SLOTS],capacities[LIE_QCOL_SLOTS],pending_kept[LIE_QCOL_SLOTS];
@@ -68,9 +69,13 @@ struct lie_cuda_qwen_collective {
     uint32_t mtp_drafted[LIE_QCOL_SLOTS],draft_positions[LIE_QCOL_SLOTS];
     lie_draft_chain *draft_chain;
     lie_cuda_draft_packet *draft_packet;
+    lie_cuda_draft_packet *initial_packet;
+    lie_cuda_mapped_sample *initial_sample;
+    lie_draft_sampling draft_sampling[LIE_QCOL_SLOTS];
     uint32_t *draft_map,draft_packet_pending;
     int32_t *draft_keep;
-    uint32_t draft_active,draft_valid;
+    uint32_t draft_active,draft_valid,draft_initial,initial_mask,initial_sample_pending;
+    double initial_confidence;
     uint64_t draft_round;
     int32_t *verify_parents,*verify_tokens;
     uint32_t *verify_path;
@@ -79,8 +84,10 @@ struct lie_cuda_qwen_collective {
     uint32_t verify_pending,verify_valid,verify_count;
     lie_cuda_qwen_collective_verified verified[LIE_QCOL_SLOTS];
     lie_cuda_qwen_request requests[LIE_QCOL_SLOTS];
+    lie_qwen_mask prompt_masks[LIE_QCOL_SLOTS];
+    lie_cuda_span prompt_logits[LIE_QCOL_SLOTS];
     lie_cuda_qwen_request_status request_status;
-    uint32_t request_retained,request_callback;
+    uint32_t request_retained,request_callback,request_prompt,request_index;
     double request_confidence;
     uint64_t *ngram_ids;
     lie_qcol_batch batch[2];
@@ -89,7 +96,7 @@ struct lie_cuda_qwen_collective {
     int32_t *absorb_tokens,*prompt_tokens;
     uint32_t absorb_source[LIE_QCOL_SLOTS],absorb_next[LIE_QCOL_SLOTS];
     lie_cuda_span prompt_lasts[LIE_QCOL_SLOTS];
-    uint32_t finished,absorb_saved,absorb_staged,absorb_complete,prompt_committed;
+    uint32_t finished,absorb_enabled,absorb_saved,absorb_staged,absorb_complete,prompt_committed;
     uint32_t layer,linear,embedded,head_rows[2],commit_queued;
     uint64_t rounds,mixed_layers,moe_launches;
     lie_pending_rows_ticket ticket;
@@ -137,6 +144,7 @@ lie_status lie_qcol_absorb_begin(lie_cuda_qwen_collective *,const lie_cuda_qwen_
 lie_status lie_qcol_absorb_finish(lie_cuda_qwen_collective *,uint32_t *,lie_error *);
 lie_status lie_qcol_draft_step(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_sample_step(lie_cuda_qwen_collective *,lie_error *);
+lie_status lie_qcol_prompt_sample(lie_cuda_qwen_collective *,lie_cuda_span,lie_error *);
 lie_status lie_qcol_verify_plan(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_verification *,uint32_t,lie_error *);
 lie_status lie_qcol_requests_release(lie_cuda_qwen_collective *,lie_error *);
 static inline int lie_qcol_request_active(const lie_cuda_qwen_collective *p) {

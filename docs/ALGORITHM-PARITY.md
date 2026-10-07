@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Current unqualified source now selects initial serial MTP in shared prompt
+request control and both positive-confidence/confidence0 mapped producers.
+The device collective bench adopts shared Stream/request completion for AR/MTP.
+Functional work is proceeding before grouped checks, per the owner's current
+instruction; earlier component passes do not qualify these new links. Warm/
+cut/reset, providers/configuration/statistics, remembered-prefix restore and
+waiting-State pressure still precede integrated GPU/performance acceptance.
+[Current source boundary](CUDA-PROMPT-JOIN.md).
+
 Original initial world1 Engine.sample_draft now has a distinct shared C17
 producer/consumer. LSE precedes greedy max or unsorted top-k; top_k0 selects
 full vocabulary, with original3/2*k+1 serial packets. Eight unchanged original

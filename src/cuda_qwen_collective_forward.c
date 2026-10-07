@@ -212,11 +212,33 @@ static lie_status attention_prompt(lie_cuda_qwen_collective *p,lie_qcol_batch *b
     }
     return LIE_OK;
 }
+/* Engine.mtp_forward has no attn_step. Preserve its serial prep/pool/score/
+ * select/attention launches even when the multi path has only one member.
+ * Cache capacity is physical; scratch strides retain the original shared
+ * buffer capacity. No multi tables or prefill tile-position copies belong to
+ * this path. Accepted MTP metadata is still published by checked completion. */
+static lie_status attention_serial(lie_cuda_qwen_collective *p,lie_qcol_batch *b,lie_cuda_attn_block_args *a,lie_error *e) {
+    if(!b->mtp || b->count!=1 || b->segments[0].at || b->segments[0].rows!=b->rows)return LIE_INVALID;
+    uint32_t slot=b->segments[0].slot,cap=p->capacities[slot],first=lie_qcol_mtp_first(p,b,slot),end=first+b->rows;
+    a->prep.capacity=cap;a->prep.context=end;
+    a->index.context=a->selection.context=a->attention.context=end;
+    TRY(lie_cuda_attn_prep_guard_enqueue(&a->prep,guard(b),e));
+    if(p->options.capacity>2048) {
+        lie_cuda_qsa_score_args pool=a->index;
+        pool.queries=pool.scores=pool.row_status=(lie_cuda_span){0};
+        TRY(lie_cuda_qsa_pool_storage_guarded_enqueue(&pool,cap,a->prep.status,e));
+        TRY(lie_cuda_qsa_rows_storage_guarded_enqueue(&a->index,cap,a->prep.status,e));
+        TRY(lie_cuda_qsa_select_guarded_enqueue(&a->selection,a->index.pool_status,a->index.row_status,e));
+    } else TRY(lie_cuda_attn_prefill_dense_reset_enqueue(a,e));
+    TRY(lie_cuda_attention_storage_enqueue(&a->attention,cap,e));
+    return sticky(p,b,a->attention.status,1,e);
+}
 static lie_status attention(lie_cuda_qwen_collective *p,lie_qcol_batch *b,const lie_cuda_qwen_layer_weights *w,lie_error *e) {
     lie_cuda_attn_block_args a;TRY(attention_args(p,b,w,&a,e));
     lie_cuda_qmm_args proj=mm(p,b,13952,p->c->hidden,&w->branch.input,tensor(b,LIE_QWB_MIXED),tensor(b,LIE_QWB_XS_MIXED),a.prep.projected);
     TRY(lie_cuda_qmm_guarded_enqueue_summed(&proj,guard(b),e));
     if(b->b.layout->options.prefill)TRY(attention_prompt(p,b,&a,e));
+    else if(b->serial)TRY(attention_serial(p,b,&a,e));
     else {
         lie_cuda_attn_multi_args m={.abi_version=1,.struct_bytes=sizeof(m),.layer=b->mtp?0:p->view.layout->state.attention_index[p->layer],.tables=b->mtp?p->mtp_tables:p->attn_tables,
             .device_ints=b->mtp?p->mtp_ints:p->attn_ints,.device_pointers=b->mtp?p->mtp_ptrs:p->attn_ptrs,
@@ -340,7 +362,9 @@ static lie_status mtp_compute(lie_cuda_qwen_collective *p,lie_qcol_batch *b,uint
            lie_qcol_mtp_first(p,b,s.slot)>p->capacities[s.slot] || s.rows>p->capacities[s.slot]-lie_qcol_mtp_first(p,b,s.slot))return LIE_INVALID;
         rows+=s.rows;seen|=1u<<s.slot;
     }
-    if(rows!=b->rows || (!b->b.layout->options.prefill && (!p->mtp_ints.data || !p->mtp_ptrs.data || !p->mtp_caps.data)))return LIE_INVALID;
+    if(rows!=b->rows || b->serial>1 || (b->serial && (b->b.layout->options.prefill || b->count!=1 ||
+       p->mtp_ints.data || p->mtp_ptrs.data || p->mtp_caps.data)) ||
+       (!b->b.layout->options.prefill && !b->serial && (!p->mtp_ints.data || !p->mtp_ptrs.data || !p->mtp_caps.data)))return LIE_INVALID;
     const lie_cuda_qwen_global_weights *g=lie_cuda_qwen_weights_global(p->weights);
     const lie_cuda_qwen_mtp_weights *m=lie_cuda_qwen_weights_mtp(p->weights);
     const lie_cuda_qwen_draft_weights *d=lie_cuda_qwen_weights_draft(p->weights);

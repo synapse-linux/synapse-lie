@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Serial prompt/initial MTP source WIP — 2026-10-07
+
+feature/dgx-spark proceeds with functional C17 request/initial-MTP/mapped
+sampling and actual collective bench links before grouped checks, per owner
+instruction. One small official-source acquisition at the already recorded
+PyTorch pin exits0; no build, SDK, model or GPU campaign occurs in this
+checkpoint. No own .157/.158/.161/TB remote job/client/build/handle/lease/window/
+waiter/reservation is created. Root's new prefill_chunk work and its cancelled
+qualification proposal remain peer-owned; no window is assumed or reserved.
+Fresh global admission/ownership/lease still precede eventual own GPU work.
+[Current unqualified source](CUDA-PROMPT-JOIN.md).
+
 ## Local original initial packet producer — 2026-10-07
 
 feature/dgx-spark converts the distinct world1 Engine.sample_draft candidate

@@ -45,7 +45,7 @@ lie_status lie_cuda_qwen_collective_sample_begin(lie_cuda_qwen_collective *p,lie
         }
     }
     if((uint32_t)starts[b->count]!=p->head_rows[0])return fail(e,"Main sampling head rows differ from original decode windows");
-    p->sample_count=p->head_rows[0];p->sample_round=p->rounds;p->sample_joined=p->sampling_role=p->sampling_prompt=0;
+    p->sample_count=p->head_rows[0];p->sample_round=p->rounds;p->sample_joined=p->sampling_role=p->sampling_prompt=p->sample_serial=0;
     if(!b->count){p->sample_valid=1;p->phase=LIE_QCOL_SAMPLED;return LIE_OK;}
     lie_cuda_sampling_streams_args a={.abi_version=1,.struct_bytes=sizeof(a),.streams=b->count,.source_rows=p->head_rows[0],
         .logits=lie_qcol_slice(b->b.tensors[LIE_QWB_LOGITS],0,(uint64_t)p->head_rows[0]*p->c->vocab*2),.guard=guard(p),
@@ -54,7 +54,7 @@ lie_status lie_cuda_qwen_collective_sample_begin(lie_cuda_qwen_collective *p,lie
     if(r!=LIE_OK){lie_cuda_sampling_streams_status state;if(lie_cuda_sampling_streams_snapshot(p->sampler,&state,NULL)==LIE_OK && state.phase==LIE_SAMPLE_STREAMS_FAILED)p->phase=LIE_QCOL_FAILED;return r;}
     p->phase=LIE_QCOL_SAMPLING;return LIE_OK;
 }
-static lie_status prompt_next(lie_cuda_qwen_collective *p,lie_error *e) {
+static lie_status prompt_next(lie_cuda_qwen_collective *p,lie_cuda_span masked,lie_error *e) {
     uint32_t row=p->sampling_prompt;
     if(row==p->head_rows[1]){p->sample_joined=p->sample_valid=1;p->phase=LIE_QCOL_IDLE;return LIE_OK;}
     lie_qcol_batch *b=p->batch+1;uint32_t ending=0,slot=UINT32_MAX;
@@ -64,7 +64,7 @@ static lie_status prompt_next(lie_cuda_qwen_collective *p,lie_error *e) {
     p->sampling_positions[at]=position;p->samples[at]=(lie_cuda_qwen_collective_sample){slot,1,row,-1,position};
     const int32_t starts[]={0,1};
     lie_cuda_sampling_streams_args a={.abi_version=1,.struct_bytes=sizeof(a),.streams=1,.source_rows=1,.single=1,
-        .logits=lie_qcol_slice(b->b.tensors[LIE_QWB_LOGITS],(uint64_t)row*p->c->vocab*2,(uint64_t)p->c->vocab*2),.guard=guard(p),
+        .logits=masked.data?masked:lie_qcol_slice(b->b.tensors[LIE_QWB_LOGITS],(uint64_t)row*p->c->vocab*2,(uint64_t)p->c->vocab*2),.guard=guard(p),
         .starts=starts,.slots=&slot,.positions=p->sampling_positions+at};
     TRY(lie_cuda_sampling_streams_begin(p->sampler,&a,&p->sampling_ticket,e));p->phase=LIE_QCOL_SAMPLING;return LIE_OK;
 }
@@ -72,8 +72,19 @@ lie_status lie_cuda_qwen_collective_sample_join_begin(lie_cuda_qwen_collective *
     TRY(lie_qcol_owner(p,0,e));
     if(p->phase!=LIE_QCOL_IDLE || !p->sampler || !p->sample_valid || p->sample_joined || p->sample_round==UINT64_MAX || p->rounds!=p->sample_round+1)
         return fail(e,"Prompt joining requires checked original main commit");
-    p->sampling_role=1;p->sampling_prompt=0;p->sample_valid=0;
-    lie_status r=prompt_next(p,e);if(r!=LIE_OK)p->phase=LIE_QCOL_FAILED;return r;
+    p->sampling_role=1;p->sampling_prompt=p->sample_serial=0;p->sample_valid=0;
+    lie_status r=prompt_next(p,(lie_cuda_span){0},e);if(r!=LIE_OK)p->phase=LIE_QCOL_FAILED;return r;
+}
+/* _joined consumes each completed prompt sample before drafting and before
+ * launching the next prompt's sample. A masked row belongs to the same queue
+ * and is retained by its core provider through capture and sampling retirement. */
+lie_status lie_qcol_prompt_sample(lie_cuda_qwen_collective *p,lie_cuda_span logits,lie_error *e) {
+    if(p->phase!=LIE_QCOL_IDLE || !p->sampler || !p->sample_valid || p->sample_joined ||
+       p->sample_round==UINT64_MAX || p->rounds!=p->sample_round+1 ||
+       (p->sampling_role && !p->sample_serial))return fail(e,"Serial prompt sampling requires checked main commit");
+    if(!p->sampling_role){p->sampling_role=p->sample_serial=1;p->sampling_prompt=0;}
+    if(p->sampling_prompt>=p->head_rows[1])return fail(e,"No serial prompt ending remains");
+    p->sample_valid=0;lie_status r=prompt_next(p,logits,e);if(r!=LIE_OK)p->phase=LIE_QCOL_FAILED;return r;
 }
 lie_status lie_qcol_sample_step(lie_cuda_qwen_collective *p,lie_error *e) {
     uint32_t ready=0;TRY(lie_cuda_sampling_streams_observe(p->sampler,p->sampling_ticket,&ready,e));if(!ready)return LIE_OK;
@@ -81,7 +92,9 @@ lie_status lie_qcol_sample_step(lie_cuda_qwen_collective *p,lie_error *e) {
     TRY(lie_cuda_sampling_streams_take(p->sampler,p->sampling_ticket,p->sampling_tokens+at,rows,e));
     for(uint32_t row=0;row<rows;++row)p->samples[at+row].token=p->sampling_tokens[at+row];
     if(!p->sampling_role){p->sample_valid=1;p->phase=LIE_QCOL_SAMPLED;return LIE_OK;}
-    ++p->sampling_prompt;++p->sample_count;return prompt_next(p,e);
+    ++p->sampling_prompt;++p->sample_count;
+    if(p->sample_serial){p->sample_valid=1;p->sample_joined=p->sampling_prompt==p->head_rows[1];p->phase=LIE_QCOL_IDLE;return LIE_OK;}
+    return prompt_next(p,(lie_cuda_span){0},e);
 }
 lie_status lie_cuda_qwen_collective_sample_get(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_sample **out,uint32_t *count,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));

@@ -92,7 +92,7 @@ lie_status lie_qcol_absorb_begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen
     p->absorb.count=n;return LIE_OK;
 }
 lie_status lie_qcol_absorb_finish(lie_cuda_qwen_collective *p,uint32_t *ready,lie_error *e) {
-    *ready=0;if(!p->absorb.count || p->absorb_complete) {*ready=1;return LIE_OK;}
+    *ready=0;if(!p->absorb_enabled || p->absorb_complete) {*ready=1;return LIE_OK;}
     lie_qcol_batch *main=p->batch+1,*b=&p->absorb;uint64_t wide=(uint64_t)p->c->hidden*p->c->hc_streams*2;
     if(!p->absorb_saved) {
         /* Original clones all selected prompts' last residuals before MTP
@@ -104,6 +104,9 @@ lie_status lie_qcol_absorb_finish(lie_cuda_qwen_collective *p,uint32_t *ready,li
         }
         p->absorb_saved=1;
     }
+    /* A one-token ending has no shifted rows, but _joined still requires
+     * its saved last residual for the first-token MTP absorption. */
+    if(!b->count) {p->absorb_complete=1;*ready=1;return LIE_OK;}
     if(!p->absorb_staged) {
         lie_qcol_mtp_window windows[LIE_QCOL_SLOTS];
         for(uint32_t i=0;i<b->count;++i) {lie_qcol_segment s=b->segments[i];

@@ -8,6 +8,9 @@ extern "C" {
 #endif
 typedef lie_status (*lie_qwen_capture)(void *,lie_cuda_span,const int32_t *,const uint64_t *,uint32_t,lie_error *);
 typedef lie_status (*lie_qwen_advance)(void *,const int32_t *,uint32_t,lie_error *);
+/* Same-queue grammar mask before sampling. Output is a borrowed DEVICE row;
+ * the provider keeps it immutable through checked sampling and capture. */
+typedef lie_status (*lie_qwen_mask)(void *,lie_cuda_span,uint64_t,lie_cuda_span *,lie_error *);
 typedef struct {
     uint32_t slot;
     lie_stream *stream;
@@ -17,7 +20,9 @@ typedef struct {
     uint32_t copy_count;
     const int32_t *copy_tokens;
 } lie_cuda_qwen_request;
-typedef enum {LIE_QREQUEST_IDLE,LIE_QREQUEST_COMMIT,LIE_QREQUEST_DRAFT,LIE_QREQUEST_EMIT,LIE_QREQUEST_DONE,LIE_QREQUEST_FAILED} lie_cuda_qwen_request_phase;
+typedef enum {LIE_QREQUEST_IDLE,LIE_QREQUEST_COMMIT,LIE_QREQUEST_DRAFT,LIE_QREQUEST_EMIT,LIE_QREQUEST_DONE,LIE_QREQUEST_FAILED,
+    LIE_QREQUEST_PROMPT_SAMPLE,LIE_QREQUEST_PROMPT_CAPTURE,LIE_QREQUEST_PROMPT_DRAFT} lie_cuda_qwen_request_phase;
+typedef struct {lie_cuda_qwen_request request;lie_qwen_mask mask;} lie_cuda_qwen_prompt_request;
 typedef struct {lie_cuda_qwen_request_phase phase;uint32_t streams,done_mask,error_mask,draft_streams;uint64_t round;} lie_cuda_qwen_request_status;
 /* SAMPLED decode cohort only. Validate/copy bindings in original segment
  * order, retain each stream, plan original acceptance, capture chosen logits
@@ -26,6 +31,14 @@ typedef struct {lie_cuda_qwen_request_phase phase;uint32_t streams,done_mask,err
  * No new allocation/query/completion/queue/worker. Capture is an optional
  * same-queue C provider; no HOST wait or client token emission in begin. */
 lie_status lie_cuda_qwen_requests_begin(lie_cuda_qwen_collective *,const lie_cuda_qwen_request *,uint32_t,double confidence,lie_error *);
+/* Checked committed IDLE, before bulk sample_join_begin. Ending order must
+ * match selected prompt segments. Unstarted streams are retained, then each
+ * first row is masked/sampled/captured/advanced, started and emitted BEFORE
+ * its initial serial MTP chain. The next prompt is sampled only after that
+ * chain retires. Drafting needs initial_draft_prepare, which admits distinct
+ * positive-confidence and confidence0 mapped producers. AR requests need none.
+ * Caller step supplies monotonic time; no HTTP policy, worker or new event. */
+lie_status lie_cuda_qwen_prompts_begin(lie_cuda_qwen_collective *,const lie_cuda_qwen_prompt_request *,uint32_t,double confidence,lie_error *);
 /* Nonblocking existing commit/draft completion. On checked commit: append
  * original committed input prefix, count verified window, advance grammar;
  * draft ALL eligible streams before Stream.take emits ANY new tokens. Actual

@@ -28,6 +28,7 @@
 #include "lie/cuda_mtp_input.h"
 #include "lie/qwen_mtp_weights.h"
 #include "cuda_draft_packet_internal.h"
+#include "cuda_index_internal.h"
 #include "cuda_sampling_streams_internal.h"
 #include <math.h>
 static unsigned main_heap_calls;
@@ -45,6 +46,9 @@ static lie_cuda_qwen_collective *draft_owner;
 static lie_cuda_qwen_collective *verify_owner;
 static lie_cuda_sampling_streams *main_sampling;
 static int main_sample_read(void *,const void *,size_t);
+lie_status lie_cuda_index_i64_launch(const lie_cuda_index_args *a,const lie_cuda_index_sizes *z,lie_error *e) {
+    (void)e;assert(z->block_threads==128 && z->thread_work==4 && a->elements==z->elements);++queued;return LIE_OK;
+}
 static uint32_t verify_device_count,verify_device_start,verify_positions[16],verify_shifts[16];
 static unsigned draft_source_kind[16],draft_source_row[16],draft_source_count;
 static unsigned fail_completion_arm,fail_completion_observe,draft_status_fault;

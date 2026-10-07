@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Benchmark client policy only. All model/state/collective work lives in the
  * reusable C17 core. No numerical kernels or engine implementation here. */
-static int run_collective_trial(const struct bench_options *o,const struct bench_plan *plan,
+static int run_collective_host_trial(const struct bench_options *o,const struct bench_plan *plan,
     lie_cuda_qwen_weights *weights,lie_io *io,lie_qwen_ple_pipeline *pipeline,lie_wake *notice,
     const int32_t *ids,uint32_t n,FILE *out,uint64_t load_ns,lie_cuda_memory *memory,const lie_memory_live_options *live_options,lie_cuda_qwen_collective **owner) {
     const lie_qwen_mlx_config *c=lie_qwen_model_weights_config(lie_cuda_qwen_weights_catalogue(weights));

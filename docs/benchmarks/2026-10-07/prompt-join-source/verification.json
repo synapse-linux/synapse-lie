@@ -1,0 +1,145 @@
+{
+  "archive": "evidence/initial-chain-dev-r1/source-checkpoint-r1",
+  "branch": "feature/dgx-spark",
+  "commands": {
+    "official_index_source_fetch_exit": 0,
+    "source_diff_whitespace_exit": 0
+  },
+  "created_utc": "2026-10-07T05:01:47.406563+00:00",
+  "files": {
+    "CMakeLists.txt": {
+      "bytes": 113922,
+      "sha256": "d4149368796e7463a1130c42687815f3b3c5c4bf46777adce5dad65c753ecbf8"
+    },
+    "README.md": {
+      "bytes": 91832,
+      "sha256": "568a4ae5d5bce5394b6ebe08ca42fc6ebe42f2edbace45fbc15fd1eb071e4cf6"
+    },
+    "docs/ABI.md": {
+      "bytes": 97957,
+      "sha256": "0cd85832d5dd63d7c0bbc14acd16c84d3fcf316bdb33bb94f070b3c0282602b9"
+    },
+    "docs/ALGORITHM-PARITY.md": {
+      "bytes": 65158,
+      "sha256": "cc01e72ecda2286e73d8cf996aa3203f9e109603352b5182747cc40b1d1c7eb0"
+    },
+    "docs/COORDINATION.md": {
+      "bytes": 197889,
+      "sha256": "f393b3af5ae8ac65189365876ddefe54f5591455b6fefcb1b68d3f05eb6f3723"
+    },
+    "docs/CUDA-PROMPT-JOIN.md": {
+      "bytes": 5909,
+      "sha256": "f6ecae53787735956de9c0ad0cbb5ec74065fcb458d5b1173ad92f205177afda"
+    },
+    "docs/PROGRESS.md": {
+      "bytes": 384648,
+      "sha256": "391a9407603971ccc4150974114f6a69b2e565ca9c24c681280194083401416b"
+    },
+    "include/lie/cuda_index.h": {
+      "bytes": 1072,
+      "sha256": "577363b207273acc12b2a79c9f1918a255ec3a7620239ff4893173cb86152a19"
+    },
+    "include/lie/cuda_mapped_sample.h": {
+      "bytes": 1823,
+      "sha256": "244cc9d83584ce1823757dc60f47a0d197453fa43e69a70c4cac2c95e6bc747a"
+    },
+    "include/lie/cuda_qwen_collective.h": {
+      "bytes": 19920,
+      "sha256": "47de3aef8c89979a295ae3840fc9cf2e4c9002232fc820e62439fb8326ba7975"
+    },
+    "include/lie/cuda_qwen_requests.h": {
+      "bytes": 3369,
+      "sha256": "8c3dc01793cd380a411ae3dc9a1ad2c1b4a65916180bb338cfa8618811d99592"
+    },
+    "kernels/cuda/index.cu": {
+      "bytes": 2123,
+      "sha256": "a75718e9dc0494cbb95f9e8459c36b1bde155daf25bc7bc986f74c6870919366"
+    },
+    "src/cuda_index.c": {
+      "bytes": 288,
+      "sha256": "fa1302bae1dc7d80f1a6e84b211f7f4ae0d8f8da80939bcbc42ed678ccadcbcd"
+    },
+    "src/cuda_index_contract.c": {
+      "bytes": 1765,
+      "sha256": "00ae650c10dd99a77ad781c0b5e39fecb98858fc5db693caa23c4c36b439e651"
+    },
+    "src/cuda_index_internal.h": {
+      "bytes": 313,
+      "sha256": "23b9dee10e8c38e1fce86348cc7d88b51aef60fcef763489cfe835c334548adc"
+    },
+    "src/cuda_mapped_sample.c": {
+      "bytes": 16811,
+      "sha256": "81bfe36195eb38105cd0c59da54bc2399bb232635ae5f4760ce6535444f5d811"
+    },
+    "src/cuda_qwen_collective.c": {
+      "bytes": 41098,
+      "sha256": "a0393709d3506e091b48eb84ca957533dc4cb4718a461e340fbfcb3da8938d54"
+    },
+    "src/cuda_qwen_collective_draft.c": {
+      "bytes": 17784,
+      "sha256": "e856a3b6ff94f01b220796bc2da0f44c4562d8efbcb87930d055726eb85fd404"
+    },
+    "src/cuda_qwen_collective_forward.c": {
+      "bytes": 36941,
+      "sha256": "5ed89d97cfc5a1933462dcf5677e9ab03916640e49846165198262ae0c1262ff"
+    },
+    "src/cuda_qwen_collective_internal.h": {
+      "bytes": 9474,
+      "sha256": "27cc49202ef05cec9a6ce2f40c00cea57d350b8994f33f128388bb8c088e30b8"
+    },
+    "src/cuda_qwen_collective_mtp.c": {
+      "bytes": 9795,
+      "sha256": "96da4ab3fce5b271d868c8b1d0ad34c959f2b94f28d73019c794af0ab5fd9344"
+    },
+    "src/cuda_qwen_collective_sample.c": {
+      "bytes": 10125,
+      "sha256": "df218db1802d632f7e38a1d6470b49e4e98bff30289d22d6334182c9d5e6f831"
+    },
+    "src/cuda_qwen_requests.c": {
+      "bytes": 16417,
+      "sha256": "8e648c7f7644f840bb94684165475d8287cb61d4c69ab092029d8ba151a40734"
+    },
+    "tests/test_qwen_collective.c": {
+      "bytes": 96203,
+      "sha256": "93202459ea535af95212ddd33041f387e5a39a71f4e7a1c65e03c225dd0601e9"
+    },
+    "third_party/README.md": {
+      "bytes": 74385,
+      "sha256": "3604428fdc242a19e77fd8606e0024e45e665552b2e4639a12de8cc3308bbc12"
+    },
+    "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/cuda/IndexKernel.cu": {
+      "bytes": 19557,
+      "sha256": "795fcac523abcab49b8d839d0d884e2cc6cf47da8e35282a64cf3ce6c91d2f8d"
+    },
+    "third_party/pytorch-9186a08b2c-candidates/source.json": {
+      "bytes": 24185,
+      "sha256": "711c46ec373db3340159b0726f634efa2ba3166dc8fb8a697d44c5a93f0619ce"
+    },
+    "tools/cuda-bench-collective.h": {
+      "bytes": 16680,
+      "sha256": "4fd93988014c8cc74d084a8bf6553d36ad44647371141a5d152e3abd2fe00516"
+    },
+    "tools/cuda-bench-original.h": {
+      "bytes": 16438,
+      "sha256": "e65945d4fd970d33364421d0fcf0733c0592b89ec270fc4af9cb1c6eb3bf4336"
+    },
+    "tools/cuda-bench.c": {
+      "bytes": 39909,
+      "sha256": "f125f69429f2c701e617a51eea8a7f2a6c0e5d15b8a2315ddbe098ec7ad2de03"
+    }
+  },
+  "own_remote_jobs_handles_leases_windows_reservations": [],
+  "qualification": {
+    "compiled": false,
+    "cuda_sdk": false,
+    "gpu": false,
+    "host_algorithm_controls": false,
+    "model_state_logits_tokens": false,
+    "performance": false,
+    "sanitizers": false,
+    "whole_algorithm_parity": false
+  },
+  "scope": "Unqualified functional source checkpoint; no executable acceptance",
+  "sequencing": "Owner requests functional blocks first, grouped checks afterward; goal remains active",
+  "source_parent": "c2afce26ffe4ce9124db7b52406eaa3db2228de5"
+}

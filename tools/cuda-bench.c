@@ -6,6 +6,7 @@
 #include "lie/qwen_draft_weights.h"
 #ifdef LIE_CUDA_COLLECTIVE
 #include "lie/cuda_qwen_collective.h"
+#include "lie/cuda_qwen_requests.h"
 #endif
 #include <errno.h>
 #include <fcntl.h>
@@ -37,9 +38,9 @@ static uint64_t now_ns(void) {
 struct bench_options {
     const char *model,*tokens,*output;
     uint32_t context,chunk,outputs,users,kv_bits,timeout,plan_only,ignore_eos,keep_prefill_logits,io_workers;
-    uint32_t resident,warmups,repetitions,host_sampling,original_gdn;
+    uint32_t resident,warmups,repetitions,host_sampling,original_gdn,draft;
     uint64_t budget;
-    double decode_share;
+    double decode_share,confidence;
     lie_sampling sampling;
 };
 static int integer(const char *s,uint64_t maximum,uint64_t *out) {
@@ -58,7 +59,7 @@ static int real(const char *s,double *out) {
     *out=n;return 1;
 }
 static int options(int argc,char **argv,struct bench_options *out) {
-    struct bench_options o={.output="-",.context=8192,.chunk=256,.outputs=32,.users=1,.kv_bits=8,.timeout=600,.io_workers=16,.repetitions=1,.sampling={1234,1,.95,20}};
+    struct bench_options o={.output="-",.context=8192,.chunk=256,.outputs=32,.users=1,.kv_bits=8,.timeout=600,.io_workers=16,.repetitions=1,.confidence=.7,.sampling={1234,1,.95,20}};
     uint32_t share_requested=0;
     for(int i=1;i<argc;++i) {
         const char *key=argv[i];
@@ -72,6 +73,8 @@ static int options(int argc,char **argv,struct bench_options *out) {
         else if(!strcmp(key,"--output"))o.output=v;
         else if(!strcmp(key,"--temperature")) { if(!real(v,&o.sampling.temperature))return 0; }
         else if(!strcmp(key,"--decode-share")) { if(!real(v,&o.decode_share) || o.decode_share<0)return 0;share_requested=1; }
+        else if(!strcmp(key,"--mode")) {if(!strcmp(v,"mtp"))o.draft=1;else if(!strcmp(v,"ar"))o.draft=0;else return 0;}
+        else if(!strcmp(key,"--mtp-confidence")) {if(!real(v,&o.confidence) || o.confidence<0 || o.confidence>1)return 0;}
         else if(!strcmp(key,"--top-p")) { if(!real(v,&o.sampling.top_p) || o.sampling.top_p<0 || o.sampling.top_p>1)return 0; }
         else if(!strcmp(key,"--seed")) { if(!integer(v,UINT64_MAX,&o.sampling.seed))return 0; }
         else if(!strcmp(key,"--sampling")) { if(!strcmp(v,"host"))o.host_sampling=1;else if(!strcmp(v,"device"))o.host_sampling=0;else return 0; }
@@ -101,7 +104,7 @@ static int options(int argc,char **argv,struct bench_options *out) {
        !o.io_workers || o.io_workers>64 || !o.context || o.context>BENCH_CONTEXT || !o.chunk || o.chunk>o.context ||
        !o.outputs || o.outputs>BENCH_OUTPUT || o.outputs>=o.context || !o.users || o.users>BENCH_USERS ||
        (o.kv_bits!=8 && o.kv_bits!=16) || !o.timeout || o.timeout>7200 || (!o.plan_only && !o.budget) ||
-       (share_requested && o.original_gdn!=2))return 0;
+       (share_requested && o.original_gdn!=2) || (o.draft && (o.original_gdn!=2 || o.host_sampling)))return 0;
     *out=o;return 1;
 }
 static int whitespace(int c) { return c==' ' || c=='\n' || c=='\r' || c=='\t' || c=='\v' || c=='\f'; }
@@ -209,6 +212,12 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
         lie_cuda_sampling_sizes ss;r=lie_cuda_sampling_plan(c->vocab,&ss,e);if(r!=LIE_OK)return r;
         p->accounted=p->collective_sizes.device_bytes+p->collective_sizes.pinned_bytes+p->collective_sizes.metadata_bytes+
             o->users*(allowance+(uint64_t)o->outputs*16+ss.scratch_bytes+ss.output_bytes+(uint64_t)c->vocab*2);
+        if(!o->host_sampling) {
+            lie_stream_options stream={.abi_version=1,.struct_bytes=sizeof(stream),.prompt_rows=n,.count=o->outputs,
+                .depth=p->collective.depth,.vocabulary=c->vocab,.draft=o->draft,.stop_eos=!o->ignore_eos,.metadata_budget_bytes=SIZE_MAX};
+            size_t bytes;r=lie_stream_plan(&stream,&bytes,e);if(r!=LIE_OK)return r;
+            if(bytes>UINT64_MAX/o->users || !add(&p->accounted,(uint64_t)bytes*o->users))return LIE_RESOURCE_LIMIT;
+        }
     }
 #endif
     if(o->original_gdn) {
@@ -367,6 +376,7 @@ cleanup:
 }
 #ifdef LIE_CUDA_COLLECTIVE
 #include "cuda-bench-collective.h"
+#include "cuda-bench-original.h"
 #endif
 static int close_shared(lie_io **io,lie_cuda_qwen_weights **weights,lie_qwen_ple_pipeline **pipeline,lie_wake **notice,lie_error *error) {
     uint64_t deadline=now_ns()+UINT64_C(30000000000);
@@ -525,10 +535,12 @@ static void usage(void) {
 #ifdef LIE_CUDA_COLLECTIVE
           "  --gdn-flow collective  Shared five-State mixed decode/prefill path (qualification opt-in)\n"
           "  --decode-share N      Original live decode/pass time share (default 0; collective only)\n"
+          "  --mode ar|mtp         Shared original Stream requests (default ar; collective/device only)\n"
+          "  --mtp-confidence N    Original initial/grouped MTP threshold, 0..1 (default 0.7)\n"
 #endif
           "  --warmups N --repetitions N  Resident trials, one weight load (total <=128); original flow reuses slots\n"
           "  --prefill-heads  Compute unused intermediate prompt logits for comparison\n"
-          "Input: whitespace-separated physical token IDs. CUDA text AR; no tokenizer, MTP or vision.\n",stdout);
+          "Input: whitespace-separated physical token IDs. CUDA text AR or collective MTP; no tokenizer or vision.\n",stdout);
 }
 int main(int argc,char **argv) {
     if(argc==2 && !strcmp(argv[1],"--help")) { usage();return 0; }

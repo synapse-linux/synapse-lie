@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The current source work connects serial prompt first-token emission and
+initial MTP drafting to shared C17 request control, including serial attention
+and distinct positive-confidence/confidence0 mapped sampling. The device
+collective bench now selects shared Stream requests and exposes `--mode ar|mtp`
+and `--mtp-confidence` in source. This checkpoint is **unqualified source**:
+functional blocks are completed before the grouped build/control/sanitizer/
+GPU checks requested by the owner. No new measured performance follows.
+[Current work and remaining gates](docs/CUDA-PROMPT-JOIN.md).
+
+The following checkpoints retain their recorded qualification scope; their
+earlier prompt/client selection gaps are advanced by the unqualified source
+above, without extending their passing tests to that source.
+
 Original world1 initial-draft sampling now has an additive shared C17 packet
 producer: LSE precedes greedy first-max or unsorted top-k; positive top_k0 uses
 the full draft vocabulary. Eight unchanged original sample_draft controls match

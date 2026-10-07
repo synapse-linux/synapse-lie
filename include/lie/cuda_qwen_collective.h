@@ -158,6 +158,19 @@ lie_status lie_cuda_qwen_collective_draft_begin(lie_cuda_qwen_collective *,const
  * Sampling reconfiguration and request-level speculative acceptance are still
  * separate. Construction failures retain a poisoned owner for checked close. */
 lie_status lie_cuda_qwen_collective_draft_prepare(lie_cuda_qwen_collective *,const lie_draft_sampling *,uint32_t,lie_error *);
+/* Startup after draft_prepare, before any admitted request. Admits the
+ * distinct Engine.sample_draft packet with the same immutable profiles/map.
+ * Whole-vocabulary initial top_k0 is separate from MultiDecoder._picks.
+ * Also admits original confidence0 sample_mapped with resident DEVICE IDs. */
+lie_status lie_cuda_qwen_collective_initial_draft_prepare(lie_cuda_qwen_collective *,lie_error *);
+/* Original initial draft after checked prompt commit and
+ * first-token Stream.take. Requires begin_absorbing (including zero absorb
+ * rows at a one-token ending). count includes that first token; step absorbs
+ * it with the saved residual and uses SERIAL MTP attention, then returns
+ * bounded unverified proposals. Once per slot per current prompt round.
+ * Confidence0 uses original BF16 greedy or values-before-mapped-IDs sampling;
+ * positive confidence selects the distinct LSE/candidate packet producer. */
+lie_status lie_cuda_qwen_collective_initial_draft_begin(lie_cuda_qwen_collective *,uint32_t slot,int32_t first,uint32_t count,double confidence,lie_error *);
 /* DRAFT_PICKS only. Rows preserve original logit/residual/absolute-position
  * selection, including copy-filtered peers. Caller must produce original GPU
  * topk/max/logsumexp packets and complete their copies before choosing picks.

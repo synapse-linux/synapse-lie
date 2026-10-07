@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+Current unqualified serial prompt/initial-MTP and confidence0 mapped sampling
+control translates frozen TensorFold17c73e18 `_joined`, `draft`, `absorb` and
+`sample_mapped`. New numerical vector indexing translates selected
+IndexKernel.cu at the existing PyTorch9186a08b2c pin, under MIT AND BSD-3-Clause.
+The exact official19,557-byte raw file, URL and SHA256 are retained in that
+vendor tree/source.json with its existing BSD3 license. No production Python/
+ATen/NumPy dependency or upstream type enters the C ABI. Source availability
+is not compilation, numerical, installed-vendor or performance qualification.
+[Current source contract](../docs/CUDA-PROMPT-JOIN.md).
+
 The additive initial packet/sampler source follows unchanged TensorFold
 Engine.sample_draft at17c73e18: separate LSE-before-selection, top_k0 full draft
 vocabulary and3/2*k+1 packet layouts. Reused CUDA reduction/top-k numerical

@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Unqualified additive source introduces cuda_index.h and cuda_mapped_sample.h,
+original serial prompt request binding and initial-draft admission/begin.
+Existing public options/status/request structures retain their layouts; new
+prompt-request structures and phase values are additive. Private collective
+storage/link closure changes require coherent core/numerical/client rebuild.
+Borrowed mask/capture rows, callbacks, Streams and maps remain retained until
+their same-queue completion or checked own-queue failure drain. Qualification
+is deferred to the completed functional blocks, not inherited from earlier
+component receipts. [Detailed contracts and limits](CUDA-PROMPT-JOIN.md).
+
 Additive initial packet/sampler constructors preserve public ABI1 layouts and
 use the existing submit/retired consumer/close contract. Physical-slot options
 are copied, the immutable ID map borrowed, and one serial source/head row is

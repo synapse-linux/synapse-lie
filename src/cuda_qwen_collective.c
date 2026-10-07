@@ -205,7 +205,7 @@ static lie_status gather(lie_cuda_qwen_collective *p,lie_qcol_batch *b,lie_error
     b->io_active=1;return LIE_OK;
 }
 static lie_status prefetch(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_window *,uint32_t,uint32_t *,lie_error *);
-static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,const lie_cuda_qwen_collective_window *future,uint32_t future_count,uint32_t with_prefetch,const lie_cuda_qwen_collective_absorb *absorb,uint32_t absorb_count,lie_error *e) {
+static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,const lie_cuda_qwen_collective_window *future,uint32_t future_count,uint32_t with_prefetch,const lie_cuda_qwen_collective_absorb *absorb,uint32_t absorb_count,uint32_t with_absorb,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));if(p->phase!=LIE_QCOL_IDLE || lie_qcol_request_active(p) || !windows || !count || count>p->options.slots)return fail(e,LIE_INVALID,"Collective cannot begin these windows");
     if(future_count>p->options.slots || (future_count && !future))return fail(e,LIE_INVALID,"Invalid collective forecast windows");
     uint32_t used=0,rows[2]={0},ends=0,forecast_count=0;
@@ -239,7 +239,7 @@ static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collecti
     }
     /* Everything below can submit ordered copies: uncertain failure poisons. */
     p->phase=LIE_QCOL_FAILED;
-    p->draft_valid=0;p->verify_valid=p->verify_pending=p->verify_count=0;p->sample_valid=p->sample_count=p->sample_joined=0;
+    p->draft_valid=p->draft_initial=p->initial_mask=0;p->verify_valid=p->verify_pending=p->verify_count=0;p->sample_valid=p->sample_count=p->sample_joined=0;
     if(rows[1])for(uint32_t i=0;i<p->options.slots;++i) {
         lie_cache_slot_status s;TRY(lie_cache_policy_slot(p->policy,i,&s,e));
         if(s.phase==LIE_CACHE_SLOT_FILLING) {
@@ -248,6 +248,7 @@ static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collecti
     }
     for(unsigned r=0;r<2;++r) {lie_qcol_batch *b=p->batch+r;b->rows=b->count=b->ends_count=b->pending_active=b->staged=0;b->pending=(lie_cuda_hc_writeback_args){0};}
     TRY(lie_qcol_absorb_begin(p,windows,count,absorb,absorb_count,e));
+    p->absorb_enabled=with_absorb;
     p->layer=p->linear=p->embedded=p->head_rows[0]=p->head_rows[1]=p->commit_queued=0;
     for(uint32_t i=0;i<count;++i) {const lie_cuda_qwen_collective_window *w=windows+i;lie_qcol_batch *b=p->batch+w->prefill;
         b->segments[b->count++]=(lie_qcol_segment){w->slot,b->rows,w->rows,w->logits};
@@ -261,13 +262,13 @@ static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collecti
     TRY(lie_qcol_tables(p,e));p->phase=LIE_QCOL_IO;return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,lie_error *e) {
-    return begin(p,windows,count,NULL,0,0,NULL,0,e);
+    return begin(p,windows,count,NULL,0,0,NULL,0,0,e);
 }
 lie_status lie_cuda_qwen_collective_begin_prefetched(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,const lie_cuda_qwen_collective_window *future,uint32_t future_count,lie_error *e) {
-    return begin(p,windows,count,future,future_count,1,NULL,0,e);
+    return begin(p,windows,count,future,future_count,1,NULL,0,0,e);
 }
 lie_status lie_cuda_qwen_collective_begin_absorbing(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,const lie_cuda_qwen_collective_window *future,uint32_t future_count,const lie_cuda_qwen_collective_absorb *absorb,uint32_t absorb_count,lie_error *e) {
-    return begin(p,windows,count,future,future_count,future_count!=0,absorb,absorb_count,e);
+    return begin(p,windows,count,future,future_count,future_count!=0,absorb,absorb_count,1,e);
 }
 static lie_status prefetch(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,uint32_t *accepted,lie_error *e) {
     *accepted=0;if(!p->c->ple_count)return LIE_OK;
@@ -387,6 +388,7 @@ lie_status lie_qcol_state_reset(lie_cuda_qwen_collective *p,uint32_t slot,lie_er
     memset(p->slots->states[slot].cur,0,sizeof(p->slots->states[slot].cur));for(uint32_t j=0;j<p->view.layout->state.history_rows;++j)p->slots->states[slot].history[j]=p->c->ple_eos;
     TRY(lie_qcol_retire(p,p->prompt_lasts+slot,e));
     p->positions[slot]=p->pending_kept[slot]=p->mtp_positions[slot]=p->mtp_drafted[slot]=0;p->draft_valid=p->verify_valid=p->sample_valid=0;
+    p->initial_mask&=~(1u<<slot);
     return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_reset(lie_cuda_qwen_collective *p,uint32_t slot,lie_error *e) {
@@ -410,6 +412,7 @@ lie_status lie_cuda_qwen_collective_close(lie_cuda_qwen_collective **out,lie_err
         p->completion_ticket=(lie_cuda_completion_ticket){0};
     }
     if(p->sampler){TRY(lie_cuda_sampling_streams_abort(p->sampler,e));TRY(lie_cuda_sampling_streams_close(&p->sampler,e));}
+    if(p->initial_sample){TRY(lie_cuda_mapped_sample_abort(p->initial_sample,e));TRY(lie_cuda_mapped_sample_close(&p->initial_sample,e));}
     TRY(lie_cuda_completion_close(&p->completion,e));TRY(lie_cache_policy_close(&p->policy,e));
     /* Failed numerical work cannot reuse a pending context. The cycle's
      * failure/retirement machinery must drain it before States are freed. */
@@ -422,6 +425,7 @@ lie_status lie_cuda_qwen_collective_close(lie_cuda_qwen_collective **out,lie_err
     TRY(lie_qcol_retire(p,&p->attn_ints,e));TRY(lie_qcol_retire(p,&p->attn_ptrs,e));TRY(lie_qcol_retire(p,&p->attn_caps,e));TRY(lie_qcol_retire(p,&p->controls,e));
     TRY(lie_qcol_retire(p,&p->mtp_ints,e));TRY(lie_qcol_retire(p,&p->mtp_ptrs,e));TRY(lie_qcol_retire(p,&p->mtp_caps,e));
     TRY(lie_cuda_draft_packet_close_retired(&p->draft_packet,e));
+    TRY(lie_cuda_draft_packet_close_retired(&p->initial_packet,e));
     if(p->pinned.data) {TRY(result(cudaFreeHost(p->pinned.data),e));p->pinned=(lie_cuda_span){0};}
     if(p->slots_held) {TRY(lie_cuda_qwen_slots_release(p->slots,e));p->slots_held=0;}TRY(lie_cuda_qwen_slots_close(&p->slots,e));
     if(p->pipeline_pinned) {TRY(lie_qwen_ple_pipeline_unpin(p->pipeline,e));p->pipeline_pinned=0;}
