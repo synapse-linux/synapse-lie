@@ -194,3 +194,11 @@ int main(int argc,char **argv) {
     refusals(args(35,248320,248320,8,1));refusals(args(128,248320,79591,4,0));
     puts("Original sorted top-k selection/sort/existing-ID gather/separate copies and all failure frontiers PASS (HOST ONLY; NO CUDA ARITHMETIC)");return 0;
 }
+
+/* Inert signed-I64 link endpoint only; no DEVICE payload or math. */
+lie_status lie_cuda_topk_i64_launch(const lie_cuda_topk_args *a,const lie_cuda_topk_sizes *z,
+    const lie_cuda_topk_step *s,lie_error *e) {return lie_cuda_topk_launch(a,z,s,e);}
+
+/* Inert signed-I64 link endpoint only; no DEVICE payload or math. */
+lie_status lie_cuda_sort_i64_launch(const lie_cuda_sort_args *a,const lie_cuda_sort_sizes *z,
+    const lie_cuda_sort_step *s,lie_error *e) {return lie_cuda_sort_launch(a,z,s,e);}

@@ -87,3 +87,7 @@ static void main_sampling_controls(void) {
     }
     puts("Original collective sampling: startup admission, three serial prompt joins, grouped/nucleus/full decode, exact absolute positions and producer-owned partial verification PASS (HOST ONLY; NO GPU MATH)");
 }
+
+/* Inert signed-I64 link endpoint only; no DEVICE payload or math. */
+lie_status lie_cuda_sort_i64_launch(const lie_cuda_sort_args *a,const lie_cuda_sort_sizes *z,
+    const lie_cuda_sort_step *s,lie_error *e) {return lie_cuda_sort_launch(a,z,s,e);}

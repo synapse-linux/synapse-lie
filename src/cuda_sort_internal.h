@@ -12,6 +12,8 @@ typedef struct {uint32_t op,row;} lie_cuda_sort_step;
 lie_status lie_cuda_sort_sdk_check(const lie_cuda_sort_sdk_plan *,lie_error *);
 lie_status lie_cuda_sort_launch(const lie_cuda_sort_args *,const lie_cuda_sort_sizes *,
     const lie_cuda_sort_step *,lie_error *);
+lie_status lie_cuda_sort_i64_launch(const lie_cuda_sort_args *,const lie_cuda_sort_sizes *,
+    const lie_cuda_sort_step *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Logprob component source WIP — 2026-10-07
+
+feature/dgx-spark continues local source/retained-trait audit before grouped
+checks. No own build/test/sanitizer/SDK/GPU/model/hash/conversion/fetch/install/
+tuning/reference restart/remote action. No own .157/.158/.161/TB job/build/
+client/handle/lease/window/waiter/reservation exists or is proposed. Root's r47
+.161 admission remains peer-owned; own-state replies confer no grant or future
+reservation. Fresh global admission/ownership/lease precedes eventual own GPU
+work. [Source/receipt](CUDA-LOGPROB-COMPONENTS.md).
+
 ## Original indexed copy drafting source WIP — 2026-10-07
 
 feature/dgx-spark advances local functional source before grouped checks, per

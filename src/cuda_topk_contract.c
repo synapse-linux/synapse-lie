@@ -68,6 +68,10 @@ lie_status lie_cuda_topk_f64_plan(uint32_t rows,uint32_t columns,uint32_t k,uint
     const lie_cuda_topk_device *device,lie_cuda_topk_sizes *out,lie_error *e) {
     return plan(rows,columns,k,largest,8,device,out,e);
 }
+lie_status lie_cuda_topk_i64_plan(uint32_t rows,uint32_t columns,uint32_t k,uint32_t largest,
+    const lie_cuda_topk_device *device,lie_cuda_topk_sizes *out,lie_error *e) {
+    return plan(rows,columns,k,largest,8,device,out,e);
+}
 static int span(lie_cuda_span s,uint64_t n,uint32_t align) {
     if(!n)return 1;
     uintptr_t p=(uintptr_t)s.data;
@@ -102,5 +106,8 @@ lie_status lie_cuda_topk_validate(const lie_cuda_topk_args *a,lie_cuda_topk_size
     return validate(a,4,out,e);
 }
 lie_status lie_cuda_topk_f64_validate(const lie_cuda_topk_args *a,lie_cuda_topk_sizes *out,lie_error *e) {
+    return validate(a,8,out,e);
+}
+lie_status lie_cuda_topk_i64_validate(const lie_cuda_topk_args *a,lie_cuda_topk_sizes *out,lie_error *e) {
     return validate(a,8,out,e);
 }

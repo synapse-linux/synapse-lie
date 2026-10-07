@@ -262,3 +262,7 @@ int main(int argc,char **argv) {
     }
     puts("Original F32/F64 top-k C17 cohort/loan planning, four/eight radix passes, original medium sort/failures PASS (HOST ONLY; NO CUDA ARITHMETIC)");return 0;
 }
+
+/* Inert signed-I64 link endpoint only; no DEVICE payload or math. */
+lie_status lie_cuda_topk_i64_launch(const lie_cuda_topk_args *a,const lie_cuda_topk_sizes *z,
+    const lie_cuda_topk_step *s,lie_error *e) {return lie_cuda_topk_launch(a,z,s,e);}

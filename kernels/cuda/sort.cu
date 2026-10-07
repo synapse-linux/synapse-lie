@@ -2,6 +2,7 @@
 /* Original numerical definitions in sort_pinned.cuh; C17 owns scheduling.
  * BSD3 notice: third_party/pytorch-9186a08b2c-candidates/LICENSE. */
 #include "cuda_sort_internal.h"
+#include "sort_i64_traits.cuh"
 #include "sort_pinned.cuh"
 #include <cstdio>
 namespace {
@@ -73,6 +74,16 @@ template<class T> at::cuda::detail::TensorInfo<T,uint32_t> info(T *data,uint32_t
     else {out.dims=2;out.sizes[0]=rows;out.sizes[1]=1;out.strides[0]=columns;out.strides[1]=1;}
     return out;
 }
+/* Original Sort.cu lower_bound/upper_bound: integer min/max, floating -inf/
+ * NaN. Existing float branches retain their prior expressions. */
+template<class T> __host__ __device__ T lower_key() {
+    if constexpr(std::is_integral_v<T>)return std::numeric_limits<T>::lowest();
+    else return -std::numeric_limits<T>::infinity();
+}
+template<class T> __host__ __device__ T upper_key() {
+    if constexpr(std::is_integral_v<T>)return std::numeric_limits<T>::max();
+    else return T(NAN);
+}
 template<class T,int D> lie_status launch(const lie_cuda_sort_args *a,const lie_cuda_sort_sizes *z,
     const lie_cuda_sort_step *step,lie_error *e) {
     using namespace at::native;
@@ -85,8 +96,8 @@ template<class T,int D> lie_status launch(const lie_cuda_sort_args *a,const lie_
             if(z->descending)bitonicSortKVInPlace<D,-1,16,16><<<grid,block,0,queue>>>(guard,keys,z->rows,z->columns,uint32_t(1),ids,uint32_t(1),GTOp<T,true>());
             else bitonicSortKVInPlace<D,-1,16,16><<<grid,block,0,queue>>>(guard,keys,z->rows,z->columns,uint32_t(1),ids,uint32_t(1),LTOp<T,true>());
         } else if(z->kind==LIE_CUDA_SORT_WARP) {
-            if(z->descending)warpMergeSortKVInPlace<D,-1,128,16,T,int64_t,GTOp<T,true>,uint32_t,32><<<grid,block,0,queue>>>(guard,keys,z->rows,z->columns,uint32_t(1),ids,uint32_t(1),GTOp<T,true>(),-std::numeric_limits<T>::infinity());
-            else warpMergeSortKVInPlace<D,-1,128,16,T,int64_t,LTOp<T,true>,uint32_t,32><<<grid,block,0,queue>>>(guard,keys,z->rows,z->columns,uint32_t(1),ids,uint32_t(1),LTOp<T,true>(),T(NAN));
+            if(z->descending)warpMergeSortKVInPlace<D,-1,128,16,T,int64_t,GTOp<T,true>,uint32_t,32><<<grid,block,0,queue>>>(guard,keys,z->rows,z->columns,uint32_t(1),ids,uint32_t(1),GTOp<T,true>(),lower_key<T>());
+            else warpMergeSortKVInPlace<D,-1,128,16,T,int64_t,LTOp<T,true>,uint32_t,32><<<grid,block,0,queue>>>(guard,keys,z->rows,z->columns,uint32_t(1),ids,uint32_t(1),LTOp<T,true>(),upper_key<T>());
         } else if(z->sort_size==1024)radixSortKVInPlace<D,-1,32,32><<<grid,32,0,queue>>>(guard,keys,z->rows,z->columns,uint32_t(1),ids,uint32_t(1),(bool)z->descending);
         else if(z->sort_size==2048)radixSortKVInPlace<D,-1,64,32><<<grid,64,0,queue>>>(guard,keys,z->rows,z->columns,uint32_t(1),ids,uint32_t(1),(bool)z->descending);
         else radixSortKVInPlace<D,-1,128,32><<<grid,128,0,queue>>>(guard,keys,z->rows,z->columns,uint32_t(1),ids,uint32_t(1),(bool)z->descending);
@@ -141,8 +152,20 @@ extern "C" lie_status lie_cuda_sort_prepare(uint32_t rows,uint32_t columns,uint3
     status=width==4?prepare<float>(z,stream,&p,e):prepare<double>(z,stream,&p,e);
     if(status==LIE_OK)*out=p;return status;
 }
+extern "C" lie_status lie_cuda_sort_i64_prepare(uint32_t rows,uint32_t columns,uint32_t descending,
+    uint32_t mode,void *stream,lie_cuda_sort_sdk_plan *out,lie_error *e) {
+    if(!out || !stream){if(e)std::snprintf(e->message,sizeof(e->message),"Invalid signed-I64 sort admission");return LIE_INVALID;}
+    lie_cuda_sort_sizes z;lie_status status=lie_cuda_sort_plan(rows,columns,8,descending,mode,1,&z,e);
+    if(status!=LIE_OK)return status;
+    lie_cuda_sort_sdk_plan p={1,sizeof(p),CUB_VERSION,rows,columns,8,descending,mode,0,0,0};
+    status=prepare<int64_t>(z,stream,&p,e);if(status==LIE_OK)*out=p;return status;
+}
 extern "C" lie_status lie_cuda_sort_launch(const lie_cuda_sort_args *a,const lie_cuda_sort_sizes *z,
     const lie_cuda_sort_step *step,lie_error *e) {
     if(z->scalar_bytes==4)return z->key_dims==-2?launch<float,-2>(a,z,step,e):launch<float,2>(a,z,step,e);
     return z->key_dims==-2?launch<double,-2>(a,z,step,e):launch<double,2>(a,z,step,e);
+}
+extern "C" lie_status lie_cuda_sort_i64_launch(const lie_cuda_sort_args *a,const lie_cuda_sort_sizes *z,
+    const lie_cuda_sort_step *step,lie_error *e) {
+    return z->key_dims==-2?launch<int64_t,-2>(a,z,step,e):launch<int64_t,2>(a,z,step,e);
 }

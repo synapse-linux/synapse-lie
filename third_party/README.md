@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+Unqualified logprob prerequisites add signed-I64 selection/sort using retained
+PyTorch9186a08b2c integer radix trait, integral _isnan and Sort/NumericLimits
+bounds. Frozen source/license bytes and pinned numerical bodies stay unchanged;
+source/text hashes/transforms are in kernels/cuda/logprob_i64_source.json. The
+MIT C17 collector translates TensorFold17c73e18 engine.probabilities.Probabilities.
+No ATen/Python runtime enters its API; complete GPU capture remains missing.
+[Unqualified scope](../docs/CUDA-LOGPROB-COMPONENTS.md).
+
 Unqualified MIT C17 copy-index/Stream/request control translates frozen
 TensorFold17c73e18 qwen3_5.cuda.decode.CopyIndex and its qwen4_exp.cuda.multi
 admit/_draft_all call sites. Frozen bytes and TensorFold-LICENSE stay unchanged.

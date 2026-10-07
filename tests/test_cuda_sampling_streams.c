@@ -184,3 +184,11 @@ int main(int argc,char **argv) {
     for(uint32_t i=0;i<6;++i)run(widths[i],report);
     failures();if(!report)puts("Original shared sampling: 24 changing/empty/single/group cohorts, real C17 producer/completion control and seven inert failure cases PASS (HOST ONLY; NO GPU MATH)");return 0;
 }
+
+/* Inert signed-I64 link endpoint only; no DEVICE payload or math. */
+lie_status lie_cuda_topk_i64_launch(const lie_cuda_topk_args *a,const lie_cuda_topk_sizes *z,
+    const lie_cuda_topk_step *s,lie_error *e) {return lie_cuda_topk_launch(a,z,s,e);}
+
+/* Inert signed-I64 link endpoint only; no DEVICE payload or math. */
+lie_status lie_cuda_sort_i64_launch(const lie_cuda_sort_args *a,const lie_cuda_sort_sizes *z,
+    const lie_cuda_sort_step *s,lie_error *e) {return lie_cuda_sort_launch(a,z,s,e);}

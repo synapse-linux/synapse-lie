@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Logprob integer selection and shared collector — source WIP, 2026-10-07
+
+Adds signed-I64 original top-k/sort bindings: integer radix/eight passes, typed
+SDK queries, small/medium/backup ordering and integer padding. No F64 conversion
+or full-key-sort shortcut. Shared C17 probabilities owns completed finite rows
+by absolute position, checks strict pairs/replay/emitted tokens and preserves
+earlier rows on later failure, with bounded storage/provider holds.
+
+No compile/test/sanitizer/SDK/GPU/model/performance run. These components do not
+yet select a complete capture provider. Original raw Triton LSE, key/gather
+operations, three HOST frontiers and capture-before-commit remain, alongside
+grammar/window/configuration blocks before grouped checks.
+[Scope and provenance](CUDA-LOGPROB-COMPONENTS.md).
+
 ## Original indexed copy drafting — source WIP, 2026-10-07
 
 Shared C17 CopyIndex owns frozen keys and chronological occurrences, with

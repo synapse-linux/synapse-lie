@@ -76,3 +76,7 @@ lie_status lie_cuda_sort_validate(const lie_cuda_sort_args *a,lie_cuda_sort_size
     }
     *out=z;return LIE_OK;
 }
+lie_status lie_cuda_sort_i64_validate(const lie_cuda_sort_args *a,lie_cuda_sort_sizes *out,lie_error *e) {
+    if(!a || a->scalar_bytes!=8)return fail(e,"Original integer sort requires signed I64 keys");
+    return lie_cuda_sort_validate(a,out,e);
+}

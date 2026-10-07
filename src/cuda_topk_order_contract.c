@@ -6,15 +6,15 @@ static lie_status fail(lie_error *e,const char *m) {
     return LIE_INVALID;
 }
 static int same(lie_cuda_span x,lie_cuda_span y) {return x.data==y.data && x.bytes==y.bytes;}
-lie_status lie_cuda_topk_order_validate(const lie_cuda_topk_order_args *a,
+static lie_status validate(const lie_cuda_topk_order_args *a,uint32_t integer,
     lie_cuda_topk_order_sizes *out,lie_error *e) {
     if(!a || !out || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) ||
-       (a->scalar_bytes!=4 && a->scalar_bytes!=8))return fail(e,"Invalid ordered CUDA top-k ABI or dtype");
+       (a->scalar_bytes!=4 && a->scalar_bytes!=8) || (integer && a->scalar_bytes!=8))return fail(e,"Invalid ordered CUDA top-k ABI or dtype");
     lie_cuda_topk_order_sizes z={0};
     const lie_cuda_topk_args *k=&a->selection;const lie_cuda_sort_args *s=&a->sort;
-    lie_status r=a->scalar_bytes==4?lie_cuda_topk_validate(k,&z.selection,e):lie_cuda_topk_f64_validate(k,&z.selection,e);
+    lie_status r=integer?lie_cuda_topk_i64_validate(k,&z.selection,e):a->scalar_bytes==4?lie_cuda_topk_validate(k,&z.selection,e):lie_cuda_topk_f64_validate(k,&z.selection,e);
     if(r!=LIE_OK)return r;
-    r=lie_cuda_sort_validate(s,&z.sort,e);if(r!=LIE_OK)return r;
+    r=integer?lie_cuda_sort_i64_validate(s,&z.sort,e):lie_cuda_sort_validate(s,&z.sort,e);if(r!=LIE_OK)return r;
     if(s->rows!=k->rows || s->columns!=k->k || s->scalar_bytes!=a->scalar_bytes ||
        s->descending!=k->largest || s->mode!=(uint32_t)(k->k>4096) || s->stream!=k->stream ||
        !same(s->guard,k->guard))return fail(e,"Mismatched ordered CUDA top-k component binding");
@@ -48,3 +48,5 @@ lie_status lie_cuda_topk_order_validate(const lie_cuda_topk_order_args *a,
     }
     *out=z;return LIE_OK;
 }
+lie_status lie_cuda_topk_order_validate(const lie_cuda_topk_order_args *a,lie_cuda_topk_order_sizes *out,lie_error *e) {return validate(a,0,out,e);}
+lie_status lie_cuda_topk_order_i64_validate(const lie_cuda_topk_order_args *a,lie_cuda_topk_order_sizes *out,lie_error *e) {return validate(a,1,out,e);}

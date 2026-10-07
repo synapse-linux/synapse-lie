@@ -47,6 +47,12 @@ lie_status lie_cuda_topk_validate(const lie_cuda_topk_args *,lie_cuda_topk_sizes
 lie_status lie_cuda_topk_f64_plan(uint32_t,uint32_t,uint32_t,uint32_t,
     const lie_cuda_topk_device *,lie_cuda_topk_sizes *,lie_error *);
 lie_status lie_cuda_topk_f64_validate(const lie_cuda_topk_args *,lie_cuda_topk_sizes *,lie_error *);
+/* Additive signed-I64 selection for original logprob composite keys. Uses
+ * original integer radix conversion and eight passes, never an F64 cast.
+ * ABI1 storage geometry is eight bytes; the matching entry establishes dtype. */
+lie_status lie_cuda_topk_i64_plan(uint32_t,uint32_t,uint32_t,uint32_t,
+    const lie_cuda_topk_device *,lie_cuda_topk_sizes *,lie_error *);
+lie_status lie_cuda_topk_i64_validate(const lie_cuda_topk_args *,lie_cuda_topk_sizes *,lie_error *);
 /* Admission-only SDK temporary-storage query, before inference submission.
  * Multiblock CUB plans bind exact num_blocks/blocks_per_slice and SDK version.
  * Single-block plans require no scan and return a zero plan. Same CUDA device
@@ -59,12 +65,14 @@ lie_status lie_cuda_topk_scan_prepare(const lie_cuda_topk_sizes *,void *,lie_cud
  * Source translation and HOST fixtures do not qualify SDK/GPU arithmetic. */
 lie_status lie_cuda_topk_enqueue(const lie_cuda_topk_args *,lie_error *);
 lie_status lie_cuda_topk_f64_enqueue(const lie_cuda_topk_args *,lie_error *);
+lie_status lie_cuda_topk_i64_enqueue(const lie_cuda_topk_args *,lie_error *);
 /* Original inplace CUB MediumRadixSort following selection, with no extra
  * loans/query/allocation. Currently129..4096 candidates; smaller bitonic/warp
  * and whole-shard large sorts are not substituted. Refusal submits nothing.
  * Generic F32/F64 numerical components; preserve loans through retirement. */
 lie_status lie_cuda_topk_sorted_enqueue(const lie_cuda_topk_args *,lie_error *);
 lie_status lie_cuda_topk_f64_sorted_enqueue(const lie_cuda_topk_args *,lie_error *);
+lie_status lie_cuda_topk_i64_sorted_enqueue(const lie_cuda_topk_args *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

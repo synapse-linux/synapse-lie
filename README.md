@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Current unqualified source also supplies signed-I64 original selection/sort
+and a shared bounded probability collector with finite/replay/emitted checks.
+Complete raw logprob GPU capture and its commit binding remain unfinished.
+Components are uncompiled/untested; no performance gain is inferred.
+[Boundary](docs/CUDA-LOGPROB-COMPONENTS.md).
+
 Current functional C17 source supplies original indexed copy drafting in the
 shared core/Stream after first MTP enqueue and before remaining head sampling.
 It retains original min_match8 and longest/latest selection, with bounded

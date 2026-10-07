@@ -37,9 +37,15 @@ typedef struct {
 lie_status lie_cuda_sort_plan(uint32_t,uint32_t,uint32_t,uint32_t,uint32_t,
     uint32_t,lie_cuda_sort_sizes *,lie_error *);
 lie_status lie_cuda_sort_validate(const lie_cuda_sort_args *,lie_cuda_sort_sizes *,lie_error *);
+/* Signed I64 keys: same eight-byte ABI1 geometry, distinct typed SDK queries/
+ * launches. Use matching I64 prepare/validate/enqueue throughout. No conversion
+ * to F64. Integer small-sort sentinels retain original min/max bounds. */
+lie_status lie_cuda_sort_i64_validate(const lie_cuda_sort_args *,lie_cuda_sort_sizes *,lie_error *);
 /* Admission-only original occupancy and CUB storage queries. Match exact
  * dtype/shape/direction/mode and SDK. No allocator, Torch or ATen runtime. */
 lie_status lie_cuda_sort_prepare(uint32_t,uint32_t,uint32_t,uint32_t,uint32_t,
+    void *,lie_cuda_sort_sdk_plan *,lie_error *);
+lie_status lie_cuda_sort_i64_prepare(uint32_t rows,uint32_t columns,uint32_t descending,uint32_t mode,
     void *,lie_cuda_sort_sdk_plan *,lie_error *);
 /* C17 preserves separate original fill/pair/key/postprocess submissions.
  * No hot query/allocation/readback/worker/event/wait or State publication.
@@ -47,6 +53,7 @@ lie_status lie_cuda_sort_prepare(uint32_t,uint32_t,uint32_t,uint32_t,uint32_t,
  * partial failure. Custom kernels obey guard; CUB can still access private
  * input/results/scratch. Guard is not an atomic output-preservation promise. */
 lie_status lie_cuda_sort_enqueue(const lie_cuda_sort_args *,lie_error *);
+lie_status lie_cuda_sort_i64_enqueue(const lie_cuda_sort_args *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

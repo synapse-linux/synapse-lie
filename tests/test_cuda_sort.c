@@ -124,3 +124,7 @@ int main(int argc,char **argv) {
     zero.primary_scratch.bytes=zero.segment_scratch.bytes=1;execute(zero);
     puts("Original small/large sort C17 loans, separate original submit/failure frontiers PASS (HOST ONLY; NO CUDA ARITHMETIC)");return 0;
 }
+
+/* Inert signed-I64 link endpoint only; no DEVICE payload or math. */
+lie_status lie_cuda_sort_i64_launch(const lie_cuda_sort_args *a,const lie_cuda_sort_sizes *z,
+    const lie_cuda_sort_step *s,lie_error *e) {return lie_cuda_sort_launch(a,z,s,e);}

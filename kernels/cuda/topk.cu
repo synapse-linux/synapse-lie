@@ -2,7 +2,7 @@
 /* Typed-span launches for original NVIDIA top-k definitions in topk_pinned.cuh.
  * Original BSD3 notice: third_party/pytorch-9186a08b2c-candidates/LICENSE. */
 #include "cuda_topk_internal.h"
-#include "topk_pinned.cuh"
+#include "topk_i64_pinned.cuh"
 #include <cstdio>
 #if CUB_VERSION >= 300400
 #include <cuda/iterator>
@@ -147,4 +147,8 @@ extern "C" lie_status lie_cuda_topk_launch(const lie_cuda_topk_args *a,const lie
         return z->tensor_dims==1?launch<double,1>(a,z,step,e):launch<double,2>(a,z,step,e);
     if(e)std::snprintf(e->message,sizeof(e->message),"Invalid CUDA top-k scalar width");
     return LIE_INVALID;
+}
+extern "C" lie_status lie_cuda_topk_i64_launch(const lie_cuda_topk_args *a,const lie_cuda_topk_sizes *z,
+    const lie_cuda_topk_step *step,lie_error *e) {
+    return z->tensor_dims==1?launch<int64_t,1>(a,z,step,e):launch<int64_t,2>(a,z,step,e);
 }

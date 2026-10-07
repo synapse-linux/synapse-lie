@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Additive probabilities.h ABI1 owns bounded absolute-position metadata,
+completed F32 observations/I64 alternatives, emitted loans and provider holds.
+Failure preserves prior sequential add effects; close refuses holds. Additive
+I64 top-k/sort/ordered entries retain ABI1 layouts; eight-byte geometry does
+not encode scalar identity, so typed SDK query/execution must consistently use
+I64. Original integer traits/bounds extend unchanged pinned numerical bodies.
+This source is uncompiled/untested; a complete capture provider remains missing.
+[Contract and pending frontiers](CUDA-LOGPROB-COMPONENTS.md).
+
 Additive copy_index.h ABI1 owns bounded frozen-key/occurrence token metadata
 and borrowed continuation output. Stream adds copy_plan/prepare/propose/
 resources_get without changing ABI1 option/status layouts. Its total ceiling

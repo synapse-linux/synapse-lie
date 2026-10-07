@@ -27,6 +27,10 @@ typedef struct {
  * loans. Other consumed extents must be disjoint across BOTH components.
  * Metadata/SDK refusal precedes every device submission. No payload reads. */
 lie_status lie_cuda_topk_order_validate(const lie_cuda_topk_order_args *,lie_cuda_topk_order_sizes *,lie_error *);
+/* Original sorted signed-I64 top-k, including small/medium/backup sort and
+ * existing-ID gather/copies. scalar_bytes must be8 and sort.sdk must come from
+ * i64_prepare. No F64 cast, reinterpret-as-double or full-key-sort shortcut. */
+lie_status lie_cuda_topk_order_i64_validate(const lie_cuda_topk_order_args *,lie_cuda_topk_order_sizes *,lie_error *);
 /* Unsorted selection -> original small/medium or backup sort -> original
  * gather of existing top-k IDs -> separate ID copy -> separate value copy.
  * No fusion, full-width logit-sort shortcut, allocation/query/readback/event/
@@ -34,6 +38,7 @@ lie_status lie_cuda_topk_order_validate(const lie_cuda_topk_order_args *,lie_cud
  * workspace through retirement, also after failure. CUB and final D2D copies
  * can access those loans after nonzero guard; output atomicity is not promised. */
 lie_status lie_cuda_topk_order_enqueue(const lie_cuda_topk_order_args *,lie_error *);
+lie_status lie_cuda_topk_order_i64_enqueue(const lie_cuda_topk_order_args *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

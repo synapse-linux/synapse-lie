@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+New source supplies original signed-I64 top-k/sort bindings and concrete shared
+C17 probability collection, retaining integer padding/radix/order and strict
+finite/replay/emitted semantics with sequential partial effects. Complete GPU
+capture is not selected: raw Triton LSE, keys/gathers and three HOST frontiers
+before commit remain. No compile/test/sanitizer/SDK/GPU/model/performance run.
+[Unqualified source and remaining provider](CUDA-LOGPROB-COMPONENTS.md).
+
 Current functional source adds the concrete shared C17 original CopyIndex:
 frozen keys/chronological occurrences, longest/latest continuation and
 max(room,8) before clipping. Actual request control queries after initial MTP
