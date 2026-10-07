@@ -1,0 +1,30 @@
+{
+  "schema": "synapse-lie.glm53-materialized-core.v1",
+  "source_manifest": "config/q2-curve128-source.json",
+  "source_commit": "15c6082152c3df0cb1f40d89ba5329692f307d7b",
+  "license": "MIT",
+  "source_read_only": true,
+  "files": [
+    {
+      "path": "include/lie/executor.h",
+      "sha256": "f5e256c3175544480a06a733ea2a24036bad41a0b3479aa10f12fd1dc64525bb",
+      "bytes": 8707
+    },
+    {
+      "path": "include/lie/state.h",
+      "sha256": "d1ce59fab5b72dc8e23e7d3cdcc99676c0c51389516fc92818bbc1a8e880605a",
+      "bytes": 6017
+    },
+    {
+      "path": "src/state_internal.h",
+      "sha256": "c9d2b3db1ee2a3f22c33155a2fb9d6e80f4e832d45af77d3e57713e7e4e70546",
+      "bytes": 992
+    },
+    {
+      "path": "src/state_layout.c",
+      "sha256": "c6e7d7a0b1ca98f618e42c6bf09df66075b3b6f2e401c82f38bf5567090c156c",
+      "bytes": 4719
+    }
+  ],
+  "scope": "Unmodified owned C17 execution/status and state layout contracts, no Qwen adapter or external runtime"
+}

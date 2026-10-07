@@ -1,9 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-This branch prepares GLM5.3-Flash integration from the retained Q2 checkpoint.
-The first [compatibility audit](docs/GLM53-FLASH-INTEGRATION.md) verifies the
-existing antirez GGUF header on .157 and identifies reusable codecs and missing
-model-specific operations. GLM inference and performance remain unqualified.
+This branch implements the first GLM5.3-Flash integration slice from the retained
+Q2 checkpoint: an owned C17 GGUF catalog reader, exact original-format tensor
+binder and versioned KDA/DSA state description. The executable
+`synapse-lie-glm53-inspect` admits all 1412 original-model tensors on .157 without
+reading their payload. Focused CTest and ASan/UBSan/LSan pass there.
+[Build, contracts and results](docs/GLM53-CONTRACT.md),
+[integration status](docs/GLM53-FLASH-INTEGRATION.md).
+GLM GPU execution, serving, quality and performance remain unimplemented or
+unqualified; successful catalog admission is not model readiness.
 The Q2 history below is inherited reference evidence, not GLM execution evidence.
 
 The four-row Q2 down model candidate now has explicit non-prefill dispatch;

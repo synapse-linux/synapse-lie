@@ -1,4 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
+
+The GLM worktree's first C17 loader/state slice reuses four unchanged first-party
+LIE contract/layout files recorded in `config/glm53-materialized-core.json`.
+Its new GGUF reader, model binder and tests are first-party MIT. Geometry and
+state precision are checked against the independently inspected original GGUF,
+official model config revision84c6a6aa and independently downloaded public
+antirez/ds4 GLM revisionb1b4ea03. No antirez engine/kernel code is incorporated
+in this slice. Full reference hashes and upstream license receipt are retained
+in `config/glm53-compatibility-audit.json`; see `docs/GLM53-CONTRACT.md`.
+
 # Gufo provenance
 
 `patches/gufo-q2.patch` modifies independently downloaded official Gufo

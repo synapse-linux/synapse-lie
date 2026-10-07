@@ -1,0 +1,234 @@
+{
+  "schema": "synapse-lie.glm53-loader-state-qualification.v1",
+  "branch": "feature/glm53-flash-antirez",
+  "base_checkpoint": "b9633f6828a3e06d3c946a8703266bb0dd826125",
+  "machine": "192.168.5.157",
+  "source_manifest_sha256": "62b3fffec8b997591677a1c75399d9c896c51a37fdaf5c8f6c8cece81f8c963b",
+  "source_files": {
+    "LICENSE": "7ea461cf01583ff889f2c0705702f4e97bc1751fd96d5381895754638dc1263d",
+    "cmake/glm53/CMakeLists.txt": "309b779d9650c7ee338915fb52f56f8974daa4ee199a03330688a575495868a2",
+    "config/glm53-compatibility-audit.json": "0665af0d9d5fa43293b43a28832e8926994ab83e6014685d09ff804cc13bc315",
+    "config/glm53-materialized-core.json": "1c0f7cc7c3ac4006d34dc7c44d9e293eaa9b57fc2fd202c9ccb4efe4953392d8",
+    "include/lie/executor.h": "f5e256c3175544480a06a733ea2a24036bad41a0b3479aa10f12fd1dc64525bb",
+    "include/lie/gguf.h": "5e82760ecb33eec29edd451c391e9722b72babee28e7929e86208ef5da8ccd0b",
+    "include/lie/glm53.h": "edc824658bb5e47408295aed222127f7d772121534c68775287d78a9eb0bbd51",
+    "include/lie/glm53_roles.def": "cf040b1019298971ab6b72f4c67a42db734f7f14d900fdb0173b90af2c064c29",
+    "include/lie/state.h": "d1ce59fab5b72dc8e23e7d3cdcc99676c0c51389516fc92818bbc1a8e880605a",
+    "src/gguf.c": "850560ba1edb64c33364ef6aac9ab06815ee9c94830d44ca6f4d87a4cb2e029a",
+    "src/models/glm53.c": "18c70e0ce5e9e11caa4020961702469da42a3b30fd0aea6c2cacf88b86eedf41",
+    "src/state_internal.h": "c9d2b3db1ee2a3f22c33155a2fb9d6e80f4e832d45af77d3e57713e7e4e70546",
+    "src/state_layout.c": "c6e7d7a0b1ca98f618e42c6bf09df66075b3b6f2e401c82f38bf5567090c156c",
+    "tests/data/glm53-tensors.json": "7d709c1e91f4459b6e1cf6cf1bb0d785bfe2def245fa22bf328cb3414b57f057",
+    "tests/gguf.c": "ee398a65e73df41f3de755645dc0a04ab072abcfa411eb6c03a376256dfef6c1",
+    "tests/glm53_fixture.c": "b5cccb2287eaddefeaf086be703b01d4593004d3797ff5396eebef80a85002ae",
+    "tests/glm53_fixture_test.py": "9466dcabda9199d89dd9dad7b234d1503201bfd5f88c179891017116145eb1dc",
+    "tools/glm53_inspect.c": "e407aed5b755851493de52b507349798af639e38f7f44f81ff79668abae302bc",
+    "tools/run-glm53-cpu-checks.py": "7f0e29f2a8ad6555a59958798e7e49c2320ea8a738d6887128193a8556928bee"
+  },
+  "command_results": {
+    "debug-configure": {
+      "command": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-cpu-r1/source/cmake/glm53",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-cpu-r1/build-debug",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_SANITIZERS=OFF"
+      ],
+      "started": "2026-10-07T17:43:11.083641+00:00",
+      "pid": 13573,
+      "proc_start": "1114791",
+      "exit_code": 0,
+      "finished": "2026-10-07T17:43:11.399090+00:00"
+    },
+    "debug-build": {
+      "command": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-cpu-r1/build-debug",
+        "-j2"
+      ],
+      "started": "2026-10-07T17:43:11.399302+00:00",
+      "pid": 13615,
+      "proc_start": "1114823",
+      "exit_code": 0,
+      "finished": "2026-10-07T17:43:11.715023+00:00"
+    },
+    "debug-ctest": {
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-cpu-r1/build-debug",
+        "--output-on-failure"
+      ],
+      "started": "2026-10-07T17:43:11.715737+00:00",
+      "pid": 13681,
+      "proc_start": "1114854",
+      "exit_code": 0,
+      "finished": "2026-10-07T17:43:12.484154+00:00"
+    },
+    "asan-configure": {
+      "command": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-cpu-r1/source/cmake/glm53",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-cpu-r1/build-asan",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_SANITIZERS=ON"
+      ],
+      "started": "2026-10-07T17:43:12.484664+00:00",
+      "pid": 13720,
+      "proc_start": "1114931",
+      "exit_code": 0,
+      "finished": "2026-10-07T17:43:12.750727+00:00"
+    },
+    "asan-build": {
+      "command": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-cpu-r1/build-asan",
+        "-j2"
+      ],
+      "started": "2026-10-07T17:43:12.751503+00:00",
+      "pid": 13755,
+      "proc_start": "1114958",
+      "exit_code": 0,
+      "finished": "2026-10-07T17:43:13.168180+00:00"
+    },
+    "asan-ctest": {
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-cpu-r1/build-asan",
+        "--output-on-failure"
+      ],
+      "started": "2026-10-07T17:43:13.168575+00:00",
+      "pid": 13821,
+      "proc_start": "1115000",
+      "exit_code": 0,
+      "finished": "2026-10-07T17:43:14.384664+00:00"
+    },
+    "original-catalog": {
+      "command": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-cpu-r1/build-debug/synapse-lie-glm53-inspect",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--context",
+        "131072"
+      ],
+      "started": "2026-10-07T17:43:14.384979+00:00",
+      "pid": 13907,
+      "proc_start": "1115121",
+      "exit_code": 0,
+      "finished": "2026-10-07T17:43:14.499958+00:00"
+    }
+  },
+  "original_catalog": {
+    "schema": "synapse-lie.glm53-admission.v1",
+    "architecture": "glm5-next",
+    "catalog_bytes": 9515198,
+    "data_offset": 9515200,
+    "tensor_count": 1412,
+    "weights_bytes": 96496299384,
+    "text_weights_bytes": 94219485432,
+    "trunk_layers": 45,
+    "kda_layers": 34,
+    "dsa_layers": 11,
+    "mtp_layers": 1,
+    "context_capacity": 131072,
+    "state_bytes": 1722491904,
+    "kda_bytes": 152633344,
+    "latent_bytes": 1476395008,
+    "pooled_bytes": 92274688,
+    "tail_bytes": 45056,
+    "token_logits_bytes": 1143808,
+    "bos": 154822,
+    "padding": 154821,
+    "stop_ids": [
+      154820,
+      154827,
+      154829
+    ],
+    "tensor_payload_read": false,
+    "gpu_access": false,
+    "ar_ready": false,
+    "mtp_ready": false,
+    "vision_ready": false,
+    "memory_fit_verified": false
+  },
+  "cases": {
+    "normal_ctest": 2,
+    "sanitized_ctest": 2,
+    "catalog_cases_per_suite": 27,
+    "every_truncated_prefix": 111,
+    "state_frontiers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      2047,
+      2048,
+      2049,
+      131071,
+      131072,
+      262144,
+      1048576
+    ]
+  },
+  "sanitizers": [
+    "AddressSanitizer",
+    "UndefinedBehaviorSanitizer",
+    "LeakSanitizer"
+  ],
+  "sanitizer_suppressions": false,
+  "collection": {
+    "files": 29,
+    "all_hashes_match": true,
+    "at": "2026-10-07T17:44:22.185305+00:00",
+    "archive_sha256": "62f55a32ee76f6751648466449b0173e3a62be7ee16fc9a7968140a3176594e3"
+  },
+  "release": {
+    "at": "2026-10-07T17:44:23.203374+00:00",
+    "cpu_children_complete": true,
+    "collected": true,
+    "gpu_admission": false,
+    "model_unchanged": true,
+    "success": true
+  },
+  "supervisor_exit_code": 0,
+  "model_before": {
+    "st_dev": 54,
+    "st_ino": 786094,
+    "st_size": 96505816384,
+    "st_mtime_ns": 1787989371366313995,
+    "st_ctime_ns": 1787989421761133727,
+    "st_atime_ns": 1787939182094821252
+  },
+  "model_after": {
+    "st_dev": 54,
+    "st_ino": 786094,
+    "st_size": 96505816384,
+    "st_mtime_ns": 1787989371366313995,
+    "st_ctime_ns": 1787989421761133727,
+    "st_atime_ns": 1787939182094821252
+  },
+  "gpu_run": false,
+  "tensor_payload_read": false,
+  "full_model_hash": false,
+  "memory_fit_qualified": false,
+  "ar_ready": false,
+  "quality_qualified": false,
+  "performance_qualified": false,
+  "pending": [
+    "C/HIP operator ABI and KDA/mHC/Q4 dense ports",
+    "GLM MLA/DSA and routed/shared FFN execution",
+    "glm4 tokenizer and chat/tools",
+    "device owner/flow integration and original-weight AR qualification",
+    "state transfers/cancellation/rollback qualification",
+    "embedded MTP and vision"
+  ]
+}

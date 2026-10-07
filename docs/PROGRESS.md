@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM C17 integration starts — 2026-10-07 UTC. Owned bounded GGUF catalog reader,
+exact original mixed-format tensor binder and KDA/DSA state description now
+build independently in `cmake/glm53`. Four verified LIE core ABI/layout files
+are materialized unchanged, without copying a provider/build tree. On .157,
+Debug CTest2/2 and unsuppressed ASan/UBSan/LSan CTest2/2 pass (27 catalog/binding
+cases,111 truncated prefixes and14 state frontiers through1M per suite).
+The native reader admits all1412 original-model tensors from9515198 catalog
+bytes; no tensor payload or GPU access. All29 artifacts collect/hash before
+CPU lease release17:44:23.203374UTC; supervisor actual0, model stats unchanged.
+No GLM AR, GPU, HTTP, tokenization, quality, performance or memory-fit claim.
+[Contracts and next numerical integration](GLM53-CONTRACT.md),
+[qualification](../config/glm53-loader-state-qualification.json).
+
 GLM compatibility audit — 2026-10-07 UTC. The .157 bounded read-only catalog
 inspection and CPU fixture exit0. Existing96.5GB file is `glm5-next`,45+1
 layers, native1M metadata and1412 tensors: IQ2_XXS86/Q2_K43/Q4_K68/Q8_0450/

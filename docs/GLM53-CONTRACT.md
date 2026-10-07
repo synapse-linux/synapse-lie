@@ -1,0 +1,151 @@
+<!-- SPDX-License-Identifier: MIT -->
+# GLM5.3 C17 model admission and state contract
+
+This is the first implemented integration slice, qualified on .157 on2026-10-07.
+It provides a reusable C17 static library and an inspection executable. There is
+no GLM model forward, GPU dispatch, HTTP provider or prefix transfer yet.
+
+## Build and qualification
+
+```sh
+cmake -S cmake/glm53 -B .deps/glm53-build -DCMAKE_BUILD_TYPE=Debug
+cmake --build .deps/glm53-build -j2
+```
+
+On the coordinated .157 CPU window, run focused CTest on this build and another
+configured with `-DLIE_SANITIZERS=ON`. Actual results: Debug2/2 and sanitized2/2
+pass, with leak detection enabled, halt-on-error and no suppressions. The native
+original-GGUF command also exits0:
+
+```sh
+synapse-lie-glm53-inspect /home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf --context 131072
+```
+
+The runner uses only the original CPU lease, without recreating it, and no GPU
+admission. All29 evidence files were collected and SHA-256 verified locally
+at17:44:22.185305UTC; the supervisor completed with exit0 and released the CPU
+lease at17:44:23.203374UTC. The model's device/inode/size/mtime/ctime/atime remain
+unchanged. Raw command exits, input hashes, sanitizer logs and source archive
+are retained in `evidence/glm53-cpu-r1` (about216KiB). Source/build remain under
+the persistent `.157/run/glm53-cpu-r1` directory; no existing remote data was removed.
+[Tracked qualification receipt](../config/glm53-loader-state-qualification.json).
+
+Tests use synthetic tokenizer strings and the independently captured tensor
+catalog. They exercise admission and state geometry; they cannot infer or
+establish tokenizer equivalence. The separate original-GGUF command uses the
+actual metadata and catalog, reading exactly9515198 bytes and zero tensor bytes.
+
+## Catalog ownership and bounds
+
+[`lie/gguf.h`](../include/lie/gguf.h) exposes an opaque immutable catalog. File
+open uses `O_RDONLY|O_NOFOLLOW|O_NOATIME`; inability to preserve atime is an error.
+Only regular files are admitted, with an owned descriptor retained until close.
+Identity is checked after parsing and can be checked again before later use.
+This is mutation detection, not a payload checksum or cryptographic identity.
+No pointer to an upstream model, GPU object or backend session crosses this ABI.
+
+The reader consumes exact fields without read-ahead into weights. Limits:
+32MiB catalog,16384 tensors,8192 metadata entries,255-byte names and2M array
+elements. GGUFv3 little-endian only; nested arrays and unknown metadata kinds
+are refused. Overflow, block alignment, zero dimensions, duplicate names,
+overlapping tensor extents and extents outside the file are checked. Supported
+catalog types are F32/F16/BF16/Q8_0/Q2_K/Q4_K/IQ2_XXS; the GLM binder imposes
+the stricter original-model role/type contract.
+
+Metadata and tensor views are borrowed from their catalog. The memory-input
+entry point copies its consumed input and validates *logical* extents; it cannot
+prove that weight bytes exist. The file entry point verifies actual file size.
+Closing is idempotent and releases the descriptor and all owned memory.
+
+## Model admission and execution boundary
+
+[`lie/glm53.h`](../include/lie/glm53.h) uses existing `lie_status`/`lie_error`
+types. `lie_glm53_model_admit` atomically transfers catalog ownership on success.
+On failure it returns an explicit diagnostic, leaves the catalog with its
+caller and publishes no partial model. Execution remains `LIE_UNSUPPORTED`;
+`ar_ready`, `mtp_ready` and `vision_ready` remain false.
+
+The binder validates every required architecture value, layer ordering,
+tokenizer metadata shape, original tensor rank/dimensions/type and complete
+tensor coverage.56 role definitions bind1412 tensors:45 trunk layers (34KDA,
+11DSA), a separate MTP layer45 and global embeddings/head. MTP weights are
+recognized but excluded from the text trunk byte count. Unknown variants are
+refused before allocation or dispatch, without fallback to Qwen.
+
+Weights retain the original IQ2_XXS gate/up experts, Q2_K down experts, Q4_K
+dense KDA Q/K, Q8_0 shared/dense projections, BF16 and F32 tensors. Binding
+does not decompress them or introduce another quantization. Original payload
+bytes total96496299384; the text-only subset totals94219485432. Neither number
+is measured GPU residency or peak process memory.
+
+The model retains BOS154822, padding154821 and all three stop IDs:
+154820/154827/154829. Padding is not silently changed to the official config's
+154820. Tokenizer preprocessing and chat rendering still require implementation
+and comparison; accepting their metadata does not implement those functions.
+
+## State geometry and frontier
+
+The existing state ABI2 layout builder/validator is reused unchanged. GLM uses
+representation`0x474c5301`, a live model/configuration domain and separate
+latent/pool/tail component roles. `state_accept` recreates the expected layout
+and checks every field before any future transfer. It refuses foreign domains,
+Qwen layouts, altered precision, MTP state, missing sections and inconsistent
+frontiers. There is no implemented capture, restore, cancellation or rollback.
+
+Persistent trunk state follows the pinned antirez GPU graph's precision:
+
+| Component | Per-layer row-major shape | Precision |
+|---|---|---|
+| KDA convolution history (34 layers) |3 projections ×3 history ×64 heads ×128 channels|F32|
+| KDA recurrence (34 layers) |64 ×128 ×128|F32|
+| DSA latent cache (11 layers) |valid tokens ×512|F16|
+| DSA pooled index keys (11 layers) |floor(valid tokens/4) ×128|F16|
+| DSA pool tails (11 layers) |2 key/gate arrays ×4 slots ×128|F32|
+
+Capacity reserves ceil(context/4) pooled rows. A snapshot includes only completed
+pooled rows, omits the empty pooled section before token4, and preserves all tail
+slots plus the `tokens%4` frontier. KDA state remains fixed; token IDs and current
+logits are included. These are completed AR frontiers: an executor must finish
+or roll back state mutation before publishing one.
+
+| Context capacity | Planned persistent state bytes | GiB |
+|---|---:|---:|
+|2048|177816576|0.166|
+|131072|1722491904|1.604|
+|262144|3291685888|3.066|
+|1048576|12706849792|11.834|
+
+These are arithmetic plans, not memory-fit tests. They exclude weights,
+activations, numerical scratch, allocator/driver overhead, model temporaries,
+rollback copies and MTP/vision. No1M serving claim follows from this table.
+The fixed KDA state is152633344 bytes (145.5625MiB).
+
+## Observability and remaining work
+
+The inspector emits deterministic locale-neutral JSON schema
+`synapse-lie.glm53-admission.v1`: catalog and payload byte counts, layer counts,
+stop/padding IDs and persistent-state categories. It explicitly reports
+`tensor_payload_read:false`, `gpu_access:false`, `ar_ready:false` and
+`memory_fit_verified:false`. It publishes no token-rate or inference metric.
+The shared HTTP and reactive flow remain unchanged by this slice.
+
+Next: narrow C/HIP numerical calls for dense Q4_K, KDA and mHC; original-format
+MoE/shared FFN and latent MLA/DSA; GLM tokenizer/template; then the C17 model
+executor under the existing device owner/flow. Component GPU qualification and
+original-weight AR quality/performance need fresh coordinated GPU admission.
+State transfers/rollback, MTP and vision require their own later qualification.
+
+## Provenance
+
+The four unchanged first-party core files and their hashes are in
+[`glm53-materialized-core.json`](../config/glm53-materialized-core.json), from
+the verified retained LIE capsule at15c60821. No parent source was modified.
+The new parser/binder and tests are first-party MIT. Tensor geometry comes from
+the independently saved original GGUF catalog; metadata is cross-checked with
+the official model revision84c6a6aa. State geometry and precision were checked
+against independently downloaded public antirez/ds4 revisionb1b4ea03,
+`ds4.c` (`glm_graph_compact_cache_elem_bytes`, graph allocation and snapshot
+frontier helpers) and `rocm/ds4_rocm_glm.cuh` (KDA state indexing).
+No antirez engine or numerical kernel implementation is copied in this slice;
+no sibling DS4 source/build/artifact is used. Reference hashes and license
+receipt remain in the preceding [compatibility audit](GLM53-FLASH-INTEGRATION.md).

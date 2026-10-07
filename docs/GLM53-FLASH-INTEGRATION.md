@@ -5,8 +5,20 @@ This worktree starts from Q2 checkpoint
 `da66cdfe6d285297718ea73973f550cb61540e3d`, after the IQ2 scalar LDS
 component completed and its .157 GPU window was released. The owner
 explicitly requested this current-branch fork. Branch:
-`feature/glm53-flash-antirez`. The first compatibility audit is complete;
-GLM model execution is not implemented or qualified.
+`feature/glm53-flash-antirez`. The compatibility audit and first C17 loader/state
+slice are complete. GLM GPU model execution is not implemented or qualified.
+
+The owner authorized implementation with the existing material. Task-owned
+`src/gguf.c` and `src/models/glm53.c` now read and bind the original mixed-format
+catalog, distinguish trunk/MTP weights and describe KDA/DSA state behind the
+existing LIE execution/status and state ABI. Four unchanged core contract/layout
+files were materialized from the verified LIE capsule (20435 bytes); no complete
+provider, build tree or model was duplicated. The native C17 reader successfully
+admits the original .157 model catalog. Debug CTest2/2 and unsuppressed
+ASan/UBSan/LSan CTest2/2 pass: 27 catalog/binding cases per suite, every111
+truncated prefix of the small parser fixture, and14 state frontiers through1M.
+[Owned contracts and reproducible build](GLM53-CONTRACT.md),
+[qualification receipt](../config/glm53-loader-state-qualification.json).
 
 The owner-selected model already exists on `192.168.5.157`:
 `/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf`.
@@ -47,18 +59,19 @@ is a separate frozen source capsule at commit15c60821 with the recorded edits;
 the numerical provider derives from official Gufo pinf783fedb. All333 core
 files and1032 retained-provider files verify against the inherited manifests.
 The parent worktree is read-only reference storage, not this branch's editable
-source. Prepare task-owned source before implementation.
+source. The first four task-owned core files are recorded in
+[the materialization manifest](../config/glm53-materialized-core.json).
 
 | Area | Current implementation | GLM integration required |
 |---|---|---|
-| Model admission | Adapter explicitly constructs Qwen Flash-Next; config requires `qwen4exp` | `glm5-next` config, tensor binder and explicit provider selection |
+| Model admission | Qwen adapter remains Qwen-specific | C17 `glm5-next` catalog/config and exact tensor binder implemented; GPU provider selection still pending |
 | Dense Q4_K | Codec exists in routed-expert paths; Qwen dense binder/dispatch excludes it | Original Q4_K KDA Q/K dense dispatch, for decode and prefill |
 | Experts | IQ2/Q2/Q8 numerical paths exist |4096/2048/288/top8 geometry, sigmoid router/bias, normalized weights×2.5 and SwiGLU clamp10 |
 | KDA | Qwen GDN and its state/history are model-specific | Per-channel KDA gates, three convolution histories and FP32 recurrent state |
 | Attention | Qwen GQA/QSA and DeepSeek-specific operations | Zero-RoPE MLA with latent512 cache, pool4 DSA indexer/top2048/tail semantics |
 | Hyper-connections | Qwen low-rank mixer | Direct16384→24 BF16 projection and mHC Sinkhorn; examine official Gufo DeepSeek helpers |
 | Tokenization/chat | Qwen tokenizer has explicit `qwen35` preprocessing; Qwen chat renderer | `glm4` preprocessing, GLM reasoning/tool template, correct physical IDs and stop handling |
-| State/cancellation | C17 worker/flow and versioned state envelopes are reusable; payload is Qwen-specific | GLM geometry/frontier/rollback and snapshot identity; no Qwen payload reinterpretation |
+| State/cancellation | Existing C17 state layout ABI now reused by GLM | GLM geometry, completed frontier and domain/layout validation implemented; allocation, transfers, cancellation and rollback still pending |
 | MTP/vision | Separate Qwen predictor/vision contracts | Embedded layer45 and explicit existing vision sidecar, after text AR qualification |
 
 The GGUF stop IDs are154820/154827/154829. Its padding ID154821 differs from
@@ -75,10 +88,10 @@ imported from the sibling CachyOS/DS4 workspace and no DS4 service is changed.
 
 ## Next implementation slices
 
-1. Materialize a bounded GLM-owned source/build slice from the recorded LIE core
-   and pinned numerical references. Add exact model admission and unsupported
-   capability reporting. Preserve the existing GGUF and mmap/read-only storage.
-2. Bind original-format dense/expert projections and port KDA/mHC operations
+1. Completed: bounded C17 catalog/config/binder and state description, with
+   explicit unavailable execution capabilities. Preserves original GGUF formats
+   and read-only/noatime identity. No full-model mapping or registration yet.
+2. Connect the bound original-format dense/expert projections and port KDA/mHC operations
    through a narrow device ABI; use the actual GLM shapes and precision contracts.
 3. Add latent MLA/DSA, complete GLM state accounting and text AR execution under
    the existing C17 device owner. Establish one matched original-GGUF reference
@@ -104,7 +117,7 @@ services, caches, model files and evidence must remain unchanged.
 
 [Fork receipt](../config/glm53-flash-integration-fork-plan.json).
 
-## Validation of this audit
+## Validation of the preceding audit
 
 The .157 CPU header fixture passes exact catalog/shape parsing, every truncated
 prefix, oversized count/string rejection and read-only file identity checks.
