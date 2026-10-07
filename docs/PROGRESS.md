@@ -1,6 +1,39 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original weight ReadAhead and GPU preparation source — 2026-10-08
+
+`lie_weight_runs` preserves first-shard occurrence, stable physical offsets,
+128 MiB runs/1 MiB gaps and standalone oversized tensors. Shared C17
+`lie_weight_ahead` adds eight lazy independent read workers and individual
+run futures, named take/poll/drop, complete host/packet admission, explicit
+consumer loans and retained failed cleanup. Started reads survive drops and
+other runs' failures. The existing FIFO I/O queue's helper workers are not
+misrepresented as independent ReadAhead jobs.
+
+The checkpoint index now retains original insertion ordinals while existing
+name-sorted indices stay stable. Qwen metadata queues current/next decoder and
+loaded MTP groups in that order, excluding `.ngram_embedding.` tables.
+The CUDA backend source submits one H2D upload per run, individual GPU D2D
+clones, one upload event and compute-stream waits without CPU readback. It
+requires a genuinely shared native cached allocator; the creator-only
+inference allocator cannot be called from its preparatory workers.
+
+GPU preparation source adds raw plane concatenation, fragment/tiled bit
+packing and the complete original expert packing kernel with group32/group64
+launch geometry, followed by the original dimension3 expert stack. Fragment
+packing retains 4096-row chunks; no numerical model forward runs on the CPU.
+Native fragment/tiled kernels express the original bit mapping directly;
+their CUDA launch/intermediate equivalence still needs SDK/model acceptance.
+
+This is uncompiled, untested source and is not selected by the resident loader.
+The owner explicitly reiterated that tests must wait until functional blocks
+are completed; no configuration, build, CTest, sanitizer, remote or GPU run
+is invoked for this block. Shared cross-stream allocator/event retention,
+actual loader/packing selection, two-layer retirement and fine component/RoPE
+order remain next. Original-weight numerical and repeated matched performance
+acceptance remains open. [Detailed source contract](CUDA-WEIGHT-READ-AHEAD.md).
+
 ## Original Reader byte flow selects actual embedding — 2026-10-08
 
 Shared C17 `lie_direct_reader` preserves host/device O_DIRECT alignment,

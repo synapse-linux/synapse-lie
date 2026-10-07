@@ -1,0 +1,115 @@
+/* SPDX-License-Identifier: MIT */
+#include "lie/cuda_weight_pack.h"
+#include <stdio.h>
+static lie_status fail(lie_error *e,lie_status s,const char *m) {
+    if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s;
+}
+static int span(lie_cuda_span s,uint64_t bytes,unsigned alignment) {
+    uintptr_t p=(uintptr_t)s.data;
+    return p && !(p%alignment) && bytes<=s.bytes && bytes<=SIZE_MAX && bytes<=UINTPTR_MAX-p;
+}
+static int overlap(lie_cuda_span a,uint64_t n,lie_cuda_span b,uint64_t m) {
+    uintptr_t x=(uintptr_t)a.data,y=(uintptr_t)b.data;
+    return x<=y?y-x<n:x-y<m;
+}
+static lie_status planes(const lie_cuda_span src[3],const uint64_t sn[3],
+    const lie_cuda_span dst[3],const uint64_t dn[3],lie_error *e) {
+    const unsigned alignment[]={4,2,2};
+    for(unsigned i=0;i<3;++i) {
+        if(!span(src[i],sn[i],alignment[i]) || !span(dst[i],dn[i],alignment[i]))
+            return fail(e,LIE_INVALID,"Invalid CUDA weight packing plane");
+        for(unsigned j=0;j<i;++j)if(overlap(dst[i],dn[i],dst[j],dn[j]))
+            return fail(e,LIE_INVALID,"CUDA weight packing output planes overlap");
+        for(unsigned j=0;j<3;++j)if(overlap(dst[i],dn[i],src[j],sn[j]))
+            return fail(e,LIE_INVALID,"CUDA weight packing output overlaps a source plane");
+    }
+    return LIE_OK;
+}
+lie_status lie_cuda_weight_pack_plan(const lie_cuda_weight_pack_args *a,lie_cuda_weight_pack_sizes *out,lie_error *e) {
+    if(!a || !out || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) || !a->rows || a->rows>1048576 ||
+       !a->columns || a->columns>1048576 || (a->layout!=LIE_CUDA_WEIGHT_FRAGMENT && a->layout!=LIE_CUDA_WEIGHT_TILED))
+        return fail(e,LIE_INVALID,"Invalid CUDA matrix packing geometry");
+    lie_cuda_weight_pack_sizes sizes;lie_status s=lie_affine4_plan(a->rows,a->columns,0,&sizes.raw,e);if(s!=LIE_OK)return s;
+    s=a->layout==LIE_CUDA_WEIGHT_FRAGMENT?lie_affine4_plan(a->rows,a->columns,1,&sizes.packed,e):
+        lie_affine4_tiled_plan(a->rows,a->columns,&sizes.packed,e);
+    if(s!=LIE_OK)return s;
+    if(sizes.packed.words_bytes/4>UINT64_C(2147483647)*256)
+        return fail(e,LIE_RESOURCE_LIMIT,"CUDA matrix packing launch exceeds grid limits");
+    *out=sizes;return LIE_OK;
+}
+lie_status lie_cuda_weight_pack_validate(const lie_cuda_weight_pack_args *a,lie_cuda_weight_pack_sizes *out,lie_error *e) {
+    lie_cuda_weight_pack_sizes sizes;lie_status s=lie_cuda_weight_pack_plan(a,&sizes,e);if(s!=LIE_OK)return s;
+    if(!out || !a->stream)return fail(e,LIE_INVALID,"Missing CUDA matrix packing stream or plan output");
+    lie_cuda_span src[]={a->words,a->scales,a->biases},dst[]={a->out_words,a->out_scales,a->out_biases};
+    uint64_t sn[]={sizes.raw.words_bytes,sizes.raw.biases_offset-sizes.raw.scales_offset,sizes.raw.bytes-sizes.raw.biases_offset};
+    uint64_t dn[]={sizes.packed.words_bytes,sizes.packed.biases_offset-sizes.packed.scales_offset,sizes.packed.bytes-sizes.packed.biases_offset};
+    s=planes(src,sn,dst,dn,e);if(s==LIE_OK)*out=sizes;return s;
+}
+lie_status lie_cuda_weight_stack_plan(const lie_cuda_weight_stack_args *a,lie_affine4_layout *out,lie_error *e) {
+    if(!a || !out || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) || !a->count || a->count>64 ||
+       !a->parts || (uintptr_t)a->parts%_Alignof(lie_cuda_weight_stack_part) || !a->columns || a->columns>1048576)
+        return fail(e,LIE_INVALID,"Invalid CUDA matrix stack geometry");
+    uint32_t rows=0;
+    for(uint32_t i=0;i<a->count;++i) {
+        if(!a->parts[i].rows || a->parts[i].rows>1048576-rows)
+            return fail(e,LIE_RESOURCE_LIMIT,"CUDA stacked rows exceed the model preparation bound");
+        rows+=a->parts[i].rows;
+    }
+    return lie_affine4_plan(rows,a->columns,0,out,e);
+}
+lie_status lie_cuda_weight_stack_validate(const lie_cuda_weight_stack_args *a,lie_affine4_layout *out,lie_error *e) {
+    lie_affine4_layout total;lie_status s=lie_cuda_weight_stack_plan(a,&total,e);if(s!=LIE_OK)return s;
+    if(!out || !a->stream)return fail(e,LIE_INVALID,"Missing CUDA matrix stack stream or plan output");
+    lie_cuda_span dst[]={a->words,a->scales,a->biases};
+    uint64_t dn[]={total.words_bytes,total.biases_offset-total.scales_offset,total.bytes-total.biases_offset};
+    const unsigned alignment[]={4,2,2};
+    for(unsigned i=0;i<3;++i) {
+        if(!span(dst[i],dn[i],alignment[i]))return fail(e,LIE_INVALID,"Invalid CUDA stacked output plane");
+        for(unsigned j=0;j<i;++j)if(overlap(dst[i],dn[i],dst[j],dn[j]))
+            return fail(e,LIE_INVALID,"CUDA stacked output planes overlap");
+    }
+    for(uint32_t i=0;i<a->count;++i) {
+        lie_affine4_layout raw;s=lie_affine4_plan(a->parts[i].rows,a->columns,0,&raw,e);if(s!=LIE_OK)return s;
+        lie_cuda_span src[]={a->parts[i].words,a->parts[i].scales,a->parts[i].biases};
+        uint64_t sn[]={raw.words_bytes,raw.biases_offset-raw.scales_offset,raw.bytes-raw.biases_offset};
+        for(unsigned j=0;j<3;++j) {
+            if(!span(src[j],sn[j],alignment[j]))return fail(e,LIE_INVALID,"Invalid CUDA stacked source plane");
+            for(unsigned k=0;k<3;++k)if(overlap(dst[k],dn[k],src[j],sn[j]))
+                return fail(e,LIE_INVALID,"CUDA stacked output overlaps an input plane");
+        }
+    }
+    *out=total;return LIE_OK;
+}
+lie_status lie_cuda_expert_pack_plan(const lie_cuda_expert_pack_args *a,lie_cuda_expert_pack_sizes *out,lie_error *e) {
+    if(!a || !out || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) || !a->experts || a->experts>65535 ||
+       !a->rows || a->rows%32 || a->rows/32>65535 || !a->columns || a->columns>1048576 ||
+       (a->group!=32 && a->group!=64) || a->columns%a->group)
+        return fail(e,LIE_INVALID,"Invalid original CUDA expert packing geometry");
+    uint64_t rows=(uint64_t)a->experts*a->rows,words=rows*(a->columns/2),params=rows*(a->columns/a->group)*2;
+    uint64_t blocks=(rows/32)*(a->columns/a->group);uint32_t block_bytes=(128*(a->group/32)+32)*4;
+    if(blocks>SIZE_MAX/block_bytes || words>SIZE_MAX || params>SIZE_MAX)
+        return fail(e,LIE_RESOURCE_LIMIT,"CUDA expert packing exceeds address space");
+    *out=(lie_cuda_expert_pack_sizes){words,params,blocks*block_bytes,blocks,block_bytes};return LIE_OK;
+}
+lie_status lie_cuda_expert_pack_validate(const lie_cuda_expert_pack_args *a,lie_cuda_expert_pack_sizes *out,lie_error *e) {
+    lie_cuda_expert_pack_sizes sizes;lie_status s=lie_cuda_expert_pack_plan(a,&sizes,e);if(s!=LIE_OK)return s;
+    if(!out || !a->stream)return fail(e,LIE_INVALID,"Missing CUDA expert packing stream or plan output");
+    lie_cuda_span src[]={a->words,a->scales,a->biases};uint64_t n[]={sizes.words,sizes.parameters,sizes.parameters};
+    if(!span(a->output,sizes.output,4))return fail(e,LIE_INVALID,"Invalid CUDA packed expert output");
+    for(unsigned i=0;i<3;++i)if(!span(src[i],n[i],i?2:4) || overlap(src[i],n[i],a->output,sizes.output))
+        return fail(e,LIE_INVALID,"Invalid or overlapping CUDA expert packing input");
+    *out=sizes;return LIE_OK;
+}
+lie_status lie_cuda_expert_stack_validate(const lie_cuda_expert_stack_args *a,lie_cuda_expert_pack_sizes *out,lie_error *e) {
+    if(!a || !out || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) || !a->matrices || a->matrices>2 || !a->stream)
+        return fail(e,LIE_INVALID,"Invalid CUDA original expert stack");
+    lie_cuda_expert_pack_args shape={.abi_version=1,.struct_bytes=sizeof(shape),.experts=a->experts,
+        .rows=a->rows,.columns=a->columns,.group=a->group};
+    lie_cuda_expert_pack_sizes sizes;lie_status s=lie_cuda_expert_pack_plan(&shape,&sizes,e);if(s!=LIE_OK)return s;
+    if(sizes.output>SIZE_MAX/a->matrices || !span(a->output,sizes.output*a->matrices,4))
+        return fail(e,LIE_INVALID,"Invalid CUDA original expert stack destination");
+    for(uint32_t i=0;i<a->matrices;++i)if(!span(a->input[i],sizes.output,4) ||
+        overlap(a->input[i],sizes.output,a->output,sizes.output*a->matrices))
+        return fail(e,LIE_INVALID,"Invalid or overlapping CUDA original expert stack input");
+    *out=sizes;return LIE_OK;
+}

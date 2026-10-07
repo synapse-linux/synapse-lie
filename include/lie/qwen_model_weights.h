@@ -54,6 +54,8 @@ lie_status lie_qwen_model_weights_bind_load(const lie_weight_index *,const lie_q
 void lie_qwen_model_weights_close(lie_qwen_model_weights **);
 const lie_qwen_mlx_config *lie_qwen_model_weights_config(const lie_qwen_model_weights *);
 const lie_qwen_mlx_config *lie_qwen_model_weights_checkpoint_config(const lie_qwen_model_weights *);
+/* Immutable borrowed metadata; parent lifetime is unchanged. */
+const lie_weight_index *lie_qwen_model_weights_index(const lie_qwen_model_weights *);
 lie_status lie_qwen_model_weights_info(const lie_qwen_model_weights *,lie_qwen_model_weight_info *,lie_error *);
 /* Arena bytes include 16-byte alignment between objects. Staging is the peak
  * requested host allocation; temporary_device_bytes is additional to the arena.

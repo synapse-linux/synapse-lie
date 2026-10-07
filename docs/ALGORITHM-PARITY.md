@@ -46,6 +46,12 @@ CUDA/C++ ports remain isolated from C17 control; full CUDA removal is not claime
 - [ ] Matched repeated original/native cold/warm PP/TG performance, including
   the required long physical prompts and actual fit/quality boundaries.
 
+Source-only ReadAhead/packing work now supplies eight per-run futures, original
+insertion-order queue metadata, side-stream GPU cuts and matrix/expert packing.
+It is uncompiled, untested and not selected by the resident loader; the entries
+above remain unchecked. The owner requested postponing tests until the remaining
+functional blocks are integrated. [Exact scope](CUDA-WEIGHT-READ-AHEAD.md).
+
 Grammar, probability capture, sampling/reduction and copy-drafting source
 ports are present in the shared implementation and selected request path;
 their complete installed numerical/artifact acceptance stays unchecked above.

@@ -15,6 +15,13 @@ numerical source is changed by this checkpoint.
 
 ## Required original order
 
+The next unqualified source block is in
+[CUDA-WEIGHT-READ-AHEAD.md](CUDA-WEIGHT-READ-AHEAD.md): original per-run workers,
+queue metadata, GPU uploads/cuts and GPU preparation primitives. It is not yet
+selected by the resident loader. Tests are deferred at the owner's explicit
+request until functional integration; previous qualified controls do not
+qualify these changed sources.
+
 Depth determines whether MTP weights and draft-vocabulary selection are loaded,
 including when a request later chooses AR. Depth0 omits MTP loading; positive
 depth AR retains the primary MTP model and uses the lazy independent serial

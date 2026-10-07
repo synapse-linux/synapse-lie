@@ -1,6 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+## Weight preparation source extension — unqualified
+
+Additive headers `weight_runs.h`, `weight_ahead.h`, `qwen_weight_ahead.h`,
+`cuda_weight_ahead.h` and `cuda_weight_pack.h` add bounded cold-loading
+preparation contracts. Existing executor/model/state argument layouts stay
+unchanged. The generic and CUDA upload backends use explicit ABI1 sizes;
+their contexts and model/index/Reader/notice parents remain borrowed through
+actual callback, packet and consumer retirement. Reader adds a metadata-only
+complete host allocation plan. The index adds insertion-ordinal lookup and
+immutable physical source projection without changing name-sorted indices.
+
+ReadAhead worker callbacks own byte I/O, H2D upload, D2D cuts and upload-event
+recording only. Model forward remains on the inference creator. Named take
+waits its HOST future, then borrows a GPU cut after a compute-stream wait.
+Explicit consumer release requires actual completion and adds no GPU fence.
+CUDA allocation callbacks must support the side queue and foreign workers;
+the existing creator-only inference allocator cannot satisfy that contract.
+Packing APIs take disjoint borrowed device spans and enqueue without allocation,
+CPU readback, dequantization or host synchronization. Partial enqueue failures
+retain all input/output/stream parents until checked completion.
+
+These additions are uncompiled, untested and not selected by the resident
+loader. Tests are deferred at the owner's request until remaining functional
+integration. [Scope and acceptance](CUDA-WEIGHT-READ-AHEAD.md).
+
 ## Selected original checkpoint reader
 
 `direct_reader.h` adds an opaque C17 host/device byte reader with an explicit

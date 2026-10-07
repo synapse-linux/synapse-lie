@@ -187,6 +187,23 @@ lie_status lie_direct_host_close(lie_direct_host **out,lie_error *e) {
     }
     atomic_fetch_sub(&r->loans,1);free(h);*out=NULL;return LIE_OK;
 }
+lie_status lie_direct_reader_host_plan(const lie_weight_source *source,uint32_t pinned,uint64_t *out,lie_error *e) {
+    if(!out || pinned>1)return fail(e,LIE_INVALID,"Invalid direct host read plan");
+    lie_status s=lie_weight_source_check(source,e);if(s!=LIE_OK)return s;
+    uint64_t allocation=source->bytes,clone=0;
+    if(source->bytes) {
+        if(source->offset+source->bytes>UINT64_MAX-(LIE_DIRECT_READ_ALIGN-1u))
+            return fail(e,LIE_RESOURCE_LIMIT,"Direct host alignment envelope overflows");
+        uint64_t lo=source->offset&~(uint64_t)(LIE_DIRECT_READ_ALIGN-1u);
+        uint64_t span=up(source->offset+source->bytes)-lo;
+        if(span>UINT64_MAX-LIE_DIRECT_READ_ALIGN)return fail(e,LIE_RESOURCE_LIMIT,"Direct host allocation overflows");
+        allocation=span+LIE_DIRECT_READ_ALIGN;clone=pinned?0:source->bytes;
+    }
+    if(allocation>SIZE_MAX || clone>SIZE_MAX || allocation>UINT64_MAX-sizeof(lie_direct_host) ||
+       clone>UINT64_MAX-sizeof(lie_direct_host)-allocation)
+        return fail(e,LIE_RESOURCE_LIMIT,"Direct host read plan exceeds address space");
+    *out=sizeof(lie_direct_host)+allocation+clone;return LIE_OK;
+}
 lie_status lie_direct_reader_host(lie_direct_reader *r,const lie_weight_source *source,uint32_t pinned,uint64_t budget,lie_direct_host **out,lie_error *e) {
     if(!r || !out || *out || pinned>1)return fail(e,LIE_INVALID,"Invalid direct host read destination");
     if(!owner(r) && !atomic_load(&r->borrowers))return fail(e,LIE_WRONG_OWNER,"Foreign direct host read requires a creator-held borrow");

@@ -113,6 +113,7 @@ error:lie_qwen_model_weights_close(&w);return s;
 }
 const lie_qwen_mlx_config *lie_qwen_model_weights_config(const lie_qwen_model_weights *w) { return w?&w->config:NULL; }
 const lie_qwen_mlx_config *lie_qwen_model_weights_checkpoint_config(const lie_qwen_model_weights *w) { return w?&w->checkpoint:NULL; }
+const lie_weight_index *lie_qwen_model_weights_index(const lie_qwen_model_weights *w) { return w?w->index:NULL; }
 const lie_qwen_layer_weights *lie_qwen_model_weights_layer(const lie_qwen_model_weights *w,uint32_t layer) { return w && layer<w->config.layers?&w->layer[layer]:NULL; }
 const lie_qwen_io_weights *lie_qwen_model_weights_io(const lie_qwen_model_weights *w) { return w?w->io:NULL; }
 const lie_qwen_hc_weights *lie_qwen_model_weights_mixer(const lie_qwen_model_weights *w) { return w?w->mixer:NULL; }

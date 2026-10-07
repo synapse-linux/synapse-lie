@@ -161,6 +161,11 @@ void lie_weight_index_close(lie_weight_index **);
 lie_weight_index_stats lie_weight_index_get_stats(const lie_weight_index *);
 size_t lie_weight_index_find(const lie_weight_index *, const char *name);
 const lie_weight_info *lie_weight_index_at(const lie_weight_index *, size_t);
+/* Original weight_map insertion ordinal to stable name-sorted index. Keeping
+ * both orders lets read-ahead preserve first-shard occurrence without changing
+ * existing lookup/binding indices. SIZE_MAX means an invalid ordinal. */
+size_t lie_weight_index_original(const lie_weight_index *,size_t ordinal);
+lie_status lie_weight_index_source(const lie_weight_index *,size_t,lie_weight_source *,lie_error *);
 lie_status lie_weight_index_read(const lie_weight_index *, size_t, uint64_t offset,
                                 void *out, size_t bytes, lie_error *);
 /* Resolve stem.weight, stem.scales and stem.biases across indexed shards. */

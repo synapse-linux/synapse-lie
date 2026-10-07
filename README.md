@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The next source block adds original weight ReadAhead futures, eight independent
+lazy workers, insertion-order current/next-layer metadata, side-stream GPU
+uploads/cuts and GPU matrix/expert packing. These additions are not compiled,
+tested or selected by the resident loader yet. The owner requested deferred
+testing until the remaining functional blocks are integrated. Shared cached
+cross-stream allocation, concrete consumer retirement and complete loading
+selection remain required. [Source scope](docs/CUDA-WEIGHT-READ-AHEAD.md).
+
 The actual serial loader now selects the original C17 O_DIRECT Reader for raw
 embedding upload: 64 MiB pieces, two pinned slots, alternating event reuse and
 EINVAL-only buffered fallback. Shared HOST/device byte-flow and retirement

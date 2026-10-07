@@ -51,6 +51,9 @@ lie_status lie_direct_reader_device(lie_direct_reader *,const lie_weight_source 
  * closing the reader. Close/unpin require externally quiescent callbacks. */
 lie_status lie_direct_reader_pin(lie_direct_reader *,lie_error *);
 lie_status lie_direct_reader_unpin(lie_direct_reader *,lie_error *);
+/* Metadata-only complete host allocation/alignment-clone envelope, valid for
+ * either current direct mode or its sticky buffered fallback. */
+lie_status lie_direct_reader_host_plan(const lie_weight_source *,uint32_t pinned,uint64_t *,lie_error *);
 lie_status lie_direct_reader_host(lie_direct_reader *,const lie_weight_source *,uint32_t pinned,uint64_t budget,lie_direct_host **,lie_error *);
 const void *lie_direct_host_data(const lie_direct_host *);
 size_t lie_direct_host_bytes(const lie_direct_host *);

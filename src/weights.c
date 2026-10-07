@@ -361,12 +361,13 @@ lie_status lie_weight_read(const lie_weight_file *f, size_t i, uint64_t offset,
     return LIE_OK;
 }
 
-typedef struct { char *name; size_t tensor_index; uint32_t shard; } index_entry;
+typedef struct { char *name; size_t tensor_index; uint32_t shard;size_t ordinal; } index_entry;
 typedef struct { char *name; lie_weight_file *file; } index_shard;
 struct lie_weight_index {
     int directory, fd;
     struct stat identity;
     index_entry *entries;
+    size_t *original;
     size_t count, capacity;
     index_shard shards[LIE_WEIGHT_SHARD_LIMIT];
     uint32_t shard_count;
@@ -408,7 +409,7 @@ static bool index_map(lie_weight_index *idx,json *j) {
         }
         char *copy=strdup(name);
         if (!copy) return false;
-        idx->entries[idx->count++]=(index_entry){copy,SIZE_MAX,shard};
+        idx->entries[idx->count]=(index_entry){copy,SIZE_MAX,shard,idx->count};++idx->count;
         if (take(j,'}')) return true;
     } while (take(j,','));
     return false;
@@ -450,7 +451,7 @@ void lie_weight_index_close(lie_weight_index **p) {
     if (idx->directory>=0) close(idx->directory);
     if (idx->fd>=0) close(idx->fd);
     for (size_t i=0;i<idx->count;++i) free(idx->entries[i].name);
-    free(idx->entries);
+    free(idx->entries);free(idx->original);
     for (uint32_t i=0;i<idx->shard_count;++i) {
         free(idx->shards[i].name);lie_weight_close(&idx->shards[i].file);
     }
@@ -484,6 +485,9 @@ lie_status lie_weight_index_open(const char *directory,lie_weight_index **out,li
     if (!read_all(idx->fd,0,raw,bytes)) { status=LIE_BACKEND_FAILED;message="Cannot read checkpoint index";goto done; }
     if (!index_json(idx,raw,bytes)) goto done;
     free(raw);raw=NULL;
+    idx->original=malloc(idx->count*sizeof(*idx->original));
+    if(!idx->original) {status=LIE_RESOURCE_LIMIT;message="Cannot retain original checkpoint tensor order";goto done;}
+    for(size_t i=0;i<idx->count;++i)idx->original[idx->entries[i].ordinal]=i;
     uint64_t budget=LIE_WEIGHT_TOTAL_HEADER_LIMIT,total=0;size_t count=0;
     for (uint32_t s=0;s<idx->shard_count;++s) {
         lie_weight_file *f=NULL;
@@ -522,6 +526,16 @@ const lie_weight_info *lie_weight_index_at(const lie_weight_index *idx,size_t i)
     if (!idx || i>=idx->count) return NULL;
     const index_entry *entry=&idx->entries[i];
     return lie_weight_at(idx->shards[entry->shard].file,entry->tensor_index);
+}
+size_t lie_weight_index_original(const lie_weight_index *idx,size_t ordinal) {
+    return idx && ordinal<idx->count?idx->original[ordinal]:SIZE_MAX;
+}
+lie_status lie_weight_index_source(const lie_weight_index *idx,size_t i,lie_weight_source *out,lie_error *e) {
+    if(!idx || i>=idx->count || !out)return fail(e,LIE_INVALID,"Invalid checkpoint physical source index");
+    const index_entry *entry=idx->entries+i;const lie_weight_file *file=idx->shards[entry->shard].file;
+    const lie_weight_info *info=lie_weight_at(file,entry->tensor_index);
+    if(!info || info->bytes>SIZE_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Checkpoint tensor exceeds source address space");
+    return lie_weight_source_tensor(file,entry->tensor_index,0,(size_t)info->bytes,out,e);
 }
 lie_status lie_weight_index_read(const lie_weight_index *idx,size_t i,uint64_t offset,void *out,size_t bytes,lie_error *e) {
     if (!idx || i>=idx->count) return fail(e,LIE_INVALID,"Invalid checkpoint tensor index");

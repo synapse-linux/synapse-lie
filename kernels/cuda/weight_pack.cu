@@ -1,0 +1,132 @@
+// SPDX-License-Identifier: MIT AND Apache-2.0
+// qmm.pack/tile_words and original experts_pack.cu at TensorFold
+// 17c73e189f5e6a5304cda7ea37f086f9c49b4788; frozen LICENSE/NOTICE retained.
+// C ABI/checked composition is first-party MIT. No CPU model forward.
+#include "lie/cuda_weight_pack.h"
+#include <cuda_runtime.h>
+#include <cstdio>
+#include <stdint.h>
+namespace {
+lie_status result(cudaError_t c,lie_error *e) {
+    if(c==cudaSuccess)return LIE_OK;
+    if(e)std::snprintf(e->message,sizeof(e->message),"CUDA weight preparation failed: %s; retain sources and drain stream",cudaGetErrorString(c));
+    return LIE_BACKEND_FAILED;
+}
+__global__ void fragment_words(const uint32_t *src,uint32_t *out,uint32_t rows,uint32_t k8,
+    uint32_t groups,uint32_t start,uint64_t count) {
+    uint64_t i=(uint64_t)blockIdx.x*256+threadIdx.x;if(i>=count)return;
+    uint32_t lane=i%4;uint64_t t=i/4;
+    uint32_t r=t%8;t/=8;uint32_t j=t%8;t/=8;
+    uint32_t group=t%groups;uint64_t tile=t/groups;
+    uint64_t row=start+tile*64+j*8+r;uint32_t word=0;
+    if(row<rows) {
+        constexpr unsigned offsets[]={0,8,16,24,1,9,17,25};
+        for(unsigned nib=0;nib<8;++nib) {
+            uint32_t col=group*32+2*lane+offsets[nib];
+            word|=((src[row*k8+col/8]>>(4*(col%8)))&15u)<<(4*nib);
+        }
+    }
+    out[(uint64_t)start*k8+i]=word;
+}
+__global__ void tiled_words(const uint32_t *src,uint32_t *out,uint32_t rows,uint32_t k8,
+    uint32_t groups,uint64_t count) {
+    uint64_t i=(uint64_t)blockIdx.x*256+threadIdx.x;if(i>=count)return;
+    uint32_t lane=i%4;uint64_t t=i/4;uint32_t r=t%64;t/=64;
+    uint32_t group=t%groups;uint64_t row=(t/groups)*64+r;
+    out[i]=row<rows?src[row*k8+group*4+lane]:0;
+}
+__global__ void major(const uint16_t *src,uint16_t *out,uint32_t rows,uint32_t padded,uint32_t groups) {
+    uint64_t i=(uint64_t)blockIdx.x*256+threadIdx.x;if(i>=(uint64_t)padded*groups)return;
+    uint32_t row=i%padded;uint64_t group=i/padded;
+    out[i]=row<rows?src[(uint64_t)row*groups+group]:0;
+}
+// Complete original numerical kernel below; Torch tensor/launch wrappers are
+// replaced with the checked C ABI. Indexing, shuffle and launch bounds remain.
+__device__ __forceinline__ uint32_t shuffle(uint32_t w) {
+    uint32_t even=w&0x0F0F0F0Fu,odd=(w>>4)&0x0F0F0F0Fu;
+    even=(even|(even>>4))&0x00FF00FFu;
+    odd=(odd|(odd>>4))&0x00FF00FFu;
+    even=(even|(even>>8))&0x0000FFFFu;
+    odd=(odd|(odd>>8))&0x0000FFFFu;
+    return even|(odd<<16);
+}
+template<int H>
+__global__ void __launch_bounds__(32*4*H+32)
+pack_kernel(const uint32_t* __restrict__ words,const uint16_t* __restrict__ scales,
+    const uint16_t* __restrict__ biases,uint32_t* __restrict__ out,int n,int k8,int kg,int nb) {
+    constexpr int WORDS=32*4*H;
+    const int g=blockIdx.x,b=blockIdx.y,e=blockIdx.z,i=threadIdx.x;
+    uint32_t* dst=out+((static_cast<int64_t>(e)*nb+b)*kg+g)*(WORDS+32);
+    if(i<WORDS) {
+        const int row=i/(4*H),kk=i%(4*H);
+        const int t=row/8,r=row%8,q=kk/H,j=kk%H;
+        const uint32_t w=words[(static_cast<int64_t>(e)*n+b*32+row)*k8+g*4*H+kk];
+        const int f=((t*H+j)*8+r)*4+q;
+        dst[(f/128)*128+(f%32)*4+(f/32)%4]=shuffle(w);
+    } else {
+        const int s=i-WORDS;
+        const int p=s/8,t=s%4;
+        const uint16_t* src=(s/4)%2?biases:scales;
+        const int64_t at=(static_cast<int64_t>(e)*n+b*32+t*8+p*2)*kg+g;
+        dst[WORDS+s]=static_cast<uint32_t>(src[at])|(static_cast<uint32_t>(src[at+kg])<<16);
+    }
+}
+}
+extern "C" lie_status lie_cuda_weight_pack_enqueue(const lie_cuda_weight_pack_args *a,lie_error *e) {
+    lie_cuda_weight_pack_sizes sizes;lie_status s=lie_cuda_weight_pack_validate(a,&sizes,e);if(s!=LIE_OK)return s;
+    cudaStream_t stream=(cudaStream_t)a->stream;uint32_t groups=a->columns/32,k8=a->columns/8;
+    const uint32_t *words=(const uint32_t*)a->words.data;uint32_t *out=(uint32_t*)a->out_words.data;
+    if(a->layout==LIE_CUDA_WEIGHT_FRAGMENT) {
+        // Preserve original pack(chunk=4096) boundaries, including zero rows.
+        for(uint32_t start=0;start<sizes.packed.padded_rows;start+=4096) {
+            uint32_t rows=sizes.packed.padded_rows-start;if(rows>4096)rows=4096;uint64_t count=(uint64_t)rows*k8;
+            fragment_words<<<(count+255)/256,256,0,stream>>>(words,out,a->rows,k8,groups,start,count);
+            s=result(cudaGetLastError(),e);if(s!=LIE_OK)return s;
+        }
+    } else {
+        uint64_t count=sizes.packed.words_bytes/4;
+        tiled_words<<<(count+255)/256,256,0,stream>>>(words,out,a->rows,k8,groups,count);
+        s=result(cudaGetLastError(),e);if(s!=LIE_OK)return s;
+    }
+    uint32_t padded=a->layout==LIE_CUDA_WEIGHT_FRAGMENT?sizes.packed.padded_rows:a->rows;
+    uint64_t parameters=(uint64_t)padded*groups;
+    major<<<(parameters+255)/256,256,0,stream>>>((const uint16_t*)a->scales.data,(uint16_t*)a->out_scales.data,a->rows,padded,groups);
+    s=result(cudaGetLastError(),e);if(s!=LIE_OK)return s;
+    major<<<(parameters+255)/256,256,0,stream>>>((const uint16_t*)a->biases.data,(uint16_t*)a->out_biases.data,a->rows,padded,groups);
+    return result(cudaGetLastError(),e);
+}
+extern "C" lie_status lie_cuda_weight_stack_enqueue(const lie_cuda_weight_stack_args *a,lie_error *e) {
+    lie_affine4_layout total;lie_status s=lie_cuda_weight_stack_validate(a,&total,e);if(s!=LIE_OK)return s;
+    lie_cuda_span dst[]={a->words,a->scales,a->biases};cudaStream_t stream=(cudaStream_t)a->stream;
+    for(unsigned plane=0;plane<3;++plane) {
+        size_t at=0;
+        for(uint32_t i=0;i<a->count;++i) {
+            const lie_cuda_weight_stack_part *p=a->parts+i;lie_affine4_layout raw;
+            s=lie_affine4_plan(p->rows,a->columns,0,&raw,e);if(s!=LIE_OK)return s;
+            lie_cuda_span src[]={p->words,p->scales,p->biases};
+            size_t bytes=plane==0?raw.words_bytes:raw.biases_offset-raw.scales_offset;
+            s=result(cudaMemcpyAsync((unsigned char*)dst[plane].data+at,src[plane].data,bytes,cudaMemcpyDeviceToDevice,stream),e);
+            if(s!=LIE_OK)return s;at+=bytes;
+        }
+    }
+    return LIE_OK;
+}
+extern "C" lie_status lie_cuda_expert_pack_enqueue(const lie_cuda_expert_pack_args *a,lie_error *e) {
+    lie_cuda_expert_pack_sizes sizes;lie_status s=lie_cuda_expert_pack_validate(a,&sizes,e);if(s!=LIE_OK)return s;
+    dim3 grid(a->columns/a->group,a->rows/32,a->experts);cudaStream_t stream=(cudaStream_t)a->stream;
+    const uint32_t *w=(const uint32_t*)a->words.data;const uint16_t *sc=(const uint16_t*)a->scales.data,*b=(const uint16_t*)a->biases.data;
+    uint32_t *out=(uint32_t*)a->output.data;
+    if(a->group==32)pack_kernel<1><<<grid,32*4+32,0,stream>>>(w,sc,b,out,a->rows,a->columns/8,a->columns/32,a->rows/32);
+    else pack_kernel<2><<<grid,32*8+32,0,stream>>>(w,sc,b,out,a->rows,a->columns/8,a->columns/64,a->rows/32);
+    return result(cudaGetLastError(),e);
+}
+extern "C" lie_status lie_cuda_expert_stack_enqueue(const lie_cuda_expert_stack_args *a,lie_error *e) {
+    lie_cuda_expert_pack_sizes sizes;lie_status s=lie_cuda_expert_stack_validate(a,&sizes,e);if(s!=LIE_OK)return s;
+    for(uint32_t i=0;i<a->matrices;++i) {
+        s=result(cudaMemcpy2DAsync((unsigned char*)a->output.data+(size_t)i*sizes.block_bytes,
+            (size_t)a->matrices*sizes.block_bytes,a->input[i].data,sizes.block_bytes,sizes.block_bytes,
+            (size_t)sizes.blocks,cudaMemcpyDeviceToDevice,(cudaStream_t)a->stream),e);
+        if(s!=LIE_OK)return s;
+    }
+    return LIE_OK;
+}

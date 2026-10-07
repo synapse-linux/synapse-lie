@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+## Weight preparation counters — unqualified source
+
+`lie_weight_ahead_snapshot` reports started/exited preparatory workers,
+queued/running/READY HOST futures, queued keys, live GPU consumer loans,
+stopping/failure state and complete admitted bytes. READY and notification
+counts do not prove upload or inference completion. Eight workers are cold
+preparatory I/O/upload workers, not additional model forward threads or a
+reactive throughput claim.
+
+Submitted keys exclude keys already queued; submitted runs use original
+physical grouping. Taken keys count named removals, including failed futures;
+dropped keys count explicit or shutdown removals, excluding absent keys and
+consumer-loan release. Admitted bytes include fixed metadata/eight stack
+envelopes and retained run host/packet/allocator plans until checked cleanup.
+Borrowed model/index/Reader/notice/backend and SDK/OS overhead are separate;
+this is not measured RSS, total GPU reservation or a fit/performance proof.
+No HTTP wire fields change. These APIs are uncompiled/unrun/unselected;
+[functional and deferred acceptance scope](CUDA-WEIGHT-READ-AHEAD.md).
+
 ## Original checkpoint-reader accounting
 
 Serial `weight_reader_plan` reports a metadata/admission bound: 64 MiB logical

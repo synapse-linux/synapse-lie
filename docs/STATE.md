@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+## Weight ReadAhead preparation state — source only
+
+New bounded weight futures transition FREE → QUEUED → RUNNING → READY;
+READY means the preparatory callback returned, not upload completion.
+Keys transition queued → named take/consumer loan or drop. Removing a key
+does not cancel a started read. Consumer loans retain GPU cuts until actual
+original consumer completion; source retirement separately queries/drains the
+concrete upload event/stream before returning pinned host allocations.
+An uncertain upload/record, host release, GPU retirement or close retains its
+concrete owner for retry. Metadata reservations persist until checked cleanup.
+
+Cold close refuses consumer loans, cancels only undispatched runs, waits
+already-started workers, then retires actual packets before unpinning Reader.
+Wake/readiness/watchdog signals do not authorize early free. Serving State and
+its inference worker count are unchanged by these unselected preparatory APIs.
+The owner postponed builds/tests until functional integration; this state
+machine is currently uncompiled/unqualified source.
+[Exact scope](CUDA-WEIGHT-READ-AHEAD.md).
+
 ## Original checkpoint-reader ownership
 
 Cold Reader slots retain pinned source blocks through actual per-slot copy
