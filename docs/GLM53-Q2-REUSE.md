@@ -1,11 +1,38 @@
 <!-- SPDX-License-Identifier: MIT -->
-# Reuse the Qwen Q2 experience for GLM5.3
+# Reuse existing kernels for GLM5.3-Flash
 
 **Current owner priority: reuse Qwen's working optimized numerical paths.**
 Original-weight GLM generation and its first native benchmark now complete.
 The sequential scalar implementation is a functional baseline; the owner
 explicitly rejects treating it as fulfillment of the requested Qwen reuse.
 Qwen results are not GLM results. No GPU reservation follows from this review.
+
+## Owner-required reference order and exclusive target
+
+1. **LIE with Qwen:** start from retained, qualified first-party changes and
+   numerical paths already used by the owned Qwen branch. Reuse the kernel
+   bodies for compatible quantizations before designing a generic replacement.
+2. **Gufo:** inspect its independently fetched pinned source, including the
+   antirez DeepSeek V4 Flash port. Its mHC, MoE, indexer and attention kernels
+   are the next references when LIE/Qwen does not cover an operation.
+3. **kyuz0/ds4, `main-gfx1151`:** use the specifically requested Strix Halo
+   GLM5.3-Flash implementation for remaining gaps. The read-only audit pins
+   revision `4738e702dbb1eeba2a3296b9bbd153e586a76f70`.
+
+The exclusive target is **GLM5.3-Flash**, original antirez mixed-format weights.
+The ordinary/full GLM model is outside implementation, reference and benchmark
+scope. A shared filename or `glm` function prefix is insufficient: a fallback
+must be traceable to the Flash variant and match its actual equations, geometry
+and state precision. Record the missing coverage at preceding levels before
+selecting a lower-priority reference. Historical provenance remains accurate;
+it is not an instruction to keep using a superseded reference preference.
+
+The kyuz0 pin explicitly declares `DS4_SHAPE_GLM53.name = "GLM 5.3 Flash"`
+and `DS4_VARIANT_GLM53`: 46 total layers/45 trunk, hidden4096,288 experts/top8,
+expert width2048, KDA64×128 and no-RoPE latent KV512. Its Flash graph calls
+`ds4_gpu_glm53_kda_prefill` and the Flash-specific pooled indexer. These source
+checks identify the intended variant; they are not GPU or performance evidence.
+[Reference policy and source hashes](../config/glm53-reference-policy.json).
 
 ## Direct kernel reuse now prepared
 
@@ -36,25 +63,21 @@ an existing materialization with the same tool's `--verify` option.
 
 ## Operators that cannot be substituted by a Qwen kernel
 
-| GLM operation | Why direct substitution fails | Existing independent numerical reference |
+| GLM5.3-Flash operation | Adaptation required | Reference selection in owner order |
 |---|---|---|
-| KDA recurrence and batched prefill | Qwen GDN has different update/gating equations and state ownership. Projection weights can still use common quantized kernels. | antirez `ds4_rocm_glm.cuh`: `ds4_gpu_glm53_kda_decode` (already ported) and `ds4_gpu_glm53_kda_prefill` (not ported). |
-| MLA/DSA latent attention | GLM consumes compressed 512-wide latent KV and indexed positions; Qwen's ordinary attention is a different operator/layout. | antirez GLM low-rank QK/value projection, indexed latent attention and causal batch kernels. |
-| GLM5.3 indexer and pooled cache | Pool4, GLM normalization/APE, selected pools and current tail must retain their model rules. Qwen's selector tuning techniques can transfer, not its complete operator. | `ds4_gpu_glm53_indexer_pool_update_tensor`, `ds4_gpu_glm53_expand_pool_selection_tensor`, `ds4_gpu_glm53_indexer_scores_batch_tensor`. |
-| Direct mHC and Sinkhorn | GLM's BF16 16384→24 mixing and 20-round normalization differ from Qwen's low-rank HC projection/injection. | antirez `ds4_rocm_hc.cuh`: `hc_split_sinkhorn_kernel`, split/collapse/norm fusion. |
-| Router and bounded routed SwiGLU | GLM sigmoid/bias selection, top8 of288, normalized scale2.5 and clamp10 are model rules. Qwen projection cores remain reusable with a GLM epilogue. | antirez router/shared-expert/MoE numerical helpers, matched against original GLM metadata. |
+| KDA recurrence and batched prefill | Qwen GDN has different update/gating equations. Common quantized projections remain reusable. | Retained LIE/Qwen and Gufo snapshot have no KDA implementation; use kyuz0's Flash-only `ds4_gpu_glm53_kda_prefill` after that gap check. Historical decode port already exists. |
+| MLA/DSA latent attention | Flash consumes F16 latent KV512 and indexed positions, with no RoPE tail. | Start with LIE attention/projection primitives, then Gufo DeepSeek latent/selected-attention mechanisms; use kyuz0 Flash calls where geometry, precision or causal semantics remain uncovered. |
+| Flash indexer and pooled cache | Pool4, normalization/APE, selected pools and current tail retain Flash rules. | LIE selector tuning, then Gufo `ds4_rocm_indexer_score.hip.hpp`/`ds4_rocm_indexer_topk.hip.hpp`; kyuz0 Flash pooling/expansion/batch scoring only for remaining Flash-specific semantics. Do not substitute DeepSeek FP4/Hadamard encoding. |
+| Direct mHC and Sinkhorn | Flash BF16 16384→24 mixing differs from Qwen low-rank HC; four-stream split/collapse can transfer separately. | Gufo DeepSeek `hc4_split_one`, `hc_split_weighted_sum_fused_kernel`, `hc_split_weighted_sum_norm_fused_kernel` and expansion kernels are the next numerical sources before kyuz0. |
+| Router and bounded routed SwiGLU | Flash sigmoid/bias selection, top8/288, scale2.5 and clamp10 are model rules. | LIE/Qwen projection cores first; Gufo DeepSeek clamped gate/up and MoE helpers next. Adapt the epilogue, not the quantized format. |
 
-These areas need GLM-aware adaptation rather than new sources immediately.
-Additional references are most useful for a faster **causal KDA prefill**, a
-**gfx1151 sparse latent-attention/indexer** path and **fused mHC/Sinkhorn**. A
-reference must preserve the equations, original formats and cache precision;
-neither a shared model family nor a shared tensor name proves interchangeability.
+These areas need Flash-aware adaptation. Gufo already contains candidates for
+fused mHC/Sinkhorn, clamped MoE and bounded top-k; they must be evaluated before
+requesting another implementation. Additional sources are useful only after a
+specific uncovered operation is identified at all three ordered levels.
 
-Owner direction: prioritize the already available Qwen/Q2 optimizations;
-consult additional implementations only for uncovered operators. The independently
-fetched antirez GLM reference already contains the GLM-specific arithmetic.
-No new engine download or additional reference implementation is needed to
-start numerical integration. These are transfer candidates, not GLM speedups.
+The candidates below follow this order. Their Qwen results motivate transfer
+tests but do not establish GLM5.3-Flash speedups.
 
 ## First transfer candidates
 
@@ -105,9 +128,9 @@ slot reuse must follow completed device work, including cancellation paths.
 Reactive scheduling provides lifetime/admission control; it does not itself
 establish faster numerical execution.
 
-## GLM-specific operators already have references
+## Historical Flash numerical port provenance
 
-The retained independent antirez source atb1b4ea03 contains, in
+The already-used independent antirez source atb1b4ea03 contains, in
 `rocm/ds4_rocm_glm.cuh`:
 
 - `ds4_gpu_glm53_kda_decode` and `ds4_gpu_glm53_kda_prefill`, plus operator
@@ -118,10 +141,10 @@ The retained independent antirez source atb1b4ea03 contains, in
 - Low-rank QK/value projections and indexed latent attention paths, including
   causal batched and split decode implementations.
 
-Direct mHC/Sinkhorn has reference logic in the antirez host graph and official
-Gufo DeepSeek numerical helpers. Qwen's low-rank HC fusion and GDN recurrence
-cannot replace GLM's direct BF16 mHC and KDA. Port a narrow numerical interface,
-keeping LIE's C17 executor, state ownership and scheduling.
+This records the origin of existing code/evidence; it does not supersede the
+owner's new LIE→Gufo→kyuz0 selection order. Generic `glm` numerical routines
+are candidates only when the Flash call graph proves their relevance. Preserve
+LIE's C17 executor, state ownership and scheduling.
 
 Availability of these routines does not prove their performance or complete
 dependency closure in LIE. Establish the arithmetic reference per operator,

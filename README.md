@@ -34,6 +34,10 @@ not yet dispatched by GLM or GPU/performance qualified. Their Q8_1 activation
 preparation needs separate GLM quality checks. See the [reuse map and specific
 GLM operators](docs/GLM53-Q2-REUSE.md) and [source receipt](config/glm53-qwen-quant-port.json).
 
+Reference order is LIE/Qwen, then Gufo including its DeepSeek antirez port,
+then kyuz0/ds4 `main-gfx1151`. The target is exclusively GLM5.3-Flash;
+ordinary GLM models are outside this integration.
+
 The Q2 history below is reference evidence, not GLM execution evidence.
 
 The four-row Q2 down model candidate now has explicit non-prefill dispatch;

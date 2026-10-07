@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Owner fixes the reference order and exclusive target — 2026-10-08. New kernel
+selection must follow LIE/Qwen, then independently fetched Gufo including its
+antirez DeepSeek port, then kyuz0/ds4 `main-gfx1151` specifically for
+GLM5.3-Flash. Ordinary/full GLM is outside reference, implementation and test
+scope. The source map now selects Gufo's direct mHC/Sinkhorn fusions, clamped
+MoE, bounded top-k and selected-attention mechanisms before the fallback.
+Six Gufo source files match the retained qualification manifest. The requested
+kyuz0 branch is read-only audited at4738e702; its explicit "GLM 5.3 Flash"
+shape matches hidden4096/288/top8/KDA64×128/no-RoPE KV512, and Flash graph calls
+reach the checked KDA prefill and pooled indexer functions. Shared `glm` names
+are not sufficient proof of applicability. Historical b1b4ea03 code provenance
+and all prior numerical/benchmark receipts remain accurate and unchanged.
+No new numerical code, build, GPU/model run or lease follows from this audit.
+[Ordered source policy](../config/glm53-reference-policy.json),
+[updated reuse map](GLM53-Q2-REUSE.md).
+
 Direct Qwen numerical reuse is prepared — 2026-10-08. The owner corrects the
 previous functional-only approach: GLM must reuse the proven Qwen quantized
 paths rather than remain a generic scalar executor. The original vector

@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM numerical ports
 
+New reference selection follows LIE/Qwen → Gufo (including the DeepSeek antirez
+port) → kyuz0/ds4 `main-gfx1151`, exclusively for GLM5.3-Flash. The records below
+preserve actual historical code origins; they do not redefine that priority.
+The kyuz0 revision4738e702 is currently read-only reference evidence, with no
+new code import. See `config/glm53-reference-policy.json` for pinned hashes and
+Flash variant/call-site checks. Ordinary/full GLM is outside the target scope.
+
 The explicit, not-yet-qualified Qwen projection candidate retains selected
 quantizer and MMVQ kernel bodies byte-for-byte from the independently fetched
 Gufo revision `f783fedb9bea2ec7de941f6da4e02f4a4596b29e`, verified against the

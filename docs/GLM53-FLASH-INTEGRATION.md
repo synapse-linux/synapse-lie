@@ -85,7 +85,7 @@ the official text config's154820: keep this difference visible and resolve it
 against tokenizer/template behavior; do not silently normalize the artifact.
 
 The independently downloaded public [antirez reference](https://github.com/antirez/ds4/tree/b1b4ea03645434423e5cb4f39818fdc075e49825)
-is pinned atb1b4ea03. `rocm/ds4_rocm_glm.cuh` contains concrete ROCm KDA
+is the historical selected-port provenance atb1b4ea03. `rocm/ds4_rocm_glm.cuh` contains concrete ROCm KDA
 decode/prefill, dense Q4_K and indexer operations; `tests/test_glm53_kda.c`
 provides targeted operator checks. These are possible numerical ports and
 references, not a replacement HTTP server or an already qualified LIE backend.
@@ -94,9 +94,12 @@ imported from the sibling CachyOS/DS4 workspace and no DS4 service is changed.
 
 ## Next implementation slices
 
-Follow the owner's [Qwen/Q2 reuse priorities](GLM53-Q2-REUSE.md): common
-compressed projections, activation/scratch reuse and phase dispatch first;
-the already retained antirez source supplies GLM-specific operator semantics.
+Follow the owner's [ordered reference policy](GLM53-Q2-REUSE.md): **LIE/Qwen →
+Gufo (including its antirez DeepSeek port) → kyuz0/ds4 `main-gfx1151`**.
+The target and all model comparisons are exclusively GLM5.3-Flash. The ordinary
+GLM model is excluded. Inspect common compressed projections, activation/scratch
+reuse and phase dispatch in LIE first; document preceding gaps before selecting
+Gufo or the Flash-specific kyuz0 path. The latter is audited at4738e702.
 Functional/correctness tests may now use .155 and its verified USB catalog;
 performance benchmarks remain on .157. This changes future test placement,
 not the historical .157 qualification evidence.
