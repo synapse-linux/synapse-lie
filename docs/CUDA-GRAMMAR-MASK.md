@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original CUDA grammar mask — source WIP
 
+This earlier checkpoint's operators are connected to the shared collective/
+controller and actual benchmark in subsequent unqualified source.
+[Current binding and remaining gates](GRAMMAR-CONTROLLER.md). Neither checkpoint
+has new build/test/SDK/GPU/model/performance acceptance.
+
 This checkpoint supplies the concrete shared C17 owner for retained TensorFold
 `engine/grammar.py Constraint.allowed/_mask_torch`, with the **separate original
 Torch operations**, immutable source/materialization hashes and original CUDA

@@ -89,6 +89,8 @@ static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_request 
     for(uint32_t i=0;i<n;++i) {
         lie_qcol_segment s=p->batch[0].segments[i];const lie_cuda_qwen_request *r=requests+i;
         if(r->slot!=s.slot || r->slot>=p->options.slots)return fail(e,"Original request slot differs from its sampled State");
+        TRY(lie_qcol_grammar_validate_request(p,r->slot,r->stream,r->advance!=NULL,e));
+        if(p->grammars[r->slot])TRY(lie_grammar_window_validate(p->grammars[r->slot],p->grammar_windows+r->slot,e));
         lie_stream_status state;TRY(lie_stream_snapshot(r->stream,&state,e));
         lie_stream_resources resources;TRY(lie_stream_resources_get(r->stream,&resources,e));
         TRY(copy_binding(p,state,resources,e));
@@ -129,6 +131,11 @@ static lie_status prompt_sample(lie_cuda_qwen_collective *p,lie_error *e) {
         TRY(lie_qcol_requests_release(p,e));p->request_status.phase=LIE_QREQUEST_DONE;return LIE_OK;
     }
     lie_cuda_span logits=prompt_row(p,i);
+    if(p->grammars[p->requests[i].slot]) {
+        p->prompt_logits[i]=logits;
+        TRY(lie_qcol_grammar_prompt_begin(p,p->requests[i].slot,logits,e));
+        p->request_status.phase=LIE_QREQUEST_PROMPT_MASK;return LIE_OK;
+    }
     if(p->prompt_masks[i]) {
         lie_cuda_span masked={0};p->request_callback=1;
         lie_status r=p->prompt_masks[i](p->requests[i].user,logits,p->prompt_rows[p->requests[i].slot],&masked,e);
@@ -150,6 +157,7 @@ lie_status lie_cuda_qwen_prompts_begin(lie_cuda_qwen_collective *p,const lie_cud
     for(uint32_t j=0;j<p->batch[1].count;++j)if(p->batch[1].segments[j].logits) {
         uint32_t slot=p->batch[1].segments[j].slot;const lie_cuda_qwen_request *r=&requests[i].request;
         if(r->slot!=slot || r->slot>=p->options.slots)return fail(e,"Prompt request slot differs from its retired State");
+        TRY(lie_qcol_grammar_validate_request(p,r->slot,r->stream,r->advance!=NULL || requests[i].mask!=NULL,e));
         lie_stream_status state;TRY(lie_stream_snapshot(r->stream,&state,e));
         lie_stream_resources resources;TRY(lie_stream_resources_get(r->stream,&resources,e));TRY(copy_binding(p,state,resources,e));
         if(p->probabilities[r->slot]) {
@@ -207,6 +215,10 @@ static lie_status prompt_take(lie_cuda_qwen_collective *p,uint64_t now,lie_error
         if(*(const uint32_t *)p->pinned.data){if(e)snprintf(e->message,sizeof(e->message),"Prompt capture numerical validation failed");return LIE_BACKEND_FAILED;}
     }
     const int32_t first=p->sampling_tokens[at];
+    /* _joined does not catch GrammarError around mask/advance in the retained
+     * reference. Preserve this distinct prompt failure boundary. Decode's
+     * caught reply-local failures below do not change the serial prompt rule. */
+    if(p->grammars[r->slot])TRY(lie_grammar_advance(p->grammars[r->slot],&first,1,e));
     if(r->advance) {
         p->request_callback=1;lie_status advance=r->advance(r->user,&first,1,e);p->request_callback=0;TRY(advance);
     }
@@ -236,6 +248,10 @@ static lie_status committed(lie_cuda_qwen_collective *p,lie_error *e) {
         const lie_cuda_qwen_request *r=p->requests+i;lie_qcol_segment seg=p->batch[0].segments[i];const lie_cuda_qwen_collective_verified *v=p->verified+i;
         const int32_t *inputs=(const int32_t *)p->batch[0].b.tensors[LIE_QWB_IDS_HOST].data+seg.at;
         TRY(lie_stream_commit(r->stream,inputs,v->kept,e));TRY(lie_stream_counted(r->stream,seg.rows,e));
+        if(p->grammars[r->slot]) {
+            lie_error grammar={0};lie_status advance=lie_grammar_advance(p->grammars[r->slot],v->tokens,v->kept,&grammar);
+            if(advance!=LIE_OK){TRY(lie_stream_fail(r->stream,e));p->request_status.error_mask|=1u<<r->slot;}
+        }
         if(r->advance){lie_error grammar={0};p->request_callback=1;lie_status advance=r->advance(r->user,v->tokens,v->kept,&grammar);p->request_callback=0;
             if(advance!=LIE_OK){TRY(lie_stream_fail(r->stream,e));p->request_status.error_mask|=1u<<r->slot;}}
         lie_stream_status s;TRY(lie_stream_snapshot(r->stream,&s,e));const int32_t *eos;uint32_t eos_n=ends(p,s,&eos),last=s.error || s.outputs+v->kept>=s.count;
@@ -275,6 +291,11 @@ lie_status lie_cuda_qwen_requests_step(lie_cuda_qwen_collective *p,uint64_t now,
     if(!lie_qcol_request_active(p))return fail(e,"No original request completion is active");
     lie_status r=LIE_OK;
     if(p->request_status.phase==LIE_QREQUEST_CAPTURE)r=decode_capture_step(p,e);
+    else if(p->request_status.phase==LIE_QREQUEST_PROMPT_MASK) {
+        uint32_t slot=p->requests[p->request_index].slot,submitted=0;
+        r=lie_cuda_grammar_mask_observe(p->grammar_masks[slot],&submitted,e);
+        if(r==LIE_OK && submitted){r=lie_qcol_prompt_sample(p,p->prompt_logits[p->request_index],e);if(r==LIE_OK)p->request_status.phase=LIE_QREQUEST_PROMPT_SAMPLE;}
+    }
     else if(p->request_status.phase==LIE_QREQUEST_PROMPT_SAMPLE){if(p->phase!=LIE_QCOL_IDLE)r=lie_cuda_qwen_collective_step(p,e);else r=prompt_capture(p,e);}
     else if(p->request_status.phase==LIE_QREQUEST_PROMPT_CAPTURE)r=prompt_take(p,now,e);
     else if(p->request_status.phase==LIE_QREQUEST_PROMPT_DRAFT){if(p->phase!=LIE_QCOL_IDLE)r=lie_cuda_qwen_collective_step(p,e);else r=prompt_drafted(p,e);}

@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original grammar core/controller/client binding — source WIP, 2026-10-07
+
+Actual shared C17 source now prepares/prunes decode windows before forward,
+applies original per-slot CUDA masks before main/serial-prompt sampling, captures
+masked target probabilities, then advances after commit. Model compiler reuse is
+lazy; per-reply owners/budgets/lifetimes and reset are core-owned. No new queue,
+event or inference worker. Bench structured options, request isolation and
+resource/counter projections are connected in source.
+
+Checkpoint7ebc17b5 preserved original mask operators; this next block is still
+uncompiled/unrun/unqualified, as are preceding prerequisites. No recurring
+CPU/GPU campaign: complete wire specs/refusal and remaining configuration/
+single-engine branches, then grouped checks, installed original SDK/tokenizer,
+original-weight full parity and matched repeated performance; Terminal Bench last.
+[Current source/acceptance boundaries](GRAMMAR-CONTROLLER.md).
+
+Earlier source checkpoints below retain their original completion boundaries.
+
 ## Original Torch CUDA grammar mask — source WIP, 2026-10-07
 
 Adds separate original U8 arange/shift/AND, bool conversion/padding/inversion,

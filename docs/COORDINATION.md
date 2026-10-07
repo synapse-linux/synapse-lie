@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Original grammar controller/client source WIP — 2026-10-07
+
+feature/dgx-spark continues authorized local functional blocks before grouped
+checks. Checkpoint7ebc17b5 is saved; subsequent grammar core/controller/bench source
+and prepared controls have no build/test/SAN/SDK/GPU/model/performance execution.
+Own-state: no .157/.158/.161/TB job/build/client/handle/lease/window/waiter/
+reservation or remote plan. Root r53 .161 gates remain peer-owned; notifications
+are informational, no own grant or standing window. Fresh global ownership and
+original lease remain prerequisites for later own SDK/GPU work. Cross-thread
+messages are already authorized; no ACK required. [Scope](GRAMMAR-CONTROLLER.md).
+
 ## Original CUDA grammar mask source WIP — 2026-10-07
 
 feature/dgx-spark continues functional source before grouped checks. Only

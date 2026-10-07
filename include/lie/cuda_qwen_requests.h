@@ -4,6 +4,7 @@
 #include "lie/cuda_qwen_collective.h"
 #include "lie/stream.h"
 #include "lie/cuda_logprob_capture.h"
+#include "lie/cuda_grammar_mask.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -22,7 +23,7 @@ typedef struct {
     const int32_t *copy_tokens;
 } lie_cuda_qwen_request;
 typedef enum {LIE_QREQUEST_IDLE,LIE_QREQUEST_COMMIT,LIE_QREQUEST_DRAFT,LIE_QREQUEST_EMIT,LIE_QREQUEST_DONE,LIE_QREQUEST_FAILED,
-    LIE_QREQUEST_PROMPT_SAMPLE,LIE_QREQUEST_PROMPT_CAPTURE,LIE_QREQUEST_PROMPT_DRAFT,LIE_QREQUEST_CAPTURE} lie_cuda_qwen_request_phase;
+    LIE_QREQUEST_PROMPT_SAMPLE,LIE_QREQUEST_PROMPT_CAPTURE,LIE_QREQUEST_PROMPT_DRAFT,LIE_QREQUEST_CAPTURE,LIE_QREQUEST_PROMPT_MASK} lie_cuda_qwen_request_phase;
 typedef struct {lie_cuda_qwen_request request;lie_qwen_mask mask;} lie_cuda_qwen_prompt_request;
 typedef struct {lie_cuda_qwen_request_phase phase;uint32_t streams,done_mask,error_mask,draft_streams;uint64_t round;} lie_cuda_qwen_request_status;
 /* Original MultiDecoder.copy configuration, default0. Exclusive startup before
@@ -48,6 +49,45 @@ typedef struct {
     uint32_t profiles,incomplete_profiles,bindings,active;
 } lie_cuda_qwen_logprob_resources;
 lie_status lie_cuda_qwen_requests_logprob_resources(lie_cuda_qwen_collective *,lie_cuda_qwen_logprob_resources *,lie_error *);
+/* Exclusive request admission. One constraint and mask owner per physical slot,
+ * borrowed grammar/Stream retained through reset or checked close. Null grammar
+ * unbinds (stream must be null). No binding means no mask allocation/operation.
+ * Core owns the bounded CUDA storage on its existing queue/completion. The
+ * external matcher/compiler storage is reported separately, never as exact fit.
+ * Bind after Stream creation and before prefill; no live replacement. */
+lie_status lie_cuda_qwen_requests_grammar_bind(lie_cuda_qwen_collective *,uint32_t slot,lie_stream *,lie_grammar *,lie_error *);
+/* Configure this model's exact serialized original TokenizerInfo once, before
+ * its first structured reply. Copies the counted artifact within the same
+ * finite C metadata budget; compiler construction remains lazy. No configure
+ * means no compiler/tokenizer storage. The core reuses this model's compiler
+ * and original bounded compiled-grammar cache across replies/resident trials.
+ * Configured vocabulary must equal the checkpoint logits width. */
+lie_status lie_cuda_qwen_requests_grammar_configure(lie_cuda_qwen_collective *,const lie_grammar_compiler_options *,lie_error *);
+/* Create and bind a fresh core-owned reply constraint from that shared model
+ * compiler. Spec is consumed synchronously. Reset/forget/checked close destroy
+ * the constraint and mask, retaining the reusable model compiler. think_end=-1
+ * means grammar active immediately; otherwise original delayed activation. */
+lie_status lie_cuda_qwen_requests_grammar_create(lie_cuda_qwen_collective *,uint32_t slot,lie_stream *,
+    const lie_grammar_spec *,int32_t think_end,lie_error *);
+/* IDLE before decode forward. Runs original pending+draft Constraint.window,
+ * prunes Stream proposals and returns the actual window used by collective.
+ * Unbound streams retain the plain path. Matcher failure returns failed=1/OK,
+ * marks ONLY this Stream/policy entry done and drops its held GDN operands;
+ * caller accounts/finishes the slot and continues the surviving cohort.
+ * A bound slot refuses a forward until this exact current window was prepared.
+ * Output tokens are borrowed until its next prepare/advance/reset/close. */
+lie_status lie_cuda_qwen_requests_window_prepare(lie_cuda_qwen_collective *,uint32_t slot,lie_stream *,
+    lie_cuda_qwen_collective_window *,uint32_t *failed,lie_error *);
+typedef struct {
+    uint32_t bindings,owners,incomplete_owners,pending_masks,external_exact_bytes_known;
+    uint64_t device_bytes,pinned_bytes,metadata_bytes,borrowed_grammar_metadata_bytes;
+    uint64_t device_bytes_allocated,pinned_bytes_allocated;
+    uint64_t calls,skipped,kernel_submissions,device_copy_submissions,host_frontiers,completed_masks;
+    uint64_t compiled_grammar_estimated_bytes;
+    uint64_t owned_grammar_metadata_bytes,compiler_metadata_bytes,tokenizer_info_bytes,compiler_cache_estimated_bytes;
+    uint64_t peak_mask_device_bytes,peak_mask_pinned_bytes,peak_mask_metadata_bytes;
+} lie_cuda_qwen_grammar_resources;
+lie_status lie_cuda_qwen_requests_grammar_resources(lie_cuda_qwen_collective *,lie_cuda_qwen_grammar_resources *,lie_error *);
 /* SAMPLED decode cohort only. Validate/copy bindings in original segment
  * order, retain each stream, plan original acceptance, capture chosen logits
  * BEFORE commit, then submit the existing partial State commit. Streams,

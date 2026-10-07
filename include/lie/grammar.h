@@ -52,7 +52,11 @@ typedef struct {
  * cache/compiled estimates, not exact tokenizer/matcher live allocation bytes;
  * the separate unknown flag prevents claiming an exact aggregate memory fit. */
 lie_status lie_grammar_compiler_create(const lie_grammar_compiler_options *,lie_grammar_compiler **,lie_error *);
+size_t lie_grammar_compiler_storage(void);
 lie_status lie_grammar_compiler_snapshot(lie_grammar_compiler *,lie_grammar_compiler_status *,lie_error *);
+/* Verify this original TokenizerInfo's stop IDs against the checkpoint's
+ * ordered original list, before a reply is created. No matcher or CUDA work. */
+lie_status lie_grammar_compiler_stops(lie_grammar_compiler *,const int32_t *,uint32_t,lie_error *);
 lie_status lie_grammar_compiler_close(lie_grammar_compiler **,lie_error *);
 lie_status lie_grammar_plan(const lie_grammar_options *,uint32_t vocabulary,size_t *,lie_error *);
 lie_status lie_grammar_create(lie_grammar_compiler *,const lie_grammar_spec *,const lie_grammar_options *,lie_grammar **,lie_error *);
@@ -66,6 +70,9 @@ lie_status lie_grammar_create(lie_grammar_compiler *,const lie_grammar_spec *,co
  * An upstream failure poisons this reply only, including partial mutations.
  * Output loans expire on the next window/advance/close. */
 lie_status lie_grammar_prepare(lie_grammar *,const int32_t *tokens,const int32_t *parents,uint32_t,lie_grammar_window *,lie_error *);
+/* Check a borrowed prepared window's owner, exact descriptors and generation.
+ * Any later prepare/advance invalidates it. No matcher operation or mutation. */
+lie_status lie_grammar_window_validate(lie_grammar *,const lie_grammar_window *,lie_error *);
 /* Concrete original Stream pending+draft preparation. Trims its proposal list
  * BEFORE any forward. On matcher failure, marks only this Stream failed and
  * returns failed=1/LIE_OK, preserving the original per-request failure scope.

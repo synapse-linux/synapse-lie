@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+## Current grammar collective/controller/client ABI — source WIP
+
+Additive grammar configure/create/bind/window/resource APIs belong to the shared
+C17 request controller; appended GRAMMAR and PROMPT_MASK enum values keep existing
+values/layouts. Generation/descriptor checks refuse stale windows, and checkpoint
+stop IDs validate original TokenizerInfo before constraints. Current collective
+private reservations have an additive snapshot. Core-owned versus borrowed reply
+lifetimes and bytes are distinct; external exact bytes unknown. Uncompiled/unrun/
+unqualified. [Contract](GRAMMAR-CONTROLLER.md).
+
 ## Original CUDA grammar operation/mask ABI — source WIP
 
 `cuda_grammar_ops.h` adds independent ABI1 original U8/bool/BF16 pointwise and

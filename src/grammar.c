@@ -27,6 +27,7 @@ struct lie_grammar {
     uint32_t *rows,*map,*first,*next,*tail;
     unsigned char *kept,*filled;
     frame *frames;
+    lie_grammar_window last;
 };
 static lie_status fail(lie_error *e,lie_status r,const char *m) {if(e)snprintf(e->message,sizeof(e->message),"%s",m);return r;}
 static int overlaps(const void *a,size_t n,const void *b,size_t m) {
@@ -40,6 +41,7 @@ static lie_status owner(lie_grammar *p,uint32_t allow_failed,lie_error *e) {
     if(p->failed && !allow_failed)return fail(e,LIE_BACKEND_FAILED,"Original reply grammar is failed");return LIE_OK;
 }
 static lie_status poison(lie_grammar *p,lie_status r) {p->busy=0;if(r!=LIE_OK)p->failed=1;return r;}
+size_t lie_grammar_compiler_storage(void) {return sizeof(lie_grammar_compiler);}
 lie_status lie_grammar_compiler_create(const lie_grammar_compiler_options *o,lie_grammar_compiler **out,lie_error *e) {
     if(!o || !out || !span(out,sizeof(*out),_Alignof(lie_grammar_compiler *)) || *out || o->abi_version!=1 || o->struct_bytes!=sizeof(*o) ||
        !o->vocabulary || o->vocabulary>INT32_MAX-31 || !o->tokenizer_info_bytes || !o->maximum_spec_bytes ||
@@ -65,6 +67,12 @@ lie_status lie_grammar_compiler_close(lie_grammar_compiler **at,lie_error *e) {
     if(p->refs){pthread_mutex_unlock(&p->lock);return fail(e,LIE_INVALID,"Original grammar compiler still has reply constraints");}
     lie_status r=lie_xgrammar_compiler_close(&p->backend,e);pthread_mutex_unlock(&p->lock);if(r!=LIE_OK)return r;
     pthread_mutex_destroy(&p->lock);free(p);*at=NULL;return LIE_OK;
+}
+lie_status lie_grammar_compiler_stops(lie_grammar_compiler *p,const int32_t *ids,uint32_t n,lie_error *e) {
+    if(!p || (uint64_t)n*4>SIZE_MAX || (n && (!span(ids,(size_t)n*4,4) || overlaps(ids,(size_t)n*4,p,sizeof(*p)))))
+        return fail(e,LIE_INVALID,"Invalid original TokenizerInfo stop ID check");
+    for(uint32_t i=0;i<n;++i)if(ids[i]<0 || (uint32_t)ids[i]>=p->vocabulary)return fail(e,LIE_INVALID,"Original stop ID is outside model vocabulary");
+    pthread_mutex_lock(&p->lock);lie_status r=lie_xgrammar_stops(p->backend,ids,n,e);pthread_mutex_unlock(&p->lock);return r;
 }
 lie_status lie_grammar_plan(const lie_grammar_options *o,uint32_t vocabulary,size_t *out,lie_error *e) {
     if(!o || !span(out,sizeof(*out),_Alignof(size_t)) || overlaps(out,sizeof(*out),o,sizeof(*o)) || o->abi_version!=1 || o->struct_bytes!=sizeof(*o) || !vocabulary || vocabulary>INT32_MAX-31 ||
@@ -215,7 +223,15 @@ lie_status lie_grammar_prepare(lie_grammar *p,const int32_t *tokens,const int32_
         for(uint32_t i=0;i<n;++i)if(p->filled[i]){p->rows[at]=p->map[i];
             if(filled!=n)memcpy(p->compact+(size_t)at*p->words,p->bits+(size_t)i*p->words,(size_t)p->words*4);++at;}}
     p->busy=0;++p->generation;++p->windows;p->input_rows+=n;p->kept_rows+=kept;p->masked_rows+=filled;
-    *out=(lie_grammar_window){kept,filled,p->words,p->tokens,p->parents,p->rows,filled?(filled==n?p->bits:p->compact):NULL,p->generation};return LIE_OK;
+    *out=(lie_grammar_window){kept,filled,p->words,p->tokens,p->parents,p->rows,filled?(filled==n?p->bits:p->compact):NULL,p->generation};p->last=*out;return LIE_OK;
+}
+lie_status lie_grammar_window_validate(lie_grammar *p,const lie_grammar_window *w,lie_error *e) {
+    TRY(owner(p,0,e));
+    if(!external(p,w,sizeof(*w),_Alignof(lie_grammar_window)) || !w->generation || w->generation!=p->generation ||
+       w->generation!=p->last.generation || w->rows!=p->last.rows || w->constrained_rows!=p->last.constrained_rows ||
+       w->words!=p->last.words || w->tokens!=p->last.tokens || w->parents!=p->last.parents ||
+       w->indices!=p->last.indices || w->bits!=p->last.bits)return fail(e,LIE_INVALID,"Original grammar window loan is stale or differs from its owner");
+    return LIE_OK;
 }
 lie_status lie_grammar_stream_prepare(lie_grammar *p,lie_stream *stream,lie_grammar_window *out,uint32_t *failed,lie_error *e) {
     TRY(owner(p,0,e));

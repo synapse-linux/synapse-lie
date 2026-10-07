@@ -27,15 +27,21 @@ int main() {
     std::string serialized=info.SerializeJSON();lie_error e={};lie_grammar_compiler *compiler=nullptr;
     lie_grammar_compiler_options c={1,sizeof(c),8,serialized.data(),serialized.size(),1u<<20,2u<<20};
     require(lie_grammar_compiler_create(&c,&compiler,&e),e);
+    const int32_t stop_ids[]={7},wrong_stop_ids[]={2};
+    require(lie_grammar_compiler_stops(compiler,stop_ids,1,&e),e);
+    assert(lie_grammar_compiler_stops(compiler,wrong_stop_ids,1,&e)==LIE_INVALID);
     auto g=make(compiler);lie_grammar_window w={};
     const int32_t tokens[]={0,0,0,1,7,2},parents[]={-1,0,0,1,3,2};
     require(lie_grammar_prepare(g,tokens,parents,6,&w,&e),e);
+    require(lie_grammar_window_validate(g,&w,&e),e);lie_grammar_window stale=w;
     assert(w.rows==4 && w.constrained_rows==4 && w.words==1);
     for(uint32_t i=0;i<4;++i)assert(w.indices[i]==i);
     assert(w.parents[0]==-1 && w.parents[1]==0 && w.parents[2]==0 && w.parents[3]==1);
     assert(allowed(w,0,0) && allowed(w,1,1) && allowed(w,2,1) && allowed(w,3,7));
     /* DFS rollback restored the matcher to its initial state. */
     const int32_t one[]={0},root[]={-1};require(lie_grammar_prepare(g,one,root,1,&w,&e),e);
+    assert(lie_grammar_window_validate(g,&stale,&e)==LIE_INVALID);require(lie_grammar_window_validate(g,&w,&e),e);
+    lie_grammar_window changed=w;changed.rows+=1;assert(lie_grammar_window_validate(g,&changed,&e)==LIE_INVALID);
     assert(w.rows==1 && w.constrained_rows==1 && allowed(w,0,0) && !allowed(w,0,1));
     lie_grammar_window unchanged=w;const int32_t bad_parent[]={-1,1};const int32_t two[]={0,0};
     assert(lie_grammar_prepare(g,two,bad_parent,2,&w,&e)==LIE_INVALID);assert(!std::memcmp(&w,&unchanged,sizeof(w)));

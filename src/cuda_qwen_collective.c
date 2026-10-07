@@ -229,6 +229,7 @@ static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collecti
             return fail(e,LIE_INVALID,"Prompt window differs from admitted immutable source");
         if(w->prefill && p->source_draft[w->slot] && !with_absorb)
             return fail(e,LIE_INVALID,"Drafting text requests require original absorbing forward");
+        TRY(lie_qcol_grammar_validate_forward(p,w,e));
     }
     if(rows[1]>p->options.prefill_rows || rows[0]>p->view.layout->gdn.core.max_rows || ends>16)return fail(e,LIE_RESOURCE_LIMIT,"Collective row capacity exceeded");
     TRY(lie_qcol_absorb_validate(p,windows,count,absorb,absorb_count,e));
@@ -339,6 +340,7 @@ static lie_status finish_commit(lie_cuda_qwen_collective *p,lie_error *e) {
 }
 static lie_status step(lie_cuda_qwen_collective *p,lie_error *e) {
     if(p->phase==LIE_QCOL_RESUME_STAGE || p->phase==LIE_QCOL_RESUME_DEVICE)return lie_qcol_resume_step(p,e);
+    if(p->phase==LIE_QCOL_GRAMMAR)return lie_qcol_grammar_step(p,e);
     if(p->phase==LIE_QCOL_SAMPLING)return lie_qcol_sample_step(p,e);
     if(p->phase==LIE_QCOL_DRAFT_STAGE || p->phase==LIE_QCOL_DRAFT_DEVICE)return lie_qcol_draft_step(p,e);
     if(p->phase==LIE_QCOL_IO) {uint32_t ready[2];for(unsigned r=0;r<2;++r)TRY(stage(p,p->batch+r,ready+r,e));if(ready[0] && ready[1])p->phase=LIE_QCOL_RUNNABLE;return LIE_OK;}
@@ -374,6 +376,8 @@ lie_status lie_qcol_accept_prefix(lie_cuda_qwen_collective *p,lie_error *e) {
 }
 lie_status lie_cuda_qwen_collective_accept(lie_cuda_qwen_collective *p,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));if(lie_qcol_request_active(p) || (p->phase!=LIE_QCOL_READY && p->phase!=LIE_QCOL_SAMPLED))return fail(e,LIE_INVALID,"Collective candidate is not ready or requests retain it");
+    for(uint32_t i=0;i<p->batch[0].count;++i)if(p->grammars[p->batch[0].segments[i].slot])
+        return fail(e,LIE_INVALID,"Bound original decode grammar requires sampled request acceptance");
     p->verify_valid=p->verify_pending=0;
     return lie_qcol_accept_prefix(p,e);
 }
@@ -383,6 +387,12 @@ lie_status lie_cuda_qwen_collective_snapshot(lie_cuda_qwen_collective *p,lie_cud
     memcpy(s->positions,p->positions,sizeof(s->positions));return LIE_OK;
 }
 int lie_cuda_qwen_collective_fd(const lie_cuda_qwen_collective *p) {return p?lie_cuda_completion_fd(p->completion,0):-1;}
+lie_status lie_cuda_qwen_collective_sizes_get(lie_cuda_qwen_collective *p,lie_cuda_qwen_collective_sizes *out,lie_error *e) {
+    TRY(lie_qcol_owner(p,1,e));uintptr_t at=(uintptr_t)out,base=(uintptr_t)p;
+    if(!out || at%_Alignof(lie_cuda_qwen_collective_sizes) || sizeof(*out)>UINTPTR_MAX-at ||
+       (at<=base?base-at<sizeof(*out):at-base<sizeof(*p)))return fail(e,LIE_INVALID,"Invalid collective private reservation destination");
+    *out=p->sizes;return LIE_OK;
+}
 lie_status lie_cuda_qwen_collective_logit_position(lie_cuda_qwen_collective *p,uint32_t role,uint32_t row,uint64_t *out,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));if(p->phase!=LIE_QCOL_READY || !out || role>1 || row>=p->head_rows[role])return fail(e,LIE_INVALID,"Invalid collective logit position");
     lie_qcol_batch *b=p->batch+role;uint32_t ending=0;
@@ -413,6 +423,7 @@ lie_status lie_qcol_state_reset(lie_cuda_qwen_collective *p,uint32_t slot,lie_er
 lie_status lie_cuda_qwen_collective_reset(lie_cuda_qwen_collective *p,uint32_t slot,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));if(p->phase!=LIE_QCOL_IDLE || lie_qcol_request_active(p) || slot>=p->options.slots)return fail(e,LIE_INVALID,"Collective State is not idle");p->phase=LIE_QCOL_FAILED;
     TRY(lie_qcol_logprob_unbind(p,slot,e));
+    TRY(lie_qcol_grammar_unbind(p,slot,e));
     TRY(lie_cache_policy_finish(p->policy,slot,e));
     TRY(lie_qcol_prefix_check(p,e));TRY(lie_qcol_prefix_release_request(p,slot,e));
     /* Original _round drops held rows of finished streams even when their
@@ -427,7 +438,7 @@ lie_status lie_cuda_qwen_collective_reset(lie_cuda_qwen_collective *p,uint32_t s
 lie_status lie_cuda_qwen_collective_forget(lie_cuda_qwen_collective *p,uint32_t slot,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));
     if(p->phase!=LIE_QCOL_IDLE || lie_qcol_request_active(p) || slot>=p->options.slots)return fail(e,LIE_INVALID,"Original State cannot be forgotten while active");
-    p->phase=LIE_QCOL_FAILED;TRY(lie_qcol_logprob_unbind(p,slot,e));TRY(lie_qcol_prefix_forget(p,slot,e));
+    p->phase=LIE_QCOL_FAILED;TRY(lie_qcol_logprob_unbind(p,slot,e));TRY(lie_qcol_grammar_unbind(p,slot,e));TRY(lie_qcol_prefix_forget(p,slot,e));
     /* warm/drop always shrink, even if this State was already returned free. */
     lie_cache_slot_status s;TRY(lie_cache_policy_slot(p->policy,slot,&s,e));s.phase=LIE_CACHE_SLOT_RETIRED;
     TRY(lie_cache_policy_set_slot(p->policy,slot,&s,e));TRY(lie_cache_policy_finish(p->policy,slot,e));
@@ -454,6 +465,7 @@ lie_status lie_cuda_qwen_collective_close(lie_cuda_qwen_collective **out,lie_err
     if(p->sampler){TRY(lie_cuda_sampling_streams_abort(p->sampler,e));TRY(lie_cuda_sampling_streams_close(&p->sampler,e));}
     if(p->initial_sample){TRY(lie_cuda_mapped_sample_abort(p->initial_sample,e));TRY(lie_cuda_mapped_sample_close(&p->initial_sample,e));}
     TRY(lie_qcol_logprobs_close(p,e));
+    TRY(lie_qcol_grammars_close(p,e));
     TRY(lie_cuda_completion_close(&p->completion,e));TRY(lie_cache_policy_close(&p->policy,e));
     /* Failed numerical work cannot reuse a pending context. The cycle's
      * failure/retirement machinery must drain it before States are freed. */

@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original grammar constraint control — source WIP
 
+This earlier checkpoint's constraint owners are connected to the shared
+collective/controller and actual benchmark in subsequent unqualified source.
+[Current binding and remaining gates](GRAMMAR-CONTROLLER.md). Neither checkpoint
+has new build/test/SDK/GPU/model/performance acceptance.
+
 This checkpoint converts the retained TensorFold v0.6.1
 `engine/grammar.py` compiler/Constraint/window/advance control to a shared C17
 library. It independently imports the complete official XGrammar v0.2.8

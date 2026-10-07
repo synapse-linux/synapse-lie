@@ -36,7 +36,7 @@ typedef enum {
     LIE_QCOL_READY,LIE_QCOL_COMMIT,LIE_QCOL_FAILED,
     LIE_QCOL_DRAFT_STAGE,LIE_QCOL_DRAFT_DEVICE,LIE_QCOL_DRAFT_PICKS,
     LIE_QCOL_SAMPLING,LIE_QCOL_SAMPLED,
-    LIE_QCOL_RESUME_STAGE,LIE_QCOL_RESUME_DEVICE
+    LIE_QCOL_RESUME_STAGE,LIE_QCOL_RESUME_DEVICE,LIE_QCOL_GRAMMAR
 } lie_cuda_qwen_collective_phase;
 typedef struct {
     lie_cuda_qwen_collective_phase phase;
@@ -75,6 +75,10 @@ typedef struct {
  * Planning touches metadata only. DEVICE includes original states/caches and
  * the peak exact-row prefill temporaries; it is not physical-memory evidence. */
 lie_status lie_cuda_qwen_collective_plan(const lie_qwen_model_weights *,const lie_cuda_qwen_collective_options *,lie_cuda_qwen_collective_sizes *,lie_error *);
+/* Current admitted private reservations, including later sampling/logprob/
+ * grammar owners. These are plans, not actual allocator segment overhead or
+ * model memory-fit evidence. Refusal leaves the output unchanged. */
+lie_status lie_cuda_qwen_collective_sizes_get(lie_cuda_qwen_collective *,lie_cuda_qwen_collective_sizes *,lie_error *);
 lie_status lie_cuda_qwen_collective_create(lie_cuda_qwen_weights *,lie_cuda_memory *,lie_io *,lie_qwen_ple_pipeline *,const lie_cuda_qwen_collective_options *,lie_cuda_qwen_collective **,lie_error *);
 /* Explicit original memory-reserve selection. The legacy constructor uses
  * default memory-live options. Both capture live room after shared startup,

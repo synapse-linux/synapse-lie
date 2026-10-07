@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Current original grammar collective/controller binding — source WIP
+
+Current source connects original Constraint windows and CUDA masks to actual
+collective/request/bench sampling, masked capture and post-commit advance; model
+compiler reuse remains lazy and same-queue retirement adds no event or inference
+worker. Whole-engine1:1 remains unqualified: wire specs/refusal/configuration/
+single-engine and grouped controls/SDK/original-weight/performance gates remain.
+[Current coverage](GRAMMAR-CONTROLLER.md).
+
+Earlier source checkpoint scopes below are historical.
+
 Original Torch grammar masking now has a concrete C17 shared-queue owner and
 separate original CUDA operators in source. It preserves U8/bool/BF16 dispatch,
 memcpy for contiguous clones/copies, original128x4 advanced indexing, eligible

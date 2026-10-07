@@ -74,6 +74,12 @@ extern "C" lie_status lie_xgrammar_compile(void *owner,lie_grammar_kind kind,con
 extern "C" lie_status lie_xgrammar_cache(void *owner,uint64_t *out,lie_error *e) {
     return protect([&]{int64_t size=((Compiler *)owner)->compiler.GetCacheSizeBytes();if(size<0)throw std::runtime_error("Negative grammar cache estimate");*out=(uint64_t)size;},e);
 }
+extern "C" lie_status lie_xgrammar_stops(void *owner,const int32_t *ids,uint32_t n,lie_error *e) {
+    return protect([&]{const auto &stops=((Compiler *)owner)->info.GetStopTokenIds();
+        if(stops.size()!=n)throw std::runtime_error("TokenizerInfo stop token IDs differ from checkpoint");
+        for(uint32_t i=0;i<n;++i)if(stops[i]!=ids[i])throw std::runtime_error("TokenizerInfo stop token IDs differ from checkpoint");
+    },e,LIE_INVALID);
+}
 extern "C" lie_status lie_xgrammar_compiler_close(void **at,lie_error *e) {return protect([&]{delete (Compiler *)*at;*at=nullptr;},e);}
 extern "C" lie_status lie_xgrammar_terminated(void *owner,uint32_t *out,lie_error *e) {return protect([&]{*out=((Matcher *)owner)->matcher.IsTerminated();},e);}
 extern "C" lie_status lie_xgrammar_accept(void *owner,int32_t token,uint32_t *out,lie_error *e) {return protect([&]{*out=((Matcher *)owner)->matcher.AcceptToken(token);},e);}

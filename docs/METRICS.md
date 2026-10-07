@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+## Current grammar collective/controller projections — source WIP
+
+Resource API reports owned/borrowed reply/compiler/tokenizer C bytes, private mask
+reservations and actual successful allocation handles, plus mask reservation peaks
+and cumulative counters that survive reset. Original compiler cache/compiled estimates
+remain estimates; external exact bytes unknown. Bench JSONL reports calls/skips,
+enqueues, checked HOST frontiers and mask takes after parent retirement separately
+from emitted neural tokens. Uncompiled/unrun/unqualified; no fit/performance inferred.
+[Scope](GRAMMAR-CONTROLLER.md).
+
 ## Original CUDA grammar mask projections — source WIP
 
 Mask plans report admitted DEVICE/pinned/C metadata bytes, distinct from actual

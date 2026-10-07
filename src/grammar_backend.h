@@ -10,6 +10,7 @@ lie_status lie_xgrammar_compiler_create(const char *,size_t,uint32_t,void **,lie
 lie_status lie_xgrammar_compile(void *,lie_grammar_kind,const char *,size_t,void **,uint64_t *,lie_error *);
 lie_status lie_xgrammar_cache(void *,uint64_t *,lie_error *);
 lie_status lie_xgrammar_compiler_close(void **,lie_error *);
+lie_status lie_xgrammar_stops(void *,const int32_t *,uint32_t,lie_error *);
 lie_status lie_xgrammar_terminated(void *,uint32_t *,lie_error *);
 lie_status lie_xgrammar_fill(void *,int32_t *,uint32_t,uint32_t,uint32_t,lie_error *);
 lie_status lie_xgrammar_accept(void *,int32_t,uint32_t *,lie_error *);

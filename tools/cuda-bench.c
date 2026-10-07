@@ -37,12 +37,14 @@ static uint64_t now_ns(void) {
     return (uint64_t)t.tv_sec*UINT64_C(1000000000)+(uint64_t)t.tv_nsec;
 }
 struct bench_options {
-    const char *model,*tokens,*output;
+    const char *model,*tokens,*output,*grammar_tokenizer_info,*grammar_spec_file;
     uint32_t context,chunk,outputs,users,kv_bits,timeout,plan_only,ignore_eos,keep_prefill_logits,io_workers;
     uint32_t resident,warmups,repetitions,host_sampling,original_gdn,draft,mtp_copy,logprobs,logprob_top;
     uint64_t budget;
     double decode_share,confidence;
     lie_sampling sampling;
+    uint32_t grammar_enabled,grammar_kind;
+    int32_t grammar_think_end;
 };
 static int integer(const char *s,uint64_t maximum,uint64_t *out) {
     if(!s || !*s)return 0;
@@ -60,9 +62,9 @@ static int real(const char *s,double *out) {
     *out=n;return 1;
 }
 static int options(int argc,char **argv,struct bench_options *out) {
-    struct bench_options o={.output="-",.context=8192,.chunk=256,.outputs=32,.users=1,.kv_bits=8,.timeout=600,.io_workers=16,.repetitions=1,.confidence=.7,.sampling={1234,1,.95,20}};
+    struct bench_options o={.output="-",.context=8192,.chunk=256,.outputs=32,.users=1,.kv_bits=8,.timeout=600,.io_workers=16,.repetitions=1,.confidence=.7,.sampling={1234,1,.95,20},.grammar_think_end=-1};
     const char *copy_environment=getenv("TENSORFOLD_MTP_COPY");o.mtp_copy=copy_environment && !strcmp(copy_environment,"1");
-    uint32_t share_requested=0;
+    uint32_t share_requested=0,grammar_think_requested=0;
     for(int i=1;i<argc;++i) {
         const char *key=argv[i];
         if(!strcmp(key,"--prefill-heads")) { o.keep_prefill_logits=1;continue; }
@@ -73,6 +75,17 @@ static int options(int argc,char **argv,struct bench_options *out) {
         if(!strcmp(key,"--model"))o.model=v;
         else if(!strcmp(key,"--tokens"))o.tokens=v;
         else if(!strcmp(key,"--output"))o.output=v;
+        else if(!strcmp(key,"--grammar-tokenizer-info"))o.grammar_tokenizer_info=v;
+        else if(!strcmp(key,"--grammar-spec"))o.grammar_spec_file=v;
+        else if(!strcmp(key,"--grammar-kind")) {
+            static const char *const names[]={"json","json_schema","regex","choice","grammar"};uint32_t k=0;
+            while(k<5 && strcmp(v,names[k]))++k;if(k==5)return 0;o.grammar_kind=k;o.grammar_enabled=1;
+        }
+        else if(!strcmp(key,"--grammar-think-end")) {
+            if(!strcmp(v,"-1"))o.grammar_think_end=-1;
+            else {if(!integer(v,INT32_MAX,&n))return 0;o.grammar_think_end=(int32_t)n;}
+            grammar_think_requested=1;
+        }
         else if(!strcmp(key,"--temperature")) { if(!real(v,&o.sampling.temperature))return 0; }
         else if(!strcmp(key,"--decode-share")) { if(!real(v,&o.decode_share) || o.decode_share<0)return 0;share_requested=1; }
         else if(!strcmp(key,"--mode")) {if(!strcmp(v,"mtp"))o.draft=1;else if(!strcmp(v,"ar"))o.draft=0;else return 0;}
@@ -108,9 +121,12 @@ static int options(int argc,char **argv,struct bench_options *out) {
        !o.io_workers || o.io_workers>64 || !o.context || o.context>BENCH_CONTEXT || !o.chunk || o.chunk>o.context ||
        !o.outputs || o.outputs>BENCH_OUTPUT || o.outputs>=o.context || !o.users || o.users>BENCH_USERS ||
        (o.kv_bits!=8 && o.kv_bits!=16) || !o.timeout || o.timeout>7200 || (!o.plan_only && !o.budget) ||
-       (share_requested && o.original_gdn!=2) || ((o.draft || o.mtp_copy || o.logprobs) && (o.original_gdn!=2 || o.host_sampling)))return 0;
+       (share_requested && o.original_gdn!=2) || ((o.draft || o.mtp_copy || o.logprobs || o.grammar_enabled) && (o.original_gdn!=2 || o.host_sampling)) ||
+       (o.grammar_enabled && (!o.grammar_tokenizer_info || !*o.grammar_tokenizer_info ||
+        (o.grammar_kind && (!o.grammar_spec_file || !*o.grammar_spec_file)) || (!o.grammar_kind && o.grammar_spec_file))) ||
+       (!o.grammar_enabled && (o.grammar_tokenizer_info || o.grammar_spec_file || grammar_think_requested)))return 0;
 #ifndef LIE_CUDA_COLLECTIVE
-    if(o.logprobs)return 0;
+    if(o.logprobs || o.grammar_enabled)return 0;
 #endif
     *out=o;return 1;
 }
@@ -429,6 +445,9 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     fputs("}\n",out);
     if(fflush(out))return 3;
     if(o->plan_only)return 0;
+#ifndef LIE_XGRAMMAR_AVAILABLE
+    if(o->grammar_enabled){fputs("Structured output requires the original XGrammar build backend\n",stderr);return 2;}
+#endif
 #ifdef LIE_CUDA_COLLECTIVE
     if(o->logprobs) {
 #ifdef LIE_CUDA_LOGPROB_LSE_BUNDLE_AVAILABLE
@@ -561,6 +580,10 @@ static void usage(void) {
           "  --mtp-copy 0|1        Original indexed copy drafts (default 0; TENSORFOLD_MTP_COPY=1 enables)\n"
           "  --logprobs N          Raw target logprobs and N alternatives (0 = chosen only; collective/device)\n"
           "                        Requires a built original LSE bundle; no approximate fallback\n"
+          "  --grammar-kind json|json_schema|regex|choice|grammar  Original structured reply constraint\n"
+          "  --grammar-tokenizer-info FILE  Exact serialized original HF/XGrammar tokenizer (required)\n"
+          "  --grammar-spec FILE    Counted original specification; required except kind json\n"
+          "  --grammar-think-end N  Activate after this physical token; -1 immediately (default)\n"
 #endif
           "  --warmups N --repetitions N  Resident trials, one weight load (total <=128); original flow reuses slots\n"
           "  --prefill-heads  Compute unused intermediate prompt logits for comparison\n"

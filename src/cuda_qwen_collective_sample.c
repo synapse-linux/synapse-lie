@@ -37,10 +37,15 @@ static lie_cuda_span guard(lie_cuda_qwen_collective *p) {
 lie_status lie_cuda_qwen_collective_sample_begin(lie_cuda_qwen_collective *p,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));
     if(p->phase!=LIE_QCOL_READY || lie_qcol_request_active(p) || !p->sampler || p->sample_valid)return fail(e,"Original collective sampling cannot begin");
-    int32_t starts[LIE_QCOL_SLOTS+1]={0};uint32_t slots[LIE_QCOL_SLOTS];lie_qcol_batch *b=p->batch;
+    int32_t starts[LIE_QCOL_SLOTS+1]={0};lie_qcol_batch *b=p->batch;uint32_t grammar=0;
     for(uint32_t i=0;i<b->count;++i) {
         const lie_qcol_segment s=b->segments[i];if(!s.logits || s.at!=(uint32_t)starts[i])return fail(e,"Main sampling rows differ from original decode segments");
-        slots[i]=s.slot;starts[i+1]=starts[i]+(int32_t)s.rows;
+        starts[i+1]=starts[i]+(int32_t)s.rows;
+        if(p->grammars[s.slot]) {
+            lie_grammar_window *w=p->grammar_windows+s.slot;
+            if(!(p->grammar_prepared&(1u<<s.slot)) || w->rows!=s.rows)return fail(e,"Original sampled rows have no prepared grammar window");
+            TRY(lie_grammar_window_validate(p->grammars[s.slot],w,e));grammar=1;
+        }
         for(uint32_t row=0;row<s.rows;++row) {
             uint32_t at=s.at+row;uint64_t position=(uint64_t)p->positions[s.slot]+row+1;
             p->sampling_positions[at]=position;p->samples[at]=(lie_cuda_qwen_collective_sample){s.slot,0,at,-1,position};
@@ -49,6 +54,15 @@ lie_status lie_cuda_qwen_collective_sample_begin(lie_cuda_qwen_collective *p,lie
     if((uint32_t)starts[b->count]!=p->head_rows[0])return fail(e,"Main sampling head rows differ from original decode windows");
     p->sample_count=p->head_rows[0];p->sample_round=p->rounds;p->sample_joined=p->sampling_role=p->sampling_prompt=p->sample_serial=0;
     if(!b->count){p->sample_valid=1;p->phase=LIE_QCOL_SAMPLED;return LIE_OK;}
+    if(grammar) {
+        p->grammar_index=0;p->phase=LIE_QCOL_GRAMMAR;
+        lie_status r=lie_qcol_grammar_step(p,e);if(r!=LIE_OK)p->phase=LIE_QCOL_FAILED;return r;
+    }
+    return lie_qcol_sample_submit(p,e);
+}
+lie_status lie_qcol_sample_submit(lie_cuda_qwen_collective *p,lie_error *e) {
+    lie_qcol_batch *b=p->batch;int32_t starts[LIE_QCOL_SLOTS+1]={0};uint32_t slots[LIE_QCOL_SLOTS];
+    for(uint32_t i=0;i<b->count;++i){slots[i]=b->segments[i].slot;starts[i+1]=starts[i]+(int32_t)b->segments[i].rows;}
     lie_cuda_sampling_streams_args a={.abi_version=1,.struct_bytes=sizeof(a),.streams=b->count,.source_rows=p->head_rows[0],
         .logits=lie_qcol_slice(b->b.tensors[LIE_QWB_LOGITS],0,(uint64_t)p->head_rows[0]*p->c->vocab*2),.guard=guard(p),
         .starts=starts,.slots=slots,.positions=p->sampling_positions};
@@ -74,6 +88,8 @@ lie_status lie_cuda_qwen_collective_sample_join_begin(lie_cuda_qwen_collective *
     TRY(lie_qcol_owner(p,0,e));
     if(p->phase!=LIE_QCOL_IDLE || lie_qcol_request_active(p) || !p->sampler || !p->sample_valid || p->sample_joined || p->sample_round==UINT64_MAX || p->rounds!=p->sample_round+1)
         return fail(e,"Prompt joining requires checked original main commit");
+    for(uint32_t i=0;i<p->batch[1].count;++i)if(p->batch[1].segments[i].logits && p->grammars[p->batch[1].segments[i].slot])
+        return fail(e,"Bound original prompt grammar requires the serial request controller");
     p->sampling_role=1;p->sampling_prompt=p->sample_serial=0;p->sample_valid=0;
     lie_status r=prompt_next(p,(lie_cuda_span){0},e);if(r!=LIE_OK)p->phase=LIE_QCOL_FAILED;return r;
 }
@@ -92,6 +108,8 @@ lie_status lie_qcol_sample_step(lie_cuda_qwen_collective *p,lie_error *e) {
     uint32_t ready=0;TRY(lie_cuda_sampling_streams_observe(p->sampler,p->sampling_ticket,&ready,e));if(!ready)return LIE_OK;
     uint32_t rows=p->sampling_role?1:p->head_rows[0],at=p->sampling_role?p->head_rows[0]+p->sampling_prompt:0;
     TRY(lie_cuda_sampling_streams_take(p->sampler,p->sampling_ticket,p->sampling_tokens+at,rows,e));
+    if(p->sampling_role)TRY(lie_qcol_grammar_retire(p,p->samples[at].slot,e));
+    else for(uint32_t i=0;i<p->batch[0].count;++i)TRY(lie_qcol_grammar_retire(p,p->batch[0].segments[i].slot,e));
     for(uint32_t row=0;row<rows;++row)p->samples[at+row].token=p->sampling_tokens[at+row];
     if(!p->sampling_role){p->sample_valid=1;p->phase=LIE_QCOL_SAMPLED;return LIE_OK;}
     ++p->sampling_prompt;++p->sample_count;

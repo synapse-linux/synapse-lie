@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+## Current grammar collective/controller state — source WIP
+
+Per-slot masks retain exact Streams/constraints; pre-forward windows are generation
+checked. Original mask tails retire through the actual sampler's newer checked
+completion, then masked capture/State commit precede grammar advance. Decode grammar
+failures remain reply-local; original prompt _joined failures retain their uncaught
+boundary. Reset destroys reply owners even with kept prefix State; compiler remains.
+Close retires parent and then mask tickets before completion destruction. Uncompiled/
+unrun/unqualified; concrete lifecycle/fault gates pending. [State](GRAMMAR-CONTROLLER.md).
+
 ## Original CUDA grammar mask state — source WIP
 
 An admitted C17 owner retains private bit/index/mask/clone storage and mutable
