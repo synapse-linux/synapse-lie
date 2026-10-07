@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Original unmapped one_rank shares now has actual C17 top-k/offset/padding/
+mass-gather/shard-copy/sum/packed-readback composition. The original two transfer
+frontiers and contiguous HOST value preparation remain. Debug/sanitizer and360
+original AST cohorts/3384 operations pass. Draw/retry/main selection, mapped-ID
+indexing and current coherent SDK/GPU acceptance remain, followed by request/
+warm/cut/prefix/pressure and whole algorithm/performance gates. [Scope](CUDA-NUCLEUS-SHARES.md).
+
 Original sampling cat now has C17 batched control and17 retained numerical
 definitions. All four NVIDIA paths and original cumulative metadata remain.
 Debug/sanitizer and4431 original HOST cases/5841 batch plans pass; HOST template

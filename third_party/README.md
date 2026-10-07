@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+MIT C17 nucleus shares composition translates frozen TensorFold17c73e18
+cuda.sampling._shares one_rank, unmapped control against unchanged numerical
+components. Four untouched official PyTorch9186a08b2c files preserve URL/bytes/
+SHA records for zero/fill, tensor construction and transfer frontiers. Original
+AST methods execute only inert HOST dtype/shape/stride facades; no Torch
+production runtime, tensor math, main model or performance acceptance follows.
+[Current scope](../docs/CUDA-NUCLEUS-SHARES.md).
+
 Original PyTorch9186a08b2c cat source retains17 definitions from Shape.cu and
 MemoryAccess.cuh; four execution kernels gain uniform guards. Three untouched
 official indexing files extend the URL/bytes/SHA inventory at the same pin.

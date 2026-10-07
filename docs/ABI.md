@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Independent cuda_nucleus_shares.h ABI1 binds original unmapped one_rank shares
+in two queue phases at the original HOST-shard transfer frontier, followed by
+retired HOST value preparation and packed integer views. Caller serializes
+phases and uses existing checked completions; no event/query/allocation/worker/
+wait or State/token publication is added. All borrowed HOST/GPU loans and the
+immutable descriptor survive completion/failed drain. Main selection remains
+open; no existing ABI layout or capability changes. [Scope](CUDA-NUCLEUS-SHARES.md).
+
 Independent cuda_cat.h ABI1 supplies2-D equal-width scalar2/4/8 concatenation
 on axis0/1. HOST descriptors are immutable through return, and every used GPU
 loan survives completion/drain. Read-only input overlap is allowed; output/

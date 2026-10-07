@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Local original nucleus shares source checkpoint — 2026-10-07
+
+feature/dgx-spark composes original unmapped one_rank shares in shared C17.
+Debug/sanitizer and unchanged original AST metadata/order controls pass; four
+small official files are fetched at the recorded pin. No tensor arithmetic,
+CUDA compile, model/GPU/performance or remote build/action occurs. No own
+.158/.161/.157/TB job/client/lease/window/waiter/reservation/live handle exists.
+Peer root admission/rejection notices remain peer information, not this
+worktree's qualification or future admission. Remaining functional integration
+continues locally before new GPU/evaluation campaigns. [Source/receipt](CUDA-NUCLEUS-SHARES.md).
+
 ## Local original concatenation source checkpoint — 2026-10-07
 
 feature/dgx-spark adds original sampling cat source/C17 control. Debug/sanitizer,

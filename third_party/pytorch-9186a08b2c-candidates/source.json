@@ -121,6 +121,11 @@
       "sha256": "80700ea1dc752ac7a4b5582696538a017e27d50bc625f2b2cf1f2a48613c1839",
       "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/CanUse32BitIndexMath.h"
     },
+    "aten/src/ATen/native/Fill.cpp": {
+      "bytes": 4779,
+      "sha256": "5a1a1cad3e4c92c2a94307680a89b78066b93eea9d6e84e116196b3e5b0b6d7d",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/Fill.cpp"
+    },
     "aten/src/ATen/native/IndexingUtils.cpp": {
       "bytes": 745,
       "sha256": "4020a97d09b277d01236e0dacb2f246e931b9f8f3358ad47e84f4fa8edc2e4f7",
@@ -145,6 +150,11 @@
       "bytes": 6835,
       "sha256": "70f3204806cdab9411f33c0a60f6bd98ac5197fd713d0940b14822f93e317ba4",
       "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/StridedRandomAccessor.h"
+    },
+    "aten/src/ATen/native/TensorFactories.cpp": {
+      "bytes": 71562,
+      "sha256": "c434bd7304b5682e575c745661603d653251767e99d57f040dedb5c2f80a2dd0",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/TensorFactories.cpp"
     },
     "aten/src/ATen/native/TensorIteratorDynamicCasting.h": {
       "bytes": 1810,
@@ -321,6 +331,11 @@
       "sha256": "6659ef27f049a84c8574943146763c1edfab20e8d60acde76f26cbcca1b6ea49",
       "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/c10/core/ScalarType.h"
     },
+    "c10/cuda/CUDAFunctions.h": {
+      "bytes": 5103,
+      "sha256": "574a03a19014c7335044410195877739dfb63c1914722f696591997c261832ef",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/c10/cuda/CUDAFunctions.h"
+    },
     "c10/macros/Macros.h": {
       "bytes": 44,
       "sha256": "de4d808d8f961cce54acc12bda7628257aa7ddaabeb230fd15ee516605eafaa1",
@@ -345,6 +360,11 @@
       "bytes": 6367,
       "sha256": "c4dc2c908070dcc4293cfa02240f024fd9eb367cde1777d05ab6001fd76b441a",
       "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/c10/util/TypeCast.h"
+    },
+    "torch/csrc/utils/tensor_new.cpp": {
+      "bytes": 65897,
+      "sha256": "ff980ddb63d691c14878916b200aabc1ba83d333646b12ab351c28986c97b656",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/torch/csrc/utils/tensor_new.cpp"
     },
     "torch/headeronly/core/ScalarType.h": {
       "bytes": 17784,

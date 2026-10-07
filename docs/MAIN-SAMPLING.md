@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original main sampling control and nucleus HOST rule
 
+Unmapped one_rank shares now has C17 composition of original sorted top-k,
+offset ADD0, padding, I64 gather, HOST shard copy, I64 sum, packed cat/readback
+and retired contiguous HOST values. Existing completions must preserve both
+original transfer frontiers; no worker/event/query/wait is added. HOST checks
+pass. Actual draw/retry/main selection and CUDA acceptance remain open.
+[Exact scope](CUDA-NUCLEUS-SHARES.md).
+
 Original2-D cat source and C17 control now support BF16 group concatenation,
 F32 packets and opaque8-byte padding/packed shares, including expanded shard
 widths. All original NVIDIA paths/batch metadata remain; HOST checks pass.
@@ -89,8 +96,9 @@ atomic outputs and rounding-mode/payload errors. All command exits are0.
 
 This qualifies HOST sampling/control only. The original main GPU producer
 still needs BF16 greedy argmax, BF16 concat/F32 selection or full-row readback
-integration, and main selection/qualification of the nucleus mass composition,
-I64 mass sums, original padded shares/readback and whole-shard retry. Original F64
+integration, and main selection/qualification of the nucleus mass and shares
+compositions. I64 mass sums and original padded shares/readback have the source
+composition above; actual producer selection and whole-shard retry remain. Original F64
 top-k/medium sorted1024 source exists; small and whole-shard large sorts now
 have standalone original source/C17 control. An additive ordered entry now
 provides the original large-sort column permutation -> existing-ID gather ->

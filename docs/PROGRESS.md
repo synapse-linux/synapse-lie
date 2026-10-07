@@ -1,6 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original one-rank nucleus shares composition — 2026-10-07
+
+cuda_nucleus_shares.h ABI1 now queues original sorted F64 top-k, I64 offset
+including ADD0, optional padding/fills/cats, original-column mass gather,
+HOST8-byte shard copy, I64 sum and five-input packed cat/readback. Original
+constructor and final HOST-copy frontiers remain explicit reactive queue phases.
+Retired HOST values preserve original contiguous copy/rows1 borrowing; I64
+planes stay strided. All future component/cross-stage loans validate before
+prefix submission; only dead padding reuse is permitted. No new allocation/
+query/event/worker/wait or State/token publication.
+
+Debug1 and ASan/UBSan/LeakSanitizer1 pass outside ptrace, including every
+submission failure, late refusal, private loan/producer retention and21 HOST
+view bit-copy cases. Unchanged original AST methods match360 cohorts/3384
+operation traces, including144 padding,228 whole-shard top-k and120 ADD0 cohorts.
+The unchanged return expression with real NumPy matches21 HOST packet bit/
+stride/offset/alias cases. Initial singleton stride canonicalization is corrected
+before GPU compilation; initial narrower passing source/binaries remain preserved.
+Four official files preserve constructor/zero/transfer provenance at the same
+PyTorch pin. No tensor arithmetic, CUDA compile, model/GPU/remote/performance
+action occurs. Bench remains AR. Draw/retry/main selection, mapped-ID indexing,
+request/warm/cut/prefix/pressure and whole SDK/GPU/performance gates remain.
+[Contract and receipt](CUDA-NUCLEUS-SHARES.md).
+
 ## Original sampling concatenation under C17 control — 2026-10-07
 
 cuda_cat.h ABI1 supports original2-D BF16/F32/opaque8 domains on axis0/1,

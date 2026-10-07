@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Original one-rank unmapped nucleus shares now has shared C17 top-k/offset/
+padding/mass-gather/shard-copy/sum/packed-readback composition. Original transfer
+frontiers and contiguous HOST value preparation remain. Debug/sanitizer and360
+original HOST cohorts/3384 operations pass. Actual draw/retry/main selection and
+CUDA/model/performance acceptance remain open. [Exact scope](docs/CUDA-NUCLEUS-SHARES.md).
+
 Original2-D BF16/F32/8-byte concatenation now has shared C17 control, all four
 original NVIDIA dispatch paths and17 retained definitions. Debug/sanitizer
 controls pass;4431 original HOST cases match5841 batches. CUDA bit-copy and
