@@ -3,7 +3,9 @@
 
 This is the first implemented integration slice, qualified on .157 on2026-10-07.
 It provides a reusable C17 static library and an inspection executable. There is
-no GLM model forward, GPU dispatch, HTTP provider or prefix transfer yet.
+no GLM model forward, HTTP provider or prefix transfer yet. A separately opted-in
+KDA numerical GPU component and the C17 tokenizer now have .155 functional
+checks; see [first-generation integration](GLM53-FIRST-GENERATION.md).
 
 ## Build and qualification
 
@@ -129,10 +131,11 @@ stop/padding IDs and persistent-state categories. It explicitly reports
 `memory_fit_verified:false`. It publishes no token-rate or inference metric.
 The shared HTTP and reactive flow remain unchanged by this slice.
 
-Next: narrow C/HIP numerical calls for dense Q4_K, KDA and mHC; original-format
-MoE/shared FFN and latent MLA/DSA; GLM tokenizer/template; then the C17 model
-executor under the existing device owner/flow. Component GPU qualification and
-original-weight AR quality/performance need fresh coordinated GPU admission.
+Next: connect the remaining original-format projections, mHC, MoE/shared FFN
+and latent MLA/DSA with the now-checked tokenizer and KDA component in the C17
+model executor. GLM chat rendering and original-weight AR generation remain
+open. Every new GPU component or model run requires fresh coordinated admission;
+performance follows correct first generation.
 State transfers/rollback, MTP and vision require their own later qualification.
 
 ## Provenance
@@ -146,6 +149,7 @@ the official model revision84c6a6aa. State geometry and precision were checked
 against independently downloaded public antirez/ds4 revisionb1b4ea03,
 `ds4.c` (`glm_graph_compact_cache_elem_bytes`, graph allocation and snapshot
 frontier helpers) and `rocm/ds4_rocm_glm.cuh` (KDA state indexing).
-No antirez engine or numerical kernel implementation is copied in this slice;
-no sibling DS4 source/build/artifact is used. Reference hashes and license
+The original catalog/state slice copies no numerical implementation. The later
+selected KDA kernel port has its own [MIT provenance](../THIRD_PARTY_GLM.md).
+No upstream model executor or sibling DS4 source/build/artifact is imported. Reference hashes and license
 receipt remain in the preceding [compatibility audit](GLM53-FLASH-INTEGRATION.md).

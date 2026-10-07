@@ -1,5 +1,35 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM functional GPU protocol on .155 — 2026-10-07
+
+The owner directs functional GLM tests to local host192.168.5.155 and its USB
+model; performance remains on .157. Core and Q2 explicitly acknowledge this
+new .155 protocol and report no own GPU use or plans there. No .157/.161 lease
+is inherited. Current .155 boot is0313add9-6287-4d22-badd-990e2a37d6fb;
+sysfs identifies gfx1151. The agreed persistent canonical LIE epoch is
+`/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb/`.
+Bootstrap creates gpu.lock exclusively once; all later admissions preserve its
+inode, use EX|NB and append runs.jsonl. A peer ACK is not an admission or future
+grant. Fresh in-lease boot, global `/sys/class/kfd/kfd/proc`, process ownership,
+thermal and exact binary/source checks precede each bounded execution.
+
+The first plan is synthetic KDA correctness at1/2/64 heads,17 causal steps,
+120-second bound and CPU98 guard. It reads no original weights, measures no
+throughput and performs no service, dependency or device mutation. The local
+compiler does not query a GPU. Actual exits, output/state comparisons and
+owned child/group retirement are recorded; artifacts are collected and hashed
+before release, then supervisor retirement is independently verified.
+[Exact plan](../config/glm53-kda-155-plan.json).
+
+This first window completes with GPU exit0. Release18:55:31.124106UTC,
+SHAe75c21302fcb95cd368ef496857c9097faf2f1d0ef1be20ee031bdb99fae6b7a,
+records unchanged lease device52/inode110474256 and empty global KFD. Strong
+closure18:56:27.301609UTC verifies supervisor/child/group retirement, all
+artifact hashes and original lease EX|NB/free. Both peers receive verified
+closure. No .155/.157/.161/.158/TB GPU job, window, waiter or reservation remains.
+
+
+
 IQ2 scalar LDS component released — 2026-10-07 UTC: plan6d025486,
 source d61b1395, .157 CPU fixture/verify/admit/run/release exit0. Admitted
 16:24:40 UTC; component finishes16:24:58.892422. All38 files verify locally

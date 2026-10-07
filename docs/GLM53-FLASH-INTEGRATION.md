@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM5.3-Flash with the existing antirez compression
 
+Current priority: **first correct GLM generation, then optimization**. The
+[tokenizer and KDA functional slice](GLM53-FIRST-GENERATION.md) is implemented
+and checked on .155; full model forward is still absent. Earlier reuse/performance
+candidates below are retained hypotheses, not the active work order.
+
 This worktree starts from Q2 checkpoint
 `da66cdfe6d285297718ea73973f550cb61540e3d`, after the IQ2 scalar LDS
 component completed and its .157 GPU window was released. The owner
@@ -70,7 +75,7 @@ source. The first four task-owned core files are recorded in
 | KDA | Qwen GDN and its state/history are model-specific | Per-channel KDA gates, three convolution histories and FP32 recurrent state |
 | Attention | Qwen GQA/QSA and DeepSeek-specific operations | Zero-RoPE MLA with latent512 cache, pool4 DSA indexer/top2048/tail semantics |
 | Hyper-connections | Qwen low-rank mixer | Direct16384→24 BF16 projection and mHC Sinkhorn; examine official Gufo DeepSeek helpers |
-| Tokenization/chat | Qwen tokenizer has explicit `qwen35` preprocessing; Qwen chat renderer | `glm4` preprocessing, GLM reasoning/tool template, correct physical IDs and stop handling |
+| Tokenization/chat | Qwen tokenizer has explicit `qwen35` preprocessing; Qwen chat renderer | C17 `glm4` preprocessing checked on96 original-vocabulary cases; GLM reasoning/tool rendering and generation stop behavior still pending |
 | State/cancellation | Existing C17 state layout ABI now reused by GLM | GLM geometry, completed frontier and domain/layout validation implemented; allocation, transfers, cancellation and rollback still pending |
 | MTP/vision | Separate Qwen predictor/vision contracts | Embedded layer45 and explicit existing vision sidecar, after text AR qualification |
 

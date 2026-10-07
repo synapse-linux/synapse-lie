@@ -1,15 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-This branch implements the first GLM5.3-Flash integration slice from the retained
-Q2 checkpoint: an owned C17 GGUF catalog reader, exact original-format tensor
-binder and versioned KDA/DSA state description. The executable
-`synapse-lie-glm53-inspect` admits all 1412 original-model tensors on .157 without
-reading their payload. Focused CTest and ASan/UBSan/LSan pass there.
-[Build, contracts and results](docs/GLM53-CONTRACT.md),
-[integration status](docs/GLM53-FLASH-INTEGRATION.md).
-GLM GPU execution, serving, quality and performance remain unimplemented or
-unqualified; successful catalog admission is not model readiness.
-The Q2 history below is inherited reference evidence, not GLM execution evidence.
+This branch is integrating GLM5.3-Flash from the retained Q2 checkpoint.
+**Full GLM generation is not connected yet. The priority is a correct first
+response from the original weights, before optimization or benchmarks.**
+
+Implemented: C17 GGUF catalog and exact original-format binding, KDA/DSA state
+contracts, glm4 byte-BPE tokenization, and the selected antirez KDA GPU kernel.
+On .155 the original USB vocabulary passes96 serial-reference/roundtrip cases;
+Debug and native ASan/UBSan/LSan CTest pass3/3. The GPU KDA operator passes17
+causal steps at1/2/64 heads, comparing outputs and full states. These component
+results do not qualify model generation, HTTP, quality or throughput.
+[Functional integration](docs/GLM53-FIRST-GENERATION.md),
+[build and contracts](docs/GLM53-CONTRACT.md),
+[upstream numerical provenance](THIRD_PARTY_GLM.md).
+The Q2 history below is reference evidence, not GLM execution evidence.
 
 The four-row Q2 down model candidate now has explicit non-prefill dispatch;
 prefill, including one-token tails, retains its prior implementation.

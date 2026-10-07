@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Reuse the Qwen Q2 experience for GLM5.3
 
+**Current owner priority: first make GLM generate correctly.** The optimization
+candidates below are deferred. No LDS comparison, performance window or GPU
+reservation follows from this review. Qwen results are not GLM results.
+
 Owner direction: prioritize the already available Qwen/Q2 optimizations;
 consult additional implementations only for uncovered operators. The independently
 fetched antirez GLM reference already contains the GLM-specific arithmetic.

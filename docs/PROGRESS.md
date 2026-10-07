@@ -1,5 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM functional path takes priority — 2026-10-07 UTC. Owner explicitly requires
+working GLM before optimization. No proposed LDS model test starts. The new C17
+glm4 tokenizer owns its vocabulary/merge tables, uses exact Unicode splitting,
+keeps raw byte decoding and recognizes special markers only when requested.
+It matches an independent serial BPE reference on96 original USB-vocabulary
+cases. Debug CTest3/3 and native ASan/UBSan/LSan3/3 pass without suppressions.
+The first sandbox sanitizer attempt fails because LeakSanitizer cannot work
+under ptrace; its actual CTest8/children1 remain preserved. The same native
+binaries then pass, without disabling leak detection.
+
+Selected antirez KDA arithmetic is ported under a private C numerical ABI,
+with an owned stream/buffers and no upstream model executor. On freshly
+coordinated .155,1/2/64 heads each pass17 causal steps, including nonzero initial
+convolution/recurrent state and full state comparisons against independent
+FP64 scalar equations. Max output error7.24365e-7; recurrent1.06299e-7;
+convolution exact. GPU command0; artifacts collect/hash before18:55:31.124106UTC
+release e75c2130, strong closure18:56:27.301609 confirms supervisor/child/group
+retirement, empty global KFD and free persistent lease52/110474256. No original
+tensor payload, CPU model forward, service change, benchmark or .157 work.
+Full GLM generation remains unimplemented; projections, mHC/DSA/experts and
+complete C17 execution still need connection. [Functional result](GLM53-FIRST-GENERATION.md).
+
+
 GLM reuse priorities follow new Q2 model evidence — 2026-10-07 UTC. The other
 thread's released original130925/8 IQ2 LDS run measures1338.152114 PP and
 26.087829 TG against saved1337.972303/26.101627. Raw result/exit0/release hash

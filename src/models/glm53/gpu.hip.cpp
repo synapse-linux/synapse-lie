@@ -1,0 +1,118 @@
+/* SPDX-License-Identifier: MIT */
+#include "gpu_internal.h"
+#include <hip/hip_runtime.h>
+#include <pthread.h>
+#include <cstdio>
+#include <cstdlib>
+
+struct lie_glm53_gpu_buffer {
+    lie_glm53_gpu *owner;
+    lie_glm53_gpu_buffer *next;
+    float *data;
+    size_t bytes;
+};
+struct lie_glm53_gpu {
+    hipStream_t stream;
+    pthread_t owner;
+    lie_glm53_gpu_buffer *buffers;
+    bool failed;
+};
+static lie_status fail(lie_error *e, lie_status status, const char *message) {
+    if (e) std::snprintf(e->message,sizeof(e->message),"%s",message);
+    return status;
+}
+static lie_status owned(lie_glm53_gpu *g, lie_error *e) {
+    if (!g) return fail(e,LIE_INVALID,"Missing GLM GPU context");
+    if (!pthread_equal(g->owner,pthread_self())) return fail(e,LIE_WRONG_OWNER,"Wrong GLM GPU calling thread");
+    return g->failed ? fail(e,LIE_BACKEND_FAILED,"GLM GPU context is poisoned") : LIE_OK;
+}
+static lie_status checked(lie_glm53_gpu *g, hipError_t rc, lie_error *e) {
+    if (rc==hipSuccess) return LIE_OK;
+    if (g) g->failed=true;
+    return fail(e,LIE_BACKEND_FAILED,hipGetErrorString(rc));
+}
+extern "C" lie_status lie_glm53_gpu_open(lie_glm53_gpu **out, lie_error *e) {
+    if (!out) return fail(e,LIE_INVALID,"Missing GLM GPU output");
+    *out=nullptr;
+    hipDeviceProp_t prop{};
+    hipError_t rc=hipGetDeviceProperties(&prop,0);
+    if (rc!=hipSuccess) return checked(nullptr,rc,e);
+    if (prop.warpSize!=32) return fail(e,LIE_UNSUPPORTED,"GLM KDA port requires a 32-lane GPU");
+    auto *g=static_cast<lie_glm53_gpu *>(std::calloc(1,sizeof(lie_glm53_gpu)));
+    if (!g) return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate GPU context");
+    g->owner=pthread_self();
+    rc=hipSetDevice(0);
+    if (rc==hipSuccess) rc=hipStreamCreateWithFlags(&g->stream,hipStreamNonBlocking);
+    if (rc!=hipSuccess) { std::free(g); return checked(nullptr,rc,e); }
+    *out=g; return LIE_OK;
+}
+extern "C" lie_status lie_glm53_gpu_close(lie_glm53_gpu **ptr, lie_error *e) {
+    if (!ptr || !*ptr) return LIE_OK;
+    auto *g=*ptr;
+    if (!pthread_equal(g->owner,pthread_self())) return fail(e,LIE_WRONG_OWNER,"Wrong GLM GPU calling thread");
+    hipError_t first=hipStreamSynchronize(g->stream);
+    while (g->buffers) {
+        auto *b=g->buffers; g->buffers=b->next;
+        hipError_t rc=hipFree(b->data);
+        if (first==hipSuccess) first=rc;
+        std::free(b);
+    }
+    hipError_t rc=hipStreamDestroy(g->stream);
+    if (first==hipSuccess) first=rc;
+    std::free(g); *ptr=nullptr;
+    return checked(nullptr,first,e);
+}
+extern "C" lie_status lie_glm53_gpu_alloc(lie_glm53_gpu *g, size_t bytes, lie_glm53_gpu_buffer **out, lie_error *e) {
+    if (!out) return fail(e,LIE_INVALID,"Missing GPU buffer output");
+    *out=nullptr; lie_status s=owned(g,e); if (s!=LIE_OK) return s;
+    if (!bytes || bytes>64u*1024u*1024u) return fail(e,LIE_RESOURCE_LIMIT,"GPU operator buffer size exceeds limit");
+    auto *b=static_cast<lie_glm53_gpu_buffer *>(std::calloc(1,sizeof(lie_glm53_gpu_buffer)));
+    if (!b) return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate GPU buffer handle");
+    hipError_t rc=hipMalloc(reinterpret_cast<void **>(&b->data),bytes);
+    if (rc!=hipSuccess) { std::free(b); return checked(g,rc,e); }
+    b->owner=g; b->bytes=bytes; b->next=g->buffers; g->buffers=b;
+    rc=hipMemsetAsync(b->data,0,bytes,g->stream);
+    if (rc==hipSuccess) rc=hipStreamSynchronize(g->stream);
+    s=checked(g,rc,e); if (s==LIE_OK) *out=b; return s;
+}
+static lie_status transfer(lie_glm53_gpu *g, const lie_glm53_gpu_buffer *b, void *host, size_t bytes, bool upload, lie_error *e) {
+    lie_status s=owned(g,e); if (s!=LIE_OK) return s;
+    if (!b || b->owner!=g || !host || !bytes || bytes>b->bytes) return fail(e,LIE_INVALID,"Invalid GPU buffer transfer");
+    hipError_t rc=upload ? hipMemcpyAsync(b->data,host,bytes,hipMemcpyHostToDevice,g->stream) :
+                         hipMemcpyAsync(host,b->data,bytes,hipMemcpyDeviceToHost,g->stream);
+    if (rc==hipSuccess) rc=hipStreamSynchronize(g->stream);
+    return checked(g,rc,e);
+}
+extern "C" lie_status lie_glm53_gpu_write(lie_glm53_gpu *g, lie_glm53_gpu_buffer *b, const void *p, size_t n, lie_error *e) {
+    return transfer(g,b,const_cast<void *>(p),n,true,e);
+}
+extern "C" lie_status lie_glm53_gpu_read(lie_glm53_gpu *g, const lie_glm53_gpu_buffer *b, void *p, size_t n, lie_error *e) {
+    return transfer(g,b,p,n,false,e);
+}
+/* Same explicit four-product association and 32-lane descending sum as the
+ * upstream numerical helper dependencies; no fast-math compiler flags. */
+__device__ static float dot4_f32(float4 a, float4 b) {
+    return a.x*b.x+a.y*b.y+a.z*b.z+a.w*b.w;
+}
+__device__ static float warp_sum_f32(float x) {
+    for (int offset=16; offset>0; offset>>=1) x+=__shfl_down(x,offset,32);
+    return x;
+}
+#include "kda_kernel.hip.inc"
+extern "C" lie_status lie_glm53_gpu_kda(lie_glm53_gpu *g, lie_glm53_gpu_buffer *const *b, uint32_t heads, lie_error *e) {
+    lie_status s=owned(g,e); if (s!=LIE_OK) return s;
+    if (!b || !heads || heads>64) return fail(e,LIE_INVALID,"Invalid KDA head count or buffers");
+    size_t p=(size_t)heads*128;
+    const size_t count[GLM_KDA_BUFFERS]={p,9*p,128*p,p,p,p,p,heads,p,4*p,4*p,4*p,heads,p,128};
+    for (unsigned i=0;i<GLM_KDA_BUFFERS;++i) {
+        if (!b[i] || b[i]->owner!=g || b[i]->bytes!=count[i]*sizeof(float)) return fail(e,LIE_INVALID,"Invalid KDA buffer extent or owner");
+        for (unsigned j=0;j<i;++j) if (b[j]==b[i]) return fail(e,LIE_INVALID,"Aliased KDA buffers");
+    }
+    hipLaunchKernelGGL(glm53_rocm_kda_decode_kernel,dim3(1,heads),dim3(128),0,g->stream,
+        b[0]->data,b[1]->data,b[2]->data,b[3]->data,b[4]->data,b[5]->data,b[6]->data,b[7]->data,
+        b[8]->data,b[9]->data,b[10]->data,b[11]->data,b[12]->data,b[13]->data,b[14]->data,
+        heads,1,-5.0f,1.0e-5f);
+    hipError_t rc=hipGetLastError();
+    if (rc==hipSuccess) rc=hipStreamSynchronize(g->stream);
+    return checked(g,rc,e);
+}

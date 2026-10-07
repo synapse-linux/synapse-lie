@@ -1,0 +1,19 @@
+{
+  "schema": "synapse-lie.glm53-kda-port.v1",
+  "upstream": "https://github.com/antirez/ds4",
+  "revision": "b1b4ea03645434423e5cb4f39818fdc075e49825",
+  "path": "rocm/ds4_rocm_glm.cuh",
+  "source_sha256": "fd4e6be1d0e31c1f80a9f567fcbe72eb30747539bcc9fe0789df26ce3b38ad48",
+  "selected_start_line": 440,
+  "selected_end_line": 601,
+  "selected_sha256": "096d035dcf5ba377e4f0f4ce4e528ef89865553ee26d6f9ab4d89cfeff4b7366",
+  "destination": "src/models/glm53/kda_kernel.hip.inc",
+  "arithmetic_changes": false,
+  "scope": "KDA single-token numerical kernel only; no executor import",
+  "gpu_qualification": {
+    "scope": "Synthetic operator only; no model forward",
+    "result": "config/glm53-functional-qualification.json",
+    "host": "192.168.5.155",
+    "exit_code": 0
+  }
+}
