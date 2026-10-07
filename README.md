@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+This branch prepares GLM5.3-Flash integration from the retained Q2 checkpoint.
+The first [compatibility audit](docs/GLM53-FLASH-INTEGRATION.md) verifies the
+existing antirez GGUF header on .157 and identifies reusable codecs and missing
+model-specific operations. GLM inference and performance remain unqualified.
+The Q2 history below is inherited reference evidence, not GLM execution evidence.
+
 The four-row Q2 down model candidate now has explicit non-prefill dispatch;
 prefill, including one-token tails, retains its prior implementation.
 After the owner restores performance/120 W, its unchanged original128K trial

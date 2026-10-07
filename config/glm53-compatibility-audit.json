@@ -1,0 +1,802 @@
+{
+  "schema": "synapse-lie.glm53-compatibility-audit.v1",
+  "source_branch": "feature/glm53-flash-antirez",
+  "source_checkpoint": "fe604cf8",
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_identity": {
+    "st_dev": 54,
+    "st_ino": 786094,
+    "st_size": 96505816384,
+    "st_mtime_ns": 1787989371366313995,
+    "st_ctime_ns": 1787989421761133727,
+    "st_atime_ns": 1787939182094821252
+  },
+  "model_catalog_bytes": 9515198,
+  "model_catalog_sha256": "05a6c0949b3a03941a977d61eb90b14ac07b63706301abde2079b260dc515f7f",
+  "tensor_payload_read": false,
+  "gpu_run": false,
+  "model_modified": false,
+  "architecture": "glm5-next",
+  "source_model_revision": "84c6a6aa9497188e15a635ba793b0f95a79b1033",
+  "architecture_metadata": {
+    "glm5-next.block_count": 46,
+    "glm5-next.trunk_block_count": 45,
+    "glm5-next.nextn_predict_layers": 1,
+    "glm5-next.context_length": 1048576,
+    "glm5-next.embedding_length": 4096,
+    "glm5-next.vocab_size": 154880,
+    "glm5-next.feed_forward_length": 12288,
+    "glm5-next.expert_feed_forward_length": 2048,
+    "glm5-next.expert_count": 288,
+    "glm5-next.expert_used_count": 8,
+    "glm5-next.expert_shared_count": 1,
+    "glm5-next.leading_dense_block_count": 3,
+    "glm5-next.expert_weights_scale": 2.5,
+    "glm5-next.expert_weights_norm": true,
+    "glm5-next.swiglu_limit": 10.0,
+    "glm5-next.attention.layer_norm_rms_epsilon": 9.999999747378752e-06,
+    "glm5-next.attention.head_count": 64,
+    "glm5-next.attention.key_length": 256,
+    "glm5-next.attention.value_length": 256,
+    "glm5-next.attention.q_lora_rank": 1536,
+    "glm5-next.attention.kv_lora_rank": 512,
+    "glm5-next.attention.rope_dimension_count": 0,
+    "glm5-next.attention.indexer.head_count": 32,
+    "glm5-next.attention.indexer.key_length": 128,
+    "glm5-next.attention.indexer.top_k": 2048,
+    "glm5-next.attention.indexer.pool_size": 4,
+    "glm5-next.linear_attention.head_count": 64,
+    "glm5-next.linear_attention.head_dimension": 128,
+    "glm5-next.linear_attention.conv_kernel": 4,
+    "glm5-next.linear_attention.gate_lower_bound": -5.0,
+    "glm5-next.layer_types": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1
+    ],
+    "glm5-next.hyper_connection.count": 4,
+    "glm5-next.hyper_connection.sinkhorn_iterations": 20,
+    "glm5-next.hyper_connection.epsilon": 9.999999974752427e-07
+  },
+  "tensor_count": 1412,
+  "type_counts": {
+    "Q8_0": 450,
+    "BF16": 151,
+    "F32": 614,
+    "Q4_K": 68,
+    "IQ2_XXS": 86,
+    "Q2_K": 43
+  },
+  "tensor_payload_bytes_by_type": {
+    "Q8_0": 7023919104,
+    "BF16": 317206528,
+    "F32": 219151736,
+    "Q4_K": 1283457024,
+    "IQ2_XXS": 53565456384,
+    "Q2_K": 34087108608
+  },
+  "tensor_payload_bytes": 96496299384,
+  "roles": {
+    "attn_k_b.weight": [
+      {
+        "type": "Q8_0",
+        "ne": [
+          256,
+          512,
+          64
+        ]
+      }
+    ],
+    "attn_kv_a_mqa.weight": [
+      {
+        "type": "Q8_0",
+        "ne": [
+          4096,
+          512
+        ]
+      }
+    ],
+    "attn_kv_a_norm.weight": [
+      {
+        "type": "F32",
+        "ne": [
+          512
+        ]
+      }
+    ],
+    "attn_norm.weight": [
+      {
+        "type": "F32",
+        "ne": [
+          4096
+        ]
+      }
+    ],
+    "attn_output.weight": [
+      {
+        "type": "Q8_0",
+        "ne": [
+          16384,
+          4096
+        ]
+      }
+    ],
+    "attn_q_a.weight": [
+      {
+        "type": "Q8_0",
+        "ne": [
+          4096,
+          1536
+        ]
+      }
+    ],
+    "attn_q_a_norm.weight": [
+      {
+        "type": "F32",
+        "ne": [
+          1536
+        ]
+      }
+    ],
+    "attn_q_b.weight": [
+      {
+        "type": "Q8_0",
+        "ne": [
+          1536,
+          16384
+        ]
+      }
+    ],
+    "attn_v_b.weight": [
+      {
+        "type": "Q8_0",
+        "ne": [
+          512,
+          256,
+          64
+        ]
+      }
+    ],
+    "exp_probs_b.bias": [
+      {
+        "type": "F32",
+        "ne": [
+          288
+        ]
+      }
+    ],
+    "ffn_down.weight": [
+      {
+        "type": "Q8_0",
+        "ne": [
+          12288,
+          4096
+        ]
+      }
+    ],
+    "ffn_down_exps.weight": [
+      {
+        "type": "Q2_K",
+        "ne": [
+          2048,
+          4096,
+          288
+        ]
+      }
+    ],
+    "ffn_down_shexp.weight": [
+      {
+        "type": "Q8_0",
+        "ne": [
+          2048,
+          4096
+        ]
+      }
+    ],
+    "ffn_gate.weight": [
+      {
+        "type": "Q8_0",
+        "ne": [
+          4096,
+          12288
+        ]
+      }
+    ],
+    "ffn_gate_exps.weight": [
+      {
+        "type": "IQ2_XXS",
+        "ne": [
+          4096,
+          2048,
+          288
+        ]
+      }
+    ],
+    "ffn_gate_inp.weight": [
+      {
+        "type": "F32",
+        "ne": [
+          4096,
+          288
+        ]
+      }
+    ],
+    "ffn_gate_shexp.weight": [
+      {
+        "type": "Q8_0",
+        "ne": [
+          4096,
+          2048
+        ]
+      }
+    ],
+    "ffn_norm.weight": [
+      {
+        "type": "F32",
+        "ne": [
+          4096
+        ]
+      }
+    ],
+    "ffn_up.weight": [
+      {
+        "type": "Q8_0",
+        "ne": [
+          4096,
+          12288
+        ]
+      }
+    ],
+    "ffn_up_exps.weight": [
+      {
+        "type": "IQ2_XXS",
+        "ne": [
+          4096,
+          2048,
+          288
+        ]
+      }
+    ],
+    "ffn_up_shexp.weight": [
+      {
+        "type": "Q8_0",
+        "ne": [
+          4096,
+          2048
+        ]
+      }
+    ],
+    "hc_attn_base.weight": [
+      {
+        "type": "F32",
+        "ne": [
+          24
+        ]
+      }
+    ],
+    "hc_attn_fn.weight": [
+      {
+        "type": "BF16",
+        "ne": [
+          16384,
+          24
+        ]
+      }
+    ],
+    "hc_attn_scale.weight": [
+      {
+        "type": "F32",
+        "ne": [
+          3
+        ]
+      }
+    ],
+    "hc_ffn_base.weight": [
+      {
+        "type": "F32",
+        "ne": [
+          24
+        ]
+      }
+    ],
+    "hc_ffn_fn.weight": [
+      {
+        "type": "BF16",
+        "ne": [
+          16384,
+          24
+        ]
+      }
+    ],
+    "hc_ffn_scale.weight": [
+      {
+        "type": "F32",
+        "ne": [
+          3
+        ]
+      }
+    ],
+    "indexer.attn_k.weight": [
+      {
+        "type": "BF16",
+        "ne": [
+          4096,
+          128
+        ]
+      }
+    ],
+    "indexer.attn_q_b.weight": [
+      {
+        "type": "BF16",
+        "ne": [
+          1536,
+          4096
+        ]
+      }
+    ],
+    "indexer.k_norm.bias": [
+      {
+        "type": "F32",
+        "ne": [
+          128
+        ]
+      }
+    ],
+    "indexer.k_norm.weight": [
+      {
+        "type": "F32",
+        "ne": [
+          128
+        ]
+      }
+    ],
+    "indexer.pool_ape.weight": [
+      {
+        "type": "BF16",
+        "ne": [
+          128,
+          4
+        ]
+      }
+    ],
+    "indexer.pool_gate.weight": [
+      {
+        "type": "BF16",
+        "ne": [
+          4096,
+          128
+        ]
+      }
+    ],
+    "indexer.proj.weight": [
+      {
+        "type": "BF16",
+        "ne": [
+          4096,
+          32
+        ]
+      }
+    ],
+    "kda_a_log.weight": [
+      {
+        "type": "F32",
+        "ne": [
+          64
+        ]
+      }
+    ],
+    "kda_beta.weight": [
+      {
+        "type": "Q8_0",
+        "ne": [
+          4096,
+          64
+        ]
+      }
+    ],
+    "kda_dt_bias.weight": [
+      {
+        "type": "F32",
+        "ne": [
+          8192
+        ]
+      }
+    ],
+    "kda_f_a.weight": [
+      {
+        "type": "Q8_0",
+        "ne": [
+          4096,
+          128
+        ]
+      }
+    ],
+    "kda_f_b.weight": [
+      {
+        "type": "Q8_0",
+        "ne": [
+          128,
+          8192
+        ]
+      }
+    ],
+    "kda_g_a.weight": [
+      {
+        "type": "Q8_0",
+        "ne": [
+          4096,
+          128
+        ]
+      }
+    ],
+    "kda_g_b.weight": [
+      {
+        "type": "Q8_0",
+        "ne": [
+          128,
+          8192
+        ]
+      }
+    ],
+    "kda_k.weight": [
+      {
+        "type": "Q4_K",
+        "ne": [
+          4096,
+          8192
+        ]
+      }
+    ],
+    "kda_k_conv.weight": [
+      {
+        "type": "F32",
+        "ne": [
+          4,
+          1,
+          8192
+        ]
+      }
+    ],
+    "kda_o_norm.weight": [
+      {
+        "type": "F32",
+        "ne": [
+          128
+        ]
+      }
+    ],
+    "kda_output.weight": [
+      {
+        "type": "Q8_0",
+        "ne": [
+          8192,
+          4096
+        ]
+      }
+    ],
+    "kda_q.weight": [
+      {
+        "type": "Q4_K",
+        "ne": [
+          4096,
+          8192
+        ]
+      }
+    ],
+    "kda_q_conv.weight": [
+      {
+        "type": "F32",
+        "ne": [
+          4,
+          1,
+          8192
+        ]
+      }
+    ],
+    "kda_v.weight": [
+      {
+        "type": "Q8_0",
+        "ne": [
+          4096,
+          8192
+        ]
+      }
+    ],
+    "kda_v_conv.weight": [
+      {
+        "type": "F32",
+        "ne": [
+          4,
+          1,
+          8192
+        ]
+      }
+    ],
+    "nextn.eh_proj.weight": [
+      {
+        "type": "BF16",
+        "ne": [
+          8192,
+          4096
+        ]
+      }
+    ],
+    "nextn.enorm.weight": [
+      {
+        "type": "F32",
+        "ne": [
+          4096
+        ]
+      }
+    ],
+    "nextn.hnorm.weight": [
+      {
+        "type": "F32",
+        "ne": [
+          4096
+        ]
+      }
+    ],
+    "nextn.shared_head_norm.weight": [
+      {
+        "type": "F32",
+        "ne": [
+          4096
+        ]
+      }
+    ],
+    "output.weight": [
+      {
+        "type": "Q8_0",
+        "ne": [
+          4096,
+          154880
+        ]
+      }
+    ],
+    "output_norm.weight": [
+      {
+        "type": "F32",
+        "ne": [
+          4096
+        ]
+      }
+    ],
+    "token_embd.weight": [
+      {
+        "type": "Q8_0",
+        "ne": [
+          4096,
+          154880
+        ]
+      }
+    ]
+  },
+  "official_config_equal_fields": [
+    "trunk_block_count",
+    "nextn_predict_layers",
+    "context_length",
+    "embedding_length",
+    "vocab_size",
+    "feed_forward_length",
+    "expert_feed_forward_length",
+    "expert_count",
+    "expert_used_count",
+    "expert_shared_count",
+    "leading_dense_block_count",
+    "expert_weights_scale",
+    "expert_weights_norm",
+    "swiglu_limit",
+    "attention.head_count",
+    "attention.key_length",
+    "attention.value_length",
+    "attention.q_lora_rank",
+    "attention.kv_lora_rank",
+    "attention.rope_dimension_count",
+    "attention.indexer.head_count",
+    "attention.indexer.key_length",
+    "attention.indexer.top_k",
+    "attention.indexer.pool_size",
+    "hyper_connection.count",
+    "hyper_connection.sinkhorn_iterations"
+  ],
+  "official_layer_order_matches": true,
+  "tokenizer": {
+    "pre": "glm4",
+    "bos": 154822,
+    "stop_ids": [
+      154820,
+      154827,
+      154829
+    ],
+    "gguf_padding": 154821,
+    "official_config_padding": 154820,
+    "padding_difference_requires_explicit_handling": true,
+    "chat_template_sha256": "41cff9af7b3a86c96751b107a8444f245fbda0bd5320b636a5bb1f7f4ba1a5c3"
+  },
+  "antirez_reference_pin": "b1b4ea03645434423e5cb4f39818fdc075e49825",
+  "source_verification": {
+    "provider": {
+      "source": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/antirez-compat-audit/.deps/gufo-q2-decode-down-rows-run",
+      "manifest": "config/q2-decode-down-rows-model-source.json",
+      "manifest_sha256": "e53280b48151f5a3a5d7a163944e90320d8e856fd249239df2a2b8c5253d1ea9",
+      "files": 1032,
+      "mismatches": []
+    },
+    "core": {
+      "source": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/antirez-compat-audit/.deps/lie-q2-curve256-core",
+      "manifest": "config/q2-curve128-source.json",
+      "manifest_sha256": "dbe8e6aafad31ee89bf770d8fcbecbfdfb5de7431794182f24bb8a7afcfd5005",
+      "files": 333,
+      "mismatches": []
+    }
+  },
+  "command_exits": {
+    "cpu-header": 0,
+    "model-header": 0
+  },
+  "gaps": [
+    "glm5-next loader and exact tensor binder",
+    "KDA recurrence/three convolution histories; not Qwen GDN",
+    "NoPE MLA, k-pool DSA selection and latent cache",
+    "mHC Sinkhorn; not the Qwen low-rank HC mixer",
+    "Q4_K dense KDA projections; Qwen dense binder rejects this format",
+    "GLM sigmoid MoE routing/clamp and new 4096/2048/288/8 geometry",
+    "glm4 tokenizer, GLM chat/tool rendering and three stop tokens",
+    "GLM-owned state geometry, restore identity, rollback and memory admission",
+    "embedded MTP block and optional vision sidecar qualification"
+  ],
+  "runtime_ready": false,
+  "performance_qualified": false,
+  "quality_qualified": false,
+  "scope": "Metadata/source compatibility audit only. Existing format codecs do not establish GLM execution support.",
+  "upstream_reference_files": [
+    {
+      "url": "https://api.github.com/repos/gufo-org/gufo/contents/src/models?ref=main",
+      "at": "2026-10-07T16:52:29.096935+00:00",
+      "status": 200,
+      "bytes": 4941,
+      "sha256": "dbf4ca904ea62f3531f528021174eaf9d00faa846a59a46422179a1b7b6cf5b5"
+    },
+    {
+      "url": "https://api.github.com/repos/antirez/ds4/branches/glm-5.3-flash",
+      "at": "2026-10-07T16:52:29.682362+00:00",
+      "status": 200,
+      "bytes": 3558,
+      "sha256": "60264deba9fe9b61edbbe52b8c678303e98dfac15125a7cb1a51000a781dbe98"
+    },
+    {
+      "url": "https://huggingface.co/zai-org/GLM-5.3-Flash/resolve/84c6a6aa9497188e15a635ba793b0f95a79b1033/config.json",
+      "at": "2026-10-07T16:52:30.336558+00:00",
+      "status": 200,
+      "bytes": 69416,
+      "sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f"
+    },
+    {
+      "file": "antirez-tree.json",
+      "url": "https://api.github.com/repos/antirez/ds4/git/trees/b1b4ea03645434423e5cb4f39818fdc075e49825?recursive=1",
+      "pin": "b1b4ea03645434423e5cb4f39818fdc075e49825",
+      "bytes": 491289,
+      "sha256": "09224dd1812fdf0ffadd92c28eea7277244210d8b50e36466609d67c4a521387",
+      "at": "2026-10-07T16:53:40.950718+00:00"
+    },
+    {
+      "file": "antirez-LICENSE",
+      "url": "https://raw.githubusercontent.com/antirez/ds4/b1b4ea03645434423e5cb4f39818fdc075e49825/LICENSE",
+      "pin": "b1b4ea03645434423e5cb4f39818fdc075e49825",
+      "bytes": 1115,
+      "sha256": "9f13072241f0c2f4a92036b7e9f744525e4f16e29d162d11ccf7dacc34f61056",
+      "at": "2026-10-07T16:53:41.522445+00:00"
+    },
+    {
+      "file": "antirez-ds4.c",
+      "url": "https://raw.githubusercontent.com/antirez/ds4/b1b4ea03645434423e5cb4f39818fdc075e49825/ds4.c",
+      "pin": "b1b4ea03645434423e5cb4f39818fdc075e49825",
+      "bytes": 3220023,
+      "sha256": "275b040fd2e1f5b5600e530f83a57870c574c6b5ce00b20b42ada304b0c1fc88",
+      "at": "2026-10-07T16:53:44.390911+00:00"
+    },
+    {
+      "file": "antirez-ds4_rocm.cu",
+      "url": "https://raw.githubusercontent.com/antirez/ds4/b1b4ea03645434423e5cb4f39818fdc075e49825/ds4_rocm.cu",
+      "pin": "b1b4ea03645434423e5cb4f39818fdc075e49825",
+      "bytes": 6552,
+      "sha256": "36a8dd127bacc6d53b95f502a788ae26108a1095af8cda6bcce2473b080db22b",
+      "at": "2026-10-07T16:53:45.064845+00:00"
+    },
+    {
+      "file": "antirez-ds4_gpu.h",
+      "url": "https://raw.githubusercontent.com/antirez/ds4/b1b4ea03645434423e5cb4f39818fdc075e49825/ds4_gpu.h",
+      "pin": "b1b4ea03645434423e5cb4f39818fdc075e49825",
+      "bytes": 124159,
+      "sha256": "3fb2136537e7d1825b83a8375baf9ea780fe5c56499662ab38ba73ca66b55a1d",
+      "at": "2026-10-07T16:53:45.394767+00:00"
+    },
+    {
+      "file": "antirez-rocm-ds4_rocm_glm.cuh",
+      "url": "https://raw.githubusercontent.com/antirez/ds4/b1b4ea03645434423e5cb4f39818fdc075e49825/rocm/ds4_rocm_glm.cuh",
+      "pin": "b1b4ea03645434423e5cb4f39818fdc075e49825",
+      "bytes": 214098,
+      "sha256": "fd4e6be1d0e31c1f80a9f567fcbe72eb30747539bcc9fe0789df26ce3b38ad48"
+    },
+    {
+      "file": "antirez-rocm-ds4_rocm_current_api_compat.cuh",
+      "url": "https://raw.githubusercontent.com/antirez/ds4/b1b4ea03645434423e5cb4f39818fdc075e49825/rocm/ds4_rocm_current_api_compat.cuh",
+      "pin": "b1b4ea03645434423e5cb4f39818fdc075e49825",
+      "bytes": 13413,
+      "sha256": "58280a74b6548fdf9c8c69319cd735bc9c845e9687314a055caad9ff5d151407"
+    },
+    {
+      "file": "antirez-tests-test_glm53_kda.c",
+      "url": "https://raw.githubusercontent.com/antirez/ds4/b1b4ea03645434423e5cb4f39818fdc075e49825/tests/test_glm53_kda.c",
+      "pin": "b1b4ea03645434423e5cb4f39818fdc075e49825",
+      "bytes": 41103,
+      "sha256": "58c96ee7d6133a435bfd1164606d5e7a81ed27b5b6086cab59253dd9a7d827e4"
+    },
+    {
+      "file": "antirez-gguf-tools-glm53_manifest.py",
+      "url": "https://raw.githubusercontent.com/antirez/ds4/b1b4ea03645434423e5cb4f39818fdc075e49825/gguf-tools/glm53_manifest.py",
+      "pin": "b1b4ea03645434423e5cb4f39818fdc075e49825",
+      "bytes": 12031,
+      "sha256": "3ed25eeda7db15f2f518f0209adcb954cf5eaf0a5b44a2685b7f02d71617efde"
+    },
+    {
+      "file": "antirez-gguf-tools-glm53_validate_gguf.py",
+      "url": "https://raw.githubusercontent.com/antirez/ds4/b1b4ea03645434423e5cb4f39818fdc075e49825/gguf-tools/glm53_validate_gguf.py",
+      "pin": "b1b4ea03645434423e5cb4f39818fdc075e49825",
+      "bytes": 7237,
+      "sha256": "8a2dab8a877827656c3979d2d3c340490baeed8124d733287657178c489994df"
+    }
+  ],
+  "collection": {
+    "at": "2026-10-07T16:58:58.076738+00:00",
+    "artifacts": 8,
+    "bytes": 266462,
+    "all_sha256_verified": true,
+    "gpu_run": false,
+    "remote_cleanup": false
+  }
+}

@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM compatibility audit — 2026-10-07 UTC. The .157 bounded read-only catalog
+inspection and CPU fixture exit0. Existing96.5GB file is `glm5-next`,45+1
+layers, native1M metadata and1412 tensors: IQ2_XXS86/Q2_K43/Q4_K68/Q8_0450/
+BF16151/F32614. Catalog-only hash and unchanged file identity are preserved;
+all8 collected artifacts verify. No payload read, GPU, model mutation or cleanup.
+All333 frozen C17 core and1032 Q2 provider source hashes match. The present
+adapter/config remain Qwen-only; codecs can be candidates for reuse, while
+KDA, no-RoPE MLA/DSA, mHC, dense Q4_K, glm4 chat/tokenization and model state
+require explicit integration. Public antirez GLM source is independently read
+atb1b4ea03 and includes concrete ROCm KDA/projection/indexer implementations.
+The original model configuration matches26 inspected architecture values and
+trunk ordering; the padding-ID difference is explicitly retained. No runtime,
+quality, memory-fit or token-rate claim. [Audit and slices](GLM53-FLASH-INTEGRATION.md).
+
 Owner-requested GLM fork created — 2026-10-07 UTC. The next Q2 GPU test
 closed and released all resources before checkpoint `da66cdfe`. Branch
 `feature/glm53-flash-antirez` now exists in sibling worktree
