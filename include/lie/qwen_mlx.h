@@ -9,6 +9,7 @@ extern "C" {
 #define LIE_QWEN_MLX_PLE_LAYERS 16u
 #define LIE_QWEN_MLX_STOP_IDS 16u
 typedef enum { LIE_QWEN_LINEAR=1,LIE_QWEN_ATTENTION=2 } lie_qwen_layer_kind;
+typedef enum { LIE_QWEN_QUANT_MLX=0,LIE_QWEN_QUANT_MODELOPT=1 } lie_qwen_quant_kind;
 /* Model facts only, not provider capability flags or GPU memory-fit promises. */
 typedef struct {
     uint32_t hidden,layers,vocab,context,heads,kv_heads,head_dim,rotary_dim;
@@ -24,6 +25,9 @@ typedef struct {
     uint32_t has_vision,vision_depth,vision_hidden,vision_heads,vision_width,vision_positions;
     uint32_t vision_channels,vision_patch,vision_temporal_patch,vision_merge;
     uint32_t image_token,video_token,vision_start,vision_end;
+    /* Zero quant_kind preserves existing MLX fixtures. ModelOpt metadata may
+     * be parsed before its weight/forward executor is admitted. */
+    uint32_t quant_kind,nvfp4_group;
 } lie_qwen_mlx_config;
 /* Locale-neutral, bounded config JSON. Generation JSON may be omitted only if
  * the configuration supplies stop IDs; supplied generation IDs are merged.

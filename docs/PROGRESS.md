@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt configuration metadata source — 2026-10-09
+
+The C17 config parser now recognizes the original `quant_method=modelopt`
+branch independently of strict MLX affine4 admission. It records the checkpoint
+quantization/group, original `Config.read` defaults for omitted ModelOpt text
+fields, layer/PLE selection and rotary metadata. The optional generation JSON
+sidecar is read through the pinned weight index; an absent sidecar succeeds only
+on `ENOENT`, while other I/O errors still fail. The model catalogue explicitly
+returns `LIE_UNSUPPORTED` for ModelOpt until its non-affine weight binder and
+forward path exist. MTP and vision remain separately owned. This is metadata
+source progress only; no parser test, sanitizer, CUDA build, model load or GPU
+run was performed. [Parity scope](ALGORITHM-PARITY.md#modelopt-config-metadata-source--2026-10-09).
+
 ## ModelOpt BF16 matrix primitive source — 2026-10-09
 
 The first non-affine ModelOpt numerical primitive now has a C17 metadata/

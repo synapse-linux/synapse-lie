@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The C17 configuration reader now distinguishes ModelOpt from MLX and applies
+the original ModelOpt metadata defaults. The model catalogue still refuses
+ModelOpt until its weight and forward routes are converted; parsing it is not
+model serving. [Scope](docs/ALGORITHM-PARITY.md#modelopt-config-metadata-source--2026-10-09).
+
 The first ModelOpt BF16 matmul primitive now has C17 planning and a CUDA
 tensor-core source port with the original split-K and reduction order. It is
 not yet wired into model loading or serving, and its generated numerical and

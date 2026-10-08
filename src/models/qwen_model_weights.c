@@ -76,6 +76,8 @@ lie_status lie_qwen_model_weights_bind_selected(const lie_weight_index *idx,cons
 lie_status lie_qwen_model_weights_bind_load(const lie_weight_index *idx,const lie_qwen_mlx_config *checkpoint,uint32_t load_mtp,const lie_qwen_draft_selection *selected,lie_qwen_model_weights **out,lie_error *e) {
     if(!idx || !checkpoint || !out || *out || load_mtp>1 || !checkpoint->layers || checkpoint->layers>LIE_QWEN_MLX_LAYERS || checkpoint->ple_count>LIE_QWEN_MLX_PLE_LAYERS || checkpoint->mtp_layers>1)
         return fail(e,LIE_INVALID,"Invalid Qwen model catalogue request");
+    if(checkpoint->quant_kind!=LIE_QWEN_QUANT_MLX)
+        return fail(e,LIE_UNSUPPORTED,"ModelOpt weight and forward dispatch is not converted yet");
     lie_qwen_mlx_config loaded=*checkpoint;if(!load_mtp)loaded.mtp_layers=0;
     const lie_qwen_mlx_config *c=&loaded;
     for(unsigned i=0;i<c->layers;++i)if(c->layer_types[i]!=LIE_QWEN_LINEAR && c->layer_types[i]!=LIE_QWEN_ATTENTION)return fail(e,LIE_INVALID,"Invalid Qwen decoder layer kind");

@@ -212,6 +212,10 @@ lie_status lie_weight_index_affine4_plane(const lie_weight_index *,const char *s
  * separators, max 1 MiB. Missing files are errors; no silent defaults. */
 lie_status lie_weight_index_metadata(const lie_weight_index *,const char *name,
                                     void *,size_t capacity,size_t *bytes,lie_error *);
+/* Same pinned sidecar read, with a successful absent result only for ENOENT.
+ * present is set to 0/1 on success and left unchanged on every error. */
+lie_status lie_weight_index_metadata_optional(const lie_weight_index *,const char *name,
+                                             void *,size_t capacity,size_t *bytes,unsigned *present,lie_error *);
 /* Group32 expert layout [N/32,K/32,M,160] U32, M=1 or 2. Packing writes only
  * the selected matrix slot; caller fills every slot before device upload.
  * N/K must be multiples of 32. No dequantization or floating-point conversion. */

@@ -639,14 +639,17 @@ lie_status lie_weight_index_affine4(const lie_weight_index *idx,const char *stem
 lie_status lie_weight_index_affine4_plane(const lie_weight_index *idx,const char *stem,uint32_t plane,lie_affine4 **out,lie_error *e) {
     return index_affine(idx,stem,plane,1,out,e);
 }
-lie_status lie_weight_index_metadata(const lie_weight_index *idx,const char *name,
-                                    void *out,size_t capacity,size_t *bytes,lie_error *e) {
+static lie_status sidecar_read(const lie_weight_index *idx,const char *name,
+                           void *out,size_t capacity,size_t *bytes,unsigned *present,lie_error *e) {
     if (!idx || !name || !out || !bytes || name[0]=='.' || strlen(name)>255 || strlen(name)<6 ||
         strcmp(name+strlen(name)-5,".json") || strchr(name,'/') || strchr(name,'\\'))
         return fail(e,LIE_INVALID,"Expected bounded JSON sidecar name and destination");
     *bytes=0;
     int fd=openat(idx->directory,name,O_RDONLY|O_CLOEXEC|O_NONBLOCK);
-    if (fd<0) return fail(e,LIE_BACKEND_FAILED,"Cannot open checkpoint sidecar");
+    if (fd<0) {
+        if (present && errno==ENOENT) {*present=0;return LIE_OK;}
+        return fail(e,LIE_BACKEND_FAILED,"Cannot open checkpoint sidecar");
+    }
     struct stat identity;lie_status status=LIE_INVALID;const char *message="Invalid checkpoint sidecar";
     if (fstat(fd,&identity)) { status=LIE_BACKEND_FAILED;goto done; }
     if (!S_ISREG(identity.st_mode) || identity.st_size<=0) goto done;
@@ -658,4 +661,15 @@ lie_status lie_weight_index_metadata(const lie_weight_index *idx,const char *nam
     *bytes=(size_t)identity.st_size;status=LIE_OK;
 done:
     close(fd);return status==LIE_OK?LIE_OK:fail(e,status,message);
+}
+lie_status lie_weight_index_metadata(const lie_weight_index *idx,const char *name,
+                                    void *out,size_t capacity,size_t *bytes,lie_error *e) {
+    return sidecar_read(idx,name,out,capacity,bytes,NULL,e);
+}
+lie_status lie_weight_index_metadata_optional(const lie_weight_index *idx,const char *name,
+                                             void *out,size_t capacity,size_t *bytes,unsigned *present,lie_error *e) {
+    if(!present)return fail(e,LIE_INVALID,"Missing checkpoint sidecar presence destination");
+    lie_status status=sidecar_read(idx,name,out,capacity,bytes,present,e);
+    if(status==LIE_OK && *bytes)*present=1;
+    return status;
 }
