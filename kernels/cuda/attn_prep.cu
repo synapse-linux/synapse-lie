@@ -15,12 +15,11 @@
 #include "attn_multi_tables.cuh"
 #include "kv_math.cuh"
 #include "rope_math.cuh"
+#include "triton_f32.cuh"
 #include <cuda_bf16.h>
 #include <cstdio>
 namespace {
 __device__ float bf(float x) { return __bfloat162float(__float2bfloat16_rn(x)); }
-__device__ float div_full(float x,float y) { float z;asm("div.full.f32 %0, %1, %2;":"=f"(z):"f"(x),"f"(y));return z; }
-__device__ float root(float x) { float y;asm("sqrt.approx.ftz.f32 %0, %1;":"=f"(y):"f"(x));return y; }
 using bf16=__nv_bfloat16;
 __device__ __forceinline__ void projected4(float (&x)[4],const bf16 *p,bool live,bool &bad) {
     uint2 input=make_uint2(0,0);
@@ -63,7 +62,7 @@ __device__ __forceinline__ void prep_row(lie_cuda_attn_prep_args a,unsigned pos)
     float sum=__fadd_rn(__fmaf_rn(x[2],x[2],__fmaf_rn(x[0],x[0],__fmul_rn(x[1],x[1]))),__fmul_rn(x[3],x[3]));
     for (unsigned step=16;step;step/=2) sum=__fadd_rn(sum,__shfl_xor_sync(0xffffffffu,sum,step));
     __shared__ float sums[2];if (!(t%32)) sums[t/32]=sum;__syncthreads();sum=__fadd_rn(sums[0],sums[1]);
-    float inv=div_full(1.0f,root(__fadd_rn(div_full(sum,(float)width),a.epsilon)));bad|=!isfinite(sum) || !isfinite(inv);
+    float inv=lie_triton_f32::inverse_rms_divide(sum,(float)width,a.epsilon);bad|=!isfinite(sum) || !isfinite(inv);
     normalize4(n,x,w,column,width,inv,bad);
     // Current original _prep_row reads projected partner values and weights
     // after xn, then uses the same rinv with its own BF16 boundary. Masked

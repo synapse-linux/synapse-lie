@@ -74,6 +74,9 @@ attention/PLE/router explicit math delegates to the same private helper;
 original CUDA GDN/expert `expf` bodies stay. Actual installed math/contraction/
 FTZ/resource and model/performance acceptance remains deferred. Frontend/Jinja
 work is excluded from inference completion with identical prepared IDs.
+The later normalization extraction shares native root/inverse-norm bodies
+across HC/RMS/PLE and preparation/pooling, preserving their distinct existing
+mean-rounding sequences; no new original generated correspondence is inferred.
 
 The subsequent [paired raw HC executor](CUDA-HC-DECODE-PAIRED-SOURCE.md)
 selects through actual guarded/unguarded wrappers. Its direct-load policy has

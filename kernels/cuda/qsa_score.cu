@@ -14,13 +14,13 @@
 #include "lie/cuda_qsa_score.h"
 #include "attn_multi_tables.cuh"
 #include "rope_math.cuh"
+#include "triton_f32.cuh"
 #include <cuda_bf16.h>
 #include <cuda_runtime.h>
 #include <cstdio>
 namespace {
 __device__ float bf(float x) { return __bfloat162float(__float2bfloat16_rn(x)); }
-__device__ float full_div(float x,float y) { float z;asm("div.full.f32 %0, %1, %2;":"=f"(z):"f"(x),"f"(y));return z; }
-__device__ float root(float x) { float y;asm("sqrt.approx.ftz.f32 %0, %1;":"=f"(y):"f"(x));return y; }
+__device__ float full_div(float x,float y) { return lie_triton_f32::divide(x,y); }
 using bf16=__nv_bfloat16;
 // Four/eight BF16 channels per existing pool/score lane. The C span contract
 // remains aligned4, including borrowed views; no wider caller alignment is
@@ -85,7 +85,7 @@ __device__ __forceinline__ void pool_block(lie_cuda_qsa_score_args a,unsigned p0
     pool_mean(x,keys,first,column,bad);
     float ss=__fadd_rn(__fmaf_rn(x[2],x[2],__fmaf_rn(x[0],x[0],__fmul_rn(x[1],x[1]))),__fmul_rn(x[3],x[3]));
     for (unsigned step=16;step;step/=2) ss=__fadd_rn(ss,__shfl_xor_sync(0xffffffffu,ss,step));
-    float inv=full_div(1.0f,root(__fadd_rn(full_div(ss,128.0f),a.epsilon)));bad|=!isfinite(ss) || !isfinite(inv);
+    float inv=lie_triton_f32::inverse_rms_divide(ss,128.0f,a.epsilon);bad|=!isfinite(ss) || !isfinite(inv);
     pool_norm(n,x,(const float*)a.scale.data,column,inv,bad);
     // Original _pool_block rereads the partner's four cache rows, averages
     // them and applies the same rinv plus its own weights/BF16 boundary. Do

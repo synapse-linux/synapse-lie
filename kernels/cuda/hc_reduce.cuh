@@ -5,6 +5,7 @@
 // Native CUDA collectives and checked C17 integration: Synapse contributors.
 #pragma once
 #include <cuda_runtime.h>
+#include "triton_f32.cuh"
 
 namespace lie_hc_reduction {
 // Original PTX has division/addition, but its final cubin folds the constant
@@ -12,10 +13,7 @@ namespace lie_hc_reduction {
 // instruction contract, rather than the pre-optimization textual expression.
 // reciprocal_dims is prepared once from checked dimensions by the launcher.
 __device__ __forceinline__ float inverse_rms(float total,float reciprocal_dims,float epsilon) {
-    float mean=__fmaf_rn(total,reciprocal_dims,epsilon),root,inverse;
-    asm("sqrt.approx.ftz.f32 %0, %1;" : "=f"(root) : "f"(mean));
-    asm("div.full.f32 %0, %1, %2;" : "=f"(inverse) : "f"(1.f), "f"(root));
-    return inverse;
+    return lie_triton_f32::inverse_rms_fma(total,reciprocal_dims,epsilon);
 }
 // Four adjacent elements belong to each original lane. Its sequential sum
 // precedes the eight-lane butterfly. Only lanes divisible by four return a

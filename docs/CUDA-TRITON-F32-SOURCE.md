@@ -50,6 +50,33 @@ and, where applicable, `log1pf`. Their native implementations retain those
 operations. This source change applies to Triton-derived operations rather
 than globally substituting every exponential in the engine.
 
+## Shared normalization extraction
+
+The subsequent source increment adds `sqrt_approx_ftz`, `inverse_rms_fma`
+and `inverse_rms_divide` to the same private helper. It extracts the existing
+native operations without selecting a different numerical policy:
+
+| Callers | Retained sequence before reciprocal |
+| --- | --- |
+| HC normalization and RMS via `hc_reduce.cuh`, PLE gate/convolution | RN FMA of total and the original FP32 dimension reciprocal with epsilon, then `sqrt.approx.ftz.f32` |
+| Attention preparation and QSA pooling | `div.full.f32(total, dims)`, RN addition of epsilon, then `sqrt.approx.ftz.f32` |
+
+Both finish with `div.full.f32(1, root)`. HC/RMS launchers still provide their
+existing reciprocal; PLE keeps its RN reciprocal computation. Preparation
+retains dynamic head width128/256; pooling retains128. Their ordered square
+reductions, BF16 primary/partner boundaries and complete operand producers
+are unchanged. QSA means and final score divisions reuse the shared divide.
+PLE's signed-root gate reuses the shared approximate root; its constant
+`sqrtf(dims)` score scaling remains separate.
+
+The retained original `_prep_row` and `_pool_block` sources express
+`1 / sqrt(sum / width + eps)`. The current helper preserves each existing
+native binding rather than inferring installed contraction from that formula.
+Actual original/native instruction and rounding correspondence remains part of
+the postponed campaign. The recorded source inspection found historical cache
+paths absent locally; no remote cache lookup or new compiler/model execution
+was used to fill that gap. [Extraction identities](../third_party/tensorfold-normalization-source-audit.json).
+
 ## Contracts and provenance
 
 The new helper is first-party MIT. The retained compiler reference carries its

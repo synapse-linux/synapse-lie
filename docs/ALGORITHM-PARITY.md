@@ -295,6 +295,11 @@ the actual-client checklist above; they do not replace its acceptance gates.
   boundaries; attention/PLE/router reuse the same helper. Original CUDA
   GDN/expert `expf` semantics remain. Source is uncompiled/unrun; installed
   generated-math and numerical/performance acceptance remains deferred.
+- [x] Shared FP32 normalization bodies selected by HC/RMS, PLE, attention
+  preparation and QSA pooling. FMA and separate division/add mean sequences,
+  approximate-root FTZ binding and original reciprocal/BF16 positions remain
+  explicit. Extraction adds no new operation/launch policy; generated-math
+  correspondence and current model acceptance remain postponed.
 - [ ] Complete original/native HC decode asynchronous staging and implicit
   register-layout acceptance against the actual installed specialization:
   eligible loads/first-use distances, optimized commits/waits, copy widths,

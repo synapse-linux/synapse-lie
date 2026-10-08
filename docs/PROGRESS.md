@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Shared FP32 normalization extraction — 2026-10-08
+
+Following `50c9cca7`, HC/RMS, PLE, attention preparation and QSA pooling
+share private FP32 root/division/inverse-norm helpers. Existing fused and
+separate mean sequences remain explicit; reduction order, BF16 boundaries,
+dimensions and reactive resource ownership stay. This is source extraction,
+not a measured improvement or newly accepted generated-math equivalence.
+Historical cache paths were unavailable locally; no new build/test/compiler/
+GPU/model/remote execution ran. Source and installed acceptance remain distinct.
+[Scope](CUDA-TRITON-F32-SOURCE.md#shared-normalization-extraction).
+
 ## Shared Triton FP32 numerical source — 2026-10-08
 
 Following `b2097e06`, separate, fragment-fused and selected paired tiled HC

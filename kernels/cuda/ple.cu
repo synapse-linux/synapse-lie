@@ -15,7 +15,7 @@
 namespace {
 __device__ float bf(float x) { return __bfloat162float(__float2bfloat16_rn(x)); }
 __device__ float div_full(float x,float y) { return lie_triton_f32::divide(x,y); }
-__device__ float root(float x) { float z;asm("sqrt.approx.ftz.f32 %0, %1;":"=f"(z):"f"(x));return z; }
+__device__ float root(float x) { return lie_triton_f32::sqrt_approx_ftz(x); }
 __device__ float exp_approx(float x) { return lie_triton_f32::exp(x); }
 __device__ float load_bf(const lie_cuda_ple_args &a,unsigned which,size_t at) { return __bfloat162float(((const __nv_bfloat16*)a.buffers[which].data)[at]); }
 __device__ float load_f(const lie_cuda_ple_args &a,unsigned which,size_t at) { return ((const float*)a.buffers[which].data)[at]; }
@@ -70,7 +70,8 @@ template<unsigned D,unsigned S> __global__ void gate(lie_cuda_ple_args a) {
         }
         // The captured compiler fuses (sum / D + epsilon) into FFMA with
         // the rounded reciprocal of constant D. Preserve that boundary.
-        float kr=div_full(1.f,root(__fmaf_rn(kss,__fdiv_rn(1.f,(float)dims),a.epsilon))),qr=div_full(1.f,root(__fmaf_rn(qss,__fdiv_rn(1.f,(float)dims),a.epsilon)));
+        float kr=lie_triton_f32::inverse_rms_fma(kss,__fdiv_rn(1.f,(float)dims),a.epsilon);
+        float qr=lie_triton_f32::inverse_rms_fma(qss,__fdiv_rn(1.f,(float)dims),a.epsilon);
         invalid|=!isfinite(kss)||!isfinite(qss)||!isfinite(kr)||!isfinite(qr);
         float dot=0;
         for(unsigned c=0;c<dims/512;++c) {
@@ -116,7 +117,7 @@ template<unsigned D,unsigned S,unsigned TAPS,unsigned DIL> __global__ void conv(
         unsigned at=row+tap*dil;float inv=0;
         if(at>=nt) {
             float pss=load_f(a,LIE_PLE_PSS,(size_t)(at-nt)*streams+stream_index);
-            inv=div_full(1.f,root(__fmaf_rn(pss,__fdiv_rn(1.f,(float)dims),a.epsilon)));
+            inv=lie_triton_f32::inverse_rms_fma(pss,__fdiv_rn(1.f,(float)dims),a.epsilon);
         }
 #pragma unroll
         for(unsigned j=0;j<4;++j) {
@@ -127,7 +128,7 @@ template<unsigned D,unsigned S,unsigned TAPS,unsigned DIL> __global__ void conv(
         }
     }
     float pss=load_f(a,LIE_PLE_PSS,(size_t)row*streams+stream_index);
-    float own_inv=div_full(1.f,root(__fmaf_rn(pss,__fdiv_rn(1.f,(float)dims),a.epsilon)));
+    float own_inv=lie_triton_f32::inverse_rms_fma(pss,__fdiv_rn(1.f,(float)dims),a.epsilon);
 #pragma unroll
     for(unsigned j=0;j<4;++j) {
         unsigned e=base+j;float cv=bf(acc[j]),act=bf(div_full(cv,__fadd_rn(1.f,exp_approx(-cv))));
