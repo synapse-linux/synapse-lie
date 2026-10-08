@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-mmq-grid-functional-155-r1",
+  "at": "2026-10-08T15:35:18.567153+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 3024091,
+    "start": 491544774,
+    "group": 3024091,
+    "state": "R"
+  },
+  "plan_sha256": "1f293a68956ed96a20892194f582c08d2803f80d2e913da5b1fd0854c89e7da2",
+  "preflight": {
+    "at": "2026-10-08T15:35:18.567145+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      48.625
+    ]
+  }
+}

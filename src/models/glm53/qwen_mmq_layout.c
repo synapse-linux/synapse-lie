@@ -12,6 +12,11 @@ static size_t aligned(size_t n) {return (n+255u)&~(size_t)255u;}
 static size_t reserve(size_t *cursor,size_t bytes) {
     size_t start=aligned(*cursor);*cursor=start+bytes;return start;
 }
+uint32_t lie_glm53_mmq_prepared_column_grid(const lie_glm53_mmq_plan *p) {
+    if(!p || !p->assignments || !p->tile_columns || !p->experts)return 0;
+    const uint32_t tiles=(p->assignments+p->tile_columns-1)/p->tile_columns;
+    return p->experts>1 && tiles>4?4:tiles;
+}
 lie_status lie_glm53_mmq_plan_make(uint32_t type,uint32_t k,uint32_t m,
     uint32_t tokens,uint32_t experts,uint32_t slots,uint32_t unique_inputs,
     uint32_t tile_columns,lie_glm53_mmq_plan *out,lie_error *e) {

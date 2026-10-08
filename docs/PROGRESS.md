@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash generic-MMQ experiment and main-path reuse correction —2026-10-08.
+Six new routed-grid GPU comparisons and focused Release/sanitized layout tests
+pass. One unchanged-contract2048→128 .155 trace retains every output ID;
+IQ2/Q2 kernel sums fall5.901314→4.517207s, but complete PP16.669541→19.605964s
+and TG13.687074→15.125167s regress amid unrelated kernel outliers and gaps.
+No end-to-end gain is claimed. Model94.5°C, all actual exits0; independent
+closure/all4 notifications complete and original lease free. Source460/model
+six-stat checks pass. The main issue is now explicit: the selected generic
+MMQ is Qwen's fallback; compact paired IQ2 WMMA/scaled Q2 prefill remains
+missing in GLM and takes priority. GLM's68 Q4 calls are original KDA Q/K;
+Qwen AR experts are IQ2/Q2, with Q4 only in its unused predictor.
+[Evidence and implementation priority](GLM53-ROUTED-PREFILL.md).
+
 Flash parallel selection is now connected to decode —2026-10-08.
 The opt-in C17 decode graph composes unchanged index scores and the existing
 parallel causal selector. Fourteen new-only GPU cases/7867 checks and all28

@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "python3",
+    "tools/analyze-glm53-runtime-trace.py",
+    "--directory",
+    "evidence/glm53-mmq-grid-model-155-r1",
+    "--control",
+    "evidence/glm53-decode-index-model-155-r1/bench.jsonl",
+    "--trace-prefix",
+    "glm53-mmq-grid-trace",
+    "--decode-selector",
+    "parallel",
+    "--output",
+    "config/glm53-mmq-grid-attribution-155-r1.json"
+  ],
+  "actual_exit_code": 0
+}

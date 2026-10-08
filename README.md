@@ -1,5 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The imported generic expert MMQ is a fallback in the optimized Qwen Q2
+executor; GLM still needs its compact paired IQ2/scaled Q2 main prefill path.
+A bounded-grid experiment passes six GPU cases and preserves128 original-model
+output IDs, but its single .155 request is slower overall despite lower expert
+kernel time. It is not a complete-model speedup.
+[Measured result, missing fast path and Q4 format clarification](docs/GLM53-ROUTED-PREFILL.md).
+
 Full 2048 geometry now passes all 16 new-only .155 GPU stages: KDA 64 heads,
 mHC/BF16 and the actual MMQ groups, including coupled IQ2/Q2 experts. The
 sequence completes in 13.688869 seconds; native catalog/bounds checks also pass
@@ -27,7 +34,9 @@ operator comparisons; complete-model state, quality, fit and speed remain open.
 
 LIE owns GGUF binding, glm4 byte-BPE tokenization, model/session state, reactive
 scheduling and publication. Private HIP numerical ports reuse the selected
-Qwen IQ2_XXS/Q2_K/Q4_K/Q8_0 vector and matrix bodies. The original Flash KDA/DSA,
+Qwen numerical-library vector and matrix bodies for GLM's original
+IQ2_XXS/Q2_K/Q4_K/Q8_0 roles. The Q4_K calls are GLM KDA Q/K, not
+Qwen Q2 AR experts. The original Flash KDA/DSA,
 mHC, router, clamp and ordered expert sums remain model-specific.
 [Functional integration](docs/GLM53-FIRST-GENERATION.md),
 [contracts](docs/GLM53-CONTRACT.md),

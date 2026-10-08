@@ -49,6 +49,12 @@ lie_status lie_glm53_mmq_plan_make(uint32_t type, uint32_t columns,
     uint32_t rows, uint32_t tokens, uint32_t experts, uint32_t slots,
     uint32_t unique_inputs, uint32_t tile_columns,
     lie_glm53_mmq_plan *out, lie_error *error);
+/* Prepared projection launch policy for a canonical plan. The retained
+ * conventional kernel strides through every expert's actual column tiles.
+ * Dense projections keep the complete grid; routed projections use at most
+ * four column workgroups per row tile/bank. No distinct-ID or balance premise.
+ * Standalone MMQ remains the original full-grid numerical control. */
+uint32_t lie_glm53_mmq_prepared_column_grid(const lie_glm53_mmq_plan *);
 
 /* Original Q8_0 per-head weights [H,M,K], F32 input [T,H,K] and output
  * [T,H,M]. Heads are MMQ channels, never routed expert assignments. The

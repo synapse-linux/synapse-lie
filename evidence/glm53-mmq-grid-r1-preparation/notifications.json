@@ -1,0 +1,108 @@
+{
+  "start": {
+    "prompt": "NOTIFICATION ONLY, owner-reserved155, no ACK: glm53-mmq-grid-functional-155-r1 plan1f293a68956ed96a20892194f582c08d2803f80d2e913da5b1fd0854c89e7da2. Existing numerical fixture0f93bccd --mmq-routed-grid-only:6 new synthetic comparisons of prepared cap4 column grid vs original full-grid standalone, including skew/repeated/invalid IDs, ragged tiles and full IQ2/Q2 shapes T2048. Exact selected Qwen bodies/packing unchanged; no model/bench/old cohort/other-host access. New C17 tile-coverage CTest+nativeASan/UBSan/LSan pass. Fresh boot/FS/KFD/resources/source checks pass; original155 lease52/110474256 free; bound120s CPU98, collection/hash/original release/independent closure/all4 notices. No live job yet. Root16157e76ff8 and Q2 .157 q2-core-model-flow-2k8k-r1/f198c48d exact NON-USE persist; root157ab718484 released.",
+    "results": [
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f71e-b42a-7f80-b04b-780e3c4bd45c\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb43-105f-7bc3-98b8-84d12528db0d\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb73-1367-7313-b771-6e721a4155bc\"}"
+            }
+          ],
+          "isError": false
+        }
+      }
+    ]
+  },
+  "final": {
+    "prompt": "CLOSED .155 glm53-mmq-grid-functional-155-r1/1f293a68: child/runner0,6/6 new cases pass full GPU output bytes vs original full-grid reference, guards/maps/weights/inputs preserved. Includes actual IQ2->Q2 T2048 and skew/repeated-ID T257. No model/rate claim. Release15:35:27.465490 UTC SHAdfb4ffb8c748d8bcdeb862678b4a1b9a957ffd725c716f457fc508904b51a7bb; independent strong15:36:30.267614 verifies supervisor/child/group retired, globalKFDempty, original155 lease52/110474256free and collection hashes. Evidence worktrees/glm53-flash-antirez/evidence/glm53-mmq-grid-functional-155-r1/{release,strong-closure,collection}.json. No active own GPU/handle/lease/window/waiter; owner155 assignment persists. Exact Q2 .157 f198c48d and root16157e76ff8 NON-USE remain through those full closures/releases/notices. No other-host action.",
+    "results": [
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f71e-b42a-7f80-b04b-780e3c4bd45c\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb43-105f-7bc3-98b8-84d12528db0d\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb73-1367-7313-b771-6e721a4155bc\"}"
+            }
+          ],
+          "isError": false
+        }
+      }
+    ]
+  }
+}

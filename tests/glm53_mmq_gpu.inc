@@ -276,6 +276,26 @@ static void mmq_group_case(unsigned k,unsigned m,unsigned t,unsigned experts,
     if(experts>1){mmq_unchanged(maps,expected_maps);mmq_unchanged(did,ids);}
     free(input);free(ids);free(inverse);free(expected_maps);
 }
+/* New cap4 candidate only. Standalone controls still launch the complete
+ * assignment grid; prepared groups use the C17 capped grid. Exercise repeated
+ * tiles, partial rows/columns, invalid IDs and the actual IQ2->Q2 shapes. */
+static void mmq_routed_grid_comparisons(void) {
+    const unsigned mixed[]={8,10,12,16},iq2_pair[]={16,16};
+    const unsigned tokens[]={65,257,257,2048},tiles[]={16,32,64,80},patterns[]={1,2,3,1};
+    for(unsigned i=0;i<4;++i) {
+        mmq_group_case(256,37,tokens[i],288,8,i&1,mixed,4,tiles[i],patterns[i]);
+        printf("{\"event\":\"routed_grid_case\",\"case\":%u,\"tokens\":%u,"
+            "\"tile_columns\":%u,\"pattern\":%u,\"full_output_equal\":true}\n",
+            i,tokens[i],tiles[i],patterns[i]);
+    }
+    mmq_group_case(4096,2048,257,288,8,0,iq2_pair,2,64,1);
+    printf("{\"event\":\"routed_grid_case\",\"case\":4,\"tokens\":257,"
+        "\"actual_IQ2_gate_up_Q2_down_geometry\":true,\"skewed_repeated_IDs\":true,"
+        "\"full_output_equal\":true}\n");
+    mmq_group_case(4096,2048,2048,288,8,0,iq2_pair,2,64,0);
+    printf("{\"event\":\"routed_grid_case\",\"case\":5,\"tokens\":2048,"
+        "\"actual_IQ2_gate_up_Q2_down_geometry\":true,\"full_output_equal\":true}\n");
+}
 static void mmq_heads_case(unsigned k,unsigned m,unsigned t,unsigned tile) {
     enum { H=64 };
     mmq_new_context();

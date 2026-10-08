@@ -15,6 +15,42 @@ static int refusal(uint32_t type,uint32_t k,uint32_t m,uint32_t t,uint32_t e,
     CHECK(lie_glm53_mmq_plan_make(type,k,m,t,e,u,unique,tile,&p,NULL)==expected);
     CHECK(memcmp(&p,&original,sizeof(p))==0);return 0;
 }
+/* Enumerate ownership of logical tiles, independently of matrix arithmetic.
+ * Each legal bucket may contain every assignment (including repeated IDs).
+ * A reduced launch grid must cover all tiles exactly once, including tails. */
+static int routed_grid(void) {
+    const unsigned tokens[]={1,32,33,257,2048},tiles[]={16,32,64,80},experts[]={1,8,288};
+    unsigned plans=0,buckets=0;
+    CHECK(lie_glm53_mmq_prepared_column_grid(NULL)==0);
+    lie_glm53_mmq_plan empty={0};CHECK(lie_glm53_mmq_prepared_column_grid(&empty)==0);
+    for(unsigned t=0;t<5;++t)for(unsigned c=0;c<4;++c)for(unsigned e=0;e<3;++e) {
+        lie_glm53_mmq_plan p;
+        CHECK(lie_glm53_mmq_plan_make(16,4096,2048,tokens[t],experts[e],
+            experts[e]==1?1:8,0,tiles[c],&p,NULL)==LIE_OK);
+        const unsigned full=(p.assignments+p.tile_columns-1)/p.tile_columns;
+        const unsigned grid=lie_glm53_mmq_prepared_column_grid(&p);
+        CHECK(grid && grid<=full);
+        if(p.experts==1)CHECK(grid==full);else CHECK(grid<=4);
+        if(p.assignments==16384 && p.tile_columns==64)CHECK(full==256 && grid==4);
+        const unsigned counts[]={0,1,p.tile_columns-1,p.tile_columns,
+            p.tile_columns+1,p.assignments-1,p.assignments};
+        for(unsigned n=0;n<sizeof(counts)/sizeof(counts[0]);++n) {
+            const unsigned count=counts[n]>p.assignments?p.assignments:counts[n];
+            const unsigned logical=(count+p.tile_columns-1)/p.tile_columns;
+            unsigned seen[1024]={0};CHECK(logical<=1024);
+            for(unsigned cta=0;cta<grid;++cta)
+                for(unsigned start=cta*p.tile_columns;start<count;start+=grid*p.tile_columns)
+                    ++seen[start/p.tile_columns];
+            for(unsigned j=0;j<1024;++j)CHECK(seen[j]==(j<logical?1u:0u));
+            ++buckets;
+        }
+        ++plans;
+    }
+    printf("{\"checks\":%u,\"plans\":%u,\"bucket_geometries\":%u,"
+        "\"all_tiles_covered_once\":true,\"dense_grid_unchanged\":true,"
+        "\"gpu_access\":false,\"model_forward\":false}\n",checks,plans,buckets);
+    return 0;
+}
 /* The recorded model-role specification is independent of the new test-case
  * catalog. Verify complete eligible geometry coverage and bounded plans before
  * any large synthetic allocation or original-weight inference is admitted. */
@@ -83,9 +119,10 @@ static int full_shapes(void) {
     return 0;
 }
 int main(int argc,char **argv) {
+    if(argc==2 && !strcmp(argv[1],"--routed-grid-only"))return routed_grid();
     if(argc==2 && !strcmp(argv[1],"--full-shapes-only"))return full_shapes();
     if(argc!=1) {
-        fprintf(stderr,"Usage: test_glm53_mmq_layout [--full-shapes-only]\n");
+        fprintf(stderr,"Usage: test_glm53_mmq_layout [--full-shapes-only|--routed-grid-only]\n");
         return 2;
     }
     const uint32_t types[]={8,10,12,16},tokens[]={1,8,9,32,33,2048};

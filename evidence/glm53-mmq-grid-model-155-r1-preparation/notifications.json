@@ -1,0 +1,109 @@
+{
+  "start": {
+    "prompt": "NOTIFICATION ONLY, owner-reserved155/no ACK: glm53-mmq-grid-model-155-r1 plan97c08aaf89a79919ca9a8383212337dbde421e8244369c80621c4a8e1a4f8271. After6/6 GPU full-byte cap4 comparisons and closure/all4 notices, candidate81e64714 runs original USB Flash Q2 via unchanged lie-bench: same physical2048/chunk2048/cap4096/C1/greedy/TG128/cacheOFF,warm0/reps1, installed trace. New candidate only vs retained decode-index trace; no .157 performance qualification. Numerical kernel bodies/21 Qwen files and333 benchmark files unchanged; only prepared routed column grid differs. Fresh boot/FS/globalKFD/resources/460source/model6stat checks pass, original lease52/110474256 free. Bound1200s CPU98, collection/hash/original release/independent closure/all4 notices. No other-host/build/install/tuning action. Exact Q2 .157 f198c48d and root16157e76ff8 NON-USE persist.",
+    "results": [
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f71e-b42a-7f80-b04b-780e3c4bd45c\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb43-105f-7bc3-98b8-84d12528db0d\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb73-1367-7313-b771-6e721a4155bc\"}"
+            }
+          ],
+          "isError": false
+        }
+      }
+    ]
+  },
+  "final": {
+    "prompt": "FINAL .155: glm53-mmq-grid-model-155-r1/97c08aaf89a79919ca9a8383212337dbde421e8244369c80621c4a8e1a4f8271 completed child/runner0; original physical2048 to128, all128 IDs match retained decode-selector control. Cap4 has no raw PP/TG gain; offline attribution pending, no rate qualification. Release15:41:59.871803UTC SHA b34de492196ed90ed76f09b4242e5f3a5f1b1e9f41539187504ba59d93d65a0d; collection4506bbe040eaad7e9af4756e350bf2a447b37c2a9c0325269ca9bd3828b5f27a. Independent strong15:42:21.637638 verifies supervisor/child/group retired, globalKFDempty, hashes and original52/110474256free. Evidence worktrees/glm53-flash-antirez/evidence/glm53-mmq-grid-model-155-r1/{release,strong-closure,collection}.json. No live GLM GPU handle/lease/window/waiter; owner155 assignment persists. Exact Q2 .157 f198c48d and root .16157e76ff8 NON-USE persist.",
+    "results": [
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f71e-b42a-7f80-b04b-780e3c4bd45c\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb43-105f-7bc3-98b8-84d12528db0d\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb73-1367-7313-b771-6e721a4155bc\"}"
+            }
+          ],
+          "isError": false
+        }
+      }
+    ]
+  },
+  "pre_send_preflight_error": "ReferenceError: TextEncoder is not defined; no messages sent; corrected ASCII length check before all four deliveries."
+}

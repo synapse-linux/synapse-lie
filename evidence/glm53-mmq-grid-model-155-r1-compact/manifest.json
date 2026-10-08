@@ -1,0 +1,86 @@
+{
+  "schema": "synapse-lie.lossless-evidence-copy.v1",
+  "raw_retained": true,
+  "files": [
+    {
+      "source": "evidence/glm53-mmq-grid-model-155-r1/glm53-mmq-grid-trace_agent_info.csv",
+      "source_sha256": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de",
+      "source_bytes": 1336,
+      "lossless_copy": "evidence/glm53-mmq-grid-model-155-r1-compact/glm53-mmq-grid-trace_agent_info.csv.gz",
+      "sha256": "290882b6fe3b29df3fdd0d40f149600763148515274cb5c49173fbd74e9bc028",
+      "bytes": 613
+    },
+    {
+      "source": "evidence/glm53-mmq-grid-model-155-r1/glm53-mmq-grid-trace_domain_stats.csv",
+      "source_sha256": "d2921437c5e9671206d7ae0bfd6e7d51723e71d10265d3a2299c8375851e62e6",
+      "source_bytes": 403,
+      "lossless_copy": "evidence/glm53-mmq-grid-model-155-r1-compact/glm53-mmq-grid-trace_domain_stats.csv.gz",
+      "sha256": "e89aa8e21fea3735e2e0ec14b984328931772262a90bc1c6c44655b40383ce94",
+      "bytes": 300
+    },
+    {
+      "source": "evidence/glm53-mmq-grid-model-155-r1/glm53-mmq-grid-trace_hip_api_stats.csv",
+      "source_sha256": "3fcec9ca47590f77e7efc114b82306be3b7643b11792ef78266efbbf9a6d89ac",
+      "source_bytes": 1240,
+      "lossless_copy": "evidence/glm53-mmq-grid-model-155-r1-compact/glm53-mmq-grid-trace_hip_api_stats.csv.gz",
+      "sha256": "bed15013a614fbe06b5ca39ea79f9c0cad813129f53939a605f1f9de75b86bed",
+      "bytes": 621
+    },
+    {
+      "source": "evidence/glm53-mmq-grid-model-155-r1/glm53-mmq-grid-trace_hip_api_trace.csv",
+      "source_sha256": "70316316ec36d87635bdad96714b990fed01eadd846083ef0a1a51f3dbcc845f",
+      "source_bytes": 63612578,
+      "lossless_copy": "evidence/glm53-mmq-grid-model-155-r1-compact/glm53-mmq-grid-trace_hip_api_trace.csv.gz",
+      "sha256": "b01614bf3850e4befaf84ddc3f964703b305c5ab0fc7e4cb55753211de68d5ea",
+      "bytes": 7983720
+    },
+    {
+      "source": "evidence/glm53-mmq-grid-model-155-r1/glm53-mmq-grid-trace_kernel_stats.csv",
+      "source_sha256": "251f082a54b7139275ffd1a9d5b68ac2080eb4f84bf2bf26aa02788708b00411",
+      "source_bytes": 9953,
+      "lossless_copy": "evidence/glm53-mmq-grid-model-155-r1-compact/glm53-mmq-grid-trace_kernel_stats.csv.gz",
+      "sha256": "47af38d322d4ac9b110ea061e9274a77be9621dc84053e34f353d7223c081c28",
+      "bytes": 2634
+    },
+    {
+      "source": "evidence/glm53-mmq-grid-model-155-r1/glm53-mmq-grid-trace_kernel_trace.csv",
+      "source_sha256": "bfb3d90f68efe2579955a3c351b24b904cab56c5e3548ed5f941f88796793c71",
+      "source_bytes": 81670524,
+      "lossless_copy": "evidence/glm53-mmq-grid-model-155-r1-compact/glm53-mmq-grid-trace_kernel_trace.csv.gz",
+      "sha256": "d97c874849aa9597b7df7e2ba3d9f48fe900625df1e02ca0efdb4b1f6926365a",
+      "bytes": 6893181
+    },
+    {
+      "source": "evidence/glm53-mmq-grid-model-155-r1/glm53-mmq-grid-trace_memory_allocation_stats.csv",
+      "source_sha256": "6b42f8549f28d1177856c9a65fc05e1504cab40772b14cd9fd06798b3daae235",
+      "source_bytes": 255,
+      "lossless_copy": "evidence/glm53-mmq-grid-model-155-r1-compact/glm53-mmq-grid-trace_memory_allocation_stats.csv.gz",
+      "sha256": "d0f367b7e23420fbb4a4e4e6caa20e9734016cd92b3c19e5504b2035e7658ca3",
+      "bytes": 204
+    },
+    {
+      "source": "evidence/glm53-mmq-grid-model-155-r1/glm53-mmq-grid-trace_memory_allocation_trace.csv",
+      "source_sha256": "1dac711ba31599352d0c9a79bdf889b21bfce860e9e003bb819e21711a6a31ac",
+      "source_bytes": 45478,
+      "lossless_copy": "evidence/glm53-mmq-grid-model-155-r1-compact/glm53-mmq-grid-trace_memory_allocation_trace.csv.gz",
+      "sha256": "463ea03d68ab942a86fe1b16d8323269787a35a6c27a694651f97bb880b9ee35",
+      "bytes": 7013
+    },
+    {
+      "source": "evidence/glm53-mmq-grid-model-155-r1/glm53-mmq-grid-trace_memory_copy_stats.csv",
+      "source_sha256": "3267edb6d4a37df5a370f986c267d3f13f2faa6c1105a73e8a7ae53618b69525",
+      "source_bytes": 168,
+      "lossless_copy": "evidence/glm53-mmq-grid-model-155-r1-compact/glm53-mmq-grid-trace_memory_copy_stats.csv.gz",
+      "sha256": "f499fa055c3dbcd9c05cf56532f2c684979310341c0e81c3930a8d7e62309349",
+      "bytes": 162
+    },
+    {
+      "source": "evidence/glm53-mmq-grid-model-155-r1/glm53-mmq-grid-trace_memory_copy_trace.csv",
+      "source_sha256": "210b2f3d9e2c2e2f88fac6992d01e0699dd662eb2ee6a82ae0f167df497896f6",
+      "source_bytes": 13777,
+      "lossless_copy": "evidence/glm53-mmq-grid-model-155-r1-compact/glm53-mmq-grid-trace_memory_copy_trace.csv.gz",
+      "sha256": "a011a126ff954901725f3a0885d9e309fa147aa334e7f3ccd253832ba7c34672",
+      "bytes": 2251
+    }
+  ]
+}

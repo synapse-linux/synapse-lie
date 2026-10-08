@@ -15,7 +15,7 @@ template<glm53_qwen_mmq::ggml_type type,int tile,bool check,bool sanitize,
          bool raw_stride16=false>
 void multiply(hipStream_t stream,const lie_glm53_mmq_plan &p,
     const void *w,const void *packed,const int32_t *dst_ids,
-    const int32_t *bounds,float *output) {
+    const int32_t *bounds,float *output,uint32_t column_grid) {
     using namespace glm53_qwen_mmq;
     constexpr int cc=GGML_HIP_CC_OFFSET_AMD+0x1151;
     constexpr int mmq_y=64,warp_size=32,nwarps=4;
@@ -26,11 +26,11 @@ void multiply(hipStream_t stream,const lie_glm53_mmq_plan &p,
     const int row_blocks=p.columns/ggml_hip_type_traits<type>::qk;
     const int x_tiles=(p.assignments+tile-1)/tile;
     const uint3 one=init_fastdiv_values(1);
-    /* Same conventional tiling and original packed-weight arithmetic. Using
-     * the complete assignment bound is safe for arbitrary ragged buckets;
-     * tighter/compact routed grids are a separately owned next scheduling step. */
+    /* C17 selects only the launch grid. Logical tile count, packed strides,
+     * bank bounds, per-tile arithmetic and the original grid-stride body stay
+     * unchanged. The standalone control passes the full assignment grid. */
     hipLaunchKernelGGL((mul_mat_q<type,tile,check,sanitize,raw_stride16>),
-        dim3((p.rows+mmq_y-1)/mmq_y,x_tiles,p.experts),
+        dim3((p.rows+mmq_y-1)/mmq_y,column_grid,p.experts),
         dim3(warp_size,nwarps),shared,stream,
         static_cast<const char *>(w),static_cast<const int *>(packed),
         dst_ids,bounds,output,nullptr,init_fastdiv_values(row_blocks),
@@ -42,31 +42,34 @@ void multiply(hipStream_t stream,const lie_glm53_mmq_plan &p,
 }
 template<glm53_qwen_mmq::ggml_type type,int tile>
 void choose(hipStream_t stream,const lie_glm53_mmq_plan &p,const void *w,
-    const void *packed,const int32_t *ids,const int32_t *bounds,float *output) {
+    const void *packed,const int32_t *ids,const int32_t *bounds,float *output,
+    uint32_t column_grid) {
     if constexpr(type==glm53_qwen_mmq::GGML_TYPE_IQ2_XXS) {
         if(p.experts>1 && p.columns==4096 && p.rows%64==0) {
-            multiply<type,tile,false,false,true>(stream,p,w,packed,ids,bounds,output);
+            multiply<type,tile,false,false,true>(stream,p,w,packed,ids,bounds,output,column_grid);
             return;
         }
     }
     if constexpr(type==glm53_qwen_mmq::GGML_TYPE_Q8_0) {
         if(p.experts==1) {
-            if(p.rows%64)multiply<type,tile,true,true>(stream,p,w,packed,ids,bounds,output);
-            else multiply<type,tile,false,true>(stream,p,w,packed,ids,bounds,output);
+            if(p.rows%64)multiply<type,tile,true,true>(stream,p,w,packed,ids,bounds,output,column_grid);
+            else multiply<type,tile,false,true>(stream,p,w,packed,ids,bounds,output,column_grid);
             return;
         }
     }
-    if(p.rows%64)multiply<type,tile,true,false>(stream,p,w,packed,ids,bounds,output);
-    else multiply<type,tile,false,false>(stream,p,w,packed,ids,bounds,output);
+    if(p.rows%64)multiply<type,tile,true,false>(stream,p,w,packed,ids,bounds,output,column_grid);
+    else multiply<type,tile,false,false>(stream,p,w,packed,ids,bounds,output,column_grid);
 }
 template<glm53_qwen_mmq::ggml_type type>
 void dispatch(hipStream_t stream,const lie_glm53_mmq_plan &p,const void *w,
-    const void *packed,const int32_t *ids,const int32_t *bounds,float *output) {
+    const void *packed,const int32_t *ids,const int32_t *bounds,float *output,
+    uint32_t column_grid=0) {
+    if(!column_grid)column_grid=(p.assignments+p.tile_columns-1)/p.tile_columns;
     switch(p.tile_columns) {
-    case 16:choose<type,16>(stream,p,w,packed,ids,bounds,output);break;
-    case 32:choose<type,32>(stream,p,w,packed,ids,bounds,output);break;
-    case 64:choose<type,64>(stream,p,w,packed,ids,bounds,output);break;
-    case 80:choose<type,80>(stream,p,w,packed,ids,bounds,output);break;
+    case 16:choose<type,16>(stream,p,w,packed,ids,bounds,output,column_grid);break;
+    case 32:choose<type,32>(stream,p,w,packed,ids,bounds,output,column_grid);break;
+    case 64:choose<type,64>(stream,p,w,packed,ids,bounds,output,column_grid);break;
+    case 80:choose<type,80>(stream,p,w,packed,ids,bounds,output,column_grid);break;
     }
 }
 template<int tile,bool check>
@@ -211,11 +214,12 @@ extern "C" int lie_glm53_qwen_mmq_project_launch(void *opaque,
         hipError_t rc=hipMemsetAsync(output,0,p.output_bytes,stream);
         if(rc!=hipSuccess)return static_cast<int>(rc);
     }else if(routes || maps)return static_cast<int>(hipErrorInvalidValue);
+    const uint32_t column_grid=lie_glm53_mmq_prepared_column_grid(&p);
     switch(p.type) {
-    case 8:dispatch<GGML_TYPE_Q8_0>(stream,p,weights,packed,dst,bounds,output);break;
-    case 10:dispatch<GGML_TYPE_Q2_K>(stream,p,weights,packed,dst,bounds,output);break;
-    case 12:dispatch<GGML_TYPE_Q4_K>(stream,p,weights,packed,dst,bounds,output);break;
-    case 16:dispatch<GGML_TYPE_IQ2_XXS>(stream,p,weights,packed,dst,bounds,output);break;
+    case 8:dispatch<GGML_TYPE_Q8_0>(stream,p,weights,packed,dst,bounds,output,column_grid);break;
+    case 10:dispatch<GGML_TYPE_Q2_K>(stream,p,weights,packed,dst,bounds,output,column_grid);break;
+    case 12:dispatch<GGML_TYPE_Q4_K>(stream,p,weights,packed,dst,bounds,output,column_grid);break;
+    case 16:dispatch<GGML_TYPE_IQ2_XXS>(stream,p,weights,packed,dst,bounds,output,column_grid);break;
     }
     return static_cast<int>(hipGetLastError());
 }

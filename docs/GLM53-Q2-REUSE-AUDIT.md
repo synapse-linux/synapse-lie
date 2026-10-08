@@ -1,4 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
+
+Correction to the historical source inventory: matching generic MMQ bodies
+is not reuse of Qwen Q2's main optimized expert prefill. That executor selects
+compact paired IQ2 F16 WMMA and scaled Q2 down; GLM still uses separate generic
+MMQs. Adapting the compound route to4096/2048 and the Flash clamp is required.
+The bounded-grid fallback experiment passes components and one128-ID replay,
+but does not establish full-request acceleration.
+[Exact distinction and measurements](GLM53-ROUTED-PREFILL.md).
+
 # GLM5.3-Flash reuse acceptance audit
 
 Current evidence,2026-10-08: all16 full2048 component stages pass, and the

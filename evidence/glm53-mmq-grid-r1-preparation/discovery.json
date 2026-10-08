@@ -1,0 +1,6 @@
+{
+  "actual_exit_code": 2,
+  "scope": "read-only nonexistent tests/glm53_full_shapes_gpu.inc lookup",
+  "resolved": "tests/glm53_full_shapes.h and existing tests/glm53_mmq_gpu.inc",
+  "GPU_or_build_failure": false
+}

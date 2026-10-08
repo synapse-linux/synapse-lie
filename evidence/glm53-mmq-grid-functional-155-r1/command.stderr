@@ -1,0 +1,6 @@
+MMQ group: K256 M37 T65 E288 U8 unique0 tile16 pattern1
+MMQ group: K256 M37 T257 E288 U8 unique1 tile32 pattern2
+MMQ group: K256 M37 T257 E288 U8 unique0 tile64 pattern3
+MMQ group: K256 M37 T2048 E288 U8 unique1 tile80 pattern1
+MMQ group: K4096 M2048 T257 E288 U8 unique0 tile64 pattern1
+MMQ group: K4096 M2048 T2048 E288 U8 unique0 tile64 pattern0

@@ -1,0 +1,48 @@
+[
+  {
+    "stage": "release-build",
+    "command": [
+      "cmake",
+      "--build",
+      ".deps/glm53-mmq-candidate",
+      "--parallel",
+      "2",
+      "--target",
+      "test_glm53_mmq_layout",
+      "test_glm53_numeric_gpu",
+      "synapse-lie-bench"
+    ],
+    "exit_code": 0,
+    "started": "2026-10-08T15:30:35.452661+00:00",
+    "finished": "2026-10-08T15:30:51.592685+00:00"
+  },
+  {
+    "stage": "release-ctest",
+    "command": [
+      "ctest",
+      "--test-dir",
+      ".deps/glm53-mmq-candidate",
+      "--output-on-failure",
+      "-R",
+      "^glm53_mmq_routed_grid$"
+    ],
+    "exit_code": 0,
+    "started": "2026-10-08T15:30:51.592899+00:00",
+    "finished": "2026-10-08T15:30:51.598653+00:00"
+  },
+  {
+    "stage": "sanitized-build",
+    "command": [
+      "cmake",
+      "--build",
+      ".deps/glm53-mmq-host-sanitized",
+      "--parallel",
+      "2",
+      "--target",
+      "test_glm53_mmq_layout"
+    ],
+    "exit_code": 0,
+    "started": "2026-10-08T15:30:51.598772+00:00",
+    "finished": "2026-10-08T15:30:51.850894+00:00"
+  }
+]

@@ -1,5 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM .155 bounded-MMQ windows closed —2026-10-08 UTC.
+Functional1f293a68 and model97c08aaf both exit0. Model release15:41:59.871803,
+SHAb34de492, collection4506bbe0 and independent strong15:42:21.637638 verify
+owner/child/group retired, global KFDempty, original52/110474256free and hashes.
+All4 final notifications succeed; no active GPU handle/lease/window remains.
+Owner .155 reservation persists. Q2 .157 f198c48d final release3b8764a6 and
+strong15:47:47.556301 are reported complete; no new .157 scope is granted.
+Root .16157e76ff8 NON-USE remains through its full closure/final notices.
+[Actual scope](GLM53-ROUTED-PREFILL.md).
+
 GLM .155 decode-selector correction closed —2026-10-08 UTC.
 Owner-reserved notifications-only windows a8bf7060 (14 synthetic cases) and
 8e9dd701 (one original-model2048→128 trace) both exit0. Model release
