@@ -69,6 +69,14 @@ No production source changes. These are handle/invocation checks, not actual
 GPU state values or device memory disjointness.
 [Current shared-frontier host evidence](../config/glm53-phase-state-qualification.json).
 
+Exact tensor identity and phase dispatch are now checked for the complete
+projection inventory in the same fixture. Captured offsets distinguish
+equal-shaped roles/layers; six deliberate swaps reject and drain atomically.
+The causal dense/indexed boundary executes788/810 projection bindings including
+the head. The4099-token sequence checks2406 invocations, with one final head.
+Host/native sanitizer2/2 pass; numerical/production/workspace sources are
+unchanged. [Projection coverage and precise limits](GLM53-PROJECTION-COVERAGE.md).
+
 ## Resources and host qualification
 
 C17 now plans44 reusable device buffers at session open; layer execution creates

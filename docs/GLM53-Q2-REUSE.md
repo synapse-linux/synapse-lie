@@ -28,6 +28,13 @@ implementation; they do not satisfy the requested optimized integration.
 No GPU/model/rate acceptance follows from this source integration.
 [Current requirement-by-requirement acceptance audit](GLM53-Q2-REUSE-AUDIT.md).
 
+The existing native graph now checks exact captured tensor identity and
+phase-specific dispatch for all810 projection roles. Nine complete sequences
+and six equal-shape role/layer-swap refusals pass;35 production model files,
+selected numerical kernels and the frozen benchmark remain unchanged.
+This closes host binding coverage, without qualifying arithmetic or model rates.
+[Complete projection inventory and limits](GLM53-PROJECTION-COVERAGE.md).
+
 The final publication review fixes a C17 prefill cancellation gap: its last
 acquire check now follows finite logits and file identity validation. Four native
 cases cover concurrent cancellation and identity failure at that boundary in

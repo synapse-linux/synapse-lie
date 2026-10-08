@@ -125,6 +125,11 @@ Candidate decode also reuses the original Qwen Q8 vector for actual KDA
 no workspace or stored format changes. Host/native sanitizer2/2 pass; four
 numerical cases compile and remain unrun, with full-model quality still open.
 [Low-rank decode reuse and limits](docs/GLM53-DECODE-LOWRANK.md).
+The existing native graph now checks exact captured tensor offsets and phase
+dispatch across all810 projection roles, including equal-shape role/layer swaps.
+Focused host/native sanitizer2/2 pass. Production and frozen benchmark sources
+are unchanged; these binding checks establish no new GPU quality or rate.
+[Complete projection coverage and limits](docs/GLM53-PROJECTION-COVERAGE.md).
 See the [graph integration](docs/GLM53-QWEN-PROJECTIONS.md), [reuse map and specific
 GLM operators](docs/GLM53-Q2-REUSE.md) and [source receipt](config/glm53-qwen-quant-port.json).
 

@@ -1,0 +1,21 @@
+[
+  {
+    "command": [
+      "ctest",
+      "--test-dir",
+      ".deps/glm53-mmq-host-sanitized",
+      "--output-on-failure",
+      "-R",
+      "^glm53_(batch_graph|session_lifetime)$"
+    ],
+    "exit_code": 0,
+    "started": "2026-10-08T09:12:29.775230+00:00",
+    "finished": "2026-10-08T09:12:30.160871+00:00",
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+    "LSAN_suppressions": false,
+    "GPU_run": false,
+    "remote_access": false,
+    "original_model_access": false
+  }
+]

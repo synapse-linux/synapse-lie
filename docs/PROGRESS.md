@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash projection identity and phase coverage —2026-10-08.
+The existing graph/lifetime mocks now retain synthetic mapping offsets and
+validate every weighted callback against exact captured catalog names/extents/
+formats/geometry and phase dispatch. Catalog census810 includes the final head;
+788 projections execute below/equal2048,810 above, with no index-query roles
+invented before the threshold. Existing2048/2048/3 prefill invokes2406 bindings
+and only one final head. Six equal-size role/layer swaps are rejected in both
+phases; actual C17 failure drains/poisons without changing any caller logits/
+frontier. Candidate/default and native ASan/UBSan/LSan2/2 pass, graph4843967/
+lifetime45; unrelated controls and34 non-fixture artifacts are hash-reused.
+All35 production model files,21 selected numerical files and333 frozen benchmark
+files remain unchanged. Initial nonexistent build-target command exits2 and is
+retained; corrected targets build. No GPU/remote/model access, device compilation
+or new build directory. Numerical/state/quality/fit/rates remain open, owner hold
+and GLM OWN ALL hosts NONE remain.
+[Coverage and exact host-only evidence](GLM53-PROJECTION-COVERAGE.md).
+
 Flash Q8 K128 decode reuses the original Qwen vector —2026-10-08.
 C17 binds actual F_B/G_B128→8192 only in candidate DECODE. Q8 uses32-value
 blocks; original packing handles K128 without padding. Host guards permit this

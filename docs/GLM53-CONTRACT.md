@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM5.3 C17 model admission and state contract
 
+The native projection fixture additionally resolves each view's absolute offset
+against the captured catalog, independently of the production binder. All810
+projection roles and phase-specific private entries are checked, with causal
+indexer activation only beyond2048 and a final-token-only vocabulary head.
+Six equal-shape role/layer swaps exercise atomic draining/poison/public-output
+refusal. Candidate/default and native sanitizer2/2 pass. This changes only mocks;
+public ABI/state/metrics, production numerical graph and resources are unchanged.
+[Projection invocation coverage and remaining GPU gates](GLM53-PROJECTION-COVERAGE.md).
+
 The opt-in batch composition now also owns device-routed decode slot scheduling.
 Its original Qwen IQ2/Q2 vector bodies and Q8_1 encoding remain selected;
 gate/up share one packed input, down uses eight distinct inputs, and the original
