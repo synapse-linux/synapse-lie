@@ -62,8 +62,10 @@ The existing router/clamp/ordered sums,44-buffer plan and phase contract remain.
 C17 drains and checks sticky faults and finite owned staging before publication.
 Focused candidate/default and native sanitizer2/2 pass; nine compiler kernel
 bodies/resources match the original numerical module. Coupled GPU numerical/
-state/quality and performance acceptance is open; the existing numerical
-fixture still needs a mode for this new path. No host is occupied.
+state/quality and performance acceptance is open. The existing numerical
+fixture now prepares seven coupled decode cases against original launches,
+including packed bytes and refusal-before-mutation/fault behavior. Candidate/
+default strict builds pass; all GPU cases remain unrun. No host is occupied.
 [Exact implementation and remaining acceptance](GLM53-DECODE-EXPERTS.md).
 
 The Q8_0 K_B/V_B projections in all11 DSA layers now reuse the same selected

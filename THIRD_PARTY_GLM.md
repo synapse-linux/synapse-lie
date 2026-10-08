@@ -11,6 +11,12 @@ The15 vector/6 matrix files, prefill graph and stored formats remain unchanged.
 Source and compiler controls record nine numerical bodies/resources with
 equivalent metadata/type names; actual coupled GPU/model quality remains open.
 [Provenance, source and host-only receipt](config/glm53-device-decode-qualification.json).
+The first-party existing numerical fixture prepares seven synthetic coupled
+decode cases against those original vector launches, with independently decoded
+FP64 sampled dots conditional on actual packed activation bytes. No new
+upstream source, benchmark tool or model format is imported. The fixture
+compiles but remains unrun; it establishes no GPU/model numerical acceptance.
+[Fixture source and compile-only scope](config/glm53-decode-fixture-qualification.json).
 
 The BF16/mHC batch slice reviews Qwen SmallGemm token grouping in the owned
 pinned Gufo kernels.hip.cpp and Gufo DeepSeek's HC scheduling at f783fedb.

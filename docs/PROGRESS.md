@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash decode comparison mode prepared —2026-10-08.
+The existing numerical fixture adds --decode-experts-only with seven synthetic
+cases at actual288-bank/top8/4096→2048→4096 shapes. It compares all original
+vector intermediates, down packing and ordered finite-weight outputs; it also
+prepares signed-zero/near-zero/clamp, repeated/invalid IDs, sticky fault,
+non-finite weight classification and refusal-before-mutation cases.
+The31-byte safe-ID refusal corrects a fixture preparation error: the larger
+prepared-map workspace is not decode's minimum safe-ID extent.
+Candidate/default strict C17 builds pass; the GPU fixture is not executed.
+All40 production files, existing numerical modes and333 benchmark files are
+unchanged. Eight native sanitizer executable hashes reuse saved results.
+Two failed source-path reads are retained, with actual exit2.
+No new build tree, GPU/remote/model access or numerical/performance result.
+All-host GLM OWN NONE and the owner hold remain active.
+[Comparison scope and offline evidence](../config/glm53-decode-fixture-qualification.json).
+
 Flash decode experts stay on device —2026-10-08.
 The existing default-OFF batch composition now also connects original Qwen
 IQ2 gate/up vectors over eight device expert channels, with one shared Q8_1
@@ -19,7 +35,7 @@ Nine isolated compiler kernel bodies/resources match after only metadata/
 attribute IDs and recursively verified HIP vector type naming.540672 tensor
 address checks cover bank287, shared/unique input and output/packing bounds.
 Six other native executable hashes retain saved receipts without rerun.
-The new coupled GPU path has no comparison mode yet; its operator/state/
+At that checkpoint the coupled GPU path has no comparison mode; its operator/state/
 quality/fit/performance gates remain open. Three source-audit helper failures
 are retained; none is a numerical or kernel compilation rejection.
 No GPU/remote/model access or new build tree occurs. GLM OWN NONE on all hosts

@@ -13,6 +13,11 @@ Owned staging, finite logits, payload identity and cancellation guard public
 output/frontier. Failure drains and poisons without caller-output mutation.
 Candidate/default and native sanitizer2/2 pass; these host controls establish
 no actual GPU outputs, state, quality or performance.
+The existing numerical fixture now prepares seven dedicated decode comparisons:
+full original vector intermediates/packing/ordered outputs, invalid IDs and
+sticky faults, and refusal before mutable writes. The active-map test requires
+the MMQ candidate build. All cases are compiled and unrun; older host/native
+results are hash-verified and reused without replay.
 [Decode contract and unqualified component gate](GLM53-DECODE-EXPERTS.md).
 
 The new default-OFF layer-wise prefill composition is described in

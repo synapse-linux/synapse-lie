@@ -72,12 +72,45 @@ checks cover shared gate/up, distinct down rows, bank287 and output/packing boun
 Neither compiler equality nor address checks establish actual GPU launch
 addressing, numerical parity, quality, cache traffic or performance.
 
-The existing GPU numerical fixture links the new implementation but does not
-yet exercise this coupled device-route path. A new mode within that fixture
-must compare actual grouped outputs, packing/ordered sums and invalid-ID/fault
-behavior against original vector launches before promotion. Saved controls
-are retained; older vector qualification does not qualify new grid/stride/state
-wiring. Full model/state/quality and unchanged canonical benchmark gates follow
-only after implementation alignment and permitted coordinated admission.
+The existing GPU numerical fixture now prepares a dedicated
+--decode-experts-only mode. It compiles in the candidate and default builds,
+but execution requires the candidate MMQ build for the active-map refusal case.
+It is not registered as an automatic GPU CTest. None of its seven cases has run.
+Production source, older fixture modes and the333 benchmark files are unchanged.
+Eight unchanged native sanitizer executables retain their hash-verified results
+without replay. No new build directory or model/remote access is involved.
+
+The prepared cases cover eight distinct banks including287, repeated IDs,
+signed-zero input, near-zero input, original clamp10 saturation, four invalid
+IDs with an existing sticky fault, and non-finite routing weights. Separate
+original vector launches provide full gate/up/SwiGLU/down output-byte controls;
+each down row's packed activation bytes are compared before ordered slot0..7
+and shared sums. Sampled FP64 dots independently decode synthetic weight rows
+and the actual Q8_1 scale/code bytes. These MMVQ IQ2/Q2 bodies do not use the
+MMQ affine-half-product reference; agreement is conditional on the supplied
+packing and qualifies no independent activation quantizer or model quality.
+The existing8e-5 +5e-5*abs tolerance is unchanged.
+
+Out-of-scope submission, fifteen unaligned and fifteen insufficient views,
+three mutable aliases and an active prepared-map ticket must refuse before
+mutable payload writes. The map short-view check uses31 bytes, below decode's
+eight-ID minimum, rather than shortening the larger map workspace by one byte.
+Input/route bytes, inactive outputs, sticky faults, map remainder and redzones
+are checked. Non-finite routing weights require inactive safe IDs, sticky fault
+and non-finite final classification; NaN payload equality is not an acceptance
+criterion and faulted output is never valid model publication.
+
+Each synthetic case requests2038431744 bytes of device weight storage for actual
+288-bank extents, plus less than1MiB of other fixture allocations and guards.
+Only eight banks are populated; host bank staging is bounded to2752512 bytes.
+No whole model, huge host weight mirror or whole-bank download/hash is used.
+Cases close the owned context before the next allocation. These are planned
+buffer sizes, not measured GPU memory fit or an admission reservation.
+
+Saved controls are retained; earlier vector qualification does not qualify new
+grid/stride/state wiring. Actual operator output, model/state/quality and the
+unchanged canonical benchmark remain open after implementation alignment and
+permitted coordinated admission. The owner GPU hold remains active.
 
 [Exact source, commands, compiler evidence and retained failures](../config/glm53-device-decode-qualification.json).
+[Prepared comparisons and offline compile-only evidence](../config/glm53-decode-fixture-qualification.json).

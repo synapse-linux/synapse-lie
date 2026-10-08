@@ -498,7 +498,9 @@ static void direct_batch_projection(unsigned type,unsigned k,unsigned m) {
     free(weights);free(x);free(actual);free(control);free(sentinel);
 }
 #include "glm53_mmq_gpu.inc"
+#include "glm53_decode_experts_gpu.inc"
 int main(int argc,char **argv) {
+    int decode_only=argc==2 && !strcmp(argv[1],"--decode-experts-only");
     int mmq_only=argc==2 && !strcmp(argv[1],"--mmq-only");
     int direct_only=argc==2 && !strcmp(argv[1],"--direct-batch-only");
     int hc_only=argc==2 && !strcmp(argv[1],"--hc-batch-only");
@@ -506,9 +508,10 @@ int main(int argc,char **argv) {
     int q2_down_only=argc==2 && !strcmp(argv[1],"--qwen-q2-down");
     int flash_extra=argc==2 && !strcmp(argv[1],"--qwen-flash-extra");
     int qwen_only=flash_extra || q2_down_only || (argc==2 && !strcmp(argv[1],"--qwen-only"));
-    CHECK(argc==1 || qwen_only || scopes_only || hc_only || direct_only || mmq_only);
+    CHECK(argc==1 || qwen_only || scopes_only || hc_only || direct_only || mmq_only || decode_only);
     CHECK(lie_glm53_gpu_open(&gpu,&error)==LIE_OK);
-    if(mmq_only)mmq_comparisons();
+    if(decode_only)decode_experts_comparisons();
+    else if(mmq_only)mmq_comparisons();
     else if(direct_only) {
         direct_batch_projection(8,128,8192);
         direct_batch_projection(0,4096,288);
@@ -522,13 +525,20 @@ int main(int argc,char **argv) {
         if(!qwen_only) {composition();router();read_only_mapping();}
     }
     CHECK(lie_glm53_gpu_close(&gpu,&error)==LIE_OK);
-    if(!qwen_only && !scopes_only && !hc_only && !direct_only && !mmq_only)
+    if(!qwen_only && !scopes_only && !hc_only && !direct_only && !mmq_only && !decode_only)
         CHECK(munmap(registered_host,registered_bytes)==0);
     if(mmq_only) {
         printf("{\"checks\":%zu,\"mmq\":true,\"heads\":true,"
             "\"full_original_gpu_output_bytes\":true,"
             "\"sampled_fp64_conditional_packed_input\":true,"
             "\"independent_quantizer_qualified\":false,\"max_abs_error\":%.17g,"
+            "\"model_forward\":false,\"bench\":false,\"pass\":true}\n",checks,peak);
+        return 0;
+    }
+    if(decode_only) {
+        printf("{\"checks\":%zu,\"decode_experts\":true,\"cases\":7,"
+            "\"sampled_fp64_conditional_packed_input\":true,\"max_abs_error\":%.17g,"
+            "\"independent_quantizer_qualified\":false,\"original_weights\":false,"
             "\"model_forward\":false,\"bench\":false,\"pass\":true}\n",checks,peak);
         return 0;
     }
