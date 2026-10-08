@@ -1,5 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Current routed-down shape trial: a Kyojin-inspired 64-token tile lowers
+original-format Q2 down kernel time9.3% at the unchanged original16K point,
+but two complete prefills are slower. Both new128-ID continuations equal the
+immediate parent. The active 48-tile source/binary is restored; the patch and
+all actual exits remain preserved. This is not a promoted Q2 optimization or
+an independent quality result. [Full evidence](GLM53-ROUTED-DOWN64.md).
+
 Latest sparse audit: prefill beyond2048 now connects a two-pass latent WMMA
 composition using selected Qwen helpers and unchanged GLM selection/state.
 Four actual GPU cases pass, including128K operator frontier, full2048 geometry,

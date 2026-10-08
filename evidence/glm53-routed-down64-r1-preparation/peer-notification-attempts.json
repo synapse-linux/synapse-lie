@@ -1,0 +1,14 @@
+{
+  "schema": "synapse-lie.glm53-peer-notification-attempts.v1",
+  "windows": [
+    {"name": "glm53-routed-down64-functional-155-r1", "start_attempts": 4, "final_attempts": 4, "delivered": 0},
+    {"name": "glm53-routed-down64-model16k-155-r1", "start_attempts": 4, "final_attempts": 4, "delivered": 0},
+    {"name": "glm53-routed-down64-model16k-155-r2", "start_attempts": 4, "final_attempts": 4, "delivered": 0}
+  ],
+  "result": "Outgoing MCP HTTP transport unavailable; no delivery claimed",
+  "peer_confirmation_required": false,
+  "other_host_action": false,
+  "other_host_reservation": false,
+  "other_host_waiter": false,
+  "other_host_cleanup": false
+}

@@ -1,0 +1,49 @@
+{
+  "path": "evidence/glm53-routed-down64-model16k-155-r2/raw-trace.tar.gz",
+  "bytes": 15383704,
+  "sha256": "94d36df310b086dcf3eebacad84c240960e3d8d11c401e4566a9b6248ecb1be1",
+  "members": {
+    "glm53-down64-16k-r2-trace_agent_info.csv": {
+      "bytes": 1336,
+      "sha256": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de"
+    },
+    "glm53-down64-16k-r2-trace_domain_stats.csv": {
+      "bytes": 404,
+      "sha256": "65cce0b11115b0ed61c70e8ed5306cbed2d6aab6102c73937ae3d81562d440cc"
+    },
+    "glm53-down64-16k-r2-trace_hip_api_stats.csv": {
+      "bytes": 1225,
+      "sha256": "c27d1c69af180ee9b0d4f8b014cc4e384d965478d7eb8eded46aa376f7030932"
+    },
+    "glm53-down64-16k-r2-trace_hip_api_trace.csv": {
+      "bytes": 68519071,
+      "sha256": "f37cc376f7d25f22ed83300fc6abbe9451029f8ba778410ee04466c577be034e"
+    },
+    "glm53-down64-16k-r2-trace_kernel_stats.csv": {
+      "bytes": 13714,
+      "sha256": "99ff0d4bb5763b7f3551bac3c87e9dd1d2b07b16b63c7f665a919bfc8fd1cd2d"
+    },
+    "glm53-down64-16k-r2-trace_kernel_trace.csv": {
+      "bytes": 86723885,
+      "sha256": "a44e64eb1aab0abe3b2bf34b66003c26315e9b317a843dfc9bf94ba8c89adeda"
+    },
+    "glm53-down64-16k-r2-trace_memory_allocation_stats.csv": {
+      "bytes": 256,
+      "sha256": "93e274d1f508bca6bccf792e6956638a49b597bc6f6698ab3e65436bc3ae4908"
+    },
+    "glm53-down64-16k-r2-trace_memory_allocation_trace.csv": {
+      "bytes": 45502,
+      "sha256": "3f834dea2c56954dce7f74a2f4cbf4d4f58f7599e16caa409aae2328ce63a17e"
+    },
+    "glm53-down64-16k-r2-trace_memory_copy_stats.csv": {
+      "bytes": 168,
+      "sha256": "34fde37930d2dc748686a9f79118dba2b8c8995818f521ab18ff14d3a9429132"
+    },
+    "glm53-down64-16k-r2-trace_memory_copy_trace.csv": {
+      "bytes": 14522,
+      "sha256": "6fd7e62f375393c20b56c90c00d7c6afb12545d47d547e0c78109474bea7e2d9"
+    }
+  },
+  "all_members_verified": true,
+  "original_raw_files_retained": true
+}

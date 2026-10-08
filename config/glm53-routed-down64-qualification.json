@@ -1,0 +1,203 @@
+{
+  "schema": "synapse-lie.glm53-routed-down64-qualification.v1",
+  "created": "2026-10-08T22:27:02.804872+00:00",
+  "candidate_source_archive_sha256": "ea125b8a69466497d59364916fd5d8879e1a85f7a08f177adc44317d11cc8959",
+  "candidate_binary_sha256": "dfc6ab1879bc235ce5d9f62c340c5a51c72c313fdf5e5be6d064d71f3631e9ab",
+  "saved_reference_binary_sha256": "279e1de68a4b6f2d40351191dba4762737a4a1cd2e1d894e75011d4362f782d3",
+  "change": "Original IQ2_XXS paired gate/up and Q2_K scaled down numerical bodies unchanged. C17 wide-prefill routed-down tile48 to64 for T>=1024, reducing typical padded-bucket CTA count. No weight conversion or persistent buffer.",
+  "reference": {
+    "run_id": "glm53-router-matrix-model16k-155-r1",
+    "prefill_seconds": 68.642213115,
+    "prefill_tokens_per_second": 238.68694286635255,
+    "decode_seconds": 13.175761533,
+    "decode_tokens_per_second": 9.71480848977202,
+    "first_token_seconds": 74.083706299,
+    "total_job_seconds": 88.74635406,
+    "q2_down_calls": 336,
+    "q2_down_kernel_seconds": 6.813290318
+  },
+  "candidate_runs": [
+    {
+      "run_id": "glm53-routed-down64-model16k-155-r1",
+      "binary_sha256": "dfc6ab1879bc235ce5d9f62c340c5a51c72c313fdf5e5be6d064d71f3631e9ab",
+      "prefill_seconds": 69.729846007,
+      "prefill_tokens_per_second": 234.96394927295913,
+      "decode_seconds": 15.682741619,
+      "decode_tokens_per_second": 8.161838223804253,
+      "first_token_seconds": 74.696033142,
+      "total_job_seconds": 91.938044532,
+      "q2_down_calls": 336,
+      "q2_down_kernel_seconds": 6.172540374,
+      "q2_down_kernel_time_change_percent": -9.404412759385961,
+      "output_exact_128_IDs_vs_parent": true,
+      "model_command_exit_code": 0,
+      "model_cpu_peak_celsius": 94.875,
+      "strong_closure": {
+        "at": "2026-10-08T22:21:34.577088+00:00",
+        "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+        "release_sha256": "5ca227dc5590f15e701963ad4e3e50a8c176b5cf143c64c10950e246983be4e2",
+        "supervisor_retired": true,
+        "child_retired": true,
+        "group_retired": true,
+        "kfd_clients": [],
+        "original_lease_free": true,
+        "artifacts_verified": true,
+        "actual_gpu_exit_code": 0
+      },
+      "raw_trace_archive": {
+        "bytes": 15344190,
+        "sha256": "e0696cb440507bd4688840387d48ab020ae112fefa7df3b3b3d8c9542b1a0ff3",
+        "members_verified": true
+      }
+    },
+    {
+      "run_id": "glm53-routed-down64-model16k-155-r2",
+      "binary_sha256": "dfc6ab1879bc235ce5d9f62c340c5a51c72c313fdf5e5be6d064d71f3631e9ab",
+      "prefill_seconds": 69.2443899,
+      "prefill_tokens_per_second": 236.61122617530637,
+      "decode_seconds": 13.247069661,
+      "decode_tokens_per_second": 9.662514297545973,
+      "first_token_seconds": 76.68806499,
+      "total_job_seconds": 91.550006063,
+      "q2_down_calls": 336,
+      "q2_down_kernel_seconds": 6.182008539,
+      "q2_down_kernel_time_change_percent": -9.265446642310538,
+      "output_exact_128_IDs_vs_parent": true,
+      "model_command_exit_code": 0,
+      "model_cpu_peak_celsius": 94.75,
+      "strong_closure": {
+        "at": "2026-10-08T22:25:41.793468+00:00",
+        "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+        "release_sha256": "4ce954c2b5eef0ac42aec9ff24040425d6261740bf2aff8a4bd79515cefb5eff",
+        "supervisor_retired": true,
+        "child_retired": true,
+        "group_retired": true,
+        "kfd_clients": [],
+        "original_lease_free": true,
+        "artifacts_verified": true,
+        "actual_gpu_exit_code": 0
+      },
+      "raw_trace_archive": {
+        "bytes": 15383704,
+        "sha256": "94d36df310b086dcf3eebacad84c240960e3d8d11c401e4566a9b6248ecb1be1",
+        "members_verified": true
+      }
+    }
+  ],
+  "contract": {
+    "suite": "core",
+    "execution": "shared-reactive-core",
+    "mode": "ar",
+    "vision_model": "",
+    "mtp_model": "",
+    "mtp_draft_tokens_requested": 0,
+    "dense_sampling": "owned-C17-greedy; GLM-template-Low",
+    "synthetic": false,
+    "cache_policy": "off",
+    "prefix_cache_bytes": 0,
+    "ssd_quota_bytes": 0,
+    "ssd_staging_bytes": 0,
+    "context_capacity": 32768,
+    "prefill_chunk": 2048,
+    "users": 1,
+    "output_limit": 128,
+    "warmups": 0,
+    "repetitions": 1,
+    "input_kind": "physical-tokens",
+    "physical_prompt_tokens": 16384,
+    "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5"
+  },
+  "functional": {
+    "run_id": "glm53-routed-down64-functional-155-r1",
+    "cases": [
+      {
+        "tokens": 1,
+        "pair_tile": 16,
+        "down_tile": 16,
+        "legacy_FP64_outside": 0,
+        "fusion_exact": true
+      },
+      {
+        "tokens": 8,
+        "pair_tile": 16,
+        "down_tile": 16,
+        "legacy_FP64_outside": 48,
+        "fusion_exact": true
+      },
+      {
+        "tokens": 33,
+        "pair_tile": 48,
+        "down_tile": 48,
+        "legacy_FP64_outside": 0,
+        "fusion_exact": true
+      },
+      {
+        "tokens": 65,
+        "pair_tile": 48,
+        "down_tile": 48,
+        "legacy_FP64_outside": 430,
+        "fusion_exact": true
+      },
+      {
+        "tokens": 1024,
+        "pair_tile": 64,
+        "down_tile": 64,
+        "legacy_FP64_outside": 0,
+        "fusion_exact": true
+      },
+      {
+        "tokens": 2048,
+        "pair_tile": 64,
+        "down_tile": 64,
+        "legacy_FP64_outside": 0,
+        "fusion_exact": true
+      }
+    ],
+    "summary": {
+      "checks": 616667793,
+      "compact_experts": true,
+      "cases": 6,
+      "max_abs_error": 0.00307464599609375,
+      "fusion_exact": true,
+      "legacy_FP64_outside": 478,
+      "original_weights": false,
+      "model_forward": false,
+      "pass": false
+    },
+    "actual_child_exit_code": 1,
+    "actual_runner_exit_code": 1,
+    "strong_closure": {
+      "at": "2026-10-08T22:18:43.869377+00:00",
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "release_sha256": "7cbde957274967d43c5e7bfd617abbf7d6c8b0b7b136bd4ee081e4e83740f815",
+      "supervisor_retired": true,
+      "child_retired": true,
+      "group_retired": true,
+      "kfd_clients": [],
+      "original_lease_free": true,
+      "artifacts_verified": true,
+      "actual_gpu_exit_code": 1
+    },
+    "earlier_known_legacy_FP64_failures": 478,
+    "new_FP64_failures_at_t1024_t2048": 0
+  },
+  "host_checks": {
+    "candidate-build": 0,
+    "release-layout": 0,
+    "native-sanitized-layout": 0,
+    "candidate-host-tests": 0,
+    "native-sanitized-host-tests": 0
+  },
+  "sandbox_LSan_failure_exit_code": 8,
+  "quality_qualified": false,
+  "full_model_performance_gain_demonstrated": false,
+  "promoted_as_default": false,
+  "decision": "Restore active down_tile48; preserve this reproducible experiment and its source/binary for further isolated/canonical evaluation. Do not remove long dispatches from any reported duration.",
+  "limitations": [
+    "One saved parent run and two new candidate runs on owner-reserved .155 under instrumented original16K conditions; not canonical .157 performance or a long-context curve.",
+    "Both new candidate runs match all128 parent output IDs, but the inherited GLM numerical path diverges from older controls; exact sequence is not independent quality proof.",
+    "T8/T65 synthetic high-amplitude FP64 threshold failures predate the tile change; component exit1 is preserved.",
+    "The Q2 kernel falls about9.3 percent in both runs, while complete prefill is slower in both. Other-stage long dispatches and decode variation cannot be discarded or causally assigned.",
+    "DECODE code is unchanged."
+  ]
+}

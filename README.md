@@ -1,5 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+A Kyojin-inspired wider routed Q2 down tile improves its kernel by about9.3%
+on two original16K .155 runs, but complete prefill is slower on both. The
+active 48-tile build is restored exactly; the candidate patch, outputs and
+verified traces remain available. Both new continuations match the immediate
+parent's128 IDs, without independent model-quality qualification.
+[Full raw comparison and decision](docs/GLM53-ROUTED-DOWN64.md).
+
 GLM now has a default-OFF, PREFILL-only compensated F32 router matrix path.
 On the unchanged original16K .155 diagnostic, prefill improves221.015→238.687
 token/s (+7.996%) and336 router calls fall6.528→0.712s. Component output and

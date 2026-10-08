@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash routed Q2 tile64 experiment —2026-10-08.
+The Kyojin shape-selection idea is tested on the existing original-format
+IQ2_XXS/Q2_K compact expert path; only routed Q2 down's long-PREFILL tile
+changes48→64. Full-size GPU fixture selects64, adds zero new T1024/T2048
+sampled FP64 violations and retains all478 inherited high-amplitude flags
+and actual child/runner exit1. Release/native sanitizer layout and graph tests
+pass. Two new-only original16K model observations both preserve all128 parent
+output IDs, child/runner/analyzer0, and lower336 Q2 kernel calls
+6.813290→6.172540/6.182009s (-9.404/-9.265%). Whole PP instead changes
+68.642213→69.729846/69.244390s; TG13.175762→15.682742/13.247070s with
+unchanged DECODE. No outlier/time is removed; mHC/Q4/DSA/IQ2 dispatches vary.
+All three .155 scopes are strongly closed, model6stats unchanged, original
+lease free and KFDempty. No .157 use. Active source and bench binary are
+restored byte-identically to the saved 48-tile parent; reproducible patch,
+candidate binary, compressed traces and failed evidence are retained. No
+complete-request or quality promotion follows.
+[Full comparison, exact artifacts and next priorities](GLM53-ROUTED-DOWN64.md).
+
 Flash original-F32 router matrix experiment —2026-10-08.
 Kyojin's wide-GEMM policy motivates a first-party compensated 9-product BF16
 WMMA port over original F32 router weights and activations. Default-OFF C17

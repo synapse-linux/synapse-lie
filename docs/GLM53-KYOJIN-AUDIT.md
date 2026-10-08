@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Kyojin review for original-weight GLM5.3-Flash
 
+Kyojin's shape-specific GEMM policy now has a bounded routed-Q2 tile trial:
+the original-format Q2 down kernel improves about9.3% in two .155 original16K
+traces, but both complete prefills are slower. The active tile48 is restored;
+the exact 64-wide patch and evidence remain. This separates an isolated
+kernel gain from a demonstrated serving gain.
+[Measured result and decision](GLM53-ROUTED-DOWN64.md).
+
 The F32 router adaptation uses the same wide-matrix policy but retains
 original F32 weights/activations. On the unchanged original16K .155 diagnostic,
 prefill rises221.015→238.687 token/s, while all336 router kernels fall
@@ -35,7 +42,7 @@ they are not recoverable-time estimates.
 | Wide BF16 projections and F32 router | First-party original-format WMMA paths connected, both default OFF | Test quality, then a matched context curve; router falls to 0.712s in the new trace |
 | Small-first KDA gates and paired/concatenated input consumers | Not connected; original Q8_0 weights differ from Kyojin's F16 concatenation | Reuse one activation preparation across F_A/G_A/BETA and keep outputs live without adding persistent buffers; measure both phases |
 | Fused KDA G_B projection with gated norm and grouped low-rank output | Not connected for original Q8_0 | Qualify original F32 gate/norm arithmetic and state first; target DECODE launch and traffic cost |
-| Shape-specific GEMM solution selection | LIE has fixed, measured shapes but no exact-result tuning cache | Consider only after individual original-format alternatives pass independent numerics and gain more than tuning overhead |
+| Shape-specific GEMM solution selection | One manual original-format routed Q2 tile trial improves its kernel but not complete prefill; no tuning cache | Retain the 48-tile default and require a positive whole-request result before further shape selection |
 | EXL3 MoE pack and speculative MTP decode | Different weights and decoding contract | Separate model-format/state work; their published rates do not transfer to antirez GGUF |
 
 The two largest present prefill numerical targets are sparse QK/PV (17.074s)

@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "ctest",
+    "--test-dir",
+    ".deps/glm53-mmq-candidate",
+    "-R",
+    "^glm53_(compact_layout|mmq_layout|full_shapes)$",
+    "--output-on-failure"
+  ],
+  "started": "2026-10-08T22:15:50.077639+00:00",
+  "finished": "2026-10-08T22:15:50.089200+00:00",
+  "duration_seconds": 0.01155025977641344,
+  "exit_code": 0
+}

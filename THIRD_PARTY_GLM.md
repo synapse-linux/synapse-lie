@@ -1,5 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The routed-down tile64 experiment tests Kyojin's shape-specific wide-matrix
+policy on the existing original-format owned Qwen IQ2_XXS/Q2_K numerical
+body. No Kyojin numerical code, EXL3 weights/runtime or new dependency is
+imported. The first-party C17/HIP patch is retained only as an experiment;
+the active 48-tile source is restored after the slower complete-model runs.
+[Exact source patch and comparison](docs/GLM53-ROUTED-DOWN64.md).
+
 The router matrix experiment is first-party HIP code. Kyojin's `hgemm.cu` at
 `9b43d671640f227277dad68002679f9857aba336` motivates wide-matrix
 dispatch; its F16/EXL3 numerical body, tuning/runtime and model code are not

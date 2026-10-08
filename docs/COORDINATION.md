@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM .155 routed-down64 trial closed —2026-10-08 UTC.
+The owner-reserved notification-only functional window and two identical
+new-only original16K model windows are collected and independently strongly
+closed. Functional child/runner1 retains the pre-existing478 FP64 threshold
+flags; T1024/T2048 add none. Model children/runners/analyzers0 and all128 IDs
+equal the saved immediate parent. Original USB model6stats, retired identities/
+groups, empty KFD, verified artifacts and original52/110474256free pass after
+each scope. All4 start/final notifications are attempted per scope; outgoing
+MCP HTTP fails, no delivery claimed and no ACK required. No active own .155
+GPU/job/lease/waiter remains. No .157 access or foreign action. The active
+48-wide build is restored exactly; experiment evidence remains preserved.
+[Full outcome](GLM53-ROUTED-DOWN64.md).
+
 GLM .155 Kyojin KDA windows closed —2026-10-08 UTC.
 The owner-reserved notification-only scopes retain actual child/runner1 for
 both synthetic numerical failures, while state/guard checks complete.

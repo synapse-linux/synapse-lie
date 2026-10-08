@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "ctest",
+    "--test-dir",
+    ".deps/glm53-mmq-host-sanitized",
+    "-R",
+    "^glm53_(compact_layout|mmq_layout|full_shapes)$",
+    "--output-on-failure"
+  ],
+  "started": "2026-10-08T22:15:50.258807+00:00",
+  "finished": "2026-10-08T22:15:50.274360+00:00",
+  "duration_seconds": 0.015559571795165539,
+  "exit_code": 8
+}
