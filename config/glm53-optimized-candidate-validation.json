@@ -1,0 +1,218 @@
+{
+  "schema": "synapse-lie.glm53-optimized-candidate-preparation.v1",
+  "status": "LOCAL_PREPARED_UNADMITTED",
+  "implementation_checkpoint": "f1ae052507151695ac7437605b28beee89153902",
+  "branch": "feature/glm53-flash-antirez",
+  "scope": "Pinned current candidate artifacts and existing new-only synthetic comparison modes; no GPU admission or runtime acceptance",
+  "evidence_sha256": {
+    "evidence/glm53-candidate-validation-preparation-r1/after.json": "53e4e699a6bf04b4037255213b340d2ee99fa80ead68e369464026d5df982e36",
+    "evidence/glm53-candidate-validation-preparation-r1/audit.json": "9cf6d8f92fdc7c674410cd2b3effe2dc1c03717302826123e1400b0fd51abb82",
+    "evidence/glm53-candidate-validation-preparation-r1/before.json": "8f201df65c7efa3c2c06695b6e0ecc163f0a3d335c0f4361306577c2b57604f6",
+    "evidence/glm53-candidate-validation-preparation-r1/inventory.json": "a1fff0b824cd667eea9c4131a916aeb5595be9e73e0f5b90adaba6a208aaaed2",
+    "evidence/glm53-candidate-validation-preparation-r1/link.json": "efad43a98f552ebdfdd7b14dac8dce5ee041cd1e0bc337765594dc2781969fd8"
+  },
+  "raw_evidence_bytes": 25583,
+  "candidate_artifact_sha256": {
+    ".deps/glm53-mmq-candidate/test_glm53_kda_gpu": "241b74c095dc520ad99cf5ad92b4fdcf44274cf67e178759f8b5a3a37c998d3d",
+    ".deps/glm53-mmq-candidate/test_glm53_numeric_gpu": "46080788f23022cd0afa6916e6cbecc4ef7686bb2fdc69407b190fa33b36f2ff",
+    ".deps/glm53-mmq-candidate/test_glm53_dsa_gpu": "9ea409cf5daad781e024db2319cb590ef558a885592bff1932b220da3b8f64d9",
+    ".deps/glm53-mmq-candidate/synapse-lie-glm53": "656e39db18fa56e86b676d44b748da788e4419d2cad5db6cc5912d21d1f8864f",
+    ".deps/glm53-mmq-candidate/synapse-lie-bench": "7f72b1bf0cc8e400097df5ab795af3713167f65bb339f390b259b9b2a75f28da",
+    ".deps/glm53-mmq-candidate/liblie_glm53_gpu.a": "fa18093f80f3cfc2df108d0df43445f5acda2f64c2fc2b44d172caf4a2372d8f",
+    ".deps/glm53-mmq-candidate/liblie_glm53_qwen_quant.a": "399ec6196be84c70dcd19cba5a1119e59a7d033e10cb13a35dafb65470424ffe",
+    ".deps/glm53-mmq-candidate/liblie_glm53_qwen_mmq.a": "e4538c97f6eda2ba5fcc9a5b3fb619642bd1583ad3d1d8912d7682a5670b7765"
+  },
+  "mode_inventory": [
+    {
+      "id": "mmq",
+      "argv": [
+        ".deps/glm53-mmq-candidate/test_glm53_numeric_gpu",
+        "--mmq-only"
+      ],
+      "executable_sha256": "46080788f23022cd0afa6916e6cbecc4ef7686bb2fdc69407b190fa33b36f2ff",
+      "prepared_cases": 31,
+      "unit": "30 matrix/group/head cases plus one live-map guard case",
+      "proposed_child_timeout_seconds": 120,
+      "status": "COMPILED_UNRUN"
+    },
+    {
+      "id": "direct",
+      "argv": [
+        ".deps/glm53-mmq-candidate/test_glm53_numeric_gpu",
+        "--direct-batch-only"
+      ],
+      "executable_sha256": "46080788f23022cd0afa6916e6cbecc4ef7686bb2fdc69407b190fa33b36f2ff",
+      "prepared_cases": 36,
+      "unit": "four geometries times nine token lengths",
+      "proposed_child_timeout_seconds": 120,
+      "status": "COMPILED_UNRUN"
+    },
+    {
+      "id": "hc",
+      "argv": [
+        ".deps/glm53-mmq-candidate/test_glm53_numeric_gpu",
+        "--hc-batch-only"
+      ],
+      "executable_sha256": "46080788f23022cd0afa6916e6cbecc4ef7686bb2fdc69407b190fa33b36f2ff",
+      "prepared_cases": 24,
+      "unit": "eight mHC compositions plus16 BF16 projection trials",
+      "proposed_child_timeout_seconds": 120,
+      "status": "COMPILED_UNRUN"
+    },
+    {
+      "id": "decode-lowrank",
+      "argv": [
+        ".deps/glm53-mmq-candidate/test_glm53_numeric_gpu",
+        "--decode-lowrank-only"
+      ],
+      "executable_sha256": "46080788f23022cd0afa6916e6cbecc4ef7686bb2fdc69407b190fa33b36f2ff",
+      "prepared_cases": 4,
+      "unit": "four actual Q8 K128 input patterns",
+      "proposed_child_timeout_seconds": 120,
+      "status": "COMPILED_UNRUN"
+    },
+    {
+      "id": "decode-heads",
+      "argv": [
+        ".deps/glm53-mmq-candidate/test_glm53_numeric_gpu",
+        "--decode-heads-only"
+      ],
+      "executable_sha256": "46080788f23022cd0afa6916e6cbecc4ef7686bb2fdc69407b190fa33b36f2ff",
+      "prepared_cases": 8,
+      "unit": "four patterns times both64-head roles",
+      "proposed_child_timeout_seconds": 120,
+      "status": "COMPILED_UNRUN"
+    },
+    {
+      "id": "decode-experts",
+      "argv": [
+        ".deps/glm53-mmq-candidate/test_glm53_numeric_gpu",
+        "--decode-experts-only"
+      ],
+      "executable_sha256": "46080788f23022cd0afa6916e6cbecc4ef7686bb2fdc69407b190fa33b36f2ff",
+      "prepared_cases": 7,
+      "unit": "seven coupled routing/gate/up/down patterns",
+      "proposed_child_timeout_seconds": 120,
+      "status": "COMPILED_UNRUN"
+    },
+    {
+      "id": "kda-prefill",
+      "argv": [
+        ".deps/glm53-mmq-candidate/test_glm53_kda_gpu",
+        "--prefill-only"
+      ],
+      "executable_sha256": "241b74c095dc520ad99cf5ad92b4fdcf44274cf67e178759f8b5a3a37c998d3d",
+      "prepared_cases": 9,
+      "unit": "nine head/token/split/warm-state geometries",
+      "proposed_child_timeout_seconds": 120,
+      "status": "COMPILED_UNRUN"
+    },
+    {
+      "id": "dsa-selector",
+      "argv": [
+        ".deps/glm53-mmq-candidate/test_glm53_dsa_gpu",
+        "--selector-only"
+      ],
+      "executable_sha256": "9ea409cf5daad781e024db2319cb590ef558a885592bff1932b220da3b8f64d9",
+      "prepared_cases": 19,
+      "unit": "13 frontiers plus three transitions plus three non-finite patterns",
+      "proposed_child_timeout_seconds": 120,
+      "status": "COMPILED_UNRUN"
+    },
+    {
+      "id": "dsa-state",
+      "argv": [
+        ".deps/glm53-mmq-candidate/test_glm53_dsa_gpu",
+        "--batch-state-only"
+      ],
+      "executable_sha256": "9ea409cf5daad781e024db2319cb590ef558a885592bff1932b220da3b8f64d9",
+      "prepared_cases": 15,
+      "unit": "12 state geometries plus near-zero latent, invalid head pair and non-finite scores",
+      "proposed_child_timeout_seconds": 120,
+      "status": "COMPILED_UNRUN"
+    }
+  ],
+  "functional_host": ".155 only after owner hold is lifted and fresh coordinated admission",
+  "performance_host": ".157 only after actual component/model-quality qualification and fresh admission",
+  "runtime_execution_performed": false,
+  "GPU_run": false,
+  "GPU_query_or_context": false,
+  "remote_access": false,
+  "original_weight_access": false,
+  "compiler_scope": "One C17 KDA fixture object and offline HIP link; existing production/numerical archives and four other binaries unchanged",
+  "build_exit_code": 0,
+  "production_code_changed": false,
+  "selected_numerical_body_changed": false,
+  "new_build_directories": 0,
+  "qualified_controls_rerun": false,
+  "coordination": {
+    "GLM_OWN_ALL_hosts": "NONE",
+    "owner_GPU_hold": "ALL hosts",
+    "admission_requested": false,
+    "waiter_or_reservation": false,
+    "future_grant": false
+  },
+  "future_execution_requirements": [
+    "Do not invoke binaries, including --help, outside fresh admitted ownership; some fixtures open a HIP context after argument parsing",
+    "Owner hold must first be lifted; peer non-use declarations alone do not authorize a GPU run",
+    "Bind fresh boot/filesystem/original lease identity and current global/foreign process checks; do not reuse old .155 or .157 admission metadata",
+    "Verify exact source/artifact hashes and dependency compatibility; existing model/stat and foreign service state remain unchanged",
+    "Run modes serially and stop at first actual nonzero exit; do not change tolerances, inputs or rerun qualified old vector/Q2/UD controls",
+    "Retain raw stdout/stderr and actual child/supervisor/collection/transport exits; observation timeout is not terminal and must not trigger replay",
+    "Collect/hash evidence, establish owned full-cgroup retirement and global device retirement, then release every original lease and notify peers"
+  ],
+  "future_component_acceptance": "Exact existing original-GPU arrays/packed bytes/state and unchanged independent tolerances, according to each fixture; never describe source inventory or compilation as a pass",
+  "future_model_acceptance": {
+    "status": "REQUIRED_UNPROVEN",
+    "scope": "Complete45-layer original antirez Flash candidate, mixed prefill/decode persistent state, cancellation/fault retirement and independent model-quality evaluation",
+    "limits": "A2+2 answer, matched newer Q8 continuation or component packed-input oracle is insufficient for no-degradation",
+    "quality_protocol": "Must be fixed and reviewed before full-model GPU admission; do not silently substitute a new benchmark or ordinary GLM"
+  },
+  "future_canonical_performance": {
+    "status": "DEFERRED_UNADMITTED",
+    "existing_tool": "synapse-lie-bench",
+    "input_receipt": "config/glm53-existing-bench-input-2048.json",
+    "physical_prompt_tokens": 2048,
+    "ids_little_endian_sha256": "622f01dc382ad5d7678d0da3804dbea1c8d31999b578dfdac83dbb68b4e4605f",
+    "context": 4096,
+    "chunk": 2048,
+    "users": 1,
+    "tg": 128,
+    "warmups": 0,
+    "repetitions": 1,
+    "kv_cache_ram_mb": 0,
+    "original_stop_preserved": true,
+    "require_actual_confirmed_output_count": true,
+    "Qwen_rates_not_GLM_reference": true,
+    "no_new_workload_reference_or_timing_substitution": true
+  },
+  "gpu_numerical_qualified": false,
+  "persistent_GPU_state_qualified": false,
+  "model_quality_qualified": false,
+  "memory_fit_qualified": false,
+  "performance_qualified": false,
+  "goal_met": false,
+  "retained_preparation_failures": {
+    "source_read_exit_code": 2,
+    "helper_exit_code": 1,
+    "actual_build_exit_code": 0,
+    "numerical_failure": false
+  },
+  "source_sha256": {
+    "README.md": "ba6116ad3e87429788c729fd46151c1d15cdc99712ad202e6bd552f281de94e9",
+    "docs/PROGRESS.md": "0b04b4927f1c2ff0f23ebc91cd2637ed6ebd865f5782ad90ff9b72fa9bfa603e",
+    "docs/GLM53-Q2-REUSE.md": "c6576f2ff315589d3972c8c7179b4192189471e4fe9c26494e2ee38e89ff8f95",
+    "docs/GLM53-Q2-REUSE-AUDIT.md": "36b2d7bcac1e82436605043705f9e45ae23eabf1c5d19af1d51881a5a5a7f10c",
+    "docs/GLM53-OPTIMIZED-VALIDATION.md": "3e4443963cc124b838fab2fdc1f8f1bbfb703db1d0b1357074ac3fff75b14f54"
+  },
+  "local_verification": {
+    "candidate_artifacts": 8,
+    "model_sources_unchanged": 36,
+    "selected_numerical_sources": 21,
+    "fixture_source_files": 23,
+    "mode_options_present_in_binaries": 9,
+    "GPU_run": false,
+    "tests_executed": false,
+    "numerical_or_model_acceptance_inferred": false
+  }
+}

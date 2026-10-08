@@ -28,6 +28,14 @@ implementation; they do not satisfy the requested optimized integration.
 No GPU/model/rate acceptance follows from this source integration.
 [Current requirement-by-requirement acceptance audit](GLM53-Q2-REUSE-AUDIT.md).
 
+The current candidate artifact preparation now includes the KDA fixture,
+which predated the GPU archive and was not bound by the latest receipt.
+Its C17 fixture rebuild/offline relink succeeds; other binaries and all
+production/numerical sources are unchanged. Nine existing new-only comparison
+modes are pinned, compiled and unrun. This closes preparation, not GPU admission
+or actual model acceptance.
+[Validation inventory and limits](GLM53-OPTIMIZED-VALIDATION.md).
+
 The existing native graph now checks exact captured tensor identity and
 phase-specific dispatch for all810 projection roles. Nine complete sequences
 and six equal-shape role/layer-swap refusals pass;35 production model files,

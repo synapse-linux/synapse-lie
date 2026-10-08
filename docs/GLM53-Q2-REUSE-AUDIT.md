@@ -51,3 +51,12 @@ is not a mandatory unimplemented correction. It does not promote the candidate
 or lift the owner hold. Production sources, selected numerical files and the
 existing benchmark are unchanged; no compiler, test or inference is executed.
 [Exact local source review](../config/glm53-source-readiness-review.json).
+
+Subsequent artifact review finds that the KDA fixture predates the current
+GPU archive and is missing from the latest receipt. Its current C17 fixture
+object compiles and offline relink passes; seven other artifacts remain exact.
+The nine existing component modes now have a checked dispatch/case inventory
+and current executable hashes. No production/numerical source changes, GPU test,
+model access or admission occur. The manifest is local preparation only;
+complete-model quality and canonical performance remain unproven.
+[Current candidate preparation](GLM53-OPTIMIZED-VALIDATION.md).

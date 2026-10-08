@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash current candidate artifacts and comparison modes bound —2026-10-08.
+The KDA fixture predates the GPU archive and is absent from the latest artifact
+receipt. One offline explicit-gfx1151 build compiles its C17 fixture object and
+relinks successfully; three archives and four other binaries are byte-identical.
+All36 model sources,21 selected numerical files and333 benchmark files remain
+unchanged. Nine existing new-only modes have exact argv/binary/source inventory,
+with separate component/model/performance gates and no admission request.
+The helper's link-only assumption exits1 after actual build0; inspection resolves
+it without retry. Source-discovery2 is also retained, neither a numerical failure.
+No test/GPU/query/context/remote/model access, new build directory or lease/window/
+reservation. The goal is incomplete and owner hold/GLM OWN ALL hosts NONE remain.
+[Preparation and exact limits](GLM53-OPTIMIZED-VALIDATION.md).
+
 Flash source roadmap reconciled without machine occupation —2026-10-08.
 The current graph already prepares seven coupled decode expert comparisons;
 the earlier missing-fixture statement is retired. Original non-CDNA MMQ also

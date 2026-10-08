@@ -135,6 +135,11 @@ input/scratch/output/weight views before packing. An exact-wrapper host regressi
 fails on the old code and passes320 checks with native sanitizers after correction.
 Numerical bodies and phase/resource contracts remain unchanged; GPU tests stay held.
 [Map lifetime correction and limits](docs/GLM53-VECTOR-MAP-LIFETIME.md).
+The existing KDA fixture is now rebuilt and linked to the current candidate
+archives; all other prepared binaries remain exact. Nine existing comparison
+modes are hash-bound in an unadmitted inventory, with explicit component/model/
+performance gates. No GPU test or new benchmark is introduced.
+[Candidate validation preparation](docs/GLM53-OPTIMIZED-VALIDATION.md).
 See the [graph integration](docs/GLM53-QWEN-PROJECTIONS.md), [reuse map and specific
 GLM operators](docs/GLM53-Q2-REUSE.md) and [source receipt](config/glm53-qwen-quant-port.json).
 
