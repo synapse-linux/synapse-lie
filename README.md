@@ -45,6 +45,11 @@ Its [full comparison](docs/GLM53-LIE-BENCH.md) retains executor and wall timings
 A separate default-OFF
 `LIE_GLM53_GPU_SCOPES` candidate queues dependent kernels and drains before
 public completion; it passes host checks and awaits GPU/model/performance gates.
+The source-alignment work now compiles selected Qwen matrix kernels and stable
+expert maps, with C17-owned bounded scratch, plus Flash-specific causal KDA
+prefill kernels after the ordered reference gap check. These numerical ports
+have not yet replaced the session's token loop. No new GPU trial has run;
+the full batched graph, numerical parity, quality and performance remain open.
 See the [graph integration](docs/GLM53-QWEN-PROJECTIONS.md), [reuse map and specific
 GLM operators](docs/GLM53-Q2-REUSE.md) and [source receipt](config/glm53-qwen-quant-port.json).
 

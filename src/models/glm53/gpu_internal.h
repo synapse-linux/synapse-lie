@@ -2,6 +2,7 @@
 #ifndef LIE_GLM53_GPU_INTERNAL_H
 #define LIE_GLM53_GPU_INTERNAL_H
 #include "lie/executor.h"
+#include "qwen_mmq_internal.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -64,6 +65,15 @@ lie_status lie_glm53_gpu_qwen_matvecs(lie_glm53_gpu *,
     lie_glm53_gpu_buffer *scratch, const lie_glm53_gpu_buffer *x,
     uint32_t columns, const lie_glm53_qwen_projection *, uint32_t count,
     lie_error *);
+/* Explicit matrix numerical candidate. Reconstructs the canonical C17 layout
+ * and checks every extent/alias before mutation. Scratch is caller-owned and
+ * reusable only after completed consumption. This is a multi-token matrix
+ * operation, not a session prefill implementation or inference qualification. */
+lie_status lie_glm53_gpu_qwen_mmq(lie_glm53_gpu *,
+    const lie_glm53_mmq_plan *,lie_glm53_gpu_buffer *out,
+    lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *weights,
+    const lie_glm53_gpu_buffer *input,const lie_glm53_gpu_buffer *ids,
+    lie_error *);
 lie_status lie_glm53_gpu_embedding(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
     const lie_glm53_gpu_buffer *, uint32_t type, uint32_t width,
     uint32_t vocab, uint32_t token, lie_error *);
@@ -123,6 +133,15 @@ enum { GLM_KDA_OUT, GLM_KDA_CONV, GLM_KDA_STATE,
        GLM_KDA_Q_CONV, GLM_KDA_K_CONV, GLM_KDA_V_CONV, GLM_KDA_A_LOG,
        GLM_KDA_DT_BIAS, GLM_KDA_OUT_NORM, GLM_KDA_BUFFERS };
 lie_status lie_glm53_gpu_kda(lie_glm53_gpu *, lie_glm53_gpu_buffer *const *, uint32_t heads, lie_error *);
+/* One causal suffix, not independent request rows. OUT/Q/K/V/GATE are
+ * [tokens,heads,128]; beta[ tokens,heads ]. CONV and STATE are a single
+ * shared frontier (9*projection and128*projection F32 respectively).
+ * Q/K/V/GATE are mutable preparation scratch; persistent state remains F32.
+ * Every extent/alias is checked before any state mutation, then three ordered
+ * kernels execute. Public session/frontier publication remains caller-owned.
+ * Numerical, whole-model and performance acceptance remain unqualified. */
+lie_status lie_glm53_gpu_kda_prefill(lie_glm53_gpu *,
+    lie_glm53_gpu_buffer *const *,uint32_t heads,uint32_t tokens,lie_error *);
 #ifdef __cplusplus
 }
 #endif

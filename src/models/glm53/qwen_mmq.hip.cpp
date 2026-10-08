@@ -1,0 +1,135 @@
+/* SPDX-License-Identifier: MIT */
+/* Only the numerical templates selected in config/glm53-qwen-mmq-port.json.
+ * Private launch policy and workspace ownership are LIE; no upstream context,
+ * allocator, global scratch or model executor is compiled into this unit. */
+#include "qwen_mmq_internal.h"
+#include "qfn_mmq_prelude.h"
+namespace glm53_qwen_mmq {
+#include "mmq_kernel.inc"
+#include "quantize_mmq.inc"
+#include "ids_map.inc"
+}
+
+namespace {
+template<glm53_qwen_mmq::ggml_type type,int tile,bool check,bool sanitize,
+         bool raw_stride16=false>
+void multiply(hipStream_t stream,const lie_glm53_mmq_plan &p,
+    const void *w,const void *packed,const int32_t *dst_ids,
+    const int32_t *bounds,float *output) {
+    using namespace glm53_qwen_mmq;
+    constexpr int cc=GGML_HIP_CC_OFFSET_AMD+0x1151;
+    constexpr int mmq_y=64,warp_size=32,nwarps=4;
+    static_assert(QFN_WMMA_MMQ_Y==mmq_y,"Selected Qwen gfx1151 tile differs");
+    const size_t weights_lds=mmq_y*mmq_get_mma_tile_x_k(type)*sizeof(int);
+    const size_t shared=tile*sizeof(int)+weights_lds+
+        GGML_PAD(tile*sizeof(block_q8_1_mmq),nwarps*warp_size*sizeof(int));
+    const int row_blocks=p.columns/ggml_hip_type_traits<type>::qk;
+    const int x_tiles=(p.assignments+tile-1)/tile;
+    const uint3 one=init_fastdiv_values(1);
+    /* Same conventional tiling and original packed-weight arithmetic. Using
+     * the complete assignment bound is safe for arbitrary ragged buckets;
+     * tighter/compact routed grids are a separately owned next scheduling step. */
+    hipLaunchKernelGGL((mul_mat_q<type,tile,check,sanitize,raw_stride16>),
+        dim3((p.rows+mmq_y-1)/mmq_y,x_tiles,p.experts),
+        dim3(warp_size,nwarps),shared,stream,
+        static_cast<const char *>(w),static_cast<const int *>(packed),
+        dst_ids,bounds,output,nullptr,init_fastdiv_values(row_blocks),
+        p.rows,p.assignments,row_blocks,p.assignments,p.rows,
+        one,init_fastdiv_values(p.experts),p.rows*row_blocks,0,0,
+        one,one,0,0,0,init_fastdiv_values(x_tiles),nullptr,0,
+        nullptr,nullptr,nullptr,nullptr,0.0f);
+    (void)cc;
+}
+template<glm53_qwen_mmq::ggml_type type,int tile>
+void choose(hipStream_t stream,const lie_glm53_mmq_plan &p,const void *w,
+    const void *packed,const int32_t *ids,const int32_t *bounds,float *output) {
+    if constexpr(type==glm53_qwen_mmq::GGML_TYPE_IQ2_XXS) {
+        if(p.experts>1 && p.columns==4096 && p.rows%64==0) {
+            multiply<type,tile,false,false,true>(stream,p,w,packed,ids,bounds,output);
+            return;
+        }
+    }
+    if constexpr(type==glm53_qwen_mmq::GGML_TYPE_Q8_0) {
+        if(p.experts==1) {
+            if(p.rows%64)multiply<type,tile,true,true>(stream,p,w,packed,ids,bounds,output);
+            else multiply<type,tile,false,true>(stream,p,w,packed,ids,bounds,output);
+            return;
+        }
+    }
+    if(p.rows%64)multiply<type,tile,true,false>(stream,p,w,packed,ids,bounds,output);
+    else multiply<type,tile,false,false>(stream,p,w,packed,ids,bounds,output);
+}
+template<glm53_qwen_mmq::ggml_type type>
+void dispatch(hipStream_t stream,const lie_glm53_mmq_plan &p,const void *w,
+    const void *packed,const int32_t *ids,const int32_t *bounds,float *output) {
+    switch(p.tile_columns) {
+    case 16:choose<type,16>(stream,p,w,packed,ids,bounds,output);break;
+    case 32:choose<type,32>(stream,p,w,packed,ids,bounds,output);break;
+    case 64:choose<type,64>(stream,p,w,packed,ids,bounds,output);break;
+    case 80:choose<type,80>(stream,p,w,packed,ids,bounds,output);break;
+    }
+}
+}
+
+extern "C" int lie_glm53_qwen_mmq_launch(void *opaque,
+    const lie_glm53_mmq_plan *plan,const void *weights,const float *input,
+    const int32_t *ids,void *scratch,float *output) {
+    using namespace glm53_qwen_mmq;
+    if(!opaque || !plan || !weights || !input || !scratch || !output)
+        return static_cast<int>(hipErrorInvalidValue);
+    lie_glm53_mmq_plan p;
+    if(lie_glm53_mmq_plan_make(plan->type,plan->columns,plan->rows,plan->tokens,
+        plan->experts,plan->slots,plan->unique_inputs,plan->tile_columns,&p,nullptr)!=LIE_OK ||
+        ((p.experts>1)!=bool(ids)))return static_cast<int>(hipErrorInvalidValue);
+    hipStream_t stream=static_cast<hipStream_t>(opaque);
+    auto at=[&](size_t offset){return reinterpret_cast<int32_t *>(
+        static_cast<char *>(scratch)+offset);};
+    int32_t *src=nullptr,*dst=nullptr,*bounds=nullptr;
+    hipError_t rc;
+    if(p.experts>1) {
+        src=at(p.ids_src_offset);dst=at(p.ids_dst_offset);bounds=at(p.bounds_offset);
+        int32_t *rank=at(p.ranks_offset),*counts=at(p.counts_offset);
+        rc=hipMemsetAsync(src,0,p.assignments*sizeof(int32_t),stream);
+        if(rc!=hipSuccess)return static_cast<int>(rc);
+        rc=hipMemsetAsync(dst,0,p.assignments*sizeof(int32_t),stream);
+        if(rc!=hipSuccess)return static_cast<int>(rc);
+        rc=hipMemsetAsync(output,0,p.output_bytes,stream);
+        if(rc!=hipSuccess)return static_cast<int>(rc);
+        hipLaunchKernelGGL(mm_ids_rank_kernel,dim3(p.id_blocks),dim3(256),
+            (p.experts+1)*8*sizeof(int32_t),stream,
+            ids,rank,counts,p.assignments,p.experts,p.slots,p.slots);
+        rc=hipGetLastError();if(rc!=hipSuccess)return static_cast<int>(rc);
+        hipLaunchKernelGGL(mm_ids_bounds_kernel,dim3(1),dim3(1024),
+            (p.experts+1)*sizeof(int32_t),stream,counts,bounds,p.id_blocks,p.experts);
+        rc=hipGetLastError();if(rc!=hipSuccess)return static_cast<int>(rc);
+        hipLaunchKernelGGL(mm_ids_scatter_kernel,dim3(p.id_blocks),dim3(256),0,stream,
+            ids,rank,counts,bounds,src,dst,p.assignments,p.experts,p.slots,
+            p.unique_inputs?p.slots:1,p.slots,p.unique_inputs?p.slots:1);
+        rc=hipGetLastError();if(rc!=hipSuccess)return static_cast<int>(rc);
+    }
+    /* Guard space is per the original MMQ allocation contract. Quantization
+     * writes all real rows; only the bounded final-tile guard is zeroed. */
+    rc=hipMemsetAsync(static_cast<char *>(scratch)+p.packed_bytes-80*sizeof(block_q8_1_mmq),
+        0,80*sizeof(block_q8_1_mmq),stream);
+    if(rc!=hipSuccess)return static_cast<int>(rc);
+    const dim3 qgrid(p.assignments,(p.columns+511)/512,1),qblock(128);
+    switch(p.type) {
+    case 8:case 16:
+        hipLaunchKernelGGL((quantize_mmq_q8_1<MMQ_Q8_1_DS_LAYOUT_D4>),qgrid,qblock,0,stream,
+            input,src,scratch,p.columns,p.columns,0,0,p.columns,p.assignments,1);break;
+    case 12:
+        hipLaunchKernelGGL((quantize_mmq_q8_1<MMQ_Q8_1_DS_LAYOUT_DS4>),qgrid,qblock,0,stream,
+            input,src,scratch,p.columns,p.columns,0,0,p.columns,p.assignments,1);break;
+    case 10:
+        hipLaunchKernelGGL((quantize_mmq_q8_1<MMQ_Q8_1_DS_LAYOUT_D2S6>),qgrid,qblock,0,stream,
+            input,src,scratch,p.columns,p.columns,0,0,p.columns,p.assignments,1);break;
+    }
+    rc=hipGetLastError();if(rc!=hipSuccess)return static_cast<int>(rc);
+    switch(p.type) {
+    case 8:dispatch<GGML_TYPE_Q8_0>(stream,p,weights,scratch,dst,bounds,output);break;
+    case 10:dispatch<GGML_TYPE_Q2_K>(stream,p,weights,scratch,dst,bounds,output);break;
+    case 12:dispatch<GGML_TYPE_Q4_K>(stream,p,weights,scratch,dst,bounds,output);break;
+    case 16:dispatch<GGML_TYPE_IQ2_XXS>(stream,p,weights,scratch,dst,bounds,output);break;
+    }
+    return static_cast<int>(hipGetLastError());
+}

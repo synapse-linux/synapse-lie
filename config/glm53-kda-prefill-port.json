@@ -1,0 +1,31 @@
+{
+  "schema": "synapse-lie.glm53-kda-prefill-port.v1",
+  "upstream": "https://github.com/kyuz0/ds4",
+  "branch": "main-gfx1151",
+  "revision": "4738e702dbb1eeba2a3296b9bbd153e586a76f70",
+  "source_path": "ds4_rocm_glm.cuh",
+  "retained_source": "evidence/glm53-reference-order-r1/ds4_rocm_glm.cuh",
+  "source_sha256": "fdb8d45d2ef7e122a15b1ce48395afb52f7640850e6ff08d512d8fc408938289",
+  "first_line": 802,
+  "last_line": 963,
+  "selected_sha256": "36df6dd8345ff35ad423e9cf1afd3e81ab42333e4a2abb96f40496996f49142f",
+  "destination": "src/models/glm53/kda_prefill_kernel.hip.inc",
+  "destination_sha256": "99751343c470563468f73675975036ec54e56d7a1826c97a9d865a15411e23e6",
+  "arithmetic_changes": false,
+  "scope": "Three Flash KDA prefill numerical kernels only; LIE owns C17 graph/state and buffer/stream/completion, no ds4 tensor/allocator/executor/host launcher",
+  "owner_reference_order": "LIE/Qwen then independently pinned Gufo: GDN differs from KDA and no retained KDA implementation; kyuz0 Flash-specific gap only",
+  "preceding_level_evidence": "config/glm53-reference-policy.json",
+  "flash_graph_call_site": {
+    "source": "ds4.c",
+    "line": 49535,
+    "source_sha256": "933e9fc4c33c144ddb45e20e86632a02296b529f60b078659fefde1dd677f13e"
+  },
+  "ordinary_glm_in_scope": false,
+  "persistent_state_precision": "F32; one shared causal conv/recurrent frontier for the whole token suffix",
+  "decode_kernel_changed": false,
+  "decode_logit_or_state_parity_qualified": false,
+  "gpu_qualified": false,
+  "model_qualified": false,
+  "performance_qualified": false,
+  "gpu_run": false
+}

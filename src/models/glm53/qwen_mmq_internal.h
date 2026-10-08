@@ -1,0 +1,43 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_GLM53_QWEN_MMQ_INTERNAL_H
+#define LIE_GLM53_QWEN_MMQ_INTERNAL_H
+#include "lie/executor.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/* C17 owns the bounded workspace layout. Numerical launchers receive plain
+ * pointers, never an upstream context/pool. No allocation or GPU query here.
+ * Dense input/output are [tokens,K]/[tokens,M]. Routed IDs are [tokens,slots],
+ * output is [tokens,slots,M]; unique_inputs selects [tokens,slots,K] rather
+ * than shared [tokens,K]. Scratch and maps remain alive through completion.
+ * A plan refusal leaves OUT untouched. Maximum2048 tokens,288 banks/top8.
+ * The tiled activation encoding is the original per-format Qwen MMQ layout,
+ * distinct from vector Q8_1; stored original weights are never converted. */
+typedef struct lie_glm53_mmq_plan {
+    uint32_t type, columns, rows, tokens, experts, slots, unique_inputs;
+    uint32_t tile_columns, assignments, input_rows, id_blocks;
+    size_t input_bytes, output_bytes, weight_bytes, packed_bytes, scratch_bytes;
+    size_t ids_src_offset, ids_dst_offset, bounds_offset;
+    size_t ranks_offset, counts_offset;
+} lie_glm53_mmq_plan;
+
+lie_status lie_glm53_mmq_plan_make(uint32_t type, uint32_t columns,
+    uint32_t rows, uint32_t tokens, uint32_t experts, uint32_t slots,
+    uint32_t unique_inputs, uint32_t tile_columns,
+    lie_glm53_mmq_plan *out, lie_error *error);
+
+/* Launch-only, FIFO in the caller's owned stream. PLAN must be constructed by
+ * the C17 planner. Map builder's copied stable three-pass kernels use caller
+ * scratch; no global scratch growth. IDs produced by the owned GLM router are
+ * 0..experts-1. General negative/out-of-range IDs are mapped as inactive and
+ * output is cleared before projection; no unchecked weight-bank addressing.
+ * No tiled epilogue, F16 persistent state, SoA weight copy or stream-K is used. */
+int lie_glm53_qwen_mmq_launch(void *stream, const lie_glm53_mmq_plan *plan,
+    const void *weights, const float *input, const int32_t *ids,
+    void *scratch, float *output);
+
+#ifdef __cplusplus
+}
+#endif
+#endif

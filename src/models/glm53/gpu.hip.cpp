@@ -124,6 +124,7 @@ __device__ static float warp_sum_f32(float x) {
     return x;
 }
 #include "kda_kernel.hip.inc"
+#include "kda_prefill_kernel.hip.inc"
 extern "C" lie_status lie_glm53_gpu_kda(lie_glm53_gpu *g, lie_glm53_gpu_buffer *const *b, uint32_t heads, lie_error *e) {
     lie_status s=owned(g,e); if (s!=LIE_OK) return s;
     if (!b || !heads || heads>64) return fail(e,LIE_INVALID,"Invalid KDA head count or buffers");
@@ -142,7 +143,42 @@ extern "C" lie_status lie_glm53_gpu_kda(lie_glm53_gpu *g, lie_glm53_gpu_buffer *
     return complete(g,e);
 }
 
+extern "C" lie_status lie_glm53_gpu_kda_prefill(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *const *b,uint32_t heads,uint32_t tokens,lie_error *e) {
+    lie_status s=owned(g,e);if(s!=LIE_OK)return s;
+    if(!b || !heads || heads>64 || !tokens || tokens>2048)
+        return fail(e,LIE_INVALID,"Invalid Flash KDA prefill geometry");
+    const size_t p=(size_t)heads*128,a=p*tokens;
+    const size_t count[GLM_KDA_BUFFERS]={a,9*p,128*p,a,a,a,a,(size_t)heads*tokens,a,
+        4*p,4*p,4*p,heads,p,128};
+    for(unsigned i=0;i<GLM_KDA_BUFFERS;++i) {
+        if(!b[i] || b[i]->owner!=g || b[i]->bytes<count[i]*sizeof(float) ||
+           (reinterpret_cast<uintptr_t>(b[i]->data)&15) || (i<=GLM_KDA_GATE && b[i]->readonly))
+            return fail(e,LIE_INVALID,"Invalid Flash KDA prefill buffer");
+        for(unsigned j=0;j<i;++j) {
+            if(reinterpret_cast<uintptr_t>(b[j]->data)<reinterpret_cast<uintptr_t>(b[i]->data)+b[i]->bytes &&
+               reinterpret_cast<uintptr_t>(b[i]->data)<reinterpret_cast<uintptr_t>(b[j]->data)+b[j]->bytes)
+                return fail(e,LIE_INVALID,"Aliased Flash KDA prefill buffers");
+        }
+    }
+    hipLaunchKernelGGL(glm53_rocm_kda_prefill_prepare_kernel,dim3(heads),dim3(128),0,g->stream,
+        b[GLM_KDA_Q]->data,b[GLM_KDA_K]->data,b[GLM_KDA_V]->data,b[GLM_KDA_GATE]->data,
+        b[GLM_KDA_CONV]->data,b[GLM_KDA_Q_CONV]->data,b[GLM_KDA_K_CONV]->data,
+        b[GLM_KDA_V_CONV]->data,b[GLM_KDA_A_LOG]->data,b[GLM_KDA_DT_BIAS]->data,
+        heads,tokens,-5.0f);
+    s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+    hipLaunchKernelGGL((glm53_rocm_kda_prefill_recurrence_kernel<16>),dim3(heads,8),dim3(512),0,g->stream,
+        b[GLM_KDA_OUT]->data,b[GLM_KDA_STATE]->data,b[GLM_KDA_Q]->data,b[GLM_KDA_K]->data,
+        b[GLM_KDA_V]->data,b[GLM_KDA_GATE]->data,b[GLM_KDA_BETA]->data,heads,tokens);
+    s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+    hipLaunchKernelGGL(glm53_rocm_kda_prefill_output_kernel,dim3(tokens,heads),dim3(128),0,g->stream,
+        b[GLM_KDA_OUT]->data,b[GLM_KDA_OUT_GATE]->data,b[GLM_KDA_OUT_NORM]->data,
+        heads,tokens,1e-5f);
+    return complete(g,e);
+}
+
 #include "numeric.hip.inc"
 #include "qwen_quant_wrapper.hip.inc"
+#include "qwen_mmq_wrapper.hip.inc"
 
 #include "dsa.hip.inc"

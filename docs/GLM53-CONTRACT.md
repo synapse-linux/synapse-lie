@@ -159,6 +159,29 @@ See the [reuse/source map](GLM53-Q2-REUSE.md).
 
 ## C17 known-token prefill boundary
 
+The new matrix numerical contract is separate from this public session API.
+qwen_mmq_internal.h declares a C17 workspace plan and a private launch-only ABI.
+Dense activation/output layouts are [tokens,K]/[tokens,M]. Routed IDs are
+[tokens,slots], output[tokens,slots,M]; gate/up shares [tokens,K], while down
+consumes [tokens,slots,K]. The planner bounds2048 tokens,288 banks/top8, physical
+weight blocks and signed kernel indices; refusal preserves the output plan.
+Every map/packed region belongs to caller-owned scratch and survives completion.
+No new weight encoding, upstream allocator or CPU model forward is introduced.
+The tiled activation layout has per-format D4/DS4/D2S6 scales/sums and is not
+the vector Q8_1 layout. Only original types8/10/12/16 are instantiated.
+
+The explicit Flash KDA prefill operator consumes one causal suffix. Output,
+Q/K/V/gate and output-gate have[tokens,heads,128], beta[tokens,heads]. Conv
+and recurrent buffers hold one shared F32 frontier, not one state per token.
+Preparation mutates Q/K/V/gate scratch, then recurrence walks the whole suffix,
+then output normalization runs per token/head. Owners/extents/readonly/aliases
+are checked before launch; completion follows the existing scope contract.
+Three exact Flash-only numerical kernels are selected after the preceding
+LIE/Qwen/Gufo KDA gap. Neither numerical port is yet wired into session prefill;
+GPU arithmetic/state/model/quality/performance gates remain open.
+[Matrix source receipt](../config/glm53-qwen-mmq-port.json),
+[KDA source receipt](../config/glm53-kda-prefill-port.json).
+
 `lie_glm53_session_prefill` accepts a nonempty known causal token suffix and
 publishes final logits only after all tokens complete. It validates ownership,
 output capacity, complete context extent and every token ID before any device

@@ -41,7 +41,11 @@
         "config/glm53-prefill-head-answer-qualification.json",
         "config/glm53-prefill-head-native2048-qualification.json"
       ],
-      "experimental_gpu_scopes": "Default OFF, host-only qualified; separate GPU/model/performance acceptance pending"
+      "experimental_gpu_scopes": "Default OFF, host-only qualified; separate GPU/model/performance acceptance pending",
+      "matrix_numerical_port": {
+        "receipt": "config/glm53-qwen-mmq-port.json",
+        "scope": "Exact numerical WMMA/MMQ templates and stable expert maps, caller-owned C17 scratch; compiled only, not wired to session prefill or GPU qualified"
+      }
     },
     {
       "rank": 2,
@@ -90,7 +94,10 @@
         "ds4_gpu_glm53_indexer_pool_update_tensor",
         "ds4_gpu_glm53_indexer_scores_batch_tensor"
       ],
-      "scope": "Read-only reference audit; no source imported into executor"
+      "scope": "Initial read-only reference audit remains preserved; separately selected three Flash KDA prefill numerical kernels now source-ported after the preceding-level KDA gap",
+      "selected_numerical_ports": [
+        "config/glm53-kda-prefill-port.json"
+      ]
     }
   ],
   "historical_origin_rule": "Retain prior antirez/ds4 b1b4ea03 provenance and qualified receipts unchanged; historical origin is not current selection priority",

@@ -17,7 +17,7 @@ implementation; they do not satisfy the requested optimized integration.
 
 | Required coverage | Current implementation | Work before another performance trial |
 |---|---|---|
-| Reuse LIE/Qwen's matching quantized numerical paths | Selected IQ2_XXS/Q2_K/Q4_K/Q8_0 vector kernels are copied; no tiled matrix path is linked | Adapt the existing dense/routed batched numerical paths to Flash geometry and record exact dependencies; keep C17 graph/state ownership |
+| Reuse LIE/Qwen's matching quantized numerical paths | The session uses selected vector kernels; tiled numerical primitives now compile/link but are not scheduled by its graph | Wire dense/routed batched projections into the layer-wise Flash graph, preserving geometry, arithmetic and C17 state ownership |
 | Efficient prefill | `session_prefill` calls `step_token` for each known token; only unused terminal heads are removed | Own a layer-wise multi-token prefill path with reusable activation/output buffers and correct causal KDA/DSA state |
 | Routed expert execution |42 MoE layers read eight IDs and weights back in two completed transfers, then issue eight experts serially per token | Keep selection on device for applicable vector execution, and group prefill tokens by expert with bounded owned maps/scratch |
 | Inference scheduling | Default path completes each wrapper; optional token submission scopes have host checks only | Apply dependencies to the actual adapted graph; preserve completed public results and cancellation/error retirement |
@@ -30,6 +30,35 @@ hidden4096/expertFF2048/top8/288/clamp10 and BF16/F16/F32 state contracts must
 remain explicit. Generic batching can transfer without importing the whole
 executor or changing weights. No new performance run is justified merely by
 renaming the vector loop or adding callbacks.
+
+The first corrective source slice now compiles the actual Qwen tiled matrix
+bodies for IQ2_XXS/Q2_K/Q4_K/Q8_0, their format-specific packed activations and
+the three-pass stable expert maps. LIE_GLM53_QWEN_MMQ=ON compiles only this
+numerical candidate; the session still uses its recorded vector path. C17 owns
+the bounded workspace for2048 tokens/288 banks/top8, and the private GPU wrapper
+validates sizes, owners and aliases before any launch. No global pool, scratch
+growth or upstream executor is copied. A routed gate/up input is shared across
+slots; down input is distinct per slot. Maps and prepared scratch remain alive
+until completed consumption. The generic safe grid still spans every assignment;
+compact/bounded routed scheduling is part of subsequent graph integration.
+[Exact Qwen numerical subset](../config/glm53-qwen-mmq-port.json).
+
+The recorded KDA gap now has three exact Flash-prefill numerical kernels from
+kyuz0 pin4738e702: preparation, recurrence and output. Persistent conv/recurrent
+state remains F32 and shared across the causal suffix; Q/K/V/gate preparation
+scratch is explicitly mutable. The copied decode kernel is unchanged; a suffix
+must not be dispatched as independent decode rows. All buffers/aliases validate
+before mutation, and the caller owns completion/frontier publication.
+[Flash-only port and reference order](../config/glm53-kda-prefill-port.json).
+
+Release matrix compilation and focused host layout/lifetime/ABI3/3 pass, as do
+native ASan/UBSan/LSan3/3 with leak detection and no suppressions. The host
+layout fixture executes477 checks without weights or a numerical forward.
+No new GPU/model run occurred. Full numerical/state parity, the layer-wise
+C17 prefill graph, DSA/mHC batched operations, Flash-clamped expert epilogues,
+original-model quality and performance are still required. These ports are
+progress toward that implementation, not its acceptance.
+[Host commands and scope](../config/glm53-mmq-host-qualification.json).
 
 ## Owner-required reference order and exclusive target
 

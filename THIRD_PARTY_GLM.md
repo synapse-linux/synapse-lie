@@ -4,8 +4,9 @@
 New reference selection follows LIE/Qwen → Gufo (including the DeepSeek antirez
 port) → kyuz0/ds4 `main-gfx1151`, exclusively for GLM5.3-Flash. The records below
 preserve actual historical code origins; they do not redefine that priority.
-The kyuz0 revision4738e702 is currently read-only reference evidence, with no
-new code import. See `config/glm53-reference-policy.json` for pinned hashes and
+The initial kyuz0 revision4738e702 audit remains read-only evidence. Three
+Flash-specific KDA prefill numerical kernels are now separately selected below.
+See `config/glm53-reference-policy.json` for pinned hashes and
 Flash variant/call-site checks. Ordinary/full GLM is outside the target scope.
 
 The explicit, not-yet-qualified Qwen projection candidate retains selected
@@ -21,6 +22,17 @@ verifies that bounded 204637-byte numerical subset. No upstream executor, loader
 context implementation, scratch pool, model type or graph scheduler is linked.
 LIE owns buffers, stream, completion and the private C launch boundary.
 
+The separate matrix subset now preserves the same qualified Qwen tier's WMMA/
+MMQ device templates, tiled activation quantizer and stable three-pass routed
+map kernels. Exact extracts/dependencies, six selected files/224749 bytes,
+MIT notices and hashes are in config/glm53-qwen-mmq-port.json; materialize or
+verify them with tools/prepare-glm53-qwen-mmq.py. The vector dependency closure
+is reused without changes. Global scratch growth, upstream host launch policy,
+context/pool and executor are excluded. qwen_mmq_layout.c owns the bounded
+workspace in C17; qwen_mmq.hip.cpp owns only the private numerical launch.
+Compilation and host layout tests are not GPU/quality/performance acceptance.
+The existing GLM session has not yet switched to this tiled prefill path.
+
 These original IQ2_XXS/Q2_K/Q8_0 kernels retain their Q8_1 activation preparation;
 unchanged weight bytes do not imply identical arithmetic to GLM's scalar F32
 baseline. The default session does not dispatch this candidate. Original-model
@@ -34,6 +46,18 @@ unchanged in the materialized subset.
 commit `b1b4ea03645434423e5cb4f39818fdc075e49825`. The extraction receipt
 is `config/glm53-kda-port.json`. The new C boundary and GPU resource wrapper
 are LIE-owned; no upstream model executor, CPU forward, loader or service is imported.
+
+kda_prefill_kernel.hip.inc preserves three numerical kernels from
+[kyuz0/ds4 main-gfx1151](https://github.com/kyuz0/ds4/blob/4738e702dbb1eeba2a3296b9bbd153e586a76f70/ds4_rocm_glm.cuh),
+pin4738e702, lines802–963. config/glm53-kda-prefill-port.json records exact
+source/extraction hashes and the Flash graph's call site. LIE/Qwen's GDN does
+not implement KDA, and the retained Gufo source has no KDA; this is the recorded
+third-level Flash gap. Only preparation, causal recurrence and output kernels
+are copied, using the existing helper definitions and caller-owned F32 buffers.
+No ds4 tensor, mapping/allocator wrapper, host launcher or model graph is copied.
+The existing decode kernel is unchanged. Prefill/decode full-state parity and
+original-model qualification remain unproven; arithmetic from a different
+execution form is not automatically byte-identical. The MIT notice below applies.
 
 The original-format GPU projections and DSA/mHC equations follow this same
 pinned upstream. `iq2_grid.inc` is the selected256-entry IQ2_XXS codebook from

@@ -1,5 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Actual batched numerical paths prepared without GPU use —2026-10-08. The
+owner holds further GLM GPU trials until implementation alignment. Six exact
+selected Qwen files/224749 bytes now supply WMMA/MMQ device templates, tiled
+activation quantization and stable three-pass routed maps. C17 owns bounded
+workspace sizing and the private GPU wrapper checks ownership/extents/aliases;
+no upstream executor, allocator/global scratch or weight conversion is copied.
+Original IQ2/Q2/Q4/Q8 formats are the only instantiated matrix paths.
+Flash KDA's preceding-level gap is separately filled by three exact kyuz0
+pin4738e702 prefill kernels, with a single shared F32 causal frontier.
+
+Release selected matrix compilation and full numerical-shim/CLI linkage pass;
+focused host layout/lifetime/ABI3/3 and native ASan/UBSan/LSan3/3 pass with leak
+detection/no suppressions. The layout fixture makes477 checks; no weights or
+numerical forward run. Raw command exits/logs remain under
+evidence/glm53-mmq-host-r1 through r6.
+Default-OFF compilation/host3/3 and numerical linkage inspection also pass,
+recorded separately in r5/r6; no upstream context/pool/global allocator symbols
+remain in the selected matrix library. This is linkage evidence, not GPU use.
+The C17 session still uses the existing vector/token loop. This prepares
+numerical primitives, not a batched model or
+performance result. Next is layer-wise prefill integration, Flash-clamped
+batched experts, DSA/mHC batching and correct state/frontier/cancellation.
+GPU numerical/state/model/quality/performance gates remain open.
+[Qwen matrix source](../config/glm53-qwen-mmq-port.json),
+[Flash-only KDA source](../config/glm53-kda-prefill-port.json),
+[Host qualification and limits](../config/glm53-mmq-host-qualification.json),
+[implementation gaps](GLM53-Q2-REUSE.md).
+
 Last-known-token head measures on .157 —2026-10-08. Frozen checkpoint25478550
 completes the unchanged existing native PP2048/TG128 benchmark: PP8.885479445
 and TG3.775221353 tokens/s versus saved Qwen-path8.471241574/3.766202211,

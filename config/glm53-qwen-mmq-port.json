@@ -1,0 +1,71 @@
+{
+  "schema": "synapse-lie.glm53-qwen-mmq-port.v1",
+  "owner_required_reference_level": 1,
+  "upstream": "https://github.com/gufo-org/gufo",
+  "revision": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "llama_cpp_revision": "5c0e9468378eba6bf3cc1989ff5d62fbbe4d9e3a",
+  "owned_lie_source": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/antirez-compat-audit/.deps/gufo-q2-curve-q2",
+  "qualification_manifest": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/antirez-compat-audit/config/q2-curve-source.json",
+  "qualification_manifest_sha256": "53a35366f2ee3699c7fd9adf371e55c5b71c883c3abdbbb7df104cbd28453540",
+  "prepared_vector_dependency_receipt": "config/glm53-qwen-quant-port.json",
+  "scope": "Exact Qwen WMMA/MMQ numerical templates, tiled activation quantizer and three-pass stable expert maps only; excludes upstream allocator, global scratch, context, executor and host launch policy",
+  "destination": ".deps/glm53-qwen-mmq-kernels-v1",
+  "files": {
+    "mmq_kernel.inc": "b5f3a1ce3479304e07fe26ed02cc2cc14fa658b02930b404c9f9b4b6ce7c5f40",
+    "quantize_mmq.inc": "69e9fe05ffd67f029c0c7b0091339d0537c58ff833e81d7f20a223f5abec1280",
+    "ids_map.inc": "d6b0714b3da24f7c967b21f547983b1d802ef30337551c7e1559d9205d0ac08b",
+    "mma.hpp": "6cdab2ffa0687f5ac7f3609c06bf666623bf6a10ddae6dac4c15ef612d3bfbea",
+    "VENDOR.md": "8368cf5423c4b2bd42f5417aa3df91498a4c969e5506ebcba3bf2f70862dad4d",
+    "LICENSE": "dc53ee4f56ce33a1587e64df04b0d9ace8abd3e875e2b00f6f9f292405bf1001"
+  },
+  "origins": {
+    "mmq_kernel.inc": {
+      "source": "src/models/qwen38_flash_next/kernels/rocm/mmq/mmq.hpp",
+      "source_sha256": "71dbb504c71310dfb2b155bb95ca1dab47a6afdb0a6bc507411247618d673d97",
+      "first_line": 1,
+      "last_line": 3940,
+      "exact_bytes": true
+    },
+    "quantize_mmq.inc": {
+      "source": "src/models/qwen38_flash_next/kernels/rocm/mmq/quantize.hip.cpp",
+      "source_sha256": "984332a72a689511810aff9a272ea1afa873f39c50f4ed105ddf84838ba67cbb",
+      "first_line": 52,
+      "last_line": 148,
+      "exact_bytes": true
+    },
+    "ids_map.inc": {
+      "source": "src/models/qwen38_flash_next/kernels/rocm/mmq/mmid.hip.cpp",
+      "source_sha256": "c1b8f825da82c8e07bb2628155875014f64fbc986f8b4b7b65f01443c1f06dfd",
+      "first_line": 22,
+      "last_line": 132,
+      "exact_bytes": true
+    },
+    "mma.hpp": {
+      "source": "src/models/qwen38_flash_next/kernels/rocm/mmq/mma.hpp",
+      "source_sha256": "6cdab2ffa0687f5ac7f3609c06bf666623bf6a10ddae6dac4c15ef612d3bfbea",
+      "exact_bytes": true
+    },
+    "VENDOR.md": {
+      "source": "src/models/qwen38_flash_next/kernels/rocm/mmq/VENDOR.md",
+      "source_sha256": "8368cf5423c4b2bd42f5417aa3df91498a4c969e5506ebcba3bf2f70862dad4d",
+      "exact_bytes": true
+    },
+    "LICENSE": {
+      "source": "LICENSE",
+      "source_sha256": "dc53ee4f56ce33a1587e64df04b0d9ace8abd3e875e2b00f6f9f292405bf1001",
+      "exact_bytes": true
+    }
+  },
+  "total_bytes": 224749,
+  "instantiated_original_weight_types": [
+    "IQ2_XXS",
+    "Q2_K",
+    "Q4_K",
+    "Q8_0"
+  ],
+  "gpu_qualified": false,
+  "model_qualified": false,
+  "performance_qualified": false,
+  "cpu_model_forward": false,
+  "source_snapshot_kind": "Qualified owned LIE-Q2 numerical snapshot including retained first-party changes, not pristine upstream Gufo"
+}
