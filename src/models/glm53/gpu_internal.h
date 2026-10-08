@@ -6,6 +6,7 @@
 #include "qwen_routed_internal.h"
 #include "qwen_dense_internal.h"
 #include "mha_internal.h"
+#include "latent_prefill_internal.h"
 #include "batch_internal.h"
 #ifdef __cplusplus
 extern "C" {
@@ -286,6 +287,18 @@ lie_status lie_glm53_gpu_combine_batch(lie_glm53_gpu *,lie_glm53_gpu_buffer *,
     const lie_glm53_gpu_buffer *experts,const lie_glm53_gpu_buffer *weights,
     const lie_glm53_gpu_buffer *shared,uint32_t tokens,lie_error *);
 lie_status lie_glm53_gpu_dsa_batch(lie_glm53_gpu *,
+    lie_glm53_gpu_buffer *const batch[GB_BUFFERS],
+    lie_glm53_gpu_buffer *latent,lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,
+    const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,
+    const lie_glm53_gpu_buffer *ape,uint32_t position,uint32_t tokens,
+    uint32_t capacity,lie_error *);
+/* Sparse prefill only. The standalone entry consumes selected IDs without
+ * mutating the cache; the graph composition also retains original pooling. */
+lie_status lie_glm53_gpu_latent_prefill(lie_glm53_gpu *,lie_glm53_gpu_buffer *out,
+    const lie_glm53_gpu_buffer *query,const lie_glm53_gpu_buffer *latent,
+    const lie_glm53_gpu_buffer *selected,lie_glm53_gpu_buffer *workspace,
+    uint32_t position,uint32_t tokens,uint32_t capacity,lie_error *);
+lie_status lie_glm53_gpu_dsa_sparse_batch(lie_glm53_gpu *,
     lie_glm53_gpu_buffer *const batch[GB_BUFFERS],
     lie_glm53_gpu_buffer *latent,lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,
     const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,

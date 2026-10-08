@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The sparse Flash PREFILL path adds a first-party HIP composition around the
+already-selected Qwen WMMA fragment and load helpers. Its QK/statistics and
+separate PV structure follows the owner-requested Kyojin two-pass review, with
+LIE token-major latent512, original causal selection and F32 output. It does
+not claim that an unchanged Qwen attention body implements this geometry.
+No Kyojin runtime, allocator or model code is imported. Original selected
+helpers/licenses stay exact; the new source manifest records the algorithm
+reference, precision changes, dimensions and C17 scratch ownership.
+[Manifest](config/glm53-latent-prefill-port.json),
+[operator qualification and limits](docs/GLM53-SPARSE-PREFILL.md).
+
 The Flash dense MHA port selects Qwen's original causal attention, half-weight
 GEMM, fragment/load/Q8 helpers and MIT license from the same owned LIE-Q2
 snapshot c814538c, based on independent Gufo f783fedb. The selected attention

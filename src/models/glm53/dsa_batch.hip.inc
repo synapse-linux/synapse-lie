@@ -5,6 +5,33 @@
  * visibility to position+t+1, even though the suffix has already been stored. */
 #include "dsa_attention_batch.hip.inc"
 #include "index_scores_prefill.hip.inc"
+extern "C" lie_status lie_glm53_gpu_latent_prefill(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *query,
+    const lie_glm53_gpu_buffer *latent,const lie_glm53_gpu_buffer *selected,
+    lie_glm53_gpu_buffer *workspace,uint32_t position,uint32_t tokens,
+    uint32_t capacity,lie_error *e) {
+    lie_status s=owned(g,e);if(s!=LIE_OK)return s;
+    lie_glm53_latent_prefill_plan p;
+    s=lie_glm53_latent_prefill_plan_make(position,tokens,capacity,&p,e);if(s!=LIE_OK)return s;
+    const lie_glm53_gpu_buffer *all[]={out,query,latent,selected,workspace};
+    const size_t bytes[]={p.query_bytes,p.query_bytes,p.latent_bytes,p.selected_bytes,p.workspace_bytes};
+    const uintptr_t masks[]={15,3,15,3,3};
+    for(unsigned i=0;i<5;++i) {
+        if(!has(g,all[i],bytes[i],i==0 || i==4) || overlaps(all[i],g->routes_buffer) ||
+           (reinterpret_cast<uintptr_t>(all[i]->data)&masks[i]))
+            return fail(e,LIE_INVALID,"Invalid Flash sparse prefill buffer");
+        for(unsigned j=0;j<i;++j)if(overlaps(all[i],all[j]))
+            return fail(e,LIE_INVALID,"Aliased Flash sparse prefill buffers");
+    }
+#if LIE_GLM53_QWEN_MMQ
+    s=checked(g,static_cast<hipError_t>(lie_glm53_qwen_latent_prefill_launch(g->stream,&p,
+        query->data,latent->data,reinterpret_cast<const int32_t *>(selected->data),
+        workspace->data,out->data)),e);
+    return s==LIE_OK?complete(g,e):s;
+#else
+    return fail(e,LIE_UNSUPPORTED,"Flash sparse prefill candidate is not compiled");
+#endif
+}
 __global__ static void batch_pool(__half *pool,const float *tail,const float *raw,
     const float *gate,const float *norm,const float *bias,const uint16_t *ape,
     unsigned position) {
@@ -54,13 +81,14 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,
     const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,
     const lie_glm53_gpu_buffer *ape,const lie_glm53_gpu_buffer *wk,
-    const lie_glm53_gpu_buffer *wv,bool mha,uint32_t position,uint32_t tokens,
+    const lie_glm53_gpu_buffer *wv,bool mha,bool sparse,uint32_t position,uint32_t tokens,
     uint32_t capacity,lie_error *e) {
     lie_status s=owned(g,e);if(s!=LIE_OK)return s;
     if(!b || !batch_count(tokens) || !capacity || capacity>1048576 ||
        position>=capacity || tokens>capacity-position)
         return fail(e,LIE_INVALID,"Invalid Flash batched DSA frontier");
     lie_glm53_mha_plan p{};
+    lie_glm53_latent_prefill_plan sp{};
     if(mha) {
 #if !LIE_GLM53_QWEN_MMQ
         return fail(e,LIE_UNSUPPORTED,"Flash dense attention candidate is not compiled");
@@ -68,23 +96,31 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
         s=lie_glm53_mha_plan_make(position,tokens,&p,e);if(s!=LIE_OK)return s;
 #endif
     }
+    if(sparse) {
+#if !LIE_GLM53_QWEN_MMQ
+        return fail(e,LIE_UNSUPPORTED,"Flash sparse prefill candidate is not compiled");
+#else
+        s=lie_glm53_latent_prefill_plan_make(position,tokens,capacity,&sp,e);if(s!=LIE_OK)return s;
+#endif
+    }
     const size_t rows=capacity/4?capacity/4:1;
     const lie_glm53_gpu_buffer *all[]={latent,pool,tail,b[GB_SCORES],b[GB_SELECTED],b[GB_ATTENDED],
         b[GB_KV_NORM],b[GB_INDEX_RAW],b[GB_INDEX_GATE],b[GB_INDEX_Q],
         b[GB_INDEX_WEIGHTS],b[GB_Q_LOW],norm,bias,ape,
-        b[GB_DSA_Q],b[GB_HEADS],b[GB_EXPERT],wk,wv};
+        b[sparse?GB_EXPERT:GB_DSA_Q],b[GB_HEADS],b[GB_EXPERT],wk,wv};
     const size_t bytes[]={capacity*1024ull,rows*256,4096,rows*tokens*4,
         tokens*2051ull*4,mha?p.cache_bytes:tokens*131072ull,tokens*2048ull,tokens*512ull,
         tokens*512ull,tokens*16384ull,tokens*128ull,mha?p.cache_bytes:tokens*131072ull,
-        512,512,1024,p.query_bytes,p.query_bytes,p.workspace_bytes,p.weight_bytes,p.weight_bytes};
-    const uintptr_t alignment_mask[]={mha?15u:1u,1,3,3,3,mha?15u:3u,3,3,3,3,3,
-        mha?15u:3u,3,3,1,15,15,15,1,1};
+        512,512,1024,sparse?sp.workspace_bytes:p.query_bytes,
+        p.query_bytes,p.workspace_bytes,p.weight_bytes,p.weight_bytes};
+    const uintptr_t alignment_mask[]={mha || sparse?15u:1u,1,3,3,3,mha || sparse?15u:3u,3,3,3,3,3,
+        mha?15u:3u,3,3,1,sparse?3u:15u,15,15,1,1};
     /* Check the entire group before the first cache/state mutation. */
-    for(unsigned i=0;i<(mha?20u:15u);++i) {
-        bool writable=i<6 || (mha && (i==11 || i==16 || i==17));
+    for(unsigned i=0;i<(mha?20u:sparse?16u:15u);++i) {
+        bool writable=i<6 || (mha && (i==11 || i==16 || i==17)) || (sparse && i==15);
         if(!has(g,all[i],bytes[i],writable) ||
            (reinterpret_cast<uintptr_t>(all[i]->data)&alignment_mask[i]) ||
-           (mha && overlaps(all[i],g->routes_buffer)))
+           ((mha || sparse) && overlaps(all[i],g->routes_buffer)))
             return fail(e,LIE_INVALID,"Invalid or unaligned Flash batched DSA buffer");
         for(unsigned j=0;j<i;++j)if(overlaps(all[i],all[j]))
             return fail(e,LIE_INVALID,"Aliased Flash batched DSA buffers");
@@ -120,6 +156,8 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
     s=lie_glm53_gpu_index_select_batch(g,b[GB_SELECTED],b[GB_SCORES],
         position,capacity,tokens,e);
     if(s!=LIE_OK)return s;
+    if(sparse)return lie_glm53_gpu_latent_prefill(g,b[GB_ATTENDED],b[GB_Q_LOW],
+        latent,b[GB_SELECTED],b[GB_EXPERT],position,tokens,capacity,e);
     hipLaunchKernelGGL(latent_attention_pairs,dim3(32,tokens),dim3(256),0,g->stream,
         b[GB_ATTENDED]->data,b[GB_Q_LOW]->data,reinterpret_cast<const __half *>(latent->data),
         reinterpret_cast<const int32_t *>(b[GB_SELECTED]->data),position);
@@ -131,7 +169,16 @@ extern "C" lie_status lie_glm53_gpu_dsa_batch(lie_glm53_gpu *g,
     const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,
     const lie_glm53_gpu_buffer *ape,uint32_t position,uint32_t tokens,
     uint32_t capacity,lie_error *e) {
-    return dsa_batch(g,b,latent,pool,tail,norm,bias,ape,nullptr,nullptr,false,
+    return dsa_batch(g,b,latent,pool,tail,norm,bias,ape,nullptr,nullptr,false,false,
+        position,tokens,capacity,e);
+}
+extern "C" lie_status lie_glm53_gpu_dsa_sparse_batch(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *const b[GB_BUFFERS],lie_glm53_gpu_buffer *latent,
+    lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,
+    const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,
+    const lie_glm53_gpu_buffer *ape,uint32_t position,uint32_t tokens,
+    uint32_t capacity,lie_error *e) {
+    return dsa_batch(g,b,latent,pool,tail,norm,bias,ape,nullptr,nullptr,false,true,
         position,tokens,capacity,e);
 }
 extern "C" lie_status lie_glm53_gpu_dsa_mha_batch(lie_glm53_gpu *g,
@@ -141,6 +188,6 @@ extern "C" lie_status lie_glm53_gpu_dsa_mha_batch(lie_glm53_gpu *g,
     const lie_glm53_gpu_buffer *ape,const lie_glm53_gpu_buffer *wk,
     const lie_glm53_gpu_buffer *wv,uint32_t position,uint32_t tokens,
     uint32_t capacity,lie_error *e) {
-    return dsa_batch(g,b,latent,pool,tail,norm,bias,ape,wk,wv,true,
+    return dsa_batch(g,b,latent,pool,tail,norm,bias,ape,wk,wv,true,false,
         position,tokens,capacity,e);
 }

@@ -1,5 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash sparse PREFILL connected to Qwen WMMA primitives —2026-10-08.
+The owner explicitly retains separate prefill/decode paths. New C17 policy
+admits only17..2048-token prefill windows whose visible prefix exceeds2048;
+short tails and DECODE stay on their existing entries. Two-pass QK/stats and
+PV share latents over32 heads, with34,635,776-byte bounded scratch reused from
+GB_EXPERT. No new persistent layout, buffer slot, public ABI or metric field.
+All4 new GPU cases pass at the2048 crossing,65 rows with split32+33,128K
+frontier and2048 rows at16K.600 FP64 outputs peak4.478e-6 with0 outside
+unchanged tolerance; every coupled output compares against original pairs,
+max5.679e-6/0 outside. Cache/pool/tail/selected IDs match exactly.
+Complete synthetic DSA timing0.950936→0.412190s (-56.654% time); no model
+throughput or quality claim. Release/native ASan/UBSan/LSan4/4 pass.
+The new-target-before-configure build exit2 is preserved; subsequent actual
+HIP build0. Existing bench rebuild0; a separate original-generator physical
+16384 input is prepared in eight exact2048 chunks, no ID padding;17 CPU
+tokenizer calls0 and model6stats unchanged. Original-model16K remains unrun.
+Functional plan1637fc48/binary363a5a05 verifies147 sources; child/runner0,
+CPU78.625C. Release19:10:23.060309/SHA381e3a6c, strong19:11:10.453261 and all4
+notices verify retired groups, KFDempty and original52/110474256 free.
+No active own GPU/lease/job/waiter; .155 assignment persists, .157 untouched.
+[Actual source and evidence](GLM53-SPARSE-PREFILL.md).
+
 Flash dense attention connected to owned Qwen WMMA — 2026-10-08.
 C17 admits 17..2048-token prefill windows with a visible prefix at most 2048,
 validates original Q8 K_B/V_B roles and reuses retired storage in the existing

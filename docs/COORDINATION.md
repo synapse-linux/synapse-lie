@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM .155 sparse PREFILL functional window closed —2026-10-08 UTC.
+Plan1637fc48/binary363a5a05 binds147 sources and four new synthetic GPU cases.
+Child/runner0, CPU78.625C; release19:10:23.060309 SHA381e3a6c,
+collectioncbef22a0 and independent strong19:11:10.453261 verify all artifacts,
+retired processes/groups, KFDempty and original52/110474256 free.
+All4 start/final notices succeed without ACK. Owner assignment persists with
+no live GPU handle, job, lease or waiter. No original model or other-host use
+in this scope; component wall timings are diagnostic, not canonical performance.
+Separate16K model input preparation is CPU-only, with original model6stats
+unchanged; no model window is admitted by this record.
+GLM additionally declares NON USE .157 for root halo-develop-q2-build-20261008-r1,
+manifest2e08ae7116e33a4a20cec19ddf0e7d421756d338c2651837d048430c868147cb,
+through stage/build/collection/hash/strong closure, all groups, original FD
+release and4 notices; no future GPU grant follows.
+[Actual scope and remaining work](GLM53-SPARSE-PREFILL.md).
+
 GLM .155 dense-MHA windows closed — 2026-10-08 UTC.
 The persistent owner assignment authorizes new-only functional scopes without
 peer ACK. Functional plan57c29d13/binary8445bed9 verifies142 sources; four

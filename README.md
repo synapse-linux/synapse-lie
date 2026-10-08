@@ -1,5 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM sparse PREFILL now uses a bounded two-pass WMMA path while DECODE keeps
+its existing kernels. Four new GPU cases pass, including a128K operator
+frontier and split continuation. At T2048/position16K, the complete synthetic
+DSA stage falls0.951→0.412 seconds with identical cache/pool/selection and no
+output threshold exceedance. This is component evidence; the original-model
+16K point is prepared but unrun, and quality/.157 acceptance remain open.
+[Phase policy, measured scope and next model point](docs/GLM53-SPARSE-PREFILL.md).
+
 The first attention change following the Kyojin review now reuses owned
 Qwen causal WMMA in GLM's initial dense window. On the unchanged instrumented
 .155 2048→128 benchmark, prefill improves 169.898→255.774 tokens/s (+50.546%).

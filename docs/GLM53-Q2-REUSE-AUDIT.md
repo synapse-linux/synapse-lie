@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Latest sparse audit: prefill beyond2048 now connects a two-pass latent WMMA
+composition using selected Qwen helpers and unchanged GLM selection/state.
+Four actual GPU cases pass, including128K operator frontier, full2048 geometry,
+split continuation and a coupled state comparison. Complete DSA component
+0.950936→0.412190s is diagnostic; original-model16K is prepared but unrun.
+DECODE/short-tail entries remain separate. Independent quality/state,
+long-context model fit and .157 performance gates remain open.
+[Current phase policy and exact evidence](GLM53-SPARSE-PREFILL.md).
+
 Latest attention audit: Qwen causal WMMA now handles the eligible dense
 prefill window, with original Q8 K/V expanded through the selected half-weight
 GEMM. Actual trace counts replace 22 head-MMQs and11 latent attention calls

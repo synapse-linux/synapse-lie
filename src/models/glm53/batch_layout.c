@@ -3,6 +3,7 @@
 #include "qwen_routed_internal.h"
 #include "qwen_dense_internal.h"
 #include "mha_internal.h"
+#include "latent_prefill_internal.h"
 #include <stdio.h>
 #include <string.h>
 lie_status lie_glm53_batch_plan_make(uint32_t context,uint32_t tokens,
@@ -81,6 +82,12 @@ lie_status lie_glm53_batch_plan_make(uint32_t context,uint32_t tokens,
         if(mha.cache_bytes>p.bytes[GB_Q_LOW])p.bytes[GB_Q_LOW]=mha.cache_bytes;
         if(mha.cache_bytes>p.bytes[GB_ATTENDED])p.bytes[GB_ATTENDED]=mha.cache_bytes;
         if(mha.workspace_bytes>p.bytes[GB_EXPERT])p.bytes[GB_EXPERT]=mha.workspace_bytes;
+        if(context>2048) {
+            lie_glm53_latent_prefill_plan sparse;
+            status=lie_glm53_latent_prefill_plan_make(context-tokens,tokens,context,&sparse,e);
+            if(status!=LIE_OK)return status;
+            if(sparse.workspace_bytes>p.bytes[GB_EXPERT])p.bytes[GB_EXPERT]=sparse.workspace_bytes;
+        }
     }
     for(unsigned i=0;i<GB_BUFFERS;++i) {
         if(!p.bytes[i] || p.bytes[i]>UINT64_C(2147483648) ||

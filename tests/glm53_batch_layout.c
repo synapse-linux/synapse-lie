@@ -4,6 +4,7 @@
 #include "../src/models/glm53/qwen_routed_internal.h"
 #include "../src/models/glm53/qwen_dense_internal.h"
 #include "../src/models/glm53/mha_internal.h"
+#include "../src/models/glm53/latent_prefill_internal.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -26,6 +27,15 @@ int main(void) {
             CHECK(mha.workspace_bytes<=p.bytes[GB_EXPERT]);
             CHECK(mha.projection_offset==16777216u && mha.weight_bytes==8912896u);
             CHECK(mha.workspace_bytes==16777216u+(size_t)prefix*65536);
+            if(contexts[c]>2048) {
+                lie_glm53_latent_prefill_plan sparse;
+                CHECK(lie_glm53_latent_prefill_plan_make(contexts[c]-tokens[t],
+                    tokens[t],contexts[c],&sparse,&e)==LIE_OK);
+                CHECK(sparse.workspace_bytes<=p.bytes[GB_EXPERT]);
+                CHECK(sparse.slice_tokens<=64 && sparse.score_stride==2112);
+                CHECK(sparse.workspace_bytes<=34635776u);
+                CHECK(sparse.stats_offset==(size_t)sparse.slice_tokens*64*2112*4);
+            }
         }
         lie_glm53_routed_plan routed;
         CHECK(lie_glm53_routed_plan_make(tokens[t],4096,2048,288,8,&routed,&e)==LIE_OK);
@@ -76,6 +86,22 @@ int main(void) {
     CHECK(lie_glm53_mha_plan_make(0,UINT32_MAX,&invalid,&e)==LIE_INVALID);
     CHECK(!memcmp(&invalid,&saved,sizeof(invalid)));
     CHECK(lie_glm53_mha_plan_make(0,2048,NULL,&e)==LIE_INVALID);
+    lie_glm53_latent_prefill_plan sparse,sparse_saved;
+    CHECK(lie_glm53_latent_prefill_eligible(2032,17));
+    CHECK(!lie_glm53_latent_prefill_eligible(2031,17));
+    CHECK(!lie_glm53_latent_prefill_eligible(4096,1));
+    CHECK(!lie_glm53_latent_prefill_eligible(4096,16));
+    CHECK(!lie_glm53_latent_prefill_eligible(UINT32_MAX,17));
+    CHECK(lie_glm53_latent_prefill_plan_make(1046528,2048,1048576,&sparse,&e)==LIE_OK);
+    CHECK(sparse.query_bytes==268435456u && sparse.latent_bytes==1073741824u);
+    CHECK(sparse.workspace_bytes==34635776u && sparse.slice_tokens==64);
+    sparse_saved=sparse;
+    CHECK(lie_glm53_latent_prefill_plan_make(2048,17,2064,&sparse,&e)==LIE_INVALID);
+    CHECK(lie_glm53_latent_prefill_plan_make(2048,1,4096,&sparse,&e)==LIE_INVALID);
+    CHECK(lie_glm53_latent_prefill_plan_make(2048,17,1048577,&sparse,&e)==LIE_INVALID);
+    CHECK(lie_glm53_latent_prefill_plan_make(UINT32_MAX,17,4096,&sparse,&e)==LIE_INVALID);
+    CHECK(lie_glm53_latent_prefill_plan_make(2048,17,4096,NULL,&e)==LIE_INVALID);
+    CHECK(!memcmp(&sparse,&sparse_saved,sizeof(sparse)));
     printf("CPU Flash batch resource fixture: %u checks pass; no GPU or numerical forward; "
         "planned workspace2048/131072=%zu bytes\n",checks,p.total_bytes);
     return 0;

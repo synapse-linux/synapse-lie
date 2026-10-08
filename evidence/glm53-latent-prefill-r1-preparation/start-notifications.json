@@ -1,0 +1,59 @@
+{
+  "threads": [
+    "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+    "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
+    "01a0fb43-105f-7bc3-98b8-84d12528db0d",
+    "01a0fb73-1367-7313-b771-6e721a4155bc"
+  ],
+  "prompt": "Notifica owner-reserved .155: nuova finestra glm53-latent-prefill-functional-155-r1, piano1637fc48/binary363a5a05,147 fonti congelate da c6ae1364.4 casi sintetici sparse WMMA: soglia2048,split32+33,frontiera128K,T2048 a16K; un confronto nuovo componente DSA completo contro coppie originali, tempi solo diagnostici. Nessun modello/bench/altrohost. Host Release+sanitizer4/4, GPU/KFDlibera,CPU47.125C,112.8GB,boot/FS/originale52:110474256 verificati. Guard300s/98C; protocollo automatico senza ACK; seguiranno raccolta, strong closure e rilascio.",
+  "results": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0f71e-b42a-7f80-b04b-780e3c4bd45c\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0fb43-105f-7bc3-98b8-84d12528db0d\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0fb73-1367-7313-b771-6e721a4155bc\"}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  ]
+}

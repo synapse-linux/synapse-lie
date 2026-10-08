@@ -151,7 +151,13 @@ static lie_status batch_dsa(lie_glm53_session *s,unsigned layer,
             s->weights[layer][roles[1]],position,n,s->context,e));
     } else {
         BD(batch_heads(s,layer,LIE_GLM53_ATTN_K_B,b[GB_Q_LOW],b[GB_DSA_Q],n,e));
-        BD(lie_glm53_gpu_dsa_batch(s->gpu,b,s->latent[layer],s->pool[layer],s->tail[layer],
+        lie_status (*attention)(lie_glm53_gpu *,lie_glm53_gpu_buffer *const *,
+            lie_glm53_gpu_buffer *,lie_glm53_gpu_buffer *,lie_glm53_gpu_buffer *,
+            const lie_glm53_gpu_buffer *,const lie_glm53_gpu_buffer *,
+            const lie_glm53_gpu_buffer *,uint32_t,uint32_t,uint32_t,lie_error *)=
+            lie_glm53_latent_prefill_eligible(position,n)?
+                lie_glm53_gpu_dsa_sparse_batch:lie_glm53_gpu_dsa_batch;
+        BD(attention(s->gpu,b,s->latent[layer],s->pool[layer],s->tail[layer],
             s->weights[layer][LIE_GLM53_INDEXER_K_NORM],s->weights[layer][LIE_GLM53_INDEXER_K_NORM_BIAS],
             s->weights[layer][LIE_GLM53_INDEXER_POOL_APE],position,n,s->context,e));
         BD(batch_heads(s,layer,LIE_GLM53_ATTN_V_B,b[GB_HEADS],b[GB_ATTENDED],n,e));

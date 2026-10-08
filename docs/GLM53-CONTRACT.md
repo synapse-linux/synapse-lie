@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM5.3 C17 model admission and state contract
 
+The opt-in PREFILL graph now separately selects latent WMMA when tokens are
+17..2048 and the complete visible prefix exceeds2048. C17 bounds the64-query
+score/statistics slice to34,635,776 bytes in retired GB_EXPERT. Existing44-buffer
+extents cover it; persistent state, public ABI and metrics remain unchanged.
+The compound16-view validation precedes every state write; the direct five-view
+entry validates ownership/extents/alignment/aliases/map overlap. Both consume
+original causal2051-slot IDs and token-major F16 latent512, preserving original
+pool/tail state. Short PREFILL and single-token DECODE retain their entries.
+Four focused native/sanitizer tests and four new GPU cases pass, including
+split output, coupled state/selection and injected sparse-chunk failure.
+Changed half-query/probability arithmetic remains subject to original-model
+quality and cross-phase acceptance. [Exact contract and scope](GLM53-SPARSE-PREFILL.md).
+
 The opt-in PREFILL graph now dispatches dense MHA only for 17..2048 tokens
 whose complete visible prefix is at most 2048. C17 validates original Q8
 K_B/V_B ranks and dimensions. The private wrapper validates all 20 buffers
