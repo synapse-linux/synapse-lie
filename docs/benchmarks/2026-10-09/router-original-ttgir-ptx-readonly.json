@@ -1,0 +1,55 @@
+{
+  "schema": "synapse-lie.router-original-ttgir-ptx-readonly.v1",
+  "date": "2026-10-09",
+  "source_checkpoint": "338f6a69",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "original_moe_sha256_local_and_cache_source": "32c16689dad01b7e10ba8b6a80bec24ad856406c3ee2c13da9f3600f89319e7e",
+  "native_moe_sha256": "9335fcfe5387d71502256c548868cb5131a01bd9e7f6242f45342a3908dd123b",
+  "host": "192.168.5.158",
+  "cache_root": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton",
+  "operation": "Read existing original TTIR, TTGIR, PTX and compiler metadata only; no build, GPU execution, model read or benchmark",
+  "command_status": {
+    "artifact_reads_and_hashes": "exit 0",
+    "final_mma_form_first_attempt": {"exit_code": 255, "reason": "SSH connection timeout"},
+    "final_mma_form_retry": {"exit_code": 0, "result": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32"}
+  },
+  "specializations": [
+    {
+      "cache_key": "AIF4DUXSH3NTR2JPPHW3X75J3V7LILB6XKAVGGNCHWOH3LUZVWJQ",
+      "bm": 16, "bn": 32, "bk": 256, "mma_warps_mn": [1, 4],
+      "shared_bytes": 73728, "ptx_wait_group": 4,
+      "ttgir_sha256": "de6a0449e007b6ebd9654a5f2072170eb7b44070a0ffba42ae1d57855fa97dde",
+      "ptx_sha256": "daf0ddfeb030ed45ab3d68e669bc9afc74bd42fa3e60098c15a9b07737f7e996"
+    },
+    {
+      "cache_key": "XGTMUQMRZKW52HPGRJ374CH7I6O7OOABYMABCNHAIR2P3EA2RKPA",
+      "bm": 32, "bn": 64, "bk": 64, "mma_warps_mn": [1, 4],
+      "shared_bytes": 24576, "ptx_wait_group": 2,
+      "ttgir_sha256": "02c87e4c67ad4d351e1c3d615a10a6a64d4c96d4593f0187be8a64f55ef108ee",
+      "ptx_sha256": "1f2a95809c71d91eedf8e25a21d7d2c951bd82a96779e8a7e971b6b210893d62"
+    },
+    {
+      "cache_key": "J3FAP2DDITI2KU5434ANA4I2WHRGABY3MUPXA2QWINIOHCMJX37A",
+      "bm": 64, "bn": 64, "bk": 64, "mma_warps_mn": [2, 2],
+      "shared_bytes": 32768, "ptx_wait_group": 2,
+      "ttgir_sha256": "377e3a3c83a45a74fa56a46be8641df09aee513a77247768e7fc0c5932473416",
+      "ptx_sha256": "43819447de50573219f6df5028351475ec06fe6a3ec5df70dfdd4b3153e09b57"
+    },
+    {
+      "cache_key": "NVRUQWZ4MBTSS4VQWGA7KX4UDGNQPXZWGUKX7QSFZQ56QKNNF64A",
+      "bm": 128, "bn": 64, "bk": 64, "mma_warps_mn": [2, 2],
+      "shared_bytes": 49152, "ptx_wait_group": 2,
+      "ttgir_sha256": "da2a6b35e864d7adf9e26a1b82a49e541808b5ca10100de9ca22619826df1b5e",
+      "ptx_sha256": "8d81e865d989fad38ccf9df96284639a42d933c7a2c60a7017f1ac37c99fff59"
+    }
+  ],
+  "common_generated_layout": {
+    "mma_version": "2.0",
+    "instruction_shape_mn": [16, 8],
+    "shared_swizzle": {"vec": 8, "per_phase": 1, "max_phase": 8, "order": [1, 0]},
+    "ptx_operand_load": "ldmatrix.sync.aligned.m8n8.x4.shared.b16",
+    "ptx_mma": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32"
+  },
+  "source_correspondence": "Current native kernels/cuda/moe.cu selects the same four BM/BN/BK and WM/WN combinations, vec8/perPhase1/maxPhase8 shared address transform, x4 matrix loads, MMA type, shared byte declarations and pending-group wait constants. Original TTIR confirms D=2560 and NE=513. This does not prove native generated register/address/barrier schedule or numerical equality.",
+  "not_qualified": ["current native compiled router", "exact shared addresses and register packing", "generated barrier schedule", "numerical equality", "throughput"]
+}

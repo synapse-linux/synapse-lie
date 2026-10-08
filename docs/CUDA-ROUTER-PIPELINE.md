@@ -51,12 +51,16 @@ global output bounds stay. No allocation, HOST worker, stream, event, device
 wait, ABI, HTTP or persisted State change is introduced. Actual shared model
 callers use the existing router dispatch and memory-parent setup loan.
 
-This mapping is inferred from pinned compiler source and PTX operand structure,
-not accepted against a newly captured original router specialization. In
-particular, actual original layout propagation, matrix instruction packing,
-post-expansion waits and the installed NVIDIA wheel may differ. Runtime numeric
-and performance acceptance remain open. The previous row-major/scalar mapping
-and its historical results are not relabeled as qualification of this source.
+This mapping was initially inferred from pinned compiler source and PTX operand
+structure. A subsequent [read-only original compiler-cache inspection](benchmarks/2026-10-09/router-original-ttgir-ptx-readonly.json)
+confirms the four BM/BN/BK shapes, MMAv2 warp grids, vec8/perPhase1/maxPhase8
+shared swizzle, x4 matrix-load instruction, pending-group waits and shared-byte
+declarations in cached SM121 original TTGIR/PTX. The cache's original `moe.py`
+hash matches the retained reference exactly. This replaces the uncertainty
+about **original generated** geometry for these specializations; current native
+compiled register/address/barrier schedule, numerical equality and performance
+remain unaccepted. The previous row-major/scalar mapping and historical results
+are not relabeled as qualification of this source.
 [Current derivation](../third_party/tensorfold-router-ldmatrix-source-audit.json),
 [source checkpoint](benchmarks/2026-10-08/router-ldmatrix-source/checkpoint.json).
 
@@ -76,9 +80,10 @@ The independently fetched official Triton compiler source at
   register load at its first use. Expansion may issue speculative copies;
   a final wait drains them, and a subsequent compiler pass optimizes waits.
 
-These rules explain the native source choices below. The actual original
-router TTGIR/PTX and NVIDIA wheel transforms have not been qualified for this
-increment; source inference is not evidence of identical generated code.
+These rules explain the native source choices below. The subsequent cached
+original TTGIR/PTX confirms the listed geometry and instruction families for
+the installed SM121 compiler; it does not establish native generated-code
+identity or whole-model acceptance.
 
 | Rows | BM/BN/BK | WM/WN | Requested stages | Shared buffers | Shared bytes | Native pending-group wait |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -129,12 +134,13 @@ this router launch; earlier model work can still be queued and must be drained.
 
 ## Remaining acceptance
 
-Actual original shared swizzle/vectorization, local-load/ldmatrix packing,
-post-expansion wait optimization, register allocation/spills and instruction
-schedule remain to be compared against generated artifacts. Native shared
-storage now uses the inferred swizzle and explicit matrix loads described above.
-Complete generated pipeline correspondence therefore remains open despite
-the source conversion; no installed or numerical identity follows from it.
+Original cached shared swizzle, MMAv2 warp mapping, x4 matrix-load type,
+wait-group constants and shared-byte declarations have now been read directly.
+Native shared storage uses the corresponding source swizzle and matrix loads.
+Exact original/native shared addresses, register packing, post-expansion wait
+optimization, register allocation/spills and instruction schedule remain to be
+compared with **current native generated** output. Complete pipeline, numerical
+and throughput acceptance remain open.
 
 One deferred grouped campaign must cover extended ABI and creator/module
 lifetimes, opt-in failure, small/tail shapes and guard behavior, CUDA race/memory

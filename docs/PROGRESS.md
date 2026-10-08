@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original router compiler evidence — 2026-10-09
+
+Existing SM121 TensorFold TTIR/TTGIR/PTX on `.158` verifies all four selected
+router tile shapes, original MMAv2 warp grids, vec8/perPhase1/maxPhase8 shared
+swizzle, x4 matrix-load instruction, pending-group waits and shared-byte
+declarations. The cached `moe.py` hash matches the pinned reference. Native
+`moe.cu` already selects these shapes/layouts in source; its **current compiled**
+address/register/barrier schedule and numerical correspondence remain open.
+No build, GPU execution, model read or benchmark occurred.
+[Receipt](benchmarks/2026-10-09/router-original-ttgir-ptx-readonly.json).
+
 ## Original RoPE compiler evidence — 2026-10-09
 
 Read-only inspection of existing SM121 TensorFold PTX on the dedicated `.158`

@@ -598,8 +598,11 @@ the actual-client checklist above; they do not replace its acceptance gates.
   or WM2/WN2, three/two shared buffers and complete operand register tiles.
   Shared C17 opt-in ownership reaches actual serial/collective/graph callers;
   the extended MoE ABI and source are uncompiled/unqualified.
-- [ ] Actual original router generated shared layout/ldmatrix/waits/instruction
-  correspondence; grouped projection setup/dispatch installed acceptance.
+- [ ] Actual original/native router generated shared addresses, register packing,
+  waits and instruction correspondence; grouped projection setup/dispatch
+  installed acceptance. Cached original SM121 TTGIR/PTX now confirms the four
+  selected shapes, warp grids, swizzle, x4 matrix-load type, wait-group constants
+  and shared-byte declarations; current native generated output is still open.
 - [x] Selected router D2560/NE513 compile-time parameters, compiler-inferred
   vec8/perPhase1/maxPhase8 shared swizzle and complete A/B x4 matrix-load source,
   with original operand register/MMA K order
