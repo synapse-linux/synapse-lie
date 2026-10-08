@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Current implementation gap audit — 2026-10-08
+
+Direct comparison at `a3464f18` finds concrete remaining differences in the
+Qwen inference path: the actual PLE pipeline has no original SSDTable selection,
+RAM prefill schedules lookups that the original only schedules for SSD, and
+collective PLE staging joins stream segments and reorders copies. Dedicated
+serial staging already retains the original IDs-first and HOST-plane order.
+These findings concern operations/dispatch and do not use measured timings or
+equal output tokens as an equivalence criterion.
+
+The upstream family's non-affine4 PLE/checkpoint formats, TP2 and broader
+geometry remain absent from the native path. They are separately identified
+from the installed affine4 single-Spark model. Raw-logprob LSE bundle and
+XGrammar availability are artifact/build limits; open HC/attention/math
+correspondence checks are not automatically missing code. KV4 and optional
+affine4 PLE scale remain implemented with their deferred validation unchanged.
+The [current gap matrix](ALGORITHM-PARITY.md#current-remaining-implementation-gaps--2026-10-08)
+supersedes interpreting historical unchecked acceptance lists as current
+implementation omissions. This is an audit/documentation checkpoint, with no
+new inference conversion, build, test, GPU work or performance claim.
+
 ## Original PLE scale and loading sequence — 2026-10-08
 
 Implementation comparison found that native affine4 PLE silently assumed a

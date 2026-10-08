@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+**Current source audit:** the engine is not wholly 1:1. The
+[remaining implementation gaps](#current-remaining-implementation-gaps--2026-10-08)
+below distinguish actual missing/different paths from deferred validation and
+intentional reactive ownership. They are based on source checkpoint `a3464f18`,
+not throughput or output equality. Older unchecked acceptance lists in this
+document are historical; they must not be read as a current missing-code list.
+
 Retained KV8 integration evidence, 2026-10-08: the complete native benchmark builds
 and executes the actual model. Corrected KV8 attention now matches every BF16
 logit at the first three output positions of the retained 8k prompt. Full
@@ -29,6 +36,76 @@ different inference operations directly; do not replace this comparison with
 timing-led tuning, repeated model runs or an instruction-identity requirement.
 The unbuilt attention barrier-folding experiment was withdrawn under this
 priority; its barrier changes are absent from the KV4 conversion below.
+
+### Current remaining implementation gaps — 2026-10-08
+
+Reviewed native source: `a3464f18148f02774351cc36c753468734ffde16`.
+Reference: the complete imported TensorFold `17c73e18` with the default official
+recipe patch from `4c0dea8e` already applied. The reference manifest records the
+patch and exact file hashes. This review covers the Qwen Flash Next inference
+path, including optional branches in that family; it does not claim to audit
+every model family in TensorFold. MTP/vision remain separately owned, and
+HTTP/Jinja/tokenization are not inference conversion gaps.
+
+#### Confirmed differences affecting the current family
+
+| ID | Original implementation | Native implementation at this checkpoint | Status and scope |
+| --- | --- | --- | --- |
+| G1 | `host_table.open_table` selects mapped `HostTable` or `ReadAhead(SSDTable)` from `ssd`. `SSDTable.gather/_reads` deduplicates IDs, makes component-major adjacent read runs of at most 1 MiB, distributes them over 16 workers, then restores duplicate/order positions. The recipe defaults `PLE_ON_SSD=1`. | `qwen_ple_pipeline.c::read_rows` always uses mapped `lie_qwen_ple_host_gather`; its options contain no storage-mode selector. The legacy `affine4.c` pread gather has a different run/component partition and is not the actual pipeline's SSD branch. | **Missing actual original SSD path.** This is n-gram/PLE table storage, not KV-cache SSD storage. RAM-path comparisons do not cover the recipe's SSD configuration. |
+| G2 | `forward.read_ahead` calls only a table exposing `read_ahead`. Mapped `HostTable` exposes none, so RAM mode performs no future lookup. | `cuda_qwen_serial.c::forecast` requests a future lookup whenever `prefetch` and next rows are present; the actual bench sets `prefetch=1`. The same pipeline wraps the mapped table in two-entry read-ahead. | **Different RAM prefill dispatch.** The C17 asynchronous owner can remain while restoring the original RAM/SSD selection. This finding does not establish different row values or explain a measured speed difference. |
+| G3 | `forward.stage` uploads token IDs first, then gathers/copies PLE rows separately for each stream segment. `stage_ple_rows` fills all three HOST planes before enqueueing the three DEVICE copies. | Collective `gather` concatenates every segment in a batch into one lookup. `stage` copies PLE before token IDs and interleaves each HOST plane copy with its DEVICE copy. Per-stream forecasts can therefore have different byte keys from a later joined gather. | **Different concurrent staging/dataflow.** Segment boundaries can change job splitting and read-ahead reuse. The dedicated serial path already preserves IDs-first and all-HOST-before-DEVICE order; this item must not be attributed to its C1 staging. |
+| G4 | `open_table` also accepts BF16, FP8 and NVFP4 tables; `forward.ple_block/stage_ple_rows` selects BF16 rows (including host-dequantized formats) or EXL3 codec rows. | `qwen_ple_weights.c` binds every table through `lie_weight_index_affine4`; `cuda_ple.h`/`ple.cu` admit only words/scales/biases. Allocated `PLE_V/PLE_HV` buffers do not supply a loader, staging branch or BF16 embedding kernel. | **Unconverted alternative table encodings.** Outside the installed affine4 table, but part of the upstream family; the optional affine4 table scale is already converted. |
+| G5 | `weights.load` and `forward._mm/_embed/moe_block` dispatch ModelOpt NVFP4, BF16/MXFP8/block-FP8 linears and EXL3 packs as well as affine4/group32. Original loading also detects model key prefixes. | `qwen_mlx_config.c::quant` accepts only affine4/group32; the native bindings select quantized matrices and fixed checkpoint key forms. | **Unconverted alternative checkpoint paths.** These are not missing arithmetic in the installed MLX checkpoint and are not remedied by changing its GEMM library. |
+| G6 | `engine.FlashNextEngine` has TP1/TP2 rank/communication branches; loading slices rank weights and `forward._gather` gathers ordered rank partials. Stage iterates attached PLE layers. | Actual serial admission requires at most one PLE layer and fixed attention geometry (24 query heads, 2 KV heads, head dimension 256, index 4x128/ratio4/budget2048). The collective contract is world1 and has no rank communicator. | **Narrower engine coverage.** Multi-request GPU batching exists; multi-GPU tensor parallelism and broader geometry are separate absent paths. The installed single-Spark geometry does not select them. |
+
+Source anchors: [original table selection and read-ahead](../third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/host_table.py),
+[original SSD gather](../third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/ssd_table.py),
+[original stage and forward dispatch](../third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py),
+[native table pipeline](../src/models/qwen_ple_pipeline.c),
+[serial staging](../src/cuda_qwen_serial.c),
+[collective staging](../src/cuda_qwen_collective.c),
+[PLE binding](../src/models/qwen_ple_weights.c),
+[checkpoint admission](../src/models/qwen_mlx_config.c), and
+[serial geometry admission](../src/cuda_qwen_serial_contract.c).
+The [source receipt](benchmarks/2026-10-08/engine-source-gaps/checkpoint.json)
+binds each finding to original/native file hashes and function/line anchors.
+
+#### Present implementation versus remaining verification
+
+The selected group32 QMM/expert numerical bodies have a direct source comparison;
+their remaining differences are the documented fault guards/invalid-ID checks.
+Selected HC decode/prefill dispatch, whole-piece QSA pool followed by 256-row
+attention windows, short/long QSA selection, pending MoE writeback and final
+prompt-row selection have source correspondence. KV4 and optional PLE scale
+now have implementation bodies and actual caller wiring. None should be listed
+as unimplemented merely because its validation is deferred.
+
+There is still no complete signed-off operation/reduction/precision map for
+every admitted branch. In particular, HC/attention Triton-to-CUDA translations
+and rotary/normalization math retain open low-level correspondence items.
+`rope_math.cuh` calls CUDA `sinf/cosf`; the reference expresses `tl.sin/tl.cos`.
+That difference of API names alone is neither proof of equal lowering nor a
+confirmed different algorithm. Compare the actual operations/lowering, not
+timings, before closing those items. Exact SASS identity is not required.
+
+Optional raw logprobs have a concrete C17 capture/collector and use unchanged
+original LSE kernels through a compiled CUDA bundle. The C owner is present;
+it is not a native numerical rewrite of those two Triton bodies. An admitted
+bundle/artifact is still required to enable the path; the benchmark refuses it
+when absent. Likewise, XGrammar source integration exists but the retained AR
+build disables it. These are integration/artifact limits, not demonstrated
+sampling-algorithm differences. They do not block ordinary prepared-ID AR.
+
+Native guards, fault propagation, bounded loans, cancellation and nonblocking
+completion are deliberate additional work. They preserve the required shared
+C17 reactive engine and must remain visible in any later execution comparison;
+they are not grounds for removing reactive ownership to imitate Python.
+
+The next source changes should close G1/G2 and G3 with the original dispatch
+and segment order, keeping the existing owner/queue/retirement mechanism.
+G4–G6 remain explicit broader-family limitations, rather than being silently
+included in an installed-model 1:1 claim. No build, test, benchmark or GPU work
+is performed for this audit; all existing test deferrals remain in force.
 
 ### PLE table scale source conversion
 

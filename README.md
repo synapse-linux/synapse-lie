@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The [current source gap matrix](docs/ALGORITHM-PARITY.md#current-remaining-implementation-gaps--2026-10-08)
+identifies remaining PLE RAM/SSD dispatch and concurrent staging differences,
+plus unsupported alternative checkpoint formats, TP2 and broader geometry.
+It distinguishes those implementation gaps from postponed validation and
+optional build artifacts. This assessment comes from original/native source
+correspondence; benchmark rates and equal output tokens do not establish 1:1.
+
 The native AR path is integrated, but whole-engine source parity remains open.
 The current [implementation-first criterion](docs/ALGORITHM-PARITY.md#implementation-correspondence-comes-first)
 requires matching the original operations, precision, state and dispatch before
