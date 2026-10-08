@@ -9,6 +9,8 @@
 // rows>=64, TB8192/16 warps otherwise, tile-wide scans and TOP early stop.
 // Selected RATIO4/TOP512/IDW2052 are constexpr as in that original path;
 // retain third_party/tensorfold-v061-path/{LICENSE,NOTICE} as well.
+// Current tiled digit selection follows the original parallel
+// total - inclusive_prefix + histogram, max candidate and above-count flow.
 // C contracts, native block reductions/scans and numerical-fault guards: LIE.
 #include "lie/cuda_qsa.h"
 #include <cuda_runtime.h>
@@ -21,14 +23,48 @@ template<unsigned NT> __device__ unsigned sum(unsigned v,Shared &s) {
     unsigned lane=threadIdx.x%32,warp=threadIdx.x/32;
     for (unsigned d=16;d;d/=2) v+=__shfl_xor_sync(0xffffffffu,v,d);
     if (!lane) s.warp[warp]=v;__syncthreads();
-    unsigned total=0;for (unsigned i=0;i<NT/32;++i) total+=s.warp[i];__syncthreads();return total;
+    unsigned total=lane<NT/32?s.warp[lane]:0;
+    for(unsigned d=16;d;d/=2)total+=__shfl_xor_sync(0xffffffffu,total,d);
+    __syncthreads();return total;
 }
 template<unsigned NT> __device__ unsigned scan(unsigned v,Shared &s,unsigned &total) {
     unsigned lane=threadIdx.x%32,warp=threadIdx.x/32;
     for (unsigned d=1;d<32;d*=2) { unsigned other=__shfl_up_sync(0xffffffffu,v,d);if (lane>=d) v+=other; }
     if (lane==31) s.warp[warp]=v;__syncthreads();
-    total=0;unsigned prior=0;for (unsigned i=0;i<NT/32;++i) { if (i<warp) prior+=s.warp[i];total+=s.warp[i]; }
+    unsigned prefix=lane<NT/32?s.warp[lane]:0;
+    for(unsigned d=1;d<NT/32;d*=2) {
+        unsigned other=__shfl_up_sync(0xffffffffu,prefix,d);if(lane>=d)prefix+=other;
+    }
+    total=__shfl_sync(0xffffffffu,prefix,NT/32-1);
+    unsigned prior=warp?__shfl_sync(0xffffffffu,prefix,warp-1):0;
     __syncthreads();return v+prior;
+}
+template<unsigned NT> __device__ unsigned maximum(unsigned v,Shared &s) {
+    unsigned lane=threadIdx.x%32,warp=threadIdx.x/32;
+    for(unsigned d=16;d;d/=2) {
+        unsigned other=__shfl_xor_sync(0xffffffffu,v,d);if(other>v)v=other;
+    }
+    if(!lane)s.warp[warp]=v;__syncthreads();
+    unsigned result=lane<NT/32?s.warp[lane]:0;
+    for(unsigned d=16;d;d/=2) {
+        unsigned other=__shfl_xor_sync(0xffffffffu,result,d);if(other>result)result=other;
+    }
+    __syncthreads();return result;
+}
+template<unsigned NT> __device__ void select_digit(unsigned shift,Shared &s) {
+    // Original hist[256] algorithm: atleast = sum(hist)-cumsum(hist)+hist;
+    // d = max(where(atleast>=need,digits,-1)); need -= sum(hist[digits>d]).
+    // Idle lanes in the 512-thread variant contribute zero, not extra bins.
+    unsigned t=threadIdx.x,h=t<256?s.hist[t]:0,total;
+    unsigned prefix=scan<NT>(h,s,total),atleast=total-prefix+h;
+    // Encode the original -1 sentinel as zero so the unsigned reduction
+    // keeps the full nonnegative digit range. A valid pass has need>0 and
+    // at least need keys, so its maximum is always a real histogram bin.
+    unsigned candidate=t<256 && atleast>=s.need?t+1:0;
+    unsigned digit=maximum<NT>(candidate,s)-1;
+    unsigned above=sum<NT>(t<256 && t>digit?h:0,s);
+    if(!t) {s.need-=above;s.cut|=digit<<shift;}
+    __syncthreads();
 }
 template<unsigned RATIO,unsigned TOP>
 __device__ bool begin(lie_cuda_qsa_select_args a,unsigned &end,unsigned &complete,const unsigned *global,const unsigned *upstream) {
@@ -128,18 +164,15 @@ template<unsigned TB,unsigned NT,unsigned RATIO,unsigned TOP> __global__ __launc
 #pragma unroll
             for (unsigned i=0;i<TB/NT;++i) {
                 unsigned at=tile+t*(TB/NT)+i;bool valid=at<complete;float v=valid?scores[at]:0;unsigned k=key(v);
-                bad|=valid && !isfinite(v);bool match=valid && (!level || (k>>(shift+8))==s.cut);
+                bad|=valid && !isfinite(v);
+                bool match=valid && (!level || ((unsigned long long)k>>(shift+8))==((unsigned long long)s.cut>>(shift+8)));
                 unsigned bin=match?((k>>shift)&255):256;
                 unsigned peers=__match_any_sync(0xffffffffu,bin);
                 if (match && t%32==(unsigned)(__ffs(peers)-1)) atomicAdd(s.hist+bin,__popc(peers));
             }
         }
         if (sum<NT>(bad,s)) { if (!t) ((unsigned*)a.status.data)[blockIdx.x]=LIE_QSA_SCORE_FAULT;return; }
-        if (!t) {
-            unsigned above=0,digit=255;for (;;) { if (above+s.hist[digit]>=s.need) break;above+=s.hist[digit];--digit; }
-            s.need-=above;s.cut=(s.cut<<8)|digit;
-        }
-        __syncthreads();
+        select_digit<NT>(shift,s);
     }
     if (!t) s.taken=s.placed=0;__syncthreads();
     for (unsigned at=0;at<complete && s.placed<top;at+=TB)

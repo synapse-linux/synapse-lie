@@ -180,6 +180,12 @@ the actual-client checklist above; they do not replace its acceptance gates.
   ownership and numerical geometry; uncompiled/unqualified.
 - [x] Native serial storage selects the current shared attention body's BF16
   kWidth2 order used by multi; KV8 and historical standalone order stay.
+- [x] QSA long-row histogram digit selection now uses the original parallel
+  total/inclusive-prefix/max/above-count algorithm and full-position cutoff
+  bytes. Common integer sum/prefix/max helpers use parallel cross-warp trees.
+  Existing small/tiled launch policy, ordered listing, ties, tail and reactive
+  ownership stay. Source is uncompiled/unrun; generated and numerical/resource/
+  performance acceptance remains deferred.
 - [x] Attention complete Q/K/P register inputs, BF16 Q/P matrix loads and V-before-QK
   sequence; BF16 storage/multi vec8 sectors, P matrix stores and transposed V
   loads. KV8/legacy retain packed order and complete V pairs. Same numerical

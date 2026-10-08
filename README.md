@@ -96,6 +96,9 @@ Current serial storage and multistream also share the complete original merge
 producer, paired accumulation, denominator conversion and KV8 H32/output source.
 Existing four-warp grids and C17 reactive ownership stay; source is uncompiled/
 unrun. [Merge source scope](docs/CUDA-ATTENTION-MERGE-SOURCE.md).
+QSA now also restores parallel histogram digit selection and full-position
+cutoff bytes; common integer reductions/scans use parallel cross-warp trees.
+Source is uncompiled/unrun; [selection scope](docs/CUDA-QSA-SELECTION-SOURCE.md).
 Embedding now uses the original one-group/one-warp grid, and shared HC residual,
 RMS and stream-add source retain selected original constants. These changes
 are uncompiled/unrun; [scope and deferred gates](docs/CUDA-EMBEDDING-HC-SOURCE.md).

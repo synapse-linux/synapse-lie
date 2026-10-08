@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## QSA original parallel integer selection source — 2026-10-08
+
+Following `276f3c1d`, tiled QSA selects each radix byte with the original
+parallel histogram total/inclusive-prefix/maximum/above-count formula. This
+replaces the preceding single-thread descending histogram scan. Cutoff bytes
+remain at their original key positions and later passes compare full leading
+prefixes. Common integer sum/prefix/max use parallel cross-warp trees instead
+of serial per-thread traversal of warp totals. Small and tiled callers share
+these helpers. Stable IDs/ties/signed zeros, tail, TOP stop, launch grids and
+the existing shared declaration stay.
+
+C17 reactive/resource ownership, worker counts, stream/status/span loans,
+public ABI and persisted State stay. No configuration/build/preparation/test/
+sanitizer/SDK/GPU/model/remote execution ran; tests remain postponed. Current
+generated integer/layout/resource/race acceptance, full-model parity and matched
+performance remain unaccepted. [Source scope](CUDA-QSA-SELECTION-SOURCE.md).
+
 ## Complete current attention merge source — 2026-10-08
 
 Following `770bb2ea`, actual serial storage and multistream now share the

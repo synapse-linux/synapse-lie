@@ -15,6 +15,13 @@ and pooled output preserve public aligned4 loans; score arithmetic/layout stay.
 These source changes are uncompiled/unrun and inherit no historical
 qualification or measured throughput gain.
 
+The subsequent [parallel selection source](CUDA-QSA-SELECTION-SOURCE.md)
+restores the original histogram total/prefix/maximum digit algorithm and
+full-prefix cutoff representation. Common integer sum/prefix helpers now use
+parallel cross-warp trees; launch geometry, stable listing, guards and reactive
+ownership stay. This source is uncompiled/unrun and does not inherit the
+historical operator/model qualification below. Builds and tests remain postponed.
+
 The [current algorithm restoration](ALGORITHM-PARITY.md) pools each prepared
 prompt piece once, then scores/selects/attends each bounded window to its own
 end. Separate pool/rows entries preserve caller-owned status, spans and stream.

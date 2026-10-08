@@ -1,0 +1,109 @@
+{
+  "actual_composition_source": [
+    "src/cuda_attn_block.c",
+    "src/cuda_attn_prefill_storage.c",
+    "src/cuda_attn_multi.c",
+    "src/cuda_attn_multi_storage.c",
+    "src/cuda_qwen_collective_forward.c"
+  ],
+  "actual_scope": "Common original QSA selector used by actual serial/prompt/storage/multistream/collective guarded callers",
+  "aggregate_numerical_spdx": "MIT AND Apache-2.0",
+  "base_commit": "276f3c1ded9dc23d210e8f90afdfef5680700e10",
+  "compiled": false,
+  "complete_digit_algorithm": [
+    "Inclusive histogram prefix and total in parallel",
+    "atleast=total-prefix+hist",
+    "Maximum digit with atleast>=need",
+    "Sum hist counts of digits above selected digit",
+    "Subtract above count from need",
+    "OR selected digit at its original key-byte shift",
+    "Compare next-pass leading-key shifts with full-position cutoff"
+  ],
+  "configuration_build_preparation_sanitizer_sdk_gpu_model_remote_execution": false,
+  "contract": "docs/CUDA-QSA-SELECTION-SOURCE.md",
+  "digit_selection_source_barriers": {
+    "current_parallel_digit_stage": 7,
+    "description": "Three helper publish/retire pairs, final cutoff publish; original generated synchronization unaccepted",
+    "preceding_serial_digit_stage": 1
+  },
+  "generated_resource_footprint_accepted": false,
+  "histogram_mapping": {
+    "bins": 256,
+    "bounded_value_width_explanation": "Ordered F32 keys and completed cut occupy exactly32 bits",
+    "histogram_construction": "Existing warp-aggregated shared atomic native implementation; unchanged and not declared exact compiler lowering",
+    "key_and_cut_comparison_shift_bits": 64,
+    "native_bin_owners": "threads0..255; higher512-variant threads contribute zero",
+    "native_sentinel_encoding": "candidate=digit+1, rejected0 rather than signed -1",
+    "native_shared_cut_storage_bits": 32,
+    "original_key_cut_bits": 64
+  },
+  "historical_qualification_receipts_modified": false,
+  "kind": "manual_source_derivation_not_qualification",
+  "licenses": [
+    "third_party/TensorFold-LICENSE",
+    "third_party/MiaAI-TensorFold-LICENSE",
+    "third_party/tensorfold-v061-path/LICENSE"
+  ],
+  "notice": "third_party/tensorfold-v061-path/NOTICE",
+  "original_bodies": [
+    "attention.py._select_tiles",
+    "attention.py._select",
+    "attention.py._block_keys",
+    "attention.py._launch_select"
+  ],
+  "original_generated_selector_artifact_read_this_turn": false,
+  "original_source": [
+    {
+      "bytes": 20842,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/attention.py",
+      "sha256": "ab41744715725efb604a95be94c02ed5699e3dcb0148e5c1909ec8db1fa84692"
+    }
+  ],
+  "owned_hosts_tb_remote_handles_waiters_reservations_future_grants": "NONE",
+  "performance_accepted": false,
+  "preceding_native_difference": "Tiled histogram digit scanned downward by thread0; common cross-warp sum/prefix traversed warp totals serially per thread; cutoff stored as compact leading bytes",
+  "preserved": [
+    "Existing Shared declaration; no new array/dynamic-shared request",
+    "Original register path33 halvings and32768 launch-block cutoff",
+    "Original long TB4096/256-thread policy for rows>=64 and TB8192/512-thread policy otherwise",
+    "Small/tiled producer placement and listing loop boundaries",
+    "Ordered block IDs, lower-ID ties, signed-zero key ordering and incomplete tail",
+    "TOP listing early stop and masked dense/unused-score behavior",
+    "Selected ratio4/TOP512/IDW2052 and existing generic admitted geometry",
+    "Native position/nonfinite/upstream faults and borrowed status/span/stream lifetime",
+    "Public ABI/persisted State, allocations/events, HOST workers and shared C17 reactive scheduling"
+  ],
+  "public_abi_layout_changed": false,
+  "reactive_ownership_host_gpu_workers_changed": false,
+  "remaining": [
+    "Current generated original/native integer producer/reduction/prefix/histogram layout and synchronization acceptance",
+    "Native sentinel/full-cut representation, generic budget/ratio, boundary/tie/signed-zero and fault behavior qualification",
+    "Shared hazard/register/footprint/resource and graph replay acceptance",
+    "Whole current model State/logit/token parity and repeated matched long-context prefill/decode performance",
+    "Complete remaining engine/frontend and separate MTP/vision fork integration scope"
+  ],
+  "schema": 1,
+  "shared_integer_helpers": {
+    "maximum": "warp XOR maximum, shared warp maxima, replicated cross-warp XOR maximum",
+    "prefix": "warp up-shuffle scan, shared warp totals, replicated warp-total scan, broadcasts final total and prior-warp prefix",
+    "publishing_and_retirement": "Every helper uses CTA publishing and reader-retirement barriers before shared slot reuse",
+    "sum": "warp XOR tree, shared warp totals, replicated cross-warp XOR tree",
+    "warp_slots": 16
+  },
+  "source_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "targets": [
+    {
+      "bytes": 12960,
+      "path": "kernels/cuda/qsa_select.cu",
+      "sha256": "503732eb3791c69292e84843920fba4645282437e7eded05f36a5cd659d71de4"
+    },
+    {
+      "bytes": 2878,
+      "path": "include/lie/cuda_qsa.h",
+      "sha256": "89b3e7dcc30d50563c07d0857873b2c36203ecfb10e9488de757910a83ea7403"
+    }
+  ],
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "whole_engine_algorithmic_parity_accepted": false
+}

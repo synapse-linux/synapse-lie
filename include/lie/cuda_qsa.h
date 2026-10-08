@@ -24,8 +24,10 @@ typedef struct {
  * incomplete tail follows selected complete blocks. Dense rows do not use IDs.
  * Signed zeros follow the pinned ordered-F32 key, +0 ranks above -0.
  * Above 32768 launch blocks, four byte-radix passes use the original
- * TB4096/8-warp policy for rows>=64 and TB8192/16-warps otherwise. Listing
- * performs ordered tile-wide prefixes and stops after TOP blocks are placed. */
+ * TB4096/8-warp policy for rows>=64 and TB8192/16-warps otherwise. Digit
+ * selection uses the original parallel histogram total/prefix/max formula,
+ * retaining leading bytes at their original key positions. Listing performs
+ * ordered tile-wide prefixes and stops after TOP blocks are placed. */
 lie_status lie_cuda_qsa_select_layout(const lie_cuda_qsa_select_args *,lie_cuda_qsa_select_sizes *,lie_error *);
 lie_status lie_cuda_qsa_select_validate(const lie_cuda_qsa_select_args *,lie_cuda_qsa_select_sizes *,lie_error *);
 /* Enqueue only: no allocation, CPU wait, new thread or publication. Dynamic
