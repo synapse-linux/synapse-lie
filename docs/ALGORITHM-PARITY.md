@@ -238,6 +238,12 @@ the actual-client checklist above; they do not replace its acceptance gates.
   Generic/fused activation policy and shared C17 reactive ownership stay.
 - [ ] Current embedding/HC/RMS generated-code and specialization numerical
   acceptance; all builds/tests remain deferred.
+- [x] Original prefill HC MMA→BF16→blocked conversion before gate/mix, complete
+  vector4 norm/optional-UP/MIXED producers and direct original grouped-layout
+  sums. Selected stream/model constants, fused write/norm complete producers
+  and decode down/up D2560/S4/LOW320/SK32/injection constants restored in source.
+  Current shared arena declaration and C17 byte-check/fallback/reactive owners
+  stay; source is uncompiled/unrun and generated/model acceptance remains open.
 - [ ] Finish the selected-path numerical-operation and launch/source audit;
   QMM body review and constructor/storage/request review do not establish
   whole-engine parity. Standalone unsummed/unknown-shape paths remain separate.
@@ -252,6 +258,7 @@ the actual-client checklist above; they do not replace its acceptance gates.
 [Current decode and complete shared helpers](CUDA-QMM-DECODE-V061.md).
 [Current separate HC geometry](CUDA-HC.md).
 [Complete HC/RMS/add producers and deferred acceptance](CUDA-HC-RMS-PRODUCERS-SOURCE.md).
+[Complete fused HC source and remaining generated gates](CUDA-HC-FUSED-SOURCE.md).
 [Current selected MoE source](CUDA-MOE.md).
 [Current router source mapping and remaining generated-code gates](CUDA-ROUTER-PIPELINE.md).
 [Current PLE and attention source constants and remaining gates](CUDA-PLE-ATTN-SOURCE.md).

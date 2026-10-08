@@ -103,6 +103,10 @@ Separate HC now uses complete four-channel producers; shared RMS restores
 eight-channel producers/paired F32 math and stream add the original packed
 BF16 addition. C17 reactive ownership stays; build/tests remain postponed.
 [Source scope and original lowering](docs/CUDA-HC-RMS-PRODUCERS-SOURCE.md).
+Fused HC prefill upmix now restores the full original MMA→BF16→blocked
+conversion before gate/mix, with direct vector group sums. Fused write/norm
+has complete producers and decode down/up retains selected original constants.
+Source is uncompiled/unrun; [scope](docs/CUDA-HC-FUSED-SOURCE.md).
 Embedding now uses the original one-group/one-warp grid, and shared HC residual,
 RMS and stream-add source retain selected original constants. These changes
 are uncompiled/unrun; [scope and deferred gates](docs/CUDA-EMBEDDING-HC-SOURCE.md).

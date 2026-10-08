@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # CUDA hyper-connections
 
+The [current fused HC source](CUDA-HC-FUSED-SOURCE.md) restores complete
+prefill MMA→BF16→blocked gate/mix conversion and vector group sums, fused
+write/norm producers and selected decode down/up constants. It is uncompiled/
+unrun. Historical qualification below applies to its earlier source only;
+startup byte gates and fallback are preserved. Builds/tests remain postponed.
+
 The [current complete-producer increment](CUDA-HC-RMS-PRODUCERS-SOURCE.md)
 adds four-channel separate writeback/norm/selected-act/mix input/output vectors.
 Ordered per-channel math, source shared arrays, launch grids, guards and C17

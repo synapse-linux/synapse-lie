@@ -8,6 +8,7 @@
 #include "lie/cuda_hc_prefill.h"
 #include "qmm_frag.cuh"
 #include "hc_reduce.cuh"
+#include "bf16_vector.cuh"
 #include <cstdio>
 namespace {
 using B=__nv_bfloat16;
@@ -25,16 +26,20 @@ __device__ __forceinline__ float sigmoid(float x) {
     asm("div.full.f32 %0, %1, %2;" : "=f"(answer) : "f"(1.f),"f"(1.f+z));return bf(answer);
 }
 template<typename T> __device__ T *buffer(const lie_cuda_hc_prefill_upmix_args &a,unsigned i) { return (T*)a.buffers[i].data; }
-template<bool STORE_UP> __global__ void __launch_bounds__(THREADS)
+template<unsigned STREAMS,bool STORE_UP,unsigned DIMS=0,unsigned LOW=0>
+__global__ void __launch_bounds__(THREADS)
 upmix(lie_cuda_hc_prefill_upmix_args a,const unsigned *guard) {
     if(*guard)return;
-    // Staging and the complete F32 mix tile have non-overlapping lifetimes.
+    // Original complete MMA -> BF16 blocked conversion uses the retired stage
+    // arena. Keep its existing declared extent; no compiled footprint claim.
     __shared__ __align__(128) unsigned char stages[SHARED];
     const int tid=threadIdx.x,lane=tid&31,warp=tid>>5,wm=warp/WN,wn=warp%WN;
-    const int M=a.rows,N=a.dims*a.streams,K=a.low,KG=K/32,m0=blockIdx.x*BM,dim0=blockIdx.y*BN;
+    const int dims=DIMS?DIMS:a.dims,K=LOW?LOW:a.low;
+    const int M=a.rows,N=dims*STREAMS,KG=K/32,m0=blockIdx.x*BM,dim0=blockIdx.y*BN;
     float total[NT][4]={};
-    for(unsigned stream=0;stream<a.streams;++stream) {
-        const int n0=stream*a.dims+dim0;
+#pragma unroll
+    for(unsigned stream=0;stream<STREAMS;++stream) {
+        const int n0=stream*dims+dim0;
         auto load=[&](int stage,int group) {
             unsigned char *p=stages+stage*STAGE;
             for(int c=tid;c<BM*4;c+=THREADS) {
@@ -77,37 +82,62 @@ upmix(lie_cuda_hc_prefill_upmix_args a,const unsigned *guard) {
             __syncthreads();
         }
         wait<0>();__syncthreads();
+        // hc_upmix.py explicitly converts acc.to(BF16) from MMA to
+        // BlockedLayout([1,4],[4,8],[8,1]). Publish every original MMA pair,
+        // including padded rows, before any blocked producer reads the tile.
+        B *projected=(B*)stages;
 #pragma unroll
-        for(int j=0;j<NT;++j)for(int h=0;h<2;++h)for(int c=0;c<2;++c) {
-            int row=m0+wm*16+(lane>>2)+h*8,col=n0+wn*32+j*8+(lane&3)*2+c,e=h*2+c;
-            if(row<M) {
-                size_t at=(size_t)row*N+col;float up=bf(acc[j][e]);
-                if constexpr(STORE_UP)buffer<B>(a,LIE_HC_PREFILL_UP)[at]=__float2bfloat16_rn(up);
-                total[j][e]+=bf(sigmoid(up)*__bfloat162float(buffer<B>(a,LIE_HC_PREFILL_NORMED)[at]));
-            }
+        for(int j=0;j<NT;++j)for(int h=0;h<2;++h) {
+            int row=wm*16+(lane>>2)+h*8,col=wn*32+j*8+(lane&3)*2,e=h*2;
+            ((unsigned*)projected)[(row*BN+col)/2]=lie_bf16_vector::pack_pair(acc[j][e],acc[j][e+1]);
         }
         __syncthreads();
-    }
-    float *scratch=(float*)stages;
+        const int row=warp*4+(lane>>3),first=(lane&7)*4;
 #pragma unroll
-    for(int j=0;j<NT;++j)for(int h=0;h<2;++h)for(int c=0;c<2;++c) {
-        int row=wm*16+(lane>>2)+h*8,col=wn*32+j*8+(lane&3)*2+c;float value=bf(total[j][h*2+c]/a.streams);
-        scratch[row*BN+col]=value;
-        if(m0+row<M)buffer<B>(a,LIE_HC_PREFILL_MIXED)[(size_t)(m0+row)*a.dims+dim0+col]=__float2bfloat16_rn(value);
+        for(int j=0;j<NT;++j) {
+            int col=j*32+first;uint2 up=lie_bf16_vector::load_shared4(projected+row*BN+col);
+            uint2 norm=make_uint2(0,0);
+            if(m0+row<M) {
+                size_t at=(size_t)(m0+row)*N+n0+col;
+                norm=lie_bf16_vector::load4(buffer<B>(a,LIE_HC_PREFILL_NORMED)+at);
+                if constexpr(STORE_UP)lie_bf16_vector::store4(buffer<B>(a,LIE_HC_PREFILL_UP)+at,up);
+            }
+#pragma unroll
+            for(int c=0;c<4;++c)total[j][c]=__fadd_rn(total[j][c],
+                bf(__fmul_rn(sigmoid(lie_bf16_vector::component(up,c)),lie_bf16_vector::component(norm,c))));
+        }
+        // Every blocked reader retires before the next stream reuses stages.
+        __syncthreads();
     }
-    __syncthreads();
-    for(int at=warp;at<BM*4;at+=8) {
-        int row=at/4,group=at%4;
-        float sum=lie_hc_reduction::sum32_leader(scratch[row*BN+group*32+lane]);
-        if(!lane && m0+row<M)buffer<float>(a,LIE_HC_PREFILL_SUMS)[(size_t)(m0+row)*(a.dims/32)+dim0/32+group]=sum;
+    const int row=warp*4+(lane>>3),first=(lane&7)*4;
+#pragma unroll
+    for(int j=0;j<NT;++j) {
+        float mixed[4];
+#pragma unroll
+        for(int c=0;c<4;++c)mixed[c]=bf(__fmul_rn(total[j][c],1.f/STREAMS));
+        if(m0+row<M)lie_bf16_vector::store4(buffer<B>(a,LIE_HC_PREFILL_MIXED)+(size_t)(m0+row)*dims+dim0+j*32+first,
+            lie_bf16_vector::pack4(mixed));
+        // Original grouped layout [1,1,4]/[4,1,8]/[8,1,1] retains these
+        // four adjacent registers per lane; eight lanes own each group32.
+        float sum=lie_hc_reduction::sum32_four(mixed);
+        if(!(lane&7) && m0+row<M)buffer<float>(a,LIE_HC_PREFILL_SUMS)[(size_t)(m0+row)*(dims/32)+dim0/32+j]=sum;
     }
+}
+template<bool STORE_UP>
+void launch(const lie_cuda_hc_prefill_upmix_args &a,const unsigned *guard) {
+    dim3 grid((a.rows+BM-1)/BM,a.dims/BN);cudaStream_t stream=(cudaStream_t)a.stream;
+    if(a.streams==4 && a.dims==2560 && a.low==320) {
+        upmix<4,STORE_UP,2560,320><<<grid,THREADS,0,stream>>>(a,guard);return;
+    }
+#define STREAM(n) case n:upmix<n,STORE_UP><<<grid,THREADS,0,stream>>>(a,guard);break
+    switch(a.streams) {STREAM(1);STREAM(2);STREAM(4);STREAM(8);}
+#undef STREAM
 }
 }
 extern "C" lie_status lie_cuda_hc_prefill_upmix_guard_enqueue(const lie_cuda_hc_prefill_upmix_args *a,lie_cuda_span guard,lie_error *e) {
     lie_status status=lie_cuda_hc_prefill_upmix_validate(a,guard,e);if(status!=LIE_OK)return status;
-    dim3 grid((a->rows+BM-1)/BM,a->dims/BN);cudaStream_t stream=(cudaStream_t)a->stream;
-    if(a->store_up)upmix<true><<<grid,THREADS,0,stream>>>(*a,(const unsigned*)guard.data);
-    else upmix<false><<<grid,THREADS,0,stream>>>(*a,(const unsigned*)guard.data);
+    if(a->store_up)launch<true>(*a,(const unsigned*)guard.data);
+    else launch<false>(*a,(const unsigned*)guard.data);
     cudaError_t code=cudaGetLastError();if(code==cudaSuccess)return LIE_OK;
     if(e)std::snprintf(e->message,sizeof(e->message),"CUDA prefill HC upmix failed: %s; drain stream",cudaGetErrorString(code));
     return LIE_BACKEND_FAILED;

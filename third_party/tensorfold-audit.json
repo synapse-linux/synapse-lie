@@ -250,7 +250,8 @@
       "scope": "Selected fused HC D2560/S4/slots11/partial constants, original numerical stages retained; generated and installed acceptance remains open",
       "current_extension_provenance": "third_party/tensorfold-glue-source-audit.json",
       "aggregate_numerical_spdx": "MIT AND Apache-2.0",
-      "notice": "third_party/tensorfold-v061-path/NOTICE"
+      "notice": "third_party/tensorfold-v061-path/NOTICE",
+      "current_fused_producer_provenance": "third_party/tensorfold-hc-fused-source-audit.json"
     },
     {
       "target": "kernels/cuda/rmsnorm.cu",
@@ -426,7 +427,10 @@
       "source_path": "src/tensorfold/families/qwen4_exp/cuda/qmm.py",
       "source_sha256": "772123811351485844054504ecd27c3398cef8d043420c000b16b26d3a986e11",
       "scope": "CUDA translation of fused HC normalization/down and up/mix with ordered FP32 slices, BF16 boundaries and shared TensorFold MMA fragments; C17 spans and preserved intermediate outputs are LIE-owned",
-      "notice": "third_party/TensorFold-LICENSE"
+      "notice": "third_party/TensorFold-LICENSE",
+      "initial_basis_scope": "Historical MIT fused arithmetic/qualification; selected v0.6.1 constants and explicit F32 boundaries are a subsequent source increment",
+      "current_extension_provenance": "third_party/tensorfold-hc-fused-source-audit.json",
+      "current_extension_spdx": "MIT AND Apache-2.0"
     },
     {
       "target": "src/cuda_hc.c; src/cuda_hc_contract.c",
@@ -443,6 +447,17 @@
       "source_sha256": "46b16d5df2e06bebcff6570c98d24d69e3ed0cd8cb65f08bdb002298db0ad2ee",
       "scope": "Keyed uniform/Gumbel sampling and stable nucleus order; first-party CUDA full-row validation and parallel deterministic top-k selection. Small pairwise order separately attributed to NumPy BSD-3-Clause. C17 owns configuration, buffers, readiness and token publication.",
       "notice": "third_party/TensorFold-LICENSE; third_party/NumPy-LICENSE"
+    },
+    {
+      "target": "kernels/cuda/hc_prefill_upmix.cu",
+      "source_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+      "source_path": "src/tensorfold/families/qwen4_exp/cuda/hc_upmix.py",
+      "source_sha256": "e2d0a75c4b080e511fdb14f67786b7b90a18c762b4644b45feefc8f1f7afb577",
+      "scope": "Current complete prefill MMA-to-BF16 blocked gate/mix conversion, packed vector producers/direct group sums and selected constants; C17 gated eligibility/fallback retained; source only",
+      "current_extension_provenance": "third_party/tensorfold-hc-fused-source-audit.json",
+      "aggregate_numerical_spdx": "MIT AND Apache-2.0",
+      "notice": "third_party/tensorfold-v061-path/NOTICE",
+      "initial_MMA_ancestry_notice": "third_party/TensorFold-LICENSE"
     }
   ],
   "runtime_copy_scope": "Selected C17/CUDA numerical/keyed sampling derivations in the owned build; complete upstream source plus eight recipe patches in separate opt-in LIE_TENSORFOLD_PATH. The latter is in-process delegation, not autonomous reimplementation.",

@@ -8,6 +8,10 @@ Configuration, build, preparation, tests, sanitizers, SDK/GPU/model and remote
 execution remain postponed by the owner's explicit instruction. This document
 records manual source correspondence, not numerical or performance acceptance.
 
+The [following fused HC increment](CUDA-HC-FUSED-SOURCE.md) extends the private
+transport with a shared producer and restores the fused bodies. Descriptions
+below retain this preceding separate-producer checkpoint's exact scope.
+
 ## Original retained RMS and addition lowering
 
 The already-retained original cache under

@@ -19,8 +19,10 @@ typedef struct { uint64_t bytes[LIE_HC_PREFILL_BUFFER_COUNT]; } lie_cuda_hc_pref
 /* Explicit original tiled words [wide/64,low/32,64,4] U32 and
  * group-major BF16 scale/bias [low/32,wide]. This is not fragment layout.
  * BF16 act/normed/up/mixed, F32 sums. Exact original32x128/eight-warp tile,
- * one ordered BF16-weight MMA chain and ordered stream mix. store_up=0
- * requires an empty UP span; model eligibility/self-check belongs to owner.
+ * one ordered BF16-weight MMA chain and ordered stream mix. Complete
+ * MMA-to-BF16 blocked conversion precedes gate/mix and vector group32 sums.
+ * Every loan survives the caller's completed queue/drain. store_up=0 requires
+ * an empty UP span; model eligibility/self-check belongs to owner.
  * This independent candidate does not enable fusion in the model executor. */
 lie_status lie_cuda_hc_prefill_upmix_layout(const lie_cuda_hc_prefill_upmix_args *,lie_cuda_hc_prefill_upmix_sizes *,lie_error *);
 lie_status lie_cuda_hc_prefill_upmix_validate(const lie_cuda_hc_prefill_upmix_args *,lie_cuda_span,lie_error *);

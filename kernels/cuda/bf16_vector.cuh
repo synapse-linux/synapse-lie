@@ -20,6 +20,13 @@ __device__ __forceinline__ uint2 load4(const B *p) {
     return make_uint2((unsigned)__bfloat16_as_ushort(p[0])|((unsigned)__bfloat16_as_ushort(p[1])<<16),
         (unsigned)__bfloat16_as_ushort(p[2])|((unsigned)__bfloat16_as_ushort(p[3])<<16));
 }
+// Private complete shared producer: caller guarantees eight-byte alignment
+// and publishes/retires its full four-channel extent with CTA barriers.
+__device__ __forceinline__ uint2 load_shared4(const B *p) {
+    uint2 v;unsigned at=(unsigned)__cvta_generic_to_shared(p);
+    asm volatile("ld.shared.v2.b32 {%0,%1},[%2];"
+        :"=r"(v.x),"=r"(v.y):"r"(at):"memory");return v;
+}
 __device__ __forceinline__ uint4 load8(const B *p) {
     if(!((uintptr_t)p&15u)) {
         uint4 v;asm volatile("ld.global.v4.b32 {%0,%1,%2,%3},[%4];"

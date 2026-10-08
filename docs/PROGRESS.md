@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Complete fused HC source — 2026-10-08
+
+Following `7fe93b1a`, prefill upmix restores the original full MMA→BF16→blocked
+conversion before gate/mix. Complete four-channel NORMED/optional-UP/MIXED
+producers and direct vector group32 sums replace the preceding final F32
+scratch exchange. The retired stage arena is reused with publication/reader
+retirement barriers; its existing declared size stays. Stream loops and
+selected D2560/S4/LOW320 become constant source dispatch.
+
+Fused write/norm now has complete four-channel branch/partial/slot/H/scale and
+packed output producers, retaining ordered math/PSS/inverse/group sums. Decode
+down/up also retains selected original dimensions/streams/low/SK32/injection
+constants and explicit rounded F32 boundaries. Existing numerical stage/MMA
+order, eligibility, startup byte gate/fallback and C17 reactive ownership stay.
+Public ABI/State, workers and separate MTP/vision integration stay.
+
+No configuration/build/preparation/test/sanitizer/SDK/GPU/model/remote execution
+ran; tests remain postponed. Source layout correspondence advances conversion;
+actual original generated HC layout, resources/hazards/math, complete-model
+parity and matched performance remain open. [Scope](CUDA-HC-FUSED-SOURCE.md).
+
 ## Complete HC/RMS/stream-add producer source — 2026-10-08
 
 Following `4205d00e`, separate HC writeback/norm512/act320/mix now use complete

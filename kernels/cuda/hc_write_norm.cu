@@ -6,6 +6,7 @@
 // constexpr loops; generic admitted shapes keep their runtime fallback.
 #include "lie/cuda_hc_write_norm.h"
 #include "hc_reduce.cuh"
+#include "bf16_vector.cuh"
 #include <cuda_bf16.h>
 #include <cstdio>
 namespace {
@@ -26,49 +27,73 @@ write_norm(lie_cuda_hc_write_norm_args a,const unsigned *guard,float reciprocal_
     B *hout=(B*)w.hout.data,*normed=(B*)a.normed.data;
     #pragma unroll
     for(unsigned tile=0;tile<TILES;++tile) {
-        #pragma unroll
-        for(unsigned j=0;j<4;++j) {
-            unsigned d=tile*512+t*4+j;float value=0;
-            if(d<dims) {
-                size_t at=(size_t)row*dims+d;
-                if constexpr(MODE==1)value=__bfloat162float(((const B*)w.branch.data)[at]);
-                if constexpr(MODE==3 || MODE==4) {
-                    value=((const float*)w.branch.data)[at];
-                    #pragma unroll
-                    for(unsigned k=1;k<parts;++k)value=__fadd_rn(value,((const float*)w.branch.data)[(size_t)k*w.rows*dims+at]);
-                    value=bf(value);
-                }
-                if constexpr(MODE==2) {
-                    #pragma unroll
-                    for(unsigned k=0;k<slots;++k) {
-                        size_t pos=((size_t)row*slots+k)*dims+d;
-                        float y=y_f32?((const float*)w.y.data)[pos]:__bfloat162float(((const B*)w.y.data)[pos]);
-                        value=__fmaf_rn(y,((const float*)w.weights.data)[(size_t)row*slots+k],value);
-                    }
-                    value=bf(value);
-                }
+        unsigned d=tile*512+t*4;float values[4]={};
+        // Admitted dimensions are divisible by256: each masked producer
+        // contains four complete channels or none, before pointer formation.
+        if(d<dims) {
+            size_t at=(size_t)row*dims+d;
+            if constexpr(MODE==1) {
+                uint2 input=lie_bf16_vector::load4((const B*)w.branch.data+at);
+                #pragma unroll
+                for(unsigned j=0;j<4;++j)values[j]=lie_bf16_vector::component(input,j);
             }
-            branch[tile][j]=value;
+            if constexpr(MODE==3 || MODE==4) {
+                const float *p=(const float*)w.branch.data;float4 input=lie_bf16_vector::load_float4(p+at);
+                #pragma unroll
+                for(unsigned j=0;j<4;++j)values[j]=lie_bf16_vector::component(input,j);
+                #pragma unroll
+                for(unsigned k=1;k<parts;++k) {
+                    input=lie_bf16_vector::load_float4(p+(size_t)k*w.rows*dims+at);
+                    #pragma unroll
+                    for(unsigned j=0;j<4;++j)values[j]=__fadd_rn(values[j],lie_bf16_vector::component(input,j));
+                }
+                #pragma unroll
+                for(unsigned j=0;j<4;++j)values[j]=bf(values[j]);
+            }
+            if constexpr(MODE==2) {
+                #pragma unroll
+                for(unsigned k=0;k<slots;++k) {
+                    size_t pos=((size_t)row*slots+k)*dims+d;float4 input;
+                    if(y_f32)input=lie_bf16_vector::load_float4((const float*)w.y.data+pos);
+                    else {
+                        uint2 bits=lie_bf16_vector::load4((const B*)w.y.data+pos);
+                        input=make_float4(lie_bf16_vector::component(bits,0),lie_bf16_vector::component(bits,1),
+                            lie_bf16_vector::component(bits,2),lie_bf16_vector::component(bits,3));
+                    }
+                    float weight=((const float*)w.weights.data)[(size_t)row*slots+k];
+                    #pragma unroll
+                    for(unsigned j=0;j<4;++j)values[j]=__fmaf_rn(lie_bf16_vector::component(input,j),weight,values[j]);
+                }
+                #pragma unroll
+                for(unsigned j=0;j<4;++j)values[j]=bf(values[j]);
+            }
         }
+        #pragma unroll
+        for(unsigned j=0;j<4;++j)branch[tile][j]=values[j];
     }
     __shared__ float warp_sums[PAD/128];
     __shared__ float inverse;
     #pragma unroll
     for(unsigned s=0;s<STREAMS;++s) {
         float values[TILES][4];
+        B injection;if constexpr(MODE!=0)injection=inject[row*STREAMS+s];
         #pragma unroll
         for(unsigned tile=0;tile<TILES;++tile) {
+            unsigned d=tile*512+t*4;uint2 input=make_uint2(0,0);
+            if(d<dims)input=lie_bf16_vector::load4(h+((size_t)row*STREAMS+s)*dims+d);
             #pragma unroll
             for(unsigned j=0;j<4;++j) {
-                unsigned d=tile*512+t*4+j;float value=0;
+                float value=0;
                 if(d<dims) {
-                    size_t at=((size_t)row*STREAMS+s)*dims+d;value=__bfloat162float(h[at]);
+                    value=lie_bf16_vector::component(input,j);
                     // Original final machine artifact contracts the BF16 blend.
-                    if constexpr(MODE!=0)value=__bfloat162float(__hfma(__float2bfloat16_rn(branch[tile][j]),inject[row*STREAMS+s],h[at]));
-                    if(MODE!=0 || h!=hout)hout[at]=__float2bfloat16_rn(value);
+                    if constexpr(MODE!=0)value=__bfloat162float(__hfma(__float2bfloat16_rn(branch[tile][j]),injection,
+                        lie_bf16_vector::element(input,j)));
                 }
                 values[tile][j]=value;
             }
+            if(d<dims && (MODE!=0 || h!=hout))lie_bf16_vector::store4(hout+((size_t)row*STREAMS+s)*dims+d,
+                lie_bf16_vector::pack4(values[tile]));
             // Match the released/checked 256-column reduction, including
             // its four-element FMA order and two-warp final addition.
             float sum=__fmul_rn(values[tile][1],values[tile][1]);
@@ -90,19 +115,15 @@ write_norm(lie_cuda_hc_write_norm_args a,const unsigned *guard,float reciprocal_
         __syncthreads();
         #pragma unroll
         for(unsigned tile=0;tile<TILES;++tile) {
-            float y[4];
+            unsigned d=tile*512+t*4;float y[4]={};float4 scale=make_float4(0,0,0,0);
+            if(d<dims)scale=lie_bf16_vector::load_float4((const float*)a.scale.data+s*dims+d);
             #pragma unroll
             for(unsigned j=0;j<4;++j) {
-                unsigned d=tile*512+t*4+j;y[j]=0;
-                if(d<dims) {
-                    size_t at=((size_t)row*STREAMS+s)*dims+d;
-                    y[j]=bf(__fmul_rn(__fmul_rn(values[tile][j],inverse),((const float*)a.scale.data)[s*dims+d]));
-                    normed[at]=__float2bfloat16_rn(y[j]);
-                }
+                if(d<dims)y[j]=bf(__fmul_rn(__fmul_rn(values[tile][j],inverse),lie_bf16_vector::component(scale,j)));
             }
+            if(d<dims)lie_bf16_vector::store4(normed+((size_t)row*STREAMS+s)*dims+d,lie_bf16_vector::pack4(y));
             float sum=__fadd_rn(__fadd_rn(__fadd_rn(y[0],y[1]),y[2]),y[3]);
             for(unsigned offset=4;offset;offset/=2)sum=__fadd_rn(sum,__shfl_xor_sync(0xffffffffu,sum,offset));
-            unsigned d=tile*512+t*4;
             if(!(lane&7) && d<dims)((float*)a.sums.data)[(size_t)row*(STREAMS*dims/32)+s*(dims/32)+d/32]=sum;
         }
         __syncthreads();
