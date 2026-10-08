@@ -38,6 +38,10 @@ position. The original bucket is
 `min(capacity,max(8192,next_power_of_two(position+rows)))`. The primary admits
 `max(8,depth+1)` rows as the original Engine; twins have no graphs. Nonuniform
 recurrent banks refuse the cur[0] key instead of replaying another bank's pointers.
+Following `af7f12ef`, the enclosing engine metadata plan now uses that actual
+resource maximum too. Its previous `depth+1` argument understated the table for
+depth below seven. Explicit startup warm remains `depth+1`. The correction is
+source only and leaves ABI layouts unchanged; checks remain postponed.
 
 The complete possible HOST key table is charged before either allocation against
 the existing whole-family envelope. Capacity262144/rows8 has six buckets, 96 main

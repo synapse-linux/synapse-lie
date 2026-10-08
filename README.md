@@ -33,6 +33,9 @@ whole-engine numerical or performance acceptance is claimed.
 [Capacity source and receipt](docs/CUDA-CAPACITY.md).
 [Resident array ownership](docs/CUDA-RESIDENT-ARRAYS.md).
 [Capture context and private pools](docs/CUDA-GRAPH-CONTEXT.md).
+The current source audit corrects the engine graph-table estimate to the actual
+`max(8,depth+1)` rows; original startup warm still uses `depth+1`. Builds and
+tests remain postponed. [Reviewed correspondence and remaining work](docs/ORIGINAL-SERIAL-SOURCE-AUDIT.md).
 
 The earlier qualified serial loader selected the original C17 O_DIRECT Reader for raw
 embedding upload: 64 MiB pieces, two pinned slots, alternating event reuse and

@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+The engine graph metadata plan now charges the same `max(8,depth+1)` table as
+actual native attachment, preserving the original `depth+1` warm count. No layout,
+function signature or persisted State change; larger correct HOST admission can
+refuse a previously understated ceiling. Uncompiled and untested by owner
+instruction. [Source audit](ORIGINAL-SERIAL-SOURCE-AUDIT.md).
+
 ## Original artifact input — unqualified source
 
 Additive `original_artifacts.h` provides creator-owned startup open/get/close,

@@ -6,6 +6,9 @@
 The first checklist records earlier selected C17 implementations and their
 focused HOST controls at the recorded checkpoints. The new native cold-loader
 selection below is source-only and does not inherit those test results.
+Open qualification entries in that first list can have completed source bodies;
+use the source conversion list below for the implementation status. Configuration,
+builds and all tests remain postponed by the owner's repeated instruction.
 These records do not establish current installed
 CUDA SDK, original-weight numerical identity or matched performance. Numerical
 CUDA/C++ ports remain isolated from C17 control; full CUDA removal is not claimed.
@@ -125,11 +128,16 @@ the actual-client checklist above; they do not replace its acceptance gates.
 - [x] Shared C17 original artifact input, actual model metadata/image digests,
   corrected original CUDA template reference and marker/TokenizerInfo/cubin
   source selection in real serial/collective clients. Preparation is unexecuted.
+- [x] Engine graph metadata admission uses the actual `max(8,depth+1)` resource
+  geometry, while explicit original startup warm stays at `depth+1`.
+- [ ] Finish the selected-path numerical-operation and launch/source audit;
+  constructor/storage/request review does not establish whole-engine parity.
 - [ ] Installed tokenizer, Triton LSE and XGrammar integration acceptance.
 - [ ] Grouped HOST/sanitizer/CUDA/model correctness and matched performance
   acceptance, explicitly deferred until functional integration is complete.
 
 [Original artifact ownership and exact remaining scope](ORIGINAL-ARTIFACTS.md).
+[Reviewed source correspondence and remaining audit](ORIGINAL-SERIAL-SOURCE-AUDIT.md).
 
 Grammar, probability capture, sampling/reduction and copy-drafting source
 ports are present in the shared implementation and selected request path;

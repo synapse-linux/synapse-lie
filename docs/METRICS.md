@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The engine's known graph HOST metadata now uses actual `max(8,depth+1)` row
+geometry, rather than the smaller explicit startup warm count. This corrects
+reserved table bytes at depth below seven; no new metric, measured result or
+physical-fit claim follows. [Source-only correction](ORIGINAL-SERIAL-SOURCE-AUDIT.md).
+
 ## Original artifact storage — unqualified source
 
 `owned_host_bytes` counts retained artifact owner, marker arrays, TokenizerInfo

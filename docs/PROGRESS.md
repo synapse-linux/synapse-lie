@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original serial source audit and graph envelope correction — 2026-10-08
+
+Following `af7f12ef`, source review found the engine's graph metadata plan used
+`depth+1`, whereas original Engine construction and actual native graph attachment
+use `max(8,depth+1)`. Planning now selects the admitted resource maximum. Explicit
+startup warm remains `depth+1`; no kernel, capture policy or thread is changed.
+This corrects known HOST table accounting, not numerical or performance evidence.
+
+The audit records original/native storage, startup, prefill, prefix reuse,
+primary/lazy-twin requests and AR/MTP output/timing correspondence. Whole numerical
+operation/launch review remains open. Original installed artifact preparation,
+C text frontend/HTTP model integration and other separately owned model branches
+are not completed by these source checkpoints. The physical-ID client remains
+the selected comparison path. No configuration, build, preparation, test,
+sanitizer, SDK/GPU/model access or remote operation was performed; the owner's
+test deferral remains in force. [Exact source audit](ORIGINAL-SERIAL-SOURCE-AUDIT.md).
+
 ## Original artifact input source integration — 2026-10-08
 
 Following `f4075f83`, shared C17 `lie_original_artifacts` now consumes original

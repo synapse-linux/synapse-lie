@@ -1,0 +1,75 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Original serial text source audit, 2026-10-08
+
+Scope is the selected single-GPU affine4 Qwen text path at TensorFold pin
+`17c73e189f5e6a5304cda7ea37f086f9c49b4788`, recipe
+`4c0dea8ebe93a1d445d6a716b5a38995ff6e9362`. References below are the independently
+retained source under `third_party/tensorfold-v061-path/src/tensorfold/`.
+This is a manual source review. No preparation, configuration, build, HOST,
+sanitizer, SDK, GPU, model or remote command was run. Tests remain postponed
+by the owner's explicit instruction.
+
+## Graph table correction
+
+Original `families/qwen4_exp/cuda/engine.py` constructs the serial Engine with
+`max_rows=max(8, depth+1)`, then explicitly warms `depth+1` rows. Those are
+different limits: the cache can capture additional request shapes lazily.
+
+Native resources and `lie_cuda_qwen_serial_graphs_enable` already used the
+correct maximum. The engine's advance metadata plan instead passed `depth+1`
+to `lie_cuda_qwen_serial_graph_plan`. It understated the actual graph table
+for depth below seven. The plan now takes `s.model.resources.max_rows`, the
+same admitted resource geometry as attachment. The table still reserves
+`buckets * max_rows * (2 + has_mtp)` entries. Startup warm remains `depth+1`;
+no capture, numerical kernel, cache capacity or inference worker is added.
+
+This changes the known HOST metadata envelope and may correctly refuse a
+ceiling previously admitted using the smaller table. It does not change ABI
+layout or persisted State, and is not a measured throughput improvement.
+Depth/graph/MTP envelope checks remain part of the deferred grouped campaign.
+
+## Reviewed source correspondence
+
+These rows identify the original control/storage decisions and selected native
+bodies inspected. They do not certify every numerical operation or branch.
+
+| Original body | Selected C source | Decisions reviewed |
+| --- | --- | --- |
+| `decode.Engine.__init__/twin` | `cuda_qwen_serial_resources_contract.c`, `cuda_qwen_serial_resources.c`, `cuda_qwen_buffers.c`, `cuda_qwen_slots.c` | At least eight main rows; separate prompt/draft buffers; primary main expert arithmetic uses `moe_prefill=True`; independent twin State shares main/prompt scratch and has no draft buffer or graphs. |
+| `state.State` and original cache construction | `cuda_qwen_slots.c`, cache storage owner | Independent State arrays; decoder KV, index and pooled cache groups precede tail/history/MTP metadata. Main and twin caches remain independent. |
+| `experts.Plan` | `cuda_qwen_buffers_contract.c` | Item allocation keeps the original sixteen-pair plan geometry even when the selected expert kernel uses sixty-four-row tiles. |
+| `engine.FlashNextEngine.__init__` | `cuda_qwen_serial_engine.c`, `cuda_qwen_serial_prompt_warm.c` | Table reads retire before State; conditional locks follow State; graph warm precedes synthetic prefill/reset and request creation. |
+| `graphs.Graphs` | `cuda_qwen_serial_graphs.c`, `cuda_qwen_serial.c`, `cuda_graph_context.c` | Main keys include rows, recurrent parity and context bucket; MTP keys use rows/context; staging precedes capture; graph table maximum and explicit warm count remain distinct. |
+| `decode.warm` | `cuda_qwen_serial_prompt_warm.c` | Zero prompt of `min(prefill_rows+18+1, capacity)`, kept point one token before the end, greedy first sample, kept release and State reset. |
+| `engine._limit` | `cuda_qwen_serial_request.c`, `cuda_qwen_serial_fallback.c` | Reply room reserves primary `depth+1`, including the no-draft twin; nonpositive output requests clamp to one. |
+| `engine._resume/_start_from/_remember` | `cuda_qwen_serial_cache.c`, its contract | Longest strict prefix and first tie; retain ancestors plus selected hit; remove equal keys and retain the last three plus new entry. |
+| `decode.prefill_begin/chunk/prefill` | `cuda_qwen_serial_prefill.c`, its contract, kept owner | Reset/restore and optional resumed MTP tail; chunk/stop/Cut decisions; final logits and residual clones before shifted MTP; full main commit, then boundary snapshot and kept callback. |
+| `engine._decode/_serial` | `cuda_qwen_serial_request.c`, `cuda_qwen_serial_fallback.c` | Primary lookup and lazy twin construction outside prefill timing; branch invalidation inside primary timing; first callback/EOS/count-one return before decode. |
+| `decode.serial_decode` | `cuda_qwen_serial_decode.c`, sample owner | Forward, grammar mask, sample at next absolute position, raw capture, commit, grammar advance and callback order; final device sync precedes end clock. |
+| `decode.mtp_decode` | `cuda_qwen_serial_decode.c`, draft/sample owners | Initial draft, trimmed verification, capture before full accepted-prefix commit, grammar advance over hidden overshoot, bounded returned callbacks, end clock before final unused absorb. |
+| `decode.DecodeResult.tokens_per_second` | `cuda_qwen_serial_decode.c` | TPS uses returned token count minus the prefill token, rather than the internal speculative overshoot count. |
+
+## Remaining completion work and qualification
+
+The checklist distinguishes source conversion from installed acceptance.
+The whole numerical/launch audit is still open; reading constructor/request
+controls does not establish full algorithmic parity. Actual reference-version
+markers, TokenizerInfo and Triton cubins have not been prepared or installed by
+the artifact-loader checkpoint. Its input and consumer bindings are present.
+
+The benchmark's physical-token-ID interface still relies on original external
+rendering/tokenization. It does not provide a native C text frontend or prove
+HTTP original-model integration. Vision and the separately developed MTP work
+require their own integration; serial MTP control bodies here do not qualify
+that fork. EXL3, NVFP4, KV4 and TP execution are outside this selected baseline.
+
+LIE also retains explicit resource ceilings, creator ownership, checked partial
+retirement and numerical guard readbacks/completion observations. Those controls
+must remain visible as additions to the original Python runtime. In particular,
+the graph-warm guard frontier precedes the original final device barrier; it is
+not evidence of faster inference. SDK launch/private-pool semantics, installed
+CPU pow, full State/logit/token identity and matched cold/warm long-context
+performance remain deferred acceptance gates. C17 control and reactive progress
+alone do not imply faster GPU kernels.
+
+[Conversion and integration checklist](ALGORITHM-PARITY.md#source-conversion-and-integration-checklist).
