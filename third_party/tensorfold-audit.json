@@ -126,7 +126,8 @@
       "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
       "source_path": "src/tensorfold/cuda/kernels/qmm_frag.cuh",
       "source_sha256": "d1d3e1f4bc67a25ff336b3c38f4050eae36c08d247e8da7b3e0dbcd6ca79f318",
-      "scope": "Numerical helper copied unchanged except provenance notice",
+      "scope": "Initial MIT numerical helper basis; current complete v0.6.1 helper extension has separate provenance",
+      "current_extension_provenance": "third_party/tensorfold-qmm-decode-v061-audit.json",
       "notice": "third_party/TensorFold-LICENSE"
     },
     {
@@ -134,7 +135,8 @@
       "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
       "source_path": "src/tensorfold/cuda/kernels/qmm.cu",
       "source_sha256": "c38e4d2e50abca9ccae690028e075c76417d59fbcc9bd940e459a7f7a96e44dc",
-      "scope": "Decode numerical kernels retained; ATen includes/launcher replaced by raw C ABI launcher",
+      "scope": "Initial MIT decode numerical basis with raw launcher; current v0.6.1 LaneTile/architecture extension has separate provenance",
+      "current_extension_provenance": "third_party/tensorfold-qmm-decode-v061-audit.json",
       "notice": "third_party/TensorFold-LICENSE"
     },
     {

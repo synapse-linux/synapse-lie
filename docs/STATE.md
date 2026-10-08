@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+Current QMM helper/decode source alignment changes no model State or prefix
+cache lifetime. Immutable numerical guards and the existing pinned memory-parent
+setup registry remain. The original cluster architecture branch is restored;
+source/SDK/numerical acceptance remains deferred. [Scope](CUDA-QMM-DECODE-V061.md).
+
 ## Kernel setup lifetime — unqualified source
 
 The CUDA memory parent now owns bounded C17 setup metadata shared by its pinned

@@ -137,8 +137,12 @@ the actual-client checklist above; they do not replace its acceptance gates.
   shared-memory graphs. NULL standalone calls preserve per-call setup. Parent
   scoping and checked failure differ from upstream static state; unqualified.
 - [ ] Installed setup identity/lifetime, warm/capture and extended ABI acceptance.
+- [x] Complete original v0.6.1 fragment helper body and selected group32 decode
+  numerical source correspondence, including common LaneTile and original
+  architecture branches. SM121 arithmetic is preserved; uncompiled/unqualified.
 - [ ] Finish the selected-path numerical-operation and launch/source audit;
-  constructor/storage/request review does not establish whole-engine parity.
+  QMM body review and constructor/storage/request review do not establish
+  whole-engine parity. Standalone unsummed/unknown-shape paths remain separate.
 - [ ] Installed tokenizer, Triton LSE and XGrammar integration acceptance.
 - [ ] Grouped HOST/sanitizer/CUDA/model correctness and matched performance
   acceptance, explicitly deferred until functional integration is complete.
@@ -147,6 +151,7 @@ the actual-client checklist above; they do not replace its acceptance gates.
 [Reviewed source correspondence and remaining audit](ORIGINAL-SERIAL-SOURCE-AUDIT.md).
 [Current original prefill variants](CUDA-QMM-PREFILL-V061.md).
 [Shared kernel setup ownership](KERNEL-SETUP.md).
+[Current decode and complete shared helpers](CUDA-QMM-DECODE-V061.md).
 
 Grammar, probability capture, sampling/reduction and copy-drafting source
 ports are present in the shared implementation and selected request path;

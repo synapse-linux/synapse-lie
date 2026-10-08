@@ -1,4 +1,16 @@
+<!-- SPDX-License-Identifier: MIT -->
 # CUDA affine32 operator slice
+
+Current source following `74de8835` retains the complete original v0.6.1 fragment
+helper body and selected group32 decode sequence. Numerical arithmetic on SM121
+stays; native guards, contracts and the shared setup registry remain. Original
+architecture branches are restored without claiming older-platform support.
+Builds and tests remain postponed. [Current decode/provenance and limits](CUDA-QMM-DECODE-V061.md).
+
+QMM/HC ABI1 argument layouts were extended by the preceding setup checkpoint;
+every consumer needs a coherent rebuild. The original twelve prefill variants
+and source-only parent-scoped setup supersede the historical five-variant,
+per-call descriptions below. [Current setup contract](KERNEL-SETUP.md).
 
 Current source following `d4d50d28` admits original v0.6.1 prefill tile0..11,
 including the original padded-column copy bounds for 256-wide blocks. The model

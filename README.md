@@ -43,6 +43,9 @@ QMM setup now reuses a bounded C17 registry owned by the shared CUDA memory pare
 through serial/twin/MTP/collective projection bindings. Matching calls skip the
 SDK setter; source is uncompiled/untested and no speedup is measured.
 [Setup lifetime and extended ABI](docs/KERNEL-SETUP.md).
+The original complete QMM fragment helpers and selected group32 decode body are
+now aligned in source with v0.6.1. SM121 arithmetic is preserved; source remains
+uncompiled/unqualified. [Decode correspondence and limits](docs/CUDA-QMM-DECODE-V061.md).
 
 The earlier qualified serial loader selected the original C17 O_DIRECT Reader for raw
 embedding upload: 64 MiB pieces, two pinned slots, alternating event reuse and

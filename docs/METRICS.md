@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The complete QMM helper/decode source alignment adds no metric, resource charge,
+timing or thread. Original common LaneTile constants preserve selected SM121
+launch storage; source comparison proves no measured gain. Deferred build/model
+acceptance remains required. [Source scope](CUDA-QMM-DECODE-V061.md).
+
 Shared kernel setup snapshots now report capacity, occupied/configured entries,
 failed/busy state, last callback result, admitted requests/hits/attempts and
 owned/reserved HOST metadata bytes. CUDA memory admission includes its fixed

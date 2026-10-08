@@ -1,7 +1,8 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: MIT AND Apache-2.0
 // Copyright (c) 2026 TensorFold contributors.
-// Selected numerical port from 191188075bca56a7c71074a79375eb4c1cb22e1c.
-// See third_party/TensorFold-LICENSE; C launch wrappers are LIE-owned.
+// Numerical v0.6.1 source from 17c73e189f5e6a5304cda7ea37f086f9c49b4788.
+// See third_party/tensorfold-v061-path/{LICENSE,NOTICE} and TensorFold-LICENSE.
+// Original numerical helpers/architecture branches; C launch guards are LIE-owned.
 // Lane matmul: acc = fma(xs, b, fma(P, s, acc)) per group in order, K slices set by shape, so no row affects another.
 
 #include "qmm_internal.cuh"
@@ -16,30 +17,13 @@ namespace {
 
 using namespace qmm_frag;
 
-// Tile shapes: BM rows by BN columns a block, WM x WN warps, each warp (BM / WM) x (BN / WN).
-template <int GS, int BM, int BN, int WM, int WN, int STAGES>
-struct Tile {
-    static constexpr int THREADS = WM * WN * 32;
-    static constexpr int MT = BM / WM / 16;               // m16 tiles a warp
-    static constexpr int NT = BN / WN / 8;                // n8 tiles a warp
-    static constexpr int ROW = GS * 2;                    // bytes of one input row a group
-    static constexpr int CHUNKS = ROW / 16;
-    static constexpr int X = BM * ROW;                    // stage bytes: inputs,
-    static constexpr int W = BN * GS / 2;                 // weights,
-    static constexpr int S = BN * 2;                      // scales, biases (bf16),
-    static constexpr int XS = BM * 4;                     // and input sums (fp32)
-    static constexpr int STAGE = X + W + 2 * S + XS;
-    static constexpr int PARTIALS = MT * NT * 4 * THREADS * 4;   // a K slice's partial, parked for the cluster sum
-    static constexpr int SMEM = STAGES * STAGE > PARTIALS ? STAGES * STAGE : PARTIALS;
-};
-
 template <int GS, int BM, int BN, int WM, int WN, int STAGES, bool F32, bool CLUSTER, bool PIPE = false, bool GUARDED = false>
 __global__ void __launch_bounds__(WM * WN * 32) qmm_kernel(
         const __nv_bfloat16* __restrict__ x, const float* __restrict__ xs, const uint32_t* __restrict__ w,
         const __nv_bfloat16* __restrict__ scales, const __nv_bfloat16* __restrict__ biases,
         void* __restrict__ out, float* __restrict__ part, int M, int N, int K, int SK, int npad, int ldx, int group, const unsigned *guard) {
     if constexpr (GUARDED) { if (*guard) return; }
-    using T = Tile<GS, BM, BN, WM, WN, STAGES>;
+    using T = LaneTile<GS, BM, BN, WM, WN, STAGES>;
     extern __shared__ __align__(128) unsigned char buf[];
     const int tid = threadIdx.x, lane = tid & 31, warp = tid >> 5;
     const int wm = warp / WN, wn = warp % WN;
@@ -175,6 +159,9 @@ __global__ void __launch_bounds__(WM * WN * 32) qmm_kernel(
         wait<0>();
         __syncthreads();
         if constexpr (CLUSTER) {
+#if __CUDA_ARCH__ < 900
+            __trap();                                     // no clusters before sm_90: the host never launches this
+#else
             // K slices of a tile form a cluster: slice 0 adds peers' partials in slice order, as reduce_kernel does
             constexpr int E = T::MT * T::NT * 4;
             auto cluster = cooperative_groups::this_cluster();
@@ -202,6 +189,7 @@ __global__ void __launch_bounds__(WM * WN * 32) qmm_kernel(
             }
             cluster.sync();                               // peers keep their memory until slice 0 has read it
             if (slice != 0) return;
+#endif
         }
 #pragma unroll
         for (int i = 0; i < T::MT; ++i)
@@ -248,7 +236,7 @@ __global__ void reduce_kernel(const float* __restrict__ part, void* __restrict__
 
 template <int BM, bool F32, bool CLUSTER, bool GUARDED=false>
 lie_status launch(const lie_cuda_qmm_args& a, const lie_cuda_qmm_sizes& s,lie_error *e,bool partials=false,const unsigned *guard=nullptr) {
-    using T = Tile<32, BM, 64, 1, 4, 4>;
+    using T = LaneTile<32, BM, 64, 1, 4, 4>;
     auto kernel = qmm_kernel<32, BM, 64, 1, 4, 4, F32, CLUSTER, false, GUARDED>;
     lie_status result=lie_qmm_configure(a,reinterpret_cast<const void *>(kernel),T::SMEM,e);
     if(result!=LIE_OK)return result;

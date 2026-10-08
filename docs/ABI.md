@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+The current original QMM helper/decode source increment adds no public field,
+signature or ownership change. Decode now uses the original common LaneTile
+and architecture branches. All common-header consumers need a coherent later
+rebuild; this supplies no installed SDK or older-platform acceptance.
+[Unqualified numerical source scope](CUDA-QMM-DECODE-V061.md).
+
 QMM/HC ABI1 argument structures now append a borrowed opaque `lie_kernel_setup`
 pointer. Containing contracts grow; all source consumers must rebuild together,
 and old binary objects are incompatible. CUDA memory status appends setup

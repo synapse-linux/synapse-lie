@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+The current numerical QMM fragment header retains the complete frozen v0.6.1
+body at17c73e189f5e6a5304cda7ea37f086f9c49b4788. Decode reuses original LaneTile
+and architecture branches; both files retain MIT AND Apache-2.0 with the
+original LICENSE/NOTICE and earlier MIT notice. First-party C17 controls remain
+MIT. Current derivation supersedes the initial numerical basis without changing
+frozen vendor files or historical receipts. No build/test/SDK/model action ran.
+`tensorfold-qmm-decode-v061-audit.json` records exact source identities;
+[reviewed correspondence and limits](../docs/CUDA-QMM-DECODE-V061.md).
+
 Current group32 QMM launch wrappers reuse a first-party MIT C17 setup registry
 owned by their CUDA memory parent. This replaces native per-launch configuration
 with once-per-kernel configuration for selected serial/twin/MTP/collective paths.

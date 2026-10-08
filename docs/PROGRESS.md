@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original QMM decode and complete helper source — 2026-10-08
+
+Following `74de8835`, original/native whole-file comparison shows the selected
+group32 decode arithmetic already matches v0.6.1 apart from LIE guards and raw
+launch ownership. The common header still reflected its older numerical basis.
+It now retains the complete original helper body, including LaneTile, ldmatrix2,
+pair architecture branches and dependency helpers. Decode uses that same
+LaneTile and restores the original pre-SM90 cluster guard. Selected SM121
+arithmetic, dispatch, slice policy, queue/reactive ownership and public ABI stay.
+
+The numerical derivation retains v0.6.1 Apache/MIT notices and a current source
+receipt. Restored architecture branches do not qualify other platforms; generic
+unknown-shape/reduced fallback and standalone Triton sum equivalence remain
+separate. Source review does not prove generated code or performance. No
+configuration/build/preparation/test/sanitizer/SDK/GPU/model/remote action ran;
+the owner's postponement remains in force. [Reviewed scope](CUDA-QMM-DECODE-V061.md).
+
 ## Shared QMM kernel setup source — 2026-10-08
 
 Following `683e314c`, group32 prefill/decode setup now uses a shared creator-owned
