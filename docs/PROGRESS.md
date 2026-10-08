@@ -24,7 +24,9 @@ This is source only: no configure, build, CTest, sanitizer, GPU run or benchmark
 has qualified it. G4 EXL3 table dispatch, G5 ModelOpt/BF16 linears and key
 prefixes, G6 TP2/broader geometry and numerical/source correspondence remain
 open. The current affine4-only model admission cannot load a complete ModelOpt
-checkpoint. Benchmarks remain postponed until those conversions are complete.
+checkpoint. The installed MLX checkpoint's benchmark waits for its selected
+source and correctness gates; other formats need their own parity gate before
+their performance comparison.
 [Operation mapping](ALGORITHM-PARITY.md#fp8-and-nvfp4-ple-table-source-conversion--2026-10-09).
 
 ## BF16 PLE source conversion — 2026-10-09

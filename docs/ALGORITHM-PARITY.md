@@ -46,6 +46,16 @@ while `table_kind` identifies the stored format. Report fields distinguish BF16,
 FP8 and NVFP4 counts. Format-specific scale metadata remains internal to the
 mapped table owner and is not loaded again into the GPU embedding scale.
 
+The subsequent scalar-source check found one format conversion omission: an
+F8_E4M3 table-scale tensor was rejected at metadata binding, whereas original
+`weights.py::table_scale` casts its one element to F32. The mapped FP8/NVFP4
+table owner now admits that scalar dtype and uses the same E4M3 decoder used
+for block scales before applying the existing finite-value guard. This closes
+only the HOST FP8/NVFP4 selected-row scale operation in source. Affine4/BF16
+table scales still take the original GPU pointwise route, whose F8_E4M3 cast
+is absent; an F8 scalar on those paths remains a separate G4 gap. The
+installed MLX checkpoint does not select the FP8/NVFP4 table formats.
+
 G4 remains partial because EXL3 table/codec dispatch is absent. G5 alternate
 linears, prefixes and checkpoint admission, and G6 TP2/broader geometry remain
 open. The original ModelOpt `ple_nvfp4` additionally rejects `--ple-on-ssd`

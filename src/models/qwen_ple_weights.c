@@ -28,8 +28,8 @@ struct lie_qwen_ple_weights {
 };
 static lie_status fail(lie_error *e,lie_status s,const char *m) { if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s; }
 static unsigned scalar_bytes(lie_weight_dtype dtype) {
-    const unsigned widths[]={0,1,1,1,2,2,2,2,4,4,4,8,8,8};
-    return dtype>=LIE_WEIGHT_BOOL && dtype<=LIE_WEIGHT_F64?widths[dtype]:0;
+    const unsigned widths[]={0,1,1,1,2,2,2,2,4,4,4,8,8,8,1};
+    return dtype>=LIE_WEIGHT_BOOL && dtype<=LIE_WEIGHT_F8_E4M3?widths[dtype]:0;
 }
 void lie_qwen_ple_weights_close(lie_qwen_ple_weights **p) {
     if(p && *p) { for(unsigned i=0;i<2;++i)lie_affine4_close(&(*p)->matrix[i]);for(unsigned i=0;i<(*p)->shards;++i)lie_affine4_close(&(*p)->table[i]);
@@ -153,6 +153,7 @@ lie_status lie_qwen_ple_weights_sources(const lie_qwen_ple_weights *w,lie_qwen_p
     }
     *out=v;return LIE_OK;
 }
+static float e4m3_value(uint8_t bits);
 static lie_status read_scale_index(const lie_qwen_ple_weights *w,size_t index,float *out,lie_error *e) {
     if(!w || !out)return fail(e,LIE_INVALID,"Invalid PLE table scale destination");
     if(index==SIZE_MAX) {*out=1.f;return LIE_OK;}
@@ -170,6 +171,7 @@ static lie_status read_scale_index(const lie_qwen_ple_weights *w,size_t index,fl
         v=exponent?ldexpf((float)(1024+mantissa),(int)exponent-25):ldexpf((float)mantissa,-24);
         if(bits&32768)v=-v;break;
     }
+    case LIE_WEIGHT_F8_E4M3:v=e4m3_value((uint8_t)bits);break;
     case LIE_WEIGHT_F64: {double value;_Static_assert(sizeof(double)==8 && DBL_MANT_DIG==53,"IEEE binary64 required");memcpy(&value,&bits,8);v=(float)value;break;}
     case LIE_WEIGHT_I8:case LIE_WEIGHT_I16:case LIE_WEIGHT_I32:case LIE_WEIGHT_I64: {
         unsigned width=(unsigned)p->bytes*8;
