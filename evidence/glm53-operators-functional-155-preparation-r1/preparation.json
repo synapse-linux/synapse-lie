@@ -1,0 +1,33 @@
+{
+  "at": "2026-10-08T12:05:18.922317+00:00",
+  "local_IPs": [
+    "127.0.0.1",
+    "172.17.0.1",
+    "192.168.5.155"
+  ],
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "filesystem_UUID": "24ff5532-42ad-4d4e-87ca-fd7ea9f8192a",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "registry_last": {
+    "event": "release",
+    "run_id": "glm53-mmq-functional-r1",
+    "at": "2026-10-08T11:12:11.981384+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "lease": {
+      "device": 52,
+      "inode": 110474256
+    },
+    "actual_exit_code": 0,
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "collection_sha256": "5bcaa1b8e7657b13e5e3d714ae45747fc52c04759b8aa79760b0fca232f29a3e"
+  },
+  "envelope_sha256": "0a5f1c58f92c22f0276e8850afb924318c426aa3697f9af1c0dd1e702eb07ebb",
+  "GPU_run": false,
+  "original_weight_access": false,
+  "runner_change": "Only test_glm53_kda_gpu basename admitted; parser grammar/lifetimes/lease/guards unchanged"
+}

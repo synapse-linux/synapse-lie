@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-operators-functional-r1-hc",
+  "at": "2026-10-08T12:25:00.538742+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 2930524,
+    "start": 490402974,
+    "group": 2930288,
+    "state": "R"
+  },
+  "plan_sha256": "31b98892f398d568267f8cbe56503c40bde43ed0ed911cf7ad8b622112ff42b3",
+  "preflight": {
+    "at": "2026-10-08T12:25:00.538736+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      68.375
+    ]
+  }
+}

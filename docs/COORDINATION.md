@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM .155 eight-mode r1 released —2026-10-08 UTC.
+Frozen envelope0a5f1c58 receives all four exact NON-USE declarations before fresh
+local/global/source/binary/resource checks and original lease52/110474256 EX|NB.
+Eight retained new-only operator modes complete39.334653s; every child/runner/
+independent stage closure/controller exits0, CPU peak86°C. No old qualified
+control, original weights, performance benchmark, build or other host is used.
+Every stage is collected/hash-verified and independently closed before the next.
+Final release12:25:01.317929/SHAff7191a7 and strong12:25:01.376443 precede
+independent enclosing closure12:26:40.963636/SHA6a472592: all16 recorded
+identities/nine groups absent, global KFDempty, original lease free, hashes intact.
+All four final notifications succeed. GLM OWN .155/.157/.161/.158/TB ALL NONE;
+no live handle, lease, waiter, reservation, queued intent or future grant.
+Root's existing exact .161 recall-scope non-use remains; peers' unrelated host
+ownership is not accessed or transferred. Component passes do not qualify
+complete-model state/quality/fit/rates.
+[Exact envelope](../config/glm53-operators-functional-155-r1-envelope.json),
+[actual outputs/exits/hashes](../config/glm53-operators-functional-qualification.json),
+[scope and limits](GLM53-OPERATORS-GPU-QUALIFICATION.md).
+
 GLM .155 MMQ r1 released —2026-10-08 UTC. Source-aligned candidate2c173cd0,
 planeb76f7bb, existing --mmq-only binary46080788; all four peers declare exact
 NON-USE through collection/hash/independent closure/original release/notifications.

@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-operators-functional-r1-dsa-state",
+  "at": "2026-10-08T12:24:23.037185+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 2930305,
+    "start": 490399224,
+    "group": 2930288,
+    "state": "R"
+  },
+  "plan_sha256": "2a422cbabbc8d6b3c68857a1ed58e7de56d03d5befac367f5bb5ee1c5515c3b6",
+  "preflight": {
+    "at": "2026-10-08T12:24:23.037180+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      55.0
+    ]
+  }
+}

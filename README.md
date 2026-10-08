@@ -1,152 +1,79 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-This branch is integrating GLM5.3-Flash from the retained Q2 checkpoint.
-**GLM now generates a correct first response from the original weights on
-.155, through all45 GPU layers and the owned C17 session, and completes
-the existing shared-core benchmark on .157.**
+This branch integrates the original antirez GLM5.3-Flash model from the
+retained Q2 checkpoint. The owned C17 session generates a correct first response
+through all45 original-weight GPU layers on .155 and completes the existing
+shared-core benchmark on .157. The newly optimized graph has passed its prepared
+operator comparisons; complete-model state, quality, fit and speed remain open.
 
-Implemented: C17 GGUF catalog and exact original-format binding, KDA/DSA state
-contracts, glm4 byte-BPE tokenization, original-format projections, KDA/DSA
-GPU operators, mHC/experts and an owned C17 session/greedy generation CLI.
-On .155 the original USB vocabulary passes96 serial-reference/roundtrip cases;
-Five host CTest entries cover parser/tokenizer/state, session lifetime and the
-common executor ABI; native ASan/UBSan/LSan qualification is recorded separately.
-The GPU KDA operator passes17
-causal steps at1/2/64 heads, comparing outputs and full states. These component
-results are separate from the first original-model response:24 prompt tokens,
-13 generated, correct2+2 answer and genuine stop, GPU/runner0. Broad task
-quality, HTTP and long-context curves remain unqualified.
+LIE owns GGUF binding, glm4 byte-BPE tokenization, model/session state, reactive
+scheduling and publication. Private HIP numerical ports reuse the selected
+Qwen IQ2_XXS/Q2_K/Q4_K/Q8_0 vector and matrix bodies. The original Flash KDA/DSA,
+mHC, router, clamp and ordered expert sums remain model-specific.
 [Functional integration](docs/GLM53-FIRST-GENERATION.md),
-[build and contracts](docs/GLM53-CONTRACT.md),
-[upstream numerical provenance](THIRD_PARTY_GLM.md).
-The owned GLM provider now links into the existing
-[`synapse-lie-bench`](docs/GLM53-LIE-BENCH.md), with its original C17 core,
-report and graph sources. No separate GLM benchmark executable is introduced.
-The first native .157 sample completes exactly 2048 real prompt tokens and
-128 confirmed output tokens: PP3.635596961/TG2.349629638 tokens/s, process0,
-C1/greedy/Low/cacheoff, one repetition and zero warmups. This is the initial
-sequential GLM baseline, not a gain over Qwen. Native graphs and full timings
-are linked in the benchmark documentation. The separate .155 ROCr-origin
-408-byte GPU LeakSanitizer failure remains preserved and unsuppressed.
-Selected Qwen IQ2_XXS/Q2_K/Q8_0 numerical kernels are now copied byte-for-byte
-and build through a private LIE launch wrapper. The explicit
-`LIE_GLM53_QWEN_PROJECTIONS=ON` graph composition uses
-shared prepared gate/up inputs. Its759 new synthetic GPU checks pass; original
-Q2/Q4 Flash geometry passes36981 additional checks. The Q4/phase candidate's
-unchanged .157 PP2048/TG128 sample measures8.471241574/3.766202211 tokens/s,
-versus the saved baseline3.635596961/2.349629638 (+133.008%/+60.289%).
-This is one observation; the long continuation differs from the F32 control,
-so Q8_1 activation preparation still needs broad GLM quality checks.
-The C17 last-known-token head slice now measures PP8.885479445/TG3.775221353
-on the same .157 input, +4.890% PP over the saved Qwen-path control. All128
-output IDs match that control; the0.239% TG variation does not establish a
-decode gain. Broad quality relative to the original F32 graph remains open.
-Its [full comparison](docs/GLM53-LIE-BENCH.md) retains executor and wall timings.
-A separate default-OFF
-`LIE_GLM53_GPU_SCOPES` candidate queues dependent kernels and drains before
-public completion; it passes host checks and awaits GPU/model/performance gates.
-The default-OFF LIE_GLM53_BATCH_PREFILL candidate now wires selected Qwen
-matrix kernels and device expert maps into the full layer-wise C17 prefill,
-with bounded buffers and causal KDA/DSA state. It builds inside the existing
-benchmark; focused host and native sanitizer checks now pass8/8. Gate/up and
-compatible Q/K share activation preparation, and each MoE layer prepares
-device maps once for gate/up/down with an explicit scoped epoch.
-The original Q8 per-head DSA projections now also use the selected Qwen MMQ
-channel strides directly, without a transpose or per-head host loop. C17 checks
-the actual Flash rank3 bindings and accounts for the quantizer's K512 padding.
-Original BF16 mHC and DSA indexer projections group four tokens while retaining
-the existing F32 FMA/reduction sequence. Split/collapse fuse, and expansion
-reuses four-stream vector reads. RMS remains separate; no activation narrowing
-is added. Their original-body GPU comparison is prepared, compiled and unrun.
-The prefill selector now adapts Gufo/DeepSeek signed score/index keys,
-bounded partial radix selection and ordered top512 to Flash causal pool4
-queries. Larger inputs stream the same keys without extra global scratch.
-Original scalar scoring/decode/attention controls remain unchanged. The existing
-DSA fixture prepares full original-body output/score comparisons, including
-causal/ragged queries, signed zero, ties and non-finite rows; it is unrun.
-The remaining Q8_0 K128 low-rank projections and F32 router now also reuse
-weights over four tokens with the owned F32 FMA/reduction sequence. Their
-actual roles are checked in C17; the scalar matrix fallback is excluded from
-the candidate graph. No weight padding, activation narrowing or scratch is
-added. The existing numerical fixture prepares a full original-body comparison
-through2048 tokens; it is compiled and unrun.
-The44-buffer layout keeps the same total planned bytes. No new GPU trial
-has run. Numerical/state parity, quality, launch refinements and performance
-remain open; the owner holds further GLM GPU trials.
-KDA prefill query normalization now matches the original decode's F32 factor
-association. Whole/split suffix output/state comparisons are prepared in the
-existing KDA fixture, compiled and unrun; GPU/state/model acceptance stays open.
-The existing numerical fixture now also prepares dense/routed/group/head MMQ
-comparisons, including same-map shared→unique down and actual288 banks/64 heads.
-Only its independent CPU map/format reference checks have run; GPU comparisons
-remain unrun. No original-model workload or benchmark tool is replaced.
-The DSA causal/pooling review now checks whole/split suffix addressing and
-retained tail bytes locally. All15 typed buffers require natural alignment
-before state mutation. The existing DSA fixture prepares full cache/tail/
-output comparisons to original token-wise GPU execution and future-row
-perturbations; it is compiled and unrun. Its synthetic F16 reference now handles
-subnormal rounding and Inf/NaN correctly; production precision is unchanged.
-Focused candidate/default and native ASan/UBSan/LSan checks pass locally.
-Prefill DSA attention now shares latent key/value reads over two query heads,
-retaining each head's original F32 dot, softmax trees and selected-slot sum.
-Decode/control attention is unchanged. Offline compiler output has no private
-spills but doubles per-CTA LDS; no runtime gain or quality acceptance follows.
-Those14 prepared full-state GPU cases remain unrun. Existing host executables
-stay hash-identical and their saved sanitizer results are reused without rerun.
-Prefill index scores now share one original F16 pooled key among eight waves.
-Each wave maps the original128-lane F32 reduction onto32 lanes; products retain
-their separate rounding and head/weight accumulation stays ascending.
-Decode/control scoring is unchanged. Source CTA barriers fall288→2, with higher
-static register use; no runtime gain or numerical acceptance is inferred.
-The existing fixture now prepares15 cases, adding non-finite index queries/weights.
-All GPU cases remain unrun under the owner hold.
-[Implementation and remaining gates](docs/GLM53-BATCH-PREFILL.md).
-The same opt-in composition now keeps decode expert IDs/weights on device.
-It reuses original Qwen vector bodies over eight slots, with shared gate/up
-preparation and distinct down inputs; it adds no quantization or workspace.
-C17 drains and checks faults/finite staging before publishing logits/frontier.
-Prefill's final cancellation check now follows file identity validation;
-four native final-boundary cases preserve the complete caller output and position.
-The host graph also checks shared KDA/DSA handles across mixed prefill/decode
-calls and one-token prefill at the2048 boundary; numerical state remains unqualified.
-Focused host and native sanitizers2/2 pass. The existing numerical fixture
-prepares seven coupled decode cases against original vector launches, including
-packing, ordered output, invalid IDs and refusal before mutation. They compile
-but remain unrun; GPU outputs/state/quality and speed remain unqualified.
-[Decode implementation and limits](docs/GLM53-DECODE-EXPERTS.md).
-Candidate decode now also reuses the existing Qwen Q8 vector for both64-head
-DSA projections, with checked actual shapes and existing scratch. Prefill and
-scalar controls retain their dispatch. Focused host/native sanitizer2/2 pass;
-eight new numerical cases are compiled and unrun. Q8_1 activation quality and
-complete-graph speed remain unqualified; no GPU host is occupied.
-[Decode head implementation and limits](docs/GLM53-DECODE-HEADS.md).
-Candidate decode also reuses the original Qwen Q8 vector for actual KDA
-128→8192 roles, correcting a K256-only host guard. Prefill retains direct F32;
-no workspace or stored format changes. Host/native sanitizer2/2 pass; four
-numerical cases compile and remain unrun, with full-model quality still open.
-[Low-rank decode reuse and limits](docs/GLM53-DECODE-LOWRANK.md).
-The existing native graph now checks exact captured tensor offsets and phase
-dispatch across all810 projection roles, including equal-shape role/layer swaps.
-Focused host/native sanitizer2/2 pass. Production and frozen benchmark sources
-are unchanged; these binding checks establish no new GPU quality or rate.
-[Complete projection coverage and limits](docs/GLM53-PROJECTION-COVERAGE.md).
-The private vector wrapper now also protects live expert maps from overlapping
-input/scratch/output/weight views before packing. An exact-wrapper host regression
-fails on the old code and passes320 checks with native sanitizers after correction.
-Numerical bodies and phase/resource contracts remain unchanged.
-[Map lifetime correction and limits](docs/GLM53-VECTOR-MAP-LIFETIME.md).
-The existing KDA fixture is now rebuilt and linked to the current candidate
-archives; all other prepared binaries remain exact. Nine existing comparison
-modes are hash-bound in an unadmitted inventory, with explicit component/model/
-performance gates. No GPU test or new benchmark is introduced.
-[Candidate validation preparation](docs/GLM53-OPTIMIZED-VALIDATION.md).
-The first actual .155 MMQ comparison now passes all31 prepared cases, including
-full original-GPU output bytes, actual head strides and live-map guards.
-Source and benchmark remain unchanged; complete-model state/quality/fit/rates
-remain unqualified. The bounded functional window is independently closed.
-[Actual GPU scope and limits](docs/GLM53-MMQ-GPU-QUALIFICATION.md).
-See the [graph integration](docs/GLM53-QWEN-PROJECTIONS.md), [reuse map and specific
-GLM operators](docs/GLM53-Q2-REUSE.md) and [source receipt](config/glm53-qwen-quant-port.json).
+[contracts](docs/GLM53-CONTRACT.md),
+[numerical provenance](THIRD_PARTY_GLM.md).
+
+The default-OFF batch/scoped candidate evaluates up to2048-token blocks
+layer-wise, reuses packed gate/up and compatible Q/K inputs, prepares one device
+expert map per MoE layer and removes intermediate decode route transfers.
+BF16 mHC/indexer and direct Q8 K128/F32 router prefill preserve their original
+F32 arithmetic. KDA shares one causal recurrent frontier; DSA retains pool4,
+F16 latent/pool, causal selectors and ordered attention. C17 FIFO dependency
+scheduling drains before finite/fault/cancellation-checked publication.
+Callbacks, concurrency and C1 throughput remain separate measured hypotheses.
+
+Actual .155 comparisons now pass in all nine prepared modes. The31-case MMQ
+result is retained; only the eight previously unrun modes execute in the latest
+39.334653-second serial sequence:
+
+| Component | Passed prepared coverage |
+|---|---|
+| MMQ |31 matrix/group/head/live-map cases |
+| KDA prefill | Nine whole/split/warm-state cases |
+| DSA state / selector |15 state cases and19 selector cases |
+| Decode low-rank / heads / experts | Four K128, eight64-head and seven coupled routing cases |
+| mHC/BF16 / direct prefill | Eight compositions plus16 projections, and36 direct trials |
+
+Original full GPU arrays, states or packed outputs match their corresponding
+controls. Independent references retain their exact scoped limitations: some
+dots depend on packed activations, and the KDA2048-token case has one head.
+Synthetic experts and1M selectors do not establish original-model fit or
+context serving. Large byte/assertion counters are not task-quality samples.
+CPU peak is86°C; every child/runner/closure exits0, and all owned groups retire.
+The original .155 lease is free, global KFD empty and all four peers notified.
+No original model, new build directory, .157 workload or benchmark is used in
+these comparisons.
+[Actual operator results and remaining gates](docs/GLM53-OPERATORS-GPU-QUALIFICATION.md),
+[retained MMQ result](docs/GLM53-MMQ-GPU-QUALIFICATION.md),
+[candidate inventory](docs/GLM53-OPTIMIZED-VALIDATION.md).
+
+Native controls separately verify all810 projection identities/phase entries,
+mixed prefill/decode bindings, atomic context refusal, map overlap rejection
+and final cancellation publication. Their saved sanitizer results are retained;
+CPU fixtures do not qualify original-model GPU state or arithmetic.
+[Projection coverage](docs/GLM53-PROJECTION-COVERAGE.md),
+[map lifetime](docs/GLM53-VECTOR-MAP-LIFETIME.md),
+[implementation](docs/GLM53-BATCH-PREFILL.md).
+
+GLM uses the existing synapse-lie-bench; no separate benchmark tool is added.
+The latest completed partial-graph .157 sample remains PP8.885479445 /
+TG3.775221353 tokens/s on2048 physical input tokens, context4096, chunk2048,
+C1/greedy/Low/cacheoff, TG128, zero warmups and one repetition. This predates the
+complete optimized batch graph. Its128 output IDs match the newer Qwen-path
+control, while the continuation differs from the original F32 control.
+Original stored formats are unchanged; Q8_1 activation packing still requires
+independent full-model quality acceptance. The separate408-byte ROCr
+LeakSanitizer failure remains preserved and unsuppressed.
+[Original benchmark evidence and graphs](docs/GLM53-LIE-BENCH.md).
+
+Remaining gates are full-size2048 operator geometries, persistent mixed-phase
+GPU state and cancellation/fault retirement, independent original-model quality,
+fit and unchanged canonical performance after fresh admission. GLM HTTP/tools,
+constrained templates, prefix transfer, MTP, vision and multisequence serving
+remain absent or deferred. General LIE server support does not qualify them.
+[Current requirement audit](docs/GLM53-Q2-REUSE-AUDIT.md),
+[reuse roadmap](docs/GLM53-Q2-REUSE.md).
 
 Reference order is LIE/Qwen, then Gufo including its DeepSeek antirez port,
 then kyuz0/ds4 `main-gfx1151`. The target is exclusively GLM5.3-Flash;

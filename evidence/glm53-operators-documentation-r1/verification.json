@@ -1,0 +1,44 @@
+{
+  "at": "2026-10-08T12:37:49.660178+00:00",
+  "actual_exit_code": 0,
+  "qualification_sha256": "a76cfb829304cdfde31c35d7e58d6a48fb1cfc0287553e597ebeeb9c0f355326",
+  "raw_artifacts_verified": 98,
+  "retained_unchanged_counts": {
+    "artifact_sha256": 8,
+    "unchanged_model_source_sha256": 36,
+    "selected_numerical_source_sha256": 21,
+    "fixture_source_sha256": 23
+  },
+  "frozen_benchmark_files_verified": 333,
+  "historical_execution_documentation": [
+    {
+      "path": "docs/GLM53-Q2-REUSE-AUDIT.md",
+      "at_execution_sha256": "79a2fa6feb940e026a0ffa95e1ff97d7b1b9357d9a2e88bdb69a6fb8f099f659",
+      "preserved_at_commit": "8b1b24b4f780a91b261862e6b0550cf0c88ff09c",
+      "current_sha256": "7f33372f7a25d61335e369b3007993c3758887360a8202a6860c427c3d4e9364",
+      "change_scope": "Documentation only, after full release and four notifications"
+    },
+    {
+      "path": "docs/GLM53-OPTIMIZED-VALIDATION.md",
+      "at_execution_sha256": "9644d520b82dddffc2a1ca5d4b5a9afd865f4b9e91b1e537e9ded9133265ed79",
+      "preserved_at_commit": "8b1b24b4f780a91b261862e6b0550cf0c88ff09c",
+      "current_sha256": "36b84d06c48256407660ca1d84ca9ba50c77d7afd55c61a867de3c13edca174a",
+      "change_scope": "Documentation only, after full release and four notifications"
+    }
+  ],
+  "current_document_sha256": {
+    "README.md": "c4147de32f2e9a78dee548ab2f7923604c9116a3c59d146cefbfb44222de2b67",
+    "docs/PROGRESS.md": "f76ccc21d9109e047db5c906a7ec738aa415f4aee385f5fe7e2053381bb5b616",
+    "docs/COORDINATION.md": "9485a9ae5d9d08b3eeecdccb17fe55136e9d3f3f95fb179d0481507a78d6249e",
+    "docs/GLM53-Q2-REUSE.md": "6f87a442a13842c51f4ee5372f80e1400ffb521f9246d569db803fc94bfe852f",
+    "docs/GLM53-Q2-REUSE-AUDIT.md": "7f33372f7a25d61335e369b3007993c3758887360a8202a6860c427c3d4e9364",
+    "docs/GLM53-OPTIMIZED-VALIDATION.md": "36b84d06c48256407660ca1d84ca9ba50c77d7afd55c61a867de3c13edca174a",
+    "docs/GLM53-OPERATORS-GPU-QUALIFICATION.md": "6c2e04c9a7dd41736dff5cb80ea0f8f4ee83f97cb6e1c7d436762f1b3408dec3"
+  },
+  "Q2_history_suffix_unchanged": true,
+  "all_eight_actual_passes_verified": true,
+  "all_four_release_notifications_verified": true,
+  "new_GPU_or_model_execution": false,
+  "host_fixture_or_sanitizer_rerun": false,
+  "goal_met": false
+}

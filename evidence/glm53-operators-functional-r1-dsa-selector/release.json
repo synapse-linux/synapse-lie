@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-operators-functional-r1-dsa-selector",
+  "at": "2026-10-08T12:24:57.991585+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "631116b0c27c38a7f3fc8f5d7d4225a6e9d6e9470f24483d16af43272cfca6e3"
+}

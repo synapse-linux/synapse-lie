@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-operators-functional-r1-decode-experts",
+  "at": "2026-10-08T12:24:58.993371+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 2930516,
+    "start": 490402820,
+    "group": 2930288,
+    "state": "R"
+  },
+  "plan_sha256": "8b48e5e5759a90555da23a18524ff71dd5305020c2b023f181cdcc10a5c27c16",
+  "preflight": {
+    "at": "2026-10-08T12:24:58.993365+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      71.375
+    ]
+  }
+}

@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash remaining operator modes actually pass on .155 —2026-10-08.
+The existing KDA/DSA/numerical binaries complete all eight previously unrun modes
+once in39.334653 seconds. Full original GPU bytes and scoped independent
+references pass; old MMQ/vector/Q2/UD controls are not replayed. All GPU children,
+runners, stage closures and controller exit0; CPU peak86°C. No original-model
+access, benchmark, build, new numerical source or other-host action occurs.
+The runner changes only its permitted KDA executable name.
+Final release12:25:01.317929UTC/SHAff7191a7; each original release precedes
+the next child. Independent enclosing closure12:26:40.963636/SHA6a472592
+verifies16 recorded identities/nine groups absent, global KFDempty, original
+lease52/110474256 free and hashes intact; all four peers receive notification.
+OWN ALL hosts NONE, no live handle/lease/waiter/reservation/queued GPU intent
+or future grant. Missing full-size geometry, complete-model persistent state,
+independent quality, fit and canonical performance remain open. Execution
+evidence snapshot is192453 bytes; documentation updater syntax1 is preserved
+separately, corrected before any write and never causes a GPU replay.
+[Actual tested coverage and remaining gates](GLM53-OPERATORS-GPU-QUALIFICATION.md).
+
 Flash MMQ actually passes on .155 —2026-10-08.
 Existing --mmq-only completes31 matrix/group/head/live-map cases with all tested
 original-GPU output bytes matching. Sampled conditional FP64 maximum error

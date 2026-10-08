@@ -8,10 +8,12 @@ plan or permission to use a GPU. At preparation the agent imposed an ALL-host
 hold; the later qualification resolves that overly broad interpretation against
 the owner's existing .155 authorization and source-alignment condition.
 This historical preparation requests no host, lease, waiter, run window or
-future reservation. Subsequent source-aligned .155 MMQ qualification follows
-the existing functional authorization and fresh specific admission, and is now
-independently closed.
-[Actual31-case result](GLM53-MMQ-GPU-QUALIFICATION.md).
+future reservation. Subsequent source-aligned .155 qualification follows the
+existing functional authorization and fresh specific admission. The31-case
+MMQ result and all eight remaining prepared modes now pass and are independently
+closed. Neither promotes complete-model quality, state, fit or rates.
+[Retained MMQ result](GLM53-MMQ-GPU-QUALIFICATION.md),
+[actual eight-mode result and limits](GLM53-OPERATORS-GPU-QUALIFICATION.md).
 
 This corrects a concrete artifact gap: test_glm53_kda_gpu predated the current
 GPU archive and was absent from the latest artifact receipt. One local offline
@@ -30,7 +32,8 @@ error exits2 and is retained separately. Neither is a numerical rejection.
 ## Existing comparisons and current execution status
 
 All options below belong to existing fixtures in .deps/glm53-mmq-candidate.
-The first --mmq-only execution now passes; the other eight remain unrun.
+All nine modes now pass: --mmq-only is retained without replay, and the eight
+remaining modes execute once under a separate frozen serial envelope.
 The manifest includes their exact argv, executable hashes and source inventory.
 Case counts describe different units; they are not a combined quality score
 or observed passing checks.
@@ -47,11 +50,17 @@ or observed passing checks.
 | test_glm53_dsa_gpu | --selector-only |19 frontier/transition/non-finite cases | Planned1M selector inputs do not prove model fit |
 | test_glm53_dsa_gpu | --batch-state-only |15 state/score/attention cases | Synthetic state, not all11 original-weight DSA layers |
 
+The latest eight-mode serial sequence completes in39.334653 seconds, with
+actual GPU/runner/stage-closure/controller exits0 and CPU peak86°C. All owned
+identities/groups retire, global KFD is empty and the original lease is free;
+all four peers receive exact final notifications. No original model, performance
+benchmark, new build or other-host access occurs.
+
 These modes compare unchanged original GPU bodies and use their existing
 independent references/tolerances. Old qualified vector/Q2/UD controls are
 retained and are not scheduled again. Some fixtures open a HIP context after
 argument parsing: invoking them, including an unsupported --help, is not a
-safe substitute for source inspection while the hold is active.
+safe substitute for source inspection before fresh GPU admission.
 
 ## Admission of future scopes
 
@@ -66,7 +75,8 @@ window. Collection, owned full-cgroup retirement, device retirement and release
 of every original lease must complete before closure is reported. Observation
 timeouts never justify starting a replacement job.
 
-Component passes would still leave complete45-layer persistent state,
+These component passes still leave missing full-size2048 geometries,
+complete45-layer persistent state,
 mixed prefill/decode, fault/cancellation retirement, original-weight memory fit
 and independent full-model quality unproven. The model-quality protocol must be
 fixed before its admission; a2+2 response, packed-input oracle or match to a newer

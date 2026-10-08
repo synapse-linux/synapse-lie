@@ -1,0 +1,68 @@
+{
+  "prompt": "GLM OWN ALL NONE; proposal/INTENT .155 ONLY, not a reservation. Exact envelope 0a5f1c58f92c22f0276e8850afb924318c426aa3697f9af1c0dd1e702eb07ebb: eight serial NEW-only functional modes KDA9, DSA15+19, lowrank4, heads8, experts7, HC24, direct36; no MMQ/old-control rerun. Source 8b1b24b4 + runner allowed KDA-name only; retained binaries 241b74/9ea409/460807. Boot0313add9, FS24ff5532, original lease52/110474256; fresh global/source/EXNB admission each child120s, enclosing1200s; independent strong closure before next; stop first failure, no replay. No original-model access, benchmark/rate, build, deps, service/tuning, other host or .157/.161/.158/TB intent. Please declare specific .155 NON-USE/no handle/client/lease/waiter/reservation through this envelope's eight stages, collection/hash/strong closures/original releases/all4 notifications; no future grant. Existing root .161 recall-scope NON-USE remains.",
+  "threads": [
+    "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+    "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
+    "01a0fb43-105f-7bc3-98b8-84d12528db0d",
+    "01a0fb73-1367-7313-b771-6e721a4155bc"
+  ],
+  "results": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0f71e-b42a-7f80-b04b-780e3c4bd45c\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0fb43-105f-7bc3-98b8-84d12528db0d\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0fb73-1367-7313-b771-6e721a4155bc\"}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  ],
+  "point_ack": {
+    "thread": "01a0fb73-1367-7313-b771-6e721a4155bc",
+    "envelope_sha256": "0a5f1c58f92c22f0276e8850afb924318c426aa3697f9af1c0dd1e702eb07ebb",
+    "declaration": "Confermo per l’intero envelope GLM su `.155`: nessun job, client, handle, lease, waiter o prenotazione da questo worktree; non avvierò attività in alcuna delle otto fasi. Non ho intenzioni o conflitti sugli altri host. Questa dichiarazione non è ammissione né prenotazione futura; restano necessari i controlli globali/in-lease e le chiusure indipendenti per ogni fase.",
+    "reply_turn": "01a11b6d-6888-7702-bd1f-18ec456c9e57",
+    "completedAt": 1791461524,
+    "source": "read_thread exact delegated proposal / final_answer"
+  },
+  "construction_diagnostic": "Earlier exec failed ReferenceError before any sends or host/GPU operation; corrected message-only orchestration, all four actual sends succeeded."
+}

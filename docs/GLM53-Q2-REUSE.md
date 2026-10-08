@@ -12,12 +12,15 @@ Qwen results are not GLM results. No GPU reservation follows from this review.
 The owner requires implementation alignment before further GLM GPU trials.
 The last .157 head-only diagnostic remains closed. After source alignment, the
 owner's existing .155 functional authorization supports a bounded component
-comparison:31 MMQ cases now pass and its window is independently closed.
+comparison:31 MMQ cases and all eight remaining prepared modes now pass.
+Every window is independently closed; the eight new modes take39.334653 seconds
+without original weights or a benchmark.
 The agent's prior ALL-host hold exceeded the conditional owner instruction;
 it does not add a new approval requirement. No GLM lease, job, reservation or
 future grant remains. Saved rates still describe their exact partial graph,
 not the newly connected optimized integration.
-[Actual component evidence and precise limits](GLM53-MMQ-GPU-QUALIFICATION.md).
+[Retained MMQ evidence](GLM53-MMQ-GPU-QUALIFICATION.md),
+[actual remaining operator coverage and limits](GLM53-OPERATORS-GPU-QUALIFICATION.md).
 
 | Required coverage | Current implementation | Work before another performance trial |
 |---|---|---|
@@ -36,8 +39,8 @@ The current candidate artifact preparation now includes the KDA fixture,
 which predated the GPU archive and was not bound by the latest receipt.
 Its C17 fixture rebuild/offline relink succeeds; other binaries and all
 production/numerical sources are unchanged. Nine existing new-only comparison
-modes are pinned, compiled and unrun. This closes preparation, not GPU admission
-or actual model acceptance.
+modes are pinned and subsequently pass their actual .155 comparisons. Their
+component scope does not establish complete-model acceptance or speed.
 [Validation inventory and limits](GLM53-OPTIMIZED-VALIDATION.md).
 
 The existing native graph now checks exact captured tensor identity and
@@ -81,7 +84,8 @@ head groups; their full numerical kernels do not match Flash arithmetic.
 The original scalar attention remains unchanged for decode/control. The
 candidate doubles per-CTA LDS and raises register use, so source reuse is
 not a speedup claim. The existing full-state GPU comparison now also prepares
-mixed finite/invalid head pairs; all14 synthetic cases remain unrun.
+mixed finite/invalid head pairs. The final15-case DSA state cohort passes full
+original GPU state/output bytes; complete-model quality and speed remain open.
 [Exact source, offline compiler and remaining acceptance](../config/glm53-attention-pairs-qualification.json).
 
 The prefill index score candidate shares each original F16 pooled key across
@@ -94,7 +98,8 @@ WMMA equations also differ. No upstream numerical body or precision change
 is imported. Source CTA barriers change288→2; static LDS512→640,
 VGPR9→18 and SGPR22→52 with zero private bytes are not runtime gains.
 The scalar score/control is unchanged. The existing fixture adds non-finite
-index queries/weights, for15 compiled and unrun full-state cases.
+index queries/weights; all15 full-state cases now pass original GPU state,
+score/output and causal future-exclusion comparisons.
 Saved unchanged native host checks are hash-verified and reused.
 [Source, compiler observations and open gates](../config/glm53-index-scores-qualification.json).
 
@@ -104,11 +109,12 @@ columns have distinct inputs and retain the decode-only four-row body.
 The existing router/clamp/ordered sums,44-buffer plan and phase contract remain.
 C17 drains and checks sticky faults and finite owned staging before publication.
 Focused candidate/default and native sanitizer2/2 pass; nine compiler kernel
-bodies/resources match the original numerical module. Coupled GPU numerical/
-state/quality and performance acceptance is open. The existing numerical
+bodies/resources match the original numerical module. Coupled synthetic GPU
+comparisons now pass; complete-model state/quality and performance remain open. The existing numerical
 fixture now prepares seven coupled decode cases against original launches,
 including packed bytes and refusal-before-mutation/fault behavior. Candidate/
-default strict builds pass; all GPU cases remain unrun. No host is occupied.
+default strict builds pass; all seven GPU cases subsequently pass. No host
+remains occupied by this scope.
 [Exact implementation and remaining acceptance](GLM53-DECODE-EXPERTS.md).
 
 Candidate DECODE now also connects both Q8 DSA head projections to the original
@@ -116,7 +122,8 @@ selected Qwen vector body. C17 binds actual256→512/512→256/64-head roles;
 distinct head inputs are packed once per projection, with identity channels
 inside existing FIFO scratch and no allocation/map replacement. Prefill and
 scalar controls retain their dispatch. Native head-failure/phase/resource checks
-pass; eight actual-shape GPU comparisons are compiled and unrun. Extending
+pass; eight actual-shape GPU comparisons now pass original packed/output bytes.
+Extending
 Q8_1 activation packing here is not arithmetic-neutral relative to F32 heads;
 full-model no-degradation and complete-graph speed remain open.
 [Decode head reuse and exact limits](GLM53-DECODE-HEADS.md).
@@ -126,7 +133,8 @@ F_B/G_B128→8192 roles. Its32-value blocks and original quantizer already handl
 K128; the host K256-only guards were unnecessarily restrictive. Exact C17
 binding, typed width checks and natural output/scratch alignment precede launch.
 PREFILL retains direct F32 grouping. Native phase/68-call/failure controls pass;
-four independent operator cases compile and remain unrun. Q8_1 activation
+four independent operator cases now pass full FP64 dots and original one/four-row
+output bytes. Q8_1 activation
 quality and full-model state/performance remain open.
 [Low-rank reuse and precise limits](GLM53-DECODE-LOWRANK.md).
 
@@ -138,15 +146,16 @@ The original quantizer uses a512-value grid stride per channel, so K256 is
 explicitly padded to512 with zero activation reads by that same kernel. One bounded
 final guard follows upstream. This replaces22 scalar projection dispatches
 per block at source level; it does not establish a measured gain.
-Host/native sanitizer7/7 pass; GPU numerical, state and quality acceptance
-remain open. [Exact host-only receipt](../config/glm53-heads-mmq-qualification.json).
+Host/native sanitizer7/7 pass. Actual prepared MMQ head cases pass original GPU
+bytes; full model-state and quality acceptance remain open. [Exact host-only receipt](../config/glm53-heads-mmq-qualification.json).
 
 The subsequent BF16/mHC slice retains direct BF16 weights and normalized F32
 activations. Four-token grouping reuses weights with the owned +32 FMA tree;
 it includes actual BF16 DSA indexer roles, not only mHC. Gufo-inspired
 split/collapse fusion and vector expansion retain the owned20-pass split,
 zero-initialized sum, coefficient order and separate RMS. The existing GPU
-original-body comparison is prepared and compiled, not run. An initial narrow
+original-body comparison now passes eight compositions and16 BF16 projections.
+An initial narrow
 BF16 dispatch failed the host graph and was corrected against the catalog;
 all failures remain recorded. Final host/native sanitizer7/7 pass.
 [BF16/mHC source and qualification](../config/glm53-hc-batch-qualification.json).
@@ -161,8 +170,8 @@ Original score/scalar decode/attention source is byte-identical to3cfa6a1e.
 Register keys cover32768 pools; larger contexts stream the same key mechanism
 without additional global workspace. The original conservative routed grid is
 retained: its examined capped alternative established no Q2 gain and no GLM
-gain is inferred. Host/default/native sanitizer8/8 pass; the existing prepared
-GPU original-body comparison remains unrun.
+gain is inferred. Host/default/native sanitizer8/8 pass; the existing19-case
+GPU selector comparison now passes original selected IDs/scores.
 [Selector source receipt](../config/glm53-index-selector-port.json),
 [host qualification and retained compilation failures](../config/glm53-index-selector-qualification.json).
 
@@ -177,7 +186,7 @@ These alternatives cannot be substituted as arithmetic-neutral direct reuse.
 The new path adds no weight padding/repacking, activation narrowing or scratch.
 Original scalar controls, quantized MMQ bodies and model/state layouts are unchanged.
 Host/default/native sanitizer8/8 pass; the existing numerical GPU fixture's
-new-only original-body comparison is compiled, not run.
+new-only original-body comparison now passes all36 trials through2048 tokens.
 [Direct grouping qualification and reference review](../config/glm53-direct-batch-qualification.json).
 
 The existing numerical fixture now prepares --mmq-only comparisons for all
@@ -187,8 +196,8 @@ are covered, including actual288-bank/top8 and64-head Flash shapes. Sampled
 FP64 dots use the actual packed activations and preserve affine minimum/sum
 and half-product rounding; they are not an independent activation-quantizer
 or model oracle. Private wrappers now refuse unaligned F32 output views before
-packing. Only the synthetic reference's host238 checks have run; the GPU
-fixture is compiled and unrun.
+packing. The synthetic reference's host238 checks pass; all31 prepared GPU
+matrix/group/head/live-map cases subsequently pass and are retained without replay.
 [Matrix comparison scope and host evidence](../config/glm53-mmq-numeric-qualification.json).
 
 The Flash DSA pool/tail review preserves original numerical bodies, including
@@ -196,14 +205,14 @@ F16 latent/pool state and score-descending selected IDs. Independent CPU
 address/assignment checks cover completed groups, every residual position,
 whole/split suffixes and future exclusion through1M planned capacity; they
 perform no attention or model forward. The existing DSA GPU fixture prepares
-full state/output byte comparisons and future-row perturbations in13 synthetic
-cases, including2048-token and128K-frontier shapes. These cases are unrun.
+full state/output byte comparisons and future-row perturbations. The expanded
+15-case cohort now passes, including2048-token and128K-frontier shapes.
 Natural alignment of all15 typed buffers is checked before state mutation.
 The first-party F16 fixture helper is corrected at subnormal/Inf/NaN boundaries;
 production conversions and existing GPU operator bodies are unchanged.
 Focused candidate/default CTest1/1 and native ASan/UBSan/LSan1/1 pass locally.
-No new upstream code or benchmark is added; actual state/quality/fit/rates remain
-unqualified. [Source review and precise limits](../config/glm53-dsa-state-qualification.json).
+No new upstream code or benchmark is added; complete-model state/quality/fit/
+rates remain unqualified. [Source review and precise limits](../config/glm53-dsa-state-qualification.json).
 
 These are source observations, not a GPU bottleneck profile or predicted token
 rate. Qwen's optimized dimensions/epilogues cannot simply replace Flash values:
