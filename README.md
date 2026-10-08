@@ -76,6 +76,10 @@ remain open; the owner holds further GLM GPU trials.
 KDA prefill query normalization now matches the original decode's F32 factor
 association. Whole/split suffix output/state comparisons are prepared in the
 existing KDA fixture, compiled and unrun; GPU/state/model acceptance stays open.
+The existing numerical fixture now also prepares dense/routed/group/head MMQ
+comparisons, including same-map shared→unique down and actual288 banks/64 heads.
+Only its independent CPU map/format reference checks have run; GPU comparisons
+remain unrun. No original-model workload or benchmark tool is replaced.
 [Implementation and remaining gates](docs/GLM53-BATCH-PREFILL.md).
 See the [graph integration](docs/GLM53-QWEN-PROJECTIONS.md), [reuse map and specific
 GLM operators](docs/GLM53-Q2-REUSE.md) and [source receipt](config/glm53-qwen-quant-port.json).

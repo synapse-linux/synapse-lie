@@ -32,7 +32,7 @@ Qwen dense matrix arithmetic with head-channel strides. Actual weights remain
 [64,M,K], inputs [token,64,K] and outputs [token,64,M]; no transpose, fake
 top64 routing, per-head host loop or additional workspace is introduced.
 The original quantizer uses a512-value grid stride per channel, so K256 is
-explicitly padded to512 and zero-written by that same kernel. One bounded
+explicitly padded to512 with zero activation reads by that same kernel. One bounded
 final guard follows upstream. This replaces22 scalar projection dispatches
 per block at source level; it does not establish a measured gain.
 Host/native sanitizer7/7 pass; GPU numerical, state and quality acceptance
@@ -76,6 +76,17 @@ Original scalar decode, quantized MMQ bodies and model/state bytes are unchanged
 Host/default/native sanitizer8/8 pass; the existing numerical GPU fixture's
 new-only original-body comparison is compiled, not run.
 [Direct grouping qualification and reference review](../config/glm53-direct-batch-qualification.json).
+
+The existing numerical fixture now prepares --mmq-only comparisons for all
+four matrix formats, prepared groups, stable device maps and head-channel
+strides. Full original-launch output bytes, inactive IDs and ticket retirement
+are covered, including actual288-bank/top8 and64-head Flash shapes. Sampled
+FP64 dots use the actual packed activations and preserve affine minimum/sum
+and half-product rounding; they are not an independent activation-quantizer
+or model oracle. Private wrappers now refuse unaligned F32 output views before
+packing. Only the synthetic reference's host238 checks have run; the GPU
+fixture is compiled and unrun.
+[Matrix comparison scope and host evidence](../config/glm53-mmq-numeric-qualification.json).
 
 These are source observations, not a GPU bottleneck profile or predicted token
 rate. Qwen's optimized dimensions/epilogues cannot simply replace Flash values:

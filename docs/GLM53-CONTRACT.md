@@ -11,9 +11,16 @@ GPU retirement remains unqualified. The planned total bytes are unchanged.
 Q8_0 DSA head projections now use checked C17 plans and selected Qwen MMQ
 channel strides directly over [token,64,K/M], without transposition or another
 allocation. The K256 quantizer input pads to512 to respect the original
-channel grid spacing; its padding is zero-written by the unchanged kernel.
+channel grid spacing; padding activations are zero and the original quantizer
+writes their packed fields. Code bytes for zero-maximum inputs are not assumed
+portable; the prepared comparison checks scale0 and all logical input blocks.
 Scalar decode projections remain separate. Host layout/lifetime checks pass;
 actual GPU head arithmetic and quality remain unqualified.
+All private MMQ outputs require natural F32 alignment before launch, including
+every descriptor of a group. Dense/group/head comparisons are prepared in the
+existing numerical GPU fixture; maps have independent CPU enumeration, while
+sampled FP64 matrix dots explicitly condition on actual packed activation bytes.
+They qualify no independent quantizer, whole-model state or quality by agreement.
 The BF16 batch projection covers original mHC and DSA indexer matrices with
 F32 activations and four-token weight reuse; per-lane FMA/reduction order
 remains the original. Fused mHC pre publishes24 coefficients and collapsed

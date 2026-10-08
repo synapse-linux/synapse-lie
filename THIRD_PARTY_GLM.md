@@ -19,6 +19,17 @@ they do not import an upstream graph, allocator or global cache.
 The exact selected15 vector and6 matrix files remain hash-verified.
 [Host-only head projection qualification](config/glm53-heads-mmq-qualification.json).
 
+The added --mmq-only mode uses the existing first-party numerical fixture.
+Its CPU stable-map enumeration and packed-input format references are independent
+test code; no additional upstream implementation is imported. Full grouped/
+head outputs compare to separate launches of the same selected original kernels.
+Sampled FP64 dots preserve Q2/Q4 rounded half products and original sum/minimum
+fields, conditional on supplied activation packing. They are not an independent
+quantizer or full-model oracle. All15 vector and6 matrix files remain unchanged.
+The only new production behavior refuses unaligned F32 output views before
+packing; model graph, resources and numerical template bodies remain unchanged.
+[Host reference and compiled, unrun GPU comparisons](config/glm53-mmq-numeric-qualification.json).
+
 New reference selection follows LIE/Qwen → Gufo (including the DeepSeek antirez
 port) → kyuz0/ds4 `main-gfx1151`, exclusively for GLM5.3-Flash. The records below
 preserve actual historical code origins; they do not redefine that priority.

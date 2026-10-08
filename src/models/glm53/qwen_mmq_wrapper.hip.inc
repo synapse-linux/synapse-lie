@@ -14,6 +14,7 @@ extern "C" lie_status lie_glm53_gpu_qwen_heads(lie_glm53_gpu *g,
         plan->tokens,plan->tile_columns,&p,e);if(s!=LIE_OK)return s;
     if(!has(g,out,p.output_bytes,true) || !has(g,scratch,p.scratch_bytes,true) ||
        !has(g,weights,p.weight_bytes) || !has(g,input,p.input_bytes) ||
+       (reinterpret_cast<uintptr_t>(out->data)&3) ||
        (reinterpret_cast<uintptr_t>(scratch->data)&15) ||
        (reinterpret_cast<uintptr_t>(input->data)&15) ||
        (reinterpret_cast<uintptr_t>(weights->data)&3) ||
@@ -96,6 +97,7 @@ extern "C" lie_status lie_glm53_gpu_qwen_mmq_group(lie_glm53_gpu *g,
     for(uint32_t i=0;i<count;++i) {
         const auto &d=projection[i];const auto &p=group.plan[i];
         if(!has(g,d.out,p.output_bytes,true) || !has(g,d.weights,p.weight_bytes) ||
+           (reinterpret_cast<uintptr_t>(d.out->data)&3) ||
            (reinterpret_cast<uintptr_t>(d.weights->data)&3) ||
            overlaps(d.out,input) || overlaps(d.out,scratch) ||
            overlaps(d.out,g->routes_buffer) || overlaps(d.weights,g->routes_buffer) ||
@@ -141,6 +143,7 @@ extern "C" lie_status lie_glm53_gpu_qwen_mmq(lie_glm53_gpu *g,
     if(!has(g,out,p.output_bytes,true) || !has(g,scratch,p.scratch_bytes,true) ||
        !has(g,weights,p.weight_bytes) || !has(g,input,p.input_bytes) ||
        (p.experts>1?!has(g,ids,p.assignments*sizeof(int32_t)):ids!=nullptr) ||
+       (reinterpret_cast<uintptr_t>(out->data)&3) ||
        (reinterpret_cast<uintptr_t>(scratch->data)&15) ||
        (reinterpret_cast<uintptr_t>(input->data)&15) ||
        (reinterpret_cast<uintptr_t>(weights->data)&3) ||

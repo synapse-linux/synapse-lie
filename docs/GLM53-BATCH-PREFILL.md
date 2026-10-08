@@ -95,7 +95,7 @@ C17 plans bounded strides with explicit units and validates stored type, rank,
 shape and available scratch before submission. The GPU wrapper validates owner,
 extents, alignments, aliases and active maps before any packing. The quantizer
 computes channel spacing from its512-value grid: K256 therefore pads to512,
-with the padding written as zero by the unchanged numerical kernel. Packed
+with padding activations read as zero by the unchanged numerical kernel. Packed
 channels use [head,Kp/128,token] blocks and one upstream final-tile guard.
 At64 heads/2048 tokens the packed extent is75508992 bytes; the existing
 routed gate/up maximum already covers it. The44-buffer total stays
@@ -244,15 +244,49 @@ compiled, unrun, and not registered in CTest. Actual GPU numerical, full
 state, quality and performance gates remain open; every host stays OWN NONE.
 [Reference/source association and host commands](../config/glm53-direct-batch-qualification.json).
 
+## Matrix comparisons prepared in the existing numerical fixture
+
+The --mmq-only mode of test_glm53_numeric_gpu prepares full original separate
+MMQ vs grouped outputs for Q8_0/IQ2_XXS/Q4_K/Q2_K, stable maps with negative/
+out-of-range/inactive IDs, repeated IDs and shared/unique input rows.
+Same-epoch reuse crosses actual IQ2 gate/up K4096→Q2 down K2048 with288
+banks/top8. Groups reuse maps, then end/replacement/completed scopes invalidate
+their tickets. Late invalid descriptors, cross-output/weight aliases, short
+scratch and unaligned output views refuse before packing or output mutation.
+Every private matrix output now checks its natural F32 alignment.
+
+Actual Q8 shared2048, Q4 KDA8192, routed IQ2 gate/up2048 and Q2 down4096
+output dimensions are included. Ragged generic rows and all four tile widths
+cover tokens1/3/7/17/33/257/2048. DSA K_B/V_B comparisons cover both actual
+64-head shapes and tokens1/3/7/17/33/2048, plus a ragged row tail. Per-head
+byte-gathered dense controls use the same original numerical kernel; production
+keeps direct channel strides with no host loop or transpose. Logical packed
+blocks compare byte-for-byte. Padded zero-input blocks check scale0, without
+assuming portable NaN-to-int8 code bytes for the zero-maximum case.
+
+Sampled FP64 dots decode actual packed activation bytes and original weight
+blocks. Affine Q2/Q4 references preserve original sum fields and rounded half
+weight products; Q2's last32 values per128 use quantized integer sums.
+This reference is conditional on supplied packing: it neither independently
+qualifies the quantizer nor proves model quality. Hand-derived CPU cases give
+608 and704 where a naive dequantized-weight/quantized-input dot predicts512.
+Stable map enumeration is independent of GPU rank/warp/scatter helpers.
+
+The host reference/lifetime fixture has238 checks. Candidate/default CTest1/1
+and native ASan/UBSan/LSan1/1 pass, leak detection/no suppressions. Offline
+candidate/default linkage of the existing numerical fixture/CLI and candidate
+benchmark passes. No numerical GPU fixture runs, no new benchmark or CTest GPU
+entry is added and no canonical model workload is changed. Full GPU arithmetic,
+state, quantizer quality, memory fit and performance remain unqualified.
+[Commands and source/fixture limits](../config/glm53-mmq-numeric-qualification.json).
+
 ## Remaining work before GPU trials
 
-- Prepare the missing grouped/routed MMQ and head-strided numerical comparisons
-  in existing operator fixtures; do not add another benchmark tool or alter the
-  frozen original-model workload.
 - Finish reviewing Flash prefill state/arithmetic against the retained original
   equations; the KDA query factor association is now aligned at source.
 - Qualify actual matrix/ragged outputs, full KDA/DSA states and continuation
-  quality. Tiled activation packing differs from F32. The corrected KDA query
+  quality using the prepared existing fixtures. Tiled activation packing differs
+  from F32. The corrected KDA query
   expression still needs actual GPU/state comparisons. Earlier vector checks
   qualify neither tiled arithmetic nor the layer-wise recurrent execution.
 

@@ -497,16 +497,19 @@ static void direct_batch_projection(unsigned type,unsigned k,unsigned m) {
     CHECK(!memcmp(control,actual,count*4));
     free(weights);free(x);free(actual);free(control);free(sentinel);
 }
+#include "glm53_mmq_gpu.inc"
 int main(int argc,char **argv) {
+    int mmq_only=argc==2 && !strcmp(argv[1],"--mmq-only");
     int direct_only=argc==2 && !strcmp(argv[1],"--direct-batch-only");
     int hc_only=argc==2 && !strcmp(argv[1],"--hc-batch-only");
     int scopes_only=argc==2 && !strcmp(argv[1],"--scopes-only");
     int q2_down_only=argc==2 && !strcmp(argv[1],"--qwen-q2-down");
     int flash_extra=argc==2 && !strcmp(argv[1],"--qwen-flash-extra");
     int qwen_only=flash_extra || q2_down_only || (argc==2 && !strcmp(argv[1],"--qwen-only"));
-    CHECK(argc==1 || qwen_only || scopes_only || hc_only || direct_only);
+    CHECK(argc==1 || qwen_only || scopes_only || hc_only || direct_only || mmq_only);
     CHECK(lie_glm53_gpu_open(&gpu,&error)==LIE_OK);
-    if(direct_only) {
+    if(mmq_only)mmq_comparisons();
+    else if(direct_only) {
         direct_batch_projection(8,128,8192);
         direct_batch_projection(0,4096,288);
         direct_batch_projection(8,128,13);
@@ -519,7 +522,16 @@ int main(int argc,char **argv) {
         if(!qwen_only) {composition();router();read_only_mapping();}
     }
     CHECK(lie_glm53_gpu_close(&gpu,&error)==LIE_OK);
-    if(!qwen_only && !scopes_only && !hc_only && !direct_only)CHECK(munmap(registered_host,registered_bytes)==0);
+    if(!qwen_only && !scopes_only && !hc_only && !direct_only && !mmq_only)
+        CHECK(munmap(registered_host,registered_bytes)==0);
+    if(mmq_only) {
+        printf("{\"checks\":%zu,\"mmq\":true,\"heads\":true,"
+            "\"full_original_gpu_output_bytes\":true,"
+            "\"sampled_fp64_conditional_packed_input\":true,"
+            "\"independent_quantizer_qualified\":false,\"max_abs_error\":%.17g,"
+            "\"model_forward\":false,\"bench\":false,\"pass\":true}\n",checks,peak);
+        return 0;
+    }
     if(direct_only) {
         printf("{\"checks\":%zu,\"direct_batch\":true,\"q8_k128\":true,\"f32_router\":true,"
             "\"tokens\":[1,3,4,5,7,8,9,17,2048],\"max_abs_error\":%.17g,"

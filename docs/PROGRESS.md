@@ -1,5 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash MMQ comparison coverage prepared without GPU use —2026-10-08.
+The existing numerical fixture adds --mmq-only full separate-original vs
+grouped matrix outputs, independent stable map enumeration, negative/dropped/
+inactive and repeated IDs, shared/unique inputs and scoped ticket retirement.
+An actual288-bank/top8 chain reuses maps across IQ2 K4096 gate/up and Q2 K2048
+unique down. Both64-head DSA shapes compare to byte-gathered dense controls
+through2048 tokens; production remains direct strided, with no host head loop.
+The three private MMQ wrappers now refuse unaligned F32 outputs before launch;
+no original numerical/quantization/reduction or C17 graph/state body changes.
+Sampled FP64 dots use actual packed inputs, preserving Q2/Q4 half-product and
+original-sum/minimum contracts. They are not an independent quantizer or model
+oracle. CPU hand cases608/704 distinguish that contract from a naive512 dot.
+Only the updated host reference fixture runs:238 checks, candidate/default
+CTest1/1 and native ASan/UBSan/LSan1/1, leak detection/no suppressions.
+Existing numerical/CLI and candidate existing benchmark link offline with
+explicit gfx1151. The GPU fixture is compiled, not run; canonical original-model
+tokens/workload are unchanged and all real arithmetic/state/quality/fit/rates
+remain unqualified. Every host remains OWN NONE under the owner GPU hold;
+no remote/GPU/model access, job, lease, window, waiter or reservation occurs.
+Next is the remaining Flash state/causal review and then actual qualification
+after implementation alignment/owner hold, without replaying saved controls.
+[Matrix comparison source and host receipt](../config/glm53-mmq-numeric-qualification.json).
+
 Flash KDA query association corrected without GPU use —2026-10-08.
 The prefill extraction rounded (query*inverse_norm)*dimension_scale, while the
 retained decode groups the two scale factors first. Prefill now matches that

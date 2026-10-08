@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "glm53_mmq_reference.h"
 static unsigned checks;
 #define CHECK(x) do{++checks;if(!(x)){fprintf(stderr,"Prepared matrix check failed at %d: %s\n",__LINE__,#x);exit(1);}}while(0)
 static void plan(lie_glm53_mmq_plan *p,uint32_t type,uint32_t k,uint32_t m,
@@ -17,6 +18,51 @@ static void refuse(const lie_glm53_mmq_plan *p,uint32_t n,lie_status expected) {
     CHECK(!memcmp(&g,&old,sizeof(g)));
 }
 int main(void) {
+    /* Hand-derived operator/reference cases, no HIP initialization. */
+    CHECK(mmq_test_half_round(1.0+1.0/2048)==1.0);
+    CHECK(mmq_test_half_round(1.0+3.0/2048)==1.0+2.0/1024);
+    CHECK(mmq_test_half_round(ldexp(1.0,-25))==0);
+    CHECK(mmq_test_half_round(3*ldexp(1.0,-25))==ldexp(1.0,-23));
+    CHECK(mmq_test_half_round(65519)==65504 && isinf(mmq_test_half_round(65520)));
+    CHECK(signbit(mmq_test_half_round(-ldexp(1.0,-25))));
+    unsigned char affine_w[144]={0},packed[288]={0};
+    for(unsigned block=0;block<2;++block) {
+        unsigned char *a=packed+144*block;
+        for(unsigned i=0;i<128;++i)a[16+i]=1;
+        a[1]=a[3]=0x3c; /* two half d64 values:1 */
+        for(unsigned i=2;i<8;++i)a[2*i+1]=0x48; /* original sums16:8 */
+    }
+    memset(affine_w,0x21,16);memset(affine_w+16,0xff,64);
+    affine_w[81]=0x3c;affine_w[83]=0x38; /* weight d1,min0.5 */
+    /* Each128: six(48-8) plus two(48-16), twice =608.
+     * Naive dequantized-weight/quantized-x would incorrectly predict512. */
+    CHECK(mmq_test_affine_dot(affine_w,10,256,packed,0,1)==608);
+    memset(affine_w,0,sizeof(affine_w));affine_w[1]=0x3c;affine_w[3]=0x38;
+    memset(affine_w+4,1,4);memset(affine_w+8,2,4);
+    memset(affine_w+12,0x21,4);memset(affine_w+16,0x33,128);
+    for(unsigned block=0;block<2;++block) {
+        unsigned char *a=packed+144*block;
+        memset(a,0,16);
+        for(unsigned i=0;i<4;++i){a[4*i+1]=0x3c;a[4*i+3]=0x48;}
+    }
+    /* Eight(3*32 -1*8)=704, distinct from the naive512. */
+    CHECK(mmq_test_affine_dot(affine_w,12,256,packed,0,1)==704);
+    lie_glm53_mmq_routes manual;
+    CHECK(lie_glm53_mmq_routes_make(4,3,2,&manual,NULL)==LIE_OK);
+    unsigned char *manual_map=malloc(manual.bytes);CHECK(manual_map);
+    const int32_t ids[]={2,0,-1,1,3,2,1,-5};
+    const int32_t src[]={0,0,0,1,3,0,2,0},dst[]={0,0,1,3,6,0,5,0};
+    const int32_t bounds[]={2,3,5,7},ranks[]={0,0,-1,0,-1,1,1,-1};
+    int32_t inverse[8];const int32_t expected_inverse[]={5,2,-1,3,-1,6,4,-1};
+    CHECK(mmq_test_routes(&manual,ids,0,manual_map,inverse));
+    CHECK(!memcmp(manual_map+manual.ids_src_offset,src,sizeof(src)));
+    CHECK(!memcmp(manual_map+manual.ids_dst_offset,dst,sizeof(dst)));
+    CHECK(!memcmp(manual_map+manual.bounds_offset,bounds,sizeof(bounds)));
+    CHECK(!memcmp(manual_map+manual.ranks_offset,ranks,sizeof(ranks)));
+    CHECK(!memcmp(inverse,expected_inverse,sizeof(inverse)));
+    CHECK(mmq_test_routes(&manual,ids,1,manual_map,NULL));
+    CHECK(!memcmp(manual_map+manual.ids_src_offset,dst,sizeof(dst)));
+    free(manual_map);
     const uint32_t ts[]={1,3,8,9,32,33,255,256,257,2048};
     for(unsigned t=0;t<10;++t) {
         lie_glm53_mmq_routes r;CHECK(lie_glm53_mmq_routes_make(ts[t],288,8,&r,NULL)==LIE_OK);
@@ -81,6 +127,6 @@ int main(void) {
     CHECK(!lie_glm53_routes_ticket_valid(a,NULL,7,1));
     ticket.epoch=0;CHECK(!lie_glm53_routes_ticket_valid(a,&ticket,0,1));
     free(a);free(b);
-    printf("CPU prepared matrix fixture: %u checks pass; no GPU or numerical forward\n",checks);
+    printf("CPU prepared matrix fixture: %u checks pass; no GPU or model forward\n",checks);
     return 0;
 }

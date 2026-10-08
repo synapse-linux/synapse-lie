@@ -53,7 +53,7 @@ lie_status lie_glm53_mmq_plan_make(uint32_t type, uint32_t columns,
 /* Original Q8_0 per-head weights [H,M,K], F32 input [T,H,K] and output
  * [T,H,M]. Heads are MMQ channels, never routed expert assignments. The
  * selected quantizer's channel stride uses K padded to its 512-value grid;
- * every padding value is written as zero by that original kernel. Strides
+ * padding inputs are zero; packed code bytes are not assumed zero. Strides
  * name their units explicitly. One final speculative-read guard, as upstream.
  * No transposition, allocation, activation cache or weight conversion. */
 typedef struct lie_glm53_mmq_heads_plan {
