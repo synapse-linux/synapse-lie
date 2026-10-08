@@ -61,7 +61,7 @@ is added. Their original-body GPU comparison is prepared, compiled and unrun.
 The prefill selector now adapts Gufo/DeepSeek signed score/index keys,
 bounded partial radix selection and ordered top512 to Flash causal pool4
 queries. Larger inputs stream the same keys without extra global scratch.
-Original score/scalar decode/attention bodies remain unchanged. The existing
+Original scalar scoring/decode/attention controls remain unchanged. The existing
 DSA fixture prepares full original-body output/score comparisons, including
 causal/ragged queries, signed zero, ties and non-finite rows; it is unrun.
 The remaining Q8_0 K128 low-rank projections and F32 router now also reuse
@@ -91,8 +91,15 @@ Prefill DSA attention now shares latent key/value reads over two query heads,
 retaining each head's original F32 dot, softmax trees and selected-slot sum.
 Decode/control attention is unchanged. Offline compiler output has no private
 spills but doubles per-CTA LDS; no runtime gain or quality acceptance follows.
-All14 prepared full-state GPU cases remain unrun. Existing host executables
+Those14 prepared full-state GPU cases remain unrun. Existing host executables
 stay hash-identical and their saved sanitizer results are reused without rerun.
+Prefill index scores now share one original F16 pooled key among eight waves.
+Each wave maps the original128-lane F32 reduction onto32 lanes; products retain
+their separate rounding and head/weight accumulation stays ascending.
+Decode/control scoring is unchanged. Source CTA barriers fall288→2, with higher
+static register use; no runtime gain or numerical acceptance is inferred.
+The existing fixture now prepares15 cases, adding non-finite index queries/weights.
+All GPU cases remain unrun under the owner hold.
 [Implementation and remaining gates](docs/GLM53-BATCH-PREFILL.md).
 See the [graph integration](docs/GLM53-QWEN-PROJECTIONS.md), [reuse map and specific
 GLM operators](docs/GLM53-Q2-REUSE.md) and [source receipt](config/glm53-qwen-quant-port.json).

@@ -47,6 +47,15 @@ remain byte-identical; the receipt records reviewed reference hashes and the
 new prefill-only source/launch. Actual numerical/state/quality and performance
 are unqualified. [Exact provenance and limits](config/glm53-attention-pairs-qualification.json).
 
+The prefill index score body is a first-party adaptation of the already-owned
+Flash128-lane F32 reduction. Qwen's cached-key/F32-ranking mechanism is reviewed
+first, then pinned Gufo DeepSeek's per-wave head scheduling. Their differing
+four-head FMA,64-head float4/weighted reduction and narrowing WMMA equations
+are not substituted. No new upstream subset is imported. The receipt records
+reference/source hashes, preserved scalar controls, rounded-product compiler
+checks and the compiled, unrun non-finite/full-state fixture.
+[Score source association and limits](config/glm53-index-scores-qualification.json).
+
 New reference selection follows LIE/Qwen → Gufo (including the DeepSeek antirez
 port) → kyuz0/ds4 `main-gfx1151`, exclusively for GLM5.3-Flash. The records below
 preserve actual historical code origins; they do not redefine that priority.

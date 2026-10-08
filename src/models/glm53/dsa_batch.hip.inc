@@ -4,6 +4,7 @@
  * after every group has consumed it. Queries restrict both pooled and latent
  * visibility to position+t+1, even though the suffix has already been stored. */
 #include "dsa_attention_batch.hip.inc"
+#include "index_scores_prefill.hip.inc"
 __global__ static void batch_pool(__half *pool,const float *tail,const float *raw,
     const float *gate,const float *norm,const float *bias,const uint16_t *ape,
     unsigned position) {
@@ -89,7 +90,7 @@ extern "C" lie_status lie_glm53_gpu_dsa_batch(lie_glm53_gpu *g,
         tail->data,b[GB_INDEX_RAW]->data,b[GB_INDEX_GATE]->data,position,tokens);
     s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
     if(position+tokens>2048) {
-        hipLaunchKernelGGL(index_scores,dim3((position+tokens)/4,tokens),dim3(128),0,g->stream,
+        hipLaunchKernelGGL(index_scores_prefill,dim3((position+tokens)/4,tokens),dim3(256),0,g->stream,
             b[GB_SCORES]->data,reinterpret_cast<const __half *>(pool->data),
             b[GB_INDEX_Q]->data,b[GB_INDEX_WEIGHTS]->data,position,(unsigned)rows);
         s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;

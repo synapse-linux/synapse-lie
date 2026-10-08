@@ -367,6 +367,38 @@ before configure/build and is not a numerical rejection. GPU hold and OWN NONE
 on all hosts remain unchanged.
 [Source, compiler resources and prepared acceptance](../config/glm53-attention-pairs-qualification.json).
 
+## Prefill index score key reuse, source-only
+
+The prefill score launch now uses256 threads/eight waves. One CTA converts the
+original pooled F16 key once into128 shared F32 values; each wave scores four
+of Flash's32 heads. The first original reduction levels are
+(p[l]+p[l+64])+(p[l+32]+p[l+96]), followed by shuffle offsets16,8,4,2,1.
+Contraction is disabled only for those separately rounded products/first sums.
+Raw head dots are stored; thread0 retains the original ascending32-head
+weighted accumulator and its FMA contraction. No stored weighted intermediate,
+query narrowing, WMMA, cache repacking or global workspace is added.
+
+Qwen's cached-key F32 selector is examined first but has four heads and four
+ordered FMAs per lane. Gufo DeepSeek's wave-per-head/key-sharing scheduling is
+then adapted; its64 heads, float4 partials and grouped weighted sum differ.
+Their complete numerical bodies cannot preserve the actual Flash tree.
+Original scalar/decode scoring, pool/tail, selector, paired attention,
+C17 graph/state/ABI and all projections remain unchanged.
+
+Source CTA barriers change288→2. Isolated offline compiler output retains four
+non-contracting product instructions and five shuffle reductions, without
+float→half narrowing. LDS512→640, VGPR9→18, SGPR22→52, private0/wave32 are
+compiler facts only; register demand and wider blocks may offset the reuse.
+No actual traffic, occupancy, parity, fit, speed or quality is established.
+
+The existing --batch-state-only fixture adds a non-finite index-query/weight
+case at the sparse boundary. All15 whole/split/original state/output cases
+are compiled, unrun. Candidate/default CLI and existing DSA fixture, and the
+candidate existing benchmark, link offline. Eight unchanged native host
+executables are hash-verified against saved sanitizer receipts without rerun.
+No new build tree, benchmark, GPU CTest entry, remote access or lease is created.
+[Exact commands, source/compiler evidence and open acceptance](../config/glm53-index-scores-qualification.json).
+
 ## Remaining work before GPU trials
 
 - Finish mapping the complete Flash graph to its requirements and retained

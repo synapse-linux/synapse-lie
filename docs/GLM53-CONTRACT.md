@@ -53,6 +53,16 @@ No persistent/allocation/ABI bytes change. Per-CTA LDS9232→18464 and registers
 private bytes; they prove no GPU occupancy, fit or speedup. Mixed non-finite
 head pairs extend the compiled, unrun full-state fixture to14 cases.
 [Paired source and acceptance boundary](../config/glm53-attention-pairs-qualification.json).
+The later prefill score candidate uses eight waves to share one original F16
+pooled key. Each head preserves the128-term descending sum tree through a
+32-lane mapping, with contraction disabled only where LDS previously rounded
+products. Ascending32-head weighted accumulation retains contraction.
+Each query still observes position+token+1; dense/future score cells are untouched.
+Original scalar/decode scoring, selection, pool/tail, C17 graph/state/ABI and
+global workspace are unchanged. Compiler LDS512→640, VGPR9→18, SGPR22→52,
+private0/wave32 and source barriers288→2 qualify no GPU parity or speed.
+The full-state fixture prepares15 unrun cases, including non-finite index data.
+[Exact scope and retained controls](../config/glm53-index-scores-qualification.json).
 Host geometry/bounds8/8 and native sanitizers pass; original-body GPU selection,
 arithmetic/state/quality and performance are still unqualified.
 The remaining Q8_0 KDA F_B/G_B128→8192 and F32 router4096→288 now use

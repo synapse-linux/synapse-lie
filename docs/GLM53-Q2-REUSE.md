@@ -41,6 +41,20 @@ not a speedup claim. The existing full-state GPU comparison now also prepares
 mixed finite/invalid head pairs; all14 synthetic cases remain unrun.
 [Exact source, offline compiler and remaining acceptance](../config/glm53-attention-pairs-qualification.json).
 
+The prefill index score candidate shares each original F16 pooled key across
+eight independent waves instead of repeating128 key reads for each of32 heads.
+It maps the original descending128-lane tree onto each32-lane wave, preserving
+rounded F32 products and ascending weighted-head accumulation. Qwen's cached-key
+mechanism is reviewed first; its four-head FMA tree differs. Gufo DeepSeek's
+per-wave head scheduling informs this adaptation, while its64-head/float4 and
+WMMA equations also differ. No upstream numerical body or precision change
+is imported. Source CTA barriers change288→2; static LDS512→640,
+VGPR9→18 and SGPR22→52 with zero private bytes are not runtime gains.
+The scalar score/control is unchanged. The existing fixture adds non-finite
+index queries/weights, for15 compiled and unrun full-state cases.
+Saved unchanged native host checks are hash-verified and reused.
+[Source, compiler observations and open gates](../config/glm53-index-scores-qualification.json).
+
 The Q8_0 K_B/V_B projections in all11 DSA layers now reuse the same selected
 Qwen dense matrix arithmetic with head-channel strides. Actual weights remain
 [64,M,K], inputs [token,64,K] and outputs [token,64,M]; no transpose, fake

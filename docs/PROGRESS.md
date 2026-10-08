@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash prefill index scores reuse pooled keys —2026-10-08.
+Eight waves share one original F16→F32 key while preserving each head's
+128-lane reduction through a32-lane mapping. Rounded products remain explicit;
+thread0 accumulates32 weighted raw head dots in original order.
+Qwen cached-key ranking and pinned Gufo DeepSeek head scheduling are reviewed
+in that order; their different arithmetic and narrowing WMMA are not imported.
+Original scalar/decode scores, pool/tail/selector/paired attention, selected
+quantized ports, C17 graph/state/ABI and44-buffer workspace are unchanged.
+Source CTA barriers288→2 and isolated compiler LDS512→640, VGPR9→18,
+SGPR22→52/private0/wave32 establish no runtime gain or numerical acceptance.
+Candidate/default CLI/DSA and candidate existing benchmark link offline.
+The existing full-state GPU fixture prepares15 unrun cases, including new
+non-finite index queries/weights. Eight unchanged native host executables
+retain applicable saved sanitizer receipts after hash verification; no rerun.
+No new build tree or GPU/model/remote access occurs. GLM OWN NONE on all hosts
+and the owner hold remain active. Component/state/quality/performance gates
+are still open. [Source and compiler receipt](../config/glm53-index-scores-qualification.json).
+
 Flash prefill attention reuses latent reads across two heads —2026-10-08.
 The default-OFF batch graph now dispatches32 paired CTAs instead of64
 independent heads per query. Each F16 latent load/conversion feeds two original
