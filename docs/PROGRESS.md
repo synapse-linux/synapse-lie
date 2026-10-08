@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Embedding and residual constant source conversion — 2026-10-08
+
+Following `41ff8722`, embedding now restores original one-group/one-warp grid
+and constant copy counts, with D2560 selected. Separate and fused HC writeback
+specialize mode, selected D2560/S4/slots11 and power-of-two partial counts,
+retaining ordered FMA/add/BF16 and PSS. No-branch exact-alias writeback omits
+the redundant H store; distinct HOUT retains the required copy. RMS G2560/G10240
+and stream-add D2560 now carry original constants. Gate source was reviewed
+unchanged. Actual shared model callers already bind these numerical entries.
+
+No configuration/build/preparation/test/sanitizer/SDK/GPU/model/remote action
+ran. Only local source edits/manual reads/text identities/Git metadata occurred.
+All tests remain postponed. Public ABI, C17 reactive ownership and HOST workers
+stay; separate MTP integration is not accepted here. Generated code/complete
+numerical/performance gates remain open and historical receipts stay unchanged.
+[Source changes and limits](CUDA-EMBEDDING-HC-SOURCE.md).
+
 ## PLE and attention constant source conversion — 2026-10-08
 
 Following `539423be`, selected PLE now carries original heads16/DH160 word and

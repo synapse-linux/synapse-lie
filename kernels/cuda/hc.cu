@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MIT AND Apache-2.0
 // CUDA translation of TensorFold family qwen4_exp/cuda/glue.py HC arithmetic,
 // initial MIT basis 191188075bca56a7c71074a79375eb4c1cb22e1c; current separate
-// norm/act/mix geometry from frozen 17c73e189f5e6a5304cda7ea37f086f9c49b4788.
+// norm/act/mix geometry and writeback constants from frozen
+// 17c73e189f5e6a5304cda7ea37f086f9c49b4788.
 // Copyright (c) 2026 TensorFold contributors; retain TensorFold-LICENSE and
 // third_party/tensorfold-v061-path/{LICENSE,NOTICE}.
 // Checked C17 contracts and CUDA launch/layout: Synapse contributors.
@@ -20,40 +21,45 @@ lie_status result(cudaError_t r,lie_error *e) {
     if (r==cudaSuccess) return LIE_OK;
     if (e) std::snprintf(e->message,sizeof(e->message),"CUDA HC failed: %s; drain stream",cudaGetErrorString(r));return LIE_BACKEND_FAILED;
 }
+template<unsigned MODE,unsigned D,unsigned S,unsigned SLOTS,unsigned PARTS,bool Y_F32>
 __global__ void writeback(lie_cuda_hc_writeback_args a,const unsigned *fault) {
     if (fault && *fault) return;
+    const unsigned dims=D?D:a.dims,streams=S?S:a.streams,slots=SLOTS?SLOTS:a.slots,parts=PARTS?PARTS:a.parts;
     unsigned row=blockIdx.x,chunk=blockIdx.y,t=threadIdx.x,d=chunk*256+t*4;
     const B *h=(const B*)a.h.data,*inj=(const B*)a.inject.data;B *hout=(B*)a.hout.data;
     float branch[4]={};
     #pragma unroll
     for (unsigned j=0;j<4;++j) {
-        size_t at=(size_t)row*a.dims+d+j;
-        if (a.mode==1) branch[j]=__bfloat162float(((const B*)a.branch.data)[at]);
-        else if (a.mode==3) {
+        size_t at=(size_t)row*dims+d+j;
+        if constexpr(MODE==1) branch[j]=__bfloat162float(((const B*)a.branch.data)[at]);
+        else if constexpr(MODE==3) {
             const float *p=(const float*)a.branch.data;branch[j]=p[at];
-            for (unsigned i=1;i<a.parts;++i) branch[j]+=p[(size_t)i*a.rows*a.dims+at];
+#pragma unroll
+            for (unsigned i=1;i<parts;++i) branch[j]=__fadd_rn(branch[j],p[(size_t)i*a.rows*dims+at]);
             branch[j]=bf(branch[j]);
-        } else if (a.mode==2) {
-            for (unsigned i=0;i<a.slots;++i) {
-                size_t pos=((size_t)row*a.slots+i)*a.dims+d+j;
-                float y=a.y_f32?((const float*)a.y.data)[pos]:__bfloat162float(((const B*)a.y.data)[pos]);
-                branch[j]=__fmaf_rn(y,((const float*)a.weights.data)[(size_t)row*a.slots+i],branch[j]);
+        } else if constexpr(MODE==2) {
+#pragma unroll
+            for (unsigned i=0;i<slots;++i) {
+                size_t pos=((size_t)row*slots+i)*dims+d+j;
+                float y=Y_F32?((const float*)a.y.data)[pos]:__bfloat162float(((const B*)a.y.data)[pos]);
+                branch[j]=__fmaf_rn(y,((const float*)a.weights.data)[(size_t)row*slots+i],branch[j]);
             }
             branch[j]=bf(branch[j]);
         }
     }
     __shared__ float warp_sums[2];
-    for (unsigned s=0;s<a.streams;++s) {
+#pragma unroll
+    for (unsigned s=0;s<streams;++s) {
         float v[4];
         #pragma unroll
         for (unsigned j=0;j<4;++j) {
-            size_t pos=((size_t)row*a.streams+s)*a.dims+d+j;v[j]=__bfloat162float(h[pos]);
+            size_t pos=((size_t)row*streams+s)*dims+d+j;v[j]=__bfloat162float(h[pos]);
             // The original Triton artifact contracts the BF16 branch blend
             // into one BF16 FMA, despite its source's intermediate cast.
             // Two explicit BF16 rounds produce different original weights'
             // next-HC inputs even when the projection is bit-identical.
-            if (a.mode) v[j]=__bfloat162float(__hfma(__float2bfloat16_rn(branch[j]),inj[row*a.streams+s],h[pos]));
-            hout[pos]=__float2bfloat16_rn(v[j]);
+            if constexpr(MODE) v[j]=__bfloat162float(__hfma(__float2bfloat16_rn(branch[j]),inj[row*streams+s],h[pos]));
+            if(MODE || hout!=h)hout[pos]=__float2bfloat16_rn(v[j]);
         }
         // Match the original two-warp, four-adjacent-elements layout. The
         // compiler starts with element1 then sequentially adds 0/2/3.
@@ -65,9 +71,34 @@ __global__ void writeback(lie_cuda_hc_writeback_args a,const unsigned *fault) {
             total=__fadd_rn(total,__shfl_xor_sync(0xffffffffu,total,offset));
         if (!(t&31)) warp_sums[t/32]=total;
         __syncthreads();
-        if (!t) ((float*)a.pss.data)[((size_t)row*(a.dims/256)+chunk)*a.streams+s]=__fadd_rn(warp_sums[0],warp_sums[1]);
+        if (!t) ((float*)a.pss.data)[((size_t)row*(dims/256)+chunk)*streams+s]=__fadd_rn(warp_sums[0],warp_sums[1]);
         __syncthreads();
     }
+}
+template<unsigned MODE,unsigned SLOTS=0,unsigned PARTS=0,bool Y_F32=false>
+void writeback_launch(const lie_cuda_hc_writeback_args &a,const unsigned *guard) {
+    dim3 grid(a.rows,a.dims/256);cudaStream_t stream=(cudaStream_t)a.stream;
+    if(a.dims==2560 && a.streams==4)
+        writeback<MODE,2560,4,SLOTS,PARTS,Y_F32><<<grid,64,0,stream>>>(a,guard);
+    else writeback<MODE,0,0,SLOTS,PARTS,Y_F32><<<grid,64,0,stream>>>(a,guard);
+}
+template<bool Y_F32> void writeback_slots(const lie_cuda_hc_writeback_args &a,const unsigned *guard) {
+    if(a.slots==11)writeback_launch<2,11,0,Y_F32>(a,guard);
+    else writeback_launch<2,0,0,Y_F32>(a,guard);
+}
+cudaError_t writeback_dispatch(const lie_cuda_hc_writeback_args &a,const unsigned *guard) {
+    switch(a.mode) {
+        case 0:writeback_launch<0>(a,guard);break;
+        case 1:writeback_launch<1>(a,guard);break;
+        case 2:if(a.y_f32)writeback_slots<true>(a,guard);else writeback_slots<false>(a,guard);break;
+        case 3:
+#define PART(n) case n:writeback_launch<3,0,n>(a,guard);break
+            switch(a.parts) { PART(1);PART(2);PART(4);PART(8);PART(16);PART(32);
+                default:writeback_launch<3>(a,guard);break; }
+#undef PART
+            break;
+    }
+    return cudaGetLastError();
 }
 template<bool GUARDED,unsigned DIMS=0,unsigned STREAMS=0>
 __global__ void norm512(const B *h,const float *pss,const float *scale,B *out,float *xs,
@@ -207,11 +238,11 @@ template<bool GUARDED> lie_status mix_launch(const lie_cuda_hc_args *a,const uns
 }
 extern "C" lie_status lie_cuda_hc_writeback_enqueue(const lie_cuda_hc_writeback_args *a,lie_error *e) {
     lie_cuda_hc_writeback_sizes s;lie_status status=lie_cuda_hc_writeback_validate(a,&s,e);if (status!=LIE_OK) return status;
-    writeback<<<dim3(a->rows,a->dims/256),64,0,(cudaStream_t)a->stream>>>(*a,nullptr);return result(cudaGetLastError(),e);
+    return result(writeback_dispatch(*a,nullptr),e);
 }
 extern "C" lie_status lie_cuda_hc_writeback_guard_enqueue(const lie_cuda_hc_writeback_args *a,lie_cuda_span fault,lie_error *e) {
     lie_status s=lie_cuda_hc_writeback_guard_validate(a,fault,e);if (s!=LIE_OK) return s;
-    writeback<<<dim3(a->rows,a->dims/256),64,0,(cudaStream_t)a->stream>>>(*a,(const unsigned*)fault.data);return result(cudaGetLastError(),e);
+    return result(writeback_dispatch(*a,(const unsigned*)fault.data),e);
 }
 extern "C" lie_status lie_cuda_hc_norm(const lie_cuda_hc_args *a,lie_error *e) {
     return norm_launch<false>(a,nullptr,e);

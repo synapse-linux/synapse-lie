@@ -1,0 +1,87 @@
+{
+  "aggregate_numerical_spdx": "MIT AND Apache-2.0",
+  "base_commit": "41ff87221f264ce668013345b82b4dd4cdf0339e",
+  "compiled": false,
+  "contract": "docs/CUDA-EMBEDDING-HC-SOURCE.md",
+  "existing_runtime_hc_selfcheck_covers_all_new_specializations": false,
+  "first_party_control_spdx": "MIT",
+  "historical_qualification_receipts_modified": false,
+  "initial_mit_source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+  "kind": "manual_source_derivation_not_qualification",
+  "licenses": [
+    "third_party/TensorFold-LICENSE",
+    "third_party/tensorfold-v061-path/LICENSE"
+  ],
+  "native_warp_redistribution_proves_generated_triton_layout": false,
+  "new_allocation_stream_event_device_wait_or_cpu_model_forward": false,
+  "notice": "third_party/tensorfold-v061-path/NOTICE",
+  "original": [
+    {
+      "bytes": 27255,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py",
+      "sha256": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff"
+    },
+    {
+      "bytes": 3669,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/hc_fused.py",
+      "sha256": "0cedb247eb4269e218dc61eb7edabe56e19a54fb98120bd39c1c961bd8b95994"
+    }
+  ],
+  "performance_accepted": false,
+  "preserved": [
+    "Affine4 explicit F32 FMA and BF16 conversion",
+    "Group32 numerical refusal before all embedding copy stores",
+    "Ordered MoE F32 FMA, partial F32 add and BF16 blend",
+    "HC original PSS/reduction barriers and inverse RMS boundaries",
+    "Generic admitted geometry/format fallbacks",
+    "C17 reactive stream/loan/resource/completion ownership",
+    "HOST worker counts and HTTP/persisted State/public ABI layouts"
+  ],
+  "remaining": [
+    "Finish selected-path numerical and launch source audit",
+    "Actual router shared layout/ldmatrix/wait/instruction correspondence",
+    "Installed tokenizer/XGrammar/LSE/capture/private-pool acceptance",
+    "Current specialization build/numerical/original-weight/performance acceptance, all deferred"
+  ],
+  "reviewed_unchanged_source": [
+    {
+      "bytes": 32213,
+      "path": "kernels/cuda/attention.cu",
+      "sha256": "3fd9bace49a57e9aec368b75476b651f593a6cbcc983f9a4009fe0fd1ee6feed"
+    }
+  ],
+  "schema": 1,
+  "selected": [
+    {
+      "bytes": 3311,
+      "path": "kernels/cuda/embedding.cu",
+      "sha256": "842922ffd9c4b5e4602a50082aeac578f55de7752ef2cd89e39a28e85ec17b31"
+    },
+    {
+      "bytes": 14096,
+      "path": "kernels/cuda/hc.cu",
+      "sha256": "1036125a3f18b195cc4322bb2ab59114f247194cc9c276b36533bc661e6fd466"
+    },
+    {
+      "bytes": 8002,
+      "path": "kernels/cuda/hc_write_norm.cu",
+      "sha256": "b7f690e12f7608c0e1e6e288634ed0a9e0c324f80f8f7bf23d8bcac1e2b6a4e5"
+    },
+    {
+      "bytes": 7164,
+      "path": "kernels/cuda/rmsnorm.cu",
+      "sha256": "c754503045de074fe33a43e8bbc4b7bc9e69352aa939f99e4d338c70acd250b8"
+    }
+  ],
+  "separate_mtp_fork_integration_changed_or_accepted": false,
+  "source_changes": [
+    "Embedding original rows/group32 grid and one warp per group; constant copies1/2/4/8 and selected D2560",
+    "Separate/fused HC mode, selected D2560/S4/slots11 and power-of-two partial constants",
+    "Mode0 exact H/HOUT alias omits redundant stores; distinct HOUT preserves contract copy",
+    "RMS G2560/G10240 and stream-add D2560 constant dispatch"
+  ],
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "upstream_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "whole_algorithmic_parity": false
+}

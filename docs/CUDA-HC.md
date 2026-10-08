@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # CUDA hyper-connections
 
+The [current writeback source conversion](CUDA-EMBEDDING-HC-SOURCE.md) adds
+selected mode/D2560/S4/slots11/partial constants to separate and fused residual
+paths while preserving their numerical stages. It is uncompiled/unrun; all
+builds/tests remain postponed. Earlier sections below retain their checkpoint
+scope, including their statement that writeback was unchanged at that time.
+
 ## Separate-kernel source conversion — 2026-10-08
 
 Current separate normalization, activation and mix restore the frozen v0.6.1

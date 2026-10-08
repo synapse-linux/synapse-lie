@@ -224,7 +224,38 @@
       "notice": "third_party/TensorFold-LICENSE"
     },
     {
+      "target": "kernels/cuda/embedding.cu",
+      "source_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+      "source_path": "src/tensorfold/families/qwen4_exp/cuda/glue.py",
+      "source_sha256": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff",
+      "scope": "Original one-group/one-warp embedding and constant copies; native warp redistribution, C17 guards and candidate ownership; source only",
+      "current_extension_provenance": "third_party/tensorfold-glue-source-audit.json",
+      "aggregate_numerical_spdx": "MIT AND Apache-2.0",
+      "notice": "third_party/tensorfold-v061-path/NOTICE"
+    },
+    {
+      "target": "kernels/cuda/hc_write_norm.cu",
+      "source_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+      "source_path": "src/tensorfold/families/qwen4_exp/cuda/hc_fused.py",
+      "source_sha256": "0cedb247eb4269e218dc61eb7edabe56e19a54fb98120bd39c1c961bd8b95994",
+      "scope": "Selected fused HC D2560/S4/slots11/partial constants, original numerical stages retained; generated and installed acceptance remains open",
+      "current_extension_provenance": "third_party/tensorfold-glue-source-audit.json",
+      "aggregate_numerical_spdx": "MIT AND Apache-2.0",
+      "notice": "third_party/tensorfold-v061-path/NOTICE"
+    },
+    {
+      "target": "kernels/cuda/rmsnorm.cu",
+      "source_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+      "source_path": "src/tensorfold/families/qwen4_exp/cuda/glue.py",
+      "source_sha256": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff",
+      "scope": "Original RMS and stream-add arithmetic, selected group/dimension constants; native guarded loans and existing generic fallback; source only",
+      "current_extension_provenance": "third_party/tensorfold-glue-source-audit.json",
+      "aggregate_numerical_spdx": "MIT AND Apache-2.0",
+      "notice": "third_party/tensorfold-v061-path/NOTICE"
+    },
+    {
       "target": "kernels/cuda/hc.cu",
+      "current_writeback_extension_provenance": "third_party/tensorfold-glue-source-audit.json",
       "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
       "source_path": "src/tensorfold/families/qwen4_exp/cuda/glue.py",
       "source_sha256": "07bd7abe5cd7cdcd934d8d6c9907f61b8b3d115436894a73ea69e8c9d8d37bf6",

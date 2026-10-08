@@ -167,6 +167,15 @@ the actual-client checklist above; they do not replace its acceptance gates.
 - [ ] Actual current serial compiler layout, generated instruction and numerical
   acceptance for the new PLE/attention source; historical component results do
   not qualify this checkpoint.
+- [x] Original embedding `[rows,D/32]` one-warp geometry and constant copy counts,
+  selected D2560; unchanged affine4 FMA/BF16 and group fault contract.
+- [x] Separate/fused HC writeback mode and selected D2560/S4/slots11/partial
+  constants; ordered FMA/add/BF16, PSS and reactive ownership preserved. Mode0
+  omits redundant exact-alias H stores; distinct HOUT still receives a copy.
+- [x] RMS G2560/G10240 and stream-add D2560 constant source dispatch; original
+  reduction/launch geometry retained. Attention gate source reviewed unchanged.
+- [ ] Current embedding/HC/RMS generated-code and specialization numerical
+  acceptance; all builds/tests remain deferred.
 - [ ] Finish the selected-path numerical-operation and launch/source audit;
   QMM body review and constructor/storage/request review do not establish
   whole-engine parity. Standalone unsummed/unknown-shape paths remain separate.
@@ -183,6 +192,7 @@ the actual-client checklist above; they do not replace its acceptance gates.
 [Current selected MoE source](CUDA-MOE.md).
 [Current router source mapping and remaining generated-code gates](CUDA-ROUTER-PIPELINE.md).
 [Current PLE and attention source constants and remaining gates](CUDA-PLE-ATTN-SOURCE.md).
+[Current embedding, HC residual and RMS source constants](CUDA-EMBEDDING-HC-SOURCE.md).
 
 Grammar, probability capture, sampling/reduction and copy-drafting source
 ports are present in the shared implementation and selected request path;

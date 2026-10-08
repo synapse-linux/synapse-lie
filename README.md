@@ -62,6 +62,9 @@ Selected PLE and attention now restore original compile-time model constants
 and native serial storage selects the current BF16 chunk operand order used
 by multi. Source remains uncompiled/unqualified; tests are postponed.
 [Source changes and limits](docs/CUDA-PLE-ATTN-SOURCE.md).
+Embedding now uses the original one-group/one-warp grid, and shared HC residual,
+RMS and stream-add source retain selected original constants. These changes
+are uncompiled/unrun; [scope and deferred gates](docs/CUDA-EMBEDDING-HC-SOURCE.md).
 
 The earlier qualified serial loader selected the original C17 O_DIRECT Reader for raw
 embedding upload: 64 MiB pieces, two pinned slots, alternating event reuse and
