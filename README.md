@@ -50,6 +50,10 @@ Separate HC normalization/mix now restore original512/128 and256/64 GPU block
 geometry, with selected LOW320 vector4 activation and ordered SK32 reduction.
 Shared numerical operators preserve C17 reactive ownership and HOST worker
 counts. Source is uncompiled/unrun; [scope and deferred gates](docs/CUDA-HC.md).
+Selected MoE routing now carries original NE512/TOPK10 constants and parallel
+weight normalization. Standalone combination restores512/128 vector geometry;
+actual model callers keep deferred HC blending. Source remains uncompiled;
+[pipeline differences and deferred acceptance](docs/CUDA-MOE.md).
 
 The earlier qualified serial loader selected the original C17 O_DIRECT Reader for raw
 embedding upload: 64 MiB pieces, two pinned slots, alternating event reuse and

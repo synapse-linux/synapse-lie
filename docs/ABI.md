@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Selected MoE routing and standalone combination change private numerical
+dispatch/body only. Public ABI/layouts, admitted shapes, guarded invalid picks
+and pair-output composition stay. All new numerical source remains uncompiled.
+[Exact source scope](CUDA-MOE.md).
+
 Separate HC vector geometry changes only private numerical bodies/dispatch;
 public fields/signatures, validation, guards and borrowed-span completion stay.
 The source is uncompiled; historical objects/results do not qualify this change.

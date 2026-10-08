@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+Current selected MoE constants/parallel weights and standalone combination
+geometry derive from v0.6.1 `cuda/moe.py` at
+17c73e189f5e6a5304cda7ea37f086f9c49b4788. The numerical file retains
+MIT AND Apache-2.0 plus original LICENSE/NOTICE and earlier MIT attribution.
+GDN and grouped expert bodies reviewed here stay unchanged at their recorded
+derivations. `tensorfold-moe-source-audit.json` records current source identities
+and the remaining generated-pipeline scope; historical qualification receipts
+and frozen vendor files are preserved. [Current source](../docs/CUDA-MOE.md).
+
 Separate HC norm/activation/mix now derive their geometry and ordered selected
 shape specialization from frozen v0.6.1 glue.py at
 17c73e189f5e6a5304cda7ea37f086f9c49b4788. `kernels/cuda/hc.cu` retains

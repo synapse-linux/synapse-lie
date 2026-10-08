@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Current MoE specialization adds no metric, timing field or HOST thread. Top-k
+launch geometry stays; standalone combination uses512 values/128 GPU threads
+instead of256/256. Model pair-output calls still defer blending to HC. No
+acceleration or reactive gain is measured. [Source scope](CUDA-MOE.md).
+
 Separate HC vector geometry adds no metric, timing field or HOST thread.
 GPU threads per normalization/mix block change to128/64; launch counts change
 only for separate normalization. These are source properties, not throughput

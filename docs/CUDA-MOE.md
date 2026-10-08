@@ -1,4 +1,43 @@
+<!-- SPDX-License-Identifier: MIT -->
 # C17 MoE block and native CUDA router
+
+## Original selected top-k and combination source — 2026-10-08
+
+Current `moe.cu` specializes NE512/TOPK10 when the plan has513 total experts
+and11 slots. The original `_topk_rows` uses a compile-time iteration count;
+the native selected loop now carries those constants and an explicit unroll
+directive. Other admitted shapes retain runtime bounds. All kernels continue
+to use128 GPU threads per selected row, stable lower-ID ties, ordered F32
+exponential accumulation and the existing ex2.approx/div.full BF16 boundaries.
+
+Independent lanes now normalize the routed weights. The ordered denominator
+is published by lane0 before the existing final slot barrier; each of the
+routed lanes writes exactly one disjoint weight. The shared expert remains
+the final slot, with its BF16 logit and BF16 sigmoid boundary. The early
+upstream guard and collective nonfinite rejection retain invalid picks/zero
+weights. No extra barrier, kernel, allocation or HOST worker is added.
+
+Standalone combination restores original512-value blocks with128 GPU threads,
+four adjacent components per lane and selected constant S11. Both BF16 prompt
+and F32 decode input faces keep slot-order F32 FMA and one final BF16 rounding;
+partial final blocks are masked. Generic slot counts remain supported.
+
+Actual serial/collective model bindings already use the shared guarded MoE
+selection, so they select the new NE512/TOPK10 kernel automatically. They
+return expert pairs and defer the blend through HC writeback; the standalone
+combination change does not add a blend to that model path. C17 submission,
+reactive completion/resource ownership, public ABI and mode policy stay.
+The router MMA body/pipeline and grouped-expert bodies are unchanged.
+
+This is uncompiled source work; no configuration, build, preparation, test,
+sanitizer, SDK, GPU, model or remote command ran. Historical exactness and
+timings below retain their original checkpoint scope. Router generated pipeline
+correspondence remains open: original Triton requests stages4/3 while the
+native router explicitly uses two shared staging buffers. These different
+descriptions require generated-code review before any pipeline/parity claim.
+Current Apache/MIT derivation and source identities are recorded in
+`third_party/tensorfold-moe-source-audit.json`. Matched performance and complete
+original-model numerical acceptance remain deferred by the owner.
 
 The subsequent [router rounding qualification](DGX-ROUTER-ROUNDING.md)
 restores current-original ex2.approx.f32/div.full.f32 before BF16 weight
@@ -12,7 +51,8 @@ Qwen graph now includes this block, with whole-model acceptance scoped separatel
 input rows to BF16 combined output. The composition is C17 and has no HTTP,
 PyTorch or Triton dependency. It uses the [grouped projections](CUDA-EXPERTS.md)
 and a CUDA translation of the pinned TensorFold `cuda/moe.py` router, selection
-and combination arithmetic. It is not yet connected to a complete Qwen graph.
+and combination arithmetic. The standalone operator is also available
+independently of the complete Qwen graph.
 
 ## Data and arithmetic
 

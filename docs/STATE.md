@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+Current MoE parallel weights publish within the existing final block barrier;
+they add no State commit or fence. Borrowed row scratch, expert-plan fault and
+deferred HC pair lifetimes stay; source/SDK acceptance remains postponed.
+[Operator scope](CUDA-MOE.md).
+
 Separate HC vector geometry keeps working residual/partial scratch outside
 prefix State. Fixed pointers, guards, queue/capture lifetime and publication
 ownership stay; no fence or new worker is added. Current source is unqualified.

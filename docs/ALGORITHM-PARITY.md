@@ -143,6 +143,14 @@ the actual-client checklist above; they do not replace its acceptance gates.
 - [x] Separate HC original512/128 normalization and256/64 mix launch geometry,
   selected LOW320 vector4 activation, ordered SK32/stream specialization and
   group32 adjacent-four reduction source. Fused bodies stay; uncompiled/unqualified.
+- [x] GDN serial chain/replay, F32 prefill and complete tree/multi-IO numerical
+  body and original dispatch source review. Native guards/wrappers remain
+  explicit additions; historical GPU results retain their recorded scope.
+- [x] Selected MoE NE512/TOPK10 compile-time source loop and parallel weight
+  normalization; standalone original512/128 combination with constant S11.
+  Automatic shared model selection is present; new source is uncompiled/unrun.
+- [ ] Original router generated pipeline correspondence: Triton stages4/3
+  versus native two-buffer staging; grouped projection setup/dispatch acceptance.
 - [ ] Finish the selected-path numerical-operation and launch/source audit;
   QMM body review and constructor/storage/request review do not establish
   whole-engine parity. Standalone unsummed/unknown-shape paths remain separate.
@@ -156,6 +164,7 @@ the actual-client checklist above; they do not replace its acceptance gates.
 [Shared kernel setup ownership](KERNEL-SETUP.md).
 [Current decode and complete shared helpers](CUDA-QMM-DECODE-V061.md).
 [Current separate HC geometry](CUDA-HC.md).
+[Current selected MoE source](CUDA-MOE.md).
 
 Grammar, probability capture, sampling/reduction and copy-drafting source
 ports are present in the shared implementation and selected request path;

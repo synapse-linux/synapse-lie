@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## GDN review and selected MoE source conversion — 2026-10-08
+
+Following `b901541a`, complete GDN serial/pre-fill/tree/multi-IO source diffs
+show original numerical bodies retained with immutable guards and C wrappers.
+Selected group32 expert header/decode/prefill arithmetic also remains original;
+checked routing faults and bounded preparation differ explicitly from ATen.
+
+MoE selected routing now retains original NE512/TOPK10 compile-time iterations
+and parallel weight normalization after its existing final barrier. Standalone
+combination restores512/128 vector4 geometry and S11 specialization. Shared
+serial/collective model callers select the new top-k without an HTTP change;
+their deferred HC blend remains. Router and grouped numerical bodies, public
+ABI, reactive ownership and HOST workers stay. Apache/MIT provenance is updated.
+
+Source is uncompiled/unrun. No configure/build/preparation/test/sanitizer/SDK/
+GPU/model/remote action occurred; all tests remain deferred. Original router
+stages4/3 versus native two-buffer generated pipeline is still an open source
+correspondence item. Complete numerical and repeated performance acceptance
+remain open. [Changes and limits](CUDA-MOE.md).
+
 ## Separate HC geometry source conversion — 2026-10-08
 
 Following `f04684d0`, manual original/native review found separate normalization

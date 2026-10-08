@@ -1,7 +1,10 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: MIT AND Apache-2.0
 // CUDA translation of the routing/combination arithmetic in TensorFold cuda/moe.py
-// at 191188075bca56a7c71074a79375eb4c1cb22e1c. Copyright (c) 2026 TensorFold
-// contributors; see third_party/TensorFold-LICENSE. CUDA layout/launches and
+// initial MIT basis 191188075bca56a7c71074a79375eb4c1cb22e1c; selected constant
+// top-k/parallel weights and combine geometry from frozen v0.6.1
+// 17c73e189f5e6a5304cda7ea37f086f9c49b4788. Copyright (c) 2026 TensorFold
+// contributors; retain TensorFold-LICENSE and tensorfold-v061-path/{LICENSE,NOTICE}.
+// CUDA layout/launches and
 // finite/fault handling: Copyright (c) 2026 Synapse contributors.
 #include "cuda_moe_internal.h"
 #include <cuda_runtime.h>
@@ -91,11 +94,12 @@ __device__ void warp_max(float &v,int &id) {
         if (other>v || (other==v && oi<id)) { v=other;id=oi; }
     }
 }
-template<bool GUARDED=false>
-__global__ __launch_bounds__(128) void select(const float *logits,int *picks,float *weights,unsigned experts,unsigned slots,const unsigned *guard) {
+template<unsigned NE=0,unsigned TOPK=0,bool GUARDED=false>
+__global__ __launch_bounds__(128) void select(const float *logits,int *picks,float *weights,unsigned experts,unsigned slot_count,const unsigned *guard) {
+    const unsigned slots=TOPK?TOPK+1:slot_count,routed=slots-1;
     if constexpr (GUARDED) { if (*guard) { if (threadIdx.x<slots) { picks[(size_t)blockIdx.x*slots+threadIdx.x]=-1;weights[(size_t)blockIdx.x*slots+threadIdx.x]=0; }return; } }
-    __shared__ float values[4],selected[32],best;__shared__ int indices[4],chosen;
-    unsigned row=blockIdx.x,tid=threadIdx.x,ne=experts-1;
+    __shared__ float values[4],selected[TOPK?TOPK:32],best,denominator;__shared__ int indices[4],chosen;
+    unsigned row=blockIdx.x,tid=threadIdx.x,ne=NE?NE:experts-1;
     float candidates[8];bool invalid=false;
     #pragma unroll
     for (unsigned i=0;i<8;++i) { unsigned at=tid+128*i;float v=at<ne?logits[static_cast<size_t>(row)*experts+at]:-CUDART_INF_F;
@@ -106,7 +110,8 @@ __global__ __launch_bounds__(128) void select(const float *logits,int *picks,flo
         return;
     }
     float total=0,top=0;
-    for (unsigned j=0;j<slots-1;++j) {
+    #pragma unroll
+    for (unsigned j=0;j<routed;++j) {
         float value=-CUDART_INF_F;int id=INT_MAX;
         #pragma unroll
         for (unsigned i=0;i<8;++i) { int at=static_cast<int>(tid+128*i);float v=candidates[i];
@@ -123,28 +128,37 @@ __global__ __launch_bounds__(128) void select(const float *logits,int *picks,flo
             if (!j) top=best;
             float ex=router_exp(best-top);selected[j]=ex;total+=ex;
             picks[static_cast<size_t>(row)*slots+j]=chosen;
+            if(j+1==routed)denominator=total;
         }
         #pragma unroll
         for (unsigned i=0;i<8;++i) if (static_cast<int>(tid+128*i)==chosen) candidates[i]=-CUDART_INF_F;
         __syncthreads();
     }
-    if (!tid) {
-        for (unsigned j=0;j<slots-1;++j) weights[static_cast<size_t>(row)*slots+j]=bf(router_divide(selected[j],total));
+    // The final slot barrier publishes all selected exponentials and the
+    // ordered denominator before independent lanes normalize their weights.
+    if(tid<routed)weights[static_cast<size_t>(row)*slots+tid]=bf(router_divide(selected[tid],denominator));
+    if(tid==routed) {
         picks[static_cast<size_t>(row)*slots+slots-1]=ne;
         weights[static_cast<size_t>(row)*slots+slots-1]=bf(router_divide(1.f,1.f+router_exp(-bf(shared))));
     }
 }
-template<bool BF>
+template<unsigned SLOTS,bool BF>
 __global__ void combine(const void *y,const float *weights,const int *counts,__nv_bfloat16 *out,unsigned dims,unsigned slots) {
     if (__ldg(counts+2)) return;
-    unsigned d=blockIdx.y*256+threadIdx.x;if (d>=dims) return;
-    size_t first=static_cast<size_t>(blockIdx.x)*slots;float sum=0;
-    for (unsigned s=0;s<slots;++s) {
-        size_t at=(first+s)*dims+d;
-        float value=BF?__bfloat162float(static_cast<const __nv_bfloat16*>(y)[at]):static_cast<const float*>(y)[at];
-        sum=fmaf(weights[first+s],value,sum);
+    const unsigned count=SLOTS?SLOTS:slots,d=blockIdx.y*512+threadIdx.x*4;
+    size_t first=static_cast<size_t>(blockIdx.x)*count;float sum[4]={};
+    #pragma unroll
+    for(unsigned s=0;s<count;++s) {
+        float weight=weights[first+s];
+        #pragma unroll
+        for(unsigned j=0;j<4;++j)if(d+j<dims) {
+            size_t at=(first+s)*dims+d+j;
+            float value=BF?__bfloat162float(static_cast<const __nv_bfloat16*>(y)[at]):static_cast<const float*>(y)[at];
+            sum[j]=__fmaf_rn(weight,value,sum[j]);
+        }
     }
-    out[static_cast<size_t>(blockIdx.x)*dims+d]=__float2bfloat16_rn(sum);
+    #pragma unroll
+    for(unsigned j=0;j<4;++j)if(d+j<dims)out[static_cast<size_t>(blockIdx.x)*dims+d+j]=__float2bfloat16_rn(sum[j]);
 }
 lie_status result(cudaError_t r,lie_error *e) {
     if (r==cudaSuccess) return LIE_OK;
@@ -157,6 +171,24 @@ template<int BM,int BN,int BK,bool GUARDED=false> void launch_router(const lie_c
         static_cast<const __nv_bfloat16*>(a.x.data),static_cast<const __nv_bfloat16*>(a.router.data),
         static_cast<float*>(a.logits.data),a.plan.rows,a.plan.experts,a.dims,a.input_stride,guard);
 }
+template<bool GUARDED> lie_status launch_select(const lie_cuda_moe_args *a,const unsigned *guard,lie_error *e) {
+    auto stream=static_cast<cudaStream_t>(a->plan.stream);
+    if(a->plan.experts==513 && a->plan.slots==11)
+        select<512,10,GUARDED><<<a->plan.rows,128,0,stream>>>(static_cast<const float*>(a->logits.data),
+            static_cast<int*>(a->plan.picks.data),static_cast<float*>(a->weights.data),a->plan.experts,a->plan.slots,guard);
+    else
+        select<0,0,GUARDED><<<a->plan.rows,128,0,stream>>>(static_cast<const float*>(a->logits.data),
+            static_cast<int*>(a->plan.picks.data),static_cast<float*>(a->weights.data),a->plan.experts,a->plan.slots,guard);
+    return result(cudaGetLastError(),e);
+}
+template<unsigned SLOTS> lie_status launch_combine(const lie_cuda_moe_args *a,lie_error *e) {
+    dim3 grid(a->plan.rows,(a->dims+511)/512);cudaStream_t stream=static_cast<cudaStream_t>(a->plan.stream);
+    if(a->plan.prefill)combine<SLOTS,true><<<grid,128,0,stream>>>(a->pair_output.data,static_cast<const float*>(a->weights.data),
+        static_cast<const int*>(a->plan.counts.data),static_cast<__nv_bfloat16*>(a->output.data),a->dims,a->plan.slots);
+    else combine<SLOTS,false><<<grid,128,0,stream>>>(a->pair_output.data,static_cast<const float*>(a->weights.data),
+        static_cast<const int*>(a->plan.counts.data),static_cast<__nv_bfloat16*>(a->output.data),a->dims,a->plan.slots);
+    return result(cudaGetLastError(),e);
+}
 }
 extern "C" lie_status lie_cuda_moe_router(const lie_cuda_moe_args *a,lie_error *e) {
     int device=-1;cudaError_t r=cudaGetDevice(&device);if (r!=cudaSuccess) return result(r,e);
@@ -168,17 +200,10 @@ extern "C" lie_status lie_cuda_moe_router(const lie_cuda_moe_args *a,lie_error *
     return result(cudaGetLastError(),e);
 }
 extern "C" lie_status lie_cuda_moe_select(const lie_cuda_moe_args *a,lie_error *e) {
-    select<false><<<a->plan.rows,128,0,static_cast<cudaStream_t>(a->plan.stream)>>>(static_cast<const float*>(a->logits.data),
-        static_cast<int*>(a->plan.picks.data),static_cast<float*>(a->weights.data),a->plan.experts,a->plan.slots,nullptr);
-    return result(cudaGetLastError(),e);
+    return launch_select<false>(a,nullptr,e);
 }
 extern "C" lie_status lie_cuda_moe_combine(const lie_cuda_moe_args *a,lie_error *e) {
-    dim3 grid(a->plan.rows,(a->dims+255)/256);cudaStream_t stream=static_cast<cudaStream_t>(a->plan.stream);
-    if (a->plan.prefill) combine<true><<<grid,256,0,stream>>>(a->pair_output.data,static_cast<const float*>(a->weights.data),
-        static_cast<const int*>(a->plan.counts.data),static_cast<__nv_bfloat16*>(a->output.data),a->dims,a->plan.slots);
-    else combine<false><<<grid,256,0,stream>>>(a->pair_output.data,static_cast<const float*>(a->weights.data),
-        static_cast<const int*>(a->plan.counts.data),static_cast<__nv_bfloat16*>(a->output.data),a->dims,a->plan.slots);
-    return result(cudaGetLastError(),e);
+    return a->plan.slots==11?launch_combine<11>(a,e):launch_combine<0>(a,e);
 }
 
 extern "C" lie_status lie_cuda_moe_router_guard(const lie_cuda_moe_args *a,lie_cuda_span guard,lie_error *e) {
@@ -192,7 +217,5 @@ extern "C" lie_status lie_cuda_moe_router_guard(const lie_cuda_moe_args *a,lie_c
 }
 
 extern "C" lie_status lie_cuda_moe_select_guard(const lie_cuda_moe_args *a,lie_cuda_span guard,lie_error *e) {
-    select<true><<<a->plan.rows,128,0,static_cast<cudaStream_t>(a->plan.stream)>>>(static_cast<const float*>(a->logits.data),
-        static_cast<int*>(a->plan.picks.data),static_cast<float*>(a->weights.data),a->plan.experts,a->plan.slots,(const unsigned*)guard.data);
-    return result(cudaGetLastError(),e);
+    return launch_select<true>(a,(const unsigned*)guard.data,e);
 }
