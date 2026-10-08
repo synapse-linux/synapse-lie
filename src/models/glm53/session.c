@@ -10,6 +10,9 @@
 #ifndef LIE_GLM53_QWEN_PROJECTIONS
 #define LIE_GLM53_QWEN_PROJECTIONS 0
 #endif
+#ifndef LIE_GLM53_GPU_SCOPES
+#define LIE_GLM53_GPU_SCOPES 0
+#endif
 
 typedef lie_glm53_gpu_buffer buffer;
 struct lie_glm53_session {
@@ -185,7 +188,9 @@ static lie_status step_token(lie_glm53_session *s,lie_glm53_phase phase,
     if(s->position>=s->context)return fail(e,LIE_RESOURCE_LIMIT,"GLM context is full");
     if(atomic_load_explicit(&s->cancelled,memory_order_acquire))return fail(e,LIE_CANCELLED,"GLM session cancelled");
     s->phase=phase;
-    lie_status status=lie_gguf_payload_check_identity(s->payload,e);
+    lie_status status=LIE_GLM53_GPU_SCOPES?lie_glm53_gpu_scope_begin(s->gpu,e):LIE_OK;
+    int submitted_scope=LIE_GLM53_GPU_SCOPES && status==LIE_OK;
+    if(status==LIE_OK)status=lie_gguf_payload_check_identity(s->payload,e);
     if(status==LIE_OK)status=lie_glm53_gpu_embedding(s->gpu,s->collapsed,s->global[LIE_GLM53_TOKEN_EMBD],8,4096,154880,(uint32_t)token,e);
     if(status==LIE_OK)status=lie_glm53_gpu_hc_repeat(s->gpu,s->hc[0],s->collapsed,4096,e);
     for(unsigned layer=0;status==LIE_OK && layer<LIE_GLM53_TRUNK;++layer) {
@@ -207,6 +212,10 @@ static lie_status step_token(lie_glm53_session *s,lie_glm53_phase phase,
     if(status==LIE_OK && need_logits)status=matrix(s,LIE_GLM53_GLOBAL_LAYER,LIE_GLM53_OUTPUT,s->logits,s->norm,0,e);
     if(status==LIE_OK && need_logits)status=lie_glm53_gpu_read(s->gpu,s->logits,logits,154880*4,e);
     if(status==LIE_OK && need_logits)for(unsigned i=0;i<154880;++i)if(!isfinite(logits[i])) {status=fail(e,LIE_BACKEND_FAILED,"Non-finite GLM logits");break;}
+    if(submitted_scope) {
+        lie_status drained=lie_glm53_gpu_scope_end(s->gpu,status==LIE_OK?e:NULL);
+        if(status==LIE_OK)status=drained;
+    }
     if(status==LIE_OK)++s->position;else s->failed=1;
     return status;
 }

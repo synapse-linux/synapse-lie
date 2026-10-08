@@ -38,7 +38,10 @@ versus the saved baseline3.635596961/2.349629638 (+133.008%/+60.289%).
 This is one observation; the long continuation differs from the F32 control,
 so Q8_1 activation preparation still needs broad GLM quality checks.
 The next C17 prefill slice computes logits only for the final prompt token;
-it passes focused host/sanitizer checks but is outside those measured results.
+it passes focused host/sanitizer checks and the original short response/stop,
+but is outside those measured results. A separate default-OFF
+`LIE_GLM53_GPU_SCOPES` candidate queues dependent kernels and drains before
+public completion; it passes host checks and awaits GPU/model/performance gates.
 See the [graph integration](docs/GLM53-QWEN-PROJECTIONS.md), [reuse map and specific
 GLM operators](docs/GLM53-Q2-REUSE.md) and [source receipt](config/glm53-qwen-quant-port.json).
 

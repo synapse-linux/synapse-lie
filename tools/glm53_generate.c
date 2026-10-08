@@ -22,6 +22,9 @@ int main(int argc,char **argv) {
 #if LIE_GLM53_QWEN_PROJECTIONS
     fprintf(stderr,"GLM numerical path: explicit Qwen Q8_1 projection candidate (unqualified model quality)\n");
 #endif
+#if LIE_GLM53_GPU_SCOPES
+    fprintf(stderr,"GLM submission path: explicit completed-token GPU scope candidate (unqualified GPU/model/performance)\n");
+#endif
     const char *path=NULL,*prompt=NULL;unsigned context=256,maximum=96;int rendered=0;
     for(int i=1;i<argc;++i) {
         if(i+1>=argc){fprintf(stderr,"Missing option value\n");return 1;}

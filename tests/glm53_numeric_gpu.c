@@ -283,16 +283,64 @@ static void read_only_mapping(void) {
     CHECK(lie_glm53_gpu_read(gpu,out,actual,sizeof(actual),&error)==LIE_OK);
     for(unsigned row=0;row<M;++row) { double expected=0;for(unsigned i=0;i<K;++i)expected+=weights[row*K+i]*(double)input[i];close_value(actual[row],expected,"read-only mapped projection"); }
 }
+static void submission_scopes(void) {
+    enum {N=512};
+    size_t row=stride(8,N),bytes=row*N;
+    unsigned char *w=calloc(bytes,1);CHECK(w!=NULL);
+    float input[N],actual[N],control[N];
+    for(unsigned i=0;i<N;++i) {
+        input[i]=value(i)/31;
+        for(unsigned b=0;b<N/32;++b)w[i*row+b*34+1]=0x3c; /* Q8 scale1 */
+        w[i*row+(i/32)*34+2+i%32]=1; /* Identity matrix, original Q8_0 */
+    }
+    lie_glm53_gpu_buffer *dw=alloc(bytes,w),*dx=alloc(sizeof(input),input);
+    lie_glm53_gpu_buffer *a=alloc(sizeof(input),NULL),*b=alloc(sizeof(input),NULL);
+    lie_glm53_gpu_buffer *scratch=alloc(N/32*36+4,NULL);
+    CHECK(lie_glm53_gpu_scope_end(gpu,&error)==LIE_INVALID);
+    /* This new dependent-chain control is not an old operator suite rerun. */
+    CHECK(lie_glm53_gpu_qwen_matvec(gpu,a,scratch,dw,8,N,N,1,0,dx,1,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_qwen_matvec(gpu,b,scratch,dw,8,N,N,1,0,a,1,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_qwen_matvec(gpu,a,scratch,dw,8,N,N,1,0,b,1,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_read(gpu,a,control,sizeof(control),&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_scope_begin(gpu,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_scope_begin(gpu,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_qwen_matvec(gpu,a,scratch,dw,8,N,N,1,0,dx,1,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_qwen_matvec(gpu,b,scratch,dw,8,N,N,1,0,a,1,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_qwen_matvec(gpu,a,scratch,dw,8,N,N,1,0,b,1,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_qwen_matvec(gpu,b,scratch,dw,8,N,N,1,1,a,1,&error)==LIE_INVALID);
+    /* A host read must be completed even while the submission scope is open. */
+    CHECK(lie_glm53_gpu_read(gpu,a,actual,sizeof(actual),&error)==LIE_OK);
+    CHECK(memcmp(actual,control,sizeof(actual))==0);
+    CHECK(lie_glm53_gpu_scope_end(gpu,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_scope_end(gpu,&error)==LIE_INVALID);
+    float expected[N];memcpy(expected,input,sizeof(expected));
+    for(unsigned pass=0;pass<3;++pass)for(unsigned block=0;block<N/32;++block) {
+        float maximum=0;for(unsigned i=0;i<32;++i)maximum=fmaxf(maximum,fabsf(expected[block*32+i]));
+        float d=maximum/127;int exponent=0;frexpf(d,&exponent);
+        double quantum=ldexp(1.0,exponent-1<-14?-24:exponent-11);
+        double rounded=d?nearbyint((double)d/quantum)*quantum:0;
+        for(unsigned i=0;i<32;++i)expected[block*32+i]=(float)(maximum?roundf(expected[block*32+i]/d)*rounded:0);
+    }
+    for(unsigned i=0;i<N;++i)close_value(actual[i],expected[i],"Scoped dependent Qwen scratch reuse");
+    /* Closing also drains an open scope before freeing any queued consumer. */
+    CHECK(lie_glm53_gpu_scope_begin(gpu,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_qwen_matvec(gpu,b,scratch,dw,8,N,N,1,0,a,1,&error)==LIE_OK);
+    free(w);
+}
 int main(int argc,char **argv) {
+    int scopes_only=argc==2 && !strcmp(argv[1],"--scopes-only");
     int q2_down_only=argc==2 && !strcmp(argv[1],"--qwen-q2-down");
     int flash_extra=argc==2 && !strcmp(argv[1],"--qwen-flash-extra");
     int qwen_only=flash_extra || q2_down_only || (argc==2 && !strcmp(argv[1],"--qwen-only"));
-    CHECK(argc==1 || qwen_only);
+    CHECK(argc==1 || qwen_only || scopes_only);
     CHECK(lie_glm53_gpu_open(&gpu,&error)==LIE_OK);
-    projections(qwen_only,q2_down_only,flash_extra);
-    if(!qwen_only) {composition();router();read_only_mapping();}
+    if(scopes_only)submission_scopes();
+    else {
+        projections(qwen_only,q2_down_only,flash_extra);
+        if(!qwen_only) {composition();router();read_only_mapping();}
+    }
     CHECK(lie_glm53_gpu_close(&gpu,&error)==LIE_OK);
-    if(!qwen_only)CHECK(munmap(registered_host,registered_bytes)==0);
-    printf("{\"checks\":%zu,\"max_abs_error\":%.17g,\"original_formats\":%u,\"qwen_only\":%s,\"glm_q2_down_geometry\":%s,\"glm_q4_kda_geometry\":%s,\"model_forward\":false,\"pass\":true}\n",checks,peak,flash_extra?2:q2_down_only?1:qwen_only?3:6,qwen_only?"true":"false",q2_down_only || flash_extra?"true":"false",flash_extra?"true":"false");
+    if(!qwen_only && !scopes_only)CHECK(munmap(registered_host,registered_bytes)==0);
+    printf("{\"checks\":%zu,\"max_abs_error\":%.17g,\"original_formats\":%u,\"qwen_only\":%s,\"glm_q2_down_geometry\":%s,\"glm_q4_kda_geometry\":%s,\"submission_scopes\":%s,\"model_forward\":false,\"pass\":true}\n",checks,peak,scopes_only?1:flash_extra?2:q2_down_only?1:qwen_only?3:6,qwen_only?"true":"false",q2_down_only || flash_extra?"true":"false",flash_extra?"true":"false",scopes_only?"true":"false");
     return 0;
 }

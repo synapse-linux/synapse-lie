@@ -26,10 +26,21 @@
     {
       "rank": 1,
       "owner": "LIE",
-      "current_glm_checkpoint": "90bb60e6",
       "qwen_source": "Owned antirez-compat-audit feature worktree and retained qualified numerical snapshots",
       "prepared_direct_port": "config/glm53-qwen-quant-port.json",
-      "prepared_port_gpu_qualified": false
+      "prepared_port_gpu_qualified": true,
+      "historical_preparation_checkpoint": "90bb60e6",
+      "projection_graph_checkpoint": "7db7422a",
+      "head_prefill_checkpoint": "25478550",
+      "gpu_qualification_scope": "759 selected-kernel and36981 actual Flash Q2/Q4 geometry checks; operator evidence, not broad original-model quality",
+      "integration_receipts": [
+        "config/glm53-qwen-group-qualification.json",
+        "config/glm53-qwen-flash-extra-qualification.json",
+        "config/glm53-qwen-q4-phase-answer-qualification.json",
+        "config/glm53-qwen-native2048-qualification.json",
+        "config/glm53-prefill-head-answer-qualification.json"
+      ],
+      "experimental_gpu_scopes": "Default OFF, host-only qualified; separate GPU/model/performance acceptance pending"
     },
     {
       "rank": 2,
@@ -84,5 +95,6 @@
   "historical_origin_rule": "Retain prior antirez/ds4 b1b4ea03 provenance and qualified receipts unchanged; historical origin is not current selection priority",
   "gpu_run": false,
   "performance_claim": false,
-  "evidence": "evidence/glm53-reference-order-r1"
+  "evidence": "evidence/glm53-reference-order-r1",
+  "gpu_run_and_performance_flags_scope": "The initial read-only reference audit itself, not the separately linked later integration receipts"
 }

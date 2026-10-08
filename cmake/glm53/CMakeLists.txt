@@ -8,6 +8,7 @@ option(LIE_SANITIZERS "Enable address and undefined behavior sanitizers" OFF)
 option(LIE_GLM53_HIP "Build the explicit C17 GLM executor with HIP numerical ports" OFF)
 option(LIE_GLM53_BENCH "Link the owned GLM provider into the existing synapse-lie-bench" OFF)
 option(LIE_GLM53_QWEN_PROJECTIONS "Explicit unqualified Qwen Q8_1 projection candidate" OFF)
+option(LIE_GLM53_GPU_SCOPES "Explicit completed-token GPU submission scope candidate" OFF)
 if(LIE_SANITIZERS)
   # Host C17 instrumentation; gfx1151 device ASan is not supported. Numerical
   # GPU qualification is separate, never reported as device sanitizer coverage.
@@ -68,7 +69,8 @@ if(LIE_GLM53_HIP)
   target_link_libraries(test_glm53_dsa_gpu PRIVATE lie_glm53_gpu m)
   add_library(lie_glm53_executor STATIC "${LIE_ROOT}/src/models/glm53/session.c")
   target_compile_definitions(lie_glm53_executor PUBLIC
-    LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>)
+    LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>
+    LIE_GLM53_GPU_SCOPES=$<BOOL:${LIE_GLM53_GPU_SCOPES}>)
   target_link_libraries(lie_glm53_executor PUBLIC lie_glm53 lie_glm53_gpu Threads::Threads m)
   add_executable(synapse-lie-glm53 "${LIE_ROOT}/tools/glm53_generate.c")
   target_link_libraries(synapse-lie-glm53 PRIVATE lie_glm53_executor)
@@ -103,7 +105,8 @@ if(BUILD_TESTING)
     PROPERTIES COMPILE_OPTIONS "-Wno-unused-parameter")
   target_link_libraries(test_glm53_session_lifetime PRIVATE lie_glm53 Threads::Threads m)
   target_compile_definitions(test_glm53_session_lifetime PRIVATE
-    LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>)
+    LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>
+    LIE_GLM53_GPU_SCOPES=$<BOOL:${LIE_GLM53_GPU_SCOPES}>)
   add_test(NAME glm53_session_lifetime COMMAND "${Python3_EXECUTABLE}"
     "${LIE_ROOT}/tests/glm53_session_lifetime_test.py" "$<TARGET_FILE:test_glm53_session_lifetime>"
     "${CMAKE_CURRENT_BINARY_DIR}/session-fixtures")

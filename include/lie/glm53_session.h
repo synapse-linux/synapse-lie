@@ -37,7 +37,8 @@ lie_status lie_glm53_session_prefill(lie_glm53_session *, const int32_t *tokens,
     size_t count, float *logits, size_t capacity, lie_error *);
 uint32_t lie_glm53_session_position(const lie_glm53_session *);
 /* The only cross-thread operation; close/step remain on the opening thread.
- * Cancellation is observed between completed device operators/layers. */
+ * Cancellation is observed between layers. Admitted device work drains before
+ * a step/prefill returns, including the explicit GPU-scope candidate. */
 void lie_glm53_session_cancel(lie_glm53_session *);
 #ifdef __cplusplus
 }

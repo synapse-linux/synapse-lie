@@ -8,6 +8,7 @@
 #include <stdlib.h>
 static unsigned checks,numeric_calls,live_handles,allocations,fail_after;
 static int mode;
+static unsigned scope_begins,scope_ends,scope_active;
 struct lie_glm53_gpu_buffer {struct lie_glm53_gpu_buffer *next;};
 struct lie_glm53_gpu {lie_glm53_gpu_buffer *buffers;};
 #define CHECK(x) do{if(!(x)){fprintf(stderr,"Check failed %d: %s\n",__LINE__,#x);exit(1);}++checks;}while(0)
@@ -18,6 +19,12 @@ lie_status lie_glm53_gpu_close(lie_glm53_gpu **out,lie_error *e) {
     if(!out || !*out)return LIE_OK;
     while((*out)->buffers){lie_glm53_gpu_buffer *b=(*out)->buffers;(*out)->buffers=b->next;free(b);--live_handles;}
     free(*out);*out=NULL;return LIE_OK;
+}
+lie_status lie_glm53_gpu_scope_begin(lie_glm53_gpu *g,lie_error *e) {
+    (void)g;(void)e;CHECK(!scope_active);++scope_begins;scope_active=1;return LIE_OK;
+}
+lie_status lie_glm53_gpu_scope_end(lie_glm53_gpu *g,lie_error *e) {
+    (void)g;(void)e;CHECK(scope_active);++scope_ends;scope_active=0;return LIE_OK;
 }
 static lie_status handle(lie_glm53_gpu *g,lie_glm53_gpu_buffer **out) {
     *out=NULL;++allocations;if(fail_after && allocations==fail_after)return LIE_RESOURCE_LIMIT;
@@ -88,6 +95,11 @@ int main(int argc,char **argv) {
     CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !s && !live_handles);CHECK(lie_glm53_session_close(&s,&e)==LIE_OK);
     CHECK(lie_glm53_session_open(m,256,&s,&e)==LIE_OK);
     CHECK(lie_glm53_session_step(s,0,&output,154880,&e)==LIE_UNSUPPORTED && numeric_calls==1 && !lie_glm53_session_position(s));
+#if LIE_GLM53_GPU_SCOPES
+    CHECK(scope_begins==1 && scope_ends==1 && !scope_active);
+#else
+    CHECK(!scope_begins && !scope_ends && !scope_active);
+#endif
     CHECK(lie_glm53_session_step(s,0,&output,154880,&e)==LIE_BACKEND_FAILED && numeric_calls==1);
     CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !s && !live_handles);
     CHECK(lie_glm53_weight(m,0,LIE_GLM53_KDA_Q));lie_glm53_model_close(&m);

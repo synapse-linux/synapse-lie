@@ -174,6 +174,16 @@ original .155 short response/stop also matches the retained control.
 Full logit/state parity, broad quality and .157 performance acceptance remain
 separate. [Original-model receipt](../config/glm53-prefill-head-answer-qualification.json).
 
+## Optional ordered GPU submission
+
+The optional `LIE_GLM53_GPU_SCOPES` build preserves completed public session
+outcomes while allowing private ordered kernel admission inside an explicit
+scope. C17 always drains before advancing position, including errors and
+cancellation. Host reads/writes remain completed; close waits before releasing
+any buffer/mapped weight. The default is OFF and device faults/model quality/
+speed are not qualified by the passing host lifetime/sanitizer fixtures.
+See the [candidate and acceptance scope](GLM53-QWEN-PROJECTIONS.md).
+
 ## Provenance
 
 The four unchanged first-party core files and their hashes are in

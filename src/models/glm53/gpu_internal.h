@@ -6,14 +6,22 @@
 extern "C" {
 #endif
 /* Private numerical shim, not an executor/provider or a GPU admission grant.
- * Single calling thread. Operations complete before success. A device failure
- * poisons the context; only close is subsequently permitted. No global stream,
+ * Single calling thread. Operations complete before success outside an explicit
+ * submission scope. Inside it, success admits ordered device work; scope_end,
+ * host transfer or close completes it. A device failure poisons the context;
+ * scope_end may drain an admitted scope, then only close is permitted. No global stream,
  * CPU-forward fallback or default device reset. Model registration is an
  * explicit operation under caller admission, never implicit at GPU open. */
 typedef struct lie_glm53_gpu lie_glm53_gpu;
 typedef struct lie_glm53_gpu_buffer lie_glm53_gpu_buffer;
 lie_status lie_glm53_gpu_open(lie_glm53_gpu **, lie_error *);
 lie_status lie_glm53_gpu_close(lie_glm53_gpu **, lie_error *);
+/* No nesting. Buffers must remain alive through end even after a launch,
+ * validation or cancellation error. Reads/writes always complete before return;
+ * end drains all admitted work, including a poisoned context. C17 owns the
+ * submission policy and publishes no state/logits before completion. */
+lie_status lie_glm53_gpu_scope_begin(lie_glm53_gpu *, lie_error *);
+lie_status lie_glm53_gpu_scope_end(lie_glm53_gpu *, lie_error *);
 lie_status lie_glm53_gpu_alloc(lie_glm53_gpu *, size_t, lie_glm53_gpu_buffer **, lie_error *);
 lie_status lie_glm53_gpu_write(lie_glm53_gpu *, lie_glm53_gpu_buffer *, const void *, size_t, lie_error *);
 lie_status lie_glm53_gpu_read(lie_glm53_gpu *, const lie_glm53_gpu_buffer *, void *, size_t, lie_error *);

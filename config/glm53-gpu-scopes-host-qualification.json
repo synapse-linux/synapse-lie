@@ -1,0 +1,205 @@
+{
+  "schema": "synapse-lie.glm53-gpu-scopes-host-qualification.v1",
+  "scope": "C17 lifetime/contract only; explicit architecture HIP compilation without GPU access",
+  "default_enabled": false,
+  "public_results_completed": true,
+  "host_transfers_completed": true,
+  "scope_always_drained_before_position_or_error": true,
+  "no_new_numerical_body_or_quantization": true,
+  "gpu_numeric_or_original_model_or_fault_or_performance_qualified": false,
+  "leak_detection": true,
+  "leak_suppression": false,
+  "source_sha256": {
+    "cmake/glm53/CMakeLists.txt": "4c1e1edf0f9ae0dcc9027e15dee541b4c66e2bbf81f755b983b8677aad058cd7",
+    "cmake/glm53/ExistingBench.cmake": "0c8599e591fb0c3fd1b41354692f4c0efe642f3d8217f22fa44fe6a9233afd4f",
+    "include/lie/glm53_session.h": "c5f970a1a72bae0529fb8ec568d88775c8d3da3e66b51e3afaa24574a58681b8",
+    "src/models/glm53/session.c": "e0b386031db3168fd3e8dc8a7cbff5846775219fcc56032fee0409c7345e44f2",
+    "src/models/glm53/gpu.hip.cpp": "82b7729376cca96010bf04457b7fdf1ad0239959bf029394dc894c2940557dfa",
+    "src/models/glm53/gpu_internal.h": "e75ed9b2b1a506c5ae710e71a11adc6a9c367dedda2ab193812d2ea705f090c6",
+    "src/models/glm53/numeric.hip.inc": "be38365695774b7a73b9915f4cea9c227c37867dacb86dd6fda520662347b0a0",
+    "tests/glm53_session_lifetime.c": "b9fed7994ce77b7f68253324ba596b440e7e746e0160846ea9350b1134564111",
+    "tests/glm53_numeric_gpu.c": "c1ff7c4b8c85f511d1bd0a959753e7ed28bb115d1ea76ce74032ceb914646cc0",
+    "tools/glm53_generate.c": "7f9bb1dbd5173256ddbd1227502612d17bc22a368f514386c9655db528e52817"
+  },
+  "commands": [
+    {
+      "receipt": "evidence/glm53-gpu-scopes-host-r1/build.json",
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-gpu-scopes-candidate",
+        "-j2"
+      ],
+      "exit_code": 0
+    },
+    {
+      "receipt": "evidence/glm53-gpu-scopes-host-r1/configure.json",
+      "command": [
+        "cmake",
+        "-S",
+        "cmake/glm53",
+        "-B",
+        ".deps/glm53-gpu-scopes-candidate",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DLIE_GLM53_HIP=ON",
+        "-DLIE_GLM53_BENCH=ON",
+        "-DLIE_GLM53_QWEN_PROJECTIONS=ON",
+        "-DLIE_GLM53_GPU_SCOPES=ON",
+        "-DCMAKE_C_COMPILER=/opt/rocm/llvm/bin/clang",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DBUILD_TESTING=ON"
+      ],
+      "exit_code": 0
+    },
+    {
+      "receipt": "evidence/glm53-gpu-scopes-host-r1/ctest.json",
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-gpu-scopes-candidate",
+        "-R",
+        "^glm53_(session_lifetime|executor_contract)$",
+        "--output-on-failure"
+      ],
+      "exit_code": 0
+    },
+    {
+      "receipt": "evidence/glm53-gpu-scopes-host-r1/sanitized-build.json",
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-gpu-scopes-sanitized",
+        "-j2"
+      ],
+      "exit_code": 0
+    },
+    {
+      "receipt": "evidence/glm53-gpu-scopes-host-r1/sanitized-configure.json",
+      "command": [
+        "cmake",
+        "-S",
+        "cmake/glm53",
+        "-B",
+        ".deps/glm53-gpu-scopes-sanitized",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_SANITIZERS=ON",
+        "-DLIE_GLM53_QWEN_PROJECTIONS=ON",
+        "-DLIE_GLM53_GPU_SCOPES=ON",
+        "-DCMAKE_C_COMPILER=/opt/rocm/llvm/bin/clang",
+        "-DBUILD_TESTING=ON"
+      ],
+      "exit_code": 0
+    },
+    {
+      "receipt": "evidence/glm53-gpu-scopes-host-r2/ctest.json",
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-gpu-scopes-sanitized",
+        "-R",
+        "^glm53_(session_lifetime|executor_contract)$",
+        "--output-on-failure"
+      ],
+      "exit_code": 0
+    },
+    {
+      "receipt": "evidence/glm53-gpu-scopes-host-r3/build.json",
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-gpu-scopes-candidate",
+        "--target",
+        "test_glm53_numeric_gpu",
+        "-j2"
+      ],
+      "exit_code": 0
+    },
+    {
+      "receipt": "evidence/glm53-gpu-scopes-host-r4/build-off.json",
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-gpu-scopes-off-host",
+        "--target",
+        "test_glm53_session_lifetime",
+        "test_glm53_executor_contract",
+        "-j2"
+      ],
+      "exit_code": 0
+    },
+    {
+      "receipt": "evidence/glm53-gpu-scopes-host-r4/build-on.json",
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-gpu-scopes-candidate",
+        "-j2"
+      ],
+      "exit_code": 0
+    },
+    {
+      "receipt": "evidence/glm53-gpu-scopes-host-r4/configure-off.json",
+      "command": [
+        "cmake",
+        "-S",
+        "cmake/glm53",
+        "-B",
+        ".deps/glm53-gpu-scopes-off-host",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DLIE_GLM53_QWEN_PROJECTIONS=ON",
+        "-DLIE_GLM53_GPU_SCOPES=OFF",
+        "-DCMAKE_C_COMPILER=/opt/rocm/llvm/bin/clang",
+        "-DBUILD_TESTING=ON"
+      ],
+      "exit_code": 0
+    },
+    {
+      "receipt": "evidence/glm53-gpu-scopes-host-r4/ctest-off.json",
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-gpu-scopes-off-host",
+        "-R",
+        "^glm53_(session_lifetime|executor_contract)$",
+        "--output-on-failure"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "artifacts": {
+    "evidence/glm53-gpu-scopes-host-r1/build.json": "b564925259e2d4bb4b547825098440b09ac696cd903afc0d625a5dcad5f0c7c8",
+    "evidence/glm53-gpu-scopes-host-r1/build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-gpu-scopes-host-r1/build.stdout": "a25b9d1f033b8835fe68397515bdcce52618b473f40e4e6158883b537527d620",
+    "evidence/glm53-gpu-scopes-host-r1/configure.json": "d02e1935bfc74265ee99f3683536012d0a44a5ce30abd632666fc69eae5fc8bc",
+    "evidence/glm53-gpu-scopes-host-r1/configure.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-gpu-scopes-host-r1/configure.stdout": "667bec2432933164772e8755cd7ac14c02d19e28bc63c17af4bf1332fe1f3a1f",
+    "evidence/glm53-gpu-scopes-host-r1/ctest.json": "f718376c9badfafd73b15d08e54ff4b09bcb2e44e11dd84ef771749fe37fb3cf",
+    "evidence/glm53-gpu-scopes-host-r1/ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-gpu-scopes-host-r1/ctest.stdout": "0c3bb302f79da68d04db56e9ed1602da2a9a4832642d6ef943db5ee922b44237",
+    "evidence/glm53-gpu-scopes-host-r1/sanitized-build.json": "198d5d5b6b81c5f1b575853805284eb8c436746c49cc7c359dc031be174b3f24",
+    "evidence/glm53-gpu-scopes-host-r1/sanitized-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-gpu-scopes-host-r1/sanitized-build.stdout": "25267e84a168fd73dfc03b4424d51b3ba8b98346c71b46e03ee50ba4d995004c",
+    "evidence/glm53-gpu-scopes-host-r1/sanitized-configure.json": "7b9f81412778e9b7a0554be9aedc801e8b639400e0d442018ea3d6763d5977dc",
+    "evidence/glm53-gpu-scopes-host-r1/sanitized-configure.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-gpu-scopes-host-r1/sanitized-configure.stdout": "d5ab1c7225f695185749adb21658d644a158e946e00f681e9d57cf41e893a010",
+    "evidence/glm53-gpu-scopes-host-r2/ctest.json": "41b2ea2b73a17305be5ea62b279bafb7daa028f866be2326043166655543db89",
+    "evidence/glm53-gpu-scopes-host-r2/ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-gpu-scopes-host-r2/ctest.stdout": "98481d9025b96a157ba71bb2fb9dc58e1c4a95f9f5200278993fc5994d816c55",
+    "evidence/glm53-gpu-scopes-host-r3/build.json": "c7ae34bc2e1c5fdccfe00e18df9ed63b2ee6a41d5ef9bf3072204352fc4f2d91",
+    "evidence/glm53-gpu-scopes-host-r3/build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-gpu-scopes-host-r3/build.stdout": "9a411dda8405f150d926442a8c44f0eaf6392355362a452449d8f1a4bc0ba1d9",
+    "evidence/glm53-gpu-scopes-host-r4/build-off.json": "8853d1f72a183c45c4cf8226ccaabada5300002deaec0f543379a69f23c73ff8",
+    "evidence/glm53-gpu-scopes-host-r4/build-off.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-gpu-scopes-host-r4/build-off.stdout": "acd91a405ee8a214f765ee3fc6eefa7dfa8123cb91db27a4e367491b959068fd",
+    "evidence/glm53-gpu-scopes-host-r4/build-on.json": "05670a8c9827ebb94104d07ccb49e01bd3d272696f3b3560bb54de0b0779315d",
+    "evidence/glm53-gpu-scopes-host-r4/build-on.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-gpu-scopes-host-r4/build-on.stdout": "3aae01ba9d4885c16a58d727887e527d4c4879cc7e64147a1085183daf4c6f5b",
+    "evidence/glm53-gpu-scopes-host-r4/configure-off.json": "1feb51a4692520383524cad2634da580a3c3c97460e45814625f0de194df6b6e",
+    "evidence/glm53-gpu-scopes-host-r4/configure-off.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-gpu-scopes-host-r4/configure-off.stdout": "120ebfb3d5290167629889229bb7b9685aa4cca1691162eeb55271ef7e2d91a1",
+    "evidence/glm53-gpu-scopes-host-r4/ctest-off.json": "8fe61a48fe7b7f9b0c5badd04576d59ea8a689bff91b67679fc634431a5dc911",
+    "evidence/glm53-gpu-scopes-host-r4/ctest-off.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-gpu-scopes-host-r4/ctest-off.stdout": "231842eb6fa43da70a4410d724613323b83fad3dceddecc8c12352db694628c2"
+  }
+}

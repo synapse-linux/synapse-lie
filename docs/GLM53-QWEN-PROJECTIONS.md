@@ -121,3 +121,38 @@ for GLM5.3-Flash; this slice requires no further numerical import.
 [Selected numerical source receipt](../config/glm53-qwen-quant-port.json),
 [synthetic frozen plan](../config/glm53-qwen-group-155-plan.json),
 [reuse priorities](GLM53-Q2-REUSE.md).
+
+## Explicit completed-token GPU submission candidate
+
+`LIE_GLM53_GPU_SCOPES=ON` is a separate default-OFF candidate. It follows
+the retained LIE/Qwen execution pattern: queue dependent kernels in the same
+owned stream, wait for host data dependencies and the completed public result.
+No new numerical body, arithmetic, format, thread or stream is introduced.
+The C17 session opens a submission scope and always drains it before advancing
+position or returning an error/cancellation. Native reads/writes still finish
+before return, including router IDs/weights consumed by the CPU and final
+logits. Scratch consumers remain ordered in the same stream. Close also drains
+before freeing buffers or unregistering original weights. Scope end is allowed
+to drain a poisoned context; no nesting or further model execution is permitted.
+
+The private ABI now distinguishes successful admission inside a scope from
+completed success outside it. The public session/provider ABI still returns
+completed outcomes. Default-OFF numerical wrappers preserve individual waits.
+Host ON/OFF lifetime/ABI pass2/2 and native ASan/UBSan/LSan pass2/2. The lifetime
+fixture verifies that a numerical rejection still closes the admitted scope.
+These mocks are not GPU scheduling, fault or performance evidence.
+[Host receipt](../config/glm53-gpu-scopes-host-qualification.json).
+
+The existing numerical fixture's new-only `--scopes-only` case is compiled,
+not yet GPU-run. It checks a dependent Q8 chain with shared prepared scratch,
+byte comparison to its own unscoped chain, an independent prepared-activation
+formula, nested/late-invalid calls, host read during a scope and close with
+pending work. It does not rerun earlier full projection suites. Original-model
+and .157 performance acceptance remain pending. The frozen head-only .157
+benchmark at25478550 does not contain this new candidate.
+
+This investigates a specific inference scheduling hypothesis. Any C1 gain must
+come from fewer unnecessary waits; extra callbacks/threads alone imply no gain.
+True GPU matrix-batched prefill remains a distinct, larger change. Gufo's
+DeepSeek mHC split/collapse/norm fusion remains the next numerical reference
+when LIE/Qwen does not cover the Flash operation, followed by kyuz0 Flash only.

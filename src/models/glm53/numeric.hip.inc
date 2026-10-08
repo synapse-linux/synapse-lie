@@ -25,7 +25,7 @@ static bool overlaps(const lie_glm53_gpu_buffer *a,const lie_glm53_gpu_buffer *b
 }
 static lie_status complete(lie_glm53_gpu *g,lie_error *e) {
     hipError_t rc=hipGetLastError();
-    if (rc==hipSuccess) rc=hipStreamSynchronize(g->stream);
+    if (rc==hipSuccess && !g->submission_scope) rc=hipStreamSynchronize(g->stream);
     return checked(g,rc,e);
 }
 extern "C" lie_status lie_glm53_gpu_view(lie_glm53_gpu *g,lie_glm53_gpu_buffer *base,size_t offset,size_t bytes,lie_glm53_gpu_buffer **out,lie_error *e) {

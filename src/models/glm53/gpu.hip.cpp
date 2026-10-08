@@ -23,6 +23,7 @@ struct lie_glm53_gpu {
     pthread_t owner;
     lie_glm53_gpu_buffer *buffers;
     bool failed;
+    bool submission_scope;
 };
 static lie_status fail(lie_error *e, lie_status status, const char *message) {
     if (e) std::snprintf(e->message,sizeof(e->message),"%s",message);
@@ -37,6 +38,22 @@ static lie_status checked(lie_glm53_gpu *g, hipError_t rc, lie_error *e) {
     if (rc==hipSuccess) return LIE_OK;
     if (g) g->failed=true;
     return fail(e,LIE_BACKEND_FAILED,hipGetErrorString(rc));
+}
+static lie_status complete(lie_glm53_gpu *,lie_error *);
+extern "C" lie_status lie_glm53_gpu_scope_begin(lie_glm53_gpu *g,lie_error *e) {
+    lie_status status=owned(g,e);if(status!=LIE_OK)return status;
+    if(g->submission_scope)return fail(e,LIE_INVALID,"GLM GPU submission scope already active");
+    g->submission_scope=true;return LIE_OK;
+}
+extern "C" lie_status lie_glm53_gpu_scope_end(lie_glm53_gpu *g,lie_error *e) {
+    if(!g)return fail(e,LIE_INVALID,"Missing GLM GPU context");
+    if(!pthread_equal(g->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Wrong GLM GPU calling thread");
+    if(!g->submission_scope)return fail(e,LIE_INVALID,"No active GLM GPU submission scope");
+    /* Drain even when an earlier launch poisoned the context. All buffers and
+     * the original mapped weights remain owned until this wait or close. */
+    hipError_t rc=hipStreamSynchronize(g->stream);g->submission_scope=false;
+    lie_status status=checked(g,rc,e);if(status!=LIE_OK)return status;
+    return g->failed?fail(e,LIE_BACKEND_FAILED,"GLM GPU context is poisoned"):LIE_OK;
 }
 extern "C" lie_status lie_glm53_gpu_open(lie_glm53_gpu **out, lie_error *e) {
     if (!out) return fail(e,LIE_INVALID,"Missing GLM GPU output");
@@ -122,9 +139,7 @@ extern "C" lie_status lie_glm53_gpu_kda(lie_glm53_gpu *g, lie_glm53_gpu_buffer *
         b[0]->data,b[1]->data,b[2]->data,b[3]->data,b[4]->data,b[5]->data,b[6]->data,b[7]->data,
         b[8]->data,b[9]->data,b[10]->data,b[11]->data,b[12]->data,b[13]->data,b[14]->data,
         heads,1,-5.0f,1.0e-5f);
-    hipError_t rc=hipGetLastError();
-    if (rc==hipSuccess) rc=hipStreamSynchronize(g->stream);
-    return checked(g,rc,e);
+    return complete(g,e);
 }
 
 #include "numeric.hip.inc"

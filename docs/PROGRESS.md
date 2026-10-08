@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Completed-token submission scopes are prepared, default OFF —2026-10-08.
+The owned C17 session queues work through a private HIP scope and always
+drains before publishing position or returning errors/cancellation. Host
+router/logit reads remain completed; buffer/weight release follows stream
+completion. This transfers the retained LIE/Qwen stream-dependency pattern
+without copying its executor or changing numerical bodies/precision.
+Host ON/OFF lifetime/ABI2/2 and native ASan/UBSan/LSan2/2 pass; mocks verify
+the drain path on numerical rejection, not GPU faults or speed. New-only
+dependent-chain/scratch/host-read/nesting/close GPU cases compile in the existing
+fixture but remain unrun. Original-model/performance acceptance are pending;
+the independently frozen25478550 head-only benchmark is unchanged.
+[Scope candidate and limits](GLM53-QWEN-PROJECTIONS.md).
+
 Last-known-token head completes the original Flash prompt —2026-10-08.
 Checkpoint25478550 reproduces the saved24-token prompt/13-token response
 `Simple: 4</think>2 + 2 = **4**`, position37 and genuine stop on .155.
