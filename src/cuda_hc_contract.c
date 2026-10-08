@@ -23,10 +23,10 @@ void lie_cuda_hc_projections(const lie_cuda_hc_args *a,lie_cuda_qmm_args *down,l
     const lie_cuda_span *b=a->buffers;
     *down=(lie_cuda_qmm_args){.abi_version=1,.struct_bytes=sizeof(*down),.m=a->rows,.n=a->low+a->has_inject*a->streams,
         .k=a->dims*a->streams,.input_stride=a->dims*a->streams,.mode=a->prefill,.output_f32=!a->prefill,.stream=a->stream,
-        .x=b[LIE_HC_NORMED],.sums=b[LIE_HC_NORM_SUMS],.output=b[LIE_HC_DOWN],.words=b[LIE_HC_DOWN_WORDS],.scales=b[LIE_HC_DOWN_SCALES],.biases=b[LIE_HC_DOWN_BIASES]};
+        .x=b[LIE_HC_NORMED],.sums=b[LIE_HC_NORM_SUMS],.output=b[LIE_HC_DOWN],.words=b[LIE_HC_DOWN_WORDS],.scales=b[LIE_HC_DOWN_SCALES],.biases=b[LIE_HC_DOWN_BIASES],.kernel_setup=a->kernel_setup};
     *up=(lie_cuda_qmm_args){.abi_version=1,.struct_bytes=sizeof(*up),.m=a->rows,.n=a->dims*a->streams,.k=a->low,
         .input_stride=a->low,.mode=a->prefill,.stream=a->stream,.x=b[LIE_HC_ACT],.sums=b[LIE_HC_ACT_SUMS],.output=b[LIE_HC_UP],
-        .words=b[LIE_HC_UP_WORDS],.scales=b[LIE_HC_UP_SCALES],.biases=b[LIE_HC_UP_BIASES]};
+        .words=b[LIE_HC_UP_WORDS],.scales=b[LIE_HC_UP_SCALES],.biases=b[LIE_HC_UP_BIASES],.kernel_setup=a->kernel_setup};
 }
 int lie_cuda_hc_fused_eligible(const lie_cuda_hc_args *a,const lie_cuda_hc_sizes *s) {
     if (a->prefill || a->rows>16) return 0;

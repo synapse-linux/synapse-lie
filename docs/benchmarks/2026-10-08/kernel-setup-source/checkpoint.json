@@ -1,0 +1,107 @@
+{
+  "branch": "feature/dgx-spark",
+  "compiled": false,
+  "configuration_build_preparation_ctest_sanitizer_remote_gpu_model_runs": [],
+  "local_source_metadata_materialization": {
+    "actual_exit_code": 0,
+    "tool_chunk": "1b6895",
+    "scope": "small local text-source digests and Git metadata; no project execution"
+  },
+  "matched_performance_acceptance": false,
+  "metadata_commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "config",
+        "--get",
+        "core.hooksPath"
+      ],
+      "exit_code": 1,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "--git-common-dir"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "ls-files",
+        "-m",
+        "-o",
+        "--exclude-standard",
+        "-z"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    }
+  ],
+  "original_model_numerical_parity": false,
+  "original_pytorch_pin": "9186a08b2c12b534aa935ca92e3f94834939c06a",
+  "original_recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "own_remote_handles": {
+    ".155": "NONE",
+    ".157": "NONE",
+    ".158": "NONE",
+    ".161": "NONE",
+    "Terminal Bench": "NONE"
+  },
+  "parent": "683e314c112c83df311a38f72845945911c11028",
+  "recorded_at_utc": "2026-10-08T04:05:31.471261+00:00",
+  "remaining": [
+    "Selected-path whole numerical-operation and launch/source audit",
+    "Original installed artifact generation and identity",
+    "Deferred grouped lifetime/alias/resource/extended ABI and installed setup/warm/capture acceptance",
+    "Original model intermediate/token parity and repeated matched long-context performance acceptance"
+  ],
+  "schema": 1,
+  "scope": "Source-only shared C17 QMM setup registry and pinned CUDA memory/model bindings",
+  "source_bytes": 1482988,
+  "source_files": 32,
+  "source_implemented": [
+    "Backend-neutral creator-owned bounded C17 setup registry with checked loans and finite metadata",
+    "One synchronous SDK setup attempt per kernel/property/value and memory-parent lifetime",
+    "Matching hits skip callbacks; setup failure retains attempted entry and poisons owner",
+    "Shared CUDA memory admission/status/partial-close ownership",
+    "Serial primary/twin, collective, MTP FC and shared-memory graph projection/HC source bindings",
+    "Extended QMM/HC ABI1 pointer layouts, nested consumer rebuild requirement and MIT/provenance documentation"
+  ],
+  "source_manifest_sha256": "be41ccc756ca3b1226cd7c9eb94464a958160e9bc0d6fe55933f953085853fa7",
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "unique_cucontext_identity_verified": false,
+  "whole_algorithmic_parity": false
+}

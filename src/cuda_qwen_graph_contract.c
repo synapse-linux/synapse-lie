@@ -22,7 +22,7 @@ static lie_cuda_span sub(lie_cuda_span p,uint64_t at,uint64_t n) {
 }
 static lie_status finish(lie_qwen_graph_build *b,lie_error *e) { return b->arena.failed?bad(e,"Qwen graph arena capacity exceeded"):LIE_OK; }
 static lie_cuda_qmm_args projection(lie_qwen_graph_build *b,uint32_t n,uint32_t k,const lie_cuda_qwen_matrix *w,lie_cuda_span x,lie_cuda_span sums,lie_cuda_span out) {
-    lie_cuda_qmm_args a={.abi_version=1,.struct_bytes=sizeof(a),.m=b->rows,.n=n,.k=k,.input_stride=k,.mode=b->mode,.stream=b->stream,.x=x,.sums=sums,.output=out};
+    lie_cuda_qmm_args a={.abi_version=1,.struct_bytes=sizeof(a),.m=b->rows,.n=n,.k=k,.input_stride=k,.mode=b->mode,.stream=b->stream,.x=x,.sums=sums,.output=out,.kernel_setup=b->kernel_setup};
     if(w) { a.words=w->words;a.scales=w->scales;a.biases=w->biases; }return a;
 }
 static lie_status branch_projection(lie_qwen_graph_build *b,uint32_t k,const lie_cuda_qwen_matrix *w,
@@ -34,7 +34,7 @@ static lie_status branch_projection(lie_qwen_graph_build *b,uint32_t k,const lie
 }
 static lie_status hc(lie_qwen_graph_build *b,const lie_cuda_qwen_hc_weights *w,uint32_t inject,lie_cuda_hc_args *a,lie_error *e) {
     const lie_qwen_mlx_config *c=b->c;
-    *a=(lie_cuda_hc_args){.abi_version=1,.struct_bytes=sizeof(*a),.rows=b->rows,.dims=c->hidden,.streams=c->hc_streams,.low=c->hc_lowrank,.has_inject=inject,.prefill=b->mode,.epsilon=(float)c->rms_epsilon,.stream=b->stream};
+    *a=(lie_cuda_hc_args){.abi_version=1,.struct_bytes=sizeof(*a),.rows=b->rows,.dims=c->hidden,.streams=c->hc_streams,.low=c->hc_lowrank,.has_inject=inject,.prefill=b->mode,.epsilon=(float)c->rms_epsilon,.stream=b->stream,.kernel_setup=b->kernel_setup};
     lie_cuda_hc_sizes z;TRY(lie_cuda_hc_layout(a,&z,e));
     for(unsigned i=0;i<LIE_HC_DOWN_WORDS;++i)if(i!=LIE_HC_SCALE)a->buffers[i]=take(b,z.bytes[i]);
     if(w) {

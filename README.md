@@ -39,6 +39,10 @@ tests remain postponed. [Reviewed correspondence and remaining work](docs/ORIGIN
 The shared group32 QMM source now admits all twelve original prefill variants
 and their padded-column copy bounds; selected model tile0 is preserved. Sources
 and adapted controls remain uncompiled/unrun. [Current numerical source scope](docs/CUDA-QMM-PREFILL-V061.md).
+QMM setup now reuses a bounded C17 registry owned by the shared CUDA memory parent
+through serial/twin/MTP/collective projection bindings. Matching calls skip the
+SDK setter; source is uncompiled/untested and no speedup is measured.
+[Setup lifetime and extended ABI](docs/KERNEL-SETUP.md).
 
 The earlier qualified serial loader selected the original C17 O_DIRECT Reader for raw
 embedding upload: 64 MiB pieces, two pinned slots, alternating event reuse and

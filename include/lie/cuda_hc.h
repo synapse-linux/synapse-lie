@@ -16,6 +16,7 @@ typedef struct {
     uint32_t abi_version,struct_bytes,rows,dims,streams,low,has_inject,prefill;
     float epsilon;void *stream;
     lie_cuda_span buffers[LIE_HC_BUFFER_COUNT];
+    lie_kernel_setup *kernel_setup; /* Same borrowed parent as its projections. */
 } lie_cuda_hc_args;
 typedef struct { uint32_t down_parts;uint64_t bytes[LIE_HC_BUFFER_COUNT]; } lie_cuda_hc_sizes;
 /* BF16 H/normed/act/inject/up/mixed; F32 scale, PSS [rows,dims/256,streams]

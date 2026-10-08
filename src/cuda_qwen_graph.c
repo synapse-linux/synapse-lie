@@ -25,6 +25,7 @@ struct lie_cuda_qwen_graph {
     lie_qwen_graph_table_sizes table_sizes;lie_qwen_graph_tables tables;
     void *table_pinned;lie_cuda_span table_ints,table_pointers;
     lie_cuda_memory *memory;void *memory_stream;
+    lie_kernel_setup *kernel_setup;
 };
 static lie_status fail(lie_error *e,lie_status s,const char *m) { if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s; }
 size_t lie_cuda_qwen_graph_storage(void) { return sizeof(lie_cuda_qwen_graph); }
@@ -118,7 +119,8 @@ static lie_status create(lie_cuda_qwen_weights *w,const lie_cuda_qwen_graph_opti
     lie_cache_extent extent;r=lie_cache_extent_plan(o->capacity,reserve,0,4,&extent,e);if(r!=LIE_OK)return r;g->cache_capacity=extent.physical_positions;
     if(multi) { r=multi==2?lie_qwen_graph_tables_storage_plan(g->c,o,&g->table_sizes,e):lie_qwen_graph_tables_plan(g->c,o,&g->table_sizes,e);if(r!=LIE_OK)return r; }
     r=lie_cuda_qwen_weights_pin(w,e);if(r!=LIE_OK)return r;g->pinned=1;
-    if(memory) { r=lie_cuda_memory_pin(memory,&g->memory_stream,e);if(r!=LIE_OK)return r;g->memory=memory; }
+    if(memory) { r=lie_cuda_memory_pin(memory,&g->memory_stream,e);if(r!=LIE_OK)return r;g->memory=memory;
+        r=lie_cuda_memory_kernel_setup(memory,&g->kernel_setup,e);if(r!=LIE_OK)return r; }
     r=lie_cuda_gdn_prepare(&g->gdn_launch,e);if(r!=LIE_OK)return r;r=lie_cuda_experts_prepare(&g->expert_launch,e);if(r!=LIE_OK)return r;
     r=memory?lie_cuda_memory_allocate(memory,sizes.device_bytes,&g->arena,e):cuda_result(g,cudaMalloc(&g->arena,(size_t)sizes.device_bytes),e);if(r!=LIE_OK)return r;
     lie_qwen_graph_arena a={g->arena,0,sizes.device_bytes,0};uint64_t h=(uint64_t)o->max_rows*g->c->hidden*g->c->hc_streams*2,pss=(uint64_t)o->max_rows*(g->c->hidden/256)*g->c->hc_streams*4;
@@ -185,7 +187,7 @@ lie_status lie_cuda_qwen_graph_begin(lie_cuda_qwen_graph *g,lie_cuda_qwen_state 
 static lie_qwen_graph_build build(lie_cuda_qwen_graph *g,uint32_t position) {
     return (lie_qwen_graph_build){.host=g->host,.c=g->c,.rows=g->rows,.mode=g->mode,.capacity=g->cache_capacity,.context=position+g->rows,.bits=g->options.kv_bits,.stream=g->view.stream,
         .gdn_launch=g->gdn_launch,.expert_launch=g->expert_launch,.state=g->view,.deferred=1,.original=g->original,.multi=g->multi_active,.input=g->h[0],.output=g->h[0],.pss=g->pss,.upstream=g->flags[g->flagbank],.status=g->flags[1-g->flagbank],.logits=g->logits,
-        .arena={g->working.data,0,g->working.bytes,0}};
+        .arena={g->working.data,0,g->working.bytes,0},.kernel_setup=g->kernel_setup};
 }
 /* An explicit PLE/final boundary consumes the preceding MoE before any arena
  * operand is overwritten. The stream owns every asynchronous loan until state

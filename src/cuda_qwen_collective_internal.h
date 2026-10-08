@@ -68,6 +68,7 @@ struct lie_cuda_qwen_collective {
     const lie_qwen_model_weights *host;
     const lie_qwen_mlx_config *c;
     lie_cuda_memory *memory;void *stream;
+    lie_kernel_setup *kernel_setup;
     lie_io *io;lie_qwen_ple_pipeline *pipeline;
     lie_cuda_qwen_slots *slots;lie_cuda_qwen_slots_view view;
     lie_cache_policy *policy;lie_memory_live_options live_options;

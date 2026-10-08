@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+Current group32 QMM launch wrappers reuse a first-party MIT C17 setup registry
+owned by their CUDA memory parent. This replaces native per-launch configuration
+with once-per-kernel configuration for selected serial/twin/MTP/collective paths.
+Numerical bodies and frozen vendor sources are unchanged by this increment.
+Original v0.6.1 prefill retains MIT AND Apache-2.0 and its LICENSE/NOTICE;
+the earlier decode derivation retains its recorded MIT basis. Checked failure
+and parent lifetime differ from upstream static booleans. Current source digest
+and uncompiled/unqualified scope are recorded in
+`tensorfold-qmm-prefill-v061-audit.json` and
+`../docs/benchmarks/2026-10-08/kernel-setup-source/checkpoint.json`.
+[Shared setup contract](../docs/KERNEL-SETUP.md).
+
 The uncompiled calibration extension independently retains official
 PyTorch9186a08b2c ReduceMomentKernel.cu in `pytorch-9186a08b2c-mean`, with original
 URL/bytes/SHA256 and the already-retained upstream BSD3 license. Complete

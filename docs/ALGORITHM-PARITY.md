@@ -132,8 +132,11 @@ the actual-client checklist above; they do not replace its acceptance gates.
   geometry, while explicit original startup warm stays at `depth+1`.
 - [x] Original group32 prefill tile0..11 source dispatch and padded-column copy
   bounds, with unchanged selected tile0 and existing controls adapted but unrun.
-- [ ] Original QMM one-time dynamic shared-memory attribute setup; native
-  wrappers still configure each call. Cost and SDK semantics are unqualified.
+- [x] QMM once-per-kernel dynamic shared-memory setup in the shared bounded C17
+  core, borrowed from the CUDA memory parent by serial/twin/MTP/collective and
+  shared-memory graphs. NULL standalone calls preserve per-call setup. Parent
+  scoping and checked failure differ from upstream static state; unqualified.
+- [ ] Installed setup identity/lifetime, warm/capture and extended ABI acceptance.
 - [ ] Finish the selected-path numerical-operation and launch/source audit;
   constructor/storage/request review does not establish whole-engine parity.
 - [ ] Installed tokenizer, Triton LSE and XGrammar integration acceptance.
@@ -143,6 +146,7 @@ the actual-client checklist above; they do not replace its acceptance gates.
 [Original artifact ownership and exact remaining scope](ORIGINAL-ARTIFACTS.md).
 [Reviewed source correspondence and remaining audit](ORIGINAL-SERIAL-SOURCE-AUDIT.md).
 [Current original prefill variants](CUDA-QMM-PREFILL-V061.md).
+[Shared kernel setup ownership](KERNEL-SETUP.md).
 
 Grammar, probability capture, sampling/reduction and copy-drafting source
 ports are present in the shared implementation and selected request path;

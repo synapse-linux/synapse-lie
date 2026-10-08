@@ -2,6 +2,7 @@
 #ifndef LIE_CUDA_QMM_H
 #define LIE_CUDA_QMM_H
 #include "lie/executor.h"
+#include "lie/kernel_setup.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -21,6 +22,10 @@ typedef struct {
     uint32_t m, n, k, input_stride, mode, output_f32, tile;
     void *stream;
     lie_cuda_span x, words, scales, biases, sums, output;
+    /* Optional loan from the same pinned backend/context as stream. Matching
+     * hits add no SDK setup call. NULL retains the standalone per-call setup.
+     * Every source consumer must rebuild the extended ABI1 layout together. */
+    lie_kernel_setup *kernel_setup;
 } lie_cuda_qmm_args;
 typedef struct {
     uint32_t padded_n, split_k, row_tile;

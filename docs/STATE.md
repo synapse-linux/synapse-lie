@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+## Kernel setup lifetime — unqualified source
+
+The CUDA memory parent now owns bounded C17 setup metadata shared by its pinned
+serial/twin/MTP/collective and graph consumers. Setup loans do not own State,
+KV cache or numerical modules. Existing pins retain the parent; borrowers must
+preserve its current context/module lifetime. No unique CUcontext probe is added.
+A failed callback retains its entry/status and poisons further setup; snapshot
+and checked retirement remain available. Parent close first refuses live consumers
+and drains/closes its allocation pool, then frees setup metadata. Partial startup
+is closable. No replay/State publication, fence, worker or inference completion
+is supplied by setup success. Build/lifetime/SDK/model checks remain postponed.
+[Exact ownership contract](KERNEL-SETUP.md).
+
 ## Original artifact source lifetime
 
 The artifact owner is startup input, separate from model State and prefix cache.

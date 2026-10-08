@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Shared QMM kernel setup source — 2026-10-08
+
+Following `683e314c`, group32 prefill/decode setup now uses a shared creator-owned
+C17 registry instead of repeating the SDK setter at every launch. The CUDA memory
+parent owns/charges a finite 128-entry registry; serial primary/twin, MTP,
+collective and shared-memory graph projection/HC source bindings borrow it under
+their existing parent pins. Matching calls skip the SDK setup callback. Numerical
+bodies, tile0, queue/capture/replay policy and reactive completion stay unchanged.
+
+Native context/module lifetime belongs to the pinned parent, rather than an
+upstream process-wide static boolean. Unique CUcontext identity is not probed.
+Changed values/reentry refuse; failed setup retains its attempt and poisons the
+registry. Partial owners remain closable. QMM/HC ABI1 arguments and containing
+contracts grow, so all consumers need a coherent rebuild; HTTP and persisted
+State formats stay. Snapshots include finite setup ownership/counters, not
+measured acceleration. No configure/build/preparation/test/sanitizer/SDK/GPU/model
+or remote action was performed. Tests remain postponed until functional conversion
+is complete. Whole source/installed numerical and matched performance acceptance
+remain open. [Contract and remaining gates](KERNEL-SETUP.md).
+
 ## Original group32 prefill variants source completion — 2026-10-08
 
 Following `d4d50d28`, original/native launch review found the numerical QMM port
@@ -14,8 +34,9 @@ Existing contract/GPU control sources are adapted to the expanded range but
 uncompiled/unrun. No configure/build/preparation/test/sanitizer/SDK/GPU/model/
 remote command was executed; tests remain postponed. This completes selected
 group32 explicit variants, not installed numerical or performance acceptance.
-The wrapper's repeated shared-memory attribute setup remains a known difference
-from the original one-time setup. [Exact source scope](CUDA-QMM-PREFILL-V061.md).
+At this checkpoint the wrapper's repeated shared-memory attribute setup remained
+a known difference; the subsequent source increment above supplies the bounded
+shared setup registry. [Exact source scope](CUDA-QMM-PREFILL-V061.md).
 
 ## Original serial source audit and graph envelope correction — 2026-10-08
 

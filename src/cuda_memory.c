@@ -8,6 +8,12 @@ static lie_status fail(lie_error *e,lie_status r,const char *m) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",m);
     return r;
 }
+static int setup_span(const void *p,size_t n,size_t alignment) {
+    uintptr_t v=(uintptr_t)p;return v && !(v%alignment) && n<=UINTPTR_MAX-v;
+}
+static int setup_overlap(const void *a,size_t na,const void *b,size_t nb) {
+    if(!a || !b)return 0;uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;return x<=y?y-x<na:x-y<nb;
+}
 static lie_status result(lie_cuda_memory *m,cudaError_t code,lie_error *e) {
     if(code==cudaSuccess)return LIE_OK;
     m->failed=1;return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
@@ -91,6 +97,8 @@ static lie_status create(const lie_cuda_memory_options *o,uint32_t events,lie_cu
     lie_cuda_memory *m=calloc(1,sizeof(*m));if(!m)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate CUDA memory owner");
     m->owner=pthread_self();m->device=device;m->metadata_bytes=bytes;
     atomic_init(&m->failed,1);atomic_init(&m->upload_pins,0);*out=m;
+    lie_kernel_setup_options setup={1,sizeof(setup),LIE_CUDA_MEMORY_KERNEL_ENTRIES,0,o->metadata_budget_bytes};
+    r=lie_kernel_setup_create(&setup,&m->kernel_setup,e);if(r!=LIE_OK)return r;
     if(events) {
         m->max_events=events;m->events=calloc((size_t)events+1,sizeof(*m->events));
         if(!m->events)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate shared CUDA cache event tokens");
@@ -161,6 +169,17 @@ lie_status lie_cuda_memory_unpin(lie_cuda_memory *m,lie_error *e) {
     if(!m->pins)return fail(e,LIE_INVALID,"CUDA memory has no queue pin");
     --m->pins;return LIE_OK;
 }
+lie_status lie_cuda_memory_kernel_setup(lie_cuda_memory *m,lie_kernel_setup **out,lie_error *e) {
+    if(e && (!setup_span(e,sizeof(*e),_Alignof(lie_error)) || setup_overlap(e,sizeof(*e),m,sizeof(*m)) ||
+        setup_overlap(e,sizeof(*e),out,sizeof(*out))))return LIE_INVALID;
+    if(!setup_span(out,sizeof(*out),_Alignof(lie_kernel_setup *)) || setup_overlap(out,sizeof(*out),m,sizeof(*m)))
+        return fail(e,LIE_INVALID,"Invalid CUDA memory kernel setup destination");
+    if(!m || !m->pins || !m->kernel_setup)return fail(e,LIE_INVALID,"Kernel setup borrow requires a pinned CUDA memory parent");
+    /* Validate child metadata aliases before an SDK error can write through e.
+     * The temporary loan is withdrawn if the parent/device check fails. */
+    lie_status r=lie_kernel_setup_borrow(m->kernel_setup,out,e);if(r!=LIE_OK)return r;
+    r=check(m,0,e);if(r!=LIE_OK)*out=NULL;return r;
+}
 lie_status lie_cuda_memory_allocate(lie_cuda_memory *m,uint64_t bytes,void **out,lie_error *e) {
     lie_status r=check(m,0,e);if(r!=LIE_OK)return r;
     return m->capture_active?lie_cache_pool_allocate_queue(m->pool,(uintptr_t)m->capture,bytes,out,e):
@@ -176,6 +195,7 @@ lie_status lie_cuda_memory_snapshot(lie_cuda_memory *m,lie_cuda_memory_status *o
     lie_status r=check(m,1,e);if(r!=LIE_OK)return r;if(!out)return fail(e,LIE_INVALID,"Missing CUDA memory snapshot");
     lie_cuda_memory_status s={.metadata_bytes=m->metadata_bytes,.pins=m->pins,.failed=m->failed};
     if(m->pool) { r=lie_cache_pool_snapshot(m->pool,&s.pool,e);if(r!=LIE_OK)return r;s.failed|=s.pool.failed; }
+    if(m->kernel_setup) {r=lie_kernel_setup_snapshot(m->kernel_setup,&s.kernel_setup,e);if(r!=LIE_OK)return r;s.failed|=s.kernel_setup.failed;}
     *out=s;return LIE_OK;
 }
 lie_status lie_cuda_memory_close(lie_cuda_memory **handle,lie_error *e) {
@@ -184,6 +204,7 @@ lie_status lie_cuda_memory_close(lie_cuda_memory **handle,lie_error *e) {
     if(m->pins || atomic_load(&m->upload_pins) || m->graph_contexts || m->capture_active)
         return fail(e,LIE_INVALID,"Shared CUDA memory still has queue or graph consumers");
     if(m->pool) { r=lie_cache_pool_close(&m->pool,e);if(r!=LIE_OK)return r; }
+    if(m->kernel_setup) {r=lie_kernel_setup_close(&m->kernel_setup,e);if(r!=LIE_OK)return r;}
     if(m->events)for(uint32_t i=1;i<=m->max_events;++i) {
         if(m->events[i].borrowed)return fail(e,LIE_INVALID,"Shared CUDA memory still has borrowed cache events");
         if(m->events[i].event) {r=result(m,cudaEventDestroy(m->events[i].event),e);if(r!=LIE_OK)return r;m->events[i].event=NULL;}

@@ -31,9 +31,11 @@ and guarded/unguarded entry points use the same selected geometry.
 | 11 | 128 | 256 | 2 | 4 | 2 |
 
 The source-only C17 contract admits prefill tile0..11 using additive
-`LIE_CUDA_QMM_PREFILL_TILE_COUNT`; decode still requires tile0. ABI1 layouts
-are unchanged. No additional tensor scratch, worker, stream, completion or
-HOST frontier is introduced. Variant selection changes no resource ownership.
+`LIE_CUDA_QMM_PREFILL_TILE_COUNT`; decode still requires tile0. This range
+increment left ABI1 layouts unchanged. The subsequent shared setup increment
+appends a registry pointer and requires all consumers to rebuild together.
+Neither increment adds tensor scratch, worker, stream, completion or HOST
+frontier. [Current setup ownership](KERNEL-SETUP.md).
 
 The original kernel's final-block bounds now guard weight64-column copies and
 scale/bias8-column copies against `npad`. A 256-column block can extend past
@@ -55,11 +57,13 @@ measured prefill gap.
 Manual whole-file comparison against retained `qmm_prefill.cu` shows the kernel
 body differs in its LIE immutable guard parameter/check and provenance/header;
 the original final-block predicates and all tile tuples are present. Raw C ABI
-launches replace ATen tensor/stream/exception wrappers. The native wrapper still
-sets dynamic shared-memory attributes on every call, whereas the original has
-one-time per-template configuration. That runtime difference remains open;
-there is no measured cost or whole-path equivalence claim. The selected native
-contract remains group32; original group64/FP8 paths are separate work.
+launches replace ATen tensor/stream/exception wrappers. Following `683e314c`,
+native model bindings reuse dynamic shared-memory setup per kernel within their
+shared memory-parent lifetime. Matching calls omit the SDK setter. Standalone
+NULL bindings still configure every call. Checked failure and parent-scoped
+ownership differ from upstream static state; installed equivalence and cost
+remain unqualified. The selected native contract remains group32; original
+group64/FP8 paths are separate work. [Setup source contract](KERNEL-SETUP.md).
 
 The existing HOST contract control's first invalid tile changes from5 to12;
 the existing synthetic GPU case loop is extended to all twelve variants. These

@@ -247,11 +247,11 @@ __global__ void reduce_kernel(const float* __restrict__ part, void* __restrict__
 }
 
 template <int BM, bool F32, bool CLUSTER, bool GUARDED=false>
-cudaError_t launch(const lie_cuda_qmm_args& a, const lie_cuda_qmm_sizes& s,bool partials=false,const unsigned *guard=nullptr) {
+lie_status launch(const lie_cuda_qmm_args& a, const lie_cuda_qmm_sizes& s,lie_error *e,bool partials=false,const unsigned *guard=nullptr) {
     using T = Tile<32, BM, 64, 1, 4, 4>;
     auto kernel = qmm_kernel<32, BM, 64, 1, 4, 4, F32, CLUSTER, false, GUARDED>;
-    cudaError_t result=cudaFuncSetAttribute(kernel,cudaFuncAttributeMaxDynamicSharedMemorySize,T::SMEM);
-    if (result!=cudaSuccess) return result;
+    lie_status result=lie_qmm_configure(a,reinterpret_cast<const void *>(kernel),T::SMEM,e);
+    if(result!=LIE_OK)return result;
     const int M=a.m,N=a.n,K=a.k,SK=s.split_k;
     int row_tiles=(M+BM-1)/BM;
     int group=std::max(1,std::min(row_tiles,static_cast<int>((12LL<<20)/(static_cast<long long>(BM)*K*2))));
@@ -266,36 +266,36 @@ cudaError_t launch(const lie_cuda_qmm_args& a, const lie_cuda_qmm_sizes& s,bool 
         attr.val.clusterDim.x=1;attr.val.clusterDim.y=1;attr.val.clusterDim.z=SK;
         config.attrs=&attr;config.numAttrs=1;
     }
-    return cudaLaunchKernelEx(&config,kernel,
+    return lie_qmm_cuda_result(cudaLaunchKernelEx(&config,kernel,
         static_cast<const __nv_bfloat16*>(a.x.data),static_cast<const float*>(a.sums.data),
         static_cast<const uint32_t*>(a.words.data),static_cast<const __nv_bfloat16*>(a.scales.data),
         static_cast<const __nv_bfloat16*>(a.biases.data),a.output.data,partials?static_cast<float*>(a.output.data):nullptr,
-        M,N,K,SK,static_cast<int>(s.padded_n),static_cast<int>(a.input_stride),group,guard);
+        M,N,K,SK,static_cast<int>(s.padded_n),static_cast<int>(a.input_stride),group,guard),e);
 }
 template <bool F32, bool CLUSTER, bool GUARDED=false>
-cudaError_t dispatch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,const unsigned *guard=nullptr) {
-    if (s.row_tile==16) return launch<16,F32,CLUSTER,GUARDED>(a,s,false,guard);
-    if (s.row_tile==32) return launch<32,F32,CLUSTER,GUARDED>(a,s,false,guard);
-    return launch<64,F32,CLUSTER,GUARDED>(a,s,false,guard);
+lie_status dispatch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,lie_error *e,const unsigned *guard=nullptr) {
+    if (s.row_tile==16) return launch<16,F32,CLUSTER,GUARDED>(a,s,e,false,guard);
+    if (s.row_tile==32) return launch<32,F32,CLUSTER,GUARDED>(a,s,e,false,guard);
+    return launch<64,F32,CLUSTER,GUARDED>(a,s,e,false,guard);
 }
 } // namespace
-cudaError_t lie_qmm_decode_launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s) {
-    if (a.output_f32) return s.split_k>1?dispatch<true,true>(a,s):dispatch<true,false>(a,s);
-    return s.split_k>1?dispatch<false,true>(a,s):dispatch<false,false>(a,s);
+lie_status lie_qmm_decode_launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,lie_error *e) {
+    if (a.output_f32) return s.split_k>1?dispatch<true,true>(a,s,e):dispatch<true,false>(a,s,e);
+    return s.split_k>1?dispatch<false,true>(a,s,e):dispatch<false,false>(a,s,e);
 }
-cudaError_t lie_qmm_partials_launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s) {
-    if (s.row_tile==16) return launch<16,true,false>(a,s,true);
-    if (s.row_tile==32) return launch<32,true,false>(a,s,true);
-    return launch<64,true,false>(a,s,true);
-}
-
-cudaError_t lie_qmm_decode_guarded_launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,const unsigned *guard) {
-    if (a.output_f32) return s.split_k>1?dispatch<true,true,true>(a,s,guard):dispatch<true,false,true>(a,s,guard);
-    return s.split_k>1?dispatch<false,true,true>(a,s,guard):dispatch<false,false,true>(a,s,guard);
+lie_status lie_qmm_partials_launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,lie_error *e) {
+    if (s.row_tile==16) return launch<16,true,false>(a,s,e,true);
+    if (s.row_tile==32) return launch<32,true,false>(a,s,e,true);
+    return launch<64,true,false>(a,s,e,true);
 }
 
-cudaError_t lie_qmm_partials_guarded_launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,const unsigned *guard) {
-    if (s.row_tile==16) return launch<16,true,false,true>(a,s,true,guard);
-    if (s.row_tile==32) return launch<32,true,false,true>(a,s,true,guard);
-    return launch<64,true,false,true>(a,s,true,guard);
+lie_status lie_qmm_decode_guarded_launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,const unsigned *guard,lie_error *e) {
+    if (a.output_f32) return s.split_k>1?dispatch<true,true,true>(a,s,e,guard):dispatch<true,false,true>(a,s,e,guard);
+    return s.split_k>1?dispatch<false,true,true>(a,s,e,guard):dispatch<false,false,true>(a,s,e,guard);
+}
+
+lie_status lie_qmm_partials_guarded_launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,const unsigned *guard,lie_error *e) {
+    if (s.row_tile==16) return launch<16,true,false,true>(a,s,e,true,guard);
+    if (s.row_tile==32) return launch<32,true,false,true>(a,s,e,true,guard);
+    return launch<64,true,false,true>(a,s,e,true,guard);
 }

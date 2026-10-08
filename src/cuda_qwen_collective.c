@@ -91,6 +91,7 @@ lie_status lie_cuda_qwen_collective_create_with_memory(lie_cuda_qwen_weights *we
     int device;TRY(result(cudaGetDevice(&device),e));lie_cuda_qwen_collective *p=calloc(1,sizeof(*p));if(!p)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate collective metadata");
     *out=p;p->owner=pthread_self();p->device=device;p->phase=LIE_QCOL_FAILED;p->options=*o;p->sizes=sizes;p->weights=weights;p->memory=memory;p->host=host;p->c=lie_qwen_model_weights_config(host);p->io=io;p->pipeline=pipeline;p->live_options=*live;
     TRY(lie_cuda_qwen_weights_pin(weights,e));p->weights_pinned=1;TRY(lie_cuda_memory_pin(memory,&p->stream,e));p->memory_pinned=1;
+    TRY(lie_cuda_memory_kernel_setup(memory,&p->kernel_setup,e));
     uint32_t max_rows=sizes.slots.buffers.roles[LIE_QWB_PREFILL].options.rows;
     TRY(lie_qwen_ple_pipeline_pin(pipeline,host,io,max_rows,e));p->pipeline_pinned=1;
     lie_cuda_qwen_slots_options so=sizes.slots.options;TRY(lie_cuda_qwen_slots_create(p->c,&so,memory,&p->slots,e));TRY(lie_cuda_qwen_slots_hold(p->slots,&p->view,e));p->slots_held=1;

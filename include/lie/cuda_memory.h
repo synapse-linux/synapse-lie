@@ -2,10 +2,12 @@
 #ifndef LIE_CUDA_MEMORY_H
 #define LIE_CUDA_MEMORY_H
 #include "lie/cache_pool.h"
+#include "lie/kernel_setup.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
 #define LIE_CUDA_MEMORY_ABI 1u
+#define LIE_CUDA_MEMORY_KERNEL_ENTRIES 128u
 typedef struct lie_cuda_memory lie_cuda_memory;
 typedef struct {
     uint32_t abi_version,struct_bytes;
@@ -16,6 +18,7 @@ typedef struct {
     lie_cache_pool_status pool;
     uint64_t metadata_bytes;
     uint32_t pins,failed;
+    lie_kernel_setup_status kernel_setup;
 } lie_cuda_memory_status;
 /* One creator/current-device allocator and ordered compute queue, shared by
  * model/platform adapters. The pool retains the documented native allocation
@@ -42,6 +45,11 @@ lie_status lie_cuda_memory_record_stream(lie_cuda_memory *,lie_cache_buffer,void
 lie_status lie_cuda_memory_snapshot_queues(lie_cuda_memory *,lie_cache_pool_queue_status *,lie_error *);
 lie_status lie_cuda_memory_pin(lie_cuda_memory *,void **stream,lie_error *);
 lie_status lie_cuda_memory_unpin(lie_cuda_memory *,lie_error *);
+/* Borrow the creator's setup registry while an existing compute pin is held.
+ * The same current CUDA context/module lifetime and owned queues apply. The
+ * borrower never closes it; original eager warm configures capture kernels.
+ * Shared serial/twin/MTP/collective users reuse this one parent registry. */
+lie_status lie_cuda_memory_kernel_setup(lie_cuda_memory *,lie_kernel_setup **,lie_error *);
 lie_status lie_cuda_memory_allocate(lie_cuda_memory *,uint64_t,void **,lie_error *);
 lie_status lie_cuda_memory_retire(lie_cuda_memory *,lie_cache_buffer,lie_error *);
 lie_status lie_cuda_memory_empty(lie_cuda_memory *,lie_error *);

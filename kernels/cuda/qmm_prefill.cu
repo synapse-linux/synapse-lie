@@ -157,11 +157,11 @@ __global__ void __launch_bounds__(WM * WN * 32) prefill_kernel(
 }
 
 template <int BM,int BN,int WM,int WN,int STAGES,bool F32,bool GUARDED=false>
-cudaError_t launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,const unsigned *guard=nullptr) {
+lie_status launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,lie_error *e,const unsigned *guard=nullptr) {
     using T=Tile<32,BM,BN,WM,WN,STAGES>;
     auto kernel=prefill_kernel<32,BM,BN,WM,WN,STAGES,F32,GUARDED>;
-    cudaError_t result=cudaFuncSetAttribute(kernel,cudaFuncAttributeMaxDynamicSharedMemorySize,T::SMEM);
-    if (result!=cudaSuccess) return result;
+    lie_status result=lie_qmm_configure(a,reinterpret_cast<const void *>(kernel),T::SMEM,e);
+    if(result!=LIE_OK)return result;
     const int M=a.m,N=a.n,K=a.k;
     int row_tiles=(M+BM-1)/BM;
     int group=std::max(1,std::min(row_tiles,static_cast<int>((12LL<<20)/(static_cast<long long>(BM)*K*2))));
@@ -169,30 +169,30 @@ cudaError_t launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,const 
         static_cast<const __nv_bfloat16*>(a.x.data),static_cast<const uint32_t*>(a.words.data),
         static_cast<const __nv_bfloat16*>(a.scales.data),static_cast<const __nv_bfloat16*>(a.biases.data),
         a.output.data,M,N,K,static_cast<int>(s.padded_n),static_cast<int>(a.input_stride),group,guard);
-    return cudaGetLastError();
+    return lie_qmm_cuda_result(cudaGetLastError(),e);
 }
 template <bool F32, bool GUARDED=false>
-cudaError_t dispatch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,const unsigned *guard=nullptr) {
+lie_status dispatch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,lie_error *e,const unsigned *guard=nullptr) {
     switch (a.tile) {
-    case 0:return launch<128,128,2,4,3,F32,GUARDED>(a,s,guard);
-    case 1:return launch<64,128,1,4,4,F32,GUARDED>(a,s,guard);
-    case 2:return launch<128,64,2,2,4,F32,GUARDED>(a,s,guard);
-    case 3:return launch<64,64,1,4,4,F32,GUARDED>(a,s,guard);
-    case 5:return launch<128,128,2,2,3,F32,GUARDED>(a,s,guard);
-    case 6:return launch<128,128,2,2,4,F32,GUARDED>(a,s,guard);
-    case 7:return launch<128,256,2,4,3,F32,GUARDED>(a,s,guard);
-    case 8:return launch<64,256,1,4,4,F32,GUARDED>(a,s,guard);
-    case 9:return launch<128,128,2,2,2,F32,GUARDED>(a,s,guard);
-    case 10:return launch<64,128,1,2,2,F32,GUARDED>(a,s,guard);
-    case 11:return launch<128,256,2,4,2,F32,GUARDED>(a,s,guard);
-    default:return launch<128,128,2,4,4,F32,GUARDED>(a,s,guard);
+    case 0:return launch<128,128,2,4,3,F32,GUARDED>(a,s,e,guard);
+    case 1:return launch<64,128,1,4,4,F32,GUARDED>(a,s,e,guard);
+    case 2:return launch<128,64,2,2,4,F32,GUARDED>(a,s,e,guard);
+    case 3:return launch<64,64,1,4,4,F32,GUARDED>(a,s,e,guard);
+    case 5:return launch<128,128,2,2,3,F32,GUARDED>(a,s,e,guard);
+    case 6:return launch<128,128,2,2,4,F32,GUARDED>(a,s,e,guard);
+    case 7:return launch<128,256,2,4,3,F32,GUARDED>(a,s,e,guard);
+    case 8:return launch<64,256,1,4,4,F32,GUARDED>(a,s,e,guard);
+    case 9:return launch<128,128,2,2,2,F32,GUARDED>(a,s,e,guard);
+    case 10:return launch<64,128,1,2,2,F32,GUARDED>(a,s,e,guard);
+    case 11:return launch<128,256,2,4,2,F32,GUARDED>(a,s,e,guard);
+    default:return launch<128,128,2,4,4,F32,GUARDED>(a,s,e,guard);
     }
 }
 } // namespace
-cudaError_t lie_qmm_prefill_launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s) {
-    return a.output_f32?dispatch<true>(a,s):dispatch<false>(a,s);
+lie_status lie_qmm_prefill_launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,lie_error *e) {
+    return a.output_f32?dispatch<true>(a,s,e):dispatch<false>(a,s,e);
 }
 
-cudaError_t lie_qmm_prefill_guarded_launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,const unsigned *guard) {
-    return a.output_f32?dispatch<true,true>(a,s,guard):dispatch<false,true>(a,s,guard);
+lie_status lie_qmm_prefill_guarded_launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,const unsigned *guard,lie_error *e) {
+    return a.output_f32?dispatch<true,true>(a,s,e,guard):dispatch<false,true>(a,s,e,guard);
 }

@@ -27,11 +27,11 @@ static lie_status copy(lie_cuda_qwen_collective *p,lie_cuda_span dst,lie_cuda_sp
 }
 static lie_cuda_qmm_args mm(lie_cuda_qwen_collective *p,lie_qcol_batch *b,uint32_t n,uint32_t k,const lie_cuda_qwen_matrix *w,lie_cuda_span x,lie_cuda_span xs,lie_cuda_span out) {
     return (lie_cuda_qmm_args){.abi_version=1,.struct_bytes=sizeof(lie_cuda_qmm_args),.m=b->rows,.n=n,.k=k,.input_stride=k,
-        .mode=b->b.layout->options.prefill,.stream=p->stream,.words=w->words,.scales=w->scales,.biases=w->biases,.x=x,.sums=xs,.output=out};
+        .mode=b->b.layout->options.prefill,.stream=p->stream,.words=w->words,.scales=w->scales,.biases=w->biases,.x=x,.sums=xs,.output=out,.kernel_setup=p->kernel_setup};
 }
 static lie_status hc_args(lie_cuda_qwen_collective *p,lie_qcol_batch *b,const lie_cuda_qwen_hc_weights *w,uint32_t inject,uint32_t mlp,lie_cuda_hc_args *a,lie_error *e) {
     *a=(lie_cuda_hc_args){.abi_version=1,.struct_bytes=sizeof(*a),.rows=b->rows,.dims=p->c->hidden,.streams=p->c->hc_streams,
-        .low=p->c->hc_lowrank,.has_inject=inject,.prefill=b->b.layout->options.prefill,.epsilon=(float)p->c->rms_epsilon,.stream=p->stream};
+        .low=p->c->hc_lowrank,.has_inject=inject,.prefill=b->b.layout->options.prefill,.epsilon=(float)p->c->rms_epsilon,.stream=p->stream,.kernel_setup=p->kernel_setup};
     a->buffers[LIE_HC_SCALE]=w->scale;
     a->buffers[LIE_HC_DOWN_WORDS]=w->down.words;a->buffers[LIE_HC_DOWN_SCALES]=w->down.scales;a->buffers[LIE_HC_DOWN_BIASES]=w->down.biases;
     a->buffers[LIE_HC_UP_WORDS]=w->up.words;a->buffers[LIE_HC_UP_SCALES]=w->up.scales;a->buffers[LIE_HC_UP_BIASES]=w->up.biases;
@@ -452,6 +452,7 @@ static lie_status mtp_compute(lie_cuda_qwen_collective *p,lie_qcol_batch *b,uint
     lie_cuda_mtp_input_args input;
     TRY(lie_cuda_qwen_mtp_input_bind(p->weights,&b->b,b->rows,sub(b->flags[1],0,16),guard(b),&input,e));
     *submitted=1;
+    input.fc[0].kernel_setup=input.fc[1].kernel_setup=p->kernel_setup;
     TRY(lie_cuda_mtp_input_enqueue(&input,e));TRY(sticky(p,b,input.add.status,1,e));
     TRY(readout(p,b,m->layer.hc,0,e));TRY(attention(p,b,&m->layer,e));TRY(readout(p,b,m->layer.hc+1,1,e));
     lie_cuda_moe_args moe;TRY(moe_args(p,b,b->rows,&m->layer,&moe,e));TRY(lie_cuda_moe_pairs_guard_enqueue(&moe,guard(b),e));

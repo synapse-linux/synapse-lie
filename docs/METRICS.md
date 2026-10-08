@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Shared kernel setup snapshots now report capacity, occupied/configured entries,
+failed/busy state, last callback result, admitted requests/hits/attempts and
+owned/reserved HOST metadata bytes. CUDA memory admission includes its fixed
+128-entry registry; partial allocation reports only actual retained metadata.
+Failed attempts are retained; rejected admission does not increment counters.
+A hit skips the SDK setup callback but is not a GPU completion or throughput
+sample. No new HTTP metric or PP/TG timing field is exported. Current source is
+uncompiled/untested; acceptance remains postponed. [Contract](KERNEL-SETUP.md).
+
 QMM source now admits original explicit prefill variants0..11, with no new
 counter, allocation accounting or default model launch change. The added
 variants are uncompiled/unrun; existing recorded five-variant results retain

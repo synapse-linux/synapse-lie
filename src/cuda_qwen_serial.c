@@ -199,6 +199,7 @@ lie_status lie_cuda_qwen_serial_create(lie_cuda_qwen_weights *weights,lie_cuda_m
     c->weights=weights;c->host=host;c->c=lie_qwen_model_weights_config(host);c->memory=memory;c->io=io;c->pipeline=pipeline;c->completion=completion;
     TRY(lie_cuda_qwen_weights_pin(weights,e));p->weights_pinned=1;
     TRY(lie_cuda_memory_pin(memory,&c->stream,e));p->memory_pinned=1;
+    TRY(lie_cuda_memory_kernel_setup(memory,&c->kernel_setup,e));
     if(queue!=c->stream)return fail(e,LIE_INVALID,"Original serial completion belongs to another model queue");
     p->drained=0;lie_status r=lie_cuda_qwen_serial_resources_create(weights,memory,&o->resources,&p->resources,e);
     /* Charge the whole controller reservation even when the retained resource
@@ -230,6 +231,7 @@ lie_status lie_cuda_qwen_serial_twin(lie_cuda_qwen_serial *p,lie_cuda_qwen_seria
      * State request. State-only constructor then charges its own exact share. */
     TRY(charge(q,e));TRY(lie_cuda_qwen_weights_pin(c->weights,e));q->weights_pinned=1;
     TRY(lie_cuda_memory_pin(c->memory,&c->stream,e));q->memory_pinned=1;
+    TRY(lie_cuda_memory_kernel_setup(c->memory,&c->kernel_setup,e));
     if(c->stream!=p->compute.stream)return fail(e,LIE_INVALID,"Original serial twin allocator belongs to another model queue");
     q->drained=0;TRY(lie_cuda_qwen_serial_resources_twin(p->resources,&q->resources,e));return construct(q,1,e);
 }

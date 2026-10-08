@@ -1,9 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+QMM/HC ABI1 argument structures now append a borrowed opaque `lie_kernel_setup`
+pointer. Containing contracts grow; all source consumers must rebuild together,
+and old binary objects are incompatible. CUDA memory status appends setup
+ownership/counters; its plans charge the finite shared registry. Public numerical
+function signatures stay; NULL standalone arguments retain per-call configuration.
+The shared C17 setup API supplies plan/create/borrow/require/snapshot/close with
+creator/lifetime/alias constraints. Existing HTTP/persisted State formats stay.
+Source is uncompiled/unrun, with qualification postponed. [Contract](KERNEL-SETUP.md).
+
 QMM ABI1 prefill `tile` now admits original values0..11; decode still requires0.
-Additive `LIE_CUDA_QMM_PREFILL_TILE_COUNT` names the bound. No structure/layout,
-function signature or lifetime change. Tile0 remains the selected model default.
+Additive `LIE_CUDA_QMM_PREFILL_TILE_COUNT` names the bound. That earlier range
+increment changed no layout; the subsequent setup increment above does.
+Tile0 remains the selected model default.
 Source and adapted controls are uncompiled/unrun; checks remain postponed.
 [Numerical launch contract](CUDA-QMM-PREFILL-V061.md).
 
