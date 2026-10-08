@@ -118,6 +118,18 @@ include(CTest)
 if(BUILD_TESTING)
   find_package(Python3 REQUIRED COMPONENTS Interpreter)
   find_package(Threads REQUIRED)
+  # Host-only C++ shim for the private numerical wrapper; no HIP runtime or
+  # model arithmetic. Production executor/core remain C17.
+  enable_language(CXX)
+  add_executable(test_glm53_vector_map_guard "${LIE_ROOT}/tests/glm53_vector_map_guard.cpp")
+  set_target_properties(test_glm53_vector_map_guard PROPERTIES
+    CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)
+  target_include_directories(test_glm53_vector_map_guard PRIVATE "${LIE_ROOT}/include")
+  if(LIE_SANITIZERS)
+    target_compile_options(test_glm53_vector_map_guard PRIVATE
+      -fsanitize=address,undefined -fno-omit-frame-pointer)
+  endif()
+  add_test(NAME glm53_vector_map_guard COMMAND test_glm53_vector_map_guard)
   add_executable(test_glm53_mmq_layout "${LIE_ROOT}/tests/glm53_mmq_layout.c")
   target_link_libraries(test_glm53_mmq_layout PRIVATE lie_glm53)
   add_test(NAME glm53_mmq_layout COMMAND test_glm53_mmq_layout)

@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash vector wrapper protects live expert maps —2026-10-08.
+Four complete-group overlap checks now refuse vector input/scratch/output/weight
+views into an active prepared map before any zero IDs/packing/projection.
+Disjoint/adjacent work and post-ticket reuse remain allowed. A native C++17 shim
+includes the exact production wrapper and verbatim-extracted byte helpers; old
+wrapper regression exits1 after zero/pack/project spies1/1/1, corrected320 checks
+pass. Candidate/default CTest1/1 and native ASan/UBSan/LSan1/1 pass, no leaks or
+suppressions, no HIP runtime. C17 graph/state/resources/public ABI and numerical
+equations/encodings remain unchanged. All21 numerical sources,333 benchmark files,
+two retained vector archives and eight native controls are hash-reused.
+Existing --mmq-only prepares one compiled/unrun active-map guard case.
+Offline candidate/default CLI/numerical/DSA and candidate benchmark links pass.
+Build-before-regeneration2, source-read2, helper-count1 and two tool failures
+are retained separately from the intentional old regression1; no numerical
+failure. Three existing build directories reused; no GPU/remote/model access
+or lease/window/reservation. Owner hold and GLM OWN ALL hosts NONE remain.
+[Correction and evidence](GLM53-VECTOR-MAP-LIFETIME.md).
+
 Flash projection identity and phase coverage —2026-10-08.
 The existing graph/lifetime mocks now retain synthetic mapping offsets and
 validate every weighted callback against exact captured catalog names/extents/

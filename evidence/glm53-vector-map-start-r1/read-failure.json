@@ -1,0 +1,6 @@
+{
+  "command": "sed -n '1,80p' src/models/glm53/qwen_quant_internal.h; sed -n '1,23p' src/models/glm53/gpu_internal.h; sed -n '105,150p' cmake/glm53/CMakeLists.txt; sed -n '20,36p' cmake/glm53/CMakeLists.txt; sed -n '1,50p' tests/glm53_mmq_reference_host.c",
+  "exit_code": 2,
+  "stderr": "sed: can't read tests/glm53_mmq_reference_host.c: No such file or directory",
+  "compiler_or_numerical_failure": false
+}

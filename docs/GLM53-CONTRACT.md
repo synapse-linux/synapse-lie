@@ -10,6 +10,14 @@ refusal. Candidate/default and native sanitizer2/2 pass. This changes only mocks
 public ABI/state/metrics, production numerical graph and resources are unchanged.
 [Projection invocation coverage and remaining GPU gates](GLM53-PROJECTION-COVERAGE.md).
 
+The private vector group now refuses any input/scratch/output/weight range
+overlapping a live expert map before mutation, including late descriptors.
+Disjoint/adjacent FIFO work is allowed, and retirement permits later reuse.
+The exact host wrapper's old regression fails; focused native sanitizer320
+checks pass after correction. C17/public state/resources/metrics and numerical
+equations are unchanged. This proves host range validation, not HIP retirement.
+[Expert-map lifetime validation](GLM53-VECTOR-MAP-LIFETIME.md).
+
 The opt-in batch composition now also owns device-routed decode slot scheduling.
 Its original Qwen IQ2/Q2 vector bodies and Q8_1 encoding remain selected;
 gate/up share one packed input, down uses eight distinct inputs, and the original

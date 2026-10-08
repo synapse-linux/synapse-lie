@@ -355,7 +355,50 @@ static void mmq_heads_case(unsigned k,unsigned m,unsigned t,unsigned tile) {
     mmq_unchanged(dw,weights);mmq_unchanged(dx,input);
     free(head_packed);free(weights);free(input);free(gathered);free(actual);free(control);
 }
+static void mmq_vector_map_refusals(void) {
+    mmq_new_context();
+    const unsigned k=128,m=8192;
+    unsigned char *weights=mmq_weights(8,k,m,1);
+    float x[128];for(unsigned i=0;i<k;++i)x[i]=value(i)/64;
+    mmq_guard out=mmq_buffer(m*4,NULL),other=mmq_buffer(m*4,NULL);
+    mmq_guard scratch=mmq_buffer(k/32*36+4,NULL),input=mmq_buffer(sizeof(x),x);
+    mmq_guard weight=mmq_buffer(1114112,weights),maps=mmq_buffer(1114112,NULL);
+    const int32_t ids[]={0,1,2,3,4,5,6,287};
+    mmq_guard did=mmq_buffer(sizeof(ids),ids);
+    CHECK(lie_glm53_gpu_scope_begin(gpu,&error)==LIE_OK);
+    lie_glm53_gpu_routes_ticket ticket;
+    CHECK(lie_glm53_gpu_routes_begin(gpu,maps.body,did.body,1,288,8,&ticket,&error)==LIE_OK);
+    unsigned char *before=mmq_read(maps);
+    const size_t extents[]={scratch.bytes,input.bytes,out.bytes,weight.bytes};
+    for(unsigned field=0;field<4;++field) {
+        lie_glm53_gpu_buffer *alias=NULL;
+        CHECK(lie_glm53_gpu_view(gpu,maps.body,0,extents[field],&alias,&error)==LIE_OK);
+        CHECK(lie_glm53_gpu_qwen_matvec(gpu,field==2?alias:out.body,
+            field==0?alias:scratch.body,field==3?alias:weight.body,8,k,m,1,0,
+            field==1?alias:input.body,1,&error)==LIE_INVALID);
+        mmq_sentinel(out);mmq_sentinel(other);mmq_sentinel(scratch);mmq_unchanged(maps,before);
+    }
+    for(unsigned field=2;field<4;++field) {
+        lie_glm53_gpu_buffer *alias=NULL;
+        CHECK(lie_glm53_gpu_view(gpu,maps.body,0,extents[field],&alias,&error)==LIE_OK);
+        const lie_glm53_qwen_projection d[]={
+            {out.body,weight.body,8,m,1,0,1},
+            {field==2?alias:other.body,field==3?alias:weight.body,8,m,1,0,1}};
+        CHECK(lie_glm53_gpu_qwen_matvecs(gpu,scratch.body,input.body,k,d,2,&error)==LIE_INVALID);
+        mmq_sentinel(out);mmq_sentinel(other);mmq_sentinel(scratch);mmq_unchanged(maps,before);
+    }
+    /* Disjoint vector work is allowed inside the same FIFO scope and must
+     * leave the prepared map bytes valid for their original ticket. */
+    CHECK(lie_glm53_gpu_qwen_matvec(gpu,out.body,scratch.body,weight.body,
+        8,k,m,1,0,input.body,1,&error)==LIE_OK);
+    mmq_unchanged(maps,before);
+    CHECK(lie_glm53_gpu_routes_end(gpu,&ticket,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_scope_end(gpu,&error)==LIE_OK);
+    mmq_unchanged(weight,weights);mmq_unchanged(input,x);mmq_unchanged(did,ids);
+    mmq_guards(out);mmq_guards(scratch);free(before);free(weights);
+}
 static void mmq_comparisons(void) {
+    mmq_vector_map_refusals();
     const unsigned mixed[]={8,12,10,16,8,12};
     const unsigned routed[]={16,8,12,10},down[]={10,8};
     const unsigned iq2_pair[]={16,16},q8_pair[]={8,8},q4[]={12},q2[]={10};

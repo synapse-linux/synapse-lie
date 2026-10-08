@@ -57,6 +57,8 @@ lie_status lie_glm53_gpu_qwen_matvec(lie_glm53_gpu *, lie_glm53_gpu_buffer *out,
     lie_error *);
 /* An explicit bounded group shares one prepared input. All descriptors and
  * aliases are checked before any launch; one completion covers the group.
+ * Inputs, scratch, outputs and weights must not overlap a live expert map.
+ * Disjoint vector work may share its FIFO scope. All refusals precede packing.
  * No pointer-based activation cache survives this call. Original GGUF weight
  * types may differ; input width/encoding must match. At most16 projections. */
 typedef struct lie_glm53_qwen_projection {

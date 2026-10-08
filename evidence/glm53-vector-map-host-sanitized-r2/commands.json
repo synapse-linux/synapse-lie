@@ -1,0 +1,34 @@
+[
+  {
+    "command": [
+      "cmake",
+      "-S",
+      "cmake/glm53",
+      "-B",
+      ".deps/glm53-mmq-host-sanitized"
+    ],
+    "exit_code": 0,
+    "started": "2026-10-08T09:35:02.228876+00:00",
+    "finished": "2026-10-08T09:35:02.435015+00:00",
+    "GPU_run": false,
+    "remote_access": false,
+    "original_weight_access": false
+  },
+  {
+    "command": [
+      "cmake",
+      "--build",
+      ".deps/glm53-mmq-host-sanitized",
+      "--target",
+      "test_glm53_vector_map_guard",
+      "-j",
+      "2"
+    ],
+    "exit_code": 0,
+    "started": "2026-10-08T09:35:02.435287+00:00",
+    "finished": "2026-10-08T09:35:02.644255+00:00",
+    "GPU_run": false,
+    "remote_access": false,
+    "original_weight_access": false
+  }
+]

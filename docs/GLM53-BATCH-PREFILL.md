@@ -69,6 +69,13 @@ No production source changes. These are handle/invocation checks, not actual
 GPU state values or device memory disjointness.
 [Current shared-frontier host evidence](../config/glm53-phase-state-qualification.json).
 
+The private vector entry now also checks all projection views against a live
+expert map before packing. This prevents accidental scratch/output overwrite
+while keeping disjoint FIFO work valid. The exact host-wrapper regression
+reproduces the old omission and passes320 checks with native sanitizers after
+correction. Numerical bodies/phase/resources are unchanged; the prepared GPU
+guard case remains unrun. [Map lifetime validation](GLM53-VECTOR-MAP-LIFETIME.md).
+
 Exact tensor identity and phase dispatch are now checked for the complete
 projection inventory in the same fixture. Captured offsets distinguish
 equal-shaped roles/layers; six deliberate swaps reject and drain atomically.

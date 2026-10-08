@@ -130,6 +130,11 @@ dispatch across all810 projection roles, including equal-shape role/layer swaps.
 Focused host/native sanitizer2/2 pass. Production and frozen benchmark sources
 are unchanged; these binding checks establish no new GPU quality or rate.
 [Complete projection coverage and limits](docs/GLM53-PROJECTION-COVERAGE.md).
+The private vector wrapper now also protects live expert maps from overlapping
+input/scratch/output/weight views before packing. An exact-wrapper host regression
+fails on the old code and passes320 checks with native sanitizers after correction.
+Numerical bodies and phase/resource contracts remain unchanged; GPU tests stay held.
+[Map lifetime correction and limits](docs/GLM53-VECTOR-MAP-LIFETIME.md).
 See the [graph integration](docs/GLM53-QWEN-PROJECTIONS.md), [reuse map and specific
 GLM operators](docs/GLM53-Q2-REUSE.md) and [source receipt](config/glm53-qwen-quant-port.json).
 

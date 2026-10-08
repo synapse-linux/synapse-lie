@@ -1,0 +1,14 @@
+[
+  {
+    "tool": "functions.exec",
+    "error": "ReferenceError: LIE_ROOT is not defined",
+    "cause": "Template interpolation while constructing a patch; no patch tool called",
+    "process_exit_code": null
+  },
+  {
+    "tool": "apply_patch",
+    "error": "Failed to find expected lines: * family and one completion covers the group.",
+    "cause": "Wrong comment context; atomic patch rejected without partial changes",
+    "process_exit_code": null
+  }
+]

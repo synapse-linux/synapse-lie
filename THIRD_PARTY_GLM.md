@@ -1,4 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
+
+The vector/map lifetime correction adds first-party host overlap validation and
+an exact-wrapper C++17 launch-spy fixture. Existing first-party byte-range
+helpers move verbatim into a shared private include; no upstream numerical
+code or dependency is imported. Selected15 vector/6 matrix files, stored formats,
+C17 model graph and numerical equations remain unchanged. Native validation
+does not qualify GPU retirement, model quality or speed.
+[Host-only correction and evidence](config/glm53-vector-map-qualification.json).
 # GLM numerical ports
 
 K128 decode also uses the already-selected original Qwen Q8 vector and Q8_1

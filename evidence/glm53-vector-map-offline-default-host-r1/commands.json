@@ -1,0 +1,22 @@
+[
+  {
+    "command": [
+      "cmake",
+      "--build",
+      ".deps/glm53-mmq-default-host",
+      "--parallel",
+      "2",
+      "--target",
+      "synapse-lie-glm53",
+      "test_glm53_numeric_gpu",
+      "test_glm53_dsa_gpu"
+    ],
+    "exit_code": 0,
+    "started": "2026-10-08T09:38:08.033568+00:00",
+    "finished": "2026-10-08T09:38:13.278945+00:00",
+    "architecture": "gfx1151 explicit cached",
+    "GPU_run": false,
+    "remote_access": false,
+    "original_weight_access": false
+  }
+]

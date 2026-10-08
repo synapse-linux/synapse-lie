@@ -35,6 +35,13 @@ selected numerical kernels and the frozen benchmark remain unchanged.
 This closes host binding coverage, without qualifying arithmetic or model rates.
 [Complete projection inventory and limits](GLM53-PROJECTION-COVERAGE.md).
 
+The vector wrapper's map-lifetime audit found missing active-map overlap checks.
+Input/scratch/output/weight aliases now refuse before zero IDs/packing/output;
+disjoint FIFO work remains valid. The exact old host wrapper fails its new
+regression;320 native checks and sanitizers pass after correction. Selected
+numerical bodies, phase/resource contracts and benchmark sources are unchanged.
+[Map validation correction and actual limits](GLM53-VECTOR-MAP-LIFETIME.md).
+
 The final publication review fixes a C17 prefill cancellation gap: its last
 acquire check now follows finite logits and file identity validation. Four native
 cases cover concurrent cancellation and identity failure at that boundary in

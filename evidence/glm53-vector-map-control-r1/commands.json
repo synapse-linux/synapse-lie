@@ -1,0 +1,36 @@
+[
+  {
+    "command": [
+      "/usr/bin/c++",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "-fno-common",
+      "-Iinclude",
+      "-DGLM53_VECTOR_WRAPPER=\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-vector-map-start-r1/wrapper-control.hip.inc\"",
+      "tests/glm53_vector_map_guard.cpp",
+      "-o",
+      ".deps/glm53-mmq-host-sanitized/test_glm53_vector_map_guard_control"
+    ],
+    "exit_code": 0,
+    "started": "2026-10-08T09:34:26.341714+00:00",
+    "finished": "2026-10-08T09:34:26.564587+00:00",
+    "GPU_run": false,
+    "remote_access": false,
+    "original_weight_access": false
+  },
+  {
+    "command": [
+      ".deps/glm53-mmq-host-sanitized/test_glm53_vector_map_guard_control"
+    ],
+    "exit_code": 1,
+    "started": "2026-10-08T09:34:26.564912+00:00",
+    "finished": "2026-10-08T09:34:26.566877+00:00",
+    "GPU_run": false,
+    "remote_access": false,
+    "original_weight_access": false
+  }
+]

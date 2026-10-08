@@ -1,0 +1,42 @@
+[ 11%] Built target lie_glm53_qwen_quant
+[ 52%] Built target lie_glm53
+[ 64%] Built target lie_glm53_qwen_mmq
+[ 70%] Building HIP object CMakeFiles/lie_glm53_gpu.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/gpu.hip.cpp.o
+[ 76%] Linking HIP static library liblie_glm53_gpu.a
+[ 76%] Built target lie_glm53_gpu
+[ 82%] Building C object CMakeFiles/lie_glm53_executor.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/session.c.o
+[ 88%] Linking HIP static library liblie_glm53_executor.a
+[ 88%] Built target lie_glm53_executor
+[ 94%] Linking HIP executable synapse-lie-glm53
+[100%] Built target synapse-lie-glm53
+[ 46%] Built target lie_glm53
+[ 60%] Built target lie_glm53_qwen_quant
+[ 73%] Built target lie_glm53_qwen_mmq
+[ 86%] Built target lie_glm53_gpu
+[ 93%] Building C object CMakeFiles/test_glm53_numeric_gpu.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_numeric_gpu.c.o
+[100%] Linking HIP executable test_glm53_numeric_gpu
+[100%] Built target test_glm53_numeric_gpu
+[ 13%] Built target lie_glm53_qwen_quant
+[ 60%] Built target lie_glm53
+[ 73%] Built target lie_glm53_qwen_mmq
+[ 86%] Built target lie_glm53_gpu
+[ 93%] Building C object CMakeFiles/test_glm53_dsa_gpu.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_dsa_gpu.c.o
+[100%] Linking HIP executable test_glm53_dsa_gpu
+[100%] Built target test_glm53_dsa_gpu
+[  3%] Built target lie_sampling
+[  6%] Built target lie_flow
+[ 13%] Built target lie_state
+[ 18%] Built target lie_retention
+[ 22%] Built target lie_vision
+[ 33%] Built target lie_glm53
+[ 37%] Built target lie_glm53_qwen_quant
+[ 49%] Built target lie_glm53_bench_native
+[ 52%] Built target lie_inference
+[ 61%] Built target lie_store
+[ 64%] Built target lie_glm53_qwen_mmq
+[ 83%] Built target lie_core
+[ 86%] Built target lie_glm53_gpu
+[ 89%] Built target lie_glm53_executor
+[ 94%] Built target lie_glm53_provider
+[ 94%] Linking HIP executable synapse-lie-bench
+[100%] Built target synapse-lie-bench

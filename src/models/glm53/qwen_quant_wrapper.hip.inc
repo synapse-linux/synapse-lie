@@ -7,7 +7,8 @@ extern "C" lie_status lie_glm53_gpu_qwen_matvecs(lie_glm53_gpu *g,
         return fail(e,LIE_INVALID,"Invalid Qwen GLM projection geometry");
     size_t packed_bytes=static_cast<size_t>(k/32)*36;
     if(!has(g,scratch,packed_bytes+4,true) || !has(g,x,static_cast<size_t>(k)*4) ||
-       overlaps(scratch,x) || (reinterpret_cast<uintptr_t>(scratch->data)&3) ||
+       overlaps(scratch,x) || overlaps(scratch,g->routes_buffer) ||
+       overlaps(x,g->routes_buffer) || (reinterpret_cast<uintptr_t>(scratch->data)&3) ||
        (reinterpret_cast<uintptr_t>(x->data)&3))
         return fail(e,LIE_INVALID,"Invalid Qwen GLM projection buffers");
     for(uint32_t i=0;i<count;++i) {
@@ -21,7 +22,8 @@ extern "C" lie_status lie_glm53_gpu_qwen_matvecs(lie_glm53_gpu *g,
         if(!has(g,d.out,static_cast<size_t>(d.rows)*4,true) ||
            !has(g,d.weights,row_bytes(d.type,k)*d.rows*d.banks) ||
            overlaps(d.out,scratch) || overlaps(d.out,x) ||
-           overlaps(scratch,d.weights) ||
+           overlaps(scratch,d.weights) || overlaps(d.out,g->routes_buffer) ||
+           overlaps(d.weights,g->routes_buffer) ||
            (reinterpret_cast<uintptr_t>(d.out->data)&3) ||
            (reinterpret_cast<uintptr_t>(d.weights->data)&3))
             return fail(e,LIE_INVALID,"Invalid Qwen GLM projection buffers");

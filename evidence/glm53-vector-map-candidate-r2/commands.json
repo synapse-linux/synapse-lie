@@ -1,0 +1,51 @@
+[
+  {
+    "command": [
+      "cmake",
+      "-S",
+      "cmake/glm53",
+      "-B",
+      ".deps/glm53-mmq-candidate"
+    ],
+    "exit_code": 0,
+    "started": "2026-10-08T09:35:01.102261+00:00",
+    "finished": "2026-10-08T09:35:01.508323+00:00",
+    "GPU_run": false,
+    "remote_access": false,
+    "original_weight_access": false
+  },
+  {
+    "command": [
+      "cmake",
+      "--build",
+      ".deps/glm53-mmq-candidate",
+      "--target",
+      "test_glm53_vector_map_guard",
+      "-j",
+      "2"
+    ],
+    "exit_code": 0,
+    "started": "2026-10-08T09:35:01.508678+00:00",
+    "finished": "2026-10-08T09:35:01.767730+00:00",
+    "GPU_run": false,
+    "remote_access": false,
+    "original_weight_access": false
+  },
+  {
+    "command": [
+      "ctest",
+      "--test-dir",
+      ".deps/glm53-mmq-candidate",
+      "--output-on-failure",
+      "-V",
+      "-R",
+      "^glm53_vector_map_guard$"
+    ],
+    "exit_code": 0,
+    "started": "2026-10-08T09:35:51.079251+00:00",
+    "finished": "2026-10-08T09:35:51.089629+00:00",
+    "GPU_run": false,
+    "remote_access": false,
+    "original_weight_access": false
+  }
+]
