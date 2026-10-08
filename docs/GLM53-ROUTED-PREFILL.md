@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Flash routed prefill: Qwen compact expert path
 
+The subsequent [dense Q8 change](GLM53-DENSE-Q8.md) connects Qwen's F16/I8
+matrix dispatch and lowers PP12.468642→12.054312s on the same diagnostic
+contract. The historical dense-gap row below is superseded by that evidence;
+compact expert numerical limits remain unchanged.
+
 The previous GLM candidate imported Qwen's generic MMQ numerical bodies. That
 does **not** implement Qwen Q2's main optimized expert prefill path. In the
 retained LIE-Q2 executor, IQ2 gate/up plus Q2 down at hidden2560/FF640 select

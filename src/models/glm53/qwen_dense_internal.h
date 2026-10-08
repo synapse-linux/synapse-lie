@@ -1,0 +1,24 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_GLM53_QWEN_DENSE_INTERNAL_H
+#define LIE_GLM53_QWEN_DENSE_INTERNAL_H
+#include "lie/executor.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+enum { LIE_GLM53_DENSE_I8, LIE_GLM53_DENSE_F16 };
+typedef struct lie_glm53_dense_plan {
+    uint32_t columns,rows,tokens,mode;
+    size_t input_bytes,output_bytes,weight_bytes,scratch_bytes;
+} lie_glm53_dense_plan;
+/* Original Q8_0 rows, no new stored format. Qwen's wide-matrix policy uses
+ * F16 staging for M>=2048/K<=2560; other shapes use its tiled I8 encoding.
+ * C17 owns bounds and scratch. No device query, allocation or pointer cache. */
+lie_status lie_glm53_dense_plan_make(uint32_t columns,uint32_t rows,
+    uint32_t tokens,lie_glm53_dense_plan *,lie_error *);
+int lie_glm53_qwen_dense_launch(void *stream,const lie_glm53_dense_plan *,
+    const float *input,void *scratch,const void *const *weights,
+    float *const *outputs,uint32_t count);
+#ifdef __cplusplus
+}
+#endif
+#endif

@@ -1,0 +1,8 @@
+{
+  "exit_code": 2,
+  "stdout": "src/models/glm53/qwen_dense_body.hip.inc:262: trailing whitespace.\n+  \nsrc/models/glm53/qwen_dense_body.hip.inc:264: trailing whitespace.\n+  \n",
+  "stderr": "",
+  "evidence_files": 68,
+  "raw_CSVs_or_build_trees_staged": false,
+  "only_local_checkpoint": true
+}

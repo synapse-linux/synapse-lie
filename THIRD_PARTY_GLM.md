@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The dense Q8 prefill port selects the original `DenseF16GEMMKernel`, tiled
+`W8A8BlockedWmmaGEMMKernel`, both Q8 activation quantizers, F16 helpers and MIT
+license from owned LIE/Qwen source SHA c814538c, based on Gufo f783fedb.
+`config/glm53-qwen-dense-port.json` pins every selected file;
+`tools/prepare-glm53-qwen-dense.py --verify` reproduces the tracked all-false
+Q8 specialization, removing inactive attention/SSM/mHC branches and arguments.
+Its Q8 loader, F16 accumulation and stores remain verbatim. C17 owns shape
+policy, resources and graph dispatch; private HIP launch/validation imports no
+upstream executor or model state. Original weight bytes remain unchanged,
+while activation arithmetic changes. Operator passes and model output drift
+are reported separately. [Source, evidence and limits](docs/GLM53-DENSE-Q8.md).
+
 The compact expert prefill port selects four small files from the retained
 owned LIE-Q2 snapshot based on independently pinned Gufo f783fedb: the original
 `RoutedF16GEMMKernel` body, its F16 helpers, the power-of-two row packer and MIT

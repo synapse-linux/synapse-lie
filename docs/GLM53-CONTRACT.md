@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM5.3 C17 model admission and state contract
 
+The opt-in PREFILL graph now dispatches rank-two Q8 through a bounded C17
+dense plan: M >= 2048 and K <= 2560 select F16 WMMA; other admitted shapes
+select tiled I8 WMMA. This includes K128 and one-token prefill tails. Matching
+pairs share prepared input within the existing FIFO scope. Private wrappers
+validate complete groups, owners, extents, alignment, aliases and active-map
+overlap before mutation. The 44-buffer session structure, persistent state,
+publication contract, public ABI and runtime metrics are unchanged; scratch
+accounting includes both formats and 16-token I8 padding. Original Q8 weights
+stay fixed, but activation arithmetic changes. Five native/sanitizer checks
+and eight new GPU cases pass; full-model quality remains open after token18
+output divergence. [Exact implementation and evidence](GLM53-DENSE-Q8.md).
+
 The opt-in optimized DECODE phase now composes the original score kernel with
 the existing one-query parallel selection plan. It validates all five buffer
 owners/extents/alignments and output aliases before mutation, keeps FIFO scope

@@ -2,6 +2,7 @@
 /* Workspace/indexing contract only. No model weights, GPU or CPU forward. */
 #include "../src/models/glm53/qwen_mmq_internal.h"
 #include "../src/models/glm53/qwen_routed_internal.h"
+#include "../src/models/glm53/qwen_dense_internal.h"
 #include <stdio.h>
 #include <string.h>
 #include "glm53_full_shapes.h"
@@ -10,6 +11,35 @@ static unsigned checks;
 #define CHECK(x) do {++checks;if(!(x)) { \
     fprintf(stderr,"GLM matrix layout check failed at line %d: %s\n",__LINE__,#x); \
     return 1;}} while(0)
+static int dense_layout(void) {
+    const unsigned shapes[][3]={{32,4,LIE_GLM53_DENSE_I8},
+        {128,8192,LIE_GLM53_DENSE_F16},{1536,16384,LIE_GLM53_DENSE_F16},
+        {2560,2048,LIE_GLM53_DENSE_F16},{2592,2048,LIE_GLM53_DENSE_I8},
+        {2560,2044,LIE_GLM53_DENSE_I8},{4096,128,LIE_GLM53_DENSE_I8},
+        {16384,4096,LIE_GLM53_DENSE_I8},{4096,154880,LIE_GLM53_DENSE_I8}};
+    const unsigned ts[]={1,15,16,17,95,96,97,2048};
+    for(unsigned i=0;i<sizeof(shapes)/sizeof(shapes[0]);++i)
+        for(unsigned j=0;j<sizeof(ts)/sizeof(ts[0]);++j) {
+            lie_glm53_dense_plan p;unsigned k=shapes[i][0],m=shapes[i][1],t=ts[j];
+            CHECK(lie_glm53_dense_plan_make(k,m,t,&p,NULL)==LIE_OK);
+            CHECK(p.mode==shapes[i][2] && p.columns==k && p.rows==m && p.tokens==t);
+            CHECK(p.input_bytes==(size_t)k*t*4 && p.output_bytes==(size_t)m*t*4);
+            CHECK(p.weight_bytes==(size_t)m*(k/32)*34 && p.scratch_bytes%256==0);
+            size_t last=p.mode==LIE_GLM53_DENSE_F16?(size_t)t*k*2:
+                (size_t)((t+15)/16)*(k/32)*576;
+            CHECK(p.scratch_bytes>=last && p.scratch_bytes-last<256);
+        }
+    const unsigned bad[][3]={{0,4,1},{31,4,1},{16416,4,1},{32,0,1},
+        {32,3,1},{32,154884,1},{32,4,0},{32,4,2049}};
+    lie_glm53_dense_plan p,prior;memset(&p,0xa5,sizeof(p));prior=p;
+    for(unsigned i=0;i<sizeof(bad)/sizeof(bad[0]);++i) {
+        CHECK(lie_glm53_dense_plan_make(bad[i][0],bad[i][1],bad[i][2],&p,NULL)==LIE_INVALID);
+        CHECK(!memcmp(&p,&prior,sizeof(p)));
+    }
+    CHECK(lie_glm53_dense_plan_make(128,8192,2048,NULL,NULL)==LIE_INVALID);
+    printf("{\"dense_plans\":72,\"checks\":%u,\"gpu_access\":false,\"pass\":true}\n",checks);
+    return 0;
+}
 static int refusal(uint32_t type,uint32_t k,uint32_t m,uint32_t t,uint32_t e,
     uint32_t u,uint32_t unique,uint32_t tile,lie_status expected) {
     lie_glm53_mmq_plan p,original;memset(&p,0xa5,sizeof(p));original=p;
@@ -157,11 +187,12 @@ static int full_shapes(void) {
     return 0;
 }
 int main(int argc,char **argv) {
+    if(argc==2 && !strcmp(argv[1],"--dense-only"))return dense_layout();
     if(argc==2 && !strcmp(argv[1],"--compact-experts-only"))return compact_layout();
     if(argc==2 && !strcmp(argv[1],"--routed-grid-only"))return routed_grid();
     if(argc==2 && !strcmp(argv[1],"--full-shapes-only"))return full_shapes();
     if(argc!=1) {
-        fprintf(stderr,"Usage: test_glm53_mmq_layout [--full-shapes-only|--routed-grid-only]\n");
+        fprintf(stderr,"Usage: test_glm53_mmq_layout [--full-shapes-only|--routed-grid-only|--compact-experts-only|--dense-only]\n");
         return 2;
     }
     const uint32_t types[]={8,10,12,16},tokens[]={1,8,9,32,33,2048};

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "cmake",
+    "--build",
+    ".deps/glm53-mmq-candidate",
+    "--parallel",
+    "4",
+    "--target",
+    "test_glm53_numeric_gpu"
+  ],
+  "started": "2026-10-08T17:30:20.921270+00:00",
+  "finished": "2026-10-08T17:30:21.949655+00:00",
+  "exit_code": 0
+}

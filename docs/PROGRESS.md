@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash dense Q8 prefill dispatch connected —2026-10-08.
+The C17 graph now selects the original Qwen F16/I8 WMMA geometry for all 417
+rank-two Q8 calls, including K128. Eight new GPU cases pass independent
+activation checks, 30,672 unchanged-threshold FP64 dots and full grouped/single
+output comparisons. Release/native ASan/UBSan/LSan checks pass 5/5; existing
+build directories and saved controls are reused. One unchanged 2048→128
+lie-bench trace on .155 confirms 121 F16/296 I8 calls, 788 logical prefill
+projections and 810 per decode step. Q8 kernels 2.095083→0.953597s;
+complete PP 12.468642→12.054312s, equivalent rate 164.252→169.898 (+3.437%).
+DSA remains 4.048208s. All expert/KDA/gap variation and setup/core-job
+regression remain reported. Decode code is unchanged; output first differs
+at token18, so independent quality remains open. Model/runner/analyzer0,
+CPU92.875C; all504 source hashes and model6stats verify. Release17:37:54.464517,
+independent closure17:38:10.171283 and all4 notices complete. No active GPU
+window or other-host intent. Offline archive-check exit1 is retained and fixed
+without model replay. [Complete result and next work](GLM53-DENSE-Q8.md).
+
 Flash main Qwen expert prefill is now connected —2026-10-08.
 The C17 graph binds original IQ2 gate/up and Q2 down to compact padded GPU
 buckets, paired F16 WMMA with original GLM clamp/SwiGLU, and scaled F16 Q2

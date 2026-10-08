@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "batch_internal.h"
 #include "qwen_routed_internal.h"
+#include "qwen_dense_internal.h"
 #include <stdio.h>
 #include <string.h>
 lie_status lie_glm53_batch_plan_make(uint32_t context,uint32_t tokens,
@@ -24,6 +25,14 @@ lie_status lie_glm53_batch_plan_make(uint32_t context,uint32_t tokens,
     for(unsigned i=0;i<GB_BUFFERS;++i)p.bytes[i]=(size_t)tokens*width[i]*4;
     p.bytes[GB_SCORES]=(size_t)tokens*(context/4?context/4:1)*4;
     p.bytes[GB_FAULT]=4;
+    const uint32_t dense_geometry[][2]={{16384,4096},{2560,2048}};
+    for(unsigned i=0;i<2;++i) {
+        lie_glm53_dense_plan d;
+        lie_status status=lie_glm53_dense_plan_make(dense_geometry[i][0],
+            dense_geometry[i][1],tokens,&d,e);
+        if(status!=LIE_OK)return status;
+        if(d.scratch_bytes>p.bytes[GB_SCRATCH])p.bytes[GB_SCRATCH]=d.scratch_bytes;
+    }
     /* Highest dense input width, each actual routed input and their per-format
      * layouts. A single owned region is reused in FIFO order, never cached by
      * input pointer. The role geometry is verified again by matrix dispatch. */

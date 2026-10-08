@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Latest dense update,2026-10-08: the actual GLM graph now uses Qwen's F16/I8
+WMMA dispatch for all 417 rank-two Q8 projections, including K128. Eight new
+operator cases pass; the same .155 model contract gives PP12.054312s versus
+12.468642s compact parent, equivalent169.898 versus164.252 tokens/s. Q8
+kernel time falls54.484%; other costs, slower complete job and token18 output
+drift remain visible. Independent quality and .157 performance remain open.
+DSA/KDA and wide BF16/router execution remain major gaps.
+[Full current comparison and limits](GLM53-DENSE-Q8.md).
+
 Current update,2026-10-08: the compact paired-IQ2/scaled-Q2 main prefill route is
 now connected and traced at original GLM dimensions. Its .155 prefill is12.468642s
 against19.605964s immediate parent and16.669541s earlier control under the same

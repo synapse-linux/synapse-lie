@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM .155 dense-Q8 windows closed —2026-10-08 UTC.
+Owner-reserved notification-only functional plan6fda4a84 runs8 new operator
+cases, child/runner0, CPU53C. Release17:32:25.889809/SHA40e31107 and strong
+17:32:55.082245 verify retired identities/group, hashes,KFDempty and original
+52:110474256free. Model plan06dc749b/binary9fea8ff6 freezes504 sources and
+unchanged2048→128 lie-bench. Child/runner/analyzer0, CPU92.875C; model6stats
+verify. Release17:37:54.464517/SHAec5b48a0, collectionafc509e0 and independent
+strong17:38:10.171283 verify all hashes and full closure. All4 final notices
+succeed for both scopes. No active own GPU handle/lease/job/waiter or queued
+intent on any host; owner .155 assignment persists. Future .155 work requires
+fresh automatic guards and notices, never peer ACK. No other-host access,
+dependency/service/tuning/model conversion or cleanup occurs.
+[Complete scope and limitations](GLM53-DENSE-Q8.md).
+
 GLM .155 compact-Qwen windows closed —2026-10-08 UTC.
 Functional plans dd08c339/0279970f/f15a755d preserve actual child/runner1 for
 the documented FP64/fixture failures. Each independently retires all owned

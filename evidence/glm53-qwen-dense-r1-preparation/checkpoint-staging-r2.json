@@ -1,0 +1,23 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--cached",
+    "--check",
+    "--",
+    ".",
+    ":(exclude)src/models/glm53/qwen_dense_body.hip.inc"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "exact_numerical_body_whitespace_exemption": {
+    "path": "src/models/glm53/qwen_dense_body.hip.inc",
+    "lines": [
+      262,
+      264
+    ],
+    "reason": "Retain the frozen selected numerical-body bytes; only spaces on two empty removed-branch lines. Previous whole-tree whitespace failure remains recorded."
+  },
+  "no_numerical_or_test_tolerance_change": true
+}

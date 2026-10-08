@@ -1,0 +1,29 @@
+{
+  "schema": "synapse-lie.glm53-qwen-dense-port.v1",
+  "source_snapshot_kind": "Owned retained LIE-Q2, not pristine upstream",
+  "owned_source": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/antirez-compat-audit/.deps/gufo-q2-curve-q2",
+  "upstream": "https://github.com/gufo-org/gufo",
+  "upstream_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "kernel_source": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+  "kernel_source_sha256": "c814538cb15699f3c0ace8d4abc4773efc6d9bbf78c0e2a663fc4554f0d0b331",
+  "destination": ".deps/glm53-qwen-dense-kernels-v1",
+  "files": {
+    "layout.inc": "f601afcb4cfc0d1a8a23dfa005068564d4348c1258fc5ade4d8329a956eb63d4",
+    "w8a8.inc": "fce6e93bf9c2f76213a03168fd289791f7e02652e60620acdbdabd3a919d2da9",
+    "f16-fragments.inc": "6b59caafcf063fd9a2bf5bcf9ec32b19907ce667de018e5b5a657f4dd0aa2f86",
+    "q8-halves.inc": "62aaf800ba0d7cfccf9a8f590ad3a7114a42e56e2b17a071fac21f530d04a81b",
+    "f16-original.inc": "f635ae0bc062ed2634b71c9a9ff267d96f6b353f76ace0898b8b4d6d46aefbfc",
+    "LICENSE": "dc53ee4f56ce33a1587e64df04b0d9ace8abd3e875e2b00f6f9f292405bf1001"
+  },
+  "adapted_body": "src/models/glm53/qwen_dense_body.hip.inc",
+  "adapted_body_sha256": "7ad731ab98c5599dabb3b00fda4cba297ca012d6d6e4c20e52b2e01265c9a101",
+  "adaptations": [
+    "Select all-false Q8 DenseF16 specialization; remove inactive attention/SSM/mHC branches and optional arguments",
+    "Retain loader, accumulation, scale and store arithmetic",
+    "C17 shape policy: rows>=2048 and K<=2560 use F16; otherwise tiled I8; both support original K128"
+  ],
+  "stored_weight_conversion": false,
+  "GPU_qualified": false,
+  "model_quality_qualified": false,
+  "performance_qualified": false
+}

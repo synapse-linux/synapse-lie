@@ -2,6 +2,7 @@
 /* C17 resource geometry only; no original weights or numerical model forward. */
 #include "../src/models/glm53/batch_internal.h"
 #include "../src/models/glm53/qwen_routed_internal.h"
+#include "../src/models/glm53/qwen_dense_internal.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -20,6 +21,12 @@ int main(void) {
         CHECK(lie_glm53_routed_plan_make(tokens[t],4096,2048,288,8,&routed,&e)==LIE_OK);
         CHECK(routed.scratch_bytes<=p.bytes[GB_FF_UP]);
         CHECK(routed.mid_bytes<=p.bytes[GB_FF_MID] && routed.output_bytes<=p.bytes[GB_EXPERT]);
+        const unsigned dense_shapes[][2]={{16384,4096},{2560,2048},{128,8192},{1536,16384}};
+        for(unsigned d=0;d<4;++d) {
+            lie_glm53_dense_plan dense;
+            CHECK(lie_glm53_dense_plan_make(dense_shapes[d][0],dense_shapes[d][1],tokens[t],&dense,&e)==LIE_OK);
+            CHECK(dense.scratch_bytes<=p.bytes[GB_SCRATCH]);
+        }
         CHECK(p.bytes[GB_SCORES]==(size_t)tokens[t]*(contexts[c]/4?contexts[c]/4:1)*4);
         size_t total=0;for(unsigned i=0;i<GB_BUFFERS;++i) {
             CHECK(p.bytes[i]>0 && p.bytes[i]<=2147483648u);total+=p.bytes[i];

@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM prefill now also connects Qwen's shape-selected Q8 F16/I8 WMMA, including
+K128: all 417 dense calls execute the new path in the original model. Eight
+new GPU operator cases and focused native sanitizer checks pass. On the same
+instrumented .155 contract, Q8 kernels fall 2.095→0.954 seconds; complete
+prefill falls 12.469→12.054 seconds (164.252→169.898 diagnostic tokens/s).
+Other stage costs and the slower complete job are retained. Output diverges
+after 18 matching tokens; independent quality and .157 performance remain open.
+[Full comparison, actual dispatch and remaining costs](docs/GLM53-DENSE-Q8.md).
+
 GLM's default-OFF prefill candidate now uses Qwen's main compact paired-IQ2
 F16 WMMA/scaled-Q2 expert path, replacing its generic expert MMQ. A same-contract
 .155 original-model trace lowers expert kernels4.517207→2.203182 seconds and
@@ -49,8 +58,9 @@ mHC, router, clamp and ordered expert sums remain model-specific.
 The default-OFF batch/scoped candidate evaluates up to2048-token blocks
 layer-wise, reuses packed gate/up and compatible Q/K inputs, prepares one device
 expert map per MoE layer and removes intermediate decode route transfers.
-BF16 mHC/indexer and direct Q8 K128/F32 router prefill preserve their original
-F32 arithmetic. KDA shares one causal recurrent frontier; DSA retains pool4,
+BF16 mHC/indexer and the F32 router retain their original F32 arithmetic;
+Q8 K128 prefill now uses the selected F16 WMMA route. KDA shares one causal
+recurrent frontier; DSA retains pool4,
 F16 latent/pool, causal selectors and ordered attention. C17 FIFO dependency
 scheduling drains before finite/fault/cancellation-checked publication.
 Callbacks, concurrency and C1 throughput remain separate measured hypotheses.

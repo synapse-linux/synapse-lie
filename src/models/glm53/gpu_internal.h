@@ -4,6 +4,7 @@
 #include "lie/executor.h"
 #include "qwen_mmq_internal.h"
 #include "qwen_routed_internal.h"
+#include "qwen_dense_internal.h"
 #include "batch_internal.h"
 #ifdef __cplusplus
 extern "C" {
@@ -17,6 +18,13 @@ extern "C" {
  * explicit operation under caller admission, never implicit at GPU open. */
 typedef struct lie_glm53_gpu lie_glm53_gpu;
 typedef struct lie_glm53_gpu_buffer lie_glm53_gpu_buffer;
+typedef struct lie_glm53_dense_projection {
+    lie_glm53_gpu_buffer *out;
+    const lie_glm53_gpu_buffer *weights;
+} lie_glm53_dense_projection;
+lie_status lie_glm53_gpu_qwen_dense(lie_glm53_gpu *,const lie_glm53_dense_plan *,
+    lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *input,
+    const lie_glm53_dense_projection *,uint32_t count,lie_error *);
 lie_status lie_glm53_gpu_open(lie_glm53_gpu **, lie_error *);
 lie_status lie_glm53_gpu_close(lie_glm53_gpu **, lie_error *);
 /* No nesting. Buffers must remain alive through end even after a launch,

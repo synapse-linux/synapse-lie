@@ -1,0 +1,74 @@
+/* SPDX-License-Identifier: MIT */
+/* Private selected Qwen Q8 matrix numerics. The C17 caller owns all state. */
+#include "qwen_dense_internal.h"
+#include <hip/hip_runtime.h>
+#include <hip/hip_fp16.h>
+#include <cmath>
+#include <cstdint>
+#include <type_traits>
+namespace glm53_qwen_dense {
+__device__ __forceinline__ float SiluF(float x) {
+    return x/(1.0F+__expf(-x));
+}
+#include "layout.inc"
+#include "w8a8.inc"
+#include "f16-fragments.inc"
+#include "q8-halves.inc"
+#include "qwen_dense_body.hip.inc"
+__global__ void narrow(const float *x,__half *out,size_t count) {
+    const size_t i=size_t(blockIdx.x)*blockDim.x+threadIdx.x;
+    if(i<count)out[i]=__float2half_rn(x[i]);
+}
+static hipError_t prepare(hipStream_t stream,const lie_glm53_dense_plan &p,
+    const float *x,void *scratch) {
+    if(p.mode==LIE_GLM53_DENSE_F16) {
+        size_t values=size_t(p.tokens)*p.columns;
+        hipLaunchKernelGGL(narrow,dim3((values+255)/256),dim3(256),0,stream,
+            x,static_cast<__half *>(scratch),values);
+    } else {
+        const size_t blocks=size_t(p.tokens)*(p.columns/32);
+        if(size_t(p.tokens)*p.columns>=4096)
+            hipLaunchKernelGGL(QuantizeQ8TiledVec4Kernel,dim3((blocks+31)/32),
+                dim3(256),0,stream,x,scratch,p.tokens,p.columns);
+        else hipLaunchKernelGGL(QuantizeQ8TiledKernel,dim3((blocks+7)/8),
+                dim3(256),0,stream,x,scratch,p.tokens,p.columns);
+    }
+    return hipGetLastError();
+}
+static hipError_t project(hipStream_t stream,const lie_glm53_dense_plan &p,
+    const void *w,const void *scratch,float *out) {
+    const size_t n=p.tokens,m=p.rows,k=p.columns;
+    if(p.mode==LIE_GLM53_DENSE_F16) {
+        auto *x=static_cast<const __half *>(scratch);
+        if(n>=96)
+            hipLaunchKernelGGL((DenseF16GEMMKernel<256,128,1,4,2>),
+                dim3((n+127)/128,(m+255)/256),dim3(256),0,stream,w,x,out,n,m,k);
+        else hipLaunchKernelGGL((DenseF16GEMMKernel<128,64,4,4,2>),
+                dim3((n+63)/64,(m+127)/128),dim3(256),0,stream,w,x,out,n,m,k);
+    } else if(m<=512 && n>=96) {
+        hipLaunchKernelGGL((W8A8BlockedWmmaGEMMKernel<64,128,4,2,4>),
+            dim3((n+127)/128,(m+63)/64),dim3(256),0,stream,w,scratch,out,n,m,k);
+    } else if(n>=96) {
+        hipLaunchKernelGGL((W8A8BlockedWmmaGEMMKernel<128,128,2,4,2>),
+            dim3((n+127)/128,(m+127)/128),dim3(256),0,stream,w,scratch,out,n,m,k);
+    } else {
+        hipLaunchKernelGGL((W8A8BlockedWmmaGEMMKernel<128,64,4,4,2>),
+            dim3((n+63)/64,(m+127)/128),dim3(256),0,stream,w,scratch,out,n,m,k);
+    }
+    return hipGetLastError();
+}
+}
+extern "C" int lie_glm53_qwen_dense_launch(void *opaque,const lie_glm53_dense_plan *plan,
+    const float *input,void *scratch,const void *const *weights,float *const *outputs,
+    uint32_t count) {
+    lie_glm53_dense_plan p;
+    if(!opaque || !plan || !input || !scratch || !weights || !outputs || !count || count>2 ||
+       lie_glm53_dense_plan_make(plan->columns,plan->rows,plan->tokens,&p,nullptr)!=LIE_OK)
+        return int(hipErrorInvalidValue);
+    for(uint32_t i=0;i<count;++i)if(!weights[i] || !outputs[i])return int(hipErrorInvalidValue);
+    auto stream=static_cast<hipStream_t>(opaque);
+    hipError_t rc=glm53_qwen_dense::prepare(stream,p,input,scratch);
+    for(uint32_t i=0;rc==hipSuccess && i<count;++i)
+        rc=glm53_qwen_dense::project(stream,p,weights[i],scratch,outputs[i]);
+    return int(rc);
+}

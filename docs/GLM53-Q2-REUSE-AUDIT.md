@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Latest dense-path audit: all 417 rank-two Q8 prefill projections now use
+Qwen F16/I8 WMMA at the actual Flash shapes, with only22 per-head Q8 MMQs and
+one final vocabulary vector remaining. GPU trace counts and native exact
+weight bindings verify the connection. Eight new operator cases pass;
+complete .155 PP improves12.468642→12.054312s, but the output diverges at
+token18 and no independent quality/.157 acceptance follows. DSA attention,
+KDA, wide BF16/router matrices and fused/dedicated decode remain open.
+[Current measurements and evidence](GLM53-DENSE-Q8.md).
+
 Correction to the historical source inventory: matching generic MMQ bodies
 is not reuse of Qwen Q2's main optimized expert prefill. That executor selects
 compact paired IQ2 F16 WMMA and scaled Q2 down. GLM now connects that compound

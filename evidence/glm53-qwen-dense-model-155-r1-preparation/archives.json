@@ -1,0 +1,28 @@
+{
+  "source_archive_sha256": "640b41b20caba338995520783c040d6f8a957a196b22c56e0ce534659219a334",
+  "source_files": 504,
+  "archived_source_files": 501,
+  "installed_tools_verified_separately": {
+    "/opt/rocm/bin/rocprofv3": "ecae3de73277b3c095b6c2fc1368e84241ea0a664f187ec3d983a5ea056d2efc",
+    "/opt/rocm/lib/rocprofiler-sdk/librocprofiler-sdk-tool.so": "c2e55f35aced8b1e6908b5efe6ad6adbd0ef64d2ea263d51ba13e09586ff19f1",
+    "/opt/rocm/lib/librocprofiler-sdk.so": "88bec357fc33c6a3c2a1dd3f795d2bfe6e22247cc471c02aeff581b54e08889f"
+  },
+  "source_members_verified": true,
+  "raw_archive_sha256": "a11bd46aa8de8468257fa7b48e81863d99069a75d6b32cf165dc6daae065597a",
+  "raw_archive_bytes": 14080580,
+  "raw_bytes": 145118565,
+  "raw_files": {
+    "glm53-qwen-dense-trace_kernel_stats.csv": "d43ae0159b4f5ecf5ac7a033a6ddd98a9321384b617ee06a4be98bb12d24817a",
+    "glm53-qwen-dense-trace_kernel_trace.csv": "490dfe6831833738f585616dd5b0ccfe2d9c1f064b3f9a38e6df151c535226ab",
+    "glm53-qwen-dense-trace_hip_api_stats.csv": "dfabbcb0ae1334e1cd0cd35b7b8652c27c1c1e7176cf620fe461005d78594bbb",
+    "glm53-qwen-dense-trace_hip_api_trace.csv": "3877a69c4654f5ddc83db429e0253f70056ad4486fe4e3b719be0fd8f46066b3",
+    "glm53-qwen-dense-trace_memory_copy_stats.csv": "cb7224a57ae67c10efa22eac441e2e131542737f1d6de15627f32d991a5d4b16",
+    "glm53-qwen-dense-trace_memory_copy_trace.csv": "666abbcb129a5a8e49a4bfb81eb16ee576f6a24459b2b0692114b0bae00869b4",
+    "glm53-qwen-dense-trace_memory_allocation_stats.csv": "6c00d2f1b27a790af699aed21b21e6b2fc09fbb8af7aea22699c94690d4916ae",
+    "glm53-qwen-dense-trace_memory_allocation_trace.csv": "b3ed540c83d7fec97e13757e8fe225848bebc98b161f8314f1d9a3b00187ad14",
+    "glm53-qwen-dense-trace_agent_info.csv": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de",
+    "glm53-qwen-dense-trace_domain_stats.csv": "e339f05cfea27d7724ef616cb4ddb55e323756fb5dba4b8c84c24d1c1bebabb5"
+  },
+  "raw_members_verified": true,
+  "original_CSVs_retained": true
+}

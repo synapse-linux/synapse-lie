@@ -91,6 +91,7 @@ static const char *inventory_path(const lie_gguf_tensor *t,int head) {
         strstr(t->name,".ffn_gate_shexp.weight") || strstr(t->name,".ffn_up_shexp.weight");
     if(inventory_prefill) {
         if(routed)return "lie_glm53_gpu_qwen_routed";
+        if(t->type==8)return "lie_glm53_gpu_qwen_dense";
         if(t->type==30)return "lie_glm53_gpu_bf16_batch";
         if(t->type==0 || t->ne[0]==128)return "lie_glm53_gpu_direct_batch";
         return paired?"lie_glm53_gpu_qwen_mmq_group":"lie_glm53_gpu_qwen_mmq";

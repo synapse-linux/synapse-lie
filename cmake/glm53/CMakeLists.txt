@@ -32,6 +32,7 @@ add_library(lie_glm53 STATIC
   "${LIE_ROOT}/src/models/glm53.c"
   "${LIE_ROOT}/src/models/glm53/qwen_mmq_layout.c"
   "${LIE_ROOT}/src/models/glm53/qwen_routed_layout.c"
+  "${LIE_ROOT}/src/models/glm53/qwen_dense_layout.c"
   "${LIE_ROOT}/src/models/glm53/index_plan.c"
   "${LIE_ROOT}/src/models/glm53/batch_layout.c"
   "${LIE_ROOT}/src/state_layout.c")
@@ -107,6 +108,24 @@ if(LIE_GLM53_HIP)
     target_compile_options(lie_glm53_qwen_routed PRIVATE -Wno-unused-function)
     target_link_libraries(lie_glm53_qwen_routed PRIVATE lie_glm53)
     target_link_libraries(lie_glm53_gpu PRIVATE lie_glm53_qwen_routed)
+    set(glm_dense_port "${LIE_ROOT}/.deps/glm53-qwen-dense-kernels-v1")
+    file(READ "${LIE_ROOT}/config/glm53-qwen-dense-port.json" glm_dense_manifest)
+    string(JSON glm_dense_count LENGTH "${glm_dense_manifest}" files)
+    math(EXPR glm_dense_last "${glm_dense_count}-1")
+    foreach(i RANGE 0 ${glm_dense_last})
+      string(JSON name MEMBER "${glm_dense_manifest}" files ${i})
+      string(JSON expected GET "${glm_dense_manifest}" files "${name}")
+      file(SHA256 "${glm_dense_port}/${name}" actual)
+      if(NOT actual STREQUAL expected)
+        message(FATAL_ERROR "Selected Qwen dense numerical source differs: ${name}")
+      endif()
+    endforeach()
+    set_source_files_properties("${LIE_ROOT}/src/models/glm53/qwen_dense.hip.cpp" PROPERTIES LANGUAGE HIP)
+    add_library(lie_glm53_qwen_dense STATIC "${LIE_ROOT}/src/models/glm53/qwen_dense.hip.cpp")
+    target_include_directories(lie_glm53_qwen_dense SYSTEM PRIVATE "${glm_dense_port}")
+    target_compile_options(lie_glm53_qwen_dense PRIVATE -Wno-unused-function)
+    target_link_libraries(lie_glm53_qwen_dense PRIVATE lie_glm53)
+    target_link_libraries(lie_glm53_gpu PRIVATE lie_glm53_qwen_dense)
   endif()
   add_executable(test_glm53_kda_gpu "${LIE_ROOT}/tests/glm53_kda_gpu.c")
   target_include_directories(test_glm53_kda_gpu PRIVATE "${LIE_ROOT}/include" "${LIE_ROOT}/src/models/glm53")
@@ -157,6 +176,7 @@ if(BUILD_TESTING)
   add_test(NAME glm53_full_shapes COMMAND test_glm53_mmq_layout --full-shapes-only)
   add_test(NAME glm53_mmq_routed_grid COMMAND test_glm53_mmq_layout --routed-grid-only)
   add_test(NAME glm53_compact_layout COMMAND test_glm53_mmq_layout --compact-experts-only)
+  add_test(NAME glm53_dense_layout COMMAND test_glm53_mmq_layout --dense-only)
   add_executable(test_glm53_mmq_prepared "${LIE_ROOT}/tests/glm53_mmq_prepared.c")
   target_link_libraries(test_glm53_mmq_prepared PRIVATE lie_glm53 m)
   add_test(NAME glm53_mmq_prepared COMMAND test_glm53_mmq_prepared)
@@ -198,6 +218,7 @@ if(BUILD_TESTING)
     "${LIE_ROOT}/src/models/glm53/batch_layout.c"
     "${LIE_ROOT}/src/models/glm53/qwen_mmq_layout.c"
     "${LIE_ROOT}/src/models/glm53/qwen_routed_layout.c"
+    "${LIE_ROOT}/src/models/glm53/qwen_dense_layout.c"
     "${LIE_ROOT}/tests/glm53_executor_contract.c")
   target_include_directories(test_glm53_executor_contract PRIVATE "${LIE_ROOT}/include")
   target_link_libraries(test_glm53_executor_contract PRIVATE Threads::Threads m)

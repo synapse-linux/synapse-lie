@@ -23,6 +23,13 @@ def digest(path):
 
 
 def category(name):
+    if 'glm53_qwen_dense::DenseF16GEMMKernel<' in name:
+        return 'Qwen dense Q8 F16'
+    if 'glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<' in name:
+        return 'Qwen dense Q8 I8'
+    if name.startswith(('glm53_qwen_dense::narrow(',
+                        'glm53_qwen_dense::QuantizeQ8Tiled')):
+        return 'Activation packing'
     if name.startswith('index_select('):
         return 'DSA serial selection'
     if 'glm53_index::partial_topk<' in name:
@@ -135,20 +142,28 @@ def verify_decode_selection(stages, selector, tokens):
     assert calls('DSA ' + other + ' selection') == 0
 
 
-def verify_projection_inventory(phases, expert_prefill, tokens):
+def verify_projection_inventory(phases, expert_prefill, tokens, dense_prefill='mmq'):
     assert expert_prefill in ('mmq', 'compact') and tokens > 0
+    assert dense_prefill in ('mmq', 'wmma')
     calls = lambda p, c: sum(v['calls'] for v in phases[p]['stages'] if v['name'] == c)
     projection_kernels = sum(calls('prefill', c) for c in [
         'Qwen Q8 MMQ', 'GLM Q4_K MMQ', 'Routed IQ2 MMQ', 'Routed Q2 MMQ',
         'Routed IQ2 paired F16', 'Routed Q2 scaled F16',
         'Original BF16 groups', 'Original Q8 K128 groups',
-        'Original F32 router groups', 'Qwen Q8 vectors'])
+        'Original F32 router groups', 'Qwen Q8 vectors',
+        'Qwen dense Q8 F16', 'Qwen dense Q8 I8'])
     # One paired kernel performs two original logical projections.
     pp_projection = projection_kernels + calls('prefill', 'Routed IQ2 paired F16')
     tg_projection = sum(calls('decode', c) for c in [
         'Qwen Q8 vectors', 'GLM Q4_K vectors', 'Routed IQ2 vectors',
         'Routed Q2 vectors', 'Original BF16/F32 vectors'])
     assert pp_projection == 788 and tg_projection == 810 * tokens
+    assert calls('prefill', 'Qwen Q8 MMQ') == (22 if dense_prefill == 'wmma' else 371)
+    assert calls('prefill', 'Original Q8 K128 groups') == (0 if dense_prefill == 'wmma' else 68)
+    assert calls('prefill', 'Qwen dense Q8 F16') == (121 if dense_prefill == 'wmma' else 0)
+    assert calls('prefill', 'Qwen dense Q8 I8') == (296 if dense_prefill == 'wmma' else 0)
+    assert calls('prefill', 'Qwen Q8 vectors') == 1
+    assert calls('decode', 'Qwen dense Q8 F16') == calls('decode', 'Qwen dense Q8 I8') == 0
     assert calls('prefill', 'Original BF16 groups') == 112
     assert calls('prefill', 'Routed IQ2 MMQ') == (84 if expert_prefill == 'mmq' else 0)
     assert calls('prefill', 'Routed Q2 MMQ') == (42 if expert_prefill == 'mmq' else 0)
@@ -180,7 +195,7 @@ def compare_output(candidate, control):
 
 
 def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='serial',
-            expert_prefill='mmq'):
+            expert_prefill='mmq', dense_prefill='mmq'):
     def csv_rows(suffix):
         with (directory / (trace_prefix + '_' + suffix + '.csv')).open(newline='') as source:
             return list(csv.DictReader(source))
@@ -190,7 +205,7 @@ def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='ser
     job = jobs[0]
     assert job['prefill_calls'] == 1 and job['prefill_tokens'] == job['prompt_tokens'] == 2048
     assert 0 < job['decode_calls'] == job['output_tokens'] <= 128
-    if expert_prefill == 'mmq':
+    if expert_prefill == 'mmq' and dense_prefill == 'mmq':
         assert job['output_tokens'] == 128 and job['finish'] == 'length'
     tokens = job['decode_calls']
     assert len(job['output_ids']) == tokens
@@ -214,7 +229,7 @@ def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='ser
     for row in independent_stats:
         assert observed[row['Name']] == [int(row['Calls']), int(row['TotalDurationNs'])]
     phases = {key: summarize(by_phase[key]) for key in ['setup', 'prefill', 'decode']}
-    projections = verify_projection_inventory(phases, expert_prefill, tokens)
+    projections = verify_projection_inventory(phases, expert_prefill, tokens, dense_prefill)
     verify_decode_selection(phases['decode']['stages'], decode_selector, tokens)
     api = csv_rows('hip_api_trace')
     api_summary = {}
@@ -228,7 +243,7 @@ def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='ser
     original = [json.loads(line) for line in control.read_text().splitlines()]
     original_job = next(j for j in original if j.get('event') == 'job')
     comparison = compare_output(job, original_job)
-    if expert_prefill == 'mmq':
+    if expert_prefill == 'mmq' and dense_prefill == 'mmq':
         assert comparison['exact_IDs']
     inputs = ['bench.jsonl', trace_prefix + '_kernel_trace.csv', trace_prefix + '_kernel_stats.csv',
               trace_prefix + '_hip_api_trace.csv', trace_prefix + '_memory_copy_trace.csv',
@@ -242,8 +257,10 @@ def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='ser
     for name, value in collection['artifacts'].items():
         assert digest(directory / name) == value
     return {'schema': 'synapse-lie.glm53-runtime-attribution.v1', 'host': '192.168.5.155',
-            'performance_qualification': False, 'numerical_code_changed': expert_prefill == 'compact',
+            'performance_qualification': False,
+            'numerical_code_changed': expert_prefill == 'compact' or dense_prefill == 'wmma',
             'decode_selector': decode_selector, 'expert_prefill': expert_prefill,
+            'dense_prefill': dense_prefill,
             'input_hashes': {name: digest(directory / name) for name in inputs},
             'control_sha256': digest(control), 'phases': phases, 'HIP_API': api_summary,
             'profiled_job': {k: v for k, v in job.items() if k != 'output_ids'},
@@ -266,9 +283,10 @@ def main():
     parser.add_argument('--trace-prefix', default='glm53-trace')
     parser.add_argument('--decode-selector', choices=['serial', 'parallel'], default='serial')
     parser.add_argument('--expert-prefill', choices=['mmq', 'compact'], default='mmq')
+    parser.add_argument('--dense-prefill', choices=['mmq', 'wmma'], default='mmq')
     args = parser.parse_args()
     result = analyze(args.directory, args.control, args.trace_prefix, args.decode_selector,
-                     args.expert_prefill)
+                     args.expert_prefill, args.dense_prefill)
     with args.output.open('x') as out:
         json.dump(result, out, indent=2, allow_nan=False)
         out.write('\n')

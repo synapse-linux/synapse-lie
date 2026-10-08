@@ -9,6 +9,16 @@ static lie_status batch_matrix(lie_glm53_session *s,unsigned layer,
     if(!t || t->rank<2 || t->rank>3)
         return fail(e,LIE_BACKEND_FAILED,"Missing Flash batched matrix binding");
     const buffer *w=layer==LIE_GLM53_GLOBAL_LAYER?s->global[role]:s->weights[layer][role];
+    if(t->type==8 && !routed && !unique && t->rank==2) {
+        lie_glm53_dense_plan p;
+        lie_status status=lie_glm53_dense_plan_make((uint32_t)t->ne[0],
+            (uint32_t)t->ne[1],tokens,&p,e);
+        if(status!=LIE_OK)return status;
+        if(p.scratch_bytes>s->batch_plan.bytes[GB_SCRATCH])
+            return fail(e,LIE_RESOURCE_LIMIT,"Flash Q8 dense scratch exceeds plan");
+        const lie_glm53_dense_projection group={out,w};
+        return lie_glm53_gpu_qwen_dense(s->gpu,&p,s->batch[GB_SCRATCH],x,&group,1,e);
+    }
     if((t->type==8 || t->type==10 || t->type==12 || t->type==16) && !(t->ne[0]%256)) {
         if((routed && (t->rank!=3 || t->ne[2]!=288)) || (!routed && t->rank!=2))
             return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash batched matrix banks");
@@ -32,12 +42,8 @@ static lie_status batch_matrix(lie_glm53_session *s,unsigned layer,
         return lie_glm53_gpu_bf16_batch(s->gpu,out,w,(uint32_t)t->ne[0],
             (uint32_t)t->ne[1],x,tokens,e);
     }
-    /* The remaining actual roles share original weights across four tokens
-     * with the existing F32 tree. K128 is not a legal K256 MMQ weight row;
-     * the F32 router must not acquire an implicit half activation conversion. */
-    if((t->type==0 && role==LIE_GLM53_FFN_GATE_INP && t->ne[0]==4096 && t->ne[1]==288) ||
-       (t->type==8 && (role==LIE_GLM53_KDA_F_B || role==LIE_GLM53_KDA_G_B) &&
-        t->ne[0]==128 && t->ne[1]==8192))
+    /* Keep the F32 router's original tree and activation precision. */
+    if(t->type==0 && role==LIE_GLM53_FFN_GATE_INP && t->ne[0]==4096 && t->ne[1]==288)
         return lie_glm53_gpu_direct_batch(s->gpu,out,w,t->type,
             (uint32_t)t->ne[0],(uint32_t)t->ne[1],x,tokens,e);
     return fail(e,LIE_UNSUPPORTED,"Unsupported Flash direct batch projection role");
@@ -47,6 +53,19 @@ static lie_status batch_matrix_pair(lie_glm53_session *s,unsigned layer,
     uint32_t tokens,int routed,const lie_glm53_gpu_routes_ticket *ticket,lie_error *e) {
     const lie_gguf_tensor *t[2]={lie_glm53_weight(s->model,layer,a),lie_glm53_weight(s->model,layer,b)};
     buffer *out[2]={out_a,out_b};const lie_glm53_role role[2]={a,b};
+    if(!routed && t[0] && t[1] && t[0]->type==8 && t[1]->type==8 &&
+       t[0]->rank==2 && t[1]->rank==2 && t[0]->ne[0]==t[1]->ne[0] &&
+       t[0]->ne[1]==t[1]->ne[1]) {
+        lie_glm53_dense_plan p;
+        lie_status status=lie_glm53_dense_plan_make((uint32_t)t[0]->ne[0],
+            (uint32_t)t[0]->ne[1],tokens,&p,e);
+        if(status!=LIE_OK)return status;
+        if(p.scratch_bytes>s->batch_plan.bytes[GB_SCRATCH])
+            return fail(e,LIE_RESOURCE_LIMIT,"Flash paired Q8 scratch exceeds plan");
+        const lie_glm53_dense_projection group[2]={{out_a,s->weights[layer][a]},
+            {out_b,s->weights[layer][b]}};
+        return lie_glm53_gpu_qwen_dense(s->gpu,&p,s->batch[GB_SCRATCH],x,group,2,e);
+    }
     lie_glm53_mmq_projection d[2];
     for(unsigned i=0;i<2;++i) {
         if(!t[i] || t[i]->rank!=(routed?3u:2u) || (routed && t[i]->ne[2]!=288))
