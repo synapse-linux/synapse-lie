@@ -1,6 +1,52 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Single-CTA status initialization — 2026-10-08
+
+Two concrete launch-path changes fold resets into existing plan kernels.
+Small expert routing uses a sole CTA: thread 0 clears the error flag before
+the existing barrier, and the ordered scan overwrites both other counts before
+downstream kernels execute. Wide routing retains its separate ordered reset.
+Single-row storage attention likewise has a sole plan CTA and writes the full
+status, including zero, before same-stream chunks and merge. Multiple-row
+attention retains its reset and atomic aggregation. Invalid picks, position,
+selection, upstream and numerical fault checks remain; arithmetic, precision,
+State/KV layout, ABI, C17 reactive ownership and worker counts are unchanged.
+
+For this model's one-row decode, source accounting removes 48 routing and
+12 attention `cudaMemsetAsync` submissions per step. No new trace was collected
+to claim a measured launch count. The device-hidden incremental build completes
+in 12.9 seconds, recompiling only the two CUDA translation units and relinking.
+Production binary SHA256 is
+`ea1107bab79130b9cc45f2b1ac5c1f9fbb4b608019bdb506369a0d7a9ad2a083`.
+
+One complete uninstrumented r17 request reuses the original r3 result. Physical
+8192 input / 2048 output, logical 262144, chunk 2048, int8 KV, C1, AR/depth 0,
+fresh prefix and sampling remain fixed. All 2048 output IDs match exactly.
+
+| Observation | Prefill tok/s | Decode tok/s |
+| --- | ---: | ---: |
+| Retained original r3 | 2208.44 | 33.03 |
+| Previous native r15 | 2289.60 | 29.20 |
+| Native initialization correction r17 | 2306.30 | 29.45 |
+
+Native r17 prefill takes 3.5520 s, decode 69.4993 s, and first output 4.0184 s.
+Decode is 0.86% above native r15 and 10.82% below the retained original in these
+single observations; neither a sustained gain nor full performance parity is
+established. No original rerun, microbenchmark, new full-logit trace or fault
+injection occurs. The prior complete first-three-logit evidence retains its
+`7a3e599a` scope. This whole-request result does not extend physical-context,
+optional-branch or failure qualification.
+
+All exits are zero. Independent collection verifies no live owned identities,
+no GPU clients and the original `.158` lease free; model statistics and the
+stopped reference configuration remain unchanged. Remaining work is decode
+parity and the [current acceptance checklist](ALGORITHM-PARITY.md#current-acceptance-checklist),
+including longer physically occupied prompts and broader branch coverage.
+[Source identities, exact output and timings](benchmarks/2026-10-08/native-original-8k/status-initialization.json)
+are retained with raw local evidence under
+`evidence/native-original-530a5a66-r1/r17/`.
+
 ## Focused decode corrections preserve exact outputs — 2026-10-08
 
 The measured decode gap now has two targeted numerical implementation changes.

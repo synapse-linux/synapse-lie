@@ -964,7 +964,10 @@ __global__ void plan_storage(lie_cuda_attention_args a) {
     if (__syncthreads_or((flag&LIE_ATTENTION_SELECTION)!=0)) flag|=LIE_ATTENTION_SELECTION;
     if (!t) {
         ((unsigned*)a.plan_status.data)[r]=flag;((unsigned*)a.chunk_status.data)[r]=0;
-        if (flag) atomicOr((unsigned*)a.status.data,flag);
+        // A single row has one producer CTA and can replace the prior status.
+        // Chunks/merge consume it only after this kernel on the same stream.
+        if (a.rows==1) *(unsigned*)a.status.data=flag;
+        else if (flag) atomicOr((unsigned*)a.status.data,flag);
     }
 }
 template<bool quantized,unsigned NCH,bool QSA> __global__ __launch_bounds__(128) void chunks_storage(lie_cuda_attention_args a) {
@@ -1027,7 +1030,8 @@ extern "C" lie_status lie_cuda_attention_enqueue(const lie_cuda_attention_args *
 }
 extern "C" lie_status lie_cuda_attention_storage_enqueue(const lie_cuda_attention_args *a,uint32_t capacity,lie_error *e) {
     lie_cuda_attention_sizes sizes;lie_status st=lie_cuda_attention_storage_validate(a,capacity,&sizes,e);if(st!=LIE_OK)return st;
-    cudaStream_t stream=(cudaStream_t)a->stream;cudaError_t r=cudaMemsetAsync(a->status.data,0,4,stream);
+    cudaStream_t stream=(cudaStream_t)a->stream;
+    cudaError_t r=a->rows==1?cudaSuccess:cudaMemsetAsync(a->status.data,0,4,stream);
     if(r==cudaSuccess) { plan_storage<<<a->rows,128,0,stream>>>(*a);r=cudaGetLastError(); }
     unsigned nch=((a->capacity<2051?a->capacity:2051)+511)/512;
     unsigned keys=a->context;if(a->capacity>2048 && keys>2051)keys=2051;

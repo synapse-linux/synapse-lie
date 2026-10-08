@@ -14,7 +14,13 @@ also matches all 2048 generated IDs. In this one retained case, native/original
 prefill was 2392/2208 tok/s and decode 28.6/33.0 tok/s. The latest focused KV8/HC
 implementation changes retain all three full logit vectors and all 2048 IDs;
 their uninstrumented observation is 2290/2208 prefill and 29.2/33.0 decode tok/s.
-These are single observations. [Correction evidence](docs/benchmarks/2026-10-08/native-original-8k/decode-corrections.json).
+[Correction evidence](docs/benchmarks/2026-10-08/native-original-8k/decode-corrections.json).
+The subsequent expert/attention single-CTA initialization correction removes
+60 separate status-reset submissions per decode step by source accounting.
+Its complete request retains all 2048 IDs, with 2306/2208 prefill and 29.45/33.03
+decode tok/s: a 10.8% decode gap remains. These are single observations, not a
+sustained speedup. [Initialization evidence](docs/benchmarks/2026-10-08/native-original-8k/status-initialization.json)
+and [current acceptance checklist](docs/ALGORITHM-PARITY.md#current-acceptance-checklist).
 Decode performance and
 extended-context acceptance remain open. See [progress](docs/PROGRESS.md) and the
 [numerical receipt](docs/benchmarks/2026-10-08/native-original-8k/forward-diagnosis.json).

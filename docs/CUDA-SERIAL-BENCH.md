@@ -1,6 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original serial benchmark integration
 
+## Current integration and acceptance — 2026-10-08
+
+The complete native AR engine and benchmark build and run the installed model
+on `.158`. Shared C17 loading, State/KV ownership, prefill, sampling, lazy AR twin,
+decode and reactive completion are integrated. The benchmark drives that shared
+engine with prepared IDs; Python is not invoked for the native request.
+
+The retained comparison uses 8192 physical input tokens and 2048 generated
+tokens, C1, chunk 2048, int8 KV, fresh prefix and MTP depth 0. All 2048 output IDs
+match the original. At checkpoint `7a3e599a`, all 248320 BF16 logits also match
+at each of the first three output positions. This does not establish equality
+for every context, configuration or optional branch.
+
+Decode performance, longer physical contexts, repeated measurements and broader
+failure/optional-path coverage remain open. A logical `--context 262144` window
+is not a physically occupied 256k prompt. The 1M CLI ceiling likewise does not
+qualify model capacity, numerical behavior or performance at 1M.
+[Current evidence and measurements](PROGRESS.md) and the
+[current acceptance checklist](ALGORITHM-PARITY.md#current-acceptance-checklist)
+supersede the build deferrals and source-stage remaining-work notes below.
+MTP and vision integration remain separately owned work.
+
+## Earlier implementation checkpoints
+
 The SDK serial client source now selects native GPU cold loading and deferred
 checked PLE mapping. Its C17 coordinator owns complete Reader/ReadAhead,
 two-layer event policy, GPU calibration/preparation and shard/cache retirement.

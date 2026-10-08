@@ -5,11 +5,35 @@ Current integration evidence, 2026-10-08: the complete native benchmark builds
 and executes the actual model. Corrected KV8 attention now matches every BF16
 logit at the first three output positions of the retained 8k prompt. Full
 2048-token output equality also passes on the uninstrumented engine. Extended
-performance acceptance remains open, including a 13.5% decode gap in the single
-retained comparison. The source-closure
+performance acceptance remains open, including a 10.8% decode gap in the latest
+single observation (29.45 native versus 33.03 original tok/s). The source-closure
 checklists below retain their earlier chronology; current build/run evidence
 supersedes compilation deferrals without inheriting unrun qualification gates.
-[Current progress](PROGRESS.md#kv8-attention-corrections-restore-the-observed-logits--2026-10-08).
+[Current progress](PROGRESS.md#single-cta-status-initialization--2026-10-08).
+
+## Current acceptance checklist
+
+This list separates the integrated AR path from acceptance still required.
+Earlier source-stage lists below retain their historical scope.
+
+- [x] Complete native GPU loading and shared C17 serial engine/client integrate,
+  build and execute the installed original model, without Python during requests.
+- [x] Shared C17 reactive ownership remains in inference as well as client driving.
+- [x] The 8192-input/2048-output AR request matches all original generated IDs.
+  Checkpoint `7a3e599a` also matches all BF16 logits at its first three output
+  positions; later changes retain their own explicitly scoped checks.
+- [ ] Close the measured decode gap against the retained original and establish
+  repeatable performance; a faster observed prefill alone does not complete this.
+- [ ] Extend actual physical prompt coverage through 64k, 128k and 256k before
+  assessing 1M. Logical State capacity or a CLI limit is not an executed prompt.
+- [ ] Qualify remaining serial/collective branches, prefix reuse, pressure,
+  cancellation/fault behavior and optional grammar/probability artifact paths.
+  The current AR benchmark build has XGrammar disabled.
+
+MTP and vision belong to the other forks. Native chat formatting/tokenization
+and HTTP integration are separate client work, outside this prepared-ID engine
+comparison. Source conversion is not a substitute for numerical or performance
+acceptance across the remaining cases.
 
 Inference conversion and native text serving are separate obligations. The
 original/native inference comparison starts from identical prepared physical

@@ -222,6 +222,9 @@ __global__ void __launch_bounds__(PLAN_THREADS)
   __shared__ int cnt[EMAX];
   __shared__ int off[EMAX];
   const int tid = threadIdx.x;
+  // This sole CTA owns the flag; the existing barrier precedes every error write.
+  // place_items overwrites both other counts before downstream kernels run.
+  if (tid == 0) counts[2] = 0;
   for (int e = tid; e < EMAX; e += PLAN_THREADS) cnt[e] = 0;
   __syncthreads();
   for (int p = tid; p < P; p += PLAN_THREADS) {
@@ -332,12 +335,13 @@ extern "C" cudaError_t lie_expert_route(const lie_cuda_expert_plan *args,const l
   auto picks=static_cast<const int*>(a.picks.data);
   auto members=static_cast<int*>(a.members.data);auto items=static_cast<int*>(a.items.data);
   auto counts=static_cast<int*>(a.counts.data);auto rank=static_cast<int*>(a.rank.data);auto hist=static_cast<int*>(a.hist.data);
-  cudaError_t r=cudaMemsetAsync(counts,0,12,stream);
-  if (r!=cudaSuccess) return r;
   if (s.pairs<=PSMALL) {
     plan_kernel<<<1,PLAN_THREADS,0,stream>>>(picks,s.pairs,a.experts,s.tile,members,items,counts);
     return cudaGetLastError();
   }
+  // Wide plans have multiple producer CTAs and still need an ordered reset.
+  cudaError_t r=cudaMemsetAsync(counts,0,12,stream);
+  if (r!=cudaSuccess) return r;
   const uint32_t blocks=(s.pairs+PLAN_THREADS-1)/PLAN_THREADS;
   plan_rank<<<blocks,PLAN_THREADS,0,stream>>>(picks,s.pairs,a.experts,rank,hist,counts);
   r=cudaGetLastError();if (r!=cudaSuccess) return r;
