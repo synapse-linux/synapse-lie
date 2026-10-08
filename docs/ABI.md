@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Paired HC raw-input kernels select through the existing guarded/unguarded C17
+entries. Shared F32 transport, ring policy and operand loans are private CUDA
+interfaces; public layouts/signatures stay. Old binaries do not qualify current
+source. [Scope](CUDA-HC-DECODE-PAIRED-SOURCE.md).
+
 The subsequent selected HC operand/parameter/grid increment changes only
 private CUDA bodies and declared stage arenas. The extended `d921ce85` source
 ABI and borrowed-span/stream/guard contracts stay. Builds remain postponed.

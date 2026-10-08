@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+Selected HC paired raw-input kernels derive from frozen TensorFold HC source
+under MIT AND Apache-2.0 with retained LICENSE/NOTICE. New private ring policy
+and shared F32/bitwise transport are MIT. The independently retained official
+Triton source supplies direct-load distance/buffer policy; no compiler source
+is linked or installed. [Scope](../docs/CUDA-HC-DECODE-PAIRED-SOURCE.md),
+[source identities](tensorfold-hc-decode-paired-source-audit.json).
+
 Selected HC complete dot producers, N-first warp/register mapping, direct
 post-dot parameters/XS and launch axes retain the frozen TensorFold numerical
 license/notice boundary. The retained official Triton reference supplies layout

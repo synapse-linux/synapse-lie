@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+Selected HC raw slots retire all readers into registers before future refill;
+each stream/kernel drains before scratch reuse. This changes no persistent
+State/KV, prefix commit, capture owner, reactive credit, worker or borrowed
+global-span lifetime. [Scope](CUDA-HC-DECODE-PAIRED-SOURCE.md).
+
 Selected HC direct parameter/XS reads and complete dot producers change
 private launch dataflow only. Persistent State/KV, prefix publication,
 reactive credits and borrowed-span retirement stay.

@@ -285,9 +285,14 @@ the actual-client checklist above; they do not replace its acceptance gates.
   warp/register repetitions from the retained MMAv2 compiler reference, direct
   post-dot unpadded parameters and up/mix XS, and original launch coordinates.
   Native parameter/XS stage scratch is omitted; compiled acceptance stays open.
+- [x] Selected HC direct-load ring now retains two original outer GPI2 pairs:
+  four raw groups, consumption-time down H/SCALE normalization, explicit whole
+  B/A register loans before slot reuse, g+4 prefetch and decreasing tail waits.
+  Guarded/unguarded actual tiled launch wrappers select the paired executor.
 - [ ] Complete original/native HC decode asynchronous staging and implicit
-  register-layout correspondence: native ring advances per group while original
-  loop advances GPI2; actual scheduled def/use distance, buffers and waits remain.
+  register-layout acceptance against the actual installed specialization:
+  eligible loads/first-use distances, optimized commits/waits, copy widths,
+  shared conversions and generated resources are not proven by source policy.
 - [ ] Finish operation/launch correspondence throughout the selected original
   inference path and resolve remaining native mapping differences. Current
   source checks do not certify every operation, shape or generated instruction.
@@ -338,6 +343,7 @@ integration belongs to the separate forks and does not close these text gates.
 [Complete HC decode producers and remaining mappings](CUDA-HC-DECODE-PRODUCERS-SOURCE.md).
 [Selected original tiled HC decode and internal-only intermediates](CUDA-HC-DECODE-TILED-SOURCE.md).
 [Complete HC operands and remaining outer-loop staging](CUDA-HC-DECODE-STAGING-SOURCE.md).
+[Paired raw HC input prefetch and remaining installed acceptance](CUDA-HC-DECODE-PAIRED-SOURCE.md).
 [Current selected MoE source](CUDA-MOE.md).
 [Current router source mapping and remaining generated-code gates](CUDA-ROUTER-PIPELINE.md).
 [Current PLE and attention source constants and remaining gates](CUDA-PLE-ATTN-SOURCE.md).

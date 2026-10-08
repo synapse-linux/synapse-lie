@@ -1,7 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
-Selected HC now declares6400/down and4608/up bytes of private shared scratch,
+Paired selected HC declares9856/down and6144/up bytes as sums of private
+shared arrays. Raw input prefetch, current normalization and register loans
+are source changes, not compiled footprint/occupancy or measured reactive/
+PP/TG gains. No new metric or HOST thread is added.
+[Current scope](CUDA-HC-DECODE-PAIRED-SOURCE.md).
+
+At `6a21b77d`, selected HC declared6400/down and4608/up bytes of private shared scratch,
 following direct post-dot parameter/XS reads. Those declarations establish no
 compiled footprint, timing, thread/reactive or throughput improvement; no new
 metric is added. [Scope](CUDA-HC-DECODE-STAGING-SOURCE.md).

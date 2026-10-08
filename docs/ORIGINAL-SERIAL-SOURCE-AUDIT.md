@@ -67,6 +67,15 @@ bodies inspected. They do not certify every numerical operation or branch.
 
 ## Remaining completion work and qualification
 
+The subsequent [paired raw HC executor](CUDA-HC-DECODE-PAIRED-SOURCE.md)
+selects through actual guarded/unguarded wrappers. Its direct-load policy has
+two outer GPI2 pairs, raw down H/SCALE/words and up ACT/words, current-group
+normalization and explicit register retirement before g+4 refill. Tail waits
+decrease to full drain. Public four-byte SCALE alignment keeps a bitwise async
+fallback. Native optimized commit grouping and actual installed specialization
+remain unaccepted; this source does not close whole-engine algorithmic or
+performance gates.
+
 The subsequent [HC operand/parameter/grid increment](CUDA-HC-DECODE-STAGING-SOURCE.md)
 produces complete raw/B/A tiles before ordered MMAs, applies the retained
 compiler reference's N-first down repetition to every associated producer/

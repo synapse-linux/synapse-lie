@@ -5,11 +5,14 @@
 // Copyright (c) 2026 TensorFold contributors; retain TensorFold-LICENSE and
 // third_party/tensorfold-v061-path/{LICENSE,NOTICE}. Current source is unrun.
 // C17 spans, preserved intermediate buffers and launch wrappers: Synapse.
+// Original tiled dispatch now selects hc_tiled.cuh. Bodies below instantiate
+// the separate fragment path; their static guard rejects a tiled instantiation.
 #include "cuda_hc_internal.h"
 #include "hc_reduce.cuh"
 #include "bf16_vector.cuh"
 #include "qmm_frag.cuh"
 #include "qmm_tiled_operand.cuh"
+#include "hc_tiled.cuh"
 #include <cstdio>
 namespace {
 using B=__nv_bfloat16;
@@ -28,6 +31,7 @@ template<typename T> __device__ T *buffer(const lie_cuda_hc_args &a,unsigned i) 
 template<bool GUARDED,bool TILED=false,unsigned STREAMS=0,unsigned DIMS=0,unsigned LOW=0,unsigned PARTS=0,int INJECT=-1>
 __global__ void __launch_bounds__(THREADS)
 fused_down(lie_cuda_hc_args a,unsigned parts,float reciprocal_dims,const unsigned *guard) {
+    static_assert(!TILED,"Original tiled HC decode uses the paired-input executor");
     if constexpr (GUARDED) { if (*guard) return; }
     using T=Stage<64,!TILED>;
     __shared__ __align__(128) unsigned char stages[STAGES*T::BYTES];
@@ -157,6 +161,7 @@ fused_down(lie_cuda_hc_args a,unsigned parts,float reciprocal_dims,const unsigne
 template<bool GUARDED,bool TILED=false,unsigned STREAMS=0,unsigned DIMS=0,unsigned LOW=0>
 __global__ void __launch_bounds__(THREADS)
 fused_upmix(lie_cuda_hc_args a,const unsigned *guard) {
+    static_assert(!TILED,"Original tiled HC decode uses the paired-input executor");
     if constexpr (GUARDED) { if (*guard) return; }
     using T=Stage<32,!TILED,!TILED>;
     __shared__ __align__(128) unsigned char stages[STAGES*T::BYTES];
@@ -299,8 +304,8 @@ lie_status down_launch(const lie_cuda_hc_args &a,unsigned parts,const unsigned *
     const bool tiled=a.weight_layout==LIE_HC_WEIGHT_TILED;
     dim3 grid(tiled?1:tiles,tiled?tiles:1,parts);cudaStream_t stream=(cudaStream_t)a.stream;
     if(a.weight_layout==LIE_HC_WEIGHT_TILED) {
-        if(a.has_inject)fused_down<GUARDED,true,4,2560,320,32,1><<<grid,THREADS,0,stream>>>(a,parts,1.f/2560.f,guard);
-        else fused_down<GUARDED,true,4,2560,320,32,0><<<grid,THREADS,0,stream>>>(a,parts,1.f/2560.f,guard);
+        if(a.has_inject)lie_hc_tiled::down<GUARDED,true><<<grid,THREADS,0,stream>>>(a,guard);
+        else lie_hc_tiled::down<GUARDED,false><<<grid,THREADS,0,stream>>>(a,guard);
     }else if(a.dims==2560 && a.streams==4 && a.low==320 && parts==32) {
         if(a.has_inject)fused_down<GUARDED,false,4,2560,320,32,1><<<grid,THREADS,0,stream>>>(a,parts,1.f/2560.f,guard);
         else fused_down<GUARDED,false,4,2560,320,32,0><<<grid,THREADS,0,stream>>>(a,parts,1.f/2560.f,guard);
@@ -311,7 +316,7 @@ template<bool GUARDED>
 lie_status up_launch(const lie_cuda_hc_args &a,const unsigned *guard,lie_error *e) {
     cudaStream_t stream=(cudaStream_t)a.stream;
     if(a.weight_layout==LIE_HC_WEIGHT_TILED)
-        fused_upmix<GUARDED,true,4,2560,320><<<dim3(1,a.dims/32),THREADS,0,stream>>>(a,guard);
+        lie_hc_tiled::upmix<GUARDED><<<dim3(1,a.dims/32),THREADS,0,stream>>>(a,guard);
     else if(a.dims==2560 && a.streams==4 && a.low==320)
         fused_upmix<GUARDED,false,4,2560,320><<<a.dims/32,THREADS,0,stream>>>(a,guard);
     else fused_upmix<GUARDED><<<a.dims/32,THREADS,0,stream>>>(a,guard);

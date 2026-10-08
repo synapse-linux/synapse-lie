@@ -1,0 +1,21 @@
+{
+  "C17_reactive_State_ownership_changed": false,
+  "algorithmic_parity_accepted": false,
+  "base_commit": "6a21b77ddbe6b824700f3c40ba6d005374b589d5",
+  "branch": "feature/dgx-spark",
+  "builds_tests_preparation_sdk_gpu_model_remote_execution": false,
+  "contract": "docs/CUDA-HC-DECODE-PAIRED-SOURCE.md",
+  "files": 16,
+  "kind": "source_only_checkpoint",
+  "local_evidence": "evidence/native-hc-decode-paired-source-r1",
+  "old_binary_qualification_applies": false,
+  "owned_hosts_tb_handles_leases_waiters_reservations_future_grants": "NONE",
+  "performance_accepted": false,
+  "recorded_at": "2026-10-08T14:42:44.731314+00:00",
+  "schema": 1,
+  "source_ABI_layout_changed": false,
+  "source_audit": "third_party/tensorfold-hc-decode-paired-source-audit.json",
+  "source_manifest_sha256": "a79487eabe8471bf70f807c72f2f377c7a71396d5d29048968d483586b87513c",
+  "tests_deferred_by_owner": true,
+  "whole_changed_text_snapshot_bytes": 1153079
+}

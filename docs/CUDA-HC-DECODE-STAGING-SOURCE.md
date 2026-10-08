@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # HC decode operands, parameters and launch axes
 
+The subsequent [paired raw-input increment](CUDA-HC-DECODE-PAIRED-SOURCE.md)
+replaces the selected three-group ring with two outer GPI2 pairs. Raw down
+H/SCALE/words and up ACT/words are prefetched; normalization happens on actual
+group consumption, with retained operand registers before slot reuse. Installed
+scheduled-IR and generated-code acceptance remain open.
+
 Following `d921ce85`, this increment continues the selected original affine4
 text decode at TensorFold v0.6.1 pin
 `17c73e189f5e6a5304cda7ea37f086f9c49b4788`. D2560/S4/LOW320,

@@ -1,0 +1,159 @@
+{
+  "C17_reactive_State_ownership_changed": false,
+  "actual_binding": "Existing guarded/unguarded C17 HC norm/down and up/mix wrappers select lie_hc_tiled kernels; fragment tiled instantiation rejected statically. No HTTP-specific route.",
+  "base_commit": "6a21b77ddbe6b824700f3c40ba6d005374b589d5",
+  "compiled": false,
+  "compiler_code_linked_into_engine": false,
+  "compiler_reference_commit": "f797708c0626e5f9840ca5b0a98790e2c7cb09ad",
+  "compiler_references": [
+    {
+      "bytes": 14285,
+      "path": "third_party/triton-f797708c-pipeline/lib/Dialect/TritonGPU/Transforms/Pipeliner/AssignLatencies.cpp",
+      "sha256": "217b2a11dbfab1fb0db7490f3a4a9f3055cfcf39293654407687263f06f165e6"
+    },
+    {
+      "bytes": 43607,
+      "path": "third_party/triton-f797708c-pipeline/lib/Dialect/TritonGPU/Transforms/Pipeliner/LowerLoops.cpp",
+      "sha256": "c1b246c2352fe971766b2ed1c7f9a22e3b86343db1f058fa89a354cbec35c9ac"
+    },
+    {
+      "bytes": 35862,
+      "path": "third_party/triton-f797708c-pipeline/lib/Dialect/TritonGPU/Transforms/Pipeliner/PipeliningUtility.cpp",
+      "sha256": "c3dbd3c43930544d7174a02564eb9e0e11305fed4084022d17a8356a3b88c82c"
+    },
+    {
+      "bytes": 65057,
+      "path": "third_party/triton-f797708c-pipeline/lib/Dialect/TritonGPU/Transforms/Utility.cpp",
+      "sha256": "f1f91035a0889613bdbf9dadf50f1781e2024b5090467939a194dedfe1bba22d"
+    }
+  ],
+  "configuration_build_preparation_sanitizer_sdk_gpu_model_remote_execution": false,
+  "declared_shared_array_sum_not_compiled": {
+    "down_XS_bytes": 64,
+    "down_inverse_bytes": 64,
+    "down_normalized_bytes": 1024,
+    "down_raw_group_bytes": 2176,
+    "down_raw_groups": 4,
+    "down_total_bytes": 9856,
+    "up_raw_group_bytes": 1536,
+    "up_raw_groups": 4,
+    "up_total_bytes": 6144
+  },
+  "deferred": [
+    "Actual installed eligible loads/first-use distances and optimized scheduling",
+    "Generated copy widths/shared swizzles/register conversions/commits/waits/instruction/math/FTZ/resources/spills/hazards",
+    "Whole selected engine source/launch review and State/logit/token parity",
+    "Grouped HOST/sanitizer/SDK/model/fault and matched repeated cold/warm long-context PP/TG"
+  ],
+  "direct_load_case": {
+    "GPI": 2,
+    "initial_global_groups": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "native_commits": "one coalesced eligible-copy group; final original optimized commits not certified",
+    "outer_distance": 2,
+    "raw_group_slots": 4,
+    "refill": "g+4 after complete register reader retirement, only when g+4<10",
+    "requested_stages": 3,
+    "slot": "((group/2)%2)*2+group%2",
+    "wait_allowance": "3 while full window, then2/1/0 for actual tail groups7/8/9"
+  },
+  "historical_qualified_receipts_modified": false,
+  "installed_scheduling_accepted": false,
+  "kind": "manual_source_correspondence_not_qualification",
+  "licenses": [
+    "third_party/TensorFold-LICENSE",
+    "third_party/tensorfold-v061-path/LICENSE",
+    "third_party/triton-f797708c-pipeline/LICENSE"
+  ],
+  "new_private_transport_spdx": "MIT",
+  "notice": "third_party/tensorfold-v061-path/NOTICE",
+  "numerical_order": [
+    "Down current-group complete H/SCALE -> F32 RN multiplications -> BF16 normalization/NORMED/internal XS",
+    "Complete raw/B/A register loans precede ordered k16 MMAs",
+    "Original per-output group and partial order",
+    "Original post-dot affine FMAs",
+    "Original BF16 UP/sigmoid/product and ascending stream sum/division/BF16 mixed/group sums"
+  ],
+  "numerical_spdx": "MIT AND Apache-2.0",
+  "original_source": [
+    {
+      "bytes": 18236,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/qmm.py",
+      "sha256": "772123811351485844054504ecd27c3398cef8d043420c000b16b26d3a986e11"
+    }
+  ],
+  "owned_hosts_tb_handles_leases_waiters_reservations_future_grants": "NONE",
+  "performance_accepted": false,
+  "preserved": [
+    "D2560/S4/LOW320/rows1..16/N320or324/SK32/GPI2",
+    "Original grids and128 threads/four warps per CTA",
+    "Empty original internal-only global NORM_SUMS/UP loans",
+    "Four-byte SCALE alignment through bitwise cp4 fallback",
+    "C17 State/KV/resources/credits/workers and borrowed stream/span/guard completion/drain",
+    "Separate fragment representation/arena/grid contract"
+  ],
+  "raw_operands": {
+    "down": [
+      "masked BF16 H",
+      "F32 SCALE with original 4-byte public alignment retained",
+      "raw tiled uint32 words"
+    ],
+    "post_dot": [
+      "unpadded BF16 scales/biases",
+      "up/mix masked XS"
+    ],
+    "up": [
+      "raw tiled uint32 words",
+      "masked BF16 ACT"
+    ]
+  },
+  "schema": 1,
+  "source_ABI_changed": false,
+  "source_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "targets": [
+    {
+      "bytes": 11842,
+      "path": "kernels/cuda/hc_tiled.cuh",
+      "sha256": "0769c342bc37b23c2c12e6ea37189bcd54f5e2ccf8957411dc4134a9849840ab"
+    },
+    {
+      "bytes": 2316,
+      "path": "kernels/cuda/qmm_tiled_pipeline.cuh",
+      "sha256": "a4f40a93654ae678c61daee560d4eb14e98c6a75fbf0fd8a071854f91e1c473e"
+    },
+    {
+      "bytes": 3623,
+      "path": "kernels/cuda/qmm_tiled_operand.cuh",
+      "sha256": "4c8448757956018e3970de4254cbc629a6e3f9e8a8c568b002e898248cdbd569"
+    },
+    {
+      "bytes": 5828,
+      "path": "kernels/cuda/bf16_vector.cuh",
+      "sha256": "f28c4044598733f11f998ee00027901882d1581852794e2c6e857e911b7517e8"
+    },
+    {
+      "bytes": 17728,
+      "path": "kernels/cuda/hc_fused.cu",
+      "sha256": "3753c5345c552a71d4964cb93378104909c0b5d120648827eb0c6d7f55307ea6"
+    }
+  ],
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "unchanged_C17_contract": [
+    {
+      "bytes": 8412,
+      "path": "src/cuda_hc_contract.c",
+      "sha256": "629fdb4615a1f82c4edaccc7d1a3b16656420bac0dbd6888ca125ac71a7e8383"
+    },
+    {
+      "bytes": 5118,
+      "path": "include/lie/cuda_hc.h",
+      "sha256": "cf2eb1bc59d490686b9dbcbde95ce9f627eb26cf8830971e3beff1bd9600b1a2"
+    }
+  ],
+  "whole_engine_algorithmic_parity_accepted": false
+}

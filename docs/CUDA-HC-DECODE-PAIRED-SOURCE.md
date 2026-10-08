@@ -1,0 +1,97 @@
+<!-- SPDX-License-Identifier: MIT -->
+# HC paired raw-input prefetch
+
+Following `6a21b77d`, selected original affine4 text decode now uses the
+paired raw-input HC executor in `kernels/cuda/hc_tiled.cuh`. Actual existing
+guarded and unguarded C17 norm/down and up/mix launch wrappers select it for
+tiled weights. There is no new client or HTTP-specific inference route.
+Source is uncompiled/unrun; all builds, preparation and tests remain postponed.
+
+## Original source and direct-load policy
+
+TensorFold v0.6.1 pin `17c73e189f5e6a5304cda7ea37f086f9c49b4788`,
+`qwen4_exp/cuda/qmm.py::_qmm_hcdown/_qmm_upmix`, has five outer iterations,
+each with two statically unrolled group32 operations. Both request stage3.
+The retained official Triton reference at
+`f797708c0626e5f9840ca5b0a98790e2c7cb09ad` assigns direct eligible dot loads
+`num_stages-1` latency. Ordinary MMAv2 `LowerLoops.cpp` allocates cyclic
+storage from actual def/use stage distance; its extra WGMMA buffer does not
+apply. With direct distance2 and GPI2, each unrolled producer has two buffers:
+two outer iterations contain four distinct groups.
+
+Private reusable MIT `qmm_tiled_pipeline::DirectDotRing<3,2>` spells this
+reference policy. Slot is `((group/2)%2)*2+group%2`. The prologue loads groups
+0..3. After readers take current group g into registers, its slot is refilled
+with g+4 when g+4<10. The original arithmetic loop still visits increasing
+groups0..9 as five ordered pairs. Slots retire with CTA barriers before reuse.
+
+This is a source translation of the reference direct-load case. Actual
+installed scheduled IR can exclude a load, choose a different first-use
+distance or apply additional transforms. The installed NVIDIA wheel and its
+generated specialization remain authoritative for those acceptance decisions.
+
+## Raw down operands and consumption
+
+The preceding native ring synchronously read H/SCALE and normalized future
+groups before their consumption. The new selected down copies raw masked
+BF16 H, raw F32 SCALE and raw tiled words into its four group slots. Masked H
+uses an admitted base pointer with zero filling; no padded-row pointer outside
+the physical loan is formed. H and word offsets meet their original alignment.
+The C17 SCALE contract admits four-byte alignment: aligned original resident
+arrays use cp16, while other admitted loans use four bitwise cp4 operations.
+No floating conversion or new input rejection is introduced for that fallback.
+
+On current-group consumption, complete H/SCALE register producers precede the
+original two rounded F32 multiplications and final BF16 cast. The same retained
+BF16 tensor supplies the masked pid_n0 NORMED store, swizzled MMA scratch and
+group32 sum. Complete raw/B/A operand registers and two row sums are retained
+before the raw slot retires and future copies start. Ordered MMAs and post-dot
+unpadded scale/bias FMAs then consume only those register loans.
+
+The down raw slot is1024 H +128 SCALE +1024 word bytes. Four slots plus1024
+normalized BF16,64 group-sum and64 inverse bytes declare9856 bytes in total.
+This is a source declaration sum, not a compiled allocation or occupancy.
+N320/324 masks, N-first down repetition, SK32 partial writers and internal-only
+XS/no global NORM_SUMS remain as in the preceding source increment.
+
+## Up/mix and tail completion
+
+Each ordered stream starts its own four-slot raw word/ACT prefetch. Complete
+B/A registers retire a slot before future g+4 copies can overwrite it. Dot,
+direct post-dot parameters/XS, BF16 UP rounding, sigmoid/product and ascending
+stream accumulation retain the original per-output order. UP stays internal.
+Four1024 ACT +512 word slots declare6144 bytes. After full stream retirement,
+the first raw slot is reused for the unchanged rounded BF16 mix/group conversion.
+
+Only actual global groups are committed. Wait allowance is three while a full
+four-group window exists, then two/one/zero for groups7/8/9. Each wait precedes
+CTA publication; every input reader retires before slot reuse. A final wait0/
+CTA barrier drains each stream and the down kernel. Tail correctness does not
+depend on submitting empty future global groups. Threads with no assigned
+copies still join the common commit/wait/barrier sequence.
+
+The native source coalesces one current group's eligible copies into a commit.
+The reference lowering initially creates per-load commits and later optimizes
+expanded waits/groups. Identity of final commits, barriers, async copy widths,
+swizzles, shared/register conversions and generated instruction order is not
+accepted from this source policy alone.
+
+## Ownership and remaining acceptance
+
+D2560/S4/LOW320, rows1..16, GPI2, original grids,128 threads/four warps per
+CTA, borrowed streams/guards and public C17 ABI are unchanged. Fragment
+dispatch remains separately instantiated with its existing contract; a static
+guard rejects using that old body for tiled dispatch. No allocation, SDK event,
+HOST wait, worker, reactive credit or persisted State/KV owner is added.
+
+Current installed compiler specialization, math/reduction/FTZ behavior,
+registers/spills/hazards/footprint, whole State/logit/token parity and matched
+repeated cold/warm long-context PP/TG still need the deferred grouped campaign.
+Complete selected-path source/launch review remains open elsewhere in the
+engine. This conversion establishes no measured speedup or complete parity.
+Jinja/frontend and the separate MTP/vision forks do not close those gates.
+
+[Source identities](../third_party/tensorfold-hc-decode-paired-source-audit.json).
+[Compiler reference](../third_party/triton-f797708c-pipeline/README.md).
+[Preceding HC operands/parameters](CUDA-HC-DECODE-STAGING-SOURCE.md).
+[Inference checklist](ALGORITHM-PARITY.md#remaining-inference-source-work-before-the-grouped-test-campaign).

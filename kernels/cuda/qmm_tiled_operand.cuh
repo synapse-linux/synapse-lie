@@ -30,30 +30,45 @@ __device__ __forceinline__ void pairs(uint4 words,unsigned lane,unsigned k16,uns
 // then covers column +32. NT is two n8 tiles for down and one for up/mix.
 // This follows the retained MMAv2 N-first layout reference; actual installed
 // original compiler-layout acceptance remains separate from this mapping.
+template<int NT> struct GroupOperands {
+    unsigned br[NT][2][2],ar[2][4];
+};
 template<int NT>
-__device__ __forceinline__ void dot_group(const unsigned char *x,const unsigned *w,
-    unsigned warp,unsigned lane,float (&dot)[NT][4]) {
+__device__ __forceinline__ void prepare_group(const unsigned char *x,const unsigned *w,
+    unsigned warp,unsigned lane,GroupOperands<NT> &operands) {
     static_assert(NT==1 || NT==2,"Tiled HC dot requires one or two N repetitions");
-    uint4 words[NT];unsigned br[NT][2][2],ar[2][4];
+    uint4 words[NT];
     #pragma unroll
     for(int j=0;j<NT;++j)words[j]=column4(w+(warp*8+j*32+(lane>>2))*4);
     #pragma unroll
     for(int k16=0;k16<2;++k16) {
         #pragma unroll
-        for(int j=0;j<NT;++j)pairs(words[j],lane,k16,br[j][k16][0],br[j][k16][1]);
+        for(int j=0;j<NT;++j)pairs(words[j],lane,k16,operands.br[j][k16][0],operands.br[j][k16][1]);
     }
     #pragma unroll
     for(int k16=0;k16<2;++k16) {
         const int row=(lane&7)+((lane>>3)&1)*8,ch=k16*2+(lane>>4);
-        qmm_frag::ldmatrix4(ar[k16],x+row*64+qmm_frag::swz<4>(row,ch)*16);
+        qmm_frag::ldmatrix4(operands.ar[k16],x+row*64+qmm_frag::swz<4>(row,ch)*16);
     }
+}
+// All shared input readers retire before the caller reuses their ring slot.
+// These consumers use only the complete register loan prepared above.
+template<int NT>
+__device__ __forceinline__ void dot_group(const GroupOperands<NT> &operands,float (&dot)[NT][4]) {
     #pragma unroll
     for(int k16=0;k16<2;++k16) {
         #pragma unroll
         for(int j=0;j<NT;++j) {
-            if(!k16)qmm_frag::mma0(dot[j],ar[k16],br[j][k16][0],br[j][k16][1]);
-            else qmm_frag::mma(dot[j],ar[k16],br[j][k16][0],br[j][k16][1]);
+            if(!k16)qmm_frag::mma0(dot[j],operands.ar[k16],operands.br[j][k16][0],operands.br[j][k16][1]);
+            else qmm_frag::mma(dot[j],operands.ar[k16],operands.br[j][k16][0],operands.br[j][k16][1]);
         }
     }
+}
+// Compatibility overload for the retained historical, uninstantiated tiled
+// body. Actual selected paired kernels use explicit preparation and consumption.
+template<int NT>
+__device__ __forceinline__ void dot_group(const unsigned char *x,const unsigned *w,
+    unsigned warp,unsigned lane,float (&dot)[NT][4]) {
+    GroupOperands<NT> operands;prepare_group(x,w,warp,lane,operands);dot_group(operands,dot);
 }
 }

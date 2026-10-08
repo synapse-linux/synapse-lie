@@ -60,6 +60,14 @@ __device__ __forceinline__ float4 load_float4(const float *p) {
     }
     return make_float4(p[0],p[1],p[2],p[3]);
 }
+// Complete shared F32 producer; the caller owns sixteen-byte alignment and
+// waits/publishes its asynchronous source extent before this register read.
+__device__ __forceinline__ float4 load_shared_float4(const float *p) {
+    uint4 v;const unsigned at=(unsigned)__cvta_generic_to_shared(p);
+    asm volatile("ld.shared.v4.b32 {%0,%1,%2,%3},[%4];"
+        :"=r"(v.x),"=r"(v.y),"=r"(v.z),"=r"(v.w):"r"(at):"memory");
+    return make_float4(__uint_as_float(v.x),__uint_as_float(v.y),__uint_as_float(v.z),__uint_as_float(v.w));
+}
 __device__ __forceinline__ float component(float4 v,unsigned i) {return i==0?v.x:i==1?v.y:i==2?v.z:v.w;}
 __device__ __forceinline__ unsigned pack_pair(float a,float b) {
     unsigned v;asm("cvt.rn.bf16x2.f32 %0,%2,%1;":"=r"(v):"f"(a),"f"(b));return v;

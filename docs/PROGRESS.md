@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## HC paired raw-input prefetch source — 2026-10-08
+
+Following `6a21b77d`, actual tiled HC guarded/unguarded launch wrappers select
+the paired raw-input executor. The retained direct-load compiler policy gives
+distance2 outer iterations with GPI2: four distinct raw group slots. Down now
+prefetches H/SCALE/words and normalizes on current-group consumption. Up/mix
+prefetches ACT/words per stream. Complete B/A registers retire each slot before
+g+4 refill; actual tail groups decrease wait allowance3/2/1/0 and fully drain.
+
+Original selected dimensions, grids, arithmetic/BF16 order and C17 reactive
+State/resources/credits/workers stay. SCALE's admitted four-byte alignment
+retains a bitwise cp4 fallback. Declared shared-array sums are9856/down and
+6144/up bytes; no compiled footprint or performance gain is claimed. Shared
+MIT transport/ring helpers remain private numerical components. Source is
+uncompiled/unrun; installed scheduling/layout/math/resources and whole-model
+matched performance are still deferred. No build, test, preparation, SDK, GPU,
+model or remote activity ran. [Exact scope](CUDA-HC-DECODE-PAIRED-SOURCE.md).
+
 ## HC decode operand/register and parameter source — 2026-10-08
 
 Following `d921ce85`, selected HC decode now produces complete raw four-word
