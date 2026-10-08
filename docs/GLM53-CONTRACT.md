@@ -112,7 +112,7 @@ The full-state fixture prepares15 unrun cases, including non-finite index data.
 Host geometry/bounds8/8 and native sanitizers pass; original-body GPU selection,
 arithmetic/state/quality and performance are still unqualified.
 The remaining Q8_0 KDA F_B/G_B128→8192 and F32 router4096→288 now use
-four-token weight reuse with the original F32 lane+32 FMA and descending
+four-token weight reuse in PREFILL with the original F32 lane+32 FMA and descending
 warp reduction. C17 validates exact role/type/rank/shape before this dispatch;
 all other unknown direct roles are refused, without a scalar matrix fallback.
 The private numerical wrapper checks type/geometry/extent/owner/alignment/
@@ -120,6 +120,15 @@ aliases and map lifetimes before launch. No weight/activation conversion or
 new allocation is introduced. Two host graph failure injections establish
 drain/poison/no-publication control only. Original-body GPU arrays remain
 unrun; no new performance or no-degradation claim follows.
+Candidate DECODE now separately binds original F_B/G_B rank2 Q8[128,8192] to
+the selected one-row Qwen vector. Original quantization handles four32-value
+blocks without padding; only Q8 gets the exact K128 host-width exception.
+Scratch/output natural4-byte alignment and late descriptor format checks
+precede mutation. Existing scratch needs148 bytes; no state/resource/public ABI
+change. PREFILL and older controls keep their paths. Independent activation/
+state/model quality and complete-graph performance remain unqualified; four
+actual-shape operator cases compile and remain unrun under the owner hold.
+[Low-rank decode contract and evidence](GLM53-DECODE-LOWRANK.md).
 session_bytes retains its persistent-state estimate; deferred_workspace_bytes
 reports the batch workspace reserved at sequence creation. Host staging,
 registration and HIP overhead remain separate. Planning/host gates establish

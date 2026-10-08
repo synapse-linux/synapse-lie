@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM numerical ports
 
+K128 decode also uses the already-selected original Qwen Q8 vector and Q8_1
+quantizer. First-party guards admit the actual Q8 K128 exception to K256-only
+constraints; C17 binds original F_B/G_B roles in DECODE. No upstream subset,
+stored format, numerical body or executor is imported. Native phase/failure
+controls pass; four operator cases compile and remain unrun. New low-rank
+activation/model quality remains unqualified.
+[Provenance and host-only scope](config/glm53-decode-lowrank-qualification.json).
+
 The decode head composition reuses the same selected original Q8 vector and
 Q8_1 quantizer already compiled in LIE's Qwen projection module. First-party
 C17 exact phase/shape binding and private HIP launch/identity-ID guards map

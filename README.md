@@ -120,6 +120,11 @@ scalar controls retain their dispatch. Focused host/native sanitizer2/2 pass;
 eight new numerical cases are compiled and unrun. Q8_1 activation quality and
 complete-graph speed remain unqualified; no GPU host is occupied.
 [Decode head implementation and limits](docs/GLM53-DECODE-HEADS.md).
+Candidate decode also reuses the original Qwen Q8 vector for actual KDA
+128→8192 roles, correcting a K256-only host guard. Prefill retains direct F32;
+no workspace or stored format changes. Host/native sanitizer2/2 pass; four
+numerical cases compile and remain unrun, with full-model quality still open.
+[Low-rank decode reuse and limits](docs/GLM53-DECODE-LOWRANK.md).
 See the [graph integration](docs/GLM53-QWEN-PROJECTIONS.md), [reuse map and specific
 GLM operators](docs/GLM53-Q2-REUSE.md) and [source receipt](config/glm53-qwen-quant-port.json).
 

@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash Q8 K128 decode reuses the original Qwen vector —2026-10-08.
+C17 binds actual F_B/G_B128→8192 only in candidate DECODE. Q8 uses32-value
+blocks; original packing handles K128 without padding. Host guards permit this
+exact Q8 exception and reject K256 formats before packing. Scratch/output
+alignment validates before writes. Existing148-byte layout needs no resource/
+public ABI change; PREFILL and older controls retain their paths. Native graph
+checks68 vector calls, mixed phases and F_B/G_B failure draining/poison/no-output.
+Focused candidate/default and native ASan/UBSan/LSan2/2 pass; graph3696101/
+lifetime45. Four independent finite scale/code and full FP64 operator cases
+compile, unrun. Selected sources and nine compiler bodies/resources remain
+unchanged; unaffected controls are reused. A documentation-context tool failure
+is retained separately. No GPU/model/remote access or new build tree/benchmark;
+activation quality/state/fit/rates remain unqualified. Owner hold/GLM OWN NONE.
+[Implementation and local evidence](GLM53-DECODE-LOWRANK.md).
+
 Flash decode Q8 head projections reuse selected Qwen vectors —2026-10-08.
 C17 binds exact rank3 K_B256→512/V_B512→256/64-head Q8 shapes during
 candidate DECODE; PREFILL/scalar controls keep their dispatch. The original

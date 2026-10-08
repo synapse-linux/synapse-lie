@@ -40,7 +40,8 @@ extern "C" int lie_glm53_qwen_decode_experts_launch(void *stream,
 }
 extern "C" int lie_glm53_qwen_pack_launch(void *stream,const float *x,
     void *packed,uint32_t columns) {
-    if(!stream || !x || !packed || !columns || columns>16384 || columns%256)
+    if(!stream || !x || !packed || !columns || columns>16384 ||
+       (columns%256 && columns!=128))
         return static_cast<int>(hipErrorInvalidValue);
     /* One contiguous token: all strides match its actual width, no padding
      * tokens or host activation quantization. Same original Q8_1 kernel. */
@@ -69,7 +70,8 @@ extern "C" int lie_glm53_qwen_project_launch(void *stream,const void *weights,
     const void *packed,const int32_t *ids,float *out,uint32_t type,
     uint32_t columns,uint32_t rows,uint32_t row_group) {
     if(!stream || !weights || !packed || !ids || !out || !columns ||
-       columns>16384 || columns%256 || !rows || rows>154880 ||
+       columns>16384 || (columns%256 && (type!=8 || columns!=128)) ||
+       !rows || rows>154880 ||
        (row_group!=1 && row_group!=4))return static_cast<int>(hipErrorInvalidValue);
     switch(type) {
     case 8:project<glm53_qwen::GGML_TYPE_Q8_0>(static_cast<hipStream_t>(stream),weights,packed,ids,out,columns,rows,row_group);break;

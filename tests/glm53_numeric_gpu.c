@@ -500,7 +500,9 @@ static void direct_batch_projection(unsigned type,unsigned k,unsigned m) {
 #include "glm53_mmq_gpu.inc"
 #include "glm53_decode_experts_gpu.inc"
 #include "glm53_decode_heads_gpu.inc"
+#include "glm53_decode_lowrank_gpu.inc"
 int main(int argc,char **argv) {
+    int lowrank_only=argc==2 && !strcmp(argv[1],"--decode-lowrank-only");
     int decode_heads_only=argc==2 && !strcmp(argv[1],"--decode-heads-only");
     int decode_only=argc==2 && !strcmp(argv[1],"--decode-experts-only");
     int mmq_only=argc==2 && !strcmp(argv[1],"--mmq-only");
@@ -510,9 +512,10 @@ int main(int argc,char **argv) {
     int q2_down_only=argc==2 && !strcmp(argv[1],"--qwen-q2-down");
     int flash_extra=argc==2 && !strcmp(argv[1],"--qwen-flash-extra");
     int qwen_only=flash_extra || q2_down_only || (argc==2 && !strcmp(argv[1],"--qwen-only"));
-    CHECK(argc==1 || qwen_only || scopes_only || hc_only || direct_only || mmq_only || decode_only || decode_heads_only);
+    CHECK(argc==1 || qwen_only || scopes_only || hc_only || direct_only || mmq_only || decode_only || decode_heads_only || lowrank_only);
     CHECK(lie_glm53_gpu_open(&gpu,&error)==LIE_OK);
-    if(decode_heads_only)decode_heads_comparisons();
+    if(lowrank_only)decode_lowrank_comparisons();
+    else if(decode_heads_only)decode_heads_comparisons();
     else if(decode_only)decode_experts_comparisons();
     else if(mmq_only)mmq_comparisons();
     else if(direct_only) {
@@ -528,8 +531,16 @@ int main(int argc,char **argv) {
         if(!qwen_only) {composition();router();read_only_mapping();}
     }
     CHECK(lie_glm53_gpu_close(&gpu,&error)==LIE_OK);
-    if(!qwen_only && !scopes_only && !hc_only && !direct_only && !mmq_only && !decode_only && !decode_heads_only)
+    if(!qwen_only && !scopes_only && !hc_only && !direct_only && !mmq_only && !decode_only && !decode_heads_only && !lowrank_only)
         CHECK(munmap(registered_host,registered_bytes)==0);
+    if(lowrank_only) {
+        printf("{\"checks\":%zu,\"decode_lowrank_q8_k128\":true,\"cases\":4,"
+            "\"independent_low_half_scales_and_codes\":true,\"full_fp64_operator_dots\":true,"
+            "\"original_one_and_four_row_output_bytes\":true,\"max_abs_error\":%.17g,"
+            "\"complete_activation_quantizer_qualified\":false,\"original_weights\":false,"
+            "\"model_forward\":false,\"bench\":false,\"pass\":true}\n",checks,peak);
+        return 0;
+    }
     if(decode_heads_only) {
         printf("{\"checks\":%zu,\"decode_heads\":true,\"cases\":8,"
             "\"full_original_gpu_output_and_packed_bytes\":true,"

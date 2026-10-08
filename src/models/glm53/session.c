@@ -116,6 +116,13 @@ static lie_status matrix(lie_glm53_session *s,unsigned layer,lie_glm53_role role
     const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,role);
     if(!t || t->rank<2 || t->rank>3)return fail(e,LIE_BACKEND_FAILED,"Missing GLM matrix binding");
     const buffer *w=layer==LIE_GLM53_GLOBAL_LAYER?s->global[role]:s->weights[layer][role];
+#if LIE_GLM53_BATCH_PREFILL
+    if(s->phase==LIE_GLM53_DECODE && (role==LIE_GLM53_KDA_F_B || role==LIE_GLM53_KDA_G_B)) {
+        if(t->rank!=2 || t->type!=8 || t->ne[0]!=128 || t->ne[1]!=8192 || bank)
+            return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash decode low-rank binding");
+        return lie_glm53_gpu_qwen_matvec(s->gpu,out,s->qwen_scratch,w,8,128,8192,1,0,x,1,e);
+    }
+#endif
 #if LIE_GLM53_QWEN_PROJECTIONS
     if((t->type==8 || t->type==10 || t->type==12 || t->type==16) && !(t->ne[0]%256))
         return lie_glm53_gpu_qwen_matvec(s->gpu,out,s->qwen_scratch,w,t->type,

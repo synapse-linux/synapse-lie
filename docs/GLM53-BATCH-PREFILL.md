@@ -27,6 +27,11 @@ head roles only in DECODE, with existing scratch and exact C17 shape checks.
 PREFILL, including its one-token tail, retains MMQ. The new activation packing
 requires independent quality; prepared GPU comparisons remain unrun.
 [Decode head contract and limits](GLM53-DECODE-HEADS.md).
+Actual K128 low-rank roles also select existing Qwen Q8 vectors in DECODE.
+PREFILL retains original F32 four-token grouping. Typed width/alignment guards,
+native phase/failure controls and four compiled/unrun operator cases are recorded;
+independent model quality and speed remain open.
+[Low-rank decode contract](GLM53-DECODE-LOWRANK.md).
 
 KDA uses the three selected Flash prefill kernels with one shared F32
 convolution/recurrent frontier per layer. DSA preserves F16 latent/pool

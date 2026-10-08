@@ -3,23 +3,26 @@ extern "C" lie_status lie_glm53_gpu_qwen_matvecs(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *x,uint32_t k,
     const lie_glm53_qwen_projection *p,uint32_t count,lie_error *e) {
     lie_status s=owned(g,e);if(s!=LIE_OK)return s;
-    if(!p || !count || count>16 || !k || k>16384 || k%256)
+    if(!p || !count || count>16 || !k || k>16384 || (k%256 && k!=128))
         return fail(e,LIE_INVALID,"Invalid Qwen GLM projection geometry");
     size_t packed_bytes=static_cast<size_t>(k/32)*36;
     if(!has(g,scratch,packed_bytes+4,true) || !has(g,x,static_cast<size_t>(k)*4) ||
-       overlaps(scratch,x) || (reinterpret_cast<uintptr_t>(x->data)&3))
+       overlaps(scratch,x) || (reinterpret_cast<uintptr_t>(scratch->data)&3) ||
+       (reinterpret_cast<uintptr_t>(x->data)&3))
         return fail(e,LIE_INVALID,"Invalid Qwen GLM projection buffers");
     for(uint32_t i=0;i<count;++i) {
         const auto &d=p[i];
         if(d.type!=8 && d.type!=10 && d.type!=12 && d.type!=16)
             return fail(e,LIE_UNSUPPORTED,"Unsupported Qwen GLM projection format");
-        if(!d.rows || d.rows>154880 || !d.banks || d.banks>288 || d.bank>=d.banks ||
+        if((k%256 && d.type!=8) || !d.rows || d.rows>154880 ||
+           !d.banks || d.banks>288 || d.bank>=d.banks ||
            (d.rows_per_wave!=1 && d.rows_per_wave!=4))
             return fail(e,LIE_INVALID,"Invalid Qwen GLM projection geometry");
         if(!has(g,d.out,static_cast<size_t>(d.rows)*4,true) ||
            !has(g,d.weights,row_bytes(d.type,k)*d.rows*d.banks) ||
            overlaps(d.out,scratch) || overlaps(d.out,x) ||
            overlaps(scratch,d.weights) ||
+           (reinterpret_cast<uintptr_t>(d.out->data)&3) ||
            (reinterpret_cast<uintptr_t>(d.weights->data)&3))
             return fail(e,LIE_INVALID,"Invalid Qwen GLM projection buffers");
     }

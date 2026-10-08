@@ -47,7 +47,9 @@ lie_status lie_glm53_gpu_matvec(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
  * Original IQ2_XXS/Q2_K/Q4_K/Q8_0 weights; its original Q8_1 activation preparation
  * changes the F32 scalar baseline arithmetic and needs GLM qualification.
  * Scratch requires columns/32*36+4 bytes, disjoint from inputs/output.
- * rows_per_wave=1 is the copied control; 4 uses retained Q2 row grouping. */
+ * rows_per_wave=1 is the copied control; 4 uses retained Q2 row grouping.
+ * Widths are multiples of256, plus actual K128 only for Q8_0. Scratch,
+ * input, output and weight bases require natural4-byte alignment. */
 lie_status lie_glm53_gpu_qwen_matvec(lie_glm53_gpu *, lie_glm53_gpu_buffer *out,
     lie_glm53_gpu_buffer *scratch, const lie_glm53_gpu_buffer *weights,
     uint32_t type, uint32_t columns, uint32_t rows, uint32_t banks,

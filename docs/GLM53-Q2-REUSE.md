@@ -95,6 +95,15 @@ Q8_1 activation packing here is not arithmetic-neutral relative to F32 heads;
 full-model no-degradation and complete-graph speed remain open.
 [Decode head reuse and exact limits](GLM53-DECODE-HEADS.md).
 
+Candidate DECODE now also reuses Qwen's original Q8 vector for actual
+F_B/G_B128→8192 roles. Its32-value blocks and original quantizer already handle
+K128; the host K256-only guards were unnecessarily restrictive. Exact C17
+binding, typed width checks and natural output/scratch alignment precede launch.
+PREFILL retains direct F32 grouping. Native phase/68-call/failure controls pass;
+four independent operator cases compile and remain unrun. Q8_1 activation
+quality and full-model state/performance remain open.
+[Low-rank reuse and precise limits](GLM53-DECODE-LOWRANK.md).
+
 The Q8_0 K_B/V_B projections in all11 DSA layers now reuse the same selected
 Qwen dense matrix arithmetic with head-channel strides. Actual weights remain
 [64,M,K], inputs [token,64,K] and outputs [token,64,M]; no transpose, fake
@@ -140,7 +149,7 @@ is different; its F16 WMMA router requires F16 weights/inputs. The selected
 MMQ Q8 loader reads eight blocks/K256, while a stored K128 row has only four.
 These alternatives cannot be substituted as arithmetic-neutral direct reuse.
 The new path adds no weight padding/repacking, activation narrowing or scratch.
-Original scalar decode, quantized MMQ bodies and model/state bytes are unchanged.
+Original scalar controls, quantized MMQ bodies and model/state layouts are unchanged.
 Host/default/native sanitizer8/8 pass; the existing numerical GPU fixture's
 new-only original-body comparison is compiled, not run.
 [Direct grouping qualification and reference review](../config/glm53-direct-batch-qualification.json).
