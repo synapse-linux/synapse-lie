@@ -1,0 +1,162 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Kyojin review for original-weight GLM5.3-Flash
+
+Review date: 2026-10-08. Source checkpoint:
+[Yamz-Labs/kyojin 9b43d671640f227277dad68002679f9857aba336](https://github.com/Yamz-Labs/kyojin/tree/9b43d671640f227277dad68002679f9857aba336).
+This is source analysis, not a port or a new GPU result. LIE's measured
+checkpoint remains `8ab441e897fcf7068072fceb9e9c74a7c3159878`.
+
+Kyojin implements the relevant Flash architecture: NoPE MLA, compressed
+pool selection, channel-wise KDA, mHC and the Flash layer schedule. Its
+attention and recurrence kernels address substantial remaining LIE costs.
+The first-party C17 executor, original antirez weights and existing benchmark
+remain the integration boundary.
+
+## Published performance and comparison limits
+
+Kyojin reports GLM prefill of 634 / 637 / 613 / 589 / 567 tokens/s at
+8K / 32K / 64K / 128K / 256K, with a 99.73 GB EXL3 pack on gfx1151.
+Its Qwen 8K figure is 1481. These are external results, not matched LIE trials.
+The benchmark record names commit `39dc956`, distinct from the code reviewed
+here. It describes greedy generation, warmed dense-GEMM selection, cold
+context prompts after one discarded request, and speculative decode. The
+first GLM requests on a fresh installation are reported at 200-240 tokens/s.
+[Figures](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/doc/figures.json),
+[method](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/doc/benchmarks.md).
+
+LIE's saved 169.898 tokens/s is one instrumented .155 diagnostic at physical
+2048 input, one chunk of 2048, 128 autoregressive output tokens, no warmup or
+prefix reuse. Different model representation, timed scope and state prevent
+using the external rates as a measured speedup. The external curve is useful
+evidence that the current LIE gap deserves further implementation work; it
+does not establish a Qwen-to-GLM throughput multiplier.
+
+## Highest-cost transfer candidates
+
+Costs below are saved kernel sums from the unchanged LIE diagnostic, not
+isolated estimates of recoverable time. DSA/KDA/BF16/router together cost
+7.194345 seconds of the 12.054312-second prefill.
+
+| Priority | Current LIE cost | Kyojin mechanism | Integration work |
+|---|---:|---|---|
+| 1: dense and sparse attention | 4.048208 s | Dense MHA for the initial all-visible window; tiled latent attention beyond the selection budget | Reuse owned Qwen WMMA building blocks, adapt Flash dimensions and dispatch, qualify arithmetic and causal state |
+| 2: wide dense projections | BF16 0.991830 s + F32 router 0.791308 s | Shape-selected matrix GEMM, with exact-output selection among library solutions | Replace four-token grouping with the appropriate wide path while preserving stored formats and checking activation arithmetic |
+| 3: KDA chunk recurrence | 1.362999 s including preparation/output | Native HIP chunk-64 WMMA and fused state/output update | Add GLM-specific intra-chunk matrices and gates, bounded scratch and recurrent-state validation |
+
+### 1. The attention dispatch matters as much as the kernel
+
+`MLAAttention._attend` chooses dense MHA when the causal visible span is at
+most `index_topk`, the chunk is larger than 16 tokens and the prefill mode is
+`mha` (default). With the original model's top-k 2048, a first 2048-token
+chunk takes this route. Sparse selection begins when the visible span exceeds
+the budget; an optional split applies dense attention to the eligible head
+of a larger first chunk. The threshold is a token budget, not top-k times
+the pooling factor.
+[Dispatch](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/mla_attn.py#L1080).
+
+The dense route expands a bounded tile of cached latents into per-head K/V,
+then uses `_mla_prefill_mha2_kernel`: WMMA QK in 64-dimension pieces, bounded
+output accumulators, a causal loop that stops at the last visible key, and
+heavier query blocks scheduled first. It avoids materializing expanded K/V
+for the entire context. The current default tile is BM64/BN32, eight waves,
+DC64/DV256. Author comments report a 4.2x kernel gain over their older kernel,
+with changed rounding and a greedy divergence; this is not a LIE result.
+[MHA kernel and launcher](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/attention_fn/mla_triton.py#L837).
+
+LIE currently evaluates two heads at a time over 512-dimensional latents,
+using scalar F32 dots and ascending selected-slot output sums. At the saved
+2048 point this costs 4.05 seconds in 11 launches. The trace reports 24 VGPRs
+and zero scratch for that kernel: Kyojin's register-spill diagnosis must not
+be misreported as a measured LIE spill. The missing matrix execution and
+strided QK loads are concrete source differences.
+
+Owned LIE/Qwen already contains `WmmaCausalAttentionKernel` in the retained
+Q2 source, using head dimension 256, tiled K/V, online softmax and padded
+shared memory. It is the first numerical reuse candidate, before translating
+Triton. Its 24 query heads / two KV heads, GQA mapping and optional output
+gate differ from Flash's 64 distinct expanded heads; constants cannot simply
+be copied. Expanding Q8 K/V projections and reassociating MLA products also
+changes rounding, so operator/state and original-model checks are required.
+
+Beyond the dense window, Kyojin's actual default is **two-pass latent
+attention**, not only the one-pass kernel described in its platform README.
+It reduces QK in DC64 pieces, stores F32 scores in slices capped at 512 MiB,
+then computes PV without repeated online accumulator rescaling. Default
+head tile is 32; score/PV key tiles are 64/16. Query and probability operands
+are narrowed for matrix operations. The cap must be expressed in LIE's C17
+resource plan rather than introducing a hidden allocation. Skipping padded
+invalid selection slots does not change prompt tokens; by itself it offers
+little benefit for LIE's already bounded 2048-plus-tail selection.
+[Sparse dispatch and kernels](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/attention_fn/dsa_triton.py#L1572).
+
+### 2. Wide dense execution before tuning
+
+`hgemm.cu` uses matrix GEMM for wide F16 inputs and weights, with F32
+accumulation. On ROCm it searches solutions per shape, rejects outputs that
+differ from its default GEMM, re-times finalists and caches a winner only
+above a 3% gain. The key includes architecture and rocBLAS version. This is
+kernel-choice caching, not prefix KV caching or expert caching.
+[Dense GEMM selection](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/exllamav3_ext/hgemm.cu#L110).
+
+LIE's original BF16/F32 grouped path still handles only four tokens together.
+Connecting a wide matrix path is the first task; a tuning cache alone cannot
+fix that dispatch. Converting original BF16/F32 router weights to F16 is not
+an exact port. Shape policy and exact-result selection are reusable ideas,
+while the stored model formats and independent numerical checks stay intact.
+No runtime tuning or dependency installation is enabled by this review.
+
+### 3. KDA has a native HIP reference
+
+The current `chunk_kda` code defaults to `EXL3_KDA_FUSE=3` for eligible
+chunks of at least 512 tokens, despite the platform README still describing
+mode 2. For BF16 contiguous K=V=128 inputs and chunk64 it tries
+`kda_fused_h_o`; unsupported shapes or a HIP load failure fall back to Triton.
+Optional `EXL3_KDA_PF_SPLIT` spill-reduction variants are off by default.
+[Selection](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/vendor/fla/__init__.py#L161),
+[HIP implementation](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/vendor/fla/hip/kda_fused_h.hip),
+[optional variants](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/vendor/fla/hip/kda_fused_h_hip.py#L79).
+
+Eight waves partition a value head's state columns and retain state in
+registers. Chunk-local w/u preparation, output and state updates share LDS
+and avoid writing several intermediates to global memory. Kyojin's matching
+contract includes BF16 rounding points, F32 cumulative log2 gates, Aqk/Akk
+triangular matrices and disabled FMA contraction. LIE currently performs a
+sequential F32 recurrence per token. The HIP body is a useful numerical port
+reference, but requires its chunk preparation and a comparison of final
+state, split-chunk continuation and tails. Bitwise agreement with Kyojin's
+Triton implementation does not establish agreement with LIE.
+
+## Decode, scheduling and scope
+
+The published GLM decode uses MTP speculation; it cannot be compared directly
+with LIE's retained 8.956 autoregressive tokens/s. Prefill attention/KDA ports
+must have phase-specific dispatch. For current LIE decode, Q8 vector kernels
+cost 4.279 seconds and BF16/F32 vectors 2.276 seconds over 128 tokens;
+DSA attention costs 0.947 seconds. Fused projection preparation and removal
+of duplicate launches remain more relevant than enabling a prefill kernel
+on one token. MTP requires its own verified state/acceptance implementation.
+
+The saved prefill GPU gap is 0.154 seconds, while GPU kernels consume 11.898
+seconds. Those gaps are not an isolated CPU/reactive measurement, and there
+is no evidence that callbacks or extra host threads solve the dominant
+prefill cost. C17 reactive ownership can queue dependencies and reuse retired
+scratch; numerical tiling and fusion must still provide the compute gain.
+
+Kyojin's EXL3 quantization and Q8R sidecars are not antirez IQ2_XXS/Q2_K/Q8_0.
+They are excluded from this port plan. Owned Qwen expert/dense ports remain
+in place. No external engine, Python/Torch/Triton runtime or model conversion
+is introduced. Both reviewed license files are MIT and retained with the
+selected source archive.
+
+## Next bounded implementation and evidence
+
+Start with attention on the existing physical 2048-token point. Preserve
+the saved parent binary and input; qualify only the new candidate using the
+existing operator fixtures and `synapse-lie-bench`. Verify actual dispatch,
+causal selection, output/state and complete prefill time. Original weight
+formats and token normalization do not change. A dense-window improvement
+does not qualify the sparse path or the context curve; those remain separate
+steps after the point diagnostic.
+
+[Machine-readable review and source hashes](../config/glm53-kyojin-audit.json),
+[current measured LIE comparison](GLM53-DENSE-Q8.md).

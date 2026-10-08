@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The owner's additional Kyojin reference is now pinned and reviewed. Dense
+MHA versus sparse latent dispatch, native HIP chunk64 KDA and wide dense
+execution address the largest measured gaps. Owned Qwen numerical reuse
+remains first; the review adds Flash-specific references without replacing
+the engine or original antirez formats. [Source map and next bounded work](GLM53-KYOJIN-AUDIT.md).
+
 Latest dense update,2026-10-08: the actual GLM graph now uses Qwen's F16/I8
 WMMA dispatch for all 417 rank-two Q8 projections, including K128. Eight new
 operator cases pass; the same .155 model contract gives PP12.054312s versus

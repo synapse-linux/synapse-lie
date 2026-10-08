@@ -1,0 +1,137 @@
+{
+  "schema": "synapse-lie.glm53-kyojin-source-review.v1",
+  "at": "2026-10-08T17:51:02.748622+00:00",
+  "pin": "9b43d671640f227277dad68002679f9857aba336",
+  "source_directory": ".deps/kyojin-review-9b43d671640f",
+  "files": {
+    "LICENSE": {
+      "bytes": 1065,
+      "sha256": "27a32b6263fcd96c79d3beeecf221c4366780bdf15ad51986f48650bd7369bff",
+      "git_blob": "b40e3294c2cd30839e56636a3d2ccfaaa2c0f6e6",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/LICENSE"
+    },
+    "doc/credits.md": {
+      "bytes": 844,
+      "sha256": "41f8edf71f382710c7267965dab93126058e79d04cba50c999a0ccaba5eb0ba0",
+      "git_blob": "30cbbccc4d40c7f1dc5f33dcf64e4d9f01f8fe9c",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/doc/credits.md"
+    },
+    "doc/benchmarks.md": {
+      "bytes": 8694,
+      "sha256": "3f6167a239bf457363655d744864ba982481c8c7e58a38faad93e7f4b8557823",
+      "git_blob": "c7f4ee5cf86475641700e00ffd9e15bd6377ba0f",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/doc/benchmarks.md"
+    },
+    "doc/figures.json": {
+      "bytes": 5401,
+      "sha256": "0639b8d53dbf15e97c751ebc626c76dd4b6056321f75352aeb1129297ab17573",
+      "git_blob": "d86841c93f493541f05a9640245fea37330e4587",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/doc/figures.json"
+    },
+    "README.strix-halo.md": {
+      "bytes": 15046,
+      "sha256": "08677f8b9645f27df534dfed41d6847a3134cb6540a34e44443860ce5e49fdfb",
+      "git_blob": "c65506b54e7f200945b4985b49ab5e0abde485f0",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/README.strix-halo.md"
+    },
+    "exllamav3/architecture/glm5_next.py": {
+      "bytes": 21028,
+      "sha256": "33f3833871a7b46543f4f488cec7f57c957f78a38af395ff7dcd8d23e74cf490",
+      "git_blob": "0f8c79039ca2bf6af41d87c52c5613ffbd8a0ef5",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/architecture/glm5_next.py"
+    },
+    "exllamav3/cache/dsa.py": {
+      "bytes": 20020,
+      "sha256": "8990017d5e75e1af563d6902f1ccd7613097f526d355bf3a5b215a9c7ea0cdc3",
+      "git_blob": "116fccb691b4fdb64b17914e92698d4aabfd2ce2",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/cache/dsa.py"
+    },
+    "exllamav3/modules/attention_fn/dsa_triton.py": {
+      "bytes": 92536,
+      "sha256": "08cd276eb0cda9d4dff1cb65cadcd7284f77f06f53f7f59581ca754c6c15570d",
+      "git_blob": "5f175ccf4a84ca72a5438ec755f5f80b21d8929c",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/attention_fn/dsa_triton.py"
+    },
+    "exllamav3/modules/attention_fn/mla_triton.py": {
+      "bytes": 68687,
+      "sha256": "06c97040e7e94bbfd7673288b2511b40150ebb2ea34726cfee71f96acf36704c",
+      "git_blob": "b0adb4b669e6da5ddf5bafec8fdd56ec1141e1e7",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/attention_fn/mla_triton.py"
+    },
+    "exllamav3/modules/mla_attn.py": {
+      "bytes": 82089,
+      "sha256": "fa1cf02ac834ab4fb77d8b6d8e67ea08f822fee19a48628925069fb3f441e44d",
+      "git_blob": "771f92fe0c62f22d0635206d67a62e541541dfa3",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/mla_attn.py"
+    },
+    "exllamav3/exllamav3_ext/hc_mix.cu": {
+      "bytes": 100807,
+      "sha256": "0e356aab9a0736f205f532a8698cb95b44934bdc90dd2f0602e3783912a1738f",
+      "git_blob": "323eecf6997bd8fb421e751f16ef92b80b3eb01c",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/exllamav3_ext/hc_mix.cu"
+    },
+    "exllamav3/exllamav3_ext/hc_mix_q8r.cuh": {
+      "bytes": 15273,
+      "sha256": "38c73b5cf735bd8f76e025e1ae181039bda2837d82f292d558abebccec7ca755",
+      "git_blob": "0d1e5a0b8d516040cfcb33ca7357e35a482a3528",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/exllamav3_ext/hc_mix_q8r.cuh"
+    },
+    "exllamav3/exllamav3_ext/hgemm.cu": {
+      "bytes": 35616,
+      "sha256": "7d36d56cbb9ebbe1351d33bd0cc369da3185260b5f0550f3a8ae350822fca43c",
+      "git_blob": "783075643ba5f979f6e7d04d50d3c970b89bc737",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/exllamav3_ext/hgemm.cu"
+    },
+    "exllamav3/vendor/fla/LICENSE": {
+      "bytes": 1096,
+      "sha256": "41a83c8187efc1e3ccc21909e806a9e52338e69448554d9754706c3d1cd610e7",
+      "git_blob": "7ced50191b7f5f0eec4e14114d2bc613922bc3b2",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/vendor/fla/LICENSE"
+    },
+    "exllamav3/vendor/fla/hip/kda_fused_h.hip": {
+      "bytes": 26737,
+      "sha256": "18c5c927d886fae5a34a1b3b5f46e92e032831497211051bb1192409d484586a",
+      "git_blob": "cbfbda9f70c1845a413a440dd5705dc6f81d767a",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/vendor/fla/hip/kda_fused_h.hip"
+    },
+    "exllamav3/vendor/fla/hip/kda_fused_h_hip.py": {
+      "bytes": 6573,
+      "sha256": "3a2fd8da322e89f598949848b2d8a2859a10e091741dad710ab8f4821e282c41",
+      "git_blob": "4bcedcb327cd4146cd5cfd4f6d106bf81788ea6b",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/vendor/fla/hip/kda_fused_h_hip.py"
+    },
+    "exllamav3/vendor/fla/kda_fused_h.py": {
+      "bytes": 8217,
+      "sha256": "48fd0c1b808281eec415fb2b5d0c3d3dcac6d5e9e13935c8657b9c842e992a42",
+      "git_blob": "981e42b25628517c263ddf9afb58cad775149e9f",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/vendor/fla/kda_fused_h.py"
+    },
+    "exllamav3/modules/block_sparse_mlp_routing.py": {
+      "bytes": 30572,
+      "sha256": "2e6c91a487bace3e6125eb638fe59e539978d0e01b98333c626bbf31a15afa0d",
+      "git_blob": "ea97e273b7b46ae2579d57176cd47aa6350e4546",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/block_sparse_mlp_routing.py"
+    },
+    "tools/glm/SERVE.md": {
+      "bytes": 12427,
+      "sha256": "5e3efeb4fee42cf3f498b659b87e796a50ffa6f83ffa0d08ec2ab2ea4543f9ff",
+      "git_blob": "e6f2d6d2a6a4df14eda5435e09b20ff79a99a4ac",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/tools/glm/SERVE.md"
+    },
+    "tools/prefill/kda_fuse_bench.py": {
+      "bytes": 3548,
+      "sha256": "42a1ecf6e419883815250d4d7103b5ca5dab0e3f648d4c57409c825ae27f7e6f",
+      "git_blob": "588119552c2a8a6581f88d218fd07e39c4b5ce9f",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/tools/prefill/kda_fuse_bench.py"
+    },
+    "tests/test_dsa_kernels.py": {
+      "bytes": 16912,
+      "sha256": "50d0b8d324f313c6e4905e85bbdc6a3d71bf7d84c336ad8ae9ac6cc2e9ccfd31",
+      "git_blob": "4e9a97e730957d34debd466e4a29f87bd685d53c",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/tests/test_dsa_kernels.py"
+    }
+  },
+  "total_bytes": 573188,
+  "executed_built_installed": false,
+  "model_conversion": false
+}

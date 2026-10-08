@@ -1,5 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The owner-requested Kyojin source review pins upstream
+`9b43d671640f227277dad68002679f9857aba336`. Selected source files and both
+MIT licenses are retained in a small review archive with per-file Git-blob
+and SHA256 verification. No Kyojin source is compiled into LIE by this audit;
+no upstream runtime or dependency is installed. A later numerical port must
+record its selected bodies and retain applicable copyright notices.
+[Review, transfer limits and manifest](docs/GLM53-KYOJIN-AUDIT.md).
+
 The dense Q8 prefill port selects the original `DenseF16GEMMKernel`, tiled
 `W8A8BlockedWmmaGEMMKernel`, both Q8 activation quantizers, F16 helpers and MIT
 license from owned LIE/Qwen source SHA c814538c, based on Gufo f783fedb.

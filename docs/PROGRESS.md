@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Kyojin source review requested by the owner —2026-10-08.
+Pinned9b43d671 implements the relevant Flash architecture. Actual dispatch
+uses dense MHA within the selection budget, two-pass tiled latent attention
+beyond it, and eligible chunk64 KDA defaults to native HIP mode3. These
+address LIE's saved4.048s attention and1.363s KDA costs; wide BF16/router
+execution remains another1.783s target. Owned Qwen attention WMMA is the
+first adaptation source; Kyojin supplies Flash-specific layout/fusion ideas.
+External634tok/s at8K/589 at128K uses EXL3 and tuned GEMMs; published decode
+is speculative. This read-only audit adds no new GPU result, model format,
+benchmark or quality claim. Existing2048 input/chunk and parent artifacts
+remain the comparison contract. [Detailed source map](GLM53-KYOJIN-AUDIT.md).
+
 Flash dense Q8 prefill dispatch connected —2026-10-08.
 The C17 graph now selects the original Qwen F16/I8 WMMA geometry for all 417
 rank-two Q8 calls, including K128. Eight new GPU cases pass independent

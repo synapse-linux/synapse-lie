@@ -1,0 +1,35 @@
+{
+  "schema": "synapse-lie.glm53-kyojin-source-review.v1",
+  "at": "2026-10-08T18:03:39.503991+00:00",
+  "pin": "9b43d671640f227277dad68002679f9857aba336",
+  "source_directory": ".deps/kyojin-review-9b43d671640f",
+  "files": {
+    "exllamav3/vendor/fla/__init__.py": {
+      "bytes": 12313,
+      "sha256": "e0c8f273d6d9deef3db455f089ece40b7d9a6d90e3bc2a82b356a3371d7ee34c",
+      "git_blob": "d71590fd655384817ce9abb0391776b1538da75a",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/vendor/fla/__init__.py"
+    },
+    "exllamav3/modules/gated_delta_net.py": {
+      "bytes": 90428,
+      "sha256": "81ab6cc85c809907a4d6539b3db18bc1bb00f4627cd02ae43b163804ea67b06a",
+      "git_blob": "4fda7548c47d7fafb9beaa3ccdbefb9836f5ddb1",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/gated_delta_net.py"
+    },
+    "exllamav3/vendor/fla/kda_intra_fused.py": {
+      "bytes": 15766,
+      "sha256": "46bf7b77c3c3abc327a64ef26dd3f93c34f1b0730a40ad41b5889d87bac7645c",
+      "git_blob": "5b8bba82c7ab590140644bcda0c180fc723e5df9",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/vendor/fla/kda_intra_fused.py"
+    },
+    "exllamav3/vendor/fla/kda_wy_fast.py": {
+      "bytes": 6907,
+      "sha256": "67053f9548e2f5739c9c1805c9aece461aa44f15d61a0eacd1b091b3bd747e9c",
+      "git_blob": "728e3eed6398576b29b6ddd40ea967dad45a259a",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/vendor/fla/kda_wy_fast.py"
+    }
+  },
+  "total_bytes": 125414,
+  "executed_built_installed": false,
+  "model_conversion": false
+}

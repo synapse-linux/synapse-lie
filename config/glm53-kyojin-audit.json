@@ -1,0 +1,322 @@
+{
+  "schema": "synapse-lie.glm53-kyojin-audit.v1",
+  "SPDX-License-Identifier": "MIT",
+  "observed_at": "2026-10-08T17:47:19.135138+00:00",
+  "completed_at": "2026-10-08T18:08:41.081974+00:00",
+  "origin": "https://github.com/Yamz-Labs/kyojin",
+  "source_pin": "9b43d671640f227277dad68002679f9857aba336",
+  "kind": "source_review_only",
+  "implemented": false,
+  "new_GPU_result": false,
+  "external_code_executed": false,
+  "dependencies_installed": false,
+  "model_converted": false,
+  "published_benchmark_commit": "39dc956",
+  "benchmark_commit_matches_reviewed_source": false,
+  "published_benchmark": {
+    "source": "doc/figures.json",
+    "hardware": "Ryzen AI Max+ 395, Radeon 8060S (gfx1151), 128 GB",
+    "pack": "EXL3",
+    "pack_gb": 99.73,
+    "prefill_tokens_per_second": {
+      "8192": 634,
+      "32768": 637,
+      "65536": 613,
+      "131072": 589,
+      "262144": 567
+    },
+    "decode_mode": "speculative",
+    "directly_comparable_with_LIE": false,
+    "fresh_GLM_first_requests_tokens_per_second_reported": [
+      200,
+      240
+    ]
+  },
+  "source_archive": {
+    "path": "evidence/glm53-kyojin-review-r1/selected-source.tar.xz",
+    "bytes": 145280,
+    "sha256": "0c5a1d30a3a8dc40071c63965438a09e2556a1e914150f304b5378ad3eea4a95",
+    "member_count": 25,
+    "uncompressed_bytes": 698602,
+    "all_member_hashes_verified": true,
+    "files": {
+      "LICENSE": {
+        "bytes": 1065,
+        "sha256": "27a32b6263fcd96c79d3beeecf221c4366780bdf15ad51986f48650bd7369bff",
+        "git_blob": "b40e3294c2cd30839e56636a3d2ccfaaa2c0f6e6",
+        "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/LICENSE"
+      },
+      "doc/credits.md": {
+        "bytes": 844,
+        "sha256": "41f8edf71f382710c7267965dab93126058e79d04cba50c999a0ccaba5eb0ba0",
+        "git_blob": "30cbbccc4d40c7f1dc5f33dcf64e4d9f01f8fe9c",
+        "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/doc/credits.md"
+      },
+      "doc/benchmarks.md": {
+        "bytes": 8694,
+        "sha256": "3f6167a239bf457363655d744864ba982481c8c7e58a38faad93e7f4b8557823",
+        "git_blob": "c7f4ee5cf86475641700e00ffd9e15bd6377ba0f",
+        "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/doc/benchmarks.md"
+      },
+      "doc/figures.json": {
+        "bytes": 5401,
+        "sha256": "0639b8d53dbf15e97c751ebc626c76dd4b6056321f75352aeb1129297ab17573",
+        "git_blob": "d86841c93f493541f05a9640245fea37330e4587",
+        "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/doc/figures.json"
+      },
+      "README.strix-halo.md": {
+        "bytes": 15046,
+        "sha256": "08677f8b9645f27df534dfed41d6847a3134cb6540a34e44443860ce5e49fdfb",
+        "git_blob": "c65506b54e7f200945b4985b49ab5e0abde485f0",
+        "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/README.strix-halo.md"
+      },
+      "exllamav3/architecture/glm5_next.py": {
+        "bytes": 21028,
+        "sha256": "33f3833871a7b46543f4f488cec7f57c957f78a38af395ff7dcd8d23e74cf490",
+        "git_blob": "0f8c79039ca2bf6af41d87c52c5613ffbd8a0ef5",
+        "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/architecture/glm5_next.py"
+      },
+      "exllamav3/cache/dsa.py": {
+        "bytes": 20020,
+        "sha256": "8990017d5e75e1af563d6902f1ccd7613097f526d355bf3a5b215a9c7ea0cdc3",
+        "git_blob": "116fccb691b4fdb64b17914e92698d4aabfd2ce2",
+        "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/cache/dsa.py"
+      },
+      "exllamav3/modules/attention_fn/dsa_triton.py": {
+        "bytes": 92536,
+        "sha256": "08cd276eb0cda9d4dff1cb65cadcd7284f77f06f53f7f59581ca754c6c15570d",
+        "git_blob": "5f175ccf4a84ca72a5438ec755f5f80b21d8929c",
+        "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/attention_fn/dsa_triton.py"
+      },
+      "exllamav3/modules/attention_fn/mla_triton.py": {
+        "bytes": 68687,
+        "sha256": "06c97040e7e94bbfd7673288b2511b40150ebb2ea34726cfee71f96acf36704c",
+        "git_blob": "b0adb4b669e6da5ddf5bafec8fdd56ec1141e1e7",
+        "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/attention_fn/mla_triton.py"
+      },
+      "exllamav3/modules/mla_attn.py": {
+        "bytes": 82089,
+        "sha256": "fa1cf02ac834ab4fb77d8b6d8e67ea08f822fee19a48628925069fb3f441e44d",
+        "git_blob": "771f92fe0c62f22d0635206d67a62e541541dfa3",
+        "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/mla_attn.py"
+      },
+      "exllamav3/exllamav3_ext/hc_mix.cu": {
+        "bytes": 100807,
+        "sha256": "0e356aab9a0736f205f532a8698cb95b44934bdc90dd2f0602e3783912a1738f",
+        "git_blob": "323eecf6997bd8fb421e751f16ef92b80b3eb01c",
+        "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/exllamav3_ext/hc_mix.cu"
+      },
+      "exllamav3/exllamav3_ext/hc_mix_q8r.cuh": {
+        "bytes": 15273,
+        "sha256": "38c73b5cf735bd8f76e025e1ae181039bda2837d82f292d558abebccec7ca755",
+        "git_blob": "0d1e5a0b8d516040cfcb33ca7357e35a482a3528",
+        "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/exllamav3_ext/hc_mix_q8r.cuh"
+      },
+      "exllamav3/exllamav3_ext/hgemm.cu": {
+        "bytes": 35616,
+        "sha256": "7d36d56cbb9ebbe1351d33bd0cc369da3185260b5f0550f3a8ae350822fca43c",
+        "git_blob": "783075643ba5f979f6e7d04d50d3c970b89bc737",
+        "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/exllamav3_ext/hgemm.cu"
+      },
+      "exllamav3/vendor/fla/LICENSE": {
+        "bytes": 1096,
+        "sha256": "41a83c8187efc1e3ccc21909e806a9e52338e69448554d9754706c3d1cd610e7",
+        "git_blob": "7ced50191b7f5f0eec4e14114d2bc613922bc3b2",
+        "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/vendor/fla/LICENSE"
+      },
+      "exllamav3/vendor/fla/hip/kda_fused_h.hip": {
+        "bytes": 26737,
+        "sha256": "18c5c927d886fae5a34a1b3b5f46e92e032831497211051bb1192409d484586a",
+        "git_blob": "cbfbda9f70c1845a413a440dd5705dc6f81d767a",
+        "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/vendor/fla/hip/kda_fused_h.hip"
+      },
+      "exllamav3/vendor/fla/hip/kda_fused_h_hip.py": {
+        "bytes": 6573,
+        "sha256": "3a2fd8da322e89f598949848b2d8a2859a10e091741dad710ab8f4821e282c41",
+        "git_blob": "4bcedcb327cd4146cd5cfd4f6d106bf81788ea6b",
+        "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/vendor/fla/hip/kda_fused_h_hip.py"
+      },
+      "exllamav3/vendor/fla/kda_fused_h.py": {
+        "bytes": 8217,
+        "sha256": "48fd0c1b808281eec415fb2b5d0c3d3dcac6d5e9e13935c8657b9c842e992a42",
+        "git_blob": "981e42b25628517c263ddf9afb58cad775149e9f",
+        "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/vendor/fla/kda_fused_h.py"
+      },
+      "exllamav3/modules/block_sparse_mlp_routing.py": {
+        "bytes": 30572,
+        "sha256": "2e6c91a487bace3e6125eb638fe59e539978d0e01b98333c626bbf31a15afa0d",
+        "git_blob": "ea97e273b7b46ae2579d57176cd47aa6350e4546",
+        "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/block_sparse_mlp_routing.py"
+      },
+      "tools/glm/SERVE.md": {
+        "bytes": 12427,
+        "sha256": "5e3efeb4fee42cf3f498b659b87e796a50ffa6f83ffa0d08ec2ab2ea4543f9ff",
+        "git_blob": "e6f2d6d2a6a4df14eda5435e09b20ff79a99a4ac",
+        "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/tools/glm/SERVE.md"
+      },
+      "tools/prefill/kda_fuse_bench.py": {
+        "bytes": 3548,
+        "sha256": "42a1ecf6e419883815250d4d7103b5ca5dab0e3f648d4c57409c825ae27f7e6f",
+        "git_blob": "588119552c2a8a6581f88d218fd07e39c4b5ce9f",
+        "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/tools/prefill/kda_fuse_bench.py"
+      },
+      "tests/test_dsa_kernels.py": {
+        "bytes": 16912,
+        "sha256": "50d0b8d324f313c6e4905e85bbdc6a3d71bf7d84c336ad8ae9ac6cc2e9ccfd31",
+        "git_blob": "4e9a97e730957d34debd466e4a29f87bd685d53c",
+        "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/tests/test_dsa_kernels.py"
+      },
+      "exllamav3/vendor/fla/__init__.py": {
+        "bytes": 12313,
+        "sha256": "e0c8f273d6d9deef3db455f089ece40b7d9a6d90e3bc2a82b356a3371d7ee34c",
+        "git_blob": "d71590fd655384817ce9abb0391776b1538da75a",
+        "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/vendor/fla/__init__.py"
+      },
+      "exllamav3/modules/gated_delta_net.py": {
+        "bytes": 90428,
+        "sha256": "81ab6cc85c809907a4d6539b3db18bc1bb00f4627cd02ae43b163804ea67b06a",
+        "git_blob": "4fda7548c47d7fafb9beaa3ccdbefb9836f5ddb1",
+        "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/gated_delta_net.py"
+      },
+      "exllamav3/vendor/fla/kda_intra_fused.py": {
+        "bytes": 15766,
+        "sha256": "46bf7b77c3c3abc327a64ef26dd3f93c34f1b0730a40ad41b5889d87bac7645c",
+        "git_blob": "5b8bba82c7ab590140644bcda0c180fc723e5df9",
+        "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/vendor/fla/kda_intra_fused.py"
+      },
+      "exllamav3/vendor/fla/kda_wy_fast.py": {
+        "bytes": 6907,
+        "sha256": "67053f9548e2f5739c9c1805c9aece461aa44f15d61a0eacd1b091b3bd747e9c",
+        "git_blob": "728e3eed6398576b29b6ddd40ea967dad45a259a",
+        "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/vendor/fla/kda_wy_fast.py"
+      }
+    }
+  },
+  "licenses": [
+    "LICENSE",
+    "exllamav3/vendor/fla/LICENSE"
+  ],
+  "retained_LIE": {
+    "head": "8ab441e897fcf7068072fceb9e9c74a7c3159878",
+    "attribution": "config/glm53-qwen-dense-attribution-155-r1.json",
+    "attribution_sha256": "3fccf615fb77e33340c6ab9b9bb021a60221401a6a5b67e6e5c7e9d196464d7a",
+    "host": "192.168.5.155",
+    "performance_qualification": false,
+    "prompt_tokens": 2048,
+    "chunk_tokens": 2048,
+    "output_tokens": 128,
+    "warmup": 0,
+    "cache_reuse": false,
+    "prefill_ns": 12054311622,
+    "equivalent_diagnostic_tokens_per_second": 169.8977149605333,
+    "prefill_kernel_sum_ns": 11898177601,
+    "prefill_gap_ns": 154459832,
+    "relevant_kernel_sums_ns": {
+      "DSA attention": 4048207614,
+      "Flash KDA": 1362999313,
+      "Original BF16 groups": 991830474,
+      "Original F32 router groups": 791307687
+    },
+    "model_output_first_difference": 18,
+    "independent_quality_qualified": false
+  },
+  "priority": [
+    {
+      "area": "dense_then_sparse_attention",
+      "source": [
+        "exllamav3/modules/mla_attn.py:1080",
+        "exllamav3/modules/attention_fn/mla_triton.py:837",
+        "exllamav3/modules/attention_fn/dsa_triton.py:1572"
+      ],
+      "current_LIE": "src/models/glm53/dsa_attention_batch.hip.inc",
+      "source_dispatch": {
+        "dense": "chunk > 16 and causal and visible <= index_topk and prefill_mode=mha",
+        "sparse_default": "two-pass latent; store F32 scores; slices <= 512 MiB; DC64",
+        "first_2048_input": "dense MHA when model index_topk=2048"
+      },
+      "first_reuse": "owned LIE/Qwen WmmaCausalAttentionKernel",
+      "contract_changes_to_qualify": [
+        "Flash head mapping and original Q8 K/V expansion",
+        "matrix/softmax arithmetic and rounding",
+        "causal/sparse selected rows and incomplete pool tail",
+        "bounded scratch lifetime and observed dispatch"
+      ]
+    },
+    {
+      "area": "wide_BF16_F32_projections",
+      "source": [
+        "exllamav3/exllamav3_ext/hgemm.cu:110"
+      ],
+      "mechanism": "matrix GEMM and exact-output shape selection; cache keyed by architecture and rocBLAS version",
+      "current_LIE": "four-token BF16/F32 groups",
+      "port_limit": "F16 operand conversion is not exact for original BF16/F32 weights; connect wide original-format execution before considering solution selection"
+    },
+    {
+      "area": "chunked_KDA",
+      "source": [
+        "exllamav3/vendor/fla/__init__.py:161",
+        "exllamav3/vendor/fla/hip/kda_fused_h.hip",
+        "exllamav3/vendor/fla/hip/kda_fused_h_hip.py:79"
+      ],
+      "actual_default": "mode3 HIP for eligible T>=512, chunk64, K=V=128 BF16 contiguous operands; falls back to Triton",
+      "platform_README_mode2_is_not_current_dispatch": true,
+      "optional_PF_SPLIT_default": 0,
+      "requirements": [
+        "chunk-local cumulative log2 gates",
+        "Aqk/Akk intra-chunk matrices",
+        "BF16 rounding contract, FP32 state, disabled FMA contraction",
+        "state continuity, tail and original-model quality checks"
+      ]
+    }
+  ],
+  "owned_Qwen_reference": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/antirez-compat-audit/.deps/gufo-q2-curve-q2/src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+    "sha256": "c814538cb15699f3c0ace8d4abc4773efc6d9bbf78c0e2a663fc4554f0d0b331",
+    "upstream_base": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "includes_owned_LIE_changes": true,
+    "kernel": "WmmaCausalAttentionKernel",
+    "head_dim": 256,
+    "query_heads": 24,
+    "kv_heads": 2,
+    "Flash_head_mapping_requires_adaptation": true
+  },
+  "excluded_as_direct_ports": [
+    "EXL3 format and Q8R sidecars",
+    "Torch/Triton engine or model state",
+    "unvalidated numerical ablation defines",
+    "speculative decode results as autoregressive gain"
+  ],
+  "next_experiment_contract": {
+    "tool": "existing synapse-lie-bench",
+    "physical_input_tokens": 2048,
+    "chunk_tokens": 2048,
+    "saved_parent_binary_reused": true,
+    "old_qualified_cases_not_replayed_without_new_concern": true,
+    "input_padding_or_token_substitution": false,
+    "functional_host": ".155",
+    "canonical_matched_performance_host": ".157 only under existing coordination protocol",
+    "new_GPU_window_started": false
+  },
+  "evidence_files": {
+    "commit.json": {
+      "bytes": 9451,
+      "sha256": "5e9fc832afb84e3f42f83468f0eb2515a51404ed0eb3450760c9b66300204f2d"
+    },
+    "tree.json": {
+      "bytes": 291548,
+      "sha256": "fe6f0cd35f080c688fdfd7a844cf022db2efd067c1be06e185134c3c438555d7"
+    },
+    "observation.json": {
+      "bytes": 389,
+      "sha256": "f41f0e61e9131ab2c95abd98bd8491b4930518f17173ca7d9d5f2e9ed613fd42"
+    },
+    "selected-source.json": {
+      "bytes": 7700,
+      "sha256": "2b7b8f76722dadd5df342105fc885d6cded27598034460b48f76edc3409e9ab5"
+    },
+    "selected-source-kda-dispatch.json": {
+      "bytes": 1778,
+      "sha256": "48f04abcf51b725eadfff9fddad42518673648e1aea1c4cc043beec20033f3d4"
+    }
+  }
+}

@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The requested Kyojin source review identifies tiled dense/sparse attention,
+wide dense projections and native HIP chunked KDA as the next Flash reuse
+candidates. It distinguishes actual dispatch from README descriptions and
+external EXL3/speculative benchmarks from retained LIE results.
+[Source findings and bounded next implementation](docs/GLM53-KYOJIN-AUDIT.md).
+
 GLM prefill now also connects Qwen's shape-selected Q8 F16/I8 WMMA, including
 K128: all 417 dense calls execute the new path in the original model. Eight
 new GPU operator cases and focused native sanitizer checks pass. On the same

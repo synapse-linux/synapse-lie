@@ -1,0 +1,9 @@
+{
+  "at": "2026-10-08T17:47:19.135138+00:00",
+  "origin": "https://github.com/Yamz-Labs/kyojin",
+  "pin": "9b43d671640f227277dad68002679f9857aba336",
+  "commit_sha256": "5e9fc832afb84e3f42f83468f0eb2515a51404ed0eb3450760c9b66300204f2d",
+  "tree_sha256": "fe6f0cd35f080c688fdfd7a844cf022db2efd067c1be06e185134c3c438555d7",
+  "source_only": true,
+  "GPU_build_install_model_access": false
+}
