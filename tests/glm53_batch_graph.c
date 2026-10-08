@@ -25,6 +25,7 @@ static int inject_mha;
 static unsigned sparse_calls;
 static int inject_sparse;
 static unsigned hc_mix_calls,hc_pre_calls,hc_expand_calls,bf16_indexer_calls;
+static unsigned bf16_matrix_calls;
 static unsigned direct_q8_calls,direct_router_calls;
 static unsigned decode_groups,decode_resets;
 static unsigned decode_kda_calls,decode_dsa_calls,decode_pool_calls,decode_index_calls,decode_attention_calls;
@@ -451,6 +452,12 @@ lie_status lie_glm53_gpu_bf16_batch(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,
     if(k==16384)++hc_mix_calls;else ++bf16_indexer_calls;
     return LIE_OK;
 }
+lie_status lie_glm53_gpu_bf16_matrix(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,
+    const lie_glm53_gpu_buffer *w,uint32_t k,uint32_t m,const lie_glm53_gpu_buffer *x,
+    uint32_t t,lie_error *e) {
+    CHECK(LIE_GLM53_BF16_MATRIX && t>=32);++bf16_matrix_calls;
+    return lie_glm53_gpu_bf16_batch(g,out,w,k,m,x,t,e);
+}
 lie_status lie_glm53_gpu_hc_pre_batch(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,
     lie_glm53_gpu_buffer *split,const lie_glm53_gpu_buffer *mix,
     const lie_glm53_gpu_buffer *residual,const lie_glm53_gpu_buffer *scale,
@@ -559,6 +566,7 @@ static void reset_recording(uint32_t position) {
     mha_calls=0;inject_mha=0;
     sparse_calls=0;inject_sparse=0;
     hc_mix_calls=hc_pre_calls=hc_expand_calls=0;
+    bf16_matrix_calls=0;
     hc_decode_calls=inject_hc_decode=0;
     bf16_indexer_calls=0;
     direct_q8_calls=direct_router_calls=0;
@@ -597,6 +605,7 @@ int main(int argc,char **argv) {
     CHECK(sparse_calls==11);
     CHECK(hc_mix_calls==90*3 && hc_pre_calls==90*3 && hc_expand_calls==90*3);
     CHECK(bf16_indexer_calls==22+44+44);
+    CHECK(bf16_matrix_calls==(LIE_GLM53_BF16_MATRIX?246u:0u));
     CHECK(!direct_q8_calls && direct_router_calls==42*3 && dense_pairs==45*3);
     CHECK(route_calls==42*3 && routed_calls==42*3*3 && unique_calls==42*3);
     CHECK(map_begins==42*3 && map_ends==42*3 && groups==34*3 &&
@@ -613,6 +622,7 @@ int main(int argc,char **argv) {
     CHECK(heads_k_calls==11 && heads_v_calls==11);
     CHECK(hc_mix_calls==90 && hc_pre_calls==90 && hc_expand_calls==90);
     CHECK(bf16_indexer_calls==44);
+    CHECK(!bf16_matrix_calls);
     CHECK(!direct_q8_calls && direct_router_calls==42 && dense_pairs==45);
     /* Whole-input validation precedes all transfer/state calls. */
     tokens[2]=154880;reset_recording(4106);output[0]=-123;
@@ -642,6 +652,8 @@ int main(int argc,char **argv) {
         CHECK(!scope_active && scope_begins==1 && scope_ends==1);
         CHECK(fault_reads==1 && logit_reads==1 && live_handles==phase_handles && allocations==phase_allocations);
         if(prefill) {
+            CHECK(bf16_matrix_calls==((LIE_GLM53_BF16_MATRIX && steps[step][1]>=32)?
+                (steps[step][2]>2048?134u:112u):0u));
             CHECK(kda_chunk_calls==((LIE_GLM53_KYOJIN_KDA && steps[step][1]>=512)?34u:0u));
             CHECK(!hc_decode_calls);
             CHECK(blocks==1 && block_tokens==steps[step][1] && kda_calls==34 && dsa_calls==11);
@@ -650,6 +662,7 @@ int main(int argc,char **argv) {
             CHECK(!decode_lowrank_calls && !scalar_lowrank_calls);
             CHECK(bf16_indexer_calls==(steps[step][2]>2048?44u:22u));
         } else {
+            CHECK(!bf16_matrix_calls);
             CHECK(!kda_chunk_calls);
             CHECK(hc_decode_calls==90);
             CHECK(!blocks && !kda_calls && !dsa_calls && !map_begins && !map_ends);

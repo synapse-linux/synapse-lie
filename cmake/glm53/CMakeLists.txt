@@ -12,6 +12,10 @@ option(LIE_GLM53_GPU_SCOPES "Explicit completed-token GPU submission scope candi
 option(LIE_GLM53_QWEN_MMQ "Compile selected multi-token Qwen matrix numerical candidate" OFF)
 option(LIE_GLM53_BATCH_PREFILL "Explicit unqualified layer-wise Flash prefill candidate" OFF)
 option(LIE_GLM53_KYOJIN_KDA "Experimental BF16 chunk KDA; numerical drift is not qualified" OFF)
+option(LIE_GLM53_BF16_MATRIX "Experimental compensated BF16 matrix prefill" OFF)
+if(LIE_GLM53_BF16_MATRIX AND NOT LIE_GLM53_BATCH_PREFILL)
+  message(FATAL_ERROR "BF16 matrix candidate requires explicit batched prefill")
+endif()
 if(LIE_GLM53_KYOJIN_KDA AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Kyojin chunk KDA requires explicit batched prefill")
 endif()
@@ -133,6 +137,10 @@ if(LIE_GLM53_HIP)
     target_compile_options(lie_glm53_qwen_dense PRIVATE -Wno-unused-function)
     target_link_libraries(lie_glm53_qwen_dense PRIVATE lie_glm53)
     target_link_libraries(lie_glm53_gpu PRIVATE lie_glm53_qwen_dense)
+    set_source_files_properties("${LIE_ROOT}/src/models/glm53/bf16_matrix.hip.cpp" PROPERTIES LANGUAGE HIP)
+    add_library(lie_glm53_bf16_matrix STATIC "${LIE_ROOT}/src/models/glm53/bf16_matrix.hip.cpp")
+    target_compile_options(lie_glm53_bf16_matrix PRIVATE -ffp-contract=off)
+    target_link_libraries(lie_glm53_gpu PRIVATE lie_glm53_bf16_matrix)
     set(glm_mha_port "${LIE_ROOT}/.deps/glm53-qwen-mha-kernels-v1")
     file(READ "${LIE_ROOT}/config/glm53-qwen-mha-port.json" glm_mha_manifest)
     foreach(section files adapted)
@@ -196,6 +204,7 @@ if(LIE_GLM53_HIP)
   target_link_libraries(test_glm53_dsa_gpu PRIVATE lie_glm53_gpu m)
   add_library(lie_glm53_executor STATIC "${LIE_ROOT}/src/models/glm53/session.c")
   target_compile_definitions(lie_glm53_executor PUBLIC
+    LIE_GLM53_BF16_MATRIX=$<BOOL:${LIE_GLM53_BF16_MATRIX}>
     LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
     LIE_GLM53_BATCH_PREFILL=$<BOOL:${LIE_GLM53_BATCH_PREFILL}>
     LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>
@@ -267,6 +276,7 @@ if(BUILD_TESTING)
     PROPERTIES COMPILE_OPTIONS "-Wno-unused-parameter")
   target_link_libraries(test_glm53_session_lifetime PRIVATE lie_glm53 Threads::Threads m)
   target_compile_definitions(test_glm53_session_lifetime PRIVATE
+    LIE_GLM53_BF16_MATRIX=$<BOOL:${LIE_GLM53_BF16_MATRIX}>
     LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
     LIE_GLM53_BATCH_PREFILL=$<BOOL:${LIE_GLM53_BATCH_PREFILL}>
     LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>
@@ -285,6 +295,7 @@ if(BUILD_TESTING)
   target_include_directories(test_glm53_executor_contract PRIVATE "${LIE_ROOT}/include")
   target_link_libraries(test_glm53_executor_contract PRIVATE Threads::Threads m)
   target_compile_definitions(test_glm53_executor_contract PRIVATE
+    LIE_GLM53_BF16_MATRIX=$<BOOL:${LIE_GLM53_BF16_MATRIX}>
     LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
     LIE_GLM53_BATCH_PREFILL=$<BOOL:${LIE_GLM53_BATCH_PREFILL}>
     LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>)
@@ -295,6 +306,7 @@ if(BUILD_TESTING)
     "${LIE_ROOT}/tests/glm53_batch_graph.c")
   target_compile_options(test_glm53_batch_graph PRIVATE -Wno-unused-parameter)
   target_compile_definitions(test_glm53_batch_graph PRIVATE
+    LIE_GLM53_BF16_MATRIX=$<BOOL:${LIE_GLM53_BF16_MATRIX}>
     LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
     LIE_GLM53_BATCH_PREFILL=1 LIE_GLM53_QWEN_PROJECTIONS=1 LIE_GLM53_GPU_SCOPES=1)
   target_link_libraries(test_glm53_batch_graph PRIVATE lie_glm53 Threads::Threads m)

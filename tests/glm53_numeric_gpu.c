@@ -525,7 +525,9 @@ static void direct_batch_projection(unsigned type,unsigned k,unsigned m) {
 #include "glm53_decode_heads_gpu.inc"
 #include "glm53_decode_lowrank_gpu.inc"
 #include "glm53_hc_decode_gpu.inc"
+#include "glm53_bf16_matrix_gpu.inc"
 int main(int argc,char **argv) {
+    if(argc==2 && !strcmp(argv[1],"--bf16-matrix-only"))return bf_matrix_comparisons();
     int hc_decode_only=argc==2 && !strcmp(argv[1],"--hc-decode-only");
     int latent_only=argc==2 && !strcmp(argv[1],"--latent-prefill-only");
     int mha_only=argc==2 && !strcmp(argv[1],"--mha-only");

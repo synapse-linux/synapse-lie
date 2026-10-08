@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "tests/glm53_runtime_trace_test.py"
+  ],
+  "started": "2026-10-08T21:48:57.255977+00:00",
+  "finished": "2026-10-08T21:48:57.308679+00:00",
+  "exit_code": 0,
+  "GPU_run": false
+}

@@ -1,0 +1,49 @@
+{
+  "path": "evidence/glm53-bf16-matrix-model16k-155-r1/raw-trace.tar.gz",
+  "bytes": 15319022,
+  "sha256": "12c6c6a23e3353360a9305260ff7afe909a88af9d5e3e67dafcb70edd5e14fca",
+  "members": {
+    "glm53-bf16matrix16k-trace_agent_info.csv": {
+      "bytes": 1336,
+      "sha256": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de"
+    },
+    "glm53-bf16matrix16k-trace_domain_stats.csv": {
+      "bytes": 403,
+      "sha256": "24856c561d61b60cf95f58eda47897e2df9de77cd77acf59b10a181da777f173"
+    },
+    "glm53-bf16matrix16k-trace_hip_api_stats.csv": {
+      "bytes": 1231,
+      "sha256": "930d272d37590e2f8a3d8ea9c33b10ea74e83b00968648e7988d4c0e97b84889"
+    },
+    "glm53-bf16matrix16k-trace_hip_api_trace.csv": {
+      "bytes": 68486479,
+      "sha256": "e4c5664d31f63a953558162bacf051fd40275572d2584a3088e74a90cabbef94"
+    },
+    "glm53-bf16matrix16k-trace_kernel_stats.csv": {
+      "bytes": 13716,
+      "sha256": "341d6313b7ce4cfc8a1b8009a6985c2227e77ced9e1f529341f69f377e94f6dd"
+    },
+    "glm53-bf16matrix16k-trace_kernel_trace.csv": {
+      "bytes": 86720999,
+      "sha256": "cc638c1500ef264a68421557903f72c32ed623c816126e67d9f7cc74f17275fd"
+    },
+    "glm53-bf16matrix16k-trace_memory_allocation_stats.csv": {
+      "bytes": 255,
+      "sha256": "c265e1b609bf748af625f43f474f1c60be7cd81f1ff6cda08123aa21503b8526"
+    },
+    "glm53-bf16matrix16k-trace_memory_allocation_trace.csv": {
+      "bytes": 45502,
+      "sha256": "5a8160ca4c584725f13c1468a432ae07cf1d6e676216006980147f7e50aa75d5"
+    },
+    "glm53-bf16matrix16k-trace_memory_copy_stats.csv": {
+      "bytes": 168,
+      "sha256": "80c1580004ad60447c922fff4a345a39c147047cfbfc80a5c99fd8732e65abea"
+    },
+    "glm53-bf16matrix16k-trace_memory_copy_trace.csv": {
+      "bytes": 14522,
+      "sha256": "21c861536dce6b96499f426e7203e87f6aacf44e3c62966171beafa0132ec155"
+    }
+  },
+  "all_members_verified": true,
+  "original_raw_files_retained": true
+}

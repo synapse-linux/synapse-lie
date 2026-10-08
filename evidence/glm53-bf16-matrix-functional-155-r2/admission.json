@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-bf16-matrix-functional-155-r2",
+  "at": "2026-10-08T21:47:14.331876+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 3202106,
+    "start": 493776349,
+    "group": 3202106,
+    "state": "R"
+  },
+  "plan_sha256": "6dc0a043162d85124a29761eb510c407a916700fdcbb3396db919c3e15e690f4",
+  "preflight": {
+    "at": "2026-10-08T21:47:14.331867+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      48.0
+    ]
+  }
+}

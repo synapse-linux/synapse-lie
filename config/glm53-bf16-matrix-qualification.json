@@ -1,0 +1,539 @@
+{
+  "schema": "synapse-lie.glm53-bf16-matrix-qualification.v1",
+  "created": "2026-10-08T21:54:27.752520+00:00",
+  "checkpoint_parent": "b1e5d723a5efaa423c51d44fcf1dfb5b88605191",
+  "candidate_binary_sha256": "8521151a6f25e8a1f6edbc84e7d257441ff634a06555b6a9a9d739e0ace97e19",
+  "reference_binary_sha256": "1cbbf447507f07ff12fcd890bd2c3c5b80744bd5077b14aa1398be6dcd2942d1",
+  "model_plan_sha256": "16e3ea8a80cfb8179bfff1664b0c5d9addcdfc4d23271dc81b300c013cf04454",
+  "implementation": "First-party BF16 weights/F32 input matrix, transient triple BF16 mantissa decomposition;128-column partials and compensated F32 merge. No weight repack, no new persistent buffers. Opt-in PREFILL>=32 only.",
+  "reference_material": {
+    "Kyojin": "9b43d671640f227277dad68002679f9857aba336 hgemm.cu: wide matrix policy; not its F16-only contract or library runtime",
+    "owned_Qwen": "qwen_dense_body.hip.inc: LDS tiling/swizzle, overlapped prefetch and WMMA scheduling"
+  },
+  "component": {
+    "r1": {
+      "records": [
+        {
+          "event": "BF16_matrix",
+          "columns": 32,
+          "rows": 13,
+          "tokens": 1,
+          "outputs": 13,
+          "changed": 0,
+          "outside": 0,
+          "max_abs_delta": 0,
+          "relative_l2": 0,
+          "FP64_samples": 13,
+          "FP64_outside": 0,
+          "FP64_peak": 0,
+          "reference_seconds": 0.001193352,
+          "candidate_seconds": 0.000178205,
+          "mapped_weight_bytes": 832,
+          "GPU_input_bytes": 128,
+          "original_model": false,
+          "canonical_performance": false
+        },
+        {
+          "event": "BF16_matrix",
+          "columns": 128,
+          "rows": 67,
+          "tokens": 17,
+          "outputs": 1139,
+          "changed": 1012,
+          "outside": 0,
+          "max_abs_delta": 7.152557373046875e-07,
+          "relative_l2": 3.3662679387278643e-07,
+          "FP64_samples": 1139,
+          "FP64_outside": 0,
+          "FP64_peak": 8.287925012950836e-07,
+          "reference_seconds": 1.5009e-05,
+          "candidate_seconds": 1.3255e-05,
+          "mapped_weight_bytes": 17152,
+          "GPU_input_bytes": 8704,
+          "original_model": false,
+          "canonical_performance": false
+        },
+        {
+          "event": "BF16_matrix",
+          "columns": 16384,
+          "rows": 24,
+          "tokens": 2048,
+          "outputs": 49152,
+          "changed": 46543,
+          "outside": 6291,
+          "max_abs_delta": 0.0012645721435546875,
+          "relative_l2": 4.3779934477206244e-05,
+          "FP64_samples": 1024,
+          "FP64_outside": 146,
+          "FP64_peak": 0.00079040835152,
+          "reference_seconds": 0.010825418,
+          "candidate_seconds": 0.001302878,
+          "mapped_weight_bytes": 786432,
+          "GPU_input_bytes": 134217728,
+          "original_model": false,
+          "canonical_performance": false
+        },
+        {
+          "event": "BF16_matrix",
+          "columns": 4096,
+          "rows": 128,
+          "tokens": 2048,
+          "outputs": 262144,
+          "changed": 247941,
+          "outside": 0,
+          "max_abs_delta": 0.00014400482177734375,
+          "relative_l2": 1.0187334899895024e-05,
+          "FP64_samples": 1024,
+          "FP64_outside": 0,
+          "FP64_peak": 9.403469771562811e-05,
+          "reference_seconds": 0.010480921,
+          "candidate_seconds": 0.000371508,
+          "mapped_weight_bytes": 1048576,
+          "GPU_input_bytes": 33554432,
+          "original_model": false,
+          "canonical_performance": false
+        },
+        {
+          "event": "BF16_matrix",
+          "columns": 1536,
+          "rows": 4096,
+          "tokens": 2048,
+          "outputs": 8388608,
+          "changed": 7909056,
+          "outside": 0,
+          "max_abs_delta": 3.695487976074219e-05,
+          "relative_l2": 3.5843688618521486e-06,
+          "FP64_samples": 1024,
+          "FP64_outside": 0,
+          "FP64_peak": 2.1784620829023993e-05,
+          "reference_seconds": 0.055942542,
+          "candidate_seconds": 0.003449631,
+          "mapped_weight_bytes": 12582912,
+          "GPU_input_bytes": 12582912,
+          "original_model": false,
+          "canonical_performance": false
+        },
+        {
+          "event": "BF16_matrix",
+          "columns": 4096,
+          "rows": 32,
+          "tokens": 2048,
+          "outputs": 65536,
+          "changed": 61992,
+          "outside": 0,
+          "max_abs_delta": 0.00013971328735351562,
+          "relative_l2": 1.0192451396047123e-05,
+          "FP64_samples": 1024,
+          "FP64_outside": 0,
+          "FP64_peak": 0.00011225222477584396,
+          "reference_seconds": 0.003412281,
+          "candidate_seconds": 0.000213332,
+          "mapped_weight_bytes": 262144,
+          "GPU_input_bytes": 33554432,
+          "original_model": false,
+          "canonical_performance": false
+        },
+        {
+          "event": "BF16_matrix_summary",
+          "checks": 43833466,
+          "outside": 6291,
+          "FP64_samples": 5248,
+          "FP64_outside": 146,
+          "pass": false
+        }
+      ],
+      "command": {
+        "command": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-candidate/test_glm53_numeric_gpu",
+          "--bf16-matrix-only"
+        ],
+        "exit_code": 1,
+        "guard_reason": null,
+        "cpu_peak": 53.625,
+        "finished": "2026-10-08T21:45:19.904995+00:00"
+      },
+      "strong_closure": {
+        "at": "2026-10-08T21:45:28.324267+00:00",
+        "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+        "release_sha256": "56fc5668131a21cb6c2f9a518f1469bb2cd465a7fbca57ca356611acc514b701",
+        "supervisor_retired": true,
+        "child_retired": true,
+        "group_retired": true,
+        "kfd_clients": [],
+        "original_lease_free": true,
+        "artifacts_verified": true,
+        "actual_gpu_exit_code": 1
+      }
+    },
+    "r2": {
+      "records": [
+        {
+          "event": "BF16_matrix",
+          "columns": 32,
+          "rows": 13,
+          "tokens": 1,
+          "outputs": 13,
+          "changed": 0,
+          "outside": 0,
+          "max_abs_delta": 0,
+          "relative_l2": 0,
+          "FP64_samples": 13,
+          "FP64_outside": 0,
+          "FP64_peak": 0,
+          "reference_seconds": 0.001269676,
+          "candidate_seconds": 0.00021295,
+          "mapped_weight_bytes": 832,
+          "GPU_input_bytes": 128,
+          "original_model": false,
+          "canonical_performance": false
+        },
+        {
+          "event": "BF16_matrix",
+          "columns": 128,
+          "rows": 67,
+          "tokens": 17,
+          "outputs": 1139,
+          "changed": 1012,
+          "outside": 0,
+          "max_abs_delta": 7.152557373046875e-07,
+          "relative_l2": 3.3662679387278643e-07,
+          "FP64_samples": 1139,
+          "FP64_outside": 0,
+          "FP64_peak": 8.287925012950836e-07,
+          "reference_seconds": 2.0988e-05,
+          "candidate_seconds": 1.9507e-05,
+          "mapped_weight_bytes": 17152,
+          "GPU_input_bytes": 8704,
+          "original_model": false,
+          "canonical_performance": false
+        },
+        {
+          "event": "BF16_matrix",
+          "columns": 16384,
+          "rows": 24,
+          "tokens": 2048,
+          "outputs": 49152,
+          "changed": 44424,
+          "outside": 0,
+          "max_abs_delta": 1.3828277587890625e-05,
+          "relative_l2": 5.532001073904418e-07,
+          "FP64_samples": 1024,
+          "FP64_outside": 0,
+          "FP64_peak": 4.900541089369881e-06,
+          "reference_seconds": 0.010874351,
+          "candidate_seconds": 0.001276048,
+          "mapped_weight_bytes": 786432,
+          "GPU_input_bytes": 134217728,
+          "original_model": false,
+          "canonical_performance": false
+        },
+        {
+          "event": "BF16_matrix",
+          "columns": 4096,
+          "rows": 128,
+          "tokens": 2048,
+          "outputs": 262144,
+          "changed": 235761,
+          "outside": 0,
+          "max_abs_delta": 5.7220458984375e-06,
+          "relative_l2": 4.831109425912835e-07,
+          "FP64_samples": 1024,
+          "FP64_outside": 0,
+          "FP64_peak": 3.4356376570343627e-06,
+          "reference_seconds": 0.008732697,
+          "candidate_seconds": 0.000369214,
+          "mapped_weight_bytes": 1048576,
+          "GPU_input_bytes": 33554432,
+          "original_model": false,
+          "canonical_performance": false
+        },
+        {
+          "event": "BF16_matrix",
+          "columns": 1536,
+          "rows": 4096,
+          "tokens": 2048,
+          "outputs": 8388608,
+          "changed": 7446534,
+          "outside": 0,
+          "max_abs_delta": 3.0994415283203125e-06,
+          "relative_l2": 3.883865351220408e-07,
+          "FP64_samples": 1024,
+          "FP64_outside": 0,
+          "FP64_peak": 1.8634759806346324e-06,
+          "reference_seconds": 0.05359499,
+          "candidate_seconds": 0.003659476,
+          "mapped_weight_bytes": 12582912,
+          "GPU_input_bytes": 12582912,
+          "original_model": false,
+          "canonical_performance": false
+        },
+        {
+          "event": "BF16_matrix",
+          "columns": 4096,
+          "rows": 32,
+          "tokens": 2048,
+          "outputs": 65536,
+          "changed": 58869,
+          "outside": 0,
+          "max_abs_delta": 5.7220458984375e-06,
+          "relative_l2": 4.808259943140337e-07,
+          "FP64_samples": 1024,
+          "FP64_outside": 0,
+          "FP64_peak": 3.6334714614838504e-06,
+          "reference_seconds": 0.003434332,
+          "candidate_seconds": 0.000224272,
+          "mapped_weight_bytes": 262144,
+          "GPU_input_bytes": 33554432,
+          "original_model": false,
+          "canonical_performance": false
+        },
+        {
+          "event": "BF16_matrix_summary",
+          "checks": 43833466,
+          "outside": 0,
+          "FP64_samples": 5248,
+          "FP64_outside": 0,
+          "pass": true
+        }
+      ],
+      "command": {
+        "command": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-candidate/test_glm53_numeric_gpu",
+          "--bf16-matrix-only"
+        ],
+        "exit_code": 0,
+        "guard_reason": null,
+        "cpu_peak": 51.125,
+        "finished": "2026-10-08T21:47:14.846629+00:00"
+      },
+      "strong_closure": {
+        "at": "2026-10-08T21:47:23.876474+00:00",
+        "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+        "release_sha256": "7abc05d9117fd150449aca4972efcaa48292a9a83b0a844d681a97b9e2c90bd9",
+        "supervisor_retired": true,
+        "child_retired": true,
+        "group_retired": true,
+        "kfd_clients": [],
+        "original_lease_free": true,
+        "artifacts_verified": true,
+        "actual_gpu_exit_code": 0
+      }
+    }
+  },
+  "model": {
+    "contract": {
+      "suite": "core",
+      "execution": "shared-reactive-core",
+      "mode": "ar",
+      "vision_model": "",
+      "mtp_model": "",
+      "mtp_draft_tokens_requested": 0,
+      "dense_sampling": "owned-C17-greedy; GLM-template-Low",
+      "synthetic": false,
+      "cache_policy": "off",
+      "prefix_cache_bytes": 0,
+      "ssd_quota_bytes": 0,
+      "ssd_staging_bytes": 0,
+      "context_capacity": 32768,
+      "prefill_chunk": 2048,
+      "users": 1,
+      "output_limit": 128,
+      "warmups": 0,
+      "repetitions": 1,
+      "input_kind": "physical-tokens",
+      "physical_prompt_tokens": 16384,
+      "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5"
+    },
+    "measures": {
+      "glm53-hc-decode-model16k-155-r1": {
+        "prefill_seconds": 86.899924932,
+        "prefill_tokens_per_second": 188.53871292547873,
+        "decode_seconds": 13.21497869,
+        "decode_tokens_per_second": 9.685978540159114,
+        "first_token_seconds": 91.443065678,
+        "total_job_seconds": 106.146095755
+      },
+      "glm53-kda-chunk-model16k-155-r1": {
+        "prefill_seconds": 82.870396996,
+        "prefill_tokens_per_second": 197.70630519352798,
+        "decode_seconds": 13.313600393,
+        "decode_tokens_per_second": 9.614228775207915,
+        "first_token_seconds": 105.027764778,
+        "total_job_seconds": 119.887951709
+      },
+      "glm53-bf16-matrix-model16k-155-r1": {
+        "prefill_seconds": 74.130763142,
+        "prefill_tokens_per_second": 221.01485679590118,
+        "decode_seconds": 16.809666374,
+        "decode_tokens_per_second": 7.614666296886256,
+        "first_token_seconds": 80.744779606,
+        "total_job_seconds": 98.89900053
+      }
+    },
+    "prefill_rate_gain_percent": 11.78948318292492,
+    "prefill_seconds_saved": 8.73963385399999,
+    "BF16_parent": {
+      "name": "Original BF16 groups",
+      "calls": 1050,
+      "duration_ns": 13031104615,
+      "kernel_sum_percent": 15.749991017920884
+    },
+    "BF16_candidate": {
+      "name": "Compensated BF16 matrix",
+      "calls": 1050,
+      "duration_ns": 1673897476,
+      "kernel_sum_percent": 2.2708149101565924
+    },
+    "BF16_kernel_reduction_percent": 87.15460027791359,
+    "output_comparison": {
+      "exact_IDs": false,
+      "matched_prefix_tokens": 12,
+      "first_difference_index": 12,
+      "candidate_ID_at_difference": 518,
+      "control_ID_at_difference": 220,
+      "candidate_tokens": 128,
+      "control_tokens": 128,
+      "same_token_count": true,
+      "same_finish": true,
+      "independent_quality_qualification": false
+    },
+    "projection_invocations": {
+      "prefill": 6458,
+      "prefill_chunks": 8,
+      "prefill_projection_kernel_calls": 6122,
+      "decode_total": 103680,
+      "decode_per_token": 810
+    },
+    "decode_longest": [
+      {
+        "kernel": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)8, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+        "seconds": 2.85880374,
+        "start_ns": 4938029843634472,
+        "end_ns": 4938032702438212
+      },
+      {
+        "kernel": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)8, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+        "seconds": 0.123172179,
+        "start_ns": 4938026240744894,
+        "end_ns": 4938026363917073
+      }
+    ],
+    "hipHostRegister_seconds": {
+      "parent": 18.545561926,
+      "candidate": 5.736167435
+    },
+    "command": {
+      "command": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "1100000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/glm53-bf16-matrix-model16k-155-r1/bench.jsonl"
+      ],
+      "exit_code": 0,
+      "guard_reason": null,
+      "cpu_peak": 94.875,
+      "finished": "2026-10-08T21:51:56.328554+00:00"
+    },
+    "strong_closure": {
+      "at": "2026-10-08T21:52:26.631279+00:00",
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "release_sha256": "d51373f9e756d5cbad87375b2b8b72c0f34055c50613a699fe93f39a17b98bab",
+      "supervisor_retired": true,
+      "child_retired": true,
+      "group_retired": true,
+      "kfd_clients": [],
+      "original_lease_free": true,
+      "artifacts_verified": true,
+      "actual_gpu_exit_code": 0
+    }
+  },
+  "host_tests": {
+    "release-host-tests": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-mmq-candidate",
+        "-R",
+        "^glm53_(batch_layout|batch_graph|session_lifetime|executor_contract)$",
+        "--output-on-failure"
+      ],
+      "started": "2026-10-08T21:49:22.544131+00:00",
+      "finished": "2026-10-08T21:49:22.824283+00:00",
+      "exit_code": 0,
+      "GPU_run": false
+    },
+    "sanitized-host-tests": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-mmq-host-sanitized",
+        "-R",
+        "^glm53_(batch_layout|batch_graph|session_lifetime|executor_contract)$",
+        "--output-on-failure"
+      ],
+      "started": "2026-10-08T21:49:24.711889+00:00",
+      "finished": "2026-10-08T21:49:25.136158+00:00",
+      "exit_code": 0,
+      "GPU_run": false
+    },
+    "trace-analyzer-tests": {
+      "argv": [
+        "python3",
+        "tests/glm53_runtime_trace_test.py"
+      ],
+      "started": "2026-10-08T21:48:57.255977+00:00",
+      "finished": "2026-10-08T21:48:57.308679+00:00",
+      "exit_code": 0,
+      "GPU_run": false
+    },
+    "default-off-host-test": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-mmq-default-host",
+        "-R",
+        "^glm53_batch_graph$",
+        "--output-on-failure"
+      ],
+      "started": "2026-10-08T21:54:25.393558+00:00",
+      "finished": "2026-10-08T21:54:25.581526+00:00",
+      "exit_code": 0,
+      "GPU_run": false
+    }
+  },
+  "numerical_operator_tolerance": {
+    "absolute": 8e-05,
+    "relative": 5e-05,
+    "unchanged": true
+  },
+  "quality_qualified": false,
+  "default_option": "OFF",
+  "limits": [
+    "Synthetic numerical pass does not qualify whole-model quality; parent Kyojin KDA remains numerically experimental.",
+    "Very small activation residuals may underflow in BF16; full F32 domain equivalence is not claimed.",
+    "One cold instrumented .155 original16K sample; not a .157 rate, causal decode estimate or broad context curve.",
+    "All elapsed time and slow dispatches retained; no time subtracted and no outlier removed.",
+    "No native long-context/state/semantic/terminal-task acceptance implied."
+  ]
+}

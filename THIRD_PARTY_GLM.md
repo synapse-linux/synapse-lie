@@ -1,5 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The BF16 matrix experiment is first-party HIP code using the owned Qwen
+LDS/WMMA scheduling experience. Kyojin `hgemm.cu` at9b43d671640f motivates
+the wide-matrix policy; its F16-only library call/tuning/runtime is not copied.
+Original BF16 weights, triple transient activation decomposition and
+compensated128-column partials are documented in
+[the implementation report](docs/GLM53-BF16-MATRIX.md). The existing Gufo/Qwen
+selected-source notices below continue to apply. No new dependency is added.
+
 The KDA chunk component selects Kyojin's native `kda_fused_h.hip` at
 `9b43d671640f227277dad68002679f9857aba336`, with the upstream MIT notices
 of Turboderp and Flash Linear Attention. Namespace linkage and removal of

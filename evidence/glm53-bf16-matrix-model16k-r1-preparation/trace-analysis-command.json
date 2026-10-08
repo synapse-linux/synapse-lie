@@ -1,0 +1,6 @@
+{
+  "at": "2026-10-08T21:55:01.082466+00:00",
+  "command": "python3 tools/analyze-glm53-runtime-trace.py --directory evidence/glm53-bf16-matrix-model16k-155-r1 --control evidence/glm53-kda-chunk-model16k-155-r1/bench.jsonl --output config/glm53-bf16-matrix-model16k-attribution.json --trace-prefix glm53-bf16matrix16k-trace --decode-selector parallel --expert-prefill compact --dense-prefill wmma --attention-prefill dense-mha-sparse --prompt-tokens 16384 --hc-decode --kda-chunk --bf16-matrix",
+  "actual_exit_code": 0,
+  "GPU_run": false
+}

@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM5.3 C17 model admission and state contract
 
+`LIE_GLM53_BF16_MATRIX` is a separate default-OFF PREFILL32..2048 candidate.
+C17 binds original BF16 rank2 roles; the owned GPU wrapper checks complete
+extents, ownership, input16/output4-byte alignment and writable output.
+Output must not overlap either input; all three exclude the active route
+map before launching. Transient
+three-term activation decomposition and compensated128-column WMMA partials
+use block-local storage only. No public ABI, metrics, persistent state,
+44-buffer plan, allocation or snapshot contract changes. DECODE and small
+PREFILL tails keep their previous dispatch, including one-token PREFILL.
+Existing FIFO completion, cancellation and drain/poison rules apply. GPU
+operator tolerances pass for the recorded cases; full-model output differs
+and entire-F32-domain or quality equivalence is not claimed.
+[Implementation and exact evidence](GLM53-BF16-MATRIX.md).
+
 `LIE_GLM53_KYOJIN_KDA` is a separate default-OFF arithmetic experiment. C17
 selects chunk64 KDA only for PREFILL512..2048 and validates the bounded plan
 against retired GB_EXPERT. At2048 it reuses239,337,472 bytes without a new

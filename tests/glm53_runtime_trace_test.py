@@ -190,6 +190,27 @@ class TraceIntervals(unittest.TestCase):
         hc_check = lambda: MODULE.verify_projection_inventory(
             hc, 'compact', 1, 'wmma', 'dense-mha-sparse', 8, True)
         self.assertEqual(hc_check()['decode_per_token'], 810)
+        matrix = copy.deepcopy(hc)
+        for stage in matrix['prefill']['stages']:
+            if stage['name'] == 'Original BF16 groups':
+                stage['name'] = 'Compensated BF16 matrix'
+        matrix_check = lambda: MODULE.verify_projection_inventory(
+            matrix, 'compact', 1, 'wmma', 'dense-mha-sparse', 8, True, True)
+        self.assertEqual(matrix_check()['prefill'], 6458)
+        self.assertEqual(MODULE.category('void glm53_bf16_matrix::project<32,32,1,2>(...)'),
+                         'Compensated BF16 matrix')
+        with self.assertRaises(AssertionError):
+            MODULE.verify_projection_inventory(matrix, 'compact', 1, 'wmma', 'dense-mha-sparse', 8, True)
+        matrix['decode']['stages'].append({'name': 'Compensated BF16 matrix', 'calls': 1})
+        with self.assertRaises(AssertionError):
+            matrix_check()
+        matrix['decode']['stages'].pop()
+        for stage in matrix['prefill']['stages']:
+            if stage['name'] == 'Compensated BF16 matrix':
+                stage['calls'] -= 1
+        matrix['prefill']['stages'].append({'name': 'Original BF16 groups', 'calls': 1})
+        with self.assertRaises(AssertionError):
+            matrix_check()
         with self.assertRaises(AssertionError):
             MODULE.verify_projection_inventory(hc, 'compact', 1, 'wmma', 'dense-mha-sparse', 8)
         hc['prefill']['stages'].append({'name': 'Flash BF16 mHC decode', 'calls': 1})

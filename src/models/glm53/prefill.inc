@@ -39,6 +39,11 @@ static lie_status batch_matrix(lie_glm53_session *s,unsigned layer,
     if(routed || unique || t->rank!=2)
         return fail(e,LIE_UNSUPPORTED,"Unsupported Flash batched fallback projection");
     if(t->type==30) {
+#if LIE_GLM53_BF16_MATRIX
+        if(tokens>=32)
+            return lie_glm53_gpu_bf16_matrix(s->gpu,out,w,(uint32_t)t->ne[0],
+                (uint32_t)t->ne[1],x,tokens,e);
+#endif
         return lie_glm53_gpu_bf16_batch(s->gpu,out,w,(uint32_t)t->ne[0],
             (uint32_t)t->ne[1],x,tokens,e);
     }

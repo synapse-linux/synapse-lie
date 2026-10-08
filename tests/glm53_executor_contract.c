@@ -122,7 +122,9 @@ int main(void){
     CHECK(lie_model_get_info(m,&mi,&e)==LIE_OK && mi.vocab_tokens==8 && mi.native_batch_capacity==1 && mi.session_bytes==99);
 #if LIE_GLM53_BATCH_PREFILL
     CHECK(mi.deferred_workspace_bytes>0);
-#if LIE_GLM53_KYOJIN_KDA
+#if LIE_GLM53_BF16_MATRIX
+    CHECK(!strcmp(lie_backend_name(),"LIE-owned-GLM53-HIP-BF16matrix-prefill-candidate"));
+#elif LIE_GLM53_KYOJIN_KDA
     CHECK(!strcmp(lie_backend_name(),"LIE-owned-GLM53-HIP-KyojinKDA-prefill-candidate"));
     CHECK(strstr(lie_backend_source_pin(),"Kyojin chunk KDA: 9b43d671640f227277dad68002679f9857aba336"));
 #else

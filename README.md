@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM's compensated BF16 matrix candidate raises the same original16K .155
+prefill from197.706 to221.015 token/s (+11.789%); BF16 kernel time falls
+13.031→1.674s. The complete job is98.899s versus119.888s. Decode is slower
+at7.615 versus9.614 token/s, including a2.859s Q8 dispatch. Component tests
+pass unchanged tolerances after correcting the long accumulation; model
+output still diverges and whole-model quality remains open. The option is
+default OFF, PREFILL-only, with original weights and no new persistent buffer.
+[Full table, preserved failures and next targets](docs/GLM53-BF16-MATRIX.md).
+
 GLM now has an experimental Kyojin chunk64 KDA path for PREFILL>=512,
 with native fused recurrence and off-diagonal preparation. On the unchanged
 original16K .155 diagnostic, prefill rises188.539→197.706 token/s and KDA

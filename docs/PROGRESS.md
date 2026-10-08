@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash compensated BF16 matrix experiment —2026-10-08.
+Kyojin wide-matrix policy and owned Qwen tiling inform a first-party BF16/F32
+projection, retaining three transient activation terms and original weights.
+R1 long accumulation preserves exit1/6291 GPU-array and146 FP64 violations.
+R2 compensated128-column partials passes all6 cases/5248 FP64 dots at original
+tolerance; no new persistent buffers. Default-OFF C17 dispatch covers only
+PREFILL>=32, with zero matrix calls in DECODE and smaller tails retained.
+Only new original16K candidate8521151a runs. Same2048 chunks/TG128/C1/cache0;
+PP82.870397→74.130763s,197.706→221.015 token/s (+11.789%). All1050 BF16 calls
+trace13.031105→1.673897s. TG16.809666s/7.615 token/s is worse and includes
+a2.858804s Q8 dispatch, not removed. Whole job119.887952→98.899001s also
+includes unchanged registration falling18.545562→5.736167s. Output changes
+after12 IDs, original quality remains unqualified. Host release/native
+sanitizers4/4 each, default-OFF graph1/1, analyzer12/12. Component/model
+windows fully closed, model6stats unchanged; no .157 use, cleanup or waiting.
+[Full evidence, comparison and remaining work](GLM53-BF16-MATRIX.md).
+
 Flash Kyojin chunk KDA experiment —2026-10-08.
 Owner priority moves to Kyojin for applicable GLM optimizations. Two native
 HIP numerical bodies are selected at9b43d671, with C17 prefill>=512 dispatch

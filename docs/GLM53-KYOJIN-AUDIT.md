@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Kyojin review for original-weight GLM5.3-Flash
 
+The next wide-matrix adaptation replaces original BF16 dot groups with
+first-party compensated WMMA, preserving original weights. Same16K prefill
+197.706→221.015 token/s; decode7.615 is worse and output differs. The exact
+comparison, quality limits and remaining targets are in
+[the BF16 matrix report](GLM53-BF16-MATRIX.md).
+
 The owner now makes Kyojin the primary optimization reference. The later
 chunk KDA port imports two native numerical bodies with phase-specific C17
 dispatch; its original16K diagnostic improves prefill but retains numerical
