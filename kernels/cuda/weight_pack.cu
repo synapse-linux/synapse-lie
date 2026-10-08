@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: MIT AND Apache-2.0
-// qmm.pack/tile_words and original experts_pack.cu at TensorFold
+// qmm.pack/tile_words, original experts_pack.cu and cuda/nvfp4/experts.py::_pack at TensorFold
 // 17c73e189f5e6a5304cda7ea37f086f9c49b4788; frozen LICENSE/NOTICE retained.
 // C ABI/checked composition is first-party MIT. No CPU model forward.
 #include "lie/cuda_weight_pack.h"
+#include "lie/nvfp4_expert.h"
 #include <cuda_runtime.h>
 #include <cuda_bf16.h>
 #include <cstdio>
@@ -127,6 +128,59 @@ extern "C" lie_status lie_cuda_expert_stack_enqueue(const lie_cuda_expert_stack_
         s=result(cudaMemcpy2DAsync((unsigned char*)a->output.data+(size_t)i*sizes.block_bytes,
             (size_t)a->matrices*sizes.block_bytes,a->input[i].data,sizes.block_bytes,sizes.block_bytes,
             (size_t)sizes.blocks,cudaMemcpyDeviceToDevice,(cudaStream_t)a->stream),e);
+        if(s!=LIE_OK)return s;
+    }
+    return LIE_OK;
+}
+namespace {
+/* Byte permutation of pinned cuda/nvfp4/experts.py::_pack. One CUDA block
+ * writes one 32-output x 32-input expert block: 128 code words, then 16
+ * words containing the 64 original E4M3 scale bytes. */
+__global__ void nvfp4_expert_pack_kernel(const uint8_t *codes,const uint8_t *scales,uint32_t *out,
+                                         uint32_t n,uint32_t k,uint32_t nb,uint32_t kg) {
+    uint32_t g=blockIdx.x,cb=blockIdx.y,expert=blockIdx.z,i=threadIdx.x;
+    if(i>=144)return;
+    uint32_t word=0;
+    if(i<128) {
+        uint32_t gq=i/16,t=(i/4)%4,j=i%4;
+        uint32_t row=cb*32+j*8+gq;
+        for(uint32_t h=0;h<2;++h)for(uint32_t q=0;q<4;++q) {
+            uint32_t col=g*32+h*16+t*4+q;
+            uint64_t at=((uint64_t)expert*n+row)*(k/2)+col/2;
+            uint32_t nib=(codes[at]>>(4*(col&1u)))&15u;
+            uint32_t slot=2*h+q/2+4*(q&1u);
+            word|=nib<<(4*slot);
+        }
+    } else {
+        for(uint32_t b=0;b<4;++b) {
+            uint32_t x=(i-128)*4+b,t=x/16,h=(x/8)%2,j=(x/2)%4,c=x%2;
+            uint32_t row=cb*32+j*8+t*2+c;
+            uint64_t at=((uint64_t)expert*n+row)*(k/16)+g*2+h;
+            word|=(uint32_t)scales[at]<<(8*b);
+        }
+    }
+    uint64_t block=((uint64_t)expert*nb+cb)*kg+g;
+    out[block*144+i]=word;
+}
+}
+extern "C" lie_status lie_cuda_nvfp4_expert_pack_enqueue(const lie_cuda_nvfp4_expert_pack_args *a,lie_error *e) {
+    lie_cuda_nvfp4_expert_pack_sizes sizes;
+    lie_status s=lie_cuda_nvfp4_expert_pack_validate(a,&sizes,e);if(s!=LIE_OK)return s;
+    dim3 grid(a->columns/32,a->rows/32,a->experts);
+    nvfp4_expert_pack_kernel<<<grid,160,0,(cudaStream_t)a->stream>>>(
+        (const uint8_t*)a->codes.data,(const uint8_t*)a->scales.data,(uint32_t*)a->output.data,
+        a->rows,a->columns,a->rows/32,a->columns/32);
+    return result(cudaGetLastError(),e);
+}
+extern "C" lie_status lie_cuda_nvfp4_expert_stack_enqueue(const lie_cuda_nvfp4_expert_stack_args *a,lie_error *e) {
+    lie_cuda_nvfp4_expert_pack_sizes sizes;
+    lie_status s=lie_cuda_nvfp4_expert_stack_validate(a,&sizes,e);if(s!=LIE_OK)return s;
+    const lie_cuda_span inputs[]={a->gate,a->up};
+    for(uint32_t i=0;i<2;++i) {
+        s=result(cudaMemcpy2DAsync((unsigned char*)a->output.data+i*LIE_NVFP4_EXPERT_BLOCK_BYTES,
+            2*LIE_NVFP4_EXPERT_BLOCK_BYTES,inputs[i].data,LIE_NVFP4_EXPERT_BLOCK_BYTES,
+            LIE_NVFP4_EXPERT_BLOCK_BYTES,(size_t)sizes.blocks,cudaMemcpyDeviceToDevice,
+            (cudaStream_t)a->stream),e);
         if(s!=LIE_OK)return s;
     }
     return LIE_OK;

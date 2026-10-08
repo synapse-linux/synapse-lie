@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt NVFP4 GPU pack source — 2026-10-09
+
+The C-ABI weight-preparation library now has checked CUDA operations for the
+original routed NVFP4 layout. The first writes the `[E,N/32,K/32,144]` block
+array from resident U8 codes and E4M3 scale bytes. The second interlaces
+separately packed gate and up into `[E,N/32,K/32,2,144]`, preserving the
+original `pack` then `torch.stack` order; down stays single-slot. Sources and
+outputs remain creator-owned loans on one stream. The preparation owner now
+obtains every routed expert's checkpoint tensors from the pinned source,
+stacks the code/scale arrays on the GPU, packs gate and up before interlacing
+them, packs down, and publishes separate F32 global scale arrays. A failed
+preparation poisons the scope and retains outstanding loans for checked close.
+The complete ModelOpt loader, router, shared expert and grouped forward remain
+disconnected. There is no local `nvcc`, CUDA build or model run; the CPU byte
+permutation remains a layout reference, not the selected GPU loading route.
+[Parity scope](ALGORITHM-PARITY.md#modelopt-nvfp4-gpu-pack-source--2026-10-09).
+
 ## ModelOpt text catalogue source — 2026-10-09
 
 A new C17 metadata owner now selects the ModelOpt text-backbone sources across

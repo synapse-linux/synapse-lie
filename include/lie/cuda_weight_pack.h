@@ -77,6 +77,30 @@ typedef struct {
 } lie_cuda_expert_stack_args;
 lie_status lie_cuda_expert_stack_validate(const lie_cuda_expert_stack_args *,lie_cuda_expert_pack_sizes *,lie_error *);
 lie_status lie_cuda_expert_stack_enqueue(const lie_cuda_expert_stack_args *,lie_error *);
+/* Original cuda/nvfp4/experts.py::pack, followed by make()'s gate/up stack.
+ * Codes [E,N,K/2] U8 and scales [E,N,K/16] E4M3 bytes are already resident
+ * on the borrowed compute queue. Pack produces [E,N/32,K/32,144] U32; stack
+ * interlaces two such arrays as [E,N/32,K/32,2,144]. Per-expert global F32
+ * scales are separate, as in the original. No host staging or wait. */
+typedef struct {
+    uint32_t abi_version,struct_bytes,experts,rows,columns;void *stream;
+    lie_cuda_span codes,scales,output;
+} lie_cuda_nvfp4_expert_pack_args;
+typedef struct {
+    uint64_t codes,scales,output,blocks;
+} lie_cuda_nvfp4_expert_pack_sizes;
+lie_status lie_cuda_nvfp4_expert_pack_plan(const lie_cuda_nvfp4_expert_pack_args *,
+                                           lie_cuda_nvfp4_expert_pack_sizes *,lie_error *);
+lie_status lie_cuda_nvfp4_expert_pack_validate(const lie_cuda_nvfp4_expert_pack_args *,
+                                               lie_cuda_nvfp4_expert_pack_sizes *,lie_error *);
+lie_status lie_cuda_nvfp4_expert_pack_enqueue(const lie_cuda_nvfp4_expert_pack_args *,lie_error *);
+typedef struct {
+    uint32_t abi_version,struct_bytes,experts,rows,columns;void *stream;
+    lie_cuda_span gate,up,output;
+} lie_cuda_nvfp4_expert_stack_args;
+lie_status lie_cuda_nvfp4_expert_stack_validate(const lie_cuda_nvfp4_expert_stack_args *,
+                                                lie_cuda_nvfp4_expert_pack_sizes *,lie_error *);
+lie_status lie_cuda_nvfp4_expert_stack_enqueue(const lie_cuda_nvfp4_expert_stack_args *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

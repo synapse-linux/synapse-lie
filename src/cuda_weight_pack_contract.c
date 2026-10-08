@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/cuda_weight_pack.h"
+#include "lie/nvfp4_expert.h"
 #include <stdio.h>
 static lie_status fail(lie_error *e,lie_status s,const char *m) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",m);
@@ -114,6 +115,47 @@ lie_status lie_cuda_expert_stack_validate(const lie_cuda_expert_stack_args *a,li
     for(uint32_t i=0;i<a->matrices;++i)if(!span(a->input[i],sizes.output,4) ||
         overlap(a->input[i],sizes.output,a->output,sizes.output*a->matrices))
         return fail(e,LIE_INVALID,"Invalid or overlapping CUDA original expert stack input");
+    *out=sizes;return LIE_OK;
+}
+lie_status lie_cuda_nvfp4_expert_pack_plan(const lie_cuda_nvfp4_expert_pack_args *a,
+                                           lie_cuda_nvfp4_expert_pack_sizes *out,lie_error *e) {
+    if(!a || !out || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) || !a->experts || a->experts>65535 ||
+       !a->rows || a->rows/32>65535 || !a->columns || a->columns/32>65535)
+        return fail(e,LIE_INVALID,"Invalid CUDA NVFP4 expert packing request");
+    size_t each;lie_status s=lie_nvfp4_expert_bytes(a->rows,a->columns,1,&each,e);if(s!=LIE_OK)return s;
+    uint64_t values=(uint64_t)a->experts*a->rows*a->columns;
+    if((uint64_t)each>SIZE_MAX/a->experts || values/2>SIZE_MAX || values/16>SIZE_MAX)
+        return fail(e,LIE_RESOURCE_LIMIT,"CUDA NVFP4 expert pack exceeds address space");
+    *out=(lie_cuda_nvfp4_expert_pack_sizes){
+        .codes=values/2,.scales=values/16,.output=(uint64_t)each*a->experts,
+        .blocks=(uint64_t)a->experts*(a->rows/32)*(a->columns/32)
+    };
+    return LIE_OK;
+}
+lie_status lie_cuda_nvfp4_expert_pack_validate(const lie_cuda_nvfp4_expert_pack_args *a,
+                                               lie_cuda_nvfp4_expert_pack_sizes *out,lie_error *e) {
+    lie_cuda_nvfp4_expert_pack_sizes sizes;
+    lie_status s=lie_cuda_nvfp4_expert_pack_plan(a,&sizes,e);if(s!=LIE_OK)return s;
+    if(!out || !a->stream || !span(a->codes,sizes.codes,1) || !span(a->scales,sizes.scales,1) ||
+       !span(a->output,sizes.output,4) ||
+       overlap(a->codes,sizes.codes,a->output,sizes.output) ||
+       overlap(a->scales,sizes.scales,a->output,sizes.output))
+        return fail(e,LIE_INVALID,"Invalid CUDA NVFP4 expert source, output or stream");
+    *out=sizes;return LIE_OK;
+}
+lie_status lie_cuda_nvfp4_expert_stack_validate(const lie_cuda_nvfp4_expert_stack_args *a,
+                                                lie_cuda_nvfp4_expert_pack_sizes *out,lie_error *e) {
+    if(!a || !out || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) || !a->stream)
+        return fail(e,LIE_INVALID,"Invalid CUDA NVFP4 expert stack request");
+    lie_cuda_nvfp4_expert_pack_args shape={.abi_version=1,.struct_bytes=sizeof(shape),
+        .experts=a->experts,.rows=a->rows,.columns=a->columns};
+    lie_cuda_nvfp4_expert_pack_sizes sizes;
+    lie_status s=lie_cuda_nvfp4_expert_pack_plan(&shape,&sizes,e);if(s!=LIE_OK)return s;
+    if(sizes.output>SIZE_MAX/2 || !span(a->gate,sizes.output,4) || !span(a->up,sizes.output,4) ||
+       !span(a->output,sizes.output*2,4) ||
+       overlap(a->gate,sizes.output,a->output,sizes.output*2) ||
+       overlap(a->up,sizes.output,a->output,sizes.output*2))
+        return fail(e,LIE_INVALID,"Invalid CUDA NVFP4 expert stack spans");
     *out=sizes;return LIE_OK;
 }
 lie_status lie_cuda_weight_norm_validate(const lie_cuda_weight_norm_args *a,lie_error *e) {

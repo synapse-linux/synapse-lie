@@ -4,6 +4,7 @@
 #include "lie/cuda_weight_source.h"
 #include "lie/cuda_qwen_weights.h"
 #include "lie/qwen_weight_sources.h"
+#include "lie/qwen_modelopt_moe_weights.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -82,6 +83,16 @@ lie_status lie_cuda_qwen_moe_prepare(lie_cuda_qwen_weight_prepare *,const lie_qw
  * each original router/cat, expert stack and down-pack operation. */
 lie_status lie_cuda_qwen_moe_prepare_resident(lie_cuda_qwen_weight_prepare *,const lie_qwen_moe_weights *,
     lie_cuda_qwen_layer_weights *,lie_error *);
+/* ModelOpt main-layer routed experts: the original stack of complete
+ * per-expert checkpoint tensors, separate gate/up GPU pack, gate/up block
+ * stack, down pack, then F32 global-scale arrays. Requires installed resident
+ * allocation callbacks or preallocated outputs, and the same pinned source/
+ * compute queue. Shared expert/router are separate original MoE phases. */
+typedef struct {
+    lie_cuda_span gate_up,down,up_scale,down_scale;
+} lie_cuda_qwen_modelopt_routed_weights;
+lie_status lie_cuda_qwen_modelopt_routed_prepare(lie_cuda_qwen_weight_prepare *,
+    const lie_qwen_modelopt_moe_weights *,lie_cuda_qwen_modelopt_routed_weights *,lie_error *);
 /* Original three GPU -> CPU I64 checks; each concrete copy retires before the
  * existing C17 token/hash metadata check. This HOST synchronization belongs
  * specifically to original cold validation, never serving/inference. */

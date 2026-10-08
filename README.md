@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The original ModelOpt routed-expert GPU weight layout now has C-ABI CUDA
+pack and gate/up stack operations over resident checkpoint tensors. The
+preparation owner obtains all routed projections from the pinned source,
+builds the expert-leading arrays, packs them and publishes separate F32
+scales. The complete loader, shared expert and grouped forward remain to be
+connected; this source has not been CUDA-built or benchmarked.
+[Scope](docs/ALGORITHM-PARITY.md#modelopt-nvfp4-gpu-pack-source--2026-10-09).
+
 The C17 ModelOpt single-rank text catalogue now selects pinned sources for
 embedding/head, mixer, every decoder HC/branch/MoE and configured PLE shards
 in the same model branch as TensorFold `weights.load`. It is metadata-only:
