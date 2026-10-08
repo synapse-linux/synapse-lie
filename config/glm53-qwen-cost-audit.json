@@ -1,0 +1,119 @@
+{
+  "schema": "synapse-lie.glm53-qwen-cost-audit.v1",
+  "at": "2026-10-08T16:58:25.486286+00:00",
+  "scope": "Offline source/retained-profile analysis only; no new GPU run, old benchmark replay or model payload access.",
+  "GLM": {
+    "hidden": 4096,
+    "expert_ff_logical": 2048,
+    "expert_ff_down_physical": 2048,
+    "topk": 8,
+    "routed_layers": 42,
+    "stored_experts": 288
+  },
+  "Qwen": {
+    "hidden": 2560,
+    "expert_ff_logical": 640,
+    "expert_ff_down_physical": 768,
+    "topk": 10,
+    "routed_layers": 48,
+    "stored_experts": 512
+  },
+  "logical_expert_MAC_per_token": {
+    "GLM": 8455716864,
+    "Qwen": 2359296000,
+    "ratio": 3.584
+  },
+  "physical_padded_expert_MAC_ratio": 3.36,
+  "active_expert_encoded_weight_bytes_per_token": {
+    "GLM": 2378170368,
+    "Qwen": 715161600,
+    "ratio": 3.325360824742268
+  },
+  "architecture_ratios_are_not_model_rate_predictions": true,
+  "model_rates_matched_across_hosts": false,
+  "new_GLM_instrumented_diagnostic": {
+    "prefill_seconds": 12.468642176,
+    "decode_seconds": 14.770148441,
+    "prefill_tokens": 2048,
+    "decode_tokens": 128,
+    "prefill_token_per_second_equivalent": 164.2520469423727,
+    "decode_token_per_second_equivalent": 8.666128205231082,
+    "GPU_prefill_busy_seconds": 12.44837618,
+    "GPU_prefill_gap_seconds": 0.018796199,
+    "expert_kernel_seconds": 2.203182276,
+    "remaining_executor_prefill_seconds": 10.2654599
+  },
+  "routes": [
+    {
+      "area": "Routed expert prefill",
+      "Qwen": "Compact paired IQ2 F16 WMMA and scaled Q2 rows",
+      "GLM": "Now connected,42 pairs/42 down",
+      "measured_kernel_seconds": 2.203182276,
+      "remaining": "Independent numerical/model quality; shape policy tuning only after larger gaps"
+    },
+    {
+      "area": "Q8 dense prefill",
+      "Qwen": "DenseF16Gemm or tiled W8A8Gemm by shape",
+      "GLM": "Generic selected MMQ; K128 direct_group preserves original F32 dot",
+      "measured_kernel_seconds": 2.09508312,
+      "remaining": "Missing actual fast shape dispatch and preparation reuse; require original shape comparisons"
+    },
+    {
+      "area": "BF16 and F32 router prefill",
+      "Qwen": "hipBLAS SGEMM or typed blaslt GEMM for wide batches",
+      "GLM": "Four-token direct/BF16 groups with F32 dot",
+      "measured_kernel_seconds": 1.725249295,
+      "remaining": "Matrix-level tile reuse absent; preserve F32/BF16 semantics explicitly"
+    },
+    {
+      "area": "DSA prefill attention",
+      "Qwen": "Different attention architecture; not a drop-in numerical replacement",
+      "GLM": "Paired-head original scalar F32 attention;512 serial dot terms per selected key/lane",
+      "measured_kernel_seconds": 4.020134907,
+      "remaining": "Coalesced keys and multi-query tile reuse, then correct Flash causal/pool/softmax semantics"
+    },
+    {
+      "area": "Q8 dense decode",
+      "Qwen": "qfn_mmq_q8_0_dense_vec_preq, plus gated dense fusion",
+      "GLM": "Generic mul_mat_vec_q_moe Q8 and separate dense gate/up",
+      "measured_kernel_seconds": 4.238408374,
+      "remaining": "Dedicated dense entry/fusion missing; single-token dot body is very similar so connection alone does not promise a large gain"
+    },
+    {
+      "area": "BF16/F32 decode",
+      "Qwen": "SmallGemm and specialized mixing",
+      "GLM": "Original byte-decoding matrix_vector",
+      "measured_kernel_seconds": 2.258416932,
+      "remaining": "Actual role-specific vector loads/reuse and mHC composition"
+    },
+    {
+      "area": "Routed expert decode",
+      "Qwen": "Fused two-wave gate/up and specialized down",
+      "GLM": "Separate IQ2 projections; Q2 four-row down already connected",
+      "measured_kernel_seconds": 2.1047685620000003,
+      "remaining": "Gated IQ2 launch with original GLM clamp"
+    }
+  ],
+  "retained_Qwen_sources": {
+    "src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "971ba0a95ef30820920f2e9d90c8e29bc3f62fd1cd4aeea7b5c82b68de8738c8",
+    "src/models/qwen38_flash_next/kernels/rocm/mmq/mmvq.hip.cpp": "f868ab8ae8fb55a520aed7eaf695fa8197db1ce322f9906559ed45fa9bff166a",
+    "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp": "c814538cb15699f3c0ace8d4abc4773efc6d9bbf78c0e2a663fc4554f0d0b331"
+  },
+  "GLM_sources": {
+    "src/models/glm53/prefill.inc": "1cb440cab16b8e9d3cdca993d81317ffe18a42034b6e3d5540d252c8489a32fd",
+    "src/models/glm53/qwen_quant.hip.cpp": "c7d139a59c68ac498f25f04e0a693825832a9c46c9b2925d8fde6ba2c35dad6b",
+    "src/models/glm53/direct_batch.hip.inc": "4cd7c669180aac7f44b378b7338b61005b4d82ac6019c70950e9ebd70eaf36ac",
+    "src/models/glm53/hc_batch.hip.inc": "3a672ddaeb2074cec711e72091777e991d342a4e8451e13adbab63f6d2fd3dbf",
+    "src/models/glm53/dsa_attention_batch.hip.inc": "f51a25087006a8ddcb75c07c2e93f1a67adcc8241c1b6d2f0c4e1bd217ab7889"
+  },
+  "limits": [
+    "Profile overhead is unmeasured; do not assign the cross-model gap to profiling.",
+    "Generic paths still handle large GLM work; full Qwen fast-path parity has not been implemented.",
+    "GLM expert size explains more arithmetic and bytes, but not the whole observed performance gap.",
+    "Qwen and GLM state/attention shapes differ; GDN cannot replace Flash KDA/DSA.",
+    "Original weights stay unchanged; arithmetic changes require independent quality assessment."
+  ],
+  "performance_qualification": false,
+  "model_quality_qualification": false,
+  "goal_met": false
+}

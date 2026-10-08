@@ -3,6 +3,7 @@
 #define LIE_GLM53_GPU_INTERNAL_H
 #include "lie/executor.h"
 #include "qwen_mmq_internal.h"
+#include "qwen_routed_internal.h"
 #include "batch_internal.h"
 #ifdef __cplusplus
 extern "C" {
@@ -122,6 +123,18 @@ typedef struct lie_glm53_mmq_projection {
 lie_status lie_glm53_gpu_qwen_mmq_group(lie_glm53_gpu *,lie_glm53_gpu_buffer *scratch,
     const lie_glm53_gpu_buffer *input,const lie_glm53_mmq_projection *,uint32_t count,
     const lie_glm53_gpu_routes_ticket *,lie_error *);
+/* Compact paired IQ2 + Flash clamp/SwiGLU + scaled Q2. Requires a live
+ * route ticket. All views are checked before any scratch or output write. */
+lie_status lie_glm53_gpu_qwen_routed(lie_glm53_gpu *,const lie_glm53_routed_plan *,
+    lie_glm53_gpu_buffer *out,lie_glm53_gpu_buffer *mid,lie_glm53_gpu_buffer *scratch,
+    const lie_glm53_gpu_buffer *input,const lie_glm53_gpu_buffer *gate,
+    const lie_glm53_gpu_buffer *up,const lie_glm53_gpu_buffer *down,
+    const lie_glm53_gpu_routes_ticket *,lie_error *);
+lie_status lie_glm53_gpu_qwen_routed_projections(lie_glm53_gpu *,const lie_glm53_routed_plan *,
+    lie_glm53_gpu_buffer *gate_out,lie_glm53_gpu_buffer *up_out,
+    lie_glm53_gpu_buffer *prepared,const lie_glm53_gpu_buffer *input,
+    const lie_glm53_gpu_buffer *gate,
+    const lie_glm53_gpu_buffer *up,const lie_glm53_gpu_routes_ticket *,lie_error *);
 lie_status lie_glm53_gpu_embedding(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
     const lie_glm53_gpu_buffer *, uint32_t type, uint32_t width,
     uint32_t vocab, uint32_t token, lie_error *);

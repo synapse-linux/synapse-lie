@@ -1,0 +1,158 @@
+/* SPDX-License-Identifier: MIT */
+/* Qwen's compact expert numerical path, adapted to the original Flash roles.
+ * Provenance: config/glm53-qwen-routed-port.json. No upstream executor/state. */
+#include "qwen_routed_internal.h"
+#include <hip/hip_runtime.h>
+#include <hip/hip_fp16.h>
+#include <algorithm>
+#include <cmath>
+#include <cstdint>
+#include <type_traits>
+#include "ggml-common.h"
+
+namespace glm53_qwen_routed {
+enum class WeightType : std::uint32_t {
+    kQ5_1=7,kQ8_0=8,kQ2_K=10,kQ4_K=12,kQ5_K=13,kIQ2_XXS=16
+};
+/* The other enum values parse the retained upstream template only. No other
+ * format is instantiated or accepted by this compound Flash entry. */
+__device__ __forceinline__ float SigmoidF(float x) {
+    return 1.0F/(1.0F+__expf(-x));
+}
+__device__ __forceinline__ float SiluF(float x) {return x*SigmoidF(x);}
+#include "helpers.inc"
+#include "qwen_routed_body.hip.inc"
+#include "scaled-rows.inc"
+
+/* C17 bounds the complete list; negative sentinels let unused CTAs retire
+ * before numerical work. A single device scan avoids a host count wait. */
+__global__ void compact_bounds(const int32_t *bounds,int32_t *padded,
+    int32_t *pair,int32_t *down,uint32_t experts,uint32_t pair_rows,uint32_t down_rows) {
+    if(threadIdx.x)return;
+    int32_t start=0;uint32_t pi=0,di=0;
+    for(uint32_t e=0;e<experts;++e) {
+        const uint32_t rows=uint32_t(bounds[e+1]-bounds[e]);
+        const uint32_t n=(rows+15u)/16u*16u;
+        padded[e]=start;start+=int32_t(n);
+        for(uint32_t j=0;j<(n+pair_rows-1)/pair_rows;++j)pair[pi++]=int32_t(e|(j<<16));
+        for(uint32_t j=0;j<(n+down_rows-1)/down_rows;++j)down[di++]=int32_t(e|(j<<16));
+    }
+    padded[experts]=start;
+}
+__global__ void compact_rows(const int32_t *bounds,const int32_t *padded,
+    const int32_t *src,const int32_t *dst,int32_t *tokens,int32_t *slots) {
+    const uint32_t e=blockIdx.x;
+    for(int32_t i=int32_t(threadIdx.x);i<bounds[e+1]-bounds[e];i+=int32_t(blockDim.x)) {
+        tokens[padded[e]+i]=src[bounds[e]+i];
+        slots[padded[e]+i]=dst[bounds[e]+i];
+    }
+}
+__global__ void narrow(const float *input,__half *out,size_t count) {
+    const size_t i=size_t(blockIdx.x)*blockDim.x+threadIdx.x;
+    if(i<count)out[i]=__float2half_rn(input[i]);
+}
+static int prepare(hipStream_t stream,const lie_glm53_routed_plan &p,
+    const lie_glm53_mmq_routes &r,const void *maps,const float *input,void *scratch) {
+    auto at=[&](size_t n){return static_cast<char *>(scratch)+n;};
+    auto read=[&](size_t n){return reinterpret_cast<const int32_t *>(static_cast<const char *>(maps)+n);};
+    auto *bounds=reinterpret_cast<int32_t *>(at(p.bounds_offset));
+    auto *tokens=reinterpret_cast<int32_t *>(at(p.token_offset));
+    auto *slots=reinterpret_cast<int32_t *>(at(p.slot_offset));
+    auto *pt=reinterpret_cast<int32_t *>(at(p.pair_offset));
+    auto *dt=reinterpret_cast<int32_t *>(at(p.down_offset));
+    auto *half_input=reinterpret_cast<__half *>(at(p.half_offset));
+    hipError_t rc=hipMemsetAsync(tokens,0xff,p.scratch_bytes-p.token_offset,stream);
+    if(rc!=hipSuccess)return int(rc);
+    hipLaunchKernelGGL(compact_bounds,dim3(1),dim3(32),0,stream,
+        read(r.bounds_offset),bounds,pt,dt,p.experts,p.pair_tile,p.down_tile);
+    rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
+    hipLaunchKernelGGL(compact_rows,dim3(p.experts),dim3(128),0,stream,
+        read(r.bounds_offset),bounds,read(r.ids_src_offset),read(r.ids_dst_offset),tokens,slots);
+    rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
+    hipLaunchKernelGGL(narrow,dim3((size_t(p.tokens)*p.hidden+255)/256),dim3(256),0,stream,
+        input,half_input,size_t(p.tokens)*p.hidden);
+    rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
+    return int(hipSuccess);
+}
+template<int BN> static void pair(hipStream_t stream,const lie_glm53_routed_plan &p,
+    const void *gate,const void *up,const __half *input,const int32_t *tiles,
+    const int32_t *bounds,const int32_t *tokens,const int32_t *slots,float *out) {
+    hipLaunchKernelGGL((RoutedF16GEMMKernel<WeightType::kIQ2_XXS,128,BN,2,true>),
+        dim3((p.ff+63)/64,p.pair_capacity),dim3(256),0,stream,
+        gate,input,tiles,bounds,tokens,slots,nullptr,out,nullptr,p.ff,p.hidden,up);
+}
+template<int BN> static void down(hipStream_t stream,const lie_glm53_routed_plan &p,
+    const void *w,const __half *input,const float *inverse,const int32_t *tiles,
+    const int32_t *bounds,const int32_t *slots,float *out) {
+    hipLaunchKernelGGL((RoutedF16GEMMKernel<WeightType::kQ2_K,128,BN,2,false,false,true>),
+        dim3((p.hidden+127)/128,p.down_capacity),dim3(256),0,stream,
+        w,input,tiles,bounds,slots,slots,nullptr,out,nullptr,p.hidden,p.ff,inverse);
+}
+template<int BN> static void separate(hipStream_t stream,const lie_glm53_routed_plan &p,
+    const void *w,const void *prepared,float *out) {
+    auto at=[&](size_t n){return static_cast<const char *>(prepared)+n;};
+    hipLaunchKernelGGL((RoutedF16GEMMKernel<WeightType::kIQ2_XXS,128,BN,2>),
+        dim3((p.ff+127)/128,p.pair_capacity),dim3(256),0,stream,w,
+        reinterpret_cast<const __half *>(at(p.half_offset)),
+        reinterpret_cast<const int32_t *>(at(p.pair_offset)),
+        reinterpret_cast<const int32_t *>(at(p.bounds_offset)),
+        reinterpret_cast<const int32_t *>(at(p.token_offset)),
+        reinterpret_cast<const int32_t *>(at(p.slot_offset)),nullptr,out,nullptr,p.ff,p.hidden,nullptr);
+}
+}
+extern "C" int lie_glm53_qwen_routed_projections_launch(void *opaque,
+    const lie_glm53_routed_plan *plan,const lie_glm53_mmq_routes *routes,const void *maps,
+    const void *gate,const void *up,const float *input,void *prepared,float *g,float *u) {
+    using namespace glm53_qwen_routed;
+    lie_glm53_routed_plan p;lie_glm53_mmq_routes r;
+    if(!opaque || !plan || !routes || !maps || !gate || !up || !input || !prepared || !g || !u ||
+       lie_glm53_routed_plan_make(plan->tokens,plan->hidden,plan->ff,plan->experts,
+        plan->slots,&p,nullptr)!=LIE_OK ||
+       lie_glm53_mmq_routes_make(routes->tokens,routes->experts,routes->slots,&r,nullptr)!=LIE_OK ||
+       r.tokens!=p.tokens || r.experts!=p.experts || r.slots!=p.slots)return int(hipErrorInvalidValue);
+    auto stream=static_cast<hipStream_t>(opaque);
+    const int status=prepare(stream,p,r,maps,input,prepared);if(status)return status;
+    const void *w[]={gate,up};float *out[]={g,u};
+    for(unsigned i=0;i<2;++i) {
+        if(p.pair_tile==16)separate<16>(stream,p,w[i],prepared,out[i]);
+        else if(p.pair_tile==48)separate<48>(stream,p,w[i],prepared,out[i]);
+        else separate<64>(stream,p,w[i],prepared,out[i]);
+        hipError_t rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
+    }
+    return int(hipSuccess);
+}
+extern "C" int lie_glm53_qwen_routed_launch(void *opaque,const lie_glm53_routed_plan *plan,
+    const lie_glm53_mmq_routes *routes,const void *maps,const void *gate,const void *up,
+    const void *dw,const float *input,void *scratch,float *mid,float *output) {
+    using namespace glm53_qwen_routed;
+    lie_glm53_routed_plan p;lie_glm53_mmq_routes r;
+    if(!opaque || !plan || !routes || !maps || !gate || !up || !dw || !input ||
+       !scratch || !mid || !output ||
+       lie_glm53_routed_plan_make(plan->tokens,plan->hidden,plan->ff,
+        plan->experts,plan->slots,&p,nullptr)!=LIE_OK ||
+       lie_glm53_mmq_routes_make(routes->tokens,routes->experts,routes->slots,&r,nullptr)!=LIE_OK ||
+       r.tokens!=p.tokens || r.experts!=p.experts || r.slots!=p.slots)
+        return int(hipErrorInvalidValue);
+    auto stream=static_cast<hipStream_t>(opaque);
+    auto at=[&](size_t n){return static_cast<char *>(scratch)+n;};
+    auto *bounds=reinterpret_cast<int32_t *>(at(p.bounds_offset));
+    auto *tokens=reinterpret_cast<int32_t *>(at(p.token_offset));
+    auto *slots=reinterpret_cast<int32_t *>(at(p.slot_offset));
+    auto *pt=reinterpret_cast<int32_t *>(at(p.pair_offset));
+    auto *dt=reinterpret_cast<int32_t *>(at(p.down_offset));
+    auto *half_input=reinterpret_cast<__half *>(at(p.half_offset));
+    auto *scaled=reinterpret_cast<__half *>(at(p.scaled_offset));
+    auto *inverse=reinterpret_cast<float *>(at(p.inverse_offset));
+    hipError_t rc=static_cast<hipError_t>(prepare(stream,p,r,maps,input,scratch));
+    if(rc!=hipSuccess)return int(rc);
+    if(p.pair_tile==16)pair<16>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid);
+    else if(p.pair_tile==48)pair<48>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid);
+    else pair<64>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid);
+    rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
+    hipLaunchKernelGGL(PackQ2ScaledRowsKernel,dim3(p.assignments),dim3(256),0,stream,
+        mid,scaled,inverse,p.ff);
+    rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
+    if(p.down_tile==16)down<16>(stream,p,dw,scaled,inverse,dt,bounds,slots,output);
+    else down<48>(stream,p,dw,scaled,inverse,dt,bounds,slots,output);
+    return int(hipGetLastError());
+}

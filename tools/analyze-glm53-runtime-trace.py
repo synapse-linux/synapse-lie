@@ -31,13 +31,22 @@ def category(name):
         return 'DSA scalar scores'
     if name.startswith(('latent_attention(', 'latent_attention_pairs(')):
         return 'DSA attention'
+    if 'glm53_qwen_routed::RoutedF16GEMMKernel<' in name:
+        quant = int(re.search(r'WeightType\)(\d+)', name)[1])
+        return {16: 'Routed IQ2 paired F16', 10: 'Routed Q2 scaled F16'}[quant]
+    if name.startswith(('glm53_qwen_routed::compact_bounds(',
+                        'glm53_qwen_routed::compact_rows(')):
+        return 'Expert routing'
+    if name.startswith(('glm53_qwen_routed::narrow(',
+                        'glm53_qwen_routed::PackQ2ScaledRowsKernel(')):
+        return 'Activation packing'
     if 'glm53_qwen_mmq::mul_mat_q<' in name:
         quant = int(re.search(r'ggml_type\)(\d+)', name)[1])
         return {8: 'Qwen Q8 MMQ', 10: 'Routed Q2 MMQ',
-                12: 'Qwen Q4 MMQ', 16: 'Routed IQ2 MMQ'}[quant]
+                12: 'GLM Q4_K MMQ', 16: 'Routed IQ2 MMQ'}[quant]
     if 'glm53_qwen::mul_mat_vec_q_moe<' in name:
         quant = int(re.search(r'ggml_type\)(\d+)', name)[1])
-        return {8: 'Qwen Q8 vectors', 12: 'Qwen Q4 vectors',
+        return {8: 'Qwen Q8 vectors', 12: 'GLM Q4_K vectors',
                 16: 'Routed IQ2 vectors'}[quant]
     if 'glm53_qwen::Q2DownRowsKernel<' in name:
         return 'Routed Q2 vectors'
@@ -126,7 +135,52 @@ def verify_decode_selection(stages, selector, tokens):
     assert calls('DSA ' + other + ' selection') == 0
 
 
-def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='serial'):
+def verify_projection_inventory(phases, expert_prefill, tokens):
+    assert expert_prefill in ('mmq', 'compact') and tokens > 0
+    calls = lambda p, c: sum(v['calls'] for v in phases[p]['stages'] if v['name'] == c)
+    projection_kernels = sum(calls('prefill', c) for c in [
+        'Qwen Q8 MMQ', 'GLM Q4_K MMQ', 'Routed IQ2 MMQ', 'Routed Q2 MMQ',
+        'Routed IQ2 paired F16', 'Routed Q2 scaled F16',
+        'Original BF16 groups', 'Original Q8 K128 groups',
+        'Original F32 router groups', 'Qwen Q8 vectors'])
+    # One paired kernel performs two original logical projections.
+    pp_projection = projection_kernels + calls('prefill', 'Routed IQ2 paired F16')
+    tg_projection = sum(calls('decode', c) for c in [
+        'Qwen Q8 vectors', 'GLM Q4_K vectors', 'Routed IQ2 vectors',
+        'Routed Q2 vectors', 'Original BF16/F32 vectors'])
+    assert pp_projection == 788 and tg_projection == 810 * tokens
+    assert calls('prefill', 'Original BF16 groups') == 112
+    assert calls('prefill', 'Routed IQ2 MMQ') == (84 if expert_prefill == 'mmq' else 0)
+    assert calls('prefill', 'Routed Q2 MMQ') == (42 if expert_prefill == 'mmq' else 0)
+    assert calls('prefill', 'Routed IQ2 paired F16') == (42 if expert_prefill == 'compact' else 0)
+    assert calls('prefill', 'Routed Q2 scaled F16') == (42 if expert_prefill == 'compact' else 0)
+    assert calls('decode', 'Original BF16/F32 vectors') == 176 * tokens
+    assert calls('decode', 'Routed IQ2 vectors') == 84 * tokens
+    assert calls('decode', 'Routed Q2 vectors') == 42 * tokens
+    return {'prefill': pp_projection, 'prefill_projection_kernel_calls': projection_kernels,
+            'decode_total': tg_projection, 'decode_per_token': tg_projection // tokens}
+
+
+def compare_output(candidate, control):
+    actual, expected = candidate['output_ids'], control['output_ids']
+    matched = 0
+    for a, b in zip(actual, expected):
+        if a != b:
+            break
+        matched += 1
+    same_ids = actual == expected
+    return {'exact_IDs': same_ids, 'matched_prefix_tokens': matched,
+            'first_difference_index': None if same_ids else matched,
+            'candidate_ID_at_difference': actual[matched] if matched < len(actual) else None,
+            'control_ID_at_difference': expected[matched] if matched < len(expected) else None,
+            'candidate_tokens': len(actual), 'control_tokens': len(expected),
+            'same_token_count': len(actual) == len(expected),
+            'same_finish': candidate['finish'] == control['finish'],
+            'independent_quality_qualification': False}
+
+
+def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='serial',
+            expert_prefill='mmq'):
     def csv_rows(suffix):
         with (directory / (trace_prefix + '_' + suffix + '.csv')).open(newline='') as source:
             return list(csv.DictReader(source))
@@ -135,7 +189,11 @@ def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='ser
     assert len(jobs) == 1
     job = jobs[0]
     assert job['prefill_calls'] == 1 and job['prefill_tokens'] == job['prompt_tokens'] == 2048
-    assert job['decode_calls'] == job['output_tokens'] == 128 and job['finish'] == 'length'
+    assert 0 < job['decode_calls'] == job['output_tokens'] <= 128
+    if expert_prefill == 'mmq':
+        assert job['output_tokens'] == 128 and job['finish'] == 'length'
+    tokens = job['decode_calls']
+    assert len(job['output_ids']) == tokens
     rows = sorted(csv_rows('kernel_trace'), key=lambda row: int(row['Start_Timestamp']))
     batch = [row for row in rows if row['Kernel_Name'].startswith('batch_embeddings(')]
     decode = [row for row in rows if row['Kernel_Name'].startswith('embedding_vector(')]
@@ -156,22 +214,8 @@ def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='ser
     for row in independent_stats:
         assert observed[row['Name']] == [int(row['Calls']), int(row['TotalDurationNs'])]
     phases = {key: summarize(by_phase[key]) for key in ['setup', 'prefill', 'decode']}
-    calls = lambda p, c: sum(v['calls'] for v in phases[p]['stages'] if v['name'] == c)
-    pp_projection = sum(calls('prefill', c) for c in [
-        'Qwen Q8 MMQ', 'Qwen Q4 MMQ', 'Routed IQ2 MMQ', 'Routed Q2 MMQ',
-        'Original BF16 groups', 'Original Q8 K128 groups',
-        'Original F32 router groups', 'Qwen Q8 vectors'])
-    tg_projection = sum(calls('decode', c) for c in [
-        'Qwen Q8 vectors', 'Qwen Q4 vectors', 'Routed IQ2 vectors',
-        'Routed Q2 vectors', 'Original BF16/F32 vectors'])
-    assert pp_projection == 788 and tg_projection == 810 * 128
-    assert calls('prefill', 'Original BF16 groups') == 112
-    assert calls('prefill', 'Routed IQ2 MMQ') == 84
-    assert calls('prefill', 'Routed Q2 MMQ') == 42
-    verify_decode_selection(phases['decode']['stages'], decode_selector, 128)
-    assert calls('decode', 'Original BF16/F32 vectors') == 176 * 128
-    assert calls('decode', 'Routed IQ2 vectors') == 84 * 128
-    assert calls('decode', 'Routed Q2 vectors') == 42 * 128
+    projections = verify_projection_inventory(phases, expert_prefill, tokens)
+    verify_decode_selection(phases['decode']['stages'], decode_selector, tokens)
     api = csv_rows('hip_api_trace')
     api_summary = {}
     for key in ['setup', 'prefill', 'decode']:
@@ -183,8 +227,9 @@ def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='ser
         api_summary[key] = dict(table)
     original = [json.loads(line) for line in control.read_text().splitlines()]
     original_job = next(j for j in original if j.get('event') == 'job')
-    output = job['output_ids']
-    assert output == original_job['output_ids']
+    comparison = compare_output(job, original_job)
+    if expert_prefill == 'mmq':
+        assert comparison['exact_IDs']
     inputs = ['bench.jsonl', trace_prefix + '_kernel_trace.csv', trace_prefix + '_kernel_stats.csv',
               trace_prefix + '_hip_api_trace.csv', trace_prefix + '_memory_copy_trace.csv',
               trace_prefix + '_memory_allocation_trace.csv', 'command.json',
@@ -197,14 +242,13 @@ def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='ser
     for name, value in collection['artifacts'].items():
         assert digest(directory / name) == value
     return {'schema': 'synapse-lie.glm53-runtime-attribution.v1', 'host': '192.168.5.155',
-            'performance_qualification': False, 'numerical_code_changed': False,
-            'decode_selector': decode_selector,
+            'performance_qualification': False, 'numerical_code_changed': expert_prefill == 'compact',
+            'decode_selector': decode_selector, 'expert_prefill': expert_prefill,
             'input_hashes': {name: digest(directory / name) for name in inputs},
             'control_sha256': digest(control), 'phases': phases, 'HIP_API': api_summary,
             'profiled_job': {k: v for k, v in job.items() if k != 'output_ids'},
-            'unchanged_output_128_IDs': True, 'projection_invocations': {
-                'prefill': pp_projection, 'decode_total': tg_projection,
-                'decode_per_token': tg_projection // 128},
+            'unchanged_output_128_IDs': comparison['exact_IDs'] and tokens == 128,
+            'output_comparison': comparison, 'projection_invocations': projections,
             'phase_boundary': {'prefill_start_ns': pp_start, 'decode_start_ns': tg_start,
                 'method': 'Sorted GPU timestamps at batch_embeddings and first embedding_vector',
                 'limitation': 'Frontier copies immediately before embedding belong to the preceding interval; no kernel attribution implies CPU time.'},
@@ -221,8 +265,10 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--trace-prefix', default='glm53-trace')
     parser.add_argument('--decode-selector', choices=['serial', 'parallel'], default='serial')
+    parser.add_argument('--expert-prefill', choices=['mmq', 'compact'], default='mmq')
     args = parser.parse_args()
-    result = analyze(args.directory, args.control, args.trace_prefix, args.decode_selector)
+    result = analyze(args.directory, args.control, args.trace_prefix, args.decode_selector,
+                     args.expert_prefill)
     with args.output.open('x') as out:
         json.dump(result, out, indent=2, allow_nan=False)
         out.write('\n')

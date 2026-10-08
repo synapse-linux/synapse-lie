@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* C17 resource geometry only; no original weights or numerical model forward. */
 #include "../src/models/glm53/batch_internal.h"
+#include "../src/models/glm53/qwen_routed_internal.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -15,6 +16,10 @@ int main(void) {
         CHECK(p.tokens==tokens[t] && p.context==contexts[c]);
         CHECK(p.bytes[GB_FF_GATE]==(size_t)tokens[t]*8*2048*4);
         CHECK(p.bytes[GB_EXPERT]==(size_t)tokens[t]*8*4096*4);
+        lie_glm53_routed_plan routed;
+        CHECK(lie_glm53_routed_plan_make(tokens[t],4096,2048,288,8,&routed,&e)==LIE_OK);
+        CHECK(routed.scratch_bytes<=p.bytes[GB_FF_UP]);
+        CHECK(routed.mid_bytes<=p.bytes[GB_FF_MID] && routed.output_bytes<=p.bytes[GB_EXPERT]);
         CHECK(p.bytes[GB_SCORES]==(size_t)tokens[t]*(contexts[c]/4?contexts[c]/4:1)*4);
         size_t total=0;for(unsigned i=0;i<GB_BUFFERS;++i) {
             CHECK(p.bytes[i]>0 && p.bytes[i]<=2147483648u);total+=p.bytes[i];

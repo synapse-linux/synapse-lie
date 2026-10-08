@@ -1,5 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash main Qwen expert prefill is now connected —2026-10-08.
+The C17 graph binds original IQ2 gate/up and Q2 down to compact padded GPU
+buckets, paired F16 WMMA with original GLM clamp/SwiGLU, and scaled F16 Q2
+rows at FF2048. It reuses the retired shared-UP allocation; no expert-count
+D2H, upstream executor or stored-weight conversion. All six distinct synthetic
+geometries are exercised. Five fused middle arrays match separate GPU projections
+exactly, including134217728 bytes at actual GLM geometry. Independent FP64
+threshold failures48 atT8 and430 atT65 persist without tolerance changes;
+R1/R2/R3 actual exits1 remain preserved. R2's scalar-only SwiGLU fixture error
+is corrected to the existing batch entry; already completed cases are skipped.
+Release/native ASan/UBSan/LSan layout2/2 and graph/lifetime/contract3/3 pass.
+One same-contract original-model2048→128 trace executes42 paired IQ2/42 scaled
+Q2 launches,788 logical prefill projections in746 kernels and810 per decode
+step. PP19.605964→12.468642s (earlier16.669541); expert sums4.517207→2.203182s.
+TG14.770148s and every unrelated outlier/gap remain reported. Output differs at
+token0; full continuations are saved, independent quality and .157 performance
+remain open. Candidate stays opt-in. Model/runner/analysis0, CPU92.125°C,
+478 frozen sources/model6stats verified. Release16:42:17.202208/strong
+16:42:28.170579 verify retired groups,KFDempty and original lease free;
+all4 final notices succeed. No live GPU window or other-host intent.
+[Full new comparison, source and numerical limits](GLM53-ROUTED-PREFILL.md).
+
 Flash generic-MMQ experiment and main-path reuse correction —2026-10-08.
 Six new routed-grid GPU comparisons and focused Release/sanitized layout tests
 pass. One unchanged-contract2048→128 .155 trace retains every output ID;

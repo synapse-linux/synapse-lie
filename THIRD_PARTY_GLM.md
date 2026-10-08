@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The compact expert prefill port selects four small files from the retained
+owned LIE-Q2 snapshot based on independently pinned Gufo f783fedb: the original
+`RoutedF16GEMMKernel` body, its F16 helpers, the power-of-two row packer and MIT
+license. Full source/extract hashes are in `config/glm53-qwen-routed-port.json`;
+`tools/prepare-glm53-qwen-routed.py` reproduces/verifies those selected bytes.
+The snapshot includes LIE numerical changes and is not described as pristine
+upstream. No foreign DS4 source, upstream executor, model state or allocator
+is imported. The tracked body adds only a negative-tile sentinel guard, original
+GLM clamp/SwiGLU expression and an unused-constexpr annotation. First-party C17
+plans and private HIP composition admit FF2048 and build bounded maps without
+a host count transfer. Only IQ2_XXS and Q2_K specializations are instantiated.
+Original model weights stay unchanged; F16/scaled activations change arithmetic.
+GPU fusion comparisons pass while independent synthetic threshold failures and
+original-model output divergence remain preserved. No no-degradation claim.
+[Actual source integration, results and limits](docs/GLM53-ROUTED-PREFILL.md).
+
 The decode selection correction reuses the existing partial radix selector
 derived from independently pinned Gufo f783fedb, already attributed in
 `index_select_batch.hip.inc`. Its numerical body and the original score body

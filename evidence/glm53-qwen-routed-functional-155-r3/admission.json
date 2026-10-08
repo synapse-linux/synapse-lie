@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-qwen-routed-functional-155-r3",
+  "at": "2026-10-08T16:27:31.602140+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 3045892,
+    "start": 491858080,
+    "group": 3045892,
+    "state": "R"
+  },
+  "plan_sha256": "f15a755da95bbcbc92307cde015f5bac83e8ec5846fc483269ffdc84c9e94884",
+  "preflight": {
+    "at": "2026-10-08T16:27:31.602134+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      48.625
+    ]
+  }
+}

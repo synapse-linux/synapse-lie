@@ -90,9 +90,10 @@ static const char *inventory_path(const lie_gguf_tensor *t,int head) {
         strstr(t->name,".ffn_gate.weight") || strstr(t->name,".ffn_up.weight") ||
         strstr(t->name,".ffn_gate_shexp.weight") || strstr(t->name,".ffn_up_shexp.weight");
     if(inventory_prefill) {
+        if(routed)return "lie_glm53_gpu_qwen_routed";
         if(t->type==30)return "lie_glm53_gpu_bf16_batch";
         if(t->type==0 || t->ne[0]==128)return "lie_glm53_gpu_direct_batch";
-        return paired || routed?"lie_glm53_gpu_qwen_mmq_group":"lie_glm53_gpu_qwen_mmq";
+        return paired?"lie_glm53_gpu_qwen_mmq_group":"lie_glm53_gpu_qwen_mmq";
     }
     if(routed)return "lie_glm53_gpu_qwen_decode_experts";
     if(paired)return "lie_glm53_gpu_qwen_matvecs";

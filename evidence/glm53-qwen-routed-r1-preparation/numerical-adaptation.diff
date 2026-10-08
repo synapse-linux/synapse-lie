@@ -1,0 +1,39 @@
+--- qualified Qwen body
++++ Flash adapted body
+@@ -120,7 +120,7 @@
+   static_assert(!kScaled || (kQ2 && !kPacked && !kPair));
+   constexpr bool kIQ2 = kType == WeightType::kIQ2_XXS;
+   constexpr bool kSigned = kQ8 || kIQ2;
+-  constexpr bool kKQuant = kType == WeightType::kQ4_K || kQ5K;
++  [[maybe_unused]] constexpr bool kKQuant = kType == WeightType::kQ4_K || kQ5K;
+   // 16-byte code chunks per row and stage: Q4_K's nibble pair and Q5_1's
+   // two nibble blocks are two, Q8_0's two byte blocks are four.
+   constexpr int kChunks = (kSigned || kQ2) ? 2 * BK : BK;
+@@ -151,6 +151,7 @@
+       reinterpret_cast<uint4*>(lds + kCodeBytes + kHighBytes + kScaleBytes);
+ 
+   const std::int32_t tile = tiles[blockIdx.y];
++  if (tile < 0) return;  // Bounded device-built list; no host count transfer.
+   const int expert = tile & 0xFFFF;
+   const int t_local = (tile >> 16) * BN;
+   const int bucket_begin = pad_bounds[expert];
+@@ -697,9 +698,11 @@
+             std::uint32_t packed_values[2];
+ #pragma unroll
+             for (int v = 0; v < 2; ++v) {
+-              float product = base[idx + v + 4 * plane] * base[idx + v];
+-              asm volatile("" : "+v"(product));
+-              float value = product * SigmoidF(base[idx + v]);
++              // Flash retains its original asymmetric gate and symmetric up
++              // clamps, then the same F32 (gate / (1 + exp(-gate))) * up.
++              const float gate = fminf(base[idx + v], 10.0F);
++              const float up = fmaxf(-10.0F, fminf(base[idx + v + 4 * plane], 10.0F));
++              float value = (gate / (1.0F + expf(-gate))) * up;
+               asm volatile("" : "+v"(value));
+               values[v] = __float2half(value);
+               if constexpr (kIQ2 && kPacked) {
+@@ -838,4 +841,3 @@
+     }
+   }
+ }
+-

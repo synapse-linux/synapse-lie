@@ -14,6 +14,7 @@ static unsigned graph_calls,inject_call,blocks,block_tokens,expected_position;
 static unsigned kda_calls,dsa_calls,route_calls,routed_calls,unique_calls,head_calls;
 static unsigned fault_reads,logit_reads,writes;
 static unsigned map_begins,map_ends,groups,paired_groups,pack_families;
+static unsigned compact_groups;
 static unsigned heads_k_calls,heads_v_calls;
 static unsigned hc_mix_calls,hc_pre_calls,hc_expand_calls,bf16_indexer_calls;
 static unsigned direct_q8_calls,direct_router_calls;
@@ -322,6 +323,27 @@ lie_status lie_glm53_gpu_qwen_mmq_group(lie_glm53_gpu *g,lie_glm53_gpu_buffer *s
         return LIE_BACKEND_FAILED;
     ++groups;if(n==2)++paired_groups;pack_families+=group.families;return LIE_OK;
 }
+lie_status lie_glm53_gpu_qwen_routed(lie_glm53_gpu *g,const lie_glm53_routed_plan *plan,
+    lie_glm53_gpu_buffer *out,lie_glm53_gpu_buffer *mid,lie_glm53_gpu_buffer *scratch,
+    const lie_glm53_gpu_buffer *x,const lie_glm53_gpu_buffer *gate,
+    const lie_glm53_gpu_buffer *up,const lie_glm53_gpu_buffer *down,
+    const lie_glm53_gpu_routes_ticket *ticket,lie_error *e) {
+    CHECK(scope_active && plan && plan->tokens==block_tokens);
+    CHECK(lie_glm53_routes_ticket_valid(g,ticket,g->routes_epoch,g->routes_buffer!=NULL));
+    CHECK(plan->hidden==4096 && plan->ff==2048 && plan->experts==288 && plan->slots==8);
+    CHECK(plan->tokens==g->routes_plan.tokens);
+    lie_glm53_routed_plan p;
+    CHECK(lie_glm53_routed_plan_make(block_tokens,4096,2048,288,8,&p,e)==LIE_OK);
+    CHECK(scratch->bytes>=p.scratch_bytes && mid->bytes>=p.mid_bytes &&
+        out->bytes>=p.output_bytes && x->bytes>=p.input_bytes);
+    const lie_glm53_gpu_buffer *b[]={out,mid,scratch,x,gate,up,down,g->routes_buffer};
+    for(unsigned i=0;i<8;++i)for(unsigned j=0;j<i;++j)CHECK(b[i]!=b[j]);
+    WEIGHT(gate,16,4096,2048,288);WEIGHT(up,16,4096,2048,288);
+    GO("compact_pair");if(inject_routed)return LIE_BACKEND_FAILED;
+    WEIGHT(down,10,2048,4096,288);
+    GO("compact_down");if(inject_down)return LIE_BACKEND_FAILED;
+    ++compact_groups;routed_calls+=3;++unique_calls;return LIE_OK;
+}
 lie_status lie_glm53_gpu_matrix_batch(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,
     const lie_glm53_gpu_buffer *w,uint32_t type,uint32_t k,uint32_t m,
     uint32_t h,const lie_glm53_gpu_buffer *x,uint32_t t,lie_error *e) {
@@ -454,6 +476,7 @@ static void reset_recording(uint32_t position) {
     graph_calls=blocks=block_tokens=kda_calls=dsa_calls=route_calls=routed_calls=unique_calls=head_calls=0;
     fault_reads=logit_reads=writes=scope_begins=scope_ends=0;
     map_begins=map_ends=groups=paired_groups=pack_families=0;
+    compact_groups=0;
     heads_k_calls=heads_v_calls=0;
     hc_mix_calls=hc_pre_calls=hc_expand_calls=0;
     bf16_indexer_calls=0;
@@ -493,8 +516,8 @@ int main(int argc,char **argv) {
     CHECK(bf16_indexer_calls==22+44+44);
     CHECK(direct_q8_calls==68*3 && direct_router_calls==42*3);
     CHECK(route_calls==42*3 && routed_calls==42*3*3 && unique_calls==42*3);
-    CHECK(map_begins==42*3 && map_ends==42*3 && groups==163*3 &&
-        paired_groups==121*3 && pack_families==163*3);
+    CHECK(map_begins==42*3 && map_ends==42*3 && groups==79*3 &&
+        paired_groups==79*3 && pack_families==79*3 && compact_groups==42*3);
     CHECK(head_calls==1 && fault_reads==3 && logit_reads==1 && writes==6);
     CHECK(scope_begins==3 && scope_ends==3 && !scope_active);
     CHECK(lie_glm53_session_position(s)==4099 && output[0]==17 && live_handles==handles);

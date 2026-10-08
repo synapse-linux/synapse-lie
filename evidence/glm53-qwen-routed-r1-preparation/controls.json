@@ -1,0 +1,12 @@
+{
+  "synapse-lie-bench": {
+    "source": ".deps/glm53-mmq-candidate/synapse-lie-bench",
+    "retained": "run/glm53-qwen-routed-r1/reference/synapse-lie-bench",
+    "sha256": "81e647145683dd302e915aa6adaf0a191c7337748656b002a282f3e7c37e93ef"
+  },
+  "test_glm53_numeric_gpu": {
+    "source": ".deps/glm53-mmq-candidate/test_glm53_numeric_gpu",
+    "retained": "run/glm53-qwen-routed-r1/reference/test_glm53_numeric_gpu",
+    "sha256": "0f93bccd56a7cb3cd988f513c34c151cbd3dc066ec8406206f03bc92fda633fb"
+  }
+}

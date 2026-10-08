@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Workspace/indexing contract only. No model weights, GPU or CPU forward. */
 #include "../src/models/glm53/qwen_mmq_internal.h"
+#include "../src/models/glm53/qwen_routed_internal.h"
 #include <stdio.h>
 #include <string.h>
 #include "glm53_full_shapes.h"
@@ -14,6 +15,43 @@ static int refusal(uint32_t type,uint32_t k,uint32_t m,uint32_t t,uint32_t e,
     lie_glm53_mmq_plan p,original;memset(&p,0xa5,sizeof(p));original=p;
     CHECK(lie_glm53_mmq_plan_make(type,k,m,t,e,u,unique,tile,&p,NULL)==expected);
     CHECK(memcmp(&p,&original,sizeof(p))==0);return 0;
+}
+static int compact_layout(void) {
+    const unsigned ts[]={1,8,9,32,33,65,1024,2048},es[]={2,8,288};
+    unsigned plans=0;
+    for(unsigned i=0;i<8;++i)for(unsigned j=0;j<3;++j) {
+        lie_glm53_routed_plan p;
+        CHECK(lie_glm53_routed_plan_make(ts[i],4096,2048,es[j],es[j]<8?es[j]:8,&p,NULL)==LIE_OK);
+        CHECK(p.gate_bytes==(size_t)es[j]*2048*16*66);
+        CHECK(p.down_bytes==(size_t)es[j]*4096*8*84);
+        CHECK(p.mid_bytes==(size_t)p.assignments*2048*4);
+        CHECK(p.scratch_bytes<=(size_t)p.tokens*4096*2+(size_t)p.assignments*2048*2+300000);
+        for(unsigned concentrated=0;concentrated<=p.assignments;concentrated+=p.assignments/7+1) {
+            unsigned counts[288]={0},rows=0,pt=0,dt=0;
+            counts[0]=concentrated;
+            for(unsigned n=concentrated;n<p.assignments;++n)++counts[n%p.experts];
+            for(unsigned k=0;k<p.experts;++k) {
+                unsigned padded=(counts[k]+15)/16*16;
+                rows+=padded;pt+=(padded+p.pair_tile-1)/p.pair_tile;
+                dt+=(padded+p.down_tile-1)/p.down_tile;
+            }
+            CHECK(rows<=p.compact_rows && pt<=p.pair_capacity && dt<=p.down_capacity);
+        }
+        CHECK(((p.assignments+15)/16*16+p.pair_tile-1)/p.pair_tile<=p.pair_capacity);
+        CHECK(((p.assignments+15)/16*16+p.down_tile-1)/p.down_tile<=p.down_capacity);
+        CHECK(p.down_offset+(size_t)p.down_capacity*4<=p.scratch_bytes);
+        ++plans;
+    }
+    lie_glm53_routed_plan p,prior;memset(&p,0xa5,sizeof(p));prior=p;
+    CHECK(lie_glm53_routed_plan_make(0,4096,2048,288,8,&p,NULL)==LIE_INVALID);
+    CHECK(lie_glm53_routed_plan_make(2049,4096,2048,288,8,&p,NULL)==LIE_INVALID);
+    CHECK(lie_glm53_routed_plan_make(1,4097,2048,288,8,&p,NULL)==LIE_INVALID);
+    CHECK(lie_glm53_routed_plan_make(1,4096,640,288,8,&p,NULL)==LIE_INVALID);
+    CHECK(lie_glm53_routed_plan_make(1,4096,2048,1,1,&p,NULL)==LIE_INVALID);
+    CHECK(lie_glm53_routed_plan_make(1,4096,2048,288,9,&p,NULL)==LIE_INVALID);
+    CHECK(!memcmp(&p,&prior,sizeof(p)));
+    printf("{\"compact_plans\":%u,\"checks\":%u,\"gpu_access\":false,\"pass\":true}\n",plans,checks);
+    return 0;
 }
 /* Enumerate ownership of logical tiles, independently of matrix arithmetic.
  * Each legal bucket may contain every assignment (including repeated IDs).
@@ -119,6 +157,7 @@ static int full_shapes(void) {
     return 0;
 }
 int main(int argc,char **argv) {
+    if(argc==2 && !strcmp(argv[1],"--compact-experts-only"))return compact_layout();
     if(argc==2 && !strcmp(argv[1],"--routed-grid-only"))return routed_grid();
     if(argc==2 && !strcmp(argv[1],"--full-shapes-only"))return full_shapes();
     if(argc!=1) {

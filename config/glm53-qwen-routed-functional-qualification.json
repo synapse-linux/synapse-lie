@@ -1,0 +1,233 @@
+{
+  "schema": "synapse-lie.glm53-qwen-routed-functional-qualification.v1",
+  "at": "2026-10-08T16:47:32.553912+00:00",
+  "host": "192.168.5.155",
+  "runs": [
+    {
+      "run": "glm53-qwen-routed-functional-155-r1",
+      "plan": "config/glm53-qwen-routed-functional-155-r1-plan.json",
+      "plan_sha256": "dd08c3395b2374523f030de01b8e1830481140b2eb1d073d687fbdd15c9e8528",
+      "executable_sha256": "6694716962103d43370bc9e226d8d8132b061f8b50881959e0e533e585ef5831",
+      "source_count": 111,
+      "cases": [
+        {
+          "event": "compact_expert_case",
+          "tokens": 1,
+          "hidden": 256,
+          "ff": 256,
+          "experts": 3,
+          "slots": 2,
+          "pattern": 0,
+          "pair_tile": 16,
+          "down_tile": 16,
+          "full_small_dots": true,
+          "mid_dots": 512,
+          "down_dots": 512,
+          "pass": true
+        }
+      ],
+      "summary": null,
+      "actual_child_exit_code": 1,
+      "actual_runner_exit_code": 1,
+      "cpu_peak_celsius": 48.125,
+      "strong_closure": {
+        "at": "2026-10-08T16:11:56.786992+00:00",
+        "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+        "release_sha256": "3a5114d9ec47ae22027e2cb0c97428fb3fc56517160924a88c94b24e0cf34fac",
+        "supervisor_retired": true,
+        "child_retired": true,
+        "group_retired": true,
+        "kfd_clients": [],
+        "original_lease_free": true,
+        "artifacts_verified": true,
+        "actual_gpu_exit_code": 1
+      },
+      "collection_sha256": "96e7dac2ce57ed3e6b83cfbcf46c13eb6c83fb3994dfbaed3eaae5430ac36193",
+      "all4_final_notifications_sent": true
+    },
+    {
+      "run": "glm53-qwen-routed-functional-155-r2",
+      "plan": "config/glm53-qwen-routed-functional-155-r2-plan.json",
+      "plan_sha256": "0279970f5719153bd8d10b9995b08783428d85e685bbc604223bd60faead8302",
+      "executable_sha256": "3a28a1127f4cfc43aa126858dec5a61468b97f6017b2faff9b19f549d9782145",
+      "source_count": 112,
+      "cases": [
+        {
+          "event": "compact_expert_case",
+          "tokens": 8,
+          "hidden": 256,
+          "ff": 256,
+          "experts": 8,
+          "slots": 8,
+          "pattern": 1,
+          "pair_tile": 16,
+          "down_tile": 16,
+          "full_small_dots": true,
+          "mid_dots": 16384,
+          "down_dots": 16384,
+          "fusion_exact": true,
+          "legacy_FP64_outside": 48
+        }
+      ],
+      "summary": null,
+      "actual_child_exit_code": 1,
+      "actual_runner_exit_code": 1,
+      "cpu_peak_celsius": 49.625,
+      "strong_closure": {
+        "at": "2026-10-08T16:23:49.962031+00:00",
+        "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+        "release_sha256": "a62c3eadb1bf306d6b9d7f3c2f0b4492bd991908ec58602ad6340cd061bcbb05",
+        "supervisor_retired": true,
+        "child_retired": true,
+        "group_retired": true,
+        "kfd_clients": [],
+        "original_lease_free": true,
+        "artifacts_verified": true,
+        "actual_gpu_exit_code": 1
+      },
+      "collection_sha256": "ef80742aa2a230c7a81b1ae43872746eb296f7f48835e8ab31784b6f06dae546",
+      "all4_final_notifications_sent": true
+    },
+    {
+      "run": "glm53-qwen-routed-functional-155-r3",
+      "plan": "config/glm53-qwen-routed-functional-155-r3-plan.json",
+      "plan_sha256": "f15a755da95bbcbc92307cde015f5bac83e8ec5846fc483269ffdc84c9e94884",
+      "executable_sha256": "0523aa10b25beb8304c735018b05c6ff617bade99b50312d3ef31b4bb5ff9bd2",
+      "source_count": 112,
+      "cases": [
+        {
+          "event": "compact_expert_case",
+          "tokens": 33,
+          "hidden": 256,
+          "ff": 256,
+          "experts": 8,
+          "slots": 8,
+          "pattern": 2,
+          "pair_tile": 48,
+          "down_tile": 48,
+          "full_small_dots": true,
+          "mid_dots": 56576,
+          "down_dots": 56576,
+          "fusion_exact": true,
+          "legacy_FP64_outside": 0
+        },
+        {
+          "event": "compact_expert_case",
+          "tokens": 65,
+          "hidden": 256,
+          "ff": 256,
+          "experts": 8,
+          "slots": 8,
+          "pattern": 1,
+          "pair_tile": 48,
+          "down_tile": 48,
+          "full_small_dots": true,
+          "mid_dots": 133120,
+          "down_dots": 133120,
+          "fusion_exact": true,
+          "legacy_FP64_outside": 430
+        },
+        {
+          "event": "compact_expert_case",
+          "tokens": 1024,
+          "hidden": 256,
+          "ff": 256,
+          "experts": 8,
+          "slots": 8,
+          "pattern": 0,
+          "pair_tile": 64,
+          "down_tile": 48,
+          "full_small_dots": false,
+          "mid_dots": 68,
+          "down_dots": 68,
+          "fusion_exact": true,
+          "legacy_FP64_outside": 0
+        },
+        {
+          "event": "compact_expert_case",
+          "tokens": 2048,
+          "hidden": 4096,
+          "ff": 2048,
+          "experts": 288,
+          "slots": 8,
+          "pattern": 0,
+          "pair_tile": 64,
+          "down_tile": 48,
+          "full_small_dots": false,
+          "mid_dots": 68,
+          "down_dots": 68,
+          "fusion_exact": true,
+          "legacy_FP64_outside": 0
+        }
+      ],
+      "summary": {
+        "checks": 616405597,
+        "compact_experts": true,
+        "cases": 4,
+        "max_abs_error": 0.00307464599609375,
+        "fusion_exact": true,
+        "legacy_FP64_outside": 430,
+        "original_weights": false,
+        "model_forward": false,
+        "pass": false
+      },
+      "actual_child_exit_code": 1,
+      "actual_runner_exit_code": 1,
+      "cpu_peak_celsius": 68.0,
+      "strong_closure": {
+        "at": "2026-10-08T16:29:20.969027+00:00",
+        "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+        "release_sha256": "6acda2ae3ead3af75ef273acd40c802aa1276ab5bec36101a6a7a26f698263ca",
+        "supervisor_retired": true,
+        "child_retired": true,
+        "group_retired": true,
+        "kfd_clients": [],
+        "original_lease_free": true,
+        "artifacts_verified": true,
+        "actual_gpu_exit_code": 1
+      },
+      "collection_sha256": "9c97a51df08f543f101d055027fb2e4e32092f4e578e65e34be57c6f69535c8c",
+      "all4_final_notifications_sent": true
+    }
+  ],
+  "distinct_geometries": 6,
+  "all_synthetic_numerical_tests_pass": false,
+  "independent_tolerance": {
+    "absolute": 8e-05,
+    "relative": 5e-05,
+    "changed": false
+  },
+  "unique_completed_high_amplitude_threshold_failures": 478,
+  "legacy_max_absolute_error_R3": 0.00307464599609375,
+  "fusion_GPU_control": {
+    "T8_T33_T65_T1024_T2048_live_mid_bytes_exact": true,
+    "T1_independent_small_dots_pass": true,
+    "original_shape_full_middle_bytes": 134217728,
+    "control": "Separate original Qwen IQ2 F16 projections followed by original GLM batch SwiGLU",
+    "does_not_prove_independent_FP64_or_full_model_quality": true
+  },
+  "coverage": [
+    "Full small dot products; sampled large independent dots conditional on selected half-weight arithmetic",
+    "Original Flash H4096/FF2048/E288/top8/T2048 geometry",
+    "Full map/input/weight/guard/finite checks and owned alignment/extent/alias/stale refusal"
+  ],
+  "failures_preserved": [
+    "First compile rejected unused upstream constexpr under -Werror; maybe_unused only",
+    "R1 stops at first T8 FP64 threshold exceedance, child/runner1",
+    "R2 records48 T8 threshold exceedances and exact fusion, then test-only scalar SwiGLU extent refusal at T33; child/runner1",
+    "R3 fixes control to existing batch SwiGLU, skips previously covered T1/T8, records430 T65 threshold exceedances; child/runner1"
+  ],
+  "native_checks": {
+    "layout_and_batch_Release": "2/2",
+    "layout_and_batch_ASan_UBSan_LSan": "2/2",
+    "graph_lifetime_contract_Release": "3/3",
+    "graph_lifetime_contract_ASan_UBSan_LSan": "3/3",
+    "offline_trace_analysis": "1/1",
+    "selected_sources": "4/4",
+    "host_evidence": "evidence/glm53-qwen-routed-r1-preparation"
+  },
+  "CPU_fixtures_are_not_model_GPU_quality": true,
+  "independent_model_quality": false,
+  "performance_qualification": false,
+  "goal_met": false
+}

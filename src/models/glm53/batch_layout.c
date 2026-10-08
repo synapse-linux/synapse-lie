@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "batch_internal.h"
+#include "qwen_routed_internal.h"
 #include <stdio.h>
 #include <string.h>
 lie_status lie_glm53_batch_plan_make(uint32_t context,uint32_t tokens,
@@ -52,6 +53,13 @@ lie_status lie_glm53_batch_plan_make(uint32_t context,uint32_t tokens,
     lie_status status=lie_glm53_mmq_routes_make(tokens,288,8,&routes,e);
     if(status!=LIE_OK)return status;
     p.bytes[GB_MAPS]=routes.bytes;
+    /* The paired route no longer materializes UP. Reuse that allocation for
+     * half input, scaled middle and compact maps. At a one-token capacity
+     * only, map padding may exceed the old UP extent; account for it here. */
+    lie_glm53_routed_plan compact;
+    status=lie_glm53_routed_plan_make(tokens,4096,2048,288,8,&compact,e);
+    if(status!=LIE_OK)return status;
+    if(compact.scratch_bytes>p.bytes[GB_FF_UP])p.bytes[GB_FF_UP]=compact.scratch_bytes;
     for(unsigned i=0;i<GB_BUFFERS;++i) {
         if(!p.bytes[i] || p.bytes[i]>UINT64_C(2147483648) ||
            p.total_bytes>SIZE_MAX-p.bytes[i])return LIE_RESOURCE_LIMIT;

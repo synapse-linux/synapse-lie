@@ -1,0 +1,20 @@
+{
+  "path": "evidence/glm53-qwen-routed-model-155-r1-preparation/raw-profiler-csv.tar.gz",
+  "sha256": "27e8afedafe058c56cb10ea786ecee0ef9920649dab4cbe6648a9a48e7f73c33",
+  "bytes": 14188016,
+  "all_members_hash_verified": true,
+  "raw_bytes": 145332772,
+  "files": {
+    "glm53-qwen-routed-trace_agent_info.csv": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de",
+    "glm53-qwen-routed-trace_domain_stats.csv": "f80805fd8dc536805fe053529b76e6423cd189e4ec12b0aca5962b8b35a3be61",
+    "glm53-qwen-routed-trace_hip_api_stats.csv": "caa5b8957610f4a40c7f03674bd57b86d7edc4fb61148c161084e9fcfdcc89ed",
+    "glm53-qwen-routed-trace_hip_api_trace.csv": "ce8edd31b2941b19889de9841084b601bf60964aab8f63b7e7f799b8ca9e8372",
+    "glm53-qwen-routed-trace_kernel_stats.csv": "8490f9692e4ea46ec0522f3f30d4f30a955c129049907722ecef90bab8c6e0dc",
+    "glm53-qwen-routed-trace_kernel_trace.csv": "2941ae8024ae8ffe3d8ad19a6278f8d13c3c3933686a6f86c238b84b4163a5f1",
+    "glm53-qwen-routed-trace_memory_allocation_stats.csv": "389284ccbf535337e11833ff1534d02a6097160599521c6135e012ef789ae087",
+    "glm53-qwen-routed-trace_memory_allocation_trace.csv": "1a904b641505d6d24cee1f94dea613718b446a440b25ee971820b4c5b17df036",
+    "glm53-qwen-routed-trace_memory_copy_stats.csv": "2eb7ae47879d542d73411affe2080ef772f72881e369d79ea6b303fb53b94b23",
+    "glm53-qwen-routed-trace_memory_copy_trace.csv": "71f35bff745b56f29e4969daa897822c64c70c0e40a880703a15b12f5abb66c6"
+  },
+  "raw_files_retained": true
+}

@@ -142,10 +142,23 @@ static lie_status batch_ffn(lie_glm53_session *s,unsigned layer,uint32_t n,lie_e
         b[GB_FAULT],b[GB_ROUTE_LOGITS],s->weights[layer][LIE_GLM53_EXP_PROBS_B_BIAS],n,e));
     lie_glm53_gpu_routes_ticket ticket;
     BD(lie_glm53_gpu_routes_begin(s->gpu,b[GB_MAPS],b[GB_ROUTE_IDS],n,288,8,&ticket,e));
-    BD(batch_matrix_pair(s,layer,LIE_GLM53_FFN_GATE_EXPS,LIE_GLM53_FFN_UP_EXPS,
-        b[GB_FF_GATE],b[GB_FF_UP],b[GB_NORM],n,1,&ticket,e));
-    BD(lie_glm53_gpu_swiglu_batch(s->gpu,b[GB_FF_MID],b[GB_FF_GATE],b[GB_FF_UP],n*8*2048,e));
-    BD(batch_matrix(s,layer,LIE_GLM53_FFN_DOWN_EXPS,b[GB_EXPERT],b[GB_FF_MID],n,1,1,&ticket,e));
+    const lie_glm53_role roles[]={LIE_GLM53_FFN_GATE_EXPS,LIE_GLM53_FFN_UP_EXPS,
+        LIE_GLM53_FFN_DOWN_EXPS};
+    for(unsigned i=0;i<3;++i) {
+        const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,roles[i]);
+        if(!t || t->type!=(i==2?10u:16u) || t->rank!=3 || t->ne[2]!=288 ||
+           t->ne[0]!=(i==2?2048u:4096u) || t->ne[1]!=(i==2?4096u:2048u))
+            return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash compact expert binding");
+    }
+    lie_glm53_routed_plan p;
+    BD(lie_glm53_routed_plan_make(n,4096,2048,288,8,&p,e));
+    if(p.scratch_bytes>s->batch_plan.bytes[GB_FF_UP])
+        return fail(e,LIE_RESOURCE_LIMIT,"Flash compact expert scratch exceeds plan");
+    /* Shared expert has consumed UP; use that same owned allocation for the
+     * compact input/scaled planes. This path also owns one-token PP tails. */
+    BD(lie_glm53_gpu_qwen_routed(s->gpu,&p,b[GB_EXPERT],b[GB_FF_MID],b[GB_FF_UP],
+        b[GB_NORM],s->weights[layer][roles[0]],s->weights[layer][roles[1]],
+        s->weights[layer][roles[2]],&ticket,e));
     BD(lie_glm53_gpu_routes_end(s->gpu,&ticket,e));
     return lie_glm53_gpu_combine_batch(s->gpu,b[GB_FFN],b[GB_EXPERT],
         b[GB_ROUTE_WEIGHTS],b[GB_SHARED],n,e);

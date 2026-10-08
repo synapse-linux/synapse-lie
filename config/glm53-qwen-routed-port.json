@@ -1,0 +1,36 @@
+{
+  "schema": "synapse-lie.glm53-qwen-routed-port.v1",
+  "owned_lie_source": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/antirez-compat-audit/.deps/gufo-q2-curve-q2",
+  "source_snapshot_kind": "Qualified owned LIE-Q2 numerical snapshot, not pristine Gufo",
+  "upstream": "https://github.com/gufo-org/gufo",
+  "upstream_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "destination": ".deps/glm53-qwen-routed-kernels-v1",
+  "files": {
+    "routed-original.inc": "aa01bf64fb486ee7799db9c66d0f67c55c7d5ef227223f0356226f8795cef136",
+    "helpers.inc": "89e184311cfd6224e548eb1960105693209ea60c1c296b8a5d7e8e4a8289d34d",
+    "scaled-rows.inc": "6de7d3f39eafa7664fbff587247e361af71a0a05bfdb231409d42b8aa62ff4ea",
+    "LICENSE": "dc53ee4f56ce33a1587e64df04b0d9ace8abd3e875e2b00f6f9f292405bf1001"
+  },
+  "origins": {
+    "kernel_source": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+    "kernel_source_sha256": "c814538cb15699f3c0ace8d4abc4773efc6d9bbf78c0e2a663fc4554f0d0b331",
+    "scaled_source": "src/models/qwen38_flash_next/kernels/rocm/q2_scaled_input.inc",
+    "scaled_source_sha256": "24d259a90bbe6130240ca80576274864abd3f014d4e999b0078fca2aa1db45c1"
+  },
+  "adapted_body": "src/models/glm53/qwen_routed_body.hip.inc",
+  "adapted_body_sha256": "f5b913a928340211df90b2930aeae04d85656d97945d44eaae6948b4749f3093",
+  "adaptations": [
+    "Reject negative sentinel tiles before any bounds access",
+    "Use original Flash clamp10 and SwiGLU order in paired epilogue",
+    "C17 launcher accepts aligned GLM FF2048 instead of Qwen logical640/physical768",
+    "Mark unused inherited compile-time flag maybe_unused under strict warnings"
+  ],
+  "instantiated_types": [
+    "IQ2_XXS",
+    "Q2_K"
+  ],
+  "stored_weight_conversion": false,
+  "GPU_qualified": false,
+  "model_quality_qualified": false,
+  "performance_qualified": false
+}

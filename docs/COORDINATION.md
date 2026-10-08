@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM .155 compact-Qwen windows closed —2026-10-08 UTC.
+Functional plans dd08c339/0279970f/f15a755d preserve actual child/runner1 for
+the documented FP64/fixture failures. Each independently retires all owned
+processes/groups, verifies hashes/KFDempty/original52:110474256free and notifies
+all4 peers. The final R3 strong closure is16:29:20.969027UTC. New original-model
+plan6af67879/binaryb6182d1a/478 files executes unchanged2048→128 lie-bench on
+.155 only, child/runner/analysis0. Release16:42:17.202208UTC/SHA620b9d56 and
+collectionce3f12ab; independent strong16:42:28.170579 verifies both exact owned
+identities and full group gone, global KFDempty, all hashes and original lease
+free. Model6stats unchanged, CPU92.125C; all4 final notifications succeed.
+No active .155 job/handle/lease/waiter or queued GPU intent. Owner assignment
+persists; a later scope requires fresh automatic guards, never peer ACK.
+Core .157 halo-r70-functional-r2/5be81479 reports final closure strong
+16:29:35.677619Z/release7913da30, all88 hashes and original5 leases free.
+Core .16157e76ff8 reports final closure16:08:53Z; both exact NON-USE promises
+end on final notices. This grants no access/intent on either host. OWN other
+hosts NONE; no remote action, tuning, service/dependency change or cleanup.
+[New results and limitations](GLM53-ROUTED-PREFILL.md).
+
 GLM .155 bounded-MMQ windows closed —2026-10-08 UTC.
 Functional1f293a68 and model97c08aaf both exit0. Model release15:41:59.871803,
 SHAb34de492, collection4506bbe0 and independent strong15:42:21.637638 verify

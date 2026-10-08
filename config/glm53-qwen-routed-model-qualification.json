@@ -1,0 +1,174 @@
+{
+  "schema": "synapse-lie.glm53-qwen-routed-model-qualification.v1",
+  "at": "2026-10-08T16:47:32.555294+00:00",
+  "plan": "config/glm53-qwen-routed-model-155-r1-plan.json",
+  "plan_sha256": "6af67879035bdb37ce7a137459e9c7dea64ceefd471e26159b1cda5699989b70",
+  "host": "192.168.5.155",
+  "candidate_sha256": "b6182d1aff5f76edcada0c5fefce1d3cd7eef64e6ae37ede58239ba60381c0d8",
+  "source_files_verified": 478,
+  "benchmark_contract": {
+    "physical_prompt_tokens": 2048,
+    "physical_ids_LE_sha256": "622f01dc382ad5d7678d0da3804dbea1c8d31999b578dfdac83dbb68b4e4605f",
+    "context_capacity": 4096,
+    "prefill_chunk": 2048,
+    "users": 1,
+    "output_limit": 128,
+    "warmups": 0,
+    "repetitions": 1,
+    "prefix_cache_bytes": 0,
+    "sampling": "greedy",
+    "mode": "ar",
+    "original_stop_preserved": true
+  },
+  "all333_benchmark_sources_unchanged": true,
+  "command": {
+    "command": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-candidate/synapse-lie-bench",
+      "--suite",
+      "core",
+      "--model",
+      "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+      "--tokens-file",
+      "evidence/glm53-existing-bench-input-2048-r1/physical-ids.json",
+      "--context",
+      "4096",
+      "--chunk",
+      "2048",
+      "--users",
+      "1",
+      "--tg",
+      "128",
+      "--warmups",
+      "0",
+      "--repetitions",
+      "1",
+      "--timeout-ms",
+      "1100000",
+      "--kv-cache-ram-mb",
+      "0",
+      "--output",
+      "evidence/glm53-qwen-routed-model-155-r1/bench.jsonl"
+    ],
+    "exit_code": 0,
+    "guard_reason": null,
+    "cpu_peak": 92.125,
+    "finished": "2026-10-08T16:42:16.997238+00:00"
+  },
+  "actual_runner_exit_code": 0,
+  "actual_analysis_exit_code": 0,
+  "strong_closure": {
+    "at": "2026-10-08T16:42:28.170579+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "release_sha256": "620b9d56c6b3e7f221f04d46206239a15b80e8d66738a55b3b7c89bfad54caf9",
+    "supervisor_retired": true,
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "original_lease_free": true,
+    "artifacts_verified": true,
+    "actual_gpu_exit_code": 0
+  },
+  "all4_final_notifications_sent": true,
+  "model_six_stat_identity_unchanged": true,
+  "candidate_source_snapshot": {
+    "path": "evidence/glm53-qwen-routed-model-155-r1-preparation/candidate-source.tar.gz",
+    "sha256": "fe8fde3cb86c5d52620ca1121ff2a0c2c75c459adcf47b1374c803b6235e79ac"
+  },
+  "profiled_job": {
+    "event": "job",
+    "rep": 0,
+    "warmup": 0,
+    "user": 0,
+    "prompt_tokens": 2048,
+    "output_tokens": 128,
+    "output_bytes": 627,
+    "prefill_tokens": 2048,
+    "prefill_ns": 12468642176,
+    "decode_ns": 14770148441,
+    "cached_tokens": 0,
+    "cache_capture_ns": 0,
+    "cache_restore_ns": 0,
+    "ssd_cached_tokens": 0,
+    "ssd_read_ns": 0,
+    "max_decode_output_tokens": 1,
+    "mtp_drafted_tokens": 0,
+    "mtp_accepted_tokens": 0,
+    "prefill_calls": 1,
+    "decode_calls": 128,
+    "total_ns": 33390345843,
+    "first_token_ns": 17329279334,
+    "finish": "length"
+  },
+  "output_comparison": {
+    "exact_IDs": false,
+    "matched_prefix_tokens": 0,
+    "first_difference_index": 0,
+    "candidate_ID_at_difference": 785,
+    "control_ID_at_difference": 23591,
+    "candidate_tokens": 128,
+    "control_tokens": 128,
+    "same_token_count": true,
+    "same_finish": true,
+    "independent_quality_qualification": false
+  },
+  "decoded_text_check": {
+    "at": "2026-10-08T16:45:37.066504+00:00",
+    "actual_exit_code": 0,
+    "method": "Existing bounded GGUF header reader and byte-vocabulary inverse; saved control bytes cross-check",
+    "model_metadata_bytes_read": 9515198,
+    "model_metadata_sha256": "05a6c0949b3a03941a977d61eb90b14ac07b63706301abde2079b260dc515f7f",
+    "model_payload_access": false,
+    "model_stats_unchanged": true,
+    "GPU_access": false,
+    "old_model_rerun": false,
+    "candidate_output_bytes": 627,
+    "retained_output_bytes": 586,
+    "both_utf8": true,
+    "candidate_output_sha256": "3c961379affc64acf33587ee2f1022d1217669d674650fd0adf503807376acbc",
+    "retained_output_sha256": "f77e67374fcba34e37b5479767e86f199402ce26a5c6bb73e3c9d2e63e8938d8",
+    "independent_quality_qualified": false,
+    "limitations": [
+      "One truncated continuation is not quality equivalence.",
+      "Original and candidate start with different tokens; do not score text coherence as numerical equivalence."
+    ]
+  },
+  "projection_invocations": {
+    "prefill": 788,
+    "prefill_projection_kernel_calls": 746,
+    "decode_total": 103680,
+    "decode_per_token": 810
+  },
+  "retained_controls_not_rebuilt_or_rerun": [
+    "evidence/glm53-mmq-grid-model-155-r1",
+    "evidence/glm53-decode-index-model-155-r1"
+  ],
+  "comparison_seconds": {
+    "earlier_decode_fixed": {
+      "prefill": 16.669541142,
+      "decode": 13.687073656,
+      "total": 36.493553769
+    },
+    "immediate_cap4_parent": {
+      "prefill": 19.605964459,
+      "decode": 15.12516681,
+      "total": 102.209526692
+    },
+    "new_compact": {
+      "prefill": 12.468642176,
+      "decode": 14.770148441,
+      "total": 33.390345843
+    }
+  },
+  "independent_model_quality": false,
+  "performance_qualification": false,
+  "observed_fit_context4096": true,
+  "long_context_fit": false,
+  "production_default_changed": false,
+  "goal_met": false,
+  "limitations": [
+    "Experimental new original-model path despite retained operator threshold failures; no tolerance relaxation.",
+    "FP16/scaled activations change numerical arithmetic; first output token differs, full model quality remains open.",
+    "One .155 instrumented sample per path; unrelated gaps/outliers/host registration remain in every saved result.",
+    "No new decode numerical path or .157 matched performance trial."
+  ]
+}

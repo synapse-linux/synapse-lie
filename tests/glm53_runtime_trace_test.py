@@ -68,6 +68,53 @@ class TraceIntervals(unittest.TestCase):
         with self.assertRaises(AssertionError):
             MODULE.verify_decode_selection(stages, 'unknown', 128)
 
+    def test_fused_projection_inventory_requires_every_layer(self):
+        pp = {'Qwen Q8 MMQ': 392, 'GLM Q4_K MMQ': 68,
+              'Original BF16 groups': 112, 'Original Q8 K128 groups': 44,
+              'Original F32 router groups': 42, 'Qwen Q8 vectors': 4,
+              'Routed IQ2 paired F16': 42, 'Routed Q2 scaled F16': 42}
+        tg = {'Qwen Q8 vectors': 440, 'GLM Q4_K vectors': 68,
+              'Original BF16/F32 vectors': 176, 'Routed IQ2 vectors': 84,
+              'Routed Q2 vectors': 42}
+        phases = {name: {'stages': [{'name': k, 'calls': v} for k, v in values.items()]}
+                  for name, values in [('prefill', pp), ('decode', tg)]}
+        result = MODULE.verify_projection_inventory(phases, 'compact', 1)
+        self.assertEqual(result['prefill'], 788)
+        self.assertEqual(result['prefill_projection_kernel_calls'], 746)
+        with self.assertRaises(AssertionError):
+            MODULE.verify_projection_inventory(phases, 'mmq', 1)
+        phases['prefill']['stages'][-1]['calls'] -= 1
+        with self.assertRaises(AssertionError):
+            MODULE.verify_projection_inventory(phases, 'compact', 1)
+
+    def test_output_drift_and_early_stop_are_reported(self):
+        expected = {'output_ids': [1, 2, 3], 'finish': 'length'}
+        actual = {'output_ids': [1, 4, 3], 'finish': 'length'}
+        result = MODULE.compare_output(actual, expected)
+        self.assertFalse(result['exact_IDs'])
+        self.assertEqual(result['matched_prefix_tokens'], 1)
+        self.assertEqual(result['candidate_ID_at_difference'], 4)
+        actual = {'output_ids': [1, 2], 'finish': 'stop'}
+        result = MODULE.compare_output(actual, expected)
+        self.assertEqual(result['first_difference_index'], 2)
+        self.assertIsNone(result['candidate_ID_at_difference'])
+        self.assertFalse(result['same_token_count'])
+        self.assertFalse(result['same_finish'])
+        self.assertFalse(result['independent_quality_qualification'])
+        self.assertTrue(MODULE.compare_output(expected, expected)['exact_IDs'])
+
+    def test_compact_and_original_q4_categories(self):
+        self.assertEqual(MODULE.category(
+            'void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 64, 2, true>(...)'),
+            'Routed IQ2 paired F16')
+        self.assertEqual(MODULE.category(
+            'void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)10, 128, 48, 2, false, false, true>(...)'),
+            'Routed Q2 scaled F16')
+        self.assertEqual(MODULE.category('glm53_qwen_routed::compact_bounds(...)'), 'Expert routing')
+        self.assertEqual(MODULE.category('glm53_qwen_routed::PackQ2ScaledRowsKernel(...)'), 'Activation packing')
+        self.assertEqual(MODULE.category('void glm53_qwen_mmq::mul_mat_q<(ggml_type)12>(...)'),
+                         'GLM Q4_K MMQ')
+
 
 if __name__ == '__main__':
     unittest.main()

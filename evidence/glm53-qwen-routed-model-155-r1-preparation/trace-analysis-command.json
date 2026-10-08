@@ -1,0 +1,19 @@
+{
+  "command": [
+    "python3",
+    "tools/analyze-glm53-runtime-trace.py",
+    "--directory",
+    "evidence/glm53-qwen-routed-model-155-r1",
+    "--control",
+    "evidence/glm53-mmq-grid-model-155-r1/bench.jsonl",
+    "--trace-prefix",
+    "glm53-qwen-routed-trace",
+    "--decode-selector",
+    "parallel",
+    "--expert-prefill",
+    "compact",
+    "--output",
+    "config/glm53-qwen-routed-attribution-155-r1.json"
+  ],
+  "actual_exit_code": 0
+}

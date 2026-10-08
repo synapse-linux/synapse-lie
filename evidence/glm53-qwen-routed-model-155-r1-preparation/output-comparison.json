@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-08T16:45:37.066504+00:00",
+  "actual_exit_code": 0,
+  "method": "Existing bounded GGUF header reader and byte-vocabulary inverse; saved control bytes cross-check",
+  "model_metadata_bytes_read": 9515198,
+  "model_metadata_sha256": "05a6c0949b3a03941a977d61eb90b14ac07b63706301abde2079b260dc515f7f",
+  "model_payload_access": false,
+  "model_stats_unchanged": true,
+  "GPU_access": false,
+  "old_model_rerun": false,
+  "candidate_output_bytes": 627,
+  "retained_output_bytes": 586,
+  "both_utf8": true,
+  "candidate_output_sha256": "3c961379affc64acf33587ee2f1022d1217669d674650fd0adf503807376acbc",
+  "retained_output_sha256": "f77e67374fcba34e37b5479767e86f199402ce26a5c6bb73e3c9d2e63e8938d8",
+  "independent_quality_qualified": false,
+  "limitations": [
+    "One truncated continuation is not quality equivalence.",
+    "Original and candidate start with different tokens; do not score text coherence as numerical equivalence."
+  ]
+}

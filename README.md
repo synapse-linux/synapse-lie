@@ -1,11 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-The imported generic expert MMQ is a fallback in the optimized Qwen Q2
-executor; GLM still needs its compact paired IQ2/scaled Q2 main prefill path.
-A bounded-grid experiment passes six GPU cases and preserves128 original-model
-output IDs, but its single .155 request is slower overall despite lower expert
-kernel time. It is not a complete-model speedup.
-[Measured result, missing fast path and Q4 format clarification](docs/GLM53-ROUTED-PREFILL.md).
+GLM's default-OFF prefill candidate now uses Qwen's main compact paired-IQ2
+F16 WMMA/scaled-Q2 expert path, replacing its generic expert MMQ. A same-contract
+.155 original-model trace lowers expert kernels4.517207→2.203182 seconds and
+prefill19.605964→12.468642 seconds (earlier control16.669541). Actual dispatch
+is verified. Five full fused GPU middle arrays match separate projections,
+including original GLM dimensions; high-amplitude FP64 threshold failures remain
+preserved, and the model continuation changes at token0. Quality and canonical
+.157 performance remain unqualified. Decode still lacks the fused gate/up entry.
+[Implementation, full comparison, numerical limits and Q4 clarification](docs/GLM53-ROUTED-PREFILL.md).
 
 Full 2048 geometry now passes all 16 new-only .155 GPU stages: KDA 64 heads,
 mHC/BF16 and the actual MMQ groups, including coupled IQ2/Q2 experts. The
@@ -29,8 +32,9 @@ canonical .157 comparative performance and independent quality remain open.
 This branch integrates the original antirez GLM5.3-Flash model from the
 retained Q2 checkpoint. The owned C17 session generates a correct first response
 through all45 original-weight GPU layers on .155 and completes the existing
-shared-core benchmark on .157. The newly optimized graph has passed its prepared
-operator comparisons; complete-model state, quality, fit and speed remain open.
+shared-core benchmark on .157. The preceding optimized graph passed its prepared
+operator comparisons; the new compact prefill has the numerical limits above.
+Complete-model state, quality, long-context fit and canonical speed remain open.
 
 LIE owns GGUF binding, glm4 byte-BPE tokenization, model/session state, reactive
 scheduling and publication. Private HIP numerical ports reuse the selected

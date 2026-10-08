@@ -1,4 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
+
+Current update,2026-10-08: the compact paired-IQ2/scaled-Q2 main prefill route is
+now connected and traced at original GLM dimensions. Its .155 prefill is12.468642s
+against19.605964s immediate parent and16.669541s earlier control under the same
+2048→128 instrumented contract. This supersedes the generic-MMQ-only inventory
+below. Synthetic threshold failures and token0 model divergence remain; independent
+quality and canonical performance are open. Decode gate/up fusion is still missing.
+[Current source, complete comparison and numerical limits](GLM53-ROUTED-PREFILL.md).
 # Reuse existing kernels for GLM5.3-Flash
 
 **Current owner priority: reuse Qwen's working optimized numerical paths.**

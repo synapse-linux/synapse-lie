@@ -1,0 +1,21 @@
+[
+  {
+    "command": [
+      "ctest",
+      "--test-dir",
+      ".deps/glm53-mmq-candidate",
+      "-R",
+      "^glm53_runtime_trace_analysis$",
+      "--output-on-failure"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "python3",
+      "tools/prepare-glm53-qwen-routed.py",
+      "--verify"
+    ],
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "at": "2026-10-08T16:42:17.198398+00:00",
+  "artifacts": {
+    "preflight.json": "0874324a002de293b28b5545f056e1d468289f86fd7b50570f3ed2b858ecbabb",
+    "admission.json": "bab5e0e24a4ea17d6d11d9a0acbf0989d76f603eec13da8199ba83522472b2fe",
+    "command.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "command.stderr": "4bedcb5bdce647fd327502f62fb3c4801f862d334b107794b44e00ea0866f482",
+    "child.json": "d1cf7059267ba490e780544db1d7125f713a5d6abb8c1258a24313a4c9066873",
+    "bench.jsonl": "c903ecd0486d1cc87301bc4d620f5b6fd90d13810e1e51b031c66719bf6d7e07",
+    "glm53-qwen-routed-trace_kernel_stats.csv": "8490f9692e4ea46ec0522f3f30d4f30a955c129049907722ecef90bab8c6e0dc",
+    "glm53-qwen-routed-trace_kernel_trace.csv": "2941ae8024ae8ffe3d8ad19a6278f8d13c3c3933686a6f86c238b84b4163a5f1",
+    "glm53-qwen-routed-trace_hip_api_stats.csv": "caa5b8957610f4a40c7f03674bd57b86d7edc4fb61148c161084e9fcfdcc89ed",
+    "glm53-qwen-routed-trace_hip_api_trace.csv": "ce8edd31b2941b19889de9841084b601bf60964aab8f63b7e7f799b8ca9e8372",
+    "glm53-qwen-routed-trace_memory_copy_stats.csv": "2eb7ae47879d542d73411affe2080ef772f72881e369d79ea6b303fb53b94b23",
+    "glm53-qwen-routed-trace_memory_copy_trace.csv": "71f35bff745b56f29e4969daa897822c64c70c0e40a880703a15b12f5abb66c6",
+    "glm53-qwen-routed-trace_memory_allocation_stats.csv": "389284ccbf535337e11833ff1534d02a6097160599521c6135e012ef789ae087",
+    "glm53-qwen-routed-trace_memory_allocation_trace.csv": "1a904b641505d6d24cee1f94dea613718b446a440b25ee971820b4c5b17df036",
+    "glm53-qwen-routed-trace_agent_info.csv": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de",
+    "glm53-qwen-routed-trace_domain_stats.csv": "f80805fd8dc536805fe053529b76e6423cd189e4ec12b0aca5962b8b35a3be61",
+    "command.json": "d8046960cf01c443c2bf765ef14fe628720c440aa10d518645428ae9c87d2a54",
+    "postflight.json": "7036d3b277fd75eb7ea7c29e21026be6329537cd1c8f1730116a41a27dbd4682"
+  },
+  "verified": true,
+  "model_stats_unchanged": true
+}

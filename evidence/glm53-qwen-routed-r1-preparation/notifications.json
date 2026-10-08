@@ -1,0 +1,108 @@
+{
+  "start": {
+    "prompt": "NOTIFICATION ONLY owner155/no ACK: glm53-qwen-routed-functional-155-r1 plan dd08c3395b2374523f030de01b8e1830481140b2eb1d073d687fbdd15c9e8528, numeric66947169. New compact paired IQ2 WMMA/Flash clamp10 + scaled Q2 from retained LIE-Qwen main PP path; C17 resources, device compact list and existing map ticket. Six synthetic cases T1/8/33/65/1024/2048, small full FP64 dots and actual4096/2048 sampled/full-finite/guards/maps/late-refusal checks. Release/native ASan/UBSan/LSan2/2 pass. Fresh global16:10:55UTC:111source/binary/boot/FS verified, KFDempty, CPU47.5C, available113GB, original52/110474256free. Bound300s CPU98, originallease/collection/hash/independent closure/all4 notices. No original weights, model benchmark, other host, dependency/tuning/cleanup. Prior .157f198/.16157e final closures received; no inherited grant or own other-host intent.",
+    "results": [
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f71e-b42a-7f80-b04b-780e3c4bd45c\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb43-105f-7bc3-98b8-84d12528db0d\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb73-1367-7313-b771-6e721a4155bc\"}"
+            }
+          ],
+          "isError": false
+        }
+      }
+    ]
+  },
+  "final": {
+    "prompt": "FINAL .155 compact r1/dd08c339: child1/runner1, first T1 small full IQ2/Q2 case passes; T8 high-amplitude case stops on FP64 dot threshold (actual -3.00265384 vs -3.00309324, delta0.0004394). No promotion or performance claim. Investigating cancellation/rounded arithmetic with direct GPU phase comparison; no model run. Release16:11:43.938426UTC SHA3a5114d9ec47ae22027e2cb0c97428fb3fc56517160924a88c94b24e0cf34fac, collection96e7dac2ce57ed3e6b83cfbcf46c13eb6c83fb3994dfbaed3eaae5430ac36193. Independent strong16:11:56.786992 verifies owner/child/group gone, KFDempty, original52/110474256free and hashes. All failure evidence retained at worktrees/glm53-flash-antirez/evidence/glm53-qwen-routed-functional-155-r1. No live GLM GPU handle/lease/window; owner155 assignment persists, no other-host intent or grant.",
+    "results": [
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f71e-b42a-7f80-b04b-780e3c4bd45c\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb43-105f-7bc3-98b8-84d12528db0d\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb73-1367-7313-b771-6e721a4155bc\"}"
+            }
+          ],
+          "isError": false
+        }
+      }
+    ]
+  }
+}
