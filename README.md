@@ -81,6 +81,9 @@ Attention chunk source now prepares complete Q/K/P fragments, reads Q/P with
 matrix instructions, restores BF16 shared sectors/P stores/transposed V loads
 and prepares V before QK. KV8 retains its packed numerical order. Source remains
 uncompiled/unrun; [matrix mapping and deferred gates](docs/CUDA-ATTENTION-MATRIX-SOURCE.md).
+BF16 Q/K/V global vectors and two N32 K shared exchanges now also follow the
+original PTX; softmax operation sequence is restored. KV8 producers and generated
+acceptance remain open; builds and tests stay postponed.
 Embedding now uses the original one-group/one-warp grid, and shared HC residual,
 RMS and stream-add source retain selected original constants. These changes
 are uncompiled/unrun; [scope and deferred gates](docs/CUDA-EMBEDDING-HC-SOURCE.md).

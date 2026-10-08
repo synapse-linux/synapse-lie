@@ -184,8 +184,13 @@ the actual-client checklist above; they do not replace its acceptance gates.
   sequence; BF16 storage/multi vec8 sectors, P matrix stores and transposed V
   loads. KV8/legacy retain packed order and complete V pairs. Same numerical
   MMA/softmax/rounding; source uncompiled/unrun.
+- [x] Current BF16 global Q/K/V producers use original eight-channel vectors
+  and warp+4*i rows; K conversion restores two N32 shared exchanges and x4
+  reads. Softmax accumulator rescale precedes P store; denominator update
+  follows PV. Earlier direct/register K interpretation corrected from PTX.
+  Source is uncompiled/unrun; installed equivalence remains deferred.
 - [ ] Actual original/native attention matrix address/register/global/shared
-  pipeline and footprint acceptance; native K/KV8-V staging remains distinct.
+  pipeline and footprint acceptance; KV8 shared producers remain distinct.
 - [ ] Actual current serial compiler layout, generated instruction and numerical
   acceptance for the new PLE/attention source; historical component results do
   not qualify this checkpoint.

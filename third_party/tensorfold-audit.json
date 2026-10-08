@@ -386,6 +386,7 @@
       "scope": "Current BF16 chunk mapping reaches native serial storage/multi; complete matrix fragments and V-before-QK preparation restored in source; KV8/legacy packed numerical order retained; installed pipeline/resource/numerical acceptance remains deferred",
       "current_extension_provenance": "third_party/tensorfold-ple-attn-source-audit.json",
       "current_matrix_input_provenance": "third_party/tensorfold-attention-matrix-source-audit.json",
+      "current_bf16_cache_provenance": "third_party/tensorfold-attention-cache-source-audit.json",
       "aggregate_numerical_spdx": "MIT AND Apache-2.0",
       "notice": "third_party/tensorfold-v061-path/NOTICE"
     },

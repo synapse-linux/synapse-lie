@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Attention BF16 global and shared producers — 2026-10-08
+
+Following `31fd24d5`, BF16 Q/K/V global producers now retain original
+eight-channel vectors in warp+4*i rows. Original PTX shows K conversion uses
+two N32 shared exchanges, correcting the earlier direct/register interpretation.
+Source restores both exchanges, vector stores and eight x4 reads per pass,
+borrowing the existing KV shared tile. Softmax accumulator rescale precedes
+P conversion/store and denominator update follows PV. Public ABI, source shared
+sizes, C17 reactive ownership and workers stay. KV8 producers remain separate.
+
+No build/preparation/test/sanitizer/SDK/GPU/model/remote process ran; all tests
+remain postponed. Actual current serial specialization, addresses/registers,
+resource footprint, whole-model parity and performance remain unaccepted.
+Earlier source/qualification receipts retain their identities.
+[Current source scope](CUDA-ATTENTION-MATRIX-SOURCE.md).
+
 ## Attention complete matrix-input source — 2026-10-08
 
 Following `ef68d536`, shared attention chunk source retains complete K inputs

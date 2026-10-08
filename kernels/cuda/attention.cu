@@ -122,7 +122,77 @@ __device__ __forceinline__ uint4 load16(const void *p) {
     if (!((uintptr_t)p&15u)) return *(const uint4 *)p;
     const unsigned *v=(const unsigned *)p;return make_uint4(v[0],v[1],v[2],v[3]);
 }
-template<bool quantized,bool plain=false> __device__ __forceinline__ void cache_tile(
+__device__ __forceinline__ void shared_store16(bf16 *p,uint4 v) {
+    unsigned address=(unsigned)__cvta_generic_to_shared(p);
+    asm volatile("st.shared.v4.b32 [%0],{%1,%2,%3,%4};"
+        ::"r"(address),"r"(v.x),"r"(v.y),"r"(v.z),"r"(v.w):"memory");
+}
+__device__ __forceinline__ bool finite_words(uint4 v) {
+    unsigned words[4]={v.x,v.y,v.z,v.w};bool finite=true;
+#pragma unroll
+    for(unsigned i=0;i<4;++i)finite&=
+        isfinite(__bfloat162float(__ushort_as_bfloat16((unsigned short)words[i]))) &&
+        isfinite(__bfloat162float(__ushort_as_bfloat16((unsigned short)(words[i]>>16))));
+    return finite;
+}
+// Current original BF16 global producer: each lane loads eight channels in
+// rows warp+4*i, keeping all sixteen vectors before the shared conversion.
+__device__ __forceinline__ void bf16_cache_rows(uint4 (&v)[16],lie_cuda_span data,
+        const int *ids,unsigned hk,unsigned base,unsigned n,bool sparse,bool &bad) {
+    unsigned lane=threadIdx.x&31u,warp=threadIdx.x/32;
+#pragma unroll
+    for(unsigned i=0;i<16;++i) {
+        unsigned key=base+warp+i*4;uint4 x=make_uint4(0,0,0,0);
+        if(key<n) {
+            unsigned token=sparse?ids[key]:key;
+            x=load16((const bf16*)data.data+((size_t)token*2+hk)*256+lane*8);
+            bad|=!finite_words(x);
+        }
+        v[i]=x;
+    }
+}
+__device__ __forceinline__ void bf16_cache_shared(bf16 *tile,uint4 (&v)[16]) {
+    unsigned lane=threadIdx.x&31u,warp=threadIdx.x/32;
+#pragma unroll
+    for(unsigned sector=0;sector<2;++sector)
+#pragma unroll
+        for(unsigned row=0;row<8;++row) {
+            unsigned i=row*2+sector;
+            shared_store16(tile+tile_index<256,true>(warp+i*4,lane*8),v[i]);
+        }
+}
+// BF16 convert_layout lowers to two N32 shared exchanges and eight x4 loads
+// each, not direct register conversion. These byte-sector addresses reproduce
+// retained _chunks_multi.ptx's r236..r243 stores and r34..r41 matrix inputs.
+__device__ __forceinline__ void bf16_k_fragments(bf16 *tile,uint4 (&v)[16],uint2 (&out)[16][2]) {
+    unsigned t=threadIdx.x;
+    unsigned write=(((t<<6)&7680u)|((t&7u)<<4))^((t&96u)>>1);
+    unsigned read=((t&7u)<<11)|((((t&7u)<<4)|((t&96u)<<2))^((t<<1)&48u));
+    unsigned char *bytes=(unsigned char*)tile;
+#pragma unroll
+    for(unsigned pass=0;pass<2;++pass) {
+#pragma unroll
+        for(unsigned sector=0;sector<2;++sector)
+#pragma unroll
+            for(unsigned row=0;row<4;++row) {
+                unsigned at=(sector?(write^64u)+8192u:write)+row*128;
+                shared_store16((bf16*)(bytes+at),v[pass*8+row*2+sector]);
+            }
+        __syncthreads();
+#pragma unroll
+        for(unsigned sector=0;sector<2;++sector)
+#pragma unroll
+            for(unsigned quarter=0;quarter<4;++quarter) {
+                uint4 b=matrix_load((const bf16*)(bytes+(read^(sector*64))+quarter*512));
+                unsigned step=quarter*4+sector*2;
+                out[step][pass]=make_uint2(b.x,b.y);
+                out[step+1][pass]=make_uint2(b.z,b.w);
+            }
+        if(!pass)__syncthreads();
+    }
+    // The caller's V admission barrier retires the final K reads before reuse.
+}
+template<bool quantized> __device__ __forceinline__ void cache_tile(
         bf16 *tile,lie_cuda_span data,lie_cuda_span scales,const int *ids,
         unsigned hk,unsigned base,unsigned n,bool sparse,bool &bad) {
     // Each thread owns sixteen consecutive channels, so one lookup/scale and
@@ -161,7 +231,7 @@ template<bool quantized,bool plain=false> __device__ __forceinline__ void cache_
             }
         }
 #pragma unroll
-        for (unsigned j=0;j<8;++j) *(unsigned *)(tile+tile_index<256,plain>(row,d+j*2))=values[j];
+        for (unsigned j=0;j<8;++j) *(unsigned *)(tile+tile_index<256>(row,d+j*2))=values[j];
     }
 }
 template<bool quantized,unsigned NCH,bool current_original=false> __device__ __forceinline__ void chunk_row(lie_cuda_attention_args a,unsigned n,bool sparse) {
@@ -171,9 +241,27 @@ template<bool quantized,unsigned NCH,bool current_original=false> __device__ __f
     __shared__ __align__(16) bf16 q[16*256],kv[64*256],prob[16*64];
     __shared__ float reduce[4*16],m[16],denom[16],alpha[16];
     bool bad=false;
-    for (unsigned i=t;i<16*256;i+=128) {
-        bf16 b=i/256<12?((const bf16*)a.q.data)[((size_t)r*24+hk*12)*256+i]:__float2bfloat16_rn(0);
-        q[tile_index<256,plain>(i/256,i%256)]=b;bad|=!isfinite(__bfloat162float(b));
+    if constexpr(plain) {
+        uint4 inputs[4];
+#pragma unroll
+        for(unsigned i=0;i<4;++i) {
+            unsigned head=w+i*4;uint4 x=make_uint4(0,0,0,0);
+            if(head<12)x=load16((const bf16*)a.q.data+((size_t)r*24+hk*12+head)*256+lane*8);
+            bad|=!finite_words(x);
+            inputs[i]=x;
+        }
+#pragma unroll
+        for(unsigned sector=0;sector<2;++sector)
+#pragma unroll
+            for(unsigned row=0;row<2;++row) {
+                unsigned i=row*2+sector;
+                shared_store16(q+tile_index<256,true>(w+i*4,lane*8),inputs[i]);
+            }
+    } else {
+        for (unsigned i=t;i<16*256;i+=128) {
+            bf16 b=i/256<12?((const bf16*)a.q.data)[((size_t)r*24+hk*12)*256+i]:__float2bfloat16_rn(0);
+            q[tile_index<256>(i/256,i%256)]=b;bad|=!isfinite(__bfloat162float(b));
+        }
     }
     if (t<16) { m[t]=-CUDART_INF_F;denom[t]=0; }
     if (fault(a,bad)) return;
@@ -181,26 +269,34 @@ template<bool quantized,unsigned NCH,bool current_original=false> __device__ __f
     unsigned tiles=(min(n-start,512u)+63)/64;
     for (unsigned tile=0;tile<tiles;++tile) {
         unsigned base=start+tile*64;bad=false;
-        cache_tile<quantized,plain>(kv,a.k,a.k_scales,(const int*)a.ids.data+(size_t)r*2052,hk,base,n,sparse,bad);
-        if (fault(a,bad)) return;
         uint2 k_frag[16][2];
-#pragma unroll
-        for(unsigned step=0;step<256;step+=16) {
-            constexpr unsigned half=plain?8:16;
-            unsigned k=plain?step+u*2:(step/32)*32+(step%32)/8+u*4;
-#pragma unroll
-            for(unsigned j=0;j<2;++j) {
-                unsigned col=w*8+j*32+g;
-                k_frag[step/16][j]=make_uint2(tile_pair<256,plain>(kv,col,k),tile_pair<256,plain>(kv,col,k+half));
-            }
-        }
-        // Every warp has retained K before its shared bytes are reused. The
-        // original prepares V before QK; native reuses the existing cache tile.
-        __syncthreads();bad=false;
-        cache_tile<quantized,plain>(kv,a.v,a.v_scales,(const int*)a.ids.data+(size_t)r*2052,hk,base,n,sparse,bad);
-        if(fault(a,bad))return;
         uint2 v_packed[4][8];
-        if constexpr(!plain) {
+        if constexpr(plain) {
+            uint4 cache[16];const int *ids=(const int*)a.ids.data+(size_t)r*2052;
+            bf16_cache_rows(cache,a.k,ids,hk,base,n,sparse,bad);
+            if(fault(a,bad))return;
+            bf16_k_fragments(kv,cache,k_frag);
+            bad=false;
+            bf16_cache_rows(cache,a.v,ids,hk,base,n,sparse,bad);
+            if(fault(a,bad))return;
+            bf16_cache_shared(kv,cache);
+            __syncthreads();
+        } else {
+            cache_tile<quantized>(kv,a.k,a.k_scales,(const int*)a.ids.data+(size_t)r*2052,hk,base,n,sparse,bad);
+            if (fault(a,bad)) return;
+#pragma unroll
+            for(unsigned step=0;step<256;step+=16) {
+                unsigned k=(step/32)*32+(step%32)/8+u*4;
+#pragma unroll
+                for(unsigned j=0;j<2;++j) {
+                    unsigned col=w*8+j*32+g;
+                    k_frag[step/16][j]=make_uint2(tile_pair<256>(kv,col,k),tile_pair<256>(kv,col,k+16));
+                }
+            }
+            // Packed K/V retain their preceding staging and kWidth4 mapping.
+            __syncthreads();bad=false;
+            cache_tile<quantized>(kv,a.v,a.v_scales,(const int*)a.ids.data+(size_t)r*2052,hk,base,n,sparse,bad);
+            if(fault(a,bad))return;
 #pragma unroll
             for(unsigned step=0;step<64;step+=16) {
                 unsigned k=(step/32)*32+(step%32)/8+u*4;
@@ -252,23 +348,16 @@ template<bool quantized,unsigned NCH,bool current_original=false> __device__ __f
             unsigned head=g+(i/2)*8,col=w*8+j*32+u*2+i%2;
             s[j][i]=base+col<n?exponential(__fsub_rn(s[j][i],m[head])):0;
         }
+#pragma unroll
+        for (unsigned j=0;j<8;++j) for (unsigned i=0;i<4;++i) acc[j][i]=__fmul_rn(acc[j][i],alpha[g+(i/2)*8]);
         if constexpr(plain)matrix_p(prob,s);
         else {
 #pragma unroll
             for(unsigned j=0;j<2;++j)for(unsigned i=0;i<4;++i)
                 prob[tile_index<64>(g+(i/2)*8,w*8+j*32+u*2+i%2)]=__float2bfloat16_rn(s[j][i]);
         }
-#pragma unroll
-        for (unsigned h=0;h<2;++h) {
-            float sum=__fadd_rn(__fadd_rn(__fadd_rn(s[0][2*h],s[0][2*h+1]),s[1][2*h]),s[1][2*h+1]);
-            sum=__fadd_rn(sum,__shfl_xor_sync(0xffffffffu,sum,2));sum=__fadd_rn(sum,__shfl_xor_sync(0xffffffffu,sum,1));
-            if (!u) reduce[w*16+g+h*8]=sum;
-        }
         __syncthreads();
-        if (t<16) denom[t]=__fmaf_rn(denom[t],alpha[t],__fadd_rn(__fadd_rn(reduce[t],reduce[t+32]),__fadd_rn(reduce[t+16],reduce[t+48])));
         // V was prepared before QK, as in the original input sequence.
-#pragma unroll
-        for (unsigned j=0;j<8;++j) for (unsigned i=0;i<4;++i) acc[j][i]=__fmul_rn(acc[j][i],alpha[g+(i/2)*8]);
         uint4 p_frag[4];
 #pragma unroll
         for(unsigned step=0;step<64;step+=16)p_frag[step/16]=matrix_a<64,plain>(prob,step);
@@ -298,6 +387,14 @@ template<bool quantized,unsigned NCH,bool current_original=false> __device__ __f
                 }
             }
         }
+#pragma unroll
+        for (unsigned h=0;h<2;++h) {
+            float sum=__fadd_rn(__fadd_rn(__fadd_rn(s[0][2*h],s[0][2*h+1]),s[1][2*h]),s[1][2*h+1]);
+            sum=__fadd_rn(sum,__shfl_xor_sync(0xffffffffu,sum,2));sum=__fadd_rn(sum,__shfl_xor_sync(0xffffffffu,sum,1));
+            if (!u) reduce[w*16+g+h*8]=sum;
+        }
+        __syncthreads();
+        if (t<16) denom[t]=__fmaf_rn(denom[t],alpha[t],__fadd_rn(__fadd_rn(reduce[t],reduce[t+32]),__fadd_rn(reduce[t+16],reduce[t+48])));
         // The following tile must not overwrite shared inputs before peers finish.
         __syncthreads();
     }
