@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Inference conversion now shares Triton-derived FP32 exp/division/sigmoid/SiLU
+across HC, attention, PLE and routing, preserving the original BF16 boundaries
+and original CUDA GDN/expert operations. Jinja/templates and text frontends are
+separate client work; engine comparison uses identical prepared token IDs.
+Source remains uncompiled/unrun, with builds and tests postponed.
+[Numerical scope](docs/CUDA-TRITON-F32-SOURCE.md).
+
 The current source connects the complete native GPU cold loader to the serial
 `synapse-lie-bench` client. GPU calibration precedes timed embedding loading;
 original Reader/ReadAhead, separate current/next queues, two-layer events,

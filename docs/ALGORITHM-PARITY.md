@@ -271,7 +271,8 @@ the actual-client checklist above; they do not replace its acceptance gates.
 - [ ] Finish the selected-path numerical-operation and launch/source audit;
   QMM body review and constructor/storage/request review do not establish
   whole-engine parity. Standalone unsummed/unknown-shape paths remain separate.
-- [ ] Installed tokenizer, Triton LSE and XGrammar integration acceptance.
+- [ ] Installed Triton LSE numerical integration acceptance. Tokenizer and
+  XGrammar artifact acceptance are listed separately under native text work.
 - [ ] Grouped HOST/sanitizer/CUDA/model correctness and matched performance
   acceptance, explicitly deferred until functional integration is complete.
 
@@ -289,6 +290,11 @@ the actual-client checklist above; they do not replace its acceptance gates.
   four raw groups, consumption-time down H/SCALE normalization, explicit whole
   B/A register loans before slot reuse, g+4 prefetch and decreasing tail waits.
   Guarded/unguarded actual tiled launch wrappers select the paired executor.
+- [x] Shared Triton-derived FP32 exp/full-div/sigmoid/SiLU source. Actual
+  separate/fused/tiled HC uses the pinned lowering with original caller BF16
+  boundaries; attention/PLE/router reuse the same helper. Original CUDA
+  GDN/expert `expf` semantics remain. Source is uncompiled/unrun; installed
+  generated-math and numerical/performance acceptance remains deferred.
 - [ ] Complete original/native HC decode asynchronous staging and implicit
   register-layout acceptance against the actual installed specialization:
   eligible loads/first-use distances, optimized commits/waits, copy widths,
@@ -298,6 +304,10 @@ the actual-client checklist above; they do not replace its acceptance gates.
   source checks do not certify every operation, shape or generated instruction.
 
 ### Separate native text frontend work
+
+These items are client integration and are excluded from inference conversion
+completion on prepared physical token IDs. Jinja renders the chat prompt;
+frontends expose requests and replies. Neither performs the GPU model forward.
 
 - [x] Shared C17 original prompt-message normalization, leading instruction
   merge, late role mapping, text/visual-part guards and caller-preserving metadata
@@ -317,6 +327,8 @@ the actual-client checklist above; they do not replace its acceptance gates.
   bodies use the shared decoder. Fixed ownership/no hot allocation; uncompiled/unrun.
 - [ ] Connect actual tokenizer/output consumers, every-token stop checks and
   reply serialization to these shared text bodies.
+- [ ] Installed tokenizer and XGrammar artifact integration acceptance for
+  text/grammar clients; this does not block the prepared-ID engine baseline.
 - [ ] Complete a shared native text frontend and original-model client/HTTP
   integration. The benchmark's physical-token-ID path still relies on external
   original rendering/tokenization; artifact input bindings alone do not finish
@@ -344,6 +356,7 @@ integration belongs to the separate forks and does not close these text gates.
 [Selected original tiled HC decode and internal-only intermediates](CUDA-HC-DECODE-TILED-SOURCE.md).
 [Complete HC operands and remaining outer-loop staging](CUDA-HC-DECODE-STAGING-SOURCE.md).
 [Paired raw HC input prefetch and remaining installed acceptance](CUDA-HC-DECODE-PAIRED-SOURCE.md).
+[Shared FP32 math and preserved original CUDA operations](CUDA-TRITON-F32-SOURCE.md).
 [Current selected MoE source](CUDA-MOE.md).
 [Current router source mapping and remaining generated-code gates](CUDA-ROUTER-PIPELINE.md).
 [Current PLE and attention source constants and remaining gates](CUDA-PLE-ATTN-SOURCE.md).

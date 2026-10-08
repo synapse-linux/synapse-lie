@@ -1,0 +1,76 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Shared Triton FP32 numerical source, 2026-10-08
+
+This increment follows `b2097e06` and covers GPU arithmetic in the selected
+single-GPU affine4 Qwen path. Chat templates, Jinja, prompt tokenization and
+frontends are separate client work; the engine comparison uses identical
+prepared physical token IDs. Build and test execution remains postponed by
+the owner. This is source conversion, not numerical or performance acceptance.
+
+## Original operations and lowering
+
+Frozen TensorFold `17c73e189f5e6a5304cda7ea37f086f9c49b4788` implements
+`glue._bsig` as `1 / (1 + tl.exp(-x))` and `_bsilu` as
+`x / (1 + tl.exp(-x))`, each rounded to BF16 and converted back to FP32.
+The HC activation first rounds the stream-scaled input; injection rounds the
+sigmoid before multiplying by two. HC mix rounds the sigmoid and product
+before the ordered stream sum and final stream average.
+
+The independently retained official Triton NVIDIA elementwise lowering at
+`f797708c0626e5f9840ca5b0a98790e2c7cb09ad` specifies:
+
+| Operation | Retained FP32 lowering | Shared numerical source |
+| --- | --- | --- |
+| `exp(x)` | FP32 multiply by FP32 log2(e), then `llvm.nvvm.ex2.approx.f32` | Explicit RN multiply by `0x1.715476p+0f`, then `ex2.approx.f32` |
+| `x / y` | `llvm.nvvm.div.full` | `div.full.f32` with the original numerator and denominator |
+| Sigmoid | `1 / (1 + exp(-x))` | FP32 exp, RN denominator add and full division |
+| SiLU | `x / (1 + exp(-x))` | Same denominator and direct division of x |
+
+The helper does not add an FTZ suffix or any BF16 rounding. It does not
+replace SiLU division with multiplication by sigmoid. Actual installed
+lowering, contraction and device behavior remain deferred acceptance gates.
+
+## Actual source selection
+
+`kernels/cuda/triton_f32.cuh` is a private reusable numerical helper included
+by existing native kernel translation units. No HTTP-specific path, interpreter,
+SDK compilation or new public ABI is introduced.
+
+| Native caller | Source change |
+| --- | --- |
+| `hc.cu` | Separate activation/injection/mix sigmoid and SiLU replace `__expf` and ordinary denominator division; the general scalar stream divisor also uses full division. Selected S4 scaling keeps the existing RN quarter multiply. |
+| `hc_fused.cu`, `hc_tiled.cuh` | Existing fragment and actual selected paired tiled up/mix gates use the shared sigmoid before their original BF16 round. |
+| `hc_prefill_upmix.cu` | Existing explicit exp/div sequence delegates to the shared helper, retaining its BF16-rounded wrapper. |
+| `attention.cu` | Existing exp/div wrappers share the same implementation. The captured H32 reciprocal/FMA normalization remains a separate specialized operation. |
+| `ple.cu` | Existing approximate exp/full-div wrappers share the implementation; root and BF16 gate/conv boundaries stay. |
+| `moe.cu` | Existing original-router exp/full-div wrappers share the implementation; top-k order and weight rounding stay. |
+
+The original CUDA GDN and expert kernels use CUDA `expf`, ordinary division
+and, where applicable, `log1pf`. Their native implementations retain those
+operations. This source change applies to Triton-derived operations rather
+than globally substituting every exponential in the engine.
+
+## Contracts and provenance
+
+The new helper is first-party MIT. The retained compiler reference carries its
+MIT license. Existing TensorFold-derived callers keep their MIT AND Apache-2.0
+markers and capsule LICENSE/NOTICE. No retained compiler source is linked or
+installed. [Source identities](../third_party/tensorfold-triton-f32-source-audit.json).
+
+Public C17 ABI, persistent State/KV, resident weight/layout ownership, stream
+guards, scratch loans and reactive scheduling are unchanged. No event, wait,
+HOST allocation, worker, metric or tensor shape is added. The selected HC
+paired raw-input pipeline and original BF16 cast positions remain in place.
+
+## Deferred acceptance
+
+The original stack records `3.7.1+gitf797708c.nv26.7`. The upstream compiler
+pin identifies a source reference; it does not prove absence of NVIDIA wheel
+changes or identity of generated PTX/SASS, FTZ, contraction, register use or
+resource cost. All current source remains uncompiled/unrun.
+
+The remaining selected-path operation/launch review precedes the grouped
+build, HOST/sanitizer/SDK and GPU/model campaign. That campaign must compare
+intermediate tensors, State/logits/tokens and matched repeated PP/TG on the
+same physical IDs and configuration. No parity, speedup or reactive gain is
+inferred from this source change. [Source checkpoint](benchmarks/2026-10-08/triton-f32-source/checkpoint.json).

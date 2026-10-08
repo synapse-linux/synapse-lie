@@ -9,13 +9,14 @@
 #include "cuda_hc_internal.h"
 #include "hc_reduce.cuh"
 #include "bf16_vector.cuh"
+#include "triton_f32.cuh"
 #include <cuda_runtime.h>
 #include <cuda_bf16.h>
 #include <cstdio>
 namespace {
 using B=__nv_bfloat16;
 __device__ float bf(float x) { return __bfloat162float(__float2bfloat16_rn(x)); }
-__device__ float sig(float x) { return 1.f/(1.f+__expf(-x)); }
+__device__ float sig(float x) { return lie_triton_f32::sigmoid(x); }
 using lie_hc_reduction::sum32_leader;
 template<typename T> T *ptr(const lie_cuda_hc_args *a,unsigned i) { return (T*)a->buffers[i].data; }
 lie_status result(cudaError_t r,lie_error *e) {
@@ -153,7 +154,7 @@ __global__ void act_scalar(const void *down,B *activation,float *xs,B *inject,un
             size_t at=(size_t)row*n+i;
             if (prefill) v=__bfloat162float(((const B*)down)[at]);
             else { v=((const float*)down)[at];for (unsigned p=1;p<parts;++p) v+=((const float*)down)[(size_t)p*rows*n+at];v=bf(v); }
-            v=bf(v/streams);v=bf(v/(1.f+__expf(-v)));activation[(size_t)row*low+i]=__float2bfloat16_rn(v);
+            v=bf(lie_triton_f32::divide(v,(float)streams));v=bf(lie_triton_f32::silu(v));activation[(size_t)row*low+i]=__float2bfloat16_rn(v);
         }
         float sum=sum32_leader(v);if (!(t%32) && i<low) xs[(size_t)row*(low/32)+i/32]=sum;
     }
@@ -161,7 +162,7 @@ __global__ void act_scalar(const void *down,B *activation,float *xs,B *inject,un
         size_t at=(size_t)row*n+low+t;float v;
         if (prefill) v=__bfloat162float(((const B*)down)[at]);
         else { v=((const float*)down)[at];for (unsigned p=1;p<parts;++p) v+=((const float*)down)[(size_t)p*rows*n+at];v=bf(v); }
-        v=bf(v/streams);inject[row*streams+t]=__float2bfloat16_rn(2.f*bf(sig(v)));
+        v=bf(lie_triton_f32::divide(v,(float)streams));inject[row*streams+t]=__float2bfloat16_rn(2.f*bf(sig(v)));
     }
 }
 template<bool GUARDED,bool PREFILL,bool INJECT>
@@ -193,7 +194,7 @@ __global__ void act320(const void *down,B *activation,float *xs,B *inject,unsign
         for(unsigned j=0;j<4;++j) {
             float value=down_values[j];
             value=bf(__fmul_rn(value,1.f/STREAMS));
-            rounded[j]=__float2bfloat16_rn(value/(1.f+__expf(-value)));
+            rounded[j]=__float2bfloat16_rn(lie_triton_f32::silu(value));
             values[j]=__bfloat162float(rounded[j]);
         }
         lie_bf16_vector::store4(activation+(size_t)row*LOW+t*4,lie_bf16_vector::pack4(rounded));

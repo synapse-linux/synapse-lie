@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Shared Triton FP32 numerical source — 2026-10-08
+
+Following `b2097e06`, separate, fragment-fused and selected paired tiled HC
+now use the pinned Triton-derived FP32 exp/full-div/sigmoid/SiLU operations
+instead of HC `__expf` and ordinary denominator division. The private reusable
+helper also supplies existing HC prefill, attention, PLE and router exp/div
+wrappers. Original BF16 boundaries, selected S4 scaling, H32 reciprocal/FMA
+specialization and original CUDA GDN/expert `expf` arithmetic stay.
+
+This advances inference source correspondence. Native Jinja/template/text
+frontend work is explicitly excluded from prepared-ID inference completion.
+C17 ABI, State/resources/reactive scheduling/workers and numerical launch
+geometry stay. No build, test, preparation, SDK, GPU, model or remote activity
+ran; actual generated/numerical/performance acceptance remains postponed.
+[Exact scope](CUDA-TRITON-F32-SOURCE.md),
+[conversion checklist](ALGORITHM-PARITY.md#remaining-inference-source-work-before-the-grouped-test-campaign).
+
 ## HC paired raw-input prefetch source — 2026-10-08
 
 Following `6a21b77d`, actual tiled HC guarded/unguarded launch wrappers select

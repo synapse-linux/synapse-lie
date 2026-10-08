@@ -9,6 +9,7 @@
 #include "qmm_frag.cuh"
 #include "hc_reduce.cuh"
 #include "bf16_vector.cuh"
+#include "triton_f32.cuh"
 #include <cstdio>
 namespace {
 using B=__nv_bfloat16;
@@ -21,9 +22,7 @@ __device__ __forceinline__ unsigned fma2(unsigned q,unsigned scale,unsigned bias
 }
 __device__ __forceinline__ float bf(float x) { return __bfloat162float(__float2bfloat16_rn(x)); }
 __device__ __forceinline__ float sigmoid(float x) {
-    float y=-x*0x1.715476p+0f,z,answer;
-    asm("ex2.approx.f32 %0, %1;" : "=f"(z) : "f"(y));
-    asm("div.full.f32 %0, %1, %2;" : "=f"(answer) : "f"(1.f),"f"(1.f+z));return bf(answer);
+    return bf(lie_triton_f32::sigmoid(x));
 }
 template<typename T> __device__ T *buffer(const lie_cuda_hc_prefill_upmix_args &a,unsigned i) { return (T*)a.buffers[i].data; }
 template<unsigned STREAMS,bool STORE_UP,unsigned DIMS=0,unsigned LOW=0>

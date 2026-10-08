@@ -11,6 +11,7 @@
 // finite/fault handling: Copyright (c) 2026 Synapse contributors.
 #include "cuda_moe_internal.h"
 #include "lie/cuda_kernel_setup.h"
+#include "triton_f32.cuh"
 #include <cuda_runtime.h>
 #include <cuda_bf16.h>
 #include <math_constants.h>
@@ -130,11 +131,10 @@ __device__ float bf(float x) { return __bfloat162float(__float2bfloat16_rn(x)); 
 // rounding before the BF16 weight store. Ordinary CUDA division crosses
 // a BF16 midpoint on the retained actual layer35 row900 logits.
 __device__ float router_exp(float x) {
-    float y=x*0x1.715476p+0f,z;
-    asm("ex2.approx.f32 %0,%1;":"=f"(z):"f"(y));return z;
+    return lie_triton_f32::exp(x);
 }
 __device__ float router_divide(float x,float y) {
-    float z;asm("div.full.f32 %0,%1,%2;":"=f"(z):"f"(x),"f"(y));return z;
+    return lie_triton_f32::divide(x,y);
 }
 __device__ void warp_max(float &v,int &id) {
     #pragma unroll

@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Shared FP32 numerical source adds no metric, HOST worker or measured PP/TG
+result. Pinned math correspondence is source progress; generated resource
+use, throughput and reactive benefit await the postponed grouped campaign.
+[Scope](CUDA-TRITON-F32-SOURCE.md).
+
 Paired selected HC declares9856/down and6144/up bytes as sums of private
 shared arrays. Raw input prefetch, current normalization and register loans
 are source changes, not compiled footprint/occupancy or measured reactive/

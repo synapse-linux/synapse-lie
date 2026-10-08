@@ -12,15 +12,16 @@
 #include "lie/cuda_attention.h"
 #include "attn_multi_tables.cuh"
 #include "kv_math.cuh"
+#include "triton_f32.cuh"
 #include <cuda_bf16.h>
 #include <math_constants.h>
 #include <cstdio>
 namespace {
 using bf16=__nv_bfloat16;
 __device__ __forceinline__ float exponential(float x) {
-    float y=__fmul_rn(x,1.4426950408889634074f),z;asm("ex2.approx.f32 %0,%1;":"=f"(z):"f"(y));return z;
+    return lie_triton_f32::exp(x);
 }
-__device__ __forceinline__ float divide(float x,float y) { float z;asm("div.full.f32 %0,%1,%2;":"=f"(z):"f"(x),"f"(y));return z; }
+__device__ __forceinline__ float divide(float x,float y) { return lie_triton_f32::divide(x,y); }
 __device__ __forceinline__ void normalize_h32(float (&x)[4],float l) {
     // Softmax denominator is normal and in [1,2051]. The captured reference
     // assembler fuses div.full's reciprocal multiply into H32's bit0 stage.

@@ -8,14 +8,15 @@
 // _ple_embed TTGIR/PTX describes separate vector stores and column sums.
 // Native CUDA, bounded C17 submission, fault and candidate ownership: LIE.
 #include "cuda_ple_internal.h"
+#include "triton_f32.cuh"
 #include <cuda_runtime.h>
 #include <cuda_bf16.h>
 #include <cstdio>
 namespace {
 __device__ float bf(float x) { return __bfloat162float(__float2bfloat16_rn(x)); }
-__device__ float div_full(float x,float y) { float z;asm("div.full.f32 %0, %1, %2;":"=f"(z):"f"(x),"f"(y));return z; }
+__device__ float div_full(float x,float y) { return lie_triton_f32::divide(x,y); }
 __device__ float root(float x) { float z;asm("sqrt.approx.ftz.f32 %0, %1;":"=f"(z):"f"(x));return z; }
-__device__ float exp_approx(float x) { float z,y=__fmul_rn(x,1.4426950408889634f);asm("ex2.approx.f32 %0, %1;":"=f"(z):"f"(y));return z; }
+__device__ float exp_approx(float x) { return lie_triton_f32::exp(x); }
 __device__ float load_bf(const lie_cuda_ple_args &a,unsigned which,size_t at) { return __bfloat162float(((const __nv_bfloat16*)a.buffers[which].data)[at]); }
 __device__ float load_f(const lie_cuda_ple_args &a,unsigned which,size_t at) { return ((const float*)a.buffers[which].data)[at]; }
 __device__ void put(const lie_cuda_ple_args &a,unsigned which,size_t at,float v) { ((__nv_bfloat16*)a.buffers[which].data)[at]=__float2bfloat16_rn(v); }

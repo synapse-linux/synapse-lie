@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+Private `kernels/cuda/triton_f32.cuh` is first-party MIT and specifies FP32
+operations from the retained official Triton NVIDIA elementwise lowering at
+`f797708c0626e5f9840ca5b0a98790e2c7cb09ad`. No compiler source is linked.
+Existing TensorFold-derived numerical callers keep MIT AND Apache-2.0 and
+their original notices. Native original CUDA GDN/expert math is preserved.
+[Scope](../docs/CUDA-TRITON-F32-SOURCE.md),
+[source identities](tensorfold-triton-f32-source-audit.json).
+
 Selected HC paired raw-input kernels derive from frozen TensorFold HC source
 under MIT AND Apache-2.0 with retained LICENSE/NOTICE. New private ring policy
 and shared F32/bitwise transport are MIT. The independently retained official

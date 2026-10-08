@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Shared FP32 exp/div/sigmoid/SiLU is a private CUDA numerical helper selected
+by existing HC/attention/PLE/router bodies. It adds no public C17 layout or
+signature. Original caller BF16 boundaries stay; current source is uncompiled.
+[Scope](CUDA-TRITON-F32-SOURCE.md).
+
 Paired HC raw-input kernels select through the existing guarded/unguarded C17
 entries. Shared F32 transport, ring policy and operand loans are private CUDA
 interfaces; public layouts/signatures stay. Old binaries do not qualify current

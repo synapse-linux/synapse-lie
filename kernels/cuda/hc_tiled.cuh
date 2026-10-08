@@ -11,6 +11,7 @@
 #include "qmm_frag.cuh"
 #include "qmm_tiled_operand.cuh"
 #include "qmm_tiled_pipeline.cuh"
+#include "triton_f32.cuh"
 namespace lie_hc_tiled {
 using B=__nv_bfloat16;
 using namespace qmm_frag;
@@ -209,7 +210,7 @@ upmix(lie_cuda_hc_args a,const unsigned *guard) {
             for(unsigned c=0;c<2;++c)normed[h*2+c]=__bfloat162float(lie_bf16_vector::element(bits,c));
         }
         #pragma unroll
-        for(unsigned e=0;e<4;++e)gate[e]=bf(1.f/(1.f+__expf(-__bfloat162float(projected[e]))));
+        for(unsigned e=0;e<4;++e)gate[e]=bf(lie_triton_f32::sigmoid(__bfloat162float(projected[e])));
         #pragma unroll
         for(unsigned e=0;e<4;++e)product[e]=__float2bfloat16_rn(__fmul_rn(gate[e],normed[e]));
         #pragma unroll

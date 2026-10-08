@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+Shared Triton FP32 math changes private HC numerical operations and unifies
+existing exp/div wrappers. Persistent State/KV, prefix publication, scratch
+retirement and reactive owners stay; numerical acceptance remains deferred.
+[Scope](CUDA-TRITON-F32-SOURCE.md).
+
 Selected HC raw slots retire all readers into registers before future refill;
 each stream/kernel drains before scratch reuse. This changes no persistent
 State/KV, prefix commit, capture owner, reactive credit, worker or borrowed

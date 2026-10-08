@@ -67,6 +67,14 @@ bodies inspected. They do not certify every numerical operation or branch.
 
 ## Remaining completion work and qualification
 
+The subsequent [shared Triton FP32 source](CUDA-TRITON-F32-SOURCE.md)
+replaces HC `__expf`/ordinary denominator division with the pinned NVIDIA
+exp/full-div lowering, preserving the original caller BF16 boundaries. Existing
+attention/PLE/router explicit math delegates to the same private helper;
+original CUDA GDN/expert `expf` bodies stay. Actual installed math/contraction/
+FTZ/resource and model/performance acceptance remains deferred. Frontend/Jinja
+work is excluded from inference completion with identical prepared IDs.
+
 The subsequent [paired raw HC executor](CUDA-HC-DECODE-PAIRED-SOURCE.md)
 selects through actual guarded/unguarded wrappers. Its direct-load policy has
 two outer GPI2 pairs, raw down H/SCALE/words and up ACT/words, current-group
