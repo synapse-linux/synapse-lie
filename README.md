@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The ModelOpt routed MoE now has a complete pinned-tensor binding for its
+single-rank checkpoint triples and a C17 NVFP4 expert byte pack matching the
+original 144-word blocks. The resident CUDA loader and grouped forward have
+not yet selected these objects; this is source conversion, not ModelOpt
+serving. [Scope](docs/ALGORITHM-PARITY.md#modelopt-nvfp4-expert-source--2026-10-09).
+
 The ModelOpt single-rank dense weight catalogue now identifies BF16/F16/F32,
 MXFP8 and 128x128-block FP8 linears and preserves `weights.py::face` stacking
 order in pinned metadata. The loader and forward still need to consume these

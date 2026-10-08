@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt NVFP4 expert source — 2026-10-09
+
+The C17 core now packs routed NVFP4 expert codes `[N,K/2]` and E4M3
+per-16-input scales `[N,K/16]` into the original 144-word per-32x32 block
+layout. Gate and up occupy two adjacent slots, down one slot; source bytes are
+permuted without host dequantization. The model-specific single-rank MoE
+catalogue binds every gate/up/down checkpoint triple, its global per-expert
+scale, router, shared gate and the original shared BF16/FP8 branch. This source
+is not yet consumed by the resident CUDA loader or grouped MoE forward, so it
+does not admit ModelOpt serving. Strict C17 syntax passed locally; source-to-
+source numeric, CUDA, model and performance gates remain deferred.
+[Parity scope](ALGORITHM-PARITY.md#modelopt-nvfp4-expert-source--2026-10-09).
+
 ## ModelOpt dense binding source — 2026-10-09
 
 The C17 source now binds complete single-rank ModelOpt dense matrices from the
