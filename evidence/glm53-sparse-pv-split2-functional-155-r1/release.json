@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-sparse-pv-split2-functional-155-r1",
+  "at": "2026-10-08T22:59:19.189143+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "400ce446df04d59903d2984c783f911b6d0af8f52df799eac08ad824cac4b079"
+}

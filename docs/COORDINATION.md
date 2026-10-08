@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM .155 sparse-PV output-split trial closed —2026-10-08 UTC.
+Owner-reserved numerical and original16K windows exit child/runner0 and pass
+independent strong closure at22:59:26 and23:05:20 UTC. All owned processes/
+groups retire, original model6stats remain unchanged, KFD is empty and the
+original52/110474256 lease is free. The model's128 output IDs equal the saved
+parent. PV time is slower, so active source and rebuilt binary are restored
+byte-identically to the prior query-pack checkpoint; no candidate promotion.
+Four start/final peer notices are attempted for each window, but MCP HTTP
+transport fails and delivery is not claimed. No own GPU handle/job/lease/
+waiter remains; owner .155 assignment persists. No .157/foreign process,
+service, dependency, tuning or model conversion action occurs.
+[Measured scope](GLM53-SPARSE-PV-SPLIT2.md).
+
 GLM .155 DSA index-score grouping trial closed —2026-10-08 UTC.
 The first functional preflight exits1 before lease/admission/child while
 `pi-live-155-r1` owns KFD. After its release, the new-only synthetic scope

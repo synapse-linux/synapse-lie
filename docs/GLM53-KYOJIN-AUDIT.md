@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Kyojin review for original-weight GLM5.3-Flash
 
+The optional sparse-PV output-column split is now tested with the original
+antirez model. It reduces per-CTA VGPR/LDS use and passes all four numerical
+cases, but PV kernel time rises 8.094→8.227 seconds and complete prefill is
+slower in a cold/setup-affected run. The active positive query-pack kernel is
+restored exactly. [Matched trial and limits](GLM53-SPARSE-PV-SPLIT2.md).
+
 The follow-up DSA index-score grouping trial preserves original F32 scoring
 and passes15 exact synthetic state cases, but its original16K run is
 incomplete after more than six minutes. Code-object VGPR use rises18→69;

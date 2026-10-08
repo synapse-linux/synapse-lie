@@ -1,0 +1,69 @@
+{
+  "schema": "synapse-lie.glm53-sparse-pv-split2-trial.v1",
+  "status": "not promoted",
+  "reference": "Kyojin pinned 9b43d671640f227277dad68002679f9857aba336, dsa_triton.py EXL3_DSA_LAT_OSPLIT",
+  "parent_commit": "4926a386",
+  "parent_binary_sha256": "498ef547da6f70acb40a4c5742c65da8984243448272081685ba89897df916a6",
+  "candidate_binary_sha256": "f6e7ce166718617735f66ebbc5618c6ec3ea9f43be52d331bcccee451212ef0f",
+  "active_binary_restored_exact": true,
+  "patch": "experiments/glm53-sparse-pv-split2.patch",
+  "patch_sha256": "dbac98ad43c17b5ba5746a57b37db538a6b1cd2442a9ef06b4d931875cd1502d",
+  "candidate_resources": {
+    "VGPR": 88,
+    "SGPR": 28,
+    "LDS_bytes": 13824,
+    "spills": 0
+  },
+  "parent_resources": {
+    "VGPR": 136,
+    "LDS_bytes": 26112,
+    "spills": 0
+  },
+  "functional": {
+    "plan": "config/glm53-sparse-pv-split2-functional-155-r1-plan.json",
+    "child_exit_code": 0,
+    "runner_exit_code": 0,
+    "cases": 4,
+    "sampled_FP64_checks": 600,
+    "sampled_FP64_outside": 0,
+    "strong_closure_sha256": "adf287cc3c995d373450770cf84a9cac96097cb3a66ae52de15d9cdbea7f0067"
+  },
+  "model": {
+    "plan": "config/glm53-sparse-pv-split2-model16k-155-r1-plan.json",
+    "physical_prompt_tokens": 16384,
+    "physical_ids_LE_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+    "output_tokens": 128,
+    "output_IDs_equal_parent": true,
+    "child_exit_code": 0,
+    "runner_exit_code": 0,
+    "analyzer_exit_code": 0,
+    "strong_closure_sha256": "7867ab42765e8caf5a61dddb79d353d5892ccb9ba281241d79f7bff4e31c382e",
+    "raw_trace_archive": "run/glm53-sparse-pv-split2-r1/raw-trace.tar.gz",
+    "raw_trace_archive_sha256": "a3e53fa7bbe9f79d49d5346427924ee2ffafeb17e141678fe43178e4d6aed2fd",
+    "model_six_stats_unchanged": true,
+    "cpu_peak_celsius": 95.125
+  },
+  "observations": {
+    "parent_r1_prefill_s": 66.723714,
+    "parent_r2_prefill_s": 67.175050879,
+    "candidate_prefill_s": 74.077435902,
+    "parent_r2_PV_s": 8.094131955,
+    "candidate_PV_s": 8.226844961,
+    "parent_r2_QK_s": 8.322369635,
+    "candidate_QK_s": 8.983292876,
+    "parent_r2_Q4_s": 3.957956816,
+    "candidate_Q4_s": 6.340647829,
+    "parent_r2_complete_s": 87.558725144,
+    "candidate_complete_s": 286.371223845,
+    "candidate_setup_cold_pages_possible": true
+  },
+  "coordination": {
+    "all_scopes_independently_strongly_closed": true,
+    "KFD_empty": true,
+    "original_lease_free": true,
+    "peer_notifications_attempted": true,
+    "peer_notifications_delivered": false,
+    "notification_failure": "MCP loopback HTTP transport unavailable",
+    "other_host_access": false
+  }
+}

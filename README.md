@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The next Kyojin sparse-PV output-split experiment reduces GPU register/LDS
+use and passes four operator cases, but its original16K PV kernel is slower
+(8.094→8.227 seconds) and complete prefill regresses. It is retained as a
+reapplicable patch; the active query-pack source and binary are restored
+exactly. [Measured limits and evidence](docs/GLM53-SPARSE-PV-SPLIT2.md).
+
 GLM sparse PREFILL now reuses each scaled F16 query across its QK key tiles,
 following the pinned Kyojin two-pass design while retaining LIE's original
 GGUF model and C17 resource policy. Two identical original16K .155 runs improve

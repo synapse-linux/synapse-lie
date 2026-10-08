@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash sparse PV output-split trial —2026-10-08.
+Kyojin's optional output-column split is adapted as two disjoint 256-column
+HIP CTAs. Four new GPU numerical cases pass with 0/600 sampled FP64 flags;
+the same original16K/TG128 input gives all128 parent IDs. Registers/LDS fall
+136→88 and 26,112→13,824 bytes, but PV kernel time rises8.094→8.227s and
+prefill drops243.900→221.174 tokens/s against the second saved parent. Other
+unchanged stages also slow and the new job has a long setup interval; no
+single-cause full-job attribution follows. Both windows independently strongly
+close with model6stats unchanged, KFDempty and original lease free. The trial
+is not promoted; active source/binary are restored byte-identically. Patch,
+compressed trace, actual exits and failed first restore attempt remain. No
+.157 or foreign action. [Measured result](GLM53-SPARSE-PV-SPLIT2.md).
+
 Flash DSA index-score grouping trial —2026-10-08.
 Kyojin's tiled indexer motivates grouping four pool rows per CTA while
 retaining original F32 query/weights and reduction order. Fifteen synthetic

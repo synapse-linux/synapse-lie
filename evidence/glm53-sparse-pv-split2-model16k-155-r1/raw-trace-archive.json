@@ -1,0 +1,49 @@
+{
+  "schema": "synapse-lie.glm53-raw-trace-archive.v1",
+  "at": "2026-10-08T23:07:02.919827+00:00",
+  "archive": "run/glm53-sparse-pv-split2-r1/raw-trace.tar.gz",
+  "sha256": "a3e53fa7bbe9f79d49d5346427924ee2ffafeb17e141678fe43178e4d6aed2fd",
+  "bytes": 16010229,
+  "files": {
+    "glm53-sparse-pv-split2-model16k-r1-trace_agent_info.csv": {
+      "sha256": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de",
+      "bytes": 1336
+    },
+    "glm53-sparse-pv-split2-model16k-r1-trace_domain_stats.csv": {
+      "sha256": "a910f3aabd745af9df680e4b2bfb759918bc0b65437ac0f9e813142e521d449e",
+      "bytes": 411
+    },
+    "glm53-sparse-pv-split2-model16k-r1-trace_hip_api_stats.csv": {
+      "sha256": "cc17774244f26718c6f29c6e5121b9a9d83d48e4ca2b404e02cfc55e94d0d28c",
+      "bytes": 1252
+    },
+    "glm53-sparse-pv-split2-model16k-r1-trace_hip_api_trace.csv": {
+      "sha256": "1fd87bff005afd10ed34fbc55d5108fa7425f2862fc80724f0419130c0e76276",
+      "bytes": 68997087
+    },
+    "glm53-sparse-pv-split2-model16k-r1-trace_kernel_stats.csv": {
+      "sha256": "ed768e61ccf351a1c818ea0848641e8f3f31b7a55e00d828d639ec5f701f2f17",
+      "bytes": 13874
+    },
+    "glm53-sparse-pv-split2-model16k-r1-trace_kernel_trace.csv": {
+      "sha256": "b7dc7bab74863603c2983e64edf477f03e503029a645201dd70e7ca56ea8ba6f",
+      "bytes": 87223871
+    },
+    "glm53-sparse-pv-split2-model16k-r1-trace_memory_allocation_stats.csv": {
+      "sha256": "8de0519ff4d47c196e5811fc2ab55aa15be2042fc65278a1e40e3951ba82cbfa",
+      "bytes": 262
+    },
+    "glm53-sparse-pv-split2-model16k-r1-trace_memory_allocation_trace.csv": {
+      "sha256": "d01f3d060a5dbbe54af5d0752aa167e588b9ce4894e9268e06fd38da2c8ec34a",
+      "bytes": 45502
+    },
+    "glm53-sparse-pv-split2-model16k-r1-trace_memory_copy_stats.csv": {
+      "sha256": "6ae5915aeb22f99f8699b20f541f450df1222968b1f961833ef5fe1d0c47c9f1",
+      "bytes": 168
+    },
+    "glm53-sparse-pv-split2-model16k-r1-trace_memory_copy_trace.csv": {
+      "sha256": "80a2b50c901f9e25fdcffbbfc8ea998fb4b8c54e0b5919f5e35279249ab8843e",
+      "bytes": 14523
+    }
+  }
+}

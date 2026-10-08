@@ -1,0 +1,35 @@
+[  6%] Built target lie_glm53_bf16_matrix
+[ 44%] Built target lie_glm53
+[ 51%] Built target lie_glm53_router_matrix
+[ 55%] Built target lie_glm53_qwen_quant
+[ 62%] Built target lie_glm53_qwen_mha
+[ 62%] Built target lie_glm53_qwen_dense
+[ 68%] Built target lie_glm53_qwen_latent
+[ 75%] Built target lie_glm53_qwen_mmq
+[ 79%] Built target lie_glm53_kda_chunk
+[ 86%] Built target lie_glm53_qwen_routed
+[ 93%] Built target lie_glm53_gpu
+[100%] Built target test_glm53_numeric_gpu
+[ 11%] Built target lie_glm53_qwen_quant
+[ 11%] Built target lie_glm53_router_matrix
+[ 12%] Built target lie_state
+[ 11%] Built target lie_glm53_bf16_matrix
+[ 20%] Built target lie_flow
+[ 20%] Built target lie_retention
+[ 20%] Built target lie_vision
+[ 37%] Built target lie_glm53
+[ 41%] Built target lie_glm53_qwen_dense
+[ 41%] Built target lie_sampling
+[ 50%] Built target lie_glm53_bench_native
+[ 53%] Built target lie_glm53_qwen_mmq
+[ 54%] Built target lie_glm53_qwen_mha
+[ 58%] Built target lie_glm53_qwen_latent
+[ 61%] Built target lie_glm53_kda_chunk
+[ 62%] Built target lie_glm53_qwen_routed
+[ 69%] Built target lie_store
+[ 70%] Built target lie_inference
+[ 74%] Built target lie_glm53_gpu
+[ 75%] Built target lie_glm53_executor
+[ 90%] Built target lie_core
+[ 95%] Built target lie_glm53_provider
+[100%] Built target synapse-lie-bench
