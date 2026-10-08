@@ -9,6 +9,7 @@
 
 #include "experts.cuh"
 #include "experts_internal.cuh"
+#include "lie/cuda_kernel_setup.h"
 #include <algorithm>
 
 namespace {
@@ -156,9 +157,10 @@ __global__ void __launch_bounds__(WM * WN * 32)
 }
 
 template <int M,int EPI>
-cudaError_t prepare() {
+lie_status prepare(lie_kernel_setup *setup,lie_error *e) {
   using P=Pre<32,M,2,2,4>;
-  return cudaFuncSetAttribute(prefill_kernel<32,M,EPI,2,2,4>,cudaFuncAttributeMaxDynamicSharedMemorySize,P::STAGES*P::STAGE_BYTES);
+  const void *kernel=reinterpret_cast<const void*>(prefill_kernel<32,M,EPI,2,2,4>);
+  return lie_cuda_kernel_setup_shared(setup,kernel,P::STAGES*P::STAGE_BYTES,e);
 }
 template <int M,int EPI>
 cudaError_t launch(const lie_cuda_expert_args& a,const lie_cuda_expert_plan_sizes& s) {
@@ -171,12 +173,13 @@ cudaError_t launch(const lie_cuda_expert_args& a,const lie_cuda_expert_plan_size
   return cudaGetLastError();
 }
 } // namespace
-cudaError_t lie_expert_prefill_prepare() {
-  cudaError_t r=prepare<1,0>();if (r!=cudaSuccess) return r;
-  r=prepare<1,3>();if (r!=cudaSuccess) return r;
-  return prepare<2,2>();
+extern "C" lie_status lie_expert_prefill_prepare(lie_kernel_setup *setup,lie_error *e) {
+  lie_status r=prepare<1,0>(setup,e);if(r!=LIE_OK)return r;
+  r=prepare<1,3>(setup,e);if(r!=LIE_OK)return r;
+  return prepare<2,2>(setup,e);
 }
-cudaError_t lie_expert_prefill(const lie_cuda_expert_args& a,const lie_cuda_expert_plan_sizes& s) {
+extern "C" cudaError_t lie_expert_prefill(const lie_cuda_expert_args *args,const lie_cuda_expert_plan_sizes *sizes) {
+  const lie_cuda_expert_args& a=*args;const lie_cuda_expert_plan_sizes& s=*sizes;
   if (a.epilogue==2) return launch<2,2>(a,s);
   return a.epilogue==3?launch<1,3>(a,s):launch<1,0>(a,s);
 }

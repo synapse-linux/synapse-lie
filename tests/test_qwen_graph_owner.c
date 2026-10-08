@@ -137,6 +137,7 @@ const lie_cuda_qwen_layer_weights *lie_cuda_qwen_weights_layer(const lie_cuda_qw
 const lie_cuda_qwen_ple_weights *lie_cuda_qwen_weights_ple(const lie_cuda_qwen_weights *w,uint32_t i) { assert(w==store && pins && i==0);return fault()?NULL:&ple; }
 lie_status lie_cuda_gdn_prepare(lie_cuda_gdn_launch *p,lie_error *e) { (void)e;if(fault())return LIE_BACKEND_FAILED;*p=(lie_cuda_gdn_launch){1,sizeof(*p),48,0};return LIE_OK; }
 lie_status lie_cuda_experts_prepare(lie_cuda_expert_launch *p,lie_error *e) { (void)e;if(fault())return LIE_BACKEND_FAILED;*p=(lie_cuda_expert_launch){1,sizeof(*p),128,128,0};return LIE_OK; }
+lie_status lie_cuda_experts_prepare_shared(lie_kernel_setup *setup,lie_cuda_expert_launch *p,lie_error *e) {(void)setup;return lie_cuda_experts_prepare(p,e);}
 lie_status lie_cuda_qwen_state_snapshot(lie_cuda_qwen_state *s,lie_cuda_qwen_state_status *out,lie_error *e) { (void)e;assert(s==&state);*out=s->status;return LIE_OK; }
 /* Legacy cases stay separate. The original selection fixture uses attention
  * layers only, with fake cache/weight loans and no numerical forward. */

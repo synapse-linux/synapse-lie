@@ -137,6 +137,11 @@ the actual-client checklist above; they do not replace its acceptance gates.
   shared-memory graphs. NULL standalone calls preserve per-call setup. Parent
   scoping and checked failure differ from upstream static state; unqualified.
 - [ ] Installed setup identity/lifetime, warm/capture and extended ABI acceptance.
+- [x] Shared C17 CUDA setter for QMM/router/grouped prefill and C17 grouped-expert
+  preparation/admission/dispatch. Actual model constructors lend the existing
+  parent registry; three grouped symbols bring the source envelope to 79/128.
+  Numerical kernels and public layouts stay. Eager preparation and uncached
+  decode occupancy queries remain explicit differences; uncompiled/unrun.
 - [x] Complete original v0.6.1 fragment helper body and selected group32 decode
   numerical source correspondence, including common LaneTile and original
   architecture branches. SM121 arithmetic is preserved; uncompiled/unqualified.

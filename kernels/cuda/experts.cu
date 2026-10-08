@@ -309,7 +309,7 @@ cudaError_t launch(const lie_cuda_expert_args& a,const lie_cuda_expert_plan_size
   return cudaGetLastError();
 }
 } // namespace
-cudaError_t lie_expert_decode_prepare(int sms,lie_cuda_expert_launch *p) {
+extern "C" cudaError_t lie_expert_decode_prepare(int sms,lie_cuda_expert_launch *p) {
   int f32=0,gate=0;
   cudaError_t r=cudaOccupancyMaxActiveBlocksPerMultiprocessor(&f32,expert_kernel<32,1,0,2,4>,128,0);
   if (r!=cudaSuccess) return r;
@@ -319,10 +319,12 @@ cudaError_t lie_expert_decode_prepare(int sms,lie_cuda_expert_launch *p) {
   p->decode_blocks_gate=static_cast<uint32_t>(std::max(1,gate)*sms);
   return cudaSuccess;
 }
-cudaError_t lie_expert_decode(const lie_cuda_expert_args& a,const lie_cuda_expert_plan_sizes& s) {
+extern "C" cudaError_t lie_expert_decode(const lie_cuda_expert_args *args,const lie_cuda_expert_plan_sizes *sizes) {
+  const lie_cuda_expert_args& a=*args;const lie_cuda_expert_plan_sizes& s=*sizes;
   return a.epilogue==2?launch<2,2>(a,s):launch<1,0>(a,s);
 }
-cudaError_t lie_expert_route(const lie_cuda_expert_plan& a,const lie_cuda_expert_plan_sizes& s) {
+extern "C" cudaError_t lie_expert_route(const lie_cuda_expert_plan *args,const lie_cuda_expert_plan_sizes *sizes) {
+  const lie_cuda_expert_plan& a=*args;const lie_cuda_expert_plan_sizes& s=*sizes;
   cudaStream_t stream=static_cast<cudaStream_t>(a.stream);
   auto picks=static_cast<const int*>(a.picks.data);
   auto members=static_cast<int*>(a.members.data);auto items=static_cast<int*>(a.items.data);

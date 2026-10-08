@@ -102,13 +102,16 @@ previous native bounds guard; the selected D2560 divides every BK.
 
 The BM16 case needs 73728 dynamic shared bytes, exceeding the default 48 KiB.
 The isolated CUDA wrapper requests the shared-memory opt-in through the existing
-bounded C17 `lie_kernel_setup` core. Its checked callback executes the SDK setter;
-matching borrowed-registry calls skip it. Other tiles fit within48KiB and do not
+bounded C17 `lie_kernel_setup` core. The common `src/cuda_kernel_setup.c`
+binding executes the SDK setter; matching borrowed-registry calls skip it.
+Other tiles fit within48KiB and do not
 use an opt-in entry. Guarded and unguarded BM16 kernels use distinct symbols.
 Selected D2560/NE513 and generic variants therefore add at most four keys to
 the existing 128-entry parent registry. Together with the previously audited
-72 QMM identities, the conservative source envelope is 76 entries. A selected
-model uses only its selected pair; no registry owner or capacity is added.
+72 QMM identities, the QMM/router envelope is 76 entries. The subsequent
+grouped-prefill setup adds three identities, making the combined envelope
+79 of 128 entries. A selected router uses only its selected pair; no registry
+owner or capacity is added.
 
 `lie_cuda_moe_args` appends an optional opaque `kernel_setup` loan. Actual shared
 serial/collective forward and graph builders propagate the already pinned

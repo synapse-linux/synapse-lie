@@ -66,7 +66,7 @@ lie_status lie_qcol_retire(lie_cuda_qwen_collective *p,lie_cuda_span *s,lie_erro
     TRY(lie_cuda_memory_retire(p->memory,(lie_cache_buffer){s->data,s->bytes},e));*s=(lie_cuda_span){0};return LIE_OK;
 }
 lie_status lie_qcol_prepare(lie_cuda_qwen_collective *p,lie_error *e) {
-    TRY(lie_cuda_gdn_prepare(&p->gdn_launch,e));TRY(lie_cuda_gdn_io_prepare(&p->gdn_io_launch,e));TRY(lie_cuda_experts_prepare(&p->experts,e));TRY(lie_cuda_window_shift_prepare(&p->shift,e));
+    TRY(lie_cuda_gdn_prepare(&p->gdn_launch,e));TRY(lie_cuda_gdn_io_prepare(&p->gdn_io_launch,e));TRY(lie_cuda_experts_prepare_shared(p->kernel_setup,&p->experts,e));TRY(lie_cuda_window_shift_prepare(&p->shift,e));
     int major,minor,sms,threads;
     TRY(result(cudaDeviceGetAttribute(&major,cudaDevAttrComputeCapabilityMajor,p->device),e));TRY(result(cudaDeviceGetAttribute(&minor,cudaDevAttrComputeCapabilityMinor,p->device),e));
     TRY(result(cudaDeviceGetAttribute(&sms,cudaDevAttrMultiProcessorCount,p->device),e));TRY(result(cudaDeviceGetAttribute(&threads,cudaDevAttrMaxThreadsPerMultiProcessor,p->device),e));

@@ -33,6 +33,10 @@ lie_status lie_cuda_expert_plan_layout(const lie_cuda_expert_plan *,lie_cuda_exp
 lie_status lie_cuda_expert_plan_validate(const lie_cuda_expert_plan *,lie_cuda_expert_plan_sizes *,lie_error *);
 lie_status lie_cuda_expert_validate(const lie_cuda_expert_args *,lie_cuda_expert_sizes *,lie_error *);
 lie_status lie_cuda_experts_prepare(lie_cuda_expert_launch *,lie_error *);
+/* Same prepared descriptor and queries, with shared once-per-symbol prefill
+ * setup. The parent lends its registry only for this call; NULL retains the
+ * legacy setup behavior. No registry or numerical module owner is added. */
+lie_status lie_cuda_experts_prepare_shared(lie_kernel_setup *,lie_cuda_expert_launch *,lie_error *);
 /* All calls enqueue only; retain buffers until stream/event completion even
  * after failure. Route once, then reuse the plan for gate/up and down on the
  * same stream. counts[2] is a device fault flag: nonzero means invalid picks,

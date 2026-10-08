@@ -121,7 +121,7 @@ static lie_status create(lie_cuda_qwen_weights *w,const lie_cuda_qwen_graph_opti
     r=lie_cuda_qwen_weights_pin(w,e);if(r!=LIE_OK)return r;g->pinned=1;
     if(memory) { r=lie_cuda_memory_pin(memory,&g->memory_stream,e);if(r!=LIE_OK)return r;g->memory=memory;
         r=lie_cuda_memory_kernel_setup(memory,&g->kernel_setup,e);if(r!=LIE_OK)return r; }
-    r=lie_cuda_gdn_prepare(&g->gdn_launch,e);if(r!=LIE_OK)return r;r=lie_cuda_experts_prepare(&g->expert_launch,e);if(r!=LIE_OK)return r;
+    r=lie_cuda_gdn_prepare(&g->gdn_launch,e);if(r!=LIE_OK)return r;r=lie_cuda_experts_prepare_shared(g->kernel_setup,&g->expert_launch,e);if(r!=LIE_OK)return r;
     r=memory?lie_cuda_memory_allocate(memory,sizes.device_bytes,&g->arena,e):cuda_result(g,cudaMalloc(&g->arena,(size_t)sizes.device_bytes),e);if(r!=LIE_OK)return r;
     lie_qwen_graph_arena a={g->arena,0,sizes.device_bytes,0};uint64_t h=(uint64_t)o->max_rows*g->c->hidden*g->c->hc_streams*2,pss=(uint64_t)o->max_rows*(g->c->hidden/256)*g->c->hc_streams*4;
     g->h[0]=lie_qwen_graph_reserve(&a,h);g->h[1]=lie_qwen_graph_reserve(&a,h);g->pss=lie_qwen_graph_reserve(&a,pss);

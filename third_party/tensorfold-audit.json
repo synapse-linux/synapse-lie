@@ -178,6 +178,9 @@
       "source_path": "src/tensorfold/cuda/experts.cu",
       "source_sha256": "d59f7a410794a8a58ef9c7ebb4ba392dac2d4dffaed5d2ece83f872793f8530c",
       "scope": "Decode numerical kernels and grouped GPU plan; ATen launcher replaced by C ABI, invalid expert IDs fault the plan",
+      "current_control_source": "src/cuda_experts.c",
+      "current_control_derivation": "third_party/tensorfold-expert-setup-source-audit.json",
+      "current_control_compiled_or_tested": false,
       "notice": "third_party/TensorFold-LICENSE"
     },
     {
@@ -186,6 +189,9 @@
       "source_path": "src/tensorfold/cuda/experts_prefill.cu",
       "source_sha256": "b5457cbdd750edd93381eea8f5a09eef5a2882596525e6cf0850e17af615e3c3",
       "scope": "Prefill numerical kernels retained; ATen launcher replaced by C ABI and asynchronous plan-fault guard",
+      "current_shared_setup_source": "src/cuda_kernel_setup.c",
+      "current_shared_setup_derivation": "third_party/tensorfold-expert-setup-source-audit.json",
+      "current_shared_setup_compiled_or_tested": false,
       "notice": "third_party/TensorFold-LICENSE"
     },
     {

@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Shared C17 CUDA setup and grouped-expert control — 2026-10-08
+
+Following `6a81cbd8`, the SDK shared-memory setter moves into one common C17
+binding for QMM, router and grouped prefill. Grouped-expert prepare/admission,
+device checks and dispatch move from the C++ API wrapper to C17; numerical
+bodies and launch order/geometry stay. Actual collective/serial and pinned
+graph constructors lend the already owned memory-parent registry. The three
+grouped-prefill symbols bring the conservative envelope to 79 of 128 entries,
+without increasing reserved metadata. Public layouts, reactive ownership and
+HOST/GPU workers stay; legacy NULL setup remains available.
+
+Existing eager preparation and per-prepare occupancy queries remain explicit
+differences from original lazy/static setup. No configuration/build/preparation,
+test/sanitizer/SDK/GPU/model/remote process ran. All tests remain postponed;
+current source/linkage, installed identity, whole-model numerical and performance
+acceptance remain open. Historical receipts stay unchanged.
+[Shared control and deferred gates](KERNEL-SETUP.md),
+[expert source scope](CUDA-EXPERTS.md#current-source-increment--2026-10-08).
+
 ## Shared rotary numerical source — 2026-10-08
 
 Following `30153086`, preparation and QSA pooling use the same private CUDA

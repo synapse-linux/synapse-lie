@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Shared kernel setup ownership — unqualified source
 
+Following `6a81cbd8`, grouped-expert preparation also borrows this registry.
+The SDK shared-memory setter is now one common C17 binding, used by QMM,
+router and grouped prefill. Grouped-expert preparation/admission/device checks
+and dispatch move from `experts_api.cu` into `src/cuda_experts.c`; numerical
+bodies remain isolated CUDA ports. This increment is uncompiled/unrun.
+
 The subsequent router increment after `4b2b95a6` also borrows this registry for
 the guarded/unguarded BM16 dynamic shared-memory opt-in. Actual serial/collective
 MoE and graph constructors propagate the same parent loan; no owner or thread
@@ -25,8 +31,10 @@ by the core. The callback/context are borrowed for that call and are not stored.
 A successful matching hit performs neither a callback nor an SDK setup call;
 the bounded C lookup and creator checks remain HOST work.
 
-The isolated `qmm_api.cu` and MoE router wrappers translate this property to
+The shared `src/cuda_kernel_setup.c` binding translates this property to
 `cudaFuncSetAttribute(..., cudaFuncAttributeMaxDynamicSharedMemorySize, ...)`.
+Its public C ABI contains no CUDA types. Numerical wrappers lend their exact
+kernel symbol and shared-byte value; the binding owns no SDK handle or module.
 Numerical prefill/decode bodies, tile geometry, input-band grouping, split-K,
 output rounding and selected tile0 are unchanged by this increment. Standalone
 QMM/HC arguments with a NULL registry retain their preceding per-call behavior.
@@ -34,6 +42,24 @@ Real serial primary/twin, collective and shared-memory graph constructors borrow
 the memory parent's registry. Common projection/HC builders propagate it to
 GDN, attention, PLE, mixer and head; MTP's two FC inputs explicitly receive the
 same registry before enqueue. Existing eager warm/capture/replay sequencing stays.
+
+Grouped preparation uses the additive `lie_cuda_experts_prepare_shared` API.
+Collective/serial and pinned graph constructors borrow the existing parent
+registry before preparation; direct graphs without that parent and the legacy
+`lie_cuda_experts_prepare` function retain NULL/per-call setup. All three
+group32 prefill symbols remain eagerly prepared in the preceding order:
+
+| Template M/EPI | Stages | Dynamic shared bytes |
+|---|---:|---:|
+| 1/0 | 3 | 39936 |
+| 1/3 | 3 | 39936 |
+| 2/2 | 2 | 36864 |
+
+The original grouped launcher sets the attribute once per template on first
+use, even below 48 KiB. Native repeated preparations on the same parent now
+skip those setters, without changing the prepared descriptor. Native eager
+preparation still differs from original lazy first use. The two decode occupancy
+queries remain per preparation; this increment does not cache their results.
 
 ## Lifetime and failure
 
@@ -53,8 +79,9 @@ this contract. The registry is not a process-wide cache of all CUDA contexts.
 The creator executes setup synchronously. Wrong-thread calls, reentry, changed
 values and entry/counter exhaustion refuse admission. A callback failure retains
 the exact attempted entry/status, poisons further setup and permits checked
-snapshot/close. This differs from the upstream unchecked static setter: native
-code does not mark a failed SDK call configured or automatically retry it.
+snapshot/close. Upstream QMM has an unchecked static setter; grouped prefill
+checks the SDK result before setting its static ready flag. Native code retains
+failure in the parent rather than marking success or automatically retrying.
 Error/output destinations must be aligned and disjoint from owner metadata and
 each other; a rejected error alias is not written. Borrow destinations must be
 empty. Close destroys metadata only; it never destroys a module or CUDA context.
@@ -74,14 +101,21 @@ group32 family has at most 72 prefill/decode kernel identities across twelve
 tiles, output types, guards and cluster choices; partials reuse the corresponding
 F32 noncluster identity. The MoE BM16 opt-in adds at most four symbols: guarded
 and unguarded selected D2560/NE513 specializations and their generic fallbacks.
-This brings the audited envelope to 76 of 128 entries. Other numerical families
-need their own source audit and bindings before sharing this envelope.
+The three grouped-prefill symbols bring the audited envelope to 79 of 128
+entries. The upfront reserved metadata budget is unchanged. Other numerical
+families need their own source audit and bindings before sharing this envelope.
 
 QMM, HC and MoE ABI1 argument layouts append an opaque registry pointer; nested
 containing structures consequently grow. Memory status appends its registry
 snapshot. Every consumer must rebuild from the same headers: old binary objects
 are incompatible. Existing version/size validation remains; HTTP and persisted
 State formats are unchanged.
+
+This increment adds C functions and a private pointer-based C numerical bridge,
+without changing existing public structure layouts, version/size checks or
+persisted formats. Coherent source rebuilds are still required for its new
+symbols. Shared-memory SDK errors now use the common deterministic
+`CUDA kernel setup failed` prefix; enqueue diagnostics keep their prior scope.
 
 Snapshots report capacity, occupied/configured entries, failed/busy state,
 last callback result, admitted requests/hits/attempts and actual/reserved metadata
@@ -93,8 +127,9 @@ These counters are not exported as new HTTP metrics or PP/TG timing fields.
 
 The current binding and once-per-key source behavior are implemented, not
 qualified. Deferred grouped checks must cover creator/reentry/alias/failure
-lifetime, bounded metadata and partial allocation, extended consumers, installed
-SDK function identity, actual warm/capture paths and multiple parent lifetimes.
+lifetime, bounded metadata and partial allocation, C17/SDK linkage, extended
+consumers, installed SDK function identity, actual warm/capture paths and
+multiple parent lifetimes.
 Original model intermediate/token identity and repeated matched cold/warm,
 long-context PP/TG comparisons remain mandatory. Historical measurements do not
 cover this source. No prefill/decode gain or whole-engine 1:1 parity is claimed.

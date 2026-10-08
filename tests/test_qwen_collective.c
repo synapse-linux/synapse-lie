@@ -262,6 +262,7 @@ lie_status lie_cuda_hc_write_norm_prepare(int d,int major,int minor,uint32_t sms
     (void)d;(void)major;(void)minor;(void)sms;(void)th;(void)s;(void)b;(void)e;*out=(lie_cuda_hc_write_norm_qualification){.passed=1};return LIE_OK;}
 lie_status lie_cuda_gdn_prepare(lie_cuda_gdn_launch *out,lie_error *e) {(void)e;*out=(lie_cuda_gdn_launch){1,sizeof(*out),48,0};return LIE_OK;}
 lie_status lie_cuda_experts_prepare(lie_cuda_expert_launch *out,lie_error *e) {(void)e;*out=(lie_cuda_expert_launch){1,sizeof(*out),48,1536,0};return LIE_OK;}
+lie_status lie_cuda_experts_prepare_shared(lie_kernel_setup *setup,lie_cuda_expert_launch *out,lie_error *e) {(void)setup;return lie_cuda_experts_prepare(out,e);}
 lie_status lie_qcol_fill(lie_cuda_span s,uint64_t v,uint32_t width,void *stream,lie_error *e) {
     (void)e;assert(inside(s.data,width) && stream==compute_stream);
     if(trace_on && absorb_owner)for(unsigned i=0;i<absorb_owner->options.slots;++i) {if(s.data==absorb_owner->view.states[i].mtp_pos.data) {trace_event("mtp_pos");assert(position_count<16);trace_positions[position_count++]=(uint32_t)v;}if(s.data==absorb_owner->view.states[i].pos.data)trace_event("commit");}

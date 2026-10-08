@@ -10,10 +10,10 @@
 // CUDA layout/launches and
 // finite/fault handling: Copyright (c) 2026 Synapse contributors.
 #include "cuda_moe_internal.h"
+#include "lie/cuda_kernel_setup.h"
 #include <cuda_runtime.h>
 #include <cuda_bf16.h>
 #include <math_constants.h>
-#include <climits>
 #include <cstdio>
 namespace {
 __device__ void copy16(void *to,const void *from,bool valid) {
@@ -214,20 +214,12 @@ lie_status result(cudaError_t r,lie_error *e) {
     if (e) std::snprintf(e->message,sizeof(e->message),"CUDA MoE failed: %s; drain stream",cudaGetErrorString(r));
     return LIE_BACKEND_FAILED;
 }
-lie_status configure_shared(void *,const void *kernel,uint32_t property,uint64_t value,lie_error *e) {
-    if(property!=LIE_KERNEL_SETUP_SHARED_LIMIT || !value || value>INT_MAX) {
-        if(e)std::snprintf(e->message,sizeof(e->message),"Invalid MoE shared-memory limit");
-        return LIE_INVALID;
-    }
-    return result(cudaFuncSetAttribute(kernel,cudaFuncAttributeMaxDynamicSharedMemorySize,static_cast<int>(value)),e);
-}
 template<int BM,int BN,int BK,int WM,int WN,int STAGES,bool GUARDED=false,unsigned D=0,unsigned NE=0>
 lie_status launch_router(const lie_cuda_moe_args &a,const unsigned *guard,lie_error *e) {
     constexpr unsigned shared=(STAGES-1)*(BM+BN)*BK*sizeof(__nv_bfloat16);
     if constexpr(shared>48*1024) {
         const void *kernel=reinterpret_cast<const void*>(router<BM,BN,BK,WM,WN,STAGES,GUARDED,D,NE>);
-        lie_status st=a.kernel_setup?lie_kernel_setup_require(a.kernel_setup,kernel,LIE_KERNEL_SETUP_SHARED_LIMIT,
-            shared,configure_shared,nullptr,e):configure_shared(nullptr,kernel,LIE_KERNEL_SETUP_SHARED_LIMIT,shared,e);
+        lie_status st=lie_cuda_kernel_setup_shared(a.kernel_setup,kernel,shared,e);
         if(st!=LIE_OK)return st;
     }
     dim3 grid((a.plan.rows+BM-1)/BM,(a.plan.experts+BN-1)/BN);

@@ -1,4 +1,28 @@
+<!-- SPDX-License-Identifier: MIT -->
 # CUDA grouped MoE operators
+
+## Current source increment — 2026-10-08
+
+Following `6a81cbd8`, grouped preparation, checked route/enqueue admission,
+current-device refusal and numerical dispatch live in `src/cuda_experts.c`
+as C17. Private pointer-based C bridges replace C++ reference entry points;
+the existing numerical kernels, launch geometry, planning order, operands and
+BF16/FP32 boundaries stay. The old `experts_api.cu` control file is removed.
+
+`lie_cuda_experts_prepare_shared` accepts the memory parent's existing setup
+loan; actual collective/serial and pinned graph constructors use it. The three
+prefill symbols use the same C17 shared-memory setter as QMM and the router,
+reusing successful configuration within that parent's context/module lifetime.
+Legacy preparation and NULL loans retain per-call setup. Existing eager
+preparation and per-prepare decode occupancy queries stay; original lazy/static
+query behavior is not asserted equivalent. Public structure layouts are unchanged.
+
+This source is uncompiled/unrun. No build, test, sanitizer, SDK or GPU process
+has been executed; tests remain postponed. Fixture stubs are adjusted only for
+the added symbol and do not qualify registry reuse. The older results below
+describe their recorded source, not this increment. No throughput gain or
+whole-engine parity is claimed. [Lifetime, envelope and deferred gates](KERNEL-SETUP.md),
+[current source provenance](../third_party/tensorfold-expert-setup-source-audit.json).
 
 The opt-in `lie_cuda_experts` library provides group32 affine4 gate/up SwiGLU
 and down projections over a GPU-grouped expert plan. Model orchestration and
@@ -29,11 +53,12 @@ a floating-point projection. Every slot must be filled before upload.
 ## C ABI and asynchronous lifetime
 
 `lie/cuda_experts.h` defines operator ABI 1 separately from executor ABI 2.
-The single device owner calls `lie_cuda_experts_prepare` once for its current
-device/context before graph capture. It obtains the decode occupancy and sets
-prefill dynamic shared-memory attributes. No process-global launch cache is
-introduced. A prepared descriptor cannot be reused after a context reset or on
-a different device.
+The single device owner prepares for its current device/context before graph
+capture. `lie_cuda_experts_prepare_shared` borrows a registry for that call;
+`lie_cuda_experts_prepare` is the legacy NULL-registry equivalent. Both obtain
+decode occupancy and prepare the same prefill dynamic shared-memory attributes.
+No process-global launch cache is introduced. A prepared descriptor cannot be
+reused after a context reset or on a different device.
 
 The owner supplies a non-default stream and all device allocations. The C17
 contract validates ABI tags, bounded dimensions, alignment, capacities, span

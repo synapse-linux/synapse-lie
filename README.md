@@ -43,6 +43,12 @@ QMM setup now reuses a bounded C17 registry owned by the shared CUDA memory pare
 through serial/twin/MTP/collective projection bindings. Matching calls skip the
 SDK setter; source is uncompiled/untested and no speedup is measured.
 [Setup lifetime and extended ABI](docs/KERNEL-SETUP.md).
+Grouped-expert preparation/admission/dispatch now also live in C17, and actual
+model constructors reuse the same parent setup registry for three prefill
+symbols. QMM, router and experts share one C17 CUDA setter; the conservative
+envelope is 79 of 128 entries. Numerical bodies and reactive ownership stay.
+This source remains uncompiled/unrun; eager preparation and occupancy-query
+differences are recorded in the [expert source scope](docs/CUDA-EXPERTS.md).
 The original complete QMM fragment helpers and selected group32 decode body are
 now aligned in source with v0.6.1. SM121 arithmetic is preserved; source remains
 uncompiled/unqualified. [Decode correspondence and limits](docs/CUDA-QMM-DECODE-V061.md).
