@@ -1,7 +1,8 @@
 /* SPDX-License-Identifier: MIT AND BSD-3-Clause */
 /* Generated from PyTorch9186a08b2c. Original BSD3 notice:
  * third_party/pytorch-9186a08b2c-candidates/LICENSE.
- * Sampling-path numerical bodies unchanged; uniform execution guards only.
+ * Sampling-path numerical bodies unchanged; uniform execution guards and one
+ * E4M3FN checkpoint-scalar source cast added to the original copy path.
  * NO Torch/ATen runtime. Cast domain also includes checkpoint scalar dtypes. */
 #ifndef LIE_CUDA_POINTWISE_PINNED_CUH
 #define LIE_CUDA_POINTWISE_PINNED_CUH
@@ -204,12 +205,12 @@ struct alignas(2) Half {
     }
 };
 // Private recorded ScalarType values; no upstream type crosses C ABI.
-enum class ScalarType:uint8_t {Byte=0,Char=1,Short=2,Int=3,Long=4,Half=5,Float=6,Double=7,Bool=11,BFloat16=15,UInt16=27,UInt32=28,UInt64=29};
+enum class ScalarType:uint8_t {Byte=0,Char=1,Short=2,Int=3,Long=4,Half=5,Float=6,Double=7,Bool=11,BFloat16=15,Float8_e4m3fn=24,UInt16=27,UInt32=28,UInt64=29};
 inline uint32_t elementSize(ScalarType t) {
     switch(t) {
     case ScalarType::Half:case ScalarType::BFloat16:case ScalarType::Short:case ScalarType::UInt16:return 2;
     case ScalarType::Int:case ScalarType::Float:case ScalarType::UInt32:return 4;
-    case ScalarType::Bool:case ScalarType::Byte:case ScalarType::Char:return 1;
+    case ScalarType::Bool:case ScalarType::Byte:case ScalarType::Char:case ScalarType::Float8_e4m3fn:return 1;
     default:return 8;
     }
 }
@@ -279,6 +280,14 @@ C10_HOST_DEVICE inline dest_t fetch_and_cast(
   C10_DIAGNOSTIC_PUSH_AND_IGNORED_IF_DEFINED("-Wswitch-enum")
   switch (src_type) {
     AT_FORALL_SCALAR_TYPES_WITH_COMPLEX(FETCH_AND_CAST_CASE)
+    case ScalarType::Float8_e4m3fn: {
+      // E4M3FN finite values map exactly to F32. The two 0x?f codes are NaN.
+      const uint8_t bits=c10::load<uint8_t>(ptr);
+      const uint32_t exponent=(bits>>3)&15u,mantissa=bits&7u;
+      const float value=(bits&127u)==127u?c10::bit_cast<float>(uint32_t{0x7fc00000u}):
+          (exponent?ldexpf((float)(8u+mantissa),(int)exponent-10):ldexpf((float)mantissa,-9));
+      return c10::convert<dest_t>((bits&128u)?-value:value);
+    }
     FETCH_AND_CAST_CASE(uint16_t, UInt16)
     FETCH_AND_CAST_CASE(uint32_t, UInt32)
     FETCH_AND_CAST_CASE(uint64_t, UInt64)

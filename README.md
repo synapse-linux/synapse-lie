@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+PLE affine4/BF16 table scales now include the original GPU F8_E4M3-to-F32
+scalar conversion and host read. This closes that source-dispatch gap, pending
+CUDA build and numerical acceptance; it does not complete ModelOpt or EXL3.
+
 The loader now derives its outer and model-layer key prefixes independently
 from the same embedding-key probes as the pinned TensorFold loader. All MLX
 binding and read-ahead callers use those names; the MLX embedding still uses

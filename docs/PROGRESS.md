@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## E4M3 PLE scalar GPU cast — 2026-10-09
+
+The original `weights.py::table_scale` performs `.float()` on the GPU, then
+reads the one F32 value on the host. The native affine4/BF16 PLE scale path now
+accepts F8_E4M3 and dispatches it through the existing pinned pointwise copy
+worklet with an exact finite E4M3FN-to-F32 source cast. The extractor regenerates
+the CUDA facade and records this extension apart from the original PyTorch
+DynamicCast body. FP8/NVFP4 table formats retain their selected-row host
+conversion. This is source-only; CUDA build and numeric checks are deferred.
+
 ## Checkpoint key prefix source conversion — 2026-10-09
 
 The C17 weight binder now repeats the pinned `weights.py::load` key probes:

@@ -11,9 +11,10 @@ template<class T>struct RawAddFunctor {
 };
 inline c10::ScalarType raw_type(uint32_t op,uint32_t operand) {
     using c10::ScalarType;
-    if(op>=LIE_LPOINT_F16_F32 && op<=LIE_LPOINT_BOOL_F32) {
+    if(op>=LIE_LPOINT_F16_F32 && op<=LIE_LPOINT_F8_E4M3_F32) {
         constexpr ScalarType types[]={ScalarType::Half,ScalarType::Double,ScalarType::Byte,ScalarType::Char,
-            ScalarType::UInt16,ScalarType::Short,ScalarType::UInt32,ScalarType::Int,ScalarType::UInt64,ScalarType::Long,ScalarType::Bool};
+            ScalarType::UInt16,ScalarType::Short,ScalarType::UInt32,ScalarType::Int,ScalarType::UInt64,ScalarType::Long,ScalarType::Bool,
+            ScalarType::Float8_e4m3fn};
         return operand?types[op-LIE_LPOINT_F16_F32]:ScalarType::Float;
     }
     if(op==LIE_LPOINT_BF16_F32)return operand?ScalarType::BFloat16:ScalarType::Float;
@@ -65,7 +66,7 @@ extern "C" lie_status lie_cuda_logprob_pointwise_launch(const lie_cuda_logprob_p
     switch(z->op) {
     case LIE_LPOINT_F16_F32:case LIE_LPOINT_F64_F32:case LIE_LPOINT_U8_F32:case LIE_LPOINT_I8_F32:
     case LIE_LPOINT_U16_F32:case LIE_LPOINT_I16_F32:case LIE_LPOINT_U32_F32:case LIE_LPOINT_I32_F32:
-    case LIE_LPOINT_U64_F32:case LIE_LPOINT_I64_F32:case LIE_LPOINT_BOOL_F32:
+    case LIE_LPOINT_U64_F32:case LIE_LPOINT_I64_F32:case LIE_LPOINT_BOOL_F32:case LIE_LPOINT_F8_E4M3_F32:
     case LIE_LPOINT_BF16_F32:r=copy_original<float>(a,z);break;
     case LIE_LPOINT_I32_I64:r=copy_original<int64_t>(a,z);break;
     case LIE_LPOINT_F32_EQ_ZERO:r=launch_raw(a,z,AUnaryFunctor<float,float,bool,CompareEqFunctor<float>>(CompareEqFunctor<float>(EqOpType::EQ),0));break;

@@ -12,7 +12,8 @@
     "F32",
     "U64",
     "I64",
-    "F64"
+    "F64",
+    "F8_E4M3FN"
   ],
   "cuda_compiled": false,
   "definitions": [
@@ -217,7 +218,8 @@
     {
       "bounded_by": null,
       "kernel_guard_added": false,
-      "materialized_sha256": "aeeeb03faeb18bb53eae6a2998967ceb2ff7f076a1270bc742f846fc0cdb8f9a",
+      "lie_extension": "E4M3FN checkpoint scalar source cast; original DynamicCast body otherwise retained",
+      "materialized_sha256": "6e1cea630ddccd19014af26cd1155cd4098fbea5809c613cb30ac5c609f151db",
       "needle": "template <typename dest_t>\nC10_HOST_DEVICE inline dest_t fetch_and_cast(",
       "nvidia_section": false,
       "original_sha256": "aeeeb03faeb18bb53eae6a2998967ceb2ff7f076a1270bc742f846fc0cdb8f9a",
@@ -585,7 +587,7 @@
   ],
   "gpu_arithmetic_tested": false,
   "guarded_execution_kernels": 3,
-  "header_sha256": "0bd85d1edb7e820e49461c70c485c70f561c0a9484fbaaa3bde72633fffd5b13",
+  "header_sha256": "18c4b8ca950fbbc6d4a1022968104c7d33a402329bddab7243104be530bb2717",
   "main_sampler_selected": false,
   "schema": 1,
   "upstream_commit": "9186a08b2c12b534aa935ca92e3f94834939c06a",

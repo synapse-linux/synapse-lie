@@ -54,7 +54,8 @@ def generate(root):
     header = '''/* SPDX-License-Identifier: MIT AND BSD-3-Clause */
 /* Generated from PyTorch9186a08b2c. Original BSD3 notice:
  * third_party/pytorch-9186a08b2c-candidates/LICENSE.
- * Sampling-path numerical bodies unchanged; uniform execution guards only.
+ * Sampling-path numerical bodies unchanged; uniform execution guards and one
+ * E4M3FN checkpoint-scalar source cast added to the original copy path.
  * NO Torch/ATen runtime. Cast domain also includes checkpoint scalar dtypes. */
 #ifndef LIE_CUDA_POINTWISE_PINNED_CUH
 #define LIE_CUDA_POINTWISE_PINNED_CUH
@@ -138,12 +139,12 @@ struct alignas(2) Half {
     }
 };
 // Private recorded ScalarType values; no upstream type crosses C ABI.
-enum class ScalarType:uint8_t {Byte=0,Char=1,Short=2,Int=3,Long=4,Half=5,Float=6,Double=7,Bool=11,BFloat16=15,UInt16=27,UInt32=28,UInt64=29};
+enum class ScalarType:uint8_t {Byte=0,Char=1,Short=2,Int=3,Long=4,Half=5,Float=6,Double=7,Bool=11,BFloat16=15,Float8_e4m3fn=24,UInt16=27,UInt32=28,UInt64=29};
 inline uint32_t elementSize(ScalarType t) {
     switch(t) {
     case ScalarType::Half:case ScalarType::BFloat16:case ScalarType::Short:case ScalarType::UInt16:return 2;
     case ScalarType::Int:case ScalarType::Float:case ScalarType::UInt32:return 4;
-    case ScalarType::Bool:case ScalarType::Byte:case ScalarType::Char:return 1;
+    case ScalarType::Bool:case ScalarType::Byte:case ScalarType::Char:case ScalarType::Float8_e4m3fn:return 1;
     default:return 8;
     }
 }
@@ -171,9 +172,25 @@ namespace detail {
 #define CAST_AND_STORE_CASE(type,scalartype) \\
  case ScalarType::scalartype:*(type*)ptr=c10::convert<type>(value);return;
 '''
-    for needle in ('template <typename dest_t>\nC10_HOST_DEVICE inline dest_t fetch_and_cast(',
-                   'template <typename src_t>\nC10_HOST_DEVICE inline void cast_and_store('):
-        header += take('c10/core/DynamicCast.h', needle)
+    fetch = take('c10/core/DynamicCast.h',
+                 'template <typename dest_t>\nC10_HOST_DEVICE inline dest_t fetch_and_cast(')
+    original_case = '    AT_FORALL_SCALAR_TYPES_WITH_COMPLEX(FETCH_AND_CAST_CASE)\n'
+    extra_case = '''    case ScalarType::Float8_e4m3fn: {
+      // E4M3FN finite values map exactly to F32. The two 0x?f codes are NaN.
+      const uint8_t bits=c10::load<uint8_t>(ptr);
+      const uint32_t exponent=(bits>>3)&15u,mantissa=bits&7u;
+      const float value=(bits&127u)==127u?c10::bit_cast<float>(uint32_t{0x7fc00000u}):
+          (exponent?ldexpf((float)(8u+mantissa),(int)exponent-10):ldexpf((float)mantissa,-9));
+      return c10::convert<dest_t>((bits&128u)?-value:value);
+    }
+'''
+    assert fetch.count(original_case) == 1
+    fetch = fetch.replace(original_case, original_case + extra_case)
+    records[-1]['materialized_sha256'] = hashlib.sha256(fetch.rstrip('\n').encode()).hexdigest()
+    records[-1]['lie_extension'] = 'E4M3FN checkpoint scalar source cast; original DynamicCast body otherwise retained'
+    header += fetch
+    header += take('c10/core/DynamicCast.h',
+                   'template <typename src_t>\nC10_HOST_DEVICE inline void cast_and_store(')
     header += '''#undef CAST_AND_STORE_CASE
 #undef FETCH_AND_CAST_CASE
 #undef ERROR_UNSUPPORTED_CAST
@@ -296,7 +313,7 @@ cudaError_t floor_original(const lie_cuda_pointwise_args *args,const lie_cuda_po
     return header, worklets, {'schema': 1, 'upstream_commit': original.PIN, 'definitions': records,
                     'header_sha256': hashlib.sha256(header.encode()).hexdigest(),
                     'worklets_sha256': hashlib.sha256(worklets.encode()).hexdigest(),
-                    'cast_domain': ['BOOL', 'U8', 'I8', 'U16', 'I16', 'F16', 'BF16', 'U32', 'I32', 'F32', 'U64', 'I64', 'F64'],
+                    'cast_domain': ['BOOL', 'U8', 'I8', 'U16', 'I16', 'F16', 'BF16', 'U32', 'I32', 'F32', 'U64', 'I64', 'F64', 'F8_E4M3FN'],
                     'guarded_execution_kernels': 3, 'cuda_compiled': False,
                     'gpu_arithmetic_tested': False, 'main_sampler_selected': False,
                     'whole_algorithm_parity': False}

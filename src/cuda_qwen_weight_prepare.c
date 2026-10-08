@@ -520,9 +520,10 @@ lie_status lie_cuda_qwen_ple_scale(lie_cuda_qwen_weight_prepare *p,const lie_qwe
     if(!sources.table_scale.info) {*out=1.f;return LIE_OK;}
     const uint32_t casts[]={0,LIE_LPOINT_BOOL_F32,LIE_LPOINT_U8_F32,LIE_LPOINT_I8_F32,
         LIE_LPOINT_U16_F32,LIE_LPOINT_I16_F32,LIE_LPOINT_F16_F32,LIE_LPOINT_BF16_F32,
-        LIE_LPOINT_U32_F32,LIE_LPOINT_I32_F32,0,LIE_LPOINT_U64_F32,LIE_LPOINT_I64_F32,LIE_LPOINT_F64_F32};
+        LIE_LPOINT_U32_F32,LIE_LPOINT_I32_F32,0,LIE_LPOINT_U64_F32,LIE_LPOINT_I64_F32,LIE_LPOINT_F64_F32,
+        LIE_LPOINT_F8_E4M3_F32};
     lie_weight_dtype dtype=sources.table_scale.info->dtype;
-    if(dtype<LIE_WEIGHT_BOOL || dtype>LIE_WEIGHT_F64)return fail(e,LIE_INVALID,"Unsupported PLE table scale dtype");
+    if(dtype<LIE_WEIGHT_BOOL || dtype>LIE_WEIGHT_F8_E4M3)return fail(e,LIE_INVALID,"Unsupported PLE table scale dtype");
     lie_cuda_span input;s=take_component(p,&sources.table_scale,&input,e);if(s!=LIE_OK)goto failed;
     lie_cuda_span value=input;
     if(dtype!=LIE_WEIGHT_F32) {
