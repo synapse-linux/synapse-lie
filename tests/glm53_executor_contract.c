@@ -122,7 +122,9 @@ int main(void){
     CHECK(lie_model_get_info(m,&mi,&e)==LIE_OK && mi.vocab_tokens==8 && mi.native_batch_capacity==1 && mi.session_bytes==99);
 #if LIE_GLM53_BATCH_PREFILL
     CHECK(mi.deferred_workspace_bytes>0);
-#if LIE_GLM53_BF16_MATRIX
+#if LIE_GLM53_ROUTER_MATRIX
+    CHECK(!strcmp(lie_backend_name(),"LIE-owned-GLM53-HIP-F32router-prefill-candidate"));
+#elif LIE_GLM53_BF16_MATRIX
     CHECK(!strcmp(lie_backend_name(),"LIE-owned-GLM53-HIP-BF16matrix-prefill-candidate"));
 #elif LIE_GLM53_KYOJIN_KDA
     CHECK(!strcmp(lie_backend_name(),"LIE-owned-GLM53-HIP-KyojinKDA-prefill-candidate"));

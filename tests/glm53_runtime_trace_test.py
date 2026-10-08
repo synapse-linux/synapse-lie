@@ -205,6 +205,22 @@ class TraceIntervals(unittest.TestCase):
         with self.assertRaises(AssertionError):
             matrix_check()
         matrix['decode']['stages'].pop()
+        router = copy.deepcopy(matrix)
+        for stage in router['prefill']['stages']:
+            if stage['name'] == 'Original F32 router groups':
+                stage['name'] = 'Compensated F32 router matrix'
+        router_check = lambda: MODULE.verify_projection_inventory(
+            router, 'compact', 1, 'wmma', 'dense-mha-sparse', 8, True, True, True)
+        self.assertEqual(router_check()['prefill'], 6458)
+        self.assertEqual(MODULE.category('void glm53_router_matrix::project<32,64,1,4>(...)'),
+                         'Compensated F32 router matrix')
+        with self.assertRaises(AssertionError):
+            MODULE.verify_projection_inventory(router, 'compact', 1, 'wmma',
+                                               'dense-mha-sparse', 8, True, True)
+        router['decode']['stages'].append({'name': 'Compensated F32 router matrix', 'calls': 1})
+        with self.assertRaises(AssertionError):
+            router_check()
+        router['decode']['stages'].pop()
         for stage in matrix['prefill']['stages']:
             if stage['name'] == 'Compensated BF16 matrix':
                 stage['calls'] -= 1

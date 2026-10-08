@@ -1,0 +1,14 @@
+[  6%] Built target lie_glm53_bf16_matrix
+[ 44%] Built target lie_glm53
+[ 51%] Built target lie_glm53_router_matrix
+[ 55%] Built target lie_glm53_qwen_quant
+[ 62%] Built target lie_glm53_qwen_mmq
+[ 68%] Built target lie_glm53_qwen_routed
+[ 72%] Built target lie_glm53_qwen_dense
+[ 75%] Built target lie_glm53_qwen_mha
+[ 82%] Built target lie_glm53_qwen_latent
+[ 86%] Built target lie_glm53_kda_chunk
+[ 93%] Built target lie_glm53_gpu
+[ 96%] Building C object CMakeFiles/test_glm53_numeric_gpu.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_numeric_gpu.c.o
+[100%] Linking HIP executable test_glm53_numeric_gpu
+[100%] Built target test_glm53_numeric_gpu

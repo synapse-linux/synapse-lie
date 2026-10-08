@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The router matrix experiment is first-party HIP code. Kyojin's `hgemm.cu` at
+`9b43d671640f227277dad68002679f9857aba336` motivates wide-matrix
+dispatch; its F16/EXL3 numerical body, tuning/runtime and model code are not
+copied. Owned Qwen LDS/WMMA scheduling experience informs the implementation.
+Original F32 weights/activations, transient three-term BF16 decomposition,
+compensated partials, phase policy and numerical limits are documented in
+[the router report](docs/GLM53-ROUTER-MATRIX.md). No new dependency or weight
+conversion is introduced; existing selected-source licenses remain in force.
+
 The BF16 matrix experiment is first-party HIP code using the owned Qwen
 LDS/WMMA scheduling experience. Kyojin `hgemm.cu` at9b43d671640f motivates
 the wide-matrix policy; its F16-only library call/tuning/runtime is not copied.

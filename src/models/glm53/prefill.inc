@@ -48,9 +48,15 @@ static lie_status batch_matrix(lie_glm53_session *s,unsigned layer,
             (uint32_t)t->ne[1],x,tokens,e);
     }
     /* Keep the F32 router's original tree and activation precision. */
-    if(t->type==0 && role==LIE_GLM53_FFN_GATE_INP && t->ne[0]==4096 && t->ne[1]==288)
+    if(t->type==0 && role==LIE_GLM53_FFN_GATE_INP && t->ne[0]==4096 && t->ne[1]==288) {
+#if LIE_GLM53_ROUTER_MATRIX
+        if(tokens>=32)
+            return lie_glm53_gpu_router_matrix(s->gpu,out,w,(uint32_t)t->ne[0],
+                (uint32_t)t->ne[1],x,tokens,e);
+#endif
         return lie_glm53_gpu_direct_batch(s->gpu,out,w,t->type,
             (uint32_t)t->ne[0],(uint32_t)t->ne[1],x,tokens,e);
+    }
     return fail(e,LIE_UNSUPPORTED,"Unsupported Flash direct batch projection role");
 }
 static lie_status batch_matrix_pair(lie_glm53_session *s,unsigned layer,

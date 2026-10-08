@@ -1,5 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM now has a default-OFF, PREFILL-only compensated F32 router matrix path.
+On the unchanged original16K .155 diagnostic, prefill improves221.015→238.687
+token/s (+7.996%) and336 router calls fall6.528→0.712s. Component output and
+2,066 FP64 samples pass original tolerance, but whole-model output first
+differs at generated token22. Decode code is unchanged; its observed timing
+variation and model registration are not attributed to this change. Original
+weight format, persistent state and public ABI remain unchanged. Quality,
+.157 performance and longer contexts remain open.
+[Exact comparison and evidence](docs/GLM53-ROUTER-MATRIX.md).
+
 GLM's compensated BF16 matrix candidate raises the same original16K .155
 prefill from197.706 to221.015 token/s (+11.789%); BF16 kernel time falls
 13.031→1.674s. The complete job is98.899s versus119.888s. Decode is slower

@@ -55,7 +55,9 @@ static lie_status active(lie_sequence *s, lie_error *e) {
     return status;
 }
 const char *lie_backend_name(void) {
-#if LIE_GLM53_BF16_MATRIX
+#if LIE_GLM53_ROUTER_MATRIX
+    return "LIE-owned-GLM53-HIP-F32router-prefill-candidate";
+#elif LIE_GLM53_BF16_MATRIX
     return "LIE-owned-GLM53-HIP-BF16matrix-prefill-candidate";
 #elif LIE_GLM53_KYOJIN_KDA
     return "LIE-owned-GLM53-HIP-KyojinKDA-prefill-candidate";

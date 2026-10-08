@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM5.3 C17 model admission and state contract
 
+`LIE_GLM53_ROUTER_MATRIX` is a separate default-OFF PREFILL>=32 candidate
+requiring explicit batch prefill. C17 admits only original F32
+FFN_GATE_INP/K4096/M288, while smaller PREFILL tails and DECODE retain the
+existing direct route. The private wrapper checks complete extents, owners,
+16-byte F32 weight/input alignment, writable output and all output/input/
+active-route-map aliases before launch. The HIP kernel uses transient
+block-local three-term BF16 decomposition and compensated F32 partials;
+original weights are immutable. There is no new persistent buffer, 44-buffer
+plan change, model/state format, public ABI, metric or publication rule.
+Existing FIFO completion and drain/poison semantics apply. Component
+thresholds pass, but first original-model output difference at token22 and
+the BF16 residual range keep model quality and full-F32 equivalence open.
+[Implementation, matched model result and evidence](GLM53-ROUTER-MATRIX.md).
+
 `LIE_GLM53_BF16_MATRIX` is a separate default-OFF PREFILL32..2048 candidate.
 C17 binds original BF16 rank2 roles; the owned GPU wrapper checks complete
 extents, ownership, input16/output4-byte alignment and writable output.

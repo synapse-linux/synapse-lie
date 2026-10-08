@@ -1,0 +1,25 @@
+{
+  "at": "2026-10-08T22:08:29.594444+00:00",
+  "artifacts": {
+    "preflight.json": "7257ec09d90be6342cb65898e006da93a9ee982d6d5aa0c797bf96e9c99971eb",
+    "admission.json": "347167415c1a5be0f5999e1025497f298dcd392f1dfa474dde29fd479f6043a3",
+    "command.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "command.stderr": "d6842e332cc1f897d060630d532b75d1c3d9f67378a6da4367b92dad76587e72",
+    "child.json": "af8fca5d949e44cd53022bea399f6322dbd78801dc5924ceff066d8373660742",
+    "bench.jsonl": "c88e4416539b3efdf4a85173a48d6e80d2eeddccd11550b9c7835d7f719c6c2c",
+    "glm53-router16k-trace_kernel_stats.csv": "acd4ac8c3d3bd49cd18657cbbd59a0cae8a814f7056234a469696a8afbe0e98e",
+    "glm53-router16k-trace_kernel_trace.csv": "4f5ed045954e29ddd00e4c8070416260e617e5465f31e837c83c30d80a30f4d9",
+    "glm53-router16k-trace_hip_api_stats.csv": "30d8e3d7b83fbc49e584b2d40f20b2c6df04544dbd19514552e08abef8d0f461",
+    "glm53-router16k-trace_hip_api_trace.csv": "88dba654462515091baeacb4b5c94a967760647f27dec747290fad44e5e25793",
+    "glm53-router16k-trace_memory_copy_stats.csv": "d8df944f8733422e303a5177e21e307685cbab13905f3f4041ab4c0826b764e8",
+    "glm53-router16k-trace_memory_copy_trace.csv": "14b6941567467426cc23b85186ba847446ef4a46c7b31c3702e87f830ae1fe27",
+    "glm53-router16k-trace_memory_allocation_stats.csv": "0af0cad3b99a2f44ddd026b84f455b0943d177caeccc5582a87492344af2919d",
+    "glm53-router16k-trace_memory_allocation_trace.csv": "ae955049f602dadff4424dbca0873e72ae9020a2a3331f9224038fdfe542915f",
+    "glm53-router16k-trace_agent_info.csv": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de",
+    "glm53-router16k-trace_domain_stats.csv": "c8529db21cf29ffc6487952e4afd529d7e0050b65bd612c4b2e5e11759a79704",
+    "command.json": "3c33f889be35eb430eb4ecd6097750a0f741c068c0a7758d453630b20db5d0f6",
+    "postflight.json": "4dfcdb9a59f4e62b06a8c5821e06502bebf0040e149bce015e7b66b6b7124a36"
+  },
+  "verified": true,
+  "model_stats_unchanged": true
+}

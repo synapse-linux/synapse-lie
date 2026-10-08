@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-router-matrix-model16k-155-r1",
+  "at": "2026-10-08T22:08:29.597886+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "f6f296c6084e2d8a25213e8521f71cf549dbfd72c756e72c56732ac0d35dfe57"
+}

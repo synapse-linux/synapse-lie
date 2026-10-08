@@ -13,6 +13,8 @@ extern "C" {
 #endif
 int lie_glm53_bf16_matrix_launch(void *,float *,const void *,const float *,
     unsigned,unsigned,unsigned);
+int lie_glm53_router_matrix_launch(void *,float *,const void *,const float *,
+    unsigned,unsigned,unsigned);
 /* Private numerical shim, not an executor/provider or a GPU admission grant.
  * Single calling thread. Operations complete before success outside an explicit
  * submission scope. Inside it, success admits ordered device work; scope_end,
@@ -25,6 +27,9 @@ typedef struct lie_glm53_gpu_buffer lie_glm53_gpu_buffer;
 /* Experimental BF16 matrix, three transient activation terms, no allocation.
  * Original weights and F32 input remain immutable. Accumulation order changes. */
 lie_status lie_glm53_gpu_bf16_matrix(lie_glm53_gpu *,lie_glm53_gpu_buffer *,
+    const lie_glm53_gpu_buffer *,uint32_t,uint32_t,const lie_glm53_gpu_buffer *,
+    uint32_t,lie_error *);
+lie_status lie_glm53_gpu_router_matrix(lie_glm53_gpu *,lie_glm53_gpu_buffer *,
     const lie_glm53_gpu_buffer *,uint32_t,uint32_t,const lie_glm53_gpu_buffer *,
     uint32_t,lie_error *);
 typedef struct lie_glm53_dense_projection {

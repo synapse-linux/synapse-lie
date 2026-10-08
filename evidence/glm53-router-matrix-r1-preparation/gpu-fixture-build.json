@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "cmake",
+    "--build",
+    ".deps/glm53-mmq-candidate",
+    "--target",
+    "test_glm53_numeric_gpu",
+    "-j",
+    "2"
+  ],
+  "started": "2026-10-08T22:03:23.160930+00:00",
+  "finished": "2026-10-08T22:03:29.785246+00:00",
+  "exit_code": 0,
+  "GPU_run": false
+}

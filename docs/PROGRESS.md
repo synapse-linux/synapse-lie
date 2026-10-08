@@ -1,5 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash original-F32 router matrix experiment —2026-10-08.
+Kyojin's wide-GEMM policy motivates a first-party compensated 9-product BF16
+WMMA port over original F32 router weights and activations. Default-OFF C17
+dispatch is PREFILL>=32 only, no new persistent buffer or state format.
+Component 1/17/2048-token cases pass all outputs at original tolerance,
+2,066 independent FP64 dots and sampled top-eight routes; the32-bank largest
+case exceeds MALL and falls0.602952→0.074584s. Same original16K input,
+2048 chunks/TG128/C1/cache0, only new candidate279e1de6 runs. Immediate
+saved BF16 parent8521151a PP74.130763→68.642213s,
+221.015→238.687 token/s (+7.996%); all336 router calls6.527653→0.712319s.
+TG16.809666→13.175762s, but DECODE code is unchanged and the parent's
+2.858804s Q8 dispatch is absent in the new trace; no causal TG claim or
+outlier removal. Whole job98.899001→88.746354s includes unchanged
+registration variation. Output first changes at index22; no quality claim.
+Release/native sanitizers4/4 each, default-OFF graph1/1, analyzer12/12 and
+GPU fixture exit0. Both .155 windows are strongly closed, model6stats
+unchanged; no .157 action, cleanup or waiter. Next: sparse QK/PV, routed
+experts, KDA preparation/gate fusion, and independent quality evaluation.
+[Exact evidence and limitations](GLM53-ROUTER-MATRIX.md).
+
 Flash compensated BF16 matrix experiment —2026-10-08.
 Kyojin wide-matrix policy and owned Qwen tiling inform a first-party BF16/F32
 projection, retaining three transient activation terms and original weights.

@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Kyojin review for original-weight GLM5.3-Flash
 
+The next F32 router adaptation uses the same wide-matrix policy but retains
+original F32 weights/activations. On the unchanged original16K .155 diagnostic,
+prefill rises221.015→238.687 token/s, while all336 router kernels fall
+6.528→0.712s. Whole-model output diverges after22 generated IDs; the new
+path remains default OFF and PREFILL-only. Decode code is unchanged.
+[Implementation, exact comparison and limits](GLM53-ROUTER-MATRIX.md).
+
 The next wide-matrix adaptation replaces original BF16 dot groups with
 first-party compensated WMMA, preserving original weights. Same16K prefill
 197.706→221.015 token/s; decode7.615 is worse and output differs. The exact

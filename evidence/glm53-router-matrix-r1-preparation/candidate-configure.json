@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "cmake",
+    "-S",
+    "cmake/glm53",
+    "-B",
+    ".deps/glm53-mmq-candidate",
+    "-DLIE_GLM53_ROUTER_MATRIX=ON"
+  ],
+  "started": "2026-10-08T22:03:22.803502+00:00",
+  "finished": "2026-10-08T22:03:23.111162+00:00",
+  "exit_code": 0,
+  "GPU_run": false
+}

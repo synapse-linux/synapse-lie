@@ -48,3 +48,25 @@ extern "C" lie_status lie_glm53_gpu_direct_batch(lie_glm53_gpu *g,
         x->data,k,m,tokens,stride);
     return complete(g,e);
 }
+extern "C" lie_status lie_glm53_gpu_router_matrix(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *w,uint32_t k,uint32_t m,
+    const lie_glm53_gpu_buffer *x,uint32_t tokens,lie_error *e) {
+    lie_status s=owned(g,e);if(s!=LIE_OK)return s;
+#if !LIE_GLM53_QWEN_MMQ
+    (void)out;(void)w;(void)k;(void)m;(void)x;(void)tokens;
+    return fail(e,LIE_UNSUPPORTED,"Flash F32 router matrix is not compiled");
+#else
+    if(!batch_count(tokens) || k!=4096 || m!=288 ||
+       !has(g,out,(size_t)tokens*m*4,true) || !has(g,w,(size_t)m*k*4) ||
+       !has(g,x,(size_t)tokens*k*4) ||
+       (reinterpret_cast<uintptr_t>(out->data)&3) ||
+       (reinterpret_cast<uintptr_t>(w->data)&15) ||
+       (reinterpret_cast<uintptr_t>(x->data)&15) ||
+       overlaps(out,w) || overlaps(out,x) || overlaps(out,g->routes_buffer) ||
+       overlaps(w,g->routes_buffer) || overlaps(x,g->routes_buffer))
+        return fail(e,LIE_INVALID,"Invalid Flash F32 router matrix buffers");
+    s=checked(g,static_cast<hipError_t>(lie_glm53_router_matrix_launch(g->stream,
+        out->data,w->data,x->data,k,m,tokens)),e);
+    return s==LIE_OK?complete(g,e):s;
+#endif
+}
