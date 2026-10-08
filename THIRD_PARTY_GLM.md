@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The DSA score grouping patches are first-party HIP experiments based on the
+query/key tiling concept in pinned Kyojin `dsa_triton.py`. They preserve the
+original antirez F32 score path and are not active after the incomplete
+original-model trial. No Kyojin kernel, EXL3 tensor or runtime is imported.
+[Trial and source patches](docs/GLM53-INDEX-SCORE-GROUP4.md).
+
 The sparse query-packing change is first-party C17/HIP and retains original
 GGUF tensors. Kyojin's pinned two-pass F16-query design motivates staging
 `q/16` once per slice; no Kyojin code, EXL3 format, runtime or allocator is

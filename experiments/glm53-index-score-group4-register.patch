@@ -1,0 +1,93 @@
+diff --git a/src/models/glm53/dsa_batch.hip.inc b/src/models/glm53/dsa_batch.hip.inc
+index f047d32d..7d256d09 100644
+--- a/src/models/glm53/dsa_batch.hip.inc
++++ b/src/models/glm53/dsa_batch.hip.inc
+@@ -148,7 +148,7 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
+     }
+ #endif
+     if(position+tokens>2048) {
+-        hipLaunchKernelGGL(index_scores_prefill,dim3((position+tokens)/4,tokens),dim3(256),0,g->stream,
++        hipLaunchKernelGGL(index_scores_prefill,dim3(((position+tokens)/4+PREFILL_SCORE_ROWS_PER_CTA-1)/PREFILL_SCORE_ROWS_PER_CTA,tokens),dim3(256),0,g->stream,
+             b[GB_SCORES]->data,reinterpret_cast<const __half *>(pool->data),
+             b[GB_INDEX_Q]->data,b[GB_INDEX_WEIGHTS]->data,position,(unsigned)rows);
+         s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+diff --git a/src/models/glm53/index_scores_prefill.hip.inc b/src/models/glm53/index_scores_prefill.hip.inc
+index cf0c1f2e..4e906a96 100644
+--- a/src/models/glm53/index_scores_prefill.hip.inc
++++ b/src/models/glm53/index_scores_prefill.hip.inc
+@@ -1,38 +1,53 @@
+ /* SPDX-License-Identifier: MIT */
+ /* Flash prefill index scores: eight waves each own one independent head and
+- * share one original F16 pooled key. Map the original128-lane tree onto each32-lane
++ * share four successive original F16 pooled keys. Keep each thread's four
++ * F32 query lanes in registers across those rows, reducing repeated query
++ * loads and CTA scheduling without narrowing the original arithmetic.
++ * Map the original128-lane tree onto each32-lane
+  * wave: first (p[l]+p[l+64])+(p[l+32]+p[l+96]), then offsets16..1.
+  * Products must round before the additions, as in the original LDS store;
+  * local contraction-off applies only to that first two-level reduction.
+  * Thread0 retains the original ascending32 head/weight accumulator.
+  * No query narrowing, WMMA, changed score order or extra global scratch. */
++static constexpr unsigned PREFILL_SCORE_ROWS_PER_CTA=4;
+ __global__ static void index_scores_prefill(float *scores,const __half *pool,
+     const float *q,const float *weights,unsigned position,unsigned score_stride) {
+-    unsigned t=blockIdx.y,visible=position+t+1,row=blockIdx.x,tid=threadIdx.x;
+-    if(visible<=2048 || row>=visible/4)return;
++    unsigned t=blockIdx.y,visible=position+t+1,row0=blockIdx.x*PREFILL_SCORE_ROWS_PER_CTA,tid=threadIdx.x;
++    if(visible<=2048 || row0>=visible/4)return;
+     scores+=(size_t)t*score_stride;q+=(size_t)t*4096;weights+=(size_t)t*32;
+     unsigned lane=tid&31,wave=tid>>5;
+     __shared__ float key[128],head_dot[32];
+-    if(tid<128)key[tid]=__half2float(pool[(size_t)row*128+tid]);
+-    __syncthreads();
+-    for(unsigned h=wave;h<32;h+=8) {
+-        float dot;
+-        {
++    float q0[4],q32[4],q64[4],q96[4];
++#pragma unroll
++    for(unsigned n=0;n<4;++n) {
++        unsigned h=wave+n*8;
++        q0[n]=q[h*128+lane];q32[n]=q[h*128+lane+32];
++        q64[n]=q[h*128+lane+64];q96[n]=q[h*128+lane+96];
++    }
++    for(unsigned r=0;r<PREFILL_SCORE_ROWS_PER_CTA;++r) {
++        unsigned row=row0+r;if(row>=visible/4)break;
++        if(tid<128)key[tid]=__half2float(pool[(size_t)row*128+tid]);
++        __syncthreads();
++#pragma unroll
++        for(unsigned n=0;n<4;++n) {
++            unsigned h=wave+n*8;float dot;
++            {
+ #pragma clang fp contract(off)
+-            float p0=q[h*128+lane]*key[lane];
+-            float p64=q[h*128+lane+64]*key[lane+64];
+-            float p32=q[h*128+lane+32]*key[lane+32];
+-            float p96=q[h*128+lane+96]*key[lane+96];
+-            dot=(p0+p64)+(p32+p96);
++                float p0=q0[n]*key[lane];
++                float p64=q64[n]*key[lane+64];
++                float p32=q32[n]*key[lane+32];
++                float p96=q96[n]*key[lane+96];
++                dot=(p0+p64)+(p32+p96);
++            }
++            for(unsigned offset=16;offset;offset>>=1)
++                dot+=__shfl_down(dot,offset,32);
++            if(!lane)head_dot[h]=dot;
++        }
++        __syncthreads();
++        if(!tid) {
++            float score=0;
++            for(unsigned h=0;h<32;++h)score+=fmaxf(head_dot[h]/64,0)*weights[h];
++            scores[row]=score;
+         }
+-        for(unsigned offset=16;offset;offset>>=1)
+-            dot+=__shfl_down(dot,offset,32);
+-        if(!lane)head_dot[h]=dot;
+-    }
+-    __syncthreads();
+-    if(!tid) {
+-        float score=0;
+-        for(unsigned h=0;h<32;++h)score+=fmaxf(head_dot[h]/64,0)*weights[h];
+-        scores[row]=score;
+     }
+ }

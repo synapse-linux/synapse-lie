@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Kyojin review for original-weight GLM5.3-Flash
 
+The follow-up DSA index-score grouping trial preserves original F32 scoring
+and passes15 exact synthetic state cases, but its original16K run is
+incomplete after more than six minutes. Code-object VGPR use rises18→69;
+an unrun LDS alternative still uses52. Both patches and the stopped run are
+retained, while the active positive sparse-query build is restored exactly.
+No throughput or quality gain is claimed for scoring.
+[Trial and limitations](GLM53-INDEX-SCORE-GROUP4.md).
+
 The next sparse-attention transfer reuses a scaled F16 query across QK key
 tiles. A first-party packing kernel plus a C17 scratch extension produce
 two complete original16K prefill gains,238.687→245.550/243.900 tokens/s,

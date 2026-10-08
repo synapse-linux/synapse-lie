@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash DSA index-score grouping trial —2026-10-08.
+Kyojin's tiled indexer motivates grouping four pool rows per CTA while
+retaining original F32 query/weights and reduction order. Fifteen synthetic
+DSA state/score/output cases compare exactly, child/runner0. An earlier
+preflight stops before admission because `pi-live-155-r1` owns KFD. The
+new-only original16K model trial has no job result after>6min; its own runner
+retires child(-9), returns1, preserves reason/artifacts/model6stats and
+independently strongly closes. Register use rises18→69 VGPR; an unrun LDS
+alternative uses52 VGPR/17,024B LDS. `pi-live-155-r2` then occupies KFD, so
+no repeat is admitted. Active sparse-query source and binary are restored
+byte-identically to the positive checkpoint. No score performance or quality
+promotion, .157 use or foreign action.
+[Exact trial and saved patches](GLM53-INDEX-SCORE-GROUP4.md).
+
 Flash sparse query reuse —2026-10-08.
 Kyojin's F16-query two-pass path motivates a first-party HIP packing kernel:
 the original scaled F32-to-F16 rounding now runs once per64-query slice, then

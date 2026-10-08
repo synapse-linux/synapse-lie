@@ -1,0 +1,30 @@
+{
+  "at": "2026-10-08T22:44:23.677645+00:00",
+  "plan": "config/glm53-index-score-group4-functional-155-r1-plan.json",
+  "plan_sha256": "ca66ca1aee26bd160009831062548f07e1a8084356d8f2b1ec28b056ef7faf8f",
+  "runner_exit_code": 1,
+  "stage": "preflight before lease/admission/child",
+  "reason": "KFD client already active",
+  "observed_preflight": "evidence/glm53-index-score-group4-functional-155-r1/preflight.json",
+  "observed_preflight_sha256": "917904731402f8e1d35c481b8bd35fe59a95c015616d76f9c8e9933082d5761e",
+  "coordinator_last_event": {
+    "event": "release",
+    "run_id": "pi-live-155-r1",
+    "at": "2026-10-08T22:44:20.213753+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "lease": {
+      "device": 52,
+      "inode": 110474256
+    },
+    "actual_exit_code": null,
+    "server_exit_code": 0,
+    "failure": "KeyError('context_length')",
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "collection_sha256": "973334413fb35b7b1c2a724bb79c938b74a2bcfa73ec092f51f0266b2465e61a"
+  },
+  "no_glm_gpu_action": true,
+  "foreign_process_not_touched": true,
+  "next_step": "Wait for independent release and strong closure; freeze a new r2 plan against the then-current registry."
+}

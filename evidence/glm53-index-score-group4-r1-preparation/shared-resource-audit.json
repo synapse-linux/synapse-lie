@@ -1,0 +1,26 @@
+{
+  "candidate": "group4-shared",
+  "parent_commit": "e2c679bc",
+  "gpu_run": false,
+  "resource_comparison": {
+    "parent": {
+      "VGPR": 18,
+      "SGPR": 54,
+      "LDS_bytes": 640,
+      "spills": 0
+    },
+    "group4_register": {
+      "VGPR": 69,
+      "SGPR": 22,
+      "LDS_bytes": 640,
+      "spills": 0
+    },
+    "group4_shared_rolled": {
+      "VGPR": 52,
+      "SGPR": 18,
+      "LDS_bytes": 17024,
+      "spills": 0
+    }
+  },
+  "interpretation": "Shared query cuts per-thread registers from 69 to 52 but uses 16KiB more LDS than the parent. No model timing or numerical qualification for this variant; do not promote."
+}

@@ -1,0 +1,26 @@
+{
+  "candidate": "group4-register",
+  "parent_commit": "e2c679bc",
+  "original_model_scope": "glm53-index-score-group4-model16k-155-r1",
+  "complete_job_record": false,
+  "elapsed_before_own_stop_seconds": 372,
+  "child_exit_code": -9,
+  "runner_exit_code": 1,
+  "quality_qualified": false,
+  "runtime_cause": "undetermined; model pages may have changed after pi-live",
+  "code_object": {
+    "parent": {
+      "VGPR": 18,
+      "SGPR": 54,
+      "LDS_bytes": 640,
+      "spills": 0
+    },
+    "candidate": {
+      "VGPR": 69,
+      "SGPR": 22,
+      "LDS_bytes": 640,
+      "spills": 0
+    }
+  },
+  "interpretation": "Register use rises sharply, but no completed model or profiler trace assigns a throughput cause."
+}

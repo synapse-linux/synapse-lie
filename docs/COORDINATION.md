@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM .155 DSA index-score grouping trial closed —2026-10-08 UTC.
+The first functional preflight exits1 before lease/admission/child while
+`pi-live-155-r1` owns KFD. After its release, the new-only synthetic scope
+passes15 exact cases, child/runner0, with independent strong closure. The
+original16K scope is interrupted by its own supervisor after>6min with no job
+record; actual child-9/runner1 and all artifacts/model6stats are preserved.
+Release70760d5d and independent strong closure22:52:40 UTC verify owned
+processes/groups gone, KFDempty, original52/110474256 lease free. A further
+repeat is not admitted because `pi-live-155-r2` takes KFD. Peer notices are
+attempted but MCP HTTP transport fails; no delivery/ACK is claimed. No live
+own GPU handle/job/lease/waiter and no .157, foreign termination or service/
+dependency/tuning/cleanup action. Active build restored to the earlier
+sparse-query checkpoint. [Full limits](GLM53-INDEX-SCORE-GROUP4.md).
+
 GLM .155 sparse query reuse closed —2026-10-08 UTC.
 The owner-reserved new-only functional and two identical original16K model
 windows are collected and independently strongly closed. All three children/

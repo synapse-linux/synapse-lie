@@ -1,0 +1,15 @@
+DSA batch state: capacity3 position0 tokens1 split0 amplitude1 nonfinite-low0 nonfinite-index0
+DSA batch state: capacity7 position0 tokens7 split3 amplitude1 nonfinite-low0 nonfinite-index0
+DSA batch state: capacity16 position1 tokens7 split3 amplitude1 nonfinite-low0 nonfinite-index0
+DSA batch state: capacity16 position2 tokens7 split1 amplitude1 nonfinite-low0 nonfinite-index0
+DSA batch state: capacity16 position3 tokens7 split1 amplitude1 nonfinite-low0 nonfinite-index0
+DSA batch state: capacity2052 position2047 tokens5 split1 amplitude1 nonfinite-low0 nonfinite-index0
+DSA batch state: capacity2060 position2051 tokens7 split3 amplitude1 nonfinite-low0 nonfinite-index0
+DSA batch state: capacity2060 position2052 tokens7 split1 amplitude1 nonfinite-low0 nonfinite-index0
+DSA batch state: capacity4096 position2047 tokens17 split7 amplitude1 nonfinite-low0 nonfinite-index0
+DSA batch state: capacity65544 position65536 tokens7 split3 amplitude1 nonfinite-low0 nonfinite-index0
+DSA batch state: capacity131084 position131067 tokens17 split7 amplitude1 nonfinite-low0 nonfinite-index0
+DSA batch state: capacity2048 position0 tokens2048 split1025 amplitude1 nonfinite-low0 nonfinite-index0
+DSA batch state: capacity16 position1 tokens7 split3 amplitude4.76837158e-07 nonfinite-low0 nonfinite-index0
+DSA batch state: capacity16 position3 tokens3 split1 amplitude1 nonfinite-low1 nonfinite-index0
+DSA batch state: capacity2060 position2051 tokens3 split1 amplitude1 nonfinite-low0 nonfinite-index1
