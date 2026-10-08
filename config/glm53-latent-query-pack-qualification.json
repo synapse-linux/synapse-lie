@@ -1,0 +1,132 @@
+{
+  "schema": "synapse-lie.glm53-latent-query-pack-qualification.v1",
+  "source_checkpoint": "cd28fad7",
+  "candidate_active_in_experimental_batch_prefill": true,
+  "host": "192.168.5.155",
+  "performance_qualification": false,
+  "quality_qualification": false,
+  "matched_contract": {
+    "suite": "core",
+    "execution": "shared-reactive-core",
+    "mode": "ar",
+    "vision_model": "",
+    "mtp_model": "",
+    "mtp_draft_tokens_requested": 0,
+    "dense_sampling": "owned-C17-greedy; GLM-template-Low",
+    "synthetic": false,
+    "cache_policy": "off",
+    "prefix_cache_bytes": 0,
+    "ssd_quota_bytes": 0,
+    "ssd_staging_bytes": 0,
+    "context_capacity": 32768,
+    "prefill_chunk": 2048,
+    "users": 1,
+    "output_limit": 128,
+    "warmups": 0,
+    "repetitions": 1,
+    "input_kind": "physical-tokens",
+    "physical_prompt_tokens": 16384,
+    "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5"
+  },
+  "results": [
+    {
+      "name": "parent",
+      "attribution": "config/glm53-router-matrix-model16k-attribution.json",
+      "prefill_seconds": 68.642213115,
+      "prefill_tokens_per_second": 238.68694286635255,
+      "decode_seconds": 13.175761533,
+      "decode_tokens_per_second": 9.71480848977202,
+      "complete_seconds": 88.74635406,
+      "qk_seconds": 9.056507663,
+      "query_pack_seconds": 0.0,
+      "pv_seconds": 8.017385008,
+      "qk_plus_pack_seconds": 9.056507663,
+      "all_128_output_ids_equal_parent": true
+    },
+    {
+      "name": "pack_r1",
+      "attribution": "config/glm53-latent-query-pack-model16k-attribution.json",
+      "prefill_seconds": 66.723713775,
+      "prefill_tokens_per_second": 245.5498813397696,
+      "decode_seconds": 12.577806344,
+      "decode_tokens_per_second": 10.176655332355306,
+      "complete_seconds": 84.569305844,
+      "qk_seconds": 8.173195358,
+      "query_pack_seconds": 0.236775543,
+      "pv_seconds": 8.094154622,
+      "qk_plus_pack_seconds": 8.409970901,
+      "all_128_output_ids_equal_parent": true,
+      "run_id": "glm53-latent-query-pack-model16k-155-r1",
+      "plan": "config/glm53-latent-query-pack-model16k-155-r1-plan.json",
+      "binary_sha256": "498ef547da6f70acb40a4c5742c65da8984243448272081685ba89897df916a6",
+      "child_exit_code": 0,
+      "cpu_peak_celsius": 94.75,
+      "release_sha256": "e9a7905c451c6e265debe0c95f918b42520f8c386af884d67e7a65fe8f204452",
+      "strong_closure_sha256": "cf8e42fedf81532cad7437d6841e10fab27c636098a55ab64afcc8e54b5c29c8",
+      "raw_trace_archive": "evidence/glm53-latent-query-pack-model16k-155-r1/raw-trace.tar.gz",
+      "raw_trace_archive_sha256": "c3ef2533d0e737bf4a772d096709c2b0655aa5f546fdce06e56ffca181e0a66b"
+    },
+    {
+      "name": "pack_r2",
+      "attribution": "config/glm53-latent-query-pack-model16k-r2-attribution.json",
+      "prefill_seconds": 67.175050879,
+      "prefill_tokens_per_second": 243.90007578128834,
+      "decode_seconds": 14.816201549,
+      "decode_tokens_per_second": 8.63919133231818,
+      "complete_seconds": 87.558725144,
+      "qk_seconds": 8.322369635,
+      "query_pack_seconds": 0.225689474,
+      "pv_seconds": 8.094131955,
+      "qk_plus_pack_seconds": 8.548059108999999,
+      "all_128_output_ids_equal_parent": true,
+      "run_id": "glm53-latent-query-pack-model16k-155-r2",
+      "plan": "config/glm53-latent-query-pack-model16k-155-r2-plan.json",
+      "binary_sha256": "498ef547da6f70acb40a4c5742c65da8984243448272081685ba89897df916a6",
+      "child_exit_code": 0,
+      "cpu_peak_celsius": 95.125,
+      "release_sha256": "7edf1a3ce1d9a87a3967abc3c05675efba8abe30290bf8fb34e70af82dc7c9a1",
+      "strong_closure_sha256": "4f305d56a96c6f54fbb377a5ead9e30780d59ce5eb293c2f37e98dba3cb29c6e",
+      "raw_trace_archive": "evidence/glm53-latent-query-pack-model16k-155-r2/raw-trace.tar.gz",
+      "raw_trace_archive_sha256": "8807aabdc6d10970d354b1102324fcc5ff056fc215cc5583279eb3f8f5d6383a"
+    }
+  ],
+  "prefill_gain_percent": [
+    2.8752886064906447,
+    2.1840880160146625
+  ],
+  "qk_plus_pack_savings_seconds": [
+    0.6465367620000002,
+    0.508448554000001
+  ],
+  "functional": {
+    "plan": "config/glm53-latent-query-pack-functional-155-r1-plan.json",
+    "exit_code": 0,
+    "cases": 4,
+    "sampled_FP64_outside": 0,
+    "strong_closure": true
+  },
+  "host_tests": {
+    "release_layout_graph": "passed",
+    "native_ASan_UBSan_LSan_layout_graph": "passed",
+    "sandbox_LSan_ptrace_exit_code": 8
+  },
+  "numerical_limits": [
+    "One F32-to-F16 conversion is rounded the same way as prior in-QK conversion, but full logits/state are not independently qualified.",
+    "Exact 128 greedy output IDs match the saved immediate parent, whose earlier GLM numerical changes remain unqualified."
+  ],
+  "interpretation": [
+    "Both model prefills improve relative to the single saved parent observation.",
+    "Net QK plus new pack costs less by the recorded values; other stages vary and the whole-prefill difference cannot be assigned entirely to this kernel.",
+    "Decode source is unchanged and decode timings vary across runs.",
+    "Instrumented .155 diagnostic is not a canonical .157 performance claim or long-context curve."
+  ],
+  "coordination": {
+    "three_155_scopes_independently_strongly_closed": true,
+    "original_lease_free": true,
+    "kfd_empty": true,
+    "model_six_stats_unchanged": true,
+    "peer_start_and_final_attempts_per_scope": 4,
+    "peer_delivery": "failed: MCP HTTP transport unavailable",
+    "other_host_access": false
+  }
+}

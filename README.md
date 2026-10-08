@@ -1,5 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM sparse PREFILL now reuses each scaled F16 query across its QK key tiles,
+following the pinned Kyojin two-pass design while retaining LIE's original
+GGUF model and C17 resource policy. Two identical original16K .155 runs improve
+prefill from238.687 to245.550/243.900 tokens/s and preserve all128 parent
+greedy IDs. Decode varies with unchanged code; full-logit/state quality and
+canonical .157 performance remain open.
+[Implementation and exact measured scope](docs/GLM53-LATENT-QUERY-PACK.md).
+
 A Kyojin-inspired wider routed Q2 down tile improves its kernel by about9.3%
 on two original16K .155 runs, but complete prefill is slower on both. The
 active 48-tile build is restored exactly; the candidate patch, outputs and

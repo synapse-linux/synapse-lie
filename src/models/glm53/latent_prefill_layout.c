@@ -20,7 +20,8 @@ lie_status lie_glm53_latent_prefill_plan_make(uint32_t position,uint32_t tokens,
     p.query_bytes=(size_t)tokens*64*512*4;
     p.latent_bytes=(size_t)capacity*512*2;
     p.selected_bytes=(size_t)tokens*2051*4;
-    p.stats_offset=(size_t)p.slice_tokens*64*p.score_stride*4;
+    p.score_offset=(size_t)p.slice_tokens*64*512*2;
+    p.stats_offset=p.score_offset+(size_t)p.slice_tokens*64*p.score_stride*4;
     p.workspace_bytes=p.stats_offset+(size_t)p.slice_tokens*64*2*4;
     *out=p;return LIE_OK;
 }

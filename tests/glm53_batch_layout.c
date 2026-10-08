@@ -34,8 +34,9 @@ int main(void) {
                     tokens[t],contexts[c],&sparse,&e)==LIE_OK);
                 CHECK(sparse.workspace_bytes<=p.bytes[GB_EXPERT]);
                 CHECK(sparse.slice_tokens<=64 && sparse.score_stride==2112);
-                CHECK(sparse.workspace_bytes<=34635776u);
-                CHECK(sparse.stats_offset==(size_t)sparse.slice_tokens*64*2112*4);
+                CHECK(sparse.workspace_bytes<=38830080u);
+                CHECK(sparse.score_offset==(size_t)sparse.slice_tokens*64*512*2);
+                CHECK(sparse.stats_offset==sparse.score_offset+(size_t)sparse.slice_tokens*64*2112*4);
             }
         }
         lie_glm53_routed_plan routed;
@@ -95,7 +96,7 @@ int main(void) {
     CHECK(!lie_glm53_latent_prefill_eligible(UINT32_MAX,17));
     CHECK(lie_glm53_latent_prefill_plan_make(1046528,2048,1048576,&sparse,&e)==LIE_OK);
     CHECK(sparse.query_bytes==268435456u && sparse.latent_bytes==1073741824u);
-    CHECK(sparse.workspace_bytes==34635776u && sparse.slice_tokens==64);
+    CHECK(sparse.workspace_bytes==38830080u && sparse.slice_tokens==64);
     sparse_saved=sparse;
     CHECK(lie_glm53_latent_prefill_plan_make(2048,17,2064,&sparse,&e)==LIE_INVALID);
     CHECK(lie_glm53_latent_prefill_plan_make(2048,1,4096,&sparse,&e)==LIE_INVALID);

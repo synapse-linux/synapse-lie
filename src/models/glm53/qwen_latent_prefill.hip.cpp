@@ -12,12 +12,19 @@ namespace glm53_qwen_latent {
 #include "f16-fragments.inc"
 #include "f16-load.inc"
 
+/* QK reuses each query across all 64-key blocks. Match the original scaled
+ * F32-to-F16 rounding once per slice, before the key loop. */
+__global__ void narrow_scaled_query(const float *query,__half *narrowed,size_t count) {
+    size_t i=(size_t)blockIdx.x*blockDim.x+threadIdx.x;
+    if(i<count)narrowed[i]=__float2half_rn(query[i]*0.0625f);
+}
+
 /* 32 heads share gathered K. Limit each QK reduction tile to64 dimensions
  * instead of holding512-dimensional fragments in registers. Original Qwen
  * fragment layout: lane&15 selects an A row/B column; accumulator i stores
  * row2*i+lane/16. Padded LDS rows retain16-byte fragment alignment. */
 __launch_bounds__(256,2) __global__ void latent_qk_stats(
-    const float *query,const __half *latent,const int32_t *selected,
+    const __half *query,const __half *latent,const int32_t *selected,
     float *scores,float *stats,unsigned position,unsigned stride) {
     const unsigned tid=threadIdx.x,lane=tid&31,sub=lane&15,half=lane>>4,wave=tid>>5;
     const unsigned row=blockIdx.x,h0=blockIdx.y*32,visible=position+row+1;
@@ -38,7 +45,7 @@ __launch_bounds__(256,2) __global__ void latent_qk_stats(
         v8f acc={};
         for(unsigned d=0;d<512;d+=64) {
             for(unsigned i=tid;i<32*64;i+=256)
-                qtile[i/64][i%64]=__float2half_rn(query[(h0+i/64)*512+d+i%64]*0.0625f);
+                qtile[i/64][i%64]=query[(h0+i/64)*512+d+i%64];
             for(unsigned i=tid;i<64*64;i+=256) {
                 int32_t id=ids[i/64];
                 ktile[i/64][i%64]=id>=0?latent[(size_t)id*512+d+i%64]:__float2half_rn(0);
@@ -143,14 +150,19 @@ extern "C" int lie_glm53_qwen_latent_prefill_launch(void *opaque,
        lie_glm53_latent_prefill_plan_make(plan->position,plan->tokens,plan->capacity,&p,nullptr)!=LIE_OK)
         return int(hipErrorInvalidValue);
     hipStream_t stream=static_cast<hipStream_t>(opaque);
-    float *scores=static_cast<float *>(workspace);
+    __half *narrowed=static_cast<__half *>(workspace);
+    float *scores=reinterpret_cast<float *>(static_cast<unsigned char *>(workspace)+p.score_offset);
     float *stats=reinterpret_cast<float *>(static_cast<unsigned char *>(workspace)+p.stats_offset);
     for(unsigned offset=0;offset<p.tokens;offset+=p.slice_tokens) {
         unsigned n=p.tokens-offset;if(n>p.slice_tokens)n=p.slice_tokens;
-        hipLaunchKernelGGL(glm53_qwen_latent::latent_qk_stats,dim3(n,2),dim3(256),0,stream,
-            query+(size_t)offset*64*512,static_cast<const __half *>(latent),selected+(size_t)offset*2051,
-            scores,stats,p.position+offset,p.score_stride);
+        size_t count=(size_t)n*64*512;
+        hipLaunchKernelGGL(glm53_qwen_latent::narrow_scaled_query,
+            dim3((count+255)/256),dim3(256),0,stream,query+(size_t)offset*64*512,narrowed,count);
         hipError_t rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
+        hipLaunchKernelGGL(glm53_qwen_latent::latent_qk_stats,dim3(n,2),dim3(256),0,stream,
+            narrowed,static_cast<const __half *>(latent),selected+(size_t)offset*2051,
+            scores,stats,p.position+offset,p.score_stride);
+        rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
         hipLaunchKernelGGL(glm53_qwen_latent::latent_pv,dim3(n,2),dim3(256),0,stream,
             static_cast<const __half *>(latent),selected+(size_t)offset*2051,scores,stats,
             out+(size_t)offset*64*512,p.position+offset,p.score_stride);

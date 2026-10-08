@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-latent-query-pack-functional-155-r1",
+  "at": "2026-10-08T22:32:48.824553+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 3228360,
+    "start": 494049800,
+    "group": 3228360,
+    "state": "R"
+  },
+  "plan_sha256": "e79751e1113ab7fd3c7e7df4f22359ff73d1fc0d8e5363e9347c3591cb10de67",
+  "preflight": {
+    "at": "2026-10-08T22:32:48.824546+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      50.0
+    ]
+  }
+}

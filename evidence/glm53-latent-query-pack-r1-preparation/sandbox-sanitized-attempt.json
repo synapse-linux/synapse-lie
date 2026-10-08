@@ -1,0 +1,13 @@
+{
+  "command": [
+    "ctest",
+    "--test-dir",
+    ".deps/glm53-mmq-host-sanitized",
+    "--output-on-failure",
+    "-R",
+    "glm53_batch_(layout|graph)"
+  ],
+  "exit_code": 8,
+  "at": "2026-10-08T22:39:27.154579+00:00",
+  "expected_environment_failure": "LSan under ptrace; native result in native-sanitized-host-tests.json"
+}

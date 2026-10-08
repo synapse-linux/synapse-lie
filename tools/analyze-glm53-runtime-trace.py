@@ -24,6 +24,8 @@ def digest(path):
 
 
 def category(name):
+    if name.startswith('glm53_qwen_latent::narrow_scaled_query('):
+        return 'DSA sparse query packing'
     if name.startswith('glm53_qwen_latent::latent_qk_stats('):
         return 'DSA sparse WMMA QK'
     if name.startswith('glm53_qwen_latent::latent_pv('):

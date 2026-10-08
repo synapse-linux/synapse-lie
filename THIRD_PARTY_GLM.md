@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The sparse query-packing change is first-party C17/HIP and retains original
+GGUF tensors. Kyojin's pinned two-pass F16-query design motivates staging
+`q/16` once per slice; no Kyojin code, EXL3 format, runtime or allocator is
+imported. The existing selected Qwen WMMA fragments/load helpers and MIT
+notice remain hash-verified. [Measured scope](docs/GLM53-LATENT-QUERY-PACK.md).
+
 The routed-down tile64 experiment tests Kyojin's shape-specific wide-matrix
 policy on the existing original-format owned Qwen IQ2_XXS/Q2_K numerical
 body. No Kyojin numerical code, EXL3 weights/runtime or new dependency is

@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM .155 sparse query reuse closed —2026-10-08 UTC.
+The owner-reserved new-only functional and two identical original16K model
+windows are collected and independently strongly closed. All three children/
+runners0; model analyses0 and all128 generated IDs equal the saved parent.
+Original model6stats unchanged, all owned processes/groups retired, KFDempty,
+and original52/110474256 lease free after each scope. Four start/final peer
+notifications per scope were attempted; MCP HTTP transport failed, with no
+delivery claimed and no ACK required. No live own GPU job/lease/waiter remains;
+owner .155 assignment persists. No .157 access or foreign process/service/
+dependency/tuning/cleanup action. The candidate is retained in the opt-in
+PREFILL path; no canonical performance or quality promotion follows.
+[Full outcome](GLM53-LATENT-QUERY-PACK.md).
+
 GLM .155 routed-down64 trial closed —2026-10-08 UTC.
 The owner-reserved notification-only functional window and two identical
 new-only original16K model windows are collected and independently strongly

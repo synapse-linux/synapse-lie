@@ -1,0 +1,49 @@
+{
+  "path": "evidence/glm53-latent-query-pack-model16k-155-r1/raw-trace.tar.gz",
+  "bytes": 16183740,
+  "sha256": "c3ef2533d0e737bf4a772d096709c2b0655aa5f546fdce06e56ffca181e0a66b",
+  "members": {
+    "glm53-latent-query-pack-16k-r1-trace_agent_info.csv": {
+      "bytes": 1336,
+      "sha256": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de"
+    },
+    "glm53-latent-query-pack-16k-r1-trace_domain_stats.csv": {
+      "bytes": 403,
+      "sha256": "79e6517bd03ee95fdefb1034c6d3018c7a1916ea14ca394eb6129e55204f8a81"
+    },
+    "glm53-latent-query-pack-16k-r1-trace_hip_api_stats.csv": {
+      "bytes": 1221,
+      "sha256": "39dffd9e85a211798ff812e873ff29e09166cf2acab18e47979da6f3e57bdd46"
+    },
+    "glm53-latent-query-pack-16k-r1-trace_hip_api_trace.csv": {
+      "bytes": 68997087,
+      "sha256": "ed8f5235296c7718c652d0cdd91cd02a9f5e2e541efd5acfc5f7b5bbb820805d"
+    },
+    "glm53-latent-query-pack-16k-r1-trace_kernel_stats.csv": {
+      "bytes": 13849,
+      "sha256": "b9c8a7e566cb33beab14af3059873c591d04c25f4ddc7eaff776188dd73442ef"
+    },
+    "glm53-latent-query-pack-16k-r1-trace_kernel_trace.csv": {
+      "bytes": 87280335,
+      "sha256": "41b63fa09fa36dcce055262909098565d377f195b4732391fd6baa13d1e1c749"
+    },
+    "glm53-latent-query-pack-16k-r1-trace_memory_allocation_stats.csv": {
+      "bytes": 256,
+      "sha256": "c3af2c7e376df6b2df85afd9ee28c8a756cfde24b8db4f0b9188da1f6d6efa11"
+    },
+    "glm53-latent-query-pack-16k-r1-trace_memory_allocation_trace.csv": {
+      "bytes": 45502,
+      "sha256": "994fab1b03fd4dec81aa1f97c23e75f6bec31a692639dcb3baaea15ef172a882"
+    },
+    "glm53-latent-query-pack-16k-r1-trace_memory_copy_stats.csv": {
+      "bytes": 168,
+      "sha256": "afa41244132476f909a957fa3c316409ca67030d8cd547e885c0f98598bea6e4"
+    },
+    "glm53-latent-query-pack-16k-r1-trace_memory_copy_trace.csv": {
+      "bytes": 14523,
+      "sha256": "c51725fb6c3c5b6c96e3cd28f0f59d6fdd613c93b56bf983392438585ba13239"
+    }
+  },
+  "original_csv_retained_locally": true,
+  "strong_closure_before_archive": "cf8e42fedf81532cad7437d6841e10fab27c636098a55ab64afcc8e54b5c29c8"
+}

@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Flash sparse prefill using Qwen WMMA primitives
 
+The later [Kyojin-inspired query reuse](GLM53-LATENT-QUERY-PACK.md) narrows
+scaled queries once per64-row slice, raises bounded scratch to38,830,080
+bytes, and improves the same original16K prefill diagnostic twice. The
+initial composition and measurements below remain historical.
+
 The next Flash path is connected in the C17 PREFILL graph. It shares gathered
 latent keys across 32 heads, computes QK and softmax statistics, then computes
 PV in a separate pass. It uses the already-selected owned Qwen WMMA fragment
@@ -30,7 +35,7 @@ tail. Negative, future and out-of-range IDs are masked before reads. It changes
 neither the selected order nor the persistent latent/pool/tail layouts.
 
 Scores and statistics are sliced into at most64 query rows, with2112 padded
-score columns per head. C17 caps temporary bytes at **34,635,776**, reusing
+score columns per head. The initial C17 cap was **34,635,776** bytes, reusing
 retired GB_EXPERT storage inside the existing44-buffer session. Existing
 MHA/expert extents already cover this amount; no buffer or additional persistent
 allocation is added. The workspace is reused only after FIFO consumers finish.

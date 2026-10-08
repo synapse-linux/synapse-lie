@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Kyojin review for original-weight GLM5.3-Flash
 
+The next sparse-attention transfer reuses a scaled F16 query across QK key
+tiles. A first-party packing kernel plus a C17 scratch extension produce
+two complete original16K prefill gains,238.687→245.550/243.900 tokens/s,
+with all128 generated IDs equal to the saved parent. Net measured QK-plus-pack
+savings are0.647/0.508s; other stages vary and independent quality remains
+open. [Actual port and matched evidence](GLM53-LATENT-QUERY-PACK.md).
+
 Kyojin's shape-specific GEMM policy now has a bounded routed-Q2 tile trial:
 the original-format Q2 down kernel improves about9.3% in two .155 original16K
 traces, but both complete prefills are slower. The active tile48 is restored;

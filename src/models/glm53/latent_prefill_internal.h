@@ -5,11 +5,11 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-/* Sparse prefill only. Scores/statistics occupy retired expert scratch;
+/* Sparse prefill only. Narrowed query/scores/statistics occupy retired expert scratch;
  * persistent latent storage and selection IDs keep their original layouts. */
 typedef struct lie_glm53_latent_prefill_plan {
     uint32_t position,tokens,capacity,slice_tokens,score_stride;
-    size_t query_bytes,latent_bytes,selected_bytes,stats_offset,workspace_bytes;
+    size_t query_bytes,latent_bytes,selected_bytes,score_offset,stats_offset,workspace_bytes;
 } lie_glm53_latent_prefill_plan;
 int lie_glm53_latent_prefill_eligible(uint32_t position,uint32_t tokens);
 lie_status lie_glm53_latent_prefill_plan_make(uint32_t position,uint32_t tokens,

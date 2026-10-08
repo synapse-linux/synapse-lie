@@ -55,7 +55,7 @@ tests pass; the original16K model sequence preserves all128 parent IDs.
 
 The opt-in PREFILL graph now separately selects latent WMMA when tokens are
 17..2048 and the complete visible prefix exceeds2048. C17 bounds the64-query
-score/statistics slice to34,635,776 bytes in retired GB_EXPERT. Existing44-buffer
+F16 query/score/statistics slice to38,830,080 bytes in retired GB_EXPERT. Existing44-buffer
 extents cover it; persistent state, public ABI and metrics remain unchanged.
 The compound16-view validation precedes every state write; the direct five-view
 entry validates ownership/extents/alignment/aliases/map overlap. Both consume
@@ -64,7 +64,10 @@ pool/tail state. Short PREFILL and single-token DECODE retain their entries.
 Four focused native/sanitizer tests and four new GPU cases pass, including
 split output, coupled state/selection and injected sparse-chunk failure.
 Changed half-query/probability arithmetic remains subject to original-model
-quality and cross-phase acceptance. [Exact contract and scope](GLM53-SPARSE-PREFILL.md).
+quality and cross-phase acceptance. Query packing preserves the same half
+rounding as the earlier in-QK conversion; its two original16K runs keep all128
+parent greedy IDs, without qualifying full logits/state.
+[Exact contract and scope](GLM53-LATENT-QUERY-PACK.md).
 
 The original-model16K diagnostic verifies eight complete2048 prefill calls,
 with dense attention on the first and sparse WMMA on the seven later calls.

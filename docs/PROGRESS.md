@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash sparse query reuse —2026-10-08.
+Kyojin's F16-query two-pass path motivates a first-party HIP packing kernel:
+the original scaled F32-to-F16 rounding now runs once per64-query slice, then
+the existing Qwen WMMA QK reads F16 across all key tiles. C17 extends retired
+GB_EXPERT scratch to38,830,080 bytes without changing persistent state/ABI.
+Four new GPU cases pass with0 sampled FP64 threshold failures, as do Release
+and native ASan/UBSan/LSan layout/graph tests. The sandbox LSan ptrace exit8
+is retained. Two identical original16K .155 candidate runs preserve all128
+parent IDs and raise PP238.687→245.550/243.900 tokens/s. QK plus packing
+falls9.056508→8.409971/8.548059s; unchanged other-stage timings vary. TG
+10.177/8.639 versus parent9.715 is not a decode claim. All three scopes
+exit0 and strongly close with model6stats unchanged, KFDempty and original
+lease free. Peer notifications are attempted but the MCP HTTP transport fails.
+No .157 or foreign action; independent GLM quality and canonical performance
+remain open. [Exact table, evidence and limits](GLM53-LATENT-QUERY-PACK.md).
+
 Flash routed Q2 tile64 experiment —2026-10-08.
 The Kyojin shape-selection idea is tested on the existing original-format
 IQ2_XXS/Q2_K compact expert path; only routed Q2 down's long-PREFILL tile
@@ -112,7 +128,7 @@ Flash sparse PREFILL connected to Qwen WMMA primitives —2026-10-08.
 The owner explicitly retains separate prefill/decode paths. New C17 policy
 admits only17..2048-token prefill windows whose visible prefix exceeds2048;
 short tails and DECODE stay on their existing entries. Two-pass QK/stats and
-PV share latents over32 heads, with34,635,776-byte bounded scratch reused from
+PV share latents over32 heads, with a current38,830,080-byte bounded scratch reused from
 GB_EXPERT. No new persistent layout, buffer slot, public ABI or metric field.
 All4 new GPU cases pass at the2048 crossing,65 rows with split32+33,128K
 frontier and2048 rows at16K.600 FP64 outputs peak4.478e-6 with0 outside
