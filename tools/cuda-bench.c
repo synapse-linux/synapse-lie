@@ -243,7 +243,12 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
     }
     if(o->original_gdn) {
         p->pipeline=(lie_qwen_ple_pipeline_options){p->session.max_rows,2+2*o->users,o->io_workers,UINT64_MAX};
+#ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
+        r=o->original_gdn==3?lie_qwen_ple_pipeline_plan_deferred(host,&p->pipeline,&p->pipeline_sizes,e):
+            lie_qwen_ple_pipeline_plan(host,&p->pipeline,&p->pipeline_sizes,e);if(r!=LIE_OK)return r;
+#else
         r=lie_qwen_ple_pipeline_plan(host,&p->pipeline,&p->pipeline_sizes,e);if(r!=LIE_OK)return r;
+#endif
         p->pipeline.host_budget_bytes=p->pipeline_sizes.total_bytes;
     }
     p->session.device_budget_bytes=p->sizes.device_bytes;p->session.pinned_budget_bytes=p->sizes.pinned_bytes;p->session.host_budget_bytes=p->sizes.host_bytes;
@@ -262,7 +267,11 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
         p->sizes.device_bytes=p->serial_sizes.known_device_envelope_bytes;p->sizes.pinned_bytes=p->serial_sizes.known_pinned_envelope_bytes;
         p->sizes.host_bytes=p->serial_sizes.known_metadata_envelope_bytes;p->session.max_rows=o->chunk;
         p->pipeline.max_rows=p->serial_sizes.model.max_rows;p->pipeline.host_budget_bytes=UINT64_MAX;
+#ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
+        r=lie_qwen_ple_pipeline_plan_deferred(host,&p->pipeline,&p->pipeline_sizes,e);if(r!=LIE_OK)return r;p->pipeline.host_budget_bytes=p->pipeline_sizes.total_bytes;
+#else
         r=lie_qwen_ple_pipeline_plan(host,&p->pipeline,&p->pipeline_sizes,e);if(r!=LIE_OK)return r;p->pipeline.host_budget_bytes=p->pipeline_sizes.total_bytes;
+#endif
     }
     if(o->original_gdn==2) {
         if(o->keep_prefill_logits)return LIE_INVALID;

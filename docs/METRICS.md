@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+## Native table mapping accounting — unqualified source
+
+Native PLE mapping snapshots sum actual retained mmap lengths for both component
+and whole-file gather views, including component page prefixes and partial
+creation/close. Aliases of the same file bytes are separate virtual extents;
+their sum is not physical residency or duplicated page-cache storage. Metadata
+plans include every mapping owner. Table payload/lock eligibility still counts
+component payload bytes once, without whole-file aliases or page prefixes.
+`retained_locks` sums the exact still-held intervals after forward rollback;
+it counts component lock calls, not physical pages. No HTTP metric changes or
+new inference thread. Current source remains uncompiled/untested.
+
 ## Weight preparation counters — unqualified source
 
 `lie_cuda_qwen_weight_prepare_snapshot` reports source tensor loans, temporary

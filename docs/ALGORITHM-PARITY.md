@@ -55,7 +55,9 @@ consumers and all typed component/decoder/MTP preparation bodies. Full-head
 reread and original GPU draft-row selection source is present. Norm cast/add
 and shared-router product/add preserve separate arithmetic stages. Complete
 native loading/current-next/two-event selection is now connected in source;
-exact capacity/mapping remains functional work. Original GDN channel intermediates, GPU norm calibration,
+exact capacity/GPU-array ownership remains functional work. Original separate
+table mapping and forward lock rollback are connected in source, unqualified.
+Original GDN channel intermediates, GPU norm calibration,
 global RoPE preparation and the shared two-event owner now have implementation
 bodies; numerical, resource and launch equivalence is not established.
 It is uncompiled and untested; qualification entries above remain unchecked.
@@ -97,7 +99,13 @@ the actual-client checklist above; they do not replace its acceptance gates.
   shutdown before worker joins/unpins, and shared notice lifetime through close.
 - [x] Separate common/cold/serving admission scopes with phase maximum;
   cold estimates remain conservative all-read-run bounds, not original formulas.
-- [ ] Original peak-capacity, mapped-array, partial-lock and capture semantics.
+- [x] Native HostTable separate shared words/scales/biases mappings per shard,
+  first-use whole-file gather maps, original construction/startup array order,
+  absolute pinned-file read offsets and complete mapping metadata admission.
+- [x] Forward lock rollback/unlock with exact remaining interval and retained
+  component mappings after failed retirement; physical OS acceptance is pending.
+- [ ] Original peak-capacity, GPU parameter/shared-frequency array ownership
+  and installed capture/private-pool semantics.
 - [ ] Installed tokenizer, Triton LSE and XGrammar integration acceptance.
 - [ ] Grouped HOST/sanitizer/CUDA/model correctness and matched performance
   acceptance, explicitly deferred until functional integration is complete.
@@ -117,8 +125,9 @@ The SDK serial client source now connects native GPU cold startup to the shared
 C17 startup/request/decode path: complete Reader/ReadAhead/preparation and table
 startup, then read/reader retirement, State, conditional locks and graphs/warm.
 The new path has not been compiled or tested; earlier HOST/ASan controls qualify
-their historical source scopes only. Exact original capacity formulas,
-separate component-map partial locks and installed SDK semantics remain. No whole
+their historical source scopes only. Separate component-map/lock source is
+selected but physical OS acceptance remains. Exact original capacity formulas,
+GPU parameter/shared-frequency ownership and installed SDK semantics remain. No whole
 algorithmic, installed SDK/original model or matched performance acceptance
 follows from these controls. [Current loading scope](CUDA-SERIAL-LOADING.md).
 

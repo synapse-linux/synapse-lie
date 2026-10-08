@@ -19,6 +19,11 @@ The unqualified native source block now connects the complete original
 Reader/ReadAhead/GPU preparation sequence to the SDK serial client. Its shared
 coordinator also selects GPU calibration, two-layer events, checked deferred
 PLE startup and draft/global RoPE/MTP ordering.
+Native deferred startup now selects separate shared words/scales/biases maps
+per shard and first-use whole-file gather maps. Its page readers/locks borrow
+the component views, with original forward rollback and exact retained intervals
+on failed unlock. Earlier legacy/fixture mapping descriptions below retain their
+historical scope and do not qualify this new source.
 [Current native contract](CUDA-NATIVE-WEIGHT-LOADING.md),
 [primitive scope](CUDA-WEIGHT-READ-AHEAD.md). Build/tests are deferred at the
 owner's explicit request until remaining functional conversion is complete;

@@ -193,9 +193,10 @@ lie_status lie_weight_source_open_direct(const lie_weight_source *s,int *out,uin
     *refused=1;return LIE_OK;
 #endif
 }
-struct lie_weight_mapping { const lie_weight_file *file;pthread_t owner;void *base;size_t bytes;uint64_t locked_views; };
+struct lie_weight_mapping { const lie_weight_file *file;pthread_t owner;void *base;size_t bytes;uint64_t file_offset,locked_views; };
 size_t lie_weight_mapping_storage(void) { return sizeof(lie_weight_mapping); }
 uint64_t lie_weight_mapping_extent(const lie_weight_file *f) { return f && f->identity.st_size>0?(uint64_t)f->identity.st_size:0; }
+uint64_t lie_weight_mapping_bytes(const lie_weight_mapping *m) {return m && m->base?m->bytes:0;}
 const lie_weight_file *lie_weight_mapping_file(const lie_weight_mapping *m) { return m?m->file:NULL; }
 uint64_t lie_weight_mapping_locked_views(const lie_weight_mapping *m) {return m?m->locked_views:0;}
 lie_status lie_weight_mapping_check(const lie_weight_mapping *m,lie_error *e) {
@@ -210,14 +211,16 @@ lie_status lie_weight_mapping_close(lie_weight_mapping **out,lie_error *e) {
     if(m->base && munmap(m->base,m->bytes))return fail(e,LIE_BACKEND_FAILED,"Cannot retire read-only weight mapping");
     free(m);*out=NULL;return LIE_OK;
 }
-lie_status lie_weight_mapping_open(const lie_weight_file *f,lie_weight_mapping **out,lie_error *e) {
+static lie_status mapping_open(const lie_weight_file *f,uint64_t offset,size_t bytes,int flags,lie_weight_mapping **out,lie_error *e) {
     if(!f || !out || *out)return fail(e,LIE_INVALID,"Invalid weight mapping destination");
     uint64_t extent=lie_weight_mapping_extent(f);
-    if(!extent || extent>SIZE_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Weight mapping exceeds address space");
+    if(!bytes || bytes>PTRDIFF_MAX || offset>INT64_MAX || (off_t)offset<0 || (uint64_t)(off_t)offset!=offset)
+        return fail(e,LIE_RESOURCE_LIMIT,"Weight mapping exceeds address space or file offsets");
+    if(offset>extent || bytes>extent-offset)return fail(e,LIE_INVALID,"Weight mapping exceeds file extent");
     if(!unchanged(f))return fail(e,LIE_BACKEND_FAILED,"Weight file changed before mapping");
     lie_weight_mapping *m=calloc(1,sizeof(*m));if(!m)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate weight mapping metadata");
-    m->owner=pthread_self();m->file=f;m->bytes=(size_t)extent;
-    m->base=mmap(NULL,m->bytes,PROT_READ,MAP_PRIVATE,f->fd,0);
+    m->owner=pthread_self();m->file=f;m->bytes=bytes;m->file_offset=offset;
+    m->base=mmap(NULL,m->bytes,PROT_READ,flags,f->fd,(off_t)offset);
     if(m->base==MAP_FAILED) { int reason=errno;free(m);return fail(e,reason==ENOMEM?LIE_RESOURCE_LIMIT:LIE_BACKEND_FAILED,"Cannot map read-only weight file"); }
     *out=m;
     (void)posix_madvise(m->base,m->bytes,POSIX_MADV_RANDOM);
@@ -227,12 +230,49 @@ lie_status lie_weight_mapping_open(const lie_weight_file *f,lie_weight_mapping *
     }
     return LIE_OK;
 }
+lie_status lie_weight_mapping_open(const lie_weight_file *f,lie_weight_mapping **out,lie_error *e) {
+    if(!f || !out || *out)return fail(e,LIE_INVALID,"Invalid weight mapping destination");
+    uint64_t bytes=lie_weight_mapping_extent(f);
+    if(!bytes || bytes>SIZE_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Weight mapping exceeds address space");
+    return mapping_open(f,0,(size_t)bytes,MAP_PRIVATE,out,e);
+}
+lie_status lie_weight_mapping_open_shared(const lie_weight_file *f,lie_weight_mapping **out,lie_error *e) {
+    if(!f || !out || *out)return fail(e,LIE_INVALID,"Invalid shared weight mapping destination");
+    uint64_t bytes=lie_weight_mapping_extent(f);
+    if(!bytes || bytes>SIZE_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Shared weight mapping exceeds address space");
+    return mapping_open(f,0,(size_t)bytes,MAP_SHARED,out,e);
+}
+lie_status lie_weight_mapping_source_plan(const lie_weight_source *s,lie_weight_mapping_source_sizes *out,lie_error *e) {
+    if(!out)return fail(e,LIE_INVALID,"Missing component mapping plan destination");
+    lie_status r=lie_weight_source_check(s,e);if(r!=LIE_OK)return r;
+    if(!s->bytes || s->bytes>PTRDIFF_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Component mapping requires an addressable positive payload");
+    long page=sysconf(_SC_PAGESIZE);
+    if(page<=0)return fail(e,LIE_BACKEND_FAILED,"Cannot determine component mapping allocation granularity");
+    uint64_t prefix=s->offset%(uint64_t)page,at=s->offset-prefix;
+    if(prefix>(uint64_t)PTRDIFF_MAX-s->bytes || at>INT64_MAX || (off_t)at<0 || (uint64_t)(off_t)at!=at)
+        return fail(e,LIE_RESOURCE_LIMIT,"Component mapping extent overflows");
+    *out=(lie_weight_mapping_source_sizes){at,(size_t)(prefix+s->bytes),(size_t)prefix};return LIE_OK;
+}
+lie_status lie_weight_mapping_open_source(const lie_weight_source *s,lie_weight_mapping **out,lie_error *e) {
+    if(!out || *out)return fail(e,LIE_INVALID,"Invalid component mapping destination");
+    lie_weight_mapping_source_sizes p;lie_status r=lie_weight_mapping_source_plan(s,&p,e);if(r!=LIE_OK)return r;
+    return mapping_open(s->file,p.file_offset,p.mapped_bytes,MAP_SHARED,out,e);
+}
+lie_status lie_weight_mapping_source_view(const lie_weight_mapping *m,const lie_weight_source *s,const void **out,lie_error *e) {
+    if(!m || !s || !out || !m->base || m->file!=s->file || s->offset<m->file_offset)
+        return fail(e,LIE_INVALID,"Invalid component mapping source view");
+    uint64_t at=s->offset-m->file_offset;
+    if(at>m->bytes || s->bytes>m->bytes-at)return fail(e,LIE_INVALID,"Component mapping view exceeds mapped extent");
+    lie_status r=lie_weight_mapping_check(m,e);if(r==LIE_OK)*out=(const unsigned char*)m->base+(size_t)at;return r;
+}
 lie_status lie_weight_mapping_view(const lie_weight_mapping *m,size_t i,uint64_t offset,size_t bytes,const void **out,lie_error *e) {
     if(!m || !out || !m->file || i>=m->file->count)return fail(e,LIE_INVALID,"Invalid mapped tensor selection");
     const tensor *t=&m->file->tensors[i];
     if(offset>t->info.bytes || bytes>t->info.bytes-offset)return fail(e,LIE_INVALID,"Mapped tensor range is out of bounds");
     uint64_t at=m->file->data_offset+t->offset+offset;
-    if(at>m->bytes || bytes>m->bytes-at)return fail(e,LIE_INVALID,"Mapped tensor exceeds file extent");
+    if(at<m->file_offset)return fail(e,LIE_INVALID,"Mapped tensor precedes mapped extent");
+    at-=m->file_offset;
+    if(at>m->bytes || bytes>m->bytes-at)return fail(e,LIE_INVALID,"Mapped tensor exceeds mapped extent");
     lie_status r=lie_weight_mapping_check(m,e);if(r==LIE_OK)*out=(const unsigned char*)m->base+(size_t)at;return r;
 }
 static bool read_all(int fd, uint64_t offset, void *dst, size_t bytes) {
@@ -278,7 +318,7 @@ lie_status lie_weight_mapping_read_span(const lie_weight_mapping *m,const void *
     uintptr_t base=(uintptr_t)m->base;
     if(!page_destination(m,out,bytes,1))
         return fail(e,LIE_INVALID,"Invalid or overlapping buffered page destination");
-    if(!read_all(m->file->fd,(uintptr_t)p-base,out,bytes) || !unchanged(m->file))
+    if(!read_all(m->file->fd,m->file_offset+((uintptr_t)p-base),out,bytes) || !unchanged(m->file))
         return fail(e,LIE_BACKEND_FAILED,"Buffered table page read failed or the file changed");
     return LIE_OK;
 }

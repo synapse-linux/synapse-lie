@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Native GPU cold-loading coordinator
 
-This source-only increment follows `82badd35`. The SDK-built serial
+The coordinator source increment follows `82badd35`; the separate table mapping
+and forward-lock extension follows `93e40168`. The SDK-built serial
 `synapse-lie-bench` source selects the C17 coordinator through
 `LIE_CUDA_NATIVE_WEIGHT_LOADING`; no binary has been rebuilt or tested.
 The owner's explicit instruction postpones configure/build/HOST/sanitizer/SDK
@@ -73,6 +74,42 @@ snapshots sum actual retained address-space mappings, including partial creates;
 they describe virtual extents, not resident RAM. Started table reads retain maps
 through checked retirement even after cancellation or a loading error.
 
+## Original table mapping and partial locks — source only
+
+Deferred startup selects `lie_qwen_ple_host_create_native`, admitted by the
+matching host and pipeline native/deferred plans. Each shard creates three
+distinct read-only shared component mappings in words/scales/biases order,
+then the whole-file shared mapping when that file first appears. Gather keeps
+the original whole-file views; page reads and locks use component views in all-
+words, all-scales, all-biases order. All mappings receive best-effort RANDOM
+advice, borrow pinned file identities and retain failed partial creation/close.
+Mapping construction itself reads no payload and creates no inference worker.
+
+The shared C17 source mapping planner floors the file offset to POSIX page
+granularity and maps the leading prefix plus component bytes. Buffered span
+reads add the mapping's absolute file offset. Each mapping length is counted
+separately as virtual address space, including aliases and retained partial
+handles; it is never presented as physical RAM. Lock eligibility counts only
+the original component payload sum. Legacy eager host maps remain separate.
+
+Lock rollback and unlock follow the original forward array order. Successful
+munlock advances `first` and decrements `held`; failure stops with the exact
+remaining interval retained for retry. This checked failure retention strengthens
+the original's ignored munlock results. Separate component views avoid releasing
+a neighbor's page-rounded lock through a shared virtual span. Physical OS lock
+acceptance is pending, as are all builds/tests for this source. The lock-set
+source ABI appends `first`; all users must rebuild together.
+
+The behavioral references are frozen TensorFold `host_table.py` at the existing
+pin, independently inspected [NumPy v2.4.0 memmap](https://github.com/numpy/numpy/blob/v2.4.0/numpy/_core/memmap.py)
+and [CPython v3.12.3 POSIX mmap](https://github.com/python/cpython/blob/v3.12.3/Modules/mmapmodule.c).
+The latter selects shared read-only views and POSIX page granularity. These are
+algorithm references, not an assertion about the installed baseline NumPy
+version; v2.4.3 memmap fetches failed and no replacement source was imported.
+Existing sampling capsules/pins are unchanged. The new native table composition
+retains TensorFold Apache-2.0 and pre-0.6 MIT notices; generic C17 mapping,
+admission and checked retirement contracts are independently implemented MIT.
+
 ## Admission and metrics limits
 
 The metadata planner builds each original layer's run domains independently.
@@ -97,11 +134,12 @@ preparation I/O, never additional model-forward threads or a reactive speedup.
 
 ## Remaining conversion and acceptance
 
-Exact original startup/serving estimates, separate-array table/parameter ownership,
-partial physical locks, shared RoPE mapping, SDK capture/private pools and
+Exact original startup/serving estimates, GPU parameter/shared RoPE array
+ownership, SDK capture/private pools and
 installed tokenizer/Triton LSE/XGrammar artifacts remain. Retained numerical
 packing/dequantization launch/intermediate equivalence still needs final SDK
-acceptance. Source selection alone establishes no original-model identity,
+acceptance. Separate table-map/lock source is now connected; physical OS
+acceptance remains deferred. Source selection alone establishes no original-model identity,
 quality or performance. The final grouped lifetime/parser/sanitizer and original
 GPU model campaign, then repeated matched cold/warm long-context PP/TG, stay
 deferred. [Conversion checklist](ALGORITHM-PARITY.md#source-conversion-and-integration-checklist).

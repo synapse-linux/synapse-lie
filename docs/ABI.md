@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+## Native table mapping and lock interval source extension — unqualified
+
+`weights.h` adds metadata-only component mapping plans, read-only shared whole-
+file/component constructors, source views and actual mmap-length accounting.
+Mapping owners retain their absolute file offset; buffered reads add it to the
+pointer-relative position. Legacy whole-file creation remains private. PLE host
+adds native plan/create, and pipeline adds the matching deferred plan. Deferred
+startup/client source selects native component maps after GPU constant checks.
+Partial map failure retains its concrete creator-owned handles through checked
+close. No upstream/Python/HTTP type enters these contracts.
+
+`lie_table_page_locks` appends `first` to describe the exact retained interval
+`ranges[first .. first+held)`. All source consumers must rebuild together; old
+binary objects are not interchangeable, and zero initialization is required.
+Rollback/unlock follows forward array order, advancing only after successful
+physical unlock. Failure retains the remaining interval and mapping/file parents.
+Executor/HTTP/persisted State ABI is unchanged. These sources are uncompiled,
+untested and await grouped physical/lifetime/SDK/model acceptance after remaining
+functional conversion; historical fixture results do not qualify this extension.
+
 ## Weight preparation source extension — unqualified
 
 Additive `cuda_i64.h` and `cuda_weight_window.h` expose model-independent GPU

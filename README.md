@@ -9,8 +9,11 @@ global RoPE and MTP now share one C17 coordinator. Unused keys, touched shards
 and original cache-release points retire through their owned resources.
 There is no CPU weight-packing fallback in this selected native path.
 The source is uncompiled and untested: the owner postponed builds/tests until
-functional integration is complete. Original capacity formulas, separate-array
-mapping/partial locks, SDK capture and installed artifacts remain work; no
+functional integration is complete. Native table startup now creates separate
+read-only shared words/scales/biases mappings, followed by each first-use whole
+file for gather. Forward lock rollback retains its exact remaining interval on
+unlock failure. Original capacity formulas, GPU parameter/frequency array
+ownership, SDK capture and installed artifacts remain work; no
 whole-engine numerical or performance acceptance is claimed.
 [Native loading contract](docs/CUDA-NATIVE-WEIGHT-LOADING.md),
 [source scope](docs/CUDA-WEIGHT-READ-AHEAD.md).

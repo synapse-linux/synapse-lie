@@ -12,8 +12,10 @@ serial benchmark. It owns Reader/ReadAhead, GPU calibration/preparation,
 two-layer event policy, original shard/cache retirement and deferred checked
 PLE startup, independently of HTTP. No build or test was run for this change;
 the owner's deferral applies until remaining functional conversion is complete.
-Exact capacity formulas, separate-array mapping/partial locks and installed SDK
-artifact/capture acceptance remain. [Contract](CUDA-NATIVE-WEIGHT-LOADING.md).
+Native table component mapping and forward lock rollback are connected in source
+with retained partial owners. Exact capacity formulas, GPU parameter/shared-
+frequency ownership, physical OS locks and installed SDK artifact/capture
+acceptance remain. [Contract](CUDA-NATIVE-WEIGHT-LOADING.md).
 
 ## Original C1 Qwen execution increment — 2026-10-05
 

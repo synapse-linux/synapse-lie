@@ -204,9 +204,11 @@ mapping/startup are integrated. It retains failed internal takes before joining
 workers and unpinning Reader. The shared notice survives failed loader closure.
 [Full contract](CUDA-NATIVE-WEIGHT-LOADING.md).
 
+Original separate component and whole-file table mappings and forward lock
+rollback are now selected by deferred native startup, without builds/tests.
 Required remaining changes are exact original startup/serving capacity formulas,
-separate-array mapping and partial-lock ownership, shared frequency/parameter
-mapping and SDK capture/private-pool behavior. Current client admission uses
+shared GPU frequency/parameter array ownership and SDK capture/private-pool
+behavior. Physical table-lock acceptance remains deferred. Current client admission uses
 common storage plus maximum of cold/serving scopes, with a deliberately
 conservative all-read-runs cold bound; it is not original capacity/fit parity.
 

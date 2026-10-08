@@ -109,21 +109,22 @@ lie_status lie_table_pages_prefetch(const lie_table_page_range *ranges,uint32_t 
 lie_status lie_table_pages_unlock(lie_table_page_locks *locks,lie_error *e) {
     if(!valid_span(locks,sizeof(*locks),_Alignof(lie_table_page_locks)))
         return fail(e,LIE_INVALID,"Missing or unaligned table page lock set");
-    if(locks->count>65536 || locks->held>locks->count ||
+    if(locks->count>65536 || locks->first>locks->count || locks->held>locks->count-locks->first ||
        (locks->count && !valid_span(locks->ranges,(size_t)locks->count*sizeof(*locks->ranges),_Alignof(lie_table_page_range))))
-        return fail(e,LIE_INVALID,"Invalid retained page lock prefix");
+        return fail(e,LIE_INVALID,"Invalid retained page lock interval");
+    locks->complete=0;
     while(locks->held) {
-        const lie_table_page_range *range=locks->ranges+locks->held-1;
+        const lie_table_page_range *range=locks->ranges+locks->first;
         lie_status r=lie_weight_mapping_unlock_span(range->mapping,range->data,range->bytes,e);
         if(r!=LIE_OK)return r;
-        --locks->held;
+        ++locks->first;--locks->held;
     }
     *locks=(lie_table_page_locks){0};return LIE_OK;
 }
 lie_status lie_table_pages_lock(const lie_table_page_range *ranges,uint32_t count,lie_table_page_locks *locks,uint32_t *locked,lie_error *e) {
     if(!valid_span(locks,sizeof(*locks),_Alignof(lie_table_page_locks)) ||
        !valid_span(locked,sizeof(*locked),_Alignof(uint32_t)) || locks->ranges ||
-       locks->count || locks->held || locks->complete || overlap(locks,sizeof(*locks),locked,sizeof(*locked)))
+       locks->count || locks->held || locks->complete || locks->first || overlap(locks,sizeof(*locks),locked,sizeof(*locked)))
         return fail(e,LIE_INVALID,"Invalid new table page lock set");
     lie_table_page_sizes s;lie_status r=lie_table_pages_plan(ranges,count,1,&s,e);if(r!=LIE_OK)return r;
     if(overlap(ranges,(size_t)count*sizeof(*ranges),locks,sizeof(*locks)) ||

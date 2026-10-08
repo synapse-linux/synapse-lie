@@ -60,6 +60,18 @@ typedef struct lie_weight_mapping lie_weight_mapping;
 size_t lie_weight_mapping_storage(void);
 uint64_t lie_weight_mapping_extent(const lie_weight_file *);
 lie_status lie_weight_mapping_open(const lie_weight_file *,lie_weight_mapping **,lie_error *);
+/* Original NumPy read-only memmap profile. Whole-file gather mappings and
+ * each component mapping are distinct MAP_SHARED/PROT_READ views. Source
+ * plans floor the file offset to the POSIX allocation granularity and include
+ * only the leading page prefix plus the positive component payload. No read,
+ * page fault or mapping occurs during planning. Legacy open remains private. */
+typedef struct {uint64_t file_offset;size_t mapped_bytes,view_offset;} lie_weight_mapping_source_sizes;
+lie_status lie_weight_mapping_source_plan(const lie_weight_source *,lie_weight_mapping_source_sizes *,lie_error *);
+lie_status lie_weight_mapping_open_shared(const lie_weight_file *,lie_weight_mapping **,lie_error *);
+lie_status lie_weight_mapping_open_source(const lie_weight_source *,lie_weight_mapping **,lie_error *);
+lie_status lie_weight_mapping_source_view(const lie_weight_mapping *,const lie_weight_source *,const void **,lie_error *);
+/* Actual mmap length, including its page prefix; not physical residency. */
+uint64_t lie_weight_mapping_bytes(const lie_weight_mapping *);
 const lie_weight_file *lie_weight_mapping_file(const lie_weight_mapping *);
 lie_status lie_weight_mapping_view(const lie_weight_mapping *,size_t tensor,uint64_t offset,size_t bytes,const void **,lie_error *);
 lie_status lie_weight_mapping_check(const lie_weight_mapping *,lie_error *);

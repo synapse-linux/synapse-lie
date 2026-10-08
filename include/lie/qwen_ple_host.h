@@ -18,7 +18,13 @@ typedef struct {
  * Plans are metadata-only; virtual bytes are not resident/page-cache bytes. */
 lie_status lie_qwen_ple_host_plan(const lie_qwen_ple_weights *,uint32_t count,uint32_t workers,lie_qwen_ple_host_sizes *,lie_error *);
 lie_status lie_qwen_ple_host_create(const lie_qwen_ple_weights *,uint32_t workers,uint64_t heap_budget,lie_qwen_ple_host **,lie_error *);
-/* Actual retained whole-file address-space extents, including partial create.
+/* Native original HostTable: per shard, map words/scales/biases separately,
+ * then the first-use whole file. All views use the read-only shared profile.
+ * Gather retains the whole-file views; startup reads/locks use component views.
+ * Plans include every mapping owner and page-prefix virtual extent. */
+lie_status lie_qwen_ple_host_plan_native(const lie_qwen_ple_weights *,uint32_t count,uint32_t workers,lie_qwen_ple_host_sizes *,lie_error *);
+lie_status lie_qwen_ple_host_create_native(const lie_qwen_ple_weights *,uint32_t workers,uint64_t heap_budget,lie_qwen_ple_host **,lie_error *);
+/* Actual retained component and whole-file mmap lengths, including partial create.
  * NULL owner reports zero. Creator-only; no page read/residency estimate. */
 lie_status lie_qwen_ple_host_mapping_snapshot(const lie_qwen_ple_host *,uint64_t *,lie_error *);
 /* Metadata-only whole-table startup envelope, before any map or GPU owner.
@@ -26,7 +32,8 @@ lie_status lie_qwen_ple_host_mapping_snapshot(const lie_qwen_ple_host *,uint64_t
  * planning allocation. Original reader bound is eight per table. */
 lie_status lie_qwen_ple_host_page_plan(const lie_qwen_ple_weights *,lie_table_page_sizes *,uint32_t *ranges,lie_error *);
 /* Original startup array order: all shard words, then scales, then biases.
- * Returns borrowed ranges into the existing mappings without payload access.
+ * Returns borrowed component mappings on native owners, or whole-file views
+ * on legacy owners, without payload access.
  * Host/mappings remain alive through page reads and checked lock retirement.
  * count==NULL or insufficient range capacity refuses before output writes. */
 lie_status lie_qwen_ple_host_page_ranges(const lie_qwen_ple_host *,lie_table_page_range *,uint32_t capacity,uint32_t *count,lie_error *);

@@ -1,0 +1,109 @@
+{
+  "branch": "feature/dgx-spark",
+  "compiled": false,
+  "configuration_build_ctest_sanitizer_remote_gpu_runs": [],
+  "current_goal_turn": "progress: native table mapping and lock source selected with matching admission",
+  "installed_numpy_version_accepted": false,
+  "mapping_algorithm_references": [
+    "https://github.com/numpy/numpy/blob/v2.4.0/numpy/_core/memmap.py",
+    "https://github.com/python/cpython/blob/v3.12.3/Modules/mmapmodule.c"
+  ],
+  "matched_performance_acceptance": false,
+  "metadata_commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "config",
+        "--get",
+        "core.hooksPath"
+      ],
+      "exit_code": 1
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "--git-common-dir"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "ls-files",
+        "-m",
+        "-o",
+        "--exclude-standard",
+        "-z"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "native_table_mapping_selection_in_source": true,
+  "original_model_numerical_parity": false,
+  "original_pytorch_pin": "9186a08b2c12b534aa935ca92e3f94834939c06a",
+  "original_recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "own_remote_handles": {
+    ".155": "NONE",
+    ".157": "NONE",
+    ".158": "NONE",
+    ".161": "NONE",
+    "Terminal Bench": "NONE"
+  },
+  "parent": "93e4016871de43cde7e40716eac292594b4dedeb",
+  "physical_table_lock_acceptance": false,
+  "previous_goal_turn": "progress: native loader/client checkpoint 93e40168 observed clean",
+  "recorded_at_utc": "2026-10-08T01:12:56.123177+00:00",
+  "remaining": [
+    "exact original capacity formulas versus conservative all-read-runs cold bound",
+    "GPU parameter/shared-frequency array ownership",
+    "installed SDK capture/private pools and numerical launch/intermediate acceptance",
+    "installed CPU pow/tokenizer/Triton LSE/XGrammar integration acceptance",
+    "deferred grouped physical locks/HOST/sanitizer/SDK/model and matched long-context performance"
+  ],
+  "schema": 1,
+  "scope": "source-only original separate HostTable mappings and forward lock rollback",
+  "source_bytes": 1151394,
+  "source_files": 19,
+  "source_implemented": [
+    "shared C17 metadata-only source mapping geometry and read-only shared mmap owners",
+    "three separate component mappings per shard then first-use whole-file gather mapping",
+    "native deferred pipeline/client source selection and complete mapping metadata admission",
+    "startup page reads/locks use component views in original component-major order",
+    "buffered span reads include the mapping absolute pinned-file offset",
+    "forward lock rollback/unlock retains the exact remaining interval on failure",
+    "all component and file mapping parents retained through failed create/unlock/unmap",
+    "actual partial mapping-length snapshots separate virtual aliases from physical residency",
+    "appended lock first field documented as requiring all source consumers to rebuild",
+    "source checklist and ABI/State/metrics/provenance updated without test qualification"
+  ],
+  "source_manifest_sha256": "3ad704efdb44046a653777bbf8b85a42f870a653651c8786616ba3256f0c5796",
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "whole_algorithmic_parity": false
+}

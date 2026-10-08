@@ -1,7 +1,11 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: MIT AND Apache-2.0 */
 /* PLE tensor naming/geometry follows TensorFold weights.py at
  * 191188075bca56a7c71074a79375eb4c1cb22e1c. Bounded C17 ownership/I/O are LIE.
  * Copyright (c) 2026 TensorFold contributors; retained MIT notice. */
+/* Native HostTable mapping order follows host_table.py at
+ * 17c73e189f5e6a5304cda7ea37f086f9c49b4788. Apache-2.0 and pre-0.6 MIT
+ * notices are retained in third_party/tensorfold-v061-path. C17 mapping,
+ * admission and checked lifetime contracts are LIE-owned. */
 #include "lie/qwen_ple_weights.h"
 #include "lie/qwen_weight_sources.h"
 #include "lie/qwen_ple_host.h"
@@ -180,8 +184,8 @@ lie_status lie_qwen_ple_weights_gather(const lie_qwen_ple_weights *w,const uint6
  * live in the shared C core; this adapter owns only PLE global-row binding. */
 struct lie_qwen_ple_host {
     pthread_t owner;const lie_qwen_ple_weights *weights;
-    uint32_t workers,groups;size_t metadata_bytes;uint64_t mapped_virtual_bytes;
-    lie_row_source *sources;lie_weight_mapping **maps;
+    uint32_t workers,groups,components_count;size_t metadata_bytes;uint64_t mapped_virtual_bytes;
+    lie_row_source *sources;lie_weight_mapping **maps;lie_table_page_range *components;
 };
 static lie_status host_groups(const lie_qwen_ple_weights *w,const lie_weight_file **files,uint32_t *groups,uint64_t *virtual_bytes,lie_error *e) {
     if(!w || !groups || !virtual_bytes)return fail(e,LIE_INVALID,"Missing mapped PLE binding");
@@ -198,7 +202,7 @@ static lie_status host_groups(const lie_qwen_ple_weights *w,const lie_weight_fil
     }
     return LIE_OK;
 }
-static lie_status host_plan_known(const lie_qwen_ple_weights *w,uint32_t groups,uint64_t virtual_bytes,uint32_t count,uint32_t workers,lie_qwen_ple_host_sizes *out,lie_error *e) {
+static lie_status host_plan_known(const lie_qwen_ple_weights *w,uint32_t groups,uint32_t components,uint64_t virtual_bytes,uint32_t count,uint32_t workers,lie_qwen_ple_host_sizes *out,lie_error *e) {
     if(!w || !out)return fail(e,LIE_INVALID,"Invalid mapped PLE plan");
     size_t rb[]={w->head_dim/2,w->head_dim/16,w->head_dim/16};lie_row_gather_sizes s;
     lie_status r=lie_row_gather_plan(w->shards,groups,rb,count,workers,&s,e);if(r!=LIE_OK)return r;
@@ -207,16 +211,32 @@ static lie_status host_plan_known(const lie_qwen_ple_weights *w,uint32_t groups,
     if(s.scratch_bytes>SIZE_MAX-refs)return fail(e,LIE_RESOURCE_LIMIT,"Mapped PLE scratch overflows");
     p.scratch_bytes=refs+s.scratch_bytes;
     p.own_host_bytes=sizeof(lie_qwen_ple_host)+(size_t)w->shards*sizeof(lie_row_source)+(size_t)groups*(sizeof(lie_weight_mapping*)+lie_weight_mapping_storage());
+    size_t component_owner=sizeof(lie_table_page_range)+lie_weight_mapping_storage();
+    if(components>(SIZE_MAX-p.own_host_bytes)/component_owner)return fail(e,LIE_RESOURCE_LIMIT,"Mapped PLE component metadata overflows");
+    p.own_host_bytes+=(size_t)components*component_owner;
     p.groups=groups;p.jobs_capacity=s.jobs_capacity;p.mapped_virtual_bytes=virtual_bytes;*out=p;return LIE_OK;
 }
 lie_status lie_qwen_ple_host_plan(const lie_qwen_ple_weights *w,uint32_t count,uint32_t workers,lie_qwen_ple_host_sizes *out,lie_error *e) {
     const lie_weight_file *files[4096];uint32_t groups;uint64_t virtual_bytes;
     lie_status r=host_groups(w,files,&groups,&virtual_bytes,e);if(r!=LIE_OK)return r;
-    return host_plan_known(w,groups,virtual_bytes,count,workers,out,e);
+    return host_plan_known(w,groups,0,virtual_bytes,count,workers,out,e);
+}
+lie_status lie_qwen_ple_host_plan_native(const lie_qwen_ple_weights *w,uint32_t count,uint32_t workers,lie_qwen_ple_host_sizes *out,lie_error *e) {
+    const lie_weight_file *files[4096];uint32_t groups;uint64_t virtual_bytes;
+    lie_status r=host_groups(w,files,&groups,&virtual_bytes,e);if(r!=LIE_OK)return r;
+    for(uint32_t i=0;i<w->shards;++i) {
+        lie_weight_source sources[3];r=lie_affine4_sources(w->table[i],sources,e);if(r!=LIE_OK)return r;
+        for(uint32_t k=0;k<3;++k) {
+            lie_weight_mapping_source_sizes p;r=lie_weight_mapping_source_plan(sources+k,&p,e);if(r!=LIE_OK)return r;
+            if(p.mapped_bytes>UINT64_MAX-virtual_bytes)return fail(e,LIE_RESOURCE_LIMIT,"Mapped PLE component virtual extent overflows");
+            virtual_bytes+=p.mapped_bytes;
+        }
+    }
+    return host_plan_known(w,groups,w->shards*3,virtual_bytes,count,workers,out,e);
 }
 lie_status lie_qwen_ple_host_gather_layout(const lie_qwen_ple_host *h,uint32_t count,lie_qwen_ple_host_sizes *out,lie_error *e) {
     if(!h)return fail(e,LIE_INVALID,"Missing mapped PLE layout binding");
-    return host_plan_known(h->weights,h->groups,h->mapped_virtual_bytes,count,h->workers,out,e);
+    return host_plan_known(h->weights,h->groups,h->components_count,h->mapped_virtual_bytes,count,h->workers,out,e);
 }
 lie_status lie_qwen_ple_host_page_plan(const lie_qwen_ple_weights *w,lie_table_page_sizes *out,uint32_t *ranges,lie_error *e) {
     if(!w || !out || !ranges || !w->shards)return fail(e,LIE_INVALID,"Missing PLE table page shape");
@@ -243,12 +263,20 @@ lie_status lie_qwen_ple_host_page_ranges(const lie_qwen_ple_host *h,lie_table_pa
         if(overlaps(out,bytes,h->sources[i].planes[k],h->sources[i].plane_bytes[k]) ||
            overlaps(count,sizeof(*count),h->sources[i].planes[k],h->sources[i].plane_bytes[k]))
             return fail(e,LIE_INVALID,"Original table page range output overlaps mapped data");
+    for(uint32_t i=0;i<h->components_count;++i) {
+        const lie_table_page_range *s=h->components+i;
+        if(!s->data || !s->bytes)return fail(e,LIE_INVALID,"Original component mapping creation is incomplete");
+        if(overlaps(out,bytes,s->data,s->bytes) || overlaps(count,sizeof(*count),s->data,s->bytes))
+            return fail(e,LIE_INVALID,"Original table page range output overlaps component mapping");
+        lie_status r=lie_weight_mapping_span_check(s->mapping,s->data,s->bytes,e);if(r!=LIE_OK)return r;
+    }
     for(uint32_t g=0;g<h->groups;++g) {
         lie_status r=lie_weight_mapping_check(h->maps[g],e);if(r!=LIE_OK)return r;
     }
     for(uint32_t k=0;k<3;++k)for(uint32_t i=0;i<h->weights->shards;++i) {
         const lie_row_source *s=h->sources+i;
-        out[k*h->weights->shards+i]=(lie_table_page_range){h->maps[s->group],s->planes[k],s->plane_bytes[k]};
+        out[k*h->weights->shards+i]=h->components_count?h->components[3*i+k]:
+            (lie_table_page_range){h->maps[s->group],s->planes[k],s->plane_bytes[k]};
     }
     *count=n;return LIE_OK;
 }
@@ -256,8 +284,9 @@ lie_status lie_qwen_ple_host_mapping_snapshot(const lie_qwen_ple_host *h,uint64_
     if(!out)return fail(e,LIE_INVALID,"Missing mapped PLE byte output");
     if(h && !pthread_equal(h->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Mapped PLE belongs to another creator");
     uint64_t bytes=0;
-    if(h)for(uint32_t g=0;g<h->groups;++g)if(h->maps[g]) {
-        uint64_t extent=lie_weight_mapping_extent(lie_weight_mapping_file(h->maps[g]));
+    if(h)for(uint32_t i=0;i<h->groups+h->components_count;++i) {
+        const lie_weight_mapping *m=i<h->groups?h->maps[i]:h->components[i-h->groups].mapping;
+        uint64_t extent=lie_weight_mapping_bytes(m);
         if(extent>UINT64_MAX-bytes)return fail(e,LIE_RESOURCE_LIMIT,"Mapped PLE byte accounting overflows");
         bytes+=extent;
     }
@@ -269,26 +298,45 @@ lie_status lie_qwen_ple_host_close(lie_qwen_ple_host **out,lie_error *e) {
     if(!pthread_equal(h->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Mapped PLE belongs to another creator");
     for(uint32_t g=0;g<h->groups;++g)if(lie_weight_mapping_locked_views(h->maps[g]))
         return fail(e,LIE_INVALID,"Mapped PLE still has startup page locks");
+    for(uint32_t i=0;i<h->components_count;++i)if(lie_weight_mapping_locked_views(h->components[i].mapping))
+        return fail(e,LIE_INVALID,"Mapped PLE still has component page locks");
+    for(uint32_t i=0;i<h->components_count;++i) {lie_status r=lie_weight_mapping_close(&h->components[i].mapping,e);if(r!=LIE_OK)return r;}
     for(uint32_t g=0;g<h->groups;++g) { lie_status r=lie_weight_mapping_close(&h->maps[g],e);if(r!=LIE_OK)return r; }
     free(h);*out=NULL;return LIE_OK;
 }
-lie_status lie_qwen_ple_host_create(const lie_qwen_ple_weights *w,uint32_t workers,uint64_t budget,lie_qwen_ple_host **out,lie_error *e) {
+static lie_status host_create(const lie_qwen_ple_weights *w,uint32_t workers,uint64_t budget,uint32_t native,lie_qwen_ple_host **out,lie_error *e) {
     if(!out || *out)return fail(e,LIE_INVALID,"Invalid mapped PLE destination");
-    lie_qwen_ple_host_sizes p;lie_status r=lie_qwen_ple_host_plan(w,1,workers,&p,e);if(r!=LIE_OK)return r;
+    lie_qwen_ple_host_sizes p;lie_status r=native?lie_qwen_ple_host_plan_native(w,1,workers,&p,e):lie_qwen_ple_host_plan(w,1,workers,&p,e);if(r!=LIE_OK)return r;
     if(p.own_host_bytes>budget)return fail(e,LIE_RESOURCE_LIMIT,"Mapped PLE exceeds metadata budget");
-    size_t own=p.own_host_bytes-(size_t)p.groups*lie_weight_mapping_storage();
+    uint32_t components=native?w->shards*3:0;
+    size_t own=p.own_host_bytes-(size_t)(p.groups+components)*lie_weight_mapping_storage();
     lie_qwen_ple_host *h=calloc(1,own);if(!h)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate mapped PLE metadata");
-    h->owner=pthread_self();h->weights=w;h->workers=workers;h->groups=p.groups;h->metadata_bytes=own;h->mapped_virtual_bytes=p.mapped_virtual_bytes;
-    h->sources=(void*)(h+1);h->maps=(void*)(h->sources+w->shards);*out=h;
+    h->owner=pthread_self();h->weights=w;h->workers=workers;h->groups=p.groups;h->components_count=components;h->metadata_bytes=own;h->mapped_virtual_bytes=p.mapped_virtual_bytes;
+    h->sources=(void*)(h+1);h->maps=(void*)(h->sources+w->shards);h->components=(void*)(h->maps+p.groups);*out=h;
     const lie_weight_file *files[4096];uint32_t groups;uint64_t virtual_bytes;
     r=host_groups(w,files,&groups,&virtual_bytes,e);if(r!=LIE_OK)return r;
-    for(uint32_t g=0;g<groups;++g) { r=lie_weight_mapping_open(files[g],&h->maps[g],e);if(r!=LIE_OK)return r; }
+    if(!native)for(uint32_t g=0;g<groups;++g) {r=lie_weight_mapping_open(files[g],&h->maps[g],e);if(r!=LIE_OK)return r;}
     for(uint32_t i=0;i<w->shards;++i) {
         const lie_weight_file *f=lie_affine4_shared_file(w->table[i]);uint32_t g=0;while(g<groups && files[g]!=f)++g;
         if(g==groups)return fail(e,LIE_INVALID,"Mapped PLE file group disappeared");
+        if(native) {
+            lie_weight_source sources[3];r=lie_affine4_sources(w->table[i],sources,e);if(r!=LIE_OK)return r;
+            for(uint32_t k=0;k<3;++k) {
+                lie_table_page_range *c=h->components+3*i+k;c->bytes=(size_t)sources[k].bytes;
+                r=lie_weight_mapping_open_source(sources+k,&c->mapping,e);if(r!=LIE_OK)return r;
+                r=lie_weight_mapping_source_view(c->mapping,sources+k,&c->data,e);if(r!=LIE_OK)return r;
+            }
+            if(!h->maps[g]) {r=lie_weight_mapping_open_shared(files[g],&h->maps[g],e);if(r!=LIE_OK)return r;}
+        }
         r=lie_affine4_mapped_rows(w->table[i],h->maps[g],g,&h->sources[i],e);if(r!=LIE_OK)return r;
     }
     return LIE_OK;
+}
+lie_status lie_qwen_ple_host_create(const lie_qwen_ple_weights *w,uint32_t workers,uint64_t budget,lie_qwen_ple_host **out,lie_error *e) {
+    return host_create(w,workers,budget,0,out,e);
+}
+lie_status lie_qwen_ple_host_create_native(const lie_qwen_ple_weights *w,uint32_t workers,uint64_t budget,lie_qwen_ple_host **out,lie_error *e) {
+    return host_create(w,workers,budget,1,out,e);
 }
 lie_status lie_qwen_ple_host_gather(const lie_qwen_ple_host *h,const uint64_t *ids,uint32_t count,void *out,size_t bytes,void *scratch,size_t scratch_bytes,
                                   lie_affine4_gather_stats *stats,const lie_io_batch *io,lie_error *e) {
@@ -307,6 +355,8 @@ lie_status lie_qwen_ple_host_gather(const lie_qwen_ple_host *h,const uint64_t *i
         if(overlaps(ptrs[i],sizes[i],h,h->metadata_bytes) || overlaps(ptrs[i],sizes[i],w,sizeof(*w)))return fail(e,LIE_INVALID,"Mapped PLE span overlaps metadata");
         for(uint32_t j=0;j<i;++j)if(overlaps(ptrs[i],sizes[i],ptrs[j],sizes[j]))return fail(e,LIE_INVALID,"Mapped PLE gather spans overlap");
         if(i)for(uint32_t s=0;s<w->shards;++s)for(uint32_t k=0;k<3;++k)if(overlaps(ptrs[i],sizes[i],h->sources[s].planes[k],h->sources[s].plane_bytes[k]))return fail(e,LIE_INVALID,"Mapped PLE output overlaps file rows");
+        if(i)for(uint32_t s=0;s<h->components_count;++s)if(overlaps(ptrs[i],sizes[i],h->components[s].data,h->components[s].bytes))
+            return fail(e,LIE_INVALID,"Mapped PLE output overlaps component pages");
     }
     for(uint32_t i=0;i<count;++i)if(ids[i]>=w->layout.table_rows)return fail(e,LIE_INVALID,"Mapped PLE row is out of range");
     for(uint32_t g=0;g<h->groups;++g) { r=lie_weight_mapping_check(h->maps[g],e);if(r!=LIE_OK)return r; }

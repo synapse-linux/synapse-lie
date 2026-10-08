@@ -1,6 +1,35 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original separate table mappings and lock rollback source — 2026-10-08
+
+Following `93e40168`, the native deferred PLE path selects three distinct
+read-only shared mappings per shard, words then scales then biases, followed
+by that shard's first-use whole-file gather mapping. Components use the POSIX
+allocation-granularity floor and the exact leading-prefix-plus-payload length.
+Whole-file gather, repeated-row order and the default sixteen lazy gather
+workers are unchanged. Startup page reads/locks now borrow the component views.
+Buffered reads translate each view pointer back to its absolute pinned-file
+offset; no model payload is read during plans or map construction.
+
+Shared C17 mapping plans/owners, retained partial construction, checked unmap
+and physical lock helpers remain independent of model and HTTP. Rollback and
+unlock now follow the original forward array order. Successful unlock advances
+the retained interval; failure preserves its exact remaining suffix and all
+mapping/file parents for retry. The public zero-initialized lock set appends
+`first`; all consumers must rebuild together. Mapping snapshots count actual
+retained mmap lengths, including component page prefixes and partial failures,
+not physical RAM or page-cache residency. Deferred pipeline and SDK serial
+client admission include every new mapping owner.
+
+This source block is uncompiled and untested. No configuration, build, HOST,
+sanitizer, CUDA/model test or remote operation was started; tests remain deferred
+by the owner's repeated instruction. Exact original capacity formulas, GPU
+parameter/shared-frequency ownership, SDK capture/private pools and installed
+artifacts remain functional work before the grouped acceptance campaign.
+[Current native contract](CUDA-NATIVE-WEIGHT-LOADING.md),
+[source conversion checklist](ALGORITHM-PARITY.md#source-conversion-and-integration-checklist).
+
 ## Complete native cold loader/client wiring — 2026-10-08
 
 Following `82badd35`, one C17 coordinator now connects GPU norm calibration,

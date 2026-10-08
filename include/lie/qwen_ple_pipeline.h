@@ -54,7 +54,7 @@ lie_status lie_qwen_ple_pipeline_startup_ready(lie_qwen_ple_pipeline *,lie_error
 /* Called by the shared engine AFTER complete State and BEFORE Graphs.warm.
  * Original eligibility is budget-total_estimate >= every unique table's
  * component bytes. Lock refusal is best effort; failed unlock retains its
- * concrete prefix/mappings through checked pipeline close. */
+ * exact still-held interval/mappings through checked pipeline close. */
 lie_status lie_qwen_ple_pipeline_startup_lock(lie_qwen_ple_pipeline *,uint64_t budget,uint64_t total_estimate,lie_error *);
 lie_status lie_qwen_ple_pipeline_startup_snapshot(lie_qwen_ple_pipeline *,lie_qwen_ple_startup_state *,lie_error *);
 /* Model-wide sparse table futures, never per HTTP request. Metadata-only plan;
@@ -65,13 +65,17 @@ lie_status lie_qwen_ple_pipeline_startup_snapshot(lie_qwen_ple_pipeline *,lie_qw
  * counts future plus maximum lazy gather workers, excluding the direct queue.
  * Excludes borrowed model/index, direct queue, shared wake and OS overhead. */
 lie_status lie_qwen_ple_pipeline_plan(const lie_qwen_model_weights *,const lie_qwen_ple_pipeline_options *,lie_qwen_ple_pipeline_sizes *,lie_error *);
+/* Matching admission for create_deferred: includes three distinct component
+ * mapping owners per shard, in addition to the whole-file gather owners. */
+lie_status lie_qwen_ple_pipeline_plan_deferred(const lie_qwen_model_weights *,const lie_qwen_ple_pipeline_options *,lie_qwen_ple_pipeline_sizes *,lie_error *);
 /* Every queue in the inference group, including direct, must notify wake.
  * Model/index/direct/wake outlive checked pipeline close. Partial failure may
  * retain a handle with live producers; close preserves it until they retire. */
 lie_status lie_qwen_ple_pipeline_create(const lie_qwen_model_weights *,lie_io *direct,lie_wake *,const lie_qwen_ple_pipeline_options *,lie_qwen_ple_pipeline **,lie_error *);
 /* Native cold loader: admits buffers/queues and mapping metadata but creates
  * no table mmap here. startup_enable admits page-reader metadata; startup_start
- * first requires that table's actual GPU constant check, then maps it and starts
+ * first requires that table's actual GPU constant check, then creates its
+ * original separate component/whole-file mappings in shard order and starts
  * its page reads at the original PLE loading point. Started reads and partial
  * mapping failures retain their owners for checked close. Serving requires the
  * sealed, successful startup retirement. Legacy create keeps eager mappings. */

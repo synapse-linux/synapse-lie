@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+## Native table mapping/lock state — source only
+
+Native HostTable retains three component mappings per shard and each first-use
+whole-file gather mapping. Each successful acquisition is retained before the
+next step; partial construction and failed unmap keep their concrete handles.
+Startup reads/locks borrow component views while inference gather uses whole
+files. Checked close refuses every retained lock before unmapping any view.
+
+Forward unlock advances `lie_table_page_locks.first` and decrements `held` only
+after successful munlock; failure retains exactly `[first,first+held)` for retry.
+Separate virtual component views preserve page-rounded lock ownership across
+adjacent file components. Mapping lengths include leading page prefixes and
+do not represent physical residency. No persisted KV/prefix format changes.
+The new source is uncompiled/untested; physical/lifetime qualification remains
+deferred until remaining functional conversion is complete.
+
 ## Weight ReadAhead preparation state — source only
 
 GPU norm scalar copies and global RoPE uploads use embedded HOST destination/
