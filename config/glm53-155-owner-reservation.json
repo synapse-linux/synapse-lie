@@ -1,0 +1,15 @@
+{
+  "schema": "synapse-lie.glm53-owner-host-reservation.v1",
+  "recorded_at": "2026-10-08T13:33:22.840562+00:00",
+  "host": "192.168.5.155",
+  "owner_instruction": "la .155 \u00e8 riservata a te, non serve che chiedi conferma",
+  "instruction_source": "actual user message in active GLM thread",
+  "exclusive_host_reserved_to": "GLM feature/glm53-flash-antirez",
+  "peer_confirmation_required": false,
+  "peer_messages_notification_only": true,
+  "existing_functional_authorization": true,
+  "preserve_fresh_global_boot_filesystem_original_lease_source_binary_resource_checks": true,
+  "other_host_authorization": false,
+  "GPU_job_started": false,
+  "no_foreign_process_termination_or_tuning": true
+}

@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM owner-reserved .155 and full-geometry r2 closed — 2026-10-08 UTC.
+The owner states «la .155 è riservata a te, non serve che chiedi conferma».
+This supersedes peer-confirmation requests for GLM functional work on .155;
+messages to peers are notifications. Fresh global/boot/filesystem/source/
+binary/resource checks and the unchanged original EX|NB lease still apply.
+Other-host scopes keep their own admission requirements.
+[Recorded owner instruction](../config/glm53-155-owner-reservation.json).
+
+Unadmitted r1/9266fc98 never starts. Frozen r2/44efbd92 runs the same 16 new-only
+synthetic full-2048 stages: all actual exits 0, elapsed 13.688869s, CPU peak
+73.125°C. Final original release 13:35:16.361120/SHA c699f8b7 precedes independent
+enclosing closure 13:36:03.405051/SHA d1e72c51: 32 identities and 17 groups absent,
+global KFD empty, original 52/110474256 free, all collection/source hashes intact.
+All four final notifications succeed. Active GPU handles/leases/windows/waiters
+are NONE; the owner's exclusive .155 assignment remains. No original weights,
+benchmark, remote or other-host action occurs. Root .161 near1M57e76ff8 and Q2
+.157 DS4-walk462194c8 specific NON-USE declarations remain in effect.
+[Actual scope and outputs](GLM53-FULL-SHAPES.md).
+
 GLM .155 eight-mode r1 released —2026-10-08 UTC.
 Frozen envelope0a5f1c58 receives all four exact NON-USE declarations before fresh
 local/global/source/binary/resource checks and original lease52/110474256 EX|NB.

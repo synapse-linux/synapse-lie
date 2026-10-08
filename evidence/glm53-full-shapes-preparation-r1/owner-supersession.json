@@ -1,0 +1,12 @@
+{
+  "at": "2026-10-08T13:33:22.843704+00:00",
+  "superseded_envelope_path": "config/glm53-full-shapes-functional-155-r1-envelope.json",
+  "superseded_envelope_sha256": "9266fc986f7251f79aa3a377a0e8294532be6c9f6c7912233ee79fe7da30ecee",
+  "old_envelope_never_admitted": true,
+  "old_envelope_GPU_run": false,
+  "old_controller_started": false,
+  "reason": "la .155 \u00e8 riservata a te, non serve che chiedi conferma",
+  "replacement_envelope_path": "config/glm53-full-shapes-functional-155-r2-envelope.json",
+  "replacement_envelope_sha256": "44efbd9276aafa1d4e81051da6710ec49f4d8c44e917875c6a54ead7d6eb0e02",
+  "no_gpu_handle_or_lease": true
+}

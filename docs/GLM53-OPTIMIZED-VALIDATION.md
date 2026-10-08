@@ -75,8 +75,10 @@ window. Collection, owned full-cgroup retirement, device retirement and release
 of every original lease must complete before closure is reported. Observation
 timeouts never justify starting a replacement job.
 
-These component passes still leave missing full-size2048 geometries,
-complete45-layer persistent state,
+The subsequent 16-stage full-geometry sequence passes all missing actual
+2048-token operator shapes on the owner-reserved .155, without replaying these
+controls. [Actual full-size results](GLM53-FULL-SHAPES.md).
+These component passes still leave complete 45-layer persistent state,
 mixed prefill/decode, fault/cancellation retirement, original-weight memory fit
 and independent full-model quality unproven. The model-quality protocol must be
 fixed before its admission; a2+2 response, packed-input oracle or match to a newer

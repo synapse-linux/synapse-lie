@@ -1,0 +1,93 @@
+{
+  "at": "2026-10-08T13:34:37.624013+00:00",
+  "GPU_run": false,
+  "original_weight_access": false,
+  "envelope_sha256": "44efbd9276aafa1d4e81051da6710ec49f4d8c44e917875c6a54ead7d6eb0e02",
+  "owner_authorization_sha256": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66",
+  "peer_confirmation_required": false,
+  "local_IPs": [
+    "127.0.0.1",
+    "172.17.0.1",
+    "192.168.5.155"
+  ],
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "findmnt": {
+    "exit_code": 0,
+    "stdout": "24ff5532-42ad-4d4e-87ca-fd7ea9f8192a\n",
+    "stderr": ""
+  },
+  "global_kfd_clients": [],
+  "cpu_celsius": [
+    48.75
+  ],
+  "mem_available_bytes": 113043070976,
+  "registry_sha256": "dcc7443fcba321a2f1a7c1fdac17daa58ab2ceb9035e77c2b5c47a5cb1c1172a",
+  "registry_last": {
+    "event": "release",
+    "run_id": "glm53-operators-functional-r1-direct",
+    "at": "2026-10-08T12:25:01.317929+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "lease": {
+      "device": 52,
+      "inode": 110474256
+    },
+    "actual_exit_code": 0,
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "collection_sha256": "9a8b8c855113bc886b65445068dda6866571f16086d6b20cc93527ba37832927"
+  },
+  "previous_strong_closure_sha256": "bc9bb968d6bc43b133ba25cd03c152c34f9ea6a5f15837bedca92f5118f3d203",
+  "previous_enclosing_closure_sha256": "6a4725924bc493c771fa464f8fed71c5aea04667655482f37b641ce715eb4d89",
+  "previous_enclosing_owned_groups_absent": [
+    2930288,
+    2930297,
+    2930306,
+    2930399,
+    2930499,
+    2930510,
+    2930517,
+    2930525,
+    2930532
+  ],
+  "previous_identities": [
+    {
+      "recorded": {
+        "pid": 2930531,
+        "start": 490403008,
+        "group": 2930288,
+        "state": "R"
+      },
+      "current": null
+    },
+    {
+      "recorded": {
+        "pid": 2930532,
+        "start": 490403012,
+        "group": 2930532,
+        "state": "R"
+      },
+      "current": null
+    }
+  ],
+  "original_lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "original_lease_free": true,
+  "source_hashes_verified": 105,
+  "binaries_verified": {
+    ".deps/glm53-mmq-candidate/test_glm53_kda_gpu": "06ec52e2102d89d80620c685b00816709f2569049eadf886153ec899c2054284",
+    ".deps/glm53-mmq-candidate/test_glm53_numeric_gpu": "1fc80edaa1a95d71e8a55d4f3415ef8dbd506ae9d28d8036e3f4eccb9008023b"
+  },
+  "frozen_benchmark_files_verified": 333,
+  "native_command_actual_exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "all_checks_passed": true,
+  "actual_exit_code": 0,
+  "finished": "2026-10-08T13:34:37.683929+00:00"
+}

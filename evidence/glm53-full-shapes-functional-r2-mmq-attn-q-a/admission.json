@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-full-shapes-functional-r2-mmq-attn-q-a",
+  "at": "2026-10-08T13:35:08.368413+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 2962582,
+    "start": 490823757,
+    "group": 2962512,
+    "state": "R"
+  },
+  "plan_sha256": "8801a13f9d78f865a8d888f160f5580f7bcb3d8f931911cacad5b3391c79338b",
+  "preflight": {
+    "at": "2026-10-08T13:35:08.368407+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      65.75
+    ]
+  }
+}

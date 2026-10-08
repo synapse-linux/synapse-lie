@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash full 2048 operator geometry passes on .155 — 2026-10-08.
+All 16 new-only stages complete in 13.688869 seconds, including KDA 64 × 2048,
+full mHC/BF16 and 14 actual MMQ groups with distinct-input Q2 down. All actual
+GPU/runner/stage-closure/controller exits are 0; CPU peak 73.125°C. No old
+controls, original model, benchmark, numerical rebuild or other-host operation.
+Final release 13:35:16.361120 UTC and independent enclosing closure
+13:36:03.405051/SHA d1e72c51 verify 32 identities/17 groups retired, global KFD
+empty, original lease free and 105 source hashes. All four final notifications
+succeed; no GPU handle/lease/window remains. The owner explicitly reserves .155
+to this thread and removes peer confirmations there; r1 was never admitted.
+Full-model state/quality/fit and canonical .157 rates remain open.
+[Actual full-size scope and results](GLM53-FULL-SHAPES.md).
+
 Flash full-size test geometry prepared without GPU occupation — 2026-10-08.
 New-only existing-fixture options cover 64-head 2048 KDA, full mHC/BF16 and 14
 actual MMQ groups. A focused native catalog/bounds case passes 132 checks/20
