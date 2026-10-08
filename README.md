@@ -128,6 +128,11 @@ decode now binds resident tiled down/up weights and unpadded parameters, with
 original internal-only XS/UP. This source is uncompiled/unrun and changes the
 HC source layout; all consumers need a coherent rebuild. Reactive C17 ownership
 stays. [Inference scope](docs/CUDA-HC-DECODE-TILED-SOURCE.md).
+Selected HC now retains complete raw/B/A operand producers, N-first down
+register repetitions, original launch axes and direct post-dot parameter/XS
+reads. Native outer-loop staging correspondence remains work; smaller declared
+parameter scratch is not a compiled performance result.
+[Current operand and staging scope](docs/CUDA-HC-DECODE-STAGING-SOURCE.md).
 Embedding now uses the original one-group/one-warp grid, and shared HC residual,
 RMS and stream-add source retain selected original constants. These changes
 are uncompiled/unrun; [scope and deferred gates](docs/CUDA-EMBEDDING-HC-SOURCE.md).

@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original HC decode tiled selection
 
+The subsequent [operand/staging increment](CUDA-HC-DECODE-STAGING-SOURCE.md)
+uses complete raw/B/A producers, N-first warp/register repetitions, direct
+post-dot parameter/XS reads and original launch axes. Its native group ring
+and actual original scheduled-IR correspondence remain open.
+
 Following `27f29b7b`, selected original text decode now borrows the already
 resident tiled HC weights, rather than the legacy cold B-fragment permutation.
 This is source conversion and wiring, uncompiled and untested. Build, preparation,

@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+The subsequent selected HC operand/parameter/grid increment changes only
+private CUDA bodies and declared stage arenas. The extended `d921ce85` source
+ABI and borrowed-span/stream/guard contracts stay. Builds remain postponed.
+[Scope](CUDA-HC-DECODE-STAGING-SOURCE.md).
+
 HC source ABI1 appends `weight_layout` to `lie_cuda_hc_args`; all nested
 layer/head and HOST/CUDA consumers must rebuild together. Fragment0 retains
 the existing contract. Eligible original decode selects tiled1: raw tiled words,

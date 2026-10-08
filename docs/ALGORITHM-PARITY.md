@@ -281,8 +281,13 @@ the actual-client checklist above; they do not replace its acceptance gates.
   binding, including omitted original internal-only global intermediates.
 - [x] Selected HC decode complete normalized-input producers, rounded UP/
   NORMED producer phases, GPI2 loops and raw BF16 group conversion in source.
+- [x] Complete raw-word/B/A producers before ordered HC dot consumers, N-first
+  warp/register repetitions from the retained MMAv2 compiler reference, direct
+  post-dot unpadded parameters and up/mix XS, and original launch coordinates.
+  Native parameter/XS stage scratch is omitted; compiled acceptance stays open.
 - [ ] Complete original/native HC decode asynchronous staging and implicit
-  register-layout correspondence; packed-weight logical mapping is now explicit.
+  register-layout correspondence: native ring advances per group while original
+  loop advances GPI2; actual scheduled def/use distance, buffers and waits remain.
 - [ ] Finish operation/launch correspondence throughout the selected original
   inference path and resolve remaining native mapping differences. Current
   source checks do not certify every operation, shape or generated instruction.
@@ -332,6 +337,7 @@ integration belongs to the separate forks and does not close these text gates.
 [Complete HC producer phases and BF16 retention](CUDA-HC-PHASES-SOURCE.md).
 [Complete HC decode producers and remaining mappings](CUDA-HC-DECODE-PRODUCERS-SOURCE.md).
 [Selected original tiled HC decode and internal-only intermediates](CUDA-HC-DECODE-TILED-SOURCE.md).
+[Complete HC operands and remaining outer-loop staging](CUDA-HC-DECODE-STAGING-SOURCE.md).
 [Current selected MoE source](CUDA-MOE.md).
 [Current router source mapping and remaining generated-code gates](CUDA-ROUTER-PIPELINE.md).
 [Current PLE and attention source constants and remaining gates](CUDA-PLE-ATTN-SOURCE.md).

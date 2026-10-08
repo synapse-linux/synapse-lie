@@ -67,6 +67,15 @@ bodies inspected. They do not certify every numerical operation or branch.
 
 ## Remaining completion work and qualification
 
+The subsequent [HC operand/parameter/grid increment](CUDA-HC-DECODE-STAGING-SOURCE.md)
+produces complete raw/B/A tiles before ordered MMAs, applies the retained
+compiler reference's N-first down repetition to every associated producer/
+writer and restores original grid axes. Post-dot parameters and up/mix XS
+load directly into registers; selected parameter/XS stage scratch is omitted.
+Actual outer-GPI2 prefetch versus native group-ring buffers/waits is still a
+specific remaining source/installed-layout correspondence, not certified by
+matching the kernel's requested stage count. Source is uncompiled/unrun.
+
 The subsequent [tiled HC decode selection](CUDA-HC-DECODE-TILED-SOURCE.md)
 replaces the selected original fused branch's cold fragment weights with actual
 resident tiled down/up loans and unpadded parameters. The explicit raw nibble

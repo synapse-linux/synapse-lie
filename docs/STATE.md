@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+Selected HC direct parameter/XS reads and complete dot producers change
+private launch dataflow only. Persistent State/KV, prefix publication,
+reactive credits and borrowed-span retirement stay.
+[Current scope](CUDA-HC-DECODE-STAGING-SOURCE.md).
+
 Original eligible HC decode borrows existing resident tiled weights with exact
 unpadded parameters. Internal XS and rounded UP stay kernel-local; their public
 global loans are empty for this selected branch. No persistent State/KV layout,

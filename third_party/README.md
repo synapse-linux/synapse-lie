@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+Selected HC complete dot producers, N-first warp/register mapping, direct
+post-dot parameters/XS and launch axes retain the frozen TensorFold numerical
+license/notice boundary. The retained official Triton reference supplies layout
+and staging policy source; no compiler source is linked into the engine.
+[Current source scope](../docs/CUDA-HC-DECODE-STAGING-SOURCE.md),
+[identities](tensorfold-hc-decode-staging-source-audit.json).
+
 Selected original HC decode now consumes existing tiled down/up arrays with
 unpadded group-major parameters. `kernels/cuda/qmm_tiled_operand.cuh` and the
 numerical branch retain MIT AND Apache-2.0 with frozen TensorFold v0.6.1

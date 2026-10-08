@@ -15,8 +15,8 @@ namespace {
 using B=__nv_bfloat16;
 using namespace qmm_frag;
 constexpr int BM=16,THREADS=128,STAGES=3;
-template<int BN> struct Stage {
-    static constexpr int X=BM*64,W=BN*16,S=BN*2,XS=BM*4;
+template<int BN,bool PARAMETERS=true,bool SUMS=true> struct Stage {
+    static constexpr int X=BM*64,W=BN*16,S=PARAMETERS?BN*2:0,XS=SUMS?BM*4:0;
     static constexpr int BYTES=X+W+2*S+XS;
 };
 __device__ __forceinline__ float bf(float x) { return __bfloat162float(__float2bfloat16_rn(x)); }
@@ -29,14 +29,14 @@ template<bool GUARDED,bool TILED=false,unsigned STREAMS=0,unsigned DIMS=0,unsign
 __global__ void __launch_bounds__(THREADS)
 fused_down(lie_cuda_hc_args a,unsigned parts,float reciprocal_dims,const unsigned *guard) {
     if constexpr (GUARDED) { if (*guard) return; }
-    using T=Stage<64>;
+    using T=Stage<64,!TILED>;
     __shared__ __align__(128) unsigned char stages[STAGES*T::BYTES];
     __shared__ float inv[BM];
     const int tid=threadIdx.x,lane=tid&31,warp=tid>>5;
     const unsigned streams=STREAMS?STREAMS:a.streams,dims=DIMS?DIMS:a.dims,low=LOW?LOW:a.low;
     const unsigned inject=INJECT<0?a.has_inject:(unsigned)INJECT,slices=PARTS?PARTS:parts;
     const int M=a.rows,N=low+inject*streams,K=dims*streams,KG=K/32;
-    const int n0=blockIdx.x*64,slice=blockIdx.z,per=KG/slices,g0=slice*per;
+    const int n0=(TILED?blockIdx.y:blockIdx.x)*64,slice=blockIdx.z,per=KG/slices,g0=slice*per;
     // Original selected SHAPES16 uses GPI2: five iterations of two groups.
     // Generic shapes retain their preceding single-group dispatch.
     constexpr int GPI=DIMS==2560 && STREAMS==4 && LOW==320 && PARTS==32?2:1;
@@ -79,17 +79,7 @@ fused_down(lie_cuda_hc_args a,unsigned parts,float reciprocal_dims,const unsigne
             size_t tile=(size_t)(n0/64)*KG+g;
             cp16(p+T::X+c*16,(const unsigned char*)buffer<unsigned>(a,LIE_HC_DOWN_WORDS)+tile*1024+c*16);
         }
-        if constexpr(TILED) {
-            // N324's group-major stride is eight-byte aligned, not sixteen;
-            // vector4 respects that stride and the final four-column mask.
-            // Zero padded coefficients never form an out-of-range source loan.
-            for(int c=tid;c<2*(64/4);c+=THREADS) {
-                const int which=c/(64/4),column=(c%(64/4))*4,global=n0+column;
-                uint2 value=make_uint2(0,0);
-                if(global<N)value=lie_bf16_vector::load4(buffer<B>(a,which?LIE_HC_DOWN_BIASES:LIE_HC_DOWN_SCALES)+(size_t)g*npad+global);
-                lie_bf16_vector::store_shared4((B*)(p+T::X+T::W+which*T::S)+column,value);
-            }
-        }else {
+        if constexpr(!TILED) {
             for (int c=tid;c<2*(T::S/16);c+=THREADS) {
                 int which=c/(T::S/16),off=c%(T::S/16);
                 const B *src=buffer<B>(a,which?LIE_HC_DOWN_BIASES:LIE_HC_DOWN_SCALES)+(size_t)g*npad+n0+off*8;
@@ -107,32 +97,55 @@ fused_down(lie_cuda_hc_args a,unsigned parts,float reciprocal_dims,const unsigne
         int next=it+STAGES-1;if (next<per) load(next%STAGES,g0+next);commit();
         const unsigned char *p=stages+(it%STAGES)*T::BYTES;
         const unsigned *pw=(const unsigned*)(p+T::X);
-        const B *ps=(const B*)(p+T::X+T::W);const float *xs=(const float*)(p+T::X+T::W+2*T::S);
-        unsigned words[2]={};float dot[2][4];
-        if constexpr(!TILED){words[0]=pw[(warp*2)*32+lane];words[1]=pw[(warp*2+1)*32+lane];}
-        for (int kt=0;kt<2;++kt) {
-            unsigned av[4];int row=(lane&7)+((lane>>3)&1)*8,ch=kt*2+(lane>>4);
-            ldmatrix4(av,p+row*64+swz<4>(row,ch)*16);
-            for (int j=0;j<2;++j) {
-                unsigned b0,b1;
-                if constexpr(TILED)qmm_tiled_operand::pairs(pw+(warp*16+j*8+(lane>>2))*4,lane,kt,b0,b1);
-                else {b0=pair(words[j],kt*8);b1=pair(words[j],kt*8+4);}
-                if (!kt) mma0(dot[j],av,b0,b1);else mma(dot[j],av,b0,b1);
+        const float *xs=(const float*)(p+T::X+T::W+2*T::S);
+        float dot[2][4];
+        if constexpr(TILED)qmm_tiled_operand::dot_group<2>(p,pw,warp,lane,dot);
+        else {
+            const unsigned words[2]={pw[(warp*2)*32+lane],pw[(warp*2+1)*32+lane]};
+            for (int kt=0;kt<2;++kt) {
+                unsigned av[4];int row=(lane&7)+((lane>>3)&1)*8,ch=kt*2+(lane>>4);
+                ldmatrix4(av,p+row*64+swz<4>(row,ch)*16);
+                for (int j=0;j<2;++j) {
+                    const unsigned b0=pair(words[j],kt*8),b1=pair(words[j],kt*8+4);
+                    if (!kt) mma0(dot[j],av,b0,b1);else mma(dot[j],av,b0,b1);
+                }
             }
         }
+        float sv[2][2],bv[2][2];
+        #pragma unroll
         for (int j=0;j<2;++j) {
-            int col=warp*16+j*8+(lane&3)*2;
-            B *sp=(B*)ps+col,*bp=(B*)ps+64+col;
-            float sv[2]={__bfloat162float(sp[0]),__bfloat162float(sp[1])};
-            float bv[2]={__bfloat162float(bp[0]),__bfloat162float(bp[1])};
+            int col=(TILED?warp*8+j*32:warp*16+j*8)+(lane&3)*2;
+            if constexpr(TILED) {
+                // Original parameters feed the post-dot affine FMAs, not the
+                // dot operand. Keep unpadded global reads out of async stages.
+                // Both members of the adjacent pair share the N320/324 mask.
+                unsigned sb=0,bb=0;const int global=n0+col;
+                if(global<N) {
+                    const size_t at=(size_t)(g0+it)*N+global;
+                    sb=lie_bf16_vector::load2(buffer<B>(a,LIE_HC_DOWN_SCALES)+at);
+                    bb=lie_bf16_vector::load2(buffer<B>(a,LIE_HC_DOWN_BIASES)+at);
+                }
+                #pragma unroll
+                for(int c=0;c<2;++c) {
+                    sv[j][c]=__bfloat162float(lie_bf16_vector::element(sb,c));
+                    bv[j][c]=__bfloat162float(lie_bf16_vector::element(bb,c));
+                }
+            }else {
+                const B *sp=(const B*)(p+T::X+T::W)+col,*bp=sp+64;
+                #pragma unroll
+                for(int c=0;c<2;++c) {sv[j][c]=__bfloat162float(sp[c]);bv[j][c]=__bfloat162float(bp[c]);}
+            }
+        }
+        #pragma unroll
+        for (int j=0;j<2;++j) {
             for (int e=0;e<4;++e)
-                acc[j][e]=__fmaf_rn(xs[(lane>>2)+(e>>1)*8],bv[e&1],__fmaf_rn(dot[j][e],sv[e&1],acc[j][e]));
+                acc[j][e]=__fmaf_rn(xs[(lane>>2)+(e>>1)*8],bv[j][e&1],__fmaf_rn(dot[j][e],sv[j][e&1],acc[j][e]));
         }
       }
     }
     wait<0>();__syncthreads();
     for (int j=0;j<2;++j) for (int h=0;h<2;++h) {
-        int row=(lane>>2)+h*8,col=n0+warp*16+j*8+(lane&3)*2;
+        int row=(lane>>2)+h*8,col=n0+(TILED?warp*8+j*32:warp*16+j*8)+(lane&3)*2;
         if (row<M) for (int c=0;c<2;++c) if (col+c<N)
             buffer<float>(a,LIE_HC_DOWN)[((size_t)slice*M+row)*N+col+c]=acc[j][h*2+c];
     }
@@ -145,12 +158,12 @@ template<bool GUARDED,bool TILED=false,unsigned STREAMS=0,unsigned DIMS=0,unsign
 __global__ void __launch_bounds__(THREADS)
 fused_upmix(lie_cuda_hc_args a,const unsigned *guard) {
     if constexpr (GUARDED) { if (*guard) return; }
-    using T=Stage<32>;
+    using T=Stage<32,!TILED,!TILED>;
     __shared__ __align__(128) unsigned char stages[STAGES*T::BYTES];
     const unsigned streams=STREAMS?STREAMS:a.streams,dims=DIMS?DIMS:a.dims;
     const int tid=threadIdx.x,lane=tid&31,warp=tid>>5,M=a.rows,N=dims*streams,K=LOW?LOW:a.low,KG=K/32;
     constexpr int GPI=LOW==320?2:1;
-    const int dim0=blockIdx.x*32;float total[4]={};
+    const int dim0=(TILED?blockIdx.y:blockIdx.x)*32;float total[4]={};
     #pragma unroll
     for (unsigned st=0;st<streams;++st) {
         const int n0=st*dims+dim0;
@@ -164,15 +177,17 @@ fused_upmix(lie_cuda_hc_args a,const unsigned *guard) {
                 size_t tile=(size_t)(n0/64)*KG+g;
                 cp16(p+T::X+c*16,(const unsigned char*)buffer<unsigned>(a,LIE_HC_UP_WORDS)+tile*1024+(n0%64)*16+c*16);
             }
-            for (int c=tid;c<2*(T::S/16);c+=THREADS) {
-                int which=c/(T::S/16),off=c%(T::S/16);
-                const B *src=buffer<B>(a,which?LIE_HC_UP_BIASES:LIE_HC_UP_SCALES)+(size_t)g*N+n0+off*8;
-                cp16(p+T::X+T::W+which*T::S+off*16,src);
-            }
-            float *xs=(float*)(p+T::X+T::W+2*T::S);
-            for(int row=tid;row<BM;row+=THREADS) {
-                if(row<M)cp4(xs+row,buffer<float>(a,LIE_HC_ACT_SUMS)+(size_t)row*KG+g);
-                else xs[row]=0.f; // Original masked XS load uses other=0.
+            if constexpr(!TILED) {
+                for (int c=tid;c<2*(T::S/16);c+=THREADS) {
+                    int which=c/(T::S/16),off=c%(T::S/16);
+                    const B *src=buffer<B>(a,which?LIE_HC_UP_BIASES:LIE_HC_UP_SCALES)+(size_t)g*N+n0+off*8;
+                    cp16(p+T::X+T::W+which*T::S+off*16,src);
+                }
+                float *xs=(float*)(p+T::X+T::W+2*T::S);
+                for(int row=tid;row<BM;row+=THREADS) {
+                    if(row<M)cp4(xs+row,buffer<float>(a,LIE_HC_ACT_SUMS)+(size_t)row*KG+g);
+                    else xs[row]=0.f; // Original masked XS load uses other=0.
+                }
             }
         };
         float acc[4]={};
@@ -184,21 +199,43 @@ fused_upmix(lie_cuda_hc_args a,const unsigned *guard) {
             wait<STAGES-2>();__syncthreads();
             int next=it+STAGES-1;if (next<KG) load(next%STAGES,next);commit();
             const unsigned char *p=stages+(it%STAGES)*T::BYTES;
-            const unsigned *pw=(const unsigned*)(p+T::X);unsigned word=0;float dot[4];
-            if constexpr(!TILED)word=pw[warp*32+lane];
-            for (int kt=0;kt<2;++kt) {
-                unsigned av[4];int row=(lane&7)+((lane>>3)&1)*8,ch=kt*2+(lane>>4);
-                ldmatrix4(av,p+row*64+swz<4>(row,ch)*16);
-                unsigned b0,b1;
-                if constexpr(TILED)qmm_tiled_operand::pairs(pw+(warp*8+(lane>>2))*4,lane,kt,b0,b1);
-                else {b0=pair(word,kt*8);b1=pair(word,kt*8+4);}
-                if (!kt) mma0(dot,av,b0,b1);else mma(dot,av,b0,b1);
+            const unsigned *pw=(const unsigned*)(p+T::X);float dot[1][4];
+            if constexpr(TILED)qmm_tiled_operand::dot_group<1>(p,pw,warp,lane,dot);
+            else {
+                const unsigned word=pw[warp*32+lane];
+                for (int kt=0;kt<2;++kt) {
+                    unsigned av[4];int row=(lane&7)+((lane>>3)&1)*8,ch=kt*2+(lane>>4);
+                    ldmatrix4(av,p+row*64+swz<4>(row,ch)*16);
+                    const unsigned b0=pair(word,kt*8),b1=pair(word,kt*8+4);
+                    if (!kt) mma0(dot[0],av,b0,b1);else mma(dot[0],av,b0,b1);
+                }
             }
             int col=warp*8+(lane&3)*2;
-            const B *sp=(const B*)(p+T::X+T::W)+col,*bp=sp+32;
-            const float *xs=(const float*)(p+T::X+T::W+2*T::S);
+            float sv[2],bv[2],xs[2]={};
+            if constexpr(TILED) {
+                const size_t at=(size_t)it*N+n0+col;
+                const unsigned sb=lie_bf16_vector::load2(buffer<B>(a,LIE_HC_UP_SCALES)+at);
+                const unsigned bb=lie_bf16_vector::load2(buffer<B>(a,LIE_HC_UP_BIASES)+at);
+                #pragma unroll
+                for(int c=0;c<2;++c) {
+                    sv[c]=__bfloat162float(lie_bf16_vector::element(sb,c));
+                    bv[c]=__bfloat162float(lie_bf16_vector::element(bb,c));
+                }
+                #pragma unroll
+                for(int h=0;h<2;++h) {
+                    const int row=(lane>>2)+h*8;
+                    if(row<M)xs[h]=buffer<float>(a,LIE_HC_ACT_SUMS)[(size_t)row*KG+it];
+                }
+            }else {
+                const B *sp=(const B*)(p+T::X+T::W)+col,*bp=sp+32;
+                const float *shared_xs=(const float*)(p+T::X+T::W+2*T::S);
+                #pragma unroll
+                for(int c=0;c<2;++c) {sv[c]=__bfloat162float(sp[c]);bv[c]=__bfloat162float(bp[c]);}
+                #pragma unroll
+                for(int h=0;h<2;++h)xs[h]=shared_xs[(lane>>2)+h*8];
+            }
             for (int e=0;e<4;++e)
-                acc[e]=__fmaf_rn(xs[(lane>>2)+(e>>1)*8],__bfloat162float(bp[e&1]),__fmaf_rn(dot[e],__bfloat162float(sp[e&1]),acc[e]));
+                acc[e]=__fmaf_rn(xs[e>>1],bv[e&1],__fmaf_rn(dot[0][e],sv[e&1],acc[e]));
           }
         }
         wait<0>();__syncthreads();
@@ -258,7 +295,9 @@ lie_status result(cudaError_t r,lie_error *e) {
 }
 template<bool GUARDED>
 lie_status down_launch(const lie_cuda_hc_args &a,unsigned parts,const unsigned *guard,lie_error *e) {
-    dim3 grid((a.low+a.has_inject*a.streams+63)/64,1,parts);cudaStream_t stream=(cudaStream_t)a.stream;
+    const unsigned tiles=(a.low+a.has_inject*a.streams+63)/64;
+    const bool tiled=a.weight_layout==LIE_HC_WEIGHT_TILED;
+    dim3 grid(tiled?1:tiles,tiled?tiles:1,parts);cudaStream_t stream=(cudaStream_t)a.stream;
     if(a.weight_layout==LIE_HC_WEIGHT_TILED) {
         if(a.has_inject)fused_down<GUARDED,true,4,2560,320,32,1><<<grid,THREADS,0,stream>>>(a,parts,1.f/2560.f,guard);
         else fused_down<GUARDED,true,4,2560,320,32,0><<<grid,THREADS,0,stream>>>(a,parts,1.f/2560.f,guard);
@@ -272,7 +311,7 @@ template<bool GUARDED>
 lie_status up_launch(const lie_cuda_hc_args &a,const unsigned *guard,lie_error *e) {
     cudaStream_t stream=(cudaStream_t)a.stream;
     if(a.weight_layout==LIE_HC_WEIGHT_TILED)
-        fused_upmix<GUARDED,true,4,2560,320><<<a.dims/32,THREADS,0,stream>>>(a,guard);
+        fused_upmix<GUARDED,true,4,2560,320><<<dim3(1,a.dims/32),THREADS,0,stream>>>(a,guard);
     else if(a.dims==2560 && a.streams==4 && a.low==320)
         fused_upmix<GUARDED,false,4,2560,320><<<a.dims/32,THREADS,0,stream>>>(a,guard);
     else fused_upmix<GUARDED><<<a.dims/32,THREADS,0,stream>>>(a,guard);

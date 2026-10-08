@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Selected HC now declares6400/down and4608/up bytes of private shared scratch,
+following direct post-dot parameter/XS reads. Those declarations establish no
+compiled footprint, timing, thread/reactive or throughput improvement; no new
+metric is added. [Scope](CUDA-HC-DECODE-STAGING-SOURCE.md).
+
 Tiled HC decode selection changes source weight extents and omits internal-only
 global NORM_SUMS/UP writes. It adds no metric, PP/TG result, allocation, event,
 wait or thread. Existing resident weights and common scratch stay; no measured

@@ -1,0 +1,21 @@
+{
+  "C17_reactive_State_ownership_changed": false,
+  "algorithmic_parity_accepted": false,
+  "base_commit": "d921ce854cf6b680f2ec2cbd27fe4bf1e5844bbe",
+  "branch": "feature/dgx-spark",
+  "builds_tests_preparation_sdk_gpu_model_remote_execution": false,
+  "contract": "docs/CUDA-HC-DECODE-STAGING-SOURCE.md",
+  "files": 13,
+  "kind": "source_only_checkpoint",
+  "local_evidence": "evidence/native-hc-decode-staging-source-r1",
+  "old_binary_qualification_applies": false,
+  "owned_hosts_tb_handles_leases_waiters_reservations_future_grants": "NONE",
+  "performance_accepted": false,
+  "recorded_at": "2026-10-08T14:16:03.420939+00:00",
+  "schema": 1,
+  "source_ABI_layout_changed": false,
+  "source_audit": "third_party/tensorfold-hc-decode-staging-source-audit.json",
+  "source_manifest_sha256": "8e6fb3e7e7bc774fbc74beee1ced9fe9ab0b55ffc70dc8678fc2f65de878c326",
+  "tests_deferred_by_owner": true,
+  "whole_changed_text_snapshot_bytes": 1125133
+}

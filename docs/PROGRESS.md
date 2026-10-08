@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## HC decode operand/register and parameter source — 2026-10-08
+
+Following `d921ce85`, selected HC decode now produces complete raw four-word
+columns and both B/A k16 register tiles before ordered MMAs. Down follows the
+retained MMAv2 N-first warp/register repetition, consistently across operands,
+parameters and output writers. Original launch coordinates are restored.
+
+Parameters and up/mix XS feed post-dot affine operations; they now load directly
+into registers, with N324 pair masks and zero padded rows, rather than joining
+the native dot staging. Selected declared shared arenas become6400/down and
+4608/up bytes; this is not compiled footprint or a measured gain. C17 reactive
+State/resources/workers and the extended ABI stay. Source is uncompiled/unrun.
+The remaining native group-ring versus original GPI2 outer-loop scheduling
+and actual compiler-layout/math/resource acceptance are explicit. Builds and
+tests remain postponed. [Exact scope](CUDA-HC-DECODE-STAGING-SOURCE.md).
+
 ## Original tiled HC decode selection — 2026-10-08
 
 Following `27f29b7b`, eligible original decode now binds already resident tiled
