@@ -1,11 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
-**Current source audit:** the engine is not wholly 1:1. The
+**Current source status:** the engine is not wholly 1:1. The
 [remaining implementation gaps](#current-remaining-implementation-gaps--2026-10-08)
 below distinguish actual missing/different paths from deferred validation and
-intentional reactive ownership. They are based on source checkpoint `a3464f18`,
-not throughput or output equality. Older unchecked acceptance lists in this
+intentional reactive ownership. The audit at `a3464f18` is followed by the
+[G1–G3 source conversion](#ple-storage-and-segment-source-conversion--2026-10-09);
+those fixes are wired but unbuilt/untested. Neither throughput nor output
+equality establishes implementation parity. Older unchecked lists in this
 document are historical; they must not be read as a current missing-code list.
 
 Retained KV8 integration evidence, 2026-10-08: the complete native benchmark builds
@@ -39,7 +41,9 @@ priority; its barrier changes are absent from the KV4 conversion below.
 
 ### Current remaining implementation gaps — 2026-10-08
 
-Reviewed native source: `a3464f18148f02774351cc36c753468734ffde16`.
+Initial reviewed native source: `a3464f18148f02774351cc36c753468734ffde16`.
+The table includes subsequent source corrections for G1–G3; the original
+audit receipt remains immutable and the linked follow-up records the delta.
 Reference: the complete imported TensorFold `17c73e18` with the default official
 recipe patch from `4c0dea8e` already applied. The reference manifest records the
 patch and exact file hashes. This review covers the Qwen Flash Next inference
@@ -51,9 +55,9 @@ HTTP/Jinja/tokenization are not inference conversion gaps.
 
 | ID | Original implementation | Native implementation at this checkpoint | Status and scope |
 | --- | --- | --- | --- |
-| G1 | `host_table.open_table` selects mapped `HostTable` or `ReadAhead(SSDTable)` from `ssd`. `SSDTable.gather/_reads` deduplicates IDs, makes component-major adjacent read runs of at most 1 MiB, distributes them over 16 workers, then restores duplicate/order positions. The recipe defaults `PLE_ON_SSD=1`. | `qwen_ple_pipeline.c::read_rows` always uses mapped `lie_qwen_ple_host_gather`; its options contain no storage-mode selector. The legacy `affine4.c` pread gather has a different run/component partition and is not the actual pipeline's SSD branch. | **Missing actual original SSD path.** This is n-gram/PLE table storage, not KV-cache SSD storage. RAM-path comparisons do not cover the recipe's SSD configuration. |
-| G2 | `forward.read_ahead` calls only a table exposing `read_ahead`. Mapped `HostTable` exposes none, so RAM mode performs no future lookup. | `cuda_qwen_serial.c::forecast` requests a future lookup whenever `prefetch` and next rows are present; the actual bench sets `prefetch=1`. The same pipeline wraps the mapped table in two-entry read-ahead. | **Different RAM prefill dispatch.** The C17 asynchronous owner can remain while restoring the original RAM/SSD selection. This finding does not establish different row values or explain a measured speed difference. |
-| G3 | `forward.stage` uploads token IDs first, then gathers/copies PLE rows separately for each stream segment. `stage_ple_rows` fills all three HOST planes before enqueueing the three DEVICE copies. | Collective `gather` concatenates every segment in a batch into one lookup. `stage` copies PLE before token IDs and interleaves each HOST plane copy with its DEVICE copy. Per-stream forecasts can therefore have different byte keys from a later joined gather. | **Different concurrent staging/dataflow.** Segment boundaries can change job splitting and read-ahead reuse. The dedicated serial path already preserves IDs-first and all-HOST-before-DEVICE order; this item must not be attributed to its C1 staging. |
+| G1 | `host_table.open_table` selects mapped `HostTable` or `ReadAhead(SSDTable)` from `ssd`. `SSDTable.gather/_reads` deduplicates IDs, makes component-major adjacent read runs of at most 1 MiB, distributes them over 16 workers, then restores duplicate/order positions. The recipe defaults `PLE_ON_SSD=1`. | `row_read.c` supplies that byte sequence. The SSD PLE owner opens independent RANDOM file descriptors; storage-selected pipeline planning, creation, cold startup and actual bench callers select it. SSD omits whole-table warmup, mapping and locks. | **Source wired, 2026-10-09; unbuilt/untested.** This selects n-gram/PLE table storage, independently of KV storage. RAM results cannot qualify the SSD recipe. |
+| G2 | `forward.read_ahead` calls only a table exposing `read_ahead`. Mapped `HostTable` exposes none, so RAM mode performs no future lookup. | Serial/collective/legacy-session future hashing and pipeline forecast admission now select SSD only. RAM current gathers retain asynchronous C17 completion; RAM `prefetch` is a no-op. | **Source wired, 2026-10-09; unbuilt/untested.** Existing bounded queues/owners remain intentional native resource work. No timing effect is inferred. |
+| G3 | `forward.stage` uploads token IDs first, then gathers/copies PLE rows separately for each stream segment. `stage_ple_rows` fills all three HOST planes before enqueueing the three DEVICE copies. | Collective staging uploads IDs before its first gather, advances one segment at a time, fills all HOST planes and then issues the three copies at that segment's offsets. Public forecasts also retain separate stream keys. | **Source wired, 2026-10-09; unbuilt/untested.** Read-ahead/current loans and pinned segment slices survive asynchronous failure/cancellation. Dedicated serial C1 staging already had this order. |
 | G4 | `open_table` also accepts BF16, FP8 and NVFP4 tables; `forward.ple_block/stage_ple_rows` selects BF16 rows (including host-dequantized formats) or EXL3 codec rows. | `qwen_ple_weights.c` binds every table through `lie_weight_index_affine4`; `cuda_ple.h`/`ple.cu` admit only words/scales/biases. Allocated `PLE_V/PLE_HV` buffers do not supply a loader, staging branch or BF16 embedding kernel. | **Unconverted alternative table encodings.** Outside the installed affine4 table, but part of the upstream family; the optional affine4 table scale is already converted. |
 | G5 | `weights.load` and `forward._mm/_embed/moe_block` dispatch ModelOpt NVFP4, BF16/MXFP8/block-FP8 linears and EXL3 packs as well as affine4/group32. Original loading also detects model key prefixes. | `qwen_mlx_config.c::quant` accepts only affine4/group32; the native bindings select quantized matrices and fixed checkpoint key forms. | **Unconverted alternative checkpoint paths.** These are not missing arithmetic in the installed MLX checkpoint and are not remedied by changing its GEMM library. |
 | G6 | `engine.FlashNextEngine` has TP1/TP2 rank/communication branches; loading slices rank weights and `forward._gather` gathers ordered rank partials. Stage iterates attached PLE layers. | Actual serial admission requires at most one PLE layer and fixed attention geometry (24 query heads, 2 KV heads, head dimension 256, index 4x128/ratio4/budget2048). The collective contract is world1 and has no rank communicator. | **Narrower engine coverage.** Multi-request GPU batching exists; multi-GPU tensor parallelism and broader geometry are separate absent paths. The installed single-Spark geometry does not select them. |
@@ -101,11 +105,66 @@ completion are deliberate additional work. They preserve the required shared
 C17 reactive engine and must remain visible in any later execution comparison;
 they are not grounds for removing reactive ownership to imitate Python.
 
-The next source changes should close G1/G2 and G3 with the original dispatch
-and segment order, keeping the existing owner/queue/retirement mechanism.
-G4–G6 remain explicit broader-family limitations, rather than being silently
-included in an installed-model 1:1 claim. No build, test, benchmark or GPU work
-is performed for this audit; all existing test deferrals remain in force.
+G1–G3 now have source corrections described below. G4–G6 remain explicit
+broader-family limitations, rather than being silently included in an
+installed-model 1:1 claim. The next source work covers remaining admitted
+operation/reduction/precision correspondence and the unconverted family
+branches. Benchmarks stay deferred until that implementation account is
+resolved, followed by grouped correctness/numerical validation. No build,
+test, benchmark or GPU work is performed for this source increment.
+
+### PLE storage and segment source conversion — 2026-10-09
+
+This follow-up converts the three operational gaps found by the implementation
+audit. It uses the existing complete recipe-applied original source, without
+modifying that reference or the installed model. The
+[source receipt](benchmarks/2026-10-09/ple-storage-segments/checkpoint.json)
+binds original/native file hashes; its directory location does not indicate
+that a benchmark was run.
+
+| Original operation | Actual native caller/body |
+| --- | --- |
+| `SSDTable._layout`: one buffered descriptor per first-seen file, Linux RANDOM advice | `lie_qwen_ple_ssd_create` groups shards by checkpoint file and `lie_weight_source_open_random` opens the pinned inode. No payload scan, table map or whole-table prefetch. |
+| `np.unique(ids, return_inverse=True)` | Shared `row_read.c` sorts global `(shard,row)` selections, records unique rows and each original destination. Sorting implementation is C, with the same unique/order semantics. |
+| Three `_reads` calls, component-major; file/physical-offset adjacency, maximum 1 MiB | `lie_row_read` builds separately bounded word/scale/bias runs, including physically adjacent rows spanning shard boundaries in the same file. |
+| `batches=min(16,len(reads))`, `reads[i::batches]`, `_fill` finishing short reads | Fixed 16-worker PLE pool receives those stripes; the checked buffered `pread` loop handles partial reads/EINTR and refuses EOF or changed file identity. |
+| `out[inverse]` after every read batch retires | Caller scratch holds unique component bytes; inverse copies publish all requested rows/duplicates only after successful retirement. |
+| `ReadAhead(SSDTable)` versus mapped `HostTable` | Additive pipeline storage selection preserves two-entry SSD read-ahead. RAM callers skip future hashing/submission; asynchronous current gathers remain. |
+| SSD `prefetch()` returns immediately; no table `lock()` | Cold `PLE_MAP` opens descriptors after constant verification, optional scale retains its position, and `PLE` completes without page reads. Indexed capacity excludes table payload and lock is a no-op. |
+| `forward.stage`: IDs upload before per-stream `stage_ple_rows` | Collective `gather` uploads IDs once, then obtains one segment. `stage` consumes that segment and admits its successor. The per-stream byte key matches its forecast. |
+| Three HOST plane fills, then three DEVICE copies at `a0*heads` | Collective `stage` uses separate loops and immutable segment slices; the batch staging event follows its final segment. |
+
+The shared C17 owner still supplies admission, immutable key copies, error
+propagation, cancellation and nonblocking retirement. Decode/prefill roles
+can retain independent pending I/O rather than blocking the inference owner;
+this is intentional reactive scheduling, not a different row transform.
+Partial SSD construction remains reachable by checked close. File identity
+checks and bounded storage are native safeguards, separately identified from
+the original byte algorithm. No CUDA numerical body changes in this increment.
+
+The bench flag `--ple-on-ssd` selects the path through planning/loading/run.
+It requires `--io-workers 16`; existing constructors and default CLI behavior
+select mapped RAM. The recipe wrapper defaults to SSD and explicitly fixes
+`TENSORFOLD_PREFILL_ROWS=2048`; a future matching native run must select both
+`--ple-on-ssd --chunk 2048`. Storage does not implicitly change chunk, sampling,
+graphs, MTP, context or KV policy. JSON/reporting identifies the chosen storage,
+forecast schedule and byte-accounting scope.
+
+- [x] G1 original SSD byte algorithm, binding, cold path and actual client wiring.
+- [x] G2 RAM/SSD forecast dispatch in serial, collective, legacy session and pipeline.
+- [x] G3 per-segment gather and HOST/DEVICE staging order in collective source.
+- [x] Prepare focused source fixtures for unique/duplicate bytes, file/shard
+  adjacency, 1 MiB splits, 16-way stripes, failed-read drain, cold SSD startup,
+  RAM no-forecast, segment copy order and cancellation, CLI/report identity.
+- [ ] Compile and run grouped CTest/ASan/UBSan after functional source completion.
+- [ ] Compare source-selected numerical frontiers with matched original settings.
+- [ ] Resume matched benchmarks only after implementation and correctness gates.
+
+This checklist closes implementation omissions in G1–G3, not their runtime
+qualification and not the whole-engine parity goal. G4–G6, the remaining
+low-level correspondence items and separately owned MTP/vision retain their
+stated scope. No compiler, test, remote build, GPU job or performance run was
+started for this increment.
 
 ### PLE table scale source conversion
 

@@ -173,7 +173,7 @@ done:
     fprintf(out,",\"prefill_schedule\":\"original-priority\",\"decode_share\":%.17g",o->decode_share);
     fprintf(out,",\"sampling_rule\":\"%s\",\"sampling_device_bytes\":%"PRIu64",\"sampling_pinned_bytes\":%"PRIu64",\"sampling_metadata_bytes\":%"PRIu64,device_sample?"original-streams":"host-comparison",sampling_resources.device_bytes,sampling_resources.pinned_bytes,sampling_resources.metadata_bytes);
     fputs(",\"sampling_position\":\"absolute-state-position\"",out);
-    fputs(",\"prefetch_schedule\":\"original-selected-prompt\"",out);
+    fprintf(out,",\"prefetch_schedule\":\"%s\"",o->ple_on_ssd?"original-selected-prompt":"none");
     fprintf(out,",\"admission\":{\"policy\":\"original-cache-policy\",\"room_bytes\":%"PRIu64",\"reserve_bytes\":%"PRIu64",\"held_bytes\":%"PRIu64",\"peak_held_bytes\":%"PRIu64",\"waits\":%"PRIu64",\"ends\":%"PRIu64",\"free_slots\":%u,\"peak_capacity\":%u}}\n",admission.policy.gate.room_bytes,admission.policy.gate.reserve_bytes,admission.policy.gate.held_bytes,peak_held,admission.policy.gate.waits-initial_admission.policy.gate.waits,admission.policy.gate.ends-initial_admission.policy.gate.ends,admission.policy.free_slots,peak_capacity);
     for(uint32_t i=0;i<o->users;++i) {
         uint64_t first=counts[i]?times[(size_t)i*o->outputs]:0,last=counts[i]?times[(size_t)i*o->outputs+counts[i]-1]:0;

@@ -490,6 +490,13 @@ def validate_cuda_serial_run(plan, inp, timing, request_rows, resident=False):
 
 
 def validate_cuda_run(plan, inp, timing, request_rows, resident=False):
+    if 'ple_storage' in plan:
+        storage = plan['ple_storage']
+        future = plan.get('future_lookups_enabled')
+        if storage not in ('legacy', 'mapped-ram', 'ssd') or type(future) is not bool or future != (storage == 'ssd'):
+            raise ValueError('invalid PLE storage/read-ahead selection')
+        if plan.get('gdn_flow') in ('serial', 'collective') and plan.get('prefetch_schedule') != ('original-selected-prompt' if future else 'none'):
+            raise ValueError('PLE storage and forecast schedule disagree')
     if plan.get('gdn_flow') == 'serial':
         return validate_cuda_serial_run(plan, inp, timing, request_rows, resident)
     if plan['event'] != 'plan' or plan['schema'] != (CUDA_RESIDENT_SCHEMA if resident else CUDA_SCHEMA) or plan['engine'] != 'lie-owned-cuda':
@@ -602,7 +609,7 @@ def read_cuda_result(path):
         if not rows or any(type(r) is not dict for r in rows):
             raise ValueError('invalid CUDA record')
         observations = []
-        metadata_events = {'ple_gather_workers', 'ple_read_ahead', 'ple_mapped_gather', 'native_memory'}
+        metadata_events = {'ple_gather_workers', 'ple_read_ahead', 'ple_mapped_gather', 'ple_ssd_gather', 'native_memory'}
         while len(rows) > 1 and rows[-2].get('event') in metadata_events:
             observation = rows.pop(-2)
             if observation.get('event') == 'native_memory' and observation.get('failed', 0) != 0:

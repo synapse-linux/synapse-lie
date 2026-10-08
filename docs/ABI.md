@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+PLE storage selection is additive through `plan_storage`, `create_storage`
+and `startup_plan_storage`; existing option/public structure layouts and mapped
+constructors stay. `LIE_QWEN_PLE_SSD` requires 16 gather workers. Shared
+`row_read.h` borrows immutable sources/selection and exclusive caller scratch/
+output through every dispatched batch's retirement, including failure; it
+owns no threads or descriptors. The separate SSD PLE owner borrows checkpoint
+metadata and retains its independently opened buffered descriptors until all
+readers retire. Partial construction remains closeable. Native collective
+segment/ID staging fields are private; dependent C17 objects rebuild together.
+Source is wired but unbuilt; lifetime/parser/sanitizer checks are deferred.
+[Operation mapping](ALGORITHM-PARITY.md#ple-storage-and-segment-source-conversion--2026-10-09).
+
 PLE primitive ABI2 adds explicit finite `embedding_scale` beside epsilon.
 Absence must be represented as 1; zero and negative values are valid scales.
 ABI1 callers are rejected even where the new field occupies former alignment

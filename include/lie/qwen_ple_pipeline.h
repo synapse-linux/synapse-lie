@@ -9,7 +9,13 @@
 extern "C" {
 #endif
 typedef struct lie_qwen_ple_pipeline lie_qwen_ple_pipeline;
+typedef enum {LIE_QWEN_PLE_MAPPED=0,LIE_QWEN_PLE_SSD=1} lie_qwen_ple_storage;
 typedef struct { uint32_t max_rows,slots,gather_workers;uint64_t host_budget_bytes; } lie_qwen_ple_pipeline_options;
+/* Additive storage selection; existing constructors/plans keep mapped RAM.
+ * SSD uses original sixteen-worker buffered reads and two-entry read-ahead;
+ * mapped RAM has asynchronous current gathers but no future lookups. Options
+ * and existing public structure layouts are unchanged. */
+lie_qwen_ple_storage lie_qwen_ple_pipeline_storage(const lie_qwen_ple_pipeline *);
 typedef struct {
     uint64_t own_host_bytes,queue_bytes,worker_stack_bytes,total_bytes;
     uint32_t tables,background_workers;
@@ -35,6 +41,9 @@ typedef struct {
     uint64_t source_bytes,live_scratch_bytes;
     lie_status status;lie_error error;
 } lie_qwen_ple_startup_state;
+lie_status lie_qwen_ple_pipeline_plan_storage(const lie_qwen_model_weights *,const lie_qwen_ple_pipeline_options *,lie_qwen_ple_storage,uint32_t deferred,lie_qwen_ple_pipeline_sizes *,lie_error *);
+lie_status lie_qwen_ple_pipeline_create_storage(const lie_qwen_model_weights *,lie_io *,lie_wake *,const lie_qwen_ple_pipeline_options *,lie_qwen_ple_storage,uint32_t deferred,lie_qwen_ple_pipeline **,lie_error *);
+lie_status lie_qwen_ple_pipeline_startup_plan_storage(const lie_qwen_model_weights *,lie_qwen_ple_storage,lie_qwen_ple_startup_sizes *,lie_error *);
 /* Original complete-table cold startup, separate from sparse row futures.
  * Plan admits all simultaneously live temporary readers/buffers/stacks before
  * GPU/weight loading. Enable creates metadata only. Each table starts at its

@@ -2,11 +2,16 @@
 # synapse-lie — Local Inference Engine
 
 The [current source gap matrix](docs/ALGORITHM-PARITY.md#current-remaining-implementation-gaps--2026-10-08)
-identifies remaining PLE RAM/SSD dispatch and concurrent staging differences,
-plus unsupported alternative checkpoint formats, TP2 and broader geometry.
-It distinguishes those implementation gaps from postponed validation and
-optional build artifacts. This assessment comes from original/native source
-correspondence; benchmark rates and equal output tokens do not establish 1:1.
+now records source corrections for PLE RAM/SSD dispatch and concurrent staging.
+`--ple-on-ssd` selects the original unique-row/1 MiB/16-worker read path, with
+no whole-table warmup; mapped RAM retains current asynchronous gathers and
+omits future lookups. Collective staging preserves individual stream segments,
+IDs-first upload and all HOST planes before DEVICE copies. The shared C17
+reactive owners retain their completion and cancellation contracts.
+These changes are unbuilt and untested. Alternative checkpoint formats, TP2,
+broader geometry and numerical correspondence items remain open; benchmarks
+stay deferred until implementation parity is resolved. Rates and equal output
+tokens do not establish 1:1. [Operation mapping](docs/ALGORITHM-PARITY.md#ple-storage-and-segment-source-conversion--2026-10-09).
 
 The native AR path is integrated, but whole-engine source parity remains open.
 The current [implementation-first criterion](docs/ALGORITHM-PARITY.md#implementation-correspondence-comes-first)

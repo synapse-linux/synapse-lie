@@ -9,12 +9,14 @@
 #include "lie/qwen_ple_weights.h"
 #include "lie/qwen_weight_sources.h"
 #include "lie/qwen_ple_host.h"
+#include "lie/row_read.h"
 #include <pthread.h>
 #include <float.h>
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 _Static_assert(sizeof(float)==4 && FLT_RADIX==2 && FLT_MANT_DIG==24,"IEEE binary32 required");
 struct lie_qwen_ple_weights {
     const lie_weight_index *index;lie_qwen_ngram *ngram;
@@ -423,4 +425,101 @@ lie_status lie_qwen_ple_host_gather(const lie_qwen_ple_host *h,const uint64_t *i
     for(uint32_t g=0;g<h->groups;++g) { r=lie_weight_mapping_check(h->maps[g],e);if(r!=LIE_OK)return r; }
     if(stats)*stats=(lie_affine4_gather_stats){count,0,result.jobs*3,result.source_bytes,result.staged_bytes};
     return LIE_OK;
+}
+
+/* SSDTable's model binding. Global row numbering follows shard insertion;
+ * shared C17 row_read owns the unique/read/inverse byte algorithm. */
+struct lie_qwen_ple_ssd {
+    pthread_t owner;const lie_qwen_ple_weights *weights;uint32_t groups,ready;
+    size_t metadata_bytes;lie_row_read_source *sources;lie_weight_source *files;int *fds;
+};
+static lie_status ssd_plan_known(const lie_qwen_ple_weights *w,uint32_t groups,uint32_t count,lie_qwen_ple_host_sizes *out,lie_error *e) {
+    if(!w || !out)return fail(e,LIE_INVALID,"Invalid SSD PLE plan");
+    size_t widths[]={w->head_dim/2,w->head_dim/16,w->head_dim/16};lie_row_read_sizes s;
+    lie_status r=lie_row_read_plan(w->shards,groups,widths,count,&s,e);if(r!=LIE_OK)return r;
+    lie_qwen_ple_host_sizes p={0};r=lie_affine4_plan(count,w->head_dim,0,&p.raw,e);if(r!=LIE_OK)return r;
+    size_t refs=(size_t)count*sizeof(lie_row_ref);
+    if(s.scratch_bytes>SIZE_MAX-refs)return fail(e,LIE_RESOURCE_LIMIT,"SSD PLE scratch overflows");
+    p.scratch_bytes=refs+s.scratch_bytes;
+    p.own_host_bytes=sizeof(lie_qwen_ple_ssd)+(size_t)w->shards*sizeof(lie_row_read_source)+(size_t)groups*(sizeof(lie_weight_source)+sizeof(int));
+    p.groups=groups;p.jobs_capacity=s.jobs_capacity;*out=p;return LIE_OK;
+}
+lie_status lie_qwen_ple_ssd_plan(const lie_qwen_ple_weights *w,uint32_t count,lie_qwen_ple_host_sizes *out,lie_error *e) {
+    const lie_weight_file *files[4096];uint32_t groups;uint64_t ignored;
+    lie_status r=host_groups(w,files,&groups,&ignored,e);if(r!=LIE_OK)return r;
+    return ssd_plan_known(w,groups,count,out,e);
+}
+lie_status lie_qwen_ple_ssd_create(const lie_qwen_ple_weights *w,uint64_t budget,lie_qwen_ple_ssd **out,lie_error *e) {
+    if(!out || *out)return fail(e,LIE_INVALID,"Invalid SSD PLE destination");
+    const lie_weight_file *files[4096];uint32_t groups;uint64_t ignored;
+    lie_status r=host_groups(w,files,&groups,&ignored,e);if(r!=LIE_OK)return r;
+    lie_qwen_ple_host_sizes p;r=ssd_plan_known(w,groups,1,&p,e);if(r!=LIE_OK)return r;
+    if(p.own_host_bytes>budget)return fail(e,LIE_RESOURCE_LIMIT,"SSD PLE metadata exceeds budget");
+    lie_qwen_ple_ssd *s=calloc(1,p.own_host_bytes);if(!s)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate SSD PLE metadata");
+    s->owner=pthread_self();s->weights=w;s->groups=groups;s->metadata_bytes=p.own_host_bytes;
+    s->sources=(lie_row_read_source *)(s+1);s->files=(lie_weight_source *)(s->sources+w->shards);s->fds=(int *)(s->files+groups);
+    for(uint32_t g=0;g<groups;++g)s->fds[g]=-1;
+    *out=s; /* Failed creation keeps all already opened descriptors reachable. */
+    for(uint32_t i=0;i<w->shards;++i) {
+        lie_weight_source components[3];r=lie_affine4_sources(w->table[i],components,e);if(r!=LIE_OK)return r;
+        uint32_t g=0;while(g<groups && files[g]!=components[0].file)++g;
+        if(g==groups)return fail(e,LIE_INVALID,"SSD PLE source group changed");
+        if(s->fds[g]<0) {
+            s->files[g]=(lie_weight_source){files[g],0,lie_weight_source_file_bytes(components)};
+            r=lie_weight_source_open_random(s->files+g,s->fds+g,e);if(r!=LIE_OK)return r;
+        }
+        s->sources[i]=(lie_row_read_source){.group=g,.rows=lie_affine4_rows(w->table[i])};
+        for(unsigned k=0;k<3;++k)s->sources[i].offsets[k]=components[k].offset;
+    }
+    s->ready=1;return LIE_OK;
+}
+lie_status lie_qwen_ple_ssd_gather_layout(const lie_qwen_ple_ssd *s,uint32_t count,lie_qwen_ple_host_sizes *out,lie_error *e) {
+    if(!s || !s->ready)return fail(e,LIE_INVALID,"SSD PLE binding is incomplete");
+    return ssd_plan_known(s->weights,s->groups,count,out,e);
+}
+static lie_status ssd_read(void *context,uint32_t group,uint64_t offset,void *out,size_t bytes,lie_error *e) {
+    const lie_qwen_ple_ssd *s=context;
+    if(group>=s->groups)return fail(e,LIE_INVALID,"SSD read group is outside binding");
+    return lie_weight_source_read_fd(s->files+group,s->fds[group],offset,out,bytes,e);
+}
+lie_status lie_qwen_ple_ssd_gather(const lie_qwen_ple_ssd *s,const uint64_t *ids,uint32_t count,
+    void *out,size_t bytes,void *scratch,size_t scratch_bytes,lie_affine4_gather_stats *stats,const lie_io_batch *io,lie_error *e) {
+    lie_qwen_ple_host_sizes p;lie_status r=lie_qwen_ple_ssd_gather_layout(s,count,&p,e);if(r!=LIE_OK)return r;
+    const lie_qwen_ple_weights *w=s->weights;
+    if(!w->checked)return fail(e,LIE_INVALID,"SSD PLE hash constants have not been verified");
+    if(bytes<p.raw.bytes || scratch_bytes<p.scratch_bytes)return fail(e,LIE_BUFFER_SMALL,"SSD PLE gather storage is too small");
+    if(!ids || (uintptr_t)ids%8 || (size_t)count*8>UINTPTR_MAX-(uintptr_t)ids || !out || p.raw.bytes>UINTPTR_MAX-(uintptr_t)out ||
+       !scratch || (uintptr_t)scratch%8 || p.scratch_bytes>UINTPTR_MAX-(uintptr_t)scratch ||
+       (stats && ((uintptr_t)stats%_Alignof(lie_affine4_gather_stats) || sizeof(*stats)>UINTPTR_MAX-(uintptr_t)stats)) ||
+       (io && ((uintptr_t)io%_Alignof(lie_io_batch) || sizeof(*io)>UINTPTR_MAX-(uintptr_t)io || !io->run)))
+        return fail(e,LIE_INVALID,"Invalid SSD PLE gather spans");
+    const void *ptrs[]={ids,out,scratch,stats,io};size_t extents[]={(size_t)count*8,p.raw.bytes,p.scratch_bytes,stats?sizeof(*stats):0,io?sizeof(*io):0};
+    for(unsigned i=0;i<5;++i) {
+        if(overlaps(ptrs[i],extents[i],s,s->metadata_bytes) || overlaps(ptrs[i],extents[i],w,sizeof(*w)))return fail(e,LIE_INVALID,"SSD PLE span overlaps metadata");
+        for(unsigned j=0;j<i;++j)if(overlaps(ptrs[i],extents[i],ptrs[j],extents[j]))return fail(e,LIE_INVALID,"SSD PLE spans overlap");
+    }
+    for(uint32_t i=0;i<count;++i)if(ids[i]>=w->layout.table_rows)return fail(e,LIE_INVALID,"SSD PLE row is outside table");
+    lie_row_ref *refs=scratch;
+    for(uint32_t i=0;i<count;++i) {
+        uint32_t lo=0,hi=w->shards;
+        while(lo<hi) {uint32_t mid=lo+(hi-lo)/2;if(ids[i]<w->ends[mid])hi=mid;else lo=mid+1;}
+        refs[i]=(lie_row_ref){lo,(uint32_t)(ids[i]-(lo?w->ends[lo-1]:0))};
+    }
+    size_t widths[]={w->head_dim/2,w->head_dim/16,w->head_dim/16},ref_bytes=(size_t)count*sizeof(*refs);
+    lie_row_read_stats result;
+    r=lie_row_read(s->sources,w->shards,s->groups,widths,refs,count,out,bytes,(char *)scratch+ref_bytes,scratch_bytes-ref_bytes,ssd_read,(void *)s,&result,io,e);
+    if(r!=LIE_OK)return r;
+    for(uint32_t g=0;g<s->groups;++g) {r=lie_weight_source_check(s->files+g,e);if(r!=LIE_OK)return r;}
+    if(stats)*stats=(lie_affine4_gather_stats){result.rows,result.unique_rows,result.read_calls,result.source_bytes,result.staged_bytes};
+    return LIE_OK;
+}
+lie_status lie_qwen_ple_ssd_close(lie_qwen_ple_ssd **out,lie_error *e) {
+    if(!out)return fail(e,LIE_INVALID,"Missing SSD PLE handle");
+    lie_qwen_ple_ssd *s=*out;if(!s)return LIE_OK;
+    if(!pthread_equal(s->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"SSD PLE belongs to another thread");
+    s->ready=0;
+    /* Linux close consumes the descriptor even on EINTR/EIO. Never retry an
+     * already consumed numeric fd; other owned descriptors remain reachable. */
+    for(uint32_t g=s->groups;g--;)if(s->fds[g]>=0) {int fd=s->fds[g];s->fds[g]=-1;if(close(fd))return fail(e,LIE_BACKEND_FAILED,"Cannot close SSD PLE descriptor");}
+    free(s);*out=NULL;return LIE_OK;
 }

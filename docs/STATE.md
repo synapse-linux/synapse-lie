@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+SSD PLE storage owns checkpoint descriptors rather than whole-table mappings.
+The cold `PLE_MAP` boundary opens those descriptors after constant checks;
+the subsequent scale and `PLE` boundaries remain, with immediate no-read
+startup completion for SSD. Close drains read-ahead/current consumers and the
+gather pool before descriptor release; a failed Linux close never retries the
+consumed numeric descriptor. RAM future lookup is disabled while current
+gathers retain their asynchronous owner. Collective staging holds one current
+segment per role, copies disjoint segment slices and records the staging event
+only after the batch's final segment. Cancellation after earlier copies keeps
+later I/O and pinned storage alive until retirement. Prefix/KV state formats
+are unaffected by this table-storage selection. Source is unbuilt and checks
+are deferred. [Mapping](ALGORITHM-PARITY.md#ple-storage-and-segment-source-conversion--2026-10-09).
+
 The optional PLE embedding scale is immutable model metadata, passed into
 inference/capture descriptors. Its cold-loading HOST copy uses retained owner
 storage, never a stack destination; failed synchronization keeps that storage

@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Native GPU cold-loading coordinator
 
+The additive storage-selected PLE pipeline now supports the original SSD route.
+For SSD, `PLE_MAP` opens independent RANDOM buffered file descriptors after
+constant checks, scale preparation keeps its existing position, and `PLE`
+completes without whole-table page reads. Cold table scratch/source/readers
+and mapped bytes are zero; sparse gather scratch/queues remain admitted by the
+pipeline. Page locking is a no-op for SSD. Descriptor/pipeline failure ownership
+and the shared reactive coordinator remain. This source is unbuilt and untested.
+[Operation mapping](ALGORITHM-PARITY.md#ple-storage-and-segment-source-conversion--2026-10-09).
+
 Current source additionally restores the optional table-scale operation between
 mapping and prefetch. `PLE_MAP` opens the table without starting reads;
 `lie_cuda_qwen_ple_scale` performs the original device `.float()` and retired

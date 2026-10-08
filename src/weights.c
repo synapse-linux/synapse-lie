@@ -179,6 +179,18 @@ lie_status lie_weight_source_tensor(const lie_weight_file *f,size_t i,uint64_t o
     lie_weight_source s={f,f->data_offset+f->tensors[i].offset+offset,bytes};
     lie_status r=lie_weight_source_check(&s,e);if(r==LIE_OK)*out=s;return r;
 }
+lie_status lie_weight_source_open_random(const lie_weight_source *s,int *out,lie_error *e) {
+    if(!out)return fail(e,LIE_INVALID,"Missing SSD checkpoint descriptor destination");
+    lie_status r=lie_weight_source_check(s,e);if(r!=LIE_OK)return r;
+    char path[64];int n=snprintf(path,sizeof(path),"/proc/self/fd/%d",s->file->fd);
+    if(n<=0 || (size_t)n>=sizeof(path))return fail(e,LIE_INVALID,"Pinned SSD descriptor path overflows");
+    int fd=open(path,O_RDONLY|O_CLOEXEC);
+    if(fd<0)return fail(e,LIE_BACKEND_FAILED,"Cannot open pinned SSD checkpoint");
+    if(!same_file(fd,&s->file->identity) || posix_fadvise(fd,0,0,POSIX_FADV_RANDOM)) {
+        close(fd);return fail(e,LIE_BACKEND_FAILED,"SSD checkpoint identity or random-read advice failed");
+    }
+    *out=fd;return LIE_OK;
+}
 lie_status lie_weight_source_open_direct(const lie_weight_source *s,int *out,uint32_t *refused,lie_error *e) {
     if(!out || !refused)return fail(e,LIE_INVALID,"Missing direct checkpoint descriptor destination");
     lie_status r=lie_weight_source_check(s,e);if(r!=LIE_OK)return r;*refused=0;
@@ -285,6 +297,14 @@ static bool read_all(int fd, uint64_t offset, void *dst, size_t bytes) {
         p+=n; bytes-=(size_t)n; offset+=(uint64_t)n;
     }
     return true;
+}
+lie_status lie_weight_source_read_fd(const lie_weight_source *s,int fd,uint64_t offset,void *dst,size_t bytes,lie_error *e) {
+    lie_status r=lie_weight_source_check(s,e);if(r!=LIE_OK)return r;
+    if(fd<0 || (!dst && bytes) || offset>s->bytes || bytes>s->bytes-offset)
+        return fail(e,LIE_INVALID,"SSD checkpoint read exceeds its source extent");
+    if(!same_file(fd,&s->file->identity) || !read_all(fd,s->offset+offset,dst,bytes) || !same_file(fd,&s->file->identity))
+        return fail(e,LIE_BACKEND_FAILED,"SSD checkpoint read failed or its identity changed");
+    return LIE_OK;
 }
 lie_status lie_weight_source_read(const lie_weight_source *s,uint64_t offset,void *dst,size_t bytes,lie_error *e) {
     lie_status r=lie_weight_source_check(s,e);if(r!=LIE_OK)return r;

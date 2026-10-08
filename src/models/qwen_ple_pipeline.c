@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_ple_pipeline.h"
 #include "lie/qwen_ple_host.h"
+#include "lie/row_read.h"
 #include <pthread.h>
 #include <stdatomic.h>
 #include <stdio.h>
@@ -8,7 +9,7 @@
 #include <string.h>
 typedef struct { void *raw,*scratch;size_t bytes;lie_affine4_gather_stats stats; } rows;
 typedef struct {
-    const lie_qwen_ple_weights *weights;lie_qwen_ple_host *host;lie_io *future;lie_read_ahead *ahead;lie_io_pool *gather;
+    const lie_qwen_ple_weights *weights;lie_qwen_ple_host *host;lie_qwen_ple_ssd *ssd;lie_io *future;lie_read_ahead *ahead;lie_io_pool *gather;
     uint32_t heads;size_t raw_bytes,scratch_bytes;rows buffers[256];
     size_t host_bytes;
     struct lie_qwen_ple_pipeline *owner;
@@ -18,7 +19,7 @@ typedef struct {
 struct lie_qwen_ple_pipeline {
     pthread_t owner;const lie_qwen_model_weights *model;lie_io *direct;lie_wake *wake;
     lie_qwen_ple_pipeline_options options;lie_qwen_ple_pipeline_sizes sizes;
-    uint32_t count,borrowers,stopping,deferred;
+    uint32_t count,borrowers,stopping,deferred;lie_qwen_ple_storage storage;
     atomic_uint_fast64_t source_bytes,staged_bytes;
     lie_qwen_ple_startup_state startup;
     table tables[LIE_QWEN_MLX_PLE_LAYERS];
@@ -48,9 +49,10 @@ static void account(atomic_uint_fast64_t *value,uint64_t bytes) {
     uint_fast64_t old=atomic_load_explicit(value,memory_order_relaxed);
     while(!atomic_compare_exchange_weak_explicit(value,&old,saturated(old,bytes),memory_order_relaxed,memory_order_relaxed)) {}
 }
-static lie_status layout(const lie_qwen_model_weights *model,const lie_qwen_ple_pipeline_options *o,uint32_t deferred,pipeline_layout *p,lie_error *e) {
+static lie_status layout(const lie_qwen_model_weights *model,const lie_qwen_ple_pipeline_options *o,uint32_t deferred,lie_qwen_ple_storage storage,pipeline_layout *p,lie_error *e) {
     const lie_qwen_mlx_config *c=lie_qwen_model_weights_config(model);
-    if(!c || !o || !o->max_rows || o->max_rows>65535 || o->slots<4 || o->slots>256 || !o->gather_workers || o->gather_workers>64)
+    if(!c || !o || !o->max_rows || o->max_rows>65535 || o->slots<4 || o->slots>256 || !o->gather_workers || o->gather_workers>64 ||
+       deferred>1 || (storage!=LIE_QWEN_PLE_MAPPED && storage!=LIE_QWEN_PLE_SSD) || (storage==LIE_QWEN_PLE_SSD && o->gather_workers!=LIE_ROW_READ_WORKERS))
         return fail(e,LIE_INVALID,"Invalid PLE pipeline plan");
     *p=(pipeline_layout){0};uint64_t heap=sizeof(lie_qwen_ple_pipeline),keys=0,queues=0;
     lie_io_options io={o->slots,lie_read_ahead_argument_bytes(),SIZE_MAX,1};size_t queue_bytes;
@@ -60,7 +62,7 @@ static lie_status layout(const lie_qwen_model_weights *model,const lie_qwen_ple_
         const lie_qwen_ple_weights *w=lie_qwen_model_weights_ple(model,i);lie_qwen_ngram_info n;
         lie_status r=lie_qwen_ngram_get_info(lie_qwen_ple_weights_ngram(w),&n,e);if(r!=LIE_OK)return r;
         uint64_t count=(uint64_t)o->max_rows*n.heads;if(count>UINT32_MAX || count>SIZE_MAX/8)return fail(e,LIE_INVALID,"PLE pipeline row count overflows");
-        lie_qwen_ple_host_sizes host;r=deferred?lie_qwen_ple_host_plan_native(w,(uint32_t)count,o->gather_workers,&host,e):
+        lie_qwen_ple_host_sizes host;r=storage==LIE_QWEN_PLE_SSD?lie_qwen_ple_ssd_plan(w,(uint32_t)count,&host,e):deferred?lie_qwen_ple_host_plan_native(w,(uint32_t)count,o->gather_workers,&host,e):
             lie_qwen_ple_host_plan(w,(uint32_t)count,o->gather_workers,&host,e);if(r!=LIE_OK)return r;
         lie_affine4_layout raw=host.raw;p->scratch_bytes[i]=host.scratch_bytes;p->host_bytes[i]=host.own_host_bytes;p->jobs[i]=host.jobs_capacity;
         p->mapped_virtual_bytes=saturated(p->mapped_virtual_bytes,host.mapped_virtual_bytes);
@@ -80,30 +82,36 @@ static lie_status layout(const lie_qwen_model_weights *model,const lie_qwen_ple_
 }
 lie_status lie_qwen_ple_pipeline_plan(const lie_qwen_model_weights *m,const lie_qwen_ple_pipeline_options *o,lie_qwen_ple_pipeline_sizes *out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing PLE pipeline size output");
-    pipeline_layout p;lie_status r=layout(m,o,0,&p,e);if(r==LIE_OK)*out=p.sizes;return r;
+    pipeline_layout p;lie_status r=layout(m,o,0,LIE_QWEN_PLE_MAPPED,&p,e);if(r==LIE_OK)*out=p.sizes;return r;
 }
 lie_status lie_qwen_ple_pipeline_plan_deferred(const lie_qwen_model_weights *m,const lie_qwen_ple_pipeline_options *o,lie_qwen_ple_pipeline_sizes *out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing deferred PLE pipeline size output");
-    pipeline_layout p;lie_status r=layout(m,o,1,&p,e);if(r==LIE_OK)*out=p.sizes;return r;
+    pipeline_layout p;lie_status r=layout(m,o,1,LIE_QWEN_PLE_MAPPED,&p,e);if(r==LIE_OK)*out=p.sizes;return r;
+}
+lie_status lie_qwen_ple_pipeline_plan_storage(const lie_qwen_model_weights *m,const lie_qwen_ple_pipeline_options *o,lie_qwen_ple_storage storage,uint32_t deferred,lie_qwen_ple_pipeline_sizes *out,lie_error *e) {
+    if(!out)return fail(e,LIE_INVALID,"Missing storage-selected PLE plan");
+    pipeline_layout p;lie_status r=layout(m,o,deferred,storage,&p,e);if(r==LIE_OK)*out=p.sizes;return r;
 }
 static lie_status read_rows(const lie_io_task *task,const void *key,size_t bytes,uint32_t slot,void *context,lie_error *e) {
     table *t=context;
     if(bytes%8 || !bytes || bytes/8>UINT32_MAX || slot>=t->owner->options.slots || bytes/8%t->heads)return fail(e,LIE_INVALID,"Invalid PLE future byte key");
     if(lie_io_task_cancelled(task))return LIE_CANCELLED;
     rows *b=&t->buffers[slot];b->stats=(lie_affine4_gather_stats){0};b->bytes=0;lie_qwen_ple_host_sizes shape;
-    lie_status r=lie_qwen_ple_host_gather_layout(t->host,(uint32_t)(bytes/8),&shape,e);if(r!=LIE_OK)return r;
+    uint32_t ssd=t->owner->storage==LIE_QWEN_PLE_SSD;
+    lie_status r=ssd?lie_qwen_ple_ssd_gather_layout(t->ssd,(uint32_t)(bytes/8),&shape,e):lie_qwen_ple_host_gather_layout(t->host,(uint32_t)(bytes/8),&shape,e);if(r!=LIE_OK)return r;
     if(shape.raw.bytes>t->raw_bytes || shape.scratch_bytes>t->scratch_bytes)return fail(e,LIE_INVALID,"PLE future exceeds planned buffers");
-    const lie_io_batch *shared=t->owner->options.gather_workers>1 && bytes/8>=1024?lie_io_pool_batch(t->gather):NULL;
-    r=lie_qwen_ple_host_gather(t->host,key,(uint32_t)(bytes/8),b->raw,t->raw_bytes,b->scratch,t->scratch_bytes,&b->stats,shared,e);
+    const lie_io_batch *shared=ssd || (t->owner->options.gather_workers>1 && bytes/8>=1024)?lie_io_pool_batch(t->gather):NULL;
+    r=ssd?lie_qwen_ple_ssd_gather(t->ssd,key,(uint32_t)(bytes/8),b->raw,t->raw_bytes,b->scratch,t->scratch_bytes,&b->stats,shared,e):
+        lie_qwen_ple_host_gather(t->host,key,(uint32_t)(bytes/8),b->raw,t->raw_bytes,b->scratch,t->scratch_bytes,&b->stats,shared,e);
     if(r==LIE_OK) { b->bytes=shape.raw.bytes;account(&t->owner->source_bytes,b->stats.source_bytes);account(&t->owner->staged_bytes,b->stats.staged_bytes); }
     return r;
 }
 static lie_status create(const lie_qwen_model_weights *m,lie_io *direct,lie_wake *wake,const lie_qwen_ple_pipeline_options *o,
-    uint32_t deferred,lie_qwen_ple_pipeline **out,lie_error *e) {
+    uint32_t deferred,lie_qwen_ple_storage storage,lie_qwen_ple_pipeline **out,lie_error *e) {
     if(!out || *out || !direct || !wake)return fail(e,LIE_INVALID,"Invalid PLE pipeline destination");
     if(!lie_io_is_owner(direct))return fail(e,LIE_WRONG_OWNER,"PLE direct I/O belongs to another thread");
     if(lie_io_notice(direct)!=wake)return fail(e,LIE_INVALID,"PLE direct queue has a different reactor notice");
-    pipeline_layout l;lie_status r=layout(m,o,deferred,&l,e);if(r!=LIE_OK)return r;
+    pipeline_layout l;lie_status r=layout(m,o,deferred,storage,&l,e);if(r!=LIE_OK)return r;
     if(l.sizes.total_bytes>o->host_budget_bytes)return fail(e,LIE_RESOURCE_LIMIT,"PLE pipeline exceeds host memory budget");
     lie_io_state io;if(lie_io_snapshot(direct,&io)!=LIE_IO_OK || io.stopping || io.capacity<l.sizes.tables || io.argument_bytes<lie_read_ahead_argument_bytes())return fail(e,LIE_INVALID,"PLE pipeline requires compatible direct I/O");
     uint64_t core_bytes=0;
@@ -112,13 +120,13 @@ static lie_status create(const lie_qwen_model_weights *m,lie_io *direct,lie_wake
         core_bytes+=l.pool_bytes[i]+l.host_bytes[i];
     }
     lie_qwen_ple_pipeline *p=calloc(1,(size_t)(l.sizes.own_host_bytes-core_bytes));if(!p)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate PLE pipeline buffers");
-    p->owner=pthread_self();p->model=m;p->direct=direct;p->wake=wake;p->options=*o;p->sizes=l.sizes;p->count=l.sizes.tables;p->deferred=deferred;
+    p->owner=pthread_self();p->model=m;p->direct=direct;p->wake=wake;p->options=*o;p->sizes=l.sizes;p->count=l.sizes.tables;p->deferred=deferred;p->storage=storage;
     atomic_init(&p->source_bytes,0);atomic_init(&p->staged_bytes,0);*out=p;
     for(uint32_t i=0;i<p->count;++i) {
         table *t=&p->tables[i];t->owner=p;t->weights=lie_qwen_model_weights_ple(m,i);t->heads=l.heads[i];t->raw_bytes=l.raw_bytes[i];t->scratch_bytes=l.scratch_bytes[i];
         for(uint32_t j=0;j<o->slots;++j)t->buffers[j]=(rows){.raw=(char*)p+l.raw_offset[i]+j*t->raw_bytes,.scratch=(char*)p+l.scratch_offset[i]+j*t->scratch_bytes};
         t->host_bytes=l.host_bytes[i];
-        if(!deferred) {r=lie_qwen_ple_host_create(t->weights,o->gather_workers,t->host_bytes,&t->host,e);if(r!=LIE_OK)return r;}
+        if(!deferred) {r=storage==LIE_QWEN_PLE_SSD?lie_qwen_ple_ssd_create(t->weights,t->host_bytes,&t->ssd,e):lie_qwen_ple_host_create(t->weights,o->gather_workers,t->host_bytes,&t->host,e);if(r!=LIE_OK)return r;}
         lie_io_pool_options pool={o->gather_workers,l.pool_bytes[i]};r=lie_io_pool_create_sized(&pool,l.jobs[i],wake,&t->gather,e);if(r!=LIE_OK)return r;
         lie_io_options queue={o->slots,lie_read_ahead_argument_bytes(),SIZE_MAX,1};
         if(lie_io_create_notified(&queue,wake,&t->future)!=LIE_IO_OK)return fail(e,LIE_BACKEND_FAILED,"Cannot create PLE future I/O queue");
@@ -128,12 +136,15 @@ static lie_status create(const lie_qwen_model_weights *m,lie_io *direct,lie_wake
 }
 lie_status lie_qwen_ple_pipeline_create(const lie_qwen_model_weights *m,lie_io *direct,lie_wake *wake,
     const lie_qwen_ple_pipeline_options *o,lie_qwen_ple_pipeline **out,lie_error *e) {
-    return create(m,direct,wake,o,0,out,e);
+    return create(m,direct,wake,o,0,LIE_QWEN_PLE_MAPPED,out,e);
 }
 lie_status lie_qwen_ple_pipeline_create_deferred(const lie_qwen_model_weights *m,lie_io *direct,lie_wake *wake,
     const lie_qwen_ple_pipeline_options *o,lie_qwen_ple_pipeline **out,lie_error *e) {
-    return create(m,direct,wake,o,1,out,e);
+    return create(m,direct,wake,o,1,LIE_QWEN_PLE_MAPPED,out,e);
 }
+lie_qwen_ple_storage lie_qwen_ple_pipeline_storage(const lie_qwen_ple_pipeline *p) {return p?p->storage:LIE_QWEN_PLE_MAPPED;}
+lie_status lie_qwen_ple_pipeline_create_storage(const lie_qwen_model_weights *m,lie_io *direct,lie_wake *wake,const lie_qwen_ple_pipeline_options *o,
+    lie_qwen_ple_storage storage,uint32_t deferred,lie_qwen_ple_pipeline **out,lie_error *e) {return create(m,direct,wake,o,deferred,storage,out,e);}
 lie_status lie_qwen_ple_pipeline_pin(lie_qwen_ple_pipeline *p,const lie_qwen_model_weights *m,lie_io *q,uint32_t max_rows,lie_error *e) {
     lie_status r=owner(p,e);if(r!=LIE_OK)return r;
     if(p->startup.enabled || p->deferred) {r=lie_qwen_ple_pipeline_startup_ready(p,e);if(r!=LIE_OK)return r;}
@@ -148,9 +159,14 @@ lie_status lie_qwen_ple_pipeline_unpin(lie_qwen_ple_pipeline *p,lie_error *e) {
 }
 lie_wake *lie_qwen_ple_pipeline_wake(const lie_qwen_ple_pipeline *p) { return p?p->wake:NULL; }
 lie_status lie_qwen_ple_pipeline_startup_plan(const lie_qwen_model_weights *m,lie_qwen_ple_startup_sizes *out,lie_error *e) {
+    return lie_qwen_ple_pipeline_startup_plan_storage(m,LIE_QWEN_PLE_MAPPED,out,e);
+}
+lie_status lie_qwen_ple_pipeline_startup_plan_storage(const lie_qwen_model_weights *m,lie_qwen_ple_storage storage,lie_qwen_ple_startup_sizes *out,lie_error *e) {
     if(!m || !out)return fail(e,LIE_INVALID,"Missing original table startup plan");
     const lie_qwen_mlx_config *c=lie_qwen_model_weights_config(m);if(!c)return fail(e,LIE_INVALID,"Missing original table startup configuration");
     lie_qwen_ple_startup_sizes s={.tables=c->ple_count};
+    if(storage==LIE_QWEN_PLE_SSD) {*out=s;return LIE_OK;}
+    if(storage!=LIE_QWEN_PLE_MAPPED)return fail(e,LIE_INVALID,"Invalid PLE startup storage");
     for(uint32_t i=0;i<c->ple_count;++i) {
         lie_table_page_sizes pages;uint32_t count;lie_status r=lie_qwen_ple_host_page_plan(lie_qwen_model_weights_ple(m,i),&pages,&count,e);if(r!=LIE_OK)return r;
         lie_table_pages_io_sizes io;r=lie_table_pages_io_plan(&pages,&io,e);if(r!=LIE_OK)return r;
@@ -166,7 +182,7 @@ lie_status lie_qwen_ple_pipeline_startup_plan(const lie_qwen_model_weights *m,li
 lie_status lie_qwen_ple_pipeline_startup_enable(lie_qwen_ple_pipeline *p,uint64_t budget,lie_error *e) {
     lie_status r=owner(p,e);if(r!=LIE_OK)return r;
     if(p->startup.enabled || p->stopping || p->borrowers)return fail(e,LIE_INVALID,"Original table startup cannot be enabled now");
-    lie_qwen_ple_startup_sizes s;r=lie_qwen_ple_pipeline_startup_plan(p->model,&s,e);if(r!=LIE_OK)return r;
+    lie_qwen_ple_startup_sizes s;r=lie_qwen_ple_pipeline_startup_plan_storage(p->model,p->storage,&s,e);if(r!=LIE_OK)return r;
     if(s.total_bytes>budget)return fail(e,LIE_RESOURCE_LIMIT,"Original table startup exceeds admitted cold envelope");
     /* Check every sparse lane before making the new startup owner visible. */
     for(uint32_t i=0;i<p->count;++i) {
@@ -175,6 +191,7 @@ lie_status lie_qwen_ple_pipeline_startup_enable(lie_qwen_ple_pipeline *p,uint64_
         if(a.pending || a.ready || a.cached || a.consumers || a.stopping)return fail(e,LIE_INVALID,"Original table startup requires unused sparse lanes");
     }
     p->startup.enabled=1;p->startup.source_bytes=s.source_bytes;
+    if(p->storage==LIE_QWEN_PLE_SSD)return LIE_OK;
     for(uint32_t i=0;i<p->count;++i) {
         table *t=p->tables+i;lie_table_page_sizes shape;uint32_t count;
         r=lie_qwen_ple_host_page_plan(t->weights,&shape,&count,e);if(r!=LIE_OK)return r;
@@ -189,9 +206,13 @@ lie_status lie_qwen_ple_pipeline_startup_bind(lie_qwen_ple_pipeline *p,const lie
     lie_status r=owner(p,e);if(r!=LIE_OK)return r;
     if(p->model!=m || !p->startup.enabled || p->startup.sealed || p->stopping || p->borrowers || p->startup.started)
         return fail(e,LIE_INVALID,"Original table startup cannot bind this weight load");
-    for(uint32_t i=0;i<p->count;++i)if(!p->tables[i].page_ranges || !p->tables[i].page_count ||
-        (!p->deferred && !p->tables[i].pages) || (p->deferred && (p->tables[i].host || p->tables[i].pages)))
-        return fail(e,LIE_INVALID,"Original table startup construction is incomplete");
+    for(uint32_t i=0;i<p->count;++i) {
+        table *t=p->tables+i;
+        if(p->storage==LIE_QWEN_PLE_SSD) {
+            if(t->host || t->pages || t->page_ranges || (p->deferred?!!t->ssd:!t->ssd))return fail(e,LIE_INVALID,"Original SSD table startup construction is incomplete");
+        } else if(!t->page_ranges || !t->page_count || (!p->deferred && !t->pages) || (p->deferred && (t->host || t->pages)))
+            return fail(e,LIE_INVALID,"Original table startup construction is incomplete");
+    }
     return LIE_OK;
 }
 lie_status lie_qwen_ple_pipeline_startup_bind_deferred(lie_qwen_ple_pipeline *p,const lie_qwen_model_weights *m,lie_error *e) {
@@ -207,6 +228,11 @@ lie_status lie_qwen_ple_pipeline_startup_map(lie_qwen_ple_pipeline *p,uint32_t i
     if(t->page_mapped)return fail(e,LIE_INVALID,"Original PLE table is already mapped");
     if(p->deferred) {
         if(!lie_qwen_ple_weights_checked(t->weights))return fail(e,LIE_INVALID,"Original PLE mapping requires retired GPU constant checks");
+        if(p->storage==LIE_QWEN_PLE_SSD) {
+            if(t->ssd)return fail(e,LIE_INVALID,"Original PLE SSD source is already open");
+            r=lie_qwen_ple_ssd_create(t->weights,t->host_bytes,&t->ssd,e);if(r!=LIE_OK)goto failed_start;
+            t->page_mapped=1;return LIE_OK;
+        }
         if(t->host || t->pages || !t->page_ranges)return fail(e,LIE_INVALID,"Original PLE deferred mapping is incomplete or already started");
         r=lie_qwen_ple_host_create_native(t->weights,p->options.gather_workers,t->host_bytes,&t->host,e);if(r!=LIE_OK)goto failed_start;
         uint32_t capacity=t->page_count;
@@ -223,6 +249,9 @@ lie_status lie_qwen_ple_pipeline_startup_start(lie_qwen_ple_pipeline *p,uint32_t
         return fail(e,LIE_INVALID,"Invalid original table startup loading point");
     table *t=p->tables+i;
     if(!t->page_mapped) {r=lie_qwen_ple_pipeline_startup_map(p,i,e);if(r!=LIE_OK)return r;}
+    if(p->storage==LIE_QWEN_PLE_SSD) {
+        t->page_started=t->page_complete=1;t->page_status=LIE_OK;++p->startup.started;++p->startup.complete;return LIE_OK;
+    }
     r=lie_table_pages_io_start(t->pages,e);if(r!=LIE_OK)goto failed_start;
     t->page_started=1;++p->startup.started;return LIE_OK;
 failed_start:p->stopping=1;return r;
@@ -268,6 +297,7 @@ lie_status lie_qwen_ple_pipeline_startup_lock(lie_qwen_ple_pipeline *p,uint64_t 
     lie_status r=lie_qwen_ple_pipeline_startup_ready(p,e);if(r!=LIE_OK)return r;
     if(budget<estimate)return fail(e,LIE_INVALID,"Original table lock capacity plan underflows");
     if(p->startup.locks_attempted)return LIE_OK;
+    if(p->storage==LIE_QWEN_PLE_SSD) {p->startup.locks_attempted=1;return LIE_OK;}
     if(budget-estimate>=p->startup.source_bytes)for(uint32_t i=0;i<p->count;++i) {
         table *t=p->tables+i;uint32_t locked=0;
         r=lie_table_pages_lock(t->page_ranges,t->page_count,&t->page_locks,&locked,e);if(r!=LIE_OK)return r;
@@ -288,6 +318,7 @@ lie_status lie_qwen_ple_pipeline_admit(lie_qwen_ple_pipeline *p,uint32_t next,ui
     lie_status r=owner(p,e);if(r!=LIE_OK)return r;
     if(p->startup.enabled || p->deferred) {r=lie_qwen_ple_pipeline_startup_ready(p,e);if(r!=LIE_OK)return r;}
     if(!accepted || next>1 || p->stopping)return fail(e,LIE_INVALID,"Invalid PLE window admission");
+    if(p->storage==LIE_QWEN_PLE_MAPPED)next=0;
     *accepted=0;lie_io_state q;if(lie_io_snapshot(p->direct,&q)!=LIE_IO_OK || q.stopping)return fail(e,LIE_BACKEND_FAILED,"PLE direct queue is stopping");
     if(q.capacity-q.queued-q.running-q.ready-q.borrowed<p->count)return LIE_OK;
     if(q.submitted>UINT64_MAX-p->count)return fail(e,LIE_RESOURCE_LIMIT,"PLE direct ticket space is exhausted");
@@ -312,6 +343,8 @@ static lie_status table_input(lie_qwen_ple_pipeline *p,uint32_t ordinal,const ui
 }
 lie_status lie_qwen_ple_pipeline_prefetch(lie_qwen_ple_pipeline *p,uint32_t ordinal,const uint64_t *ids,uint32_t count,uint32_t *accepted,lie_error *e) {
     lie_status r=table_input(p,ordinal,ids,count,e);if(r!=LIE_OK)return r;
+    if(!accepted)return fail(e,LIE_INVALID,"Missing PLE prefetch admission destination");
+    if(p->storage==LIE_QWEN_PLE_MAPPED) {*accepted=1;return LIE_OK;}
     return lie_read_ahead_prefetch(p->tables[ordinal].ahead,ids,(size_t)count*8,accepted,e);
 }
 lie_status lie_qwen_ple_pipeline_gather(lie_qwen_ple_pipeline *p,uint32_t ordinal,const uint64_t *ids,uint32_t count,lie_qwen_ple_pipeline_ticket *out,uint32_t *accepted,lie_error *e) {
@@ -385,7 +418,10 @@ lie_status lie_qwen_ple_pipeline_close(lie_qwen_ple_pipeline **out,lie_error *e)
         }
         if(!t->ahead && !t->future) {
             r=lie_io_pool_close(&t->gather,e);if(r==LIE_INVALID)pending=1;else if(r!=LIE_OK)return r;
-            if(!t->gather) { r=lie_qwen_ple_host_close(&t->host,e);if(r!=LIE_OK)return r; }
+            if(!t->gather) {
+                r=lie_qwen_ple_host_close(&t->host,e);if(r!=LIE_OK)return r;
+                r=lie_qwen_ple_ssd_close(&t->ssd,e);if(r!=LIE_OK)return r;
+            }
         }
     }
     if(pending)return fail(e,LIE_INVALID,"PLE pipeline is waiting for actual I/O retirement");

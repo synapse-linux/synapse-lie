@@ -294,7 +294,8 @@ static lie_status ngram(lie_cuda_qwen_serial *p,lie_qwen_ngram_info *ni,const li
     return LIE_OK;
 }
 static lie_status forecast(lie_cuda_qwen_serial *p,const lie_cuda_qwen_serial_window *w,lie_error *e) {
-    if(!w->next_rows || !p->options.prefetch || !p->compute.c->ple_count)return LIE_OK;
+    if(!w->next_rows || !p->options.prefetch || !p->compute.c->ple_count ||
+       lie_qwen_ple_pipeline_storage(p->compute.pipeline)!=LIE_QWEN_PLE_SSD)return LIE_OK;
     const lie_qwen_ngram *ng;lie_qwen_ngram_info ni;TRY(ngram(p,&ni,&ng,e));
     int32_t history[32];for(uint32_t j=0;j<ni.n-1;++j)history[j]=(int32_t)p->compute.view.states[0].history[j];
     TRY(lie_qwen_ngram_history(ng,history,p->tokens,w->rows,history,e));

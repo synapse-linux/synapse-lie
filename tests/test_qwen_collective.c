@@ -45,6 +45,28 @@ static lie_cuda_qwen_collective *absorb_owner;
 static lie_cuda_qwen_collective *draft_owner;
 static lie_cuda_qwen_collective *verify_owner;
 static lie_cuda_sampling_streams *main_sampling;
+static lie_cuda_qwen_collective *ple_stage_owner;
+static uint32_t ple_stage_ids,ple_stage_gathers,ple_stage_copies;
+static void ple_stage_copy(void *dst,const void *src,size_t bytes,int kind) {
+    if(!ple_stage_owner || kind!=cudaMemcpyHostToDevice)return;
+    lie_qcol_batch *b=ple_stage_owner->batch+1;
+    if(dst==b->b.tensors[LIE_QWB_IDS].data) {assert(!ple_stage_ids && bytes==(size_t)b->rows*4);++ple_stage_ids;return;}
+    const unsigned host[]={LIE_QWB_PLE_HW,LIE_QWB_PLE_HS,LIE_QWB_PLE_HB},device[]={LIE_QWB_PLE_W,LIE_QWB_PLE_S,LIE_QWB_PLE_B};
+    uint64_t widths[]={cfg.ple_dim/2,cfg.ple_dim/16,cfg.ple_dim/16};
+    for(unsigned k=0;k<3;++k) {
+        uintptr_t at=(uintptr_t)dst,base=(uintptr_t)b->b.tensors[device[k]].data;
+        if(at<base || at-base>=b->b.tensors[device[k]].bytes)continue;
+        unsigned segment=ple_stage_copies/3;assert(segment<b->count && ple_stage_ids==1 && ple_stage_gathers==segment+1 && k==ple_stage_copies%3);
+        lie_qcol_segment s=b->segments[segment];assert(at-base==(uint64_t)s.at*widths[k] && bytes==(size_t)s.rows*widths[k]);
+        assert(src==(const char *)b->b.tensors[host[k]].data+(size_t)s.at*widths[k]);
+        /* Every HOST component is ready before the first DEVICE copy. */
+        for(unsigned j=0;j<3;++j) {
+            const unsigned char *data=(const unsigned char *)b->b.tensors[host[j]].data+(size_t)s.at*widths[j];
+            for(size_t i=0;i<(size_t)s.rows*widths[j];++i)assert(data[i]==(unsigned char)(17+segment*3+j));
+        }
+        ++ple_stage_copies;return;
+    }
+}
 static int main_sample_read(void *,const void *,size_t);
 lie_status lie_cuda_index_i64_launch(const lie_cuda_index_args *a,const lie_cuda_index_sizes *z,lie_error *e) {
     (void)e;assert(z->block_threads==128 && z->thread_work==4 && a->elements==z->elements);++queued;return LIE_OK;
@@ -123,6 +145,7 @@ cudaError_t cudaMemcpy2DAsync(void *dst,size_t dp,const void *src,size_t sp,size
 }
 cudaError_t cudaMemcpyAsync(void *dst,const void *src,size_t n,int kind,cudaStream_t stream) {
     assert(n && stream==compute_stream);if(fault())return cudaErrorUnknown;
+    ple_stage_copy(dst,src,n,kind);
     if(kind==cudaMemcpyDeviceToHost && main_sampling && main_sample_read(dst,src,n))return cudaSuccess;
     if(kind==cudaMemcpyDeviceToHost && n!=4)return packet_fixture_copy(dst,src,n);
     if(draft_owner && kind==cudaMemcpyDeviceToDevice) {
@@ -232,12 +255,21 @@ lie_status lie_cuda_qwen_weights_pin(lie_cuda_qwen_weights *w,lie_error *e) {(vo
 lie_status lie_cuda_qwen_weights_unpin(lie_cuda_qwen_weights *w,lie_error *e) {(void)w;(void)e;assert(weight_pins);--weight_pins;return LIE_OK;}
 lie_status lie_cuda_qwen_weights_snapshot(lie_cuda_qwen_weights *w,lie_cuda_qwen_weight_state *out,lie_error *e) {(void)w;(void)e;*out=(lie_cuda_qwen_weight_state){.ready=1};return LIE_OK;}
 static struct {void *raw;size_t bytes;unsigned active,cancelled;} reads[2];
+lie_qwen_ple_storage lie_qwen_ple_pipeline_storage(const lie_qwen_ple_pipeline *p) {(void)p;return LIE_QWEN_PLE_SSD;}
 lie_status lie_qwen_ple_pipeline_pin(lie_qwen_ple_pipeline *p,const lie_qwen_model_weights *w,lie_io *io,uint32_t rows,lie_error *e) {(void)p;(void)w;(void)io;(void)rows;(void)e;++pipeline_pins;return LIE_OK;}
 lie_status lie_qwen_ple_pipeline_unpin(lie_qwen_ple_pipeline *p,lie_error *e) {(void)p;(void)e;assert(pipeline_pins);--pipeline_pins;return LIE_OK;}
 lie_status lie_qwen_ple_pipeline_gather(lie_qwen_ple_pipeline *p,uint32_t ordinal,const uint64_t *ids,uint32_t n,lie_qwen_ple_pipeline_ticket *out,uint32_t *yes,lie_error *e) {
     gather_order=++read_order;
     (void)ordinal;(void)ids;unsigned i=reads[0].active?1:0;assert(!reads[i].active);lie_affine4_layout l;size_t scratch;require(lie_qwen_ple_weights_gather_layout(NULL,n,&l,&scratch,e),e);
-    reads[i].raw=calloc(1,l.bytes);assert(reads[i].raw);reads[i].bytes=l.bytes;reads[i].active=1;reads[i].cancelled=0;*out=(lie_qwen_ple_pipeline_ticket){.owner=p,.ordinal=i};*yes=1;return LIE_OK;
+    reads[i].raw=calloc(1,l.bytes);assert(reads[i].raw);reads[i].bytes=l.bytes;reads[i].active=1;reads[i].cancelled=0;
+    if(ple_stage_owner) {
+        lie_qcol_batch *b=ple_stage_owner->batch+1;assert(ple_stage_gathers<b->count && ple_stage_ids==1);
+        unsigned segment=ple_stage_gathers++;assert(n==b->segments[segment].rows*cfg.ngram_heads*2 && ple_stage_copies==segment*3);
+        size_t offsets[]={0,l.scales_offset,l.biases_offset,l.bytes};
+        for(unsigned k=0;k<3;++k)memset((char *)reads[i].raw+offsets[k],17+segment*3+k,offsets[k+1]-offsets[k]);
+        if(segment==1)wait_io=1;
+    }
+    *out=(lie_qwen_ple_pipeline_ticket){.owner=p,.ordinal=i};*yes=1;return LIE_OK;
 }
 lie_status lie_qwen_ple_pipeline_prefetch(lie_qwen_ple_pipeline *p,uint32_t ordinal,const uint64_t *ids,uint32_t n,uint32_t *yes,lie_error *e) {(void)p;(void)ordinal;(void)e;assert(ids && n);prefetch_order=++read_order;if(fail_prefetch)return LIE_BACKEND_FAILED;*yes=1;return LIE_OK;}
 lie_status lie_qwen_ple_pipeline_observe(lie_qwen_ple_pipeline *p,lie_qwen_ple_pipeline_ticket t,lie_qwen_ple_pipeline_result *out,lie_error *e) {
@@ -883,6 +915,30 @@ static void verification_controls(unsigned quiet) {
 }
 #include "sampling_streams_collective_fixture.h"
 #include "request_round_collective_fixture.h"
+static void ple_stage_controls(void) {
+    lie_error e={0};lie_cuda_memory_options mem={1,sizeof(mem),{1,sizeof(lie_cache_pool_options),4096,256,UINT64_C(64)<<30},UINT64_MAX};
+    lie_cuda_qwen_collective_options o={LIE_CUDA_QWEN_COLLECTIVE_ABI,sizeof(o),5,6,512,16391,8,UINT64_MAX,UINT64_MAX,UINT64_MAX};
+    int32_t tokens[]={1,2,3,4,5,6,7,8};
+    for(unsigned cancel=0;cancel<2;++cancel) {
+        lie_cuda_memory *m=NULL;lie_cuda_qwen_collective *p=NULL;
+        require(lie_cuda_memory_create(&mem,&m,&e),&e);require(lie_cuda_qwen_collective_create((void *)1,m,(void *)1,(void *)1,&o,&p,&e),&e);
+        uint32_t a=admit(p,3,8),b=admit(p,5,8);lie_cuda_qwen_collective_window windows[]={{a,1,3,1,tokens},{b,1,5,1,tokens+3}};
+        require(lie_cuda_qwen_collective_make_room(p,&e),&e);ple_stage_ids=ple_stage_gathers=ple_stage_copies=0;ple_stage_owner=p;
+        require(lie_cuda_qwen_collective_begin(p,windows,2,&e),&e);
+        assert(ple_stage_ids==1 && ple_stage_gathers==1 && !ple_stage_copies);
+        require(lie_cuda_qwen_collective_step(p,&e),&e);
+        assert(p->phase==LIE_QCOL_IO && ple_stage_gathers==2 && ple_stage_copies==3);
+        if(cancel) {
+            require(lie_cuda_qwen_collective_cancel(p,&e),&e);wait_io=1;
+            assert(lie_cuda_qwen_collective_close(&p,&e)==LIE_INVALID && p);
+        } else {
+            require(lie_cuda_qwen_collective_step(p,&e),&e);
+            assert(p->phase==LIE_QCOL_RUNNABLE && ple_stage_ids==1 && ple_stage_gathers==2 && ple_stage_copies==6);
+        }
+        ple_stage_owner=NULL;require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&m);
+        assert(!reads[0].active && !reads[1].active);
+    }
+}
 #ifndef LIE_QWEN_COLLECTIVE_FIXTURE_MAIN
 #define LIE_QWEN_COLLECTIVE_FIXTURE_MAIN main
 #endif
@@ -896,7 +952,7 @@ int LIE_QWEN_COLLECTIVE_FIXTURE_MAIN(int argc,char **argv) {
     if(argc==2 && !strcmp(argv[1],"--absorb")) {model();mtp_absorb_controls();lie_qwen_ngram_destroy(&ngram);return 0;}
     if(argc==2 && !strcmp(argv[1],"--mtp")) {model();mtp_forward_controls();lie_qwen_ngram_destroy(&ngram);return 0;}
     assert(argc==1);
-    model();lie_error e={0};lie_cuda_memory_options mem={1,sizeof(mem),{1,sizeof(lie_cache_pool_options),4096,256,UINT64_C(64)<<30},UINT64_MAX};lie_cuda_memory *m=NULL;require(lie_cuda_memory_create(&mem,&m,&e),&e);
+    model();ple_stage_controls();lie_error e={0};lie_cuda_memory_options mem={1,sizeof(mem),{1,sizeof(lie_cache_pool_options),4096,256,UINT64_C(64)<<30},UINT64_MAX};lie_cuda_memory *m=NULL;require(lie_cuda_memory_create(&mem,&m,&e),&e);
     lie_cuda_qwen_collective_options o={LIE_CUDA_QWEN_COLLECTIVE_ABI,sizeof(o),5,6,512,16391,8,UINT64_MAX,UINT64_MAX,UINT64_MAX};lie_cuda_qwen_collective *p=NULL;
     lie_cuda_qwen_collective_options old=o;old.abi_version=1;lie_cuda_qwen_collective_sizes untouched={0};assert(lie_cuda_qwen_collective_plan((lie_qwen_model_weights *)&cfg,&old,&untouched,&e)==LIE_INVALID);
     require(lie_cuda_qwen_collective_create((lie_cuda_qwen_weights *)(uintptr_t)1,m,(lie_io *)(uintptr_t)1,(lie_qwen_ple_pipeline *)(uintptr_t)1,&o,&p,&e),&e);

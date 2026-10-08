@@ -259,6 +259,19 @@ class CudaReport(unittest.TestCase):
         rows[2]['prefetch_schedule'] = 'all-filling-prompts'
         with self.assertRaises(ValueError): self.read(rows)
 
+    def test_ple_storage_schedule_identity(self):
+        for ssd in (False, True):
+            rows = serial_fixture(mtp=False)
+            rows[0].update(ple_storage='ssd' if ssd else 'mapped-ram', future_lookups_enabled=ssd)
+            rows[0]['prefetch_schedule'] = rows[2]['prefetch_schedule'] = 'original-selected-prompt' if ssd else 'none'
+            if ssd:
+                rows.insert(-1, dict(event='ple_ssd_gather', mapped_virtual_bytes=0,
+                                    algorithm='original-unique-component-runs-inverse',
+                                    source_byte_scope='unique-rows-per-gather'))
+            self.assertEqual(self.read(rows)['runs'][0]['plan']['ple_storage'], rows[0]['ple_storage'])
+            rows[0]['future_lookups_enabled'] = not ssd
+            with self.assertRaises(ValueError): self.read(rows)
+
     def test_exact_metrics_and_no_inferred_identity(self):
         r = self.read(fixture(2));run = r['runs'][0]
         self.assertIsNone(r['identity']['synthetic'])

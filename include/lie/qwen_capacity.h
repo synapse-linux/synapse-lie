@@ -18,6 +18,9 @@ typedef struct {
  * padding, F32 norm/A_log/dt_bias estimates, optional full duplicate head,
  * mapped payload and original shared numeric layers/blocks group keys. */
 lie_status lie_qwen_capacity_weight_plan(const lie_qwen_model_weights *,uint32_t mtp,lie_capacity_weights *,lie_error *);
+/* Original indexed_weights(mapped_tables): SSD table payload is neither
+ * resident nor mapped and is omitted, rather than charged as GPU weights. */
+lie_status lie_qwen_capacity_weight_plan_storage(const lie_qwen_model_weights *,uint32_t mtp,uint32_t mapped_tables,lie_capacity_weights *,lie_error *);
 /* Original gdn_geometry(indexed=True,kept=KEEP_SERIAL+1) for streams1 or
  * indexed_stream_geometry(keep=KEEP) for streams>1. KV bits are 4/8/16. */
 lie_status lie_qwen_capacity_geometry_plan(const lie_qwen_mlx_config *,const lie_qwen_capacity_options *,lie_qwen_capacity_geometry *,lie_error *);

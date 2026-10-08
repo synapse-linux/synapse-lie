@@ -201,11 +201,17 @@ lie_status lie_qcol_mtp_tables(lie_cuda_qwen_collective *p,lie_qcol_batch *b,lie
     return result(cudaMemcpyAsync(p->mtp_caps.data,caps,(size_t)b->count*4,cudaMemcpyHostToDevice,p->stream),e);
 }
 static lie_status gather(lie_cuda_qwen_collective *p,lie_qcol_batch *b,lie_error *e) {
-    if(!p->c->ple_count || !b->rows)return LIE_OK;
+    if(!b->rows)return LIE_OK;
+    if(!b->ids_staged) {
+        TRY(result(cudaMemcpyAsync(b->b.tensors[LIE_QWB_IDS].data,b->b.tensors[LIE_QWB_IDS_HOST].data,(size_t)b->rows*4,cudaMemcpyHostToDevice,p->stream),e));
+        b->ids_staged=1;
+    }
+    if(!p->c->ple_count || b->io_segment==b->count)return LIE_OK;
+    if(b->io_active || b->io_segment>b->count)return fail(e,LIE_INVALID,"Collective PLE segment is already active or outside batch");
     const lie_qwen_ngram *ng=lie_qwen_ple_weights_ngram(lie_qwen_model_weights_ple(p->host,0));lie_qwen_ngram_info ni;TRY(lie_qwen_ngram_get_info(ng,&ni,e));
-    for(uint32_t i=0;i<b->count;++i) {lie_qcol_segment s=b->segments[i];int32_t history[32];for(uint32_t j=0;j<ni.n-1;++j)history[j]=(int32_t)p->view.states[s.slot].history[j];
-        TRY(lie_qwen_ngram_ids(ng,history,(int32_t *)b->b.tensors[LIE_QWB_IDS_HOST].data+s.at,s.rows,p->ngram_ids+(uint64_t)s.at*ni.heads,(size_t)s.rows*ni.heads,e));}
-    uint32_t accepted=0;TRY(lie_qwen_ple_pipeline_gather(p->pipeline,0,p->ngram_ids,b->rows*ni.heads,&b->io,&accepted,e));
+    lie_qcol_segment s=b->segments[b->io_segment];int32_t history[32];for(uint32_t j=0;j<ni.n-1;++j)history[j]=(int32_t)p->view.states[s.slot].history[j];
+    TRY(lie_qwen_ngram_ids(ng,history,(int32_t *)b->b.tensors[LIE_QWB_IDS_HOST].data+s.at,s.rows,p->ngram_ids,(size_t)s.rows*ni.heads,e));
+    uint32_t accepted=0;TRY(lie_qwen_ple_pipeline_gather(p->pipeline,0,p->ngram_ids,s.rows*ni.heads,&b->io,&accepted,e));
     if(!accepted)return fail(e,LIE_RESOURCE_LIMIT,"Collective PLE read was not admitted");
     b->io_active=1;return LIE_OK;
 }
@@ -256,7 +262,7 @@ static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collecti
             p->passed[i]=used&(1u<<i)?0:p->passed[i]==UINT64_MAX?UINT64_MAX:p->passed[i]+1;
         } else p->passed[i]=0;
     }
-    for(unsigned r=0;r<2;++r) {lie_qcol_batch *b=p->batch+r;b->rows=b->count=b->ends_count=b->pending_active=b->staged=0;b->pending=(lie_cuda_hc_writeback_args){0};}
+    for(unsigned r=0;r<2;++r) {lie_qcol_batch *b=p->batch+r;b->rows=b->count=b->ends_count=b->pending_active=b->staged=b->ids_staged=b->io_segment=0;b->pending=(lie_cuda_hc_writeback_args){0};}
     TRY(lie_qcol_absorb_begin(p,windows,count,absorb,absorb_count,e));
     p->absorb_enabled=with_absorb;
     p->layer=p->linear=p->embedded=p->head_rows[0]=p->head_rows[1]=p->commit_queued=0;
@@ -283,16 +289,22 @@ lie_status lie_cuda_qwen_collective_begin_absorbing(lie_cuda_qwen_collective *p,
 }
 static lie_status prefetch(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,uint32_t *accepted,lie_error *e) {
     *accepted=0;if(!p->c->ple_count)return LIE_OK;
+    if(lie_qwen_ple_pipeline_storage(p->pipeline)!=LIE_QWEN_PLE_SSD) {*accepted=1;return LIE_OK;}
     const lie_qwen_ngram *ng=lie_qwen_ple_weights_ngram(lie_qwen_model_weights_ple(p->host,0));lie_qwen_ngram_info ni;TRY(lie_qwen_ngram_get_info(ng,&ni,e));
     uint32_t rows=0,used=0;
     for(uint32_t i=0;i<count;++i) {const lie_cuda_qwen_collective_window *w=windows+i;
         if(w->slot>=p->options.slots || w->prefill!=1 || !w->rows || !w->tokens || w->rows>p->options.prefill_rows-rows || (used&(1u<<w->slot)))return fail(e,LIE_INVALID,"Invalid future prompt batch");
-        used|=1u<<w->slot;int32_t history[32];for(uint32_t j=0;j<ni.n-1;++j)history[j]=(int32_t)p->view.states[w->slot].history[j];
+        used|=1u<<w->slot;rows+=w->rows;
+        for(uint32_t j=0;j<w->rows;++j)if(w->tokens[j]<0 || (uint32_t)w->tokens[j]>=p->c->vocab)return fail(e,LIE_INVALID,"Future prompt token is outside vocabulary");
+    }
+    for(uint32_t i=0;i<count;++i) {const lie_cuda_qwen_collective_window *w=windows+i;
+        int32_t history[32];for(uint32_t j=0;j<ni.n-1;++j)history[j]=(int32_t)p->view.states[w->slot].history[j];
         for(unsigned role=0;role<2;++role)for(uint32_t j=0;j<p->batch[role].count;++j) {lie_qcol_segment s=p->batch[role].segments[j];if(s.slot==w->slot)
             TRY(lie_qwen_ngram_history(ng,history,(int32_t *)p->batch[role].b.tensors[LIE_QWB_IDS_HOST].data+s.at,s.rows,history,e));}
-        TRY(lie_qwen_ngram_ids(ng,history,w->tokens,w->rows,p->ngram_ids+(uint64_t)rows*ni.heads,(size_t)w->rows*ni.heads,e));rows+=w->rows;
+        TRY(lie_qwen_ngram_ids(ng,history,w->tokens,w->rows,p->ngram_ids,(size_t)w->rows*ni.heads,e));
+        uint32_t yes=0;TRY(lie_qwen_ple_pipeline_prefetch(p->pipeline,0,p->ngram_ids,w->rows*ni.heads,&yes,e));if(!yes)return LIE_OK;
     }
-    return lie_qwen_ple_pipeline_prefetch(p->pipeline,0,p->ngram_ids,rows*ni.heads,accepted,e);
+    *accepted=1;return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_prefetch(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,uint32_t *accepted,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));
@@ -301,18 +313,23 @@ lie_status lie_cuda_qwen_collective_prefetch(lie_cuda_qwen_collective *p,const l
 }
 static lie_status stage(lie_cuda_qwen_collective *p,lie_qcol_batch *b,uint32_t *ready,lie_error *e) {
     *ready=0;if(!b->rows || b->staged) {*ready=1;return LIE_OK;}
-    if(b->io_active) {
+    while(p->c->ple_count && b->io_segment<b->count) {
+        if(!b->io_active)TRY(gather(p,b,e));
         lie_qwen_ple_pipeline_result io;TRY(lie_qwen_ple_pipeline_observe(p->pipeline,b->io,&io,e));if(!io.ready)return LIE_OK;
         if(io.cancelled || io.status!=LIE_OK)return fail(e,LIE_BACKEND_FAILED,"Collective PLE lookup failed");
         const lie_qwen_ple_weights *w=lie_qwen_model_weights_ple(p->host,0);lie_qwen_ngram_info ni;TRY(lie_qwen_ngram_get_info(lie_qwen_ple_weights_ngram(w),&ni,e));
-        lie_affine4_layout l;size_t scratch;TRY(lie_qwen_ple_weights_gather_layout(w,b->rows*ni.heads,&l,&scratch,e));
+        lie_qcol_segment s=b->segments[b->io_segment];
+        lie_affine4_layout l;size_t scratch;TRY(lie_qwen_ple_weights_gather_layout(w,s.rows*ni.heads,&l,&scratch,e));
         if(io.bytes!=l.bytes)return fail(e,LIE_INVALID,"Collective PLE layout changed");
-        const uint64_t sizes[3]={(uint64_t)b->rows*ni.heads*ni.head_dim/2,(uint64_t)b->rows*ni.heads*ni.head_dim/16,(uint64_t)b->rows*ni.heads*ni.head_dim/16};
+        const uint64_t widths[3]={ni.head_dim/2,ni.head_dim/16,ni.head_dim/16};
         const uint64_t offsets[3]={0,l.scales_offset,l.biases_offset};const unsigned host[3]={LIE_QWB_PLE_HW,LIE_QWB_PLE_HS,LIE_QWB_PLE_HB},dev[3]={LIE_QWB_PLE_W,LIE_QWB_PLE_S,LIE_QWB_PLE_B};
-        for(unsigned j=0;j<3;++j) {memcpy(b->b.tensors[host[j]].data,(const char *)io.data+offsets[j],(size_t)sizes[j]);TRY(result(cudaMemcpyAsync(b->b.tensors[dev[j]].data,b->b.tensors[host[j]].data,(size_t)sizes[j],cudaMemcpyHostToDevice,p->stream),e));}
-        TRY(lie_qwen_ple_pipeline_release(p->pipeline,b->io,e));b->io_active=0;
+        for(unsigned j=0;j<3;++j)memcpy((char *)b->b.tensors[host[j]].data+(uint64_t)s.at*ni.heads*widths[j],(const char *)io.data+offsets[j],(size_t)s.rows*ni.heads*widths[j]);
+        for(unsigned j=0;j<3;++j) {
+            uint64_t at=(uint64_t)s.at*ni.heads*widths[j];size_t bytes=(size_t)s.rows*ni.heads*widths[j];
+            TRY(result(cudaMemcpyAsync((char *)b->b.tensors[dev[j]].data+at,(char *)b->b.tensors[host[j]].data+at,bytes,cudaMemcpyHostToDevice,p->stream),e));
+        }
+        TRY(lie_qwen_ple_pipeline_release(p->pipeline,b->io,e));b->io_active=0;++b->io_segment;
     }
-    TRY(result(cudaMemcpyAsync(b->b.tensors[LIE_QWB_IDS].data,b->b.tensors[LIE_QWB_IDS_HOST].data,(size_t)b->rows*4,cudaMemcpyHostToDevice,p->stream),e));
     if(b->ends_count) {memcpy(b->b.tensors[LIE_QWB_LAST_HOST].data,b->ends,(size_t)b->ends_count*4);TRY(result(cudaMemcpyAsync(b->b.tensors[LIE_QWB_LAST].data,b->b.tensors[LIE_QWB_LAST_HOST].data,(size_t)b->ends_count*4,cudaMemcpyHostToDevice,p->stream),e));}
     TRY(result(cudaEventRecord(b->b.staged_event,p->stream),e));b->staged=1;*ready=1;return LIE_OK;
 }

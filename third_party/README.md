@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+The shared SSD byte algorithm in `src/row_read.c` translates independently
+retained TensorFold `SSDTable.gather/_reads/_fill` at
+`17c73e189f5e6a5304cda7ea37f086f9c49b4788`, under MIT AND Apache-2.0 with the
+original LICENSE/NOTICE in `tensorfold-v061-path/`. PLE binding, RAM/SSD
+selection and segment staging follow that same pinned `host_table.py` and
+`cuda/forward.py`; recipe controls remain pinned at `4c0dea8e`. Sorted-unique
+IDs and inverse positions are expressed in C; no NumPy sorting implementation
+is copied. Generic file/queue/admission/lifetime contracts and fixtures are
+first-party MIT. No upstream file, model payload, dependency or numerical
+kernel is changed. [Mapping](../docs/ALGORITHM-PARITY.md#ple-storage-and-segment-source-conversion--2026-10-09).
+
 PLE optional table-scale loading, flat/nested shard selection and ordered
 affine4/BF16 scaling derive from independently retained TensorFold v0.6.1
 `weights.py`, `host_table.py`, `forward.py` and `glue.py` at

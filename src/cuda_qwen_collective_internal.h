@@ -44,7 +44,7 @@ typedef struct {
     uint32_t pending_active;
     lie_cuda_span flags[LIE_QCOL_FLAGS];
     lie_qwen_ple_pipeline_ticket io;
-    uint32_t io_active,staged;
+    uint32_t io_active,io_segment,ids_staged,staged;
     uint32_t mtp,serial;
 } lie_qcol_batch;
 typedef struct {

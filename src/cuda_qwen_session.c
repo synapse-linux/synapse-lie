@@ -274,7 +274,7 @@ lie_status lie_cuda_qwen_session_begin_next(lie_cuda_qwen_session *s,const int32
     if(s->dynamic_cache && mode==LIE_QWEN_SESSION_DECODE && s->status.position>s->prompt_tokens) {
         r=prepare_cache(s,s->status.position,e);if(r!=LIE_OK)return r;
     }
-    if(next_rows) {
+    if(next_rows && lie_qwen_ple_pipeline_storage(s->pipeline)==LIE_QWEN_PLE_SSD) {
         lie_cuda_qwen_state_view v;r=lie_cuda_qwen_state_borrow(s->state,&v,e);if(r!=LIE_OK)return broken(s,e,NULL);
         for(unsigned i=0;i<s->config->ple_count;++i) {
             ple_job *j=&s->jobs[i];int32_t history[LIE_QWEN_NGRAM_MAX-1];const lie_qwen_ngram *ngram=lie_qwen_ple_weights_ngram(j->weights);

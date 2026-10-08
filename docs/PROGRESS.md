@@ -1,6 +1,36 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## PLE storage and segment source conversion — 2026-10-09
+
+G1–G3 from the preceding source audit now have implementation and actual
+caller wiring. The shared C17 SSD reader sorts/deduplicates global rows,
+constructs component-major contiguous runs capped at 1 MiB, dispatches the
+original `reads[i::batches]` partition over at most 16 workers and restores
+the requested order/duplicates after reads finish. The PLE binding owns a
+separate buffered RANDOM descriptor for each checkpoint file. Deferred cold
+startup opens descriptors after constant checks, preserves the optional scale
+step, and performs no whole-table read or page lock.
+
+The pipeline now selects SSD or mapped RAM explicitly. Serial, collective
+and legacy-session callers omit future lookup/hash work for mapped RAM while
+retaining asynchronous current gathers. Collective batches gather each stream
+segment separately, upload IDs first, fill all three HOST planes before their
+DEVICE copies and preserve per-segment offsets. Pending segments remain owned
+through actual I/O and GPU retirement. No worker or HTTP scheduling layer is
+added by the staging change.
+
+`synapse-lie-bench --ple-on-ssd` wires storage through resource planning, cold
+loading and runtime construction; SSD requires 16 I/O workers. Mapped RAM is
+the existing default. Recipe comparison must explicitly select SSD and its
+2048-row chunk; the flag does not change chunk size or KV-cache storage.
+Reports distinguish storage, forecast selection and unique versus copied row
+bytes. Focused synthetic byte/lifetime/staging/report fixtures are prepared.
+No configure, compilation, test, sanitizer, remote job or benchmark is run for
+this increment, following the owner's implementation-first/test-deferral
+instruction. G4–G6 and the numerical correspondence items remain open.
+[Source mapping and deferred gates](ALGORITHM-PARITY.md#ple-storage-and-segment-source-conversion--2026-10-09).
+
 ## Current implementation gap audit — 2026-10-08
 
 Direct comparison at `a3464f18` finds concrete remaining differences in the

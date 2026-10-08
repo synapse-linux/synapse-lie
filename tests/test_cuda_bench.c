@@ -45,6 +45,11 @@ static void parsers(const char *path) {
     assert(!real("nan",&d) && !real("inf",&d) && !real("0x1p1",&d) && !real("1,5",&d) && d==77);
     char *argv[]={"bench","--model","model","--tokens","tokens","--plan-only","--context","64","--chunk","7",NULL};
     struct bench_options o;assert(options(10,argv,&o) && o.context==64 && o.plan_only);
+    assert(!o.ple_on_ssd);
+    char *ssd[]={"bench","--model","model","--tokens","tokens","--plan-only","--ple-on-ssd","--gdn-flow","original","--io-workers","16",NULL};
+    assert(options(11,ssd,&o) && o.ple_on_ssd && o.io_workers==16);
+    ssd[10]="4";assert(!options(11,ssd,&o));ssd[10]="16";
+    ssd[8]="eager";assert(!options(11,ssd,&o));
     char *kv[]={"bench","--model","model","--tokens","tokens","--plan-only","--kv-bits","4",NULL};
     assert(options(8,kv,&o) && o.kv_bits==4);
     kv[7]="8";assert(options(8,kv,&o) && o.kv_bits==8);

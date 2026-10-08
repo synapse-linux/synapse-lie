@@ -50,6 +50,11 @@ lie_status lie_weight_source_check(const lie_weight_source *,lie_error *);
 lie_status lie_weight_file_release_pages(const lie_weight_file *,uint32_t *advised,lie_error *);
 uint64_t lie_weight_source_file_bytes(const lie_weight_source *);
 lie_status lie_weight_source_open_direct(const lie_weight_source *,int *fd,uint32_t *refused,lie_error *);
+/* Independent buffered descriptor with original SSDTable RANDOM advice.
+ * Opens the pinned inode, never the current pathname, and reads no payload.
+ * Caller owns/retains fd through all checked reads, then closes it exclusively. */
+lie_status lie_weight_source_open_random(const lie_weight_source *,int *fd,lie_error *);
+lie_status lie_weight_source_read_fd(const lie_weight_source *,int fd,uint64_t offset,void *,size_t,lie_error *);
 lie_status lie_weight_source_read(const lie_weight_source *,uint64_t offset,void *,size_t,lie_error *);
 /* Read-only whole-file mapping of the existing owned FD. Maps address space,
  * never eagerly reads/locks/prefetches payload. RANDOM advice is best effort.

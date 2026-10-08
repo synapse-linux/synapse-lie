@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+PLE reports now identify `ple_storage` (`mapped-ram`, `ssd`, or the older
+`legacy` path) and `future_lookups_enabled`. Serial/collective RAM records use
+`prefetch_schedule: none`; SSD retains `original-selected-prompt`. Reserved
+future queue/worker fields still describe existing ownership, including the
+RAM cold-start queue; they do not imply future gathers occurred. Successful
+SSD gathers count unique row source bytes and all staged duplicate bytes.
+`ple_ssd_gather` records `unique-rows-per-gather` and zero mapped virtual bytes;
+`ple_mapped_gather` retains copied-row accounting. Neither reports physical
+disk traffic or kernel page-cache residency. SSD indexed capacity omits table
+payload from resident/mapped weights; the separate conservative owner bound
+includes scratch, queue and worker storage. No new timing or performance
+result is claimed; report and accounting fixtures remain deferred.
+[Source mapping](ALGORITHM-PARITY.md#ple-storage-and-segment-source-conversion--2026-10-09).
+
 An optional PLE table scale contributes its actual checkpoint scalar bytes to
 catalogue/group payload accounting. Its F32 value resides in model metadata;
 native conversion uses the existing accounted temporary/source owners. Mapping

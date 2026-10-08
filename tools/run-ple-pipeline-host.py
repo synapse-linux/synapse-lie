@@ -20,6 +20,7 @@ def main():
                'include/lie/io.h', 'src/io.c', 'include/lie/wake.h', 'src/wake.c',
                'include/lie/io_pool.h', 'src/io_pool.c', 'tests/test_io_pool.c',
                'include/lie/row_gather.h', 'src/row_gather.c', 'include/lie/weights.h',
+               'include/lie/row_read.h', 'src/row_read.c', 'tests/test_row_read.c',
                'src/weights.c', 'src/affine4.c', 'include/lie/qwen_ple_host.h',
                'tests/test_weights.c', 'tests/test_qwen_ple_weights.c',
                'tests/test_row_gather.c', 'tools/check-row-gather-original.py',
@@ -49,9 +50,9 @@ def main():
                 'tests/test_attention.c', 'tests/test_attn_prep.c', 'tests/test_qsa_score.c', 'tests/test_qsa.c',
                 'tests/test_attn_multi.c', 'tests/test_attn_multi_composition.c', 'tools/check-cache-extent-original.py']
     hashes = {n: hashlib.sha256((root/n).read_bytes()).hexdigest() for n in sources}
-    targets = ['test-row-gather', 'test-weights', 'test-qwen-ple-weights', 'test-io-pool', 'test-ple-pipeline', 'test-read-ahead', 'test-io', 'test-generation',
+    targets = ['test-row-read', 'test-row-gather', 'test-weights', 'test-qwen-ple-weights', 'test-io-pool', 'test-ple-pipeline', 'test-read-ahead', 'test-io', 'test-generation',
                'test-qwen-session-owner', 'test-cuda-generation-owner', 'test-cuda-bench-owner']
-    tests = ['original-row-gather-cpu', 'weights-synthetic', 'qwen-ple-weights-cpu', 'shared-io-pool-cpu', 'ple-pipeline-owner-cpu', 'read-ahead-owner-cpu', 'bounded-io-cpu',
+    tests = ['original-ssd-row-read-cpu', 'original-row-gather-cpu', 'weights-synthetic', 'qwen-ple-weights-cpu', 'shared-io-pool-cpu', 'ple-pipeline-owner-cpu', 'read-ahead-owner-cpu', 'bounded-io-cpu',
              'reactive-generation-cpu', 'qwen-session-owner-cpu',
              'cuda-generation-owner-cpu', 'cuda-bench-owner-cpu']
     targets += ['test-cache-extent', 'test-cuda-state-owner', 'test-qwen-graph-owner',

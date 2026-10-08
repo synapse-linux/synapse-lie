@@ -33,8 +33,11 @@ static const char *group_key(const char *name,size_t *length) {
 typedef struct {const char *key;size_t length;uint64_t bytes;} weight_group;
 static uint64_t hash(const char *s,size_t n) {uint64_t h=UINT64_C(14695981039346656037);for(size_t i=0;i<n;++i)h=(h^(unsigned char)s[i])*UINT64_C(1099511628211);return h;}
 lie_status lie_qwen_capacity_weight_plan(const lie_qwen_model_weights *model,uint32_t mtp,lie_capacity_weights *out,lie_error *e) {
+    return lie_qwen_capacity_weight_plan_storage(model,mtp,1,out,e);
+}
+lie_status lie_qwen_capacity_weight_plan_storage(const lie_qwen_model_weights *model,uint32_t mtp,uint32_t mapped_tables,lie_capacity_weights *out,lie_error *e) {
     const lie_weight_index *index=lie_qwen_model_weights_index(model);
-    if(!model || !index || !out || mtp>1)return fail(e,LIE_INVALID,"Invalid indexed capacity weight metadata");
+    if(!model || !index || !out || mtp>1 || mapped_tables>1)return fail(e,LIE_INVALID,"Invalid indexed capacity weight metadata");
     lie_weight_index_stats stats=lie_weight_index_get_stats(index);
     if(!stats.tensors || stats.tensors>LIE_WEIGHT_INDEX_TENSOR_LIMIT)return fail(e,LIE_INVALID,"Invalid capacity tensor catalogue size");
     size_t slots=1;while(slots<(size_t)stats.tensors*2)slots*=2;
@@ -46,7 +49,7 @@ lie_status lie_qwen_capacity_weight_plan(const lie_qwen_model_weights *model,uin
         const char *name=t->name;
         if(strstr(name,"vision") || strstr(name,".visual.") || (!mtp && (!strncmp(name,"mtp.",4) || strstr(name,".mtp."))))continue;
         if(strstr(name,".ngram_embedding.shard_") || ends(name,".ngram_embedding.trellis")) {
-            if(!add(&w.mapped,t->bytes))goto overflow;
+            if(mapped_tables && !add(&w.mapped,t->bytes))goto overflow;
             continue;
         }
         uint64_t amount=dtype_bytes(t->dtype);if(!amount) {r=fail(e,LIE_INVALID,"Unknown capacity tensor dtype");goto done;}

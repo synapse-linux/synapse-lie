@@ -47,6 +47,18 @@ lie_status lie_qwen_ple_host_gather_layout(const lie_qwen_ple_host *,uint32_t co
 lie_status lie_qwen_ple_host_gather(const lie_qwen_ple_host *,const uint64_t *ids,uint32_t count,
                                   void *,size_t,void *,size_t,lie_affine4_gather_stats *,const lie_io_batch *,lie_error *);
 lie_status lie_qwen_ple_host_close(lie_qwen_ple_host **,lie_error *);
+/* Original SSDTable, separately owned buffered RANDOM descriptors per file.
+ * No mmap, whole-table prefetch or page lock. Metadata/index are borrowed.
+ * Layout uses the same triplet result shape; mapped_virtual_bytes is zero.
+ * Shared row reads preserve unique/component-major runs/inverse gather with
+ * sixteen batch workers. Creator close requires every reader retired. */
+typedef struct lie_qwen_ple_ssd lie_qwen_ple_ssd;
+lie_status lie_qwen_ple_ssd_plan(const lie_qwen_ple_weights *,uint32_t count,lie_qwen_ple_host_sizes *,lie_error *);
+lie_status lie_qwen_ple_ssd_create(const lie_qwen_ple_weights *,uint64_t heap_budget,lie_qwen_ple_ssd **,lie_error *);
+lie_status lie_qwen_ple_ssd_gather_layout(const lie_qwen_ple_ssd *,uint32_t count,lie_qwen_ple_host_sizes *,lie_error *);
+lie_status lie_qwen_ple_ssd_gather(const lie_qwen_ple_ssd *,const uint64_t *ids,uint32_t count,
+    void *,size_t,void *,size_t,lie_affine4_gather_stats *,const lie_io_batch *,lie_error *);
+lie_status lie_qwen_ple_ssd_close(lie_qwen_ple_ssd **,lie_error *);
 #ifdef __cplusplus
 }
 #endif
