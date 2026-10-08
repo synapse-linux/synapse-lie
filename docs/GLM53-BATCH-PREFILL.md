@@ -207,10 +207,50 @@ no numerical rejection is inferred from them.
 Actual selector arithmetic, persistent state, quality, memory fit and
 performance remain unqualified. The owner GPU hold is unchanged.
 
+## Remaining direct projection coverage
+
+The only remaining scalar batched matrix roles were Q8_0 KDA F_B/G_B with
+K128/M8192 (68 projections per full block) and the F32 router K4096/M288
+(42 projections). They now reuse each original decoded weight over four
+tokens with the already-owned BF16 grouping's exact F32 lane+32 FMA and
+descending warp reduction body, substituting only stored type and row stride.
+C17 validates these exact roles and rejects any unexpected direct role.
+The candidate graph has no generic scalar matrix fallback.
+
+This follows the available LIE/Qwen grouping mechanism without silently
+substituting different arithmetic. Qwen SmallGemm groups dot4 partials and
+has a different tree; UnquantizedF16Gemm requires F16 weights/inputs. The
+selected original Q8 MMQ tile reads eight blocks/K256, while a stored K128
+row contains four; admitting K128 directly would exceed the weight-row bound.
+No weight padding/repacking, activation narrowing, stored format, additional
+scratch or persistent state is added. Scalar decode and all original matrix,
+HC, selection and attention numerical bodies are unchanged.
+
+The private wrapper validates bounded types/K/M/T, complete extents, buffer
+owners, alignment, output aliases and active map aliases before launching.
+The host graph records68/42 calls per block, including2048/2048/3 and later7
+suffixes, and forbids any scalar matrix call. Both new direct failure paths
+drain and poison without partial public logits/frontier publication.
+These are source/control checks, not GPU timings or measured weight traffic.
+
+Candidate/default focused host8/8 and native ASan/UBSan/LSan8/8 pass with
+leak detection and no suppressions; the updated graph has56688 mocked checks.
+Existing CLI/benchmark/DSA/numerical linkage compiles offline. The existing
+numerical fixture's --direct-batch-only mode prepares full original-body
+output/red-zone comparisons for actual Q8 K128 and F32 router shapes,
+ragged output13 and token counts1/3/4/5/7/8/9/17/2048, additional sampled
+independent FP64 dots and geometry/alias/extent/alignment refusal. It is
+compiled, unrun, and not registered in CTest. Actual GPU numerical, full
+state, quality and performance gates remain open; every host stays OWN NONE.
+[Reference/source association and host commands](../config/glm53-direct-batch-qualification.json).
+
 ## Remaining work before GPU trials
 
-- Review remaining K128 Q8 and F32 router numerical scheduling without adding
-  activation approximations.
+- Prepare the missing grouped/routed MMQ and head-strided numerical comparisons
+  in existing operator fixtures; do not add another benchmark tool or alter the
+  frozen original-model workload.
+- Review Flash prefill state/arithmetic against the retained original equations,
+  including the already-recorded KDA Q normalization association difference.
 - Qualify actual matrix/ragged outputs, full KDA/DSA states and continuation
   quality. Tiled activation packing differs from F32. KDA prefill Q association
   differs from saved decode. Earlier vector checks qualify neither change.

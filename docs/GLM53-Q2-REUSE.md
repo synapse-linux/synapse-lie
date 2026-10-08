@@ -21,7 +21,7 @@ implementation; they do not satisfy the requested optimized integration.
 | Efficient prefill | Candidate evaluates blocks up to2048 tokens layer-wise; BF16 mHC/indexer reuse grouped weights, mHC fusion/vector reuse and Gufo partial top512 selection are wired | Qualify actual arithmetic, causal selection and persistent state |
 | Routed expert execution | Candidate prepares device maps once per MoE layer for gate/up/down, with scoped epochs and ordered eight-slot sums | Review conservative routed grid and qualify prepared maps; vector decode still transfers host selection |
 | Inference scheduling | Default path completes each wrapper; optional token submission scopes have host checks only | Apply dependencies to the actual adapted graph; preserve completed public results and cancellation/error retirement |
-| Flash-specific gaps, ordered references | KDA is not Qwen GDN; direct mHC adapts Qwen grouping and Gufo fusion, while ordered signed top512 adapts Gufo/DeepSeek | Review remaining K128 Q8/router scheduling and qualify Flash state; kyuz0 remains only for recorded preceding-level gaps |
+| Flash-specific gaps, ordered references | KDA is not Qwen GDN; direct mHC and Q8 K128/F32 router adapt Qwen grouping with the owned F32 tree; mHC fusion and ordered top512 adapt Gufo/DeepSeek | Qualify the actual adapted operators and Flash state; kyuz0 remains only for recorded preceding-level gaps |
 | Preserve model quality | Original stored formats remain unchanged, but Q8_1 activation arithmetic differs from F32 and the128-token continuation differs | Keep the candidate opt-in; matching the newer control is not no-degradation acceptance |
 
 [Layer-wise candidate and host evidence](GLM53-BATCH-PREFILL.md).
@@ -62,6 +62,20 @@ gain is inferred. Host/default/native sanitizer8/8 pass; the existing prepared
 GPU original-body comparison remains unrun.
 [Selector source receipt](../config/glm53-index-selector-port.json),
 [host qualification and retained compilation failures](../config/glm53-index-selector-qualification.json).
+
+The two KDA128→8192 Q8_0 low-rank roles and F32 4096→288 router now share
+original decoded weights across four tokens. C17 binds only those exact
+remaining roles; no scalar matrix fallback is allowed in the candidate graph.
+The grouped FMA/warp-reduction body matches the already-owned BF16 grouping,
+with only stored type and row stride substituted. Qwen SmallGemm's dot4 tree
+is different; its F16 WMMA router requires F16 weights/inputs. The selected
+MMQ Q8 loader reads eight blocks/K256, while a stored K128 row has only four.
+These alternatives cannot be substituted as arithmetic-neutral direct reuse.
+The new path adds no weight padding/repacking, activation narrowing or scratch.
+Original scalar decode, quantized MMQ bodies and model/state bytes are unchanged.
+Host/default/native sanitizer8/8 pass; the existing numerical GPU fixture's
+new-only original-body comparison is compiled, not run.
+[Direct grouping qualification and reference review](../config/glm53-direct-batch-qualification.json).
 
 These are source observations, not a GPU bottleneck profile or predicted token
 rate. Qwen's optimized dimensions/epilogues cannot simply replace Flash values:

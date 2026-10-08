@@ -5,6 +5,7 @@
  * Its fused normalization changes that tree and is deliberately not copied. */
 static bool batch_count(uint32_t n) {return n && n<=2048;}
 #include "hc_batch.hip.inc"
+#include "direct_batch.hip.inc"
 extern "C" lie_status lie_glm53_gpu_matrix_batch(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *w,uint32_t type,
     uint32_t k,uint32_t m,uint32_t heads,const lie_glm53_gpu_buffer *x,

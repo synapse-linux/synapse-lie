@@ -64,6 +64,12 @@ queries. Larger inputs stream the same keys without extra global scratch.
 Original score/scalar decode/attention bodies remain unchanged. The existing
 DSA fixture prepares full original-body output/score comparisons, including
 causal/ragged queries, signed zero, ties and non-finite rows; it is unrun.
+The remaining Q8_0 K128 low-rank projections and F32 router now also reuse
+weights over four tokens with the owned F32 FMA/reduction sequence. Their
+actual roles are checked in C17; the scalar matrix fallback is excluded from
+the candidate graph. No weight padding, activation narrowing or scratch is
+added. The existing numerical fixture prepares a full original-body comparison
+through2048 tokens; it is compiled and unrun.
 The44-buffer layout keeps the same total planned bytes. No new GPU trial
 has run. Numerical/state parity, quality, launch refinements and performance
 remain open; the owner holds further GLM GPU trials.

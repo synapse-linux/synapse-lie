@@ -1,0 +1,510 @@
+{
+  "schema": "synapse-lie.glm53-direct-batch-qualification.v1",
+  "created": "2026-10-08T04:06:46.280265+00:00",
+  "previous_goal_turn": "progress",
+  "base_commit": "046a64cce6efcb8b15ecee1c1bc2db2c2f93372a",
+  "branch": "feature/glm53-flash-antirez",
+  "scope": "Remaining actual Q8 K128 and F32 router batch source, C17 dispatch/control/lifetime fixtures and local offline compilation only. No numerical model forward or original weights. Existing numerical GPU original-body fixture compiled, never run.",
+  "source_sha256": {
+    "src/models/glm53/direct_batch.hip.inc": "4cd7c669180aac7f44b378b7338b61005b4d82ac6019c70950e9ebd70eaf36ac",
+    "src/models/glm53/batch.hip.inc": "f192a05f813f28e0d6e2ef233a4683944b182b4cec14e79b0ca7a1c4b94fc8a0",
+    "src/models/glm53/prefill.inc": "1e0da3aa461fecc7de0ebd4c9b243a504075b610521f60a771cb5dea64544f63",
+    "src/models/glm53/gpu_internal.h": "5f2925990c7dbdd61a6f44dccc9b28f230e7eba069f31d8bb6fc7322a7823c22",
+    "tests/glm53_batch_graph.c": "4cc051eca826ea9b9eb09c9e6c37c012372b052b544593e062e64ac6aade5a4a",
+    "tests/glm53_session_lifetime.c": "c0af497c31c83af74e98f577e4765d4748ad1e68a778f92f009d5b398646c57c",
+    "tests/glm53_numeric_gpu.c": "e02b72b65f1aa0336af69c4daba1ab55dbe1dfc5bebab44d3a710c52299c67ad",
+    "include/lie/glm53_roles.def": "cf040b1019298971ab6b72f4c67a42db734f7f14d900fdb0173b90af2c064c29",
+    "src/models/glm53/batch_layout.c": "29e7f8cb2341779984078fcd1161e8b62bf248c08d9c393f19f6ea0399ab3d8b",
+    "src/models/glm53/numeric.hip.inc": "3db2adaa330931f93061de3df61b6fb17668ff0b2d3c5949ef52b91370e52ee9",
+    "src/models/glm53/hc_batch.hip.inc": "3a672ddaeb2074cec711e72091777e991d342a4e8451e13adbab63f6d2fd3dbf",
+    "src/models/glm53/qwen_mmq.hip.cpp": "499f7cbbfdd46710cbef8c0d0f7addabb3942b5863a64d141cc4aeae7f247eee"
+  },
+  "reference_review": {
+    "owner_order": [
+      "LIE/Qwen",
+      "independently pinned Gufo including antirez DeepSeek",
+      "kyuz0/ds4 main-gfx1151 for preceding-level Flash gaps only"
+    ],
+    "covered_at_level": 1,
+    "scope": "First-party owned F32 body adapts previously reviewed Qwen grouping mechanism; no additional upstream numerical body, executor or allocator copied",
+    "qwen_review_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "qwen_source_sha256": "c814538cb15699f3c0ace8d4abc4773efc6d9bbf78c0e2a663fc4554f0d0b331",
+    "qwen_slices": {
+      "small_gemm": {
+        "source_first_line": 1215,
+        "source_last_line": 1259,
+        "selected_sha256": "246eb63d9cbffcad2027be4d60a07c25ed27657e8f69e8c0f1b5ef5f9e1c55c6"
+      },
+      "unquantized_f16_gemm": {
+        "source_first_line": 6243,
+        "source_last_line": 6272,
+        "selected_sha256": "3016e13ef3de48bb48a816b7ef15722fd010ce38e7bd4d379c115164b29b8ef7"
+      }
+    },
+    "direct_small_gemm_substitution": "different dot4 accumulation tree",
+    "direct_f16_wmma_router_substitution": "requires F16 weights/inputs, unlike actual F32 router",
+    "direct_q8_mmq_k128_substitution": "original selected loader consumes eight Q8 blocks/K256; actual K128 row contains four",
+    "owned_bf16_grouped_fma_reduction_body_match": true,
+    "source_association": "evidence/glm53-direct-source-r1/source-association.json"
+  },
+  "contracts": {
+    "actual_roles": [
+      {
+        "type": 8,
+        "K": 128,
+        "M": 8192,
+        "roles": [
+          "KDA_F_B",
+          "KDA_G_B"
+        ],
+        "calls_per_block": 68
+      },
+      {
+        "type": 0,
+        "K": 4096,
+        "M": 288,
+        "roles": [
+          "FFN_GATE_INP"
+        ],
+        "calls_per_block": 42
+      }
+    ],
+    "batch_tokens": {
+      "min": 1,
+      "max": 2048,
+      "group": 4
+    },
+    "arithmetic": "original per-lane i+=32 fmaf followed by descending warp32 sum",
+    "activations": "original F32; no narrowing",
+    "weight_padding_or_repacking": false,
+    "original_formats_changed": false,
+    "additional_global_scratch_bytes": 0,
+    "batch_device_buffers": 44,
+    "batch_workspace_2048_131072_bytes": 3018642180,
+    "persistent_state_changed": false,
+    "scalar_decode_changed": false,
+    "scalar_matrix_fallback_in_candidate_graph": false,
+    "unknown_direct_roles_refused": true,
+    "complete_buffer_checks_before_launch": true,
+    "allocation_or_descriptor_growth_in_layer_loop": false,
+    "partial_error": "completed scope retirement, poisoned session, no partial public position/logits",
+    "default_batch_on": false
+  },
+  "commands": [
+    {
+      "label": "configure",
+      "command": [
+        "cmake",
+        "-S",
+        "cmake/glm53",
+        "-B",
+        ".deps/glm53-mmq-candidate",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DLIE_GLM53_HIP=ON",
+        "-DLIE_GLM53_BENCH=ON",
+        "-DLIE_GLM53_QWEN_MMQ=ON",
+        "-DLIE_GLM53_QWEN_PROJECTIONS=ON",
+        "-DLIE_GLM53_GPU_SCOPES=ON",
+        "-DLIE_GLM53_BATCH_PREFILL=ON"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T03:58:57.512142+00:00",
+      "finished": "2026-10-08T03:58:57.783549+00:00",
+      "gpu_access": false,
+      "remote": false,
+      "evidence": "evidence/glm53-direct-host-r1"
+    },
+    {
+      "label": "build",
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-mmq-candidate",
+        "--parallel",
+        "2",
+        "--target",
+        "test_glm53_index_plan",
+        "test_glm53_mmq_heads",
+        "test_glm53_mmq_prepared",
+        "test_glm53_batch_layout",
+        "test_glm53_batch_graph",
+        "test_glm53_mmq_layout",
+        "test_glm53_session_lifetime",
+        "test_glm53_executor_contract",
+        "synapse-lie-glm53",
+        "test_glm53_numeric_gpu",
+        "test_glm53_dsa_gpu",
+        "synapse-lie-bench"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T03:58:57.783666+00:00",
+      "finished": "2026-10-08T03:59:03.275381+00:00",
+      "gpu_access": false,
+      "remote": false,
+      "evidence": "evidence/glm53-direct-host-r1"
+    },
+    {
+      "label": "ctest",
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-mmq-candidate",
+        "--output-on-failure",
+        "-R",
+        "^glm53_(index_plan|mmq_heads|mmq_prepared|batch_layout|batch_graph|mmq_layout|session_lifetime|executor_contract)$"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T03:59:03.275541+00:00",
+      "finished": "2026-10-08T03:59:03.527401+00:00",
+      "gpu_access": false,
+      "remote": false,
+      "evidence": "evidence/glm53-direct-host-r1"
+    },
+    {
+      "label": "configure",
+      "command": [
+        "cmake",
+        "-S",
+        "cmake/glm53",
+        "-B",
+        ".deps/glm53-mmq-host-sanitized",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_SANITIZERS=ON",
+        "-DLIE_GLM53_HIP=OFF",
+        "-DLIE_GLM53_QWEN_MMQ=ON",
+        "-DLIE_GLM53_QWEN_PROJECTIONS=ON",
+        "-DLIE_GLM53_GPU_SCOPES=ON",
+        "-DLIE_GLM53_BATCH_PREFILL=ON"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T04:00:21.543440+00:00",
+      "finished": "2026-10-08T04:00:21.642482+00:00",
+      "gpu_access": false,
+      "remote": false,
+      "evidence": "evidence/glm53-direct-host-r2"
+    },
+    {
+      "label": "build",
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-mmq-host-sanitized",
+        "--parallel",
+        "2",
+        "--target",
+        "test_glm53_index_plan",
+        "test_glm53_mmq_heads",
+        "test_glm53_mmq_prepared",
+        "test_glm53_batch_layout",
+        "test_glm53_batch_graph",
+        "test_glm53_mmq_layout",
+        "test_glm53_session_lifetime",
+        "test_glm53_executor_contract"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T04:00:21.642630+00:00",
+      "finished": "2026-10-08T04:00:22.230999+00:00",
+      "gpu_access": false,
+      "remote": false,
+      "evidence": "evidence/glm53-direct-host-r2"
+    },
+    {
+      "label": "native-sanitized-ctest",
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-mmq-host-sanitized",
+        "--output-on-failure",
+        "-V",
+        "-R",
+        "^glm53_(index_plan|mmq_heads|mmq_prepared|batch_layout|batch_graph|mmq_layout|session_lifetime|executor_contract)$"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T04:00:38.215901+00:00",
+      "finished": "2026-10-08T04:00:38.587407+00:00",
+      "gpu_access": false,
+      "remote": false,
+      "sanitizer_options": {
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+      },
+      "evidence": "evidence/glm53-direct-host-r3"
+    },
+    {
+      "label": "configure",
+      "command": [
+        "cmake",
+        "-S",
+        "cmake/glm53",
+        "-B",
+        ".deps/glm53-mmq-default-host",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DLIE_GLM53_HIP=ON",
+        "-DLIE_GLM53_QWEN_MMQ=OFF",
+        "-DLIE_GLM53_QWEN_PROJECTIONS=OFF",
+        "-DLIE_GLM53_GPU_SCOPES=OFF",
+        "-DLIE_GLM53_BATCH_PREFILL=OFF"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T04:00:38.636787+00:00",
+      "finished": "2026-10-08T04:00:38.754775+00:00",
+      "gpu_access": false,
+      "remote": false,
+      "evidence": "evidence/glm53-direct-host-r4"
+    },
+    {
+      "label": "build",
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-mmq-default-host",
+        "--parallel",
+        "2",
+        "--target",
+        "test_glm53_index_plan",
+        "test_glm53_mmq_heads",
+        "test_glm53_mmq_prepared",
+        "test_glm53_batch_layout",
+        "test_glm53_batch_graph",
+        "test_glm53_mmq_layout",
+        "test_glm53_session_lifetime",
+        "test_glm53_executor_contract",
+        "synapse-lie-glm53",
+        "test_glm53_numeric_gpu",
+        "test_glm53_dsa_gpu"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T04:00:38.754938+00:00",
+      "finished": "2026-10-08T04:00:43.856200+00:00",
+      "gpu_access": false,
+      "remote": false,
+      "evidence": "evidence/glm53-direct-host-r4"
+    },
+    {
+      "label": "ctest",
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-mmq-default-host",
+        "--output-on-failure",
+        "-R",
+        "^glm53_(index_plan|mmq_heads|mmq_prepared|batch_layout|batch_graph|mmq_layout|session_lifetime|executor_contract)$"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T04:00:43.856410+00:00",
+      "finished": "2026-10-08T04:00:44.123173+00:00",
+      "gpu_access": false,
+      "remote": false,
+      "evidence": "evidence/glm53-direct-host-r4"
+    },
+    {
+      "label": "source-check-0",
+      "command": [
+        "python",
+        "tools/prepare-glm53-qwen-kernels.py",
+        "--verify"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T04:04:41.887916+00:00",
+      "finished": "2026-10-08T04:04:41.918362+00:00",
+      "gpu_access": false,
+      "remote": false,
+      "evidence": "evidence/glm53-direct-host-r5"
+    },
+    {
+      "label": "source-check-1",
+      "command": [
+        "python",
+        "tools/prepare-glm53-qwen-mmq.py",
+        "--verify"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T04:04:41.918428+00:00",
+      "finished": "2026-10-08T04:04:41.946542+00:00",
+      "gpu_access": false,
+      "remote": false,
+      "evidence": "evidence/glm53-direct-host-r5"
+    },
+    {
+      "label": "source-check-2",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T04:04:41.946704+00:00",
+      "finished": "2026-10-08T04:04:41.950356+00:00",
+      "gpu_access": false,
+      "remote": false,
+      "evidence": "evidence/glm53-direct-host-r5"
+    }
+  ],
+  "host_results": {
+    "candidate_ctest": "8/8",
+    "default_ctest": "8/8",
+    "native_asan_ubsan_lsan_ctest": "8/8",
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+    "suppression_files": false,
+    "mock_graph_checks": 56688,
+    "resource_checks": 2364,
+    "new_direct_failure_paths": 2,
+    "block_tokens_checked": [
+      2048,
+      2048,
+      3,
+      7
+    ],
+    "direct_calls_checked_per_full_block": {
+      "Q8_K128": 68,
+      "F32_router": 42
+    },
+    "copied_qwen_vector_files_verified": 15,
+    "copied_qwen_matrix_files_verified": 6
+  },
+  "prepared_gpu_fixture": {
+    "executable": "test_glm53_numeric_gpu",
+    "argument": "--direct-batch-only",
+    "compiled": true,
+    "executed": false,
+    "existing_original_gpu_body_reference": true,
+    "full_output_bytes_and_red_zones": true,
+    "independent_sampled_fp64_dots": true,
+    "actual_shapes": [
+      {
+        "type": 8,
+        "K": 128,
+        "M": 8192
+      },
+      {
+        "type": 0,
+        "K": 4096,
+        "M": 288
+      }
+    ],
+    "ragged_shapes": [
+      {
+        "type": 8,
+        "K": 128,
+        "M": 13
+      },
+      {
+        "type": 0,
+        "K": 256,
+        "M": 13
+      }
+    ],
+    "token_counts": [
+      1,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      17,
+      2048
+    ],
+    "geometry_alias_extent_alignment_refusal": true,
+    "new_benchmark_tool": false
+  },
+  "evidence_sha256": {
+    "evidence/glm53-direct-host-r1/build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-direct-host-r1/build.stdout": "e179aeaeba84946386776037cca60a9da7d040fe2b1f94e31278536f81ba10ca",
+    "evidence/glm53-direct-host-r1/commands.json": "06ec8223c4e4d97d8901aa472f61ba6b72b7615d0a8f4c31207f3f89ad0101e9",
+    "evidence/glm53-direct-host-r1/configure.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-direct-host-r1/configure.stdout": "f16f0c09b06bc5a7085b7ca957affe8283aa810a8c431637db74f084d402e0e4",
+    "evidence/glm53-direct-host-r1/ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-direct-host-r1/ctest.stdout": "366689d7207453da08c97425463d6ca64236e8b54c6954bede79cde4f49336f6",
+    "evidence/glm53-direct-host-r2/build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-direct-host-r2/build.stdout": "8aba27a895bb8d7059a802f06aba006741448d1fa9bf075bc6ae84d2042cde50",
+    "evidence/glm53-direct-host-r2/commands.json": "ec68a0f1de90cd4e421cdb15bd2630056e29176c29f825149dbc4efb4ba589f7",
+    "evidence/glm53-direct-host-r2/configure.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-direct-host-r2/configure.stdout": "34a3a95847c5d687ed7db905c586a13d9697531ed809e712b412f72213ea230a",
+    "evidence/glm53-direct-host-r3/commands.json": "c46ce5c2418dd23c02fc72439108bc6b5985e083c188cc731663bbb93543ab74",
+    "evidence/glm53-direct-host-r3/ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-direct-host-r3/ctest.stdout": "5b04ed3a2cb68a4990b0e924a2989b22d3d29c9952ac204f0280cd8ddbeb0d8b",
+    "evidence/glm53-direct-host-r4/build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-direct-host-r4/build.stdout": "e5a530afba4ff5c9f58e28c82d5750d44b76245e5af78f27c32368caf8cb5d4e",
+    "evidence/glm53-direct-host-r4/commands.json": "7db349c18fa81fc9da608532ead32df09619c1c8a117e26a693fdb6ae94c0f83",
+    "evidence/glm53-direct-host-r4/configure.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-direct-host-r4/configure.stdout": "3cfab3cd78ee113495fbd4632b448f60dc5f455e0ac5c4812f27a7a141440d48",
+    "evidence/glm53-direct-host-r4/ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-direct-host-r4/ctest.stdout": "2f0f6cfbd2df393130f215a005242cc1ffb2e0f8868f7b14089188222a4c8893",
+    "evidence/glm53-direct-host-r5/commands.json": "e54ae443d04a8ba1bf790f7240913820c5363a0025025b3d49eb419a5686afb7",
+    "evidence/glm53-direct-host-r5/verify0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-direct-host-r5/verify0.stdout": "0e30d777ca5e1033def4319d83fcb66264bd950ba4b64e5846156b9aecce9e37",
+    "evidence/glm53-direct-host-r5/verify1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-direct-host-r5/verify1.stdout": "fc8bfe84cc0468f0b191e3640f5b97c073b2873ccabe82d0c166063f6436d0cc",
+    "evidence/glm53-direct-host-r5/verify2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-direct-host-r5/verify2.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-direct-source-r1/small_gemm.inc": "246eb63d9cbffcad2027be4d60a07c25ed27657e8f69e8c0f1b5ef5f9e1c55c6",
+    "evidence/glm53-direct-source-r1/source-association.json": "f5fe7d2681e75fa076099682678baf2d36fd59907ed8b976a1c1c5efaf00fb7e",
+    "evidence/glm53-direct-source-r1/unquantized_f16_gemm.inc": "3016e13ef3de48bb48a816b7ef15722fd010ce38e7bd4d379c115164b29b8ef7",
+    "evidence/glm53-direct-final-r1/build-artifacts-sha256.json": "8c5e6851fb35051296c78bae25dafe9c74d42896cba778ab1e2721e3080957d9"
+  },
+  "build_artifacts_sha256": {
+    ".deps/glm53-mmq-candidate/test_glm53_index_plan": "0af17dc5f1b96b87cf182120e3dff3894e5376fefe9fc98f75e301bc97a01751",
+    ".deps/glm53-mmq-candidate/test_glm53_batch_graph": "db33323e1f2c9f914cda958c21a04e2f8912c9f37715344ec6808b394d3f7974",
+    ".deps/glm53-mmq-candidate/test_glm53_batch_layout": "2c7313ffa48063a5f4dc80f6441b03735bbae6d32e842af8ab10a4d293138a0e",
+    ".deps/glm53-mmq-candidate/test_glm53_mmq_layout": "d5b576322b4a3a17570209194f2576093953a63f4432e9e1e41bde5cf7feafcc",
+    ".deps/glm53-mmq-candidate/test_glm53_mmq_heads": "ca16206d4c9d59b4925e2a859ff26d5b8f070df5ba528119c4820d566fbdf216",
+    ".deps/glm53-mmq-candidate/test_glm53_mmq_prepared": "9b15fcf75b78e0f17bb2d359a33df6dba7998454af7c9ebd45f8195ffde86421",
+    ".deps/glm53-mmq-candidate/test_glm53_executor_contract": "45d77f78f63a9e9bad31def0a06bd7201fc73b63d6fa4c47018eec06056ff115",
+    ".deps/glm53-mmq-candidate/test_glm53_session_lifetime": "2578bfb29da8765d68bb31b1584cbef7e797a94dd68e8e17276df0a2806e2795",
+    ".deps/glm53-mmq-candidate/CMakeCache.txt": "6e87fff9dbf6052ba205da161d0be0c9e12f374245ab7a65288e77313d7910c1",
+    ".deps/glm53-mmq-candidate/synapse-lie-glm53": "5884f6ba4d97b4ab5549bed82494504d1c3a6876336d6bae92b3e6b638487f12",
+    ".deps/glm53-mmq-candidate/test_glm53_dsa_gpu": "92ba7b062a74932fff5424a8aeffe513d593a82bf7dc4fe018631f858ba4117f",
+    ".deps/glm53-mmq-candidate/test_glm53_numeric_gpu": "2026f04247cf9f1be4f7feb5c2f6698b8b52259a90e45e8a556d04f113175ca7",
+    ".deps/glm53-mmq-candidate/synapse-lie-bench": "db8d7a09b39fd40bc7f129974edc01c500c407f949fe03bc97ac46e77a5fad99",
+    ".deps/glm53-mmq-default-host/test_glm53_index_plan": "0af17dc5f1b96b87cf182120e3dff3894e5376fefe9fc98f75e301bc97a01751",
+    ".deps/glm53-mmq-default-host/test_glm53_batch_graph": "db33323e1f2c9f914cda958c21a04e2f8912c9f37715344ec6808b394d3f7974",
+    ".deps/glm53-mmq-default-host/test_glm53_batch_layout": "2c7313ffa48063a5f4dc80f6441b03735bbae6d32e842af8ab10a4d293138a0e",
+    ".deps/glm53-mmq-default-host/test_glm53_mmq_layout": "d5b576322b4a3a17570209194f2576093953a63f4432e9e1e41bde5cf7feafcc",
+    ".deps/glm53-mmq-default-host/test_glm53_mmq_heads": "ca16206d4c9d59b4925e2a859ff26d5b8f070df5ba528119c4820d566fbdf216",
+    ".deps/glm53-mmq-default-host/test_glm53_mmq_prepared": "9b15fcf75b78e0f17bb2d359a33df6dba7998454af7c9ebd45f8195ffde86421",
+    ".deps/glm53-mmq-default-host/test_glm53_executor_contract": "bc074acdf389450e577f05c1174aac13b62a9e8406643cbd2e538bf82f127b57",
+    ".deps/glm53-mmq-default-host/test_glm53_session_lifetime": "eb2bdd8c67b5ace4dcf2fa15aad1fff975955043d41152019e31d86d46b1ac58",
+    ".deps/glm53-mmq-default-host/CMakeCache.txt": "c7552966a38665f3d334718415f5af13f96c1bcf86481a698b2d47dedea2d6f7",
+    ".deps/glm53-mmq-default-host/synapse-lie-glm53": "b520a93bc79149fe4ef9145f119bdb41a6d023fcf944cd4a8ebf0fef189d831b",
+    ".deps/glm53-mmq-default-host/test_glm53_dsa_gpu": "93948ad8b809dd8825aac9bbde2bde78c9bbd19bcaf80bede35ef9a790986d3a",
+    ".deps/glm53-mmq-default-host/test_glm53_numeric_gpu": "25197d7f6ae8e537b7751cba86a39d8002874a3b202a947c260698a0cb3df49f",
+    ".deps/glm53-mmq-host-sanitized/test_glm53_index_plan": "c6a745d9a4551b6a98b5e4e07f5073ee6519cdbfb4c53976883b775a7717cbae",
+    ".deps/glm53-mmq-host-sanitized/test_glm53_batch_graph": "a832db6a42f724a5f6ca837e1942c22538cb403f53e48d9c10b7344cacee1ade",
+    ".deps/glm53-mmq-host-sanitized/test_glm53_batch_layout": "6a84a823eee739c39f76e478b7c2e8ccada1905df6bb4d3b3848c9f7677c5044",
+    ".deps/glm53-mmq-host-sanitized/test_glm53_mmq_layout": "95939a67a4846a99ab1297e2633a06a93340b2a374a50b189aa8f5d44caa921e",
+    ".deps/glm53-mmq-host-sanitized/test_glm53_mmq_heads": "6b6ba2e00125d10807f55fee6a28e06368ef928354115376af245111eff59d44",
+    ".deps/glm53-mmq-host-sanitized/test_glm53_mmq_prepared": "428ba24e08d4975b1c3ed2dbb483fff26701e7c434a077b698f8bb84810be4c5",
+    ".deps/glm53-mmq-host-sanitized/test_glm53_executor_contract": "3c8210d7d4c6e51399e6dff3235fb932f092b5b351df2892eb664fdf8e4503e1",
+    ".deps/glm53-mmq-host-sanitized/test_glm53_session_lifetime": "1c58adce4e40876a02cf2494c931a77cdc98dcd566decd155006538cf0094ba8",
+    ".deps/glm53-mmq-host-sanitized/CMakeCache.txt": "88df801600d7aa4829e4e534d0ff6fa276a20e93ca90e3b8a9f024f322754e4c"
+  },
+  "gpu_access": false,
+  "remote_access": false,
+  "remote_build": false,
+  "gpu_job": false,
+  "gpu_lease": false,
+  "gpu_window": false,
+  "gpu_waiter": false,
+  "gpu_reservation": false,
+  "ownership": {
+    ".157": "NONE",
+    ".155": "NONE",
+    ".161": "NONE",
+    ".158": "NONE",
+    "TB": "NONE"
+  },
+  "owner_gpu_hold": true,
+  "ordinary_glm_in_scope": false,
+  "gpu_numerical_qualified": false,
+  "persistent_state_qualified": false,
+  "model_quality_qualified": false,
+  "memory_fit_qualified": false,
+  "performance_qualified": false,
+  "goal_met": false
+}

@@ -1,5 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Q8 K128/F32 router batch source aligned without GPU use —2026-10-08.
+The remaining68 KDA F_B/G_B Q8_0 low-rank and42 F32 router projections per
+block now reuse weights over four tokens. The FMA/warp reduction body matches
+the owned BF16 grouping, substituting only actual stored type and row stride.
+C17 checks exact roles/shapes; the candidate has no scalar matrix fallback.
+Qwen SmallGemm's different dot4 tree and F16 WMMA router conversion are
+not silently inherited; the original Q8 MMQ K256 loader cannot consume a
+K128 stored row without exceeding it. No weight padding/repacking, activation
+narrowing, new scratch, state or original-format changes are introduced.
+Source/control checks record68/42 calls over2048/2048/3 and later7 suffixes.
+Both new direct error paths drain/poison without partial publication.
+Final offline existing benchmark/CLI/numerical/DSA linkage, focused host and
+default8/8 and native ASan/UBSan/LSan8/8 pass, leak detection/no suppressions.
+The56688 graph checks are mocked control/lifetime evidence, not inference.
+The existing numerical fixture prepares full original-body arrays/red zones,
+sampled FP64 dots and refusal checks at actual/ragged shapes through2048
+tokens. It is compiled, not run; arithmetic/state/quality/performance remain
+unqualified. Every host remains OWN NONE under the owner GPU hold; no remote
+GPU/build/model access, lease, job, window, waiter or reservation is created.
+[Qualification and ordered reference review](../config/glm53-direct-batch-qualification.json),
+[implementation and remaining gates](GLM53-BATCH-PREFILL.md).
+
 Flash ordered top512 source aligned without GPU use —2026-10-08.
 After checking LIE/Qwen's non-negative mask selection, the default-OFF prefill
 adapts Gufo/DeepSeek signed score/index keys, prefix-compressed radix boundary

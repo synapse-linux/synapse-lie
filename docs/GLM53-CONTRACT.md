@@ -31,6 +31,15 @@ retain the original strict-comparison scalar behavior, including repeated IDs.
 The original scalar decode/scoring/attention source is unchanged.
 Host geometry/bounds8/8 and native sanitizers pass; original-body GPU selection,
 arithmetic/state/quality and performance are still unqualified.
+The remaining Q8_0 KDA F_B/G_B128→8192 and F32 router4096→288 now use
+four-token weight reuse with the original F32 lane+32 FMA and descending
+warp reduction. C17 validates exact role/type/rank/shape before this dispatch;
+all other unknown direct roles are refused, without a scalar matrix fallback.
+The private numerical wrapper checks type/geometry/extent/owner/alignment/
+aliases and map lifetimes before launch. No weight/activation conversion or
+new allocation is introduced. Two host graph failure injections establish
+drain/poison/no-publication control only. Original-body GPU arrays remain
+unrun; no new performance or no-degradation claim follows.
 session_bytes retains its persistent-state estimate; deferred_workspace_bytes
 reports the batch workspace reserved at sequence creation. Host staging,
 registration and HIP overhead remain separate. Planning/host gates establish

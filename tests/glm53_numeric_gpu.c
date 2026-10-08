@@ -439,22 +439,93 @@ static void hc_batch_composition(void) {
     bf16_batch_projection(4096,128);bf16_batch_projection(4096,32);
     bf16_batch_projection(1536,4096);bf16_batch_projection(256,13);
 }
+/* Prepared synthetic direct-projection comparison only. No benchmark, model
+ * forward or CTest GPU admission. All arrays/red zones compare to the original
+ * separately launched matrix body; sampled FP64 dots are an additional check. */
+static void direct_batch_projection(unsigned type,unsigned k,unsigned m) {
+    enum {MAX_T=2048,GUARD=16};
+    const unsigned ts[]={1,3,4,5,7,8,9,17,2048};
+    const size_t row=stride(type,k),count=(size_t)MAX_T*m+GUARD;
+    unsigned char *weights=malloc(row*m);
+    float *x=malloc((size_t)MAX_T*k*4),*actual=malloc(count*4);
+    float *control=malloc(count*4),*sentinel=malloc(count*4);
+    CHECK(weights && x && actual && control && sentinel);
+    for(unsigned r=0;r<m;++r) {
+        if(type==0)for(unsigned i=0;i<k;++i) {
+            float v=value(r*k+i*31+3)/31;memcpy(weights+row*r+i*4,&v,4);
+        }
+        else for(unsigned b=0;b<k/32;++b) {
+            unsigned char *p=weights+row*r+b*34;p[0]=0;p[1]=0x24;
+            for(unsigned j=0;j<32;++j)p[2+j]=(unsigned char)((int)((r*13+b*19+j*23)%255)-127);
+        }
+    }
+    for(unsigned i=0;i<MAX_T*k;++i)x[i]=value(i*17+5)/11;
+    for(size_t i=0;i<count;++i)sentinel[i]=-123.25f;
+    lie_glm53_gpu_buffer *dw=alloc(row*m,weights),*dx=alloc((size_t)MAX_T*k*4,x);
+    lie_glm53_gpu_buffer *out0=alloc(count*4,NULL),*out1=alloc(count*4,NULL);
+    for(unsigned trial=0;trial<sizeof(ts)/sizeof(ts[0]);++trial) {
+        unsigned t=ts[trial];
+        CHECK(lie_glm53_gpu_write(gpu,out0,sentinel,count*4,&error)==LIE_OK);
+        CHECK(lie_glm53_gpu_write(gpu,out1,sentinel,count*4,&error)==LIE_OK);
+        CHECK(lie_glm53_gpu_matrix_batch(gpu,out0,dw,type,k,m,1,dx,t,&error)==LIE_OK);
+        CHECK(lie_glm53_gpu_direct_batch(gpu,out1,dw,type,k,m,dx,t,&error)==LIE_OK);
+        CHECK(lie_glm53_gpu_read(gpu,out0,control,count*4,&error)==LIE_OK);
+        CHECK(lie_glm53_gpu_read(gpu,out1,actual,count*4,&error)==LIE_OK);
+        CHECK(!memcmp(actual,control,count*4));
+        for(size_t i=(size_t)t*m;i<count;++i)CHECK(actual[i]==sentinel[i]);
+        const unsigned rows[]={0,m/2,m-1},tokens[]={0,t-1};
+        for(unsigned a=0;a<3;++a)for(unsigned b=0;b<2;++b) {
+            double expected=0;
+            for(unsigned i=0;i<k;++i)expected+=decode(weights+rows[a]*row,type,i)*x[tokens[b]*k+i];
+            double error_abs=fabs(actual[(size_t)tokens[b]*m+rows[a]]-expected);
+            CHECK(isfinite(error_abs) && error_abs<=2e-4);
+            if(error_abs>peak)peak=error_abs;
+        }
+    }
+    CHECK(lie_glm53_gpu_direct_batch(gpu,out1,dw,12,k,m,dx,1,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_direct_batch(gpu,out1,dw,type,k,m,dx,0,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_direct_batch(gpu,out1,dw,type,k,m,dx,2049,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_direct_batch(gpu,out1,dw,type,127,m,dx,1,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_direct_batch(gpu,out1,dw,type,k,8193,dx,1,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_direct_batch(gpu,dx,dw,type,k,m,dx,1,&error)==LIE_INVALID);
+    lie_glm53_gpu_buffer *short_out=NULL,*unaligned_x=NULL;
+    CHECK(lie_glm53_gpu_view(gpu,out1,0,m*4-4,&short_out,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_direct_batch(gpu,short_out,dw,type,k,m,dx,1,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_view(gpu,dx,1,k*4,&unaligned_x,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_direct_batch(gpu,out1,dw,type,k,m,unaligned_x,1,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_read(gpu,out1,control,count*4,&error)==LIE_OK);
+    CHECK(!memcmp(control,actual,count*4));
+    free(weights);free(x);free(actual);free(control);free(sentinel);
+}
 int main(int argc,char **argv) {
+    int direct_only=argc==2 && !strcmp(argv[1],"--direct-batch-only");
     int hc_only=argc==2 && !strcmp(argv[1],"--hc-batch-only");
     int scopes_only=argc==2 && !strcmp(argv[1],"--scopes-only");
     int q2_down_only=argc==2 && !strcmp(argv[1],"--qwen-q2-down");
     int flash_extra=argc==2 && !strcmp(argv[1],"--qwen-flash-extra");
     int qwen_only=flash_extra || q2_down_only || (argc==2 && !strcmp(argv[1],"--qwen-only"));
-    CHECK(argc==1 || qwen_only || scopes_only || hc_only);
+    CHECK(argc==1 || qwen_only || scopes_only || hc_only || direct_only);
     CHECK(lie_glm53_gpu_open(&gpu,&error)==LIE_OK);
-    if(hc_only)hc_batch_composition();
+    if(direct_only) {
+        direct_batch_projection(8,128,8192);
+        direct_batch_projection(0,4096,288);
+        direct_batch_projection(8,128,13);
+        direct_batch_projection(0,256,13);
+    }
+    else if(hc_only)hc_batch_composition();
     else if(scopes_only)submission_scopes();
     else {
         projections(qwen_only,q2_down_only,flash_extra);
         if(!qwen_only) {composition();router();read_only_mapping();}
     }
     CHECK(lie_glm53_gpu_close(&gpu,&error)==LIE_OK);
-    if(!qwen_only && !scopes_only && !hc_only)CHECK(munmap(registered_host,registered_bytes)==0);
+    if(!qwen_only && !scopes_only && !hc_only && !direct_only)CHECK(munmap(registered_host,registered_bytes)==0);
+    if(direct_only) {
+        printf("{\"checks\":%zu,\"direct_batch\":true,\"q8_k128\":true,\"f32_router\":true,"
+            "\"tokens\":[1,3,4,5,7,8,9,17,2048],\"max_abs_error\":%.17g,"
+            "\"exact_original_gpu_arrays\":true,\"model_forward\":false,\"bench\":false,\"pass\":true}\n",checks,peak);
+        return 0;
+    }
     if(hc_only) {
         printf("{\"checks\":%zu,\"hc_batch\":true,\"bf16_indexer\":true,\"tokens\":[1,3,4,5,7,8,9,17],"
             "\"exact_original_gpu_arrays\":true,\"model_forward\":false,\"pass\":true}\n",checks);

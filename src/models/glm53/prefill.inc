@@ -32,10 +32,15 @@ static lie_status batch_matrix(lie_glm53_session *s,unsigned layer,
         return lie_glm53_gpu_bf16_batch(s->gpu,out,w,(uint32_t)t->ne[0],
             (uint32_t)t->ne[1],x,tokens,e);
     }
-    /* F32 router and original Q8 low-rank K128 are not eligible
-     * for the selected K256 MMQ contract. F32 activations are retained. */
-    return lie_glm53_gpu_matrix_batch(s->gpu,out,w,t->type,
-        (uint32_t)t->ne[0],(uint32_t)t->ne[1],1,x,tokens,e);
+    /* The remaining actual roles share original weights across four tokens
+     * with the existing F32 tree. K128 is not a legal K256 MMQ weight row;
+     * the F32 router must not acquire an implicit half activation conversion. */
+    if((t->type==0 && role==LIE_GLM53_FFN_GATE_INP && t->ne[0]==4096 && t->ne[1]==288) ||
+       (t->type==8 && (role==LIE_GLM53_KDA_F_B || role==LIE_GLM53_KDA_G_B) &&
+        t->ne[0]==128 && t->ne[1]==8192))
+        return lie_glm53_gpu_direct_batch(s->gpu,out,w,t->type,
+            (uint32_t)t->ne[0],(uint32_t)t->ne[1],x,tokens,e);
+    return fail(e,LIE_UNSUPPORTED,"Unsupported Flash direct batch projection role");
 }
 static lie_status batch_matrix_pair(lie_glm53_session *s,unsigned layer,
     lie_glm53_role a,lie_glm53_role b,buffer *out_a,buffer *out_b,const buffer *x,

@@ -187,6 +187,13 @@ lie_status lie_glm53_gpu_kda_prefill(lie_glm53_gpu *,
 lie_status lie_glm53_gpu_matrix_batch(lie_glm53_gpu *,lie_glm53_gpu_buffer *,
     const lie_glm53_gpu_buffer *,uint32_t type,uint32_t k,uint32_t m,
     uint32_t heads,const lie_glm53_gpu_buffer *,uint32_t tokens,lie_error *);
+/* Original Q8_0 K128 low-rank and F32 router weights, F32 activations.
+ * Four-token grouping reuses one decoded weight with the unchanged lane+32
+ * FMA sequence and descending warp sum. No MMQ K-padding, weight conversion,
+ * activation narrowing or allocation. Scalar decode remains unchanged. */
+lie_status lie_glm53_gpu_direct_batch(lie_glm53_gpu *,lie_glm53_gpu_buffer *,
+    const lie_glm53_gpu_buffer *,uint32_t type,uint32_t k,uint32_t m,
+    const lie_glm53_gpu_buffer *,uint32_t tokens,lie_error *);
 /* Selected Qwen Q8_0 MMQ over head channels. Preserves [T,H,K/M] without a
  * transpose; packed scratch and owned buffers live through ordered completion.
  * Exact extents, alignment and aliases are checked before the first launch. */

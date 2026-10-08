@@ -82,6 +82,7 @@ STUB(lie_glm53_gpu_qwen_mmq_group,lie_glm53_gpu *g,lie_glm53_gpu_buffer *scratch
 STUB(lie_glm53_gpu_routes_begin,lie_glm53_gpu *g,lie_glm53_gpu_buffer *maps,const lie_glm53_gpu_buffer *ids,uint32_t t,uint32_t ex,uint32_t u,lie_glm53_gpu_routes_ticket *ticket,lie_error *e)
 STUB(lie_glm53_gpu_routes_end,lie_glm53_gpu *g,const lie_glm53_gpu_routes_ticket *ticket,lie_error *e)
 STUB(lie_glm53_gpu_matrix_batch,lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *w,uint32_t type,uint32_t k,uint32_t m,uint32_t heads,const lie_glm53_gpu_buffer *x,uint32_t t,lie_error *e)
+STUB(lie_glm53_gpu_direct_batch,lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *w,uint32_t type,uint32_t k,uint32_t m,const lie_glm53_gpu_buffer *x,uint32_t t,lie_error *e)
 STUB(lie_glm53_gpu_embedding_batch,lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *w,const lie_glm53_gpu_buffer *ids,uint32_t t,lie_error *e)
 STUB(lie_glm53_gpu_rms_batch,lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *x,const lie_glm53_gpu_buffer *w,uint32_t n,uint32_t t,lie_error *e)
 STUB(lie_glm53_gpu_swiglu_batch,lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *a,const lie_glm53_gpu_buffer *b,uint32_t n,lie_error *e)
