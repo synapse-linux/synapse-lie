@@ -76,8 +76,22 @@ even for its final one-token tail; Q2 routed down uses four rows only in decode.
 Host lifetime/ABI and unsuppressed ASan/UBSan/LSan checks pass2/2 for this
 phase contract. The actual Q2 down2048→4096/Q4 KDA4096→8192 GPU suite passes
 36981 new-only checks, max independent error2.49129e-6, with one/four-row and
-grouped/separate outputs byte-exact. Its extended original-model test remains
-a separate acceptance step. No normal GLM or additional lossy format is added.
+grouped/separate outputs byte-exact. The extended original-model short response
+now matches the saved control text and13-token length, with a genuine stop.
+The unchanged .157 PP2048/TG128 sample observes8.47124/3.76620 tokens/s versus
+saved3.63560/2.34963 (+133.008%/+60.289%). Full128-token continuations differ,
+so broad quality/no-degradation remains open; the control is not rerun.
+[Measured candidate](../config/glm53-qwen-native2048-qualification.json).
+No normal GLM or additional stored weight format is added.
+
+The next owned C17 slice reuses LIE/Qwen's last-`n_logits` contract: known
+prefill tokens execute every causal trunk/state update, while vocabulary-head
+work and logit download occur only at the last token of each submitted suffix.
+Host lifetime/ABI and unsuppressed ASan/UBSan/LSan pass2/2. GPU/original-model
+and performance acceptance are pending; the measured7db7422a binary predates
+this slice. Genuine batched prefill and reduction of completed per-operator
+waits remain larger next opportunities. Reactive lifetime control alone does
+not establish their numerical speedup.
 
 Source receipt: [selected kernels](../config/glm53-qwen-quant-port.json).
 Prepare with `python tools/prepare-glm53-qwen-kernels.py QWEN-SOURCE`, or verify

@@ -1,5 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Qwen-path Flash gains its first same-model performance observation —2026-10-08.
+Checkpoint7db7422a completes the unchanged existing native benchmark on .157:
+2048 exact physical prompt tokens and128 completed output tokens, C1/greedy/
+Low/cacheoff/context4096/chunk2048, one repetition/zero warmups. PP8.471241574
+and TG3.766202211 tokens/s versus saved3.635596961/2.349629638 observe
++133.008%/+60.289%; no qualified control is rebuilt or rerun. Candidate PP/TG
+take241.759130835/33.986491653s; client wall461.654992633s includes185.909370145s
+of load/other overhead. The long continuation differs from the F32 control,
+so this is not broad quality/no-degradation acceptance or isolated kernel
+attribution. Short24-token response now matches saved control text/count13
+with genuine stop on .155. All commands0, .157 CPU peak67.5°C; release1c09adb2
+00:14:05UTC and independent strong00:18:20UTC verify36 artifact hashes,
+57 retired identities/groups, two process scans, empty KFD, five original
+leases free and unchanged reference/GLM model stats. Local copy verifies all
+hashes. No .157 cleanup or reservation remains.
+[Native comparison](../config/glm53-qwen-native2048-qualification.json),
+[short response](../config/glm53-qwen-q4-phase-answer-qualification.json).
+
+Next C17 prefill slice follows retained LIE/Qwen last-`n_logits`: execute every
+causal trunk/state update, but collapse/normalize/project/download logits only
+for the last known token of each submitted suffix. Whole-input validation
+precedes mutation; completion alone advances the provider frontier. Explicit
+prefill tails, cancellation suppression and poisoning remain intact. Focused
+lifetime/ABI and native ASan/UBSan/LSan pass2/2. No GPU numerical import, stored
+quantization or matrix batch is added. This new slice is outside the measured
+7db7422a candidate and still requires original-model/performance checks.
+[Host prefill contract](../config/glm53-prefill-head-host-qualification.json).
+
 Actual Flash Q2/Q4 geometry qualifies — 2026-10-08. New-only synthetic GPU
 cases cover routed-down2048→4096 and KDA-Q/K4096→8192, using the selected
 Qwen integer cores with their prepared activation arithmetic. All36981

@@ -32,8 +32,14 @@ Selected Qwen IQ2_XXS/Q2_K/Q8_0 numerical kernels are now copied byte-for-byte
 and build through a private LIE launch wrapper. The explicit
 `LIE_GLM53_QWEN_PROJECTIONS=ON` graph composition uses
 shared prepared gate/up inputs. Its759 new synthetic GPU checks pass; original
-model quality and performance remain separate gates. Q8_1 activation
-preparation needs separate GLM quality checks. See the [graph integration](docs/GLM53-QWEN-PROJECTIONS.md), [reuse map and specific
+Q2/Q4 Flash geometry passes36981 additional checks. The Q4/phase candidate's
+unchanged .157 PP2048/TG128 sample measures8.471241574/3.766202211 tokens/s,
+versus the saved baseline3.635596961/2.349629638 (+133.008%/+60.289%).
+This is one observation; the long continuation differs from the F32 control,
+so Q8_1 activation preparation still needs broad GLM quality checks.
+The next C17 prefill slice computes logits only for the final prompt token;
+it passes focused host/sanitizer checks but is outside those measured results.
+See the [graph integration](docs/GLM53-QWEN-PROJECTIONS.md), [reuse map and specific
 GLM operators](docs/GLM53-Q2-REUSE.md) and [source receipt](config/glm53-qwen-quant-port.json).
 
 Reference order is LIE/Qwen, then Gufo including its DeepSeek antirez port,

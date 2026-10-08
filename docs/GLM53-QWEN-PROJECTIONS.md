@@ -77,9 +77,38 @@ does not establish exact continuation/logit parity or broad task quality.
 The load/PP/TG durations remain .155 functional diagnostics, never a .157
 throughput comparison. [Original-answer receipt](../config/glm53-qwen-answer-qualification.json).
 
-The Q4/phase extension's original response and the unchanged .157 native2048/
-TG128 comparison remain acceptance steps. A short answer alone cannot establish
-broad task quality, long-context behavior or no quality degradation. Sources
+At checkpoint7db7422a, the Q4/phase candidate reproduces the saved short control
+response byte-for-byte: `Simple: 4</think>2 + 2 = **4**`,24 prompt/13 generated
+tokens and a genuine stop. GPU/supervisor0, release6f710892 at23:48:08UTC and
+independent strong23:50:12UTC verify artifacts, retired processes and unchanged
+original USB model identity. This checks one answer, not token/logit parity or
+broad quality. [Response receipt](../config/glm53-qwen-q4-phase-answer-qualification.json).
+
+The unchanged .157 native2048/TG128 benchmark now completes on this candidate:
+PP8.471241574/TG3.766202211 tokens/s versus the saved original
+PP3.635596961/TG2.349629638. The observed increases are133.008%/60.289%.
+All2048 input IDs, chunk2048/context4096/C1/greedy/Low/cacheoff and full128
+outputs match the timing contract; the qualified control is not rebuilt or
+rerun. Both runs record performance120W and the same fan curves. This is one
+observation of the complete candidate, not attribution to any one kernel.
+The long continuation differs from the F32 control, so quality neutrality
+remains unqualified. [Full timings and closure](GLM53-LIE-BENCH.md),
+[benchmark receipt](../config/glm53-qwen-native2048-qualification.json).
+
+The next C17 prefill slice follows the retained LIE/Qwen last-`n_logits`
+contract: all45 causal trunk/state updates run for every known prompt token,
+but final collapse, output normalization, vocabulary projection and download
+run only at the final token of each submitted suffix. The existing provider
+publishes its frontier only after the whole suffix completes; invalid late
+token IDs reject before device mutation and partial execution failures poison
+the session. One-token tails remain prefill. No GPU matrix batch is introduced.
+Focused lifetime/ABI CTest and native ASan/UBSan/LSan pass2/2. This slice is
+not in the frozen7db7422a benchmark and still needs original-model GPU checks
+and its own performance measurement.
+[Host contract receipt](../config/glm53-prefill-head-host-qualification.json).
+
+A short answer alone cannot establish broad task quality, long-context behavior
+or no quality degradation. Sources
 follow the owner order LIE/Qwen → Gufo/DeepSeek → kyuz0 `main-gfx1151`, solely
 for GLM5.3-Flash; this slice requires no further numerical import.
 

@@ -55,6 +55,7 @@ static void *wrong_thread(void *unused) {
     lie_error e={{0}};lie_glm53_session *copy=shared;float output=0;
     CHECK(lie_glm53_session_close(&copy,&e)==LIE_WRONG_OWNER && copy==shared);
     CHECK(lie_glm53_session_step(shared,0,&output,154880,&e)==LIE_WRONG_OWNER);
+    int32_t token=0;CHECK(lie_glm53_session_prefill(shared,&token,1,&output,154880,&e)==LIE_WRONG_OWNER);
     lie_glm53_session_cancel(shared);return NULL;
 }
 int main(int argc,char **argv) {
@@ -77,6 +78,11 @@ int main(int argc,char **argv) {
     float output=-123;CHECK(lie_glm53_session_step(s,0,&output,1,&e)==LIE_BUFFER_SMALL && output==-123 && !numeric_calls);
     CHECK(lie_glm53_session_step_phase(s,(lie_glm53_phase)2,0,&output,154880,&e)==LIE_INVALID && output==-123 && !numeric_calls);
     CHECK(lie_glm53_session_step(s,-1,&output,154880,&e)==LIE_INVALID && !numeric_calls);
+    int32_t prompt[]={0,154880};
+    CHECK(lie_glm53_session_prefill(s,prompt,2,&output,154880,&e)==LIE_INVALID && !numeric_calls && !lie_glm53_session_position(s));
+    CHECK(lie_glm53_session_prefill(s,prompt,1,&output,1,&e)==LIE_BUFFER_SMALL && !numeric_calls);
+    CHECK(lie_glm53_session_prefill(s,prompt,0,&output,154880,&e)==LIE_INVALID && !numeric_calls);
+    CHECK(lie_glm53_session_prefill(s,prompt,257,&output,154880,&e)==LIE_RESOURCE_LIMIT && !numeric_calls);
     shared=s;pthread_t t;CHECK(!pthread_create(&t,NULL,wrong_thread,NULL));CHECK(!pthread_join(t,NULL));
     CHECK(lie_glm53_session_step(s,0,&output,154880,&e)==LIE_CANCELLED && !numeric_calls && !lie_glm53_session_position(s));
     CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !s && !live_handles);CHECK(lie_glm53_session_close(&s,&e)==LIE_OK);

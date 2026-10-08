@@ -175,13 +175,13 @@ static lie_status feed_forward(lie_glm53_session *s,unsigned layer,lie_error *e)
 #undef DO
 uint32_t lie_glm53_session_position(const lie_glm53_session *s) {return s?s->position:0;}
 void lie_glm53_session_cancel(lie_glm53_session *s) {if(s)atomic_store_explicit(&s->cancelled,1,memory_order_release);}
-lie_status lie_glm53_session_step_phase(lie_glm53_session *s,lie_glm53_phase phase,
-    int32_t token,float *logits,size_t capacity,lie_error *e) {
-    if(!s || !logits || token<0 || token>=154880)return fail(e,LIE_INVALID,"Invalid GLM token or logits output");
+static lie_status step_token(lie_glm53_session *s,lie_glm53_phase phase,
+    int32_t token,float *logits,size_t capacity,int need_logits,lie_error *e) {
+    if(!s || (need_logits && !logits) || token<0 || token>=154880)return fail(e,LIE_INVALID,"Invalid GLM token or logits output");
     if(!pthread_equal(s->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Wrong GLM session calling thread");
     if(phase!=LIE_GLM53_PREFILL && phase!=LIE_GLM53_DECODE)return fail(e,LIE_INVALID,"Invalid GLM execution phase");
     if(s->failed)return fail(e,LIE_BACKEND_FAILED,"GLM session is poisoned");
-    if(capacity<154880)return fail(e,LIE_BUFFER_SMALL,"GLM logits buffer is too small");
+    if(need_logits && capacity<154880)return fail(e,LIE_BUFFER_SMALL,"GLM logits buffer is too small");
     if(s->position>=s->context)return fail(e,LIE_RESOURCE_LIMIT,"GLM context is full");
     if(atomic_load_explicit(&s->cancelled,memory_order_acquire))return fail(e,LIE_CANCELLED,"GLM session cancelled");
     s->phase=phase;
@@ -202,13 +202,33 @@ lie_status lie_glm53_session_step_phase(lie_glm53_session *s,lie_glm53_phase pha
             snprintf(e->message,sizeof(e->message),"GLM layer %u: %.220s",layer,detail);
         }
     }
-    if(status==LIE_OK)status=lie_glm53_gpu_hc_collapse(s->gpu,s->collapsed,s->hc[0],NULL,4096,1,e);
-    if(status==LIE_OK)status=lie_glm53_gpu_rms(s->gpu,s->norm,s->collapsed,s->global[LIE_GLM53_OUTPUT_NORM],4096,1e-5f,e);
-    if(status==LIE_OK)status=matrix(s,LIE_GLM53_GLOBAL_LAYER,LIE_GLM53_OUTPUT,s->logits,s->norm,0,e);
-    if(status==LIE_OK)status=lie_glm53_gpu_read(s->gpu,s->logits,logits,154880*4,e);
-    if(status==LIE_OK)for(unsigned i=0;i<154880;++i)if(!isfinite(logits[i])) {status=fail(e,LIE_BACKEND_FAILED,"Non-finite GLM logits");break;}
+    if(status==LIE_OK && need_logits)status=lie_glm53_gpu_hc_collapse(s->gpu,s->collapsed,s->hc[0],NULL,4096,1,e);
+    if(status==LIE_OK && need_logits)status=lie_glm53_gpu_rms(s->gpu,s->norm,s->collapsed,s->global[LIE_GLM53_OUTPUT_NORM],4096,1e-5f,e);
+    if(status==LIE_OK && need_logits)status=matrix(s,LIE_GLM53_GLOBAL_LAYER,LIE_GLM53_OUTPUT,s->logits,s->norm,0,e);
+    if(status==LIE_OK && need_logits)status=lie_glm53_gpu_read(s->gpu,s->logits,logits,154880*4,e);
+    if(status==LIE_OK && need_logits)for(unsigned i=0;i<154880;++i)if(!isfinite(logits[i])) {status=fail(e,LIE_BACKEND_FAILED,"Non-finite GLM logits");break;}
     if(status==LIE_OK)++s->position;else s->failed=1;
     return status;
+}
+lie_status lie_glm53_session_step_phase(lie_glm53_session *s,lie_glm53_phase phase,
+    int32_t token,float *logits,size_t capacity,lie_error *e) {
+    return step_token(s,phase,token,logits,capacity,1,e);
+}
+lie_status lie_glm53_session_prefill(lie_glm53_session *s,const int32_t *tokens,
+    size_t count,float *logits,size_t capacity,lie_error *e) {
+    if(!s || !tokens || !count || !logits)return fail(e,LIE_INVALID,"Invalid GLM prefill input or logits output");
+    if(!pthread_equal(s->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Wrong GLM session calling thread");
+    if(s->failed)return fail(e,LIE_BACKEND_FAILED,"GLM session is poisoned");
+    if(capacity<154880)return fail(e,LIE_BUFFER_SMALL,"GLM logits buffer is too small");
+    if(count>s->context-s->position)return fail(e,LIE_RESOURCE_LIMIT,"GLM prefill exceeds context");
+    for(size_t i=0;i<count;++i)if(tokens[i]<0 || tokens[i]>=154880)
+        return fail(e,LIE_INVALID,"Invalid GLM prefill token");
+    for(size_t i=0;i<count;++i) {
+        int last=i+1==count;
+        lie_status status=step_token(s,LIE_GLM53_PREFILL,tokens[i],last?logits:NULL,last?capacity:0,last,e);
+        if(status!=LIE_OK)return status;
+    }
+    return LIE_OK;
 }
 lie_status lie_glm53_session_step(lie_glm53_session *s,int32_t token,
     float *logits,size_t capacity,lie_error *e) {

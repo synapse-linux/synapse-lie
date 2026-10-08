@@ -167,6 +167,44 @@ Raw host evidence: `evidence/glm53-existing-bench-host-r1`. The separately
 retained prototype host files do not qualify any model rate. Real GPU acceptance
 and .157 performance are recorded separately when executed.
 
+## Qwen projection candidate, unchanged native2048/TG128 contract
+
+Checkpoint7db7422a completes the same physical input on .157, using retained
+Qwen IQ2/Q2/Q4/Q8 projections, paired prepared inputs and explicit phase
+dispatch. The original2048 input IDs and SHA622f01dc, chunk2048/context4096,
+C1/greedy/Low/cacheoff, zero warmups/one repetition and full128 confirmed
+outputs are unchanged. The previously qualified control is not rebuilt or
+rerun. Both snapshots record performance120W and the same fan curves.
+
+| Executor scope | Saved F32 control tokens/s | Qwen candidate tokens/s | Observed change |
+|---|---:|---:|---:|
+| Complete2048-token prefill |3.635596961|8.471241574|+133.008%|
+| Complete128-token decode |2.349629638|3.766202211|+60.289%|
+
+Candidate PP takes241.759130835s, TG33.986491653s, complete client wall
+461.654992633s and first token427.201066944s. Load/registration and other
+non-PP/TG wall account for185.909370145s, versus26.147461423s in the saved
+control; these are not silently included in either executor token rate.
+This single observation measures the complete composed candidate, not each
+kernel's independent contribution. Its128-token continuation differs from
+the F32 control; one matching short arithmetic answer and operator checks do
+not qualify broad quality or no degradation. The candidate remains opt-in.
+
+Configure/build/5host tests/tokenization/benchmark/runner/SSH all exit0;
+CPU peak67.5°C. Remote collection hashes36 artifacts before release at
+00:14:05UTC/SHA1c09adb2. Independent strong closure00:18:20.887148UTC
+verifies57 identities/groups retired, two full process scans, empty KFD,
+all five original leases free, seven reference model stat tuples and the
+GLM six-field identity unchanged. Local collection verifies every hash.
+Remote source/binaries remain persistent; no cleanup or future grant follows.
+[Tracked receipt](../config/glm53-qwen-native2048-qualification.json),
+raw `evidence/glm53-qwen-native2048-r2/bench.jsonl` and native graphs in its
+`graphs` subdirectory retain the complete result.
+
+The new last-token-only vocabulary-head slice is not in this frozen benchmark.
+It keeps causal execution sequential; genuine batched GPU prefill and fewer
+per-operator waits remain separate measured hypotheses.
+
 ## First common-core model run and signal-stack ownership
 
 The .155 r1 common-core launch completes the original30-token parity prompt,

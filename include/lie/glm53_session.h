@@ -29,6 +29,12 @@ lie_status lie_glm53_session_step(lie_glm53_session *, int32_t token,
  * The Qwen candidate uses its four-row Q2 down kernel only for decode. */
 lie_status lie_glm53_session_step_phase(lie_glm53_session *, lie_glm53_phase,
     int32_t token, float *logits, size_t capacity, lie_error *);
+/* Known causal prompt tokens: validate the entire input before mutation and
+ * compute/download logits only for the final token. All 45 trunk layers and
+ * state updates still execute for every token. This is not a batched GPU
+ * matrix path. A partial failure poisons the session, as for single steps. */
+lie_status lie_glm53_session_prefill(lie_glm53_session *, const int32_t *tokens,
+    size_t count, float *logits, size_t capacity, lie_error *);
 uint32_t lie_glm53_session_position(const lie_glm53_session *);
 /* The only cross-thread operation; close/step remain on the opening thread.
  * Cancellation is observed between completed device operators/layers. */

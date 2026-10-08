@@ -157,6 +157,21 @@ Host compilation/fixtures are recorded separately from new GPU/operator/model
 quality and performance qualification. Model/state ownership is unchanged.
 See the [reuse/source map](GLM53-Q2-REUSE.md).
 
+## C17 known-token prefill boundary
+
+`lie_glm53_session_prefill` accepts a nonempty known causal token suffix and
+publishes final logits only after all tokens complete. It validates ownership,
+output capacity, complete context extent and every token ID before any device
+mutation. All45 trunk/state updates run at every token; final output collapse,
+normalization, vocabulary projection and download run only at the final token.
+Single-step APIs keep their previous completed-logits contract. Explicit phase
+stays PREFILL even for a one-token suffix; decode grouping is never inferred
+from suffix length. The provider updates its saved prefix/frontier only after
+the completed call and suppresses cancellation results. Partial native failures
+poison the session; this API introduces no state transfer, rollback or matrix
+batch. Focused host lifetime/ABI and native ASan/UBSan/LSan pass2/2; original
+GPU-model and performance acceptance for this new slice remain separate.
+
 ## Provenance
 
 The four unchanged first-party core files and their hashes are in

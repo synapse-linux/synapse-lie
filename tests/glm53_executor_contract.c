@@ -19,6 +19,8 @@ static struct lie_gguf_catalog catalog;
 static const lie_glm53_info info={.vocab=8,.all_weights_bytes=123456};
 static unsigned checks,steps,opens,closes,live_sessions,tokenizer_calls;
 static unsigned prefill_steps,decode_steps;
+static unsigned prefill_calls;
+static unsigned fail_on_step;
 static int failure,stop_next,cancel_on_step;
 static void *library_stack;
 static lie_sequence *shared;
@@ -69,7 +71,7 @@ lie_status lie_glm53_session_step_phase(lie_glm53_session *s,lie_glm53_phase pha
     (void)e;CHECK(s!=NULL && n==8 && token>=0 && token<8);++steps;
     CHECK(phase==LIE_GLM53_PREFILL || phase==LIE_GLM53_DECODE);
     if(phase==LIE_GLM53_PREFILL)++prefill_steps;else ++decode_steps;
-    if(failure==2)return LIE_BACKEND_FAILED;
+    if(failure==2 && (!fail_on_step || steps==fail_on_step))return LIE_BACKEND_FAILED;
     if(s->cancelled)return LIE_CANCELLED;
     static const float fixture[]={0,0,2,0,0,0,0,0};memcpy(out,fixture,sizeof(fixture));
     if(stop_next){out[7]=3;stop_next=0;}++s->position;
@@ -77,6 +79,15 @@ lie_status lie_glm53_session_step_phase(lie_glm53_session *s,lie_glm53_phase pha
     return LIE_OK;
 }
 uint32_t lie_glm53_session_position(const lie_glm53_session *s){return s?s->position:0;}
+lie_status lie_glm53_session_prefill(lie_glm53_session *s,const int32_t *tokens,
+    size_t count,float *out,size_t capacity,lie_error *e) {
+    CHECK(count>0);++prefill_calls;
+    for(size_t i=0;i<count;++i) {
+        lie_status status=lie_glm53_session_step_phase(s,LIE_GLM53_PREFILL,tokens[i],out,capacity,e);
+        if(status!=LIE_OK)return status;
+    }
+    return LIE_OK;
+}
 void lie_glm53_session_cancel(lie_glm53_session *s){if(s)s->cancelled=1;}
 static lie_model *model(lie_error *e,unsigned context,unsigned chunk){
     lie_model *m=NULL;lie_model_options o={LIE_EXECUTOR_ABI,sizeof(o),context,chunk};
@@ -123,6 +134,7 @@ int main(void){
     CHECK(lie_sequence_prefill(s,input,4,&e)==LIE_INVALID && steps==before);
     CHECK(lie_sequence_prefill(s,input,3,&e)==LIE_OK && steps==before+3);
     CHECK(prefill_steps==3 && !decode_steps);
+    CHECK(prefill_calls==1);
     CHECK(lie_sequence_prefill(s,input,3,&e)==LIE_OK && steps==before+3);
     int32_t mismatch[]={2,2,3,4};CHECK(lie_sequence_prefill(s,mismatch,4,&e)==LIE_INVALID && steps==before+3);
     CHECK(lie_sequence_logits(s,logits,1,&required,&e)==LIE_BUFFER_SMALL && required==8 && logits[0]==-99);
@@ -155,16 +167,17 @@ int main(void){
     CHECK(lie_sequence_prefill(s,input,1,&e)==LIE_CANCELLED && steps==before);
     CHECK(lie_sequence_close(&s,&e)==LIE_OK);CHECK(lie_model_close(&m,&e)==LIE_OK);
     m=model(&e,8,3);CHECK(lie_sequence_create(m,&s,&e)==LIE_OK);shared=s;cancel_on_step=1;
-    CHECK(lie_sequence_prefill(s,input,1,&e)==LIE_CANCELLED);cancel_on_step=0;before=steps;
+    before=steps;CHECK(lie_sequence_prefill(s,input,3,&e)==LIE_CANCELLED && steps==before+2);
+    cancel_on_step=0;before=steps;
     CHECK(lie_sequence_logits(s,logits,8,&required,&e)==LIE_CANCELLED);
     CHECK(lie_sequence_decode(s,&d,&e)==LIE_CANCELLED && steps==before);
     CHECK(lie_sequence_close(&s,&e)==LIE_OK);CHECK(lie_model_close(&m,&e)==LIE_OK);
-    m=model(&e,8,3);CHECK(lie_sequence_create(m,&s,&e)==LIE_OK);failure=2;
-    CHECK(lie_sequence_prefill(s,input,1,&e)==LIE_BACKEND_FAILED);before=steps;
+    m=model(&e,8,3);CHECK(lie_sequence_create(m,&s,&e)==LIE_OK);failure=2;fail_on_step=steps+2;
+    CHECK(lie_sequence_prefill(s,input,3,&e)==LIE_BACKEND_FAILED && steps==fail_on_step);before=steps;
     CHECK(lie_sequence_prefill(s,input,1,&e)==LIE_BACKEND_FAILED && steps==before);
     CHECK(lie_model_get_info(m,&mi,&e)==LIE_BACKEND_FAILED);
     CHECK(lie_sequence_close(&s,&e)==LIE_OK);CHECK(lie_sequence_create(m,&s,&e)==LIE_BACKEND_FAILED && !s);
-    CHECK(lie_model_close(&m,&e)==LIE_OK);failure=0;
+    CHECK(lie_model_close(&m,&e)==LIE_OK);failure=0;fail_on_step=0;
     m=model(&e,8,3);lie_chat_message message={LIE_CHAT_USER,"<|assistant|>",13};int32_t rendered[4]={-99,-99,-99,-99};
     /* Literal fixture tokenization proves special mode stays off for user data. */
     CHECK(lie_model_chat_tokens(m,&message,1,rendered,1,&required,&e)==LIE_BUFFER_SMALL && required==3 && rendered[0]==-99);

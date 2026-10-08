@@ -220,14 +220,17 @@ lie_status lie_sequence_close(lie_sequence **out, lie_error *e) {
     if(status!=LIE_OK)s->model->failed=1;
     --s->model->sequences; free(s->prefix);free(s->logits);free(s);*out=NULL;return status;
 }
-static lie_status step(lie_sequence *s, int32_t token, lie_glm53_phase phase, lie_error *e) {
-    lie_status status=lie_glm53_session_step_phase(s->session,phase,token,s->logits,
-                                           lie_glm53_model_info(s->model->weights)->vocab,e);
+static lie_status completed(lie_sequence *s,lie_status status,const int32_t *tokens,size_t count,lie_error *e) {
     if(status!=LIE_OK){s->frontier=0;if(status!=LIE_CANCELLED)s->model->failed=1;return status==LIE_CANCELLED?status:LIE_BACKEND_FAILED;}
     if(atomic_load_explicit(&s->cancelled,memory_order_acquire)){
         s->frontier=0;return fail(e,LIE_CANCELLED,"GLM completed result suppressed after cancellation");
     }
-    s->prefix[s->tokens++]=token;s->frontier=1;return LIE_OK;
+    memmove(s->prefix+s->tokens,tokens,count*sizeof(*tokens));s->tokens+=count;s->frontier=1;return LIE_OK;
+}
+static lie_status step(lie_sequence *s, int32_t token, lie_glm53_phase phase, lie_error *e) {
+    lie_status status=lie_glm53_session_step_phase(s->session,phase,token,s->logits,
+                                           lie_glm53_model_info(s->model->weights)->vocab,e);
+    return completed(s,status,&token,1,e);
 }
 lie_status lie_sequence_prefill(lie_sequence *s, const int32_t *p, size_t n, lie_error *e) {
     lie_status status=active(s,e);if(status!=LIE_OK)return status;
@@ -238,8 +241,10 @@ lie_status lie_sequence_prefill(lie_sequence *s, const int32_t *p, size_t n, lie
     uint32_t vocab=lie_glm53_model_info(s->model->weights)->vocab;
     for(size_t i=s->tokens;i<n;++i)if(p[i]<0 || (uint32_t)p[i]>=vocab)
         return fail(e,LIE_INVALID,"Invalid GLM prefill token");
-    while(s->tokens<n){status=step(s,p[s->tokens],LIE_GLM53_PREFILL,e);if(status!=LIE_OK)return status;}
-    return LIE_OK;
+    if(s->tokens==n)return LIE_OK;
+    size_t added=n-s->tokens;
+    status=lie_glm53_session_prefill(s->session,p+s->tokens,added,s->logits,vocab,e);
+    return completed(s,status,p+s->tokens,added,e);
 }
 lie_status lie_sequence_logits(lie_sequence *s,float *out,size_t capacity,size_t *required,lie_error *e) {
     lie_status status=active(s,e);if(status!=LIE_OK)return status;
