@@ -1,5 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Missing full 2048 geometries now have new-only options in the existing KDA/
+numerical fixtures. The new 132-check catalog/bounds entry passes Release and
+native sanitizers; no new GPU test or model is admitted by that preparation.
+[Full geometry preparation and limits](docs/GLM53-FULL-SHAPES.md).
+
 This branch integrates the original antirez GLM5.3-Flash model from the
 retained Q2 checkpoint. The owned C17 session generates a correct first response
 through all45 original-weight GPU layers on .155 and completes the existing

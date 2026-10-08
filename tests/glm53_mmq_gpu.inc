@@ -4,6 +4,7 @@
  * original MMQ launches. Sampled FP64 dots decode supplied packed input bytes;
  * they do not independently qualify activation packing or model quality. */
 #include "glm53_mmq_reference.h"
+#include "glm53_full_shapes.h"
 #include <limits.h>
 enum { MMQ_GUARD=64 };
 typedef struct mmq_guard {
@@ -423,4 +424,14 @@ static void mmq_comparisons(void) {
     }
     /* Actual heads with a ragged row tail exercise checked MMQ loads. */
     mmq_heads_case(256,37,7,16);
+}
+/* Full-size new-only cases. Existing --mmq-only comparisons are unchanged.
+ * One selected shape per child permits its own lease, bound and closure.
+ * The routed pair also compares the existing distinct-input Q2 down chain. */
+static void mmq_full_shape_case(unsigned index) {
+    CHECK(index<lie_test_glm53_full_shape_count());
+    const lie_test_glm53_full_shape *s=&lie_test_glm53_full_shapes[index];
+    const unsigned types[]={s->type,s->type};
+    mmq_group_case(s->columns,s->rows,2048,s->banks,s->banks==1?1:8,0,
+        types,s->paired?2:1,0,0);
 }

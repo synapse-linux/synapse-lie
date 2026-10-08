@@ -1,0 +1,22 @@
+{
+  "at": "2026-10-08T13:23:08.955249+00:00",
+  "exit_code": 0,
+  "sha256_verified": 34,
+  "model_sources_unchanged": 36,
+  "selected_numerical_files_unchanged": 21,
+  "frozen_benchmark_files_unchanged": 333,
+  "host_checks": 132,
+  "projection_roles": 20,
+  "geometry_groups": 14,
+  "command_exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "preparation_receipt_sha256": "f735244cb3449048ee929905108a3e404b251273d38ddbe9b23516a26f76f034",
+  "GPU_run": false,
+  "original_weight_access": false,
+  "remote_access": false,
+  "old_controls_rerun": false
+}

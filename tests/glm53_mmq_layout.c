@@ -3,6 +3,7 @@
 #include "../src/models/glm53/qwen_mmq_internal.h"
 #include <stdio.h>
 #include <string.h>
+#include "glm53_full_shapes.h"
 
 static unsigned checks;
 #define CHECK(x) do {++checks;if(!(x)) { \
@@ -14,7 +15,79 @@ static int refusal(uint32_t type,uint32_t k,uint32_t m,uint32_t t,uint32_t e,
     CHECK(lie_glm53_mmq_plan_make(type,k,m,t,e,u,unique,tile,&p,NULL)==expected);
     CHECK(memcmp(&p,&original,sizeof(p))==0);return 0;
 }
-int main(void) {
+/* The recorded model-role specification is independent of the new test-case
+ * catalog. Verify complete eligible geometry coverage and bounded plans before
+ * any large synthetic allocation or original-weight inference is admitted. */
+static int full_shapes(void) {
+    typedef struct role_spec {
+        const char *name,*kind;
+        unsigned type,rank,k,m,banks;
+    } role_spec;
+    static const role_spec model_roles[]={
+#define GLM_ROLE(name,suffix,kind,type,rank,k,m,banks) \
+        {suffix,#kind,type,rank,k,m,(rank)==3?(banks):1},
+#include "lie/glm53_roles.def"
+#undef GLM_ROLE
+    };
+    CHECK(lie_test_glm53_full_shape_count()==14);
+    CHECK(lie_test_glm53_full_shape_find(NULL)==-1);
+    CHECK(lie_test_glm53_full_shape_find("")==-1);
+    CHECK(lie_test_glm53_full_shape_find("ffn_gate")==-1);
+    CHECK(lie_test_glm53_full_shape_find("FFN_GATE.weight")==-1);
+    CHECK(lie_test_glm53_full_shape_find("output.weight")==-1);
+    CHECK(lie_test_glm53_full_shape_find("kda_f_b.weight")==-1);
+    for(size_t i=0;i<lie_test_glm53_full_shape_count();++i) {
+        const lie_test_glm53_full_shape *s=&lie_test_glm53_full_shapes[i];
+        CHECK(lie_test_glm53_full_shape_find(s->role)==(int)i);
+        const char *names[]={s->role,s->paired};
+        for(unsigned j=0;j<(s->paired?2u:1u);++j) {
+            const role_spec *found=NULL;
+            for(size_t n=0;n<sizeof(model_roles)/sizeof(model_roles[0]);++n)
+                if(!strcmp(model_roles[n].name,names[j]))found=&model_roles[n];
+            CHECK(found && found->type==s->type && found->k==s->columns &&
+                found->m==s->rows && found->banks==s->banks);
+        }
+        lie_glm53_mmq_plan p;
+        CHECK(lie_glm53_mmq_plan_make(s->type,s->columns,s->rows,2048,
+            s->banks,s->banks==1?1:8,0,0,&p,NULL)==LIE_OK);
+        CHECK(p.tokens==2048 && p.input_rows==2048);
+        CHECK(p.input_bytes==(size_t)2048*s->columns*4);
+        CHECK(p.output_bytes==(size_t)2048*(s->banks==1?1:8)*s->rows*4);
+        CHECK(p.tile_columns==(s->banks==1?80u:64u));
+    }
+    unsigned covered=0;
+    for(size_t n=0;n<sizeof(model_roles)/sizeof(model_roles[0]);++n) {
+        const role_spec *r=&model_roles[n];
+        if(!strcmp(r->kind,"GLOBAL") || !strcmp(r->kind,"MTP") ||
+           r->rank<2 || r->k%256 || r->banks==64 ||
+           (r->type!=8 && r->type!=10 && r->type!=12 && r->type!=16))continue;
+        int found=0;
+        for(size_t i=0;i<lie_test_glm53_full_shape_count();++i) {
+            const lie_test_glm53_full_shape *s=&lie_test_glm53_full_shapes[i];
+            if(r->type==s->type && r->k==s->columns && r->m==s->rows &&
+               r->banks==s->banks)found=1;
+        }
+        if(!strcmp(r->name,"ffn_down_exps.weight")) {
+            lie_glm53_mmq_plan down;
+            CHECK(lie_glm53_mmq_plan_make(r->type,r->k,r->m,2048,288,8,1,0,
+                &down,NULL)==LIE_OK);
+            CHECK(down.input_rows==16384 && down.output_bytes==UINT64_C(268435456));
+            CHECK(down.weight_bytes==UINT64_C(792723456) && down.tile_columns==64);
+            found=1; /* Existing full gate/up helper includes the Q2 down chain. */
+        }
+        CHECK(found);++covered;
+    }
+    printf("{\"checks\":%u,\"full_shape_groups\":14,\"covered_projection_roles\":%u,"
+        "\"tokens\":2048,\"gpu_access\":false,\"model_forward\":false,"
+        "\"scope\":\"C17 full Flash test geometry catalog and workspace bounds\"}\n",checks,covered);
+    return 0;
+}
+int main(int argc,char **argv) {
+    if(argc==2 && !strcmp(argv[1],"--full-shapes-only"))return full_shapes();
+    if(argc!=1) {
+        fprintf(stderr,"Usage: test_glm53_mmq_layout [--full-shapes-only]\n");
+        return 2;
+    }
     const uint32_t types[]={8,10,12,16},tokens[]={1,8,9,32,33,2048};
     for(unsigned i=0;i<4;++i)for(unsigned j=0;j<6;++j) {
         lie_glm53_mmq_plan dense,shared,unique;

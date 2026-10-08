@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash full-size test geometry prepared without GPU occupation — 2026-10-08.
+New-only existing-fixture options cover 64-head 2048 KDA, full mHC/BF16 and 14
+actual MMQ groups. A focused native catalog/bounds case passes 132 checks/20
+projection roles in Release and native ASan/UBSan/LSan; old controls are not
+replayed. Only C17 fixture objects/relinks change, while all 36 model sources,
+21 selected numerical files and 333 benchmark files stay exact. Six retained
+artifacts remain unchanged; no new build directory, original model, GPU or remote
+action occurs. Actual numerical/state/quality/fit/rates remain unqualified.
+OWN ALL hosts NONE, no handle/lease/waiter/reservation or future grant.
+[Prepared new-only scope and limits](GLM53-FULL-SHAPES.md).
+
 Flash remaining operator modes actually pass on .155 —2026-10-08.
 The existing KDA/DSA/numerical binaries complete all eight previously unrun modes
 once in39.334653 seconds. Full original GPU bytes and scoped independent

@@ -1,0 +1,69 @@
+{
+  "steps": [
+    {
+      "label": "candidate-build",
+      "argv": [
+        "cmake",
+        "--build",
+        ".deps/glm53-mmq-candidate",
+        "--target",
+        "test_glm53_numeric_gpu",
+        "test_glm53_kda_gpu",
+        "test_glm53_mmq_layout",
+        "-j",
+        "2"
+      ],
+      "started": "2026-10-08T13:02:59.336092+00:00",
+      "finished": "2026-10-08T13:03:01.003048+00:00",
+      "actual_exit_code": 0
+    },
+    {
+      "label": "sanitized-build",
+      "argv": [
+        "cmake",
+        "--build",
+        ".deps/glm53-mmq-host-sanitized",
+        "--target",
+        "test_glm53_mmq_layout",
+        "-j",
+        "2"
+      ],
+      "started": "2026-10-08T13:03:01.003136+00:00",
+      "finished": "2026-10-08T13:03:01.233077+00:00",
+      "actual_exit_code": 0
+    },
+    {
+      "label": "candidate-new-host",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-mmq-candidate",
+        "-R",
+        "^glm53_full_shapes$",
+        "--output-on-failure"
+      ],
+      "started": "2026-10-08T13:03:01.233154+00:00",
+      "finished": "2026-10-08T13:03:01.241139+00:00",
+      "actual_exit_code": 0
+    },
+    {
+      "label": "sanitized-new-host",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-mmq-host-sanitized",
+        "-R",
+        "^glm53_full_shapes$",
+        "--output-on-failure"
+      ],
+      "started": "2026-10-08T13:03:01.241172+00:00",
+      "finished": "2026-10-08T13:03:01.251488+00:00",
+      "actual_exit_code": 0
+    }
+  ],
+  "exit_code": 0,
+  "GPU_run": false,
+  "original_weight_access": false,
+  "only_new_host_case_executed": true,
+  "old_controls_rerun": false
+}
