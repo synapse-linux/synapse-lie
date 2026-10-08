@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Separate HC vector geometry adds no metric, timing field or HOST thread.
+GPU threads per normalization/mix block change to128/64; launch counts change
+only for separate normalization. These are source properties, not throughput
+measurements or reactive gains. [Deferred numerical scope](CUDA-HC.md).
+
 The complete QMM helper/decode source alignment adds no metric, resource charge,
 timing or thread. Original common LaneTile constants preserve selected SM121
 launch storage; source comparison proves no measured gain. Deferred build/model

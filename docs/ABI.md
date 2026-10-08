@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Separate HC vector geometry changes only private numerical bodies/dispatch;
+public fields/signatures, validation, guards and borrowed-span completion stay.
+The source is uncompiled; historical objects/results do not qualify this change.
+[Current source scope](CUDA-HC.md).
+
 The current original QMM helper/decode source increment adds no public field,
 signature or ownership change. Decode now uses the original common LaneTile
 and architecture branches. All common-header consumers need a coherent later

@@ -46,6 +46,10 @@ SDK setter; source is uncompiled/untested and no speedup is measured.
 The original complete QMM fragment helpers and selected group32 decode body are
 now aligned in source with v0.6.1. SM121 arithmetic is preserved; source remains
 uncompiled/unqualified. [Decode correspondence and limits](docs/CUDA-QMM-DECODE-V061.md).
+Separate HC normalization/mix now restore original512/128 and256/64 GPU block
+geometry, with selected LOW320 vector4 activation and ordered SK32 reduction.
+Shared numerical operators preserve C17 reactive ownership and HOST worker
+counts. Source is uncompiled/unrun; [scope and deferred gates](docs/CUDA-HC.md).
 
 The earlier qualified serial loader selected the original C17 O_DIRECT Reader for raw
 embedding upload: 64 MiB pieces, two pinned slots, alternating event reuse and

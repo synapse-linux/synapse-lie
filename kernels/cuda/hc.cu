@@ -1,7 +1,9 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: MIT AND Apache-2.0
 // CUDA translation of TensorFold family qwen4_exp/cuda/glue.py HC arithmetic,
-// commit 191188075bca56a7c71074a79375eb4c1cb22e1c.
-// Copyright (c) 2026 TensorFold contributors; see third_party/TensorFold-LICENSE.
+// initial MIT basis 191188075bca56a7c71074a79375eb4c1cb22e1c; current separate
+// norm/act/mix geometry from frozen 17c73e189f5e6a5304cda7ea37f086f9c49b4788.
+// Copyright (c) 2026 TensorFold contributors; retain TensorFold-LICENSE and
+// third_party/tensorfold-v061-path/{LICENSE,NOTICE}.
 // Checked C17 contracts and CUDA launch/layout: Synapse contributors.
 #include "cuda_hc_internal.h"
 #include "hc_reduce.cuh"
@@ -67,18 +69,29 @@ __global__ void writeback(lie_cuda_hc_writeback_args a,const unsigned *fault) {
         __syncthreads();
     }
 }
-template<bool GUARDED>
-__global__ void norm(const B *h,const float *pss,const float *scale,B *out,float *xs,
-                     unsigned dims,unsigned streams,float eps,float reciprocal_dims,const unsigned *guard) {
-    if constexpr (GUARDED) { if (*guard) return; }
-    unsigned row=blockIdx.x,j=blockIdx.y,t=threadIdx.x,e=j*256+t,ss=e/dims;size_t at=(size_t)row*streams*dims+e;
-    __shared__ float inv;
-    if (!t) { float total=0;for (unsigned c=0;c<dims/256;++c) total+=pss[((size_t)row*(dims/256)+c)*streams+ss];inv=lie_hc_reduction::inverse_rms(total,reciprocal_dims,eps); }
-    __syncthreads();float y=bf((__bfloat162float(h[at])*inv)*scale[e]);out[at]=__float2bfloat16_rn(y);
-    float sum=sum32_leader(y);if (!(t%32)) xs[at/32]=sum;
+template<bool GUARDED,unsigned DIMS=0,unsigned STREAMS=0>
+__global__ void norm512(const B *h,const float *pss,const float *scale,B *out,float *xs,
+                       unsigned dimensions,unsigned stream_count,float eps,float reciprocal_dims,const unsigned *guard) {
+    if constexpr(GUARDED) {if(*guard)return;}
+    unsigned dims=DIMS?DIMS:dimensions,streams=STREAMS?STREAMS:stream_count;
+    unsigned row=blockIdx.x,j=blockIdx.y,t=threadIdx.x,e=j*512+t*4,ss=(j*512)/dims;
+    size_t at=(size_t)row*streams*dims+e;__shared__ float inv;
+    if(!t) {
+        float total=0;
+        for(unsigned c=0;c<dims/256;++c)total=__fadd_rn(total,pss[((size_t)row*(dims/256)+c)*streams+ss]);
+        inv=lie_hc_reduction::inverse_rms(total,reciprocal_dims,eps);
+    }
+    __syncthreads();float y[4];
+#pragma unroll
+    for(unsigned i=0;i<4;++i) {
+        y[i]=bf(__fmul_rn(__fmul_rn(__bfloat162float(h[at+i]),inv),scale[e+i]));
+        out[at+i]=__float2bfloat16_rn(y[i]);
+    }
+    float sum=lie_hc_reduction::sum32_four(y);
+    if(!(t&7))xs[at/32]=sum;
 }
 template<bool GUARDED>
-__global__ void act(const void *down,B *activation,float *xs,B *inject,unsigned rows,unsigned low,unsigned streams,
+__global__ void act_scalar(const void *down,B *activation,float *xs,B *inject,unsigned rows,unsigned low,unsigned streams,
                     unsigned has_inject,unsigned prefill,unsigned parts,const unsigned *guard) {
     if constexpr (GUARDED) { if (*guard) return; }
     unsigned row=blockIdx.x,t=threadIdx.x,n=low+has_inject*streams;
@@ -99,16 +112,97 @@ __global__ void act(const void *down,B *activation,float *xs,B *inject,unsigned 
         v=bf(v/streams);inject[row*streams+t]=__float2bfloat16_rn(2.f*bf(sig(v)));
     }
 }
-template<bool GUARDED>
-__global__ void mix(const B *up,const B *normed,B *out,float *xs,unsigned dims,unsigned streams,const unsigned *guard) {
-    if constexpr (GUARDED) { if (*guard) return; }
-    unsigned row=blockIdx.x,d=blockIdx.y*256+threadIdx.x;float total=0;
-    for (unsigned s=0;s<streams;++s) {
-        size_t at=((size_t)row*streams+s)*dims+d;
-        total+=bf(bf(sig(__bfloat162float(up[at])))*__bfloat162float(normed[at]));
+template<bool GUARDED,bool PREFILL,bool INJECT>
+__global__ void act320(const void *down,B *activation,float *xs,B *inject,unsigned rows,const unsigned *guard) {
+    if constexpr(GUARDED) {if(*guard)return;}
+    constexpr unsigned LOW=320,STREAMS=4,NDN=LOW+(INJECT?STREAMS:0);
+    unsigned row=blockIdx.x,t=threadIdx.x;float values[4]={};
+#pragma unroll
+    for(unsigned j=0;j<4;++j) {
+        unsigned i=t*4+j;
+        if(i<LOW) {
+            size_t at=(size_t)row*NDN+i;float value;
+            if constexpr(PREFILL)value=__bfloat162float(((const B*)down)[at]);
+            else {
+                value=((const float*)down)[at];
+#pragma unroll
+                for(unsigned p=1;p<32;++p)value=__fadd_rn(value,((const float*)down)[(size_t)p*rows*NDN+at]);
+                value=bf(value);
+            }
+            value=bf(__fmul_rn(value,1.f/STREAMS));
+            values[j]=bf(value/(1.f+__expf(-value)));
+            activation[(size_t)row*LOW+i]=__float2bfloat16_rn(values[j]);
+        }
     }
-    float m=bf(total/streams);out[(size_t)row*dims+d]=__float2bfloat16_rn(m);float sum=sum32_leader(m);
-    if (!(threadIdx.x%32)) xs[(size_t)row*(dims/32)+d/32]=sum;
+    float sum=lie_hc_reduction::sum32_four(values);
+    if(!(t&7) && t*4<LOW)xs[(size_t)row*(LOW/32)+t/8]=sum;
+    if constexpr(INJECT) {
+        if(t<STREAMS) {
+            size_t at=(size_t)row*NDN+LOW+t;float value;
+            if constexpr(PREFILL)value=__bfloat162float(((const B*)down)[at]);
+            else {
+                value=((const float*)down)[at];
+#pragma unroll
+                for(unsigned p=1;p<32;++p)value=__fadd_rn(value,((const float*)down)[(size_t)p*rows*NDN+at]);
+                value=bf(value);
+            }
+            value=bf(__fmul_rn(value,1.f/STREAMS));
+            inject[row*STREAMS+t]=__float2bfloat16_rn(2.f*bf(sig(value)));
+        }
+    }
+}
+template<unsigned STREAMS,bool GUARDED>
+__global__ void mix(const B *up,const B *normed,B *out,float *xs,unsigned dims,const unsigned *guard) {
+    if constexpr (GUARDED) { if (*guard) return; }
+    unsigned row=blockIdx.x,d=blockIdx.y*256+threadIdx.x*4;float total[4]={};
+#pragma unroll
+    for(unsigned s=0;s<STREAMS;++s) {
+#pragma unroll
+        for(unsigned i=0;i<4;++i) {
+            size_t at=((size_t)row*STREAMS+s)*dims+d+i;
+            float value=bf(__fmul_rn(bf(sig(__bfloat162float(up[at]))),__bfloat162float(normed[at])));
+            total[i]=__fadd_rn(total[i],value);
+        }
+    }
+    float mixed[4];
+#pragma unroll
+    for(unsigned i=0;i<4;++i) {
+        mixed[i]=bf(__fmul_rn(total[i],1.f/STREAMS));
+        out[(size_t)row*dims+d+i]=__float2bfloat16_rn(mixed[i]);
+    }
+    float sum=lie_hc_reduction::sum32_four(mixed);
+    if(!(threadIdx.x&7))xs[(size_t)row*(dims/32)+d/32]=sum;
+}
+template<bool GUARDED> lie_status norm_launch(const lie_cuda_hc_args *a,const unsigned *guard,lie_error *e) {
+    cudaStream_t stream=(cudaStream_t)a->stream;
+    /* The checked contract admits dims divisible by 512, so an original
+     * 512-value block stays inside one stream. Retain selected constant D/S. */
+    if(a->dims==2560 && a->streams==4)
+        norm512<GUARDED,2560,4><<<dim3(a->rows,2560*4/512),128,0,stream>>>(ptr<B>(a,LIE_HC_H),ptr<float>(a,LIE_HC_PSS),ptr<float>(a,LIE_HC_SCALE),ptr<B>(a,LIE_HC_NORMED),ptr<float>(a,LIE_HC_NORM_SUMS),a->dims,a->streams,a->epsilon,1.f/(float)a->dims,guard);
+    else
+        norm512<GUARDED><<<dim3(a->rows,a->dims*a->streams/512),128,0,stream>>>(ptr<B>(a,LIE_HC_H),ptr<float>(a,LIE_HC_PSS),ptr<float>(a,LIE_HC_SCALE),ptr<B>(a,LIE_HC_NORMED),ptr<float>(a,LIE_HC_NORM_SUMS),a->dims,a->streams,a->epsilon,1.f/(float)a->dims,guard);
+    return result(cudaGetLastError(),e);
+}
+template<bool GUARDED> lie_status act_launch(const lie_cuda_hc_args *a,unsigned parts,const unsigned *guard,lie_error *e) {
+    cudaStream_t stream=(cudaStream_t)a->stream;
+    if(a->low==320 && a->streams==4 && (a->prefill || parts==32)) {
+#define RUN(P,I) act320<GUARDED,P,I><<<a->rows,128,0,stream>>>(ptr<void>(a,LIE_HC_DOWN),ptr<B>(a,LIE_HC_ACT),ptr<float>(a,LIE_HC_ACT_SUMS),ptr<B>(a,LIE_HC_INJECT),a->rows,guard)
+        if(a->prefill) {if(a->has_inject) {RUN(true,true);}else {RUN(true,false);}}
+        else {if(a->has_inject) {RUN(false,true);}else {RUN(false,false);}}
+#undef RUN
+    } else
+        act_scalar<GUARDED><<<a->rows,128,0,stream>>>(ptr<void>(a,LIE_HC_DOWN),ptr<B>(a,LIE_HC_ACT),ptr<float>(a,LIE_HC_ACT_SUMS),ptr<B>(a,LIE_HC_INJECT),a->rows,a->low,a->streams,a->has_inject,a->prefill,parts,guard);
+    return result(cudaGetLastError(),e);
+}
+template<bool GUARDED> lie_status mix_launch(const lie_cuda_hc_args *a,const unsigned *guard,lie_error *e) {
+    dim3 grid(a->rows,a->dims/256);cudaStream_t stream=(cudaStream_t)a->stream;
+#define RUN(S) mix<S,GUARDED><<<grid,64,0,stream>>>(ptr<B>(a,LIE_HC_UP),ptr<B>(a,LIE_HC_NORMED),ptr<B>(a,LIE_HC_MIXED),ptr<float>(a,LIE_HC_MIX_SUMS),a->dims,guard)
+    switch(a->streams) {
+        case 1:RUN(1);break;case 2:RUN(2);break;case 4:RUN(4);break;case 8:RUN(8);break;
+        default:if(e)std::snprintf(e->message,sizeof(e->message),"Unsupported HC stream mix count");return LIE_INVALID;
+    }
+#undef RUN
+    return result(cudaGetLastError(),e);
 }
 }
 extern "C" lie_status lie_cuda_hc_writeback_enqueue(const lie_cuda_hc_writeback_args *a,lie_error *e) {
@@ -120,29 +214,23 @@ extern "C" lie_status lie_cuda_hc_writeback_guard_enqueue(const lie_cuda_hc_writ
     writeback<<<dim3(a->rows,a->dims/256),64,0,(cudaStream_t)a->stream>>>(*a,(const unsigned*)fault.data);return result(cudaGetLastError(),e);
 }
 extern "C" lie_status lie_cuda_hc_norm(const lie_cuda_hc_args *a,lie_error *e) {
-    norm<false><<<dim3(a->rows,a->dims*a->streams/256),256,0,(cudaStream_t)a->stream>>>(ptr<B>(a,LIE_HC_H),ptr<float>(a,LIE_HC_PSS),ptr<float>(a,LIE_HC_SCALE),ptr<B>(a,LIE_HC_NORMED),ptr<float>(a,LIE_HC_NORM_SUMS),a->dims,a->streams,a->epsilon,1.f/(float)a->dims,nullptr);
-    return result(cudaGetLastError(),e);
+    return norm_launch<false>(a,nullptr,e);
 }
 extern "C" lie_status lie_cuda_hc_act(const lie_cuda_hc_args *a,uint32_t parts,lie_error *e) {
-    act<false><<<a->rows,128,0,(cudaStream_t)a->stream>>>(ptr<void>(a,LIE_HC_DOWN),ptr<B>(a,LIE_HC_ACT),ptr<float>(a,LIE_HC_ACT_SUMS),ptr<B>(a,LIE_HC_INJECT),a->rows,a->low,a->streams,a->has_inject,a->prefill,parts,nullptr);
-    return result(cudaGetLastError(),e);
+    return act_launch<false>(a,parts,nullptr,e);
 }
 extern "C" lie_status lie_cuda_hc_mix(const lie_cuda_hc_args *a,lie_error *e) {
-    mix<false><<<dim3(a->rows,a->dims/256),256,0,(cudaStream_t)a->stream>>>(ptr<B>(a,LIE_HC_UP),ptr<B>(a,LIE_HC_NORMED),ptr<B>(a,LIE_HC_MIXED),ptr<float>(a,LIE_HC_MIX_SUMS),a->dims,a->streams,nullptr);
-    return result(cudaGetLastError(),e);
+    return mix_launch<false>(a,nullptr,e);
 }
 
 extern "C" lie_status lie_cuda_hc_norm_guard(const lie_cuda_hc_args *a,lie_cuda_span guard,lie_error *e) {
-    norm<true><<<dim3(a->rows,a->dims*a->streams/256),256,0,(cudaStream_t)a->stream>>>(ptr<B>(a,LIE_HC_H),ptr<float>(a,LIE_HC_PSS),ptr<float>(a,LIE_HC_SCALE),ptr<B>(a,LIE_HC_NORMED),ptr<float>(a,LIE_HC_NORM_SUMS),a->dims,a->streams,a->epsilon,1.f/(float)a->dims,(const unsigned*)guard.data);
-    return result(cudaGetLastError(),e);
+    return norm_launch<true>(a,(const unsigned*)guard.data,e);
 }
 
 extern "C" lie_status lie_cuda_hc_act_guard(const lie_cuda_hc_args *a,uint32_t parts,lie_cuda_span guard,lie_error *e) {
-    act<true><<<a->rows,128,0,(cudaStream_t)a->stream>>>(ptr<void>(a,LIE_HC_DOWN),ptr<B>(a,LIE_HC_ACT),ptr<float>(a,LIE_HC_ACT_SUMS),ptr<B>(a,LIE_HC_INJECT),a->rows,a->low,a->streams,a->has_inject,a->prefill,parts,(const unsigned*)guard.data);
-    return result(cudaGetLastError(),e);
+    return act_launch<true>(a,parts,(const unsigned*)guard.data,e);
 }
 
 extern "C" lie_status lie_cuda_hc_mix_guard(const lie_cuda_hc_args *a,lie_cuda_span guard,lie_error *e) {
-    mix<true><<<dim3(a->rows,a->dims/256),256,0,(cudaStream_t)a->stream>>>(ptr<B>(a,LIE_HC_UP),ptr<B>(a,LIE_HC_NORMED),ptr<B>(a,LIE_HC_MIXED),ptr<float>(a,LIE_HC_MIX_SUMS),a->dims,a->streams,(const unsigned*)guard.data);
-    return result(cudaGetLastError(),e);
+    return mix_launch<true>(a,(const unsigned*)guard.data,e);
 }

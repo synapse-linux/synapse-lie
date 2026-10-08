@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Separate HC geometry source conversion — 2026-10-08
+
+Following `f04684d0`, manual original/native review found separate normalization
+and mix using 256 GPU threads rather than the original128/64. Normalization now
+uses the original512-value block; mix uses256 values. Selected LOW320 activation
+uses four adjacent components per lane and ordered compile-time SK32 reduction.
+The shared group32 helper keeps adjacent-four accumulation and eight-lane order;
+selected D2560/S4 constants and ordered stream specializations are retained.
+The obsolete normalization fallback is removed under the existing D%512 contract.
+
+Public ABI, span/guard lifetime, fused HC bodies, HOST worker count, HTTP and
+reactive submission ownership stay. Current Apache/MIT derivation is recorded;
+historical evidence is not extended. No configuration, build, preparation,
+test, sanitizer, SDK, GPU, model or remote action ran. Generated instruction,
+whole-model numerical and performance acceptance remain deferred by the owner.
+[Source changes and remaining gates](CUDA-HC.md).
+
 ## Original QMM decode and complete helper source — 2026-10-08
 
 Following `74de8835`, original/native whole-file comparison shows the selected

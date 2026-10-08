@@ -1,0 +1,95 @@
+{
+  "branch": "feature/dgx-spark",
+  "compiled": false,
+  "configuration_build_preparation_ctest_sanitizer_remote_gpu_model_runs": [],
+  "local_source_metadata_materialization": {
+    "actual_exit_code": 0,
+    "tool_chunk": "b2d557",
+    "scope": "Small local text digests/Git metadata only; no project execution"
+  },
+  "matched_performance_acceptance": false,
+  "metadata_commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "config",
+        "--get",
+        "core.hooksPath"
+      ],
+      "exit_code": 1,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "--git-common-dir"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "ls-files",
+        "-m",
+        "-o",
+        "--exclude-standard",
+        "-z"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    }
+  ],
+  "original_model_numerical_parity": false,
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "own_remote_handles": {
+    ".155": "NONE",
+    ".157": "NONE",
+    ".158": "NONE",
+    ".161": "NONE",
+    "Terminal Bench": "NONE"
+  },
+  "parent": "f04684d0cae5cf7810cce133ef6af062770fd140",
+  "recorded_at_utc": "2026-10-08T04:44:09.320393+00:00",
+  "remaining": [
+    "Complete remaining selected numerical-operation/source audit",
+    "Original installed artifact generation and identity",
+    "Deferred grouped build/SDK/lifetime/model and repeated performance acceptance"
+  ],
+  "schema": 1,
+  "scope": "Source-only separate HC norm/activation/mix original geometry and selected specialization",
+  "source_bytes": 1085729,
+  "source_files": 12,
+  "source_manifest_sha256": "87912c04e78d39aa4532970fca0671de310de661a342e9ce1da97c34cba22d87",
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "whole_algorithmic_parity": false
+}

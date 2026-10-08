@@ -1,4 +1,43 @@
+<!-- SPDX-License-Identifier: MIT -->
 # CUDA hyper-connections
+
+## Separate-kernel source conversion — 2026-10-08
+
+Current separate normalization, activation and mix restore the frozen v0.6.1
+`qwen4_exp/cuda/glue.py` launch geometry. These changes are uncompiled and
+untested; the owner postponed all builds/tests until functional conversion is
+complete. Historical results below retain their exact earlier source scope.
+
+| Separate operator | Previous native mapping | Current source mapping |
+| --- | --- | --- |
+| Normalization | 256 values, 256 GPU threads, wide/256 blocks per row | 512 values, 128 GPU threads, wide/512 blocks per row |
+| Selected activation | 128 GPU threads iterate 128-value waves | LOWP512, 128 GPU threads own four adjacent values each; mask at LOW320 |
+| Mix | 256 values, 256 GPU threads; runtime stream loop | 256 values, 64 GPU threads; compile-time ordered stream loop |
+
+For the selected D2560/S4/LOW320 model, normalization uses twenty blocks per
+row and mix ten. Normalization retains constant D/S; activation specializes
+prefill versus ordered SK32 decode and injection presence. Decode adds slices
+1..31 after slice0, rounds once to BF16, then performs the original separate
+division/BF16/SiLU stages. Other low ranks and slice counts retain the existing
+activation fallback. Mix specializes the admitted stream counts1/2/4/8. The
+checked HC contract admits D divisible by512; the unused 256-value normalization
+fallback is removed without widening or narrowing that contract.
+
+Each vector lane accumulates four adjacent BF16-rounded values before an
+eight-lane 4/2/1 butterfly. One lane per eight stores its disjoint group32 sum.
+Inactive activation padding contributes zero; all launched warp lanes reach
+the collective. The uniform upstream fault guard precedes numerical accesses.
+Normalization retains the existing shared inverse/barrier and inverse-RMS
+helper. Source launch/rounding correspondence does not establish generated
+Triton/CUDA instruction or transcendental identity; those gates remain deferred.
+
+Fused norm/down and up/mix, writeback, projection slice policy, public ABI,
+borrowed span lifetimes and C17 reactive scheduling are unchanged. This is a
+shared numerical operator used by model clients, separate from HTTP; fewer GPU
+threads within one block do not change HOST worker counts or prove speedup.
+The current derivation retains original Apache/MIT notices in
+`third_party/tensorfold-hc-vector-source-audit.json`; the frozen vendor and
+historical qualification receipts are unchanged.
 
 The optional `lie_cuda_hc` library composes hyper-connection readout from C17:
 per-stream RMS normalization → down projection → SiLU/injection → up projection

@@ -226,7 +226,10 @@
       "source_path": "src/tensorfold/families/qwen4_exp/cuda/glue.py",
       "source_sha256": "07bd7abe5cd7cdcd934d8d6c9907f61b8b3d115436894a73ea69e8c9d8d37bf6",
       "scope": "CUDA translation of HC writeback, per-stream RMS, activation/injection and stream mixing; separate-kernel path; C17 ownership and enqueue composition",
-      "notice": "third_party/TensorFold-LICENSE"
+      "notice": "third_party/TensorFold-LICENSE",
+      "initial_basis_scope": "Historical MIT arithmetic and qualification; current separate norm/act/mix geometry is extended against frozen v0.6.1",
+      "current_extension_provenance": "third_party/tensorfold-hc-vector-source-audit.json",
+      "current_extension_spdx": "MIT AND Apache-2.0"
     },
     {
       "target": "src/cuda_hc_contract.c",

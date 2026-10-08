@@ -140,6 +140,9 @@ the actual-client checklist above; they do not replace its acceptance gates.
 - [x] Complete original v0.6.1 fragment helper body and selected group32 decode
   numerical source correspondence, including common LaneTile and original
   architecture branches. SM121 arithmetic is preserved; uncompiled/unqualified.
+- [x] Separate HC original512/128 normalization and256/64 mix launch geometry,
+  selected LOW320 vector4 activation, ordered SK32/stream specialization and
+  group32 adjacent-four reduction source. Fused bodies stay; uncompiled/unqualified.
 - [ ] Finish the selected-path numerical-operation and launch/source audit;
   QMM body review and constructor/storage/request review do not establish
   whole-engine parity. Standalone unsummed/unknown-shape paths remain separate.
@@ -152,6 +155,7 @@ the actual-client checklist above; they do not replace its acceptance gates.
 [Current original prefill variants](CUDA-QMM-PREFILL-V061.md).
 [Shared kernel setup ownership](KERNEL-SETUP.md).
 [Current decode and complete shared helpers](CUDA-QMM-DECODE-V061.md).
+[Current separate HC geometry](CUDA-HC.md).
 
 Grammar, probability capture, sampling/reduction and copy-drafting source
 ports are present in the shared implementation and selected request path;

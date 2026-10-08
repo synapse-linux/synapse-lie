@@ -31,4 +31,13 @@ __device__ __forceinline__ float sum32_leader(float value) {
         total=__fadd_rn(total,__shfl_xor_sync(mask,total,offset));
     return total;
 }
+// Original vector4 layout: eight consecutive lanes cover one 32-value group.
+// Each lane first sums its four adjacent values, then the lane butterfly runs
+// in the original 4/2/1 order. Only lane indices divisible by8 store a group.
+__device__ __forceinline__ float sum32_four(const float (&value)[4]) {
+    float total=__fadd_rn(__fadd_rn(__fadd_rn(value[0],value[1]),value[2]),value[3]);
+    for(unsigned offset=4;offset;offset/=2)
+        total=__fadd_rn(total,__shfl_xor_sync(0xffffffffu,total,offset));
+    return total;
+}
 }

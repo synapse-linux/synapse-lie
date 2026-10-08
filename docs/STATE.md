@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+Separate HC vector geometry keeps working residual/partial scratch outside
+prefix State. Fixed pointers, guards, queue/capture lifetime and publication
+ownership stay; no fence or new worker is added. Current source is unqualified.
+[Numerical scope](CUDA-HC.md).
+
 Current QMM helper/decode source alignment changes no model State or prefix
 cache lifetime. Immutable numerical guards and the existing pinned memory-parent
 setup registry remain. The original cluster architecture branch is restored;

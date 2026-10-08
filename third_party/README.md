@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+Separate HC norm/activation/mix now derive their geometry and ordered selected
+shape specialization from frozen v0.6.1 glue.py at
+17c73e189f5e6a5304cda7ea37f086f9c49b4788. `kernels/cuda/hc.cu` retains
+MIT AND Apache-2.0, original LICENSE/NOTICE and the earlier MIT notice. The
+shared native group32 helper retains its recorded MIT basis. First-party C17
+controls and frozen vendor files stay. Current source identities and deferred
+acceptance are recorded in `tensorfold-hc-vector-source-audit.json`;
+[source scope](../docs/CUDA-HC.md).
+
 The current numerical QMM fragment header retains the complete frozen v0.6.1
 body at17c73e189f5e6a5304cda7ea37f086f9c49b4788. Decode reuses original LaneTile
 and architecture branches; both files retain MIT AND Apache-2.0 with the
