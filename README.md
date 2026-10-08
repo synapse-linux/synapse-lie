@@ -77,13 +77,17 @@ Selected PLE and attention now restore original compile-time model constants
 and native serial storage selects the current BF16 chunk operand order used
 by multi. Source remains uncompiled/unqualified; tests are postponed.
 [Source changes and limits](docs/CUDA-PLE-ATTN-SOURCE.md).
-Attention chunk source now prepares complete Q/K/P fragments, reads Q/P with
-matrix instructions, restores BF16 shared sectors/P stores/transposed V loads
+Attention chunk source now prepares complete Q/K/P fragments, reads BF16 Q/P
+with matrix instructions, restores BF16 shared sectors/P stores/transposed V loads
 and prepares V before QK. KV8 retains its packed numerical order. Source remains
 uncompiled/unrun; [matrix mapping and deferred gates](docs/CUDA-ATTENTION-MATRIX-SOURCE.md).
 BF16 Q/K/V global vectors and two N32 K shared exchanges now also follow the
-original PTX; softmax operation sequence is restored. KV8 producers and generated
-acceptance remain open; builds and tests stay postponed.
+original PTX; softmax operation sequence is restored. KV8 now restores the
+complete raw-code/scale conversions before final-register FP32x2 dequantization,
+original vector Q/P reads and retired raw-space reuse for P. Its shared source
+declarations decrease18432 bytes; compiled footprint and performance remain
+unaccepted. Current generated/numerical acceptance stays open; builds and tests
+remain postponed.
 Embedding now uses the original one-group/one-warp grid, and shared HC residual,
 RMS and stream-add source retain selected original constants. These changes
 are uncompiled/unrun; [scope and deferred gates](docs/CUDA-EMBEDDING-HC-SOURCE.md).

@@ -16,28 +16,51 @@ each with eight x4 matrix reads. The earlier checkpoint audit stays frozen at
 its source identity; this document and the current derivation supersede its
 direct/register-conversion interpretation. All new source remains uncompiled.
 
+Following `7cea2b50`, KV8 now restores the entire raw-code/scale layout
+conversion before dequantization, original vector Q/P shared reads and packed
+FP32x2 arithmetic. The retained historical KV8 TTGIR/PTX supplies its producer
+mapping; current v0.6.1 source supplies the selected format/dequantization
+contract. The installed current serial/multi specialization remains unaccepted.
+
 ## Actual source path
 
 The same private `chunk_row` serves native serial storage and multistream
 callers. BF16 storage/multi uses vec8/perPhase1/maxPhase8 Q/V/P shared sectors,
-the original K conversion sectors and kWidth2. KV8 and legacy standalone retain their existing packed sector mapping
-and kWidth4 numerical order. No format, public option or fallback is introduced.
+the original K conversion sectors and kWidth2. KV8 uses original vec16 Q/P
+sectors, raw scale/code exchanges and kWidth4 numerical order. Historical
+standalone BF16 keeps its preceding packed producers. No format, public option
+or fallback is introduced.
 
 | Operand | Current source preparation | Numerical order retained |
 |---|---|---|
-| Q | BF16 loads four eight-channel vectors per lane before vector shared stores; sixteen x4 reads prepare the complete register tile before QK. | Existing four A words for each of the sixteen K16 steps. Packed Q producer stays. |
-| K | BF16 retains sixteen global vectors per lane, then performs two N32 shared exchanges with eight x4 reads each. | Sixteen K16 steps, two N8 blocks per warp, same B words. Packed K producer stays. |
-| V | BF16 retains sixteen global vectors per lane before vec8 shared stores and QK; packed load/dequantization also precedes QK. | Same cache IDs, F16 scales, midpoint conversion, BF16 bits and masked zeros. |
-| P | Four x4 matrix loads prepare the complete A register tile before PV. | Same F32 softmax and BF16 probability boundary, four ordered K16 steps. |
-| BF16 P store | x4 `stmatrix` replaces scalar shared stores in current BF16 storage/multi. | Same two packed probabilities for each MMA row/column pair. |
+| Q | Current BF16/KV8 load four eight-channel vectors per lane before shared stores. BF16 uses sixteen x4 matrix reads; KV8 uses the original vector reads. | Existing four A words for each of the sixteen K16 steps. |
+| K | BF16 retains sixteen global vectors per lane, then performs two N32 shared exchanges with eight x4 reads each. KV8 converts raw codes/scales, then dequantizes directly in the MMA register layout. | Sixteen K16 steps, two N8 blocks per warp, format-specific B words. |
+| V | BF16 retains sixteen global vectors per lane before vec8 shared stores. KV8 transposes raw bytes and scales before register dequantization. Both precede QK. | Same cache IDs, F16 scales, midpoint conversion, BF16 boundary and masked zeros. |
+| P | BF16 uses four x4 matrix loads; KV8 uses original vector reads. Complete A inputs precede PV. | Same F32 softmax and BF16 probability boundary, four ordered K16 steps. |
+| BF16/KV8 P store | Packed `cvt.rn.bf16x2.f32` and x4 `stmatrix` follow the original current BF16/historical KV8 instructions. | Same two packed probabilities for each MMA row/column pair. |
 | BF16 V read | Sixteen transposed x4 matrix loads produce both K16 halves of each K32 panel. | Same V words and existing outer K16/inner N8 MMA order. |
-| KV8/legacy V | Existing packed B pairs are retained before QK. | The preceding even/odd K32 visit order stays; no BF16-layout substitution. |
+| KV8 V | Full raw transpose, scale conversion and FP32x2 dequantization produce complete register B pairs before QK. | Original even/odd kWidth4 order; no BF16-layout substitution. |
+| Legacy standalone BF16 | Preceding packed producers and matrix A reads remain. | Same historical standalone order. |
 
 BF16 inter-pass barriers retire K reads before the next exchange; V's admission
-barrier retires the final K reads before V overwrites the same tile. Packed K
-retains its preceding explicit reuse barrier. V fault detection precedes QK.
+barrier retires the final K reads before V overwrites the same tile. KV8 barriers
+retire each raw exchange before reuse, then all raw readers before P storage.
+V fault detection precedes QK.
 BF16 K exchanges borrow the first 16 KiB of the existing 32 KiB KV shared tile;
-the Q/K/V/probability shared-array declarations remain unchanged in size.
+BF16 shared declarations remain unchanged. KV8 Q occupies bytes16384..24575;
+raw codes/scales use bytes0..16383 and P later reuses bytes0..2047.
+
+| Source declarations | Previous bytes | Current bytes |
+|---|---:|---:|
+| BF16 shared arena | 43008 | 43008 |
+| KV8 shared arena | 43008 | 24576 |
+| Explicit reduction/softmax arrays, either format | 448 | 448 |
+
+KV8 source declarations decrease by18432 bytes, to25024 bytes including those
+explicit arrays. This is source accounting, not compiled allocation, occupancy
+or measured performance. The historical original KV8 artifact declares24576
+bytes with additional reduction reuse that this guarded native source does not
+claim to reproduce.
 Complete global/register tiles change live ranges; actual registers, spills and
 occupancy are unaccepted until the deferred compiler/resource campaign.
 
@@ -47,7 +70,7 @@ For plain BF16 A, lane rows are `lane %16`, and each upper half-warp selects
 the next K8 sector. The four returned words keep M0/K0, M8/K0, M0/K8, M8/K8
 order. Shared addresses use `row*width + (column XOR ((row%8)*8))`.
 
-For packed A, the preceding K16 visit selects
+For legacy standalone BF16 A, the preceding K16 visit selects
 `(step/32)*32 + (step%32)/8`; the upper half-warp advances 16 logical columns.
 The existing packed permutation turns these into aligned K8 physical sectors.
 The resulting four matrix words replace the preceding scalar pairs in place.
@@ -77,6 +100,34 @@ Both passes finish before V storage reuse. BF16 global K/V rows are
 `warp+4*i`, columns `lane*8`, with causal masks and sparse IDs applied before
 loads. Public four-byte-aligned loans keep their existing scalar fallback.
 
+## KV8 raw producer and vector operands
+
+K/V scales load four F16 values per lane from row `base+t/2`, groups
+`4*(t%2)..4*(t%2)+3`. K scale vectors convert through shared vector stores and
+loads. V scales use two x1 matrix-store exchanges and retain the final scale
+register tile. Codes load eight sixteen-byte vectors per lane from rows
+`base+t/16+8*i`, column `16*(t%16)`, before any shared conversion.
+
+K raw bytes undergo two N32 exchanges with x4 matrix reads. V raw bytes undergo
+the complete original byte-store transpose followed by scalar word reads.
+Dequantization then operates on final operand registers, with ordered
+`(signed_code+0.5)*F16_scale*0.0078125`, separate FP32x2 add/multiplies and
+packed RN BF16 conversion. Valid-row masks precede cache addressing and sparse
+ID loads; invalid rows have zero codes and scales. Scale/nonfinite guards and
+candidate publication rules remain LIE additions.
+
+KV8 Q/P shared addresses use
+`row*width + (column XOR ((row%4)*16))`. For each K32 group, lane group
+`g=lane/4` and `u=lane%4` read two words at rows `g,g+8` and columns
+`K32_base+4*u` and the next K16 sector. These `ld.shared.v2.b32` reads feed
+the original even/odd K16 visits. P uses the original x4 matrix-store addresses
+and reuses raw space only after its final CTA retirement barrier. End-of-tile
+barriers retire P readers before the next raw producer writes.
+
+The chosen FP32x2 instructions are documented for SM100+; that supports the
+selected SM121 source choice but does not establish installed SDK acceptance.
+[NVIDIA PTX instruction documentation](https://docs.nvidia.com/cuda/parallel-thread-execution/).
+
 ## Preserved and remaining scope
 
 QK/PV MMA instruction and accumulator order, score scale, softmax reductions,
@@ -90,9 +141,9 @@ V fault detection can suppress work sooner; failed candidates remain unpublished
 
 The generated original/native K conversion, global vectorization, exact shared
 barrier/store schedule, matrix addresses/register packing, current serial
-specialization and installed compiler math remain acceptance gates. The
-KV8 direct-register V producer is still represented by native shared staging
-and retained pairs. This source conversion does not establish complete generated
+specialization and installed compiler math remain acceptance gates. Current
+KV8 serial/multi generated artifacts must be compared independently of the
+historical producer text. This source conversion does not establish complete generated
 pipeline identity, whole-model numerical parity or a throughput gain.
 
 Builds, preparation, all tests/sanitizers/SDK/GPU/model/remote runs remain
@@ -102,7 +153,8 @@ generated register/local/shared footprint and original model intermediates/token
 then repeated matched prefill/decode performance. Historical receipts retain
 their exact preceding source identity.
 
-[Current source derivation](../third_party/tensorfold-attention-cache-source-audit.json),
-[preceding frozen checkpoint derivation](../third_party/tensorfold-attention-matrix-source-audit.json),
+[Current KV8 source derivation](../third_party/tensorfold-attention-kv8-source-audit.json),
+[preceding frozen BF16 producer derivation](../third_party/tensorfold-attention-cache-source-audit.json),
+[preceding frozen matrix derivation](../third_party/tensorfold-attention-matrix-source-audit.json),
 [conversion checklist](ALGORITHM-PARITY.md#source-conversion-and-integration-checklist),
 [preceding layout/constants source](CUDA-PLE-ATTN-SOURCE.md).

@@ -9,8 +9,10 @@ Builds and tests remain postponed.
 
 The subsequent [matrix-input source increment](CUDA-ATTENTION-MATRIX-SOURCE.md)
 uses complete Q/K/P fragments, BF16 matrix shared operations and V preparation
-before QK. BF16 K now follows the original two-exchange PTX; KV8 shared producers
-and generated acceptance remain separate. These source changes are uncompiled/
+before QK. BF16 K follows the original two-exchange PTX; KV8 now restores
+complete raw-code/scale conversions, final-register FP32x2 dequantization,
+original Q/P vector reads and retired raw-space reuse for P. Current generated
+acceptance remains open. These source changes are uncompiled/
 unrun and do not inherit the historical qualification below.
 
 ## Additive block and deferred-layer composition

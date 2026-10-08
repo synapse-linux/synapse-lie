@@ -9,8 +9,10 @@ Builds and tests remain postponed.
 
 The subsequent [matrix-input source increment](CUDA-ATTENTION-MATRIX-SOURCE.md)
 restores complete Q/K/P fragments, BF16 shared matrix operations and the original
-V-before-QK preparation sequence. It is also uncompiled/unrun; earlier receipts
-do not qualify these changes.
+V-before-QK preparation sequence. KV8 now restores complete raw-code/scale
+conversions, final-register FP32x2 dequantization and original Q/P vector reads;
+P reuses retired raw shared space. These changes are uncompiled/unrun; earlier
+receipts do not qualify them or the current footprint/performance.
 
 The additive C17 APIs in `include/lie/cuda_attention.h` provide checked buffer
 contracts for CUDA attention and gating. Numerical kernels derive from the MIT

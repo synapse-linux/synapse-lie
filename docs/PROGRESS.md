@@ -1,6 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Attention KV8 complete raw producer source — 2026-10-08
+
+Following `7cea2b50`, KV8 converts complete raw-code and F16-scale tiles into
+the original operand layouts before dequantization. Both K and V use the
+original separate FP32x2 add/multiplies and packed RN BF16 conversion; V's full
+raw byte transpose precedes QK. Q/P restore original vector shared reads and
+vec16 sectors. P matrix stores use packed BF16 conversion and reuse raw shared
+space after all readers retire. The KV8 shared arena declaration shrinks from
+43008 to24576 bytes; explicit448-byte reduction/softmax arrays stay. This18432
+byte source reduction has no accepted compiled/performance result.
+
+Current serial storage, multi and standalone KV8 share this private producer.
+Numerical order, chunk/tile/grids, public ABI, C17 reactive ownership, workers
+and model/state/stream/event allocation owners stay. Legacy BF16 retains its
+preceding producer. Retained historical KV8 TTGIR/PTX provides source mapping;
+installed current v0.6.1 KV8 specialization still requires acceptance.
+
+No build/preparation/test/sanitizer/SDK/GPU/model/remote process ran; all tests
+remain postponed. Current generated layout/math/resources, whole-model parity
+and matched prefill/decode performance remain unaccepted. Historical receipts
+remain unchanged. [Current scope](CUDA-ATTENTION-MATRIX-SOURCE.md) and
+[source derivation](../third_party/tensorfold-attention-kv8-source-audit.json).
+
 ## Attention BF16 global and shared producers — 2026-10-08
 
 Following `31fd24d5`, BF16 Q/K/V global producers now retain original
