@@ -1,0 +1,80 @@
+{
+  "branch": "feature/dgx-spark",
+  "compiled": false,
+  "configuration_build_ctest_sanitizer_remote_gpu_runs": [],
+  "current_goal_turn": "progress: original GDN GPU channels, GPU norm calibration, global RoPE and shared two-layer event window",
+  "matched_performance_acceptance": false,
+  "metadata_commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "ls-files",
+        "-m",
+        "-o",
+        "--exclude-standard",
+        "-z"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "original_model_numerical_parity": false,
+  "original_pytorch_pin": "9186a08b2c12b534aa935ca92e3f94834939c06a",
+  "original_recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "own_remote_handles": {
+    ".155": "NONE",
+    ".157": "NONE",
+    ".158": "NONE",
+    ".161": "NONE",
+    "Terminal Bench": "NONE"
+  },
+  "parent": "acb4798467b55a22bf1785cc8a7734df40b8ec2b",
+  "previous_goal_turn": "progress: acb47984 source checkpoint authoritatively observed clean at turn start",
+  "recorded_at_utc": "2026-10-08T00:21:00.573402+00:00",
+  "remaining": [
+    "full resident native loader/client selection of all typed preparations, calibration and original global RoPE phase",
+    "current/next queue and two-layer window binding with unused keys, whole shard release and original empty-cache points",
+    "original capacity, mapping, partial-lock and capture semantics",
+    "installed CPU pow, tokenizer, Triton LSE and XGrammar integration acceptance",
+    "deferred grouped HOST/sanitizer/SDK/model and repeated long-context performance qualification"
+  ],
+  "resident_loader_selection": false,
+  "schema": 1,
+  "scope": "source-only original component/calibration/RoPE and two-layer cold-loading flow",
+  "source_bytes": 1240530,
+  "source_files": 33,
+  "source_implemented": [
+    "distinct GPU q/v arange, v/k scalar adds, original channel cat and qkv/conv index_select at TP1",
+    "separate original BF16-to-F32 operation and original F32 MeanOps, per-layer scalar HOST retirement and original double classification",
+    "global CPU F64 arange/negation/division/pow, F32 conversion and retained blocking GPU upload",
+    "scope-owned frequency GPU loan survives per-component temporary retirement",
+    "shared C17 two-layer event ownership with oldest-before-third and new-after-layer record order",
+    "separate current/next original queue calls and physical run domains",
+    "corrected original NVIDIA arange source extraction and regenerated provenance"
+  ],
+  "source_manifest_sha256": "703449354f79b5dfbc287aa440da000529cd967fc078ed2131f8467eb7bd6fa3",
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "upstream_source_fetch": {
+    "bytes": 3240,
+    "path": "third_party/pytorch-9186a08b2c-mean/aten/src/ATen/native/cuda/ReduceMomentKernel.cu",
+    "sha256": "f563fdfc101667cb7d637de622cceea7a8d0e40c29cac8c342c3439db3727f4c"
+  },
+  "whole_algorithmic_parity": false
+}

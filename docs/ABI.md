@@ -3,6 +3,15 @@
 
 ## Weight preparation source extension — unqualified
 
+Additive `cuda_i64.h` and `cuda_weight_window.h` expose model-independent GPU
+integer operations and C17 two-layer event ownership. GDN source views gain
+explicit key/value/conv dimensions. The shared reduction adds MEAN_F32 without
+changing existing argument sizes/operation IDs. Original GPU calibration and
+global RoPE helpers return caller-owned convention metadata and a scope-owned
+immutable frequency loan. Preparation snapshots append persistent-loan/RoPE
+state; all consumers must rebuild this extended unqualified snapshot structure.
+Actual outer-loader selection and SDK/numerical/resource acceptance remain.
+
 `cuda_qwen_weight_prepare` now supplies all typed component bodies, complete
 decoder/MTP composition and full-head reread/draft selection. Attention RoPE
 remains incomplete until explicit global-frequency binding. Resident output

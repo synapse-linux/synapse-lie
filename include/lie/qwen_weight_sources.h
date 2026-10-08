@@ -17,6 +17,7 @@ typedef struct {
     const lie_affine4 *matrix[5]; /* QKV/Z/b/a/out or Q/gate,K,V,indexQK,out. */
     lie_weight_component parameter[4]; /* GDN conv,A_log,dt_bias,norm; attention q,k,iq,ik. */
     double rope_theta; /* Attention only; GDN zero. */
+    uint32_t key_rows,value_rows,conv_rows,conv_kernel; /* GDN channels; attention zero. */
 } lie_qwen_branch_sources;
 typedef struct {
     const lie_affine4 *routed[3],*shared[3],*shared_gate;

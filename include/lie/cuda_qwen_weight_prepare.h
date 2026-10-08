@@ -11,6 +11,8 @@ typedef struct lie_cuda_qwen_weight_prepare lie_cuda_qwen_weight_prepare;
 typedef struct {
     uint32_t source_loans,temporary_loans,host_copy_pending,failed;
     uint64_t metadata_bytes;
+    uint32_t persistent_loans,rope_ready;
+    uint64_t rope_bytes;
 } lie_cuda_qwen_weight_prepare_state;
 /* Bounded creator-owned GPU preparation scope, externally borrowing the source
  * through close and pinning the same shared compute memory owner. All resident
@@ -20,14 +22,30 @@ typedef struct {
 size_t lie_cuda_qwen_weight_prepare_storage(void);
 lie_status lie_cuda_qwen_weight_prepare_create(lie_cuda_weight_source *,lie_cuda_memory *,uint64_t metadata_budget,
     lie_cuda_qwen_weight_prepare **,lie_error *);
+/* Before original timed embedding/layer loading: Reader.get norm, original
+ * BF16->F32 operation, distinct original F32 MeanOps reduction, concrete
+ * per-layer scalar HOST retirement, then original double classification.
+ * No CPU weight reduction, conservative interval or catalogue mutation.
+ * Caller selects this returned convention in its exclusive native loader. */
+lie_status lie_cuda_qwen_norm_calibrate(lie_cuda_qwen_weight_prepare *,const lie_qwen_model_weights *,
+    lie_qwen_norm_convention *,lie_error *);
+/* Original global phase AFTER full head/draft and BEFORE MTP. CPU F64 stages,
+ * distinct F32 conversion and concrete blocking GPU upload of 32 frequencies.
+ * Output is an immutable borrowed span owned by this scope through close;
+ * it survives each typed component's temporary retirement and must be bound
+ * into decoder and MTP attention at their original loading phases. */
+lie_status lie_cuda_qwen_rope_prepare(lie_cuda_qwen_weight_prepare *,double theta,lie_cuda_span *,lie_error *);
 /* Original HC ordering: fetch down/injection/up, tiled down/up, norm, then
  * fragment down/up. Both stack calls cat each plane independently, including
  * a one-part final mixer. No CPU staging or per-tensor HOST synchronization. */
 lie_status lie_cuda_qwen_hc_prepare(lie_cuda_qwen_weight_prepare *,const lie_qwen_hc_weights *,
     lie_qwen_norm_mode,lie_cuda_qwen_hc_weights *,lie_error *);
-/* Original complete single-device GDN order: input stack, conv gather (identity
- * channel order at TP1), fetch output triple, A_log/dt_bias/norm, output pack.
- * Parameters use the existing immutable GDN byte layout. */
+/* Original complete single-device GDN order: distinct GPU q/v arange and v/k
+ * scalar adds, original cat into channels, qkv index_select on each plane,
+ * input stack, conv index_select, output-triple fetch, A_log/dt_bias/norm,
+ * output pack last. Identity channel order at TP1 is never a copy shortcut.
+ * Parameters use the existing immutable GDN byte layout. Actual device SM/grid
+ * metadata is captured once at scope creation, not queried per operation. */
 lie_status lie_cuda_qwen_gdn_prepare(lie_cuda_qwen_weight_prepare *,const lie_qwen_gdn_weights *,
     lie_cuda_qwen_branch_weights *,lie_error *);
 /* Input stack, output-triple fetch, four norm conversions, then output pack.

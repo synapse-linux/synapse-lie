@@ -7,7 +7,7 @@ struct lie_qwen_gdn_weights {
     const lie_weight_index *index;
     lie_affine4 *matrix[5];
     size_t parameter[4];
-    uint32_t nv;
+    uint32_t nv,key_rows,value_rows,conv_rows,conv_kernel;
     lie_qwen_gdn_weight_layout layout;
 };
 static lie_status fail(lie_error *e,lie_status s,const char *m) { if (e) snprintf(e->message,sizeof(e->message),"%s",m);return s; }
@@ -22,6 +22,8 @@ lie_status lie_qwen_gdn_weights_open(const lie_weight_index *idx,const lie_qwen_
         return fail(e,LIE_INVALID,"Unsupported Qwen DeltaNet weight geometry or handle");
     lie_qwen_gdn_weights *w=calloc(1,sizeof(*w));if (!w) return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate DeltaNet weight binding");
     w->index=idx;w->nv=c->value_heads;uint32_t channels=(2*c->key_heads+c->value_heads)*128;
+    w->key_rows=c->key_heads*c->key_dim;w->value_rows=c->value_heads*c->value_dim;
+    w->conv_rows=channels;w->conv_kernel=c->conv_kernel;
     const char *matrices[]={"in_proj_qkv","in_proj_z","in_proj_b","in_proj_a","out_proj"};
     const uint32_t rows[]={channels,c->value_heads*128,c->value_heads,c->value_heads,c->hidden};lie_status s=LIE_OK;
     for (unsigned i=0;i<5;++i) {
@@ -54,7 +56,8 @@ error:lie_qwen_gdn_weights_close(&w);return s;
 }
 lie_status lie_qwen_gdn_weights_sources(const lie_qwen_gdn_weights *w,lie_qwen_branch_sources *out,lie_error *e) {
     if(!w || !out)return fail(e,LIE_INVALID,"Invalid GDN source view request");
-    lie_qwen_branch_sources v={0};
+    lie_qwen_branch_sources v={.key_rows=w->key_rows,.value_rows=w->value_rows,
+        .conv_rows=w->conv_rows,.conv_kernel=w->conv_kernel};
     for(unsigned i=0;i<5;++i)v.matrix[i]=w->matrix[i];
     for(unsigned i=0;i<4;++i) {
         lie_status s=lie_weight_index_component(w->index,w->parameter[i],v.parameter+i,e);if(s!=LIE_OK)return s;

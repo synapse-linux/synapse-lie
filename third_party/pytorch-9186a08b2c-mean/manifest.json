@@ -1,0 +1,18 @@
+{
+  "files": [
+    {
+      "bytes": 3240,
+      "path": "aten/src/ATen/native/cuda/ReduceMomentKernel.cu",
+      "sha256": "f563fdfc101667cb7d637de622cceea7a8d0e40c29cac8c342c3439db3727f4c",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/ReduceMomentKernel.cu"
+    },
+    {
+      "bytes": 3464,
+      "path": "LICENSE",
+      "sha256": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43",
+      "source": "../pytorch-9186a08b2c-candidates/LICENSE"
+    }
+  ],
+  "pin": "9186a08b2c12b534aa935ca92e3f94834939c06a",
+  "schema": 1
+}

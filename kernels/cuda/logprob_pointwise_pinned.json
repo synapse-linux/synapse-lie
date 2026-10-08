@@ -116,8 +116,8 @@
       "needle": "constexpr int num_threads()",
       "nvidia_section": true,
       "kernel_guard_added": false,
-      "original_sha256": "deeb873c3310f9c0661dba09e899727706919b370bbcda7d494d727f0cdd5a4a",
-      "materialized_sha256": "deeb873c3310f9c0661dba09e899727706919b370bbcda7d494d727f0cdd5a4a"
+      "original_sha256": "967f417200f60cdd06351a57e866ddbed072885f01b609fc82d0c3c8cfa27740",
+      "materialized_sha256": "967f417200f60cdd06351a57e866ddbed072885f01b609fc82d0c3c8cfa27740"
     },
     {
       "capsule": "pytorch-9186a08b2c-logprobs",
@@ -138,7 +138,7 @@
       "materialized_sha256": "66367fc608b76736bdee044ed704c4ed6ab439bdc33a28073442a519d033036b"
     }
   ],
-  "header_sha256": "32d96fa54cf1ac46b2fc5e4f9abf0ff1258606e893d4bd314f8b09690983103d",
+  "header_sha256": "5b085d1bf60b65d04faa359acb0ef3db29a6f39d40ed5632c3cec4f2d30ca471",
   "runtime": "Private attributed CUDA templates; C17 admission/dispatch; no Torch runtime",
   "compiled": false,
   "tested": false,

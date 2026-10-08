@@ -5,23 +5,24 @@
 static lie_status fail(lie_error *e,const char *m) {if(e)snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID;}
 lie_status lie_cuda_reduce_plan(uint32_t op,uint32_t rows,uint32_t columns,
     const lie_cuda_row_reduce_device *device,lie_cuda_reduce_sizes *out,lie_error *e) {
-    if(!out || op>LIE_CUDA_REDUCE_SUM_I64 || (op==LIE_CUDA_REDUCE_ARGMAX_BF16 && columns==1))
+    if(!out || op>LIE_CUDA_REDUCE_MEAN_F32 || (op==LIE_CUDA_REDUCE_ARGMAX_BF16 && columns==1))
         return fail(e,"Invalid or unported CUDA typed reduction");
-    lie_cuda_reduce_sizes z={0};z.op=op;z.scalar_bytes=op==LIE_CUDA_REDUCE_ARGMAX_BF16?2:8;
-    z.accumulator_bytes=op==LIE_CUDA_REDUCE_SUM_I64?8:16;
+    uint32_t mean=op==LIE_CUDA_REDUCE_MEAN_F32;
+    lie_cuda_reduce_sizes z={0};z.op=op;z.scalar_bytes=op==LIE_CUDA_REDUCE_ARGMAX_BF16?2:mean?4:8;
+    z.accumulator_bytes=mean?4:op==LIE_CUDA_REDUCE_SUM_I64?8:16;
     lie_cuda_reduce_geometry g;
     lie_status r=lie_cuda_reduce_geometry_plan(rows,columns,z.scalar_bytes,z.accumulator_bytes,device,&g,e);
     if(r!=LIE_OK)return r;
     z.config=g.config;z.shared_bytes=g.shared_bytes;z.global_bytes=g.global_bytes;z.semaphore_bytes=g.semaphore_bytes;
     lie_cuda_reduce_calculators calc;
-    r=lie_cuda_reduce_calculators_plan(rows,columns,z.scalar_bytes,8,&calc,e);
+    r=lie_cuda_reduce_calculators_plan(rows,columns,z.scalar_bytes,mean?4:8,&calc,e);
     if(r!=LIE_OK)return r;
     z.input_dims=calc.input_dims;z.output_dims=calc.output_dims;
     z.input_stride_bytes=calc.input_stride_bytes;z.output_stride_bytes=calc.output_stride_bytes;
     z.input_row_stride_bytes=calc.input_row_stride_bytes;
     z.input_bytes=(uint64_t)rows*columns*z.scalar_bytes;
-    z.values_bytes=op==LIE_CUDA_REDUCE_ARGMAX_BF16?0:(uint64_t)rows*8;
-    z.indices_bytes=op==LIE_CUDA_REDUCE_SUM_I64?0:(uint64_t)rows*8;
+    z.values_bytes=op==LIE_CUDA_REDUCE_ARGMAX_BF16?0:(uint64_t)rows*(mean?4:8);
+    z.indices_bytes=(mean || op==LIE_CUDA_REDUCE_SUM_I64)?0:(uint64_t)rows*8;
     z.semaphore_offset=(g.global_bytes+15u)&~UINT64_C(15);
     z.scratch_bytes=(z.semaphore_offset+g.semaphore_bytes+15u)&~UINT64_C(15);
     *out=z;return LIE_OK;
@@ -40,7 +41,7 @@ lie_status lie_cuda_reduce_validate(const lie_cuda_reduce_args *a,lie_cuda_reduc
     /* Original ReduceOp aligns each input-vector slice's head itself. Only
      * output-vector loads require aligned whole base storage; scalar and
      * input-vector paths accept scalar-aligned sliced rows without a copy. */
-    uint32_t align[]={z.scalar_bytes*z.config.output_vec_size,8,8,16,4};
+    uint32_t align[]={z.scalar_bytes*z.config.output_vec_size,a->op==LIE_CUDA_REDUCE_MEAN_F32?4u:8u,8,16,4};
     for(uint32_t i=0;i<5;++i)if(!span(spans[i],bytes[i],align[i]))return fail(e,"Invalid CUDA typed-reduction loan");
     for(uint32_t i=0;i<5;++i)for(uint32_t j=i+1;j<5;++j)if(bytes[i] && bytes[j]) {
         uintptr_t x=(uintptr_t)spans[i].data,y=(uintptr_t)spans[j].data;

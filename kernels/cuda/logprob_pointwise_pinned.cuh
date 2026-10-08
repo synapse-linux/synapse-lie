@@ -99,7 +99,7 @@ cudaError_t where_original(const lie_cuda_logprob_pointwise_args *a,const lie_cu
 }
 namespace range {
 constexpr int num_threads() {
-  return 128;
+  return C10_WARP_SIZE * 2;
 }
 constexpr int thread_work_size=1;
 constexpr int block_work_size=thread_work_size*num_threads();

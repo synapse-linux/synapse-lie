@@ -18,6 +18,13 @@ typedef struct {
  * conservatively refusing when an F32-reduction error interval crosses them.
  * Output unchanged on failure. No model forward or GPU work. */
 lie_status lie_qwen_norm_detect(const lie_weight_index *,const lie_qwen_mlx_config *,lie_qwen_norm_convention *,lie_error *);
+/* Original reader.py classification of the already-completed F32 GPU means,
+ * each promoted to the original HOST double. No CPU weight reduction, error
+ * interval or payload read. Count0 returns the original SCALE default; count
+ * is bounded by LIE_QWEN_MLX_LAYERS. Classification failure preserves output.
+ * payload_bytes reports the norm tensors consumed by the GPU caller. */
+lie_status lie_qwen_norm_classify_means(const double *,uint32_t count,uint64_t payload_bytes,
+    lie_qwen_norm_convention *,lie_error *);
 typedef struct lie_qwen_hc_weights lie_qwen_hc_weights;
 typedef struct {
     lie_affine4_layout down_raw,down_frag,up_raw,up_frag;

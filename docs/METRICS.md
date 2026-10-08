@@ -6,6 +6,11 @@
 `lie_cuda_qwen_weight_prepare_snapshot` reports source tensor loans, temporary
 allocation loans, uncertain HOST-copy retention, failed state and bounded
 context bytes. Counts describe ownership, not GPU completion or timing.
+It separately reports persistent frequency loans/bytes and original completed
+RoPE upload state; these do not publish complete resident weights. The shared
+two-layer window reports queued layers, retained event handles, open-layer/
+failed state, successful layer submissions and concrete oldest-event waits.
+Partial-close counters remain ownership diagnostics, not load-time evidence.
 Resident outputs remain charged to their owner. No HTTP field or inference
 thread count changes; these source counters are uncompiled/unqualified.
 

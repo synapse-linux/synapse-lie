@@ -3,6 +3,18 @@
 
 ## Weight ReadAhead preparation state — source only
 
+GPU norm scalar copies and global RoPE uploads use embedded HOST destination/
+source bytes. Uncertain submission or wait retains the whole preparation owner;
+only concrete compute-queue retirement clears host_copy_pending. Global RoPE
+has a distinct persistent GPU loan, unaffected by component temporary cleanup;
+checked scope close retires it after all frequency bind consumers are queued.
+
+The shared two-layer window alternates before_layer/after_layer. Its oldest
+event retires before admitting a third layer; a new event records after full
+layer/PLE work. Failed create/record/wait/destroy keeps exact partial handles
+and the compute-parent pin. Close drains that queue before destroying handles;
+it cannot infer GPU or Reader/worker completion from counters.
+
 PLE GPU-to-HOST validation retains embedded destination buffers before copy
 submission; only successful concrete stream retirement clears that retention.
 Failed submission/wait keeps the preparation context through close retry.

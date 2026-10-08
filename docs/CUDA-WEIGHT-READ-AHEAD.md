@@ -103,7 +103,10 @@ Typed GPU preparation now implements HC's complete projection-fetch order,
 tiled down/up, cscale, then fragment down/up. Separate raw words/scales/biases
 cat allocations are performed for each original stack call. GDN's input
 stack precedes conv, output-triple fetch, A_log/dt_bias/norm and final output
-pack; at TP1 the conv channel selection is an identity device copy. Both MTP
+pack. GDN creates distinct GPU q/v arange, v/k scalar sums and channel cat,
+then original qkv and conv index_select even at TP1; no identity copy replaces
+those operations. Raw qkv/conv loans retire after selector submission; q/v
+locals and selected qkv arrays remain until component return. Both MTP
 norms precede either FC read/pack. BF16-to-F32 and optional scalar add are
 separate GPU stages with distinct F32 buffers and original ordered raw/
 intermediate retirement. Logical transformations/order are source implementations;
@@ -150,7 +153,44 @@ selection and fragment packing. The reusable BF16/U32 selector instantiates
 retained PyTorch9186a08b2c bodies: <=16/32-bit SmallIndex, otherwise gather_out
 with vectorized16 eligibility or generic128x8. Actual SM/grid limits are
 caller-admitted metadata; split64 byte iterators refuse. No frozen vendor or
-materialized numerical body is changed. These instantiations remain uncompiled.
+materialized selector numerical body is changed. These instantiations remain uncompiled.
+
+## Calibration, global RoPE and two-layer window — source only
+
+`lie_cuda_qwen_norm_calibrate` implements original Reader.get, BF16-to-F32,
+F32 MeanOps, concrete scalar HOST copy/wait per layer and the original double
+fraction/median decision. No conservative CPU weight-reduction interval replaces
+the original GPU means. MeanOps is retained separately beside the unchanged
+complete ReduceOp, and its F32 accumulation/factor/output geometry extends the
+shared reduction contract. Official ReduceMomentKernel.cu at the existing pin
+is preserved in `third_party/pytorch-9186a08b2c-mean` with URL/bytes/hash/license.
+The selected legacy model verifier still uses its earlier CPU calibration;
+the complete native coordinator must select the new calibration before t0.
+
+Global RoPE preparation follows CPU F64 arange/negation/division/pow, a distinct
+F32 conversion and a concretely retired blocking GPU upload. Embedded HOST
+source bytes survive failure; a separate scope-owned GPU loan survives each
+typed component's temporary retirement, for decoder/MTP frequency binding.
+The complete native coordinator must invoke this after head/draft and before
+MTP. Scalar libm pow and the original installed Torch CPU dispatch, as well as
+inline parameter copies versus original mapped arrays, still require numerical
+and resource acceptance; source presence does not establish that equivalence.
+
+Shared C17 `cuda_weight_window` pins the compute parent and retains two original
+layer events. Before a third layer it waits/destroys only the oldest; after
+complete decoder/PLE submission it creates/records a new event. Failure keeps
+exact handles and the parent pin. Checked close concretely drains the borrowed
+queue before destroying uncertain handles. No inference thread is introduced.
+Qwen queue metadata now calls original current and next independently, preventing
+cross-layer physical run grouping. Actual native loading still needs to bind
+these operations with drop/release and original empty-cache points.
+
+The existing logprob arange materializer incorrectly sliced the first #else,
+which belongs to AT_PER_OPERATOR_HEADERS, and therefore extracted ROCm128.
+It now selects the specific USE_ROCM/NVIDIA branch, producing original CUDA64
+threads and matching its existing C17 plan. Generated header/provenance are
+updated; all other extracted worklets and frozen capsules remain unchanged.
+Source generation is not a build, test, numerical or performance measurement.
 
 ## Remaining functional work and deferred acceptance
 
@@ -161,10 +201,10 @@ Reader and bounded CPU preparation for other weights. Required next changes:
   loading, retaining original empty-cache points and qualifying capture behavior.
 - Actual current/next queue and named tensor consumers throughout cold loading;
   connect all implemented typed component/draft preparation bodies without
-  returning to CPU packing, including original GDN channel-selection arrays.
-- Original two-layer compute event ring and exact component/calibration order,
-  select the implemented draft reread/device selection and restore global
-  calibration/FP64-to-F32 RoPE before MTP.
+  returning to CPU packing, including implemented GDN channel-selection arrays.
+- Select the implemented two-layer compute event window and exact component/
+  calibration order, draft reread/device selection and global FP64-to-F32 RoPE
+  after head/draft and before MTP.
 - Complete peak capacity estimate and original mapping/partial-lock ownership.
 
 Then one grouped focused lifetime/parser/sanitizer and installed SDK campaign

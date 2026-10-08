@@ -46,5 +46,9 @@ lie_status lie_qwen_weight_ahead_queue(const lie_qwen_model_weights *w,lie_weigh
     if(current>capacity || next>capacity-current)return fail(e,LIE_BUFFER_SMALL,"Current/next layer read-ahead buffer is too small");
     s=lie_qwen_weight_ahead_layer(w,layer,scratch,capacity,&current,e);if(s!=LIE_OK)return s;
     if(following!=-2) {s=lie_qwen_weight_ahead_layer(w,following,scratch+current,capacity-current,&next,e);if(s!=LIE_OK)return s;}
-    return lie_weight_ahead_queue(ahead,scratch,current+next,e);
+    /* Original rd.queue(names) is called independently for each layer. Run
+     * grouping must never merge physically adjacent current/next tensors.
+     * A later admission failure preserves the first call's started work. */
+    s=lie_weight_ahead_queue(ahead,scratch,current,e);if(s!=LIE_OK)return s;
+    return following!=-2?lie_weight_ahead_queue(ahead,scratch+current,next,e):LIE_OK;
 }

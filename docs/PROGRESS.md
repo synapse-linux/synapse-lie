@@ -1,6 +1,35 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original GDN channels, calibration, RoPE and loading window source — 2026-10-08
+
+Following `acb47984`, GDN preparation creates distinct GPU q/v arange, scalar
+v/k sums and original cat, then selects qkv words/scales/biases and conv through
+the retained original GPU row kernels, even at TP1. Original component order
+and output packing last remain. Raw qkv/conv loans retire after their selectors;
+q/v/channel locals remain through the component's final ordered retirement.
+
+Norm calibration uses the original BF16-to-F32 operation, separate original
+F32 MeanOps reduction, per-layer scalar HOST retirement and original double
+fraction/median thresholds. The official ReduceMomentKernel.cu is independently
+retained at the existing PyTorch pin with URL/bytes/hash/license. Global RoPE
+has distinct CPU F64 stages, F32 conversion and blocking GPU upload with retained
+embedded source bytes. Its scope-owned GPU loan survives component retirement.
+Installed CPU pow dispatch and mapping equivalence remain acceptance work.
+
+Shared C17 `cuda_weight_window` owns at most two layer events, waits the oldest
+before a third, records after complete layer submission and retains failed
+handles through checked close. Qwen current/next names now use separate original
+queue calls/run domains. The logprob arange materializer selects the actual
+NVIDIA branch; the prior branch selected ROCm128 despite the C17 CUDA64 plan.
+Corrected source generation records actual exit0 and is not compilation/testing.
+
+Complete native loader/client selection, unused-key/shard/cache retirement,
+capacity/mapping/capture, installed artifacts and complete original-model and
+matched performance acceptance remain. No configure, build, CTest, sanitizer,
+GPU/remote run or model access is invoked; the owner's test deferral remains.
+[Detailed source scope](CUDA-WEIGHT-READ-AHEAD.md).
+
 ## Typed GPU components and draft row selection source — 2026-10-08
 
 Following `91b7a697`, all six typed components and complete decoder/MTP

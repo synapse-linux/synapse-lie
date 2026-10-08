@@ -5,13 +5,15 @@ The current source block adds shared native cached upload/compute allocation,
 record_stream event retirement, typed whole-tensor checkpoint views and the
 original named ReadAhead/direct Reader GPU consumer. All six typed components,
 complete decoder/MTP composition and full-head reread/GPU draft row selection
-now have preparation source implementations. Norm conversion/addition and
-shared-router product/addition are separate GPU stages. These additions are
-uncompiled, untested and not selected by the full
-resident loader. The owner explicitly postponed builds/tests until functional
-blocks are integrated; the complete native loading coordinator, original GDN
-channel-selection temporaries, calibration, global RoPE and two-layer event
-ring remain. [Source scope](docs/CUDA-WEIGHT-READ-AHEAD.md).
+now have preparation source implementations. GDN retains original GPU channel
+intermediates and qkv/conv selection, including TP1. GPU norm calibration,
+global CPU F64-to-F32 RoPE preparation and the shared two-layer event owner are
+also present. Current/next queues remain separate original run domains. These
+additions are uncompiled, untested and not selected by the full resident loader.
+The owner explicitly postponed builds/tests until functional blocks are
+integrated; complete native loading selection, shard/cache retirement,
+capacity/mapping/capture and installed artifact acceptance remain.
+[Source scope](docs/CUDA-WEIGHT-READ-AHEAD.md).
 
 The actual serial loader now selects the original C17 O_DIRECT Reader for raw
 embedding upload: 64 MiB pieces, two pinned slots, alternating event reuse and

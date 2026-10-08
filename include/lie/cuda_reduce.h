@@ -7,7 +7,7 @@ extern "C" {
 #endif
 #define LIE_CUDA_REDUCE_ABI 1u
 #define LIE_CUDA_REDUCE_MAX_ROWS 65535u
-enum {LIE_CUDA_REDUCE_ARGMAX_BF16=0,LIE_CUDA_REDUCE_MAX_F64=1,LIE_CUDA_REDUCE_SUM_I64=2};
+enum {LIE_CUDA_REDUCE_ARGMAX_BF16=0,LIE_CUDA_REDUCE_MAX_F64=1,LIE_CUDA_REDUCE_SUM_I64=2,LIE_CUDA_REDUCE_MEAN_F32=3};
 typedef struct {
     lie_cuda_row_reduce_config config;
     uint32_t op,scalar_bytes,accumulator_bytes,shared_bytes;
@@ -25,7 +25,8 @@ typedef struct {
 /* Shared HOST metadata contract for original contiguous NVIDIA reductions.
  * BF16 argmax reads BF16 directly, accumulates Float/I64 and outputs I64 only;
  * F64 max keeps both F64 values and I64 indices as original max(...).values;
- * I64 sum accumulates/outputs I64. Whole cohorts are preserved.
+ * I64 sum accumulates/outputs I64; F32 mean retains original MeanOps F32
+ * accumulation/project factor and outputs F32. Whole cohorts are preserved.
  * Input-vector/scalar paths accept scalar-aligned base slices and retain the
  * original head/tail alignment inside ReduceOp. Output-vector paths require
  * the admitted vector alignment. Singleton reductions retain their geometry.

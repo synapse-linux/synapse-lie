@@ -52,9 +52,10 @@ stream/event retirement, typed whole-tensor projections, named/direct GPU
 consumers and all typed component/decoder/MTP preparation bodies. Full-head
 reread and original GPU draft-row selection source is present. Norm cast/add
 and shared-router product/add preserve separate arithmetic stages. Complete
-native loading/current-next/two-event selection, GDN channel-selection
-intermediates, calibration/global RoPE and capacity/mapping remain functional
-work; numerical, resource and launch equivalence is not established.
+native loading/current-next/two-event selection and capacity/mapping remain
+functional work. Original GDN channel intermediates, GPU norm calibration,
+global RoPE preparation and the shared two-event owner now have implementation
+bodies; numerical, resource and launch equivalence is not established.
 It is uncompiled, untested and not selected by the resident loader; the entries
 above remain unchecked. The owner requested postponing tests until the remaining
 functional blocks are integrated. [Exact scope](CUDA-WEIGHT-READ-AHEAD.md).
@@ -78,13 +79,18 @@ the actual-client checklist above; they do not replace its acceptance gates.
   conv-before-projection/norm preparation.
 - [x] MTP norms-before-FC and decoder/mixer preparation composition.
 - [x] Draft full-head reread, GPU row selection and packing implementation.
-- [ ] GDN original GPU channel intermediates and qkv/conv row selection;
-  the current preparation body preserves component order but still copies
-  the single-device identity conv and stacks the unsliced qkv projection.
+- [x] GDN original GPU channel intermediates and qkv/conv row selection,
+  without a TP1 identity-copy shortcut.
+- [x] GPU F32 cast/MeanOps calibration and original HOST threshold/median
+  classification; the selected legacy loader still uses its earlier verifier.
+- [x] Global CPU F64-to-F32 RoPE preparation and retained blocking GPU upload;
+  installed CPU pow and actual outer-phase binding remain to be accepted.
+- [x] Shared two-layer compute event window and separate current/next original
+  queue/run domains, with checked partial-event retirement.
 - [ ] Complete native loader and actual client selection, current/next queue,
   two-layer events, unused-key dropping and shard/cache retirement.
-- [ ] Original GPU norm calibration and global CPU FP64-to-F32 RoPE phase
-  before MTP, using the separate attention frequency binding already present.
+- [ ] Select original GPU norm calibration before timed loading and global
+  CPU FP64-to-F32 RoPE after head/draft and before MTP in the complete loader.
 - [ ] Original peak-capacity, mapped-array, partial-lock and capture semantics.
 - [ ] Installed tokenizer, Triton LSE and XGrammar integration acceptance.
 - [ ] Grouped HOST/sanitizer/CUDA/model correctness and matched performance

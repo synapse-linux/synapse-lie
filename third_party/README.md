@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+The uncompiled calibration extension independently retains official
+PyTorch9186a08b2c ReduceMomentKernel.cu in `pytorch-9186a08b2c-mean`, with original
+URL/bytes/SHA256 and the already-retained upstream BSD3 license. Complete
+MeanOps is isolated in reduce_mean_pinned.cuh beside the existing ReduceOp;
+shared F32 mean, I64 arange/add and C17 bindings retain MIT AND BSD-3-Clause.
+TensorFold GDN/calibration/global-RoPE/window translations retain MIT AND
+Apache-2.0 at17c73e189f5e6a5304cda7ea37f086f9c49b4788 with LICENSE/NOTICE.
+
+The logprob arange extractor now selects the specific NVIDIA branch instead of
+the first unrelated header #else. Its materialized thread-count definition and
+provenance hashes change to original CUDA64; other worklets and old frozen
+capsules remain unchanged. No installed dependency, model, remote build or
+GPU run is changed. Source generation is not SDK/numerical/performance evidence.
+[Weight preparation scope](../docs/CUDA-WEIGHT-READ-AHEAD.md).
+
 The uncompiled native weight row selector reuses original numerical bodies in
 logprob_rows_pinned.cuh, logprob_gather_pinned.cuh and gather_pinned.cuh for
 opaque U32/BF16 copies. Original PyTorch9186a08b2c SmallIndex/gather control is

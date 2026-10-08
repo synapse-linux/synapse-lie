@@ -4,20 +4,32 @@
  * C17 owner/borrow/budget and failure retention are LIE-owned. */
 #include "lie/cuda_qwen_weight_prepare.h"
 #include "lie/cuda_weight_select.h"
+#include "lie/cuda_i64.h"
+#include "lie/cuda_cat.h"
+#include "lie/cuda_reduce.h"
+#include "lie/cuda_logprob_pointwise.h"
 #include <cuda_runtime_api.h>
+#include <float.h>
+#include <math.h>
 #include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
 enum {MAX_LOANS=32,MAX_TEMPORARIES=16};
+_Static_assert(sizeof(float)==4 && FLT_RADIX==2 && FLT_MANT_DIG==24 &&
+    sizeof(double)==8 && DBL_MANT_DIG==53,"Original IEEE F32/F64 preparation required");
 struct lie_cuda_qwen_weight_prepare {
     pthread_t owner;
     lie_cuda_weight_source *source;
     lie_cuda_memory *memory;
     void *stream;
-    uint32_t pinned,failed,host_pending;
+    uint32_t pinned,failed,host_pending,multiprocessors,max_grid_y;
+    lie_cuda_row_reduce_device reduction_device;
     lie_cuda_weight_tensor *loans[MAX_LOANS];
     lie_cuda_span temporary[MAX_TEMPORARIES];
     unsigned char constant_bytes[3][LIE_QWEN_NGRAM_HEADS*8];
+    float calibration_value,rope_host[32];
+    lie_cuda_span rope;
+    uint32_t rope_ready;
 };
 static lie_status fail(lie_error *e,lie_status s,const char *m) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s;
@@ -42,6 +54,14 @@ lie_status lie_cuda_qwen_weight_prepare_create(lie_cuda_weight_source *source,li
     p->owner=pthread_self();p->source=source;p->memory=memory;p->failed=1;*out=p;
     s=lie_cuda_memory_pin(memory,&p->stream,e);if(s!=LIE_OK)return s;p->pinned=1;
     if(p->stream!=lie_cuda_weight_source_stream(source))return fail(e,LIE_INVALID,"CUDA weight preparation parents use different compute streams");
+    int device;struct cudaDeviceProp properties;
+    cudaError_t code=cudaGetDevice(&device);if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
+    code=cudaGetDeviceProperties(&properties,device);if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
+    if(properties.multiProcessorCount<=0 || properties.multiProcessorCount>65535 || properties.maxGridSize[1]<=0 ||
+       properties.maxThreadsPerMultiProcessor<=0)
+        return fail(e,LIE_INVALID,"Unsupported CUDA weight preparation device limits");
+    p->multiprocessors=(uint32_t)properties.multiProcessorCount;p->max_grid_y=(uint32_t)properties.maxGridSize[1];
+    p->reduction_device=(lie_cuda_row_reduce_device){p->multiprocessors,(uint32_t)properties.maxThreadsPerMultiProcessor};
     p->failed=0;return LIE_OK;
 }
 static int valid_span(lie_cuda_span s,uint64_t bytes,unsigned alignment) {
@@ -69,10 +89,16 @@ static lie_status release_temporary(lie_cuda_qwen_weight_prepare *p,lie_cuda_spa
     }
     return fail(e,LIE_INVALID,"Unknown CUDA weight preparation temporary");
 }
-static lie_status affine(lie_cuda_qwen_weight_prepare *p,const lie_affine4 *a,lie_cuda_weight_stack_part *out,lie_error *e) {
-    for(unsigned i=0;i+2<MAX_LOANS;++i)if(!p->loans[i] && !p->loans[i+1] && !p->loans[i+2])
-        return lie_cuda_weight_source_affine(p->source,a,p->loans+i,out,e);
+static lie_status affine_at(lie_cuda_qwen_weight_prepare *p,const lie_affine4 *a,lie_cuda_weight_stack_part *out,
+    uint32_t *first,lie_error *e) {
+    for(unsigned i=0;i+2<MAX_LOANS;++i)if(!p->loans[i] && !p->loans[i+1] && !p->loans[i+2]) {
+        lie_status s=lie_cuda_weight_source_affine(p->source,a,p->loans+i,out,e);
+        if(s==LIE_OK && first)*first=i;return s;
+    }
     return fail(e,LIE_RESOURCE_LIMIT,"CUDA weight preparation tensor slots exhausted");
+}
+static lie_status affine(lie_cuda_qwen_weight_prepare *p,const lie_affine4 *a,lie_cuda_weight_stack_part *out,lie_error *e) {
+    return affine_at(p,a,out,NULL,e);
 }
 static lie_status pack(lie_cuda_qwen_weight_prepare *p,const lie_cuda_weight_stack_part *part,uint32_t layout,
     lie_cuda_qwen_matrix *out,lie_error *e) {
@@ -170,19 +196,94 @@ static lie_status raw_copy(lie_cuda_qwen_weight_prepare *p,const lie_weight_comp
     }
     return fail(e,LIE_RESOURCE_LIMIT,"CUDA weight preparation parameter slots exhausted");
 }
+static lie_status i64(lie_cuda_qwen_weight_prepare *p,uint32_t op,uint32_t count,int64_t scalar,
+    lie_cuda_span input,lie_cuda_span output,lie_cuda_span guard,lie_error *e) {
+    lie_cuda_i64_args a={.abi_version=1,.struct_bytes=sizeof(a),.op=op,.count=count,.scalar=scalar,
+        .stream=p->stream,.input=input,.output=output,.guard=guard};
+    return lie_cuda_i64_enqueue(&a,e);
+}
+static lie_status gdn_channels(lie_cuda_qwen_weight_prepare *p,const lie_qwen_branch_sources *sources,
+    lie_cuda_span *channels,lie_cuda_span *guard,lie_error *e) {
+    lie_cuda_span q_rows,v_range,v_rows,k_rows;
+    lie_status s=allocate(p,4,guard,e);if(s!=LIE_OK)return s;
+    cudaError_t code=cudaMemsetAsync(guard->data,0,4,(cudaStream_t)p->stream);
+    if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
+    s=allocate(p,(uint64_t)sources->key_rows*8,&q_rows,e);if(s!=LIE_OK)return s;
+    s=i64(p,LIE_CUDA_I64_ARANGE,sources->key_rows,0,(lie_cuda_span){0},q_rows,*guard,e);if(s!=LIE_OK)return s;
+    s=allocate(p,(uint64_t)sources->value_rows*8,&v_range,e);if(s!=LIE_OK)return s;
+    s=i64(p,LIE_CUDA_I64_ARANGE,sources->value_rows,0,(lie_cuda_span){0},v_range,*guard,e);if(s!=LIE_OK)return s;
+    s=allocate(p,(uint64_t)sources->value_rows*8,&v_rows,e);if(s!=LIE_OK)return s;
+    s=i64(p,LIE_CUDA_I64_ADD_SCALAR,sources->value_rows,(int64_t)sources->key_rows*2,v_range,v_rows,*guard,e);if(s!=LIE_OK)return s;
+    s=release_temporary(p,v_range,e);if(s!=LIE_OK)return s;
+    s=allocate(p,(uint64_t)sources->key_rows*8,&k_rows,e);if(s!=LIE_OK)return s;
+    s=i64(p,LIE_CUDA_I64_ADD_SCALAR,sources->key_rows,sources->key_rows,q_rows,k_rows,*guard,e);if(s!=LIE_OK)return s;
+    s=allocate(p,(uint64_t)sources->conv_rows*8,channels,e);if(s!=LIE_OK)return s;
+    const lie_cuda_cat_input inputs[]={{q_rows,sources->key_rows,1,0},{k_rows,sources->key_rows,1,0},{v_rows,sources->value_rows,1,0}};
+    lie_cuda_cat_args a={.abi_version=1,.struct_bytes=sizeof(a),.scalar_bytes=8,.dimension=0,.count=3,
+        .multiprocessors=p->multiprocessors,.inputs=inputs,.stream=p->stream,.output=*channels,.guard=*guard};
+    s=lie_cuda_cat_enqueue(&a,e);if(s!=LIE_OK)return s;
+    /* q_rows/v_rows/channels survive to GDN return, as in Python locals;
+     * the scalar-add expression's temporary k_rows retires after cat submission. */
+    return release_temporary(p,k_rows,e);
+}
+static lie_status select_rows(lie_cuda_qwen_weight_prepare *p,lie_cuda_span input,uint32_t rows,uint32_t columns,
+    uint32_t scalar,lie_cuda_span indices,lie_cuda_span output,lie_cuda_span guard,lie_error *e) {
+    lie_cuda_weight_select_args a={.abi_version=1,.struct_bytes=sizeof(a),.source_rows=rows,.rows=rows,
+        .columns=columns,.scalar_bytes=scalar,.multiprocessors=p->multiprocessors,.max_grid_y=p->max_grid_y,
+        .stream=p->stream,.input=input,.indices=indices,.output=output,.guard=guard};
+    return lie_cuda_weight_select_enqueue(&a,e);
+}
+static lie_status affine_select(lie_cuda_qwen_weight_prepare *p,const lie_affine4 *host,lie_cuda_span channels,
+    lie_cuda_span guard,lie_cuda_weight_stack_part *out,lie_error *e) {
+    lie_cuda_weight_stack_part raw;uint32_t first;
+    lie_status s=affine_at(p,host,&raw,&first,e);if(s!=LIE_OK)return s;
+    uint32_t columns=lie_affine4_columns(host);lie_affine4_layout l;
+    s=lie_affine4_plan(raw.rows,columns,0,&l,e);if(s!=LIE_OK)return s;
+    lie_cuda_weight_stack_part selected={.rows=raw.rows};
+    lie_cuda_span inputs[]={raw.words,raw.scales,raw.biases};
+    lie_cuda_span *outputs[]={&selected.words,&selected.scales,&selected.biases};
+    const uint64_t bytes[]={l.words_bytes,l.biases_offset-l.scales_offset,l.bytes-l.biases_offset};
+    const uint32_t widths[]={columns/8,columns/32,columns/32},scalars[]={4,2,2};
+    for(unsigned i=0;i<3;++i) {
+        s=allocate(p,bytes[i],outputs[i],e);if(s!=LIE_OK)return s;
+        s=select_rows(p,inputs[i],raw.rows,widths[i],scalars[i],channels,*outputs[i],guard,e);if(s!=LIE_OK)return s;
+    }
+    for(unsigned i=0;i<3;++i) {
+        s=lie_cuda_weight_tensor_retire(p->loans+first+i,e);if(s!=LIE_OK)return s;
+    }
+    *out=selected;return LIE_OK;
+}
+static lie_status conv_select(lie_cuda_qwen_weight_prepare *p,const lie_weight_component *component,uint32_t rows,
+    uint32_t columns,lie_cuda_span channels,lie_cuda_span guard,lie_cuda_span output,lie_error *e) {
+    for(unsigned i=0;i<MAX_LOANS;++i)if(!p->loans[i]) {
+        lie_status s=lie_cuda_weight_source_component(p->source,component,p->loans+i,e);if(s!=LIE_OK)return s;
+        s=select_rows(p,lie_cuda_weight_tensor_span(p->loans[i]),rows,columns,2,channels,output,guard,e);if(s!=LIE_OK)return s;
+        return lie_cuda_weight_tensor_retire(p->loans+i,e);
+    }
+    return fail(e,LIE_RESOURCE_LIMIT,"CUDA weight preparation conv slots exhausted");
+}
 lie_status lie_cuda_qwen_gdn_prepare(lie_cuda_qwen_weight_prepare *p,const lie_qwen_gdn_weights *host,
     lie_cuda_qwen_branch_weights *out,lie_error *e) {
     lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
     if(!host || !out)return fail(e,LIE_INVALID,"Invalid CUDA GDN preparation request");
     lie_qwen_gdn_weight_layout l;s=lie_qwen_gdn_weights_layout(host,&l,e);if(s!=LIE_OK)return s;
     lie_qwen_branch_sources sources;s=lie_qwen_gdn_weights_sources(host,&sources,e);if(s!=LIE_OK)return s;
+    if(!sources.key_rows || !sources.value_rows || sources.conv_rows>1048576 ||
+       (uint64_t)sources.key_rows*2+sources.value_rows!=sources.conv_rows || !sources.conv_kernel ||
+       lie_affine4_rows(sources.matrix[0])!=sources.conv_rows || !sources.parameter[0].info ||
+       sources.parameter[0].info->dtype!=LIE_WEIGHT_BF16 ||
+       sources.parameter[0].info->bytes!=(uint64_t)sources.conv_rows*sources.conv_kernel*2)
+        return fail(e,LIE_INVALID,"Invalid original single-device GDN channel geometry");
     if(!valid_span(out->parameters,l.parameter_bytes,16))return fail(e,LIE_INVALID,"Invalid preallocated CUDA GDN parameter destination");
     s=target(&out->input,&l.input_frag,e);if(s!=LIE_OK)return s;
     s=target(&out->output,&l.output_frag,e);if(s!=LIE_OK)return s;
-    lie_cuda_weight_stack_part input[4],output;
-    for(unsigned i=0;i<4;++i) {s=affine(p,sources.matrix[i],input+i,e);if(s!=LIE_OK)goto failed;}
+    lie_cuda_weight_stack_part input[4],output;lie_cuda_span channels,guard;
+    s=gdn_channels(p,&sources,&channels,&guard,e);if(s!=LIE_OK)goto failed;
+    s=affine_select(p,sources.matrix[0],channels,guard,input,e);if(s!=LIE_OK)goto failed;
+    for(unsigned i=1;i<4;++i) {s=affine(p,sources.matrix[i],input+i,e);if(s!=LIE_OK)goto failed;}
     s=stack_pack(p,input,4,LIE_CUDA_WEIGHT_FRAGMENT,&out->input,e);if(s!=LIE_OK)goto failed;
-    s=raw_copy(p,sources.parameter,slice(out->parameters,l.conv_offset,(size_t)sources.parameter[0].info->bytes),e);if(s!=LIE_OK)goto failed;
+    s=conv_select(p,sources.parameter,sources.conv_rows,sources.conv_kernel,channels,guard,
+        slice(out->parameters,l.conv_offset,(size_t)sources.parameter[0].info->bytes),e);if(s!=LIE_OK)goto failed;
     s=affine(p,sources.matrix[4],&output,e);if(s!=LIE_OK)goto failed;
     s=norm(p,sources.parameter+1,LIE_QWEN_NORM_SCALE,slice(out->parameters,l.a_log_offset,(size_t)sources.parameter[1].info->bytes*2),e);if(s!=LIE_OK)goto failed;
     s=norm(p,sources.parameter+2,LIE_QWEN_NORM_SCALE,slice(out->parameters,l.dt_bias_offset,(size_t)sources.parameter[2].info->bytes*2),e);if(s!=LIE_OK)goto failed;
@@ -442,10 +543,93 @@ lie_status lie_cuda_qwen_draft_prepare(lie_cuda_qwen_weight_prepare *p,const lie
 failed:
     p->failed=1;return s;
 }
+static lie_status norm_mean(lie_cuda_qwen_weight_prepare *p,const lie_weight_component *component,
+    lie_cuda_span guard,double *mean,lie_error *e) {
+    if(!component->info || component->info->dtype!=LIE_WEIGHT_BF16 || !component->info->bytes ||
+       component->info->bytes%2 || component->info->bytes/2>1048576)
+        return fail(e,LIE_INVALID,"Unsupported original Qwen norm calibration vector");
+    uint32_t count=(uint32_t)(component->info->bytes/2);
+    for(unsigned i=0;i<MAX_LOANS;++i)if(!p->loans[i]) {
+        lie_status s=lie_cuda_weight_source_component(p->source,component,p->loans+i,e);if(s!=LIE_OK)return s;
+        lie_cuda_span f32,scalar,scratch={0};s=allocate(p,(uint64_t)count*4,&f32,e);if(s!=LIE_OK)return s;
+        lie_cuda_logprob_pointwise_args cast={.abi_version=1,.struct_bytes=sizeof(cast),.op=LIE_LPOINT_BF16_F32,
+            .rows=1,.columns=count,.stream=p->stream,.inputs={lie_cuda_weight_tensor_span(p->loans[i])},.output=f32,.guard=guard};
+        s=lie_cuda_logprob_pointwise_enqueue(&cast,e);if(s!=LIE_OK)return s;
+        s=lie_cuda_weight_tensor_retire(p->loans+i,e);if(s!=LIE_OK)return s;
+        lie_cuda_reduce_sizes sizes;s=lie_cuda_reduce_plan(LIE_CUDA_REDUCE_MEAN_F32,1,count,&p->reduction_device,&sizes,e);if(s!=LIE_OK)return s;
+        s=allocate(p,4,&scalar,e);if(s!=LIE_OK)return s;
+        if(sizes.scratch_bytes) {s=allocate(p,sizes.scratch_bytes,&scratch,e);if(s!=LIE_OK)return s;}
+        lie_cuda_reduce_args a={.abi_version=1,.struct_bytes=sizeof(a),.op=LIE_CUDA_REDUCE_MEAN_F32,
+            .rows=1,.columns=count,.device=p->reduction_device,.stream=p->stream,
+            .input=f32,.values=scalar,.scratch=scratch,.guard=guard};
+        s=lie_cuda_reduce_enqueue(&a,e);if(s!=LIE_OK)return s;
+        s=release_temporary(p,f32,e);if(s!=LIE_OK)return s;
+        /* Python float(mean) performs this concrete HOST retirement for each
+         * layer. Embedded destination survives any uncertain copy/wait error. */
+        p->host_pending=1;
+        cudaError_t code=cudaMemcpyAsync(&p->calibration_value,scalar.data,4,cudaMemcpyDeviceToHost,(cudaStream_t)p->stream);
+        if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
+        code=cudaStreamSynchronize((cudaStream_t)p->stream);
+        if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));p->host_pending=0;
+        *mean=(double)p->calibration_value;
+        s=release_temporary(p,scalar,e);if(s!=LIE_OK)return s;
+        return scratch.data?release_temporary(p,scratch,e):LIE_OK;
+    }
+    return fail(e,LIE_RESOURCE_LIMIT,"CUDA norm calibration source slots exhausted");
+}
+lie_status lie_cuda_qwen_norm_calibrate(lie_cuda_qwen_weight_prepare *p,const lie_qwen_model_weights *model,
+    lie_qwen_norm_convention *out,lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    const lie_qwen_mlx_config *c=lie_qwen_model_weights_config(model);
+    if(!c || !out || c->layers>LIE_QWEN_MLX_LAYERS || p->rope.data)
+        return fail(e,LIE_INVALID,"Invalid original Qwen GPU calibration request or order");
+    if(!c->layers)return lie_qwen_norm_classify_means(NULL,0,0,out,e);
+    lie_cuda_span guard;s=allocate(p,4,&guard,e);if(s!=LIE_OK)goto failed;
+    cudaError_t code=cudaMemsetAsync(guard.data,0,4,(cudaStream_t)p->stream);
+    if(code!=cudaSuccess) {s=fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));goto failed;}
+    double means[LIE_QWEN_MLX_LAYERS];uint64_t payload=0;
+    for(uint32_t i=0;i<c->layers;++i) {
+        const lie_qwen_layer_weights *layer=lie_qwen_model_weights_layer(model,i);lie_qwen_hc_sources sources;
+        if(!layer) {s=fail(e,LIE_INVALID,"Missing original Qwen calibration layer");goto failed;}
+        s=lie_qwen_hc_weights_sources(layer->hc[0],&sources,e);if(s!=LIE_OK)goto failed;
+        if(!sources.norm.info || sources.norm.info->bytes>UINT64_MAX-payload) {
+            s=fail(e,LIE_INVALID,"Original Qwen calibration payload overflows");goto failed;
+        }
+        s=norm_mean(p,&sources.norm,guard,means+i,e);if(s!=LIE_OK)goto failed;
+        payload+=sources.norm.info->bytes;
+    }
+    lie_qwen_norm_convention convention;s=lie_qwen_norm_classify_means(means,c->layers,payload,&convention,e);if(s!=LIE_OK)goto failed;
+    s=retire_all(p,e);if(s!=LIE_OK)goto failed;*out=convention;return LIE_OK;
+failed:p->failed=1;return s;
+}
+lie_status lie_cuda_qwen_rope_prepare(lie_cuda_qwen_weight_prepare *p,double theta,lie_cuda_span *out,lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    if(!out || out->data || out->bytes || p->rope.data || !isfinite(theta) || theta<1 || theta>1e12)
+        return fail(e,LIE_INVALID,"Invalid original global Qwen RoPE request");
+    /* Original weights.py uses CPU F64 arange, negation, division and pow,
+     * then a distinct F32 conversion and blocking GPU transfer, before MTP.
+     * These are small cold-loading constants, never a CPU model forward. */
+    double indices[32],negative[32],exponents[32],powers[32];
+    for(unsigned i=0;i<32;++i)indices[i]=(double)i;
+    for(unsigned i=0;i<32;++i)negative[i]=-indices[i];
+    for(unsigned i=0;i<32;++i)exponents[i]=negative[i]/32.0;
+    for(unsigned i=0;i<32;++i)powers[i]=pow(theta,exponents[i]);
+    for(unsigned i=0;i<32;++i)p->rope_host[i]=(float)powers[i];
+    p->rope.bytes=sizeof(p->rope_host);
+    s=lie_cuda_memory_allocate(p->memory,p->rope.bytes,&p->rope.data,e);if(s!=LIE_OK)goto failed;
+    p->host_pending=1;
+    cudaError_t code=cudaMemcpyAsync(p->rope.data,p->rope_host,sizeof(p->rope_host),cudaMemcpyHostToDevice,(cudaStream_t)p->stream);
+    if(code!=cudaSuccess) {s=fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));goto failed;}
+    code=cudaStreamSynchronize((cudaStream_t)p->stream);
+    if(code!=cudaSuccess) {s=fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));goto failed;}
+    p->host_pending=0;p->rope_ready=1;*out=p->rope;return LIE_OK;
+failed:p->failed=1;return s;
+}
 lie_status lie_cuda_qwen_weight_prepare_snapshot(lie_cuda_qwen_weight_prepare *p,lie_cuda_qwen_weight_prepare_state *out,lie_error *e) {
     lie_status s=check(p,1,e);if(s!=LIE_OK)return s;
     if(!out)return fail(e,LIE_INVALID,"Missing CUDA weight preparation snapshot");
-    lie_cuda_qwen_weight_prepare_state state={.host_copy_pending=p->host_pending,.failed=p->failed,.metadata_bytes=sizeof(*p)};
+    lie_cuda_qwen_weight_prepare_state state={.host_copy_pending=p->host_pending,.failed=p->failed,.metadata_bytes=sizeof(*p),
+        .persistent_loans=p->rope.data!=NULL,.rope_ready=p->rope_ready,.rope_bytes=p->rope.data?p->rope.bytes:0};
     for(unsigned i=0;i<MAX_LOANS;++i)state.source_loans+=p->loans[i]!=NULL;
     for(unsigned i=0;i<MAX_TEMPORARIES;++i)state.temporary_loans+=p->temporary[i].data!=NULL;
     *out=state;return LIE_OK;
@@ -459,6 +643,10 @@ lie_status lie_cuda_qwen_weight_prepare_close(lie_cuda_qwen_weight_prepare **out
         if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));p->host_pending=0;
     }
     s=retire_all(p,e);if(s!=LIE_OK)return s;
+    if(p->rope.data) {
+        s=lie_cuda_memory_retire(p->memory,(lie_cache_buffer){p->rope.data,p->rope.bytes},e);if(s!=LIE_OK)return s;
+        p->rope=(lie_cuda_span){0};p->rope_ready=0;
+    }
     if(p->pinned) {s=lie_cuda_memory_unpin(p->memory,e);if(s!=LIE_OK)return s;p->pinned=0;}
     free(p);*out=NULL;return LIE_OK;
 }

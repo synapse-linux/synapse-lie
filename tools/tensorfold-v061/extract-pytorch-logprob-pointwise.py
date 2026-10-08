@@ -19,7 +19,11 @@ def generate(root):
         data = (directory / path).read_bytes()
         assert hashlib.sha256(data).hexdigest() == inventory['files'][path]['sha256']
         text=data.decode()
-        if nvidia:text=text[text.index('#else'):]
+        if nvidia:
+            # The first #else belongs to AT_PER_OPERATOR_HEADERS, not the
+            # ROCm/NVIDIA thread-count branch. Select the actual CUDA64 body.
+            branch = text.index('#if defined(USE_ROCM)\nconstexpr int num_threads()')
+            text = text[text.index('#else', branch):]
         body = original.definition(text, needle)
         result = body
         if guard:
