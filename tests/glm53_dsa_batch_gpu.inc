@@ -57,11 +57,11 @@ static void dsa_batch_call(dsa_guard *f,unsigned pos,unsigned tokens,unsigned ca
     CHECK(lie_glm53_gpu_scope_end(gpu,&error)==LIE_OK);
 }
 static void dsa_batch_state_case(unsigned cap,unsigned pos,unsigned tokens,
-    unsigned split,float amplitude) {
+    unsigned split,float amplitude,int nonfinite_low) {
     CHECK(lie_glm53_gpu_close(&gpu,&error)==LIE_OK);
     CHECK(lie_glm53_gpu_open(&gpu,&error)==LIE_OK);
-    fprintf(stderr,"DSA batch state: capacity%u position%u tokens%u split%u amplitude%.9g\n",
-        cap,pos,tokens,split,amplitude);
+    fprintf(stderr,"DSA batch state: capacity%u position%u tokens%u split%u amplitude%.9g nonfinite-low%d\n",
+        cap,pos,tokens,split,amplitude,nonfinite_low);
     const size_t rows=cap/4?cap/4:1;
     const size_t sizes[]={cap*1024ull,rows*256,4096,rows*tokens*4,
         (size_t)tokens*2051*4,(size_t)tokens*32768*4,(size_t)tokens*512*4,
@@ -101,6 +101,10 @@ static void dsa_batch_state_case(unsigned cap,unsigned pos,unsigned tokens,
         ((float *)host[DS_NORM])[d]=1+value(d+121)/5;
         ((float *)host[DS_BIAS])[d]=value(d+131)*amplitude/5;
     }
+    if(nonfinite_low)for(unsigned token=0;token<tokens;++token)
+        for(unsigned head=0;head<6;++head)if(head==0 || head>=3)
+            for(unsigned d=0;d<512;++d)
+                ((float *)host[DS_LOW])[((size_t)token*64+head)*512+d]=NAN;
     for(unsigned d=0;d<512;++d) {
         float v=value(d+141);uint32_t bits;memcpy(&bits,&v,4);
         ((uint16_t *)host[DS_APE])[d]=(uint16_t)(bits>>16);
@@ -210,9 +214,10 @@ static void dsa_batch_state_case(unsigned cap,unsigned pos,unsigned tokens,
         free(first_output);free(first_ids);free(first_scores);
     }
     printf("{\"capacity\":%u,\"position\":%u,\"tokens\":%u,\"split\":%u,"
+        "\"amplitude\":%.9g,\"nonfinite_low\":%s,"
         "\"original_gpu_full_state_output_bytes\":true,\"future_exclusion\":%s,"
         "\"original_weights\":false,\"model_forward\":false,\"bench\":false,\"pass\":true}\n",
-        cap,pos,tokens,split,tokens>1?"true":"false");
+        cap,pos,tokens,split,amplitude,nonfinite_low?"true":"false",tokens>1?"true":"false");
     for(unsigned i=0;i<DS_FIELDS;++i)free(host[i]);
     free(actual);free(other);
 }
@@ -224,6 +229,10 @@ static void dsa_batch_states(void) {
         {2048,0,2048,1025}
     };
     for(unsigned i=0;i<sizeof(cases)/sizeof(cases[0]);++i)
-        dsa_batch_state_case(cases[i][0],cases[i][1],cases[i][2],cases[i][3],1.0f);
-    dsa_batch_state_case(16,1,7,3,0x1p-21f); /* near-zero/subnormal latent storage */
+        dsa_batch_state_case(cases[i][0],cases[i][1],cases[i][2],cases[i][3],1.0f,0);
+    dsa_batch_state_case(16,1,7,3,0x1p-21f,0); /* near-zero/subnormal latent storage */
+    /* One invalid/finite, finite/invalid and both-invalid head pair. Original
+     * behavior zeros only the non-finite-maximum head; paired barriers must
+     * still complete and the independent head must retain its output. */
+    dsa_batch_state_case(16,3,3,1,1.0f,1);
 }

@@ -20,12 +20,26 @@ implementation; they do not satisfy the requested optimized integration.
 | Reuse LIE/Qwen's matching quantized numerical paths | BATCH_PREFILL schedules dense/routed and Q8 per-head MMQ; matching gate/up and Q/K share packed input | Qualify actual grouped/ragged and head-strided matrix arithmetic |
 | Efficient prefill | Candidate evaluates blocks up to2048 tokens layer-wise; BF16 mHC/indexer reuse grouped weights, mHC fusion/vector reuse and Gufo partial top512 selection are wired | Qualify actual arithmetic, causal selection and persistent state |
 | Routed expert execution | Candidate prepares device maps once per MoE layer for gate/up/down, with scoped epochs and ordered eight-slot sums | Review conservative routed grid and qualify prepared maps; vector decode still transfers host selection |
-| Inference scheduling | Default path completes each wrapper; optional token submission scopes have host checks only | Apply dependencies to the actual adapted graph; preserve completed public results and cancellation/error retirement |
+| Inference scheduling | Default path completes each wrapper; optional token and whole-block scopes queue the actual C17 adapted graph in FIFO dependency order | Qualify actual GPU dependencies/retirement; preserve completed public results and cancellation/error draining |
 | Flash-specific gaps, ordered references | KDA is not Qwen GDN; direct mHC and Q8 K128/F32 router adapt Qwen grouping with the owned F32 tree; mHC fusion and ordered top512 adapt Gufo/DeepSeek | Qualify the actual adapted operators and Flash state; kyuz0 remains only for recorded preceding-level gaps |
 | Preserve model quality | Original stored formats remain unchanged, but Q8_1 activation arithmetic differs from F32 and the128-token continuation differs | Keep the candidate opt-in; matching the newer control is not no-degradation acceptance |
 
 [Layer-wise candidate and host evidence](GLM53-BATCH-PREFILL.md).
 No GPU/model/rate acceptance follows from this source integration.
+[Current requirement-by-requirement acceptance audit](GLM53-Q2-REUSE-AUDIT.md).
+
+The remaining scalar-style DSA attention now has a source-level load-reuse
+adaptation: each prefill CTA evaluates two query heads over the same selected
+F16 latent rows. It retains the original per-head512-term F32 dot,256-lane
+maximum/denominator trees and selected-slot output order. No query/probability
+narrowing, online softmax, sink, RoPE or cache repacking is introduced.
+This follows the owned Qwen head-pair mechanism and Gufo DeepSeek shared-KV
+head groups; their full numerical kernels do not match Flash arithmetic.
+The original scalar attention remains unchanged for decode/control. The
+candidate doubles per-CTA LDS and raises register use, so source reuse is
+not a speedup claim. The existing full-state GPU comparison now also prepares
+mixed finite/invalid head pairs; all14 synthetic cases remain unrun.
+[Exact source, offline compiler and remaining acceptance](../config/glm53-attention-pairs-qualification.json).
 
 The Q8_0 K_B/V_B projections in all11 DSA layers now reuse the same selected
 Qwen dense matrix arithmetic with head-channel strides. Actual weights remain

@@ -3,6 +3,7 @@
  * reads the original tail; a separate ordered kernel publishes the final tail
  * after every group has consumed it. Queries restrict both pooled and latent
  * visibility to position+t+1, even though the suffix has already been stored. */
+#include "dsa_attention_batch.hip.inc"
 __global__ static void batch_pool(__half *pool,const float *tail,const float *raw,
     const float *gate,const float *norm,const float *bias,const uint16_t *ape,
     unsigned position) {
@@ -96,8 +97,8 @@ extern "C" lie_status lie_glm53_gpu_dsa_batch(lie_glm53_gpu *g,
     s=lie_glm53_gpu_index_select_batch(g,b[GB_SELECTED],b[GB_SCORES],
         position,capacity,tokens,e);
     if(s!=LIE_OK)return s;
-    hipLaunchKernelGGL(latent_attention,dim3(64,tokens),dim3(256),0,g->stream,
+    hipLaunchKernelGGL(latent_attention_pairs,dim3(32,tokens),dim3(256),0,g->stream,
         b[GB_ATTENDED]->data,b[GB_Q_LOW]->data,reinterpret_cast<const __half *>(latent->data),
-        reinterpret_cast<const int32_t *>(b[GB_SELECTED]->data),position,0,1);
+        reinterpret_cast<const int32_t *>(b[GB_SELECTED]->data),position);
     return complete(g,e);
 }

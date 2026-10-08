@@ -38,6 +38,15 @@ alignment validation changes. CPU address checks are separate from compiled,
 unrun original-GPU control comparisons and actual model quality.
 [Source association and host-only evidence](config/glm53-dsa-state-qualification.json).
 
+The paired Flash attention body is a first-party adaptation of the already-owned
+original Flash arithmetic. Owned Qwen head-pair scheduling and independently
+pinned Gufo DeepSeek shared-KV head groups are reviewed mechanisms; their full
+WMMA/online/sink/mixed-cache equations are not copied into Flash. No additional
+upstream subset is imported. Selected Qwen source and scalar Flash control
+remain byte-identical; the receipt records reviewed reference hashes and the
+new prefill-only source/launch. Actual numerical/state/quality and performance
+are unqualified. [Exact provenance and limits](config/glm53-attention-pairs-qualification.json).
+
 New reference selection follows LIE/Qwen → Gufo (including the DeepSeek antirez
 port) → kyuz0/ds4 `main-gfx1151`, exclusively for GLM5.3-Flash. The records below
 preserve actual historical code origins; they do not redefine that priority.

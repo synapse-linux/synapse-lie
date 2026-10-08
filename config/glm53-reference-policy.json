@@ -41,10 +41,13 @@
         "config/glm53-prefill-head-answer-qualification.json",
         "config/glm53-prefill-head-native2048-qualification.json"
       ],
-      "experimental_gpu_scopes": "Default OFF, host-only qualified; separate GPU/model/performance acceptance pending",
+      "experimental_gpu_scopes": "Default OFF, wired to the token and layer-wise prefill graphs; completed public boundaries and host checks, actual GPU/model/performance acceptance pending",
       "matrix_numerical_port": {
         "receipt": "config/glm53-qwen-mmq-port.json",
-        "scope": "Exact numerical WMMA/MMQ templates and stable expert maps, caller-owned C17 scratch; compiled only, not wired to session prefill or GPU qualified"
+        "scope": "Exact numerical WMMA/MMQ templates and stable expert maps, caller-owned C17 scratch; wired through default-OFF BATCH_PREFILL, prepared groups/maps and head strides",
+        "GPU_qualified": false,
+        "historical_compilation_only_checkpoint": "006fb3b8",
+        "graph_and_limits": "docs/GLM53-BATCH-PREFILL.md"
       }
     },
     {

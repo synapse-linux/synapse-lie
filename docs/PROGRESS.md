@@ -1,5 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash prefill attention reuses latent reads across two heads —2026-10-08.
+The default-OFF batch graph now dispatches32 paired CTAs instead of64
+independent heads per query. Each F16 latent load/conversion feeds two original
+F32 dot/output chains, retaining independent original256-lane softmax trees
+and selected-slot order. No new narrowing, online softmax, sink, RoPE or cache
+format is introduced; scalar decode/control and C17 graph/state/ABI are exact.
+Reference review follows owned LIE/Qwen head pairs, then pinned Gufo DeepSeek
+shared-KV groups. Their differing complete numerical equations are not copied.
+Offline candidate/default existing CLI/DSA and candidate benchmark linkage pass.
+Isolated LLVM confirms shared converted keys and no float→half narrowing.
+Compiler LDS9232→18464, VGPR15→17, SGPR36→52, private0/wave32 are static facts,
+not occupancy, real traffic, speedup or quality. The full-state GPU fixture
+prepares14 cases, adding mixed non-finite head pairs; none runs.
+Eight native host executables verify against their applicable saved sanitizer
+receipts without rerun. The initial Python runner parsing exit1 precedes
+configure/build and remains preserved separately from all successful builds.
+The current reference-policy metadata now reflects actual layer-wise MMQ/scopes
+wiring; historical compilation-only checkpoint/receipts remain retained.
+No GPU/remote/model access or resource reservation occurs. Every host remains
+OWN NONE under the owner hold; actual arithmetic/state/quality/fit/rates remain
+unqualified. [Source and compiler receipt](../config/glm53-attention-pairs-qualification.json).
+
 Flash DSA causal state review completed locally —2026-10-08.
 Independent CPU address/tail-assignment checks cover pooling residuals,
 completed groups and each query's own frontier through1M planned capacity.

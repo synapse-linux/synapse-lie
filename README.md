@@ -87,6 +87,12 @@ output comparisons to original token-wise GPU execution and future-row
 perturbations; it is compiled and unrun. Its synthetic F16 reference now handles
 subnormal rounding and Inf/NaN correctly; production precision is unchanged.
 Focused candidate/default and native ASan/UBSan/LSan checks pass locally.
+Prefill DSA attention now shares latent key/value reads over two query heads,
+retaining each head's original F32 dot, softmax trees and selected-slot sum.
+Decode/control attention is unchanged. Offline compiler output has no private
+spills but doubles per-CTA LDS; no runtime gain or quality acceptance follows.
+All14 prepared full-state GPU cases remain unrun. Existing host executables
+stay hash-identical and their saved sanitizer results are reused without rerun.
 [Implementation and remaining gates](docs/GLM53-BATCH-PREFILL.md).
 See the [graph integration](docs/GLM53-QWEN-PROJECTIONS.md), [reuse map and specific
 GLM operators](docs/GLM53-Q2-REUSE.md) and [source receipt](config/glm53-qwen-quant-port.json).

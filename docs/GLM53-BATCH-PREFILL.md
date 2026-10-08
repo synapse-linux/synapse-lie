@@ -282,6 +282,9 @@ state, quantizer quality, memory fit and performance remain unqualified.
 
 ## DSA causal state review and prepared comparisons
 
+The following records the b3e90790 slice; the later paired attention is separate
+below. Historical receipts remain unchanged.
+
 Completed pool groups number floor((position+tokens)/4)-floor(position/4).
 Only the first incomplete group reads prefix rows from the original tail;
 all other group rows come from the suffix. A separate ordered kernel publishes
@@ -323,6 +326,46 @@ from CTest; no model/remote/GPU access or new benchmark occurs. Frozen333
 benchmark files and selected15+6 Qwen files verify unchanged. Actual GPU
 state/arithmetic, quality, fit and rates remain unqualified under the owner hold.
 [Source audit, actual commands and limits](../config/glm53-dsa-state-qualification.json).
+
+## Paired prefill attention load reuse
+
+The original Flash attention launched64 independent head CTAs per query.
+Every head consumes the same selected latent rows. Prefill now launches32
+CTAs, each evaluating two independent heads while loading/converting each
+selected F16 key/value once. Each head retains its512 ascending F32 dot,
+scale0.0625,256-lane descending maximum/denominator trees, original exp and
+denominator floor, and ascending selected-slot output sum. Both denominators
+remain independent. A non-finite maximum zeros only that head; both-invalid
+pairs exit uniformly after the completed maximum barrier.
+
+Owned Qwen attention already pairs query heads; its full WMMA kernel expects
+D256/24 query heads/two KV heads, half query/probabilities and another reduction
+tree. Gufo DeepSeek shares mixed KV across head groups, but its sinks, mixed
+raw/compressed rows and online/reduced accumulation do not match Flash.
+The numerical subset therefore adapts that load-reuse mechanism over LIE's
+original Flash expressions. It introduces no query/probability narrowing,
+online softmax, sink, RoPE, persistent cache conversion or upstream executor.
+The original scalar attention remains byte-identical for decode/control.
+
+This changes only the private prefill attention launch and its numerical body.
+C17 graph/state/ABI,44 allocated workspace buffers, all projection ports,
+pooling/selection and canonical benchmark remain unchanged. LLVM output reuses
+converted keys across both F32 chains without float→half narrowing opcodes.
+Isolated offline release compilation reports LDS9232→18464 bytes,
+VGPR15→17, SGPR36→52 and zero private bytes, wave32. These are compiler facts;
+larger LDS/register demand can offset load reuse. No occupancy, traffic, memory
+fit, speedup, model quality or exact GPU output claim follows.
+
+The existing --batch-state-only GPU comparison adds one mixed non-finite
+query-head case, covering invalid/finite, finite/invalid and both-invalid pairs.
+All14 cases still compare whole/split candidates to original token-wise GPU
+outputs/full state and are compiled, unrun. Candidate/default existing DSA/CLI
+and candidate existing benchmark link offline. Eight native host executables
+verify hash-identical to their applicable saved sanitizer receipts and are
+not rerun. An initial Python runner parsing exit1 is retained; it occurred
+before configure/build and is not a numerical rejection. GPU hold and OWN NONE
+on all hosts remain unchanged.
+[Source, compiler resources and prepared acceptance](../config/glm53-attention-pairs-qualification.json).
 
 ## Remaining work before GPU trials
 

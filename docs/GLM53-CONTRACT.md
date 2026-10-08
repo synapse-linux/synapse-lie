@@ -44,6 +44,15 @@ pass; the existing GPU fixture's full whole/split/original cache/tail/output
 comparisons and future-row perturbations are compiled and unrun. No state
 layout/resource bytes or numerical kernel body changes in this slice.
 [Exact source and host-only scope](../config/glm53-dsa-state-qualification.json).
+The later paired-head prefill attention reuses each F16 latent load over two
+independent F32 query heads. Their original dot,256-lane maximum/denominator
+trees and selected-slot output association stay explicit. Only prefill launch
+geometry changes64 CTAs→32 paired CTAs; decode/control is unchanged.
+No persistent/allocation/ABI bytes change. Per-CTA LDS9232→18464 and registers
+15→17 VGPR/36→52 SGPR are isolated offline compiler observations, with zero
+private bytes; they prove no GPU occupancy, fit or speedup. Mixed non-finite
+head pairs extend the compiled, unrun full-state fixture to14 cases.
+[Paired source and acceptance boundary](../config/glm53-attention-pairs-qualification.json).
 Host geometry/bounds8/8 and native sanitizers pass; original-body GPU selection,
 arithmetic/state/quality and performance are still unqualified.
 The remaining Q8_0 KDA F_B/G_B128→8192 and F32 router4096→288 now use
