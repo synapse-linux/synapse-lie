@@ -16,9 +16,10 @@ Compatible dense Q8_0/Q4_K and routed IQ2_XXS/Q2_K projections use Qwen
 WMMA/MMQ. Gate/up consume device expert IDs; down consumes distinct
 [token,slot,2048] activations. An ordered eight-slot sum adds the shared expert
 last. Flash clamp10, sigmoid/bias/tie routing, floor2^-14 and scale2.5 remain.
-Original BF16 mHC, F32 router and K128 Q8 low-rank projections
-use the owned original-format body on a multi-token grid, with F32 activations.
-These fallbacks and their remaining launch costs are explicit.
+Original BF16 mHC and DSA indexer projections now group four F32 token rows
+per weight read, preserving each lane's original FMA and reduction order.
+The F32 router and K128 Q8 low-rank projections retain the original scalar
+body on a multi-token grid; their remaining costs are explicit.
 The Q8_0 per-head K_B/V_B DSA projections now use the selected Qwen dense
 MMQ arithmetic with explicit channel strides; see the host-only slice below.
 
@@ -116,19 +117,64 @@ activations from F32 projection to tiled Q8 encoding still requires actual
 GPU output and model quality checks. Decode retains its existing per-head
 F32 projection. No GPU run, host reservation or measured performance follows.
 
+## BF16 and mHC source alignment, host-only
+
+All actual BF16 roles are retained: mHC [K16384,M24], indexer key/pool gate
+[4096,128], query [1536,4096] and head-weight projection [4096,32].
+The indexer's stored BF16 format was missing from the earlier fallback prose,
+although its existing original-format scalar projection handled it. The first
+narrow mHC-only dispatch caused an actual layer3 host graph failure; that
+failure and its command exit8 are preserved. C17 now dispatches every bound
+BF16 matrix through the checked grouped original-format body.
+
+Qwen SmallGemm's grouping is useful; its lane*4/four-product reduction differs
+from this graph. The new grouping therefore retains the owned lane+32 FMA
+sequence and descending wave sum, reusing each BF16 weight across four tokens.
+Tail groups mask input reads and output writes. No F16/BF16 activation narrowing
+or weight conversion is introduced, and decode dispatch is unchanged.
+
+Gufo DeepSeek's mHC scheduling informs two source changes. One token CTA
+computes the exact existing20-pass split in shared storage, publishes all24
+coefficients, then collapses in ascending stream order with a zero initial sum.
+The split body is factored into a shared include; expanding it reproduces the
+entire saved16c06912 numerical-control source byte-for-byte. RMS stays separate
+with its original reduction tree. This removes90 separate split/collapse
+dispatches per full block at source level. Expansion loads four adjacent
+dimensions and reuses all four residual streams across four destinations;
+each component retains the original initial block product and ordered sums.
+No buffer, allocation, descriptor or persistent-state format changes.
+
+Offline existing benchmark/CLI, candidate/default numerical-fixture linkage and
+focused host7/7 pass. Native ASan/UBSan/LSan7/7 passes with leak detection and
+no suppressions. Resource2364 and graph54157 mocked checks cover actual BF16
+indexer geometry,90 mHC mix/pre/expand calls per block, and failures in grouped
+BF16, fused pre and expansion, with completed retirement/poisoning.
+The existing GPU numerical fixture has a prepared --hc-batch-only mode:
+original-vs-candidate full arrays/red zones, tokens1/3/4/5/7/8/9/17,
+all three indexer shapes plus a ragged row shape, invalid geometry/alias/
+alignment refusals. It is compiled, **not run** and is not a new benchmark.
+[Commands, retained failures and limits](../config/glm53-hc-batch-qualification.json).
+
+Weight/read and launch reductions are source observations, not measured GPU
+traffic, bit parity, register behavior or PP/TG gains. All real numerical,
+state, quality and performance gates remain open; the owner GPU hold persists.
+
 ## Remaining work before GPU trials
 
 - Review the conservative routed grid against real Flash buckets. The copied
   grid-stride alternative was not a Q2 gain; no GLM gain is inferred.
-- Review direct BF16 mHC fusion and the serial per-query top512 long-context
-  selector; preserve original arithmetic, reduction association and state.
+- Replace the serial per-query top512 long-context selector with bounded
+  parallel selection while retaining exact score/tie/causal visibility.
+- Review remaining K128 Q8 and F32 router numerical scheduling without adding
+  activation approximations.
 - Qualify actual matrix/ragged outputs, full KDA/DSA states and continuation
   quality. Tiled activation packing differs from F32. KDA prefill Q association
   differs from saved decode. Earlier vector checks qualify neither change.
 
 Reference order remains LIE/Qwen, Gufo DeepSeek, then the recorded Flash gap.
 Gufo HC sourceSHA b527bf3c25c27d489ba15940b018f79954b0f3e93632a700c5a7d2036dd191b3
-informs token-major scheduling. Its fused RMS tree differs and is not copied.
+informs token-major fusion/vector scheduling. Its fused RMS tree and
+initial-product collapse differ and are not substituted.
 New pooling uses the already-owned original Flash arithmetic. No upstream
 executor, allocator or model state is imported.
 

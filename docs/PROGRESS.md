@@ -1,5 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+BF16/mHC batch source aligned without GPU use —2026-10-08.
+Qwen-informed grouping reuses original BF16 weights across four F32 tokens
+for direct mHC and all actual BF16 DSA indexer projections, retaining the
+owned lane+32 FMA order and wave reduction. Gufo-informed split/collapse
+fusion retains the exact20-pass body, initial zero sum and separate RMS.
+Expansion reuses four-stream float4 reads over four destinations while
+preserving each component's initial product and ascending source sums.
+Source dispatch removes90 separate split/collapse calls per full block;
+this is not a measured speedup. Decode, persistent state and the44-buffer/
+3018642180-byte plan remain unchanged.
+An initial mHC-only BF16 dispatch caused a genuine layer3 host graph failure
+because the indexer also uses BF16; all three failing CTest exit8 receipts
+remain. The corrected actual-format dispatch passes focused host7/7 and native
+ASan/UBSan/LSan7/7, leak detection/no suppressions. Graph54157 checks are
+mocked control/lifetime evidence. Offline existing benchmark/CLI and default
+linkage pass. The existing numerical GPU fixture adds a prepared original-body
+array/red-zone comparison; it is compiled, not executed. Exact control source
+expansion and selected-subset hashes verify; no model weights or GPU accessed.
+Actual arithmetic/state/quality/performance remain unqualified. Owner GPU hold
+persists on every host; no lease, job, window, waiter or reservation exists.
+Next are the conservative routed grid and serial top512 long-context selector.
+[Qualification and retained failures](../config/glm53-hc-batch-qualification.json),
+[implementation](GLM53-BATCH-PREFILL.md).
+
 Q8 Flash head projections reuse Qwen MMQ without GPU use —2026-10-08.
 The default-OFF layer-wise candidate binds original Q8_0 K_B/V_B weights
 in all11 DSA layers and uses the selected Qwen dense matrix kernels with

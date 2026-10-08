@@ -4,6 +4,7 @@
  * graph's BF16 mix projection, F32 activations and RMS reduction association.
  * Its fused normalization changes that tree and is deliberately not copied. */
 static bool batch_count(uint32_t n) {return n && n<=2048;}
+#include "hc_batch.hip.inc"
 extern "C" lie_status lie_glm53_gpu_matrix_batch(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *w,uint32_t type,
     uint32_t k,uint32_t m,uint32_t heads,const lie_glm53_gpu_buffer *x,
@@ -75,8 +76,12 @@ extern "C" lie_status lie_glm53_gpu_hc_batch(lie_glm53_gpu *g,uint32_t op,
         hipLaunchKernelGGL(hc_collapse,dim3(16,tokens),dim3(256),0,g->stream,out->data,a->data,b->data,4096,0);
         return complete(g,e);
     case GLM_HC_EXPAND_BATCH:
-        if(!has(g,out,hc,true) || !has(g,a,row) || !has(g,b,hc) || !has(g,c,split))break;
-        hipLaunchKernelGGL(hc_expand,dim3(64,tokens),dim3(256),0,g->stream,out->data,a->data,b->data,c->data,4096);
+        if(!has(g,out,hc,true) || !has(g,a,row) || !has(g,b,hc) || !has(g,c,split) ||
+           (reinterpret_cast<uintptr_t>(out->data)&15) ||
+           (reinterpret_cast<uintptr_t>(a->data)&15) ||
+           (reinterpret_cast<uintptr_t>(b->data)&15) ||
+           (reinterpret_cast<uintptr_t>(c->data)&3))break;
+        hipLaunchKernelGGL(hc_expand_vec4,dim3(4,tokens),dim3(256),0,g->stream,out->data,a->data,b->data,c->data);
         return complete(g,e);
     case GLM_HC_REPEAT_BATCH:
         if(!has(g,out,hc,true) || !has(g,a,row) || b || c)break;

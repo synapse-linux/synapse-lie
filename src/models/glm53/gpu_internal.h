@@ -196,6 +196,20 @@ lie_status lie_glm53_gpu_hc_batch(lie_glm53_gpu *,uint32_t operation,
     lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *a,
     const lie_glm53_gpu_buffer *b,const lie_glm53_gpu_buffer *c,
     uint32_t tokens,lie_error *);
+/* Original BF16 mHC and DSA indexer projections of F32 token rows. Groups
+ * four tokens in registers; each lane retains its original +32 FMA sequence.
+ * K<=16384/multiple32, M<=4096; actual roles/shapes are admitted by C17. */
+lie_status lie_glm53_gpu_bf16_batch(lie_glm53_gpu *,lie_glm53_gpu_buffer *out,
+    const lie_glm53_gpu_buffer *weights,uint32_t k,uint32_t m,const lie_glm53_gpu_buffer *input,
+    uint32_t tokens,lie_error *);
+/* Exact original24 split coefficients plus ordered four-stream collapse.
+ * Shared coefficients are published for subsequent expansion in the same
+ * stream. OUT/residual require16-byte alignment; other buffers4-byte.
+ * Complete extent/owner/alias checks precede any output mutation. */
+lie_status lie_glm53_gpu_hc_pre_batch(lie_glm53_gpu *,lie_glm53_gpu_buffer *out,
+    lie_glm53_gpu_buffer *split,const lie_glm53_gpu_buffer *mix,
+    const lie_glm53_gpu_buffer *residual,const lie_glm53_gpu_buffer *scale,
+    const lie_glm53_gpu_buffer *base,uint32_t tokens,lie_error *);
 lie_status lie_glm53_gpu_route_batch(lie_glm53_gpu *,lie_glm53_gpu_buffer *ids,
     lie_glm53_gpu_buffer *weights,lie_glm53_gpu_buffer *fault,
     const lie_glm53_gpu_buffer *logits,const lie_glm53_gpu_buffer *bias,

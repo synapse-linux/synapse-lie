@@ -18,10 +18,10 @@ implementation; they do not satisfy the requested optimized integration.
 | Required coverage | Current implementation | Work before another performance trial |
 |---|---|---|
 | Reuse LIE/Qwen's matching quantized numerical paths | BATCH_PREFILL schedules dense/routed and Q8 per-head MMQ; matching gate/up and Q/K share packed input | Qualify actual grouped/ragged and head-strided matrix arithmetic |
-| Efficient prefill | Candidate evaluates blocks up to2048 tokens layer-wise with reusable buffers and causal KDA/DSA state | Review direct BF16 mHC/selector and qualify persistent state |
+| Efficient prefill | Candidate evaluates blocks up to2048 tokens layer-wise; BF16 mHC/indexer reuse grouped weights, split/collapse fuse and expansion reuses streams | Review selector/routed grids and qualify actual arithmetic and persistent state |
 | Routed expert execution | Candidate prepares device maps once per MoE layer for gate/up/down, with scoped epochs and ordered eight-slot sums | Review conservative routed grid and qualify prepared maps; vector decode still transfers host selection |
 | Inference scheduling | Default path completes each wrapper; optional token submission scopes have host checks only | Apply dependencies to the actual adapted graph; preserve completed public results and cancellation/error retirement |
-| Flash-specific gaps, ordered references | KDA is not Qwen GDN; direct mHC differs from Qwen low-rank mHC | Inspect Gufo DeepSeek for mHC/MoE/latent attention first; use kyuz0 Flash only for recorded uncovered operations |
+| Flash-specific gaps, ordered references | KDA is not Qwen GDN; direct mHC adapts Qwen grouping and Gufo fusion with original BF16/F32 arithmetic | Complete selector/routed scheduling and qualify Flash state; kyuz0 remains only for recorded preceding-level gaps |
 | Preserve model quality | Original stored formats remain unchanged, but Q8_1 activation arithmetic differs from F32 and the128-token continuation differs | Keep the candidate opt-in; matching the newer control is not no-degradation acceptance |
 
 [Layer-wise candidate and host evidence](GLM53-BATCH-PREFILL.md).
@@ -37,6 +37,16 @@ final guard follows upstream. This replaces22 scalar projection dispatches
 per block at source level; it does not establish a measured gain.
 Host/native sanitizer7/7 pass; GPU numerical, state and quality acceptance
 remain open. [Exact host-only receipt](../config/glm53-heads-mmq-qualification.json).
+
+The subsequent BF16/mHC slice retains direct BF16 weights and normalized F32
+activations. Four-token grouping reuses weights with the owned +32 FMA tree;
+it includes actual BF16 DSA indexer roles, not only mHC. Gufo-inspired
+split/collapse fusion and vector expansion retain the owned20-pass split,
+zero-initialized sum, coefficient order and separate RMS. The existing GPU
+original-body comparison is prepared and compiled, not run. An initial narrow
+BF16 dispatch failed the host graph and was corrected against the catalog;
+all failures remain recorded. Final host/native sanitizer7/7 pass.
+[BF16/mHC source and qualification](../config/glm53-hc-batch-qualification.json).
 
 These are source observations, not a GPU bottleneck profile or predicted token
 rate. Qwen's optimized dimensions/epilogues cannot simply replace Flash values:

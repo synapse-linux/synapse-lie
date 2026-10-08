@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM numerical ports
 
+The BF16/mHC batch slice reviews Qwen SmallGemm token grouping in the owned
+pinned Gufo kernels.hip.cpp and Gufo DeepSeek's HC scheduling at f783fedb.
+It adapts grouping/fusion/vector access while retaining LIE's original BF16/F32
+FMA sequence, zero-initialized collapse,20-pass split and separate RMS.
+No new upstream code subset, allocator/model executor or weights are imported.
+The shared split include expands to the saved original control source exactly.
+The receipt records exact source/extract hashes and excludes the differing
+Qwen lane*4 dot, Gufo fused RMS and initial-product collapse.
+[BF16/mHC source association](config/glm53-hc-batch-qualification.json).
+
 The Flash per-head Q8_0 batch projections use the same selected Qwen MMQ
 and D4 activation-quantizer numerical bodies described below. No additional
 upstream source is imported. LIE-owned C17 plans and private launch policy

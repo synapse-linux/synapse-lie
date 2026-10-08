@@ -28,7 +28,11 @@ static lie_status batch_matrix(lie_glm53_session *s,unsigned layer,
     }
     if(routed || unique || t->rank!=2)
         return fail(e,LIE_UNSUPPORTED,"Unsupported Flash batched fallback projection");
-    /* BF16 mHC, F32 router and original Q8 low-rank K128 are not eligible
+    if(t->type==30) {
+        return lie_glm53_gpu_bf16_batch(s->gpu,out,w,(uint32_t)t->ne[0],
+            (uint32_t)t->ne[1],x,tokens,e);
+    }
+    /* F32 router and original Q8 low-rank K128 are not eligible
      * for the selected K256 MMQ contract. F32 activations are retained. */
     return lie_glm53_gpu_matrix_batch(s->gpu,out,w,t->type,
         (uint32_t)t->ne[0],(uint32_t)t->ne[1],1,x,tokens,e);
@@ -72,11 +76,9 @@ static lie_status batch_hc_pre(lie_glm53_session *s,unsigned layer,
     buffer **b=s->batch;
     BD(lie_glm53_gpu_rms_batch(s->gpu,b[GB_FLAT],residual,NULL,16384,n,e));
     BD(BM(ffn?LIE_GLM53_HC_FFN_FN:LIE_GLM53_HC_ATTN_FN,GB_MIX,GB_FLAT));
-    BD(lie_glm53_gpu_hc_batch(s->gpu,GLM_HC_SPLIT_BATCH,b[GB_SPLIT],b[GB_MIX],
+    BD(lie_glm53_gpu_hc_pre_batch(s->gpu,b[GB_COLLAPSED],b[GB_SPLIT],b[GB_MIX],residual,
         s->weights[layer][ffn?LIE_GLM53_HC_FFN_SCALE:LIE_GLM53_HC_ATTN_SCALE],
         s->weights[layer][ffn?LIE_GLM53_HC_FFN_BASE:LIE_GLM53_HC_ATTN_BASE],n,e));
-    BD(lie_glm53_gpu_hc_batch(s->gpu,GLM_HC_COLLAPSE_BATCH,b[GB_COLLAPSED],
-        residual,b[GB_SPLIT],NULL,n,e));
     return lie_glm53_gpu_rms_batch(s->gpu,b[GB_NORM],b[GB_COLLAPSED],
         s->weights[layer][ffn?LIE_GLM53_FFN_NORM:LIE_GLM53_ATTN_NORM],4096,n,e);
 }

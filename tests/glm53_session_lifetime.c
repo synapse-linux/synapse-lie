@@ -86,6 +86,8 @@ STUB(lie_glm53_gpu_embedding_batch,lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,co
 STUB(lie_glm53_gpu_rms_batch,lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *x,const lie_glm53_gpu_buffer *w,uint32_t n,uint32_t t,lie_error *e)
 STUB(lie_glm53_gpu_swiglu_batch,lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *a,const lie_glm53_gpu_buffer *b,uint32_t n,lie_error *e)
 STUB(lie_glm53_gpu_hc_batch,lie_glm53_gpu *g,uint32_t op,lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *a,const lie_glm53_gpu_buffer *b,const lie_glm53_gpu_buffer *c,uint32_t t,lie_error *e)
+STUB(lie_glm53_gpu_bf16_batch,lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *w,uint32_t k,uint32_t m,const lie_glm53_gpu_buffer *x,uint32_t t,lie_error *e)
+STUB(lie_glm53_gpu_hc_pre_batch,lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,lie_glm53_gpu_buffer *split,const lie_glm53_gpu_buffer *mix,const lie_glm53_gpu_buffer *residual,const lie_glm53_gpu_buffer *scale,const lie_glm53_gpu_buffer *base,uint32_t t,lie_error *e)
 STUB(lie_glm53_gpu_route_batch,lie_glm53_gpu *g,lie_glm53_gpu_buffer *ids,lie_glm53_gpu_buffer *w,lie_glm53_gpu_buffer *fault,const lie_glm53_gpu_buffer *x,const lie_glm53_gpu_buffer *bias,uint32_t t,lie_error *e)
 STUB(lie_glm53_gpu_combine_batch,lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *a,const lie_glm53_gpu_buffer *w,const lie_glm53_gpu_buffer *b,uint32_t t,lie_error *e)
 STUB(lie_glm53_gpu_dsa_batch,lie_glm53_gpu *g,lie_glm53_gpu_buffer *const b[GB_BUFFERS],lie_glm53_gpu_buffer *latent,lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,const lie_glm53_gpu_buffer *ape,uint32_t p,uint32_t t,uint32_t cap,lie_error *e)

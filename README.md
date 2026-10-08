@@ -54,6 +54,10 @@ device maps once for gate/up/down with an explicit scoped epoch.
 The original Q8 per-head DSA projections now also use the selected Qwen MMQ
 channel strides directly, without a transpose or per-head host loop. C17 checks
 the actual Flash rank3 bindings and accounts for the quantizer's K512 padding.
+Original BF16 mHC and DSA indexer projections group four tokens while retaining
+the existing F32 FMA/reduction sequence. Split/collapse fuse, and expansion
+reuses four-stream vector reads. RMS remains separate; no activation narrowing
+is added. Their original-body GPU comparison is prepared, compiled and unrun.
 The44-buffer layout keeps the same total planned bytes. No new GPU trial
 has run. Numerical/state parity, quality, launch refinements and performance
 remain open; the owner holds further GLM GPU trials.

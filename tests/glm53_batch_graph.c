@@ -14,8 +14,9 @@ static unsigned kda_calls,dsa_calls,route_calls,routed_calls,unique_calls,head_c
 static unsigned fault_reads,logit_reads,writes;
 static unsigned map_begins,map_ends,groups,paired_groups,pack_families;
 static unsigned heads_k_calls,heads_v_calls;
+static unsigned hc_mix_calls,hc_pre_calls,hc_expand_calls,bf16_indexer_calls;
 static int injected_fault,nonfinite,cancel_on_kda,inject_second_block;
-static int inject_routed,inject_down,inject_heads;
+static int inject_routed,inject_down,inject_heads,inject_hc;
 static lie_glm53_session *active;
 static lie_glm53_gpu_buffer *kda_state[34],*dsa_state[11];
 static lie_status graph_record(const char *name) {
@@ -105,7 +106,7 @@ lie_status lie_glm53_gpu_matrix_batch(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out
     uint32_t h,const lie_glm53_gpu_buffer *x,uint32_t t,lie_error *e) {
     CHECK(scope_active && t==block_tokens && out->bytes>=(size_t)t*h*m*4 &&
         x->bytes>=(size_t)t*h*k*4);
-    CHECK(h==1 && (type==30 || type==0 || (type==8 && k==128)));
+    CHECK(h==1 && (type==0 || (type==8 && k==128)));
     GO("matrix");return LIE_OK;
 }
 lie_status lie_glm53_gpu_qwen_heads(lie_glm53_gpu *g,const lie_glm53_mmq_heads_plan *p,
@@ -139,7 +140,35 @@ lie_status lie_glm53_gpu_hc_batch(lie_glm53_gpu *g,uint32_t op,
     lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *a,
     const lie_glm53_gpu_buffer *b,const lie_glm53_gpu_buffer *c,uint32_t t,lie_error *e) {
     CHECK(scope_active && t==block_tokens && out!=a && out!=b && out!=c);
+    CHECK(op==GLM_HC_EXPAND_BATCH || op==GLM_HC_REPEAT_BATCH || op==GLM_HC_LAST_MEAN);
+    if(op==GLM_HC_EXPAND_BATCH) {
+        if(inject_hc==3)return LIE_BACKEND_FAILED;
+        ++hc_expand_calls;
+    }
     GO("hc");return LIE_OK;
+}
+lie_status lie_glm53_gpu_bf16_batch(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,
+    const lie_glm53_gpu_buffer *w,uint32_t k,uint32_t m,const lie_glm53_gpu_buffer *x,
+    uint32_t t,lie_error *e) {
+    CHECK(scope_active && !g->routes_buffer && t==block_tokens && out->bytes>=(size_t)t*m*4 &&
+        x->bytes>=(size_t)t*k*4 && w->bytes==(size_t)m*k*2);
+    CHECK(out!=w && out!=x);
+    CHECK((k==16384 && m==24) || (k==4096 && (m==128 || m==32)) || (k==1536 && m==4096));
+    GO("hc_mix");if(inject_hc==1)return LIE_BACKEND_FAILED;
+    if(k==16384)++hc_mix_calls;else ++bf16_indexer_calls;
+    return LIE_OK;
+}
+lie_status lie_glm53_gpu_hc_pre_batch(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,
+    lie_glm53_gpu_buffer *split,const lie_glm53_gpu_buffer *mix,
+    const lie_glm53_gpu_buffer *residual,const lie_glm53_gpu_buffer *scale,
+    const lie_glm53_gpu_buffer *base,uint32_t t,lie_error *e) {
+    CHECK(scope_active && !g->routes_buffer && t==block_tokens);
+    CHECK(out->bytes>=t*16384ull && split->bytes>=t*96ull && mix->bytes>=t*96ull &&
+        residual->bytes>=t*65536ull && scale->bytes==12 && base->bytes==96);
+    const lie_glm53_gpu_buffer *all[]={out,split,mix,residual,scale,base};
+    for(unsigned i=0;i<6;++i)for(unsigned j=0;j<i;++j)CHECK(all[i]!=all[j]);
+    GO("hc_pre");if(inject_hc==2)return LIE_BACKEND_FAILED;
+    ++hc_pre_calls;return LIE_OK;
 }
 lie_status lie_glm53_gpu_route_batch(lie_glm53_gpu *g,lie_glm53_gpu_buffer *ids,
     lie_glm53_gpu_buffer *weights,lie_glm53_gpu_buffer *fault,
@@ -181,8 +210,11 @@ static void reset_recording(uint32_t position) {
     fault_reads=logit_reads=writes=scope_begins=scope_ends=0;
     map_begins=map_ends=groups=paired_groups=pack_families=0;
     heads_k_calls=heads_v_calls=0;
+    hc_mix_calls=hc_pre_calls=hc_expand_calls=0;
+    bf16_indexer_calls=0;
     expected_position=position;inject_call=injected_fault=nonfinite=cancel_on_kda=inject_second_block=0;
     inject_routed=inject_down=inject_heads=0;
+    inject_hc=0;
     memset(kda_state,0,sizeof(kda_state));memset(dsa_state,0,sizeof(dsa_state));
 }
 int main(int argc,char **argv) {
@@ -198,9 +230,14 @@ int main(int argc,char **argv) {
     CHECK(lie_glm53_session_prefill(s,tokens,4099,output,154880,&e)==LIE_INVALID);
     CHECK(!graph_calls && !writes && !blocks && output[0]==-123 && !lie_glm53_session_position(s));
     tokens[4098]=0;
-    CHECK(lie_glm53_session_prefill(s,tokens,4099,output,154880,&e)==LIE_OK);
+    lie_status observed=lie_glm53_session_prefill(s,tokens,4099,output,154880,&e);
+    if(observed!=LIE_OK)fprintf(stderr,"Mock graph returned %d: %s; hc mix/pre/expand=%u/%u/%u\n",
+        observed,e.message,hc_mix_calls,hc_pre_calls,hc_expand_calls);
+    CHECK(observed==LIE_OK);
     CHECK(blocks==3 && block_tokens==3 && kda_calls==34*3 && dsa_calls==11*3);
     CHECK(heads_k_calls==11*3 && heads_v_calls==11*3);
+    CHECK(hc_mix_calls==90*3 && hc_pre_calls==90*3 && hc_expand_calls==90*3);
+    CHECK(bf16_indexer_calls==22+44+44);
     CHECK(route_calls==42*3 && routed_calls==42*3*3 && unique_calls==42*3);
     CHECK(map_begins==42*3 && map_ends==42*3 && groups==163*3 &&
         paired_groups==121*3 && pack_families==163*3);
@@ -212,6 +249,8 @@ int main(int argc,char **argv) {
     CHECK(blocks==1 && kda_calls==34 && dsa_calls==11 && head_calls==1 &&
         lie_glm53_session_position(s)==4106 && live_handles==handles);
     CHECK(heads_k_calls==11 && heads_v_calls==11);
+    CHECK(hc_mix_calls==90 && hc_pre_calls==90 && hc_expand_calls==90);
+    CHECK(bf16_indexer_calls==44);
     /* Whole-input validation precedes all transfer/state calls. */
     tokens[2]=154880;reset_recording(4106);output[0]=-123;
     CHECK(lie_glm53_session_prefill(s,tokens,3,output,154880,&e)==LIE_INVALID);
@@ -220,7 +259,7 @@ int main(int argc,char **argv) {
     CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !live_handles);
     /* Selected failures after admission must drain and poison without exposing
      * the staging logits or partially advancing the public frontier. */
-    for(unsigned failure=0;failure<9;++failure) {
+    for(unsigned failure=0;failure<12;++failure) {
         CHECK(lie_glm53_session_open(model,8192,&s,&e)==LIE_OK);active=s;reset_recording(0);
         if(failure==0)inject_call=40;
         if(failure==1)injected_fault=1;
@@ -231,6 +270,7 @@ int main(int argc,char **argv) {
         if(failure==6)inject_down=1;
         if(failure==7)inject_heads=1;
         if(failure==8)inject_heads=2;
+        if(failure>=9)inject_hc=(int)(failure-8);
         output[0]=-123;
         lie_status status=lie_glm53_session_prefill(s,tokens,4099,output,154880,&e);
         CHECK(status==(failure==3?LIE_CANCELLED:LIE_BACKEND_FAILED));

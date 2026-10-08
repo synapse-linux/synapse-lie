@@ -14,6 +14,14 @@ allocation. The K256 quantizer input pads to512 to respect the original
 channel grid spacing; its padding is zero-written by the unchanged kernel.
 Scalar decode projections remain separate. Host layout/lifetime checks pass;
 actual GPU head arithmetic and quality remain unqualified.
+The BF16 batch projection covers original mHC and DSA indexer matrices with
+F32 activations and four-token weight reuse; per-lane FMA/reduction order
+remains the original. Fused mHC pre publishes24 coefficients and collapsed
+rows from a shared20-pass split body; RMS remains separate. Expansion uses
+aligned float4 loads/stores with ordered original component sums. Six-buffer
+extent/owner/alignment/alias validation precedes fused output mutation.
+No resource/state bytes change. Source/control and host checks are recorded;
+the prepared original-body GPU comparison and full quality remain unqualified.
 session_bytes retains its persistent-state estimate; deferred_workspace_bytes
 reports the batch workspace reserved at sequence creation. Host staging,
 registration and HIP overhead remain separate. Planning/host gates establish
