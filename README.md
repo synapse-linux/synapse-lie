@@ -114,6 +114,12 @@ prepares seven coupled decode cases against original vector launches, including
 packing, ordered output, invalid IDs and refusal before mutation. They compile
 but remain unrun; GPU outputs/state/quality and speed remain unqualified.
 [Decode implementation and limits](docs/GLM53-DECODE-EXPERTS.md).
+Candidate decode now also reuses the existing Qwen Q8 vector for both64-head
+DSA projections, with checked actual shapes and existing scratch. Prefill and
+scalar controls retain their dispatch. Focused host/native sanitizer2/2 pass;
+eight new numerical cases are compiled and unrun. Q8_1 activation quality and
+complete-graph speed remain unqualified; no GPU host is occupied.
+[Decode head implementation and limits](docs/GLM53-DECODE-HEADS.md).
 See the [graph integration](docs/GLM53-QWEN-PROJECTIONS.md), [reuse map and specific
 GLM operators](docs/GLM53-Q2-REUSE.md) and [source receipt](config/glm53-qwen-quant-port.json).
 

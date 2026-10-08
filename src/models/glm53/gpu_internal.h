@@ -74,6 +74,14 @@ lie_status lie_glm53_gpu_qwen_decode_experts(lie_glm53_gpu *,
     const lie_glm53_gpu_buffer *shared,const lie_glm53_gpu_buffer *input,
     const lie_glm53_gpu_buffer *ids,const lie_glm53_gpu_buffer *route_weights,
     const lie_glm53_gpu_buffer *const weights[3],lie_error *);
+/* Decode-only Q8_0 DSA head candidate,64 independent [M,K] matrices.
+ * K/M must be256/512 or512/256. Reuses existing batch scratch:64*(K/32)*36
+ * packed bytes followed by64 identity IDs. No allocation/map replacement;
+ * original Q8_1 activation arithmetic remains explicitly unqualified. */
+lie_status lie_glm53_gpu_qwen_decode_heads(lie_glm53_gpu *,
+    lie_glm53_gpu_buffer *out,lie_glm53_gpu_buffer *scratch,
+    const lie_glm53_gpu_buffer *weights,const lie_glm53_gpu_buffer *input,
+    uint32_t columns,uint32_t rows,lie_error *);
 /* Explicit matrix numerical candidate. Reconstructs the canonical C17 layout
  * and checks every extent/alias before mutation. Scratch is caller-owned and
  * reusable only after completed consumption. This is a multi-token matrix

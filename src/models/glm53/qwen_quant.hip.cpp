@@ -80,3 +80,29 @@ extern "C" int lie_glm53_qwen_project_launch(void *stream,const void *weights,
     }
     return static_cast<int>(hipGetLastError());
 }
+extern "C" int lie_glm53_qwen_pack_decode_heads_launch(void *stream,
+    const float *x,void *packed,uint32_t columns) {
+    if(!stream || !x || !packed || (columns!=256 && columns!=512))
+        return static_cast<int>(hipErrorInvalidValue);
+    /*64 contiguous head rows. Unlike MMQ, this original vector quantizer
+     * needs no K256 padding: each row is an exact multiple of its256 lanes. */
+    hipLaunchKernelGGL(glm53_qwen::quantize_q8_1,dim3(columns/256,64),dim3(256),
+        0,static_cast<hipStream_t>(stream),x,packed,columns,columns,64*columns,
+        64*columns,columns,64,glm53_qwen::init_fastdiv_values(1));
+    return static_cast<int>(hipGetLastError());
+}
+extern "C" int lie_glm53_qwen_decode_heads_launch(void *stream,
+    const void *weights,const void *packed,const int32_t *head_ids,float *out,
+    uint32_t columns,uint32_t rows) {
+    if(!stream || !weights || !packed || !head_ids || !out ||
+       !((columns==256 && rows==512) || (columns==512 && rows==256)))
+        return static_cast<int>(hipErrorInvalidValue);
+    /* Head=h is input column h and weight bank h. One output channel has64
+     * columns; grid.z maps them without transposing [head,K/M] or changing
+     * the already-selected original Q8 vector body/reduction. */
+    hipLaunchKernelGGL((glm53_qwen::mul_mat_vec_q_moe<glm53_qwen::GGML_TYPE_Q8_0,1>),
+        dim3(rows,1,64),dim3(32),0,static_cast<hipStream_t>(stream),
+        weights,packed,head_ids,out,columns,rows,columns/32,columns/32,rows,
+        rows*(columns/32),64*rows,64,1,nullptr);
+    return static_cast<int>(hipGetLastError());
+}

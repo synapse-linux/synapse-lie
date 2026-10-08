@@ -85,6 +85,16 @@ including packed bytes and refusal-before-mutation/fault behavior. Candidate/
 default strict builds pass; all GPU cases remain unrun. No host is occupied.
 [Exact implementation and remaining acceptance](GLM53-DECODE-EXPERTS.md).
 
+Candidate DECODE now also connects both Q8 DSA head projections to the original
+selected Qwen vector body. C17 binds actual256→512/512→256/64-head roles;
+distinct head inputs are packed once per projection, with identity channels
+inside existing FIFO scratch and no allocation/map replacement. Prefill and
+scalar controls retain their dispatch. Native head-failure/phase/resource checks
+pass; eight actual-shape GPU comparisons are compiled and unrun. Extending
+Q8_1 activation packing here is not arithmetic-neutral relative to F32 heads;
+full-model no-degradation and complete-graph speed remain open.
+[Decode head reuse and exact limits](GLM53-DECODE-HEADS.md).
+
 The Q8_0 K_B/V_B projections in all11 DSA layers now reuse the same selected
 Qwen dense matrix arithmetic with head-channel strides. Actual weights remain
 [64,M,K], inputs [token,64,K] and outputs [token,64,M]; no transpose, fake

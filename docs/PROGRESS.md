@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash decode Q8 head projections reuse selected Qwen vectors —2026-10-08.
+C17 binds exact rank3 K_B256→512/V_B512→256/64-head Q8 shapes during
+candidate DECODE; PREFILL/scalar controls keep their dispatch. The original
+Q8_1 vector quantizer and existing one-row Q8 body consume distinct head rows
+and identity weight channels. Private ownership/extent/alignment/alias checks
+precede mutation; existing scratch is reused in FIFO order without allocation,
+view or map replacement. The44-buffer plan/public ABI stay unchanged.
+Native graph failures in either projection drain/poison without publishing
+caller logits/frontier; mixed-phase dispatch/resources checks pass. Focused
+candidate/default CTest2/2 and native ASan/UBSan/LSan2/2 pass. The existing
+numerical fixture prepares eight actual64-head cases, compiled and unrun.
+Unchanged control receipts are hash-verified/reused. No GPU/model/remote access,
+new build tree or benchmark change; activation quality/state/fit/rates remain
+unqualified. Owner hold and all-host GLM OWN NONE remain active.
+[Implementation and exact evidence](GLM53-DECODE-HEADS.md).
+
 Flash prefill/decode shared-frontier coverage added —2026-10-08.
 The existing graph fixture retained state references across blocks but reset
 them before a later suffix or decode call. It now preserves all34 KDA recurrent/

@@ -174,8 +174,16 @@ static lie_status dsa(lie_glm53_session *s,unsigned layer,lie_error *e) {
     DO(lie_glm53_gpu_pool(s->gpu,s->pool[layer],s->tail[layer],s->index_raw,s->index_gate,s->weights[layer][LIE_GLM53_INDEXER_K_NORM],s->weights[layer][LIE_GLM53_INDEXER_K_NORM_BIAS],s->weights[layer][LIE_GLM53_INDEXER_POOL_APE],s->position,s->context,e));
     if(s->position+1>2048) {DO(matrix(s,layer,LIE_GLM53_INDEXER_ATTN_Q_B,s->index_q,s->q_rank_norm,0,e));DO(matrix(s,layer,LIE_GLM53_INDEXER_PROJ,s->index_weights,s->norm,0,e));}
     DO(lie_glm53_gpu_index(s->gpu,s->selected,s->scores,s->pool[layer],s->index_q,s->index_weights,s->position+1,s->context,e));
+#if LIE_GLM53_BATCH_PREFILL
+    if(s->phase==LIE_GLM53_DECODE)DO(decode_heads(s,layer,LIE_GLM53_ATTN_K_B,s->q_low,s->dsa_q,e));
+    else
+#endif
     DO(lie_glm53_gpu_project_heads(s->gpu,s->q_low,s->weights[layer][LIE_GLM53_ATTN_K_B],8,256,512,64,s->dsa_q,e));
     DO(lie_glm53_gpu_latent_attention(s->gpu,s->attended,s->q_low,s->latent[layer],s->selected,s->position+1,s->context,e));
+#if LIE_GLM53_BATCH_PREFILL
+    if(s->phase==LIE_GLM53_DECODE)DO(decode_heads(s,layer,LIE_GLM53_ATTN_V_B,s->heads,s->attended,e));
+    else
+#endif
     DO(lie_glm53_gpu_project_heads(s->gpu,s->heads,s->weights[layer][LIE_GLM53_ATTN_V_B],8,512,256,64,s->attended,e));
     return matrix(s,layer,LIE_GLM53_ATTN_OUTPUT,s->attention,s->heads,0,e);
 }

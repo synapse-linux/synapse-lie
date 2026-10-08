@@ -191,4 +191,5 @@ extern "C" lie_status lie_glm53_gpu_kda_prefill(lie_glm53_gpu *g,
 #include "index_select_batch.hip.inc"
 #include "batch.hip.inc"
 #include "decode_experts.hip.inc"
+#include "decode_heads.hip.inc"
 #include "dsa_batch.hip.inc"

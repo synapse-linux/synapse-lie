@@ -1,5 +1,15 @@
 /* SPDX-License-Identifier: MIT */
 /* Included in the C17 session. Shapes/ownership remain LIE's contracts. */
+static lie_status decode_heads(lie_glm53_session *s,unsigned layer,
+    lie_glm53_role role,buffer *out,const buffer *input,lie_error *e) {
+    unsigned k=role==LIE_GLM53_ATTN_K_B?256:512,m=role==LIE_GLM53_ATTN_K_B?512:256;
+    const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,role);
+    if((role!=LIE_GLM53_ATTN_K_B && role!=LIE_GLM53_ATTN_V_B) || !t ||
+       t->rank!=3 || t->type!=8 || t->ne[0]!=k || t->ne[1]!=m || t->ne[2]!=64)
+        return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash decode head binding");
+    return lie_glm53_gpu_qwen_decode_heads(s->gpu,out,s->batch[GB_SCRATCH],
+        s->weights[layer][role],input,k,m,e);
+}
 static lie_status decode_experts(lie_glm53_session *s,unsigned layer,lie_error *e) {
     const lie_glm53_role roles[]={LIE_GLM53_FFN_GATE_EXPS,
         LIE_GLM53_FFN_UP_EXPS,LIE_GLM53_FFN_DOWN_EXPS};

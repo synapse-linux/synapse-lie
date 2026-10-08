@@ -19,6 +19,8 @@ static unsigned hc_mix_calls,hc_pre_calls,hc_expand_calls,bf16_indexer_calls;
 static unsigned direct_q8_calls,direct_router_calls;
 static unsigned decode_groups,decode_resets;
 static unsigned decode_kda_calls,decode_dsa_calls,decode_pool_calls,decode_index_calls,decode_attention_calls;
+static unsigned decode_heads_k,decode_heads_v,scalar_heads;
+static int inject_decode_heads;
 static int inject_decode,late_cancel,failed_read;
 static int failed_drain;
 static int injected_fault,nonfinite,cancel_on_kda,inject_second_block;
@@ -126,6 +128,27 @@ lie_status lie_glm53_gpu_latent_attention(lie_glm53_gpu *g,lie_glm53_gpu_buffer 
     CHECK(scope_active && visible==expected_position+1 && visible<=capacity);
     CHECK(cache==persistent.dsa_latent[i] && out->bytes==64*512*4 && q->bytes==64*512*4);
     ++decode_attention_calls;++numeric_calls;GO("lie_glm53_gpu_latent_attention");return LIE_OK;
+}
+lie_status lie_glm53_gpu_project_heads(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,
+    const lie_glm53_gpu_buffer *w,uint32_t type,uint32_t k,uint32_t m,
+    uint32_t heads,const lie_glm53_gpu_buffer *x,lie_error *e) {
+    ++scalar_heads;++numeric_calls;GO("lie_glm53_gpu_project_heads");return LIE_OK;
+}
+lie_status lie_glm53_gpu_qwen_decode_heads(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *out,lie_glm53_gpu_buffer *scratch,
+    const lie_glm53_gpu_buffer *w,const lie_glm53_gpu_buffer *x,
+    uint32_t k,uint32_t m,lie_error *e) {
+    CHECK(scope_active && !g->routes_buffer &&
+        ((k==256 && m==512) || (k==512 && m==256)));
+    CHECK(w->bytes==8912896 && x->bytes==64u*k*4u && out->bytes==64u*m*4u);
+    CHECK(scratch->bytes>=64u*(k/32)*36u+256u && out!=scratch && out!=x && out!=w);
+    if(k==256) {
+        ++decode_heads_k;CHECK(decode_heads_k==decode_dsa_calls && decode_heads_k==decode_heads_v+1);
+    } else {
+        ++decode_heads_v;CHECK(decode_heads_v==decode_heads_k && decode_heads_v==decode_attention_calls);
+    }
+    ++numeric_calls;GO("decode_heads");
+    return inject_decode_heads==(k==256?1:2)?LIE_BACKEND_FAILED:LIE_OK;
 }
 lie_status lie_glm53_gpu_write(lie_glm53_gpu *g,lie_glm53_gpu_buffer *x,
     const void *data,size_t n,lie_error *e) {
@@ -352,6 +375,7 @@ lie_status lie_glm53_gpu_dsa_batch(lie_glm53_gpu *g,
 static void reset_recording(uint32_t position) {
     final_identity_action=final_identity_checks=0;
     decode_groups=decode_resets=0;
+    decode_heads_k=decode_heads_v=scalar_heads=0;inject_decode_heads=0;
     decode_kda_calls=decode_dsa_calls=decode_pool_calls=decode_index_calls=decode_attention_calls=0;
     inject_decode=late_cancel=failed_read=failed_drain=0;
     graph_calls=blocks=block_tokens=kda_calls=dsa_calls=route_calls=routed_calls=unique_calls=head_calls=0;
@@ -436,12 +460,14 @@ int main(int argc,char **argv) {
         if(prefill) {
             CHECK(blocks==1 && block_tokens==steps[step][1] && kda_calls==34 && dsa_calls==11);
             CHECK(!decode_groups && !decode_resets && !decode_kda_calls && !decode_dsa_calls);
+            CHECK(!decode_heads_k && !decode_heads_v && !scalar_heads);
             CHECK(bf16_indexer_calls==(steps[step][2]>2048?44u:22u));
         } else {
             CHECK(!blocks && !kda_calls && !dsa_calls && !map_begins && !map_ends);
             CHECK(decode_kda_calls==34 && decode_dsa_calls==11 && decode_pool_calls==11 &&
                 decode_index_calls==11 && decode_attention_calls==11);
             CHECK(decode_groups==42 && decode_resets==1);
+            CHECK(decode_heads_k==11 && decode_heads_v==11 && !scalar_heads);
         }
         for(unsigned i=0;i<154880;++i)CHECK(output[i]==17.0f);
         fprintf(stderr,"Shared frontier: %s count%u position%u; fixed KDA/DSA handles\n",
@@ -481,7 +507,7 @@ int main(int argc,char **argv) {
     }
     /* Real C17 decode graph, mocked operators: no route D2H, one completed
      * fault/logit boundary, same handles, failures publish no partial output. */
-    for(unsigned failure=0;failure<8;++failure) {
+    for(unsigned failure=0;failure<10;++failure) {
         CHECK(lie_glm53_session_open(model,8,&s,&e)==LIE_OK);active=s;
         reset_recording(0);unsigned before=live_handles;
         for(unsigned i=0;i<154880;++i)output[i]=-123;
@@ -492,14 +518,19 @@ int main(int argc,char **argv) {
         if(failure==5)failed_read=1;
         if(failure==6)inject_decode=2;
         if(failure==7)failed_drain=1;
+        if(failure>=8)inject_decode_heads=(int)(failure-7);
         lie_status status=lie_glm53_session_step_phase(s,LIE_GLM53_DECODE,
             0,output,154880,&e);
         CHECK(status==(failure==0?LIE_OK:(failure==4 || failure==6)?LIE_CANCELLED:LIE_BACKEND_FAILED));
         CHECK(scope_begins==1 && scope_ends==1 && !scope_active &&
             live_handles==before && !writes && !map_begins && !map_ends);
-        CHECK(decode_resets==1 && decode_groups==((failure==1 || failure==6)?1u:42u));
-        CHECK(fault_reads==((failure==1 || failure==6 || failure==7)?0u:1u));
-        CHECK(logit_reads==((failure==1 || failure==2 || failure==6 || failure==7)?0u:1u));
+        CHECK(decode_resets==1 && decode_groups==(failure>=8?0u:(failure==1 || failure==6)?1u:42u));
+        CHECK(fault_reads==((failure==1 || failure==6 || failure==7 || failure>=8)?0u:1u));
+        CHECK(logit_reads==((failure==1 || failure==2 || failure==6 || failure==7 || failure>=8)?0u:1u));
+        CHECK(!scalar_heads);
+        if(failure>=8)CHECK(decode_heads_k==1 && decode_heads_v==(failure==9?1u:0u));
+        else CHECK(decode_heads_k==((failure==1 || failure==6)?1u:11u) &&
+            decode_heads_v==decode_heads_k);
         for(unsigned i=0;i<154880;++i)CHECK(output[i]==(failure==0?17.0f:-123.0f));
         CHECK(lie_glm53_session_position(s)==(failure==0?1u:0u));
         if(failure)CHECK(lie_glm53_session_step_phase(s,LIE_GLM53_DECODE,

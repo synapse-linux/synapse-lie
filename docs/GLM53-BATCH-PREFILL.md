@@ -22,6 +22,11 @@ The F32 router and K128 Q8 low-rank projections reuse weights across four
 tokens with the original FMA/reduction body; their remaining costs are explicit.
 The Q8_0 per-head K_B/V_B DSA projections now use the selected Qwen dense
 MMQ arithmetic with explicit channel strides; see the host-only slice below.
+The same opt-in composition now selects original Qwen Q8 vectors for those
+head roles only in DECODE, with existing scratch and exact C17 shape checks.
+PREFILL, including its one-token tail, retains MMQ. The new activation packing
+requires independent quality; prepared GPU comparisons remain unrun.
+[Decode head contract and limits](GLM53-DECODE-HEADS.md).
 
 KDA uses the three selected Flash prefill kernels with one shared F32
 convolution/recurrent frontier per layer. DSA preserves F16 latent/pool

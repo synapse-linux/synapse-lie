@@ -50,7 +50,17 @@ allocation. The K256 quantizer input pads to512 to respect the original
 channel grid spacing; padding activations are zero and the original quantizer
 writes their packed fields. Code bytes for zero-maximum inputs are not assumed
 portable; the prepared comparison checks scale0 and all logical input blocks.
-Scalar decode projections remain separate. Host layout/lifetime checks pass;
+Scalar control projections remain separate. Candidate DECODE now instead uses
+the already-selected Qwen one-row Q8 vector at exact256/512 and512/256/64-head
+bindings. Its original vector Q8_1 packer needs no MMQ K-padding. Existing
+scratch holds64 packed rows and64 identity IDs; complete scope/owner/extent/
+alignment/alias checks precede writes, with no live prepared-map ticket allowed.
+The44-buffer/resource plan and public ABI are unchanged. This extends activation
+packing into the candidate head decode and requires independent quality.
+Host/native phase and admitted-head-failure controls pass; eight actual-shape
+GPU comparisons are prepared/compiled and unrun.
+[Decode head contract and remaining gates](GLM53-DECODE-HEADS.md).
+Host layout/lifetime checks pass;
 actual GPU head arithmetic and quality remain unqualified.
 All private MMQ outputs require natural F32 alignment before launch, including
 every descriptor of a group. Dense/group/head comparisons are prepared in the

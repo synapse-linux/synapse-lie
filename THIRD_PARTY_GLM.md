@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM numerical ports
 
+The decode head composition reuses the same selected original Q8 vector and
+Q8_1 quantizer already compiled in LIE's Qwen projection module. First-party
+C17 exact phase/shape binding and private HIP launch/identity-ID guards map
+64 distinct Flash head rows to their stored Q8 weight channels. No additional
+upstream source, quantization format or numerical body is imported. Original
+F32 head activations now use existing Q8_1 arithmetic only in the opt-in decode
+candidate; independent model quality remains open. The existing fixture adds
+eight prepared actual-shape cases, compiled and unrun under the GPU hold.
+[Provenance and host-only scope](config/glm53-decode-heads-qualification.json).
+
 The decode expert composition directly instantiates the same selected original
 MMVQ IQ2_XXS/Q2_K vector bodies and Q8_1 quantizer. No additional upstream source
 or numerical transformation is imported. First-party C17 shape/phase/publication
