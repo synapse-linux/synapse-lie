@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+## Original idle workspace source extension — unqualified
+
+`qwen_capacity.h` adds metadata-only original prefill-row parsing and prompt
+workspace choice. Typed capability/world/vision/FP8/affine facts select 2048 or
+budget-admitted 4096 rows for the original measured MLX shape. A returned choice
+owns a receipt value; it borrows no configuration/geometry pointer. Caller must
+supply a baseline of 2048 rows and bypass choice for explicit rows.
+Failure leaves outputs unchanged; no resource/SDK/environment operation occurs
+in the core. The native serial client source observes capability and replans
+actual resource envelopes before creation while preserving baseline capacity
+and page-retention decisions. Existing structures/layouts are unchanged. This
+source is uncompiled/untested. [Contract](CUDA-CAPACITY.md).
+
 ## Original capacity policy source extension — unqualified
 
 Additive `capacity.h` ABI1 exposes checked C17 weight estimates, borrowed

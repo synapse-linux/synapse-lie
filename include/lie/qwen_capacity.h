@@ -22,6 +22,24 @@ lie_status lie_qwen_capacity_weight_plan(const lie_qwen_model_weights *,uint32_t
  * indexed_stream_geometry(keep=KEEP) for streams>1. KV bits are 4/8/16. */
 lie_status lie_qwen_capacity_geometry_plan(const lie_qwen_mlx_config *,const lie_qwen_capacity_options *,lie_qwen_capacity_geometry *,lie_error *);
 lie_status lie_qwen_capacity_bytes_at(const void *geometry,uint64_t slots,uint64_t *,lie_error *);
+typedef struct {uint32_t capability_major,capability_minor,world,vision,fp8,affine;} lie_qwen_capacity_prompt_options;
+typedef struct {
+    uint32_t prefill_rows,expanded;
+    uint64_t workspace_bytes;
+    lie_capacity_receipt receipt;
+} lie_qwen_capacity_prompt_choice;
+/* Original TENSORFOLD_PREFILL_ROWS value parsing, without getenv: blank selects
+ * automatic baseline of 2048 rows; explicit ASCII decimal selects 256..16384.
+ * Leading/trailing ASCII whitespace is trimmed. Destinations must be disjoint.
+ * Failure leaves them unchanged. No environment or resource operation. */
+lie_status lie_qwen_capacity_prefill_rows_parse(const char *,uint32_t *rows,uint32_t *explicit_rows,lie_error *);
+/* Original prompt_plan.choose: a receipt/geometry at 2048 rows can spend spare
+ * budget on 4096 idle rows for the measured GB10 MLX shape. Preserves the chosen
+ * window, rank/page-retention/restart decision; only workspace/peak estimates
+ * grow. Explicit row overrides bypass this function. Failure preserves output;
+ * metadata-only, no SDK observation or allocation. */
+lie_status lie_qwen_capacity_prompt_choose(const lie_qwen_mlx_config *,const lie_qwen_capacity_geometry *,
+    const lie_qwen_capacity_prompt_options *,const lie_capacity_receipt *,lie_qwen_capacity_prompt_choice *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

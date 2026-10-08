@@ -1,6 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original GB10 idle workspace source selection — 2026-10-08
+
+Following capacity checkpoint `51b58d87`, shared C17 model metadata now supplies
+the original prefill row parser and `prompt_plan.choose` branch. Native serial
+rows default to 2048; the exact SM12.1/world1/text/BF16/affine4-group32 model
+shape can use 4096 when the original startup/serving maximum fits spare budget.
+Explicit `--chunk` takes precedence; original `TENSORFOLD_PREFILL_ROWS` fixes
+256..16384 rows when supplied. Legacy fixture behavior remains historical.
+
+The actual SDK client source observes capability only for automatic selection.
+An accepted expansion replans serial prompt/control/warm/graph and PLE forecast
+envelopes before resource construction, then restores original baseline
+capacity/page-retention/restart decisions and publishes the enlarged receipt.
+The logical context is preserved; State/twin and actual prefill/read-ahead use
+the selected prompt buffers. No new worker, queue or reactor policy is added.
+Initial metadata plans mark the decision pending and never query a device;
+observed receipts report selected rows, workspace and expansion state.
+
+This is source conversion and integration, uncompiled and untested. No configure,
+build, CTest, sanitizer, remote/GPU run or model payload access occurred. The
+owner's repeated test deferral remains in effect. Remaining functional work is
+GPU parameter/shared-frequency ownership and installed capture/private pools
+and tokenizer/Triton LSE/XGrammar integration, followed by grouped correctness
+and matched performance acceptance. [Capacity/idle source contract](CUDA-CAPACITY.md),
+[conversion checklist](ALGORITHM-PARITY.md#source-conversion-and-integration-checklist).
+
 ## Original capacity formulas and native admission source — 2026-10-08
 
 Following `c8253a19`, shared C17 capacity policy now implements original

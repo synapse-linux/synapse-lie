@@ -56,7 +56,7 @@ reread and original GPU draft-row selection source is present. Norm cast/add
 and shared-router product/add preserve separate arithmetic stages. Complete
 native loading/current-next/two-event selection is now connected in source;
 Original fixed-parameter capacity formulas and native admission are now wired
-in source; automatic idle prompt workspace and GPU-array ownership remain work. Original separate
+in source; automatic idle prompt workspace is now connected; GPU-array ownership remains work. Original separate
 table mapping and forward lock rollback are connected in source, unqualified.
 Original GDN channel intermediates, GPU norm calibration,
 global RoPE preparation and the shared two-event owner now have implementation
@@ -109,8 +109,11 @@ the actual-client checklist above; they do not replace its acceptance gates.
   world1 header/serial/indexed geometry, selected by native context admission
   and table-lock eligibility. Native context is logical and reserves depth+1
   physical slots; conservative owner bounds are reported separately.
-- [ ] Original automatic GB10 idle prompt workspace selection, GPU parameter/
-  shared-frequency array ownership and installed capture/private-pool semantics.
+- [x] Original automatic GB10 idle prompt workspace selection in shared C17
+  metadata core, with explicit row overrides and actual native resource/prefill
+  wiring. Baseline context and table-page choices are preserved; source only.
+- [ ] GPU parameter/shared-frequency array ownership and installed
+  capture/private-pool semantics.
 - [ ] Installed tokenizer, Triton LSE and XGrammar integration acceptance.
 - [ ] Grouped HOST/sanitizer/CUDA/model correctness and matched performance
   acceptance, explicitly deferred until functional integration is complete.
@@ -132,7 +135,7 @@ startup, then read/reader retirement, State, conditional locks and graphs/warm.
 The new path has not been compiled or tested; earlier HOST/ASan controls qualify
 their historical source scopes only. Separate component-map/lock source is
 selected but physical OS acceptance remains. Fixed-parameter capacity source
-is selected; automatic idle workspace, GPU parameter/shared-frequency ownership
+is selected; automatic idle workspace is connected in source; GPU parameter/shared-frequency ownership
 and installed SDK semantics remain. No whole
 algorithmic, installed SDK/original model or matched performance acceptance
 follows from these controls. [Current loading scope](CUDA-SERIAL-LOADING.md).

@@ -138,8 +138,9 @@ preparation I/O, never additional model-forward threads or a reactive speedup.
 
 ## Remaining conversion and acceptance
 
-Automatic idle prompt workspace, GPU parameter/shared RoPE array
-ownership, SDK capture/private pools and
+Automatic idle prompt workspace is connected in shared source and native serial
+resource/prefill wiring; its installed acceptance remains deferred.
+GPU parameter/shared RoPE array ownership, SDK capture/private pools and
 installed tokenizer/Triton LSE/XGrammar artifacts remain. Retained numerical
 packing/dequantization launch/intermediate equivalence still needs final SDK
 acceptance. Separate table-map/lock source is now connected; physical OS

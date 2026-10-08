@@ -98,17 +98,50 @@ the distinct phases. Per-table lock payload and retained mapping owners remain
 with the shared PLE pipeline.
 
 Explicit prefill rows are supplied from `--chunk`, matching an original fixed
-`TENSORFOLD_PREFILL_ROWS` configuration. Automatic GB10 idle workspace selection
-and prompt workspace/capture acceptance are still separate functional work;
-this fixed-parameter capacity port does not claim that branch complete. No
-external draft model, vision, EXL3/NVFP4 or TP splitting estimate is selected by
+configuration. If omitted, the native serial client uses the shared parser for
+`TENSORFOLD_PREFILL_ROWS`: blank selects an automatic baseline of 2048 rows;
+a trimmed ASCII decimal from 256..16384 fixes the original row override. Explicit
+`--chunk` takes precedence. Legacy clients keep their prior default of 256 rows
+and ignore this new native selection. The explicit benchmark extension admits
+1..65535 rows, with the same finite buffer contracts; the original environment
+range stays 256..16384.
+
+### Original idle prompt workspace source selection
+
+`lie_qwen_capacity_prompt_choose` translates frozen `prompt_plan.choose` in
+the shared model core. It consumes a baseline receipt/geometry at 2048 rows and typed
+capability/configuration facts. Only SM12.1/world1/text/non-FP8/affine4-group32
+with exact shape `(2560,512,10,640,4,320)` considers 4096 rows. Extra workspace
+equals 2048 original per-row coefficients. If
+`max(startup_peak,serving_peak+extra)<=budget`, it returns 4096 rows, complete
+4096-row workspace bytes and a receipt with enlarged cache/workspace/serving/
+total/full-mapped estimates. Otherwise it returns 2048 rows and the unchanged
+receipt. It preserves logical window, physical slots, largest/resident windows
+and mapped-page decision. It acquires no resource or SDK observation.
+
+After memory admission, actual client source observes current device capability
+only for automatic rows. An accepted expansion replans concrete serial scratch,
+warm/graph/control envelopes and PLE forecast bounds before any weight/pipeline
+resource construction, then restores the baseline capacity plan and publishes
+the enlarged receipt. It does not shrink/refit the context or recompute the
+original table-page decision. Serial State/twin share the selected prompt
+buffers; subsequent prefill and read-ahead use those actual row bounds.
+Explicit rows bypass both the chooser and capability observation.
+
+Metadata-only planning stays at 2048 with `idle_workspace_decision_pending=true`
+for automatic rows and performs no device call. The later memory-observed
+`capacity` record publishes selected `prefill_rows`,
+`prompt_workspace_bytes_estimate` and `idle_workspace_expanded`. Workspace 0
+means no automatic expansion, not absence of ordinary prompt buffers.
+Source is uncompiled/untested; physical buffer/capture/model acceptance remains.
+No external draft model, vision, EXL3/NVFP4 or TP splitting estimate is selected by
 this MLX world1 scope. Their separate implementations/owners retain their gates.
 
 ## Remaining work and acceptance
 
 GPU parameter/shared-frequency array ownership, SDK capture/private pools and
 installed tokenizer/Triton LSE/XGrammar artifacts remain. Automatic original
-idle prompt workspace selection also needs its actual client integration.
+idle prompt workspace is integrated in source and needs deferred acceptance.
 After those functional blocks, grouped capacity boundaries/lifetimes/overflow,
 HOST/sanitizer and installed SDK/original-model checks must qualify these
 sources. Then repeated matched original/native cold/warm long-context PP/TG

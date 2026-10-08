@@ -141,3 +141,45 @@ lie_status lie_qwen_capacity_bytes_at(const void *context,uint64_t capacity,uint
 overflow:return fail(e,LIE_RESOURCE_LIMIT,"Indexed capacity cache/workspace estimate overflows");
 }
 #undef SUM_PRODUCT
+static int whitespace(unsigned char c) {return c==' ' || c=='\t' || c=='\n' || c=='\r' || c=='\v' || c=='\f';}
+lie_status lie_qwen_capacity_prefill_rows_parse(const char *value,uint32_t *rows,uint32_t *explicit_rows,lie_error *e) {
+    if(!rows || !explicit_rows || rows==explicit_rows)return fail(e,LIE_INVALID,"Invalid prefill row destinations");
+    const unsigned char *p=(const unsigned char *)(value?value:"");while(whitespace(*p))++p;
+    if(!*p) {*rows=2048;*explicit_rows=0;return LIE_OK;}
+    uint32_t n=0,digits=0;
+    while(*p>='0' && *p<='9') {
+        uint32_t digit=*p++-'0';digits=1;
+        if(n>16384/10 || (n==16384/10 && digit>16384%10))
+            return fail(e,LIE_INVALID,"TENSORFOLD_PREFILL_ROWS requires 256 to 16384 ASCII decimal rows");
+        n=n*10+digit;
+    }
+    while(whitespace(*p))++p;
+    if(*p || !digits || n<256)return fail(e,LIE_INVALID,"TENSORFOLD_PREFILL_ROWS requires 256 to 16384 ASCII decimal rows");
+    *rows=n;*explicit_rows=1;return LIE_OK;
+}
+/* Original families/qwen4_exp/cuda/prompt_plan.py choose at the recorded pin.
+ * Header-validated affine mode is passed explicitly, without upstream types. */
+lie_status lie_qwen_capacity_prompt_choose(const lie_qwen_mlx_config *c,const lie_qwen_capacity_geometry *g,
+    const lie_qwen_capacity_prompt_options *o,const lie_capacity_receipt *receipt,lie_qwen_capacity_prompt_choice *out,lie_error *e) {
+    if(!c || !g || !o || !receipt || !out || !o->world || o->world>256 || o->vision>1 || o->fp8>1 || o->affine>1 ||
+       !g->prefill_row_bytes || !receipt->context_window)
+        return fail(e,LIE_INVALID,"Invalid original idle prompt capacity metadata");
+    lie_qwen_capacity_prompt_choice choice={.prefill_rows=2048,.receipt=*receipt};
+    if(o->capability_major!=12 || o->capability_minor!=1 || o->world!=1 || o->vision || o->fp8 ||
+       c->hidden!=2560 || c->experts!=512 || c->top_k!=10 || c->moe_width!=640 || c->hc_streams!=4 || c->hc_lowrank!=320 ||
+       c->bits!=4 || c->group_size!=32 || !o->affine) {*out=choice;return LIE_OK;}
+    uint64_t extra,workspace;
+    if(!product((const uint64_t[]){2048,g->prefill_row_bytes},2,&extra) ||
+       !product((const uint64_t[]){4096,g->prefill_row_bytes},2,&workspace) ||
+       extra>UINT64_MAX-receipt->serving_peak_bytes_estimate)
+        return fail(e,LIE_RESOURCE_LIMIT,"Original idle prompt workspace estimate overflows");
+    uint64_t serving=receipt->serving_peak_bytes_estimate+extra;
+    uint64_t total=receipt->startup_peak_bytes_estimate>serving?receipt->startup_peak_bytes_estimate:serving;
+    if(total>receipt->budget_bytes) {*out=choice;return LIE_OK;}
+    if(extra>UINT64_MAX-receipt->cache_workspace_bytes_estimate || receipt->mapped_table_bytes>UINT64_MAX-total)
+        return fail(e,LIE_RESOURCE_LIMIT,"Original idle prompt receipt estimate overflows");
+    choice.prefill_rows=4096;choice.expanded=1;choice.workspace_bytes=workspace;
+    choice.receipt.cache_workspace_bytes_estimate+=extra;choice.receipt.serving_peak_bytes_estimate=serving;
+    choice.receipt.total_bytes_estimate=total;choice.receipt.full_mapped_working_set_bytes_estimate=total+receipt->mapped_table_bytes;
+    *out=choice;return LIE_OK;
+}

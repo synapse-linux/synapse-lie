@@ -37,8 +37,9 @@ mapped payload and conservative all-run owner bounds are separate. Before cold
 loading, observed available memory refines the declared budget; the resulting
 budget/total estimate reach engine page locking after State construction.
 Native `--context` is logical, with `depth+1` extra physical slots. This is a
-source integration, uncompiled/untested. Automatic idle workspace, GPU array
-ownership and grouped installed SDK/model acceptance remain.
+source integration, uncompiled/untested. Original automatic idle workspace is
+also connected in shared source and native serial resource/prefill wiring. GPU
+array ownership and grouped installed SDK/model acceptance remain.
 [Capacity contract](CUDA-CAPACITY.md).
 
 Depth determines whether MTP weights and draft-vocabulary selection are loaded,

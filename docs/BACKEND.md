@@ -15,7 +15,8 @@ the owner's deferral applies until remaining functional conversion is complete.
 Native table component mapping and forward lock rollback are connected in source
 with retained partial owners. Original fixed-parameter capacity/fit/receipt
 source selects native context admission and table lock room. Automatic idle
-workspace, GPU parameter/shared-frequency ownership, physical OS locks and installed SDK artifact/capture
+workspace is connected in shared source and actual native resource/prefill
+wiring. GPU parameter/shared-frequency ownership, physical OS locks and installed SDK artifact/capture
 acceptance remain. [Contract](CUDA-NATIVE-WEIGHT-LOADING.md).
 
 ## Original C1 Qwen execution increment — 2026-10-05

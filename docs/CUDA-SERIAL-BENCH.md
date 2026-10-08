@@ -13,8 +13,9 @@ Native SDK serial source selects the original capacity formulas and emits a
 separate `capacity` receipt before loading. `accounted_bytes` has explicit
 `original-model-capacity-estimate` scope there; conservative owner bounds remain
 diagnostics. The observed receipt supplies engine table-lock budget/estimate.
-Automatic GB10 idle workspace selection and final installed-model acceptance
-remain. [Capacity and field meanings](CUDA-CAPACITY.md).
+Automatic GB10 idle workspace selection is now connected in shared source and
+native resource/prefill wiring. Final installed-model acceptance remains.
+[Capacity and field meanings](CUDA-CAPACITY.md).
 
 The serial client now selects shared complete-table cold loading: early notified
 pipeline, page reads at the PLE weight-loading point, full retirement before
@@ -47,6 +48,14 @@ defaults to 1. `--prefix-cache fresh|reuse` defaults to fresh for comparable
 prefill trials; the engine's normal four-prefix reuse stays available. Fresh
 policy drops kept prefixes and does not disable attention KV State. SSD KV
 storage remains a separate policy and is not selected by these flags.
+
+Native SDK serial `--chunk` fixes prefill rows explicitly. When omitted,
+`TENSORFOLD_PREFILL_ROWS` supplies the original explicit 256..16384 override;
+otherwise the shared original automatic plan starts at 2048 and can select 4096
+for the eligible GB10 shape and spare budget. Its observed capacity receipt
+reports the selected rows; metadata-only plans mark that choice pending. Actual
+prompt/control/forecast envelopes are replanned before resource creation while
+the admitted context/page choices stay fixed. This source is uncompiled/untested.
 
 Physical prompt and marker files are bounded ASCII integer sequences. The
 client does not invoke Python or a tokenizer during requests. The build-only

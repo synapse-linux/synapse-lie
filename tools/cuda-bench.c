@@ -65,7 +65,7 @@ struct bench_options {
     lie_sampling sampling;
     uint32_t grammar_enabled,grammar_kind,grammar_typed;
     uint32_t mtp_depth,draft_prefix;
-    uint32_t graphs,prefix_reuse;
+    uint32_t graphs,prefix_reuse,chunk_explicit;
     lie_qwen_draft_selection_kind draft_selection;
     int32_t grammar_think_end;
 };
@@ -144,7 +144,7 @@ static int options(int argc,char **argv,struct bench_options *out) {
         else {
             if(!integer(v,UINT32_MAX,&n))return 0;
             if(!strcmp(key,"--context"))o.context=(uint32_t)n;
-            else if(!strcmp(key,"--chunk"))o.chunk=(uint32_t)n;
+            else if(!strcmp(key,"--chunk")){o.chunk=(uint32_t)n;o.chunk_explicit=1;}
             else if(!strcmp(key,"--output-tokens"))o.outputs=(uint32_t)n;
             else if(!strcmp(key,"--concurrency"))o.users=(uint32_t)n;
             else if(!strcmp(key,"--kv-bits"))o.kv_bits=(uint32_t)n;
@@ -160,9 +160,21 @@ static int options(int argc,char **argv,struct bench_options *out) {
             else return 0;
         }
     }
+    uint32_t chunk_limit=o.context;
+#ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
+    if(o.original_gdn==3) {
+        chunk_limit=65535;
+        if(!o.chunk_explicit) {
+            lie_error error={0};
+            if(lie_qwen_capacity_prefill_rows_parse(getenv("TENSORFOLD_PREFILL_ROWS"),&o.chunk,&o.chunk_explicit,&error)!=LIE_OK) {
+                fprintf(stderr,"%s\n",error.message);return 0;
+            }
+        }
+    }
+#endif
     if(!o.model || !*o.model || !o.tokens || !*o.tokens || !o.output || !*o.output ||
        !o.repetitions || o.repetitions>BENCH_TRIALS || o.warmups>BENCH_TRIALS-o.repetitions ||
-       !o.io_workers || o.io_workers>64 || !o.context || o.context>BENCH_CONTEXT || !o.chunk || o.chunk>o.context ||
+       !o.io_workers || o.io_workers>64 || !o.context || o.context>BENCH_CONTEXT || !o.chunk || o.chunk>chunk_limit ||
        !o.outputs || o.outputs>BENCH_OUTPUT || o.outputs>=o.context || !o.users || o.users>BENCH_USERS ||
        (o.kv_bits!=8 && o.kv_bits!=16) || !o.timeout || o.timeout>7200 || (!o.plan_only && !o.budget) ||
        (share_requested && o.original_gdn!=2) || ((o.draft || o.logprobs || o.grammar_enabled) && ((o.original_gdn!=2 && o.original_gdn!=3) || o.host_sampling)) ||
@@ -223,7 +235,8 @@ struct bench_plan {
     lie_qwen_capacity_geometry capacity_geometry;
     lie_capacity_plan capacity_plan;
     lie_capacity_receipt capacity_receipt;
-    uint64_t conservative_resource_bound;
+    uint64_t conservative_resource_bound,prompt_workspace_bytes;
+    uint32_t prompt_workspace_expanded;
 #endif
 #ifdef LIE_CUDA_COLLECTIVE
     lie_cuda_qwen_collective_options collective;
@@ -246,11 +259,13 @@ static lie_status capacity_decide(const struct bench_options *o,uint32_t native,
 }
 static void capacity_report(FILE *out,const struct bench_plan *p,uint32_t observed) {
     const lie_capacity_receipt *r=&p->capacity_receipt;
-    fprintf(out,"{\"event\":\"capacity\",\"scope\":\"original-indexed-world1\",\"memory_observed\":%s,\"native_window\":%u,\"requested_context\":%"PRId64",\"explicit_context\":true,\"context_window\":%u,\"cache_slots\":%u,\"budget_bytes\":%"PRIu64",\"weight_bytes_estimate\":%"PRIu64",\"loading_bytes_estimate\":%"PRIu64",\"mapped_table_bytes\":%"PRIu64",\"cache_workspace_bytes_estimate\":%"PRIu64",\"startup_peak_bytes_estimate\":%"PRIu64",\"serving_peak_bytes_estimate\":%"PRIu64",\"total_bytes_estimate\":%"PRIu64",\"full_mapped_working_set_bytes_estimate\":%"PRIu64",\"mapped_pages_reclaimable\":true,\"mapped_tables_resident\":%s,\"largest_window\":%u,\"resident_window\":%u,\"conservative_resource_bound_bytes\":%"PRIu64"}\n",
+    fprintf(out,"{\"event\":\"capacity\",\"scope\":\"original-indexed-world1\",\"memory_observed\":%s,\"native_window\":%u,\"requested_context\":%"PRId64",\"explicit_context\":true,\"context_window\":%u,\"cache_slots\":%u,\"budget_bytes\":%"PRIu64",\"weight_bytes_estimate\":%"PRIu64",\"loading_bytes_estimate\":%"PRIu64",\"mapped_table_bytes\":%"PRIu64",\"cache_workspace_bytes_estimate\":%"PRIu64",\"startup_peak_bytes_estimate\":%"PRIu64",\"serving_peak_bytes_estimate\":%"PRIu64",\"total_bytes_estimate\":%"PRIu64",\"full_mapped_working_set_bytes_estimate\":%"PRIu64",\"mapped_pages_reclaimable\":true,\"mapped_tables_resident\":%s,\"largest_window\":%u,\"resident_window\":%u,\"conservative_resource_bound_bytes\":%"PRIu64,
         observed?"true":"false",r->native_window,r->requested_context,r->context_window,r->cache_slots,r->budget_bytes,
         r->weight_bytes_estimate,r->loading_bytes_estimate,r->mapped_table_bytes,r->cache_workspace_bytes_estimate,
         r->startup_peak_bytes_estimate,r->serving_peak_bytes_estimate,r->total_bytes_estimate,r->full_mapped_working_set_bytes_estimate,
         r->mapped_tables_resident<0?"null":r->mapped_tables_resident?"true":"false",r->largest_window,r->resident_window,p->conservative_resource_bound);
+    fprintf(out,",\"prefill_rows\":%u,\"prompt_workspace_bytes_estimate\":%"PRIu64",\"idle_workspace_expanded\":%s}\n",
+        p->serial.serial.resources.prefill_rows,p->prompt_workspace_bytes,p->prompt_workspace_expanded?"true":"false");
 }
 #endif
 static lie_status plan(const struct bench_options *o,const lie_qwen_model_weights *host,uint32_t n,struct bench_plan *p,lie_error *e) {
@@ -619,12 +634,13 @@ static int close_shared(lie_io **io,lie_cuda_qwen_weights **weights,lie_qwen_ple
     return 0;
 }
 static int execute(const struct bench_options *o,lie_qwen_model_weights *host,const int32_t *ids,uint32_t n,FILE *out) {
+    struct bench_options resolved=*o;o=&resolved;
     lie_error error={0};struct bench_plan p;lie_status r=plan(o,host,n,&p,&error);
     if(r!=LIE_OK) { diagnostic("plan",r,&error);return 2; }
     fprintf(out,"{\"event\":\"plan\",\"schema\":\"%s\",\"engine\":\"lie-owned-cuda\",\"prompt_tokens\":%u,\"output_limit\":%u,\"context\":%u,\"chunk\":%u,\"concurrency\":%u,\"kv_bits\":%u,\"weights_bytes\":%"PRIu64",\"loading_peak_device_bytes\":%"PRIu64",\"loading_staging_bytes\":%"PRIu64",\"session_device_bytes\":%"PRIu64",\"session_pinned_bytes\":%"PRIu64",\"session_host_bytes\":%"PRIu64",\"accounted_bytes\":%"PRIu64",\"memory_budget_bytes\":%"PRIu64",\"io_workers\":%u,\"io_worker_stack_bytes\":%"PRIu64",\"metadata_only\":%s",o->resident?"synapse-lie.cuda-bench.v2":"synapse-lie.cuda-bench.v1",n,o->outputs,o->context,p.session.max_rows,o->users,o->kv_bits,p.resident,p.weights.device_budget_bytes,p.weights.staging_budget_bytes,p.sizes.device_bytes,p.sizes.pinned_bytes,p.sizes.host_bytes,p.accounted,o->budget,p.io.workers,(uint64_t)p.io.workers*LIE_IO_WORKER_STACK_BYTES,o->plan_only?"true":"false");
     fprintf(out,",\"weight_groups\":%u,\"mtp_weight_groups\":%u",lie_qwen_model_weights_groups(host),lie_qwen_model_weights_mtp(host)?1u:0u);
 #ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
-    if(o->original_gdn==3)fputs(",\"accounted_scope\":\"original-model-capacity-estimate\",\"owner_bounds_are_capacity_admission\":false",out);
+    if(o->original_gdn==3)fprintf(out,",\"accounted_scope\":\"original-model-capacity-estimate\",\"owner_bounds_are_capacity_admission\":false,\"prefill_rows_explicit\":%s,\"idle_workspace_decision_pending\":%s",o->chunk_explicit?"true":"false",o->chunk_explicit?"false":"true");
     if(o->original_gdn==3)fprintf(out,",\"weight_loading\":\"native-gpu\",\"weight_admission\":\"original-indexed-capacity\",\"cold_read_workers\":%u,\"cold_layer_window\":2,\"cold_max_events\":%u,\"cold_host_bound_bytes\":%"PRIu64",\"cold_preparation_device_bound_bytes\":%"PRIu64",\"cold_read_host_bound_bytes\":%"PRIu64",\"cold_read_device_bound_bytes\":%"PRIu64",\"cpu_weight_staging_bytes\":0",
         LIE_WEIGHT_AHEAD_WORKERS,p.weight_loading.max_events,p.weight_loading.host_bytes,p.weight_loading.preparation_device_bound,p.weight_loading.read_host_bound,p.weight_loading.read_device_bound);
 #endif
@@ -688,6 +704,26 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
             r=capacity_decide(o,lie_qwen_model_weights_checkpoint_config(host)->context,budget,
                 observation.host_known && observation.integrated,observation.host_available_bytes,&p,&error);
             if(r!=LIE_OK) {diagnostic("original observed capacity",r,&error);return 2;}
+            if(!o->chunk_explicit) {
+                int device,major,minor;cudaError_t code=cudaGetDevice(&device);
+                if(code==cudaSuccess)code=cudaDeviceGetAttribute(&major,cudaDevAttrComputeCapabilityMajor,device);
+                if(code==cudaSuccess)code=cudaDeviceGetAttribute(&minor,cudaDevAttrComputeCapabilityMinor,device);
+                if(code!=cudaSuccess) {fprintf(stderr,"Original prompt capability observation: %s\n",cudaGetErrorString(code));return 2;}
+                lie_qwen_capacity_prompt_options prompt={(uint32_t)major,(uint32_t)minor,1,0,0,1};
+                lie_qwen_capacity_prompt_choice choice;
+                r=lie_qwen_capacity_prompt_choose(lie_qwen_model_weights_config(host),&p.capacity_geometry,&prompt,&p.capacity_receipt,&choice,&error);
+                if(r!=LIE_OK) {diagnostic("original idle prompt plan",r,&error);return 2;}
+                if(choice.expanded) {
+                    /* Replan concrete scratch/pipeline owners only. Preserve
+                     * original baseline window, restart and table-page choices. */
+                    lie_capacity_plan baseline=p.capacity_plan;lie_qwen_capacity_geometry geometry=p.capacity_geometry;
+                    resolved.chunk=choice.prefill_rows;r=plan(o,host,n,&p,&error);
+                    if(r!=LIE_OK) {diagnostic("expanded original prompt resources",r,&error);return 2;}
+                    p.capacity_geometry=geometry;p.capacity_plan=baseline;p.capacity_plan.options.geometry.context=&p.capacity_geometry;
+                    p.capacity_receipt=choice.receipt;p.accounted=choice.receipt.total_bytes_estimate;
+                    p.prompt_workspace_bytes=choice.workspace_bytes;p.prompt_workspace_expanded=1;
+                }
+            }
             p.memory.pool.budget_bytes=p.capacity_receipt.budget_bytes;
             capacity_report(out,&p,1);if(fflush(out))return 3;
         } else
@@ -855,12 +891,14 @@ cleanup:
 }
 static void usage(void) {
     fputs("Usage: synapse-lie-bench --model DIR --tokens FILE [--plan-only]\n"
-          "  --memory-budget-mib N  Required for execution; accounted allocations only\n"
+          "  --memory-budget-mib N  Declared resource ceiling, required for execution\n"
           "  --output FILE         Exclusive JSONL file, or - for stdout\n"
           "  --context N --chunk N --output-tokens N --concurrency N --kv-bits 8|16\n"
 #ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
           "                        Native serial context is the logical prompt/reply window; cache adds depth+1 slots\n"
           "                        Admission uses the original model estimate; conservative owner bounds are reported separately\n"
+          "                        Native serial rows use original automatic 2048/4096; --chunk overrides\n"
+          "                        TENSORFOLD_PREFILL_ROWS=256..16384 fixes rows when --chunk is omitted\n"
 #endif
           "  --seed N --temperature N --top-k N --top-p N --ignore-eos --timeout SECONDS\n"
           "  --io-workers N        Fixed I/O workers, 1..64 (default 16); one inference owner\n"

@@ -19,6 +19,15 @@ accounting. These are neither RSS/allocator measurements nor successful fit or
 performance evidence. No HTTP fields or inference thread counts change. The
 source remains uncompiled/untested. [Field meanings](CUDA-CAPACITY.md).
 
+Native automatic rows now emit `idle_workspace_decision_pending=true` in the
+initial metadata plan. That plan performs no capability observation. The later
+observed receipt reports actual selected `prefill_rows`, automatic
+`prompt_workspace_bytes_estimate` and `idle_workspace_expanded`. Zero automatic
+workspace means no expansion; ordinary prompt storage still exists. Concrete
+owner diagnostics are replanned for the selected rows, while original window/
+restart/page decisions remain those of baseline admission. These source fields
+are not allocation/completion or prefill-speedup evidence.
+
 ## Native table mapping accounting — unqualified source
 
 Native PLE mapping snapshots sum actual retained mmap lengths for both component

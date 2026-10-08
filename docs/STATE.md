@@ -14,8 +14,12 @@ Table-lock policy receives the selected budget and original total estimate,
 after complete State construction and before graph warm. Mapped payload remains
 reclaimable and is counted once in capacity estimates; actual retained virtual
 map extents and checked locks stay with their mapping owners. Automatic GB10
-idle workspace and GPU parameter-array ownership remain separate functional
-blocks. Current source is uncompiled/untested. [Contract](CUDA-CAPACITY.md).
+workspace source preserves the admitted baseline window and page decision,
+enlarges the receipt only when spare budget fits 4096 rows, then replans concrete
+prompt/control/forecast owners before creation. The persistent baseline geometry
+remains distinct from the enlarged receipt; failure starts no resource owner.
+GPU parameter-array ownership remains functional work. Current source is
+uncompiled/untested. [Contract](CUDA-CAPACITY.md).
 
 ## Native table mapping/lock state — source only
 

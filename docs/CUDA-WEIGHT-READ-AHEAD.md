@@ -208,8 +208,9 @@ Original separate component and whole-file table mappings and forward lock
 rollback are now selected by deferred native startup, without builds/tests.
 Original fixed-parameter header/geometry capacity policy is now selected by
 native serial context admission and table locking. Conservative all-read-run
-owner bounds remain separate diagnostics. Required remaining changes are
-automatic idle prompt workspace, shared GPU frequency/parameter array ownership
+owner bounds remain separate diagnostics. Original automatic idle workspace is
+now selected in shared source and native serial resource/prefill wiring.
+Required remaining changes are shared GPU frequency/parameter array ownership
 and SDK capture/private-pool behavior. Physical table-lock and capacity acceptance
 remain deferred. [Current original estimate scope](CUDA-CAPACITY.md).
 
