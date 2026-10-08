@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected QMM/expert and forward source review — 2026-10-08
+
+At `0fbe2ed3`, direct source diffs show original QMM decode/prefill and expert
+numerical helpers/kernel bodies are present, with the listed native fault guards
+and invalid-ID checks. Current actual serial bindings keep MoE-prefill arithmetic
+and original selected tile/declared build options. The group64 grouped QMM path
+is not selected by this group32 model. These findings narrow the next source
+review to remaining mappings; no numerical body is rewritten or requalified.
+No build/test/compiler/SDK/GPU/model/remote action ran. Installed generated code,
+whole-model parity and repeated matched PP/TG remain deferred.
+[Exact source scope](CUDA-QMM-EXPERT-SOURCE-AUDIT.md).
+
 ## Shared FP32 normalization extraction — 2026-10-08
 
 Following `50c9cca7`, HC/RMS, PLE, attention preparation and QSA pooling

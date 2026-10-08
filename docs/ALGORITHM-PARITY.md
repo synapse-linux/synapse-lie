@@ -278,6 +278,12 @@ the actual-client checklist above; they do not replace its acceptance gates.
 
 ### Remaining inference source work before the grouped test campaign
 
+- [x] Current selected group32 QMM decode/prefill and expert helper/kernel/
+  planner bodies reviewed directly against the pinned original. Remaining
+  numerical-body differences are the explicit LIE fault guards/invalid-ID checks
+  and provenance comments. Actual serial MoE-prefill binding, original tile
+  choices and declared CUDA options are reviewed. This is source correspondence,
+  not installed compiler, numerical or performance acceptance.
 - [x] Selected HC decode tiled weight/parameter dataflow and actual inference
   binding, including omitted original internal-only global intermediates.
 - [x] Selected HC decode complete normalized-input producers, rounded UP/
@@ -362,6 +368,7 @@ integration belongs to the separate forks and does not close these text gates.
 [Complete HC operands and remaining outer-loop staging](CUDA-HC-DECODE-STAGING-SOURCE.md).
 [Paired raw HC input prefetch and remaining installed acceptance](CUDA-HC-DECODE-PAIRED-SOURCE.md).
 [Shared FP32 math and preserved original CUDA operations](CUDA-TRITON-F32-SOURCE.md).
+[Current selected QMM/expert numerical bodies and forward binding review](CUDA-QMM-EXPERT-SOURCE-AUDIT.md).
 [Current selected MoE source](CUDA-MOE.md).
 [Current router source mapping and remaining generated-code gates](CUDA-ROUTER-PIPELINE.md).
 [Current PLE and attention source constants and remaining gates](CUDA-PLE-ATTN-SOURCE.md).

@@ -30,6 +30,11 @@ Depth/graph/MTP envelope checks remain part of the deferred grouped campaign.
 
 ## Reviewed source correspondence
 
+The current [QMM/expert source review](CUDA-QMM-EXPERT-SOURCE-AUDIT.md)
+compares complete selected numerical bodies directly and records the exact
+native guards, actual serial MoE-prefill binding and declared compiler options.
+It narrows source work; generated/numerical/performance gates remain deferred.
+
 These rows identify the original control/storage decisions and selected native
 bodies inspected. They do not certify every numerical operation or branch.
 

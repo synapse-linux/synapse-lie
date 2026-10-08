@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+Current selected QMM/expert source review uses independently retained official
+TensorFold v0.6.1 text and leaves numerical bodies and their original licenses/
+notices unchanged. Direct body diffs record native guards and actual dispatch;
+no compiler, model or qualified historical artifact is changed or re-executed.
+[Scope](../docs/CUDA-QMM-EXPERT-SOURCE-AUDIT.md),
+[identities](tensorfold-qmm-expert-selected-source-audit.json).
+
 Private `kernels/cuda/triton_f32.cuh` is first-party MIT and specifies FP32
 operations from the retained official Triton NVIDIA elementwise lowering at
 `f797708c0626e5f9840ca5b0a98790e2c7cb09ad`. No compiler source is linked.

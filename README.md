@@ -9,6 +9,9 @@ Normalization also shares root and inverse-norm helpers, retaining the existing
 fused HC/RMS/PLE and separate preparation/pooling rounding sequences.
 Source remains uncompiled/unrun, with builds and tests postponed.
 [Numerical scope](docs/CUDA-TRITON-F32-SOURCE.md).
+[Current source review](docs/CUDA-QMM-EXPERT-SOURCE-AUDIT.md) records matching
+selected QMM/expert numerical bodies, explicit native guards and actual serial
+dispatch choices; it establishes no current numerical or performance result.
 
 The current source connects the complete native GPU cold loader to the serial
 `synapse-lie-bench` client. GPU calibration precedes timed embedding loading;
