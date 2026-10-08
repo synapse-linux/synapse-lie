@@ -37,9 +37,12 @@ unchanged .157 PP2048/TG128 sample measures8.471241574/3.766202211 tokens/s,
 versus the saved baseline3.635596961/2.349629638 (+133.008%/+60.289%).
 This is one observation; the long continuation differs from the F32 control,
 so Q8_1 activation preparation still needs broad GLM quality checks.
-The next C17 prefill slice computes logits only for the final prompt token;
-it passes focused host/sanitizer checks and the original short response/stop,
-but is outside those measured results. A separate default-OFF
+The C17 last-known-token head slice now measures PP8.885479445/TG3.775221353
+on the same .157 input, +4.890% PP over the saved Qwen-path control. All128
+output IDs match that control; the0.239% TG variation does not establish a
+decode gain. Broad quality relative to the original F32 graph remains open.
+Its [full comparison](docs/GLM53-LIE-BENCH.md) retains executor and wall timings.
+A separate default-OFF
 `LIE_GLM53_GPU_SCOPES` candidate queues dependent kernels and drains before
 public completion; it passes host checks and awaits GPU/model/performance gates.
 See the [graph integration](docs/GLM53-QWEN-PROJECTIONS.md), [reuse map and specific

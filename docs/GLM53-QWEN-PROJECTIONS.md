@@ -103,13 +103,21 @@ publishes its frontier only after the whole suffix completes; invalid late
 token IDs reject before device mutation and partial execution failures poison
 the session. One-token tails remain prefill. No GPU matrix batch is introduced.
 Focused lifetime/ABI CTest and native ASan/UBSan/LSan pass2/2. This slice is
-not in the frozen7db7422a benchmark and still needs original-model GPU checks
-and its own performance measurement. Checkpoint25478550 now passes the retained
+not in the frozen7db7422a benchmark and has separately measured original-model
+results. Checkpoint25478550 now passes the retained
 original24-token .155 prompt too: the same13-token control text, position37
 and genuine stop. GPU/supervisor0, CPU peak76.25°C, release79787b40 at
 00:28:24UTC and strong00:28:51UTC verify full closure and unchanged model
 identity. These .155 durations remain functional diagnostics, not a performance
-comparison or full logit/state parity. The unchanged .157 benchmark is pending.
+comparison or full logit/state parity. The unchanged .157 benchmark now completes
+at PP8.885479445/TG3.775221353 versus saved8.471241574/3.766202211, observing
++4.890% PP and0.239% TG variation. All128 output IDs match that Qwen-path control;
+one observation does not establish a decode gain or broad model quality.
+No submission scopes are included. All phases0, release9fef948a00:52:18UTC
+and independent strong00:59:01UTC verify36 artifacts,72 retired IDs/groups,
+empty KFD, five leases free and unchanged model stats. Qualified controls
+are not rebuilt or rerun. [Full timings](GLM53-LIE-BENCH.md),
+[performance receipt](../config/glm53-prefill-head-native2048-qualification.json).
 [Original-model receipt](../config/glm53-prefill-head-answer-qualification.json).
 [Host contract receipt](../config/glm53-prefill-head-host-qualification.json).
 

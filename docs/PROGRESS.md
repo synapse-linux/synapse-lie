@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Last-known-token head measures on .157 —2026-10-08. Frozen checkpoint25478550
+completes the unchanged existing native PP2048/TG128 benchmark: PP8.885479445
+and TG3.775221353 tokens/s versus saved Qwen-path8.471241574/3.766202211,
+observing +4.890% PP and0.239% TG variation in one repetition, zero warmups.
+Every input ID and all128 generated IDs match that control; no qualified
+control is rebuilt or rerun. PP/TG take230.488406686/33.905296679s, client
+wall293.033361613s includes28.639658248s of load/other overhead. The previous
+wall included185.909370145s; this overhead difference is not attributed to
+head elimination. No GPU submission scopes are included in this binary.
+All six phases and runner/SSH0, host5/5, CPU peak67°C; performance120W/fan82
+configuration matches before/after. Release9fef948a at00:52:18UTC and independent
+strong00:59:01UTC verify36 artifact hashes,72 retired IDs/groups, two process
+scans, empty KFD, five original leases free and unchanged reference/GLM stats.
+All local hashes verify. .157 is returned to the Q2 curve thread; no reservation
+or cleanup remains. Full state/logit parity and broad quality remain open,
+including the earlier Q8_1 continuation difference from the F32 control.
+[Exact comparison and closure](../config/glm53-prefill-head-native2048-qualification.json),
+[rates and native graphs](GLM53-LIE-BENCH.md).
+
 Completed-token submission scopes are prepared, default OFF —2026-10-08.
 The owned C17 session queues work through a private HIP scope and always
 drains before publishing position or returning errors/cancellation. Host
@@ -10,7 +29,7 @@ Host ON/OFF lifetime/ABI2/2 and native ASan/UBSan/LSan2/2 pass; mocks verify
 the drain path on numerical rejection, not GPU faults or speed. New-only
 dependent-chain/scratch/host-read/nesting/close GPU cases compile in the existing
 fixture but remain unrun. Original-model/performance acceptance are pending;
-the independently frozen25478550 head-only benchmark is unchanged.
+the independently frozen25478550 head-only benchmark measures separately above.
 [Scope candidate and limits](GLM53-QWEN-PROJECTIONS.md).
 
 Last-known-token head completes the original Flash prompt —2026-10-08.
@@ -20,8 +39,8 @@ GPU/supervisor0, CPU peak76.25°C; release79787b40 at00:28:24UTC and
 strong00:28:51UTC verify artifact hashes, retired identities/groups, empty
 KFD, original lease52/110474256 free and all six model stat fields unchanged.
 This validates one original-model response, not full logit/state parity,
-broad quality or .157 throughput. The same native PP2048/TG128 comparison is
-prepared separately, retaining source25478550 and existing benchmark/input.
+broad quality or .157 throughput. The separate native PP2048/TG128 comparison
+now completes above, retaining source25478550 and existing benchmark/input.
 [Original-model qualification](../config/glm53-prefill-head-answer-qualification.json).
 
 Qwen-path Flash gains its first same-model performance observation —2026-10-08.
@@ -49,7 +68,7 @@ precedes mutation; completion alone advances the provider frontier. Explicit
 prefill tails, cancellation suppression and poisoning remain intact. Focused
 lifetime/ABI and native ASan/UBSan/LSan pass2/2. No GPU numerical import, stored
 quantization or matrix batch is added. This new slice is outside the measured
-7db7422a candidate and still requires original-model/performance checks.
+7db7422a candidate; its original-model/performance results are recorded above.
 [Host prefill contract](../config/glm53-prefill-head-host-qualification.json).
 
 Actual Flash Q2/Q4 geometry qualifies — 2026-10-08. New-only synthetic GPU

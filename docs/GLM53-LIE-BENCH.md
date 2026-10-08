@@ -152,9 +152,9 @@ Original generation, common-core execution and this first native baseline now
 work. The separately preserved .155 ROCr-origin 408-byte LeakSanitizer report,
 HTTP integration, multi-message/tool templates, non-greedy sampling, native
 batches, MTP, state transfer and long-context curves remain outside this
-working slice. The current prefill still runs token by token and computes/
-downloads full logits at every position. These are future optimization
-candidates; their removal or any performance gain has not been measured here.
+working slice. That baseline prefill runs token by token and computes/downloads
+full logits at every position. The later head-only result below removes the
+unused heads, while token-by-token trunk execution still remains.
 
 The existing bench records completed prefill/decode calls separately from
 client wall/first-token latency. Session admission currently includes original
@@ -204,6 +204,51 @@ raw `evidence/glm53-qwen-native2048-r2/bench.jsonl` and native graphs in its
 The new last-token-only vocabulary-head slice is not in this frozen benchmark.
 It keeps causal execution sequential; genuine batched GPU prefill and fewer
 per-operator waits remain separate measured hypotheses.
+
+## Last-known-token head, unchanged native2048/TG128 contract
+
+Checkpoint25478550 completes the same existing benchmark on .157. The head
+executes only for the last known prompt token; all45 causal trunk/state updates
+still execute for every token. The saved Qwen-path control is not rebuilt or
+rerun. Input IDs/hash622f01dc, chunk2048/context4096/C1/greedy/Low/cacheoff,
+zero warmups/one repetition and all128 completed output IDs are identical.
+
+| Scope | Saved Qwen-path control | Head-only candidate | Observation |
+|---|---:|---:|---|
+| Executor prefill, tokens/s | 8.471241574 | 8.885479445 | +4.890% |
+| Executor decode, tokens/s | 3.766202211 | 3.775221353 | +0.239%; no established decode gain |
+| Executor prefill, seconds | 241.759130835 | 230.488406686 | Same2048 tokens |
+| Executor decode, seconds | 33.986491653 | 33.905296679 | Same128 tokens |
+| Complete client wall, seconds | 461.654992633 | 293.033361613 | Includes load/registration and other work |
+| First token, seconds | 427.201066944 | 258.838482612 | Includes admission and prefill |
+| Wall outside PP/TG, seconds | 185.909370145 | 28.639658248 | Not attributed to head elimination |
+
+Both runs record the same performance120W/fan82 configuration before/after.
+One observation is diagnostic evidence for this partial implementation, not
+completion of the requested optimized Qwen-path integration. Full logits/states
+are not compared. The Q8_1 graph's continuation difference from the older F32
+control remains unresolved by matching this later control; broad quality is open.
+The separate submission-scope candidate is not in this binary.
+
+All six phases/runner/SSH exit0; host5/5 and CPU peak67°C. Remote collection
+verifies36 artifacts before release00:52:18.588237UTC/SHA9fef948a. Independent
+strong00:59:01.215378UTC verifies72 retired IDs/groups, two complete process
+scans, empty KFD, five original leases free, seven reference models unchanged
+and all six GLM stat fields unchanged. Local collection then verifies all hashes.
+No GLM GPU job or reservation remains. Staging-only r1 was never admitted;
+r2 preserves the source/input and uses the actual intervening Q2/UD release.
+[Qualification receipt](../config/glm53-prefill-head-native2048-qualification.json).
+
+The unchanged native [PNG](figures/glm53-prefill-head-native-core-2048.png) and
+[SVG](figures/glm53-prefill-head-native-core-2048.svg) show prefill, output per
+complete client wall and first-token latency. The middle panel is not pure TG;
+decode above comes from completed output divided by `decode_ns`. Raw jobs and
+CSV/JSON remain in `evidence/glm53-prefill-head-native2048-r2/graphs`.
+
+The owner now holds further GPU trials while implementation is brought into
+alignment with the requested reuse. Next work is a host source/contract audit
+and actual batched/routed-path adaptation, not another long sequential sample.
+[Implementation gaps and execution condition](GLM53-Q2-REUSE.md).
 
 ## First common-core model run and signal-stack ownership
 

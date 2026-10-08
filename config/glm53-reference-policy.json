@@ -38,7 +38,8 @@
         "config/glm53-qwen-flash-extra-qualification.json",
         "config/glm53-qwen-q4-phase-answer-qualification.json",
         "config/glm53-qwen-native2048-qualification.json",
-        "config/glm53-prefill-head-answer-qualification.json"
+        "config/glm53-prefill-head-answer-qualification.json",
+        "config/glm53-prefill-head-native2048-qualification.json"
       ],
       "experimental_gpu_scopes": "Default OFF, host-only qualified; separate GPU/model/performance acceptance pending"
     },

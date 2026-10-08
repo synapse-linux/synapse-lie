@@ -7,6 +7,30 @@ The sequential scalar implementation is a functional baseline; the owner
 explicitly rejects treating it as fulfillment of the requested Qwen reuse.
 Qwen results are not GLM results. No GPU reservation follows from this review.
 
+## Owner correction: partial reuse must not occupy the performance host
+
+The owner now requires implementation alignment before further GLM GPU trials.
+The last .157 head-only diagnostic is closed and collected; no GLM lease, GPU
+job or reservation remains. No additional GPU window is requested during the
+host audit and correction. Saved measurements stay valid for their exact partial
+implementation; they do not satisfy the requested optimized integration.
+
+| Required coverage | Current implementation | Work before another performance trial |
+|---|---|---|
+| Reuse LIE/Qwen's matching quantized numerical paths | Selected IQ2_XXS/Q2_K/Q4_K/Q8_0 vector kernels are copied; no tiled matrix path is linked | Adapt the existing dense/routed batched numerical paths to Flash geometry and record exact dependencies; keep C17 graph/state ownership |
+| Efficient prefill | `session_prefill` calls `step_token` for each known token; only unused terminal heads are removed | Own a layer-wise multi-token prefill path with reusable activation/output buffers and correct causal KDA/DSA state |
+| Routed expert execution |42 MoE layers read eight IDs and weights back in two completed transfers, then issue eight experts serially per token | Keep selection on device for applicable vector execution, and group prefill tokens by expert with bounded owned maps/scratch |
+| Inference scheduling | Default path completes each wrapper; optional token submission scopes have host checks only | Apply dependencies to the actual adapted graph; preserve completed public results and cancellation/error retirement |
+| Flash-specific gaps, ordered references | KDA is not Qwen GDN; direct mHC differs from Qwen low-rank mHC | Inspect Gufo DeepSeek for mHC/MoE/latent attention first; use kyuz0 Flash only for recorded uncovered operations |
+| Preserve model quality | Original stored formats remain unchanged, but Q8_1 activation arithmetic differs from F32 and the128-token continuation differs | Keep the candidate opt-in; matching the newer control is not no-degradation acceptance |
+
+These are source observations, not a GPU bottleneck profile or predicted token
+rate. Qwen's optimized dimensions/epilogues cannot simply replace Flash values:
+hidden4096/expertFF2048/top8/288/clamp10 and BF16/F16/F32 state contracts must
+remain explicit. Generic batching can transfer without importing the whole
+executor or changing weights. No new performance run is justified merely by
+renaming the vector loop or adding callbacks.
+
 ## Owner-required reference order and exclusive target
 
 1. **LIE with Qwen:** start from retained, qualified first-party changes and
@@ -89,7 +113,10 @@ prefill tokens execute every causal trunk/state update, while vocabulary-head
 work and logit download occur only at the last token of each submitted suffix.
 Host lifetime/ABI and unsuppressed ASan/UBSan/LSan pass2/2. Original .155
 prompt/response/13-token stop also matches the saved short control; full
-logit/state parity, broad quality and .157 performance remain unqualified.
+logit/state parity and broad quality remain unqualified. The unchanged .157
+sample now measures PP8.88548/TG3.77522, observing +4.890% PP over the saved
+Qwen-path control; all128 output IDs match that control. The0.239% TG variation
+does not establish a decode gain. [New-only benchmark receipt](../config/glm53-prefill-head-native2048-qualification.json).
 The measured7db7422a binary predates this slice. Genuine batched prefill and reduction of completed per-operator
 waits remain larger next opportunities. Reactive lifetime control alone does
 not establish their numerical speedup.
