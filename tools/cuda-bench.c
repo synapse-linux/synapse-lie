@@ -185,7 +185,7 @@ static int options(int argc,char **argv,struct bench_options *out) {
        !o.repetitions || o.repetitions>BENCH_TRIALS || o.warmups>BENCH_TRIALS-o.repetitions ||
        !o.io_workers || o.io_workers>64 || !o.context || o.context>BENCH_CONTEXT || !o.chunk || o.chunk>chunk_limit ||
        !o.outputs || o.outputs>BENCH_OUTPUT || o.outputs>=o.context || !o.users || o.users>BENCH_USERS ||
-       (o.kv_bits!=8 && o.kv_bits!=16) || !o.timeout || o.timeout>7200 || (!o.plan_only && !o.budget) ||
+       (o.kv_bits!=4 && o.kv_bits!=8 && o.kv_bits!=16) || !o.timeout || o.timeout>7200 || (!o.plan_only && !o.budget) ||
        (share_requested && o.original_gdn!=2) || ((o.draft || o.logprobs || o.grammar_enabled) && ((o.original_gdn!=2 && o.original_gdn!=3) || o.host_sampling)) ||
        (o.mtp_copy && (o.original_gdn!=2 || o.host_sampling)) || (serial_requested && o.original_gdn!=3) ||
        (o.original_gdn==3 && (o.users!=1 || o.host_sampling || o.keep_prefill_logits || (o.grammar_enabled && o.logprobs))) ||
@@ -300,7 +300,7 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
         p->draft_metadata=d.metadata_bytes;p->draft_rows=d.raw.rows;
     }
     else if(c->mtp_layers)p->draft_rows=c->vocab;
-    p->session=(lie_cuda_qwen_session_options){o->context,n<o->chunk?n:o->chunk,o->kv_bits,10,0,0,0};
+    p->session=(lie_cuda_qwen_session_options){o->context,n<o->chunk?n:o->chunk,o->kv_bits==16?0:o->kv_bits,10,0,0,0};
     p->cache_reserve=o->original_gdn?o->mtp_depth+1:0;
     lie_cache_extent extent;lie_status r=lie_cache_extent_plan(o->context,p->cache_reserve,0,4,&extent,e);if(r!=LIE_OK)return r;
     p->cache_capacity=extent.physical_positions;p->qsa_blocks=extent.blocks;
@@ -327,7 +327,7 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
 #endif
         p->serial=(lie_cuda_qwen_serial_engine_options){.abi_version=1,.struct_bytes=sizeof(p->serial),.graphs=o->graphs,
             .serial={.abi_version=1,.struct_bytes=sizeof(lie_cuda_qwen_serial_options),.prefetch=1,
-                .resources={1,sizeof(lie_cuda_qwen_serial_resource_options),p->cache_capacity,o->mtp_depth,o->chunk,o->kv_bits==16?0:8,UINT64_MAX,UINT64_MAX,UINT64_MAX}},
+                .resources={1,sizeof(lie_cuda_qwen_serial_resource_options),p->cache_capacity,o->mtp_depth,o->chunk,o->kv_bits==16?0:o->kv_bits,UINT64_MAX,UINT64_MAX,UINT64_MAX}},
             .request={1,sizeof(lie_cuda_qwen_serial_request_options),o->outputs,0,o->confidence}};
         lie_cuda_qwen_serial_cache_markers markers={1,sizeof(markers),o->marker_opener_count,o->marker_assistant_count,o->marker_openers_ids,o->marker_assistant_ids};
         r=lie_cuda_qwen_serial_engine_plan(host,&p->serial,&markers,!o->draft,&p->serial_sizes,e);if(r!=LIE_OK)return r;
@@ -343,7 +343,7 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
     }
     if(o->original_gdn==2) {
         if(o->keep_prefill_logits)return LIE_INVALID;
-        p->collective=(lie_cuda_qwen_collective_options){LIE_CUDA_QWEN_COLLECTIVE_ABI,sizeof(p->collective),o->users<5?5:o->users,o->mtp_depth,o->chunk,p->cache_capacity,o->kv_bits==16?0:8,UINT64_MAX,UINT64_MAX,UINT64_MAX};
+        p->collective=(lie_cuda_qwen_collective_options){LIE_CUDA_QWEN_COLLECTIVE_ABI,sizeof(p->collective),o->users<5?5:o->users,o->mtp_depth,o->chunk,p->cache_capacity,o->kv_bits==16?0:o->kv_bits,UINT64_MAX,UINT64_MAX,UINT64_MAX};
         r=lie_cuda_qwen_collective_plan(host,&p->collective,&p->collective_sizes,e);if(r!=LIE_OK)return r;
         p->collective.device_budget_bytes=p->collective_sizes.device_bytes;p->collective.pinned_budget_bytes=p->collective_sizes.pinned_bytes;p->collective.metadata_budget_bytes=p->collective_sizes.metadata_bytes;
         p->sizes.device_bytes=p->collective_sizes.device_bytes;p->sizes.pinned_bytes=p->collective_sizes.pinned_bytes;p->sizes.host_bytes=p->collective_sizes.metadata_bytes;
@@ -915,7 +915,7 @@ static void usage(void) {
     fputs("Usage: synapse-lie-bench --model DIR --tokens FILE [--plan-only]\n"
           "  --memory-budget-mib N  Declared resource ceiling, required for execution\n"
           "  --output FILE         Exclusive JSONL file, or - for stdout\n"
-          "  --context N --chunk N --output-tokens N --concurrency N --kv-bits 8|16\n"
+          "  --context N --chunk N --output-tokens N --concurrency N --kv-bits 4|8|16\n"
 #ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
           "                        Native serial context is the logical prompt/reply window; cache adds depth+1 slots\n"
           "                        Admission uses the original model estimate; conservative owner bounds are reported separately\n"

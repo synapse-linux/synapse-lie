@@ -45,6 +45,11 @@ static void parsers(const char *path) {
     assert(!real("nan",&d) && !real("inf",&d) && !real("0x1p1",&d) && !real("1,5",&d) && d==77);
     char *argv[]={"bench","--model","model","--tokens","tokens","--plan-only","--context","64","--chunk","7",NULL};
     struct bench_options o;assert(options(10,argv,&o) && o.context==64 && o.plan_only);
+    char *kv[]={"bench","--model","model","--tokens","tokens","--plan-only","--kv-bits","4",NULL};
+    assert(options(8,kv,&o) && o.kv_bits==4);
+    kv[7]="8";assert(options(8,kv,&o) && o.kv_bits==8);
+    kv[7]="16";assert(options(8,kv,&o) && o.kv_bits==16);
+    kv[7]="2";assert(!options(8,kv,&o));kv[7]="0";assert(!options(8,kv,&o));
     char *share[]={"bench","--model","model","--tokens","tokens","--plan-only","--decode-share","0.5",NULL};
     assert(!options(8,share,&o));share[7]="0";assert(!options(8,share,&o));
     share[7]="nan";assert(!options(8,share,&o));share[7]="-1";assert(!options(8,share,&o));
@@ -81,6 +86,13 @@ int main(void) {
     int32_t ids[15];for(unsigned i=0;i<15;++i)ids[i]=(int32_t)(i%7+1);
     struct bench_options o={.context=64,.chunk=7,.outputs=5,.users=2,.kv_bits=8,.timeout=60,.plan_only=1,.io_workers=4,.sampling={1234,1,.95,20}};
     struct bench_plan p;assert(plan(&o,host,15,&p,&error)==LIE_OK && p.resident && p.accounted>p.resident && p.io.slots==2);
+    {
+        struct bench_plan packed,plain;
+        o.kv_bits=4;assert(plan(&o,host,15,&packed,&error)==LIE_OK && packed.session.kv_bits==4);
+        o.kv_bits=16;assert(plan(&o,host,15,&plain,&error)==LIE_OK && plain.session.kv_bits==0);
+        assert(packed.sizes.device_bytes<p.sizes.device_bytes && p.sizes.device_bytes<plain.sizes.device_bytes);
+        o.kv_bits=8;
+    }
     snprintf(path,sizeof(path),"%s/output",fixture.directory);
     FILE *out=fopen(path,"w+");assert(out && execute(&o,host,ids,15,out)==0);
     char *text=read_output(out);assert(strstr(text,"\"metadata_only\":true") && !strstr(text,"\"event\":\"run\""));free(text);assert(!fclose(out));

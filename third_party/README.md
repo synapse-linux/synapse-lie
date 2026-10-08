@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+The native four-bit KV numerical source derives from independently retained
+TensorFold v0.6.1 `kvquant.py`, `glue.py` and `attention.py` at
+`17c73e189f5e6a5304cda7ea37f086f9c49b4788`. `kernels/cuda/kv_math.cuh`,
+`attn_prep.cu` and `attention.cu` retain MIT AND Apache-2.0 and the upstream
+LICENSE/NOTICE in `tensorfold-v061-path`. Existing older MIT derivations retain
+their attribution. C17 format admission, State accounting and CLI wiring remain
+first-party MIT. No original source or checkpoint is modified and no dependency
+is installed. [Derivation and native transport scope](../docs/ALGORITHM-PARITY.md#four-bit-kv-source-conversion).
+
 Current selected QMM/expert source review uses independently retained official
 TensorFold v0.6.1 text and leaves numerical bodies and their original licenses/
 notices unchanged. Direct body diffs record native guards and actual dispatch;

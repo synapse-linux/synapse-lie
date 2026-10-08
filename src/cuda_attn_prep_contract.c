@@ -8,10 +8,10 @@ static lie_status bad(lie_error *e,const char *m) { if (e) snprintf(e->message,s
 lie_status lie_cuda_attn_prep_layout(const lie_cuda_attn_prep_args *a,lie_cuda_attn_prep_sizes *s,lie_error *e) {
     if (!a || !s || a->abi_version!=LIE_CUDA_ATTN_PREP_ABI || a->struct_bytes!=sizeof(*a) ||
         !a->rows || a->rows>65535 || !a->capacity || a->capacity>LIE_CUDA_CACHE_PHYSICAL_MAX || a->context<a->rows || a->context>a->capacity ||
-        (a->bits!=0 && a->bits!=8) || a->rope_mode>2 || a->section_h>11 || a->section_w>11 ||
+        (a->bits!=0 && a->bits!=4 && a->bits!=8) || a->rope_mode>2 || a->section_h>11 || a->section_w>11 ||
         !isfinite(a->epsilon) || a->epsilon<1e-20f || a->epsilon>1.0f)
         return bad(e,"Invalid attention preparation ABI, geometry or normalization");
-    uint64_t kv=(uint64_t)a->capacity*2*256*(a->bits?1:2),scale=a->bits?(uint64_t)a->capacity*2*8*2:0;
+    uint64_t kv=(uint64_t)a->capacity*2*256*(a->bits?a->bits:16)/8,scale=a->bits?(uint64_t)a->capacity*2*8*2:0;
     *s=(lie_cuda_attn_prep_sizes){.position=4,.projected=(uint64_t)a->rows*13952*2,.q_scale=256*4,.k_scale=256*4,.i_scale=128*4,.inv_freq=32*4,
         .rope=a->rope_mode==2?(uint64_t)a->capacity*3*4:0,.delta=a->rope_mode==1?4:0,
         .q=(uint64_t)a->rows*24*256*2,.k=kv,.v=kv,.k_scales=scale,.v_scales=scale,

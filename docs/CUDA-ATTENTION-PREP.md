@@ -1,10 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # CUDA query and cache preparation
 
-The [current source conversion](CUDA-PLE-ATTN-SOURCE.md) specializes BITS0/8 and
+The [current KV4 source conversion](ALGORITHM-PARITY.md#four-bit-kv-source-conversion)
+adds original four-bit quantization and packed cache stores to BITS0/8 and
 rotary MODE across standalone/guarded/multi/storage dispatch, retaining the
-existing stream/loan contract. It is uncompiled/unrun; historical results
-below retain their original scope. Builds and tests remain postponed.
+existing stream/loan contract. The integrated benchmark now compiles and links
+on `.158`; KV4 numerical and contract tests remain deferred. This build
+supersedes earlier compilation deferrals below; historical execution results
+retain their original scope.
 
 The later [complete producer source](CUDA-ROTARY-PRODUCERS-SOURCE.md) restores
 original projected-partner reads and independent normalization/BF16 rounding
@@ -14,7 +17,7 @@ performance acceptance remains open; these changes are uncompiled/unrun.
 
 The optional `lie_cuda_attn_prep` numerical library prepares projected Q/K/V
 and indexer rows through a checked C17 interface. It implements RMSNorm,
-rotate-half RoPE and optional H32/int8 cache encoding without importing the
+rotate-half RoPE and optional H32/int4/int8 cache encoding without importing the
 TensorFold runtime. Query projection, attention reduction, output gating and
 projection, model/state ownership and serving remain separate components.
 
@@ -30,8 +33,9 @@ the later attention gate must validate its own inputs/results.
 Rows are 1..65535; `rows <= context <= capacity <= 1048576`. Capacity determines
 cache extent; context bounds the current dynamic device-position window. This
 operator extent does not extend the checkpoint's 262144-position configuration
-or prove long-context model quality. Bits may be 0 (BF16 cache) or 8 (int8 cache);
-int4 is explicitly refused. Norm epsilon must be finite in [1e-20,1].
+or prove long-context model quality. Bits may be 0 (BF16 cache), 4 (packed int4)
+or 8 (int8 cache). The new int4 path is source-integrated, not yet numerically
+qualified. Norm epsilon must be finite in [1e-20,1].
 All used spans must be aligned to four bytes and pairwise disjoint. Unused scale
 or rotary spans must be empty, rather than aliases to unrelated buffers.
 
@@ -44,8 +48,8 @@ or rotary spans must be empty, rather than aliases to unrelated buffers.
 | rope | Optional I32 `[capacity,3]`, absolute cache-token t/h/w history |
 | delta | Optional I32 `[1]`, signed text-after-image rotary offset |
 | q, iq | BF16 `[rows,24,256]`, `[rows,4,128]` |
-| k, v | BF16 or I8 `[capacity,2,256]`, according to bits |
-| k_scales, v_scales | FP16 `[capacity,2,8]` each, int8 mode only |
+| k, v | BF16 or I8 `[capacity,2,256]`, or packed U8 `[capacity,2,128]` for int4 |
+| k_scales, v_scales | FP16 `[capacity,2,8]` each, int4/int8 modes |
 | index_keys | BF16 `[capacity,128]`, unnormalized keys for QSA pooling |
 | status | Device U32 aggregate fault word |
 

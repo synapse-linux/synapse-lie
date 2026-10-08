@@ -15,9 +15,9 @@ static lie_status spans(const lie_cuda_span *p,const uint64_t *n,unsigned count,
 static lie_status layout(const lie_cuda_attention_args *a,uint32_t cache_capacity,int compact,lie_cuda_attention_sizes *s,lie_error *e) {
     if (!a || !s || a->abi_version!=LIE_CUDA_ATTENTION_ABI || a->struct_bytes!=sizeof(*a) || !a->rows || a->rows>65535 ||
         !a->capacity || a->capacity>LIE_CUDA_CACHE_PHYSICAL_MAX || a->context<a->rows || a->context>a->capacity ||
-        !cache_capacity || cache_capacity>a->capacity || a->context>cache_capacity || (a->bits!=0 && a->bits!=8))
+        !cache_capacity || cache_capacity>a->capacity || a->context>cache_capacity || (a->bits!=0 && a->bits!=4 && a->bits!=8))
         return bad(e,"Invalid attention ABI, geometry or cache dtype");
-    uint64_t r=a->rows,kv=(uint64_t)cache_capacity*512*(a->bits?1:2),sc=a->bits?(uint64_t)cache_capacity*32:0;
+    uint64_t r=a->rows,kv=(uint64_t)cache_capacity*512*(a->bits?a->bits:16)/8,sc=a->bits?(uint64_t)cache_capacity*32:0;
     uint64_t nch=compact?((a->capacity<2051?a->capacity:2051)+511)/512:5;
     *s=(lie_cuda_attention_sizes){.position=4,.q=r*6144*2,.k=kv,.v=kv,.k_scales=sc,.v_scales=sc,.ids=r*2052*4,.counts=r*4,.sparse=r*4,
         .prep_status=4,.selection_status=r*4,.partial_o=r*nch*6144*4,.partial_m=r*nch*24*4,.partial_l=r*nch*24*4,

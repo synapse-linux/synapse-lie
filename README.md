@@ -4,10 +4,12 @@
 The native AR path is integrated, but whole-engine source parity remains open.
 The current [implementation-first criterion](docs/ALGORITHM-PARITY.md#implementation-correspondence-comes-first)
 requires matching the original operations, precision, state and dispatch before
-performance tuning. A concrete missing branch is the original four-bit KV cache:
-native numerical execution currently supports BF16/int8 only. The retained
-int8 benchmark results below do not qualify that unconverted branch or prove
-complete algorithmic correspondence. Numerical and performance acceptance stay open.
+performance tuning. The previously missing four-bit KV branch now has native
+quantization, preparation, attention, State accounting and client source wiring
+through `--kv-bits 4`. The integrated benchmark compiles and links on `.158`;
+KV4 tests remain deferred. The retained int8 benchmark results below do not
+qualify KV4 or prove complete algorithmic correspondence. Numerical and
+performance acceptance stay open.
 
 The complete current native `synapse-lie-bench` now compiles and links on the
 dedicated Spark (GCC 13.3 / CUDA 13.3, SM121, Release, two build jobs).

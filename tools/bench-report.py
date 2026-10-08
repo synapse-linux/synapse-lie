@@ -343,7 +343,7 @@ def validate_cuda_serial_run(plan, inp, timing, request_rows, resident=False):
     cuda_int(plan['chunk'], 1, capacity)
     if count + limit + depth + 1 > capacity or cuda_int(plan['context_window'], 1, capacity) != capacity-depth-1:
         raise ValueError('original serial speculative room mismatch')
-    if type(plan['kv_bits']) is not int or plan['kv_bits'] not in (8, 16):
+    if type(plan['kv_bits']) is not int or plan['kv_bits'] not in (4, 8, 16):
         raise ValueError('invalid original serial KV dtype')
     if type(plan['graphs']) is not bool or plan['prefix_cache'] not in ('fresh', 'reuse'):
         raise ValueError('invalid original serial graph/prefix policy')
@@ -502,7 +502,7 @@ def validate_cuda_run(plan, inp, timing, request_rows, resident=False):
     capacity = cuda_int(plan['context'], 1, 1048576)
     collective = plan.get('gdn_flow') == 'collective'
     cuda_int(plan['chunk'], 1, capacity if collective else count)
-    if count + limit > capacity or type(plan['kv_bits']) is not int or plan['kv_bits'] not in (8, 16):
+    if count + limit > capacity or type(plan['kv_bits']) is not int or plan['kv_bits'] not in (4, 8, 16):
         raise ValueError('invalid CUDA context/KV configuration')
     for k in ('weights_bytes', 'loading_peak_device_bytes', 'loading_staging_bytes',
               'session_device_bytes', 'session_pinned_bytes', 'session_host_bytes',

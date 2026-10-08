@@ -44,7 +44,7 @@ __device__ __forceinline__ void normalize4(float (&n)[4],float (&x)[4],
 }
 template<unsigned BITS,unsigned MODE>
 __device__ __forceinline__ void prep_row(lie_cuda_attn_prep_args a,unsigned pos) {
-    static_assert((BITS==0 || BITS==8) && MODE<=2);
+    static_assert((BITS==0 || BITS==4 || BITS==8) && MODE<=2);
     unsigned t=threadIdx.x,h=blockIdx.y,r=blockIdx.x,*status=(unsigned*)a.status.data;
     const __nv_bfloat16 *p=(const __nv_bfloat16*)a.projected.data+(size_t)r*13952;
     if (h==30) {
@@ -91,14 +91,19 @@ __device__ __forceinline__ void prep_row(lie_cuda_attn_prep_args a,unsigned pos)
         }
         rotated[i]=bf(value);bad|=!isfinite(rotated[i]);
     }
-    float values[4]={};signed char kc[4],vc[4];__half ks=__float2half_rn(0),vs=ks;bool scale_bad=false;
+    float values[4]={};signed char kc[4],vc[4];unsigned char k4[2],v4[2];
+    __half ks=__float2half_rn(0),vs=ks;bool scale_bad=false;
     if (h<24 && BITS) {
         lie_kv::h32(rotated);
 #pragma unroll
         for (unsigned i=0;i<4;++i) { rotated[i]=bf(rotated[i]);bad|=!isfinite(rotated[i]); }
     } else if (h>=24 && h<26) {
         projected4(values,p+12800+(h-24)*256+column,true,bad);
-        if constexpr(BITS) { ks=lie_kv::quant8(rotated,kc,bad);vs=lie_kv::quant8(values,vc,bad);scale_bad=!isfinite(__half2float(ks)) || !isfinite(__half2float(vs)); }
+        if constexpr(BITS) {
+            if constexpr(BITS==4) { ks=lie_kv::quant4(rotated,k4,bad);vs=lie_kv::quant4(values,v4,bad); }
+            else { ks=lie_kv::quant8(rotated,kc,bad);vs=lie_kv::quant8(values,vc,bad); }
+            scale_bad=!isfinite(__half2float(ks)) || !isfinite(__half2float(vs));
+        }
     }
     unsigned fault=(bad?LIE_ATTN_PREP_NUMERIC:0)|(rotary_bad?LIE_ATTN_PREP_ROTARY:0)|(scale_bad?LIE_ATTN_PREP_SCALE:0);
     __shared__ unsigned errors[2];unsigned mask=__ballot_sync(0xffffffffu,fault!=0);
@@ -111,7 +116,10 @@ __device__ __forceinline__ void prep_row(lie_cuda_attn_prep_args a,unsigned pos)
         if (h<24) ((__nv_bfloat16*)a.q.data)[((size_t)r*24+h)*256+d]=__float2bfloat16_rn(rotated[i]);
         else if (h<26) {
             size_t at=((size_t)pos*2+h-24)*256+d;
-            if constexpr(BITS) { ((signed char*)a.k.data)[at]=kc[i];((signed char*)a.v.data)[at]=vc[i]; }
+            if constexpr(BITS==4) {
+                if(!(i&1u)) { ((unsigned char*)a.k.data)[at/2]=k4[i/2];((unsigned char*)a.v.data)[at/2]=v4[i/2]; }
+            }
+            else if constexpr(BITS==8) { ((signed char*)a.k.data)[at]=kc[i];((signed char*)a.v.data)[at]=vc[i]; }
             else { ((__nv_bfloat16*)a.k.data)[at]=__float2bfloat16_rn(rotated[i]);((__nv_bfloat16*)a.v.data)[at]=__float2bfloat16_rn(values[i]); }
         } else if (d<128) ((__nv_bfloat16*)a.iq.data)[((size_t)r*4+h-26)*128+d]=__float2bfloat16_rn(rotated[i]);
     }
@@ -160,6 +168,7 @@ template<unsigned BITS> cudaError_t launch_mode(const lie_cuda_attn_prep_args &a
 }
 cudaError_t dispatch_prep(const lie_cuda_attn_prep_args &a,const unsigned *guard,
     lie_attn_multi_device m={},const unsigned *capacities=nullptr,unsigned kind=0) {
+    if(a.bits==4)return launch_mode<4>(a,guard,m,capacities,kind);
     return a.bits?launch_mode<8>(a,guard,m,capacities,kind):launch_mode<0>(a,guard,m,capacities,kind);
 }
 }

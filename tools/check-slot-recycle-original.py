@@ -53,7 +53,7 @@ def expected(bits, head):
         ngram=lambda i: SimpleNamespace(initial_history=lambda: [99,99]))
     weights = SimpleNamespace(cfg=cfg,device='synthetic-host-bytes',mtp=SimpleNamespace() if head else None,
         layers=[SimpleNamespace(linear=True,index=0),SimpleNamespace(linear=False,index=1),SimpleNamespace(linear=True,index=2)])
-    state = ns['State'](weights,256,33,'int8' if bits else 'bf16',limit=8199)
+    state = ns['State'](weights,256,33,{0:'bf16',4:'int4',8:'int8'}[bits],limit=8199)
     owner = object.__new__(ns['MultiDecoder'])
     owner.w,owner.memory_gate = weights,gate.MemoryGate(1 << 62,0)
     versions = [state.version]
@@ -94,7 +94,7 @@ def main():
                      byte_fixture_sha256=hashlib.sha256((ROOT/'tools/check-cache-storage-original.py').read_bytes()).hexdigest())
         records = [json.loads(line) for line in a.ctest_log.read_text().splitlines()
                    if line.startswith('{"scope":"retired-slot-lifecycle-HOST-BYTES"')]
-        assert len(records) == 4 and {(r['kv_bits'],r['head']) for r in records} == {(b,h) for b in (0,8) for h in (0,1)}
+        assert len(records) == 6 and {(r['kv_bits'],r['head']) for r in records} == {(b,h) for b in (0,4,8) for h in (0,1)}
         for actual in records:
             wanted = expected(actual['kv_bits'],actual['head'])
             proof['cases'].append(dict(actual=actual,original=wanted,equal=actual==wanted))

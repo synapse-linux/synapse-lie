@@ -19,7 +19,12 @@ int main(void) {
     lie_cuda_attention_args b=a;b.context=32;assert(lie_cuda_attention_layout(&b,&s,&e)==LIE_INVALID);
     b=a;b.context=b.capacity+1;assert(lie_cuda_attention_layout(&b,&s,&e)==LIE_INVALID);
     b=a;b.rows=65536;assert(lie_cuda_attention_layout(&b,&s,&e)==LIE_INVALID);
-    b=a;b.bits=4;assert(lie_cuda_attention_layout(&b,&s,&e)==LIE_INVALID);
+    b=a;b.bits=4;assert(lie_cuda_attention_layout(&b,&s,&e)==LIE_OK && s.k==268435456 && s.v==s.k && s.k_scales==33554432);
+    b.k.bytes=s.k;b.v.bytes=s.v;assert(lie_cuda_attention_validate(&b,&s,&e)==LIE_OK);
+    --b.v.bytes;assert(lie_cuda_attention_validate(&b,&s,&e)==LIE_INVALID);
+    b=a;b.bits=4;b.context=513;
+    assert(lie_cuda_attention_storage_layout(&b,513,&s,&e)==LIE_OK && s.k==131328 && s.k_scales==16416);
+    b=a;b.bits=2;assert(lie_cuda_attention_layout(&b,&s,&e)==LIE_INVALID);
     b=a;b.stream=NULL;assert(lie_cuda_attention_validate(&b,&s,&e)==LIE_INVALID);
     b=a;b.bits=0;assert(lie_cuda_attention_layout(&b,&s,&e)==LIE_OK && s.k==1073741824 && !s.k_scales);
     assert(lie_cuda_attention_validate(&b,&s,&e)==LIE_INVALID);

@@ -127,7 +127,7 @@ static void plans(void) {
     lie_qwen_mlx_config c=config();lie_cuda_qwen_state_options o=options;lie_cuda_qwen_state_sizes p;
     ok(lie_cuda_qwen_state_plan(&c,&o,&p,&error));assert(p.linear_layers==2 && p.attention_layers==1 && p.ple_layers==2 && p.pinned_bytes==140);
     assert(p.device_bytes==p.control_bytes+p.recurrent_bytes+p.cache_bytes+p.ple_bytes && p.recurrent_bytes==2*(2*24*128*128*4+2*3*40*128*2));
-    for(unsigned bits=0;bits<=8;bits+=8)for(unsigned power=13;power<=20;++power) {
+    for(unsigned bits=0;bits<=8;bits+=4)for(unsigned power=13;power<=20;++power) {
         c.hidden=2560;c.hc_streams=4;c.key_heads=16;c.value_heads=48;c.layers=48;c.ple_count=1;c.ple_layers[0]=1;
         for(unsigned i=0;i<48;++i)c.layer_types[i]=i%4==3?LIE_QWEN_ATTENTION:LIE_QWEN_LINEAR;
         o.capacity=1u<<power;o.kv_bits=bits;o.rope_axes=1;
@@ -142,7 +142,7 @@ static void plans(void) {
 extern unsigned state_cycle_numerical,state_cycle_windows,state_cycle_fail;
 static void reserved_lifecycle(void) {
     const unsigned reserves[]={0,7,16};lie_qwen_mlx_config c=config();
-    for(unsigned ri=0;ri<3;++ri)for(unsigned bits=0;bits<=8;bits+=8) {
+    for(unsigned ri=0;ri<3;++ri)for(unsigned bits=0;bits<=8;bits+=4) {
         reset();lie_cuda_qwen_state_options o={17,17,bits,0,UINT64_MAX,UINT64_MAX};
         lie_cuda_qwen_state_sizes z;ok(lie_cuda_qwen_state_plan_reserved(&c,&o,reserves[ri],&z,&error));
         o.device_budget_bytes=z.device_bytes;o.pinned_budget_bytes=z.pinned_bytes;
@@ -152,7 +152,7 @@ static void reserved_lifecycle(void) {
         uint32_t capacity=0;ok(lie_cuda_qwen_state_cache_capacity(s,&capacity,&error));assert(capacity==17+reserves[ri]);
         const lie_qwen_mlx_config *cc;const lie_cuda_qwen_state_options *oo;
         ok(lie_cuda_qwen_state_configuration(s,&cc,&oo,&error));assert(oo->capacity==17 && cc->layers==3);
-        lie_cuda_qwen_state_view v=view(s);assert(v.layers[1].k.bytes==(uint64_t)capacity*512*(bits?1:2));
+        lie_cuda_qwen_state_view v=view(s);assert(v.layers[1].k.bytes==(uint64_t)capacity*(bits==4?256:bits==8?512:1024));
         assert(v.layers[1].pooled.bytes==(uint64_t)((capacity+3)/4)*256 && v.layers[1].index_keys.bytes==(uint64_t)capacity*256);
         int32_t ids[17];for(unsigned i=0;i<17;++i)ids[i]=(int32_t)i;
         lie_cuda_qwen_state_ticket t;ok(lie_cuda_qwen_state_begin(s,ids,17,&t,&error));
@@ -309,10 +309,10 @@ static void dynamic_bytes(lie_cuda_qwen_state *s,unsigned keep,unsigned value) {
 }
 static void dynamic_lifecycle(void) {
     dynamic_fixture=1;
-    for(unsigned bits=0;bits<=8;bits+=8) {
+    for(unsigned bits=0;bits<=8;bits+=4) {
         lie_cuda_qwen_state *s=dynamic_create(bits);lie_cuda_qwen_cache_status cache;
         ok(lie_cuda_qwen_state_cache_snapshot(s,&cache,&error));assert(cache.capacity==256 && cache.limit==8199 && !cache.version);
-        uint64_t accounted=(uint64_t)256*(bits?1408u:2368u);
+        uint64_t accounted=(uint64_t)256*(bits==4?896u:bits==8?1408u:2368u);
         assert(cache.accounted_bytes==accounted*(1u+dynamic_head) && cache.payload_bytes==(accounted+(bits?0:4))*(1u+dynamic_head) && cache.reserved_bytes>=cache.allocated_bytes && cache.allocated_bytes>=cache.payload_bytes);
         dynamic_bytes(s,0,0);
         int32_t ids[17];for(unsigned i=0;i<17;++i)ids[i]=(int32_t)i;
@@ -353,7 +353,7 @@ static void dynamic_lifecycle(void) {
 }
 static void recycled_slots(void) {
     dynamic_fixture=1;
-    for(unsigned bits=0;bits<=8;bits+=8) {
+    for(unsigned bits=0;bits<=8;bits+=4) {
         lie_cuda_qwen_state *s=dynamic_create(bits);lie_cuda_qwen_cache_status z;unsigned allocs,drains;
         ok(lie_cuda_qwen_state_cache_ensure(s,257,&error));
         ok(lie_cuda_qwen_state_cache_snapshot(s,&z,&error));assert(z.capacity==8192 && z.version==1);
@@ -512,7 +512,7 @@ static void shared_memory_lifecycle(void) {
 }
 static void shared_state_lifecycle(void) {
     unsigned fault_cases=0;
-    for(unsigned head=0;head<2;++head)for(unsigned bits=0;bits<=8;bits+=8) {
+    for(unsigned head=0;head<2;++head)for(unsigned bits=0;bits<=8;bits+=4) {
         reset();dynamic_fixture=1;dynamic_head=head;lie_cuda_memory *m=shared_create();lie_cuda_qwen_state *slots[5]={0};
         lie_qwen_mlx_config cfg=config();lie_cuda_qwen_state_options o={8192,33,bits,0,UINT64_MAX,4096};
         for(unsigned i=0;i<5;++i) {
@@ -522,7 +522,7 @@ static void shared_state_lifecycle(void) {
         }
         assert(lie_cuda_memory_close(&m,&error)==LIE_INVALID && m);
         uint64_t total=0,layer=0;ok(lie_cuda_qwen_state_cache_bytes(slots[0],8199,&total,&layer,&error));
-        assert(layer==(uint64_t)8199*(bits?1344:2304)+2050u*256u && total==layer*(1u+head));
+        assert(layer==(uint64_t)8199*(bits==4?832:bits==8?1344:2304)+2050u*256u && total==layer*(1u+head));
         total=17;layer=19;assert(lie_cuda_qwen_state_cache_bytes(slots[0],8200,&total,&layer,&error)==LIE_INVALID && total==17 && layer==19);
         assert(lie_cuda_qwen_state_cache_bytes(slots[0],1,&total,&total,&error)==LIE_INVALID && total==17);
         unsigned drains=calls[DRAIN],ev=calls[EVENT],stream_calls=calls[STREAM];

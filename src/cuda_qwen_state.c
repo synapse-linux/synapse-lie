@@ -154,7 +154,7 @@ lie_status lie_cuda_qwen_state_cache_snapshot(lie_cuda_qwen_state *s,lie_cuda_qw
         else r=lie_cache_pool_snapshot(s->cache_pool,&p,e);
         if(r!=LIE_OK)return r;
         z.capacity=a.positions;z.version=a.version;z.payload_bytes=a.live_bytes;
-        uint64_t layers=s->layout.sizes.attention_layers+(s->config.mtp_layers!=0),row=s->options.kv_bits?1344u:2304u;
+        uint64_t layers=s->layout.sizes.attention_layers+(s->config.mtp_layers!=0),row=s->options.kv_bits?128u*s->options.kv_bits+320u:2304u;
         z.accounted_bytes=layers*((uint64_t)a.positions*row+((uint64_t)a.positions+3u)/4u*256u);
         z.allocated_bytes=p.allocated_bytes;z.reserved_bytes=p.reserved_bytes;
     }
@@ -181,7 +181,7 @@ lie_status lie_cuda_qwen_state_cache_bytes(lie_cuda_qwen_state *s,uint32_t capac
     lie_status r=owner(s,0,e);if(r!=LIE_OK)return r;
     if(!s->dynamic_cache || !total || !layer || total==layer || capacity>s->layout.cache_capacity)
         return fail(e,LIE_INVALID,"Invalid original CUDA cache byte geometry");
-    uint64_t row=s->options.kv_bits?1344u:2304u;
+    uint64_t row=s->options.kv_bits?128u*s->options.kv_bits+320u:2304u;
     uint64_t one=(uint64_t)capacity*row+((uint64_t)capacity+3u)/4u*256u;
     *total=one*(s->layout.sizes.attention_layers+(s->config.mtp_layers!=0));*layer=one;return LIE_OK;
 }

@@ -13,7 +13,7 @@ static lie_status layout(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_
     if(!c || !o || !out || !c->layers || c->layers>LIE_QWEN_MLX_LAYERS || !c->hidden || c->hidden>65536 || c->hidden%512 ||
        !(c->hc_streams==1 || c->hc_streams==2 || c->hc_streams==4 || c->hc_streams==8) || !c->vocab || c->vocab>INT32_MAX ||
        !o->capacity || o->capacity>LIE_CUDA_CONTEXT_LOGICAL_MAX || reserve>LIE_CUDA_CACHE_RESERVE_MAX || !o->max_rows || o->max_rows>65535 || o->max_rows>o->capacity ||
-       !(o->kv_bits==0 || o->kv_bits==8) || o->rope_axes>1 || (dynamic && o->rope_axes) || c->ple_count>LIE_QWEN_MLX_PLE_LAYERS)return invalid(e);
+       !(o->kv_bits==0 || o->kv_bits==4 || o->kv_bits==8) || o->rope_axes>1 || (dynamic && o->rope_axes) || c->ple_count>LIE_QWEN_MLX_PLE_LAYERS)return invalid(e);
     lie_cache_extent extent;lie_status r=lie_cache_extent_plan(o->capacity,reserve,0,4,&extent,e);if(r!=LIE_OK)return r;
     uint32_t capacity=extent.physical_positions;lie_qwen_state_layout p={.cache_capacity=capacity};
     p.position=region(&p,4);p.ids=region(&p,(uint64_t)o->max_rows*4);
@@ -31,7 +31,7 @@ static lie_status layout(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_
             if(c->heads!=24 || c->kv_heads!=2 || c->head_dim!=256 || c->index_heads!=4 || c->index_kv_heads!=1 ||
                c->index_dim!=128 || c->index_ratio!=4 || c->index_budget!=2048 || c->rotary_dim!=64)return invalid(e);
             if(!dynamic) {
-                l->k=region(&p,(uint64_t)capacity*512*(o->kv_bits?1:2));l->v=region(&p,l->k.bytes);
+                l->k=region(&p,(uint64_t)capacity*512*(o->kv_bits?o->kv_bits:16)/8);l->v=region(&p,l->k.bytes);
                 l->k_scales=region(&p,o->kv_bits?(uint64_t)capacity*32:0);l->v_scales=region(&p,l->k_scales.bytes);
                 l->index_keys=region(&p,(uint64_t)capacity*256);l->pooled=region(&p,((uint64_t)capacity+3)/4*256);
             }
@@ -68,7 +68,7 @@ lie_status lie_qwen_cache_geometry(const lie_qwen_mlx_config *c,const lie_cuda_q
     n+=(c->mtp_layers!=0);
     /* Actual frozen Python3.12 retirement K,V,KS,VS; scalar BF16 scales are
      * zero-initialized on every resize and are not copied. */
-    planes[0]=(lie_cache_plane){o->kv_bits?512:1024,1,0,0};planes[1]=(lie_cache_plane){planes[0].element_bytes,1,0,1};
+    planes[0]=(lie_cache_plane){o->kv_bits?64*o->kv_bits:1024,1,0,0};planes[1]=(lie_cache_plane){planes[0].element_bytes,1,0,1};
     planes[2]=(lie_cache_plane){o->kv_bits?32:2,o->kv_bits?1:0,0,2};planes[3]=(lie_cache_plane){planes[2].element_bytes,planes[2].block_rows,0,3};
     planes[4]=(lie_cache_plane){256,1,1,0};planes[5]=(lie_cache_plane){256,4,2,0};
     *storage=(lie_cache_storage_options){1,sizeof(*storage),n,6,limit,256,8192,UINT64_MAX};

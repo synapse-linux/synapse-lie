@@ -23,6 +23,7 @@ typedef struct {
  * q BF16[rows,24,256], iq BF16[rows,4,128], index_keys BF16[capacity,128].
  * bits=0: k/v BF16[capacity,2,256], no scale spans.
  * bits=8: k/v I8[capacity,2,256], scales F16[capacity,2,8]. Queries ride H32.
+ * bits=4: k/v U8[capacity,2,128], low nibble first; same F16 scales and H32.
  * Norm scales F32[256/256/128], inv_freq F32[32]. Optional rotary history is
  * I32[capacity,3] at absolute cache positions; offset is I32[1]. As in QSA,
  * positions must fit 0..16777215, unused spans empty, all used spans aligned4

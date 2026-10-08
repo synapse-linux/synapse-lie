@@ -26,7 +26,10 @@ int main(void) {
     b=a;b.context=32;assert(lie_cuda_attn_prep_layout(&b,&s,&e)==LIE_INVALID);
     b=a;b.context=b.capacity+1;assert(lie_cuda_attn_prep_layout(&b,&s,&e)==LIE_INVALID);
     b=a;b.epsilon=NAN;assert(lie_cuda_attn_prep_layout(&b,&s,&e)==LIE_INVALID);
-    b=a;b.bits=4;assert(lie_cuda_attn_prep_layout(&b,&s,&e)==LIE_INVALID);
+    b=a;b.bits=4;assert(lie_cuda_attn_prep_layout(&b,&s,&e)==LIE_OK && s.k==268435456 && s.v==s.k && s.k_scales==33554432);
+    b.k.bytes=s.k;b.v.bytes=s.v;assert(lie_cuda_attn_prep_validate(&b,&s,&e)==LIE_OK);
+    --b.k.bytes;assert(lie_cuda_attn_prep_validate(&b,&s,&e)==LIE_INVALID);
+    b=a;b.bits=2;assert(lie_cuda_attn_prep_layout(&b,&s,&e)==LIE_INVALID);
     b=a;b.rope_mode=0;assert(lie_cuda_attn_prep_validate(&b,&s,&e)==LIE_INVALID);
     b.rope=(lie_cuda_span){0};assert(lie_cuda_attn_prep_validate(&b,&s,&e)==LIE_OK);
     b.bits=0;assert(lie_cuda_attn_prep_layout(&b,&s,&e)==LIE_OK && s.k==1073741824 && !s.k_scales);

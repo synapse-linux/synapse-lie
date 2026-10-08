@@ -1,6 +1,39 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original KV4 numerical path and client source wiring — 2026-10-08
+
+The four-bit execution branch identified in `c34f8abf` now has native source
+bodies and actual caller selection. Shared CUDA `quant_scale/quant4` preserves
+the original H32 stages, absmax/epsilon, IEEE reciprocal, ordered quantizer,
+FP16 scale and low-nibble-first packing. Preparation dispatches BITS4 for scalar,
+guarded, multistream and actual-capacity paths. Attention reads the packed cache,
+unpacks unsigned codes and explicitly computes `(q-7.5)*scale*.125` before BF16
+rounding and the existing ordered QK/softmax/PV/merge operations. Guards remain.
+
+C17 State, primitive and cohort contracts now account for the actual packed
+planes. K/V each use 256 bytes per position instead of the int8 branch's 512;
+F16 scale, index and pooled layouts retain their original shapes. Dynamic
+accounting uses 832 bytes per position plus the pooled plane. The existing
+reactive owner, queue, retention, commit and teardown paths are preserved.
+The benchmark's `--kv-bits 4` propagates to session, serial and collective
+options. The session's existing CLI16-to-core0 BF16 mapping is also corrected.
+
+Existing contract, State byte-lifecycle and CLI fixtures are extended for KV4;
+the retired-slot original-byte oracle now covers BF16/int4/int8. These are
+prepared controls, not executed results. One integrated engine/benchmark build
+on the dedicated `.158` completes with exit 0 (`r18`, GCC 13.3 / CUDA 13.3,
+SM121, Release, two build jobs, GPU hidden). Independent collection matches
+all 89 changed source files against the local capsule delta and the new binary
+SHA256 `5d26edeffbe0a2e29cdb275ea577a9f0cf98b4bd732d95c5942dc51bba6f76a2`.
+The owned container and recorded processes are absent; the original lease is
+free and no GPU client remains. No test, GPU/model run or new performance
+measurement occurs. Focused CTest/ASan/UBSan and original-model numerical
+validation remain deferred acceptance work.
+[Source/build receipt](benchmarks/2026-10-08/kv4-source/checkpoint.json).
+[Implementation mapping and remaining gates](ALGORITHM-PARITY.md#four-bit-kv-source-conversion)
+keep the native transport mapping explicit and the complete goal open.
+
 ## Implementation-first parity and missing KV4 branch — 2026-10-08
 
 The owner corrects the acceptance order: compare the implementations to establish

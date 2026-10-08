@@ -22,8 +22,9 @@ typedef struct {
 } lie_cuda_attention_sizes;
 /* Q24/KV2/D256, scale=1/16, QSA budget2048/ratio4/ID width2052.
  * q/out BF16[rows,24,256]; cache bits0 BF16 or bits8 I8[capacity,2,256],
- * with F16[capacity,2,8] scales for bits8. Input Q already carries H32 for
- * int8 cache; the merged result is rotated back. Scratch always has five
+ * or bits4 U8[capacity,2,128], low nibble first. Quantized caches use
+ * F16[capacity,2,8] scales. Input Q already carries H32 for either quantized
+ * cache; the merged result is rotated back. Scratch always has five
  * chunks: F32[rows,5,24,256] and two F32[rows,5,24]. IDs are increasing
  * complete aligned four-token blocks followed by the unfinished dense tail.
  * Dense rows ignore IDs. Statuses U32: prep/status scalar, others [rows].

@@ -10,7 +10,7 @@ extern "C" {
 #endif
 typedef struct lie_cuda_qwen_state lie_cuda_qwen_state;
 typedef struct {
-    uint32_t capacity,max_rows,kv_bits,rope_axes;
+    uint32_t capacity,max_rows,kv_bits,rope_axes; /* kv_bits: 0=BF16, 4=packed U4, 8=I8. */
     uint64_t device_budget_bytes,pinned_budget_bytes;
 } lie_cuda_qwen_state_options;
 typedef struct {

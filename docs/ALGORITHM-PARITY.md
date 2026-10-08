@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
-Current integration evidence, 2026-10-08: the complete native benchmark builds
+Retained KV8 integration evidence, 2026-10-08: the complete native benchmark builds
 and executes the actual model. Corrected KV8 attention now matches every BF16
 logit at the first three output positions of the retained 8k prompt. Full
 2048-token output equality also passes on the uninstrumented engine at both
@@ -28,28 +28,49 @@ reactive ownership and fault-guard additions separately. Resolve missing or
 different inference operations directly; do not replace this comparison with
 timing-led tuning, repeated model runs or an instruction-identity requirement.
 The unbuilt attention barrier-folding experiment was withdrawn under this
-priority; the accepted numerical source remains unchanged.
+priority; its barrier changes are absent from the KV4 conversion below.
 
-### Confirmed missing branch: four-bit KV cache
+### Four-bit KV source conversion
 
-The original v0.6.1 engine implements four-bit KV alongside BF16 and int8.
+Checkpoint `c34f8abf` identified four-bit KV as an unconverted execution branch.
+The current source supplies its numerical bodies and serial/collective wiring.
+The integrated benchmark compiles and links on `.158`; KV4 numerical and
+lifecycle checks remain deferred. The original v0.6.1 engine
+implements four-bit KV alongside BF16 and int8.
 Its `quant_groups_4` and `dequant_group_4` in
 [`kvquant.py`](../third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/kvquant.py)
 use H32, FP16 group scales, low-nibble-first packing, and
 `(q - 7.5) * scale * 0.125` before BF16 conversion. Original attention and
 preparation select this branch explicitly.
 
-The native [`kv_math.cuh`](../kernels/cuda/kv_math.cuh) implements `quant8` only;
-[`attn_prep.cu`](../kernels/cuda/attn_prep.cu) dispatches BITS0/8, and
-[`attention.cu`](../kernels/cuda/attention.cu) has BF16/int8 operand paths.
-The preparation, attention and
-[`State contracts`](../src/cuda_qwen_state_contract.c) explicitly reject bits4.
-Capacity/slot metadata accepting four-bit geometry does not supply execution.
-This is missing implementation, not just missing testing or a performance gap.
-Complete its quantization, packed-cache producers/consumers, State sizing and
-actual serial/collective client selection before claiming whole-engine source
-conversion. The frozen benchmark recipe uses int8: this missing optional branch
-does not explain its measured decode gap and does not change that recipe.
+| Original implementation | Native source correspondence |
+| --- | --- |
+| `kvquant._quant_scale` / `quant_groups_4` | `kv_math.cuh::quant_scale/quant4`: existing five H32 stages, absmax plus `1e-10`, IEEE F32 reciprocal, ordered multiply/multiply/floor/add, clip to 0..15, adjacent low/high nibble packing and F16 scale conversion. |
+| `glue._prep_row`, BITS4 | `attn_prep.cu::prep_row<4,MODE>` stores U8 `[capacity,2,128]` K/V with the original F16 `[capacity,2,8]` scales; Q keeps the existing H32/BF16 boundary. Scalar, guarded and multistream/storage entries select this specialization. |
+| `kvquant.dequant_group_4` / `attention._chunk` | `attention.cu::quantized_code_inputs<true>` reads packed bytes and unpacks even/odd values in order; `dequant_pair<true>` subtracts 7.5, multiplies by the admitted F16 scale, multiplies by .125, then rounds to BF16 before the existing QK/PV operations. Dense/sparse IDs, tile/chunk order, softmax and merge stay. |
+| `kvcache.KVCache` / `State` | C17 preparation/attention/State/cohort contracts admit bits 4 and its actual plane sizes. State growth, retention and accounting use 256 bytes per K or V row, 32 per scale plane and the existing index/pooled planes. |
+| `kv_dtype=int4` client selection | `synapse-lie-bench --kv-bits 4` reaches session, dedicated serial and collective resource options without coercion to 8. CLI value 16 maps to the existing core BF16 value 0 on all three paths. |
+
+The CUDA transport unpacks each four-bit code into a byte lane before reusing
+the existing shared transpose and MMA operand mapping. This is native register
+transport, not an int8 cache or requantization. The original arithmetic is
+translated explicitly; original/native compiler layout and numerical acceptance
+remain open. No change to guard/commit ordering or the shared C17 reactive owner
+is introduced. The int8 recipe and its retained results remain separate.
+
+- [x] Quantization, packing, preparation, attention and State/client source wiring.
+- [x] Coherent native engine/benchmark build and link on `.158`, with independent
+  source/binary identity and owned-job closure collection.
+- [ ] Focused CTest/ASan/UBSan for changed admission/accounting.
+- [ ] Original/native KV4 numerical, dense/sparse and lifecycle acceptance after
+  implementation integration; the earlier KV8 results do not qualify KV4.
+- [ ] Whole-engine implementation correspondence and later performance acceptance.
+
+The [source/build receipt](benchmarks/2026-10-08/kv4-source/checkpoint.json)
+records build `r18`, exit 0, and the new executable identity. No inference was
+run with that executable, and it inherits no earlier numerical/performance
+qualification. Source comparison, build success and runtime acceptance remain
+distinct evidence.
 
 ## Current acceptance checklist
 
@@ -60,8 +81,9 @@ Earlier source-stage lists below retain their historical scope.
   build and execute the installed original model, without Python during requests.
 - [x] Shared C17 reactive ownership remains in inference as well as client driving.
 - [ ] Establish complete implementation correspondence with the pinned original,
-  including the confirmed missing four-bit KV execution branch above. Runtime
-  integration and the numerical observations below do not close this item.
+  covering every in-scope inference branch and actual caller beyond the KV4
+  mapping above. Runtime integration and numerical observations do not close
+  this source-comparison item.
 - [x] Both the 8192-input/2048-output and 65536-input/2048-output AR requests
   match all original generated IDs.
   The HC down register-transport observation also matches all BF16 logits at

@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Native KV4 integration build — 2026-10-08
+
+Under the existing dedicated `.158` assignment, one device-hidden native build
+(`native-integrated-ecf60aaf-r1/r18`) completes with exit 0 under the original
+lease `66306/35395086` and existing thermal supervisor. Independent collection
+matches all 89 changed source files and the executable, confirms owned process
+identities absent and the container removed, and observes the original lease
+free and no GPU clients. No model payload, test or benchmark is executed.
+No own remote job, handle, waiter or reservation remains. Source correspondence
+precedes the deferred validation campaign.
+[Source/build receipt](benchmarks/2026-10-08/kv4-source/checkpoint.json).
+
 ## Serial bench local grouped build/control window — 2026-10-07
 
 feature/dgx-spark connects the actual serial client and runs one grouped local

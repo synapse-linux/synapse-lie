@@ -21,7 +21,7 @@ static uint64_t mtp_table_bytes(const lie_cuda_qwen_slots_layout *s) {
 lie_status lie_cuda_qwen_collective_plan(const lie_qwen_model_weights *host,const lie_cuda_qwen_collective_options *o,lie_cuda_qwen_collective_sizes *out,lie_error *e) {
     const lie_qwen_mlx_config *c=lie_qwen_model_weights_config(host);
     if(!c || !o || !out || o->abi_version!=LIE_CUDA_QWEN_COLLECTIVE_ABI || o->struct_bytes!=sizeof(*o) || !o->slots || o->slots>LIE_QCOL_SLOTS ||
-       (o->kv_bits!=0 && o->kv_bits!=8) || c->ple_count>1 || c->heads!=24 || c->kv_heads!=2 || c->head_dim!=256 || c->index_heads!=4 ||
+       (o->kv_bits!=0 && o->kv_bits!=4 && o->kv_bits!=8) || c->ple_count>1 || c->heads!=24 || c->kv_heads!=2 || c->head_dim!=256 || c->index_heads!=4 ||
        c->index_dim!=128 || c->index_ratio!=4 || c->index_budget!=2048 || c->conv_kernel!=4)
         return fail(e,LIE_INVALID,"Unsupported original collective text geometry");
     lie_cuda_qwen_slots_options so={1,sizeof(so),o->slots,o->depth,o->prefill_rows,o->capacity,o->kv_bits,1,UINT64_MAX,UINT64_MAX,UINT64_MAX};

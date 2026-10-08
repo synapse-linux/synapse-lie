@@ -47,7 +47,7 @@ void lie_cuda_attn_multi_storage_views(const lie_cuda_attn_multi_storage *b,uint
     const uint32_t *capacities=b->capacities.data;p->capacity=t->capacity=capacities[s];
 }
 static void cache_bytes(uint32_t capacity,uint32_t bits,uint64_t sizes[6]) {
-    sizes[0]=sizes[1]=(uint64_t)capacity*512*(bits?1:2);
+    sizes[0]=sizes[1]=(uint64_t)capacity*512*(bits?bits:16)/8;
     sizes[2]=sizes[3]=bits?(uint64_t)capacity*32:0;
     sizes[4]=(uint64_t)capacity*256;sizes[5]=(uint64_t)((capacity+3)/4)*256;
 }

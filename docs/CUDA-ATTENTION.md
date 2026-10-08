@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Native selected-key attention and output gate
 
+The [KV4 source increment](ALGORITHM-PARITY.md#four-bit-kv-source-conversion)
+adds packed-byte reads and the original `(q-7.5)*scale*.125` dequantization
+before BF16 QK/PV inputs. It selects all scalar/storage/multistream variants;
+the existing softmax, merge, guards and reactive ownership stay. The integrated
+build passes, superseding earlier compilation deferrals below. KV4 execution
+checks remain deferred and inherit no KV8 numerical/performance result.
+
 The [current source conversion](CUDA-PLE-ATTN-SOURCE.md) applies the current
 shared BF16 chunk operand order to the actual native serial storage entry.
 KV8 and the legacy standalone entry retain their order. This is uncompiled
@@ -41,7 +48,8 @@ The context bound controls launch count; it is not a model quality extension.
 | q / out | BF16 [rows,24,256] |
 | k / v, bits=0 | BF16 [capacity,2,256] |
 | k / v, bits=8 | I8 [capacity,2,256] |
-| k_scales / v_scales, bits=8 | F16 [capacity,2,8] |
+| k / v, bits=4 | U8 [capacity,2,128], even channel in the low nibble |
+| k_scales / v_scales, bits=4 or 8 | F16 [capacity,2,8] |
 | ids | I32 [rows,2052] |
 | counts / sparse | I32 [rows] |
 | prep_status / status | U32 [1] |

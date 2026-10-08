@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+The existing CUDA preparation/attention/State fields now admit `bits=4` in
+source, alongside core `0`/BF16 and `8`/int8. Four-bit K/V loans are packed U8
+`[capacity,2,128]`, even channel in the low nibble; both scale loans remain F16
+`[capacity,2,8]`. No public structure or function signature changes. Scalar,
+guarded, serial-storage and multistream callers retain their existing borrowed
+span, completion and fault contracts. This additive format requires the updated
+native implementation; old binaries reject it. The integrated build passes;
+focused contract and numerical checks remain deferred.
+[Source mapping](ALGORITHM-PARITY.md#four-bit-kv-source-conversion).
+
 Shared FP32 exp/div/sigmoid/SiLU is a private CUDA numerical helper selected
 by existing HC/attention/PLE/router bodies. It adds no public C17 layout or
 signature. Original caller BF16 boundaries stay; current source is uncompiled.

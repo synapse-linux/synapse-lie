@@ -353,6 +353,14 @@ class CudaReport(unittest.TestCase):
         self.assertEqual(len(r['runs'][0]['requests']), 1)
         self.assertEqual(len(r['runs'][1]['requests']), 2)
 
+    def test_four_bit_cache_format_retained(self):
+        for make in (fixture, resident_fixture):
+            with self.subTest(schema=make.__name__):
+                rows = make();rows[0]['kv_bits'] = 4
+                r = self.read(rows)
+                self.assertTrue(r['runs'])
+                self.assertTrue(all(run['plan']['kv_bits'] == 4 for run in r['runs']))
+
     def test_failures_missing_reordered_or_duplicate_records_refused(self):
         base = fixture(2)
         cases = [base[:-1], base[:1], base[:-2] + base[-1:], base + base[:-1],
@@ -367,7 +375,7 @@ class CudaReport(unittest.TestCase):
         changes = [
             (0, 'metadata_only', True), (0, 'metadata_only', 0), (0, 'concurrency', True),
             (0, 'concurrency', 9), (0, 'prompt_tokens', 0), (0, 'output_limit', 4097),
-            (0, 'context', 6), (0, 'chunk', 5), (0, 'kv_bits', 4),
+            (0, 'context', 6), (0, 'chunk', 5), (0, 'kv_bits', 2),
             (0, 'memory_budget_bytes', 999), (0, 'accounted_bytes', 1),
             (1, 'ids', [True, 2, 3, 4]), (1, 'ids', [1, 2, 3]), (1, 'ids', [1, 2, 3, 2**31]),
             (2, 'status', 3), (2, 'status', False), (2, 'mode', 'mtp'), (2, 'ignore_eos', 0),

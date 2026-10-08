@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original serial benchmark integration
 
+The latest source adds `--kv-bits 4` through the actual session, dedicated
+serial and collective resource options, with format-aware State sizing and
+KV4 CUDA producers/consumers. Offline reports accept and retain `kv_bits=4`.
+The existing default remains 8; CLI value 16 maps to core value 0/BF16
+consistently. The integrated benchmark compiles and links on `.158`; KV4
+execution and report fixtures remain deferred. The completed runs below use
+int8 and do not qualify KV4.
+[Implementation mapping](ALGORITHM-PARITY.md#four-bit-kv-source-conversion).
+
 ## Current integration and acceptance — 2026-10-08
 
 The complete native AR engine and benchmark build and run the installed model

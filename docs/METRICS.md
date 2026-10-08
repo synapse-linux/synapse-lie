@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+KV4 source accounting now uses `positions*832 + ceil(positions/4)*256` bytes
+per attention cache, including K/V, both F16 scale planes, raw index keys and
+pooled keys. Cache count still includes the existing auxiliary head when loaded.
+Allocation/reservation fields remain allocator observations, separate from this
+logical payload formula. CLI JSON retains the requested `kv_bits=4`; admission
+propagates that format to the actual engine. No measured memory fit or PP/TG
+result follows from this source change. Focused accounting/CLI checks are
+prepared but deferred. [Scope](ALGORITHM-PARITY.md#four-bit-kv-source-conversion).
+
 Shared FP32 numerical source adds no metric, HOST worker or measured PP/TG
 result. Pinned math correspondence is source progress; generated resource
 use, throughput and reactive benefit await the postponed grouped campaign.

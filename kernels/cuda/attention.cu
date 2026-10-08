@@ -244,19 +244,30 @@ __device__ __forceinline__ float scale_half(unsigned v,unsigned high) {
 __device__ __forceinline__ unsigned word4(uint4 v,unsigned i) {
     return i==0?v.x:i==1?v.y:i==2?v.z:v.w;
 }
+template<bool PACKED4=false>
 __device__ __forceinline__ unsigned dequant_pair(int a,int b,float sa,float sb) {
     // Both scale planes have passed the block-wide finite/nonnegative check
     // before this conversion. int8 codes give |code+0.5|<=127.5 and finite
     // FP16 scales are <=65504: even the pre-/128 product is <2^24. Both F32
     // multiplies and the BF16 rounding therefore remain finite. Rechecking
     // every expanded pair adds no fault coverage to the validated operands.
+    // Four-bit unsigned codes use (q-7.5)*scale/8, with an even smaller bound.
     float fa=(float)a,fb=(float)b;unsigned v;
+    if constexpr(PACKED4) {
+        asm volatile("{.reg .b64 x,s,m; .reg .b32 lo,hi;\n"
+            "mov.b64 x,{%1,%2}; mov.b64 m,{0f40F00000,0f40F00000};\n"
+            "sub.f32x2 x,x,m; mov.b64 s,{%3,%4}; mul.f32x2 x,x,s;\n"
+            "mov.b64 m,{0f3E000000,0f3E000000}; mul.f32x2 x,x,m;\n"
+            "mov.b64 {lo,hi},x; cvt.rn.bf16x2.f32 %0,hi,lo;}"
+            :"=r"(v):"f"(fa),"f"(fb),"f"(sa),"f"(sb));
+    } else {
     asm volatile("{.reg .b64 x,s,m; .reg .b32 lo,hi;\n"
         "mov.b64 x,{%1,%2}; mov.b64 m,{0f3F000000,0f3F000000};\n"
         "add.f32x2 x,x,m; mov.b64 s,{%3,%4}; mul.f32x2 x,x,s;\n"
         "mov.b64 m,{0f3C000000,0f3C000000}; mul.f32x2 x,x,m;\n"
         "mov.b64 {lo,hi},x; cvt.rn.bf16x2.f32 %0,hi,lo;}"
         :"=r"(v):"f"(fa),"f"(fb),"f"(sa),"f"(sb));
+    }
     return v;
 }
 __device__ __forceinline__ int code_byte(unsigned word,unsigned byte) {
@@ -275,19 +286,30 @@ __device__ __forceinline__ uint2 kv8_scale_input(lie_cuda_span scales,const int 
     }
     return v;
 }
-__device__ __forceinline__ void kv8_code_inputs(uint4 (&v)[8],lie_cuda_span codes,
+__device__ __forceinline__ unsigned unpack_nibbles4(unsigned x) {
+    // Original low-nibble-first join; transport four unsigned q values in
+    // byte lanes for the shared transpose. This does not requantize the cache.
+    return (x&15u)|((x&240u)<<4)|((x&3840u)<<8)|((x&61440u)<<12);
+}
+template<bool PACKED4>
+__device__ __forceinline__ void quantized_code_inputs(uint4 (&v)[8],lie_cuda_span codes,
         const int *ids,unsigned hk,unsigned base,unsigned n,bool sparse) {
 #pragma unroll
     for(unsigned i=0;i<8;++i) {
         unsigned key=base+threadIdx.x/16+i*8;uint4 x=make_uint4(0,0,0,0);
         if(key<n) {
             unsigned token=sparse?ids[key]:key;
-            x=load16((const signed char*)codes.data+((size_t)token*2+hk)*256+(threadIdx.x&15u)*16);
+            if constexpr(PACKED4) {
+                uint2 packed=load8((const unsigned char*)codes.data+((size_t)token*2+hk)*128+(threadIdx.x&15u)*8);
+                x=make_uint4(unpack_nibbles4(packed.x),unpack_nibbles4(packed.x>>16),
+                             unpack_nibbles4(packed.y),unpack_nibbles4(packed.y>>16));
+            } else x=load16((const signed char*)codes.data+((size_t)token*2+hk)*256+(threadIdx.x&15u)*16);
         }
         v[i]=x;
     }
 }
-__device__ __forceinline__ bool kv8_operands(lie_cuda_attention_args a,bf16 *tile,
+template<bool PACKED4>
+__device__ __forceinline__ bool quantized_operands(lie_cuda_attention_args a,bf16 *tile,
         unsigned hk,unsigned base,unsigned n,bool sparse,uint2 (&k)[16][2],uint2 (&v)[4][8]) {
     unsigned t=threadIdx.x,u=t&3u;unsigned char *bytes=(unsigned char*)tile;
     const int *ids=(const int*)a.ids.data+(size_t)blockIdx.x*2052;bool bad=false;
@@ -306,7 +328,7 @@ __device__ __forceinline__ bool kv8_operands(lie_cuda_attention_args a,bf16 *til
         for(unsigned i=0;i<8;++i)vs[pass][i]=shared_load16(bytes+u*32+(i/2)*128+(i%2)*16);
         if(!pass)__syncthreads();
     }
-    uint4 input[8],kc[2][4];kv8_code_inputs(input,a.k,ids,hk,base,n,sparse);
+    uint4 input[8],kc[2][4];quantized_code_inputs<PACKED4>(input,a.k,ids,hk,base,n,sparse);
     __syncthreads();
     unsigned write=(((t<<6)&7680u)|((t&7u)<<4))^(t&112u);
     unsigned read=((t&7u)<<10)|((((t&7u)<<4)|((t&96u)<<2))^((t<<1)&48u));
@@ -322,7 +344,7 @@ __device__ __forceinline__ bool kv8_operands(lie_cuda_attention_args a,bf16 *til
                 kc[pass][sector*2+half]=matrix_load((const bf16*)(bytes+(read^(sector*64))+half*512));
         if(!pass)__syncthreads();
     }
-    kv8_code_inputs(input,a.v,ids,hk,base,n,sparse);__syncthreads();
+    quantized_code_inputs<PACKED4>(input,a.v,ids,hk,base,n,sparse);__syncthreads();
     write=((((t&16u)?544u:0u)|((t<<1)&28u))^((t&64u)>>1))|((t&1u)<<6)|((t&32u)<<2);
 #pragma unroll
     for(unsigned parity=0;parity<2;++parity)
@@ -364,8 +386,8 @@ __device__ __forceinline__ bool kv8_operands(lie_cuda_attention_args a,bf16 *til
                     for(unsigned odd=0;odd<2;++odd) {
                         unsigned x=word4(c,part*2),y=word4(c,part*2+1),byte=odd*2,step=(group+part)*2+odd;
                         float s=sk[j][group+part];
-                        unsigned a0=dequant_pair(code_byte(x,byte),code_byte(x,byte+1),s,s);
-                        unsigned a1=dequant_pair(code_byte(y,byte),code_byte(y,byte+1),s,s);
+                        unsigned a0=dequant_pair<PACKED4>(code_byte(x,byte),code_byte(x,byte+1),s,s);
+                        unsigned a1=dequant_pair<PACKED4>(code_byte(y,byte),code_byte(y,byte+1),s,s);
                         k[step][j]=make_uint2(a0,a1);
                     }
             }
@@ -382,7 +404,7 @@ __device__ __forceinline__ bool kv8_operands(lie_cuda_attention_args a,bf16 *til
                 // The raw transpose puts K bit1 in the word selector and
                 // K bits4/5 in the byte selector, in that order.
                 unsigned x=step%2?vc[j].y:vc[j].x,y=step%2?vc[j].w:vc[j].z,byte=part+(step/2)*2;
-                pair_words[part]=dequant_pair(code_byte(x,byte),code_byte(y,byte),
+                pair_words[part]=dequant_pair<PACKED4>(code_byte(x,byte),code_byte(y,byte),
                     scale_half(j&4u?s.y:s.x,j&1u),scale_half(j&4u?s.w:s.z,j&1u));
             }
             v[step][j]=make_uint2(pair_words[0],pair_words[1]);
@@ -426,7 +448,8 @@ __device__ __forceinline__ void legacy_cache_tile(
         for (unsigned j=0;j<8;++j) *(unsigned *)(tile+tile_index<256>(row,d+j*2))=values[j];
     }
 }
-template<bool quantized,unsigned NCH,bool current_original=false> __device__ __forceinline__ void chunk_row(lie_cuda_attention_args a,unsigned n,bool sparse) {
+template<bool quantized,unsigned NCH,bool current_original=false,bool PACKED4=false> __device__ __forceinline__ void chunk_row(lie_cuda_attention_args a,unsigned n,bool sparse) {
+    static_assert(!PACKED4 || quantized);
     constexpr bool plain=current_original && !quantized;
     unsigned r=blockIdx.x,hk=blockIdx.y,c=blockIdx.z,t=threadIdx.x,w=t/32,lane=t%32,g=lane/4,u=lane%4;
     unsigned start=c*512;if (start>=n) return;
@@ -482,7 +505,7 @@ template<bool quantized,unsigned NCH,bool current_original=false> __device__ __f
             bf16_cache_shared(kv,cache);
             __syncthreads();
         } else if constexpr(quantized) {
-            if(kv8_operands(a,kv,hk,base,n,sparse,k_frag,v_packed))return;
+            if(quantized_operands<PACKED4>(a,kv,hk,base,n,sparse,k_frag,v_packed))return;
         } else {
             legacy_cache_tile(kv,a.k,(const int*)a.ids.data+(size_t)r*2052,hk,base,n,sparse,bad);
             if (fault(a,bad)) return;
@@ -627,9 +650,9 @@ template<bool quantized,unsigned NCH,bool current_original=false> __device__ __f
     }
     if (t<12) { size_t at=((size_t)r*NCH+c)*24+hk*12+t;((float*)a.partial_m.data)[at]=m[t];((float*)a.partial_l.data)[at]=denom[t]; }
 }
-template<bool quantized> __global__ __launch_bounds__(128) void chunks(lie_cuda_attention_args a) {
+template<bool quantized,bool PACKED4=false> __global__ __launch_bounds__(128) void chunks(lie_cuda_attention_args a) {
     unsigned r=blockIdx.x;if(((const unsigned*)a.plan_status.data)[r])return;
-    chunk_row<quantized,5>(a,((const int*)a.counts.data)[r],((const int*)a.sparse.data)[r]!=0);
+    chunk_row<quantized,5,false,PACKED4>(a,((const int*)a.counts.data)[r],((const int*)a.sparse.data)[r]!=0);
 }
 template<bool quantized> __global__ void merge(lie_cuda_attention_args a) {
     unsigned r=blockIdx.x,h=blockIdx.y,t=threadIdx.x;
@@ -715,13 +738,13 @@ __global__ void plan_multi_storage(lie_cuda_attention_args a,lie_attn_multi_devi
         if(flag)atomicOr((unsigned*)a.status.data,flag);
     }
 }
-template<bool quantized,unsigned NCH> __global__ __launch_bounds__(128) void chunks_multi(lie_cuda_attention_args a,lie_attn_multi_device m) {
+template<bool quantized,unsigned NCH,bool PACKED4=false> __global__ __launch_bounds__(128) void chunks_multi(lie_cuda_attention_args a,lie_attn_multi_device m) {
     unsigned r=blockIdx.x;if(((const unsigned*)a.plan_status.data)[r])return;
     unsigned s=(unsigned)m.sid[r],n=(unsigned)m.posr[r]+1;bool sparse=n/4>512;
     if(sparse)n=((const int*)a.counts.data)[r];
     a.k.data=lie_attn_cache(m,s,0);a.v.data=lie_attn_cache(m,s,1);
     a.k_scales.data=lie_attn_cache(m,s,2);a.v_scales.data=lie_attn_cache(m,s,3);
-    chunk_row<quantized,NCH,true>(a,n,sparse);
+    chunk_row<quantized,NCH,true,PACKED4>(a,n,sparse);
 }
 // Current original merge: warp+4*j heads, eight contiguous channels per
 // lane; metadata keeps its independent lane%16 layout. KV8 H32 uses the
@@ -926,19 +949,19 @@ template<bool quantized,unsigned NCH> __global__ __launch_bounds__(128) void mer
     if(n/4>512)n=((const int*)a.counts.data)[r];
     merge_row<quantized,NCH>(a,n);
 }
-template<bool quantized,unsigned NCH> cudaError_t multi_kernels(const lie_cuda_attn_multi_args *a,lie_attn_multi_device m,unsigned chunks,cudaStream_t stream) {
-    chunks_multi<quantized,NCH><<<dim3(a->prep.rows,2,chunks),128,0,stream>>>(a->attention,m);
+template<bool quantized,unsigned NCH,bool PACKED4=false> cudaError_t multi_kernels(const lie_cuda_attn_multi_args *a,lie_attn_multi_device m,unsigned chunks,cudaStream_t stream) {
+    chunks_multi<quantized,NCH,PACKED4><<<dim3(a->prep.rows,2,chunks),128,0,stream>>>(a->attention,m);
     cudaError_t r=cudaGetLastError();if(r!=cudaSuccess)return r;
     merge_multi<quantized,NCH><<<dim3(a->prep.rows,2),128,0,stream>>>(a->attention,m);
     return cudaGetLastError();
 }
-template<bool quantized> cudaError_t multi_dispatch(const lie_cuda_attn_multi_args *a,lie_attn_multi_device m,unsigned nch,unsigned chunks,cudaStream_t stream) {
+template<bool quantized,bool PACKED4=false> cudaError_t multi_dispatch(const lie_cuda_attn_multi_args *a,lie_attn_multi_device m,unsigned nch,unsigned chunks,cudaStream_t stream) {
     switch(nch) {
-        case 1:return multi_kernels<quantized,1>(a,m,chunks,stream);
-        case 2:return multi_kernels<quantized,2>(a,m,chunks,stream);
-        case 3:return multi_kernels<quantized,3>(a,m,chunks,stream);
-        case 4:return multi_kernels<quantized,4>(a,m,chunks,stream);
-        default:return multi_kernels<quantized,5>(a,m,chunks,stream);
+        case 1:return multi_kernels<quantized,1,PACKED4>(a,m,chunks,stream);
+        case 2:return multi_kernels<quantized,2,PACKED4>(a,m,chunks,stream);
+        case 3:return multi_kernels<quantized,3,PACKED4>(a,m,chunks,stream);
+        case 4:return multi_kernels<quantized,4,PACKED4>(a,m,chunks,stream);
+        default:return multi_kernels<quantized,5,PACKED4>(a,m,chunks,stream);
     }
 }
 // Original scalar-window geometry with compact NCH and grouped HK merge.
@@ -970,11 +993,11 @@ __global__ void plan_storage(lie_cuda_attention_args a) {
         else if (flag) atomicOr((unsigned*)a.status.data,flag);
     }
 }
-template<bool quantized,unsigned NCH,bool QSA> __global__ __launch_bounds__(128) void chunks_storage(lie_cuda_attention_args a) {
+template<bool quantized,unsigned NCH,bool QSA,bool PACKED4=false> __global__ __launch_bounds__(128) void chunks_storage(lie_cuda_attention_args a) {
     unsigned r=blockIdx.x;if(((const unsigned*)a.plan_status.data)[r])return;
     unsigned n=(unsigned)*(const int*)a.position.data+r+1;bool sparse=false;
     if constexpr(QSA) { sparse=n/4>512;if(sparse)n=((const int*)a.counts.data)[r]; }
-    chunk_row<quantized,NCH,true>(a,n,sparse);
+    chunk_row<quantized,NCH,true,PACKED4>(a,n,sparse);
 }
 template<bool quantized,unsigned NCH,bool QSA> __global__ __launch_bounds__(128) void merge_storage(lie_cuda_attention_args a) {
     unsigned r=blockIdx.x;
@@ -983,20 +1006,20 @@ template<bool quantized,unsigned NCH,bool QSA> __global__ __launch_bounds__(128)
     if constexpr(QSA) { if(n/4>512)n=((const int*)a.counts.data)[r]; }
     merge_row<quantized,NCH>(a,n);
 }
-template<bool quantized,unsigned NCH> cudaError_t storage_kernels(const lie_cuda_attention_args *a,unsigned chunks,cudaStream_t stream) {
+template<bool quantized,unsigned NCH,bool PACKED4=false> cudaError_t storage_kernels(const lie_cuda_attention_args *a,unsigned chunks,cudaStream_t stream) {
     constexpr bool QSA=NCH==5;
-    chunks_storage<quantized,NCH,QSA><<<dim3(a->rows,2,chunks),128,0,stream>>>(*a);
+    chunks_storage<quantized,NCH,QSA,PACKED4><<<dim3(a->rows,2,chunks),128,0,stream>>>(*a);
     cudaError_t r=cudaGetLastError();if(r!=cudaSuccess)return r;
     merge_storage<quantized,NCH,QSA><<<dim3(a->rows,2),128,0,stream>>>(*a);
     return cudaGetLastError();
 }
-template<bool quantized> cudaError_t storage_dispatch(const lie_cuda_attention_args *a,unsigned nch,unsigned chunks,cudaStream_t stream) {
+template<bool quantized,bool PACKED4=false> cudaError_t storage_dispatch(const lie_cuda_attention_args *a,unsigned nch,unsigned chunks,cudaStream_t stream) {
     switch(nch) {
-        case 1:return storage_kernels<quantized,1>(a,chunks,stream);
-        case 2:return storage_kernels<quantized,2>(a,chunks,stream);
-        case 3:return storage_kernels<quantized,3>(a,chunks,stream);
-        case 4:return storage_kernels<quantized,4>(a,chunks,stream);
-        default:return storage_kernels<quantized,5>(a,chunks,stream);
+        case 1:return storage_kernels<quantized,1,PACKED4>(a,chunks,stream);
+        case 2:return storage_kernels<quantized,2,PACKED4>(a,chunks,stream);
+        case 3:return storage_kernels<quantized,3,PACKED4>(a,chunks,stream);
+        case 4:return storage_kernels<quantized,4,PACKED4>(a,chunks,stream);
+        default:return storage_kernels<quantized,5,PACKED4>(a,chunks,stream);
     }
 }
 __global__ void gate(lie_cuda_attn_gate_args a) {
@@ -1023,7 +1046,8 @@ extern "C" lie_status lie_cuda_attention_enqueue(const lie_cuda_attention_args *
     cudaError_t c=cudaMemsetAsync(a->status.data,0,4,stream);if (c!=cudaSuccess) return result(c,e);
     plan<<<a->rows,128,0,stream>>>(*a);if ((c=cudaGetLastError())!=cudaSuccess) return result(c,e);
     unsigned count=((a->context<2051?a->context:2051)+511)/512;dim3 grid(a->rows,2,count);
-    if (a->bits) chunks<true><<<grid,128,0,stream>>>(*a);else chunks<false><<<grid,128,0,stream>>>(*a);
+    if (a->bits==4) chunks<true,true><<<grid,128,0,stream>>>(*a);
+    else if (a->bits) chunks<true><<<grid,128,0,stream>>>(*a);else chunks<false><<<grid,128,0,stream>>>(*a);
     if ((c=cudaGetLastError())!=cudaSuccess) return result(c,e);
     if (a->bits) merge<true><<<dim3(a->rows,24),64,0,stream>>>(*a);else merge<false><<<dim3(a->rows,24),64,0,stream>>>(*a);
     return result(cudaGetLastError(),e);
@@ -1036,7 +1060,10 @@ extern "C" lie_status lie_cuda_attention_storage_enqueue(const lie_cuda_attentio
     unsigned nch=((a->capacity<2051?a->capacity:2051)+511)/512;
     unsigned keys=a->context;if(a->capacity>2048 && keys>2051)keys=2051;
     unsigned chunks=(keys+511)/512;if(chunks>nch)chunks=nch;
-    if(r==cudaSuccess)r=a->bits?storage_dispatch<true>(a,nch,chunks,stream):storage_dispatch<false>(a,nch,chunks,stream);
+    if(r==cudaSuccess) {
+        if(a->bits==4)r=storage_dispatch<true,true>(a,nch,chunks,stream);
+        else r=a->bits?storage_dispatch<true>(a,nch,chunks,stream):storage_dispatch<false>(a,nch,chunks,stream);
+    }
     return result(r,e);
 }
 // Private composition entry, after whole-cohort metadata validation.
@@ -1049,7 +1076,10 @@ extern "C" lie_status lie_cuda_attention_multi_enqueue(const lie_cuda_attn_multi
     for(unsigned s=0;s<a->tables.streams;++s) { unsigned end=v[s].first+v[s].rows;if(end>keys)keys=end; }
     if(capacity>2048 && keys>2051)keys=2051;
     unsigned chunks=(keys+511)/512;if(chunks>nch)chunks=nch;
-    if(r==cudaSuccess)r=a->prep.bits?multi_dispatch<true>(a,m,nch,chunks,stream):multi_dispatch<false>(a,m,nch,chunks,stream);
+    if(r==cudaSuccess) {
+        if(a->prep.bits==4)r=multi_dispatch<true,true>(a,m,nch,chunks,stream);
+        else r=a->prep.bits?multi_dispatch<true>(a,m,nch,chunks,stream):multi_dispatch<false>(a,m,nch,chunks,stream);
+    }
     return result(r,e);
 }
 extern "C" lie_status lie_cuda_attention_multi_storage_enqueue(const lie_cuda_attn_multi_storage *s,lie_error *e) {
@@ -1062,7 +1092,10 @@ extern "C" lie_status lie_cuda_attention_multi_storage_enqueue(const lie_cuda_at
     for(unsigned i=0;i<a->tables.streams;++i) { unsigned end=v[i].first+v[i].rows;if(end>keys)keys=end; }
     if(capacity>2048 && keys>2051)keys=2051;
     unsigned chunks=(keys+511)/512;if(chunks>nch)chunks=nch;
-    if(r==cudaSuccess)r=a->prep.bits?multi_dispatch<true>(a,m,nch,chunks,stream):multi_dispatch<false>(a,m,nch,chunks,stream);
+    if(r==cudaSuccess) {
+        if(a->prep.bits==4)r=multi_dispatch<true,true>(a,m,nch,chunks,stream);
+        else r=a->prep.bits?multi_dispatch<true>(a,m,nch,chunks,stream):multi_dispatch<false>(a,m,nch,chunks,stream);
+    }
     return result(r,e);
 }
 extern "C" lie_status lie_cuda_attn_gate_enqueue(const lie_cuda_attn_gate_args *a,lie_error *e) {

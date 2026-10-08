@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+The native KV4 source stores two unsigned codes per byte, with each even channel
+in the low nibble. State/cohort loans use 256-byte K and V rows, two 32-byte F16
+scale rows, 256-byte index rows and 256-byte pooled rows per four positions.
+Existing format identity prevents mixing KV4 and KV8 retained States. Growth,
+copy, prefix ownership, commit, cancellation and shared reactive scheduling
+keep their current flow; their byte extents follow the selected format.
+The integrated build passes; KV4 lifecycle/numerical checks remain deferred
+and do not inherit the retained KV8 results.
+[Implementation and acceptance](ALGORITHM-PARITY.md#four-bit-kv-source-conversion).
+
 Shared Triton FP32 math changes private HC numerical operations and unifies
 existing exp/div wrappers. Persistent State/KV, prefix publication, scratch
 retirement and reactive owners stay; numerical acceptance remains deferred.
