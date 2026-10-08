@@ -73,6 +73,9 @@ through2048 tokens; it is compiled and unrun.
 The44-buffer layout keeps the same total planned bytes. No new GPU trial
 has run. Numerical/state parity, quality, launch refinements and performance
 remain open; the owner holds further GLM GPU trials.
+KDA prefill query normalization now matches the original decode's F32 factor
+association. Whole/split suffix output/state comparisons are prepared in the
+existing KDA fixture, compiled and unrun; GPU/state/model acceptance stays open.
 [Implementation and remaining gates](docs/GLM53-BATCH-PREFILL.md).
 See the [graph integration](docs/GLM53-QWEN-PROJECTIONS.md), [reuse map and specific
 GLM operators](docs/GLM53-Q2-REUSE.md) and [source receipt](config/glm53-qwen-quant-port.json).

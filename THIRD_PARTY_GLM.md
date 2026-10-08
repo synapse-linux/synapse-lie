@@ -83,7 +83,7 @@ commit `b1b4ea03645434423e5cb4f39818fdc075e49825`. The extraction receipt
 is `config/glm53-kda-port.json`. The new C boundary and GPU resource wrapper
 are LIE-owned; no upstream model executor, CPU forward, loader or service is imported.
 
-kda_prefill_kernel.hip.inc preserves three numerical kernels from
+kda_prefill_kernel.hip.inc adapts three numerical kernels from
 [kyuz0/ds4 main-gfx1151](https://github.com/kyuz0/ds4/blob/4738e702dbb1eeba2a3296b9bbd153e586a76f70/ds4_rocm_glm.cuh),
 pin4738e702, lines802–963. config/glm53-kda-prefill-port.json records exact
 source/extraction hashes and the Flash graph's call site. LIE/Qwen's GDN does
@@ -91,7 +91,14 @@ not implement KDA, and the retained Gufo source has no KDA; this is the recorded
 third-level Flash gap. Only preparation, causal recurrence and output kernels
 are copied, using the existing helper definitions and caller-owned F32 buffers.
 No ds4 tensor, mapping/allocator wrapper, host launcher or model graph is copied.
-The existing decode kernel is unchanged. Prefill/decode full-state parity and
+The initial006fb3b8 extraction retained all arithmetic. The subsequent
+source correction groups the query's inverse norm and fixed128-head-dimension
+scale before multiplying the query, matching the retained original decode
+expression. This one F32 association change is recorded separately; all other
+prefill numerical source and the existing decode kernel are unchanged.
+The existing KDA GPU fixture prepares whole/split suffix output and persistent
+state comparisons against token-wise decode; it is compiled, not run.
+Prefill/decode full-state parity and
 original-model qualification remain unproven; arithmetic from a different
 execution form is not automatically byte-identical. The MIT notice below applies.
 

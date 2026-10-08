@@ -1,0 +1,518 @@
+{
+  "schema": "synapse-lie.glm53-kda-align-qualification.v1",
+  "created": "2026-10-08T04:26:51.267060+00:00",
+  "base_commit": "c19d9bd64aa189efaaa66ffa06e1c59b95079925",
+  "branch": "feature/glm53-flash-antirez",
+  "scope": "Align KDA prefill query F32 factor association to original decode; compile existing synthetic GPU/state fixture only",
+  "reference_order": "LIE/Qwen > independently pinned Gufo/antirez DeepSeek > recorded kyuz0 Flash-specific KDA gap only",
+  "source_sha256": {
+    "src/models/glm53/kda_prefill_kernel.hip.inc": "b4118ec5d066969c8c7a0e9aa11209882d570bb0da429c18b60d66104faf39b0",
+    "src/models/glm53/kda_kernel.hip.inc": "d969305bd80662f1c5fa78bca0df8e1de85c4602b9134d4f9ef2c95df5aa3844",
+    "src/models/glm53/gpu.hip.cpp": "43d85717ef9dcfe7abda1fef3542248d276144a6391192e21a67935b306f2d48",
+    "src/models/glm53/gpu_internal.h": "85cfe4bf22574d4ec8dc76df1fa93e72eeec242cde37fd5d99019d4ec6b6e172",
+    "tests/glm53_kda_gpu.c": "f2430ec282670c68cf6e48b1331bcfe1292e157aa104f3f7472a29edc5e8b4a6",
+    "tests/glm53_kda_prefill_gpu.inc": "7c292ea5c470c07d57c6391ddb2b29428b21ef6d0e1cbf701892140129aa384c",
+    "config/glm53-kda-prefill-port.json": "63afb44749e8489af928dce930db55bad3888fd689125231cb55c4f3ce79de4a",
+    "src/models/glm53/prefill.inc": "1e0da3aa461fecc7de0ebd4c9b243a504075b610521f60a771cb5dea64544f63",
+    "src/models/glm53/batch_layout.c": "29e7f8cb2341779984078fcd1161e8b62bf248c08d9c393f19f6ea0399ab3d8b",
+    "src/models/glm53/qwen_mmq.hip.cpp": "499f7cbbfdd46710cbef8c0d0f7addabb3942b5863a64d141cc4aeae7f247eee",
+    "src/models/glm53/qwen_mmq_wrapper.hip.inc": "d7e51d3ead4503e3227587d84fdf213b3e469fe3cc7c4211bdf9132a789b219c",
+    "src/models/glm53/qwen_mmq_layout.c": "609e296a052e624ee64dfcdd16ac6e7fe251ef4b3a42dd6a5a426373126207e8"
+  },
+  "arithmetic_contract": {
+    "before": "(query * inverse_norm) * dimension_scale",
+    "after": "query * (inverse_norm * dimension_scale)",
+    "one_prefill_numerical_statement_changed": true,
+    "decode_source_unchanged_sha256": "d969305bd80662f1c5fa78bca0df8e1de85c4602b9134d4f9ef2c95df5aa3844",
+    "other_prefill_numerical_source_unchanged": true,
+    "scale": 0.08838834764831845,
+    "weights_precision_unchanged": true,
+    "persistent_state_precision": "F32",
+    "buffer_and_state_layout_unchanged": true,
+    "resource_accounting_unchanged": true,
+    "gpu_byte_parity_qualified": false
+  },
+  "commands": [
+    {
+      "evidence_directory": "evidence/glm53-kda-align-host-r1",
+      "label": "fixture-c17",
+      "command": [
+        "cc",
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-fsyntax-only",
+        "-Iinclude",
+        "-Isrc/models/glm53",
+        "tests/glm53_kda_gpu.c"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T04:19:44.507265+00:00",
+      "finished": "2026-10-08T04:19:44.579655+00:00",
+      "gpu_access": false,
+      "remote": false
+    },
+    {
+      "evidence_directory": "evidence/glm53-kda-align-host-r1",
+      "label": "offline-build",
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-mmq-candidate",
+        "--parallel",
+        "2",
+        "--target",
+        "test_glm53_kda_gpu",
+        "synapse-lie-glm53",
+        "synapse-lie-bench"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T04:19:44.579779+00:00",
+      "finished": "2026-10-08T04:19:48.713519+00:00",
+      "gpu_access": false,
+      "remote": false
+    },
+    {
+      "evidence_directory": "evidence/glm53-kda-align-host-r2",
+      "label": "fixture-c17",
+      "command": [
+        "cc",
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-fsyntax-only",
+        "-Iinclude",
+        "-Isrc/models/glm53",
+        "tests/glm53_kda_gpu.c"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T04:21:46.882870+00:00",
+      "finished": "2026-10-08T04:21:46.895038+00:00",
+      "gpu_access": false,
+      "remote": false
+    },
+    {
+      "evidence_directory": "evidence/glm53-kda-align-host-r2",
+      "label": "offline-build",
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-mmq-default-host",
+        "--parallel",
+        "2",
+        "--target",
+        "test_glm53_kda_gpu",
+        "synapse-lie-glm53"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T04:21:46.895118+00:00",
+      "finished": "2026-10-08T04:21:50.942771+00:00",
+      "gpu_access": false,
+      "remote": false
+    },
+    {
+      "evidence_directory": "evidence/glm53-kda-align-host-r3",
+      "label": "fixture-c17",
+      "command": [
+        "cc",
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-fsyntax-only",
+        "-Iinclude",
+        "-Isrc/models/glm53",
+        "tests/glm53_kda_gpu.c"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T04:23:35.551453+00:00",
+      "finished": "2026-10-08T04:23:35.561665+00:00",
+      "gpu_access": false,
+      "remote": false
+    },
+    {
+      "evidence_directory": "evidence/glm53-kda-align-host-r3",
+      "label": "offline-build",
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-mmq-candidate",
+        "--parallel",
+        "2",
+        "--target",
+        "test_glm53_kda_gpu",
+        "synapse-lie-glm53",
+        "synapse-lie-bench"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T04:23:35.561748+00:00",
+      "finished": "2026-10-08T04:23:39.697936+00:00",
+      "gpu_access": false,
+      "remote": false
+    },
+    {
+      "evidence_directory": "evidence/glm53-kda-align-host-r4",
+      "label": "fixture-c17",
+      "command": [
+        "cc",
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-fsyntax-only",
+        "-Iinclude",
+        "-Isrc/models/glm53",
+        "tests/glm53_kda_gpu.c"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T04:24:13.806532+00:00",
+      "finished": "2026-10-08T04:24:13.819345+00:00",
+      "gpu_access": false,
+      "remote": false
+    },
+    {
+      "evidence_directory": "evidence/glm53-kda-align-host-r4",
+      "label": "offline-build",
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-mmq-default-host",
+        "--parallel",
+        "2",
+        "--target",
+        "test_glm53_kda_gpu",
+        "synapse-lie-glm53"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T04:24:13.819421+00:00",
+      "finished": "2026-10-08T04:24:17.517386+00:00",
+      "gpu_access": false,
+      "remote": false
+    },
+    {
+      "evidence_directory": "evidence/glm53-kda-align-source-r1",
+      "label": "source-audit",
+      "command": [
+        "python3",
+        "evidence/glm53-kda-align-source-r1/audit.py"
+      ],
+      "exit_code": 1,
+      "started": "2026-10-08T04:22:33.062875+00:00",
+      "finished": "2026-10-08T04:22:33.095889+00:00",
+      "gpu_access": false,
+      "remote": false
+    },
+    {
+      "evidence_directory": "evidence/glm53-kda-align-source-r2",
+      "label": "source-audit",
+      "command": [
+        "python3",
+        "evidence/glm53-kda-align-source-r2/audit.py"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T04:23:08.702309+00:00",
+      "finished": "2026-10-08T04:23:08.747047+00:00",
+      "gpu_access": false,
+      "remote": false
+    },
+    {
+      "evidence_directory": "evidence/glm53-kda-align-verify-r1",
+      "label": "qwen-vector-source",
+      "command": [
+        "python3",
+        "tools/prepare-glm53-qwen-kernels.py",
+        "--verify"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T04:25:14.284935+00:00",
+      "finished": "2026-10-08T04:25:14.312048+00:00",
+      "gpu_access": false,
+      "remote": false
+    },
+    {
+      "evidence_directory": "evidence/glm53-kda-align-verify-r1",
+      "label": "qwen-matrix-source",
+      "command": [
+        "python3",
+        "tools/prepare-glm53-qwen-mmq.py",
+        "--verify"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T04:25:14.312167+00:00",
+      "finished": "2026-10-08T04:25:14.339556+00:00",
+      "gpu_access": false,
+      "remote": false
+    },
+    {
+      "evidence_directory": "evidence/glm53-kda-align-verify-r1",
+      "label": "diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T04:25:14.339677+00:00",
+      "finished": "2026-10-08T04:25:14.346580+00:00",
+      "gpu_access": false,
+      "remote": false
+    }
+  ],
+  "retained_failure": {
+    "command": "evidence/glm53-kda-align-source-r1/commands.json",
+    "exit_code": 1,
+    "reason": "Exact numerical-body assertion caught a removed trailing blank line",
+    "correction": "Restore original trailing bytes; unchanged-body assertion retained verbatim",
+    "passing_retry": "evidence/glm53-kda-align-source-r2/commands.json"
+  },
+  "local_evidence_limits": {
+    "illustrative_binary32_association": {
+      "cases": 16384,
+      "different_intermediates": 5609,
+      "max_abs_difference": 4.76837158203125e-07,
+      "examples": [
+        {
+          "query": -1.2162162065505981,
+          "inverse_norm": 0.26943323016166687,
+          "scale": 0.0883883461356163,
+          "old_bits": "bced45b0",
+          "decode_grouped_bits": "bced45b1"
+        },
+        {
+          "query": 1.7837837934494019,
+          "inverse_norm": 0.22542646527290344,
+          "scale": 0.0883883461356163,
+          "old_bits": "3d119482",
+          "decode_grouped_bits": "3d119483"
+        },
+        {
+          "query": 1.2972972393035889,
+          "inverse_norm": 0.18406149744987488,
+          "scale": 0.0883883461356163,
+          "old_bits": "3cace5a0",
+          "decode_grouped_bits": "3cace5a1"
+        },
+        {
+          "query": -2.1891891956329346,
+          "inverse_norm": 0.17289601266384125,
+          "scale": 0.0883883461356163,
+          "old_bits": "bd09084a",
+          "decode_grouped_bits": "bd09084b"
+        },
+        {
+          "query": -0.18918919563293457,
+          "inverse_norm": 0.16354350745677948,
+          "scale": 0.0883883461356163,
+          "old_bits": "bb333a3c",
+          "decode_grouped_bits": "bb333a3b"
+        },
+        {
+          "query": -0.6756756901741028,
+          "inverse_norm": 0.14551430940628052,
+          "scale": 0.0883883461356163,
+          "old_bits": "bc0e621e",
+          "decode_grouped_bits": "bc0e621d"
+        },
+        {
+          "query": 2.324324369430542,
+          "inverse_norm": 0.13719236850738525,
+          "scale": 0.0883883461356163,
+          "old_bits": "3ce6e4bb",
+          "decode_grouped_bits": "3ce6e4ba"
+        },
+        {
+          "query": -0.6486486196517944,
+          "inverse_norm": 0.1204976961016655,
+          "scale": 0.0883883461356163,
+          "old_bits": "bbe260a2",
+          "decode_grouped_bits": "bbe260a1"
+        }
+      ],
+      "gpu_arithmetic_evidence": false,
+      "model_quality_evidence": false
+    },
+    "strict_c17_fixture_compiles": 4,
+    "offline_candidate_default_links": 4,
+    "current_ctest_run": false,
+    "retained_native_host": {
+      "qualification": "config/glm53-direct-batch-qualification.json",
+      "qualified_tests": 8,
+      "rerun": false,
+      "sha256": {
+        ".deps/glm53-mmq-host-sanitized/test_glm53_index_plan": "c6a745d9a4551b6a98b5e4e07f5073ee6519cdbfb4c53976883b775a7717cbae",
+        ".deps/glm53-mmq-host-sanitized/test_glm53_batch_graph": "a832db6a42f724a5f6ca837e1942c22538cb403f53e48d9c10b7344cacee1ade",
+        ".deps/glm53-mmq-host-sanitized/test_glm53_batch_layout": "6a84a823eee739c39f76e478b7c2e8ccada1905df6bb4d3b3848c9f7677c5044",
+        ".deps/glm53-mmq-host-sanitized/test_glm53_mmq_layout": "95939a67a4846a99ab1297e2633a06a93340b2a374a50b189aa8f5d44caa921e",
+        ".deps/glm53-mmq-host-sanitized/test_glm53_mmq_heads": "6b6ba2e00125d10807f55fee6a28e06368ef928354115376af245111eff59d44",
+        ".deps/glm53-mmq-host-sanitized/test_glm53_mmq_prepared": "428ba24e08d4975b1c3ed2dbb483fff26701e7c434a077b698f8bb84810be4c5",
+        ".deps/glm53-mmq-host-sanitized/test_glm53_executor_contract": "3c8210d7d4c6e51399e6dff3235fb932f092b5b351df2892eb664fdf8e4503e1",
+        ".deps/glm53-mmq-host-sanitized/test_glm53_session_lifetime": "1c58adce4e40876a02cf2494c931a77cdc98dcd566decd155006538cf0094ba8"
+      }
+    },
+    "retained_receipt": {
+      "path": "config/glm53-direct-batch-qualification.json",
+      "sha256": "c0dc0a9ab40aa43160d0393da48e32b5175f9148c05321efc20b145e43d94c7e"
+    },
+    "retained_host_tests_qualify_new_gpu_arithmetic": false
+  },
+  "prepared_existing_gpu_fixture": {
+    "binary": "test_glm53_kda_gpu",
+    "mode": "--prefill-only",
+    "run": false,
+    "ctest_entry": false,
+    "new_benchmark_tool": false,
+    "cases": [
+      {
+        "heads": 1,
+        "tokens": 1,
+        "split": 0,
+        "warm_state": false
+      },
+      {
+        "heads": 1,
+        "tokens": 3,
+        "split": 0,
+        "warm_state": true
+      },
+      {
+        "heads": 2,
+        "tokens": 7,
+        "split": 4,
+        "warm_state": true
+      },
+      {
+        "heads": 64,
+        "tokens": 1,
+        "split": 0,
+        "warm_state": true
+      },
+      {
+        "heads": 64,
+        "tokens": 3,
+        "split": 1,
+        "warm_state": true
+      },
+      {
+        "heads": 64,
+        "tokens": 7,
+        "split": 3,
+        "warm_state": true
+      },
+      {
+        "heads": 64,
+        "tokens": 17,
+        "split": 7,
+        "warm_state": true
+      },
+      {
+        "heads": 64,
+        "tokens": 33,
+        "split": 17,
+        "warm_state": true
+      },
+      {
+        "heads": 1,
+        "tokens": 2048,
+        "split": 1024,
+        "warm_state": true
+      }
+    ],
+    "original_gpu_full_output_state_bytes": true,
+    "whole_split_suffix_comparison": true,
+    "independent_double_recurrence": "Existing reference and tolerance unchanged",
+    "independent_tolerance": {
+      "absolute": 3e-05,
+      "relative": 3e-05
+    },
+    "all_buffer_guards_and_unchanged_inputs": true,
+    "refusal_before_mutation": "Null buffers; invalid heads/tokens; Q/K alias; short K; unaligned output",
+    "actual_2048_tokens_64_heads_qualified": false,
+    "model_forward": false,
+    "original_weights": false,
+    "bench": false
+  },
+  "evidence_sha256": {
+    "evidence/glm53-kda-align-host-r1/commands.json": "12702d4405a2dffbafa47d1ae1723c580028f791b3f83620bd12a59bdc4c2ab3",
+    "evidence/glm53-kda-align-host-r1/fixture-c17.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-kda-align-host-r1/fixture-c17.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-kda-align-host-r1/offline-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-kda-align-host-r1/offline-build.stdout": "a8351242a93facdedcc349948cf34fb8701f37877c10bd88a68ad6dd0b8c4602",
+    "evidence/glm53-kda-align-host-r2/commands.json": "13d3f3fb0073f854becf18b0a1027cebb2acf6650f9d8d500ac1acfb654e74db",
+    "evidence/glm53-kda-align-host-r2/fixture-c17.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-kda-align-host-r2/fixture-c17.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-kda-align-host-r2/offline-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-kda-align-host-r2/offline-build.stdout": "06637f647500ccf68a0a2b52254da577d58a373d00466441255796a2cc999b1f",
+    "evidence/glm53-kda-align-host-r3/commands.json": "02b812be16ac6412e3da472e0b1b995a5a8805c16f49174df1aa304a01b5008d",
+    "evidence/glm53-kda-align-host-r3/fixture-c17.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-kda-align-host-r3/fixture-c17.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-kda-align-host-r3/offline-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-kda-align-host-r3/offline-build.stdout": "fe9d7822351993e3e878cb98520fec852788369d34966cb6e3f99547cd3e8e63",
+    "evidence/glm53-kda-align-host-r4/commands.json": "cafa611e702871c31e60aea0e1522fe4861be5e66ec9b4300c4181672c5e3a43",
+    "evidence/glm53-kda-align-host-r4/fixture-c17.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-kda-align-host-r4/fixture-c17.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-kda-align-host-r4/offline-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-kda-align-host-r4/offline-build.stdout": "ad5c48c19cb4df99965aba07b89545446fe8d5bcd044dc3a5b23af8a16960a92",
+    "evidence/glm53-kda-align-source-r1/audit.py": "39661e611450037dbcd5f81b8aeb7aed2dd8e661bc495d07103ab423156508fa",
+    "evidence/glm53-kda-align-source-r1/audit.stderr": "9040cd91552ab8d3aafc6ae5c7e9f4da079828dd0001327567a1a00813431231",
+    "evidence/glm53-kda-align-source-r1/audit.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-kda-align-source-r1/commands.json": "a445fee0679e92dc3ffec1dd3f9ab34c79a7dfe01b7ef613ef75ada7c35affd4",
+    "evidence/glm53-kda-align-source-r1/git-show.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-kda-align-source-r2/audit.py": "39661e611450037dbcd5f81b8aeb7aed2dd8e661bc495d07103ab423156508fa",
+    "evidence/glm53-kda-align-source-r2/audit.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-kda-align-source-r2/audit.stdout": "dcf7870df16a26d33c60910d3732c884131b21a0b5d6b6159b0fbddc6022f87e",
+    "evidence/glm53-kda-align-source-r2/commands.json": "822e914a2d79f583aed1cefdacd7a03007be656e93cf23f94579a3bddd331f2d",
+    "evidence/glm53-kda-align-source-r2/git-show.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-kda-align-source-r2/source-association.json": "baf6e28a2526465fe02091f0206c84075902c0b93d2c67d3d74e972874130bea",
+    "evidence/glm53-kda-align-verify-r1/commands.json": "0c1466394070f75265a1c345c80e498ba859dd13dd1d35ee8e0dbfea9eff401a",
+    "evidence/glm53-kda-align-verify-r1/diff-check.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-kda-align-verify-r1/diff-check.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-kda-align-verify-r1/qwen-matrix-source.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-kda-align-verify-r1/qwen-matrix-source.stdout": "fc8bfe84cc0468f0b191e3640f5b97c073b2873ccabe82d0c166063f6436d0cc",
+    "evidence/glm53-kda-align-verify-r1/qwen-vector-source.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-kda-align-verify-r1/qwen-vector-source.stdout": "0e30d777ca5e1033def4319d83fcb66264bd950ba4b64e5846156b9aecce9e37",
+    "evidence/glm53-kda-align-verify-r1/retained-native-host-artifacts.json": "0b095c82a5eaa54812b84e21dad16961a0dea1e0becca145b7eb155bcfbe77ff"
+  },
+  "evidence_file_count": 39,
+  "evidence_bytes": 26915,
+  "build_artifacts_sha256": {
+    ".deps/glm53-mmq-candidate/test_glm53_kda_gpu": "b23c88dca770d99b84076909dee6e18e14d2c3642f608ca2a91c86f18eb27921",
+    ".deps/glm53-mmq-candidate/synapse-lie-glm53": "7433404d08beaf80074b63baebf9f62e2de0b4d72e0d77ca55630a8cdd17f855",
+    ".deps/glm53-mmq-candidate/synapse-lie-bench": "f3af2b1cf28528aadb2682a44266c956f7379ce703ba89d24e36240c3b6555aa",
+    ".deps/glm53-mmq-candidate/liblie_glm53_gpu.a": "7b4100719d687eb2a8a3b44d43f3356265d7c7f2e91c770728f3dea179dab47e",
+    ".deps/glm53-mmq-candidate/CMakeCache.txt": "6e87fff9dbf6052ba205da161d0be0c9e12f374245ab7a65288e77313d7910c1",
+    ".deps/glm53-mmq-default-host/test_glm53_kda_gpu": "ebb7a00c34a7f8fa75f0097c5e636da1b5f9cd3d37ac5a5fb2b55da9a80fd0c7",
+    ".deps/glm53-mmq-default-host/synapse-lie-glm53": "dd8b1b326461340081df44a725428e81e67876c27072a53d78b7270a4de070c5",
+    ".deps/glm53-mmq-default-host/liblie_glm53_gpu.a": "abeca4b846eb557c35248494e8962826204b29ae68b312c745299bad274159be",
+    ".deps/glm53-mmq-default-host/CMakeCache.txt": "c7552966a38665f3d334718415f5af13f96c1bcf86481a698b2d47dedea2d6f7"
+  },
+  "gpu_access": false,
+  "remote_access": false,
+  "remote_build": false,
+  "gpu_job": false,
+  "gpu_lease": false,
+  "gpu_window": false,
+  "gpu_waiter": false,
+  "gpu_reservation": false,
+  "ownership": {
+    ".157": "NONE",
+    ".155": "NONE",
+    ".161": "NONE",
+    ".158": "NONE",
+    "TB": "NONE"
+  },
+  "owner_gpu_hold": true,
+  "ordinary_glm_in_scope": false,
+  "gpu_numerical_qualified": false,
+  "persistent_state_qualified": false,
+  "model_quality_qualified": false,
+  "memory_fit_qualified": false,
+  "performance_qualified": false,
+  "goal_met": false,
+  "remaining": "Prepared/routed/head MMQ numerical comparisons and remaining Flash state review; actual GPU/state/model qualification after owner hold"
+}

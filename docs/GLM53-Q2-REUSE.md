@@ -96,7 +96,7 @@ until completed consumption. The generic safe grid still spans every assignment;
 compact/bounded routed scheduling is part of subsequent graph integration.
 [Exact Qwen numerical subset](../config/glm53-qwen-mmq-port.json).
 
-The recorded KDA gap now has three exact Flash-prefill numerical kernels from
+The recorded KDA gap now has three Flash-prefill numerical kernels from
 kyuz0 pin4738e702: preparation, recurrence and output. Persistent conv/recurrent
 state remains F32 and shared across the causal suffix; Q/K/V/gate preparation
 scratch is explicitly mutable. The copied decode kernel is unchanged; a suffix

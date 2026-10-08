@@ -18,8 +18,8 @@ WMMA/MMQ. Gate/up consume device expert IDs; down consumes distinct
 last. Flash clamp10, sigmoid/bias/tie routing, floor2^-14 and scale2.5 remain.
 Original BF16 mHC and DSA indexer projections now group four F32 token rows
 per weight read, preserving each lane's original FMA and reduction order.
-The F32 router and K128 Q8 low-rank projections retain the original scalar
-body on a multi-token grid; their remaining costs are explicit.
+The F32 router and K128 Q8 low-rank projections reuse weights across four
+tokens with the original FMA/reduction body; their remaining costs are explicit.
 The Q8_0 per-head K_B/V_B DSA projections now use the selected Qwen dense
 MMQ arithmetic with explicit channel strides; see the host-only slice below.
 
@@ -249,11 +249,31 @@ state, quality and performance gates remain open; every host stays OWN NONE.
 - Prepare the missing grouped/routed MMQ and head-strided numerical comparisons
   in existing operator fixtures; do not add another benchmark tool or alter the
   frozen original-model workload.
-- Review Flash prefill state/arithmetic against the retained original equations,
-  including the already-recorded KDA Q normalization association difference.
+- Finish reviewing Flash prefill state/arithmetic against the retained original
+  equations; the KDA query factor association is now aligned at source.
 - Qualify actual matrix/ragged outputs, full KDA/DSA states and continuation
-  quality. Tiled activation packing differs from F32. KDA prefill Q association
-  differs from saved decode. Earlier vector checks qualify neither change.
+  quality. Tiled activation packing differs from F32. The corrected KDA query
+  expression still needs actual GPU/state comparisons. Earlier vector checks
+  qualify neither tiled arithmetic nor the layer-wise recurrent execution.
+
+## KDA query association, source correction only
+
+The initial exact prefill extraction computed (query*inverse_norm)*dimension_scale.
+The retained decode computes query*(inverse_norm*dimension_scale). These F32
+expressions round different intermediates. Prefill now retains the decode's
+association; no new precision, weight, persistent-state format or buffer is added.
+The rest of all three prefill numerical bodies and the original decode remain
+byte-identical to the prior source after this one statement is accounted for.
+
+The existing test_glm53_kda_gpu --prefill-only mode prepares every output and
+convolution/recurrent state byte against original token-wise GPU execution,
+including warm state and a resumed suffix. An independent double recurrence
+retains its original3e-5+3e-5*abs(expected) tolerance. Whole/split suffixes,
+guards, unchanged inputs and refusal-before-mutation are included.
+Actual64-head cases cover1/3/7/17/33 tokens; a one-head case covers2048 tokens.
+These are synthetic operator checks, not a complete2048-token64-head model
+qualification. The fixture is compiled, unrun, and not registered in CTest.
+[Source audit and offline compilation](../config/glm53-kda-align-qualification.json).
 
 No GPU admission follows from completing a source slice. Any later routed-grid
 change needs Flash-specific component/profile evidence after the owner hold

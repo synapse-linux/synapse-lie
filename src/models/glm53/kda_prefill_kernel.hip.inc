@@ -1,7 +1,8 @@
 /* SPDX-License-Identifier: MIT
  * Copyright (c) 2026 The ds4.c authors
  * Copyright (c) 2023-2026 The ggml authors
- * Exact Flash-only prefill numerical kernels, kyuz0 pin4738e702.
+ * Flash-only prefill numerical kernels, kyuz0 pin4738e702, with Q
+ * normalization association aligned to the retained original decode body.
  * See config/glm53-kda-prefill-port.json and THIRD_PARTY_GLM.md.
  */
 __global__ static void glm53_rocm_kda_prefill_prepare_kernel(
@@ -81,8 +82,8 @@ __global__ static void glm53_rocm_kda_prefill_prepare_kernel(
         k_total = lane < 4u ? reduce_k[lane] : 0.0f;
         q_total = glm53_rocm_lane0(warp_sum_f32(q_total));
         k_total = glm53_rocm_lane0(warp_sum_f32(k_total));
-        q[index] = sq[tid] * rsqrtf(q_total + 1.0e-6f) *
-                   0.08838834764831845f;
+        q[index] = sq[tid] * (rsqrtf(q_total + 1.0e-6f) *
+                             0.08838834764831845f);
         k[index] = sk[tid] * rsqrtf(k_total + 1.0e-6f);
         __syncthreads();
     }

@@ -175,6 +175,8 @@ lie_status lie_glm53_gpu_kda(lie_glm53_gpu *, lie_glm53_gpu_buffer *const *, uin
  * [tokens,heads,128]; beta[ tokens,heads ]. CONV and STATE are a single
  * shared frontier (9*projection and128*projection F32 respectively).
  * Q/K/V/GATE are mutable preparation scratch; persistent state remains F32.
+ * Q normalization multiplies its two scale factors before the query value,
+ * matching the original decode association; GPU byte parity is still open.
  * Every extent/alias is checked before any state mutation, then three ordered
  * kernels execute. Public session/frontier publication remains caller-owned.
  * Numerical, whole-model and performance acceptance remain unqualified. */

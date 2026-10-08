@@ -105,7 +105,14 @@ cleanup:
     for (unsigned i=0;i<GLM_KDA_BUFFERS;++i) free(host[i]);
     free(conv); free(state); free(out); return failed;
 }
-int main(void) {
+#include "glm53_kda_prefill_gpu.inc"
+int main(int argc, char **argv) {
+    if (argc==2 && !strcmp(argv[1],"--prefill-only"))
+        return prefill_only();
+    if (argc!=1) {
+        fprintf(stderr,"Usage: test_glm53_kda_gpu [--prefill-only]\n");
+        return 2;
+    }
     if (run(1,0) || run(2,1) || run(64,1)) return 1;
     puts("GLM KDA GPU synthetic operator passes; no model forward or performance claim");
     return 0;

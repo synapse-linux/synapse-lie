@@ -220,10 +220,15 @@ and recurrent buffers hold one shared F32 frontier, not one state per token.
 Preparation mutates Q/K/V/gate scratch, then recurrence walks the whole suffix,
 then output normalization runs per token/head. Owners/extents/readonly/aliases
 are checked before launch; completion follows the existing scope contract.
-Three exact Flash-only numerical kernels are selected after the preceding
+Three Flash-only numerical kernels are selected after the preceding
 LIE/Qwen/Gufo KDA gap. At the initial006fb3b8 checkpoint neither numerical
 port is yet wired into session prefill; the subsequent7f733d47 layer-wise
 candidate now connects both, with the remaining gates described above.
+The query normalization now groups inverse norm and the fixed dimension scale
+before multiplying the query, matching the original decode association.
+The other selected prefill equations and original decode source are unchanged.
+Whole/split suffix numerical/state checks are prepared in the existing KDA
+GPU fixture and remain unrun; this source correction proves no GPU byte parity.
 GPU arithmetic/state/model/quality/performance gates remain open.
 [Matrix source receipt](../config/glm53-qwen-mmq-port.json),
 [KDA source receipt](../config/glm53-kda-prefill-port.json).

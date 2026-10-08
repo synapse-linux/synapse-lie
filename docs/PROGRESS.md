@@ -1,5 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash KDA query association corrected without GPU use —2026-10-08.
+The prefill extraction rounded (query*inverse_norm)*dimension_scale, while the
+retained decode groups the two scale factors first. Prefill now matches that
+original F32 association. An exact body audit accounts for one numerical
+statement; all other prefill equations and original decode are unchanged.
+The initial byte audit exit1 caught a removed trailing blank line; restoring
+the original bytes makes the unchanged-body assertion pass without weakening it.
+A binary32 expression illustration is not GPU arithmetic or quality evidence.
+The existing KDA GPU fixture now prepares original-token-wise vs whole/split
+suffix output and full convolution/recurrent-state bytes, warm states, guards,
+unchanged inputs and refusal-before-mutation. The independent double recurrence
+and original3e-5 tolerance are unchanged. Actual64-head cases reach33 tokens;
+the2048-token case has one head. No full-model/actual2048-by64 acceptance follows.
+Candidate/default offline gfx1151 linkage and strict C17 fixture compilation
+pass. Prior eight native ASan/UBSan/LSan host executables remain hash-identical;
+their saved host-only receipts are reused without rerun. The GPU fixture is
+compiled, not run, and no new benchmark tool or CTest GPU entry is introduced.
+No remote/GPU/model access, job, lease, window, waiter or reservation occurs.
+The owner hold stays in force on every host; arithmetic/state/quality/fit/rates
+remain unqualified. Next are prepared/routed/head MMQ numerical comparisons
+and the remaining Flash state review.
+[Exact source, commands and limitations](../config/glm53-kda-align-qualification.json).
+
 Q8 K128/F32 router batch source aligned without GPU use —2026-10-08.
 The remaining68 KDA F_B/G_B Q8_0 low-rank and42 F32 router projections per
 block now reuse weights over four tokens. The FMA/warp reduction body matches

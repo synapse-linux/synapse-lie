@@ -10,8 +10,8 @@
   "last_line": 963,
   "selected_sha256": "36df6dd8345ff35ad423e9cf1afd3e81ab42333e4a2abb96f40496996f49142f",
   "destination": "src/models/glm53/kda_prefill_kernel.hip.inc",
-  "destination_sha256": "99751343c470563468f73675975036ec54e56d7a1826c97a9d865a15411e23e6",
-  "arithmetic_changes": false,
+  "destination_sha256": "b4118ec5d066969c8c7a0e9aa11209882d570bb0da429c18b60d66104faf39b0",
+  "arithmetic_changes": true,
   "scope": "Three Flash KDA prefill numerical kernels only; LIE owns C17 graph/state and buffer/stream/completion, no ds4 tensor/allocator/executor/host launcher",
   "owner_reference_order": "LIE/Qwen then independently pinned Gufo: GDN differs from KDA and no retained KDA implementation; kyuz0 Flash-specific gap only",
   "preceding_level_evidence": "config/glm53-reference-policy.json",
@@ -27,5 +27,25 @@
   "gpu_qualified": false,
   "model_qualified": false,
   "performance_qualified": false,
-  "gpu_run": false
+  "gpu_run": false,
+  "initial_destination_sha256": "99751343c470563468f73675975036ec54e56d7a1826c97a9d865a15411e23e6",
+  "adaptations": [
+    {
+      "kernel": "glm53_rocm_kda_prefill_prepare_kernel",
+      "change": "Group inverse norm and dimension scale before query multiplication",
+      "before": "(query * inverse_norm) * dimension_scale",
+      "after": "query * (inverse_norm * dimension_scale)",
+      "reason": "Match retained original decode F32 intermediate association",
+      "other_prefill_numerical_source_unchanged": true,
+      "decode_source_unchanged": true,
+      "gpu_byte_parity_qualified": false
+    }
+  ],
+  "prepared_existing_gpu_fixture": {
+    "path": "tests/glm53_kda_gpu.c",
+    "include": "tests/glm53_kda_prefill_gpu.inc",
+    "mode": "--prefill-only",
+    "run": false,
+    "ctest_entry": false
+  }
 }
