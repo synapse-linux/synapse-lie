@@ -9,12 +9,19 @@ those checks until remaining conversion is complete.
 [Current loading contract](CUDA-NATIVE-WEIGHT-LOADING.md). Earlier qualification
 descriptions below retain their recorded source scopes only.
 
+Native SDK serial source selects the original capacity formulas and emits a
+separate `capacity` receipt before loading. `accounted_bytes` has explicit
+`original-model-capacity-estimate` scope there; conservative owner bounds remain
+diagnostics. The observed receipt supplies engine table-lock budget/estimate.
+Automatic GB10 idle workspace selection and final installed-model acceptance
+remain. [Capacity and field meanings](CUDA-CAPACITY.md).
+
 The serial client now selects shared complete-table cold loading: early notified
 pipeline, page reads at the PLE weight-loading point, full retirement before
 State and conditional locks in engine phase PAGES before graphs. The client
 only drives shared lifecycle/wake APIs. Temporary cold reader memory/stacks are
 included in admission and reported separately from sparse gather. Original
-current native weight-reader/GPU overlap qualification, exact capacity formulas and full SDK/model/performance
+Current native weight-reader/GPU overlap qualification, capacity acceptance and full SDK/model/performance
 acceptance remain. [Cold loading contract](CUDA-SERIAL-LOADING.md).
 
 `synapse-lie-bench --gdn-flow serial` now selects the actual shared C17 serial
@@ -59,9 +66,11 @@ execution before the client starts GPU work. Sampled returned rows and physical
 positions are preserved in the report. Successful HOST fixtures do not establish
 these real numerical/SDK paths.
 
-The CLI ceiling is 1M positions, subject to the selected model's actual context
-and whole-family budgets. Original room requires
-`prompt_rows+output_limit+depth+1<=capacity`. Metadata planning includes complete
+The CLI ceiling is 1M logical positions, subject to the selected model's actual
+context and whole-family budgets. Native SDK serial `--context N` is the logical
+prompt-plus-reply window; State capacity is `N+depth+1`, including depth0's one
+extra slot. Original room requires `prompt_rows+output_limit<=N`. Earlier HOST
+fixture clients retain their physical-context convention. Metadata planning includes complete
 primary and optional twin State, four prefixes plus an in-flight snapshot,
 cache/request/graph/fallback metadata and actual client output/probability
 storage. QSA stride follows full State capacity. Opaque SDK/allocator storage

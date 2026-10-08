@@ -116,11 +116,16 @@ static lie_status serial_client_create(const struct bench_options *o,const struc
     lie_wake_options wake={10,lie_wake_storage()+lie_cuda_completion_storage()};
     r=lie_cuda_completion_create(b->stream,&wake,&b->completion,e);if(r!=LIE_OK)return r;
     lie_cuda_qwen_serial_engine_options options=p->serial;
-    options.serial.resources.device_budget_bytes=options.serial.resources.pinned_budget_bytes=options.serial.resources.metadata_budget_bytes=o->budget;
+#ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
+    uint64_t page_budget=p->capacity_receipt.budget_bytes,page_estimate=p->capacity_receipt.total_bytes_estimate;
+#else
+    uint64_t page_budget=o->budget,page_estimate=p->accounted-p->table_startup.total_bytes+p->table_startup.own_bytes;
+#endif
+    options.serial.resources.device_budget_bytes=options.serial.resources.pinned_budget_bytes=options.serial.resources.metadata_budget_bytes=page_budget;
     lie_cuda_qwen_serial_cache_markers markers={1,sizeof(markers),b->opener_count,b->assistant_count,b->marker_openers,b->marker_assistant};
     r=lie_cuda_qwen_serial_engine_create_tables(w,memory,io,pipeline,b->completion,&options,
-        o->marker_openers_file || o->marker_assistant_file?&markers:NULL,o->budget,
-        p->accounted-p->table_startup.total_bytes+p->table_startup.own_bytes,&b->engine,e);if(r!=LIE_OK)return r;
+        o->marker_openers_file || o->marker_assistant_file?&markers:NULL,page_budget,
+        page_estimate,&b->engine,e);if(r!=LIE_OK)return r;
     b->deadline=now_ns()+(uint64_t)o->timeout*UINT64_C(1000000000);return serial_drive(b,notice,1,e);
 }
 static int close_serial_bench(lie_serial_bench **out,lie_wake *notice,uint32_t failed,lie_error *e) {

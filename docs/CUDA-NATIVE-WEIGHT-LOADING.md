@@ -119,10 +119,14 @@ preparation envelope. It sums all potential run lifetimes rather than assuming
 that unused started reads immediately disappear. Physical native segment
 reservation is charged once to the shared pool and remains separately bounded.
 
-Client accounting separates common storage and the maximum of cold and serving
-scopes. Its cold estimate is explicitly a conservative all-runs bound; it can
-refuse a workload the original dynamic capacity formula accepts. This is not the
-finished original estimator, actual memory-fit evidence or a 256K/1M claim.
+Cold owners retain their conservative all-runs finite bounds. Following
+`c8253a19`, the actual native serial client source selects original indexed
+header/geometry capacity policy for context admission and table lock room;
+the conservative owner sum remains a separate diagnostic. Native `--context`
+is logical, and physical State capacity adds depth+1. Original receipt uses
+resident plus max(loading,cache/workspace) and separate mapped payload.
+This is uncompiled/unqualified source, not actual memory fit or a 256K/1M claim.
+[Capacity source and selected budgets](CUDA-CAPACITY.md).
 
 `weight_loading_retired` reports calibration and original timed-load nanoseconds,
 actual cold workers started/retired, submitted runs, named ahead/direct gets,
@@ -134,7 +138,7 @@ preparation I/O, never additional model-forward threads or a reactive speedup.
 
 ## Remaining conversion and acceptance
 
-Exact original startup/serving estimates, GPU parameter/shared RoPE array
+Automatic idle prompt workspace, GPU parameter/shared RoPE array
 ownership, SDK capture/private pools and
 installed tokenizer/Triton LSE/XGrammar artifacts remain. Retained numerical
 packing/dequantization launch/intermediate equivalence still needs final SDK

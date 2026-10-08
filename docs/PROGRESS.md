@@ -1,6 +1,41 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original capacity formulas and native admission source — 2026-10-08
+
+Following `c8253a19`, shared C17 capacity policy now implements original
+binary-search fit, startup refusal, mapped-page/default-context selection,
+explicit native/nonfit refusal, rank setting agreement and fitting/largest
+minimums. Qwen metadata supplies indexed world1 header transforms, exact
+64-row/F32/duplicate-head estimates and original numeric group keys, plus
+serial keep5/64-row and indexed multi keep8/first256 geometry coefficients.
+Resident plus max(loading,cache/workspace) is distinct from reclaimable mapped
+table payload. No payload/hash/map/GPU operation occurs during these plans.
+
+The SDK native serial client source selects this original model estimate for
+context admission and post-State/pre-graph table lock room. All-run owner
+bounds remain finite diagnostics rather than model-capacity refusal. Before
+loading, execution source applies declared/observed budget minimum, original
+unified page room and discrete host staging reserve, then supplies that effective
+budget to the shared pool. The exact receipt reaches the shared serial engine
+without subtracting transient table-reader bytes. No extra inference worker,
+compute queue or reactive-speedup claim is introduced.
+
+Native serial `--context` now denotes the logical prompt/reply window; the
+actual State and estimator both add depth+1 reserve slots, including depth0.
+Legacy fixture flows keep their historical convention. JSONL reports original
+weight/loading/cache/startup/serving/total/mapped estimates, restart/resident
+windows and whether memory was observed; conservative owner bounds are separate.
+Generic policy and Qwen geometry are reusable by HTTP and other clients.
+
+These changes are source only and remain uncompiled/untested. No configure,
+build, CTest, sanitizer, GPU/remote run or model access occurred. Tests remain
+deferred by the owner's repeated instruction. GPU array/frequency ownership,
+automatic idle prompt workspace, SDK capture/private pools and installed
+artifacts remain before the grouped acceptance/performance campaign.
+[Capacity source contract](CUDA-CAPACITY.md),
+[conversion checklist](ALGORITHM-PARITY.md#source-conversion-and-integration-checklist).
+
 ## Original separate table mappings and lock rollback source — 2026-10-08
 
 Following `93e40168`, the native deferred PLE path selects three distinct

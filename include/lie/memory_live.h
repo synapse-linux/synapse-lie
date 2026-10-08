@@ -26,6 +26,10 @@ typedef struct {
  * selected available + reserved - allocated. Unrepresentable uint64 results
  * refuse without modifying outputs; counters do not constitute real loans. */
 lie_status lie_memory_live_calculate(const lie_memory_live_options *,const lie_memory_live_observation *,lie_memory_live_result *,lie_error *);
+/* Original discrete host_stream_bytes: subtract 2 GiB by default, or the
+ * explicit original host reserve, from a known host MemAvailable observation.
+ * Caller handles unknown host memory separately; this acquires no resources. */
+lie_status lie_memory_live_host_staging(const lie_memory_live_options *,uint64_t host_total,uint64_t host_available,uint64_t *,lie_error *);
 /* Locale-neutral bounded ASCII decimal/exponent option. NULL/whitespace means
  * the default reserve. No environment mutation. Caller may supply the original
  * TENSORFOLD_MEMORY_RESERVE_GIB value. Outputs stay unchanged on errors. */

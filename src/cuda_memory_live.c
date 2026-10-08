@@ -18,6 +18,13 @@ lie_status lie_cuda_memory_available(const lie_memory_live_options *o,lie_memory
     if(!out)return fail(e,LIE_INVALID,"Missing CUDA available memory result");
     lie_memory_live_observation v;lie_status r=observe(o,&v,e);return r==LIE_OK?lie_memory_live_calculate(o,&v,out,e):r;
 }
+lie_status lie_cuda_memory_available_observation(const lie_memory_live_options *o,lie_memory_live_observation *raw,lie_memory_live_result *out,lie_error *e) {
+    if(!raw || !out)return fail(e,LIE_INVALID,"Missing original capacity memory observation outputs");
+    uintptr_t a=(uintptr_t)raw,b=(uintptr_t)out;
+    if(a<=b?b-a<sizeof(*raw):a-b<sizeof(*out))return fail(e,LIE_INVALID,"Capacity memory observation outputs overlap");
+    lie_memory_live_observation v;lie_memory_live_result r;lie_status s=observe(o,&v,e);if(s!=LIE_OK)return s;
+    s=lie_memory_live_calculate(o,&v,&r,e);if(s==LIE_OK) {*raw=v;*out=r;}return s;
+}
 lie_status lie_cuda_memory_live_snapshot(lie_cuda_memory *m,const lie_memory_live_options *o,lie_memory_live_result *out,lie_error *e) {
     if(!m || !out)return fail(e,LIE_INVALID,"Missing shared CUDA live memory owner or result");
     if(!pthread_equal(m->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"CUDA live memory belongs to another thread");

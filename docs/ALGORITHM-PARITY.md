@@ -55,7 +55,8 @@ consumers and all typed component/decoder/MTP preparation bodies. Full-head
 reread and original GPU draft-row selection source is present. Norm cast/add
 and shared-router product/add preserve separate arithmetic stages. Complete
 native loading/current-next/two-event selection is now connected in source;
-exact capacity/GPU-array ownership remains functional work. Original separate
+Original fixed-parameter capacity formulas and native admission are now wired
+in source; automatic idle prompt workspace and GPU-array ownership remain work. Original separate
 table mapping and forward lock rollback are connected in source, unqualified.
 Original GDN channel intermediates, GPU norm calibration,
 global RoPE preparation and the shared two-event owner now have implementation
@@ -104,8 +105,12 @@ the actual-client checklist above; they do not replace its acceptance gates.
   absolute pinned-file read offsets and complete mapping metadata admission.
 - [x] Forward lock rollback/unlock with exact remaining interval and retained
   component mappings after failed retirement; physical OS acceptance is pending.
-- [ ] Original peak-capacity, GPU parameter/shared-frequency array ownership
-  and installed capture/private-pool semantics.
+- [x] Shared original fixed-parameter peak-capacity/fit/receipt policy and Qwen
+  world1 header/serial/indexed geometry, selected by native context admission
+  and table-lock eligibility. Native context is logical and reserves depth+1
+  physical slots; conservative owner bounds are reported separately.
+- [ ] Original automatic GB10 idle prompt workspace selection, GPU parameter/
+  shared-frequency array ownership and installed capture/private-pool semantics.
 - [ ] Installed tokenizer, Triton LSE and XGrammar integration acceptance.
 - [ ] Grouped HOST/sanitizer/CUDA/model correctness and matched performance
   acceptance, explicitly deferred until functional integration is complete.
@@ -126,8 +131,9 @@ C17 startup/request/decode path: complete Reader/ReadAhead/preparation and table
 startup, then read/reader retirement, State, conditional locks and graphs/warm.
 The new path has not been compiled or tested; earlier HOST/ASan controls qualify
 their historical source scopes only. Separate component-map/lock source is
-selected but physical OS acceptance remains. Exact original capacity formulas,
-GPU parameter/shared-frequency ownership and installed SDK semantics remain. No whole
+selected but physical OS acceptance remains. Fixed-parameter capacity source
+is selected; automatic idle workspace, GPU parameter/shared-frequency ownership
+and installed SDK semantics remain. No whole
 algorithmic, installed SDK/original model or matched performance acceptance
 follows from these controls. [Current loading scope](CUDA-SERIAL-LOADING.md).
 

@@ -12,11 +12,16 @@ The source is uncompiled and untested: the owner postponed builds/tests until
 functional integration is complete. Native table startup now creates separate
 read-only shared words/scales/biases mappings, followed by each first-use whole
 file for gather. Forward lock rollback retains its exact remaining interval on
-unlock failure. Original capacity formulas, GPU parameter/frequency array
-ownership, SDK capture and installed artifacts remain work; no
+unlock failure. Shared C17 capacity source now selects original header transforms,
+serial/indexed geometry, startup/serving peak, context fit and table-lock room.
+Native serial `--context` is the logical prompt/reply window; physical cache
+capacity adds `depth+1`. Conservative owner bounds remain diagnostics rather
+than original capacity admission. GPU parameter/frequency array ownership,
+SDK capture and installed artifacts remain work; no
 whole-engine numerical or performance acceptance is claimed.
 [Native loading contract](docs/CUDA-NATIVE-WEIGHT-LOADING.md),
 [source scope](docs/CUDA-WEIGHT-READ-AHEAD.md).
+[Capacity source and receipt](docs/CUDA-CAPACITY.md).
 
 The earlier qualified serial loader selected the original C17 O_DIRECT Reader for raw
 embedding upload: 64 MiB pieces, two pinned slots, alternating event reuse and

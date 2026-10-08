@@ -6,6 +6,9 @@
 #include "lie/qwen_draft_weights.h"
 #include "lie/token_ids.h"
 #include "lie/cuda_qwen_weight_loading.h"
+#ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
+#include "lie/qwen_capacity.h"
+#endif
 #ifdef LIE_CUDA_COLLECTIVE
 #include "lie/cuda_qwen_collective.h"
 #include "lie/cuda_qwen_requests.h"
@@ -215,6 +218,13 @@ struct bench_plan {
     uint64_t resident,accounted,draft_metadata;
     uint32_t draft_rows;
     uint32_t cache_reserve,cache_capacity,qsa_blocks;
+#ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
+    lie_capacity_weights capacity_weights;
+    lie_qwen_capacity_geometry capacity_geometry;
+    lie_capacity_plan capacity_plan;
+    lie_capacity_receipt capacity_receipt;
+    uint64_t conservative_resource_bound;
+#endif
 #ifdef LIE_CUDA_COLLECTIVE
     lie_cuda_qwen_collective_options collective;
     lie_cuda_qwen_collective_sizes collective_sizes;
@@ -224,6 +234,25 @@ struct bench_plan {
 #endif
 };
 static int add(uint64_t *a,uint64_t b) { if(*a>UINT64_MAX-b)return 0;*a+=b;return 1; }
+#ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
+static lie_status capacity_decide(const struct bench_options *o,uint32_t native,uint64_t budget,uint32_t has_room,uint64_t room,struct bench_plan *p,lie_error *e) {
+    lie_capacity_options options={.abi_version=1,.struct_bytes=sizeof(options),.native_window=native,.explicit_context=1,
+        .has_page_room=has_room,.requested_context=o->context,.budget_bytes=budget,.page_room_bytes=room,.weights=p->capacity_weights,
+        .geometry={p->capacity_geometry.reserve,0,&p->capacity_geometry,lie_qwen_capacity_bytes_at}};
+    lie_capacity_plan plan;lie_status r=lie_capacity_make_plan(&options,&plan,e);if(r!=LIE_OK)return r;
+    uint32_t window,largest;r=lie_capacity_choose(&plan,NULL,0,&window,&largest,e);if(r!=LIE_OK)return r;
+    lie_capacity_receipt receipt;r=lie_capacity_get_receipt(&plan,window,largest,&receipt,e);if(r!=LIE_OK)return r;
+    p->capacity_plan=plan;p->capacity_receipt=receipt;p->accounted=receipt.total_bytes_estimate;return LIE_OK;
+}
+static void capacity_report(FILE *out,const struct bench_plan *p,uint32_t observed) {
+    const lie_capacity_receipt *r=&p->capacity_receipt;
+    fprintf(out,"{\"event\":\"capacity\",\"scope\":\"original-indexed-world1\",\"memory_observed\":%s,\"native_window\":%u,\"requested_context\":%"PRId64",\"explicit_context\":true,\"context_window\":%u,\"cache_slots\":%u,\"budget_bytes\":%"PRIu64",\"weight_bytes_estimate\":%"PRIu64",\"loading_bytes_estimate\":%"PRIu64",\"mapped_table_bytes\":%"PRIu64",\"cache_workspace_bytes_estimate\":%"PRIu64",\"startup_peak_bytes_estimate\":%"PRIu64",\"serving_peak_bytes_estimate\":%"PRIu64",\"total_bytes_estimate\":%"PRIu64",\"full_mapped_working_set_bytes_estimate\":%"PRIu64",\"mapped_pages_reclaimable\":true,\"mapped_tables_resident\":%s,\"largest_window\":%u,\"resident_window\":%u,\"conservative_resource_bound_bytes\":%"PRIu64"}\n",
+        observed?"true":"false",r->native_window,r->requested_context,r->context_window,r->cache_slots,r->budget_bytes,
+        r->weight_bytes_estimate,r->loading_bytes_estimate,r->mapped_table_bytes,r->cache_workspace_bytes_estimate,
+        r->startup_peak_bytes_estimate,r->serving_peak_bytes_estimate,r->total_bytes_estimate,r->full_mapped_working_set_bytes_estimate,
+        r->mapped_tables_resident<0?"null":r->mapped_tables_resident?"true":"false",r->largest_window,r->resident_window,p->conservative_resource_bound);
+}
+#endif
 static lie_status plan(const struct bench_options *o,const lie_qwen_model_weights *host,uint32_t n,struct bench_plan *p,lie_error *e) {
     const lie_qwen_mlx_config *c=lie_qwen_model_weights_config(host);
     if(!c || o->context>c->context || n>o->context-o->outputs)return LIE_INVALID;
@@ -254,12 +283,14 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
     p->session.device_budget_bytes=p->sizes.device_bytes;p->session.pinned_budget_bytes=p->sizes.pinned_bytes;p->session.host_budget_bytes=p->sizes.host_bytes;
 #ifdef LIE_CUDA_COLLECTIVE
     if(o->original_gdn==3) {
+#ifndef LIE_CUDA_NATIVE_WEIGHT_LOADING
         if((uint64_t)n+o->outputs+o->mtp_depth+1>o->context)return LIE_RESOURCE_LIMIT;
         p->cache_capacity=o->context;
         p->qsa_blocks=(o->context+c->index_ratio-1)/c->index_ratio;
+#endif
         p->serial=(lie_cuda_qwen_serial_engine_options){.abi_version=1,.struct_bytes=sizeof(p->serial),.graphs=o->graphs,
             .serial={.abi_version=1,.struct_bytes=sizeof(lie_cuda_qwen_serial_options),.prefetch=1,
-                .resources={1,sizeof(lie_cuda_qwen_serial_resource_options),o->context,o->mtp_depth,o->chunk,o->kv_bits==16?0:8,UINT64_MAX,UINT64_MAX,UINT64_MAX}},
+                .resources={1,sizeof(lie_cuda_qwen_serial_resource_options),p->cache_capacity,o->mtp_depth,o->chunk,o->kv_bits==16?0:8,UINT64_MAX,UINT64_MAX,UINT64_MAX}},
             .request={1,sizeof(lie_cuda_qwen_serial_request_options),o->outputs,0,o->confidence}};
         lie_cuda_qwen_serial_cache_markers markers={1,sizeof(markers),o->marker_opener_count,o->marker_assistant_count,o->marker_openers_ids,o->marker_assistant_ids};
         r=lie_cuda_qwen_serial_engine_plan(host,&p->serial,&markers,!o->draft,&p->serial_sizes,e);if(r!=LIE_OK)return r;
@@ -366,7 +397,8 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
     if(o->original_gdn==3) {
         /* Reader/ReadAhead/packing/page scratch retire before State. Resident
          * weights, sparse pipeline, notice and pool metadata span both phases.
-         * The cold numerical estimate remains the explicit conservative bound. */
+         * Retain the conservative owner bound for diagnostics. Original model
+         * capacity admission below uses its own resident/staging/geometry. */
         uint64_t cold=p->weight_loading.device_bytes-p->resident;
         if(!add(&cold,p->weight_loading.host_bytes) ||
            !add(&cold,p->table_startup.total_bytes-p->table_startup.own_bytes) ||
@@ -374,7 +406,11 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
            !add(&p->accounted,p->resident) || !add(&p->accounted,p->draft_metadata) ||
            !add(&p->accounted,io) || !add(&p->accounted,(uint64_t)p->io.workers*LIE_IO_WORKER_STACK_BYTES) ||
            !add(&p->accounted,(uint64_t)(o->context-o->outputs)*4) || !add(&p->accounted,p->table_startup.own_bytes))return LIE_RESOURCE_LIMIT;
-        return LIE_OK;
+        p->conservative_resource_bound=p->accounted;
+        r=lie_qwen_capacity_weight_plan(host,o->mtp_depth!=0,&p->capacity_weights,e);if(r!=LIE_OK)return r;
+        lie_qwen_capacity_options capacity={o->users,o->mtp_depth,o->chunk,o->kv_bits};
+        r=lie_qwen_capacity_geometry_plan(c,&capacity,&p->capacity_geometry,e);if(r!=LIE_OK)return r;
+        return capacity_decide(o,c->context,o->budget?o->budget:UINT64_MAX,0,0,p,e);
     }
 #endif
     if(!add(&p->accounted,p->weights.device_budget_bytes) || !add(&p->accounted,p->weights.staging_budget_bytes) ||
@@ -588,7 +624,8 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     fprintf(out,"{\"event\":\"plan\",\"schema\":\"%s\",\"engine\":\"lie-owned-cuda\",\"prompt_tokens\":%u,\"output_limit\":%u,\"context\":%u,\"chunk\":%u,\"concurrency\":%u,\"kv_bits\":%u,\"weights_bytes\":%"PRIu64",\"loading_peak_device_bytes\":%"PRIu64",\"loading_staging_bytes\":%"PRIu64",\"session_device_bytes\":%"PRIu64",\"session_pinned_bytes\":%"PRIu64",\"session_host_bytes\":%"PRIu64",\"accounted_bytes\":%"PRIu64",\"memory_budget_bytes\":%"PRIu64",\"io_workers\":%u,\"io_worker_stack_bytes\":%"PRIu64",\"metadata_only\":%s",o->resident?"synapse-lie.cuda-bench.v2":"synapse-lie.cuda-bench.v1",n,o->outputs,o->context,p.session.max_rows,o->users,o->kv_bits,p.resident,p.weights.device_budget_bytes,p.weights.staging_budget_bytes,p.sizes.device_bytes,p.sizes.pinned_bytes,p.sizes.host_bytes,p.accounted,o->budget,p.io.workers,(uint64_t)p.io.workers*LIE_IO_WORKER_STACK_BYTES,o->plan_only?"true":"false");
     fprintf(out,",\"weight_groups\":%u,\"mtp_weight_groups\":%u",lie_qwen_model_weights_groups(host),lie_qwen_model_weights_mtp(host)?1u:0u);
 #ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
-    if(o->original_gdn==3)fprintf(out,",\"weight_loading\":\"native-gpu\",\"weight_admission\":\"conservative-all-runs-bound\",\"cold_read_workers\":%u,\"cold_layer_window\":2,\"cold_max_events\":%u,\"cold_host_bound_bytes\":%"PRIu64",\"cold_preparation_device_bound_bytes\":%"PRIu64",\"cold_read_host_bound_bytes\":%"PRIu64",\"cold_read_device_bound_bytes\":%"PRIu64",\"cpu_weight_staging_bytes\":0",
+    if(o->original_gdn==3)fputs(",\"accounted_scope\":\"original-model-capacity-estimate\",\"owner_bounds_are_capacity_admission\":false",out);
+    if(o->original_gdn==3)fprintf(out,",\"weight_loading\":\"native-gpu\",\"weight_admission\":\"original-indexed-capacity\",\"cold_read_workers\":%u,\"cold_layer_window\":2,\"cold_max_events\":%u,\"cold_host_bound_bytes\":%"PRIu64",\"cold_preparation_device_bound_bytes\":%"PRIu64",\"cold_read_host_bound_bytes\":%"PRIu64",\"cold_read_device_bound_bytes\":%"PRIu64",\"cpu_weight_staging_bytes\":0",
         LIE_WEIGHT_AHEAD_WORKERS,p.weight_loading.max_events,p.weight_loading.host_bytes,p.weight_loading.preparation_device_bound,p.weight_loading.read_host_bound,p.weight_loading.read_device_bound);
 #endif
     fprintf(out,",\"draft_head_rows\":%u,\"draft_metadata_bytes\":%"PRIu64,p.draft_rows,p.draft_metadata);
@@ -600,7 +637,7 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     if(o->original_gdn==2)fprintf(out,",\"prefill_schedule\":\"original-priority\",\"decode_share\":%.17g",o->decode_share);
     if(o->original_gdn==2)fputs(",\"sampling_position\":\"absolute-state-position\"",out);
     if(o->original_gdn==2)fputs(",\"prefetch_schedule\":\"original-selected-prompt\"",out);
-    if(o->original_gdn==3)fprintf(out,",\"serial_engine\":true,\"physical_vocabulary\":%u,\"serial_client_metadata_bytes\":%"PRIu64",\"graphs\":%s,\"prefix_cache\":\"%s\",\"context_window\":%u,\"runtime_sdk_bytes_unknown\":true,\"prefill_schedule\":\"original-serial\",\"sampling_position\":\"absolute-state-position\",\"prefetch_schedule\":\"original-selected-prompt\"",lie_qwen_model_weights_config(host)->vocab,p.serial_client_bytes,o->graphs?"true":"false",o->prefix_reuse?"reuse":"fresh",o->context-o->mtp_depth-1);
+    if(o->original_gdn==3)fprintf(out,",\"serial_engine\":true,\"physical_vocabulary\":%u,\"serial_client_metadata_bytes\":%"PRIu64",\"graphs\":%s,\"prefix_cache\":\"%s\",\"context_window\":%u,\"runtime_sdk_bytes_unknown\":true,\"prefill_schedule\":\"original-serial\",\"sampling_position\":\"absolute-state-position\",\"prefetch_schedule\":\"original-selected-prompt\"",lie_qwen_model_weights_config(host)->vocab,p.serial_client_bytes,o->graphs?"true":"false",o->prefix_reuse?"reuse":"fresh",p.cache_capacity-o->mtp_depth-1);
 #endif
     fprintf(out,",\"cache_policy\":\"%s\",\"cache_initial_positions\":%u,\"cache_growth_positions\":%u,\"cache_admission_extra_positions\":%u",o->original_gdn==3?"original-full-state":o->original_gdn?"native-dynamic":"fixed",o->original_gdn==3?p.cache_capacity:o->original_gdn && p.cache_capacity>256?256:p.cache_capacity,o->original_gdn && o->original_gdn!=3?8192:0,o->original_gdn && o->original_gdn!=3?8:0);
     fprintf(out,",\"memory_policy\":\"%s\",\"compute_queue\":\"%s\",\"memory_metadata_bytes\":%"PRIu64,o->original_gdn?"shared-native-pool":"private-arenas",o->original_gdn?"shared-ordered":"private-per-session",p.memory_metadata);
@@ -609,6 +646,9 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
             p.pipeline_sizes.tables*o->io_workers,(uint64_t)p.pipeline_sizes.tables*o->io_workers*LIE_IO_WORKER_STACK_BYTES,p.io.workers,p.pipeline_sizes.own_host_bytes,p.pipeline_sizes.queue_bytes);
     if(o->resident)fprintf(out,",\"warmups\":%u,\"repetitions\":%u,\"state_policy\":\"%s\"",o->warmups,o->repetitions,o->original_gdn==3?"original-serial-engine":o->original_gdn==2?"shared-original-slots":o->original_gdn?"reusable-slot-per-user":"fresh-session-per-trial");
     fputs("}\n",out);
+#ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
+    if(o->original_gdn==3)capacity_report(out,&p,0);
+#endif
     if(fflush(out))return 3;
     if(o->plan_only)return 0;
 #ifndef LIE_XGRAMMAR_AVAILABLE
@@ -635,8 +675,27 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     }
 #ifndef LIE_SESSION_STUB
     if(o->original_gdn) {
-        lie_memory_live_result available;
-        if(lie_cuda_memory_available(&live_options,&available,&error)!=LIE_OK || p.accounted>available.available_bytes) { fputs("Original memory observation refused the accounted plan\n",stderr);return 2; }
+#ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
+        if(o->original_gdn==3) {
+            lie_memory_live_observation observation;lie_memory_live_result available;
+            r=lie_cuda_memory_available_observation(&live_options,&observation,&available,&error);
+            if(r!=LIE_OK) {diagnostic("original capacity observation",r,&error);return 2;}
+            if(observation.host_known && !observation.integrated) {
+                uint64_t staging;r=lie_memory_live_host_staging(&live_options,observation.host_total_bytes,observation.host_available_bytes,&staging,&error);
+                if(r!=LIE_OK || p.capacity_weights.staging>staging) {fputs("Original capacity host staging exceeds available host memory\n",stderr);return 2;}
+            }
+            uint64_t budget=available.available_bytes<o->budget?available.available_bytes:o->budget;
+            r=capacity_decide(o,lie_qwen_model_weights_checkpoint_config(host)->context,budget,
+                observation.host_known && observation.integrated,observation.host_available_bytes,&p,&error);
+            if(r!=LIE_OK) {diagnostic("original observed capacity",r,&error);return 2;}
+            p.memory.pool.budget_bytes=p.capacity_receipt.budget_bytes;
+            capacity_report(out,&p,1);if(fflush(out))return 3;
+        } else
+#endif
+        {
+            lie_memory_live_result available;
+            if(lie_cuda_memory_available(&live_options,&available,&error)!=LIE_OK || p.accounted>available.available_bytes) { fputs("Original memory observation refused the accounted plan\n",stderr);return 2; }
+        }
     } else {
         size_t available,device_total;cudaError_t ce=cudaMemGetInfo(&available,&device_total);
         if(ce!=cudaSuccess || p.accounted>available) { fputs("CUDA memory observation refused the accounted plan\n",stderr);return 2; }
@@ -799,6 +858,10 @@ static void usage(void) {
           "  --memory-budget-mib N  Required for execution; accounted allocations only\n"
           "  --output FILE         Exclusive JSONL file, or - for stdout\n"
           "  --context N --chunk N --output-tokens N --concurrency N --kv-bits 8|16\n"
+#ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
+          "                        Native serial context is the logical prompt/reply window; cache adds depth+1 slots\n"
+          "                        Admission uses the original model estimate; conservative owner bounds are reported separately\n"
+#endif
           "  --seed N --temperature N --top-k N --top-p N --ignore-eos --timeout SECONDS\n"
           "  --io-workers N        Fixed I/O workers, 1..64 (default 16); one inference owner\n"
           "  --sampling device|host  Device default; host is an explicit comparison control\n"

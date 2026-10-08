@@ -13,8 +13,9 @@ two-layer event policy, original shard/cache retirement and deferred checked
 PLE startup, independently of HTTP. No build or test was run for this change;
 the owner's deferral applies until remaining functional conversion is complete.
 Native table component mapping and forward lock rollback are connected in source
-with retained partial owners. Exact capacity formulas, GPU parameter/shared-
-frequency ownership, physical OS locks and installed SDK artifact/capture
+with retained partial owners. Original fixed-parameter capacity/fit/receipt
+source selects native context admission and table lock room. Automatic idle
+workspace, GPU parameter/shared-frequency ownership, physical OS locks and installed SDK artifact/capture
 acceptance remain. [Contract](CUDA-NATIVE-WEIGHT-LOADING.md).
 
 ## Original C1 Qwen execution increment — 2026-10-05

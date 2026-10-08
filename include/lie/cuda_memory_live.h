@@ -12,6 +12,10 @@ extern "C" {
  * the discrete fallback. Other query/option errors preserve *out. No model,
  * allocation, wait, event, worker or tuning occurs. */
 lie_status lie_cuda_memory_available(const lie_memory_live_options *,lie_memory_live_result *,lie_error *);
+/* Same original observation, also exposing immutable input counters for the
+ * capacity/page-room/discrete staging decision. No second device query or
+ * model allocation. Raw and calculated destinations must be disjoint. */
+lie_status lie_cuda_memory_available_observation(const lie_memory_live_options *,lie_memory_live_observation *,lie_memory_live_result *,lie_error *);
 /* Creator/current-device owner required. Same query followed by global pool
  * reserved/allocated observation. This is available+reserved-allocated, not
  * cudaMemGetInfo alone. Allocation loans/pins are unaffected by observation. */

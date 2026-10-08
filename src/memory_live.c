@@ -34,6 +34,13 @@ static lie_status reserve(const lie_memory_live_options *o,uint64_t total,uint32
     if(bytes>=18446744073709551616.0)return fail(e,LIE_RESOURCE_LIMIT,"Memory reserve exceeds uint64 byte representation");
     *out=(uint64_t)bytes;return LIE_OK;
 }
+lie_status lie_memory_live_host_staging(const lie_memory_live_options *o,uint64_t total,uint64_t available,uint64_t *out,lie_error *e) {
+    if(!o || !out || o->abi_version!=LIE_MEMORY_LIVE_ABI || o->struct_bytes!=sizeof(*o) || o->has_reserve>1)
+        return fail(e,LIE_INVALID,"Invalid host staging reserve options");
+    uint64_t bytes=2u*GIB;
+    if(o->has_reserve) {lie_status r=reserve(o,total,1,&bytes,e);if(r!=LIE_OK)return r;}
+    *out=available>bytes?available-bytes:0;return LIE_OK;
+}
 lie_status lie_memory_live_calculate(const lie_memory_live_options *o,const lie_memory_live_observation *v,lie_memory_live_result *out,lie_error *e) {
     if(!o || !v || !out || o->abi_version!=LIE_MEMORY_LIVE_ABI || o->struct_bytes!=sizeof(*o) || o->has_reserve>1 ||
        v->host_known>1 || v->integrated>1 || v->allocated_bytes>v->reserved_bytes)

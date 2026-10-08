@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+## Original capacity selection state — source only
+
+Capacity plans borrow an immutable metadata geometry context through receipt
+creation. The native benchmark retains its coefficient object in its own plan,
+then recalculates admission from observed available memory before cold loading.
+This does not acquire cache State, change a persisted prefix or infer physical
+residency. Explicit context is a logical prompt-plus-reply window; native serial
+resources use that window plus the original `depth+1` speculative slots.
+
+Table-lock policy receives the selected budget and original total estimate,
+after complete State construction and before graph warm. Mapped payload remains
+reclaimable and is counted once in capacity estimates; actual retained virtual
+map extents and checked locks stay with their mapping owners. Automatic GB10
+idle workspace and GPU parameter-array ownership remain separate functional
+blocks. Current source is uncompiled/untested. [Contract](CUDA-CAPACITY.md).
+
 ## Native table mapping/lock state — source only
 
 Native HostTable retains three component mappings per shard and each first-use

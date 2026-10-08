@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+## Original capacity policy source extension — unqualified
+
+Additive `capacity.h` ABI1 exposes checked C17 weight estimates, borrowed
+immutable geometry callbacks, binary-search plans, optional peer settings and
+receipts. The callback/context must outlive every plan/receipt use and perform
+metadata arithmetic only. Failed planning/selection leaves outputs unchanged;
+no resource, model forward, HTTP or upstream type enters the policy. Rank
+settings must agree; this is capacity selection, not tensor-parallel execution.
+`qwen_capacity.h` projects indexed world1 headers and serial/multi coefficients
+without retaining model pointers or reading payloads.
+
+Additive memory-live host-staging and CUDA observation entries expose the
+existing observation's raw counters alongside its calculated budget; they add
+no query to that observation. The native SDK serial client source selects the
+original receipt for admission and table-lock estimates. Its logical context
+has `depth+1` additional physical cache slots. Per-owner bounds remain separate.
+Existing executor/HTTP and persisted State layouts are unchanged. These sources
+are uncompiled/untested; installed SDK semantics, numerical and performance
+acceptance remain deferred. [Contract](CUDA-CAPACITY.md).
+
 ## Native table mapping and lock interval source extension — unqualified
 
 `weights.h` adds metadata-only component mapping plans, read-only shared whole-

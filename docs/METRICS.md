@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+## Original capacity receipts — unqualified source
+
+Native serial JSONL adds `capacity` with `scope=original-indexed-world1` and
+`memory_observed=false` for metadata planning, then `true` for actual admission
+source before loading. Estimates distinguish resident weights, three-times-
+largest-group loading, cache/workspace, startup/serving peaks, their maximum
+and reclaimable mapped payload. `mapped_tables_resident` is nullable; its value
+is a planning decision, not observed locked/RAM bytes. Logical `context_window`
+and physical `cache_slots` differ by the original speculative reserve.
+
+For this source path, `accounted_scope=original-model-capacity-estimate` gives
+`accounted_bytes` the original total-estimate meaning. The finite sum of owner
+lifetimes remains `conservative_resource_bound_bytes`; per-owner limits are
+diagnostic rather than that capacity estimator. Legacy paths retain their old
+accounting. These are neither RSS/allocator measurements nor successful fit or
+performance evidence. No HTTP fields or inference thread counts change. The
+source remains uncompiled/untested. [Field meanings](CUDA-CAPACITY.md).
+
 ## Native table mapping accounting — unqualified source
 
 Native PLE mapping snapshots sum actual retained mmap lengths for both component
@@ -83,8 +101,9 @@ Serial client records `table_startup_plan` and `table_startup_retired`. The latt
 reports completed operations, pending operations and live scratch after actual
 retirement; these are lifecycle counts, not throughput or GPU evidence. Typed
 startup snapshots also expose attempted locks, completely locked tables and
-retained logical component locks. Pin eligibility uses an admitted C envelope;
-exact Python capacity-estimator equivalence remains required. Cold `load_ns`
+retained logical component locks. Historical pin eligibility used an admitted
+C envelope. Current native source selects the original capacity receipt;
+its installed-model equivalence still requires deferred acceptance. Cold `load_ns`
 includes early shared setup and table retirement; `shared_setup_ns` names that
 setup subset and must not be added to cold load again for serial mode.
 

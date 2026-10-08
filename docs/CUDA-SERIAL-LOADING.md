@@ -29,6 +29,18 @@ historical scope and do not qualify this new source.
 owner's explicit request until remaining functional conversion is complete;
 previous qualified controls do not qualify these changed sources.
 
+The native SDK serial source also selects shared original capacity admission:
+header-transformed resident weights, loading equal to three times the largest
+group and original indexed cache/workspace geometry. The receipt admits
+resident plus the maximum of startup staging and serving geometry. Reclaimable
+mapped payload and conservative all-run owner bounds are separate. Before cold
+loading, observed available memory refines the declared budget; the resulting
+budget/total estimate reach engine page locking after State construction.
+Native `--context` is logical, with `depth+1` extra physical slots. This is a
+source integration, uncompiled/untested. Automatic idle workspace, GPU array
+ownership and grouped installed SDK/model acceptance remain.
+[Capacity contract](CUDA-CAPACITY.md).
+
 Depth determines whether MTP weights and draft-vocabulary selection are loaded,
 including when a request later chooses AR. Depth0 omits MTP loading; positive
 depth AR retains the primary MTP model and uses the lazy independent serial

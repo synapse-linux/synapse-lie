@@ -206,11 +206,12 @@ workers and unpinning Reader. The shared notice survives failed loader closure.
 
 Original separate component and whole-file table mappings and forward lock
 rollback are now selected by deferred native startup, without builds/tests.
-Required remaining changes are exact original startup/serving capacity formulas,
-shared GPU frequency/parameter array ownership and SDK capture/private-pool
-behavior. Physical table-lock acceptance remains deferred. Current client admission uses
-common storage plus maximum of cold/serving scopes, with a deliberately
-conservative all-read-runs cold bound; it is not original capacity/fit parity.
+Original fixed-parameter header/geometry capacity policy is now selected by
+native serial context admission and table locking. Conservative all-read-run
+owner bounds remain separate diagnostics. Required remaining changes are
+automatic idle prompt workspace, shared GPU frequency/parameter array ownership
+and SDK capture/private-pool behavior. Physical table-lock and capacity acceptance
+remain deferred. [Current original estimate scope](CUDA-CAPACITY.md).
 
 Then one grouped focused lifetime/parser/sanitizer and installed SDK campaign
 must cover source grouping boundaries/stability, eight independent pending
