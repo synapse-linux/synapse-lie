@@ -1,0 +1,83 @@
+{
+  "schema": "synapse-lie.glm53-prefill-head-answer-qualification.v1",
+  "checkpoint": "2547855040e2d5664e10a4290f6d78c333a893c2",
+  "frozen_plan": "config/glm53-prefill-head-answer-155-plan.json",
+  "plan_sha256": "923f9bdcd6888bda7aa5fcaaddc3facb62f327d8c98b847fe1e5bf6676d7668a",
+  "actual_reply": "Simple: 4</think>2 + 2 = **4**",
+  "recorded_control_reply": "Simple: 4</think>2 + 2 = **4**",
+  "short_reply_bytes_and_length_match": true,
+  "original_model_and_prompt_unchanged": true,
+  "genuine_stop": true,
+  "broad_quality_qualified": false,
+  "logits_or_all_state_parity_qualified": false,
+  "performance_qualified": false,
+  "result": {
+    "status": 0,
+    "prompt_tokens": 24,
+    "generated_tokens": 13,
+    "position": 37,
+    "stop": true,
+    "load_seconds": 5.769254,
+    "prefill_seconds": 4.457339,
+    "decode_seconds": 1.811064,
+    "sampling": "greedy",
+    "model_forward": true,
+    "performance_qualification": false
+  },
+  "command": {
+    "command": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-prefill-head-candidate/synapse-lie-glm53",
+      "--model",
+      "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+      "--prompt",
+      "What is 2 + 2? Reply in English.",
+      "--context",
+      "256",
+      "--max-new-tokens",
+      "96"
+    ],
+    "exit_code": 0,
+    "guard_reason": null,
+    "cpu_peak": 76.25,
+    "finished": "2026-10-08T00:28:24.364881+00:00"
+  },
+  "release": {
+    "event": "release",
+    "run_id": "glm53-prefill-head-answer-r1",
+    "at": "2026-10-08T00:28:24.416731+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "lease": {
+      "device": 52,
+      "inode": 110474256
+    },
+    "actual_exit_code": 0,
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "collection_sha256": "1e5a73000b72f66d53af6881235845fa3056102781256985333f2d9a3ed73f39"
+  },
+  "strong_closure": {
+    "at": "2026-10-08T00:28:51.373543+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "release_sha256": "79787b40ca179501b22c56c9dfee542dc0f58edd5cdc69f3fb9f320118ba41f2",
+    "supervisor_retired": true,
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "original_lease_free": true,
+    "artifacts_verified": true,
+    "actual_gpu_exit_code": 0
+  },
+  "artifacts": {
+    "evidence/glm53-prefill-head-answer-r1/admission.json": "6d59782f81f64f63c52fafa7606e24a83fcb228be1ab7a3b2b4976920ba7b7a8",
+    "evidence/glm53-prefill-head-answer-r1/child.json": "900eca84a55c71c213ec67b41cfd57a3a0accc077eecb330148a3e14970cb2b6",
+    "evidence/glm53-prefill-head-answer-r1/collection.json": "1e5a73000b72f66d53af6881235845fa3056102781256985333f2d9a3ed73f39",
+    "evidence/glm53-prefill-head-answer-r1/command.json": "3b11f81c8fbd34066c482d1c9ccc76bc19b2fa4d8459712dda0087c43e86d579",
+    "evidence/glm53-prefill-head-answer-r1/command.stderr": "672cc5f1cff41036b3266bf8e1213f25b3890b19ce600596b6fc2db718ed3c27",
+    "evidence/glm53-prefill-head-answer-r1/command.stdout": "803f9682e5b7232f32e1062baa7f154a0d84bacb7ba2f7de8225f40c3da0f438",
+    "evidence/glm53-prefill-head-answer-r1/postflight.json": "362258d5442651388996815c0086e1d5f880f2b45dac2836a1658838c7ae307e",
+    "evidence/glm53-prefill-head-answer-r1/preflight.json": "4b6f381cd7271ab582872940f8b269f77524784517d7daa3b88f73bf4b5bfae5",
+    "evidence/glm53-prefill-head-answer-r1/release.json": "79787b40ca179501b22c56c9dfee542dc0f58edd5cdc69f3fb9f320118ba41f2",
+    "evidence/glm53-prefill-head-answer-r1/strong-closure.json": "0908ddbddd1971bf4352d096edbf87c405a7fb34f0ac59b675e46b562b84d250"
+  }
+}

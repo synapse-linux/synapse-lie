@@ -87,9 +87,10 @@ No normal GLM or additional stored weight format is added.
 The next owned C17 slice reuses LIE/Qwen's last-`n_logits` contract: known
 prefill tokens execute every causal trunk/state update, while vocabulary-head
 work and logit download occur only at the last token of each submitted suffix.
-Host lifetime/ABI and unsuppressed ASan/UBSan/LSan pass2/2. GPU/original-model
-and performance acceptance are pending; the measured7db7422a binary predates
-this slice. Genuine batched prefill and reduction of completed per-operator
+Host lifetime/ABI and unsuppressed ASan/UBSan/LSan pass2/2. Original .155
+prompt/response/13-token stop also matches the saved short control; full
+logit/state parity, broad quality and .157 performance remain unqualified.
+The measured7db7422a binary predates this slice. Genuine batched prefill and reduction of completed per-operator
 waits remain larger next opportunities. Reactive lifetime control alone does
 not establish their numerical speedup.
 

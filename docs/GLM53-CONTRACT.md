@@ -169,8 +169,10 @@ stays PREFILL even for a one-token suffix; decode grouping is never inferred
 from suffix length. The provider updates its saved prefix/frontier only after
 the completed call and suppresses cancellation results. Partial native failures
 poison the session; this API introduces no state transfer, rollback or matrix
-batch. Focused host lifetime/ABI and native ASan/UBSan/LSan pass2/2; original
-GPU-model and performance acceptance for this new slice remain separate.
+batch. Focused host lifetime/ABI and native ASan/UBSan/LSan pass2/2; the
+original .155 short response/stop also matches the retained control.
+Full logit/state parity, broad quality and .157 performance acceptance remain
+separate. [Original-model receipt](../config/glm53-prefill-head-answer-qualification.json).
 
 ## Provenance
 

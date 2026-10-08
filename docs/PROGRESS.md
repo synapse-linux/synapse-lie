@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Last-known-token head completes the original Flash prompt —2026-10-08.
+Checkpoint25478550 reproduces the saved24-token prompt/13-token response
+`Simple: 4</think>2 + 2 = **4**`, position37 and genuine stop on .155.
+GPU/supervisor0, CPU peak76.25°C; release79787b40 at00:28:24UTC and
+strong00:28:51UTC verify artifact hashes, retired identities/groups, empty
+KFD, original lease52/110474256 free and all six model stat fields unchanged.
+This validates one original-model response, not full logit/state parity,
+broad quality or .157 throughput. The same native PP2048/TG128 comparison is
+prepared separately, retaining source25478550 and existing benchmark/input.
+[Original-model qualification](../config/glm53-prefill-head-answer-qualification.json).
+
 Qwen-path Flash gains its first same-model performance observation —2026-10-08.
 Checkpoint7db7422a completes the unchanged existing native benchmark on .157:
 2048 exact physical prompt tokens and128 completed output tokens, C1/greedy/
