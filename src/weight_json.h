@@ -28,15 +28,17 @@ static inline bool hex4(json *j, uint32_t *out) {
     *out=n;
     return true;
 }
-/* Decode strings before duplicate-key comparison; reject embedded NUL, invalid
+/* Decode strings before duplicate-key comparison; the default wrapper rejects
+ * embedded NUL, while counted tokenizer values can explicitly permit it. Reject invalid
  * UTF-8, lone surrogates and oversized decoded names. Metadata values may use
  * the whole bounded header and are validated without retaining their bytes. */
-static inline bool string(json *j, char *out, size_t cap) {
+static inline bool string_counted(json *j, char *out, size_t cap, size_t *length, bool allow_nul) {
+    if (out && !cap) return false;
     if (!take(j, '"')) return false;
     size_t used=0;
     while (j->p<j->end) {
         uint32_t c=*j->p++;
-        if (c=='"') { if (out) out[used]=0; return true; }
+        if (c=='"') { if (out) out[used]=0; if(length)*length=used; return true; }
         if (c<32) return false;
         if (c=='\\') {
             if (j->p==j->end) return false;
@@ -73,7 +75,7 @@ static inline bool string(json *j, char *out, size_t cap) {
             }
             if (c<minimum || c>0x10ffff || (c>=0xd800 && c<=0xdfff)) return false;
         }
-        if (!c) return false;
+        if (!c && !allow_nul) return false;
         unsigned char bytes[4]; size_t n;
         if (c<0x80) { bytes[0]=(unsigned char)c; n=1; }
         else if (c<0x800) { bytes[0]=0xc0|(c>>6); bytes[1]=0x80|(c&63); n=2; }
@@ -81,10 +83,16 @@ static inline bool string(json *j, char *out, size_t cap) {
         else { bytes[0]=0xf0|(c>>18); bytes[1]=0x80|((c>>12)&63); bytes[2]=0x80|((c>>6)&63); bytes[3]=0x80|(c&63); n=4; }
         if (out) {
             if (n>=cap-used) return false;
-            memcpy(out+used,bytes,n); used+=n;
+            memcpy(out+used,bytes,n);
         }
+        used+=n;
     }
     return false;
+}
+/* Existing metadata names retain their NUL-free contract. Counted tokenizer
+ * values can contain U+0000 without treating it as a string terminator. */
+static inline bool string(json *j, char *out, size_t cap) {
+    return string_counted(j,out,cap,NULL,false);
 }
 static inline bool number(json *j, uint64_t *out) {
     space(j);

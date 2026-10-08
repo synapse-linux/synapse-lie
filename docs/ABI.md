@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Additive `tokenizer_decode.h`/`tokenizer_stream.h` ABI1 provides shared C17
+metadata, ByteLevel decode, Unicode streaming and stop ownership. Raw/before/
+after/tail/output buffers are disjoint counted caller loans; no upstream SDK
+types enter the contract. Immutable decoders outlive stream/stop consumers;
+stream mutations and owner close require the creator. Hot calls allocate no
+storage or worker. Existing model/HTTP/State formats stay; source is uncompiled
+and not selected by an actual model client. [Text contract](TOKENIZER-STREAM-SOURCE.md).
+
 Selected MoE routing and standalone combination change private numerical
 dispatch/body only. Public ABI/layouts, admitted shapes, guarded invalid picks
 and pair-output composition stay. All new numerical source remains uncompiled.

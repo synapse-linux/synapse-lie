@@ -113,6 +113,11 @@ group sums; [source scope](docs/CUDA-HC-PHASES-SOURCE.md). Tests remain postpone
 Decode HC now has complete normalized producers, selected GPI2 loops and
 retained BF16 mix/group-sum transport. Padded activation sums use original
 zeros; [uncompiled source scope](docs/CUDA-HC-DECODE-PRODUCERS-SOURCE.md).
+The shared C17 core now contains native BPE/ByteLevel output decoding from
+tokenizer metadata, original Unicode streaming windows and token-by-token stop
+bodies. It is uncompiled/unselected; actual model metadata, prompt encoding,
+templates and client integration remain open. [Decoder](docs/TOKENIZER-DECODE-SOURCE.md),
+[streaming/stopping](docs/TOKENIZER-STREAM-SOURCE.md).
 Embedding now uses the original one-group/one-warp grid, and shared HC residual,
 RMS and stream-add source retain selected original constants. These changes
 are uncompiled/unrun; [scope and deferred gates](docs/CUDA-EMBEDDING-HC-SOURCE.md).

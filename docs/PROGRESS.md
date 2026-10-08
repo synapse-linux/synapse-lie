@@ -1,6 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Shared native output decoder, streaming and stopping source — 2026-10-08
+
+Following `c27ed22b`, a shared C17 BPE/ByteLevel decoder now reads actual
+tokenizer vocabulary/added IDs into an immutable bounded HOST owner. Original
+UTF8 token strings are retained; each decode converts the whole token-byte
+vector before UTF8 loss, with whole-token literal fallback and no cold byte cache;
+unknown IDs are omitted and specials retained. Counted values/output preserve
+NUL. The additive counted JSON helper leaves existing metadata names NUL-free.
+Original StreamDecoder before/after windows, Unicode suffix slicing, EOS filtering
+and final snapshot now have shared C17 bodies. StopStrings physical tail/filter/
+decode and full/partial visibility preserve the original token-by-token rule.
+History/text/stop storage is admitted upfront; hot work is caller-loaned and
+allocation-free. Core-only/shared core source binding is present, without an
+HTTP/Rust/Python dependency. Scheduling/resources/workers, existing ABI and State stay.
+
+Official Tokenizers0.23.1 source/license was independently fetched at
+`7f1623b90b5adfb9bc327d4c3468d2f70bbce262` for derivation. No configure/build/
+preparation/test/sanitizer/SDK/GPU/model/remote-host execution ran. Tests remain
+postponed. Actual model tokenizer selection, template/full
+prompt encoding and real client/HTTP integration remain; source is uncompiled/
+unselected and gives no model/performance acceptance.
+[Decoder scope](TOKENIZER-DECODE-SOURCE.md),
+[streaming/stop source](TOKENIZER-STREAM-SOURCE.md).
+
 ## Complete HC decode producers — 2026-10-08
 
 Following `657606b1`, fused decode down now has complete vector4 normalized

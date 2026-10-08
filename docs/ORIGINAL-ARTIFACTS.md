@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original tokenizer and numerical artifact input — source only
 
+The subsequent [native output-decoder increment](TOKENIZER-DECODE-SOURCE.md)
+adds shared C17 BPE/ByteLevel decoding bodies, metadata ownership and original
+streaming/stop bodies. It is uncompiled/unselected; actual rendering/encoding/client/HTTP integration
+remains open. The artifact-loader checkpoint below retains its earlier scope.
+
 Following `f4075f83`, `lie_original_artifacts` is a shared C17 startup component,
 independent of HTTP and model forward. It connects the unchanged original
 preparation outputs to serial/collective client consumers. This increment is

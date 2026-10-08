@@ -1,0 +1,172 @@
+{
+  "TensorFold_consumer": {
+    "bytes": 6932,
+    "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/reply_text.py",
+    "sha256": "a8ff7758a9432e2d2c896fa132f272ab170677f23b40beace82a72c231be923d"
+  },
+  "TensorFold_reply_bodies": [
+    {
+      "bytes": 6932,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/reply_text.py",
+      "sha256": "a8ff7758a9432e2d2c896fa132f272ab170677f23b40beace82a72c231be923d"
+    },
+    {
+      "bytes": 2544,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/server/stopping.py",
+      "sha256": "f92a962065d31ff13a6680e876562ecff1fcd672a1988754008595ead9030de4"
+    }
+  ],
+  "TensorFold_reply_license_notice": [
+    {
+      "bytes": 11358,
+      "path": "third_party/tensorfold-v061-path/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "bytes": 356,
+      "path": "third_party/tensorfold-v061-path/NOTICE",
+      "sha256": "74b59811a5ebc3c28e7fc89f8f189854b6ca6d44392a98394950b24ba3c1b8e7"
+    }
+  ],
+  "actual_checkpoint_tokenizer_metadata_read_or_selected": false,
+  "actual_client_output_or_prompt_consumer_selected": false,
+  "base_commit": "c27ed22bd1d31d5c39c5723e93d0feb59ee82a69",
+  "caller_raw_before_after_tail_output_workspace_separately_admitted": true,
+  "compiled": false,
+  "configuration_build_preparation_sanitizer_SDK_GPU_model_remote_host_execution": false,
+  "contract": "docs/TOKENIZER-DECODE-SOURCE.md",
+  "core_target": "lie_tokenizer_decode linked by lie_core",
+  "decoder_conversion_cached_at_construction": false,
+  "dependencies_installed": false,
+  "derived_bytelevel_spdx": "MIT AND Apache-2.0",
+  "derived_stream_stop_spdx": "MIT AND Apache-2.0",
+  "existing_model_ABI_State_reactive_workers_changed": false,
+  "first_party_spdx": "MIT",
+  "historical_qualification_receipts_modified": false,
+  "implemented": [
+    "BPE/ByteLevel output-vocabulary and serialized added-ID metadata reader",
+    "added ID overrides independent of field order; unknown IDs omitted; special tokens retained",
+    "retain original encoded UTF8 token strings; convert each token on each decode",
+    "whole-token literal fallback discards converted prefix",
+    "complete raw-byte vector before joined UTF8 loss",
+    "counted NUL-capable strings and output",
+    "bounded HOST owner/table/scratch/replacement storage and immutable decoder",
+    "metadata-only raw/output planning and caller-owned disjoint workspace",
+    "StreamDecoder filtered generated history, before/after windows and Unicode suffix slicing",
+    "original trailing-replacement withholding, prefix/read publication and non-mutating final snapshot",
+    "StopStrings physical tail before skip filtering; tail=max UTF8 stop bytes+8",
+    "full/partial stop visibility on Unicode boundaries; every-token client obligation",
+    "bounded retained stream/stop storage and no hot allocation/new worker",
+    "shared core-only C17 library binding"
+  ],
+  "kind": "manual_C17_source_conversion_not_qualification",
+  "native_admission_preconditions": [
+    "canonical original serializer unique vocabulary keys and physical IDs",
+    "bounded metadata/input token/field names and depth32",
+    "explicit requested HOST payload ceiling",
+    "immutable disjoint counted decode loans",
+    "all consumers retired before creator close",
+    "fixed admitted generated-history and retained-text capacity",
+    "nonempty valid counted UTF8 stop strings; zero strings accepted",
+    "stream operations on creator thread; immutable stop calls may be shared",
+    "vocabulary owner loan retained through all stream/stop consumers"
+  ],
+  "native_host_representation_difference": "bounded copied skip-ID linear membership instead of Python frozenset storage; same membership semantics, no performance acceptance",
+  "native_resource_scope": "requested owned payload; caller input/raw/before/after/tail/output loans are separate; allocator overhead and stack excluded",
+  "new_public_text_abi": 1,
+  "official_upstream": "https://github.com/huggingface/tokenizers",
+  "original_bodies": [
+    "byte_level.bytes_char/ByteLevel.decode_chain",
+    "tokenizer.TokenizerImpl.decode with skip_special_tokens=false"
+  ],
+  "original_reference": [
+    {
+      "bytes": 20007,
+      "path": "third_party/tokenizers-v0231-decoder/reference/byte_level.rs",
+      "sha256": "f9b5a747a0ad936f0c49cff8f32bc8f166126704ab02d5af0505ad032fe6d99a",
+      "source_url": "https://raw.githubusercontent.com/huggingface/tokenizers/7f1623b90b5adfb9bc327d4c3468d2f70bbce262/tokenizers/src/pre_tokenizers/byte_level.rs",
+      "upstream_path": "tokenizers/src/pre_tokenizers/byte_level.rs"
+    },
+    {
+      "bytes": 59413,
+      "path": "third_party/tokenizers-v0231-decoder/reference/tokenizer_mod.rs",
+      "sha256": "93f3d0b9e49d2800ca466dcbf99b230a9e12cfd4fd63f3e36c26eae10b6e0987",
+      "source_url": "https://raw.githubusercontent.com/huggingface/tokenizers/7f1623b90b5adfb9bc327d4c3468d2f70bbce262/tokenizers/src/tokenizer/mod.rs",
+      "upstream_path": "tokenizers/src/tokenizer/mod.rs"
+    },
+    {
+      "bytes": 11357,
+      "path": "third_party/tokenizers-v0231-decoder/reference/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "source_url": "https://raw.githubusercontent.com/huggingface/tokenizers/7f1623b90b5adfb9bc327d4c3468d2f70bbce262/LICENSE",
+      "upstream_path": "LICENSE"
+    }
+  ],
+  "original_tensorfold_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "original_tokenizers_version": "0.23.1",
+  "owned_hosts_tb_handles_waiters_reservations_future_grants": "NONE",
+  "per_decode_complete_raw_byte_production_before_utf8": true,
+  "performance_accepted": false,
+  "remaining": [
+    "message normalization/Jinja rendering and full original prompt encoding",
+    "actual checkpoint metadata and real serial/client/HTTP text selection",
+    "every-token stop integration and tool/think/OpenAI reply serialization",
+    "full selected-path source/mapping audit including HC packed/staged registers",
+    "corpus/byte/metadata/alias/budget/lifetime/failure identity and focused HOST/ASan/UBSan",
+    "complete model/SDK State/logit/token parity and repeated matched long-context performance"
+  ],
+  "runtime_Rust_Python_JSONC_CUDA_HTTP_dependencies_added": false,
+  "runtime_worker_queue_event_host_wait_or_State_mutation_added": false,
+  "schema": 1,
+  "source_commit": "7f1623b90b5adfb9bc327d4c3468d2f70bbce262",
+  "source_tag": "v0.23.1",
+  "tag_annotated_dereference_actual_exit_code": 0,
+  "tag_annotated_dereference_output_empty": true,
+  "tag_ref_actual_exit_code": 0,
+  "targets": [
+    {
+      "bytes": 2537,
+      "path": "include/lie/tokenizer_decode.h",
+      "sha256": "1fe83ab196e2854c858baf4d4d60e8e9f6b5b809a8e32feddc00312468018a2d"
+    },
+    {
+      "bytes": 5004,
+      "path": "include/lie/tokenizer_stream.h",
+      "sha256": "109e7fd3f654169b38db14af7f935bbf539dc0f25153dabd5d648f03c6eb3d0b"
+    },
+    {
+      "bytes": 13721,
+      "path": "src/tokenizer_decode.c",
+      "sha256": "9b032ace597eeda1f0ed4908d24a3d434eb04f782c378dbc38c9262c1b032fe9"
+    },
+    {
+      "bytes": 1397,
+      "path": "src/tokenizer_decode_bytelevel.c",
+      "sha256": "6ab311fc272f1b05a5f33532210fb7b8275dca8c04cf4e114b1f7c63dc26ad78"
+    },
+    {
+      "bytes": 373,
+      "path": "src/tokenizer_decode_internal.h",
+      "sha256": "aca09b4fc1dc592f72b9c0e07a473dc44e3e0702cbf28a31de08f602759feacc"
+    },
+    {
+      "bytes": 20612,
+      "path": "src/tokenizer_stream.c",
+      "sha256": "667ad12b50082d4c55c66305d007e1fecf20422b3776ecb1e43a5089b3b98b83"
+    },
+    {
+      "bytes": 4745,
+      "path": "src/weight_json.h",
+      "sha256": "54bdc22a11ab12c3b1d5d9d10dbb86f34594bbae3969f77720251cf1d789c46b"
+    },
+    {
+      "bytes": 139468,
+      "path": "CMakeLists.txt",
+      "sha256": "34207c2050aebae363947a7b400a32da347d4628b0f2ec2879a6655c58d82a3b"
+    }
+  ],
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "upstream_license": "third_party/tokenizers-v0231-decoder/reference/LICENSE",
+  "whole_engine_algorithmic_parity_accepted": false
+}

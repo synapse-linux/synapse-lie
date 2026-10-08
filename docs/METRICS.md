@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Native decoder/stream/stop `owned_host_bytes` reports requested retained payload
+including descriptors, generated-ID capacity and copied strings/skip IDs; it
+excludes allocator overhead, stack and caller-owned input/work/output loans.
+Decoder transient JSON scratch retires before the retained view. Workspace
+plans expose conservative raw/UTF8/filtered-ID extents for caller admission.
+No HTTP counter, PP/TG sample, thread or measured gain is added. The text source
+is uncompiled/unselected and all checks remain postponed. [Scope](TOKENIZER-STREAM-SOURCE.md).
+
 Current MoE specialization adds no metric, timing field or HOST thread. Top-k
 launch geometry stays; standalone combination uses512 values/128 GPU threads
 instead of256/256. Model pair-output calls still defer blending to HC. No

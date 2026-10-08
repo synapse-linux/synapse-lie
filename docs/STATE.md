@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+Shared native text streams retain generated IDs and visible text with original
+prefix/read windows; these are reply frontiers, separate from model/KV State.
+EOS filtering precedes stream history extension, while stop-tail slicing uses
+physical generated history before filtering. Refused add leaves logical reply
+frontiers unchanged. Final returns a snapshot without advancing or sealing.
+Vocabulary/stop owners are immutable; all loans/views retire before creator
+close. No model cache, commit, fence or worker change. Source remains uncompiled/
+unselected, with tests postponed. [Text ownership](TOKENIZER-STREAM-SOURCE.md).
+
 Current MoE parallel weights publish within the existing final block barrier;
 they add no State commit or fence. Borrowed row scratch, expert-plan fault and
 deferred HC pair lifetimes stay; source/SDK acceptance remains postponed.

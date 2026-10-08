@@ -263,6 +263,17 @@ the actual-client checklist above; they do not replace its acceptance gates.
 
 ### Source completion before the grouped test campaign
 
+- [x] Shared C17 BPE/ByteLevel output-decoder bodies, actual metadata reader,
+  added-ID precedence/unknown-ID omission, whole-token fallback and joined
+  UTF8 replacement. Per-decode complete byte production, explicit raw workspace,
+  counted NUL support and core-only binding are present;
+  source is uncompiled/unselected and not actual tokenizer/model acceptance.
+- [x] Original StreamDecoder shared before/after windows, explicit EOS filtering,
+  Unicode character comparison/suffix slicing, replacement withholding and final
+  snapshot bodies. Original physical-tail StopStrings and full/partial visibility
+  bodies use the shared decoder. Fixed ownership/no hot allocation; uncompiled/unrun.
+- [ ] Connect actual tokenizer/output consumers, every-token stop checks and
+  reply serialization to these shared text bodies.
 - [x] Selected HC decode complete normalized-input producers, rounded UP/
   NORMED producer phases, GPI2 loops and raw BF16 group conversion in source.
 - [ ] Complete original/native HC decode packed-weight, asynchronous staging
@@ -282,6 +293,8 @@ are not prerequisites for continuing the source conversion. MTP and vision
 integration belongs to the separate forks and does not close these text gates.
 
 [Original artifact ownership and exact remaining scope](ORIGINAL-ARTIFACTS.md).
+[Shared native output decoding and remaining frontend work](TOKENIZER-DECODE-SOURCE.md).
+[Original streaming and stopping source](TOKENIZER-STREAM-SOURCE.md).
 [Reviewed source correspondence and remaining audit](ORIGINAL-SERIAL-SOURCE-AUDIT.md).
 [Current original prefill variants](CUDA-QMM-PREFILL-V061.md).
 [Shared kernel setup ownership](KERNEL-SETUP.md).
