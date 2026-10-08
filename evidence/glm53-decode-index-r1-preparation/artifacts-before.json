@@ -1,0 +1,10 @@
+{
+  "synapse-lie-bench": "7f72b1bf0cc8e400097df5ab795af3713167f65bb339f390b259b9b2a75f28da",
+  "test_glm53_dsa_gpu": "9ea409cf5daad781e024db2319cb590ef558a885592bff1932b220da3b8f64d9",
+  "liblie_glm53_gpu.a": "fa18093f80f3cfc2df108d0df43445f5acda2f64c2fc2b44d172caf4a2372d8f",
+  "liblie_glm53_qwen_quant.a": "399ec6196be84c70dcd19cba5a1119e59a7d033e10cb13a35dafb65470424ffe",
+  "liblie_glm53_qwen_mmq.a": "e4538c97f6eda2ba5fcc9a5b3fb619642bd1583ad3d1d8912d7682a5670b7765",
+  "test_glm53_numeric_gpu": "1fc80edaa1a95d71e8a55d4f3415ef8dbd506ae9d28d8036e3f4eccb9008023b",
+  "test_glm53_kda_gpu": "06ec52e2102d89d80620c685b00816709f2569049eadf886153ec899c2054284",
+  "synapse-lie-glm53": "656e39db18fa56e86b676d44b748da788e4419d2cad5db6cc5912d21d1f8864f"
+}

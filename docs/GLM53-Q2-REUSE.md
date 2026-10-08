@@ -2,6 +2,14 @@
 # Reuse existing kernels for GLM5.3-Flash
 
 **Current owner priority: reuse Qwen's working optimized numerical paths.**
+The complete optimized graph's latest correction connects the existing Gufo
+parallel selector to DECODE, retaining the original score arithmetic. New GPU
+full-byte comparisons pass; an identical-contract .155 model trace falls
+33.923→13.687 seconds for128 decode steps with identical output IDs. This closes
+the measured dispatch omission, while independent quality/state/long-context
+and canonical .157 performance remain open.
+[Actual correction and remaining costs](GLM53-DECODE-INDEX.md).
+
 Original-weight GLM generation and its first native benchmark now complete.
 The sequential scalar implementation is a functional baseline; the owner
 explicitly rejects treating it as fulfillment of the requested Qwen reuse.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Offline attribution of an unchanged, single-block GLM lie-bench ROCm trace.
+"""Offline attribution of a single-block GLM lie-bench ROCm trace.
 
 Never opens a device/model or runs inference. Raw input order is unspecified;
 sort timestamp intervals, preserve overlaps, and cross-check independent SDK
@@ -25,6 +25,8 @@ def digest(path):
 def category(name):
     if name.startswith('index_select('):
         return 'DSA serial selection'
+    if 'glm53_index::partial_topk<' in name:
+        return 'DSA parallel selection'
     if name.startswith('index_scores('):
         return 'DSA scalar scores'
     if name.startswith(('latent_attention(', 'latent_attention_pairs(')):
@@ -115,9 +117,18 @@ def summarize(rows):
             'kernels': kernels}
 
 
-def analyze(directory, control):
+def verify_decode_selection(stages, selector, tokens):
+    assert selector in ('serial', 'parallel')
+    calls = lambda name: sum(s['calls'] for s in stages if s['name'] == name)
+    assert calls('DSA scalar scores') == 11 * tokens
+    assert calls('DSA ' + selector + ' selection') == 11 * tokens
+    other = 'parallel' if selector == 'serial' else 'serial'
+    assert calls('DSA ' + other + ' selection') == 0
+
+
+def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='serial'):
     def csv_rows(suffix):
-        with (directory / ('glm53-trace_' + suffix + '.csv')).open(newline='') as source:
+        with (directory / (trace_prefix + '_' + suffix + '.csv')).open(newline='') as source:
             return list(csv.DictReader(source))
     records = [json.loads(line) for line in (directory / 'bench.jsonl').read_text().splitlines()]
     jobs = [j for j in records if j.get('event') == 'job']
@@ -157,7 +168,7 @@ def analyze(directory, control):
     assert calls('prefill', 'Original BF16 groups') == 112
     assert calls('prefill', 'Routed IQ2 MMQ') == 84
     assert calls('prefill', 'Routed Q2 MMQ') == 42
-    assert calls('decode', 'DSA serial selection') == calls('decode', 'DSA scalar scores') == 11 * 128
+    verify_decode_selection(phases['decode']['stages'], decode_selector, 128)
     assert calls('decode', 'Original BF16/F32 vectors') == 176 * 128
     assert calls('decode', 'Routed IQ2 vectors') == 84 * 128
     assert calls('decode', 'Routed Q2 vectors') == 42 * 128
@@ -174,9 +185,9 @@ def analyze(directory, control):
     original_job = next(j for j in original if j.get('event') == 'job')
     output = job['output_ids']
     assert output == original_job['output_ids']
-    inputs = ['bench.jsonl', 'glm53-trace_kernel_trace.csv', 'glm53-trace_kernel_stats.csv',
-              'glm53-trace_hip_api_trace.csv', 'glm53-trace_memory_copy_trace.csv',
-              'glm53-trace_memory_allocation_trace.csv', 'command.json',
+    inputs = ['bench.jsonl', trace_prefix + '_kernel_trace.csv', trace_prefix + '_kernel_stats.csv',
+              trace_prefix + '_hip_api_trace.csv', trace_prefix + '_memory_copy_trace.csv',
+              trace_prefix + '_memory_allocation_trace.csv', 'command.json',
               'collection.json', 'release.json', 'strong-closure.json']
     command = json.loads((directory / 'command.json').read_text())
     assert command['exit_code'] == 0 and command['guard_reason'] is None
@@ -187,6 +198,7 @@ def analyze(directory, control):
         assert digest(directory / name) == value
     return {'schema': 'synapse-lie.glm53-runtime-attribution.v1', 'host': '192.168.5.155',
             'performance_qualification': False, 'numerical_code_changed': False,
+            'decode_selector': decode_selector,
             'input_hashes': {name: digest(directory / name) for name in inputs},
             'control_sha256': digest(control), 'phases': phases, 'HIP_API': api_summary,
             'profiled_job': {k: v for k, v in job.items() if k != 'output_ids'},
@@ -207,8 +219,10 @@ def main():
     parser.add_argument('--directory', type=Path, required=True)
     parser.add_argument('--control', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--trace-prefix', default='glm53-trace')
+    parser.add_argument('--decode-selector', choices=['serial', 'parallel'], default='serial')
     args = parser.parse_args()
-    result = analyze(args.directory, args.control)
+    result = analyze(args.directory, args.control, args.trace_prefix, args.decode_selector)
     with args.output.open('x') as out:
         json.dump(result, out, indent=2, allow_nan=False)
         out.write('\n')

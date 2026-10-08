@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-decode-index-functional-155-r1",
+  "at": "2026-10-08T15:02:14.552105+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 3005603,
+    "start": 491346370,
+    "group": 3005603,
+    "state": "R"
+  },
+  "plan_sha256": "a8bf70608ac66efd50b2a2a4e249a4da674438575c20f6cf033ae5a7ee4cb66c",
+  "preflight": {
+    "at": "2026-10-08T15:02:14.552081+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      47.375
+    ]
+  }
+}

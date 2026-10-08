@@ -189,16 +189,19 @@ static void selector_only(void) {
     for(unsigned pattern=3;pattern<=5;++pattern)selector_case(4096,2051,3,pattern);
 }
 #include "glm53_dsa_batch_gpu.inc"
+#include "glm53_decode_index_gpu.inc"
 int main(int argc,char **argv) {
     int batch=argc==2 && !strcmp(argv[1],"--batch-state-only");
     int selectors=argc==2 && !strcmp(argv[1],"--selector-only");
-    if(argc!=1 && !selectors && !batch) {fprintf(stderr,"Usage: test_glm53_dsa_gpu [--selector-only|--batch-state-only]\n");return 2;}
+    int decode_index=argc==2 && !strcmp(argv[1],"--decode-index-only");
+    if(argc!=1 && !selectors && !batch && !decode_index) {fprintf(stderr,"Usage: test_glm53_dsa_gpu [--selector-only|--batch-state-only|--decode-index-only]\n");return 2;}
     CHECK(lie_glm53_gpu_open(&gpu,&error)==LIE_OK);
-    if(batch)dsa_batch_states();
+    if(decode_index)decode_index_only();
+    else if(batch)dsa_batch_states();
     else if(selectors)selector_only();
     else {projections();pooling();selection_attention();}
     CHECK(lie_glm53_gpu_close(&gpu,&error)==LIE_OK);
     printf("{\"passed\":%zu,\"max_abs_error\":%.17g,\"selector_only\":%s,"
-        "\"batch_state_only\":%s,\"original_weight_access\":false,\"model_forward\":false,\"bench\":false}\n",
-        checks,peak,selectors?"true":"false",batch?"true":"false");return 0;
+        "\"batch_state_only\":%s,\"decode_index_only\":%s,\"original_weight_access\":false,\"model_forward\":false,\"bench\":false}\n",
+        checks,peak,selectors?"true":"false",batch?"true":"false",decode_index?"true":"false");return 0;
 }

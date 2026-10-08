@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM5.3 C17 model admission and state contract
 
+The opt-in optimized DECODE phase now composes the original score kernel with
+the existing one-query parallel selection plan. It validates all five buffer
+owners/extents/alignments and output aliases before mutation, keeps FIFO scope
+draining and public failure semantics, and adds no allocation, persistent
+layout, public ABI or metric field. Original scalar controls and PREFILL remain.
+New GPU full-byte/guard/refusal comparisons pass14 cases; focused native
+graph/lifetime and sanitizer2/2 cover phase dispatch and admitted-selector
+failure. A complete2048→128 model run has identical IDs to the retained
+optimized control. Earlier independent quality/state/long-context gates remain.
+[Decode selection contract and measured scope](GLM53-DECODE-INDEX.md).
+
 The native projection fixture additionally resolves each view's absolute offset
 against the captured catalog, independently of the production binder. All810
 projection roles and phase-specific private entries are checked, with causal

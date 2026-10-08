@@ -1,0 +1,511 @@
+{
+  "schema": "synapse-lie.lossless-evidence.v1",
+  "source_directory": "evidence/glm53-decode-index-functional-155-r1",
+  "source_retained": true,
+  "files": {
+    "decode-index-1-0-candidate-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-1-0-candidate-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "62719b2dbfcadbf2482d13a33a1d9a62fadbcb5b8e4b481d609f3d36064d4421",
+      "compressed_file": "decode-index-1-0-candidate-ids.bin.gz",
+      "compressed_bytes": 46,
+      "compressed_sha256": "e0eaf5486b763e0124791a8cca0f2b1d37f0e67b58d12b232fb70c633d1b8238",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-1-0-candidate-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-1-0-candidate-scores.bin",
+      "source_bytes": 12,
+      "source_sha256": "1bbfcdb48f8ec9db2c673609239241e6b90813ef31ae06e0874161c71f596069",
+      "compressed_file": "decode-index-1-0-candidate-scores.bin.gz",
+      "compressed_bytes": 23,
+      "compressed_sha256": "847fb6adb2ed060485f69c01e5c75b32c4f3dd44bf14d1aac47268eb7420ad45",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-1-0-reference-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-1-0-reference-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "62719b2dbfcadbf2482d13a33a1d9a62fadbcb5b8e4b481d609f3d36064d4421",
+      "compressed_file": "decode-index-1-0-reference-ids.bin.gz",
+      "compressed_bytes": 46,
+      "compressed_sha256": "e0eaf5486b763e0124791a8cca0f2b1d37f0e67b58d12b232fb70c633d1b8238",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-1-0-reference-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-1-0-reference-scores.bin",
+      "source_bytes": 12,
+      "source_sha256": "1bbfcdb48f8ec9db2c673609239241e6b90813ef31ae06e0874161c71f596069",
+      "compressed_file": "decode-index-1-0-reference-scores.bin.gz",
+      "compressed_bytes": 23,
+      "compressed_sha256": "847fb6adb2ed060485f69c01e5c75b32c4f3dd44bf14d1aac47268eb7420ad45",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-1048576-0-candidate-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-1048576-0-candidate-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "285aac76522a0d4ca5e3dc963826a1fe1f4f36943bb81cc316503d0a1d15a57e",
+      "compressed_file": "decode-index-1048576-0-candidate-ids.bin.gz",
+      "compressed_bytes": 6184,
+      "compressed_sha256": "e9152d4488d31f8760d878e0cbe8920759f5e8661a56986bd4c9e1ed1c85acd4",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-1048576-0-candidate-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-1048576-0-candidate-scores.bin",
+      "source_bytes": 1048576,
+      "source_sha256": "017ba490e2fc1a82fd6154e63767b7cb5fcea16df5eb4fd8c5710b39f52387f4",
+      "compressed_file": "decode-index-1048576-0-candidate-scores.bin.gz",
+      "compressed_bytes": 9541,
+      "compressed_sha256": "60a5ab3c7ff4aa8db89883e91c9ec001b4f54827b2cac79953d04c9061affd0b",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-1048576-0-reference-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-1048576-0-reference-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "285aac76522a0d4ca5e3dc963826a1fe1f4f36943bb81cc316503d0a1d15a57e",
+      "compressed_file": "decode-index-1048576-0-reference-ids.bin.gz",
+      "compressed_bytes": 6184,
+      "compressed_sha256": "e9152d4488d31f8760d878e0cbe8920759f5e8661a56986bd4c9e1ed1c85acd4",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-1048576-0-reference-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-1048576-0-reference-scores.bin",
+      "source_bytes": 1048576,
+      "source_sha256": "017ba490e2fc1a82fd6154e63767b7cb5fcea16df5eb4fd8c5710b39f52387f4",
+      "compressed_file": "decode-index-1048576-0-reference-scores.bin.gz",
+      "compressed_bytes": 9541,
+      "compressed_sha256": "60a5ab3c7ff4aa8db89883e91c9ec001b4f54827b2cac79953d04c9061affd0b",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-131076-0-candidate-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-131076-0-candidate-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "4eb8a5999d8fc72ebab442d98c37cdffa92a2279b3c90f32b868adac047d235e",
+      "compressed_file": "decode-index-131076-0-candidate-ids.bin.gz",
+      "compressed_bytes": 5615,
+      "compressed_sha256": "5d4e4d9ddd9ca257a0377a7ac721ec47c2f802591fb29b228a03c46e72aa52a7",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-131076-0-candidate-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-131076-0-candidate-scores.bin",
+      "source_bytes": 131088,
+      "source_sha256": "0667f1d8310a3d564d740940f4db5eb0db21ad7a2f8e4edae76ea01611e9529e",
+      "compressed_file": "decode-index-131076-0-candidate-scores.bin.gz",
+      "compressed_bytes": 2191,
+      "compressed_sha256": "94b919408056e7d603ce7454d4745763477de8e40d3022b3aff7a21553d15b16",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-131076-0-reference-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-131076-0-reference-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "4eb8a5999d8fc72ebab442d98c37cdffa92a2279b3c90f32b868adac047d235e",
+      "compressed_file": "decode-index-131076-0-reference-ids.bin.gz",
+      "compressed_bytes": 5615,
+      "compressed_sha256": "5d4e4d9ddd9ca257a0377a7ac721ec47c2f802591fb29b228a03c46e72aa52a7",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-131076-0-reference-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-131076-0-reference-scores.bin",
+      "source_bytes": 131088,
+      "source_sha256": "0667f1d8310a3d564d740940f4db5eb0db21ad7a2f8e4edae76ea01611e9529e",
+      "compressed_file": "decode-index-131076-0-reference-scores.bin.gz",
+      "compressed_bytes": 2191,
+      "compressed_sha256": "94b919408056e7d603ce7454d4745763477de8e40d3022b3aff7a21553d15b16",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2048-0-candidate-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2048-0-candidate-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "9aad8e716dbb6537569c04941e310ac151d3fbdddcc5ac4309de210263223389",
+      "compressed_file": "decode-index-2048-0-candidate-ids.bin.gz",
+      "compressed_bytes": 4216,
+      "compressed_sha256": "229e2037153c56e5de7df2e0cae23bf96d43e930728fd50c702e1f70b824d830",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2048-0-candidate-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2048-0-candidate-scores.bin",
+      "source_bytes": 2060,
+      "source_sha256": "0061d1ef5be72d97497f34a8ef2ee4950d7888174ea7e6819708fdcd7ab99842",
+      "compressed_file": "decode-index-2048-0-candidate-scores.bin.gz",
+      "compressed_bytes": 37,
+      "compressed_sha256": "6b8db2c8d57958c8fcb32dd1dd0e9de6e6c3140ea403b9022108a848f1d7081f",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2048-0-reference-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2048-0-reference-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "9aad8e716dbb6537569c04941e310ac151d3fbdddcc5ac4309de210263223389",
+      "compressed_file": "decode-index-2048-0-reference-ids.bin.gz",
+      "compressed_bytes": 4216,
+      "compressed_sha256": "229e2037153c56e5de7df2e0cae23bf96d43e930728fd50c702e1f70b824d830",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2048-0-reference-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2048-0-reference-scores.bin",
+      "source_bytes": 2060,
+      "source_sha256": "0061d1ef5be72d97497f34a8ef2ee4950d7888174ea7e6819708fdcd7ab99842",
+      "compressed_file": "decode-index-2048-0-reference-scores.bin.gz",
+      "compressed_bytes": 37,
+      "compressed_sha256": "6b8db2c8d57958c8fcb32dd1dd0e9de6e6c3140ea403b9022108a848f1d7081f",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2049-0-candidate-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2049-0-candidate-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "1556a25cf5f34bc689a12948a68c5747b22d9d2228857052c7f3e8a9ba8d11cb",
+      "compressed_file": "decode-index-2049-0-candidate-ids.bin.gz",
+      "compressed_bytes": 4268,
+      "compressed_sha256": "2e1aeb4afd7135fd56745c2df82571db1ad258dd6da8d5b8116f619debd50a16",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2049-0-candidate-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2049-0-candidate-scores.bin",
+      "source_bytes": 2060,
+      "source_sha256": "f49ae47acf01126f7571fb32bd02b5dc772bcb0311f4b0f6e6c00b4860441883",
+      "compressed_file": "decode-index-2049-0-candidate-scores.bin.gz",
+      "compressed_bytes": 49,
+      "compressed_sha256": "1a77e86cdc8794ec963d57aed099df65dcf297cb8bcdca5bba539f7a553d1e3f",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2049-0-reference-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2049-0-reference-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "1556a25cf5f34bc689a12948a68c5747b22d9d2228857052c7f3e8a9ba8d11cb",
+      "compressed_file": "decode-index-2049-0-reference-ids.bin.gz",
+      "compressed_bytes": 4268,
+      "compressed_sha256": "2e1aeb4afd7135fd56745c2df82571db1ad258dd6da8d5b8116f619debd50a16",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2049-0-reference-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2049-0-reference-scores.bin",
+      "source_bytes": 2060,
+      "source_sha256": "f49ae47acf01126f7571fb32bd02b5dc772bcb0311f4b0f6e6c00b4860441883",
+      "compressed_file": "decode-index-2049-0-reference-scores.bin.gz",
+      "compressed_bytes": 49,
+      "compressed_sha256": "1a77e86cdc8794ec963d57aed099df65dcf297cb8bcdca5bba539f7a553d1e3f",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2051-0-candidate-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2051-0-candidate-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "3f5c4d230cc3c4b72b91dfeaa390e3a6a91e6feee1b8c117dbb0b46d083c483e",
+      "compressed_file": "decode-index-2051-0-candidate-ids.bin.gz",
+      "compressed_bytes": 4267,
+      "compressed_sha256": "2799c6036deeae4b7e9d2af491efc54b3961f6e3119d89909cd487405abea0e9",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2051-0-candidate-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2051-0-candidate-scores.bin",
+      "source_bytes": 2064,
+      "source_sha256": "3de815492f5340c63df17c972604f1a5301efd6bbdd3ac0e4ba497cf0f89ddac",
+      "compressed_file": "decode-index-2051-0-candidate-scores.bin.gz",
+      "compressed_bytes": 49,
+      "compressed_sha256": "323fac654586132bb9cf30023669c82f00989c976f62194a632d544a219ebc05",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2051-0-reference-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2051-0-reference-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "3f5c4d230cc3c4b72b91dfeaa390e3a6a91e6feee1b8c117dbb0b46d083c483e",
+      "compressed_file": "decode-index-2051-0-reference-ids.bin.gz",
+      "compressed_bytes": 4267,
+      "compressed_sha256": "2799c6036deeae4b7e9d2af491efc54b3961f6e3119d89909cd487405abea0e9",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2051-0-reference-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2051-0-reference-scores.bin",
+      "source_bytes": 2064,
+      "source_sha256": "3de815492f5340c63df17c972604f1a5301efd6bbdd3ac0e4ba497cf0f89ddac",
+      "compressed_file": "decode-index-2051-0-reference-scores.bin.gz",
+      "compressed_bytes": 49,
+      "compressed_sha256": "323fac654586132bb9cf30023669c82f00989c976f62194a632d544a219ebc05",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2052-0-candidate-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2052-0-candidate-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "29fa158cfcb65e09f3ced203df15d8eb8bf79e5906b6f69c32d7269251b09391",
+      "compressed_file": "decode-index-2052-0-candidate-ids.bin.gz",
+      "compressed_bytes": 4268,
+      "compressed_sha256": "207cd36209e074a3cb3f6638af75d8a4c4f44b7742cfb72e7afeb6d24b418f20",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2052-0-candidate-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2052-0-candidate-scores.bin",
+      "source_bytes": 2064,
+      "source_sha256": "30e10ccbc1905b25f15e52d14719df3d9ea32f0c42c080839d95c808159ce564",
+      "compressed_file": "decode-index-2052-0-candidate-scores.bin.gz",
+      "compressed_bytes": 56,
+      "compressed_sha256": "3dddb573827dd69d0184c5576b82011b425df3852fb88e4e854c0cbe23680799",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2052-0-reference-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2052-0-reference-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "29fa158cfcb65e09f3ced203df15d8eb8bf79e5906b6f69c32d7269251b09391",
+      "compressed_file": "decode-index-2052-0-reference-ids.bin.gz",
+      "compressed_bytes": 4268,
+      "compressed_sha256": "207cd36209e074a3cb3f6638af75d8a4c4f44b7742cfb72e7afeb6d24b418f20",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2052-0-reference-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2052-0-reference-scores.bin",
+      "source_bytes": 2064,
+      "source_sha256": "30e10ccbc1905b25f15e52d14719df3d9ea32f0c42c080839d95c808159ce564",
+      "compressed_file": "decode-index-2052-0-reference-scores.bin.gz",
+      "compressed_bytes": 56,
+      "compressed_sha256": "3dddb573827dd69d0184c5576b82011b425df3852fb88e4e854c0cbe23680799",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2052-1-candidate-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2052-1-candidate-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "f26ce7300a9ee5956c507f4fa8154125619baea223f7f3b3d773d88bc7f9cdad",
+      "compressed_file": "decode-index-2052-1-candidate-ids.bin.gz",
+      "compressed_bytes": 4232,
+      "compressed_sha256": "53ee082c25aa80dbabdcef659075774172fb30697273399c189194a407ef734d",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2052-1-candidate-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2052-1-candidate-scores.bin",
+      "source_bytes": 2064,
+      "source_sha256": "3134104bfe58ab7a45d2db7903fd04edb0031a8f797ae553f54e1b583080001e",
+      "compressed_file": "decode-index-2052-1-candidate-scores.bin.gz",
+      "compressed_bytes": 51,
+      "compressed_sha256": "1bc0c241d565f12c4f2330189ca8be672bc63152d23c9ed719d549818e3c3156",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2052-1-reference-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2052-1-reference-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "f26ce7300a9ee5956c507f4fa8154125619baea223f7f3b3d773d88bc7f9cdad",
+      "compressed_file": "decode-index-2052-1-reference-ids.bin.gz",
+      "compressed_bytes": 4232,
+      "compressed_sha256": "53ee082c25aa80dbabdcef659075774172fb30697273399c189194a407ef734d",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2052-1-reference-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2052-1-reference-scores.bin",
+      "source_bytes": 2064,
+      "source_sha256": "3134104bfe58ab7a45d2db7903fd04edb0031a8f797ae553f54e1b583080001e",
+      "compressed_file": "decode-index-2052-1-reference-scores.bin.gz",
+      "compressed_bytes": 51,
+      "compressed_sha256": "1bc0c241d565f12c4f2330189ca8be672bc63152d23c9ed719d549818e3c3156",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2052-2-candidate-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2052-2-candidate-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "26b4cb9e5d2b456e6c1350ad0c79ed9feb85d159f45f0b6d0bffe7cb60c95d23",
+      "compressed_file": "decode-index-2052-2-candidate-ids.bin.gz",
+      "compressed_bytes": 4215,
+      "compressed_sha256": "efbf03484f4ac09d73c14d6dc50158ae5037d8a3f4c43df8ccc9e9e0747c325d",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2052-2-candidate-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2052-2-candidate-scores.bin",
+      "source_bytes": 2064,
+      "source_sha256": "df395b6c89b56f7be2c89f5c4c051ca42df79a03c38a9f16f3c8b4e114e70949",
+      "compressed_file": "decode-index-2052-2-candidate-scores.bin.gz",
+      "compressed_bytes": 51,
+      "compressed_sha256": "9e0c013a32a3939f7fc6be1e4926b5fdc4da7c10f6267b81493a4f01525d2e27",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2052-2-reference-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2052-2-reference-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "26b4cb9e5d2b456e6c1350ad0c79ed9feb85d159f45f0b6d0bffe7cb60c95d23",
+      "compressed_file": "decode-index-2052-2-reference-ids.bin.gz",
+      "compressed_bytes": 4215,
+      "compressed_sha256": "efbf03484f4ac09d73c14d6dc50158ae5037d8a3f4c43df8ccc9e9e0747c325d",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2052-2-reference-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2052-2-reference-scores.bin",
+      "source_bytes": 2064,
+      "source_sha256": "df395b6c89b56f7be2c89f5c4c051ca42df79a03c38a9f16f3c8b4e114e70949",
+      "compressed_file": "decode-index-2052-2-reference-scores.bin.gz",
+      "compressed_bytes": 51,
+      "compressed_sha256": "9e0c013a32a3939f7fc6be1e4926b5fdc4da7c10f6267b81493a4f01525d2e27",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2052-3-candidate-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2052-3-candidate-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "1604527c17c30b733fea64fbcad6c03744d2f4d6bfdf033671ca78c31c96586b",
+      "compressed_file": "decode-index-2052-3-candidate-ids.bin.gz",
+      "compressed_bytes": 99,
+      "compressed_sha256": "573317cf9c346474d2b32d148e6cdee36856eddeced9bf3624b2d522d1b78ccf",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2052-3-candidate-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2052-3-candidate-scores.bin",
+      "source_bytes": 2064,
+      "source_sha256": "92b86e50d692ae670ddbd7f49dbc153933bc17c62736f63e9c53e4eefc554be8",
+      "compressed_file": "decode-index-2052-3-candidate-scores.bin.gz",
+      "compressed_bytes": 52,
+      "compressed_sha256": "9ad51584ed2f203855dac2f0ab59e62da2068939aa3cddcf4d9c0c3d08e35401",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2052-3-reference-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2052-3-reference-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "1604527c17c30b733fea64fbcad6c03744d2f4d6bfdf033671ca78c31c96586b",
+      "compressed_file": "decode-index-2052-3-reference-ids.bin.gz",
+      "compressed_bytes": 99,
+      "compressed_sha256": "573317cf9c346474d2b32d148e6cdee36856eddeced9bf3624b2d522d1b78ccf",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2052-3-reference-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2052-3-reference-scores.bin",
+      "source_bytes": 2064,
+      "source_sha256": "92b86e50d692ae670ddbd7f49dbc153933bc17c62736f63e9c53e4eefc554be8",
+      "compressed_file": "decode-index-2052-3-reference-scores.bin.gz",
+      "compressed_bytes": 52,
+      "compressed_sha256": "9ad51584ed2f203855dac2f0ab59e62da2068939aa3cddcf4d9c0c3d08e35401",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2052-4-candidate-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2052-4-candidate-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "999dad0c74d1277789819953a1b35acf8f17a3809a62db5f48ed6beb71ba43b9",
+      "compressed_file": "decode-index-2052-4-candidate-ids.bin.gz",
+      "compressed_bytes": 3400,
+      "compressed_sha256": "b628e3bcec42176091ad21d8e5dd6ecf84e7823f18f7f6e3bb871b06f87f2af8",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2052-4-candidate-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2052-4-candidate-scores.bin",
+      "source_bytes": 2064,
+      "source_sha256": "092aeb71f555656a966c108bb3b8c800bfac5bb23966257a322f06fb301bab51",
+      "compressed_file": "decode-index-2052-4-candidate-scores.bin.gz",
+      "compressed_bytes": 59,
+      "compressed_sha256": "e56e774938191b71df5aa2e005597dd5fcd27dbef6090e834a40693131dc5244",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2052-4-reference-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2052-4-reference-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "999dad0c74d1277789819953a1b35acf8f17a3809a62db5f48ed6beb71ba43b9",
+      "compressed_file": "decode-index-2052-4-reference-ids.bin.gz",
+      "compressed_bytes": 3400,
+      "compressed_sha256": "b628e3bcec42176091ad21d8e5dd6ecf84e7823f18f7f6e3bb871b06f87f2af8",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2052-4-reference-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2052-4-reference-scores.bin",
+      "source_bytes": 2064,
+      "source_sha256": "092aeb71f555656a966c108bb3b8c800bfac5bb23966257a322f06fb301bab51",
+      "compressed_file": "decode-index-2052-4-reference-scores.bin.gz",
+      "compressed_bytes": 59,
+      "compressed_sha256": "e56e774938191b71df5aa2e005597dd5fcd27dbef6090e834a40693131dc5244",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2052-5-candidate-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2052-5-candidate-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "1604527c17c30b733fea64fbcad6c03744d2f4d6bfdf033671ca78c31c96586b",
+      "compressed_file": "decode-index-2052-5-candidate-ids.bin.gz",
+      "compressed_bytes": 99,
+      "compressed_sha256": "573317cf9c346474d2b32d148e6cdee36856eddeced9bf3624b2d522d1b78ccf",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2052-5-candidate-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2052-5-candidate-scores.bin",
+      "source_bytes": 2064,
+      "source_sha256": "092aeb71f555656a966c108bb3b8c800bfac5bb23966257a322f06fb301bab51",
+      "compressed_file": "decode-index-2052-5-candidate-scores.bin.gz",
+      "compressed_bytes": 59,
+      "compressed_sha256": "e56e774938191b71df5aa2e005597dd5fcd27dbef6090e834a40693131dc5244",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2052-5-reference-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2052-5-reference-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "1604527c17c30b733fea64fbcad6c03744d2f4d6bfdf033671ca78c31c96586b",
+      "compressed_file": "decode-index-2052-5-reference-ids.bin.gz",
+      "compressed_bytes": 99,
+      "compressed_sha256": "573317cf9c346474d2b32d148e6cdee36856eddeced9bf3624b2d522d1b78ccf",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-2052-5-reference-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-2052-5-reference-scores.bin",
+      "source_bytes": 2064,
+      "source_sha256": "092aeb71f555656a966c108bb3b8c800bfac5bb23966257a322f06fb301bab51",
+      "compressed_file": "decode-index-2052-5-reference-scores.bin.gz",
+      "compressed_bytes": 59,
+      "compressed_sha256": "e56e774938191b71df5aa2e005597dd5fcd27dbef6090e834a40693131dc5244",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-32772-0-candidate-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-32772-0-candidate-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "e242fb3d99cd4a3bfeeb80143fbd08f09f98a544f966233dbc3b27102cc80fbc",
+      "compressed_file": "decode-index-32772-0-candidate-ids.bin.gz",
+      "compressed_bytes": 5075,
+      "compressed_sha256": "909858d03d299099f0f6fba2c4ed248f6e67254cc302dfe0a69cb04381487f00",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-32772-0-candidate-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-32772-0-candidate-scores.bin",
+      "source_bytes": 32784,
+      "source_sha256": "54af7a699c652121ccd758d051a995f6b4369be2cfbac2dfc714c928259d1cdf",
+      "compressed_file": "decode-index-32772-0-candidate-scores.bin.gz",
+      "compressed_bytes": 1153,
+      "compressed_sha256": "3f6f719385e3a361e70b502b6c5d8773eaf2a463365f2d6ac34f3d7830c35243",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-32772-0-reference-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-32772-0-reference-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "e242fb3d99cd4a3bfeeb80143fbd08f09f98a544f966233dbc3b27102cc80fbc",
+      "compressed_file": "decode-index-32772-0-reference-ids.bin.gz",
+      "compressed_bytes": 5075,
+      "compressed_sha256": "909858d03d299099f0f6fba2c4ed248f6e67254cc302dfe0a69cb04381487f00",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-32772-0-reference-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-32772-0-reference-scores.bin",
+      "source_bytes": 32784,
+      "source_sha256": "54af7a699c652121ccd758d051a995f6b4369be2cfbac2dfc714c928259d1cdf",
+      "compressed_file": "decode-index-32772-0-reference-scores.bin.gz",
+      "compressed_bytes": 1153,
+      "compressed_sha256": "3f6f719385e3a361e70b502b6c5d8773eaf2a463365f2d6ac34f3d7830c35243",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-65540-0-candidate-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-65540-0-candidate-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "3b1e9bfc23506619eaa6d14155f2cee664dc9c1f7da9de0ed65b7b37f1807322",
+      "compressed_file": "decode-index-65540-0-candidate-ids.bin.gz",
+      "compressed_bytes": 5175,
+      "compressed_sha256": "c73385b51699ee353de23760adaf87600a35acde982cac807f2ce24dc5e57fa6",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-65540-0-candidate-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-65540-0-candidate-scores.bin",
+      "source_bytes": 65552,
+      "source_sha256": "c73dc20723d6868995a28b47f1c00a110b07a4fcc348ead97110d3b7ea35be93",
+      "compressed_file": "decode-index-65540-0-candidate-scores.bin.gz",
+      "compressed_bytes": 1523,
+      "compressed_sha256": "cd1ebca0ed6cec932f2ac639310144361de7902fb1b53b1193d0e3d219fb5646",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-65540-0-reference-ids.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-65540-0-reference-ids.bin",
+      "source_bytes": 8204,
+      "source_sha256": "3b1e9bfc23506619eaa6d14155f2cee664dc9c1f7da9de0ed65b7b37f1807322",
+      "compressed_file": "decode-index-65540-0-reference-ids.bin.gz",
+      "compressed_bytes": 5175,
+      "compressed_sha256": "c73385b51699ee353de23760adaf87600a35acde982cac807f2ce24dc5e57fa6",
+      "decompressed_byte_equality_verified": true
+    },
+    "decode-index-65540-0-reference-scores.bin": {
+      "source": "evidence/glm53-decode-index-functional-155-r1/decode-index-65540-0-reference-scores.bin",
+      "source_bytes": 65552,
+      "source_sha256": "c73dc20723d6868995a28b47f1c00a110b07a4fcc348ead97110d3b7ea35be93",
+      "compressed_file": "decode-index-65540-0-reference-scores.bin.gz",
+      "compressed_bytes": 1523,
+      "compressed_sha256": "cd1ebca0ed6cec932f2ac639310144361de7902fb1b53b1193d0e3d219fb5646",
+      "decompressed_byte_equality_verified": true
+    }
+  }
+}

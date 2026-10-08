@@ -169,9 +169,16 @@ lie_status lie_glm53_gpu_index(lie_glm53_gpu *, lie_glm53_gpu_buffer *selected,
     lie_glm53_gpu_buffer *scores, const lie_glm53_gpu_buffer *pool,
     const lie_glm53_gpu_buffer *q, const lie_glm53_gpu_buffer *weights,
     uint32_t visible, uint32_t capacity, lie_error *);
+/* Original score arithmetic followed by the existing parallel causal selector.
+ * Decode-only session dispatch; no new allocation, cache change or precision.
+ * The original lie_glm53_gpu_index entry remains the numerical control. */
+lie_status lie_glm53_gpu_index_decode(lie_glm53_gpu *, lie_glm53_gpu_buffer *selected,
+    lie_glm53_gpu_buffer *scores, const lie_glm53_gpu_buffer *pool,
+    const lie_glm53_gpu_buffer *q, const lie_glm53_gpu_buffer *weights,
+    uint32_t visible, uint32_t capacity, lie_error *);
 /* Private candidate and original-body numerical reference over score fixtures.
  * No scoring, pool/cache mutation or allocation. Production batch uses the
- * parallel candidate; scalar decode retains lie_glm53_gpu_index unchanged.
+ * parallel candidate; optimized decode reuses it for one causal query.
  * Non-finite rows retain the original strict-comparison selection semantics. */
 lie_status lie_glm53_gpu_index_select_batch(lie_glm53_gpu *,
     lie_glm53_gpu_buffer *selected,lie_glm53_gpu_buffer *scores,

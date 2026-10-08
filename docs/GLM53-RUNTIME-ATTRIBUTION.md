@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actual Flash execution and excessive latency
 
+This is the retained initial trace. Its decode-selector omission is subsequently
+corrected and measured:33.923→13.687 seconds for the same128 decode steps,
+with identical generated IDs. The full new evidence and remaining costs are in
+[the decode selection follow-up](GLM53-DECODE-INDEX.md); the original values
+below remain unchanged as the control.
+
 The unchanged optimized GLM5.3-Flash executable now completes one original-weight
 2048-token prefill and 128 greedy decode steps on the owner-reserved .155.
 An installed ROCm trace confirms that the Qwen vector/MMQ paths are actually

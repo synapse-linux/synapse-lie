@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM .155 decode-selector correction closed —2026-10-08 UTC.
+Owner-reserved notifications-only windows a8bf7060 (14 synthetic cases) and
+8e9dd701 (one original-model2048→128 trace) both exit0. Model release
+15:07:06.941797/SHA cf3b374a and independent strong15:07:34.022301 verify
+supervisor/child/group retired, globalKFDempty, collection hashes/model6stats and
+original52/110474256free. All4 final notifications succeed for both windows;
+no own GPU handle/lease/window/waiter remains. The owner .155 assignment persists.
+Specific root .157 compile-only halo-r70-build/ab718484 and .16157e76ff8 NON-USE
+declarations continue through those scopes' full closure/releases/final notices.
+No .157 or other-host action occurs. [Evidence](GLM53-DECODE-INDEX.md).
+
 GLM owner-reserved .155 and full-geometry r2 closed — 2026-10-08 UTC.
 The owner states «la .155 è riservata a te, non serve che chiedi conferma».
 This supersedes peer-confirmation requests for GLM functional work on .155;

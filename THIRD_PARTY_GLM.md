@@ -1,5 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The decode selection correction reuses the existing partial radix selector
+derived from independently pinned Gufo f783fedb, already attributed in
+`index_select_batch.hip.inc`. Its numerical body and the original score body
+remain byte-identical. Only the first-party C17 dispatch and checked private
+composition are added; no new upstream file, format or dependency is imported.
+Fourteen new GPU comparisons and one complete-model continuation pass the
+specified byte/ID checks. [Exact scope](docs/GLM53-DECODE-INDEX.md).
+
 The vector/map lifetime correction adds first-party host overlap validation and
 an exact-wrapper C++17 launch-spy fixture. Existing first-party byte-range
 helpers move verbatim into a shared private include; no upstream numerical

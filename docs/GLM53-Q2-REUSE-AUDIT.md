@@ -5,13 +5,17 @@ Current evidence,2026-10-08: all16 full2048 component stages pass, and the
 complete original-weight optimized graph executes2048→128 with observed4096
 fit on the owner-reserved .155. The subsequent unchanged-binary ROCm trace
 confirms788 prefill/810-per-step projection calls and identical128 output IDs.
-It finds an unconnected decode optimization: the parallel DSA selector is
-prefill-only while the scalar selector costs61.403% of decode kernel time.
+It finds an unconnected decode optimization: the scalar DSA selector costs
+61.403% of decode kernel time. The subsequent decode-only connection of the
+existing parallel selector passes14 GPU cases and native sanitizer/lifetime
+checks. One new identical-contract model trace gives33.923→13.687 seconds
+decode and128 identical IDs; all1408 selections use the parallel path.
 Full independent state/quality, cancellation/fault retirement, long-context
 fit and canonical .157 performance remain open. The historical table below
 retains preceding source/qualification observations; its older owner hold and
 missing full-size geometry are superseded by these specific records.
 [Complete runtime attribution and corrective order](GLM53-RUNTIME-ATTRIBUTION.md),
+[measured decode correction](GLM53-DECODE-INDEX.md),
 [full-size component coverage](GLM53-FULL-SHAPES.md),
 [actual complete-model receipt](../config/glm53-optimized-model-functional-qualification.json).
 

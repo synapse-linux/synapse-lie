@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash parallel selection is now connected to decode —2026-10-08.
+The opt-in C17 decode graph composes unchanged index scores and the existing
+parallel causal selector. Fourteen new-only GPU cases/7867 checks and all28
+saved score/ID pairs pass byte-exact comparison; Release and ASan/UBSan/LSan
+graph/lifetime CTest2/2 pass, including failure after2048 prefill. One new
+original-model trace with unchanged lie-bench/input2048/chunk2048/TG128 gives
+decode33.923037→13.687074s and128 identical IDs. All1408 decode selections use
+the parallel kernel,19.890510→0.046222s. The prefill path is unchanged and its
+observed variation is not attributed to this patch. These single .155 traces
+are diagnostic; no .157 performance or broad quality claim follows. Existing
+build folders and retained controls are reused; selected Qwen archives stay
+exact, no old model/cohort is rerun. Actual child/runner/analysis/closure0,
+CPU88.125°C; release15:07:06.941797/strong15:07:34.022301 verify original lease
+free, retired groups,KFDempty, model6stats and hashes. All4 notices succeed.
+Full independent state/quality/cancel/fault/long-context/.157 gates remain open.
+[Measured change and next bottlenecks](GLM53-DECODE-INDEX.md).
+
 Flash complete optimized model and runtime attribution —2026-10-08.
 The retained executable7f72b1bf executes one original-weight2048→128 sequence
 on the owner-reserved .155, actual child/runner0, CPUpeak92.125°C. Observed fit

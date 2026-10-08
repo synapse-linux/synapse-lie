@@ -1,0 +1,25 @@
+{
+  "at": "2026-10-08T15:07:06.938021+00:00",
+  "artifacts": {
+    "preflight.json": "481b084c23d3eb6c9d5a7607a3773fd2719923539f79724f0a2f123578659693",
+    "admission.json": "5e9c1202bebe8ead2a696c03cedfa48062d9cd942b8a3bbd10420131be48ec8a",
+    "command.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "command.stderr": "a659a5e7f913f21756dc6a3090e72118f94ba96a2ee6a2d4def6957e3f1989ef",
+    "child.json": "7fc74edaa260e0dbde35f6b90cc1d04a826580cd251306365fc394e45e0cd768",
+    "bench.jsonl": "e87ac3b053a932f89ad66acd6385a95c3a56dfec94d392bc539dd9059213b260",
+    "glm53-decode-index-trace_kernel_stats.csv": "3f9f4fb16c9006bcb602970bade2e9a2693e3e151fdeb5ef05ee76450eda6ef1",
+    "glm53-decode-index-trace_kernel_trace.csv": "a6c4f7fa518706f300d0d17b0a01c508687d392b02ec9f6c60601e7ca159101b",
+    "glm53-decode-index-trace_hip_api_stats.csv": "0e8b6788af38b70321d5e15b7db1a99b41ba0095c6b539fe272e53354a36faba",
+    "glm53-decode-index-trace_hip_api_trace.csv": "5006249a1f222ee1e5ec382039866a764761dd07eb5e1ed1d0b5ba66187fb02a",
+    "glm53-decode-index-trace_memory_copy_stats.csv": "2535d56bc6d52c7f02b88fe317c8378395ad9256be32d87474a15474d13afed2",
+    "glm53-decode-index-trace_memory_copy_trace.csv": "ae09d9904c98de7c404ac75e526ff77a045e20756910c1f00fdcd7c8effd1563",
+    "glm53-decode-index-trace_memory_allocation_stats.csv": "e68f4642b19863718fe2ca37d30ba222c8366c2bc70ae6ce94e1f399ba9a82cc",
+    "glm53-decode-index-trace_memory_allocation_trace.csv": "380631162e76c5484f2cd5f9c7e5d97545a8b3f2694993f8cd87ca97e2c6c08c",
+    "glm53-decode-index-trace_agent_info.csv": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de",
+    "glm53-decode-index-trace_domain_stats.csv": "f365ca3fc587104d9bc25d6b6492d8a38f77c8bc70b9f2ed8c51b01ada999909",
+    "command.json": "9f5d09118947a71d7ec90660d4253b4fc2f5deebd8c5e13d03eb995c6a1c4ad4",
+    "postflight.json": "2d9504ea9cab37f43d8e6d5e91c0ef1f80917357b07cbf8ea83ccb6eebfdc940"
+  },
+  "verified": true,
+  "model_stats_unchanged": true
+}

@@ -1,0 +1,108 @@
+{
+  "start": {
+    "prompt": "NOTIFICATION ONLY: owner reserves .155 to GLM; no peer ACK requested. New-only functional window glm53-decode-index-functional-155-r1, plan a8bf70608ac66efd50b2a2a4e249a4da674438575c20f6cf033ae5a7ee4cb66c. Existing DSA fixture022143b0 --decode-index-only:14 synthetic original-vs-parallel full score/ID comparisons, guards and invalid-input refusal. Original score arithmetic unchanged; no weights/bench/old mode/build/other-host action. Bound120s CPU98; fresh global boot/FS/KFD/resource/source/binary checks passed, original155 lease52/110474256 free. Admit only original EX|NB; retain collection/hash, independent closure, release and all4 notices. Last trace155 fully closed; no current job/waiter. Root .16157e76ff8 and .157halo-r70-build/ab718484 exact NON-USE persist; Q2 other hosts untouched.",
+    "results": [
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f71e-b42a-7f80-b04b-780e3c4bd45c\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb43-105f-7bc3-98b8-84d12528db0d\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb73-1367-7313-b771-6e721a4155bc\"}"
+            }
+          ],
+          "isError": false
+        }
+      }
+    ]
+  },
+  "final": {
+    "prompt": "CLOSED glm53-decode-index-functional-155-r1/a8bf7060: child/runner0,14/14 cases,7867 checks. Original score + parallel selector matches all saved ID/score bytes, guards/inputs unchanged; no model/rate claim. Release15:02:23.388065 UTC SHA36725592a1ca8826dce9d525d34c62f654c5775809d550f2a0dc9334b61bbe99; independent strong15:02:41.525749 verifies supervisor/child/group retired, globalKFD empty, original155 lease52/110474256 free and collection hashes. Evidence worktrees/glm53-flash-antirez/evidence/glm53-decode-index-functional-155-r1/{release,strong-closure,collection}.json. No active own process/lease/window/waiter. Owner155 assignment persists, notifications only. Root16157e76ff8 and root157ab718484 exact NON-USE continue through their closure/releases/final notices; all other hosts untouched.",
+    "results": [
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f71e-b42a-7f80-b04b-780e3c4bd45c\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb43-105f-7bc3-98b8-84d12528db0d\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb73-1367-7313-b771-6e721a4155bc\"}"
+            }
+          ],
+          "isError": false
+        }
+      }
+    ]
+  }
+}

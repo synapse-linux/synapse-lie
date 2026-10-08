@@ -48,6 +48,26 @@ class TraceIntervals(unittest.TestCase):
         self.assertEqual(actual['span_ns'], 0)
         self.assertEqual(actual['kernel_sum_ns'], 0)
 
+    def test_parallel_demangled_name(self):
+        self.assertEqual(MODULE.category(
+            'void glm53_index::partial_topk<8192u, 256u, true>(int*, float*, unsigned int, unsigned int)'),
+            'DSA parallel selection')
+        self.assertEqual(MODULE.category('index_select(int*, float*, unsigned int, unsigned int)'),
+                         'DSA serial selection')
+
+    def test_decode_selector_must_match_the_whole_phase(self):
+        stages = [{'name': 'DSA scalar scores', 'calls': 1408},
+                  {'name': 'DSA parallel selection', 'calls': 1408}]
+        MODULE.verify_decode_selection(stages, 'parallel', 128)
+        with self.assertRaises(AssertionError):
+            MODULE.verify_decode_selection(stages, 'serial', 128)
+        stages[1]['calls'] -= 1
+        stages.append({'name': 'DSA serial selection', 'calls': 1})
+        with self.assertRaises(AssertionError):
+            MODULE.verify_decode_selection(stages, 'parallel', 128)
+        with self.assertRaises(AssertionError):
+            MODULE.verify_decode_selection(stages, 'unknown', 128)
+
 
 if __name__ == '__main__':
     unittest.main()

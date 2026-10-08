@@ -8,12 +8,16 @@ with sanitizers. The complete optimized graph also executes one original-weight
 quality, long-context fit and canonical .157 rates remain open.
 [Actual full geometry coverage and limits](docs/GLM53-FULL-SHAPES.md).
 
-An unchanged-binary ROCm diagnostic confirms all788 prefill/810-per-step
-projection invocations. Decode still uses a one-thread DSA selector, accounting
-for61.403% of its kernel time; prefill is dominated by DSA attention and routed
-IQ2/Q2 matrices. The parallel selector exists but is not connected to decode.
-These .155 quantities identify costs, not comparative model rates.
-[Measured runtime audit and corrective order](docs/GLM53-RUNTIME-ATTRIBUTION.md).
+A ROCm diagnostic confirmed all788 prefill/810-per-step projections but found
+the parallel DSA selector missing from decode. That connection is now corrected:
+on the same .155 instrumented2048→128 workload, decode falls33.923→13.687 seconds
+and all128 output IDs remain identical. Its1408 selections fall19.891→0.046
+seconds; original scoring and Qwen numerical bodies are unchanged. New-only
+operator comparisons and focused native sanitizers pass. Prefill still needs
+work on routed IQ2/Q2 matrices and DSA attention. These are .155 diagnostics;
+canonical .157 comparative performance and independent quality remain open.
+[Decode correction, graph and limits](docs/GLM53-DECODE-INDEX.md),
+[retained initial runtime audit](docs/GLM53-RUNTIME-ATTRIBUTION.md).
 
 This branch integrates the original antirez GLM5.3-Flash model from the
 retained Q2 checkpoint. The owned C17 session generates a correct first response

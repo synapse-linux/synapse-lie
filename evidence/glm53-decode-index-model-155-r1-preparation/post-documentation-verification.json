@@ -1,0 +1,22 @@
+{
+  "at": "2026-10-08T15:17:56.038538+00:00",
+  "all_runtime_test_and_selected_source_hashes_intact": true,
+  "frozen_source_count": 456,
+  "post_execution_documentation_updated": [
+    "docs/GLM53-Q2-REUSE-AUDIT.md",
+    "README.md",
+    "docs/PROGRESS.md"
+  ],
+  "compiled_candidate_still_exact": true,
+  "retained_reference_bench_sha256": "7f72b1bf0cc8e400097df5ab795af3713167f65bb339f390b259b9b2a75f28da",
+  "control_model_rerun": false,
+  "old_numeric_archives_and_control_bins_unchanged": [
+    "liblie_glm53_qwen_quant.a",
+    "liblie_glm53_qwen_mmq.a",
+    "test_glm53_numeric_gpu",
+    "test_glm53_kda_gpu",
+    "synapse-lie-glm53"
+  ],
+  "branch": "feature/glm53-flash-antirez",
+  "actual_exit_code": 0
+}

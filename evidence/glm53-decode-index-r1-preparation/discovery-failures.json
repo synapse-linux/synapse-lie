@@ -1,0 +1,12 @@
+[
+  {
+    "actual_exit_code": 2,
+    "stage": "read-only lookup cmake/Glm53.cmake",
+    "error": "missing path; resolved to cmake/glm53/CMakeLists.txt with rg --files"
+  },
+  {
+    "actual_exit_code": 2,
+    "stage": "read-only lookup src/models/glm53/CMakeLists.txt",
+    "error": "missing path; resolved to cmake/glm53/CMakeLists.txt with rg --files"
+  }
+]

@@ -81,6 +81,32 @@ extern "C" lie_status lie_glm53_gpu_index(lie_glm53_gpu *g,lie_glm53_gpu_buffer 
     hipLaunchKernelGGL(index_select,dim3(1),dim3(1),0,g->stream,reinterpret_cast<int32_t *>(selected->data),scores->data,visible,0);
     return complete(g,e);
 }
+extern "C" lie_status lie_glm53_gpu_index_decode(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *selected,lie_glm53_gpu_buffer *scores,
+    const lie_glm53_gpu_buffer *pool,const lie_glm53_gpu_buffer *q,
+    const lie_glm53_gpu_buffer *weights,uint32_t visible,uint32_t cap,lie_error *e) {
+    lie_status s=owned(g,e);if(s!=LIE_OK)return s;
+    if(!cap || cap>1048576 || !visible || visible>cap)
+        return fail(e,LIE_INVALID,"Invalid GLM decode index frontier");
+    const size_t rows=cap/4?cap/4:1;
+    const lie_glm53_gpu_buffer *all[]={selected,scores,pool,q,weights};
+    const size_t bytes[]={2051*4,rows*4,rows*256,4096*4,32*4};
+    /* Validate the entire composition before the score kernel can mutate it. */
+    for(unsigned i=0;i<5;++i) {
+        if(!has(g,all[i],bytes[i],i<2) ||
+           (reinterpret_cast<uintptr_t>(all[i]->data)&(i==2?1u:3u)))
+            return fail(e,LIE_INVALID,"Invalid GLM decode index buffer");
+        for(unsigned j=0;j<i;++j)if((i<2 || j<2) && overlaps(all[i],all[j]))
+            return fail(e,LIE_INVALID,"Aliased GLM decode index buffers");
+    }
+    if(visible>2048) {
+        hipLaunchKernelGGL(index_scores,dim3(visible/4),dim3(128),0,g->stream,
+            scores->data,reinterpret_cast<const __half *>(pool->data),
+            q->data,weights->data,0,0);
+        s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+    }
+    return lie_glm53_gpu_index_select_batch(g,selected,scores,visible-1,cap,1,e);
+}
 __global__ static void latent_attention(float *out,const float *low,const __half *cache,const int32_t *ids,unsigned visible,unsigned selected_count,unsigned batched) {
     if(batched) {
         unsigned t=blockIdx.y;visible+=t+1;selected_count=visible<=2048?visible:2051;

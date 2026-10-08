@@ -1,0 +1,4016 @@
+{
+  "schema": "synapse-lie.glm53-runtime-attribution.v1",
+  "host": "192.168.5.155",
+  "performance_qualification": false,
+  "numerical_code_changed": false,
+  "decode_selector": "parallel",
+  "input_hashes": {
+    "bench.jsonl": "e87ac3b053a932f89ad66acd6385a95c3a56dfec94d392bc539dd9059213b260",
+    "glm53-decode-index-trace_kernel_trace.csv": "a6c4f7fa518706f300d0d17b0a01c508687d392b02ec9f6c60601e7ca159101b",
+    "glm53-decode-index-trace_kernel_stats.csv": "3f9f4fb16c9006bcb602970bade2e9a2693e3e151fdeb5ef05ee76450eda6ef1",
+    "glm53-decode-index-trace_hip_api_trace.csv": "5006249a1f222ee1e5ec382039866a764761dd07eb5e1ed1d0b5ba66187fb02a",
+    "glm53-decode-index-trace_memory_copy_trace.csv": "ae09d9904c98de7c404ac75e526ff77a045e20756910c1f00fdcd7c8effd1563",
+    "glm53-decode-index-trace_memory_allocation_trace.csv": "380631162e76c5484f2cd5f9c7e5d97545a8b3f2694993f8cd87ca97e2c6c08c",
+    "command.json": "9f5d09118947a71d7ec90660d4253b4fc2f5deebd8c5e13d03eb995c6a1c4ad4",
+    "collection.json": "8afcdfa0f4ed80268198e87529f643e42d708cf1dcfb82a06dc908f61e96fdc2",
+    "release.json": "cf3b374acd3961f24ab565bfe9573a70bf5d1a358c6b208fb728a8748230b2f6",
+    "strong-closure.json": "1d3546873a61f5e74d26c3ef8f12a97fa7a88a4603fc7ab4e3218bc0e0b2fdd2"
+  },
+  "control_sha256": "4b455333cbadb1ebbb41c4a0862e32c94f43362521105922ac4ea35f902d0942",
+  "phases": {
+    "setup": {
+      "calls": 192,
+      "kernel_sum_ns": 23896938,
+      "busy_union_ns": 23896938,
+      "span_ns": 1518592170,
+      "gap_ns": 1494695232,
+      "overlap_sum_minus_union_ns": 0,
+      "stages": [
+        {
+          "name": "Runtime fill/copy kernels",
+          "calls": 192,
+          "duration_ns": 23896938,
+          "kernel_sum_percent": 100.0
+        }
+      ],
+      "kernels": [
+        {
+          "name": "__amd_rocclr_fillBufferAligned",
+          "category": "Runtime fill/copy kernels",
+          "calls": 190,
+          "duration_ns": 23890286,
+          "median_ns": 4608.0,
+          "min_ns": 1123,
+          "max_ns": 2040525,
+          "over_10x_median": 35,
+          "resources": [
+            {
+              "grid_workitems": [
+                256,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                1,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                512,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                2,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                1024,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                4,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                1280,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                5,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                2048,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                8,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                3072,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                12,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                4096,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                16,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                5120,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                20,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            }
+          ]
+        },
+        {
+          "name": "__amd_rocclr_copyBuffer",
+          "category": "Runtime fill/copy kernels",
+          "calls": 2,
+          "duration_ns": 6652,
+          "median_ns": 3326.0,
+          "min_ns": 2805,
+          "max_ns": 3847,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                512,
+                1,
+                1
+              ],
+              "workgroup": [
+                512,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                1,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            }
+          ]
+        }
+      ]
+    },
+    "prefill": {
+      "calls": 2772,
+      "kernel_sum_ns": 16636676208,
+      "busy_union_ns": 16636661816,
+      "span_ns": 16667866665,
+      "gap_ns": 31204849,
+      "overlap_sum_minus_union_ns": 14392,
+      "stages": [
+        {
+          "name": "DSA attention",
+          "calls": 11,
+          "duration_ns": 4020189708,
+          "kernel_sum_percent": 24.164620731554724
+        },
+        {
+          "name": "Routed Q2 MMQ",
+          "calls": 42,
+          "duration_ns": 3179052194,
+          "kernel_sum_percent": 19.108697880838147
+        },
+        {
+          "name": "Routed IQ2 MMQ",
+          "calls": 84,
+          "duration_ns": 2722262136,
+          "kernel_sum_percent": 16.363016878882085
+        },
+        {
+          "name": "Flash KDA",
+          "calls": 102,
+          "duration_ns": 1359613630,
+          "kernel_sum_percent": 8.172387398789484
+        },
+        {
+          "name": "Qwen Q8 MMQ",
+          "calls": 371,
+          "duration_ns": 1178535103,
+          "kernel_sum_percent": 7.083957686411444
+        },
+        {
+          "name": "Original BF16 groups",
+          "calls": 112,
+          "duration_ns": 933013338,
+          "kernel_sum_percent": 5.60817152618109
+        },
+        {
+          "name": "Original Q8 K128 groups",
+          "calls": 68,
+          "duration_ns": 892599866,
+          "kernel_sum_percent": 5.365253580945332
+        },
+        {
+          "name": "Original F32 router groups",
+          "calls": 42,
+          "duration_ns": 756083198,
+          "kernel_sum_percent": 4.544677004872078
+        },
+        {
+          "name": "Qwen Q4 MMQ",
+          "calls": 68,
+          "duration_ns": 447516413,
+          "kernel_sum_percent": 2.6899388279541374
+        },
+        {
+          "name": "mHC and normalization",
+          "calls": 385,
+          "duration_ns": 378547207,
+          "kernel_sum_percent": 2.275377619106212
+        },
+        {
+          "name": "Activation packing",
+          "calls": 445,
+          "duration_ns": 306289240,
+          "kernel_sum_percent": 1.8410482729279551
+        },
+        {
+          "name": "Activation and expert combination",
+          "calls": 129,
+          "duration_ns": 169701495,
+          "kernel_sum_percent": 1.020044466083895
+        },
+        {
+          "name": "Expert routing",
+          "calls": 210,
+          "duration_ns": 145445162,
+          "kernel_sum_percent": 0.8742441109123736
+        },
+        {
+          "name": "Runtime fill/copy kernels",
+          "calls": 657,
+          "duration_ns": 140162376,
+          "kernel_sum_percent": 0.8424902561522523
+        },
+        {
+          "name": "Qwen Q8 vectors",
+          "calls": 1,
+          "duration_ns": 3014400,
+          "kernel_sum_percent": 0.018119003834134128
+        },
+        {
+          "name": "DSA serial selection",
+          "calls": 11,
+          "duration_ns": 2778565,
+          "kernel_sum_percent": 0.016701443036223094
+        },
+        {
+          "name": "Other",
+          "calls": 34,
+          "duration_ns": 1872177,
+          "kernel_sum_percent": 0.01125331151843741
+        }
+      ],
+      "kernels": [
+        {
+          "name": "latent_attention_pairs(float*, float const*, __half const*, int const*, unsigned int)",
+          "category": "DSA attention",
+          "calls": 11,
+          "duration_ns": 4020189708,
+          "median_ns": 353473936,
+          "min_ns": 351168873,
+          "max_ns": 395021979,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                8192,
+                2048,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                32,
+                2048,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            }
+          ]
+        },
+        {
+          "name": "void glm53_qwen_mmq::mul_mat_q<(glm53_qwen_mmq::ggml_type)10, 64, false, false, false>(char const*, int const*, int const*, int const*, float*, float*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, char const*, long, float const*, float const*, float*, __half*, float)",
+          "category": "Routed Q2 MMQ",
+          "calls": 42,
+          "duration_ns": 3179052194,
+          "median_ns": 76688394.5,
+          "min_ns": 64772318,
+          "max_ns": 80117285,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                2048,
+                1024,
+                288
+              ],
+              "workgroup": [
+                32,
+                4,
+                1
+              ],
+              "grid_workgroups": [
+                64,
+                256,
+                288
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 176
+            }
+          ]
+        },
+        {
+          "name": "void glm53_qwen_mmq::mul_mat_q<(glm53_qwen_mmq::ggml_type)16, 64, false, false, true>(char const*, int const*, int const*, int const*, float*, float*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, char const*, long, float const*, float const*, float*, __half*, float)",
+          "category": "Routed IQ2 MMQ",
+          "calls": 84,
+          "duration_ns": 2722262136,
+          "median_ns": 29004196.5,
+          "min_ns": 24716671,
+          "max_ns": 318719792,
+          "over_10x_median": 1,
+          "resources": [
+            {
+              "grid_workitems": [
+                1024,
+                1024,
+                288
+              ],
+              "workgroup": [
+                32,
+                4,
+                1
+              ],
+              "grid_workgroups": [
+                32,
+                256,
+                288
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 144
+            }
+          ]
+        },
+        {
+          "name": "void glm53_qwen_mmq::mul_mat_q<(glm53_qwen_mmq::ggml_type)8, 80, false, true, false>(char const*, int const*, int const*, int const*, float*, float*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, char const*, long, float const*, float const*, float*, __half*, float)",
+          "category": "Qwen Q8 MMQ",
+          "calls": 371,
+          "duration_ns": 1178535103,
+          "median_ns": 1619868,
+          "min_ns": 88764,
+          "max_ns": 19300918,
+          "over_10x_median": 11,
+          "resources": [
+            {
+              "grid_workitems": [
+                32,
+                104,
+                1
+              ],
+              "workgroup": [
+                32,
+                4,
+                1
+              ],
+              "grid_workgroups": [
+                1,
+                26,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 192
+            },
+            {
+              "grid_workitems": [
+                64,
+                104,
+                1
+              ],
+              "workgroup": [
+                32,
+                4,
+                1
+              ],
+              "grid_workgroups": [
+                2,
+                26,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 192
+            },
+            {
+              "grid_workitems": [
+                128,
+                104,
+                64
+              ],
+              "workgroup": [
+                32,
+                4,
+                1
+              ],
+              "grid_workgroups": [
+                4,
+                26,
+                64
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 192
+            },
+            {
+              "grid_workitems": [
+                256,
+                104,
+                1
+              ],
+              "workgroup": [
+                32,
+                4,
+                1
+              ],
+              "grid_workgroups": [
+                8,
+                26,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 192
+            },
+            {
+              "grid_workitems": [
+                256,
+                104,
+                64
+              ],
+              "workgroup": [
+                32,
+                4,
+                1
+              ],
+              "grid_workgroups": [
+                8,
+                26,
+                64
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 192
+            },
+            {
+              "grid_workitems": [
+                768,
+                104,
+                1
+              ],
+              "workgroup": [
+                32,
+                4,
+                1
+              ],
+              "grid_workgroups": [
+                24,
+                26,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 192
+            },
+            {
+              "grid_workitems": [
+                1024,
+                104,
+                1
+              ],
+              "workgroup": [
+                32,
+                4,
+                1
+              ],
+              "grid_workgroups": [
+                32,
+                26,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 192
+            },
+            {
+              "grid_workitems": [
+                2048,
+                104,
+                1
+              ],
+              "workgroup": [
+                32,
+                4,
+                1
+              ],
+              "grid_workgroups": [
+                64,
+                26,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 192
+            },
+            {
+              "grid_workitems": [
+                4096,
+                104,
+                1
+              ],
+              "workgroup": [
+                32,
+                4,
+                1
+              ],
+              "grid_workgroups": [
+                128,
+                26,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 192
+            },
+            {
+              "grid_workitems": [
+                6144,
+                104,
+                1
+              ],
+              "workgroup": [
+                32,
+                4,
+                1
+              ],
+              "grid_workgroups": [
+                192,
+                26,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 192
+            },
+            {
+              "grid_workitems": [
+                8192,
+                104,
+                1
+              ],
+              "workgroup": [
+                32,
+                4,
+                1
+              ],
+              "grid_workgroups": [
+                256,
+                26,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 192
+            }
+          ]
+        },
+        {
+          "name": "bf16_group(float*, unsigned char const*, float const*, unsigned int, unsigned int, unsigned int)",
+          "category": "Original BF16 groups",
+          "calls": 112,
+          "duration_ns": 933013338,
+          "median_ns": 8137609.5,
+          "min_ns": 7428660,
+          "max_ns": 11789142,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                768,
+                512,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                3,
+                512,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            },
+            {
+              "grid_workitems": [
+                4096,
+                512,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                16,
+                512,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            }
+          ]
+        },
+        {
+          "name": "void direct_group<8u>(float*, unsigned char const*, float const*, unsigned int, unsigned int, unsigned int, unsigned long)",
+          "category": "Original Q8 K128 groups",
+          "calls": 68,
+          "duration_ns": 892599866,
+          "median_ns": 13297769.0,
+          "min_ns": 10955890,
+          "max_ns": 14395911,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                262144,
+                512,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                1024,
+                512,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            }
+          ]
+        },
+        {
+          "name": "void glm53_rocm_kda_prefill_recurrence_kernel<16u>(float*, float*, float const*, float const*, float const*, float const*, float const*, unsigned int, unsigned int)",
+          "category": "Flash KDA",
+          "calls": 34,
+          "duration_ns": 891903707,
+          "median_ns": 28712657.0,
+          "min_ns": 17556381,
+          "max_ns": 30614143,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                32768,
+                8,
+                1
+              ],
+              "workgroup": [
+                512,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                64,
+                8,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 40
+            }
+          ]
+        },
+        {
+          "name": "void direct_group<0u>(float*, unsigned char const*, float const*, unsigned int, unsigned int, unsigned int, unsigned long)",
+          "category": "Original F32 router groups",
+          "calls": 42,
+          "duration_ns": 756083198,
+          "median_ns": 18006093.5,
+          "min_ns": 16422893,
+          "max_ns": 20771668,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                9216,
+                512,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                36,
+                512,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            }
+          ]
+        },
+        {
+          "name": "void glm53_qwen_mmq::mul_mat_q<(glm53_qwen_mmq::ggml_type)12, 80, false, false, false>(char const*, int const*, int const*, int const*, float*, float*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, char const*, long, float const*, float const*, float*, __half*, float)",
+          "category": "Qwen Q4 MMQ",
+          "calls": 68,
+          "duration_ns": 447516413,
+          "median_ns": 6535313.5,
+          "min_ns": 5581095,
+          "max_ns": 7996468,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                4096,
+                104,
+                1
+              ],
+              "workgroup": [
+                32,
+                4,
+                1
+              ],
+              "grid_workgroups": [
+                128,
+                26,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 192
+            }
+          ]
+        },
+        {
+          "name": "glm53_rocm_kda_prefill_prepare_kernel(float*, float*, float*, float*, float*, float const*, float const*, float const*, float const*, float const*, unsigned int, unsigned int, float)",
+          "category": "Flash KDA",
+          "calls": 34,
+          "duration_ns": 244624099,
+          "median_ns": 7350176.5,
+          "min_ns": 6153230,
+          "max_ns": 8263799,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                8192,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                64,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 88
+            }
+          ]
+        },
+        {
+          "name": "void glm53_qwen_mmq::quantize_mmq_q8_1<(glm53_qwen_mmq::mmq_q8_1_ds_layout)0>(float const*, int const*, void*, long, long, long, long, long, int, int)",
+          "category": "Activation packing",
+          "calls": 368,
+          "duration_ns": 231064219,
+          "median_ns": 376174.0,
+          "min_ns": 30095,
+          "max_ns": 2952806,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                262144,
+                1,
+                64
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                2048,
+                1,
+                64
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            },
+            {
+              "grid_workitems": [
+                262144,
+                3,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                2048,
+                3,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            },
+            {
+              "grid_workitems": [
+                262144,
+                4,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                2048,
+                4,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            },
+            {
+              "grid_workitems": [
+                262144,
+                8,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                2048,
+                8,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            },
+            {
+              "grid_workitems": [
+                262144,
+                16,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                2048,
+                16,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            },
+            {
+              "grid_workitems": [
+                262144,
+                24,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                2048,
+                24,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            },
+            {
+              "grid_workitems": [
+                262144,
+                32,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                2048,
+                32,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            },
+            {
+              "grid_workitems": [
+                2097152,
+                8,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                16384,
+                8,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            }
+          ]
+        },
+        {
+          "name": "glm53_rocm_kda_prefill_output_kernel(float*, float const*, float const*, unsigned int, unsigned int, float)",
+          "category": "Flash KDA",
+          "calls": 34,
+          "duration_ns": 223085824,
+          "median_ns": 6565910.5,
+          "min_ns": 6422204,
+          "max_ns": 6658440,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                262144,
+                64,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                2048,
+                64,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            }
+          ]
+        },
+        {
+          "name": "rms_vector(float*, float const*, float const*, unsigned int, float)",
+          "category": "mHC and normalization",
+          "calls": 203,
+          "duration_ns": 184221350,
+          "median_ns": 417651,
+          "min_ns": 11541,
+          "max_ns": 1689235,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                256,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                1,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                524288,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                2048,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            }
+          ]
+        },
+        {
+          "name": "route_top8(int*, float*, float const*, float const*)",
+          "category": "Expert routing",
+          "calls": 42,
+          "duration_ns": 142940780,
+          "median_ns": 3408987.0,
+          "min_ns": 3256206,
+          "max_ns": 3520414,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                2048,
+                1,
+                1
+              ],
+              "workgroup": [
+                1,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                2048,
+                1,
+                1
+              ],
+              "scratch_bytes": 2320,
+              "VGPR_count": 56
+            }
+          ]
+        },
+        {
+          "name": "__amd_rocclr_fillBufferAligned",
+          "category": "Runtime fill/copy kernels",
+          "calls": 655,
+          "duration_ns": 140152557,
+          "median_ns": 3928,
+          "min_ns": 1482,
+          "max_ns": 2552468,
+          "over_10x_median": 126,
+          "resources": [
+            {
+              "grid_workitems": [
+                256,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                1,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                768,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                3,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                4096,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                16,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                5120,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                20,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            }
+          ]
+        },
+        {
+          "name": "hc_expand_vec4(float*, float const*, float const*, float const*)",
+          "category": "mHC and normalization",
+          "calls": 90,
+          "duration_ns": 120735246,
+          "median_ns": 1340893.0,
+          "min_ns": 1322479,
+          "max_ns": 1413848,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                1024,
+                2048,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                4,
+                2048,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 32
+            }
+          ]
+        },
+        {
+          "name": "swiglu_vector(float*, float const*, float const*, unsigned int, float)",
+          "category": "Activation and expert combination",
+          "calls": 87,
+          "duration_ns": 104557060,
+          "median_ns": 1599630,
+          "min_ns": 225776,
+          "max_ns": 2236244,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                4194304,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                16384,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                25165824,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                98304,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                33554432,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                131072,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            }
+          ]
+        },
+        {
+          "name": "hc_split_collapse(float*, float*, float const*, float const*, float const*, float const*)",
+          "category": "mHC and normalization",
+          "calls": 90,
+          "duration_ns": 71576016,
+          "median_ns": 794605.5,
+          "min_ns": 776031,
+          "max_ns": 822517,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                524288,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                2048,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 56
+            }
+          ]
+        },
+        {
+          "name": "experts_combine(float*, float const*, float const*, float const*)",
+          "category": "Activation and expert combination",
+          "calls": 42,
+          "duration_ns": 65144435,
+          "median_ns": 1554225.5,
+          "min_ns": 1524451,
+          "max_ns": 1586766,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                4096,
+                2048,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                16,
+                2048,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            }
+          ]
+        },
+        {
+          "name": "void glm53_qwen_mmq::quantize_mmq_q8_1<(glm53_qwen_mmq::mmq_q8_1_ds_layout)2>(float const*, int const*, void*, long, long, long, long, long, int, int)",
+          "category": "Activation packing",
+          "calls": 42,
+          "duration_ns": 62703686,
+          "median_ns": 1492673.0,
+          "min_ns": 1474199,
+          "max_ns": 1515676,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                2097152,
+                4,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                16384,
+                4,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 32
+            }
+          ]
+        },
+        {
+          "name": "void glm53_qwen_mmq::quantize_mmq_q8_1<(glm53_qwen_mmq::mmq_q8_1_ds_layout)1>(float const*, int const*, void*, long, long, long, long, long, int, int)",
+          "category": "Activation packing",
+          "calls": 34,
+          "duration_ns": 12519211,
+          "median_ns": 367858.5,
+          "min_ns": 364993,
+          "max_ns": 375453,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                262144,
+                8,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                2048,
+                8,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            }
+          ]
+        },
+        {
+          "name": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)8, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+          "category": "Qwen Q8 vectors",
+          "calls": 1,
+          "duration_ns": 3014400,
+          "median_ns": 3014400,
+          "min_ns": 3014400,
+          "max_ns": 3014400,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                4956160,
+                1,
+                1
+              ],
+              "workgroup": [
+                32,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                154880,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            }
+          ]
+        },
+        {
+          "name": "index_select(int*, float*, unsigned int, unsigned int)",
+          "category": "DSA serial selection",
+          "calls": 11,
+          "duration_ns": 2778565,
+          "median_ns": 247336,
+          "min_ns": 225216,
+          "max_ns": 285486,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                2048,
+                1,
+                1
+              ],
+              "workgroup": [
+                1,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                2048,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 8
+            }
+          ]
+        },
+        {
+          "name": "hc_repeat(float*, float const*, unsigned int)",
+          "category": "mHC and normalization",
+          "calls": 1,
+          "duration_ns": 2011750,
+          "median_ns": 2011750,
+          "min_ns": 2011750,
+          "max_ns": 2011750,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                16384,
+                2048,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                64,
+                2048,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 8
+            }
+          ]
+        },
+        {
+          "name": "glm53_qwen_mmq::mm_ids_bounds_kernel(int*, int*, int, int)",
+          "category": "Expert routing",
+          "calls": 42,
+          "duration_ns": 1600110,
+          "median_ns": 39232.0,
+          "min_ns": 29094,
+          "max_ns": 45483,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                1024,
+                1,
+                1
+              ],
+              "workgroup": [
+                1024,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                1,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            }
+          ]
+        },
+        {
+          "name": "latent_store(__half*, float const*, unsigned int)",
+          "category": "Other",
+          "calls": 11,
+          "duration_ns": 735796,
+          "median_ns": 66242,
+          "min_ns": 59390,
+          "max_ns": 75099,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                1048576,
+                1,
+                1
+              ],
+              "workgroup": [
+                512,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                2048,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 8
+            }
+          ]
+        },
+        {
+          "name": "batch_embeddings(float*, unsigned char const*, int const*)",
+          "category": "Other",
+          "calls": 1,
+          "duration_ns": 587805,
+          "median_ns": 587805,
+          "min_ns": 587805,
+          "max_ns": 587805,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                4096,
+                2048,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                16,
+                2048,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 8
+            }
+          ]
+        },
+        {
+          "name": "batch_pool(__half*, float const*, float const*, float const*, float const*, float const*, unsigned short const*, unsigned int)",
+          "category": "Other",
+          "calls": 11,
+          "duration_ns": 520843,
+          "median_ns": 46566,
+          "min_ns": 41156,
+          "max_ns": 57547,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                65536,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                512,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 32
+            }
+          ]
+        },
+        {
+          "name": "glm53_qwen_mmq::mm_ids_scatter_kernel(int const*, int const*, int const*, int const*, int*, int*, int, int, int, int, int, int)",
+          "category": "Expert routing",
+          "calls": 42,
+          "duration_ns": 341671,
+          "median_ns": 8656.0,
+          "min_ns": 3086,
+          "max_ns": 8977,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                16384,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                64,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            }
+          ]
+        },
+        {
+          "name": "glm53_qwen_mmq::mm_ids_rank_kernel(int const*, int*, int*, int, int, int, int)",
+          "category": "Expert routing",
+          "calls": 42,
+          "duration_ns": 287735,
+          "median_ns": 6773.0,
+          "min_ns": 5089,
+          "max_ns": 15990,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                16384,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                64,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 56
+            }
+          ]
+        },
+        {
+          "name": "route_fault(unsigned int*, int const*, float const*)",
+          "category": "Expert routing",
+          "calls": 42,
+          "duration_ns": 274866,
+          "median_ns": 6392.0,
+          "min_ns": 4608,
+          "max_ns": 15348,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                2048,
+                1,
+                1
+              ],
+              "workgroup": [
+                1,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                2048,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 8
+            }
+          ]
+        },
+        {
+          "name": "batch_pool_tail(float*, float const*, float const*, unsigned int, unsigned int)",
+          "category": "Other",
+          "calls": 11,
+          "duration_ns": 27733,
+          "median_ns": 2364,
+          "min_ns": 1883,
+          "max_ns": 4368,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                128,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                1,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 8
+            }
+          ]
+        },
+        {
+          "name": "__amd_rocclr_copyBuffer",
+          "category": "Runtime fill/copy kernels",
+          "calls": 2,
+          "duration_ns": 9819,
+          "median_ns": 4909.5,
+          "min_ns": 4649,
+          "max_ns": 5170,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                512,
+                1,
+                1
+              ],
+              "workgroup": [
+                512,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                1,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            }
+          ]
+        },
+        {
+          "name": "hc_collapse(float*, float const*, float const*, unsigned int, int)",
+          "category": "mHC and normalization",
+          "calls": 1,
+          "duration_ns": 2845,
+          "median_ns": 2845,
+          "min_ns": 2845,
+          "max_ns": 2845,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                4096,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                16,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 8
+            }
+          ]
+        },
+        {
+          "name": "glm53_qwen::quantize_q8_1(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+          "category": "Activation packing",
+          "calls": 1,
+          "duration_ns": 2124,
+          "median_ns": 2124,
+          "min_ns": 2124,
+          "max_ns": 2124,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                4096,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                16,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            }
+          ]
+        }
+      ]
+    },
+    "decode": {
+      "calls": 324095,
+      "kernel_sum_ns": 12328746421,
+      "busy_union_ns": 12328678034,
+      "span_ns": 13687802735,
+      "gap_ns": 1359124701,
+      "overlap_sum_minus_union_ns": 68387,
+      "stages": [
+        {
+          "name": "Qwen Q8 vectors",
+          "calls": 56320,
+          "duration_ns": 4254957480,
+          "kernel_sum_percent": 34.512490846209445
+        },
+        {
+          "name": "Original BF16/F32 vectors",
+          "calls": 22528,
+          "duration_ns": 2256571974,
+          "kernel_sum_percent": 18.303336746032016
+        },
+        {
+          "name": "Routed IQ2 vectors",
+          "calls": 10752,
+          "duration_ns": 1515199564,
+          "kernel_sum_percent": 12.289972656255674
+        },
+        {
+          "name": "DSA attention",
+          "calls": 1408,
+          "duration_ns": 946182253,
+          "kernel_sum_percent": 7.674602272525725
+        },
+        {
+          "name": "Qwen Q4 vectors",
+          "calls": 8704,
+          "duration_ns": 890447221,
+          "kernel_sum_percent": 7.222528476076603
+        },
+        {
+          "name": "Expert routing",
+          "calls": 10752,
+          "duration_ns": 669354164,
+          "kernel_sum_percent": 5.429215113548485
+        },
+        {
+          "name": "mHC and normalization",
+          "calls": 60800,
+          "duration_ns": 668895287,
+          "kernel_sum_percent": 5.425493104965209
+        },
+        {
+          "name": "Routed Q2 vectors",
+          "calls": 5376,
+          "duration_ns": 593373560,
+          "kernel_sum_percent": 4.812926957352983
+        },
+        {
+          "name": "Flash KDA",
+          "calls": 4352,
+          "duration_ns": 158345347,
+          "kernel_sum_percent": 1.2843588601212905
+        },
+        {
+          "name": "Activation packing",
+          "calls": 65664,
+          "duration_ns": 114224899,
+          "kernel_sum_percent": 0.9264924031971052
+        },
+        {
+          "name": "Runtime fill/copy kernels",
+          "calls": 52351,
+          "duration_ns": 106250645,
+          "kernel_sum_percent": 0.8618122343648777
+        },
+        {
+          "name": "DSA parallel selection",
+          "calls": 1408,
+          "duration_ns": 46222211,
+          "kernel_sum_percent": 0.37491411877259506
+        },
+        {
+          "name": "DSA scalar scores",
+          "calls": 1408,
+          "duration_ns": 44757712,
+          "kernel_sum_percent": 0.3630353847148853
+        },
+        {
+          "name": "Activation and expert combination",
+          "calls": 16512,
+          "duration_ns": 43143913,
+          "kernel_sum_percent": 0.3499456597348082
+        },
+        {
+          "name": "Other",
+          "calls": 5760,
+          "duration_ns": 20820191,
+          "kernel_sum_percent": 0.1688751661282952
+        }
+      ],
+      "kernels": [
+        {
+          "name": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)8, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+          "category": "Qwen Q8 vectors",
+          "calls": 56320,
+          "duration_ns": 4254957480,
+          "median_ns": 46726.0,
+          "min_ns": 6131,
+          "max_ns": 3103886,
+          "over_10x_median": 129,
+          "resources": [
+            {
+              "grid_workitems": [
+                2048,
+                1,
+                1
+              ],
+              "workgroup": [
+                32,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                64,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            },
+            {
+              "grid_workitems": [
+                4096,
+                1,
+                1
+              ],
+              "workgroup": [
+                32,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                128,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            },
+            {
+              "grid_workitems": [
+                8192,
+                1,
+                64
+              ],
+              "workgroup": [
+                32,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                256,
+                1,
+                64
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            },
+            {
+              "grid_workitems": [
+                16384,
+                1,
+                1
+              ],
+              "workgroup": [
+                32,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                512,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            },
+            {
+              "grid_workitems": [
+                16384,
+                1,
+                64
+              ],
+              "workgroup": [
+                32,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                512,
+                1,
+                64
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            },
+            {
+              "grid_workitems": [
+                49152,
+                1,
+                1
+              ],
+              "workgroup": [
+                32,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                1536,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            },
+            {
+              "grid_workitems": [
+                65536,
+                1,
+                1
+              ],
+              "workgroup": [
+                32,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                2048,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            },
+            {
+              "grid_workitems": [
+                131072,
+                1,
+                1
+              ],
+              "workgroup": [
+                32,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                4096,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            },
+            {
+              "grid_workitems": [
+                262144,
+                1,
+                1
+              ],
+              "workgroup": [
+                32,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                8192,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            },
+            {
+              "grid_workitems": [
+                393216,
+                1,
+                1
+              ],
+              "workgroup": [
+                32,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                12288,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            },
+            {
+              "grid_workitems": [
+                524288,
+                1,
+                1
+              ],
+              "workgroup": [
+                32,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                16384,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            },
+            {
+              "grid_workitems": [
+                4956160,
+                1,
+                1
+              ],
+              "workgroup": [
+                32,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                154880,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            }
+          ]
+        },
+        {
+          "name": "matrix_vector(float*, unsigned char const*, float const*, unsigned int, unsigned int, unsigned int, unsigned long, int)",
+          "category": "Original BF16/F32 vectors",
+          "calls": 22528,
+          "duration_ns": 2256571974,
+          "median_ns": 121985.0,
+          "min_ns": 29935,
+          "max_ns": 197564,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                768,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                3,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 40
+            },
+            {
+              "grid_workitems": [
+                1024,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                4,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 40
+            },
+            {
+              "grid_workitems": [
+                4096,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                16,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 40
+            },
+            {
+              "grid_workitems": [
+                9216,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                36,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 40
+            },
+            {
+              "grid_workitems": [
+                131072,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                512,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 40
+            }
+          ]
+        },
+        {
+          "name": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)16, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+          "category": "Routed IQ2 vectors",
+          "calls": 10752,
+          "duration_ns": 1515199564,
+          "median_ns": 139657.0,
+          "min_ns": 125591,
+          "max_ns": 2741777,
+          "over_10x_median": 1,
+          "resources": [
+            {
+              "grid_workitems": [
+                65536,
+                8,
+                1
+              ],
+              "workgroup": [
+                32,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                2048,
+                8,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 80
+            }
+          ]
+        },
+        {
+          "name": "latent_attention(float*, float const*, __half const*, int const*, unsigned int, unsigned int, unsigned int)",
+          "category": "DSA attention",
+          "calls": 1408,
+          "duration_ns": 946182253,
+          "median_ns": 671819.0,
+          "min_ns": 614734,
+          "max_ns": 824561,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                16384,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                64,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            }
+          ]
+        },
+        {
+          "name": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)12, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+          "category": "Qwen Q4 vectors",
+          "calls": 8704,
+          "duration_ns": 890447221,
+          "median_ns": 101347.0,
+          "min_ns": 93252,
+          "max_ns": 4066602,
+          "over_10x_median": 1,
+          "resources": [
+            {
+              "grid_workitems": [
+                262144,
+                1,
+                1
+              ],
+              "workgroup": [
+                32,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                8192,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            }
+          ]
+        },
+        {
+          "name": "route_top8(int*, float*, float const*, float const*)",
+          "category": "Expert routing",
+          "calls": 5376,
+          "duration_ns": 635224108,
+          "median_ns": 116856.0,
+          "min_ns": 112167,
+          "max_ns": 159014,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                1,
+                1,
+                1
+              ],
+              "workgroup": [
+                1,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                1,
+                1,
+                1
+              ],
+              "scratch_bytes": 2320,
+              "VGPR_count": 56
+            }
+          ]
+        },
+        {
+          "name": "void glm53_qwen::Q2DownRowsKernel<(glm53_qwen::ggml_type)10, 4, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+          "category": "Routed Q2 vectors",
+          "calls": 5376,
+          "duration_ns": 593373560,
+          "median_ns": 109041.0,
+          "min_ns": 102228,
+          "max_ns": 147832,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                32768,
+                1,
+                8
+              ],
+              "workgroup": [
+                32,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                1024,
+                1,
+                8
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 80
+            }
+          ]
+        },
+        {
+          "name": "rms_vector(float*, float const*, float const*, unsigned int, float)",
+          "category": "mHC and normalization",
+          "calls": 25984,
+          "duration_ns": 463192508,
+          "median_ns": 17513.0,
+          "min_ns": 2083,
+          "max_ns": 68606,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                256,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                1,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            }
+          ]
+        },
+        {
+          "name": "glm53_rocm_kda_decode_kernel(float*, float*, float*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, unsigned int, unsigned int, float, float)",
+          "category": "Flash KDA",
+          "calls": 4352,
+          "duration_ns": 158345347,
+          "median_ns": 36107.0,
+          "min_ns": 30736,
+          "max_ns": 115894,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                128,
+                64,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                1,
+                64,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 56
+            }
+          ]
+        },
+        {
+          "name": "hc_split(float*, float const*, float const*, float const*)",
+          "category": "mHC and normalization",
+          "calls": 11520,
+          "duration_ns": 134135471,
+          "median_ns": 10820.0,
+          "min_ns": 9337,
+          "max_ns": 32420,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                1,
+                1,
+                1
+              ],
+              "workgroup": [
+                1,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                1,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 40
+            }
+          ]
+        },
+        {
+          "name": "glm53_qwen::quantize_q8_1(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+          "category": "Activation packing",
+          "calls": 65664,
+          "duration_ns": 114224899,
+          "median_ns": 1322.0,
+          "min_ns": 1001,
+          "max_ns": 21961,
+          "over_10x_median": 16,
+          "resources": [
+            {
+              "grid_workitems": [
+                256,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                1,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                256,
+                64,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                1,
+                64,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                512,
+                64,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                2,
+                64,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                1536,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                6,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                2048,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                8,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                2048,
+                8,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                8,
+                8,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                4096,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                16,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                8192,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                32,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                12288,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                48,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                16384,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                64,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            }
+          ]
+        },
+        {
+          "name": "__amd_rocclr_fillBufferAligned",
+          "category": "Runtime fill/copy kernels",
+          "calls": 52096,
+          "duration_ns": 104723068,
+          "median_ns": 1603.0,
+          "min_ns": 881,
+          "max_ns": 26168,
+          "over_10x_median": 11,
+          "resources": [
+            {
+              "grid_workitems": [
+                256,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                1,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            }
+          ]
+        },
+        {
+          "name": "void glm53_index::partial_topk<8192u, 256u, true>(int*, float*, unsigned int, unsigned int)",
+          "category": "DSA parallel selection",
+          "calls": 1408,
+          "duration_ns": 46222211,
+          "median_ns": 33462.0,
+          "min_ns": 25126,
+          "max_ns": 48610,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                256,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                1,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 120
+            }
+          ]
+        },
+        {
+          "name": "index_scores(float*, __half const*, float const*, float const*, unsigned int, unsigned int)",
+          "category": "DSA scalar scores",
+          "calls": 1408,
+          "duration_ns": 44757712,
+          "median_ns": 31578.0,
+          "min_ns": 29374,
+          "max_ns": 55783,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                65536,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                512,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                65664,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                513,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                65792,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                514,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                65920,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                515,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                66048,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                516,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                66176,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                517,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                66304,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                518,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                66432,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                519,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                66560,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                520,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                66688,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                521,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                66816,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                522,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                66944,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                523,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                67072,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                524,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                67200,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                525,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                67328,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                526,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                67456,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                527,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                67584,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                528,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                67712,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                529,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                67840,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                530,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                67968,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                531,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                68096,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                532,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                68224,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                533,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                68352,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                534,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                68480,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                535,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                68608,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                536,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                68736,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                537,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                68864,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                538,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                68992,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                539,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                69120,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                540,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                69248,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                541,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                69376,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                542,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                69504,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                543,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                69632,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                544,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            }
+          ]
+        },
+        {
+          "name": "hc_expand(float*, float const*, float const*, float const*, unsigned int)",
+          "category": "mHC and normalization",
+          "calls": 11520,
+          "duration_ns": 40432514,
+          "median_ns": 3086.0,
+          "min_ns": 1322,
+          "max_ns": 21279,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                16384,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                64,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 24
+            }
+          ]
+        },
+        {
+          "name": "decode_safe_routes(int*, unsigned int*, int const*, float const*)",
+          "category": "Expert routing",
+          "calls": 5376,
+          "duration_ns": 34130056,
+          "median_ns": 6653.0,
+          "min_ns": 1483,
+          "max_ns": 22762,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                32,
+                1,
+                1
+              ],
+              "workgroup": [
+                32,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                1,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 8
+            }
+          ]
+        },
+        {
+          "name": "hc_collapse(float*, float const*, float const*, unsigned int, int)",
+          "category": "mHC and normalization",
+          "calls": 11648,
+          "duration_ns": 30644121,
+          "median_ns": 1884.0,
+          "min_ns": 841,
+          "max_ns": 23763,
+          "over_10x_median": 2,
+          "resources": [
+            {
+              "grid_workitems": [
+                4096,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                16,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 8
+            }
+          ]
+        },
+        {
+          "name": "swiglu_vector(float*, float const*, float const*, unsigned int, float)",
+          "category": "Activation and expert combination",
+          "calls": 11136,
+          "duration_ns": 25304903,
+          "median_ns": 1964.0,
+          "min_ns": 961,
+          "max_ns": 25366,
+          "over_10x_median": 1,
+          "resources": [
+            {
+              "grid_workitems": [
+                2048,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                8,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                12288,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                48,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            },
+            {
+              "grid_workitems": [
+                16384,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                64,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            }
+          ]
+        },
+        {
+          "name": "experts_combine(float*, float const*, float const*, float const*)",
+          "category": "Activation and expert combination",
+          "calls": 5376,
+          "duration_ns": 17839010,
+          "median_ns": 3046.0,
+          "min_ns": 1403,
+          "max_ns": 14587,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                4096,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                16,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            }
+          ]
+        },
+        {
+          "name": "decode_head_ids(int*)",
+          "category": "Other",
+          "calls": 2816,
+          "duration_ns": 10784590,
+          "median_ns": 2885.5,
+          "min_ns": 761,
+          "max_ns": 13145,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                64,
+                1,
+                1
+              ],
+              "workgroup": [
+                64,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                1,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 8
+            }
+          ]
+        },
+        {
+          "name": "latent_store(__half*, float const*, unsigned int)",
+          "category": "Other",
+          "calls": 1408,
+          "duration_ns": 4999801,
+          "median_ns": 3326.0,
+          "min_ns": 1363,
+          "max_ns": 13344,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                512,
+                1,
+                1
+              ],
+              "workgroup": [
+                512,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                1,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 8
+            }
+          ]
+        },
+        {
+          "name": "index_pool(__half*, float*, float const*, float const*, float const*, float const*, unsigned short const*, unsigned int)",
+          "category": "Other",
+          "calls": 1408,
+          "duration_ns": 4309425,
+          "median_ns": 2003.0,
+          "min_ns": 962,
+          "max_ns": 29575,
+          "over_10x_median": 1,
+          "resources": [
+            {
+              "grid_workitems": [
+                128,
+                1,
+                1
+              ],
+              "workgroup": [
+                128,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                1,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 40
+            }
+          ]
+        },
+        {
+          "name": "__amd_rocclr_copyBuffer",
+          "category": "Runtime fill/copy kernels",
+          "calls": 255,
+          "duration_ns": 1527577,
+          "median_ns": 5571,
+          "min_ns": 3446,
+          "max_ns": 17232,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                512,
+                1,
+                1
+              ],
+              "workgroup": [
+                512,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                1,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            }
+          ]
+        },
+        {
+          "name": "embedding_vector(float*, unsigned char const*, unsigned int, unsigned int)",
+          "category": "Other",
+          "calls": 128,
+          "duration_ns": 726375,
+          "median_ns": 5851.0,
+          "min_ns": 2885,
+          "max_ns": 15508,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                4096,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                16,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 16
+            }
+          ]
+        },
+        {
+          "name": "hc_repeat(float*, float const*, unsigned int)",
+          "category": "mHC and normalization",
+          "calls": 128,
+          "duration_ns": 490673,
+          "median_ns": 4248.0,
+          "min_ns": 2044,
+          "max_ns": 13425,
+          "over_10x_median": 0,
+          "resources": [
+            {
+              "grid_workitems": [
+                16384,
+                1,
+                1
+              ],
+              "workgroup": [
+                256,
+                1,
+                1
+              ],
+              "grid_workgroups": [
+                64,
+                1,
+                1
+              ],
+              "scratch_bytes": 0,
+              "VGPR_count": 8
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "HIP_API": {
+    "setup": {
+      "hipGetDevicePropertiesR0600": {
+        "calls": 1,
+        "duration_ns": 142627362
+      },
+      "hipSetDevice": {
+        "calls": 1,
+        "duration_ns": 4638
+      },
+      "hipStreamCreateWithFlags": {
+        "calls": 1,
+        "duration_ns": 19084915
+      },
+      "hipHostRegister": {
+        "calls": 1,
+        "duration_ns": 3037090930
+      },
+      "hipHostGetDevicePointer": {
+        "calls": 1,
+        "duration_ns": 10479
+      },
+      "hipMalloc": {
+        "calls": 188,
+        "duration_ns": 159206273
+      },
+      "hipMemsetAsync": {
+        "calls": 189,
+        "duration_ns": 3524476
+      },
+      "hipStreamSynchronize": {
+        "calls": 190,
+        "duration_ns": 1356043219
+      },
+      "hipMemcpyAsync": {
+        "calls": 2,
+        "duration_ns": 32951
+      },
+      "hipLaunchKernel": {
+        "calls": 7,
+        "duration_ns": 8163495
+      },
+      "hipGetLastError": {
+        "calls": 6,
+        "duration_ns": 1172
+      }
+    },
+    "prefill": {
+      "hipGetLastError": {
+        "calls": 2559,
+        "duration_ns": 88035
+      },
+      "hipLaunchKernel": {
+        "calls": 2113,
+        "duration_ns": 8089508
+      },
+      "hipMemsetAsync": {
+        "calls": 654,
+        "duration_ns": 2401052
+      },
+      "hipStreamSynchronize": {
+        "calls": 3,
+        "duration_ns": 16633990676
+      },
+      "hipMemcpyAsync": {
+        "calls": 3,
+        "duration_ns": 13392699
+      }
+    },
+    "decode": {
+      "hipGetLastError": {
+        "calls": 326779,
+        "duration_ns": 25215906
+      },
+      "hipLaunchKernel": {
+        "calls": 271739,
+        "duration_ns": 1697009206
+      },
+      "hipMemsetAsync": {
+        "calls": 52096,
+        "duration_ns": 309926774
+      },
+      "hipStreamSynchronize": {
+        "calls": 385,
+        "duration_ns": 10534649847
+      },
+      "hipMemcpyAsync": {
+        "calls": 383,
+        "duration_ns": 42294630
+      },
+      "hipFree": {
+        "calls": 188,
+        "duration_ns": 13968772
+      },
+      "hipHostUnregister": {
+        "calls": 1,
+        "duration_ns": 6091
+      },
+      "hipStreamDestroy": {
+        "calls": 1,
+        "duration_ns": 293061
+      }
+    }
+  },
+  "profiled_job": {
+    "event": "job",
+    "rep": 0,
+    "warmup": 0,
+    "user": 0,
+    "prompt_tokens": 2048,
+    "output_tokens": 128,
+    "output_bytes": 586,
+    "prefill_tokens": 2048,
+    "prefill_ns": 16669541142,
+    "decode_ns": 13687073656,
+    "cached_tokens": 0,
+    "cache_capture_ns": 0,
+    "cache_restore_ns": 0,
+    "ssd_cached_tokens": 0,
+    "ssd_read_ns": 0,
+    "max_decode_output_tokens": 1,
+    "mtp_drafted_tokens": 0,
+    "mtp_accepted_tokens": 0,
+    "prefill_calls": 1,
+    "decode_calls": 128,
+    "total_ns": 36493553769,
+    "first_token_ns": 21493656980,
+    "finish": "length"
+  },
+  "unchanged_output_128_IDs": true,
+  "projection_invocations": {
+    "prefill": 788,
+    "decode_total": 103680,
+    "decode_per_token": 810
+  },
+  "phase_boundary": {
+    "prefill_start_ns": 4913723004869509,
+    "decode_start_ns": 4913739672739500,
+    "method": "Sorted GPU timestamps at batch_embeddings and first embedding_vector",
+    "limitation": "Frontier copies immediately before embedding belong to the preceding interval; no kernel attribution implies CPU time."
+  },
+  "limitations": [
+    "One instrumented diagnostic, not a .157 rate or model comparison.",
+    "Kernel names/counts confirm branch execution, not all weight-offset identities or broad quality.",
+    "GPU gaps are not isolated CPU scheduling costs; API waits overlap GPU execution.",
+    "The earlier unprofiled cold-admission gap has no saved API attribution."
+  ]
+}
