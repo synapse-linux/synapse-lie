@@ -7,6 +7,11 @@ KV8 and the legacy standalone entry retain their order. This is uncompiled
 and unqualified; historical component receipts retain their recorded scope.
 Builds and tests remain postponed.
 
+The subsequent [matrix-input source increment](CUDA-ATTENTION-MATRIX-SOURCE.md)
+restores complete Q/K/P fragments, BF16 shared matrix operations and the original
+V-before-QK preparation sequence. It is also uncompiled/unrun; earlier receipts
+do not qualify these changes.
+
 The additive C17 APIs in `include/lie/cuda_attention.h` provide checked buffer
 contracts for CUDA attention and gating. Numerical kernels derive from the MIT
 TensorFold `families/qwen4_exp/cuda/attention.py`, `kvquant.py` and `glue.py` at

@@ -77,6 +77,10 @@ Selected PLE and attention now restore original compile-time model constants
 and native serial storage selects the current BF16 chunk operand order used
 by multi. Source remains uncompiled/unqualified; tests are postponed.
 [Source changes and limits](docs/CUDA-PLE-ATTN-SOURCE.md).
+Attention chunk source now prepares complete Q/K/P fragments, reads Q/P with
+matrix instructions, restores BF16 shared sectors/P stores/transposed V loads
+and prepares V before QK. KV8 retains its packed numerical order. Source remains
+uncompiled/unrun; [matrix mapping and deferred gates](docs/CUDA-ATTENTION-MATRIX-SOURCE.md).
 Embedding now uses the original one-group/one-warp grid, and shared HC residual,
 RMS and stream-add source retain selected original constants. These changes
 are uncompiled/unrun; [scope and deferred gates](docs/CUDA-EMBEDDING-HC-SOURCE.md).

@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Attention complete matrix-input source — 2026-10-08
+
+Following `ef68d536`, shared attention chunk source retains complete K inputs
+before reusing its existing shared tile for V. V loads/dequantization now precede
+QK as in the original. Q/P use complete x4 matrix-load fragments; current BF16
+storage/multi restores original vec8 shared sectors, matrix P stores and
+transposed V loads. KV8/legacy packed K order stays, with complete retained V
+pairs. Same MMA/softmax/rounding, chunk/tile/grids, shared-array sizes and public
+ABI; C17 reactive ownership and HOST workers stay. An explicit CTA read frontier
+precedes K/V reuse; V fault detection moves earlier.
+
+Original retained TTGIR/PTX supplies instruction/layout evidence, not current
+qualification. No configuration/build/preparation/test/sanitizer/SDK/GPU/model/
+remote execution ran; all tests remain postponed. Complete register lifetimes
+and installed footprint/packing require later acceptance. K conversion/native
+shared staging and generated whole-pipeline/numerical/performance gates remain
+open. Historical receipts stay unchanged.
+[Matrix source and remaining gates](CUDA-ATTENTION-MATRIX-SOURCE.md).
+
 ## Shared C17 grouped-decode capacity queries — 2026-10-08
 
 Following `02b961bd`, exact grouped-decode kernel capacities are now queried

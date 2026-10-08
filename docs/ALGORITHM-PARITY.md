@@ -180,6 +180,12 @@ the actual-client checklist above; they do not replace its acceptance gates.
   ownership and numerical geometry; uncompiled/unqualified.
 - [x] Native serial storage selects the current shared attention body's BF16
   kWidth2 order used by multi; KV8 and historical standalone order stay.
+- [x] Attention complete Q/K/P register inputs, Q/P matrix loads and V-before-QK
+  sequence; BF16 storage/multi vec8 sectors, P matrix stores and transposed V
+  loads. KV8/legacy retain packed order and complete V pairs. Same numerical
+  MMA/softmax/rounding; source uncompiled/unrun.
+- [ ] Actual original/native attention matrix address/register/global/shared
+  pipeline and footprint acceptance; native K/KV8-V staging remains distinct.
 - [ ] Actual current serial compiler layout, generated instruction and numerical
   acceptance for the new PLE/attention source; historical component results do
   not qualify this checkpoint.

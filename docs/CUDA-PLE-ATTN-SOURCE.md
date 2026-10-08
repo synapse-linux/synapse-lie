@@ -13,6 +13,11 @@ preparation and pooling one numerical helper, preserving the previous native
 math binding and arithmetic. Its generated math/FTZ acceptance is separate
 and remains deferred; earlier source identities below are historical.
 
+The subsequent [attention matrix-input source](CUDA-ATTENTION-MATRIX-SOURCE.md)
+adds complete register fragments, BF16 matrix shared operations and the original
+V-before-QK preparation sequence. This does not change the historical source
+identity below or establish generated/numerical/performance acceptance.
+
 ## Source changes
 
 | Operator | Selected source change | Preserved scope |

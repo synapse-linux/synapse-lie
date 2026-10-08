@@ -383,8 +383,9 @@
       "source_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
       "source_path": "src/tensorfold/families/qwen4_exp/cuda/attention.py",
       "source_sha256": "ab41744715725efb604a95be94c02ed5699e3dcb0148e5c1909ec8db1fa84692",
-      "scope": "Current shared BF16 chunk operand mapping reaches native serial storage; MIT numerical basis and legacy standalone order retained; installed current serial layout remains unqualified",
+      "scope": "Current BF16 chunk mapping reaches native serial storage/multi; complete matrix fragments and V-before-QK preparation restored in source; KV8/legacy packed numerical order retained; installed pipeline/resource/numerical acceptance remains deferred",
       "current_extension_provenance": "third_party/tensorfold-ple-attn-source-audit.json",
+      "current_matrix_input_provenance": "third_party/tensorfold-attention-matrix-source-audit.json",
       "aggregate_numerical_spdx": "MIT AND Apache-2.0",
       "notice": "third_party/tensorfold-v061-path/NOTICE"
     },
