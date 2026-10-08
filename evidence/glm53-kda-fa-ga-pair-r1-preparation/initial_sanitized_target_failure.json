@@ -1,0 +1,4 @@
+{
+  "exit_code": 2,
+  "cause": "The selected .deps/glm53-executor-clang-sanitized build did not define test_glm53_batch_graph. The existing .deps/glm53-mmq-host-sanitized build was used; final sanitizer tests pass."
+}

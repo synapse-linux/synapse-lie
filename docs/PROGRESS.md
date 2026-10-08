@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash KDA F_A/G_A shared-input trial —2026-10-08.
+The first-party C17 PREFILL graph pairs original Q8_0 4096→128 low-rank
+projections on their common normalized input. Release and ASan/UBSan
+layout/graph tests pass. Two original16K/TG128 .155 runs preserve all128
+parent output IDs and remove272 input-quantizer calls each, saving about
+0.049s locally. Whole prefill is77.995/67.904s versus saved parent
+66.724/67.175s, so the change is not promoted. Unchanged Q8 GEMM, KDA,
+PV and decode timings vary; the first run is broadly slower. Both scopes
+strongly close with original model6stats unchanged, KFDempty and original
+lease free. Active source/bench binary return byte-identically to the
+positive query-pack checkpoint. Patch, candidate binary, compressed traces
+and initial host-test failures remain. No .157 or foreign action.
+[Full evidence and next Kyojin gate target](GLM53-KDA-FA-GA-PAIR.md).
+
 Flash sparse PV output-split trial —2026-10-08.
 Kyojin's optional output-column split is adapted as two disjoint 256-column
 HIP CTAs. Four new GPU numerical cases pass with 0/600 sampled FP64 flags;

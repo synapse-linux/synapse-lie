@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Kyojin review for original-weight GLM5.3-Flash
 
+The small KDA input-consumer idea now has a bounded original-Q8 test:
+pairing `F_A`/`G_A` removes272 quantizer launches per16K run, but both
+complete prefills are slower than the saved parent. The active graph and
+binary are restored exactly. [Two model traces and limits](GLM53-KDA-FA-GA-PAIR.md).
+
 The optional sparse-PV output-column split is now tested with the original
 antirez model. It reduces per-CTA VGPR/LDS use and passes all four numerical
 cases, but PV kernel time rises 8.094→8.227 seconds and complete prefill is

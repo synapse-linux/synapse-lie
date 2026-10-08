@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Kyojin's small KDA input-consumer idea was also tested against the original
+Q8_0 GLM model: pairing `F_A`/`G_A` saves 272 quantizer launches per16K
+prefill but does not improve either complete run. The patch and both traces
+are retained; the active positive query-pack binary is restored exactly.
+[Two-run comparison and next KDA gate target](docs/GLM53-KDA-FA-GA-PAIR.md).
+
 The next Kyojin sparse-PV output-split experiment reduces GPU register/LDS
 use and passes four operator cases, but its original16K PV kernel is slower
 (8.094→8.227 seconds) and complete prefill regresses. It is retained as a

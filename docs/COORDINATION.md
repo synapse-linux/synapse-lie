@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM .155 KDA F_A/G_A shared-input trials closed —2026-10-08 UTC.
+Both frozen original16K scopes exit child/runner/analyzer0 and pass
+independent strong closure at23:13:22 and23:16:06 UTC. All128 output IDs
+equal the saved parent; original model6stats are unchanged, owned processes/
+groups retired, KFDempty and original52/110474256 lease free. The 272 fewer
+quantizer launches do not improve whole prefill; active C17 graph/binary
+restored byte-identically, no promotion. Four start/final peer notices per
+scope are attempted but MCP HTTP transport fails; delivery is not claimed.
+No own GPU handle/job/lease/waiter remains; owner .155 assignment persists.
+No .157, foreign process, service, dependency, tuning or conversion action.
+[Measured scope](GLM53-KDA-FA-GA-PAIR.md).
+
 GLM .155 sparse-PV output-split trial closed —2026-10-08 UTC.
 Owner-reserved numerical and original16K windows exit child/runner0 and pass
 independent strong closure at22:59:26 and23:05:20 UTC. All owned processes/

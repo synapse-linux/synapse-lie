@@ -1,0 +1,25 @@
+{
+  "at": "2026-10-08T23:15:59.006369+00:00",
+  "artifacts": {
+    "preflight.json": "1cc1c172fcebe9860c2023fb1e01127da3956d98bf3d5eb4a92d52b9911426ec",
+    "admission.json": "6e574631b6bace427c5ff270b776644a5a88aa83d4876bcf5881fa4181db7a40",
+    "command.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "command.stderr": "5d2764e0206007c4015fa44e2e379ea4fb2ebdc463ca129421383fe2a611043e",
+    "child.json": "580096f8ecf9925a5a1a16a25b29a7aa8cb298415522ece383cbacc86bf6db94",
+    "bench.jsonl": "01fd0a3e03fda4085bcfdff9a51e004711739171fd674c2847acc372cc91f557",
+    "glm53-kda-fa-ga-pair-model16k-r2-trace_kernel_stats.csv": "743959baaa79143be0b88e4626ce650c959c63f4d7baf8430cc4b7ccde6d1b40",
+    "glm53-kda-fa-ga-pair-model16k-r2-trace_kernel_trace.csv": "3db06c9c55d39364ec2f9d1bbb6cf6b6c94702e0069acb7d966bb074b068175a",
+    "glm53-kda-fa-ga-pair-model16k-r2-trace_hip_api_stats.csv": "ef8262d61642649abc4b18598822b1bd6906a0ea4fcafbe520f32f4f211bcab4",
+    "glm53-kda-fa-ga-pair-model16k-r2-trace_hip_api_trace.csv": "fc394b09b42c91d635a609f819308267fadc495fb235b7b8233bf2a896c1ed10",
+    "glm53-kda-fa-ga-pair-model16k-r2-trace_memory_copy_stats.csv": "2ccd69cd4093c5a11ef288183b035be5e5e7fae1e45c4e8fbf1f6440f788bfa1",
+    "glm53-kda-fa-ga-pair-model16k-r2-trace_memory_copy_trace.csv": "1588c95e2cf27828c879966dc1726175e0ed4ff092dafe3300e543a3be8a6844",
+    "glm53-kda-fa-ga-pair-model16k-r2-trace_memory_allocation_stats.csv": "04757229974d42afc3ba4bcfe8d5260f6727820f6344809fb8ed03bdae8e63d9",
+    "glm53-kda-fa-ga-pair-model16k-r2-trace_memory_allocation_trace.csv": "0d0d3bc9f5911edd24404f26b178d8639fe8b91764236cb84535dd0ad30d2473",
+    "glm53-kda-fa-ga-pair-model16k-r2-trace_agent_info.csv": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de",
+    "glm53-kda-fa-ga-pair-model16k-r2-trace_domain_stats.csv": "d7e78bce0e06f74ea9ef9a46c1ba1c438f8413b325a97b54d818ee6bdf8273de",
+    "command.json": "3fc59df8eaaa12c59148d01e449168600e86f7708aa85d33d87ab72604a6b0e0",
+    "postflight.json": "1a09947b31968a7485fd9a3ea7f2a1003586b3e9c81c7f4349017a1b74fe9824"
+  },
+  "verified": true,
+  "model_stats_unchanged": true
+}
