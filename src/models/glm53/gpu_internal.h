@@ -149,6 +149,16 @@ lie_status lie_glm53_gpu_index(lie_glm53_gpu *, lie_glm53_gpu_buffer *selected,
     lie_glm53_gpu_buffer *scores, const lie_glm53_gpu_buffer *pool,
     const lie_glm53_gpu_buffer *q, const lie_glm53_gpu_buffer *weights,
     uint32_t visible, uint32_t capacity, lie_error *);
+/* Private candidate and original-body numerical reference over score fixtures.
+ * No scoring, pool/cache mutation or allocation. Production batch uses the
+ * parallel candidate; scalar decode retains lie_glm53_gpu_index unchanged.
+ * Non-finite rows retain the original strict-comparison selection semantics. */
+lie_status lie_glm53_gpu_index_select_batch(lie_glm53_gpu *,
+    lie_glm53_gpu_buffer *selected,lie_glm53_gpu_buffer *scores,
+    uint32_t position,uint32_t capacity,uint32_t tokens,lie_error *);
+lie_status lie_glm53_gpu_index_select_batch_reference(lie_glm53_gpu *,
+    lie_glm53_gpu_buffer *selected,lie_glm53_gpu_buffer *scores,
+    uint32_t position,uint32_t capacity,uint32_t tokens,lie_error *);
 lie_status lie_glm53_gpu_latent_attention(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
     const lie_glm53_gpu_buffer *qk_low, const lie_glm53_gpu_buffer *latent,
     const lie_glm53_gpu_buffer *selected, uint32_t visible, uint32_t capacity,

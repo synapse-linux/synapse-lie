@@ -70,6 +70,9 @@ extern "C" lie_status lie_glm53_gpu_dsa_batch(lie_glm53_gpu *g,
         for(unsigned j=0;j<i;++j)if(overlaps(all[i],all[j]))
             return fail(e,LIE_INVALID,"Aliased Flash batched DSA buffers");
     }
+    if((reinterpret_cast<uintptr_t>(b[GB_SELECTED]->data)&3) ||
+       (reinterpret_cast<uintptr_t>(b[GB_SCORES]->data)&3))
+        return fail(e,LIE_INVALID,"Unaligned Flash batched selection buffers");
     hipLaunchKernelGGL(latent_store,dim3(tokens),dim3(512),0,g->stream,
         reinterpret_cast<__half *>(latent->data),b[GB_KV_NORM]->data,position);
     s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
@@ -90,9 +93,9 @@ extern "C" lie_status lie_glm53_gpu_dsa_batch(lie_glm53_gpu *g,
             b[GB_INDEX_Q]->data,b[GB_INDEX_WEIGHTS]->data,position,(unsigned)rows);
         s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
     }
-    hipLaunchKernelGGL(index_select,dim3(tokens),dim3(1),0,g->stream,
-        reinterpret_cast<int32_t *>(b[GB_SELECTED]->data),b[GB_SCORES]->data,position,(unsigned)rows);
-    s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+    s=lie_glm53_gpu_index_select_batch(g,b[GB_SELECTED],b[GB_SCORES],
+        position,capacity,tokens,e);
+    if(s!=LIE_OK)return s;
     hipLaunchKernelGGL(latent_attention,dim3(64,tokens),dim3(256),0,g->stream,
         b[GB_ATTENDED]->data,b[GB_Q_LOW]->data,reinterpret_cast<const __half *>(latent->data),
         reinterpret_cast<const int32_t *>(b[GB_SELECTED]->data),position,0,1);

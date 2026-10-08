@@ -159,17 +159,65 @@ Weight/read and launch reductions are source observations, not measured GPU
 traffic, bit parity, register behavior or PP/TG gains. All real numerical,
 state, quality and performance gates remain open; the owner GPU hold persists.
 
+## Bounded ordered prefill selection
+
+The scalar score computation is unchanged. After checking LIE/Qwen's
+non-negative mask selector, the candidate adapts Gufo/DeepSeek's signed IEEE
+score/index keys, prefix-compressed MSD radix selection, warp32 ballot
+histograms and bounded1024-key final sort. Original F32 scores are never
+rounded or approximated. Equal finite scores, including +0/-0, select the
+lower pool ID first; the output remains score-descending rather than sorted
+by token ID, preserving the attention sum's required order by design.
+
+The C17 plan checks context1..1048576, suffix1..2048 and the entire causal
+frontier before dispatch. Each query uses floor((position+t+1)/4) completed
+pools with the existing fixed context score stride. Selected pools expand to
+four original token IDs and up to three tail IDs. Dense queries through2048
+remain the original path. Finite selected score entries are marked -Inf after
+selection. A non-finite row invokes the original strict-comparison loop rather
+than imposing a different NaN/Inf/repeated-ID policy.
+
+Gufo's register input cache covers up to32768 pools. Beyond that, keys stream
+through the same boundary mechanism without additional global scratch or a
+register array sized to the full1M context. Candidate gathering/sorting stays
+bounded to1024 keys. Resident loops use masked padded iterations in place of
+early exits, so convergent ballots have a constant unroll count; streaming
+loops retain bounded runtime iteration. This is an explicit source adaptation,
+not a byte-exact copy of the complete upstream kernel or a proven speedup.
+No upstream context, allocator, executor, FP4/Hadamard encoding or model state
+is imported. The existing44-buffer/3018642180-byte2048/131072 plan is unchanged.
+
+The owned original score/scalar selection/attention source and Qwen MMQ
+wrapper/grid are byte-identical to3cfa6a1e. The conservative routed grid stays
+in place after inspecting the selected kernel's grid-stride mechanism:
+the capped alternative previously established no Q2 gain; no GLM gain follows.
+
+Focused candidate/default host8/8 and native ASan/UBSan/LSan8/8 pass, with
+112893 causal geometry/address checks and no GPU or model forward. Release
+linkage includes the existing benchmark and existing DSA fixture. Its new
+`--selector-only` mode prepares original GPU-body byte comparisons of all
+outputs/scores/red zones, independent finite-score ordering, causal/ragged
+queries, thresholds through128K and planned1M, ties, signed zero, adjacent
+floats, non-finite rows and refusal without mutation. It is compiled, not run,
+and is deliberately not registered with CTest. Compilation failures caused
+by unrolling dynamic/convergent loops and pragma spelling remain recorded;
+no numerical rejection is inferred from them.
+[Pinned source/adaptations](../config/glm53-index-selector-port.json),
+[host-only qualification and commands](../config/glm53-index-selector-qualification.json).
+Actual selector arithmetic, persistent state, quality, memory fit and
+performance remain unqualified. The owner GPU hold is unchanged.
+
 ## Remaining work before GPU trials
 
-- Review the conservative routed grid against real Flash buckets. The copied
-  grid-stride alternative was not a Q2 gain; no GLM gain is inferred.
-- Replace the serial per-query top512 long-context selector with bounded
-  parallel selection while retaining exact score/tie/causal visibility.
 - Review remaining K128 Q8 and F32 router numerical scheduling without adding
   activation approximations.
 - Qualify actual matrix/ragged outputs, full KDA/DSA states and continuation
   quality. Tiled activation packing differs from F32. KDA prefill Q association
   differs from saved decode. Earlier vector checks qualify neither change.
+
+No GPU admission follows from completing a source slice. Any later routed-grid
+change needs Flash-specific component/profile evidence after the owner hold
+is lifted; the prior Q2 no-gain result remains retained.
 
 Reference order remains LIE/Qwen, Gufo DeepSeek, then the recorded Flash gap.
 Gufo HC sourceSHA b527bf3c25c27d489ba15940b018f79954b0f3e93632a700c5a7d2036dd191b3

@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 #include "gpu_internal.h"
 #include "qwen_quant_internal.h"
+#include "index_plan.h"
+#include <hipcub/hipcub.hpp>
 #include <hip/hip_runtime.h>
 #include <hip/hip_fp16.h>
 #include <cmath>
@@ -186,5 +188,6 @@ extern "C" lie_status lie_glm53_gpu_kda_prefill(lie_glm53_gpu *g,
 #include "qwen_mmq_wrapper.hip.inc"
 
 #include "dsa.hip.inc"
+#include "index_select_batch.hip.inc"
 #include "batch.hip.inc"
 #include "dsa_batch.hip.inc"

@@ -31,6 +31,7 @@ add_library(lie_glm53 STATIC
   "${LIE_ROOT}/src/models/glm53/tokenizer.c"
   "${LIE_ROOT}/src/models/glm53.c"
   "${LIE_ROOT}/src/models/glm53/qwen_mmq_layout.c"
+  "${LIE_ROOT}/src/models/glm53/index_plan.c"
   "${LIE_ROOT}/src/models/glm53/batch_layout.c"
   "${LIE_ROOT}/src/state_layout.c")
 target_include_directories(lie_glm53 PUBLIC "${LIE_ROOT}/include")
@@ -65,7 +66,7 @@ if(LIE_GLM53_HIP)
   add_library(lie_glm53_gpu STATIC "${LIE_ROOT}/src/models/glm53/gpu.hip.cpp")
   target_include_directories(lie_glm53_gpu PRIVATE "${LIE_ROOT}/include")
   find_package(Threads REQUIRED)
-  target_link_libraries(lie_glm53_gpu PRIVATE Threads::Threads lie_glm53_qwen_quant)
+  target_link_libraries(lie_glm53_gpu PRIVATE Threads::Threads lie_glm53_qwen_quant lie_glm53)
   target_compile_definitions(lie_glm53_gpu PRIVATE
     LIE_GLM53_QWEN_MMQ=$<BOOL:${LIE_GLM53_QWEN_MMQ}>)
   if(LIE_GLM53_QWEN_MMQ)
@@ -126,6 +127,9 @@ if(BUILD_TESTING)
   add_executable(test_glm53_mmq_heads "${LIE_ROOT}/tests/glm53_mmq_heads.c")
   target_link_libraries(test_glm53_mmq_heads PRIVATE lie_glm53)
   add_test(NAME glm53_mmq_heads COMMAND test_glm53_mmq_heads)
+  add_executable(test_glm53_index_plan "${LIE_ROOT}/tests/glm53_index_plan.c")
+  target_link_libraries(test_glm53_index_plan PRIVATE lie_glm53 m)
+  add_test(NAME glm53_index_plan COMMAND test_glm53_index_plan)
   add_executable(test_glm53_batch_layout "${LIE_ROOT}/tests/glm53_batch_layout.c")
   target_link_libraries(test_glm53_batch_layout PRIVATE lie_glm53)
   add_test(NAME glm53_batch_layout COMMAND test_glm53_batch_layout)

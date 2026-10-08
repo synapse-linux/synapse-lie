@@ -2,6 +2,7 @@
 /* Independent double DSA fixtures; synthetic data only, no CPU model forward. */
 #include "gpu_internal.h"
 #include <math.h>
+#include <float.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -130,8 +131,85 @@ static void selection_attention(void) {
     for(unsigned i=0;i<64*512;++i)near(out[i],0,0);
     free(pool);free(latent);free(low);free(out);
 }
-int main(void) {
-    CHECK(lie_glm53_gpu_open(&gpu,&error)==LIE_OK);projections();pooling();selection_attention();
+static const float *selector_order_scores;
+static int selector_compare(const void *av,const void *bv) {
+    uint32_t a=*(const uint32_t *)av,b=*(const uint32_t *)bv;
+    float x=selector_order_scores[a],y=selector_order_scores[b];
+    return x>y?-1:x<y?1:a<b?-1:a>b;
+}
+static void selector_case(uint32_t cap,uint32_t pos,uint32_t tokens,unsigned pattern) {
+    size_t stride=cap/4?cap/4:1,score_n=stride*tokens+16,selected_n=(size_t)tokens*2051+16;
+    float *input=malloc(score_n*4),*control_scores=malloc(score_n*4),*actual_scores=malloc(score_n*4);
+    int32_t *sentinel=malloc(selected_n*4),*control=malloc(selected_n*4),*actual=malloc(selected_n*4);
+    uint32_t *order=malloc(stride*4);
+    CHECK(input && control_scores && actual_scores && sentinel && control && actual && order);
+    memset(input,0xa5,score_n*4);memset(sentinel,0xa5,selected_n*4);
+    for(uint32_t t=0;t<tokens;++t)for(uint32_t row=0;row<stride;++row) {
+        uint32_t u=row*1664525u+1013904223u+t*12345u;
+        float v=pattern==0?(float)((int)(row%17)-8):value(u);
+        if(pattern==2) {
+            const uint32_t bits[]={0,0x80000000u,1,0x80000001u,0x7f7fffffu,0xff7fffffu,0x3f800000u,0x3f800001u};
+            u=bits[row%8];memcpy(&v,&u,4);
+        }
+        if(pattern>=3) {
+            v=pattern==3?-INFINITY:(float)(row%19);
+            if(!row && pattern==4)v=NAN;
+            if(row==1 && pattern==5)v=INFINITY;
+        }
+        input[(size_t)t*stride+row]=v;
+    }
+    lie_glm53_gpu_buffer *cs=alloc(score_n*4,input),*as=alloc(score_n*4,input);
+    lie_glm53_gpu_buffer *ci=alloc(selected_n*4,sentinel),*ai=alloc(selected_n*4,sentinel);
+    CHECK(lie_glm53_gpu_index_select_batch_reference(gpu,ci,cs,pos,cap,tokens,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_index_select_batch(gpu,ai,as,pos,cap,tokens,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_read(gpu,ci,control,selected_n*4,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_read(gpu,ai,actual,selected_n*4,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_read(gpu,cs,control_scores,score_n*4,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_read(gpu,as,actual_scores,score_n*4,&error)==LIE_OK);
+    /* Includes inactive columns and red zones: original destructive scores
+     * and output order are compared byte-for-byte, without tolerances. */
+    CHECK(!memcmp(control,actual,selected_n*4));
+    CHECK(!memcmp(control_scores,actual_scores,score_n*4));
+    CHECK(!memcmp(actual+tokens*2051,sentinel+tokens*2051,16*4));
+    CHECK(!memcmp(actual_scores+stride*tokens,input+stride*tokens,16*4));
+    for(uint32_t t=0;t<tokens;++t) {
+        const uint32_t visible=pos+t+1;
+        if(visible<=2048) {
+            for(uint32_t i=0;i<visible;++i)CHECK(actual[t*2051+i]==(int32_t)i);
+            CHECK(!memcmp(actual_scores+t*stride,input+t*stride,stride*4));
+        } else if(pattern<3) {
+            for(uint32_t r=0;r<visible/4;++r)order[r]=r;
+            selector_order_scores=input+(size_t)t*stride;
+            qsort(order,visible/4,sizeof(*order),selector_compare);
+            for(unsigned i=0;i<2048;++i)CHECK(actual[t*2051+i]==(int32_t)(order[i/4]*4+i%4));
+            for(unsigned i=0;i<3;++i)CHECK(actual[t*2051+2048+i]==
+                (i<visible%4?(int32_t)(visible-visible%4+i):-1));
+        }
+    }
+    /* Rejection must precede any buffer write or context poisoning. */
+    CHECK(lie_glm53_gpu_index_select_batch(gpu,as,as,pos,cap,tokens,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_index_select_batch(gpu,ai,as,cap,cap,tokens,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_index_select_batch(gpu,ai,as,pos,cap,2049,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_read(gpu,ai,control,selected_n*4,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_read(gpu,as,control_scores,score_n*4,&error)==LIE_OK);
+    CHECK(!memcmp(control,actual,selected_n*4) && !memcmp(control_scores,actual_scores,score_n*4));
+    free(input);free(control_scores);free(actual_scores);free(sentinel);free(control);free(actual);free(order);
+}
+static void selector_only(void) {
+    const uint32_t frontier[]={2049,2051,2052,4096,32771,32772,65539,65540,131072,131075,131076,262143,1048576};
+    for(unsigned i=0;i<sizeof(frontier)/sizeof(frontier[0]);++i)
+        selector_case(frontier[i],frontier[i]-1,1,i%3);
+    selector_case(4096,2047,17,0); /* dense/pooled causal transition and ragged suffix */
+    selector_case(65544,65536,7,1); /* variable n with fixed score stride */
+    selector_case(131084,131067,17,0); /* transition to streaming */
+    for(unsigned pattern=3;pattern<=5;++pattern)selector_case(4096,2051,3,pattern);
+}
+int main(int argc,char **argv) {
+    int selectors=argc==2 && !strcmp(argv[1],"--selector-only");
+    if(argc!=1 && !selectors) {fprintf(stderr,"Usage: test_glm53_dsa_gpu [--selector-only]\n");return 2;}
+    CHECK(lie_glm53_gpu_open(&gpu,&error)==LIE_OK);
+    if(selectors)selector_only();
+    else {projections();pooling();selection_attention();}
     CHECK(lie_glm53_gpu_close(&gpu,&error)==LIE_OK);
-    printf("{\"passed\":%zu,\"max_abs_error\":%.17g,\"original_weight_access\":false,\"model_forward\":false,\"bench\":false}\n",checks,peak);return 0;
+    printf("{\"passed\":%zu,\"max_abs_error\":%.17g,\"selector_only\":%s,\"original_weight_access\":false,\"model_forward\":false,\"bench\":false}\n",checks,peak,selectors?"true":"false");return 0;
 }

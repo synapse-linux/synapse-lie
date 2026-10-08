@@ -48,7 +48,7 @@ public completion; it passes host checks and awaits GPU/model/performance gates.
 The default-OFF LIE_GLM53_BATCH_PREFILL candidate now wires selected Qwen
 matrix kernels and device expert maps into the full layer-wise C17 prefill,
 with bounded buffers and causal KDA/DSA state. It builds inside the existing
-benchmark; focused host and native sanitizer checks now pass7/7. Gate/up and
+benchmark; focused host and native sanitizer checks now pass8/8. Gate/up and
 compatible Q/K share activation preparation, and each MoE layer prepares
 device maps once for gate/up/down with an explicit scoped epoch.
 The original Q8 per-head DSA projections now also use the selected Qwen MMQ
@@ -58,6 +58,12 @@ Original BF16 mHC and DSA indexer projections group four tokens while retaining
 the existing F32 FMA/reduction sequence. Split/collapse fuse, and expansion
 reuses four-stream vector reads. RMS remains separate; no activation narrowing
 is added. Their original-body GPU comparison is prepared, compiled and unrun.
+The prefill selector now adapts Gufo/DeepSeek signed score/index keys,
+bounded partial radix selection and ordered top512 to Flash causal pool4
+queries. Larger inputs stream the same keys without extra global scratch.
+Original score/scalar decode/attention bodies remain unchanged. The existing
+DSA fixture prepares full original-body output/score comparisons, including
+causal/ragged queries, signed zero, ties and non-finite rows; it is unrun.
 The44-buffer layout keeps the same total planned bytes. No new GPU trial
 has run. Numerical/state parity, quality, launch refinements and performance
 remain open; the owner holds further GLM GPU trials.

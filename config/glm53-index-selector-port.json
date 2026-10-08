@@ -1,0 +1,66 @@
+{
+  "schema": "synapse-lie.glm53-index-selector-port.v1",
+  "owner_reference_level": 2,
+  "reference_order": [
+    "LIE/Qwen",
+    "Gufo including antirez DeepSeek",
+    "kyuz0/ds4 main-gfx1151 for Flash gaps only"
+  ],
+  "upstream": "https://github.com/gufo-org/gufo",
+  "revision": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_path": "src/models/deepseek_v4_flash/kernels/rocm/detail/ds4_rocm_indexer_topk.hip.hpp",
+  "source_sha256": "48503b2df3e2a367dee1aa2ef1b9208ac545d8425cd27b89b9cf756009be5805",
+  "retained_source": "evidence/glm53-selector-source-r2/ds4_rocm_indexer_topk.hip.hpp",
+  "independent_source_receipt": "config/glm53-reference-policy.json",
+  "independent_source_receipt_sha256": "c2af8304543118afcf6e17c5a53b9ac94f7f9143dbe55afe59271e4bed060e03",
+  "selected_ranges": [
+    [
+      38,
+      54
+    ],
+    [
+      433,
+      588
+    ]
+  ],
+  "selected_sha256": "2452fa1d373d4e701e2441252664cd235e6d7489c1d11abf8e6c1b4600d53cc9",
+  "destination": "src/models/glm53/index_select_batch.hip.inc",
+  "license": "MIT; retained full Gufo contributor notice",
+  "preceding_level_gap": "Qwen SelectMarkKernel assumes non-negative scores and returns a mask. Flash BF16 head weights can produce signed scores; selected IDs must remain score-descending for attention association. Gufo supplies signed score/index keys and bounded ordered top512.",
+  "preserved_mechanisms": [
+    "signed IEEE F32 ordering including +0/-0 ties",
+    "lower pool ID on equal scores",
+    "MSD radix boundary selection and prefix compression",
+    "warp32 ballot histograms",
+    "sort at most1024 complete uint64 keys to descending top512"
+  ],
+  "adaptations": [
+    "one causal position+t+1 per query with fixed score stride",
+    "four original token IDs per selected pool and up to three original tail IDs",
+    "original scores marked -Inf after exact selection",
+    "non-finite score rows use identical owned strict-comparison scalar loop",
+    "register input cache up to32768 pools; streaming keys beyond that to retain context bounds through1048576 without new global scratch",
+    "constant unroll counts for resident input; streaming count1; padded input masks replace early uniform loop exits for convergent ballots",
+    "LIE C17 plans and private validated buffer/stream/completion contract"
+  ],
+  "not_imported": [
+    "model graph",
+    "model state",
+    "context",
+    "global scratch",
+    "allocator",
+    "upstream host launch policy"
+  ],
+  "original_weight_formats_changed": false,
+  "gpu_run": false,
+  "gpu_numerical_qualified": false,
+  "persistent_state_qualified": false,
+  "model_quality_qualified": false,
+  "performance_qualified": false,
+  "default_on": false,
+  "destination_sha256": "a859585c4d9332326bf662445cf0587bf3072937d09b51a7bb2443004109df94",
+  "exact_signed_key_helpers_sha256": {
+    "topk_float_ordered_key": "284747b3bfbb187c7b7108865ea837f2af8e5f47208055eb72e5e1ab05135be1",
+    "topk_pack_key": "7e9d246f33e3e49ade8564aba12cf44d53d29a554a9f2a8cae89addbc724a99a"
+  }
+}

@@ -22,6 +22,15 @@ aligned float4 loads/stores with ordered original component sums. Six-buffer
 extent/owner/alignment/alias validation precedes fused output mutation.
 No resource/state bytes change. Source/control and host checks are recorded;
 the prepared original-body GPU comparison and full quality remain unqualified.
+The private prefill selector now has a C17 causal extent/strategy plan through
+1048576 context capacity and2048 suffix tokens, without extra global scratch.
+It adapts Gufo signed score/index keys and bounded partial radix top512; output
+remains score-descending, expanded in pool4 order with the original tail.
+Scores are still marked -Inf for selected finite pools. Non-finite query rows
+retain the original strict-comparison scalar behavior, including repeated IDs.
+The original scalar decode/scoring/attention source is unchanged.
+Host geometry/bounds8/8 and native sanitizers pass; original-body GPU selection,
+arithmetic/state/quality and performance are still unqualified.
 session_bytes retains its persistent-state estimate; deferred_workspace_bytes
 reports the batch workspace reserved at sequence creation. Host staging,
 registration and HIP overhead remain separate. Planning/host gates establish

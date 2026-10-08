@@ -1,5 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash ordered top512 source aligned without GPU use —2026-10-08.
+After checking LIE/Qwen's non-negative mask selection, the default-OFF prefill
+adapts Gufo/DeepSeek signed score/index keys, prefix-compressed radix boundary
+selection and a1024-key final sort. Per-query visibility is position+t+1,
+ordered pools expand to four original token IDs plus the original current tail,
+and non-finite rows retain the original strict-comparison scalar semantics.
+Register keys cover32768 pools; larger inputs stream the same mechanism
+without another global scratch allocation. C17 bounds the geometry through
+1M capacity/2048 suffix; this is not memory-fit or serving acceptance.
+The original scalar score/selection/decode/attention source and conservative
+Qwen routed grid remain byte-identical to3cfa6a1e. The examined capped grid
+had no demonstrated Q2 gain, so it is not promoted by assumption.
+Final offline existing CLI/benchmark/DSA linkage and focused host/default8/8
+pass, as do native ASan/UBSan/LSan8/8, leak detection/no suppressions.
+The112893 causal address/bounds checks and54157 graph checks are host fixtures,
+not inference. Dynamic/convergent-loop unroll and pragma compilation failures
+remain recorded with actual exits; none is a numerical failure.
+The existing DSA fixture's original-body/independent-ordering comparison is
+prepared and compiled but unrun. No GPU, remote model/build, lease, job,
+window, waiter or reservation is created; all hosts remain OWN NONE.
+Arithmetic/state/quality/performance gates and the owner GPU hold remain open.
+[Source](../config/glm53-index-selector-port.json),
+[host qualification and retained failures](../config/glm53-index-selector-qualification.json),
+[implementation](GLM53-BATCH-PREFILL.md).
+
 BF16/mHC batch source aligned without GPU use —2026-10-08.
 Qwen-informed grouping reuses original BF16 weights across four F32 tokens
 for direct mHC and all actual BF16 DSA indexer projections, retaining the
