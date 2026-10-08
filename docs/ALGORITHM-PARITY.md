@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Inference conversion and native text serving are separate obligations. The
+original/native inference comparison starts from identical prepared physical
+token IDs: Jinja rendering, message normalization and complete prompt-tokenizer
+encoding do not block that engine baseline. They remain native chat/HTTP client
+work. Selected grammar/marker features still require their own actual artifacts.
+The owner reiterated this priority on2026-10-08; remaining inference operations
+and dispatch are completed before the postponed test campaign and frontend work.
+
 ## Conversion checklist, 2026-10-08
 
 The first checklist records earlier selected C17 implementations and their
@@ -254,6 +262,12 @@ the actual-client checklist above; they do not replace its acceptance gates.
   padded inverse/zero-XS semantics restored; C17 reactive ownership stays.
   Source is uncompiled/unrun; native packed/staged register mappings and
   generated/resource/math acceptance remain open.
+- [x] Original eligible HC decode now selects resident tiled down/up words and
+  unpadded group-major parameters in actual graph/serial/collective source.
+  Raw adjacent-nibble MMA mapping replaces the cold fragment permutation;
+  N324 parameter alignment/final mask follows the real stride. Original internal
+  XS/UP remain internal; global NORM_SUMS/UP loans are empty in this branch.
+  The appended HC source layout requires a coherent rebuild, still deferred.
 - [ ] Finish the selected-path numerical-operation and launch/source audit;
   QMM body review and constructor/storage/request review do not establish
   whole-engine parity. Standalone unsummed/unknown-shape paths remain separate.
@@ -261,7 +275,19 @@ the actual-client checklist above; they do not replace its acceptance gates.
 - [ ] Grouped HOST/sanitizer/CUDA/model correctness and matched performance
   acceptance, explicitly deferred until functional integration is complete.
 
-### Source completion before the grouped test campaign
+### Remaining inference source work before the grouped test campaign
+
+- [x] Selected HC decode tiled weight/parameter dataflow and actual inference
+  binding, including omitted original internal-only global intermediates.
+- [x] Selected HC decode complete normalized-input producers, rounded UP/
+  NORMED producer phases, GPI2 loops and raw BF16 group conversion in source.
+- [ ] Complete original/native HC decode asynchronous staging and implicit
+  register-layout correspondence; packed-weight logical mapping is now explicit.
+- [ ] Finish operation/launch correspondence throughout the selected original
+  inference path and resolve remaining native mapping differences. Current
+  source checks do not certify every operation, shape or generated instruction.
+
+### Separate native text frontend work
 
 - [x] Shared C17 original prompt-message normalization, leading instruction
   merge, late role mapping, text/visual-part guards and caller-preserving metadata
@@ -281,21 +307,14 @@ the actual-client checklist above; they do not replace its acceptance gates.
   bodies use the shared decoder. Fixed ownership/no hot allocation; uncompiled/unrun.
 - [ ] Connect actual tokenizer/output consumers, every-token stop checks and
   reply serialization to these shared text bodies.
-- [x] Selected HC decode complete normalized-input producers, rounded UP/
-  NORMED producer phases, GPI2 loops and raw BF16 group conversion in source.
-- [ ] Complete original/native HC decode packed-weight, asynchronous staging
-  and implicit register-layout correspondence. Native MMA-register gate
-  ownership remains an explicit mapping, not generated acceptance.
-- [ ] Finish the operation/launch audit throughout the selected original text
-  path and resolve identified native mapping differences. The present source
-  checklist does not certify every operation, shape or generated instruction.
 - [ ] Complete a shared native text frontend and original-model client/HTTP
   integration. The benchmark's physical-token-ID path still relies on external
   original rendering/tokenization; artifact input bindings alone do not finish
-  this frontend.
+  this frontend. This separate client obligation does not block engine conversion
+  or the later same-token-ID inference comparison.
 
 Installed artifact/SDK/private-pool acceptance and numerical/resource/fault/
-performance checks follow functional completion. They remain postponed; they
+performance checks follow inference functional completion. They remain postponed; they
 are not prerequisites for continuing the source conversion. MTP and vision
 integration belongs to the separate forks and does not close these text gates.
 
@@ -312,6 +331,7 @@ integration belongs to the separate forks and does not close these text gates.
 [Complete fused HC source and remaining generated gates](CUDA-HC-FUSED-SOURCE.md).
 [Complete HC producer phases and BF16 retention](CUDA-HC-PHASES-SOURCE.md).
 [Complete HC decode producers and remaining mappings](CUDA-HC-DECODE-PRODUCERS-SOURCE.md).
+[Selected original tiled HC decode and internal-only intermediates](CUDA-HC-DECODE-TILED-SOURCE.md).
 [Current selected MoE source](CUDA-MOE.md).
 [Current router source mapping and remaining generated-code gates](CUDA-ROUTER-PIPELINE.md).
 [Current PLE and attention source constants and remaining gates](CUDA-PLE-ATTN-SOURCE.md).

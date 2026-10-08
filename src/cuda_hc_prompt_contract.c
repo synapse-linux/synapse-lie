@@ -54,7 +54,11 @@ lie_status lie_cuda_hc_prompt_block_validate(const lie_cuda_hc_writeback_args *w
        (qualified && !lie_cuda_hc_write_norm_prompt_eligible(a)))return bad(e,"Disconnected/ineligible HC prompt write/norm");
     lie_cuda_hc_write_norm_args f={.abi_version=1,.struct_bytes=sizeof(f),.writeback=*w,.epsilon=a->epsilon,
         .scale=a->buffers[LIE_HC_SCALE],.normed=a->buffers[LIE_HC_NORMED],.sums=a->buffers[LIE_HC_NORM_SUMS]};
-    r=lie_cuda_hc_write_norm_validate(&f,guard,e);if(r!=LIE_OK)return r;
+    /* Tiled decode omits global normalization sums and does not submit the
+     * prefill write/norm primitive. Still validate the complete writeback
+     * against the guard before either launch, including pending branch loans. */
+    r=a->weight_layout==LIE_HC_WEIGHT_TILED?lie_cuda_hc_writeback_guard_validate(&released,guard,e):
+        lie_cuda_hc_write_norm_validate(&f,guard,e);if(r!=LIE_OK)return r;
     lie_cuda_hc_sizes hs;lie_cuda_hc_layout(a,&hs,e);
     const lie_cuda_span extra[]={w->h,w->branch,w->inject,w->y,w->weights};
     const uint64_t n[]={z.h,z.branch,z.inject,z.y,z.weights};

@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+HC source ABI1 appends `weight_layout` to `lie_cuda_hc_args`; all nested
+layer/head and HOST/CUDA consumers must rebuild together. Fragment0 retains
+the existing contract. Eligible original decode selects tiled1: raw tiled words,
+unpadded group-major parameters and empty NORM_SUMS/UP loans. Existing spans,
+guards, scheduling and model/State formats stay. This source is uncompiled;
+old binaries cannot qualify it. [Exact contract](CUDA-HC-DECODE-TILED-SOURCE.md).
+
 Additive `prompt_messages.h` ABI1 owns counted message/request JSON admission,
 original normalized message output, source-only status and the late-system
 render probe. Raw input is copied; normalized JSON stays borrowed through close.

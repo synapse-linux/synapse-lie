@@ -6,6 +6,7 @@
 extern "C" {
 #endif
 #define LIE_CUDA_HC_ABI 1u
+enum { LIE_HC_WEIGHT_FRAGMENT=0u,LIE_HC_WEIGHT_TILED=1u };
 typedef enum {
     LIE_HC_H,LIE_HC_PSS,LIE_HC_SCALE,LIE_HC_NORMED,LIE_HC_NORM_SUMS,
     LIE_HC_DOWN,LIE_HC_ACT,LIE_HC_ACT_SUMS,LIE_HC_INJECT,LIE_HC_UP,
@@ -17,18 +18,29 @@ typedef struct {
     float epsilon;void *stream;
     lie_cuda_span buffers[LIE_HC_BUFFER_COUNT];
     lie_kernel_setup *kernel_setup; /* Same borrowed parent as its projections. */
+    /* Additive source layout; every containing ABI1 consumer must rebuild.
+     * TILED selects the original eligible decode representation/branch only.
+     * Zero retains the fragment projection/prefill and legacy contracts. TILED
+     * omits global NORM_SUMS and UP, which must have empty spans. */
+    uint32_t weight_layout;
 } lie_cuda_hc_args;
 typedef struct { uint32_t down_parts;uint64_t bytes[LIE_HC_BUFFER_COUNT]; } lie_cuda_hc_sizes;
 /* BF16 H/normed/act/inject/up/mixed; F32 scale, PSS [rows,dims/256,streams]
  * and group32 sums. Decode DOWN is F32 [parts,rows,low+inject*streams];
- * prefill DOWN is BF16 [rows,low+inject*streams]. Weights use affine4 frag.
+ * prefill DOWN is BF16 [rows,low+inject*streams]. Fragment weights retain
+ * padded parameters. Tiled decode weights are [ceil(N/64),K/32,64,4] raw words with
+ * group-major unpadded BF16 parameters [K/32,N], matching the original loader.
  * Stream count is 1,2,4,8; dims multiple 512, low multiple 32. */
 lie_status lie_cuda_hc_layout(const lie_cuda_hc_args *,lie_cuda_hc_sizes *,lie_error *);
 lie_status lie_cuda_hc_validate(const lie_cuda_hc_args *,lie_cuda_hc_sizes *,lie_error *);
+/* Original fused text decode: rows1..16, D2560/S4/LOW320, with/without injection.
+ * Pure C17 selection; no backend query, payload read or qualification implied. */
+int lie_cuda_hc_tiled_decode_eligible(const lie_cuda_hc_args *);
 /* C17 norm -> down -> activation/injection -> up -> mix. No allocation, thread
  * creation, host wait or publication. All buffers are borrowed and disjoint.
  * Eligible decode windows up to 16 rows fuse norm/down and up/mix; prefill
- * and generic shapes retain the separate path. All intermediates stay valid.
+ * and generic shapes retain the separate path. Fragment intermediates stay
+ * valid; the explicit tiled branch omits global NORM_SUMS and UP like upstream.
  * Complete normalized BF16 producers supply NORMED, MMA and ordered group
  * sums; retained mixed BF16 supplies output and its group sums. Submission
  * is not completion; stream/span loans stay borrowed through completion/drain

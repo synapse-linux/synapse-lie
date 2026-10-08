@@ -35,12 +35,15 @@ static lie_status branch_projection(lie_qwen_graph_build *b,uint32_t k,const lie
 static lie_status hc(lie_qwen_graph_build *b,const lie_cuda_qwen_hc_weights *w,uint32_t inject,lie_cuda_hc_args *a,lie_error *e) {
     const lie_qwen_mlx_config *c=b->c;
     *a=(lie_cuda_hc_args){.abi_version=1,.struct_bytes=sizeof(*a),.rows=b->rows,.dims=c->hidden,.streams=c->hc_streams,.low=c->hc_lowrank,.has_inject=inject,.prefill=b->mode,.epsilon=(float)c->rms_epsilon,.stream=b->stream,.kernel_setup=b->kernel_setup};
+    if(b->original && lie_cuda_hc_tiled_decode_eligible(a))a->weight_layout=LIE_HC_WEIGHT_TILED;
     lie_cuda_hc_sizes z;TRY(lie_cuda_hc_layout(a,&z,e));
     for(unsigned i=0;i<LIE_HC_DOWN_WORDS;++i)if(i!=LIE_HC_SCALE)a->buffers[i]=take(b,z.bytes[i]);
     if(w) {
+        const lie_cuda_qwen_matrix *down=a->weight_layout==LIE_HC_WEIGHT_TILED?&w->down_tiled:&w->down;
+        const lie_cuda_qwen_matrix *up=a->weight_layout==LIE_HC_WEIGHT_TILED?&w->up_tiled:&w->up;
         a->buffers[LIE_HC_SCALE]=w->scale;
-        a->buffers[LIE_HC_DOWN_WORDS]=w->down.words;a->buffers[LIE_HC_DOWN_SCALES]=w->down.scales;a->buffers[LIE_HC_DOWN_BIASES]=w->down.biases;
-        a->buffers[LIE_HC_UP_WORDS]=w->up.words;a->buffers[LIE_HC_UP_SCALES]=w->up.scales;a->buffers[LIE_HC_UP_BIASES]=w->up.biases;
+        a->buffers[LIE_HC_DOWN_WORDS]=down->words;a->buffers[LIE_HC_DOWN_SCALES]=down->scales;a->buffers[LIE_HC_DOWN_BIASES]=down->biases;
+        a->buffers[LIE_HC_UP_WORDS]=up->words;a->buffers[LIE_HC_UP_SCALES]=up->scales;a->buffers[LIE_HC_UP_BIASES]=up->biases;
     }
     return finish(b,e);
 }

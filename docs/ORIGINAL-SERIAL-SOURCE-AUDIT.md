@@ -67,6 +67,16 @@ bodies inspected. They do not certify every numerical operation or branch.
 
 ## Remaining completion work and qualification
 
+The subsequent [tiled HC decode selection](CUDA-HC-DECODE-TILED-SOURCE.md)
+replaces the selected original fused branch's cold fragment weights with actual
+resident tiled down/up loans and unpadded parameters. The explicit raw nibble
+register mapping and N324 stride/mask are present. Original XS/UP stay internal;
+the shared C17 topology admits empty corresponding global spans, including
+deferred writeback/guard validation. Graph/serial/collective and mixer source
+bindings are present; staging/implicit compiler layout and all execution
+acceptance remain deferred. Jinja and native prompt encoding are separate
+client work and do not block same-prepared-token inference conversion.
+
 The subsequent shared rotary source checkpoint gives `attn_prep.cu` and
 `qsa_score.cu` one private `rope_math.cuh` helper. Position selection/shuffles,
 native math binding, explicit F32 multiply/FMA and caller BF16 boundaries stay.

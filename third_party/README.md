@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+Selected original HC decode now consumes existing tiled down/up arrays with
+unpadded group-major parameters. `kernels/cuda/qmm_tiled_operand.cuh` and the
+numerical branch retain MIT AND Apache-2.0 with frozen TensorFold v0.6.1
+LICENSE/NOTICE; shared C17 admission/binding remains MIT. This manual source
+derivation is uncompiled/unrun and is not current model/performance qualification.
+[Scope](../docs/CUDA-HC-DECODE-TILED-SOURCE.md),
+[source identities](tensorfold-hc-decode-tiled-source-audit.json).
+
 Shared C17 prompt normalization now translates TensorFold v0.6.1
 `server/messages.py` at `17c73e189f5e6a5304cda7ea37f086f9c49b4788`.
 `src/prompt_messages.c` retains MIT AND Apache-2.0 plus the original capsule

@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original tiled HC decode selection — 2026-10-08
+
+Following `27f29b7b`, eligible original decode now binds already resident tiled
+HC down/up weights and unpadded group-major parameters instead of the legacy
+fragment layout. Shared C17 admission accounts exact tiled extents; raw adjacent
+nibble operands and N324's eight-byte parameter stride/final mask are explicit
+in the numerical source. Original internal XS/UP no longer write extra global
+intermediates in this branch. Graph/serial/collective and final-mixer bindings
+are present; the appended HC source layout requires all consumers to rebuild.
+Reactive ownership, State, streams, guards and stage arenas stay. Source is
+uncompiled/unrun; staging/register/generated/model/performance acceptance remains.
+[Exact scope](CUDA-HC-DECODE-TILED-SOURCE.md).
+
+The owner clarified that Jinja/tokenizer frontend completion is separate from
+inference with prepared physical IDs. Newly started, uncompiled BPE WIP and
+official reference text were preserved under local ignored
+`evidence/tokenizer-bpe-source-r1/deferred-frontend`; they are not selected or
+committed as engine conversion. The engine operation/dispatch conversion has
+priority. Builds and all tests remain postponed; no host/model operation ran.
+
 ## Shared original prompt normalization and JSON extraction — 2026-10-08
 
 Following `195f6eb6`, shared C17 `lie_prompt_messages` now has original leading

@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+Original eligible HC decode borrows existing resident tiled weights with exact
+unpadded parameters. Internal XS and rounded UP stay kernel-local; their public
+global loans are empty for this selected branch. No persistent State/KV layout,
+prefix frontier, reactive credit, commit, capture stream or worker changes.
+Partial submissions still retain all used spans through completion/drain.
+Shared original scratch allocation stays, and all consumers require a coherent
+later rebuild of the extended HC source layout. [Scope](CUDA-HC-DECODE-TILED-SOURCE.md).
+
 Prompt normalization owns immutable input copies and transformed message fields,
 not model/KV State. Leading merge precedes tool-argument normalization; later
 instruction role comes from the actual template probe. Source keeps input field

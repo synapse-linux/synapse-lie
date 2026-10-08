@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Tiled HC decode selection changes source weight extents and omits internal-only
+global NORM_SUMS/UP writes. It adds no metric, PP/TG result, allocation, event,
+wait or thread. Existing resident weights and common scratch stay; no measured
+memory/throughput/reactive gain is inferred. Build/model/performance acceptance
+is deferred. [Source scope](CUDA-HC-DECODE-TILED-SOURCE.md).
+
 Prompt-message snapshots expose admitted arena bytes, native nodes, normalized
 message/output counts, JSON-materialized state, converted argument objects and original numerical scratch
 peak. Arena payload includes reserved input/decoded/output capacities and native

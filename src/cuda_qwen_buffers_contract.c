@@ -101,6 +101,7 @@ lie_status lie_cuda_qwen_buffers_hc_bind(const lie_cuda_qwen_buffers_view *v,uin
     b.buffers[LIE_HC_DOWN]=p[b.prefill?(b.has_inject?LIE_QWB_DN:LIE_QWB_DN_MIX):LIE_QWB_PART];
     b.buffers[LIE_HC_ACT]=p[LIE_QWB_ACT];b.buffers[LIE_HC_ACT_SUMS]=p[LIE_QWB_XS_ACT];b.buffers[LIE_HC_INJECT]=b.has_inject?p[mlp?LIE_QWB_INJ_M:LIE_QWB_INJ_A]:(lie_cuda_span){0};
     b.buffers[LIE_HC_UP]=p[LIE_QWB_UP];b.buffers[LIE_HC_MIXED]=p[LIE_QWB_MIXED];b.buffers[LIE_HC_MIX_SUMS]=p[LIE_QWB_XS_MIXED];
+    if(b.weight_layout==LIE_HC_WEIGHT_TILED)b.buffers[LIE_HC_NORM_SUMS]=b.buffers[LIE_HC_UP]=(lie_cuda_span){0};
     lie_cuda_hc_sizes z;lie_status r=lie_cuda_hc_validate(&b,&z,e);if(r==LIE_OK)*a=b;return r;
 }
 lie_status lie_cuda_qwen_buffers_moe_bind(const lie_cuda_qwen_buffers_view *v,lie_cuda_moe_args *a,lie_error *e) {

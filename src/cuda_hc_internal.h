@@ -5,6 +5,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+/* Fragment-only execution projection. Shape descriptors may still be built
+ * privately for planning; tiled HC must never submit them to fragment QMM. */
 void lie_cuda_hc_projections(const lie_cuda_hc_args *,lie_cuda_qmm_args *,lie_cuda_qmm_args *);
 int lie_cuda_hc_fused_eligible(const lie_cuda_hc_args *,const lie_cuda_hc_sizes *);
 lie_status lie_cuda_hc_norm_down(const lie_cuda_hc_args *,uint32_t,lie_error *);

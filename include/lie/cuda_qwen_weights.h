@@ -11,7 +11,8 @@ extern "C" {
 typedef struct lie_cuda_qwen_weights lie_cuda_qwen_weights;
 typedef struct { lie_affine4_layout layout;lie_cuda_span words,scales,biases; } lie_cuda_qwen_matrix;
 /* down/up retain fragment layout for the existing public HC operators.
- * Separate original tiled loans are resident for original HC dispatch.
+ * Separate original tiled loans are resident and selected by eligible original
+ * text decode; prefill/legacy retain their distinct fragment selection.
  * All consuming objects must be rebuilt against this extended structure. */
 typedef struct { lie_cuda_qwen_matrix down,up;lie_cuda_span scale;lie_cuda_qwen_matrix down_tiled,up_tiled; } lie_cuda_qwen_hc_weights;
 /* Native arrays0..3 are GDN conv/A_log/dt_bias/norm, or attention q/k/index-q/
