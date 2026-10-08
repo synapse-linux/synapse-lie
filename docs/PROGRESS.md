@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Layer-wise Flash prefill wired without GPU use —2026-10-08. Default-OFF
+BATCH_PREFILL now schedules all45 layers over causal blocks, with Qwen
+dense/routed MMQ, device expert IDs/weights, clipped SwiGLU and ordered sums.
+C17 owns43 reusable buffers and original F32 KDA/F16 DSA state. Each DSA
+query uses position+t+1 even after suffix storage. No allocation/descriptor
+growth occurs in the layer loop. The whole suffix drains before position/
+logits publication; partial error/cancel poisons state without partial output.
+Decode retains its separately measured vector composition.
+Offline CLI and existing synapse-lie-bench linkage pass, focused host5/5
+and native ASan/UBSan/LSan5/5 pass with no suppressions. Resource2022 and
+invocation33285 checks are mocked control/lifetime evidence, not inference.
+Workspace2048/131072 plans3018642180 bytes and is reported separately from
+persistent state, host staging and HIP overhead. Shared matrix packing/maps,
+conservative routed grids, Q8 head projections and serial top512 still need
+review; actual numerical/state, model quality and performance remain open.
+No GPU host window, lease, job or reservation is created.
+[Implementation](GLM53-BATCH-PREFILL.md),
+[host qualification](../config/glm53-batch-prefill-qualification.json).
+
 Actual batched numerical paths prepared without GPU use —2026-10-08. The
 owner holds further GLM GPU trials until implementation alignment. Six exact
 selected Qwen files/224749 bytes now supply WMMA/MMQ device templates, tiled
@@ -18,7 +37,7 @@ evidence/glm53-mmq-host-r1 through r6.
 Default-OFF compilation/host3/3 and numerical linkage inspection also pass,
 recorded separately in r5/r6; no upstream context/pool/global allocator symbols
 remain in the selected matrix library. This is linkage evidence, not GPU use.
-The C17 session still uses the existing vector/token loop. This prepares
+At checkpoint006fb3b8 the C17 session still uses the existing vector/token loop. This prepares
 numerical primitives, not a batched model or
 performance result. Next is layer-wise prefill integration, Flash-clamped
 batched experts, DSA/mHC batching and correct state/frontier/cancellation.

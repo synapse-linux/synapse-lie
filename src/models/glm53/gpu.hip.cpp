@@ -182,3 +182,5 @@ extern "C" lie_status lie_glm53_gpu_kda_prefill(lie_glm53_gpu *g,
 #include "qwen_mmq_wrapper.hip.inc"
 
 #include "dsa.hip.inc"
+#include "batch.hip.inc"
+#include "dsa_batch.hip.inc"

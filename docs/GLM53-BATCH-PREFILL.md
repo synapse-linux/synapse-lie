@@ -1,0 +1,87 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Owned layer-wise GLM5.3-Flash prefill candidate
+
+The default-OFF LIE_GLM53_BATCH_PREFILL composition connects selected Qwen
+matrix kernels to the full C17 Flash layer graph. No GPU, original-weight
+numerical, quality or performance trial has run for this composition. The owner
+holds further GLM GPU trials while implementation alignment continues.
+
+## Graph and state
+
+The entire suffix is validated before upload. Blocks up to2048 tokens execute
+all45 layers in layer order; longer suffixes preserve the same per-layer
+states across blocks. A one-token final block remains prefill.
+
+Compatible dense Q8_0/Q4_K and routed IQ2_XXS/Q2_K projections use Qwen
+WMMA/MMQ. Gate/up consume device expert IDs; down consumes distinct
+[token,slot,2048] activations. An ordered eight-slot sum adds the shared expert
+last. Flash clamp10, sigmoid/bias/tie routing, floor2^-14 and scale2.5 remain.
+Original BF16 mHC, F32 router, K128 Q8 low-rank and per-head Q8 projections
+use the owned original-format body on a multi-token grid, with F32 activations.
+These fallbacks and their remaining launch costs are explicit.
+
+KDA uses the three selected Flash prefill kernels with one shared F32
+convolution/recurrent frontier per layer. DSA preserves F16 latent/pool
+precision. Every query sees only position+token_index+1, including selection
+after all suffix rows have been stored. Completed pool groups read the old
+prefix tail before an ordered kernel updates its rows0..2. Inactive tail bytes
+also retain their last token-wise assignment; row3 remains untouched.
+
+Submission scopes drain on success, errors and cancellation. Each completed
+block reads one fault word; expert IDs/weights stay on device. Only the last
+token evaluates the vocabulary head. Logits download to owned staging.
+Public position and caller logits are published only after the whole suffix
+completes with valid fault/logits/payload identity. Partial failure poisons state
+and publishes no partial result. Decode retains the saved vector graph.
+
+## Resources and host qualification
+
+C17 plans43 reusable device buffers at session open; layer execution creates
+no views, handles or device allocations. The batch-only plan is reported in
+lie_model_info.deferred_workspace_bytes. session_bytes retains the persistent
+state estimate. Host staging, original scalar buffers and registration/HIP
+overhead remain separate. Block2048/context131072 plans **3018642180 bytes**.
+Scores are [token,context/4] F32; the context1M plan is larger. Planning
+does not establish actual memory fit or successful context1M inference.
+
+Offline local Release builds the CLI and existing synapse-lie-bench with
+explicit gfx1151 architecture and no GPU query/run. Candidate/default-OFF
+focused CTest5/5 and native ASan/UBSan/LSan5/5 pass, leak detection enabled,
+no suppressions. Resource2022 and invocation33285 checks cover blocks
+2048/2048/3, later suffix7, whole-input rejection, persistent state reuse,
+zero descriptor growth, fault/NaN/cancel/second-chunk failure and every new
+device allocation refusal. Mocks evaluate no numerical model or original
+weights. [Commands, hashes and limits](../config/glm53-batch-prefill-qualification.json).
+
+## Remaining work before GPU trials
+
+- Share compatible matrix gate/up packing and routed maps; current calls
+  rebuild them separately. Vector preparation already shares input.
+- Review the conservative routed grid against real Flash buckets. The copied
+  grid-stride alternative was not a Q2 gain; no GLM gain is inferred.
+- Reuse Q8 tiled arithmetic for strided per-head projections, review mHC
+  fusion and the serial per-query top512 long-context selector.
+- Qualify actual matrix/ragged outputs, full KDA/DSA states and continuation
+  quality. Tiled activation packing differs from F32. KDA prefill Q association
+  differs from saved decode. Earlier vector checks qualify neither change.
+
+Reference order remains LIE/Qwen, Gufo DeepSeek, then the recorded Flash gap.
+Gufo HC sourceSHA b527bf3c25c27d489ba15940b018f79954b0f3e93632a700c5a7d2036dd191b3
+informs token-major scheduling. Its fused RMS tree differs and is not copied.
+New pooling uses the already-owned original Flash arithmetic. No upstream
+executor, allocator or model state is imported.
+
+Source-only build after preparing the recorded subsets:
+
+~~~sh
+cmake -S cmake/glm53 -B .deps/glm53-mmq-candidate \
+  -DCMAKE_BUILD_TYPE=Release -DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++ \
+  -DCMAKE_HIP_ARCHITECTURES=gfx1151 -DLIE_GLM53_HIP=ON \
+  -DLIE_GLM53_QWEN_PROJECTIONS=ON -DLIE_GLM53_QWEN_MMQ=ON \
+  -DLIE_GLM53_GPU_SCOPES=ON -DLIE_GLM53_BATCH_PREFILL=ON \
+  -DLIE_GLM53_BENCH=ON
+cmake --build .deps/glm53-mmq-candidate --parallel 2 --target synapse-lie-bench
+~~~
+
+Functional .155 and unchanged benchmark .157 gates require fresh coordination
+after implementation alignment. These checks create no GPU window/reservation.

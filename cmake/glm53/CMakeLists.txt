@@ -10,6 +10,11 @@ option(LIE_GLM53_BENCH "Link the owned GLM provider into the existing synapse-li
 option(LIE_GLM53_QWEN_PROJECTIONS "Explicit unqualified Qwen Q8_1 projection candidate" OFF)
 option(LIE_GLM53_GPU_SCOPES "Explicit completed-token GPU submission scope candidate" OFF)
 option(LIE_GLM53_QWEN_MMQ "Compile selected multi-token Qwen matrix numerical candidate" OFF)
+option(LIE_GLM53_BATCH_PREFILL "Explicit unqualified layer-wise Flash prefill candidate" OFF)
+if(LIE_GLM53_BATCH_PREFILL AND
+   (NOT LIE_GLM53_QWEN_MMQ OR NOT LIE_GLM53_QWEN_PROJECTIONS OR NOT LIE_GLM53_GPU_SCOPES))
+  message(FATAL_ERROR "Flash batched prefill requires explicit Qwen MMQ, projections and GPU scopes")
+endif()
 if(LIE_SANITIZERS)
   # Host C17 instrumentation; gfx1151 device ASan is not supported. Numerical
   # GPU qualification is separate, never reported as device sanitizer coverage.
@@ -26,6 +31,7 @@ add_library(lie_glm53 STATIC
   "${LIE_ROOT}/src/models/glm53/tokenizer.c"
   "${LIE_ROOT}/src/models/glm53.c"
   "${LIE_ROOT}/src/models/glm53/qwen_mmq_layout.c"
+  "${LIE_ROOT}/src/models/glm53/batch_layout.c"
   "${LIE_ROOT}/src/state_layout.c")
 target_include_directories(lie_glm53 PUBLIC "${LIE_ROOT}/include")
 target_link_libraries(lie_glm53 PUBLIC PkgConfig::PCRE2)
@@ -93,6 +99,7 @@ if(LIE_GLM53_HIP)
   target_link_libraries(test_glm53_dsa_gpu PRIVATE lie_glm53_gpu m)
   add_library(lie_glm53_executor STATIC "${LIE_ROOT}/src/models/glm53/session.c")
   target_compile_definitions(lie_glm53_executor PUBLIC
+    LIE_GLM53_BATCH_PREFILL=$<BOOL:${LIE_GLM53_BATCH_PREFILL}>
     LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>
     LIE_GLM53_GPU_SCOPES=$<BOOL:${LIE_GLM53_GPU_SCOPES}>)
   target_link_libraries(lie_glm53_executor PUBLIC lie_glm53 lie_glm53_gpu Threads::Threads m)
@@ -113,6 +120,9 @@ if(BUILD_TESTING)
   add_executable(test_glm53_mmq_layout "${LIE_ROOT}/tests/glm53_mmq_layout.c")
   target_link_libraries(test_glm53_mmq_layout PRIVATE lie_glm53)
   add_test(NAME glm53_mmq_layout COMMAND test_glm53_mmq_layout)
+  add_executable(test_glm53_batch_layout "${LIE_ROOT}/tests/glm53_batch_layout.c")
+  target_link_libraries(test_glm53_batch_layout PRIVATE lie_glm53)
+  add_test(NAME glm53_batch_layout COMMAND test_glm53_batch_layout)
   add_executable(test_gguf "${LIE_ROOT}/tests/gguf.c")
   target_link_libraries(test_gguf PRIVATE lie_glm53)
   add_test(NAME glm53_gguf_parser COMMAND test_gguf)
@@ -132,18 +142,32 @@ if(BUILD_TESTING)
     PROPERTIES COMPILE_OPTIONS "-Wno-unused-parameter")
   target_link_libraries(test_glm53_session_lifetime PRIVATE lie_glm53 Threads::Threads m)
   target_compile_definitions(test_glm53_session_lifetime PRIVATE
+    LIE_GLM53_BATCH_PREFILL=$<BOOL:${LIE_GLM53_BATCH_PREFILL}>
     LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>
     LIE_GLM53_GPU_SCOPES=$<BOOL:${LIE_GLM53_GPU_SCOPES}>)
   add_test(NAME glm53_session_lifetime COMMAND "${Python3_EXECUTABLE}"
     "${LIE_ROOT}/tests/glm53_session_lifetime_test.py" "$<TARGET_FILE:test_glm53_session_lifetime>"
     "${CMAKE_CURRENT_BINARY_DIR}/session-fixtures")
   add_executable(test_glm53_executor_contract "${LIE_ROOT}/src/models/glm53/executor.c"
+    "${LIE_ROOT}/src/models/glm53/batch_layout.c"
+    "${LIE_ROOT}/src/models/glm53/qwen_mmq_layout.c"
     "${LIE_ROOT}/tests/glm53_executor_contract.c")
   target_include_directories(test_glm53_executor_contract PRIVATE "${LIE_ROOT}/include")
   target_link_libraries(test_glm53_executor_contract PRIVATE Threads::Threads m)
   target_compile_definitions(test_glm53_executor_contract PRIVATE
+    LIE_GLM53_BATCH_PREFILL=$<BOOL:${LIE_GLM53_BATCH_PREFILL}>
     LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>)
   add_test(NAME glm53_executor_contract COMMAND test_glm53_executor_contract)
   set_tests_properties(glm53_gguf_parser glm53_binding_state PROPERTIES TIMEOUT 120)
   set_tests_properties(glm53_session_lifetime PROPERTIES TIMEOUT 120)
+  add_executable(test_glm53_batch_graph "${LIE_ROOT}/src/models/glm53/session.c"
+    "${LIE_ROOT}/tests/glm53_batch_graph.c")
+  target_compile_options(test_glm53_batch_graph PRIVATE -Wno-unused-parameter)
+  target_compile_definitions(test_glm53_batch_graph PRIVATE
+    LIE_GLM53_BATCH_PREFILL=1 LIE_GLM53_QWEN_PROJECTIONS=1 LIE_GLM53_GPU_SCOPES=1)
+  target_link_libraries(test_glm53_batch_graph PRIVATE lie_glm53 Threads::Threads m)
+  add_test(NAME glm53_batch_graph COMMAND "${Python3_EXECUTABLE}"
+    "${LIE_ROOT}/tests/glm53_session_lifetime_test.py" "$<TARGET_FILE:test_glm53_batch_graph>"
+    "${CMAKE_CURRENT_BINARY_DIR}/batch-graph-fixtures")
+  set_tests_properties(glm53_batch_graph PROPERTIES TIMEOUT 120)
 endif()

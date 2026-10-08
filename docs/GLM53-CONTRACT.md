@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM5.3 C17 model admission and state contract
 
+The new default-OFF layer-wise prefill composition is described in
+[GLM53-BATCH-PREFILL](GLM53-BATCH-PREFILL.md). It owns43 bounded reusable device
+buffers and publishes position/logits only after the whole suffix completes.
+session_bytes retains its persistent-state estimate; deferred_workspace_bytes
+reports the batch workspace reserved at sequence creation. Host staging,
+registration and HIP overhead remain separate. Planning/host gates establish
+neither actual memory fit nor numerical/state correctness or performance.
+
 This is the first implemented integration slice, qualified on .157 on2026-10-07.
 It provides a reusable C17 static library and an inspection executable. There is
 no forward in this catalog-only library. The separate opt-in C17 session now

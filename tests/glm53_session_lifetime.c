@@ -9,7 +9,7 @@
 static unsigned checks,numeric_calls,live_handles,allocations,fail_after;
 static int mode;
 static unsigned scope_begins,scope_ends,scope_active;
-struct lie_glm53_gpu_buffer {struct lie_glm53_gpu_buffer *next;};
+struct lie_glm53_gpu_buffer {struct lie_glm53_gpu_buffer *next;size_t bytes;};
 struct lie_glm53_gpu {lie_glm53_gpu_buffer *buffers;};
 #define CHECK(x) do{if(!(x)){fprintf(stderr,"Check failed %d: %s\n",__LINE__,#x);exit(1);}++checks;}while(0)
 lie_status lie_glm53_gpu_open(lie_glm53_gpu **out,lie_error *e) {
@@ -31,12 +31,21 @@ static lie_status handle(lie_glm53_gpu *g,lie_glm53_gpu_buffer **out) {
     lie_glm53_gpu_buffer *b=calloc(1,sizeof(*b));if(!b)return LIE_RESOURCE_LIMIT;
     b->next=g->buffers;g->buffers=b;*out=b;++live_handles;return LIE_OK;
 }
-lie_status lie_glm53_gpu_alloc(lie_glm53_gpu *g,size_t bytes,lie_glm53_gpu_buffer **out,lie_error *e) {return handle(g,out);}
-lie_status lie_glm53_gpu_register(lie_glm53_gpu *g,const void *host,size_t bytes,lie_glm53_gpu_buffer **out,lie_error *e) {
-    *out=NULL;return mode==2?LIE_RESOURCE_LIMIT:handle(g,out);
+lie_status lie_glm53_gpu_alloc(lie_glm53_gpu *g,size_t bytes,lie_glm53_gpu_buffer **out,lie_error *e) {
+    lie_status status=handle(g,out);if(status==LIE_OK)(*out)->bytes=bytes;return status;
 }
-lie_status lie_glm53_gpu_view(lie_glm53_gpu *g,lie_glm53_gpu_buffer *base,size_t offset,size_t bytes,lie_glm53_gpu_buffer **out,lie_error *e) {return handle(g,out);}
-#define STUB(name,...) lie_status name(__VA_ARGS__) {++numeric_calls;return LIE_UNSUPPORTED;}
+lie_status lie_glm53_gpu_register(lie_glm53_gpu *g,const void *host,size_t bytes,lie_glm53_gpu_buffer **out,lie_error *e) {
+    *out=NULL;return mode==2?LIE_RESOURCE_LIMIT:lie_glm53_gpu_alloc(g,bytes,out,e);
+}
+lie_status lie_glm53_gpu_view(lie_glm53_gpu *g,lie_glm53_gpu_buffer *base,size_t offset,size_t bytes,lie_glm53_gpu_buffer **out,lie_error *e) {
+    return lie_glm53_gpu_alloc(g,bytes,out,e);
+}
+#ifdef GLM_BATCH_RECORD
+#define STUB_RESULT(name) graph_record(#name)
+#else
+#define STUB_RESULT(name) LIE_UNSUPPORTED
+#endif
+#define STUB(name,...) lie_status name(__VA_ARGS__) {++numeric_calls;return STUB_RESULT(name);}
 STUB(lie_glm53_gpu_embedding,lie_glm53_gpu *g,lie_glm53_gpu_buffer *o,const lie_glm53_gpu_buffer *w,uint32_t type,uint32_t width,uint32_t vocab,uint32_t token,lie_error *e)
 STUB(lie_glm53_gpu_matvec,lie_glm53_gpu *g,lie_glm53_gpu_buffer *o,const lie_glm53_gpu_buffer *w,uint32_t type,uint32_t k,uint32_t m,uint32_t banks,uint32_t bank,const lie_glm53_gpu_buffer *x,int round,lie_error *e)
 STUB(lie_glm53_gpu_qwen_matvec,lie_glm53_gpu *g,lie_glm53_gpu_buffer *o,lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *w,uint32_t type,uint32_t k,uint32_t m,uint32_t banks,uint32_t bank,const lie_glm53_gpu_buffer *x,uint32_t rows,lie_error *e)
@@ -55,7 +64,22 @@ STUB(lie_glm53_gpu_pool,lie_glm53_gpu *g,lie_glm53_gpu_buffer *o,lie_glm53_gpu_b
 STUB(lie_glm53_gpu_index,lie_glm53_gpu *g,lie_glm53_gpu_buffer *ids,lie_glm53_gpu_buffer *scores,const lie_glm53_gpu_buffer *pool,const lie_glm53_gpu_buffer *q,const lie_glm53_gpu_buffer *weights,uint32_t visible,uint32_t cap,lie_error *e)
 STUB(lie_glm53_gpu_latent_attention,lie_glm53_gpu *g,lie_glm53_gpu_buffer *o,const lie_glm53_gpu_buffer *q,const lie_glm53_gpu_buffer *cache,const lie_glm53_gpu_buffer *ids,uint32_t visible,uint32_t cap,lie_error *e)
 STUB(lie_glm53_gpu_kda,lie_glm53_gpu *g,lie_glm53_gpu_buffer *const *buffers,uint32_t heads,lie_error *e)
+#ifndef GLM_BATCH_RECORD
 STUB(lie_glm53_gpu_read,lie_glm53_gpu *g,const lie_glm53_gpu_buffer *x,void *data,size_t n,lie_error *e)
+#endif
+#if LIE_GLM53_BATCH_PREFILL && !defined(GLM_BATCH_RECORD)
+STUB(lie_glm53_gpu_write,lie_glm53_gpu *g,lie_glm53_gpu_buffer *x,const void *data,size_t n,lie_error *e)
+STUB(lie_glm53_gpu_qwen_mmq,lie_glm53_gpu *g,const lie_glm53_mmq_plan *p,lie_glm53_gpu_buffer *out,lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *w,const lie_glm53_gpu_buffer *x,const lie_glm53_gpu_buffer *ids,lie_error *e)
+STUB(lie_glm53_gpu_matrix_batch,lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *w,uint32_t type,uint32_t k,uint32_t m,uint32_t heads,const lie_glm53_gpu_buffer *x,uint32_t t,lie_error *e)
+STUB(lie_glm53_gpu_embedding_batch,lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *w,const lie_glm53_gpu_buffer *ids,uint32_t t,lie_error *e)
+STUB(lie_glm53_gpu_rms_batch,lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *x,const lie_glm53_gpu_buffer *w,uint32_t n,uint32_t t,lie_error *e)
+STUB(lie_glm53_gpu_swiglu_batch,lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *a,const lie_glm53_gpu_buffer *b,uint32_t n,lie_error *e)
+STUB(lie_glm53_gpu_hc_batch,lie_glm53_gpu *g,uint32_t op,lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *a,const lie_glm53_gpu_buffer *b,const lie_glm53_gpu_buffer *c,uint32_t t,lie_error *e)
+STUB(lie_glm53_gpu_route_batch,lie_glm53_gpu *g,lie_glm53_gpu_buffer *ids,lie_glm53_gpu_buffer *w,lie_glm53_gpu_buffer *fault,const lie_glm53_gpu_buffer *x,const lie_glm53_gpu_buffer *bias,uint32_t t,lie_error *e)
+STUB(lie_glm53_gpu_combine_batch,lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *a,const lie_glm53_gpu_buffer *w,const lie_glm53_gpu_buffer *b,uint32_t t,lie_error *e)
+STUB(lie_glm53_gpu_dsa_batch,lie_glm53_gpu *g,lie_glm53_gpu_buffer *const b[GB_BUFFERS],lie_glm53_gpu_buffer *latent,lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,const lie_glm53_gpu_buffer *ape,uint32_t p,uint32_t t,uint32_t cap,lie_error *e)
+STUB(lie_glm53_gpu_kda_prefill,lie_glm53_gpu *g,lie_glm53_gpu_buffer *const *b,uint32_t h,uint32_t t,lie_error *e)
+#endif
 #undef STUB
 static lie_glm53_session *shared;
 static void *wrong_thread(void *unused) {

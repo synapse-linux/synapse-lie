@@ -17,12 +17,15 @@ implementation; they do not satisfy the requested optimized integration.
 
 | Required coverage | Current implementation | Work before another performance trial |
 |---|---|---|
-| Reuse LIE/Qwen's matching quantized numerical paths | The session uses selected vector kernels; tiled numerical primitives now compile/link but are not scheduled by its graph | Wire dense/routed batched projections into the layer-wise Flash graph, preserving geometry, arithmetic and C17 state ownership |
-| Efficient prefill | `session_prefill` calls `step_token` for each known token; only unused terminal heads are removed | Own a layer-wise multi-token prefill path with reusable activation/output buffers and correct causal KDA/DSA state |
-| Routed expert execution |42 MoE layers read eight IDs and weights back in two completed transfers, then issue eight experts serially per token | Keep selection on device for applicable vector execution, and group prefill tokens by expert with bounded owned maps/scratch |
+| Reuse LIE/Qwen's matching quantized numerical paths | Default-OFF BATCH_PREFILL now schedules dense/routed MMQ in the C17 layer graph | Share matrix packing/maps and qualify ragged tiled arithmetic |
+| Efficient prefill | Candidate evaluates blocks up to2048 tokens layer-wise with reusable buffers and causal KDA/DSA state | Review head projections/mHC/selector and qualify persistent state |
+| Routed expert execution | Candidate keeps IDs/weights on device, groups token/slot assignments and combines eight slots in order | Review conservative routed grid and prepared-input reuse; vector decode still transfers host selection |
 | Inference scheduling | Default path completes each wrapper; optional token submission scopes have host checks only | Apply dependencies to the actual adapted graph; preserve completed public results and cancellation/error retirement |
 | Flash-specific gaps, ordered references | KDA is not Qwen GDN; direct mHC differs from Qwen low-rank mHC | Inspect Gufo DeepSeek for mHC/MoE/latent attention first; use kyuz0 Flash only for recorded uncovered operations |
 | Preserve model quality | Original stored formats remain unchanged, but Q8_1 activation arithmetic differs from F32 and the128-token continuation differs | Keep the candidate opt-in; matching the newer control is not no-degradation acceptance |
+
+[Layer-wise candidate and host evidence](GLM53-BATCH-PREFILL.md).
+No GPU/model/rate acceptance follows from this source integration.
 
 These are source observations, not a GPU bottleneck profile or predicted token
 rate. Qwen's optimized dimensions/epilogues cannot simply replace Flash values:
@@ -31,10 +34,10 @@ remain explicit. Generic batching can transfer without importing the whole
 executor or changing weights. No new performance run is justified merely by
 renaming the vector loop or adding callbacks.
 
-The first corrective source slice now compiles the actual Qwen tiled matrix
+The first corrective source slice at006fb3b8 compiles the actual Qwen tiled matrix
 bodies for IQ2_XXS/Q2_K/Q4_K/Q8_0, their format-specific packed activations and
 the three-pass stable expert maps. LIE_GLM53_QWEN_MMQ=ON compiles only this
-numerical candidate; the session still uses its recorded vector path. C17 owns
+numerical candidate; that checkpoint still uses its recorded vector path. C17 owns
 the bounded workspace for2048 tokens/288 banks/top8, and the private GPU wrapper
 validates sizes, owners and aliases before any launch. No global pool, scratch
 growth or upstream executor is copied. A routed gate/up input is shared across

@@ -1,0 +1,186 @@
+/* SPDX-License-Identifier: MIT */
+/* Invocation/lifetime fixture only. No weights are read, no arithmetic is
+ * evaluated and no device is queried. Numerical acceptance is separate. */
+#include "lie/glm53_session.h"
+#include <string.h>
+#include <math.h>
+static lie_status graph_record(const char *);
+#define GLM_BATCH_RECORD 1
+#define main lifetime_main
+#include "glm53_session_lifetime.c"
+#undef main
+static unsigned graph_calls,inject_call,blocks,block_tokens,expected_position;
+static unsigned kda_calls,dsa_calls,route_calls,routed_calls,unique_calls,head_calls;
+static unsigned fault_reads,logit_reads,writes;
+static int injected_fault,nonfinite,cancel_on_kda,inject_second_block;
+static lie_glm53_session *active;
+static lie_glm53_gpu_buffer *kda_state[34],*dsa_state[11];
+static lie_status graph_record(const char *name) {
+    ++graph_calls;
+    if(!strcmp(name,"lie_glm53_gpu_qwen_matvec"))++head_calls;
+    return inject_call && graph_calls==inject_call?LIE_BACKEND_FAILED:LIE_OK;
+}
+#define GO(name) do {lie_status st=graph_record(name);if(st!=LIE_OK)return st;} while(0)
+lie_status lie_glm53_gpu_write(lie_glm53_gpu *g,lie_glm53_gpu_buffer *x,
+    const void *data,size_t n,lie_error *e) {
+    CHECK(!scope_active && data && n<=x->bytes);++writes;GO("write");return LIE_OK;
+}
+lie_status lie_glm53_gpu_read(lie_glm53_gpu *g,const lie_glm53_gpu_buffer *x,
+    void *data,size_t n,lie_error *e) {
+    CHECK(!scope_active && data && n<=x->bytes);GO("read");
+    if(n==4) {*(uint32_t *)data=(uint32_t)injected_fault;++fault_reads;}
+    else {
+        CHECK(n==154880*sizeof(float));++logit_reads;
+        float *out=data;for(unsigned i=0;i<154880;++i)out[i]=nonfinite?NAN:17.0f;
+    }
+    return LIE_OK;
+}
+lie_status lie_glm53_gpu_embedding_batch(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *w,
+    const lie_glm53_gpu_buffer *ids,uint32_t t,lie_error *e) {
+    CHECK(scope_active && t && t<=2048 && out->bytes>=t*16384ull && ids->bytes>=t*4ull);
+    if(blocks)expected_position+=block_tokens;
+    ++blocks;block_tokens=t;
+    if(inject_second_block && blocks==2)return LIE_BACKEND_FAILED;
+    GO("embedding");return LIE_OK;
+}
+lie_status lie_glm53_gpu_qwen_mmq(lie_glm53_gpu *g,const lie_glm53_mmq_plan *p,
+    lie_glm53_gpu_buffer *out,lie_glm53_gpu_buffer *scratch,
+    const lie_glm53_gpu_buffer *w,const lie_glm53_gpu_buffer *x,
+    const lie_glm53_gpu_buffer *ids,lie_error *e) {
+    CHECK(scope_active && p->tokens==block_tokens);
+    CHECK(out->bytes>=p->output_bytes && x->bytes>=p->input_bytes &&
+        w->bytes>=p->weight_bytes && scratch->bytes>=p->scratch_bytes);
+    CHECK(out!=scratch && out!=x && out!=w);
+    if(p->experts>1) {
+        CHECK(p->experts==288 && p->slots==8 && ids && ids->bytes>=p->assignments*4ull);
+        CHECK(p->type==(p->unique_inputs?10u:16u));++routed_calls;
+        if(p->unique_inputs)++unique_calls;
+    }else CHECK(!ids && !p->unique_inputs);
+    GO("mmq");return LIE_OK;
+}
+lie_status lie_glm53_gpu_matrix_batch(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,
+    const lie_glm53_gpu_buffer *w,uint32_t type,uint32_t k,uint32_t m,
+    uint32_t h,const lie_glm53_gpu_buffer *x,uint32_t t,lie_error *e) {
+    CHECK(scope_active && t==block_tokens && out->bytes>=(size_t)t*h*m*4 &&
+        x->bytes>=(size_t)t*h*k*4);
+    CHECK(type==30 || type==0 || (type==8 && (k==128 || h==64)));
+    GO("matrix");return LIE_OK;
+}
+lie_status lie_glm53_gpu_rms_batch(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,
+    const lie_glm53_gpu_buffer *x,const lie_glm53_gpu_buffer *w,uint32_t n,
+    uint32_t t,lie_error *e) {
+    CHECK(scope_active && t==block_tokens && out->bytes>=(size_t)t*n*4 && x->bytes>=(size_t)t*n*4);
+    GO("rms");return LIE_OK;
+}
+lie_status lie_glm53_gpu_swiglu_batch(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,
+    const lie_glm53_gpu_buffer *a,const lie_glm53_gpu_buffer *b,uint32_t n,lie_error *e) {
+    CHECK(scope_active && n && out->bytes>=n*4ull && a->bytes>=n*4ull && b->bytes>=n*4ull);
+    CHECK(n==block_tokens*12288 || n==block_tokens*2048 || n==block_tokens*8*2048);
+    GO("swiglu");return LIE_OK;
+}
+lie_status lie_glm53_gpu_hc_batch(lie_glm53_gpu *g,uint32_t op,
+    lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *a,
+    const lie_glm53_gpu_buffer *b,const lie_glm53_gpu_buffer *c,uint32_t t,lie_error *e) {
+    CHECK(scope_active && t==block_tokens && out!=a && out!=b && out!=c);
+    GO("hc");return LIE_OK;
+}
+lie_status lie_glm53_gpu_route_batch(lie_glm53_gpu *g,lie_glm53_gpu_buffer *ids,
+    lie_glm53_gpu_buffer *weights,lie_glm53_gpu_buffer *fault,
+    const lie_glm53_gpu_buffer *logits,const lie_glm53_gpu_buffer *bias,
+    uint32_t t,lie_error *e) {
+    CHECK(scope_active && t==block_tokens && ids->bytes>=t*32ull &&
+        weights->bytes>=t*32ull && logits->bytes>=t*1152ull && fault->bytes==4);
+    ++route_calls;GO("route");return LIE_OK;
+}
+lie_status lie_glm53_gpu_combine_batch(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,
+    const lie_glm53_gpu_buffer *a,const lie_glm53_gpu_buffer *w,
+    const lie_glm53_gpu_buffer *b,uint32_t t,lie_error *e) {
+    CHECK(scope_active && t==block_tokens && a->bytes>=t*131072ull &&
+        w->bytes>=t*32ull && out->bytes>=t*16384ull && b->bytes>=t*16384ull);
+    GO("combine");return LIE_OK;
+}
+lie_status lie_glm53_gpu_kda_prefill(lie_glm53_gpu *g,lie_glm53_gpu_buffer *const *b,
+    uint32_t heads,uint32_t t,lie_error *e) {
+    unsigned i=kda_calls%34;CHECK(scope_active && heads==64 && t==block_tokens);
+    CHECK(b[GLM_KDA_STATE]->bytes==64*128*128*4 && b[GLM_KDA_CONV]->bytes==9*8192*4);
+    if(kda_state[i])CHECK(kda_state[i]==b[GLM_KDA_STATE]);else kda_state[i]=b[GLM_KDA_STATE];
+    ++kda_calls;if(cancel_on_kda)lie_glm53_session_cancel(active);
+    GO("kda");return LIE_OK;
+}
+lie_status lie_glm53_gpu_dsa_batch(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *const b[GB_BUFFERS],lie_glm53_gpu_buffer *latent,
+    lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,
+    const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,
+    const lie_glm53_gpu_buffer *ape,uint32_t p,uint32_t t,uint32_t cap,lie_error *e) {
+    unsigned i=dsa_calls%11;CHECK(scope_active && p==expected_position &&
+        t==block_tokens && p+t<=cap && latent->bytes==cap*1024ull);
+    CHECK(pool->bytes==(cap/4?cap/4:1)*256ull && tail->bytes==4096);
+    CHECK(b[GB_SELECTED]->bytes>=t*2051ull*4);
+    if(dsa_state[i])CHECK(dsa_state[i]==latent);else dsa_state[i]=latent;
+    ++dsa_calls;GO("dsa");return LIE_OK;
+}
+static void reset_recording(uint32_t position) {
+    graph_calls=blocks=block_tokens=kda_calls=dsa_calls=route_calls=routed_calls=unique_calls=head_calls=0;
+    fault_reads=logit_reads=writes=scope_begins=scope_ends=0;
+    expected_position=position;inject_call=injected_fault=nonfinite=cancel_on_kda=inject_second_block=0;
+    memset(kda_state,0,sizeof(kda_state));memset(dsa_state,0,sizeof(dsa_state));
+}
+int main(int argc,char **argv) {
+    CHECK(argc==2);lie_error e={{0}};lie_gguf_catalog *catalog=NULL;lie_glm53_model *model=NULL;
+    CHECK(lie_gguf_catalog_open(argv[1],&catalog,&e)==LIE_OK);
+    CHECK(lie_glm53_model_admit(&catalog,&model,&e)==LIE_OK);
+    mode=0;lie_glm53_session *s=NULL;
+    CHECK(lie_glm53_session_open(model,8192,&s,&e)==LIE_OK);active=s;
+    float *output=malloc(154880*sizeof(float));CHECK(output);
+    int32_t *tokens=calloc(4099,sizeof(int32_t));CHECK(tokens);
+    reset_recording(0);unsigned handles=live_handles;
+    tokens[4098]=154880;output[0]=-123;
+    CHECK(lie_glm53_session_prefill(s,tokens,4099,output,154880,&e)==LIE_INVALID);
+    CHECK(!graph_calls && !writes && !blocks && output[0]==-123 && !lie_glm53_session_position(s));
+    tokens[4098]=0;
+    CHECK(lie_glm53_session_prefill(s,tokens,4099,output,154880,&e)==LIE_OK);
+    CHECK(blocks==3 && block_tokens==3 && kda_calls==34*3 && dsa_calls==11*3);
+    CHECK(route_calls==42*3 && routed_calls==42*3*3 && unique_calls==42*3);
+    CHECK(head_calls==1 && fault_reads==3 && logit_reads==1 && writes==6);
+    CHECK(scope_begins==3 && scope_ends==3 && !scope_active);
+    CHECK(lie_glm53_session_position(s)==4099 && output[0]==17 && live_handles==handles);
+    reset_recording(4099);
+    CHECK(lie_glm53_session_prefill(s,tokens,7,output,154880,&e)==LIE_OK);
+    CHECK(blocks==1 && kda_calls==34 && dsa_calls==11 && head_calls==1 &&
+        lie_glm53_session_position(s)==4106 && live_handles==handles);
+    /* Whole-input validation precedes all transfer/state calls. */
+    tokens[2]=154880;reset_recording(4106);output[0]=-123;
+    CHECK(lie_glm53_session_prefill(s,tokens,3,output,154880,&e)==LIE_INVALID);
+    CHECK(!graph_calls && output[0]==-123 && lie_glm53_session_position(s)==4106);
+    tokens[2]=0;
+    CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !live_handles);
+    /* Selected failures after admission must drain and poison without exposing
+     * the staging logits or partially advancing the public frontier. */
+    for(unsigned failure=0;failure<5;++failure) {
+        CHECK(lie_glm53_session_open(model,8192,&s,&e)==LIE_OK);active=s;reset_recording(0);
+        if(failure==0)inject_call=40;
+        if(failure==1)injected_fault=1;
+        if(failure==2)nonfinite=1;
+        if(failure==3)cancel_on_kda=1;
+        if(failure==4)inject_second_block=1;
+        output[0]=-123;
+        lie_status status=lie_glm53_session_prefill(s,tokens,4099,output,154880,&e);
+        CHECK(status==(failure==3?LIE_CANCELLED:LIE_BACKEND_FAILED));
+        CHECK(output[0]==-123 && !lie_glm53_session_position(s) && !scope_active);
+        CHECK(scope_begins==scope_ends);
+        if(failure==4)CHECK(blocks==2 && fault_reads==1 && !logit_reads);
+        CHECK(lie_glm53_session_prefill(s,tokens,1,output,154880,&e)==LIE_BACKEND_FAILED);
+        CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !live_handles);
+    }
+    /* Every new workspace allocation failure retires all preceding handles. */
+    fail_after=0;allocations=0;CHECK(lie_glm53_session_open(model,8,&s,&e)==LIE_OK);
+    unsigned last=allocations;CHECK(lie_glm53_session_close(&s,&e)==LIE_OK);
+    for(unsigned i=last-GB_BUFFERS+1;i<=last;++i) {
+        allocations=0;fail_after=i;
+        CHECK(lie_glm53_session_open(model,8,&s,&e)==LIE_RESOURCE_LIMIT && !s && !live_handles);
+    }
+    free(output);free(tokens);lie_glm53_model_close(&model);
+    printf("CPU Flash batch graph fixture: %u checks pass; no GPU or numerical forward\n",checks);
+    return 0;
+}

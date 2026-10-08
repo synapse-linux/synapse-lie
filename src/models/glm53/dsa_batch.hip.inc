@@ -1,0 +1,100 @@
+/* SPDX-License-Identifier: MIT */
+/* Completed pool groups are independent. The sole incomplete prefix group
+ * reads the original tail; a separate ordered kernel publishes the final tail
+ * after every group has consumed it. Queries restrict both pooled and latent
+ * visibility to position+t+1, even though the suffix has already been stored. */
+__global__ static void batch_pool(__half *pool,const float *tail,const float *raw,
+    const float *gate,const float *norm,const float *bias,const uint16_t *ape,
+    unsigned position) {
+    unsigned group=position/4+blockIdx.x,d=threadIdx.x;
+    const float *key[4],*gates[4];
+    for(unsigned r=0;r<4;++r) {
+        unsigned absolute=group*4+r;
+        key[r]=absolute<position?tail+r*128:raw+(size_t)(absolute-position)*128;
+        gates[r]=absolute<position?tail+512+r*128:gate+(size_t)(absolute-position)*128;
+    }
+    __shared__ float means[4],inverse[4];
+    if(d<4) {
+        float mean=0,squared=0;
+        for(unsigned j=0;j<128;++j)mean+=key[d][j];mean/=128;
+        for(unsigned j=0;j<128;++j) {float delta=key[d][j]-mean;squared=fmaf(delta,delta,squared);}
+        means[d]=mean;inverse[d]=rsqrtf(squared/128+1e-6f);
+    }
+    __syncthreads();
+    float weights[4],maximum=-INFINITY,total=0;
+    for(unsigned r=0;r<4;++r) {
+        weights[r]=gates[r][d]+__uint_as_float(static_cast<uint32_t>(ape[r*128+d])<<16);
+        maximum=fmaxf(maximum,weights[r]);
+    }
+    for(unsigned r=0;r<4;++r) {weights[r]=expf(weights[r]-maximum);total+=weights[r];}
+    float pooled=0;
+    for(unsigned r=0;r<4;++r) {
+        float x=(key[r][d]-means[r])*inverse[r]*norm[d]+bias[d];
+        pooled=fmaf(weights[r]/total,x,pooled);
+    }
+    pool[(size_t)group*128+d]=__float2half_rn(pooled);
+}
+__global__ static void batch_pool_tail(float *tail,const float *raw,const float *gate,
+    unsigned position,unsigned tokens) {
+    unsigned d=threadIdx.x,last=position+tokens-1;
+    /* Keep even the inactive bytes equal to token-wise pooling: row3 is never
+     * written, and each of rows0..2 retains its last suffix assignment. */
+    for(unsigned r=0;r<3;++r)if(last>=r) {
+        unsigned absolute=last-(last-r)%4;
+        if(absolute>=position) {
+            size_t source=(size_t)(absolute-position)*128+d;
+            tail[r*128+d]=raw[source];tail[512+r*128+d]=gate[source];
+        }
+    }
+}
+extern "C" lie_status lie_glm53_gpu_dsa_batch(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *const b[GB_BUFFERS],lie_glm53_gpu_buffer *latent,
+    lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,
+    const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,
+    const lie_glm53_gpu_buffer *ape,uint32_t position,uint32_t tokens,
+    uint32_t capacity,lie_error *e) {
+    lie_status s=owned(g,e);if(s!=LIE_OK)return s;
+    if(!b || !batch_count(tokens) || !capacity || capacity>1048576 ||
+       position>=capacity || tokens>capacity-position)
+        return fail(e,LIE_INVALID,"Invalid Flash batched DSA frontier");
+    const size_t rows=capacity/4?capacity/4:1;
+    const lie_glm53_gpu_buffer *all[]={latent,pool,tail,b[GB_SCORES],b[GB_SELECTED],b[GB_ATTENDED],
+        b[GB_KV_NORM],b[GB_INDEX_RAW],b[GB_INDEX_GATE],b[GB_INDEX_Q],
+        b[GB_INDEX_WEIGHTS],b[GB_Q_LOW],norm,bias,ape};
+    const size_t bytes[]={capacity*1024ull,rows*256,4096,rows*tokens*4,
+        tokens*2051ull*4,tokens*131072ull,tokens*2048ull,tokens*512ull,
+        tokens*512ull,tokens*16384ull,tokens*128ull,tokens*131072ull,512,512,1024};
+    /* Check the entire group before the first cache/state mutation. */
+    for(unsigned i=0;i<15;++i) {
+        if(!has(g,all[i],bytes[i],i<6))return fail(e,LIE_INVALID,"Invalid Flash batched DSA buffer");
+        for(unsigned j=0;j<i;++j)if(overlaps(all[i],all[j]))
+            return fail(e,LIE_INVALID,"Aliased Flash batched DSA buffers");
+    }
+    hipLaunchKernelGGL(latent_store,dim3(tokens),dim3(512),0,g->stream,
+        reinterpret_cast<__half *>(latent->data),b[GB_KV_NORM]->data,position);
+    s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+    unsigned groups=(position+tokens)/4-position/4;
+    if(groups) {
+        hipLaunchKernelGGL(batch_pool,dim3(groups),dim3(128),0,g->stream,
+            reinterpret_cast<__half *>(pool->data),tail->data,b[GB_INDEX_RAW]->data,
+            b[GB_INDEX_GATE]->data,norm->data,bias->data,
+            reinterpret_cast<const uint16_t *>(ape->data),position);
+        s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+    }
+    hipLaunchKernelGGL(batch_pool_tail,dim3(1),dim3(128),0,g->stream,
+        tail->data,b[GB_INDEX_RAW]->data,b[GB_INDEX_GATE]->data,position,tokens);
+    s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+    if(position+tokens>2048) {
+        hipLaunchKernelGGL(index_scores,dim3((position+tokens)/4,tokens),dim3(128),0,g->stream,
+            b[GB_SCORES]->data,reinterpret_cast<const __half *>(pool->data),
+            b[GB_INDEX_Q]->data,b[GB_INDEX_WEIGHTS]->data,position,(unsigned)rows);
+        s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+    }
+    hipLaunchKernelGGL(index_select,dim3(tokens),dim3(1),0,g->stream,
+        reinterpret_cast<int32_t *>(b[GB_SELECTED]->data),b[GB_SCORES]->data,position,(unsigned)rows);
+    s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+    hipLaunchKernelGGL(latent_attention,dim3(64,tokens),dim3(256),0,g->stream,
+        b[GB_ATTENDED]->data,b[GB_Q_LOW]->data,reinterpret_cast<const __half *>(latent->data),
+        reinterpret_cast<const int32_t *>(b[GB_SELECTED]->data),position,0,1);
+    return complete(g,e);
+}

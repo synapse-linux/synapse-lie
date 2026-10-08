@@ -31,8 +31,11 @@ lie_status lie_glm53_session_step_phase(lie_glm53_session *, lie_glm53_phase,
     int32_t token, float *logits, size_t capacity, lie_error *);
 /* Known causal prompt tokens: validate the entire input before mutation and
  * compute/download logits only for the final token. All 45 trunk layers and
- * state updates still execute for every token. This is not a batched GPU
- * matrix path. A partial failure poisons the session, as for single steps. */
+ * state updates still execute for every token. Default composition is the
+ * token loop; explicit unqualified BATCH_PREFILL evaluates up to2048 tokens
+ * layer-wise with owned scratch and causal state. It drains the whole suffix
+ * before publishing position/logits. A partial failure poisons the session.
+ * GPU/model acceptance is separate. */
 lie_status lie_glm53_session_prefill(lie_glm53_session *, const int32_t *tokens,
     size_t count, float *logits, size_t capacity, lie_error *);
 uint32_t lie_glm53_session_position(const lie_glm53_session *);

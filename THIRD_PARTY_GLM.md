@@ -22,6 +22,16 @@ verifies that bounded 204637-byte numerical subset. No upstream executor, loader
 context implementation, scratch pool, model type or graph scheduler is linked.
 LIE owns buffers, stream, completion and the private C launch boundary.
 
+The default-OFF layer-wise Flash graph now consumes the selected matrix and
+KDA prefill numerical ports. Its new C17 planner/session policy and multi-token
+launch wrappers are first-party extensions of the already-owned graph; new
+pool grouping retains that graph's original Flash arithmetic. Gufo DeepSeek HC
+source b527bf3c25c27d489ba15940b018f79954b0f3e93632a700c5a7d2036dd191b3
+is a reviewed scheduling reference; its changed fused normalization is not
+copied. Existing numerical notices and original upstream receipts remain.
+Source/host scope is recorded in
+[batch qualification](config/glm53-batch-prefill-qualification.json).
+
 The separate matrix subset now preserves the same qualified Qwen tier's WMMA/
 MMQ device templates, tiled activation quantizer and stable three-pass routed
 map kernels. Exact extracts/dependencies, six selected files/224749 bytes,

@@ -1,0 +1,45 @@
+/* SPDX-License-Identifier: MIT */
+#include "batch_internal.h"
+#include <stdio.h>
+#include <string.h>
+lie_status lie_glm53_batch_plan_make(uint32_t context,uint32_t tokens,
+    lie_glm53_batch_plan *out,lie_error *e) {
+    if(!out || !context || context>1048576 || !tokens || tokens>2048 || tokens>context) {
+        if(e)snprintf(e->message,sizeof(e->message),"Invalid Flash prefill workspace geometry");
+        return LIE_INVALID;
+    }
+    lie_glm53_batch_plan p;memset(&p,0,sizeof(p));p.tokens=tokens;p.context=context;
+    const uint32_t width[GB_BUFFERS]={
+        [GB_HC0]=16384,[GB_HC1]=16384,[GB_HC2]=16384,[GB_FLAT]=16384,
+        [GB_MIX]=24,[GB_SPLIT]=24,[GB_COLLAPSED]=4096,[GB_NORM]=4096,
+        [GB_ATTN]=4096,[GB_FFN]=4096,[GB_Q]=8192,[GB_K]=8192,[GB_V]=8192,
+        [GB_GATE]=8192,[GB_BETA]=64,[GB_OUT_GATE]=8192,[GB_KDA_OUT]=8192,
+        [GB_LOWRANK]=128,[GB_Q_RANK]=1536,[GB_Q_NORM]=1536,[GB_DSA_Q]=16384,
+        [GB_KV]=512,[GB_KV_NORM]=512,[GB_Q_LOW]=32768,[GB_ATTENDED]=32768,
+        [GB_HEADS]=16384,[GB_INDEX_RAW]=128,[GB_INDEX_GATE]=128,[GB_INDEX_Q]=4096,
+        [GB_INDEX_WEIGHTS]=32,[GB_SELECTED]=2051,[GB_FF_GATE]=16384,
+        [GB_FF_UP]=16384,[GB_FF_MID]=16384,[GB_SHARED]=4096,[GB_EXPERT]=32768,
+        [GB_ROUTE_LOGITS]=288,[GB_ROUTE_IDS]=8,[GB_ROUTE_WEIGHTS]=8,[GB_TOKENS]=1};
+    for(unsigned i=0;i<GB_BUFFERS;++i)p.bytes[i]=(size_t)tokens*width[i]*4;
+    p.bytes[GB_SCORES]=(size_t)tokens*(context/4?context/4:1)*4;
+    p.bytes[GB_FAULT]=4;
+    /* Highest dense input width, each actual routed input and their per-format
+     * layouts. A single owned region is reused in FIFO order, never cached by
+     * input pointer. The role geometry is verified again by matrix dispatch. */
+    const uint32_t geometry[][6]={
+        {8,16384,4096,1,1,0},{12,4096,8192,1,1,0},
+        {16,4096,2048,288,8,0},{10,2048,4096,288,8,1}};
+    for(unsigned i=0;i<sizeof(geometry)/sizeof(geometry[0]);++i) {
+        lie_glm53_mmq_plan m;
+        lie_status s=lie_glm53_mmq_plan_make(geometry[i][0],geometry[i][1],
+            geometry[i][2],tokens,geometry[i][3],geometry[i][4],geometry[i][5],0,&m,e);
+        if(s!=LIE_OK)return s;
+        if(m.scratch_bytes>p.bytes[GB_SCRATCH])p.bytes[GB_SCRATCH]=m.scratch_bytes;
+    }
+    for(unsigned i=0;i<GB_BUFFERS;++i) {
+        if(!p.bytes[i] || p.bytes[i]>UINT64_C(2147483648) ||
+           p.total_bytes>SIZE_MAX-p.bytes[i])return LIE_RESOURCE_LIMIT;
+        p.total_bytes+=p.bytes[i];
+    }
+    *out=p;return LIE_OK;
+}

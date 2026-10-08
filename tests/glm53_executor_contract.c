@@ -120,6 +120,12 @@ int main(void){
     CHECK(lie_backend_open_batch("synthetic",&o,2,&m,&e)==LIE_UNSUPPORTED && !m && !opens);
     m=model(&e,8,3);lie_model_info mi;
     CHECK(lie_model_get_info(m,&mi,&e)==LIE_OK && mi.vocab_tokens==8 && mi.native_batch_capacity==1 && mi.session_bytes==99);
+#if LIE_GLM53_BATCH_PREFILL
+    CHECK(mi.deferred_workspace_bytes>0);
+    CHECK(!strcmp(lie_backend_name(),"LIE-owned-GLM53-HIP-QwenMMQ-prefill-candidate"));
+#else
+    CHECK(!mi.deferred_workspace_bytes);
+#endif
     failure=1;CHECK(lie_sequence_create(m,&s,&e)==LIE_RESOURCE_LIMIT && !s && !live_sessions);failure=0;
     CHECK(lie_sequence_create(m,&s,&e)==LIE_OK && s);
     CHECK(lie_sequence_create(m,&second,&e)==LIE_RESOURCE_LIMIT && !second);

@@ -1,0 +1,22 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_GLM53_BATCH_INTERNAL_H
+#define LIE_GLM53_BATCH_INTERNAL_H
+#include "qwen_mmq_internal.h"
+/* One causal suffix, not independent request rows. C17 owns every allocation;
+ * no descriptors or device allocations are created while executing layers. */
+enum {
+    GB_HC0,GB_HC1,GB_HC2,GB_FLAT,GB_MIX,GB_SPLIT,GB_COLLAPSED,GB_NORM,
+    GB_ATTN,GB_FFN,GB_Q,GB_K,GB_V,GB_GATE,GB_BETA,GB_OUT_GATE,GB_KDA_OUT,
+    GB_LOWRANK,GB_Q_RANK,GB_Q_NORM,GB_DSA_Q,GB_KV,GB_KV_NORM,GB_Q_LOW,
+    GB_ATTENDED,GB_HEADS,GB_INDEX_RAW,GB_INDEX_GATE,GB_INDEX_Q,GB_INDEX_WEIGHTS,
+    GB_SCORES,GB_SELECTED,GB_FF_GATE,GB_FF_UP,GB_FF_MID,GB_SHARED,GB_EXPERT,
+    GB_ROUTE_LOGITS,GB_ROUTE_IDS,GB_ROUTE_WEIGHTS,GB_TOKENS,GB_FAULT,GB_SCRATCH,
+    GB_BUFFERS
+};
+typedef struct lie_glm53_batch_plan {
+    uint32_t tokens,context;
+    size_t bytes[GB_BUFFERS],total_bytes;
+} lie_glm53_batch_plan;
+lie_status lie_glm53_batch_plan_make(uint32_t context,uint32_t tokens,
+    lie_glm53_batch_plan *,lie_error *);
+#endif

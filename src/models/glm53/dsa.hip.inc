@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* No-RoPE GLM DSA operator graph, original latent/key F16 cache precision. */
 __global__ static void latent_store(__half *cache,const float *x,unsigned pos) {
+    pos+=blockIdx.x;x+=static_cast<size_t>(blockIdx.x)*512;
     unsigned i=threadIdx.x;
     if(i<512)cache[static_cast<size_t>(pos)*512+i]=__float2half_rn(x[i]);
 }
@@ -43,7 +44,12 @@ extern "C" lie_status lie_glm53_gpu_pool(lie_glm53_gpu *g,lie_glm53_gpu_buffer *
     hipLaunchKernelGGL(index_pool,dim3(1),dim3(128),0,g->stream,reinterpret_cast<__half *>(pool->data),tail->data,raw->data,gate->data,norm->data,bias->data,reinterpret_cast<const uint16_t *>(ape->data),pos);
     return complete(g,e);
 }
-__global__ static void index_scores(float *scores,const __half *pool,const float *q,const float *weights) {
+__global__ static void index_scores(float *scores,const __half *pool,const float *q,const float *weights,unsigned position,unsigned score_stride) {
+    if(score_stride) {
+        unsigned t=blockIdx.y,visible=position+t+1;
+        if(visible<=2048 || blockIdx.x>=visible/4)return;
+        scores+=static_cast<size_t>(t)*score_stride;q+=static_cast<size_t>(t)*4096;weights+=static_cast<size_t>(t)*32;
+    }
     unsigned row=blockIdx.x,tid=threadIdx.x;__shared__ float partial[128];float score=0;
     for(unsigned h=0;h<32;++h) {
         partial[tid]=q[h*128+tid]*__half2float(pool[static_cast<size_t>(row)*128+tid]);__syncthreads();
@@ -52,7 +58,11 @@ __global__ static void index_scores(float *scores,const __half *pool,const float
     }
     if(!tid)scores[row]=score;
 }
-__global__ static void index_select(int32_t *selected,float *scores,unsigned visible) {
+__global__ static void index_select(int32_t *selected,float *scores,unsigned visible,unsigned score_stride) {
+    if(score_stride) {
+        unsigned t=blockIdx.x;visible+=t+1;
+        selected+=static_cast<size_t>(t)*2051;scores+=static_cast<size_t>(t)*score_stride;
+    }
     if(visible<=2048) {for(unsigned i=0;i<visible;++i)selected[i]=static_cast<int32_t>(i);return;}
     unsigned pools=visible/4;
     for(unsigned slot=0;slot<512;++slot) {
@@ -67,11 +77,16 @@ extern "C" lie_status lie_glm53_gpu_index(lie_glm53_gpu *g,lie_glm53_gpu_buffer 
     if(!cap || cap>1048576 || !visible || visible>cap || !has(g,selected,2051*4,true) || !has(g,scores,rows*4,true) || !has(g,pool,rows*256) || !has(g,q,4096*4) || !has(g,weights,32*4))return fail(e,LIE_INVALID,"Invalid GLM index selection frontier");
     const lie_glm53_gpu_buffer *all[]={selected,scores,pool,q,weights};
     for(unsigned i=0;i<2;++i)for(unsigned j=i+1;j<5;++j)if(overlaps(all[i],all[j]))return fail(e,LIE_INVALID,"Aliased GLM index selection buffers");
-    if(visible>2048)hipLaunchKernelGGL(index_scores,dim3(visible/4),dim3(128),0,g->stream,scores->data,reinterpret_cast<const __half *>(pool->data),q->data,weights->data);
-    hipLaunchKernelGGL(index_select,dim3(1),dim3(1),0,g->stream,reinterpret_cast<int32_t *>(selected->data),scores->data,visible);
+    if(visible>2048)hipLaunchKernelGGL(index_scores,dim3(visible/4),dim3(128),0,g->stream,scores->data,reinterpret_cast<const __half *>(pool->data),q->data,weights->data,0,0);
+    hipLaunchKernelGGL(index_select,dim3(1),dim3(1),0,g->stream,reinterpret_cast<int32_t *>(selected->data),scores->data,visible,0);
     return complete(g,e);
 }
-__global__ static void latent_attention(float *out,const float *low,const __half *cache,const int32_t *ids,unsigned visible,unsigned selected_count) {
+__global__ static void latent_attention(float *out,const float *low,const __half *cache,const int32_t *ids,unsigned visible,unsigned selected_count,unsigned batched) {
+    if(batched) {
+        unsigned t=blockIdx.y;visible+=t+1;selected_count=visible<=2048?visible:2051;
+        out+=static_cast<size_t>(t)*64*512;low+=static_cast<size_t>(t)*64*512;
+        ids+=static_cast<size_t>(t)*2051;
+    }
     unsigned h=blockIdx.x,tid=threadIdx.x;__shared__ float reduction[256],scores[2051];float maximum=-INFINITY;
     for(unsigned slot=tid;slot<selected_count;slot+=256) {
         int32_t row=ids[slot];float sum=-INFINITY;
@@ -98,6 +113,6 @@ __global__ static void latent_attention(float *out,const float *low,const __half
 extern "C" lie_status lie_glm53_gpu_latent_attention(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *low,const lie_glm53_gpu_buffer *cache,const lie_glm53_gpu_buffer *selected,uint32_t visible,uint32_t cap,lie_error *e) {
     lie_status s=owned(g,e);if(s!=LIE_OK)return s;
     if(!cap || cap>1048576 || !visible || visible>cap || !has(g,out,64*512*4,true) || !has(g,low,64*512*4) || !has(g,cache,cap*1024ull) || !has(g,selected,2051*4) || overlaps(out,low) || overlaps(out,cache) || overlaps(out,selected))return fail(e,LIE_INVALID,"Invalid GLM latent attention frontier");
-    hipLaunchKernelGGL(latent_attention,dim3(64),dim3(256),0,g->stream,out->data,low->data,reinterpret_cast<const __half *>(cache->data),reinterpret_cast<const int32_t *>(selected->data),visible,visible<=2048?visible:2051);
+    hipLaunchKernelGGL(latent_attention,dim3(64),dim3(256),0,g->stream,out->data,low->data,reinterpret_cast<const __half *>(cache->data),reinterpret_cast<const int32_t *>(selected->data),visible,visible<=2048?visible:2051,0);
     return complete(g,e);
 }

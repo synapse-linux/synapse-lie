@@ -95,7 +95,9 @@ __device__ static float original_value(const unsigned char *row,uint32_t type,ui
 }
 __global__ static void matrix_vector(float *out,const unsigned char *w,const float *x,uint32_t type,uint32_t k,uint32_t m,size_t stride,int round_x) {
     unsigned lane=threadIdx.x&31,warp=threadIdx.x>>5,row=blockIdx.x*8+warp,head=blockIdx.y;
-    out+=static_cast<size_t>(head)*m; x+=static_cast<size_t>(head)*k; w+=static_cast<size_t>(head)*m*stride;
+    out+=(static_cast<size_t>(blockIdx.z)*gridDim.y+head)*m;
+    x+=(static_cast<size_t>(blockIdx.z)*gridDim.y+head)*k;
+    w+=static_cast<size_t>(head)*m*stride;
     float sum=0;
     if (row<m) for (unsigned i=lane;i<k;i+=32) {
         float activation=x[i];
@@ -131,6 +133,7 @@ extern "C" lie_status lie_glm53_gpu_embedding(lie_glm53_gpu *g,lie_glm53_gpu_buf
     return complete(g,e);
 }
 __global__ static void rms_vector(float *out,const float *x,const float *weight,uint32_t n,float epsilon) {
+    out+=static_cast<size_t>(blockIdx.x)*n;x+=static_cast<size_t>(blockIdx.x)*n;
     __shared__ float partial[8];
     unsigned tid=threadIdx.x; float sum=0;
     for (unsigned i=tid;i<n;i+=256) sum=fmaf(x[i],x[i],sum);
@@ -176,6 +179,7 @@ extern "C" lie_status lie_glm53_gpu_add(lie_glm53_gpu *g,lie_glm53_gpu_buffer *o
     return complete(g,e);
 }
 __global__ static void hc_split(float *out,const float *mix,const float *scale,const float *base) {
+    out+=static_cast<size_t>(blockIdx.x)*24;mix+=static_cast<size_t>(blockIdx.x)*24;
     for (unsigned i=0;i<4;++i) { out[i]=1/(1+expf(-(mix[i]*scale[0]+base[i])))+1e-6f; out[4+i]=2/(1+expf(-(mix[4+i]*scale[1]+base[4+i]))); }
     float c[16];
     for (unsigned r=0;r<4;++r) {
@@ -197,6 +201,9 @@ extern "C" lie_status lie_glm53_gpu_hc_split(lie_glm53_gpu *g,lie_glm53_gpu_buff
     return complete(g,e);
 }
 __global__ static void hc_collapse(float *out,const float *residual,const float *split,uint32_t n,int mean) {
+    out+=static_cast<size_t>(blockIdx.y)*n;
+    residual+=static_cast<size_t>(blockIdx.y)*4*n;
+    if(split)split+=static_cast<size_t>(blockIdx.y)*24;
     unsigned i=blockIdx.x*blockDim.x+threadIdx.x;
     if (i<n) { float sum=0; for (unsigned h=0;h<4;++h) sum+=residual[static_cast<size_t>(h)*n+i]*(mean?0.25f:split[h]); out[i]=sum; }
 }
@@ -207,6 +214,8 @@ extern "C" lie_status lie_glm53_gpu_hc_collapse(lie_glm53_gpu *g,lie_glm53_gpu_b
     return complete(g,e);
 }
 __global__ static void hc_expand(float *out,const float *block,const float *residual,const float *split,uint32_t n) {
+    out+=static_cast<size_t>(blockIdx.y)*4*n;block+=static_cast<size_t>(blockIdx.y)*n;
+    residual+=static_cast<size_t>(blockIdx.y)*4*n;split+=static_cast<size_t>(blockIdx.y)*24;
     unsigned i=blockIdx.x*blockDim.x+threadIdx.x;
     if (i<4*n) { unsigned h=i/n,d=i%n; float sum=block[d]*split[4+h]; for (unsigned src=0;src<4;++src) sum+=split[8+src*4+h]*residual[static_cast<size_t>(src)*n+d]; out[i]=sum; }
 }
@@ -217,6 +226,8 @@ extern "C" lie_status lie_glm53_gpu_hc_expand(lie_glm53_gpu *g,lie_glm53_gpu_buf
     return complete(g,e);
 }
 __global__ static void route_top8(int32_t *ids,float *weight,const float *logits,const float *bias) {
+    ids+=static_cast<size_t>(blockIdx.x)*8;weight+=static_cast<size_t>(blockIdx.x)*8;
+    logits+=static_cast<size_t>(blockIdx.x)*288;
     float probability[288],score[288];
     for (unsigned i=0;i<288;++i) { float v=logits[i],ex=expf(v>=0?-v:v); probability[i]=v>=0?1/(1+ex):ex/(1+ex); score[i]=probability[i]+bias[i]; }
     float total=0;
@@ -242,6 +253,7 @@ extern "C" lie_status lie_glm53_gpu_project_heads(lie_glm53_gpu *g,lie_glm53_gpu
     return complete(g,e);
 }
 __global__ static void hc_repeat(float *out,const float *x,uint32_t n) {
+    out+=static_cast<size_t>(blockIdx.y)*4*n;x+=static_cast<size_t>(blockIdx.y)*n;
     unsigned i=blockIdx.x*blockDim.x+threadIdx.x;
     if(i<4*n)out[i]=x[i%n];
 }

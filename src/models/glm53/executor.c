@@ -5,6 +5,7 @@
 #include "lie/glm53_session.h"
 #include "lie/glm53_tokenizer.h"
 #include "thread_stack.h"
+#include "batch_internal.h"
 #include <math.h>
 #include <pthread.h>
 #include <stdatomic.h>
@@ -54,7 +55,9 @@ static lie_status active(lie_sequence *s, lie_error *e) {
     return status;
 }
 const char *lie_backend_name(void) {
-#if LIE_GLM53_QWEN_PROJECTIONS
+#if LIE_GLM53_BATCH_PREFILL
+    return "LIE-owned-GLM53-HIP-QwenMMQ-prefill-candidate";
+#elif LIE_GLM53_QWEN_PROJECTIONS
     return "LIE-owned-GLM53-HIP-QwenQ8_1-candidate";
 #else
     return "LIE-owned-GLM53-HIP";
@@ -63,7 +66,9 @@ const char *lie_backend_name(void) {
 const char *lie_backend_ownership(void) { return "C17 GLM graph/state/contracts; selected HIP operators"; }
 const char *lie_backend_dense_sampling(void) { return "owned-C17-greedy; GLM-template-Low"; }
 const char *lie_backend_source_pin(void) {
-#if LIE_GLM53_QWEN_PROJECTIONS
+#if LIE_GLM53_BATCH_PREFILL
+    return "Qwen MMQ: Gufo f783fedb9bea2ec7de941f6da4e02f4a4596b29e + retained LIE; Flash KDA prefill: kyuz0 4738e702dbb1eeba2a3296b9bbd153e586a76f70";
+#elif LIE_GLM53_QWEN_PROJECTIONS
     return "Qwen projections: Gufo f783fedb9bea2ec7de941f6da4e02f4a4596b29e + retained LIE; other GLM ports: antirez b1b4ea03645434423e5cb4f39818fdc075e49825";
 #else
     return "GLM numerical provenance: antirez b1b4ea03645434423e5cb4f39818fdc075e49825";
@@ -88,6 +93,11 @@ lie_status lie_backend_open(const char *path, const lie_model_options *o,
     if (status == LIE_OK) status = lie_glm53_model_admit(&catalog, &m->weights, e);
     lie_glm53_state_capacity plan;
     if (status == LIE_OK) status = lie_glm53_state_plan(m->weights, o->context_tokens, &plan, e);
+#if LIE_GLM53_BATCH_PREFILL
+    lie_glm53_batch_plan workspace;
+    if(status==LIE_OK)status=lie_glm53_batch_plan_make(o->context_tokens,
+        o->context_tokens<2048?o->context_tokens:2048,&workspace,e);
+#endif
     lie_gguf_catalog_close(&catalog);
     if (status != LIE_OK) {
         lie_glm53_tokenizer_close(&m->tokenizer);
@@ -118,8 +128,16 @@ lie_status lie_model_get_info(lie_model *m, lie_model_info *out, lie_error *e) {
         .context_tokens=m->options.context_tokens, .vocab_tokens=info->vocab,
         .prefill_capacity=m->options.prefill_chunk_tokens, .native_batch_capacity=1,
         .weights_bytes=info->all_weights_bytes, .session_bytes=plan.total_bytes};
-    /* Persistent-state estimate only. Registration and HIP/allocator scratch
-     * are charged at sequence creation, not measured by this estimate. */
+#if LIE_GLM53_BATCH_PREFILL
+    lie_glm53_batch_plan workspace;
+    status=lie_glm53_batch_plan_make(m->options.context_tokens,
+        m->options.context_tokens<2048?m->options.context_tokens:2048,&workspace,e);
+    if(status!=LIE_OK)return status;
+    out->deferred_workspace_bytes=workspace.total_bytes;
+#endif
+    /* session_bytes is the persistent-state estimate. The explicit batched
+     * composition also reports its exact owned device workspace reserved at
+     * sequence creation; registration/HIP overhead and host staging are separate. */
     return LIE_OK;
 }
 lie_status lie_model_close(lie_model **out, lie_error *e) {

@@ -1,0 +1,41 @@
+/* SPDX-License-Identifier: MIT */
+/* C17 resource geometry only; no original weights or numerical model forward. */
+#include "../src/models/glm53/batch_internal.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static unsigned checks;
+#define CHECK(x) do{++checks;if(!(x)){fprintf(stderr,"Batch plan check failed at %d\n",__LINE__);exit(1);}}while(0)
+int main(void) {
+    lie_error e={{0}};lie_glm53_batch_plan p,prior;
+    const uint32_t contexts[]={1,3,4,7,2048,4096,131072,1048576};
+    const uint32_t tokens[]={1,3,4,7,16,33,2048};
+    for(unsigned c=0;c<8;++c)for(unsigned t=0;t<7;++t)if(tokens[t]<=contexts[c]) {
+        CHECK(lie_glm53_batch_plan_make(contexts[c],tokens[t],&p,&e)==LIE_OK);
+        CHECK(p.tokens==tokens[t] && p.context==contexts[c]);
+        CHECK(p.bytes[GB_FF_GATE]==(size_t)tokens[t]*8*2048*4);
+        CHECK(p.bytes[GB_EXPERT]==(size_t)tokens[t]*8*4096*4);
+        CHECK(p.bytes[GB_SCORES]==(size_t)tokens[t]*(contexts[c]/4?contexts[c]/4:1)*4);
+        size_t total=0;for(unsigned i=0;i<GB_BUFFERS;++i) {
+            CHECK(p.bytes[i]>0 && p.bytes[i]<=2147483648u);total+=p.bytes[i];
+        }
+        CHECK(total==p.total_bytes);
+        lie_glm53_mmq_plan m;
+        CHECK(lie_glm53_mmq_plan_make(16,4096,2048,tokens[t],288,8,0,0,&m,&e)==LIE_OK);
+        CHECK(m.scratch_bytes<=p.bytes[GB_SCRATCH]);
+        CHECK(lie_glm53_mmq_plan_make(10,2048,4096,tokens[t],288,8,1,0,&m,&e)==LIE_OK);
+        CHECK(m.scratch_bytes<=p.bytes[GB_SCRATCH]);
+    }
+    memset(&p,0x5a,sizeof(p));prior=p;
+    CHECK(lie_glm53_batch_plan_make(0,1,&p,&e)==LIE_INVALID);
+    CHECK(lie_glm53_batch_plan_make(1048577,1,&p,&e)==LIE_INVALID);
+    CHECK(lie_glm53_batch_plan_make(2048,0,&p,&e)==LIE_INVALID);
+    CHECK(lie_glm53_batch_plan_make(4096,2049,&p,&e)==LIE_INVALID);
+    CHECK(lie_glm53_batch_plan_make(3,4,&p,&e)==LIE_INVALID);
+    CHECK(!memcmp(&p,&prior,sizeof(p)));
+    CHECK(lie_glm53_batch_plan_make(2048,2048,NULL,&e)==LIE_INVALID);
+    CHECK(lie_glm53_batch_plan_make(131072,2048,&p,&e)==LIE_OK);
+    printf("CPU Flash batch resource fixture: %u checks pass; no GPU or numerical forward; "
+        "planned workspace2048/131072=%zu bytes\n",checks,p.total_bytes);
+    return 0;
+}

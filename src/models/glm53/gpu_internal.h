@@ -3,6 +3,7 @@
 #define LIE_GLM53_GPU_INTERNAL_H
 #include "lie/executor.h"
 #include "qwen_mmq_internal.h"
+#include "batch_internal.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -142,6 +143,39 @@ lie_status lie_glm53_gpu_kda(lie_glm53_gpu *, lie_glm53_gpu_buffer *const *, uin
  * Numerical, whole-model and performance acceptance remain unqualified. */
 lie_status lie_glm53_gpu_kda_prefill(lie_glm53_gpu *,
     lie_glm53_gpu_buffer *const *,uint32_t heads,uint32_t tokens,lie_error *);
+/* Private multi-token primitives. Inputs/outputs are token-major F32; original
+ * weight types and existing reduction bodies remain unchanged. T=1..2048.
+ * A whole causal suffix is admitted before state mutation. No host expert
+ * selection transfers, descriptor growth or allocation in the layer graph. */
+lie_status lie_glm53_gpu_matrix_batch(lie_glm53_gpu *,lie_glm53_gpu_buffer *,
+    const lie_glm53_gpu_buffer *,uint32_t type,uint32_t k,uint32_t m,
+    uint32_t heads,const lie_glm53_gpu_buffer *,uint32_t tokens,lie_error *);
+lie_status lie_glm53_gpu_embedding_batch(lie_glm53_gpu *,lie_glm53_gpu_buffer *,
+    const lie_glm53_gpu_buffer *,const lie_glm53_gpu_buffer *,uint32_t tokens,lie_error *);
+lie_status lie_glm53_gpu_rms_batch(lie_glm53_gpu *,lie_glm53_gpu_buffer *,
+    const lie_glm53_gpu_buffer *,const lie_glm53_gpu_buffer *,uint32_t width,
+    uint32_t tokens,lie_error *);
+lie_status lie_glm53_gpu_swiglu_batch(lie_glm53_gpu *,lie_glm53_gpu_buffer *,
+    const lie_glm53_gpu_buffer *,const lie_glm53_gpu_buffer *,uint32_t elements,lie_error *);
+enum {GLM_HC_SPLIT_BATCH,GLM_HC_COLLAPSE_BATCH,GLM_HC_EXPAND_BATCH,GLM_HC_REPEAT_BATCH,
+      GLM_HC_LAST_MEAN};
+lie_status lie_glm53_gpu_hc_batch(lie_glm53_gpu *,uint32_t operation,
+    lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *a,
+    const lie_glm53_gpu_buffer *b,const lie_glm53_gpu_buffer *c,
+    uint32_t tokens,lie_error *);
+lie_status lie_glm53_gpu_route_batch(lie_glm53_gpu *,lie_glm53_gpu_buffer *ids,
+    lie_glm53_gpu_buffer *weights,lie_glm53_gpu_buffer *fault,
+    const lie_glm53_gpu_buffer *logits,const lie_glm53_gpu_buffer *bias,
+    uint32_t tokens,lie_error *);
+lie_status lie_glm53_gpu_combine_batch(lie_glm53_gpu *,lie_glm53_gpu_buffer *,
+    const lie_glm53_gpu_buffer *experts,const lie_glm53_gpu_buffer *weights,
+    const lie_glm53_gpu_buffer *shared,uint32_t tokens,lie_error *);
+lie_status lie_glm53_gpu_dsa_batch(lie_glm53_gpu *,
+    lie_glm53_gpu_buffer *const batch[GB_BUFFERS],
+    lie_glm53_gpu_buffer *latent,lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,
+    const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,
+    const lie_glm53_gpu_buffer *ape,uint32_t position,uint32_t tokens,
+    uint32_t capacity,lie_error *);
 #ifdef __cplusplus
 }
 #endif
