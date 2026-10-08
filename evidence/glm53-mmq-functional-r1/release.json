@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-mmq-functional-r1",
+  "at": "2026-10-08T11:12:11.981384+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "5bcaa1b8e7657b13e5e3d714ae45747fc52c04759b8aa79760b0fca232f29a3e"
+}

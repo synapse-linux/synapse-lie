@@ -133,13 +133,18 @@ are unchanged; these binding checks establish no new GPU quality or rate.
 The private vector wrapper now also protects live expert maps from overlapping
 input/scratch/output/weight views before packing. An exact-wrapper host regression
 fails on the old code and passes320 checks with native sanitizers after correction.
-Numerical bodies and phase/resource contracts remain unchanged; GPU tests stay held.
+Numerical bodies and phase/resource contracts remain unchanged.
 [Map lifetime correction and limits](docs/GLM53-VECTOR-MAP-LIFETIME.md).
 The existing KDA fixture is now rebuilt and linked to the current candidate
 archives; all other prepared binaries remain exact. Nine existing comparison
 modes are hash-bound in an unadmitted inventory, with explicit component/model/
 performance gates. No GPU test or new benchmark is introduced.
 [Candidate validation preparation](docs/GLM53-OPTIMIZED-VALIDATION.md).
+The first actual .155 MMQ comparison now passes all31 prepared cases, including
+full original-GPU output bytes, actual head strides and live-map guards.
+Source and benchmark remain unchanged; complete-model state/quality/fit/rates
+remain unqualified. The bounded functional window is independently closed.
+[Actual GPU scope and limits](docs/GLM53-MMQ-GPU-QUALIFICATION.md).
 See the [graph integration](docs/GLM53-QWEN-PROJECTIONS.md), [reuse map and specific
 GLM operators](docs/GLM53-Q2-REUSE.md) and [source receipt](config/glm53-qwen-quant-port.json).
 

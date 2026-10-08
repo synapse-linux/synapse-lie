@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM .155 MMQ r1 released —2026-10-08 UTC. Source-aligned candidate2c173cd0,
+planeb76f7bb, existing --mmq-only binary46080788; all four peers declare exact
+NON-USE through collection/hash/independent closure/original release/notifications.
+Fresh local IP/boot/FS/global/source checks and original lease52/110474256 EX|NB
+precede admission11:12:05.499939. Child0 passes31 synthetic cases, CPU peak64.25°C,
+no original model/benchmark/profile/service/build/dependency changes. Release
+11:12:11.981384 SHA383919dc and independent closure11:15:18.158400 verify owner/
+group retired, global KFDempty, artifact hashes and original lease free.
+All four exact notifications are sent. GLM OWN ALL hosts NONE; no handles,
+leases, waiters, reservations, intents or future grant. The existing .155
+functional authorization applies after source alignment; the earlier agent
+blanket hold was broader than the owner's conditional instruction against
+partial-reuse trials. .157/.161/.158/TB access is not implied.
+[Executed plan](../config/glm53-mmq-functional-155-r1-plan.json),
+[actual component-only qualification](../config/glm53-mmq-functional-qualification.json).
+
 GLM .157 existing-benchmark r3 is released — 2026-10-07 UTC. Fresh Core/Q2
 non-use follows exact plan257ae875/sourcearchivea27de9ef; admission21:59:01.588626
 holds the five original leases in established order. Native Release build,

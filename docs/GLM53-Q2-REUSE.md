@@ -9,15 +9,19 @@ Qwen results are not GLM results. No GPU reservation follows from this review.
 
 ## Owner correction: partial reuse must not occupy the performance host
 
-The owner now requires implementation alignment before further GLM GPU trials.
-The last .157 head-only diagnostic is closed and collected; no GLM lease, GPU
-job or reservation remains. No additional GPU window is requested during the
-host audit and correction. Saved measurements stay valid for their exact partial
-implementation; they do not satisfy the requested optimized integration.
+The owner requires implementation alignment before further GLM GPU trials.
+The last .157 head-only diagnostic remains closed. After source alignment, the
+owner's existing .155 functional authorization supports a bounded component
+comparison:31 MMQ cases now pass and its window is independently closed.
+The agent's prior ALL-host hold exceeded the conditional owner instruction;
+it does not add a new approval requirement. No GLM lease, job, reservation or
+future grant remains. Saved rates still describe their exact partial graph,
+not the newly connected optimized integration.
+[Actual component evidence and precise limits](GLM53-MMQ-GPU-QUALIFICATION.md).
 
 | Required coverage | Current implementation | Work before another performance trial |
 |---|---|---|
-| Reuse LIE/Qwen's matching quantized numerical paths | BATCH_PREFILL schedules dense/routed and Q8 per-head MMQ; matching gate/up and Q/K share packed input | Qualify actual grouped/ragged and head-strided matrix arithmetic |
+| Reuse LIE/Qwen's matching quantized numerical paths | BATCH_PREFILL schedules dense/routed and Q8 per-head MMQ; matching gate/up and Q/K share packed input;31 actual GPU comparisons pass | Qualify remaining geometries/paths and complete-model activation/state/quality impact |
 | Efficient prefill | Candidate evaluates blocks up to2048 tokens layer-wise; BF16 mHC/indexer reuse grouped weights, mHC fusion/vector reuse and Gufo partial top512 selection are wired | Qualify actual arithmetic, causal selection and persistent state |
 | Routed expert execution | Prefill prepares device maps once per MoE layer; decode reuses original vectors over device IDs with shared gate/up preparation, distinct down rows and ordered sums | Qualify prefill maps and coupled decode grids/outputs/faults; unchanged scalar control remains separate |
 | Inference scheduling | Default path completes each wrapper; optional token and whole-block scopes queue the actual C17 adapted graph in FIFO dependency order | Qualify actual GPU dependencies/retirement; preserve completed public results and cancellation/error draining |

@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash MMQ actually passes on .155 —2026-10-08.
+Existing --mmq-only completes31 matrix/group/head/live-map cases with all tested
+original-GPU output bytes matching. Sampled conditional FP64 maximum error
+1.0281764843966812e-6 is not activation-quantizer or model-quality acceptance.
+Source/numerical bodies/benchmark remain unchanged; other modes and complete
+model state/quality/fit/performance are still open. The prior agent blanket hold
+exceeded the conditional owner instruction; existing functional .155 approval
+applies after source alignment, without accessing .157. Four specific NON-USE
+declarations and fresh original-lease admission precede the120s-bounded command.
+GPU child/runner/independent closure all0; CPU peaks64.25°C. Release11:12:11.981384
+UTC and strong closure11:15:18.158400 verify retired owner/group, empty global KFD,
+collected hashes and original lease free; all four peers notified. OWN ALL hosts
+NONE, no handles/leases/waiters/reservations/intents or future grant. Preparation
+diagnostics are retained separately; actual evidence is about23KiB.
+[Actual coverage and remaining acceptance](GLM53-MMQ-GPU-QUALIFICATION.md).
+
 Flash current candidate artifacts and comparison modes bound —2026-10-08.
 The KDA fixture predates the GPU archive and is absent from the latest artifact
 receipt. One offline explicit-gfx1151 build compiles its C17 fixture object and

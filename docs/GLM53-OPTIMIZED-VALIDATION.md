@@ -4,8 +4,14 @@
 The [preparation manifest](../config/glm53-optimized-candidate-validation.json)
 binds the current candidate binaries to existing comparison modes. Its status
 is LOCAL_PREPARED_UNADMITTED. It is an inventory, not an executable admission
-plan or permission to use a GPU. The owner hold remains active on every host.
-No host, lease, waiter, run window or future reservation is requested.
+plan or permission to use a GPU. At preparation the agent imposed an ALL-host
+hold; the later qualification resolves that overly broad interpretation against
+the owner's existing .155 authorization and source-alignment condition.
+This historical preparation requests no host, lease, waiter, run window or
+future reservation. Subsequent source-aligned .155 MMQ qualification follows
+the existing functional authorization and fresh specific admission, and is now
+independently closed.
+[Actual31-case result](GLM53-MMQ-GPU-QUALIFICATION.md).
 
 This corrects a concrete artifact gap: test_glm53_kda_gpu predated the current
 GPU archive and was absent from the latest artifact receipt. One local offline
@@ -21,9 +27,10 @@ exits1 after the successful build0. Its correction verifies the single C17 test
 object and unchanged archives; the build is not repeated. A source-discovery
 error exits2 and is retained separately. Neither is a numerical rejection.
 
-## Existing comparisons, compiled and unrun
+## Existing comparisons and current execution status
 
 All options below belong to existing fixtures in .deps/glm53-mmq-candidate.
+The first --mmq-only execution now passes; the other eight remain unrun.
 The manifest includes their exact argv, executable hashes and source inventory.
 Case counts describe different units; they are not a combined quality score
 or observed passing checks.
@@ -46,9 +53,10 @@ retained and are not scheduled again. Some fixtures open a HIP context after
 argument parsing: invoking them, including an unsupported --help, is not a
 safe substitute for source inspection while the hold is active.
 
-## Required order after the hold is lifted
+## Admission of future scopes
 
-Component correctness belongs on .155, with fresh peer coordination and actual
+Source-aligned component correctness belongs on the already authorized .155,
+with fresh peer coordination and actual
 boot/filesystem/original-lease identities. The old .155 plans are historical
 evidence, not current admission metadata. Exact sources/binaries/dependencies,
 global device ownership and the required resource checks precede each admitted
