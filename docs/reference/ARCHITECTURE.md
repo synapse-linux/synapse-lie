@@ -94,6 +94,9 @@ are explicit instance settings. Measured step-time targets are not instantaneous
 kernel preemption. Native AR throughput is measured in
 [REACTIVE-INFERENCE-RESULT.md](../archive/REACTIVE-INFERENCE-RESULT.md); advanced fairness,
 mixed-arrival latency and internal asynchronous forward remain unqualified.
+The [reactive completion plan](../INFERENCE-REACTIVE.md#completion-plan--source-audit-of-develop-october-9-2026)
+specifies the ordered scheduler, completion-ticket and resource-lifetime work;
+it is planned capability, not a change to the completed-return executor ABI.
 
 ## Backend inspection
 

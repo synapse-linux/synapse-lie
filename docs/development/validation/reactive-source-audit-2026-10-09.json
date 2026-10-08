@@ -1,0 +1,232 @@
+{
+  "schema": "synapse-lie.reactive-source-audit.v1",
+  "license": "MIT",
+  "observed_at_utc": "2026-10-08T22:41:06.422831+00:00",
+  "scope": "DOCUMENTATION_AND_SOURCE_INSPECTION_ONLY_NOT_INFERENCE",
+  "branch": "feature/reactive-completion-plan",
+  "audited_develop_commit": "9e793a64d725394ee5763b03dd1f143a4a2d8a6c",
+  "product_sources_unchanged": true,
+  "gpu_run": false,
+  "remote_build": false,
+  "model_payload_read": false,
+  "runtime_source_files_sha256": {
+    "src/server.c": "7ab75f08afab7f6d4e4f90a70da095105b84c1458bc32bcc1e3b94ac6b15e792",
+    "src/flow.c": "c4259ee0444aa796aa4894c49ab290903f772a9177ce4265a049a6af18331a76",
+    "src/worker.c": "e6a584f4b1c1c64418611e3681680497ec1bc1ef2fd469cdb2752c90939be11a",
+    "src/inference.c": "b7ca89f39e5e2f489cdf6bef9c139bc0f902d4fc6d41e7519ee7041e4537175a",
+    "src/core_events.c": "eace5d6ff162c5029b4f505e4394192c2b887930704be8dc8948c2ffaa68c42c",
+    "src/core_input.c": "d25d56525b11ee3b9dd822b0c01a2afb7603623b8ddee050c89c5e8e3e4a0f61",
+    "src/prefix_cache.c": "1235393923a2ef47be879988a12ea87a865f8ce65481b4467c4d2ba61a257f9f",
+    "src/store.c": "898b7a67ff6312978a911586bc4af19e6f1aa6ee5744ef47f0116e569a67f278",
+    "src/state.c": "e6e2029dc8ca0041af22786a7a9151b4e20f2c8f8c95837758043f7e42719d10",
+    "src/state_compression.c": "c34f76d7dc635df75c8223c001205f124f91f25994f87f0fba565551c0845ac6",
+    "include/lie/core.h": "aafaaf1343d46494b5220451175f1cc4a6996fc52fd4152913b412244a467df0",
+    "include/lie/executor.h": "4f23a8d82dd7e5f5225359b99f464aa73842fe6513c00132c976dc94cd087245",
+    "include/lie/flow.h": "1cd547bf3d553d2b4ecf4edb428728fc0f68661506a8609253ae0154ece4afc5",
+    "include/lie/events.h": "dff13acbe7a67bfa5836c780b2846fe18eab2405c9b6d8680a72c3fd25ead2c0",
+    "include/lie/prefill.h": "926ad3334ef151ae97be015ebe6646a647c25d3959589c0cc3c8a9f6b4e9e6fc",
+    "include/lie/mtp.h": "fd8076e1df0aba28827a4f1e3b55e9f76c31797f1bdbd35b1715d4b29b3bd372",
+    "include/lie/vision.h": "948425d2bbd22b40d0290323fdc33347b9f611f9d0257e1b6d3344f7f348f09e",
+    "include/lie/state.h": "2b1e1733ec114b69ac84bdbf25a0dc2d4b51812a30b299c3d671e9c56259a815",
+    "include/lie/store.h": "98e4192fe821a31774b675b8252238b620c3bb651daaa72f60ff97b8bae2ce53",
+    "adapters/gufo.cpp": "88bfd319e9592efaec7d6b591e0931b48635138560917f6e5fb9d6620394f042",
+    "adapters/gufo_device.cpp": "f1c4a1e4709a9f93e8289d1440e9eeb13e87bd4e886911963e7e0dfaf6c632eb",
+    "cmake/provider/Source.cmake": "e811e9570fd884e86bad37d89dabce8ba5f8f752a6edd2cf979b359dd33f1f4e",
+    "CMakeLists.txt": "b73cadd442c63032986009e22341f8e1510131bca13195bf192d571c34a80bb6",
+    "third_party/gufo-source.json": "8891dc1d32fdebbeba4a0fe13e3a13c5a9d7cdb95483c6b0edec7897a074db51"
+  },
+  "upstream_source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "upstream_consulted_files": {
+    "src/models/qwen38_flash_next/engine.cpp": {
+      "sha256": "c621dce3a6e2468f9668407035c94c6fc68979c724ca3dde7d29893b87fa55dd",
+      "matches_pinned_inventory": true
+    },
+    "src/models/qwen38_flash_next/kernels/rocm/executor.cpp": {
+      "sha256": "b186b9c41f7c8c05d309b7bdde3b3e06afa09fd86b6c452fa9ad40c97b9a47d4",
+      "matches_pinned_inventory": true
+    },
+    "src/models/qwen38_flash_next/kernels/rocm/executor.hpp": {
+      "sha256": "035dd25594b03f477753d509568daa745624ca0ca04d6c16f60c5e29c57d33be",
+      "matches_pinned_inventory": true
+    },
+    "src/models/qwen38_flash_next/kernels/rocm/batch.cpp": {
+      "sha256": "316589346461f5a117ed5f7800799cc4df35c8ba499c365eda0713d8d36c388a",
+      "matches_pinned_inventory": true
+    },
+    "src/core/hip/detail/hip_graph_decode_executor.hpp": {
+      "sha256": "cd952ae331d923af8a3721a8e2b5c6bfb23d60272c11581f4a02042dfa471193",
+      "matches_pinned_inventory": true
+    }
+  },
+  "findings": {
+    "prefill_sweep_precedes_decode": {
+      "file": "src/worker.c",
+      "locations": [
+        {
+          "pattern": "progress=step\\(w,i\\)",
+          "lines": [
+            1422
+          ]
+        },
+        {
+          "pattern": "progress=decode_ready\\(w\\)",
+          "lines": [
+            1424
+          ]
+        }
+      ]
+    },
+    "completed_blocking_owner_abi": {
+      "file": "include/lie/executor.h",
+      "locations": [
+        {
+          "pattern": "Experimental blocking ABI",
+          "lines": [
+            138
+          ]
+        },
+        {
+          "pattern": "Success means completion, not enqueue",
+          "lines": [
+            141
+          ]
+        }
+      ]
+    },
+    "gpu_batch_dispatch": {
+      "file": "adapters/gufo.cpp",
+      "locations": [
+        {
+          "pattern": "qfn::Session::DecodeBatch",
+          "lines": [
+            858,
+            908
+          ]
+        }
+      ]
+    },
+    "bounded_existing_ssd_worker": {
+      "file": "src/store.c",
+      "locations": [
+        {
+          "pattern": "static void *io_worker",
+          "lines": [
+            285
+          ]
+        },
+        {
+          "pattern": "pthread_create",
+          "lines": [
+            328
+          ]
+        }
+      ]
+    },
+    "credit_release_at_write_callback": {
+      "file": "src/server.c",
+      "locations": [
+        {
+          "pattern": "static void wrote",
+          "lines": [
+            181
+          ]
+        },
+        {
+          "pattern": "release_loan(c)",
+          "lines": [
+            185,
+            203,
+            216,
+            831,
+            841,
+            850,
+            854,
+            859,
+            878,
+            1160,
+            1174,
+            1183,
+            1187,
+            1197,
+            1213,
+            1298,
+            2261
+          ]
+        }
+      ]
+    },
+    "owner_capture_compression": {
+      "file": "src/prefix_cache.c",
+      "locations": [
+        {
+          "pattern": "lie_state_capture",
+          "lines": [
+            198
+          ]
+        },
+        {
+          "pattern": "lie_state_compress",
+          "lines": [
+            9,
+            207
+          ]
+        }
+      ]
+    }
+  },
+  "owner_requirements": {
+    "one_owned_c17_engine_for_both_model_origins": true,
+    "gufo_whole_engine_dependency_removed_from_final_product": true,
+    "reactive_inside_owned_inference": true,
+    "preserve_performance_for_each_model_platform": true,
+    "no_offset_of_one_model_regression_by_another_gain": true,
+    "performance_gain_requires_measurement": true
+  },
+  "implementation_slices": [
+    {
+      "id": "R0",
+      "scope": "completion observability"
+    },
+    {
+      "id": "R1",
+      "scope": "prefill/decode fairness"
+    },
+    {
+      "id": "R2",
+      "scope": "owned C17 model/session executor"
+    },
+    {
+      "id": "R3",
+      "scope": "real async submission/completion in owned runner"
+    },
+    {
+      "id": "R4",
+      "scope": "CPU preparation and state-cache pipeline"
+    },
+    {
+      "id": "R5",
+      "scope": "model-neutral region readiness and extended features"
+    },
+    {
+      "id": "R6",
+      "scope": "per-model qualification and retirement of Gufo engine dependency"
+    }
+  ],
+  "implementation_performed": false,
+  "gpu_performance_claim": null,
+  "model_correctness_claim": null,
+  "references": [
+    {
+      "url": "https://rocm.docs.amd.com/projects/HIP/en/latest/reference/hip_runtime_api/modules/event_management.html",
+      "role": "event API design reference, target availability not qualified"
+    },
+    {
+      "url": "https://rocm.docs.amd.com/projects/HIP/en/latest/reference/hip_runtime_api/modules/stream_management.html",
+      "role": "stream dependency/callback design reference, target performance not qualified"
+    },
+    {
+      "url": "https://docs.libuv.org/en/v1.x/async.html",
+      "role": "notification coalescing reference"
+    }
+  ]
+}

@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Reactive completion source audit — October 9, 2026
+
+The separate `feature/reactive-completion-plan` branch audits the integrated
+`9e793a64` sources and five verified pristine Gufo files. The
+[completion plan](INFERENCE-REACTIVE.md#completion-plan--source-audit-of-develop-october-9-2026)
+records the implemented credit/loan and native ready-batch path, the fixed
+prefill-before-decode sweep, blocking executor ABI, shared numerical scratch
+and already asynchronous SSD file worker. It proposes ordered changes and
+correctness/latency/resource gates, starting with observability and scheduler
+fairness, then owned C17 model control before complete async execution. The
+owner's clarified destination is one LIE executor for both model origins;
+removing the whole Gufo engine from the product path is a completion gate.
+Each model's matched performance must be preserved independently. Gains are
+measured outcomes, not inferred from the move to C17.
+No product source, ABI, kernel, model or active runtime changes.
+
+This is documentation/source analysis while the separately frozen `.157`
+Core-19 campaign runs; it launches no additional GPU or remote build. The
+historical statements below retain their original windows and qualification
+scope. A planning receipt does not qualify future asynchronous execution.
+
 The current r70 `.161` recall ladder passes both cold turns through near-1M
 physical inputs with YaRN4 and seed 77. Original 100-pair FFN learning also
 passes complete capture, independent bank reconstruction and strong closure.
