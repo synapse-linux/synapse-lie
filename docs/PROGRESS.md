@@ -1,5 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Q8 Flash head projections reuse Qwen MMQ without GPU use —2026-10-08.
+The default-OFF layer-wise candidate binds original Q8_0 K_B/V_B weights
+in all11 DSA layers and uses the selected Qwen dense matrix kernels with
+head-channel strides. [token,64,K/M] input/output stays in place; no transpose,
+fake top64 routing or per-head host dispatch is added. C17 plans K256 padding
+to the original quantizer's512-value channel grid, unit-specific strides,
+byte/index guards and the bounded final guard. Checked submission rejects
+owners/extents/alignments/aliases before launches.
+The existing44-buffer workspace still totals3018642180 bytes at2048/131072,
+covering the75508992-byte packed head extent. Decode is unchanged.
+Offline existing benchmark/CLI and default linkage pass; focused host7/7
+and native ASan/UBSan/LSan7/7 pass with leak detection/no suppressions.
+Head layout174739, resource2364 and graph39325 checks are address/control/
+lifetime mocks only, not quantization, numerical model or GPU evidence.
+Both head-projection failure paths drain and poison without publishing
+partial logits/frontier. Selected numerical subsets verify unchanged.
+No GPU job, lease, window, waiter, reservation or remote build is created.
+Actual matrix outputs, complete state/model quality and performance remain
+unqualified; direct BF16 mHC and long-context selector work remain.
+[Host qualification](../config/glm53-heads-mmq-qualification.json),
+[implementation](GLM53-BATCH-PREFILL.md).
+
 Prepared Flash matrix input/maps reused without GPU use —2026-10-08.
 Matching Q/K and dense/shared/routed gate/up now share the original tiled
 activation preparation. C17 groups at most16 independent projections by their

@@ -17,8 +17,8 @@ implementation; they do not satisfy the requested optimized integration.
 
 | Required coverage | Current implementation | Work before another performance trial |
 |---|---|---|
-| Reuse LIE/Qwen's matching quantized numerical paths | BATCH_PREFILL schedules dense/routed MMQ; matching gate/up and Q/K share packed input | Qualify actual grouped/ragged matrix arithmetic and further matching Q8 head reuse |
-| Efficient prefill | Candidate evaluates blocks up to2048 tokens layer-wise with reusable buffers and causal KDA/DSA state | Review head projections/mHC/selector and qualify persistent state |
+| Reuse LIE/Qwen's matching quantized numerical paths | BATCH_PREFILL schedules dense/routed and Q8 per-head MMQ; matching gate/up and Q/K share packed input | Qualify actual grouped/ragged and head-strided matrix arithmetic |
+| Efficient prefill | Candidate evaluates blocks up to2048 tokens layer-wise with reusable buffers and causal KDA/DSA state | Review direct BF16 mHC/selector and qualify persistent state |
 | Routed expert execution | Candidate prepares device maps once per MoE layer for gate/up/down, with scoped epochs and ordered eight-slot sums | Review conservative routed grid and qualify prepared maps; vector decode still transfers host selection |
 | Inference scheduling | Default path completes each wrapper; optional token submission scopes have host checks only | Apply dependencies to the actual adapted graph; preserve completed public results and cancellation/error retirement |
 | Flash-specific gaps, ordered references | KDA is not Qwen GDN; direct mHC differs from Qwen low-rank mHC | Inspect Gufo DeepSeek for mHC/MoE/latent attention first; use kyuz0 Flash only for recorded uncovered operations |
@@ -26,6 +26,17 @@ implementation; they do not satisfy the requested optimized integration.
 
 [Layer-wise candidate and host evidence](GLM53-BATCH-PREFILL.md).
 No GPU/model/rate acceptance follows from this source integration.
+
+The Q8_0 K_B/V_B projections in all11 DSA layers now reuse the same selected
+Qwen dense matrix arithmetic with head-channel strides. Actual weights remain
+[64,M,K], inputs [token,64,K] and outputs [token,64,M]; no transpose, fake
+top64 routing, per-head host loop or additional workspace is introduced.
+The original quantizer uses a512-value grid stride per channel, so K256 is
+explicitly padded to512 and zero-written by that same kernel. One bounded
+final guard follows upstream. This replaces22 scalar projection dispatches
+per block at source level; it does not establish a measured gain.
+Host/native sanitizer7/7 pass; GPU numerical, state and quality acceptance
+remain open. [Exact host-only receipt](../config/glm53-heads-mmq-qualification.json).
 
 These are source observations, not a GPU bottleneck profile or predicted token
 rate. Qwen's optimized dimensions/epilogues cannot simply replace Flash values:

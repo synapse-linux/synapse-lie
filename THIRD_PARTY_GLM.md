@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM numerical ports
 
+The Flash per-head Q8_0 batch projections use the same selected Qwen MMQ
+and D4 activation-quantizer numerical bodies described below. No additional
+upstream source is imported. LIE-owned C17 plans and private launch policy
+bind head-channel and token strides, K512 grid padding and buffer lifetime;
+they do not import an upstream graph, allocator or global cache.
+The exact selected15 vector and6 matrix files remain hash-verified.
+[Host-only head projection qualification](config/glm53-heads-mmq-qualification.json).
+
 New reference selection follows LIE/Qwen → Gufo (including the DeepSeek antirez
 port) → kyuz0/ds4 `main-gfx1151`, exclusively for GLM5.3-Flash. The records below
 preserve actual historical code origins; they do not redefine that priority.

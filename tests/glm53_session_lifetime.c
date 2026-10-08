@@ -77,6 +77,7 @@ STUB(lie_glm53_gpu_read,lie_glm53_gpu *g,const lie_glm53_gpu_buffer *x,void *dat
 #if LIE_GLM53_BATCH_PREFILL && !defined(GLM_BATCH_RECORD)
 STUB(lie_glm53_gpu_write,lie_glm53_gpu *g,lie_glm53_gpu_buffer *x,const void *data,size_t n,lie_error *e)
 STUB(lie_glm53_gpu_qwen_mmq,lie_glm53_gpu *g,const lie_glm53_mmq_plan *p,lie_glm53_gpu_buffer *out,lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *w,const lie_glm53_gpu_buffer *x,const lie_glm53_gpu_buffer *ids,lie_error *e)
+STUB(lie_glm53_gpu_qwen_heads,lie_glm53_gpu *g,const lie_glm53_mmq_heads_plan *p,lie_glm53_gpu_buffer *out,lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *w,const lie_glm53_gpu_buffer *x,lie_error *e)
 STUB(lie_glm53_gpu_qwen_mmq_group,lie_glm53_gpu *g,lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *x,const lie_glm53_mmq_projection *p,uint32_t n,const lie_glm53_gpu_routes_ticket *ticket,lie_error *e)
 STUB(lie_glm53_gpu_routes_begin,lie_glm53_gpu *g,lie_glm53_gpu_buffer *maps,const lie_glm53_gpu_buffer *ids,uint32_t t,uint32_t ex,uint32_t u,lie_glm53_gpu_routes_ticket *ticket,lie_error *e)
 STUB(lie_glm53_gpu_routes_end,lie_glm53_gpu *g,const lie_glm53_gpu_routes_ticket *ticket,lie_error *e)

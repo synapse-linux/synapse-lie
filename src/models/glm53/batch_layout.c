@@ -37,6 +37,17 @@ lie_status lie_glm53_batch_plan_make(uint32_t context,uint32_t tokens,
         size_t packed=(m.packed_bytes+255u)&~(size_t)255u;
         if(packed>p.bytes[GB_SCRATCH])p.bytes[GB_SCRATCH]=packed;
     }
+    /* Original DSA Q8 projections use64 independent head channels. Quantizer
+     * channel spacing pads K256 to512; include that geometry explicitly even
+     * though the actual maximum remains the routed gate/up packed extent. */
+    const uint32_t heads_geometry[][2]={{256,512},{512,256}};
+    for(unsigned i=0;i<2;++i) {
+        lie_glm53_mmq_heads_plan h;
+        lie_status status=lie_glm53_mmq_heads_make(8,heads_geometry[i][0],
+            heads_geometry[i][1],64,tokens,0,&h,e);
+        if(status!=LIE_OK)return status;
+        if(h.scratch_bytes>p.bytes[GB_SCRATCH])p.bytes[GB_SCRATCH]=h.scratch_bytes;
+    }
     lie_glm53_mmq_routes routes;
     lie_status status=lie_glm53_mmq_routes_make(tokens,288,8,&routes,e);
     if(status!=LIE_OK)return status;

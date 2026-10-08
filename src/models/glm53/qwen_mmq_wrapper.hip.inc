@@ -1,4 +1,32 @@
 /* SPDX-License-Identifier: MIT */
+extern "C" lie_status lie_glm53_gpu_qwen_heads(lie_glm53_gpu *g,
+    const lie_glm53_mmq_heads_plan *plan,lie_glm53_gpu_buffer *out,
+    lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *weights,
+    const lie_glm53_gpu_buffer *input,lie_error *e) {
+    lie_status s=owned(g,e);if(s!=LIE_OK)return s;
+#if !LIE_GLM53_QWEN_MMQ
+    (void)plan;(void)out;(void)scratch;(void)weights;(void)input;
+    return fail(e,LIE_UNSUPPORTED,"GLM Qwen matrix candidate is not compiled");
+#else
+    if(!plan)return fail(e,LIE_INVALID,"Missing Flash per-head matrix plan");
+    lie_glm53_mmq_heads_plan p;
+    s=lie_glm53_mmq_heads_make(plan->type,plan->columns,plan->rows,plan->heads,
+        plan->tokens,plan->tile_columns,&p,e);if(s!=LIE_OK)return s;
+    if(!has(g,out,p.output_bytes,true) || !has(g,scratch,p.scratch_bytes,true) ||
+       !has(g,weights,p.weight_bytes) || !has(g,input,p.input_bytes) ||
+       (reinterpret_cast<uintptr_t>(scratch->data)&15) ||
+       (reinterpret_cast<uintptr_t>(input->data)&15) ||
+       (reinterpret_cast<uintptr_t>(weights->data)&3) ||
+       overlaps(out,scratch) || overlaps(out,weights) || overlaps(out,input) ||
+       overlaps(scratch,weights) || overlaps(scratch,input) ||
+       overlaps(out,g->routes_buffer) || overlaps(scratch,g->routes_buffer) ||
+       overlaps(input,g->routes_buffer) || overlaps(weights,g->routes_buffer))
+        return fail(e,LIE_INVALID,"Invalid Flash per-head matrix buffers");
+    s=checked(g,static_cast<hipError_t>(lie_glm53_qwen_mmq_heads_launch(g->stream,&p,
+        weights->data,input->data,scratch->data,out->data)),e);
+    return s==LIE_OK?complete(g,e):s;
+#endif
+}
 extern "C" lie_status lie_glm53_gpu_routes_begin(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *maps,const lie_glm53_gpu_buffer *ids,
     uint32_t tokens,uint32_t experts,uint32_t slots,

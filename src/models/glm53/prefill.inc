@@ -49,6 +49,22 @@ static lie_status batch_matrix_pair(lie_glm53_session *s,unsigned layer,
     }
     return lie_glm53_gpu_qwen_mmq_group(s->gpu,s->batch[GB_SCRATCH],x,d,2,ticket,e);
 }
+static lie_status batch_heads(lie_glm53_session *s,unsigned layer,lie_glm53_role role,
+    buffer *out,const buffer *x,uint32_t n,lie_error *e) {
+    const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,role);
+    uint32_t k=role==LIE_GLM53_ATTN_K_B?256:512;
+    uint32_t m=role==LIE_GLM53_ATTN_K_B?512:256;
+    if((role!=LIE_GLM53_ATTN_K_B && role!=LIE_GLM53_ATTN_V_B) ||
+       !t || t->type!=8 || t->rank!=3 || t->ne[0]!=k || t->ne[1]!=m || t->ne[2]!=64)
+        return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash per-head matrix binding");
+    lie_glm53_mmq_heads_plan p;
+    lie_status status=lie_glm53_mmq_heads_make(t->type,k,m,64,n,0,&p,e);
+    if(status!=LIE_OK)return status;
+    if(p.scratch_bytes>s->batch_plan.bytes[GB_SCRATCH])
+        return fail(e,LIE_RESOURCE_LIMIT,"Flash per-head matrix scratch exceeds plan");
+    return lie_glm53_gpu_qwen_heads(s->gpu,&p,out,s->batch[GB_SCRATCH],
+        s->weights[layer][role],x,e);
+}
 #define BD(call) do {lie_status bs=(call);if(bs!=LIE_OK)return bs;} while(0)
 #define BM(role,out,x) batch_matrix(s,layer,(role),b[(out)],b[(x)],n,0,0,NULL,e)
 static lie_status batch_hc_pre(lie_glm53_session *s,unsigned layer,
@@ -95,13 +111,11 @@ static lie_status batch_dsa(lie_glm53_session *s,unsigned layer,
         BD(BM(LIE_GLM53_INDEXER_ATTN_Q_B,GB_INDEX_Q,GB_Q_NORM));
         BD(BM(LIE_GLM53_INDEXER_PROJ,GB_INDEX_WEIGHTS,GB_NORM));
     }
-    BD(lie_glm53_gpu_matrix_batch(s->gpu,b[GB_Q_LOW],
-        s->weights[layer][LIE_GLM53_ATTN_K_B],8,256,512,64,b[GB_DSA_Q],n,e));
+    BD(batch_heads(s,layer,LIE_GLM53_ATTN_K_B,b[GB_Q_LOW],b[GB_DSA_Q],n,e));
     BD(lie_glm53_gpu_dsa_batch(s->gpu,b,s->latent[layer],s->pool[layer],s->tail[layer],
         s->weights[layer][LIE_GLM53_INDEXER_K_NORM],s->weights[layer][LIE_GLM53_INDEXER_K_NORM_BIAS],
         s->weights[layer][LIE_GLM53_INDEXER_POOL_APE],position,n,s->context,e));
-    BD(lie_glm53_gpu_matrix_batch(s->gpu,b[GB_HEADS],
-        s->weights[layer][LIE_GLM53_ATTN_V_B],8,512,256,64,b[GB_ATTENDED],n,e));
+    BD(batch_heads(s,layer,LIE_GLM53_ATTN_V_B,b[GB_HEADS],b[GB_ATTENDED],n,e));
     return BM(LIE_GLM53_ATTN_OUTPUT,GB_ATTN,GB_HEADS);
 }
 static lie_status batch_ffn(lie_glm53_session *s,unsigned layer,uint32_t n,lie_error *e) {

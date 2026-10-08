@@ -16,9 +16,11 @@ Compatible dense Q8_0/Q4_K and routed IQ2_XXS/Q2_K projections use Qwen
 WMMA/MMQ. Gate/up consume device expert IDs; down consumes distinct
 [token,slot,2048] activations. An ordered eight-slot sum adds the shared expert
 last. Flash clamp10, sigmoid/bias/tie routing, floor2^-14 and scale2.5 remain.
-Original BF16 mHC, F32 router, K128 Q8 low-rank and per-head Q8 projections
+Original BF16 mHC, F32 router and K128 Q8 low-rank projections
 use the owned original-format body on a multi-token grid, with F32 activations.
 These fallbacks and their remaining launch costs are explicit.
+The Q8_0 per-head K_B/V_B DSA projections now use the selected Qwen dense
+MMQ arithmetic with explicit channel strides; see the host-only slice below.
 
 KDA uses the three selected Flash prefill kernels with one shared F32
 convolution/recurrent frontier per layer. DSA preserves F16 latent/pool
@@ -79,12 +81,47 @@ operation counts, not measured GPU launch/time savings. The mapped arithmetic
 and tiled kernels remain the exact selected numerical bodies. All new GPU
 output/map/state/quality gates remain open; the owner hold is unchanged.
 
+## Q8 head-channel reuse, host-only
+
+All11 DSA layers bind actual original rank3 Q8_0 tensors: K_B has [256,512,64]
+and V_B [512,256,64]. Inputs and outputs stay [token,head,K/M]. The selected
+quantizer already supports strided float4 input, and MMQ supports channel/
+column destination strides; neither transposition nor64 host dispatches is
+needed. Heads are channels, never expert IDs or top64 assignments. The same
+Q8_0 MMQ specializations and original weight/scale arithmetic are used.
+
+C17 plans bounded strides with explicit units and validates stored type, rank,
+shape and available scratch before submission. The GPU wrapper validates owner,
+extents, alignments, aliases and active maps before any packing. The quantizer
+computes channel spacing from its512-value grid: K256 therefore pads to512,
+with the padding written as zero by the unchanged numerical kernel. Packed
+channels use [head,Kp/128,token] blocks and one upstream final-tile guard.
+At64 heads/2048 tokens the packed extent is75508992 bytes; the existing
+routed gate/up maximum already covers it. The44-buffer total stays
+3018642180 bytes at2048/131072. No allocation or descriptor growth is added.
+
+Offline candidate/default CLI linkage and candidate existing benchmark linkage
+pass. Focused host7/7 and native ASan/UBSan/LSan7/7 pass, leak detection
+enabled with no suppressions. Head layout174739 address/bounds checks include
+K256 padding, channel disjointness, bijective [token,head,M] write addresses,
+ragged tokens/rows, byte limits and atomic plan refusals. Resource2364 and
+graph39325 mocked checks verify22 head projections per full block, scalar
+fallbacks restricted to actual BF16/F32/K128 roles, unchanged allocation/state
+handles and retirement/poisoning after either head projection fails.
+[Commands, source/evidence hashes and limits](../config/glm53-heads-mmq-qualification.json).
+
+These checks evaluate no quantization, model arithmetic or original weights.
+The numerical templates remain exact selected bytes, but changing head
+activations from F32 projection to tiled Q8 encoding still requires actual
+GPU output and model quality checks. Decode retains its existing per-head
+F32 projection. No GPU run, host reservation or measured performance follows.
+
 ## Remaining work before GPU trials
 
 - Review the conservative routed grid against real Flash buckets. The copied
   grid-stride alternative was not a Q2 gain; no GLM gain is inferred.
-- Reuse Q8 tiled arithmetic for strided per-head projections, review mHC
-  fusion and the serial per-query top512 long-context selector.
+- Review direct BF16 mHC fusion and the serial per-query top512 long-context
+  selector; preserve original arithmetic, reduction association and state.
 - Qualify actual matrix/ragged outputs, full KDA/DSA states and continuation
   quality. Tiled activation packing differs from F32. KDA prefill Q association
   differs from saved decode. Earlier vector checks qualify neither change.

@@ -177,6 +177,12 @@ lie_status lie_glm53_gpu_kda_prefill(lie_glm53_gpu *,
 lie_status lie_glm53_gpu_matrix_batch(lie_glm53_gpu *,lie_glm53_gpu_buffer *,
     const lie_glm53_gpu_buffer *,uint32_t type,uint32_t k,uint32_t m,
     uint32_t heads,const lie_glm53_gpu_buffer *,uint32_t tokens,lie_error *);
+/* Selected Qwen Q8_0 MMQ over head channels. Preserves [T,H,K/M] without a
+ * transpose; packed scratch and owned buffers live through ordered completion.
+ * Exact extents, alignment and aliases are checked before the first launch. */
+lie_status lie_glm53_gpu_qwen_heads(lie_glm53_gpu *,const lie_glm53_mmq_heads_plan *,
+    lie_glm53_gpu_buffer *out,lie_glm53_gpu_buffer *scratch,
+    const lie_glm53_gpu_buffer *weights,const lie_glm53_gpu_buffer *input,lie_error *);
 lie_status lie_glm53_gpu_embedding_batch(lie_glm53_gpu *,lie_glm53_gpu_buffer *,
     const lie_glm53_gpu_buffer *,const lie_glm53_gpu_buffer *,uint32_t tokens,lie_error *);
 lie_status lie_glm53_gpu_rms_batch(lie_glm53_gpu *,lie_glm53_gpu_buffer *,

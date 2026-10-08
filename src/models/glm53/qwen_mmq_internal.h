@@ -50,6 +50,24 @@ lie_status lie_glm53_mmq_plan_make(uint32_t type, uint32_t columns,
     uint32_t unique_inputs, uint32_t tile_columns,
     lie_glm53_mmq_plan *out, lie_error *error);
 
+/* Original Q8_0 per-head weights [H,M,K], F32 input [T,H,K] and output
+ * [T,H,M]. Heads are MMQ channels, never routed expert assignments. The
+ * selected quantizer's channel stride uses K padded to its 512-value grid;
+ * every padding value is written as zero by that original kernel. Strides
+ * name their units explicitly. One final speculative-read guard, as upstream.
+ * No transposition, allocation, activation cache or weight conversion. */
+typedef struct lie_glm53_mmq_heads_plan {
+    uint32_t type,columns,rows,heads,tokens,tile_columns,padded_columns;
+    uint32_t input_token_floats,input_head_floats,weight_row_blocks,weight_head_blocks;
+    uint32_t packed_head_words,output_token_floats,output_head_floats;
+    size_t input_bytes,output_bytes,weight_bytes,packed_bytes,scratch_bytes;
+} lie_glm53_mmq_heads_plan;
+lie_status lie_glm53_mmq_heads_make(uint32_t type,uint32_t columns,uint32_t rows,
+    uint32_t heads,uint32_t tokens,uint32_t tile_columns,
+    lie_glm53_mmq_heads_plan *,lie_error *);
+int lie_glm53_qwen_mmq_heads_launch(void *,const lie_glm53_mmq_heads_plan *,
+    const void *weights,const float *input,void *scratch,float *output);
+
 /* Launch-only, FIFO in the caller's owned stream. PLAN must be constructed by
  * the C17 planner. Map builder's copied stable three-pass kernels use caller
  * scratch; no global scratch growth. IDs produced by the owned GLM router are

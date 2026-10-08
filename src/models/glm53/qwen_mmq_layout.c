@@ -104,3 +104,30 @@ lie_status lie_glm53_mmq_group_make(const lie_glm53_mmq_plan *input,uint32_t cou
     }
     g.scratch_bytes=aligned(g.plan[0].packed_bytes);*out=g;return LIE_OK;
 }
+lie_status lie_glm53_mmq_heads_make(uint32_t type,uint32_t k,uint32_t m,
+    uint32_t heads,uint32_t tokens,uint32_t tile,lie_glm53_mmq_heads_plan *out,lie_error *e) {
+    if(!out)return fail(e,LIE_INVALID,"Missing Flash per-head matrix plan output");
+    if(type!=8)return fail(e,LIE_UNSUPPORTED,"Unsupported Flash per-head matrix format");
+    if(!k || k>16384 || k%256 || !m || m>154880 || !heads || heads>64 ||
+       !tokens || tokens>2048 || (tile && tile!=16 && tile!=32 && tile!=64 && tile!=80))
+        return fail(e,LIE_INVALID,"Invalid Flash per-head matrix geometry");
+    const uint32_t padded=(k+511u)/512u*512u;
+    const uint64_t input=(uint64_t)tokens*heads*k*4u;
+    const uint64_t output=(uint64_t)tokens*heads*m*4u;
+    const uint64_t blocks=(uint64_t)heads*m*(k/32);
+    const uint64_t packed=(uint64_t)heads*tokens*(padded/128)*144u+80u*144u;
+    if(input>UINT64_C(2147483648) || output>UINT64_C(2147483648) ||
+       packed>UINT64_C(2147483648) || blocks>INT_MAX || blocks*34u>SIZE_MAX)
+        return fail(e,LIE_RESOURCE_LIMIT,"Flash per-head matrix exceeds bounded indexing");
+    lie_glm53_mmq_heads_plan p={0};p.type=type;p.columns=k;p.rows=m;p.heads=heads;
+    p.tokens=tokens;p.tile_columns=tile?tile:tokens<=16?16:tokens<=32?32:tokens<=64?64:80;
+    p.padded_columns=padded;p.input_token_floats=heads*k;p.input_head_floats=k;
+    p.weight_row_blocks=k/32;p.weight_head_blocks=m*(k/32);
+    p.packed_head_words=tokens*(padded/128)*36u;
+    p.output_token_floats=heads*m;p.output_head_floats=m;
+    p.input_bytes=(size_t)input;p.output_bytes=(size_t)output;p.weight_bytes=(size_t)(blocks*34u);
+    p.packed_bytes=(size_t)packed;p.scratch_bytes=aligned(p.packed_bytes);
+    if(p.scratch_bytes>UINT64_C(2147483648))
+        return fail(e,LIE_RESOURCE_LIMIT,"Flash per-head scratch exceeds buffer limit");
+    *out=p;return LIE_OK;
+}

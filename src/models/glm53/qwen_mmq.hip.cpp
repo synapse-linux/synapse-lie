@@ -69,6 +69,64 @@ void dispatch(hipStream_t stream,const lie_glm53_mmq_plan &p,const void *w,
     case 80:choose<type,80>(stream,p,w,packed,ids,bounds,output);break;
     }
 }
+template<int tile,bool check>
+void multiply_heads(hipStream_t stream,const lie_glm53_mmq_heads_plan &p,
+    const void *weights,const void *packed,float *output) {
+    using namespace glm53_qwen_mmq;
+    constexpr int y=64,warp=32,nwarps=4;
+    const size_t shared=tile*sizeof(int)+
+        y*mmq_get_mma_tile_x_k(GGML_TYPE_Q8_0)*sizeof(int)+
+        GGML_PAD(tile*sizeof(block_q8_1_mmq),nwarps*warp*sizeof(int));
+    const uint3 one=init_fastdiv_values(1);
+    const uint32_t x_tiles=(p.tokens+tile-1)/tile;
+    /* These are the same selected Q8_0 specializations as dense MMQ. Only
+     * channel/input/output strides differ: weights[H,M,K], packed[H,Kp,T],
+     * output[T,H,M]. The original kernel bounds ragged columns at write-back. */
+    hipLaunchKernelGGL((mul_mat_q<GGML_TYPE_Q8_0,tile,check,true>),
+        dim3((p.rows+y-1)/y,x_tiles,p.heads),dim3(warp,nwarps),shared,stream,
+        static_cast<const char *>(weights),static_cast<const int *>(packed),
+        nullptr,nullptr,output,nullptr,init_fastdiv_values(p.weight_row_blocks),
+        p.rows,p.tokens,p.weight_row_blocks,p.tokens,p.output_token_floats,
+        one,init_fastdiv_values(p.heads),p.weight_head_blocks,p.packed_head_words,p.output_head_floats,
+        one,one,0,0,0,init_fastdiv_values(x_tiles),nullptr,0,
+        nullptr,nullptr,nullptr,nullptr,0.0f);
+}
+template<int tile>
+void choose_heads(hipStream_t stream,const lie_glm53_mmq_heads_plan &p,
+    const void *w,const void *packed,float *out) {
+    if(p.rows%64)multiply_heads<tile,true>(stream,p,w,packed,out);
+    else multiply_heads<tile,false>(stream,p,w,packed,out);
+}
+}
+
+extern "C" int lie_glm53_qwen_mmq_heads_launch(void *opaque,
+    const lie_glm53_mmq_heads_plan *plan,const void *weights,const float *input,
+    void *scratch,float *output) {
+    using namespace glm53_qwen_mmq;
+    lie_glm53_mmq_heads_plan p;
+    if(!opaque || !plan || !weights || !input || !scratch || !output ||
+       lie_glm53_mmq_heads_make(plan->type,plan->columns,plan->rows,plan->heads,
+        plan->tokens,plan->tile_columns,&p,nullptr)!=LIE_OK)
+        return static_cast<int>(hipErrorInvalidValue);
+    hipStream_t stream=static_cast<hipStream_t>(opaque);
+    /* The original quantizer computes channel spacing from gridDim.y*512,
+     * not ne00. K256 therefore needs Kp512, including actual zero writes.
+     * Strided float4 reads already support [token,head,K]; no transpose. */
+    hipError_t rc=hipMemsetAsync(static_cast<char *>(scratch)+
+        p.packed_bytes-80*sizeof(block_q8_1_mmq),0,80*sizeof(block_q8_1_mmq),stream);
+    if(rc!=hipSuccess)return static_cast<int>(rc);
+    hipLaunchKernelGGL((quantize_mmq_q8_1<MMQ_Q8_1_DS_LAYOUT_D4>),
+        dim3(p.tokens,p.padded_columns/512,p.heads),dim3(128),0,stream,
+        input,nullptr,scratch,p.columns,p.input_token_floats,p.input_head_floats,0,
+        p.padded_columns,p.tokens,p.heads);
+    rc=hipGetLastError();if(rc!=hipSuccess)return static_cast<int>(rc);
+    switch(p.tile_columns) {
+    case 16:choose_heads<16>(stream,p,weights,scratch,output);break;
+    case 32:choose_heads<32>(stream,p,weights,scratch,output);break;
+    case 64:choose_heads<64>(stream,p,weights,scratch,output);break;
+    case 80:choose_heads<80>(stream,p,weights,scratch,output);break;
+    }
+    return static_cast<int>(hipGetLastError());
 }
 
 extern "C" int lie_glm53_qwen_mmq_routes_launch(void *opaque,

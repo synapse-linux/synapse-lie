@@ -8,6 +8,12 @@ after the whole suffix completes. Prepared-map reuse now separates maps from
 packed activations in44 buffers, with scoped owner/epoch tickets. End/replacement/
 scope completion invalidates tickets; CPU guards are host-qualified, actual
 GPU retirement remains unqualified. The planned total bytes are unchanged.
+Q8_0 DSA head projections now use checked C17 plans and selected Qwen MMQ
+channel strides directly over [token,64,K/M], without transposition or another
+allocation. The K256 quantizer input pads to512 to respect the original
+channel grid spacing; its padding is zero-written by the unchanged kernel.
+Scalar decode projections remain separate. Host layout/lifetime checks pass;
+actual GPU head arithmetic and quality remain unqualified.
 session_bytes retains its persistent-state estimate; deferred_workspace_bytes
 reports the batch workspace reserved at sequence creation. Host staging,
 registration and HIP overhead remain separate. Planning/host gates establish
@@ -189,7 +195,9 @@ Preparation mutates Q/K/V/gate scratch, then recurrence walks the whole suffix,
 then output normalization runs per token/head. Owners/extents/readonly/aliases
 are checked before launch; completion follows the existing scope contract.
 Three exact Flash-only numerical kernels are selected after the preceding
-LIE/Qwen/Gufo KDA gap. Neither numerical port is yet wired into session prefill;
+LIE/Qwen/Gufo KDA gap. At the initial006fb3b8 checkpoint neither numerical
+port is yet wired into session prefill; the subsequent7f733d47 layer-wise
+candidate now connects both, with the remaining gates described above.
 GPU arithmetic/state/model/quality/performance gates remain open.
 [Matrix source receipt](../config/glm53-qwen-mmq-port.json),
 [KDA source receipt](../config/glm53-kda-prefill-port.json).

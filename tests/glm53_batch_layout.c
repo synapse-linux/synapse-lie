@@ -24,6 +24,12 @@ int main(void) {
         CHECK(lie_glm53_mmq_plan_make(16,4096,2048,tokens[t],288,8,0,0,&m,&e)==LIE_OK);
         CHECK(m.packed_bytes<=p.bytes[GB_SCRATCH]);
         CHECK(m.scratch_bytes<=p.bytes[GB_SCRATCH]+p.bytes[GB_MAPS]);
+        for(unsigned h=0;h<2;++h) {
+            lie_glm53_mmq_heads_plan a;
+            CHECK(lie_glm53_mmq_heads_make(8,h?512:256,h?256:512,64,tokens[t],0,&a,&e)==LIE_OK);
+            CHECK(a.scratch_bytes<=p.bytes[GB_SCRATCH]);
+            CHECK(a.packed_head_words==(size_t)tokens[t]*144);
+        }
         CHECK(lie_glm53_mmq_plan_make(10,2048,4096,tokens[t],288,8,1,0,&m,&e)==LIE_OK);
         CHECK(m.packed_bytes<=p.bytes[GB_SCRATCH]);
         CHECK(m.scratch_bytes<=p.bytes[GB_SCRATCH]+p.bytes[GB_MAPS]);
