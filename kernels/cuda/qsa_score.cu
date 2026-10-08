@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT AND Apache-2.0
-// Multi-table dispatch follows TensorFold17c73e189f5e6a5304cda7ea37f086f9c49b4788;
+// Multi-table and constexpr rotary MODE dispatch follow frozen TensorFold
+// 17c73e189f5e6a5304cda7ea37f086f9c49b4788;
 // retain third_party/tensorfold-v061-path/{LICENSE,NOTICE}. Prior MIT body below.
 // Translation of TensorFold families/qwen4_exp/cuda/attention.py _pool/_scores
 // at 191188075bca56a7c71074a79375eb4c1cb22e1c and MiaAI vision patch 0008
@@ -16,7 +17,9 @@ namespace {
 __device__ float bf(float x) { return __bfloat162float(__float2bfloat16_rn(x)); }
 __device__ float full_div(float x,float y) { float z;asm("div.full.f32 %0, %1, %2;":"=f"(z):"f"(x),"f"(y));return z; }
 __device__ float root(float x) { float y;asm("sqrt.approx.ftz.f32 %0, %1;":"=f"(y):"f"(x));return y; }
+template<unsigned MODE>
 __device__ __forceinline__ void pool_block(lie_cuda_qsa_score_args a,unsigned p0,unsigned i,const unsigned *upstream) {
+    static_assert(MODE<=2);
     unsigned lane=threadIdx.x;
     unsigned *status=(unsigned*)a.pool_status.data;
     if (upstream && *upstream) { if (!lane) atomicOr(status,LIE_QSA_POOL_UPSTREAM);return; }
@@ -36,9 +39,9 @@ __device__ __forceinline__ void pool_block(lie_cuda_qsa_score_args a,unsigned p0
 #pragma unroll
     for (unsigned i=0;i<4;++i) { float w=((const float*)a.scale.data)[lane*4+i];bad|=!isfinite(w);n[i]=bf(__fmul_rn(__fmul_rn(x[i],inv),w));bad|=!isfinite(n[i]); }
     long long positions[3]={(long long)first,(long long)first,(long long)first};
-    if (a.rope_mode==LIE_QSA_ROPE_OFFSET) {
+    if constexpr(MODE==LIE_QSA_ROPE_OFFSET) {
         long long p=(long long)first+*(const int*)a.delta.data;positions[0]=positions[1]=positions[2]=p;
-    } else if (a.rope_mode==LIE_QSA_ROPE_AXES) {
+    } else if constexpr(MODE==LIE_QSA_ROPE_AXES) {
         for (unsigned i=0;i<3;++i) positions[i]=((const int*)a.rope.data)[(size_t)first*3+i];
     }
     bool rotary_bad=false;for (unsigned i=0;i<3;++i) rotary_bad|=positions[i]<0 || positions[i]>16777215;
@@ -48,9 +51,13 @@ __device__ __forceinline__ void pool_block(lie_cuda_qsa_score_args a,unsigned p0
         unsigned d=lane*4+i,j=d%32,partner=lane<8?lane+8:lane<16?lane-8:lane;
         float other=__shfl_sync(0xffffffffu,n[i],partner),v=n[i];
         if (d<64) {
-            unsigned axis=j%3==1 && j<3*a.section_h?1:j%3==2 && j<3*a.section_w?2:0;
+            long long position=positions[0];
+            if constexpr(MODE==LIE_QSA_ROPE_AXES) {
+                unsigned axis=j%3==1 && j<3*a.section_h?1:j%3==2 && j<3*a.section_w?2:0;
+                position=positions[axis];
+            }
             float f=((const float*)a.inv_freq.data)[j];bad|=!isfinite(f);
-            float angle=__fmul_rn((float)positions[axis],f),sn=sinf(angle),cs=cosf(angle);
+            float angle=__fmul_rn((float)position,f),sn=sinf(angle),cs=cosf(angle);
             float term=__fmul_rn(other,sn);v=__fmaf_rn(n[i],cs,d<32?-term:term);
         }
         out[i]=bf(v);bad|=!isfinite(out[i]);
@@ -61,10 +68,10 @@ __device__ __forceinline__ void pool_block(lie_cuda_qsa_score_args a,unsigned p0
 #pragma unroll
     for (unsigned i=0;i<4;++i) ((__nv_bfloat16*)a.pooled.data)[(size_t)b*128+lane*4+i]=__float2bfloat16_rn(out[i]);
 }
-__global__ void pool(lie_cuda_qsa_score_args a,const unsigned *upstream) {
-    pool_block(a,*(const unsigned*)a.position.data,blockIdx.x,upstream);
+template<unsigned MODE> __global__ void pool(lie_cuda_qsa_score_args a,const unsigned *upstream) {
+    pool_block<MODE>(a,*(const unsigned*)a.position.data,blockIdx.x,upstream);
 }
-__global__ void pool_multi(lie_cuda_qsa_score_args a,lie_attn_multi_device m,const unsigned *upstream) {
+template<unsigned MODE> __global__ void pool_multi(lie_cuda_qsa_score_args a,lie_attn_multi_device m,const unsigned *upstream) {
     unsigned s=blockIdx.x;a.pool_status.data=(unsigned*)a.pool_status.data+s;
     // Prep faults suppress table/cache reads, including unsafe candidates.
     if(*upstream) { if(!threadIdx.x)atomicOr((unsigned*)a.pool_status.data,(unsigned)LIE_QSA_POOL_UPSTREAM);return; }
@@ -74,9 +81,9 @@ __global__ void pool_multi(lie_cuda_qsa_score_args a,lie_attn_multi_device m,con
     }
     a.rows=(unsigned)count;a.context=(unsigned)first+(unsigned)count;
     a.keys.data=lie_attn_cache(m,s,4);a.pooled.data=lie_attn_cache(m,s,5);
-    pool_block(a,(unsigned)first,blockIdx.y,nullptr);
+    pool_block<MODE>(a,(unsigned)first,blockIdx.y,nullptr);
 }
-__global__ void pool_multi_storage(lie_cuda_qsa_score_args a,lie_attn_multi_device m,const unsigned *capacities,const unsigned *upstream) {
+template<unsigned MODE> __global__ void pool_multi_storage(lie_cuda_qsa_score_args a,lie_attn_multi_device m,const unsigned *capacities,const unsigned *upstream) {
     unsigned s=blockIdx.x;a.pool_status.data=(unsigned*)a.pool_status.data+s;
     if(*upstream) { if(!threadIdx.x)atomicOr((unsigned*)a.pool_status.data,(unsigned)LIE_QSA_POOL_UPSTREAM);return; }
     int first=m.first[s],count=m.counts[s];unsigned capacity=capacities[s];
@@ -85,7 +92,21 @@ __global__ void pool_multi_storage(lie_cuda_qsa_score_args a,lie_attn_multi_devi
     }
     a.rows=(unsigned)count;a.context=(unsigned)first+(unsigned)count;
     a.keys.data=lie_attn_cache(m,s,4);a.pooled.data=lie_attn_cache(m,s,5);
-    pool_block(a,(unsigned)first,blockIdx.y,nullptr);
+    pool_block<MODE>(a,(unsigned)first,blockIdx.y,nullptr);
+}
+template<unsigned MODE> cudaError_t launch_pool(const lie_cuda_qsa_score_args &a,const unsigned *upstream,
+    lie_attn_multi_device m,const unsigned *capacities,unsigned kind,unsigned most) {
+    cudaStream_t stream=(cudaStream_t)a.stream;
+    if(kind==2)pool_multi_storage<MODE><<<dim3(m.streams,most/4+2),32,0,stream>>>(a,m,capacities,upstream);
+    else if(kind==1)pool_multi<MODE><<<dim3(m.streams,most/4+2),32,0,stream>>>(a,m,upstream);
+    else pool<MODE><<<a.rows/4+2,32,0,stream>>>(a,upstream);
+    return cudaGetLastError();
+}
+cudaError_t dispatch_pool(const lie_cuda_qsa_score_args &a,const unsigned *upstream,
+    lie_attn_multi_device m={},const unsigned *capacities=nullptr,unsigned kind=0,unsigned most=0) {
+    if(a.rope_mode==LIE_QSA_ROPE_AXES)return launch_pool<2>(a,upstream,m,capacities,kind,most);
+    if(a.rope_mode==LIE_QSA_ROPE_OFFSET)return launch_pool<1>(a,upstream,m,capacities,kind,most);
+    return launch_pool<0>(a,upstream,m,capacities,kind,most);
 }
 __global__ void scores(lie_cuda_qsa_score_args a,unsigned stride,const unsigned *upstream) {
     unsigned row=blockIdx.x,p0=*(const unsigned*)a.position.data;
@@ -148,7 +169,7 @@ static lie_status enqueue(const lie_cuda_qsa_score_args *a,unsigned cache_capaci
     cudaStream_t stream=(cudaStream_t)a->stream;cudaError_t r=cudaSuccess;
     if(stage!=ROWS_ONLY)r=cudaMemsetAsync(a->pool_status.data,0,s.pool_status,stream);
     if (r==cudaSuccess && stage!=POOL_ONLY) r=cudaMemsetAsync(a->row_status.data,0,s.row_status,stream);
-    if (r==cudaSuccess && stage!=ROWS_ONLY) { pool<<<a->rows/4+2,32,0,stream>>>(*a,upstream);r=cudaGetLastError(); }
+    if (r==cudaSuccess && stage!=ROWS_ONLY)r=dispatch_pool(*a,upstream);
     if (r==cudaSuccess && stage!=POOL_ONLY) { scores<<<dim3(a->rows,(s.launch_blocks+63)/64),128,0,stream>>>(*a,s.blocks,stage==ROWS_ONLY?upstream:nullptr);r=cudaGetLastError(); }
     if (r==cudaSuccess) return LIE_OK;
     if (e) std::snprintf(e->message,sizeof(e->message),"CUDA QSA scoring failed: %s; drain stream",cudaGetErrorString(r));return LIE_BACKEND_FAILED;
@@ -198,10 +219,8 @@ extern "C" lie_status lie_cuda_qsa_pool_multi_enqueue(const lie_cuda_attn_multi_
     if(r==cudaSuccess)r=cudaMemsetAsync(a->selection.status.data,0,(size_t)a->prep.rows*4,stream);
     unsigned most=0;const lie_row_tables_segment *v=(const lie_row_tables_segment*)a->tables.segments.data;
     for(unsigned s=0;s<a->tables.streams;++s)if(v[s].rows>most)most=v[s].rows;
-    if(r==cudaSuccess && a->prep.capacity>2048) {
-        pool_multi<<<dim3(a->tables.streams,most/4+2),32,0,stream>>>(a->index,lie_attn_multi_device_view(a),(const unsigned*)a->prep.status.data);
-        r=cudaGetLastError();
-    }
+    if(r==cudaSuccess && a->prep.capacity>2048)r=dispatch_pool(a->index,(const unsigned*)a->prep.status.data,
+        lie_attn_multi_device_view(a),nullptr,1,most);
     if(r==cudaSuccess)return LIE_OK;
     if(e)std::snprintf(e->message,sizeof(e->message),"CUDA multi QSA pooling: %s; drain stream",cudaGetErrorString(r));
     return LIE_BACKEND_FAILED;
@@ -214,11 +233,8 @@ extern "C" lie_status lie_cuda_qsa_pool_multi_storage_enqueue(const lie_cuda_att
     if(r==cudaSuccess)r=cudaMemsetAsync(a->selection.status.data,0,(size_t)a->prep.rows*4,stream);
     unsigned most=0;const lie_row_tables_segment *v=(const lie_row_tables_segment*)a->tables.segments.data;
     for(unsigned i=0;i<a->tables.streams;++i)if(v[i].rows>most)most=v[i].rows;
-    if(r==cudaSuccess && a->prep.capacity>2048) {
-        pool_multi_storage<<<dim3(a->tables.streams,most/4+2),32,0,stream>>>(a->index,lie_attn_multi_device_view(a),
-            (const unsigned*)s->device_capacities.data,(const unsigned*)a->prep.status.data);
-        r=cudaGetLastError();
-    }
+    if(r==cudaSuccess && a->prep.capacity>2048)r=dispatch_pool(a->index,(const unsigned*)a->prep.status.data,
+        lie_attn_multi_device_view(a),(const unsigned*)s->device_capacities.data,2,most);
     if(r==cudaSuccess)return LIE_OK;
     if(e)std::snprintf(e->message,sizeof(e->message),"CUDA multi storage QSA pooling: %s; drain stream",cudaGetErrorString(r));
     return LIE_BACKEND_FAILED;

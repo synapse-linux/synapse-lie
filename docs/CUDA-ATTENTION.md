@@ -1,4 +1,11 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Native selected-key attention and output gate
+
+The [current source conversion](CUDA-PLE-ATTN-SOURCE.md) applies the current
+shared BF16 chunk operand order to the actual native serial storage entry.
+KV8 and the legacy standalone entry retain their order. This is uncompiled
+and unqualified; historical component receipts retain their recorded scope.
+Builds and tests remain postponed.
 
 The additive C17 APIs in `include/lie/cuda_attention.h` provide checked buffer
 contracts for CUDA attention and gating. Numerical kernels derive from the MIT

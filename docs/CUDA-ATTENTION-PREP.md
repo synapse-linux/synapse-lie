@@ -1,4 +1,10 @@
+<!-- SPDX-License-Identifier: MIT -->
 # CUDA query and cache preparation
+
+The [current source conversion](CUDA-PLE-ATTN-SOURCE.md) specializes BITS0/8 and
+rotary MODE across standalone/guarded/multi/storage dispatch, retaining the
+existing stream/loan contract. It is uncompiled/unrun; historical results
+below retain their original scope. Builds and tests remain postponed.
 
 The optional `lie_cuda_attn_prep` numerical library prepares projected Q/K/V
 and indexer rows through a checked C17 interface. It implements RMSNorm,

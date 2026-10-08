@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original multi attention candidate
 
+The [current source conversion](CUDA-PLE-ATTN-SOURCE.md) specializes existing
+preparation/pooling constants and makes serial storage select the BF16 operand
+order already used here. Multi numerical chunk order stays. New dispatch is
+uncompiled/unrun; historical qualification below retains its original scope.
+Builds and tests remain postponed.
+
 ## Additive block and deferred-layer composition
 
 `lie_cuda_attn_multi_binding` ABI1 holds the immutable HOST row/position loans

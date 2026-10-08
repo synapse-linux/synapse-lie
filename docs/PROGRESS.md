@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## PLE and attention constant source conversion — 2026-10-08
+
+Following `539423be`, selected PLE now carries original heads16/DH160 word and
+separate store/sum faces, D2560/S4 gate constants and taps4/dilation3 vector
+convolution. Attention preparation and QSA pooling specialize cache/rotary
+constants; selection specializes ratio4/top512/IDW2052. Actual serial storage
+now selects the shared current BF16 chunk operand order already used by multi.
+KV8, legacy standalone order, numerical candidate ownership and HOST workers
+stay. Complete-head nonfinite rejection is an explicit PLE guard difference.
+
+Only local source edits/manual reads/text identities/Git metadata were used.
+No configuration, build, preparation, sanitizer, SDK, GPU, model or remote
+execution ran. All tests remain explicitly postponed. Current serial generated
+layout and whole-model parity/performance remain unqualified; historical
+receipts stay unchanged. [Source changes and limits](CUDA-PLE-ATTN-SOURCE.md),
+[updated checklist](ALGORITHM-PARITY.md#source-conversion-and-integration-checklist).
+
 ## Router warp and prefetch source conversion — 2026-10-08
 
 Following `4b2b95a6`, official pinned compiler source inspection identifies

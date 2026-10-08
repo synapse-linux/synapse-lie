@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT AND Apache-2.0
-// Multi-table/merge mapping follows TensorFold17c73e189f5e6a5304cda7ea37f086f9c49b4788;
+// Current storage/multi chunk and merge mapping follows frozen TensorFold
+// 17c73e189f5e6a5304cda7ea37f086f9c49b4788;
 // retain third_party/tensorfold-v061-path/{LICENSE,NOTICE}. Prior MIT body below.
 // Numerical algorithm translated from TensorFold attention.py/glue.py at
 // 191188075bca56a7c71074a79375eb4c1cb22e1c (MIT).
@@ -126,7 +127,7 @@ template<bool quantized> __device__ __forceinline__ void cache_tile(
         for (unsigned j=0;j<8;++j) *(unsigned *)(tile+tile_index<256>(row,d+j*2))=values[j];
     }
 }
-template<bool quantized,unsigned NCH,bool original_multi=false> __device__ __forceinline__ void chunk_row(lie_cuda_attention_args a,unsigned n,bool sparse) {
+template<bool quantized,unsigned NCH,bool current_original=false> __device__ __forceinline__ void chunk_row(lie_cuda_attention_args a,unsigned n,bool sparse) {
     unsigned r=blockIdx.x,hk=blockIdx.y,c=blockIdx.z,t=threadIdx.x,w=t/32,lane=t%32,g=lane/4,u=lane%4;
     unsigned start=c*512;if (start>=n) return;
     __shared__ __align__(16) bf16 q[16*256],kv[64*256],prob[16*64];
@@ -148,10 +149,10 @@ template<bool quantized,unsigned NCH,bool original_multi=false> __device__ __for
         // Four warps span N, as in the reference: columns w*8 and w*8+32.
 #pragma unroll
         for (unsigned step=0;step<256;step+=16) {
-            // Current original multi uses kWidth2 for BF16 caches and kWidth4
-            // for KV8. Preserve the earlier single entry's qualified order.
-            constexpr unsigned half=original_multi && !quantized?8:16;
-            unsigned k=original_multi && !quantized?step+u*2:(step/32)*32+(step%32)/8+u*4;
+            // Current original storage/multi share _chunk: BF16 kWidth2,
+            // KV8 kWidth4. The legacy standalone entry keeps its old order.
+            constexpr unsigned half=current_original && !quantized?8:16;
+            unsigned k=current_original && !quantized?step+u*2:(step/32)*32+(step%32)/8+u*4;
             unsigned a0=tile_pair<256>(q,g,k);
             unsigned a1=tile_pair<256>(q,g+8,k);
             unsigned a2=tile_pair<256>(q,g,k+half);
@@ -202,8 +203,8 @@ template<bool quantized,unsigned NCH,bool original_multi=false> __device__ __for
         for (unsigned j=0;j<8;++j) for (unsigned i=0;i<4;++i) acc[j][i]=__fmul_rn(acc[j][i],alpha[g+(i/2)*8]);
 #pragma unroll
         for (unsigned step=0;step<64;step+=16) {
-            constexpr unsigned half=original_multi && !quantized?8:16;
-            unsigned k=original_multi && !quantized?step+u*2:(step/32)*32+(step%32)/8+u*4;
+            constexpr unsigned half=current_original && !quantized?8:16;
+            unsigned k=current_original && !quantized?step+u*2:(step/32)*32+(step%32)/8+u*4;
             unsigned a0=tile_pair<64>(prob,g,k);
             unsigned a1=tile_pair<64>(prob,g+8,k);
             unsigned a2=tile_pair<64>(prob,g,k+half);
@@ -418,7 +419,7 @@ template<bool quantized,unsigned NCH,bool QSA> __global__ __launch_bounds__(128)
     unsigned r=blockIdx.x;if(((const unsigned*)a.plan_status.data)[r])return;
     unsigned n=(unsigned)*(const int*)a.position.data+r+1;bool sparse=false;
     if constexpr(QSA) { sparse=n/4>512;if(sparse)n=((const int*)a.counts.data)[r]; }
-    chunk_row<quantized,NCH>(a,n,sparse);
+    chunk_row<quantized,NCH,true>(a,n,sparse);
 }
 template<bool quantized,unsigned NCH,bool QSA> __global__ __launch_bounds__(128) void merge_storage(lie_cuda_attention_args a) {
     unsigned r=blockIdx.x,t=threadIdx.x,h=blockIdx.y*12+t/8,d0=(t%8)*4;

@@ -1,7 +1,11 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: MIT AND Apache-2.0
 // PLE formulas/BF16 boundaries from TensorFold glue.py at
 // 191188075bca56a7c71074a79375eb4c1cb22e1c. Copyright (c) 2026 TensorFold
 // contributors; retained MIT notice in third_party/TensorFold-LICENSE.
+// Current constant dispatch and affine4 word/layout flow follow frozen
+// v0.6.1 17c73e189f5e6a5304cda7ea37f086f9c49b4788; retain its
+// third_party/tensorfold-v061-path/{LICENSE,NOTICE}. The retained original
+// _ple_embed TTGIR/PTX describes separate vector stores and column sums.
 // Native CUDA, bounded C17 submission, fault and candidate ownership: LIE.
 #include "cuda_ple_internal.h"
 #include <cuda_runtime.h>
@@ -23,23 +27,39 @@ __device__ float block_sum(float v,float *scratch) {
     v=scratch[t%4];v=__fadd_rn(v,__shfl_xor_sync(0xffffffffu,v,2));v=__fadd_rn(v,__shfl_xor_sync(0xffffffffu,v,1));__syncthreads();return v;
 }
 __device__ float square4(const float *v) { return __fmaf_rn(v[3],v[3],__fmaf_rn(v[2],v[2],__fmaf_rn(v[0],v[0],__fmul_rn(v[1],v[1])))); }
-__global__ void embed(lie_cuda_ple_args a) {
+template<unsigned HEADS,unsigned DH> __global__ void embed(lie_cuda_ple_args a) {
     if(flag(a,LIE_PLE_UPSTREAM_STATUS)) { fault(a,LIE_PLE_EMBED_STATUS,LIE_PLE_UPSTREAM);return; }
-    size_t row=(size_t)blockIdx.x*a.heads+blockIdx.y;unsigned lane=threadIdx.x,groups=a.head_dim/32;
+    const unsigned heads=HEADS?HEADS:a.heads,dh=DH?DH:a.head_dim;
+    size_t row=(size_t)blockIdx.x*heads+blockIdx.y;unsigned lane=threadIdx.x,groups=dh/32,g0=lane/4;
+    // Original words[8,4] layout: each lane reads one packed word. The
+    // shared reshape also supplies the original columns[32] group-sum face.
+    __shared__ unsigned words[32];
+    unsigned word=g0<groups?((const unsigned*)a.buffers[LIE_PLE_WORDS].data)[row*(dh/8)+lane]:0;
+    words[lane]=word;__syncwarp();
+    float scale=g0<groups?load_bf(a,LIE_PLE_SCALES,row*groups+g0):0;
+    float bias=g0<groups?load_bf(a,LIE_PLE_BIASES,row*groups+g0):0;
+    float vector[8];bool bad=!isfinite(scale)||!isfinite(bias);
+#pragma unroll
+    for(unsigned j=0;j<8;++j) {
+        vector[j]=bf(__fmaf_rn((float)((word>>(j*4))&15),scale,bias));
+        bad|=!isfinite(vector[j]);
+    }
+    if(__any_sync(0xffffffffu,bad)) { fault(a,LIE_PLE_EMBED_STATUS,LIE_PLE_EMBED);return; }
+#pragma unroll
+    for(unsigned j=0;j<8;++j)if(g0<groups)put(a,LIE_PLE_X,row*dh+lane*8+j,vector[j]);
     for(unsigned g=0;g<groups;++g) {
-        size_t element=row*a.head_dim+g*32+lane;
-        unsigned q=(((const unsigned*)a.buffers[LIE_PLE_WORDS].data)[element/8]>>((element%8)*4))&15;
+        unsigned q=(words[g*4+lane/8]>>((lane%8)*4))&15;
         float s=load_bf(a,LIE_PLE_SCALES,row*groups+g),b=load_bf(a,LIE_PLE_BIASES,row*groups+g),v=bf(__fmaf_rn((float)q,s,b));
-        if(__any_sync(0xffffffffu,!isfinite(s)||!isfinite(b)||!isfinite(v))) { fault(a,LIE_PLE_EMBED_STATUS,LIE_PLE_EMBED);continue; }
-        put(a,LIE_PLE_X,element,v);float sum=warp_sum(v);
+        float sum=warp_sum(v);
         if(!lane)((float*)a.buffers[LIE_PLE_XS].data)[row*groups+g]=sum;
         if(!isfinite(sum))fault(a,LIE_PLE_EMBED_STATUS,LIE_PLE_EMBED);
     }
 }
-template<unsigned D> __global__ void gate(lie_cuda_ple_args a) {
+template<unsigned D,unsigned S> __global__ void gate(lie_cuda_ple_args a) {
     unsigned inherited=flag(a,LIE_PLE_EMBED_STATUS);if(inherited) { fault(a,LIE_PLE_GATE_STATUS,inherited);return; }
-    __shared__ float scratch[4];unsigned row=blockIdx.x,t=threadIdx.x,dims=D?D:a.dims;size_t base=(size_t)row*a.streams*dims;
-    for(unsigned s=0;s<a.streams;++s) {
+    __shared__ float scratch[4];unsigned row=blockIdx.x,t=threadIdx.x,dims=D?D:a.dims,streams=S?S:a.streams;size_t base=(size_t)row*streams*dims;
+#pragma unroll
+    for(unsigned s=0;s<streams;++s) {
         float kss=0,qss=0;bool invalid=false;
         for(unsigned c=0;c<dims/512;++c) {
             float k[4],h[4];
@@ -76,27 +96,43 @@ template<unsigned D> __global__ void gate(lie_cuda_ple_args a) {
             gss=__fadd_rn(gss,block_sum(square4(v),scratch));
         }
         if(__syncthreads_or(invalid||!isfinite(gss))) { fault(a,LIE_PLE_GATE_STATUS,LIE_PLE_GATE);return; }
-        if(!t)((float*)a.buffers[LIE_PLE_PSS].data)[row*a.streams+s]=gss;
+        if(!t)((float*)a.buffers[LIE_PLE_PSS].data)[row*streams+s]=gss;
     }
 }
-__device__ float normed(const lie_cuda_ple_args &a,unsigned row,unsigned e) {
-    float pss=load_f(a,LIE_PLE_PSS,(size_t)row*a.streams+e/a.dims),n=load_f(a,LIE_PLE_NC,e);
-    return bf(__fmul_rn(__fmul_rn(load_bf(a,LIE_PLE_GATED,(size_t)row*a.streams*a.dims+e),div_full(1.f,root(__fmaf_rn(pss,__fdiv_rn(1.f,(float)a.dims),a.epsilon)))),n));
-}
-__global__ void conv(lie_cuda_ple_args a) {
+template<unsigned D,unsigned S,unsigned TAPS,unsigned DIL> __global__ void conv(lie_cuda_ple_args a) {
     unsigned inherited=flag(a,LIE_PLE_GATE_STATUS);if(inherited) { fault(a,LIE_PLE_STATUS,inherited);return; }
-    unsigned row=blockIdx.x,wide=a.streams*a.dims,nt=(a.taps-1)*a.dilation;bool invalid=false;float out[4],own[4];
+    const unsigned dims=D?D:a.dims,streams=S?S:a.streams,taps=TAPS?TAPS:a.taps,dil=DIL?DIL:a.dilation;
+    unsigned row=blockIdx.x,wide=streams*dims,nt=(taps-1)*dil,base=blockIdx.y*512+threadIdx.x*4,stream_index=blockIdx.y*512/dims;
+    bool invalid=false;float acc[4]={},n[4],out[4],own[4];
 #pragma unroll
     for(unsigned j=0;j<4;++j) {
-        unsigned e=blockIdx.y*512+threadIdx.x*4+j;float acc=0,n=load_f(a,LIE_PLE_NC,e);invalid|=!isfinite(n);
-        for(unsigned tap=0;tap<a.taps;++tap) {
-            unsigned at=row+tap*a.dilation;float x=at<nt?load_bf(a,LIE_PLE_TAIL,(size_t)at*wide+e):normed(a,at-nt,e),w=load_bf(a,LIE_PLE_CW,(size_t)e*a.taps+tap);
-            invalid|=!isfinite(x)||!isfinite(w);acc=__fadd_rn(acc,__fmul_rn(w,x));
+        n[j]=load_f(a,LIE_PLE_NC,base+j);invalid|=!isfinite(n[j]);
+    }
+    // Original static tap loop encloses the complete BLOCK vector. The RMS
+    // factor is shared by all four lane components, including current rows.
+#pragma unroll
+    for(unsigned tap=0;tap<taps;++tap) {
+        unsigned at=row+tap*dil;float inv=0;
+        if(at>=nt) {
+            float pss=load_f(a,LIE_PLE_PSS,(size_t)(at-nt)*streams+stream_index);
+            inv=div_full(1.f,root(__fmaf_rn(pss,__fdiv_rn(1.f,(float)dims),a.epsilon)));
         }
-        float cv=bf(acc),act=bf(div_full(cv,__fadd_rn(1.f,exp_approx(-cv))));
+#pragma unroll
+        for(unsigned j=0;j<4;++j) {
+            unsigned e=base+j;float x=at<nt?load_bf(a,LIE_PLE_TAIL,(size_t)at*wide+e):
+                bf(__fmul_rn(__fmul_rn(load_bf(a,LIE_PLE_GATED,(size_t)(at-nt)*wide+e),inv),n[j]));
+            float w=load_bf(a,LIE_PLE_CW,(size_t)e*taps+tap);
+            invalid|=!isfinite(x)||!isfinite(w);acc[j]=__fadd_rn(acc[j],__fmul_rn(w,x));
+        }
+    }
+    float pss=load_f(a,LIE_PLE_PSS,(size_t)row*streams+stream_index);
+    float own_inv=div_full(1.f,root(__fmaf_rn(pss,__fdiv_rn(1.f,(float)dims),a.epsilon)));
+#pragma unroll
+    for(unsigned j=0;j<4;++j) {
+        unsigned e=base+j;float cv=bf(acc[j]),act=bf(div_full(cv,__fadd_rn(1.f,exp_approx(-cv))));
         float g=load_bf(a,LIE_PLE_GATED,(size_t)row*wide+e),ple=bf(__fadd_rn(g,act)),h=load_bf(a,LIE_PLE_H,(size_t)row*wide+e);
-        out[j]=bf(__fadd_rn(h,ple));own[j]=normed(a,row,e);
-        invalid|=!isfinite(acc)||!isfinite(cv)||!isfinite(act)||!isfinite(ple)||!isfinite(h)||!isfinite(out[j])||!isfinite(own[j]);
+        out[j]=bf(__fadd_rn(h,ple));own[j]=bf(__fmul_rn(__fmul_rn(g,own_inv),n[j]));
+        invalid|=!isfinite(acc[j])||!isfinite(cv)||!isfinite(act)||!isfinite(ple)||!isfinite(h)||!isfinite(out[j])||!isfinite(own[j]);
     }
     if(__syncthreads_or(invalid)) { fault(a,LIE_PLE_STATUS,LIE_PLE_CONV);return; }
 #pragma unroll
@@ -111,15 +147,29 @@ lie_status result(cudaError_t c,lie_error *e) { if(c==cudaSuccess)return LIE_OK;
 }
 extern "C" lie_status lie_cuda_ple_embed(const lie_cuda_ple_args *a,lie_error *e) {
     cudaStream_t s=(cudaStream_t)a->stream;cudaError_t c=cudaMemsetAsync(a->buffers[LIE_PLE_EMBED_STATUS].data,0,4,s);
-    if(c==cudaSuccess) { embed<<<dim3(a->rows,a->heads),32,0,s>>>(*a);c=cudaGetLastError(); }return result(c,e);
+    if(c==cudaSuccess) {
+        if(a->heads==16 && a->head_dim==160)embed<16,160><<<dim3(a->rows,16),32,0,s>>>(*a);
+        else embed<0,0><<<dim3(a->rows,a->heads),32,0,s>>>(*a);
+        c=cudaGetLastError();
+    }return result(c,e);
 }
 extern "C" lie_status lie_cuda_ple_gate(const lie_cuda_ple_args *a,lie_error *e) {
     cudaStream_t s=(cudaStream_t)a->stream;cudaError_t c=cudaMemsetAsync(a->buffers[LIE_PLE_GATE_STATUS].data,0,4,s);
-    if(c==cudaSuccess) { if(a->dims==2560)gate<2560><<<a->rows,128,0,s>>>(*a);else gate<0><<<a->rows,128,0,s>>>(*a);c=cudaGetLastError(); }return result(c,e);
+    if(c==cudaSuccess) {
+        if(a->dims==2560 && a->streams==4)gate<2560,4><<<a->rows,128,0,s>>>(*a);
+        else if(a->dims==2560)gate<2560,0><<<a->rows,128,0,s>>>(*a);
+        else gate<0,0><<<a->rows,128,0,s>>>(*a);
+        c=cudaGetLastError();
+    }return result(c,e);
 }
 extern "C" lie_status lie_cuda_ple_conv(const lie_cuda_ple_args *a,lie_error *e) {
     cudaStream_t s=(cudaStream_t)a->stream;cudaError_t c=cudaMemsetAsync(a->buffers[LIE_PLE_STATUS].data,0,4,s);
-    if(c==cudaSuccess) { conv<<<dim3(a->rows,a->streams*a->dims/512),128,0,s>>>(*a);c=cudaGetLastError(); }return result(c,e);
+    if(c==cudaSuccess) {
+        if(a->dims==2560 && a->streams==4 && a->taps==4 && a->dilation==3)
+            conv<2560,4,4,3><<<dim3(a->rows,20),128,0,s>>>(*a);
+        else conv<0,0,0,0><<<dim3(a->rows,a->streams*a->dims/512),128,0,s>>>(*a);
+        c=cudaGetLastError();
+    }return result(c,e);
 }
 extern "C" lie_status lie_cuda_ple_prefix(const lie_cuda_ple_args *a,uint32_t keep,lie_cuda_span out,lie_error *e) {
     size_t n=(size_t)(a->taps-1)*a->dilation*a->streams*a->dims;if(!n)return LIE_OK;

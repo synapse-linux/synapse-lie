@@ -58,6 +58,10 @@ Router source now also restores compiler-inferred warp grids and stages4/3,
 with three/two shared buffers and the shared C17 opt-in owner. Extended MoE
 arguments require coherent rebuilds. Generated-layout and performance acceptance
 remain deferred; [source mapping and remaining work](docs/CUDA-ROUTER-PIPELINE.md).
+Selected PLE and attention now restore original compile-time model constants
+and native serial storage selects the current BF16 chunk operand order used
+by multi. Source remains uncompiled/unqualified; tests are postponed.
+[Source changes and limits](docs/CUDA-PLE-ATTN-SOURCE.md).
 
 The earlier qualified serial loader selected the original C17 O_DIRECT Reader for raw
 embedding upload: 64 MiB pieces, two pinned slots, alternating event reuse and

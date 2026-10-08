@@ -155,6 +155,18 @@ the actual-client checklist above; they do not replace its acceptance gates.
   the extended MoE ABI and source are uncompiled/unqualified.
 - [ ] Actual original router generated shared layout/ldmatrix/waits/instruction
   correspondence; grouped projection setup/dispatch installed acceptance.
+- [x] Selected PLE heads16/DH160 word/layout flow, D2560/S4 gate constants and
+  taps4/dilation3 vector convolution source; BF16 boundaries and separate tap
+  multiply/add remain. Complete-head nonfinite rejection is an explicit guard
+  change; source is uncompiled/unrun.
+- [x] Attention BITS0/8 and rotary MODE constants, QSA pooling MODE and selected
+  ratio4/top512/IDW2052 selection source dispatch, with existing stream/loan
+  ownership and numerical geometry; uncompiled/unqualified.
+- [x] Native serial storage selects the current shared attention body's BF16
+  kWidth2 order used by multi; KV8 and historical standalone order stay.
+- [ ] Actual current serial compiler layout, generated instruction and numerical
+  acceptance for the new PLE/attention source; historical component results do
+  not qualify this checkpoint.
 - [ ] Finish the selected-path numerical-operation and launch/source audit;
   QMM body review and constructor/storage/request review do not establish
   whole-engine parity. Standalone unsummed/unknown-shape paths remain separate.
@@ -170,6 +182,7 @@ the actual-client checklist above; they do not replace its acceptance gates.
 [Current separate HC geometry](CUDA-HC.md).
 [Current selected MoE source](CUDA-MOE.md).
 [Current router source mapping and remaining generated-code gates](CUDA-ROUTER-PIPELINE.md).
+[Current PLE and attention source constants and remaining gates](CUDA-PLE-ATTN-SOURCE.md).
 
 Grammar, probability capture, sampling/reduction and copy-drafting source
 ports are present in the shared implementation and selected request path;

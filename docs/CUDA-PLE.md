@@ -1,4 +1,10 @@
+<!-- SPDX-License-Identifier: MIT -->
 # PLE: sparse host rows and GPU candidates
+
+The [current source conversion](CUDA-PLE-ATTN-SOURCE.md) specializes the selected
+embedding, gate and vector convolution constants and restores the original
+packed-word/store/sum flow. It is uncompiled/unrun; the historical component
+qualification below does not extend to this source. Tests remain postponed.
 
 The shared C17 PLE path consists of immutable token indexing, metadata-only
 weight bindings, bounded sparse row reads and an ordered CUDA branch. It is
