@@ -31,7 +31,24 @@ def generate(root):
         return result
     def old(name,needle,**kwargs):return take('pytorch-9186a08b2c-candidates','aten/src/ATen/'+name,needle,**kwargs)
     def raw(name,needle,**kwargs):return take('pytorch-9186a08b2c-logprobs','aten/src/ATen/native/cuda/'+name,needle,**kwargs)
-    def macro(name,body):return '#define '+name+' '+body.replace('\n',' \\\n')+'\n'
+    def macro(name,body):
+        body=body.replace('#pragma unroll', '_Pragma("unroll")')
+        return '#define '+name+' '+body.replace('\n',' \\\n')+'\n'
+    # The strided cast worklet also needs the original dtype-aware overloads.
+    dynamic = 'using c10::ScalarType;\n'
+    dynamic += old('native/cuda/CUDALoops.cuh',
+        'template <typename traits, typename func_t, typename index_t, size_t... I>')+'\n'
+    dynamic += old('native/cuda/CUDALoops.cuh', '''template <
+    typename func_t,
+    typename index_t,
+    typename traits = function_traits<func_t>>
+C10_HOST_DEVICE typename traits::result_type invoke(
+    const func_t& f,
+    char* const C10_RESTRICT data[],
+    const index_t strides[],
+    const ScalarType dtypes[],''')+'\n'
+    anchor = 'template<typename arg1_t, typename arg2_t, typename return_t, typename func_t>'
+    base = base.replace(anchor, dynamic+anchor, 1)
     # Original noncontiguous dynamic CUDA cast, rather than assuming contiguity.
     loops=text('pytorch-9186a08b2c-candidates','aten/src/ATen/native/cuda/CUDALoops.cuh')
     start=loops.index('launch_legacy_kernel<128, 4>(numel, [=] GPU_LAMBDA(int idx)')
@@ -68,7 +85,7 @@ def generate(root):
     return cudaGetLastError();
 }
 }}
-inline auto original_bool_copy_worklet() {using scalar_t=bool;return '''+old('native/cuda/Copy.cu','[] GPU_LAMBDA(scalar_t x)')+''';}
+'''+macro('LIE_ORIGINAL_BOOL_COPY_WORKLET',old('native/cuda/Copy.cu','[] GPU_LAMBDA(scalar_t x)'))+'''
 }
 #endif
 '''
@@ -77,6 +94,12 @@ inline auto original_bool_copy_worklet() {using scalar_t=bool;return '''+old('na
  * BSD3 notices in retained PyTorch source capsules. */
 #ifndef LIE_CUDA_GRAMMAR_INDEX_PINNED_CUH
 #define LIE_CUDA_GRAMMAR_INDEX_PINNED_CUH
+#define C10_LAUNCH_BOUNDS_2(nt,nb) __launch_bounds__(nt,nb)
+#define C10_DEVICE __device__
+#define CUDA_KERNEL_ASSERT(cond) \\
+  if(__builtin_expect(!static_cast<bool>(cond),0)) { \\
+    __assert_fail(#cond,__FILE__,static_cast<unsigned int>(__LINE__),__func__); \\
+  }
 namespace lie_grammar_index_pinned {
 constexpr int launch_bound2=4;
 '''

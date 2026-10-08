@@ -16,7 +16,8 @@ struct lie_kernel_setup {
 static lie_status fail(lie_error *e,lie_status r,const char *s) {if(e)snprintf(e->message,sizeof(e->message),"%s",s);return r;}
 static int span(const void *p,uint64_t n,size_t a) {uintptr_t x=(uintptr_t)p;return x && !(x%a) && n<=SIZE_MAX && n<=UINTPTR_MAX-x;}
 static int overlap(const void *a,uint64_t n,const void *b,uint64_t m) {
-    if(!a || !b || !n || !m)return 0;uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;return x<=y?y-x<n:x-y<m;
+    if(!a || !b || !n || !m)return 0;
+    uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;return x<=y?y-x<n:x-y<m;
 }
 static int destination(lie_kernel_setup *p,const void *out,uint64_t n,size_t a) {
     return span(out,n,a) && !overlap(p,sizeof(*p),out,n) &&

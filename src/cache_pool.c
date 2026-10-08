@@ -322,7 +322,8 @@ static lie_status retire_locked(lie_cache_pool *p,uint32_t qi,lie_cache_buffer v
     }
     p->status.allocated_bytes-=b->bytes;p->status.requested_bytes-=b->requested;
     b->requested=0;b->uses=0;b->retiring=0;b->first_event=0;
-    if(!b->pending)free_block(p,bi);return LIE_OK;
+    if(!b->pending)free_block(p,bi);
+    return LIE_OK;
 }
 lie_status lie_cache_pool_retire(lie_cache_pool *p,lie_cache_buffer v,lie_error *e) {
     lie_status s=enter(p,0,1,e);if(s!=LIE_OK)return s;return leave(p,retire_locked(p,0,v,e));

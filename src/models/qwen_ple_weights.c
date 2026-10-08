@@ -106,7 +106,8 @@ lie_status lie_qwen_ple_weights_matrix(const lie_qwen_ple_weights *w,unsigned va
     return lie_affine4_read_rows(w->matrix[value],0,lie_affine4_rows(w->matrix[value]),out,bytes,e);
 }
 lie_status lie_qwen_ple_weights_check_views(lie_qwen_ple_weights *w,const lie_qwen_ple_constant_views *views,lie_error *e) {
-    if(!w)return fail(e,LIE_INVALID,"Missing PLE binding");w->checked=0;
+    if(!w)return fail(e,LIE_INVALID,"Missing PLE binding");
+    w->checked=0;
     if(!views)return fail(e,LIE_INVALID,"Missing original PLE constant views");
     lie_qwen_ngram_info ni;lie_status s=lie_qwen_ngram_get_info(w->ngram,&ni,e);if(s!=LIE_OK)return s;
     const uint64_t *expected[]={ni.multipliers,ni.offsets,ni.sizes};

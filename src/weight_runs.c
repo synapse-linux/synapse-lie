@@ -8,7 +8,8 @@
 typedef struct {uint32_t file,ordinal;lie_weight_run_item item;} entry;
 typedef struct {const lie_weight_file *file;uint32_t ordinal;} file_slot;
 static lie_status fail(lie_error *e,lie_status s,const char *m) {
-    if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s;
+    if(e)snprintf(e->message,sizeof(e->message),"%s",m);
+    return s;
 }
 static uint32_t slots(uint32_t n) {uint32_t count=2;while(count<2*n)count*=2;return count;}
 lie_status lie_weight_runs_workspace(uint32_t n,size_t *out,lie_error *e) {

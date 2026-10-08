@@ -8,10 +8,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 static lie_status fail(lie_error *e,lie_status s,const char *message) {
-    if(e)snprintf(e->message,sizeof(e->message),"%s",message);return s;
+    if(e)snprintf(e->message,sizeof(e->message),"%s",message);
+    return s;
 }
 static lie_status result(lie_cuda_graph_context *g,cudaError_t code,lie_error *e) {
-    if(code==cudaSuccess)return LIE_OK;g->failed=1;
+    if(code==cudaSuccess)return LIE_OK;
+    g->failed=1;
     return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
 }
 static lie_status check(lie_cuda_graph_context *g,uint32_t allow_failed,lie_error *e) {
@@ -94,7 +96,7 @@ lie_status lie_cuda_graph_capture_launch(lie_cuda_graph_context *g,lie_cuda_grap
 }
 lie_status lie_cuda_graph_context_abort(lie_cuda_graph_context *g,lie_error *e) {
     lie_status s=check(g,1,e);if(s!=LIE_OK)return s;lie_cuda_graph_capture *q=g->active;if(!q)return LIE_OK;
-    cudaStreamCaptureStatus state;s=result(g,cudaStreamIsCapturing((cudaStream_t)g->memory->capture,&state),e);if(s!=LIE_OK)return s;
+    enum cudaStreamCaptureStatus state;s=result(g,cudaStreamIsCapturing((cudaStream_t)g->memory->capture,&state),e);if(s!=LIE_OK)return s;
     if(state!=cudaStreamCaptureStatusNone) {
         cudaGraph_t graph=NULL;cudaError_t code=cudaStreamEndCapture((cudaStream_t)g->memory->capture,&graph);
         if(graph) {if(q->graph)return fail(e,LIE_BACKEND_FAILED,"Original graph abort retains another graph");q->graph=graph;}
@@ -123,7 +125,8 @@ lie_status lie_cuda_graph_context_snapshot(lie_cuda_graph_context *g,lie_cuda_gr
     s=lie_cache_pool_private_snapshot(g->memory->pool,&state.allocator,e);if(s!=LIE_OK)return s;*out=state;return LIE_OK;
 }
 lie_status lie_cuda_graph_context_close(lie_cuda_graph_context **out,lie_error *e) {
-    if(!out)return fail(e,LIE_INVALID,"Missing original graph context handle");lie_cuda_graph_context *g=*out;if(!g)return LIE_OK;
+    if(!out)return fail(e,LIE_INVALID,"Missing original graph context handle");
+    lie_cuda_graph_context *g=*out;if(!g)return LIE_OK;
     lie_status s=check(g,1,e);if(s!=LIE_OK)return s;if(g->active || g->references)return fail(e,LIE_INVALID,"Original graph context retains captures");
     if(g->pool.owner) {s=lie_cache_pool_private_close(g->memory->pool,&g->pool,e);if(s!=LIE_OK)return s;}
     if(g->registered) {--g->memory->graph_contexts;g->registered=0;}

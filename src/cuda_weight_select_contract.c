@@ -6,7 +6,8 @@
 #include <limits.h>
 #include <stdio.h>
 static lie_status fail(lie_error *e,const char *m) {
-    if(e)snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID;
+    if(e)snprintf(e->message,sizeof(e->message),"%s",m);
+    return LIE_INVALID;
 }
 lie_status lie_cuda_weight_select_plan(const lie_cuda_weight_select_args *a,lie_cuda_weight_select_sizes *out,lie_error *e) {
     if(!a || !out || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) || !a->source_rows || a->source_rows>1048576 ||

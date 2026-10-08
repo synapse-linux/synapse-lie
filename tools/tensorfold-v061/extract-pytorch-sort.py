@@ -79,6 +79,7 @@ constexpr int CUDA_NUM_THREADS=1024;
                    'template <>\nstruct IntDivider<unsigned int>'):
         header += take('cuda/detail/IntegerDivider.cuh', needle)
     header += '}namespace cub {namespace detail {\n'
+    header += 'template<class T> using cuda_type=lie_topk_pinned::at::cuda::cub::detail::cuda_type<T>;\n'
     for needle in ('template <int N> struct alignas(N) OpaqueType',
                    'template <> struct alignas(8) OpaqueType<8>'):
         header += take('cuda/cub.h', needle)

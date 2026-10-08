@@ -3,6 +3,12 @@
  * BSD3 notices in retained PyTorch source capsules. */
 #ifndef LIE_CUDA_GRAMMAR_INDEX_PINNED_CUH
 #define LIE_CUDA_GRAMMAR_INDEX_PINNED_CUH
+#define C10_LAUNCH_BOUNDS_2(nt,nb) __launch_bounds__(nt,nb)
+#define C10_DEVICE __device__
+#define CUDA_KERNEL_ASSERT(cond) \
+  if(__builtin_expect(!static_cast<bool>(cond),0)) { \
+    __assert_fail(#cond,__FILE__,static_cast<unsigned int>(__LINE__),__func__); \
+  }
 namespace lie_grammar_index_pinned {
 constexpr int launch_bound2=4;
 template<int nt, int vt, typename func_t>
@@ -35,7 +41,7 @@ template <int N> struct alignas(N) OpaqueType { char data[N]; };
     const char* const in_data = in_ptr + offsets[1]; \
  \
     int64_t offset = 0; \
-    #pragma unroll \
+    _Pragma("unroll") \
     for (int i = 0; i < num_indices; i++) { \
       int64_t index = *reinterpret_cast<int64_t*>(index_ptrs[i] + offsets[2]); \
       CUDA_KERNEL_ASSERT(-sizes[i] <= index && index < sizes[i] && "index out of bounds"); \

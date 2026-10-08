@@ -12,7 +12,8 @@ static int setup_span(const void *p,size_t n,size_t alignment) {
     uintptr_t v=(uintptr_t)p;return v && !(v%alignment) && n<=UINTPTR_MAX-v;
 }
 static int setup_overlap(const void *a,size_t na,const void *b,size_t nb) {
-    if(!a || !b)return 0;uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;return x<=y?y-x<na:x-y<nb;
+    if(!a || !b)return 0;
+    uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;return x<=y?y-x<na:x-y<nb;
 }
 static lie_status result(lie_cuda_memory *m,cudaError_t code,lie_error *e) {
     if(code==cudaSuccess)return LIE_OK;
@@ -29,7 +30,7 @@ static lie_status check(lie_cuda_memory *m,uint32_t failed,lie_error *e) {
 static lie_status allocate(void *ctx,uint64_t bytes,void **out,lie_error *e) {
     lie_cuda_memory *m=ctx;cudaError_t code;
     if(m->capture_active) {
-        cudaStreamCaptureMode mode=cudaStreamCaptureModeRelaxed;
+        enum cudaStreamCaptureMode mode=cudaStreamCaptureModeRelaxed;
         code=cudaThreadExchangeStreamCaptureMode(&mode);if(code!=cudaSuccess)return result(m,code,e);
         code=cudaMalloc(out,(size_t)bytes);
         cudaError_t restored=cudaThreadExchangeStreamCaptureMode(&mode);
@@ -110,7 +111,8 @@ static lie_status create(const lie_cuda_memory_options *o,uint32_t events,lie_cu
         lie_cache_pool_events callbacks={1,sizeof(callbacks),record_event,poll_event,wait_event,return_event};
         r=lie_cache_pool_create_queued(&o->pool,&ops,m,&callbacks,(uintptr_t)m->stream,3,events,&m->pool,e);
     } else r=lie_cache_pool_create(&o->pool,&ops,m,&m->pool,e);
-    if(r==LIE_OK)m->failed=0;return r;
+    if(r==LIE_OK)m->failed=0;
+    return r;
 }
 lie_status lie_cuda_memory_create(const lie_cuda_memory_options *o,lie_cuda_memory **out,lie_error *e) {return create(o,0,out,e);}
 lie_status lie_cuda_memory_create_queued(const lie_cuda_memory_options *o,uint32_t events,lie_cuda_memory **out,lie_error *e) {

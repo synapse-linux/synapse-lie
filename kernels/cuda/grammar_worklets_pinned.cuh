@@ -90,6 +90,7 @@ auto f=[xstart, xstep]GPU_LAMBDA(int64_t ind) -> scalar_t {
     return cudaGetLastError();
 }
 }}
-inline auto original_bool_copy_worklet() {using scalar_t=bool;return [] GPU_LAMBDA(scalar_t x) { return x; };}
+#define LIE_ORIGINAL_BOOL_COPY_WORKLET [] GPU_LAMBDA(scalar_t x) { return x; }
+
 }
 #endif

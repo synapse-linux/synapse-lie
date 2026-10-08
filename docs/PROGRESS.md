@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Complete native build integration in progress — 2026-10-08
+
+The dedicated `.158` build now configures the actual CMake `synapse-lie-bench`
+target in Release/SM121 with GCC 13.3, CUDA 13.3, two jobs and `BUILD_TESTING=OFF`.
+The first attempts exposed strict-C17 statement-layout diagnostics, missing
+`enum` tags for CUDA capture types, missing imported assertion/launch/type
+declarations, and absent original dtype-aware `invoke` overloads. Corrections
+preserve the original arithmetic, add the missing original overloads and update
+the generating scripts. Macro pragmas and CUDA extended-lambda placement now
+use compiler-supported syntax. The build retains its strict warning flags.
+
+Evidence and actual exits are in `evidence/native-integrated-ecf60aaf-r1/`:
+initial and r2 builds exit 2; r3 is still compiling the unchanged HC write/norm
+unit under the existing host-local lease. Its discovered fixes are staged in
+source for the next incremental build. There is one persistent source/build
+tree, no model payload read, no GPU device exposed and no test execution.
+Whole-target linking, inference correctness and performance remain open.
+
 ## Conversion closure priority corrected — 2026-10-08
 
 The owner identified excessive delay: source audits, refactoring and generated

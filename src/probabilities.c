@@ -16,7 +16,8 @@ struct lie_probabilities {
     uint32_t *present;
 };
 static lie_status fail(lie_error *e,lie_status r,const char *m) {
-    if(e)snprintf(e->message,sizeof(e->message),"%s",m);return r;
+    if(e)snprintf(e->message,sizeof(e->message),"%s",m);
+    return r;
 }
 static int overlap(const void *a,size_t n,const void *b,size_t m) {
     uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;return n && m && (x<=y?y-x<n:x-y<m);
@@ -93,10 +94,12 @@ lie_status lie_probabilities_vocabulary(lie_probabilities *p,uint32_t *out,lie_e
     *out=p->options.vocabulary;return LIE_OK;
 }
 lie_status lie_probabilities_release(lie_probabilities *p,lie_error *e) {
-    if(!p || !p->holds)return fail(e,LIE_INVALID,"Probability collector is not retained");--p->holds;return LIE_OK;
+    if(!p || !p->holds)return fail(e,LIE_INVALID,"Probability collector is not retained");
+    --p->holds;return LIE_OK;
 }
 lie_status lie_probabilities_close(lie_probabilities **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing probability collector close destination");
     lie_probabilities *p=*out;if(!p)return LIE_OK;
-    if(p->holds)return fail(e,LIE_INVALID,"Probability collector still has retained providers");free(p);*out=NULL;return LIE_OK;
+    if(p->holds)return fail(e,LIE_INVALID,"Probability collector still has retained providers");
+    free(p);*out=NULL;return LIE_OK;
 }

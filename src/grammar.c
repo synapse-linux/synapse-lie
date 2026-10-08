@@ -38,7 +38,8 @@ static int external(lie_grammar *p,const void *a,size_t n,size_t align) {return 
 static lie_status owner(lie_grammar *p,uint32_t allow_failed,lie_error *e) {
     if(!p || p->busy)return fail(e,LIE_INVALID,"Invalid or reentered original grammar owner");
     if(!pthread_equal(p->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Original grammar belongs to another owner thread");
-    if(p->failed && !allow_failed)return fail(e,LIE_BACKEND_FAILED,"Original reply grammar is failed");return LIE_OK;
+    if(p->failed && !allow_failed)return fail(e,LIE_BACKEND_FAILED,"Original reply grammar is failed");
+    return LIE_OK;
 }
 static lie_status poison(lie_grammar *p,lie_status r) {p->busy=0;if(r!=LIE_OK)p->failed=1;return r;}
 size_t lie_grammar_compiler_storage(void) {return sizeof(lie_grammar_compiler);}
@@ -89,10 +90,12 @@ lie_status lie_grammar_plan(const lie_grammar_options *o,uint32_t vocabulary,siz
 typedef struct {const unsigned char *at,*end;char *out;size_t size,limit;} choice_reader;
 static void blanks(choice_reader *j) {while(j->at<j->end && (*j->at==' ' || *j->at=='\n' || *j->at=='\r' || *j->at=='\t'))++j->at;}
 static int emit(choice_reader *j,const void *s,size_t n) {
-    if(n>j->limit-j->size)return 0;if(j->out)memcpy(j->out+j->size,s,n);j->size+=n;return 1;
+    if(n>j->limit-j->size)return 0;
+    if(j->out)memcpy(j->out+j->size,s,n);j->size+=n;return 1;
 }
 static int hex4(choice_reader *j,uint32_t *value) {
-    if(j->end-j->at<4)return 0;uint32_t x=0;
+    if(j->end-j->at<4)return 0;
+    uint32_t x=0;
     for(uint32_t i=0;i<4;++i){unsigned char c=*j->at++;uint32_t v;
         if(c>='0' && c<='9')v=c-'0';else if(c>='a' && c<='f')v=c-'a'+10;else if(c>='A' && c<='F')v=c-'A'+10;else return 0;x=(x<<4)|v;}
     *value=x;return 1;
@@ -117,11 +120,13 @@ static int choice_string(choice_reader *j) {
         if(c=='"')return nonempty && emit(j,"\"",1);
         if(c<32)return 0;
         if(c=='\\') {
-            if(j->at==j->end)return 0;c=*j->at++;
+            if(j->at==j->end)return 0;
+            c=*j->at++;
             switch(c){case '"':case '\\':case '/':break;case 'b':c=8;break;case 'f':c=12;break;case 'n':c=10;break;case 'r':c=13;break;case 't':c=9;break;
             case 'u':if(!hex4(j,&c))return 0;
                 if(c>=0xd800 && c<=0xdbff){uint32_t low;if(j->end-j->at<2 || *j->at++!='\\' || *j->at++!='u' || !hex4(j,&low) || low<0xdc00 || low>0xdfff)return 0;c=0x10000+((c-0xd800)<<10)+low-0xdc00;}
-                else if(c>=0xdc00 && c<=0xdfff)return 0;break;
+                else if(c>=0xdc00 && c<=0xdfff)return 0;
+                break;
             default:return 0;}
         } else if(c>=128) {
             uint32_t extra,min;
@@ -182,7 +187,8 @@ lie_status lie_grammar_create(lie_grammar_compiler *c,const lie_grammar_spec *s,
     if(c->refs==UINT32_MAX)r=fail(e,LIE_RESOURCE_LIMIT,"Original grammar constraint count overflow");
     if(r==LIE_OK && s->kind==LIE_GRAMMAR_CHOICE){r=choices(c,s,&choice,&length,e);text=choice;}
     if(r==LIE_OK)r=lie_xgrammar_compile(c->backend,s->kind,text,length,&p->matcher,&p->compiled_bytes,e);
-    if(r==LIE_OK)++c->refs;pthread_mutex_unlock(&c->lock);free(choice);
+    if(r==LIE_OK)++c->refs;
+    pthread_mutex_unlock(&c->lock);free(choice);
     if(r!=LIE_OK){free(p);return r;}*out=p;return LIE_OK;
 }
 static lie_status terminated(lie_grammar *p,uint32_t *done,lie_error *e) {
@@ -232,7 +238,8 @@ lie_status lie_grammar_prepare(lie_grammar *p,const int32_t *tokens,const int32_
         p->parents[0]=-1;for(uint32_t i=1;i<n;++i)if(p->kept[i])p->parents[p->map[i]]=(int32_t)p->map[p->input_parents[i]];
         /* filled.sort(), then bits[filled], exactly original ascending order. */
         for(uint32_t i=0;i<n;++i)if(p->filled[i]){p->rows[at]=p->map[i];
-            if(filled!=n)memcpy(p->compact+(size_t)at*p->words,p->bits+(size_t)i*p->words,(size_t)p->words*4);++at;}}
+            if(filled!=n)memcpy(p->compact+(size_t)at*p->words,p->bits+(size_t)i*p->words,(size_t)p->words*4);
+            ++at;}}
     p->busy=0;++p->generation;++p->windows;p->input_rows+=n;p->kept_rows+=kept;p->masked_rows+=filled;
     *out=(lie_grammar_window){kept,filled,p->words,p->tokens,p->parents,p->rows,filled?(filled==n?p->bits:p->compact):NULL,p->generation};p->last=*out;return LIE_OK;
 }
@@ -285,7 +292,8 @@ lie_status lie_grammar_snapshot(lie_grammar *p,lie_grammar_status *out,lie_error
 lie_status lie_grammar_hold(lie_grammar *p,lie_error *e) {TRY(owner(p,0,e));if(p->holds==UINT32_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Original grammar hold count overflow");++p->holds;return LIE_OK;}
 lie_status lie_grammar_release(lie_grammar *p,lie_error *e) {TRY(owner(p,1,e));if(!p->holds)return fail(e,LIE_INVALID,"Original grammar has no retained loan");--p->holds;return LIE_OK;}
 lie_status lie_grammar_close(lie_grammar **at,lie_error *e) {
-    if(!span(at,sizeof(*at),_Alignof(lie_grammar *)))return fail(e,LIE_INVALID,"Invalid original grammar close");lie_grammar *p=*at;if(!p)return LIE_OK;
+    if(!span(at,sizeof(*at),_Alignof(lie_grammar *)))return fail(e,LIE_INVALID,"Invalid original grammar close");
+    lie_grammar *p=*at;if(!p)return LIE_OK;
     TRY(owner(p,1,e));if(p->holds || !external(p,at,sizeof(*at),_Alignof(lie_grammar *)))return fail(e,LIE_INVALID,"Original grammar is retained or close is aliased");
     TRY(lie_xgrammar_matcher_close(&p->matcher,e));lie_grammar_compiler *c=p->compiler;
     pthread_mutex_lock(&c->lock);--c->refs;pthread_mutex_unlock(&c->lock);free(p);*at=NULL;return LIE_OK;

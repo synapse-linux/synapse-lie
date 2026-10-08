@@ -41,7 +41,7 @@ template<class F>cudaError_t launch_grammar(const lie_cuda_grammar_point_args *a
 #include "grammar_worklets_pinned.cuh"
 namespace lie_grammar_pointwise_pinned {
 inline cudaError_t cast_strided_original(const lie_cuda_grammar_point_args *a,const lie_cuda_grammar_point_sizes *z) {
-    using namespace at::native;auto f=original_bool_copy_worklet();using arg0_t=bool;
+    using namespace at::native;using scalar_t=bool;auto f=LIE_ORIGINAL_BOOL_COPY_WORKLET;using arg0_t=bool;
     std::array<char*,2> data={(char *)a->output.data,(char *)a->inputs[0].data};std::array<c10::ScalarType,2> dtypes={c10::ScalarType::Bool,c10::ScalarType::Byte};
     const int64_t *strides[]={z->strides[0],z->strides[1]};OffsetCalculator<2> offset_calc((int)z->dimensions,z->shape,strides);
     auto loop=LIE_ORIGINAL_GRAMMAR_CAST_LEGACY;

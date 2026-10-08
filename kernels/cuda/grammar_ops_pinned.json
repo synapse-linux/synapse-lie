@@ -573,6 +573,24 @@
     {
       "capsule": "pytorch-9186a08b2c-candidates",
       "path": "aten/src/ATen/native/cuda/CUDALoops.cuh",
+      "needle": "template <typename traits, typename func_t, typename index_t, size_t... I>",
+      "context": null,
+      "kernel_guard_added": false,
+      "original_sha256": "114e94acf9691ddf0a656fb38d76355be0d24164f95d6d4d4c0911fd46f36efa",
+      "materialized_sha256": "114e94acf9691ddf0a656fb38d76355be0d24164f95d6d4d4c0911fd46f36efa"
+    },
+    {
+      "capsule": "pytorch-9186a08b2c-candidates",
+      "path": "aten/src/ATen/native/cuda/CUDALoops.cuh",
+      "needle": "template <\n    typename func_t,\n    typename index_t,\n    typename traits = function_traits<func_t>>\nC10_HOST_DEVICE typename traits::result_type invoke(\n    const func_t& f,\n    char* const C10_RESTRICT data[],\n    const index_t strides[],\n    const ScalarType dtypes[],",
+      "context": null,
+      "kernel_guard_added": false,
+      "original_sha256": "bf912cc855b8492180a0f15c260fab706f84f9c7a516c4151c02b667f8cadaab",
+      "materialized_sha256": "bf912cc855b8492180a0f15c260fab706f84f9c7a516c4151c02b667f8cadaab"
+    },
+    {
+      "capsule": "pytorch-9186a08b2c-candidates",
+      "path": "aten/src/ATen/native/cuda/CUDALoops.cuh",
       "needle": "NVIDIA noncontiguous dynamic-cast legacy lambda",
       "kernel_guard_added": false,
       "original_sha256": "49c572b4627e810d4b23668909d8a2920175089cb52e5b889f361475b9a0fea0",
@@ -712,9 +730,9 @@
       "materialized_sha256": "8500bcaf50e2cbfcfbc4d169c51634020a6f5ca8c278fa7ff9485dd876970925"
     }
   ],
-  "base_sha256": "773c5c0db9356eb5fb89beda9a46644e08c004d7c371dc0fc109ddd732e6a0ba",
-  "worklets_sha256": "7e71afd47c0518a04b4cb8fa3126c9920909d7f7e14dcf2ae41b7004562092cd",
-  "index_sha256": "1ef8e2e21805b604ea68d9ef1e7a21e08d8bfc26e08ecdc2ba9788376c1a7b75",
+  "base_sha256": "623a0f5fc5bd4441019f9213d826087d31ba06577035f60fdda6d9d0aa4565dd",
+  "worklets_sha256": "76943ebf988a1b0ed97b3044a801786690ee20f6f83f602b4a51b02ba826927e",
+  "index_sha256": "fddc1c4543c7c897c8b157f6db237f808651509d5da884f9a4c6fa48ae47e383",
   "private_dtype_facade_addition": "Byte=0 / original uint8 DynamicCast domain",
   "compiled": false,
   "tested": false,

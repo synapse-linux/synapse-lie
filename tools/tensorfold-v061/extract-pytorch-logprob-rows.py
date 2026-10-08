@@ -37,6 +37,13 @@ def generate(root):
  * Included after original private BF16 dtype and assertion facades. */
 #ifndef LIE_CUDA_LOGPROB_ROWS_PINNED_CUH
 #define LIE_CUDA_LOGPROB_ROWS_PINNED_CUH
+#ifndef CUDA_KERNEL_ASSERT
+#define LIE_LOGPROB_ROWS_LOCAL_ASSERT
+#define CUDA_KERNEL_ASSERT(cond) \\
+  if(__builtin_expect(!static_cast<bool>(cond),0)) { \\
+    __assert_fail(#cond,__FILE__,static_cast<unsigned int>(__LINE__),__func__); \\
+  }
+#endif
 namespace lie_logprob_rows_pinned {
 namespace cuda {namespace detail {
 template<class T,class I>struct TensorInfo {T *data;I sizes[25],strides[25];int dims;};
@@ -46,7 +53,7 @@ template<class T,class I>struct TensorInfo {T *data;I sizes[25],strides[25];int 
     header += '}}\n'
     header += take('pytorch-9186a08b2c-logprobs', 'aten/src/ATen/native/cuda/Indexing.cu',
                    'template <typename T, typename IndicesType, typename IndexType, int DstDim, int SrcDim, int IdxDim>\n__global__ void indexSelectSmallIndex', guard=True)
-    header += '}\n#endif\n'
+    header += '}\n#ifdef LIE_LOGPROB_ROWS_LOCAL_ASSERT\n#undef CUDA_KERNEL_ASSERT\n#undef LIE_LOGPROB_ROWS_LOCAL_ASSERT\n#endif\n#endif\n'
     return header, {'schema': 1, 'upstream_commit': original.PIN, 'definitions': records,
                     'header_sha256': hashlib.sha256(header.encode()).hexdigest(),
                     'scope': 'Original first-dimension contiguous BF16 index_select <=16 rows',

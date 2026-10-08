@@ -72,7 +72,8 @@ lie_status lie_stream_copy_prepare(lie_stream *p,uint32_t min_match,lie_error *e
 lie_status lie_stream_resources_get(lie_stream *p,lie_stream_resources *out,lie_error *e) {
     TRY(owner(p,e));if(!external(p,out,sizeof(*out),_Alignof(lie_stream_resources)))return fail(e,"Invalid original Stream resource result");
     lie_stream_resources r={.metadata_bytes=p->bytes+p->copy_bytes};
-    if(p->copies)TRY(lie_copy_index_snapshot(p->copies,&r.copies,e));*out=r;return LIE_OK;
+    if(p->copies)TRY(lie_copy_index_snapshot(p->copies,&r.copies,e));
+    *out=r;return LIE_OK;
 }
 lie_status lie_stream_copy_propose(lie_stream *p,const int32_t *fresh,uint32_t n,uint32_t room,const int32_t **out,uint32_t *count,lie_error *e) {
     TRY(owner(p,e));

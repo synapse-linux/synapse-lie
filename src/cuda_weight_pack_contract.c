@@ -2,7 +2,8 @@
 #include "lie/cuda_weight_pack.h"
 #include <stdio.h>
 static lie_status fail(lie_error *e,lie_status s,const char *m) {
-    if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s;
+    if(e)snprintf(e->message,sizeof(e->message),"%s",m);
+    return s;
 }
 static int span(lie_cuda_span s,uint64_t bytes,unsigned alignment) {
     uintptr_t p=(uintptr_t)s.data;

@@ -29,17 +29,20 @@ static lie_status fail(lie_error *e,lie_status r,const char *text) {if(e)snprint
 static const mj_value *member(mj_document *d,const mj_value *o,const char *key) {return mj_member(d,o,key);}
 static int equal(const mj_value *v,const char *s) {return v && v->kind==MJ_STRING && !strcmp(v->text,s);}
 static int uint_value(const mj_value *v,uint32_t *out) {
-    if(!v || v->kind!=MJ_NUMBER || !v->is_uint || v->integer>UINT32_MAX)return 0;*out=(uint32_t)v->integer;return 1;
+    if(!v || v->kind!=MJ_NUMBER || !v->is_uint || v->integer>UINT32_MAX)return 0;
+    *out=(uint32_t)v->integer;return 1;
 }
 static int boolean(const mj_value *v,uint32_t *out) {
-    if(!v || v->kind!=MJ_BOOL)return 0;*out=(uint32_t)v->integer;return 1;
+    if(!v || v->kind!=MJ_BOOL)return 0;
+    *out=(uint32_t)v->integer;return 1;
 }
 static int digest_value(const mj_value *v) {return v && v->kind==MJ_STRING && strlen(v->text)==64 && strspn(v->text,"0123456789abcdef")==64;}
 static int zero_option(const mj_value *v) {
     return !v || (v->kind==MJ_BOOL && !v->integer) || (v->kind==MJ_NUMBER && v->is_uint && !v->integer);
 }
 static int digest_match(const void *data,size_t bytes,const mj_value *v) {
-    if(!digest_value(v))return 0;lie_artifact_sha256 state;char actual[65];lie_artifact_sha256_init(&state);
+    if(!digest_value(v))return 0;
+    lie_artifact_sha256 state;char actual[65];lie_artifact_sha256_init(&state);
     lie_artifact_sha256_update(&state,data,bytes);lie_artifact_sha256_finish(&state,actual);return !strcmp(actual,v->text);
 }
 static lie_status read_file(lie_original_artifacts *p,int dir,const char *name,uint64_t maximum,char **out,size_t *bytes,lie_error *e) {
@@ -66,7 +69,8 @@ done:
 static lie_status read_json(lie_original_artifacts *p,int dir,const char *name,mj_document *d,char **text,size_t *bytes,uint32_t *reserved,lie_error *e) {
     if(PARSE_RESERVE>p->budget-p->bytes)return fail(e,LIE_RESOURCE_LIMIT,"Original artifact parser reserve exceeds budget");
     p->bytes+=PARSE_RESERVE;*reserved=1;lie_status r=read_file(p,dir,name,MIB,text,bytes,e);
-    if(r==LIE_OK)r=mj_parse(*text,*bytes,d,e);return r;
+    if(r==LIE_OK)r=mj_parse(*text,*bytes,d,e);
+    return r;
 }
 static void release_json(lie_original_artifacts *p,mj_document *d,char *text,size_t bytes,uint32_t reserved) {
     mj_close(d);if(text) {p->bytes-=bytes+1;free(text);}if(reserved)p->bytes-=PARSE_RESERVE;
@@ -89,7 +93,8 @@ done:if(close(fd) && r==LIE_OK)r=LIE_BACKEND_FAILED;return r;
 static lie_status ids(lie_original_artifacts *p,mj_document *d,const mj_value *v,uint32_t maximum,uint32_t vocabulary,
     const int32_t **out,uint32_t *count,lie_error *e) {
     if(!v || v->kind!=MJ_ARRAY || v->count>maximum)return fail(e,LIE_INVALID,"Invalid original marker sequence");
-    if(!v->count)return LIE_OK;uint64_t bytes=(uint64_t)v->count*4;
+    if(!v->count)return LIE_OK;
+    uint64_t bytes=(uint64_t)v->count*4;
     if(bytes>p->budget-p->bytes)return LIE_RESOURCE_LIMIT;
     int32_t *values=malloc((size_t)bytes);if(!values)return LIE_RESOURCE_LIMIT;
     for(uint32_t i=0;i<v->count;++i) {uint32_t n;if(!uint_value(mj_at(d,v,i),&n) || n>=vocabulary || n>INT32_MAX) {
@@ -206,10 +211,12 @@ lie_status lie_original_artifacts_open(const char *directory,const char *model,c
 lie_status lie_original_artifacts_get(lie_original_artifacts *p,lie_original_artifacts_view *out,lie_error *e) {
     if(!p || !out)return fail(e,LIE_INVALID,"Missing original artifact owner/view");
     if(!pthread_equal(p->creator,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Original artifacts belong to another thread");
-    if(p->failed)return fail(e,LIE_BACKEND_FAILED,"Original artifact startup failed");*out=p->view;return LIE_OK;
+    if(p->failed)return fail(e,LIE_BACKEND_FAILED,"Original artifact startup failed");
+    *out=p->view;return LIE_OK;
 }
 lie_status lie_original_artifacts_close(lie_original_artifacts **out,lie_error *e) {
-    if(!out)return fail(e,LIE_INVALID,"Missing original artifact handle");lie_original_artifacts *p=*out;if(!p)return LIE_OK;
+    if(!out)return fail(e,LIE_INVALID,"Missing original artifact handle");
+    lie_original_artifacts *p=*out;if(!p)return LIE_OK;
     if(!pthread_equal(p->creator,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Original artifacts belong to another thread");
     free((void *)p->view.openers);free((void *)p->view.assistant);free((void *)p->view.tokenizer_info);
     free((void *)p->bundle.parts.data);free((void *)p->bundle.finish.data);free(p);*out=NULL;return LIE_OK;

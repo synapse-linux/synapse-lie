@@ -102,6 +102,7 @@ struct IntDivider<unsigned int> {
   unsigned int shift;  // Shift amounts.
 };
 }namespace cub {namespace detail {
+template<class T> using cuda_type=lie_topk_pinned::at::cuda::cub::detail::cuda_type<T>;
 template <int N> struct alignas(N) OpaqueType { char data[N]; };
 template <> struct alignas(8) OpaqueType<8> { uint64_t data; };
 }}}namespace native {

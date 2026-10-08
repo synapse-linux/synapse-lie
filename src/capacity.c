@@ -63,7 +63,8 @@ lie_status lie_capacity_choose(const lie_capacity_plan *p,const lie_capacity_pee
             const lie_capacity_peer *v=peers+i;
             if(v->native_window!=o->native_window || v->requested_context!=o->requested_context || v->explicit_context!=o->explicit_context)
                 return fail(e,LIE_INVALID,"Capacity ranks have different native windows or context flags");
-            if(v->fitting<fitting)fitting=v->fitting;if(v->largest<biggest)biggest=v->largest;
+            if(v->fitting<fitting)fitting=v->fitting;
+            if(v->largest<biggest)biggest=v->largest;
         }
     }
     uint32_t target=o->requested_context>0?(uint32_t)o->requested_context:o->native_window;

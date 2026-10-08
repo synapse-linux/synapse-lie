@@ -5,6 +5,12 @@ The [conversion closure order](docs/ALGORITHM-PARITY.md#conversion-closure-prior
 now prioritizes one complete engine/benchmark integration build over repeated
 source audits or frontend work. Numerical and performance acceptance stays open.
 
+The first complete current native build is now running on the dedicated Spark
+(GCC 13.3 / CUDA 13.3, SM121, Release, two build jobs, tests disabled).
+Concrete integration fixes restore missing original dtype-aware cast overloads,
+CUDA macro/type declarations and strict C17 compilation. Successful whole-target
+linking and model validation are still pending; see [progress](docs/PROGRESS.md).
+
 Inference conversion now shares Triton-derived FP32 exp/division/sigmoid/SiLU
 across HC, attention, PLE and routing, preserving the original BF16 boundaries
 and original CUDA GDN/expert operations. Jinja/templates and text frontends are

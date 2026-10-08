@@ -6,7 +6,8 @@
 #include <math.h>
 #include <stdio.h>
 static lie_status fail(lie_error *e,const char *m) {
-    if(e)snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID;
+    if(e)snprintf(e->message,sizeof(e->message),"%s",m);
+    return LIE_INVALID;
 }
 lie_status lie_qwen_norm_classify_means(const double *means,uint32_t count,uint64_t payload,
     lie_qwen_norm_convention *out,lie_error *e) {

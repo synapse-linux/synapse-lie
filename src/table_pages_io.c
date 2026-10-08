@@ -102,7 +102,8 @@ lie_status lie_table_pages_io_snapshot(lie_table_pages_io *p,lie_table_pages_io_
     *out=p->state;out->live_scratch_bytes=atomic_load_explicit(&p->live_scratch,memory_order_acquire);return LIE_OK;
 }
 lie_status lie_table_pages_io_close(lie_table_pages_io **out,lie_error *e) {
-    if(!out)return fail(e,LIE_INVALID,"Missing table page startup handle");lie_table_pages_io *p=*out;if(!p)return LIE_OK;
+    if(!out)return fail(e,LIE_INVALID,"Missing table page startup handle");
+    lie_table_pages_io *p=*out;if(!p)return LIE_OK;
     lie_status r=owner(p,e);if(r!=LIE_OK)return r;r=lie_table_pages_io_step(p,e);if(r!=LIE_OK)return r;
     if(p->state.pending || p->state.retiring)return fail(e,LIE_INVALID,"Table page startup still retains actual reads or workers");
     if(p->pool) {r=lie_io_pool_close(&p->pool,e);if(r!=LIE_OK)return r;}

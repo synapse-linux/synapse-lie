@@ -39,7 +39,8 @@ struct lie_weight_ahead {
     unsigned char storage[];
 };
 static lie_status fail(lie_error *e,lie_status s,const char *m) {
-    if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s;
+    if(e)snprintf(e->message,sizeof(e->message),"%s",m);
+    return s;
 }
 static lie_status owner(lie_weight_ahead *p,lie_error *e) {
     if(!p)return fail(e,LIE_INVALID,"Missing original weight read-ahead owner");
@@ -60,7 +61,8 @@ static uint32_t lookup(lie_weight_ahead *p,uint64_t key,uint32_t *position) {
         if(entry==NONE) {if(empty==NONE)empty=at;continue;}
         if(p->items[entry-1].item.key==key) {if(position)*position=at;return entry-1;}
     }
-    if(position)*position=empty;return NONE;
+    if(position)*position=empty;
+    return NONE;
 }
 lie_status lie_weight_ahead_plan(const lie_weight_ahead_options *o,lie_weight_ahead_sizes *out,lie_error *e) {
     if(!o || !out || !o->max_items || o->max_items>1048576)
@@ -76,7 +78,8 @@ lie_status lie_weight_ahead_plan(const lie_weight_ahead_options *o,lie_weight_ah
 }
 static lie_status checked(lie_status s,lie_error *e) {
     if((unsigned)s>LIE_RESOURCE_LIMIT)return fail(e,LIE_BACKEND_FAILED,"Invalid weight read-ahead backend status");
-    if(e)e->message[sizeof(e->message)-1]=0;return s;
+    if(e)e->message[sizeof(e->message)-1]=0;
+    return s;
 }
 static void *worker(void *context) {
     lie_weight_ahead *p=context;pthread_mutex_lock(&p->mutex);
@@ -236,7 +239,8 @@ lie_status lie_weight_ahead_take(lie_weight_ahead *p,uint64_t key,lie_weight_ten
 const void *lie_weight_tensor_data(const lie_weight_tensor *t) {return t && t->state==ITEM_LOAN?t->data:NULL;}
 size_t lie_weight_tensor_bytes(const lie_weight_tensor *t) {return t && t->state==ITEM_LOAN?t->bytes:0;}
 lie_status lie_weight_tensor_release(lie_weight_tensor **out,lie_error *e) {
-    if(!out)return fail(e,LIE_INVALID,"Missing weight tensor loan handle");lie_weight_tensor *t=*out;if(!t)return LIE_OK;
+    if(!out)return fail(e,LIE_INVALID,"Missing weight tensor loan handle");
+    lie_weight_tensor *t=*out;if(!t)return LIE_OK;
     lie_status s=owner(t->ahead,e);if(s!=LIE_OK)return s;
     if(t->state!=ITEM_LOAN)return fail(e,LIE_INVALID,"Weight tensor is not a consumer loan");
     --t->ahead->runs[t->run].loans;--t->ahead->loans;t->state=ITEM_DROPPED;t->data=NULL;t->bytes=0;*out=NULL;return LIE_OK;
@@ -249,7 +253,8 @@ lie_status lie_weight_tensor_retire_ordered(lie_weight_tensor **out,lie_error *e
     if(!p->backend.ordered_consumers)return fail(e,LIE_UNSUPPORTED,"Weight backend has no recorded consumer retirement");
     p->entered=1;future *f=p->runs+t->run;
     s=checked(p->backend.discard(p->backend.context,f->packet,t->ordinal,e),e);p->entered=0;
-    if(s!=LIE_OK)return s;t->cut_retired=1;
+    if(s!=LIE_OK)return s;
+    t->cut_retired=1;
     return lie_weight_tensor_release(out,e);
 }
 lie_status lie_weight_ahead_drop(lie_weight_ahead *p,const uint64_t *keys,uint32_t count,lie_error *e) {
@@ -285,7 +290,8 @@ static lie_status collect(lie_weight_ahead *p,uint32_t wait,lie_error *e) {
             lie_weight_tensor *t=p->items+at;
             if(t->state==ITEM_DROPPED && !t->cut_retired) {
                 lie_status s=checked(p->backend.discard(p->backend.context,f->packet,t->ordinal,e),e);
-                if(s!=LIE_OK)return s;t->cut_retired=1;
+                if(s!=LIE_OK)return s;
+                t->cut_retired=1;
             }
         }
         if(!f->source_retired) {

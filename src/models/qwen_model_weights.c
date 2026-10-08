@@ -148,7 +148,8 @@ lie_status lie_qwen_model_weights_norm(const lie_qwen_model_weights *w,lie_qwen_
     *out=w->norm;return LIE_OK;
 }
 void lie_qwen_model_weights_revoke(lie_qwen_model_weights *w) {
-    if(!w)return;w->verified=0;memset(&w->norm,0,sizeof(w->norm));
+    if(!w)return;
+    w->verified=0;memset(&w->norm,0,sizeof(w->norm));
     for(uint32_t i=0;i<w->config.ple_count;++i)lie_qwen_ple_weights_uncheck(w->ple[i]);
 }
 lie_status lie_qwen_model_weights_accept_gpu_norm(lie_qwen_model_weights *w,const lie_qwen_norm_convention *norm,lie_error *e) {

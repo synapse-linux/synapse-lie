@@ -15,7 +15,8 @@ struct lie_copy_index {
     int32_t *keys,*proposal;
 };
 static lie_status fail(lie_error *e,lie_status r,const char *m) {
-    if(e)snprintf(e->message,sizeof(e->message),"%s",m);return r;
+    if(e)snprintf(e->message,sizeof(e->message),"%s",m);
+    return r;
 }
 static int overlap(const void *a,size_t n,const void *b,size_t m) {
     uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;return n && m && (x<=y?y-x<n:x-y<m);
@@ -25,7 +26,8 @@ static int external(lie_copy_index *p,const void *v,size_t n,size_t align) {
     return (!n || (v && !(x%align) && n<=UINTPTR_MAX-x)) && !overlap(p,p->bytes,v,n);
 }
 static int add_product(uint64_t *total,uint64_t n,uint64_t width) {
-    if(width && n>(UINT64_MAX-*total)/width)return 0;*total+=n*width;return 1;
+    if(width && n>(UINT64_MAX-*total)/width)return 0;
+    *total+=n*width;return 1;
 }
 static lie_status geometry(const lie_copy_index_options *o,size_t *bytes,size_t *buckets,uint32_t *limit,lie_error *e) {
     if(!o || o->abi_version!=LIE_COPY_INDEX_ABI || o->struct_bytes!=sizeof(*o) || !o->max_context || !o->min_match || !o->max_nodes)

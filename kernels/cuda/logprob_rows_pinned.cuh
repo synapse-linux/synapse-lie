@@ -5,6 +5,13 @@
  * Included after original private BF16 dtype and assertion facades. */
 #ifndef LIE_CUDA_LOGPROB_ROWS_PINNED_CUH
 #define LIE_CUDA_LOGPROB_ROWS_PINNED_CUH
+#ifndef CUDA_KERNEL_ASSERT
+#define LIE_LOGPROB_ROWS_LOCAL_ASSERT
+#define CUDA_KERNEL_ASSERT(cond) \
+  if(__builtin_expect(!static_cast<bool>(cond),0)) { \
+    __assert_fail(#cond,__FILE__,static_cast<unsigned int>(__LINE__),__func__); \
+  }
+#endif
 namespace lie_logprob_rows_pinned {
 namespace cuda {namespace detail {
 template<class T,class I>struct TensorInfo {T *data;I sizes[25],strides[25];int dims;};
@@ -66,4 +73,8 @@ __global__ void indexSelectSmallIndex(const uint32_t *lie_guard, cuda::detail::T
   }
 }
 }
+#ifdef LIE_LOGPROB_ROWS_LOCAL_ASSERT
+#undef CUDA_KERNEL_ASSERT
+#undef LIE_LOGPROB_ROWS_LOCAL_ASSERT
+#endif
 #endif
