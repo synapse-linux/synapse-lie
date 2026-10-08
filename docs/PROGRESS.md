@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Checkpoint key prefix source conversion — 2026-10-09
+
+The C17 weight binder now repeats the pinned `weights.py::load` key probes:
+`language_model.model.embed_tokens.weight` chooses the outer prefix, while
+`model.language_model.embed_tokens.weight` independently chooses the layer/mixer
+base. The selected names reach IO, HC, DeltaNet, attention, MoE, PLE, MTP,
+norm calibration, read-ahead and the CUDA fallback-size plan. The MLX embedding
+retains the original `prefix + model.embed_tokens` name; ModelOpt's BF16
+embedding, alternative linears and full admission still require G5 work.
+This is a source checkpoint only: no build, tests or GPU run were performed.
+[Operation mapping](ALGORITHM-PARITY.md#checkpoint-key-prefix-source-conversion--2026-10-09).
+
 ## Original router compiler evidence — 2026-10-09
 
 Existing SM121 TensorFold TTIR/TTGIR/PTX on `.158` verifies all four selected
@@ -44,8 +56,8 @@ omitted as in `NVFP4Table.lock`. Source and final staged bytes are reported
 separately; format counts distinguish BF16, FP8 and NVFP4.
 
 This is source only: no configure, build, CTest, sanitizer, GPU run or benchmark
-has qualified it. G4 EXL3 table dispatch, G5 ModelOpt/BF16 linears and key
-prefixes, G6 TP2/broader geometry and numerical/source correspondence remain
+has qualified it. G4 EXL3 table dispatch, G5 ModelOpt/BF16 linears and full
+checkpoint admission, G6 TP2/broader geometry and numerical/source correspondence remain
 open. The current affine4-only model admission cannot load a complete ModelOpt
 checkpoint. The installed MLX checkpoint's benchmark waits for its selected
 source and correctness gates; other formats need their own parity gate before

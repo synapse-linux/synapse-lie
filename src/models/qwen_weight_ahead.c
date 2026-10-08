@@ -2,6 +2,7 @@
 /* _Reader.layer_names at TensorFold 17c73e189f5e6a5304cda7ea37f086f9c49b4788,
  * with frozen LICENSE/NOTICE retained. LIE metadata ownership is MIT. */
 #include "lie/qwen_weight_ahead.h"
+#include "qwen_weight_names.h"
 #include <stdio.h>
 #include <string.h>
 static lie_status fail(lie_error *e,lie_status s,const char *m) {
@@ -15,8 +16,9 @@ lie_status lie_qwen_weight_ahead_layer(const lie_qwen_model_weights *w,int32_t l
     if(!c || !idx || !count || (capacity && !out) || layer<-1 ||
        (layer>=0 && (uint32_t)layer>=c->layers) || (layer==-1 && !c->mtp_layers))
         return fail(e,LIE_INVALID,"Invalid original weight read-ahead layer");
-    char prefix[96];int length=layer==-1?snprintf(prefix,sizeof(prefix),"language_model.mtp."):
-        snprintf(prefix,sizeof(prefix),"language_model.model.layers.%d.",layer);
+    lie_qwen_weight_names names=lie_qwen_weight_names_select(idx);
+    char prefix[96];int length=layer==-1?snprintf(prefix,sizeof(prefix),"%smtp.",names.outer):
+        snprintf(prefix,sizeof(prefix),"%slayers.%d.",names.model,layer);
     if(length<0 || (size_t)length>=sizeof(prefix))return fail(e,LIE_INVALID,"Weight layer prefix exceeds metadata bound");
     uint32_t total=lie_weight_index_get_stats(idx).tensors,found=0;
     for(uint32_t ordinal=0;ordinal<total;++ordinal) {

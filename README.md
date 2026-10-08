@@ -1,13 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
-The source parity work now also connects FP8 and NVFP4 n-gram table shards:
+The loader now derives its outer and model-layer key prefixes independently
+from the same embedding-key probes as the pinned TensorFold loader. All MLX
+binding and read-ahead callers use those names; the MLX embedding still uses
+`prefix + model.embed_tokens`, as in the original. This is source-only G5
+progress. Alternative linear formats, full ModelOpt admission, EXL3 and TP2
+remain open; benchmarks are deferred.
+[Source correspondence](docs/ALGORITHM-PARITY.md#checkpoint-key-prefix-source-conversion--2026-10-09).
+
+The source parity work also connects FP8 and NVFP4 n-gram table shards:
 their original per-shard mapped gathers produce BF16 selected rows through a
 256-entry FP8 LUT or NVFP4 code/block/global scale conversion. Serial and
 collective use their existing BF16 staging/embedding path. The stored format,
 effective mapped route and physical/final byte counts remain distinct. This
 increment is unbuilt and untested; EXL3 table dispatch, ModelOpt/BF16 linears,
-model prefix admission and TP2/broader geometry remain open. Benchmarks stay
+complete checkpoint admission and TP2/broader geometry remain open. Benchmarks stay
 deferred until those algorithmic differences are resolved.
 [Source correspondence](docs/ALGORITHM-PARITY.md#fp8-and-nvfp4-ple-table-source-conversion--2026-10-09).
 

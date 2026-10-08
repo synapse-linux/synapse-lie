@@ -7,6 +7,7 @@
 #include "lie/cuda_weight_allocator.h"
 #include "lie/qwen_weight_ahead.h"
 #include "lie/qwen_mtp_weights.h"
+#include "models/qwen_weight_names.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -32,11 +33,18 @@ static uint64_t clock_ns(void) {
     return (uint64_t)t.tv_sec*UINT64_C(1000000000)+(uint64_t)t.tv_nsec;
 }
 static int starts(const char *name,const char *prefix) {return !strncmp(name,prefix,strlen(prefix));}
-static int source_selected(const char *name,uint32_t mtp) {
+static int source_selected(const char *name,uint32_t mtp,lie_qwen_weight_names names) {
     if(strstr(name,".ngram_embedding."))return 0;
-    return starts(name,"language_model.model.layers.") || starts(name,"language_model.model.embed_tokens.") ||
-        starts(name,"language_model.model.hyper_connection_mixer.") || starts(name,"language_model.lm_head.") ||
-        (mtp && starts(name,"language_model.mtp."));
+    if(starts(name,names.model)) {
+        const char *suffix=name+strlen(names.model);
+        if(starts(suffix,"layers.") || starts(suffix,"hyper_connection_mixer."))return 1;
+    }
+    if(starts(name,names.outer)) {
+        const char *suffix=name+strlen(names.outer);
+        if(starts(suffix,"model.embed_tokens.") || starts(suffix,"lm_head.") ||
+           (mtp && starts(suffix,"mtp.")))return 1;
+    }
+    return 0;
 }
 lie_status lie_cuda_qwen_weight_loading_plan(const lie_qwen_model_weights *host,lie_cuda_qwen_weight_loading_sizes *out,lie_error *e) {
     const lie_qwen_mlx_config *c=lie_qwen_model_weights_config(host);
@@ -73,9 +81,10 @@ lie_status lie_cuda_qwen_weight_loading_plan(const lie_qwen_model_weights *host,
        !add(&p.metadata_bytes,lie_cuda_weight_window_storage()))return fail(e,LIE_RESOURCE_LIMIT,"Native CUDA loading metadata overflows");
     s=lie_direct_reader_plan(&p.reader.reader,e);if(s!=LIE_OK)return s;
     lie_weight_index_stats stats=lie_weight_index_get_stats(index);
+    lie_qwen_weight_names names=lie_qwen_weight_names_select(index);
     for(uint32_t i=0;i<stats.tensors;++i) {
         const lie_weight_info *tensor=lie_weight_index_at(index,i);
-        if(tensor && source_selected(tensor->name,c->mtp_layers!=0) && tensor->bytes>p.reader.fallback_bytes)
+        if(tensor && source_selected(tensor->name,c->mtp_layers!=0,names) && tensor->bytes>p.reader.fallback_bytes)
             p.reader.fallback_bytes=tensor->bytes;
     }
     p.reader.total_bytes=p.reader.reader.total_bytes;

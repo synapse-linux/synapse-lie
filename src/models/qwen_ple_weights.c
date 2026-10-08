@@ -10,6 +10,7 @@
 #include "lie/qwen_weight_sources.h"
 #include "lie/qwen_ple_host.h"
 #include "lie/row_read.h"
+#include "qwen_weight_names.h"
 #include <pthread.h>
 #include <float.h>
 #include <math.h>
@@ -44,7 +45,8 @@ lie_status lie_qwen_ple_weights_open(const lie_weight_index *idx,const lie_qwen_
     w->index=idx;w->wide=c->hidden*c->hc_streams;w->taps=c->ple_kernel;w->shards=c->ngram_shards;
     lie_status s=lie_qwen_ngram_create(c,ordinal,&w->ngram,e);if(s!=LIE_OK)goto error;
     lie_qwen_ngram_info ni;lie_qwen_ngram_get_info(w->ngram,&ni,e);w->head_dim=ni.head_dim;w->layout.table_rows=ni.rows;
-    const char *names[]={"key_proj","value_proj"};char stem[160],name[240];snprintf(stem,sizeof(stem),"language_model.model.layers.%u.ple",c->ple_layers[ordinal]);
+    lie_qwen_weight_names key_names=lie_qwen_weight_names_select(idx);
+    const char *names[]={"key_proj","value_proj"};char stem[160],name[240];snprintf(stem,sizeof(stem),"%slayers.%u.ple",key_names.model,c->ple_layers[ordinal]);
     for(unsigned i=0;i<2;++i) {
         snprintf(name,sizeof(name),"%s.%s",stem,names[i]);s=lie_weight_index_affine4(idx,name,&w->matrix[i],e);if(s!=LIE_OK)goto error;
         if(lie_affine4_rows(w->matrix[i])!=(i?c->hidden:w->wide) || lie_affine4_columns(w->matrix[i])!=c->ple_dim) { s=fail(e,LIE_INVALID,"PLE projection differs from configuration");goto error; }

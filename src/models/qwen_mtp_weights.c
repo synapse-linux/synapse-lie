@@ -6,6 +6,7 @@
 #include "lie/qwen_mtp_weights.h"
 #include "lie/qwen_weight_sources.h"
 #include "qwen_weight_plan.h"
+#include "qwen_weight_names.h"
 #include <float.h>
 #include <math.h>
 #include <stdio.h>
@@ -37,18 +38,21 @@ lie_status lie_qwen_mtp_weights_open(const lie_weight_index *idx,const lie_qwen_
         return fail(e,LIE_INVALID,"Unsupported Qwen MTP checkpoint geometry or handle");
     lie_qwen_mtp_weights *w=calloc(1,sizeof(*w));if(!w)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate Qwen MTP catalogue");
     w->index=idx;lie_status s;
-    const char *fc[]={"language_model.mtp.fc_embedding","language_model.mtp.fc_hidden"};
-    const char *norm[]={"language_model.mtp.pre_fc_norm_embedding.weight","language_model.mtp.pre_fc_norm_hidden.weight"};
+    lie_qwen_weight_names names=lie_qwen_weight_names_select(idx);
+    const char *fc[]={"mtp.fc_embedding","mtp.fc_hidden"};
+    const char *norm[]={"mtp.pre_fc_norm_embedding.weight","mtp.pre_fc_norm_hidden.weight"};
     const uint32_t dims[]={c->hidden,c->hidden*c->hc_streams};
     lie_qwen_model_weight_group *g=&w->view.group;
     for(unsigned i=0;i<2;++i) {
-        s=lie_weight_index_affine4(idx,fc[i],&w->fc[i],e);if(s!=LIE_OK)goto error;
+        char key[160];snprintf(key,sizeof(key),"%s%s",names.outer,fc[i]);
+        s=lie_weight_index_affine4(idx,key,&w->fc[i],e);if(s!=LIE_OK)goto error;
         if(lie_affine4_rows(w->fc[i])!=c->hidden || lie_affine4_columns(w->fc[i])!=c->hidden) {
             s=fail(e,LIE_INVALID,"Qwen MTP FC shape differs from configuration");goto error;
         }
         s=lie_affine4_plan(c->hidden,c->hidden,0,&w->view.fc_raw[i],e);if(s!=LIE_OK)goto error;
         s=lie_affine4_plan(c->hidden,c->hidden,1,&w->view.fc_frag[i],e);if(s!=LIE_OK)goto error;
-        w->norms[i]=lie_weight_index_find(idx,norm[i]);const lie_weight_info *n=lie_weight_index_at(idx,w->norms[i]);
+        snprintf(key,sizeof(key),"%s%s",names.outer,norm[i]);
+        w->norms[i]=lie_weight_index_find(idx,key);const lie_weight_info *n=lie_weight_index_at(idx,w->norms[i]);
         if(!n || n->dtype!=LIE_WEIGHT_BF16 || n->rank!=1 || n->shape[0]!=dims[i]) {
             s=fail(e,LIE_INVALID,"Expected Qwen MTP BF16 norm vector");goto error;
         }
@@ -57,16 +61,20 @@ lie_status lie_qwen_mtp_weights_open(const lie_weight_index *idx,const lie_qwen_
            !qwp_matrix(g,w->view.fc_raw[i],w->view.fc_frag[i]))goto overflow;
     }
     for(unsigned i=0;i<2;++i)if(!qwp_object(g,w->view.norm_bytes[i],w->view.norm_bytes[i]))goto overflow;
-    const char *hc[]={"language_model.mtp.layers.0.attn_hyper_connection","language_model.mtp.layers.0.mlp_hyper_connection"};
+    const char *hc[]={"mtp.layers.0.attn_hyper_connection","mtp.layers.0.mlp_hyper_connection"};
     for(unsigned i=0;i<2;++i) {
-        s=lie_qwen_hc_weights_open(idx,c,hc[i],1,&w->layer.hc[i],e);if(s!=LIE_OK)goto error;
+        char key[160];snprintf(key,sizeof(key),"%s%s",names.outer,hc[i]);
+        s=lie_qwen_hc_weights_open(idx,c,key,1,&w->layer.hc[i],e);if(s!=LIE_OK)goto error;
         s=lie_qwen_hc_weights_layout(w->layer.hc[i],&w->layer.hc_layout[i],e);if(s!=LIE_OK)goto error;
     }
-    s=lie_qwen_attn_weights_open_named(idx,c,"language_model.mtp.layers.0.self_attn",&w->layer.attention,e);if(s!=LIE_OK)goto error;
+    char key[160];snprintf(key,sizeof(key),"%smtp.layers.0.self_attn",names.outer);
+    s=lie_qwen_attn_weights_open_named(idx,c,key,&w->layer.attention,e);if(s!=LIE_OK)goto error;
     s=lie_qwen_attn_weights_layout(w->layer.attention,&w->layer.attention_layout,e);if(s!=LIE_OK)goto error;
-    s=lie_qwen_moe_weights_open(idx,c,"language_model.mtp.layers.0.mlp",&w->layer.moe,e);if(s!=LIE_OK)goto error;
+    snprintf(key,sizeof(key),"%smtp.layers.0.mlp",names.outer);
+    s=lie_qwen_moe_weights_open(idx,c,key,&w->layer.moe,e);if(s!=LIE_OK)goto error;
     s=lie_qwen_moe_weights_layout(w->layer.moe,&w->layer.moe_layout,e);if(s!=LIE_OK)goto error;
-    s=lie_qwen_hc_weights_open(idx,c,"language_model.mtp.hyper_connection_mixer",0,&w->mixer,e);if(s!=LIE_OK)goto error;
+    snprintf(key,sizeof(key),"%smtp.hyper_connection_mixer",names.outer);
+    s=lie_qwen_hc_weights_open(idx,c,key,0,&w->mixer,e);if(s!=LIE_OK)goto error;
     s=lie_qwen_hc_weights_layout(w->mixer,&w->view.mixer_layout,e);if(s!=LIE_OK)goto error;
     lie_qwen_model_weight_group layer={0};
     if(!qwp_layer(&layer,&w->layer) || !qwp_add(&g->payload_bytes,layer.payload_bytes) ||

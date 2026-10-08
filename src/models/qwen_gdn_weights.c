@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_gdn_weights.h"
 #include "lie/qwen_weight_sources.h"
+#include "qwen_weight_names.h"
 #include <stdio.h>
 #include <stdlib.h>
 struct lie_qwen_gdn_weights {
@@ -22,12 +23,13 @@ lie_status lie_qwen_gdn_weights_open(const lie_weight_index *idx,const lie_qwen_
         return fail(e,LIE_INVALID,"Unsupported Qwen DeltaNet weight geometry or handle");
     lie_qwen_gdn_weights *w=calloc(1,sizeof(*w));if (!w) return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate DeltaNet weight binding");
     w->index=idx;w->nv=c->value_heads;uint32_t channels=(2*c->key_heads+c->value_heads)*128;
+    lie_qwen_weight_names names=lie_qwen_weight_names_select(idx);
     w->key_rows=c->key_heads*c->key_dim;w->value_rows=c->value_heads*c->value_dim;
     w->conv_rows=channels;w->conv_kernel=c->conv_kernel;
     const char *matrices[]={"in_proj_qkv","in_proj_z","in_proj_b","in_proj_a","out_proj"};
     const uint32_t rows[]={channels,c->value_heads*128,c->value_heads,c->value_heads,c->hidden};lie_status s=LIE_OK;
     for (unsigned i=0;i<5;++i) {
-        char name[160];snprintf(name,sizeof(name),"language_model.model.layers.%u.linear_attn.%s",layer,matrices[i]);
+        char name[160];snprintf(name,sizeof(name),"%slayers.%u.linear_attn.%s",names.model,layer,matrices[i]);
         s=lie_weight_index_affine4(idx,name,&w->matrix[i],e);if (s!=LIE_OK) goto error;
         if (lie_affine4_rows(w->matrix[i])!=rows[i] || lie_affine4_columns(w->matrix[i])!=(i==4?c->value_heads*128:c->hidden)) {
             s=fail(e,LIE_INVALID,"Qwen DeltaNet matrix shape differs from configuration");goto error;
@@ -35,7 +37,7 @@ lie_status lie_qwen_gdn_weights_open(const lie_weight_index *idx,const lie_qwen_
     }
     const char *parameters[]={"conv1d.weight","A_log","dt_bias","norm.weight"};
     for (unsigned i=0;i<4;++i) {
-        char name[160];snprintf(name,sizeof(name),"language_model.model.layers.%u.linear_attn.%s",layer,parameters[i]);
+        char name[160];snprintf(name,sizeof(name),"%slayers.%u.linear_attn.%s",names.model,layer,parameters[i]);
         w->parameter[i]=lie_weight_index_find(idx,name);const lie_weight_info *p=lie_weight_index_at(idx,w->parameter[i]);
         int good=p && p->dtype==LIE_WEIGHT_BF16;
         if (good) good=i==0?(p->rank==3 && p->shape[0]==channels && p->shape[1]==4 && p->shape[2]==1):

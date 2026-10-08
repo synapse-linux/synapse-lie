@@ -4,6 +4,7 @@
 #include "lie/qwen_mtp_weights.h"
 #include "lie/qwen_draft_weights.h"
 #include "qwen_weight_plan.h"
+#include "qwen_weight_names.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -81,12 +82,14 @@ lie_status lie_qwen_model_weights_bind_load(const lie_weight_index *idx,const li
     for(unsigned i=0;i<c->ple_count;++i)if(c->ple_layers[i]>=c->layers || (i && c->ple_layers[i]<=c->ple_layers[i-1]))return fail(e,LIE_INVALID,"PLE layers must be sorted and unique");
     lie_qwen_model_weights *w=calloc(1,sizeof(*w));if(!w)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate Qwen model catalogue");
     w->index=idx;w->config=*c;w->checkpoint=*checkpoint;w->groups=1+c->layers+c->ple_count+(c->mtp_layers!=0);
+    lie_qwen_weight_names names=lie_qwen_weight_names_select(idx);
     lie_status s=lie_qwen_io_weights_open(idx,c,&w->io,e);if(s!=LIE_OK)goto error;
-    s=lie_qwen_hc_weights_open(idx,c,"language_model.model.hyper_connection_mixer",0,&w->mixer,e);if(s!=LIE_OK)goto error;
+    char mixer[LIE_WEIGHT_NAME_LIMIT+1];snprintf(mixer,sizeof(mixer),"%shyper_connection_mixer",names.model);
+    s=lie_qwen_hc_weights_open(idx,c,mixer,0,&w->mixer,e);if(s!=LIE_OK)goto error;
     for(unsigned layer=0;layer<c->layers;++layer) {
         lie_qwen_layer_weights *l=&w->layer[layer];char name[192];
         for(unsigned h=0;h<2;++h) {
-            snprintf(name,sizeof(name),"language_model.model.layers.%u.%s_hyper_connection",layer,h?"mlp":"attn");
+            snprintf(name,sizeof(name),"%slayers.%u.%s_hyper_connection",names.model,layer,h?"mlp":"attn");
             s=lie_qwen_hc_weights_open(idx,c,name,1,&l->hc[h],e);if(s!=LIE_OK)goto error;
             lie_qwen_hc_weights_layout(l->hc[h],&l->hc_layout[h],e);
         }
@@ -97,7 +100,7 @@ lie_status lie_qwen_model_weights_bind_load(const lie_weight_index *idx,const li
             s=lie_qwen_attn_weights_open(idx,c,layer,&l->attention,e);if(s!=LIE_OK)goto error;
             lie_qwen_attn_weights_layout(l->attention,&l->attention_layout,e);
         }
-        snprintf(name,sizeof(name),"language_model.model.layers.%u.mlp",layer);s=lie_qwen_moe_weights_open(idx,c,name,&l->moe,e);if(s!=LIE_OK)goto error;
+        snprintf(name,sizeof(name),"%slayers.%u.mlp",names.model,layer);s=lie_qwen_moe_weights_open(idx,c,name,&l->moe,e);if(s!=LIE_OK)goto error;
         lie_qwen_moe_weights_layout(l->moe,&l->moe_layout,e);
     }
     for(unsigned i=0;i<c->ple_count;++i) {

@@ -5,9 +5,10 @@
 [remaining implementation gaps](#current-remaining-implementation-gaps--2026-10-08)
 below distinguish actual missing/different paths from deferred validation and
 intentional reactive ownership. The audit at `a3464f18` is followed by the
-[G1–G3 source conversion](#ple-storage-and-segment-source-conversion--2026-10-09);
-those fixes and the subsequent [BF16 subset of G4](#bf16-ple-source-conversion--2026-10-09)
-and [FP8/NVFP4 table conversion](#fp8-and-nvfp4-ple-table-source-conversion--2026-10-09)
+[G1–G3 source conversion](#ple-storage-and-segment-source-conversion--2026-10-09).
+Those fixes, the [BF16 subset of G4](#bf16-ple-source-conversion--2026-10-09),
+the [FP8/NVFP4 table conversion](#fp8-and-nvfp4-ple-table-source-conversion--2026-10-09)
+and the [G5 key-prefix increment](#checkpoint-key-prefix-source-conversion--2026-10-09)
 are wired but unbuilt/untested. Neither throughput nor output
 equality establishes implementation parity. Older unchecked lists in this
 document are historical; they must not be read as a current missing-code list.
@@ -22,6 +23,24 @@ the observed 8k decode gap is 10.7% (29.50 versus 33.03 tok/s), and the first
 checklists below retain their earlier chronology; current build/run evidence
 supersedes compilation deferrals without inheriting unrun qualification gates.
 [Current progress](PROGRESS.md#matched-nativeoriginal-ar-at-64k--2026-10-08).
+
+## Checkpoint key prefix source conversion — 2026-10-09
+
+Original `weights.py::load` probes the two embedding keys separately. The
+presence of `language_model.model.embed_tokens.weight` selects `prefix =
+"language_model."`; the presence of `model.language_model.embed_tokens.weight`
+selects `mbase = "model.language_model."`, otherwise `"model."`. Decoder
+layers and the mixer use `prefix + mbase`; the MLX embedding uses `prefix +
+"model.embed_tokens"`, and the head/MTP use `prefix` directly. C17
+`qwen_weight_names.h` makes exactly those metadata decisions and the binders,
+norm calibration, read-ahead and CUDA fallback planning consume them. The
+independent choices are retained even if both probe keys are present.
+
+This closes the hard-coded key-prefix part of G5 in source for the currently
+admitted affine4/group32 loader. It does not admit ModelOpt: its BF16 embedding,
+BF16/MXFP8/block-FP8 linears and NVFP4 experts still lack native representation
+and dispatch. EXL3 is also absent. No build, tests, sanitizer, model load, GPU
+run or performance comparison was performed for this source increment.
 
 ## FP8 and NVFP4 PLE table source conversion — 2026-10-09
 
@@ -57,7 +76,7 @@ is absent; an F8 scalar on those paths remains a separate G4 gap. The
 installed MLX checkpoint does not select the FP8/NVFP4 table formats.
 
 G4 remains partial because EXL3 table/codec dispatch is absent. G5 alternate
-linears, prefixes and checkpoint admission, and G6 TP2/broader geometry remain
+linears and complete checkpoint admission, and G6 TP2/broader geometry remain
 open. The original ModelOpt `ple_nvfp4` additionally rejects `--ple-on-ssd`
 and does not schedule the MLX table's cold prefetch; that model-level dispatch
 belongs to G5. Numerical equivalence, lifetime checks, build, sanitizers and
@@ -182,7 +201,7 @@ HTTP/Jinja/tokenization are not inference conversion gaps.
 | G2 | `forward.read_ahead` calls only a table exposing `read_ahead`. Mapped `HostTable` exposes none, so RAM mode performs no future lookup. | Serial/collective/legacy-session future hashing and pipeline forecast admission now select SSD only. RAM current gathers retain asynchronous C17 completion; RAM `prefetch` is a no-op. | **Source wired, 2026-10-09; unbuilt/untested.** Existing bounded queues/owners remain intentional native resource work. No timing effect is inferred. |
 | G3 | `forward.stage` uploads token IDs first, then gathers/copies PLE rows separately for each stream segment. `stage_ple_rows` fills all three HOST planes before enqueueing the three DEVICE copies. | Collective staging uploads IDs before its first gather, advances one segment at a time, fills all HOST planes and then issues the three copies at that segment's offsets. Public forecasts also retain separate stream keys. | **Source wired, 2026-10-09; unbuilt/untested.** Read-ahead/current loans and pinned segment slices survive asynchronous failure/cancellation. Dedicated serial C1 staging already had this order. |
 | G4 | `open_table` also accepts BF16, FP8 and NVFP4 tables; `forward.ple_block/stage_ple_rows` selects BF16 rows (including host-dequantized formats) or EXL3 codec rows. | BF16, FP8 and NVFP4 selected-row table paths now bind metadata, map/gather physical shards, and stage BF16 rows through the same serial/collective ABI3 branch. FP8 LUT and NVFP4 unpack/scales are in the host owner. | **Partial source conversion, 2026-10-09; unbuilt/untested.** EXL3 codec remains absent; complete BF16/ModelOpt model linears and prefix dispatch remain G5. |
-| G5 | `weights.load` and `forward._mm/_embed/moe_block` dispatch ModelOpt NVFP4, BF16/MXFP8/block-FP8 linears and EXL3 packs as well as affine4/group32. Original loading also detects model key prefixes. | `qwen_mlx_config.c::quant` accepts only affine4/group32; the native bindings select quantized matrices and fixed checkpoint key forms. | **Unconverted alternative checkpoint paths.** These are not missing arithmetic in the installed MLX checkpoint and are not remedied by changing its GEMM library. |
+| G5 | `weights.load` and `forward._mm/_embed/moe_block` dispatch ModelOpt NVFP4, BF16/MXFP8/block-FP8 linears and EXL3 packs as well as affine4/group32. Original loading also detects model key prefixes. | `qwen_mlx_config.c::quant` accepts only affine4/group32 and native bindings still select affine4 matrices. The original independent key-prefix probes now feed those bindings and read-ahead in source. | **Prefix source wired, 2026-10-09; unbuilt/untested. Alternative checkpoint paths unconverted.** These are not missing arithmetic in the installed MLX checkpoint and are not remedied by changing its GEMM library. |
 | G6 | `engine.FlashNextEngine` has TP1/TP2 rank/communication branches; loading slices rank weights and `forward._gather` gathers ordered rank partials. Stage iterates attached PLE layers. | Actual serial admission requires at most one PLE layer and fixed attention geometry (24 query heads, 2 KV heads, head dimension 256, index 4x128/ratio4/budget2048). The collective contract is world1 and has no rank communicator. | **Narrower engine coverage.** Multi-request GPU batching exists; multi-GPU tensor parallelism and broader geometry are separate absent paths. The installed single-Spark geometry does not select them. |
 
 Source anchors: [original table selection and read-ahead](../third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/host_table.py),

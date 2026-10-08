@@ -5,6 +5,7 @@
  * Bounded I/O, layouts and ownership are LIE-owned. */
 #include "lie/qwen_attn_weights.h"
 #include "lie/qwen_weight_sources.h"
+#include "qwen_weight_names.h"
 #include <float.h>
 #include <math.h>
 #include <stdio.h>
@@ -58,7 +59,8 @@ error:lie_qwen_attn_weights_close(&w);return s;
 lie_status lie_qwen_attn_weights_open(const lie_weight_index *idx,const lie_qwen_mlx_config *c,uint32_t layer,lie_qwen_attn_weights **out,lie_error *e) {
     if (!c || layer>=c->layers || layer>=LIE_QWEN_MLX_LAYERS || c->layer_types[layer]!=LIE_QWEN_ATTENTION)
         return fail(e,LIE_INVALID,"Unsupported Qwen attention layer");
-    char stem[160];snprintf(stem,sizeof(stem),"language_model.model.layers.%u.self_attn",layer);
+    lie_qwen_weight_names names=lie_qwen_weight_names_select(idx);
+    char stem[160];snprintf(stem,sizeof(stem),"%slayers.%u.self_attn",names.model,layer);
     return lie_qwen_attn_weights_open_named(idx,c,stem,out,e);
 }
 lie_status lie_qwen_attn_weights_sources(const lie_qwen_attn_weights *w,lie_qwen_branch_sources *out,lie_error *e) {

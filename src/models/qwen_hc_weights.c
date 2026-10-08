@@ -4,6 +4,7 @@
  * LIE-owned. Copyright (c) 2026 TensorFold contributors; see retained MIT notice. */
 #include "lie/qwen_hc_weights.h"
 #include "lie/qwen_weight_sources.h"
+#include "qwen_weight_names.h"
 #include <float.h>
 #include <math.h>
 #include <stdio.h>
@@ -34,8 +35,9 @@ lie_status lie_qwen_norm_detect(const lie_weight_index *idx,const lie_qwen_mlx_c
     uint32_t wide=c->hidden*c->hc_streams;uint64_t total_bytes=(uint64_t)c->layers*wide*2;
     if (total_bytes>16u*1024u*1024u) return fail(e,LIE_RESOURCE_LIMIT,"Qwen norm calibration exceeds 16 MiB payload budget");
     size_t indices[LIE_QWEN_MLX_LAYERS];double means[LIE_QWEN_MLX_LAYERS],lower[LIE_QWEN_MLX_LAYERS],upper[LIE_QWEN_MLX_LAYERS];
+    lie_qwen_weight_names names=lie_qwen_weight_names_select(idx);
     for (unsigned layer=0;layer<c->layers;++layer) {
-        char name[160];snprintf(name,sizeof(name),"language_model.model.layers.%u.attn_hyper_connection.hc_norm.weight",layer);
+        char name[160];snprintf(name,sizeof(name),"%slayers.%u.attn_hyper_connection.hc_norm.weight",names.model,layer);
         indices[layer]=lie_weight_index_find(idx,name);
         if (!vector(lie_weight_index_at(idx,indices[layer]),wide)) return fail(e,LIE_INVALID,"Missing or invalid Qwen calibration norm vector");
     }
