@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt router and plain shared source — 2026-10-09
+
+The resident CUDA preparation owner now follows the original main MoE's first
+two phases: device BF16 conversion of the routed router and shared gate,
+concatenation into `[E+1,D]`, then BF16 gate/up/down loading for the plain
+shared expert. It concatenates gate before up and maps the unchanged BF16 bits
+into the original `[N/64,K/64,64,64]` FP4-style table. Separate F32 unit arrays
+are materialized for the transposed per-16-input scale grid and per-row scale2.
+All work uses the pinned source and one borrowed compute queue. Unsupported
+MXFP8 shared faces refuse explicitly before output allocation. The main MoE
+routed pack now reads each projection's complete code array, then block-scale
+array, then tensor-scale array before packing any projection. A composed
+plain-MoE weight function preserves router/shared-before-routed order. No
+outer ModelOpt loader or grouped forward
+calls these blocks; ModelOpt serving and performance parity remain open.
+Strict local C17 syntax passed; CUDA compiler, model and benchmarks were not
+run. [Parity scope](ALGORITHM-PARITY.md#modelopt-router-and-plain-shared-source--2026-10-09).
+
 ## ModelOpt NVFP4 GPU pack source — 2026-10-09
 
 The C-ABI weight-preparation library now has checked CUDA operations for the

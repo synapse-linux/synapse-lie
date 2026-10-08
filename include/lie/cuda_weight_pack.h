@@ -101,6 +101,29 @@ typedef struct {
 lie_status lie_cuda_nvfp4_expert_stack_validate(const lie_cuda_nvfp4_expert_stack_args *,
                                                 lie_cuda_nvfp4_expert_pack_sizes *,lie_error *);
 lie_status lie_cuda_nvfp4_expert_stack_enqueue(const lie_cuda_nvfp4_expert_stack_args *,lie_error *);
+/* qwen4_exp/cuda/nvfp4.py::fp4_from_bf16. The BF16 bits remain unchanged in
+ * [N/64,K/64,64,64] tile order; F32 [K/16,N] and [N] scales are exactly 1.
+ * Shared experts use this identity-scaled table on the FP4 kernel. All spans
+ * are caller-owned device loans; no host conversion or synchronization. */
+typedef struct {
+    uint32_t abi_version,struct_bytes,rows,columns;void *stream;
+    lie_cuda_span input,tiled,scale,scale2;
+} lie_cuda_bf16_fp4_table_args;
+typedef struct {uint64_t input,tiled,scale,scale2;} lie_cuda_bf16_fp4_table_sizes;
+lie_status lie_cuda_bf16_fp4_table_plan(const lie_cuda_bf16_fp4_table_args *,
+                                       lie_cuda_bf16_fp4_table_sizes *,lie_error *);
+lie_status lie_cuda_bf16_fp4_table_validate(const lie_cuda_bf16_fp4_table_args *,
+                                           lie_cuda_bf16_fp4_table_sizes *,lie_error *);
+lie_status lie_cuda_bf16_fp4_table_enqueue(const lie_cuda_bf16_fp4_table_args *,lie_error *);
+/* TensorFold raw(...).to(torch.bfloat16) for ModelOpt dense parameters.
+ * BF16 is copied by the caller; F16/F32 use the same round-to-nearest BF16
+ * conversion on device. This stage does not quantize the FP4-style table. */
+typedef struct {
+    uint32_t abi_version,struct_bytes,count,dtype;void *stream;
+    lie_cuda_span input,output;
+} lie_cuda_weight_bf16_cast_args;
+lie_status lie_cuda_weight_bf16_cast_validate(const lie_cuda_weight_bf16_cast_args *,lie_error *);
+lie_status lie_cuda_weight_bf16_cast_enqueue(const lie_cuda_weight_bf16_cast_args *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

@@ -93,6 +93,26 @@ typedef struct {
 } lie_cuda_qwen_modelopt_routed_weights;
 lie_status lie_cuda_qwen_modelopt_routed_prepare(lie_cuda_qwen_weight_prepare *,
     const lie_qwen_modelopt_moe_weights *,lie_cuda_qwen_modelopt_routed_weights *,lie_error *);
+/* Original weights.py::moe_nvfp4 router and BF16 shared branch, followed by
+ * nvfp4_moe.expert4_from_bf16. Source matrices convert on GPU to BF16, router
+ * and gate/up concatenate in source row order, then both shared matrices are
+ * identity-scaled FP4-style bit tables. The MXFP8 shared face is separate. */
+typedef struct {
+    lie_cuda_span router;
+    lie_cuda_span gate_up_bits,gate_up_scale,gate_up_scale2;
+    lie_cuda_span down_bits,down_scale,down_scale2;
+} lie_cuda_qwen_modelopt_plain_weights;
+lie_status lie_cuda_qwen_modelopt_plain_prepare(lie_cuda_qwen_weight_prepare *,
+    const lie_qwen_modelopt_moe_weights *,lie_cuda_qwen_modelopt_plain_weights *,lie_error *);
+/* Single-rank plain-shared main MoE source order: router/shared, then complete
+ * routed gate/up/down checkpoint stacks and finally the packed grids. This
+ * prepares weights only; model-level loader/forward dispatch is separate. */
+typedef struct {
+    lie_cuda_qwen_modelopt_plain_weights plain;
+    lie_cuda_qwen_modelopt_routed_weights routed;
+} lie_cuda_qwen_modelopt_plain_moe_weights;
+lie_status lie_cuda_qwen_modelopt_plain_moe_prepare(lie_cuda_qwen_weight_prepare *,
+    const lie_qwen_modelopt_moe_weights *,lie_cuda_qwen_modelopt_plain_moe_weights *,lie_error *);
 /* Original three GPU -> CPU I64 checks; each concrete copy retires before the
  * existing C17 token/hash metadata check. This HOST synchronization belongs
  * specifically to original cold validation, never serving/inference. */

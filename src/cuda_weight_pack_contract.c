@@ -158,6 +158,47 @@ lie_status lie_cuda_nvfp4_expert_stack_validate(const lie_cuda_nvfp4_expert_stac
         return fail(e,LIE_INVALID,"Invalid CUDA NVFP4 expert stack spans");
     *out=sizes;return LIE_OK;
 }
+lie_status lie_cuda_bf16_fp4_table_plan(const lie_cuda_bf16_fp4_table_args *a,
+                                       lie_cuda_bf16_fp4_table_sizes *out,lie_error *e) {
+    if(!a || !out || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) ||
+       !a->rows || !a->columns || a->rows%64 || a->columns%64)
+        return fail(e,LIE_INVALID,"Invalid BF16 shared-expert FP4 table geometry");
+    uint64_t cells=(uint64_t)a->rows*a->columns;
+    if(cells>SIZE_MAX/2 || cells>UINT64_C(2147483647)*256)
+        return fail(e,LIE_RESOURCE_LIMIT,"BF16 shared-expert FP4 table exceeds address space or grid");
+    *out=(lie_cuda_bf16_fp4_table_sizes){
+        .input=cells*2,.tiled=cells*2,.scale=(cells/16)*4,.scale2=(uint64_t)a->rows*4
+    };
+    return LIE_OK;
+}
+lie_status lie_cuda_bf16_fp4_table_validate(const lie_cuda_bf16_fp4_table_args *a,
+                                           lie_cuda_bf16_fp4_table_sizes *out,lie_error *e) {
+    lie_cuda_bf16_fp4_table_sizes sizes;
+    lie_status s=lie_cuda_bf16_fp4_table_plan(a,&sizes,e);if(s!=LIE_OK)return s;
+    if(!out || !a->stream || !span(a->input,sizes.input,2) || !span(a->tiled,sizes.tiled,2) ||
+       !span(a->scale,sizes.scale,4) || !span(a->scale2,sizes.scale2,4))
+        return fail(e,LIE_INVALID,"Invalid BF16 shared-expert FP4 table spans or stream");
+    lie_cuda_span dst[]={a->tiled,a->scale,a->scale2};
+    uint64_t bytes[]={sizes.tiled,sizes.scale,sizes.scale2};
+    for(unsigned i=0;i<3;++i) {
+        if(overlap(a->input,sizes.input,dst[i],bytes[i]))
+            return fail(e,LIE_INVALID,"BF16 shared-expert FP4 output overlaps input");
+        for(unsigned j=0;j<i;++j)if(overlap(dst[j],bytes[j],dst[i],bytes[i]))
+            return fail(e,LIE_INVALID,"BF16 shared-expert FP4 outputs overlap");
+    }
+    *out=sizes;return LIE_OK;
+}
+lie_status lie_cuda_weight_bf16_cast_validate(const lie_cuda_weight_bf16_cast_args *a,lie_error *e) {
+    if(!a || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) || !a->stream || !a->count ||
+       (a->dtype!=LIE_WEIGHT_BF16 && a->dtype!=LIE_WEIGHT_F16 && a->dtype!=LIE_WEIGHT_F32))
+        return fail(e,LIE_INVALID,"Invalid ModelOpt BF16 cast request");
+    uint64_t in_bytes=(uint64_t)a->count*(a->dtype==LIE_WEIGHT_F32?4:2);
+    uint64_t out_bytes=(uint64_t)a->count*2;
+    if(!span(a->input,in_bytes,a->dtype==LIE_WEIGHT_F32?4:2) || !span(a->output,out_bytes,2) ||
+       overlap(a->input,in_bytes,a->output,out_bytes))
+        return fail(e,LIE_INVALID,"Invalid ModelOpt BF16 cast spans");
+    return LIE_OK;
+}
 lie_status lie_cuda_weight_norm_validate(const lie_cuda_weight_norm_args *a,lie_error *e) {
     if(!a || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) || !a->stream ||
        !a->count || a->count>1048576 || a->add_one>1)

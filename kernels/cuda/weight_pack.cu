@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: MIT AND Apache-2.0
-// qmm.pack/tile_words, original experts_pack.cu and cuda/nvfp4/experts.py::_pack at TensorFold
+// qmm.pack/tile_words, original experts_pack.cu and cuda/nvfp4/{experts.py::_pack,nvfp4.py::_tile_bits} at TensorFold
 // 17c73e189f5e6a5304cda7ea37f086f9c49b4788; frozen LICENSE/NOTICE retained.
 // C ABI/checked composition is first-party MIT. No CPU model forward.
 #include "lie/cuda_weight_pack.h"
 #include "lie/nvfp4_expert.h"
 #include <cuda_runtime.h>
 #include <cuda_bf16.h>
+#include <cuda_fp16.h>
 #include <cstdio>
 #include <stdint.h>
 namespace {
@@ -184,6 +185,48 @@ extern "C" lie_status lie_cuda_nvfp4_expert_stack_enqueue(const lie_cuda_nvfp4_e
         if(s!=LIE_OK)return s;
     }
     return LIE_OK;
+}
+namespace {
+__global__ void bf16_fp4_tile(const uint16_t *src,uint16_t *out,uint32_t n,uint32_t k) {
+    uint64_t i=(uint64_t)blockIdx.x*256+threadIdx.x;
+    uint64_t count=(uint64_t)n*k;if(i>=count)return;
+    uint32_t row=i%64,kin=(i/64)%64,kg=(i/4096)%(k/64);
+    uint64_t nb=i/((uint64_t)k*64);
+    out[i]=src[(nb*64+row)*(uint64_t)k+(uint64_t)kg*64+kin];
+}
+__global__ void bf16_fp4_one(float *out,uint64_t count) {
+    uint64_t i=(uint64_t)blockIdx.x*256+threadIdx.x;
+    if(i<count)out[i]=1.0f;
+}
+}
+extern "C" lie_status lie_cuda_bf16_fp4_table_enqueue(const lie_cuda_bf16_fp4_table_args *a,lie_error *e) {
+    lie_cuda_bf16_fp4_table_sizes sizes;
+    lie_status s=lie_cuda_bf16_fp4_table_validate(a,&sizes,e);if(s!=LIE_OK)return s;
+    cudaStream_t stream=(cudaStream_t)a->stream;
+    uint64_t scale=sizes.scale/4,cells=sizes.input/2,rows=a->rows;
+    bf16_fp4_one<<<(scale+255)/256,256,0,stream>>>((float*)a->scale.data,scale);
+    s=result(cudaGetLastError(),e);if(s!=LIE_OK)return s;
+    bf16_fp4_tile<<<(cells+255)/256,256,0,stream>>>(
+        (const uint16_t*)a->input.data,(uint16_t*)a->tiled.data,a->rows,a->columns);
+    s=result(cudaGetLastError(),e);if(s!=LIE_OK)return s;
+    bf16_fp4_one<<<(rows+255)/256,256,0,stream>>>((float*)a->scale2.data,rows);
+    return result(cudaGetLastError(),e);
+}
+namespace {
+__global__ void weight_to_bf16(const void *src,uint16_t *dst,uint32_t count,uint32_t dtype) {
+    uint64_t i=(uint64_t)blockIdx.x*256+threadIdx.x;if(i>=count)return;
+    if(dtype==LIE_WEIGHT_BF16)dst[i]=((const uint16_t*)src)[i];
+    else {
+        float x=dtype==LIE_WEIGHT_F16?__half2float(((const __half*)src)[i]):((const float*)src)[i];
+        ((__nv_bfloat16*)dst)[i]=__float2bfloat16_rn(x);
+    }
+}
+}
+extern "C" lie_status lie_cuda_weight_bf16_cast_enqueue(const lie_cuda_weight_bf16_cast_args *a,lie_error *e) {
+    lie_status s=lie_cuda_weight_bf16_cast_validate(a,e);if(s!=LIE_OK)return s;
+    weight_to_bf16<<<((uint64_t)a->count+255)/256,256,0,(cudaStream_t)a->stream>>>(
+        a->input.data,(uint16_t*)a->output.data,a->count,a->dtype);
+    return result(cudaGetLastError(),e);
 }
 namespace {
 __global__ void weight_norm_cast(const __nv_bfloat16 *input,float *output,uint32_t count) {

@@ -207,32 +207,78 @@ static lie_status modelopt_copy(lie_cuda_qwen_weight_prepare *p,const lie_weight
     }
     return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt source loan slots exhausted");
 }
-static lie_status modelopt_pack_projection(lie_cuda_qwen_weight_prepare *p,
-    const lie_qwen_modelopt_moe_weights *host,uint32_t which,uint32_t experts,
-    uint32_t rows,uint32_t columns,lie_cuda_span *packed,uint32_t persistent,lie_error *e) {
-    lie_cuda_nvfp4_expert_pack_args a={.abi_version=1,.struct_bytes=sizeof(a),
-        .experts=experts,.rows=rows,.columns=columns,.stream=p->stream};
-    lie_cuda_nvfp4_expert_pack_sizes sizes;
-    lie_status s=lie_cuda_nvfp4_expert_pack_plan(&a,&sizes,e);if(s!=LIE_OK)return s;
-    s=allocate(p,sizes.codes,&a.codes,e);if(s!=LIE_OK)return s;
-    s=allocate(p,sizes.scales,&a.scales,e);if(s!=LIE_OK)return s;
-    for(uint32_t i=0;i<experts;++i) {
-        lie_qwen_nvfp4_projection v;
-        s=lie_qwen_modelopt_moe_weights_projection(host,i,which,&v,e);if(s!=LIE_OK)return s;
-        if(v.rows!=rows || v.columns!=columns || v.codes.info->bytes!=sizes.codes/experts ||
-           v.block_scale.info->bytes!=sizes.scales/experts)
-            return fail(e,LIE_INVALID,"ModelOpt routed projection differs from pack geometry");
-        lie_cuda_span dst={.data=(unsigned char*)a.codes.data+(size_t)i*v.codes.info->bytes,
-            .bytes=v.codes.info->bytes};
-        s=modelopt_copy(p,&v.codes,dst,e);if(s!=LIE_OK)return s;
-        dst=(lie_cuda_span){.data=(unsigned char*)a.scales.data+(size_t)i*v.block_scale.info->bytes,
-            .bytes=v.block_scale.info->bytes};
-        s=modelopt_copy(p,&v.block_scale,dst,e);if(s!=LIE_OK)return s;
+static lie_status modelopt_bf16(lie_cuda_qwen_weight_prepare *p,const lie_weight_component *c,
+                                uint64_t count,lie_cuda_span *out,lie_error *e) {
+    if(!c || !c->info || !count || count>UINT32_MAX ||
+       (c->info->dtype!=LIE_WEIGHT_BF16 && c->info->dtype!=LIE_WEIGHT_F16 &&
+        c->info->dtype!=LIE_WEIGHT_F32) ||
+       c->info->bytes!=count*(c->info->dtype==LIE_WEIGHT_F32?4u:2u))
+        return fail(e,LIE_UNSUPPORTED,"Unsupported ModelOpt BF16 conversion source");
+    lie_status s=allocate(p,count*2,out,e);if(s!=LIE_OK)return s;
+    for(unsigned i=0;i<MAX_LOANS;++i)if(!p->loans[i]) {
+        s=lie_cuda_weight_source_component(p->source,c,p->loans+i,e);if(s!=LIE_OK)return s;
+        lie_cuda_span src=lie_cuda_weight_tensor_span(p->loans[i]);
+        lie_cuda_weight_bf16_cast_args a={.abi_version=1,.struct_bytes=sizeof(a),
+            .count=(uint32_t)count,.dtype=c->info->dtype,.stream=p->stream,
+            .input=src,.output=*out};
+        s=lie_cuda_weight_bf16_cast_enqueue(&a,e);if(s!=LIE_OK)return s;
+        return lie_cuda_weight_tensor_retire(p->loans+i,e);
     }
-    s=persistent?resident(p,sizes.output,packed,e):allocate(p,sizes.output,packed,e);if(s!=LIE_OK)return s;
-    a.output=*packed;s=lie_cuda_nvfp4_expert_pack_enqueue(&a,e);if(s!=LIE_OK)return s;
-    s=release_temporary(p,a.codes,e);if(s!=LIE_OK)return s;
-    return release_temporary(p,a.scales,e);
+    return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt BF16 source loan slots exhausted");
+}
+static lie_status modelopt_cat_rows(lie_cuda_qwen_weight_prepare *p,lie_cuda_span first,uint32_t first_rows,
+    lie_cuda_span second,uint32_t second_rows,uint32_t columns,lie_cuda_span output,lie_cuda_span guard,lie_error *e) {
+    const lie_cuda_cat_input inputs[]={{first,first_rows,columns,0},{second,second_rows,columns,0}};
+    lie_cuda_cat_args a={.abi_version=1,.struct_bytes=sizeof(a),.scalar_bytes=2,.dimension=0,.count=2,
+        .multiprocessors=p->multiprocessors,.inputs=inputs,.stream=p->stream,.output=output,.guard=guard};
+    return lie_cuda_cat_enqueue(&a,e);
+}
+static lie_status modelopt_table(lie_cuda_qwen_weight_prepare *p,lie_cuda_span input,uint32_t rows,
+    uint32_t columns,lie_cuda_span *bits,lie_cuda_span *scale,lie_cuda_span *scale2,lie_error *e) {
+    lie_cuda_bf16_fp4_table_args a={.abi_version=1,.struct_bytes=sizeof(a),.rows=rows,
+        .columns=columns,.stream=p->stream,.input=input};
+    lie_cuda_bf16_fp4_table_sizes z;lie_status s=lie_cuda_bf16_fp4_table_plan(&a,&z,e);if(s!=LIE_OK)return s;
+    s=resident(p,z.tiled,bits,e);if(s!=LIE_OK)return s;
+    s=resident(p,z.scale,scale,e);if(s!=LIE_OK)return s;
+    s=resident(p,z.scale2,scale2,e);if(s!=LIE_OK)return s;
+    a.tiled=*bits;a.scale=*scale;a.scale2=*scale2;
+    return lie_cuda_bf16_fp4_table_enqueue(&a,e);
+}
+lie_status lie_cuda_qwen_modelopt_plain_prepare(lie_cuda_qwen_weight_prepare *p,
+    const lie_qwen_modelopt_moe_weights *host,lie_cuda_qwen_modelopt_plain_weights *out,lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    if(!host || !out)return fail(e,LIE_INVALID,"Invalid ModelOpt router/shared preparation request");
+    lie_qwen_modelopt_moe_view v;s=lie_qwen_modelopt_moe_weights_view(host,&v,e);if(s!=LIE_OK)return s;
+    if(v.shared_fp8_route)return fail(e,LIE_UNSUPPORTED,"ModelOpt MXFP8 shared face preparation remains separate");
+    if(v.experts==UINT32_MAX || v.shared_width>UINT32_MAX/2 ||
+       (uint64_t)(v.experts+1)*v.dims>UINT32_MAX ||
+       (uint64_t)v.shared_width*v.dims>UINT32_MAX/2 ||
+       (uint64_t)v.dims*v.shared_width>UINT32_MAX)
+        return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt router/shared geometry exceeds CUDA cast domain");
+    lie_cuda_span router={0},shared_gate={0},gate={0},up={0},down={0},gate_up={0},guard={0};
+    s=modelopt_bf16(p,&v.router,(uint64_t)v.experts*v.dims,&router,e);if(s!=LIE_OK)goto failed;
+    s=modelopt_bf16(p,&v.shared_gate,v.dims,&shared_gate,e);if(s!=LIE_OK)goto failed;
+    s=resident(p,((uint64_t)v.experts+1)*v.dims*2,&out->router,e);if(s!=LIE_OK)goto failed;
+    s=allocate(p,4,&guard,e);if(s!=LIE_OK)goto failed;
+    cudaError_t code=cudaMemsetAsync(guard.data,0,4,(cudaStream_t)p->stream);
+    if(code!=cudaSuccess) {s=fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));goto failed;}
+    s=modelopt_cat_rows(p,router,v.experts,shared_gate,1,v.dims,out->router,guard,e);if(s!=LIE_OK)goto failed;
+    s=release_temporary(p,router,e);if(s!=LIE_OK)goto failed;
+    s=release_temporary(p,shared_gate,e);if(s!=LIE_OK)goto failed;
+    s=modelopt_bf16(p,&v.shared_plain[0],(uint64_t)v.shared_width*v.dims,&gate,e);if(s!=LIE_OK)goto failed;
+    s=modelopt_bf16(p,&v.shared_plain[1],(uint64_t)v.shared_width*v.dims,&up,e);if(s!=LIE_OK)goto failed;
+    s=modelopt_bf16(p,&v.shared_plain[2],(uint64_t)v.dims*v.shared_width,&down,e);if(s!=LIE_OK)goto failed;
+    s=allocate(p,(uint64_t)v.shared_width*v.dims*4,&gate_up,e);if(s!=LIE_OK)goto failed;
+    s=modelopt_cat_rows(p,gate,v.shared_width,up,v.shared_width,v.dims,gate_up,guard,e);if(s!=LIE_OK)goto failed;
+    s=release_temporary(p,gate,e);if(s!=LIE_OK)goto failed;
+    s=release_temporary(p,up,e);if(s!=LIE_OK)goto failed;
+    s=modelopt_table(p,gate_up,v.shared_width*2,v.dims,&out->gate_up_bits,
+        &out->gate_up_scale,&out->gate_up_scale2,e);if(s!=LIE_OK)goto failed;
+    s=release_temporary(p,gate_up,e);if(s!=LIE_OK)goto failed;
+    s=modelopt_table(p,down,v.dims,v.shared_width,&out->down_bits,
+        &out->down_scale,&out->down_scale2,e);if(s!=LIE_OK)goto failed;
+    s=retire_all(p,e);if(s==LIE_OK)return s;
+failed:p->failed=1;return s;
 }
 static uint32_t modelopt_scalar_cast(lie_weight_dtype dtype) {
     static const uint32_t ops[]={0,LIE_LPOINT_BOOL_F32,LIE_LPOINT_U8_F32,LIE_LPOINT_I8_F32,
@@ -241,18 +287,13 @@ static uint32_t modelopt_scalar_cast(lie_weight_dtype dtype) {
         LIE_LPOINT_F64_F32,LIE_LPOINT_F8_E4M3_F32};
     return dtype>=LIE_WEIGHT_BOOL && dtype<=LIE_WEIGHT_F8_E4M3?ops[dtype]:0;
 }
-static lie_status modelopt_global_scales(lie_cuda_qwen_weight_prepare *p,
-    const lie_qwen_modelopt_moe_weights *host,uint32_t experts,
-    lie_cuda_qwen_modelopt_routed_weights *out,lie_error *e) {
-    lie_status s=resident(p,(uint64_t)experts*8,&out->up_scale,e);if(s!=LIE_OK)return s;
-    s=resident(p,(uint64_t)experts*4,&out->down_scale,e);if(s!=LIE_OK)return s;
-    if(!valid_span(out->up_scale,(uint64_t)experts*8,4) ||
-       !valid_span(out->down_scale,(uint64_t)experts*4,4))
-        return fail(e,LIE_INVALID,"Invalid resident ModelOpt expert scale arrays");
-    lie_cuda_span value={0},guard={0};
-    for(uint32_t m=0;m<3;++m)for(uint32_t i=0;i<experts;++i) {
+static lie_status modelopt_global_scale_projection(lie_cuda_qwen_weight_prepare *p,
+    const lie_qwen_modelopt_moe_weights *host,uint32_t which,uint32_t experts,
+    lie_cuda_span target,lie_error *e) {
+    lie_cuda_span value={0},guard={0};lie_status s;
+    for(uint32_t i=0;i<experts;++i) {
         lie_qwen_nvfp4_projection v;
-        s=lie_qwen_modelopt_moe_weights_projection(host,i,m,&v,e);if(s!=LIE_OK)return s;
+        s=lie_qwen_modelopt_moe_weights_projection(host,i,which,&v,e);if(s!=LIE_OK)return s;
         const lie_weight_component *c=&v.global_scale;
         if(!c->info || c->info->bytes==0)return fail(e,LIE_INVALID,"Missing ModelOpt global expert scale");
         unsigned copied=0;
@@ -271,8 +312,7 @@ static lie_status modelopt_global_scales(lie_cuda_qwen_weight_prepare *p,
                 s=lie_cuda_logprob_pointwise_enqueue(&cast,e);if(s!=LIE_OK)return s;
                 src=value;
             }
-            lie_cuda_span target=m==2?out->down_scale:out->up_scale;
-            size_t offset=m==2?(size_t)i*4:((size_t)i*2+m)*4;
+            size_t offset=which==2?(size_t)i*4:((size_t)i*2+which)*4;
             cudaError_t code=cudaMemcpyAsync((unsigned char*)target.data+offset,src.data,4,
                 cudaMemcpyDeviceToDevice,(cudaStream_t)p->stream);
             if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
@@ -285,15 +325,65 @@ static lie_status modelopt_global_scales(lie_cuda_qwen_weight_prepare *p,
     if(value.data) {s=release_temporary(p,value,e);if(s!=LIE_OK)return s;}
     return guard.data?release_temporary(p,guard,e):LIE_OK;
 }
+static lie_status modelopt_source_projection(lie_cuda_qwen_weight_prepare *p,
+    const lie_qwen_modelopt_moe_weights *host,uint32_t which,uint32_t experts,
+    uint32_t rows,uint32_t columns,lie_cuda_span scale_output,
+    lie_cuda_nvfp4_expert_pack_args *a,lie_error *e) {
+    *a=(lie_cuda_nvfp4_expert_pack_args){.abi_version=1,.struct_bytes=sizeof(*a),
+        .experts=experts,.rows=rows,.columns=columns,.stream=p->stream};
+    lie_cuda_nvfp4_expert_pack_sizes sizes;
+    lie_status s=lie_cuda_nvfp4_expert_pack_plan(a,&sizes,e);if(s!=LIE_OK)return s;
+    s=allocate(p,sizes.codes,&a->codes,e);if(s!=LIE_OK)return s;
+    for(uint32_t i=0;i<experts;++i) {
+        lie_qwen_nvfp4_projection v;
+        s=lie_qwen_modelopt_moe_weights_projection(host,i,which,&v,e);if(s!=LIE_OK)return s;
+        if(v.rows!=rows || v.columns!=columns || v.codes.info->bytes!=sizes.codes/experts ||
+           v.block_scale.info->bytes!=sizes.scales/experts)
+            return fail(e,LIE_INVALID,"ModelOpt routed projection differs from pack geometry");
+        lie_cuda_span dst={.data=(unsigned char*)a->codes.data+(size_t)i*v.codes.info->bytes,
+            .bytes=v.codes.info->bytes};
+        s=modelopt_copy(p,&v.codes,dst,e);if(s!=LIE_OK)return s;
+    }
+    s=allocate(p,sizes.scales,&a->scales,e);if(s!=LIE_OK)return s;
+    for(uint32_t i=0;i<experts;++i) {
+        lie_qwen_nvfp4_projection v;
+        s=lie_qwen_modelopt_moe_weights_projection(host,i,which,&v,e);if(s!=LIE_OK)return s;
+        lie_cuda_span dst={.data=(unsigned char*)a->scales.data+(size_t)i*v.block_scale.info->bytes,
+            .bytes=v.block_scale.info->bytes};
+        s=modelopt_copy(p,&v.block_scale,dst,e);if(s!=LIE_OK)return s;
+    }
+    return modelopt_global_scale_projection(p,host,which,experts,scale_output,e);
+}
+static lie_status modelopt_pack_prepared(lie_cuda_qwen_weight_prepare *p,
+    lie_cuda_nvfp4_expert_pack_args *a,lie_cuda_span *packed,uint32_t persistent,lie_error *e) {
+    lie_cuda_nvfp4_expert_pack_sizes sizes;
+    lie_status s=lie_cuda_nvfp4_expert_pack_plan(a,&sizes,e);if(s!=LIE_OK)return s;
+    s=persistent?resident(p,sizes.output,packed,e):allocate(p,sizes.output,packed,e);if(s!=LIE_OK)return s;
+    a->output=*packed;s=lie_cuda_nvfp4_expert_pack_enqueue(a,e);if(s!=LIE_OK)return s;
+    s=release_temporary(p,a->codes,e);if(s!=LIE_OK)return s;
+    return release_temporary(p,a->scales,e);
+}
 lie_status lie_cuda_qwen_modelopt_routed_prepare(lie_cuda_qwen_weight_prepare *p,
     const lie_qwen_modelopt_moe_weights *host,lie_cuda_qwen_modelopt_routed_weights *out,lie_error *e) {
     lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
     if(!host || !out)return fail(e,LIE_INVALID,"Invalid ModelOpt routed expert preparation request");
     lie_qwen_modelopt_moe_view v;s=lie_qwen_modelopt_moe_weights_view(host,&v,e);if(s!=LIE_OK)return s;
     if(!v.experts || !v.width || !v.dims)return fail(e,LIE_INVALID,"Invalid ModelOpt routed expert geometry");
+    s=resident(p,(uint64_t)v.experts*8,&out->up_scale,e);if(s!=LIE_OK)goto failed;
+    s=resident(p,(uint64_t)v.experts*4,&out->down_scale,e);if(s!=LIE_OK)goto failed;
+    if(!valid_span(out->up_scale,(uint64_t)v.experts*8,4) ||
+       !valid_span(out->down_scale,(uint64_t)v.experts*4,4)) {
+        s=fail(e,LIE_INVALID,"Invalid resident ModelOpt expert scale arrays");goto failed;
+    }
+    lie_cuda_nvfp4_expert_pack_args projection[3]={0};
+    for(uint32_t m=0;m<3;++m) {
+        lie_cuda_span target=m==2?out->down_scale:out->up_scale;
+        s=modelopt_source_projection(p,host,m,v.experts,m==2?v.dims:v.width,
+            m==2?v.width:v.dims,target,&projection[m],e);if(s!=LIE_OK)goto failed;
+    }
     lie_cuda_span gate={0},up={0};
-    s=modelopt_pack_projection(p,host,0,v.experts,v.width,v.dims,&gate,0,e);if(s!=LIE_OK)goto failed;
-    s=modelopt_pack_projection(p,host,1,v.experts,v.width,v.dims,&up,0,e);if(s!=LIE_OK)goto failed;
+    s=modelopt_pack_prepared(p,&projection[0],&gate,0,e);if(s!=LIE_OK)goto failed;
+    s=modelopt_pack_prepared(p,&projection[1],&up,0,e);if(s!=LIE_OK)goto failed;
     lie_cuda_nvfp4_expert_stack_args stack={.abi_version=1,.struct_bytes=sizeof(stack),
         .experts=v.experts,.rows=v.width,.columns=v.dims,.stream=p->stream,.gate=gate,.up=up};
     lie_cuda_nvfp4_expert_pack_sizes sizes;
@@ -304,10 +394,16 @@ lie_status lie_cuda_qwen_modelopt_routed_prepare(lie_cuda_qwen_weight_prepare *p
     stack.output=out->gate_up;s=lie_cuda_nvfp4_expert_stack_enqueue(&stack,e);if(s!=LIE_OK)goto failed;
     s=release_temporary(p,gate,e);if(s!=LIE_OK)goto failed;
     s=release_temporary(p,up,e);if(s!=LIE_OK)goto failed;
-    s=modelopt_pack_projection(p,host,2,v.experts,v.dims,v.width,&out->down,1,e);if(s!=LIE_OK)goto failed;
-    s=modelopt_global_scales(p,host,v.experts,out,e);if(s!=LIE_OK)goto failed;
+    s=modelopt_pack_prepared(p,&projection[2],&out->down,1,e);if(s!=LIE_OK)goto failed;
     s=retire_all(p,e);if(s==LIE_OK)return s;
 failed:p->failed=1;return s;
+}
+lie_status lie_cuda_qwen_modelopt_plain_moe_prepare(lie_cuda_qwen_weight_prepare *p,
+    const lie_qwen_modelopt_moe_weights *host,lie_cuda_qwen_modelopt_plain_moe_weights *out,lie_error *e) {
+    if(!out)return fail(e,LIE_INVALID,"Missing ModelOpt plain MoE output");
+    lie_status s=lie_cuda_qwen_modelopt_plain_prepare(p,host,&out->plain,e);
+    if(s!=LIE_OK)return s;
+    return lie_cuda_qwen_modelopt_routed_prepare(p,host,&out->routed,e);
 }
 lie_status lie_cuda_qwen_hc_prepare(lie_cuda_qwen_weight_prepare *p,const lie_qwen_hc_weights *host,
     lie_qwen_norm_mode mode,lie_cuda_qwen_hc_weights *out,lie_error *e) {
