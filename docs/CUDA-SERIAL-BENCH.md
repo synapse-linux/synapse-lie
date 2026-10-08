@@ -10,8 +10,8 @@ engine with prepared IDs; Python is not invoked for the native request.
 
 The retained comparison uses 8192 physical input tokens and 2048 generated
 tokens, C1, chunk 2048, int8 KV, fresh prefix and MTP depth 0. All 2048 output IDs
-match the original. At checkpoint `7a3e599a`, all 248320 BF16 logits also match
-at each of the first three output positions. This does not establish equality
+match the original. The HC down register-transport observation also matches
+all 248320 BF16 logits at each of the first three output positions. This does not establish equality
 for every context, configuration or optional branch.
 
 Decode performance, longer physical contexts, repeated measurements and broader

@@ -5,11 +5,11 @@ Current integration evidence, 2026-10-08: the complete native benchmark builds
 and executes the actual model. Corrected KV8 attention now matches every BF16
 logit at the first three output positions of the retained 8k prompt. Full
 2048-token output equality also passes on the uninstrumented engine. Extended
-performance acceptance remains open, including a 10.8% decode gap in the latest
-single observation (29.45 native versus 33.03 original tok/s). The source-closure
+performance acceptance remains open, including a 10.7% decode gap in the latest
+single observation (29.50 native versus 33.03 original tok/s). The source-closure
 checklists below retain their earlier chronology; current build/run evidence
 supersedes compilation deferrals without inheriting unrun qualification gates.
-[Current progress](PROGRESS.md#single-cta-status-initialization--2026-10-08).
+[Current progress](PROGRESS.md#hc-down-single-row-register-transport--2026-10-08).
 
 ## Current acceptance checklist
 
@@ -20,8 +20,8 @@ Earlier source-stage lists below retain their historical scope.
   build and execute the installed original model, without Python during requests.
 - [x] Shared C17 reactive ownership remains in inference as well as client driving.
 - [x] The 8192-input/2048-output AR request matches all original generated IDs.
-  Checkpoint `7a3e599a` also matches all BF16 logits at its first three output
-  positions; later changes retain their own explicitly scoped checks.
+  The HC down register-transport observation also matches all BF16 logits at
+  its first three output positions; later changes require their own checks.
 - [ ] Close the measured decode gap against the retained original and establish
   repeatable performance; a faster observed prefill alone does not complete this.
 - [ ] Extend actual physical prompt coverage through 64k, 128k and 256k before

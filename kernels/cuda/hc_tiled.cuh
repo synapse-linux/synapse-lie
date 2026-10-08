@@ -3,7 +3,7 @@
 // 17c73e189f5e6a5304cda7ea37f086f9c49b4788. Copyright (c) 2026
 // TensorFold contributors; retain capsule LICENSE/NOTICE and TensorFold-LICENSE.
 // Native paired direct-load pipeline and C17 loan integration: Synapse (MIT).
-// Source conversion only; current compilation and execution remain deferred.
+// One-row register transport retains the original group order and rounding.
 #pragma once
 #include "cuda_hc_internal.h"
 #include "hc_reduce.cuh"
@@ -22,7 +22,7 @@ template<typename T> __device__ __forceinline__ T *buffer(const lie_cuda_hc_args
 }
 __device__ __forceinline__ float bf(float x) {return __bfloat162float(__float2bfloat16_rn(x));}
 
-template<bool GUARDED,bool INJECT>
+template<bool GUARDED,bool INJECT,bool SINGLE_ROW=false>
 __global__ void __launch_bounds__(THREADS)
 down(lie_cuda_hc_args a,const unsigned *guard) {
     if constexpr(GUARDED)if(*guard)return;
@@ -30,11 +30,22 @@ down(lie_cuda_hc_args a,const unsigned *guard) {
     constexpr unsigned H_BYTES=BM*32*2,SCALE_BYTES=32*4,W_BYTES=64*4*4;
     constexpr unsigned RAW_BYTES=H_BYTES+SCALE_BYTES+W_BYTES;
     static_assert(PER%GPI==0 && RAW_BYTES%128==0,"HC tiled down requires complete paired aligned groups");
-    __shared__ __align__(128) unsigned char raw[Ring::ENTRIES*RAW_BYTES];
-    __shared__ __align__(128) B normalized[BM*32];
-    __shared__ float sums[BM],inv[BM];
+    __shared__ __align__(128) unsigned char raw[SINGLE_ROW?1:Ring::ENTRIES*RAW_BYTES];
+    __shared__ __align__(128) B normalized[SINGLE_ROW?1:BM*32];
+    __shared__ float sums[SINGLE_ROW?1:BM],inv[SINGLE_ROW?1:BM];
     const unsigned tid=threadIdx.x,lane=tid&31,warp=tid>>5;
     const unsigned n0=blockIdx.y*64,slice=blockIdx.z,g0=slice*PER,stream=g0*32/D;
+    float row_inv=0.f;
+    if constexpr(SINGLE_ROW) {
+        // Each warp borrows the same sole row without a CTA-wide exchange.
+        if(!lane) {
+            float total=0.f;
+            for(unsigned c=0;c<D/256;++c)
+                total=__fadd_rn(total,buffer<float>(a,LIE_HC_PSS)[c*SS+stream]);
+            row_inv=lie_hc_reduction::inverse_rms(total,1.f/2560.f,a.epsilon);
+        }
+        row_inv=__shfl_sync(0xffffffffu,row_inv,0);
+    } else {
     if(tid<BM) {
         float total=0.f;
         if(tid<a.rows)for(unsigned c=0;c<D/256;++c)
@@ -42,8 +53,56 @@ down(lie_cuda_hc_args a,const unsigned *guard) {
         inv[tid]=lie_hc_reduction::inverse_rms(total,1.f/2560.f,a.epsilon);
     }
     __syncthreads();
+    }
+    qmm_tiled_operand::GroupOperands<2> prepared[Ring::ENTRIES];
+    float prepared_sums[Ring::ENTRIES];
     auto prefetch=[&](unsigned position) {
         const unsigned g=g0+position;
+        if constexpr(SINGLE_ROW) {
+            auto &operands=prepared[Ring::slot(position)];
+            const size_t tile=(size_t)(n0/64)*KG+g;
+            #pragma unroll
+            for(unsigned j=0;j<2;++j) {
+                const unsigned col=warp*8+j*32+(lane>>2);
+                const uint4 words=*(const uint4*)(buffer<unsigned>(a,LIE_HC_DOWN_WORDS)+tile*256+col*4);
+                #pragma unroll
+                for(unsigned k16=0;k16<2;++k16)
+                    qmm_tiled_operand::pairs(words,lane,k16,operands.br[j][k16][0],operands.br[j][k16][1]);
+            }
+            // Eight lanes retain the original four-adjacent-value producer and
+            // exact sum32_four tree. The other rows are zero MMA operands.
+            B values[4];float fv[4];
+            #pragma unroll
+            for(unsigned c=0;c<4;++c) {values[c]=__ushort_as_bfloat16(0);fv[c]=0.f;}
+            if(lane<8) {
+                const unsigned first=g*32+lane*4;
+                const uint2 hidden=lie_bf16_vector::load4(buffer<B>(a,LIE_HC_H)+first);
+                const float4 scale=lie_bf16_vector::load_float4(buffer<float>(a,LIE_HC_SCALE)+first);
+                #pragma unroll
+                for(unsigned c=0;c<4;++c) {
+                    values[c]=__float2bfloat16_rn(__fmul_rn(
+                        __fmul_rn(lie_bf16_vector::component(hidden,c),row_inv),lie_bf16_vector::component(scale,c)));
+                    fv[c]=__bfloat162float(values[c]);
+                }
+            }
+            const uint2 bits=lie_bf16_vector::pack4(values);
+            if(!n0 && !warp && lane<8)
+                lie_bf16_vector::store4(buffer<B>(a,LIE_HC_NORMED)+g*32+lane*4,bits);
+            const float sum=lie_hc_reduction::sum32_four(fv);
+            prepared_sums[Ring::slot(position)]=__shfl_sync(0xffffffffu,sum,0);
+            #pragma unroll
+            for(unsigned k16=0;k16<2;++k16) {
+                const unsigned source=k16*4+(lane&3u)/2;
+                const unsigned lo0=__shfl_sync(0xffffffffu,bits.x,source);
+                const unsigned lo1=__shfl_sync(0xffffffffu,bits.y,source);
+                const unsigned hi0=__shfl_sync(0xffffffffu,bits.x,source+2);
+                const unsigned hi1=__shfl_sync(0xffffffffu,bits.y,source+2);
+                operands.ar[k16][0]=lane<4?((lane&1u)?lo1:lo0):0;
+                operands.ar[k16][1]=0;
+                operands.ar[k16][2]=lane<4?((lane&1u)?hi1:hi0):0;
+                operands.ar[k16][3]=0;
+            }
+        } else {
         unsigned char *p=raw+Ring::slot(position)*RAW_BYTES;
         const unsigned row=warp*4+(lane>>3),first=(lane&7)*4;
         const B *hidden=buffer<B>(a,LIE_HC_H);
@@ -57,14 +116,22 @@ down(lie_cuda_hc_args a,const unsigned *guard) {
                 (const unsigned char*)buffer<unsigned>(a,LIE_HC_DOWN_WORDS)+tile*1024+c*16);
         }
         commit();
+        }
     };
     #pragma unroll
     for(unsigned position=0;position<Ring::ENTRIES;++position)prefetch(position);
     float acc[2][4]={};
+    #pragma unroll (SINGLE_ROW ? PER/GPI : 1)
     for(unsigned i=0;i<PER/GPI;++i) {
         #pragma unroll
         for(unsigned jg=0;jg<GPI;++jg) {
             const unsigned position=i*GPI+jg,g=g0+position;
+            qmm_tiled_operand::GroupOperands<2> operands;
+            float xs[2];
+            if constexpr(SINGLE_ROW) {
+                operands=prepared[Ring::slot(position)];
+                xs[0]=lane<4?prepared_sums[Ring::slot(position)]:0.f;xs[1]=0.f;
+            } else {
             Ring::wait_current(position,PER);__syncthreads();
             const unsigned char *p=raw+Ring::slot(position)*RAW_BYTES;
             const unsigned row=warp*4+(lane>>3),first=(lane&7)*4;
@@ -85,13 +152,13 @@ down(lie_cuda_hc_args a,const unsigned *guard) {
             const float sum=lie_hc_reduction::sum32_four(fv);
             if(!(lane&7))sums[row]=sum;
             __syncthreads();
-            qmm_tiled_operand::GroupOperands<2> operands;
             qmm_tiled_operand::prepare_group((const unsigned char*)normalized,
                 (const unsigned*)(p+H_BYTES+SCALE_BYTES),warp,lane,operands);
-            const float xs[2]={sums[lane>>2],sums[(lane>>2)+8]};
+            xs[0]=sums[lane>>2];xs[1]=sums[(lane>>2)+8];
             // Every raw/normalized/XS reader now owns complete registers.
             // Retire this slot before refilling its two-outer-iteration future.
             __syncthreads();
+            }
             const unsigned next=position+Ring::ENTRIES;
             if(next<PER)prefetch(next);
             float dot[2][4];qmm_tiled_operand::dot_group(operands,dot);
@@ -119,7 +186,7 @@ down(lie_cuda_hc_args a,const unsigned *guard) {
             }
         }
     }
-    wait<0>();__syncthreads();
+    if constexpr(!SINGLE_ROW) {wait<0>();__syncthreads();}
     #pragma unroll
     for(unsigned j=0;j<2;++j) {
         #pragma unroll

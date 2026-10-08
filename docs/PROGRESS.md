@@ -1,6 +1,61 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## HC down single-row register transport — 2026-10-08
+
+The selected one-row tiled HC down path now transports operands within each
+warp. The original ten ordered PSS additions, inverse-RMS helper, two activation
+multiplications and BF16 rounding stay. Eight lanes retain four adjacent values
+and the original `sum32_four` 4/2/1 butterfly. Warp shuffles move those rounded
+words into the same MMA registers; inactive rows remain zero. Group32 order,
+four-group lookahead, both k16 MMAs, scale/bias FMAs, split32 partials, grid and
+four warps remain. One warp in the first N tile writes each normalized element
+once. Multiple rows retain shared staging. No public ABI, State/KV layout,
+precision, guard, C17 reactive ownership or CPU worker changes.
+
+Incremental build r15 recompiles the HC CUDA unit and relinks in 9.4 seconds.
+Production binary SHA256 is
+`ad995f910848fe8edec1af1492dfa133264f1080fcc2402cb452ca9fa1cd3d95`.
+A separate r18 observer verifies the complete 2048-ID output and all 248320 BF16
+logits at positions 8192, 8193 and 8194 against the retained original. Every bit
+matches. Its bounded trace reuses the original r13 trace and previous native r16:
+
+| Cost per observed decode interval | Previous native | Current native | Original |
+| --- | ---: | ---: | ---: |
+| HC down GPU time, ms | 2.096 | 1.881 | 1.765 |
+| Total GPU kernel activity, ms | 27.625 | 27.408 | 25.204 |
+| Interval without traced GPU activity, ms | 5.154 | 4.498 | 2.619 |
+| Separate memset activities | 115 | 55 | 2 |
+
+Each trace contains 31 complete intervals. The preceding status-reset change
+is included in the current native trace, so the overall interval change cannot
+be attributed solely to HC down. Uncovered time is not an isolated reactive
+penalty. HC down uses 123 registers/thread and no shared memory, versus the
+previous 56 registers and 9856 shared bytes; reported local memory/thread is
+zero. The original uses 80 registers and 12800 dynamic shared bytes. The new
+trace also verifies the previously source-counted reduction of 60 memsets/token.
+
+Uninstrumented r19 separately tests the production executable with physical
+8192 input / 2048 output, logical 262144, chunk 2048, int8 KV, C1, AR/depth 0,
+fresh prefix and the same sampling. It again matches all 2048 original IDs.
+
+| Observation | Prefill tok/s | Decode tok/s |
+| --- | ---: | ---: |
+| Retained original r3 | 2208.44 | 33.03 |
+| Previous native r17 | 2306.30 | 29.45 |
+| Current native r19 | 2475.85 | 29.50 |
+
+Current prefill takes 3.3088 s, decode 69.3861 s, and first output 3.5003 s.
+The 0.16% decode difference from r17 does not establish a sustained throughput
+gain; the remaining observed original/native gap is 10.68%. The HC down kernel
+improvement is 10.25%. These observations do not establish a prefill gain caused
+by the one-row change, long-context acceptance or overall performance parity.
+No original rerun, per-block microbenchmark or additional generated-code audit
+occurs. Both requests and independent collections finish successfully, with no
+live owned identities or GPU clients and the original `.158` lease free.
+[Exact outputs, source identities, trace resources and complete timings](benchmarks/2026-10-08/native-original-8k/hc-down-registers.json)
+retain the scoped evidence; the remaining acceptance checklist stays open.
+
 ## Single-CTA status initialization — 2026-10-08
 
 Two concrete launch-path changes fold resets into existing plan kernels.

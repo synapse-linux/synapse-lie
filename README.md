@@ -21,6 +21,13 @@ Its complete request retains all 2048 IDs, with 2306/2208 prefill and 29.45/33.0
 decode tok/s: a 10.8% decode gap remains. These are single observations, not a
 sustained speedup. [Initialization evidence](docs/benchmarks/2026-10-08/native-original-8k/status-initialization.json)
 and [current acceptance checklist](docs/ALGORITHM-PARITY.md#current-acceptance-checklist).
+HC down now also uses one-row register operands while preserving the original
+normalization, ordered group sums and paired MMAs. All 2048 IDs and the first
+three full logit vectors remain exact. Observed HC down GPU cost falls from
+2.096 to 1.881 ms/token; the latest uninstrumented request records 2476 prefill
+and 29.50 decode tok/s, still 10.7% below the retained original decode. The
+0.16% decode difference from the previous observation is not a sustained gain.
+[HC down evidence](docs/benchmarks/2026-10-08/native-original-8k/hc-down-registers.json).
 Decode performance and
 extended-context acceptance remain open. See [progress](docs/PROGRESS.md) and the
 [numerical receipt](docs/benchmarks/2026-10-08/native-original-8k/forward-diagnosis.json).
