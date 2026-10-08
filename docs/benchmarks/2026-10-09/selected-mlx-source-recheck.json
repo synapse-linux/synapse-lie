@@ -1,0 +1,153 @@
+{
+  "schema": "synapse-lie.selected-mlx-source-recheck.v1",
+  "date_utc": "2026-10-08T23:05:37.874360+00:00",
+  "branch": "feature/dgx-spark",
+  "source_checkpoint": "1736c9c9620865e8fab625a6631597f1862b4d96",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "original_recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "scope": "Installed single-Spark MLX affine4 PLE forecast and rotary source boundary; read-only review, no execution",
+  "anchors": {
+    "serial_original": {
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/decode.py",
+      "sha256": "9415e0a5a463245266dedc441f69720ec8aea0a784306db8cc268197835633f0",
+      "lines": {
+        "def prefill_chunk(": [
+          284
+        ],
+        "read_ahead(w, hist, prompt[end:end + e.prefill_rows])": [
+          296
+        ]
+      },
+      "import_manifest_sha256": "9415e0a5a463245266dedc441f69720ec8aea0a784306db8cc268197835633f0",
+      "matches_import_manifest": true
+    },
+    "collective_original": {
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/multi.py",
+      "sha256": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+      "lines": {
+        "def _read_ahead(": [
+          298
+        ],
+        "read_ahead(self.w, hist, s.prompt[a + n:a + n + self.prefill_rows])": [
+          307
+        ]
+      },
+      "import_manifest_sha256": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+      "matches_import_manifest": true
+    },
+    "forecast_original": {
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py",
+      "sha256": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+      "lines": {
+        "def read_ahead(": [
+          474
+        ],
+        "getattr(getattr(ple, \"table\", None), \"read_ahead\", None)": [
+          482
+        ]
+      },
+      "import_manifest_sha256": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+      "matches_import_manifest": true
+    },
+    "serial_native": {
+      "path": "src/cuda_qwen_serial.c",
+      "sha256": "a467dc6422074bf6355aa48b3c8b01bcf5ae076e83a63656bf8aace68c3dff7d",
+      "lines": {
+        "static lie_status forecast(": [
+          296
+        ],
+        "lie_qwen_ngram_history(": [
+          301
+        ],
+        "lie_qwen_ple_pipeline_prefetch(": [
+          304
+        ]
+      }
+    },
+    "collective_native": {
+      "path": "src/cuda_qwen_collective.c",
+      "sha256": "bd21cff321e9374bb1fdb58f7abcc96f9148350e609d8eced139200292255ed8",
+      "lines": {
+        "static lie_status prefetch(": [
+          218,
+          290
+        ],
+        "lie_qwen_ple_pipeline_prefetch(": [
+          305
+        ],
+        "for(uint32_t i=0;i<future_count;++i)": [
+          246,
+          277
+        ]
+      }
+    },
+    "pipeline_native": {
+      "path": "src/models/qwen_ple_pipeline.c",
+      "sha256": "06423bbae7d668bf28c31ec9bf37e71b430e9c349d105f848393eaafb8213198",
+      "lines": {
+        "static lie_qwen_ple_storage table_storage(": [
+          52
+        ],
+        "lie_qwen_ple_pipeline_prefetch(": [
+          364
+        ],
+        "t->storage==LIE_QWEN_PLE_SSD": [
+          106,
+          136,
+          227,
+          228,
+          248,
+          346
+        ]
+      }
+    },
+    "rotary_original": {
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py",
+      "sha256": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff",
+      "lines": {
+        "cos = tl.cos(ang)": [
+          325
+        ],
+        "sin = tl.sin(ang)": [
+          326
+        ]
+      },
+      "import_manifest_sha256": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff",
+      "matches_import_manifest": true
+    },
+    "rotary_native": {
+      "path": "kernels/cuda/rope_math.cuh",
+      "sha256": "886a08a2b71afe558e3f6cac77e68f7d8a1d6954601f481a87061fee5c734023",
+      "lines": {
+        "sinf(angle)": [
+          16
+        ],
+        "cosf(angle)": [
+          17
+        ]
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "selected-ple-forecast",
+      "status": "source_callsite_correspondence",
+      "evidence": "Both serial and collective original compute next-piece n-gram IDs from history including current tokens before stage/forward; current native serial and collective forecast do the same when effective table storage is SSD. Mapped RAM has no original read_ahead method and no native future submission. This is not a runtime overlap/performance claim."
+    },
+    {
+      "id": "selected-rotary-trig",
+      "status": "generated_correspondence_unproven",
+      "evidence": "Original expresses tl.sin/tl.cos and native binds sinf/cosf around the same F32 angle and BF16 output; pinned compiler source alone does not determine installed PTX/SASS trig instruction/range/FTZ."
+    },
+    {
+      "id": "selected-model-scope",
+      "status": "per_checkpoint_gate",
+      "evidence": "FP8/NVFP4/EXL3 and TP2 source branches are not selected by the installed single-Spark MLX affine4 checkpoint. Their separate implementation/qualification remains open and cannot be used to explain or accept this model's performance."
+    }
+  ],
+  "current_source_built": false,
+  "tests_run": false,
+  "gpu_run": false,
+  "benchmark_run": false,
+  "next_gate": "Finish selected source/operation audit; then one coherent build and grouped correctness/numerical checks of this exact source; compare matched uninstrumented throughput only after those pass."
+}

@@ -78,6 +78,16 @@ dispatch, rather than extending the mapped BF16/FP8/NVFP4 table owner alone.
 The original rejects TP2 for EXL3, while MLX/ModelOpt TP2 remains G6. No
 EXL3 source is claimed as converted here.
 
+A [current source recheck](benchmarks/2026-10-09/selected-mlx-source-recheck.json)
+binds the original and native serial/collective PLE forecast call sites to
+their file hashes. Both sides derive the next-piece n-gram rows from history
+extended by the current piece before the current forward; mapped RAM submits
+no future read. This is call-site correspondence only, with no executed
+overlap or timing claim. The same recheck records why the `tl.sin/tl.cos`
+versus `sinf/cosf` binding remains a generated-code gate: the installed
+trigonometric instruction, range handling and FTZ mode are not proved by the
+source API names. No source-only instruction substitution is justified.
+
 ## BF16 PLE source conversion — 2026-10-09
 
 This increment follows `462b96c2` and converts the BF16 table subset of G4.

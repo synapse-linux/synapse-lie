@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected MLX parity recheck — 2026-10-09
+
+An updated source-bound review confirms where serial and collective next-piece
+PLE read-ahead correspond to the pinned original for the installed affine4
+checkpoint. It also isolates the remaining RoPE generated trig correspondence:
+the current source names alone do not identify the installed PTX/SASS operation
+or FTZ/range behavior. Unused alternative checkpoint formats are tracked
+separately from this model's parity gate. No build, test, model, GPU run or
+benchmark was performed. [Receipt](benchmarks/2026-10-09/selected-mlx-source-recheck.json).
+
 ## FP8/NVFP4 PLE selected-row source conversion — 2026-10-09
 
 The pinned TensorFold table-format branch now has C17 metadata selection,
