@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Latest attention audit: Qwen causal WMMA now handles the eligible dense
+prefill window, with original Q8 K/V expanded through the selected half-weight
+GEMM. Actual trace counts replace 22 head-MMQs and11 latent attention calls
+with 22 expansion GEMMs and11 dense attention calls. PP12.054312→8.007072s
+on the unchanged .155 input; four new GPU cases pass. Output first differs
+at token105, and cold setup makes the complete job slower. Sparse attention,
+independent quality/state/long-context and canonical .157 acceptance remain
+open. [Current comparison and resource contract](GLM53-DENSE-MHA.md).
+
 Latest dense-path audit: all 417 rank-two Q8 prefill projections now use
 Qwen F16/I8 WMMA at the actual Flash shapes, with only22 per-head Q8 MMQs and
 one final vocabulary vector remaining. GPU trace counts and native exact

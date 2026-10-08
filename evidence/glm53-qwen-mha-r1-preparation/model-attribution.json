@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "python3",
+    "tools/analyze-glm53-runtime-trace.py",
+    "--directory",
+    "evidence/glm53-qwen-mha-model-155-r1",
+    "--control",
+    "evidence/glm53-qwen-dense-model-155-r1/bench.jsonl",
+    "--output",
+    "config/glm53-qwen-mha-attribution-155-r1.json",
+    "--trace-prefix",
+    "glm53-qwen-mha-trace",
+    "--decode-selector",
+    "parallel",
+    "--expert-prefill",
+    "compact",
+    "--dense-prefill",
+    "wmma",
+    "--attention-prefill",
+    "dense-mha"
+  ],
+  "started": "2026-10-08T18:38:40.590788+00:00",
+  "finished": "2026-10-08T18:38:44.932008+00:00",
+  "exit_code": 0,
+  "GPU_run": false
+}

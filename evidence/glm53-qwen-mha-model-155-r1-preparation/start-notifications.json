@@ -1,0 +1,59 @@
+{
+  "threads": [
+    "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+    "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
+    "01a0fb43-105f-7bc3-98b8-84d12528db0d",
+    "01a0fb73-1367-7313-b771-6e721a4155bc"
+  ],
+  "prompt": "Notifica owner-reserved .155: prossima singola prova glm53-qwen-mha-model-155-r1, piano7d59c47f/binary7ee2c74d,530 fonti congelate. Stesso lie-bench fisico2048/chunk2048/context4096/C1/greedy/TG128 e trace del parent9fea8ff6, gi\u00e0 salvato e non rilanciato.4 nuovi operatoriMHA passati; modello6stat+corebench verificati. Fresh boot/FS/KFDempty,113.3GB disponibili,lease originale52:110474256free. Protocollo automatico, nessun ACK; nessun altrohost/conversione/tuning. Seguiranno raccolta/hash/strong closure/notifica finale.",
+  "results": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0f71e-b42a-7f80-b04b-780e3c4bd45c\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0fb43-105f-7bc3-98b8-84d12528db0d\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0fb73-1367-7313-b771-6e721a4155bc\"}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  ]
+}

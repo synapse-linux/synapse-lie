@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "tools/prepare-glm53-qwen-mha.py",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/antirez-compat-audit/.deps/gufo-q2-curve-q2",
+    "--refresh"
+  ],
+  "started": "2026-10-08T18:23:21.308474+00:00",
+  "finished": "2026-10-08T18:23:21.339545+00:00",
+  "exit_code": 0,
+  "GPU_run": false
+}

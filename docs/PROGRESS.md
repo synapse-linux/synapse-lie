@@ -1,5 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash dense attention connected to owned Qwen WMMA — 2026-10-08.
+C17 admits 17..2048-token prefill windows with a visible prefix at most 2048,
+validates original Q8 K_B/V_B roles and reuses retired storage in the existing
+44-buffer session. Bounded transient half-weight/KV expansion feeds 64-head
+causal WMMA; short, sparse and decode paths retain their previous entry.
+Four new GPU cases pass 2,949,120 FP64 projection and 420 attention comparisons,
+max error 7.6294e-6, with split65 versus32+33 full output/state equality and
+guard/refusal checks. Release/native ASan/UBSan/LSan pass 4/4 each.
+One new unchanged 2048→128 lie-bench trace confirms 11 WMMA attention calls,
+22 K/V expansions and no old head-MMQ/latent-attention prefill calls.
+PP 12.054312→8.007072s, diagnostic 169.898→255.774 tokens/s (+50.546%);
+the full attention/projection path falls 4.140323→0.390673s. TG is
+14.292222→14.361596s; code is unchanged. Total job 35.603823→41.632396s
+and TTFT worsen alongside hipHostRegister 7.103894→17.462279s, with no
+independently established cause. All other stage variation is retained.
+Output first differs at token105; quality and .157 performance stay open.
+Initial HIP build exit2 and notification-receipt exit1 are preserved and fixed
+without repeated messages or comparator replay. Functional/model actual exits0,
+CPU71.125/93.375C; all142/530 frozen sources and model6stats verify.
+Release18:38:22.138001/strong18:38:40.537235 retire groups, verify KFD empty
+and original lease free; all4 notices complete. No live GPU job or other-host
+intent. [Complete comparison and remaining work](GLM53-DENSE-MHA.md).
+
 Kyojin source review requested by the owner —2026-10-08.
 Pinned9b43d671 implements the relevant Flash architecture. Actual dispatch
 uses dense MHA within the selection budget, two-pass tiled latent attention

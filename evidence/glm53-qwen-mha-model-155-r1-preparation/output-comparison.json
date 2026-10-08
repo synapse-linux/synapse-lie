@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-08T18:39:55.326849+00:00",
+  "actual_exit_code": 0,
+  "method": "Existing bounded GGUF header reader and byte-vocabulary inverse; saved control bytes cross-check",
+  "model_metadata_bytes_read": 9515198,
+  "model_metadata_sha256": "05a6c0949b3a03941a977d61eb90b14ac07b63706301abde2079b260dc515f7f",
+  "model_payload_access": false,
+  "model_stats_unchanged": true,
+  "GPU_access": false,
+  "old_model_rerun": false,
+  "candidate_output_bytes": 662,
+  "retained_output_bytes": 646,
+  "both_utf8": true,
+  "candidate_output_sha256": "f99981e16905ddb03aab61bf9d69e890aad6689b745687573b85479abb75c058",
+  "retained_output_sha256": "a5be40660ccb0344531501936e837f0076c2594cf0233f853de3cdadc6ebf13d",
+  "independent_quality_qualified": false,
+  "limitations": [
+    "One truncated continuation is not quality equivalence.",
+    "Candidate and retained dense-Q8 control first differ at token105; text coherence is not quality acceptance."
+  ]
+}

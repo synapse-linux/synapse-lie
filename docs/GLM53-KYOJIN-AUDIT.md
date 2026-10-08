@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Kyojin review for original-weight GLM5.3-Flash
 
+Follow-up implementation: the initial dense window now uses owned Qwen
+attention WMMA. Four new GPU cases pass; the same .155 diagnostic improves
+169.898→255.774 PP tokens/s, with setup regression and output drift retained.
+The review below preserves the source findings and parent measurements that
+motivated that port. [Actual implementation and full comparison](GLM53-DENSE-MHA.md).
+
 Review date: 2026-10-08. Source checkpoint:
 [Yamz-Labs/kyojin 9b43d671640f227277dad68002679f9857aba336](https://github.com/Yamz-Labs/kyojin/tree/9b43d671640f227277dad68002679f9857aba336).
 This is source analysis, not a port or a new GPU result. LIE's measured

@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Latest attention update: the initial dense Flash window now reuses owned Qwen
+WMMA and half-weight projection bodies. Actual original-model prefill improves
+169.898→255.774 diagnostic tokens/s (+50.546%) on the same .155 2048→128 input.
+Four new GPU cases and focused native sanitizers pass; sparse attention,
+decode fusion and wide BF16/F32/KDA work remain. The complete job is slower
+because observed setup time rises, and output drifts after105 matching IDs;
+independent quality and canonical .157 performance remain unqualified.
+[Complete before/after and precise scope](GLM53-DENSE-MHA.md).
+
 The owner's additional Kyojin reference is now pinned and reviewed. Dense
 MHA versus sparse latent dispatch, native HIP chunk64 KDA and wide dense
 execution address the largest measured gaps. Owned Qwen numerical reuse

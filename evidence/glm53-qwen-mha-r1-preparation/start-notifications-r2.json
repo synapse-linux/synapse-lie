@@ -1,0 +1,59 @@
+{
+  "phase": "start",
+  "run_id": "glm53-qwen-mha-functional-155-r1",
+  "results": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0f71e-b42a-7f80-b04b-780e3c4bd45c\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0fb43-105f-7bc3-98b8-84d12528db0d\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0fb73-1367-7313-b771-6e721a4155bc\"}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  ],
+  "recording_retry": {
+    "previous_file": "start-notifications.json",
+    "previous_exit_code": 1,
+    "error": "JSON booleans embedded as Python literals; notifications themselves all succeeded; no message repeated"
+  }
+}

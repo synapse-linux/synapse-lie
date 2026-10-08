@@ -3,6 +3,7 @@
 #include "../src/models/glm53/batch_internal.h"
 #include "../src/models/glm53/qwen_routed_internal.h"
 #include "../src/models/glm53/qwen_dense_internal.h"
+#include "../src/models/glm53/mha_internal.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -16,7 +17,16 @@ int main(void) {
         CHECK(lie_glm53_batch_plan_make(contexts[c],tokens[t],&p,&e)==LIE_OK);
         CHECK(p.tokens==tokens[t] && p.context==contexts[c]);
         CHECK(p.bytes[GB_FF_GATE]==(size_t)tokens[t]*8*2048*4);
-        CHECK(p.bytes[GB_EXPERT]==(size_t)tokens[t]*8*4096*4);
+        CHECK(p.bytes[GB_EXPERT]>=(size_t)tokens[t]*8*4096*4);
+        if(tokens[t]>16) {
+            uint32_t prefix=contexts[c]<2048?contexts[c]:2048;
+            lie_glm53_mha_plan mha;
+            CHECK(lie_glm53_mha_plan_make(prefix-tokens[t],tokens[t],&mha,&e)==LIE_OK);
+            CHECK(mha.cache_bytes<=p.bytes[GB_Q_LOW] && mha.cache_bytes<=p.bytes[GB_ATTENDED]);
+            CHECK(mha.workspace_bytes<=p.bytes[GB_EXPERT]);
+            CHECK(mha.projection_offset==16777216u && mha.weight_bytes==8912896u);
+            CHECK(mha.workspace_bytes==16777216u+(size_t)prefix*65536);
+        }
         lie_glm53_routed_plan routed;
         CHECK(lie_glm53_routed_plan_make(tokens[t],4096,2048,288,8,&routed,&e)==LIE_OK);
         CHECK(routed.scratch_bytes<=p.bytes[GB_FF_UP]);
@@ -55,6 +65,17 @@ int main(void) {
     CHECK(!memcmp(&p,&prior,sizeof(p)));
     CHECK(lie_glm53_batch_plan_make(2048,2048,NULL,&e)==LIE_INVALID);
     CHECK(lie_glm53_batch_plan_make(131072,2048,&p,&e)==LIE_OK);
+    CHECK(lie_glm53_mha_eligible(0,2048));
+    CHECK(lie_glm53_mha_eligible(2031,17));
+    CHECK(!lie_glm53_mha_eligible(2032,17));
+    CHECK(!lie_glm53_mha_eligible(0,16));
+    CHECK(!lie_glm53_mha_eligible(UINT32_MAX,17));
+    lie_glm53_mha_plan invalid,saved;
+    memset(&invalid,0x5a,sizeof(invalid));saved=invalid;
+    CHECK(lie_glm53_mha_plan_make(0,16,&invalid,&e)==LIE_INVALID);
+    CHECK(lie_glm53_mha_plan_make(0,UINT32_MAX,&invalid,&e)==LIE_INVALID);
+    CHECK(!memcmp(&invalid,&saved,sizeof(invalid)));
+    CHECK(lie_glm53_mha_plan_make(0,2048,NULL,&e)==LIE_INVALID);
     printf("CPU Flash batch resource fixture: %u checks pass; no GPU or numerical forward; "
         "planned workspace2048/131072=%zu bytes\n",checks,p.total_bytes);
     return 0;

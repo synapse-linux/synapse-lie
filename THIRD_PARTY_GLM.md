@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The Flash dense MHA port selects Qwen's original causal attention, half-weight
+GEMM, fragment/load/Q8 helpers and MIT license from the same owned LIE-Q2
+snapshot c814538c, based on independent Gufo f783fedb. The selected attention
+body changes only name and head/tile geometry; the half-weight specialization
+removes inactive epilogues while retaining numerical accumulation. First-party
+GPU code transiently decodes/transposes original Q8 K/V, and C17 owns all
+binding, extent, phase and resource decisions. Kyojin motivates Flash dispatch;
+its Python/Triton/HIP bodies are not compiled into this slice. Original stored
+weights stay fixed but MLA reassociation/F16 rounding changes. Per-file hashes,
+reproducible selection, actual operator evidence and model drift are recorded.
+[Selected source](config/glm53-qwen-mha-port.json),
+[implementation and qualification](docs/GLM53-DENSE-MHA.md).
+
 The owner-requested Kyojin source review pins upstream
 `9b43d671640f227277dad68002679f9857aba336`. Selected source files and both
 MIT licenses are retained in a small review archive with per-file Git-blob

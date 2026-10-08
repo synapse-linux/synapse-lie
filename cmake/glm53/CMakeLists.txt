@@ -33,6 +33,7 @@ add_library(lie_glm53 STATIC
   "${LIE_ROOT}/src/models/glm53/qwen_mmq_layout.c"
   "${LIE_ROOT}/src/models/glm53/qwen_routed_layout.c"
   "${LIE_ROOT}/src/models/glm53/qwen_dense_layout.c"
+  "${LIE_ROOT}/src/models/glm53/mha_layout.c"
   "${LIE_ROOT}/src/models/glm53/index_plan.c"
   "${LIE_ROOT}/src/models/glm53/batch_layout.c"
   "${LIE_ROOT}/src/state_layout.c")
@@ -126,6 +127,30 @@ if(LIE_GLM53_HIP)
     target_compile_options(lie_glm53_qwen_dense PRIVATE -Wno-unused-function)
     target_link_libraries(lie_glm53_qwen_dense PRIVATE lie_glm53)
     target_link_libraries(lie_glm53_gpu PRIVATE lie_glm53_qwen_dense)
+    set(glm_mha_port "${LIE_ROOT}/.deps/glm53-qwen-mha-kernels-v1")
+    file(READ "${LIE_ROOT}/config/glm53-qwen-mha-port.json" glm_mha_manifest)
+    foreach(section files adapted)
+      string(JSON count LENGTH "${glm_mha_manifest}" "${section}")
+      math(EXPR last "${count}-1")
+      foreach(i RANGE 0 ${last})
+        string(JSON name MEMBER "${glm_mha_manifest}" "${section}" ${i})
+        string(JSON expected GET "${glm_mha_manifest}" "${section}" "${name}")
+        if(section STREQUAL "files")
+          file(SHA256 "${glm_mha_port}/${name}" actual)
+        else()
+          file(SHA256 "${LIE_ROOT}/src/models/glm53/${name}" actual)
+        endif()
+        if(NOT actual STREQUAL expected)
+          message(FATAL_ERROR "Selected Qwen MHA numerical source differs: ${name}")
+        endif()
+      endforeach()
+    endforeach()
+    set_source_files_properties("${LIE_ROOT}/src/models/glm53/qwen_mha.hip.cpp" PROPERTIES LANGUAGE HIP)
+    add_library(lie_glm53_qwen_mha STATIC "${LIE_ROOT}/src/models/glm53/qwen_mha.hip.cpp")
+    target_include_directories(lie_glm53_qwen_mha SYSTEM PRIVATE "${glm_mha_port}")
+    target_compile_options(lie_glm53_qwen_mha PRIVATE -Wno-unused-function)
+    target_link_libraries(lie_glm53_qwen_mha PRIVATE lie_glm53)
+    target_link_libraries(lie_glm53_gpu PRIVATE lie_glm53_qwen_mha)
   endif()
   add_executable(test_glm53_kda_gpu "${LIE_ROOT}/tests/glm53_kda_gpu.c")
   target_include_directories(test_glm53_kda_gpu PRIVATE "${LIE_ROOT}/include" "${LIE_ROOT}/src/models/glm53")
@@ -219,6 +244,7 @@ if(BUILD_TESTING)
     "${LIE_ROOT}/src/models/glm53/qwen_mmq_layout.c"
     "${LIE_ROOT}/src/models/glm53/qwen_routed_layout.c"
     "${LIE_ROOT}/src/models/glm53/qwen_dense_layout.c"
+    "${LIE_ROOT}/src/models/glm53/mha_layout.c"
     "${LIE_ROOT}/tests/glm53_executor_contract.c")
   target_include_directories(test_glm53_executor_contract PRIVATE "${LIE_ROOT}/include")
   target_link_libraries(test_glm53_executor_contract PRIVATE Threads::Threads m)

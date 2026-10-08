@@ -137,11 +137,25 @@ static lie_status batch_dsa(lie_glm53_session *s,unsigned layer,
         BD(BM(LIE_GLM53_INDEXER_ATTN_Q_B,GB_INDEX_Q,GB_Q_NORM));
         BD(BM(LIE_GLM53_INDEXER_PROJ,GB_INDEX_WEIGHTS,GB_NORM));
     }
-    BD(batch_heads(s,layer,LIE_GLM53_ATTN_K_B,b[GB_Q_LOW],b[GB_DSA_Q],n,e));
-    BD(lie_glm53_gpu_dsa_batch(s->gpu,b,s->latent[layer],s->pool[layer],s->tail[layer],
-        s->weights[layer][LIE_GLM53_INDEXER_K_NORM],s->weights[layer][LIE_GLM53_INDEXER_K_NORM_BIAS],
-        s->weights[layer][LIE_GLM53_INDEXER_POOL_APE],position,n,s->context,e));
-    BD(batch_heads(s,layer,LIE_GLM53_ATTN_V_B,b[GB_HEADS],b[GB_ATTENDED],n,e));
+    if(lie_glm53_mha_eligible(position,n)) {
+        const lie_glm53_role roles[]={LIE_GLM53_ATTN_K_B,LIE_GLM53_ATTN_V_B};
+        for(unsigned i=0;i<2;++i) {
+            const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,roles[i]);
+            if(!t || t->type!=8 || t->rank!=3 || t->ne[2]!=64 ||
+               t->ne[0]!=(i?512u:256u) || t->ne[1]!=(i?256u:512u))
+                return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash dense attention Q8 binding");
+        }
+        BD(lie_glm53_gpu_dsa_mha_batch(s->gpu,b,s->latent[layer],s->pool[layer],s->tail[layer],
+            s->weights[layer][LIE_GLM53_INDEXER_K_NORM],s->weights[layer][LIE_GLM53_INDEXER_K_NORM_BIAS],
+            s->weights[layer][LIE_GLM53_INDEXER_POOL_APE],s->weights[layer][roles[0]],
+            s->weights[layer][roles[1]],position,n,s->context,e));
+    } else {
+        BD(batch_heads(s,layer,LIE_GLM53_ATTN_K_B,b[GB_Q_LOW],b[GB_DSA_Q],n,e));
+        BD(lie_glm53_gpu_dsa_batch(s->gpu,b,s->latent[layer],s->pool[layer],s->tail[layer],
+            s->weights[layer][LIE_GLM53_INDEXER_K_NORM],s->weights[layer][LIE_GLM53_INDEXER_K_NORM_BIAS],
+            s->weights[layer][LIE_GLM53_INDEXER_POOL_APE],position,n,s->context,e));
+        BD(batch_heads(s,layer,LIE_GLM53_ATTN_V_B,b[GB_HEADS],b[GB_ATTENDED],n,e));
+    }
     return BM(LIE_GLM53_ATTN_OUTPUT,GB_ATTN,GB_HEADS);
 }
 static lie_status batch_ffn(lie_glm53_session *s,unsigned layer,uint32_t n,lie_error *e) {

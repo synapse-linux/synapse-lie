@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The first attention change following the Kyojin review now reuses owned
+Qwen causal WMMA in GLM's initial dense window. On the unchanged instrumented
+.155 2048→128 benchmark, prefill improves 169.898→255.774 tokens/s (+50.546%).
+Four new GPU operator cases and focused native sanitizers pass. Decode stays
+about 8.9 tokens/s; cold setup increases, so the complete job is slower.
+Output matches the first 105 IDs; independent quality, sparse attention beyond
+2048 and canonical .157 performance remain open. The opt-in gate stays in place.
+[Full comparison, implementation and limits](docs/GLM53-DENSE-MHA.md).
+
 The requested Kyojin source review identifies tiled dense/sparse attention,
 wide dense projections and native HIP chunked KDA as the next Flash reuse
 candidates. It distinguishes actual dispatch from README descriptions and

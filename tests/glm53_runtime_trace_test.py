@@ -95,6 +95,25 @@ class TraceIntervals(unittest.TestCase):
         self.assertEqual(result['prefill'], 788)
         with self.assertRaises(AssertionError):
             MODULE.verify_projection_inventory(dense_phases, 'compact', 1)
+        pp['Qwen Q8 MMQ'] = 0
+        pp['Flash dense KV expansion'] = 22
+        pp['DSA dense WMMA attention'] = 11
+        pp['MHA weight expansion'] = pp['MHA cache packing'] = 22
+        mha = {'prefill': {'stages': [{'name': k, 'calls': v} for k, v in pp.items()]},
+               'decode': {'stages': [dict(x) for x in phases['decode']['stages']]}}
+        self.assertEqual(MODULE.verify_projection_inventory(
+            mha, 'compact', 1, 'wmma', 'dense-mha')['prefill'], 788)
+        with self.assertRaises(AssertionError):
+            MODULE.verify_projection_inventory(mha, 'compact', 1, 'wmma')
+        mha['decode']['stages'].append({'name': 'DSA dense WMMA attention', 'calls': 1})
+        with self.assertRaises(AssertionError):
+            MODULE.verify_projection_inventory(mha, 'compact', 1, 'wmma', 'dense-mha')
+        mha['decode']['stages'].pop()
+        # A latent fallback cannot hide behind the same projection total.
+        mha['prefill']['stages'][0]['calls'] = 1
+        next(x for x in mha['prefill']['stages'] if x['name'] == 'Flash dense KV expansion')['calls'] -= 1
+        with self.assertRaises(AssertionError):
+            MODULE.verify_projection_inventory(mha, 'compact', 1, 'wmma', 'dense-mha')
         # Same total projections, but one leaked generic fallback is refused.
         dense_phases['prefill']['stages'][0]['calls'] += 1
         dense_phases['prefill']['stages'][-1]['calls'] -= 1

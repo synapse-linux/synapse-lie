@@ -17,6 +17,8 @@ static unsigned map_begins,map_ends,groups,paired_groups,pack_families;
 static unsigned dense_pairs,dense_calls;
 static unsigned compact_groups;
 static unsigned heads_k_calls,heads_v_calls;
+static unsigned mha_calls;
+static int inject_mha;
 static unsigned hc_mix_calls,hc_pre_calls,hc_expand_calls,bf16_indexer_calls;
 static unsigned direct_q8_calls,direct_router_calls;
 static unsigned decode_groups,decode_resets;
@@ -484,6 +486,22 @@ lie_status lie_glm53_gpu_dsa_batch(lie_glm53_gpu *g,
     remember_state(&persistent.dsa_pool[i],pool);remember_state(&persistent.dsa_tail[i],tail);
     ++dsa_calls;GO("dsa");return LIE_OK;
 }
+lie_status lie_glm53_gpu_dsa_mha_batch(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *const b[GB_BUFFERS],lie_glm53_gpu_buffer *latent,
+    lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,
+    const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,
+    const lie_glm53_gpu_buffer *ape,const lie_glm53_gpu_buffer *wk,
+    const lie_glm53_gpu_buffer *wv,uint32_t p,uint32_t t,uint32_t cap,lie_error *e) {
+    CHECK(t>16 && t<=2048 && p<=2048-t && !g->routes_buffer);
+    WEIGHT(wk,8,256,512,64);WEIGHT(wv,8,512,256,64);
+    CHECK(b[GB_DSA_Q]->bytes>=(size_t)t*65536 && b[GB_HEADS]->bytes>=(size_t)t*65536);
+    CHECK(b[GB_Q_LOW]->bytes>=(size_t)(p+t)*32768 &&
+        b[GB_ATTENDED]->bytes>=(size_t)(p+t)*32768);
+    CHECK(b[GB_EXPERT]->bytes>=16777216u+(size_t)(p+t)*65536);
+    ++mha_calls;GO("dense_mha");
+    if(inject_mha)return LIE_BACKEND_FAILED;
+    return lie_glm53_gpu_dsa_batch(g,b,latent,pool,tail,norm,bias,ape,p,t,cap,e);
+}
 static void reset_recording(uint32_t position) {
     inventory_reset();
     final_identity_action=final_identity_checks=0;
@@ -499,6 +517,7 @@ static void reset_recording(uint32_t position) {
     dense_pairs=dense_calls=0;
     compact_groups=0;
     heads_k_calls=heads_v_calls=0;
+    mha_calls=0;inject_mha=0;
     hc_mix_calls=hc_pre_calls=hc_expand_calls=0;
     bf16_indexer_calls=0;
     direct_q8_calls=direct_router_calls=0;
@@ -532,7 +551,7 @@ int main(int argc,char **argv) {
     CHECK(observed==LIE_OK);
     inventory_complete(3,1);
     CHECK(blocks==3 && block_tokens==3 && kda_calls==34*3 && dsa_calls==11*3);
-    CHECK(heads_k_calls==11*3 && heads_v_calls==11*3);
+    CHECK(heads_k_calls==11*2 && heads_v_calls==11*2 && mha_calls==11);
     CHECK(hc_mix_calls==90*3 && hc_pre_calls==90*3 && hc_expand_calls==90*3);
     CHECK(bf16_indexer_calls==22+44+44);
     CHECK(!direct_q8_calls && direct_router_calls==42*3 && dense_pairs==45*3);
@@ -712,7 +731,7 @@ int main(int argc,char **argv) {
     }
     /* Selected failures after admission must drain and poison without exposing
      * the staging logits or partially advancing the public frontier. */
-    for(unsigned failure=0;failure<15;++failure) {
+    for(unsigned failure=0;failure<16;++failure) {
         CHECK(lie_glm53_session_open(model,8192,&s,&e)==LIE_OK);active=s;reset_recording(0);
         if(failure==0)inject_call=40;
         if(failure==1)injected_fault=1;
@@ -727,6 +746,7 @@ int main(int argc,char **argv) {
         if(failure==12)inject_dense=1;
         if(failure==13)inject_direct=2;
         if(failure==14)inject_dense=2;
+        if(failure==15)inject_mha=1;
         output[0]=-123;
         lie_status status=lie_glm53_session_prefill(s,tokens,4099,output,154880,&e);
         CHECK(status==(failure==3?LIE_CANCELLED:LIE_BACKEND_FAILED));

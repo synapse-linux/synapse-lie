@@ -1,0 +1,5 @@
+{"dense_mha":true,"position":7,"tokens":17,"split_exact":null,"new_FP64_outside":0,"original_weights":false,"model_forward":false}
+{"dense_mha":true,"position":0,"tokens":65,"split_exact":true,"new_FP64_outside":0,"original_weights":false,"model_forward":false}
+{"dense_mha":true,"position":2031,"tokens":17,"split_exact":null,"new_FP64_outside":0,"original_weights":false,"model_forward":false}
+{"dense_mha":true,"position":0,"tokens":2048,"split_exact":null,"new_FP64_outside":0,"original_weights":false,"model_forward":false}
+{"checks":196298601,"dense_mha":true,"cases":4,"max_abs_error":7.62939453125e-06,"FP64_projection_checks":2949120,"FP64_attention_checks":420,"FP64_outside":0,"original_weights":false,"model_forward":false,"pass":true}

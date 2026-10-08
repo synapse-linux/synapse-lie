@@ -5,6 +5,7 @@
 #include "qwen_mmq_internal.h"
 #include "qwen_routed_internal.h"
 #include "qwen_dense_internal.h"
+#include "mha_internal.h"
 #include "batch_internal.h"
 #ifdef __cplusplus
 extern "C" {
@@ -289,6 +290,16 @@ lie_status lie_glm53_gpu_dsa_batch(lie_glm53_gpu *,
     lie_glm53_gpu_buffer *latent,lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,
     const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,
     const lie_glm53_gpu_buffer *ape,uint32_t position,uint32_t tokens,
+    uint32_t capacity,lie_error *);
+/* Dense all-visible prefill only, 17..2048 rows and prefix<=2048. Updates
+ * the original latent/pool/tail state, then expands original Q8 K/V and
+ * returns final heads. Every descriptor is admitted before state writes. */
+lie_status lie_glm53_gpu_dsa_mha_batch(lie_glm53_gpu *,
+    lie_glm53_gpu_buffer *const batch[GB_BUFFERS],
+    lie_glm53_gpu_buffer *latent,lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,
+    const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,
+    const lie_glm53_gpu_buffer *ape,const lie_glm53_gpu_buffer *wk,
+    const lie_glm53_gpu_buffer *wv,uint32_t position,uint32_t tokens,
     uint32_t capacity,lie_error *);
 #ifdef __cplusplus
 }

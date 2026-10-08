@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM5.3 C17 model admission and state contract
 
+The opt-in PREFILL graph now dispatches dense MHA only for 17..2048 tokens
+whose complete visible prefix is at most 2048. C17 validates original Q8
+K_B/V_B ranks and dimensions. The private wrapper validates all 20 buffers
+before latent/pool/tail mutation, including full extents, ownership, alignment,
+aliases, mutable roles and active expert-map overlap. Temporary F16 K/V views
+reuse GB_Q_LOW/GB_ATTENDED; transient weights and projection output reuse
+GB_EXPERT. The 44-buffer count and canonical chunk2048 extents stay unchanged;
+smaller chunks can require larger existing buffers to cover a saved prefix.
+No persistent cache, hidden allocation, public ABI or metric field is added.
+FIFO completion, failure drain/poison and public publication remain intact.
+Short/sparse/decode entries retain their previous behavior. Four focused host
+and sanitizer tests and four actual GPU operator cases pass; reassociated
+MLA/F16 arithmetic and token105 model drift leave quality acceptance open.
+[Exact resource policy, precision and evidence](GLM53-DENSE-MHA.md).
+
 The opt-in PREFILL graph now dispatches rank-two Q8 through a bounded C17
 dense plan: M >= 2048 and K <= 2560 select F16 WMMA; other admitted shapes
 select tiled I8 WMMA. This includes K128 and one-token prefill tails. Matching

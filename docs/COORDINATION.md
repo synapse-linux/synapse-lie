@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM .155 dense-MHA windows closed — 2026-10-08 UTC.
+The persistent owner assignment authorizes new-only functional scopes without
+peer ACK. Functional plan57c29d13/binary8445bed9 verifies142 sources; four
+operator cases exit0, CPU71.125C, release18:33:13.561407 and independent
+closure18:33:46.259381. Model plan7d59c47f/binary7ee2c74d binds530 sources and
+unchanged2048→128 lie-bench; child/runner/analyzer0, CPU93.375C. Release
+18:38:22.138001 SHA c3e94d69 and independent closure18:38:40.537235 verify
+all sources, model6stats, retired groups, KFDempty and original52/110474256 free.
+Both scopes have all4 start/final notices; the .155 owner assignment persists,
+with no active GPU handle, lease, job or waiter. No .157 access or foreign
+action. First notification-receipt write exit1 is preserved and corrected
+without repeating already-successful messages. These are diagnostic/operator
+results; no quality, long-context or canonical performance promotion follows.
+[Full scope and comparison](GLM53-DENSE-MHA.md).
+
 GLM .155 dense-Q8 windows closed —2026-10-08 UTC.
 Owner-reserved notification-only functional plan6fda4a84 runs8 new operator
 cases, child/runner0, CPU53C. Release17:32:25.889809/SHA40e31107 and strong

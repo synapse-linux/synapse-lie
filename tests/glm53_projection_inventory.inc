@@ -8,7 +8,7 @@ static unsigned projection_count,projection_cursor,projection_blocks;
 static unsigned projection_planned,projection_invocations,projection_heads;
 static unsigned projection_failures,embedding_lookups;
 static unsigned projection_types[31],planned_types[31];
-static int inventory_prefill;
+static int inventory_prefill,inventory_mha;
 
 static int weight_matches(const lie_glm53_gpu *g,
     const lie_glm53_gpu_buffer *w,const lie_gguf_tensor *t,
@@ -37,6 +37,7 @@ static void inventory_begin(lie_glm53_gpu *g,
         lie_gguf_tensor_find(inventory_catalog,"token_embd.weight"),8,4096,154880,1));
     ++embedding_lookups;projection_count=projection_cursor=0;
     inventory_prefill=prefill;
+    inventory_mha=prefill && block_tokens>16 && visible<=2048;
     /* Semantic projection order, independent of launch grouping. Commuting
      * query/key and gate/up pairs retain descriptor order in this C17 contract.
      * KDA convolutions and pool APE are operators/lookups, not projections.
@@ -83,7 +84,8 @@ static void inventory_begin(lie_glm53_gpu *g,
 }
 static const char *inventory_path(const lie_gguf_tensor *t,int head) {
     if(head)return "lie_glm53_gpu_qwen_matvec";
-    if(t->rank==3 && t->ne[2]==64)return inventory_prefill?
+    if(t->rank==3 && t->ne[2]==64)return inventory_mha?
+        "lie_glm53_gpu_dsa_mha_batch":inventory_prefill?
         "lie_glm53_gpu_qwen_heads":"lie_glm53_gpu_qwen_decode_heads";
     int routed=t->rank==3 && t->ne[2]==288;
     int paired=strstr(t->name,".kda_q.weight") || strstr(t->name,".kda_k.weight") ||

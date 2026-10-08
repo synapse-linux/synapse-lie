@@ -1,0 +1,28 @@
+{
+  "source_archive_sha256": "74bdd1eb98ca16511cf759ec7dccdaea44ca36ddb715ba5911a1004cf9bb9a7b",
+  "source_files": 530,
+  "archived_source_files": 527,
+  "installed_tools_verified_separately": {
+    "/opt/rocm/bin/rocprofv3": "ecae3de73277b3c095b6c2fc1368e84241ea0a664f187ec3d983a5ea056d2efc",
+    "/opt/rocm/lib/rocprofiler-sdk/librocprofiler-sdk-tool.so": "c2e55f35aced8b1e6908b5efe6ad6adbd0ef64d2ea263d51ba13e09586ff19f1",
+    "/opt/rocm/lib/librocprofiler-sdk.so": "88bec357fc33c6a3c2a1dd3f795d2bfe6e22247cc471c02aeff581b54e08889f"
+  },
+  "source_members_verified": true,
+  "raw_archive_sha256": "1733ab29b10c7865cc656594aa9f60273bf50ba735ea5d6cfee3e6d79a818f81",
+  "raw_archive_bytes": 14094513,
+  "raw_bytes": 145108332,
+  "raw_files": {
+    "glm53-qwen-mha-trace_kernel_stats.csv": "b1b16a59a3e780f65c4ffdb3e31f9cda8ba74008272ccaa4ff189a488e2b9ff0",
+    "glm53-qwen-mha-trace_kernel_trace.csv": "a1df6cc74ae639221eb9f7c9c0689a33053cf13f5d8ff90868273565a6a44d27",
+    "glm53-qwen-mha-trace_hip_api_stats.csv": "7750dc147ae36b7fc5e08de69368094ef16b5b20b0fd2d290877f7b351c698bb",
+    "glm53-qwen-mha-trace_hip_api_trace.csv": "01c09ff8b14fbcecc7613258c47416f45064cbfba2da0d8307d7a17d9efd915e",
+    "glm53-qwen-mha-trace_memory_copy_stats.csv": "9b87e97fcad6d52f0aebcfd8509804597c25bc6d4b4f176d2621e75fcb686651",
+    "glm53-qwen-mha-trace_memory_copy_trace.csv": "afa489da3536b57dcc224e882abe90382801ef1701275a2857604850b5b74906",
+    "glm53-qwen-mha-trace_memory_allocation_stats.csv": "17176138af90ccfce5c47cc9dae28d195aa70054038a195531d75d793649e04e",
+    "glm53-qwen-mha-trace_memory_allocation_trace.csv": "0a8b466e8a3dc3752a91be33e13389a11e94fa94769aff54a79fe9518786670a",
+    "glm53-qwen-mha-trace_agent_info.csv": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de",
+    "glm53-qwen-mha-trace_domain_stats.csv": "46d4cb9d591fcb8e1d9e02371062ecef4540f2035d7524206f89aa00274dc5b2"
+  },
+  "raw_members_verified": true,
+  "original_CSVs_retained": true
+}
