@@ -2,6 +2,7 @@
 #ifndef LIE_CUDA_MOE_H
 #define LIE_CUDA_MOE_H
 #include "lie/cuda_experts.h"
+#include "lie/kernel_setup.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -15,6 +16,9 @@ typedef struct {
     lie_cuda_expert_plan plan;
     lie_cuda_expert_launch launch;
     lie_cuda_span x,router,gate_up,down,logits,weights,act,pair_output,output;
+    /* Optional creator-owned loan, retained with the CUDA memory parent and
+     * numerical module through completion. NULL keeps per-call setup. */
+    lie_kernel_setup *kernel_setup;
 } lie_cuda_moe_args;
 typedef struct {
     lie_cuda_expert_plan_sizes plan;

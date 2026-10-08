@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Shared kernel setup ownership — unqualified source
 
+The subsequent router increment after `4b2b95a6` also borrows this registry for
+the guarded/unguarded BM16 dynamic shared-memory opt-in. Actual serial/collective
+MoE and graph constructors propagate the same parent loan; no owner or thread
+is added. This is uncompiled/unrun source. [Mapping and ABI](CUDA-ROUTER-PIPELINE.md).
+
 Following `683e314c`, the group32 QMM source uses a bounded C17 registry to
 configure dynamic shared memory once per numerical kernel and memory-parent
 lifetime. Frozen TensorFold v0.6.1 `qmm.cu` and `qmm_prefill.cu` perform this
@@ -20,7 +25,7 @@ by the core. The callback/context are borrowed for that call and are not stored.
 A successful matching hit performs neither a callback nor an SDK setup call;
 the bounded C lookup and creator checks remain HOST work.
 
-Only `qmm_api.cu` translates this property to the original
+The isolated `qmm_api.cu` and MoE router wrappers translate this property to
 `cudaFuncSetAttribute(..., cudaFuncAttributeMaxDynamicSharedMemorySize, ...)`.
 Numerical prefill/decode bodies, tile geometry, input-band grouping, split-K,
 output rounding and selected tile0 are unchanged by this increment. Standalone
@@ -67,10 +72,12 @@ with a supported maximum of 4096 entries. CUDA memory plans include the fixed
 128-entry registry beside parent, pool and queued-event metadata. The selected
 group32 family has at most 72 prefill/decode kernel identities across twelve
 tiles, output types, guards and cluster choices; partials reuse the corresponding
-F32 noncluster identity. Other numerical families need their own source audit
+F32 noncluster identity. The MoE BM16 opt-in adds at most two symbols, bringing
+this audited envelope to 74 of 128 entries. Other numerical families need their
+own source audit
 and bindings before sharing this envelope.
 
-QMM and HC ABI1 argument layouts append an opaque registry pointer; nested
+QMM, HC and MoE ABI1 argument layouts append an opaque registry pointer; nested
 containing structures consequently grow. Memory status appends its registry
 snapshot. Every consumer must rebuild from the same headers: old binary objects
 are incompatible. Existing version/size validation remains; HTTP and persisted

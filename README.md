@@ -54,6 +54,10 @@ Selected MoE routing now carries original NE512/TOPK10 constants and parallel
 weight normalization. Standalone combination restores512/128 vector geometry;
 actual model callers keep deferred HC blending. Source remains uncompiled;
 [pipeline differences and deferred acceptance](docs/CUDA-MOE.md).
+Router source now also restores compiler-inferred warp grids and stages4/3,
+with three/two shared buffers and the shared C17 opt-in owner. Extended MoE
+arguments require coherent rebuilds. Generated-layout and performance acceptance
+remain deferred; [source mapping and remaining work](docs/CUDA-ROUTER-PIPELINE.md).
 
 The earlier qualified serial loader selected the original C17 O_DIRECT Reader for raw
 embedding upload: 64 MiB pieces, two pinned slots, alternating event reuse and

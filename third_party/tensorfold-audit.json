@@ -195,7 +195,7 @@
       "source_sha256": "104d013d9efe2a425e028a48ca212980dfecffda8359fee4640f45b22721c9b0",
       "scope": "CUDA translation of BF16 router, stable top-k, BF16 probabilities/shared gate and ordered combination; C17 orchestration and checked spans are LIE-owned",
       "notice": "third_party/TensorFold-LICENSE",
-      "initial_basis_scope": "Historical MIT routing/combination and GPU qualification; selected static top-k/parallel weights and combine geometry extended against frozen v0.6.1",
+      "initial_basis_scope": "Historical MIT routing/combination and GPU qualification; selected static top-k/parallel weights, combine and compiler-inferred router geometry/staging extended against frozen v0.6.1; current source uncompiled/unqualified",
       "current_extension_provenance": "third_party/tensorfold-moe-source-audit.json",
       "current_extension_spdx": "MIT AND Apache-2.0"
     },

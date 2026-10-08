@@ -345,7 +345,7 @@ static lie_status ple(lie_cuda_qwen_collective *p,lie_qcol_batch *b,lie_error *e
     return LIE_OK;
 }
 static lie_status moe_args(lie_cuda_qwen_collective *p,lie_qcol_batch *b,uint32_t rows,const lie_cuda_qwen_layer_weights *w,lie_cuda_moe_args *a,lie_error *e) {
-    *a=(lie_cuda_moe_args){.abi_version=1,.struct_bytes=sizeof(*a),.dims=p->c->hidden,.width=p->c->moe_width,.input_stride=p->c->hidden,.launch=p->experts,.router=w->router,.gate_up=w->gate_up,.down=w->down,
+    *a=(lie_cuda_moe_args){.abi_version=1,.struct_bytes=sizeof(*a),.dims=p->c->hidden,.width=p->c->moe_width,.input_stride=p->c->hidden,.launch=p->experts,.router=w->router,.gate_up=w->gate_up,.down=w->down,.kernel_setup=p->kernel_setup,
         .plan={.abi_version=1,.struct_bytes=sizeof(lie_cuda_expert_plan),.rows=rows,.slots=p->c->top_k+1,.experts=p->c->experts+1,.prefill=b->b.layout->options.moe_prefill,.stream=p->stream}};
     return lie_cuda_qwen_buffers_moe_bind(&b->b,a,e);
 }

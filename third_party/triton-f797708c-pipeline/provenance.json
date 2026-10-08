@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "upstream_commit": "f797708c0626e5f9840ca5b0a98790e2c7cb09ad",
+  "upstream_repository": "https://github.com/triton-lang/triton.git",
+  "purpose": "Read-only pinned compiler pipeline reference; not linked or executed",
+  "files": [
+    {
+      "url": "https://raw.githubusercontent.com/triton-lang/triton/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/LICENSE",
+      "path": "third_party/triton-f797708c-pipeline/LICENSE",
+      "bytes": 1132,
+      "sha256": "92640fb97222fd0a698ff28ce0c3782c172623f8d6c609b557636a80f28fb946"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/triton-lang/triton/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/lib/Dialect/TritonGPU/Transforms/Pipeliner/LowerLoops.cpp",
+      "path": "third_party/triton-f797708c-pipeline/lib/Dialect/TritonGPU/Transforms/Pipeliner/LowerLoops.cpp",
+      "bytes": 43607,
+      "sha256": "c1b246c2352fe971766b2ed1c7f9a22e3b86343db1f058fa89a354cbec35c9ac"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/triton-lang/triton/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/lib/Dialect/TritonGPU/Transforms/Pipeliner/AssignLatencies.cpp",
+      "path": "third_party/triton-f797708c-pipeline/lib/Dialect/TritonGPU/Transforms/Pipeliner/AssignLatencies.cpp",
+      "bytes": 14285,
+      "sha256": "217b2a11dbfab1fb0db7490f3a4a9f3055cfcf39293654407687263f06f165e6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/triton-lang/triton/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/lib/Dialect/TritonGPU/Transforms/Pipeliner/ScheduleLoops.cpp",
+      "path": "third_party/triton-f797708c-pipeline/lib/Dialect/TritonGPU/Transforms/Pipeliner/ScheduleLoops.cpp",
+      "bytes": 15692,
+      "sha256": "bae24692d0a583698adb3a8b49913c78b96c4a14334c993e8aa964aee2d78a66"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/triton-lang/triton/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/lib/Dialect/TritonGPU/Transforms/AccelerateMatmul.cpp",
+      "path": "third_party/triton-f797708c-pipeline/lib/Dialect/TritonGPU/Transforms/AccelerateMatmul.cpp",
+      "bytes": 41749,
+      "sha256": "2298884da8aa061734498da3c38b5a43507c3d8e0272a7a89c2474373cf2fea7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/triton-lang/triton/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/lib/Dialect/TritonGPU/IR/LinearLayoutConversions.cpp",
+      "path": "third_party/triton-f797708c-pipeline/lib/Dialect/TritonGPU/IR/LinearLayoutConversions.cpp",
+      "bytes": 71645,
+      "sha256": "2edc22ede48447a614a08421b9a93d9c73b610bdccd3927bb536ae6b02b2bf4b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/triton-lang/triton/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/lib/Dialect/TritonGPU/Transforms/Pipeliner/SoftwarePipeliner.cpp",
+      "path": "third_party/triton-f797708c-pipeline/lib/Dialect/TritonGPU/Transforms/Pipeliner/SoftwarePipeliner.cpp",
+      "bytes": 8575,
+      "sha256": "7771cd7894350e4c543b2be0bee83dc22d1303fb7f617e91a10933e66c927a49"
+    }
+  ]
+}

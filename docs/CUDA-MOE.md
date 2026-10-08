@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 MoE block and native CUDA router
 
+## Router warp and staging source conversion — 2026-10-08
+
+Following `4b2b95a6`, selected native router source now restores inferred MMAv2
+WM1/WN4 for BM16/32 and WM2/WN2 for BM64/128. Original stages4/3 map to three/two
+cyclic shared buffers with separate operand commit groups, complete register
+tiles, ordered MMA and final speculative-copy drain. BM16's 73728-byte dynamic
+shared opt-in uses the existing shared C17 setup registry; actual serial,
+collective and graph builders propagate its pinned loan. MoE ABI1 arguments
+and containing structures grow and require coherent rebuilds.
+
+Compiler rules come from independently retrieved official pinned text sources.
+The actual original router generated swizzle/ldmatrix/waits/instruction schedule
+remain open. Row-major native shared layout and checked guards remain explicit
+differences. This is uncompiled/unrun source, not a demonstrated performance
+gain or whole pipeline parity. All tests remain deferred; earlier qualifications
+below retain their historical source/input scope.
+[Exact mapping, ABI and remaining gates](CUDA-ROUTER-PIPELINE.md).
+
 ## Original selected top-k and combination source — 2026-10-08
 
 Current `moe.cu` specializes NE512/TOPK10 when the plan has513 total experts
@@ -81,9 +99,9 @@ The C owner submits the following sequence on its non-default stream:
    is BF16, matching the source model branch.
 5. FP32 fused multiply-add combination in slot order, rounded once to BF16.
 
-The native router uses four warps, row tiles 16/32/64/128 and two asynchronous
-shared-memory staging buffers. Decode-sized tiles use 32 columns / K256;
-larger tiles use 64 columns / K64. Each output's MMA sequence is independent
+The native router uses four warps, row tiles 16/32/64/128 and three shared
+buffers for BM16 or two for larger tiles. Decode-sized tiles use 32 columns/K256;
+larger tiles use 64 columns/K64. Each output's MMA sequence is independent
 of other rows. This is a translated numerical kernel, not the upstream Triton
 binary, and source resemblance is not numerical or performance acceptance.
 

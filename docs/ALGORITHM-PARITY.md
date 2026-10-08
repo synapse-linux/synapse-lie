@@ -149,8 +149,12 @@ the actual-client checklist above; they do not replace its acceptance gates.
 - [x] Selected MoE NE512/TOPK10 compile-time source loop and parallel weight
   normalization; standalone original512/128 combination with constant S11.
   Automatic shared model selection is present; new source is uncompiled/unrun.
-- [ ] Original router generated pipeline correspondence: Triton stages4/3
-  versus native two-buffer staging; grouped projection setup/dispatch acceptance.
+- [x] Router source now selects original stages4/3, compiler-inferred WM1/WN4
+  or WM2/WN2, three/two shared buffers and complete operand register tiles.
+  Shared C17 opt-in ownership reaches actual serial/collective/graph callers;
+  the extended MoE ABI and source are uncompiled/unqualified.
+- [ ] Actual original router generated shared layout/ldmatrix/waits/instruction
+  correspondence; grouped projection setup/dispatch installed acceptance.
 - [ ] Finish the selected-path numerical-operation and launch/source audit;
   QMM body review and constructor/storage/request review do not establish
   whole-engine parity. Standalone unsummed/unknown-shape paths remain separate.
@@ -165,6 +169,7 @@ the actual-client checklist above; they do not replace its acceptance gates.
 [Current decode and complete shared helpers](CUDA-QMM-DECODE-V061.md).
 [Current separate HC geometry](CUDA-HC.md).
 [Current selected MoE source](CUDA-MOE.md).
+[Current router source mapping and remaining generated-code gates](CUDA-ROUTER-PIPELINE.md).
 
 Grammar, probability capture, sampling/reduction and copy-drafting source
 ports are present in the shared implementation and selected request path;

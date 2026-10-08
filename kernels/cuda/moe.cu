@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: MIT AND Apache-2.0
 // CUDA translation of the routing/combination arithmetic in TensorFold cuda/moe.py
 // initial MIT basis 191188075bca56a7c71074a79375eb4c1cb22e1c; selected constant
-// top-k/parallel weights and combine geometry from frozen v0.6.1
+// top-k/parallel weights, combine and router geometry from frozen v0.6.1
 // 17c73e189f5e6a5304cda7ea37f086f9c49b4788. Copyright (c) 2026 TensorFold
 // contributors; retain TensorFold-LICENSE and tensorfold-v061-path/{LICENSE,NOTICE}.
+// Router MMAv2 staging/warp rules are also derived from MIT Triton
+// f797708c0626e5f9840ca5b0a98790e2c7cb09ad; retain the pinned compiler
+// reference LICENSE/provenance under third_party/triton-f797708c-pipeline.
 // CUDA layout/launches and
 // finite/fault handling: Copyright (c) 2026 Synapse contributors.
 #include "cuda_moe_internal.h"
@@ -15,59 +18,88 @@
 namespace {
 __device__ void copy16(void *to,const void *from,bool valid) {
     unsigned address=static_cast<unsigned>(__cvta_generic_to_shared(to));
-    asm volatile("cp.async.cg.shared.global [%0], [%1], 16, %2;\n" :: "r"(address),"l"(from),"r"(valid?16:0));
+    asm volatile("cp.async.cg.shared.global [%0], [%1], 16, %2;\n" :: "r"(address),"l"(from),"r"(valid?16:0) : "memory");
 }
-__device__ void commit() { asm volatile("cp.async.commit_group;\n" ::); }
-__device__ void wait() { asm volatile("cp.async.wait_group 0;\n" ::); }
+__device__ void commit() { asm volatile("cp.async.commit_group;\n" ::: "memory"); }
+template<unsigned GROUPS> __device__ void wait() {
+    asm volatile("cp.async.wait_group %0;\n" :: "n"(GROUPS) : "memory");
+}
 __device__ unsigned pair(const __nv_bfloat16 *p) { return *reinterpret_cast<const unsigned*>(p); }
 __device__ void mma(float (&c)[4],unsigned a0,unsigned a1,unsigned a2,unsigned a3,unsigned b0,unsigned b1) {
     asm("mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32 {%0,%1,%2,%3}, {%4,%5,%6,%7}, {%8,%9}, {%0,%1,%2,%3};"
         : "+f"(c[0]),"+f"(c[1]),"+f"(c[2]),"+f"(c[3]) : "r"(a0),"r"(a1),"r"(a2),"r"(a3),"r"(b0),"r"(b1));
 }
-template<int BM,int BN,int BK,bool GUARDED=false>
+// Direct MMAv2 operand loads have compiler latency STAGES-1. Reverse-stage
+// cluster order consumes the current register tile before the cyclic shared
+// slot is reused. One commit per operand preserves the compiler's A/B groups.
+template<int BM,int BN,int BK,int WM,int WN,int STAGES,bool GUARDED=false>
 __global__ __launch_bounds__(128) void router(const __nv_bfloat16 *x,const __nv_bfloat16 *w,float *out,
                                             unsigned rows,unsigned n,unsigned k,unsigned stride,const unsigned *guard) {
     if constexpr (GUARDED) { if (*guard) return; }
-    __shared__ __align__(16) __nv_bfloat16 tiles[2][(BM+BN)*BK];
+    constexpr unsigned BUFFERS=STAGES-1,RM=BM/(16*WM),RN=BN/(8*WN),RK=BK/16;
+    static_assert(WM*WN==4 && BM%(16*WM)==0 && BN%(8*WN)==0 && BK%16==0);
+    static_assert(BUFFERS>=2 && BUFFERS<=3);
+    extern __shared__ __align__(16) __nv_bfloat16 tiles[];
     const unsigned tid=threadIdx.x,lane=tid%32,warp=tid/32,g=lane/4,t=lane%4;
+    // MMAv2 warp order is row-major, so N varies fastest.
+    const unsigned warp_m=warp/WN,warp_n=warp%WN;
     const unsigned row0=blockIdx.x*BM,col0=blockIdx.y*BN;
     auto stage=[&](unsigned block) {
-        __nv_bfloat16 *s=tiles[block%2];unsigned k0=block*BK;
+        __nv_bfloat16 *s=tiles+(block%BUFFERS)*(BM+BN)*BK;unsigned k0=block*BK;
         for (unsigned i=tid*8;i<BM*BK;i+=128*8) {
             unsigned r=row0+i/BK,c=k0+i%BK;bool valid=r<rows && c<k;
             copy16(s+i,valid?x+static_cast<size_t>(r)*stride+c:x,valid);
         }
+        commit();
         for (unsigned i=tid*8;i<BN*BK;i+=128*8) {
             unsigned r=col0+i/BK,c=k0+i%BK;bool valid=r<n && c<k;
             copy16(s+BM*BK+i,valid?w+static_cast<size_t>(r)*k+c:w,valid);
         }
         commit();
     };
-    float acc[BM/16][BN/32][4]={};stage(0);
+    float acc[RM][RN][4]={};
+    #pragma unroll
+    for(unsigned ahead=0;ahead<BUFFERS;++ahead)stage(ahead);
     for (unsigned block=0;block<(k+BK-1)/BK;++block) {
-        wait();__syncthreads();
-        if ((block+1)*BK<k) stage(block+1);
-        const __nv_bfloat16 *a=tiles[block%2],*b=a+BM*BK;
+        wait<2*(BUFFERS-1)>();__syncthreads();
+        const __nv_bfloat16 *a=tiles+(block%BUFFERS)*(BM+BN)*BK,*b=a+BM*BK;
+        unsigned af[RK][RM][4],bf[RK][RN][2];
+        // Original MMAv2 local_load materializes the complete K tile before
+        // its dot. Keep operand register lifetime and K-order arithmetic.
         #pragma unroll
-        for (unsigned kk=0;kk<BK;kk+=16) {
+        for (unsigned kk=0;kk<RK;++kk) {
             #pragma unroll
-            for (unsigned m=0;m<BM/16;++m) {
-                const __nv_bfloat16 *ar=a+(16*m+g)*BK+kk+2*t;
-                unsigned a0=pair(ar),a1=pair(ar+8*BK),a2=pair(ar+8),a3=pair(ar+8*BK+8);
-                #pragma unroll
-                for (unsigned nt=0;nt<BN/32;++nt) {
-                    const __nv_bfloat16 *br=b+(nt*32+warp*8+g)*BK+kk+2*t;
-                    mma(acc[m][nt],a0,a1,a2,a3,pair(br),pair(br+8));
-                }
+            for (unsigned m=0;m<RM;++m) {
+                const __nv_bfloat16 *ar=a+(16*(m*WM+warp_m)+g)*BK+16*kk+2*t;
+                af[kk][m][0]=pair(ar);af[kk][m][1]=pair(ar+8*BK);
+                af[kk][m][2]=pair(ar+8);af[kk][m][3]=pair(ar+8*BK+8);
+            }
+            #pragma unroll
+            for (unsigned nt=0;nt<RN;++nt) {
+                const __nv_bfloat16 *br=b+(8*(nt*WN+warp_n)+g)*BK+16*kk+2*t;
+                bf[kk][nt][0]=pair(br);bf[kk][nt][1]=pair(br+8);
             }
         }
-        __syncthreads();
-    }
-    #pragma unroll
-    for (unsigned m=0;m<BM/16;++m) {
         #pragma unroll
-        for (unsigned nt=0;nt<BN/32;++nt) {
-            unsigned r=row0+16*m+g,c=col0+nt*32+warp*8+2*t;
+        for(unsigned kk=0;kk<RK;++kk) {
+            #pragma unroll
+            for(unsigned m=0;m<RM;++m) {
+                #pragma unroll
+                for(unsigned nt=0;nt<RN;++nt)
+                    mma(acc[m][nt],af[kk][m][0],af[kk][m][1],af[kk][m][2],af[kk][m][3],bf[kk][nt][0],bf[kk][nt][1]);
+            }
+        }
+        // Other warps may still consume the shared tile. Speculative tail
+        // copies zero-fill and keep two groups per iteration for wait counts.
+        __syncthreads();
+        stage(block+BUFFERS);
+    }
+    wait<0>();
+    #pragma unroll
+    for (unsigned m=0;m<RM;++m) {
+        #pragma unroll
+        for (unsigned nt=0;nt<RN;++nt) {
+            unsigned r=row0+16*(m*WM+warp_m)+g,c=col0+8*(nt*WN+warp_n)+2*t;
             #pragma unroll
             for (unsigned h=0;h<2;++h) {
                 if (r+8*h<rows && c<n) out[static_cast<size_t>(r+8*h)*n+c]=acc[m][nt][2*h];
@@ -165,11 +197,33 @@ lie_status result(cudaError_t r,lie_error *e) {
     if (e) std::snprintf(e->message,sizeof(e->message),"CUDA MoE failed: %s; drain stream",cudaGetErrorString(r));
     return LIE_BACKEND_FAILED;
 }
-template<int BM,int BN,int BK,bool GUARDED=false> void launch_router(const lie_cuda_moe_args &a,const unsigned *guard=nullptr) {
+lie_status configure_shared(void *,const void *kernel,uint32_t property,uint64_t value,lie_error *e) {
+    if(property!=LIE_KERNEL_SETUP_SHARED_LIMIT || !value || value>INT_MAX) {
+        if(e)std::snprintf(e->message,sizeof(e->message),"Invalid MoE shared-memory limit");
+        return LIE_INVALID;
+    }
+    return result(cudaFuncSetAttribute(kernel,cudaFuncAttributeMaxDynamicSharedMemorySize,static_cast<int>(value)),e);
+}
+template<int BM,int BN,int BK,int WM,int WN,int STAGES,bool GUARDED=false>
+lie_status launch_router(const lie_cuda_moe_args &a,const unsigned *guard,lie_error *e) {
+    constexpr unsigned shared=(STAGES-1)*(BM+BN)*BK*sizeof(__nv_bfloat16);
+    if constexpr(shared>48*1024) {
+        const void *kernel=reinterpret_cast<const void*>(router<BM,BN,BK,WM,WN,STAGES,GUARDED>);
+        lie_status st=a.kernel_setup?lie_kernel_setup_require(a.kernel_setup,kernel,LIE_KERNEL_SETUP_SHARED_LIMIT,
+            shared,configure_shared,nullptr,e):configure_shared(nullptr,kernel,LIE_KERNEL_SETUP_SHARED_LIMIT,shared,e);
+        if(st!=LIE_OK)return st;
+    }
     dim3 grid((a.plan.rows+BM-1)/BM,(a.plan.experts+BN-1)/BN);
-    router<BM,BN,BK,GUARDED><<<grid,128,0,static_cast<cudaStream_t>(a.plan.stream)>>>(
+    router<BM,BN,BK,WM,WN,STAGES,GUARDED><<<grid,128,shared,static_cast<cudaStream_t>(a.plan.stream)>>>(
         static_cast<const __nv_bfloat16*>(a.x.data),static_cast<const __nv_bfloat16*>(a.router.data),
         static_cast<float*>(a.logits.data),a.plan.rows,a.plan.experts,a.dims,a.input_stride,guard);
+    return result(cudaGetLastError(),e);
+}
+template<bool GUARDED> lie_status dispatch_router(const lie_cuda_moe_args *a,const unsigned *guard,lie_error *e) {
+    if(a->plan.rows<=16)return launch_router<16,32,256,1,4,4,GUARDED>(*a,guard,e);
+    if(a->plan.rows<=32)return launch_router<32,64,64,1,4,3,GUARDED>(*a,guard,e);
+    if(a->plan.rows<=64)return launch_router<64,64,64,2,2,3,GUARDED>(*a,guard,e);
+    return launch_router<128,64,64,2,2,3,GUARDED>(*a,guard,e);
 }
 template<bool GUARDED> lie_status launch_select(const lie_cuda_moe_args *a,const unsigned *guard,lie_error *e) {
     auto stream=static_cast<cudaStream_t>(a->plan.stream);
@@ -193,11 +247,7 @@ template<unsigned SLOTS> lie_status launch_combine(const lie_cuda_moe_args *a,li
 extern "C" lie_status lie_cuda_moe_router(const lie_cuda_moe_args *a,lie_error *e) {
     int device=-1;cudaError_t r=cudaGetDevice(&device);if (r!=cudaSuccess) return result(r,e);
     if (device!=a->launch.device) { if (e) std::snprintf(e->message,sizeof(e->message),"MoE belongs to another CUDA device");return LIE_WRONG_OWNER; }
-    if (a->plan.rows<=16) launch_router<16,32,256>(*a);
-    else if (a->plan.rows<=32) launch_router<32,64,64>(*a);
-    else if (a->plan.rows<=64) launch_router<64,64,64>(*a);
-    else launch_router<128,64,64>(*a);
-    return result(cudaGetLastError(),e);
+    return dispatch_router<false>(a,nullptr,e);
 }
 extern "C" lie_status lie_cuda_moe_select(const lie_cuda_moe_args *a,lie_error *e) {
     return launch_select<false>(a,nullptr,e);
@@ -209,11 +259,7 @@ extern "C" lie_status lie_cuda_moe_combine(const lie_cuda_moe_args *a,lie_error 
 extern "C" lie_status lie_cuda_moe_router_guard(const lie_cuda_moe_args *a,lie_cuda_span guard,lie_error *e) {
     int device=-1;cudaError_t r=cudaGetDevice(&device);if (r!=cudaSuccess) return result(r,e);
     if (device!=a->launch.device) { if (e) std::snprintf(e->message,sizeof(e->message),"MoE belongs to another CUDA device");return LIE_WRONG_OWNER; }
-    if (a->plan.rows<=16) launch_router<16,32,256,true>(*a,(const unsigned*)guard.data);
-    else if (a->plan.rows<=32) launch_router<32,64,64,true>(*a,(const unsigned*)guard.data);
-    else if (a->plan.rows<=64) launch_router<64,64,64,true>(*a,(const unsigned*)guard.data);
-    else launch_router<128,64,64,true>(*a,(const unsigned*)guard.data);
-    return result(cudaGetLastError(),e);
+    return dispatch_router<true>(a,(const unsigned*)guard.data,e);
 }
 
 extern "C" lie_status lie_cuda_moe_select_guard(const lie_cuda_moe_args *a,lie_cuda_span guard,lie_error *e) {

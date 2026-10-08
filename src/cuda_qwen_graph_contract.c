@@ -56,7 +56,7 @@ static lie_status moe(lie_qwen_graph_build *b,const lie_cuda_qwen_layer_weights 
     const lie_qwen_mlx_config *c=b->c;
     /* Complete v0.6.1 multi-dispatch uses grouped BF16 experts for base-model
      * rounds as well as prompt passes. HC/GDN/QMM retain their own mode. */
-    *a=(lie_cuda_moe_args){.abi_version=1,.struct_bytes=sizeof(*a),.dims=c->hidden,.width=c->moe_width,.input_stride=c->hidden,.x=input,.launch=b->expert_launch,
+    *a=(lie_cuda_moe_args){.abi_version=1,.struct_bytes=sizeof(*a),.dims=c->hidden,.width=c->moe_width,.input_stride=c->hidden,.x=input,.launch=b->expert_launch,.kernel_setup=b->kernel_setup,
         .plan={.abi_version=1,.struct_bytes=sizeof(lie_cuda_expert_plan),.rows=b->rows,.slots=c->top_k+1,.experts=c->experts+1,.prefill=1,.stream=b->stream}};
     lie_cuda_moe_sizes z;TRY(lie_cuda_moe_pairs_layout(a,&z,e));
     if(w) { a->router=w->router;a->gate_up=w->gate_up;a->down=w->down; }

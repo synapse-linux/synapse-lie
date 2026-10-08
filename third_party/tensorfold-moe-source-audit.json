@@ -21,20 +21,88 @@
     "Stable lower-ID ties",
     "Guard/nonfinite invalid-pick behavior",
     "Shared pair-output/deferred HC model path",
-    "Public ABI, C17 reactive scheduling and HOST workers",
-    "Router and grouped numerical bodies"
+    "C17 reactive scheduling/resource ownership and HOST workers",
+    "Router BF16 MMA arithmetic/K order and grouped numerical bodies"
   ],
   "remaining": [
-    "Original router generated pipeline: Triton stages4/3 versus native two-buffer staging",
+    "Actual original router generated shared swizzle/local-load/ldmatrix and optimized-wait/instruction correspondence",
     "Selected generated lane/layout and complete instruction correspondence",
     "Grouped setup/dispatch installed acceptance and nonselected shapes",
     "Deferred grouped build/SDK/lifetime/model correctness and repeated matched long-context performance"
   ],
+  "router_source": {
+    "abi": {
+      "containing_structures_grow": true,
+      "http_or_persisted_state_changed": false,
+      "old_binary_objects_compatible": false,
+      "optional_opaque_pointer_appended": true,
+      "version": 1
+    },
+    "additional_setup_keys_max": 2,
+    "block_barriers_per_k_tile": 2,
+    "compiler_commit": "f797708c0626e5f9840ca5b0a98790e2c7cb09ad",
+    "compiler_reference": "third_party/triton-f797708c-pipeline/provenance.json",
+    "compiler_rules_are_source_inference_not_installed_wheel_identity": true,
+    "complete_register_tile_source": true,
+    "contract": "docs/CUDA-ROUTER-PIPELINE.md",
+    "final_speculative_copy_drain": true,
+    "geometry": [
+      {
+        "bk": 256,
+        "bm": 16,
+        "bn": 32,
+        "buffers": 3,
+        "shared_bytes": 73728,
+        "stages": 4,
+        "wait_groups": 4,
+        "wm": 1,
+        "wn": 4
+      },
+      {
+        "bk": 64,
+        "bm": 32,
+        "bn": 64,
+        "buffers": 2,
+        "shared_bytes": 24576,
+        "stages": 3,
+        "wait_groups": 2,
+        "wm": 1,
+        "wn": 4
+      },
+      {
+        "bk": 64,
+        "bm": 64,
+        "bn": 64,
+        "buffers": 2,
+        "shared_bytes": 32768,
+        "stages": 3,
+        "wait_groups": 2,
+        "wm": 2,
+        "wn": 2
+      },
+      {
+        "bk": 64,
+        "bm": 128,
+        "bn": 64,
+        "buffers": 2,
+        "shared_bytes": 49152,
+        "stages": 3,
+        "wait_groups": 2,
+        "wm": 2,
+        "wn": 2
+      }
+    ],
+    "gpu_threads": 128,
+    "operand_commit_groups_per_tile": 2,
+    "original_router_generated_code_accepted": false,
+    "parent_setup_capacity": 128,
+    "shared_layout": "row-major, scalar32 fragment pairs"
+  },
   "schema": 1,
   "selected": {
-    "bytes": 12199,
+    "bytes": 14844,
     "path": "kernels/cuda/moe.cu",
-    "sha256": "36545b697134dd482f940cbf1d5f3372814e244fb9a162526c3cf132c5d8e257"
+    "sha256": "1bd54177c770150346c1a896b24336c6e20e91862750f94d05d0c239c11a6d2f"
   },
   "selected_routing": {
     "explicit_unroll_directive": true,
@@ -54,14 +122,24 @@
       "sha256": "f9ac9cae3079961f694d3b4f32c061f6814a7236a5058d5e6ef87d91aeead5b6"
     },
     {
-      "bytes": 43177,
+      "bytes": 43207,
       "path": "src/cuda_qwen_collective_forward.c",
-      "sha256": "810a9622aaaf3bf100b4f14783f6dded8bb9a1d1f81176f24056f16ea3dffed0"
+      "sha256": "9293be67c4da13dc611632261021c907c5b6d4ae08bb077939800df429c13bcd"
     },
     {
       "bytes": 10332,
       "path": "src/cuda_qwen_serial_forward.c",
       "sha256": "3ce9e83fc5f81e9a9ebeefe1aa368aee153ac73a7cfa4546fafb6984be4f0263"
+    },
+    {
+      "bytes": 21657,
+      "path": "src/cuda_qwen_graph_contract.c",
+      "sha256": "121e417f9704b190fe82acbe4e9f128ee35847be7ef735aadf548eccc8dddc46"
+    },
+    {
+      "bytes": 12979,
+      "path": "src/cuda_qwen_buffers_contract.c",
+      "sha256": "3cb05d5a033a07abc26fc988b9cc4c83db37eaa4f2b0fa0507a42d6a98b06097"
     },
     {
       "bytes": 4636,

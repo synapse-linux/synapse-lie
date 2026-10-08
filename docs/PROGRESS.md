@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Router warp and prefetch source conversion — 2026-10-08
+
+Following `4b2b95a6`, official pinned compiler source inspection identifies
+MMAv2 WM2/WN2 for BM64/128 rather than all four warps on N. Native router source
+now uses that grid, the original stages4/3, inferred three/two shared-buffer
+distance, separate A/B commit groups and complete register tiles before ordered
+MMA. Speculative copies are drained at the end. The BM16 dynamic shared opt-in
+uses the existing bounded C17 setup owner, borrowed by real serial/collective
+and graph MoE builders. MoE ABI1 and containing structures grow; coherent
+rebuilds are required. HTTP/State/reactive ownership and HOST workers stay.
+
+The source-only mapping does not establish actual original generated swizzle,
+ldmatrix, wait optimization, registers or instruction correspondence. Complete
+pipeline and whole-engine performance acceptance remain open. Only local source
+edits/manual reads/Git metadata and fixed official text-source retrieval occurred.
+No configure/build/preparation/test/sanitizer/SDK/GPU/model/remote execution ran;
+all tests remain explicitly postponed. Historical receipts remain untouched.
+[Source mapping and remaining gates](CUDA-ROUTER-PIPELINE.md),
+[updated checklist](ALGORITHM-PARITY.md#source-conversion-and-integration-checklist).
+
 ## GDN review and selected MoE source conversion — 2026-10-08
 
 Following `b901541a`, complete GDN serial/pre-fill/tree/multi-IO source diffs
