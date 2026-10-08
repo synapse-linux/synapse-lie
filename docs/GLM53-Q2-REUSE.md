@@ -28,6 +28,15 @@ implementation; they do not satisfy the requested optimized integration.
 No GPU/model/rate acceptance follows from this source integration.
 [Current requirement-by-requirement acceptance audit](GLM53-Q2-REUSE-AUDIT.md).
 
+The final publication review fixes a C17 prefill cancellation gap: its last
+acquire check now follows finite logits and file identity validation. Four native
+cases cover concurrent cancellation and identity failure at that boundary in
+decode and2048/2048/3 prefill. The old prefill case fails before correction;
+focused candidate/default and native sanitizers2/2 pass afterward. All logits/
+frontier sentinels and poison/refusal controls pass without GPU/model arithmetic.
+The optimized numerical graph and canonical benchmark are unchanged.
+[Regression and host-only qualification](../config/glm53-publication-qualification.json).
+
 The remaining scalar-style DSA attention now has a source-level load-reuse
 adaptation: each prefill CTA evaluates two query heads over the same selected
 F16 latent rows. It retains the original per-head512-term F32 dot,256-lane

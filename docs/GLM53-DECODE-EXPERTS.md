@@ -60,8 +60,14 @@ decode cases: success, admitted expert failure, sticky fault, non-finite logits,
 late/inside-graph cancellation, a failed transfer after staging writes, and
 completion failure. Full caller output sentinels, frontier, scope drain, no route
 D2H and constant handles are checked. These mocks evaluate no model arithmetic.
-The graph reports1297368 checks; the lifetime fixture45.
+At the device-decode checkpoint the graph reports1297368 checks; lifetime45.
 Six other unchanged native executables retain their hash-verified saved receipts.
+The subsequent final-publication review adds four native concurrent-cancellation/
+identity-failure cases in decode and three-block prefill. Decode already has
+the final check; prefill now matches it after an actual failing regression.
+The graph now reports1953558/lifetime45; focused candidate/default and native
+sanitizers2/2 pass. This changes no selected decode numerical body or dispatch.
+[Current publication evidence](../config/glm53-publication-qualification.json).
 
 Isolated original/candidate compiler output contains the same nine selected
 vector/quantizer kernels. All kernel LLVM bodies match after only attribute/

@@ -13,6 +13,15 @@ Owned staging, finite logits, payload identity and cancellation guard public
 output/frontier. Failure drains and poisons without caller-output mutation.
 Candidate/default and native sanitizer2/2 pass; these host controls establish
 no actual GPU outputs, state, quality or performance.
+Whole-suffix prefill now also performs its final acquire cancellation check
+after finite logits and payload identity validation, immediately before public
+logits/frontier publication. A cancellation observed there drains/poisons and
+retains all caller bytes and public position. This is the final observation
+point; completion may win over a cancellation arriving after that check.
+Four native final-boundary cases cover concurrent cancellation and identity
+failure in decode and2048/2048/3 prefill. The old prefill case fails before the
+fix; focused candidate/default and native sanitizers2/2 pass after it.
+[Exact regression and publication evidence](../config/glm53-publication-qualification.json).
 The existing numerical fixture now prepares seven dedicated decode comparisons:
 full original vector intermediates/packing/ordered outputs, invalid IDs and
 sticky faults, and refusal before mutable writes. The active-map test requires

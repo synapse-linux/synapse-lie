@@ -176,6 +176,8 @@ if(BUILD_TESTING)
   target_compile_definitions(test_glm53_batch_graph PRIVATE
     LIE_GLM53_BATCH_PREFILL=1 LIE_GLM53_QWEN_PROJECTIONS=1 LIE_GLM53_GPU_SCOPES=1)
   target_link_libraries(test_glm53_batch_graph PRIVATE lie_glm53 Threads::Threads m)
+  target_link_options(test_glm53_batch_graph PRIVATE
+    "LINKER:--wrap=lie_gguf_payload_check_identity")
   add_test(NAME glm53_batch_graph COMMAND "${Python3_EXECUTABLE}"
     "${LIE_ROOT}/tests/glm53_session_lifetime_test.py" "$<TARGET_FILE:test_glm53_batch_graph>"
     "${CMAKE_CURRENT_BINARY_DIR}/batch-graph-fixtures")

@@ -34,9 +34,21 @@ Submission scopes drain on success, errors and cancellation. Each completed
 block reads one fault word; expert IDs/weights stay on device. Only the last
 token evaluates the vocabulary head. Logits download to owned staging.
 Public position and caller logits are published only after the whole suffix
-completes with valid fault/logits/payload identity. Partial failure poisons state
+completes with valid fault/logits/payload identity and a final acquire cancellation
+check after those validations. Cancellation observed at that point suppresses
+publication; completion can win if cancellation arrives afterward. Partial failure poisons state
 and publishes no partial result. Decode retains the selected vector arithmetic
 and now uses the device-routed slot composition described below.
+
+The prior prefill ordering missed cancellation inside the final identity check.
+The existing C17 graph fixture reproduces that failure with a joined second
+thread, retaining the real identity validation through a test-only link wrapper.
+Four cases exercise final cancellation/identity failure in decode and a4099-token
+three-block prefill. Full154880 output sentinels, position, scope retirement,
+handle count and poison/reuse refusals pass after correction. Focused candidate/
+default CTest2/2 and native ASan/UBSan/LSan2/2 pass with leak detection and no
+suppressions. This adds no numerical code, device dispatch or workspace.
+[Local regression and precise host-only evidence](../config/glm53-publication-qualification.json).
 
 ## Resources and host qualification
 

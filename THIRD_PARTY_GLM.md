@@ -17,6 +17,10 @@ FP64 sampled dots conditional on actual packed activation bytes. No new
 upstream source, benchmark tool or model format is imported. The fixture
 compiles but remains unrun; it establishes no GPU/model numerical acceptance.
 [Fixture source and compile-only scope](config/glm53-decode-fixture-qualification.json).
+The subsequent prefill publication correction is first-party C17 cancellation
+policy and a native test-only identity link wrapper. It imports no numerical
+source and changes no stored format, selected kernel or GPU dispatch.
+[Native regression and correction](config/glm53-publication-qualification.json).
 
 The BF16/mHC batch slice reviews Qwen SmallGemm token grouping in the owned
 pinned Gufo kernels.hip.cpp and Gufo DeepSeek's HC scheduling at f783fedb.

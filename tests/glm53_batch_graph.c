@@ -22,8 +22,34 @@ static int inject_decode,late_cancel,failed_read;
 static int failed_drain;
 static int injected_fault,nonfinite,cancel_on_kda,inject_second_block;
 static int inject_routed,inject_down,inject_heads,inject_hc,inject_direct;
+static unsigned final_identity_action,final_identity_checks;
 static lie_glm53_session *active;
 static lie_glm53_gpu_buffer *kda_state[34],*dsa_state[11];
+lie_status __real_lie_gguf_payload_check_identity(const lie_gguf_payload *,lie_error *);
+static void *cancel_at_publication(void *unused) {
+    (void)unused;lie_glm53_session_cancel(active);return NULL;
+}
+/* Test-only link wrapper. Retain the real read-only identity check, then
+ * inject precisely after completed logits staging and before publication.
+ * A joined second thread makes cancellation deterministic without sleeps. */
+lie_status __wrap_lie_gguf_payload_check_identity(const lie_gguf_payload *p,lie_error *e) {
+    lie_status status=__real_lie_gguf_payload_check_identity(p,e);
+    if(final_identity_action && logit_reads) {
+        CHECK(status==LIE_OK && !scope_active);
+        unsigned action=final_identity_action;final_identity_action=0;
+        ++final_identity_checks;
+        if(action==1) {
+            pthread_t thread;
+            CHECK(!pthread_create(&thread,NULL,cancel_at_publication,NULL));
+            CHECK(!pthread_join(thread,NULL));
+        } else {
+            CHECK(action==2);
+            if(e)snprintf(e->message,sizeof(e->message),"Injected final GGUF identity failure");
+            return LIE_INVALID;
+        }
+    }
+    return status;
+}
 static lie_status graph_record(const char *name) {
     ++graph_calls;
     if(!strcmp(name,"lie_glm53_gpu_qwen_matvec"))++head_calls;
@@ -254,6 +280,7 @@ lie_status lie_glm53_gpu_dsa_batch(lie_glm53_gpu *g,
     ++dsa_calls;GO("dsa");return LIE_OK;
 }
 static void reset_recording(uint32_t position) {
+    final_identity_action=final_identity_checks=0;
     decode_groups=decode_resets=0;
     inject_decode=late_cancel=failed_read=failed_drain=0;
     graph_calls=blocks=block_tokens=kda_calls=dsa_calls=route_calls=routed_calls=unique_calls=head_calls=0;
@@ -311,6 +338,30 @@ int main(int argc,char **argv) {
     CHECK(!graph_calls && output[0]==-123 && lie_glm53_session_position(s)==4106);
     tokens[2]=0;
     CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !live_handles);
+    /* Final publication gate: actual owner C17 prefill/decode paths, with
+     * a concurrent cancel or identity failure after staging is complete.
+     * The multiblock suffix must retain its entire public frontier/output. */
+    for(unsigned phase=0;phase<2;++phase)for(unsigned action=1;action<=2;++action) {
+        CHECK(lie_glm53_session_open(model,8192,&s,&e)==LIE_OK);active=s;
+        reset_recording(0);unsigned before=live_handles;
+        final_identity_action=action;
+        for(unsigned i=0;i<154880;++i)output[i]=-123;
+        fprintf(stderr,"Final publication gate: %s / %s\n",
+            phase?"PREFILL":"DECODE",action==1?"concurrent cancel":"identity failure");
+        lie_status status=phase?
+            lie_glm53_session_prefill(s,tokens,4099,output,154880,&e):
+            lie_glm53_session_step_phase(s,LIE_GLM53_DECODE,0,output,154880,&e);
+        CHECK(final_identity_checks==1 && !final_identity_action && logit_reads==1);
+        CHECK(status==(action==1?LIE_CANCELLED:LIE_INVALID));
+        CHECK(!scope_active && scope_begins==scope_ends && live_handles==before);
+        CHECK(scope_begins==(phase?3u:1u) && fault_reads==(phase?3u:1u));
+        CHECK(!lie_glm53_session_position(s));
+        for(unsigned i=0;i<154880;++i)CHECK(output[i]==-123);
+        CHECK(lie_glm53_session_prefill(s,tokens,1,output,154880,&e)==LIE_BACKEND_FAILED);
+        CHECK(lie_glm53_session_step_phase(s,LIE_GLM53_DECODE,
+            0,output,154880,&e)==LIE_BACKEND_FAILED);
+        CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !live_handles);
+    }
     /* Real C17 decode graph, mocked operators: no route D2H, one completed
      * fault/logit boundary, same handles, failures publish no partial output. */
     for(unsigned failure=0;failure<8;++failure) {

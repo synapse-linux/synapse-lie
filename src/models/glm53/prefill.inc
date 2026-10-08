@@ -217,6 +217,8 @@ static lie_status prefill_batch(lie_glm53_session *s,const int32_t *tokens,
         status=fail(e,LIE_BACKEND_FAILED,"Non-finite batched GLM logits");break;
     }
     if(status==LIE_OK)status=lie_gguf_payload_check_identity(s->payload,e);
+    if(status==LIE_OK && atomic_load_explicit(&s->cancelled,memory_order_acquire))
+        status=fail(e,LIE_CANCELLED,"GLM session cancelled before completed prefill publication");
     if(status!=LIE_OK) {s->failed=1;return status;}
     memcpy(logits,s->pending_logits,154880*sizeof(float));s->position=position;
     return LIE_OK;

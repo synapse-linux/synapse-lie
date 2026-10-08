@@ -1,5 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Final Flash prefill cancellation boundary corrected —2026-10-08.
+The whole-suffix prefill previously checked cancellation before its final finite/
+payload verification, leaving a cancellation inside that verification unnoticed
+at publication. C17 now checks the atomic flag after final identity validation
+and before caller logits/frontier publication. Observed cancellation poisons
+the admitted state and retains every caller-output byte and public position.
+The existing graph fixture adds four final-boundary cases: concurrent cancel
+and injected identity failure, each for decode and2048/2048/3 prefill. Its test-only
+link wrapper retains the real identity check; a joined second thread cancels
+without sleeps. Decode already passes; the old prefill cancellation case fails
+with CTest exit8/fixture exit1. Those actual failures are preserved.
+After correction, focused candidate/default CTest2/2 and native ASan/UBSan/LSan2/2
+pass, with leak detection and no suppressions. Graph1953558/lifetime45 checks.
+Full154880-output sentinels, unchanged handles, completed scopes and refusal
+to reuse poisoned state are checked. No numerical forward or GPU access occurs.
+A source-audit helper syntax failure and a failed source-path read are retained
+separately; neither is a production compiler or numerical rejection.
+No numerical kernel, dispatch, workspace, ABI, stored format or benchmark changes.
+No new build tree or host reservation; GLM owner GPU hold remains active.
+[Regression, correction and exact local evidence](../config/glm53-publication-qualification.json).
+
 Flash decode comparison mode prepared —2026-10-08.
 The existing numerical fixture adds --decode-experts-only with seven synthetic
 cases at actual288-bank/top8/4096→2048→4096 shapes. It compares all original
