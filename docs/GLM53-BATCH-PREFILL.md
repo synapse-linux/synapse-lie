@@ -455,13 +455,15 @@ the candidate token graph. A sticky fault is checked after drain; finite owned
 staging, identity and cancellation precede public output/frontier.
 Candidate/default and native sanitizer2/2 pass; the nine numerical compiler
 bodies/resources match their original controls after verified type/ID naming.
-The coupled GPU path still needs its comparison mode in the existing numerical
-fixture, followed by actual state/quality/performance qualification.
+The existing numerical fixture now prepares seven coupled comparisons through
+--decode-experts-only. They are compiled and unrun; actual outputs, retirement,
+state, quality and performance qualification remain open.
 [Complete decode scope and limits](GLM53-DECODE-EXPERTS.md).
 
-- Finish mapping the complete Flash graph to its requirements and retained
-  equations. KDA factor association is aligned and DSA causal/pooling state
-  has a source/CPU address review; neither is actual GPU acceptance.
+- The current acceptance audit maps the Flash graph to its requirements and
+  retained equations; the native projection inventory checks all810 weighted
+  roles and phase dispatch. KDA factor association and DSA causal/pooling
+  addresses are source/host evidence, not actual GPU acceptance.
 - Qualify actual matrix/ragged outputs, full KDA/DSA states and continuation
   quality using the prepared existing fixtures. Tiled activation packing differs
   from F32. The corrected KDA query

@@ -1,0 +1,58 @@
+{
+  "schema": "synapse-lie.glm53-source-readiness-review.v1",
+  "base_commit": "4586887bf113fbee8576e2ab466e2864ed13e3c7",
+  "branch": "feature/glm53-flash-antirez",
+  "scope": "Local source review and reconciliation of stale roadmap statements, without changing the implementation or requesting hardware",
+  "source_sha256": {
+    "docs/GLM53-BATCH-PREFILL.md": "563587ab6ddec75d420f089393c1914322e2f31b119c8733eaf8caf3f6738614",
+    "docs/GLM53-Q2-REUSE-AUDIT.md": "47d9b0d63fcabc2b00010107f58ccac958584de92652ee2975201b766b7a9710",
+    "docs/GLM53-Q2-REUSE.md": "a7700f79c27c9ff035178f47fc596cab929454a70d98b7347813ae8e49c25bb5",
+    "docs/PROGRESS.md": "960b5a8253102472446ea462751de2117547bc906892cbefc51ba16975822ecc"
+  },
+  "evidence_sha256": {
+    "evidence/glm53-source-readiness-r1/audit.json": "7f0a114f8cd88f005acbe2b3be7247d4a67a26a4e3cee3c747310a4390bb30ba"
+  },
+  "raw_evidence_bytes": 11149,
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-c",
+        "# SPDX-License-Identifier: MIT\nimport datetime, hashlib, json, subprocess\nfrom pathlib import Path\nroot=Path.cwd()\nreceipt_path=Path(\"config/glm53-vector-map-qualification.json\")\nreceipt=json.loads(receipt_path.read_text())\ndocs={\"docs/GLM53-Q2-REUSE.md\",\"docs/GLM53-BATCH-PREFILL.md\",\n      \"docs/GLM53-Q2-REUSE-AUDIT.md\",\"docs/PROGRESS.md\"}\ndef sha(path):\n    return hashlib.sha256(Path(path).read_bytes()).hexdigest()\nexpected=receipt[\"source_sha256\"]\nunchanged={p:h for p,h in expected.items() if p not in docs}\nfor p,h in unchanged.items():\n    assert sha(p)==h, (\"source changed\",p)\nproduction={p:h for p,h in unchanged.items() if p.startswith(\"src/models/\")}\nselected=receipt[\"source_audit\"][\"selected_numerical_source_sha256\"]\nfor p,h in selected.items():\n    assert sha(p)==h, (\"selected kernel changed\",p)\nbench_manifest=Path(\"config/glm53-lie-bench-source.json\")\nbench=json.loads(bench_manifest.read_text())\nfor p,h in bench[\"files\"].items():\n    assert sha(Path(\".deps/glm53-lie-bench-core\")/p)==h, (\"benchmark changed\",p)\nassert len(selected)==21 and len(bench[\"files\"])==333\nkernel=Path(\".deps/glm53-qwen-mmq-kernels-v1/mmq_kernel.inc\").read_text()\nwrapper=Path(\"src/models/glm53/qwen_mmq.hip.cpp\").read_text()\nfixture=Path(\"tests/glm53_numeric_gpu.c\").read_text()\nassert \"#if !defined(CDNA)\" in kernel\nassert \"for (int jt = blockIdx.y, iter = 0; jt*mmq_x < col_diff; jt += gridDim.y, ++iter)\" in kernel\nassert \"clamping gridDim.y\" in kernel and \"bought nothing\" in kernel\nassert \"const int x_tiles=(p.assignments+tile-1)/tile;\" in wrapper\nassert \"dim3((p.rows+mmq_y-1)/mmq_y,x_tiles,p.experts)\" in wrapper\nassert \"--decode-experts-only\" in fixture\nbase=subprocess.check_output([\"git\",\"rev-parse\",\"HEAD\"],text=True).strip()\nbranch=subprocess.check_output([\"git\",\"branch\",\"--show-current\"],text=True).strip()\nassert base==\"4586887bf113fbee8576e2ab466e2864ed13e3c7\"\nassert branch==\"feature/glm53-flash-antirez\"\nout=Path(\"evidence/glm53-source-readiness-r1\")\nassert not out.exists(), \"refuse to overwrite evidence\"\nout.mkdir()\naudit={\n \"schema\":\"synapse-lie.glm53-local-source-review.v1\",\n \"created\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\n \"base_commit\":base,\"branch\":branch,\n \"reference_receipt\":{\"path\":str(receipt_path),\"sha256\":sha(receipt_path)},\n \"unchanged_retained_source_sha256\":unchanged,\n \"unchanged_model_source_files\":len(production),\n \"selected_numerical_files_verified\":len(selected),\n \"selected_numerical_source_sha256\":selected,\n \"frozen_benchmark_files_verified\":len(bench[\"files\"]),\n \"benchmark_manifest\":{\"path\":str(bench_manifest),\"sha256\":sha(bench_manifest)},\n \"source_findings\":{\n   \"conservative_routed_grid\":\"ceil(assignments/tile_columns) per expert\",\n   \"original_non_CDNA_grid_stride\":\"jt starts at blockIdx.y and advances by gridDim.y until the expert bucket ends\",\n   \"distinct_route_ID_assumption_required_for_stride\":False,\n   \"upstream_capped_grid_statement\":\"Selected source records no end-to-end gain on gfx1151; this review does not repeat or independently validate that experiment\",\n   \"GLM_capped_grid_performance_measured\":False,\n   \"coupled_decode_fixture\":\"Existing --decode-experts-only comparisons are prepared and compiled, unrun\",\n   \"new_implementation_gap_established_by_this_review\":False\n },\n \"documentation_reconciled\":sorted(docs),\n \"review_is_source_inspection_not_runtime_acceptance\":True,\n \"production_code_changed\":False,\"numerical_body_changed\":False,\n \"benchmark_contract_changed\":False,\n \"tests_executed\":False,\"compiler_executed\":False,\n \"GPU_run\":False,\"remote_access\":False,\"original_weight_access\":False,\n \"GPU_query_or_context\":False,\"lease_window_or_reservation\":False,\n \"new_build_directories\":0,\n \"owner_GPU_hold\":\"ALL hosts; no admission follows from source alignment or peer coordination\",\n \"OWN\":\"NONE on ALL hosts\",\n \"goal_met\":False,\n \"remaining\":\"Actual optimized component outputs/retirement, persistent GPU state, independent model quality and fit; performance only after owner hold is lifted and fresh coordinated admission\"\n}\n(out/\"audit.json\").write_text(json.dumps(audit,indent=2)+\"\\n\")\nprint(json.dumps({\"unchanged_retained_source_files\":len(unchanged),\n \"unchanged_model_source_files\":len(production),\"selected_numerical_files\":len(selected),\n \"frozen_benchmark_files\":len(bench[\"files\"]),\"GPU_run\":False,\"tests_executed\":False,\n \"production_code_changed\":False,\"evidence\":str(out/\"audit.json\")}))\n"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "verified_unchanged_retained_sources": 58,
+  "verified_unchanged_model_sources": 36,
+  "verified_selected_numerical_sources": 21,
+  "verified_frozen_benchmark_files": 333,
+  "routed_grid_alternative": "Original non-CDNA stride covers tiles for a positive grid without distinct-ID assumptions; upstream records no end-to-end gain from capping it on gfx1151",
+  "runtime_gain_inferred": false,
+  "coupled_decode_fixture_already_prepared": true,
+  "production_code_changed": false,
+  "numerical_body_changed": false,
+  "activation_math_changed": false,
+  "benchmark_contract_changed": false,
+  "compiler_executed": false,
+  "tests_executed": false,
+  "GPU_run": false,
+  "remote_access": false,
+  "original_weight_access": false,
+  "GPU_query_or_context": false,
+  "lease_window_or_reservation": false,
+  "new_build_directories": 0,
+  "new_performance_result": false,
+  "gpu_numerical_qualified": false,
+  "persistent_GPU_state_qualified": false,
+  "model_quality_qualified": false,
+  "memory_fit_qualified": false,
+  "performance_qualified": false,
+  "goal_met": false,
+  "coordination": {
+    "GLM_OWN_ALL_hosts": "NONE",
+    "GLM_GPU_hold": "ALL hosts",
+    "new_admission_requested": false
+  },
+  "remaining_gate": "Actual optimized component outputs/retirement, persistent GPU state, independent model quality and fit; performance only after owner hold is lifted and fresh coordinated admission"
+}

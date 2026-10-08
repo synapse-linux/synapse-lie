@@ -209,7 +209,11 @@ validates sizes, owners and aliases before any launch. No global pool, scratch
 growth or upstream executor is copied. A routed gate/up input is shared across
 slots; down input is distinct per slot. Maps and prepared scratch remain alive
 until completed consumption. The generic safe grid still spans every assignment;
-compact/bounded routed scheduling is part of subsequent graph integration.
+The conservative grid remains intentional in the current integrated graph:
+the selected non-CDNA numerical body already supports column-tile grid strides,
+but its recorded capped-grid experiment established no Q2 gain. Reducing the
+launch grid is an unqualified GLM performance hypothesis, not missing Qwen
+arithmetic or a required correction before component qualification.
 [Exact Qwen numerical subset](../config/glm53-qwen-mmq-port.json).
 
 The recorded KDA gap now has three Flash-prefill numerical kernels from

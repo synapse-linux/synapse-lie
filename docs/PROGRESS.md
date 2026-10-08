@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash source roadmap reconciled without machine occupation —2026-10-08.
+The current graph already prepares seven coupled decode expert comparisons;
+the earlier missing-fixture statement is retired. Original non-CDNA MMQ also
+already strides column tiles, so a bounded launch needs no distinct-ID policy
+or replacement numerical body. The selected source records no Q2 end-to-end
+gain from capping that grid. GLM has no such measurement; the conservative grid
+remains intentional. No production/kernel/benchmark source changes, new build,
+test, GPU/model/remote access or reservation. Source hashes are checked against
+the previous receipt; numerical/state/quality/fit/rates remain open and the
+owner hold applies on every host.
+[Current acceptance and source review](GLM53-Q2-REUSE-AUDIT.md).
+
 Flash vector wrapper protects live expert maps —2026-10-08.
 Four complete-group overlap checks now refuse vector input/scratch/output/weight
 views into an active prepared map before any zero IDs/packing/projection.
