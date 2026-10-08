@@ -10,6 +10,7 @@
 // C ownership, absolute rotary history and fault guards are LIE's.
 #include "lie/cuda_qsa_score.h"
 #include "attn_multi_tables.cuh"
+#include "rope_math.cuh"
 #include <cuda_bf16.h>
 #include <cuda_runtime.h>
 #include <cstdio>
@@ -57,8 +58,7 @@ __device__ __forceinline__ void pool_block(lie_cuda_qsa_score_args a,unsigned p0
                 position=positions[axis];
             }
             float f=((const float*)a.inv_freq.data)[j];bad|=!isfinite(f);
-            float angle=__fmul_rn((float)position,f),sn=sinf(angle),cs=cosf(angle);
-            float term=__fmul_rn(other,sn);v=__fmaf_rn(n[i],cs,d<32?-term:term);
+            v=lie_rope::rotate(n[i],other,position,f,d>=32);
         }
         out[i]=bf(v);bad|=!isfinite(out[i]);
     }

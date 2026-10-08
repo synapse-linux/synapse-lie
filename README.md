@@ -62,6 +62,9 @@ Router operand source now also uses compiler-inferred shared swizzle and x4
 matrix loads and selected D2560/NE513 constants, preserving staging and ordered
 MMA. It remains uncompiled/unrun;
 actual generated-code and performance acceptance are deferred.
+Preparation and QSA pooling now share the same RoPE numerical helper, retaining
+the existing math binding and rounding. Actual compiler/range/FTZ correspondence
+remains unqualified; [source scope](docs/CUDA-ROPE-SOURCE.md).
 Selected PLE and attention now restore original compile-time model constants
 and native serial storage selects the current BF16 chunk operand order used
 by multi. Source remains uncompiled/unqualified; tests are postponed.

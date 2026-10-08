@@ -5,6 +5,8 @@ The [current source conversion](CUDA-PLE-ATTN-SOURCE.md) specializes pooling
 rotary MODE and selected ratio4/top512/IDW2052, retaining the existing score
 body and selection geometry. It is uncompiled/unrun. Historical results below
 do not qualify this checkpoint; builds and tests remain postponed.
+The later [shared RoPE helper](CUDA-ROPE-SOURCE.md) preserves the existing
+native math sequence and binding; generated trig/FTZ acceptance remains open.
 
 The [current algorithm restoration](ALGORITHM-PARITY.md) pools each prepared
 prompt piece once, then scores/selects/attends each bounded window to its own

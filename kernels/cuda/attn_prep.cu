@@ -11,6 +11,7 @@
 #include "lie/cuda_attn_prep.h"
 #include "attn_multi_tables.cuh"
 #include "kv_math.cuh"
+#include "rope_math.cuh"
 #include <cuda_bf16.h>
 #include <cstdio>
 namespace {
@@ -57,8 +58,8 @@ __device__ __forceinline__ void prep_row(lie_cuda_attn_prep_args a,unsigned pos)
                 unsigned axis=j%3==1 && j<3*a.section_h?1:j%3==2 && j<3*a.section_w?2:0;
                 position=positions[axis];
             }
-            float f=((const float*)a.inv_freq.data)[j];bad|=!isfinite(f);float angle=__fmul_rn((float)position,f);
-            float term=__fmul_rn(other,sinf(angle));value=__fmaf_rn(n[i],cosf(angle),d<32?-term:term);
+            float f=((const float*)a.inv_freq.data)[j];bad|=!isfinite(f);
+            value=lie_rope::rotate(n[i],other,position,f,d>=32);
         }
         rotated[i]=bf(value);bad|=!isfinite(rotated[i]);
     }

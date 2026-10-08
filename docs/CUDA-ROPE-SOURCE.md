@@ -1,0 +1,57 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Shared rotary numerical source
+
+Following `30153086`, the selected preparation and QSA pooling kernels use
+one private CUDA numerical helper, `kernels/cuda/rope_math.cuh`. It retains
+the existing native sequence: convert the position to F32, multiply by the
+frequency with RN rounding, multiply the partner by sine, then FMA the cosine
+term with the signed partner term. The callers retain the BF16 conversion.
+The upper rotary half adds the partner term; the lower half subtracts it.
+
+Original references are frozen TensorFold v0.6.1 `glue.py._prep_row` and
+`attention.py._pool_block`. The previous native numerical port already used
+this arithmetic, separately in both kernels. This source increment gives
+both actual preparation/pooling paths the same implementation; it does not
+establish new instruction identity or performance parity.
+
+Position/text/offset/axis selection, partner shuffles, frequency lookup,
+normalization, store/quantization boundaries and numerical guards stay in
+the callers. Existing serial, storage and multi entry points reach the same
+helper. Kernel launches, GPU/HOST thread counts, C17 reactive submission and
+completion ownership, allocations, streams, barriers, public ABI and persisted
+State are unchanged. No new configuration or public math-mode option is added.
+
+## Compiler source boundary
+
+The independently retained Triton reference at
+`f797708c0626e5f9840ca5b0a98790e2c7cb09ad` maps `tl.sin/tl.cos` through its
+Python math functions, IR builder and elementwise/math lowering. Its declared
+LLVM source pin is `1f126a6dea50d185c0781743a667390037ae88bd`.
+
+That LLVM reference preserves math fast-math attributes during MathToLLVM;
+Math float unary operations default to no fast-math flags. The NVPTX direct
+`sin.approx/cos.approx` patterns require the approximate-function flag.
+Therefore, the high-level Triton names alone do not establish that replacing
+the current native library calls by those instructions would reproduce the
+original generated algorithm. The installed NVIDIA wheel and its generated
+artifacts remain authoritative for that deferred comparison.
+
+The source helper preserves the existing `sinf/cosf` binding. It does not
+introduce a different range reduction, FTZ policy, polynomial or SFU shortcut.
+The retained compiler references are text only, with their original licenses;
+no compiler or LLVM implementation body is included in the engine build.
+
+## Deferred acceptance
+
+All configuration, builds, preparation, tests, sanitizers, SDK, GPU, model and
+remote execution remain postponed by explicit owner instruction. This helper
+is uncompiled and unrun. Historical RoPE/operator/model results retain their
+original source scope. Final acceptance must compare actual original/native
+trig instructions, range/FTZ behavior, full rotary values and model outputs,
+followed by matched performance measurements. This source work proves no gain.
+
+[Source derivation](../third_party/tensorfold-rope-source-audit.json),
+[source checkpoint](benchmarks/2026-10-08/rope-source/checkpoint.json),
+[compiler reference](../third_party/triton-f797708c-pipeline/README.md),
+[LLVM reference](../third_party/llvm-1f126a6d-nvptx/README.md),
+[conversion checklist](ALGORITHM-PARITY.md#source-conversion-and-integration-checklist).

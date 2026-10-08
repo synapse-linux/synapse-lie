@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Pinned compiler source reference
 
-These twelve files are copied verbatim from official
+These twenty files are copied verbatim from official
 [Triton commit f797708c0626e5f9840ca5b0a98790e2c7cb09ad](https://github.com/triton-lang/triton/commit/f797708c0626e5f9840ca5b0a98790e2c7cb09ad),
 the upstream v3.7.1 release. `provenance.json` records each original URL, byte
 length and SHA-256, including the retained MIT LICENSE. No compiler, binary,
@@ -27,3 +27,13 @@ lowering; `DotOpToLLVM/MMAv2.cpp` supplies operand register packing and ordered
 MMA calls. These five files extend the original seven-file source reference;
 their exact retained identities are appended to `provenance.json`. The generic
 LLVM utility read during investigation was not retained because it was unused.
+
+Eight later math references trace tl.sin/tl.cos and the compiler boundary:
+`python/triton/language/math.py`, `python/src/ir.cc`, `python/src/llvm.cc`,
+the common elementwise CPP/base header, NVIDIA elementwise CPP, NVIDIA
+TritonGPUToLLVM CPP and NVIDIA `backend/compiler.py`. They preserve source
+attributes and identify the libdevice/reflect and later LLVM boundaries.
+Their exact identities are appended to the same provenance list. The declared
+LLVM pin is independently referenced under `../llvm-1f126a6d-nvptx/`; no LLVM
+or compiler implementation is part of the engine build. See the
+[shared rotary source scope](../../docs/CUDA-ROPE-SOURCE.md).

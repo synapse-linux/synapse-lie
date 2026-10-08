@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Shared rotary numerical source — 2026-10-08
+
+Following `30153086`, preparation and QSA pooling use the same private CUDA
+RoPE helper. The existing F32 position/frequency multiply, partner sine
+multiply, signed cosine FMA and caller-owned BF16 conversion are preserved.
+Native sinf/cosf binding, axes/text/offset selection, guards, launches, memory
+and C17 reactive completion/HOST workers stay. Public ABI is unchanged.
+
+Official pinned compiler text traces Triton math through IR/LLVM attributes;
+LLVM's direct approximate trig patterns require the approximate-function flag.
+The original generated math binding, range/FTZ behavior and numerical identity
+therefore remain an explicit acceptance gate. Unused investigation references
+are removed before checkpoint; retained references are source text only.
+No configuration/build/preparation/test/sanitizer/SDK/GPU/model/remote execution
+occurred. Tests remain postponed; no performance gain is claimed.
+[Shared source and remaining gates](CUDA-ROPE-SOURCE.md).
+
 ## Router shared-layout and matrix-load source conversion — 2026-10-08
 
 Following `cb011295`, official pinned compiler text supplies the direct BF16

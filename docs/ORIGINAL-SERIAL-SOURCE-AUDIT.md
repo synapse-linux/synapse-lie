@@ -61,6 +61,13 @@ bodies inspected. They do not certify every numerical operation or branch.
 
 ## Remaining completion work and qualification
 
+The subsequent shared rotary source checkpoint gives `attn_prep.cu` and
+`qsa_score.cu` one private `rope_math.cuh` helper. Position selection/shuffles,
+native math binding, explicit F32 multiply/FMA and caller BF16 boundaries stay.
+Pinned compiler text shows that approximate trig selection depends on LLVM
+flags; actual original/native instruction/range/FTZ identity remains deferred.
+[Exact shared source scope](CUDA-ROPE-SOURCE.md).
+
 The checklist distinguishes source conversion from installed acceptance.
 The whole numerical/launch audit is still open; reading constructor/request
 controls does not establish full algorithmic parity. Actual reference-version

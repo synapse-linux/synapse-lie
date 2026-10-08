@@ -8,6 +8,11 @@ uncompiled and untested. Configuration, builds, preparation, sanitizers, SDK,
 GPU, model and remote execution remain postponed by the owner's instruction.
 No new performance result or whole-engine algorithmic acceptance follows.
 
+The subsequent [shared RoPE source increment](CUDA-ROPE-SOURCE.md) gives
+preparation and pooling one numerical helper, preserving the previous native
+math binding and arithmetic. Its generated math/FTZ acceptance is separate
+and remains deferred; earlier source identities below are historical.
+
 ## Source changes
 
 | Operator | Selected source change | Preserved scope |

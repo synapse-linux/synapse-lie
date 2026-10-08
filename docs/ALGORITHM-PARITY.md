@@ -172,6 +172,11 @@ the actual-client checklist above; they do not replace its acceptance gates.
 - [ ] Actual current serial compiler layout, generated instruction and numerical
   acceptance for the new PLE/attention source; historical component results do
   not qualify this checkpoint.
+- [x] Shared preparation/pooling RoPE numerical helper with the existing F32
+  position/frequency multiply, signed partner multiply, FMA and caller-owned
+  BF16 boundary. Native math binding and reactive/resource ownership stay.
+- [ ] Actual original/native trig flag, instruction, range and FTZ acceptance;
+  compiler source names alone do not prove the same generated algorithm.
 - [x] Original embedding `[rows,D/32]` one-warp geometry and constant copy counts,
   selected D2560; unchanged affine4 FMA/BF16 and group fault contract.
 - [x] Separate/fused HC writeback mode and selected D2560/S4/slots11/partial
@@ -197,6 +202,7 @@ the actual-client checklist above; they do not replace its acceptance gates.
 [Current selected MoE source](CUDA-MOE.md).
 [Current router source mapping and remaining generated-code gates](CUDA-ROUTER-PIPELINE.md).
 [Current PLE and attention source constants and remaining gates](CUDA-PLE-ATTN-SOURCE.md).
+[Current shared RoPE numerical source and compiler boundary](CUDA-ROPE-SOURCE.md).
 [Current embedding, HC residual and RMS source constants](CUDA-EMBEDDING-HC-SOURCE.md).
 
 Grammar, probability capture, sampling/reduction and copy-drafting source
