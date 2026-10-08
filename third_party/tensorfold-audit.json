@@ -181,6 +181,8 @@
       "current_control_source": "src/cuda_experts.c",
       "current_control_derivation": "third_party/tensorfold-expert-setup-source-audit.json",
       "current_control_compiled_or_tested": false,
+      "current_capacity_derivation": "third_party/tensorfold-expert-capacity-source-audit.json",
+      "current_capacity_compiled_or_tested": false,
       "notice": "third_party/TensorFold-LICENSE"
     },
     {

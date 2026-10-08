@@ -9,6 +9,7 @@
 
 #include "experts.cuh"
 #include "experts_internal.cuh"
+#include "lie/cuda_kernel_setup.h"
 #include <algorithm>
 
 namespace {
@@ -309,15 +310,17 @@ cudaError_t launch(const lie_cuda_expert_args& a,const lie_cuda_expert_plan_size
   return cudaGetLastError();
 }
 } // namespace
-extern "C" cudaError_t lie_expert_decode_prepare(int sms,lie_cuda_expert_launch *p) {
-  int f32=0,gate=0;
-  cudaError_t r=cudaOccupancyMaxActiveBlocksPerMultiprocessor(&f32,expert_kernel<32,1,0,2,4>,128,0);
-  if (r!=cudaSuccess) return r;
-  r=cudaOccupancyMaxActiveBlocksPerMultiprocessor(&gate,expert_kernel<32,2,2,2,4>,128,0);
-  if (r!=cudaSuccess) return r;
-  p->decode_blocks_f32=static_cast<uint32_t>(std::max(1,f32)*sms);
-  p->decode_blocks_gate=static_cast<uint32_t>(std::max(1,gate)*sms);
-  return cudaSuccess;
+extern "C" lie_status lie_expert_decode_prepare(lie_kernel_setup *setup,lie_cuda_expert_launch *p,lie_error *e) {
+  uint64_t f32=0,gate=0;
+  const void *down=reinterpret_cast<const void*>(expert_kernel<32,1,0,2,4>);
+  const void *up=reinterpret_cast<const void*>(expert_kernel<32,2,2,2,4>);
+  lie_status r=lie_cuda_kernel_setup_capacity(setup,down,128,0,&f32,e);
+  if(r!=LIE_OK)return r;
+  r=lie_cuda_kernel_setup_capacity(setup,up,128,0,&gate,e);
+  if(r!=LIE_OK)return r;
+  p->decode_blocks_f32=static_cast<uint32_t>(f32);
+  p->decode_blocks_gate=static_cast<uint32_t>(gate);
+  return LIE_OK;
 }
 extern "C" cudaError_t lie_expert_decode(const lie_cuda_expert_args *args,const lie_cuda_expert_plan_sizes *sizes) {
   const lie_cuda_expert_args& a=*args;const lie_cuda_expert_plan_sizes& s=*sizes;

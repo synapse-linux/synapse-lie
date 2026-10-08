@@ -3,6 +3,22 @@
 
 ## Current source increment — 2026-10-08
 
+After `02b961bd`, grouped decode also retains the original occupancy-based
+capacity in the shared C17 registry. Each of its two exact kernel symbols uses
+128 block threads, zero dynamic shared bytes and
+`max(1,active blocks per SM) * SM count`; launch still takes the minimum of need
+and that capacity. Repeated preparations on one parent now skip occupancy and
+SM queries. The device check remains; NULL standalone preparations still query
+each time. The numerical templates and grid arithmetic are unchanged.
+
+The backend-neutral query core stores immutable parameters and results,
+preserves outputs on refusal and shares the existing failure/drain policy.
+Two additional keys bring the setup envelope to 81/128. One additional private
+U64 field per entry increases admitted HOST metadata; public layouts stay.
+No occupancy query is added to enqueue/replay. Original lazy/process-static
+initialization still differs from native eager/per-parent initialization.
+[Capacity source provenance](../third_party/tensorfold-expert-capacity-source-audit.json).
+
 Following `6a81cbd8`, grouped preparation, checked route/enqueue admission,
 current-device refusal and numerical dispatch live in `src/cuda_experts.c`
 as C17. Private pointer-based C bridges replace C++ reference entry points;
@@ -13,16 +29,16 @@ BF16/FP32 boundaries stay. The old `experts_api.cu` control file is removed.
 loan; actual collective/serial and pinned graph constructors use it. The three
 prefill symbols use the same C17 shared-memory setter as QMM and the router,
 reusing successful configuration within that parent's context/module lifetime.
-Legacy preparation and NULL loans retain per-call setup. Existing eager
-preparation and per-prepare decode occupancy queries stay; original lazy/static
-query behavior is not asserted equivalent. Public structure layouts are unchanged.
+Legacy preparation and NULL loans retain per-call setup. Eager preparation
+stays; shared preparations now reuse decode capacity as described above.
+Public structure layouts are unchanged.
 
 This source is uncompiled/unrun. No build, test, sanitizer, SDK or GPU process
 has been executed; tests remain postponed. Fixture stubs are adjusted only for
 the added symbol and do not qualify registry reuse. The older results below
 describe their recorded source, not this increment. No throughput gain or
 whole-engine parity is claimed. [Lifetime, envelope and deferred gates](KERNEL-SETUP.md),
-[current source provenance](../third_party/tensorfold-expert-setup-source-audit.json).
+[preceding setter/control provenance](../third_party/tensorfold-expert-setup-source-audit.json).
 
 The opt-in `lie_cuda_experts` library provides group32 affine4 gate/up SwiGLU
 and down projections over a GPU-grouped expert plan. Model orchestration and

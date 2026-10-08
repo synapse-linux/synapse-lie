@@ -10,12 +10,11 @@ static lie_status result(cudaError_t r,lie_error *e) {
 }
 lie_status lie_cuda_experts_prepare_shared(lie_kernel_setup *setup,lie_cuda_expert_launch *out,lie_error *e) {
     if(!out)return LIE_INVALID;
-    lie_cuda_expert_launch p={LIE_CUDA_EXPERT_ABI,sizeof(p),0,0,0};int device=0,sms=0;
+    lie_cuda_expert_launch p={LIE_CUDA_EXPERT_ABI,sizeof(p),0,0,0};int device=0;
     cudaError_t r=cudaGetDevice(&device);if(r!=cudaSuccess)return result(r,e);
-    p.device=device;r=cudaDeviceGetAttribute(&sms,cudaDevAttrMultiProcessorCount,device);
-    if(r==cudaSuccess)r=lie_expert_decode_prepare(sms,&p);
-    if(r!=cudaSuccess)return result(r,e);
-    lie_status st=lie_expert_prefill_prepare(setup,e);if(st!=LIE_OK)return st;
+    p.device=device;
+    lie_status st=lie_expert_decode_prepare(setup,&p,e);if(st!=LIE_OK)return st;
+    st=lie_expert_prefill_prepare(setup,e);if(st!=LIE_OK)return st;
     *out=p;return LIE_OK;
 }
 lie_status lie_cuda_experts_prepare(lie_cuda_expert_launch *out,lie_error *e) {

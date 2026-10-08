@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Shared C17 grouped-decode capacity queries — 2026-10-08
+
+Following `02b961bd`, exact grouped-decode kernel capacities are now queried
+once per matching memory parent rather than every owner preparation. Shared C17
+metadata retains an immutable launch parameter/result; the common CUDA C17
+binding preserves 128 block threads, zero shared bytes and original
+`max(1,occupancy)*SM` capacity. Existing `min(need,capacity)` launch, numerical
+bodies, public layouts, device checking, reactive ownership and workers stay.
+NULL/direct preparation keeps fresh queries. No query moves into enqueue/replay.
+
+The combined envelope is 81 of 128 keys. Private entries add a U64 parameter;
+the existing core/memory plans admit the resulting HOST metadata increase.
+Original process-static/lazy setup still differs from native parent/eager setup.
+Original GDN tree uses a per-launch variable-size setter and is left unchanged.
+
+Only local source edits/manual reads/text metadata/Git ran; no configuration,
+build/preparation/test/sanitizer/SDK/GPU/model/remote process executed. Tests remain
+postponed. Query failure/alias/lifetime/budget and installed SDK/model/performance
+gates remain open. Historical qualification receipts remain unchanged.
+[Shared contract and remaining gates](KERNEL-SETUP.md).
+
 ## Shared C17 CUDA setup and grouped-expert control — 2026-10-08
 
 Following `6a81cbd8`, the SDK shared-memory setter moves into one common C17

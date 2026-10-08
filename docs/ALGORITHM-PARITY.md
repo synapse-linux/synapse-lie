@@ -139,9 +139,15 @@ the actual-client checklist above; they do not replace its acceptance gates.
 - [ ] Installed setup identity/lifetime, warm/capture and extended ABI acceptance.
 - [x] Shared C17 CUDA setter for QMM/router/grouped prefill and C17 grouped-expert
   preparation/admission/dispatch. Actual model constructors lend the existing
-  parent registry; three grouped symbols bring the source envelope to 79/128.
-  Numerical kernels and public layouts stay. Eager preparation and uncached
-  decode occupancy queries remain explicit differences; uncompiled/unrun.
+  parent registry; setter and decode-query envelope is now 81/128.
+  Numerical kernels and public layouts stay. Eager/per-parent initialization
+  remains an explicit difference; uncompiled/unrun.
+- [x] Original grouped-decode capacity formula and exact 128-thread/zero-shared
+  queries now use shared backend-neutral C17 result ownership. Repeated parent
+  preparations skip SDK queries; private entry bytes are admitted upfront.
+  Same kernels/grid and reactive ownership; NULL query behavior stays.
+- [ ] Query parameter/result/alias/failure lifetime, changed metadata budget and
+  actual SDK capacity/graph capture acceptance; builds/tests remain postponed.
 - [x] Complete original v0.6.1 fragment helper body and selected group32 decode
   numerical source correspondence, including common LaneTile and original
   architecture branches. SM121 arithmetic is preserved; uncompiled/unqualified.

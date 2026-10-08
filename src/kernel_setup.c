@@ -4,7 +4,7 @@
 #include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
-typedef struct {const void *symbol;uint64_t value;uint32_t property,configured;} entry;
+typedef struct {const void *symbol;uint64_t value,parameter;uint32_t property,configured;} entry;
 struct lie_kernel_setup {
     pthread_t creator;
     lie_kernel_setup_options options;
@@ -78,10 +78,35 @@ lie_status lie_kernel_setup_require(lie_kernel_setup *p,const void *symbol,uint3
     }
     if(p->count==p->options.max_entries || p->attempts==UINT64_MAX)
         return fail(e,LIE_RESOURCE_LIMIT,"Kernel setup entry or attempt envelope exhausted");
-    entry *q=p->entries+p->count++;*q=(entry){symbol,value,property,0};++p->requests;++p->attempts;
+    entry *q=p->entries+p->count++;*q=(entry){.symbol=symbol,.value=value,.parameter=value,.property=property};++p->requests;++p->attempts;
     p->busy=1;r=callback(context,symbol,property,value,e);p->busy=0;p->last_status=r;
     if(r!=LIE_OK) {p->failed=1;return r;}
     q->configured=1;++p->configured;return LIE_OK;
+}
+lie_status lie_kernel_setup_query(lie_kernel_setup *p,const void *symbol,uint32_t property,uint64_t parameter,
+    lie_kernel_setup_query_callback callback,void *context,uint64_t *out,lie_error *e) {
+    if(!error_destination(e,NULL,0,out,sizeof(*out)))return LIE_INVALID;
+    lie_status r=checked(p,0,e);if(r!=LIE_OK)return r;
+    if(!symbol || !callback || property!=LIE_KERNEL_SETUP_LAUNCH_CAPACITY ||
+       !destination(p,out,sizeof(*out),_Alignof(uint64_t)))
+        return fail(e,LIE_INVALID,"Invalid immutable kernel setup query");
+    if(p->requests==UINT64_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Kernel setup request counter exhausted");
+    for(uint32_t i=0;i<p->count;++i) {entry *q=p->entries+i;
+        if(q->symbol!=symbol || q->property!=property)continue;
+        if(q->parameter!=parameter)return fail(e,LIE_INVALID,"Kernel query parameter changed within its backend lifetime");
+        if(!q->configured)return fail(e,LIE_BACKEND_FAILED,"Kernel setup entry retains a failed attempt");
+        if(p->hits==UINT64_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Kernel setup hit counter exhausted");
+        ++p->requests;++p->hits;*out=q->value;return LIE_OK;
+    }
+    if(p->count==p->options.max_entries || p->attempts==UINT64_MAX)
+        return fail(e,LIE_RESOURCE_LIMIT,"Kernel setup entry or attempt envelope exhausted");
+    entry *q=p->entries+p->count++;*q=(entry){.symbol=symbol,.parameter=parameter,.property=property};
+    ++p->requests;++p->attempts;uint64_t value=0;
+    p->busy=1;r=callback(context,symbol,property,parameter,&value,e);p->busy=0;
+    if(r==LIE_OK && !value)r=fail(e,LIE_BACKEND_FAILED,"Kernel query returned no launch capacity");
+    p->last_status=r;
+    if(r!=LIE_OK) {p->failed=1;return r;}
+    q->value=value;q->configured=1;++p->configured;*out=value;return LIE_OK;
 }
 lie_status lie_kernel_setup_snapshot(lie_kernel_setup *p,lie_kernel_setup_status *out,lie_error *e) {
     if(!error_destination(e,NULL,0,out,sizeof(*out)))return LIE_INVALID;

@@ -46,9 +46,11 @@ SDK setter; source is uncompiled/untested and no speedup is measured.
 Grouped-expert preparation/admission/dispatch now also live in C17, and actual
 model constructors reuse the same parent setup registry for three prefill
 symbols. QMM, router and experts share one C17 CUDA setter; the conservative
-envelope is 79 of 128 entries. Numerical bodies and reactive ownership stay.
-This source remains uncompiled/unrun; eager preparation and occupancy-query
-differences are recorded in the [expert source scope](docs/CUDA-EXPERTS.md).
+envelope is now 81 of 128 entries including two retained decode capacities.
+The shared C17 query core reuses exact occupancy/SM results per parent; entry
+metadata grows and is admitted upfront. Numerical bodies and reactive ownership
+stay. Source remains uncompiled/unrun; eager preparation and lifetime differences
+are recorded in the [expert source scope](docs/CUDA-EXPERTS.md).
 The original complete QMM fragment helpers and selected group32 decode body are
 now aligned in source with v0.6.1. SM121 arithmetic is preserved; source remains
 uncompiled/unqualified. [Decode correspondence and limits](docs/CUDA-QMM-DECODE-V061.md).

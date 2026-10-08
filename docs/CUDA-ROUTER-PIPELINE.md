@@ -109,8 +109,9 @@ use an opt-in entry. Guarded and unguarded BM16 kernels use distinct symbols.
 Selected D2560/NE513 and generic variants therefore add at most four keys to
 the existing 128-entry parent registry. Together with the previously audited
 72 QMM identities, the QMM/router envelope is 76 entries. The subsequent
-grouped-prefill setup adds three identities, making the combined envelope
-79 of 128 entries. A selected router uses only its selected pair; no registry
+grouped-prefill setup adds three identities and grouped decode retains two
+launch-capacity query keys, making the combined envelope 81 of 128 entries.
+A selected router uses only its selected pair; no registry
 owner or capacity is added.
 
 `lie_cuda_moe_args` appends an optional opaque `kernel_setup` loan. Actual shared
