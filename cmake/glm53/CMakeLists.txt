@@ -11,6 +11,10 @@ option(LIE_GLM53_QWEN_PROJECTIONS "Explicit unqualified Qwen Q8_1 projection can
 option(LIE_GLM53_GPU_SCOPES "Explicit completed-token GPU submission scope candidate" OFF)
 option(LIE_GLM53_QWEN_MMQ "Compile selected multi-token Qwen matrix numerical candidate" OFF)
 option(LIE_GLM53_BATCH_PREFILL "Explicit unqualified layer-wise Flash prefill candidate" OFF)
+option(LIE_GLM53_KYOJIN_KDA "Experimental BF16 chunk KDA; numerical drift is not qualified" OFF)
+if(LIE_GLM53_KYOJIN_KDA AND NOT LIE_GLM53_BATCH_PREFILL)
+  message(FATAL_ERROR "Kyojin chunk KDA requires explicit batched prefill")
+endif()
 if(LIE_GLM53_BATCH_PREFILL AND
    (NOT LIE_GLM53_QWEN_MMQ OR NOT LIE_GLM53_QWEN_PROJECTIONS OR NOT LIE_GLM53_GPU_SCOPES))
   message(FATAL_ERROR "Flash batched prefill requires explicit Qwen MMQ, projections and GPU scopes")
@@ -35,6 +39,7 @@ add_library(lie_glm53 STATIC
   "${LIE_ROOT}/src/models/glm53/qwen_dense_layout.c"
   "${LIE_ROOT}/src/models/glm53/mha_layout.c"
   "${LIE_ROOT}/src/models/glm53/latent_prefill_layout.c"
+  "${LIE_ROOT}/src/models/glm53/kda_chunk_layout.c"
   "${LIE_ROOT}/src/models/glm53/index_plan.c"
   "${LIE_ROOT}/src/models/glm53/batch_layout.c"
   "${LIE_ROOT}/src/state_layout.c")
@@ -158,6 +163,27 @@ if(LIE_GLM53_HIP)
     target_compile_options(lie_glm53_qwen_latent PRIVATE -Wno-unused-function)
     target_link_libraries(lie_glm53_qwen_latent PRIVATE lie_glm53)
     target_link_libraries(lie_glm53_gpu PRIVATE lie_glm53_qwen_latent)
+    set(glm_kda_chunk_port "${LIE_ROOT}/.deps/glm53-kda-chunk-kernels-v1")
+    file(READ "${LIE_ROOT}/config/glm53-kda-chunk-port.json" glm_kda_chunk_manifest)
+    string(JSON count LENGTH "${glm_kda_chunk_manifest}" files)
+    math(EXPR last "${count}-1")
+    foreach(i RANGE 0 ${last})
+      string(JSON name MEMBER "${glm_kda_chunk_manifest}" files ${i})
+      string(JSON expected GET "${glm_kda_chunk_manifest}" files "${name}")
+      file(SHA256 "${glm_kda_chunk_port}/${name}" actual)
+      if(NOT actual STREQUAL expected)
+        message(FATAL_ERROR "Selected Kyojin KDA numerical source differs: ${name}")
+      endif()
+    endforeach()
+    set_source_files_properties("${LIE_ROOT}/src/models/glm53/kda_chunk.hip.cpp" PROPERTIES LANGUAGE HIP)
+    add_library(lie_glm53_kda_chunk STATIC "${LIE_ROOT}/src/models/glm53/kda_chunk.hip.cpp")
+    target_include_directories(lie_glm53_kda_chunk SYSTEM PRIVATE "${glm_kda_chunk_port}")
+    target_compile_options(lie_glm53_kda_chunk PRIVATE -Wno-unused-function
+      -ffp-contract=off -mllvm -disable-lsr)
+    target_compile_definitions(lie_glm53_kda_chunk PRIVATE BRL=1 UNI=1 OPQ=15
+      OPV=11 SB=15 ADR=1 PH1=4 PF=1)
+    target_link_libraries(lie_glm53_kda_chunk PRIVATE lie_glm53)
+    target_link_libraries(lie_glm53_gpu PRIVATE lie_glm53_kda_chunk)
   endif()
   add_executable(test_glm53_kda_gpu "${LIE_ROOT}/tests/glm53_kda_gpu.c")
   target_include_directories(test_glm53_kda_gpu PRIVATE "${LIE_ROOT}/include" "${LIE_ROOT}/src/models/glm53")
@@ -170,6 +196,7 @@ if(LIE_GLM53_HIP)
   target_link_libraries(test_glm53_dsa_gpu PRIVATE lie_glm53_gpu m)
   add_library(lie_glm53_executor STATIC "${LIE_ROOT}/src/models/glm53/session.c")
   target_compile_definitions(lie_glm53_executor PUBLIC
+    LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
     LIE_GLM53_BATCH_PREFILL=$<BOOL:${LIE_GLM53_BATCH_PREFILL}>
     LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>
     LIE_GLM53_GPU_SCOPES=$<BOOL:${LIE_GLM53_GPU_SCOPES}>)
@@ -240,6 +267,7 @@ if(BUILD_TESTING)
     PROPERTIES COMPILE_OPTIONS "-Wno-unused-parameter")
   target_link_libraries(test_glm53_session_lifetime PRIVATE lie_glm53 Threads::Threads m)
   target_compile_definitions(test_glm53_session_lifetime PRIVATE
+    LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
     LIE_GLM53_BATCH_PREFILL=$<BOOL:${LIE_GLM53_BATCH_PREFILL}>
     LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>
     LIE_GLM53_GPU_SCOPES=$<BOOL:${LIE_GLM53_GPU_SCOPES}>)
@@ -257,6 +285,7 @@ if(BUILD_TESTING)
   target_include_directories(test_glm53_executor_contract PRIVATE "${LIE_ROOT}/include")
   target_link_libraries(test_glm53_executor_contract PRIVATE Threads::Threads m)
   target_compile_definitions(test_glm53_executor_contract PRIVATE
+    LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
     LIE_GLM53_BATCH_PREFILL=$<BOOL:${LIE_GLM53_BATCH_PREFILL}>
     LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>)
   add_test(NAME glm53_executor_contract COMMAND test_glm53_executor_contract)
@@ -266,6 +295,7 @@ if(BUILD_TESTING)
     "${LIE_ROOT}/tests/glm53_batch_graph.c")
   target_compile_options(test_glm53_batch_graph PRIVATE -Wno-unused-parameter)
   target_compile_definitions(test_glm53_batch_graph PRIVATE
+    LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
     LIE_GLM53_BATCH_PREFILL=1 LIE_GLM53_QWEN_PROJECTIONS=1 LIE_GLM53_GPU_SCOPES=1)
   target_link_libraries(test_glm53_batch_graph PRIVATE lie_glm53 Threads::Threads m)
   target_link_options(test_glm53_batch_graph PRIVATE

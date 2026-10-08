@@ -1,0 +1,16 @@
+{
+  "at": "2026-10-08T21:15:59.082441+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "FS_UUID": "24ff5532-42ad-4d4e-87ca-fd7ea9f8192a",
+  "CPU_C": [
+    46.125
+  ],
+  "MemAvailable": 113787830272,
+  "global_KFD": [],
+  "original_lease_free": true,
+  "prior_identities_group_retired": true,
+  "source_files_verified": 585,
+  "model_stats_unchanged": true,
+  "GPU_started": false,
+  "peer_confirmation_required": false
+}

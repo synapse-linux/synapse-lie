@@ -5,6 +5,7 @@
 #include "../src/models/glm53/qwen_dense_internal.h"
 #include "../src/models/glm53/mha_internal.h"
 #include "../src/models/glm53/latent_prefill_internal.h"
+#include "../src/models/glm53/kda_chunk_internal.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -102,6 +103,33 @@ int main(void) {
     CHECK(lie_glm53_latent_prefill_plan_make(UINT32_MAX,17,4096,&sparse,&e)==LIE_INVALID);
     CHECK(lie_glm53_latent_prefill_plan_make(2048,17,4096,NULL,&e)==LIE_INVALID);
     CHECK(!memcmp(&sparse,&sparse_saved,sizeof(sparse)));
+    const unsigned kda_shapes[][2]={{1,1},{1,65},{64,512},{64,2048}};
+    for(unsigned i=0;i<4;++i) {
+        unsigned h=kda_shapes[i][0],t=kda_shapes[i][1];
+        lie_glm53_kda_chunk_plan kda;
+        CHECK(lie_glm53_kda_chunk_make(h,t,&kda,&e)==LIE_OK);
+        size_t a=(size_t)h*t*128;
+        size_t offsets[]={kda.q,kda.k,kda.v,kda.gate,kda.beta,kda.akk,kda.aqk,kda.output,kda.state};
+        size_t extents[]={a*2,a*2,a*2,a*4,(size_t)h*t*2,(size_t)h*t*128,(size_t)h*t*128,a*2,(size_t)h*128*128*4};
+        for(unsigned j=0;j<9;++j) {
+            CHECK(offsets[j]%256==0);
+            CHECK(offsets[j]+extents[j]<=(j==8?kda.workspace_bytes:offsets[j+1]));
+        }
+        if(t>=512) {
+            lie_glm53_batch_plan batch;
+            CHECK(lie_glm53_batch_plan_make(131072,t,&batch,&e)==LIE_OK);
+            CHECK(kda.workspace_bytes<=batch.bytes[GB_EXPERT]);
+        }
+    }
+    lie_glm53_kda_chunk_plan kda,kda_saved;
+    memset(&kda,0x5a,sizeof(kda));kda_saved=kda;
+    CHECK(lie_glm53_kda_chunk_make(0,2048,&kda,&e)==LIE_INVALID);
+    CHECK(lie_glm53_kda_chunk_make(65,2048,&kda,&e)==LIE_INVALID);
+    CHECK(lie_glm53_kda_chunk_make(64,0,&kda,&e)==LIE_INVALID);
+    CHECK(lie_glm53_kda_chunk_make(64,2049,&kda,&e)==LIE_INVALID);
+    CHECK(lie_glm53_kda_chunk_make(UINT32_MAX,UINT32_MAX,&kda,&e)==LIE_INVALID);
+    CHECK(lie_glm53_kda_chunk_make(64,2048,NULL,&e)==LIE_INVALID);
+    CHECK(!memcmp(&kda,&kda_saved,sizeof(kda)));
     printf("CPU Flash batch resource fixture: %u checks pass; no GPU or numerical forward; "
         "planned workspace2048/131072=%zu bytes\n",checks,p.total_bytes);
     return 0;

@@ -1,0 +1,10 @@
+{
+  "command": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-candidate/test_glm53_kda_gpu",
+    "--chunk-only"
+  ],
+  "exit_code": 1,
+  "guard_reason": null,
+  "cpu_peak": 55.75,
+  "finished": "2026-10-08T21:10:03.962622+00:00"
+}

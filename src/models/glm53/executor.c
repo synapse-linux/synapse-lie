@@ -55,7 +55,9 @@ static lie_status active(lie_sequence *s, lie_error *e) {
     return status;
 }
 const char *lie_backend_name(void) {
-#if LIE_GLM53_BATCH_PREFILL
+#if LIE_GLM53_KYOJIN_KDA
+    return "LIE-owned-GLM53-HIP-KyojinKDA-prefill-candidate";
+#elif LIE_GLM53_BATCH_PREFILL
     return "LIE-owned-GLM53-HIP-QwenMMQ-prefill-candidate";
 #elif LIE_GLM53_QWEN_PROJECTIONS
     return "LIE-owned-GLM53-HIP-QwenQ8_1-candidate";
@@ -66,7 +68,9 @@ const char *lie_backend_name(void) {
 const char *lie_backend_ownership(void) { return "C17 GLM graph/state/contracts; selected HIP operators"; }
 const char *lie_backend_dense_sampling(void) { return "owned-C17-greedy; GLM-template-Low"; }
 const char *lie_backend_source_pin(void) {
-#if LIE_GLM53_BATCH_PREFILL
+#if LIE_GLM53_KYOJIN_KDA
+    return "Kyojin chunk KDA: 9b43d671640f227277dad68002679f9857aba336; Qwen MMQ: Gufo f783fedb9bea2ec7de941f6da4e02f4a4596b29e + retained LIE; residual Flash KDA: kyuz0 4738e702dbb1eeba2a3296b9bbd153e586a76f70";
+#elif LIE_GLM53_BATCH_PREFILL
     return "Qwen MMQ: Gufo f783fedb9bea2ec7de941f6da4e02f4a4596b29e + retained LIE; Flash KDA prefill: kyuz0 4738e702dbb1eeba2a3296b9bbd153e586a76f70";
 #elif LIE_GLM53_QWEN_PROJECTIONS
     return "Qwen projections: Gufo f783fedb9bea2ec7de941f6da4e02f4a4596b29e + retained LIE; other GLM ports: antirez b1b4ea03645434423e5cb4f39818fdc075e49825";

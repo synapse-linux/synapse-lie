@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM .155 Kyojin KDA windows closed —2026-10-08 UTC.
+The owner-reserved notification-only scopes retain actual child/runner1 for
+both synthetic numerical failures, while state/guard checks complete.
+Independent closures verify artifacts, retired processes/groups, empty KFD
+and original52/110474256free.
+New-only original16K plan0221be4c/bin1cbbf447 completes child/runner/analyzer0;
+release21:18:43.759852 SHA8d618e99 and strong21:19:15.341461. Original model
+6stats unchanged, CPU94.125C. No current GLM GPU/job/lease/waiter remains;
+owner assignment persists. Four start/final notices are attempted for each
+scope; the MCP endpoint is unreachable and no delivery is claimed. A detailed
+initial coordination payload was rejected by automatic review; the reduced
+coordination-only message was allowed but transport failed. No .157/.161
+staging/use/admission or cleanup occurs. Core-19 NON USE is intended through
+the requested complete closure; it was not delivered and is not a new grant.
+[Measured scope](GLM53-KDA-CHUNK.md).
+
 GLM .155 mHC windows closed —2026-10-08 UTC.
 Owner-reserved component planfb8c301f/bin33fe0af8 exits0; release20:28:03.781262
 SHA351eb9fd and strong20:28:10.362011. New original16K plan6373448f/bin46daff58

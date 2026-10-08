@@ -1,0 +1,13 @@
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-host-sanitized
+[ 11%] Building C object CMakeFiles/test_glm53_executor_contract.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/executor.c.o
+[ 22%] Building C object CMakeFiles/test_glm53_executor_contract.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/batch_layout.c.o
+[ 33%] Building C object CMakeFiles/test_glm53_executor_contract.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/latent_prefill_layout.c.o
+[ 44%] Building C object CMakeFiles/test_glm53_executor_contract.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/mha_layout.c.o
+[ 55%] Building C object CMakeFiles/test_glm53_executor_contract.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_dense_layout.c.o
+[ 66%] Building C object CMakeFiles/test_glm53_executor_contract.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_mmq_layout.c.o
+[ 77%] Building C object CMakeFiles/test_glm53_executor_contract.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_routed_layout.c.o
+[ 88%] Building C object CMakeFiles/test_glm53_executor_contract.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_executor_contract.c.o
+[100%] Linking C executable test_glm53_executor_contract
+[100%] Built target test_glm53_executor_contract

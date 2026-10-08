@@ -1,12 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Current owner priority: Kyojin is now the primary reference for applicable
+GLM optimizations; retain useful owned Qwen paths and original antirez formats.
+The native chunk KDA experiment is connected only to PREFILL>=512. Matched16K
+prefill rises188.539→197.706 diagnostic token/s, while the complete request
+worsens and output diverges after12 IDs. The option remains default OFF.
+Wide BF16/router execution and the remaining KDA preparation are next.
+[Implemented bodies, exact comparison and limits](GLM53-KDA-CHUNK.md).
+
 Latest DECODE update: the actual mHC BF16 projection now spreads24 waves
 over24 blocks and batches loads without changing lane arithmetic. All128
 original-model16K output IDs match the sparse parent; the instrumented .155
 trace gives188.539 PP /9.686 TG tokens/s and106.146s complete job. Its11520
 new mHC calls cost0.545908s, with none in PREFILL. The standalone mapped
 component is byte-exact and falls15.739→4.883ms. No .157 result is claimed;
-Kyojin chunk KDA and wide BF16/F32 prefill remain unimplemented.
+At that checkpoint Kyojin chunk KDA and wide BF16/F32 were unimplemented;
+the newer KDA experiment is documented above.
 [Complete comparison and attribution limits](GLM53-HC-DECODE.md).
 
 Latest sparse update: the C17 PREFILL graph now composes Qwen WMMA primitives
@@ -32,7 +41,8 @@ independent quality and canonical .157 performance remain unqualified.
 The owner's additional Kyojin reference is now pinned and reviewed. Dense
 MHA versus sparse latent dispatch, native HIP chunk64 KDA and wide dense
 execution address the largest measured gaps. Owned Qwen numerical reuse
-remains first; the review adds Flash-specific references without replacing
+was the initial priority; the newer owner instruction above prioritizes Kyojin
+for applicable Flash mechanisms without replacing
 the engine or original antirez formats. [Source map and next bounded work](GLM53-KYOJIN-AUDIT.md).
 
 Latest dense update,2026-10-08: the actual GLM graph now uses Qwen's F16/I8
@@ -53,7 +63,7 @@ quality and canonical performance are open. Decode gate/up fusion is still missi
 [Current source, complete comparison and numerical limits](GLM53-ROUTED-PREFILL.md).
 # Reuse existing kernels for GLM5.3-Flash
 
-**Current owner priority: reuse Qwen's working optimized numerical paths.**
+**Original reuse work: Qwen's working optimized numerical paths.**
 The complete optimized graph's latest correction connects the existing Gufo
 parallel selector to DECODE, retaining the original score arithmetic. New GPU
 full-byte comparisons pass; an identical-contract .155 model trace falls

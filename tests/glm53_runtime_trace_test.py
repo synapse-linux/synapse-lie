@@ -23,6 +23,28 @@ def row(start, end, grid=256):
 
 
 class TraceIntervals(unittest.TestCase):
+    def test_chunk_kda_requires_complete_prefill_only_sequence(self):
+        names = ['prepare', 'gate_prefix', 'intra', 'kda_inter_off_kernel',
+                 'inverse', 'transpose_state', 'kda_fused_h_o', 'finish', 'save_history']
+        phases = {'prefill': {'kernels': [
+            {'name': 'glm53_kda_chunk::' + name + '(...)',
+             'calls': 272 * (2 if name == 'transpose_state' else 1)} for name in names]},
+            'decode': {'kernels': []}}
+        self.assertEqual(sum(MODULE.verify_chunk_kda(phases, 8).values()), 2720)
+        self.assertEqual(MODULE.category(phases['prefill']['kernels'][0]['name']),
+                         'Flash Kyojin chunk KDA')
+        phases['decode']['kernels'].append(phases['prefill']['kernels'][0])
+        with self.assertRaises(AssertionError):
+            MODULE.verify_chunk_kda(phases, 8)
+        phases['decode']['kernels'].clear()
+        phases['prefill']['kernels'][-1]['calls'] -= 1
+        with self.assertRaises(AssertionError):
+            MODULE.verify_chunk_kda(phases, 8)
+        phases['prefill']['kernels'][-1]['calls'] += 1
+        phases['prefill']['kernels'].append({'name': 'glm53_rocm_kda_prefill_output(...)', 'calls': 1})
+        with self.assertRaises(AssertionError):
+            MODULE.verify_chunk_kda(phases, 8)
+
     def test_unsorted_overlap_and_idle_gap(self):
         actual = MODULE.summarize([row(30, 40), row(5, 15), row(10, 20)])
         self.assertEqual(actual['calls'], 3)

@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 /* Synthetic numerical operator only: no CPU model forward or original weights. */
+#define _POSIX_C_SOURCE 200809L
 #include "gpu_internal.h"
 #include <math.h>
 #include <stdio.h>
@@ -106,13 +107,16 @@ cleanup:
     free(conv); free(state); free(out); return failed;
 }
 #include "glm53_kda_prefill_gpu.inc"
+#include "glm53_kda_chunk_gpu.inc"
 int main(int argc, char **argv) {
+    if (argc==2 && !strcmp(argv[1],"--chunk-only"))
+        return chunk_only();
     if (argc==2 && !strcmp(argv[1],"--prefill-only"))
         return prefill_only();
     if (argc==2 && !strcmp(argv[1],"--prefill-full-only"))
         return prefill_case(64,2048,1025,1);
     if (argc!=1) {
-        fprintf(stderr,"Usage: test_glm53_kda_gpu [--prefill-only|--prefill-full-only]\n");
+        fprintf(stderr,"Usage: test_glm53_kda_gpu [--prefill-only|--prefill-full-only|--chunk-only]\n");
         return 2;
     }
     if (run(1,0) || run(2,1) || run(64,1)) return 1;

@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Kyojin review for original-weight GLM5.3-Flash
 
+The owner now makes Kyojin the primary optimization reference. The later
+chunk KDA port imports two native numerical bodies with phase-specific C17
+dispatch; its original16K diagnostic improves prefill but retains numerical
+drift and a slower complete request. [Current implementation](GLM53-KDA-CHUNK.md).
+The source review and parent measurements below are historical.
+
 Follow-up implementation: the initial dense window now uses owned Qwen
 attention WMMA. Four new GPU cases pass; the same .155 diagnostic improves
 169.898→255.774 PP tokens/s, with setup regression and output drift retained.

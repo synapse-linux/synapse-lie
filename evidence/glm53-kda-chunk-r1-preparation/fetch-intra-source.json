@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,json,urllib.request,datetime,tarfile\nfrom pathlib import Path\nr=Path.cwd();old=json.loads((r/'evidence/glm53-kyojin-review-r1/tree.json').read_text());pin='9b43d671640f227277dad68002679f9857aba336'\npaths=['exllamav3/exllamav3_ext/kda_inter.cu','exllamav3/exllamav3_ext/kda_inter.cuh','exllamav3/vendor/fla/kda_chunk_intra.py','exllamav3/vendor/fla/kda_chunk_intra_token_parallel.py','exllamav3/vendor/fla/kda_inter_split.py','exllamav3/modules/gated_delta_net_fn/conv1d.py']\nroot=r/'.deps/kyojin-review-9b43d671640f';records={}\nfor path in paths:\n item=next(x for x in old['tree'] if x['path']==path);dst=root/path;url=f'https://raw.githubusercontent.com/Yamz-Labs/kyojin/{pin}/{path}'\n if dst.exists():data=dst.read_bytes()\n else:\n  with urllib.request.urlopen(url,timeout=25) as response:data=response.read()\n assert len(data)==item['size'] and hashlib.sha1(b'blob '+str(len(data)).encode()+b'\\0'+data).hexdigest()==item['sha']\n if not dst.exists():\n  dst.parent.mkdir(parents=True,exist_ok=True)\n  with dst.open('xb') as f:f.write(data)\n records[path]={'bytes':len(data),'git_blob':item['sha'],'sha256':hashlib.sha256(data).hexdigest(),'url':url}\nout=r/'evidence/glm53-kda-chunk-r1-preparation'\nwith (out/'kyojin-intra-source.json').open('x') as f:json.dump({'pin':pin,'at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'files':records,'external_code_executed':False},f,indent=2);f.write('\\n')\nwith tarfile.open(out/'kyojin-intra-source.tar.gz','w:gz') as t:\n for path in paths+['LICENSE','exllamav3/vendor/fla/LICENSE']:t.add(root/path,arcname=path,recursive=False)\nprint(json.dumps(records))\n"
+  ],
+  "started": "2026-10-08T21:06:26.988579+00:00",
+  "finished": "2026-10-08T21:06:31.244139+00:00",
+  "exit_code": 0,
+  "GPU_run": false
+}

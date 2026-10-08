@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM5.3 C17 model admission and state contract
 
+`LIE_GLM53_KYOJIN_KDA` is a separate default-OFF arithmetic experiment. C17
+selects chunk64 KDA only for PREFILL512..2048 and validates the bounded plan
+against retired GB_EXPERT. At2048 it reuses239,337,472 bytes without a new
+buffer, hidden allocation, persistent format, public ABI or metric field.
+The wrapper validates all15 views and workspace/active-map non-overlap before
+mutation. Original projections are immutable; convolution history and original
+F32 [head,value,key] state are published in FIFO order. DECODE and short tails
+keep their entries. Failure drains and poisons before any partial public
+frontier/output is exposed. Release/native sanitizers cover dispatch, workspace
+and cancellation; GPU aligned continuations are byte-exact to the candidate.
+BF16 recurrence diverges from original F32 and independent FP64 tolerance;
+the original model diverges after12 output IDs. No quality acceptance follows.
+[Full contract, measured scope and failure evidence](GLM53-KDA-CHUNK.md).
+
 The opt-in graph selects the private mHC vector specialization only for
 explicit DECODE and HC_ATTN_FN/HC_FFN_FN roles, rank2/BF16/16384x24/bank0.
 One-token PREFILL stays on the batch route. Original F32 activations and

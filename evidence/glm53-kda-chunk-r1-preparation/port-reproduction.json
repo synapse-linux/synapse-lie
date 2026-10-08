@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "tools/prepare-glm53-kyojin-kda.py",
+    ".deps/kyojin-review-9b43d671640f"
+  ],
+  "started": "2026-10-08T21:02:06.884838+00:00",
+  "finished": "2026-10-08T21:02:06.915162+00:00",
+  "exit_code": 0,
+  "GPU_run": false
+}

@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash Kyojin chunk KDA experiment —2026-10-08.
+Owner priority moves to Kyojin for applicable GLM optimizations. Two native
+HIP numerical bodies are selected at9b43d671, with C17 prefill>=512 dispatch
+and239,337,472 bytes reused inside existing GB_EXPERT. Persistent state is
+F32; explicit transient BF16 changes arithmetic. Component R1/R2 preserve
+exit1 for FP64/F32 drift while recording timing and exact aligned continuation.
+Only the new original16K model candidate1cbbf447 runs; all272 KDA compositions
+are traced, none in decode. PP86.899925→82.870397s (188.539→197.706 token/s),
+KDA10.982949→6.384705s. TG13.313600s/9.614 token/s; job119.887952s is worse.
+hipHostRegister rises3.478749→18.545562s, cause unproven and no time removed.
+Output first differs at index12; quality remains open and option defaults OFF.
+Release/native sanitizers3/3, metadata1/1 each, default graph1/1, analyzer12/12.
+Subsequent provider/source-pin labels are corrected without changing numeric
+sources or rerunning the saved model binary. All windows fully closed; model
+6stats unchanged, actual model child/runner/analyzer0. Outgoing notifications
+fail at transport; no other-host action, reservation, job, waiter or cleanup.
+[Exact evidence and remaining work](GLM53-KDA-CHUNK.md).
+
 Flash mHC DECODE specialization —2026-10-08.
 Original16384x24 BF16/F32 arithmetic is distributed over24 wave32 blocks,
 with four pending loads and unchanged lane FMA/reduction order. New component

@@ -237,6 +237,11 @@ lie_status lie_glm53_gpu_kda(lie_glm53_gpu *, lie_glm53_gpu_buffer *const *, uin
  * Numerical, whole-model and performance acceptance remain unqualified. */
 lie_status lie_glm53_gpu_kda_prefill(lie_glm53_gpu *,
     lie_glm53_gpu_buffer *const *,uint32_t heads,uint32_t tokens,lie_error *);
+/* Private chunk candidate: OUT/CONV/STATE and caller-owned scratch mutate.
+ * Original projected Q/K/V/GATE are read-only; no model dispatch yet. */
+lie_status lie_glm53_gpu_kda_chunk(lie_glm53_gpu *,
+    lie_glm53_gpu_buffer *const *,lie_glm53_gpu_buffer *scratch,
+    uint32_t heads,uint32_t tokens,lie_error *);
 /* Private multi-token primitives. Inputs/outputs are token-major F32; original
  * weight types and existing reduction bodies remain unchanged. T=1..2048.
  * A whole causal suffix is admitted before state mutation. No host expert

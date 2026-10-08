@@ -16,6 +16,12 @@
 #ifndef LIE_GLM53_BATCH_PREFILL
 #define LIE_GLM53_BATCH_PREFILL 0
 #endif
+#ifndef LIE_GLM53_KYOJIN_KDA
+#define LIE_GLM53_KYOJIN_KDA 0
+#endif
+#if LIE_GLM53_KYOJIN_KDA
+#include "kda_chunk_internal.h"
+#endif
 
 typedef lie_glm53_gpu_buffer buffer;
 struct lie_glm53_session {

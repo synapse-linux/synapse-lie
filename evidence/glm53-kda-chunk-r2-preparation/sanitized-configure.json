@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "cmake",
+    "-S",
+    "cmake/glm53",
+    "-B",
+    ".deps/glm53-mmq-host-sanitized",
+    "-DLIE_GLM53_KYOJIN_KDA=ON"
+  ],
+  "started": "2026-10-08T21:13:39.669525+00:00",
+  "finished": "2026-10-08T21:13:39.797413+00:00",
+  "exit_code": 0,
+  "GPU_run": false
+}

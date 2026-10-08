@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The KDA chunk component selects Kyojin's native `kda_fused_h.hip` at
+`9b43d671640f227277dad68002679f9857aba336`, with the upstream MIT notices
+of Turboderp and Flash Linear Attention. Namespace linkage and removal of
+`restrict` on the single in-place transient state are the only body edits.
+Its BF16/F32 arithmetic and optional scheduling variant require numerical
+qualification against the original antirez recurrence. New LIE HIP preparation
+and transpose code, a C17 bounded workspace planner and the owned GPU wrapper
+adapt it to the original projections and F32 persistent state. No Kyojin
+executor, Python/Torch dependency, model conversion or allocator is imported.
+The second selected body, `kda_inter_off_kernel`, is unchanged numerical code
+from Kyojin's `kda_inter.cu`; Torch includes and bindings are excluded.
+Model dispatch is opt-in through `LIE_GLM53_KYOJIN_KDA`, default OFF, for
+prefill suffixes of at least512 tokens only. Hashes and reproducible
+selection are in [the manifest](config/glm53-kda-chunk-port.json) and
+[the offline preparation tool](tools/prepare-glm53-kyojin-kda.py).
+
 The sparse Flash PREFILL path adds a first-party HIP composition around the
 already-selected Qwen WMMA fragment and load helpers. Its QK/statistics and
 separate PV structure follows the owner-requested Kyojin two-pass review, with

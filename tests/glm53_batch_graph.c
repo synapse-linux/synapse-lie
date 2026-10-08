@@ -2,6 +2,7 @@
 /* Invocation/lifetime fixture only. No weights are read, no arithmetic is
  * evaluated and no device is queried. Numerical acceptance is separate. */
 #include "lie/glm53_session.h"
+#include "../src/models/glm53/kda_chunk_internal.h"
 #include <string.h>
 #include <math.h>
 static lie_status graph_record(const char *);
@@ -12,6 +13,8 @@ static lie_status graph_scope_status(void);
 #undef main
 static unsigned graph_calls,inject_call,blocks,block_tokens,expected_position;
 static unsigned kda_calls,dsa_calls,route_calls,routed_calls,unique_calls,head_calls;
+static unsigned kda_chunk_calls;
+static int inject_kda_chunk;
 static unsigned fault_reads,logit_reads,writes;
 static unsigned map_begins,map_ends,groups,paired_groups,pack_families;
 static unsigned dense_pairs,dense_calls;
@@ -484,6 +487,17 @@ lie_status lie_glm53_gpu_kda_prefill(lie_glm53_gpu *g,lie_glm53_gpu_buffer *cons
     ++kda_calls;if(cancel_on_kda)lie_glm53_session_cancel(active);
     GO("kda");return LIE_OK;
 }
+lie_status lie_glm53_gpu_kda_chunk(lie_glm53_gpu *g,lie_glm53_gpu_buffer *const *b,
+    lie_glm53_gpu_buffer *scratch,uint32_t heads,uint32_t t,lie_error *e) {
+    CHECK(scope_active && !g->routes_buffer && inventory_prefill && t>=512 && t==block_tokens);
+    lie_glm53_kda_chunk_plan plan;
+    CHECK(lie_glm53_kda_chunk_make(heads,t,&plan,e)==LIE_OK);
+    CHECK(scratch->bytes>=plan.workspace_bytes);
+    for(unsigned i=0;i<GLM_KDA_BUFFERS;++i)CHECK(scratch!=b[i]);
+    ++kda_chunk_calls;
+    if(inject_kda_chunk)return LIE_BACKEND_FAILED;
+    return lie_glm53_gpu_kda_prefill(g,b,heads,t,e);
+}
 lie_status lie_glm53_gpu_dsa_batch(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *const b[GB_BUFFERS],lie_glm53_gpu_buffer *latent,
     lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,
@@ -536,6 +550,7 @@ static void reset_recording(uint32_t position) {
     scalar_index_calls=0;inject_decode_index=0;
     inject_decode=late_cancel=failed_read=failed_drain=0;
     graph_calls=blocks=block_tokens=kda_calls=dsa_calls=route_calls=routed_calls=unique_calls=head_calls=0;
+    kda_chunk_calls=0;inject_kda_chunk=0;
     fault_reads=logit_reads=writes=scope_begins=scope_ends=0;
     map_begins=map_ends=groups=paired_groups=pack_families=0;
     dense_pairs=dense_calls=0;
@@ -577,6 +592,7 @@ int main(int argc,char **argv) {
     CHECK(observed==LIE_OK);
     inventory_complete(3,1);
     CHECK(blocks==3 && block_tokens==3 && kda_calls==34*3 && dsa_calls==11*3);
+    CHECK(kda_chunk_calls==(LIE_GLM53_KYOJIN_KDA?68u:0u));
     CHECK(heads_k_calls==11*2 && heads_v_calls==11*2 && mha_calls==11);
     CHECK(sparse_calls==11);
     CHECK(hc_mix_calls==90*3 && hc_pre_calls==90*3 && hc_expand_calls==90*3);
@@ -593,6 +609,7 @@ int main(int argc,char **argv) {
     inventory_complete(1,1);
     CHECK(blocks==1 && kda_calls==34 && dsa_calls==11 && head_calls==1 &&
         lie_glm53_session_position(s)==4106 && live_handles==handles);
+    CHECK(!kda_chunk_calls);
     CHECK(heads_k_calls==11 && heads_v_calls==11);
     CHECK(hc_mix_calls==90 && hc_pre_calls==90 && hc_expand_calls==90);
     CHECK(bf16_indexer_calls==44);
@@ -625,6 +642,7 @@ int main(int argc,char **argv) {
         CHECK(!scope_active && scope_begins==1 && scope_ends==1);
         CHECK(fault_reads==1 && logit_reads==1 && live_handles==phase_handles && allocations==phase_allocations);
         if(prefill) {
+            CHECK(kda_chunk_calls==((LIE_GLM53_KYOJIN_KDA && steps[step][1]>=512)?34u:0u));
             CHECK(!hc_decode_calls);
             CHECK(blocks==1 && block_tokens==steps[step][1] && kda_calls==34 && dsa_calls==11);
             CHECK(!decode_groups && !decode_resets && !decode_kda_calls && !decode_dsa_calls);
@@ -632,6 +650,7 @@ int main(int argc,char **argv) {
             CHECK(!decode_lowrank_calls && !scalar_lowrank_calls);
             CHECK(bf16_indexer_calls==(steps[step][2]>2048?44u:22u));
         } else {
+            CHECK(!kda_chunk_calls);
             CHECK(hc_decode_calls==90);
             CHECK(!blocks && !kda_calls && !dsa_calls && !map_begins && !map_ends);
             CHECK(decode_kda_calls==34 && decode_dsa_calls==11 && decode_pool_calls==11 &&
@@ -652,6 +671,17 @@ int main(int argc,char **argv) {
         live_handles==phase_handles && allocations==phase_allocations);
     for(unsigned i=0;i<154880;++i)CHECK(output[i]==-123);
     CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !live_handles);
+    if(LIE_GLM53_KYOJIN_KDA) {
+        CHECK(lie_glm53_session_open(model,4096,&s,&e)==LIE_OK);active=s;
+        reset_recording(0);inject_kda_chunk=1;
+        for(unsigned i=0;i<154880;++i)output[i]=-123;
+        CHECK(lie_glm53_session_prefill(s,tokens,2048,output,154880,&e)==LIE_BACKEND_FAILED);
+        CHECK(kda_chunk_calls==1 && !scope_active && scope_begins==1 && scope_ends==1);
+        CHECK(!fault_reads && !logit_reads && !lie_glm53_session_position(s));
+        for(unsigned i=0;i<154880;++i)CHECK(output[i]==-123);
+        CHECK(lie_glm53_session_prefill(s,tokens,1,output,154880,&e)==LIE_BACKEND_FAILED);
+        CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !live_handles);
+    }
     /* The new decode selector entry must still drain/poison without publishing
      * a partially changed indexed frontier after a completed 2048 prefill. */
     CHECK(lie_glm53_session_open(model,4096,&s,&e)==LIE_OK);active=s;

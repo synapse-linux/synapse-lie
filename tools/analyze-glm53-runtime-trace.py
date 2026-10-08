@@ -84,6 +84,8 @@ def category(name):
         return 'Original F32 router groups'
     if 'glm53_rocm_kda_' in name:
         return 'Flash KDA'
+    if 'glm53_kda_chunk::' in name:
+        return 'Flash Kyojin chunk KDA'
     if 'quantize_' in name:
         return 'Activation packing'
     if name.startswith(('hc_', 'rms_vector(')):
@@ -276,9 +278,29 @@ def compare_output(candidate, control):
             'independent_quality_qualification': False}
 
 
+def verify_chunk_kda(phases, chunks):
+    """Require every preparation/state stage and no chunk work in decode."""
+    names = {'prepare': 1, 'gate_prefix': 1, 'intra': 1, 'kda_inter_off_kernel': 1,
+             'inverse': 1, 'transpose_state': 2, 'kda_fused_h_o': 1, 'finish': 1,
+             'save_history': 1}
+    seen = {}
+    for phase in ('prefill', 'decode'):
+        for row in phases[phase]['kernels']:
+            name = row['name']
+            if 'glm53_kda_chunk::' in name:
+                assert phase == 'prefill'
+                function = name.split('glm53_kda_chunk::', 1)[1].split('(', 1)[0]
+                assert function in names and function not in seen
+                seen[function] = row['calls']
+            if phase == 'prefill':
+                assert 'glm53_rocm_kda_' not in name
+    assert seen == {k: v * 34 * chunks for k, v in names.items()}
+    return seen
+
+
 def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='serial',
             expert_prefill='mmq', dense_prefill='mmq', attention_prefill='latent',
-            prompt_tokens=2048, hc_decode=False):
+            prompt_tokens=2048, hc_decode=False, kda_chunk=False):
     def csv_rows(suffix):
         with (directory / (trace_prefix + '_' + suffix + '.csv')).open(newline='') as source:
             return list(csv.DictReader(source))
@@ -316,6 +338,7 @@ def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='ser
     for row in independent_stats:
         assert observed[row['Name']] == [int(row['Calls']), int(row['TotalDurationNs'])]
     phases = {key: summarize(by_phase[key]) for key in ['setup', 'prefill', 'decode']}
+    chunk_kda_invocations = verify_chunk_kda(phases, chunks) if kda_chunk else None
     projections = verify_projection_inventory(phases, expert_prefill, tokens, dense_prefill,
                                                attention_prefill, chunks, hc_decode)
     chunk_stats = []
@@ -355,6 +378,7 @@ def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='ser
             'dense_prefill': dense_prefill,
             'attention_prefill': attention_prefill,
             'hc_decode': hc_decode,
+            'kda_chunk': kda_chunk, 'chunk_kda_invocations': chunk_kda_invocations,
             'matched_contract': contract,
             'comparison_is_self_reference': (directory / 'bench.jsonl').resolve() == control.resolve(),
             'input_hashes': {name: digest(directory / name) for name in inputs},
@@ -384,10 +408,11 @@ def main():
     parser.add_argument('--attention-prefill', choices=['latent', 'dense-mha', 'dense-mha-sparse'], default='latent')
     parser.add_argument('--prompt-tokens', type=int, default=2048)
     parser.add_argument('--hc-decode', action='store_true')
+    parser.add_argument('--kda-chunk', action='store_true')
     args = parser.parse_args()
     result = analyze(args.directory, args.control, args.trace_prefix, args.decode_selector,
                      args.expert_prefill, args.dense_prefill, args.attention_prefill,
-                     args.prompt_tokens, args.hc_decode)
+                     args.prompt_tokens, args.hc_decode, args.kda_chunk)
     with args.output.open('x') as out:
         json.dump(result, out, indent=2, allow_nan=False)
         out.write('\n')

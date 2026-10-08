@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-kda-chunk-functional-155-r2",
+  "at": "2026-10-08T21:10:02.339510+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 3184698,
+    "start": 493553150,
+    "group": 3184698,
+    "state": "R"
+  },
+  "plan_sha256": "d0de881d686ad6532e8f8ba6ed6992c17febd8cf3711cab8d8d93db3bc1fe4d2",
+  "preflight": {
+    "at": "2026-10-08T21:10:02.339504+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      47.625
+    ]
+  }
+}

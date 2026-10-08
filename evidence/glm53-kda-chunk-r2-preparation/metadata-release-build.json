@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "cmake",
+    "--build",
+    ".deps/glm53-mmq-candidate",
+    "--target",
+    "test_glm53_executor_contract",
+    "synapse-lie-bench",
+    "-j2"
+  ],
+  "started": "2026-10-08T21:21:53.259606+00:00",
+  "finished": "2026-10-08T21:21:54.162695+00:00",
+  "exit_code": 0,
+  "GPU_run": false
+}

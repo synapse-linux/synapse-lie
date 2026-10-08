@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "ctest",
+    "--test-dir",
+    ".deps/glm53-mmq-host-sanitized",
+    "-R",
+    "^glm53_executor_contract$",
+    "--output-on-failure"
+  ],
+  "started": "2026-10-08T21:22:41.521233+00:00",
+  "finished": "2026-10-08T21:22:41.533523+00:00",
+  "exit_code": 0,
+  "GPU_run": false
+}

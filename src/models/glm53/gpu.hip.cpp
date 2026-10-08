@@ -184,6 +184,7 @@ extern "C" lie_status lie_glm53_gpu_kda_prefill(lie_glm53_gpu *g,
 }
 
 #include "numeric.hip.inc"
+#include "kda_chunk_wrapper.hip.inc"
 #include "hc_decode.hip.inc"
 #include "qwen_quant_wrapper.hip.inc"
 #include "qwen_mmq_wrapper.hip.inc"

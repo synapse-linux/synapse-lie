@@ -118,6 +118,18 @@ static lie_status batch_kda(lie_glm53_session *s,unsigned layer,uint32_t n,lie_e
         s->weights[layer][LIE_GLM53_KDA_Q_CONV],s->weights[layer][LIE_GLM53_KDA_K_CONV],
         s->weights[layer][LIE_GLM53_KDA_V_CONV],s->weights[layer][LIE_GLM53_KDA_A_LOG],
         s->weights[layer][LIE_GLM53_KDA_DT_BIAS],s->weights[layer][LIE_GLM53_KDA_O_NORM]};
+#if LIE_GLM53_KYOJIN_KDA
+    if(n>=512) {
+        lie_glm53_kda_chunk_plan plan;
+        BD(lie_glm53_kda_chunk_make(64,n,&plan,e));
+        if(plan.workspace_bytes>s->batch_plan.bytes[GB_EXPERT])
+            return fail(e,LIE_RESOURCE_LIMIT,"Flash chunk KDA scratch exceeds plan");
+        /* The previous layer's expert output has been consumed before this
+         * layer. FIFO submission owns this existing allocation through the
+         * KDA state/history publication and the subsequent FFN reuse. */
+        BD(lie_glm53_gpu_kda_chunk(s->gpu,inputs,b[GB_EXPERT],64,n,e));
+    } else
+#endif
     BD(lie_glm53_gpu_kda_prefill(s->gpu,inputs,64,n,e));
     return BM(LIE_GLM53_KDA_OUTPUT,GB_ATTN,GB_KDA_OUT);
 }

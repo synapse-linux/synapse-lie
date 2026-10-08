@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM now has an experimental Kyojin chunk64 KDA path for PREFILL>=512,
+with native fused recurrence and off-diagonal preparation. On the unchanged
+original16K .155 diagnostic, prefill rises188.539→197.706 token/s and KDA
+kernel time falls10.983→6.385s. Decode is9.614 versus9.686 token/s; complete
+job time worsens106.146→119.888s, including slower model registration.
+Output differs after12 matching IDs and operator tolerances remain exceeded.
+The option defaults OFF; no quality or .157 performance qualification follows.
+[Complete comparison, actual dispatch and next Kyojin transfers](docs/GLM53-KDA-CHUNK.md).
+
 GLM mHC now has a separate DECODE-only BF16 projection with original F32
 arithmetic. The new .155 original16K diagnostic completes at188.539 PP /
 9.686 TG tokens/s and106.146 seconds, with all128 output IDs equal to the

@@ -1,0 +1,49 @@
+{
+  "path": "evidence/glm53-kda-chunk-model16k-155-r1/raw-trace.tar.gz",
+  "bytes": 15365519,
+  "sha256": "ff1d92ce0e22f2b2e729b667c08664df2a85090c8783fdf987810cca527a50ca",
+  "members": {
+    "glm53-kda16k-trace_agent_info.csv": {
+      "bytes": 1336,
+      "sha256": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de"
+    },
+    "glm53-kda16k-trace_domain_stats.csv": {
+      "bytes": 409,
+      "sha256": "950956b9120d0e532339aa9bc1d03d2f80df696c433abad5c1ed3e6c3744f06b"
+    },
+    "glm53-kda16k-trace_hip_api_stats.csv": {
+      "bytes": 1229,
+      "sha256": "f8fee600d4411e70a57c21b7f66dd757a312677f68646b060e92ad21d820f3da"
+    },
+    "glm53-kda16k-trace_hip_api_trace.csv": {
+      "bytes": 68384629,
+      "sha256": "5ac37be1e235f7543972129636658f6a860eb3983a5cd67a56724bbac29184f1"
+    },
+    "glm53-kda16k-trace_kernel_stats.csv": {
+      "bytes": 13482,
+      "sha256": "4cbd9ff3a5e022177ee241051d78a5a3f6c892ab222fb2ed3b69d1e29046b035"
+    },
+    "glm53-kda16k-trace_kernel_trace.csv": {
+      "bytes": 86680385,
+      "sha256": "4686aa3d59e069221b5433b52a663638cbf0907a0fcfe8fc9715c4b695065750"
+    },
+    "glm53-kda16k-trace_memory_allocation_stats.csv": {
+      "bytes": 261,
+      "sha256": "7c6d804c5a246659930ef00e0912ddcbccb3342a949f273a42327e3ecf84ec67"
+    },
+    "glm53-kda16k-trace_memory_allocation_trace.csv": {
+      "bytes": 45502,
+      "sha256": "538474ffb5c89519eb9848eeb6545516bbd2c43eee028cf9c6cd8020193629df"
+    },
+    "glm53-kda16k-trace_memory_copy_stats.csv": {
+      "bytes": 168,
+      "sha256": "4bbce9b111935d3c73f9304bba96f038e2197b9b864e61e22a159b95966c7c49"
+    },
+    "glm53-kda16k-trace_memory_copy_trace.csv": {
+      "bytes": 14522,
+      "sha256": "7827bbaae9d817476dcb6f5c8e15f61c580f514bd33d74a3683378f40b539a61"
+    }
+  },
+  "all_members_verified": true,
+  "original_raw_files_retained": true
+}

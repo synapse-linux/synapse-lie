@@ -1,0 +1,48 @@
+{
+  "schema": "synapse-lie.glm53-kda-chunk-port.v1",
+  "origin": "https://github.com/Yamz-Labs/kyojin",
+  "pin": "9b43d671640f227277dad68002679f9857aba336",
+  "source": "exllamav3/vendor/fla/hip/kda_fused_h.hip",
+  "original_sha256": "18c5c927d886fae5a34a1b3b5f46e92e032831497211051bb1192409d484586a",
+  "directory": ".deps/glm53-kda-chunk-kernels-v1",
+  "files": {
+    "kda-fused.inc": "03646a857c7e7a87be3b85b20350d9bed2aa7705bc21a4916b0c45f1985ef854",
+    "LICENSE": "27a32b6263fcd96c79d3beeecf221c4366780bdf15ad51986f48650bd7369bff",
+    "LICENSE-fla": "41a83c8187efc1e3ccc21909e806a9e52338e69448554d9754706c3d1cd610e7",
+    "kda-inter-off.inc": "a61cacbbe823ca7507f9394d54b033ae8982b0a82027d4443c9e9e1aa7f2dd99"
+  },
+  "adaptations": [
+    "C++ namespace linkage instead of extern C for the numerical kernel",
+    "Remove restrict on h0/ht because one owned transient state region is read before the loop and written after it by the same head workgroup; no cross-head overlap"
+  ],
+  "compile_flags": [
+    "-ffp-contract=off",
+    "BRL=1",
+    "UNI=1",
+    "OPQ=15",
+    "OPV=11",
+    "SB=15",
+    "ADR=1",
+    "PH1=4",
+    "PF=1",
+    "-mllvm",
+    "-disable-lsr"
+  ],
+  "upstream_optional_scheduling_variant": "EXL3_KDA_PF_SPLIT=2, documented bitwise equal to default, requires local qualification",
+  "arithmetic_contract": "BF16 q/k/v/beta/Akk/Aqk/output; F32 prefix log2 gates and state; native rounding points retained, new LIE preparation and transpose",
+  "model_dispatch_connected": true,
+  "GPU_qualified": false,
+  "performance_qualified": false,
+  "no_external_executor_or_Python_runtime": true,
+  "additional_sources": {
+    "kda-inter-off.inc": {
+      "source": "exllamav3/exllamav3_ext/kda_inter.cu",
+      "original_sha256": "68936204d4cfad36bc0bd254e5c0efba0d231340d1082e8b1823caccf147c9bd",
+      "adaptation": "Select definitions and numerical kernel only; no body edits, Torch bindings or runtime"
+    }
+  },
+  "model_dispatch_option": "LIE_GLM53_KYOJIN_KDA",
+  "model_dispatch_default": false,
+  "prefill_minimum_tokens": 512,
+  "decode_dispatch_changed": false
+}
