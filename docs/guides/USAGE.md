@@ -48,6 +48,19 @@ For context above the model's native limit, select an explicit
 [YaRN profile](CONTEXT.md). The configured ceiling is 1,048,576 tokens;
 actual original-weight capacity depends on memory and GPU qualification.
 
+## Chat template
+
+Chat requests use the model's native prompt format. The current Qwen3.8 provider
+requires a recognized `tokenizer.chat_template` in the GGUF; missing or unknown
+templates refuse model readiness. Its native renderer formats messages and tools,
+with thinking disabled in the current LIE chat path. This is not a general Jinja
+interpreter, and there is currently no arbitrary-template override.
+
+The shared C17 core normalizes message/tool history and correlates tool results
+before rendering. HTTP and direct clients use that same contract. Rendering
+and tokenization remain in the transitional Qwen provider; their C17 migration
+must preserve exact prompt/token semantics and matching cache scope.
+
 ## Directional steering
 
 Experimental steering uses DS4-compatible layer-major `.f32` directions:

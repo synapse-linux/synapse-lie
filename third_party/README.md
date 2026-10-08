@@ -35,6 +35,12 @@ the C17 extent policy, exact recipe, observer option and default-ON
 rebuild coherently. The long specialization's original-weight numerical,
 resource and performance qualification remains pending.
 
+The rotating scheduler and bounded trace ring in `src/scheduler.c`, their C17
+contracts and fixtures are first-party MIT code. They do not import upstream
+scheduling or alter the numerical provider; the historical sweep remains a
+qualified-path control. Model/template/tokenizer execution remains delegated
+to the recorded Gufo provider until the separate ownership gates pass.
+
 First-party runtime, tools, tests, ABI and adapter use MIT (`../LICENSE`). The
 owned dense sampler is an attributed C17 port of independently fetched official
 Gufo, with its [MIT notice](gufo-NOTICE) and [license](gufo-LICENSE) retained.

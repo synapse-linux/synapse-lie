@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## C17 scheduler implementation — October 9, 2026
+
+The separate `feature/reactive-core-inference` branch begins R0/R1 with a shared
+FAIR/SWEEP policy and a bounded, disabled-by-default 128-record trace ring.
+FAIR preserves queued admission order, rotates active work and reconsiders
+decode between prefill chunks, including after full RAM-cache restoration.
+The previous sweep remains an explicit comparison control. No extra scheduler
+thread, numerical kernel, state/cache format or existing public layout changes.
+
+Twenty focused CPU fixtures pass normally and with unsuppressed
+ASan/UBSan/LeakSanitizer. Five repetitions of mixed-arrival, prefix-cache and
+timing checks also pass. The [source and command receipt](development/validation/reactive-scheduler-host-2026-10-09.json)
+retains the earlier lifetime-helper failure, historical sweep assumptions,
+cache-ready sleep and queued-order failures, plus the sandbox's LeakSanitizer
+restriction and all actual exits. These are NOT-INFERENCE checks; GPU numerical,
+latency/throughput and complete R0/R1 resource/preparation gates remain open.
+The full owned model controller, true asynchronous numerical completions and
+whole-engine Gufo retirement remain subsequent implementation work. The active
+Core-19 window uses its unchanged separately frozen runtime.
+
 ## Reactive completion source audit — October 9, 2026
 
 The separate `feature/reactive-completion-plan` branch audits the integrated

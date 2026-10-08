@@ -7,6 +7,12 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Shared C17 FAIR/SWEEP scheduler controls and bounded opt-in traces for direct
+  engine clients. FAIR reconsiders decode between prefill chunks, preserves
+  queued admission order and resumes decode after full cache restoration.
+  The historical sweep remains a comparison control. GPU latency/throughput
+  qualification and asynchronous model execution remain pending.
+
 - Original Qwen IQ2_XXS/Q2_K storage support in the current provider, including
   logical/physical down-width validation and exact F16 HC injection widening.
   `LIE_QWEN_Q2_FORMATS` is default ON; provider/client selections and provenance

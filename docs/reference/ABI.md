@@ -1,5 +1,44 @@
 # Experimental transitional execution ABI 3
 
+## Scheduling and trace ABI 1
+
+The additive `lie/scheduler.h` contract leaves existing executor, request and
+core/job-info layouts unchanged. Initialize `lie_schedule_info` and
+`lie_schedule_event` before snapshots or reads; invalid tags refuse without
+changing the output. Calls borrow the core, whose lifetime must cover the call.
+The existing core gate serializes configuration, snapshots and trace reads.
+
+`lie_core_set_schedule_mode` selects `LIE_SCHEDULE_FAIR` (default) or the
+historical `LIE_SCHEDULE_SWEEP`. A change applies at the next owner turn and
+does not preempt an in-flight operation. LOADING/READY accept changes; stopping
+and failed instances refuse. Revision starts at one, increments for changes,
+and is stable for idempotent setters; exhaustion refuses. No new thread,
+allocation, numerical call or peer-collection delay enters the setter.
+
+FAIR checks decode, admits the oldest queued request when capacity permits,
+and rotates active preparation/prefill jobs. It permits one progressing owner
+action before reconsidering decode. A full cache restore reports readiness
+progress even without a prefill call, so the owner does not await an unrelated
+wakeup. An action
+can still include synchronous preparation or cache work; this first slice
+bounds prefill to one chunk per turn, not the cost of every owner operation.
+SWEEP retains the previous live-slot scan followed by decode. Both use the
+existing ready-row AR/MTP dispatcher and completed-return executor ABI.
+
+`lie_core_trace_enable` enables the preallocated 128-record ring, disabled by
+default. Enabling/disabling neither clears pending records nor changes model
+state. `lie_core_trace_next` returns one for a copied record, zero for empty,
+or minus one for invalid arguments/tags. Reads allocate nothing and never lend
+internal storage. Records bind stable per-admission job IDs, completed-return
+prefill/decode calls, batch membership, output stalls, cache calls and retirement.
+On numerical failure, reported frontiers remain last confirmed; zero confirmed
+tokens does not prove that no device work occurred. Failed reporting preparation
+before decode creates no numerical-call record. Saturating counters and explicit
+overflow prevent a partial trace from masquerading as complete evidence.
+
+This is a shared C17 policy/observation interface. It does not add asynchronous
+GPU submission, owned model execution or an HTTP management endpoint.
+
 Activation-observer ABI 1 (`lie/activation_observer.h`) adds owner-only model
 geometry and `lie_sequence_prefill_observed`. The observer configuration is
 copied for one ordinary cumulative-prefix prefill call. It borrows completed

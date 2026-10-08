@@ -127,8 +127,15 @@ GPU lifetime changes depend on R3. Multi-stream overlap depends on R5 resource
 isolation and device evidence; it is not required to complete R1/R3. No extra
 async controller is built into Gufo as the long-term implementation.
 
-The first concrete code change should be **R0 plus the R1 scheduler extraction**.
-It addresses an observed ordering limit without rewriting numerical kernels.
+The `feature/reactive-core-inference` implementation begins **R0 plus R1** with
+the shared C17 scheduler policy and bounded opt-in traces. FAIR reconsiders
+ready decode between rotated active owner actions; queued admission remains
+FIFO, and full cache restores trigger readiness reconsideration. SWEEP retains the historical
+control. Deterministic fixtures distinguish mixed-arrival order and exercise
+batch records, cancellation and failed frontiers. Preparation/cache remain
+synchronous and can share an action; ready-time/resource/GPU-event observation
+and matched original-weight latency/cost acceptance remain open. This addresses
+an observed ordering limit without rewriting numerical kernels.
 Prefill native batching is a separate provider capability and experiment; R1
 does not pretend interleaved scalar chunks are a fused prefill batch.
 

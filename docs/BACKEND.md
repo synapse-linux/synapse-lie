@@ -22,8 +22,11 @@ and Antirez-origin model paths; retiring the whole Gufo engine dependency is a
 completion gate, rather than retaining it behind a permanent reactive wrapper.
 Each model/platform path must preserve its current qualified performance;
 one model's improvement cannot compensate for another model's regression.
-It audits `develop` at `9e793a64`; implementation
-and hardware acceptance remain open. Existing Core-19 execution continues on
+It audits `develop` at `9e793a64`. The separate `feature/reactive-core-inference`
+branch now begins R0/R1 with shared C17 FAIR/SWEEP scheduling and bounded
+completed-return traces. CPU fixture and hardware acceptance are separate;
+owned model control, true async forward and Gufo retirement remain open.
+Existing Core-19 execution continues on
 its separately frozen runtime. No new forward or reactive speedup is claimed.
 
 The frozen `90a88455`/r68 runtime passes the complete unchanged AR and MTP

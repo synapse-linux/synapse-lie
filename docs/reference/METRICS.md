@@ -1,5 +1,25 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+## Scheduler observations
+
+The initialized `lie_core_schedule_snapshot` exposes policy/revision, owner
+turns, progressing preparation/prefill actions and actual decode dispatches.
+These describe scheduling, not throughput or device utilization. Counters
+saturate rather than wrap; `counters_exact=false` identifies saturation.
+Trace counters include attempted records, pending records and dropped records.
+A nonzero drop count or invalid clock prevents a complete timing interpretation.
+
+Opt-in scheduling traces use monotonic nanoseconds and per-admission identities,
+including every selected row of a decode batch. Begin records describe intended
+work; end records describe validated completed frontiers/tokens and per-row
+status. Call durations retain the existing host completed-return meaning, not
+GPU event elapsed time. Batch durations overlap across participating rows and
+must not be summed. Tracing adds clock/metadata work when enabled and belongs
+to diagnostic runs, separately from unprofiled performance comparisons.
+The ring retains 128 records and drops excess records without blocking the
+device owner. Disabled tracing performs no additional trace clock read or
+per-token allocation. No HTTP/Actuator projection is added by this slice.
+
 ## Prefill configuration
 
 `lie_core_prefill_snapshot()` and `lie_job_prefill_snapshot()` expose selected

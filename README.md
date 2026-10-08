@@ -4,6 +4,9 @@
 Synapse LIE is a local GPU inference engine with an OpenAI-compatible HTTP API
 and a command-line benchmark tool. Its shared C17 core manages reactive
 scheduling, concurrent requests, cancellation, metrics and prompt caching.
+The core now reconsiders ready decode between prefill chunks; the
+[scheduler contract](docs/reference/ABI.md#scheduling-and-trace-abi-1) also exposes
+the previous sweep policy and bounded diagnostic traces to direct clients.
 The current numerical backend is an embedded Gufo adapter using C++ and HIP,
 with owned [C17 sampling, grammar and schema components](docs/development/C17-SAMPLING.md).
 Gufo still owns model execution and controller state. The current

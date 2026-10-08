@@ -1,5 +1,11 @@
 # C17 prefix state, RAM cache and optional SSD
 
+Scheduler policy, revision, trace identities and observation counters are
+core-local control/diagnostic state, outside numerical checkpoints and cache
+identity. Changing FAIR/SWEEP does not change the DS4 payload, invalidate a
+prefix, preempt a call, or authorize reuse of incomplete state. Numerical
+failure still poisons the instance; cancellation waits for safe owner retirement.
+
 The model's immutable reserved prefill capacity remains part of its provider
 state/cache identity. The captured descriptor's `prefill_chunk` records the job's
 selected chunk. The core additionally binds each admitted job's selected
