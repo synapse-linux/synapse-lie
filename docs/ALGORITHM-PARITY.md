@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+Current integration evidence, 2026-10-08: the complete native benchmark builds
+and executes the actual model. Corrected KV8 attention now matches every BF16
+logit at the first three output positions of the retained 8k prompt. Full
+2048-token output equality also passes on the uninstrumented engine. Extended
+performance acceptance remains open, including a 13.5% decode gap in the single
+retained comparison. The source-closure
+checklists below retain their earlier chronology; current build/run evidence
+supersedes compilation deferrals without inheriting unrun qualification gates.
+[Current progress](PROGRESS.md#kv8-attention-corrections-restore-the-observed-logits--2026-10-08).
+
 Inference conversion and native text serving are separate obligations. The
 original/native inference comparison starts from identical prepared physical
 token IDs: Jinja rendering, message normalization and complete prompt-tokenizer

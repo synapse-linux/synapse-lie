@@ -20,7 +20,6 @@
   "kv_bits": 8,
   "mtp_depth": 0,
   "vision": false,
-  "graphs": true,
   "temperature": 1,
   "top_k": 20,
   "top_p": 0.95,
@@ -102,5 +101,20 @@
     "clients": "",
     "owned_identities_live": []
   },
-  "local_evidence": "evidence/native-original-530a5a66-r1/r3"
+  "local_evidence": "evidence/native-original-530a5a66-r1/r3",
+  "graphs_configured": true,
+  "request_graph_replay": false,
+  "request_execution": "Original draft-disabled serial twin, eager in both engines; primary graph configuration does not select graph replay for AR.",
+  "forward_diagnosis": {
+    "evidence": "evidence/native-original-530a5a66-r1/r5/first-divergence.json",
+    "production_binary_unchanged": true,
+    "diagnostic_timings_valid": false,
+    "original_sampler_replays_all_three_native_picks": true,
+    "first_post_prefill_logits": {
+      "vocabulary": 248320,
+      "equal_bf16_elements": 732,
+      "max_abs": 7.75
+    },
+    "status": "forward divergence precedes sampling"
+  }
 }

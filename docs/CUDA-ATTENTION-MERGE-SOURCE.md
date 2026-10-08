@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Attention merge source conversion
 
+The integrated 2026-10-08 model trace supersedes the source-only deferrals below.
+After correcting KV8 V coordinates, all 122880 observed attention partial-output
+F32 elements match the unchanged original, with matching maxima/denominators,
+but some merged BF16 outputs still differ. The explicit RN normalization and
+first H32 additions had lost the original reciprocal-multiply/FMA rounding.
+Current KV8 storage/multi restores the same boundary already expressed by the
+historical standalone helper: round the odd reciprocal product, then fuse the
+even product into the sum and difference. Later H32 stages and BF16 cache
+normalization retain their preceding operations. The complete native benchmark
+builds with this correction; whole-model acceptance is recorded in
+[forward diagnosis](benchmarks/2026-10-08/native-original-8k/forward-diagnosis.json).
+
 Following `770bb2ea`, current serial storage and multistream attention share
 the complete private `merge_row` producer/normalization/output body, matching
 the current original shared `_merge_row`. This increment is source only.
@@ -28,8 +40,8 @@ plan/chunk status guards and borrowed streams stay. The historical standalone
 | Metadata producer | Independent `threadIdx.x%16` head layout, original chunk order and scalar denominator FMA. |
 | Output accumulation | Paired F32 subtraction; separate `co*b` multiply followed by paired `o*a+weighted` FMA. |
 | Denominator conversion | Transposed64-byte shared table, four denominators read per output head owner. |
-| Normalization | Explicit `div.full.f32` before H32; no native reciprocal/FMA substitution in this path. |
-| KV8 H32 | Local H8, complete four-pass raw shared/matrix conversion, higher butterflies/lane8 exchange, reverse matrix conversion. |
+| Normalization | BF16 uses `div.full.f32`; current KV8 uses the original normal-range reciprocal and first-butterfly FMA rounding. |
+| KV8 H32 | First H2 shares normalization, then local H4/H8, complete four-pass raw shared/matrix conversion, higher butterflies/lane8 exchange, reverse matrix conversion. |
 | Output | Original paired H32 scale and RN BF16 packing, eight BF16 channels per vector store. BF16 omits H32. |
 
 The KV8 matrix operations move raw F32 bit halves; their `.b16` operand width

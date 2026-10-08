@@ -1,11 +1,61 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## KV8 attention corrections restore the observed logits — 2026-10-08
+
+The current complete native engine produces exactly the original 248320 BF16
+logits after the retained 8192-token prompt and at both following decode steps.
+All three selected IDs now match, including the formerly differing third ID
+4087. This is a real whole-model result on `.158`, with a 262144-token logical
+window, chunk 2048, int8 KV, AR/depth 0, C1 and the same seed/sampling. It is not
+an extended-context or repeated performance qualification.
+
+The subsequent uninstrumented r12 request also matches **all 2048 generated
+IDs** from the retained original r3, both with process exit 0. The unchanged
+original was not rerun. In this single case:
+
+| Metric | Corrected native C/CUDA | Retained original TensorFold |
+| --- | ---: | ---: |
+| Physical prompt / generated IDs | 8192 / 2048 | 8192 / 2048 |
+| Prefill, s | 3.4253 | 3.7094 |
+| Prefill, tok/s | 2391.6 | 2208.4 |
+| Inter-output throughput, tok/s | 28.58 | 33.03 |
+| First output, s | 3.6213 | 3.8967 |
+
+These equivalent-output observations put native prefill 8.3% above this
+reference and decode 13.5% below it; broader performance acceptance remains
+open. [Corrected comparison](benchmarks/2026-10-08/native-original-8k/corrected-comparison.json)
+retains original/native evidence identities and the exact-sequence result.
+
+The first defect was the native KV8 V transpose's word/byte selection: some
+codes came from different key rows than their probabilities and scales.
+Correcting it reduced the first observed attention residual mismatch from
+6949 to 18 of 20480 elements, and full post-prefill logit RMS error from 1.09259
+to 0.134979. The complete r8 request still diverged and is retained as a failure.
+The next observation found all 122880 captured F32 partial outputs exact; the
+remaining difference was in merge normalization. Restoring the original
+reciprocal multiply/first-H32 FMA rounding removes the observed logit difference.
+No model algorithm, precision, cache format or reactive owner is replaced.
+
+Only `kernels/cuda/attention.cu` changes production computation. Incremental
+production builds r10/r11 each complete in about 14 seconds, reusing other objects.
+The current executable SHA256 is
+`b06507baeafdefd8485bdc23b3a23a5c06b834af3c6b9d88e46fb9a51cd12524`.
+Read-only observers use separate executables linked from production objects;
+their timings are invalid. Later corrected-native observations reuse retained
+original traces rather than rerunning the unchanged original.
+[Diagnosis and scoped receipts](benchmarks/2026-10-08/native-original-8k/forward-diagnosis.json)
+retain failed runs and all source/binary identities. Raw evidence is under
+`evidence/native-original-530a5a66-r1/`; r11 independent closure confirms no
+owned jobs/GPU clients and a free original lease. The same independent closure
+holds for r12. Remaining work is the decode gap and extended physical-context,
+concurrency and feature qualification; this result covers the stated AR case.
+
 ## First complete native/original request compared — 2026-10-08
 
 Both engines finish the same retained occupied-context input on dedicated
 `.158`: physical prompt 8192, logical window 262144, chunk 2048, int8 KV,
-one request/slot, graphs on, AR/depth 0, vision off, seed 1234, temperature 1,
+one request/slot, graphs configured, AR/depth 0, vision off, seed 1234, temperature 1,
 top-k 20/top-p 0.95, fresh prefix and 2048 actual generated tokens. This is the
 existing context extension, not an original recipe smoke text or the five-slot
 MTP headline configuration. No model download, full CUDA rebuild or per-block
@@ -31,6 +81,19 @@ The next work is to resolve that first divergence before extending performance
 runs. [Machine-readable comparison](benchmarks/2026-10-08/native-original-8k/comparison.json)
 retains geometry, hashes and closure; raw logs/IDs/telemetry remain under
 `evidence/native-original-530a5a66-r1/r3/`.
+
+Read-only observation of the first three output positions (r5) localizes the
+difference before sampling: the original Python sampler selects all three
+native IDs when replayed on the captured native candidates. The first full
+post-prefill logits already differ (732/248320 BF16 elements equal, maximum
+absolute difference 7.75). The remaining correction is in the model forward;
+matching the first two sampled IDs was not numerical parity. Both AR requests
+use the original draft-disabled serial twin, whose graphs are absent: primary
+graph configuration does not imply replay on this path. The observer reuses
+production objects in a separate executable, leaves original calls unchanged,
+and produces no valid performance measurement. Raw logits/candidates, sampler
+replay, failed r4 observer link and completed r5 closure are retained under
+`evidence/native-original-530a5a66-r1/`.
 
 The complete run found and corrected two integration errors: a one-million-row
 limit rejected the original flattened 512-expert down table (1310720 rows), and

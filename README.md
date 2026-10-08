@@ -7,12 +7,15 @@ source audits or frontend work. Numerical and performance acceptance stays open.
 
 The complete current native `synapse-lie-bench` now compiles and links on the
 dedicated Spark (GCC 13.3 / CUDA 13.3, SM121, Release, two build jobs).
-The first complete native/original AR comparison now also exits 0 on both paths:
-8192 physical prompt tokens, a 262144-token window and 2048 generated tokens.
-Native/original prefill measures 2427/2208 tok/s and decode 29.0/33.0 tok/s in
-this single case, but generated IDs diverge at token 3. Numerical/performance
-acceptance remains open; see [progress](docs/PROGRESS.md). Earlier per-block compilation deferrals below
-describe historical source checkpoints, superseded by this integrated build.
+The native/original AR comparison now runs the actual model. Two concrete KV8
+attention corrections restore all 248320 BF16 logits exactly after the retained
+8192-token prompt and at its first two decode steps; the uninstrumented engine
+also matches all 2048 generated IDs. In this one retained case, native/original
+prefill is 2392/2208 tok/s and decode 28.6/33.0 tok/s. Decode performance and
+extended-context acceptance remain open. See [progress](docs/PROGRESS.md) and the
+[numerical receipt](docs/benchmarks/2026-10-08/native-original-8k/forward-diagnosis.json).
+The source chronology below retains earlier compilation/test deferrals, now
+superseded by the integrated build and the explicitly scoped model evidence.
 
 Inference conversion now shares Triton-derived FP32 exp/division/sigmoid/SiLU
 across HC, attention, PLE and routing, preserving the original BF16 boundaries

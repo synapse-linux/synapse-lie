@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Attention matrix input source conversion
 
+The integrated 2026-10-08 whole-model comparison supersedes the compilation
+deferrals in the source chronology below. Its first forward divergence was
+localized to KV8 probability-times-value accumulation. In the first attention
+layer, all 2048 K/V cache rows and scales match the original, as do the 16
+observed query rows, normalization/RoPE parameters and observed chunk maxima
+and denominators. The V raw transpose's final word/byte selection paired codes
+from different key rows with the correctly selected scales and probabilities.
+The corrected selectors preserve the original K visits:
+`32*(step/2) + 4*u + 2*(step%2) + 16*part + {0,1}`.
+Only code selection changes; cache encoding, scale selection, dequantization,
+matrix operations and reactive ownership remain as before. The incremental
+production build succeeds; whole-request acceptance is recorded separately in
+[forward diagnosis](benchmarks/2026-10-08/native-original-8k/forward-diagnosis.json).
+
 Following `ef68d536`, the selected attention chunk source prepares complete
 input fragments and uses original matrix shared-memory instructions. Reference
 source is retained TensorFold v0.6.1 at

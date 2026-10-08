@@ -374,7 +374,11 @@ __device__ __forceinline__ bool kv8_operands(lie_cuda_attention_args a,bf16 *til
 #pragma unroll
             for(unsigned part=0;part<2;++part) {
                 uint4 s=vs[(j/2)&1u][(step/2)*4+part*2+step%2];
-                unsigned x=step<2?vc[j].x:vc[j].y,y=step<2?vc[j].z:vc[j].w,byte=step%2+part*2;
+                // Pair the codes with those same scale rows and P's K order:
+                // 32*(step/2) + 4*u + 2*(step%2) + 16*part (+0,+1).
+                // The raw transpose puts K bit1 in the word selector and
+                // K bits4/5 in the byte selector, in that order.
+                unsigned x=step%2?vc[j].y:vc[j].x,y=step%2?vc[j].w:vc[j].z,byte=part+(step/2)*2;
                 pair_words[part]=dequant_pair(code_byte(x,byte),code_byte(y,byte),
                     scale_half(j&4u?s.y:s.x,j&1u),scale_half(j&4u?s.w:s.z,j&1u),bad);
             }
@@ -754,12 +758,12 @@ __device__ __forceinline__ void output_words(bf16 *p,uint4 v) {
     else {unsigned *words=(unsigned*)p;words[0]=v.x;words[1]=v.y;words[2]=v.z;words[3]=v.w;}
 }
 __device__ __forceinline__ void merge_h32(float (&o)[4][8],unsigned char *arena,uint4 (&out)[4]) {
-    // Original local H8 stages after div.full; denominator/H32 fusion remains
-    // the assembler's decision, rather than an explicit native replacement.
+    // The first H2 stage already consumed normalization in merge_row, with
+    // the original reciprocal multiply/FMA rounding. Complete local H8 here.
 #pragma unroll
     for(unsigned j=0;j<4;++j)
 #pragma unroll
-        for(unsigned bit=1;bit<=4;bit*=2)
+        for(unsigned bit=2;bit<=4;bit*=2)
 #pragma unroll
             for(unsigned base=0;base<8;base+=bit*2)
 #pragma unroll
@@ -876,8 +880,21 @@ template<bool quantized,unsigned NCH> __device__ __forceinline__ void merge_row(
 #pragma unroll
     for(unsigned j=0;j<4;++j) {
         float divisor=j<3?__uint_as_float(word4(denominators,j)):1;
+        if constexpr(quantized) {
+            // The original compiled div.full/H32 combines the even element's
+            // reciprocal multiply with the first butterfly, after rounding
+            // the odd product. Separate RN divides/adds lose that boundary.
+            // A valid softmax denominator is normal and lies in [1,2051].
+            float inv;asm("rcp.approx.f32 %0,%1;":"=f"(inv):"f"(divisor));
 #pragma unroll
-        for(unsigned i=0;i<8;++i)o[j][i]=divide(o[j][i],divisor);
+            for(unsigned i=0;i<8;i+=2) {
+                float even=o[j][i],odd=__fmul_rn(o[j][i+1],inv);
+                o[j][i]=__fmaf_rn(even,inv,odd);o[j][i+1]=__fmaf_rn(even,inv,-odd);
+            }
+        } else {
+#pragma unroll
+            for(unsigned i=0;i<8;++i)o[j][i]=divide(o[j][i],divisor);
+        }
     }
     uint4 out[4];
     if constexpr(quantized)merge_h32(o,arena,out);
