@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+## Original artifact input — unqualified source
+
+Additive `original_artifacts.h` provides creator-owned startup open/get/close,
+finite HOST admission and immutable original marker/TokenizerInfo/LSE loans.
+The view retains no upstream SDK types and belongs to a shared HTTP-independent
+library. Clients close every numerical/compiler consumer before its package;
+failed retirement retains the package. Existing request and HTTP ABI is unchanged.
+[Exact scope and package format](ORIGINAL-ARTIFACTS.md).
+
 ## Original graph context source extension — unqualified
 
 Additive `cuda_graph_context.h` exposes stable creator-owned opaque graph

@@ -17,6 +17,9 @@ p.add_argument('--output',type=Path,required=True)
 p.add_argument('--openers-output',type=Path,help='Optional bounded ASCII physical IDs for --marker-openers')
 p.add_argument('--assistant-output',type=Path,help='Optional bounded ASCII physical IDs for --marker-assistant')
 a=p.parse_args()
+for name,expected in (('tokenizers','0.23.1'),('numpy','2.1.0')):
+    if importlib.metadata.version(name)!=expected:
+        raise ValueError('Original marker extraction requires recorded '+name+' '+expected)
 outputs=[path for path in (a.output,a.openers_output,a.assistant_output) if path is not None]
 if (not 0<a.vocabulary<=2147483647 or any(path.exists() or path.is_symlink() for path in outputs)
         or len({path.resolve() for path in outputs})!=len(outputs)):
@@ -26,7 +29,7 @@ manifest=json.loads((source/'manifest.json').read_text())
 if manifest['source_pin']!='17c73e189f5e6a5304cda7ea37f086f9c49b4788' or manifest['recipe_pin']!='4c0dea8ebe93a1d445d6a716b5a38995ff6e9362':
     raise ValueError('Unexpected independently retained original source/recipe')
 refs=['src/tensorfold/cuda/markers.py','src/tensorfold/engine/prefill_plan.py',
-      'src/tensorfold/families/qwen4_exp/cuda/chat_template.py']
+      'src/tensorfold/cuda/chat_template.py']
 hashes={}
 for name in refs:
     value=hashlib.sha256((source/name).read_bytes()).hexdigest()
@@ -42,7 +45,7 @@ sys.path.insert(0,str(source/'src'))
 from tokenizers import Tokenizer
 from tensorfold.cuda.markers import TemplateTokens
 from tensorfold.engine.prefill_plan import message_markers
-from tensorfold.families.qwen4_exp.cuda.chat_template import ChatTemplate
+from tensorfold.cuda.chat_template import ChatTemplate
 
 openers,assistant=(),();available=False;reason=None
 if not (model/'tokenizer.json').is_file():

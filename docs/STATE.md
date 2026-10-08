@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+## Original artifact source lifetime
+
+The artifact owner is startup input, separate from model State and prefix cache.
+Serial engine copies original markers; TokenizerInfo feeds the original compiler;
+unchanged cubin descriptors remain borrowed through module close. Metadata mismatch
+or partial read cannot publish a usable view. Failed input remains closable and
+failed inference retirement keeps the package alive. No cache, persisted State,
+reactive callback, worker or capture policy changes. All new checks are deferred.
+[Contract](ORIGINAL-ARTIFACTS.md).
+
 ## Original graph context state — source only
 
 Main/MTP cache entries retain graph records and references to one shared private

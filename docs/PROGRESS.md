@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original artifact input source integration — 2026-10-08
+
+Following `f4075f83`, shared C17 `lie_original_artifacts` now consumes original
+markers, serialized HF/XGrammar TokenizerInfo and unchanged generated LSE cubins.
+Serial/collective client source selects them before weight loading and retains
+the owner through consumer close, including failed retirement. Model metadata,
+versions, vocabulary/stops, image digests and launch descriptors are checked in
+source. Partial startup is closable. The marker tool's nonexistent family-local
+ChatTemplate import is corrected to the actual shared CUDA module. The bounded
+JSON parser becomes reusable; original numerical/scheduling algorithms stay.
+
+No preparation tool, configure/build/test/sanitizer/SDK/GPU/model/remote command
+was executed. Matching installed artifacts are not claimed. Dependency/artifact,
+digest/parser/lifetime, SDK/model and repeated matched performance acceptance
+remain deferred. Physical prompts still use original rendering/tokenization
+preparation; this increment does not implement a C text frontend.
+[Data/lifetime/resource contract](ORIGINAL-ARTIFACTS.md).
+
 ## Original graph context and private pools source — 2026-10-08
 
 Following `57c2bb25`, shared C17 graph context/private-domain ownership now

@@ -36,6 +36,17 @@ static lie_status original_grammar_read(const char *path,size_t limit,char **out
 refused:
     if(fd>=0)close(fd);free(data);if(e)snprintf(e->message,sizeof(e->message),"Original grammar input must be a bounded nonempty regular file without NUL bytes");return LIE_INVALID;
 }
+static lie_status original_tokenizer_read(const struct bench_options *o,size_t limit,char **out,size_t *bytes,lie_error *e) {
+    if(!o->artifacts.tokenizer_info) {
+        if(!o->grammar_tokenizer_info || !*o->grammar_tokenizer_info) {
+            if(e)snprintf(e->message,sizeof(e->message),"Original structured reply requires its TokenizerInfo artifact");return LIE_INVALID;
+        }
+        return original_grammar_read(o->grammar_tokenizer_info,limit,out,bytes,e);
+    }
+    size_t n=o->artifacts.tokenizer_info_bytes;if(!n || n>limit)return LIE_RESOURCE_LIMIT;
+    char *copy=malloc(n);if(!copy)return LIE_RESOURCE_LIMIT;
+    memcpy(copy,o->artifacts.tokenizer_info,n);*out=copy;*bytes=n;return LIE_OK;
+}
 static int original_emit(void *context,const int32_t *tokens,uint32_t count) {
     lie_original_emit *e=context;lie_original_bench *b=e->bench;uint32_t user=e->user,n=b->counts[user];
     if(!count || count>b->options->outputs-n){b->emission_failed=1;return 1;}
@@ -95,10 +106,7 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
     lie_cuda_sampling_streams_sizes sampling={0};uint64_t peak_held=0;uint32_t peak_capacity=0,memory_ends=0;
     lie_cuda_qwen_logprob_resources logprobs={0},initial_logprobs={0};uint32_t logprobs_observed=0;
     lie_cuda_qwen_grammar_resources grammars={0},initial_grammars={0};uint32_t grammars_observed=0;
-    const lie_cuda_logprob_lse_bundle *logprob_bundle=NULL;
-#ifdef LIE_CUDA_LOGPROB_LSE_BUNDLE_AVAILABLE
-    if(o->logprobs)logprob_bundle=lie_cuda_logprob_lse_generated();
-#endif
+    const lie_cuda_logprob_lse_bundle *logprob_bundle=original_lse(o);
     lie_cuda_qwen_collective_replay_status replay={0},initial_replay={0};uint32_t replay_observed=0;
     lie_original_bench *b=calloc(1,sizeof(*b));if(!b)return 3;b->options=o;
     b->outputs=calloc((size_t)o->users*o->outputs,4);b->times=calloc((size_t)o->users*o->outputs,8);
@@ -124,8 +132,7 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
             b->grammar_spec=&b->typed_spec;b->grammar_field="typed-spec";
         }
         if(b->grammar_spec) {
-            if(!o->grammar_tokenizer_info || !*o->grammar_tokenizer_info){fputs("Structured request requires --grammar-tokenizer-info\n",stderr);status=3;goto done;}
-            ORIGINAL(original_grammar_read(o->grammar_tokenizer_info,maximum,&b->grammar_tokenizer_info,&b->grammar_tokenizer_info_bytes,&error),"original grammar TokenizerInfo artifact");
+            ORIGINAL(original_tokenizer_read(o,maximum,&b->grammar_tokenizer_info,&b->grammar_tokenizer_info_bytes,&error),"original grammar TokenizerInfo artifact");
         }
     }
     uint64_t grammar_metadata=b->grammar_request_status.metadata_bytes;

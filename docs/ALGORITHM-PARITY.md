@@ -122,9 +122,14 @@ the actual-client checklist above; they do not replace its acceptance gates.
   allocation domains, dedicated capture queue and main/MTP source selection,
   original instantiate/raw-graph lifetime and final warm synchronization.
 - [ ] Installed capture/private-pool and allocation/launch acceptance.
+- [x] Shared C17 original artifact input, actual model metadata/image digests,
+  corrected original CUDA template reference and marker/TokenizerInfo/cubin
+  source selection in real serial/collective clients. Preparation is unexecuted.
 - [ ] Installed tokenizer, Triton LSE and XGrammar integration acceptance.
 - [ ] Grouped HOST/sanitizer/CUDA/model correctness and matched performance
   acceptance, explicitly deferred until functional integration is complete.
+
+[Original artifact ownership and exact remaining scope](ORIGINAL-ARTIFACTS.md).
 
 Grammar, probability capture, sampling/reduction and copy-drafting source
 ports are present in the shared implementation and selected request path;

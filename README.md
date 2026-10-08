@@ -23,8 +23,11 @@ planes/parameters, transfer raw source cuts without a second copy and share
 one global RoPE array through actual inference bindings. Graph capture now
 selects the shared C17 original context, private pool, dedicated capture queue,
 outer/context barriers and original instantiate flags; replay stays on compute.
-Installed artifacts remain work; no
+Shared C17 original artifact input now selects actual marker, HF/XGrammar
+TokenizerInfo and unchanged LSE cubin outputs in serial/collective client source.
+Preparation and installed artifact acceptance remain work; no
 whole-engine numerical or performance acceptance is claimed.
+[Artifact input and ownership](docs/ORIGINAL-ARTIFACTS.md).
 [Native loading contract](docs/CUDA-NATIVE-WEIGHT-LOADING.md),
 [source scope](docs/CUDA-WEIGHT-READ-AHEAD.md).
 [Capacity source and receipt](docs/CUDA-CAPACITY.md).

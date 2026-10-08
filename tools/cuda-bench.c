@@ -5,6 +5,7 @@
 #include "lie/cache_extent.h"
 #include "lie/qwen_draft_weights.h"
 #include "lie/token_ids.h"
+#include "lie/original_artifacts.h"
 #include "lie/cuda_qwen_weight_loading.h"
 #ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
 #include "lie/qwen_capacity.h"
@@ -56,6 +57,8 @@ struct bench_options {
     const char *model,*tokens,*output,*grammar_tokenizer_info,*grammar_spec_file,*grammar_fields_file;
     const char *draft_ids_file;
     const char *marker_openers_file,*marker_assistant_file;
+    const char *original_artifacts_directory;
+    lie_original_artifacts_view artifacts;
     int32_t *marker_openers_ids,*marker_assistant_ids;
     uint32_t marker_opener_count,marker_assistant_count;
     uint32_t context,chunk,outputs,users,kv_bits,timeout,plan_only,ignore_eos,keep_prefill_logits,io_workers;
@@ -101,6 +104,7 @@ static int options(int argc,char **argv,struct bench_options *out) {
         if(!strcmp(key,"--model"))o.model=v;
         else if(!strcmp(key,"--tokens"))o.tokens=v;
         else if(!strcmp(key,"--output"))o.output=v;
+        else if(!strcmp(key,"--original-artifacts"))o.original_artifacts_directory=v;
         else if(!strcmp(key,"--grammar-tokenizer-info"))o.grammar_tokenizer_info=v;
         else if(!strcmp(key,"--grammar-spec"))o.grammar_spec_file=v;
         else if(!strcmp(key,"--grammar-fields")){o.grammar_fields_file=v;o.grammar_enabled=1;}
@@ -181,8 +185,10 @@ static int options(int argc,char **argv,struct bench_options *out) {
        (o.mtp_copy && (o.original_gdn!=2 || o.host_sampling)) || (serial_requested && o.original_gdn!=3) ||
        (o.original_gdn==3 && (o.users!=1 || o.host_sampling || o.keep_prefill_logits || (o.grammar_enabled && o.logprobs))) ||
        (o.marker_openers_file && !*o.marker_openers_file) || (o.marker_assistant_file && !*o.marker_assistant_file) ||
+       (o.original_artifacts_directory && (!*o.original_artifacts_directory || (o.original_gdn!=2 && o.original_gdn!=3) ||
+        o.marker_openers_file || o.marker_assistant_file || o.grammar_tokenizer_info || (o.original_gdn==2 && !o.grammar_enabled && !o.logprobs))) ||
        (o.grammar_enabled && ((o.grammar_fields_file && (!*o.grammar_fields_file || o.grammar_typed || o.grammar_spec_file)) ||
-        (o.grammar_typed && (!o.grammar_tokenizer_info || !*o.grammar_tokenizer_info ||
+        (o.grammar_typed && ((!o.original_artifacts_directory && (!o.grammar_tokenizer_info || !*o.grammar_tokenizer_info)) ||
          (o.grammar_kind && (!o.grammar_spec_file || !*o.grammar_spec_file)) || (!o.grammar_kind && o.grammar_spec_file))))) ||
        (!o.grammar_enabled && (o.grammar_tokenizer_info || o.grammar_spec_file || grammar_think_requested)))return 0;
 #ifndef LIE_CUDA_COLLECTIVE
@@ -190,6 +196,16 @@ static int options(int argc,char **argv,struct bench_options *out) {
 #endif
     *out=o;return 1;
 }
+#ifdef LIE_CUDA_COLLECTIVE
+static const lie_cuda_logprob_lse_bundle *original_lse(const struct bench_options *o) {
+    if(!o->logprobs)return NULL;if(o->artifacts.lse)return o->artifacts.lse;
+#ifdef LIE_CUDA_LOGPROB_LSE_BUNDLE_AVAILABLE
+    return lie_cuda_logprob_lse_generated();
+#else
+    return NULL;
+#endif
+}
+#endif
 static int whitespace(int c) { return c==' ' || c=='\n' || c=='\r' || c=='\t' || c=='\v' || c=='\f'; }
 /* Regular, bounded ASCII input only. No implicit tokenizer or chat template. */
 static int read_tokens(const char *path,uint32_t limit,uint32_t vocab,int32_t **out,uint32_t *count) {
@@ -639,6 +655,7 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     if(r!=LIE_OK) { diagnostic("plan",r,&error);return 2; }
     fprintf(out,"{\"event\":\"plan\",\"schema\":\"%s\",\"engine\":\"lie-owned-cuda\",\"prompt_tokens\":%u,\"output_limit\":%u,\"context\":%u,\"chunk\":%u,\"concurrency\":%u,\"kv_bits\":%u,\"weights_bytes\":%"PRIu64",\"loading_peak_device_bytes\":%"PRIu64",\"loading_staging_bytes\":%"PRIu64",\"session_device_bytes\":%"PRIu64",\"session_pinned_bytes\":%"PRIu64",\"session_host_bytes\":%"PRIu64",\"accounted_bytes\":%"PRIu64",\"memory_budget_bytes\":%"PRIu64",\"io_workers\":%u,\"io_worker_stack_bytes\":%"PRIu64",\"metadata_only\":%s",o->resident?"synapse-lie.cuda-bench.v2":"synapse-lie.cuda-bench.v1",n,o->outputs,o->context,p.session.max_rows,o->users,o->kv_bits,p.resident,p.weights.device_budget_bytes,p.weights.staging_budget_bytes,p.sizes.device_bytes,p.sizes.pinned_bytes,p.sizes.host_bytes,p.accounted,o->budget,p.io.workers,(uint64_t)p.io.workers*LIE_IO_WORKER_STACK_BYTES,o->plan_only?"true":"false");
     fprintf(out,",\"weight_groups\":%u,\"mtp_weight_groups\":%u",lie_qwen_model_weights_groups(host),lie_qwen_model_weights_mtp(host)?1u:0u);
+    fprintf(out,",\"original_artifacts\":%s,\"artifact_owned_host_bytes\":%"PRIu64,o->original_artifacts_directory?"true":"false",o->artifacts.owned_host_bytes);
 #ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
     if(o->original_gdn==3)fprintf(out,",\"accounted_scope\":\"original-model-capacity-estimate\",\"owner_bounds_are_capacity_admission\":false,\"prefill_rows_explicit\":%s,\"idle_workspace_decision_pending\":%s",o->chunk_explicit?"true":"false",o->chunk_explicit?"false":"true");
     if(o->original_gdn==3)fprintf(out,",\"weight_loading\":\"native-gpu\",\"weight_admission\":\"original-indexed-capacity\",\"cold_read_workers\":%u,\"cold_layer_window\":2,\"cold_max_events\":%u,\"cold_host_bound_bytes\":%"PRIu64",\"cold_preparation_device_bound_bytes\":%"PRIu64",\"cold_read_host_bound_bytes\":%"PRIu64",\"cold_read_device_bound_bytes\":%"PRIu64",\"cpu_weight_staging_bytes\":0",
@@ -672,18 +689,14 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
 #endif
 #ifdef LIE_CUDA_COLLECTIVE
     if(o->logprobs) {
-#ifdef LIE_CUDA_LOGPROB_LSE_BUNDLE_AVAILABLE
-        const lie_cuda_logprob_lse_bundle *bundle=lie_cuda_logprob_lse_generated();lie_cuda_logprob_lse_sizes sizes;
+        const lie_cuda_logprob_lse_bundle *bundle=original_lse(o);lie_cuda_logprob_lse_sizes sizes;
         if(!bundle || bundle->columns!=lie_qwen_model_weights_config(host)->vocab) {
             fputs("Original LSE build bundle differs from the model vocabulary\n",stderr);return 2;
         }
         r=lie_cuda_logprob_lse_plan(bundle,1,&sizes,&error);if(r!=LIE_OK){diagnostic("original LSE bundle admission",r,&error);return 2;}
-#else
-        fputs("Raw target logprobs require the original LSE build bundle\n",stderr);return 2;
-#endif
     }
 #endif
-    if(p.accounted>o->budget) { fputs("Declared memory budget is smaller than the accounted plan\n",stderr);return 2; }
+    if(p.accounted>o->budget || o->artifacts.owned_host_bytes>o->budget-p.accounted) { fputs("Declared memory budget is smaller than the accounted plan and retained artifacts\n",stderr);return 2; }
     lie_memory_live_options live_options;
     if(o->original_gdn) {
         r=lie_memory_live_options_parse(getenv("TENSORFOLD_MEMORY_RESERVE_GIB"),&live_options,&error);
@@ -723,6 +736,9 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
                     p.capacity_receipt=choice.receipt;p.accounted=choice.receipt.total_bytes_estimate;
                     p.prompt_workspace_bytes=choice.workspace_bytes;p.prompt_workspace_expanded=1;
                 }
+            }
+            if(p.accounted>o->budget || o->artifacts.owned_host_bytes>o->budget-p.accounted) {
+                fputs("Observed original plan and retained artifacts exceed declared memory budget\n",stderr);return 2;
             }
             p.memory.pool.budget_bytes=p.capacity_receipt.budget_bytes;
             capacity_report(out,&p,1);if(fflush(out))return 3;
@@ -919,8 +935,9 @@ static void usage(void) {
           "  --mtp-copy 0|1        Original indexed copy drafts (default 0; TENSORFOLD_MTP_COPY=1 enables)\n"
           "  --logprobs N          Raw target logprobs and N alternatives (0 = chosen only; collective/device)\n"
           "                        Requires a built original LSE bundle; no approximate fallback\n"
+          "  --original-artifacts DIR  Original marker/TokenizerInfo/LSE package, bound to model metadata\n"
           "  --grammar-kind json|json_schema|regex|choice|grammar  Original structured reply constraint\n"
-          "  --grammar-tokenizer-info FILE  Exact serialized original HF/XGrammar tokenizer (required)\n"
+          "  --grammar-tokenizer-info FILE  Exact original HF/XGrammar tokenizer (or artifact package)\n"
           "  --grammar-spec FILE    Counted original specification; required except kind json\n"
           "  --grammar-fields FILE  Original JSON request fields, precedence and required-tool refusal\n"
           "  --grammar-think-end N  Activate after this physical token; -1 immediately (default)\n"
@@ -947,7 +964,22 @@ int main(int argc,char **argv) {
     if(r==LIE_OK)r=lie_qwen_model_weights_bind_load(index,&config,o.mtp_depth!=0,&selection,&host,&error);
     free(draft_ids);draft_ids=NULL;
     if(r!=LIE_OK) { diagnostic("metadata",r,&error);lie_weight_index_close(&index);return 2; }
-    int32_t *ids=NULL;uint32_t n=0;int status=2,markers_valid=1;
+    int32_t *ids=NULL;uint32_t n=0;int status=2,markers_valid=1;lie_original_artifacts *artifacts=NULL;
+    if(o.original_artifacts_directory) {
+        int32_t stops[sizeof(config.eos)/sizeof(config.eos[0])];
+        if(config.eos_count>sizeof(stops)/sizeof(stops[0])) {
+            fputs("Original artifact stop IDs exceed checkpoint storage\n",stderr);lie_qwen_model_weights_close(&host);lie_weight_index_close(&index);return 2;
+        }
+        for(uint32_t i=0;i<config.eos_count;++i)stops[i]=(int32_t)config.eos[i];
+        uint32_t features=(o.original_gdn==3?LIE_ORIGINAL_MARKERS:0)|(o.grammar_enabled?LIE_ORIGINAL_GRAMMAR:0)|(o.logprobs?LIE_ORIGINAL_LSE:0);
+        lie_original_artifacts_options artifact_options={1,sizeof(artifact_options),config.vocab,features,config.eos_count,stops,
+            o.budget?o.budget:UINT64_C(128)*MIB};
+        r=lie_original_artifacts_open(o.original_artifacts_directory,o.model,&artifact_options,&artifacts,&error);
+        if(r==LIE_OK)r=lie_original_artifacts_get(artifacts,&o.artifacts,&error);
+        if(r!=LIE_OK) {diagnostic("original artifacts",r,&error);markers_valid=0;}
+        else {o.marker_openers_ids=(int32_t *)o.artifacts.openers;o.marker_opener_count=o.artifacts.opener_count;
+            o.marker_assistant_ids=(int32_t *)o.artifacts.assistant;o.marker_assistant_count=o.artifacts.assistant_count;}
+    }
     if(o.marker_openers_file && !read_tokens(o.marker_openers_file,config.vocab,config.vocab,&o.marker_openers_ids,&o.marker_opener_count))markers_valid=0;
     if(markers_valid && o.marker_assistant_file && !read_tokens(o.marker_assistant_file,2048,config.vocab,&o.marker_assistant_ids,&o.marker_assistant_count))markers_valid=0;
     if(!markers_valid)fputs("Invalid original template marker ID artifact\n",stderr);
@@ -958,5 +990,6 @@ int main(int argc,char **argv) {
         else { status=execute(&o,host,ids,n,out);if(out!=stdout && fclose(out))status=status?status:3; }
     }
     if(status==4)return 4; /* Failed retirement: do not invalidate borrowed metadata. */
-    free(o.marker_openers_ids);free(o.marker_assistant_ids);free(ids);lie_qwen_model_weights_close(&host);lie_weight_index_close(&index);return status;
+    if(!o.original_artifacts_directory) {free(o.marker_openers_ids);free(o.marker_assistant_ids);}
+    lie_original_artifacts_close(&artifacts,&error);free(ids);lie_qwen_model_weights_close(&host);lie_weight_index_close(&index);return status;
 }

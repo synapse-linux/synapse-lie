@@ -83,8 +83,7 @@ static lie_status serial_grammar_setup(lie_serial_bench *b,const lie_qwen_mlx_co
         b->typed_spec=(lie_grammar_spec){(lie_grammar_kind)o->grammar_kind,b->spec_text,b->spec_bytes};b->spec=&b->typed_spec;b->field="typed-spec";
     }
     if(!b->spec)return LIE_OK;
-    if(!o->grammar_tokenizer_info || !*o->grammar_tokenizer_info)return serial_error(e,LIE_INVALID,"Original structured reply requires its TokenizerInfo artifact");
-    r=original_grammar_read(o->grammar_tokenizer_info,limit,&b->tokenizer,&b->tokenizer_bytes,e);if(r!=LIE_OK)return r;
+    r=original_tokenizer_read(o,limit,&b->tokenizer,&b->tokenizer_bytes,e);if(r!=LIE_OK)return r;
     lie_grammar_compiler_options p={1,sizeof(p),c->vocab,b->tokenizer,b->tokenizer_bytes,UINT64_C(16)<<20,(size_t)o->budget};
     r=lie_grammar_compiler_create(&p,&b->compiler,e);if(r!=LIE_OK)return r;
     int32_t stops[sizeof(c->eos)/sizeof(c->eos[0])];
@@ -124,7 +123,7 @@ static lie_status serial_client_create(const struct bench_options *o,const struc
     options.serial.resources.device_budget_bytes=options.serial.resources.pinned_budget_bytes=options.serial.resources.metadata_budget_bytes=page_budget;
     lie_cuda_qwen_serial_cache_markers markers={1,sizeof(markers),b->opener_count,b->assistant_count,b->marker_openers,b->marker_assistant};
     r=lie_cuda_qwen_serial_engine_create_tables(w,memory,io,pipeline,b->completion,&options,
-        o->marker_openers_file || o->marker_assistant_file?&markers:NULL,page_budget,
+        o->original_artifacts_directory || o->marker_openers_file || o->marker_assistant_file?&markers:NULL,page_budget,
         page_estimate,&b->engine,e);if(r!=LIE_OK)return r;
     b->deadline=now_ns()+(uint64_t)o->timeout*UINT64_C(1000000000);return serial_drive(b,notice,1,e);
 }
@@ -165,10 +164,7 @@ static int run_serial_trial(const struct bench_options *o,const struct bench_pla
     if(!o->prefix_reuse)SERIAL(lie_cuda_qwen_serial_engine_clear_prefixes(b->engine,&error),"original fresh-prefix client policy");
     if(b->spec) {lie_grammar_options g={1,sizeof(g),o->mtp_depth+1,o->grammar_think_end,(size_t)o->budget};
         SERIAL(lie_grammar_create(b->compiler,b->spec,&g,&b->grammar,&error),"original fresh reply constraint");}
-    const lie_cuda_logprob_lse_bundle *lse=NULL;
-#ifdef LIE_CUDA_LOGPROB_LSE_BUNDLE_AVAILABLE
-    if(o->logprobs)lse=lie_cuda_logprob_lse_generated();
-#endif
+    const lie_cuda_logprob_lse_bundle *lse=original_lse(o);
     if(o->logprobs) {
         if(!lse){status=3;snprintf(error.message,sizeof(error.message),"Original LSE build artifact is unavailable");diagnostic("original raw probabilities",LIE_UNSUPPORTED,&error);goto done;}
         lie_probabilities_options q={1,sizeof(q),o->logprob_top,c->vocab,o->outputs,n,(size_t)o->budget};

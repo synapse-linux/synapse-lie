@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+## Original artifact storage — unqualified source
+
+`owned_host_bytes` counts retained artifact owner, marker arrays, TokenizerInfo
+and image payload allocations, including terminators. The client reports it as
+`artifact_owned_host_bytes` beside the original capacity estimate and checks the
+combined declared ceiling. Reserved transient parser storage is not retained
+payload; CUDA Driver modules and original XGrammar internals remain separately
+scoped. These input/accounting values prove no fit, GPU completion or performance.
+[Source-only scope](ORIGINAL-ARTIFACTS.md).
+
 ## Graph runtime ownership — unqualified source
 
 Graph context state reports successful device-barrier/capture/replay returns,
