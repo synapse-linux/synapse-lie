@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Pinned compiler source reference
 
-These seven files are copied verbatim from official
+These twelve files are copied verbatim from official
 [Triton commit f797708c0626e5f9840ca5b0a98790e2c7cb09ad](https://github.com/triton-lang/triton/commit/f797708c0626e5f9840ca5b0a98790e2c7cb09ad),
 the upstream v3.7.1 release. `provenance.json` records each original URL, byte
 length and SHA-256, including the retained MIT LICENSE. No compiler, binary,
@@ -19,3 +19,11 @@ load latency, reverse-stage clusters, cyclic shared allocation and per-operand
 async copies. `SoftwarePipeliner.cpp` identifies expansion and post-expansion
 wait optimization. Native translation and outstanding generated-layout gates
 are recorded in [the router contract](../../docs/CUDA-ROUTER-PIPELINE.md).
+
+`TritonGPUAttrDefs.td` supplies direct BF16 kWidth and shared-swizzle builders.
+`PipeliningUtility.cpp` and transform `Utility.cpp` select the compatible dot
+shared encoding. NVIDIA `ConvertLayoutOpToLLVM.cpp` exposes matrix-load layout
+lowering; `DotOpToLLVM/MMAv2.cpp` supplies operand register packing and ordered
+MMA calls. These five files extend the original seven-file source reference;
+their exact retained identities are appended to `provenance.json`. The generic
+LLVM utility read during investigation was not retained because it was unused.

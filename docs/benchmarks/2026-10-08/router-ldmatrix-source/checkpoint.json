@@ -1,0 +1,47 @@
+{
+  "base_commit": "cb011295af26769811f3c29e8dfa4234089846b7",
+  "branch": "feature/dgx-spark",
+  "compiled": false,
+  "complete_original_generated_router_correspondence_accepted": false,
+  "configuration_build_preparation_sanitizer_sdk_gpu_model_remote_execution": false,
+  "contract": "docs/CUDA-ROUTER-PIPELINE.md",
+  "current_derivation": "third_party/tensorfold-router-ldmatrix-source-audit.json",
+  "historical_qualification_receipts_modified": false,
+  "http_persisted_state_reactive_ownership_host_workers_changed": false,
+  "kind": "uncompiled_source_checkpoint_not_qualification",
+  "local_hook_inspection": "evidence/router-ldmatrix-source-r1/hook-inspection.json",
+  "local_manifest": "evidence/router-ldmatrix-source-r1/source-manifest.json",
+  "local_metadata_commands": "evidence/router-ldmatrix-source-r1/metadata-commands.json",
+  "local_public_text_retrievals": [
+    "text-retrieval.json",
+    "lowering-retrieval.json",
+    "utility-retrieval.json"
+  ],
+  "local_source_reads": "evidence/router-ldmatrix-source-r1/inspection-records.json",
+  "manifest_sha256": "45f3398bf21bb8a839b587496a79df44732954686da8ae5e95e1394a60eb7c3b",
+  "new_allocation_stream_event_device_wait_or_cpu_model_forward": false,
+  "official_compiler_source_commit": "f797708c0626e5f9840ca5b0a98790e2c7cb09ad",
+  "operand_load": "ldmatrix.x4 A:M16/K16 B:N8/K32",
+  "original_tensorfold_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "owned_hosts_tb_remote_handles_waiters_reservations_future_grants": "NONE",
+  "parent_setup_capacity": 128,
+  "performance_accepted": false,
+  "public_abi_layout_changed_this_increment": false,
+  "qmm_moe_setup_envelope": 76,
+  "schema": 1,
+  "selected_model_constants": {
+    "D": 2560,
+    "NE": 513
+  },
+  "separate_mtp_fork_integration_changed_or_accepted": false,
+  "setup_keys_max": 4,
+  "shared_swizzle": {
+    "maxPhase": 8,
+    "perPhase": 1,
+    "vec": 8
+  },
+  "source_files": 17,
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "whole_changed_source_text_bytes": 986138
+}

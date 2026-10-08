@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Router shared-layout and matrix-load source conversion — 2026-10-08
+
+Following `cb011295`, official pinned compiler text supplies the direct BF16
+dot layout and operand register order. Native router source replaces row-major
+shared/scalar pairs with inferred vec8/perPhase1/maxPhase8 sectors and complete
+A M16/K16 and B N8/K32 x4 matrix loads. The same swizzle maps async copy and
+register read addresses. Per-output MMA order, warp grid, stage buffers/bytes,
+barriers, waits, guards, C17 setup/reactive ownership and HOST workers stay.
+Selected D2560/NE513 now retains the original compile-time parameters; generic
+admitted shapes keep their fallback. The guarded/unguarded selected/generic
+BM16 symbols require at most four setup entries, bringing the audited QMM/MoE
+envelope to 76 of the existing 128 entries. Public ABI layouts stay.
+
+Only local source edits/manual reads/Git metadata and bounded official public
+text retrieval occurred. No configuration/build/preparation/test/sanitizer/SDK,
+GPU/model/remote process ran. All tests remain postponed. Actual original
+specialization layout/packing/waits, installed wheel, whole-model numerical and
+performance acceptance remain open; historical receipts stay unchanged.
+[Source conversion and remaining gates](CUDA-ROUTER-PIPELINE.md).
+
 ## Embedding and residual constant source conversion — 2026-10-08
 
 Following `41ff8722`, embedding now restores original one-group/one-warp grid

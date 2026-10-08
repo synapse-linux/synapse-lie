@@ -4,7 +4,7 @@
 // top-k/parallel weights, combine and router geometry from frozen v0.6.1
 // 17c73e189f5e6a5304cda7ea37f086f9c49b4788. Copyright (c) 2026 TensorFold
 // contributors; retain TensorFold-LICENSE and tensorfold-v061-path/{LICENSE,NOTICE}.
-// Router MMAv2 staging/warp rules are also derived from MIT Triton
+// Router MMAv2 staging/warp/swizzle/operand rules are also derived from MIT Triton
 // f797708c0626e5f9840ca5b0a98790e2c7cb09ad; retain the pinned compiler
 // reference LICENSE/provenance under third_party/triton-f797708c-pipeline.
 // CUDA layout/launches and
@@ -24,7 +24,17 @@ __device__ void commit() { asm volatile("cp.async.commit_group;\n" ::: "memory")
 template<unsigned GROUPS> __device__ void wait() {
     asm volatile("cp.async.wait_group %0;\n" :: "n"(GROUPS) : "memory");
 }
-__device__ unsigned pair(const __nv_bfloat16 *p) { return *reinterpret_cast<const unsigned*>(p); }
+// Compiler-inferred BF16 dot uses kWidth2: vec8/perPhase1/maxPhase8. Each
+// 16-byte sector stays contiguous; phase permutes sectors within 64 values.
+template<unsigned BK> __device__ __forceinline__ unsigned shared_index(unsigned row,unsigned col) {
+    static_assert(BK>=64 && BK%64==0);
+    return row*BK+(col^((row&7u)*8u));
+}
+__device__ __forceinline__ void matrix4(unsigned (&r)[4],const __nv_bfloat16 *p) {
+    unsigned address=static_cast<unsigned>(__cvta_generic_to_shared(p));
+    asm volatile("ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%0,%1,%2,%3}, [%4];\n"
+        : "=r"(r[0]),"=r"(r[1]),"=r"(r[2]),"=r"(r[3]) : "r"(address) : "memory");
+}
 __device__ void mma(float (&c)[4],unsigned a0,unsigned a1,unsigned a2,unsigned a3,unsigned b0,unsigned b1) {
     asm("mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32 {%0,%1,%2,%3}, {%4,%5,%6,%7}, {%8,%9}, {%0,%1,%2,%3};"
         : "+f"(c[0]),"+f"(c[1]),"+f"(c[2]),"+f"(c[3]) : "r"(a0),"r"(a1),"r"(a2),"r"(a3),"r"(b0),"r"(b1));
@@ -32,12 +42,13 @@ __device__ void mma(float (&c)[4],unsigned a0,unsigned a1,unsigned a2,unsigned a
 // Direct MMAv2 operand loads have compiler latency STAGES-1. Reverse-stage
 // cluster order consumes the current register tile before the cyclic shared
 // slot is reused. One commit per operand preserves the compiler's A/B groups.
-template<int BM,int BN,int BK,int WM,int WN,int STAGES,bool GUARDED=false>
+template<int BM,int BN,int BK,int WM,int WN,int STAGES,bool GUARDED=false,unsigned D=0,unsigned NE=0>
 __global__ __launch_bounds__(128) void router(const __nv_bfloat16 *x,const __nv_bfloat16 *w,float *out,
-                                            unsigned rows,unsigned n,unsigned k,unsigned stride,const unsigned *guard) {
+                                            unsigned rows,unsigned expert_count,unsigned dimensions,unsigned stride,const unsigned *guard) {
     if constexpr (GUARDED) { if (*guard) return; }
+    const unsigned n=NE?NE:expert_count,k=D?D:dimensions;
     constexpr unsigned BUFFERS=STAGES-1,RM=BM/(16*WM),RN=BN/(8*WN),RK=BK/16;
-    static_assert(WM*WN==4 && BM%(16*WM)==0 && BN%(8*WN)==0 && BK%16==0);
+    static_assert(WM*WN==4 && BM%(16*WM)==0 && BN%(8*WN)==0 && BK%32==0);
     static_assert(BUFFERS>=2 && BUFFERS<=3);
     extern __shared__ __align__(16) __nv_bfloat16 tiles[];
     const unsigned tid=threadIdx.x,lane=tid%32,warp=tid/32,g=lane/4,t=lane%4;
@@ -47,13 +58,13 @@ __global__ __launch_bounds__(128) void router(const __nv_bfloat16 *x,const __nv_
     auto stage=[&](unsigned block) {
         __nv_bfloat16 *s=tiles+(block%BUFFERS)*(BM+BN)*BK;unsigned k0=block*BK;
         for (unsigned i=tid*8;i<BM*BK;i+=128*8) {
-            unsigned r=row0+i/BK,c=k0+i%BK;bool valid=r<rows && c<k;
-            copy16(s+i,valid?x+static_cast<size_t>(r)*stride+c:x,valid);
+            unsigned rr=i/BK,cc=i%BK,r=row0+rr,c=k0+cc;bool valid=r<rows && c<k;
+            copy16(s+shared_index<BK>(rr,cc),valid?x+static_cast<size_t>(r)*stride+c:x,valid);
         }
         commit();
         for (unsigned i=tid*8;i<BN*BK;i+=128*8) {
-            unsigned r=col0+i/BK,c=k0+i%BK;bool valid=r<n && c<k;
-            copy16(s+BM*BK+i,valid?w+static_cast<size_t>(r)*k+c:w,valid);
+            unsigned rr=i/BK,cc=i%BK,r=col0+rr,c=k0+cc;bool valid=r<n && c<k;
+            copy16(s+BM*BK+shared_index<BK>(rr,cc),valid?w+static_cast<size_t>(r)*k+c:w,valid);
         }
         commit();
     };
@@ -64,20 +75,26 @@ __global__ __launch_bounds__(128) void router(const __nv_bfloat16 *x,const __nv_
         wait<2*(BUFFERS-1)>();__syncthreads();
         const __nv_bfloat16 *a=tiles+(block%BUFFERS)*(BM+BN)*BK,*b=a+BM*BK;
         unsigned af[RK][RM][4],bf[RK][RN][2];
-        // Original MMAv2 local_load materializes the complete K tile before
-        // its dot. Keep operand register lifetime and K-order arithmetic.
+        // Original dot operand register order is outer tile, then K. A's
+        // x4 matrices are [M0K0,M8K0,M0K8,M8K8]. B's x4 spans two K16
+        // tiles of one N8 tile: [N0K0,N0K8,N0K16,N0K24]. All lanes
+        // execute each matrix load after the existing publishing barrier.
         #pragma unroll
-        for (unsigned kk=0;kk<RK;++kk) {
+        for (unsigned m=0;m<RM;++m) {
             #pragma unroll
-            for (unsigned m=0;m<RM;++m) {
-                const __nv_bfloat16 *ar=a+(16*(m*WM+warp_m)+g)*BK+16*kk+2*t;
-                af[kk][m][0]=pair(ar);af[kk][m][1]=pair(ar+8*BK);
-                af[kk][m][2]=pair(ar+8);af[kk][m][3]=pair(ar+8*BK+8);
+            for (unsigned kk=0;kk<RK;++kk) {
+                unsigned r=16*(m*WM+warp_m)+(lane&15),c=16*kk+(lane/16)*8;
+                matrix4(af[kk][m],a+shared_index<BK>(r,c));
             }
+        }
+        #pragma unroll
+        for (unsigned nt=0;nt<RN;++nt) {
             #pragma unroll
-            for (unsigned nt=0;nt<RN;++nt) {
-                const __nv_bfloat16 *br=b+(8*(nt*WN+warp_n)+g)*BK+16*kk+2*t;
-                bf[kk][nt][0]=pair(br);bf[kk][nt][1]=pair(br+8);
+            for (unsigned kk=0;kk<RK;kk+=2) {
+                unsigned r=8*(nt*WN+warp_n)+(lane&7),c=16*kk+(lane/8)*8,values[4];
+                matrix4(values,b+shared_index<BK>(r,c));
+                bf[kk][nt][0]=values[0];bf[kk][nt][1]=values[1];
+                bf[kk+1][nt][0]=values[2];bf[kk+1][nt][1]=values[3];
             }
         }
         #pragma unroll
@@ -204,26 +221,31 @@ lie_status configure_shared(void *,const void *kernel,uint32_t property,uint64_t
     }
     return result(cudaFuncSetAttribute(kernel,cudaFuncAttributeMaxDynamicSharedMemorySize,static_cast<int>(value)),e);
 }
-template<int BM,int BN,int BK,int WM,int WN,int STAGES,bool GUARDED=false>
+template<int BM,int BN,int BK,int WM,int WN,int STAGES,bool GUARDED=false,unsigned D=0,unsigned NE=0>
 lie_status launch_router(const lie_cuda_moe_args &a,const unsigned *guard,lie_error *e) {
     constexpr unsigned shared=(STAGES-1)*(BM+BN)*BK*sizeof(__nv_bfloat16);
     if constexpr(shared>48*1024) {
-        const void *kernel=reinterpret_cast<const void*>(router<BM,BN,BK,WM,WN,STAGES,GUARDED>);
+        const void *kernel=reinterpret_cast<const void*>(router<BM,BN,BK,WM,WN,STAGES,GUARDED,D,NE>);
         lie_status st=a.kernel_setup?lie_kernel_setup_require(a.kernel_setup,kernel,LIE_KERNEL_SETUP_SHARED_LIMIT,
             shared,configure_shared,nullptr,e):configure_shared(nullptr,kernel,LIE_KERNEL_SETUP_SHARED_LIMIT,shared,e);
         if(st!=LIE_OK)return st;
     }
     dim3 grid((a.plan.rows+BM-1)/BM,(a.plan.experts+BN-1)/BN);
-    router<BM,BN,BK,WM,WN,STAGES,GUARDED><<<grid,128,shared,static_cast<cudaStream_t>(a.plan.stream)>>>(
+    router<BM,BN,BK,WM,WN,STAGES,GUARDED,D,NE><<<grid,128,shared,static_cast<cudaStream_t>(a.plan.stream)>>>(
         static_cast<const __nv_bfloat16*>(a.x.data),static_cast<const __nv_bfloat16*>(a.router.data),
         static_cast<float*>(a.logits.data),a.plan.rows,a.plan.experts,a.dims,a.input_stride,guard);
     return result(cudaGetLastError(),e);
 }
+template<bool GUARDED,unsigned D,unsigned NE>
+lie_status dispatch_router_shape(const lie_cuda_moe_args *a,const unsigned *guard,lie_error *e) {
+    if(a->plan.rows<=16)return launch_router<16,32,256,1,4,4,GUARDED,D,NE>(*a,guard,e);
+    if(a->plan.rows<=32)return launch_router<32,64,64,1,4,3,GUARDED,D,NE>(*a,guard,e);
+    if(a->plan.rows<=64)return launch_router<64,64,64,2,2,3,GUARDED,D,NE>(*a,guard,e);
+    return launch_router<128,64,64,2,2,3,GUARDED,D,NE>(*a,guard,e);
+}
 template<bool GUARDED> lie_status dispatch_router(const lie_cuda_moe_args *a,const unsigned *guard,lie_error *e) {
-    if(a->plan.rows<=16)return launch_router<16,32,256,1,4,4,GUARDED>(*a,guard,e);
-    if(a->plan.rows<=32)return launch_router<32,64,64,1,4,3,GUARDED>(*a,guard,e);
-    if(a->plan.rows<=64)return launch_router<64,64,64,2,2,3,GUARDED>(*a,guard,e);
-    return launch_router<128,64,64,2,2,3,GUARDED>(*a,guard,e);
+    if(a->dims==2560 && a->plan.experts==513)return dispatch_router_shape<GUARDED,2560,513>(a,guard,e);
+    return dispatch_router_shape<GUARDED,0,0>(a,guard,e);
 }
 template<bool GUARDED> lie_status launch_select(const lie_cuda_moe_args *a,const unsigned *guard,lie_error *e) {
     auto stream=static_cast<cudaStream_t>(a->plan.stream);

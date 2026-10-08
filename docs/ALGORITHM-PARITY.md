@@ -155,6 +155,11 @@ the actual-client checklist above; they do not replace its acceptance gates.
   the extended MoE ABI and source are uncompiled/unqualified.
 - [ ] Actual original router generated shared layout/ldmatrix/waits/instruction
   correspondence; grouped projection setup/dispatch installed acceptance.
+- [x] Selected router D2560/NE513 compile-time parameters, compiler-inferred
+  vec8/perPhase1/maxPhase8 shared swizzle and complete A/B x4 matrix-load source,
+  with original operand register/MMA K order
+  and unchanged staging/resource/reactive ownership. Generated acceptance stays
+  open above; all builds/tests remain postponed.
 - [x] Selected PLE heads16/DH160 word/layout flow, D2560/S4 gate constants and
   taps4/dilation3 vector convolution source; BF16 boundaries and separate tap
   multiply/add remain. Complete-head nonfinite rejection is an explicit guard

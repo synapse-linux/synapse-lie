@@ -13,8 +13,10 @@ and containing structures grow and require coherent rebuilds.
 
 Compiler rules come from independently retrieved official pinned text sources.
 The actual original router generated swizzle/ldmatrix/waits/instruction schedule
-remain open. Row-major native shared layout and checked guards remain explicit
-differences. This is uncompiled/unrun source, not a demonstrated performance
+remain open. The subsequent source now replaces row-major/scalar operand loads
+with compiler-inferred vec8/perPhase1/maxPhase8 swizzle, explicit x4 matrix
+loads and selected D2560/NE513 compile-time parameters. Checked guards remain
+explicit additions. This is uncompiled/unrun source, not a demonstrated performance
 gain or whole pipeline parity. All tests remain deferred; earlier qualifications
 below retain their historical source/input scope.
 [Exact mapping, ABI and remaining gates](CUDA-ROUTER-PIPELINE.md).
@@ -45,7 +47,8 @@ selection, so they select the new NE512/TOPK10 kernel automatically. They
 return expert pairs and defer the blend through HC writeback; the standalone
 combination change does not add a blend to that model path. C17 submission,
 reactive completion/resource ownership, public ABI and mode policy stay.
-The router MMA body/pipeline and grouped-expert bodies are unchanged.
+At the selected top-k checkpoint, the router MMA body/pipeline and grouped-expert
+bodies were unchanged; the subsequent router source conversion is described above.
 
 This is uncompiled source work; no configuration, build, preparation, test,
 sanitizer, SDK, GPU, model or remote command ran. Historical exactness and

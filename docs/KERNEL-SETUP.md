@@ -72,10 +72,10 @@ with a supported maximum of 4096 entries. CUDA memory plans include the fixed
 128-entry registry beside parent, pool and queued-event metadata. The selected
 group32 family has at most 72 prefill/decode kernel identities across twelve
 tiles, output types, guards and cluster choices; partials reuse the corresponding
-F32 noncluster identity. The MoE BM16 opt-in adds at most two symbols, bringing
-this audited envelope to 74 of 128 entries. Other numerical families need their
-own source audit
-and bindings before sharing this envelope.
+F32 noncluster identity. The MoE BM16 opt-in adds at most four symbols: guarded
+and unguarded selected D2560/NE513 specializations and their generic fallbacks.
+This brings the audited envelope to 76 of 128 entries. Other numerical families
+need their own source audit and bindings before sharing this envelope.
 
 QMM, HC and MoE ABI1 argument layouts append an opaque registry pointer; nested
 containing structures consequently grow. Memory status appends its registry

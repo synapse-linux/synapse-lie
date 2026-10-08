@@ -12,6 +12,54 @@ preparation and tests remain postponed by the owner's explicit instruction.
 No SDK, GPU, model or remote execution occurred. Text-only official compiler
 source retrieval is recorded separately; no historical qualification is extended.
 
+## Swizzle and matrix-load source conversion — 2026-10-08
+
+Following `cb011295`, the native router now translates the pinned compiler's
+direct BF16 dot operand layout instead of row-major shared storage and scalar
+32-bit pairs. This is another uncompiled source change; tests remain postponed.
+Five additional official source files are retained verbatim with MIT provenance.
+No compiler, SDK or numerical artifact was prepared or executed.
+
+The selected D2560/NE513 router now also retains the original compile-time D
+and NE parameters, including the shared expert. Other admitted dimensions or
+expert counts retain the existing generic fallback. Public argument layouts,
+geometry and numerical policy are unchanged by this specialization.
+
+The [pinned layout constructor](https://github.com/triton-lang/triton/blob/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/include/triton/Dialect/TritonGPU/IR/TritonGPUAttrDefs.td)
+uses kWidth2 for direct BF16 operands. For K-contiguous BK64/256, its formulas
+give vec8/perPhase1/maxPhase8. Native A and physical `[N,K]` B store each
+16-byte copy at `row*BK + (col XOR ((row%8)*8))`. This permutes complete
+eight-value sectors, preserving their internal order, allocation size and
+alignment. The same transform supplies all subsequent matrix-load addresses.
+
+Both operands now use `ldmatrix.sync.aligned.m8n8.x4.shared.b16`. A loads
+one M16/K16 tile; B loads an N8/K32 tile and splits its four returned words
+between two consecutive K16 steps. Their per-lane address and register mapping
+is explicit in source:
+
+| Operand | Address row before swizzle | Address column before swizzle | Returned matrix sectors |
+| --- | --- | --- | --- |
+| A | `16*(m*WM+warp_m) + lane%16` | `16*kk + (lane/16)*8` | M0/K0, M8/K0, M0/K8, M8/K8 |
+| B | `8*(nt*WN+warp_n) + lane%8` | `16*kk + (lane/8)*8`, kk increases by2 | N0/K0, N0/K8, N0/K16, N0/K24 |
+
+The complete register tile remains materialized before the dot. Operand loads
+now visit the outer tile before K, matching the compiler operand register order.
+The MMA loop still visits K, M, N in that order and uses the same four A/two B
+words per instruction. BM/BN/BK, warp grids, stages, shared-buffer counts/bytes,
+copy/commit groups, waits, publishing/reuse barriers, final drain, guard and
+global output bounds stay. No allocation, HOST worker, stream, event, device
+wait, ABI, HTTP or persisted State change is introduced. Actual shared model
+callers use the existing router dispatch and memory-parent setup loan.
+
+This mapping is inferred from pinned compiler source and PTX operand structure,
+not accepted against a newly captured original router specialization. In
+particular, actual original layout propagation, matrix instruction packing,
+post-expansion waits and the installed NVIDIA wheel may differ. Runtime numeric
+and performance acceptance remain open. The previous row-major/scalar mapping
+and its historical results are not relabeled as qualification of this source.
+[Current derivation](../third_party/tensorfold-router-ldmatrix-source-audit.json),
+[source checkpoint](benchmarks/2026-10-08/router-ldmatrix-source/checkpoint.json).
+
 ## Selected source mapping
 
 The frozen original `cuda/moe.py` at
@@ -56,8 +104,11 @@ The BM16 case needs 73728 dynamic shared bytes, exceeding the default 48 KiB.
 The isolated CUDA wrapper requests the shared-memory opt-in through the existing
 bounded C17 `lie_kernel_setup` core. Its checked callback executes the SDK setter;
 matching borrowed-registry calls skip it. Other tiles fit within48KiB and do not
-use an opt-in entry. Guarded and unguarded BM16 kernels use distinct symbols,
-adding at most two keys to the existing 128-entry parent registry.
+use an opt-in entry. Guarded and unguarded BM16 kernels use distinct symbols.
+Selected D2560/NE513 and generic variants therefore add at most four keys to
+the existing 128-entry parent registry. Together with the previously audited
+72 QMM identities, the conservative source envelope is 76 entries. A selected
+model uses only its selected pair; no registry owner or capacity is added.
 
 `lie_cuda_moe_args` appends an optional opaque `kernel_setup` loan. Actual shared
 serial/collective forward and graph builders propagate the already pinned
@@ -74,12 +125,12 @@ this router launch; earlier model work can still be queued and must be drained.
 
 ## Remaining acceptance
 
-Actual original shared swizzle/vectorization, local-load/ldmatrix lowering,
+Actual original shared swizzle/vectorization, local-load/ldmatrix packing,
 post-expansion wait optimization, register allocation/spills and instruction
-schedule remain to be compared against generated artifacts. The native shared
-layout remains row-major with scalar32-bit fragment pairs. Complete generated
-pipeline correspondence therefore remains open despite the corrected source
-geometry and prefetch distance.
+schedule remain to be compared against generated artifacts. Native shared
+storage now uses the inferred swizzle and explicit matrix loads described above.
+Complete generated pipeline correspondence therefore remains open despite
+the source conversion; no installed or numerical identity follows from it.
 
 One deferred grouped campaign must cover extended ABI and creator/module
 lifetimes, opt-in failure, small/tail shapes and guard behavior, CUDA race/memory
@@ -87,5 +138,6 @@ checks, original-model intermediates/tokens and repeated matched cold/warm and
 long-context PP/TG. No speedup or whole-engine 1:1 parity is claimed.
 
 [Pinned source and licenses](../third_party/triton-f797708c-pipeline/README.md),
-[current derivation audit](../third_party/tensorfold-moe-source-audit.json),
+[earlier routing/staging derivation](../third_party/tensorfold-moe-source-audit.json),
+[current operand derivation](../third_party/tensorfold-router-ldmatrix-source-audit.json),
 [conversion checklist](ALGORITHM-PARITY.md#source-conversion-and-integration-checklist).

@@ -45,6 +45,36 @@
       "path": "third_party/triton-f797708c-pipeline/lib/Dialect/TritonGPU/Transforms/Pipeliner/SoftwarePipeliner.cpp",
       "bytes": 8575,
       "sha256": "7771cd7894350e4c543b2be0bee83dc22d1303fb7f617e91a10933e66c927a49"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/triton-lang/triton/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/include/triton/Dialect/TritonGPU/IR/TritonGPUAttrDefs.td",
+      "path": "third_party/triton-f797708c-pipeline/include/triton/Dialect/TritonGPU/IR/TritonGPUAttrDefs.td",
+      "bytes": 64134,
+      "sha256": "c20d97ada9681d4c2ad2a0a4e07017438cfd2023037ba2aa22b2bf0597eca1bf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/triton-lang/triton/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/lib/Dialect/TritonGPU/Transforms/Pipeliner/PipeliningUtility.cpp",
+      "path": "third_party/triton-f797708c-pipeline/lib/Dialect/TritonGPU/Transforms/Pipeliner/PipeliningUtility.cpp",
+      "bytes": 35862,
+      "sha256": "c3dbd3c43930544d7174a02564eb9e0e11305fed4084022d17a8356a3b88c82c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/triton-lang/triton/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/third_party/nvidia/lib/TritonNVIDIAGPUToLLVM/ConvertLayoutOpToLLVM.cpp",
+      "path": "third_party/triton-f797708c-pipeline/third_party/nvidia/lib/TritonNVIDIAGPUToLLVM/ConvertLayoutOpToLLVM.cpp",
+      "bytes": 15814,
+      "sha256": "1384b0d43ef4f7190bf087476e19f4f9a19a902b32212d8e0d5e4f81e8a7787d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/triton-lang/triton/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/third_party/nvidia/lib/TritonNVIDIAGPUToLLVM/DotOpToLLVM/MMAv2.cpp",
+      "path": "third_party/triton-f797708c-pipeline/third_party/nvidia/lib/TritonNVIDIAGPUToLLVM/DotOpToLLVM/MMAv2.cpp",
+      "bytes": 40840,
+      "sha256": "eb6faea424942a5952a623bbfb6d05c0ea3a6ce0445d20a4e811ea16aeea5132"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/triton-lang/triton/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/lib/Dialect/TritonGPU/Transforms/Utility.cpp",
+      "path": "third_party/triton-f797708c-pipeline/lib/Dialect/TritonGPU/Transforms/Utility.cpp",
+      "bytes": 65057,
+      "sha256": "f1f91035a0889613bdbf9dadf50f1781e2024b5090467939a194dedfe1bba22d"
     }
   ]
 }
