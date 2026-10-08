@@ -1,6 +1,48 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## First complete native/original request compared — 2026-10-08
+
+Both engines finish the same retained occupied-context input on dedicated
+`.158`: physical prompt 8192, logical window 262144, chunk 2048, int8 KV,
+one request/slot, graphs on, AR/depth 0, vision off, seed 1234, temperature 1,
+top-k 20/top-p 0.95, fresh prefix and 2048 actual generated tokens. This is the
+existing context extension, not an original recipe smoke text or the five-slot
+MTP headline configuration. No model download, full CUDA rebuild or per-block
+test campaign was needed.
+
+| Metric | Native C/CUDA | Original TensorFold v0.6.1 |
+| --- | ---: | ---: |
+| Process exit | 0 | 0 |
+| Prefill reported, s | 3.3758 | 3.7094 |
+| Prefill, tok/s | 2426.7 | 2208.4 |
+| First output, s | 3.5547 | 3.8967 |
+| Inter-output throughput, tok/s | 29.01 | 33.03 |
+| Actual outputs | 2048 | 2048 |
+
+The native weight load takes 32.086 s, followed by 1.184 s of engine setup;
+the original reports 29.615 s for engine construction. These startup fields
+have different scopes and are retained separately from request timing.
+
+The first two generated IDs match; token index 2 differs (native 310,
+original 4087). These are single-run observations with different decode
+sequences, **not numerical parity or an equivalent-output performance pass**.
+The next work is to resolve that first divergence before extending performance
+runs. [Machine-readable comparison](benchmarks/2026-10-08/native-original-8k/comparison.json)
+retains geometry, hashes and closure; raw logs/IDs/telemetry remain under
+`evidence/native-original-530a5a66-r1/r3/`.
+
+The complete run found and corrected two integration errors: a one-million-row
+limit rejected the original flattened 512-expert down table (1310720 rows), and
+the serial n-gram owner confused heads per order with total heads, including
+its current/forecast allocation. Four C files changed; the existing CUDA
+objects were reused. Incremental r8/r9 builds exit 0 in roughly 8 seconds each.
+The tested r9 executable SHA-256 is
+`03273205e0aa2ed30662f9b3bd0ce9c77d53c9275811e5dd999a7e3bd9aaefa9`.
+The r1/r2 failures and their real child exits remain recorded. Final independent
+collection confirms both owned process trees gone, no GPU clients and the
+original lease free; model file stats and the stopped reference are preserved.
+
 ## Complete native build linked — 2026-10-08
 
 The actual CMake `synapse-lie-bench` target now compiles and links on dedicated

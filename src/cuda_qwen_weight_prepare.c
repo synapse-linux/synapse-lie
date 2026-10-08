@@ -418,7 +418,9 @@ static lie_status affine_whole(lie_cuda_qwen_weight_prepare *p,const lie_affine4
     lie_cuda_weight_stack_part *out,lie_error *e) {
     lie_affine4_component component[3];lie_status s=lie_affine4_components(a,component,e);if(s!=LIE_OK)return s;
     uint64_t rows=(uint64_t)lie_affine4_rows(a)*experts;
-    if(!experts || experts>1023 || rows>1048576)return fail(e,LIE_RESOURCE_LIMIT,"Complete routed CUDA expert array exceeds preparation bounds");
+    /* Flattened expert tables can exceed one million rows (512 * 2560 for
+     * the original down projection). Keep the shared affine layout bound. */
+    if(!experts || experts>1023 || rows>UINT32_MAX-127)return fail(e,LIE_RESOURCE_LIMIT,"Complete routed CUDA expert array exceeds preparation bounds");
     for(unsigned i=0;i<3;++i)if(component[i].offset || component[i].tensor.bytes!=component[i].bytes*experts)
         return fail(e,LIE_INVALID,"Routed affine view is not the first plane of the complete expert tensor");
     for(unsigned i=0;i+2<MAX_LOANS;++i)if(!p->loans[i] && !p->loans[i+1] && !p->loans[i+2]) {

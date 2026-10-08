@@ -52,7 +52,9 @@ lie_status lie_cuda_weight_stack_plan(const lie_cuda_weight_stack_args *a,lie_af
         return fail(e,LIE_INVALID,"Invalid CUDA matrix stack geometry");
     uint32_t rows=0;
     for(uint32_t i=0;i<a->count;++i) {
-        if(!a->parts[i].rows || a->parts[i].rows>1048576-rows)
+        /* This concatenates complete expert arrays, not a single projection.
+         * The affine layout checks byte addressability after the checked sum. */
+        if(!a->parts[i].rows || a->parts[i].rows>UINT32_MAX-127-rows)
             return fail(e,LIE_RESOURCE_LIMIT,"CUDA stacked rows exceed the model preparation bound");
         rows+=a->parts[i].rows;
     }

@@ -23,7 +23,7 @@ static int destination(lie_cuda_qwen_serial *p,const void *out,size_t n,size_t a
     for(lie_cuda_qwen_serial *q=base;q;q=q==base?base->children:q->next) {
         if(overlap(out,n,q,sizeof(*q)) || overlap(out,n,q->tokens,(uint64_t)q->sizes.max_rows*4) ||
            overlap(out,n,q->mtp_tokens,(uint64_t)q->sizes.max_rows*4) ||
-           overlap(out,n,q->compute.ngram_ids,q->compute.c && q->compute.c->ple_count?(uint64_t)q->sizes.max_rows*q->compute.c->ngram_heads*16:0))return 0;
+           overlap(out,n,q->compute.ngram_ids,q->compute.c && q->compute.c->ple_count?(uint64_t)q->sizes.max_rows*(q->compute.c->ngram_size-1)*q->compute.c->ngram_heads*16:0))return 0;
         if(q->graphs && (overlap(out,n,q->graphs,sizeof(*q->graphs)) ||
            overlap(out,n,q->graphs->entries,(uint64_t)q->graphs->layout.entries*sizeof(*q->graphs->entries))))return 0;
         if(q->cache) {
@@ -159,7 +159,9 @@ static lie_status construct(lie_cuda_qwen_serial *p,uint32_t twin,lie_error *e) 
         if(!p->mtp_tokens)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate immutable original serial MTP token storage");
     }
     if(c->c->ple_count) {
-        c->ngram_ids=calloc((size_t)p->sizes.max_rows*c->c->ngram_heads*2,sizeof(*c->ngram_ids));
+        /* Keep separate current/forecast regions, each spanning all n-gram
+         * orders. Config ngram_heads is heads per order, not the total. */
+        c->ngram_ids=calloc((size_t)p->sizes.max_rows*(c->c->ngram_size-1)*c->c->ngram_heads*2,sizeof(*c->ngram_ids));
         if(!c->ngram_ids)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate original serial n-gram index storage");
     }
     TRY(lie_qcol_allocate(c,p->sizes.controls_bytes,&c->controls,e));
@@ -287,7 +289,7 @@ lie_status lie_cuda_qwen_serial_graphs_snapshot(lie_cuda_qwen_serial *p,lie_cuda
 static lie_status ngram(lie_cuda_qwen_serial *p,lie_qwen_ngram_info *ni,const lie_qwen_ngram **out,lie_error *e) {
     const lie_qwen_ple_weights *w=lie_qwen_model_weights_ple(p->compute.host,0);*out=lie_qwen_ple_weights_ngram(w);
     TRY(lie_qwen_ngram_get_info(*out,ni,e));
-    if(ni->heads!=p->compute.c->ngram_heads || ni->n!=p->resources->layout.state.state.history_rows+1)
+    if(ni->heads!=(p->compute.c->ngram_size-1)*p->compute.c->ngram_heads || ni->n!=p->resources->layout.state.state.history_rows+1)
         return fail(e,LIE_BACKEND_FAILED,"Original serial n-gram geometry changed");
     return LIE_OK;
 }

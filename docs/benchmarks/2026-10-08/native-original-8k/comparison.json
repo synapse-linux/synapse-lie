@@ -1,0 +1,106 @@
+{
+  "schema": "synapse-lie.native-original-comparison.v1",
+  "date": "2026-10-08",
+  "status": "both complete; token equality failed; numerical/performance acceptance open",
+  "scope": "One cold/fresh AR C1 request per engine using the retained occupied-context extension, not an original recipe smoke prompt or an MTP headline comparison. Decode sequences differ, so timings are observations, not an equivalent-output performance qualification.",
+  "source_checkpoint": "530a5a66a4e5b5b94ffc76378059e3611ce0c17a",
+  "native_binary_sha256": "03273205e0aa2ed30662f9b3bd0ce9c77d53c9275811e5dd999a7e3bd9aaefa9",
+  "native_source_deltas": {
+    "src/cuda_qwen_weight_prepare.c": "fdf16cc4125cb38e36da270d0e85593d05efb1d88985ab64037724d3c22fd469",
+    "src/cuda_weight_pack_contract.c": "f33fed8249fd8685d3d716899cdb2fcdc84c055b9e8290c964bdc01ae7630e3a",
+    "src/cuda_qwen_serial.c": "043a68770ce8851ec05304622501766fbbeae6ab6c25404e0b1802a102a613d6",
+    "src/cuda_qwen_serial_contract.c": "37db76b67dee5207f297af3dacab22470a14b86778c2056342aa74f7967cc465"
+  },
+  "source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "physical_prompt_tokens": 8192,
+  "context_window": 262144,
+  "chunk": 2048,
+  "concurrency": 1,
+  "kv_bits": 8,
+  "mtp_depth": 0,
+  "vision": false,
+  "graphs": true,
+  "temperature": 1,
+  "top_k": 20,
+  "top_p": 0.95,
+  "seed": 1234,
+  "output_limit": 2048,
+  "cached_tokens": 0,
+  "input": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-v061-c-entry-r3/inputs/context_8192_t0.tokens",
+    "tokens": 8192,
+    "packed_i32_le_sha256": "9781933013121cc0c81d11ed5c28bc5ee56c482eb8442ae3bc7cbf151c5f7f60",
+    "file_sha256": "19aea64c0714ecc60ee86d77620a3b3ae679403ee93134c919890f119e0f5374",
+    "rendered_sha256": "9bc67f03a29f180a1ab853d07191b1df09c9a231115c097d045c359cd760e4ff",
+    "name": "context_8192_t0"
+  },
+  "tokens": {
+    "exact": false,
+    "matching_prefix": 2,
+    "compared": 2048,
+    "first_difference": {
+      "index": 2,
+      "native": [
+        310,
+        5707,
+        310,
+        1156,
+        579
+      ],
+      "original": [
+        4087,
+        1156,
+        579,
+        1622,
+        13
+      ]
+    }
+  },
+  "native": {
+    "exit_code": 0,
+    "outputs": 2048,
+    "prefill_s": 3.3757776710000003,
+    "prefill_tps": 2426.700096506444,
+    "decode_s": 70.57426596100001,
+    "inter_output_tps": 29.00517389400575,
+    "ttft_s": 3.554696532,
+    "load_s": 32.085888768,
+    "peak_gpu_c": 61.0,
+    "peak_fan_level": 5,
+    "thermal_violations": [],
+    "load_scope": "weights only",
+    "engine_setup_s": 1.184034386
+  },
+  "original": {
+    "exit_code": 0,
+    "outputs": 2048,
+    "prefill_s": 3.7094,
+    "prefill_tps": 2208.443414029223,
+    "decode_s": 61.9787,
+    "inter_output_tps": 33.027460823850554,
+    "ttft_s": 3.896699314,
+    "load_s": 29.61517166,
+    "peak_gpu_c": 64.0,
+    "peak_fan_level": 10,
+    "thermal_violations": [],
+    "load_scope": "complete engine construction"
+  },
+  "raw_files_sha256": {
+    "native.jsonl": "800b97ccf899816c74ee1f239787e68ce9c404f01504bdd7bddcb354225c374b",
+    "original.jsonl": "109b78306d1cdb3e908b238658d0181bc8734efc54a3221425cb0205937fc23c",
+    "comparison-run.json": "1742d5a088dc987cd4a8f5a1cc31c7a183a94e9fe2e414bb17613b1b24f1dc2c",
+    "native/result.json": "e2abf5dcf70c8f96166cbe0887a9e886f073a747afca21d43cfecf5d65b95bd0",
+    "original/result.json": "d4498414d540bec30e6a07f139c479d7009a6fd9049fde945a3deb0861f9d672"
+  },
+  "closure": {
+    "lease_free": true,
+    "lease": [
+      66306,
+      35395086
+    ],
+    "clients": "",
+    "owned_identities_live": []
+  },
+  "local_evidence": "evidence/native-original-530a5a66-r1/r3"
+}

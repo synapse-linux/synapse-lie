@@ -7,10 +7,11 @@ source audits or frontend work. Numerical and performance acceptance stays open.
 
 The complete current native `synapse-lie-bench` now compiles and links on the
 dedicated Spark (GCC 13.3 / CUDA 13.3, SM121, Release, two build jobs).
-The final incremental build exits 0 without warnings; no model tests ran.
-Missing original overloads, CUDA declarations and a duplicate kernel symbol are
-fixed. Whole-model numerical and performance comparison is next;
-see [progress](docs/PROGRESS.md). Earlier per-block compilation deferrals below
+The first complete native/original AR comparison now also exits 0 on both paths:
+8192 physical prompt tokens, a 262144-token window and 2048 generated tokens.
+Native/original prefill measures 2427/2208 tok/s and decode 29.0/33.0 tok/s in
+this single case, but generated IDs diverge at token 3. Numerical/performance
+acceptance remains open; see [progress](docs/PROGRESS.md). Earlier per-block compilation deferrals below
 describe historical source checkpoints, superseded by this integrated build.
 
 Inference conversion now shares Triton-derived FP32 exp/division/sigmoid/SiLU
