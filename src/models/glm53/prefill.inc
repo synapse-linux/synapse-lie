@@ -4,7 +4,7 @@
  * No GPU work, weights, profiles or admission is performed by host planning. */
 static lie_status batch_matrix(lie_glm53_session *s,unsigned layer,
     lie_glm53_role role,buffer *out,const buffer *x,uint32_t tokens,
-    int routed,int unique,lie_error *e) {
+    int routed,int unique,const lie_glm53_gpu_routes_ticket *ticket,lie_error *e) {
     const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,role);
     if(!t || t->rank<2 || t->rank>3)
         return fail(e,LIE_BACKEND_FAILED,"Missing Flash batched matrix binding");
@@ -17,10 +17,14 @@ static lie_status batch_matrix(lie_glm53_session *s,unsigned layer,
             (uint32_t)t->ne[1],tokens,routed?288:1,routed?8:1,
             (uint32_t)unique,0,&p,e);
         if(status!=LIE_OK)return status;
-        if(p.scratch_bytes>s->batch_plan.bytes[GB_SCRATCH])
+        if(((p.packed_bytes+255u)&~(size_t)255u)>s->batch_plan.bytes[GB_SCRATCH])
             return fail(e,LIE_RESOURCE_LIMIT,"Flash batched matrix scratch exceeds plan");
+        if(routed) {
+            const lie_glm53_mmq_projection d={p,out,w};
+            return lie_glm53_gpu_qwen_mmq_group(s->gpu,s->batch[GB_SCRATCH],x,&d,1,ticket,e);
+        }
         return lie_glm53_gpu_qwen_mmq(s->gpu,&p,out,s->batch[GB_SCRATCH],w,x,
-            routed?s->batch[GB_ROUTE_IDS]:NULL,e);
+            NULL,e);
     }
     if(routed || unique || t->rank!=2)
         return fail(e,LIE_UNSUPPORTED,"Unsupported Flash batched fallback projection");
@@ -29,8 +33,24 @@ static lie_status batch_matrix(lie_glm53_session *s,unsigned layer,
     return lie_glm53_gpu_matrix_batch(s->gpu,out,w,t->type,
         (uint32_t)t->ne[0],(uint32_t)t->ne[1],1,x,tokens,e);
 }
+static lie_status batch_matrix_pair(lie_glm53_session *s,unsigned layer,
+    lie_glm53_role a,lie_glm53_role b,buffer *out_a,buffer *out_b,const buffer *x,
+    uint32_t tokens,int routed,const lie_glm53_gpu_routes_ticket *ticket,lie_error *e) {
+    const lie_gguf_tensor *t[2]={lie_glm53_weight(s->model,layer,a),lie_glm53_weight(s->model,layer,b)};
+    buffer *out[2]={out_a,out_b};const lie_glm53_role role[2]={a,b};
+    lie_glm53_mmq_projection d[2];
+    for(unsigned i=0;i<2;++i) {
+        if(!t[i] || t[i]->rank!=(routed?3u:2u) || (routed && t[i]->ne[2]!=288))
+            return fail(e,LIE_BACKEND_FAILED,"Missing Flash paired matrix binding");
+        lie_status status=lie_glm53_mmq_plan_make(t[i]->type,(uint32_t)t[i]->ne[0],
+            (uint32_t)t[i]->ne[1],tokens,routed?288:1,routed?8:1,0,0,&d[i].plan,e);
+        if(status!=LIE_OK)return status;
+        d[i].out=out[i];d[i].weights=s->weights[layer][role[i]];
+    }
+    return lie_glm53_gpu_qwen_mmq_group(s->gpu,s->batch[GB_SCRATCH],x,d,2,ticket,e);
+}
 #define BD(call) do {lie_status bs=(call);if(bs!=LIE_OK)return bs;} while(0)
-#define BM(role,out,x) batch_matrix(s,layer,(role),b[(out)],b[(x)],n,0,0,e)
+#define BM(role,out,x) batch_matrix(s,layer,(role),b[(out)],b[(x)],n,0,0,NULL,e)
 static lie_status batch_hc_pre(lie_glm53_session *s,unsigned layer,
     buffer *residual,int ffn,uint32_t n,lie_error *e) {
     buffer **b=s->batch;
@@ -46,7 +66,8 @@ static lie_status batch_hc_pre(lie_glm53_session *s,unsigned layer,
 }
 static lie_status batch_kda(lie_glm53_session *s,unsigned layer,uint32_t n,lie_error *e) {
     buffer **b=s->batch;
-    BD(BM(LIE_GLM53_KDA_Q,GB_Q,GB_NORM));BD(BM(LIE_GLM53_KDA_K,GB_K,GB_NORM));
+    BD(batch_matrix_pair(s,layer,LIE_GLM53_KDA_Q,LIE_GLM53_KDA_K,
+        b[GB_Q],b[GB_K],b[GB_NORM],n,0,NULL,e));
     BD(BM(LIE_GLM53_KDA_V,GB_V,GB_NORM));BD(BM(LIE_GLM53_KDA_F_A,GB_LOWRANK,GB_NORM));
     BD(BM(LIE_GLM53_KDA_F_B,GB_GATE,GB_LOWRANK));BD(BM(LIE_GLM53_KDA_BETA,GB_BETA,GB_NORM));
     BD(BM(LIE_GLM53_KDA_G_A,GB_LOWRANK,GB_NORM));BD(BM(LIE_GLM53_KDA_G_B,GB_OUT_GATE,GB_LOWRANK));
@@ -86,22 +107,25 @@ static lie_status batch_dsa(lie_glm53_session *s,unsigned layer,
 static lie_status batch_ffn(lie_glm53_session *s,unsigned layer,uint32_t n,lie_error *e) {
     buffer **b=s->batch;
     if(layer<3) {
-        BD(BM(LIE_GLM53_FFN_GATE,GB_FF_GATE,GB_NORM));
-        BD(BM(LIE_GLM53_FFN_UP,GB_FF_UP,GB_NORM));
+        BD(batch_matrix_pair(s,layer,LIE_GLM53_FFN_GATE,LIE_GLM53_FFN_UP,
+            b[GB_FF_GATE],b[GB_FF_UP],b[GB_NORM],n,0,NULL,e));
         BD(lie_glm53_gpu_swiglu_batch(s->gpu,b[GB_FF_MID],b[GB_FF_GATE],b[GB_FF_UP],n*12288,e));
         return BM(LIE_GLM53_FFN_DOWN,GB_FFN,GB_FF_MID);
     }
-    BD(BM(LIE_GLM53_FFN_GATE_SHEXP,GB_FF_GATE,GB_NORM));
-    BD(BM(LIE_GLM53_FFN_UP_SHEXP,GB_FF_UP,GB_NORM));
+    BD(batch_matrix_pair(s,layer,LIE_GLM53_FFN_GATE_SHEXP,LIE_GLM53_FFN_UP_SHEXP,
+        b[GB_FF_GATE],b[GB_FF_UP],b[GB_NORM],n,0,NULL,e));
     BD(lie_glm53_gpu_swiglu_batch(s->gpu,b[GB_FF_MID],b[GB_FF_GATE],b[GB_FF_UP],n*2048,e));
     BD(BM(LIE_GLM53_FFN_DOWN_SHEXP,GB_SHARED,GB_FF_MID));
     BD(BM(LIE_GLM53_FFN_GATE_INP,GB_ROUTE_LOGITS,GB_NORM));
     BD(lie_glm53_gpu_route_batch(s->gpu,b[GB_ROUTE_IDS],b[GB_ROUTE_WEIGHTS],
         b[GB_FAULT],b[GB_ROUTE_LOGITS],s->weights[layer][LIE_GLM53_EXP_PROBS_B_BIAS],n,e));
-    BD(batch_matrix(s,layer,LIE_GLM53_FFN_GATE_EXPS,b[GB_FF_GATE],b[GB_NORM],n,1,0,e));
-    BD(batch_matrix(s,layer,LIE_GLM53_FFN_UP_EXPS,b[GB_FF_UP],b[GB_NORM],n,1,0,e));
+    lie_glm53_gpu_routes_ticket ticket;
+    BD(lie_glm53_gpu_routes_begin(s->gpu,b[GB_MAPS],b[GB_ROUTE_IDS],n,288,8,&ticket,e));
+    BD(batch_matrix_pair(s,layer,LIE_GLM53_FFN_GATE_EXPS,LIE_GLM53_FFN_UP_EXPS,
+        b[GB_FF_GATE],b[GB_FF_UP],b[GB_NORM],n,1,&ticket,e));
     BD(lie_glm53_gpu_swiglu_batch(s->gpu,b[GB_FF_MID],b[GB_FF_GATE],b[GB_FF_UP],n*8*2048,e));
-    BD(batch_matrix(s,layer,LIE_GLM53_FFN_DOWN_EXPS,b[GB_EXPERT],b[GB_FF_MID],n,1,1,e));
+    BD(batch_matrix(s,layer,LIE_GLM53_FFN_DOWN_EXPS,b[GB_EXPERT],b[GB_FF_MID],n,1,1,&ticket,e));
+    BD(lie_glm53_gpu_routes_end(s->gpu,&ticket,e));
     return lie_glm53_gpu_combine_batch(s->gpu,b[GB_FFN],b[GB_EXPERT],
         b[GB_ROUTE_WEIGHTS],b[GB_SHARED],n,e);
 }

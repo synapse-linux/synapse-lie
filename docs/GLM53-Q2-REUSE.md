@@ -17,9 +17,9 @@ implementation; they do not satisfy the requested optimized integration.
 
 | Required coverage | Current implementation | Work before another performance trial |
 |---|---|---|
-| Reuse LIE/Qwen's matching quantized numerical paths | Default-OFF BATCH_PREFILL now schedules dense/routed MMQ in the C17 layer graph | Share matrix packing/maps and qualify ragged tiled arithmetic |
+| Reuse LIE/Qwen's matching quantized numerical paths | BATCH_PREFILL schedules dense/routed MMQ; matching gate/up and Q/K share packed input | Qualify actual grouped/ragged matrix arithmetic and further matching Q8 head reuse |
 | Efficient prefill | Candidate evaluates blocks up to2048 tokens layer-wise with reusable buffers and causal KDA/DSA state | Review head projections/mHC/selector and qualify persistent state |
-| Routed expert execution | Candidate keeps IDs/weights on device, groups token/slot assignments and combines eight slots in order | Review conservative routed grid and prepared-input reuse; vector decode still transfers host selection |
+| Routed expert execution | Candidate prepares device maps once per MoE layer for gate/up/down, with scoped epochs and ordered eight-slot sums | Review conservative routed grid and qualify prepared maps; vector decode still transfers host selection |
 | Inference scheduling | Default path completes each wrapper; optional token submission scopes have host checks only | Apply dependencies to the actual adapted graph; preserve completed public results and cancellation/error retirement |
 | Flash-specific gaps, ordered references | KDA is not Qwen GDN; direct mHC differs from Qwen low-rank mHC | Inspect Gufo DeepSeek for mHC/MoE/latent attention first; use kyuz0 Flash only for recorded uncovered operations |
 | Preserve model quality | Original stored formats remain unchanged, but Q8_1 activation arithmetic differs from F32 and the128-token continuation differs | Keep the candidate opt-in; matching the newer control is not no-degradation acceptance |

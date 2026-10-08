@@ -32,6 +32,14 @@ copied. Existing numerical notices and original upstream receipts remain.
 Source/host scope is recorded in
 [batch qualification](config/glm53-batch-prefill-qualification.json).
 
+Prepared matrix groups and scoped maps extend first-party C17 planning and
+launch bookkeeping. The selected Qwen quantization, MMQ and three-pass map
+kernel bodies remain unchanged; no new upstream executor or numerical code
+is imported. Qwen's retained prepared-input and compact-route launch sites
+inform the reuse policy, while Flash retains its own epilogues and state.
+Group/map layout, guard and offline host scope are recorded in
+[prepared qualification](config/glm53-prepared-mmq-qualification.json).
+
 The separate matrix subset now preserves the same qualified Qwen tier's WMMA/
 MMQ device templates, tiled activation quantizer and stable three-pass routed
 map kernels. Exact extracts/dependencies, six selected files/224749 bytes,

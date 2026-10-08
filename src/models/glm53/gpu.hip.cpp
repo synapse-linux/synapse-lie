@@ -24,6 +24,9 @@ struct lie_glm53_gpu {
     lie_glm53_gpu_buffer *buffers;
     bool failed;
     bool submission_scope;
+    uint64_t routes_epoch;
+    lie_glm53_mmq_routes routes_plan;
+    lie_glm53_gpu_buffer *routes_buffer;
 };
 static lie_status fail(lie_error *e, lie_status status, const char *message) {
     if (e) std::snprintf(e->message,sizeof(e->message),"%s",message);
@@ -52,6 +55,7 @@ extern "C" lie_status lie_glm53_gpu_scope_end(lie_glm53_gpu *g,lie_error *e) {
     /* Drain even when an earlier launch poisoned the context. All buffers and
      * the original mapped weights remain owned until this wait or close. */
     hipError_t rc=hipStreamSynchronize(g->stream);g->submission_scope=false;
+    g->routes_buffer=nullptr;
     lie_status status=checked(g,rc,e);if(status!=LIE_OK)return status;
     return g->failed?fail(e,LIE_BACKEND_FAILED,"GLM GPU context is poisoned"):LIE_OK;
 }

@@ -71,6 +71,97 @@ void dispatch(hipStream_t stream,const lie_glm53_mmq_plan &p,const void *w,
 }
 }
 
+extern "C" int lie_glm53_qwen_mmq_routes_launch(void *opaque,
+    const lie_glm53_mmq_routes *plan,const int32_t *ids,void *maps) {
+    using namespace glm53_qwen_mmq;
+    lie_glm53_mmq_routes p;
+    if(!opaque || !plan || !ids || !maps ||
+       lie_glm53_mmq_routes_make(plan->tokens,plan->experts,plan->slots,&p,nullptr)!=LIE_OK)
+        return static_cast<int>(hipErrorInvalidValue);
+    hipStream_t stream=static_cast<hipStream_t>(opaque);
+    auto at=[&](size_t offset){return reinterpret_cast<int32_t *>(static_cast<char *>(maps)+offset);};
+    int32_t *src=at(p.ids_src_offset),*dst=at(p.ids_dst_offset),*bounds=at(p.bounds_offset);
+    int32_t *ranks=at(p.ranks_offset),*counts=at(p.counts_offset);
+    hipError_t rc=hipMemsetAsync(src,0,p.assignments*sizeof(int32_t),stream);
+    if(rc==hipSuccess)rc=hipMemsetAsync(dst,0,p.assignments*sizeof(int32_t),stream);
+    if(rc!=hipSuccess)return static_cast<int>(rc);
+    hipLaunchKernelGGL(mm_ids_rank_kernel,dim3(p.id_blocks),dim3(256),
+        (p.experts+1)*8*sizeof(int32_t),stream,ids,ranks,counts,
+        p.assignments,p.experts,p.slots,p.slots);
+    rc=hipGetLastError();if(rc!=hipSuccess)return static_cast<int>(rc);
+    hipLaunchKernelGGL(mm_ids_bounds_kernel,dim3(1),dim3(1024),
+        (p.experts+1)*sizeof(int32_t),stream,counts,bounds,p.id_blocks,p.experts);
+    rc=hipGetLastError();if(rc!=hipSuccess)return static_cast<int>(rc);
+    /* Shared source is token, destination is token*slots+slot. Down's unique
+     * input uses destination directly, exactly as the original unique scatter. */
+    hipLaunchKernelGGL(mm_ids_scatter_kernel,dim3(p.id_blocks),dim3(256),0,stream,
+        ids,ranks,counts,bounds,src,dst,p.assignments,p.experts,p.slots,1,p.slots,1);
+    return static_cast<int>(hipGetLastError());
+}
+extern "C" int lie_glm53_qwen_mmq_pack_launch(void *opaque,
+    const lie_glm53_mmq_plan *plan,const float *input,
+    const lie_glm53_mmq_routes *routes,const void *maps,void *scratch) {
+    using namespace glm53_qwen_mmq;
+    lie_glm53_mmq_plan p;lie_glm53_mmq_routes r;
+    if(!opaque || !plan || !input || !scratch ||
+       lie_glm53_mmq_plan_make(plan->type,plan->columns,plan->rows,plan->tokens,
+        plan->experts,plan->slots,plan->unique_inputs,plan->tile_columns,&p,nullptr)!=LIE_OK)
+        return static_cast<int>(hipErrorInvalidValue);
+    const int32_t *src=nullptr;
+    if(p.experts>1) {
+        if(!routes || !maps || lie_glm53_mmq_routes_make(routes->tokens,routes->experts,
+            routes->slots,&r,nullptr)!=LIE_OK || r.tokens!=p.tokens ||
+            r.experts!=p.experts || r.slots!=p.slots)return static_cast<int>(hipErrorInvalidValue);
+        src=reinterpret_cast<const int32_t *>(static_cast<const char *>(maps)+
+            (p.unique_inputs?r.ids_dst_offset:r.ids_src_offset));
+    }else if(routes || maps)return static_cast<int>(hipErrorInvalidValue);
+    hipStream_t stream=static_cast<hipStream_t>(opaque);
+    hipError_t rc=hipMemsetAsync(static_cast<char *>(scratch)+p.packed_bytes-80*sizeof(block_q8_1_mmq),
+        0,80*sizeof(block_q8_1_mmq),stream);
+    if(rc!=hipSuccess)return static_cast<int>(rc);
+    const dim3 grid(p.assignments,(p.columns+511)/512,1),block(128);
+    switch(p.type) {
+    case 8:case 16:
+        hipLaunchKernelGGL((quantize_mmq_q8_1<MMQ_Q8_1_DS_LAYOUT_D4>),grid,block,0,stream,
+            input,src,scratch,p.columns,p.columns,0,0,p.columns,p.assignments,1);break;
+    case 12:
+        hipLaunchKernelGGL((quantize_mmq_q8_1<MMQ_Q8_1_DS_LAYOUT_DS4>),grid,block,0,stream,
+            input,src,scratch,p.columns,p.columns,0,0,p.columns,p.assignments,1);break;
+    case 10:
+        hipLaunchKernelGGL((quantize_mmq_q8_1<MMQ_Q8_1_DS_LAYOUT_D2S6>),grid,block,0,stream,
+            input,src,scratch,p.columns,p.columns,0,0,p.columns,p.assignments,1);break;
+    }
+    return static_cast<int>(hipGetLastError());
+}
+extern "C" int lie_glm53_qwen_mmq_project_launch(void *opaque,
+    const lie_glm53_mmq_plan *plan,const void *weights,const void *packed,
+    const lie_glm53_mmq_routes *routes,const void *maps,float *output) {
+    using namespace glm53_qwen_mmq;
+    lie_glm53_mmq_plan p;lie_glm53_mmq_routes r;
+    if(!opaque || !plan || !weights || !packed || !output ||
+       lie_glm53_mmq_plan_make(plan->type,plan->columns,plan->rows,plan->tokens,
+        plan->experts,plan->slots,plan->unique_inputs,plan->tile_columns,&p,nullptr)!=LIE_OK)
+        return static_cast<int>(hipErrorInvalidValue);
+    const int32_t *dst=nullptr,*bounds=nullptr;
+    hipStream_t stream=static_cast<hipStream_t>(opaque);
+    if(p.experts>1) {
+        if(!routes || !maps || lie_glm53_mmq_routes_make(routes->tokens,routes->experts,
+            routes->slots,&r,nullptr)!=LIE_OK || r.tokens!=p.tokens ||
+            r.experts!=p.experts || r.slots!=p.slots)return static_cast<int>(hipErrorInvalidValue);
+        dst=reinterpret_cast<const int32_t *>(static_cast<const char *>(maps)+r.ids_dst_offset);
+        bounds=reinterpret_cast<const int32_t *>(static_cast<const char *>(maps)+r.bounds_offset);
+        hipError_t rc=hipMemsetAsync(output,0,p.output_bytes,stream);
+        if(rc!=hipSuccess)return static_cast<int>(rc);
+    }else if(routes || maps)return static_cast<int>(hipErrorInvalidValue);
+    switch(p.type) {
+    case 8:dispatch<GGML_TYPE_Q8_0>(stream,p,weights,packed,dst,bounds,output);break;
+    case 10:dispatch<GGML_TYPE_Q2_K>(stream,p,weights,packed,dst,bounds,output);break;
+    case 12:dispatch<GGML_TYPE_Q4_K>(stream,p,weights,packed,dst,bounds,output);break;
+    case 16:dispatch<GGML_TYPE_IQ2_XXS>(stream,p,weights,packed,dst,bounds,output);break;
+    }
+    return static_cast<int>(hipGetLastError());
+}
+
 extern "C" int lie_glm53_qwen_mmq_launch(void *opaque,
     const lie_glm53_mmq_plan *plan,const void *weights,const float *input,
     const int32_t *ids,void *scratch,float *output) {

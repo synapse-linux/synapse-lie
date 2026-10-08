@@ -1,4 +1,101 @@
 /* SPDX-License-Identifier: MIT */
+extern "C" lie_status lie_glm53_gpu_routes_begin(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *maps,const lie_glm53_gpu_buffer *ids,
+    uint32_t tokens,uint32_t experts,uint32_t slots,
+    lie_glm53_gpu_routes_ticket *ticket,lie_error *e) {
+    lie_status s=owned(g,e);if(s!=LIE_OK)return s;
+#if !LIE_GLM53_QWEN_MMQ
+    (void)maps;(void)ids;(void)tokens;(void)experts;(void)slots;(void)ticket;
+    return fail(e,LIE_UNSUPPORTED,"GLM Qwen matrix candidate is not compiled");
+#else
+    if(!ticket || !g->submission_scope || g->routes_buffer || g->routes_epoch==UINT64_MAX)
+        return fail(e,LIE_INVALID,"Invalid GLM expert map lifetime");
+    lie_glm53_mmq_routes r;
+    s=lie_glm53_mmq_routes_make(tokens,experts,slots,&r,e);if(s!=LIE_OK)return s;
+    if(!has(g,maps,r.bytes,true) || !has(g,ids,r.assignments*4ull) ||
+       overlaps(maps,ids) || (reinterpret_cast<uintptr_t>(maps->data)&15) ||
+       (reinterpret_cast<uintptr_t>(ids->data)&3))
+        return fail(e,LIE_INVALID,"Invalid GLM expert map buffers");
+    s=checked(g,static_cast<hipError_t>(lie_glm53_qwen_mmq_routes_launch(g->stream,&r,
+        reinterpret_cast<const int32_t *>(ids->data),maps->data)),e);
+    if(s!=LIE_OK)return s;
+    ++g->routes_epoch;g->routes_plan=r;g->routes_buffer=maps;
+    *ticket={g,g->routes_epoch};return LIE_OK;
+#endif
+}
+extern "C" lie_status lie_glm53_gpu_routes_end(lie_glm53_gpu *g,
+    const lie_glm53_gpu_routes_ticket *ticket,lie_error *e) {
+    lie_status s=owned(g,e);if(s!=LIE_OK)return s;
+    if(!g->submission_scope || !lie_glm53_routes_ticket_valid(g,ticket,
+        g->routes_epoch,g->routes_buffer!=nullptr))
+        return fail(e,LIE_INVALID,"Stale GLM expert map ticket");
+    /* All consumers have been admitted in FIFO order. The next preparation
+     * may overwrite maps only after those consumers; scope_end/close drain. */
+    g->routes_buffer=nullptr;return LIE_OK;
+}
+extern "C" lie_status lie_glm53_gpu_qwen_mmq_group(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *input,
+    const lie_glm53_mmq_projection *projection,uint32_t count,
+    const lie_glm53_gpu_routes_ticket *ticket,lie_error *e) {
+    lie_status s=owned(g,e);if(s!=LIE_OK)return s;
+#if !LIE_GLM53_QWEN_MMQ
+    (void)scratch;(void)input;(void)projection;(void)count;(void)ticket;
+    return fail(e,LIE_UNSUPPORTED,"GLM Qwen matrix candidate is not compiled");
+#else
+    if(!projection || !count || count>LIE_GLM53_MMQ_MAX_PROJECTIONS)
+        return fail(e,LIE_INVALID,"Invalid GLM matrix projection group");
+    lie_glm53_mmq_plan plans[LIE_GLM53_MMQ_MAX_PROJECTIONS];
+    for(uint32_t i=0;i<count;++i)plans[i]=projection[i].plan;
+    lie_glm53_mmq_group group;
+    s=lie_glm53_mmq_group_make(plans,count,&group,e);if(s!=LIE_OK)return s;
+    const lie_glm53_mmq_routes *routes=nullptr;
+    const lie_glm53_gpu_buffer *maps=nullptr;
+    if(group.plan[0].experts>1) {
+        if(!g->submission_scope || !lie_glm53_routes_ticket_valid(g,ticket,
+            g->routes_epoch,g->routes_buffer!=nullptr) || group.plan[0].tokens!=g->routes_plan.tokens ||
+           group.plan[0].experts!=g->routes_plan.experts || group.plan[0].slots!=g->routes_plan.slots)
+            return fail(e,LIE_INVALID,"Stale or incompatible GLM matrix expert map");
+        routes=&g->routes_plan;maps=g->routes_buffer;
+    }else if(ticket)return fail(e,LIE_INVALID,"Unexpected dense GLM matrix map ticket");
+    if(!has(g,scratch,group.scratch_bytes,true) ||
+       !has(g,input,group.plan[0].input_bytes) || overlaps(scratch,input) ||
+       overlaps(scratch,g->routes_buffer) || overlaps(input,g->routes_buffer) ||
+       (reinterpret_cast<uintptr_t>(scratch->data)&15) ||
+       (reinterpret_cast<uintptr_t>(input->data)&15))
+        return fail(e,LIE_INVALID,"Invalid GLM prepared matrix input");
+    /* Validate the complete group, including cross-projection weight/output
+     * aliases and active maps, before the first packing or launch. */
+    for(uint32_t i=0;i<count;++i) {
+        const auto &d=projection[i];const auto &p=group.plan[i];
+        if(!has(g,d.out,p.output_bytes,true) || !has(g,d.weights,p.weight_bytes) ||
+           (reinterpret_cast<uintptr_t>(d.weights->data)&3) ||
+           overlaps(d.out,input) || overlaps(d.out,scratch) ||
+           overlaps(d.out,g->routes_buffer) || overlaps(d.weights,g->routes_buffer) ||
+           overlaps(scratch,d.weights))
+            return fail(e,LIE_INVALID,"Invalid GLM prepared matrix buffers");
+        for(uint32_t j=0;j<count;++j)
+            if(overlaps(d.out,projection[j].weights) ||
+               (i!=j && overlaps(d.out,projection[j].out)))
+                return fail(e,LIE_INVALID,"Aliased GLM matrix projection group");
+    }
+    uint32_t previous_layout=UINT32_MAX;
+    for(uint32_t n=0;n<count;++n) {
+        const uint32_t i=group.order[n];const auto &p=group.plan[i];
+        if(group.layout[i]!=previous_layout) {
+            s=checked(g,static_cast<hipError_t>(lie_glm53_qwen_mmq_pack_launch(g->stream,
+                &p,input->data,routes,maps?maps->data:nullptr,scratch->data)),e);
+            if(s!=LIE_OK)return s;
+            previous_layout=group.layout[i];
+        }
+        s=checked(g,static_cast<hipError_t>(lie_glm53_qwen_mmq_project_launch(g->stream,
+            &p,projection[i].weights->data,scratch->data,routes,maps?maps->data:nullptr,
+            projection[i].out->data)),e);
+        if(s!=LIE_OK)return s;
+    }
+    return complete(g,e);
+#endif
+}
+
 extern "C" lie_status lie_glm53_gpu_qwen_mmq(lie_glm53_gpu *g,
     const lie_glm53_mmq_plan *plan,lie_glm53_gpu_buffer *out,
     lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *weights,
@@ -22,7 +119,9 @@ extern "C" lie_status lie_glm53_gpu_qwen_mmq(lie_glm53_gpu *g,
        (ids && (reinterpret_cast<uintptr_t>(ids->data)&3)) ||
        overlaps(out,scratch) || overlaps(out,weights) || overlaps(out,input) ||
        overlaps(out,ids) || overlaps(scratch,weights) ||
-       overlaps(scratch,input) || overlaps(scratch,ids))
+       overlaps(scratch,input) || overlaps(scratch,ids) ||
+       overlaps(out,g->routes_buffer) || overlaps(scratch,g->routes_buffer) ||
+       overlaps(input,g->routes_buffer) || overlaps(weights,g->routes_buffer))
         return fail(e,LIE_INVALID,"Invalid GLM matrix workspace buffers");
     s=checked(g,static_cast<hipError_t>(lie_glm53_qwen_mmq_launch(g->stream,&p,
         weights->data,input->data,ids?reinterpret_cast<const int32_t *>(ids->data):nullptr,

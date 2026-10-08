@@ -22,6 +22,29 @@ typedef struct lie_glm53_mmq_plan {
     size_t ranks_offset, counts_offset;
 } lie_glm53_mmq_plan;
 
+#define LIE_GLM53_MMQ_MAX_PROJECTIONS 16u
+enum { LIE_GLM53_MMQ_D4,LIE_GLM53_MMQ_DS4,LIE_GLM53_MMQ_D2S6 };
+/* Maps have no dependence on K, weight type or shared/unique input geometry.
+ * ids_dst is also the unique-down input row; ids_src is the shared input row.
+ * One ordered preparation can serve gate/up/down with separate packed scratch. */
+typedef struct lie_glm53_mmq_routes {
+    uint32_t tokens,experts,slots,assignments,id_blocks;
+    size_t ids_src_offset,ids_dst_offset,bounds_offset,ranks_offset,counts_offset,bytes;
+} lie_glm53_mmq_routes;
+lie_status lie_glm53_mmq_routes_make(uint32_t tokens,uint32_t experts,uint32_t slots,
+    lie_glm53_mmq_routes *,lie_error *);
+/* Canonical plans; independent outputs may be grouped by compatible original
+ * tiled activation encoding. Stable first-seen family order, no allocation.
+ * Caller validates all buffer aliases before any preparation or projection. */
+typedef struct lie_glm53_mmq_group {
+    lie_glm53_mmq_plan plan[LIE_GLM53_MMQ_MAX_PROJECTIONS];
+    uint32_t count,families,order[LIE_GLM53_MMQ_MAX_PROJECTIONS];
+    uint32_t layout[LIE_GLM53_MMQ_MAX_PROJECTIONS];
+    size_t scratch_bytes;
+} lie_glm53_mmq_group;
+lie_status lie_glm53_mmq_group_make(const lie_glm53_mmq_plan *,uint32_t count,
+    lie_glm53_mmq_group *,lie_error *);
+
 lie_status lie_glm53_mmq_plan_make(uint32_t type, uint32_t columns,
     uint32_t rows, uint32_t tokens, uint32_t experts, uint32_t slots,
     uint32_t unique_inputs, uint32_t tile_columns,
@@ -36,6 +59,14 @@ lie_status lie_glm53_mmq_plan_make(uint32_t type, uint32_t columns,
 int lie_glm53_qwen_mmq_launch(void *stream, const lie_glm53_mmq_plan *plan,
     const void *weights, const float *input, const int32_t *ids,
     void *scratch, float *output);
+/* Explicit launch-only prepared operations. No opaque cache/executor or map
+ * allocation. Map/scratch regions are independent and live through completion. */
+int lie_glm53_qwen_mmq_routes_launch(void *,const lie_glm53_mmq_routes *,
+    const int32_t *ids,void *maps);
+int lie_glm53_qwen_mmq_pack_launch(void *,const lie_glm53_mmq_plan *,const float *,
+    const lie_glm53_mmq_routes *,const void *maps,void *packed);
+int lie_glm53_qwen_mmq_project_launch(void *,const lie_glm53_mmq_plan *,const void *weights,
+    const void *packed,const lie_glm53_mmq_routes *,const void *maps,float *out);
 
 #ifdef __cplusplus
 }

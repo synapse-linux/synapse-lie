@@ -34,8 +34,13 @@ lie_status lie_glm53_batch_plan_make(uint32_t context,uint32_t tokens,
         lie_status s=lie_glm53_mmq_plan_make(geometry[i][0],geometry[i][1],
             geometry[i][2],tokens,geometry[i][3],geometry[i][4],geometry[i][5],0,&m,e);
         if(s!=LIE_OK)return s;
-        if(m.scratch_bytes>p.bytes[GB_SCRATCH])p.bytes[GB_SCRATCH]=m.scratch_bytes;
+        size_t packed=(m.packed_bytes+255u)&~(size_t)255u;
+        if(packed>p.bytes[GB_SCRATCH])p.bytes[GB_SCRATCH]=packed;
     }
+    lie_glm53_mmq_routes routes;
+    lie_status status=lie_glm53_mmq_routes_make(tokens,288,8,&routes,e);
+    if(status!=LIE_OK)return status;
+    p.bytes[GB_MAPS]=routes.bytes;
     for(unsigned i=0;i<GB_BUFFERS;++i) {
         if(!p.bytes[i] || p.bytes[i]>UINT64_C(2147483648) ||
            p.total_bytes>SIZE_MAX-p.bytes[i])return LIE_RESOURCE_LIMIT;

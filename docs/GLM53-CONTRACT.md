@@ -3,7 +3,11 @@
 
 The new default-OFF layer-wise prefill composition is described in
 [GLM53-BATCH-PREFILL](GLM53-BATCH-PREFILL.md). It owns43 bounded reusable device
-buffers and publishes position/logits only after the whole suffix completes.
+buffers at its initial7f733d47 checkpoint and publishes position/logits only
+after the whole suffix completes. Prepared-map reuse now separates maps from
+packed activations in44 buffers, with scoped owner/epoch tickets. End/replacement/
+scope completion invalidates tickets; CPU guards are host-qualified, actual
+GPU retirement remains unqualified. The planned total bytes are unchanged.
 session_bytes retains its persistent-state estimate; deferred_workspace_bytes
 reports the batch workspace reserved at sequence creation. Host staging,
 registration and HIP overhead remain separate. Planning/host gates establish

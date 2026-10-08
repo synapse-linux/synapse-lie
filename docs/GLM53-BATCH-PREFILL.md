@@ -36,7 +36,7 @@ and publishes no partial result. Decode retains the saved vector graph.
 
 ## Resources and host qualification
 
-C17 plans43 reusable device buffers at session open; layer execution creates
+C17 now plans44 reusable device buffers at session open; layer execution creates
 no views, handles or device allocations. The batch-only plan is reported in
 lie_model_info.deferred_workspace_bytes. session_bytes retains the persistent
 state estimate. Host staging, original scalar buffers and registration/HIP
@@ -46,17 +46,41 @@ does not establish actual memory fit or successful context1M inference.
 
 Offline local Release builds the CLI and existing synapse-lie-bench with
 explicit gfx1151 architecture and no GPU query/run. Candidate/default-OFF
-focused CTest5/5 and native ASan/UBSan/LSan5/5 pass, leak detection enabled,
-no suppressions. Resource2022 and invocation33285 checks cover blocks
+focused CTest6/6 and native ASan/UBSan/LSan6/6 pass, leak detection enabled,
+no suppressions. Resource2136 and invocation38036 checks cover blocks
 2048/2048/3, later suffix7, whole-input rejection, persistent state reuse,
 zero descriptor growth, fault/NaN/cancel/second-chunk failure and every new
 device allocation refusal. Mocks evaluate no numerical model or original
-weights. [Commands, hashes and limits](../config/glm53-batch-prefill-qualification.json).
+weights. Prepared layout/ticket guard adds220 checks. Failures inside routed
+gate/up and unique down also force scope retirement of the active maps.
+[Prepared-input commands and limits](../config/glm53-prepared-mmq-qualification.json).
+The initial graph qualification remains
+[separate](../config/glm53-batch-prefill-qualification.json).
+
+## Explicit prepared-input and map lifetime
+
+Matching Q/K, dense/shared gate/up and routed IQ2 gate/up now prepare one input
+per compatible encoding family. D4 serves Q8_0/IQ2_XXS, DS4 serves Q4_K and
+D2S6 serves Q2_K; the formats are not mixed. Groups contain up to16 independent
+outputs and validate all extents, cross-projection aliases and active maps
+before packing. First-seen family order remains stable.
+
+Each of the42 MoE layers prepares the original three-pass maps once, in a
+separate owned buffer. Shared source rows select token; destination rows select
+token*8+slot and also select unique down inputs. This is the same mapping as
+the original two scatter geometries. Packed scratch can be reused while the
+immutable maps persist until the last down consumer is submitted. Scoped owner/
+epoch tickets prevent reuse after end/replacement/scope completion or on another
+context. Failed/cancelled scopes drain and retire the ticket before close.
+
+The C17 dispatch therefore removes121 duplicate packs and84 three-pass map
+preparations per completed block relative to7f733d47. These are source/mock
+operation counts, not measured GPU launch/time savings. The mapped arithmetic
+and tiled kernels remain the exact selected numerical bodies. All new GPU
+output/map/state/quality gates remain open; the owner hold is unchanged.
 
 ## Remaining work before GPU trials
 
-- Share compatible matrix gate/up packing and routed maps; current calls
-  rebuild them separately. Vector preparation already shares input.
 - Review the conservative routed grid against real Flash buckets. The copied
   grid-stride alternative was not a Q2 gain; no GLM gain is inferred.
 - Reuse Q8 tiled arithmetic for strided per-head projections, review mHC

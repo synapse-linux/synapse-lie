@@ -12,7 +12,9 @@ static lie_status graph_record(const char *);
 static unsigned graph_calls,inject_call,blocks,block_tokens,expected_position;
 static unsigned kda_calls,dsa_calls,route_calls,routed_calls,unique_calls,head_calls;
 static unsigned fault_reads,logit_reads,writes;
+static unsigned map_begins,map_ends,groups,paired_groups,pack_families;
 static int injected_fault,nonfinite,cancel_on_kda,inject_second_block;
+static int inject_routed,inject_down;
 static lie_glm53_session *active;
 static lie_glm53_gpu_buffer *kda_state[34],*dsa_state[11];
 static lie_status graph_record(const char *name) {
@@ -52,12 +54,50 @@ lie_status lie_glm53_gpu_qwen_mmq(lie_glm53_gpu *g,const lie_glm53_mmq_plan *p,
     CHECK(out->bytes>=p->output_bytes && x->bytes>=p->input_bytes &&
         w->bytes>=p->weight_bytes && scratch->bytes>=p->scratch_bytes);
     CHECK(out!=scratch && out!=x && out!=w);
-    if(p->experts>1) {
-        CHECK(p->experts==288 && p->slots==8 && ids && ids->bytes>=p->assignments*4ull);
-        CHECK(p->type==(p->unique_inputs?10u:16u));++routed_calls;
-        if(p->unique_inputs)++unique_calls;
-    }else CHECK(!ids && !p->unique_inputs);
+    CHECK(p->experts==1 && !ids && !p->unique_inputs);
     GO("mmq");return LIE_OK;
+}
+lie_status lie_glm53_gpu_routes_begin(lie_glm53_gpu *g,lie_glm53_gpu_buffer *maps,
+    const lie_glm53_gpu_buffer *ids,uint32_t t,uint32_t ex,uint32_t u,
+    lie_glm53_gpu_routes_ticket *ticket,lie_error *e) {
+    CHECK(scope_active && !g->routes_buffer && t==block_tokens && ex==288 && u==8);
+    lie_glm53_mmq_routes r;CHECK(lie_glm53_mmq_routes_make(t,ex,u,&r,e)==LIE_OK);
+    CHECK(maps->bytes>=r.bytes && ids->bytes>=r.assignments*4ull && maps!=ids);
+    GO("maps_begin");++map_begins;g->routes_buffer=maps;g->routes_plan=r;
+    *ticket=(lie_glm53_gpu_routes_ticket){g,++g->routes_epoch};return LIE_OK;
+}
+lie_status lie_glm53_gpu_routes_end(lie_glm53_gpu *g,
+    const lie_glm53_gpu_routes_ticket *ticket,lie_error *e) {
+    CHECK(scope_active && lie_glm53_routes_ticket_valid(g,ticket,g->routes_epoch,g->routes_buffer!=NULL));
+    GO("maps_end");++map_ends;g->routes_buffer=NULL;return LIE_OK;
+}
+lie_status lie_glm53_gpu_qwen_mmq_group(lie_glm53_gpu *g,lie_glm53_gpu_buffer *scratch,
+    const lie_glm53_gpu_buffer *x,const lie_glm53_mmq_projection *p,uint32_t n,
+    const lie_glm53_gpu_routes_ticket *ticket,lie_error *e) {
+    CHECK(scope_active && n && n<=16);
+    lie_glm53_mmq_plan plans[16];for(unsigned i=0;i<n;++i)plans[i]=p[i].plan;
+    lie_glm53_mmq_group group;CHECK(lie_glm53_mmq_group_make(plans,n,&group,e)==LIE_OK);
+    CHECK(group.scratch_bytes<=scratch->bytes && group.families==1);
+    if(p[0].plan.experts>1) {
+        CHECK(lie_glm53_routes_ticket_valid(g,ticket,g->routes_epoch,g->routes_buffer!=NULL));
+        CHECK(p[0].plan.tokens==g->routes_plan.tokens &&
+            p[0].plan.experts==g->routes_plan.experts && p[0].plan.slots==g->routes_plan.slots);
+    }else CHECK(!ticket);
+    for(unsigned i=0;i<n;++i) {
+        const lie_glm53_mmq_plan *m=&group.plan[i];
+        CHECK(m->tokens==block_tokens && p[i].out->bytes>=m->output_bytes &&
+            x->bytes>=m->input_bytes && p[i].weights->bytes>=m->weight_bytes);
+        CHECK(p[i].out!=x && p[i].out!=scratch && p[i].out!=g->routes_buffer);
+        if(m->experts>1) {
+            CHECK(m->experts==288 && m->slots==8 && m->type==(m->unique_inputs?10u:16u));
+            ++routed_calls;if(m->unique_inputs)++unique_calls;
+        }
+        for(unsigned j=0;j<i;++j)CHECK(p[i].out!=p[j].out && p[i].out!=p[j].weights);
+    }
+    GO("mmq_group");
+    if((inject_routed && p[0].plan.experts>1) || (inject_down && p[0].plan.unique_inputs))
+        return LIE_BACKEND_FAILED;
+    ++groups;if(n==2)++paired_groups;pack_families+=group.families;return LIE_OK;
 }
 lie_status lie_glm53_gpu_matrix_batch(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,
     const lie_glm53_gpu_buffer *w,uint32_t type,uint32_t k,uint32_t m,
@@ -123,7 +163,9 @@ lie_status lie_glm53_gpu_dsa_batch(lie_glm53_gpu *g,
 static void reset_recording(uint32_t position) {
     graph_calls=blocks=block_tokens=kda_calls=dsa_calls=route_calls=routed_calls=unique_calls=head_calls=0;
     fault_reads=logit_reads=writes=scope_begins=scope_ends=0;
+    map_begins=map_ends=groups=paired_groups=pack_families=0;
     expected_position=position;inject_call=injected_fault=nonfinite=cancel_on_kda=inject_second_block=0;
+    inject_routed=inject_down=0;
     memset(kda_state,0,sizeof(kda_state));memset(dsa_state,0,sizeof(dsa_state));
 }
 int main(int argc,char **argv) {
@@ -142,6 +184,8 @@ int main(int argc,char **argv) {
     CHECK(lie_glm53_session_prefill(s,tokens,4099,output,154880,&e)==LIE_OK);
     CHECK(blocks==3 && block_tokens==3 && kda_calls==34*3 && dsa_calls==11*3);
     CHECK(route_calls==42*3 && routed_calls==42*3*3 && unique_calls==42*3);
+    CHECK(map_begins==42*3 && map_ends==42*3 && groups==163*3 &&
+        paired_groups==121*3 && pack_families==163*3);
     CHECK(head_calls==1 && fault_reads==3 && logit_reads==1 && writes==6);
     CHECK(scope_begins==3 && scope_ends==3 && !scope_active);
     CHECK(lie_glm53_session_position(s)==4099 && output[0]==17 && live_handles==handles);
@@ -157,13 +201,15 @@ int main(int argc,char **argv) {
     CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !live_handles);
     /* Selected failures after admission must drain and poison without exposing
      * the staging logits or partially advancing the public frontier. */
-    for(unsigned failure=0;failure<5;++failure) {
+    for(unsigned failure=0;failure<7;++failure) {
         CHECK(lie_glm53_session_open(model,8192,&s,&e)==LIE_OK);active=s;reset_recording(0);
         if(failure==0)inject_call=40;
         if(failure==1)injected_fault=1;
         if(failure==2)nonfinite=1;
         if(failure==3)cancel_on_kda=1;
         if(failure==4)inject_second_block=1;
+        if(failure==5)inject_routed=1;
+        if(failure==6)inject_down=1;
         output[0]=-123;
         lie_status status=lie_glm53_session_prefill(s,tokens,4099,output,154880,&e);
         CHECK(status==(failure==3?LIE_CANCELLED:LIE_BACKEND_FAILED));

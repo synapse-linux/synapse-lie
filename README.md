@@ -48,7 +48,10 @@ public completion; it passes host checks and awaits GPU/model/performance gates.
 The default-OFF LIE_GLM53_BATCH_PREFILL candidate now wires selected Qwen
 matrix kernels and device expert maps into the full layer-wise C17 prefill,
 with bounded buffers and causal KDA/DSA state. It builds inside the existing
-benchmark; focused host and native sanitizer checks pass5/5. No new GPU trial
+benchmark; focused host and native sanitizer checks now pass6/6. Gate/up and
+compatible Q/K share activation preparation, and each MoE layer prepares
+device maps once for gate/up/down with an explicit scoped epoch.
+The44-buffer layout keeps the same total planned bytes. No new GPU trial
 has run. Numerical/state parity, quality, launch refinements and performance
 remain open; the owner holds further GLM GPU trials.
 [Implementation and remaining gates](docs/GLM53-BATCH-PREFILL.md).

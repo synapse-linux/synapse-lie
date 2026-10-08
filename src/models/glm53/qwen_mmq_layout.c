@@ -63,3 +63,44 @@ lie_status lie_glm53_mmq_plan_make(uint32_t type,uint32_t k,uint32_t m,
         return fail(e,LIE_RESOURCE_LIMIT,"GLM matrix workspace exceeds buffer limit");
     *out=p;return LIE_OK;
 }
+lie_status lie_glm53_mmq_routes_make(uint32_t t,uint32_t e,uint32_t u,
+    lie_glm53_mmq_routes *out,lie_error *error) {
+    if(!out || !t || t>2048 || e<2 || e>288 || !u || u>8 || u>e)
+        return fail(error,LIE_INVALID,"Invalid GLM prepared expert map geometry");
+    lie_glm53_mmq_routes p={0};p.tokens=t;p.experts=e;p.slots=u;
+    p.assignments=t*u;p.id_blocks=(p.assignments+255)/256;
+    size_t cursor=0;
+    p.ids_src_offset=reserve(&cursor,(size_t)p.assignments*4);
+    p.ids_dst_offset=reserve(&cursor,(size_t)p.assignments*4);
+    p.bounds_offset=reserve(&cursor,(size_t)(e+1)*4);
+    p.ranks_offset=reserve(&cursor,(size_t)p.assignments*4);
+    p.counts_offset=reserve(&cursor,(size_t)p.id_blocks*(e+1)*4);
+    p.bytes=aligned(cursor);*out=p;return LIE_OK;
+}
+lie_status lie_glm53_mmq_group_make(const lie_glm53_mmq_plan *input,uint32_t count,
+    lie_glm53_mmq_group *out,lie_error *e) {
+    if(!input || !out || !count || count>LIE_GLM53_MMQ_MAX_PROJECTIONS)
+        return fail(e,LIE_INVALID,"Invalid GLM matrix projection group");
+    lie_glm53_mmq_group g={0};g.count=count;
+    for(uint32_t i=0;i<count;++i) {
+        const lie_glm53_mmq_plan *p=&input[i];
+        lie_status status=lie_glm53_mmq_plan_make(p->type,p->columns,p->rows,p->tokens,
+            p->experts,p->slots,p->unique_inputs,p->tile_columns,&g.plan[i],e);
+        if(status!=LIE_OK)return status;
+        const lie_glm53_mmq_plan *first=&g.plan[0],*current=&g.plan[i];
+        if(current->columns!=first->columns || current->tokens!=first->tokens ||
+           current->experts!=first->experts || current->slots!=first->slots ||
+           current->unique_inputs!=first->unique_inputs)
+            return fail(e,LIE_INVALID,"Incompatible GLM matrix group input geometry");
+        g.layout[i]=current->type==12?LIE_GLM53_MMQ_DS4:
+            current->type==10?LIE_GLM53_MMQ_D2S6:LIE_GLM53_MMQ_D4;
+    }
+    uint32_t used=0;
+    for(uint32_t first=0;first<count;++first) {
+        int seen=0;for(uint32_t j=0;j<first;++j)if(g.layout[j]==g.layout[first])seen=1;
+        if(seen)continue;
+        ++g.families;
+        for(uint32_t i=first;i<count;++i)if(g.layout[i]==g.layout[first])g.order[used++]=i;
+    }
+    g.scratch_bytes=aligned(g.plan[0].packed_bytes);*out=g;return LIE_OK;
+}

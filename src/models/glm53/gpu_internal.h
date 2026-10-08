@@ -75,6 +75,33 @@ lie_status lie_glm53_gpu_qwen_mmq(lie_glm53_gpu *,
     lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *weights,
     const lie_glm53_gpu_buffer *input,const lie_glm53_gpu_buffer *ids,
     lie_error *);
+/* An explicit ordered map lifetime inside an owned submission scope. Epoch
+ * tickets cannot survive map replacement/end/scope completion or change owner.
+ * They are not a pointer-keyed activation cache. Scope failure drains and
+ * retires the ticket; buffers remain owned until close. */
+typedef struct lie_glm53_gpu_routes_ticket {
+    const lie_glm53_gpu *owner;
+    uint64_t epoch;
+} lie_glm53_gpu_routes_ticket;
+static inline int lie_glm53_routes_ticket_valid(const lie_glm53_gpu *owner,
+    const lie_glm53_gpu_routes_ticket *ticket,uint64_t epoch,int active) {
+    return owner && ticket && active && epoch && ticket->owner==owner && ticket->epoch==epoch;
+}
+lie_status lie_glm53_gpu_routes_begin(lie_glm53_gpu *,lie_glm53_gpu_buffer *maps,
+    const lie_glm53_gpu_buffer *ids,uint32_t tokens,uint32_t experts,uint32_t slots,
+    lie_glm53_gpu_routes_ticket *,lie_error *);
+lie_status lie_glm53_gpu_routes_end(lie_glm53_gpu *,const lie_glm53_gpu_routes_ticket *,lie_error *);
+typedef struct lie_glm53_mmq_projection {
+    lie_glm53_mmq_plan plan;
+    lie_glm53_gpu_buffer *out;
+    const lie_glm53_gpu_buffer *weights;
+} lie_glm53_mmq_projection;
+/* All extents/aliases checked before mutation. One packed input per encoding
+ * family and one completion for at most16 independent projections. Routed
+ * groups require a live explicit ticket; unique inputs use dst as source map. */
+lie_status lie_glm53_gpu_qwen_mmq_group(lie_glm53_gpu *,lie_glm53_gpu_buffer *scratch,
+    const lie_glm53_gpu_buffer *input,const lie_glm53_mmq_projection *,uint32_t count,
+    const lie_glm53_gpu_routes_ticket *,lie_error *);
 lie_status lie_glm53_gpu_embedding(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
     const lie_glm53_gpu_buffer *, uint32_t type, uint32_t width,
     uint32_t vocab, uint32_t token, lie_error *);

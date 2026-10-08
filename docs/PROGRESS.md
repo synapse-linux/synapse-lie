@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Prepared Flash matrix input/maps reused without GPU use —2026-10-08.
+Matching Q/K and dense/shared/routed gate/up now share the original tiled
+activation preparation. C17 groups at most16 independent projections by their
+actual D4/DS4/D2S6 encoding; complete extent/alias checks precede packing.
+Each42-layer MoE route map is prepared once and consumed by gate/up/down
+under an explicit owner/epoch ticket, retired at end or scope drain. Unique
+down uses the existing destination permutation as its source permutation.
+The44-buffer layout retains the same total3018642180 bytes at2048/131072.
+Source/mock dispatch counts remove121 duplicate packs and84 three-pass map
+preparations per block; no measured rate or GPU time gain follows.
+Offline CLI/existing benchmark and default linkage pass. Focused host6/6
+and native ASan/UBSan/LSan6/6 pass, with220 prepared-layout/guard,2136 resource
+and38036 graph/lifetime checks. Numerical templates are unchanged. Actual
+grouped/map GPU results, state, model quality and performance remain unqualified.
+The owner hold persists; no GPU job, lease, window, waiter or reservation.
+[Prepared qualification](../config/glm53-prepared-mmq-qualification.json),
+[implementation and remaining work](GLM53-BATCH-PREFILL.md).
+
 Layer-wise Flash prefill wired without GPU use —2026-10-08. Default-OFF
 BATCH_PREFILL now schedules all45 layers over causal blocks, with Qwen
 dense/routed MMQ, device expert IDs/weights, clipped SwiGLU and ordered sums.

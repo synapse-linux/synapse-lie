@@ -22,9 +22,11 @@ int main(void) {
         CHECK(total==p.total_bytes);
         lie_glm53_mmq_plan m;
         CHECK(lie_glm53_mmq_plan_make(16,4096,2048,tokens[t],288,8,0,0,&m,&e)==LIE_OK);
-        CHECK(m.scratch_bytes<=p.bytes[GB_SCRATCH]);
+        CHECK(m.packed_bytes<=p.bytes[GB_SCRATCH]);
+        CHECK(m.scratch_bytes<=p.bytes[GB_SCRATCH]+p.bytes[GB_MAPS]);
         CHECK(lie_glm53_mmq_plan_make(10,2048,4096,tokens[t],288,8,1,0,&m,&e)==LIE_OK);
-        CHECK(m.scratch_bytes<=p.bytes[GB_SCRATCH]);
+        CHECK(m.packed_bytes<=p.bytes[GB_SCRATCH]);
+        CHECK(m.scratch_bytes<=p.bytes[GB_SCRATCH]+p.bytes[GB_MAPS]);
     }
     memset(&p,0x5a,sizeof(p));prior=p;
     CHECK(lie_glm53_batch_plan_make(0,1,&p,&e)==LIE_INVALID);
