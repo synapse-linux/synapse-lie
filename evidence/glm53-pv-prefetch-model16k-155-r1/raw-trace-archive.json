@@ -1,0 +1,48 @@
+{
+  "schema": "synapse-lie.glm53-raw-trace-archive.v1",
+  "archive": "run/glm53-pv-prefetch-source-r1/raw-trace-r1.tar.gz",
+  "sha256": "a564ed3bf3af21db4b931faa848fdebeedd4708c7fdf177d7c52e54ab8399a1b",
+  "bytes": 16012343,
+  "files": {
+    "glm53-pv-prefetch-model16k-r1-trace_agent_info.csv": {
+      "sha256": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de",
+      "bytes": 1336
+    },
+    "glm53-pv-prefetch-model16k-r1-trace_domain_stats.csv": {
+      "sha256": "4e276081b8ca25736693c8f6aa56e3706f8408b655025bb9d0bdafa8246ec7bf",
+      "bytes": 407
+    },
+    "glm53-pv-prefetch-model16k-r1-trace_hip_api_stats.csv": {
+      "sha256": "abe51a1ff292d7e5f6a9b7696fd4348ccd4611d87eb11a10aa74719070920922",
+      "bytes": 1226
+    },
+    "glm53-pv-prefetch-model16k-r1-trace_hip_api_trace.csv": {
+      "sha256": "c4a66b69e093e6f27d6083b81c1b9c8ddb54c01de58085bdff03801347da3d44",
+      "bytes": 68997087
+    },
+    "glm53-pv-prefetch-model16k-r1-trace_kernel_stats.csv": {
+      "sha256": "1be556e85c00c7cdfebaa4fce98d793913621741ab0603be68c025c3285b6d40",
+      "bytes": 13921
+    },
+    "glm53-pv-prefetch-model16k-r1-trace_kernel_trace.csv": {
+      "sha256": "2a3630bc1f071c9813f5904cfeee4153e788f851e5517e96e4bb731fd309d4e0",
+      "bytes": 87226181
+    },
+    "glm53-pv-prefetch-model16k-r1-trace_memory_allocation_stats.csv": {
+      "sha256": "e001150cdb7c394a81a069ab389ac6aeca85697789605ddeeb170d96b37a3d4f",
+      "bytes": 255
+    },
+    "glm53-pv-prefetch-model16k-r1-trace_memory_allocation_trace.csv": {
+      "sha256": "5c6cf02d312f4ad7d9cad9bbd6850b1e834691552542347dc3dd887b25ee37a6",
+      "bytes": 45502
+    },
+    "glm53-pv-prefetch-model16k-r1-trace_memory_copy_stats.csv": {
+      "sha256": "d2f3544b5e25a90647acee3a56085f62f4c91f4ca16ab128fcde907e0d037449",
+      "bytes": 168
+    },
+    "glm53-pv-prefetch-model16k-r1-trace_memory_copy_trace.csv": {
+      "sha256": "fdafa430e4224d3fba38fc0d465dfa3ce8512ad6e619e77a96879629d01986b2",
+      "bytes": 14523
+    }
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "schema": "synapse-lie.glm53-pv-prefetch-trial.v1",
+  "date_utc": "2026-10-08",
+  "decision": "reject_and_restore;observed_model_PV_and_prefill_slower;no_retry",
+  "source_reference": {
+    "owned_LIE_Qwen_path": "src/models/glm53/qwen_mha_attention.hip.inc",
+    "mechanism": "next 16-key value tile loaded before current WMMA, with unchanged LDS transpose and F16 values",
+    "upstream_provenance": "config/glm53-qwen-mha-port.json",
+    "reactive_code_changed": false
+  },
+  "static_analysis": "evidence/glm53-pv-prefetch-source-r1/static-analysis.json",
+  "static_result": {
+    "parent_pv_vgpr": 136,
+    "candidate_pv_vgpr": 133,
+    "private_segment_bytes": 0,
+    "wmma_opcode_count_each": 8,
+    "candidate_function_bytes": 13476,
+    "parent_function_bytes": 12192,
+    "prediction": "plausible latency overlap only; runtime uncertain"
+  },
+  "numerical": {
+    "fixture_output": "evidence/glm53-pv-prefetch-functional-155-r2/command.stdout",
+    "four_cases_pass": true,
+    "checks": 150136532,
+    "sampled_fp64_checks": 600,
+    "outside_tolerance": 0,
+    "max_abs_error": 4.4778305363576965e-06,
+    "coupled_stage_seconds": 0.266879219,
+    "independent_model_quality": false
+  },
+  "original_model_contract": {
+    "host": "192.168.5.155",
+    "input_tokens": 16384,
+    "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+    "chunk": 2048,
+    "context_capacity": 32768,
+    "tg": 128,
+    "cache": 0,
+    "warmups": 0,
+    "repetitions": 1,
+    "same_profiler": true,
+    "reference_rebuilt_or_replayed": false
+  },
+  "observations": [
+    {
+      "label": "query-pack r1",
+      "attribution": "config/glm53-latent-query-pack-model16k-attribution.json",
+      "prefill_seconds": 66.723713775,
+      "prefill_tokens_per_second": 245.5498813397696,
+      "qk_seconds": 8.173195358,
+      "pv_seconds": 8.094154622,
+      "routed_iq2_seconds": 10.467454029,
+      "kda_seconds": 6.478129225,
+      "prefill_gpu_busy_seconds": 66.572097682,
+      "prefill_gpu_gap_seconds": 0.149922161,
+      "decode_seconds": 12.577806344,
+      "decode_tokens_per_second": 10.176655332355306,
+      "complete_job_seconds": 84.569305844,
+      "all_128_ids_equal": true
+    },
+    {
+      "label": "query-pack r2",
+      "attribution": "config/glm53-latent-query-pack-model16k-r2-attribution.json",
+      "prefill_seconds": 67.175050879,
+      "prefill_tokens_per_second": 243.90007578128834,
+      "qk_seconds": 8.322369635,
+      "pv_seconds": 8.094131955,
+      "routed_iq2_seconds": 10.492886364,
+      "kda_seconds": 6.615408655,
+      "prefill_gpu_busy_seconds": 66.978481617,
+      "prefill_gpu_gap_seconds": 0.194930863,
+      "decode_seconds": 14.816201549,
+      "decode_tokens_per_second": 8.63919133231818,
+      "complete_job_seconds": 87.558725144,
+      "all_128_ids_equal": true
+    },
+    {
+      "label": "QK-vector r1",
+      "attribution": "config/glm53-qk-vector-model16k-attribution.json",
+      "prefill_seconds": 64.19313037,
+      "prefill_tokens_per_second": 255.2298027151032,
+      "qk_seconds": 3.892474124,
+      "pv_seconds": 8.107109232,
+      "routed_iq2_seconds": 11.522567427,
+      "kda_seconds": 6.51446439,
+      "prefill_gpu_busy_seconds": 63.906438312,
+      "prefill_gpu_gap_seconds": 0.278866952,
+      "decode_seconds": 17.70958496,
+      "decode_tokens_per_second": 7.227724437874122,
+      "complete_job_seconds": 114.082745622,
+      "all_128_ids_equal": true
+    },
+    {
+      "label": "QK-vector r2",
+      "attribution": "config/glm53-qk-vector-model16k-r2-attribution.json",
+      "prefill_seconds": 68.676159537,
+      "prefill_tokens_per_second": 238.56896061831978,
+      "qk_seconds": 3.118346129,
+      "pv_seconds": 8.748598588,
+      "routed_iq2_seconds": 11.20735535,
+      "kda_seconds": 6.605302992,
+      "prefill_gpu_busy_seconds": 64.293380668,
+      "prefill_gpu_gap_seconds": 4.369184531,
+      "decode_seconds": 29.682877043,
+      "decode_tokens_per_second": 4.312250453841561,
+      "complete_job_seconds": 106.477244503,
+      "all_128_ids_equal": true
+    },
+    {
+      "label": "PV-prefetch r1",
+      "attribution": "config/glm53-pv-prefetch-model16k-attribution.json",
+      "prefill_seconds": 98.066459245,
+      "prefill_tokens_per_second": 167.07037376630228,
+      "qk_seconds": 4.439158957,
+      "pv_seconds": 10.022483738,
+      "routed_iq2_seconds": 17.398972668,
+      "kda_seconds": 13.000378083,
+      "prefill_gpu_busy_seconds": 91.145921248,
+      "prefill_gpu_gap_seconds": 6.916981351,
+      "decode_seconds": 15.876641994,
+      "decode_tokens_per_second": 8.062158235247287,
+      "complete_job_seconds": 142.240967528,
+      "all_128_ids_equal": true
+    }
+  ],
+  "scope_closures": [
+    {
+      "run_id": "glm53-pv-prefetch-functional-155-r1",
+      "command_exit_code": 1,
+      "cpu_peak_celsius": 57.75,
+      "strong_closure": "evidence/glm53-pv-prefetch-functional-155-r1/strong-closure.json",
+      "strong_closure_sha256": "0173c63d9b9f7e0d8b9b527203468498f85b32b2fb5ecb1e2ebef887ca145f4d",
+      "release_sha256": "48773fe20feceeca8c62265c16894df2936789e21f304cb85a33105a9b167ff8",
+      "kfd_clients": [],
+      "original_lease_free": true,
+      "model_six_stats_unchanged": true
+    },
+    {
+      "run_id": "glm53-pv-prefetch-functional-155-r2",
+      "command_exit_code": 0,
+      "cpu_peak_celsius": 81.5,
+      "strong_closure": "evidence/glm53-pv-prefetch-functional-155-r2/strong-closure.json",
+      "strong_closure_sha256": "3e3e4e1658e8e61a2c6dbde91eed78226a896c2981446e28905bc24647e644bc",
+      "release_sha256": "f870863cfbb32110dc73607fbda48c0ca3d5b87a084a62f74e35981c99bb8536",
+      "kfd_clients": [],
+      "original_lease_free": true,
+      "model_six_stats_unchanged": true
+    },
+    {
+      "run_id": "glm53-pv-prefetch-model16k-155-r1",
+      "command_exit_code": 0,
+      "cpu_peak_celsius": 95.125,
+      "strong_closure": "evidence/glm53-pv-prefetch-model16k-155-r1/strong-closure.json",
+      "strong_closure_sha256": "90d2151cbe5ffbe65f2e795c2b8ec2bbef56359605be8a41e4f611722c5a14be",
+      "release_sha256": "18827e0976b26d00dfda0f4cbf3eba2ab0f407d3e1c42215593debbf00fde0a5",
+      "kfd_clients": [],
+      "original_lease_free": true,
+      "model_six_stats_unchanged": true
+    }
+  ],
+  "artifacts": {
+    "candidate_patch": {
+      "path": "run/glm53-pv-prefetch-source-r1/candidate.patch",
+      "sha256": "59aed12df8e69075055f5b13642ad735bccbfab8e05ec8c0f4ba510aad2d338b",
+      "bytes": 3231
+    },
+    "candidate_binary": {
+      "path": "run/glm53-pv-prefetch-source-r1/candidate/synapse-lie-bench",
+      "sha256": "f294eb1e3fe1312966b051c55afbfc076c2c083fe9e782abeea8b2332a80e79b",
+      "bytes": 2834592
+    },
+    "saved_parent_binary": {
+      "path": "run/glm53-pv-prefetch-source-r1/parent-bench",
+      "sha256": "d450883521781a064f9ee645da8e9be46328fb6718f7ff7aabcd24033de6ebbe",
+      "bytes": 2830496
+    },
+    "functional_source_r1": {
+      "path": "run/glm53-pv-prefetch-source-r1/source-functional.tar.gz",
+      "sha256": "0187c9284c1a26a982d40490dc53485a648de505c7fc05eb9586cb349c4652a3",
+      "bytes": 568882
+    },
+    "functional_source_r2": {
+      "path": "run/glm53-pv-prefetch-source-r1/source-functional-r2.tar.gz",
+      "sha256": "fd371099bb61db21d26607a6f06515a789afd65f0d1211dee64c36ac002677c2",
+      "bytes": 568920
+    },
+    "model_source": {
+      "path": "run/glm53-pv-prefetch-source-r1/source-model16k.tar.gz",
+      "sha256": "e953ee5763f2ba8183ee6c10607ed25562fcce156568a555c9c189f3fb3e1294",
+      "bytes": 1719628
+    },
+    "model_trace": {
+      "path": "run/glm53-pv-prefetch-source-r1/raw-trace-r1.tar.gz",
+      "sha256": "a564ed3bf3af21db4b931faa848fdebeedd4708c7fdf177d7c52e54ab8399a1b",
+      "bytes": 16012343
+    },
+    "candidate_pv_code_object": {
+      "path": "run/glm53-pv-prefetch-source-r1/candidate-pv.gfx1151.co",
+      "sha256": "d48eabe0ee65c724af7328ba1e5dffc0c5b7e323a65a142c4c526459bd909099",
+      "bytes": 25152
+    }
+  },
+  "active_source_sha256": "02e0cabe253d728258eda0db47c24d46dd3746191c41508ec71956d9ddd2ccf7",
+  "active_binary_sha256": "d450883521781a064f9ee645da8e9be46328fb6718f7ff7aabcd24033de6ebbe",
+  "restored_binary_exact": true,
+  "limitations": [
+    "Only one candidate original-model observation; no outlier removal or median",
+    "Unchanged IQ2/KDA/QK and GPU idle intervals also worsen, so complete-PREFILL regression is not attributable solely to PV prefetch",
+    "Candidate PV itself is slower in this observation; no verified benefit or reason for a repeat now",
+    "Sandbox functional r1 exits1 before device open; r2 direct ROCm fixture passes",
+    "Equal 128 generated IDs to experimental parent do not prove independent full-logit/state/task quality",
+    "No canonical .157 performance result",
+    "Peer start/final notifications attempted; MCP transport returned errors and delivery is not claimed"
+  ]
+}

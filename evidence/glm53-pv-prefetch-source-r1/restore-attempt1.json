@@ -1,0 +1,12 @@
+{
+  "command": [
+    "git",
+    "restore",
+    "--source=HEAD",
+    "--",
+    "src/models/glm53/qwen_latent_prefill.hip.cpp"
+  ],
+  "exit_code": 128,
+  "stderr": "fatal: Unable to create /home/paperboy/workspace/projects/synapse-linux/synapse-lie/.git/worktrees/glm53-flash-antirez/index.lock: Read-only file system",
+  "effect": "No source mutation; escalated restore then rebuild succeeded and active source/binary match saved parent"
+}

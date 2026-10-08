@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM .155 PV-prefetch scopes closed —2026-10-08 UTC.
+The first synthetic fixture exits1 before device open inside the sandbox;
+its release and independent strong closure verify retired identities, empty
+KFD and free original52/110474256 lease. The direct-ROCm numerical retry
+exits0 and strongly closes at23:37:46 UTC. One original16K model scope exits
+child/runner/analyzer0 and strongly closes at23:41:03 UTC, with original
+model6stats unchanged, all owned identities/groups retired, KFDempty and
+the same lease free. CPU peaks57.75/81.5/95.125 °C, below98 °C. Four
+start/final notices per scope are attempted but MCP transport fails; no
+delivery claimed. Active source/binary are restored. No own GPU job/handle/
+lease/waiter remains; .155 owner assignment persists. No .157/foreign
+process/service/dependency/tuning/conversion/cleanup action.
+[Measured negative trial](GLM53-PV-PREFETCH.md).
+
 GLM .155 sparse-QK vector scopes closed —2026-10-08 UTC.
 Owner-reserved new-only numerical and two original16K windows exit
 child/runner0; model trace analyses0. Independent strong closure at

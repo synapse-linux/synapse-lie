@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-pv-prefetch-functional-155-r1",
+  "at": "2026-10-08T23:36:57.180787+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 1,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "f9e4657a456763284c0adc8c5664f2d3a3de52de60ef2c3774ea94652f63880f"
+}

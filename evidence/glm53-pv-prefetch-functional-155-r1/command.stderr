@@ -1,0 +1,1 @@
+Check failed at line 555: lie_glm53_gpu_open(&gpu,&error)==LIE_OK (no ROCm-capable device is detected)

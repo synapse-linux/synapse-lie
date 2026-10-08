@@ -1,0 +1,10 @@
+{
+  "command": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-candidate/test_glm53_numeric_gpu",
+    "--latent-prefill-only"
+  ],
+  "exit_code": 1,
+  "guard_reason": null,
+  "cpu_peak": 57.75,
+  "finished": "2026-10-08T23:36:57.176977+00:00"
+}

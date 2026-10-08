@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash sparse PV next-value prefetch trial —2026-10-08 UTC.
+An owned Qwen attention idea passes the gfx1151 no-spill static gate and four
+.155 numerical cases (0/600 sampled FP64 flags; exact selection/state).
+One new-only original16K/TG128 run matches all128 saved parent IDs but shows
+PV10.022s versus saved8.107/8.749s and PP167.070 versus255.230/238.569
+tokens/s. Unchanged IQ2/KDA/QK and GPU idle intervals also worsen, so there
+is no isolated causal whole-prefill estimate. The candidate is rejected
+without another model run; active source and benchmark binary are restored
+byte-exactly. A sandbox fixture exit1 before ROCm device open, direct fixture
+exit0 and model exit0 are retained; all scopes strongly close under the
+original .155 lease/KFD/model-stat guards. The closure verifier now checks
+PID plus start time to tolerate immediate namespace PID reuse. No reactive
+work or .157 access. [Full comparison](GLM53-PV-PREFETCH.md).
+
 Flash sparse QK vector tile transfer —2026-10-08 UTC.
 Pinned Kyojin's contiguous two-pass DSA loads motivate a first-party HIP
 16-byte F16 tile path. gfx1151 assembly changes 24 scalar half loads per

@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Kyojin review for original-weight GLM5.3-Flash
 
+A follow-up transfer from the owned Qwen attention path tried staging the
+next selected value tile before sparse PV WMMA. The code object had no spill
+and all numerical cases passed, but the original16K PV sum rose to10.022s
+and complete prefill had no gain. The patch is retained as a negative trial;
+active source/binary are restored. This confirms that the dense fused
+attention prefetch cannot be adopted on source analogy alone in a separate
+PV pass. [Full matched observations](GLM53-PV-PREFETCH.md).
+
 The latest code-led transfer vectorizes the existing sparse QK F16 tile
 loads/stores. Compiled gfx1151 assembly confirms three 16-byte loads instead
 of 24 scalar half loads per lane/D64. Four numerical cases and two identical

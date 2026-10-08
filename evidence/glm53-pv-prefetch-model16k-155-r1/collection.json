@@ -1,0 +1,25 @@
+{
+  "at": "2026-10-08T23:41:00.843988+00:00",
+  "artifacts": {
+    "preflight.json": "ae8d7a0b15250ead5dfcdddf2699a8f2ba26817119a386f08224cf9a676ddbd4",
+    "admission.json": "3974364a5a9bf03d315b9d6d0dc955f8ecb80b97a569c132441439dfc738deb8",
+    "command.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "command.stderr": "041bee1df7d59102640d66ad8bfc6885aa562c86ac7886925ec15973e01ed45b",
+    "child.json": "6f03ae7e6e22d612376a7354e7fb5d3b75cd70e08587aa71acf435b0e2f2aff1",
+    "bench.jsonl": "3a7e350a664bbcfb54f955a5aed15efce4b5349137d537e242327a8932c07471",
+    "glm53-pv-prefetch-model16k-r1-trace_kernel_stats.csv": "1be556e85c00c7cdfebaa4fce98d793913621741ab0603be68c025c3285b6d40",
+    "glm53-pv-prefetch-model16k-r1-trace_kernel_trace.csv": "2a3630bc1f071c9813f5904cfeee4153e788f851e5517e96e4bb731fd309d4e0",
+    "glm53-pv-prefetch-model16k-r1-trace_hip_api_stats.csv": "abe51a1ff292d7e5f6a9b7696fd4348ccd4611d87eb11a10aa74719070920922",
+    "glm53-pv-prefetch-model16k-r1-trace_hip_api_trace.csv": "c4a66b69e093e6f27d6083b81c1b9c8ddb54c01de58085bdff03801347da3d44",
+    "glm53-pv-prefetch-model16k-r1-trace_memory_copy_stats.csv": "d2f3544b5e25a90647acee3a56085f62f4c91f4ca16ab128fcde907e0d037449",
+    "glm53-pv-prefetch-model16k-r1-trace_memory_copy_trace.csv": "fdafa430e4224d3fba38fc0d465dfa3ce8512ad6e619e77a96879629d01986b2",
+    "glm53-pv-prefetch-model16k-r1-trace_memory_allocation_stats.csv": "e001150cdb7c394a81a069ab389ac6aeca85697789605ddeeb170d96b37a3d4f",
+    "glm53-pv-prefetch-model16k-r1-trace_memory_allocation_trace.csv": "5c6cf02d312f4ad7d9cad9bbd6850b1e834691552542347dc3dd887b25ee37a6",
+    "glm53-pv-prefetch-model16k-r1-trace_agent_info.csv": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de",
+    "glm53-pv-prefetch-model16k-r1-trace_domain_stats.csv": "4e276081b8ca25736693c8f6aa56e3706f8408b655025bb9d0bdafa8246ec7bf",
+    "command.json": "0f1d61e457b8b69095deda7c7184ccdd5806dbfe64cf77f30cf2865d0c2d81a9",
+    "postflight.json": "fe992a67da0c0e36736252fda015bce831393b6cc5d3bd0d5b4bca43db82ab6a"
+  },
+  "verified": true,
+  "model_stats_unchanged": true
+}

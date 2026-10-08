@@ -10,12 +10,15 @@ def identity(pid):
         s=Path(f'/proc/{pid}/stat').read_text().rsplit(')',1)[1].split()
         return dict(pid=pid,start=int(s[19]),group=int(s[2]))
     except FileNotFoundError:return None
+def same_process(saved):
+    current=identity(saved['pid'])
+    return current is not None and current['start']==saved['start'] and current['group']==saved['group']
 p=argparse.ArgumentParser();p.add_argument('--plan',required=True);a=p.parse_args();plan=json.loads(Path(a.plan).read_text())
 out=ROOT/'evidence'/plan['run_id'];assert not (out/'strong-closure.json').exists()
 release=json.loads((out/'release.json').read_text());admission=json.loads((out/'admission.json').read_text());child=json.loads((out/'child.json').read_text())
 assert release['event']=='release' and release['run_id']==plan['run_id']
 assert Path('/proc/sys/kernel/random/boot_id').read_text().strip()==plan['boot']
-assert not identity(admission['supervisor']['pid']) and not identity(child['pid'])
+assert not same_process(admission['supervisor']) and not same_process(child)
 groups=[x for d in Path('/proc').iterdir() if d.name.isdecimal() if (x:=identity(int(d.name))) and x['group']==child['group']];assert not groups
 assert not os.listdir('/sys/class/kfd/kfd/proc')
 collection=json.loads((out/'collection.json').read_text())

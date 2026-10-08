@@ -1,5 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The Qwen attention next-value prefetch was tested in GLM sparse PV and
+rejected: its original16K PV sum rose from 8.107/8.749 to 10.022 seconds,
+with no complete-prefill benefit. Four GPU numerical cases passed and all128
+model IDs matched the saved parent; unchanged stages also slowed, so the
+whole-request loss has no single-cause attribution. Active source and bench
+binary are restored exactly. [Bounded trial](docs/GLM53-PV-PREFETCH.md).
+
 The GLM5.3-Flash sparse QK PREFILL kernel now uses contiguous 16-byte F16
 tile transfers, chosen from a pinned Kyojin source and gfx1151 code-object
 review. Its original-model 16K QK sum falls 8.17–8.32 to 3.89/3.12 s on

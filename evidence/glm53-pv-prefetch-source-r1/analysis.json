@@ -1,0 +1,30 @@
+{
+  "command": [
+    "python3",
+    "tools/analyze-glm53-runtime-trace.py",
+    "--directory",
+    "evidence/glm53-pv-prefetch-model16k-155-r1",
+    "--control",
+    "evidence/glm53-qk-vector-model16k-155-r2/bench.jsonl",
+    "--output",
+    "config/glm53-pv-prefetch-model16k-attribution.json",
+    "--trace-prefix",
+    "glm53-pv-prefetch-model16k-r1-trace",
+    "--decode-selector",
+    "parallel",
+    "--expert-prefill",
+    "compact",
+    "--dense-prefill",
+    "wmma",
+    "--attention-prefill",
+    "dense-mha-sparse",
+    "--prompt-tokens",
+    "16384",
+    "--hc-decode",
+    "--kda-chunk",
+    "--bf16-matrix",
+    "--router-matrix"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 5.104860544204712
+}
