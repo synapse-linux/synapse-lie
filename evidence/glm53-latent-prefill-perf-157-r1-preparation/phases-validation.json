@@ -1,0 +1,19 @@
+{
+  "at": "2026-10-08T20:04:49.868734+00:00",
+  "actual_exit_code": 0,
+  "phases": 9,
+  "GPU_commands": 4,
+  "benchmark": "existing unchanged synapse-lie-bench",
+  "matching_arguments_except_binary_for_each_pair": true,
+  "point_order": [
+    "reference-2048",
+    "candidate-2048",
+    "reference-16384",
+    "candidate-16384"
+  ],
+  "phases_sha256": "8bbb47ce43c4cb243893c5a11114c10be0838691dea1b9c4a9f2b9b26961be58",
+  "metadata_bytes": 9515198,
+  "source_model_payload_read_locally": false,
+  "GPU_access": false,
+  "remote_stage": false
+}

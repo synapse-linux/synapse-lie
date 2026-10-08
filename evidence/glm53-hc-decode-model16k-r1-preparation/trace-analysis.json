@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "python3",
+    "tools/analyze-glm53-runtime-trace.py",
+    "--directory",
+    "evidence/glm53-hc-decode-model16k-155-r1",
+    "--control",
+    "evidence/glm53-latent-prefill-model-16k-candidate-155-r1/bench.jsonl",
+    "--output",
+    "evidence/glm53-hc-decode-model16k-155-r1/attribution.json",
+    "--trace-prefix",
+    "glm53-hc16k-trace",
+    "--decode-selector",
+    "parallel",
+    "--expert-prefill",
+    "compact",
+    "--dense-prefill",
+    "wmma",
+    "--attention-prefill",
+    "dense-mha-sparse",
+    "--prompt-tokens",
+    "16384",
+    "--hc-decode"
+  ],
+  "started": "2026-10-08T20:35:49.493733+00:00",
+  "finished": "2026-10-08T20:35:54.617116+00:00",
+  "exit_code": 0,
+  "GPU_run": false
+}

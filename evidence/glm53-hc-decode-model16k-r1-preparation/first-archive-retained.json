@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-08T20:42:38.719232+00:00",
+  "path": "evidence/glm53-hc-decode-model16k-r1-preparation/candidate-source.tar.gz",
+  "bytes": 1652614,
+  "sha256": "e9b4769c778fb98c710a00e6ac6157d458c7c521ca27e59d5f8c2a8097eb16fe",
+  "status": "retained locally; failed verification archive not used for qualification",
+  "qualified_archive": "candidate-source-files.tar.gz"
+}

@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Latest DECODE update: the actual mHC BF16 projection now spreads24 waves
+over24 blocks and batches loads without changing lane arithmetic. All128
+original-model16K output IDs match the sparse parent; the instrumented .155
+trace gives188.539 PP /9.686 TG tokens/s and106.146s complete job. Its11520
+new mHC calls cost0.545908s, with none in PREFILL. The standalone mapped
+component is byte-exact and falls15.739→4.883ms. No .157 result is claimed;
+Kyojin chunk KDA and wide BF16/F32 prefill remain unimplemented.
+[Complete comparison and attribution limits](GLM53-HC-DECODE.md).
+
 Latest sparse update: the C17 PREFILL graph now composes Qwen WMMA primitives
 for latent QK/statistics and PV beyond2048. Four GPU cases and native sanitizers
 pass; a new T2048/position16K synthetic DSA comparison gives0.951→0.412s,

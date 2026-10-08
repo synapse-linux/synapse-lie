@@ -42,6 +42,7 @@ typedef struct state_bindings {
     lie_glm53_gpu_buffer *dsa_latent[11],*dsa_pool[11],*dsa_tail[11];
 } state_bindings;
 static state_bindings persistent;
+static unsigned hc_decode_calls,inject_hc_decode;
 #include "glm53_projection_inventory.inc"
 lie_status __real_lie_gguf_payload_check_identity(const lie_gguf_payload *,lie_error *);
 static void *cancel_at_publication(void *unused) {
@@ -90,6 +91,14 @@ lie_status lie_glm53_gpu_matvec(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,
     WEIGHT(w,type,k,m,banks);
     if(type==8 && k==128)++scalar_lowrank_calls;
     ++numeric_calls;GO("lie_glm53_gpu_matvec");return LIE_OK;
+}
+lie_status lie_glm53_gpu_hc_decode(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,
+    const lie_glm53_gpu_buffer *w,const lie_glm53_gpu_buffer *x,lie_error *e) {
+    CHECK(scope_active && !g->routes_buffer && !inventory_prefill);
+    CHECK(w->bytes==786432 && x->bytes==65536 && out->bytes==96);
+    WEIGHT(w,30,16384,24,1);
+    ++numeric_calls;++hc_decode_calls;GO("lie_glm53_gpu_hc_decode");
+    return hc_decode_calls==inject_hc_decode?LIE_BACKEND_FAILED:LIE_OK;
 }
 lie_status lie_glm53_gpu_qwen_matvec(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,
     lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *w,uint32_t type,
@@ -535,6 +544,7 @@ static void reset_recording(uint32_t position) {
     mha_calls=0;inject_mha=0;
     sparse_calls=0;inject_sparse=0;
     hc_mix_calls=hc_pre_calls=hc_expand_calls=0;
+    hc_decode_calls=inject_hc_decode=0;
     bf16_indexer_calls=0;
     direct_q8_calls=direct_router_calls=0;
     expected_position=position;inject_call=injected_fault=nonfinite=cancel_on_kda=inject_second_block=0;
@@ -615,12 +625,14 @@ int main(int argc,char **argv) {
         CHECK(!scope_active && scope_begins==1 && scope_ends==1);
         CHECK(fault_reads==1 && logit_reads==1 && live_handles==phase_handles && allocations==phase_allocations);
         if(prefill) {
+            CHECK(!hc_decode_calls);
             CHECK(blocks==1 && block_tokens==steps[step][1] && kda_calls==34 && dsa_calls==11);
             CHECK(!decode_groups && !decode_resets && !decode_kda_calls && !decode_dsa_calls);
             CHECK(!decode_heads_k && !decode_heads_v && !scalar_heads);
             CHECK(!decode_lowrank_calls && !scalar_lowrank_calls);
             CHECK(bf16_indexer_calls==(steps[step][2]>2048?44u:22u));
         } else {
+            CHECK(hc_decode_calls==90);
             CHECK(!blocks && !kda_calls && !dsa_calls && !map_begins && !map_ends);
             CHECK(decode_kda_calls==34 && decode_dsa_calls==11 && decode_pool_calls==11 &&
                 decode_index_calls==11 && !scalar_index_calls && decode_attention_calls==11);
@@ -654,6 +666,20 @@ int main(int argc,char **argv) {
     for(unsigned i=0;i<154880;++i)CHECK(output[i]==-123);
     CHECK(lie_glm53_session_step_phase(s,LIE_GLM53_DECODE,0,output,154880,&e)==LIE_BACKEND_FAILED);
     CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !live_handles);
+    /* Refuse either mHC branch without publishing partially advanced state. */
+    for(unsigned stop=1;stop<=2;++stop) {
+        CHECK(lie_glm53_session_open(model,4096,&s,&e)==LIE_OK);active=s;
+        reset_recording(0);
+        CHECK(lie_glm53_session_prefill(s,tokens,2048,output,154880,&e)==LIE_OK);
+        resume_recording(2048);inject_hc_decode=stop;
+        for(unsigned i=0;i<154880;++i)output[i]=-123;
+        CHECK(lie_glm53_session_step_phase(s,LIE_GLM53_DECODE,0,output,154880,&e)==LIE_BACKEND_FAILED);
+        CHECK(hc_decode_calls==stop && !scope_active && scope_begins==1 && scope_ends==1);
+        CHECK(!fault_reads && !logit_reads && lie_glm53_session_position(s)==2048);
+        for(unsigned i=0;i<154880;++i)CHECK(output[i]==-123);
+        CHECK(lie_glm53_session_step_phase(s,LIE_GLM53_DECODE,0,output,154880,&e)==LIE_BACKEND_FAILED);
+        CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !live_handles);
+    }
     /* Equal-size weight swaps used to pass dimension/call-count checks.
      * Mutate only fake view metadata, then execute the actual C17 graph.
      * Verify exact role/layer refusal, draining and atomic public failure. */

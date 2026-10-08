@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-hc-decode-model16k-155-r1",
+  "at": "2026-10-08T20:33:38.875073+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 3164190,
+    "start": 493334806,
+    "group": 3164183,
+    "state": "R"
+  },
+  "plan_sha256": "6373448fa615053a39434cda788012527efaaa2bc21191a7d8f25752b7b6a6c9",
+  "preflight": {
+    "at": "2026-10-08T20:33:38.875063+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      49.5
+    ]
+  }
+}

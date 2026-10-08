@@ -54,6 +54,11 @@ lie_status lie_glm53_gpu_copy(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
 lie_status lie_glm53_gpu_matvec(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
     const lie_glm53_gpu_buffer *, uint32_t type, uint32_t columns, uint32_t rows,
     uint32_t banks, uint32_t bank, const lie_glm53_gpu_buffer *, int bf16_x, lie_error *);
+/* Fixed original BF16 mHC 16384->24 vector candidate. F32 inputs, original
+ * lane/FMA/reduction order; one wave per row, no scratch or narrowing.
+ * Selected by the explicit C17 DECODE mHC roles, never by PREFILL length. */
+lie_status lie_glm53_gpu_hc_decode(lie_glm53_gpu *,lie_glm53_gpu_buffer *out,
+    const lie_glm53_gpu_buffer *weights,const lie_glm53_gpu_buffer *x,lie_error *);
 /* Explicit unqualified Qwen numerical candidate, not the default graph.
  * Original IQ2_XXS/Q2_K/Q4_K/Q8_0 weights; its original Q8_1 activation preparation
  * changes the F32 scalar baseline arithmetic and needs GLM qualification.

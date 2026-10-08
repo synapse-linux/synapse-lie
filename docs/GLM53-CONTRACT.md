@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM5.3 C17 model admission and state contract
 
+The opt-in graph selects the private mHC vector specialization only for
+explicit DECODE and HC_ATTN_FN/HC_FFN_FN roles, rank2/BF16/16384x24/bank0.
+One-token PREFILL stays on the batch route. Original F32 activations and
+lane FMA/reduction order are preserved; no scratch, buffer slot, persistent
+state, public ABI or metric field changes. Complete ownership/range/alias
+checks precede launch. Both mHC failure branches drain and poison without
+publishing partial output or frontier. Focused Release/native sanitizer
+tests pass; the original16K model sequence preserves all128 parent IDs.
+[Qualification scope and measurement](GLM53-HC-DECODE.md).
+
 The opt-in PREFILL graph now separately selects latent WMMA when tokens are
 17..2048 and the complete visible prefix exceeds2048. C17 bounds the64-query
 score/statistics slice to34,635,776 bytes in retired GB_EXPERT. Existing44-buffer

@@ -1,5 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM mHC now has a separate DECODE-only BF16 projection with original F32
+arithmetic. The new .155 original16K diagnostic completes at188.539 PP /
+9.686 TG tokens/s and106.146 seconds, with all128 output IDs equal to the
+immediate sparse parent. A mapped67.5MiB component test is byte-exact and
+falls15.739→4.883ms. Earlier long dispatches make the whole TG gain unsuitable
+for attribution to mHC alone; unprofiled .157 performance remains pending.
+[Full comparison, actual dispatch and remaining KDA/BF16 work](docs/GLM53-HC-DECODE.md).
+
 GLM sparse PREFILL now uses a bounded two-pass WMMA path while DECODE keeps
 its existing kernels. Four new GPU cases pass, including a128K operator
 frontier and split continuation. At T2048/position16K, the complete synthetic

@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-08T20:41:46.648027+00:00",
+  "run_id": "glm53-latent-prefill-perf-157-r1",
+  "plan_sha256": "110e6d88f3f49bf333cf599e34c9f8836c194a5e1f84d30b1dc5831f094effb1",
+  "state": "SUPERSEDED_BEFORE_STAGE_OR_ADMISSION",
+  "reason": "New mHC candidate46daff58 now completes original16K with full128-ID equality; next new .157 window must test latest candidate. All first-proposal messages failed transport, no specific peer declaration or lease was acquired.",
+  "own_GPU_job_lease_waiter": [],
+  "remote_stage": false,
+  "remote_GPU_run": false,
+  "replacement_specification": "config/glm53-latent-prefill-perf-157-r2-spec.json"
+}

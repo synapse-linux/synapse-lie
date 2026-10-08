@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "ssh",
+    "-F",
+    "/dev/null",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "paperboy@192.168.5.157",
+    "python3 -c 'import datetime,hashlib,json,os,platform,subprocess\nfrom pathlib import Path\nroot=Path('\\''/home/paperboy/workspace/projects/synapse-linux/synapse-lie'\\'')\nr=root/'\\''run/halo-develop-q2-functional-20261008-r2'\\''\nH=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()\nout={name:json.loads((r/name).read_text()) for name in ['\\''manifest.json'\\'','\\''release.json'\\'','\\''strong-closure.json'\\'']}\nassert H(r/'\\''release.json'\\'')=='\\''cc67e1a357a8c75b9ad5ca204f72c9af101a1678e5b533ad923b97cc5dde29ef'\\''\nassert H(r/'\\''strong-closure.json'\\'')=='\\''e617614fbc4c9af13e62a2b8f13579d326b4207e617d113e571215921264f3c5'\\''\nboot=Path('\\''/proc/sys/kernel/random/boot_id'\\'').read_text().strip()\nepoch=root/'\\''run/gpu-coordination/epochs'\\''/boot\nreg=epoch/'\\''runs.jsonl'\\''\nmodel=Path('\\''/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf'\\'')\nst=model.stat();fields=['\\''st_dev'\\'','\\''st_ino'\\'','\\''st_size'\\'','\\''st_mtime_ns'\\'','\\''st_ctime_ns'\\'','\\''st_atime_ns'\\'']\nout['\\''fresh'\\'']={'\\''at'\\'':datetime.datetime.now(datetime.timezone.utc).isoformat(),'\\''boot'\\'':boot,'\\''filesystem_uuid'\\'':subprocess.check_output(['\\''findmnt'\\'','\\''-n'\\'','\\''-o'\\'','\\''UUID'\\'','\\''--target'\\'',str(root)],text=True).strip(),'\\''glibc'\\'':platform.libc_ver(),'\\''rocm_version'\\'':Path('\\''/opt/rocm/.info/version'\\'').read_text().strip(),'\\''machine'\\'':platform.machine(),'\\''model_stats'\\'':{str(model):{f:getattr(st,f) for f in fields}},'\\''registry'\\'':str(reg),'\\''registry_sha256'\\'':H(reg),'\\''last_event'\\'':json.loads(reg.read_text().splitlines()[-1]),'\\''global_KFD'\\'':os.listdir('\\''/sys/class/kfd/kfd/proc'\\'')}\nprint(json.dumps(out))\n'"
+  ],
+  "started": "2026-10-08T20:24:31.797871+00:00",
+  "finished": "2026-10-08T20:24:36.558833+00:00",
+  "exit_code": 0,
+  "read_only": true,
+  "GPU_or_lease_access": false
+}

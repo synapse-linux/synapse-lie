@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash mHC DECODE specialization —2026-10-08.
+Original16384x24 BF16/F32 arithmetic is distributed over24 wave32 blocks,
+with four pending loads and unchanged lane FMA/reduction order. New component
+90 mapped matrices/67.5MiB passes2160 FP64 dots/full-output byte equality,
+15.738726→4.883138ms. C17 restricts dispatch to DECODE, retaining one-token
+PREFILL. Release/nativeASanUBSanLSan3/3 and analyzer11 pass; sandbox LSan
+exit8 and two archive-verification preparation failures remain preserved.
+Only new model candidate46daff58 runs at exact16K/8x2048/TG128. PP86.899925s,
+TG13.214979s, job106.146096s;188.539/9.686 diagnostic tokens/s. All128 IDs
+equal sparse parent2c811659;11520 new mHC calls total0.545908s and none occur
+in PREFILL. The previous long-dispatch stalls are absent; the whole TG
+improvement is not assigned to this patch. No .157 stage/admission: outgoing
+MCP fails, persistent notices retain the owner-reserved .155 scopes.
+Complete closure, original lease free and evidence verified for both windows.
+[Full three-version table and remaining high-impact work](GLM53-HC-DECODE.md).
+
 Original Flash16K sparse-PREFILL comparison —2026-10-08.
 Saved MHA parent7ee2c74d and sparse candidate2c811659 each execute the new
 physical16384/chunk2048/TG128/cap32768 point through unchanged lie-bench.

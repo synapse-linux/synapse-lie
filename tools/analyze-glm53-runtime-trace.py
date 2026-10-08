@@ -74,6 +74,8 @@ def category(name):
         return 'Routed Q2 vectors'
     if name.startswith('matrix_vector('):
         return 'Original BF16/F32 vectors'
+    if name.startswith('hc_decode_bf16('):
+        return 'Flash BF16 mHC decode'
     if name.startswith('bf16_group('):
         return 'Original BF16 groups'
     if name.startswith('void direct_group<8u>'):
@@ -158,7 +160,7 @@ def verify_decode_selection(stages, selector, tokens):
 
 
 def verify_projection_inventory(phases, expert_prefill, tokens, dense_prefill='mmq',
-                                attention_prefill='latent', prefill_chunks=1):
+                                attention_prefill='latent', prefill_chunks=1, hc_decode=False):
     assert expert_prefill in ('mmq', 'compact') and tokens > 0
     assert dense_prefill in ('mmq', 'wmma')
     assert attention_prefill in ('latent', 'dense-mha', 'dense-mha-sparse')
@@ -178,7 +180,7 @@ def verify_projection_inventory(phases, expert_prefill, tokens, dense_prefill='m
     pp_projection = projection_kernels + calls('prefill', 'Routed IQ2 paired F16')
     tg_projection = sum(calls('decode', c) for c in [
         'Qwen Q8 vectors', 'GLM Q4_K vectors', 'Routed IQ2 vectors',
-        'Routed Q2 vectors', 'Original BF16/F32 vectors'])
+        'Routed Q2 vectors', 'Original BF16/F32 vectors', 'Flash BF16 mHC decode'])
     assert pp_projection == 788 + 810 * later and tg_projection == 810 * tokens
     q8_per_chunk = 22 if dense_prefill == 'wmma' else 371
     assert calls('prefill', 'Qwen Q8 MMQ') == q8_per_chunk * prefill_chunks - (22 if mha else 0)
@@ -208,7 +210,9 @@ def verify_projection_inventory(phases, expert_prefill, tokens, dense_prefill='m
     assert calls('prefill', 'Routed Q2 scaled F16') == (42 * prefill_chunks if expert_prefill == 'compact' else 0)
     assert calls('decode', 'Qwen Q8 vectors') == 440 * tokens
     assert calls('decode', 'GLM Q4_K vectors') == 68 * tokens
-    assert calls('decode', 'Original BF16/F32 vectors') == 176 * tokens
+    assert calls('decode', 'Original BF16/F32 vectors') == (86 if hc_decode else 176) * tokens
+    assert calls('decode', 'Flash BF16 mHC decode') == (90 if hc_decode else 0) * tokens
+    assert calls('prefill', 'Flash BF16 mHC decode') == 0
     assert calls('decode', 'Routed IQ2 vectors') == 84 * tokens
     assert calls('decode', 'Routed Q2 vectors') == 42 * tokens
     return {'prefill': pp_projection, 'prefill_chunks': prefill_chunks,
@@ -274,7 +278,7 @@ def compare_output(candidate, control):
 
 def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='serial',
             expert_prefill='mmq', dense_prefill='mmq', attention_prefill='latent',
-            prompt_tokens=2048):
+            prompt_tokens=2048, hc_decode=False):
     def csv_rows(suffix):
         with (directory / (trace_prefix + '_' + suffix + '.csv')).open(newline='') as source:
             return list(csv.DictReader(source))
@@ -313,7 +317,7 @@ def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='ser
         assert observed[row['Name']] == [int(row['Calls']), int(row['TotalDurationNs'])]
     phases = {key: summarize(by_phase[key]) for key in ['setup', 'prefill', 'decode']}
     projections = verify_projection_inventory(phases, expert_prefill, tokens, dense_prefill,
-                                               attention_prefill, chunks)
+                                               attention_prefill, chunks, hc_decode)
     chunk_stats = []
     for index, (start, end) in enumerate(zip(starts, starts[1:] + [tg_start])):
         chunk_stats.append({'position': index * 2048, 'tokens': 2048,
@@ -350,6 +354,7 @@ def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='ser
             'decode_selector': decode_selector, 'expert_prefill': expert_prefill,
             'dense_prefill': dense_prefill,
             'attention_prefill': attention_prefill,
+            'hc_decode': hc_decode,
             'matched_contract': contract,
             'comparison_is_self_reference': (directory / 'bench.jsonl').resolve() == control.resolve(),
             'input_hashes': {name: digest(directory / name) for name in inputs},
@@ -378,10 +383,11 @@ def main():
     parser.add_argument('--dense-prefill', choices=['mmq', 'wmma'], default='mmq')
     parser.add_argument('--attention-prefill', choices=['latent', 'dense-mha', 'dense-mha-sparse'], default='latent')
     parser.add_argument('--prompt-tokens', type=int, default=2048)
+    parser.add_argument('--hc-decode', action='store_true')
     args = parser.parse_args()
     result = analyze(args.directory, args.control, args.trace_prefix, args.decode_selector,
                      args.expert_prefill, args.dense_prefill, args.attention_prefill,
-                     args.prompt_tokens)
+                     args.prompt_tokens, args.hc_decode)
     with args.output.open('x') as out:
         json.dump(result, out, indent=2, allow_nan=False)
         out.write('\n')

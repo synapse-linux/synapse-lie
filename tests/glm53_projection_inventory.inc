@@ -100,6 +100,8 @@ static const char *inventory_path(const lie_gguf_tensor *t,int head) {
     }
     if(routed)return "lie_glm53_gpu_qwen_decode_experts";
     if(paired)return "lie_glm53_gpu_qwen_matvecs";
+    if(strstr(t->name,".hc_attn_fn.weight") || strstr(t->name,".hc_ffn_fn.weight"))
+        return "lie_glm53_gpu_hc_decode";
     return t->type==0 || t->type==30?"lie_glm53_gpu_matvec":"lie_glm53_gpu_qwen_matvec";
 }
 static lie_status inventory_record(lie_glm53_gpu *g,

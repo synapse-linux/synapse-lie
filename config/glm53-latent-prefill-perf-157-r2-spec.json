@@ -1,0 +1,90 @@
+{
+  "schema": "synapse-lie.glm53-unprofiled-comparison-spec.v1",
+  "created": "2026-10-08T20:41:46.650094+00:00",
+  "label": "glm53-latent-prefill-perf-157-r2",
+  "host": "192.168.5.157",
+  "owner_authorization": "Owner states .157 is available for performance tests; explicit prefill/decode separation retained.",
+  "payload_files": {
+    "binaries/reference/synapse-lie-bench": "7ee2c74d41b1bfe30c5d4bd22290cd982698b8901fe148767eaddd59a29edfcf",
+    "binaries/candidate/synapse-lie-bench": "46daff581703ad4c646435922adb4a001d8ea2a3c5e2ff8901787bae89a3031b",
+    "binaries/synapse-lie-glm53-tokenize": "a8c5b4abd252bee84603fad6173fcc8b0ed0c25bfb6160c4de86204cbe95599f",
+    "sources/reference.tar.gz": "74bdd1eb98ca16511cf759ec7dccdaea44ca36ddb715ba5911a1004cf9bb9a7b",
+    "sources/candidate.tar.gz": "ca620cd205deba8b4f5437ae6554303381cd4a980cfd7625d8486243bd64474a",
+    "manifests/reference.json": "7d59c47f952ca11013028409340ebb2014236407e50eba07b9e0c19abeda5336",
+    "manifests/candidate.json": "6373448fa615053a39434cda788012527efaaa2bc21191a7d8f25752b7b6a6c9",
+    "manifests/new-operator-qualification.json": "994210a701491d067bb232806a7d7666b932fee25c003e02bef460a3a63255e5",
+    "manifests/model16k-diagnostic.json": "8f26916c39abbf4c8c8a79a639d0d90f502cb9a37ebfb40c0d6d598e022d5a3e",
+    "inputs/2048-physical-ids.json": "85d97306ecce205ae41e25b9898c48cd54e9125c0b782d391928ab29d2f1fff5",
+    "inputs/2048-rendered.txt": "f03fd2c96b8fd8c8ae4bc38c2d464295b2e7046f0ca1040f732a3bd354264c89",
+    "inputs/16384-physical-ids.json": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "inputs/16384-rendered.txt": "c7855159dbf13d6f08d3fd24505b6b94ee99ec58b6560e32de59967fa2fb3757",
+    "manifests/hc-decode-qualification.json": "69122f61966063c06b76872f3e5846858274e095e00651523f40e61013708aec"
+  },
+  "payload_archive_sha256": "a95a1c56e61ca63d2c33fee0424d82ed77170be1436752e1a095dbd0da63ffa7",
+  "payload_archive_bytes": 8960000,
+  "source_material": {
+    "binaries/reference/synapse-lie-bench": "run/glm53-qwen-mha-r1/candidate/synapse-lie-bench",
+    "binaries/candidate/synapse-lie-bench": "run/glm53-hc-decode-r1/candidate/synapse-lie-bench",
+    "binaries/synapse-lie-glm53-tokenize": ".deps/glm53-existing-bench/synapse-lie-glm53-tokenize",
+    "sources/reference.tar.gz": "evidence/glm53-qwen-mha-model-155-r1-preparation/candidate-source.tar.gz",
+    "sources/candidate.tar.gz": "evidence/glm53-hc-decode-model16k-r1-preparation/candidate-source-files.tar.gz",
+    "manifests/reference.json": "config/glm53-qwen-mha-model-155-r1-plan.json",
+    "manifests/candidate.json": "config/glm53-hc-decode-model16k-155-r1-plan.json",
+    "manifests/new-operator-qualification.json": "config/glm53-latent-prefill-functional-qualification.json",
+    "manifests/model16k-diagnostic.json": "config/glm53-latent-prefill-model16k-qualification.json",
+    "inputs/2048-physical-ids.json": "evidence/glm53-existing-bench-input-2048-r1/physical-ids.json",
+    "inputs/2048-rendered.txt": "evidence/glm53-existing-bench-input-2048-r1/rendered.txt",
+    "inputs/16384-physical-ids.json": "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json",
+    "inputs/16384-rendered.txt": "evidence/glm53-existing-bench-input-16384-r1/rendered.txt",
+    "manifests/hc-decode-qualification.json": "config/glm53-hc-decode-qualification.json"
+  },
+  "points": [
+    {
+      "physical_prompt_tokens": 2048,
+      "context_capacity": 4096,
+      "physical_ids_LE_sha256": "622f01dc382ad5d7678d0da3804dbea1c8d31999b578dfdac83dbb68b4e4605f"
+    },
+    {
+      "physical_prompt_tokens": 16384,
+      "context_capacity": 32768,
+      "physical_ids_LE_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5"
+    }
+  ],
+  "shared_contract": {
+    "benchmark": "existing unchanged synapse-lie-bench",
+    "suite": "core",
+    "prefill_chunk": 2048,
+    "users": 1,
+    "output_limit": 128,
+    "warmups": 0,
+    "repetitions": 1,
+    "prefix_cache_bytes": 0,
+    "sampling": "greedy",
+    "mode": "ar",
+    "original_stop_preserved": true,
+    "profiler": false,
+    "input_padding_or_repetition": false
+  },
+  "order": [
+    "reference-2048",
+    "candidate-2048",
+    "reference-16384",
+    "candidate-16384"
+  ],
+  "new_original_model_points_on_157": true,
+  "old_qualified_155_2048_replay": false,
+  "reference_rebuild": false,
+  "remote_build_installation_tuning_service_change_or_cleanup": false,
+  "model_conversion_or_heavyweight_hash": false,
+  "numerical_quality_acceptance": false,
+  "remote_stage_or_admission_performed": false,
+  "required_before_execution": [
+    "Fresh registry/release/strong closure/global process/KFD/model6stat/boot/FS/thermal checks",
+    "Frozen operational plan and all4 specific current NON USE declarations after proposal",
+    "Five original existing leases verified EXNB and all source/input/binary hashes",
+    "Saved binaries must load against installed libraries; no implicit rebuild or install"
+  ],
+  "supersedes_unadmitted_plan_sha256": "110e6d88f3f49bf333cf599e34c9f8836c194a5e1f84d30b1dc5831f094effb1",
+  "operational_plan_frozen": false,
+  "reference_unchanged": true
+}

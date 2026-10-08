@@ -524,7 +524,9 @@ static void direct_batch_projection(unsigned type,unsigned k,unsigned m) {
 #include "glm53_decode_experts_gpu.inc"
 #include "glm53_decode_heads_gpu.inc"
 #include "glm53_decode_lowrank_gpu.inc"
+#include "glm53_hc_decode_gpu.inc"
 int main(int argc,char **argv) {
+    int hc_decode_only=argc==2 && !strcmp(argv[1],"--hc-decode-only");
     int latent_only=argc==2 && !strcmp(argv[1],"--latent-prefill-only");
     int mha_only=argc==2 && !strcmp(argv[1],"--mha-only");
     int dense_only=argc==2 && !strcmp(argv[1],"--dense-wmma-only");
@@ -545,9 +547,10 @@ int main(int argc,char **argv) {
     int q2_down_only=argc==2 && !strcmp(argv[1],"--qwen-q2-down");
     int flash_extra=argc==2 && !strcmp(argv[1],"--qwen-flash-extra");
     int qwen_only=flash_extra || q2_down_only || (argc==2 && !strcmp(argv[1],"--qwen-only"));
-    CHECK(argc==1 || qwen_only || scopes_only || hc_only || direct_only || mmq_only || decode_only || decode_heads_only || lowrank_only || hc_full_only || full_index>=0 || routed_grid_only || compact_only || dense_only || mha_only || latent_only);
+    CHECK(argc==1 || qwen_only || scopes_only || hc_only || direct_only || mmq_only || decode_only || decode_heads_only || lowrank_only || hc_full_only || full_index>=0 || routed_grid_only || compact_only || dense_only || mha_only || latent_only || hc_decode_only);
     CHECK(lie_glm53_gpu_open(&gpu,&error)==LIE_OK);
-    if(latent_only)latent_comparisons();
+    if(hc_decode_only)hc_decode_comparison();
+    else if(latent_only)latent_comparisons();
     else if(mha_only)mha_comparisons();
     else if(dense_only)dense_comparisons();
     else if(compact_only)routed_comparisons(compact_remaining);
@@ -571,6 +574,17 @@ int main(int argc,char **argv) {
         if(!qwen_only) {composition();router();read_only_mapping();}
     }
     CHECK(lie_glm53_gpu_close(&gpu,&error)==LIE_OK);
+    if(hc_decode_only) {
+        CHECK(munmap(hc_decode_host,hc_decode_host_bytes)==0);
+        printf("{\"checks\":%zu,\"hc_decode\":true,\"FP64_checks\":%zu,"
+            "\"max_abs_error\":%.17g,\"full_original_output_bytes_equal\":true,"
+            "\"rotating_matrices\":90,\"mapped_readonly_weight_bytes\":%zu,"
+            "\"reference_seconds\":%.9f,\"candidate_seconds\":%.9f,"
+            "\"original_model\":false,\"canonical_performance\":false,\"pass\":true}\n",
+            checks,hc_decode_fp64,peak,hc_decode_host_bytes,
+            hc_decode_reference_seconds,hc_decode_candidate_seconds);
+        return 0;
+    }
     if(!qwen_only && !scopes_only && !hc_only && !direct_only && !mmq_only && !decode_only && !decode_heads_only && !lowrank_only && !hc_full_only && full_index<0 && !routed_grid_only && !compact_only && !dense_only && !mha_only && !latent_only)
         CHECK(munmap(registered_host,registered_bytes)==0);
     if(latent_only) {

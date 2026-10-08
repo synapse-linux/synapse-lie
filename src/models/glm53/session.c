@@ -117,6 +117,12 @@ static lie_status matrix(lie_glm53_session *s,unsigned layer,lie_glm53_role role
     if(!t || t->rank<2 || t->rank>3)return fail(e,LIE_BACKEND_FAILED,"Missing GLM matrix binding");
     const buffer *w=layer==LIE_GLM53_GLOBAL_LAYER?s->global[role]:s->weights[layer][role];
 #if LIE_GLM53_BATCH_PREFILL
+    if(s->phase==LIE_GLM53_DECODE &&
+       (role==LIE_GLM53_HC_ATTN_FN || role==LIE_GLM53_HC_FFN_FN)) {
+        if(t->rank!=2 || t->type!=30 || t->ne[0]!=16384 || t->ne[1]!=24 || bank)
+            return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash decode mHC binding");
+        return lie_glm53_gpu_hc_decode(s->gpu,out,w,x,e);
+    }
     if(s->phase==LIE_GLM53_DECODE && (role==LIE_GLM53_KDA_F_B || role==LIE_GLM53_KDA_G_B)) {
         if(t->rank!=2 || t->type!=8 || t->ne[0]!=128 || t->ne[1]!=8192 || bank)
             return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash decode low-rank binding");

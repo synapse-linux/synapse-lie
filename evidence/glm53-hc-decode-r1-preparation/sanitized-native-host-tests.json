@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "env",
+    "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS=halt_on_error=1",
+    "ctest",
+    "--test-dir",
+    ".deps/glm53-mmq-host-sanitized",
+    "-R",
+    "^glm53_(batch_graph|session_lifetime|executor_contract)$",
+    "--output-on-failure"
+  ],
+  "started": "2026-10-08T20:30:33.933871+00:00",
+  "finished": "2026-10-08T20:30:34.325652+00:00",
+  "exit_code": 0,
+  "GPU_run": false
+}

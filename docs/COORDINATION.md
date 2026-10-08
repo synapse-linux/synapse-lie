@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM .155 mHC windows closed —2026-10-08 UTC.
+Owner-reserved component planfb8c301f/bin33fe0af8 exits0; release20:28:03.781262
+SHA351eb9fd and strong20:28:10.362011. New original16K plan6373448f/bin46daff58
+child/runner/analyzer0; release20:35:26.981401 SHAdc0f2ef9 and independent
+strong20:35:49.420670. All hashes/model6stats/processes/groups/KFDempty and
+original52/110474256free verify. CPU50.125/95C. No own GPU/job/lease/waiter
+remains, and the owner's .155 assignment persists. Four start/final notices
+are attempted for each scope; outgoing MCP127.0.0.1:35765 refuses connection.
+Delivery failures and persistent own main/run notices are retained. The .155
+assignment requires no peerACK. The .157 proposal110e6d88 never stages or
+admits and will be superseded to use the saved latest46daff58 candidate;
+it grants no reservation or future access. Last observed root .157 release
+cc67e1a3/stronge617614f remains historical evidence, not a new admission.
+[Measured outcome and remaining work](GLM53-HC-DECODE.md).
+
 GLM .155 original-model16K diagnostic windows closed —2026-10-08 UTC.
 Plans de7bc530/cb4e4f48 run saved reference7ee2c74d/candidate2c811659 with the
 same8x2048/TG128 contract. Children/runners/analyses0; CPU95.25/95.5C.

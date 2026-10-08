@@ -1,0 +1,16 @@
+{
+  "at": "2026-10-08T20:33:34.876590+00:00",
+  "actual_exit_code": 0,
+  "plan_sha256": "6373448fa615053a39434cda788012527efaaa2bc21191a7d8f25752b7b6a6c9",
+  "source_files": 561,
+  "archived_files": 558,
+  "source_archive": "candidate-source-files.tar.gz",
+  "source_archive_sha256": "ca620cd205deba8b4f5437ae6554303381cd4a980cfd7625d8486243bd64474a",
+  "installed_tools_hashed_in_place": {
+    "/opt/rocm/bin/rocprofv3": "ecae3de73277b3c095b6c2fc1368e84241ea0a664f187ec3d983a5ea056d2efc",
+    "/opt/rocm/lib/librocprofiler-sdk.so": "88bec357fc33c6a3c2a1dd3f795d2bfe6e22247cc471c02aeff581b54e08889f",
+    "/opt/rocm/lib/rocprofiler-sdk/librocprofiler-sdk-tool.so": "c2e55f35aced8b1e6908b5efe6ad6adbd0ef64d2ea263d51ba13e09586ff19f1"
+  },
+  "executable_sha256": "46daff581703ad4c646435922adb4a001d8ea2a3c5e2ff8901787bae89a3031b",
+  "GPU_started": false
+}

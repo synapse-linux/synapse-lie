@@ -160,6 +160,23 @@ class TraceIntervals(unittest.TestCase):
             phases, 'compact', 1, 'wmma', 'dense-mha-sparse', 8)
         self.assertEqual(check()['prefill'], 6458)
         self.assertEqual(check()['prefill_projection_kernel_calls'], 6122)
+        hc = copy.deepcopy(phases)
+        for stage in hc['decode']['stages']:
+            if stage['name'] == 'Original BF16/F32 vectors':
+                stage['calls'] = 86
+        hc['decode']['stages'].append({'name': 'Flash BF16 mHC decode', 'calls': 90})
+        hc_check = lambda: MODULE.verify_projection_inventory(
+            hc, 'compact', 1, 'wmma', 'dense-mha-sparse', 8, True)
+        self.assertEqual(hc_check()['decode_per_token'], 810)
+        with self.assertRaises(AssertionError):
+            MODULE.verify_projection_inventory(hc, 'compact', 1, 'wmma', 'dense-mha-sparse', 8)
+        hc['prefill']['stages'].append({'name': 'Flash BF16 mHC decode', 'calls': 1})
+        with self.assertRaises(AssertionError):
+            hc_check()
+        hc['prefill']['stages'].pop()
+        hc['decode']['stages'][-1]['calls'] -= 1
+        with self.assertRaises(AssertionError):
+            hc_check()
         # One missing slice or one leaked old attention call cannot be hidden.
         phases['prefill']['stages'][-1]['calls'] -= 1
         with self.assertRaises(AssertionError):

@@ -86,10 +86,27 @@ def main():
         cpu = [int(v.read_text()) / 1000 for d in Path('/sys/class/hwmon').glob('hwmon*')
                if (d / 'name').read_text().strip() == 'k10temp' for v in d.glob('temp*_input')]
         assert cpu and max(cpu) <= p['cpu_limit_celsius'], ('CPU guard', cpu)
+        sensors = []
+        for d in Path('/sys/class/hwmon').glob('hwmon*'):
+            kind = (d / 'name').read_text().strip()
+            if kind not in ('nvme', 'amdgpu'):
+                continue
+            for v in d.glob('temp*_input'):
+                value = int(v.read_text()) / 1000
+                limit = None
+                if kind == 'nvme':
+                    limit = p['nvme_limit_celsius']
+                    for suffix in ('max', 'crit'):
+                        bound = v.with_name(v.name.replace('input', suffix))
+                        if bound.exists() and int(bound.read_text()) > 0:
+                            limit = min(limit, int(bound.read_text()) / 1000)
+                    assert value <= limit, ('NVMe guard', str(v), value, limit)
+                sensors.append({'name': kind, 'path': str(v), 'value_c': value, 'limit_c': limit})
         for path, expected in p['model_stats'].items():
             actual = os.stat(path)
             assert {field: getattr(actual, field) for field in expected} == expected, path
-        return {'at': now(), 'boot_id': boot, 'kfd_clients': owners, 'cpu_celsius': cpu}
+        return {'at': now(), 'boot_id': boot, 'kfd_clients': owners, 'cpu_celsius': cpu,
+                'other_temperatures': sensors}
 
     def power(name):
         command = ['/usr/bin/axb35-ctl', 'get', 'all']
@@ -147,6 +164,7 @@ def main():
         save(OUT / 'admission.json', admission)
         event('window_admit', OUT / 'admission.json', admission)
         result = 0
+        window_started = time.monotonic()
         # Profiling is disabled explicitly; no driver, clocks, services or files are tuned.
         env = {k: v for k, v in os.environ.items()
                if not k.startswith(('ROCPROF', 'ROCP_', 'HSA_TOOLS')) and k != 'LD_PRELOAD'}
@@ -160,6 +178,7 @@ def main():
             command = [arg.replace('@PAYLOAD@', str(PAYLOAD)).replace('@OUT@', str(directory))
                        for arg in phase['command']]
             start, reason, peaks = time.monotonic(), None, []
+            other_peaks = {}
             with (directory / 'stdout').open('xb') as stdout, (directory / 'stderr').open('xb') as stderr:
                 child = subprocess.Popen(command, cwd=PAYLOAD, stdout=stdout, stderr=stderr,
                                          start_new_session=True, env=env)
@@ -172,8 +191,12 @@ def main():
                     while child.poll() is None:
                         observed = probe()
                         peaks.extend(observed['cpu_celsius'])
+                        for sensor in observed['other_temperatures']:
+                            key = sensor['path']
+                            other_peaks[key] = max(other_peaks.get(key, sensor['value_c']), sensor['value_c'])
                         assert all(pid == child.pid and phase['gpu'] for pid in observed['kfd_clients'])
                         assert time.monotonic() - start <= phase['timeout_seconds']
+                        assert time.monotonic() - window_started <= p['whole_window_seconds']
                         time.sleep(0.2)
                 except BaseException as exc:
                     reason = repr(exc)
@@ -200,6 +223,7 @@ def main():
             save(directory / 'command.json', {'at': now(), 'command': command, 'exit_code': rc,
                  'guard_reason': reason, 'gpu_run': phase['gpu'], 'instrumented': False,
                  'elapsed_seconds': time.monotonic() - start,
+                 'other_peak_C_by_sensor': other_peaks,
                  'cpu_peak_celsius': max(peaks) if peaks else None})
             until = time.monotonic() + 3
             while probe()['kfd_clients'] and time.monotonic() < until:
