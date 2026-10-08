@@ -31,7 +31,7 @@ __launch_bounds__(256,2) __global__ void latent_qk_stats(
     const unsigned count=visible<=2048?visible:2051;
     const unsigned rb=wave&1,kb=wave>>1;
     query+=(size_t)row*64*512;selected+=(size_t)row*2051;
-    __shared__ __half qtile[32][72],ktile[64][72];
+    __shared__ __attribute__((aligned(16))) __half qtile[32][72],ktile[64][72];
     __shared__ float tile[32][72];
     __shared__ int32_t ids[64];
     float maximum=-INFINITY,total=0;
@@ -44,11 +44,21 @@ __launch_bounds__(256,2) __global__ void latent_qk_stats(
         __syncthreads();
         v8f acc={};
         for(unsigned d=0;d<512;d+=64) {
-            for(unsigned i=tid;i<32*64;i+=256)
-                qtile[i/64][i%64]=query[(h0+i/64)*512+d+i%64];
-            for(unsigned i=tid;i<64*64;i+=256) {
-                int32_t id=ids[i/64];
-                ktile[i/64][i%64]=id>=0?latent[(size_t)id*512+d+i%64]:__float2half_rn(0);
+            /* Each lane owns one aligned 16-byte query fragment and two key
+             * fragments. Retain the same F16 bits and WMMA reduction order. */
+            {
+                unsigned head=tid/8,offset=(tid%8)*8;
+                uint4 packed=*reinterpret_cast<const uint4 *>(
+                    query+(h0+head)*512+d+offset);
+                *reinterpret_cast<uint4 *>(&qtile[head][offset])=packed;
+            }
+            for(unsigned i=tid;i<64*8;i+=256) {
+                unsigned key=i/8,offset=(i%8)*8;
+                int32_t id=ids[key];
+                uint4 packed=make_uint4(0,0,0,0);
+                if(id>=0)packed=*reinterpret_cast<const uint4 *>(
+                    latent+(size_t)id*512+d+offset);
+                *reinterpret_cast<uint4 *>(&ktile[key][offset])=packed;
             }
             __syncthreads();
 #pragma unroll

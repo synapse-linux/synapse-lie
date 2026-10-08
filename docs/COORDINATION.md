@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM .155 sparse-QK vector scopes closed —2026-10-08 UTC.
+Owner-reserved new-only numerical and two original16K windows exit
+child/runner0; model trace analyses0. Independent strong closure at
+23:21:43, 23:24:36 and 23:27:20 UTC verifies artifact hashes, unchanged
+original model6stats, retired owned processes/groups, empty KFD and original
+52/110474256 lease free. Last release SHA3967b428. CPU peaks80.875,
+95.0 and95.125 °C, below agreed98 °C CPU limit. Four start/final peer
+notices are attempted per scope; MCP HTTP transport fails, so delivery is
+not claimed. No own GPU handle/job/lease/waiter remains; owner .155
+assignment persists. No .157 or foreign process/service/dependency/tuning/
+conversion/cleanup action. [Results and limits](GLM53-QK-VECTOR.md).
+
 GLM .155 KDA F_A/G_A shared-input trials closed —2026-10-08 UTC.
 Both frozen original16K scopes exit child/runner/analyzer0 and pass
 independent strong closure at23:13:22 and23:16:06 UTC. All128 output IDs

@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Kyojin review for original-weight GLM5.3-Flash
 
+The latest code-led transfer vectorizes the existing sparse QK F16 tile
+loads/stores. Compiled gfx1151 assembly confirms three 16-byte loads instead
+of 24 scalar half loads per lane/D64. Four numerical cases and two identical
+original16K model observations pass; QK falls8.17–8.32→3.89/3.12s, while
+whole prefill improves once and regresses once. It is retained as a kernel
+optimization, with no whole-model or decode claim. Reactive work is outside
+this transfer. [Source, code-object and full timing review](GLM53-QK-VECTOR.md).
+
 ## Current transfer decisions at the original 16K point
 
 The retained paired-Q8 and output-split trials close two more Kyojin-style
@@ -11,7 +19,7 @@ not promises of recoverable wall time.
 
 | Area | Current kernel time | Kyojin mechanism and LIE decision |
 |---|---:|---|
-| Sparse QK + PV | 8.322 + 8.094 s | Two-pass WMMA connected; query reuse improves whole PP twice. Output-column split reduces registers but makes PV slower and is retained only as a patch. Next: QK load/tile or PV memory work with exact selected-key arithmetic. |
+| Sparse QK + PV | Saved parent 8.322 + 8.094 s | Two-pass WMMA connected; QK 16-byte load transfer lowers QK to 3.118–3.892 s but whole PP is mixed. Output-column split reduces registers but makes PV slower and is retained only as a patch. Next: code-led PV memory work with exact selected-key arithmetic. |
 | Original IQ2/Q2 routed experts | 10.493 + 6.771 s | EXL3 kernels cannot read antirez blocks. Existing owned Qwen/Gufo-derived compact kernels remain; a wider Q2 down tile improves that kernel but worsens both whole prefills. |
 | KDA | 6.615 s | Native chunk recurrence is connected, but complete-model quality remains open. Intra and triangular inverse alone cost about 2.9 s; optimize those before a new micro-fusion with a 0.17 s gate-prefix upper bound. |
 | DSA index score | 5.029 s | Four-row grouping passes exact synthetic checks but has no completed model rate; its register footprint rises sharply. Redesign resource use before another original-model trial. |

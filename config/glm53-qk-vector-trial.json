@@ -1,0 +1,189 @@
+{
+  "schema": "synapse-lie.glm53-qk-vector-trial.v1",
+  "date_utc": "2026-10-08",
+  "decision": "retain_vector_QK_kernel;whole_model_prefill_mixed_unqualified",
+  "source": "src/models/glm53/qwen_latent_prefill.hip.cpp",
+  "source_sha256": "02e0cabe253d728258eda0db47c24d46dd3746191c41508ec71956d9ddd2ccf7",
+  "source_reference": {
+    "project": "Yamz-Labs/kyojin",
+    "commit": "9b43d671640f227277dad68002679f9857aba336",
+    "path": "exllamav3/modules/attention_fn/dsa_triton.py",
+    "mechanism": "contiguous F16 loads in two-pass DSA; first-party HIP adaptation, no code copy"
+  },
+  "static_analysis": "evidence/glm53-qk-vector-r1-preparation/static-analysis.json",
+  "build": "evidence/glm53-qk-vector-r1-preparation/candidate-build.json",
+  "model": {
+    "format": "original antirez GGUF",
+    "host": "192.168.5.155",
+    "physical_input_tokens": 16384,
+    "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+    "chunk": 2048,
+    "context": 32768,
+    "tg": 128,
+    "users": 1,
+    "warmups": 0,
+    "repetitions": 1,
+    "kv_cache_ram_mb": 0,
+    "profiler": "same installed ROCm profiler for all four saved observations"
+  },
+  "parent_binary_sha256": "498ef547da6f70acb40a4c5742c65da8984243448272081685ba89897df916a6",
+  "candidate_binary": "run/glm53-qk-vector-r1/candidate/synapse-lie-bench",
+  "candidate_binary_sha256": "d450883521781a064f9ee645da8e9be46328fb6718f7ff7aabcd24033de6ebbe",
+  "functional": {
+    "output": "evidence/glm53-qk-vector-functional-155-r1/command.stdout",
+    "cases": 4,
+    "checks": 150136532,
+    "sampled_fp64_checks": 600,
+    "outside_tolerance": 0,
+    "max_abs_error": 4.4778305363576965e-06,
+    "state_and_selection_exact": true,
+    "original_weight_inference": false
+  },
+  "observations": [
+    {
+      "label": "saved-query-pack-r1",
+      "analysis": "config/glm53-latent-query-pack-model16k-attribution.json",
+      "prefill_seconds": 66.723713775,
+      "prefill_tokens_per_second": 245.54988133976963,
+      "qk_seconds": 8.173195358,
+      "qk_calls": 2464,
+      "query_pack_seconds": 0.236775543,
+      "pv_seconds": 8.094154622,
+      "routed_iq2_seconds": 10.467454029,
+      "q4_seconds": 3.936552809,
+      "prefill_gpu_busy_seconds": 66.572097682,
+      "prefill_gpu_gap_seconds": 0.149922161,
+      "decode_seconds": 12.577806344,
+      "decode_tokens_per_second": 10.176655332355306,
+      "total_seconds": 84.569305844,
+      "all_128_ids_equal_to_saved_parent": null
+    },
+    {
+      "label": "saved-query-pack-r2",
+      "analysis": "config/glm53-latent-query-pack-model16k-r2-attribution.json",
+      "prefill_seconds": 67.175050879,
+      "prefill_tokens_per_second": 243.90007578128836,
+      "qk_seconds": 8.322369635,
+      "qk_calls": 2464,
+      "query_pack_seconds": 0.225689474,
+      "pv_seconds": 8.094131955,
+      "routed_iq2_seconds": 10.492886364,
+      "q4_seconds": 3.957956816,
+      "prefill_gpu_busy_seconds": 66.978481617,
+      "prefill_gpu_gap_seconds": 0.194930863,
+      "decode_seconds": 14.816201549,
+      "decode_tokens_per_second": 8.63919133231818,
+      "total_seconds": 87.558725144,
+      "all_128_ids_equal_to_saved_parent": null
+    },
+    {
+      "label": "qk-vector-r1",
+      "analysis": "config/glm53-qk-vector-model16k-attribution.json",
+      "prefill_seconds": 64.19313037,
+      "prefill_tokens_per_second": 255.22980271510318,
+      "qk_seconds": 3.892474124,
+      "qk_calls": 2464,
+      "query_pack_seconds": 0.234367928,
+      "pv_seconds": 8.107109232,
+      "routed_iq2_seconds": 11.522567427,
+      "q4_seconds": 4.195725635,
+      "prefill_gpu_busy_seconds": 63.906438312,
+      "prefill_gpu_gap_seconds": 0.278866952,
+      "decode_seconds": 17.70958496,
+      "decode_tokens_per_second": 7.227724437874121,
+      "total_seconds": 114.082745622,
+      "all_128_ids_equal_to_saved_parent": true
+    },
+    {
+      "label": "qk-vector-r2",
+      "analysis": "config/glm53-qk-vector-model16k-r2-attribution.json",
+      "prefill_seconds": 68.676159537,
+      "prefill_tokens_per_second": 238.56896061831978,
+      "qk_seconds": 3.118346129,
+      "qk_calls": 2464,
+      "query_pack_seconds": 0.231874826,
+      "pv_seconds": 8.748598588,
+      "routed_iq2_seconds": 11.20735535,
+      "q4_seconds": 4.903648319,
+      "prefill_gpu_busy_seconds": 64.293380668,
+      "prefill_gpu_gap_seconds": 4.369184531,
+      "decode_seconds": 29.682877043,
+      "decode_tokens_per_second": 4.3122504538415605,
+      "total_seconds": 106.477244503,
+      "all_128_ids_equal_to_saved_parent": true
+    }
+  ],
+  "scopes": [
+    {
+      "id": "glm53-qk-vector-functional-155-r1",
+      "command_exit_code": 0,
+      "cpu_peak_celsius": 80.875,
+      "strong_closure": "evidence/glm53-qk-vector-functional-155-r1/strong-closure.json",
+      "strong_closure_sha256": "0a1d9208865c2ed525e2421147a9bc24a100a2c19e37882d906841fda04da3ac",
+      "release_sha256": "d6a3d34bacb920d368925df45eb5f4ed075df96716a75dd141fb493c3b022adf",
+      "kfd_clients": [],
+      "original_lease_free": true,
+      "original_model_stats_unchanged": true,
+      "raw_trace_archive": null
+    },
+    {
+      "id": "glm53-qk-vector-model16k-155-r1",
+      "command_exit_code": 0,
+      "cpu_peak_celsius": 95.0,
+      "strong_closure": "evidence/glm53-qk-vector-model16k-155-r1/strong-closure.json",
+      "strong_closure_sha256": "643a37a0c0b3c27ca4ec37f74beea2a173ef0dff1e1bfe52e8f2bd1bc977cc6f",
+      "release_sha256": "4f23693c80bf91401a22fe1c1cd81d24f60257ff0a0bf714d558479d3e00f5f5",
+      "kfd_clients": [],
+      "original_lease_free": true,
+      "original_model_stats_unchanged": true,
+      "raw_trace_archive": "evidence/glm53-qk-vector-model16k-155-r1/raw-trace-archive.json"
+    },
+    {
+      "id": "glm53-qk-vector-model16k-155-r2",
+      "command_exit_code": 0,
+      "cpu_peak_celsius": 95.125,
+      "strong_closure": "evidence/glm53-qk-vector-model16k-155-r2/strong-closure.json",
+      "strong_closure_sha256": "d0bb99eb60f3a2984feec0b7927a726b4726aec416b92d90266462125ac3bf5d",
+      "release_sha256": "3967b4280953e55e1b890857ff494e7494d7ecf6538ec2958f52049f22bfecb3",
+      "kfd_clients": [],
+      "original_lease_free": true,
+      "original_model_stats_unchanged": true,
+      "raw_trace_archive": "evidence/glm53-qk-vector-model16k-155-r2/raw-trace-archive.json"
+    }
+  ],
+  "limitations": [
+    "Instrumented .155 diagnostics, not canonical .157 performance",
+    "Only greedy ID equality to experimental parent, no independent full-logit/state/task quality qualification",
+    "QK speedup does not translate to stable whole prefill across two new runs",
+    "Decode code unchanged and timing variable; no decode gain attribution",
+    "No reactive code change or reactive benefit claim",
+    "Peer notifications attempted; transport failed and delivery not claimed"
+  ],
+  "reproducibility": {
+    "functional_source": {
+      "path": "run/glm53-qk-vector-r1/source-functional.tar.gz",
+      "sha256": "baf96568648be97d84b590e02c00821f7423c4703f4f13221775533a98efd538",
+      "bytes": 562839
+    },
+    "model_source": {
+      "path": "run/glm53-qk-vector-r1/source-model16k.tar.gz",
+      "sha256": "f8b8c444a020992a945deff0552c43a32f296db1e9aae8c94165d6e9312d7a15",
+      "bytes": 1706107
+    },
+    "candidate_binary": {
+      "path": "run/glm53-qk-vector-r1/candidate/synapse-lie-bench",
+      "sha256": "d450883521781a064f9ee645da8e9be46328fb6718f7ff7aabcd24033de6ebbe",
+      "bytes": 2830496
+    },
+    "model_r1_raw_trace": {
+      "path": "run/glm53-qk-vector-r1/raw-trace-r1.tar.gz",
+      "sha256": "90e495bee4639aff359666f30f81f7fa0b9ad9a1163c2b2f7edcf6ba9dfa62c2",
+      "bytes": 16064287
+    },
+    "model_r2_raw_trace": {
+      "path": "run/glm53-qk-vector-r1/raw-trace-r2.tar.gz",
+      "sha256": "68e5c1138d2151d60b3a7ae1576d875c49e7e11454dc806ec30609ce23e39d66",
+      "bytes": 16080899
+    }
+  }
+}

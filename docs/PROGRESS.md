@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash sparse QK vector tile transfer —2026-10-08 UTC.
+Pinned Kyojin's contiguous two-pass DSA loads motivate a first-party HIP
+16-byte F16 tile path. gfx1151 assembly changes 24 scalar half loads per
+lane/D64 to three vector loads, preserves WMMA/LDS, raises VGPR102→104.
+Four .155 numerical cases pass with0/600 sampled FP64 flags and exact
+selection/state; source-only build succeeds. Two identical original16K/TG128
+model runs use the same candidate binary, preserve all128 parent IDs, and
+lower2464 QK calls8.173/8.322→3.892/3.118s. Whole prefill varies:
+reference245.550/243.900 versus candidate255.230/238.569 tokens/s. Other
+kernel times and one GPU idle interval rise; unchanged decode also varies.
+No complete-model speed or independent quality qualification is claimed.
+All three .155 scopes exit0, strongly close with original model6stats
+unchanged, KFDempty and lease free. No .157 or foreign action. Peer notices
+are attempted but transport fails. Original raw traces, compressed copies,
+source archives, candidate binary, analyses and actual exits are retained.
+No reactive path changed. [Full evidence](GLM53-QK-VECTOR.md).
+
 Flash KDA F_A/G_A shared-input trial —2026-10-08.
 The first-party C17 PREFILL graph pairs original Q8_0 4096→128 low-rank
 projections on their common normalized input. Release and ASan/UBSan

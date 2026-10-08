@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The GLM5.3-Flash sparse QK PREFILL kernel now uses contiguous 16-byte F16
+tile transfers, chosen from a pinned Kyojin source and gfx1151 code-object
+review. Its original-model 16K QK sum falls 8.17–8.32 to 3.89/3.12 s on
+.155 and both continuations match all 128 saved parent IDs. Complete prefill
+is mixed at 255.230/238.569 versus 245.550/243.900 tokens/s; decode is
+unchanged and variable. This is a retained kernel gain, not a qualified
+whole-model or .157 performance claim. Reactive work was not changed.
+[Exact comparison and limits](docs/GLM53-QK-VECTOR.md).
+
 Kyojin's small KDA input-consumer idea was also tested against the original
 Q8_0 GLM model: pairing `F_A`/`G_A` saves 272 quantizer launches per16K
 prefill but does not improve either complete run. The patch and both traces

@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-qk-vector-model16k-155-r2",
+  "at": "2026-10-08T23:25:25.446704+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 3264571,
+    "start": 494365457,
+    "group": 3264571,
+    "state": "R"
+  },
+  "plan_sha256": "334b2440df9326132ac252bb1fc5a70c1ae9164d25f044d25c2d987b2317ad87",
+  "preflight": {
+    "at": "2026-10-08T23:25:25.446686+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      53.625
+    ]
+  }
+}
