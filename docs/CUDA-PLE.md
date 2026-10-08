@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # PLE: sparse host rows and GPU candidates
 
+Current source also converts selected FP8 and NVFP4 table rows to BF16 on the
+mapped host owner. FP8 uses the original E4M3 scalar LUT; NVFP4 uses packed
+E2M1 pairs, E4M3 per-16 block scales and one F32 global scale before BF16
+rounding. Both use the same GPU BF16 stage/embedding path as BF16Table. This
+does not admit the ModelOpt checkpoint's BF16 projections or other linears;
+those remain G5. No build, model or performance qualification has run for this
+increment. [Source mapping](ALGORITHM-PARITY.md#fp8-and-nvfp4-ple-table-source-conversion--2026-10-09).
+
 Current source also connects original BF16Table: one mapping per shard,
 per-shard duplicate-preserving balanced gathers, one HOST/DEVICE values copy
 and `_ple_embed_bf16` translated into CUDA behind PLE ABI3. Optional scale

@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+`ple_fp8_tables` and `ple_nvfp4_tables` add physical format counts beside
+`ple_bf16_tables`. FP8/NVFP4 effective storage remains mapped. The mapped
+gather's `source_bytes` counts copied encoded rows; `staged_bytes` counts
+the produced BF16 rows, so they differ for these formats. NVFP4 mapping
+snapshots include both code and block-scale extents, without inferring
+resident memory or storage traffic. This source is unbuilt and unmeasured.
+[Mapping](ALGORITHM-PARITY.md#fp8-and-nvfp4-ple-table-source-conversion--2026-10-09).
+
 The BF16 PLE increment makes `ple_storage` an effective route: `mapped-ram`,
 `ssd`, `mixed` (different table formats) or `legacy`. The additive
 `ple_on_ssd_requested`, `ple_bf16_tables` and `ple_ssd_tables` report the request

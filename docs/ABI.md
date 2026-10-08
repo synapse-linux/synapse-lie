@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+The additive `lie_qwen_ple_weights_table_kind` getter identifies stored
+affine4, BF16, FP8 or NVFP4 table rows. `table_bits=16` continues to mean
+**BF16 staged GPU input**, including rows converted from FP8/NVFP4 on host.
+Shared `row_gather` now accepts two contiguous physical planes for NVFP4;
+FP8 uses one encoded plane and a bounded selected-row conversion scratch.
+No PLE GPU primitive ABI change follows from the encoded table formats.
+`lie_qwen_ple_weights_scale` supplies unit GPU scale for FP8/NVFP4 because
+the mapped owner applies their format-specific scale before staging. Source is
+unbuilt; lifetime/numerical checks remain deferred.
+[Mapping](ALGORITHM-PARITY.md#fp8-and-nvfp4-ple-table-source-conversion--2026-10-09).
+
 PLE primitive **ABI3** adds `table_bits`: 4 (or zero for existing source
 initializers) selects affine4/group32; 16 selects contiguous BF16 input in
 `WORDS` with empty `SCALES/BIASES`. The raw input is distinct from `VALUES`,

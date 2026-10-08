@@ -31,8 +31,8 @@ static lie_status fail(lie_error *e, lie_status s, const char *message) {
     return s;
 }
 static unsigned dtype(const char *s, lie_weight_dtype *out) {
-    static const char *const names[]={"BOOL","U8","I8","U16","I16","F16","BF16","U32","I32","F32","U64","I64","F64"};
-    static const unsigned widths[]={1,1,1,2,2,2,2,4,4,4,8,8,8};
+    static const char *const names[]={"BOOL","U8","I8","U16","I16","F16","BF16","U32","I32","F32","U64","I64","F64","F8_E4M3"};
+    static const unsigned widths[]={1,1,1,2,2,2,2,4,4,4,8,8,8,1};
     for (unsigned i=0;i<sizeof(widths)/sizeof(*widths);++i)
         if (!strcmp(s,names[i])) { *out=(lie_weight_dtype)(i+1); return widths[i]; }
     return 0;

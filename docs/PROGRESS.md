@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## FP8/NVFP4 PLE selected-row source conversion — 2026-10-09
+
+The pinned TensorFold table-format branch now has C17 metadata selection,
+per-shard mapped code and block-scale owners, original shard-group row gather,
+FP8 E4M3-to-BF16 LUT, NVFP4 E2M1/block E4M3/global-F32-to-BF16 conversion,
+and actual serial/collective GPU staging through ABI3. NVFP4 cold lock is
+omitted as in `NVFP4Table.lock`. Source and final staged bytes are reported
+separately; format counts distinguish BF16, FP8 and NVFP4.
+
+This is source only: no configure, build, CTest, sanitizer, GPU run or benchmark
+has qualified it. G4 EXL3 table dispatch, G5 ModelOpt/BF16 linears and key
+prefixes, G6 TP2/broader geometry and numerical/source correspondence remain
+open. The current affine4-only model admission cannot load a complete ModelOpt
+checkpoint. Benchmarks remain postponed until those conversions are complete.
+[Operation mapping](ALGORITHM-PARITY.md#fp8-and-nvfp4-ple-table-source-conversion--2026-10-09).
+
 ## BF16 PLE source conversion — 2026-10-09
 
 The BF16 subset of G4 now has actual source wiring from metadata binding through

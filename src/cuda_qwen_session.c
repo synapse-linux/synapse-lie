@@ -53,7 +53,7 @@ static lie_status layout(const lie_qwen_model_weights *host,const lie_cuda_qwen_
     uint64_t h=sizeof(lie_cuda_qwen_session),pin=(((uint64_t)c->vocab*2+7)&~UINT64_C(7))+sizeof(lie_cuda_sampling_result);
     for(unsigned i=0;i<c->ple_count;++i) {
         const lie_qwen_ple_weights *w=lie_qwen_model_weights_ple(host,i);lie_qwen_ngram_info ni;
-        if(original<2 && lie_qwen_ple_weights_table_bits(w)==16)return fail(e,LIE_UNSUPPORTED,"BF16 PLE requires a mapped-pipeline session");
+        if(original<2 && lie_qwen_ple_weights_table_bits(w)==16)return fail(e,LIE_UNSUPPORTED,"Non-affine PLE requires a mapped-pipeline session");
         r=lie_qwen_ngram_get_info(lie_qwen_ple_weights_ngram(w),&ni,e);if(r!=LIE_OK)return r;
         uint64_t count=(uint64_t)o->max_rows*ni.heads;if(count>UINT32_MAX)return fail(e,LIE_INVALID,"Qwen PLE row count overflows");
         lie_affine4_layout g;r=lie_qwen_ple_weights_gather_layout(w,(uint32_t)count,&g,&p->scratch_bytes[i],e);if(r!=LIE_OK)return r;

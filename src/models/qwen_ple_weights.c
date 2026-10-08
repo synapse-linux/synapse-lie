@@ -21,7 +21,9 @@ _Static_assert(sizeof(float)==4 && FLT_RADIX==2 && FLT_MANT_DIG==24,"IEEE binary
 struct lie_qwen_ple_weights {
     const lie_weight_index *index;lie_qwen_ngram *ngram;
     lie_affine4 *matrix[2],*table[4096];uint64_t ends[4096];
-    size_t constant[3],parameter[4],table_scale,bf16_table[4096];uint32_t wide,taps,shards,head_dim,checked,table_bits;
+    size_t constant[3],parameter[4],table_scale,table_scale_2,bf16_table[4096],block_table[4096];
+    uint32_t wide,taps,shards,head_dim,checked,table_bits;
+    lie_qwen_ple_table_kind table_kind;
     lie_qwen_ple_weight_layout layout;
 };
 static lie_status fail(lie_error *e,lie_status s,const char *m) { if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s; }
@@ -76,24 +78,53 @@ lie_status lie_qwen_ple_weights_open(const lie_weight_index *idx,const lie_qwen_
             if(lie_weight_index_find(idx,weight_name)!=SIZE_MAX)snprintf(name,sizeof(name),"%s.ple_embedding.ngram_embedding.shards.%u",stem,i);
         }
         char scales_name[256];snprintf(scales_name,sizeof(scales_name),"%s.scales",name);
-        uint32_t bits=lie_weight_index_find(idx,scales_name)==SIZE_MAX?16:4;
-        if(i && bits!=w->table_bits) {s=fail(e,LIE_INVALID,"PLE table shards mix row formats");goto error;}
-        w->table_bits=bits;
-        if(bits==4) {
+        size_t weight_index=lie_weight_index_find(idx,weight_name);
+        const lie_weight_info *weight=lie_weight_index_at(idx,weight_index);
+        snprintf(scales_name,sizeof(scales_name),"%s.weight_scale",name);
+        w->block_table[i]=lie_weight_index_find(idx,scales_name);
+        lie_qwen_ple_table_kind kind=weight && weight->dtype==LIE_WEIGHT_F8_E4M3?LIE_QWEN_PLE_FP8:
+            w->block_table[i]!=SIZE_MAX?LIE_QWEN_PLE_NVFP4:LIE_QWEN_PLE_BF16;
+        snprintf(scales_name,sizeof(scales_name),"%s.scales",name);
+        if(lie_weight_index_find(idx,scales_name)!=SIZE_MAX)kind=LIE_QWEN_PLE_AFFINE4;
+        if(i && kind!=w->table_kind) {s=fail(e,LIE_INVALID,"PLE table shards mix row formats");goto error;}
+        w->table_kind=kind;
+        if(kind==LIE_QWEN_PLE_AFFINE4) {
             s=lie_weight_index_affine4(idx,name,&w->table[i],e);if(s!=LIE_OK)goto error;
             if(lie_affine4_columns(w->table[i])!=ni.head_dim) { s=fail(e,LIE_INVALID,"PLE table head width differs from configuration");goto error; }
             total+=lie_affine4_rows(w->table[i]);
         } else {
-            snprintf(scales_name,sizeof(scales_name),"%s.weight_scale",name);
-            w->bf16_table[i]=lie_weight_index_find(idx,weight_name);const lie_weight_info *p=lie_weight_index_at(idx,w->bf16_table[i]);
-            if(lie_weight_index_find(idx,scales_name)!=SIZE_MAX || !p || p->dtype!=LIE_WEIGHT_BF16 || p->rank!=2 ||
-               !p->shape[0] || p->shape[0]>UINT32_MAX || p->shape[1]!=ni.head_dim) {s=fail(e,LIE_INVALID,"Expected BF16 PLE table rows without quantization scales");goto error;}
-            total+=p->shape[0];
+            w->bf16_table[i]=weight_index;
+            if(!weight || weight->rank!=2 || !weight->shape[0] || weight->shape[0]>UINT32_MAX ||
+               weight->shape[1]!=(kind==LIE_QWEN_PLE_NVFP4?ni.head_dim/2:ni.head_dim) ||
+               weight->dtype!=(kind==LIE_QWEN_PLE_BF16?LIE_WEIGHT_BF16:kind==LIE_QWEN_PLE_FP8?LIE_WEIGHT_F8_E4M3:LIE_WEIGHT_U8)) {
+                s=fail(e,LIE_INVALID,"Invalid non-affine PLE table rows");goto error;
+            }
+            if(kind==LIE_QWEN_PLE_NVFP4) {
+                const lie_weight_info *block=lie_weight_index_at(idx,w->block_table[i]);
+                if(!block || block->dtype!=LIE_WEIGHT_F8_E4M3 || block->rank!=2 ||
+                   block->shape[0]!=weight->shape[0] || block->shape[1]!=ni.head_dim/16) {
+                    s=fail(e,LIE_INVALID,"Invalid NVFP4 PLE table block scales");goto error;
+                }
+            }
+            total+=weight->shape[0];
         }
         w->ends[i]=total;
     }
     if(total!=ni.rows) { s=fail(e,LIE_INVALID,"PLE table row count differs from derived n-gram layout");goto error; }
-    w->layout.table_bytes=total*(w->table_bits==16?ni.head_dim*2:ni.head_dim/2+ni.head_dim/8);
+    w->table_bits=w->table_kind==LIE_QWEN_PLE_AFFINE4?4:16;
+    if(w->table_kind==LIE_QWEN_PLE_NVFP4) {
+        snprintf(name,sizeof(name),"%s.ple_embedding.ngram_embedding.weight_scale_2",stem);
+        w->table_scale_2=lie_weight_index_find(idx,name);
+        if(w->table_scale_2!=SIZE_MAX) {
+            const lie_weight_info *p=lie_weight_index_at(idx,w->table_scale_2);
+            if(!p || !scalar_bytes(p->dtype) || p->bytes!=scalar_bytes(p->dtype)) {s=fail(e,LIE_INVALID,"Expected one NVFP4 table scale element");goto error;}
+            for(unsigned i=0;i<p->rank;++i)if(p->shape[i]!=1) {s=fail(e,LIE_INVALID,"Expected one NVFP4 table scale element");goto error;}
+            w->layout.payload_bytes+=p->bytes;
+        }
+    }
+    uint64_t row_bytes=w->table_kind==LIE_QWEN_PLE_AFFINE4?ni.head_dim/2+ni.head_dim/8:
+        w->table_kind==LIE_QWEN_PLE_BF16?ni.head_dim*2:w->table_kind==LIE_QWEN_PLE_FP8?ni.head_dim:ni.head_dim/2+ni.head_dim/16;
+    w->layout.table_bytes=total*row_bytes;
     s=lie_affine4_plan(w->wide,c->ple_dim,0,&w->layout.key_raw,e);if(s!=LIE_OK)goto error;
     s=lie_affine4_plan(w->wide,c->ple_dim,1,&w->layout.key_frag,e);if(s!=LIE_OK)goto error;
     s=lie_affine4_plan(c->hidden,c->ple_dim,0,&w->layout.value_raw,e);if(s!=LIE_OK)goto error;
@@ -105,6 +136,7 @@ error:lie_qwen_ple_weights_close(&w);return s;
 }
 const lie_qwen_ngram *lie_qwen_ple_weights_ngram(const lie_qwen_ple_weights *w) { return w?w->ngram:NULL; }
 uint32_t lie_qwen_ple_weights_table_bits(const lie_qwen_ple_weights *w) {return w?w->table_bits:0;}
+lie_qwen_ple_table_kind lie_qwen_ple_weights_table_kind(const lie_qwen_ple_weights *w) {return w?w->table_kind:LIE_QWEN_PLE_AFFINE4;}
 uint32_t lie_qwen_ple_weights_checked(const lie_qwen_ple_weights *w) {return w?w->checked:0;}
 void lie_qwen_ple_weights_uncheck(lie_qwen_ple_weights *w) {if(w)w->checked=0;}
 lie_status lie_qwen_ple_weights_sources(const lie_qwen_ple_weights *w,lie_qwen_ple_sources *out,lie_error *e) {
@@ -116,16 +148,16 @@ lie_status lie_qwen_ple_weights_sources(const lie_qwen_ple_weights *w,lie_qwen_p
     for(unsigned i=0;i<3;++i) {
         lie_status s=lie_weight_index_component(w->index,w->constant[i],v.constant+i,e);if(s!=LIE_OK)return s;
     }
-    if(w->table_scale!=SIZE_MAX) {
+    if(w->table_scale!=SIZE_MAX && w->table_kind<=LIE_QWEN_PLE_BF16) {
         lie_status s=lie_weight_index_component(w->index,w->table_scale,&v.table_scale,e);if(s!=LIE_OK)return s;
     }
     *out=v;return LIE_OK;
 }
-lie_status lie_qwen_ple_weights_scale(const lie_qwen_ple_weights *w,float *out,lie_error *e) {
+static lie_status read_scale_index(const lie_qwen_ple_weights *w,size_t index,float *out,lie_error *e) {
     if(!w || !out)return fail(e,LIE_INVALID,"Invalid PLE table scale destination");
-    if(w->table_scale==SIZE_MAX) {*out=1.f;return LIE_OK;}
-    const lie_weight_info *p=lie_weight_index_at(w->index,w->table_scale);
-    unsigned char raw[8];lie_status s=lie_weight_index_read(w->index,w->table_scale,0,raw,(size_t)p->bytes,e);if(s!=LIE_OK)return s;
+    if(index==SIZE_MAX) {*out=1.f;return LIE_OK;}
+    const lie_weight_info *p=lie_weight_index_at(w->index,index);
+    unsigned char raw[8];lie_status s=lie_weight_index_read(w->index,index,0,raw,(size_t)p->bytes,e);if(s!=LIE_OK)return s;
     uint64_t bits=0;for(unsigned i=0;i<p->bytes;++i)bits|=(uint64_t)raw[i]<<(8*i);
     float v=0;
     switch(p->dtype) {
@@ -148,8 +180,14 @@ lie_status lie_qwen_ple_weights_scale(const lie_qwen_ple_weights *w,float *out,l
     default:v=(float)bits;break;
     }
     if(!isfinite(v))return fail(e,LIE_INVALID,"Nonfinite PLE table scale");
-    s=lie_weight_index_read(w->index,w->table_scale,0,NULL,0,e);if(s!=LIE_OK)return s;
+    s=lie_weight_index_read(w->index,index,0,NULL,0,e);if(s!=LIE_OK)return s;
     *out=v;return LIE_OK;
+}
+lie_status lie_qwen_ple_weights_scale(const lie_qwen_ple_weights *w,float *out,lie_error *e) {
+    if(!w || !out)return fail(e,LIE_INVALID,"Invalid PLE table scale destination");
+    /* FP8/NVFP4 convert on HOST using their own internal scalar; open_table
+     * never assigns table.weight_scale for those classes. GPU scale is one. */
+    return read_scale_index(w,w->table_kind>=LIE_QWEN_PLE_FP8?SIZE_MAX:w->table_scale,out,e);
 }
 lie_status lie_qwen_ple_weights_layout(const lie_qwen_ple_weights *w,lie_qwen_ple_weight_layout *out,lie_error *e) {
     if(!w || !out)return fail(e,LIE_INVALID,"Invalid PLE layout request");
@@ -224,10 +262,16 @@ static lie_status table_raw(const lie_qwen_ple_weights *w,uint32_t count,lie_aff
     *out=(lie_affine4_layout){count,w->head_dim,count,bytes,bytes,bytes,bytes};return LIE_OK;
 }
 static void table_widths(const lie_qwen_ple_weights *w,size_t rb[3]) {
-    rb[0]=w->table_bits==16?(size_t)w->head_dim*2:w->head_dim/2;
-    rb[1]=rb[2]=w->table_bits==16?0:w->head_dim/16;
+    switch(w->table_kind) {
+    case LIE_QWEN_PLE_AFFINE4:rb[0]=w->head_dim/2;rb[1]=rb[2]=w->head_dim/16;break;
+    case LIE_QWEN_PLE_BF16:rb[0]=(size_t)w->head_dim*2;rb[1]=rb[2]=0;break;
+    case LIE_QWEN_PLE_FP8:rb[0]=w->head_dim;rb[1]=rb[2]=0;break;
+    case LIE_QWEN_PLE_NVFP4:rb[0]=w->head_dim/2;rb[1]=w->head_dim/16;rb[2]=0;break;
+    }
 }
-static uint32_t table_planes(const lie_qwen_ple_weights *w) {return w->table_bits==16?1:3;}
+static uint32_t table_planes(const lie_qwen_ple_weights *w) {
+    return w->table_kind==LIE_QWEN_PLE_AFFINE4?3:w->table_kind==LIE_QWEN_PLE_NVFP4?2:1;
+}
 lie_status lie_qwen_ple_weights_gather_layout(const lie_qwen_ple_weights *w,uint32_t count,lie_affine4_layout *l,size_t *scratch,lie_error *e) {
     if(!w || !scratch)return fail(e,LIE_INVALID,"Invalid PLE gather layout request");
     if(w->table_bits==16) {
@@ -235,8 +279,11 @@ lie_status lie_qwen_ple_weights_gather_layout(const lie_qwen_ple_weights *w,uint
         size_t rb[3];table_widths(w,rb);lie_row_gather_sizes p;
         s=lie_row_gather_plan(w->shards,w->shards,rb,count,1,&p,e);if(s!=LIE_OK)return s;
         size_t refs=(size_t)count*sizeof(lie_row_ref);
-        if(p.scratch_bytes>SIZE_MAX-refs)return fail(e,LIE_RESOURCE_LIMIT,"BF16 PLE gather scratch overflows");
-        *scratch=refs+p.scratch_bytes;return LIE_OK;
+        size_t stage=w->table_kind>=LIE_QWEN_PLE_FP8?p.output_bytes:0;
+        if(stage>SIZE_MAX-7)return fail(e,LIE_RESOURCE_LIMIT,"PLE gather staging overflows");
+        stage=(stage+7)&~(size_t)7;
+        if(stage>SIZE_MAX-refs || p.scratch_bytes>SIZE_MAX-refs-stage)return fail(e,LIE_RESOURCE_LIMIT,"PLE gather scratch overflows");
+        *scratch=refs+stage+p.scratch_bytes;return LIE_OK;
     }
     size_t need;lie_status s=lie_affine4_gather_layout(count,w->head_dim,l,&need,e);if(s!=LIE_OK)return s;
     *scratch=need+(size_t)count*sizeof(lie_affine4_row);return LIE_OK;
@@ -276,18 +323,26 @@ struct lie_qwen_ple_host {
     pthread_t owner;const lie_qwen_ple_weights *weights;
     uint32_t workers,groups,components_count;size_t metadata_bytes;uint64_t mapped_virtual_bytes;
     lie_row_source *sources;lie_weight_mapping **maps;lie_table_page_range *components;
+    uint16_t fp8_lut[256];float nvfp4_global;
 };
 static lie_status host_groups(const lie_qwen_ple_weights *w,const lie_weight_file **files,uint32_t *groups,uint64_t *virtual_bytes,lie_error *e) {
     if(!w || !groups || !virtual_bytes)return fail(e,LIE_INVALID,"Missing mapped PLE binding");
     *groups=0;*virtual_bytes=0;
     if(w->table_bits==16) {
-        /* BF16Table maps each shard's one component, even in the same file.
+        /* Non-affine tables partition by shard ordinal, even in the same file.
          * Its _copy_rows partitions by shard ordinal, not file identity. */
         for(uint32_t i=0;i<w->shards;++i) {
             lie_weight_source source;lie_status r=lie_weight_index_source(w->index,w->bf16_table[i],&source,e);if(r!=LIE_OK)return r;
             lie_weight_mapping_source_sizes p;r=lie_weight_mapping_source_plan(&source,&p,e);if(r!=LIE_OK)return r;
             if(p.mapped_bytes>UINT64_MAX-*virtual_bytes)return fail(e,LIE_RESOURCE_LIMIT,"BF16 PLE virtual extent overflows");
             files[i]=source.file;*virtual_bytes+=p.mapped_bytes;++*groups;
+            if(w->table_kind==LIE_QWEN_PLE_NVFP4) {
+                r=lie_weight_index_source(w->index,w->block_table[i],&source,e);if(r!=LIE_OK)return r;
+                if(source.file!=files[i])return fail(e,LIE_INVALID,"NVFP4 PLE code and block scale must share one shard file");
+                r=lie_weight_mapping_source_plan(&source,&p,e);if(r!=LIE_OK)return r;
+                if(p.mapped_bytes>UINT64_MAX-*virtual_bytes)return fail(e,LIE_RESOURCE_LIMIT,"NVFP4 PLE virtual extent overflows");
+                *virtual_bytes+=p.mapped_bytes;
+            }
         }
         return LIE_OK;
     }
@@ -309,8 +364,11 @@ static lie_status host_plan_known(const lie_qwen_ple_weights *w,uint32_t groups,
     lie_status r=lie_row_gather_plan(w->shards,groups,rb,count,workers,&s,e);if(r!=LIE_OK)return r;
     lie_qwen_ple_host_sizes p={0};r=table_raw(w,count,&p.raw,e);if(r!=LIE_OK)return r;
     size_t refs=(size_t)count*sizeof(lie_row_ref);
-    if(s.scratch_bytes>SIZE_MAX-refs)return fail(e,LIE_RESOURCE_LIMIT,"Mapped PLE scratch overflows");
-    p.scratch_bytes=refs+s.scratch_bytes;
+    size_t raw_stage=w->table_kind>=LIE_QWEN_PLE_FP8?s.output_bytes:0;
+    if(raw_stage>SIZE_MAX-7)return fail(e,LIE_RESOURCE_LIMIT,"Mapped PLE staging overflows");
+    raw_stage=(raw_stage+7)&~(size_t)7;
+    if(raw_stage>SIZE_MAX-refs || s.scratch_bytes>SIZE_MAX-refs-raw_stage)return fail(e,LIE_RESOURCE_LIMIT,"Mapped PLE scratch overflows");
+    p.scratch_bytes=refs+raw_stage+s.scratch_bytes;
     p.own_host_bytes=sizeof(lie_qwen_ple_host)+(size_t)w->shards*sizeof(lie_row_source)+(size_t)groups*(sizeof(lie_weight_mapping*)+lie_weight_mapping_storage());
     size_t component_owner=sizeof(lie_table_page_range)+lie_weight_mapping_storage();
     if(components>(SIZE_MAX-p.own_host_bytes)/component_owner)return fail(e,LIE_RESOURCE_LIMIT,"Mapped PLE component metadata overflows");
@@ -320,12 +378,12 @@ static lie_status host_plan_known(const lie_qwen_ple_weights *w,uint32_t groups,
 lie_status lie_qwen_ple_host_plan(const lie_qwen_ple_weights *w,uint32_t count,uint32_t workers,lie_qwen_ple_host_sizes *out,lie_error *e) {
     const lie_weight_file *files[4096];uint32_t groups;uint64_t virtual_bytes;
     lie_status r=host_groups(w,files,&groups,&virtual_bytes,e);if(r!=LIE_OK)return r;
-    return host_plan_known(w,groups,0,virtual_bytes,count,workers,out,e);
+    return host_plan_known(w,groups,w->table_kind==LIE_QWEN_PLE_NVFP4?w->shards:0,virtual_bytes,count,workers,out,e);
 }
 lie_status lie_qwen_ple_host_plan_native(const lie_qwen_ple_weights *w,uint32_t count,uint32_t workers,lie_qwen_ple_host_sizes *out,lie_error *e) {
     const lie_weight_file *files[4096];uint32_t groups;uint64_t virtual_bytes;
     lie_status r=host_groups(w,files,&groups,&virtual_bytes,e);if(r!=LIE_OK)return r;
-    if(w->table_bits==16)return host_plan_known(w,groups,0,virtual_bytes,count,workers,out,e);
+    if(w->table_bits==16)return host_plan_known(w,groups,w->table_kind==LIE_QWEN_PLE_NVFP4?w->shards:0,virtual_bytes,count,workers,out,e);
     for(uint32_t i=0;i<w->shards;++i) {
         lie_weight_source sources[3];r=lie_affine4_sources(w->table[i],sources,e);if(r!=LIE_OK)return r;
         for(uint32_t k=0;k<3;++k) {
@@ -379,7 +437,8 @@ lie_status lie_qwen_ple_host_page_ranges(const lie_qwen_ple_host *h,lie_table_pa
     }
     for(uint32_t k=0;k<planes;++k)for(uint32_t i=0;i<h->weights->shards;++i) {
         const lie_row_source *s=h->sources+i;
-        out[k*h->weights->shards+i]=h->components_count?h->components[3*i+k]:
+        out[k*h->weights->shards+i]=h->weights->table_kind==LIE_QWEN_PLE_NVFP4 && k==1?h->components[i]:
+            h->weights->table_kind==LIE_QWEN_PLE_AFFINE4 && h->components_count?h->components[3*i+k]:
             (lie_table_page_range){h->maps[s->group],s->planes[k],s->plane_bytes[k]};
     }
     *count=n;return LIE_OK;
@@ -412,7 +471,7 @@ static lie_status host_create(const lie_qwen_ple_weights *w,uint32_t workers,uin
     if(!out || *out)return fail(e,LIE_INVALID,"Invalid mapped PLE destination");
     lie_qwen_ple_host_sizes p;lie_status r=native?lie_qwen_ple_host_plan_native(w,1,workers,&p,e):lie_qwen_ple_host_plan(w,1,workers,&p,e);if(r!=LIE_OK)return r;
     if(p.own_host_bytes>budget)return fail(e,LIE_RESOURCE_LIMIT,"Mapped PLE exceeds metadata budget");
-    uint32_t components=native && w->table_bits==4?w->shards*3:0;
+    uint32_t components=w->table_kind==LIE_QWEN_PLE_NVFP4?w->shards:native && w->table_bits==4?w->shards*3:0;
     size_t own=p.own_host_bytes-(size_t)(p.groups+components)*lie_weight_mapping_storage();
     lie_qwen_ple_host *h=calloc(1,own);if(!h)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate mapped PLE metadata");
     h->owner=pthread_self();h->weights=w;h->workers=workers;h->groups=p.groups;h->components_count=components;h->metadata_bytes=own;h->mapped_virtual_bytes=p.mapped_virtual_bytes;
@@ -426,6 +485,29 @@ static lie_status host_create(const lie_qwen_ple_weights *w,uint32_t workers,uin
             lie_row_source *rows=h->sources+i;
             rows->group=i;rows->rows=(uint32_t)(w->ends[i]-(i?w->ends[i-1]:0));rows->plane_bytes[0]=(size_t)source.bytes;
             r=lie_weight_mapping_source_view(h->maps[i],&source,&rows->planes[0],e);if(r!=LIE_OK)return r;
+            if(w->table_kind==LIE_QWEN_PLE_NVFP4) {
+                r=lie_weight_index_source(w->index,w->block_table[i],&source,e);if(r!=LIE_OK)return r;
+                lie_table_page_range *c=h->components+i;c->bytes=(size_t)source.bytes;
+                r=lie_weight_mapping_open_source(&source,&c->mapping,e);if(r!=LIE_OK)return r;
+                r=lie_weight_mapping_source_view(c->mapping,&source,&c->data,e);if(r!=LIE_OK)return r;
+                rows->planes[1]=c->data;rows->plane_bytes[1]=c->bytes;
+            }
+        }
+        if(w->table_kind==LIE_QWEN_PLE_FP8) {
+            float scale;r=read_scale_index(w,w->table_scale,&scale,e);if(r!=LIE_OK)return r;
+            for(uint32_t i=0;i<256;++i) {
+                float value=0;
+                if((i&127)!=127) {
+                    unsigned exponent=(i>>3)&15,mantissa=i&7;
+                    value=exponent?ldexpf((float)(8+mantissa),(int)exponent-10):ldexpf((float)mantissa,-9);
+                    if(i&128)value=-value;
+                    value*=scale;
+                }
+                uint32_t bits;memcpy(&bits,&value,4);
+                h->fp8_lut[i]=(i&127)==127?0x7fc0u:(uint16_t)((bits+0x7fffu+((bits>>16)&1u))>>16);
+            }
+        } else if(w->table_kind==LIE_QWEN_PLE_NVFP4) {
+            r=read_scale_index(w,w->table_scale_2,&h->nvfp4_global,e);if(r!=LIE_OK)return r;
         }
         return LIE_OK;
     }
@@ -452,19 +534,56 @@ lie_status lie_qwen_ple_host_create(const lie_qwen_ple_weights *w,uint32_t worke
 lie_status lie_qwen_ple_host_create_native(const lie_qwen_ple_weights *w,uint32_t workers,uint64_t budget,lie_qwen_ple_host **out,lie_error *e) {
     return host_create(w,workers,budget,1,out,e);
 }
+/* host_table.py FP8Table/NVFP4Table: only the selected rows are converted.
+ * The FP8 LUT rounds once after its table scale; NVFP4 rounds once after
+ * E2M1 * per-16 E4M3 * global F32. Both publish little-endian BF16 words. */
+static float e4m3_value(uint8_t bits) {
+    if((bits&127)==127) {uint32_t nan=0x7fc00000u;float value;memcpy(&value,&nan,4);return value;}
+    uint32_t exponent=(bits>>3)&15u,mantissa=bits&7u;
+    float value=exponent?ldexpf((float)(8u+mantissa),(int)exponent-10):ldexpf((float)mantissa,-9);
+    return bits&128u?-value:value;
+}
+static uint16_t rounded_bf16(float value) {
+    uint32_t bits;memcpy(&bits,&value,4);
+    return (uint16_t)((bits+0x7fffu+((bits>>16)&1u))>>16);
+}
+static void write_bf16(unsigned char *out,size_t at,uint16_t value) {
+    out[2*at]=(unsigned char)value;out[2*at+1]=(unsigned char)(value>>8);
+}
+static void convert_ple_rows(const lie_qwen_ple_host *h,const unsigned char *raw,uint32_t count,unsigned char *out) {
+    const lie_qwen_ple_weights *w=h->weights;
+    size_t width=w->head_dim;
+    if(w->table_kind==LIE_QWEN_PLE_FP8) {
+        for(size_t i=0,n=(size_t)count*width;i<n;++i)write_bf16(out,i,h->fp8_lut[raw[i]]);
+        return;
+    }
+    static const float e2m1[16]={0.f,.5f,1.f,1.5f,2.f,3.f,4.f,6.f,-0.f,-.5f,-1.f,-1.5f,-2.f,-3.f,-4.f,-6.f};
+    const unsigned char *blocks=raw+(size_t)count*width/2;
+    for(size_t row=0;row<count;++row)for(size_t col=0;col<width;++col) {
+        uint8_t code=raw[row*(width/2)+col/2],nibble=col&1?code>>4:code&15;
+        float block=e4m3_value(blocks[row*(width/16)+col/16]);
+        float value=e2m1[nibble]*block;
+        value*=h->nvfp4_global;
+        write_bf16(out,row*width+col,rounded_bf16(value));
+    }
+}
 lie_status lie_qwen_ple_host_gather(const lie_qwen_ple_host *h,const uint64_t *ids,uint32_t count,void *out,size_t bytes,void *scratch,size_t scratch_bytes,
                                   lie_affine4_gather_stats *stats,const lie_io_batch *io,lie_error *e) {
     if(!h || !h->weights || !h->weights->checked)return fail(e,LIE_INVALID,"Mapped PLE hash constants have not been verified");
     const lie_qwen_ple_weights *w=h->weights;size_t rb[3];table_widths(w,rb);lie_row_gather_sizes p;
     lie_status r=lie_row_gather_plan(w->shards,h->groups,rb,count,h->workers,&p,e);if(r!=LIE_OK)return r;
+    lie_affine4_layout output; r=table_raw(w,count,&output,e);if(r!=LIE_OK)return r;
     size_t refs=(size_t)count*sizeof(lie_row_ref),id_bytes=(size_t)count*8;
-    if(p.scratch_bytes>SIZE_MAX-refs)return fail(e,LIE_RESOURCE_LIMIT,"Mapped PLE scratch overflows");
-    size_t need=refs+p.scratch_bytes;
-    if(bytes<p.output_bytes || scratch_bytes<need)return fail(e,LIE_BUFFER_SMALL,"Mapped PLE gather storage is too small");
+    size_t stage=w->table_kind>=LIE_QWEN_PLE_FP8?p.output_bytes:0;
+    if(stage>SIZE_MAX-7)return fail(e,LIE_RESOURCE_LIMIT,"Mapped PLE staging overflows");
+    stage=(stage+7)&~(size_t)7;
+    if(stage>SIZE_MAX-refs || p.scratch_bytes>SIZE_MAX-refs-stage)return fail(e,LIE_RESOURCE_LIMIT,"Mapped PLE scratch overflows");
+    size_t need=refs+stage+p.scratch_bytes;
+    if(bytes<output.bytes || scratch_bytes<need)return fail(e,LIE_BUFFER_SMALL,"Mapped PLE gather storage is too small");
     if(!ids || (uintptr_t)ids%8 || id_bytes>UINTPTR_MAX-(uintptr_t)ids || !scratch || (uintptr_t)scratch%8 || need>UINTPTR_MAX-(uintptr_t)scratch ||
-       !out || p.output_bytes>UINTPTR_MAX-(uintptr_t)out || (stats && ((uintptr_t)stats%_Alignof(lie_affine4_gather_stats) || sizeof(*stats)>UINTPTR_MAX-(uintptr_t)stats)) ||
+       !out || output.bytes>UINTPTR_MAX-(uintptr_t)out || (stats && ((uintptr_t)stats%_Alignof(lie_affine4_gather_stats) || sizeof(*stats)>UINTPTR_MAX-(uintptr_t)stats)) ||
        (io && ((uintptr_t)io%_Alignof(lie_io_batch) || sizeof(*io)>UINTPTR_MAX-(uintptr_t)io || !io->run)))return fail(e,LIE_INVALID,"Invalid mapped PLE spans");
-    const void *ptrs[]={ids,out,scratch,stats,io};size_t sizes[]={id_bytes,p.output_bytes,need,stats?sizeof(*stats):0,io?sizeof(*io):0};
+    const void *ptrs[]={ids,out,scratch,stats,io};size_t sizes[]={id_bytes,output.bytes,need,stats?sizeof(*stats):0,io?sizeof(*io):0};
     for(uint32_t i=0;i<5;++i) {
         if(overlaps(ptrs[i],sizes[i],h,h->metadata_bytes) || overlaps(ptrs[i],sizes[i],w,sizeof(*w)))return fail(e,LIE_INVALID,"Mapped PLE span overlaps metadata");
         for(uint32_t j=0;j<i;++j)if(overlaps(ptrs[i],sizes[i],ptrs[j],sizes[j]))return fail(e,LIE_INVALID,"Mapped PLE gather spans overlap");
@@ -474,6 +593,7 @@ lie_status lie_qwen_ple_host_gather(const lie_qwen_ple_host *h,const uint64_t *i
     }
     for(uint32_t i=0;i<count;++i)if(ids[i]>=w->layout.table_rows)return fail(e,LIE_INVALID,"Mapped PLE row is out of range");
     for(uint32_t g=0;g<h->groups;++g) { r=lie_weight_mapping_check(h->maps[g],e);if(r!=LIE_OK)return r; }
+    for(uint32_t i=0;i<h->components_count;++i) {r=lie_weight_mapping_check(h->components[i].mapping,e);if(r!=LIE_OK)return r;}
     lie_row_ref *selection=scratch;
     for(uint32_t i=0;i<count;++i) {
         uint32_t lo=0,hi=w->shards;
@@ -481,9 +601,13 @@ lie_status lie_qwen_ple_host_gather(const lie_qwen_ple_host *h,const uint64_t *i
         selection[i]=(lie_row_ref){lo,(uint32_t)(ids[i]-(lo?w->ends[lo-1]:0))};
     }
     lie_row_gather_stats result={0};
-    r=lie_row_gather(h->sources,w->shards,h->groups,rb,selection,count,h->workers,out,bytes,(unsigned char*)scratch+refs,scratch_bytes-refs,&result,io,e);if(r!=LIE_OK)return r;
+    unsigned char *raw=stage?(unsigned char*)scratch+refs:out;
+    r=lie_row_gather(h->sources,w->shards,h->groups,rb,selection,count,h->workers,raw,p.output_bytes,
+                     (unsigned char*)scratch+refs+stage,scratch_bytes-refs-stage,&result,io,e);if(r!=LIE_OK)return r;
     for(uint32_t g=0;g<h->groups;++g) { r=lie_weight_mapping_check(h->maps[g],e);if(r!=LIE_OK)return r; }
-    if(stats)*stats=(lie_affine4_gather_stats){count,0,result.jobs*table_planes(w),result.source_bytes,result.staged_bytes};
+    for(uint32_t i=0;i<h->components_count;++i) {r=lie_weight_mapping_check(h->components[i].mapping,e);if(r!=LIE_OK)return r;}
+    if(stage)convert_ple_rows(h,raw,count,out);
+    if(stats)*stats=(lie_affine4_gather_stats){count,0,result.jobs*table_planes(w),result.source_bytes,output.bytes};
     return LIE_OK;
 }
 

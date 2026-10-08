@@ -1,12 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The source parity work now also connects FP8 and NVFP4 n-gram table shards:
+their original per-shard mapped gathers produce BF16 selected rows through a
+256-entry FP8 LUT or NVFP4 code/block/global scale conversion. Serial and
+collective use their existing BF16 staging/embedding path. The stored format,
+effective mapped route and physical/final byte counts remain distinct. This
+increment is unbuilt and untested; EXL3 table dispatch, ModelOpt/BF16 linears,
+model prefix admission and TP2/broader geometry remain open. Benchmarks stay
+deferred until those algorithmic differences are resolved.
+[Source correspondence](docs/ALGORITHM-PARITY.md#fp8-and-nvfp4-ple-table-source-conversion--2026-10-09).
+
 The next source increment connects the original BF16 PLE table path: per-shard
 mappings/gather, single-plane HOST/DEVICE staging, optional BF16-rounded scale
 and the GPU group-sum kernel. It uses the shared C17 reactive pipeline.
 BF16 remains mapped without future lookups even when SSD is requested; that
 request still suppresses cold page prefetch/locking, as in the original.
-This is source progress within G4, unbuilt and untested. FP8/NVFP4/EXL3 table
+This is source progress within G4, unbuilt and untested. EXL3 table
 paths, alternative linear formats, TP2/broader geometry and numerical
 correspondence remain open. [Source mapping](docs/ALGORITHM-PARITY.md#bf16-ple-source-conversion--2026-10-09).
 

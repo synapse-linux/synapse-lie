@@ -7,6 +7,7 @@ below distinguish actual missing/different paths from deferred validation and
 intentional reactive ownership. The audit at `a3464f18` is followed by the
 [G1–G3 source conversion](#ple-storage-and-segment-source-conversion--2026-10-09);
 those fixes and the subsequent [BF16 subset of G4](#bf16-ple-source-conversion--2026-10-09)
+and [FP8/NVFP4 table conversion](#fp8-and-nvfp4-ple-table-source-conversion--2026-10-09)
 are wired but unbuilt/untested. Neither throughput nor output
 equality establishes implementation parity. Older unchecked lists in this
 document are historical; they must not be read as a current missing-code list.
@@ -21,6 +22,40 @@ the observed 8k decode gap is 10.7% (29.50 versus 33.03 tok/s), and the first
 checklists below retain their earlier chronology; current build/run evidence
 supersedes compilation deferrals without inheriting unrun qualification gates.
 [Current progress](PROGRESS.md#matched-nativeoriginal-ar-at-64k--2026-10-08).
+
+## FP8 and NVFP4 PLE table source conversion — 2026-10-09
+
+This is another **source-only** G4 increment against the pinned, recipe-applied
+TensorFold v0.6.1 tree. It carries the selected-row operations through the
+actual C17 mapped owner, reactive current-gather pipeline and existing BF16
+serial/collective GPU staging. It does not admit a complete ModelOpt checkpoint:
+`ple_nvfp4` uses BF16 projections and the other model linears still need G5.
+
+| Original `host_table.py` operation | Native source correspondence |
+| --- | --- |
+| `open_table` chooses `.scales`, F8 weight, `.weight_scale`, then BF16 | Per-shard format priority and homogeneous-shard validation; FP8 F8_E4M3 `[N,D]`, NVFP4 U8 `[N,D/2]` plus F8_E4M3 `[N,D/16]`. |
+| `FP8Table` maps one encoded shard; builds 256-entry `bf16(e4m3(code) * float32(weight_scale))` LUT | One source mmap and one shard gather group; the C17 owner reads the optional scalar and builds the same round-to-nearest-even BF16 LUT, with E4M3 NaN codes forced to `0x7fc0`. |
+| `NVFP4Table` maps code and block-scale shards; `_copy_rows` keeps pairs/order/duplicates | Separate component mappings, two-plane shard-group gather and same selected-row order; output is contiguous BF16 after low/high E2M1 unpack, per-16 E4M3 block scale, F32 global `weight_scale_2` and one final BF16 rounding. |
+| `BF16Table`-derived `bits=16` and `stage_ple_rows` | Final rows enter existing `PLE_HV`/`PLE_V` branch, then the ABI3 BF16 embedding path with **unit GPU table scale**; FP8/NVFP4 scalars were already applied on host. |
+| `NVFP4Table.lock()` returns false; `prefetch()` reads both component arrays | Cold startup page ranges follow component-major order; NVFP4 skips lock. Requested SSD still suppresses cold page reads/locks while effective row access remains mapped for these non-affine table encodings. |
+
+The mapped plan charges physical gathered bytes and intermediate scratch
+separately from final BF16 staging; `source_bytes` counts copied encoded rows,
+`staged_bytes` counts BF16 output. `table_bits=16` names the **GPU representation**,
+while `table_kind` identifies the stored format. Report fields distinguish BF16,
+FP8 and NVFP4 counts. Format-specific scale metadata remains internal to the
+mapped table owner and is not loaded again into the GPU embedding scale.
+
+G4 remains partial because EXL3 table/codec dispatch is absent. G5 alternate
+linears, prefixes and checkpoint admission, and G6 TP2/broader geometry remain
+open. The original ModelOpt `ple_nvfp4` additionally rejects `--ple-on-ssd`
+and does not schedule the MLX table's cold prefetch; that model-level dispatch
+belongs to G5. Numerical equivalence, lifetime checks, build, sanitizers and
+GPU performance are deliberately deferred until the remaining source blocks
+are complete. Neither a successful source read nor this mapping proves 1:1.
+The [source receipt](benchmarks/2026-10-09/ple-fp8-nvfp4/checkpoint.json)
+records the unchanged reference hashes, changed native files and deferred gates;
+it is not runtime evidence.
 
 ## BF16 PLE source conversion — 2026-10-09
 
@@ -100,7 +135,7 @@ HTTP/Jinja/tokenization are not inference conversion gaps.
 | G1 | `host_table.open_table` selects mapped `HostTable` or `ReadAhead(SSDTable)` from `ssd`. `SSDTable.gather/_reads` deduplicates IDs, makes component-major adjacent read runs of at most 1 MiB, distributes them over 16 workers, then restores duplicate/order positions. The recipe defaults `PLE_ON_SSD=1`. | `row_read.c` supplies that byte sequence. The SSD PLE owner opens independent RANDOM file descriptors; storage-selected pipeline planning, creation, cold startup and actual bench callers select it. SSD omits whole-table warmup, mapping and locks. | **Source wired, 2026-10-09; unbuilt/untested.** This selects n-gram/PLE table storage, independently of KV storage. RAM results cannot qualify the SSD recipe. |
 | G2 | `forward.read_ahead` calls only a table exposing `read_ahead`. Mapped `HostTable` exposes none, so RAM mode performs no future lookup. | Serial/collective/legacy-session future hashing and pipeline forecast admission now select SSD only. RAM current gathers retain asynchronous C17 completion; RAM `prefetch` is a no-op. | **Source wired, 2026-10-09; unbuilt/untested.** Existing bounded queues/owners remain intentional native resource work. No timing effect is inferred. |
 | G3 | `forward.stage` uploads token IDs first, then gathers/copies PLE rows separately for each stream segment. `stage_ple_rows` fills all three HOST planes before enqueueing the three DEVICE copies. | Collective staging uploads IDs before its first gather, advances one segment at a time, fills all HOST planes and then issues the three copies at that segment's offsets. Public forecasts also retain separate stream keys. | **Source wired, 2026-10-09; unbuilt/untested.** Read-ahead/current loans and pinned segment slices survive asynchronous failure/cancellation. Dedicated serial C1 staging already had this order. |
-| G4 | `open_table` also accepts BF16, FP8 and NVFP4 tables; `forward.ple_block/stage_ple_rows` selects BF16 rows (including host-dequantized formats) or EXL3 codec rows. | BF16 now has raw metadata binding, separate per-shard mappings, the common one-plane gather, serial/collective staging and ABI3 GPU embedding. Original requested/effective SSD and cold-start decisions are preserved. | **Partial source conversion, 2026-10-09; unbuilt/untested.** FP8/NVFP4/EXL3 table decoding remains unconverted. BF16 table support does not supply BF16 model linears (G5). |
+| G4 | `open_table` also accepts BF16, FP8 and NVFP4 tables; `forward.ple_block/stage_ple_rows` selects BF16 rows (including host-dequantized formats) or EXL3 codec rows. | BF16, FP8 and NVFP4 selected-row table paths now bind metadata, map/gather physical shards, and stage BF16 rows through the same serial/collective ABI3 branch. FP8 LUT and NVFP4 unpack/scales are in the host owner. | **Partial source conversion, 2026-10-09; unbuilt/untested.** EXL3 codec remains absent; complete BF16/ModelOpt model linears and prefix dispatch remain G5. |
 | G5 | `weights.load` and `forward._mm/_embed/moe_block` dispatch ModelOpt NVFP4, BF16/MXFP8/block-FP8 linears and EXL3 packs as well as affine4/group32. Original loading also detects model key prefixes. | `qwen_mlx_config.c::quant` accepts only affine4/group32; the native bindings select quantized matrices and fixed checkpoint key forms. | **Unconverted alternative checkpoint paths.** These are not missing arithmetic in the installed MLX checkpoint and are not remedied by changing its GEMM library. |
 | G6 | `engine.FlashNextEngine` has TP1/TP2 rank/communication branches; loading slices rank weights and `forward._gather` gathers ordered rank partials. Stage iterates attached PLE layers. | Actual serial admission requires at most one PLE layer and fixed attention geometry (24 query heads, 2 KV heads, head dimension 256, index 4x128/ratio4/budget2048). The collective contract is world1 and has no rank communicator. | **Narrower engine coverage.** Multi-request GPU batching exists; multi-GPU tensor parallelism and broader geometry are separate absent paths. The installed single-Spark geometry does not select them. |
 

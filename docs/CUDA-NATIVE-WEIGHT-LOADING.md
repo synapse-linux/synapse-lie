@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Native GPU cold-loading coordinator
 
+FP8/NVFP4 PLE tables now map their physical encoded tensors at `PLE_MAP` and
+convert only selected rows in the C17 mapped gather owner. Their scalar table
+scale belongs to that host conversion; the GPU PLE embedding scale is one.
+NVFP4 retains one block-scale mapping per shard and declines cold page locking
+as the original table class does. The requested SSD flag still governs MLX
+cold prefetch; full ModelOpt checkpoint prefix/linear admission remains G5.
+This path is unbuilt and untested.
+[Mapping](ALGORITHM-PARITY.md#fp8-and-nvfp4-ple-table-source-conversion--2026-10-09).
+
 BF16 PLE now binds raw table tensor metadata and maps one component per shard
 at `PLE_MAP`, preserving the following optional scale and projection/norm load
 sequence. It always uses the mapped gather owner. Original requested

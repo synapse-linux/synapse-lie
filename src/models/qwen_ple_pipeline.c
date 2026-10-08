@@ -318,6 +318,8 @@ lie_status lie_qwen_ple_pipeline_startup_lock(lie_qwen_ple_pipeline *p,uint64_t 
     if(p->storage==LIE_QWEN_PLE_SSD) {p->startup.locks_attempted=1;return LIE_OK;}
     if(budget-estimate>=p->startup.source_bytes)for(uint32_t i=0;i<p->count;++i) {
         table *t=p->tables+i;uint32_t locked=0;
+        /* NVFP4Table.lock() deliberately declines page locking. */
+        if(lie_qwen_ple_weights_table_kind(t->weights)==LIE_QWEN_PLE_NVFP4)continue;
         r=lie_table_pages_lock(t->page_ranges,t->page_count,&t->page_locks,&locked,e);if(r!=LIE_OK)return r;
         p->startup.locked_tables+=locked;
     }

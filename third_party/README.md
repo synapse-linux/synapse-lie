@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+FP8/NVFP4 PLE selected-row conversion follows the independently retained
+TensorFold v0.6.1 `host_table.FP8Table/NVFP4Table/open_table` and
+`cuda/nvfp4/format.py` at `17c73e189f5e6a5304cda7ea37f086f9c49b4788`,
+with the pinned official recipe already applied. Derived C code keeps MIT AND
+Apache-2.0 and retained upstream LICENSE/NOTICE. No upstream source,
+checkpoint or dependency is modified; first-party contracts remain MIT.
+[Mapping](../docs/ALGORITHM-PARITY.md#fp8-and-nvfp4-ple-table-source-conversion--2026-10-09).
+
 BF16 PLE binding/gather/staging/embedding translates the same independently
 retained TensorFold v0.6.1 `host_table.BF16Table/_copy_rows/open_table`,
 `cuda/forward.stage_ple_rows/ple_block`, `cuda/glue._ple_embed_bf16` and the

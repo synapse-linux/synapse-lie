@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+FP8 and NVFP4 table owners retain encoded source mappings by shard. NVFP4
+retains a second mapping for each shard's E4M3 block scales; the host gather
+loans temporary encoded rows and publishes BF16 rows to the existing reactive
+current-gather ticket. Source maps, scratch, output and pinned/device loans
+keep the same retirement order as BF16 PLE. NVFP4 page locks are skipped.
+No new model state or serving thread is introduced; source and lifecycle
+checks remain deferred.
+[Mapping](ALGORITHM-PARITY.md#fp8-and-nvfp4-ple-table-source-conversion--2026-10-09).
+
 BF16 PLE uses one retained component mapping per shard, including separate
 mappings for shards sharing a file. Global IDs resolve to shard/local rows;
 gather loans preserve duplicates and retire through the existing shared C17

@@ -17,7 +17,7 @@ static int reserve(size_t *total,size_t n,size_t *offset) {
     size_t at=(*total+7)&~(size_t)7;if(n>SIZE_MAX-at)return 0;*offset=at;*total=at+n;return 1;
 }
 static lie_status plan(uint32_t sources,uint32_t groups,const size_t rb[3],uint32_t count,uint32_t workers,layout *out,lie_error *e) {
-    if(!sources || sources>4096 || !groups || groups>sources || !span(rb,3*sizeof(*rb),_Alignof(size_t)) || !count || count>1048576 || !workers || workers>64 || !rb[0] || (!rb[1])!=(!rb[2]))return fail(e,LIE_INVALID,"Invalid row gather plan");
+    if(!sources || sources>4096 || !groups || groups>sources || !span(rb,3*sizeof(*rb),_Alignof(size_t)) || !count || count>1048576 || !workers || workers>64 || !rb[0] || (!rb[1] && rb[2]))return fail(e,LIE_INVALID,"Invalid row gather plan");
     layout p={0};size_t bytes=0;
     for(uint32_t i=0;i<3;++i) { if(rb[i]>SIZE_MAX/count || rb[i]*count>SIZE_MAX-bytes)return fail(e,LIE_RESOURCE_LIMIT,"Row gather output overflows");p.sizes.plane_offsets[i]=bytes;bytes+=rb[i]*count; }
     p.sizes.output_bytes=bytes;uint32_t jobs=groups*(count>=1024 && workers>1?workers:1);if(jobs>count)jobs=count;p.sizes.jobs_capacity=jobs;

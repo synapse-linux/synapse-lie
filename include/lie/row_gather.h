@@ -23,8 +23,8 @@ typedef struct {
  * their original order, including duplicates. For count>=1024/workers>1 each
  * group is split into max(1,min(workers,rows_in_group/512)) balanced pieces.
  * Each job gathers one component into temporary rows, then scatters it to the
- * output. row_bytes selects either three nonempty components or a single
- * component with row_bytes[1..2] zero and empty source planes[1..2]. Groups
+ * output. row_bytes selects one, two or three contiguous nonempty components;
+ * unused trailing widths and source planes must be zero/empty. Groups
  * may also identify individual shards (BF16Table), even within one file.
  * No row sort/coalescing, I/O syscall,
  * model numerical forward, worker creation, per-call allocation or cache.

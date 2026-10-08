@@ -21,7 +21,7 @@ typedef enum {
     LIE_WEIGHT_BOOL=1, LIE_WEIGHT_U8, LIE_WEIGHT_I8, LIE_WEIGHT_U16,
     LIE_WEIGHT_I16, LIE_WEIGHT_F16, LIE_WEIGHT_BF16, LIE_WEIGHT_U32,
     LIE_WEIGHT_I32, LIE_WEIGHT_F32, LIE_WEIGHT_U64, LIE_WEIGHT_I64,
-    LIE_WEIGHT_F64
+    LIE_WEIGHT_F64, LIE_WEIGHT_F8_E4M3
 } lie_weight_dtype;
 typedef struct {
     const char *name; /* Borrowed until file close. */

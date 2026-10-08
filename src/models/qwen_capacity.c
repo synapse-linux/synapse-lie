@@ -16,7 +16,7 @@ static int product(const uint64_t *v,size_t n,uint64_t *out) {
 static int ends(const char *s,const char *tail) {size_t n=strlen(s),m=strlen(tail);return n>=m && !memcmp(s+n-m,tail,m);}
 static uint64_t dtype_bytes(lie_weight_dtype t) {
     switch(t) {
-    case LIE_WEIGHT_BOOL:case LIE_WEIGHT_U8:case LIE_WEIGHT_I8:return 1;
+    case LIE_WEIGHT_BOOL:case LIE_WEIGHT_U8:case LIE_WEIGHT_I8:case LIE_WEIGHT_F8_E4M3:return 1;
     case LIE_WEIGHT_U16:case LIE_WEIGHT_I16:case LIE_WEIGHT_F16:case LIE_WEIGHT_BF16:return 2;
     case LIE_WEIGHT_U32:case LIE_WEIGHT_I32:case LIE_WEIGHT_F32:return 4;
     case LIE_WEIGHT_U64:case LIE_WEIGHT_I64:case LIE_WEIGHT_F64:return 8;
@@ -48,7 +48,7 @@ lie_status lie_qwen_capacity_weight_plan_storage(const lie_qwen_model_weights *m
         if(!t || !t->name || t->rank>LIE_WEIGHT_RANK_LIMIT) {r=fail(e,LIE_INVALID,"Invalid capacity tensor header");goto done;}
         const char *name=t->name;
         if(strstr(name,"vision") || strstr(name,".visual.") || (!mtp && (!strncmp(name,"mtp.",4) || strstr(name,".mtp."))))continue;
-        if(strstr(name,".ngram_embedding.shard_") || ends(name,".ngram_embedding.trellis")) {
+        if(strstr(name,".ngram_embedding.shard_") || strstr(name,".ngram_embedding.shards.") || ends(name,".ngram_embedding.trellis")) {
             if(mapped_tables && !add(&w.mapped,t->bytes))goto overflow;
             continue;
         }

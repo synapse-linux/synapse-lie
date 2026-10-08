@@ -1,0 +1,125 @@
+{
+  "schema": "synapse-lie.ple-fp8-nvfp4-source.v1",
+  "date_utc": "2026-10-08T22:59:33.845501+00:00",
+  "parent_checkpoint": "4d81ec3383296d59b64e25e787258afc69d4be39",
+  "branch": "feature/dgx-spark",
+  "source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "status": "source_connected_unbuilt_unexecuted",
+  "scope": "G4 FP8/NVFP4 PLE selected-row table conversions and actual mapped pipeline callers",
+  "operation_mapping": "docs/ALGORITHM-PARITY.md#fp8-and-nvfp4-ple-table-source-conversion--2026-10-09",
+  "source_manifest": {
+    "path": "third_party/tensorfold-v061-path/manifest.json",
+    "sha256": "2da038a3ccd060553ae7dd95e89cb2533cbd0c2d15b4667cf4bdd21d1710823e"
+  },
+  "source_anchors": [
+    {
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/host_table.py",
+      "sha256": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00",
+      "import_manifest_sha256": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00",
+      "matches_import_manifest": true,
+      "anchors": {
+        "class FP8Table(": [
+          220
+        ],
+        "class NVFP4Table(": [
+          250
+        ],
+        "def open_table(": [
+          304
+        ],
+        "def _copy_rows(": [
+          365
+        ]
+      }
+    },
+    {
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/nvfp4/format.py",
+      "sha256": "8b5d85790d47da354a6ca4796cf123d94b10a333370d1b46d307aae772f15320",
+      "import_manifest_sha256": "8b5d85790d47da354a6ca4796cf123d94b10a333370d1b46d307aae772f15320",
+      "matches_import_manifest": true,
+      "anchors": {
+        "E2M1 =": [
+          11
+        ],
+        "def e4m3(": [
+          75
+        ]
+      }
+    },
+    {
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py",
+      "sha256": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+      "import_manifest_sha256": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+      "matches_import_manifest": true,
+      "anchors": {
+        "def stage_ple_rows(": [
+          298
+        ],
+        "def ple_block(": [
+          268
+        ]
+      }
+    },
+    {
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/weights.py",
+      "sha256": "7d765c4106584ae688bec4f4ff6888e1defc1bf06689a1ee8dab48d21938a9e6",
+      "import_manifest_sha256": "7d765c4106584ae688bec4f4ff6888e1defc1bf06689a1ee8dab48d21938a9e6",
+      "matches_import_manifest": true,
+      "anchors": {
+        "def ple_nvfp4(": [
+          182
+        ],
+        "def ple_layer(": [
+          350
+        ],
+        "def table_scale(": [
+          59
+        ]
+      }
+    }
+  ],
+  "converted": [
+    "FP8 and NVFP4 physical metadata selection with original format priority",
+    "per-shard encoded tensor mappings and duplicate-preserving balanced gather",
+    "FP8 E4M3/scale to BF16 256-entry LUT",
+    "NVFP4 E2M1 low/high unpack, per-16 E4M3 block scale, F32 global scale and BF16 rounding",
+    "shared BF16 GPU staging and unit embedding scale",
+    "NVFP4 no-lock cold startup and encoded/final byte reporting"
+  ],
+  "limits": [
+    "EXL3 table/codec path remains absent",
+    "full ModelOpt/BF16 checkpoint linears and key prefixes remain absent (G5)",
+    "TP2 and broader geometry remain absent (G6)",
+    "runtime numerical and lifetime qualification deferred",
+    "MTP/vision separately owned"
+  ],
+  "build_run": false,
+  "tests_run": false,
+  "sanitizers_run": false,
+  "gpu_run": false,
+  "benchmark_run": false,
+  "changed_files_sha256": {
+    "README.md": "6bf3f5d22f7c36803ca3ed77c6379995acdaa3a64453ceeb6da0705d814e6432",
+    "docs/ABI.md": "99530aece8543ec81c8be0a3dda65d9efbddffc42a77f0c2621ba8046d599513",
+    "docs/ALGORITHM-PARITY.md": "e29061da6d293b7c7c73a0e1d7f0c7022f3e18e17db9471a3f88c4b3c6d32a2c",
+    "docs/CUDA-NATIVE-WEIGHT-LOADING.md": "7e076bf1696313a6c33947fbfacc9b14a2cd0e3fb31cf19ffc79cd2b2befa917",
+    "docs/CUDA-PLE.md": "292da771e15ea522a5c523b7bb05a228a56ea96a84f9a2bc4c6a7fbffe721038",
+    "docs/METRICS.md": "0ffe9a159bf0b625da9b2f3b7e5258b60d0d7d0f442d0407f51b91df1b47014c",
+    "docs/PROGRESS.md": "aa9a3eb4e86bcd1385cdb697bb3fa359bad58cd0674749d63259523b12eff7ff",
+    "docs/STATE.md": "3ba7aa0bb941ae2602e5e891fb5f89ef9deaa3ab7c81888a0e86328a36b6933e",
+    "include/lie/qwen_ple_host.h": "f566a581ad4c561c6f413c44c54aeb863f0895b0c7f6c6a0df0dcf92b6dde7ae",
+    "include/lie/qwen_ple_weights.h": "4960969ee624c82b4e88afdfaf43a71443fe411e064e9c95f4942a26a26f96e7",
+    "include/lie/row_gather.h": "b0de9274b4b3ea72c805035134282876b3d04bad5bdbd46b94869c75892303ef",
+    "include/lie/weights.h": "1dfc78635a40e7ee8b6cfe993ff3c8707767a6a364879b397618c2488b018750",
+    "src/cuda_qwen_session.c": "01a62e67f02528e2d4522822f98b4ef9761d6f18584348fa651392653d7c7f18",
+    "src/models/qwen_capacity.c": "c9b3a76ebc676e2cdcc010d810bbb0e3e0a51abe817cdc39aae61d64936eb38f",
+    "src/models/qwen_ple_pipeline.c": "06423bbae7d668bf28c31ec9bf37e71b430e9c349d105f848393eaafb8213198",
+    "src/models/qwen_ple_weights.c": "6ed15675d75de38460eb536236113009e87b9c62403507701284696eb7f82aa6",
+    "src/row_gather.c": "bdd06e9becb98c6a158400e9ee910a3e8c31613bb0a18453d7c5f2e045dc7440",
+    "src/weights.c": "5ae7ac824ee6be5d6b583a789f7b06f75bca407d2ae360265813bfb3277acfc4",
+    "third_party/README.md": "af44aa14c5f9730d5ec727d96463424c04389ce0a20d4f85a2accfabb0324b8b",
+    "tools/cuda-bench.c": "a5e10a04b24a7992213d8139961878ec5779ba716940d64dac744c1c76fb8292"
+  },
+  "source_receipt_issues": []
+}

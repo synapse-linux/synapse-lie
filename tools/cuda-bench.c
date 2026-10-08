@@ -659,10 +659,12 @@ static int close_shared(lie_io **io,lie_cuda_qwen_weights **weights,lie_qwen_ple
 }
 static int execute(const struct bench_options *o,lie_qwen_model_weights *host,const int32_t *ids,uint32_t n,FILE *out) {
     struct bench_options resolved=*o;o=&resolved;
-    uint32_t ssd_tables=0,bf16_tables=0,table_count=lie_qwen_model_weights_config(host)->ple_count;
+    uint32_t ssd_tables=0,bf16_tables=0,fp8_tables=0,nvfp4_tables=0,table_count=lie_qwen_model_weights_config(host)->ple_count;
     for(uint32_t i=0;i<table_count;++i) {
-        uint32_t bits=lie_qwen_ple_weights_table_bits(lie_qwen_model_weights_ple(host,i));
-        bf16_tables+=bits==16;ssd_tables+=o->ple_on_ssd && bits==4;
+        const lie_qwen_ple_weights *table=lie_qwen_model_weights_ple(host,i);
+        lie_qwen_ple_table_kind kind=lie_qwen_ple_weights_table_kind(table);
+        bf16_tables+=kind==LIE_QWEN_PLE_BF16;fp8_tables+=kind==LIE_QWEN_PLE_FP8;nvfp4_tables+=kind==LIE_QWEN_PLE_NVFP4;
+        ssd_tables+=o->ple_on_ssd && kind==LIE_QWEN_PLE_AFFINE4;
     }
     resolved.ple_future=o->original_gdn && ssd_tables!=0;
     const char *ple_storage=!o->original_gdn?"legacy":!ssd_tables?"mapped-ram":ssd_tables==table_count?"ssd":"mixed";
@@ -672,6 +674,7 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     fprintf(out,",\"weight_groups\":%u,\"mtp_weight_groups\":%u",lie_qwen_model_weights_groups(host),lie_qwen_model_weights_mtp(host)?1u:0u);
     fprintf(out,",\"ple_storage\":\"%s\",\"future_lookups_enabled\":%s",ple_storage,o->ple_future?"true":"false");
     fprintf(out,",\"ple_on_ssd_requested\":%s,\"ple_bf16_tables\":%u,\"ple_ssd_tables\":%u",o->ple_on_ssd?"true":"false",bf16_tables,o->original_gdn?ssd_tables:0);
+    fprintf(out,",\"ple_fp8_tables\":%u,\"ple_nvfp4_tables\":%u",fp8_tables,nvfp4_tables);
     fprintf(out,",\"original_artifacts\":%s,\"artifact_owned_host_bytes\":%"PRIu64,o->original_artifacts_directory?"true":"false",o->artifacts.owned_host_bytes);
 #ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
     if(o->original_gdn==3)fprintf(out,",\"accounted_scope\":\"original-model-capacity-estimate\",\"owner_bounds_are_capacity_admission\":false,\"prefill_rows_explicit\":%s,\"idle_workspace_decision_pending\":%s",o->chunk_explicit?"true":"false",o->chunk_explicit?"false":"true");
@@ -911,7 +914,7 @@ cleanup:
         fprintf(out,"{\"event\":\"%s\",\"mapped_virtual_bytes\":%"PRIu64",\"algorithm\":\"%s\",\"source_byte_scope\":\"%s\"}\n",
             ssd_tables && ssd_tables!=table_count?"ple_mixed_gather":ssd_tables?"ple_ssd_gather":"ple_mapped_gather",virtual_bytes,
             ssd_tables && ssd_tables!=table_count?"original-per-table":ssd_tables?"original-unique-component-runs-inverse":
-                bf16_tables==table_count?"original-per-shard-balanced":bf16_tables?"original-per-table":"original-per-file-balanced",
+                bf16_tables+fp8_tables+nvfp4_tables==table_count?"original-per-shard-balanced":bf16_tables+fp8_tables+nvfp4_tables?"original-per-table":"original-per-file-balanced",
             ssd_tables && ssd_tables!=table_count?"per-table-format":ssd_tables?"unique-rows-per-gather":"copied-rows-including-duplicates");
     }
     if(close_shared(&io,&weights,&pipeline,&notice,&error))return 4;
