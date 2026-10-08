@@ -14,6 +14,11 @@ also matches all 2048 generated IDs. In this one retained case, native/original
 prefill is 2392/2208 tok/s and decode 28.6/33.0 tok/s. Decode performance and
 extended-context acceptance remain open. See [progress](docs/PROGRESS.md) and the
 [numerical receipt](docs/benchmarks/2026-10-08/native-original-8k/forward-diagnosis.json).
+A bounded paired CUDA trace now localizes much of the decode gap to HC
+upmix/down and attention kernels, plus longer intervals without GPU activity.
+Both profiled requests preserve all 2048 IDs; these diagnostics do not replace
+the uninstrumented throughput figures.
+[Decode trace receipt](docs/benchmarks/2026-10-08/native-original-8k/decode-profile.json).
 The source chronology below retains earlier compilation/test deferrals, now
 superseded by the integrated build and the explicitly scoped model evidence.
 

@@ -1,6 +1,53 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Decode gap localized by paired whole-engine tracing — 2026-10-08
+
+The corrected `724e85c6` engine and unchanged original both complete the same
+8192-token prompt / 2048-output request under a bounded Nsight observation.
+Every generated ID still equals the retained uninstrumented original r3.
+Only positions 8208 through 8239 are captured; 31 complete embedding-to-embedding
+intervals provide the comparison below. These are instrumented diagnostics,
+not replacement throughput results or repeated performance qualification.
+
+| Observed cost per decode step | Native | Original |
+| --- | ---: | ---: |
+| Embedding-to-embedding interval, ms | 32.620 | 27.831 |
+| Union of GPU kernel activity, ms | 27.985 | 25.204 |
+| Time without traced kernel/copy/memset activity, ms | 4.579 | 2.619 |
+| Kernel launches | 999 | 875 |
+| Device memset activities | 115 | 2 |
+| HC upmix GPU time, ms | 2.892 | 1.944 |
+| HC down GPU time, ms | 2.115 | 1.765 |
+| Attention chunks GPU time, ms | 1.232 | 0.526 |
+
+The major identified kernel differences are HC upmix/down and attention chunks;
+each has the same observed grid/block geometry as its original counterpart.
+Grouped QMM and expert GPU totals are close. The extra uncovered interval is
+not an isolated cost of reactive scheduling: it can include host execution,
+launch gaps and synchronization. Both observed AR paths remain eager. Preserve
+the C17 resource/reactive owner and finite/fault propagation while addressing
+the measured kernel staging and excess launch/initialization costs.
+
+Production source and executable are unchanged. The native observer links
+existing objects into a separate executable; the original observer surrounds
+unchanged calls with profiler start/stop. Existing Nsight is mounted read-only,
+no dependency is installed, and no full CUDA rebuild occurs. The fresh original
+run supplies its missing execution trace, rather than repeating the previous
+throughput comparison. All child exits are zero; independent collection confirms
+owned process trees gone, GPU empty and original lease free. Model statistics
+and the stopped reference configuration are preserved.
+
+[Trace receipt and grouped costs](benchmarks/2026-10-08/native-original-8k/decode-profile.json)
+retain binary, profiler and trace hashes. Raw receipts, the full kernel/API
+report and collection diagnostics are in `evidence/native-original-530a5a66-r1/r13/`;
+the two small SQLite traces remain in that persistent directory on `.158`.
+The first report reader rejected a historical embedding-axis assumption;
+the corrected reader uses the observed common grid `(1,80,1)`, with no new GPU run.
+The remaining acceptance is unchanged: improve decode, then extend physical
+context/concurrency coverage. The uninstrumented 8k result below remains the
+current scoped throughput evidence.
+
 ## KV8 attention corrections restore the observed logits — 2026-10-08
 
 The current complete native engine produces exactly the original 248320 BF16

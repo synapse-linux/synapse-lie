@@ -1,0 +1,586 @@
+{
+  "schema": "synapse-lie.native-original-decode-profile.v1",
+  "date": "2026-10-08",
+  "checkpoint": "724e85c613b3172404aa64c089b7feee09efb855",
+  "scope": "Instrumented CUDA execution diagnosis. Embedding-to-embedding for31 complete decode intervals within positions8208..8239. No throughput or causal reactive gain qualification.",
+  "native_binary_sha256": "b06507baeafdefd8485bdc23b3a23a5c06b834af3c6b9d88e46fb9a51cd12524",
+  "runner_sha256": "d584b0203ebf3ae998472c43db0b1430969495a4eebe4342282b88aa3e9f875d",
+  "physical_prompt_tokens": 8192,
+  "output_tokens": 2048,
+  "context_window": 262144,
+  "chunk": 2048,
+  "kv_bits": 8,
+  "concurrency": 1,
+  "mtp_depth": 0,
+  "vision": false,
+  "profile_window": {
+    "start_position": 8208,
+    "end_position_exclusive": 8240,
+    "steps": 32
+  },
+  "output_parity": {
+    "native": {
+      "outputs": 2048,
+      "all_ids_equal": true
+    },
+    "original": {
+      "outputs": 2048,
+      "all_ids_equal": true
+    }
+  },
+  "raw_evidence": "evidence/native-original-530a5a66-r1/r13",
+  "full_profile_report_sha256": "69c967a776ab321d0443ecd2b8d46463c8619115637fefb75020c10986995d87",
+  "profiler_binary_sha256": "f8eabc8c88cf08b874401fba616321cbe418cc3a815cbf3140edece6339c74dd",
+  "traces": [
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-original-530a5a66-r1/r13/native/cuda-trace.sqlite",
+      "bytes": 5148672,
+      "sha256": "86922d94b13eb9af9bc2c261c9262f000bc0d7894222935e57c106051924e637"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-original-530a5a66-r1/r13/native/cuda-trace.nsys-rep",
+      "bytes": 2152177,
+      "sha256": "391b7772a544ee52f9bc6dc512c707e3a2449ad271fcc4eb72b2564ded80c4d8"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-original-530a5a66-r1/r13/original/cuda-trace.sqlite",
+      "bytes": 3657728,
+      "sha256": "136bfe54fd6d55fdd3f159b89e7981f9fea0d13d7d71ae8474023e3cda26cfc3"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-original-530a5a66-r1/r13/original/cuda-trace.nsys-rep",
+      "bytes": 1465047,
+      "sha256": "d156b0f98e232e55a01f2febbd1da823660bd6ee1bbd6855ad9c01282458a5de"
+    }
+  ],
+  "arms": {
+    "native": {
+      "sqlite_sha256": "86922d94b13eb9af9bc2c261c9262f000bc0d7894222935e57c106051924e637",
+      "captured_embeddings": 32,
+      "complete_intervals": 31,
+      "wall_ns": 1011232480,
+      "kernel_calls": 30969,
+      "kernel_busy_ns": 867547680,
+      "device_busy_ns": 869282272,
+      "device_uncovered_ns": 141950208,
+      "memset_calls": 3565,
+      "copy_totals": {
+        "8": {
+          "calls": 31,
+          "bytes": 634880,
+          "total_ns": 33888
+        },
+        "2": {
+          "calls": 155,
+          "bytes": 10788,
+          "total_ns": 151104
+        },
+        "1": {
+          "calls": 124,
+          "bytes": 49724,
+          "total_ns": 62528
+        }
+      },
+      "per_step": {
+        "wall_ns": 32620402.580645163,
+        "kernel_calls": 999.0,
+        "kernel_busy_ns": 27985409.032258064,
+        "device_busy_ns": 28041363.612903226,
+        "device_uncovered_ns": 4579038.9677419355,
+        "memset_calls": 115.0
+      },
+      "kernel_groups": {
+        "qmm": {
+          "calls_per_step": 99.0,
+          "gpu_ms_per_step": 9.467838967741935,
+          "geometries": [
+            {
+              "grid": [
+                258,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 1116
+            },
+            {
+              "grid": [
+                40,
+                1,
+                8
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 1488
+            },
+            {
+              "grid": [
+                3880,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 31
+            },
+            {
+              "grid": [
+                218,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 372
+            },
+            {
+              "grid": [
+                160,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 31
+            },
+            {
+              "grid": [
+                40,
+                1,
+                4
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 31
+            }
+          ]
+        },
+        "experts": {
+          "calls_per_step": 96.0,
+          "gpu_ms_per_step": 8.258208,
+          "geometries": [
+            {
+              "grid": [
+                55,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "calls": 1488
+            },
+            {
+              "grid": [
+                220,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "calls": 1488
+            }
+          ]
+        },
+        "hc_upmix": {
+          "calls_per_step": 97.0,
+          "gpu_ms_per_step": 2.8916830967741936,
+          "geometries": [
+            {
+              "grid": [
+                1,
+                80,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 3007
+            }
+          ]
+        },
+        "hc_down": {
+          "calls_per_step": 97.0,
+          "gpu_ms_per_step": 2.115117419354839,
+          "geometries": [
+            {
+              "grid": [
+                1,
+                6,
+                32
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 2976
+            },
+            {
+              "grid": [
+                1,
+                5,
+                32
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 31
+            }
+          ]
+        },
+        "attention_chunks": {
+          "calls_per_step": 12.0,
+          "gpu_ms_per_step": 1.2317491612903226,
+          "geometries": [
+            {
+              "grid": [
+                1,
+                2,
+                5
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 372
+            }
+          ]
+        },
+        "gdn_chain": {
+          "calls_per_step": 36.0,
+          "gpu_ms_per_step": 1.1795189677419355,
+          "geometries": [
+            {
+              "grid": [
+                48,
+                1,
+                1
+              ],
+              "block": [
+                1024,
+                1,
+                1
+              ],
+              "calls": 1116
+            }
+          ]
+        },
+        "finite_check": {
+          "calls_per_step": 36.0,
+          "gpu_ms_per_step": 0.2923509677419355,
+          "geometries": [
+            {
+              "grid": [
+                3072,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "calls": 1116
+            }
+          ]
+        }
+      }
+    },
+    "original": {
+      "sqlite_sha256": "136bfe54fd6d55fdd3f159b89e7981f9fea0d13d7d71ae8474023e3cda26cfc3",
+      "captured_embeddings": 32,
+      "complete_intervals": 31,
+      "wall_ns": 862766368,
+      "kernel_calls": 27125,
+      "kernel_busy_ns": 781316000,
+      "device_busy_ns": 781579104,
+      "device_uncovered_ns": 81187264,
+      "memset_calls": 62,
+      "copy_totals": {
+        "8": {
+          "calls": 31,
+          "bytes": 634880,
+          "total_ns": 31968
+        },
+        "2": {
+          "calls": 62,
+          "bytes": 10416,
+          "total_ns": 85280
+        },
+        "1": {
+          "calls": 124,
+          "bytes": 49724,
+          "total_ns": 114464
+        }
+      },
+      "per_step": {
+        "wall_ns": 27831173.16129032,
+        "kernel_calls": 875.0,
+        "kernel_busy_ns": 25203741.93548387,
+        "device_busy_ns": 25212229.16129032,
+        "device_uncovered_ns": 2618944.0,
+        "memset_calls": 2.0
+      },
+      "kernel_groups": {
+        "qmm": {
+          "calls_per_step": 99.0,
+          "gpu_ms_per_step": 9.498211096774194,
+          "geometries": [
+            {
+              "grid": [
+                258,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 1116
+            },
+            {
+              "grid": [
+                40,
+                1,
+                8
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 1488
+            },
+            {
+              "grid": [
+                3880,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 31
+            },
+            {
+              "grid": [
+                218,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 372
+            },
+            {
+              "grid": [
+                160,
+                1,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 31
+            },
+            {
+              "grid": [
+                40,
+                1,
+                4
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 31
+            }
+          ]
+        },
+        "experts": {
+          "calls_per_step": 96.0,
+          "gpu_ms_per_step": 8.279333161290323,
+          "geometries": [
+            {
+              "grid": [
+                55,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "calls": 1488
+            },
+            {
+              "grid": [
+                220,
+                1,
+                1
+              ],
+              "block": [
+                256,
+                1,
+                1
+              ],
+              "calls": 1488
+            }
+          ]
+        },
+        "hc_upmix": {
+          "calls_per_step": 97.0,
+          "gpu_ms_per_step": 1.9436851612903228,
+          "geometries": [
+            {
+              "grid": [
+                1,
+                80,
+                1
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 3007
+            }
+          ]
+        },
+        "hc_down": {
+          "calls_per_step": 97.0,
+          "gpu_ms_per_step": 1.7654472258064515,
+          "geometries": [
+            {
+              "grid": [
+                1,
+                6,
+                32
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 2976
+            },
+            {
+              "grid": [
+                1,
+                5,
+                32
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 31
+            }
+          ]
+        },
+        "attention_chunks": {
+          "calls_per_step": 12.0,
+          "gpu_ms_per_step": 0.5262038709677419,
+          "geometries": [
+            {
+              "grid": [
+                1,
+                2,
+                5
+              ],
+              "block": [
+                128,
+                1,
+                1
+              ],
+              "calls": 372
+            }
+          ]
+        },
+        "gdn_chain": {
+          "calls_per_step": 36.0,
+          "gpu_ms_per_step": 1.1731736774193549,
+          "geometries": [
+            {
+              "grid": [
+                48,
+                1,
+                1
+              ],
+              "block": [
+                1024,
+                1,
+                1
+              ],
+              "calls": 1116
+            }
+          ]
+        },
+        "finite_check": {
+          "calls_per_step": 0.0,
+          "gpu_ms_per_step": 0.0,
+          "geometries": []
+        }
+      }
+    }
+  },
+  "numerical_source_changes": [],
+  "closure": {
+    "lease_free": true,
+    "lease": [
+      66306,
+      35395086
+    ],
+    "clients": "",
+    "owned_identities_live": []
+  },
+  "interpretation": [
+    "The traced intervals diagnose the corrected native decode gap; they are not uninstrumented throughput acceptance.",
+    "Both AR paths are eager. Configured primary graphs do not imply replay in the draft-disabled serial twin.",
+    "HC upmix, HC down and attention chunks use matching observed grids and blocks but native kernel durations are higher.",
+    "Uncovered time is time without traced kernel/copy/memset activity, not an isolated reactive, host or I/O penalty.",
+    "The top grouped QMM and expert kernels have close total GPU times; replacing their algorithms is not supported by this trace.",
+    "Preserve finite/fault propagation and asynchronous ownership while reducing unnecessary launch/staging overhead."
+  ]
+}
