@@ -1,0 +1,100 @@
+{
+  "schema": "synapse-lie.glm53-kda-block16-trial.v1",
+  "created": "2026-10-08T23:57:50.341827+00:00",
+  "host": "192.168.5.155",
+  "canonical_performance": false,
+  "model": "original antirez GLM5.3-Flash-Q2.gguf",
+  "same_physical_ids": true,
+  "prompt_tokens": 16384,
+  "chunk_tokens": 2048,
+  "output_tokens": 128,
+  "cache": "off",
+  "source_patch": "experiments/glm53-kda-block16.patch",
+  "source_patch_sha256": "4a2a4fea34303d887a84e22bf4e7a3434b3ad3b2fecf70b6b1cb771956f15c6e",
+  "candidate_bench_sha256": "2fced858c4c8a785d4840fbc0fc9c8f8ea944baaac6f376b8e24fae34a8b80ca",
+  "restored_bench_sha256": "d450883521781a064f9ee645da8e9be46328fb6718f7ff7aabcd24033de6ebbe",
+  "scopes": [
+    {
+      "run_id": "glm53-kda-block16-functional-155-r1",
+      "plan_sha256": "d6b7ecd1d8168b6d035b62cba3b417ff0ca57630f211c92a791a5c3b3856e17a",
+      "child_exit_code": 1,
+      "runner_exit_code": 1,
+      "strong_closure_sha256": "db09027bd73eee5c7f15f5e5b14b9bb897af27f776bb0562680294006f1f2ab8"
+    },
+    {
+      "run_id": "glm53-kda-block16-functional-155-r2",
+      "plan_sha256": "0fa09f40695adafc0b20c88d74bee1ae9c098ab64d732f7327f77963d07b945b",
+      "child_exit_code": 1,
+      "runner_exit_code": 1,
+      "strong_closure_sha256": "98e78e242a2e0bd3fb1052e2abd64a7f789406bcb06b4f1b9268c03f7549d431"
+    },
+    {
+      "run_id": "glm53-kda-block16-paired-155-r3",
+      "plan_sha256": "391874b8511f547e4f60186cd9dfa049fedeba6acad55d7dc5b200ad772a9fbf",
+      "child_exit_code": 0,
+      "runner_exit_code": 0,
+      "strong_closure_sha256": "48545845d295523f590f45a35975574cb780decb23022a9d275ba84a2ea075cd"
+    },
+    {
+      "run_id": "glm53-kda-block16-model16k-155-r1",
+      "plan_sha256": "a2a4c1e60bd681463b397757eaeaf3fbcb3803af256a00c0bfddc6cbfb90273d",
+      "child_exit_code": 0,
+      "runner_exit_code": 0,
+      "strong_closure_sha256": "7f89d7b19ef84b4b38b67caab421f90aaf4f77587042d672d1eff612b77dd16e"
+    }
+  ],
+  "paired_inverse": [
+    {
+      "heads": 1,
+      "tokens": 65,
+      "elements": 4160,
+      "unequal_bf16": 0,
+      "large_differences": 0,
+      "max_abs": 0,
+      "rms": 0,
+      "old_inverse_ms": 0.0922146663,
+      "block_inverse_ms": 0.0190493334,
+      "pairs": 3,
+      "original_weights": false
+    },
+    {
+      "heads": 64,
+      "tokens": 2048,
+      "elements": 8388608,
+      "unequal_bf16": 32,
+      "large_differences": 0,
+      "max_abs": 6.10351562e-05,
+      "rms": 7.77452167e-08,
+      "old_inverse_ms": 3.31209874,
+      "block_inverse_ms": 0.531970322,
+      "pairs": 3,
+      "original_weights": false
+    }
+  ],
+  "saved_parent_prefill_s": [
+    64.19313037,
+    68.676159537
+  ],
+  "candidate_prefill_s": 66.932810454,
+  "saved_parent_inverse_s": [
+    1.40319714,
+    1.440275222
+  ],
+  "candidate_inverse_s": 0.283459922,
+  "output_comparison": {
+    "exact_IDs": false,
+    "matched_prefix_tokens": 19,
+    "first_difference_index": 19,
+    "candidate_ID_at_difference": 358,
+    "control_ID_at_difference": 576,
+    "candidate_tokens": 128,
+    "control_tokens": 128,
+    "same_token_count": true,
+    "same_finish": true,
+    "independent_quality_qualification": false
+  },
+  "decision": "reject active candidate; retain reapplicable patch; no whole-model speed or quality parity established",
+  "active_source_restored": true,
+  "active_binary_restored": true,
+  "reactive_changed": false
+}

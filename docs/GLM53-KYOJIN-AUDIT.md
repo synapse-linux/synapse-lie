@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Kyojin review for original-weight GLM5.3-Flash
 
+The block-16 KDA triangular-solve transfer is now measured. It lowers the
+isolated inverse6.2× at64 heads/2048 tokens, but one original16K run has no
+established complete-prefill gain and first differs from the saved parent at
+generated token19. The patch is retained and active source/binary restored.
+The next larger unported Kyojin mechanism is the GEMM-shaped indexer score
+tile; its F16 query/score contract needs an original-F32 adaptation before
+another model trial. [Exact comparison](GLM53-KDA-BLOCK16.md).
+
 A follow-up transfer from the owned Qwen attention path tried staging the
 next selected value tile before sparse PV WMMA. The code object had no spill
 and all numerical cases passed, but the original16K PV sum rose to10.022s

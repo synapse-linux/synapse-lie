@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM .155 KDA block-16 scopes closed —2026-10-08 UTC.
+The first functional child exits1 before GPU device open due to an incorrect
+test CLI; its release and strong closure pass. The corrected complete KDA
+fixture exits1 with preserved pre-existing numerical tolerances, and the
+same-data inverse comparison plus original16K model exit0. All four scopes
+release and independently strongly close with retired owned identities,
+empty KFD, free original52/110474256 lease, unchanged original model stats
+and CPU peaks no higher than95.0 °C. Active source and bench binary are
+restored; no own GPU job, lease or waiter remains. Four peer start notices
+per scope and an aggregate final notice to each peer were attempted, but MCP
+transport failed; delivery is not claimed. No .157 or foreign action.
+[Measurements and disposition](GLM53-KDA-BLOCK16.md).
+
 GLM .155 PV-prefetch scopes closed —2026-10-08 UTC.
 The first synthetic fixture exits1 before device open inside the sandbox;
 its release and independent strong closure verify retired identities, empty

@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash KDA block-16 source transfer —2026-10-08 UTC.
+Pinned Kyojin's four 16-row triangular blocks were adapted to the original
+F32-lower/BF16-output KDA contract, with no reactive change. The gfx1151
+candidate compiles without spills. A same-input .155 GPU component comparison
+gives3.312→0.532ms at64 heads/2048 tokens and32/8,388,608 unequal BF16
+values (max6.1e-5). The existing complete KDA fixture still exits1 for its
+pre-existing original-F32/FP64 tolerances. One matched original16K/TG128
+diagnostic exits0; inverse sum1.403/1.440→0.283s, but whole prefill66.933s
+lies between saved64.193/68.676s parents and output first differs at token19.
+No complete-model or quality gain is claimed. The active source/bench binary
+are restored exactly, with a reapplicable patch and actual exits preserved.
+All GPU scopes strongly close on .155, original model stats unchanged, KFD
+empty and lease free; no .157 access. Peer start/final notices were attempted
+but transport failed. The next higher-cost source transfer is Kyojin's tiled
+DSA indexer under the original F32 selection contract, not reactive work.
+[Full evidence](GLM53-KDA-BLOCK16.md).
+
 Flash sparse PV next-value prefetch trial —2026-10-08 UTC.
 An owned Qwen attention idea passes the gfx1151 no-spill static gate and four
 .155 numerical cases (0/600 sampled FP64 flags; exact selection/state).

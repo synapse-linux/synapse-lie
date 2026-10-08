@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The pinned Kyojin block-16 KDA inverse was ported and tested in isolation:
+3.312→0.532 ms at the original 64-head/2048-token shape on .155. In a single
+original16K GLM diagnostic, full prefill was 66.933 s versus the saved
+64.193/68.676 s parents, and generation first differed at token19. The
+candidate is retained as a patch; active source and benchmark binary are
+restored exactly. The next source target is the tiled Kyojin DSA indexer,
+subject to LIE's original F32 selection contract. Reactive work is deferred.
+[Measured transfer and limits](docs/GLM53-KDA-BLOCK16.md).
+
 The Qwen attention next-value prefetch was tested in GLM sparse PV and
 rejected: its original16K PV sum rose from 8.107/8.749 to 10.022 seconds,
 with no complete-prefill benefit. Four GPU numerical cases passed and all128

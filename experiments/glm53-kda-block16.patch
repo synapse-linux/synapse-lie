@@ -1,0 +1,313 @@
+diff --git a/cmake/glm53/CMakeLists.txt b/cmake/glm53/CMakeLists.txt
+index 4acfb0f7..d9decc05 100644
+--- a/cmake/glm53/CMakeLists.txt
++++ b/cmake/glm53/CMakeLists.txt
+@@ -12,6 +12,7 @@ option(LIE_GLM53_GPU_SCOPES "Explicit completed-token GPU submission scope candi
+ option(LIE_GLM53_QWEN_MMQ "Compile selected multi-token Qwen matrix numerical candidate" OFF)
+ option(LIE_GLM53_BATCH_PREFILL "Explicit unqualified layer-wise Flash prefill candidate" OFF)
+ option(LIE_GLM53_KYOJIN_KDA "Experimental BF16 chunk KDA; numerical drift is not qualified" OFF)
++option(LIE_GLM53_KDA_BLOCK_INVERSE "Experimental Kyojin-style block-16 KDA triangular solve" OFF)
+ option(LIE_GLM53_BF16_MATRIX "Experimental compensated BF16 matrix prefill" OFF)
+ option(LIE_GLM53_ROUTER_MATRIX "Experimental compensated F32 router matrix prefill" OFF)
+ if(LIE_GLM53_ROUTER_MATRIX AND NOT LIE_GLM53_BATCH_PREFILL)
+@@ -23,6 +24,9 @@ endif()
+ if(LIE_GLM53_KYOJIN_KDA AND NOT LIE_GLM53_BATCH_PREFILL)
+   message(FATAL_ERROR "Kyojin chunk KDA requires explicit batched prefill")
+ endif()
++if(LIE_GLM53_KDA_BLOCK_INVERSE AND NOT LIE_GLM53_KYOJIN_KDA)
++  message(FATAL_ERROR "Block-16 KDA inverse requires explicit Kyojin chunk KDA")
++endif()
+ if(LIE_GLM53_BATCH_PREFILL AND
+    (NOT LIE_GLM53_QWEN_MMQ OR NOT LIE_GLM53_QWEN_PROJECTIONS OR NOT LIE_GLM53_GPU_SCOPES))
+   message(FATAL_ERROR "Flash batched prefill requires explicit Qwen MMQ, projections and GPU scopes")
+@@ -197,9 +201,22 @@ if(LIE_GLM53_HIP)
+     target_compile_options(lie_glm53_kda_chunk PRIVATE -Wno-unused-function
+       -ffp-contract=off -mllvm -disable-lsr)
+     target_compile_definitions(lie_glm53_kda_chunk PRIVATE BRL=1 UNI=1 OPQ=15
+-      OPV=11 SB=15 ADR=1 PH1=4 PF=1)
++      OPV=11 SB=15 ADR=1 PH1=4 PF=1
++      LIE_GLM53_KDA_BLOCK_INVERSE=$<BOOL:${LIE_GLM53_KDA_BLOCK_INVERSE}>)
+     target_link_libraries(lie_glm53_kda_chunk PRIVATE lie_glm53)
+     target_link_libraries(lie_glm53_gpu PRIVATE lie_glm53_kda_chunk)
++    if(LIE_GLM53_KDA_BLOCK_INVERSE)
++      set_source_files_properties("${LIE_ROOT}/tests/glm53_kda_inverse_gpu.hip.cpp" PROPERTIES LANGUAGE HIP)
++      add_executable(test_glm53_kda_inverse_gpu "${LIE_ROOT}/tests/glm53_kda_inverse_gpu.hip.cpp")
++      target_include_directories(test_glm53_kda_inverse_gpu PRIVATE "${LIE_ROOT}/include"
++        "${LIE_ROOT}/src/models/glm53")
++      target_include_directories(test_glm53_kda_inverse_gpu SYSTEM PRIVATE "${glm_kda_chunk_port}")
++      target_compile_options(test_glm53_kda_inverse_gpu PRIVATE -Wno-unused-function
++        -ffp-contract=off -mllvm -disable-lsr)
++      target_compile_definitions(test_glm53_kda_inverse_gpu PRIVATE BRL=1 UNI=1 OPQ=15
++        OPV=11 SB=15 ADR=1 PH1=4 PF=1 LIE_GLM53_KDA_BLOCK_INVERSE=1)
++      target_link_libraries(test_glm53_kda_inverse_gpu PRIVATE lie_glm53)
++    endif()
+   endif()
+   add_executable(test_glm53_kda_gpu "${LIE_ROOT}/tests/glm53_kda_gpu.c")
+   target_include_directories(test_glm53_kda_gpu PRIVATE "${LIE_ROOT}/include" "${LIE_ROOT}/src/models/glm53")
+diff --git a/src/models/glm53/kda_chunk.hip.cpp b/src/models/glm53/kda_chunk.hip.cpp
+index 41daec49..3cce7c9e 100644
+--- a/src/models/glm53/kda_chunk.hip.cpp
++++ b/src/models/glm53/kda_chunk.hip.cpp
+@@ -99,6 +99,58 @@ __global__ static void inverse(const float *lower,uint16_t *akk,unsigned heads,u
+         akk[((size_t)(first+i)*heads+head)*64+j]=(uint16_t)f2bf(sum);
+     }
+ }
++/* Kyojin solves four 16-row diagonal blocks before composing the six lower
++ * blocks. Keep the original F32 matrix and BF16 output contract here; the
++ * block products are explicit so no new weight or state representation is
++ * needed. This is an opt-in numerical experiment. */
++__global__ static void inverse_block16(const float *lower,uint16_t *akk,
++    unsigned heads,unsigned tokens) {
++    unsigned head=blockIdx.x,first=blockIdx.y*64,tid=threadIdx.x;
++    unsigned count=min(64u,tokens-first);
++    __shared__ float a[64][65],b[64][65],tmp[16][17];
++    for(unsigned at=tid;at<4096;at+=256) {
++        unsigned i=at/64,j=at%64;
++        a[i][j]=i<count?lower[((size_t)(first+i)*heads+head)*64+j]:0;
++        b[i][j]=0;
++    }
++    __syncthreads();
++    /* The four diagonal inverses are independent. One lane owns a column
++     * in each block; synchronization is required only for its 16 rows. */
++    for(unsigned row=0;row<16;++row) {
++        if(tid<64) {
++            unsigned block=tid/16,col=tid%16;
++            unsigned i=block*16+row,j=block*16+col;
++            float value=col==row?1.0f:col<row?-a[i][j]:0.0f;
++            if(col<row)
++                for(unsigned n=col+1;n<row;++n)
++                    value-=a[i][block*16+n]*b[block*16+n][j];
++            b[i][j]=value;
++        }
++        __syncthreads();
++    }
++    /* B_ij = -D_i * sum(A_ik * B_kj), k in [j,i). Products use F32 and
++     * preserve the dependencies between lower blocks. */
++    unsigned row=tid/16,col=tid%16;
++    for(unsigned bi=1;bi<4;++bi) {
++        for(unsigned bj=0;bj<bi;++bj) {
++            float value=0;
++            for(unsigned bk=bj;bk<bi;++bk)
++                for(unsigned q=0;q<16;++q)
++                    value+=a[bi*16+row][bk*16+q]*b[bk*16+q][bj*16+col];
++            tmp[row][col]=-value;
++            __syncthreads();
++            value=0;
++            for(unsigned q=0;q<16;++q)
++                value+=b[bi*16+row][bi*16+q]*tmp[q][col];
++            b[bi*16+row][bj*16+col]=value;
++            __syncthreads();
++        }
++    }
++    for(unsigned at=tid;at<count*64;at+=256) {
++        unsigned i=at/64,j=at%64;
++        akk[((size_t)(first+i)*heads+head)*64+j]=(uint16_t)f2bf(b[i][j]);
++    }
++}
+ __global__ static void transpose_state(float *out,const float *in,unsigned heads) {
+     unsigned head=blockIdx.x,i=blockIdx.y*256+threadIdx.x;
+     if(head<heads)out[(size_t)head*16384+(i%128)*128+i/128]=in[(size_t)head*16384+i];
+@@ -153,7 +205,11 @@ extern "C" int lie_glm53_kda_chunk_launch(void *opaque,
+      * across the six off-diagonal blocks. Heads are the fastest grid axis. */
+     KERNEL(kda_inter_off_kernel,dim3(p.heads,chunks,1),dim3(256),q,k,g,beta,
+         aqk,reinterpret_cast<float *>(o),1.0f,int(p.tokens),int(p.heads),int(p.heads));
++#if LIE_GLM53_KDA_BLOCK_INVERSE
++    KERNEL(inverse_block16,dim3(p.heads,chunks),dim3(256),reinterpret_cast<float *>(o),akk,p.heads,p.tokens);
++#else
+     KERNEL(inverse,dim3(p.heads,chunks),dim3(64),reinterpret_cast<float *>(o),akk,p.heads,p.tokens);
++#endif
+     KERNEL(transpose_state,dim3(p.heads,64),dim3(256),h,b[GLM_KDA_STATE],p.heads);
+     KERNEL(kda_fused_h_o,dim3(p.heads),dim3(256),q,k,v,g,beta,akk,aqk,o,
+         h,h,1.0f,int(p.tokens),int(p.heads),int(p.heads),nullptr,-1,nullptr,-1);
+diff --git a/tests/glm53_runtime_trace_test.py b/tests/glm53_runtime_trace_test.py
+index c10c775d..574c1b87 100644
+--- a/tests/glm53_runtime_trace_test.py
++++ b/tests/glm53_runtime_trace_test.py
+@@ -33,6 +33,14 @@ class TraceIntervals(unittest.TestCase):
+         self.assertEqual(sum(MODULE.verify_chunk_kda(phases, 8).values()), 2720)
+         self.assertEqual(MODULE.category(phases['prefill']['kernels'][0]['name']),
+                          'Flash Kyojin chunk KDA')
++        inverse = next(row for row in phases['prefill']['kernels']
++                       if '::inverse(' in row['name'])
++        inverse['name'] = 'glm53_kda_chunk::inverse_block16(...)'
++        self.assertEqual(MODULE.verify_chunk_kda(phases, 8, 'inverse_block16')
++                         ['inverse_block16'], 272)
++        with self.assertRaises(AssertionError):
++            MODULE.verify_chunk_kda(phases, 8)
++        inverse['name'] = 'glm53_kda_chunk::inverse(...)'
+         phases['decode']['kernels'].append(phases['prefill']['kernels'][0])
+         with self.assertRaises(AssertionError):
+             MODULE.verify_chunk_kda(phases, 8)
+diff --git a/tools/analyze-glm53-runtime-trace.py b/tools/analyze-glm53-runtime-trace.py
+index 2a7af250..a88187fe 100644
+--- a/tools/analyze-glm53-runtime-trace.py
++++ b/tools/analyze-glm53-runtime-trace.py
+@@ -289,10 +289,11 @@ def compare_output(candidate, control):
+             'independent_quality_qualification': False}
+ 
+ 
+-def verify_chunk_kda(phases, chunks):
++def verify_chunk_kda(phases, chunks, inverse_name='inverse'):
+     """Require every preparation/state stage and no chunk work in decode."""
++    assert inverse_name in ('inverse', 'inverse_block16')
+     names = {'prepare': 1, 'gate_prefix': 1, 'intra': 1, 'kda_inter_off_kernel': 1,
+-             'inverse': 1, 'transpose_state': 2, 'kda_fused_h_o': 1, 'finish': 1,
++             inverse_name: 1, 'transpose_state': 2, 'kda_fused_h_o': 1, 'finish': 1,
+              'save_history': 1}
+     seen = {}
+     for phase in ('prefill', 'decode'):
+@@ -312,7 +313,7 @@ def verify_chunk_kda(phases, chunks):
+ def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='serial',
+             expert_prefill='mmq', dense_prefill='mmq', attention_prefill='latent',
+             prompt_tokens=2048, hc_decode=False, kda_chunk=False, bf16_matrix=False,
+-            router_matrix=False):
++            router_matrix=False, kda_block_inverse=False):
+     def csv_rows(suffix):
+         with (directory / (trace_prefix + '_' + suffix + '.csv')).open(newline='') as source:
+             return list(csv.DictReader(source))
+@@ -350,7 +351,9 @@ def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='ser
+     for row in independent_stats:
+         assert observed[row['Name']] == [int(row['Calls']), int(row['TotalDurationNs'])]
+     phases = {key: summarize(by_phase[key]) for key in ['setup', 'prefill', 'decode']}
+-    chunk_kda_invocations = verify_chunk_kda(phases, chunks) if kda_chunk else None
++    assert not kda_block_inverse or kda_chunk
++    chunk_kda_invocations = verify_chunk_kda(
++        phases, chunks, 'inverse_block16' if kda_block_inverse else 'inverse') if kda_chunk else None
+     projections = verify_projection_inventory(phases, expert_prefill, tokens, dense_prefill,
+                                                attention_prefill, chunks, hc_decode, bf16_matrix, router_matrix)
+     chunk_stats = []
+@@ -391,6 +394,7 @@ def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='ser
+             'attention_prefill': attention_prefill,
+             'hc_decode': hc_decode,
+             'kda_chunk': kda_chunk, 'chunk_kda_invocations': chunk_kda_invocations,
++            'kda_block_inverse': kda_block_inverse,
+             'bf16_matrix': bf16_matrix,
+             'router_matrix': router_matrix,
+             'matched_contract': contract,
+@@ -423,13 +427,14 @@ def main():
+     parser.add_argument('--prompt-tokens', type=int, default=2048)
+     parser.add_argument('--hc-decode', action='store_true')
+     parser.add_argument('--kda-chunk', action='store_true')
++    parser.add_argument('--kda-block-inverse', action='store_true')
+     parser.add_argument('--bf16-matrix', action='store_true')
+     parser.add_argument('--router-matrix', action='store_true')
+     args = parser.parse_args()
+     result = analyze(args.directory, args.control, args.trace_prefix, args.decode_selector,
+                      args.expert_prefill, args.dense_prefill, args.attention_prefill,
+                      args.prompt_tokens, args.hc_decode, args.kda_chunk, args.bf16_matrix,
+-                     args.router_matrix)
++                     args.router_matrix, args.kda_block_inverse)
+     with args.output.open('x') as out:
+         json.dump(result, out, indent=2, allow_nan=False)
+         out.write('\n')
+diff --git a/tools/run-glm53-gpu-155.py b/tools/run-glm53-gpu-155.py
+index fce3166d..6feb5978 100644
+--- a/tools/run-glm53-gpu-155.py
++++ b/tools/run-glm53-gpu-155.py
+@@ -43,7 +43,7 @@ def main():
+     pre=probe();save('preflight.json',pre);assert not pre['kfd_clients']
+     for name,h in p['source'].items():assert digest(ROOT/name)==h,name
+     command=p['command'];exe=(ROOT/command[0]).resolve()
+-    assert exe.is_relative_to(ROOT/'.deps') and exe.name in ('test_glm53_numeric_gpu','test_glm53_kda_gpu','synapse-lie-glm53','test_glm53_dsa_gpu','synapse-lie-bench')
++    assert exe.is_relative_to(ROOT/'.deps') and exe.name in ('test_glm53_numeric_gpu','test_glm53_kda_gpu','test_glm53_kda_inverse_gpu','synapse-lie-glm53','test_glm53_dsa_gpu','synapse-lie-bench')
+     assert digest(exe)==p['executable_sha256'];command=[str(exe),*command[1:]]
+     for item in p.get('host_checks',[]):assert json.loads((ROOT/item).read_text())['exit_code']==0,item
+     models={}
+diff --git a/tests/glm53_kda_inverse_gpu.hip.cpp b/tests/glm53_kda_inverse_gpu.hip.cpp
+new file mode 100644
+index 00000000..cb04bf53
+--- /dev/null
++++ b/tests/glm53_kda_inverse_gpu.hip.cpp
+@@ -0,0 +1,92 @@
++/* SPDX-License-Identifier: MIT */
++/* Pair the two production KDA inverse kernels on identical F32 lower
++ * matrices. This is an operator test, never a model or quality benchmark. */
++#include "../src/models/glm53/kda_chunk.hip.cpp"
++#include <algorithm>
++#include <cmath>
++#include <cstdio>
++#include <cstring>
++#include <vector>
++
++static float bf16_float(uint16_t bits) {
++    uint32_t word=uint32_t(bits)<<16;float value;
++    std::memcpy(&value,&word,sizeof(value));return value;
++}
++static bool gpu(hipError_t error,const char *what) {
++    if(error==hipSuccess)return true;
++    std::fprintf(stderr,"%s: %s\n",what,hipGetErrorString(error));return false;
++}
++static bool run(unsigned heads,unsigned tokens) {
++    const size_t elements=size_t(heads)*tokens*64,bytes=elements*sizeof(float);
++    std::vector<float> lower(elements,0);
++    for(unsigned t=0;t<tokens;++t) {
++        const unsigned row=t%64;
++        for(unsigned h=0;h<heads;++h)
++            for(unsigned j=0;j<row;++j)
++                lower[(size_t(t)*heads+h)*64+j]=
++                    0.0125f*std::sin(float((t+1)*17+(h+1)*31+(j+1)*13));
++    }
++    float *device_lower=nullptr;uint16_t *old_inverse=nullptr,*block_inverse=nullptr;
++    hipEvent_t start=nullptr,stop=nullptr;
++    bool valid=true;float old_ms=0,block_ms=0;
++    std::vector<uint16_t> old(elements),block(elements);
++    if(!gpu(hipMalloc(&device_lower,bytes),"allocate lower") ||
++       !gpu(hipMalloc(&old_inverse,elements*2),"allocate original inverse") ||
++       !gpu(hipMalloc(&block_inverse,elements*2),"allocate block inverse") ||
++       !gpu(hipMemcpy(device_lower,lower.data(),bytes,hipMemcpyHostToDevice),"copy lower") ||
++       !gpu(hipEventCreate(&start),"create start event") ||
++       !gpu(hipEventCreate(&stop),"create stop event")) {valid=false;goto done;}
++    {
++        dim3 grid(heads,(tokens+63)/64);
++        hipLaunchKernelGGL(glm53_kda_chunk::inverse,grid,dim3(64),0,0,
++            device_lower,old_inverse,heads,tokens);
++        hipLaunchKernelGGL(glm53_kda_chunk::inverse_block16,grid,dim3(256),0,0,
++            device_lower,block_inverse,heads,tokens);
++        if(!gpu(hipDeviceSynchronize(),"warmup")) {valid=false;goto done;}
++        for(unsigned i=0;i<3;++i) {
++            if(!gpu(hipEventRecord(start),"record start")) {valid=false;goto done;}
++            hipLaunchKernelGGL(glm53_kda_chunk::inverse,grid,dim3(64),0,0,
++                device_lower,old_inverse,heads,tokens);
++            if(!gpu(hipEventRecord(stop),"record stop") ||
++               !gpu(hipEventSynchronize(stop),"wait old inverse")) {valid=false;goto done;}
++            float elapsed=0;if(!gpu(hipEventElapsedTime(&elapsed,start,stop),"time old inverse"))
++                {valid=false;goto done;}
++            old_ms+=elapsed;
++            if(!gpu(hipEventRecord(start),"record start")) {valid=false;goto done;}
++            hipLaunchKernelGGL(glm53_kda_chunk::inverse_block16,grid,dim3(256),0,0,
++                device_lower,block_inverse,heads,tokens);
++            if(!gpu(hipEventRecord(stop),"record stop") ||
++               !gpu(hipEventSynchronize(stop),"wait block inverse")) {valid=false;goto done;}
++            if(!gpu(hipEventElapsedTime(&elapsed,start,stop),"time block inverse"))
++                {valid=false;goto done;}
++            block_ms+=elapsed;
++        }
++    }
++    if(!gpu(hipMemcpy(old.data(),old_inverse,elements*2,hipMemcpyDeviceToHost),"read old") ||
++       !gpu(hipMemcpy(block.data(),block_inverse,elements*2,hipMemcpyDeviceToHost),"read block"))
++        {valid=false;goto done;}
++    {
++        size_t unequal=0,large=0;double largest=0,energy=0;
++        for(size_t i=0;i<elements;++i) {
++            float expected=bf16_float(old[i]),actual=bf16_float(block[i]);
++            double delta=std::fabs(double(expected)-actual);
++            unequal+=old[i]!=block[i];large+=delta>0.0005+0.0005*std::fabs(expected);
++            largest=std::max(largest,delta);energy+=delta*delta;
++        }
++        std::printf("{\"heads\":%u,\"tokens\":%u,\"elements\":%zu,"
++            "\"unequal_bf16\":%zu,\"large_differences\":%zu,\"max_abs\":%.9g,"
++            "\"rms\":%.9g,\"old_inverse_ms\":%.9g,\"block_inverse_ms\":%.9g,"
++            "\"pairs\":3,\"original_weights\":false}\n",
++            heads,tokens,elements,unequal,large,largest,std::sqrt(energy/elements),
++            old_ms/3,block_ms/3);
++        if(large)valid=false;
++    }
++done:
++    if(start && !gpu(hipEventDestroy(start),"destroy start event"))valid=false;
++    if(stop && !gpu(hipEventDestroy(stop),"destroy stop event"))valid=false;
++    if(device_lower && !gpu(hipFree(device_lower),"free lower"))valid=false;
++    if(old_inverse && !gpu(hipFree(old_inverse),"free old inverse"))valid=false;
++    if(block_inverse && !gpu(hipFree(block_inverse),"free block inverse"))valid=false;
++    return valid;
++}
++int main() {return run(1,65) && run(64,2048)?0:1;}
