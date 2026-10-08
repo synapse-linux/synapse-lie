@@ -387,11 +387,12 @@
       "source_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
       "source_path": "src/tensorfold/families/qwen4_exp/cuda/attention.py",
       "source_sha256": "ab41744715725efb604a95be94c02ed5699e3dcb0148e5c1909ec8db1fa84692",
-      "scope": "Current BF16 chunk mapping reaches native serial storage/multi; complete matrix fragments and V-before-QK preparation restored in source; KV8 complete raw-code/scale conversion, register FP32x2 dequantization, Q/P vector reads and retired raw-space reuse restored with kWidth4 order; legacy BF16 producer retained; installed pipeline/resource/numerical acceptance remains deferred",
+      "scope": "Current BF16 chunk mapping reaches native serial storage/multi; complete matrix fragments and V-before-QK preparation restored in source; KV8 complete raw-code/scale conversion, register FP32x2 dequantization, Q/P vector reads and retired raw-space reuse restored with kWidth4 order; current storage/multi share complete merge producers, paired accumulation, denominator conversion and KV8 H32/output pipeline; legacy BF16 producer/standalone merge retained; installed pipeline/resource/numerical acceptance remains deferred",
       "current_extension_provenance": "third_party/tensorfold-ple-attn-source-audit.json",
       "current_matrix_input_provenance": "third_party/tensorfold-attention-matrix-source-audit.json",
       "current_bf16_cache_provenance": "third_party/tensorfold-attention-cache-source-audit.json",
       "current_kv8_producer_provenance": "third_party/tensorfold-attention-kv8-source-audit.json",
+      "current_merge_provenance": "third_party/tensorfold-attention-merge-source-audit.json",
       "aggregate_numerical_spdx": "MIT AND Apache-2.0",
       "notice": "third_party/tensorfold-v061-path/NOTICE"
     },

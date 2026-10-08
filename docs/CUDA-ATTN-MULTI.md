@@ -15,6 +15,12 @@ original Q/P vector reads and retired raw-space reuse for P. Current generated
 acceptance remains open. These source changes are uncompiled/
 unrun and do not inherit the historical qualification below.
 
+Current serial storage and multi now share the complete original merge input,
+register/shared conversion and packed output source, including KV8 H32.
+The existing `(rows,2)` four-warp launch and reactive ownership stay. The legacy
+standalone merge remains separate. This source is uncompiled/unrun and does
+not inherit earlier component results; [current scope](CUDA-ATTENTION-MERGE-SOURCE.md).
+
 ## Additive block and deferred-layer composition
 
 `lie_cuda_attn_multi_binding` ABI1 holds the immutable HOST row/position loans

@@ -195,6 +195,12 @@ the actual-client checklist above; they do not replace its acceptance gates.
   the original instructions. Source shared declarations decrease18432 bytes;
   no compiled allocation or performance gain is established. Source is
   uncompiled/unrun; historical BF16 standalone stays separate.
+- [x] Actual serial-storage/multi shared merge source restores original
+  eight-channel partial producers, independent metadata layout, paired F32
+  accumulation, shared denominator conversion, explicit division and full KV8
+  H32 shared/matrix/output stages. Existing four-warp grids and C17 reactive
+  ownership stay; legacy standalone merge stays separate. Source is uncompiled/
+  unrun; current generated, numerical and performance acceptance remains deferred.
 - [ ] Actual original/native attention matrix address/register/global/shared
   pipeline and footprint acceptance, including current serial/multi KV8
   specialization independently of the retained historical producer text.

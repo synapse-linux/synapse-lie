@@ -712,51 +712,195 @@ template<bool quantized,unsigned NCH> __global__ __launch_bounds__(128) void chu
     a.k_scales.data=lie_attn_cache(m,s,2);a.v_scales.data=lie_attn_cache(m,s,3);
     chunk_row<quantized,NCH,true>(a,n,sparse);
 }
-template<bool quantized,unsigned NCH> __global__ __launch_bounds__(128) void merge_multi(lie_cuda_attention_args a,lie_attn_multi_device mtab) {
-    unsigned r=blockIdx.x,t=threadIdx.x,h=blockIdx.y*12+t/8,d0=(t%8)*4;
-    if(((const unsigned*)a.plan_status.data)[r] || ((const unsigned*)a.chunk_status.data)[r])return;
-    bool active=t/8<12;unsigned n=(unsigned)mtab.posr[r]+1;
-    if(n/4>512)n=((const int*)a.counts.data)[r];
-    // Original gg[16], D256, four warps: each lane owns eight H32 groups.
-    float maximum=-CUDART_INF_F,denom=0,o[8][4]={};bool bad=false;
+// Current original merge: warp+4*j heads, eight contiguous channels per
+// lane; metadata keeps its independent lane%16 layout. KV8 H32 uses the
+// complete retained original shared/matrix conversion, not a lane remapping
+// of the preceding four-channel normalization helper. Serial/storage and
+// multi share this body as the original shares _merge_row.
+__device__ __forceinline__ float2 subtract_pair(float a0,float a1,float b0,float b1) {
+    float2 v;
+    asm("{.reg .b64 a,b,c; mov.b64 a,{%2,%3}; mov.b64 b,{%4,%5};\n"
+        "sub.f32x2 c,a,b; mov.b64 {%0,%1},c;}"
+        :"=f"(v.x),"=f"(v.y):"f"(a0),"f"(a1),"f"(b0),"f"(b1));return v;
+}
+__device__ __forceinline__ float2 merge_pair(float o0,float o1,float c0,float c1,float a,float b) {
+    float2 v;
+    asm("{.reg .b64 o,c,x,y,z; mov.b64 o,{%2,%3}; mov.b64 c,{%4,%5};\n"
+        "mov.b64 x,{%6,%6}; mov.b64 y,{%7,%7}; mul.f32x2 z,c,y;\n"
+        "fma.rn.f32x2 o,o,x,z; mov.b64 {%0,%1},o;}"
+        :"=f"(v.x),"=f"(v.y):"f"(o0),"f"(o1),"f"(c0),"f"(c1),"f"(a),"f"(b));return v;
+}
+__device__ __forceinline__ void matrix_store_words(void *p,uint4 v) {
+    unsigned address=(unsigned)__cvta_generic_to_shared(p);
+    asm volatile("stmatrix.sync.aligned.m8n8.x4.shared.b16 [%0],{%1,%2,%3,%4};"
+        ::"r"(address),"r"(v.x),"r"(v.y),"r"(v.z),"r"(v.w):"memory");
+}
+__device__ __forceinline__ float4 shared_float4(const void *p) {
+    unsigned address=(unsigned)__cvta_generic_to_shared(p);float4 v;
+    asm volatile("{.reg .b64 a,b; ld.shared.v2.b64 {a,b},[%4];\n"
+        "mov.b64 {%0,%1},a; mov.b64 {%2,%3},b;}"
+        :"=f"(v.x),"=f"(v.y),"=f"(v.z),"=f"(v.w):"r"(address):"memory");return v;
+}
+__device__ __forceinline__ unsigned h32_output_pair(float a,float b) {
+    unsigned v;
+    asm("{.reg .b64 x,s; .reg .b32 lo,hi; mov.b64 x,{%1,%2};\n"
+        "mov.b64 s,{0f3E3504F3,0f3E3504F3}; mul.f32x2 x,x,s;\n"
+        "mov.b64 {lo,hi},x; cvt.rn.bf16x2.f32 %0,hi,lo;}"
+        :"=r"(v):"f"(a),"f"(b));return v;
+}
+__device__ __forceinline__ void output_words(bf16 *p,uint4 v) {
+    if(!((uintptr_t)p&15u))*(uint4*)p=v;
+    else {unsigned *words=(unsigned*)p;words[0]=v.x;words[1]=v.y;words[2]=v.z;words[3]=v.w;}
+}
+__device__ __forceinline__ void merge_h32(float (&o)[4][8],unsigned char *arena,uint4 (&out)[4]) {
+    // Original local H8 stages after div.full; denominator/H32 fusion remains
+    // the assembler's decision, rather than an explicit native replacement.
+#pragma unroll
+    for(unsigned j=0;j<4;++j)
+#pragma unroll
+        for(unsigned bit=1;bit<=4;bit*=2)
+#pragma unroll
+            for(unsigned base=0;base<8;base+=bit*2)
+#pragma unroll
+                for(unsigned i=0;i<bit;++i) {
+                    float a=o[j][base+i],b=o[j][base+i+bit];
+                    o[j][base+i]=__fadd_rn(a,b);o[j][base+i+bit]=__fsub_rn(a,b);
+                }
+    unsigned t=threadIdx.x;
+    unsigned write=((t<<4)&1952u)|((t&1u)<<6)|((t<<2)&16u);
+    unsigned read=((t<<4)&32u)+((t<<5)&512u)+
+        ((((t<<2)&400u)|((0u-(t&1u))&2112u))^((t<<3)&64u));
+    uint4 tile[4][2];
+#pragma unroll
+    for(unsigned j=0;j<4;++j) {
+        // Retire the denominator reads and then each preceding matrix pass.
+        __syncthreads();
+        shared_store16((bf16*)(arena+write),make_uint4(__float_as_uint(o[j][0]),__float_as_uint(o[j][1]),__float_as_uint(o[j][2]),__float_as_uint(o[j][3])));
+        shared_store16((bf16*)(arena+(write^64u)+2048),make_uint4(__float_as_uint(o[j][4]),__float_as_uint(o[j][5]),__float_as_uint(o[j][6]),__float_as_uint(o[j][7])));
+        __syncthreads();
+        tile[j][0]=matrix_load((const bf16*)(arena+read));
+        tile[j][1]=matrix_load((const bf16*)(arena+read+1024));
+    }
+    uint4 transformed[4][2];
+#pragma unroll
+    for(unsigned j=0;j<4;++j) {
+        float sum[4],diff[4];
+#pragma unroll
+        for(unsigned i=0;i<4;++i) {
+            uint4 v=tile[j][i/2];
+            float a=__uint_as_float(i%2?v.z:v.x),b=__uint_as_float(i%2?v.w:v.y);
+            float s=__fadd_rn(a,b),d=__fsub_rn(a,b);
+            float peer=__shfl_xor_sync(0xffffffffu,t&8u?s:d,8);
+            float low=t&8u?peer:s,high=t&8u?d:peer;
+            sum[i]=__fadd_rn(low,high);diff[i]=__fsub_rn(low,high);
+        }
+        transformed[j][0]=make_uint4(__float_as_uint(sum[0]),__float_as_uint(diff[0]),__float_as_uint(sum[1]),__float_as_uint(diff[1]));
+        transformed[j][1]=make_uint4(__float_as_uint(sum[2]),__float_as_uint(diff[2]),__float_as_uint(sum[3]),__float_as_uint(diff[3]));
+    }
+    unsigned back=((t<<4)&1920u)|((t&3u)<<5)|((t<<2)&16u);
+#pragma unroll
+    for(unsigned j=0;j<4;++j) {
+        // Final initial-stage reads retire here; subsequent output reads must
+        // retire before the next matrix-store pass overwrites the same arena.
+        __syncthreads();
+        matrix_store_words(arena+read,transformed[j][0]);
+        matrix_store_words(arena+read+1024,transformed[j][1]);
+        __syncthreads();
+        float4 a=shared_float4(arena+back),b=shared_float4(arena+(back^64u)+2048);
+        unsigned p0=h32_output_pair(a.x,a.y),p1=h32_output_pair(a.z,a.w);
+        unsigned p2=h32_output_pair(b.x,b.y),p3=h32_output_pair(b.z,b.w);
+        out[j]=make_uint4(p0,p1,p2,p3);
+    }
+}
+template<bool quantized,unsigned NCH> __device__ __forceinline__ void merge_row(lie_cuda_attention_args a,unsigned n) {
+    unsigned r=blockIdx.x,t=threadIdx.x,warp=t/32,lane=t&31u,hk=blockIdx.y;
+    float maximum[4]={-CUDART_INF_F,-CUDART_INF_F,-CUDART_INF_F,-CUDART_INF_F};
+    float o[4][8]={},meta_max=-CUDART_INF_F,denom=0;bool bad=false;
+    unsigned meta=t&15u;
     for(unsigned c=0;c<(n+511)/512;++c) {
-        size_t at=((size_t)r*NCH+c)*24+h;
-        float cm=active?((const float*)a.partial_m.data)[at]:-CUDART_INF_F;
-        float cl=active?((const float*)a.partial_l.data)[at]:0;
-        bad|=active && (!isfinite(cm) || !isfinite(cl) || cl<=0);
-        bool valid=cl>0;float next=valid?fmaxf(maximum,cm):maximum;
-        float x=valid?(maximum==-CUDART_INF_F?0:exponential(__fsub_rn(maximum,next))):1;
-        float y=valid?exponential(__fsub_rn(cm,next)):0;
+        float cm[4],cl[4];uint4 inputs[4][2];
 #pragma unroll
-        for(unsigned j=0;j<8;++j) {
-#pragma unroll
-            for(unsigned i=0;i<4;++i) {
-                float co=active?((const float*)a.partial_o.data)[at*256+d0+j*32+i]:0;
-                bad|=active && !isfinite(co);o[j][i]=__fmaf_rn(o[j][i],x,__fmul_rn(co,y));
+        for(unsigned j=0;j<4;++j) {
+            unsigned head=hk*12+warp+j*4;size_t at=((size_t)r*NCH+c)*24+head;
+            cm[j]=-CUDART_INF_F;cl[j]=0;inputs[j][0]=inputs[j][1]=make_uint4(0,0,0,0);
+            if(j<3) {
+                cm[j]=((const float*)a.partial_m.data)[at];cl[j]=((const float*)a.partial_l.data)[at];
+                bad|=!isfinite(cm[j]) || !isfinite(cl[j]) || cl[j]<=0;
+                const float *co=(const float*)a.partial_o.data+at*256+lane*8;
+                inputs[j][0]=load16(co);inputs[j][1]=load16(co+4);
             }
         }
-        denom=__fmaf_rn(denom,x,__fmul_rn(cl,y));maximum=next;
-    }
-    bad|=active && (!isfinite(denom) || denom<=0);float divisor=active?denom:1;
-    bf16 out[8][4];
+        float next[4],alpha[4],beta[4];
 #pragma unroll
-    for(unsigned j=0;j<8;++j) {
-        if constexpr(quantized)normalize_h32(o[j],divisor);
-        else {
+        for(unsigned j=0;j<4;++j)next[j]=cl[j]>0?fmaxf(maximum[j],cm[j]):maximum[j];
 #pragma unroll
-            for(unsigned i=0;i<4;++i)o[j][i]=divide(o[j][i],divisor);
+        for(unsigned j=0;j<4;j+=2) {
+            float2 da=subtract_pair(maximum[j],maximum[j+1],next[j],next[j+1]);
+            float2 db=subtract_pair(cm[j],cm[j+1],next[j],next[j+1]);
+            alpha[j]=cl[j]>0?(maximum[j]==-CUDART_INF_F?0:exponential(da.x)):1;
+            alpha[j+1]=cl[j+1]>0?(maximum[j+1]==-CUDART_INF_F?0:exponential(da.y)):1;
+            beta[j]=cl[j]>0?exponential(db.x):0;beta[j+1]=cl[j+1]>0?exponential(db.y):0;
         }
 #pragma unroll
-        for(unsigned i=0;i<4;++i) { out[j][i]=__float2bfloat16_rn(o[j][i]);bad|=active && !isfinite(__bfloat162float(out[j][i])); }
+        for(unsigned j=0;j<4;++j) {
+#pragma unroll
+            for(unsigned i=0;i<8;i+=2) {
+                uint4 v=inputs[j][i/4];
+                float a0=__uint_as_float(i%4?v.z:v.x),a1=__uint_as_float(i%4?v.w:v.y);
+                bad|=j<3 && (!isfinite(a0) || !isfinite(a1));
+                float2 vout=merge_pair(o[j][i],o[j][i+1],a0,a1,alpha[j],beta[j]);
+                o[j][i]=vout.x;o[j][i+1]=vout.y;
+            }
+            maximum[j]=next[j];
+        }
+        size_t at=((size_t)r*NCH+c)*24+hk*12+meta;
+        float m=meta<12?((const float*)a.partial_m.data)[at]:-CUDART_INF_F;
+        float l=meta<12?((const float*)a.partial_l.data)[at]:0;
+        bad|=meta<12 && (!isfinite(m) || !isfinite(l) || l<=0);
+        bool valid=l>0;float next_meta=valid?fmaxf(meta_max,m):meta_max;
+        float alpha_meta=valid?(meta_max==-CUDART_INF_F?0:exponential(__fsub_rn(meta_max,next_meta))):1;
+        float beta_meta=valid?exponential(__fsub_rn(m,next_meta)):0;
+        denom=__fmaf_rn(denom,alpha_meta,__fmul_rn(l,beta_meta));meta_max=next_meta;
     }
-    if(__syncthreads_or(bad)) { if(!t)atomicOr((unsigned*)a.status.data,(unsigned)LIE_ATTENTION_NUMERIC);return; }
-    if(active) {
+    bad|=meta<12 && (!isfinite(denom) || denom<=0);
+    __shared__ __align__(16) unsigned char arena[quantized?4096:64];
+    // The reference has replicated metadata stores. Native admits one writer
+    // per head; the numerical value/layout stays and write races are avoided.
+    if(t<16) {
+        unsigned address=(unsigned)__cvta_generic_to_shared(arena+((t&3u)<<4)+(t&12u));
+        asm volatile("st.shared.b32 [%0],%1;"::"r"(address),"f"(denom):"memory");
+    }
+    __syncthreads();
+    uint4 denominators=shared_load16(arena+warp*16);
 #pragma unroll
-        for(unsigned j=0;j<8;++j) {
+    for(unsigned j=0;j<4;++j) {
+        float divisor=j<3?__uint_as_float(word4(denominators,j)):1;
 #pragma unroll
-            for(unsigned i=0;i<4;++i)((bf16*)a.out.data)[((size_t)r*24+h)*256+d0+j*32+i]=out[j][i];
+        for(unsigned i=0;i<8;++i)o[j][i]=divide(o[j][i],divisor);
+    }
+    uint4 out[4];
+    if constexpr(quantized)merge_h32(o,arena,out);
+    else {
+#pragma unroll
+        for(unsigned j=0;j<4;++j) {
+            unsigned p0=probability_pair(o[j][0],o[j][1]),p1=probability_pair(o[j][2],o[j][3]);
+            unsigned p2=probability_pair(o[j][4],o[j][5]),p3=probability_pair(o[j][6],o[j][7]);
+            out[j]=make_uint4(p0,p1,p2,p3);
         }
     }
+#pragma unroll
+    for(unsigned j=0;j<3;++j)bad|=!finite_words(out[j]);
+    if(__syncthreads_or(bad)) {if(!t)atomicOr((unsigned*)a.status.data,(unsigned)LIE_ATTENTION_NUMERIC);return;}
+#pragma unroll
+    for(unsigned j=0;j<3;++j)
+        output_words((bf16*)a.out.data+((size_t)r*24+hk*12+warp+j*4)*256+lane*8,out[j]);
+}
+template<bool quantized,unsigned NCH> __global__ __launch_bounds__(128) void merge_multi(lie_cuda_attention_args a,lie_attn_multi_device mtab) {
+    unsigned r=blockIdx.x;
+    if(((const unsigned*)a.plan_status.data)[r] || ((const unsigned*)a.chunk_status.data)[r])return;
+    unsigned n=(unsigned)mtab.posr[r]+1;
+    if(n/4>512)n=((const int*)a.counts.data)[r];
+    merge_row<quantized,NCH>(a,n);
 }
 template<bool quantized,unsigned NCH> cudaError_t multi_kernels(const lie_cuda_attn_multi_args *a,lie_attn_multi_device m,unsigned chunks,cudaStream_t stream) {
     chunks_multi<quantized,NCH><<<dim3(a->prep.rows,2,chunks),128,0,stream>>>(a->attention,m);
@@ -806,50 +950,11 @@ template<bool quantized,unsigned NCH,bool QSA> __global__ __launch_bounds__(128)
     chunk_row<quantized,NCH,true>(a,n,sparse);
 }
 template<bool quantized,unsigned NCH,bool QSA> __global__ __launch_bounds__(128) void merge_storage(lie_cuda_attention_args a) {
-    unsigned r=blockIdx.x,t=threadIdx.x,h=blockIdx.y*12+t/8,d0=(t%8)*4;
+    unsigned r=blockIdx.x;
     if(((const unsigned*)a.plan_status.data)[r] || ((const unsigned*)a.chunk_status.data)[r])return;
-    bool active=t/8<12;unsigned n=(unsigned)*(const int*)a.position.data+r+1;
+    unsigned n=(unsigned)*(const int*)a.position.data+r+1;
     if constexpr(QSA) { if(n/4>512)n=((const int*)a.counts.data)[r]; }
-    // Original gg[16], D256, four warps: each lane owns eight H32 groups.
-    float maximum=-CUDART_INF_F,denom=0,o[8][4]={};bool bad=false;
-    for(unsigned c=0;c<(n+511)/512;++c) {
-        size_t at=((size_t)r*NCH+c)*24+h;
-        float cm=active?((const float*)a.partial_m.data)[at]:-CUDART_INF_F;
-        float cl=active?((const float*)a.partial_l.data)[at]:0;
-        bad|=active && (!isfinite(cm) || !isfinite(cl) || cl<=0);
-        bool valid=cl>0;float next=valid?fmaxf(maximum,cm):maximum;
-        float x=valid?(maximum==-CUDART_INF_F?0:exponential(__fsub_rn(maximum,next))):1;
-        float y=valid?exponential(__fsub_rn(cm,next)):0;
-#pragma unroll
-        for(unsigned j=0;j<8;++j) {
-#pragma unroll
-            for(unsigned i=0;i<4;++i) {
-                float co=active?((const float*)a.partial_o.data)[at*256+d0+j*32+i]:0;
-                bad|=active && !isfinite(co);o[j][i]=__fmaf_rn(o[j][i],x,__fmul_rn(co,y));
-            }
-        }
-        denom=__fmaf_rn(denom,x,__fmul_rn(cl,y));maximum=next;
-    }
-    bad|=active && (!isfinite(denom) || denom<=0);float divisor=active?denom:1;
-    bf16 out[8][4];
-#pragma unroll
-    for(unsigned j=0;j<8;++j) {
-        if constexpr(quantized)normalize_h32(o[j],divisor);
-        else {
-#pragma unroll
-            for(unsigned i=0;i<4;++i)o[j][i]=divide(o[j][i],divisor);
-        }
-#pragma unroll
-        for(unsigned i=0;i<4;++i) { out[j][i]=__float2bfloat16_rn(o[j][i]);bad|=active && !isfinite(__bfloat162float(out[j][i])); }
-    }
-    if(__syncthreads_or(bad)) { if(!t)atomicOr((unsigned*)a.status.data,(unsigned)LIE_ATTENTION_NUMERIC);return; }
-    if(active) {
-#pragma unroll
-        for(unsigned j=0;j<8;++j) {
-#pragma unroll
-            for(unsigned i=0;i<4;++i)((bf16*)a.out.data)[((size_t)r*24+h)*256+d0+j*32+i]=out[j][i];
-        }
-    }
+    merge_row<quantized,NCH>(a,n);
 }
 template<bool quantized,unsigned NCH> cudaError_t storage_kernels(const lie_cuda_attention_args *a,unsigned chunks,cudaStream_t stream) {
     constexpr bool QSA=NCH==5;

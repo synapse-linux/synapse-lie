@@ -35,6 +35,8 @@ lie_status lie_cuda_attention_validate(const lie_cuda_attention_args *,lie_cuda_
  * rows<=context<=cache_capacity<=capacity. Original partial NCH is
  * ceil(min(capacity,2051)/512); global QSA is capacity>2048. Legacy layouts
  * and entries remain unchanged. Dense non-QSA rows ignore IDs/counts/sparse.
+ * A storage merge numeric fault suppresses its twelve-head KV-group output;
+ * require completed work AND scalar status==0 before candidate use/commit.
  * HOST shape validation is not DEVICE sealing or numerical qualification. */
 lie_status lie_cuda_attention_storage_layout(const lie_cuda_attention_args *,uint32_t,lie_cuda_attention_sizes *,lie_error *);
 lie_status lie_cuda_attention_storage_validate(const lie_cuda_attention_args *,uint32_t,lie_cuda_attention_sizes *,lie_error *);

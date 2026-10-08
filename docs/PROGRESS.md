@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Complete current attention merge source — 2026-10-08
+
+Following `770bb2ea`, actual serial storage and multistream now share the
+original merge producer/register pipeline: warp+4*j heads, eight channels per
+lane, independent metadata and paired F32 accumulation. Shared denominator
+conversion precedes explicit division; KV8 restores the full local/shared/
+matrix H32 sequence and paired scale/BF16 output. Current grids were already
+`(rows,2)`/128 threads and stay. The legacy standalone merge remains separate.
+Historical KV8 compiler text supplies source mapping, not current v0.6.1
+generated acceptance. Native guards, unique denominator writers and aligned4
+fallback remain explicit additions. Declared shared bytes are64 BF16/4096 KV8;
+no compiled allocation or performance result is established.
+
+Public ABI/State, C17 reactive composition, workers and allocation/event/stream
+owners stay. No configuration/build/preparation/test/sanitizer/SDK/GPU/model/
+remote execution ran; tests remain postponed by the owner's instruction.
+Generated layout/math/resources, full-model parity and matched performance
+remain unaccepted. [Source scope](CUDA-ATTENTION-MERGE-SOURCE.md).
+
 ## Original preparation and QSA partner producers — 2026-10-08
 
 Following `54760ef5`, preparation and pooling restore the original explicit

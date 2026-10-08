@@ -14,6 +14,13 @@ conversions, final-register FP32x2 dequantization and original Q/P vector reads;
 P reuses retired raw shared space. These changes are uncompiled/unrun; earlier
 receipts do not qualify them or the current footprint/performance.
 
+Current serial storage and multistream now also share the complete original
+merge producer: eight contiguous channels per lane, independent metadata
+layout, paired accumulation, shared denominator conversion and complete KV8
+H32 shared/matrix stages. Their existing four-warp grid stays; historical
+standalone merge stays separate. A current merge fault suppresses its12-head
+KV group. Source is uncompiled/unrun; [scope and deferred acceptance](CUDA-ATTENTION-MERGE-SOURCE.md).
+
 The additive C17 APIs in `include/lie/cuda_attention.h` provide checked buffer
 contracts for CUDA attention and gating. Numerical kernels derive from the MIT
 TensorFold `families/qwen4_exp/cuda/attention.py`, `kvquant.py` and `glue.py` at

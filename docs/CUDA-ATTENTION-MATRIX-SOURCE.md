@@ -22,6 +22,11 @@ FP32x2 arithmetic. The retained historical KV8 TTGIR/PTX supplies its producer
 mapping; current v0.6.1 source supplies the selected format/dequantization
 contract. The installed current serial/multi specialization remains unaccepted.
 
+The subsequent [complete merge source conversion](CUDA-ATTENTION-MERGE-SOURCE.md)
+restores the actual serial-storage/multi partial producers, paired accumulation,
+shared denominator conversion and full KV8 H32/output pipeline. Chunk derivation
+receipts retain their preceding source hashes. All new source remains uncompiled.
+
 ## Actual source path
 
 The same private `chunk_row` serves native serial storage and multistream
