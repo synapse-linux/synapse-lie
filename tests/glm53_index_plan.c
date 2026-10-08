@@ -4,9 +4,84 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "glm53_half_reference.h"
 static size_t checks;
 #define CHECK(x) do {++checks;if(!(x)){fprintf(stderr,"Index plan check failed at %d\n",__LINE__);exit(1);}}while(0)
+/* Simulate original token-wise tail assignments. Compare actual kernel
+ * address formulas only; this is not a CPU attention/model forward. */
+static void pool_span(uint32_t cap,uint32_t pos,uint32_t n) {
+    lie_glm53_index_plan p;
+    CHECK(lie_glm53_index_plan_make(cap,pos,n,&p,NULL)==LIE_OK);
+    int64_t initial[4]={-1,-1,-1,-77},tail[4];
+    for(uint32_t absolute=pos>4?pos-4:0;absolute<pos;++absolute)
+        if(absolute%4<3)initial[absolute%4]=absolute;
+    memcpy(tail,initial,sizeof(tail));
+    uint32_t completed=0;
+    for(uint32_t token=0;token<n;++token) {
+        uint32_t absolute=pos+token;
+        if(absolute%4<3)tail[absolute%4]=absolute;
+        else {
+            uint32_t group=pos/4+completed;
+            CHECK(group==absolute/4 && group<cap/4);
+            for(uint32_t r=0;r<4;++r) {
+                uint32_t at=group*4+r;
+                int64_t batch=at<pos?initial[r]:(int64_t)at;
+                int64_t scalar=r<3?tail[r]:(int64_t)absolute;
+                CHECK(batch==scalar);
+                CHECK(at<pos || at-pos<n);
+                CHECK(at<pos+n);
+            }
+            ++completed;
+        }
+        uint32_t visible=absolute+1;
+        CHECK(visible<=cap && visible/4<=p.score_stride);
+    }
+    CHECK(completed==(pos+n)/4-pos/4);
+    uint32_t last=pos+n-1;
+    for(uint32_t r=0;r<3;++r) {
+        int64_t batch=initial[r];
+        if(last>=r) {
+            uint32_t at=last-(last-r)%4;
+            if(at>=pos) {CHECK(at-pos<n);batch=at;}
+        }
+        CHECK(batch==tail[r]);
+    }
+    CHECK(tail[3]==initial[3]);
+    for(uint32_t group=pos/4;group<(pos+n)/4;++group)
+        for(uint32_t token=0;token<n;++token) {
+            uint32_t visible=pos+token+1;
+            /* Whole-suffix pool writes are harmless only when each query
+             * excludes every group whose fourth token is still in the future. */
+            CHECK((group<visible/4)==(group*4+3<visible));
+        }
+}
+static void half_boundaries(void) {
+    for(unsigned u=0;u<65536;++u) {
+        if(((u>>10)&31)==31) {
+            CHECK((u&1023)?isnan(half_decode((uint16_t)u)):
+                isinf(half_decode((uint16_t)u)));
+            continue;
+        }
+        CHECK(half_encode((float)half_decode((uint16_t)u))==u);
+    }
+    for(unsigned u=0;u<0x7bff;++u) {
+        float midpoint=(float)((half_decode((uint16_t)u)+
+            half_decode((uint16_t)(u+1)))/2);
+        unsigned even=(u&1)?u+1:u;
+        CHECK(half_encode(midpoint)==even);
+        CHECK(half_encode(nextafterf(midpoint,-INFINITY))==u);
+        CHECK(half_encode(nextafterf(midpoint,INFINITY))==u+1);
+        CHECK(half_encode(-midpoint)==(0x8000|even));
+        CHECK(half_encode(nextafterf(-midpoint,INFINITY))==(0x8000|u));
+        CHECK(half_encode(nextafterf(-midpoint,-INFINITY))==(0x8000|(u+1)));
+    }
+    CHECK(half_encode(65520.0f)==0x7c00);
+    CHECK(half_encode(nextafterf(65520.0f,-INFINITY))==0x7bff);
+    CHECK(half_encode(NAN)&1023);
+    CHECK(half_encode(-0.0f)==0x8000);
+}
 int main(void) {
+    half_boundaries();
     const uint32_t caps[]={1,3,4,2048,2049,2051,2052,32768,65536,131072,262144,1048576};
     const uint32_t sizes[]={1,3,7,17,2048};
     lie_glm53_index_plan p,old;lie_error e={{0}};
@@ -46,6 +121,17 @@ int main(void) {
         CHECK(!memcmp(&p,&old,sizeof(p)));
     }
     CHECK(lie_glm53_index_plan_make(2048,0,1,NULL,&e)==LIE_INVALID);
+    for(uint32_t pos=0;pos<32;++pos)
+        for(uint32_t n=1;n<=32-pos;++n)pool_span(32,pos,n);
+    const uint32_t pool_caps[]={2048,2052,4096,65544,131084,1048576};
+    const uint32_t pool_sizes[]={1,3,7,17,2048};
+    for(unsigned c=0;c<6;++c)for(unsigned t=0;t<5;++t)
+        for(uint32_t r=0;r<4;++r) {
+            if(pool_sizes[t]+r>pool_caps[c])continue;
+            uint32_t pos=pool_caps[c]-pool_sizes[t]-r;
+            pool_span(pool_caps[c],pos,pool_sizes[t]);
+            pool_span(pool_caps[c],r,pool_sizes[t]);
+        }
     printf("CPU Flash causal selection fixture: %zu checks pass; no GPU or numerical forward\n",checks);
     return 0;
 }

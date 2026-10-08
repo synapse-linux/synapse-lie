@@ -30,6 +30,14 @@ The only new production behavior refuses unaligned F32 output views before
 packing; model graph, resources and numerical template bodies remain unchanged.
 [Host reference and compiled, unrun GPU comparisons](config/glm53-mmq-numeric-qualification.json).
 
+The DSA full-state comparison and corrected binary16 helper are first-party
+synthetic test code. No additional upstream implementation is imported.
+Existing scalar scoring/pooling/attention, batched pool/tail numerical bodies
+and selected Qwen sources remain exact; only the private DSA typed-buffer
+alignment validation changes. CPU address checks are separate from compiled,
+unrun original-GPU control comparisons and actual model quality.
+[Source association and host-only evidence](config/glm53-dsa-state-qualification.json).
+
 New reference selection follows LIE/Qwen → Gufo (including the DeepSeek antirez
 port) → kyuz0/ds4 `main-gfx1151`, exclusively for GLM5.3-Flash. The records below
 preserve actual historical code origins; they do not redefine that priority.

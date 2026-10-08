@@ -1,5 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash DSA causal state review completed locally —2026-10-08.
+Independent CPU address/tail-assignment checks cover pooling residuals,
+completed groups and each query's own frontier through1M planned capacity.
+They execute no attention/model forward. All15 typed DSA buffers now refuse
+misalignment before mutation; numerical pool/tail and launch bodies, scalar
+scoring/selection/attention, graph/state/resources and formats are unchanged.
+The existing DSA GPU fixture prepares13 whole/split/original-token-wise cases,
+every cache/tail/output byte, future-only row perturbations, guards and
+refusal-before-mutation, including2048 tokens and128K causal frontiers.
+It is compiled and unrun; no independent attention/model-quality claim follows.
+The fixture's F16 reference is repaired for subnormal rounding and Inf/NaN,
+with exhaustive word/finite-boundary checks and an old/new host illustration.
+Focused candidate/default CTest1/1 and native ASan/UBSan/LSan1/1 pass with leak
+detection/no suppressions. Existing CLI/DSA/candidate benchmark link offline
+for explicit gfx1151. All333 frozen benchmark files and selected15+6 Qwen
+sources verify unchanged. No GPU/remote/model access, job, lease, window,
+waiter or reservation occurs; every host remains OWN NONE under the owner hold.
+Full actual arithmetic/state/quality/fit/rates remain unqualified. The next
+source step maps the complete Flash graph to its requirements before any
+future admission; no saved qualified control or altered workload is rerun.
+[Exact source and host-only receipt](../config/glm53-dsa-state-qualification.json).
+
 Flash MMQ comparison coverage prepared without GPU use —2026-10-08.
 The existing numerical fixture adds --mmq-only full separate-original vs
 grouped matrix outputs, independent stable map enumeration, negative/dropped/

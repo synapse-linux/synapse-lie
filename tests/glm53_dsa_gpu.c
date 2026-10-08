@@ -7,29 +7,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "glm53_half_reference.h"
 static lie_error error;
 static lie_glm53_gpu *gpu;
 static size_t checks;
 static double peak;
 #define CHECK(x) do {if(!(x)){fprintf(stderr,"Check failed at %d: %s (%s)\n",__LINE__,#x,error.message);exit(1);}++checks;}while(0)
 static float value(unsigned i) {return (float)((int)(i*37%211)-105)/211;}
-static uint16_t half_encode(float f) {
-    uint32_t u;memcpy(&u,&f,4);unsigned sign=u>>31,e=(u>>23)&255,m=u&8388607;
-    if(e>=143)return (uint16_t)((sign<<15)|31744);
-    if(e<103)return (uint16_t)(sign<<15);
-    if(e<113) {
-        m|=8388608;unsigned shift=126-e,low=m&((1u<<shift)-1),out=m>>shift;
-        unsigned halfway=1u<<(shift-1);if(low>halfway || (low==halfway && (out&1)))++out;
-        return (uint16_t)((sign<<15)|out);
-    }
-    unsigned out=((e-112)<<10)|(m>>13),low=m&8191;
-    if(low>4096 || (low==4096 && (out&1)))++out;
-    return (uint16_t)((sign<<15)|out);
-}
-static double half_decode(uint16_t u) {
-    unsigned e=(u>>10)&31,m=u&1023;double v=e?ldexp(1+m/1024.0,(int)e-15):ldexp(m/1024.0,-14);
-    return u>>15?-v:v;
-}
 static double bf16(uint16_t u) {uint32_t v=(uint32_t)u<<16;float f;memcpy(&f,&v,4);return f;}
 static lie_glm53_gpu_buffer *alloc(size_t n,const void *p) {
     lie_glm53_gpu_buffer *b=NULL;CHECK(lie_glm53_gpu_alloc(gpu,n,&b,&error)==LIE_OK);
@@ -204,12 +188,17 @@ static void selector_only(void) {
     selector_case(131084,131067,17,0); /* transition to streaming */
     for(unsigned pattern=3;pattern<=5;++pattern)selector_case(4096,2051,3,pattern);
 }
+#include "glm53_dsa_batch_gpu.inc"
 int main(int argc,char **argv) {
+    int batch=argc==2 && !strcmp(argv[1],"--batch-state-only");
     int selectors=argc==2 && !strcmp(argv[1],"--selector-only");
-    if(argc!=1 && !selectors) {fprintf(stderr,"Usage: test_glm53_dsa_gpu [--selector-only]\n");return 2;}
+    if(argc!=1 && !selectors && !batch) {fprintf(stderr,"Usage: test_glm53_dsa_gpu [--selector-only|--batch-state-only]\n");return 2;}
     CHECK(lie_glm53_gpu_open(&gpu,&error)==LIE_OK);
-    if(selectors)selector_only();
+    if(batch)dsa_batch_states();
+    else if(selectors)selector_only();
     else {projections();pooling();selection_attention();}
     CHECK(lie_glm53_gpu_close(&gpu,&error)==LIE_OK);
-    printf("{\"passed\":%zu,\"max_abs_error\":%.17g,\"selector_only\":%s,\"original_weight_access\":false,\"model_forward\":false,\"bench\":false}\n",checks,peak,selectors?"true":"false");return 0;
+    printf("{\"passed\":%zu,\"max_abs_error\":%.17g,\"selector_only\":%s,"
+        "\"batch_state_only\":%s,\"original_weight_access\":false,\"model_forward\":false,\"bench\":false}\n",
+        checks,peak,selectors?"true":"false",batch?"true":"false");return 0;
 }

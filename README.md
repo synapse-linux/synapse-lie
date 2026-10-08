@@ -80,6 +80,13 @@ The existing numerical fixture now also prepares dense/routed/group/head MMQ
 comparisons, including same-map shared→unique down and actual288 banks/64 heads.
 Only its independent CPU map/format reference checks have run; GPU comparisons
 remain unrun. No original-model workload or benchmark tool is replaced.
+The DSA causal/pooling review now checks whole/split suffix addressing and
+retained tail bytes locally. All15 typed buffers require natural alignment
+before state mutation. The existing DSA fixture prepares full cache/tail/
+output comparisons to original token-wise GPU execution and future-row
+perturbations; it is compiled and unrun. Its synthetic F16 reference now handles
+subnormal rounding and Inf/NaN correctly; production precision is unchanged.
+Focused candidate/default and native ASan/UBSan/LSan checks pass locally.
 [Implementation and remaining gates](docs/GLM53-BATCH-PREFILL.md).
 See the [graph integration](docs/GLM53-QWEN-PROJECTIONS.md), [reuse map and specific
 GLM operators](docs/GLM53-Q2-REUSE.md) and [source receipt](config/glm53-qwen-quant-port.json).

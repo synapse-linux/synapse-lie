@@ -280,10 +280,55 @@ entry is added and no canonical model workload is changed. Full GPU arithmetic,
 state, quantizer quality, memory fit and performance remain unqualified.
 [Commands and source/fixture limits](../config/glm53-mmq-numeric-qualification.json).
 
+## DSA causal state review and prepared comparisons
+
+Completed pool groups number floor((position+tokens)/4)-floor(position/4).
+Only the first incomplete group reads prefix rows from the original tail;
+all other group rows come from the suffix. A separate ordered kernel publishes
+the final tail after pooling consumes its old values. Rows0..2 retain their
+last assignment even when inactive, and row3 is never written. Each query
+restricts completed pools and latent lookup to position+token+1 despite the
+whole suffix having been stored first.
+
+Independent CPU address/assignment simulation checks these formulas over
+all32 small frontiers, all four residual positions and planned capacities
+through1M with suffixes1/3/7/17/2048. It performs no numerical attention/model
+forward and proves no GPU memory fit. The sole production change validates
+natural F16/BF16/F32/int32 alignment of all15 buffers before any state mutation.
+Batched pool/tail and launch bodies, scalar scoring/selection/attention,
+C17 graph/state/resource layout and original quantization are unchanged.
+
+The existing test_glm53_dsa_gpu --batch-state-only mode prepares13 synthetic
+whole/split/original-token-wise GPU comparisons of every latent/pool/tail,
+score, selected-ID and attended-output byte. It includes nonempty prefix
+states, all pooling residuals, dense→pooled queries,128K frontiers, one
+2048-token suffix,64-byte guards and near-zero F16 storage. Changing only
+future input rows must leave the first query's output/IDs/scores identical.
+Late invalid typed views and aliases/frontiers must refuse before mutation.
+These controls share original numerical bodies; they are not an independent
+attention oracle or full-model quality acceptance.
+
+The synthetic binary16 helper previously dropped F32 values just above half
+the smallest F16 subnormal and decoded Inf/NaN as finite values. The corrected
+helper roundtrips all65536 F16 words/classifications and checks adjacent finite
+midpoints/neighboring F32 values with ties-to-even, signs and overflow. A local
+old/new expression probe confirms0x1.8p-25 previously encoded0 and now encodes1.
+This repairs fixture references only; GPU conversions and model precision do
+not change. Existing GPU operator functions remain byte-identical.
+
+Focused candidate/default CTest1/1 and native ASan/UBSan/LSan1/1 pass, leak
+detection/no suppressions. Existing CLI/DSA and candidate benchmark compile
+offline for explicit gfx1151. The new GPU mode is compiled, unrun and absent
+from CTest; no model/remote/GPU access or new benchmark occurs. Frozen333
+benchmark files and selected15+6 Qwen files verify unchanged. Actual GPU
+state/arithmetic, quality, fit and rates remain unqualified under the owner hold.
+[Source audit, actual commands and limits](../config/glm53-dsa-state-qualification.json).
+
 ## Remaining work before GPU trials
 
-- Finish reviewing Flash prefill state/arithmetic against the retained original
-  equations; the KDA query factor association is now aligned at source.
+- Finish mapping the complete Flash graph to its requirements and retained
+  equations. KDA factor association is aligned and DSA causal/pooling state
+  has a source/CPU address review; neither is actual GPU acceptance.
 - Qualify actual matrix/ragged outputs, full KDA/DSA states and continuation
   quality using the prepared existing fixtures. Tiled activation packing differs
   from F32. The corrected KDA query

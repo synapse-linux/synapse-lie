@@ -64,15 +64,15 @@ extern "C" lie_status lie_glm53_gpu_dsa_batch(lie_glm53_gpu *g,
     const size_t bytes[]={capacity*1024ull,rows*256,4096,rows*tokens*4,
         tokens*2051ull*4,tokens*131072ull,tokens*2048ull,tokens*512ull,
         tokens*512ull,tokens*16384ull,tokens*128ull,tokens*131072ull,512,512,1024};
+    const uintptr_t alignment_mask[]={1,1,3,3,3,3,3,3,3,3,3,3,3,3,1};
     /* Check the entire group before the first cache/state mutation. */
     for(unsigned i=0;i<15;++i) {
-        if(!has(g,all[i],bytes[i],i<6))return fail(e,LIE_INVALID,"Invalid Flash batched DSA buffer");
+        if(!has(g,all[i],bytes[i],i<6) ||
+           (reinterpret_cast<uintptr_t>(all[i]->data)&alignment_mask[i]))
+            return fail(e,LIE_INVALID,"Invalid or unaligned Flash batched DSA buffer");
         for(unsigned j=0;j<i;++j)if(overlaps(all[i],all[j]))
             return fail(e,LIE_INVALID,"Aliased Flash batched DSA buffers");
     }
-    if((reinterpret_cast<uintptr_t>(b[GB_SELECTED]->data)&3) ||
-       (reinterpret_cast<uintptr_t>(b[GB_SCORES]->data)&3))
-        return fail(e,LIE_INVALID,"Unaligned Flash batched selection buffers");
     hipLaunchKernelGGL(latent_store,dim3(tokens),dim3(512),0,g->stream,
         reinterpret_cast<__half *>(latent->data),b[GB_KV_NORM]->data,position);
     s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;

@@ -36,6 +36,14 @@ remains score-descending, expanded in pool4 order with the original tail.
 Scores are still marked -Inf for selected finite pools. Non-finite query rows
 retain the original strict-comparison scalar behavior, including repeated IDs.
 The original scalar decode/scoring/attention source is unchanged.
+All15 batched DSA buffers now require natural F16/BF16/F32/int32 alignment
+before any latent/pool/tail mutation. Completed pool groups consume the original
+prefix tail before its final publication; row3 remains untouched. Each query
+uses only its own position+token+1 frontier. CPU address/state-assignment checks
+pass; the existing GPU fixture's full whole/split/original cache/tail/output
+comparisons and future-row perturbations are compiled and unrun. No state
+layout/resource bytes or numerical kernel body changes in this slice.
+[Exact source and host-only scope](../config/glm53-dsa-state-qualification.json).
 Host geometry/bounds8/8 and native sanitizers pass; original-body GPU selection,
 arithmetic/state/quality and performance are still unqualified.
 The remaining Q8_0 KDA F_B/G_B128→8192 and F32 router4096→288 now use

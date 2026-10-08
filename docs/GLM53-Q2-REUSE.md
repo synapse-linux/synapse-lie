@@ -88,6 +88,20 @@ packing. Only the synthetic reference's host238 checks have run; the GPU
 fixture is compiled and unrun.
 [Matrix comparison scope and host evidence](../config/glm53-mmq-numeric-qualification.json).
 
+The Flash DSA pool/tail review preserves original numerical bodies, including
+F16 latent/pool state and score-descending selected IDs. Independent CPU
+address/assignment checks cover completed groups, every residual position,
+whole/split suffixes and future exclusion through1M planned capacity; they
+perform no attention or model forward. The existing DSA GPU fixture prepares
+full state/output byte comparisons and future-row perturbations in13 synthetic
+cases, including2048-token and128K-frontier shapes. These cases are unrun.
+Natural alignment of all15 typed buffers is checked before state mutation.
+The first-party F16 fixture helper is corrected at subnormal/Inf/NaN boundaries;
+production conversions and existing GPU operator bodies are unchanged.
+Focused candidate/default CTest1/1 and native ASan/UBSan/LSan1/1 pass locally.
+No new upstream code or benchmark is added; actual state/quality/fit/rates remain
+unqualified. [Source review and precise limits](../config/glm53-dsa-state-qualification.json).
+
 These are source observations, not a GPU bottleneck profile or predicted token
 rate. Qwen's optimized dimensions/epilogues cannot simply replace Flash values:
 hidden4096/expertFF2048/top8/288/clamp10 and BF16/F16/F32 state contracts must
