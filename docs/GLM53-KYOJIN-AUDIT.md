@@ -9,6 +9,31 @@ whole prefill improves once and regresses once. It is retained as a kernel
 optimization, with no whole-model or decode claim. Reactive work is outside
 this transfer. [Source, code-object and full timing review](GLM53-QK-VECTOR.md).
 
+The next source review narrows the remaining transfers. Kyojin's two-pass PV
+already matches LIE's principal algorithm: 16-key tiles, stored QK scores,
+one final max/sum and F32 WMMA accumulation. LIE already uses 16-byte global
+value loads; its transpose into LDS and output accumulator account for the
+next code-object question. Kyojin's output-column split was measured here
+and made PV slower. Kyojin's `TRIM` skips trailing invalid selections, but
+LIE's indexer fills 2048 entries and adds at most three tail IDs, so it
+cannot remove most of the 16K PV work. A further PV edit requires a concrete
+instruction/traffic reduction in the existing value transpose or fragment
+load before another model trial. The reference is Kyojin's
+[`_dsa_lat2p_pv_kernel`](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/attention_fn/dsa_triton.py#L462)
+and LIE's `latent_pv` in `src/models/glm53/qwen_latent_prefill.hip.cpp`.
+
+KDA has a distinct unported mechanism: LIE's diagonal `intra` and serial
+64-row `inverse` cost 1.50 and 1.41 s on the saved query-pack r2 prefill,
+whereas Kyojin's
+[`kda_chunk_intra.py`](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/vendor/fla/kda_chunk_intra.py)
+uses 16-row blocked triangular solves and matrix products. This is a
+credible numerical port only after matching LIE's gate/accumulation contract;
+even eliminating the entire 1.41 s inverse would save at most about 2.1% of
+the 67.18 s measured prefill. It cannot alone close the external throughput
+gap. Kyojin's EXL3 expert kernels still cannot read original antirez IQ2/Q2
+blocks, so their throughput cannot be assigned to LIE's 17.26 s routed
+expert sum without a format-preserving kernel design.
+
 ## Current transfer decisions at the original 16K point
 
 The retained paired-Q8 and output-split trials close two more Kyojin-style

@@ -75,7 +75,9 @@ justified solely by the static result. The next higher-impact source transfer
 should first identify which Kyojin or owned-Qwen numerical mechanism attacks
 the still costly PV, KDA or routed-expert paths, preserve the original weight
 format, and establish a compiled-code and correctness rationale before an
-original-model run.
+original-model run. The [follow-up source audit](GLM53-KYOJIN-AUDIT.md)
+shows why Kyojin's PV split and trailing-ID trim are not sufficient transfers
+here and bounds the standalone KDA inverse opportunity.
 
 All three owner-reserved .155 scopes exit child/runner0 and pass independent
 strong closure: original model six-stat identity unchanged, owned processes
