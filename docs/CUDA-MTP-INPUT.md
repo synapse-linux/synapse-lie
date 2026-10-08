@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original MTP input stage in C17 and CUDA
 
+The [current shared RMS/add source increment](CUDA-HC-RMS-PRODUCERS-SOURCE.md)
+adds complete producers, paired F32 normalization and original packed BF16
+addition from retained compiler text. It is uncompiled/unrun. The input-stage
+composition and the other fork's MTP integration are unchanged; historical
+receipts below do not qualify this subsequent numerical source.
+
 The selected affine4 Flash Next port now has a complete C17 MTP input-stage
 submission and binding to pinned resident weights and original held buffers.
 It follows frozen TensorFold v0.6.1 `qwen4_exp/cuda/mtp.py`:

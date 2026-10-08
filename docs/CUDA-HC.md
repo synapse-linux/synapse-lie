@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # CUDA hyper-connections
 
+The [current complete-producer increment](CUDA-HC-RMS-PRODUCERS-SOURCE.md)
+adds four-channel separate writeback/norm/selected-act/mix input/output vectors.
+Ordered per-channel math, source shared arrays, launch grids, guards and C17
+reactive owners stay. It is uncompiled/unrun; builds and tests remain postponed.
+Earlier sections retain their own checkpoint scope.
+
 The [current writeback source conversion](CUDA-EMBEDDING-HC-SOURCE.md) adds
 selected mode/D2560/S4/slots11/partial constants to separate and fused residual
 paths while preserving their numerical stages. It is uncompiled/unrun; all

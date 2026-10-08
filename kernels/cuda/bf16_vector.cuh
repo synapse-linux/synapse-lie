@@ -1,0 +1,70 @@
+// SPDX-License-Identifier: MIT
+// Private CUDA transport/packing for complete adjacent BF16/F32 producers.
+// Copyright (c) 2026 Synapse contributors. Caller owns extents and masks;
+// the scalar fallback preserves two-byte BF16 and four-byte F32 loans.
+#ifndef LIE_CUDA_BF16_VECTOR_CUH
+#define LIE_CUDA_BF16_VECTOR_CUH
+#include <cuda_bf16.h>
+#include <cuda_runtime.h>
+#include <stdint.h>
+namespace lie_bf16_vector {
+using B=__nv_bfloat16;
+__device__ __forceinline__ uint2 load4(const B *p) {
+    if(!((uintptr_t)p&7u)) {
+        uint2 v;asm volatile("ld.global.v2.b32 {%0,%1},[%2];"
+            :"=r"(v.x),"=r"(v.y):"l"(p):"memory");return v;
+    }
+    if(!((uintptr_t)p&3u)) {
+        const unsigned *w=(const unsigned*)p;return make_uint2(w[0],w[1]);
+    }
+    return make_uint2((unsigned)__bfloat16_as_ushort(p[0])|((unsigned)__bfloat16_as_ushort(p[1])<<16),
+        (unsigned)__bfloat16_as_ushort(p[2])|((unsigned)__bfloat16_as_ushort(p[3])<<16));
+}
+__device__ __forceinline__ uint4 load8(const B *p) {
+    if(!((uintptr_t)p&15u)) {
+        uint4 v;asm volatile("ld.global.v4.b32 {%0,%1,%2,%3},[%4];"
+            :"=r"(v.x),"=r"(v.y),"=r"(v.z),"=r"(v.w):"l"(p):"memory");return v;
+    }
+    uint2 a=load4(p),b=load4(p+4);return make_uint4(a.x,a.y,b.x,b.y);
+}
+__device__ __forceinline__ B element(uint2 v,unsigned i) {
+    unsigned w=i<2?v.x:v.y;
+    return __ushort_as_bfloat16((unsigned short)(w>>((i&1u)*16)));
+}
+__device__ __forceinline__ float component(uint2 v,unsigned i) {return __bfloat162float(element(v,i));}
+__device__ __forceinline__ float component(uint4 v,unsigned i) {
+    unsigned w=i<2?v.x:i<4?v.y:i<6?v.z:v.w;
+    return __bfloat162float(__ushort_as_bfloat16((unsigned short)(w>>((i&1u)*16))));
+}
+__device__ __forceinline__ float4 load_float4(const float *p) {
+    if(!((uintptr_t)p&15u)) {
+        uint4 v;asm volatile("ld.global.v4.b32 {%0,%1,%2,%3},[%4];"
+            :"=r"(v.x),"=r"(v.y),"=r"(v.z),"=r"(v.w):"l"(p):"memory");
+        return make_float4(__uint_as_float(v.x),__uint_as_float(v.y),__uint_as_float(v.z),__uint_as_float(v.w));
+    }
+    return make_float4(p[0],p[1],p[2],p[3]);
+}
+__device__ __forceinline__ float component(float4 v,unsigned i) {return i==0?v.x:i==1?v.y:i==2?v.z:v.w;}
+__device__ __forceinline__ unsigned pack_pair(float a,float b) {
+    unsigned v;asm("cvt.rn.bf16x2.f32 %0,%2,%1;":"=r"(v):"f"(a),"f"(b));return v;
+}
+__device__ __forceinline__ uint2 pack4(const float (&v)[4]) {
+    return make_uint2(pack_pair(v[0],v[1]),pack_pair(v[2],v[3]));
+}
+__device__ __forceinline__ void store4(B *p,uint2 v) {
+    if(!((uintptr_t)p&7u)) {
+        asm volatile("st.global.v2.b32 [%0],{%1,%2};"::"l"(p),"r"(v.x),"r"(v.y):"memory");
+    } else if(!((uintptr_t)p&3u)) {unsigned *w=(unsigned*)p;w[0]=v.x;w[1]=v.y;}
+    else {
+        p[0]=__ushort_as_bfloat16((unsigned short)v.x);p[1]=__ushort_as_bfloat16((unsigned short)(v.x>>16));
+        p[2]=__ushort_as_bfloat16((unsigned short)v.y);p[3]=__ushort_as_bfloat16((unsigned short)(v.y>>16));
+    }
+}
+__device__ __forceinline__ void store8(B *p,uint4 v) {
+    if(!((uintptr_t)p&15u)) {
+        asm volatile("st.global.v4.b32 [%0],{%1,%2,%3,%4};"
+            ::"l"(p),"r"(v.x),"r"(v.y),"r"(v.z),"r"(v.w):"memory");
+    } else {store4(p,make_uint2(v.x,v.y));store4(p+4,make_uint2(v.z,v.w));}
+}
+}
+#endif

@@ -8,6 +8,11 @@ The owner's instruction still postpones configuration, builds, preparation,
 sanitizers, SDK/GPU/model execution and performance tests until functional
 conversion is complete. Historical qualification retains its earlier scope.
 
+The [subsequent complete-producer increment](CUDA-HC-RMS-PRODUCERS-SOURCE.md)
+restores packed RMS/add lowering and separate HC vector producers. It remains
+uncompiled/unrun. Descriptions below retain this earlier constants checkpoint's
+scope; they do not qualify the subsequent numerical source.
+
 ## Embedding
 
 Original `glue._embed` launches `[rows,D/32]` with one warp. The previous native

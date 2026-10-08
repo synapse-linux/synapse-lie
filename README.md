@@ -99,6 +99,10 @@ unrun. [Merge source scope](docs/CUDA-ATTENTION-MERGE-SOURCE.md).
 QSA now also restores parallel histogram digit selection and full-position
 cutoff bytes; common integer reductions/scans use parallel cross-warp trees.
 Source is uncompiled/unrun; [selection scope](docs/CUDA-QSA-SELECTION-SOURCE.md).
+Separate HC now uses complete four-channel producers; shared RMS restores
+eight-channel producers/paired F32 math and stream add the original packed
+BF16 addition. C17 reactive ownership stays; build/tests remain postponed.
+[Source scope and original lowering](docs/CUDA-HC-RMS-PRODUCERS-SOURCE.md).
 Embedding now uses the original one-group/one-warp grid, and shared HC residual,
 RMS and stream-add source retain selected original constants. These changes
 are uncompiled/unrun; [scope and deferred gates](docs/CUDA-EMBEDDING-HC-SOURCE.md).

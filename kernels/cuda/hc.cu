@@ -8,6 +8,7 @@
 // Checked C17 contracts and CUDA launch/layout: Synapse contributors.
 #include "cuda_hc_internal.h"
 #include "hc_reduce.cuh"
+#include "bf16_vector.cuh"
 #include <cuda_runtime.h>
 #include <cuda_bf16.h>
 #include <cstdio>
@@ -28,39 +29,55 @@ __global__ void writeback(lie_cuda_hc_writeback_args a,const unsigned *fault) {
     unsigned row=blockIdx.x,chunk=blockIdx.y,t=threadIdx.x,d=chunk*256+t*4;
     const B *h=(const B*)a.h.data,*inj=(const B*)a.inject.data;B *hout=(B*)a.hout.data;
     float branch[4]={};
-    #pragma unroll
-    for (unsigned j=0;j<4;++j) {
-        size_t at=(size_t)row*dims+d+j;
-        if constexpr(MODE==1) branch[j]=__bfloat162float(((const B*)a.branch.data)[at]);
-        else if constexpr(MODE==3) {
-            const float *p=(const float*)a.branch.data;branch[j]=p[at];
+    size_t at=(size_t)row*dims+d;
+    if constexpr(MODE==1) {
+        uint2 v=lie_bf16_vector::load4((const B*)a.branch.data+at);
 #pragma unroll
-            for (unsigned i=1;i<parts;++i) branch[j]=__fadd_rn(branch[j],p[(size_t)i*a.rows*dims+at]);
-            branch[j]=bf(branch[j]);
-        } else if constexpr(MODE==2) {
+        for(unsigned j=0;j<4;++j)branch[j]=lie_bf16_vector::component(v,j);
+    } else if constexpr(MODE==3) {
+        const float *p=(const float*)a.branch.data;float4 v=lie_bf16_vector::load_float4(p+at);
 #pragma unroll
-            for (unsigned i=0;i<slots;++i) {
-                size_t pos=((size_t)row*slots+i)*dims+d+j;
-                float y=Y_F32?((const float*)a.y.data)[pos]:__bfloat162float(((const B*)a.y.data)[pos]);
-                branch[j]=__fmaf_rn(y,((const float*)a.weights.data)[(size_t)row*slots+i],branch[j]);
-            }
-            branch[j]=bf(branch[j]);
+        for(unsigned j=0;j<4;++j)branch[j]=lie_bf16_vector::component(v,j);
+#pragma unroll
+        for(unsigned i=1;i<parts;++i) {
+            v=lie_bf16_vector::load_float4(p+(size_t)i*a.rows*dims+at);
+#pragma unroll
+            for(unsigned j=0;j<4;++j)branch[j]=__fadd_rn(branch[j],lie_bf16_vector::component(v,j));
         }
+#pragma unroll
+        for(unsigned j=0;j<4;++j)branch[j]=bf(branch[j]);
+    } else if constexpr(MODE==2) {
+#pragma unroll
+        for(unsigned i=0;i<slots;++i) {
+            size_t pos=((size_t)row*slots+i)*dims+d;float4 v;
+            if constexpr(Y_F32)v=lie_bf16_vector::load_float4((const float*)a.y.data+pos);
+            else {
+                uint2 bits=lie_bf16_vector::load4((const B*)a.y.data+pos);
+                v=make_float4(lie_bf16_vector::component(bits,0),lie_bf16_vector::component(bits,1),
+                    lie_bf16_vector::component(bits,2),lie_bf16_vector::component(bits,3));
+            }
+            float weight=((const float*)a.weights.data)[(size_t)row*slots+i];
+#pragma unroll
+            for(unsigned j=0;j<4;++j)branch[j]=__fmaf_rn(lie_bf16_vector::component(v,j),weight,branch[j]);
+        }
+#pragma unroll
+        for(unsigned j=0;j<4;++j)branch[j]=bf(branch[j]);
     }
     __shared__ float warp_sums[2];
 #pragma unroll
     for (unsigned s=0;s<streams;++s) {
-        float v[4];
+        size_t pos=((size_t)row*streams+s)*dims+d;uint2 input=lie_bf16_vector::load4(h+pos);float v[4];
+        B injection;if constexpr(MODE)injection=inj[row*streams+s];
         #pragma unroll
         for (unsigned j=0;j<4;++j) {
-            size_t pos=((size_t)row*streams+s)*dims+d+j;v[j]=__bfloat162float(h[pos]);
+            v[j]=lie_bf16_vector::component(input,j);
             // The original Triton artifact contracts the BF16 branch blend
             // into one BF16 FMA, despite its source's intermediate cast.
             // Two explicit BF16 rounds produce different original weights'
             // next-HC inputs even when the projection is bit-identical.
-            if constexpr(MODE) v[j]=__bfloat162float(__hfma(__float2bfloat16_rn(branch[j]),inj[row*streams+s],h[pos]));
-            if(MODE || hout!=h)hout[pos]=__float2bfloat16_rn(v[j]);
+            if constexpr(MODE)v[j]=__bfloat162float(__hfma(__float2bfloat16_rn(branch[j]),injection,lie_bf16_vector::element(input,j)));
         }
+        if(MODE || hout!=h)lie_bf16_vector::store4(hout+pos,lie_bf16_vector::pack4(v));
         // Match the original two-warp, four-adjacent-elements layout. The
         // compiler starts with element1 then sequentially adds 0/2/3.
         float total=__fmul_rn(v[1],v[1]);
@@ -112,12 +129,13 @@ __global__ void norm512(const B *h,const float *pss,const float *scale,B *out,fl
         for(unsigned c=0;c<dims/256;++c)total=__fadd_rn(total,pss[((size_t)row*(dims/256)+c)*streams+ss]);
         inv=lie_hc_reduction::inverse_rms(total,reciprocal_dims,eps);
     }
-    __syncthreads();float y[4];
+    __syncthreads();float y[4];uint2 input=lie_bf16_vector::load4(h+at);
+    float4 weights=lie_bf16_vector::load_float4(scale+e);
 #pragma unroll
     for(unsigned i=0;i<4;++i) {
-        y[i]=bf(__fmul_rn(__fmul_rn(__bfloat162float(h[at+i]),inv),scale[e+i]));
-        out[at+i]=__float2bfloat16_rn(y[i]);
+        y[i]=bf(__fmul_rn(__fmul_rn(lie_bf16_vector::component(input,i),inv),lie_bf16_vector::component(weights,i)));
     }
+    lie_bf16_vector::store4(out+at,lie_bf16_vector::pack4(y));
     float sum=lie_hc_reduction::sum32_four(y);
     if(!(t&7))xs[at/32]=sum;
 }
@@ -148,22 +166,32 @@ __global__ void act320(const void *down,B *activation,float *xs,B *inject,unsign
     if constexpr(GUARDED) {if(*guard)return;}
     constexpr unsigned LOW=320,STREAMS=4,NDN=LOW+(INJECT?STREAMS:0);
     unsigned row=blockIdx.x,t=threadIdx.x;float values[4]={};
+    if(t*4<LOW) {
+        size_t at=(size_t)row*NDN+t*4;float down_values[4];
+        if constexpr(PREFILL) {
+            uint2 input=lie_bf16_vector::load4((const B*)down+at);
 #pragma unroll
-    for(unsigned j=0;j<4;++j) {
-        unsigned i=t*4+j;
-        if(i<LOW) {
-            size_t at=(size_t)row*NDN+i;float value;
-            if constexpr(PREFILL)value=__bfloat162float(((const B*)down)[at]);
-            else {
-                value=((const float*)down)[at];
+            for(unsigned j=0;j<4;++j)down_values[j]=lie_bf16_vector::component(input,j);
+        } else {
+            float4 input=lie_bf16_vector::load_float4((const float*)down+at);
 #pragma unroll
-                for(unsigned p=1;p<32;++p)value=__fadd_rn(value,((const float*)down)[(size_t)p*rows*NDN+at]);
-                value=bf(value);
+            for(unsigned j=0;j<4;++j)down_values[j]=lie_bf16_vector::component(input,j);
+#pragma unroll
+            for(unsigned p=1;p<32;++p) {
+                input=lie_bf16_vector::load_float4((const float*)down+(size_t)p*rows*NDN+at);
+#pragma unroll
+                for(unsigned j=0;j<4;++j)down_values[j]=__fadd_rn(down_values[j],lie_bf16_vector::component(input,j));
             }
+#pragma unroll
+            for(unsigned j=0;j<4;++j)down_values[j]=bf(down_values[j]);
+        }
+#pragma unroll
+        for(unsigned j=0;j<4;++j) {
+            float value=down_values[j];
             value=bf(__fmul_rn(value,1.f/STREAMS));
             values[j]=bf(value/(1.f+__expf(-value)));
-            activation[(size_t)row*LOW+i]=__float2bfloat16_rn(values[j]);
         }
+        lie_bf16_vector::store4(activation+(size_t)row*LOW+t*4,lie_bf16_vector::pack4(values));
     }
     float sum=lie_hc_reduction::sum32_four(values);
     if(!(t&7) && t*4<LOW)xs[(size_t)row*(LOW/32)+t/8]=sum;
@@ -188,10 +216,11 @@ __global__ void mix(const B *up,const B *normed,B *out,float *xs,unsigned dims,c
     unsigned row=blockIdx.x,d=blockIdx.y*256+threadIdx.x*4;float total[4]={};
 #pragma unroll
     for(unsigned s=0;s<STREAMS;++s) {
+        size_t at=((size_t)row*STREAMS+s)*dims+d;
+        uint2 up_values=lie_bf16_vector::load4(up+at),norm_values=lie_bf16_vector::load4(normed+at);
 #pragma unroll
         for(unsigned i=0;i<4;++i) {
-            size_t at=((size_t)row*STREAMS+s)*dims+d+i;
-            float value=bf(__fmul_rn(bf(sig(__bfloat162float(up[at]))),__bfloat162float(normed[at])));
+            float value=bf(__fmul_rn(bf(sig(lie_bf16_vector::component(up_values,i))),lie_bf16_vector::component(norm_values,i)));
             total[i]=__fadd_rn(total[i],value);
         }
     }
@@ -199,8 +228,8 @@ __global__ void mix(const B *up,const B *normed,B *out,float *xs,unsigned dims,c
 #pragma unroll
     for(unsigned i=0;i<4;++i) {
         mixed[i]=bf(__fmul_rn(total[i],1.f/STREAMS));
-        out[(size_t)row*dims+d+i]=__float2bfloat16_rn(mixed[i]);
     }
+    lie_bf16_vector::store4(out+(size_t)row*dims+d,lie_bf16_vector::pack4(mixed));
     float sum=lie_hc_reduction::sum32_four(mixed);
     if(!(threadIdx.x&7))xs[(size_t)row*(dims/32)+d/32]=sum;
 }

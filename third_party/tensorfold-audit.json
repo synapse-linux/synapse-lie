@@ -257,10 +257,12 @@
       "source_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
       "source_path": "src/tensorfold/families/qwen4_exp/cuda/glue.py",
       "source_sha256": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff",
-      "scope": "Original RMS and stream-add arithmetic, selected group/dimension constants; native guarded loans and existing generic fallback; source only",
+      "scope": "Original selected RMS/add complete producers, paired F32 normalization, packed BF16 addition/output and constant dispatch; native guarded loans/alignment fallbacks; source only",
       "current_extension_provenance": "third_party/tensorfold-glue-source-audit.json",
       "aggregate_numerical_spdx": "MIT AND Apache-2.0",
-      "notice": "third_party/tensorfold-v061-path/NOTICE"
+      "notice": "third_party/tensorfold-v061-path/NOTICE",
+      "current_producer_provenance": "third_party/tensorfold-hc-rms-producers-source-audit.json",
+      "current_private_transport": "kernels/cuda/bf16_vector.cuh (MIT first-party)"
     },
     {
       "target": "kernels/cuda/hc.cu",
@@ -272,7 +274,9 @@
       "notice": "third_party/TensorFold-LICENSE",
       "initial_basis_scope": "Historical MIT arithmetic and qualification; current separate norm/act/mix geometry is extended against frozen v0.6.1",
       "current_extension_provenance": "third_party/tensorfold-hc-vector-source-audit.json",
-      "current_extension_spdx": "MIT AND Apache-2.0"
+      "current_extension_spdx": "MIT AND Apache-2.0",
+      "current_producer_provenance": "third_party/tensorfold-hc-rms-producers-source-audit.json",
+      "current_private_transport": "kernels/cuda/bf16_vector.cuh (MIT first-party)"
     },
     {
       "target": "src/cuda_hc_contract.c",

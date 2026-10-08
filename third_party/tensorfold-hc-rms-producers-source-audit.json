@@ -1,0 +1,223 @@
+{
+  "actual_composition_source": [
+    "src/cuda_hc.c",
+    "src/cuda_hc_prompt.c",
+    "src/cuda_qwen_collective_forward.c",
+    "src/cuda_mtp_input.c"
+  ],
+  "actual_original_HC_generated_producer_artifact_read_this_turn": false,
+  "actual_scope": "Separate HC producers reach existing AR text-model and final-mixer enqueue paths; shared RMS/add currently called by existing MTP input only",
+  "aggregate_numerical_spdx": "MIT AND Apache-2.0",
+  "base_commit": "4205d00ed68aaebfa570c23e2c9b6923cbb05e3d",
+  "compiled": false,
+  "complete_producers": {
+    "HC_normalization_activation_mix": "Complete four-channel producers and packed stores; original ordered per-channel arithmetic and group sums",
+    "HC_writeback": "Complete four-channel branch/partial/slot/H producers; same ordered per-channel add/FMA and raw BF16 residual-FMA operand",
+    "RMS_input": "BF16 eight adjacent values; aligned16 global vector load, eight/four/two-byte transport fallbacks",
+    "RMS_normalization": "Two ordered mul.f32x2 then cvt.rn.bf16x2 per adjacent pair",
+    "RMS_output": "Packed eight BF16 values; group32 sums decode the same rounded bits",
+    "RMS_weights": "F32 two complete four-channel loads per eight BF16 input values; aligned16 or four-byte fallback",
+    "stream_add": "BF16 four-channel embedding once per lane, complete per-stream hidden producer, two add.bf16x2 and packed output"
+  },
+  "configuration_build_preparation_sanitizer_sdk_gpu_model_remote_execution": false,
+  "contract": "docs/CUDA-HC-RMS-PRODUCERS-SOURCE.md",
+  "explicit_native_differences": [
+    "Additional finite/CTA-wide candidate rejection and fault publication",
+    "Packed addition keeps all streams until uniform finite check rather than original per-stream store",
+    "Four-channel slot/partial producer interleaving preserves per-channel order; actual HC generated producer identity is unaccepted",
+    "Alignment fallback extends beyond original aligned-specialized producers",
+    "Native RMS shared declaration16/32 bytes versus original compiler metadata512/2048; generated resources unaccepted",
+    "New complete arrays affect live registers/spills; no generated identity claimed",
+    "Mode0 distinct-HOUT copy is an existing native addition"
+  ],
+  "generated_resource_footprint_accepted": false,
+  "historical_qualification_receipts_modified": false,
+  "kind": "manual_source_derivation_not_qualification",
+  "licenses": [
+    "third_party/TensorFold-LICENSE",
+    "third_party/MiaAI-TensorFold-LICENSE",
+    "third_party/tensorfold-v061-path/LICENSE"
+  ],
+  "notice": "third_party/tensorfold-v061-path/NOTICE",
+  "original_bodies": [
+    "glue._hc_writeback",
+    "glue._hc_normed",
+    "glue._hc_act",
+    "glue._hc_reduce_act",
+    "glue._hc_mix",
+    "glue._rmsnorm",
+    "glue._add_streams"
+  ],
+  "original_source": [
+    {
+      "bytes": 27255,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py",
+      "sha256": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff"
+    },
+    {
+      "bytes": 31141,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py",
+      "sha256": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a"
+    }
+  ],
+  "owned_hosts_tb_remote_handles_waiters_reservations_future_grants": "NONE",
+  "performance_accepted": false,
+  "preserved": [
+    "Existing launch grids, thread counts, RMS/group and selected HC dispatch",
+    "Existing source shared declarations and barriers; no new shared arena",
+    "RMS square-FMA/tree/inverse boundaries and rounded group sums",
+    "HC ordered slot/partial/stream arithmetic, residual BF16 FMA, PSS and group sums",
+    "Original separate stream-indexed activation injection",
+    "Two-byte BF16/four-byte F32 loan alignment and odd RMS input stride",
+    "Whole-vector masks before pointer formation/access",
+    "Existing upstream/numerical guards and status/completion ownership",
+    "Public ABI layouts, State, allocations/events/streams/waits/workers, C17 reactive composition",
+    "Generic activation fallback and fused HC numerical source",
+    "Separate MTP/vision integration and historical qualification receipts"
+  ],
+  "private_transport_spdx": "MIT",
+  "public_abi_layout_changed": false,
+  "reactive_ownership_host_gpu_workers_changed": false,
+  "remaining": [
+    "Current compiler acceptance, full generated original/native producer layout, FTZ/subnormal/math identity",
+    "HC actual original generated producer correspondence; generic RMS/HC and alignment fallback qualification",
+    "Resource/register/spill/footprint/hazard/graph-replay acceptance",
+    "Whole current model State/logit/token parity and repeated matched long-context prefill/decode performance",
+    "Remaining engine/frontend source and separate MTP/vision fork integration"
+  ],
+  "retained_original_selected_rms_add_text": [
+    {
+      "files": [
+        {
+          "bytes": 15361,
+          "path": "evidence/collective-mtp-primitives-dev-r1/original-cache/G6PXJ55QYSGJPIBB4B5CV527XQBJSJAU3Q7X4NSVEZQAIK4SOHGA/_rmsnorm.ttgir",
+          "sha256": "381519fae9e18992a9e47afe28cd9788f63096afbea1512587982d15046f3e90"
+        },
+        {
+          "bytes": 31599,
+          "path": "evidence/collective-mtp-primitives-dev-r1/original-cache/G6PXJ55QYSGJPIBB4B5CV527XQBJSJAU3Q7X4NSVEZQAIK4SOHGA/_rmsnorm.ptx",
+          "sha256": "2d1a9d2cc2691846710a862f2b6896a6511650780b8a2f08c31c9b6c78488a4e"
+        },
+        {
+          "bytes": 1094,
+          "path": "evidence/collective-mtp-primitives-dev-r1/original-cache/G6PXJ55QYSGJPIBB4B5CV527XQBJSJAU3Q7X4NSVEZQAIK4SOHGA/_rmsnorm.json",
+          "sha256": "96e9c4d471e93ded09d1a855005fd668efe82be4d546a872008142637a496f66"
+        }
+      ],
+      "original_metadata": {
+        "enable_fp_fusion": true,
+        "enable_reflect_ftz": true,
+        "num_ctas": 1,
+        "num_stages": 3,
+        "num_warps": 4,
+        "shared": 512,
+        "target": {
+          "arch": 121,
+          "backend": "cuda",
+          "warp_size": 32
+        },
+        "triton_version": "3.7.1"
+      },
+      "shape": "RMS G2560/D2560",
+      "text_only": true
+    },
+    {
+      "files": [
+        {
+          "bytes": 15403,
+          "path": "evidence/collective-mtp-primitives-dev-r1/original-cache/I4T3MLCIOX375KRDNSJTCTLB3QVZEDKDQ4IFSJSREY2S6ZLZRE7Q/_rmsnorm.ttgir",
+          "sha256": "be65f599290156f459282ae51d50698f5cf76d06f5870641491c0807b0348255"
+        },
+        {
+          "bytes": 47020,
+          "path": "evidence/collective-mtp-primitives-dev-r1/original-cache/I4T3MLCIOX375KRDNSJTCTLB3QVZEDKDQ4IFSJSREY2S6ZLZRE7Q/_rmsnorm.ptx",
+          "sha256": "3bbdd4aa46c6574b1d83764833ca82a2ff546f64016d0e60af2c529c67ac0d2d"
+        },
+        {
+          "bytes": 1095,
+          "path": "evidence/collective-mtp-primitives-dev-r1/original-cache/I4T3MLCIOX375KRDNSJTCTLB3QVZEDKDQ4IFSJSREY2S6ZLZRE7Q/_rmsnorm.json",
+          "sha256": "cecd9777bff0ad2376fbc603a8a5120001e6b033a8de2e19dc70bff3bf60eecf"
+        }
+      ],
+      "original_metadata": {
+        "enable_fp_fusion": true,
+        "enable_reflect_ftz": true,
+        "num_ctas": 1,
+        "num_stages": 3,
+        "num_warps": 8,
+        "shared": 2048,
+        "target": {
+          "arch": 121,
+          "backend": "cuda",
+          "warp_size": 32
+        },
+        "triton_version": "3.7.1"
+      },
+      "shape": "RMS G10240/D10240",
+      "text_only": true
+    },
+    {
+      "files": [
+        {
+          "bytes": 11673,
+          "path": "evidence/collective-mtp-primitives-dev-r1/original-cache/M23KPXMBP3KVJW7IJBYVNYVQLDLZTWPKKDM7DKKVLKTHAIRUUDBA/_add_streams.ttgir",
+          "sha256": "7a06a4d7ededa133d3f922d3d533324786b339000bab851c157e2bcfeae9d84b"
+        },
+        {
+          "bytes": 7666,
+          "path": "evidence/collective-mtp-primitives-dev-r1/original-cache/M23KPXMBP3KVJW7IJBYVNYVQLDLZTWPKKDM7DKKVLKTHAIRUUDBA/_add_streams.ptx",
+          "sha256": "634542da827945c69ab45066bd2684db61d7b88a0cabc664dd578e9f0060c21b"
+        },
+        {
+          "bytes": 1096,
+          "path": "evidence/collective-mtp-primitives-dev-r1/original-cache/M23KPXMBP3KVJW7IJBYVNYVQLDLZTWPKKDM7DKKVLKTHAIRUUDBA/_add_streams.json",
+          "sha256": "5dcd3c22c3599d57372cb91f8cf23060786ee1cd7aa1db1726defd931085795c"
+        }
+      ],
+      "original_metadata": {
+        "enable_fp_fusion": true,
+        "enable_reflect_ftz": true,
+        "num_ctas": 1,
+        "num_stages": 3,
+        "num_warps": 2,
+        "shared": 0,
+        "target": {
+          "arch": 121,
+          "backend": "cuda",
+          "warp_size": 32
+        },
+        "triton_version": "3.7.1"
+      },
+      "shape": "Stream add S4/D2560",
+      "text_only": true
+    }
+  ],
+  "schema": 1,
+  "selected_architecture_scope": "SM121 selected source; packed F32 instructions do not establish older-platform compatibility",
+  "source_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "targets": [
+    {
+      "bytes": 3296,
+      "path": "kernels/cuda/bf16_vector.cuh",
+      "sha256": "dabbeddea5e2ffdb4c8dc02f74c7764bc52b2395adb11b0c1b3a7c31b3a8db5f"
+    },
+    {
+      "bytes": 15824,
+      "path": "kernels/cuda/hc.cu",
+      "sha256": "c55ac75608099e909ab334955026958e8d1b4f74e90eb912097dcbc264fc88fc"
+    },
+    {
+      "bytes": 9102,
+      "path": "kernels/cuda/rmsnorm.cu",
+      "sha256": "061ca65efd9442df20437945bd8b49e9fac1dc28020a7648b1483a50cbef3b97"
+    },
+    {
+      "bytes": 2661,
+      "path": "include/lie/cuda_rmsnorm.h",
+      "sha256": "94c32987b05829ea7925e65d630091355ccaf9a469c091b168aad8ba8afd4e3f"
+    }
+  ],
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "whole_engine_algorithmic_parity_accepted": false
+}

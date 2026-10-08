@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Complete HC/RMS/stream-add producer source — 2026-10-08
+
+Following `4205d00e`, separate HC writeback/norm512/act320/mix now use complete
+four-channel input/output producers while retaining ordered per-channel math,
+BF16 residual FMA, PSS and group sums. Shared RMS reads complete eight-channel
+BF16 and four-channel F32 producers, uses original paired F32 normalization
+and packed BF16 output. Stream addition now uses the retained original
+`add.bf16x2` lowering. Alignment fallbacks preserve two-byte BF16 loans and
+odd RMS input strides. Actual HC text-model callers reach these private bodies;
+RMS/add currently serve existing MTP input primitives, not an AR prefill claim.
+
+C17 reactive/worker/resource ownership, grids, source shared declarations,
+public ABI/State and separate MTP/vision integration stay. No configuration/
+build/preparation/test/sanitizer/SDK/GPU/model/remote execution ran; tests remain
+postponed. Original RMS/add compiler text guides this source increment;
+generated HC identity, resource/math acceptance, full-model parity and matched
+performance remain open. [Source scope](CUDA-HC-RMS-PRODUCERS-SOURCE.md).
+
 ## QSA original parallel integer selection source — 2026-10-08
 
 Following `276f3c1d`, tiled QSA selects each radix byte with the original

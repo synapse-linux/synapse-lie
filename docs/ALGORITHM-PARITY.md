@@ -231,6 +231,11 @@ the actual-client checklist above; they do not replace its acceptance gates.
   omits redundant exact-alias H stores; distinct HOUT still receives a copy.
 - [x] RMS G2560/G10240 and stream-add D2560 constant source dispatch; original
   reduction/launch geometry retained. Attention gate source reviewed unchanged.
+- [x] Complete selected RMS/add producers, paired F32 normalization, original
+  packed BF16 addition and output; retained current original TTGIR/PTX guides
+  this source. Separate HC four-channel producers preserve per-channel ordered
+  slot/partial/stream math. Two-byte loans/odd RMS strides remain admitted.
+  Generic/fused activation policy and shared C17 reactive ownership stay.
 - [ ] Current embedding/HC/RMS generated-code and specialization numerical
   acceptance; all builds/tests remain deferred.
 - [ ] Finish the selected-path numerical-operation and launch/source audit;
@@ -246,6 +251,7 @@ the actual-client checklist above; they do not replace its acceptance gates.
 [Shared kernel setup ownership](KERNEL-SETUP.md).
 [Current decode and complete shared helpers](CUDA-QMM-DECODE-V061.md).
 [Current separate HC geometry](CUDA-HC.md).
+[Complete HC/RMS/add producers and deferred acceptance](CUDA-HC-RMS-PRODUCERS-SOURCE.md).
 [Current selected MoE source](CUDA-MOE.md).
 [Current router source mapping and remaining generated-code gates](CUDA-ROUTER-PIPELINE.md).
 [Current PLE and attention source constants and remaining gates](CUDA-PLE-ATTN-SOURCE.md).
