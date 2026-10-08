@@ -37,6 +37,9 @@ lie_status lie_qwen_draft_weights_open_selected(const lie_qwen_io_weights *,cons
 lie_status lie_qwen_draft_weights_id(const lie_qwen_draft_weights *,uint32_t,uint32_t *,lie_error *);
 /* Immutable HOST map loan; expires only at catalogue close. */
 lie_status lie_qwen_draft_weights_map_host(const lie_qwen_draft_weights *,const uint32_t **,uint32_t *,lie_error *);
+/* Original full head source, borrowed through this catalogue. The native
+ * loader rereads this whole triple before GPU row selection, as Python does. */
+const lie_affine4 *lie_qwen_draft_weights_head(const lie_qwen_draft_weights *);
 void lie_qwen_draft_weights_close(lie_qwen_draft_weights **);
 lie_status lie_qwen_draft_weights_view(const lie_qwen_draft_weights *,lie_qwen_draft_weight_view *,lie_error *);
 /* Blocking loading-owner gather. Caller supplies disjoint output/aligned8

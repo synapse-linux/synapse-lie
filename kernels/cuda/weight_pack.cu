@@ -132,14 +132,53 @@ extern "C" lie_status lie_cuda_expert_stack_enqueue(const lie_cuda_expert_stack_
     return LIE_OK;
 }
 namespace {
-__global__ void weight_norm(const __nv_bfloat16 *input,float *output,uint32_t count,uint32_t add_one) {
+__global__ void weight_norm_cast(const __nv_bfloat16 *input,float *output,uint32_t count) {
     uint32_t i=blockIdx.x*256+threadIdx.x;if(i>=count)return;
-    float value=__bfloat162float(input[i]);output[i]=add_one?__fadd_rn(1.0f,value):value;
+    output[i]=__bfloat162float(input[i]);
 }
+__global__ void weight_norm_add(const float *input,float *output,uint32_t count) {
+    uint32_t i=blockIdx.x*256+threadIdx.x;if(i<count)output[i]=__fadd_rn(1.0f,input[i]);
+}
+}
+extern "C" lie_status lie_cuda_weight_norm_cast_enqueue(const lie_cuda_weight_norm_args *a,lie_error *e) {
+    lie_status s=lie_cuda_weight_norm_validate(a,e);if(s!=LIE_OK)return s;
+    weight_norm_cast<<<(a->count+255)/256,256,0,(cudaStream_t)a->stream>>>(
+        (const __nv_bfloat16*)a->input.data,(float*)(a->add_one?a->intermediate.data:a->output.data),a->count);
+    return result(cudaGetLastError(),e);
+}
+extern "C" lie_status lie_cuda_weight_norm_add_enqueue(const lie_cuda_weight_norm_args *a,lie_error *e) {
+    lie_status s=lie_cuda_weight_norm_validate(a,e);if(s!=LIE_OK || !a->add_one)return s;
+    weight_norm_add<<<(a->count+255)/256,256,0,(cudaStream_t)a->stream>>>(
+        (const float*)a->intermediate.data,(float*)a->output.data,a->count);
+    return result(cudaGetLastError(),e);
 }
 extern "C" lie_status lie_cuda_weight_norm_enqueue(const lie_cuda_weight_norm_args *a,lie_error *e) {
-    lie_status s=lie_cuda_weight_norm_validate(a,e);if(s!=LIE_OK)return s;
-    weight_norm<<<(a->count+255)/256,256,0,(cudaStream_t)a->stream>>>(
-        (const __nv_bfloat16*)a->input.data,(float*)a->output.data,a->count,a->add_one);
+    lie_status s=lie_cuda_weight_norm_cast_enqueue(a,e);
+    return s==LIE_OK?lie_cuda_weight_norm_add_enqueue(a,e):s;
+}
+namespace {
+__global__ void dequantize_product(const uint32_t *words,const __nv_bfloat16 *scales,float *product,uint64_t count) {
+    uint64_t i=(uint64_t)blockIdx.x*256+threadIdx.x;if(i>=count)return;
+    uint32_t q=(words[i/8]>>(4*(i%8)))&15u;
+    product[i]=__fmul_rn((float)q,__bfloat162float(scales[i/32]));
+}
+__global__ void dequantize_sum(const float *product,const __nv_bfloat16 *biases,float *sum,uint64_t count) {
+    uint64_t i=(uint64_t)blockIdx.x*256+threadIdx.x;if(i>=count)return;
+    sum[i]=__fadd_rn(product[i],__bfloat162float(biases[i/32]));
+}
+__global__ void dequantize_bf16(const float *sum,__nv_bfloat16 *output,uint64_t count) {
+    uint64_t i=(uint64_t)blockIdx.x*256+threadIdx.x;if(i<count)output[i]=__float2bfloat16_rn(sum[i]);
+}
+}
+extern "C" lie_status lie_cuda_weight_dequantize_enqueue(const lie_cuda_weight_dequantize_args *a,lie_error *e) {
+    lie_status s=lie_cuda_weight_dequantize_validate(a,e);if(s!=LIE_OK)return s;
+    uint64_t count=(uint64_t)a->rows*a->columns;unsigned blocks=(unsigned)((count+255)/256);cudaStream_t stream=(cudaStream_t)a->stream;
+    dequantize_product<<<blocks,256,0,stream>>>((const uint32_t*)a->words.data,
+        (const __nv_bfloat16*)a->scales.data,(float*)a->product.data,count);
+    s=result(cudaGetLastError(),e);if(s!=LIE_OK)return s;
+    dequantize_sum<<<blocks,256,0,stream>>>((const float*)a->product.data,
+        (const __nv_bfloat16*)a->biases.data,(float*)a->sum.data,count);
+    s=result(cudaGetLastError(),e);if(s!=LIE_OK)return s;
+    dequantize_bf16<<<blocks,256,0,stream>>>((const float*)a->sum.data,(__nv_bfloat16*)a->output.data,count);
     return result(cudaGetLastError(),e);
 }

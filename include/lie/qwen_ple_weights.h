@@ -23,6 +23,15 @@ const lie_qwen_ngram *lie_qwen_ple_weights_ngram(const lie_qwen_ple_weights *);
  * before gather; failure revokes previous verification. Reads <=7232 bytes.
  * No GPU work or CPU numerical forward. */
 lie_status lie_qwen_ple_weights_check(lie_qwen_ple_weights *,lie_error *);
+/* Original GPU -> CPU hash check can supply already-retired I64 byte views.
+ * Exact lengths and values are checked; no second payload read is performed.
+ * Exclusive cold-loading owner only; failure revokes checked state. File
+ * metadata is rechecked before publication. Views are borrowed for this call. */
+typedef struct {const void *data[3];size_t bytes[3];} lie_qwen_ple_constant_views;
+lie_status lie_qwen_ple_weights_check_views(lie_qwen_ple_weights *,const lie_qwen_ple_constant_views *,lie_error *);
+uint32_t lie_qwen_ple_weights_checked(const lie_qwen_ple_weights *);
+/* Exclusive cold-loader invalidation before an original GPU check starts. */
+void lie_qwen_ple_weights_uncheck(lie_qwen_ple_weights *);
 lie_status lie_qwen_ple_weights_matrix(const lie_qwen_ple_weights *,unsigned value,void *,size_t,lie_error *);
 /* F32 key/query/conv normalization followed by raw BF16 conv[streams*dims,taps].
  * Explicit SCALE/DELTA conversion; little endian, unaligned host destination.

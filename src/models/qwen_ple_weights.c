@@ -67,6 +67,8 @@ lie_status lie_qwen_ple_weights_open(const lie_weight_index *idx,const lie_qwen_
 error:lie_qwen_ple_weights_close(&w);return s;
 }
 const lie_qwen_ngram *lie_qwen_ple_weights_ngram(const lie_qwen_ple_weights *w) { return w?w->ngram:NULL; }
+uint32_t lie_qwen_ple_weights_checked(const lie_qwen_ple_weights *w) {return w?w->checked:0;}
+void lie_qwen_ple_weights_uncheck(lie_qwen_ple_weights *w) {if(w)w->checked=0;}
 lie_status lie_qwen_ple_weights_sources(const lie_qwen_ple_weights *w,lie_qwen_ple_sources *out,lie_error *e) {
     if(!w || !out)return fail(e,LIE_INVALID,"Invalid PLE source view request");
     lie_qwen_ple_sources v={.key=w->matrix[0],.value=w->matrix[1]};
@@ -96,8 +98,28 @@ lie_status lie_qwen_ple_weights_check(lie_qwen_ple_weights *w,lie_error *e) {
     w->checked=1;return LIE_OK;
 }
 lie_status lie_qwen_ple_weights_matrix(const lie_qwen_ple_weights *w,unsigned value,void *out,size_t bytes,lie_error *e) {
-    if(!w || value>1)return fail(e,LIE_INVALID,"Invalid PLE projection selection");
+    if (!w || value>1)return fail(e,LIE_INVALID,"Invalid PLE projection selection");
     return lie_affine4_read_rows(w->matrix[value],0,lie_affine4_rows(w->matrix[value]),out,bytes,e);
+}
+lie_status lie_qwen_ple_weights_check_views(lie_qwen_ple_weights *w,const lie_qwen_ple_constant_views *views,lie_error *e) {
+    if(!w)return fail(e,LIE_INVALID,"Missing PLE binding");w->checked=0;
+    if(!views)return fail(e,LIE_INVALID,"Missing original PLE constant views");
+    lie_qwen_ngram_info ni;lie_status s=lie_qwen_ngram_get_info(w->ngram,&ni,e);if(s!=LIE_OK)return s;
+    const uint64_t *expected[]={ni.multipliers,ni.offsets,ni.sizes};
+    for(unsigned i=0;i<3;++i) {
+        uint32_t count=i?ni.heads:ni.n;size_t bytes=(size_t)count*8;
+        if(!views->data[i] || views->bytes[i]!=bytes || bytes>UINTPTR_MAX-(uintptr_t)views->data[i])
+            return fail(e,LIE_INVALID,"Invalid original PLE I64 constant extent");
+    }
+    for(unsigned i=0;i<3;++i) {
+        uint32_t count=i?ni.heads:ni.n;const unsigned char *raw=views->data[i];
+        for(uint32_t j=0;j<count;++j) {
+            uint64_t value=0;for(unsigned k=0;k<8;++k)value|=(uint64_t)raw[(size_t)j*8+k]<<(k*8);
+            if(value!=expected[i][j])return fail(e,LIE_INVALID,"Shipped PLE hash constants differ from derived values");
+        }
+    }
+    for(unsigned i=0;i<3;++i) {s=lie_weight_index_read(w->index,w->constant[i],0,NULL,0,e);if(s!=LIE_OK)return s;}
+    w->checked=1;return LIE_OK;
 }
 lie_status lie_qwen_ple_weights_parameters(const lie_qwen_ple_weights *w,lie_qwen_norm_mode mode,void *out,size_t bytes,lie_error *e) {
     if(!w || !out || (mode!=LIE_QWEN_NORM_SCALE && mode!=LIE_QWEN_NORM_DELTA) || w->layout.parameter_bytes>UINTPTR_MAX-(uintptr_t)out)return fail(e,LIE_INVALID,"Invalid PLE parameter destination or convention");

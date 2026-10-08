@@ -1,6 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Typed GPU components and draft row selection source — 2026-10-08
+
+Following `91b7a697`, all six typed components and complete decoder/MTP
+composition have GPU preparation bodies. Attention output packing follows its
+four norms; global RoPE binding is a separate outer phase. MoE builds router
+first, concatenates full routed/shared gate/up/down once per projection, packs
+the original arrays and stacks gate/up along dimension3. Shared-router F32
+multiply, F32 add and BF16 cast are distinct stages without FMA. Norm cast
+and scalar add use separate buffers/stages and original ordered retirement.
+
+PLE checks three named I64 GPU tensors after their original GPU-to-HOST
+retirement, then conv precedes key/value/norms. Constant-view checks avoid a
+second payload read. Failed copies retain embedded HOST buffers until concrete
+stream retirement. Snapshot counters expose this retained ownership.
+
+Draft preparation rereads the full lm_head triple before GPU row selection and
+packing. The BF16/U32 selector reuses retained PyTorch9186a08b2c SmallIndex and
+generic/vectorized gather bodies, original <=16/32-bit selection and gather
+fallback, metadata/eligibility and launch geometry. Split64 byte iterators
+refuse. No vendor/model/remote artifact is changed. Complete native loader,
+GDN channel-selection intermediates, calibration/global RoPE, capacity/mapping
+and actual selection remain. All builds/tests remain explicitly deferred;
+source is uncompiled/unselected and does not prove numerical/performance
+parity. [Detailed scope](CUDA-WEIGHT-READ-AHEAD.md).
+
 ## Shared weight allocator and typed GPU consumers — 2026-10-08
 
 Source following `12694687` adds native cached upload/compute stream keys,

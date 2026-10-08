@@ -3,6 +3,20 @@
 
 ## Weight preparation source extension — unqualified
 
+`cuda_qwen_weight_prepare` now supplies all typed component bodies, complete
+decoder/MTP composition and full-head reread/draft selection. Attention RoPE
+remains incomplete until explicit global-frequency binding. Resident output
+publication still belongs to the uncompleted outer loading coordinator.
+`cuda_weight_select.h` adds opaque BF16/U32 first-dimension index_select with
+original SmallIndex/gather dispatch and caller-admitted SM/grid metadata.
+
+Norm args gain a disjoint F32 intermediate for DELTA and separate cast/add
+entry points; all users must rebuild these extended unqualified ABI1 structs.
+PLE exposes checks of already-retired I64 views, exact lengths/values and
+metadata, without another payload read. Preparation snapshot reports retained
+source/temporary/HOST-copy ownership, not completion. Executor/HTTP ABI stays
+unchanged; numerical private facades expose no Torch types to C callers.
+
 `cuda_weight_allocator.h`, `cuda_weight_source.h`, `qwen_weight_sources.h` and
 `cuda_qwen_weight_prepare.h` now supply the native shared allocation adapter,
 bounded named GPU tensor loans, metadata-only typed projections and HC/GDN/MTP

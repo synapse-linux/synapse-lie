@@ -75,6 +75,12 @@ const lie_qwen_ple_weights *lie_qwen_model_weights_ple(const lie_qwen_model_weig
  * Do not reverify while a device loader/session borrows this catalogue. */
 lie_status lie_qwen_model_weights_verify(lie_qwen_model_weights *,lie_error *);
 lie_status lie_qwen_model_weights_norm(const lie_qwen_model_weights *,lie_qwen_norm_convention *,lie_error *);
+/* Exclusive cold-loader check using the original already-retired GPU -> HOST
+ * constants. Updates only the PLE binding's verification state, not immutable
+ * catalogue geometry or calibration; no additional constant payload read. */
+lie_status lie_qwen_model_weights_check_ple_views(const lie_qwen_model_weights *,uint32_t ordinal,
+    const lie_qwen_ple_constant_views *,lie_error *);
+void lie_qwen_model_weights_uncheck_ple(const lie_qwen_model_weights *,uint32_t ordinal);
 #ifdef __cplusplus
 }
 #endif

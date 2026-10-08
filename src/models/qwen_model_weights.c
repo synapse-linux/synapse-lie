@@ -118,7 +118,15 @@ const lie_qwen_layer_weights *lie_qwen_model_weights_layer(const lie_qwen_model_
 const lie_qwen_io_weights *lie_qwen_model_weights_io(const lie_qwen_model_weights *w) { return w?w->io:NULL; }
 const lie_qwen_hc_weights *lie_qwen_model_weights_mixer(const lie_qwen_model_weights *w) { return w?w->mixer:NULL; }
 const lie_qwen_ple_weights *lie_qwen_model_weights_ple(const lie_qwen_model_weights *w,uint32_t ordinal) { return w && ordinal<w->config.ple_count?w->ple[ordinal]:NULL; }
+lie_status lie_qwen_model_weights_check_ple_views(const lie_qwen_model_weights *w,uint32_t ordinal,
+    const lie_qwen_ple_constant_views *views,lie_error *e) {
+    if(!w || ordinal>=w->config.ple_count)return fail(e,LIE_INVALID,"Invalid original PLE constant check ordinal");
+    return lie_qwen_ple_weights_check_views(w->ple[ordinal],views,e);
+}
 const lie_qwen_mtp_weights *lie_qwen_model_weights_mtp(const lie_qwen_model_weights *w) { return w?w->mtp:NULL; }
+void lie_qwen_model_weights_uncheck_ple(const lie_qwen_model_weights *w,uint32_t ordinal) {
+    if(w && ordinal<w->config.ple_count)lie_qwen_ple_weights_uncheck(w->ple[ordinal]);
+}
 const lie_qwen_draft_weights *lie_qwen_model_weights_draft(const lie_qwen_model_weights *w) { return w?w->draft:NULL; }
 uint32_t lie_qwen_model_weights_groups(const lie_qwen_model_weights *w) { return w?w->groups:0; }
 lie_status lie_qwen_model_weights_info(const lie_qwen_model_weights *w,lie_qwen_model_weight_info *out,lie_error *e) {

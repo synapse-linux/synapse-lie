@@ -120,5 +120,29 @@ lie_status lie_cuda_weight_norm_validate(const lie_cuda_weight_norm_args *a,lie_
     uint64_t input=(uint64_t)a->count*2,output=(uint64_t)a->count*4;
     if(!span(a->input,input,2) || !span(a->output,output,4) || overlap(a->input,input,a->output,output))
         return fail(e,LIE_INVALID,"Invalid or overlapping CUDA weight normalization spans");
+    if(a->add_one) {
+        if(!span(a->intermediate,output,4) || overlap(a->intermediate,output,a->input,input) ||
+           overlap(a->intermediate,output,a->output,output))
+            return fail(e,LIE_INVALID,"Invalid separate original CUDA norm intermediate");
+    } else if(a->intermediate.data || a->intermediate.bytes)
+        return fail(e,LIE_INVALID,"SCALE CUDA norm must not supply an unused intermediate");
+    return LIE_OK;
+}
+lie_status lie_cuda_weight_dequantize_validate(const lie_cuda_weight_dequantize_args *a,lie_error *e) {
+    if(!a || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) || !a->stream ||
+       !a->rows || a->rows>1048576 || !a->columns || a->columns>1048576 ||
+       (uint64_t)a->rows*a->columns>UINT64_C(2147483647)*256)
+        return fail(e,LIE_INVALID,"Invalid original CUDA weight dequantization geometry");
+    lie_affine4_layout raw;lie_status s=lie_affine4_plan(a->rows,a->columns,0,&raw,e);if(s!=LIE_OK)return s;
+    uint64_t count=(uint64_t)a->rows*a->columns;
+    lie_cuda_span buffers[]={a->words,a->scales,a->biases,a->product,a->sum,a->output};
+    uint64_t bytes[]={raw.words_bytes,raw.biases_offset-raw.scales_offset,raw.bytes-raw.biases_offset,
+        count*4,count*4,count*2};
+    const unsigned align[]={4,2,2,4,4,2};
+    for(unsigned i=0;i<6;++i) {
+        if(!span(buffers[i],bytes[i],align[i]))return fail(e,LIE_INVALID,"Invalid original CUDA dequantization span");
+        for(unsigned j=0;j<i;++j)if(overlap(buffers[i],bytes[i],buffers[j],bytes[j]))
+            return fail(e,LIE_INVALID,"Original CUDA dequantization spans overlap");
+    }
     return LIE_OK;
 }

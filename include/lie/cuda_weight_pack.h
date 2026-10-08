@@ -20,15 +20,30 @@ typedef struct {lie_affine4_layout raw,packed;} lie_cuda_weight_pack_sizes;
 lie_status lie_cuda_weight_pack_plan(const lie_cuda_weight_pack_args *,lie_cuda_weight_pack_sizes *,lie_error *);
 lie_status lie_cuda_weight_pack_validate(const lie_cuda_weight_pack_args *,lie_cuda_weight_pack_sizes *,lie_error *);
 lie_status lie_cuda_weight_pack_enqueue(const lie_cuda_weight_pack_args *,lie_error *);
-/* Original cscale: BF16 -> F32, optionally add 1.0 in binary32 round-to-nearest.
+/* Original cscale: BF16 -> F32, then optional separate 1.0 + F32 operation.
+ * DELTA requires its independent F32 intermediate; SCALE uses output directly.
  * Finite classification/calibration is separate. No host conversion/readback,
- * allocation or wait; input/output disjoint and retained through enqueue. */
+ * allocation or wait; every used span is disjoint and retained through enqueue. */
 typedef struct {
     uint32_t abi_version,struct_bytes,count,add_one;void *stream;
-    lie_cuda_span input,output;
+    lie_cuda_span input,output,intermediate;
 } lie_cuda_weight_norm_args;
 lie_status lie_cuda_weight_norm_validate(const lie_cuda_weight_norm_args *,lie_error *);
+/* Separate stages permit original raw/intermediate lifetime retirement between
+ * calls. add_enqueue reads only intermediate, never input; SCALE adds no work. */
+lie_status lie_cuda_weight_norm_cast_enqueue(const lie_cuda_weight_norm_args *,lie_error *);
+lie_status lie_cuda_weight_norm_add_enqueue(const lie_cuda_weight_norm_args *,lie_error *);
 lie_status lie_cuda_weight_norm_enqueue(const lie_cuda_weight_norm_args *,lie_error *);
+/* Original qmm.dequantize(...).to(BF16): F32 product, then F32 bias add,
+ * then BF16 conversion, as three separately submitted stages. Explicitly no
+ * FMA. The caller admits both F32 intermediates and retains them on failure.
+ * Used for the small shared router gate, not CPU/expert model execution. */
+typedef struct {
+    uint32_t abi_version,struct_bytes,rows,columns;void *stream;
+    lie_cuda_span words,scales,biases,product,sum,output;
+} lie_cuda_weight_dequantize_args;
+lie_status lie_cuda_weight_dequantize_validate(const lie_cuda_weight_dequantize_args *,lie_error *);
+lie_status lie_cuda_weight_dequantize_enqueue(const lie_cuda_weight_dequantize_args *,lie_error *);
 /* Original stack_q4: cat words first, then scales, then biases, in supplied
  * matrix order; packing is a separate subsequent operation. Parts are HOST
  * descriptors for GPU spans, borrowed only until enqueue returns. */

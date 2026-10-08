@@ -8,6 +8,10 @@
 extern "C" {
 #endif
 typedef struct lie_cuda_qwen_weight_prepare lie_cuda_qwen_weight_prepare;
+typedef struct {
+    uint32_t source_loans,temporary_loans,host_copy_pending,failed;
+    uint64_t metadata_bytes;
+} lie_cuda_qwen_weight_prepare_state;
 /* Bounded creator-owned GPU preparation scope, externally borrowing the source
  * through close and pinning the same shared compute memory owner. All resident
  * output spans are already admitted/allocated by the caller. Source cuts and
@@ -26,10 +30,52 @@ lie_status lie_cuda_qwen_hc_prepare(lie_cuda_qwen_weight_prepare *,const lie_qwe
  * Parameters use the existing immutable GDN byte layout. */
 lie_status lie_cuda_qwen_gdn_prepare(lie_cuda_qwen_weight_prepare *,const lie_qwen_gdn_weights *,
     lie_cuda_qwen_branch_weights *,lie_error *);
+/* Input stack, output-triple fetch, four norm conversions, then output pack.
+ * RoPE storage is deliberately filled later at the original global RoPE point
+ * with rope_bind; never derive/copy per-layer frequencies during layer load. */
+lie_status lie_cuda_qwen_attn_prepare(lie_cuda_qwen_weight_prepare *,const lie_qwen_attn_weights *,
+    lie_qwen_norm_mode,lie_cuda_qwen_branch_weights *,lie_error *);
+lie_status lie_cuda_qwen_attn_rope_bind(lie_cuda_qwen_weight_prepare *,const lie_qwen_attn_weights *,
+    lie_cuda_span original_f32_frequencies,lie_cuda_qwen_branch_weights *,lie_error *);
+/* Original router first, then gate/up/down full routed + shared cat, original
+ * complete expert pack and dimension3 stack. No per-expert whole-array reread.
+ * Destinations are already admitted resident spans. */
+lie_status lie_cuda_qwen_moe_prepare(lie_cuda_qwen_weight_prepare *,const lie_qwen_moe_weights *,
+    lie_cuda_span router,lie_cuda_span gate_up,lie_cuda_span down,lie_error *);
+/* Original three GPU -> CPU I64 checks; each concrete copy retires before the
+ * existing C17 token/hash metadata check. This HOST synchronization belongs
+ * specifically to original cold validation, never serving/inference. */
+lie_status lie_cuda_qwen_ple_check(lie_cuda_qwen_weight_prepare *,const lie_qwen_model_weights *,uint32_t ordinal,lie_error *);
+/* Invoke after ple_check and original table mapping/startup dispatch. Conv is
+ * fetched before key/value projections and the three norm conversions. */
+lie_status lie_cuda_qwen_ple_prepare(lie_cuda_qwen_weight_prepare *,const lie_qwen_ple_weights *,
+    lie_qwen_norm_mode,lie_cuda_qwen_ple_weights *,lie_error *);
 /* Both original pre-FC norms precede either FC read/pack. The MTP layer/mixer
  * are prepared separately with their normal typed component functions. */
 lie_status lie_cuda_qwen_mtp_fc_prepare(lie_cuda_qwen_weight_prepare *,const lie_qwen_mtp_weights *,
     lie_qwen_norm_mode,lie_cuda_qwen_mtp_weights *,lie_error *);
+/* Original plain q4 projection (lm_head included): named complete triple then
+ * GPU packing into the supplied resident matrix. Raw embedding stays on the
+ * original direct Reader path and does not call this packed projection helper. */
+lie_status lie_cuda_qwen_matrix_prepare(lie_cuda_qwen_weight_prepare *,const lie_affine4 *,
+    uint32_t layout,lie_cuda_qwen_matrix *,lie_error *);
+/* Complete original typed decoder/MTP layer composition: attention HC, MLP
+ * HC, the configured GDN/attention branch, then MoE. Attached PLE has its own
+ * original check/table-startup/projection phase. No group publication or wait.
+ * Complete MTP composition excludes separately prepared draft head and global
+ * RoPE binding; both are controlled at their original outer loading points. */
+lie_status lie_cuda_qwen_layer_prepare(lie_cuda_qwen_weight_prepare *,const lie_qwen_layer_weights *,
+    lie_qwen_norm_mode,lie_cuda_qwen_layer_weights *,lie_error *);
+lie_status lie_cuda_qwen_mtp_prepare(lie_cuda_qwen_weight_prepare *,const lie_qwen_mtp_weights *,
+    lie_qwen_norm_mode,lie_cuda_qwen_mtp_weights *,lie_error *);
+/* Original reduced head: reread complete lm_head triple, index_select each
+ * GPU plane using the already-uploaded resident I64 out->ids, then pack.
+ * Actual device SM/grid limits are admitted by the calling cold-loader owner.
+ * ALL has no separate catalogue and continues to borrow the main head. */
+lie_status lie_cuda_qwen_draft_prepare(lie_cuda_qwen_weight_prepare *,const lie_qwen_draft_weights *,
+    uint32_t multiprocessors,uint32_t max_grid_y,lie_cuda_qwen_draft_weights *,lie_error *);
+/* Metadata only; loans and pending HOST copy retention are not completion. */
+lie_status lie_cuda_qwen_weight_prepare_snapshot(lie_cuda_qwen_weight_prepare *,lie_cuda_qwen_weight_prepare_state *,lie_error *);
 lie_status lie_cuda_qwen_weight_prepare_close(lie_cuda_qwen_weight_prepare **,lie_error *);
 #ifdef __cplusplus
 }

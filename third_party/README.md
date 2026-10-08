@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+The uncompiled native weight row selector reuses original numerical bodies in
+logprob_rows_pinned.cuh, logprob_gather_pinned.cuh and gather_pinned.cuh for
+opaque U32/BF16 copies. Original PyTorch9186a08b2c SmallIndex/gather control is
+instantiated with C17 vocabulary geometry; no body or frozen capsule changes.
+New selection source carries MIT AND BSD-3-Clause and references existing
+candidates/logprobs/index-gather licenses. Remaining typed TensorFold component
+translations retain MIT AND Apache-2.0 and pinned v061 LICENSE/NOTICE. Source
+inspection is not build/SDK/model/performance acceptance.
+[Weight preparation scope](../docs/CUDA-WEIGHT-READ-AHEAD.md).
+
 The current uncompiled weight-preparation extension uses only the already
 independently retained TensorFold17c73e189f5e6a5304cda7ea37f086f9c49b4788
 and PyTorch9186a08b2c allocator policy capsule. No upstream or model artifact

@@ -3,6 +3,12 @@
 
 ## Weight preparation counters — unqualified source
 
+`lie_cuda_qwen_weight_prepare_snapshot` reports source tensor loans, temporary
+allocation loans, uncertain HOST-copy retention, failed state and bounded
+context bytes. Counts describe ownership, not GPU completion or timing.
+Resident outputs remain charged to their owner. No HTTP field or inference
+thread count changes; these source counters are uncompiled/unqualified.
+
 `lie_cache_pool_snapshot_queues` adds registered queue/worker-borrow counts,
 pending concrete event slots and unfinished retirement loans. CUDA snapshots
 borrow this metadata; no counter represents event completion by itself.

@@ -49,12 +49,46 @@ CUDA/C++ ports remain isolated from C17 control; full CUDA removal is not claime
 Source-only ReadAhead/packing work now supplies eight per-run futures, original
 insertion-order queue metadata, side-stream GPU cuts, shared native cached
 stream/event retirement, typed whole-tensor projections, named/direct GPU
-consumers and ordered HC/GDN/MTP FC preparation. Matrix/expert packing kernels
-are available; attention/MoE/PLE consumers, RoPE/draft and loading integration
-remain functional work.
+consumers and all typed component/decoder/MTP preparation bodies. Full-head
+reread and original GPU draft-row selection source is present. Norm cast/add
+and shared-router product/add preserve separate arithmetic stages. Complete
+native loading/current-next/two-event selection, GDN channel-selection
+intermediates, calibration/global RoPE and capacity/mapping remain functional
+work; numerical, resource and launch equivalence is not established.
 It is uncompiled, untested and not selected by the resident loader; the entries
 above remain unchecked. The owner requested postponing tests until the remaining
 functional blocks are integrated. [Exact scope](CUDA-WEIGHT-READ-AHEAD.md).
+
+### Source conversion and integration checklist
+
+The following checks mean implementation bodies are present in this worktree,
+not compiled, tested or selected by the complete native loader. They complement
+the actual-client checklist above; they do not replace its acceptance gates.
+
+- [x] Original read-run grouping, eight independent worker futures, named
+  take/drop and side-stream upload/cut implementation.
+- [x] Shared native cached allocation, consumer record_stream retention and
+  bounded reusable CUDA event ownership.
+- [x] GPU fragment/tiled packing, complete expert packing and dimension3 stack.
+- [x] HC input-fetch order and distinct norm cast/add operations.
+- [x] Attention input stack, output fetch, four norms and output packing last.
+- [x] MoE whole routed/shared projections, original expert packing order and
+  separate shared-router F32 multiply/add/BF16 conversion.
+- [x] PLE GPU-to-HOST constant checks, retained failed-copy buffers and
+  conv-before-projection/norm preparation.
+- [x] MTP norms-before-FC and decoder/mixer preparation composition.
+- [x] Draft full-head reread, GPU row selection and packing implementation.
+- [ ] GDN original GPU channel intermediates and qkv/conv row selection;
+  the current preparation body preserves component order but still copies
+  the single-device identity conv and stacks the unsliced qkv projection.
+- [ ] Complete native loader and actual client selection, current/next queue,
+  two-layer events, unused-key dropping and shard/cache retirement.
+- [ ] Original GPU norm calibration and global CPU FP64-to-F32 RoPE phase
+  before MTP, using the separate attention frequency binding already present.
+- [ ] Original peak-capacity, mapped-array, partial-lock and capture semantics.
+- [ ] Installed tokenizer, Triton LSE and XGrammar integration acceptance.
+- [ ] Grouped HOST/sanitizer/CUDA/model correctness and matched performance
+  acceptance, explicitly deferred until functional integration is complete.
 
 Grammar, probability capture, sampling/reduction and copy-drafting source
 ports are present in the shared implementation and selected request path;

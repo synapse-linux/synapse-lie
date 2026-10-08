@@ -39,6 +39,7 @@ lie_status lie_qwen_draft_default_id(uint32_t vocab,uint32_t row,uint32_t *out,l
 void lie_qwen_draft_weights_close(lie_qwen_draft_weights **out) {
     if(out && *out) { free((*out)->rows);free((*out)->ids);free(*out);*out=NULL; }
 }
+const lie_affine4 *lie_qwen_draft_weights_head(const lie_qwen_draft_weights *w) {return w?w->head:NULL;}
 lie_status lie_qwen_draft_weights_open(const lie_qwen_io_weights *io,lie_qwen_draft_weights **out,lie_error *e) {
     const lie_qwen_draft_selection selected={1,sizeof(selected),LIE_QWEN_DRAFT_DEFAULT,0,NULL,0,SIZE_MAX};
     return lie_qwen_draft_weights_open_selected(io,&selected,out,e);

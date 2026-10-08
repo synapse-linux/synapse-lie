@@ -3,6 +3,18 @@
 
 ## Weight ReadAhead preparation state — source only
 
+PLE GPU-to-HOST validation retains embedded destination buffers before copy
+submission; only successful concrete stream retirement clears that retention.
+Failed submission/wait keeps the preparation context through close retry.
+Already-retired I64 views publish PLE checked state only after all exact
+lengths, values and shard metadata match. This is original cold validation,
+not an inference/serving HOST wait.
+
+The reduced head rereads complete checkpoint tensors, selects three GPU
+planes, then retires raw loans after selection submission and before packing.
+Selected arrays remain allocation loans through packing. Original SmallIndex
+or gather device assertions apply; no CPU gather replaces those kernels.
+
 Queued cache blocks retain their origin stream and other recorded consumer
 streams. Allocation retirement with record_stream usage becomes a pending
 event free, not a reusable block. Each consumer FIFO polls its head and stops

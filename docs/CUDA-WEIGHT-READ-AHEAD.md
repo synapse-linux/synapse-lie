@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original weight ReadAhead and device preparation
 
-This is source-only work following `9ed9faea` and `12694687`. It is uncompiled, untested and
+This is source-only work following `9ed9faea`, `12694687` and `91b7a697`.
+It is uncompiled, untested and
 not selected by the resident loader. No performance or whole-engine algorithmic
 acceptance is inferred. The owner explicitly requested postponing tests until
 the remaining functional blocks are completed.
@@ -103,8 +104,9 @@ tiled down/up, cscale, then fragment down/up. Separate raw words/scales/biases
 cat allocations are performed for each original stack call. GDN's input
 stack precedes conv, output-triple fetch, A_log/dt_bias/norm and final output
 pack; at TP1 the conv channel selection is an identity device copy. Both MTP
-norms precede either FC read/pack. BF16-to-F32/cscale runs on the GPU with
-binary32 rounding. Logical transformations/order are source implementations;
+norms precede either FC read/pack. BF16-to-F32 and optional scalar add are
+separate GPU stages with distinct F32 buffers and original ordered raw/
+intermediate retirement. Logical transformations/order are source implementations;
 Torch intermediate allocations/launch structure are not asserted identical.
 Resident output arenas remain caller-owned and ordered temporary retirement
 adds no per-tensor HOST fence.
@@ -122,7 +124,33 @@ shuffle, weight/parameter indexing, launch bounds and group32/group64 geometry.
 Gate/up are packed separately, then stacked in original dimension3 order.
 All preparation uses borrowed GPU spans, enqueues on the original packing
 stream and requires retained sources after partial submission. No CPU model
-forward, dequantization or requantization is added.
+forward/dequantization or expert requantization is added.
+
+## Remaining typed components and draft head — source only
+
+Attention now performs input stack, output-triple fetch, four norms and final
+output pack. Its RoPE region is deliberately filled by explicit binding of
+original globally prepared F32 frequencies at the outer loading point.
+MoE builds router first. Shared gate has separate F32 product, bias sum and
+BF16 conversion stages, without FMA. Complete routed/shared gate, up and down
+tensors are fetched/concatenated in original order, followed by the original
+expert kernels and dimension3 gate/up stack. Rank-3 arrays are read once per
+projection. Integer broadcast intermediates of Torch dequantize and exact
+allocation/launch equivalence are not yet established by SDK evidence.
+
+PLE named GPU reads precede its three explicit GPU-to-HOST I64 copies. Only
+actual retirement permits C17 constant-view checks; failure retains embedded
+HOST buffers through close retry. No second constant payload read is added.
+Table mapping/startup is separately controlled at that point; subsequent conv
+precedes key/value and three norms. Complete decoder/MTP compositions preserve
+typed order without group publication or inference synchronization.
+
+Reduced draft preparation rereads complete lm_head sources before GPU row
+selection and fragment packing. The reusable BF16/U32 selector instantiates
+retained PyTorch9186a08b2c bodies: <=16/32-bit SmallIndex, otherwise gather_out
+with vectorized16 eligibility or generic128x8. Actual SM/grid limits are
+caller-admitted metadata; split64 byte iterators refuse. No frozen vendor or
+materialized numerical body is changed. These instantiations remain uncompiled.
 
 ## Remaining functional work and deferred acceptance
 
@@ -132,10 +160,11 @@ Reader and bounded CPU preparation for other weights. Required next changes:
 - Select the source-implemented shared native cached allocation in full cold
   loading, retaining original empty-cache points and qualifying capture behavior.
 - Actual current/next queue and named tensor consumers throughout cold loading;
-  connect the implemented raw GPU consumer/HC/GDN/MTP preparation and complete
-  attention, MoE and PLE consumers without returning to CPU packing.
+  connect all implemented typed component/draft preparation bodies without
+  returning to CPU packing, including original GDN channel-selection arrays.
 - Original two-layer compute event ring and exact component/calibration order,
-  draft-head reread/device selection and FP64-to-F32 RoPE before MTP.
+  select the implemented draft reread/device selection and restore global
+  calibration/FP64-to-F32 RoPE before MTP.
 - Complete peak capacity estimate and original mapping/partial-lock ownership.
 
 Then one grouped focused lifetime/parser/sanitizer and installed SDK campaign
