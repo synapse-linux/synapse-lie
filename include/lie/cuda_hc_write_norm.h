@@ -17,11 +17,14 @@ typedef struct {
     uint64_t scale,normed,sums;
 } lie_cuda_hc_write_norm_sizes;
 /* Original write_norm: one row/four warps, ordered 256-column square sums,
- * stream normalization and ordered group32 sums. Modes0..4; mode4 is the
+ * whole-tensor producers before blend/normalization/reduction consumers,
+ * rounded BF16 stores and group32 sums from those same retained values.
+ * Modes0..4; mode4 is the
  * original K-slice form of mode3, accepted only by this additive contract.
  * H/HOUT can be exactly equal or disjoint; every other consumed loan and the
  * immutable aligned U32 guard is disjoint. Mode0 also copies a disjoint HOUT
  * to preserve the immutable-input C owner. Success is submission only.
+ * All operands/outputs and stream remain borrowed through completion/drain.
  * No allocation, host wait, guard reset, thread or state publication. */
 lie_status lie_cuda_hc_write_norm_layout(const lie_cuda_hc_write_norm_args *,lie_cuda_hc_write_norm_sizes *,lie_error *);
 lie_status lie_cuda_hc_write_norm_validate(const lie_cuda_hc_write_norm_args *,lie_cuda_span,lie_error *);

@@ -112,11 +112,14 @@ upmix(lie_cuda_hc_prefill_upmix_args a,const unsigned *guard) {
     const int row=warp*4+(lane>>3),first=(lane&7)*4;
 #pragma unroll
     for(int j=0;j<NT;++j) {
-        float mixed[4];
+        float mixed[4];B rounded[4];
 #pragma unroll
-        for(int c=0;c<4;++c)mixed[c]=bf(__fmul_rn(total[j][c],1.f/STREAMS));
+        for(int c=0;c<4;++c) {
+            rounded[c]=__float2bfloat16_rn(__fmul_rn(total[j][c],1.f/STREAMS));
+            mixed[c]=__bfloat162float(rounded[c]);
+        }
         if(m0+row<M)lie_bf16_vector::store4(buffer<B>(a,LIE_HC_PREFILL_MIXED)+(size_t)(m0+row)*dims+dim0+j*32+first,
-            lie_bf16_vector::pack4(mixed));
+            lie_bf16_vector::pack4(rounded));
         // Original grouped layout [1,1,4]/[4,1,8]/[8,1,1] retains these
         // four adjacent registers per lane; eight lanes own each group32.
         float sum=lie_hc_reduction::sum32_four(mixed);

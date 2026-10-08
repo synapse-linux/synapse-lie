@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Complete HC producer phases and BF16 retention — 2026-10-08
+
+Following `e148180a`, fused write/norm now completes each original PAD-wide
+partial/slot/H/scale producer before its consumers. All residual stores precede
+square sums; all normalized stores precede group sums. Separate HC and prefill
+output retain their rounded BF16 values directly for stores and F32 consumers,
+avoiding repeated conversion through the opaque packing path. Original ordered
+arithmetic, grids/shared arrays/barriers, ABI and C17 reactive owners stay.
+
+Retained original five-mode TTGIR declarations, selected PTX0..3 and SASS0
+passages were read in memory. They identify scalar HC normalization, raw BF16
+stores and the existing fused inverse boundary. The historical fixture remains
+rows7/D2560/S4/slots9/parts3, not model-specialization or current qualification.
+No configuration/build/preparation/test/sanitizer/SDK/GPU/model/remote execution
+ran. Tests remain postponed. Registers/spills, generated/numerical identity,
+whole-model integration and matched performance remain open.
+[Scope](CUDA-HC-PHASES-SOURCE.md).
+
 ## Complete fused HC source — 2026-10-08
 
 Following `7fe93b1a`, prefill upmix restores the original full MMA→BF16→blocked

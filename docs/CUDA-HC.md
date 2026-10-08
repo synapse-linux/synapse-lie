@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # CUDA hyper-connections
 
+The [current producer-phase increment](CUDA-HC-PHASES-SOURCE.md) restores
+whole-tensor fused write/norm phases and retains rounded BF16 values through
+HC output and reduction consumers. Original archived compiler text guides
+source conversion; current generated/numerical acceptance remains deferred.
+
 The [current fused HC source](CUDA-HC-FUSED-SOURCE.md) restores complete
 prefill MMA→BF16→blocked gate/mix conversion and vector group sums, fused
 write/norm producers and selected decode down/up constants. It is uncompiled/

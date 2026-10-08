@@ -107,6 +107,9 @@ Fused HC prefill upmix now restores the full original MMA→BF16→blocked
 conversion before gate/mix, with direct vector group sums. Fused write/norm
 has complete producers and decode down/up retains selected original constants.
 Source is uncompiled/unrun; [scope](docs/CUDA-HC-FUSED-SOURCE.md).
+Fused write/norm now restores whole-tensor producer phases before blend,
+normalization and reductions. HC retains rounded BF16 values for output and
+group sums; [source scope](docs/CUDA-HC-PHASES-SOURCE.md). Tests remain postponed.
 Embedding now uses the original one-group/one-warp grid, and shared HC residual,
 RMS and stream-add source retain selected original constants. These changes
 are uncompiled/unrun; [scope and deferred gates](docs/CUDA-EMBEDDING-HC-SOURCE.md).

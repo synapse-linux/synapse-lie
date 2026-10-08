@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Complete fused HC source conversion
 
+The subsequent [producer-phase increment](CUDA-HC-PHASES-SOURCE.md) completes
+whole-tensor sequencing and raw rounded-BF16 output retention. Compiler-artifact
+discovery statements below describe this earlier increment only.
+
 Following `7fe93b1a`, this increment continues selected single-GPU affine4
 Qwen text conversion against frozen TensorFold v0.6.1
 `17c73e189f5e6a5304cda7ea37f086f9c49b4788`. All configuration, build,

@@ -58,6 +58,11 @@ __device__ __forceinline__ unsigned pack_pair(float a,float b) {
 __device__ __forceinline__ uint2 pack4(const float (&v)[4]) {
     return make_uint2(pack_pair(v[0],v[1]),pack_pair(v[2],v[3]));
 }
+// Transport already rounded BF16 values without a second cvt instruction.
+__device__ __forceinline__ uint2 pack4(const B (&v)[4]) {
+    return make_uint2((unsigned)__bfloat16_as_ushort(v[0])|((unsigned)__bfloat16_as_ushort(v[1])<<16),
+        (unsigned)__bfloat16_as_ushort(v[2])|((unsigned)__bfloat16_as_ushort(v[3])<<16));
+}
 __device__ __forceinline__ void store4(B *p,uint2 v) {
     if(!((uintptr_t)p&7u)) {
         asm volatile("st.global.v2.b32 [%0],{%1,%2};"::"l"(p),"r"(v.x),"r"(v.y):"memory");

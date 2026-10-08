@@ -244,12 +244,36 @@ the actual-client checklist above; they do not replace its acceptance gates.
   and decode down/up D2560/S4/LOW320/SK32/injection constants restored in source.
   Current shared arena declaration and C17 byte-check/fallback/reactive owners
   stay; source is uncompiled/unrun and generated/model acceptance remains open.
+- [x] Complete original fused HC producer phases before branch/residual/scale
+  consumers and before PSS/group reductions. Separate/fused HC outputs retain
+  already rounded BF16 bits for raw stores and the same F32 reduction inputs.
+  Retained original five-mode layouts and selected compiler-text passages guide
+  this source; their slots9/parts3 fixture does not qualify current slots11/SK32.
 - [ ] Finish the selected-path numerical-operation and launch/source audit;
   QMM body review and constructor/storage/request review do not establish
   whole-engine parity. Standalone unsummed/unknown-shape paths remain separate.
 - [ ] Installed tokenizer, Triton LSE and XGrammar integration acceptance.
 - [ ] Grouped HOST/sanitizer/CUDA/model correctness and matched performance
   acceptance, explicitly deferred until functional integration is complete.
+
+### Remaining source work before the grouped test campaign
+
+- [ ] Complete selected HC decode normalized-input producers and original
+  register/staging conversions. Selected constants are present; scalar
+  normalized producers and native MMA-register mixing are still explicit
+  mappings requiring the remaining source correspondence work.
+- [ ] Finish the operation/launch audit throughout the selected original text
+  path and resolve identified native mapping differences. The present source
+  checklist does not certify every operation, shape or generated instruction.
+- [ ] Complete a shared native text frontend and original-model client/HTTP
+  integration. The benchmark's physical-token-ID path still relies on external
+  original rendering/tokenization; artifact input bindings alone do not finish
+  this frontend.
+
+Installed artifact/SDK/private-pool acceptance and numerical/resource/fault/
+performance checks follow functional completion. They remain postponed; they
+are not prerequisites for continuing the source conversion. MTP and vision
+integration belongs to the separate forks and does not close these text gates.
 
 [Original artifact ownership and exact remaining scope](ORIGINAL-ARTIFACTS.md).
 [Reviewed source correspondence and remaining audit](ORIGINAL-SERIAL-SOURCE-AUDIT.md).
@@ -259,6 +283,7 @@ the actual-client checklist above; they do not replace its acceptance gates.
 [Current separate HC geometry](CUDA-HC.md).
 [Complete HC/RMS/add producers and deferred acceptance](CUDA-HC-RMS-PRODUCERS-SOURCE.md).
 [Complete fused HC source and remaining generated gates](CUDA-HC-FUSED-SOURCE.md).
+[Complete HC producer phases and BF16 retention](CUDA-HC-PHASES-SOURCE.md).
 [Current selected MoE source](CUDA-MOE.md).
 [Current router source mapping and remaining generated-code gates](CUDA-ROUTER-PIPELINE.md).
 [Current PLE and attention source constants and remaining gates](CUDA-PLE-ATTN-SOURCE.md).

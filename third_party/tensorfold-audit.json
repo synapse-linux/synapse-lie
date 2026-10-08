@@ -251,7 +251,8 @@
       "current_extension_provenance": "third_party/tensorfold-glue-source-audit.json",
       "aggregate_numerical_spdx": "MIT AND Apache-2.0",
       "notice": "third_party/tensorfold-v061-path/NOTICE",
-      "current_fused_producer_provenance": "third_party/tensorfold-hc-fused-source-audit.json"
+      "current_fused_producer_provenance": "third_party/tensorfold-hc-fused-source-audit.json",
+      "current_phase_provenance": "third_party/tensorfold-hc-phases-source-audit.json"
     },
     {
       "target": "kernels/cuda/rmsnorm.cu",
@@ -277,7 +278,8 @@
       "current_extension_provenance": "third_party/tensorfold-hc-vector-source-audit.json",
       "current_extension_spdx": "MIT AND Apache-2.0",
       "current_producer_provenance": "third_party/tensorfold-hc-rms-producers-source-audit.json",
-      "current_private_transport": "kernels/cuda/bf16_vector.cuh (MIT first-party)"
+      "current_private_transport": "kernels/cuda/bf16_vector.cuh (MIT first-party)",
+      "current_phase_provenance": "third_party/tensorfold-hc-phases-source-audit.json"
     },
     {
       "target": "src/cuda_hc_contract.c",
@@ -457,7 +459,8 @@
       "current_extension_provenance": "third_party/tensorfold-hc-fused-source-audit.json",
       "aggregate_numerical_spdx": "MIT AND Apache-2.0",
       "notice": "third_party/tensorfold-v061-path/NOTICE",
-      "initial_MMA_ancestry_notice": "third_party/TensorFold-LICENSE"
+      "initial_MMA_ancestry_notice": "third_party/TensorFold-LICENSE",
+      "current_phase_provenance": "third_party/tensorfold-hc-phases-source-audit.json"
     }
   ],
   "runtime_copy_scope": "Selected C17/CUDA numerical/keyed sampling derivations in the owned build; complete upstream source plus eight recipe patches in separate opt-in LIE_TENSORFOLD_PATH. The latter is in-process delegation, not autonomous reimplementation.",
