@@ -1,0 +1,70 @@
+{
+  "run/glm53-qwen-mha-r1/candidate/synapse-lie-bench": {
+    "sha256": "7ee2c74d41b1bfe30c5d4bd22290cd982698b8901fe148767eaddd59a29edfcf",
+    "dynamic": [
+      "0x0000000000000001 (NEEDED)             Shared library: [libcrypto.so.3]",
+      "0x0000000000000001 (NEEDED)             Shared library: [liblz4.so.1]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libzstd.so.1]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libpcre2-8.so.0]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libamdhip64.so.7]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libjson-c.so.5]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libcurl.so.4]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libpng16.so.16]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libz.so.1]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]"
+    ],
+    "required_versions": [
+      "GLIBCXX_3.4.32",
+      "GLIBC_2.14",
+      "GLIBC_2.17",
+      "GLIBC_2.2.5",
+      "GLIBC_2.28",
+      "GLIBC_2.29",
+      "GLIBC_2.3",
+      "GLIBC_2.3.2",
+      "GLIBC_2.33",
+      "GLIBC_2.34",
+      "GLIBC_2.4",
+      "GLIBC_2.7"
+    ],
+    "read_only": true,
+    "GPU_access": false
+  },
+  "run/glm53-latent-prefill-r1/candidate/synapse-lie-bench": {
+    "sha256": "2c811659ba66da54957d437b06cea52ee2798a075c44db922eade78dbedcb013",
+    "dynamic": [
+      "0x0000000000000001 (NEEDED)             Shared library: [libcrypto.so.3]",
+      "0x0000000000000001 (NEEDED)             Shared library: [liblz4.so.1]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libzstd.so.1]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libpcre2-8.so.0]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libamdhip64.so.7]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libjson-c.so.5]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libcurl.so.4]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libpng16.so.16]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libz.so.1]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]"
+    ],
+    "required_versions": [
+      "GLIBCXX_3.4.32",
+      "GLIBC_2.14",
+      "GLIBC_2.17",
+      "GLIBC_2.2.5",
+      "GLIBC_2.28",
+      "GLIBC_2.29",
+      "GLIBC_2.3",
+      "GLIBC_2.3.2",
+      "GLIBC_2.33",
+      "GLIBC_2.34",
+      "GLIBC_2.4",
+      "GLIBC_2.7"
+    ],
+    "read_only": true,
+    "GPU_access": false
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "all_decode_kernel_names_counts_and_resource_descriptors_equal": true,
+  "kernel_types": 25,
+  "differences": [],
+  "same_arithmetic_or_same_state_not_implied": true,
+  "actual_exit_code": 0
+}

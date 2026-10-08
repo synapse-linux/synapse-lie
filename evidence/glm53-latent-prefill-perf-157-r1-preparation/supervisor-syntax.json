@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import ast; from pathlib import Path; p=Path('run/glm53-latent-prefill-perf-157-r1/window.py'); ast.parse(p.read_text(), filename=str(p)); print('Syntax valid; no GPU, lease or process started.')"
+  ],
+  "started": "2026-10-08T19:54:14.361204+00:00",
+  "finished": "2026-10-08T19:54:14.378272+00:00",
+  "exit_code": 0,
+  "GPU_run": false
+}

@@ -110,7 +110,7 @@ start/final notices succeed. No original model or other host is used.
 [Full receipt](../config/glm53-latent-prefill-functional-qualification.json),
 [frozen plan](../config/glm53-latent-prefill-functional-155-r1-plan.json).
 
-## Next original-model point
+## Original-model 16K diagnostic
 
 The existing benchmark is rebuilt without changing its333 frozen core files.
 Its saved MHA parent remains available without recompilation. A separate
@@ -125,9 +125,57 @@ No token IDs are padded or repeated to reach the length. The fixed2048 input
 and its measurements are unchanged.
 [New point identity](../config/glm53-existing-bench-input-16384.json).
 
-No original-model16K run has yet executed. It needs fresh automatic admission,
-its own retained-parent comparison at the same new point and actual sparse
-dispatch evidence. The operator frontier at128K is not a128K model benchmark
-or fit claim. Broad state/cancellation/GPU-fault, independent model quality,
-long-context serving and canonical .157 performance remain open. Prior
-compact-expert numerical failures remain retained.
+Both saved binaries now complete this new point on .155 with the same installed
+profiler, capacity32768, C1, greedy AR, cache off, zero warmups and one repetition.
+The reference is the saved dense-MHA parent `7ee2c74d`; the candidate is
+`2c811659`. Neither is recompiled. No earlier2K run is repeated.
+
+| Actual measurement | Saved MHA parent | Sparse PREFILL candidate |
+|---|---:|---:|
+| Physical prompt / output tokens | 16384 / 128 | 16384 / 128 |
+| Prefill calls × tokens | 8 × 2048 | 8 × 2048 |
+| Executor prefill, seconds | 139.035894 | 91.941413 |
+| Diagnostic prefill, tokens/s | 117.840074 | 178.200436 |
+| Executor decode, seconds | 13.551206 | 22.759141 |
+| Diagnostic decode, tokens/s | 9.445654 | 5.624114 |
+| Time to first token, seconds | 145.690854 | 97.312359 |
+| Complete core job, seconds | 160.623147 | 121.268772 |
+| Sparse attention kernel total, seconds | 67.015805 | 17.105474 |
+
+Prefill rate increases51.222%; complete job time falls24.501%. Actual decode
+rate falls40.458%, although its dispatch implementation remains unchanged.
+The candidate trace contains four decode dispatches lasting1.343..2.392s,
+against none exceeding1s in the reference. Two candidate prefill dispatches
+also exceed2s. Their cause is unproven. These durations remain in every
+reported result; no outlier removal, alternative median or normalization is
+used. An unprofiled .157 comparison is needed before performance acceptance.
+
+The trace verifies6458 logical prefill projections across6122 projection
+kernels, including1050 BF16 calls and one vocabulary head per chunk. The first
+chunk runs11 dense-MHA attention calls; all seven subsequent chunks run the
+new sparse path, with2464 QK and2464 PV calls and zero old paired-head calls.
+Decode retains810 logical projections per token, with no sparse-prefill or
+dense-MHA dispatch. Eleven offline analyzer regressions pass, covering missing
+slices, old-kernel fallback, phase leakage and mismatched physical input or
+benchmark settings. The analyzer changes no benchmark or GPU code.
+
+Both continuations reach the original128-token limit; the first differing ID
+is at index19. The decoded texts address the same project-note request, but
+this is not independent quality acceptance. Original model six-field stat
+identities remain unchanged. Prior compact-expert numerical failures remain.
+
+Reference/candidate plans `de7bc530`/`cb4e4f48` bind535/547 files. Both children,
+runners and offline analyses exit0; CPU peaks95.25/95.5°C. Independent closures
+at19:36:46.757217 and19:40:25.949905 verify retired processes/groups, empty KFD,
+original lease52/110474256 free and artifact hashes. All four start/final
+notices complete for each arm. Frozen source and raw-profiler archives are
+verified; the original CSVs remain local. No other host is used by these runs.
+[Complete comparison and evidence](../config/glm53-latent-prefill-model16k-qualification.json).
+
+The owner has made .157 available for a separate unprofiled performance test.
+The operator frontier at128K is not a128K original-model benchmark or fit claim.
+Broad state/cancellation/GPU-fault, independent model quality and long-context
+serving remain open. After the .157 comparison, the largest remaining measured
+prefill areas are sparse attention17.1s, compact experts17.0s, KDA12.9s and
+BF16 projections12.7s over the eight chunks. F32 routers add6.0s. These are
+stage totals from this diagnostic, not predicted gains from future changes.

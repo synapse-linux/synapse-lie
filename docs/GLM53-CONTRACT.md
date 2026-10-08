@@ -14,6 +14,13 @@ split output, coupled state/selection and injected sparse-chunk failure.
 Changed half-query/probability arithmetic remains subject to original-model
 quality and cross-phase acceptance. [Exact contract and scope](GLM53-SPARSE-PREFILL.md).
 
+The original-model16K diagnostic verifies eight complete2048 prefill calls,
+with dense attention on the first and sparse WMMA on the seven later calls.
+No sparse-prefill or dense-MHA kernel appears in DECODE. This establishes
+actual phase dispatch for that sequence, not quality or performance neutrality:
+the output first changes at index19 and observed decode time increases.
+Public ABI, state format and metric semantics remain unchanged.
+
 The opt-in PREFILL graph now dispatches dense MHA only for 17..2048 tokens
 whose complete visible prefix is at most 2048. C17 validates original Q8
 K_B/V_B ranks and dimensions. The private wrapper validates all 20 buffers

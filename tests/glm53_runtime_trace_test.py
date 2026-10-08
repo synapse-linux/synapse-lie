@@ -2,7 +2,10 @@
 # SPDX-License-Identifier: MIT
 """Offline regression for unordered/overlapping profiler timestamps, no GPU."""
 import importlib.util
+import copy
+import hashlib
 from pathlib import Path
+import struct
 import unittest
 
 PATH = Path(__file__).resolve().parents[1] / 'tools/analyze-glm53-runtime-trace.py'
@@ -139,7 +142,78 @@ class TraceIntervals(unittest.TestCase):
         self.assertFalse(result['independent_quality_qualification'])
         self.assertTrue(MODULE.compare_output(expected, expected)['exact_IDs'])
 
+    def test_eight_full_chunks_require_sparse_dispatch_and_unchanged_decode(self):
+        pp = {'Qwen Q8 MMQ': 154, 'GLM Q4_K MMQ': 544,
+              'Original BF16 groups': 1050, 'Original F32 router groups': 336,
+              'Qwen Q8 vectors': 8, 'Routed IQ2 paired F16': 336,
+              'Routed Q2 scaled F16': 336, 'Qwen dense Q8 F16': 968,
+              'Qwen dense Q8 I8': 2368, 'Flash dense KV expansion': 22,
+              'DSA dense WMMA attention': 11, 'MHA weight expansion': 22,
+              'MHA cache packing': 22, 'DSA sparse WMMA QK': 2464,
+              'DSA sparse WMMA PV': 2464}
+        tg = {'Qwen Q8 vectors': 440, 'GLM Q4_K vectors': 68,
+              'Original BF16/F32 vectors': 176, 'Routed IQ2 vectors': 84,
+              'Routed Q2 vectors': 42}
+        phases = {name: {'stages': [{'name': k, 'calls': v} for k, v in values.items()]}
+                  for name, values in [('prefill', pp), ('decode', tg)]}
+        check = lambda: MODULE.verify_projection_inventory(
+            phases, 'compact', 1, 'wmma', 'dense-mha-sparse', 8)
+        self.assertEqual(check()['prefill'], 6458)
+        self.assertEqual(check()['prefill_projection_kernel_calls'], 6122)
+        # One missing slice or one leaked old attention call cannot be hidden.
+        phases['prefill']['stages'][-1]['calls'] -= 1
+        with self.assertRaises(AssertionError):
+            check()
+        phases['prefill']['stages'][-1]['calls'] += 1
+        phases['prefill']['stages'].append({'name': 'DSA attention', 'calls': 1})
+        with self.assertRaises(AssertionError):
+            check()
+        phases['prefill']['stages'].pop()
+        phases['decode']['stages'].append({'name': 'DSA sparse WMMA QK', 'calls': 1})
+        with self.assertRaises(AssertionError):
+            check()
+        phases['decode']['stages'].pop()
+        # The saved parent legitimately uses latent pairs on seven later chunks.
+        for stage in phases['prefill']['stages']:
+            if stage['name'].startswith('DSA sparse WMMA'):
+                stage['calls'] = 0
+        phases['prefill']['stages'].append({'name': 'DSA attention', 'calls': 77})
+        self.assertEqual(MODULE.verify_projection_inventory(
+            phases, 'compact', 1, 'wmma', 'dense-mha', 8)['prefill'], 6458)
+        with self.assertRaises(AssertionError):
+            check()
+
+    def test_comparison_requires_identical_physical_input_and_contract(self):
+        identity = {key: 0 for key in MODULE.CONTRACT_KEYS}
+        identity.update(event='identity', prefill_chunk=2048, users=1, warmups=0,
+                        repetitions=1, cache_policy='off', prefix_cache_bytes=0,
+                        mode='ar', input_kind='physical-tokens')
+        ids = list(range(2048))
+        records = [identity, {'event': 'input', 'prompt_tokens': 2048,
+            'physical_ids': ids,
+            'physical_ids_sha256': hashlib.sha256(struct.pack('<2048i', *ids)).hexdigest()},
+            {'event': 'job', 'prompt_tokens': 2048, 'prefill_tokens': 2048,
+             'prefill_calls': 1, 'cached_tokens': 0, 'ssd_cached_tokens': 0},
+            {'event': 'complete', 'exit_code': 0}]
+        self.assertEqual(MODULE.verify_matched_contract(records, records, 2048)
+                         ['physical_prompt_tokens'], 2048)
+        for event, key, changed in [('identity', 'context_capacity', 32768),
+                ('identity', 'dense_sampling', 'changed'),
+                ('input', 'physical_ids', list(reversed(ids))),
+                ('input', 'physical_ids_sha256', 'incorrect'),
+                ('job', 'cached_tokens', 2048), ('job', 'prefill_calls', 2)]:
+            other = copy.deepcopy(records)
+            next(r for r in other if r['event'] == event)[key] = changed
+            with self.subTest(event=event, key=key), self.assertRaises(AssertionError):
+                MODULE.verify_matched_contract(records, other, 2048)
+        with self.assertRaises(AssertionError):
+            MODULE.verify_matched_contract(records, records, 2047)
+
     def test_compact_and_original_q4_categories(self):
+        self.assertEqual(MODULE.category('glm53_qwen_latent::latent_qk_stats(...)'),
+                         'DSA sparse WMMA QK')
+        self.assertEqual(MODULE.category('glm53_qwen_latent::latent_pv(...)'),
+                         'DSA sparse WMMA PV')
         self.assertEqual(MODULE.category('void glm53_qwen_dense::DenseF16GEMMKernel<256, 128, 1, 4, 2>(...)'),
                          'Qwen dense Q8 F16')
         self.assertEqual(MODULE.category('void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 128, 2, 4, 2>(...)'),

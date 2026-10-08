@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM .155 original-model16K diagnostic windows closed —2026-10-08 UTC.
+Plans de7bc530/cb4e4f48 run saved reference7ee2c74d/candidate2c811659 with the
+same8x2048/TG128 contract. Children/runners/analyses0; CPU95.25/95.5C.
+Reference release19:36:21.324725 SHA6c39fe53 and strong19:36:46.757217;
+candidate release19:40:07.978859 SHA977c391d and strong19:40:25.949905.
+All artifact hashes, six model-stat fields, retired process identities/groups,
+empty global KFD and original52/110474256free verify. All4 start/final notices
+succeed for each arm. No own GPU job, handle, lease or waiter remains; .155
+owner assignment persists. These windows use no other host. Owner availability
+of .157 now authorizes preparation of separate performance work, subject to
+fresh specific coordination after root's proposed brief functional window.
+Root's previous compile scope2e08ae71 has fully closed and notified all4 peers;
+no old NON USE or lease is treated as a future admission.
+[Measured scope and open acceptance](GLM53-SPARSE-PREFILL.md).
+
 GLM .155 sparse PREFILL functional window closed —2026-10-08 UTC.
 Plan1637fc48/binary363a5a05 binds147 sources and four new synthetic GPU cases.
 Child/runner0, CPU78.625C; release19:10:23.060309 SHA381e3a6c,

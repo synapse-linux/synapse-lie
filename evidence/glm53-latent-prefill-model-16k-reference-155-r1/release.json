@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-latent-prefill-model-16k-reference-155-r1",
+  "at": "2026-10-08T19:36:21.324725+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "eef646e7e57167a6c8de6f92ab49f41b0a1a85e9a062ab54208da3c7ef7bb191"
+}

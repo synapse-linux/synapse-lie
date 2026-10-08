@@ -4,9 +4,12 @@ Latest sparse update: the C17 PREFILL graph now composes Qwen WMMA primitives
 for latent QK/statistics and PV beyond2048. Four GPU cases and native sanitizers
 pass; a new T2048/position16K synthetic DSA comparison gives0.951→0.412s,
 with exact state/selection and no output threshold exceedance. DECODE and
-short tails keep their kernels. A same-generator physical16K input is prepared
-for the next original-model check; no complete-model gain or quality acceptance
-is inferred from operator results. [Source and evidence](GLM53-SPARSE-PREFILL.md).
+short tails keep their kernels. The matched original-model16K .155 diagnostic
+now gives PP117.840→178.200 tokens/s (+51.222%), with TG9.446→5.624 tokens/s.
+The latter includes four long dispatches of unproven cause; no times are
+removed. Actual sparse dispatch is verified on all seven later2048 chunks.
+Unprofiled .157 performance and independent quality remain open.
+[Complete table and source evidence](GLM53-SPARSE-PREFILL.md).
 
 Latest attention update: the initial dense Flash window now reuses owned Qwen
 WMMA and half-weight projection bodies. Actual original-model prefill improves

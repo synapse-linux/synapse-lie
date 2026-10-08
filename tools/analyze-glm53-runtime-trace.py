@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Offline attribution of a single-block GLM lie-bench ROCm trace.
+"""Offline attribution of full-2048-chunk GLM lie-bench ROCm traces.
 
 Never opens a device/model or runs inference. Raw input order is unspecified;
 sort timestamp intervals, preserve overlaps, and cross-check independent SDK
@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 import re
 import statistics
+import struct
 
 
 def digest(path):
@@ -23,6 +24,10 @@ def digest(path):
 
 
 def category(name):
+    if name.startswith('glm53_qwen_latent::latent_qk_stats('):
+        return 'DSA sparse WMMA QK'
+    if name.startswith('glm53_qwen_latent::latent_pv('):
+        return 'DSA sparse WMMA PV'
     if 'glm53_qwen_mha::MhaProjectionKernel<' in name:
         return 'Flash dense KV expansion'
     if 'glm53_qwen_mha::FlashDenseAttentionKernel<' in name:
@@ -44,6 +49,8 @@ def category(name):
         return 'DSA parallel selection'
     if name.startswith('index_scores('):
         return 'DSA scalar scores'
+    if name.startswith('index_scores_prefill('):
+        return 'DSA prefill scores'
     if name.startswith(('latent_attention(', 'latent_attention_pairs(')):
         return 'DSA attention'
     if 'glm53_qwen_routed::RoutedF16GEMMKernel<' in name:
@@ -151,11 +158,14 @@ def verify_decode_selection(stages, selector, tokens):
 
 
 def verify_projection_inventory(phases, expert_prefill, tokens, dense_prefill='mmq',
-                                attention_prefill='latent'):
+                                attention_prefill='latent', prefill_chunks=1):
     assert expert_prefill in ('mmq', 'compact') and tokens > 0
     assert dense_prefill in ('mmq', 'wmma')
-    assert attention_prefill in ('latent', 'dense-mha')
-    mha = attention_prefill == 'dense-mha'
+    assert attention_prefill in ('latent', 'dense-mha', 'dense-mha-sparse')
+    assert isinstance(prefill_chunks, int) and 1 <= prefill_chunks <= 512
+    mha = attention_prefill != 'latent'
+    sparse = attention_prefill == 'dense-mha-sparse'
+    later = prefill_chunks - 1
     assert not mha or dense_prefill == 'wmma'
     calls = lambda p, c: sum(v['calls'] for v in phases[p]['stages'] if v['name'] == c)
     projection_kernels = sum(calls('prefill', c) for c in [
@@ -169,32 +179,79 @@ def verify_projection_inventory(phases, expert_prefill, tokens, dense_prefill='m
     tg_projection = sum(calls('decode', c) for c in [
         'Qwen Q8 vectors', 'GLM Q4_K vectors', 'Routed IQ2 vectors',
         'Routed Q2 vectors', 'Original BF16/F32 vectors'])
-    assert pp_projection == 788 and tg_projection == 810 * tokens
-    assert calls('prefill', 'Qwen Q8 MMQ') == (0 if mha else 22 if dense_prefill == 'wmma' else 371)
+    assert pp_projection == 788 + 810 * later and tg_projection == 810 * tokens
+    q8_per_chunk = 22 if dense_prefill == 'wmma' else 371
+    assert calls('prefill', 'Qwen Q8 MMQ') == q8_per_chunk * prefill_chunks - (22 if mha else 0)
     assert calls('prefill', 'Flash dense KV expansion') == (22 if mha else 0)
     assert calls('prefill', 'DSA dense WMMA attention') == (11 if mha else 0)
     assert calls('prefill', 'MHA weight expansion') == (22 if mha else 0)
     assert calls('prefill', 'MHA cache packing') == (22 if mha else 0)
     if mha:
-        assert calls('prefill', 'DSA attention') == 0
+        assert calls('prefill', 'DSA attention') == (0 if sparse else 11 * later)
+    for name in ('DSA sparse WMMA QK', 'DSA sparse WMMA PV'):
+        assert calls('prefill', name) == (11 * later * 32 if sparse else 0)
+        assert calls('decode', name) == 0
     for c in ('Flash dense KV expansion', 'DSA dense WMMA attention',
               'MHA weight expansion', 'MHA cache packing'):
         assert calls('decode', c) == 0
-    assert calls('prefill', 'Original Q8 K128 groups') == (0 if dense_prefill == 'wmma' else 68)
-    assert calls('prefill', 'Qwen dense Q8 F16') == (121 if dense_prefill == 'wmma' else 0)
-    assert calls('prefill', 'Qwen dense Q8 I8') == (296 if dense_prefill == 'wmma' else 0)
-    assert calls('prefill', 'Qwen Q8 vectors') == 1
+    assert calls('prefill', 'Original Q8 K128 groups') == (0 if dense_prefill == 'wmma' else 68 * prefill_chunks)
+    assert calls('prefill', 'Qwen dense Q8 F16') == (121 * prefill_chunks if dense_prefill == 'wmma' else 0)
+    assert calls('prefill', 'Qwen dense Q8 I8') == (296 * prefill_chunks if dense_prefill == 'wmma' else 0)
+    assert calls('prefill', 'Qwen Q8 vectors') == prefill_chunks
     assert calls('decode', 'Qwen dense Q8 F16') == calls('decode', 'Qwen dense Q8 I8') == 0
-    assert calls('prefill', 'Original BF16 groups') == 112
-    assert calls('prefill', 'Routed IQ2 MMQ') == (84 if expert_prefill == 'mmq' else 0)
-    assert calls('prefill', 'Routed Q2 MMQ') == (42 if expert_prefill == 'mmq' else 0)
-    assert calls('prefill', 'Routed IQ2 paired F16') == (42 if expert_prefill == 'compact' else 0)
-    assert calls('prefill', 'Routed Q2 scaled F16') == (42 if expert_prefill == 'compact' else 0)
+    assert calls('prefill', 'Original BF16 groups') == 112 + 134 * later
+    assert calls('prefill', 'GLM Q4_K MMQ') == 68 * prefill_chunks
+    assert calls('prefill', 'Original F32 router groups') == 42 * prefill_chunks
+    assert calls('prefill', 'Routed IQ2 MMQ') == (84 * prefill_chunks if expert_prefill == 'mmq' else 0)
+    assert calls('prefill', 'Routed Q2 MMQ') == (42 * prefill_chunks if expert_prefill == 'mmq' else 0)
+    assert calls('prefill', 'Routed IQ2 paired F16') == (42 * prefill_chunks if expert_prefill == 'compact' else 0)
+    assert calls('prefill', 'Routed Q2 scaled F16') == (42 * prefill_chunks if expert_prefill == 'compact' else 0)
+    assert calls('decode', 'Qwen Q8 vectors') == 440 * tokens
+    assert calls('decode', 'GLM Q4_K vectors') == 68 * tokens
     assert calls('decode', 'Original BF16/F32 vectors') == 176 * tokens
     assert calls('decode', 'Routed IQ2 vectors') == 84 * tokens
     assert calls('decode', 'Routed Q2 vectors') == 42 * tokens
-    return {'prefill': pp_projection, 'prefill_projection_kernel_calls': projection_kernels,
+    return {'prefill': pp_projection, 'prefill_chunks': prefill_chunks,
+            'prefill_projection_kernel_calls': projection_kernels,
             'decode_total': tg_projection, 'decode_per_token': tg_projection // tokens}
+
+
+CONTRACT_KEYS = ('suite', 'execution', 'mode', 'vision_model', 'mtp_model',
+    'mtp_draft_tokens_requested', 'dense_sampling', 'synthetic', 'cache_policy',
+    'prefix_cache_bytes', 'ssd_quota_bytes', 'ssd_staging_bytes', 'context_capacity',
+    'prefill_chunk', 'users', 'output_limit', 'warmups', 'repetitions', 'input_kind')
+
+
+def verify_matched_contract(candidate, control, prompt_tokens):
+    """Require the physical input and benchmark contract, not just equal lengths."""
+    assert 0 < prompt_tokens <= 1048576 and prompt_tokens % 2048 == 0
+    def one(records, event):
+        rows = [r for r in records if r.get('event') == event]
+        assert len(rows) == 1, event
+        return rows[0]
+    a, b = one(candidate, 'identity'), one(control, 'identity')
+    for key in CONTRACT_KEYS:
+        assert a[key] == b[key], ('Different benchmark contract', key)
+    assert a['prefill_chunk'] == 2048 and a['users'] == 1
+    assert a['warmups'] == 0 and a['repetitions'] == 1
+    assert a['cache_policy'] == 'off' and a['prefix_cache_bytes'] == 0
+    assert a['mode'] == 'ar' and a['input_kind'] == 'physical-tokens'
+    inputs = [one(records, 'input') for records in (candidate, control)]
+    assert inputs[0]['physical_ids'] == inputs[1]['physical_ids'], 'Different input IDs'
+    for value in inputs:
+        ids = value['physical_ids']
+        assert value['prompt_tokens'] == len(ids) == prompt_tokens
+        actual = hashlib.sha256(struct.pack('<' + 'i' * len(ids), *ids)).hexdigest()
+        assert actual == value['physical_ids_sha256'], 'Input digest mismatch'
+    for records in (candidate, control):
+        job = one(records, 'job')
+        assert job['prefill_tokens'] == job['prompt_tokens'] == prompt_tokens
+        assert job['prefill_calls'] == prompt_tokens // 2048
+        assert job['cached_tokens'] == job['ssd_cached_tokens'] == 0
+        assert one(records, 'complete')['exit_code'] == 0
+    return {key: a[key] for key in CONTRACT_KEYS} | {
+        'physical_prompt_tokens': prompt_tokens,
+        'physical_ids_sha256': inputs[0]['physical_ids_sha256']}
 
 
 def compare_output(candidate, control):
@@ -216,7 +273,8 @@ def compare_output(candidate, control):
 
 
 def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='serial',
-            expert_prefill='mmq', dense_prefill='mmq', attention_prefill='latent'):
+            expert_prefill='mmq', dense_prefill='mmq', attention_prefill='latent',
+            prompt_tokens=2048):
     def csv_rows(suffix):
         with (directory / (trace_prefix + '_' + suffix + '.csv')).open(newline='') as source:
             return list(csv.DictReader(source))
@@ -224,7 +282,9 @@ def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='ser
     jobs = [j for j in records if j.get('event') == 'job']
     assert len(jobs) == 1
     job = jobs[0]
-    assert job['prefill_calls'] == 1 and job['prefill_tokens'] == job['prompt_tokens'] == 2048
+    original = [json.loads(line) for line in control.read_text().splitlines()]
+    contract = verify_matched_contract(records, original, prompt_tokens)
+    chunks = prompt_tokens // 2048
     assert 0 < job['decode_calls'] == job['output_tokens'] <= 128
     if expert_prefill == 'mmq' and dense_prefill == 'mmq':
         assert job['output_tokens'] == 128 and job['finish'] == 'length'
@@ -233,10 +293,12 @@ def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='ser
     rows = sorted(csv_rows('kernel_trace'), key=lambda row: int(row['Start_Timestamp']))
     batch = [row for row in rows if row['Kernel_Name'].startswith('batch_embeddings(')]
     decode = [row for row in rows if row['Kernel_Name'].startswith('embedding_vector(')]
-    assert len(batch) == 1 and len(decode) == job['decode_calls']
+    assert len(batch) == chunks and len(decode) == job['decode_calls']
     pp_start = int(batch[0]['Start_Timestamp'])
     tg_start = int(decode[0]['Start_Timestamp'])
     assert pp_start < tg_start
+    starts = [int(row['Start_Timestamp']) for row in batch]
+    assert all(a < b for a, b in zip(starts, starts[1:] + [tg_start]))
     phase = lambda ts: 'setup' if ts < pp_start else 'prefill' if ts < tg_start else 'decode'
     by_phase = collections.defaultdict(list)
     observed = collections.defaultdict(lambda: [0, 0])
@@ -251,7 +313,12 @@ def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='ser
         assert observed[row['Name']] == [int(row['Calls']), int(row['TotalDurationNs'])]
     phases = {key: summarize(by_phase[key]) for key in ['setup', 'prefill', 'decode']}
     projections = verify_projection_inventory(phases, expert_prefill, tokens, dense_prefill,
-                                               attention_prefill)
+                                               attention_prefill, chunks)
+    chunk_stats = []
+    for index, (start, end) in enumerate(zip(starts, starts[1:] + [tg_start])):
+        chunk_stats.append({'position': index * 2048, 'tokens': 2048,
+            **summarize([row for row in by_phase['prefill']
+                         if start <= int(row['Start_Timestamp']) < end])})
     verify_decode_selection(phases['decode']['stages'], decode_selector, tokens)
     api = csv_rows('hip_api_trace')
     api_summary = {}
@@ -262,7 +329,6 @@ def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='ser
                 table[row['Function']]['calls'] += 1
                 table[row['Function']]['duration_ns'] += int(row['End_Timestamp']) - int(row['Start_Timestamp'])
         api_summary[key] = dict(table)
-    original = [json.loads(line) for line in control.read_text().splitlines()]
     original_job = next(j for j in original if j.get('event') == 'job')
     comparison = compare_output(job, original_job)
     if expert_prefill == 'mmq' and dense_prefill == 'mmq':
@@ -284,8 +350,11 @@ def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='ser
             'decode_selector': decode_selector, 'expert_prefill': expert_prefill,
             'dense_prefill': dense_prefill,
             'attention_prefill': attention_prefill,
+            'matched_contract': contract,
+            'comparison_is_self_reference': (directory / 'bench.jsonl').resolve() == control.resolve(),
             'input_hashes': {name: digest(directory / name) for name in inputs},
             'control_sha256': digest(control), 'phases': phases, 'HIP_API': api_summary,
+            'prefill_chunks': chunk_stats,
             'profiled_job': {k: v for k, v in job.items() if k != 'output_ids'},
             'unchanged_output_128_IDs': comparison['exact_IDs'] and tokens == 128,
             'output_comparison': comparison, 'projection_invocations': projections,
@@ -307,10 +376,12 @@ def main():
     parser.add_argument('--decode-selector', choices=['serial', 'parallel'], default='serial')
     parser.add_argument('--expert-prefill', choices=['mmq', 'compact'], default='mmq')
     parser.add_argument('--dense-prefill', choices=['mmq', 'wmma'], default='mmq')
-    parser.add_argument('--attention-prefill', choices=['latent', 'dense-mha'], default='latent')
+    parser.add_argument('--attention-prefill', choices=['latent', 'dense-mha', 'dense-mha-sparse'], default='latent')
+    parser.add_argument('--prompt-tokens', type=int, default=2048)
     args = parser.parse_args()
     result = analyze(args.directory, args.control, args.trace_prefix, args.decode_selector,
-                     args.expert_prefill, args.dense_prefill, args.attention_prefill)
+                     args.expert_prefill, args.dense_prefill, args.attention_prefill,
+                     args.prompt_tokens)
     with args.output.open('x') as out:
         json.dump(result, out, indent=2, allow_nan=False)
         out.write('\n')

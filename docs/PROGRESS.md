@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Original Flash16K sparse-PREFILL comparison —2026-10-08.
+Saved MHA parent7ee2c74d and sparse candidate2c811659 each execute the new
+physical16384/chunk2048/TG128/cap32768 point through unchanged lie-bench.
+No rebuild or earlier2K replay. Instrumented .155 PP139.035894→91.941413s,
+117.840→178.200 tokens/s (+51.222%); sparse attention67.015805→17.105474s.
+Complete job160.623147→121.268772s. Decode13.551206→22.759141s is worse;
+four candidate dispatches take1.343..2.392s with no such reference dispatch.
+Cause is unproven and no duration is removed. Trace verifies all seven sparse
+chunks,2464 QK+2464 PV calls,6458 logical PP projections and unchanged810/TG
+with no prefill kernel in DECODE. Eleven offline analyzer tests pass.
+Outputs first differ at index19; both complete128 tokens. Independent quality,
+128K model execution and canonical .157 performance remain open. The owner
+has now made .157 available for the separate unprofiled comparison.
+Both runners/analyses0, CPU95.25/95.5C; model6stats and535/547 sources verify.
+Reference release6c39fe53/strong19:36:46.757217 and candidate release977c391d/
+strong19:40:25.949905 retire groups, verify artifacts/KFDempty/original lease
+free. All4 start/final notices complete for each arm; no active own GPU lease.
+[Full table and remaining measured costs](GLM53-SPARSE-PREFILL.md).
+
 Flash sparse PREFILL connected to Qwen WMMA primitives —2026-10-08.
 The owner explicitly retains separate prefill/decode paths. New C17 policy
 admits only17..2048-token prefill windows whose visible prefix exceeds2048;
@@ -15,7 +34,8 @@ throughput or quality claim. Release/native ASan/UBSan/LSan4/4 pass.
 The new-target-before-configure build exit2 is preserved; subsequent actual
 HIP build0. Existing bench rebuild0; a separate original-generator physical
 16384 input is prepared in eight exact2048 chunks, no ID padding;17 CPU
-tokenizer calls0 and model6stats unchanged. Original-model16K remains unrun.
+tokenizer calls0 and model6stats unchanged. Original-model16K was then pending;
+the subsequent comparison is recorded above.
 Functional plan1637fc48/binary363a5a05 verifies147 sources; child/runner0,
 CPU78.625C. Release19:10:23.060309/SHA381e3a6c, strong19:11:10.453261 and all4
 notices verify retired groups, KFDempty and original52/110474256 free.
