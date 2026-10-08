@@ -18,13 +18,18 @@ static unsigned heads_k_calls,heads_v_calls;
 static unsigned hc_mix_calls,hc_pre_calls,hc_expand_calls,bf16_indexer_calls;
 static unsigned direct_q8_calls,direct_router_calls;
 static unsigned decode_groups,decode_resets;
+static unsigned decode_kda_calls,decode_dsa_calls,decode_pool_calls,decode_index_calls,decode_attention_calls;
 static int inject_decode,late_cancel,failed_read;
 static int failed_drain;
 static int injected_fault,nonfinite,cancel_on_kda,inject_second_block;
 static int inject_routed,inject_down,inject_heads,inject_hc,inject_direct;
 static unsigned final_identity_action,final_identity_checks;
 static lie_glm53_session *active;
-static lie_glm53_gpu_buffer *kda_state[34],*dsa_state[11];
+typedef struct state_bindings {
+    lie_glm53_gpu_buffer *kda_state[34],*kda_conv[34];
+    lie_glm53_gpu_buffer *dsa_latent[11],*dsa_pool[11],*dsa_tail[11];
+} state_bindings;
+static state_bindings persistent;
 lie_status __real_lie_gguf_payload_check_identity(const lie_gguf_payload *,lie_error *);
 static void *cancel_at_publication(void *unused) {
     (void)unused;lie_glm53_session_cancel(active);return NULL;
@@ -59,6 +64,69 @@ static lie_status graph_scope_status(void) {
     return failed_drain?LIE_BACKEND_FAILED:LIE_OK;
 }
 #define GO(name) do {lie_status st=graph_record(name);if(st!=LIE_OK)return st;} while(0)
+static void remember_state(lie_glm53_gpu_buffer **saved,lie_glm53_gpu_buffer *current) {
+    CHECK(current);
+    if(*saved)CHECK(*saved==current);else *saved=current;
+}
+static void distinct_layer_states(void) {
+    lie_glm53_gpu_buffer *all[101];unsigned count=0;
+    for(unsigned layer=0;layer<34;++layer) {
+        all[count++]=persistent.kda_conv[layer];all[count++]=persistent.kda_state[layer];
+    }
+    for(unsigned layer=0;layer<11;++layer) {
+        all[count++]=persistent.dsa_latent[layer];all[count++]=persistent.dsa_pool[layer];
+        all[count++]=persistent.dsa_tail[layer];
+    }
+    CHECK(count==101);
+    for(unsigned i=0;i<count;++i) {
+        CHECK(all[i]);
+        for(unsigned j=0;j<i;++j)CHECK(all[i]!=all[j]);
+    }
+}
+lie_status lie_glm53_gpu_kda(lie_glm53_gpu *g,lie_glm53_gpu_buffer *const *b,
+    uint32_t heads,lie_error *e) {
+    unsigned i=decode_kda_calls%34;
+    CHECK(scope_active && heads==64 && b);
+    CHECK(b[GLM_KDA_CONV]->bytes==9*8192*4 && b[GLM_KDA_STATE]->bytes==64*128*128*4);
+    remember_state(&persistent.kda_conv[i],b[GLM_KDA_CONV]);
+    remember_state(&persistent.kda_state[i],b[GLM_KDA_STATE]);
+    ++decode_kda_calls;++numeric_calls;GO("lie_glm53_gpu_kda");return LIE_OK;
+}
+lie_status lie_glm53_gpu_store_latent(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,
+    const lie_glm53_gpu_buffer *x,uint32_t position,uint32_t capacity,lie_error *e) {
+    unsigned i=decode_dsa_calls%11;
+    CHECK(scope_active && position==expected_position && position<capacity);
+    CHECK(out->bytes==capacity*1024ull && x->bytes==512*4);
+    remember_state(&persistent.dsa_latent[i],out);
+    ++decode_dsa_calls;++numeric_calls;GO("lie_glm53_gpu_store_latent");return LIE_OK;
+}
+lie_status lie_glm53_gpu_pool(lie_glm53_gpu *g,lie_glm53_gpu_buffer *pool,
+    lie_glm53_gpu_buffer *tail,const lie_glm53_gpu_buffer *raw,const lie_glm53_gpu_buffer *gate,
+    const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,const lie_glm53_gpu_buffer *ape,
+    uint32_t position,uint32_t capacity,lie_error *e) {
+    CHECK(decode_dsa_calls);unsigned i=(decode_dsa_calls-1)%11;
+    CHECK(scope_active && position==expected_position && position<capacity);
+    CHECK(pool->bytes==(capacity/4?capacity/4:1)*256ull && tail->bytes==4096);
+    remember_state(&persistent.dsa_pool[i],pool);remember_state(&persistent.dsa_tail[i],tail);
+    ++decode_pool_calls;++numeric_calls;GO("lie_glm53_gpu_pool");return LIE_OK;
+}
+lie_status lie_glm53_gpu_index(lie_glm53_gpu *g,lie_glm53_gpu_buffer *selected,
+    lie_glm53_gpu_buffer *scores,const lie_glm53_gpu_buffer *pool,
+    const lie_glm53_gpu_buffer *query,const lie_glm53_gpu_buffer *weights,
+    uint32_t visible,uint32_t capacity,lie_error *e) {
+    CHECK(decode_dsa_calls);unsigned i=(decode_dsa_calls-1)%11;
+    CHECK(scope_active && visible==expected_position+1 && visible<=capacity);
+    CHECK(selected->bytes==2051*4 && pool==persistent.dsa_pool[i]);
+    ++decode_index_calls;++numeric_calls;GO("lie_glm53_gpu_index");return LIE_OK;
+}
+lie_status lie_glm53_gpu_latent_attention(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,
+    const lie_glm53_gpu_buffer *q,const lie_glm53_gpu_buffer *cache,
+    const lie_glm53_gpu_buffer *ids,uint32_t visible,uint32_t capacity,lie_error *e) {
+    CHECK(decode_dsa_calls);unsigned i=(decode_dsa_calls-1)%11;
+    CHECK(scope_active && visible==expected_position+1 && visible<=capacity);
+    CHECK(cache==persistent.dsa_latent[i] && out->bytes==64*512*4 && q->bytes==64*512*4);
+    ++decode_attention_calls;++numeric_calls;GO("lie_glm53_gpu_latent_attention");return LIE_OK;
+}
 lie_status lie_glm53_gpu_write(lie_glm53_gpu *g,lie_glm53_gpu_buffer *x,
     const void *data,size_t n,lie_error *e) {
     CHECK(!scope_active && data && n<=x->bytes);++writes;GO("write");return LIE_OK;
@@ -263,7 +331,8 @@ lie_status lie_glm53_gpu_kda_prefill(lie_glm53_gpu *g,lie_glm53_gpu_buffer *cons
     uint32_t heads,uint32_t t,lie_error *e) {
     unsigned i=kda_calls%34;CHECK(scope_active && heads==64 && t==block_tokens);
     CHECK(b[GLM_KDA_STATE]->bytes==64*128*128*4 && b[GLM_KDA_CONV]->bytes==9*8192*4);
-    if(kda_state[i])CHECK(kda_state[i]==b[GLM_KDA_STATE]);else kda_state[i]=b[GLM_KDA_STATE];
+    remember_state(&persistent.kda_state[i],b[GLM_KDA_STATE]);
+    remember_state(&persistent.kda_conv[i],b[GLM_KDA_CONV]);
     ++kda_calls;if(cancel_on_kda)lie_glm53_session_cancel(active);
     GO("kda");return LIE_OK;
 }
@@ -276,12 +345,14 @@ lie_status lie_glm53_gpu_dsa_batch(lie_glm53_gpu *g,
         t==block_tokens && p+t<=cap && latent->bytes==cap*1024ull);
     CHECK(pool->bytes==(cap/4?cap/4:1)*256ull && tail->bytes==4096);
     CHECK(b[GB_SELECTED]->bytes>=t*2051ull*4);
-    if(dsa_state[i])CHECK(dsa_state[i]==latent);else dsa_state[i]=latent;
+    remember_state(&persistent.dsa_latent[i],latent);
+    remember_state(&persistent.dsa_pool[i],pool);remember_state(&persistent.dsa_tail[i],tail);
     ++dsa_calls;GO("dsa");return LIE_OK;
 }
 static void reset_recording(uint32_t position) {
     final_identity_action=final_identity_checks=0;
     decode_groups=decode_resets=0;
+    decode_kda_calls=decode_dsa_calls=decode_pool_calls=decode_index_calls=decode_attention_calls=0;
     inject_decode=late_cancel=failed_read=failed_drain=0;
     graph_calls=blocks=block_tokens=kda_calls=dsa_calls=route_calls=routed_calls=unique_calls=head_calls=0;
     fault_reads=logit_reads=writes=scope_begins=scope_ends=0;
@@ -294,7 +365,11 @@ static void reset_recording(uint32_t position) {
     inject_routed=inject_down=inject_heads=0;
     inject_hc=0;
     inject_direct=0;
-    memset(kda_state,0,sizeof(kda_state));memset(dsa_state,0,sizeof(dsa_state));
+    memset(&persistent,0,sizeof(persistent));
+}
+static void resume_recording(uint32_t position) {
+    state_bindings saved=persistent;
+    reset_recording(position);persistent=saved;
 }
 int main(int argc,char **argv) {
     CHECK(argc==2);lie_error e={{0}};lie_gguf_catalog *catalog=NULL;lie_glm53_model *model=NULL;
@@ -324,7 +399,7 @@ int main(int argc,char **argv) {
     CHECK(head_calls==1 && fault_reads==3 && logit_reads==1 && writes==6);
     CHECK(scope_begins==3 && scope_ends==3 && !scope_active);
     CHECK(lie_glm53_session_position(s)==4099 && output[0]==17 && live_handles==handles);
-    reset_recording(4099);
+    resume_recording(4099);
     CHECK(lie_glm53_session_prefill(s,tokens,7,output,154880,&e)==LIE_OK);
     CHECK(blocks==1 && kda_calls==34 && dsa_calls==11 && head_calls==1 &&
         lie_glm53_session_position(s)==4106 && live_handles==handles);
@@ -337,6 +412,48 @@ int main(int argc,char **argv) {
     CHECK(lie_glm53_session_prefill(s,tokens,3,output,154880,&e)==LIE_INVALID);
     CHECK(!graph_calls && output[0]==-123 && lie_glm53_session_position(s)==4106);
     tokens[2]=0;
+    CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !live_handles);
+    /* Keep every captured recurrent/conv/latent/pool/tail binding across phase
+     * changes, including the dense/indexed boundary and a one-token prefill.
+     * These are actual C17 invocations with mocked numerical bodies. */
+    CHECK(lie_glm53_session_open(model,4099,&s,&e)==LIE_OK);active=s;
+    reset_recording(0);unsigned phase_handles=live_handles,phase_allocations=allocations;
+    const unsigned steps[][3]={
+        {LIE_GLM53_PREFILL,2047,2047},{LIE_GLM53_DECODE,1,2048},
+        {LIE_GLM53_PREFILL,1,2049},{LIE_GLM53_DECODE,1,2050},
+        {LIE_GLM53_PREFILL,2,2052},{LIE_GLM53_PREFILL,2047,4099}
+    };
+    for(unsigned step=0;step<sizeof(steps)/sizeof(steps[0]);++step) {
+        uint32_t position=lie_glm53_session_position(s);
+        if(step)resume_recording(position);
+        int prefill=steps[step][0]==LIE_GLM53_PREFILL;
+        CHECK((prefill?lie_glm53_session_prefill(s,tokens,steps[step][1],output,154880,&e):
+            lie_glm53_session_step_phase(s,LIE_GLM53_DECODE,0,output,154880,&e))==LIE_OK);
+        CHECK(lie_glm53_session_position(s)==steps[step][2]);
+        if(!step)distinct_layer_states();
+        CHECK(!scope_active && scope_begins==1 && scope_ends==1);
+        CHECK(fault_reads==1 && logit_reads==1 && live_handles==phase_handles && allocations==phase_allocations);
+        if(prefill) {
+            CHECK(blocks==1 && block_tokens==steps[step][1] && kda_calls==34 && dsa_calls==11);
+            CHECK(!decode_groups && !decode_resets && !decode_kda_calls && !decode_dsa_calls);
+            CHECK(bf16_indexer_calls==(steps[step][2]>2048?44u:22u));
+        } else {
+            CHECK(!blocks && !kda_calls && !dsa_calls && !map_begins && !map_ends);
+            CHECK(decode_kda_calls==34 && decode_dsa_calls==11 && decode_pool_calls==11 &&
+                decode_index_calls==11 && decode_attention_calls==11);
+            CHECK(decode_groups==42 && decode_resets==1);
+        }
+        for(unsigned i=0;i<154880;++i)CHECK(output[i]==17.0f);
+        fprintf(stderr,"Shared frontier: %s count%u position%u; fixed KDA/DSA handles\n",
+            prefill?"PREFILL":"DECODE",steps[step][1],steps[step][2]);
+    }
+    unsigned completed_calls=graph_calls;
+    for(unsigned i=0;i<154880;++i)output[i]=-123;
+    CHECK(lie_glm53_session_prefill(s,tokens,1,output,154880,&e)==LIE_RESOURCE_LIMIT);
+    CHECK(lie_glm53_session_step_phase(s,LIE_GLM53_DECODE,0,output,154880,&e)==LIE_RESOURCE_LIMIT);
+    CHECK(graph_calls==completed_calls && lie_glm53_session_position(s)==4099 &&
+        live_handles==phase_handles && allocations==phase_allocations);
+    for(unsigned i=0;i<154880;++i)CHECK(output[i]==-123);
     CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !live_handles);
     /* Final publication gate: actual owner C17 prefill/decode paths, with
      * a concurrent cancel or identity failure after staging is complete.

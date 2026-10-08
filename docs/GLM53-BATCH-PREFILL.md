@@ -49,6 +49,15 @@ handle count and poison/reuse refusals pass after correction. Focused candidate/
 default CTest2/2 and native ASan/UBSan/LSan2/2 pass with leak detection and no
 suppressions. This adds no numerical code, device dispatch or workspace.
 [Local regression and precise host-only evidence](../config/glm53-publication-qualification.json).
+The subsequent host graph review also retains all persistent state references
+across public invocations, including prefill→decode→one-token prefill across2048,
+pool4 carry and context-full refusal. Decode KDA/latent/pool/index/attention
+mocks verify the same34/11 layer bindings and committed/visible positions.
+All101 mock handles are distinct and fixed; caller outputs, allocation count
+and scope completion pass in focused candidate/default and native sanitizer1/1.
+No production source changes. These are handle/invocation checks, not actual
+GPU state values or device memory disjointness.
+[Current shared-frontier host evidence](../config/glm53-phase-state-qualification.json).
 
 ## Resources and host qualification
 

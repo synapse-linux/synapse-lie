@@ -21,6 +21,10 @@ The subsequent prefill publication correction is first-party C17 cancellation
 policy and a native test-only identity link wrapper. It imports no numerical
 source and changes no stored format, selected kernel or GPU dispatch.
 [Native regression and correction](config/glm53-publication-qualification.json).
+The later mixed-phase coverage changes first-party native mocks only; it imports
+no numerical code and changes no production C17/HIP/ABI. Persistent mock handle/
+frontier checks do not qualify actual device state or model arithmetic.
+[Shared-frontier host scope](config/glm53-phase-state-qualification.json).
 
 The BF16/mHC batch slice reviews Qwen SmallGemm token grouping in the owned
 pinned Gufo kernels.hip.cpp and Gufo DeepSeek's HC scheduling at f783fedb.

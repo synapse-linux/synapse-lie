@@ -36,6 +36,14 @@ focused candidate/default and native sanitizers2/2 pass afterward. All logits/
 frontier sentinels and poison/refusal controls pass without GPU/model arithmetic.
 The optimized numerical graph and canonical benchmark are unchanged.
 [Regression and host-only qualification](../config/glm53-publication-qualification.json).
+The existing graph fixture now retains persistent references between public
+prefill/decode calls. A mixed sequence crosses2048, resumes a one-token prefill,
+carries pool4 state and verifies context-full refusal. All101 KDA/DSA mock
+handles are distinct/fixed with exact committed/visible positions and no new
+allocation. Focused candidate/default and native sanitizers1/1 pass.
+Production and benchmark sources are unchanged; actual numerical state,
+whole-model quality and performance still require GPU qualification.
+[Shared-frontier host-only receipt](../config/glm53-phase-state-qualification.json).
 
 The remaining scalar-style DSA attention now has a source-level load-reuse
 adaptation: each prefill CTA evaluates two query heads over the same selected

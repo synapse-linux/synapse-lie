@@ -22,6 +22,14 @@ Four native final-boundary cases cover concurrent cancellation and identity
 failure in decode and2048/2048/3 prefill. The old prefill case fails before the
 fix; focused candidate/default and native sanitizers2/2 pass after it.
 [Exact regression and publication evidence](../config/glm53-publication-qualification.json).
+The same graph fixture now preserves state references between whole public
+calls. Its mixed prefill/decode sequence checks all34 KDA recurrent/convolution
+and11 DSA latent/pool/tail handles, including one-token prefill across2048 and
+pool4 continuity. All101 mock handles are distinct and remain unchanged;
+committed/visible positions and context-full refusals are verified.
+Focused candidate/default and native sanitizer1/1 pass. These host invocations
+prove no numerical state bytes, GPU address disjointness or model quality.
+[Shared-frontier host coverage](../config/glm53-phase-state-qualification.json).
 The existing numerical fixture now prepares seven dedicated decode comparisons:
 full original vector intermediates/packing/ordered outputs, invalid IDs and
 sticky faults, and refusal before mutable writes. The active-map test requires

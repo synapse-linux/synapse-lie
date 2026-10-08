@@ -1,5 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash prefill/decode shared-frontier coverage added —2026-10-08.
+The existing graph fixture retained state references across blocks but reset
+them before a later suffix or decode call. It now preserves all34 KDA recurrent/
+convolution and11 DSA latent/pool/tail bindings across invocation resets.
+Scalar decode mocks inspect those same bindings and the exact committed/visible
+positions. A six-step prefill→decode→prefill sequence crosses2048, includes a
+one-token prefill and a pool4 group boundary, and fills context4099. Further
+prefill/decode admission refuses before any graph call or caller-output write.
+All101 persistent mock handles are non-null and distinct; each remains fixed.
+Full154880 output sentinels, constant allocation/handle counts and completed
+scopes pass. The later7-token suffix also retains prior state references.
+Focused candidate/default CTest1/1 and native ASan/UBSan/LSan1/1 pass with leak
+detection and no suppressions. Final graph3073391 checks; seven unchanged
+native executables and saved CLI/benchmark/numerical artifacts are hash-verified
+without rebuilding/rerunning. The earlier successful fixture source is retained
+before adding the distinct-handle assertions; both stages are recorded.
+Production C17/HIP, ABI, dispatch, kernel bodies and333 benchmark files are
+unchanged. Mock handles/positions are not actual numerical state or GPU regions.
+No GPU/model/remote access, new build tree or performance result. Owner hold
+and all-host GLM OWN NONE remain active.
+[Exact scope, source and local evidence](../config/glm53-phase-state-qualification.json).
+
 Final Flash prefill cancellation boundary corrected —2026-10-08.
 The whole-suffix prefill previously checked cancellation before its final finite/
 payload verification, leaving a cancellation inside that verification unnoticed

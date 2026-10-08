@@ -107,6 +107,8 @@ preparation and distinct down inputs; it adds no quantization or workspace.
 C17 drains and checks faults/finite staging before publishing logits/frontier.
 Prefill's final cancellation check now follows file identity validation;
 four native final-boundary cases preserve the complete caller output and position.
+The host graph also checks shared KDA/DSA handles across mixed prefill/decode
+calls and one-token prefill at the2048 boundary; numerical state remains unqualified.
 Focused host and native sanitizers2/2 pass. The existing numerical fixture
 prepares seven coupled decode cases against original vector launches, including
 packing, ordered output, invalid IDs and refusal before mutation. They compile

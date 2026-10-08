@@ -65,9 +65,16 @@ Six other unchanged native executables retain their hash-verified saved receipts
 The subsequent final-publication review adds four native concurrent-cancellation/
 identity-failure cases in decode and three-block prefill. Decode already has
 the final check; prefill now matches it after an actual failing regression.
-The graph now reports1953558/lifetime45; focused candidate/default and native
+That checkpoint reports graph1953558/lifetime45; focused candidate/default and native
 sanitizers2/2 pass. This changes no selected decode numerical body or dispatch.
 [Current publication evidence](../config/glm53-publication-qualification.json).
+The subsequent graph coverage preserves34 KDA and11 DSA state bindings across
+mixed prefill/decode public calls rather than resetting saved references.
+All101 mock handles are distinct/fixed through the2048 boundary, one-token
+prefill and context-full refusal. The graph reports3073391 checks; focused
+candidate/default and native sanitizer1/1 pass. Production source is unchanged;
+this qualifies no actual state values or decode speed.
+[Phase/shared-frontier evidence](../config/glm53-phase-state-qualification.json).
 
 Isolated original/candidate compiler output contains the same nine selected
 vector/quantizer kernels. All kernel LLVM bodies match after only attribute/
