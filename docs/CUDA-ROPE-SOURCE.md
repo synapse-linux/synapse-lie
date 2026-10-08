@@ -14,12 +14,17 @@ this arithmetic, separately in both kernels. This source increment gives
 both actual preparation/pooling paths the same implementation; it does not
 establish new instruction identity or performance parity.
 
-Position/text/offset/axis selection, partner shuffles, frequency lookup,
+At that checkpoint, position/text/offset/axis selection, partner shuffles, frequency lookup,
 normalization, store/quantization boundaries and numerical guards stay in
 the callers. Existing serial, storage and multi entry points reach the same
 helper. Kernel launches, GPU/HOST thread counts, C17 reactive submission and
 completion ownership, allocations, streams, barriers, public ABI and persisted
 State are unchanged. No new configuration or public math-mode option is added.
+
+The subsequent [complete producer conversion](CUDA-ROTARY-PRODUCERS-SOURCE.md)
+replaces those partner shuffles with original projected/cache partner loads and
+independent normalization/BF16 boundaries. The shared rotation helper itself
+remains unchanged. Generated correspondence and performance remain unaccepted.
 
 ## Compiler source boundary
 

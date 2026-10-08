@@ -8,6 +8,9 @@
 // Copyright (c) 2026 TensorFold contributors; Copyright (c) 2026 MiaAI-Lab.
 // See third_party/TensorFold-LICENSE and third_party/MiaAI-TensorFold-LICENSE.
 // C contracts, candidate ownership and numerical guards are LIE-owned.
+// Original _prep_row partner load/normalization is retained explicitly;
+// no normalized-channel shuffle replaces that producer. Native vector input
+// widths and installed math remain deferred acceptance gates.
 #include "lie/cuda_attn_prep.h"
 #include "attn_multi_tables.cuh"
 #include "kv_math.cuh"
@@ -18,6 +21,28 @@ namespace {
 __device__ float bf(float x) { return __bfloat162float(__float2bfloat16_rn(x)); }
 __device__ float div_full(float x,float y) { float z;asm("div.full.f32 %0, %1, %2;":"=f"(z):"f"(x),"f"(y));return z; }
 __device__ float root(float x) { float y;asm("sqrt.approx.ftz.f32 %0, %1;":"=f"(y):"f"(x));return y; }
+using bf16=__nv_bfloat16;
+__device__ __forceinline__ void projected4(float (&x)[4],const bf16 *p,bool live,bool &bad) {
+    uint2 input=make_uint2(0,0);
+    if(live) {
+        if(!((uintptr_t)p&7u))input=*(const uint2*)p;
+        else {const unsigned *v=(const unsigned*)p;input=make_uint2(v[0],v[1]);}
+    }
+#pragma unroll
+    for(unsigned i=0;i<4;++i) {
+        unsigned word=i<2?input.x:input.y;
+        x[i]=__bfloat162float(__ushort_as_bfloat16((unsigned short)(word>>((i&1u)*16))));
+        bad|=!isfinite(x[i]);
+    }
+}
+__device__ __forceinline__ void normalize4(float (&n)[4],float (&x)[4],
+        const float *weights,unsigned column,unsigned width,float inv,bool &bad) {
+#pragma unroll
+    for(unsigned i=0;i<4;++i) {
+        float weight=column+i<width?weights[column+i]:0;bad|=!isfinite(weight);
+        n[i]=bf(__fmul_rn(__fmul_rn(x[i],inv),weight));bad|=!isfinite(n[i]);
+    }
+}
 template<unsigned BITS,unsigned MODE>
 __device__ __forceinline__ void prep_row(lie_cuda_attn_prep_args a,unsigned pos) {
     static_assert((BITS==0 || BITS==8) && MODE<=2);
@@ -25,8 +50,7 @@ __device__ __forceinline__ void prep_row(lie_cuda_attn_prep_args a,unsigned pos)
     const __nv_bfloat16 *p=(const __nv_bfloat16*)a.projected.data+(size_t)r*13952;
     if (h==30) {
         float raw[4]={};bool bad=false;
-#pragma unroll
-        for (unsigned i=0;i<4;++i) if (t<32) { raw[i]=__bfloat162float(p[13824+t*4+i]);bad|=!isfinite(raw[i]); }
+        projected4(raw,p+13824+(t<32?t*4:0),t<32,bad);
         if (__syncthreads_or(bad)) { if (!t) atomicOr(status,LIE_ATTN_PREP_NUMERIC);return; }
 #pragma unroll
         for (unsigned i=0;i<4;++i) if (t<32) ((__nv_bfloat16*)a.index_keys.data)[(size_t)pos*128+t*4+i]=__float2bfloat16_rn(raw[i]);
@@ -34,15 +58,20 @@ __device__ __forceinline__ void prep_row(lie_cuda_attn_prep_args a,unsigned pos)
     }
     unsigned width=h<26?256:128,src=h<24?h*512:h<26?12288+(h-24)*256:13312+(h-26)*128;
     const float *w=(const float*)(h<24?a.q_scale.data:h<26?a.k_scale.data:a.i_scale.data);
-    float x[4],n[4];bool bad=false;
-#pragma unroll
-    for (unsigned i=0;i<4;++i) { unsigned d=t*4+i;x[i]=d<width?__bfloat162float(p[src+d]):0;bad|=!isfinite(x[i]); }
+    unsigned column=t*4;float x[4],n[4];bool bad=false;
+    projected4(x,p+src+(column<width?column:0),column<width,bad);
     float sum=__fadd_rn(__fmaf_rn(x[2],x[2],__fmaf_rn(x[0],x[0],__fmul_rn(x[1],x[1]))),__fmul_rn(x[3],x[3]));
     for (unsigned step=16;step;step/=2) sum=__fadd_rn(sum,__shfl_xor_sync(0xffffffffu,sum,step));
     __shared__ float sums[2];if (!(t%32)) sums[t/32]=sum;__syncthreads();sum=__fadd_rn(sums[0],sums[1]);
     float inv=div_full(1.0f,root(__fadd_rn(div_full(sum,(float)width),a.epsilon)));bad|=!isfinite(sum) || !isfinite(inv);
-#pragma unroll
-    for (unsigned i=0;i<4;++i) { unsigned d=t*4+i;float weight=d<width?w[d]:0;bad|=!isfinite(weight);n[i]=bf(__fmul_rn(__fmul_rn(x[i],inv),weight));bad|=!isfinite(n[i]); }
+    normalize4(n,x,w,column,width,inv,bad);
+    // Current original _prep_row reads projected partner values and weights
+    // after xn, then uses the same rinv with its own BF16 boundary. Masked
+    // indexer lanes never form a partner load beyond the logical head width.
+    unsigned partner=column<32?column+32:column<64?column-32:column;
+    float xp[4],xpn[4];
+    projected4(xp,p+src+(column<width?partner:0),column<width,bad);
+    normalize4(xpn,xp,w,partner,width,inv,bad);
     long long positions[3]={(long long)pos,(long long)pos,(long long)pos};
     if constexpr(MODE==1) { long long v=(long long)pos+*(const int*)a.delta.data;positions[0]=positions[1]=positions[2]=v; }
     else if constexpr(MODE==2) for (unsigned i=0;i<3;++i) positions[i]=((const int*)a.rope.data)[(size_t)pos*3+i];
@@ -50,7 +79,7 @@ __device__ __forceinline__ void prep_row(lie_cuda_attn_prep_args a,unsigned pos)
     float rotated[4];
 #pragma unroll
     for (unsigned i=0;i<4;++i) {
-        unsigned d=t*4+i,j=d%32,partner=t<8?t+8:t<16?t-8:t%32;float other=__shfl_sync(0xffffffffu,n[i],partner);
+        unsigned d=column+i,j=d%32;float other=xpn[i];
         float value=n[i];
         if (d<64) {
             long long position=positions[0];
@@ -69,8 +98,7 @@ __device__ __forceinline__ void prep_row(lie_cuda_attn_prep_args a,unsigned pos)
 #pragma unroll
         for (unsigned i=0;i<4;++i) { rotated[i]=bf(rotated[i]);bad|=!isfinite(rotated[i]); }
     } else if (h>=24 && h<26) {
-#pragma unroll
-        for (unsigned i=0;i<4;++i) { values[i]=__bfloat162float(p[12800+(h-24)*256+t*4+i]);bad|=!isfinite(values[i]); }
+        projected4(values,p+12800+(h-24)*256+column,true,bad);
         if constexpr(BITS) { ks=lie_kv::quant8(rotated,kc,bad);vs=lie_kv::quant8(values,vc,bad);scale_bad=!isfinite(__half2float(ks)) || !isfinite(__half2float(vs)); }
     }
     unsigned fault=(bad?LIE_ATTN_PREP_NUMERIC:0)|(rotary_bad?LIE_ATTN_PREP_ROTARY:0)|(scale_bad?LIE_ATTN_PREP_SCALE:0);

@@ -6,6 +6,12 @@ rotary MODE across standalone/guarded/multi/storage dispatch, retaining the
 existing stream/loan contract. It is uncompiled/unrun; historical results
 below retain their original scope. Builds and tests remain postponed.
 
+The later [complete producer source](CUDA-ROTARY-PRODUCERS-SOURCE.md) restores
+original projected-partner reads and independent normalization/BF16 rounding
+before RoPE, replacing the preceding normalized-channel shuffle. Four-channel
+vector input preserves public aligned4 loans. Current generated/numerical and
+performance acceptance remains open; these changes are uncompiled/unrun.
+
 The optional `lie_cuda_attn_prep` numerical library prepares projected Q/K/V
 and indexer rows through a checked C17 interface. It implements RMSNorm,
 rotate-half RoPE and optional H32/int8 cache encoding without importing the

@@ -73,6 +73,10 @@ actual generated-code and performance acceptance are deferred.
 Preparation and QSA pooling now share the same RoPE numerical helper, retaining
 the existing math binding and rounding. Actual compiler/range/FTZ correspondence
 remains unqualified; [source scope](docs/CUDA-ROPE-SOURCE.md).
+Preparation/pooling now also restore complete original partner reads and
+independent normalization/BF16 boundaries before that rotary helper. Native
+vector input preserves aligned4 loans and the existing score arithmetic/layout.
+Source is uncompiled/unrun; [producer scope](docs/CUDA-ROTARY-PRODUCERS-SOURCE.md).
 Selected PLE and attention now restore original compile-time model constants
 and native serial storage selects the current BF16 chunk operand order used
 by multi. Source remains uncompiled/unqualified; tests are postponed.

@@ -8,6 +8,13 @@ do not qualify this checkpoint; builds and tests remain postponed.
 The later [shared RoPE helper](CUDA-ROPE-SOURCE.md) preserves the existing
 native math sequence and binding; generated trig/FTZ acceptance remains open.
 
+The subsequent [complete producer source](CUDA-ROTARY-PRODUCERS-SOURCE.md)
+restores original partner-cache rereading, ordered four-row mean and independent
+normalization/BF16 rounding before RoPE. Native four/eight-channel input vectors
+and pooled output preserve public aligned4 loans; score arithmetic/layout stay.
+These source changes are uncompiled/unrun and inherit no historical
+qualification or measured throughput gain.
+
 The [current algorithm restoration](ALGORITHM-PARITY.md) pools each prepared
 prompt piece once, then scores/selects/attends each bounded window to its own
 end. Separate pool/rows entries preserve caller-owned status, spans and stream.

@@ -206,6 +206,12 @@ the actual-client checklist above; they do not replace its acceptance gates.
   BF16 boundary. Native math binding and reactive/resource ownership stay.
 - [ ] Actual original/native trig flag, instruction, range and FTZ acceptance;
   compiler source names alone do not prove the same generated algorithm.
+- [x] Complete original preparation/pooling partner producers: projected/cache
+  rereads, ordered four-row partner mean and independent scale/BF16 boundaries
+  before the existing shared RoPE helper. Native four/eight-channel vector
+  inputs preserve aligned4 loans and score reduction/head order. Source is
+  uncompiled/unrun; actual access widths, math/resources and model parity remain
+  deferred. No throughput improvement is claimed.
 - [x] Original embedding `[rows,D/32]` one-warp geometry and constant copy counts,
   selected D2560; unchanged affine4 FMA/BF16 and group fault contract.
 - [x] Separate/fused HC writeback mode and selected D2560/S4/slots11/partial

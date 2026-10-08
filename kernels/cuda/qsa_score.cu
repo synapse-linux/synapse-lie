@@ -8,6 +8,9 @@
 // Copyright (c) 2026 TensorFold contributors; Copyright (c) 2026 MiaAI-Lab.
 // See third_party/TensorFold-LICENSE and third_party/MiaAI-TensorFold-LICENSE.
 // C ownership, absolute rotary history and fault guards are LIE's.
+// Complete pooling mean/partner/normalization flow follows current _pool_block;
+// native vector producers preserve public aligned4 loans. Exact generated
+// original/native access widths and math remain deferred acceptance gates.
 #include "lie/cuda_qsa_score.h"
 #include "attn_multi_tables.cuh"
 #include "rope_math.cuh"
@@ -18,6 +21,57 @@ namespace {
 __device__ float bf(float x) { return __bfloat162float(__float2bfloat16_rn(x)); }
 __device__ float full_div(float x,float y) { float z;asm("div.full.f32 %0, %1, %2;":"=f"(z):"f"(x),"f"(y));return z; }
 __device__ float root(float x) { float y;asm("sqrt.approx.ftz.f32 %0, %1;":"=f"(y):"f"(x));return y; }
+using bf16=__nv_bfloat16;
+// Four/eight BF16 channels per existing pool/score lane. The C span contract
+// remains aligned4, including borrowed views; no wider caller alignment is
+// imposed and no access reaches beyond its validated logical channel extent.
+__device__ __forceinline__ uint2 load4(const bf16 *p) {
+    if(!((uintptr_t)p&7u))return *(const uint2*)p;
+    const unsigned *v=(const unsigned*)p;return make_uint2(v[0],v[1]);
+}
+__device__ __forceinline__ uint4 load8(const bf16 *p) {
+    if(!((uintptr_t)p&15u))return *(const uint4*)p;
+    const unsigned *v=(const unsigned*)p;return make_uint4(v[0],v[1],v[2],v[3]);
+}
+__device__ __forceinline__ float component(uint2 v,unsigned i) {
+    unsigned word=i<2?v.x:v.y;
+    return __bfloat162float(__ushort_as_bfloat16((unsigned short)(word>>((i&1u)*16))));
+}
+__device__ __forceinline__ float component(uint4 v,unsigned i) {
+    unsigned word=i<2?v.x:i<4?v.y:i<6?v.z:v.w;
+    return __bfloat162float(__ushort_as_bfloat16((unsigned short)(word>>((i&1u)*16))));
+}
+__device__ __forceinline__ void pool_mean(float (&x)[4],const bf16 *keys,
+        unsigned first,unsigned column,bool &bad) {
+    uint2 inputs[4];
+#pragma unroll
+    for(unsigned k=0;k<4;++k)inputs[k]=load4(keys+(size_t)(first+k)*128+column);
+#pragma unroll
+    for(unsigned i=0;i<4;++i) {
+        float sum=component(inputs[0],i);bad|=!isfinite(sum);
+#pragma unroll
+        for(unsigned k=1;k<4;++k) {
+            float v=component(inputs[k],i);bad|=!isfinite(v);sum=__fadd_rn(sum,v);
+        }
+        x[i]=bf(full_div(sum,4.0f));bad|=!isfinite(x[i]);
+    }
+}
+__device__ __forceinline__ void pool_norm(float (&n)[4],float (&x)[4],
+        const float *scale,unsigned column,float inv,bool &bad) {
+#pragma unroll
+    for(unsigned i=0;i<4;++i) {
+        float w=scale[column+i];bad|=!isfinite(w);
+        n[i]=bf(__fmul_rn(__fmul_rn(x[i],inv),w));bad|=!isfinite(n[i]);
+    }
+}
+__device__ __forceinline__ void store4(bf16 *p,float (&v)[4]) {
+    unsigned bits[4];
+#pragma unroll
+    for(unsigned i=0;i<4;++i)bits[i]=__bfloat16_as_ushort(__float2bfloat16_rn(v[i]));
+    uint2 packed=make_uint2(bits[0]|(bits[1]<<16),bits[2]|(bits[3]<<16));
+    if(!((uintptr_t)p&7u))*(uint2*)p=packed;
+    else {unsigned *words=(unsigned*)p;words[0]=packed.x;words[1]=packed.y;}
+}
 template<unsigned MODE>
 __device__ __forceinline__ void pool_block(lie_cuda_qsa_score_args a,unsigned p0,unsigned i,const unsigned *upstream) {
     static_assert(MODE<=2);
@@ -26,19 +80,19 @@ __device__ __forceinline__ void pool_block(lie_cuda_qsa_score_args a,unsigned p0
     if (upstream && *upstream) { if (!lane) atomicOr(status,LIE_QSA_POOL_UPSTREAM);return; }
     if (p0>a.context || a.rows>a.context-p0) { if (!lane) atomicOr(status,LIE_QSA_POOL_POSITION);return; }
     unsigned b=p0/4+i,first=b*4;if (first+4>p0+a.rows) return;
-    float x[4],n[4];bool bad=false;const __nv_bfloat16 *keys=(const __nv_bfloat16*)a.keys.data;
-#pragma unroll
-    for (unsigned i=0;i<4;++i) {
-        unsigned d=lane*4+i;float sum=__bfloat162float(keys[(size_t)first*128+d]);bad|=!isfinite(sum);
-#pragma unroll
-        for (unsigned k=1;k<4;++k) { float v=__bfloat162float(keys[(size_t)(first+k)*128+d]);bad|=!isfinite(v);sum=__fadd_rn(sum,v); }
-        x[i]=bf(full_div(sum,4.0f));bad|=!isfinite(x[i]);
-    }
+    unsigned column=lane*4;
+    float x[4],n[4];bool bad=false;const bf16 *keys=(const bf16*)a.keys.data;
+    pool_mean(x,keys,first,column,bad);
     float ss=__fadd_rn(__fmaf_rn(x[2],x[2],__fmaf_rn(x[0],x[0],__fmul_rn(x[1],x[1]))),__fmul_rn(x[3],x[3]));
     for (unsigned step=16;step;step/=2) ss=__fadd_rn(ss,__shfl_xor_sync(0xffffffffu,ss,step));
     float inv=full_div(1.0f,root(__fadd_rn(full_div(ss,128.0f),a.epsilon)));bad|=!isfinite(ss) || !isfinite(inv);
-#pragma unroll
-    for (unsigned i=0;i<4;++i) { float w=((const float*)a.scale.data)[lane*4+i];bad|=!isfinite(w);n[i]=bf(__fmul_rn(__fmul_rn(x[i],inv),w));bad|=!isfinite(n[i]); }
+    pool_norm(n,x,(const float*)a.scale.data,column,inv,bad);
+    // Original _pool_block rereads the partner's four cache rows, averages
+    // them and applies the same rinv plus its own weights/BF16 boundary. Do
+    // not substitute a shuffle of the already normalized local channel.
+    unsigned partner=column<32?column+32:column<64?column-32:column;
+    float xp[4],xpn[4];pool_mean(xp,keys,first,partner,bad);
+    pool_norm(xpn,xp,(const float*)a.scale.data,partner,inv,bad);
     long long positions[3]={(long long)first,(long long)first,(long long)first};
     if constexpr(MODE==LIE_QSA_ROPE_OFFSET) {
         long long p=(long long)first+*(const int*)a.delta.data;positions[0]=positions[1]=positions[2]=p;
@@ -49,8 +103,7 @@ __device__ __forceinline__ void pool_block(lie_cuda_qsa_score_args a,unsigned p0
     float out[4];
 #pragma unroll
     for (unsigned i=0;i<4;++i) {
-        unsigned d=lane*4+i,j=d%32,partner=lane<8?lane+8:lane<16?lane-8:lane;
-        float other=__shfl_sync(0xffffffffu,n[i],partner),v=n[i];
+        unsigned d=column+i,j=d%32;float other=xpn[i],v=n[i];
         if (d<64) {
             long long position=positions[0];
             if constexpr(MODE==LIE_QSA_ROPE_AXES) {
@@ -65,8 +118,7 @@ __device__ __forceinline__ void pool_block(lie_cuda_qsa_score_args a,unsigned p0
     unsigned fault=__any_sync(0xffffffffu,bad)?LIE_QSA_POOL_NUMERIC:0;
     if (rotary_bad) fault|=LIE_QSA_POOL_ROTARY;
     if (fault) { if (!lane) atomicOr(status,fault);return; }
-#pragma unroll
-    for (unsigned i=0;i<4;++i) ((__nv_bfloat16*)a.pooled.data)[(size_t)b*128+lane*4+i]=__float2bfloat16_rn(out[i]);
+    store4((bf16*)a.pooled.data+(size_t)b*128+column,out);
 }
 template<unsigned MODE> __global__ void pool(lie_cuda_qsa_score_args a,const unsigned *upstream) {
     pool_block<MODE>(a,*(const unsigned*)a.position.data,blockIdx.x,upstream);
@@ -131,18 +183,19 @@ __global__ void scores(lie_cuda_qsa_score_args a,unsigned stride,const unsigned 
 #pragma unroll
     for (unsigned r=0;r<8;++r) {
         unsigned block=b+r*8;
+        uint4 input=block<complete?load8((const bf16*)a.pooled.data+(size_t)block*128+lane*8):make_uint4(0,0,0,0);
 #pragma unroll
         for (unsigned i=0;i<8;++i) {
-            key[r][i]=block<complete?__bfloat162float(((const __nv_bfloat16*)a.pooled.data)[(size_t)block*128+lane*8+i]):0.0f;
+            key[r][i]=component(input,i);
             bad[r]|=!isfinite(key[r][i]);
         }
     }
 #pragma unroll
     for (unsigned h=0;h<4;++h) {
-        const __nv_bfloat16 *q=(const __nv_bfloat16*)a.queries.data+((size_t)row*4+h)*128+lane*8;
+        uint4 input=load8((const bf16*)a.queries.data+((size_t)row*4+h)*128+lane*8);
         float query[8];bool query_bad=false;
 #pragma unroll
-        for (unsigned i=0;i<8;++i) { query[i]=__bfloat162float(q[i]);query_bad|=!isfinite(query[i]); }
+        for (unsigned i=0;i<8;++i) { query[i]=component(input,i);query_bad|=!isfinite(query[i]); }
 #pragma unroll
         for (unsigned r=0;r<8;++r) {
             float dot=0;bad[r]|=query_bad;

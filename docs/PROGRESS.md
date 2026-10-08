@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original preparation and QSA partner producers — 2026-10-08
+
+Following `54760ef5`, preparation and pooling restore the original explicit
+partner producer before RoPE. Preparation rereads projected partner channels
+and weights; pooling rereads/averages all four partner cache rows. Both apply
+the same reciprocal norm with an independent weight/BF16 boundary, replacing
+the preceding normalized-channel shuffle. Four-channel preparation/pool vectors,
+eight-channel score vectors and the pooled output preserve public aligned4
+loans. Existing RMS/score arithmetic, shared rotary helper, BITS/MODE dispatch,
+kernel grids/shared arrays and fault publication stay.
+
+Actual serial/storage/multi callers reach these shared private bodies through
+the same C17 reactive block composition. Ownership, workers, allocations,
+streams, public ABI and separate MTP/vision integration stay. No
+configuration/build/preparation/test/sanitizer/SDK/GPU/model/remote process ran;
+all tests remain postponed. Current access packing/math/FTZ/resources, full-model
+numerical parity and repeated matched performance remain unaccepted.
+[Complete source scope](CUDA-ROTARY-PRODUCERS-SOURCE.md). Earlier receipts retain
+their recorded identities.
+
 ## Attention KV8 complete raw producer source — 2026-10-08
 
 Following `7cea2b50`, KV8 converts complete raw-code and F16-scale tiles into
