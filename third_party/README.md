@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+Shared C17 prompt normalization now translates TensorFold v0.6.1
+`server/messages.py` at `17c73e189f5e6a5304cda7ea37f086f9c49b4788`.
+`src/prompt_messages.c` retains MIT AND Apache-2.0 plus the original capsule
+LICENSE/NOTICE. Public contracts/native ownership are MIT. The existing C JSON
+reader/serializer is extracted into `json_document.c` for grammar and prompt
+input; original CPython numerical source/licenses and arithmetic bindings stay.
+No new SDK/interpreter/JSON-C dependency is installed or required by these
+components. Source is uncompiled/unselected and checks remain postponed.
+[Current source scope](../docs/PROMPT-MESSAGES-SOURCE.md),
+[source identities](tensorfold-prompt-messages-source-audit.json).
+
 Current selected MoE constants/parallel weights and standalone combination
 geometry derive from v0.6.1 `cuda/moe.py` at
 17c73e189f5e6a5304cda7ea37f086f9c49b4788. The numerical file retains

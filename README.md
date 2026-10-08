@@ -118,6 +118,10 @@ tokenizer metadata, original Unicode streaming windows and token-by-token stop
 bodies. It is uncompiled/unselected; actual model metadata, prompt encoding,
 templates and client integration remain open. [Decoder](docs/TOKENIZER-DECODE-SOURCE.md),
 [streaming/stopping](docs/TOKENIZER-STREAM-SOURCE.md).
+Original prompt-message normalization and the late-system template probe now
+have shared C17 bodies, using the JSON parser/serializer extracted from grammar
+input. Source is uncompiled/unselected; rendering, encoding and actual client
+integration remain. [Scope](docs/PROMPT-MESSAGES-SOURCE.md).
 Embedding now uses the original one-group/one-warp grid, and shared HC residual,
 RMS and stream-add source retain selected original constants. These changes
 are uncompiled/unrun; [scope and deferred gates](docs/CUDA-EMBEDDING-HC-SOURCE.md).

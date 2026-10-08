@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original structured request admission — source WIP
 
+The later source-only [prompt normalization increment](PROMPT-MESSAGES-SOURCE.md)
+extracts existing syntax, Unicode, duplicate grouping, number reading and JSON
+formatting into `json_document.c`, shared with prompt-message admission. Grammar
+whole-body/schema-string readers use private adapters; public options, original
+two-body decoded ceiling, constraint precedence and owner/loan policy stay.
+This new extraction is uncompiled/unrun; earlier results below qualify their
+recorded source only. All new parser/lifetime checks remain postponed.
+
 The shared C17 `lie_grammar_request` library supplies original TensorFold v0.6.1
 `engine/grammar.py` field selection, readers and required-tool refusal. The
 actual collective benchmark selects it with `--grammar-fields FILE`; the model

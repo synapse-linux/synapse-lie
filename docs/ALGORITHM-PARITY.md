@@ -263,6 +263,13 @@ the actual-client checklist above; they do not replace its acceptance gates.
 
 ### Source completion before the grouped test campaign
 
+- [x] Shared C17 original prompt-message normalization, leading instruction
+  merge, late role mapping, text/visual-part guards and caller-preserving metadata
+  projections; tool-argument object conversion follows message normalization.
+  Exact sentinel probe body is present; actual template/client selection remains.
+- [x] Existing native JSON syntax/Unicode/duplicate/numeric reader and serializer
+  extracted into a shared C17 component used by grammar and prompt-message input.
+  Original grammar capacity/precedence stays; new source is uncompiled/unrun.
 - [x] Shared C17 BPE/ByteLevel output-decoder bodies, actual metadata reader,
   added-ID precedence/unknown-ID omission, whole-token fallback and joined
   UTF8 replacement. Per-decode complete byte production, explicit raw workspace,
@@ -295,6 +302,7 @@ integration belongs to the separate forks and does not close these text gates.
 [Original artifact ownership and exact remaining scope](ORIGINAL-ARTIFACTS.md).
 [Shared native output decoding and remaining frontend work](TOKENIZER-DECODE-SOURCE.md).
 [Original streaming and stopping source](TOKENIZER-STREAM-SOURCE.md).
+[Original prompt normalization and shared JSON source](PROMPT-MESSAGES-SOURCE.md).
 [Reviewed source correspondence and remaining audit](ORIGINAL-SERIAL-SOURCE-AUDIT.md).
 [Current original prefill variants](CUDA-QMM-PREFILL-V061.md).
 [Shared kernel setup ownership](KERNEL-SETUP.md).

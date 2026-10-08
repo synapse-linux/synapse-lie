@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original tokenizer and numerical artifact input — source only
 
+The later [shared prompt normalization](PROMPT-MESSAGES-SOURCE.md) increment
+adds original message/tool-argument/probe bodies and extracts shared native JSON
+reading from grammar ownership. Actual template/render/encoder/client selection
+is still incomplete; the artifact-loader checkpoint is not broader qualification.
+
 The subsequent [native output-decoder increment](TOKENIZER-DECODE-SOURCE.md)
 adds shared C17 BPE/ByteLevel decoding bodies, metadata ownership and original
 streaming/stop bodies. It is uncompiled/unselected; actual rendering/encoding/client/HTTP integration

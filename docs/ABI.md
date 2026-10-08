@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Additive `prompt_messages.h` ABI1 owns counted message/request JSON admission,
+original normalized message output, source-only status and the late-system
+render probe. Raw input is copied; normalized JSON stays borrowed through close.
+Options explicitly admit all metadata/decoded/output/numerical scratch ceilings.
+Native template input borrows an internal immutable value graph. Optional JSON
+export is materialized only on get; zero output capacity disables that projection.
+The private shared JSON tree replaces grammar-local parsing without changing
+existing public grammar layouts or request precedence. Actual model/HTTP/State
+ABIs stay; source is uncompiled/unselected. [Contract](PROMPT-MESSAGES-SOURCE.md).
+
 Additive `tokenizer_decode.h`/`tokenizer_stream.h` ABI1 provides shared C17
 metadata, ByteLevel decode, Unicode streaming and stop ownership. Raw/before/
 after/tail/output buffers are disjoint counted caller loans; no upstream SDK

@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+Prompt normalization owns immutable input copies and transformed message fields,
+not model/KV State. Leading merge precedes tool-argument normalization; later
+instruction role comes from the actual template probe. Source keeps input field
+values/order and retires all views before creator close. No prompt-token/cache
+identity is established until native rendering/encoding is integrated and
+qualified. Existing reactive credit/commit/worker policy stays. Source remains
+uncompiled/unselected. [Frontend ownership](PROMPT-MESSAGES-SOURCE.md).
+
 Shared native text streams retain generated IDs and visible text with original
 prefix/read windows; these are reply frontiers, separate from model/KV State.
 EOS filtering precedes stream history extension, while stop-tail slicing uses

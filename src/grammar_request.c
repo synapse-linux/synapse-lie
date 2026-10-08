@@ -3,20 +3,22 @@
  * Counted JSON transport admission is separate from inference/HTTP policy. */
 #include "lie/grammar_request.h"
 #include "json_float.h"
+#include "json_document_internal.h"
 #include <limits.h>
 #include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#define NONE UINT32_MAX
-typedef enum {OBJECT,ARRAY,STRING,INTEGER,FLOAT,TRUE_VALUE,FALSE_VALUE,NULL_VALUE} value_kind;
-typedef struct {
-    value_kind kind;
-    uint32_t first,next,selected,duplicate,zero;
-    size_t key,key_bytes,text,text_bytes;
-    const char *integer;
-    char floating[32];
-} value;
+typedef jp_value value;
+#define NONE JP_NONE
+#define OBJECT JP_OBJECT
+#define ARRAY JP_ARRAY
+#define STRING JP_STRING
+#define INTEGER JP_INTEGER
+#define FLOAT JP_FLOAT
+#define TRUE_VALUE JP_TRUE
+#define FALSE_VALUE JP_FALSE
+#define NULL_VALUE JP_NULL
 struct lie_grammar_request {
     pthread_t owner;
     lie_grammar_request_options options;
@@ -29,13 +31,6 @@ struct lie_grammar_request {
     lie_grammar_spec spec;
     const char *field;
 };
-typedef struct {
-    lie_grammar_request *owner;
-    const char *text;
-    size_t bytes,at;
-    lie_status result;
-    lie_error *error;
-} parser;
 static lie_status fail(lie_error *e,lie_status r,const char *m) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",m);
     return r;
@@ -72,297 +67,34 @@ lie_status lie_grammar_request_plan(const lie_grammar_request_options *o,size_t 
     if(n>SIZE_MAX || n>o->metadata_budget_bytes)return fail(e,LIE_RESOURCE_LIMIT,"Grammar request metadata ceiling exceeded");
     *out=(size_t)n;return LIE_OK;
 }
-static void invalid(parser *s,const char *m) {
-    if(s->result==LIE_OK)s->result=fail(s->error,LIE_INVALID,m);
+static jp_tree tree(lie_grammar_request *p) {
+    return (jp_tree){.options={p->options.maximum_nodes,p->options.maximum_depth,p->options.maximum_body_bytes,p->options.maximum_number_bytes,p->options.maximum_body_bytes*2},
+        .nodes=p->nodes,.decoded_bytes=p->decoded_bytes,.values=p->values,.sort=p->sort,.sort_scratch=p->sort_scratch,
+        .decoded=p->decoded,.number=p->number,.floats=p->floats};
 }
-static void limited(parser *s,const char *m) {
-    if(s->result==LIE_OK)s->result=fail(s->error,LIE_RESOURCE_LIMIT,m);
-}
-static void whitespace(parser *s) {
-    while(s->at<s->bytes) {
-        char c=s->text[s->at];
-        if(c!=' ' && c!='\t' && c!='\n' && c!='\r')break;
-        ++s->at;
-    }
-}
-/* Counted Unicode scalar decoding; never use locale or NUL-terminated keys. */
-static int scalar(const char *text,size_t n,size_t *at,uint32_t *out) {
-    if(*at>=n)return 0;
-    const unsigned char *p=(const unsigned char *)text;
-    uint32_t c=p[(*at)++],minimum=0;unsigned more=0;
-    if(c<128){*out=c;return 1;}
-    if(c>=0xc2 && c<=0xdf){c&=31;more=1;minimum=0x80;}
-    else if(c>=0xe0 && c<=0xef){c&=15;more=2;minimum=0x800;}
-    else if(c>=0xf0 && c<=0xf4){c&=7;more=3;minimum=0x10000;}
-    else return 0;
-    if(more>n-*at)return 0;
-    while(more--) {unsigned b=p[(*at)++];if((b&0xc0)!=0x80)return 0;c=(c<<6)|(b&63);}
-    if(c<minimum || c>0x10ffff || (c>=0xd800 && c<=0xdfff))return 0;
-    *out=c;return 1;
-}
-static int append_decoded(parser *s,const char *text,size_t n) {
-    lie_grammar_request *p=s->owner;size_t maximum=p->options.maximum_body_bytes*2;
-    if(n>maximum-p->decoded_bytes){limited(s,"Grammar request decoded-text ceiling exceeded");return 0;}
-    memcpy(p->decoded+p->decoded_bytes,text,n);p->decoded_bytes+=n;return 1;
-}
-static int hex4(parser *s,uint32_t *out) {
-    if(s->bytes-s->at<4){invalid(s,"Invalid \\uXXXX escape");return 0;}
-    uint32_t c=0;
-    for(unsigned i=0;i<4;++i) {
-        unsigned char b=(unsigned char)s->text[s->at++];unsigned v;
-        if(b>='0' && b<='9')v=b-'0';
-        else if(b>='a' && b<='f')v=b-'a'+10;
-        else if(b>='A' && b<='F')v=b-'A'+10;
-        else {invalid(s,"Invalid \\uXXXX escape");return 0;}
-        c=(c<<4)|v;
-    }
-    *out=c;return 1;
-}
-static int string(parser *s,size_t *offset,size_t *length) {
-    lie_grammar_request *p=s->owner;
-    if(s->at==s->bytes || s->text[s->at++]!='"'){invalid(s,"Expecting string");return 0;}
-    *offset=p->decoded_bytes;
-    while(s->at<s->bytes && s->result==LIE_OK) {
-        unsigned char c=(unsigned char)s->text[s->at++];
-        if(c=='"'){*length=p->decoded_bytes-*offset;return 1;}
-        if(c<32){invalid(s,"Invalid control character at");break;}
-        if(c=='\\') {
-            if(s->at==s->bytes)break;
-            char escaped=s->text[s->at++],b=0;
-            if(escaped=='"' || escaped=='\\' || escaped=='/')b=escaped;
-            else if(escaped=='b')b='\b';else if(escaped=='f')b='\f';
-            else if(escaped=='n')b='\n';else if(escaped=='r')b='\r';else if(escaped=='t')b='\t';
-            else if(escaped=='u') {
-                uint32_t code=0;if(!hex4(s,&code))return 0;
-                if(code>=0xd800 && code<=0xdbff) {
-                    if(s->bytes-s->at>=6 && s->text[s->at]=='\\' && s->text[s->at+1]=='u') {
-                        size_t saved=s->at;s->at+=2;uint32_t low=0;
-                        if(!hex4(s,&low))return 0;
-                        if(low>=0xdc00 && low<=0xdfff)code=0x10000+((code-0xd800)<<10)+(low-0xdc00);
-                        else s->at=saved;
-                    }
-                }
-                if(code>=0xd800 && code<=0xdfff) {
-                    s->result=fail(s->error,LIE_UNSUPPORTED,"Lone JSON surrogates are unsupported at the counted UTF8 grammar ABI");return 0;
-                }
-                char utf8[4];size_t n;
-                if(code<128){utf8[0]=(char)code;n=1;}
-                else if(code<0x800){utf8[0]=(char)(0xc0|(code>>6));utf8[1]=(char)(0x80|(code&63));n=2;}
-                else if(code<0x10000){utf8[0]=(char)(0xe0|(code>>12));utf8[1]=(char)(0x80|((code>>6)&63));utf8[2]=(char)(0x80|(code&63));n=3;}
-                else {utf8[0]=(char)(0xf0|(code>>18));utf8[1]=(char)(0x80|((code>>12)&63));utf8[2]=(char)(0x80|((code>>6)&63));utf8[3]=(char)(0x80|(code&63));n=4;}
-                if(!append_decoded(s,utf8,n))return 0;
-                continue;
-            }
-            else {invalid(s,"Invalid \\escape");return 0;}
-            if(!append_decoded(s,&b,1))return 0;
-        }
-        else if(c<128){char b=(char)c;if(!append_decoded(s,&b,1))return 0;}
-        else {
-            size_t begin=s->at-1,end=begin;uint32_t code;
-            if(!scalar(s->text,s->bytes,&end,&code)){invalid(s,"Invalid UTF8 in JSON string");return 0;}
-            if(!append_decoded(s,s->text+begin,end-begin))return 0;
-            s->at=end;
-        }
-    }
-    invalid(s,"Unterminated string starting at");return 0;
-}
-static int same(lie_grammar_request *p,size_t a,size_t an,size_t b,size_t bn) {
-    return an==bn && !memcmp(p->decoded+a,p->decoded+b,an);
-}
-static int key_compare(lie_grammar_request *,value *,value *);
-/* Fixed shared admission scratch, stable key order. This avoids quadratic
- * duplicate-key/unknown-field scans on large schemas without global state. */
-static size_t sorted_children(lie_grammar_request *p,uint32_t object) {
-    size_t n=0;
-    for(uint32_t i=p->values[object].first;i!=NONE;i=p->values[i].next)p->sort[n++]=i;
-    uint32_t *input=p->sort,*output=p->sort_scratch;
-    for(size_t width=1;width<n;width*=2) {
-        for(size_t left=0;left<n;left+=width*2) {
-            size_t middle=left+width;if(middle>n)middle=n;
-            size_t right=middle+width;if(right>n)right=n;
-            size_t a=left,b=middle,at=left;
-            while(a<middle && b<right) {
-                if(key_compare(p,&p->values[input[a]],&p->values[input[b]])<=0)output[at++]=input[a++];
-                else output[at++]=input[b++];
-            }
-            while(a<middle)output[at++]=input[a++];
-            while(b<right)output[at++]=input[b++];
-        }
-        uint32_t *temporary=input;input=output;output=temporary;
-    }
-    if(input!=p->sort)memcpy(p->sort,input,n*sizeof(uint32_t));
-    return n;
-}
-static void object_duplicates(lie_grammar_request *p,uint32_t object) {
-    size_t n=sorted_children(p,object);
-    for(size_t first=0;first<n;) {
-        size_t next=first+1;value *v=&p->values[p->sort[first]];
-        while(next<n) {
-            value *candidate=&p->values[p->sort[next]];
-            if(!same(p,v->key,v->key_bytes,candidate->key,candidate->key_bytes))break;
-            candidate->duplicate=1;v->selected=p->sort[next++];
-        }
-        first=next;
-    }
-}
-static uint32_t parse_value(parser *,uint32_t);
-static int digit(char c) {return c>='0' && c<='9';}
-static uint32_t parse_value(parser *s,uint32_t depth) {
-    whitespace(s);lie_grammar_request *p=s->owner;
-    if(depth>p->options.maximum_depth){limited(s,"Grammar request nesting ceiling exceeded");return NONE;}
-    if(p->nodes==p->options.maximum_nodes){limited(s,"Grammar request node ceiling exceeded");return NONE;}
-    if(s->at==s->bytes){invalid(s,"Expecting value");return NONE;}
-    uint32_t index=p->nodes++;value *v=&p->values[index];
-    *v=(value){.first=NONE,.next=NONE,.selected=index};char c=s->text[s->at];
-    if(c=='{' || c=='[') {
-        v->kind=c=='{'?OBJECT:ARRAY;char end=c=='{'?'}':']';++s->at;whitespace(s);
-        if(s->at<s->bytes && s->text[s->at]==end){++s->at;return index;}
-        uint32_t tail=NONE;
-        while(s->result==LIE_OK) {
-            size_t key=0,key_bytes=0;
-            if(v->kind==OBJECT) {
-                if(s->at==s->bytes || s->text[s->at]!='"'){invalid(s,"Expecting property name enclosed in double quotes");return NONE;}
-                if(!string(s,&key,&key_bytes))return NONE;
-                whitespace(s);
-                if(s->at==s->bytes || s->text[s->at++]!=':'){invalid(s,"Expecting ':' delimiter");return NONE;}
-            }
-            uint32_t child=parse_value(s,depth+1);if(child==NONE)return NONE;
-            value *cv=&p->values[child];cv->key=key;cv->key_bytes=key_bytes;
-            if(tail==NONE)v->first=child;else p->values[tail].next=child;
-            tail=child;whitespace(s);
-            if(s->at<s->bytes && s->text[s->at]==end) {
-                ++s->at;if(v->kind==OBJECT)object_duplicates(p,index);return index;
-            }
-            if(s->at==s->bytes || s->text[s->at++]!=','){invalid(s,"Expecting ',' delimiter");return NONE;}
-            whitespace(s);
-        }
-        return NONE;
-    }
-    if(c=='"'){v->kind=STRING;return string(s,&v->text,&v->text_bytes)?index:NONE;}
-    const char *literals[]={"true","false","null","NaN","Infinity","-Infinity"};
-    for(unsigned i=0;i<6;++i) {
-        size_t n=strlen(literals[i]);
-        if(n<=s->bytes-s->at && !memcmp(s->text+s->at,literals[i],n)) {
-            s->at+=n;
-            if(i<3)v->kind=i==0?TRUE_VALUE:(i==1?FALSE_VALUE:NULL_VALUE);
-            else {
-                if(n>p->options.maximum_number_bytes){limited(s,"Grammar request number ceiling exceeded");return NONE;}
-                v->kind=FLOAT;memcpy(v->floating,literals[i],n+1);v->text_bytes=n;
-            }
-            return index;
-        }
-    }
-    size_t begin=s->at;int is_float=0;
-    if(c=='-')++s->at;
-    if(s->at==s->bytes || !digit(s->text[s->at])){invalid(s,"Expecting value");return NONE;}
-    if(s->text[s->at]=='0')++s->at;
-    else while(s->at<s->bytes && digit(s->text[s->at]))++s->at;
-    if(s->at<s->bytes && s->text[s->at]=='.') {
-        is_float=1;++s->at;
-        if(s->at==s->bytes || !digit(s->text[s->at])){invalid(s,"Expecting ',' delimiter");return NONE;}
-        while(s->at<s->bytes && digit(s->text[s->at]))++s->at;
-    }
-    if(s->at<s->bytes && (s->text[s->at]=='e' || s->text[s->at]=='E')) {
-        is_float=1;++s->at;
-        if(s->at<s->bytes && (s->text[s->at]=='+' || s->text[s->at]=='-'))++s->at;
-        if(s->at==s->bytes || !digit(s->text[s->at])){invalid(s,"Expecting ',' delimiter");return NONE;}
-        while(s->at<s->bytes && digit(s->text[s->at]))++s->at;
-    }
-    size_t n=s->at-begin;
-    if(n>p->options.maximum_number_bytes){limited(s,"Grammar request number ceiling exceeded");return NONE;}
-    if(!is_float) {
-        v->kind=INTEGER;v->integer=s->text+begin;v->text_bytes=n;
-        v->zero=(n==1 && v->integer[0]=='0') || (n==2 && !memcmp(v->integer,"-0",2));
-    }
-    else {
-        memcpy(p->number,s->text+begin,n);p->number[n]=0;v->kind=FLOAT;double d=0;
-        s->result=lie_json_float_format(p->floats,p->number,v->floating,sizeof(v->floating),&v->text_bytes,&d,s->error);
-        if(s->result!=LIE_OK)return NONE;
-        v->zero=d==0;
-    }
-    return index;
-}
-static uint32_t member(lie_grammar_request *p,uint32_t object,const char *key) {
-    if(object==NONE || p->values[object].kind!=OBJECT)return NONE;
-    size_t n=strlen(key);
-    for(uint32_t i=p->values[object].first;i!=NONE;i=p->values[i].next) {
-        value *v=&p->values[i];
-        if(!v->duplicate && v->key_bytes==n && !memcmp(p->decoded+v->key,key,n))return v->selected;
-    }
-    return NONE;
-}
+static size_t sorted_children(lie_grammar_request *p,uint32_t object) {jp_tree t=tree(p);return jp_sorted_children(&t,object);}
+static uint32_t member(lie_grammar_request *p,uint32_t object,const char *key) {jp_tree t=tree(p);return jp_member(&t,object,key);}
 static int nonnull(lie_grammar_request *p,uint32_t i) {return i!=NONE && p->values[i].kind!=NULL_VALUE;}
-static int truth(lie_grammar_request *p,uint32_t i) {
-    if(i==NONE)return 0;
-    value *v=&p->values[i];
-    switch(v->kind) {
-    case NULL_VALUE:case FALSE_VALUE:return 0;
-    case ARRAY:case OBJECT:return v->first!=NONE;
-    case STRING:return v->text_bytes!=0;
-    case INTEGER:case FLOAT:return !v->zero;
-    default:return 1;
-    }
-}
-static int equal_string(lie_grammar_request *p,uint32_t i,const char *text) {
-    return i!=NONE && p->values[i].kind==STRING && p->values[i].text_bytes==strlen(text) &&
-        !memcmp(p->decoded+p->values[i].text,text,strlen(text));
-}
+static int truth(lie_grammar_request *p,uint32_t i) {jp_tree t=tree(p);return jp_truth(&t,i);}
+static int equal_string(lie_grammar_request *p,uint32_t i,const char *s) {jp_tree t=tree(p);return jp_equal_string(&t,i,s);}
 static lie_status write(lie_grammar_request *p,const char *text,size_t n,lie_error *e) {
     if(n>p->options.maximum_spec_bytes-p->spec_bytes)return fail(e,LIE_RESOURCE_LIMIT,"Normalized grammar specification ceiling exceeded");
     memcpy(p->normalized+p->spec_bytes,text,n);p->spec_bytes+=n;return LIE_OK;
 }
-#define WRITE(text,n) do {lie_status r=write(p,(text),(n),e);if(r!=LIE_OK)return r;} while(0)
-static lie_status quote(lie_grammar_request *p,const char *text,size_t n,lie_error *e) {
-    static const char hex[]="0123456789abcdef";
-    WRITE("\"",1);
-    for(size_t i=0;i<n;++i) {
-        unsigned char c=(unsigned char)text[i];const char *short_escape=NULL;
-        if(c=='"')short_escape="\\\"";else if(c=='\\')short_escape="\\\\";
-        else if(c=='\b')short_escape="\\b";else if(c=='\f')short_escape="\\f";
-        else if(c=='\n')short_escape="\\n";else if(c=='\r')short_escape="\\r";else if(c=='\t')short_escape="\\t";
-        if(short_escape)WRITE(short_escape,2);
-        else if(c<32){char escaped[6]={'\\','u','0','0',hex[c>>4],hex[c&15]};WRITE(escaped,6);}
-        else WRITE(text+i,1);
-    }
-    WRITE("\"",1);return LIE_OK;
-}
 static lie_status serialize(lie_grammar_request *p,uint32_t i,lie_error *e) {
-    value *v=&p->values[i];lie_status r;
-    switch(v->kind) {
-    case STRING:return quote(p,p->decoded+v->text,v->text_bytes,e);
-    case INTEGER:
-        if(v->zero){WRITE("0",1);}else WRITE(v->integer,v->text_bytes);
-        return LIE_OK;
-    case FLOAT:WRITE(v->floating,v->text_bytes);return LIE_OK;
-    case TRUE_VALUE:WRITE("true",4);return LIE_OK;
-    case FALSE_VALUE:WRITE("false",5);return LIE_OK;
-    case NULL_VALUE:WRITE("null",4);return LIE_OK;
-    case ARRAY:case OBJECT: {
-        int object=v->kind==OBJECT,first=1;WRITE(object?"{":"[",1);
-        for(uint32_t child=v->first;child!=NONE;child=p->values[child].next) {
-            value *c=&p->values[child];if(object && c->duplicate)continue;
-            if(!first)WRITE(", ",2);
-            first=0;
-            if(object) {
-                r=quote(p,p->decoded+c->key,c->key_bytes,e);if(r!=LIE_OK)return r;
-                WRITE(": ",2);
-            }
-            r=serialize(p,object?c->selected:child,e);if(r!=LIE_OK)return r;
-        }
-        WRITE(object?"}":"]",1);return LIE_OK;
-    }
-    }
-    return fail(e,LIE_INVALID,"Invalid normalized grammar node");
+    jp_tree document=tree(p);size_t written=0;
+    lie_status r=jp_json_write(&document,i,p->normalized+p->spec_bytes,p->options.maximum_spec_bytes-p->spec_bytes,&written,e);
+    p->spec_bytes+=written;return r;
 }
 static lie_status read_spec(lie_grammar_request *p,lie_grammar_kind kind,uint32_t i,const char *where,const char *field,lie_error *e) {
     value *v=&p->values[i];p->spec_bytes=0;lie_status r;
     if(kind==LIE_GRAMMAR_JSON_SCHEMA) {
         if(v->kind==STRING) {
-            parser s={p,p->decoded+v->text,v->text_bytes,0,LIE_OK,e};i=parse_value(&s,1);whitespace(&s);
-            if(s.result==LIE_OK && s.at!=s.bytes)invalid(&s,"Extra data");
-            if(s.result!=LIE_OK) {
-                if(s.result==LIE_INVALID && e){char why[160];snprintf(why,sizeof(why),"%.159s",e->message);snprintf(e->message,sizeof(e->message),"%s is not valid JSON: %s",where,why);}
-                return s.result;
+            jp_tree document=tree(p);r=jp_parse(&document,p->decoded+v->text,v->text_bytes,&i,e);
+            p->nodes=document.nodes;p->decoded_bytes=document.decoded_bytes;
+            if(r!=LIE_OK) {
+                if(r==LIE_INVALID && e){char why[160];snprintf(why,sizeof(why),"%.159s",e->message);snprintf(e->message,sizeof(e->message),"%s is not valid JSON: %s",where,why);}
+                return r;
             }
             v=&p->values[i];
         }
@@ -394,12 +126,6 @@ static void json_spec(lie_grammar_request *p,const char *field) {p->present=1;p-
 static int given(lie_grammar_request *p,uint32_t i) {return nonnull(p,i) && p->values[i].kind!=FALSE_VALUE;}
 static int key_is(lie_grammar_request *p,value *v,const char *key) {
     size_t n=strlen(key);return v->key_bytes==n && !memcmp(p->decoded+v->key,key,n);
-}
-static int key_compare(lie_grammar_request *p,value *a,value *b) {
-    size_t n=a->key_bytes<b->key_bytes?a->key_bytes:b->key_bytes;
-    int c=memcmp(p->decoded+a->key,p->decoded+b->key,n);
-    if(c)return c;
-    return a->key_bytes<b->key_bytes?-1:(a->key_bytes>b->key_bytes?1:0);
 }
 static int known_key(lie_grammar_request *p,value *v) {
     return key_is(p,v,"json") || key_is(p,v,"regex") || key_is(p,v,"choice") || key_is(p,v,"grammar") || key_is(p,v,"json_object");
@@ -464,7 +190,7 @@ static int stripped_lower(lie_grammar_request *p,uint32_t i,const char *word) {
     value *v=&p->values[i];const char *text=p->decoded+v->text;
     size_t at=0,first=0,last=0;int begun=0;
     while(at<v->text_bytes) {
-        size_t start=at;uint32_t c;if(!scalar(text,v->text_bytes,&at,&c))return 0;
+        size_t start=at;uint32_t c;if(!jp_scalar(text,v->text_bytes,&at,&c))return 0;
         if(!strip_space(c)){if(!begun)first=start;begun=1;last=at;}
     }
     if(!begun || last-first!=strlen(word))return 0;
@@ -500,8 +226,8 @@ lie_status lie_grammar_request_parse(const lie_grammar_request_options *o,const 
     p->normalized=(char *)at;at+=o->maximum_spec_bytes+1;p->number=(char *)at;
     r=lie_json_float_init(p->floats,o->float_scratch_budget_bytes,e);
     if(r!=LIE_OK){free(p);return r;}
-    parser s={p,body,n,0,LIE_OK,e};uint32_t root=parse_value(&s,1);whitespace(&s);r=s.result;
-    if(r==LIE_OK && s.at!=n)r=fail(e,LIE_INVALID,"Extra data");
+    jp_tree document=tree(p);uint32_t root=NONE;r=jp_parse(&document,body,n,&root,e);
+    p->nodes=document.nodes;p->decoded_bytes=document.decoded_bytes;
     if(r==LIE_OK && (root==NONE || p->values[root].kind!=OBJECT))r=fail(e,LIE_INVALID,"Grammar request body must be an object");
     if(r==LIE_OK)r=request_spec(p,root,e);
     if(r==LIE_OK && p->present && truth(p,member(p,root,"tools")) && requires_call(p,member(p,root,"tool_choice"))) {

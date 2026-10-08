@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Prompt-message snapshots expose admitted arena bytes, native nodes, normalized
+message/output counts, JSON-materialized state, converted argument objects and original numerical scratch
+peak. Arena payload includes reserved input/decoded/output capacities and native
+indices; allocator overhead/stack and caller loans are excluded. Numerical
+temporary scratch has a separate finite ceiling and retires before publication.
+JSON output count stays zero until an explicit successful export; graph-only
+admission reserves no export capacity. No JSON phase is forced into rendering.
+No HTTP metric, PP/TG result or measured gain is added. Original grammar snapshot
+semantics stay through shared parser extraction; all new checks remain postponed.
+[Source contract](PROMPT-MESSAGES-SOURCE.md).
+
 Native decoder/stream/stop `owned_host_bytes` reports requested retained payload
 including descriptors, generated-ID capacity and copied strings/skip IDs; it
 excludes allocator overhead, stack and caller-owned input/work/output loans.

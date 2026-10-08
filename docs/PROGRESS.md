@@ -1,6 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Shared original prompt normalization and JSON extraction — 2026-10-08
+
+Following `195f6eb6`, shared C17 `lie_prompt_messages` now has original leading
+instruction merge, later-role mapping, text/visual-part guards and metadata
+preservation bodies. Original tool-argument JSON object conversion follows the
+message transformation. Exact five-message late-system probe body uses the
+render callback with generation prompt false and original user fallback.
+
+The existing bounded native JSON parser/serializer is extracted from grammar
+request ownership into one shared component. Grammar readers and the new
+normalizer use original duplicate order, counted Unicode and existing CPython
+C number operations; grammar admission and request precedence stay. One bounded
+prompt arena copies input, owns all projections and retires numerical scratch
+before publication. Future native rendering borrows the normalized graph directly;
+optional JSON export is materialized only on explicit get and can be disabled.
+No serialization/reparse phase is forced into original rendering. No interpreter/JSON-C/HTTP/CUDA dependency or worker/model
+State change is introduced. Derived source retains capsule Apache-2.0 notices.
+
+No configure/build/preparation/test/sanitizer/SDK/GPU/model/remote execution ran;
+all checks remain postponed. Source is uncompiled and actual template/encoder/
+model/client/HTTP selection remains open; no full frontend or performance
+acceptance is claimed. [Source and remaining gates](PROMPT-MESSAGES-SOURCE.md).
+
 ## Shared native output decoder, streaming and stopping source — 2026-10-08
 
 Following `c27ed22b`, a shared C17 BPE/ByteLevel decoder now reads actual
