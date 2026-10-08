@@ -1,6 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## BF16 PLE source conversion — 2026-10-09
+
+The BF16 subset of G4 now has actual source wiring from metadata binding through
+the shared mapped-row pipeline to serial/collective staging and GPU embedding.
+BF16 shards in the same file remain separate gather groups. Selected rows keep
+order and duplicates; a single HOST values plane precedes its DEVICE copy for
+each stream segment. The GPU branch preserves optional F32 scaling followed by
+BF16 rounding, BF16 output and F32 sums over 32 final values before the existing
+key/value projections. PLE primitive ABI3 selects the table format explicitly.
+
+Requested storage and effective row access are distinct: original `open_table`
+keeps BF16 mapped, with no read-ahead method, while the original engine still
+skips cold prefetch/lock when SSD is requested. Both decisions are retained.
+Actual client reports identify the effective format/storage and forecast route.
+C17 bounded queues, lifecycle, resource owners and completion remain shared;
+there is no new HTTP or model-family scheduler.
+
+Focused synthetic row, pipeline lifecycle, staging, ABI and report fixtures are
+prepared but not run. No configure, build, sanitizer, GPU, model or benchmark
+has run for this increment. G4 is partial: FP8/NVFP4/EXL3 tables remain absent;
+G5/G6 and the remaining numerical correspondence remain open. BF16 PLE support
+does not admit an entirely BF16 model checkpoint. The installed affine4 model
+continues to select its affine4 branch. [Operation mapping](ALGORITHM-PARITY.md#bf16-ple-source-conversion--2026-10-09).
+
 ## PLE storage and segment source conversion — 2026-10-09
 
 G1–G3 from the preceding source audit now have implementation and actual

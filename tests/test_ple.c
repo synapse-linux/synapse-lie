@@ -39,6 +39,8 @@ int main(void) {
         b=a;b.value.output_f32=1;assert(lie_cuda_ple_validate(&b,&e)==LIE_INVALID);
         b=a;b.epsilon=NAN;assert(lie_cuda_ple_validate(&b,&e)==LIE_INVALID);
         b=a;b.abi_version=1;assert(lie_cuda_ple_validate(&b,&e)==LIE_INVALID);
+        b=a;b.abi_version=2;assert(lie_cuda_ple_validate(&b,&e)==LIE_INVALID);
+        b=a;b.table_bits=8;assert(lie_cuda_ple_validate(&b,&e)==LIE_INVALID);
         b=a;b.embedding_scale=NAN;assert(lie_cuda_ple_validate(&b,&e)==LIE_INVALID);
         b=a;b.embedding_scale=INFINITY;assert(lie_cuda_ple_validate(&b,&e)==LIE_INVALID);
         b=a;b.embedding_scale=0;assert(lie_cuda_ple_validate(&b,&e)==LIE_OK);
@@ -47,6 +49,18 @@ int main(void) {
         b=a;b.streams=3;assert(lie_cuda_ple_validate(&b,&e)==LIE_INVALID);
         b=a;b.value.stream=(void*)2;assert(lie_cuda_ple_validate(&b,&e)==LIE_INVALID);
         b=a;b.taps=1;b.buffers[LIE_PLE_TAIL]=(lie_cuda_span){0};assert(lie_cuda_ple_validate(&b,&e)==LIE_OK && lie_cuda_ple_prefix_validate(&b,0,(lie_cuda_span){0},&e)==LIE_OK);
+        /* BF16 rows use a single raw input; no parameter planes, no affine
+         * decoding. Retain the same projection/gate/conv submission chain. */
+        b=a;b.table_bits=16;lie_cuda_ple_sizes bf16;
+        assert(lie_cuda_ple_layout(&b,&bf16,&e)==LIE_OK && bf16.bytes[LIE_PLE_WORDS]==(uint64_t)b.rows*b.heads*b.head_dim*2);
+        assert(!bf16.bytes[LIE_PLE_SCALES] && !bf16.bytes[LIE_PLE_BIASES]);
+        b.buffers[LIE_PLE_WORDS]=alloc(bf16.bytes[LIE_PLE_WORDS]);
+        b.buffers[LIE_PLE_SCALES]=b.buffers[LIE_PLE_BIASES]=(lie_cuda_span){0};
+        calls=0;assert(lie_cuda_ple_enqueue(&b,&e)==LIE_OK && calls==5);
+        lie_cuda_ple_args invalid=b;invalid.buffers[LIE_PLE_SCALES]=a.buffers[LIE_PLE_SCALES];
+        calls=0;assert(lie_cuda_ple_enqueue(&invalid,&e)==LIE_INVALID && !calls);
+        invalid=b;invalid.buffers[LIE_PLE_WORDS].bytes--;assert(lie_cuda_ple_validate(&invalid,&e)==LIE_INVALID);
+        invalid=b;invalid.buffers[LIE_PLE_WORDS]=b.buffers[LIE_PLE_X];assert(lie_cuda_ple_validate(&invalid,&e)==LIE_INVALID);
     }
     puts("PLE canonical spans, connections, prefix candidates and submission failures: PASS (CPU ONLY)");return 0;
 }

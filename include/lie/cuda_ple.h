@@ -5,7 +5,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_PLE_ABI 2u
+#define LIE_CUDA_PLE_ABI 3u
 enum { LIE_PLE_UPSTREAM=1u,LIE_PLE_EMBED=2u,LIE_PLE_GATE=4u,LIE_PLE_CONV=8u };
 typedef enum {
     LIE_PLE_WORDS,LIE_PLE_SCALES,LIE_PLE_BIASES,LIE_PLE_X,LIE_PLE_XS,LIE_PLE_KEYS,LIE_PLE_VALUES,
@@ -14,14 +14,18 @@ typedef enum {
     LIE_PLE_BUFFER_COUNT
 } lie_cuda_ple_buffer;
 typedef struct {
-    uint32_t abi_version,struct_bytes,rows,dims,streams,heads,head_dim,taps,dilation,mode;
+    uint32_t abi_version,struct_bytes,rows,dims,streams,heads,head_dim,taps,dilation,mode,table_bits;
     float epsilon,embedding_scale;
     void *stream;
     lie_cuda_span buffers[LIE_PLE_BUFFER_COUNT];
     lie_cuda_qmm_args key,value;
 } lie_cuda_ple_args;
 typedef struct { uint64_t bytes[LIE_PLE_BUFFER_COUNT];uint32_t tail_rows; } lie_cuda_ple_sizes;
-/* Gathered raw affine4 rows [rows*heads,head_dim], group32; two independent
+/* Gathered rows [rows*heads,head_dim]: table_bits=4 (or zero for existing
+ * source initializers) means affine4/group32. table_bits=16 means contiguous
+ * BF16 in WORDS, with empty SCALES/BIASES; this is raw input, not PLE_VALUES
+ * (the value projection output). WORDS alignment is two for BF16, four for
+ * affine4. Two independent
  * packed projections, BF16 residual [rows,streams,dims] and normalized tail.
  * Norms are F32 SCALE; convolution weights BF16 [streams*dims,taps].
  * embedding_scale is the checkpoint table scale, explicitly 1 when absent.

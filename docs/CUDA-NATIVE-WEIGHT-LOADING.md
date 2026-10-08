@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Native GPU cold-loading coordinator
 
+BF16 PLE now binds raw table tensor metadata and maps one component per shard
+at `PLE_MAP`, preserving the following optional scale and projection/norm load
+sequence. It always uses the mapped gather owner. Original requested
+`ple_on_ssd` independently suppresses cold page prefetch/lock, even for BF16;
+that case creates maps and completes startup without page-read workers.
+The existing shared coordinator and failure retirement own those mappings.
+The earlier SSD description below applies to affine4 SSDTable. This source
+increment is unbuilt and untested.
+[Mapping](ALGORITHM-PARITY.md#bf16-ple-source-conversion--2026-10-09).
+
 The additive storage-selected PLE pipeline now supports the original SSD route.
 For SSD, `PLE_MAP` opens independent RANDOM buffered file descriptors after
 constant checks, scale preparation keeps its existing position, and `PLE`

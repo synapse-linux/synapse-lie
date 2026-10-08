@@ -69,7 +69,7 @@ struct bench_options {
     lie_sampling sampling;
     uint32_t grammar_enabled,grammar_kind,grammar_typed;
     uint32_t mtp_depth,draft_prefix;
-    uint32_t graphs,prefix_reuse,chunk_explicit,ple_on_ssd;
+    uint32_t graphs,prefix_reuse,chunk_explicit,ple_on_ssd,ple_future;
     lie_qwen_draft_selection_kind draft_selection;
     int32_t grammar_think_end;
 };
@@ -659,11 +659,19 @@ static int close_shared(lie_io **io,lie_cuda_qwen_weights **weights,lie_qwen_ple
 }
 static int execute(const struct bench_options *o,lie_qwen_model_weights *host,const int32_t *ids,uint32_t n,FILE *out) {
     struct bench_options resolved=*o;o=&resolved;
+    uint32_t ssd_tables=0,bf16_tables=0,table_count=lie_qwen_model_weights_config(host)->ple_count;
+    for(uint32_t i=0;i<table_count;++i) {
+        uint32_t bits=lie_qwen_ple_weights_table_bits(lie_qwen_model_weights_ple(host,i));
+        bf16_tables+=bits==16;ssd_tables+=o->ple_on_ssd && bits==4;
+    }
+    resolved.ple_future=o->original_gdn && ssd_tables!=0;
+    const char *ple_storage=!o->original_gdn?"legacy":!ssd_tables?"mapped-ram":ssd_tables==table_count?"ssd":"mixed";
     lie_error error={0};struct bench_plan p;lie_status r=plan(o,host,n,&p,&error);
     if(r!=LIE_OK) { diagnostic("plan",r,&error);return 2; }
     fprintf(out,"{\"event\":\"plan\",\"schema\":\"%s\",\"engine\":\"lie-owned-cuda\",\"prompt_tokens\":%u,\"output_limit\":%u,\"context\":%u,\"chunk\":%u,\"concurrency\":%u,\"kv_bits\":%u,\"weights_bytes\":%"PRIu64",\"loading_peak_device_bytes\":%"PRIu64",\"loading_staging_bytes\":%"PRIu64",\"session_device_bytes\":%"PRIu64",\"session_pinned_bytes\":%"PRIu64",\"session_host_bytes\":%"PRIu64",\"accounted_bytes\":%"PRIu64",\"memory_budget_bytes\":%"PRIu64",\"io_workers\":%u,\"io_worker_stack_bytes\":%"PRIu64",\"metadata_only\":%s",o->resident?"synapse-lie.cuda-bench.v2":"synapse-lie.cuda-bench.v1",n,o->outputs,o->context,p.session.max_rows,o->users,o->kv_bits,p.resident,p.weights.device_budget_bytes,p.weights.staging_budget_bytes,p.sizes.device_bytes,p.sizes.pinned_bytes,p.sizes.host_bytes,p.accounted,o->budget,p.io.workers,(uint64_t)p.io.workers*LIE_IO_WORKER_STACK_BYTES,o->plan_only?"true":"false");
     fprintf(out,",\"weight_groups\":%u,\"mtp_weight_groups\":%u",lie_qwen_model_weights_groups(host),lie_qwen_model_weights_mtp(host)?1u:0u);
-    fprintf(out,",\"ple_storage\":\"%s\",\"future_lookups_enabled\":%s",o->original_gdn?(o->ple_on_ssd?"ssd":"mapped-ram"):"legacy",o->original_gdn && o->ple_on_ssd?"true":"false");
+    fprintf(out,",\"ple_storage\":\"%s\",\"future_lookups_enabled\":%s",ple_storage,o->ple_future?"true":"false");
+    fprintf(out,",\"ple_on_ssd_requested\":%s,\"ple_bf16_tables\":%u,\"ple_ssd_tables\":%u",o->ple_on_ssd?"true":"false",bf16_tables,o->original_gdn?ssd_tables:0);
     fprintf(out,",\"original_artifacts\":%s,\"artifact_owned_host_bytes\":%"PRIu64,o->original_artifacts_directory?"true":"false",o->artifacts.owned_host_bytes);
 #ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
     if(o->original_gdn==3)fprintf(out,",\"accounted_scope\":\"original-model-capacity-estimate\",\"owner_bounds_are_capacity_admission\":false,\"prefill_rows_explicit\":%s,\"idle_workspace_decision_pending\":%s",o->chunk_explicit?"true":"false",o->chunk_explicit?"false":"true");
@@ -678,13 +686,13 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     if(o->original_gdn==2)fprintf(out,",\"collective_slots\":%u,\"collective_device_bytes\":%"PRIu64",\"collective_pinned_bytes\":%"PRIu64",\"collective_metadata_bytes\":%"PRIu64,p.collective.slots,p.collective_sizes.device_bytes,p.collective_sizes.pinned_bytes,p.collective_sizes.metadata_bytes);
     if(o->original_gdn==2)fprintf(out,",\"prefill_schedule\":\"original-priority\",\"decode_share\":%.17g",o->decode_share);
     if(o->original_gdn==2)fputs(",\"sampling_position\":\"absolute-state-position\"",out);
-    if(o->original_gdn==2)fprintf(out,",\"prefetch_schedule\":\"%s\"",o->ple_on_ssd?"original-selected-prompt":"none");
-    if(o->original_gdn==3)fprintf(out,",\"serial_engine\":true,\"physical_vocabulary\":%u,\"serial_client_metadata_bytes\":%"PRIu64",\"graphs\":%s,\"prefix_cache\":\"%s\",\"context_window\":%u,\"runtime_sdk_bytes_unknown\":true,\"prefill_schedule\":\"original-serial\",\"sampling_position\":\"absolute-state-position\",\"prefetch_schedule\":\"%s\"",lie_qwen_model_weights_config(host)->vocab,p.serial_client_bytes,o->graphs?"true":"false",o->prefix_reuse?"reuse":"fresh",p.cache_capacity-o->mtp_depth-1,o->ple_on_ssd?"original-selected-prompt":"none");
+    if(o->original_gdn==2)fprintf(out,",\"prefetch_schedule\":\"%s\"",o->ple_future?"original-selected-prompt":"none");
+    if(o->original_gdn==3)fprintf(out,",\"serial_engine\":true,\"physical_vocabulary\":%u,\"serial_client_metadata_bytes\":%"PRIu64",\"graphs\":%s,\"prefix_cache\":\"%s\",\"context_window\":%u,\"runtime_sdk_bytes_unknown\":true,\"prefill_schedule\":\"original-serial\",\"sampling_position\":\"absolute-state-position\",\"prefetch_schedule\":\"%s\"",lie_qwen_model_weights_config(host)->vocab,p.serial_client_bytes,o->graphs?"true":"false",o->prefix_reuse?"reuse":"fresh",p.cache_capacity-o->mtp_depth-1,o->ple_future?"original-selected-prompt":"none");
 #endif
     fprintf(out,",\"cache_policy\":\"%s\",\"cache_initial_positions\":%u,\"cache_growth_positions\":%u,\"cache_admission_extra_positions\":%u",o->original_gdn==3?"original-full-state":o->original_gdn?"native-dynamic":"fixed",o->original_gdn==3?p.cache_capacity:o->original_gdn && p.cache_capacity>256?256:p.cache_capacity,o->original_gdn && o->original_gdn!=3?8192:0,o->original_gdn && o->original_gdn!=3?8:0);
     fprintf(out,",\"memory_policy\":\"%s\",\"compute_queue\":\"%s\",\"memory_metadata_bytes\":%"PRIu64,o->original_gdn?"shared-native-pool":"private-arenas",o->original_gdn?"shared-ordered":"private-per-session",p.memory_metadata);
     fprintf(out,",\"ple_flow\":\"%s\",\"future_io_queues\":%u,\"future_io_workers\":%u,\"future_io_worker_stack_bytes\":%"PRIu64",\"gather_pool_workers\":%u,\"gather_pool_worker_stack_bytes\":%"PRIu64",\"direct_io_workers\":%u,\"future_host_bytes\":%"PRIu64",\"future_queue_bytes\":%"PRIu64,
-            o->original_gdn?(o->ple_on_ssd?"original-read-ahead":"asynchronous-current-window"):"current-window",p.pipeline_sizes.tables,p.pipeline_sizes.tables,(uint64_t)p.pipeline_sizes.tables*LIE_IO_WORKER_STACK_BYTES,
+            o->original_gdn?(o->ple_future?"original-read-ahead":"asynchronous-current-window"):"current-window",p.pipeline_sizes.tables,p.pipeline_sizes.tables,(uint64_t)p.pipeline_sizes.tables*LIE_IO_WORKER_STACK_BYTES,
             p.pipeline_sizes.tables*o->io_workers,(uint64_t)p.pipeline_sizes.tables*o->io_workers*LIE_IO_WORKER_STACK_BYTES,p.io.workers,p.pipeline_sizes.own_host_bytes,p.pipeline_sizes.queue_bytes);
     if(o->resident)fprintf(out,",\"warmups\":%u,\"repetitions\":%u,\"state_policy\":\"%s\"",o->warmups,o->repetitions,o->original_gdn==3?"original-serial-engine":o->original_gdn==2?"shared-original-slots":o->original_gdn?"reusable-slot-per-user":"fresh-session-per-trial");
     fputs("}\n",out);
@@ -901,9 +909,10 @@ cleanup:
         fprintf(out,"{\"event\":\"ple_read_ahead\",\"submitted\":%"PRIu64",\"hits\":%"PRIu64",\"misses\":%"PRIu64",\"duplicates\":%"PRIu64",\"evicted\":%"PRIu64",\"source_bytes\":%"PRIu64",\"staged_bytes\":%"PRIu64"}\n",ps.submitted,ps.hits,ps.misses,ps.duplicates,ps.evicted,ps.source_bytes,ps.staged_bytes);
         uint64_t virtual_bytes;r=lie_qwen_ple_pipeline_mapping_snapshot(pipeline,&virtual_bytes,&error);if(r!=LIE_OK)return 4;
         fprintf(out,"{\"event\":\"%s\",\"mapped_virtual_bytes\":%"PRIu64",\"algorithm\":\"%s\",\"source_byte_scope\":\"%s\"}\n",
-            o->ple_on_ssd?"ple_ssd_gather":"ple_mapped_gather",virtual_bytes,
-            o->ple_on_ssd?"original-unique-component-runs-inverse":"original-per-file-balanced",
-            o->ple_on_ssd?"unique-rows-per-gather":"copied-rows-including-duplicates");
+            ssd_tables && ssd_tables!=table_count?"ple_mixed_gather":ssd_tables?"ple_ssd_gather":"ple_mapped_gather",virtual_bytes,
+            ssd_tables && ssd_tables!=table_count?"original-per-table":ssd_tables?"original-unique-component-runs-inverse":
+                bf16_tables==table_count?"original-per-shard-balanced":bf16_tables?"original-per-table":"original-per-file-balanced",
+            ssd_tables && ssd_tables!=table_count?"per-table-format":ssd_tables?"unique-rows-per-gather":"copied-rows-including-duplicates");
     }
     if(close_shared(&io,&weights,&pipeline,&notice,&error))return 4;
     if(memory) {

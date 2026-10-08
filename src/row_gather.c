@@ -1,7 +1,9 @@
-/* SPDX-License-Identifier: MIT */
+/* SPDX-License-Identifier: MIT AND Apache-2.0 */
 /* Per-file duplicate-preserving balanced gather follows HostTable.gather at
  * TensorFold17c73e189f5e6a5304cda7ea37f086f9c49b4788 (post recipe).
- * Copyright (c) 2026 TensorFold contributors; third_party/TensorFold-LICENSE.
+ * BF16Table/_copy_rows uses the same partitions with one component per shard.
+ * Copyright (c) 2026 TensorFold contributors; retained LICENSE/NOTICE in
+ * third_party/tensorfold-v061-path and third_party/TensorFold-LICENSE.
  * Independent C17 byte/lifetime contracts: Synapse contributors. */
 #include "lie/row_gather.h"
 #include <stdio.h>
@@ -15,7 +17,7 @@ static int reserve(size_t *total,size_t n,size_t *offset) {
     size_t at=(*total+7)&~(size_t)7;if(n>SIZE_MAX-at)return 0;*offset=at;*total=at+n;return 1;
 }
 static lie_status plan(uint32_t sources,uint32_t groups,const size_t rb[3],uint32_t count,uint32_t workers,layout *out,lie_error *e) {
-    if(!sources || sources>4096 || !groups || groups>sources || !span(rb,3*sizeof(*rb),_Alignof(size_t)) || !count || count>1048576 || !workers || workers>64 || !rb[0] || !rb[1] || !rb[2])return fail(e,LIE_INVALID,"Invalid row gather plan");
+    if(!sources || sources>4096 || !groups || groups>sources || !span(rb,3*sizeof(*rb),_Alignof(size_t)) || !count || count>1048576 || !workers || workers>64 || !rb[0] || (!rb[1])!=(!rb[2]))return fail(e,LIE_INVALID,"Invalid row gather plan");
     layout p={0};size_t bytes=0;
     for(uint32_t i=0;i<3;++i) { if(rb[i]>SIZE_MAX/count || rb[i]*count>SIZE_MAX-bytes)return fail(e,LIE_RESOURCE_LIMIT,"Row gather output overflows");p.sizes.plane_offsets[i]=bytes;bytes+=rb[i]*count; }
     p.sizes.output_bytes=bytes;uint32_t jobs=groups*(count>=1024 && workers>1?workers:1);if(jobs>count)jobs=count;p.sizes.jobs_capacity=jobs;
@@ -38,6 +40,7 @@ static lie_status copy_rows(void *arg,uint32_t ordinal,lie_error *e) {
     (void)e;context *c=arg;job j=c->jobs[ordinal];
     for(uint32_t plane=0;plane<3;++plane) {
         size_t width=c->row_bytes[plane],base=c->sizes.plane_offsets[plane];
+        if(!width)continue;
         for(uint32_t i=j.first;i<j.first+j.count;++i) {
             lie_row_ref row=c->rows[c->positions[i]];const lie_row_source *s=&c->sources[row.matrix];
             memcpy(c->temp+base+(size_t)i*width,(const unsigned char*)s->planes[plane]+(size_t)row.row*width,width);
@@ -58,6 +61,10 @@ lie_status lie_row_gather(const lie_row_source *sources,uint32_t n,uint32_t grou
     for(uint32_t i=0;i<n;++i) {
         if(sources[i].group>=groups || !sources[i].rows)return fail(e,LIE_INVALID,"Invalid row source metadata");
         for(uint32_t k=0;k<3;++k) {
+            if(!rb[k]) {
+                if(sources[i].planes[k] || sources[i].plane_bytes[k])return fail(e,LIE_INVALID,"Unused mapped row plane must be empty");
+                continue;
+            }
             if(rb[k]>SIZE_MAX/sources[i].rows || sources[i].plane_bytes[k]<(size_t)sources[i].rows*rb[k] || !span(sources[i].planes[k],sources[i].plane_bytes[k],1))return fail(e,LIE_INVALID,"Invalid mapped row source span");
             for(uint32_t q=2;q<5;++q)if(overlap(sources[i].planes[k],sources[i].plane_bytes[k],ptrs[q],bytes[q]))return fail(e,LIE_INVALID,"Row gather destination overlaps a source");
         }

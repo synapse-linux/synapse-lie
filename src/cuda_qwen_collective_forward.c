@@ -326,9 +326,10 @@ static lie_status ple(lie_cuda_qwen_collective *p,lie_qcol_batch *b,lie_error *e
     const lie_cuda_qwen_ple_weights *w=lie_cuda_qwen_weights_ple(p->weights,0);const lie_qwen_ple_weights *host=lie_qwen_model_weights_ple(p->host,0);
     lie_qwen_ple_weight_layout l;TRY(lie_qwen_ple_weights_layout(host,&l,e));lie_qwen_ngram_info ni;TRY(lie_qwen_ngram_get_info(lie_qwen_ple_weights_ngram(host),&ni,e));
     lie_cuda_ple_args a={.abi_version=LIE_CUDA_PLE_ABI,.struct_bytes=sizeof(a),.rows=b->rows,.dims=p->c->hidden,.streams=p->c->hc_streams,.heads=ni.heads,.head_dim=ni.head_dim,.taps=p->c->ple_kernel,.dilation=p->c->ngram_size,
-        .mode=b->b.layout->options.prefill,.epsilon=(float)p->c->rms_epsilon,.embedding_scale=w->embedding_scale,.stream=p->stream};
+        .mode=b->b.layout->options.prefill,.table_bits=lie_qwen_ple_weights_table_bits(host),.epsilon=(float)p->c->rms_epsilon,.embedding_scale=w->embedding_scale,.stream=p->stream};
     unsigned bf[]={LIE_QWB_PLE_W,LIE_QWB_PLE_S,LIE_QWB_PLE_B,LIE_QWB_PLE_EMB,LIE_QWB_XS_PLE,LIE_QWB_PLE_KEYS,LIE_QWB_PLE_VALS,LIE_QWB_H};
     for(unsigned j=0;j<8;++j)a.buffers[j]=tensor(b,bf[j]);
+    if(a.table_bits==16) {a.buffers[LIE_PLE_WORDS]=tensor(b,LIE_QWB_PLE_V);a.buffers[LIE_PLE_SCALES]=(lie_cuda_span){0};a.buffers[LIE_PLE_BIASES]=(lie_cuda_span){0};}
     const uint32_t wide=p->c->hidden*p->c->hc_streams;
     a.buffers[LIE_PLE_NK]=lie_cuda_qwen_ple_parameter(w,0,0,(uint64_t)wide*4);a.buffers[LIE_PLE_NQ]=lie_cuda_qwen_ple_parameter(w,1,l.query_norm_offset,(uint64_t)wide*4);
     a.buffers[LIE_PLE_NC]=lie_cuda_qwen_ple_parameter(w,2,l.conv_norm_offset,(uint64_t)wide*4);a.buffers[LIE_PLE_CW]=lie_cuda_qwen_ple_parameter(w,3,l.conv_offset,(uint64_t)wide*p->c->ple_kernel*2);

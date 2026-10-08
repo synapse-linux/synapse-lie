@@ -6,12 +6,14 @@ static lie_status bad(lie_error *e,const char *m) { if(e)snprintf(e->message,siz
 lie_status lie_cuda_ple_layout(const lie_cuda_ple_args *a,lie_cuda_ple_sizes *z,lie_error *e) {
     if(!a || !z || a->abi_version!=LIE_CUDA_PLE_ABI || a->struct_bytes!=sizeof(*a) || !a->rows || a->rows>65535 || !a->dims || a->dims>65536 || a->dims%512 ||
        !a->streams || a->streams>8 || (a->streams&(a->streams-1)) || !a->heads || a->heads>448 || !a->head_dim || a->head_dim>256 || a->head_dim%32 ||
-       a->heads*a->head_dim>65536 || !a->taps || a->taps>32 || a->dilation<2 || a->dilation>8 || a->mode>1 || !isfinite(a->epsilon) || a->epsilon<=0 || !isfinite(a->embedding_scale))
+       a->heads*a->head_dim>65536 || !a->taps || a->taps>32 || a->dilation<2 || a->dilation>8 || a->mode>1 ||
+       (a->table_bits && a->table_bits!=4 && a->table_bits!=16) || !isfinite(a->epsilon) || a->epsilon<=0 || !isfinite(a->embedding_scale))
         return bad(e,"Invalid PLE ABI or geometry");
     uint64_t x=(uint64_t)a->rows*a->heads*a->head_dim,h=(uint64_t)a->rows*a->streams*a->dims,wide=(uint64_t)a->streams*a->dims;
     *z=(lie_cuda_ple_sizes){.tail_rows=(a->taps-1)*a->dilation};
     uint64_t n[]={x/2,x/16,x/16,x*2,x/8,h*2,(uint64_t)a->rows*a->dims*2,h*2,wide*4,wide*4,wide*4,wide*a->taps*2,
         wide*z->tail_rows*2,h*2,(uint64_t)a->rows*a->streams*4,h*2,h*2,4,4,4,4};
+    if(a->table_bits==16) {n[LIE_PLE_WORDS]=x*2;n[LIE_PLE_SCALES]=n[LIE_PLE_BIASES]=0;}
     for(unsigned i=0;i<LIE_PLE_BUFFER_COUNT;++i)z->bytes[i]=n[i];
     return LIE_OK;
 }
@@ -27,8 +29,9 @@ static lie_status validate(const lie_cuda_ple_args *a,int inplace,lie_error *e) 
     const unsigned align[]={4,2,2,16,4,16,16,16,4,4,4,2,16,16,4,16,16,4,4,4,4};
     for(unsigned i=0;i<LIE_PLE_BUFFER_COUNT;++i) {
         uintptr_t p=(uintptr_t)a->buffers[i].data;uint64_t n=z.bytes[i];
-        if(!n) { if(p || a->buffers[i].bytes)return bad(e,"Unused PLE tail must be empty");continue; }
-        if(!p || p%align[i] || n>a->buffers[i].bytes || n>SIZE_MAX || n>UINTPTR_MAX-p)return bad(e,"Invalid PLE span");
+        if(!n) { if(p || a->buffers[i].bytes)return bad(e,"Unused PLE buffer must be empty");continue; }
+        unsigned alignment=i==LIE_PLE_WORDS && a->table_bits==16?2:align[i];
+        if(!p || p%alignment || n>a->buffers[i].bytes || n>SIZE_MAX || n>UINTPTR_MAX-p)return bad(e,"Invalid PLE span");
     }
     const lie_cuda_qmm_args *q[]={&a->key,&a->value};
     for(unsigned i=0;i<2;++i) {

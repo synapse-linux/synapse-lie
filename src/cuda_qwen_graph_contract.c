@@ -169,9 +169,10 @@ lie_status lie_qwen_graph_ple(lie_qwen_graph_build *b,uint32_t ordinal,const lie
     size_t scratch;TRY(lie_qwen_ple_weights_gather_layout(host,b->rows*ni.heads,raw_layout,&scratch,e));
     *raw=take(b,raw_layout->bytes);
     *a=(lie_cuda_ple_args){.abi_version=LIE_CUDA_PLE_ABI,.struct_bytes=sizeof(*a),.rows=b->rows,.dims=c->hidden,.streams=c->hc_streams,.heads=ni.heads,.head_dim=ni.head_dim,
-        .taps=c->ple_kernel,.dilation=c->ngram_size,.mode=b->mode,.epsilon=(float)c->rms_epsilon,.embedding_scale=w?w->embedding_scale:1.f,.stream=b->stream};
+        .taps=c->ple_kernel,.dilation=c->ngram_size,.mode=b->mode,.table_bits=lie_qwen_ple_weights_table_bits(host),.epsilon=(float)c->rms_epsilon,.embedding_scale=w?w->embedding_scale:1.f,.stream=b->stream};
     lie_cuda_ple_sizes z;TRY(lie_cuda_ple_layout(a,&z,e));lie_cuda_span *p=a->buffers;
-    p[LIE_PLE_WORDS]=sub(*raw,0,z.bytes[LIE_PLE_WORDS]);p[LIE_PLE_SCALES]=sub(*raw,raw_layout->scales_offset,z.bytes[LIE_PLE_SCALES]);p[LIE_PLE_BIASES]=sub(*raw,raw_layout->biases_offset,z.bytes[LIE_PLE_BIASES]);
+    p[LIE_PLE_WORDS]=sub(*raw,0,z.bytes[LIE_PLE_WORDS]);
+    if(a->table_bits!=16) {p[LIE_PLE_SCALES]=sub(*raw,raw_layout->scales_offset,z.bytes[LIE_PLE_SCALES]);p[LIE_PLE_BIASES]=sub(*raw,raw_layout->biases_offset,z.bytes[LIE_PLE_BIASES]);}
     const unsigned work[]={LIE_PLE_X,LIE_PLE_XS,LIE_PLE_KEYS,LIE_PLE_VALUES,LIE_PLE_GATED,LIE_PLE_PSS,LIE_PLE_NROW,LIE_PLE_EMBED_STATUS,LIE_PLE_GATE_STATUS};
     for(unsigned i=0;i<sizeof(work)/sizeof(*work);++i)p[work[i]]=take(b,z.bytes[work[i]]);
     p[LIE_PLE_H]=b->input;p[LIE_PLE_OUT]=b->output;p[LIE_PLE_UPSTREAM_STATUS]=b->upstream;p[LIE_PLE_STATUS]=b->status;

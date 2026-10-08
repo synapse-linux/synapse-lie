@@ -272,6 +272,28 @@ class CudaReport(unittest.TestCase):
             rows[0]['future_lookups_enabled'] = not ssd
             with self.assertRaises(ValueError): self.read(rows)
 
+    def test_bf16_ple_keeps_mapped_route_when_ssd_requested(self):
+        rows = serial_fixture(mtp=False)
+        rows[0].update(ple_storage='mapped-ram', ple_on_ssd_requested=True,
+                       ple_bf16_tables=1, ple_ssd_tables=0, future_lookups_enabled=False)
+        rows[0]['prefetch_schedule'] = rows[2]['prefetch_schedule'] = 'none'
+        rows.insert(-1, dict(event='ple_mapped_gather', mapped_virtual_bytes=8192,
+                            algorithm='original-per-shard-balanced',
+                            source_byte_scope='copied-rows-including-duplicates'))
+        plan = self.read(rows)['runs'][0]['plan']
+        self.assertTrue(plan['ple_on_ssd_requested'])
+        self.assertFalse(plan['future_lookups_enabled'])
+        rows[0]['future_lookups_enabled'] = True
+        with self.assertRaises(ValueError): self.read(rows)
+
+    def test_mixed_ple_storage_has_per_table_accounting(self):
+        rows = fixture()
+        rows[0].update(ple_storage='mixed', future_lookups_enabled=True)
+        rows[0]['prefetch_schedule'] = rows[2]['prefetch_schedule'] = 'original-selected-prompt'
+        rows.insert(-1, dict(event='ple_mixed_gather', mapped_virtual_bytes=8192,
+                            algorithm='original-per-table', source_byte_scope='per-table-format'))
+        self.assertEqual(self.read(rows)['runs'][0]['plan']['ple_storage'], 'mixed')
+
     def test_exact_metrics_and_no_inferred_identity(self):
         r = self.read(fixture(2));run = r['runs'][0]
         self.assertIsNone(r['identity']['synthetic'])

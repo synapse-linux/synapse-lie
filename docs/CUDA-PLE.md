@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # PLE: sparse host rows and GPU candidates
 
+Current source also connects original BF16Table: one mapping per shard,
+per-shard duplicate-preserving balanced gathers, one HOST/DEVICE values copy
+and `_ple_embed_bf16` translated into CUDA behind PLE ABI3. Optional scale
+rounds to BF16 before group32 F32 sums. The existing key/value, gate and
+convolution sequence follows. BF16 with requested SSD stays mapped and omits
+future lookups while retaining the original cold-start skip. The raw pread
+API below is the older affine4 route and explicitly refuses BF16. The complete
+model's alternative linear formats remain separate open work. No new build,
+fixture execution, numerical qualification or benchmark has run.
+[Operation mapping](ALGORITHM-PARITY.md#bf16-ple-source-conversion--2026-10-09).
+
 The [current source conversion](CUDA-PLE-ATTN-SOURCE.md) specializes the selected
 embedding, gate and vector convolution constants and restores the original
 packed-word/store/sum flow. It is uncompiled/unrun; the historical component

@@ -38,7 +38,7 @@ static void hc(builder *b,const char *stem,unsigned inject) {
     vector(b,stem,"hc_norm.weight",512);
 }
 static void write_all(int fd,const void *p,size_t n) { const char *s=p;while(n) { ssize_t k=write(fd,s,n);assert(k>0);s+=k;n-=(size_t)k; } }
-static void create_fixture(qwen_model_fixture *f,unsigned ple_layer,unsigned mtp) {
+static void create_fixture(qwen_model_fixture *f,unsigned ple_layer,unsigned mtp,unsigned bf16_ple) {
     assert(ple_layer<2);
     memset(f,0,sizeof(*f));strcpy(f->directory,"qwen-model-XXXXXX");assert(mkdtemp(f->directory));
     f->fd=open(f->directory,O_RDONLY|O_DIRECTORY);assert(f->fd>=0);
@@ -87,7 +87,14 @@ static void create_fixture(qwen_model_fixture *f,unsigned ple_layer,unsigned mtp
     for(unsigned j=0;j<3;++j) { snprintf(name,sizeof(name),"%s.ple_embedding.%s",stem,cn[j]);constants[j]=tensor(b,name,"I64",j?"2":"3",j?16:24,0); }
     vector(b,stem,"norm_key.weight",512);vector(b,stem,"norm_query.weight",512);vector(b,stem,"norm_conv.weight",512);
     snprintf(name,sizeof(name),"%s.conv1d.weight",stem);tensor(b,name,"BF16","512,4,1",4096,0x3b803b80u);
-    for(unsigned j=0;j<2;++j) { snprintf(name,sizeof(name),"%s.ple_embedding.ngram_embedding.shard_%u",stem,j);matrix(b,name,0,j?29:7,32); }
+    size_t table_offsets[2]={0};
+    for(unsigned j=0;j<2;++j) {
+        snprintf(name,sizeof(name),"%s.ple_embedding.ngram_embedding.shard_%u",stem,j);
+        if(bf16_ple) {
+            char key[280];snprintf(key,sizeof(key),"%s.weight",name);
+            table_offsets[j]=tensor(b,key,"BF16",j?"29,32":"7,32",(j?29:7)*64,0);
+        } else matrix(b,name,0,j?29:7,32);
+    }
     append(b->header,&b->hlen,"}");append(b->index,&b->ilen,"}}");
     f->shard=openat(f->fd,"all.safetensors",O_RDWR|O_CREAT|O_EXCL,0600);assert(f->shard>=0);
     unsigned char prefix[8],buffer[32768];for(unsigned j=0;j<8;++j)prefix[j]=(unsigned char)((uint64_t)b->hlen>>(j*8));write_all(f->shard,prefix,8);write_all(f->shard,b->header,b->hlen);
@@ -95,14 +102,23 @@ static void create_fixture(qwen_model_fixture *f,unsigned ple_layer,unsigned mtp
         fill *p=&b->fills[i];for(unsigned k=0;k<sizeof(buffer);++k)buffer[k]=(unsigned char)(p->pattern>>((k%4)*8));
         for(size_t n=p->bytes;n;) { size_t part=n<sizeof(buffer)?n:sizeof(buffer);write_all(f->shard,buffer,part);n-=part; }
     }
+    if(bf16_ple)for(unsigned j=0;j<2;++j) {
+        unsigned rows=j?29:7;
+        for(unsigned row=0;row<rows;++row)for(unsigned col=0;col<32;++col) {
+            uint16_t value=(uint16_t)(0x3e00+j*2048+row*32+col);size_t at=((size_t)row*32+col)*2;
+            buffer[at]=(unsigned char)value;buffer[at+1]=(unsigned char)(value>>8);
+        }
+        assert(pwrite(f->shard,buffer,rows*64,(off_t)(8+b->hlen+table_offsets[j]))==(ssize_t)(rows*64));
+    }
     lie_qwen_ngram *plan=NULL;lie_qwen_ngram_info ni;lie_error e={0};assert(lie_qwen_ngram_create(&f->config,0,&plan,&e)==LIE_OK);assert(lie_qwen_ngram_get_info(plan,&ni,&e)==LIE_OK);
     const uint64_t *cv[]={ni.multipliers,ni.offsets,ni.sizes};
     for(unsigned j=0;j<3;++j) { size_t n=j?2:3;for(size_t k=0;k<n*8;++k)buffer[k]=(unsigned char)(cv[j][k/8]>>((k%8)*8));assert(pwrite(f->shard,buffer,n*8,(off_t)(8+b->hlen+constants[j]))==(ssize_t)(n*8)); }
     lie_qwen_ngram_destroy(&plan);int map=openat(f->fd,"model.safetensors.index.json",O_WRONLY|O_CREAT|O_EXCL,0600);assert(map>=0);write_all(map,b->index,b->ilen);assert(!close(map));f->payload_bytes=b->total;free(b);
 }
-void qwen_model_fixture_create_ple_at(qwen_model_fixture *f,unsigned layer) { create_fixture(f,layer,0); }
-void qwen_model_fixture_create(qwen_model_fixture *f) { create_fixture(f,0,0); }
-void qwen_model_fixture_create_mtp(qwen_model_fixture *f) { create_fixture(f,0,1); }
+void qwen_model_fixture_create_ple_at(qwen_model_fixture *f,unsigned layer) { create_fixture(f,layer,0,0); }
+void qwen_model_fixture_create(qwen_model_fixture *f) { create_fixture(f,0,0,0); }
+void qwen_model_fixture_create_bf16_ple(qwen_model_fixture *f) { create_fixture(f,0,0,1); }
+void qwen_model_fixture_create_mtp(qwen_model_fixture *f) { create_fixture(f,0,1,0); }
 void qwen_model_fixture_close(qwen_model_fixture *f) {
     assert(!close(f->shard));assert(!unlinkat(f->fd,"all.safetensors",0));assert(!unlinkat(f->fd,"model.safetensors.index.json",0));assert(!close(f->fd));assert(!rmdir(f->directory));
 }

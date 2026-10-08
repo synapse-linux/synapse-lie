@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+PLE primitive **ABI3** adds `table_bits`: 4 (or zero for existing source
+initializers) selects affine4/group32; 16 selects contiguous BF16 input in
+`WORDS` with empty `SCALES/BIASES`. The raw input is distinct from `VALUES`,
+the value projection output. BF16 input alignment is two bytes. ABI1/ABI2
+binaries are rejected; every caller/kernel object must rebuild together.
+`embedding_scale` remains explicit and finite, with absent metadata mapped to 1.
+The historical ABI2 paragraph below describes the preceding source increment.
+
+The additive `lie_qwen_ple_weights_table_bits` and per-table pipeline storage
+getters expose immutable representation/effective routing. Shared `row_gather`
+accepts three nonempty planes or one nonempty first plane with the other two
+widths and source views empty. The PLE raw layout carrier uses all three end
+offsets equal to the total bytes for BF16. Its legacy pread gather explicitly
+refuses BF16; mapped pipeline consumers handle it. The requested SSD option
+retains its separate cold-start policy. Source is unbuilt and tests deferred.
+[Mapping](ALGORITHM-PARITY.md#bf16-ple-source-conversion--2026-10-09).
+
 PLE storage selection is additive through `plan_storage`, `create_storage`
 and `startup_plan_storage`; existing option/public structure layouts and mapped
 constructors stay. `LIE_QWEN_PLE_SSD` requires 16 gather workers. Shared

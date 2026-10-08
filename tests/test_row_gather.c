@@ -53,12 +53,13 @@ static void emit(const fixture *f) {
     }
     printf("],\"dispatch_calls\":%u,\"dispatched_jobs\":%u,\"source_bytes\":%llu,\"raw\":",f->calls,f->jobs,(unsigned long long)f->stats.source_bytes);hex(f->out,f->plan.output_bytes);puts("}");
 }
-static void control(uint32_t count,uint32_t workers,uint32_t n,uint32_t groups) {
+static void control_format(uint32_t count,uint32_t workers,uint32_t n,uint32_t groups,uint32_t planes) {
     fixture f={.n=n,.groups=groups,.count=count,.workers=workers,.widths={16,2,2}};
+    if(planes==1) {f.widths[0]=64;f.widths[1]=f.widths[2]=0;}
     f.sources=calloc(n,sizeof(*f.sources));f.rows=calloc(count,sizeof(*f.rows));assert(f.sources && f.rows);
     for(uint32_t i=0;i<n;++i) {
         f.sources[i]=(lie_row_source){.group=i%groups,.rows=7+i%3};
-        for(uint32_t p=0;p<3;++p) {
+        for(uint32_t p=0;p<planes;++p) {
             size_t bytes=f.widths[p]*f.sources[i].rows;unsigned char *data=malloc(bytes);assert(data);
             for(size_t b=0;b<bytes;++b)data[b]=(unsigned char)(i*31+p*73+b*11+b/7);
             f.sources[i].planes[p]=data;f.sources[i].plane_bytes[p]=bytes;
@@ -72,7 +73,7 @@ static void control(uint32_t count,uint32_t workers,uint32_t n,uint32_t groups) 
     ok(execute(q,&f,w));assert(f.stats.rows==count && f.stats.source_bytes==f.plan.output_bytes && f.stats.staged_bytes==f.plan.output_bytes);
     assert(f.calls==(count>=1024 && workers>1?1u:0u));if(f.calls)assert(f.jobs==f.stats.jobs);
     lie_io_pool_state state;ok(lie_io_pool_snapshot(pool,&state,&error));assert((state.threads_started!=0)==(f.calls!=0));
-    for(uint32_t p=0;p<3;++p)for(uint32_t i=0;i<count;++i) {
+    for(uint32_t p=0;p<planes;++p)for(uint32_t i=0;i<count;++i) {
         const lie_row_source *s=&f.sources[f.rows[i].matrix];size_t width=f.widths[p];
         assert(!memcmp((char*)f.out+f.plan.plane_offsets[p]+(size_t)i*width,(const char*)s->planes[p]+(size_t)f.rows[i].row*width,width));
     }
@@ -93,9 +94,13 @@ static void control(uint32_t count,uint32_t workers,uint32_t n,uint32_t groups) 
     for(uint32_t i=0;i<n;++i)for(uint32_t p=0;p<3;++p)free((void*)f.sources[i].planes[p]);
     free(f.sources);free(f.rows);free(f.out);free(f.scratch);
 }
+static void control(uint32_t count,uint32_t workers,uint32_t n,uint32_t groups) {control_format(count,workers,n,groups,3);}
 int main(int argc,char **argv) {
     assert(argc==1 || (argc==2 && !strcmp(argv[1],"--witness")));witness=argc==2;
     control(1,16,5,4);control(1023,16,5,4);control(1024,16,5,4);control(1537,16,3,1);
     control(2049,4,4,2);control(32768,16,7,3);control(40961,16,12,9);control(40961,1,12,9);
+    /* Historical witness consumer expects affine triplets. The additional
+     * BF16 cases exercise one plane and one group per tensor shard. */
+    if(!witness) {control_format(8,16,2,2,1);control_format(1023,16,2,2,1);control_format(2049,16,2,2,1);}
     puts("Original row gather: complete duplicate bytes, per-file balanced partitions and full shared-pool submissions PASS (HOST ONLY)");return 0;
 }

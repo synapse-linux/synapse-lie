@@ -289,7 +289,7 @@ lie_status lie_cuda_qwen_collective_begin_absorbing(lie_cuda_qwen_collective *p,
 }
 static lie_status prefetch(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,uint32_t *accepted,lie_error *e) {
     *accepted=0;if(!p->c->ple_count)return LIE_OK;
-    if(lie_qwen_ple_pipeline_storage(p->pipeline)!=LIE_QWEN_PLE_SSD) {*accepted=1;return LIE_OK;}
+    if(lie_qwen_ple_pipeline_table_storage(p->pipeline,0)!=LIE_QWEN_PLE_SSD) {*accepted=1;return LIE_OK;}
     const lie_qwen_ngram *ng=lie_qwen_ple_weights_ngram(lie_qwen_model_weights_ple(p->host,0));lie_qwen_ngram_info ni;TRY(lie_qwen_ngram_get_info(ng,&ni,e));
     uint32_t rows=0,used=0;
     for(uint32_t i=0;i<count;++i) {const lie_cuda_qwen_collective_window *w=windows+i;
@@ -321,10 +321,18 @@ static lie_status stage(lie_cuda_qwen_collective *p,lie_qcol_batch *b,uint32_t *
         lie_qcol_segment s=b->segments[b->io_segment];
         lie_affine4_layout l;size_t scratch;TRY(lie_qwen_ple_weights_gather_layout(w,s.rows*ni.heads,&l,&scratch,e));
         if(io.bytes!=l.bytes)return fail(e,LIE_INVALID,"Collective PLE layout changed");
-        const uint64_t widths[3]={ni.head_dim/2,ni.head_dim/16,ni.head_dim/16};
-        const uint64_t offsets[3]={0,l.scales_offset,l.biases_offset};const unsigned host[3]={LIE_QWB_PLE_HW,LIE_QWB_PLE_HS,LIE_QWB_PLE_HB},dev[3]={LIE_QWB_PLE_W,LIE_QWB_PLE_S,LIE_QWB_PLE_B};
-        for(unsigned j=0;j<3;++j)memcpy((char *)b->b.tensors[host[j]].data+(uint64_t)s.at*ni.heads*widths[j],(const char *)io.data+offsets[j],(size_t)s.rows*ni.heads*widths[j]);
-        for(unsigned j=0;j<3;++j) {
+        uint32_t bf16=lie_qwen_ple_weights_table_bits(w)==16,planes=bf16?1:3;
+        const uint64_t widths[3]={bf16?ni.head_dim*2:ni.head_dim/2,ni.head_dim/16,ni.head_dim/16};
+        const uint64_t offsets[3]={0,l.scales_offset,l.biases_offset};unsigned host[3]={LIE_QWB_PLE_HW,LIE_QWB_PLE_HS,LIE_QWB_PLE_HB},dev[3]={LIE_QWB_PLE_W,LIE_QWB_PLE_S,LIE_QWB_PLE_B};
+        if(bf16) {host[0]=LIE_QWB_PLE_HV;dev[0]=LIE_QWB_PLE_V;}
+        for(unsigned j=0;j<planes;++j) {
+            uint64_t at=(uint64_t)s.at*ni.heads*widths[j],bytes=(uint64_t)s.rows*ni.heads*widths[j];
+            if(at>b->b.tensors[host[j]].bytes || bytes>b->b.tensors[host[j]].bytes-at ||
+               at>b->b.tensors[dev[j]].bytes || bytes>b->b.tensors[dev[j]].bytes-at ||
+               offsets[j]>io.bytes || bytes>io.bytes-offsets[j])return fail(e,LIE_INVALID,"Collective PLE loan exceeds admitted storage");
+        }
+        for(unsigned j=0;j<planes;++j)memcpy((char *)b->b.tensors[host[j]].data+(uint64_t)s.at*ni.heads*widths[j],(const char *)io.data+offsets[j],(size_t)s.rows*ni.heads*widths[j]);
+        for(unsigned j=0;j<planes;++j) {
             uint64_t at=(uint64_t)s.at*ni.heads*widths[j];size_t bytes=(size_t)s.rows*ni.heads*widths[j];
             TRY(result(cudaMemcpyAsync((char *)b->b.tensors[dev[j]].data+at,(char *)b->b.tensors[host[j]].data+at,bytes,cudaMemcpyHostToDevice,p->stream),e));
         }

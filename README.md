@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The next source increment connects the original BF16 PLE table path: per-shard
+mappings/gather, single-plane HOST/DEVICE staging, optional BF16-rounded scale
+and the GPU group-sum kernel. It uses the shared C17 reactive pipeline.
+BF16 remains mapped without future lookups even when SSD is requested; that
+request still suppresses cold page prefetch/locking, as in the original.
+This is source progress within G4, unbuilt and untested. FP8/NVFP4/EXL3 table
+paths, alternative linear formats, TP2/broader geometry and numerical
+correspondence remain open. [Source mapping](docs/ALGORITHM-PARITY.md#bf16-ple-source-conversion--2026-10-09).
+
 The [current source gap matrix](docs/ALGORITHM-PARITY.md#current-remaining-implementation-gaps--2026-10-08)
 now records source corrections for PLE RAM/SSD dispatch and concurrent staging.
 `--ple-on-ssd` selects the original unique-row/1 MiB/16-worker read path, with

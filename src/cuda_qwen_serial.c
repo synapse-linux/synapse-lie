@@ -295,7 +295,7 @@ static lie_status ngram(lie_cuda_qwen_serial *p,lie_qwen_ngram_info *ni,const li
 }
 static lie_status forecast(lie_cuda_qwen_serial *p,const lie_cuda_qwen_serial_window *w,lie_error *e) {
     if(!w->next_rows || !p->options.prefetch || !p->compute.c->ple_count ||
-       lie_qwen_ple_pipeline_storage(p->compute.pipeline)!=LIE_QWEN_PLE_SSD)return LIE_OK;
+       lie_qwen_ple_pipeline_table_storage(p->compute.pipeline,0)!=LIE_QWEN_PLE_SSD)return LIE_OK;
     const lie_qwen_ngram *ng;lie_qwen_ngram_info ni;TRY(ngram(p,&ni,&ng,e));
     int32_t history[32];for(uint32_t j=0;j<ni.n-1;++j)history[j]=(int32_t)p->compute.view.states[0].history[j];
     TRY(lie_qwen_ngram_history(ng,history,p->tokens,w->rows,history,e));
@@ -370,12 +370,14 @@ static lie_status stage_ple(lie_cuda_qwen_serial *p,uint32_t *ready,lie_error *e
         TRY(ngram(p,&ni,&ng,e));lie_affine4_layout layout;size_t scratch;
         TRY(lie_qwen_ple_weights_gather_layout(w,p->rows*ni.heads,&layout,&scratch,e));
         if(io.bytes!=layout.bytes)return fail(e,LIE_BACKEND_FAILED,"Original serial PLE raw layout changed");
-        uint64_t sizes[]={(uint64_t)p->rows*ni.heads*ni.head_dim/2,(uint64_t)p->rows*ni.heads*ni.head_dim/16,(uint64_t)p->rows*ni.heads*ni.head_dim/16};
+        uint32_t bf16=lie_qwen_ple_weights_table_bits(w)==16,planes=bf16?1:3;
+        uint64_t sizes[]={layout.words_bytes,layout.biases_offset-layout.scales_offset,layout.bytes-layout.biases_offset};
         uint64_t offsets[]={0,layout.scales_offset,layout.biases_offset};unsigned hosts[]={LIE_QWB_PLE_HW,LIE_QWB_PLE_HS,LIE_QWB_PLE_HB},devices[]={LIE_QWB_PLE_W,LIE_QWB_PLE_S,LIE_QWB_PLE_B};
-        for(unsigned i=0;i<3;++i)if(sizes[i]>b->b.tensors[hosts[i]].bytes || sizes[i]>b->b.tensors[devices[i]].bytes ||
+        if(bf16) {hosts[0]=LIE_QWB_PLE_HV;devices[0]=LIE_QWB_PLE_V;}
+        for(unsigned i=0;i<planes;++i)if(sizes[i]>b->b.tensors[hosts[i]].bytes || sizes[i]>b->b.tensors[devices[i]].bytes ||
             offsets[i]>io.bytes || sizes[i]>io.bytes-offsets[i])return fail(e,LIE_BACKEND_FAILED,"Original serial PLE loan differs from its admitted storage");
-        for(unsigned i=0;i<3;++i)memcpy(b->b.tensors[hosts[i]].data,(const char *)io.data+offsets[i],(size_t)sizes[i]);
-        for(unsigned i=0;i<3;++i) {
+        for(unsigned i=0;i<planes;++i)memcpy(b->b.tensors[hosts[i]].data,(const char *)io.data+offsets[i],(size_t)sizes[i]);
+        for(unsigned i=0;i<planes;++i) {
             TRY(cuda_result(cudaMemcpyAsync(b->b.tensors[devices[i]].data,b->b.tensors[hosts[i]].data,(size_t)sizes[i],cudaMemcpyHostToDevice,p->compute.stream),e));
         }
         TRY(lie_qwen_ple_pipeline_release(p->compute.pipeline,b->io,e));b->io_active=0;

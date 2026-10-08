@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+BF16 PLE uses one retained component mapping per shard, including separate
+mappings for shards sharing a file. Global IDs resolve to shard/local rows;
+gather loans preserve duplicates and retire through the existing shared C17
+pipeline. Serial/collective owners fill `PLE_HV` and enqueue its one copy to
+`PLE_V` before releasing the row loan; pinned/device buffers survive pending
+I/O, queued GPU copies, cancellation and checked close. The common forward
+selects BF16 embedding through ABI3. This source is unbuilt and untested.
+[Mapping](ALGORITHM-PARITY.md#bf16-ple-source-conversion--2026-10-09).
+
 SSD PLE storage owns checkpoint descriptors rather than whole-table mappings.
 The cold `PLE_MAP` boundary opens those descriptors after constant checks;
 the subsequent scale and `PLE` boundaries remain, with immediate no-read

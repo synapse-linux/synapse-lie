@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+BF16 PLE binding/gather/staging/embedding translates the same independently
+retained TensorFold v0.6.1 `host_table.BF16Table/_copy_rows/open_table`,
+`cuda/forward.stage_ple_rows/ple_block`, `cuda/glue._ple_embed_bf16` and the
+requested-SSD startup guards in `cuda/engine.py` and `cuda/weights.py`.
+The pin remains `17c73e189f5e6a5304cda7ea37f086f9c49b4788` with the already
+applied official default recipe at `4c0dea8e`. Derived C/CUDA sources retain
+MIT AND Apache-2.0 and the original LICENSE/NOTICE; public contracts and
+synthetic fixtures remain first-party MIT. No upstream source, model payload
+or dependency is modified. [Mapping](../docs/ALGORITHM-PARITY.md#bf16-ple-source-conversion--2026-10-09).
+
 The shared SSD byte algorithm in `src/row_read.c` translates independently
 retained TensorFold `SSDTable.gather/_reads/_fill` at
 `17c73e189f5e6a5304cda7ea37f086f9c49b4788`, under MIT AND Apache-2.0 with the

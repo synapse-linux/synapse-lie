@@ -58,6 +58,32 @@ template<unsigned HEADS,unsigned DH,bool SCALED> __global__ void embed(lie_cuda_
         if(!isfinite(sum))fault(a,LIE_PLE_EMBED_STATUS,LIE_PLE_EMBED);
     }
 }
+// _ple_embed_bf16 at the same frozen v0.6.1 pin: one (row,head) program,
+// eight masked groups of 32 BF16 values, optional F32 scale then BF16
+// rounding, BF16 output and F32 sum of each rounded group. No dequantizer.
+template<unsigned HEADS,unsigned DH,bool SCALED> __global__ void embed_bf16(lie_cuda_ple_args a) {
+    if(flag(a,LIE_PLE_UPSTREAM_STATUS)) {fault(a,LIE_PLE_EMBED_STATUS,LIE_PLE_UPSTREAM);return;}
+    const unsigned heads=HEADS?HEADS:a.heads,dh=DH?DH:a.head_dim,groups=dh/32,lane=threadIdx.x;
+    size_t row=(size_t)blockIdx.x*heads+blockIdx.y;
+    const __nv_bfloat16 *input=(const __nv_bfloat16 *)a.buffers[LIE_PLE_WORDS].data;
+    __nv_bfloat16 values[8];bool invalid=false;
+#pragma unroll
+    for(unsigned g=0;g<8;++g) {
+        values[g]=g<groups?input[row*dh+g*32+lane]:__float2bfloat16_rn(0.f);
+        if constexpr(SCALED)values[g]=__float2bfloat16_rn(__fmul_rn(__bfloat162float(values[g]),a.embedding_scale));
+        invalid|=!isfinite(__bfloat162float(values[g]));
+    }
+    if(__any_sync(0xffffffffu,invalid)) {fault(a,LIE_PLE_EMBED_STATUS,LIE_PLE_EMBED);return;}
+#pragma unroll
+    for(unsigned g=0;g<8;++g)if(g<groups)
+        ((__nv_bfloat16 *)a.buffers[LIE_PLE_X].data)[row*dh+g*32+lane]=values[g];
+#pragma unroll
+    for(unsigned g=0;g<8;++g)if(g<groups) {
+        float sum=warp_sum(__bfloat162float(values[g]));
+        if(!lane)((float *)a.buffers[LIE_PLE_XS].data)[row*groups+g]=sum;
+        if(!isfinite(sum))fault(a,LIE_PLE_EMBED_STATUS,LIE_PLE_EMBED);
+    }
+}
 template<unsigned D,unsigned S> __global__ void gate(lie_cuda_ple_args a) {
     unsigned inherited=flag(a,LIE_PLE_EMBED_STATUS);if(inherited) { fault(a,LIE_PLE_GATE_STATUS,inherited);return; }
     __shared__ float scratch[4];unsigned row=blockIdx.x,t=threadIdx.x,dims=D?D:a.dims,streams=S?S:a.streams;size_t base=(size_t)row*streams*dims;
@@ -152,7 +178,15 @@ lie_status result(cudaError_t c,lie_error *e) { if(c==cudaSuccess)return LIE_OK;
 extern "C" lie_status lie_cuda_ple_embed(const lie_cuda_ple_args *a,lie_error *e) {
     cudaStream_t s=(cudaStream_t)a->stream;cudaError_t c=cudaMemsetAsync(a->buffers[LIE_PLE_EMBED_STATUS].data,0,4,s);
     if(c==cudaSuccess) {
-        if(a->embedding_scale==1.f) {
+        if(a->table_bits==16) {
+            if(a->embedding_scale==1.f) {
+                if(a->heads==16 && a->head_dim==160)embed_bf16<16,160,false><<<dim3(a->rows,16),32,0,s>>>(*a);
+                else embed_bf16<0,0,false><<<dim3(a->rows,a->heads),32,0,s>>>(*a);
+            } else {
+                if(a->heads==16 && a->head_dim==160)embed_bf16<16,160,true><<<dim3(a->rows,16),32,0,s>>>(*a);
+                else embed_bf16<0,0,true><<<dim3(a->rows,a->heads),32,0,s>>>(*a);
+            }
+        } else if(a->embedding_scale==1.f) {
             if(a->heads==16 && a->head_dim==160)embed<16,160,false><<<dim3(a->rows,16),32,0,s>>>(*a);
             else embed<0,0,false><<<dim3(a->rows,a->heads),32,0,s>>>(*a);
         } else {

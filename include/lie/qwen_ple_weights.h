@@ -19,6 +19,9 @@ lie_status lie_qwen_ple_weights_open(const lie_weight_index *,const lie_qwen_mlx
 void lie_qwen_ple_weights_close(lie_qwen_ple_weights **);
 lie_status lie_qwen_ple_weights_layout(const lie_qwen_ple_weights *,lie_qwen_ple_weight_layout *,lie_error *);
 const lie_qwen_ngram *lie_qwen_ple_weights_ngram(const lie_qwen_ple_weights *);
+/* Physical table row representation: 4 (MLX affine group32), 16 (BF16), or
+ * zero for a missing binding. Projection representation is independent. */
+uint32_t lie_qwen_ple_weights_table_bits(const lie_qwen_ple_weights *);
 /* Exclusive loading-owner check of all shipped I64 hash constants. Must pass
  * before gather; failure revokes previous verification. Reads <=7232 bytes.
  * No GPU work or CPU numerical forward. */
@@ -42,7 +45,11 @@ lie_status lie_qwen_ple_weights_parameters(const lie_qwen_ple_weights *,lie_qwen
  * loading uses the source view and original GPU cast -> HOST scalar sequence. */
 lie_status lie_qwen_ple_weights_scale(const lie_qwen_ple_weights *,float *,lie_error *);
 /* Count is the number of selected head rows (tokens * ngram heads), not tokens.
- * Output raw triplet [count,head_dim]; workspace includes mapping/sort/read
+ * Output raw triplet [count,head_dim] for affine4, or contiguous BF16 rows
+ * for bits=16 (words_bytes=bytes and scales_offset=biases_offset=bytes).
+ * The layout carrier describes bytes only; BF16 requires the mapped host
+ * pipeline for gathering, including when SSD was requested. The legacy
+ * pread gather APIs below explicitly refuse BF16. Workspace includes mapping/sort/read
  * staging. Read-only sparse I/O, deterministic duplicate scatter/coalescing,
  * no thread creation/allocation/cache. Invoke from a bounded I/O owner, never
  * HTTP or a running device owner. Bindings/index survive through completion. */

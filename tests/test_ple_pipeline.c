@@ -292,10 +292,56 @@ static void reusable_generation(const lie_qwen_model_weights *h,lie_cuda_qwen_we
     ok(lie_cuda_qwen_execution_close(&owner,&error));assert(!snapshot(p).borrowers);close_pipeline(&p,q,wake);
     puts("One retained dynamic slot: repeat request, active/no-credit cancellation, versions0/1/2/3/4 and monotonic tickets PASS (HOST/STUB ONLY)");
 }
+static void bf16_table_pipeline(lie_io *q,lie_wake *wake) {
+    /* Synthetic BF16 rows share one file but remain two gather groups. This
+     * checks byte/lifetime routing only; it is not numerical model evidence. */
+    qwen_model_fixture fixture;qwen_model_fixture_create_bf16_ple(&fixture);
+    lie_weight_index *index=NULL;lie_qwen_model_weights *model=NULL;
+    ok(lie_weight_index_open(fixture.directory,&index,&error));
+    ok(lie_qwen_model_weights_bind(index,&fixture.config,&model,&error));ok(lie_qwen_model_weights_verify(model,&error));
+    const lie_qwen_ple_weights *w=lie_qwen_model_weights_ple(model,0);assert(lie_qwen_ple_weights_table_bits(w)==16);
+    const uint64_t ids[]={7,6,8,7,35,0,1,1};lie_affine4_layout raw;size_t scratch;
+    ok(lie_qwen_ple_weights_gather_layout(w,8,&raw,&scratch,&error));
+    assert(raw.words_bytes==512 && raw.scales_offset==512 && raw.biases_offset==512 && raw.bytes==512);
+    lie_qwen_ple_host_sizes host;ok(lie_qwen_ple_host_plan_native(w,8,2,&host,&error));assert(host.groups==2 && host.mapped_virtual_bytes);
+    assert(lie_qwen_ple_ssd_plan(w,8,&host,&error)==LIE_INVALID);
+    assert(lie_qwen_ple_weights_gather(w,ids,8,NULL,0,NULL,0,NULL,&error)==LIE_UNSUPPORTED);
+    for(unsigned requested_ssd=0;requested_ssd<2;++requested_ssd) {
+        lie_qwen_ple_storage selected=requested_ssd?LIE_QWEN_PLE_SSD:LIE_QWEN_PLE_MAPPED;
+        lie_qwen_ple_pipeline *p=NULL;lie_qwen_ple_pipeline_options o={7,4,2,UINT64_MAX};lie_qwen_ple_startup_sizes cold;
+        ok(lie_qwen_ple_pipeline_startup_plan_storage(model,selected,&cold,&error));
+        assert(cold.tables==1 && (requested_ssd?!cold.total_bytes:cold.source_bytes==36*64));
+        ok(lie_qwen_ple_pipeline_create_storage(model,q,wake,&o,selected,1,&p,&error));
+        assert(lie_qwen_ple_pipeline_storage(p)==LIE_QWEN_PLE_MAPPED && lie_qwen_ple_pipeline_table_storage(p,0)==LIE_QWEN_PLE_MAPPED);
+        ok(lie_qwen_ple_pipeline_startup_enable(p,cold.total_bytes,&error));ok(lie_qwen_ple_pipeline_startup_bind_deferred(p,model,&error));
+        uint64_t mapped=1;ok(lie_qwen_ple_pipeline_mapping_snapshot(p,&mapped,&error));assert(!mapped);
+        ok(lie_qwen_ple_pipeline_startup_map(p,0,&error));ok(lie_qwen_ple_pipeline_mapping_snapshot(p,&mapped,&error));assert(mapped);
+        ok(lie_qwen_ple_pipeline_startup_start(p,0,&error));ok(lie_qwen_ple_pipeline_startup_seal(p,1,&error));
+        uint32_t ready=0;
+        for(unsigned step=0;step<64 && !ready;++step) {
+            drain(q,wake);ok(lie_qwen_ple_pipeline_startup_poll(p,&ready,&error));
+            if(!ready)readable(lie_wake_fd(wake,LIE_WAKE_NOTICE));
+        }
+        assert(ready);ok(lie_qwen_ple_pipeline_startup_ready(p,&error));ok(lie_qwen_ple_pipeline_startup_lock(p,0,0,&error));
+        lie_qwen_ple_pipeline_state before=snapshot(p);uint32_t accepted=0;
+        ok(lie_qwen_ple_pipeline_prefetch(p,0,ids,8,&accepted,&error));assert(accepted && snapshot(p).submitted==before.submitted);
+        lie_qwen_ple_pipeline_ticket ticket;ok(lie_qwen_ple_pipeline_gather(p,0,ids,8,&ticket,&accepted,&error));assert(accepted);
+        lie_qwen_ple_pipeline_result rows=result(p,ticket,q,wake);assert(rows.status==LIE_OK && rows.bytes==512 && rows.stats.read_calls==2 && rows.stats.source_bytes==512);
+        const unsigned char *data=rows.data;
+        for(unsigned row=0;row<8;++row)for(unsigned col=0;col<32;++col) {
+            unsigned shard=ids[row]>=7,local=(unsigned)ids[row]-(shard?7:0);
+            uint16_t expected=(uint16_t)(0x3e00+shard*2048+local*32+col);size_t at=((size_t)row*32+col)*2;
+            assert(data[at]==(unsigned char)expected && data[at+1]==(unsigned char)(expected>>8));
+        }
+        assert(lie_qwen_ple_pipeline_close(&p,&error)==LIE_INVALID && p);
+        ok(lie_qwen_ple_pipeline_release(p,ticket,&error));close_pipeline(&p,q,wake);
+    }
+    lie_qwen_model_weights_close(&model);lie_weight_index_close(&index);qwen_model_fixture_close(&fixture);
+}
 int main(void) {
     creator=pthread_self();qwen_model_fixture f;qwen_model_fixture_create(&f);lie_weight_index *index=NULL;lie_qwen_model_weights *h=NULL;
     ok(lie_weight_index_open(f.directory,&index,&error));ok(lie_qwen_model_weights_bind(index,&f.config,&h,&error));ok(lie_qwen_model_weights_verify(h,&error));
-    lie_wake *wake=NULL;lie_wake_options wo={10,lie_wake_storage()};ok(lie_wake_create(&wo,&wake,&error));lie_io *q=queue(wake);raw_tables(h,q,wake);storage_routes(h,q,wake);
+    lie_wake *wake=NULL;lie_wake_options wo={10,lie_wake_storage()};ok(lie_wake_create(&wo,&wake,&error));lie_io *q=queue(wake);raw_tables(h,q,wake);storage_routes(h,q,wake);bf16_table_pipeline(q,wake);
     lie_cuda_qwen_weights *weights=NULL;lie_cuda_qwen_weight_options budget={128*1024*1024,32*1024*1024};ok(lie_cuda_qwen_weights_create(h,&budget,&weights,&error));for(uint32_t i=0;i<1+f.config.layers+f.config.ple_count;++i)ok(lie_cuda_qwen_weights_load(weights,i,&error));
     for(uint32_t mode=0;mode<3;++mode)generation(h,weights,q,wake,mode,0);
     for(uint32_t mode=0;mode<3;++mode)generation(h,weights,q,wake,mode,1);

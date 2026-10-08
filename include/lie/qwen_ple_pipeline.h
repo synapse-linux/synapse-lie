@@ -12,10 +12,16 @@ typedef struct lie_qwen_ple_pipeline lie_qwen_ple_pipeline;
 typedef enum {LIE_QWEN_PLE_MAPPED=0,LIE_QWEN_PLE_SSD=1} lie_qwen_ple_storage;
 typedef struct { uint32_t max_rows,slots,gather_workers;uint64_t host_budget_bytes; } lie_qwen_ple_pipeline_options;
 /* Additive storage selection; existing constructors/plans keep mapped RAM.
- * SSD uses original sixteen-worker buffered reads and two-entry read-ahead;
+ * Affine4 SSD uses original sixteen-worker buffered reads and two-entry read-ahead;
  * mapped RAM has asynchronous current gathers but no future lookups. Options
  * and existing public structure layouts are unchanged. */
 lie_qwen_ple_storage lie_qwen_ple_pipeline_storage(const lie_qwen_ple_pipeline *);
+/* Effective selection per table: BF16 stays mapped with no future lookup,
+ * even if SSD was requested. The aggregate getter returns SSD iff at least
+ * one table uses it. Missing pipeline/ordinal returns MAPPED. The requested
+ * SSD option still disables cold page prefetch/lock, including BF16, matching
+ * the original engine's separate startup policy. */
+lie_qwen_ple_storage lie_qwen_ple_pipeline_table_storage(const lie_qwen_ple_pipeline *,uint32_t ordinal);
 typedef struct {
     uint64_t own_host_bytes,queue_bytes,worker_stack_bytes,total_bytes;
     uint32_t tables,background_workers;

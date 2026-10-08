@@ -23,7 +23,10 @@ typedef struct {
  * their original order, including duplicates. For count>=1024/workers>1 each
  * group is split into max(1,min(workers,rows_in_group/512)) balanced pieces.
  * Each job gathers one component into temporary rows, then scatters it to the
- * output; three components per job. No row sort/coalescing, I/O syscall,
+ * output. row_bytes selects either three nonempty components or a single
+ * component with row_bytes[1..2] zero and empty source planes[1..2]. Groups
+ * may also identify individual shards (BF16Table), even within one file.
+ * No row sort/coalescing, I/O syscall,
  * model numerical forward, worker creation, per-call allocation or cache.
  * Source/mapping owner proves immutability and lifetime through all consumers. */
 lie_status lie_row_gather_plan(uint32_t sources,uint32_t groups,const size_t row_bytes[3],uint32_t count,uint32_t workers,lie_row_gather_sizes *,lie_error *);

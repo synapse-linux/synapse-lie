@@ -6,7 +6,8 @@
 below distinguish actual missing/different paths from deferred validation and
 intentional reactive ownership. The audit at `a3464f18` is followed by the
 [G1–G3 source conversion](#ple-storage-and-segment-source-conversion--2026-10-09);
-those fixes are wired but unbuilt/untested. Neither throughput nor output
+those fixes and the subsequent [BF16 subset of G4](#bf16-ple-source-conversion--2026-10-09)
+are wired but unbuilt/untested. Neither throughput nor output
 equality establishes implementation parity. Older unchecked lists in this
 document are historical; they must not be read as a current missing-code list.
 
@@ -20,6 +21,47 @@ the observed 8k decode gap is 10.7% (29.50 versus 33.03 tok/s), and the first
 checklists below retain their earlier chronology; current build/run evidence
 supersedes compilation deferrals without inheriting unrun qualification gates.
 [Current progress](PROGRESS.md#matched-nativeoriginal-ar-at-64k--2026-10-08).
+
+## BF16 PLE source conversion — 2026-10-09
+
+This increment follows `462b96c2` and converts the BF16 table subset of G4.
+It is source work only. It does not declare whole-family parity or numerical/
+performance acceptance. The reference is the unchanged complete TensorFold
+`17c73e18` import with its recorded official recipe patch already applied.
+
+| Original operation | Actual native path | Preserved behavior |
+| --- | --- | --- |
+| `host_table.open_table/BF16Table.__init__` | `qwen_ple_weights.c::open/host_groups/host_create` | `.scales` first selects affine4; the BF16 alternative requires BF16 rank-2 weights and matching shard format/width/row totals. One component mmap per shard; shards sharing a file stay separate groups. No eager table conversion. |
+| `BF16Table._where/gather/_copy_rows` | mapped owner → shared `row_gather.c` one-plane path | Global-to-shard/local indexing; ascending shard partitions; original selected order and duplicates; threshold 1024, up to `min(workers, rows_in_shard/512)` balanced pieces; temporary gather then scatter. |
+| `forward.stage/stage_ple_rows` | serial and collective stage → `PLE_HV` → `PLE_V` | IDs first; one gather per stream segment; raw BF16 bits fill the HOST slice before the corresponding DEVICE copy; existing asynchronous current owner and checked cancellation/retirement. |
+| `forward.ple_block` → `glue._ple_embed_bf16` | common collective/serial forward and graph descriptors → `ple.cu::embed_bf16` | One `(row,head)` program, eight masked groups of 32 values; unit scale copies BF16, optional F32 scale rounds to BF16; F32 group sums consume final rounded values before the same key/value projections. |
+| `open_table` versus `engine/weights` requested SSD guards | per-table effective pipeline selection versus stored requested startup option | BF16 always maps and has no future lookup. A requested SSD flag still disables cold prefetch/lock even for BF16. These are separate original decisions. |
+
+`lie_cuda_ple_args` is ABI3 and selects `table_bits=4/16` (zero keeps the
+existing affine4 source initializer default). BF16 uses the first input span
+and empty parameter spans. Every native object must rebuild; earlier binaries
+cannot execute this descriptor. Shared C17 row/queue/resource/lifetime policy
+is reused and no model-family serving controller is introduced. Extra native
+shape/alias/file-identity/fault guards remain intentional and are not original
+Python numerical operations.
+
+The legacy pread-only gather refuses BF16; actual original serial/collective
+clients use the mapped pipeline. Model configuration and non-table linears
+still admit affine4/group32, so this source path can bind BF16 PLE tables within
+that model contract, not an entirely BF16 checkpoint. FP8 and NVFP4 table
+unpacking to BF16, EXL3, G5 and G6 remain open. The BF16 CUDA lowering preserves
+source axes/rounding; correspondence with the original compiler's reduction
+lowering remains part of the deferred numerical campaign, not a timing claim.
+
+Prepared but **not executed**: single-plane gather thresholds/duplicates;
+same-file BF16 shards and startup with/without requested SSD; no forecast;
+borrowed-row close refusal; two-segment staging and cancellation; ABI2 rejection,
+BF16 span/alias validation and report identity. GPU BF16 original/native
+comparison, the grouped contract/sanitizer/build campaign and subsequent
+matched performance runs remain deferred by owner instruction. No configure,
+compilation, CPU/GPU test, model hash/conversion or benchmark ran here.
+The [source receipt](benchmarks/2026-10-09/ple-bf16/checkpoint.json) records the
+reference and changed-file identities; it is not test evidence.
 
 ## Implementation correspondence comes first
 
@@ -58,7 +100,7 @@ HTTP/Jinja/tokenization are not inference conversion gaps.
 | G1 | `host_table.open_table` selects mapped `HostTable` or `ReadAhead(SSDTable)` from `ssd`. `SSDTable.gather/_reads` deduplicates IDs, makes component-major adjacent read runs of at most 1 MiB, distributes them over 16 workers, then restores duplicate/order positions. The recipe defaults `PLE_ON_SSD=1`. | `row_read.c` supplies that byte sequence. The SSD PLE owner opens independent RANDOM file descriptors; storage-selected pipeline planning, creation, cold startup and actual bench callers select it. SSD omits whole-table warmup, mapping and locks. | **Source wired, 2026-10-09; unbuilt/untested.** This selects n-gram/PLE table storage, independently of KV storage. RAM results cannot qualify the SSD recipe. |
 | G2 | `forward.read_ahead` calls only a table exposing `read_ahead`. Mapped `HostTable` exposes none, so RAM mode performs no future lookup. | Serial/collective/legacy-session future hashing and pipeline forecast admission now select SSD only. RAM current gathers retain asynchronous C17 completion; RAM `prefetch` is a no-op. | **Source wired, 2026-10-09; unbuilt/untested.** Existing bounded queues/owners remain intentional native resource work. No timing effect is inferred. |
 | G3 | `forward.stage` uploads token IDs first, then gathers/copies PLE rows separately for each stream segment. `stage_ple_rows` fills all three HOST planes before enqueueing the three DEVICE copies. | Collective staging uploads IDs before its first gather, advances one segment at a time, fills all HOST planes and then issues the three copies at that segment's offsets. Public forecasts also retain separate stream keys. | **Source wired, 2026-10-09; unbuilt/untested.** Read-ahead/current loans and pinned segment slices survive asynchronous failure/cancellation. Dedicated serial C1 staging already had this order. |
-| G4 | `open_table` also accepts BF16, FP8 and NVFP4 tables; `forward.ple_block/stage_ple_rows` selects BF16 rows (including host-dequantized formats) or EXL3 codec rows. | `qwen_ple_weights.c` binds every table through `lie_weight_index_affine4`; `cuda_ple.h`/`ple.cu` admit only words/scales/biases. Allocated `PLE_V/PLE_HV` buffers do not supply a loader, staging branch or BF16 embedding kernel. | **Unconverted alternative table encodings.** Outside the installed affine4 table, but part of the upstream family; the optional affine4 table scale is already converted. |
+| G4 | `open_table` also accepts BF16, FP8 and NVFP4 tables; `forward.ple_block/stage_ple_rows` selects BF16 rows (including host-dequantized formats) or EXL3 codec rows. | BF16 now has raw metadata binding, separate per-shard mappings, the common one-plane gather, serial/collective staging and ABI3 GPU embedding. Original requested/effective SSD and cold-start decisions are preserved. | **Partial source conversion, 2026-10-09; unbuilt/untested.** FP8/NVFP4/EXL3 table decoding remains unconverted. BF16 table support does not supply BF16 model linears (G5). |
 | G5 | `weights.load` and `forward._mm/_embed/moe_block` dispatch ModelOpt NVFP4, BF16/MXFP8/block-FP8 linears and EXL3 packs as well as affine4/group32. Original loading also detects model key prefixes. | `qwen_mlx_config.c::quant` accepts only affine4/group32; the native bindings select quantized matrices and fixed checkpoint key forms. | **Unconverted alternative checkpoint paths.** These are not missing arithmetic in the installed MLX checkpoint and are not remedied by changing its GEMM library. |
 | G6 | `engine.FlashNextEngine` has TP1/TP2 rank/communication branches; loading slices rank weights and `forward._gather` gathers ordered rank partials. Stage iterates attached PLE layers. | Actual serial admission requires at most one PLE layer and fixed attention geometry (24 query heads, 2 KV heads, head dimension 256, index 4x128/ratio4/budget2048). The collective contract is world1 and has no rank communicator. | **Narrower engine coverage.** Multi-request GPU batching exists; multi-GPU tensor parallelism and broader geometry are separate absent paths. The installed single-Spark geometry does not select them. |
 

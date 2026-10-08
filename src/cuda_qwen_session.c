@@ -53,6 +53,7 @@ static lie_status layout(const lie_qwen_model_weights *host,const lie_cuda_qwen_
     uint64_t h=sizeof(lie_cuda_qwen_session),pin=(((uint64_t)c->vocab*2+7)&~UINT64_C(7))+sizeof(lie_cuda_sampling_result);
     for(unsigned i=0;i<c->ple_count;++i) {
         const lie_qwen_ple_weights *w=lie_qwen_model_weights_ple(host,i);lie_qwen_ngram_info ni;
+        if(original<2 && lie_qwen_ple_weights_table_bits(w)==16)return fail(e,LIE_UNSUPPORTED,"BF16 PLE requires a mapped-pipeline session");
         r=lie_qwen_ngram_get_info(lie_qwen_ple_weights_ngram(w),&ni,e);if(r!=LIE_OK)return r;
         uint64_t count=(uint64_t)o->max_rows*ni.heads;if(count>UINT32_MAX)return fail(e,LIE_INVALID,"Qwen PLE row count overflows");
         lie_affine4_layout g;r=lie_qwen_ple_weights_gather_layout(w,(uint32_t)count,&g,&p->scratch_bytes[i],e);if(r!=LIE_OK)return r;
@@ -277,6 +278,7 @@ lie_status lie_cuda_qwen_session_begin_next(lie_cuda_qwen_session *s,const int32
     if(next_rows && lie_qwen_ple_pipeline_storage(s->pipeline)==LIE_QWEN_PLE_SSD) {
         lie_cuda_qwen_state_view v;r=lie_cuda_qwen_state_borrow(s->state,&v,e);if(r!=LIE_OK)return broken(s,e,NULL);
         for(unsigned i=0;i<s->config->ple_count;++i) {
+            if(lie_qwen_ple_pipeline_table_storage(s->pipeline,i)!=LIE_QWEN_PLE_SSD)continue;
             ple_job *j=&s->jobs[i];int32_t history[LIE_QWEN_NGRAM_MAX-1];const lie_qwen_ngram *ngram=lie_qwen_ple_weights_ngram(j->weights);
             r=lie_qwen_ngram_history(ngram,v.history,ids,rows,history,e);if(r!=LIE_OK)return broken(s,e,NULL);
             r=lie_qwen_ngram_ids(ngram,history,next,next_rows,j->ids,(size_t)next_rows*j->heads,e);if(r!=LIE_OK)return broken(s,e,NULL);

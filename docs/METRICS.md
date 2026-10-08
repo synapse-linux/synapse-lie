@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The BF16 PLE increment makes `ple_storage` an effective route: `mapped-ram`,
+`ssd`, `mixed` (different table formats) or `legacy`. The additive
+`ple_on_ssd_requested`, `ple_bf16_tables` and `ple_ssd_tables` report the request
+and metadata selection separately. BF16 with requested SSD still has mapped
+virtual bytes, copied-row accounting and `prefetch_schedule: none`; the request
+suppresses cold reads/locks. Affine4 SSD retains unique-row accounting. A pure
+BF16 mapped event uses `original-per-shard-balanced`; mixed events use
+`ple_mixed_gather` / `original-per-table` and `per-table-format` byte scope.
+Aggregate future lookup is true only when a table actually uses SSD read-ahead.
+
+The original indexed capacity estimate still follows its requested
+`mapped_tables` flag, including the BF16/SSD-request case. It is an upstream
+estimate, not actual mapping/residency; mapping snapshots retain the real mapped
+extent. No page-cache residency, disk traffic or performance improvement is
+inferred. Source/report fixtures remain unbuilt/unrun.
+[Mapping](ALGORITHM-PARITY.md#bf16-ple-source-conversion--2026-10-09).
+
 PLE reports now identify `ple_storage` (`mapped-ram`, `ssd`, or the older
 `legacy` path) and `future_lookups_enabled`. Serial/collective RAM records use
 `prefetch_schedule: none`; SSD retains `original-selected-prompt`. Reserved
