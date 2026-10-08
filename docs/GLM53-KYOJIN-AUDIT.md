@@ -1,14 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Kyojin review for original-weight GLM5.3-Flash
 
-The next F32 router adaptation uses the same wide-matrix policy but retains
+The F32 router adaptation uses the same wide-matrix policy but retains
 original F32 weights/activations. On the unchanged original16K .155 diagnostic,
 prefill rises221.015→238.687 token/s, while all336 router kernels fall
 6.528→0.712s. Whole-model output diverges after22 generated IDs; the new
 path remains default OFF and PREFILL-only. Decode code is unchanged.
 [Implementation, exact comparison and limits](GLM53-ROUTER-MATRIX.md).
 
-The next wide-matrix adaptation replaces original BF16 dot groups with
+The BF16 wide-matrix adaptation replaces original BF16 dot groups with
 first-party compensated WMMA, preserving original weights. Same16K prefill
 197.706→221.015 token/s; decode7.615 is worse and output differs. The exact
 comparison, quality limits and remaining targets are in
@@ -19,6 +19,31 @@ chunk KDA port imports two native numerical bodies with phase-specific C17
 dispatch; its original16K diagnostic improves prefill but retains numerical
 drift and a slower complete request. [Current implementation](GLM53-KDA-CHUNK.md).
 The source review and parent measurements below are historical.
+
+## Transfer inventory after the original16K router checkpoint
+
+This inventory separates ideas already connected to actual LIE dispatch from
+Kyojin mechanisms that still need an original-weight implementation. Current
+costs are kernel sums in the [new .155 trace](../config/glm53-router-matrix-model16k-attribution.json);
+they are not recoverable-time estimates.
+
+| Kyojin mechanism | LIE status at `164093aa` | Next useful test |
+|---|---|---|
+| Dense causal WMMA in the first visible window | Connected via owned Qwen fragments, phase-gated | Recheck original-model quality; no broader context claim |
+| Sparse latent QK/statistics then PV | Connected as two-pass HIP at Kyojin's 32-head/64-key QK and 16-key PV shape | QK 9.057s plus PV 8.017s: profile loads, occupancy and numerical alternatives before changing tiles |
+| Native chunk64 KDA recurrence | Opt-in numerical port connected for long PREFILL | The model output still diverges; qualify state/continuation before promotion and study preparation/gate/output fusion |
+| Wide BF16 projections and F32 router | First-party original-format WMMA paths connected, both default OFF | Test quality, then a matched context curve; router falls to 0.712s in the new trace |
+| Small-first KDA gates and paired/concatenated input consumers | Not connected; original Q8_0 weights differ from Kyojin's F16 concatenation | Reuse one activation preparation across F_A/G_A/BETA and keep outputs live without adding persistent buffers; measure both phases |
+| Fused KDA G_B projection with gated norm and grouped low-rank output | Not connected for original Q8_0 | Qualify original F32 gate/norm arithmetic and state first; target DECODE launch and traffic cost |
+| Shape-specific GEMM solution selection | LIE has fixed, measured shapes but no exact-result tuning cache | Consider only after individual original-format alternatives pass independent numerics and gain more than tuning overhead |
+| EXL3 MoE pack and speculative MTP decode | Different weights and decoding contract | Separate model-format/state work; their published rates do not transfer to antirez GGUF |
+
+The two largest present prefill numerical targets are sparse QK/PV (17.074s)
+and routed IQ2/Q2 expert products (17.375s). Kyojin's EXL3 expert kernels
+cannot read those antirez weight blocks directly; LIE's existing owned Qwen
+compact IQ2/Q2 path remains the comparison. The unchanged decode code sees
+9.715 tokens/s in the new sample, with no long Q8 dispatch; the previous
+2.859s call is preserved as a measurement, not charged to the router path.
 
 Follow-up implementation: the initial dense window now uses owned Qwen
 attention WMMA. Four new GPU cases pass; the same .155 diagnostic improves
