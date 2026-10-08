@@ -12,6 +12,45 @@ checklists below retain their earlier chronology; current build/run evidence
 supersedes compilation deferrals without inheriting unrun qualification gates.
 [Current progress](PROGRESS.md#matched-nativeoriginal-ar-at-64k--2026-10-08).
 
+## Implementation correspondence comes first
+
+The owner reiterated on 2026-10-08 that algorithmic parity is established from
+the implementations. Timings cannot establish it, and equal output sequences
+or selected full logits only support their observed inputs and configurations.
+The integrated AR path is operational; that is not a claim that every original
+engine branch has been converted. Performance acceptance remains a later,
+separate requirement.
+
+For each actual native caller, compare the pinned original operation sequence,
+reduction axes and order, precision/conversion boundaries, state updates, cache
+encoding, dispatch conditions and launch parameters. Record intentional C17
+reactive ownership and fault-guard additions separately. Resolve missing or
+different inference operations directly; do not replace this comparison with
+timing-led tuning, repeated model runs or an instruction-identity requirement.
+The unbuilt attention barrier-folding experiment was withdrawn under this
+priority; the accepted numerical source remains unchanged.
+
+### Confirmed missing branch: four-bit KV cache
+
+The original v0.6.1 engine implements four-bit KV alongside BF16 and int8.
+Its `quant_groups_4` and `dequant_group_4` in
+[`kvquant.py`](../third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/kvquant.py)
+use H32, FP16 group scales, low-nibble-first packing, and
+`(q - 7.5) * scale * 0.125` before BF16 conversion. Original attention and
+preparation select this branch explicitly.
+
+The native [`kv_math.cuh`](../kernels/cuda/kv_math.cuh) implements `quant8` only;
+[`attn_prep.cu`](../kernels/cuda/attn_prep.cu) dispatches BITS0/8, and
+[`attention.cu`](../kernels/cuda/attention.cu) has BF16/int8 operand paths.
+The preparation, attention and
+[`State contracts`](../src/cuda_qwen_state_contract.c) explicitly reject bits4.
+Capacity/slot metadata accepting four-bit geometry does not supply execution.
+This is missing implementation, not just missing testing or a performance gap.
+Complete its quantization, packed-cache producers/consumers, State sizing and
+actual serial/collective client selection before claiming whole-engine source
+conversion. The frozen benchmark recipe uses int8: this missing optional branch
+does not explain its measured decode gap and does not change that recipe.
+
 ## Current acceptance checklist
 
 This list separates the integrated AR path from acceptance still required.
@@ -20,6 +59,9 @@ Earlier source-stage lists below retain their historical scope.
 - [x] Complete native GPU loading and shared C17 serial engine/client integrate,
   build and execute the installed original model, without Python during requests.
 - [x] Shared C17 reactive ownership remains in inference as well as client driving.
+- [ ] Establish complete implementation correspondence with the pinned original,
+  including the confirmed missing four-bit KV execution branch above. Runtime
+  integration and the numerical observations below do not close this item.
 - [x] Both the 8192-input/2048-output and 65536-input/2048-output AR requests
   match all original generated IDs.
   The HC down register-transport observation also matches all BF16 logits at

@@ -1,9 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
-The [conversion closure order](docs/ALGORITHM-PARITY.md#conversion-closure-priority)
-now prioritizes one complete engine/benchmark integration build over repeated
-source audits or frontend work. Numerical and performance acceptance stays open.
+The native AR path is integrated, but whole-engine source parity remains open.
+The current [implementation-first criterion](docs/ALGORITHM-PARITY.md#implementation-correspondence-comes-first)
+requires matching the original operations, precision, state and dispatch before
+performance tuning. A concrete missing branch is the original four-bit KV cache:
+native numerical execution currently supports BF16/int8 only. The retained
+int8 benchmark results below do not qualify that unconverted branch or prove
+complete algorithmic correspondence. Numerical and performance acceptance stay open.
 
 The complete current native `synapse-lie-bench` now compiles and links on the
 dedicated Spark (GCC 13.3 / CUDA 13.3, SM121, Release, two build jobs).

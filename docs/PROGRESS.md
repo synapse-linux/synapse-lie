@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Implementation-first parity and missing KV4 branch — 2026-10-08
+
+The owner corrects the acceptance order: compare the implementations to establish
+the same algorithms, then measure performance. The completed native AR runs and
+their exact generated IDs are scoped runtime evidence; they do not prove whole
+engine algorithmic correspondence. The proposed attention synchronization fold
+was withdrawn before build or execution. No new model test or benchmark follows
+this correction, and the shared C17 reactive core remains unchanged.
+
+Direct source comparison identifies a concrete unconverted branch. Pinned
+TensorFold v0.6.1 has `quant_groups_4`/`dequant_group_4`, four-bit preparation and
+attention dispatch. Native numerical preparation/attention and State admission
+currently support BF16/int8 only. Capacity/slot metadata already describing
+four-bit sizes is not a working four-bit inference path. This omission is now
+an explicit unchecked implementation requirement in the
+[parity checklist](ALGORITHM-PARITY.md#implementation-correspondence-comes-first).
+The int8 reference recipe remains fixed; KV4 absence is not an explanation for
+the observed int8 performance difference. Next work follows source dependencies:
+original quantization/packing, packed cache consumers and State/client wiring,
+with grouped validation after integration.
+
 ## Matched native/original AR at 64k — 2026-10-08
 
 The unchanged `12692f38` executable now completes a physical 65536-token prompt
