@@ -28,8 +28,13 @@ three full logit vectors remain exact. Observed HC down GPU cost falls from
 and 29.50 decode tok/s, still 10.7% below the retained original decode. The
 0.16% decode difference from the previous observation is not a sustained gain.
 [HC down evidence](docs/benchmarks/2026-10-08/native-original-8k/hc-down-registers.json).
-Decode performance and
-extended-context acceptance remain open. See [progress](docs/PROGRESS.md) and the
+The same executable now also matches all 2048 original output IDs after a
+physical 65536-token prompt. This first matched AR pair records native/original
+prefill 2407/2533 tok/s and decode 28.31/31.59 tok/s: prefill is 5.0% lower and
+decode 10.4% lower at this point. The faster observed 8k prefill does not establish
+general prefill parity. [64k comparison](docs/benchmarks/2026-10-08/native-original-64k/comparison.json).
+Performance, repeated measurements and further context acceptance remain open.
+See [progress](docs/PROGRESS.md) and the
 [numerical receipt](docs/benchmarks/2026-10-08/native-original-8k/forward-diagnosis.json).
 A bounded paired CUDA trace now localizes much of the decode gap to HC
 upmix/down and attention kernels, plus longer intervals without GPU activity.

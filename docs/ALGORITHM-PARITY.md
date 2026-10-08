@@ -4,12 +4,13 @@
 Current integration evidence, 2026-10-08: the complete native benchmark builds
 and executes the actual model. Corrected KV8 attention now matches every BF16
 logit at the first three output positions of the retained 8k prompt. Full
-2048-token output equality also passes on the uninstrumented engine. Extended
-performance acceptance remains open, including a 10.7% decode gap in the latest
-single observation (29.50 native versus 33.03 original tok/s). The source-closure
+2048-token output equality also passes on the uninstrumented engine at both
+8192 and 65536 physical prompt tokens. Performance acceptance remains open:
+the observed 8k decode gap is 10.7% (29.50 versus 33.03 tok/s), and the first
+64k pair has a 5.0% prefill gap and 10.4% decode gap. The source-closure
 checklists below retain their earlier chronology; current build/run evidence
 supersedes compilation deferrals without inheriting unrun qualification gates.
-[Current progress](PROGRESS.md#hc-down-single-row-register-transport--2026-10-08).
+[Current progress](PROGRESS.md#matched-nativeoriginal-ar-at-64k--2026-10-08).
 
 ## Current acceptance checklist
 
@@ -19,13 +20,15 @@ Earlier source-stage lists below retain their historical scope.
 - [x] Complete native GPU loading and shared C17 serial engine/client integrate,
   build and execute the installed original model, without Python during requests.
 - [x] Shared C17 reactive ownership remains in inference as well as client driving.
-- [x] The 8192-input/2048-output AR request matches all original generated IDs.
+- [x] Both the 8192-input/2048-output and 65536-input/2048-output AR requests
+  match all original generated IDs.
   The HC down register-transport observation also matches all BF16 logits at
-  its first three output positions; later changes require their own checks.
-- [ ] Close the measured decode gap against the retained original and establish
-  repeatable performance; a faster observed prefill alone does not complete this.
-- [ ] Extend actual physical prompt coverage through 64k, 128k and 256k before
-  assessing 1M. Logical State capacity or a CLI limit is not an executed prompt.
+  its first three 8k output positions; full logits were not captured at 64k.
+- [ ] Close the measured decode and 64k prefill gaps against the original and
+  establish repeatable performance; one faster observed 8k prefill is insufficient.
+- [ ] Complete intermediate context points and extend actual physical prompt
+  coverage through 128k and 256k before assessing 1M. Logical State capacity or
+  a CLI limit is not an executed prompt.
 - [ ] Qualify remaining serial/collective branches, prefix reuse, pressure,
   cancellation/fault behavior and optional grammar/probability artifact paths.
   The current AR benchmark build has XGrammar disabled.

@@ -1,6 +1,51 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Matched native/original AR at 64k — 2026-10-08
+
+The unchanged `12692f38` executable now completes a physical 65536-token prompt
+and 2048 generated tokens, with every generated ID equal to the original.
+This extends the integrated port's whole-request output evidence beyond 8k.
+The first-three full-logit comparison remains scoped to the 8k observation;
+the 64k request compares the complete generated sequence, not all State/logit
+elements or task quality.
+
+Earlier retained 64k C-entry controls used MTP depth 6. They cannot qualify the
+current AR/depth-0 path, so r20 obtains one new original control for this new
+point. Both entries use the same retained `context_65536_t0` token file, physical
+65536 / logical 262144 / output cap 2048, chunk 2048, C1, int8 KV, fresh prefix,
+temperature 1, top-k 20, top-p .95 and seed 1234. Drafting and vision are off.
+All imported original module hashes equal the retained 8k original control;
+the original source/recipe pins and production native executable are unchanged.
+No build or source conversion occurs for this extension.
+
+| Metric | Native C/CUDA | Original TensorFold |
+| --- | ---: | ---: |
+| Actual generated tokens | 2048 | 2048 |
+| Prefill, s | 27.2280 | 25.8713 |
+| Prefill, tok/s | 2406.93 | 2533.15 |
+| Decode/inter-output, s | 72.3176 | 64.8066 |
+| Inter-output throughput, tok/s | 28.31 | 31.59 |
+| First output, s | 27.4146 | 26.0513 |
+
+In this one native-first pair, native prefill is 4.98% lower and decode is
+10.39% lower. The previously faster observed 8k prefill does not establish
+general prefill parity. Reported loading takes 32.5781 s native and 16.6733 s
+original, with native setup separately reporting 1.1764 s. These are the
+entries' emitted loading/setup windows, not a matched cold/warm loading
+qualification; OS page cache is uncontrolled. Original prefill seconds retain
+their four-decimal reporting precision, while native times retain raw values.
+No repeated performance, 128k/256k/1M fit or quality conclusion follows.
+
+Both applications and the controller exit 0. Independent collection verifies
+owned identities absent, no GPU clients and original `.158` lease free, with
+model statistics and stopped reference configuration preserved.
+[Complete 64k timings, input/source identities and closure](benchmarks/2026-10-08/native-original-64k/comparison.json)
+retain the first AR reference for later reuse; raw evidence is under
+`evidence/native-original-530a5a66-r1/r20/`. Remaining work includes the measured
+performance gaps, intermediate/longer context points and broader optional
+branch/fault/repeated-run acceptance. The overall goal remains open.
+
 ## HC down single-row register transport — 2026-10-08
 
 The selected one-row tiled HC down path now transports operands within each
