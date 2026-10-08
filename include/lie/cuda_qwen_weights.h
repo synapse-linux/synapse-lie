@@ -53,7 +53,8 @@ lie_status lie_cuda_qwen_weights_create_shared(const lie_qwen_model_weights *,co
 lie_status lie_cuda_qwen_weights_load(lie_cuda_qwen_weights *,uint32_t group,lie_error *);
 typedef enum {
     LIE_QW_LOAD_EMBEDDING,LIE_QW_LOAD_DECODER,LIE_QW_LOAD_PLE,
-    LIE_QW_LOAD_MIXER,LIE_QW_LOAD_HEAD,LIE_QW_LOAD_MTP
+    LIE_QW_LOAD_MIXER,LIE_QW_LOAD_HEAD,LIE_QW_LOAD_MTP,
+    LIE_QW_LOAD_CALIBRATION,LIE_QW_LOAD_DRAFT,LIE_QW_LOAD_ROPE,LIE_QW_LOAD_RETIRE
 } lie_cuda_qwen_weight_load_phase;
 typedef struct {
     uint32_t abi_version,struct_bytes;

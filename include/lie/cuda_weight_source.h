@@ -28,6 +28,12 @@ typedef struct {
 lie_status lie_cuda_weight_source_plan(const lie_cuda_weight_source_options *,uint64_t *,lie_error *);
 lie_status lie_cuda_weight_source_create(const lie_weight_index *,lie_direct_reader *,lie_weight_ahead *,
     lie_cuda_memory *,const lie_cuda_weight_source_options *,lie_cuda_weight_source **,lie_error *);
+/* Optional creator-only shard observer, installed before the first get. Called
+ * after successful named upload/source validation, before loan publication.
+ * No payload, recursive source operation or forward is allowed in it. Context
+ * remains borrowed until checked close. Used for original touched-shard release. */
+lie_status lie_cuda_weight_source_observe(lie_cuda_weight_source *,void *context,
+    lie_status (*touch)(void *,const lie_weight_file *,lie_error *),lie_error *);
 lie_status lie_cuda_weight_source_take(lie_cuda_weight_source *,const char *name,lie_cuda_weight_tensor **,lie_error *);
 /* Same get, additionally verifying the exact borrowed checkpoint descriptor
  * before taking a future, allocating GPU storage or reading any payload. */
@@ -51,6 +57,11 @@ void *lie_cuda_weight_source_stream(const lie_cuda_weight_source *);
 /* Refuses public loans before mutation. Failed take allocations are retained
  * internally and retired on their actual queue before unpinning the parents. */
 lie_status lie_cuda_weight_source_close(lie_cuda_weight_source **,lie_error *);
+/* Failure shutdown first retires internally retained takes, without unpinning
+ * Reader while read-ahead callbacks still run. Refuses public loans. The caller
+ * can then join ReadAhead and finally close this source; failed retirement keeps
+ * its exact allocation/loan and poisons the source. No HOST completion claim. */
+lie_status lie_cuda_weight_source_retire_retained(lie_cuda_weight_source *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

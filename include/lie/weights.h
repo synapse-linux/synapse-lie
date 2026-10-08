@@ -44,6 +44,10 @@ lie_status lie_weight_read(const lie_weight_file *, size_t index, uint64_t offse
 typedef struct {const lie_weight_file *file;uint64_t offset,bytes;} lie_weight_source;
 lie_status lie_weight_source_tensor(const lie_weight_file *,size_t,uint64_t offset,size_t bytes,lie_weight_source *,lie_error *);
 lie_status lie_weight_source_check(const lie_weight_source *,lie_error *);
+/* Original Reader.release: whole pinned shard DONTNEED advice. Best effort;
+ * advised=0 reports an OS refusal without treating it as completion. Ordinary
+ * file identity changes are failures. No pathname reopen, read or GPU fence. */
+lie_status lie_weight_file_release_pages(const lie_weight_file *,uint32_t *advised,lie_error *);
 uint64_t lie_weight_source_file_bytes(const lie_weight_source *);
 lie_status lie_weight_source_open_direct(const lie_weight_source *,int *fd,uint32_t *refused,lie_error *);
 lie_status lie_weight_source_read(const lie_weight_source *,uint64_t offset,void *,size_t,lie_error *);
@@ -169,6 +173,7 @@ typedef struct {
 lie_status lie_weight_index_open(const char *directory, lie_weight_index **, lie_error *);
 void lie_weight_index_close(lie_weight_index **);
 lie_weight_index_stats lie_weight_index_get_stats(const lie_weight_index *);
+const lie_weight_file *lie_weight_index_file(const lie_weight_index *,uint32_t shard);
 size_t lie_weight_index_find(const lie_weight_index *, const char *name);
 const lie_weight_info *lie_weight_index_at(const lie_weight_index *, size_t);
 /* Original weight_map insertion ordinal to stable name-sorted index. Keeping

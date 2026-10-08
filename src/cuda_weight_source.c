@@ -23,6 +23,7 @@ struct lie_cuda_weight_source {
     void *stream;
     lie_cuda_weight_source_state state;
     uint32_t max_loans,free_head,reader_pin,memory_pin;
+    void *touch_context;lie_status (*touch)(void *,const lie_weight_file *,lie_error *);
     lie_cuda_weight_tensor slots[];
 };
 static lie_status fail(lie_error *e,lie_status s,const char *message) {
@@ -65,6 +66,13 @@ lie_status lie_cuda_weight_source_create(const lie_weight_index *index,lie_direc
     s=lie_cuda_memory_pin(memory,&p->stream,e);if(s!=LIE_OK)return s;p->memory_pin=1;
     s=lie_direct_reader_pin(reader,e);if(s!=LIE_OK)return s;p->reader_pin=1;
     p->state.failed=0;return LIE_OK;
+}
+lie_status lie_cuda_weight_source_observe(lie_cuda_weight_source *p,void *context,
+    lie_status (*touch)(void *,const lie_weight_file *,lie_error *),lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    if(p->state.loans || p->state.retained || p->state.source_bytes || p->state.direct_tensors || p->state.ahead_tensors)
+        return fail(e,LIE_INVALID,"CUDA weight source observer requires an unused source");
+    p->touch_context=context;p->touch=touch;return LIE_OK;
 }
 static void free_slot(lie_cuda_weight_tensor *t) {
     lie_cuda_weight_source *p=t->owner;
@@ -111,6 +119,7 @@ lie_status lie_cuda_weight_source_take(lie_cuda_weight_source *p,const char *nam
         ++p->state.direct_tensors;
     }
     s=lie_weight_source_check(&component.tensor,e);if(s!=LIE_OK)goto failed;
+    if(p->touch) {s=p->touch(p->touch_context,component.tensor.file,e);if(s!=LIE_OK)goto failed;}
     --p->state.retained;++p->state.loans;t->state=SLOT_LOAN;
     p->state.source_bytes+=component.tensor.bytes;*out=t;return LIE_OK;
 failed:
@@ -166,14 +175,18 @@ lie_status lie_cuda_weight_source_snapshot(lie_cuda_weight_source *p,lie_cuda_we
     if(!out)return fail(e,LIE_INVALID,"Missing CUDA weight source snapshot");
     *out=p->state;return LIE_OK;
 }
-lie_status lie_cuda_weight_source_close(lie_cuda_weight_source **out,lie_error *e) {
-    if(!out)return fail(e,LIE_INVALID,"Missing CUDA weight source close handle");
-    lie_cuda_weight_source *p=*out;if(!p)return LIE_OK;
+lie_status lie_cuda_weight_source_retire_retained(lie_cuda_weight_source *p,lie_error *e) {
     lie_status s=check(p,1,e);if(s!=LIE_OK)return s;
     if(p->state.loans)return fail(e,LIE_INVALID,"CUDA weight source still has public tensor loans");
     for(uint32_t i=0;i<p->max_loans;++i)if(p->slots[i].state==SLOT_RETAINED) {
-        s=retire(p->slots+i,e);if(s!=LIE_OK)return s;
+        s=retire(p->slots+i,e);if(s!=LIE_OK) {p->state.failed=1;return s;}
     }
+    return LIE_OK;
+}
+lie_status lie_cuda_weight_source_close(lie_cuda_weight_source **out,lie_error *e) {
+    if(!out)return fail(e,LIE_INVALID,"Missing CUDA weight source close handle");
+    lie_cuda_weight_source *p=*out;if(!p)return LIE_OK;
+    lie_status s=lie_cuda_weight_source_retire_retained(p,e);if(s!=LIE_OK)return s;
     if(p->reader_pin) {s=lie_direct_reader_unpin(p->reader,e);if(s!=LIE_OK)return s;p->reader_pin=0;}
     if(p->memory_pin) {s=lie_cuda_memory_unpin(p->memory,e);if(s!=LIE_OK)return s;p->memory_pin=0;}
     free(p);*out=NULL;return LIE_OK;

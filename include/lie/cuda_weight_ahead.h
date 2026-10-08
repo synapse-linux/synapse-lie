@@ -31,6 +31,8 @@ typedef struct {
 /* Metadata only; side stream is lazy on first upload. compute_stream is an
  * already-owned original packing stream on the current creator device. */
 size_t lie_cuda_weight_ahead_storage(void);
+/* Metadata-only allocation size of one original run's retained CUDA packet. */
+lie_status lie_cuda_weight_ahead_packet_storage(uint32_t cuts,uint64_t *,lie_error *);
 lie_status lie_cuda_weight_ahead_create(void *compute_stream,const lie_cuda_weight_ahead_allocator *,
     uint64_t metadata_budget,lie_cuda_weight_ahead **,lie_error *);
 /* Same CUDA flow with a borrowed upload queue from the shared memory owner.

@@ -161,6 +161,12 @@ static bool same_file(int fd, const struct stat *identity) {
         s.st_ctim.tv_sec==identity->st_ctim.tv_sec && s.st_ctim.tv_nsec==identity->st_ctim.tv_nsec;
 }
 static bool unchanged(const lie_weight_file *f) { return same_file(f->fd,&f->identity); }
+lie_status lie_weight_file_release_pages(const lie_weight_file *f,uint32_t *advised,lie_error *e) {
+    if(!f || !advised)return fail(e,LIE_INVALID,"Missing checkpoint page-release owner or result");
+    if(!unchanged(f))return fail(e,LIE_BACKEND_FAILED,"Checkpoint source file changed before page release");
+    *advised=posix_fadvise(f->fd,0,0,POSIX_FADV_DONTNEED)==0;
+    return unchanged(f)?LIE_OK:fail(e,LIE_BACKEND_FAILED,"Checkpoint source file changed during page release");
+}
 lie_status lie_weight_source_check(const lie_weight_source *s,lie_error *e) {
     if(!s || !s->file || s->offset>(uint64_t)s->file->identity.st_size || s->bytes>(uint64_t)s->file->identity.st_size-s->offset)
         return fail(e,LIE_INVALID,"Invalid immutable checkpoint source extent");
@@ -521,6 +527,9 @@ done:
 }
 lie_weight_index_stats lie_weight_index_get_stats(const lie_weight_index *idx) {
     return idx?idx->stats:(lie_weight_index_stats){0};
+}
+const lie_weight_file *lie_weight_index_file(const lie_weight_index *idx,uint32_t shard) {
+    return idx && shard<idx->shard_count?idx->shards[shard].file:NULL;
 }
 const lie_weight_info *lie_weight_index_at(const lie_weight_index *idx,size_t i) {
     if (!idx || i>=idx->count) return NULL;

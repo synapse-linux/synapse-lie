@@ -1,12 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original serial benchmark integration
 
+The SDK serial client source now selects native GPU cold loading and deferred
+checked PLE mapping. Its C17 coordinator owns complete Reader/ReadAhead,
+two-layer event policy, GPU calibration/preparation and shard/cache retirement.
+The source has not been configured, compiled or tested; the owner postponed
+those checks until remaining conversion is complete.
+[Current loading contract](CUDA-NATIVE-WEIGHT-LOADING.md). Earlier qualification
+descriptions below retain their recorded source scopes only.
+
 The serial client now selects shared complete-table cold loading: early notified
 pipeline, page reads at the PLE weight-loading point, full retirement before
 State and conditional locks in engine phase PAGES before graphs. The client
 only drives shared lifecycle/wake APIs. Temporary cold reader memory/stacks are
 included in admission and reported separately from sparse gather. Original
-weight-reader/GPU overlap, exact capacity-estimator and full SDK/model/performance
+current native weight-reader/GPU overlap qualification, exact capacity formulas and full SDK/model/performance
 acceptance remain. [Cold loading contract](CUDA-SERIAL-LOADING.md).
 
 `synapse-lie-bench --gdn-flow serial` now selects the actual shared C17 serial

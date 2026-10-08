@@ -252,6 +252,17 @@ lie_status lie_qwen_ple_host_page_ranges(const lie_qwen_ple_host *h,lie_table_pa
     }
     *count=n;return LIE_OK;
 }
+lie_status lie_qwen_ple_host_mapping_snapshot(const lie_qwen_ple_host *h,uint64_t *out,lie_error *e) {
+    if(!out)return fail(e,LIE_INVALID,"Missing mapped PLE byte output");
+    if(h && !pthread_equal(h->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Mapped PLE belongs to another creator");
+    uint64_t bytes=0;
+    if(h)for(uint32_t g=0;g<h->groups;++g)if(h->maps[g]) {
+        uint64_t extent=lie_weight_mapping_extent(lie_weight_mapping_file(h->maps[g]));
+        if(extent>UINT64_MAX-bytes)return fail(e,LIE_RESOURCE_LIMIT,"Mapped PLE byte accounting overflows");
+        bytes+=extent;
+    }
+    *out=bytes;return LIE_OK;
+}
 lie_status lie_qwen_ple_host_close(lie_qwen_ple_host **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing mapped PLE handle");
     lie_qwen_ple_host *h=*out;if(!h)return LIE_OK;

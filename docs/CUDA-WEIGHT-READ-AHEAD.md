@@ -1,9 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original weight ReadAhead and device preparation
 
-This is source-only work following `9ed9faea`, `12694687` and `91b7a697`.
-It is uncompiled, untested and
-not selected by the resident loader. No performance or whole-engine algorithmic
+This is source-only work following `9ed9faea`, `12694687`, `91b7a697`,
+`acb47984` and `82badd35`. The complete native coordinator and SDK serial
+client now select these operations in source. They are uncompiled and untested.
+No performance or whole-engine algorithmic
 acceptance is inferred. The owner explicitly requested postponing tests until
 the remaining functional blocks are completed.
 
@@ -67,7 +68,7 @@ The index retains original weight_map insertion ordinals while name-sorted
 lookup/binding indices remain stable. Original ordinals map to stable numeric
 tensor keys and immutable physical sources. Qwen layer metadata walks that
 order, selects the exact decoder or loaded MTP prefix and excludes
-`.ngram_embedding.` tensors. Current and next groups are queued together;
+`.ngram_embedding.` tensors. Current and next groups use independent queue calls;
 the last decoder includes MTP only when loaded. This does not upload mapped
 n-gram tables or change the whole-table startup algorithm.
 
@@ -164,14 +165,14 @@ the original GPU means. MeanOps is retained separately beside the unchanged
 complete ReduceOp, and its F32 accumulation/factor/output geometry extends the
 shared reduction contract. Official ReduceMomentKernel.cu at the existing pin
 is preserved in `third_party/pytorch-9186a08b2c-mean` with URL/bytes/hash/license.
-The selected legacy model verifier still uses its earlier CPU calibration;
-the complete native coordinator must select the new calibration before t0.
+The native coordinator now selects this GPU calibration before timed embedding
+loading; legacy preparation keeps its earlier verifier in its separate path.
 
 Global RoPE preparation follows CPU F64 arange/negation/division/pow, a distinct
 F32 conversion and a concretely retired blocking GPU upload. Embedded HOST
 source bytes survive failure; a separate scope-owned GPU loan survives each
 typed component's temporary retirement, for decoder/MTP frequency binding.
-The complete native coordinator must invoke this after head/draft and before
+The complete native coordinator invokes this after head/draft and before
 MTP. Scalar libm pow and the original installed Torch CPU dispatch, as well as
 inline parameter copies versus original mapped arrays, still require numerical
 and resource acceptance; source presence does not establish that equivalence.
@@ -182,8 +183,10 @@ complete decoder/PLE submission it creates/records a new event. Failure keeps
 exact handles and the parent pin. Checked close concretely drains the borrowed
 queue before destroying uncertain handles. No inference thread is introduced.
 Qwen queue metadata now calls original current and next independently, preventing
-cross-layer physical run grouping. Actual native loading still needs to bind
-these operations with drop/release and original empty-cache points.
+cross-layer physical run grouping. The native coordinator connects these calls,
+named consumers, unused-key drops, touched-shard DONTNEED release and original
+every-eighth/final empty-cache points. Successful event-list destruction does
+not add a full compute HOST fence; failed windows retain strict checked close.
 
 The existing logprob arange materializer incorrectly sliced the first #else,
 which belongs to AT_PER_OPERATOR_HEADERS, and therefore extracted ROCm128.
@@ -194,18 +197,18 @@ Source generation is not a build, test, numerical or performance measurement.
 
 ## Remaining functional work and deferred acceptance
 
-The resident weight loader still selects the previously qualified embedding
-Reader and bounded CPU preparation for other weights. Required next changes:
+The complete native coordinator is now connected to SDK serial client source.
+GPU calibration and every typed body are selected; original Reader, ReadAhead,
+two-layer events, draft/global RoPE, shard/cache release and deferred checked PLE
+mapping/startup are integrated. It retains failed internal takes before joining
+workers and unpinning Reader. The shared notice survives failed loader closure.
+[Full contract](CUDA-NATIVE-WEIGHT-LOADING.md).
 
-- Select the source-implemented shared native cached allocation in full cold
-  loading, retaining original empty-cache points and qualifying capture behavior.
-- Actual current/next queue and named tensor consumers throughout cold loading;
-  connect all implemented typed component/draft preparation bodies without
-  returning to CPU packing, including implemented GDN channel-selection arrays.
-- Select the implemented two-layer compute event window and exact component/
-  calibration order, draft reread/device selection and global FP64-to-F32 RoPE
-  after head/draft and before MTP.
-- Complete peak capacity estimate and original mapping/partial-lock ownership.
+Required remaining changes are exact original startup/serving capacity formulas,
+separate-array mapping and partial-lock ownership, shared frequency/parameter
+mapping and SDK capture/private-pool behavior. Current client admission uses
+common storage plus maximum of cold/serving scopes, with a deliberately
+conservative all-read-runs cold bound; it is not original capacity/fit parity.
 
 Then one grouped focused lifetime/parser/sanitizer and installed SDK campaign
 must cover source grouping boundaries/stability, eight independent pending

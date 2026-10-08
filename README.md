@@ -1,33 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
-The current source block adds shared native cached upload/compute allocation,
-record_stream event retirement, typed whole-tensor checkpoint views and the
-original named ReadAhead/direct Reader GPU consumer. All six typed components,
-complete decoder/MTP composition and full-head reread/GPU draft row selection
-now have preparation source implementations. GDN retains original GPU channel
-intermediates and qkv/conv selection, including TP1. GPU norm calibration,
-global CPU F64-to-F32 RoPE preparation and the shared two-layer event owner are
-also present. Current/next queues remain separate original run domains. These
-additions are uncompiled, untested and not selected by the full resident loader.
-The owner explicitly postponed builds/tests until functional blocks are
-integrated; complete native loading selection, shard/cache retirement,
-capacity/mapping/capture and installed artifact acceptance remain.
-[Source scope](docs/CUDA-WEIGHT-READ-AHEAD.md).
+The current source connects the complete native GPU cold loader to the serial
+`synapse-lie-bench` client. GPU calibration precedes timed embedding loading;
+original Reader/ReadAhead, separate current/next queues, two-layer events,
+all typed GPU preparation, checked PLE mapping/startup, mixer/head/draft,
+global RoPE and MTP now share one C17 coordinator. Unused keys, touched shards
+and original cache-release points retire through their owned resources.
+There is no CPU weight-packing fallback in this selected native path.
+The source is uncompiled and untested: the owner postponed builds/tests until
+functional integration is complete. Original capacity formulas, separate-array
+mapping/partial locks, SDK capture and installed artifacts remain work; no
+whole-engine numerical or performance acceptance is claimed.
+[Native loading contract](docs/CUDA-NATIVE-WEIGHT-LOADING.md),
+[source scope](docs/CUDA-WEIGHT-READ-AHEAD.md).
 
-The actual serial loader now selects the original C17 O_DIRECT Reader for raw
+The earlier qualified serial loader selected the original C17 O_DIRECT Reader for raw
 embedding upload: 64 MiB pieces, two pinned slots, alternating event reuse and
-EINVAL-only buffered fallback. Shared HOST/device byte-flow and retirement
-controls pass, also with Debug ASan/UBSan. Complete weight ReadAhead/GPU
-packing/overlap and whole-model
-performance acceptance remain. [Conversion checklist](docs/ALGORITHM-PARITY.md#conversion-checklist-2026-10-08),
+EINVAL-only buffered fallback. Its shared HOST/device byte-flow and retirement
+controls passed, also with Debug ASan/UBSan. Complete native loading was outside
+that checkpoint; whole-model performance acceptance remains.
+[Conversion checklist](docs/ALGORITHM-PARITY.md#conversion-checklist-2026-10-08),
 [loading contract](docs/CUDA-SERIAL-LOADING.md).
 
-The serial client now selects shared C17 whole-table PLE startup during weight
+The earlier serial checkpoint selected shared C17 whole-table PLE startup during weight
 loading. Temporary page buffers/readers retire before complete State; the
 shared engine applies conditional best-effort page locks before graph warm.
-Six focused HOST controls pass, also with Debug ASan/UBSan. Complete weight
-read-ahead/GPU overlap, installed SDK/model and matched performance
+Six focused HOST controls passed, also with Debug ASan/UBSan, at that checkpoint.
+Current native weight read-ahead/GPU overlap, installed SDK/model and matched performance
 acceptance remain. [Current loading scope](docs/CUDA-SERIAL-LOADING.md).
 
 Earlier source checkpoints below retain their historical scope.

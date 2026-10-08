@@ -4,14 +4,16 @@
 static lie_status fail(lie_error *e,lie_status s,const char *m) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s;
 }
-static lie_status plan(void *context,size_t raw,uint32_t cuts,uint64_t bytes,uint64_t *out,lie_error *e) {
-    (void)context;
+lie_status lie_cuda_weight_allocator_plan(size_t raw,uint32_t cuts,uint64_t bytes,uint64_t *out,lie_error *e) {
     if(!out || !cuts || cuts>1048576 || raw>UINT64_MAX-511)
         return fail(e,LIE_INVALID,"Invalid shared weight allocation envelope");
     uint64_t rounded=((uint64_t)raw+511)&~UINT64_C(511),padding=(uint64_t)cuts*511;
     if(bytes>UINT64_MAX-rounded || padding>UINT64_MAX-rounded-bytes)
         return fail(e,LIE_RESOURCE_LIMIT,"Shared weight allocation request envelope overflows");
     *out=rounded+bytes+padding;return LIE_OK;
+}
+static lie_status plan(void *context,size_t raw,uint32_t cuts,uint64_t bytes,uint64_t *out,lie_error *e) {
+    (void)context;return lie_cuda_weight_allocator_plan(raw,cuts,bytes,out,e);
 }
 static lie_status allocate(void *context,size_t bytes,void *queue,void **out,lie_error *e) {
     return lie_cuda_memory_allocate_stream(context,queue,bytes,out,e);

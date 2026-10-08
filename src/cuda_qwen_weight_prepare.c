@@ -634,6 +634,11 @@ lie_status lie_cuda_qwen_weight_prepare_snapshot(lie_cuda_qwen_weight_prepare *p
     for(unsigned i=0;i<MAX_TEMPORARIES;++i)state.temporary_loans+=p->temporary[i].data!=NULL;
     *out=state;return LIE_OK;
 }
+lie_status lie_cuda_qwen_weight_prepare_limits(lie_cuda_qwen_weight_prepare *p,uint32_t *sm,uint32_t *grid_y,lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    if(!sm || !grid_y || sm==grid_y)return fail(e,LIE_INVALID,"Invalid CUDA weight preparation device limits output");
+    *sm=p->multiprocessors;*grid_y=p->max_grid_y;return LIE_OK;
+}
 lie_status lie_cuda_qwen_weight_prepare_close(lie_cuda_qwen_weight_prepare **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing CUDA weight preparation close handle");
     lie_cuda_qwen_weight_prepare *p=*out;if(!p)return LIE_OK;

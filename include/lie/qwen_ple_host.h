@@ -18,6 +18,9 @@ typedef struct {
  * Plans are metadata-only; virtual bytes are not resident/page-cache bytes. */
 lie_status lie_qwen_ple_host_plan(const lie_qwen_ple_weights *,uint32_t count,uint32_t workers,lie_qwen_ple_host_sizes *,lie_error *);
 lie_status lie_qwen_ple_host_create(const lie_qwen_ple_weights *,uint32_t workers,uint64_t heap_budget,lie_qwen_ple_host **,lie_error *);
+/* Actual retained whole-file address-space extents, including partial create.
+ * NULL owner reports zero. Creator-only; no page read/residency estimate. */
+lie_status lie_qwen_ple_host_mapping_snapshot(const lie_qwen_ple_host *,uint64_t *,lie_error *);
 /* Metadata-only whole-table startup envelope, before any map or GPU owner.
  * Uses exactly the same component lengths as page_ranges, without a VLA or
  * planning allocation. Original reader bound is eight per table. */

@@ -67,6 +67,19 @@ lie_status lie_cuda_weight_window_snapshot(lie_cuda_weight_window *p,lie_cuda_we
         .layer_open=p->layer_open,.failed=p->failed,.submitted_layers=p->submitted,.oldest_waits=p->waits,.metadata_bytes=sizeof(*p)};
     return LIE_OK;
 }
+lie_status lie_cuda_weight_window_finish(lie_cuda_weight_window **out,lie_error *e) {
+    if(!out)return fail(e,LIE_INVALID,"Missing original CUDA weight window finish handle");
+    lie_cuda_weight_window *p=*out;if(!p)return LIE_OK;
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    if(p->layer_open)return fail(e,LIE_INVALID,"Original CUDA weight window has an unrecorded layer");
+    for(unsigned i=0;i<2;++i)if(p->events[i]) {
+        s=cuda_error(cudaEventDestroy(p->events[i]),e);if(s!=LIE_OK)goto failed;p->events[i]=NULL;
+    }
+    p->count=0;
+    if(p->pinned) {s=lie_cuda_memory_unpin(p->memory,e);if(s!=LIE_OK)goto failed;p->pinned=0;}
+    free(p);*out=NULL;return LIE_OK;
+failed:p->failed=1;return s;
+}
 lie_status lie_cuda_weight_window_close(lie_cuda_weight_window **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing original CUDA weight window close handle");
     lie_cuda_weight_window *p=*out;if(!p)return LIE_OK;

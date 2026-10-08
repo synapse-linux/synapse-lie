@@ -51,6 +51,10 @@ static lie_status plan(void *context,size_t bytes,uint32_t count,uint64_t cut_by
         return fail(e,LIE_RESOURCE_LIMIT,"CUDA read-ahead allocator envelope is incomplete or overflows");
     *out=resident+metadata;return LIE_OK;
 }
+lie_status lie_cuda_weight_ahead_packet_storage(uint32_t count,uint64_t *out,lie_error *e) {
+    if(!out || !count || count>1048576)return fail(e,LIE_INVALID,"Invalid CUDA read-ahead packet metadata plan");
+    *out=sizeof(packet)+(uint64_t)count*sizeof(cut);return LIE_OK;
+}
 static lie_status open_packet(void *context,const void *host,size_t bytes,uint32_t count,void **out,lie_error *e) {
     lie_cuda_weight_ahead *p=context;
     if(!out || *out || !count || count>1048576 || (bytes && !host))

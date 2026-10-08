@@ -45,6 +45,8 @@ typedef struct {
 lie_status lie_qwen_ple_pipeline_startup_plan(const lie_qwen_model_weights *,lie_qwen_ple_startup_sizes *,lie_error *);
 lie_status lie_qwen_ple_pipeline_startup_enable(lie_qwen_ple_pipeline *,uint64_t budget,lie_error *);
 lie_status lie_qwen_ple_pipeline_startup_bind(lie_qwen_ple_pipeline *,const lie_qwen_model_weights *,lie_error *);
+/* Same exclusive bind, additionally requiring deferred original map timing. */
+lie_status lie_qwen_ple_pipeline_startup_bind_deferred(lie_qwen_ple_pipeline *,const lie_qwen_model_weights *,lie_error *);
 lie_status lie_qwen_ple_pipeline_startup_start(lie_qwen_ple_pipeline *,uint32_t ordinal,lie_error *);
 lie_status lie_qwen_ple_pipeline_startup_seal(lie_qwen_ple_pipeline *,uint32_t loaded,lie_error *);
 lie_status lie_qwen_ple_pipeline_startup_poll(lie_qwen_ple_pipeline *,uint32_t *ready,lie_error *);
@@ -67,6 +69,14 @@ lie_status lie_qwen_ple_pipeline_plan(const lie_qwen_model_weights *,const lie_q
  * Model/index/direct/wake outlive checked pipeline close. Partial failure may
  * retain a handle with live producers; close preserves it until they retire. */
 lie_status lie_qwen_ple_pipeline_create(const lie_qwen_model_weights *,lie_io *direct,lie_wake *,const lie_qwen_ple_pipeline_options *,lie_qwen_ple_pipeline **,lie_error *);
+/* Native cold loader: admits buffers/queues and mapping metadata but creates
+ * no table mmap here. startup_enable admits page-reader metadata; startup_start
+ * first requires that table's actual GPU constant check, then maps it and starts
+ * its page reads at the original PLE loading point. Started reads and partial
+ * mapping failures retain their owners for checked close. Serving requires the
+ * sealed, successful startup retirement. Legacy create keeps eager mappings. */
+lie_status lie_qwen_ple_pipeline_create_deferred(const lie_qwen_model_weights *,lie_io *direct,lie_wake *,
+    const lie_qwen_ple_pipeline_options *,lie_qwen_ple_pipeline **,lie_error *);
 lie_status lie_qwen_ple_pipeline_pin(lie_qwen_ple_pipeline *,const lie_qwen_model_weights *,lie_io *,uint32_t max_rows,lie_error *);
 lie_status lie_qwen_ple_pipeline_unpin(lie_qwen_ple_pipeline *,lie_error *);
 lie_wake *lie_qwen_ple_pipeline_wake(const lie_qwen_ple_pipeline *);

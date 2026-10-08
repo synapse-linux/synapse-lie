@@ -94,6 +94,8 @@ lie_status lie_cuda_qwen_draft_prepare(lie_cuda_qwen_weight_prepare *,const lie_
     uint32_t multiprocessors,uint32_t max_grid_y,lie_cuda_qwen_draft_weights *,lie_error *);
 /* Metadata only; loans and pending HOST copy retention are not completion. */
 lie_status lie_cuda_qwen_weight_prepare_snapshot(lie_cuda_qwen_weight_prepare *,lie_cuda_qwen_weight_prepare_state *,lie_error *);
+/* Already captured original device launch limits; metadata only, no SDK query. */
+lie_status lie_cuda_qwen_weight_prepare_limits(lie_cuda_qwen_weight_prepare *,uint32_t *multiprocessors,uint32_t *max_grid_y,lie_error *);
 lie_status lie_cuda_qwen_weight_prepare_close(lie_cuda_qwen_weight_prepare **,lie_error *);
 #ifdef __cplusplus
 }

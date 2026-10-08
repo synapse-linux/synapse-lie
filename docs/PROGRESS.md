@@ -1,6 +1,42 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Complete native cold loader/client wiring — 2026-10-08
+
+Following `82badd35`, one C17 coordinator now connects GPU norm calibration,
+raw original Reader embedding, independent current/next ReadAhead calls,
+two-layer event ownership, every typed GPU preparation, attached PLE constant
+checks/map/startup, final mixer/head/draft, global RoPE and configured MTP.
+The SDK serial benchmark source selects this path and queued shared memory.
+Legacy preparation cannot be selected on a native store; group readiness is
+published only after complete checked cold-resource retirement and acceptance
+of the actual GPU calibration/PLE checks. No CPU weight packing is introduced.
+
+Shared shard advice uses owned pinned FDs, original whole-file DONTNEED and
+best-effort OS refusals, with ordinary identity checks. Queue names mark shards
+before their independent calls; successful named/direct gets mark them too.
+Unused current keys, nonblocking source retirement and every-eighth/final native
+empty-cache points are connected. Successful recorded-layer event destruction
+adds no whole-compute fence; uncertain failures retain strict checked closure.
+Failed internal takes retire before ReadAhead joins and source unpins, breaking
+the cleanup cycle. The shared notice outlives every cold worker on failed close.
+
+Deferred PLE construction admits metadata/queues without mapping table payloads.
+Each startup point requires its GPU constants already checked, then maps and
+starts the original page readers before PLE conv/projection preparation.
+Mapping snapshots count actual retained mappings, including partial failures.
+No new inference thread is created: eight lazy cold-read workers are separate
+from the existing inference owner and are not reactive speedup evidence.
+
+Metadata admission includes every original layer-domain run, complete direct
+fallback and preparation bounds. Client accounting takes the maximum of cold
+and serving scopes with common storage charged once. The cold bound deliberately
+sums all read-run lifetimes; exact original capacity formulas and separate-array
+mapping/partial locks remain functional work, along with installed artifacts
+and SDK capture semantics. No configure, build, test, sanitizer, GPU/remote run
+or model access occurred. Tests remain deferred as explicitly directed.
+[Native loading contract](CUDA-NATIVE-WEIGHT-LOADING.md).
+
 ## Original GDN channels, calibration, RoPE and loading window source — 2026-10-08
 
 Following `acb47984`, GDN preparation creates distinct GPU q/v arange, scalar

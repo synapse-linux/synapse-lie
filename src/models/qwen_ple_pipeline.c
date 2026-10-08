@@ -10,6 +10,7 @@ typedef struct { void *raw,*scratch;size_t bytes;lie_affine4_gather_stats stats;
 typedef struct {
     const lie_qwen_ple_weights *weights;lie_qwen_ple_host *host;lie_io *future;lie_read_ahead *ahead;lie_io_pool *gather;
     uint32_t heads;size_t raw_bytes,scratch_bytes;rows buffers[256];
+    size_t host_bytes;
     struct lie_qwen_ple_pipeline *owner;
     lie_table_pages_io *pages;lie_table_page_range *page_ranges;uint32_t page_count,page_started,page_complete;
     lie_status page_status;lie_error page_error;lie_table_page_locks page_locks;
@@ -17,7 +18,7 @@ typedef struct {
 struct lie_qwen_ple_pipeline {
     pthread_t owner;const lie_qwen_model_weights *model;lie_io *direct;lie_wake *wake;
     lie_qwen_ple_pipeline_options options;lie_qwen_ple_pipeline_sizes sizes;
-    uint32_t count,borrowers,stopping;uint64_t mapped_virtual_bytes;
+    uint32_t count,borrowers,stopping,deferred;
     atomic_uint_fast64_t source_bytes,staged_bytes;
     lie_qwen_ple_startup_state startup;
     table tables[LIE_QWEN_MLX_PLE_LAYERS];
@@ -92,7 +93,8 @@ static lie_status read_rows(const lie_io_task *task,const void *key,size_t bytes
     if(r==LIE_OK) { b->bytes=shape.raw.bytes;account(&t->owner->source_bytes,b->stats.source_bytes);account(&t->owner->staged_bytes,b->stats.staged_bytes); }
     return r;
 }
-lie_status lie_qwen_ple_pipeline_create(const lie_qwen_model_weights *m,lie_io *direct,lie_wake *wake,const lie_qwen_ple_pipeline_options *o,lie_qwen_ple_pipeline **out,lie_error *e) {
+static lie_status create(const lie_qwen_model_weights *m,lie_io *direct,lie_wake *wake,const lie_qwen_ple_pipeline_options *o,
+    uint32_t deferred,lie_qwen_ple_pipeline **out,lie_error *e) {
     if(!out || *out || !direct || !wake)return fail(e,LIE_INVALID,"Invalid PLE pipeline destination");
     if(!lie_io_is_owner(direct))return fail(e,LIE_WRONG_OWNER,"PLE direct I/O belongs to another thread");
     if(lie_io_notice(direct)!=wake)return fail(e,LIE_INVALID,"PLE direct queue has a different reactor notice");
@@ -105,12 +107,13 @@ lie_status lie_qwen_ple_pipeline_create(const lie_qwen_model_weights *m,lie_io *
         core_bytes+=l.pool_bytes[i]+l.host_bytes[i];
     }
     lie_qwen_ple_pipeline *p=calloc(1,(size_t)(l.sizes.own_host_bytes-core_bytes));if(!p)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate PLE pipeline buffers");
-    p->owner=pthread_self();p->model=m;p->direct=direct;p->wake=wake;p->options=*o;p->sizes=l.sizes;p->count=l.sizes.tables;p->mapped_virtual_bytes=l.mapped_virtual_bytes;
+    p->owner=pthread_self();p->model=m;p->direct=direct;p->wake=wake;p->options=*o;p->sizes=l.sizes;p->count=l.sizes.tables;p->deferred=deferred;
     atomic_init(&p->source_bytes,0);atomic_init(&p->staged_bytes,0);*out=p;
     for(uint32_t i=0;i<p->count;++i) {
         table *t=&p->tables[i];t->owner=p;t->weights=lie_qwen_model_weights_ple(m,i);t->heads=l.heads[i];t->raw_bytes=l.raw_bytes[i];t->scratch_bytes=l.scratch_bytes[i];
         for(uint32_t j=0;j<o->slots;++j)t->buffers[j]=(rows){.raw=(char*)p+l.raw_offset[i]+j*t->raw_bytes,.scratch=(char*)p+l.scratch_offset[i]+j*t->scratch_bytes};
-        r=lie_qwen_ple_host_create(t->weights,o->gather_workers,l.host_bytes[i],&t->host,e);if(r!=LIE_OK)return r;
+        t->host_bytes=l.host_bytes[i];
+        if(!deferred) {r=lie_qwen_ple_host_create(t->weights,o->gather_workers,t->host_bytes,&t->host,e);if(r!=LIE_OK)return r;}
         lie_io_pool_options pool={o->gather_workers,l.pool_bytes[i]};r=lie_io_pool_create_sized(&pool,l.jobs[i],wake,&t->gather,e);if(r!=LIE_OK)return r;
         lie_io_options queue={o->slots,lie_read_ahead_argument_bytes(),SIZE_MAX,1};
         if(lie_io_create_notified(&queue,wake,&t->future)!=LIE_IO_OK)return fail(e,LIE_BACKEND_FAILED,"Cannot create PLE future I/O queue");
@@ -118,9 +121,17 @@ lie_status lie_qwen_ple_pipeline_create(const lie_qwen_model_weights *m,lie_io *
     }
     return LIE_OK;
 }
+lie_status lie_qwen_ple_pipeline_create(const lie_qwen_model_weights *m,lie_io *direct,lie_wake *wake,
+    const lie_qwen_ple_pipeline_options *o,lie_qwen_ple_pipeline **out,lie_error *e) {
+    return create(m,direct,wake,o,0,out,e);
+}
+lie_status lie_qwen_ple_pipeline_create_deferred(const lie_qwen_model_weights *m,lie_io *direct,lie_wake *wake,
+    const lie_qwen_ple_pipeline_options *o,lie_qwen_ple_pipeline **out,lie_error *e) {
+    return create(m,direct,wake,o,1,out,e);
+}
 lie_status lie_qwen_ple_pipeline_pin(lie_qwen_ple_pipeline *p,const lie_qwen_model_weights *m,lie_io *q,uint32_t max_rows,lie_error *e) {
     lie_status r=owner(p,e);if(r!=LIE_OK)return r;
-    if(p->startup.enabled) {r=lie_qwen_ple_pipeline_startup_ready(p,e);if(r!=LIE_OK)return r;}
+    if(p->startup.enabled || p->deferred) {r=lie_qwen_ple_pipeline_startup_ready(p,e);if(r!=LIE_OK)return r;}
     if(p->stopping || p->model!=m || p->direct!=q || !max_rows || max_rows>p->options.max_rows || p->borrowers==UINT32_MAX)return fail(e,LIE_INVALID,"PLE pipeline cannot bind this session");
     for(uint32_t i=0;i<p->count;++i)if(!p->tables[i].ahead)return fail(e,LIE_INVALID,"PLE pipeline creation is incomplete");
     ++p->borrowers;return LIE_OK;
@@ -163,6 +174,7 @@ lie_status lie_qwen_ple_pipeline_startup_enable(lie_qwen_ple_pipeline *p,uint64_
         table *t=p->tables+i;lie_table_page_sizes shape;uint32_t count;
         r=lie_qwen_ple_host_page_plan(t->weights,&shape,&count,e);if(r!=LIE_OK)return r;
         t->page_ranges=calloc(count,sizeof(*t->page_ranges));if(!t->page_ranges)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate admitted table page ranges");
+        t->page_count=count;if(p->deferred)continue;
         r=lie_qwen_ple_host_page_ranges(t->host,t->page_ranges,count,&t->page_count,e);if(r!=LIE_OK)return r;
         r=lie_table_pages_io_create(t->page_ranges,t->page_count,LIE_TABLE_PREFETCH_READERS,t->future,UINT64_MAX,&t->pages,e);if(r!=LIE_OK)return r;
     }
@@ -172,15 +184,33 @@ lie_status lie_qwen_ple_pipeline_startup_bind(lie_qwen_ple_pipeline *p,const lie
     lie_status r=owner(p,e);if(r!=LIE_OK)return r;
     if(p->model!=m || !p->startup.enabled || p->startup.sealed || p->stopping || p->borrowers || p->startup.started)
         return fail(e,LIE_INVALID,"Original table startup cannot bind this weight load");
-    for(uint32_t i=0;i<p->count;++i)if(!p->tables[i].pages)return fail(e,LIE_INVALID,"Original table startup construction is incomplete");
+    for(uint32_t i=0;i<p->count;++i)if(!p->tables[i].page_ranges || !p->tables[i].page_count ||
+        (!p->deferred && !p->tables[i].pages) || (p->deferred && (p->tables[i].host || p->tables[i].pages)))
+        return fail(e,LIE_INVALID,"Original table startup construction is incomplete");
     return LIE_OK;
+}
+lie_status lie_qwen_ple_pipeline_startup_bind_deferred(lie_qwen_ple_pipeline *p,const lie_qwen_model_weights *m,lie_error *e) {
+    lie_status r=owner(p,e);if(r!=LIE_OK)return r;
+    if(!p->deferred)return fail(e,LIE_INVALID,"Native CUDA loading requires deferred PLE maps");
+    return lie_qwen_ple_pipeline_startup_bind(p,m,e);
 }
 lie_status lie_qwen_ple_pipeline_startup_start(lie_qwen_ple_pipeline *p,uint32_t i,lie_error *e) {
     lie_status r=owner(p,e);if(r!=LIE_OK)return r;
     if(!p->startup.enabled || p->startup.sealed || p->stopping || i>=p->count || i!=p->startup.started)
         return fail(e,LIE_INVALID,"Invalid original table startup loading point");
-    table *t=p->tables+i;r=lie_table_pages_io_start(t->pages,e);if(r!=LIE_OK)return r;
+    table *t=p->tables+i;
+    if(p->deferred) {
+        if(!lie_qwen_ple_weights_checked(t->weights))return fail(e,LIE_INVALID,"Original PLE mapping requires retired GPU constant checks");
+        if(t->host || t->pages || !t->page_ranges)return fail(e,LIE_INVALID,"Original PLE deferred mapping is incomplete or already started");
+        r=lie_qwen_ple_host_create(t->weights,p->options.gather_workers,t->host_bytes,&t->host,e);if(r!=LIE_OK)goto failed_start;
+        uint32_t capacity=t->page_count;
+        r=lie_qwen_ple_host_page_ranges(t->host,t->page_ranges,capacity,&t->page_count,e);if(r!=LIE_OK)goto failed_start;
+        r=lie_table_pages_io_create(t->page_ranges,t->page_count,LIE_TABLE_PREFETCH_READERS,t->future,UINT64_MAX,&t->pages,e);
+        if(r!=LIE_OK)goto failed_start;
+    }
+    r=lie_table_pages_io_start(t->pages,e);if(r!=LIE_OK)goto failed_start;
     t->page_started=1;++p->startup.started;return LIE_OK;
+failed_start:p->stopping=1;return r;
 }
 lie_status lie_qwen_ple_pipeline_startup_seal(lie_qwen_ple_pipeline *p,uint32_t loaded,lie_error *e) {
     lie_status r=owner(p,e);if(r!=LIE_OK)return r;
@@ -241,7 +271,7 @@ lie_status lie_qwen_ple_pipeline_startup_snapshot(lie_qwen_ple_pipeline *p,lie_q
 }
 lie_status lie_qwen_ple_pipeline_admit(lie_qwen_ple_pipeline *p,uint32_t next,uint32_t *accepted,lie_error *e) {
     lie_status r=owner(p,e);if(r!=LIE_OK)return r;
-    if(p->startup.enabled) {r=lie_qwen_ple_pipeline_startup_ready(p,e);if(r!=LIE_OK)return r;}
+    if(p->startup.enabled || p->deferred) {r=lie_qwen_ple_pipeline_startup_ready(p,e);if(r!=LIE_OK)return r;}
     if(!accepted || next>1 || p->stopping)return fail(e,LIE_INVALID,"Invalid PLE window admission");
     *accepted=0;lie_io_state q;if(lie_io_snapshot(p->direct,&q)!=LIE_IO_OK || q.stopping)return fail(e,LIE_BACKEND_FAILED,"PLE direct queue is stopping");
     if(q.capacity-q.queued-q.running-q.ready-q.borrowed<p->count)return LIE_OK;
@@ -261,7 +291,7 @@ lie_status lie_qwen_ple_pipeline_admit(lie_qwen_ple_pipeline *p,uint32_t next,ui
 }
 static lie_status table_input(lie_qwen_ple_pipeline *p,uint32_t ordinal,const uint64_t *ids,uint32_t count,lie_error *e) {
     lie_status r=owner(p,e);if(r!=LIE_OK)return r;
-    if(p->startup.enabled) {r=lie_qwen_ple_pipeline_startup_ready(p,e);if(r!=LIE_OK)return r;}
+    if(p->startup.enabled || p->deferred) {r=lie_qwen_ple_pipeline_startup_ready(p,e);if(r!=LIE_OK)return r;}
     if(p->stopping || ordinal>=p->count || !ids || !count || count%p->tables[ordinal].heads || count/p->tables[ordinal].heads>p->options.max_rows)return fail(e,LIE_INVALID,"Invalid PLE pipeline lookup");
     return LIE_OK;
 }
@@ -311,7 +341,13 @@ lie_status lie_qwen_ple_pipeline_gather_snapshot(lie_qwen_ple_pipeline *p,uint32
 lie_status lie_qwen_ple_pipeline_mapping_snapshot(lie_qwen_ple_pipeline *p,uint64_t *bytes,lie_error *e) {
     lie_status r=owner(p,e);if(r!=LIE_OK)return r;
     if(!bytes)return fail(e,LIE_INVALID,"Missing mapped virtual byte output");
-    *bytes=p->mapped_virtual_bytes;return LIE_OK;
+    uint64_t actual=0;
+    for(uint32_t i=0;i<p->count;++i) {
+        uint64_t table_bytes=0;r=lie_qwen_ple_host_mapping_snapshot(p->tables[i].host,&table_bytes,e);if(r!=LIE_OK)return r;
+        if(table_bytes>UINT64_MAX-actual)return fail(e,LIE_RESOURCE_LIMIT,"Mapped PLE byte accounting overflows");
+        actual+=table_bytes;
+    }
+    *bytes=actual;return LIE_OK;
 }
 lie_status lie_qwen_ple_pipeline_close(lie_qwen_ple_pipeline **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing PLE pipeline handle");

@@ -28,6 +28,12 @@ lie_status lie_cuda_weight_window_snapshot(lie_cuda_weight_window *,lie_cuda_wei
  * Caller closes ReadAhead/Reader according to their started-work ownership;
  * a zero counter is never a GPU/worker completion claim. */
 lie_status lie_cuda_weight_window_close(lie_cuda_weight_window **,lie_error *);
+/* Successful original event-list destruction: every admitted layer has been
+ * recorded. Destroy recorded events asynchronously on their owner, without an
+ * extra whole-compute HOST fence. Work/storage remain on the pinned memory
+ * parent's queue; caller keeps all resident loans alive. Uncertain/open/failed
+ * windows refuse and require strict close. Failure retains remaining handles. */
+lie_status lie_cuda_weight_window_finish(lie_cuda_weight_window **,lie_error *);
 #ifdef __cplusplus
 }
 #endif

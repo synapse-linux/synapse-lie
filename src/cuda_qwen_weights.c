@@ -4,27 +4,12 @@
 #include "lie/cuda_affine4.h"
 #include "lie/qwen_mtp_weights.h"
 #include "lie/qwen_draft_weights.h"
+#include "cuda_qwen_weights_internal.h"
 #include <cuda_runtime_api.h>
 #include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-struct lie_cuda_qwen_weights {
-    const lie_qwen_model_weights *host;const lie_qwen_mlx_config *config;
-    lie_qwen_norm_convention norm;lie_cuda_qwen_weight_options options;lie_cuda_qwen_weight_state state;
-    pthread_t owner;int device;cudaStream_t stream;
-    lie_cuda_span groups[2+LIE_QWEN_MLX_LAYERS+LIE_QWEN_MLX_PLE_LAYERS];
-    unsigned ready[2+LIE_QWEN_MLX_LAYERS+LIE_QWEN_MLX_PLE_LAYERS];
-    uint32_t mtp_group;
-    lie_cuda_span temporary;
-    lie_cuda_qwen_global_weights global;lie_cuda_qwen_layer_weights layer[LIE_QWEN_MLX_LAYERS];
-    lie_cuda_qwen_ple_weights ple[LIE_QWEN_MLX_PLE_LAYERS];
-    lie_cuda_qwen_mtp_weights mtp;
-    lie_cuda_qwen_draft_weights draft;
-    unsigned char *staging;size_t staging_bytes,cursor;uint32_t current,loading;
-    lie_cuda_memory *memory;
-    lie_direct_reader *reader;cudaEvent_t read_events[2];uint32_t read_recorded[2];
-};
 static lie_status fail(lie_error *e,lie_status s,const char *m) { if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s; }
 static lie_status cuda_error(cudaError_t c,lie_error *e) { if(c==cudaSuccess)return LIE_OK;if(e)snprintf(e->message,sizeof(e->message),"CUDA weight operation failed: %s",cudaGetErrorString(c));return LIE_BACKEND_FAILED; }
 static int owner(const lie_cuda_qwen_weights *w) { return w && pthread_equal(w->owner,pthread_self()); }
@@ -128,6 +113,7 @@ static lie_status direct_embedding(lie_cuda_qwen_weights *w,const lie_qwen_io_we
     for(unsigned i=0;i<3;++i) {
         if(sources[i].bytes!=bytes[i])return fail(e,LIE_INVALID,"Direct embedding plane differs from raw matrix layout");
         s=lie_direct_reader_device(w->reader,sources+i,(unsigned char*)all.data+offsets[i],bytes[i],e);if(s!=LIE_OK)return s;
+        if(w->touch) {s=w->touch(w->touch_context,sources[i].file,e);if(s!=LIE_OK)return s;}
     }
     for(unsigned i=0;i<3;++i) {s=lie_weight_source_check(sources+i,e);if(s!=LIE_OK)return s;}
     w->global.embedding=(lie_cuda_qwen_matrix){raw,slice(all,0,bytes[0]),slice(all,offsets[1],bytes[1]),slice(all,offsets[2],bytes[2])};
@@ -250,26 +236,44 @@ static void forget(lie_cuda_qwen_weights *w,unsigned group) {
     else if(group==w->mtp_group) { memset(&w->mtp,0,sizeof(w->mtp));memset(&w->draft,0,sizeof(w->draft)); }
     else memset(&w->ple[group-1-w->config->layers],0,sizeof(w->ple[0]));
 }
-static lie_status create(const lie_qwen_model_weights *host,const lie_cuda_qwen_weight_options *options,lie_cuda_memory *memory,lie_cuda_qwen_weights **out,lie_error *e) {
-    if(!host || !options || !out || *out || !options->device_budget_bytes || !options->staging_budget_bytes)
+static lie_status create(const lie_qwen_model_weights *host,lie_qwen_model_weights *native_host,const lie_cuda_qwen_weight_options *options,lie_cuda_memory *memory,lie_cuda_qwen_weights **out,lie_error *e) {
+    if(!host || !options || !out || *out || !options->device_budget_bytes || (!native_host && !options->staging_budget_bytes))
         return fail(e,LIE_INVALID,"Invalid CUDA weight store request");
-    lie_qwen_norm_convention norm;lie_status s=lie_qwen_model_weights_norm(host,&norm,e);if(s!=LIE_OK)return s;
+    lie_qwen_norm_convention norm={0};lie_status s=LIE_OK;
+    if(!native_host) {s=lie_qwen_model_weights_norm(host,&norm,e);if(s!=LIE_OK)return s;}
     lie_cuda_qwen_weights *w=calloc(1,sizeof(*w));if(!w)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate CUDA weight store");
-    w->host=host;w->config=lie_qwen_model_weights_config(host);w->norm=norm;w->options=*options;w->owner=pthread_self();
+    w->host=host;w->native_host=native_host;w->config=lie_qwen_model_weights_config(host);w->norm=norm;w->options=*options;w->owner=pthread_self();
     w->state.total_groups=lie_qwen_model_weights_groups(host);
     w->mtp_group=lie_qwen_model_weights_mtp(host)?w->state.total_groups-1:UINT32_MAX;
     s=cuda_error(cudaGetDevice(&w->device),e);if(s!=LIE_OK) { free(w);return s; }
     if(memory) { void *stream=NULL;s=lie_cuda_memory_pin(memory,&stream,e);if(s==LIE_OK) { w->stream=stream;w->memory=memory; } }
     else s=cuda_error(cudaStreamCreateWithFlags(&w->stream,cudaStreamNonBlocking),e);
     if(s!=LIE_OK) { free(w);return s; }
+    if(native_host)lie_qwen_model_weights_revoke(native_host);
     *out=w;return LIE_OK;
 }
 lie_status lie_cuda_qwen_weights_create(const lie_qwen_model_weights *host,const lie_cuda_qwen_weight_options *options,lie_cuda_qwen_weights **out,lie_error *e) {
-    return create(host,options,NULL,out,e);
+    return create(host,NULL,options,NULL,out,e);
 }
 lie_status lie_cuda_qwen_weights_create_shared(const lie_qwen_model_weights *host,const lie_cuda_qwen_weight_options *options,lie_cuda_memory *memory,lie_cuda_qwen_weights **out,lie_error *e) {
     if(!memory)return fail(e,LIE_INVALID,"Missing shared CUDA weight allocator");
-    return create(host,options,memory,out,e);
+    return create(host,NULL,options,memory,out,e);
+}
+lie_status qww_create_native(lie_qwen_model_weights *host,const lie_cuda_qwen_weight_options *options,lie_cuda_memory *memory,lie_cuda_qwen_weights **out,lie_error *e) {
+    if(!memory)return fail(e,LIE_INVALID,"Native CUDA loading requires a shared queued memory owner");
+    return create(host,host,options,memory,out,e);
+}
+lie_status qww_check(const lie_cuda_qwen_weights *w,uint32_t allow_failed,lie_error *e) {return check(w,allow_failed!=0,e);}
+lie_status qww_reserve(lie_cuda_qwen_weights *w,size_t n,lie_cuda_span *out,lie_error *e) {return reserve(w,n,out,e);}
+lie_status qww_allocate(lie_cuda_qwen_weights *w,lie_cuda_span *out,size_t n,lie_error *e) {return allocate(w,out,n,e);}
+lie_status qww_reader_open(lie_cuda_qwen_weights *w,uint64_t budget,lie_error *e) {
+    lie_direct_reader_backend b={1,sizeof(b),w,direct_allocate,direct_release,direct_copy,direct_record,direct_wait,direct_drain};
+    return lie_direct_reader_create(&b,budget,&w->reader,e);
+}
+lie_status qww_reader_close(lie_cuda_qwen_weights *w,lie_error *e) {return direct_close(w,e);}
+lie_status qww_embedding(lie_cuda_qwen_weights *w,lie_error *e) {
+    const lie_qwen_io_weights *binding=lie_qwen_model_weights_io(w->host);lie_qwen_io_weight_layout io;
+    lie_status s=lie_qwen_io_weights_layout(binding,&io,e);return s==LIE_OK?direct_embedding(w,binding,io.embedding_raw,e):s;
 }
 static lie_status staging_begin(lie_cuda_qwen_weights *w,const lie_qwen_model_weight_group *g,lie_error *e) {
     if(w->staging || g->staging_bytes>w->options.staging_budget_bytes)
@@ -318,6 +322,7 @@ failed:
 }
 lie_status lie_cuda_qwen_weights_load(lie_cuda_qwen_weights *w,uint32_t group,lie_error *e) {
     lie_status s=check(w,0,e);if(s!=LIE_OK)return s;
+    if(w->native_host)return fail(e,LIE_INVALID,"Native CUDA weights require the complete native cold loader");
     if(w->loading || group>=w->state.total_groups || w->ready[group])return fail(e,LIE_INVALID,"Invalid or already loaded CUDA weight group");
     if(w->state.pins)return fail(e,LIE_INVALID,"CUDA weights have active consumers");
     return load_group(w,group,e);
@@ -327,6 +332,7 @@ static lie_status load_notice(const lie_cuda_qwen_weight_load_control *c,lie_cud
 }
 static lie_status load_text(lie_cuda_qwen_weights *w,const lie_cuda_qwen_weight_load_control *input,uint32_t direct,uint64_t reader_budget,lie_error *e) {
     lie_status s=check(w,0,e);if(s!=LIE_OK)return s;
+    if(w->native_host)return fail(e,LIE_INVALID,"Native CUDA weights cannot select legacy text preparation");
     if(w->loading || w->state.pins || w->state.loaded_groups || w->state.device_bytes || w->staging ||
        (input && ((uintptr_t)input%_Alignof(lie_cuda_qwen_weight_load_control) ||
                   input->abi_version!=1 || input->struct_bytes!=sizeof(*input))))
@@ -395,6 +401,7 @@ lie_status lie_cuda_qwen_weights_load_text_direct(lie_cuda_qwen_weights *w,const
 }
 lie_status lie_cuda_qwen_weights_unload(lie_cuda_qwen_weights *w,uint32_t group,lie_error *e) {
     lie_status s=check(w,0,e);if(s!=LIE_OK)return s;
+    if(w->native_host)return fail(e,LIE_INVALID,"Native CUDA weights retire as one complete store");
     if(w->loading || group>=w->state.total_groups || !w->ready[group])return fail(e,LIE_INVALID,"CUDA weight group is not loaded");
     if(w->state.pins)return fail(e,LIE_INVALID,"CUDA weights have active consumers");
     s=release(w,&w->groups[group],e);
@@ -409,6 +416,7 @@ lie_status lie_cuda_qwen_weights_snapshot(lie_cuda_qwen_weights *w,lie_cuda_qwen
 lie_status lie_cuda_qwen_weights_pin(lie_cuda_qwen_weights *w,lie_error *e) {
     lie_status s=check(w,0,e);if(s!=LIE_OK)return s;
     if(w->loading)return fail(e,LIE_INVALID,"CUDA weights are loading the text backbone");
+    if(w->native_host && !w->state.ready)return fail(e,LIE_INVALID,"Native CUDA weights are not completely loaded");
     if(w->state.pins==UINT32_MAX)return fail(e,LIE_RESOURCE_LIMIT,"CUDA weight pin counter exhausted");
     ++w->state.pins;return LIE_OK;
 }
@@ -455,6 +463,7 @@ lie_status lie_cuda_qwen_weights_close(lie_cuda_qwen_weights **out,lie_error *e)
     if(!*out)return LIE_OK;
     lie_cuda_qwen_weights *w=*out;lie_status s=check(w,1,e);if(s!=LIE_OK)return s;
     if(w->loading || w->state.pins)return fail(e,LIE_INVALID,"CUDA weights have active consumers or loading work");
+    if(w->native_close) {s=w->native_close(w,e);if(s!=LIE_OK)goto failed;}
     s=cuda_error(cudaStreamSynchronize(w->stream),e);if(s!=LIE_OK)goto failed;
     s=direct_close(w,e);if(s!=LIE_OK)goto failed;
     free(w->staging);w->staging=NULL;w->staging_bytes=0;
@@ -462,5 +471,5 @@ lie_status lie_cuda_qwen_weights_close(lie_cuda_qwen_weights **out,lie_error *e)
     for(unsigned i=0;i<w->state.total_groups;++i) { s=release(w,&w->groups[i],e);if(s!=LIE_OK)goto failed;forget(w,i); }
     s=w->memory?lie_cuda_memory_unpin(w->memory,e):cuda_error(cudaStreamDestroy(w->stream),e);if(s!=LIE_OK)goto failed;
     free(w);*out=NULL;return LIE_OK;
-failed:w->state.failed=1;w->state.ready=0;return s;
+failed:w->state.failed=1;w->state.ready=0;if(w->native_host)w->native_state.failed=1;return s;
 }

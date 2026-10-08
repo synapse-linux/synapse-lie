@@ -3,8 +3,10 @@
 
 ## Conversion checklist, 2026-10-08
 
-Checked entries mean C17 implementation selected by the actual client and
-qualified by focused HOST controls. They do not establish current installed
+The first checklist records earlier selected C17 implementations and their
+focused HOST controls at the recorded checkpoints. The new native cold-loader
+selection below is source-only and does not inherit those test results.
+These records do not establish current installed
 CUDA SDK, original-weight numerical identity or matched performance. Numerical
 CUDA/C++ ports remain isolated from C17 control; full CUDA removal is not claimed.
 
@@ -27,7 +29,7 @@ CUDA/C++ ports remain isolated from C17 control; full CUDA removal is not claime
 - [x] Original Reader host/device byte flow: 64 MiB O_DIRECT, 4096 alignment,
   two pinned upload slots, alternating event reuse and EINVAL-only sticky
   buffered fallback. Actual embedding words/scales/biases select this path;
-  other weight components still use bounded preparation.
+  native GPU preparation for remaining components is newly integrated below.
 - [x] Serial client, raw original PP/TG reporting and CSV/plot export.
 - [ ] Complete original weight ReadAhead: eight workers, 128 MiB runs/1 MiB
   gaps, current/next-layer queue, side-stream uploads, per-tensor GPU cuts,
@@ -52,18 +54,18 @@ stream/event retirement, typed whole-tensor projections, named/direct GPU
 consumers and all typed component/decoder/MTP preparation bodies. Full-head
 reread and original GPU draft-row selection source is present. Norm cast/add
 and shared-router product/add preserve separate arithmetic stages. Complete
-native loading/current-next/two-event selection and capacity/mapping remain
-functional work. Original GDN channel intermediates, GPU norm calibration,
+native loading/current-next/two-event selection is now connected in source;
+exact capacity/mapping remains functional work. Original GDN channel intermediates, GPU norm calibration,
 global RoPE preparation and the shared two-event owner now have implementation
 bodies; numerical, resource and launch equivalence is not established.
-It is uncompiled, untested and not selected by the resident loader; the entries
-above remain unchecked. The owner requested postponing tests until the remaining
+It is uncompiled and untested; qualification entries above remain unchecked.
+The owner requested postponing tests until the remaining
 functional blocks are integrated. [Exact scope](CUDA-WEIGHT-READ-AHEAD.md).
 
 ### Source conversion and integration checklist
 
-The following checks mean implementation bodies are present in this worktree,
-not compiled, tested or selected by the complete native loader. They complement
+The following checks mean implementation bodies and source wiring are present
+in this worktree. They are not build/test or original-model qualification. They complement
 the actual-client checklist above; they do not replace its acceptance gates.
 
 - [x] Original read-run grouping, eight independent worker futures, named
@@ -82,15 +84,19 @@ the actual-client checklist above; they do not replace its acceptance gates.
 - [x] GDN original GPU channel intermediates and qkv/conv row selection,
   without a TP1 identity-copy shortcut.
 - [x] GPU F32 cast/MeanOps calibration and original HOST threshold/median
-  classification; the selected legacy loader still uses its earlier verifier.
+  classification, selected by the native cold loader before timed embedding.
 - [x] Global CPU F64-to-F32 RoPE preparation and retained blocking GPU upload;
-  installed CPU pow and actual outer-phase binding remain to be accepted.
+  actual outer-phase binding is integrated; installed CPU pow remains to be accepted.
 - [x] Shared two-layer compute event window and separate current/next original
   queue/run domains, with checked partial-event retirement.
-- [ ] Complete native loader and actual client selection, current/next queue,
+- [x] Complete native loader and actual client source selection, current/next queue,
   two-layer events, unused-key dropping and shard/cache retirement.
-- [ ] Select original GPU norm calibration before timed loading and global
+- [x] Select original GPU norm calibration before timed loading and global
   CPU FP64-to-F32 RoPE after head/draft and before MTP in the complete loader.
+- [x] Deferred PLE map/startup after GPU constant checks, retained failed source
+  shutdown before worker joins/unpins, and shared notice lifetime through close.
+- [x] Separate common/cold/serving admission scopes with phase maximum;
+  cold estimates remain conservative all-read-run bounds, not original formulas.
 - [ ] Original peak-capacity, mapped-array, partial-lock and capture semantics.
 - [ ] Installed tokenizer, Triton LSE and XGrammar integration acceptance.
 - [ ] Grouped HOST/sanitizer/CUDA/model correctness and matched performance
@@ -107,13 +113,12 @@ See [the current loading contract](CUDA-SERIAL-LOADING.md),
 
 ## Current selected C17 startup/request path
 
-The actual serial client now selects C17 startup/request/decode and complete-
-table cold reads during weight loading, followed by full read/reader retirement,
-State, conditional page locks, graphs and synthetic warm/reset. Focused HOST
-source/ownership and ASan/UBSan controls pass. Original O_DIRECT/two-slot staging
-now selects actual embedding; complete weight read-ahead/two-layer GPU overlap,
-fine component/RoPE order, exact original
-capacity estimator and component-map partial-lock semantics remain. No whole
+The SDK serial client source now connects native GPU cold startup to the shared
+C17 startup/request/decode path: complete Reader/ReadAhead/preparation and table
+startup, then read/reader retirement, State, conditional locks and graphs/warm.
+The new path has not been compiled or tested; earlier HOST/ASan controls qualify
+their historical source scopes only. Exact original capacity formulas,
+separate component-map partial locks and installed SDK semantics remain. No whole
 algorithmic, installed SDK/original model or matched performance acceptance
 follows from these controls. [Current loading scope](CUDA-SERIAL-LOADING.md).
 

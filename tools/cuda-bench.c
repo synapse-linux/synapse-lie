@@ -5,6 +5,7 @@
 #include "lie/cache_extent.h"
 #include "lie/qwen_draft_weights.h"
 #include "lie/token_ids.h"
+#include "lie/cuda_qwen_weight_loading.h"
 #ifdef LIE_CUDA_COLLECTIVE
 #include "lie/cuda_qwen_collective.h"
 #include "lie/cuda_qwen_requests.h"
@@ -209,6 +210,7 @@ struct bench_plan {
     lie_qwen_ple_pipeline_sizes pipeline_sizes;
     lie_qwen_ple_startup_sizes table_startup;
     lie_cuda_qwen_weight_reader_sizes weight_reader;
+    lie_cuda_qwen_weight_loading_sizes weight_loading;
     lie_cuda_memory_options memory;uint64_t memory_metadata;
     uint64_t resident,accounted,draft_metadata;
     uint32_t draft_rows;
@@ -287,6 +289,13 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
         p->weights.device_budget_bytes=p->resident+maximum_temporary;
         r=lie_qwen_ple_pipeline_startup_plan(host,&p->table_startup,e);if(r!=LIE_OK)return r;
         r=lie_cuda_qwen_weights_reader_plan(host,&p->weight_reader,e);if(r!=LIE_OK)return r;
+#ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
+        r=lie_cuda_qwen_weight_loading_plan(host,&p->weight_loading,e);if(r!=LIE_OK)return r;
+        p->weight_reader=p->weight_loading.reader;
+        p->weights.device_budget_bytes=p->weight_loading.device_bytes;
+        /* Complete native HOST admission; no CPU weight packing/staging. */
+        p->weights.staging_budget_bytes=p->weight_loading.host_bytes;
+#endif
     }
     size_t sampler;r=lie_sampler_plan(c->vocab,&o->sampling,&sampler,e);if(r!=LIE_OK)return r;
     /* Explicit 64 KiB/request allowance for controller and client metadata;
@@ -322,6 +331,10 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
         }
     }
 #endif
+#ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
+    uint64_t native_serving=0;
+    if(o->original_gdn==3) {native_serving=p->accounted;p->accounted=0;}
+#endif
     if(o->original_gdn) {
         uint32_t layers=c->mtp_layers!=0;
         for(uint32_t i=0;i<c->layers;++i)layers+=c->layer_types[i]==LIE_QWEN_ATTENTION;
@@ -330,14 +343,40 @@ static lie_status plan(const struct bench_options *o,const lie_qwen_model_weight
         if(o->original_gdn==2 || o->original_gdn==3)blocks=8192;
 #endif
         p->memory=(lie_cuda_memory_options){1,sizeof(p->memory),{1,sizeof(lie_cache_pool_options),blocks,blocks,o->budget},UINT64_MAX};
-        r=lie_cuda_memory_plan(&p->memory,&p->memory_metadata,e);if(r!=LIE_OK)return r;
+#ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
+        if(o->original_gdn==3)r=lie_cuda_memory_plan_queued(&p->memory,p->weight_loading.max_events,&p->memory_metadata,e);
+        else
+#endif
+        r=lie_cuda_memory_plan(&p->memory,&p->memory_metadata,e);
+        if(r!=LIE_OK)return r;
         p->memory.metadata_budget_bytes=p->memory_metadata;
         if(!add(&p->accounted,p->memory_metadata))return LIE_RESOURCE_LIMIT;
     }
     if(o->original_gdn && (!add(&p->accounted,p->pipeline_sizes.total_bytes) || !add(&p->accounted,lie_wake_storage())))return LIE_RESOURCE_LIMIT;
+#ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
+    if(o->original_gdn==3) {
+        /* Reader/ReadAhead/packing/page scratch retire before State. Resident
+         * weights, sparse pipeline, notice and pool metadata span both phases.
+         * The cold numerical estimate remains the explicit conservative bound. */
+        uint64_t cold=p->weight_loading.device_bytes-p->resident;
+        if(!add(&cold,p->weight_loading.host_bytes) ||
+           !add(&cold,p->table_startup.total_bytes-p->table_startup.own_bytes) ||
+           !add(&p->accounted,cold>native_serving?cold:native_serving) ||
+           !add(&p->accounted,p->resident) || !add(&p->accounted,p->draft_metadata) ||
+           !add(&p->accounted,io) || !add(&p->accounted,(uint64_t)p->io.workers*LIE_IO_WORKER_STACK_BYTES) ||
+           !add(&p->accounted,(uint64_t)(o->context-o->outputs)*4) || !add(&p->accounted,p->table_startup.own_bytes))return LIE_RESOURCE_LIMIT;
+        return LIE_OK;
+    }
+#endif
     if(!add(&p->accounted,p->weights.device_budget_bytes) || !add(&p->accounted,p->weights.staging_budget_bytes) ||
        !add(&p->accounted,p->draft_metadata) || !add(&p->accounted,io) || !add(&p->accounted,(uint64_t)p->io.workers*LIE_IO_WORKER_STACK_BYTES) || !add(&p->accounted,(uint64_t)(o->context-o->outputs)*4) ||
-       !add(&p->accounted,p->table_startup.total_bytes) || !add(&p->accounted,p->weight_reader.total_bytes))return LIE_RESOURCE_LIMIT;
+       !add(&p->accounted,p->table_startup.total_bytes))return LIE_RESOURCE_LIMIT;
+#ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
+    /* Native host bound already includes its original Reader. */
+    if(o->original_gdn!=3 && !add(&p->accounted,p->weight_reader.total_bytes))return LIE_RESOURCE_LIMIT;
+#else
+    if(!add(&p->accounted,p->weight_reader.total_bytes))return LIE_RESOURCE_LIMIT;
+#endif
     return LIE_OK;
 }
 struct bench_request {
@@ -528,8 +567,10 @@ static int close_shared(lie_io **io,lie_cuda_qwen_weights **weights,lie_qwen_ple
         }
         if(lie_io_close(io)!=LIE_IO_OK)return 4;
     }
-    if(*notice && lie_wake_close(notice,error)!=LIE_OK)return 4;
     if(*weights && lie_cuda_qwen_weights_close(weights,error)!=LIE_OK)return 4;
+    /* Failed native loading can retain ReadAhead workers borrowing notice.
+     * Their checked weight-store close must precede notice destruction. */
+    if(*notice && lie_wake_close(notice,error)!=LIE_OK)return 4;
     return 0;
 }
 static int execute(const struct bench_options *o,lie_qwen_model_weights *host,const int32_t *ids,uint32_t n,FILE *out) {
@@ -537,6 +578,10 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     if(r!=LIE_OK) { diagnostic("plan",r,&error);return 2; }
     fprintf(out,"{\"event\":\"plan\",\"schema\":\"%s\",\"engine\":\"lie-owned-cuda\",\"prompt_tokens\":%u,\"output_limit\":%u,\"context\":%u,\"chunk\":%u,\"concurrency\":%u,\"kv_bits\":%u,\"weights_bytes\":%"PRIu64",\"loading_peak_device_bytes\":%"PRIu64",\"loading_staging_bytes\":%"PRIu64",\"session_device_bytes\":%"PRIu64",\"session_pinned_bytes\":%"PRIu64",\"session_host_bytes\":%"PRIu64",\"accounted_bytes\":%"PRIu64",\"memory_budget_bytes\":%"PRIu64",\"io_workers\":%u,\"io_worker_stack_bytes\":%"PRIu64",\"metadata_only\":%s",o->resident?"synapse-lie.cuda-bench.v2":"synapse-lie.cuda-bench.v1",n,o->outputs,o->context,p.session.max_rows,o->users,o->kv_bits,p.resident,p.weights.device_budget_bytes,p.weights.staging_budget_bytes,p.sizes.device_bytes,p.sizes.pinned_bytes,p.sizes.host_bytes,p.accounted,o->budget,p.io.workers,(uint64_t)p.io.workers*LIE_IO_WORKER_STACK_BYTES,o->plan_only?"true":"false");
     fprintf(out,",\"weight_groups\":%u,\"mtp_weight_groups\":%u",lie_qwen_model_weights_groups(host),lie_qwen_model_weights_mtp(host)?1u:0u);
+#ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
+    if(o->original_gdn==3)fprintf(out,",\"weight_loading\":\"native-gpu\",\"weight_admission\":\"conservative-all-runs-bound\",\"cold_read_workers\":%u,\"cold_layer_window\":2,\"cold_max_events\":%u,\"cold_host_bound_bytes\":%"PRIu64",\"cold_preparation_device_bound_bytes\":%"PRIu64",\"cold_read_host_bound_bytes\":%"PRIu64",\"cold_read_device_bound_bytes\":%"PRIu64",\"cpu_weight_staging_bytes\":0",
+        LIE_WEIGHT_AHEAD_WORKERS,p.weight_loading.max_events,p.weight_loading.host_bytes,p.weight_loading.preparation_device_bound,p.weight_loading.read_host_bound,p.weight_loading.read_device_bound);
+#endif
     fprintf(out,",\"draft_head_rows\":%u,\"draft_metadata_bytes\":%"PRIu64,p.draft_rows,p.draft_metadata);
     fprintf(out,",\"mtp_depth\":%u,\"draft_selection\":%u,\"draft_prefix\":%u,\"draft_mapped\":%s",o->mtp_depth,(unsigned)o->draft_selection,o->draft_prefix,lie_qwen_model_weights_draft(host)?"true":"false");
     fprintf(out,",\"logprobs\":%s,\"logprob_top\":%u,\"logprob_resource_scope\":\"startup-admitted-in-run\"",o->logprobs?"true":"false",o->logprob_top);
@@ -605,26 +650,59 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     }
     uint64_t load_start=now_ns();
 #define CHECK(call,label) do { r=(call);if(r!=LIE_OK) { diagnostic(label,r,&error);status=3;goto cleanup; } } while(0)
+#ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
+    if(o->original_gdn!=3)
+#endif
     CHECK(lie_qwen_model_weights_verify(host,&error),"calibration");
     if(o->original_gdn==3) {
         uint64_t setup=now_ns();lie_wake_options wake={10,lie_wake_storage()};
         CHECK(lie_wake_create(&wake,&notice,&error),"shared read wake");
         if(lie_io_create_notified(&p.io,notice,&io)!=LIE_IO_OK) {status=3;goto cleanup;}
+#ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
+        CHECK(lie_qwen_ple_pipeline_create_deferred(host,io,notice,&p.pipeline,&pipeline,&error),"deferred shared PLE pipeline");
+#else
         CHECK(lie_qwen_ple_pipeline_create(host,io,notice,&p.pipeline,&pipeline,&error),"shared PLE pipeline");
+#endif
         CHECK(lie_qwen_ple_pipeline_startup_enable(pipeline,p.table_startup.total_bytes,&error),"original table startup admission");
         shared_setup_ns=now_ns()-setup;
         fprintf(out,"{\"event\":\"table_startup_plan\",\"scope\":\"cold-temporary-readers\",\"tables\":%u,\"readers\":%u,\"source_bytes\":%"PRIu64",\"metadata_bytes\":%"PRIu64",\"scratch_bytes\":%"PRIu64",\"worker_stack_bytes\":%"PRIu64"}\n",
             p.table_startup.tables,p.table_startup.readers,p.table_startup.source_bytes,p.table_startup.own_bytes+p.table_startup.reader_metadata_bytes,p.table_startup.scratch_bytes,p.table_startup.worker_stack_bytes);
     }
-    if(o->original_gdn)CHECK(lie_cuda_memory_create(&p.memory,&memory,&error),"shared CUDA memory creation");
+    if(o->original_gdn) {
+#ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
+        if(o->original_gdn==3)CHECK(lie_cuda_memory_create_queued(&p.memory,p.weight_loading.max_events,&memory,&error),"shared queued CUDA memory creation");
+        else
+#endif
+        CHECK(lie_cuda_memory_create(&p.memory,&memory,&error),"shared CUDA memory creation");
+    }
+#ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
+    if(o->original_gdn==3)CHECK(lie_cuda_qwen_weights_create_native(host,&p.weights,memory,&weights,&error),"native weight creation");
+    else
+#endif
     CHECK(memory?lie_cuda_qwen_weights_create_shared(host,&p.weights,memory,&weights,&error):lie_cuda_qwen_weights_create(host,&p.weights,&weights,&error),"weight creation");
     if(o->original_gdn==3) {
         struct weight_loading loading={load_start,o->timeout};
-        fprintf(out,"{\"event\":\"weight_reader_plan\",\"scope\":\"cold-embedding-original-reader\",\"piece_bytes\":%u,\"slots\":2,\"metadata_bytes\":%"PRIu64",\"pinned_bytes\":%"PRIu64",\"fallback_bytes\":%"PRIu64"}\n",
+        fprintf(out,"{\"event\":\"weight_reader_plan\",\"scope\":\"%s\",\"piece_bytes\":%u,\"slots\":2,\"metadata_bytes\":%"PRIu64",\"pinned_bytes\":%"PRIu64",\"fallback_bytes\":%"PRIu64"}\n",
+#ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
+            "cold-text-original-reader",
+#else
+            "cold-embedding-original-reader",
+#endif
             LIE_DIRECT_READ_PIECE,p.weight_reader.reader.metadata_bytes,p.weight_reader.reader.pinned_bytes,p.weight_reader.fallback_bytes);
         lie_cuda_qwen_weight_load_control control={1,sizeof(control),&loading,weight_loading_before};
+#ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
+        r=lie_cuda_qwen_weights_load_native_tables(weights,pipeline,&control,&error);
+#else
         r=lie_cuda_qwen_weights_load_text_tables(weights,pipeline,&control,&error);
+#endif
         if(r!=LIE_OK) {diagnostic("original text weight loading",r,&error);status=interrupted?130:r==LIE_CANCELLED?124:3;goto cleanup;}
+#ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
+        lie_cuda_qwen_weight_loading_state cold;CHECK(lie_cuda_qwen_weights_loading_snapshot(weights,&cold,&error),"native weight-loading retirement");
+        fprintf(out,"{\"event\":\"weight_loading_retired\",\"scope\":\"native-cold-load\",\"calibration_ns\":%"PRIu64",\"original_load_ns\":%"PRIu64",\"read_workers_started\":%u,\"read_workers_retired\":%u,\"submitted_runs\":%"PRIu64",\"ahead_tensors\":%"PRIu64",\"direct_tensors\":%"PRIu64",\"get_source_bytes\":%"PRIu64",\"oldest_layer_waits\":%"PRIu64",\"page_release_calls\":%"PRIu64",\"page_release_advised\":%"PRIu64",\"cache_releases\":%"PRIu64",\"retired\":%s}\n",
+            cold.calibration_ns,cold.load_ns,cold.ahead.workers_started,cold.ahead.workers_retired,cold.ahead.submitted_runs,
+            cold.source.ahead_tensors,cold.source.direct_tensors,cold.source.source_bytes,cold.window.oldest_waits,
+            cold.page_release_calls,cold.page_release_advised,cold.cache_releases,cold.retired?"true":"false");
+#endif
         for(;;) {
             lie_wake_events events;CHECK(lie_wake_drain(notice,&events,&error),"table startup notice");
             uint32_t ready;CHECK(lie_qwen_ple_pipeline_startup_poll(pipeline,&ready,&error),"table startup retirement");

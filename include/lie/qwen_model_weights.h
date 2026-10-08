@@ -75,6 +75,12 @@ const lie_qwen_ple_weights *lie_qwen_model_weights_ple(const lie_qwen_model_weig
  * Do not reverify while a device loader/session borrows this catalogue. */
 lie_status lie_qwen_model_weights_verify(lie_qwen_model_weights *,lie_error *);
 lie_status lie_qwen_model_weights_norm(const lie_qwen_model_weights *,lie_qwen_norm_convention *,lie_error *);
+/* Exclusive native cold-loader path. Revoke before borrowing the unverified
+ * metadata catalogue. Accept only after actual GPU calibration and every PLE
+ * check; verifies calibration geometry but reads no payload. No serving user
+ * may borrow the catalogue during either mutation. */
+void lie_qwen_model_weights_revoke(lie_qwen_model_weights *);
+lie_status lie_qwen_model_weights_accept_gpu_norm(lie_qwen_model_weights *,const lie_qwen_norm_convention *,lie_error *);
 /* Exclusive cold-loader check using the original already-retired GPU -> HOST
  * constants. Updates only the PLE binding's verification state, not immutable
  * catalogue geometry or calibration; no additional constant payload read. */

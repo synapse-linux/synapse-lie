@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Backend evolution — bootstrap, then requirement-driven refactoring
 
 The owner requires algorithm parity before the next TensorFold performance
@@ -5,6 +6,14 @@ comparison. Exact outputs and pending-state equality alone do not accept the
 conversion. The [source-bound parity gate](ALGORITHM-PARITY.md) records the
 remaining execution differences and the required algorithm, numerical and
 performance validation order. Shared C17 reactive ownership remains required.
+
+The native cold-loading coordinator is now connected in source to the SDK
+serial benchmark. It owns Reader/ReadAhead, GPU calibration/preparation,
+two-layer event policy, original shard/cache retirement and deferred checked
+PLE startup, independently of HTTP. No build or test was run for this change;
+the owner's deferral applies until remaining functional conversion is complete.
+Exact capacity formulas, separate-array mapping/partial locks and installed SDK
+artifact/capture acceptance remain. [Contract](CUDA-NATIVE-WEIGHT-LOADING.md).
 
 ## Original C1 Qwen execution increment — 2026-10-05
 

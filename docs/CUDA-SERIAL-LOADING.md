@@ -15,12 +15,14 @@ numerical source is changed by this checkpoint.
 
 ## Required original order
 
-The next unqualified source block is in
-[CUDA-WEIGHT-READ-AHEAD.md](CUDA-WEIGHT-READ-AHEAD.md): original per-run workers,
-queue metadata, GPU uploads/cuts and GPU preparation primitives. It is not yet
-selected by the resident loader. Tests are deferred at the owner's explicit
-request until functional integration; previous qualified controls do not
-qualify these changed sources.
+The unqualified native source block now connects the complete original
+Reader/ReadAhead/GPU preparation sequence to the SDK serial client. Its shared
+coordinator also selects GPU calibration, two-layer events, checked deferred
+PLE startup and draft/global RoPE/MTP ordering.
+[Current native contract](CUDA-NATIVE-WEIGHT-LOADING.md),
+[primitive scope](CUDA-WEIGHT-READ-AHEAD.md). Build/tests are deferred at the
+owner's explicit request until remaining functional conversion is complete;
+previous qualified controls do not qualify these changed sources.
 
 Depth determines whether MTP weights and draft-vocabulary selection are loaded,
 including when a request later chooses AR. Depth0 omits MTP loading; positive
@@ -30,7 +32,9 @@ core. `checkpoint_config()` preserves the copied checkpoint capability;
 `config()` reports effective bound modules for all State/workspace consumers.
 Depth0 skips MTP/draft binding and unused draft selection/artifact reads.
 
-Original outer weights order is embedding, each decoder with its attached PLE,
+The earlier qualified bounded loader described below remains a separate
+historical/fixture path; the current native path has its own untested source
+contract above. Original outer weights order is embedding, each decoder with its attached PLE,
 final mixer, main head, draft head/IDs and MTP. The shared
 `lie_cuda_qwen_weights_load_text` now selects that outer component order for the
 serial bench. It holds embedding's global arena unpublished through decoder

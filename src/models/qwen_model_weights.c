@@ -147,3 +147,21 @@ lie_status lie_qwen_model_weights_norm(const lie_qwen_model_weights *w,lie_qwen_
     if(!w || !out || !w->verified)return fail(e,LIE_INVALID,"Qwen model constants have not been verified");
     *out=w->norm;return LIE_OK;
 }
+void lie_qwen_model_weights_revoke(lie_qwen_model_weights *w) {
+    if(!w)return;w->verified=0;memset(&w->norm,0,sizeof(w->norm));
+    for(uint32_t i=0;i<w->config.ple_count;++i)lie_qwen_ple_weights_uncheck(w->ple[i]);
+}
+lie_status lie_qwen_model_weights_accept_gpu_norm(lie_qwen_model_weights *w,const lie_qwen_norm_convention *norm,lie_error *e) {
+    if(!w || !norm)return fail(e,LIE_INVALID,"Missing native Qwen calibration owner or result");
+    w->verified=0;uint64_t payload=0;
+    for(uint32_t i=0;i<w->config.layers;++i) {
+        uint64_t bytes=w->layer[i].hc_layout[0].scale_bytes/2;
+        if(!qwp_add(&payload,bytes))return fail(e,LIE_RESOURCE_LIMIT,"Native Qwen calibration payload overflows");
+    }
+    if((norm->mode!=LIE_QWEN_NORM_SCALE && norm->mode!=LIE_QWEN_NORM_DELTA) ||
+       norm->layers!=w->config.layers || norm->payload_bytes!=payload)
+        return fail(e,LIE_INVALID,"Native Qwen calibration differs from bound norm geometry");
+    for(uint32_t i=0;i<w->config.ple_count;++i)if(!lie_qwen_ple_weights_checked(w->ple[i]))
+        return fail(e,LIE_INVALID,"Native Qwen PLE constants have not been checked");
+    w->norm=*norm;w->verified=1;return LIE_OK;
+}
