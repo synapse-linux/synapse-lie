@@ -57,6 +57,27 @@ The [source receipt](benchmarks/2026-10-09/ple-fp8-nvfp4/checkpoint.json)
 records the unchanged reference hashes, changed native files and deferred gates;
 it is not runtime evidence.
 
+### Parity gate for each benchmark model
+
+The account must be closed for the **checkpoint and path being measured**.
+For the installed single-Spark MLX affine4 model, G1–G3 source changes and
+the selected HC/GDN/attention/MoE/PLE/State/rotary/numerical dispatch review
+must first be built and qualified against the same original recipe and inputs.
+The new FP8/NVFP4 table code is not selected by that model. An unchanged
+FP8/NVFP4/EXL3/TP2 branch cannot explain a gap in its affine4 benchmark;
+those branches require separate per-model acceptance before comparing their
+own performance. This distinction does not waive the selected-path source,
+correctness or lifetime gates.
+
+The original EXL3 route is an entire alternate loader and executor dispatch,
+not another `host_table.open_table` case. `cuda/exl3.py::load` binds a pack,
+EXL3 matrices and routed experts, BF16 embedding/projections and the
+`exl3_pack.NgramTable` codec; `forward._mm/_embed/ple_block/moe_block` select
+its kernels. EXL3 table work therefore depends on G5's representation and
+dispatch, rather than extending the mapped BF16/FP8/NVFP4 table owner alone.
+The original rejects TP2 for EXL3, while MLX/ModelOpt TP2 remains G6. No
+EXL3 source is claimed as converted here.
+
 ## BF16 PLE source conversion — 2026-10-09
 
 This increment follows `462b96c2` and converts the BF16 table subset of G4.
