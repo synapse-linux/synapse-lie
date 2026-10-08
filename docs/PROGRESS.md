@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt dense binding source — 2026-10-09
+
+The C17 source now binds complete single-rank ModelOpt dense matrices from the
+pinned Safetensors index. It selects plain BF16/F16/F32, MXFP8 E4M3 plus U8
+per-32 scale, or block FP8 E4M3 plus the original 128x128 scale-inverse grid,
+with the latter taking precedence. A face binds its parts in order, rejects
+incompatible MXFP8 mixes and records adjacent block/BF16 runs. This is
+metadata-only and does not yet feed the model loader, device packing or forward;
+TP row/column slices and routed experts remain open. Local strict C17 syntax
+passed; model/CUDA tests and benchmarks remain deferred.
+[Parity scope](ALGORITHM-PARITY.md#modelopt-dense-binding-source--2026-10-09).
+
 ## ModelOpt configuration metadata source — 2026-10-09
 
 The C17 config parser now recognizes the original `quant_method=modelopt`

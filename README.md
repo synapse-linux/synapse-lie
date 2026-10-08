@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The ModelOpt single-rank dense weight catalogue now identifies BF16/F16/F32,
+MXFP8 and 128x128-block FP8 linears and preserves `weights.py::face` stacking
+order in pinned metadata. The loader and forward still need to consume these
+bindings; ModelOpt serving and performance parity are not claimed.
+[Scope](docs/ALGORITHM-PARITY.md#modelopt-dense-binding-source--2026-10-09).
+
 The C17 configuration reader now distinguishes ModelOpt from MLX and applies
 the original ModelOpt metadata defaults. The model catalogue still refuses
 ModelOpt until its weight and forward routes are converted; parsing it is not
