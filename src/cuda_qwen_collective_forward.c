@@ -178,8 +178,8 @@ static lie_status linear(lie_cuda_qwen_collective *p,lie_qcol_batch *b,const lie
     const lie_qwen_layer_weights *h=lie_qwen_model_weights_layer(p->host,p->layer);if(!h || !h->gdn)return LIE_INVALID;
     const lie_qwen_gdn_weight_layout *l=&h->gdn_layout;
     const uint32_t nk=p->c->key_heads,nv=p->c->value_heads,pw=b->b.layout->projection_width;
-    lie_cuda_gdn_cycle_weights weights={sub(w->branch.parameters,l->conv_offset,(uint64_t)(2*nk+nv)*128*4*2),sub(w->branch.parameters,l->a_log_offset,(uint64_t)nv*4),
-        sub(w->branch.parameters,l->dt_bias_offset,(uint64_t)nv*4),sub(w->branch.parameters,l->norm_offset,256),(float)p->c->rms_epsilon};
+    lie_cuda_gdn_cycle_weights weights={lie_cuda_qwen_branch_parameter(&w->branch,0,l->conv_offset,(uint64_t)(2*nk+nv)*128*4*2),lie_cuda_qwen_branch_parameter(&w->branch,1,l->a_log_offset,(uint64_t)nv*4),
+        lie_cuda_qwen_branch_parameter(&w->branch,2,l->dt_bias_offset,(uint64_t)nv*4),lie_cuda_qwen_branch_parameter(&w->branch,3,l->norm_offset,256),(float)p->c->rms_epsilon};
     lie_cuda_span proj=sub(tensor(b,LIE_QWB_PROJ),b->b.layout->options.prefill?0:(uint64_t)p->linear*b->b.layout->options.rows*pw*2,(uint64_t)b->rows*pw*2);
     lie_cuda_qmm_args a=mm(p,b,pw,p->c->hidden,&w->branch.input,tensor(b,LIE_QWB_MIXED),tensor(b,LIE_QWB_XS_MIXED),proj);
     TRY(lie_cuda_qmm_guarded_enqueue_summed(&a,guard(b),e));
@@ -220,12 +220,12 @@ static lie_status attention_args(lie_cuda_qwen_collective *p,lie_qcol_batch *b,c
         .position=position,.projected=tensor(b,LIE_QWB_PA),.q=tensor(b,LIE_QWB_Q),.iq=tensor(b,LIE_QWB_IQ),.k=cache[0],.v=cache[1],.index_keys=cache[4],.status=sub(b->flags[1],0,(uint64_t)r*4)};
     if(p->options.kv_bits) {a->prep.k_scales=cache[2];a->prep.v_scales=cache[3];}
     lie_cuda_attn_prep_sizes z;TRY(lie_cuda_attn_prep_layout(&a->prep,&z,e));
-    a->prep.q_scale=sub(w->branch.parameters,l->q_offset,z.q_scale);a->prep.k_scale=sub(w->branch.parameters,l->k_offset,z.k_scale);
-    a->prep.i_scale=sub(w->branch.parameters,l->iq_offset,z.i_scale);a->prep.inv_freq=sub(w->branch.parameters,l->inv_offset,z.inv_freq);
+    a->prep.q_scale=lie_cuda_qwen_branch_parameter(&w->branch,0,l->q_offset,z.q_scale);a->prep.k_scale=lie_cuda_qwen_branch_parameter(&w->branch,1,l->k_offset,z.k_scale);
+    a->prep.i_scale=lie_cuda_qwen_branch_parameter(&w->branch,2,l->iq_offset,z.i_scale);a->prep.inv_freq=lie_cuda_qwen_branch_parameter(&w->branch,4,l->inv_offset,z.inv_freq);
     a->index=(lie_cuda_qsa_score_args){.abi_version=1,.struct_bytes=sizeof(a->index),.rows=t,.capacity=cap,.context=context,.budget=2048,.epsilon=(float)p->c->rms_epsilon,.stream=p->stream,
         .position=position,.keys=cache[4],.pooled=cache[5],.queries=a->prep.iq,.inv_freq=a->prep.inv_freq,.scores=tensor(b,LIE_QWB_ATTN_SCORES),
         .pool_status=sub(b->flags[2],0,(uint64_t)b->count*4),.row_status=sub(b->flags[3],0,(uint64_t)t*4)};
-    lie_cuda_qsa_score_sizes q;TRY(lie_cuda_qsa_score_layout(&a->index,&q,e));a->index.scale=sub(w->branch.parameters,l->ik_offset,q.scale);
+    lie_cuda_qsa_score_sizes q;TRY(lie_cuda_qsa_score_layout(&a->index,&q,e));a->index.scale=lie_cuda_qwen_branch_parameter(&w->branch,3,l->ik_offset,q.scale);
     a->selection=(lie_cuda_qsa_select_args){.abi_version=1,.struct_bytes=sizeof(a->selection),.rows=t,.capacity=cap,.context=context,.budget=2048,.ratio=4,.stream=p->stream,.position=position,
         .scores=a->index.scores,.ids=tensor(b,LIE_QWB_ATTN_IDS),.counts=tensor(b,LIE_QWB_ATTN_NK),.sparse=tensor(b,LIE_QWB_ATTN_SPARSE),.status=sub(b->flags[4],0,(uint64_t)t*4)};
     a->attention=(lie_cuda_attention_args){.abi_version=1,.struct_bytes=sizeof(a->attention),.rows=t,.capacity=cap,.context=context,.bits=p->options.kv_bits,.stream=p->stream,
@@ -327,8 +327,8 @@ static lie_status ple(lie_cuda_qwen_collective *p,lie_qcol_batch *b,lie_error *e
     unsigned bf[]={LIE_QWB_PLE_W,LIE_QWB_PLE_S,LIE_QWB_PLE_B,LIE_QWB_PLE_EMB,LIE_QWB_XS_PLE,LIE_QWB_PLE_KEYS,LIE_QWB_PLE_VALS,LIE_QWB_H};
     for(unsigned j=0;j<8;++j)a.buffers[j]=tensor(b,bf[j]);
     const uint32_t wide=p->c->hidden*p->c->hc_streams;
-    a.buffers[LIE_PLE_NK]=sub(w->parameters,0,(uint64_t)wide*4);a.buffers[LIE_PLE_NQ]=sub(w->parameters,l.query_norm_offset,(uint64_t)wide*4);
-    a.buffers[LIE_PLE_NC]=sub(w->parameters,l.conv_norm_offset,(uint64_t)wide*4);a.buffers[LIE_PLE_CW]=sub(w->parameters,l.conv_offset,(uint64_t)wide*p->c->ple_kernel*2);
+    a.buffers[LIE_PLE_NK]=lie_cuda_qwen_ple_parameter(w,0,0,(uint64_t)wide*4);a.buffers[LIE_PLE_NQ]=lie_cuda_qwen_ple_parameter(w,1,l.query_norm_offset,(uint64_t)wide*4);
+    a.buffers[LIE_PLE_NC]=lie_cuda_qwen_ple_parameter(w,2,l.conv_norm_offset,(uint64_t)wide*4);a.buffers[LIE_PLE_CW]=lie_cuda_qwen_ple_parameter(w,3,l.conv_offset,(uint64_t)wide*p->c->ple_kernel*2);
     a.buffers[LIE_PLE_TAIL]=p->view.states[b->segments[0].slot].ple_tail;
     a.buffers[LIE_PLE_GATED]=tensor(b,LIE_QWB_PLE_GATED);a.buffers[LIE_PLE_PSS]=tensor(b,LIE_QWB_PLE_PSS);a.buffers[LIE_PLE_OUT]=tensor(b,LIE_QWB_H);a.buffers[LIE_PLE_NROW]=tensor(b,LIE_QWB_PLE_NROW);
     a.buffers[LIE_PLE_UPSTREAM_STATUS]=guard(b);a.buffers[LIE_PLE_EMBED_STATUS]=sub(b->flags[1],0,4);a.buffers[LIE_PLE_GATE_STATUS]=sub(b->flags[2],0,4);a.buffers[LIE_PLE_STATUS]=sub(b->flags[3],0,4);

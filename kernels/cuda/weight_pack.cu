@@ -141,19 +141,20 @@ __global__ void weight_norm_add(const float *input,float *output,uint32_t count)
 }
 }
 extern "C" lie_status lie_cuda_weight_norm_cast_enqueue(const lie_cuda_weight_norm_args *a,lie_error *e) {
-    lie_status s=lie_cuda_weight_norm_validate(a,e);if(s!=LIE_OK)return s;
+    lie_status s=lie_cuda_weight_norm_cast_validate(a,e);if(s!=LIE_OK)return s;
     weight_norm_cast<<<(a->count+255)/256,256,0,(cudaStream_t)a->stream>>>(
         (const __nv_bfloat16*)a->input.data,(float*)(a->add_one?a->intermediate.data:a->output.data),a->count);
     return result(cudaGetLastError(),e);
 }
 extern "C" lie_status lie_cuda_weight_norm_add_enqueue(const lie_cuda_weight_norm_args *a,lie_error *e) {
-    lie_status s=lie_cuda_weight_norm_validate(a,e);if(s!=LIE_OK || !a->add_one)return s;
+    lie_status s=lie_cuda_weight_norm_add_validate(a,e);if(s!=LIE_OK || !a->add_one)return s;
     weight_norm_add<<<(a->count+255)/256,256,0,(cudaStream_t)a->stream>>>(
         (const float*)a->intermediate.data,(float*)a->output.data,a->count);
     return result(cudaGetLastError(),e);
 }
 extern "C" lie_status lie_cuda_weight_norm_enqueue(const lie_cuda_weight_norm_args *a,lie_error *e) {
-    lie_status s=lie_cuda_weight_norm_cast_enqueue(a,e);
+    lie_status s=lie_cuda_weight_norm_validate(a,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_weight_norm_cast_enqueue(a,e);
     return s==LIE_OK?lie_cuda_weight_norm_add_enqueue(a,e):s;
 }
 namespace {

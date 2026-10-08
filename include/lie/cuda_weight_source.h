@@ -43,6 +43,11 @@ lie_cuda_span lie_cuda_weight_tensor_span(const lie_cuda_weight_tensor *);
  * A failed release retains the exact loan for retry, including failed loads.
  * This is allocation retirement, not actual GPU completion or a HOST wait. */
 lie_status lie_cuda_weight_tensor_retire(lie_cuda_weight_tensor **,lie_error *);
+/* Persistent original tensor ownership: transfer a whole raw allocation/cut
+ * without a D2D copy or free. Destination is empty/disjoint. The caller pins
+ * the same shared memory parent through actual retirement; source/Reader/
+ * ReadAhead may then close independently. Failure preserves loan/destination. */
+lie_status lie_cuda_weight_tensor_detach(lie_cuda_weight_tensor **,lie_cuda_span *,lie_error *);
 /* Resolve all three whole tensors and return only the selected matrix plane.
  * One rank-3 upload therefore serves the original full expert array. Plane
  * slicing reads metadata only. loans must initially be NULL; partial failure

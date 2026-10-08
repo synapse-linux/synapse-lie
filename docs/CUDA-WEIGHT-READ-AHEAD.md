@@ -173,9 +173,12 @@ F32 conversion and a concretely retired blocking GPU upload. Embedded HOST
 source bytes survive failure; a separate scope-owned GPU loan survives each
 typed component's temporary retirement, for decoder/MTP frequency binding.
 The complete native coordinator invokes this after head/draft and before
-MTP. Scalar libm pow and the original installed Torch CPU dispatch, as well as
-inline parameter copies versus original mapped arrays, still require numerical
-and resource acceptance; source presence does not establish that equivalence.
+MTP. The completed array now transfers into the weight store and is shared by
+decoder/MTP attention, rather than copied into native parameter arenas. Raw
+GDN norm and PLE conv transfer original source cuts without another D2D copy.
+Scalar libm pow versus installed Torch CPU dispatch and complete allocation/
+numerical behavior still require deferred acceptance.
+[Persistent ownership and actual consumer bindings](CUDA-RESIDENT-ARRAYS.md).
 
 Shared C17 `cuda_weight_window` pins the compute parent and retains two original
 layer events. Before a third layer it waits/destroys only the oldest; after
@@ -210,8 +213,9 @@ Original fixed-parameter header/geometry capacity policy is now selected by
 native serial context admission and table locking. Conservative all-read-run
 owner bounds remain separate diagnostics. Original automatic idle workspace is
 now selected in shared source and native serial resource/prefill wiring.
-Required remaining changes are shared GPU frequency/parameter array ownership
-and SDK capture/private-pool behavior. Physical table-lock and capacity acceptance
+Independent GPU frequency/parameter ownership is now connected in source.
+Remaining functional work includes SDK capture/private-pool behavior and
+installed tokenizer/Triton LSE/XGrammar artifacts. Physical table-lock and capacity acceptance
 remain deferred. [Current original estimate scope](CUDA-CAPACITY.md).
 
 Then one grouped focused lifetime/parser/sanitizer and installed SDK campaign

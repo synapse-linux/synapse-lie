@@ -44,6 +44,9 @@ lie_status lie_cuda_qwen_weight_loading_plan(const lie_qwen_model_weights *host,
     lie_cuda_qwen_weight_loading_sizes p={0};lie_qwen_model_weight_info info;
     lie_status s=lie_qwen_model_weights_info(host,&info,e);if(s!=LIE_OK)return s;
     p.resident_bytes=info.packed_bytes;
+    p.resident_arrays=qww_array_capacity(c,lie_qwen_model_weights_draft(host)!=NULL);
+    p.resident_metadata_bytes=sizeof(lie_cuda_qwen_weights)+(uint64_t)p.resident_arrays*sizeof(lie_cuda_span);
+    if(!p.resident_arrays || !add(&p.resident_bytes,128))return fail(e,LIE_RESOURCE_LIMIT,"Native resident array plan overflows");
     uint32_t counts[LIE_QWEN_MLX_LAYERS+1]={0},maximum=0,total=0,domains=c->layers+(c->mtp_layers!=0);
     for(uint32_t i=0;i<domains;++i) {
         s=lie_qwen_weight_ahead_layer(host,i<c->layers?(int32_t)i:-1,NULL,0,counts+i,e);if(s!=LIE_OK)return s;
@@ -112,7 +115,7 @@ lie_status lie_cuda_qwen_weight_loading_plan(const lie_qwen_model_weights *host,
     if(!add(&p.ahead.memory_budget_bytes,p.read_host_bound) || !add(&p.ahead.memory_budget_bytes,p.read_device_bound) ||
        !add(&p.ahead.memory_budget_bytes,p.packet_metadata_bytes))goto overflow;
     p.host_bytes=p.metadata_bytes;p.device_bytes=p.resident_bytes;
-    if(!add(&p.host_bytes,p.reader.total_bytes) || !add(&p.host_bytes,p.ahead_sizes.total_bytes) ||
+    if(!add(&p.host_bytes,p.resident_metadata_bytes) || !add(&p.host_bytes,p.reader.total_bytes) || !add(&p.host_bytes,p.ahead_sizes.total_bytes) ||
        !add(&p.host_bytes,p.read_host_bound) || !add(&p.host_bytes,p.packet_metadata_bytes) ||
        !add(&p.device_bytes,p.read_device_bound) || !add(&p.device_bytes,p.preparation_device_bound) ||
        p.host_bytes>SIZE_MAX || p.device_bytes>SIZE_MAX || p.metadata_bytes>SIZE_MAX)goto overflow;
@@ -177,16 +180,14 @@ static lie_status retire_loading(lie_cuda_qwen_weights *w,lie_error *e) {
 }
 static lie_status begin(lie_cuda_qwen_weights *w,uint32_t group,lie_qwen_model_weight_group *out,lie_error *e) {
     lie_status s=lie_qwen_model_weights_group(w->host,group,out,e);if(s!=LIE_OK)return s;
-    if(w->groups[group].data || w->state.device_bytes>w->options.device_budget_bytes ||
+    if(w->groups[group].bytes || w->state.device_bytes>w->options.device_budget_bytes ||
        out->packed_bytes>w->options.device_budget_bytes-w->state.device_bytes)
         return fail(e,LIE_RESOURCE_LIMIT,"Native resident weight group exceeds the admitted envelope");
-    w->current=group;w->cursor=0;return qww_allocate(w,w->groups+group,(size_t)out->packed_bytes,e);
+    w->current=group;w->cursor=0;w->groups[group].bytes=out->packed_bytes;return LIE_OK;
 }
 static lie_status matrix_view(lie_cuda_qwen_weights *w,lie_affine4_layout l,lie_cuda_qwen_matrix *out,lie_error *e) {
     lie_cuda_span all;lie_status s=qww_reserve(w,l.bytes,&all,e);if(s!=LIE_OK)return s;
-    *out=(lie_cuda_qwen_matrix){l,{all.data,l.words_bytes},
-        {(unsigned char*)all.data+l.scales_offset,l.biases_offset-l.scales_offset},
-        {(unsigned char*)all.data+l.biases_offset,l.bytes-l.biases_offset}};return LIE_OK;
+    *out=(lie_cuda_qwen_matrix){.layout=l};return LIE_OK;
 }
 static lie_status hc_view(lie_cuda_qwen_weights *w,const lie_qwen_hc_weight_layout *l,lie_cuda_qwen_hc_weights *out,lie_error *e) {
     lie_status s;
@@ -202,6 +203,7 @@ static lie_status layer_view(lie_cuda_qwen_weights *w,const lie_qwen_layer_weigh
     size_t parameters=host->gdn?host->gdn_layout.parameter_bytes:host->attention_layout.parameter_bytes;
     V(matrix_view(w,input,&out->branch.input,e));V(matrix_view(w,output,&out->branch.output,e));
     V(qww_reserve(w,parameters,&out->branch.parameters,e));
+    out->branch.separate_parameters=1;
     const lie_qwen_moe_weight_layout *l=&host->moe_layout;
     V(qww_reserve(w,l->gate_up_expert_bytes*l->experts,&out->gate_up,e));
     V(qww_reserve(w,l->down_expert_bytes*l->experts,&out->down,e));
@@ -210,10 +212,11 @@ static lie_status layer_view(lie_cuda_qwen_weights *w,const lie_qwen_layer_weigh
 static lie_status ple_view(lie_cuda_qwen_weights *w,uint32_t ordinal,lie_error *e) {
     lie_qwen_ple_weight_layout l;lie_status s=lie_qwen_ple_weights_layout(lie_qwen_model_weights_ple(w->host,ordinal),&l,e);if(s!=LIE_OK)return s;
     V(matrix_view(w,l.key_frag,&w->ple[ordinal].key,e));V(matrix_view(w,l.value_frag,&w->ple[ordinal].value,e));
+    w->ple[ordinal].separate_parameters=1;
     return qww_reserve(w,l.parameter_bytes,&w->ple[ordinal].parameters,e);
 }
 static lie_status group_exact(lie_cuda_qwen_weights *w,const lie_qwen_model_weight_group *g,lie_error *e) {
-    return w->cursor==g->packed_bytes?LIE_OK:fail(e,LIE_INVALID,"Native resident weight arena differs from the catalogue");
+    return w->cursor==g->packed_bytes?LIE_OK:fail(e,LIE_INVALID,"Native resident weight layout differs from the catalogue");
 }
 static lie_status mtp_view(lie_cuda_qwen_weights *w,lie_error *e) {
     lie_qwen_mtp_weight_view v;lie_status s=lie_qwen_mtp_weights_view(lie_qwen_model_weights_mtp(w->host),&v,e);if(s!=LIE_OK)return s;
@@ -280,6 +283,8 @@ lie_status lie_cuda_qwen_weights_load_native(lie_cuda_qwen_weights *w,lie_wake *
     LOAD(lie_cuda_weight_source_create(index,w->reader,p->ahead,w->memory,&sizes.source,&p->source,e));
     LOAD(lie_cuda_weight_source_observe(p->source,p,touch,e));
     LOAD(lie_cuda_qwen_weight_prepare_create(p->source,w->memory,lie_cuda_qwen_weight_prepare_storage(),&p->prepare,e));
+    lie_cuda_qwen_weight_resident resident={1,sizeof(resident),w,qww_array_allocate,qww_array_take,qww_array_adopt};
+    LOAD(lie_cuda_qwen_weight_prepare_resident(p->prepare,&resident,e));
     LOAD(lie_cuda_weight_window_create(w->memory,lie_cuda_weight_window_storage(),&p->window,e));
     start=clock_ns();if(!start) {s=fail(e,LIE_BACKEND_FAILED,"Cannot observe native calibration start");goto failed;}
     LOAD(notice(&control,LIE_QW_LOAD_CALIBRATION,0,e));
@@ -325,6 +330,7 @@ lie_status lie_cuda_qwen_weights_load_native(lie_cuda_qwen_weights *w,lie_wake *
         const lie_qwen_draft_weights *draft=lie_qwen_model_weights_draft(w->host);
         if(draft) {
             LOAD(notice(&control,LIE_QW_LOAD_DRAFT,0,e));lie_qwen_draft_weight_view view;LOAD(lie_qwen_draft_weights_view(draft,&view,e));
+            LOAD(qww_array_allocate(w,view.ids_bytes,&w->draft.ids,e));
             LOAD(lie_qwen_draft_weights_ids(draft,p->draft_host,view.ids_bytes,e));p->draft_pending=1;
             cudaError_t code=cudaMemcpyAsync(w->draft.ids.data,p->draft_host,view.ids_bytes,cudaMemcpyHostToDevice,w->stream);
             if(code!=cudaSuccess) {s=fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));goto failed;}
@@ -335,6 +341,7 @@ lie_status lie_cuda_qwen_weights_load_native(lie_cuda_qwen_weights *w,lie_wake *
     }
     LOAD(notice(&control,LIE_QW_LOAD_ROPE,0,e));lie_cuda_span rope={0};
     LOAD(lie_cuda_qwen_rope_prepare(p->prepare,w->config->rope_theta,&rope,e));
+    LOAD(lie_cuda_qwen_rope_transfer(p->prepare,&w->global.inv_freq,e));rope=w->global.inv_freq;
     for(uint32_t i=0;i<w->config->layers;++i) {
         const lie_qwen_layer_weights *layer=lie_qwen_model_weights_layer(w->host,i);
         if(layer->attention)LOAD(lie_cuda_qwen_attn_rope_bind(p->prepare,layer->attention,rope,&w->layer[i].branch,e));

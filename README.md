@@ -18,12 +18,15 @@ Native serial `--context` is the logical prompt/reply window; physical cache
 capacity adds `depth+1`. Shared original idle workspace selection now supplies
 2048 or 4096 prefill rows to the native serial resource/prefill path when no
 explicit override is given. Conservative owner bounds remain diagnostics rather
-than original capacity admission. GPU parameter/frequency array ownership,
-SDK capture and installed artifacts remain work; no
+than original capacity admission. Native GPU weights now retain independent
+planes/parameters, transfer raw source cuts without a second copy and share
+one global RoPE array through actual inference bindings. SDK capture and
+installed artifacts remain work; no
 whole-engine numerical or performance acceptance is claimed.
 [Native loading contract](docs/CUDA-NATIVE-WEIGHT-LOADING.md),
 [source scope](docs/CUDA-WEIGHT-READ-AHEAD.md).
 [Capacity source and receipt](docs/CUDA-CAPACITY.md).
+[Resident array ownership](docs/CUDA-RESIDENT-ARRAYS.md).
 
 The earlier qualified serial loader selected the original C17 O_DIRECT Reader for raw
 embedding upload: 64 MiB pieces, two pinned slots, alternating event reuse and

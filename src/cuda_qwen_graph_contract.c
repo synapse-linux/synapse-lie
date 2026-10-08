@@ -86,7 +86,7 @@ lie_status lie_qwen_graph_linear(lie_qwen_graph_build *b,uint32_t layer,const li
     if(w) {
         unsigned ids[]={LIE_GDN_CONV_WEIGHT,LIE_GDN_A_LOG,LIE_GDN_DT_BIAS,LIE_GDN_NORM};
         uint64_t offsets[]={h->gdn_layout.conv_offset,h->gdn_layout.a_log_offset,h->gdn_layout.dt_bias_offset,h->gdn_layout.norm_offset};
-        for(unsigned i=0;i<4;++i)p[ids[i]]=sub(w->branch.parameters,offsets[i],z.bytes[ids[i]]);
+        for(unsigned i=0;i<4;++i)p[ids[i]]=lie_cuda_qwen_branch_parameter(&w->branch,i,offsets[i],z.bytes[ids[i]]);
     }
     a->gdn.input=projection(b,z.projection_width,c->hidden,w?&w->branch.input:NULL,a->attention_hc.buffers[LIE_HC_MIXED],a->attention_hc.buffers[LIE_HC_MIX_SUMS],p[LIE_GDN_PROJECTION]);
     TRY(branch_projection(b,c->value_heads*128,w?&w->branch.output:NULL,p[LIE_GDN_OUTPUT],p[LIE_GDN_SUMS],&a->gdn.output,e));
@@ -118,8 +118,8 @@ static lie_status attention(lie_qwen_graph_build *b,uint32_t layer,const lie_cud
     }
     if(w) {
         const lie_qwen_attn_weight_layout *l=&h->attention_layout;
-        a->prep.q_scale=sub(w->branch.parameters,l->q_offset,p.q_scale);a->prep.k_scale=sub(w->branch.parameters,l->k_offset,p.k_scale);
-        a->prep.i_scale=sub(w->branch.parameters,l->iq_offset,p.i_scale);a->prep.inv_freq=sub(w->branch.parameters,l->inv_offset,p.inv_freq);
+        a->prep.q_scale=lie_cuda_qwen_branch_parameter(&w->branch,0,l->q_offset,p.q_scale);a->prep.k_scale=lie_cuda_qwen_branch_parameter(&w->branch,1,l->k_offset,p.k_scale);
+        a->prep.i_scale=lie_cuda_qwen_branch_parameter(&w->branch,2,l->iq_offset,p.i_scale);a->prep.inv_freq=lie_cuda_qwen_branch_parameter(&w->branch,4,l->inv_offset,p.inv_freq);
     }
     /* Original prompt windows reuse 256 rows. Original multi decode instead
      * keeps one full-cohort Scratch(R), including all row/sparse views. */
@@ -132,7 +132,7 @@ static lie_status attention(lie_qwen_graph_build *b,uint32_t layer,const lie_cud
         .position=position,.keys=a->prep.index_keys,.queries=a->prep.iq,.inv_freq=a->prep.inv_freq};
     lie_cuda_qsa_score_sizes q;TRY(lie_cuda_qsa_score_layout(&a->index,&q,e));
     if(b->state.layers)a->index.pooled=b->state.layers[layer].pooled;
-    if(w)a->index.scale=sub(w->branch.parameters,h->attention_layout.ik_offset,q.scale);
+    if(w)a->index.scale=lie_cuda_qwen_branch_parameter(&w->branch,3,h->attention_layout.ik_offset,q.scale);
     a->index.scores=take(b,compact_storage && b->capacity<=2048?0:q.scores);a->index.pool_status=take(b,q.pool_status);a->index.row_status=take(b,q.row_status);
     a->selection=(lie_cuda_qsa_select_args){.abi_version=1,.struct_bytes=sizeof(a->selection),.rows=tile,.capacity=b->capacity,.context=b->context,.budget=c->index_budget,.ratio=c->index_ratio,.stream=b->stream,.position=position,.scores=a->index.scores};
     lie_cuda_qsa_select_sizes ss;TRY(lie_cuda_qsa_select_layout(&a->selection,&ss,e));
@@ -175,8 +175,8 @@ lie_status lie_qwen_graph_ple(lie_qwen_graph_build *b,uint32_t ordinal,const lie
     if(b->state.ple)p[LIE_PLE_TAIL]=b->state.ple[ordinal].tail[b->state.current];
     if(w) {
         lie_qwen_ple_weight_layout l;TRY(lie_qwen_ple_weights_layout(host,&l,e));
-        p[LIE_PLE_NK]=sub(w->parameters,0,z.bytes[LIE_PLE_NK]);p[LIE_PLE_NQ]=sub(w->parameters,l.query_norm_offset,z.bytes[LIE_PLE_NQ]);
-        p[LIE_PLE_NC]=sub(w->parameters,l.conv_norm_offset,z.bytes[LIE_PLE_NC]);p[LIE_PLE_CW]=sub(w->parameters,l.conv_offset,z.bytes[LIE_PLE_CW]);
+        p[LIE_PLE_NK]=lie_cuda_qwen_ple_parameter(w,0,0,z.bytes[LIE_PLE_NK]);p[LIE_PLE_NQ]=lie_cuda_qwen_ple_parameter(w,1,l.query_norm_offset,z.bytes[LIE_PLE_NQ]);
+        p[LIE_PLE_NC]=lie_cuda_qwen_ple_parameter(w,2,l.conv_norm_offset,z.bytes[LIE_PLE_NC]);p[LIE_PLE_CW]=lie_cuda_qwen_ple_parameter(w,3,l.conv_offset,z.bytes[LIE_PLE_CW]);
     }
     a->key=projection(b,c->hidden*c->hc_streams,ni.heads*ni.head_dim,w?&w->key:NULL,p[LIE_PLE_X],p[LIE_PLE_XS],p[LIE_PLE_KEYS]);
     a->value=projection(b,c->hidden,ni.heads*ni.head_dim,w?&w->value:NULL,p[LIE_PLE_X],p[LIE_PLE_XS],p[LIE_PLE_VALUES]);return finish(b,e);

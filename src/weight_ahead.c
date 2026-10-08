@@ -261,6 +261,20 @@ lie_status lie_weight_ahead_drop(lie_weight_ahead *p,const uint64_t *keys,uint32
     }
     return LIE_OK;
 }
+lie_status lie_weight_tensor_detach(lie_weight_tensor **out,lie_weight_detached_tensor *destination,lie_error *e) {
+    if(!out || !*out || !destination || destination->data || destination->bytes)
+        return fail(e,LIE_INVALID,"Invalid detached weight tensor destination or loan");
+    lie_weight_tensor *t=*out;lie_weight_ahead *p=t->ahead;lie_status s=owner(p,e);if(s!=LIE_OK)return s;
+    if(t->state!=ITEM_LOAN || !t->data || !t->bytes || t->cut_retired)
+        return fail(e,LIE_INVALID,"Weight tensor is not a transferable consumer loan");
+    if(!p->backend.ordered_consumers || !p->backend.detach)
+        return fail(e,LIE_UNSUPPORTED,"Weight backend has no persistent allocation transfer");
+    future *f=p->runs+t->run;p->entered=1;
+    s=checked(p->backend.detach(p->backend.context,f->packet,t->ordinal,e),e);p->entered=0;
+    if(s!=LIE_OK)return s;
+    *destination=(lie_weight_detached_tensor){(void*)t->data,t->bytes};
+    --f->loans;--p->loans;t->cut_retired=1;t->state=ITEM_DROPPED;t->data=NULL;t->bytes=0;*out=NULL;return LIE_OK;
+}
 static lie_status collect(lie_weight_ahead *p,uint32_t wait,lie_error *e) {
     uint32_t *link=&p->live_head;
     while(*link!=NONE) {

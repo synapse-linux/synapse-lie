@@ -128,6 +128,20 @@ failed:
 lie_cuda_span lie_cuda_weight_tensor_span(const lie_cuda_weight_tensor *t) {
     return t && t->state==SLOT_LOAN && pthread_equal(t->owner->owner,pthread_self())?t->span:(lie_cuda_span){0};
 }
+lie_status lie_cuda_weight_tensor_detach(lie_cuda_weight_tensor **out,lie_cuda_span *destination,lie_error *e) {
+    if(!out || !*out || !destination || destination->data || destination->bytes)
+        return fail(e,LIE_INVALID,"Invalid persistent CUDA tensor destination or loan");
+    lie_cuda_weight_tensor *t=*out;lie_cuda_weight_source *p=t->owner;lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    if(t->state!=SLOT_LOAN || !t->span.data || !t->span.bytes)
+        return fail(e,LIE_INVALID,"CUDA weight tensor is not a transferable source loan");
+    lie_cuda_span value=t->span;
+    if(t->ahead) {
+        lie_weight_detached_tensor detached={0};s=lie_weight_tensor_detach(&t->ahead,&detached,e);if(s!=LIE_OK)return s;
+        /* The exact view was checked before publication by source_take. */
+        value=(lie_cuda_span){detached.data,detached.bytes};
+    }
+    --p->state.loans;free_slot(t);*out=NULL;*destination=value;return LIE_OK;
+}
 lie_status lie_cuda_weight_source_component(lie_cuda_weight_source *p,const lie_weight_component *c,
     lie_cuda_weight_tensor **out,lie_error *e) {
     lie_status s=check(p,0,e);if(s!=LIE_OK)return s;

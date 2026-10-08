@@ -29,6 +29,10 @@ typedef struct {
     lie_cuda_span input,output,intermediate;
 } lie_cuda_weight_norm_args;
 lie_status lie_cuda_weight_norm_validate(const lie_cuda_weight_norm_args *,lie_error *);
+/* Individual stages validate only their consumed/live spans. BF16 cast may
+ * precede DELTA output allocation; add does not inspect the retired BF16 source. */
+lie_status lie_cuda_weight_norm_cast_validate(const lie_cuda_weight_norm_args *,lie_error *);
+lie_status lie_cuda_weight_norm_add_validate(const lie_cuda_weight_norm_args *,lie_error *);
 /* Separate stages permit original raw/intermediate lifetime retirement between
  * calls. add_enqueue reads only intermediate, never input; SCALE adds no work. */
 lie_status lie_cuda_weight_norm_cast_enqueue(const lie_cuda_weight_norm_args *,lie_error *);

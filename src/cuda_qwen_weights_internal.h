@@ -23,14 +23,19 @@ struct lie_cuda_qwen_weights {
     void *native;lie_status (*native_close)(struct lie_cuda_qwen_weights *,lie_error *);
     void *touch_context;lie_status (*touch)(void *,const lie_weight_file *,lie_error *);
     lie_cuda_qwen_weight_loading_state native_state;
+    lie_cuda_span *native_arrays;
+    uint32_t native_array_count,native_array_capacity;
 };
 /* Private C17 resident-store integration. These are never model numerical
  * work, never HTTP policy, and introduce no worker or payload staging. */
 lie_status qww_create_native(lie_qwen_model_weights *,const lie_cuda_qwen_weight_options *,lie_cuda_memory *,lie_cuda_qwen_weights **,lie_error *);
 lie_status qww_check(const lie_cuda_qwen_weights *,uint32_t allow_failed,lie_error *);
 lie_status qww_reserve(lie_cuda_qwen_weights *,size_t,lie_cuda_span *,lie_error *);
-lie_status qww_allocate(lie_cuda_qwen_weights *,lie_cuda_span *,size_t,lie_error *);
 lie_status qww_reader_open(lie_cuda_qwen_weights *,uint64_t,lie_error *);
 lie_status qww_reader_close(lie_cuda_qwen_weights *,lie_error *);
 lie_status qww_embedding(lie_cuda_qwen_weights *,lie_error *);
+uint32_t qww_array_capacity(const lie_qwen_mlx_config *,uint32_t has_draft);
+lie_status qww_array_allocate(void *,uint64_t,lie_cuda_span *,lie_error *);
+lie_status qww_array_take(void *,lie_cuda_weight_tensor **,lie_cuda_span *,lie_error *);
+lie_status qww_array_adopt(void *,lie_cuda_span *,lie_error *);
 #endif

@@ -143,6 +143,17 @@ static lie_status retire(void *context,void **opaque,lie_error *e) {
     if(r->uploaded) {s=result(cudaEventDestroy(r->uploaded),e);if(s!=LIE_OK)return s;r->uploaded=NULL;}
     pthread_mutex_lock(&p->mutex);--p->packets;pthread_mutex_unlock(&p->mutex);free(r);*opaque=NULL;return LIE_OK;
 }
+static lie_status detach(void *context,void *opaque,uint32_t ordinal,lie_error *e) {
+    lie_cuda_weight_ahead *p=context;lie_status s=creator(p,e);if(s!=LIE_OK)return s;packet *r=opaque;
+    if(!r || r->owner!=p || ordinal>=r->count || !r->recorded || !p->allocator.record_stream)
+        return fail(e,LIE_INVALID,"Invalid persistent CUDA read-ahead cut transfer");
+    cut *t=r->tensors+ordinal;
+    if(!t->made || t->discarded || !t->data || !t->bytes)
+        return fail(e,LIE_INVALID,"CUDA read-ahead cut is absent or already transferred");
+    /* view already installed the compute consumer and wait. The independent
+     * cached allocation stays live under the caller's pinned memory parent. */
+    t->data=NULL;t->discarded=1;return LIE_OK;
+}
 size_t lie_cuda_weight_ahead_storage(void) {return sizeof(lie_cuda_weight_ahead);}
 static lie_status create(void *compute,void *side,const lie_cuda_weight_ahead_allocator *a,
     uint64_t budget,lie_cuda_weight_ahead **out,lie_error *e) {
@@ -155,7 +166,7 @@ static lie_status create(void *compute,void *side,const lie_cuda_weight_ahead_al
     p->owner=pthread_self();p->device=device;p->compute=(cudaStream_t)compute;p->allocator=*a;
     p->side=(cudaStream_t)side;p->side_borrowed=side!=NULL;
     p->operations=(lie_weight_ahead_backend){1,sizeof(p->operations),p,plan,open_packet,clone_cut,record,
-        view,source_done,discard,retire,a->record_stream!=NULL};
+        view,source_done,discard,retire,a->record_stream!=NULL,a->record_stream?detach:NULL};
     *out=p;return LIE_OK;
 }
 lie_status lie_cuda_weight_ahead_create(void *compute,const lie_cuda_weight_ahead_allocator *a,

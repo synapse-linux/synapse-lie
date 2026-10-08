@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Shared C17 Qwen weight catalogue and CUDA loading owner
 
+The current native source selection uses independent persistent GPU arrays,
+raw source-cut transfer and one global shared frequency allocation instead of
+the historical per-group arenas described below. Actual inference parameter
+bindings select these arrays; the catalogue layouts remain metadata plans.
+This source is uncompiled/untested and does not inherit historical qualification.
+[Native array ownership](CUDA-RESIDENT-ARRAYS.md).
+
 The additive `bind_load` catalogue entry now selects actual MTP presence while
 preserving copied checkpoint capability separately. The serial benchmark uses
 the shared whole `load_text` operation: embedding, decoder with attached PLE,

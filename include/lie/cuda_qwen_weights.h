@@ -14,13 +14,44 @@ typedef struct { lie_affine4_layout layout;lie_cuda_span words,scales,biases; } 
  * Separate original tiled loans are resident for original HC dispatch.
  * All consuming objects must be rebuilt against this extended structure. */
 typedef struct { lie_cuda_qwen_matrix down,up;lie_cuda_span scale;lie_cuda_qwen_matrix down_tiled,up_tiled; } lie_cuda_qwen_hc_weights;
-typedef struct { lie_cuda_qwen_matrix input,output;lie_cuda_span parameters; } lie_cuda_qwen_branch_weights;
+/* Native arrays0..3 are GDN conv/A_log/dt_bias/norm, or attention q/k/index-q/
+ * index-k scales. Attention array4 aliases the one resident global RoPE array.
+ * Legacy composite parameters remain supported with separate_parameters=0.
+ * All consumers rebuild these extended unqualified layouts together. */
+typedef struct {
+    lie_cuda_qwen_matrix input,output;lie_cuda_span parameters;
+    uint32_t separate_parameters;lie_cuda_span parameter_arrays[5];
+} lie_cuda_qwen_branch_weights;
 typedef struct {
     lie_cuda_qwen_hc_weights hc[2];lie_cuda_qwen_branch_weights branch;
     lie_cuda_span router,gate_up,down;
 } lie_cuda_qwen_layer_weights;
-typedef struct { lie_cuda_qwen_matrix embedding,head;lie_cuda_qwen_hc_weights mixer; } lie_cuda_qwen_global_weights;
-typedef struct { lie_cuda_qwen_matrix key,value;lie_cuda_span parameters; } lie_cuda_qwen_ple_weights;
+typedef struct { lie_cuda_qwen_matrix embedding,head;lie_cuda_qwen_hc_weights mixer;lie_cuda_span inv_freq; } lie_cuda_qwen_global_weights;
+typedef struct {
+    lie_cuda_qwen_matrix key,value;lie_cuda_span parameters;
+    uint32_t separate_parameters;lie_cuda_span parameter_arrays[4];
+} lie_cuda_qwen_ple_weights;
+/* Metadata-only consumer projection. Native returns the actual independent
+ * array; legacy returns its checked composite slice. No copy or allocation. */
+static inline lie_cuda_span lie_cuda_qwen_parameter_view(lie_cuda_span composite,const lie_cuda_span *arrays,
+    uint32_t separate,uint32_t count,uint32_t index,uint64_t legacy_offset,uint64_t bytes) {
+    lie_cuda_span empty={0},result={0};
+    if(index>=count || separate>1 || (separate && !arrays))return empty;
+    lie_cuda_span s=separate?arrays[index]:composite;
+    uint64_t at=separate?0:legacy_offset;
+    uintptr_t p=(uintptr_t)s.data;
+    if(!p || at>s.bytes || bytes>s.bytes-at || at>UINTPTR_MAX-p || bytes>UINTPTR_MAX-p-at)
+        return empty;
+    result.data=(void*)(p+(uintptr_t)at);result.bytes=bytes;return result;
+}
+static inline lie_cuda_span lie_cuda_qwen_branch_parameter(const lie_cuda_qwen_branch_weights *w,uint32_t index,uint64_t offset,uint64_t bytes) {
+    lie_cuda_span empty={0};
+    return w?lie_cuda_qwen_parameter_view(w->parameters,w->parameter_arrays,w->separate_parameters,5,index,offset,bytes):empty;
+}
+static inline lie_cuda_span lie_cuda_qwen_ple_parameter(const lie_cuda_qwen_ple_weights *w,uint32_t index,uint64_t offset,uint64_t bytes) {
+    lie_cuda_span empty={0};
+    return w?lie_cuda_qwen_parameter_view(w->parameters,w->parameter_arrays,w->separate_parameters,4,index,offset,bytes):empty;
+}
 typedef struct {
     lie_cuda_qwen_matrix fc[2];
     lie_cuda_span norms[2];
@@ -92,6 +123,15 @@ typedef struct lie_qwen_ple_pipeline lie_qwen_ple_pipeline;
 lie_status lie_cuda_qwen_weights_load_text_tables(lie_cuda_qwen_weights *,lie_qwen_ple_pipeline *,const lie_cuda_qwen_weight_load_control *,lie_error *);
 lie_status lie_cuda_qwen_weights_unload(lie_cuda_qwen_weights *,uint32_t group,lie_error *);
 lie_status lie_cuda_qwen_weights_snapshot(lie_cuda_qwen_weights *,lie_cuda_qwen_weight_state *,lie_error *);
+/* Concrete native allocation ownership, including partial failed retirement.
+ * Slots include failed acquisitions; live arrays/bytes count nonnull retained
+ * entries only. RoPE aliases are borrowed bindings, never additional arrays.
+ * Legacy arena stores report native=0 and no array-registry allocations. */
+typedef struct {
+    uint32_t native,allocated_slots,live_arrays,capacity,shared_rope_bindings;
+    uint64_t metadata_bytes,live_device_bytes;
+} lie_cuda_qwen_weight_array_state;
+lie_status lie_cuda_qwen_weights_arrays_snapshot(lie_cuda_qwen_weights *,lie_cuda_qwen_weight_array_state *,lie_error *);
 /* A pin prevents load/unload/close. Release only after every consuming GPU
  * stream/event has completed, including cancellation/failure. CUDA Graphs do
  * not own these spans. Queries return immutable loans until unpin; no ownership

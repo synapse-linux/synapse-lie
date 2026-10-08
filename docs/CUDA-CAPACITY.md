@@ -139,8 +139,10 @@ this MLX world1 scope. Their separate implementations/owners retain their gates.
 
 ## Remaining work and acceptance
 
-GPU parameter/shared-frequency array ownership, SDK capture/private pools and
-installed tokenizer/Triton LSE/XGrammar artifacts remain. Automatic original
+Independent GPU parameter/shared-frequency ownership is integrated in source;
+the loading plan separately admits its persistent registry metadata. SDK
+capture/private pools and installed tokenizer/Triton LSE/XGrammar artifacts
+remain. Automatic original
 idle prompt workspace is integrated in source and needs deferred acceptance.
 After those functional blocks, grouped capacity boundaries/lifetimes/overflow,
 HOST/sanitizer and installed SDK/original-model checks must qualify these

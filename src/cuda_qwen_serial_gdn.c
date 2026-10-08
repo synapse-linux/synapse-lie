@@ -35,10 +35,10 @@ static lie_status build(lie_cuda_qwen_serial_resources *p,lie_cuda_qwen_serial_r
         uint64_t channels=(uint64_t)(2*c->key_heads+c->value_heads)*128,pitch=(channels+(uint64_t)c->value_heads*128+2*c->value_heads)*2;
         a->buffers[LIE_GDN_PROJECTION]=slice(b->tensors[LIE_QWB_PROJ],(uint64_t)li*p->layout.max_rows*pitch,(uint64_t)rows*pitch);
         a->buffers[LIE_GDN_CONV_IN]=slice(state->conv,(uint64_t)li*3*channels*2,3*channels*2);
-        a->buffers[LIE_GDN_CONV_WEIGHT]=slice(w->branch.parameters,g->conv_offset,channels*4*2);
-        a->buffers[LIE_GDN_A_LOG]=slice(w->branch.parameters,g->a_log_offset,(uint64_t)c->value_heads*4);
-        a->buffers[LIE_GDN_DT_BIAS]=slice(w->branch.parameters,g->dt_bias_offset,(uint64_t)c->value_heads*4);
-        a->buffers[LIE_GDN_NORM]=slice(w->branch.parameters,g->norm_offset,128*2);
+        a->buffers[LIE_GDN_CONV_WEIGHT]=lie_cuda_qwen_branch_parameter(&w->branch,0,g->conv_offset,channels*4*2);
+        a->buffers[LIE_GDN_A_LOG]=lie_cuda_qwen_branch_parameter(&w->branch,1,g->a_log_offset,(uint64_t)c->value_heads*4);
+        a->buffers[LIE_GDN_DT_BIAS]=lie_cuda_qwen_branch_parameter(&w->branch,2,g->dt_bias_offset,(uint64_t)c->value_heads*4);
+        a->buffers[LIE_GDN_NORM]=lie_cuda_qwen_branch_parameter(&w->branch,3,g->norm_offset,128*2);
         a->buffers[LIE_GDN_OUTPUT]=slice(b->tensors[LIE_QWB_GOUT],0,(uint64_t)rows*c->value_heads*128*2);
         a->buffers[LIE_GDN_SUMS]=slice(b->tensors[LIE_QWB_GXS],0,(uint64_t)rows*c->value_heads*4*4);
     }

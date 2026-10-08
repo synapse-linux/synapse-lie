@@ -17,6 +17,12 @@ Automatic GB10 idle workspace selection is now connected in shared source and
 native resource/prefill wiring. Final installed-model acceptance remains.
 [Capacity and field meanings](CUDA-CAPACITY.md).
 
+Native loading now selects independent persistent GPU arrays, transfers raw
+source cuts without an extra copy and shares one global RoPE through actual
+serial/graph/collective consumers. The shared owner exposes concrete array
+snapshots; source wiring is uncompiled/untested and adds no performance result.
+[Array ownership and remaining gates](CUDA-RESIDENT-ARRAYS.md).
+
 The serial client now selects shared complete-table cold loading: early notified
 pipeline, page reads at the PLE weight-loading point, full retirement before
 State and conditional locks in engine phase PAGES before graphs. The client

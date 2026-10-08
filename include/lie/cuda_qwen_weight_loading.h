@@ -14,6 +14,8 @@ typedef struct {
     uint64_t metadata_bytes,host_bytes,resident_bytes,device_bytes;
     uint64_t read_host_bound,read_device_bound,packet_metadata_bytes,preparation_device_bound;
     uint32_t scratch_items,max_events;
+    uint32_t resident_arrays;
+    uint64_t resident_metadata_bytes;
 } lie_cuda_qwen_weight_loading_sizes;
 typedef struct {
     lie_cuda_weight_source_state source;lie_weight_ahead_state ahead;

@@ -64,7 +64,7 @@ static lie_status reserve(lie_cuda_qwen_weights *w,size_t n,lie_cuda_span *out,l
     if(w->cursor>SIZE_MAX-15u)return fail(e,LIE_INVALID,"CUDA weight arena offset overflows");
     size_t at=(w->cursor+15u)&~(size_t)15u;
     if(at>group.bytes || n>group.bytes-at)return fail(e,LIE_INVALID,"CUDA weight arena accounting differs from catalogue");
-    *out=(lie_cuda_span){(char*)group.data+at,n};w->cursor=at+n;return LIE_OK;
+    *out=(lie_cuda_span){w->native_host?NULL:(char*)group.data+at,n};w->cursor=at+n;return LIE_OK;
 }
 static lie_cuda_span slice(lie_cuda_span s,size_t at,size_t n) { return (lie_cuda_span){(char*)s.data+at,n}; }
 static lie_status upload(lie_cuda_qwen_weights *w,lie_cuda_span out,const void *p,size_t n,lie_error *e) {
@@ -110,13 +110,19 @@ static lie_status direct_embedding(lie_cuda_qwen_weights *w,const lie_qwen_io_we
     lie_cuda_span all;s=reserve(w,raw.bytes,&all,e);if(s!=LIE_OK)return s;
     size_t offsets[]={0,raw.scales_offset,raw.biases_offset};
     size_t bytes[]={raw.words_bytes,raw.biases_offset-raw.scales_offset,raw.bytes-raw.biases_offset};
+    lie_cuda_span planes[3]={{0}};
+    if(w->native_host)w->global.embedding.layout=raw;
     for(unsigned i=0;i<3;++i) {
         if(sources[i].bytes!=bytes[i])return fail(e,LIE_INVALID,"Direct embedding plane differs from raw matrix layout");
-        s=lie_direct_reader_device(w->reader,sources+i,(unsigned char*)all.data+offsets[i],bytes[i],e);if(s!=LIE_OK)return s;
+        if(w->native_host) {
+            lie_cuda_span *destination=i==0?&w->global.embedding.words:i==1?&w->global.embedding.scales:&w->global.embedding.biases;
+            s=qww_array_allocate(w,bytes[i],destination,e);if(s!=LIE_OK)return s;planes[i]=*destination;
+        } else planes[i]=slice(all,offsets[i],bytes[i]);
+        s=lie_direct_reader_device(w->reader,sources+i,planes[i].data,bytes[i],e);if(s!=LIE_OK)return s;
         if(w->touch) {s=w->touch(w->touch_context,sources[i].file,e);if(s!=LIE_OK)return s;}
     }
     for(unsigned i=0;i<3;++i) {s=lie_weight_source_check(sources+i,e);if(s!=LIE_OK)return s;}
-    w->global.embedding=(lie_cuda_qwen_matrix){raw,slice(all,0,bytes[0]),slice(all,offsets[1],bytes[1]),slice(all,offsets[2],bytes[2])};
+    w->global.embedding=(lie_cuda_qwen_matrix){raw,planes[0],planes[1],planes[2]};
     return LIE_OK;
 }
 static lie_status hc(lie_cuda_qwen_weights *w,const lie_qwen_hc_weights *host,lie_cuda_qwen_hc_weights *out,lie_error *e) {
@@ -228,6 +234,43 @@ static lie_status release(lie_cuda_qwen_weights *w,lie_cuda_span *p,lie_error *e
     lie_status s=w->memory?lie_cuda_memory_retire(w->memory,(lie_cache_buffer){p->data,p->bytes},e):cuda_error(cudaFree(p->data),e);if(s!=LIE_OK)return s;
     w->state.device_bytes-=p->bytes;*p=(lie_cuda_span){0};return LIE_OK;
 }
+uint32_t qww_array_capacity(const lie_qwen_mlx_config *c,uint32_t has_draft) {
+    if(!c || c->layers>LIE_QWEN_MLX_LAYERS || c->ple_count>LIE_QWEN_MLX_PLE_LAYERS || has_draft>1)return 0;
+    /* embedding/head + mixer + one global frequency; each layer has two HC,
+     * branch triple pairs/four parameters and three complete MoE tensors. */
+    return 20+39*c->layers+10*c->ple_count+(c->mtp_layers?60+4*has_draft:0);
+}
+static lie_status array_slot(lie_cuda_qwen_weights *w,uint64_t bytes,lie_cuda_span **out,lie_error *e) {
+    lie_status s=check(w,0,e);if(s!=LIE_OK)return s;
+    if(!w->native_host || !w->loading || !w->native_arrays || !bytes || bytes>SIZE_MAX ||
+       w->native_array_count>=w->native_array_capacity || w->state.device_bytes>w->options.device_budget_bytes ||
+       bytes>w->options.device_budget_bytes-w->state.device_bytes)
+        return fail(e,LIE_RESOURCE_LIMIT,"Persistent native weight array exceeds its admitted owner");
+    *out=w->native_arrays+w->native_array_count++;return LIE_OK;
+}
+lie_status qww_array_allocate(void *context,uint64_t bytes,lie_cuda_span *out,lie_error *e) {
+    lie_cuda_qwen_weights *w=context;
+    if(!out || out->data)return fail(e,LIE_INVALID,"Native weight array destination is already allocated");
+    lie_cuda_span *slot;lie_status s=array_slot(w,bytes,&slot,e);if(s!=LIE_OK)return s;
+    s=allocate(w,slot,(size_t)bytes,e);if(s==LIE_OK)*out=*slot;return s;
+}
+lie_status qww_array_take(void *context,lie_cuda_weight_tensor **loan,lie_cuda_span *out,lie_error *e) {
+    lie_cuda_qwen_weights *w=context;
+    if(!loan || !*loan || !out || out->data)return fail(e,LIE_INVALID,"Invalid persistent original weight tensor transfer");
+    lie_cuda_span source=lie_cuda_weight_tensor_span(*loan),*slot;
+    lie_status s=array_slot(w,source.bytes,&slot,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_weight_tensor_detach(loan,slot,e);if(s!=LIE_OK)return s;
+    w->state.device_bytes+=slot->bytes;if(w->state.device_bytes>w->state.peak_device_bytes)w->state.peak_device_bytes=w->state.device_bytes;
+    *out=*slot;return LIE_OK;
+}
+lie_status qww_array_adopt(void *context,lie_cuda_span *source,lie_error *e) {
+    lie_cuda_qwen_weights *w=context;
+    if(!source || !source->data)return fail(e,LIE_INVALID,"Missing persistent native weight allocation transfer");
+    lie_cuda_span *slot;lie_status s=array_slot(w,source->bytes,&slot,e);if(s!=LIE_OK)return s;
+    *slot=*source;w->state.device_bytes+=slot->bytes;
+    if(w->state.device_bytes>w->state.peak_device_bytes)w->state.peak_device_bytes=w->state.device_bytes;
+    *source=(lie_cuda_span){0};return LIE_OK;
+}
 static void forget(lie_cuda_qwen_weights *w,unsigned group) {
     if(w->ready[group]) { --w->state.loaded_groups;w->ready[group]=0; }
     w->state.ready=0;
@@ -245,10 +288,17 @@ static lie_status create(const lie_qwen_model_weights *host,lie_qwen_model_weigh
     w->host=host;w->native_host=native_host;w->config=lie_qwen_model_weights_config(host);w->norm=norm;w->options=*options;w->owner=pthread_self();
     w->state.total_groups=lie_qwen_model_weights_groups(host);
     w->mtp_group=lie_qwen_model_weights_mtp(host)?w->state.total_groups-1:UINT32_MAX;
-    s=cuda_error(cudaGetDevice(&w->device),e);if(s!=LIE_OK) { free(w);return s; }
+    if(native_host) {
+        w->native_array_capacity=qww_array_capacity(w->config,lie_qwen_model_weights_draft(host)!=NULL);
+        uint64_t metadata=sizeof(*w)+(uint64_t)w->native_array_capacity*sizeof(lie_cuda_span);
+        if(!w->native_array_capacity || metadata>options->staging_budget_bytes) {free(w);return fail(e,LIE_RESOURCE_LIMIT,"Native resident array metadata exceeds HOST admission");}
+        w->native_arrays=calloc(w->native_array_capacity,sizeof(*w->native_arrays));
+        if(!w->native_arrays) {free(w);return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate native resident array ownership");}
+    }
+    s=cuda_error(cudaGetDevice(&w->device),e);if(s!=LIE_OK) {free(w->native_arrays);free(w);return s;}
     if(memory) { void *stream=NULL;s=lie_cuda_memory_pin(memory,&stream,e);if(s==LIE_OK) { w->stream=stream;w->memory=memory; } }
     else s=cuda_error(cudaStreamCreateWithFlags(&w->stream,cudaStreamNonBlocking),e);
-    if(s!=LIE_OK) { free(w);return s; }
+    if(s!=LIE_OK) {free(w->native_arrays);free(w);return s;}
     if(native_host)lie_qwen_model_weights_revoke(native_host);
     *out=w;return LIE_OK;
 }
@@ -265,7 +315,6 @@ lie_status qww_create_native(lie_qwen_model_weights *host,const lie_cuda_qwen_we
 }
 lie_status qww_check(const lie_cuda_qwen_weights *w,uint32_t allow_failed,lie_error *e) {return check(w,allow_failed!=0,e);}
 lie_status qww_reserve(lie_cuda_qwen_weights *w,size_t n,lie_cuda_span *out,lie_error *e) {return reserve(w,n,out,e);}
-lie_status qww_allocate(lie_cuda_qwen_weights *w,lie_cuda_span *out,size_t n,lie_error *e) {return allocate(w,out,n,e);}
 lie_status qww_reader_open(lie_cuda_qwen_weights *w,uint64_t budget,lie_error *e) {
     lie_direct_reader_backend b={1,sizeof(b),w,direct_allocate,direct_release,direct_copy,direct_record,direct_wait,direct_drain};
     return lie_direct_reader_create(&b,budget,&w->reader,e);
@@ -413,6 +462,30 @@ lie_status lie_cuda_qwen_weights_snapshot(lie_cuda_qwen_weights *w,lie_cuda_qwen
     if(!out)return fail(e,LIE_INVALID,"Missing CUDA weight state output");
     *out=w->state;return LIE_OK;
 }
+lie_status lie_cuda_qwen_weights_arrays_snapshot(lie_cuda_qwen_weights *w,lie_cuda_qwen_weight_array_state *out,lie_error *e) {
+    lie_status s=check(w,1,e);if(s!=LIE_OK)return s;
+    if(!out)return fail(e,LIE_INVALID,"Missing native weight array ownership output");
+    lie_cuda_qwen_weight_array_state state={.native=w->native_host!=NULL,.allocated_slots=w->native_array_count,
+        .capacity=w->native_array_capacity,.metadata_bytes=sizeof(*w)+(uint64_t)w->native_array_capacity*sizeof(lie_cuda_span)};
+    uint32_t rope_live=0;
+    for(uint32_t i=0;i<w->native_array_count;++i) {
+        lie_cuda_span a=w->native_arrays[i];if(!a.data)continue;
+        if(a.bytes>UINT64_MAX-state.live_device_bytes)return fail(e,LIE_RESOURCE_LIMIT,"Native weight array accounting overflows");
+        ++state.live_arrays;state.live_device_bytes+=a.bytes;
+        if(a.data==w->global.inv_freq.data && a.bytes==w->global.inv_freq.bytes)rope_live=1;
+    }
+    if(rope_live) {
+        for(uint32_t i=0;i<w->config->layers;++i) {
+            const lie_cuda_qwen_branch_weights *b=&w->layer[i].branch;
+            state.shared_rope_bindings+=b->separate_parameters==1 && b->parameter_arrays[4].data==w->global.inv_freq.data &&
+                b->parameter_arrays[4].bytes==w->global.inv_freq.bytes;
+        }
+        const lie_cuda_qwen_branch_weights *b=&w->mtp.layer.branch;
+        state.shared_rope_bindings+=w->mtp_group!=UINT32_MAX && b->separate_parameters==1 &&
+            b->parameter_arrays[4].data==w->global.inv_freq.data && b->parameter_arrays[4].bytes==w->global.inv_freq.bytes;
+    }
+    *out=state;return LIE_OK;
+}
 lie_status lie_cuda_qwen_weights_pin(lie_cuda_qwen_weights *w,lie_error *e) {
     lie_status s=check(w,0,e);if(s!=LIE_OK)return s;
     if(w->loading)return fail(e,LIE_INVALID,"CUDA weights are loading the text backbone");
@@ -468,8 +541,9 @@ lie_status lie_cuda_qwen_weights_close(lie_cuda_qwen_weights **out,lie_error *e)
     s=direct_close(w,e);if(s!=LIE_OK)goto failed;
     free(w->staging);w->staging=NULL;w->staging_bytes=0;
     s=release(w,&w->temporary,e);if(s!=LIE_OK)goto failed;
+    for(uint32_t i=0;i<w->native_array_count;++i) {s=release(w,w->native_arrays+i,e);if(s!=LIE_OK)goto failed;}
     for(unsigned i=0;i<w->state.total_groups;++i) { s=release(w,&w->groups[i],e);if(s!=LIE_OK)goto failed;forget(w,i); }
     s=w->memory?lie_cuda_memory_unpin(w->memory,e):cuda_error(cudaStreamDestroy(w->stream),e);if(s!=LIE_OK)goto failed;
-    free(w);*out=NULL;return LIE_OK;
+    free(w->native_arrays);free(w);*out=NULL;return LIE_OK;
 failed:w->state.failed=1;w->state.ready=0;if(w->native_host)w->native_state.failed=1;return s;
 }

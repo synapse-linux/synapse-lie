@@ -1,6 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original resident array ownership source — 2026-10-08
+
+Following `b581f9c7`, native weight loading no longer allocates group GPU arenas.
+It retains independent embedding/packed planes, norms and branch/MoE/PLE/MTP/
+draft arrays in one admitted C17 registry, acquired at their original operations.
+Raw GDN norm and PLE conv transfer actual direct/named ReadAhead allocations
+without an additional D2D copy. Source packets exclude transferred cuts from
+cleanup while the complete store keeps their shared memory/queue parent pinned.
+
+Global RoPE transfers to the store after its completed original upload and is
+shared by every decoder/MTP attention. Actual serial GDN/replay, graph,
+attention/index and collective PLE consumers select these independent arrays.
+Router preparation selects original GPU cat; norm validators permit distinct
+cast/add acquisition and source-retirement phases. Failed startup/close retains
+concrete arrays and handles; registry snapshots distinguish live arrays/bytes,
+failed slots and frequency aliases. Existing HTTP/persisted State formats and
+inference thread/queue policy are unchanged.
+
+This is source conversion and integration only, uncompiled and untested. No
+configuration, build, CTest, sanitizer, SDK/GPU/remote run or model access was
+performed. Tests remain deferred by the owner's explicit repeated direction.
+Installed capture/private pools and tokenizer/Triton LSE/XGrammar integration
+remain functional work before grouped resource/numerical/performance checks.
+[Ownership/ABI/accounting](CUDA-RESIDENT-ARRAYS.md),
+[source conversion checklist](ALGORITHM-PARITY.md#source-conversion-and-integration-checklist).
+
 ## Original GB10 idle workspace source selection — 2026-10-08
 
 Following capacity checkpoint `51b58d87`, shared C17 model metadata now supplies

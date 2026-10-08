@@ -9,6 +9,19 @@ extern "C" {
 #endif
 typedef struct lie_cuda_qwen_weight_prepare lie_cuda_qwen_weight_prepare;
 typedef struct {
+    uint32_t abi_version,struct_bytes;void *context;
+    lie_status (*allocate)(void *,uint64_t bytes,lie_cuda_span *,lie_error *);
+    lie_status (*take)(void *,lie_cuda_weight_tensor **,lie_cuda_span *,lie_error *);
+    lie_status (*adopt)(void *,lie_cuda_span *,lie_error *);
+} lie_cuda_qwen_weight_resident;
+/* Before preparation, install an exclusive caller-owned persistent array
+ * allocator. take detaches an original whole tensor/cut; adopt transfers an
+ * existing temporary allocation. Successful callbacks retain ownership before
+ * return, including subsequent preparation failure. Context/shared queue and
+ * memory outlive checked close. Outputs are allocated at original operations,
+ * never a per-layer arena. Legacy preparation remains preallocated. */
+lie_status lie_cuda_qwen_weight_prepare_resident(lie_cuda_qwen_weight_prepare *,const lie_cuda_qwen_weight_resident *,lie_error *);
+typedef struct {
     uint32_t source_loans,temporary_loans,host_copy_pending,failed;
     uint64_t metadata_bytes;
     uint32_t persistent_loans,rope_ready;
@@ -16,7 +29,8 @@ typedef struct {
 } lie_cuda_qwen_weight_prepare_state;
 /* Bounded creator-owned GPU preparation scope, externally borrowing the source
  * through close and pinning the same shared compute memory owner. All resident
- * output spans are already admitted/allocated by the caller. Source cuts and
+ * outputs are admitted by the caller and either preallocated or acquired by
+ * the selected persistent callbacks at their original operation. Source cuts and
  * intermediate planes stay retained on partial failure, for checked close.
  * Enqueue success is not completion; resident outputs remain caller-owned. */
 size_t lie_cuda_qwen_weight_prepare_storage(void);
@@ -33,8 +47,12 @@ lie_status lie_cuda_qwen_norm_calibrate(lie_cuda_qwen_weight_prepare *,const lie
  * distinct F32 conversion and concrete blocking GPU upload of 32 frequencies.
  * Output is an immutable borrowed span owned by this scope through close;
  * it survives each typed component's temporary retirement and must be bound
- * into decoder and MTP attention at their original loading phases. */
+ * into decoder and MTP attention at their original loading phases. Explicit
+ * rope_transfer moves that ownership to the installed persistent store. */
 lie_status lie_cuda_qwen_rope_prepare(lie_cuda_qwen_weight_prepare *,double theta,lie_cuda_span *,lie_error *);
+/* Transfer completed global frequencies to the installed persistent owner,
+ * without copy/free/wait. Failure retains them in the preparation scope. */
+lie_status lie_cuda_qwen_rope_transfer(lie_cuda_qwen_weight_prepare *,lie_cuda_span *,lie_error *);
 /* Original HC ordering: fetch down/injection/up, tiled down/up, norm, then
  * fragment down/up. Both stack calls cat each plane independently, including
  * a one-part final mixer. No CPU staging or per-tensor HOST synchronization. */
@@ -60,6 +78,10 @@ lie_status lie_cuda_qwen_attn_rope_bind(lie_cuda_qwen_weight_prepare *,const lie
  * Destinations are already admitted resident spans. */
 lie_status lie_cuda_qwen_moe_prepare(lie_cuda_qwen_weight_prepare *,const lie_qwen_moe_weights *,
     lie_cuda_span router,lie_cuda_span gate_up,lie_cuda_span down,lie_error *);
+/* Complete layer destination fields preserve persistent array publication at
+ * each original router/cat, expert stack and down-pack operation. */
+lie_status lie_cuda_qwen_moe_prepare_resident(lie_cuda_qwen_weight_prepare *,const lie_qwen_moe_weights *,
+    lie_cuda_qwen_layer_weights *,lie_error *);
 /* Original three GPU -> CPU I64 checks; each concrete copy retires before the
  * existing C17 token/hash metadata check. This HOST synchronization belongs
  * specifically to original cold validation, never serving/inference. */

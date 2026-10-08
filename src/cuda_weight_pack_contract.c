@@ -146,3 +146,21 @@ lie_status lie_cuda_weight_dequantize_validate(const lie_cuda_weight_dequantize_
     }
     return LIE_OK;
 }
+lie_status lie_cuda_weight_norm_cast_validate(const lie_cuda_weight_norm_args *a,lie_error *e) {
+    if(!a || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) || !a->stream || !a->count || a->count>1048576 || a->add_one>1)
+        return fail(e,LIE_INVALID,"Invalid original norm cast geometry");
+    lie_cuda_span output=a->add_one?a->intermediate:a->output;
+    uint64_t input=(uint64_t)a->count*2,bytes=(uint64_t)a->count*4;
+    if(!span(a->input,input,2) || !span(output,bytes,4) || overlap(a->input,input,output,bytes))
+        return fail(e,LIE_INVALID,"Invalid original norm cast consumed spans");
+    return LIE_OK;
+}
+lie_status lie_cuda_weight_norm_add_validate(const lie_cuda_weight_norm_args *a,lie_error *e) {
+    if(!a || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) || !a->stream || !a->count || a->count>1048576 || a->add_one>1)
+        return fail(e,LIE_INVALID,"Invalid original norm add geometry");
+    if(!a->add_one)return LIE_OK;
+    uint64_t bytes=(uint64_t)a->count*4;
+    if(!span(a->intermediate,bytes,4) || !span(a->output,bytes,4) || overlap(a->intermediate,bytes,a->output,bytes))
+        return fail(e,LIE_INVALID,"Invalid original norm add consumed spans");
+    return LIE_OK;
+}

@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+## Native weight array ownership — unqualified source
+
+The additive weight array snapshot reports the native profile, admitted registry
+capacity, retained acquisition slots, live GPU array count/bytes, actual
+store/registry HOST metadata and bindings to the live global frequency array.
+Failed acquisition leaves an empty retained slot; failed close may retain only
+some live arrays. Frequency aliases add no allocation or requested-byte charge.
+Weight-store device counters include successful independent allocations and
+adopted raw cuts/frequencies once. They exclude allocator rounding and process
+memory and establish neither residency, completion nor fit/performance.
+
+Preparation's frequency counters clear after successful transfer to the weight
+store; this is ownership movement, not free or completion of downstream users.
+Loading plans expose registry HOST metadata separately from cold context storage
+and retain a conservative packed-layout resident bound plus one128-byte global
+frequency array. Original capacity receipts remain separate. No new HTTP metric,
+synthetic benchmark field or inference thread is added. Source is uncompiled/
+untested and qualification is deferred. [Contract](CUDA-RESIDENT-ARRAYS.md).
+
 ## Original capacity receipts — unqualified source
 
 Native serial JSONL adds `capacity` with `scope=original-indexed-world1` and

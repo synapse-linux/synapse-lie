@@ -20,7 +20,9 @@ and prior qualified evidence are unchanged.
 catalogue and the model-wide queued native cached memory owner. Previous norm
 and PLE verification is revoked. Legacy load/unload entry points refuse a native
 store; it cannot silently return to CPU packing. Existing group IDs and packed
-arena geometry remain the resident consumer contract.
+layouts remain catalogue metadata checks. Native outputs now retain independent
+arrays, including transferred raw cuts and one shared global frequency array;
+actual inference consumers select them. [Array contract](CUDA-RESIDENT-ARRAYS.md).
 
 `lie_cuda_qwen_weights_load_native_tables` requires a deferred PLE pipeline,
 binds its original startup points and seals success/failure. The coordinator
@@ -34,7 +36,8 @@ performs this sequence:
 4. Before each decoder, wait the oldest event only when two layers are already
    queued. Queue current and next names independently, preserving their own
    physical run domains and touched-shard membership.
-5. Allocate resident views and submit typed HC/branch/MoE preparation. For
+5. Plan catalogue views and acquire independent resident arrays at the original
+   typed HC/branch/MoE preparation operations. For
    attached PLE, retire/check its three GPU constant copies before mapping and
    starting table page reads; then prepare conv/projections/norms. Record the
    layer event after all its work, drop unused current keys, collect completed
@@ -140,8 +143,9 @@ preparation I/O, never additional model-forward threads or a reactive speedup.
 
 Automatic idle prompt workspace is connected in shared source and native serial
 resource/prefill wiring; its installed acceptance remains deferred.
-GPU parameter/shared RoPE array ownership, SDK capture/private pools and
-installed tokenizer/Triton LSE/XGrammar artifacts remain. Retained numerical
+Independent GPU parameters and shared RoPE ownership are connected in source.
+SDK capture/private pools and installed tokenizer/Triton LSE/XGrammar artifacts
+remain. Retained numerical
 packing/dequantization launch/intermediate equivalence still needs final SDK
 acceptance. Separate table-map/lock source is now connected; physical OS
 acceptance remains deferred. Source selection alone establishes no original-model identity,

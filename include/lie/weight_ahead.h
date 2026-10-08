@@ -36,6 +36,11 @@ typedef struct {
     lie_status (*discard)(void *,void *packet,uint32_t ordinal,lie_error *);
     lie_status (*retire)(void *,void **packet,lie_error *);
     uint32_t ordered_consumers; /* view records the original consumer stream. */
+    /* Optional transfer of an already-viewed independent cut allocation.
+     * Success removes it from packet cleanup without freeing/copying/waiting.
+     * The consumer adopts it on the recorded queue and keeps the allocator
+     * parent alive until actual retirement. Failure retains the original cut. */
+    lie_status (*detach)(void *,void *packet,uint32_t ordinal,lie_error *);
 } lie_weight_ahead_backend;
 typedef struct {
     uint32_t max_items;
@@ -71,6 +76,14 @@ lie_status lie_weight_tensor_release(lie_weight_tensor **,lie_error *);
  * the recorded compute queue. Backend discard retains actual pending readers
  * through its allocator events. Requires ordered_consumers; no host fence. */
 lie_status lie_weight_tensor_retire_ordered(lie_weight_tensor **,lie_error *);
+typedef struct {void *data;size_t bytes;} lie_weight_detached_tensor;
+/* Transfer a viewed cut to a persistent owner, with no GPU operation or HOST
+ * fence. Requires optional detach + ordered consumers. Destination is empty
+ * and disjoint from the loan/parents. Success clears the loan and excludes the
+ * allocation from packet retirement; caller retains its allocator/queue parent.
+ * Failure preserves the destination and exact loan. All consumers rebuild the
+ * appended backend layout; legacy backends may omit this capability. */
+lie_status lie_weight_tensor_detach(lie_weight_tensor **,lie_weight_detached_tensor *,lie_error *);
 lie_status lie_weight_ahead_drop(lie_weight_ahead *,const uint64_t *keys,uint32_t,lie_error *);
 /* Nonblocking source/unused-result retirement on the creator. Pending work
  * remains admitted and borrowed. Retired loans can free a completed run. */

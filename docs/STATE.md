@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+## Native persistent weight arrays — source only
+
+The complete native weight store retains independent GPU planes/parameters in
+an admitted registry instead of allocating group arenas. Raw BF16 Reader cuts
+transfer into that store without another copy; source/packet cleanup excludes
+transferred allocations. The store pins their recorded queue/memory parent
+through inference and checked retirement. Cold resources and compute work
+retire before arrays; failed close preserves live entries and the store handle.
+Per-group native unload remains refused; consumer pins forbid complete close.
+
+One completed global RoPE upload transfers from preparation to `global.inv_freq`.
+Decoder/MTP attention borrows that array, so closing preparation cannot release
+their frequencies. Actual serial/graph/collective consumers select the native
+parameter arrays in source. No persisted State format changes or completion
+inference from counters is introduced. Uncompiled/untested, with checks deferred.
+[Ownership and source scope](CUDA-RESIDENT-ARRAYS.md).
+
 ## Original capacity selection state — source only
 
 Capacity plans borrow an immutable metadata geometry context through receipt
@@ -18,7 +35,7 @@ workspace source preserves the admitted baseline window and page decision,
 enlarges the receipt only when spare budget fits 4096 rows, then replans concrete
 prompt/control/forecast owners before creation. The persistent baseline geometry
 remains distinct from the enlarged receipt; failure starts no resource owner.
-GPU parameter-array ownership remains functional work. Current source is
+GPU parameter-array ownership is now integrated separately in source. Current source is
 uncompiled/untested. [Contract](CUDA-CAPACITY.md).
 
 ## Native table mapping/lock state — source only
@@ -42,8 +59,10 @@ deferred until remaining functional conversion is complete.
 GPU norm scalar copies and global RoPE uploads use embedded HOST destination/
 source bytes. Uncertain submission or wait retains the whole preparation owner;
 only concrete compute-queue retirement clears host_copy_pending. Global RoPE
-has a distinct persistent GPU loan, unaffected by component temporary cleanup;
-checked scope close retires it after all frequency bind consumers are queued.
+has a distinct persistent GPU loan, unaffected by component temporary cleanup.
+Legacy scope close retires it after frequency bind copies are queued; native
+startup transfers it into the complete weight store and consumers share it
+through that store's checked retirement.
 
 The shared two-layer window alternates before_layer/after_layer. Its oldest
 event retires before admitting a third layer; a new event records after full

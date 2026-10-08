@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+## Native resident array source extension — unqualified
+
+Native branch and PLE weights append a separate-parameter selector and actual
+array spans; global weights append one shared frequency span. Checked inline
+consumer projections select native arrays or legacy composite offsets, with
+no allocation or copy. The ReadAhead backend appends optional `detach` for an
+already-viewed independent cut; source and preparation expose persistent
+transfer callbacks. Every consumer must rebuild the extended layouts together;
+old objects are not interchangeable and legacy profiles require zero fields.
+
+Successful transfer retains allocation ownership before return, excludes it
+from packet/source cleanup and keeps the recorded memory/queue parent alive
+through checked weight-store close. The additive array snapshot distinguishes
+live arrays from failed acquisition slots and borrowed global RoPE aliases.
+The loading plan appends registry capacity and HOST metadata bytes. Executor,
+HTTP and persisted prefix/cache layouts are unchanged. Sources remain
+uncompiled/untested; tests are explicitly deferred. [Contract](CUDA-RESIDENT-ARRAYS.md).
+
 ## Original idle workspace source extension — unqualified
 
 `qwen_capacity.h` adds metadata-only original prefill-row parsing and prompt

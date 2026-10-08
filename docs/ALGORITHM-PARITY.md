@@ -56,7 +56,8 @@ reread and original GPU draft-row selection source is present. Norm cast/add
 and shared-router product/add preserve separate arithmetic stages. Complete
 native loading/current-next/two-event selection is now connected in source;
 Original fixed-parameter capacity formulas and native admission are now wired
-in source; automatic idle prompt workspace is now connected; GPU-array ownership remains work. Original separate
+in source; automatic idle prompt workspace is now connected; independent GPU
+array/shared-frequency ownership is now wired to inference consumers. Original separate
 table mapping and forward lock rollback are connected in source, unqualified.
 Original GDN channel intermediates, GPU norm calibration,
 global RoPE preparation and the shared two-event owner now have implementation
@@ -112,8 +113,12 @@ the actual-client checklist above; they do not replace its acceptance gates.
 - [x] Original automatic GB10 idle prompt workspace selection in shared C17
   metadata core, with explicit row overrides and actual native resource/prefill
   wiring. Baseline context and table-page choices are preserved; source only.
-- [ ] GPU parameter/shared-frequency array ownership and installed
-  capture/private-pool semantics.
+- [x] Independent persistent GPU matrix/parameter arrays at original loading
+  operations, raw BF16 Reader-cut transfer without an extra copy, distinct norm
+  stage acquisition/retirement and original router GPU cat.
+- [x] One global resident frequency array shared by decoder/MTP attention and
+  actual serial/replay/graph/collective parameter-consumer source bindings.
+- [ ] Installed capture/private-pool semantics.
 - [ ] Installed tokenizer, Triton LSE and XGrammar integration acceptance.
 - [ ] Grouped HOST/sanitizer/CUDA/model correctness and matched performance
   acceptance, explicitly deferred until functional integration is complete.
@@ -123,7 +128,8 @@ ports are present in the shared implementation and selected request path;
 their complete installed numerical/artifact acceptance stays unchecked above.
 Historical C1/C2 GPU matches qualify only their recorded source/input branches.
 Vision remains with its separate fork and requires separate integration.
-See [the current loading contract](CUDA-SERIAL-LOADING.md),
+See [resident array ownership](CUDA-RESIDENT-ARRAYS.md),
+[the current loading contract](CUDA-SERIAL-LOADING.md),
 [serial client acceptance](CUDA-SERIAL-BENCH.md) and
 [historical GPU observations](CUDA-QWEN-COLLECTIVE.md).
 
@@ -135,8 +141,8 @@ startup, then read/reader retirement, State, conditional locks and graphs/warm.
 The new path has not been compiled or tested; earlier HOST/ASan controls qualify
 their historical source scopes only. Separate component-map/lock source is
 selected but physical OS acceptance remains. Fixed-parameter capacity source
-is selected; automatic idle workspace is connected in source; GPU parameter/shared-frequency ownership
-and installed SDK semantics remain. No whole
+is selected; automatic idle workspace and independent GPU array/shared-frequency
+ownership are connected in source. Installed SDK semantics remain. No whole
 algorithmic, installed SDK/original model or matched performance acceptance
 follows from these controls. [Current loading scope](CUDA-SERIAL-LOADING.md).
 
