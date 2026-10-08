@@ -46,6 +46,25 @@ introduce a different range reduction, FTZ policy, polynomial or SFU shortcut.
 The retained compiler references are text only, with their original licenses;
 no compiler or LLVM implementation body is included in the engine build.
 
+## Cached original compiler output — 2026-10-09
+
+A read-only inspection of the dedicated `.158` TensorFold cache found two
+SM121 `_attn_prep` and several `_pool` PTX specializations from the retained
+original baseline. Each inspected preparation and pool PTX contains inlined
+`__nv_cosf`/`__nv_sinf` exit labels and argument-reduction/polynomial instructions;
+none contains a direct `sin.approx` or `cos.approx` instruction. The compiler
+metadata identifies Triton 3.7.1, enabled FP fusion and reflected FTZ, and its
+libdevice bitcode path. This is actual **original generated** evidence for
+those cached specializations, stronger than the source-name inference above.
+
+The native helper's `sinf/cosf` calls retain the corresponding libdevice
+algorithm family in source. Their current NVCC output, exact FTZ behavior,
+input range and resulting values have not been compared with these original
+specializations. The cache read performed no build, model access or GPU work;
+it does not qualify current native execution or performance. Do not replace
+the helper with approximate SFU instructions based on the Python API names.
+[Read-only artifact hashes and observations](benchmarks/2026-10-09/rope-original-ptx-readonly.json).
+
 ## Deferred acceptance
 
 All configuration, builds, preparation, tests, sanitizers, SDK, GPU, model and

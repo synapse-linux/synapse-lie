@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original RoPE compiler evidence — 2026-10-09
+
+Read-only inspection of existing SM121 TensorFold PTX on the dedicated `.158`
+finds libdevice `__nv_cosf`/`__nv_sinf` code, including argument reduction, in
+cached attention-preparation and QSA-pool specializations. No direct
+`sin.approx`/`cos.approx` instruction appears in those inspected files. The
+native helper already calls `sinf/cosf`; its **current generated binary** and
+FTZ/numerical correspondence still require comparison. This eliminates the
+source-only rationale for substituting approximate SFU trig. No build, GPU
+execution, model read or benchmark occurred.
+[Receipt](benchmarks/2026-10-09/rope-original-ptx-readonly.json).
+
 ## Selected MLX parity recheck — 2026-10-09
 
 An updated source-bound review confirms where serial and collective next-piece

@@ -96,7 +96,12 @@ no future read. This is call-site correspondence only, with no executed
 overlap or timing claim. The same recheck records why the `tl.sin/tl.cos`
 versus `sinf/cosf` binding remains a generated-code gate: the installed
 trigonometric instruction, range handling and FTZ mode are not proved by the
-source API names. No source-only instruction substitution is justified.
+source API names. A later [read-only original PTX inspection](benchmarks/2026-10-09/rope-original-ptx-readonly.json)
+establishes libdevice `__nv_cosf`/`__nv_sinf` inlining with argument reduction
+in cached SM121 `_attn_prep` and `_pool` specializations, with no direct
+approximate trig instructions. Current native generated output and numerical
+correspondence remain unaccepted. No source-only instruction substitution is
+justified.
 
 ## BF16 PLE source conversion — 2026-10-09
 
@@ -646,7 +651,9 @@ the actual-client checklist above; they do not replace its acceptance gates.
   position/frequency multiply, signed partner multiply, FMA and caller-owned
   BF16 boundary. Native math binding and reactive/resource ownership stay.
 - [ ] Actual original/native trig flag, instruction, range and FTZ acceptance;
-  compiler source names alone do not prove the same generated algorithm.
+  cached original SM121 PTX proves libdevice sin/cos inlining for inspected
+  preparation/pool specializations, but current native output and values remain
+  unverified.
 - [x] Complete original preparation/pooling partner producers: projected/cache
   rereads, ordered four-row partner mean and independent scale/BF16 boundaries
   before the existing shared RoPE helper. Native four/eight-channel vector
