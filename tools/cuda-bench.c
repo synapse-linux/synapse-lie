@@ -49,7 +49,8 @@ static lie_status weight_loading_before(void *context,lie_cuda_qwen_weight_load_
     (void)phase;(void)ordinal;const struct weight_loading *w=context;uint64_t now=now_ns();
     if(!now) {if(e)snprintf(e->message,sizeof(e->message),"Cannot observe the weight-loading clock");return LIE_BACKEND_FAILED;}
     if(interrupted || now-w->started_ns>(uint64_t)w->timeout*1000000000) {
-        if(e)snprintf(e->message,sizeof(e->message),"Weight loading was cancelled or exceeded its deadline");return LIE_CANCELLED;
+        if(e)snprintf(e->message,sizeof(e->message),"Weight loading was cancelled or exceeded its deadline");
+        return LIE_CANCELLED;
     }
     return LIE_OK;
 }
@@ -113,7 +114,11 @@ static int options(int argc,char **argv,struct bench_options *out) {
         else if(!strcmp(key,"--prefix-cache")){if(!strcmp(v,"reuse"))o.prefix_reuse=1;else if(!strcmp(v,"fresh"))o.prefix_reuse=0;else return 0;serial_requested=1;}
         else if(!strcmp(key,"--grammar-kind")) {
             static const char *const names[]={"json","json_schema","regex","choice","grammar"};uint32_t k=0;
-            while(k<5 && strcmp(v,names[k]))++k;if(k==5)return 0;o.grammar_kind=k;o.grammar_enabled=1;o.grammar_typed=1;
+            while(k<5 && strcmp(v,names[k]))++k;
+            if(k==5)return 0;
+            o.grammar_kind=k;
+            o.grammar_enabled=1;
+            o.grammar_typed=1;
         }
         else if(!strcmp(key,"--grammar-think-end")) {
             if(!strcmp(v,"-1"))o.grammar_think_end=-1;
@@ -198,7 +203,8 @@ static int options(int argc,char **argv,struct bench_options *out) {
 }
 #ifdef LIE_CUDA_COLLECTIVE
 static const lie_cuda_logprob_lse_bundle *original_lse(const struct bench_options *o) {
-    if(!o->logprobs)return NULL;if(o->artifacts.lse)return o->artifacts.lse;
+    if(!o->logprobs)return NULL;
+    if(o->artifacts.lse)return o->artifacts.lse;
 #ifdef LIE_CUDA_LOGPROB_LSE_BUNDLE_AVAILABLE
     return lie_cuda_logprob_lse_generated();
 #else

@@ -19,7 +19,8 @@ struct lie_qcol_warm {
     uint64_t bytes,stream_bytes,stream_base_bytes,prompt_bytes,last_ns,decode_started,prefill_started;
 };
 static lie_status fail(lie_error *e,lie_status r,const char *m) {
-    if(e)snprintf(e->message,sizeof(e->message),"%s",m);return r;
+    if(e)snprintf(e->message,sizeof(e->message),"%s",m);
+    return r;
 }
 static int same_profile(lie_draft_sampling a,lie_draft_sampling b) {
     return a.present==b.present && (!a.present || (a.options.seed==b.options.seed &&

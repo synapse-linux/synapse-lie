@@ -5,7 +5,8 @@
 #include <stdio.h>
 #include <string.h>
 static lie_status fail(lie_error *e,lie_status s,const char *m) {
-    if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s;
+    if(e)snprintf(e->message,sizeof(e->message),"%s",m);
+    return s;
 }
 lie_status lie_qwen_weight_ahead_layer(const lie_qwen_model_weights *w,int32_t layer,
     lie_weight_run_item *out,uint32_t capacity,uint32_t *count,lie_error *e) {

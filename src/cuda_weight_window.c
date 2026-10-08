@@ -16,7 +16,8 @@ struct lie_cuda_weight_window {
     uint64_t submitted,waits;
 };
 static lie_status fail(lie_error *e,lie_status s,const char *m) {
-    if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s;
+    if(e)snprintf(e->message,sizeof(e->message),"%s",m);
+    return s;
 }
 static lie_status cuda_error(cudaError_t code,lie_error *e) {
     return code==cudaSuccess?LIE_OK:fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));

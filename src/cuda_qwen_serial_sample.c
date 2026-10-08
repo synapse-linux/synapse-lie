@@ -10,14 +10,16 @@ static lie_status fail(lie_error *e,lie_status r,const char *s) {if(e)snprintf(e
 static int overlap(const void *a,uint64_t n,const void *b,uint64_t m) {if(!a || !b || !n || !m)return 0;uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;return x<=y?y-x<n:x-y<m;}
 static lie_cuda_qwen_serial_resources *family(lie_cuda_qwen_serial *p) {return p->parent?p->parent->resources:p->resources;}
 static lie_status checked(lie_cuda_qwen_serial_sample *s,uint32_t failed,lie_error *e) {
-    if(!s || !s->owner)return fail(e,LIE_INVALID,"Missing original serial sampling owner");lie_cuda_qwen_serial *p=s->owner;
+    if(!s || !s->owner)return fail(e,LIE_INVALID,"Missing original serial sampling owner");
+    lie_cuda_qwen_serial *p=s->owner;
     TRY(lie_qser_owner(p,1,e));
     if(p->sample!=s || p->sample_enter || p->cache_enter || p->prefill_enter)return fail(e,LIE_INVALID,"Original serial sampling owner is detached or reentered");
     /* Admission/status may inspect this State's producer. Actual operations
      * below validate its exact READY owner before taking any output loan. */
     p->sample_enter=1;p->cache_enter=p->cache_active;p->prefill_enter=p->prefill_active;
     lie_status r=lie_qser_owner(p,failed,e);p->sample_enter=p->cache_enter=p->prefill_enter=0;if(r!=LIE_OK)return r;
-    if(!failed && (s->phase==LIE_QSS_FAILED || s->closing))return fail(e,LIE_BACKEND_FAILED,"Original serial sampling owner is poisoned or closing");return LIE_OK;
+    if(!failed && (s->phase==LIE_QSS_FAILED || s->closing))return fail(e,LIE_BACKEND_FAILED,"Original serial sampling owner is poisoned or closing");
+    return LIE_OK;
 }
 static lie_status poison(lie_cuda_qwen_serial_sample *s,lie_status r) {s->phase=LIE_QSS_FAILED;return lie_qser_poison(s->owner,r);}
 static lie_status reserve(lie_cuda_qwen_serial *p,lie_qss_reservation z,lie_error *e) {
@@ -111,7 +113,10 @@ lie_status lie_cuda_qwen_serial_sample_create(lie_cuda_qwen_serial *p,const lie_
     p->sample=s;*out=s;lie_status r=LIE_OK;
     if(o->grammar) {r=lie_grammar_hold(o->grammar,e);if(r==LIE_OK)s->grammar_held=1;}
     if(r==LIE_OK && o->probabilities) {r=lie_probabilities_hold(o->probabilities,e);if(r==LIE_OK)s->probabilities_held=1;}
-    if(r==LIE_OK)r=profiles(s,e);if(r!=LIE_OK)return poison(s,r);s->phase=LIE_QSS_IDLE;return LIE_OK;
+    if(r==LIE_OK)r=profiles(s,e);
+    if(r!=LIE_OK)return poison(s,r);
+    s->phase=LIE_QSS_IDLE;
+    return LIE_OK;
 }
 static lie_status mask_begin(lie_cuda_qwen_serial_sample *s,lie_error *e) {
     if(!s->options.grammar) {s->phase=LIE_QSS_SAMPLE;return LIE_OK;}
@@ -176,10 +181,12 @@ static lie_status latest(lie_cuda_qwen_serial_sample *s,lie_error *e) {
     if(cs.phase!=LIE_CUDA_COMPLETION_IDLE)return fail(e,LIE_BACKEND_FAILED,"Original serial consumer did not retire its completion");
     s->point=(lie_cuda_completion_ticket){s->owner->compute.completion,cs.generation};uint32_t done=0;
     TRY(lie_qser_completed(s->owner,s->point,s->frontier_generation,s->frontier_completed,&done,e));
-    if(!done)return fail(e,LIE_BACKEND_FAILED,"Original serial consumer has no checked later completion");return LIE_OK;
+    if(!done)return fail(e,LIE_BACKEND_FAILED,"Original serial consumer has no checked later completion");
+    return LIE_OK;
 }
 static uint32_t eos(const lie_cuda_qwen_serial_sample *s,int32_t tok) {
-    for(uint32_t i=0;i<s->owner->compute.c->eos_count;++i)if((uint32_t)tok==s->owner->compute.c->eos[i])return 1;return 0;
+    for(uint32_t i=0;i<s->owner->compute.c->eos_count;++i)if((uint32_t)tok==s->owner->compute.c->eos[i])return 1;
+    return 0;
 }
 static lie_status sampled(lie_cuda_qwen_serial_sample *s,lie_error *e) {
     TRY(lie_cuda_sampling_streams_take(s->sampler,s->sample_ticket,s->picks,s->rows,e));
@@ -188,7 +195,8 @@ static lie_status sampled(lie_cuda_qwen_serial_sample *s,lie_error *e) {
     if(status)return fail(e,LIE_BACKEND_FAILED,"Original serial producing model guard rejected its completed logits");
     s->kept=1;
     for(uint32_t i=1;i<s->rows;++i) {
-        if(s->picks[i-1]!=s->input[i] || (s->stop_eos && eos(s,s->picks[i-1])))break;++s->kept;
+        if(s->picks[i-1]!=s->input[i] || (s->stop_eos && eos(s,s->picks[i-1])))break;
+        ++s->kept;
     }
     s->emitted=s->kept<s->remaining?s->kept:s->remaining;s->phase=s->capture?LIE_QSS_CAPTURE_BEGIN:(s->first?LIE_QSS_ADVANCE:LIE_QSS_COMMIT);return LIE_OK;
 }
@@ -280,7 +288,9 @@ lie_status lie_cuda_qwen_serial_sample_abort(lie_cuda_qwen_serial_sample *s,lie_
     s->mask_pending=0;s->aborted=1;s->phase=LIE_QSS_FAILED;s->owner->sample_active=0;return LIE_OK;
 }
 lie_status lie_cuda_qwen_serial_sample_close(lie_cuda_qwen_serial_sample **out,lie_error *e) {
-    if(!out)return fail(e,LIE_INVALID,"Missing original serial sampling handle");lie_cuda_qwen_serial_sample *s=*out;if(!s)return LIE_OK;
+    if(!out)return fail(e,LIE_INVALID,"Missing original serial sampling handle");
+    lie_cuda_qwen_serial_sample *s=*out;
+    if(!s)return LIE_OK;
     TRY(checked(s,1,e));lie_cuda_qwen_serial *p=s->owner;
     if(!lie_qser_destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_sample *)) || s->borrowed || s->draft_holds || s->decode_holds ||
        (s->phase!=LIE_QSS_IDLE && s->phase!=LIE_QSS_DONE && s->phase!=LIE_QSS_FAILED))

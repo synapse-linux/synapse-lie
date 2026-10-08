@@ -69,7 +69,9 @@ lie_status lie_cuda_qwen_serial_request_create(lie_cuda_qwen_serial *p,const lie
     r->owner=p;r->options=*o;r->own=held;r->points=(int64_t *)(r+1);r->tokens=(int32_t *)(r->points+o->maximum_points);
     p->request=r;*out=r;r->phase=LIE_QREQ_FAILED;
     lie_cuda_qwen_serial_cache *c=NULL;lie_status s=lie_cuda_qwen_serial_cache_create(p,m,&c,e);r->cache=c;
-    if(s!=LIE_OK)return poison(r,s);r->phase=LIE_QREQ_IDLE;return LIE_OK;
+    if(s!=LIE_OK)return poison(r,s);
+    r->phase=LIE_QREQ_IDLE;
+    return LIE_OK;
 }
 lie_status lie_cuda_qwen_serial_request_begin(lie_cuda_qwen_serial_request *r,const lie_cuda_qwen_serial_request_input *w,lie_error *e) {
     TRY(checked(r,0,e));lie_cuda_qwen_serial *p=r->owner;
@@ -150,7 +152,9 @@ static lie_status progress(lie_cuda_qwen_serial_request *r,lie_error *e) {
     if(r->phase==LIE_QREQ_DECODER) {
         uint32_t depth=p->options.resources.depth;lie_cuda_qwen_serial_decode_options o={1,sizeof(o),r->options.maximum_tokens,depth!=0,depth};
         lie_cuda_qwen_serial_decode *d=NULL;lie_status s=lie_cuda_qwen_serial_decode_create(p,&o,&d,e);r->decode=d;
-        if(s!=LIE_OK)return s;r->phase=LIE_QREQ_SELECT;return LIE_OK;
+        if(s!=LIE_OK)return s;
+        r->phase=LIE_QREQ_SELECT;
+        return LIE_OK;
     }
     if(r->phase==LIE_QREQ_SELECT) {
         lie_cuda_qwen_serial_cache_prompt w=prompt(r);TRY(lie_qser_cache_select(r->cache,&w,e));
@@ -182,7 +186,8 @@ static lie_status progress(lie_cuda_qwen_serial_request *r,lie_error *e) {
     }
     if(r->phase==LIE_QREQ_EMIT_FIRST) {
         uint32_t stop=0;const int32_t first=r->first;TRY(emit(r,&first,1,&stop,e));
-        if(stop>1)return fail(e,LIE_INVALID,"Original first-token callback stop must be zero or one");r->result.callback_stopped=stop;
+        if(stop>1)return fail(e,LIE_INVALID,"Original first-token callback stop must be zero or one");
+        r->result.callback_stopped=stop;
         if(stop || (r->input.stop_eos && eos(r)) || r->count<=1) {
             TRY(lie_qser_first_finish(p,e));r->phase=LIE_QREQ_DONE;r->active=0;return LIE_OK;
         }
@@ -240,7 +245,8 @@ lie_status lie_cuda_qwen_serial_request_snapshot(lie_cuda_qwen_serial_request *r
         .lazy_twin=r->fallback && r->fallback->twin,.metadata_bytes=r->own.metadata};return LIE_OK;
 }
 int lie_cuda_qwen_serial_request_fd(const lie_cuda_qwen_serial_request *r,uint32_t io,uint32_t kind) {
-    if(!r)return -1;return lie_cuda_qwen_serial_fd(!r->input.drafts && r->fallback && r->fallback->twin?r->fallback->twin:r->owner,io,kind);
+    if(!r)return -1;
+    return lie_cuda_qwen_serial_fd(!r->input.drafts && r->fallback && r->fallback->twin?r->fallback->twin:r->owner,io,kind);
 }
 static lie_status abort_owned(lie_cuda_qwen_serial_request *r,lie_error *e) {
     TRY(foreign(r,e));
@@ -260,7 +266,9 @@ lie_status lie_cuda_qwen_serial_request_abort(lie_cuda_qwen_serial_request *r,li
     TRY(checked(r,1,e));r->enter=1;lie_status s=abort_owned(r,e);r->enter=0;return s;
 }
 lie_status lie_cuda_qwen_serial_request_close(lie_cuda_qwen_serial_request **out,lie_error *e) {
-    if(!out)return fail(e,LIE_INVALID,"Missing original request handle");lie_cuda_qwen_serial_request *r=*out;if(!r)return LIE_OK;
+    if(!out)return fail(e,LIE_INVALID,"Missing original request handle");
+    lie_cuda_qwen_serial_request *r=*out;
+    if(!r)return LIE_OK;
     TRY(checked(r,1,e));
     if(!lie_qser_destination(r->owner,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_request *)) || r->borrowed ||
        (r->phase!=LIE_QREQ_IDLE && r->phase!=LIE_QREQ_DONE && r->phase!=LIE_QREQ_FAILED))

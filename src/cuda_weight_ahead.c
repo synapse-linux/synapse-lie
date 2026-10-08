@@ -19,7 +19,8 @@ struct lie_cuda_weight_ahead {
     lie_cuda_weight_ahead_allocator allocator;lie_weight_ahead_backend operations;
 };
 static lie_status fail(lie_error *e,lie_status s,const char *m) {
-    if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s;
+    if(e)snprintf(e->message,sizeof(e->message),"%s",m);
+    return s;
 }
 static lie_status result(cudaError_t c,lie_error *e) {
     if(c==cudaSuccess)return LIE_OK;
@@ -137,7 +138,9 @@ static lie_status discard(void *context,void *opaque,uint32_t ordinal,lie_error 
 }
 static lie_status retire(void *context,void **opaque,lie_error *e) {
     lie_cuda_weight_ahead *p=context;lie_status s=creator(p,e);if(s!=LIE_OK)return s;
-    if(!opaque)return fail(e,LIE_INVALID,"Missing CUDA read-ahead packet handle");packet *r=*opaque;if(!r)return LIE_OK;
+    if(!opaque)return fail(e,LIE_INVALID,"Missing CUDA read-ahead packet handle");
+    packet *r=*opaque;
+    if(!r)return LIE_OK;
     if(r->owner!=p || !r->source_retired)return fail(e,LIE_INVALID,"CUDA read-ahead source has not actually retired");
     for(uint32_t i=0;i<r->count;++i) {s=discard(p,r,i,e);if(s!=LIE_OK)return s;}
     if(r->uploaded) {s=result(cudaEventDestroy(r->uploaded),e);if(s!=LIE_OK)return s;r->uploaded=NULL;}
@@ -178,7 +181,9 @@ lie_status lie_cuda_weight_ahead_create_shared(void *compute,void *upload,const 
 }
 const lie_weight_ahead_backend *lie_cuda_weight_ahead_operations(const lie_cuda_weight_ahead *p) {return p?&p->operations:NULL;}
 lie_status lie_cuda_weight_ahead_close(lie_cuda_weight_ahead **out,lie_error *e) {
-    if(!out)return fail(e,LIE_INVALID,"Missing CUDA read-ahead backend handle");lie_cuda_weight_ahead *p=*out;if(!p)return LIE_OK;
+    if(!out)return fail(e,LIE_INVALID,"Missing CUDA read-ahead backend handle");
+    lie_cuda_weight_ahead *p=*out;
+    if(!p)return LIE_OK;
     lie_status s=creator(p,e);if(s!=LIE_OK)return s;
     pthread_mutex_lock(&p->mutex);uint32_t packets=p->packets;pthread_mutex_unlock(&p->mutex);
     if(packets)return fail(e,LIE_INVALID,"CUDA read-ahead still has upload packets");

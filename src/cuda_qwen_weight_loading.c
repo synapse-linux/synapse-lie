@@ -23,7 +23,8 @@ typedef struct {
     void *upload_stream;
 } loading;
 static lie_status fail(lie_error *e,lie_status s,const char *m) {
-    if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s;
+    if(e)snprintf(e->message,sizeof(e->message),"%s",m);
+    return s;
 }
 static int add(uint64_t *out,uint64_t n) {if(n>UINT64_MAX-*out)return 0;*out+=n;return 1;}
 static uint64_t clock_ns(void) {
@@ -149,7 +150,8 @@ static lie_status retire_loading(lie_cuda_qwen_weights *w,lie_error *e) {
     loading *p=w->native;if(!p)return LIE_OK;lie_status s;
     if(p->draft_pending) {
         cudaError_t code=cudaStreamSynchronize(w->stream);
-        if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));p->draft_pending=0;
+        if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
+        p->draft_pending=0;
     }
     /* Break the failure-retirement cycle before joining foreign Reader calls:
      * preparation loans -> retained failed takes -> ReadAhead -> source pins. */
@@ -379,7 +381,9 @@ lie_status lie_cuda_qwen_weights_load_native_tables(lie_cuda_qwen_weights *w,lie
     lie_cuda_qwen_weight_load_control control={1,sizeof(control),&t,before_table};
     s=lie_cuda_qwen_weights_load_native(w,lie_qwen_ple_pipeline_wake(pipeline),&control,e);
     lie_error cleanup={0};lie_status closed=lie_qwen_ple_pipeline_startup_seal(pipeline,s==LIE_OK,&cleanup);
-    if(s!=LIE_OK)return s;if(closed!=LIE_OK && e)*e=cleanup;return closed;
+    if(s!=LIE_OK)return s;
+    if(closed!=LIE_OK && e)*e=cleanup;
+    return closed;
 }
 lie_status lie_cuda_qwen_weights_loading_snapshot(lie_cuda_qwen_weights *w,lie_cuda_qwen_weight_loading_state *out,lie_error *e) {
     lie_status s=qww_check(w,1,e);if(s!=LIE_OK)return s;

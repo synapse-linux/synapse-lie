@@ -6,14 +6,16 @@
 #define TRY(x) do {lie_status r_=(x);if(r_!=LIE_OK)return r_;} while(0)
 static lie_status fail(lie_error *e,lie_status r,const char *s) {if(e)snprintf(e->message,sizeof(e->message),"%s",s);return r;}
 static lie_status checked(lie_cuda_qwen_serial_prompt_warm *w,uint32_t failed,lie_error *e) {
-    if(!w || !w->owner)return fail(e,LIE_INVALID,"Missing original prompt warm owner");lie_cuda_qwen_serial *p=w->owner;
+    if(!w || !w->owner)return fail(e,LIE_INVALID,"Missing original prompt warm owner");
+    lie_cuda_qwen_serial *p=w->owner;
     TRY(lie_qser_owner(p,1,e));
     if(p->prompt_warm!=w || p->prompt_warm_enter || p->sample_enter || p->prefill_enter)
         return fail(e,LIE_INVALID,"Original prompt warm is detached or reentered");
     p->prompt_warm_enter=1;p->sample_enter=p->sample_active && p->sample==w->sample;
     p->prefill_enter=p->prefill_active && p->prefill==w->prefill;
     lie_status r=lie_qser_owner(p,failed,e);p->prompt_warm_enter=p->sample_enter=p->prefill_enter=0;if(r!=LIE_OK)return r;
-    if(!failed && (w->phase==LIE_QPW_FAILED || w->closing))return fail(e,LIE_BACKEND_FAILED,"Original prompt warm is poisoned or closing");return LIE_OK;
+    if(!failed && (w->phase==LIE_QPW_FAILED || w->closing))return fail(e,LIE_BACKEND_FAILED,"Original prompt warm is poisoned or closing");
+    return LIE_OK;
 }
 static lie_status poison(lie_cuda_qwen_serial_prompt_warm *w,lie_status r) {w->phase=LIE_QPW_FAILED;return lie_qser_poison(w->owner,r);}
 lie_status lie_cuda_qwen_serial_prompt_warm_create(lie_cuda_qwen_serial *p,lie_cuda_qwen_serial_prompt_warm **out,lie_error *e) {
@@ -53,13 +55,17 @@ static lie_status progress(lie_cuda_qwen_serial_prompt_warm *w,lie_error *e) {
          * cost is C startup policy and still requires matched measurement. */
         lie_cuda_qwen_serial_sample_options o={.abi_version=1,.struct_bytes=sizeof(o)};
         lie_cuda_qwen_serial_sample *s=NULL;lie_status r=lie_cuda_qwen_serial_sample_create(p,&o,&s,e);w->sample=s;
-        if(r!=LIE_OK)return r;w->phase=LIE_QPW_PREFILL_BEGIN;return LIE_OK;
+        if(r!=LIE_OK)return r;
+        w->phase=LIE_QPW_PREFILL_BEGIN;
+        return LIE_OK;
     }
     if(w->phase==LIE_QPW_PREFILL_BEGIN) {
         lie_cuda_qwen_serial_prefill_options o={.abi_version=1,.struct_bytes=sizeof(o),.rows=w->rows,.mtp=1,
             .has_keep_at=1,.keep_at=w->keep_at,.tokens=w->tokens};
         lie_cuda_qwen_serial_prefill *f=NULL;lie_status r=lie_cuda_qwen_serial_prefill_begin(p,&o,&f,e);w->prefill=f;
-        if(r!=LIE_OK)return r;w->phase=LIE_QPW_PREFILL;return LIE_OK;
+        if(r!=LIE_OK)return r;
+        w->phase=LIE_QPW_PREFILL;
+        return LIE_OK;
     }
     if(w->phase==LIE_QPW_PREFILL) {
         if(w->prefill->phase!=LIE_QPREF_READY)return lie_cuda_qwen_serial_prefill_step(w->prefill,e);
@@ -76,11 +82,15 @@ static lie_status progress(lie_cuda_qwen_serial_prompt_warm *w,lie_error *e) {
     }
     if(w->phase==LIE_QPW_DROP_PREFILL) {
         lie_cuda_qwen_serial_prefill *f=w->prefill;lie_status r=lie_cuda_qwen_serial_prefill_close(&f,e);w->prefill=f;
-        if(r!=LIE_OK)return r;w->phase=LIE_QPW_DROP_SAMPLE;return LIE_OK;
+        if(r!=LIE_OK)return r;
+        w->phase=LIE_QPW_DROP_SAMPLE;
+        return LIE_OK;
     }
     if(w->phase==LIE_QPW_DROP_SAMPLE) {
         lie_cuda_qwen_serial_sample *s=w->sample;lie_status r=lie_cuda_qwen_serial_sample_close(&s,e);w->sample=s;
-        if(r!=LIE_OK)return r;w->phase=LIE_QPW_RESET;return LIE_OK;
+        if(r!=LIE_OK)return r;
+        w->phase=LIE_QPW_RESET;
+        return LIE_OK;
     }
     if(w->phase==LIE_QPW_RESET) {
         if(!w->reset_queued) {TRY(lie_cuda_qwen_serial_reset(p,e));w->reset_queued=1;}
@@ -119,7 +129,9 @@ lie_status lie_cuda_qwen_serial_prompt_warm_abort(lie_cuda_qwen_serial_prompt_wa
     TRY(checked(w,1,e));w->owner->prompt_warm_enter=1;lie_status r=abort_owned(w,e);w->owner->prompt_warm_enter=0;return r;
 }
 lie_status lie_cuda_qwen_serial_prompt_warm_close(lie_cuda_qwen_serial_prompt_warm **out,lie_error *e) {
-    if(!out)return fail(e,LIE_INVALID,"Missing original prompt warm handle");lie_cuda_qwen_serial_prompt_warm *w=*out;if(!w)return LIE_OK;
+    if(!out)return fail(e,LIE_INVALID,"Missing original prompt warm handle");
+    lie_cuda_qwen_serial_prompt_warm *w=*out;
+    if(!w)return LIE_OK;
     TRY(checked(w,1,e));lie_cuda_qwen_serial *p=w->owner;
     if(!lie_qser_destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_prompt_warm *)) ||
        (w->phase!=LIE_QPW_DONE && w->phase!=LIE_QPW_FAILED))return fail(e,LIE_INVALID,"Original prompt warm close retains startup work");

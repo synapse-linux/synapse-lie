@@ -9,7 +9,8 @@ static lie_status fail(lie_error *e,lie_status r,const char *s) {if(e)snprintf(e
 static int span(const void *p,uint64_t n,size_t a) {uintptr_t x=(uintptr_t)p;return x && !(x%a) && n<=SIZE_MAX && n<=UINTPTR_MAX-x;}
 static int overlap(const void *a,uint64_t n,const void *b,uint64_t m) {if(!a || !b || !n || !m)return 0;uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;return x<=y?y-x<n:x-y<m;}
 static lie_status checked(lie_cuda_qwen_serial_engine *g,uint32_t failed,lie_error *e) {
-    if(!g || !g->model)return fail(e,LIE_INVALID,"Missing original serial engine facade");TRY(lie_qser_owner(g->model,1,e));
+    if(!g || !g->model)return fail(e,LIE_INVALID,"Missing original serial engine facade");
+    TRY(lie_qser_owner(g->model,1,e));
     if(g->model->engine!=g || g->enter)return fail(e,LIE_INVALID,"Original serial engine is detached or reentered");
     if(!failed && (g->phase==LIE_QENGINE_FAILED || g->closing || g->model->phase==LIE_QSER_FAILED))
         return fail(e,LIE_BACKEND_FAILED,"Original serial engine is poisoned or closing");
@@ -76,25 +77,37 @@ static lie_status progress(lie_cuda_qwen_serial_engine *g,lie_error *e) {
         g->phase=LIE_QENGINE_GRAPHS;return LIE_OK;
     }
     if(g->phase==LIE_QENGINE_GRAPHS) {
-        if(g->options.graphs)TRY(lie_cuda_qwen_serial_graphs_enable(g->model,e));g->phase=LIE_QENGINE_WARM_BEGIN;return LIE_OK;
+        if(g->options.graphs)TRY(lie_cuda_qwen_serial_graphs_enable(g->model,e));
+        g->phase=LIE_QENGINE_WARM_BEGIN;
+        return LIE_OK;
     }
     if(g->phase==LIE_QENGINE_WARM_BEGIN) {
         lie_cuda_qwen_serial_prompt_warm *w=NULL;lie_status r=lie_cuda_qwen_serial_prompt_warm_create(g->model,&w,e);g->warm=w;
-        if(r!=LIE_OK)return r;g->phase=LIE_QENGINE_WARM;return LIE_OK;
+        if(r!=LIE_OK)return r;
+        g->phase=LIE_QENGINE_WARM;
+        return LIE_OK;
     }
     if(g->phase==LIE_QENGINE_WARM) {
-        if(g->warm->phase!=LIE_QPW_DONE)return lie_cuda_qwen_serial_prompt_warm_step(g->warm,e);g->phase=LIE_QENGINE_WARM_CLOSE;return LIE_OK;
+        if(g->warm->phase!=LIE_QPW_DONE)return lie_cuda_qwen_serial_prompt_warm_step(g->warm,e);
+        g->phase=LIE_QENGINE_WARM_CLOSE;
+        return LIE_OK;
     }
     if(g->phase==LIE_QENGINE_WARM_CLOSE) {
         lie_cuda_qwen_serial_prompt_warm *w=g->warm;lie_status r=lie_cuda_qwen_serial_prompt_warm_close(&w,e);g->warm=w;
-        if(r!=LIE_OK)return r;g->phase=LIE_QENGINE_REQUEST;return LIE_OK;
+        if(r!=LIE_OK)return r;
+        g->phase=LIE_QENGINE_REQUEST;
+        return LIE_OK;
     }
     if(g->phase==LIE_QENGINE_REQUEST) {
         lie_cuda_qwen_serial_request_options o=g->options.request;lie_cuda_qwen_serial_cache_markers m=g->markers;lie_cuda_qwen_serial_request *q=NULL;
         lie_status r=lie_cuda_qwen_serial_request_create(g->model,&o,g->has_markers?&m:NULL,&q,e);g->request=q;
-        if(r!=LIE_OK)return r;g->phase=LIE_QENGINE_READY;g->active=0;return LIE_OK;
+        if(r!=LIE_OK)return r;
+        g->phase=LIE_QENGINE_READY;
+        g->active=0;
+        return LIE_OK;
     }
-    if(g->phase==LIE_QENGINE_READY)return lie_cuda_qwen_serial_request_step(g->request,e);return LIE_OK;
+    if(g->phase==LIE_QENGINE_READY)return lie_cuda_qwen_serial_request_step(g->request,e);
+    return LIE_OK;
 }
 lie_status lie_cuda_qwen_serial_engine_step(lie_cuda_qwen_serial_engine *g,lie_error *e) {
     TRY(checked(g,0,e));g->enter=1;lie_status r=progress(g,e);g->enter=0;return r==LIE_OK?r:poison(g,r);
@@ -146,7 +159,10 @@ lie_status lie_cuda_qwen_serial_engine_abort(lie_cuda_qwen_serial_engine *g,lie_
     TRY(checked(g,1,e));g->enter=1;lie_status r=abort_owned(g,e);g->enter=0;return r;
 }
 lie_status lie_cuda_qwen_serial_engine_close(lie_cuda_qwen_serial_engine **out,lie_error *e) {
-    if(!out)return fail(e,LIE_INVALID,"Missing original engine handle");lie_cuda_qwen_serial_engine *g=*out;if(!g)return LIE_OK;TRY(checked(g,1,e));
+    if(!out)return fail(e,LIE_INVALID,"Missing original engine handle");
+    lie_cuda_qwen_serial_engine *g=*out;
+    if(!g)return LIE_OK;
+    TRY(checked(g,1,e));
     if(!lie_qser_destination(g->model,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_engine *)) ||
        (g->phase!=LIE_QENGINE_READY && g->phase!=LIE_QENGINE_FAILED))return fail(e,LIE_INVALID,"Original engine close retains startup work");
     if((g->phase==LIE_QENGINE_FAILED || g->model->phase==LIE_QSER_FAILED) && !g->aborted)TRY(lie_cuda_qwen_serial_engine_abort(g,e));

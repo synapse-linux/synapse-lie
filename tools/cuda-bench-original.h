@@ -34,12 +34,16 @@ static lie_status original_grammar_read(const char *path,size_t limit,char **out
     char extra;if(read(fd,&extra,1)!=0 || memchr(data,0,n))goto refused;
     if(close(fd)){fd=-1;goto refused;}*out=data;*bytes=n;return LIE_OK;
 refused:
-    if(fd>=0)close(fd);free(data);if(e)snprintf(e->message,sizeof(e->message),"Original grammar input must be a bounded nonempty regular file without NUL bytes");return LIE_INVALID;
+    if(fd>=0)close(fd);
+    free(data);
+    if(e)snprintf(e->message,sizeof(e->message),"Original grammar input must be a bounded nonempty regular file without NUL bytes");
+    return LIE_INVALID;
 }
 static lie_status original_tokenizer_read(const struct bench_options *o,size_t limit,char **out,size_t *bytes,lie_error *e) {
     if(!o->artifacts.tokenizer_info) {
         if(!o->grammar_tokenizer_info || !*o->grammar_tokenizer_info) {
-            if(e)snprintf(e->message,sizeof(e->message),"Original structured reply requires its TokenizerInfo artifact");return LIE_INVALID;
+            if(e)snprintf(e->message,sizeof(e->message),"Original structured reply requires its TokenizerInfo artifact");
+            return LIE_INVALID;
         }
         return original_grammar_read(o->grammar_tokenizer_info,limit,out,bytes,e);
     }
@@ -181,7 +185,10 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
             uint64_t admission_start=now_ns();
             lie_cuda_qwen_text_request text={1,sizeof(text),n,o->outputs,o->draft,0,ids,NULL};
             uint32_t accepted;ORIGINAL(lie_cuda_qwen_collective_admit_text(*owner,&text,b->slot+i,b->limits+i,b->cached+i,&accepted,&error),"original text and prefix admission");
-            if(!accepted)break;b->admitted[i]=1;b->user_for_slot[b->slot[i]]=i;b->emit[i]=(lie_original_emit){b,i};
+            if(!accepted)break;
+            b->admitted[i]=1;
+            b->user_for_slot[b->slot[i]]=i;
+            b->emit[i]=(lie_original_emit){b,i};
             ORIGINAL(original_drive(*owner,b,notice,0,LIE_QCOL_IDLE,&error),"original prefix restore retirement");b->prompt[i]=b->cached[i];
             if(o->logprobs) {
                 lie_probabilities_options probabilities={1,sizeof(probabilities),o->logprob_top,c->vocab,b->limits[i],n,(size_t)o->budget};

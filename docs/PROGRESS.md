@@ -1,23 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
-## Complete native build integration in progress — 2026-10-08
+## Complete native build linked — 2026-10-08
 
-The dedicated `.158` build now configures the actual CMake `synapse-lie-bench`
-target in Release/SM121 with GCC 13.3, CUDA 13.3, two jobs and `BUILD_TESTING=OFF`.
-The first attempts exposed strict-C17 statement-layout diagnostics, missing
-`enum` tags for CUDA capture types, missing imported assertion/launch/type
-declarations, and absent original dtype-aware `invoke` overloads. Corrections
-preserve the original arithmetic, add the missing original overloads and update
-the generating scripts. Macro pragmas and CUDA extended-lambda placement now
-use compiler-supported syntax. The build retains its strict warning flags.
+The actual CMake `synapse-lie-bench` target now compiles and links on dedicated
+`.158`: GCC 13.3, CUDA 13.3, Release/SM121, two jobs, `BUILD_TESTING=OFF`, native
+loading enabled and the embedded Python path disabled. Both r6 and r7 exit 0;
+r7 emits no warnings and preserves the r6 executable SHA-256
+`2641190b5154509ad537b2c157bc68e1b3ad1a41ba9c48a5bca89db5080c0bdd`.
+The ARM64 ELF needs CUDA, the C/C++ runtime and libm; no Python/Torch dependency
+appears in its direct dynamic dependency list. This is build evidence only.
 
-Evidence and actual exits are in `evidence/native-integrated-ecf60aaf-r1/`:
-initial and r2 builds exit 2; r3 is still compiling the unchanged HC write/norm
-unit under the existing host-local lease. Its discovered fixes are staged in
-source for the next incremental build. There is one persistent source/build
-tree, no model payload read, no GPU device exposed and no test execution.
-Whole-target linking, inference correctness and performance remain open.
+Integration fixes add missing C17 CUDA enum/struct tags, imported assertion and
+launch/type declarations, original dtype-aware cast overloads, valid macro and
+extended-lambda syntax, and internal linkage for the non-template top-k kernel
+shared by top-k/sort translation units. Numerical function bodies remain intact;
+compiler-diagnosed C statement layouts are split without changing expressions
+or their order. Extraction scripts and their generated metadata stay together.
+
+Raw logs/exits are in `evidence/native-integrated-ecf60aaf-r1/`; the initial
+through r5 failures and connection failures are retained. To collect all layout
+diagnostics in one build, r5-r7 use `-Wno-error=misleading-indentation`; all
+reported layout warnings are fixed by r7. Numerical compiler options stay.
+Changing global C flags invalidated mixed C/CUDA Makefile targets, so subsequent
+corrections retain one configuration and reuse unchanged objects. There is one
+persistent source/build tree, no model payload read, no GPU device exposed and
+no test execution. The next step is the grouped original/native comparison on
+the frozen profile and identical prepared IDs; numerical/performance acceptance
+remains open. No per-block test or further source-audit campaign is added.
 
 ## Conversion closure priority corrected — 2026-10-08
 

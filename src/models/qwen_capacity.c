@@ -46,7 +46,8 @@ lie_status lie_qwen_capacity_weight_plan(const lie_qwen_model_weights *model,uin
         const char *name=t->name;
         if(strstr(name,"vision") || strstr(name,".visual.") || (!mtp && (!strncmp(name,"mtp.",4) || strstr(name,".mtp."))))continue;
         if(strstr(name,".ngram_embedding.shard_") || ends(name,".ngram_embedding.trellis")) {
-            if(!add(&w.mapped,t->bytes))goto overflow;continue;
+            if(!add(&w.mapped,t->bytes))goto overflow;
+            continue;
         }
         uint64_t amount=dtype_bytes(t->dtype);if(!amount) {r=fail(e,LIE_INVALID,"Unknown capacity tensor dtype");goto done;}
         if(ends(name,".A_log") || ends(name,".dt_bias") || ends(name,".q_norm.weight") ||
@@ -54,12 +55,15 @@ lie_status lie_qwen_capacity_weight_plan(const lie_qwen_model_weights *model,uin
         for(uint32_t d=0;d<t->rank;++d) {
             uint64_t n=t->shape[d];
             if((t->dtype==LIE_WEIGHT_U32 || t->dtype==LIE_WEIGHT_I32) && t->rank>=2 && d==t->rank-2) {
-                if(n>UINT64_MAX-63)goto overflow;n=((n+63)/64)*64;
+                if(n>UINT64_MAX-63)goto overflow;
+                n=((n+63)/64)*64;
             }
-            if(n && amount>UINT64_MAX/n)goto overflow;amount*=n;
+            if(n && amount>UINT64_MAX/n)goto overflow;
+            amount*=n;
         }
         if(mtp && strstr(name,"lm_head.")) {if(amount>UINT64_MAX/2)goto overflow;amount*=2;}
-        if(!add(&w.resident,amount))goto overflow;if(amount>largest)largest=amount;
+        if(!add(&w.resident,amount))goto overflow;
+        if(amount>largest)largest=amount;
         if(!amount)continue;
         size_t length;const char *key=group_key(name,&length);size_t at=(size_t)hash(key,length)&(slots-1);
         while(groups[at].key && (groups[at].length!=length || memcmp(groups[at].key,key,length)))at=(at+1)&(slots-1);
@@ -67,7 +71,10 @@ lie_status lie_qwen_capacity_weight_plan(const lie_qwen_model_weights *model,uin
         if(!add(&groups[at].bytes,amount))goto overflow;
     }
     for(size_t i=0;i<slots;++i)if(groups[i].bytes>largest)largest=groups[i].bytes;
-    if(largest>UINT64_MAX/3)goto overflow;w.staging=3*largest;*out=w;goto done;
+    if(largest>UINT64_MAX/3)goto overflow;
+    w.staging=3*largest;
+    *out=w;
+    goto done;
 overflow:r=fail(e,LIE_RESOURCE_LIMIT,"Indexed capacity weight estimate overflows");
 done:free(groups);return r;
 }

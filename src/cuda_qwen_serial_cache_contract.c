@@ -39,7 +39,9 @@ uint32_t lie_qser_cache_longest(const lie_qser_cache_entry *entries,const uint32
     return best;
 }
 uint32_t lie_qser_cache_ancestors(const lie_qser_cache_entry *entries,const uint32_t *order,uint32_t count,uint32_t hit,uint32_t *out) {
-    if(hit==UINT32_MAX)return 0;const lie_qser_cache_entry *selected=entries+hit;uint32_t n=0;
+    if(hit==UINT32_MAX)return 0;
+    const lie_qser_cache_entry *selected=entries+hit;
+    uint32_t n=0;
     for(uint32_t i=0;i<count;++i) {const lie_qser_cache_entry *q=entries+order[i];
         if(q->count<selected->count && (!q->count || !memcmp(selected->ids,q->ids,(size_t)q->count*4)))out[n++]=order[i];
     }

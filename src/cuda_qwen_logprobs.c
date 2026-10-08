@@ -21,7 +21,8 @@ static lie_status close_profile(lie_cuda_qwen_collective *p,uint32_t i,lie_error
 lie_status lie_qcol_logprobs_close(lie_cuda_qwen_collective *p,lie_error *e) {
     if(p->active_capture){TRY(lie_cuda_logprob_capture_abort(p->active_capture,e));p->active_capture=NULL;}
     for(uint32_t i=0;i<p->options.slots;++i)TRY(lie_qcol_logprob_unbind(p,i,e));
-    for(uint32_t i=0;i<LIE_QCOL_SLOTS;++i)TRY(close_profile(p,i,e));return LIE_OK;
+    for(uint32_t i=0;i<LIE_QCOL_SLOTS;++i)TRY(close_profile(p,i,e));
+    return LIE_OK;
 }
 lie_status lie_cuda_qwen_requests_probabilities_bind(lie_cuda_qwen_collective *p,uint32_t slot,lie_probabilities *collector,const lie_cuda_logprob_lse_bundle *bundle,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));

@@ -3,7 +3,8 @@
  * Original PyTorch 9186a08b2c12b534aa935ca92e3f94834939c06a definitions.
  * BSD3 notice: third_party/pytorch-9186a08b2c-candidates/LICENSE.
  * NO ATen runtime. Public interfaces remain plain C17 borrowed spans.
- * Original numerical bodies retained; only uniform kernel guards are added. */
+ * Original numerical bodies retained; uniform guards and private linkage for
+ * the shared non-template kernel are added. */
 #ifndef LIE_CUDA_TOPK_PINNED_CUH
 #define LIE_CUDA_TOPK_PINNED_CUH
 #include <cuda_runtime.h>
@@ -920,7 +921,7 @@ __global__ void computeBlockDigitCounts(const uint32_t *lie_guard,
     counts[block_idx * RADIX_DIGITS + tidx] = digit_count;
   }
 }
-__global__ void computeDigitCumSum(const uint32_t *lie_guard,
+static __global__ void computeDigitCumSum(const uint32_t *lie_guard,
   short* counts,
   uint32_t* digit_cum_sum,
   uint32_t blocks_per_slice) {

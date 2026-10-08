@@ -91,7 +91,9 @@ typedef struct {const unsigned char *at,*end;char *out;size_t size,limit;} choic
 static void blanks(choice_reader *j) {while(j->at<j->end && (*j->at==' ' || *j->at=='\n' || *j->at=='\r' || *j->at=='\t'))++j->at;}
 static int emit(choice_reader *j,const void *s,size_t n) {
     if(n>j->limit-j->size)return 0;
-    if(j->out)memcpy(j->out+j->size,s,n);j->size+=n;return 1;
+    if(j->out)memcpy(j->out+j->size,s,n);
+    j->size+=n;
+    return 1;
 }
 static int hex4(choice_reader *j,uint32_t *value) {
     if(j->end-j->at<4)return 0;

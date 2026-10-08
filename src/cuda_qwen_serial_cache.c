@@ -8,12 +8,14 @@
 static lie_status fail(lie_error *e,lie_status r,const char *s) {if(e)snprintf(e->message,sizeof(e->message),"%s",s);return r;}
 static int overlap(const void *a,uint64_t n,const void *b,uint64_t m) {if(!a || !b || !n || !m)return 0;uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;return x<=y?y-x<n:x-y<m;}
 static lie_status checked(lie_cuda_qwen_serial_cache *c,uint32_t failed,lie_error *e) {
-    if(!c || !c->owner)return fail(e,LIE_INVALID,"Missing original serial cache owner");lie_cuda_qwen_serial *p=c->owner;
+    if(!c || !c->owner)return fail(e,LIE_INVALID,"Missing original serial cache owner");
+    lie_cuda_qwen_serial *p=c->owner;
     TRY(lie_qser_owner(p,1,e));
     if(p->cache!=c || p->cache_enter || p->prefill_enter)return fail(e,LIE_INVALID,"Original serial cache is detached or reentered");
     p->cache_enter=1;uint32_t own=c->prefill && p->prefill==c->prefill;if(own)p->prefill_enter=1;
     lie_status r=lie_qser_owner(p,failed,e);p->prefill_enter=0;p->cache_enter=0;if(r!=LIE_OK)return r;
-    if(!failed && (c->phase==LIE_QSCACHE_FAILED || c->closing))return fail(e,LIE_BACKEND_FAILED,"Original serial cache is poisoned or closing");return LIE_OK;
+    if(!failed && (c->phase==LIE_QSCACHE_FAILED || c->closing))return fail(e,LIE_BACKEND_FAILED,"Original serial cache is poisoned or closing");
+    return LIE_OK;
 }
 static lie_status poison(lie_cuda_qwen_serial_cache *c,lie_status r) {c->phase=LIE_QSCACHE_FAILED;return lie_qser_poison(c->owner,r);}
 static int order(const void *a,const void *b) {int32_t x=*(const int32_t *)a,y=*(const int32_t *)b;return x<y?-1:x>y;}
@@ -39,18 +41,25 @@ lie_status lie_cuda_qwen_serial_cache_create(lie_cuda_qwen_serial *p,const lie_c
     c->owner=p;c->sizes=sizes;c->phase=LIE_QSCACHE_IDLE;c->opener_count=c->opener_capacity=m->opener_count;c->assistant_count=m->assistant_count;
     base->reserved_metadata+=sizes.metadata_bytes;p->sizes.metadata_bytes+=sizes.metadata_bytes;p->cache=c;*out=c;
     c->keys=malloc((size_t)p->options.resources.capacity*(LIE_QSER_KEEP_SERIAL+1)*4);c->match=malloc(p->options.resources.capacity);
-    if(m->opener_count)c->openers=malloc((size_t)m->opener_count*4);if(m->assistant_count)c->assistant=malloc((size_t)m->assistant_count*4);
+    if(m->opener_count)c->openers=malloc((size_t)m->opener_count*4);
+    if(m->assistant_count)c->assistant=malloc((size_t)m->assistant_count*4);
     if(!c->keys || !c->match || (m->opener_count && !c->openers) || (m->assistant_count && !c->assistant))
         return poison(c,fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate original serial cache keys/markers/match mask"));
     for(unsigned i=0;i<LIE_QSER_KEEP_SERIAL+1;++i)c->entries[i].ids=c->keys+(uint64_t)i*p->options.resources.capacity;
     if(m->opener_count) {
         memcpy(c->openers,m->openers,(size_t)m->opener_count*4);qsort(c->openers,m->opener_count,4,order);uint32_t n=1;
-        for(uint32_t i=1;i<m->opener_count;++i)if(c->openers[i]!=c->openers[n-1])c->openers[n++]=c->openers[i];c->opener_count=n;
+        for(uint32_t i=1;i<m->opener_count;++i)if(c->openers[i]!=c->openers[n-1])c->openers[n++]=c->openers[i];
+        c->opener_count=n;
     }
-    if(m->assistant_count)memcpy(c->assistant,m->assistant,(size_t)m->assistant_count*4);return LIE_OK;
+    if(m->assistant_count)memcpy(c->assistant,m->assistant,(size_t)m->assistant_count*4);
+    return LIE_OK;
 }
 static lie_status close_kept(lie_cuda_qwen_serial_kept **out,lie_error *e) {
-    if(!*out)return LIE_OK;lie_cuda_qwen_serial_kept *s=*out;lie_status r=lie_cuda_qwen_serial_kept_close(&s,e);*out=s;return r;
+    if(!*out)return LIE_OK;
+    lie_cuda_qwen_serial_kept *s=*out;
+    lie_status r=lie_cuda_qwen_serial_kept_close(&s,e);
+    *out=s;
+    return r;
 }
 static lie_status drop(lie_cuda_qwen_serial_cache *c,uint32_t at,uint32_t defer,lie_error *e) {
     lie_qser_cache_entry *q=c->entries+at;lie_cuda_qwen_serial_kept *s=q->kept;if(!s)return LIE_OK;
@@ -110,7 +119,11 @@ static lie_status begin(lie_cuda_qwen_serial_cache *c,const lie_cuda_qwen_serial
         .resume=hit==UINT32_MAX?NULL:c->entries[hit].kept};
     lie_cuda_qwen_serial_prefill *f=NULL;lie_status r=lie_cuda_qwen_serial_prefill_begin(p,&o,&f,e);c->prefill=f;free(filtered);
     p->resources->reserved_metadata-=temporary;p->sizes.metadata_bytes-=temporary;
-    if(r!=LIE_OK)return r;c->cached=cached;c->point=0;c->phase=LIE_QSCACHE_PREFILL;p->cache_active=1;
+    if(r!=LIE_OK)return r;
+    c->cached=cached;
+    c->point=0;
+    c->phase=LIE_QSCACHE_PREFILL;
+    p->cache_active=1;
     ++c->lookups;if(hit!=UINT32_MAX)++c->hits;return LIE_OK;
 }
 lie_status lie_qser_cache_select(lie_cuda_qwen_serial_cache *c,const lie_cuda_qwen_serial_cache_prompt *w,lie_error *e) {
@@ -156,7 +169,8 @@ static lie_status remember(lie_cuda_qwen_serial_cache *c,const int32_t *ids,uint
     if(c->remembers==UINT64_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Original serial cache remember counter exhausted");
     uint32_t slot=UINT32_MAX,next[LIE_QSER_KEEP_SERIAL],count=0;
     for(uint32_t i=0;i<c->count;++i)if(c->entries[c->order[i]].kept==s) {
-        if(!same(c->entries+c->order[i],ids,n))return fail(e,LIE_INVALID,"Original kept State is already owned under another prefix");slot=c->order[i];
+        if(!same(c->entries+c->order[i],ids,n))return fail(e,LIE_INVALID,"Original kept State is already owned under another prefix");
+        slot=c->order[i];
     }
     if(slot==UINT32_MAX) {
         for(uint32_t i=0;i<LIE_QSER_KEEP_SERIAL+1;++i)if(!c->entries[i].kept) {slot=i;break;}
@@ -167,12 +181,14 @@ static lie_status remember(lie_cuda_qwen_serial_cache *c,const int32_t *ids,uint
     uint32_t selected[LIE_QSER_KEEP_SERIAL],length=0;
     for(uint32_t i=0;i<c->count;++i)if(!same(c->entries+c->order[i],ids,n))selected[length++]=c->order[i];
     uint32_t first=length>LIE_QSER_KEEP_SERIAL-1?length-(LIE_QSER_KEEP_SERIAL-1):0;
-    for(uint32_t i=first;i<length;++i)next[count++]=selected[i];next[count++]=slot;
+    for(uint32_t i=first;i<length;++i)next[count++]=selected[i];
+    next[count++]=slot;
     for(uint32_t i=0;i<c->count;++i) {uint32_t keep=0;for(uint32_t j=0;j<count;++j)keep|=c->order[i]==next[j];if(!keep)TRY(drop(c,c->order[i],1,e));}
     memcpy(c->order,next,(size_t)count*4);c->count=count;++c->remembers;return LIE_OK;
 }
 static lie_status progress(lie_cuda_qwen_serial_cache *c,lie_error *e) {
-    if(c->phase!=LIE_QSCACHE_PREFILL)return LIE_OK;lie_cuda_qwen_serial_prefill_status state;
+    if(c->phase!=LIE_QSCACHE_PREFILL)return LIE_OK;
+    lie_cuda_qwen_serial_prefill_status state;
     TRY(lie_cuda_qwen_serial_prefill_snapshot(c->prefill,&state,e));
     if(state.phase==LIE_QPREF_KEEP) {
         lie_cuda_qwen_serial_kept *s=NULL;uint32_t point=0;TRY(lie_cuda_qwen_serial_prefill_kept_take(c->prefill,&s,&point,e));
@@ -189,7 +205,8 @@ lie_status lie_cuda_qwen_serial_cache_output_get(lie_cuda_qwen_serial_cache *c,l
     if(c->phase!=LIE_QSCACHE_READY || !lie_qser_destination(c->owner,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_prefill_output)))
         return fail(e,LIE_INVALID,"Original serial cached prefill output is unfinished or aliased");
     c->owner->cache_enter=1;lie_status r=lie_cuda_qwen_serial_prefill_output_get(c->prefill,out,e);c->owner->cache_enter=0;
-    if(r==LIE_OK)c->phase=LIE_QSCACHE_BORROWED;return r;
+    if(r==LIE_OK)c->phase=LIE_QSCACHE_BORROWED;
+    return r;
 }
 lie_status lie_cuda_qwen_serial_cache_output_retire(lie_cuda_qwen_serial_cache *c,lie_cuda_completion_ticket point,uint32_t *ready,lie_error *e) {
     TRY(checked(c,0,e));
@@ -221,11 +238,14 @@ lie_status lie_cuda_qwen_serial_cache_abort(lie_cuda_qwen_serial_cache *c,lie_er
     c->phase=LIE_QSCACHE_FAILED;c->owner->cache_active=0;return LIE_OK;
 }
 static uint32_t prefill_pins(lie_cuda_qwen_serial_cache *c,lie_cuda_qwen_serial_kept *s) {
-    if(!c->prefill)return 0;lie_cuda_qwen_serial_prefill *f=c->prefill;
+    if(!c->prefill)return 0;
+    lie_cuda_qwen_serial_prefill *f=c->prefill;
     return (f->resume==s?f->resume_pinned:0)+(f->saved==s?f->saved_pinned:0);
 }
 lie_status lie_cuda_qwen_serial_cache_close(lie_cuda_qwen_serial_cache **out,lie_error *e) {
-    if(!out)return fail(e,LIE_INVALID,"Missing original serial cache handle");lie_cuda_qwen_serial_cache *c=*out;if(!c)return LIE_OK;
+    if(!out)return fail(e,LIE_INVALID,"Missing original serial cache handle");
+    lie_cuda_qwen_serial_cache *c=*out;
+    if(!c)return LIE_OK;
     TRY(checked(c,1,e));lie_cuda_qwen_serial *p=c->owner;
     if(!lie_qser_destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_cache *)) ||
        (c->prefill && !(p->phase==LIE_QSER_FAILED && p->drained)))

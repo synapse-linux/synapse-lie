@@ -33,7 +33,8 @@ static lie_status checked(lie_cuda_qwen_serial_fallback *f,uint32_t failed,lie_e
 }
 static lie_status poison(lie_cuda_qwen_serial_fallback *f,lie_status r) {f->phase=LIE_QFB_FAILED;return lie_qser_poison(f->twin?f->twin:f->primary,r);}
 static uint32_t eos(lie_cuda_qwen_serial_fallback *f) {
-    for(uint32_t i=0;i<f->primary->compute.c->eos_count;++i)if((uint32_t)f->first==f->primary->compute.c->eos[i])return 1;return 0;
+    for(uint32_t i=0;i<f->primary->compute.c->eos_count;++i)if((uint32_t)f->first==f->primary->compute.c->eos[i])return 1;
+    return 0;
 }
 lie_status lie_cuda_qwen_serial_fallback_create(lie_cuda_qwen_serial *p,const lie_cuda_qwen_serial_fallback_options *o,
     lie_cuda_qwen_serial_fallback **out,lie_error *e) {
@@ -97,7 +98,10 @@ static lie_status progress(lie_cuda_qwen_serial_fallback *f,lie_error *e) {
         /* Original self.serial is made on first use, outside prefill timing.
          * It has its own State and retains the primary's exact scratch/weights. */
         lie_cuda_qwen_serial *p=NULL;lie_status r=lie_cuda_qwen_serial_twin(f->primary,&p,e);f->twin=p;
-        if(p)p->fallback=f;if(r!=LIE_OK)return r;f->phase=LIE_QFB_SAMPLE;return LIE_OK;
+        if(p)p->fallback=f;
+        if(r!=LIE_OK)return r;
+        f->phase=LIE_QFB_SAMPLE;
+        return LIE_OK;
     }
     lie_cuda_qwen_serial *p=f->twin;
     if(f->phase==LIE_QFB_SAMPLE) {
@@ -105,12 +109,16 @@ static lie_status progress(lie_cuda_qwen_serial_fallback *f,lie_error *e) {
         if(f->pending_grammar) {TRY(lie_grammar_release(o.grammar,e));f->pending_grammar=0;}
         if(f->pending_probabilities) {TRY(lie_probabilities_release(o.probabilities,e));f->pending_probabilities=0;}
         lie_status r=lie_cuda_qwen_serial_sample_create(p,&o,&s,e);f->sample=s;
-        if(r!=LIE_OK)return r;f->phase=LIE_QFB_DECODER;return LIE_OK;
+        if(r!=LIE_OK)return r;
+        f->phase=LIE_QFB_DECODER;
+        return LIE_OK;
     }
     if(f->phase==LIE_QFB_DECODER) {
         lie_cuda_qwen_serial_decode_options o={1,sizeof(o),f->options.maximum_tokens,0,0};lie_cuda_qwen_serial_decode *d=NULL;
         lie_status r=lie_cuda_qwen_serial_decode_create(p,&o,&d,e);f->decode=d;
-        if(r!=LIE_OK)return r;f->phase=LIE_QFB_PREFILL_BEGIN;return LIE_OK;
+        if(r!=LIE_OK)return r;
+        f->phase=LIE_QFB_PREFILL_BEGIN;
+        return LIE_OK;
     }
     if(f->phase==LIE_QFB_PREFILL_BEGIN) {
         TRY(now(&f->start_ns,e));
@@ -118,7 +126,9 @@ static lie_status progress(lie_cuda_qwen_serial_fallback *f,lie_error *e) {
          * stops/callback/cache. The actual reply grammar/capture are preserved. */
         lie_cuda_qwen_serial_prefill_options o={.abi_version=1,.struct_bytes=sizeof(o),.rows=f->rows,.tokens=f->tokens};
         lie_cuda_qwen_serial_prefill *q=NULL;lie_status r=lie_cuda_qwen_serial_prefill_begin(p,&o,&q,e);f->prefill=q;
-        if(r!=LIE_OK)return r;f->phase=LIE_QFB_PREFILL;return LIE_OK;
+        if(r!=LIE_OK)return r;
+        f->phase=LIE_QFB_PREFILL;
+        return LIE_OK;
     }
     if(f->phase==LIE_QFB_PREFILL) {
         if(f->prefill->phase!=LIE_QPREF_READY)return lie_cuda_qwen_serial_prefill_step(f->prefill,e);
@@ -139,7 +149,8 @@ static lie_status progress(lie_cuda_qwen_serial_fallback *f,lie_error *e) {
     }
     if(f->phase==LIE_QFB_EMIT_FIRST) {
         uint32_t stop=0;const int32_t first=f->first;TRY(emit(f,&first,1,&stop,e));
-        if(stop>1)return fail(e,LIE_INVALID,"Original first-token callback stop must be zero or one");f->callback_stopped=stop;
+        if(stop>1)return fail(e,LIE_INVALID,"Original first-token callback stop must be zero or one");
+        f->callback_stopped=stop;
         if(stop || (f->request.stop_eos && eos(f)) || f->count<=1) {
             TRY(lie_qser_first_finish(p,e));f->phase=LIE_QFB_DONE;f->active=0;return LIE_OK;
         }
@@ -211,7 +222,9 @@ lie_status lie_cuda_qwen_serial_fallback_abort(lie_cuda_qwen_serial_fallback *f,
     TRY(checked(f,1,e));f->enter=1;lie_status r=abort_owned(f,e);f->enter=0;return r;
 }
 lie_status lie_cuda_qwen_serial_fallback_close(lie_cuda_qwen_serial_fallback **out,lie_error *e) {
-    if(!out)return fail(e,LIE_INVALID,"Missing original fallback handle");lie_cuda_qwen_serial_fallback *f=*out;if(!f)return LIE_OK;
+    if(!out)return fail(e,LIE_INVALID,"Missing original fallback handle");
+    lie_cuda_qwen_serial_fallback *f=*out;
+    if(!f)return LIE_OK;
     TRY(checked(f,1,e));
     if(!lie_qser_destination(f->primary,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_fallback *)) || f->borrowed ||
        (f->phase!=LIE_QFB_IDLE && f->phase!=LIE_QFB_DONE && f->phase!=LIE_QFB_FAILED))

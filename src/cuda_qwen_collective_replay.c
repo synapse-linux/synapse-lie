@@ -9,7 +9,8 @@
 #include <string.h>
 #define TRY(x) do {lie_status r_=(x);if(r_!=LIE_OK)return r_;} while(0)
 static lie_status fail(lie_error *e,lie_status r,const char *m) {
-    if(e)snprintf(e->message,sizeof(e->message),"%s",m);return r;
+    if(e)snprintf(e->message,sizeof(e->message),"%s",m);
+    return r;
 }
 static lie_status broken(lie_cuda_qwen_collective *p,lie_error *e,const char *m) {
     p->phase=LIE_QCOL_FAILED;return fail(e,LIE_BACKEND_FAILED,m);

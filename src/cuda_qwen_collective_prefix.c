@@ -10,7 +10,8 @@
 #include <string.h>
 #define TRY(x) do {lie_status r_=(x);if(r_!=LIE_OK)return r_;} while(0)
 static lie_status fail(lie_error *e,lie_status r,const char *m) {
-    if(e)snprintf(e->message,sizeof(e->message),"%s",m);return r;
+    if(e)snprintf(e->message,sizeof(e->message),"%s",m);
+    return r;
 }
 static lie_status result(cudaError_t r,lie_error *e) {
     return r==cudaSuccess?LIE_OK:fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(r));
@@ -113,7 +114,9 @@ static void history(lie_cuda_qwen_collective *p,lie_qcol_snapshot *s) {
     for(uint32_t j=0;j<n;++j){int64_t at=(int64_t)s->row-n+j;s->history[j]=at>=0?ids[at]:before[n+at];}
 }
 static lie_status clone(lie_cuda_qwen_collective *p,lie_cuda_span src,lie_cuda_span *dst,lie_error *e) {
-    if(!src.bytes)return LIE_OK;TRY(lie_qcol_allocate(p,src.bytes,dst,e));return copy(p,*dst,src,src.bytes,e);
+    if(!src.bytes)return LIE_OK;
+    TRY(lie_qcol_allocate(p,src.bytes,dst,e));
+    return copy(p,*dst,src,src.bytes,e);
 }
 lie_status lie_qcol_checkpoints_prepare(lie_cuda_qwen_collective *p,lie_error *e) {
     if(p->checkpoint_prepared)return LIE_OK;
@@ -157,7 +160,8 @@ static lie_status busy(lie_cuda_qwen_collective *p,uint32_t slot,uint32_t *out,l
     *out=status.phase==LIE_CACHE_SLOT_LIVE || status.phase==LIE_CACHE_SLOT_FILLING;return LIE_OK;
 }
 static uint32_t has_slot(const lie_cuda_qwen_collective *p,uint32_t slot) {
-    for(uint32_t i=0;i<p->prefix_count;++i)if(p->prefixes[i].slot==slot)return 1;return 0;
+    for(uint32_t i=0;i<p->prefix_count;++i)if(p->prefixes[i].slot==slot)return 1;
+    return 0;
 }
 static lie_status remember(lie_cuda_qwen_collective *p,lie_qcol_snapshot *s,uint32_t slot,const int32_t *prefix,lie_error *e) {
     uint32_t n=s->position,gone[LIE_QCOL_KEPT+1],gn=0;
@@ -232,7 +236,8 @@ static lie_status best(lie_cuda_qwen_collective *p,const int32_t *prompt,uint32_
 }
 static uint32_t longer(const lie_cuda_qwen_collective *p,uint32_t at) {
     const lie_qcol_prefix *k=p->prefixes+at;
-    for(uint32_t i=0;i<p->prefix_count;++i)if(p->prefixes[i].slot==k->slot && p->prefixes[i].count>k->count)return 1;return 0;
+    for(uint32_t i=0;i<p->prefix_count;++i)if(p->prefixes[i].slot==k->slot && p->prefixes[i].count>k->count)return 1;
+    return 0;
 }
 static lie_status slot_for(lie_cuda_qwen_collective *p,const lie_cuda_qwen_text_request *request,uint32_t *out,lie_qcol_snapshot **resume,lie_error *e) {
     uint32_t b=UINT32_MAX;lie_cache_policy_status policy;TRY(lie_cache_policy_snapshot(p->policy,&policy,e));

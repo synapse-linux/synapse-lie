@@ -36,7 +36,8 @@ static lie_status owner(lie_cuda_mapped_sample *p,uint32_t failed,lie_error *e) 
     if(!p)return fail(e,LIE_INVALID,"Missing mapped sampling owner");
     if(!pthread_equal(p->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Mapped sampling belongs to another thread");
     int d;TRY(result(cudaGetDevice(&d),e));if(d!=p->device)return fail(e,LIE_WRONG_OWNER,"Mapped sampling belongs to another device");
-    if(!failed && p->phase==FAILED)return fail(e,LIE_BACKEND_FAILED,"Mapped sampling is poisoned");return LIE_OK;
+    if(!failed && p->phase==FAILED)return fail(e,LIE_BACKEND_FAILED,"Mapped sampling is poisoned");
+    return LIE_OK;
 }
 static uint64_t aligned(uint64_t n) {return (n+255)&~UINT64_C(255);}
 static void grow(uint64_t *n,uint64_t value) {if(*n<value)*n=value;}
@@ -158,9 +159,11 @@ lie_status lie_cuda_mapped_sample_begin(lie_cuda_mapped_sample *p,lie_cuda_span 
     } else {
         r=lie_cuda_pointwise_enqueue(&p->cast,e);if(r==LIE_OK)r=lie_cuda_topk_enqueue(&p->topk,e);
         if(r==LIE_OK)r=result(cudaMemcpyAsync(host(p,0,(uint64_t)p->k*4).data,p->topk.values.data,(size_t)p->k*4,cudaMemcpyDeviceToHost,p->stream),e);
-        if(r==LIE_OK)r=arm(p,e);if(r==LIE_OK)p->phase=VALUES;
+        if(r==LIE_OK)r=arm(p,e);
+        if(r==LIE_OK)p->phase=VALUES;
     }
-    if(r!=LIE_OK)p->phase=FAILED;return r;
+    if(r!=LIE_OK)p->phase=FAILED;
+    return r;
 }
 lie_status lie_cuda_mapped_sample_observe(lie_cuda_mapped_sample *p,uint32_t *ready,lie_error *e) {
     TRY(owner(p,0,e));
@@ -194,13 +197,18 @@ lie_status lie_cuda_mapped_sample_abort(lie_cuda_mapped_sample *p,lie_error *e) 
         if(p->ticket.owner) {
             lie_cuda_completion_state s;TRY(lie_cuda_completion_snapshot(p->completion,&s,e));
             if(s.phase!=LIE_CUDA_COMPLETION_FAILED){uint32_t done;TRY(lie_cuda_completion_observe(p->completion,p->ticket,&done,e));
-                if(!done)return fail(e,LIE_BACKEND_FAILED,"Drained mapped sample is not ready");TRY(lie_cuda_completion_retire(p->completion,p->ticket,e));}
+                if(!done)return fail(e,LIE_BACKEND_FAILED,"Drained mapped sample is not ready");
+                TRY(lie_cuda_completion_retire(p->completion,p->ticket,e));
+                }
         }
     }
     p->ticket=(lie_cuda_completion_ticket){0};p->needs_drain=0;p->phase=FAILED;return LIE_OK;
 }
 lie_status lie_cuda_mapped_sample_close(lie_cuda_mapped_sample **out,lie_error *e) {
-    if(!out)return fail(e,LIE_INVALID,"Missing mapped sample close handle");lie_cuda_mapped_sample *p=*out;if(!p)return LIE_OK;TRY(owner(p,1,e));
+    if(!out)return fail(e,LIE_INVALID,"Missing mapped sample close handle");
+    lie_cuda_mapped_sample *p=*out;
+    if(!p)return LIE_OK;
+    TRY(owner(p,1,e));
     if(p->needs_drain || (p->phase!=IDLE && p->phase!=READY && p->phase!=FAILED))return fail(e,LIE_INVALID,"Mapped sampling still owns queued loans");
     if(p->arena.data){TRY(lie_cuda_memory_retire(p->memory,(lie_cache_buffer){p->arena.data,p->arena.bytes},e));p->arena=(lie_cuda_span){0};}
     if(p->host.data){TRY(result(cudaFreeHost(p->host.data),e));p->host=(lie_cuda_span){0};}

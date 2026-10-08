@@ -51,9 +51,17 @@ def generate(root):
             result = result[:opened + 1] + 'const uint32_t *lie_guard,' + separator + result[opened + 1:]
             body = result.index('{', opened)
             result = result[:body + 1] + '\n  if (*lie_guard) return;\n' + result[body + 1:]
+        local_linkage = kernel and needle == '__global__ void computeDigitCumSum('
+        if local_linkage:
+            # This non-template kernel is included by both top-k and sort.
+            # Keep its CUDA/host stub private to each translation unit.
+            result = result.replace('__global__ void computeDigitCumSum(',
+                                    'static __global__ void computeDigitCumSum(', 1)
         records.append({'path': full, 'needle': needle, 'kernel_guard_added': kernel,
                         'original_sha256': hashlib.sha256(original.encode()).hexdigest(),
                         'materialized_sha256': hashlib.sha256(result.encode()).hexdigest()})
+        if local_linkage:
+            records[-1]['internal_linkage_added'] = True
         return result
 
     device = 'cuda/DeviceUtils.cuh'
@@ -66,7 +74,8 @@ def generate(root):
  * Original PyTorch 9186a08b2c12b534aa935ca92e3f94834939c06a definitions.
  * BSD3 notice: third_party/pytorch-9186a08b2c-candidates/LICENSE.
  * NO ATen runtime. Public interfaces remain plain C17 borrowed spans.
- * Original numerical bodies retained; only uniform kernel guards are added. */
+ * Original numerical bodies retained; uniform guards and private linkage for
+ * the shared non-template kernel are added. */
 #ifndef LIE_CUDA_TOPK_PINNED_CUH
 #define LIE_CUDA_TOPK_PINNED_CUH
 #include <cuda_runtime.h>

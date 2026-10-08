@@ -130,7 +130,8 @@ lie_status lie_qser_graph_step(lie_cuda_qwen_serial *p,uint32_t mtp,uint32_t *re
 }
 lie_status lie_qser_graph_abort(lie_cuda_qwen_serial *p,lie_error *e) {
     lie_qser_graphs *g=p->graphs;if(!g)return LIE_OK;
-    if(g->runtime)TRY(lie_cuda_graph_context_abort(g->runtime,e));g->capture_open=0;
+    if(g->runtime)TRY(lie_cuda_graph_context_abort(g->runtime,e));
+    g->capture_open=0;
     if(g->frontier_owned) {
         lie_cuda_completion_state cs;TRY(lie_cuda_completion_snapshot(p->compute.completion,&cs,e));
         if(cs.phase!=LIE_CUDA_COMPLETION_FAILED) {

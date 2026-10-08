@@ -12,7 +12,9 @@ static lie_status result(cudaError_t r,lie_error *e) {return r==cudaSuccess?LIE_
 static lie_cuda_qwen_serial *family(lie_cuda_qwen_serial *p) {return p->parent?p->parent:p;}
 static lie_cuda_span guard(lie_cuda_qwen_serial *p) {return lie_qcol_slice(p->compute.batch[0].flags[0],0,4);}
 static int overlap(const void *a,uint64_t n,const void *b,uint64_t m) {
-    if(!a || !b || !n || !m)return 0;uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;return x<=y?y-x<n:x-y<m;
+    if(!a || !b || !n || !m)return 0;
+    uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;
+    return x<=y?y-x<n:x-y<m;
 }
 static lie_status copy(lie_cuda_qwen_serial *p,lie_cuda_span dst,lie_cuda_span src,uint64_t bytes,lie_error *e) {
     if(!bytes)return LIE_OK;
@@ -20,14 +22,17 @@ static lie_status copy(lie_cuda_qwen_serial *p,lie_cuda_span dst,lie_cuda_span s
     p->drained=0;return result(cudaMemcpyAsync(dst.data,src.data,(size_t)bytes,cudaMemcpyDeviceToDevice,p->compute.stream),e);
 }
 static lie_status clone(lie_cuda_qwen_serial *p,lie_cuda_span src,lie_cuda_span *dst,lie_error *e) {
-    if(!src.bytes)return LIE_OK;TRY(lie_qcol_allocate(&p->compute,src.bytes,dst,e));return copy(p,*dst,src,src.bytes,e);
+    if(!src.bytes)return LIE_OK;
+    TRY(lie_qcol_allocate(&p->compute,src.bytes,dst,e));
+    return copy(p,*dst,src,src.bytes,e);
 }
 static lie_status checked(lie_cuda_qwen_serial_kept *s,uint32_t failed,lie_error *e) {
     if(!s || !s->owner)return fail(e,LIE_INVALID,"Missing original serial kept-State owner");
     TRY(lie_qser_owner(s->owner,failed,e));
     lie_cuda_qwen_serial_kept *at=s->owner->kept;while(at && at!=s)at=at->next;
     if(!at)return fail(e,LIE_INVALID,"Original serial kept-State handle is not retained by its parent");
-    if(!failed && s->closing)return fail(e,LIE_BACKEND_FAILED,"Original serial kept-State cleanup is unfinished");return LIE_OK;
+    if(!failed && s->closing)return fail(e,LIE_BACKEND_FAILED,"Original serial kept-State cleanup is unfinished");
+    return LIE_OK;
 }
 static lie_status current(lie_cuda_qwen_serial_kept *s,lie_error *e) {
     TRY(checked(s,0,e));lie_cuda_qwen_serial *p=s->owner;
@@ -134,7 +139,8 @@ static lie_status eligible(lie_cuda_qwen_serial *p,lie_error *e) {
        p->mtp_phase!=LIE_QSER_MTP_IDLE || p->warm_active || p->finish_queued)
         return fail(e,LIE_INVALID,"Original serial State restore retains numerical or output consumers");
     lie_cuda_completion_state cs;TRY(lie_cuda_completion_snapshot(p->compute.completion,&cs,e));
-    if(cs.phase!=LIE_CUDA_COMPLETION_IDLE)return fail(e,LIE_INVALID,"Original serial State restore requires retired external completion owners");return LIE_OK;
+    if(cs.phase!=LIE_CUDA_COMPLETION_IDLE)return fail(e,LIE_INVALID,"Original serial State restore requires retired external completion owners");
+    return LIE_OK;
 }
 static lie_status restore(lie_cuda_qwen_serial *p,const lie_cuda_qwen_serial_kept *s,lie_error *e) {
     lie_cuda_qwen_slot_view *st=p->resources->state->views;
@@ -212,7 +218,9 @@ lie_status lie_qser_kept_close_admit(lie_cuda_qwen_serial_kept *s,uint32_t relea
     return LIE_OK;
 }
 lie_status lie_cuda_qwen_serial_kept_close(lie_cuda_qwen_serial_kept **out,lie_error *e) {
-    if(!out)return fail(e,LIE_INVALID,"Missing original serial kept-State handle");lie_cuda_qwen_serial_kept *s=*out;if(!s)return LIE_OK;
+    if(!out)return fail(e,LIE_INVALID,"Missing original serial kept-State handle");
+    lie_cuda_qwen_serial_kept *s=*out;
+    if(!s)return LIE_OK;
     TRY(checked(s,1,e));lie_cuda_qwen_serial *p=s->owner;
     if(!lie_qser_destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_kept *)))return fail(e,LIE_INVALID,"Original serial kept-State close destination aliases retained storage");
     TRY(lie_qser_kept_close_admit(s,0,e));

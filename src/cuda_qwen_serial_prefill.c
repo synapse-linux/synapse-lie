@@ -9,7 +9,9 @@
 static lie_status fail(lie_error *e,lie_status r,const char *s) {if(e)snprintf(e->message,sizeof(e->message),"%s",s);return r;}
 static lie_status result(cudaError_t r,lie_error *e) {return r==cudaSuccess?LIE_OK:fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(r));}
 static int overlap(const void *a,uint64_t n,const void *b,uint64_t m) {
-    if(!a || !b || !n || !m)return 0;uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;return x<=y?y-x<n:x-y<m;
+    if(!a || !b || !n || !m)return 0;
+    uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;
+    return x<=y?y-x<n:x-y<m;
 }
 static lie_cuda_qwen_serial_resources *family(lie_cuda_qwen_serial *p) {return p->parent?p->parent->resources:p->resources;}
 static lie_cuda_span guard(lie_cuda_qwen_serial *p) {return lie_qcol_slice(p->compute.batch[0].flags[0],0,4);}
@@ -18,14 +20,16 @@ static lie_status checked(lie_cuda_qwen_serial_prefill *f,uint32_t failed,lie_er
     lie_cuda_qwen_serial *p=f->owner;TRY(lie_qser_owner(p,1,e));
     if(p->prefill!=f || p->prefill_enter)return fail(e,LIE_INVALID,"Original serial prefill is detached or reentered");
     p->prefill_enter=1;lie_status r=lie_qser_owner(p,failed,e);p->prefill_enter=0;if(r!=LIE_OK)return r;
-    if(!failed && (f->phase==LIE_QPREF_FAILED || f->closing))return fail(e,LIE_BACKEND_FAILED,"Original serial prefill is poisoned or closing");return LIE_OK;
+    if(!failed && (f->phase==LIE_QPREF_FAILED || f->closing))return fail(e,LIE_BACKEND_FAILED,"Original serial prefill is poisoned or closing");
+    return LIE_OK;
 }
 static lie_status poison(lie_cuda_qwen_serial_prefill *f,lie_status r) {
     f->phase=LIE_QPREF_FAILED;return lie_qser_poison(f->owner,r);
 }
 static int order(const void *a,const void *b) {uint32_t x=*(const uint32_t *)a,y=*(const uint32_t *)b;return x<y?-1:x>y;}
 static int retained(lie_cuda_qwen_serial *p,lie_cuda_qwen_serial_kept *s) {
-    for(lie_cuda_qwen_serial_kept *q=p->kept;q;q=q->next)if(q==s)return 1;return 0;
+    for(lie_cuda_qwen_serial_kept *q=p->kept;q;q=q->next)if(q==s)return 1;
+    return 0;
 }
 lie_status lie_cuda_qwen_serial_prefill_begin(lie_cuda_qwen_serial *p,const lie_cuda_qwen_serial_prefill_options *o,
     lie_cuda_qwen_serial_prefill **out,lie_error *e) {
@@ -78,7 +82,8 @@ lie_status lie_cuda_qwen_serial_prefill_begin(lie_cuda_qwen_serial *p,const lie_
     for(uint32_t i=0;i<o->stop_count;++i)if(o->stops[i]>(int64_t)start && o->stops[i]<(int64_t)o->rows)f->stops[f->stop_count++]=(uint32_t)o->stops[i];
     if(f->stop_count) {
         qsort(f->stops,f->stop_count,sizeof(*f->stops),order);uint32_t n=1;
-        for(uint32_t i=1;i<f->stop_count;++i)if(f->stops[i]!=f->stops[n-1])f->stops[n++]=f->stops[i];f->stop_count=n;
+        for(uint32_t i=1;i<f->stop_count;++i)if(f->stops[i]!=f->stops[n-1])f->stops[n++]=f->stops[i];
+        f->stop_count=n;
     }
     return LIE_OK;
 }
@@ -89,7 +94,11 @@ static lie_status clone(lie_cuda_qwen_serial_prefill *f,lie_cuda_span source,lie
     return result(cudaMemcpyAsync(out->data,source.data,(size_t)source.bytes,cudaMemcpyDeviceToDevice,p->compute.stream),e);
 }
 static lie_status close_kept(lie_cuda_qwen_serial_kept **s,lie_error *e) {
-    if(!*s)return LIE_OK;lie_cuda_qwen_serial_kept *q=*s;lie_status r=lie_cuda_qwen_serial_kept_close(&q,e);*s=q;return r;
+    if(!*s)return LIE_OK;
+    lie_cuda_qwen_serial_kept *q=*s;
+    lie_status r=lie_cuda_qwen_serial_kept_close(&q,e);
+    *s=q;
+    return r;
 }
 static lie_status saved_drop(lie_cuda_qwen_serial_prefill *f,lie_error *e) {
     if(f->saved_pinned) {--f->saved->pins;f->saved_pinned=0;}
@@ -146,7 +155,10 @@ static lie_status chunk_commit(lie_cuda_qwen_serial_prefill *f,lie_error *e) {
     if(f->chunks==UINT64_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Original serial prefill chunk counter is exhausted");
     ++f->chunks;f->start=f->end;f->main_streams=(lie_cuda_span){0};
     if(f->pending && f->options.emit_kept) {f->phase=LIE_QPREF_KEEP;return LIE_OK;}
-    if(f->pending!=f->saved)TRY(close_kept(&f->pending,e));f->pending=NULL;next_phase(f);return LIE_OK;
+    if(f->pending!=f->saved)TRY(close_kept(&f->pending,e));
+    f->pending=NULL;
+    next_phase(f);
+    return LIE_OK;
 }
 static lie_status progress(lie_cuda_qwen_serial_prefill *f,lie_error *e) {
     lie_cuda_qwen_serial *p=f->owner;
@@ -203,7 +215,9 @@ lie_status lie_cuda_qwen_serial_prefill_output_retire(lie_cuda_qwen_serial_prefi
     if(f->phase!=LIE_QPREF_BORROWED || !f->borrowed || !lie_qser_destination(p,ready,sizeof(*ready),_Alignof(uint32_t)))
         return fail(e,LIE_INVALID,"Original serial prefill has no retained first-token consumer");
     uint32_t done=0;lie_status r=lie_qser_completed(p,point,f->frontier_generation,f->frontier_completed,&done,e);
-    if(r!=LIE_OK)return r==LIE_INVALID?r:poison(f,r);*ready=done;if(!done)return LIE_OK;
+    if(r!=LIE_OK)return r==LIE_INVALID?r:poison(f,r);
+    *ready=done;
+    if(!done)return LIE_OK;
     uint32_t status;memcpy(&status,p->compute.pinned.data,4);
     if(status) {*ready=0;return poison(f,fail(e,LIE_BACKEND_FAILED,"Original serial prefill guard rejected queued work"));}
     f->borrowed=0;f->phase=LIE_QPREF_DONE;p->prefill_active=0;return LIE_OK;
@@ -243,7 +257,9 @@ static int retained_kept_consumer(lie_cuda_qwen_serial_prefill *f) {
     return 0;
 }
 lie_status lie_cuda_qwen_serial_prefill_close(lie_cuda_qwen_serial_prefill **out,lie_error *e) {
-    if(!out)return fail(e,LIE_INVALID,"Missing original serial prefill handle");lie_cuda_qwen_serial_prefill *f=*out;if(!f)return LIE_OK;
+    if(!out)return fail(e,LIE_INVALID,"Missing original serial prefill handle");
+    lie_cuda_qwen_serial_prefill *f=*out;
+    if(!f)return LIE_OK;
     TRY(checked(f,1,e));lie_cuda_qwen_serial *p=f->owner;
     if(!lie_qser_destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_prefill *)) || f->draft_pins || live_source(f) || retained_kept_consumer(f) ||
        (f->phase!=LIE_QPREF_DONE && !(p->phase==LIE_QSER_FAILED && p->drained)))

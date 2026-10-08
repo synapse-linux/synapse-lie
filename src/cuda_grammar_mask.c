@@ -32,7 +32,8 @@ static lie_status owner(lie_cuda_grammar_mask *p,uint32_t failed,lie_error *e) {
     if(!p)return fail(e,LIE_INVALID,"Missing original grammar mask owner");
     if(!pthread_equal(p->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Original grammar mask belongs to another owner thread");
     if(p->device>=0){int device;TRY(result(cudaGetDevice(&device),e));if(device!=p->device)return fail(e,LIE_WRONG_OWNER,"Original grammar mask belongs to another CUDA device");}
-    if(p->state.phase==LIE_GMASK_FAILED && !failed)return fail(e,LIE_BACKEND_FAILED,"Original grammar mask owner is failed");return LIE_OK;
+    if(p->state.phase==LIE_GMASK_FAILED && !failed)return fail(e,LIE_BACKEND_FAILED,"Original grammar mask owner is failed");
+    return LIE_OK;
 }
 static lie_cuda_span lane(lie_cuda_grammar_mask *p,uint32_t role,uint64_t n) {
     return n && p->arena.data && n<=p->bytes[role]?(lie_cuda_span){(char *)p->arena.data+p->offsets[role],n}:(lie_cuda_span){0};
@@ -163,7 +164,9 @@ lie_status lie_cuda_grammar_mask_take(lie_cuda_grammar_mask *p,lie_error *e) {
     TRY(owner(p,0,e));if(p->state.phase!=LIE_GMASK_SUBMITTED || p->ticket.owner)return fail(e,LIE_INVALID,"Original grammar mask is not submitted");
     if(p->state.needs_drain){lie_cuda_completion_state bridge;TRY(lie_cuda_completion_snapshot(p->completion,&bridge,e));
         if(bridge.phase!=LIE_CUDA_COMPLETION_IDLE || bridge.generation<=p->state.handoff_generation)
-            return fail(e,LIE_INVALID,"Original grammar mask requires a newer checked parent completion");++p->state.completed_masks;}
+            return fail(e,LIE_INVALID,"Original grammar mask requires a newer checked parent completion");
+        ++p->state.completed_masks;
+    }
     p->state.needs_drain=0;p->state.phase=LIE_GMASK_IDLE;p->logits=p->guard=(lie_cuda_span){0};return LIE_OK;
 }
 lie_status lie_cuda_grammar_mask_snapshot(lie_cuda_grammar_mask *p,lie_cuda_grammar_mask_status *out,lie_error *e) {
@@ -180,11 +183,16 @@ lie_status lie_cuda_grammar_mask_abort(lie_cuda_grammar_mask *p,lie_error *e) {
     TRY(owner(p,1,e));if(p->state.needs_drain){TRY(result(cudaStreamSynchronize(p->stream),e));
         if(p->ticket.owner){lie_cuda_completion_state bridge;TRY(lie_cuda_completion_snapshot(p->completion,&bridge,e));
             if(bridge.phase!=LIE_CUDA_COMPLETION_FAILED){uint32_t done;TRY(lie_cuda_completion_observe(p->completion,p->ticket,&done,e));
-                if(!done)return fail(e,LIE_BACKEND_FAILED,"Drained original grammar mask is not ready");TRY(lie_cuda_completion_retire(p->completion,p->ticket,e));}}}
+                if(!done)return fail(e,LIE_BACKEND_FAILED,"Drained original grammar mask is not ready");
+                TRY(lie_cuda_completion_retire(p->completion,p->ticket,e));
+                }}}
     p->state.needs_drain=0;p->ticket=(lie_cuda_completion_ticket){0};p->logits=p->guard=(lie_cuda_span){0};p->state.phase=LIE_GMASK_FAILED;return LIE_OK;
 }
 lie_status lie_cuda_grammar_mask_close(lie_cuda_grammar_mask **out,lie_error *e) {
-    if(!out)return fail(e,LIE_INVALID,"Missing original grammar mask close handle");lie_cuda_grammar_mask *p=*out;if(!p)return LIE_OK;TRY(owner(p,1,e));
+    if(!out)return fail(e,LIE_INVALID,"Missing original grammar mask close handle");
+    lie_cuda_grammar_mask *p=*out;
+    if(!p)return LIE_OK;
+    TRY(owner(p,1,e));
     if(!external(p,out,sizeof(*out),_Alignof(lie_cuda_grammar_mask *)) || p->state.holds || p->state.needs_drain || p->ticket.owner ||
        (p->state.phase!=LIE_GMASK_IDLE && p->state.phase!=LIE_GMASK_FAILED))return fail(e,LIE_INVALID,"Original grammar mask still retains active loans");
     if(p->arena.data){TRY(lie_cuda_memory_retire(p->memory,(lie_cache_buffer){p->arena.data,p->arena.bytes},e));p->arena=(lie_cuda_span){0};}

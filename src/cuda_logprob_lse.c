@@ -23,7 +23,9 @@ size_t lie_cuda_logprob_lse_storage(void) {return sizeof(lie_cuda_logprob_lse);}
 static lie_status fail(lie_error *e,lie_status r,const char *m) {if(e)snprintf(e->message,sizeof(e->message),"%s",m);return r;}
 static lie_status runtime(cudaError_t r,lie_error *e) {return r==cudaSuccess?LIE_OK:fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(r));}
 static lie_status driver(CUresult r,lie_error *e) {
-    if(r==CUDA_SUCCESS)return LIE_OK;const char *message=NULL;cuGetErrorString(r,&message);
+    if(r==CUDA_SUCCESS)return LIE_OK;
+    const char *message=NULL;
+    cuGetErrorString(r,&message);
     return fail(e,LIE_BACKEND_FAILED,message?message:"CUDA raw-logprob driver failure");
 }
 #define TRY(x) do {lie_status r_=(x);if(r_!=LIE_OK)return r_;} while(0)
@@ -33,7 +35,8 @@ static lie_status owner(lie_cuda_logprob_lse *p,uint32_t allow_failed,lie_error 
     int device;TRY(runtime(cudaGetDevice(&device),e));
     if(device!=p->device)return fail(e,LIE_WRONG_OWNER,"Raw-logprob owner device changed");
     if(p->context){CUcontext context;TRY(driver(cuCtxGetCurrent(&context),e));if(context!=p->context)return fail(e,LIE_WRONG_OWNER,"Raw-logprob owner context changed");}
-    if(p->failed && !allow_failed)return fail(e,LIE_BACKEND_FAILED,"Raw-logprob kernel owner is poisoned");return LIE_OK;
+    if(p->failed && !allow_failed)return fail(e,LIE_BACKEND_FAILED,"Raw-logprob kernel owner is poisoned");
+    return LIE_OK;
 }
 static lie_status load(lie_cuda_logprob_lse *p,uint32_t which,const lie_cuda_logprob_lse_image *image,lie_error *e) {
     TRY(driver(cuModuleLoadData(p->modules+which,image->data),e));
@@ -47,7 +50,7 @@ lie_status lie_cuda_logprob_lse_create(lie_cuda_memory *memory,const lie_cuda_lo
     if(!memory || !out || *out)return fail(e,LIE_INVALID,"Invalid raw-logprob kernel admission");
     lie_cuda_logprob_lse_sizes z;TRY(lie_cuda_logprob_lse_plan(b,1,&z,e));
     if(sizeof(lie_cuda_logprob_lse)>budget)return fail(e,LIE_RESOURCE_LIMIT,"Raw-logprob ownership exceeds metadata budget");
-    int device;TRY(runtime(cudaGetDevice(&device),e));cudaDeviceProp prop;TRY(runtime(cudaGetDeviceProperties(&prop,device),e));
+    int device;TRY(runtime(cudaGetDevice(&device),e));struct cudaDeviceProp prop;TRY(runtime(cudaGetDeviceProperties(&prop,device),e));
     if((uint32_t)(10*prop.major+prop.minor)!=b->sm)return fail(e,LIE_INVALID,"Original raw-logprob bundle targets a different CUDA architecture");
     lie_cuda_logprob_lse *p=calloc(1,sizeof(*p));if(!p)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate raw-logprob kernel owner");
     p->memory=memory;p->bundle=b;p->creator=pthread_self();p->device=device;p->failed=1;*out=p;
@@ -83,7 +86,9 @@ lie_status lie_cuda_logprob_lse_snapshot(lie_cuda_logprob_lse *p,lie_cuda_logpro
     *out=(lie_cuda_logprob_lse_status){sizeof(*p),p->bundle->parts.bytes+p->bundle->finish.bytes,p->submissions,p->bundle->columns,p->bundle->stride,p->bundle->sm,p->failed};return LIE_OK;
 }
 lie_status lie_cuda_logprob_lse_close(lie_cuda_logprob_lse **out,lie_error *e) {
-    if(!out)return fail(e,LIE_INVALID,"Missing raw-logprob close destination");lie_cuda_logprob_lse *p=*out;if(!p)return LIE_OK;
+    if(!out)return fail(e,LIE_INVALID,"Missing raw-logprob close destination");
+    lie_cuda_logprob_lse *p=*out;
+    if(!p)return LIE_OK;
     TRY(owner(p,1,e));if(p->pinned)TRY(runtime(cudaStreamSynchronize(p->stream),e));
     for(uint32_t i=0;i<2;++i)if(p->modules[i]){TRY(driver(cuModuleUnload(p->modules[i]),e));p->modules[i]=NULL;p->functions[i]=NULL;}
     if(p->pinned){TRY(lie_cuda_memory_unpin(p->memory,e));p->pinned=0;}free(p);*out=NULL;return LIE_OK;

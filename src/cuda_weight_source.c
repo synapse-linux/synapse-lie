@@ -86,7 +86,8 @@ static lie_status retire(lie_cuda_weight_tensor *t,lie_error *e) {
         t->span=(lie_cuda_span){0};
     } else if(t->span.data) {
         lie_status s=lie_cuda_memory_retire(p->memory,(lie_cache_buffer){t->span.data,t->span.bytes},e);
-        if(s!=LIE_OK)return s;t->span=(lie_cuda_span){0};
+        if(s!=LIE_OK)return s;
+        t->span=(lie_cuda_span){0};
     }
     if(t->state==SLOT_LOAN)--p->state.loans;else --p->state.retained;
     free_slot(t);return LIE_OK;

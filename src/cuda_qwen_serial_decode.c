@@ -13,12 +13,14 @@ static lie_status cuda_result(cudaError_t r,lie_error *e) {return r==cudaSuccess
 static int overlap(const void *a,uint64_t n,const void *b,uint64_t m) {if(!a || !b || !n || !m)return 0;uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;return x<=y?y-x<n:x-y<m;}
 static lie_cuda_qwen_serial_resources *family(lie_cuda_qwen_serial *p) {return p->resources->parent?p->resources->parent:p->resources;}
 static lie_status checked(lie_cuda_qwen_serial_decode *d,uint32_t failed,lie_error *e) {
-    if(!d || !d->owner)return fail(e,LIE_INVALID,"Missing original serial decode owner");lie_cuda_qwen_serial *p=d->owner;
+    if(!d || !d->owner)return fail(e,LIE_INVALID,"Missing original serial decode owner");
+    lie_cuda_qwen_serial *p=d->owner;
     TRY(lie_qser_owner(p,1,e));
     if(p->decode!=d || p->decode_enter || d->callback_active)return fail(e,LIE_INVALID,"Original serial decode is detached or reentered");
     p->decode_enter=1;p->sample_enter=p->sample_active && d->main_owned;p->draft_enter=p->draft_active && d->draft_owned;
     lie_status r=lie_qser_owner(p,failed,e);p->decode_enter=p->sample_enter=p->draft_enter=0;if(r!=LIE_OK)return r;
-    if(!failed && (d->phase==LIE_QDEC_FAILED || d->closing))return fail(e,LIE_BACKEND_FAILED,"Original serial decode is poisoned or closing");return LIE_OK;
+    if(!failed && (d->phase==LIE_QDEC_FAILED || d->closing))return fail(e,LIE_BACKEND_FAILED,"Original serial decode is poisoned or closing");
+    return LIE_OK;
 }
 static lie_status poison(lie_cuda_qwen_serial_decode *d,lie_status r) {d->phase=LIE_QDEC_FAILED;return lie_qser_poison(d->owner,r);}
 static lie_status now(uint64_t *out,lie_error *e) {
@@ -29,7 +31,8 @@ static lie_status now(uint64_t *out,lie_error *e) {
 }
 static uint32_t eos(lie_cuda_qwen_serial_decode *d,int32_t token) {
     const lie_qwen_mlx_config *c=d->owner->compute.c;
-    for(uint32_t i=0;i<c->eos_count;++i)if((uint32_t)token==c->eos[i])return 1;return 0;
+    for(uint32_t i=0;i<c->eos_count;++i)if((uint32_t)token==c->eos[i])return 1;
+    return 0;
 }
 static uint32_t stopped(lie_cuda_qwen_serial_decode *d) {
     return d->token_count>=d->request.count || (d->request.stop_eos && eos(d,d->tokens[d->token_count-1]));
@@ -77,7 +80,8 @@ lie_status lie_cuda_qwen_serial_decode_begin(lie_cuda_qwen_serial_decode *d,cons
      * sampler/capture point covers it; observe it without another event/wait. */
     if(d->draft && d->draft->source_pending) {
         uint32_t ready=0;p->decode_enter=1;lie_status z=lie_cuda_qwen_serial_draft_source_retire(d->draft,s->point,&ready,e);p->decode_enter=0;
-        if(z!=LIE_OK)return z;if(!ready)return fail(e,LIE_INVALID,"Original previous absorb still retains its source");
+        if(z!=LIE_OK)return z;
+        if(!ready)return fail(e,LIE_INVALID,"Original previous absorb still retains its source");
     }
     d->request=*r;d->tokens[0]=s->picks[0];d->token_count=1;d->rounds=0;d->drafted=d->accepted=0;
     d->position0=p->compute.positions[0];d->committed_count=d->unabsorbed=d->proposal_count=0;d->callback_stopped=0;
@@ -135,11 +139,13 @@ static lie_status end_retire(lie_cuda_qwen_serial_decode *d,lie_error *e) {
     }
     if(d->end_queued) {
         uint32_t ready=0;TRY(lie_cuda_qwen_serial_finish(d->owner,d->end_point,&ready,e));
-        if(!ready)return fail(e,LIE_BACKEND_FAILED,"Original synchronized decode end retains final commit/guard");d->end_queued=0;
+        if(!ready)return fail(e,LIE_BACKEND_FAILED,"Original synchronized decode end retains final commit/guard");
+        d->end_queued=0;
     }
     if(d->draft && d->draft->source_pending) {
         uint32_t ready=0;TRY(lie_cuda_qwen_serial_draft_source_retire(d->draft,d->end_point,&ready,e));
-        if(!ready)return fail(e,LIE_BACKEND_FAILED,"Original synchronized decode end retains unused absorb source");d->source_owned=0;
+        if(!ready)return fail(e,LIE_BACKEND_FAILED,"Original synchronized decode end retains unused absorb source");
+        d->source_owned=0;
     }
     if(d->options.mtp && d->unabsorbed) {d->phase=LIE_QDEC_FINAL_BEGIN;return LIE_OK;}
     if(d->main->phase==LIE_QSS_DONE)TRY(lie_cuda_qwen_serial_sample_release(d->main,e));
@@ -182,7 +188,8 @@ static lie_status progress(lie_cuda_qwen_serial_decode *d,lie_error *e) {
         if(d->options.mtp)TRY(append(d,e)); /* Original MTP advances ALL before out.extend. */
         if(d->draft && d->draft->source_pending) {
             uint32_t ready=0;TRY(lie_cuda_qwen_serial_draft_source_retire(d->draft,s->point,&ready,e));
-            if(!ready)return fail(e,LIE_BACKEND_FAILED,"Original current sampler did not cover the earlier unused absorb");d->source_owned=0;
+            if(!ready)return fail(e,LIE_BACKEND_FAILED,"Original current sampler did not cover the earlier unused absorb");
+            d->source_owned=0;
         }
         d->main_owned=0;d->phase=LIE_QDEC_EMIT;return LIE_OK;
     }
@@ -191,7 +198,8 @@ static lie_status progress(lie_cuda_qwen_serial_decode *d,lie_error *e) {
             uint32_t stop=0;d->callback_active=1;p->decode_enter=0;
             lie_status r=d->request.on_tokens(d->request.userdata,d->round_tokens,d->round_emitted,&stop,e);
             p->decode_enter=1;d->callback_active=0;if(r!=LIE_OK)return r;
-            if(stop>1)return fail(e,LIE_INVALID,"Original decode callback stop must be zero or one");d->callback_stopped=stop;
+            if(stop>1)return fail(e,LIE_INVALID,"Original decode callback stop must be zero or one");
+            d->callback_stopped=stop;
         }
         if(d->callback_stopped || stopped(d))d->phase=LIE_QDEC_END_PREPARE;
         else if(d->options.mtp)d->phase=LIE_QDEC_DRAFT_BEGIN;
@@ -275,7 +283,9 @@ lie_status lie_cuda_qwen_serial_decode_abort(lie_cuda_qwen_serial_decode *d,lie_
     TRY(checked(d,1,e));d->owner->decode_enter=1;lie_status r=abort_owned(d,e);d->owner->decode_enter=0;return r;
 }
 lie_status lie_cuda_qwen_serial_decode_close(lie_cuda_qwen_serial_decode **out,lie_error *e) {
-    if(!out)return fail(e,LIE_INVALID,"Missing original serial decode handle");lie_cuda_qwen_serial_decode *d=*out;if(!d)return LIE_OK;
+    if(!out)return fail(e,LIE_INVALID,"Missing original serial decode handle");
+    lie_cuda_qwen_serial_decode *d=*out;
+    if(!d)return LIE_OK;
     TRY(checked(d,1,e));lie_cuda_qwen_serial *p=d->owner;TRY(foreign(d,e));
     if(!lie_qser_destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_decode *)) || d->borrowed ||
        (d->phase!=LIE_QDEC_IDLE && d->phase!=LIE_QDEC_DONE && d->phase!=LIE_QDEC_FAILED))

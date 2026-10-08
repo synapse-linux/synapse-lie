@@ -219,14 +219,21 @@ done:
         fprintf(out,",\"drafted\":%"PRIu64",\"accepted\":%"PRIu64",\"min_rows\":%u",d->drafted,d->accepted,minimum);
     }
     fprintf(out,"},\"timing_scope\":\"original-serial-device-sync\",\"prefill_s_raw\":%.17g,\"decode_s_raw\":%.17g,\"prefill_window_ns\":%.0f,\"decode_window_ns\":%.0f,\"prefill_to_sample_ns\":%"PRIu64",\"ttft_ns\":%"PRIu64",\"last_output_ns\":%"PRIu64",\"end_ns\":%"PRIu64",\"ids\":[",vout->prefill_seconds,d->seconds,vout->prefill_seconds*1e9,d->seconds*1e9,first,first,last,b->end_ns);
-    for(uint32_t i=0;i<b->count;++i)fprintf(out,"%s%d",i?",":"",b->outputs[i]);fputs("],\"token_ns\":[",out);
-    for(uint32_t i=0;i<b->count;++i)fprintf(out,"%s%"PRIu64,i?",":"",b->times[i]);fputs("],\"committed_ids\":[",out);
-    for(uint32_t i=0;i<d->committed_count;++i)fprintf(out,"%s%d",i?",":"",b->committed[i]);fputs("],\"widths\":[",out);
-    for(uint32_t i=0;i<d->rounds;++i)fprintf(out,"%s%u",i?",":"",b->widths[i]);fputs("],\"keeps\":[",out);
-    if(d->keeps)for(uint32_t i=0;i<d->rounds;++i)fprintf(out,"%s%u",i?",":"",b->keeps[i]);fputs("],\"probabilities\":[",out);
+    for(uint32_t i=0;i<b->count;++i)fprintf(out,"%s%d",i?",":"",b->outputs[i]);
+    fputs("],\"token_ns\":[",out);
+    for(uint32_t i=0;i<b->count;++i)fprintf(out,"%s%"PRIu64,i?",":"",b->times[i]);
+    fputs("],\"committed_ids\":[",out);
+    for(uint32_t i=0;i<d->committed_count;++i)fprintf(out,"%s%d",i?",":"",b->committed[i]);
+    fputs("],\"widths\":[",out);
+    for(uint32_t i=0;i<d->rounds;++i)fprintf(out,"%s%u",i?",":"",b->widths[i]);
+    fputs("],\"keeps\":[",out);
+    if(d->keeps)for(uint32_t i=0;i<d->rounds;++i)fprintf(out,"%s%u",i?",":"",b->keeps[i]);
+    fputs("],\"probabilities\":[",out);
     for(uint32_t i=0;i<b->probability_count;++i) {lie_probability_row *q=b->probability_rows+i;
         fprintf(out,"%s{\"position\":%"PRIu64",\"id\":%d,\"logprob\":%.9g,\"top\":[",i?",":"",q->position,q->token,(double)q->logprob);
-        for(uint32_t j=0;j<q->top_count;++j)fprintf(out,"%s[%"PRId64",%.9g]",j?",":"",q->top_ids[j],(double)q->top_values[j]);fputs("]}",out);}
+        for(uint32_t j=0;j<q->top_count;++j)fprintf(out,"%s[%"PRId64",%.9g]",j?",":"",q->top_ids[j],(double)q->top_values[j]);
+        fputs("]}",out);
+        }
     fputs("]}\n",out);return status;
 #undef SERIAL
 }

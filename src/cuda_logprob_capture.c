@@ -37,7 +37,8 @@ static lie_status owner(lie_cuda_logprob_capture *p,uint32_t failed,lie_error *e
     if(!p)return fail(e,LIE_INVALID,"Missing original logprob capture owner");
     if(!pthread_equal(p->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Original logprob capture belongs to another thread");
     int device;TRY(result(cudaGetDevice(&device),e));if(device!=p->device)return fail(e,LIE_WRONG_OWNER,"Original logprob capture belongs to another device");
-    if(!failed && p->state.phase==LIE_LCAP_FAILED)return fail(e,LIE_BACKEND_FAILED,"Original logprob capture is poisoned");return LIE_OK;
+    if(!failed && p->state.phase==LIE_LCAP_FAILED)return fail(e,LIE_BACKEND_FAILED,"Original logprob capture is poisoned");
+    return LIE_OK;
 }
 static uint64_t aligned(uint64_t n) {return (n+255)&~UINT64_C(255);}
 static void grow(uint64_t *n,uint64_t value) {if(*n<value)*n=value;}
@@ -82,7 +83,9 @@ static lie_status prepare(lie_cuda_logprob_capture *p,lie_error *e) {
         for(uint32_t i=0;i<LIE_LKEY_ROLES;++i) {
             uint32_t at=0;while(at<used && (last[at]>=keys.first[i] || extents[at]<keys.bytes[i]))++at;
             if(at==used){last[at]=keys.last[i];extents[at]=keys.bytes[i];++used;}
-            else last[at]=keys.last[i];slots[i]=at;p->bytes[KEY0+i]=keys.bytes[i];
+            else last[at]=keys.last[i];
+            slots[i]=at;
+            p->bytes[KEY0+i]=keys.bytes[i];
         }
         for(uint32_t i=0;i<used;++i){total=aligned(total);starts[i]=total;total+=extents[i];}
         for(uint32_t i=0;i<LIE_LKEY_ROLES;++i)p->offsets[KEY0+i]=starts[slots[i]];
@@ -139,7 +142,8 @@ lie_status lie_cuda_logprob_capture_binding(lie_cuda_logprob_capture *p,lie_cuda
        !n || n>p->options.max_tokens || !source || source>p->options.max_source_rows || !collector)
         return fail(e,LIE_INVALID,"Original logprob capture binding differs from admitted inference");
     lie_probabilities_status s;uint32_t vocabulary;TRY(lie_probabilities_snapshot(collector,&s,e));TRY(lie_probabilities_vocabulary(collector,&vocabulary,e));
-    if(vocabulary!=V || s.top!=p->options.top || s.top_capacity!=p->k)return fail(e,LIE_INVALID,"Original logprob collector differs from admitted capture");return LIE_OK;
+    if(vocabulary!=V || s.top!=p->options.top || s.top_capacity!=p->k)return fail(e,LIE_INVALID,"Original logprob collector differs from admitted capture");
+    return LIE_OK;
 }
 static lie_status copied(lie_cuda_logprob_capture *p,lie_cuda_span destination,lie_cuda_span source,uint64_t n,enum cudaMemcpyKind kind,lie_error *e) {
     TRY(result(cudaMemcpyAsync(destination.data,source.data,(size_t)n,kind,p->stream),e));return result(cudaGetLastError(),e);
@@ -205,7 +209,8 @@ static lie_status alternatives(lie_cuda_logprob_capture *p,lie_error *e) {
             .segment_scratch=lane(p,SSEGMENT,sz.kind==LIE_CUDA_SORT_FULL_SEGMENTS?(profile->sort.segment_bytes?profile->sort.segment_bytes:1):0),.guard=p->guard,.sdk=profile->sort},
         .gathered_indices=lane(p,GATHERED,mode(p)?ks.indices_bytes:0)};
     lie_cuda_topk_order_sizes order;TRY(lie_cuda_logprob_keys_validate(&keys,&kz,e));TRY(lie_cuda_topk_order_i64_validate(&a,&order,e));
-    if(ks.multiblock)TRY(lie_cuda_topk_scan_check(&profile->scan,e));if(sz.kind!=LIE_CUDA_SORT_IDENTITY)TRY(lie_cuda_sort_sdk_check(&profile->sort,e));
+    if(ks.multiblock)TRY(lie_cuda_topk_scan_check(&profile->scan,e));
+    if(sz.kind!=LIE_CUDA_SORT_IDENTITY)TRY(lie_cuda_sort_sdk_check(&profile->sort,e));
     TRY(lie_cuda_logprob_keys_enqueue(&keys,e));TRY(lie_cuda_topk_order_i64_enqueue(&a,e));TRY(gather_score(p,k,a.selection.indices,e));
     TRY(copied(p,host(p,p->host_scores,(uint64_t)n*k*4),lane(p,SCORE,(uint64_t)n*k*4),(uint64_t)n*k*4,cudaMemcpyDeviceToHost,e));
     TRY(arm(p,e));p->state.phase=LIE_LCAP_SCORES;return LIE_OK;
@@ -249,7 +254,8 @@ lie_status lie_cuda_logprob_capture_observe(lie_cuda_logprob_capture *p,uint32_t
     else if(p->state.phase==LIE_LCAP_SCORES) {
         uint64_t bytes=(uint64_t)p->state.current_batch*p->k*8;
         r=copied(p,host(p,p->host_ids,bytes),lane(p,KIDS,bytes),bytes,cudaMemcpyDeviceToHost,e);
-        if(r==LIE_OK)r=arm(p,e);if(r==LIE_OK)p->state.phase=LIE_LCAP_IDS;
+        if(r==LIE_OK)r=arm(p,e);
+        if(r==LIE_OK)p->state.phase=LIE_LCAP_IDS;
     } else r=collected(p,e);
     if(r!=LIE_OK){p->state.phase=LIE_LCAP_FAILED;return r;}*ready=p->state.phase==LIE_LCAP_READY;return LIE_OK;
 }
@@ -276,13 +282,18 @@ lie_status lie_cuda_logprob_capture_abort(lie_cuda_logprob_capture *p,lie_error 
         if(p->ticket.owner) {
             lie_cuda_completion_state state;TRY(lie_cuda_completion_snapshot(p->completion,&state,e));
             if(state.phase!=LIE_CUDA_COMPLETION_FAILED){uint32_t done;TRY(lie_cuda_completion_observe(p->completion,p->ticket,&done,e));
-                if(!done)return fail(e,LIE_BACKEND_FAILED,"Drained original logprob capture is not ready");TRY(lie_cuda_completion_retire(p->completion,p->ticket,e));}
+                if(!done)return fail(e,LIE_BACKEND_FAILED,"Drained original logprob capture is not ready");
+                TRY(lie_cuda_completion_retire(p->completion,p->ticket,e));
+                }
         }
     }
     TRY(release_collector(p,e));p->needs_drain=0;p->ticket=(lie_cuda_completion_ticket){0};p->logits=p->guard=(lie_cuda_span){0};p->state.phase=LIE_LCAP_FAILED;return LIE_OK;
 }
 lie_status lie_cuda_logprob_capture_close(lie_cuda_logprob_capture **out,lie_error *e) {
-    if(!out)return fail(e,LIE_INVALID,"Missing original logprob capture close handle");lie_cuda_logprob_capture *p=*out;if(!p)return LIE_OK;TRY(owner(p,1,e));
+    if(!out)return fail(e,LIE_INVALID,"Missing original logprob capture close handle");
+    lie_cuda_logprob_capture *p=*out;
+    if(!p)return LIE_OK;
+    TRY(owner(p,1,e));
     if(p->state.holds || p->needs_drain || p->state.collector_retained || p->ticket.owner ||
        (p->state.phase!=LIE_LCAP_IDLE && p->state.phase!=LIE_LCAP_READY && p->state.phase!=LIE_LCAP_FAILED))return fail(e,LIE_INVALID,"Original logprob capture still owns active loans");
     TRY(lie_cuda_logprob_lse_close(&p->lse,e));

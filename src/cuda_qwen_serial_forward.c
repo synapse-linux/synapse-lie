@@ -9,7 +9,8 @@
 #include <string.h>
 #define TRY(x) do {lie_status r_=(x);if(r_!=LIE_OK)return r_;} while(0)
 static lie_status fail(lie_error *e,lie_status r,const char *s) {
-    if(e)snprintf(e->message,sizeof(e->message),"%s",s);return r;
+    if(e)snprintf(e->message,sizeof(e->message),"%s",s);
+    return r;
 }
 static lie_status active(lie_cuda_qwen_collective *p,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));

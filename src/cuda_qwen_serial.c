@@ -13,7 +13,9 @@ static lie_status warm_abort(lie_cuda_qwen_serial *,lie_error *);
 static void mtp_clear(lie_cuda_qwen_serial *);
 static lie_cuda_qwen_serial *primary(lie_cuda_qwen_serial *p) {return p->parent?p->parent:p;}
 static int overlap(const void *a,uint64_t n,const void *b,uint64_t m) {
-    if(!a || !b || !n || !m)return 0;uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;return x<=y?y-x<n:x-y<m;
+    if(!a || !b || !n || !m)return 0;
+    uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;
+    return x<=y?y-x<n:x-y<m;
 }
 static int destination(lie_cuda_qwen_serial *p,const void *out,size_t n,size_t alignment) {
     uintptr_t at=(uintptr_t)out;if(!at || at%alignment || n>UINTPTR_MAX-at)return 0;
@@ -117,7 +119,8 @@ static lie_status owner(lie_cuda_qwen_serial *p,uint32_t failed,lie_error *e) {
 static lie_status poison(lie_cuda_qwen_serial *p,lie_status r) {
     p->phase=LIE_QSER_FAILED;p->compute.phase=LIE_QCOL_FAILED;if(p->resources)p->resources->failed=1;
     if(p->graphs)p->graphs->phase=LIE_QGRAPH_FAILED;
-    if(p->warm_active)p->warm_phase=LIE_QSWARM_FAILED;return r;
+    if(p->warm_active)p->warm_phase=LIE_QSWARM_FAILED;
+    return r;
 }
 lie_status lie_qser_owner(lie_cuda_qwen_serial *p,uint32_t failed,lie_error *e) {return owner(p,failed,e);}
 int lie_qser_destination(lie_cuda_qwen_serial *p,const void *v,size_t n,size_t a) {return destination(p,v,n,a);}
@@ -125,7 +128,8 @@ lie_status lie_qser_poison(lie_cuda_qwen_serial *p,lie_status r) {return poison(
 static lie_qcol_batch *batch(lie_cuda_qwen_serial *p) {return p->compute.batch+p->role;}
 static lie_cuda_span guard(lie_cuda_qwen_serial *p) {return lie_qcol_slice(p->compute.batch[0].flags[0],0,4);}
 static lie_status ticket(lie_cuda_qwen_serial *p,lie_cuda_qwen_serial_ticket t,lie_error *e) {
-    if(t.owner!=p || !t.generation || t.generation!=p->generation)return fail(e,LIE_INVALID,"Original serial window ticket is stale");return LIE_OK;
+    if(t.owner!=p || !t.generation || t.generation!=p->generation)return fail(e,LIE_INVALID,"Original serial window ticket is stale");
+    return LIE_OK;
 }
 static uint64_t flag_bytes(const lie_cuda_qwen_buffers_layout *b) {return ((uint64_t)(b->options.rows+16)*5*4+15)&~UINT64_C(15);}
 static lie_status completion_state(lie_cuda_qwen_serial *p,lie_cuda_completion_state *s,lie_error *e) {
@@ -295,7 +299,9 @@ static lie_status forecast(lie_cuda_qwen_serial *p,const lie_cuda_qwen_serial_wi
     uint64_t *keys=p->compute.ngram_ids+(uint64_t)p->sizes.max_rows*ni.heads;
     TRY(lie_qwen_ngram_ids(ng,history,w->next_tokens,w->next_rows,keys,(size_t)w->next_rows*ni.heads,e));
     uint32_t accepted=0;TRY(lie_qwen_ple_pipeline_prefetch(p->compute.pipeline,0,keys,w->next_rows*ni.heads,&accepted,e));
-    if(!accepted)return fail(e,LIE_RESOURCE_LIMIT,"Original serial read-ahead lost its admitted future slot");++p->prefetches;return LIE_OK;
+    if(!accepted)return fail(e,LIE_RESOURCE_LIMIT,"Original serial read-ahead lost its admitted future slot");
+    ++p->prefetches;
+    return LIE_OK;
 }
 lie_status lie_cuda_qwen_serial_begin(lie_cuda_qwen_serial *p,const lie_cuda_qwen_serial_window *w,
     lie_cuda_qwen_serial_ticket *out,uint32_t *accepted,lie_error *e) {
@@ -334,7 +340,8 @@ lie_status lie_cuda_qwen_serial_begin(lie_cuda_qwen_serial *p,const lie_cuda_qwe
 }
 static lie_status stage_ids(lie_cuda_qwen_serial *p,uint32_t *ready,lie_error *e) {
     lie_qcol_batch *b=batch(p);*ready=0;
-    if(p->stage_queries==UINT64_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Original serial stage query counter exhausted");++p->stage_queries;
+    if(p->stage_queries==UINT64_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Original serial stage query counter exhausted");
+    ++p->stage_queries;
     cudaError_t ce=cudaEventQuery(b->b.staged_event);if(ce==cudaErrorNotReady)return LIE_OK;TRY(cuda_result(ce,e));
     /* Original stage copies token IDs before the possibly waiting PLE gather.
      * Immutable owner IDs also preserve ple_last across MTP pbuf reuse. */
@@ -435,7 +442,8 @@ lie_status lie_cuda_qwen_serial_output_retire(lie_cuda_qwen_serial *p,lie_cuda_q
     *ready=0;
     if(!p->diagnostic_queued) {lie_status r=diagnostic(p,e);return r==LIE_OK || r==LIE_INVALID?r:poison(p,r);}
     uint32_t done=0;lie_status r=completed(p,point,p->frontier_generation,p->frontier_completed,&done,e);
-    if(r!=LIE_OK)return r==LIE_INVALID?r:poison(p,r);if(!done)return LIE_OK;
+    if(r!=LIE_OK)return r==LIE_INVALID?r:poison(p,r);
+    if(!done)return LIE_OK;
     uint32_t status;memcpy(&status,p->compute.pinned.data,4);
     if(status)return poison(p,fail(e,LIE_BACKEND_FAILED,"Original serial numerical guard rejected the queued forward"));
     p->output_borrowed=0;p->phase=LIE_QSER_ACCEPTABLE;*ready=1;return LIE_OK;
@@ -544,10 +552,13 @@ lie_status lie_cuda_qwen_serial_finish(lie_cuda_qwen_serial *p,lie_cuda_completi
         if(cs.phase!=LIE_CUDA_COMPLETION_IDLE)return fail(e,LIE_INVALID,"Original serial finish requires an idle final frontier");
         p->commit_generation=cs.generation;p->commit_completed=cs.completed;
         lie_status r=cuda_result(cudaMemcpyAsync(p->compute.pinned.data,guard(p).data,4,cudaMemcpyDeviceToHost,p->compute.stream),e);
-        if(r!=LIE_OK)return poison(p,r);p->finish_queued=1;return LIE_OK;
+        if(r!=LIE_OK)return poison(p,r);
+        p->finish_queued=1;
+        return LIE_OK;
     }
     uint32_t done=0;lie_status r=completed(p,point,p->commit_generation,p->commit_completed,&done,e);
-    if(r!=LIE_OK)return r==LIE_INVALID?r:poison(p,r);if(!done)return LIE_OK;
+    if(r!=LIE_OK)return r==LIE_INVALID?r:poison(p,r);
+    if(!done)return LIE_OK;
     uint32_t status;memcpy(&status,p->compute.pinned.data,4);
     if(status)return poison(p,fail(e,LIE_BACKEND_FAILED,"Original serial session numerical guard rejected queued work"));
     r=resource_retire(p,e);if(r!=LIE_OK)return poison(p,r);
@@ -611,7 +622,9 @@ lie_status lie_cuda_qwen_serial_abort(lie_cuda_qwen_serial *p,lie_error *e) {
     TRY(drain(p,e));p->tail_pending=0;return poison(p,LIE_OK);
 }
 lie_status lie_cuda_qwen_serial_close(lie_cuda_qwen_serial **out,lie_error *e) {
-    if(!out)return fail(e,LIE_INVALID,"Missing original serial controller handle");lie_cuda_qwen_serial *p=*out;if(!p)return LIE_OK;
+    if(!out)return fail(e,LIE_INVALID,"Missing original serial controller handle");
+    lie_cuda_qwen_serial *p=*out;
+    if(!p)return LIE_OK;
     TRY(owner(p,1,e));
     if(!destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial *)) || p->children_count || p->kept_count || p->prefill || p->cache || p->sample || p->draft || p->decode || p->prompt_warm || p->fallback || p->request || p->engine ||
        ((p->output_borrowed || p->mtp_output_borrowed) && p->phase!=LIE_QSER_FAILED))return fail(e,LIE_INVALID,"Original serial close retains twins or external output consumers");
@@ -642,7 +655,8 @@ lie_status lie_cuda_qwen_serial_close(lie_cuda_qwen_serial **out,lie_error *e) {
 }
 static lie_qcol_batch *mtp_batch(lie_cuda_qwen_serial *p) {return p->mtp_window.prefill?&p->compute.absorb:&p->compute.mtp;}
 static lie_status mtp_ticket(lie_cuda_qwen_serial *p,lie_cuda_qwen_serial_mtp_ticket t,lie_error *e) {
-    if(t.owner!=p || !t.generation || t.generation!=p->mtp_generation)return fail(e,LIE_INVALID,"Original serial MTP ticket is stale");return LIE_OK;
+    if(t.owner!=p || !t.generation || t.generation!=p->mtp_generation)return fail(e,LIE_INVALID,"Original serial MTP ticket is stale");
+    return LIE_OK;
 }
 static void mtp_clear(lie_cuda_qwen_serial *p) {
     lie_qcol_batch *b=mtp_batch(p);b->rows=b->count=b->ends_count=b->pending_active=b->staged=0;
@@ -768,7 +782,8 @@ lie_status lie_cuda_qwen_serial_mtp_output_retire(lie_cuda_qwen_serial *p,lie_cu
     if(p->warm_active || p->mtp_phase!=LIE_QSER_MTP_OUTPUT || !p->mtp_output_borrowed || !p->mtp_diagnostic_queued ||
        !destination(p,ready,sizeof(*ready),_Alignof(uint32_t)))return fail(e,LIE_INVALID,"Original serial MTP output lacks its sampling consumer frontier");
     *ready=0;uint32_t done=0;lie_status r=completed(p,point,p->mtp_frontier_generation,p->mtp_frontier_completed,&done,e);
-    if(r!=LIE_OK)return r==LIE_INVALID?r:poison(p,r);if(!done)return LIE_OK;
+    if(r!=LIE_OK)return r==LIE_INVALID?r:poison(p,r);
+    if(!done)return LIE_OK;
     uint32_t status;memcpy(&status,p->compute.pinned.data,4);
     if(status)return poison(p,fail(e,LIE_BACKEND_FAILED,"Original serial MTP numerical guard rejected the queued forward"));
     mtp_clear(p);*ready=1;return LIE_OK;

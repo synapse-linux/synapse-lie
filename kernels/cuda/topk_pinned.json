@@ -184,8 +184,9 @@
       "path": "aten/src/ATen/native/cuda/TensorTopK.cu"
     },
     {
+      "internal_linkage_added": true,
       "kernel_guard_added": true,
-      "materialized_sha256": "cac87a77fbdbb6f70b2a08e7e9ae38391c3e9373027a27a75696667c0301a122",
+      "materialized_sha256": "28ea3d7e00e771268bdc6b17b8e8f214b358bbc769441bda374a193c3a722982",
       "needle": "__global__ void computeDigitCumSum(",
       "original_sha256": "7fd088812c59eacaafc7452be815c2e2139c11b4daf112d4d599e765669e03d9",
       "path": "aten/src/ATen/native/cuda/TensorTopK.cu"
@@ -248,7 +249,7 @@
     }
   ],
   "gpu_arithmetic_tested": false,
-  "header_sha256": "e2ffa75cf98528ddb77fa216e2ac6092c2b097470f5a2a49634abf45753bb735",
+  "header_sha256": "7ab43b2f4bc0c53294c514cbfe450032e21495f32d41673cbf3520d70d26e057",
   "schema": 1,
   "upstream_commit": "9186a08b2c12b534aa935ca92e3f94834939c06a",
   "whole_algorithm_parity": false

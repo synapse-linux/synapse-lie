@@ -7,7 +7,8 @@
 #include <string.h>
 #define TRY(x) do {lie_status r_=(x);if(r_!=LIE_OK)return r_;} while(0)
 static lie_status fail(lie_error *e,lie_status r,const char *m) {
-    if(e)snprintf(e->message,sizeof(e->message),"%s",m);return r;
+    if(e)snprintf(e->message,sizeof(e->message),"%s",m);
+    return r;
 }
 static int equal(lie_draft_sampling a,lie_draft_sampling b) {
     return a.present==b.present && (!a.present || (a.options.seed==b.options.seed &&

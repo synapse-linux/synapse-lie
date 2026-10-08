@@ -35,7 +35,8 @@ lie_status lie_cuda_qwen_serial_engine_plan(const lie_qwen_model_weights *host,c
         /* Original Engine reserves max(8,depth+1) graph rows; startup warms
          * only depth+1. Charge the table actually created by graphs_enable. */
         r=lie_cuda_qwen_serial_graph_plan(serial.resources.capacity,s.model.resources.max_rows,s.model.resources.buffers.present[LIE_QWB_DRAFT],&g,e);
-        if(r!=LIE_OK)return r;s.graph_metadata_bytes=g.metadata_bytes;
+        if(r!=LIE_OK)return r;
+        s.graph_metadata_bytes=g.metadata_bytes;
     }
     s.known_device_envelope_bytes=s.model.device_bytes;s.known_pinned_envelope_bytes=s.model.pinned_bytes;s.known_metadata_envelope_bytes=s.model.metadata_bytes;
     if(!add(&s.known_device_envelope_bytes,s.twin.device_bytes) || !add(&s.known_device_envelope_bytes,s.cache.kept_peak_device_bytes) ||

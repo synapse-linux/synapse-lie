@@ -6,7 +6,8 @@
 #include <string.h>
 #define TRY(x) do {lie_status r_=(x);if(r_!=LIE_OK)return r_;} while(0)
 static lie_status fail(lie_error *e,lie_status r,const char *m) {
-    if(e)snprintf(e->message,sizeof(e->message),"%s",m);return r;
+    if(e)snprintf(e->message,sizeof(e->message),"%s",m);
+    return r;
 }
 static int overlap(const void *a,size_t n,const void *b,size_t m) {
     uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;return x<=y?y-x<n:x-y<m;
@@ -225,7 +226,8 @@ lie_status lie_qcol_grammar_step(lie_cuda_qwen_collective *p,lie_error *e) {
             TRY(lie_cuda_grammar_mask_begin(p->grammar_masks[s.slot],logits,p->c->vocab,0,p->grammar_windows+s.slot,guard(p),e));
         }
         uint32_t submitted;TRY(lie_cuda_grammar_mask_observe(p->grammar_masks[s.slot],&submitted,e));
-        if(!submitted)return LIE_OK;++p->grammar_index;
+        if(!submitted)return LIE_OK;
+        ++p->grammar_index;
     }
     /* Every mask tail is now ordered on the original inference queue. The
      * parent's actual sampler owns the covering frontier, with no extra event. */

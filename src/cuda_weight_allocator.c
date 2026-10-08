@@ -2,7 +2,8 @@
 #include "lie/cuda_weight_allocator.h"
 #include <stdio.h>
 static lie_status fail(lie_error *e,lie_status s,const char *m) {
-    if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s;
+    if(e)snprintf(e->message,sizeof(e->message),"%s",m);
+    return s;
 }
 lie_status lie_cuda_weight_allocator_plan(size_t raw,uint32_t cuts,uint64_t bytes,uint64_t *out,lie_error *e) {
     if(!out || !cuts || cuts>1048576 || raw>UINT64_MAX-511)
@@ -21,7 +22,8 @@ static lie_status allocate(void *context,size_t bytes,void *queue,void **out,lie
 static lie_status retire(void *context,void **out,size_t bytes,void *queue,lie_error *e) {
     if(!out || !*out || !bytes)return fail(e,LIE_INVALID,"Invalid shared weight allocation retirement");
     lie_status s=lie_cuda_memory_retire_stream(context,queue,(lie_cache_buffer){*out,bytes},e);
-    if(s==LIE_OK)*out=NULL;return s;
+    if(s==LIE_OK)*out=NULL;
+    return s;
 }
 static lie_status record(void *context,void *data,size_t bytes,void *queue,lie_error *e) {
     return lie_cuda_memory_record_stream(context,(lie_cache_buffer){data,bytes},queue,e);

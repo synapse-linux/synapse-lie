@@ -11,12 +11,14 @@ static lie_status fail(lie_error *e,lie_status r,const char *s) {if(e)snprintf(e
 static lie_status result(cudaError_t r,lie_error *e) {return r==cudaSuccess?LIE_OK:fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(r));}
 static int overlap(const void *a,uint64_t n,const void *b,uint64_t m) {if(!a || !b || !n || !m)return 0;uintptr_t x=(uintptr_t)a,y=(uintptr_t)b;return x<=y?y-x<n:x-y<m;}
 static lie_status checked(lie_cuda_qwen_serial_draft *d,uint32_t failed,lie_error *e) {
-    if(!d || !d->owner)return fail(e,LIE_INVALID,"Missing original serial draft owner");lie_cuda_qwen_serial *p=d->owner;
+    if(!d || !d->owner)return fail(e,LIE_INVALID,"Missing original serial draft owner");
+    lie_cuda_qwen_serial *p=d->owner;
     TRY(lie_qser_owner(p,1,e));
     if(p->draft!=d || p->draft_enter || p->sample_enter || p->cache_enter || p->prefill_enter)
         return fail(e,LIE_INVALID,"Original serial draft is detached or reentered");
     p->draft_enter=1;lie_status r=lie_qser_owner(p,failed,e);p->draft_enter=0;if(r!=LIE_OK)return r;
-    if(!failed && (d->phase==LIE_QSD_FAILED || d->closing))return fail(e,LIE_BACKEND_FAILED,"Original serial draft is poisoned or closing");return LIE_OK;
+    if(!failed && (d->phase==LIE_QSD_FAILED || d->closing))return fail(e,LIE_BACKEND_FAILED,"Original serial draft is poisoned or closing");
+    return LIE_OK;
 }
 static lie_status poison(lie_cuda_qwen_serial_draft *d,lie_status r) {d->phase=LIE_QSD_FAILED;return lie_qser_poison(d->owner,r);}
 static void source_release(lie_cuda_qwen_serial_draft *d) {
@@ -75,7 +77,9 @@ lie_status lie_cuda_qwen_serial_draft_create(lie_cuda_qwen_serial *p,const lie_c
     if(!d) {lie_qser_unreserve(p,&own);return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate original serial draft metadata");}
     d->owner=p;d->main=p->sample;d->options=*o;d->phase=LIE_QSD_FAILED;d->own=own;d->columns=columns;d->mapped=map!=NULL;d->host_map=map;
     ++d->main->draft_holds;d->held=1;p->draft=d;*out=d;lie_status r=prepare(d,e);
-    if(r!=LIE_OK)return poison(d,r);d->phase=LIE_QSD_IDLE;return LIE_OK;
+    if(r!=LIE_OK)return poison(d,r);
+    d->phase=LIE_QSD_IDLE;
+    return LIE_OK;
 }
 lie_status lie_cuda_qwen_serial_draft_begin(lie_cuda_qwen_serial_draft *d,uint32_t count,lie_error *e) {
     TRY(checked(d,0,e));lie_cuda_qwen_serial *p=d->owner;lie_cuda_qwen_serial_sample *s=d->main;
@@ -220,7 +224,9 @@ lie_status lie_cuda_qwen_serial_draft_source_retire(lie_cuda_qwen_serial_draft *
     if(!d->source_pending || d->limit || (d->phase!=LIE_QSD_DONE && d->phase!=LIE_QSD_IDLE) ||
        !lie_qser_destination(d->owner,ready,sizeof(*ready),_Alignof(uint32_t)))return fail(e,LIE_INVALID,"Original unused absorb has no retained source or valid destination");
     uint32_t done=0;TRY(lie_qser_completed(d->owner,point,d->frontier_generation,d->frontier_completed,&done,e));
-    if(done)source_release(d);*ready=done;return LIE_OK;
+    if(done)source_release(d);
+    *ready=done;
+    return LIE_OK;
 }
 lie_status lie_qser_draft_tail_detach(lie_cuda_qwen_serial_draft *d,lie_error *e) {
     TRY(checked(d,0,e));lie_cuda_qwen_serial *p=d->owner;
@@ -261,7 +267,8 @@ static lie_status foreign(lie_cuda_qwen_serial_draft *d,lie_error *e) {
 lie_status lie_cuda_qwen_serial_draft_abort(lie_cuda_qwen_serial_draft *d,lie_error *e) {
     TRY(checked(d,1,e));TRY(foreign(d,e));lie_cuda_qwen_serial *p=d->owner;
     if(d->mapped_sampler)TRY(lie_cuda_mapped_sample_abort(d->mapped_sampler,e));
-    if(d->sampler_active && !d->mapped)TRY(lie_cuda_sampling_streams_abort(d->main->sampler,e));d->sampler_active=0;
+    if(d->sampler_active && !d->mapped)TRY(lie_cuda_sampling_streams_abort(d->main->sampler,e));
+    d->sampler_active=0;
     if(d->point_owned) {
         TRY(result(cudaStreamSynchronize(p->compute.stream),e));lie_cuda_completion_state cs;TRY(lie_cuda_completion_snapshot(p->compute.completion,&cs,e));
         if(cs.phase!=LIE_CUDA_COMPLETION_FAILED) {uint32_t ready=0;TRY(own_point_retire(d,&ready,e));if(!ready)return fail(e,LIE_BACKEND_FAILED,"Drained original draft point is not ready");}
@@ -271,7 +278,9 @@ lie_status lie_cuda_qwen_serial_draft_abort(lie_cuda_qwen_serial_draft *d,lie_er
     source_release(d);d->aborted=1;d->phase=LIE_QSD_FAILED;p->draft_active=0;return LIE_OK;
 }
 lie_status lie_cuda_qwen_serial_draft_close(lie_cuda_qwen_serial_draft **out,lie_error *e) {
-    if(!out)return fail(e,LIE_INVALID,"Missing original serial draft handle");lie_cuda_qwen_serial_draft *d=*out;if(!d)return LIE_OK;
+    if(!out)return fail(e,LIE_INVALID,"Missing original serial draft handle");
+    lie_cuda_qwen_serial_draft *d=*out;
+    if(!d)return LIE_OK;
     TRY(checked(d,1,e));TRY(foreign(d,e));lie_cuda_qwen_serial *p=d->owner;
     if(!lie_qser_destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_draft *)) || d->borrowed || d->decode_holds ||
        (d->phase!=LIE_QSD_IDLE && d->phase!=LIE_QSD_DONE && d->phase!=LIE_QSD_FAILED))
