@@ -134,20 +134,45 @@ down(lie_cuda_hc_args a,const unsigned *guard) {
     }
 }
 
-template<bool GUARDED>
+template<bool GUARDED,bool SINGLE_ROW=false>
 __global__ void __launch_bounds__(THREADS)
 upmix(lie_cuda_hc_args a,const unsigned *guard) {
     if constexpr(GUARDED)if(*guard)return;
     constexpr unsigned K=LOW,N=D*SS,KG=K/32,X_BYTES=BM*32*2,W_BYTES=32*4*4;
     constexpr unsigned RAW_BYTES=X_BYTES+W_BYTES;
     static_assert(KG%GPI==0 && RAW_BYTES%128==0,"HC tiled up requires complete paired aligned groups");
-    __shared__ __align__(128) unsigned char raw[Ring::ENTRIES*RAW_BYTES];
+    __shared__ __align__(128) unsigned char raw[SINGLE_ROW?BM*32*2:Ring::ENTRIES*RAW_BYTES];
     const unsigned tid=threadIdx.x,lane=tid&31,warp=tid>>5,dim0=blockIdx.y*32;
     float total[4]={};
     #pragma unroll
     for(unsigned stream=0;stream<SS;++stream) {
         const unsigned n0=stream*D+dim0;
+        qmm_tiled_operand::GroupOperands<1> prepared[Ring::ENTRIES];
         auto prefetch=[&](unsigned position) {
+            if constexpr(SINGLE_ROW) {
+                // With one live row, every warp needs the same 32 BF16
+                // activation values. Load directly into the exact m16n8k16
+                // A registers instead of publishing a mostly zero BM tile
+                // through a CTA-wide shared-memory ring. The four-group
+                // lookahead and increasing group/stream arithmetic stay.
+                auto &operands=prepared[Ring::slot(position)];
+                const size_t tile=(size_t)(n0/64)*KG+position;
+                const unsigned col=n0%64+warp*8+(lane>>2);
+                const uint4 words=*(const uint4*)(buffer<unsigned>(a,LIE_HC_UP_WORDS)+tile*256+col*4);
+                #pragma unroll
+                for(unsigned k16=0;k16<2;++k16)
+                    qmm_tiled_operand::pairs(words,lane,k16,operands.br[0][k16][0],operands.br[0][k16][1]);
+                #pragma unroll
+                for(unsigned k16=0;k16<2;++k16) {
+                    unsigned lo=0,hi=0;
+                    if(lane<4) {
+                        const B *x=buffer<B>(a,LIE_HC_ACT)+position*32+k16*16+(lane&3u)*2;
+                        lo=lie_bf16_vector::load2(x);hi=lie_bf16_vector::load2(x+8);
+                    }
+                    operands.ar[k16][0]=lo;operands.ar[k16][1]=0;
+                    operands.ar[k16][2]=hi;operands.ar[k16][3]=0;
+                }
+            } else {
             unsigned char *p=raw+Ring::slot(position)*RAW_BYTES;
             for(unsigned c=tid;c<W_BYTES/16;c+=THREADS) {
                 const size_t tile=(size_t)(n0/64)*KG+position;
@@ -161,19 +186,24 @@ upmix(lie_cuda_hc_args a,const unsigned *guard) {
                 cp16z(p+row*64+swz<4>(row,ch)*16,act,row<a.rows);
             }
             commit();
+            }
         };
         #pragma unroll
         for(unsigned position=0;position<Ring::ENTRIES;++position)prefetch(position);
         float acc[4]={};
+        #pragma unroll (SINGLE_ROW ? KG/GPI : 1)
         for(unsigned i=0;i<KG/GPI;++i) {
             #pragma unroll
             for(unsigned jg=0;jg<GPI;++jg) {
                 const unsigned position=i*GPI+jg;
-                Ring::wait_current(position,KG);__syncthreads();
-                const unsigned char *p=raw+Ring::slot(position)*RAW_BYTES;
                 qmm_tiled_operand::GroupOperands<1> operands;
-                qmm_tiled_operand::prepare_group(p,(const unsigned*)(p+X_BYTES),warp,lane,operands);
-                __syncthreads();
+                if constexpr(SINGLE_ROW)operands=prepared[Ring::slot(position)];
+                else {
+                    Ring::wait_current(position,KG);__syncthreads();
+                    const unsigned char *p=raw+Ring::slot(position)*RAW_BYTES;
+                    qmm_tiled_operand::prepare_group(p,(const unsigned*)(p+X_BYTES),warp,lane,operands);
+                    __syncthreads();
+                }
                 const unsigned next=position+Ring::ENTRIES;
                 if(next<KG)prefetch(next);
                 float dot[1][4];qmm_tiled_operand::dot_group(operands,dot);
@@ -197,7 +227,7 @@ upmix(lie_cuda_hc_args a,const unsigned *guard) {
                     acc[e]=__fmaf_rn(xs[e>>1],bv[e&1],__fmaf_rn(dot[0][e],sv[e&1],acc[e]));
             }
         }
-        wait<0>();__syncthreads();
+        if constexpr(!SINGLE_ROW) {wait<0>();__syncthreads();}
         B projected[4],product[4];float normed[4],gate[4];
         #pragma unroll
         for(unsigned e=0;e<4;++e)projected[e]=__float2bfloat16_rn(acc[e]);
@@ -216,7 +246,7 @@ upmix(lie_cuda_hc_args a,const unsigned *guard) {
         #pragma unroll
         for(unsigned e=0;e<4;++e)
             if((lane>>2)+(e>>1)*8<a.rows)total[e]=__fadd_rn(total[e],__bfloat162float(product[e]));
-        __syncthreads();
+        if constexpr(!SINGLE_ROW)__syncthreads();
     }
     // All asynchronous groups and stream readers have retired. Reuse the first
     // raw slot for the unchanged rounded mixed tensor/group-layout conversion.

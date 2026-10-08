@@ -244,7 +244,12 @@ __device__ __forceinline__ float scale_half(unsigned v,unsigned high) {
 __device__ __forceinline__ unsigned word4(uint4 v,unsigned i) {
     return i==0?v.x:i==1?v.y:i==2?v.z:v.w;
 }
-__device__ __forceinline__ unsigned dequant_pair(int a,int b,float sa,float sb,bool &bad) {
+__device__ __forceinline__ unsigned dequant_pair(int a,int b,float sa,float sb) {
+    // Both scale planes have passed the block-wide finite/nonnegative check
+    // before this conversion. int8 codes give |code+0.5|<=127.5 and finite
+    // FP16 scales are <=65504: even the pre-/128 product is <2^24. Both F32
+    // multiplies and the BF16 rounding therefore remain finite. Rechecking
+    // every expanded pair adds no fault coverage to the validated operands.
     float fa=(float)a,fb=(float)b;unsigned v;
     asm volatile("{.reg .b64 x,s,m; .reg .b32 lo,hi;\n"
         "mov.b64 x,{%1,%2}; mov.b64 m,{0f3F000000,0f3F000000};\n"
@@ -252,8 +257,6 @@ __device__ __forceinline__ unsigned dequant_pair(int a,int b,float sa,float sb,b
         "mov.b64 m,{0f3C000000,0f3C000000}; mul.f32x2 x,x,m;\n"
         "mov.b64 {lo,hi},x; cvt.rn.bf16x2.f32 %0,hi,lo;}"
         :"=r"(v):"f"(fa),"f"(fb),"f"(sa),"f"(sb));
-    bad|=!isfinite(__bfloat162float(__ushort_as_bfloat16((unsigned short)v))) ||
-          !isfinite(__bfloat162float(__ushort_as_bfloat16((unsigned short)(v>>16))));
     return v;
 }
 __device__ __forceinline__ int code_byte(unsigned word,unsigned byte) {
@@ -361,8 +364,8 @@ __device__ __forceinline__ bool kv8_operands(lie_cuda_attention_args a,bf16 *til
                     for(unsigned odd=0;odd<2;++odd) {
                         unsigned x=word4(c,part*2),y=word4(c,part*2+1),byte=odd*2,step=(group+part)*2+odd;
                         float s=sk[j][group+part];
-                        unsigned a0=dequant_pair(code_byte(x,byte),code_byte(x,byte+1),s,s,bad);
-                        unsigned a1=dequant_pair(code_byte(y,byte),code_byte(y,byte+1),s,s,bad);
+                        unsigned a0=dequant_pair(code_byte(x,byte),code_byte(x,byte+1),s,s);
+                        unsigned a1=dequant_pair(code_byte(y,byte),code_byte(y,byte+1),s,s);
                         k[step][j]=make_uint2(a0,a1);
                     }
             }
@@ -380,11 +383,14 @@ __device__ __forceinline__ bool kv8_operands(lie_cuda_attention_args a,bf16 *til
                 // K bits4/5 in the byte selector, in that order.
                 unsigned x=step%2?vc[j].y:vc[j].x,y=step%2?vc[j].w:vc[j].z,byte=part+(step/2)*2;
                 pair_words[part]=dequant_pair(code_byte(x,byte),code_byte(y,byte),
-                    scale_half(j&4u?s.y:s.x,j&1u),scale_half(j&4u?s.w:s.z,j&1u),bad);
+                    scale_half(j&4u?s.y:s.x,j&1u),scale_half(j&4u?s.w:s.z,j&1u));
             }
             v[step][j]=make_uint2(pair_words[0],pair_words[1]);
         }
-    return fault(a,bad);
+    // Retire every raw shared reader before the caller reuses this arena.
+    // Numeric faults were decided collectively at both scale admissions.
+    __syncthreads();
+    return false;
 }
 template<unsigned width> __device__ __forceinline__ void kv8_a_fragments(const bf16 *tile,uint4 (&out)[width/16]) {
     unsigned g=(threadIdx.x&31u)/4,u=threadIdx.x&3u;

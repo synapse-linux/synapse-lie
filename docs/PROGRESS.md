@@ -1,6 +1,61 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Focused decode corrections preserve exact outputs — 2026-10-08
+
+The measured decode gap now has two targeted numerical implementation changes.
+KV8 attention removes redundant finite checks after both FP16 scale planes have
+passed their collective finite/nonnegative admission. For int8 codes,
+`abs(code + 0.5) <= 127.5`, and finite FP16 scales are at most 65504. Even the
+intermediate product before division by 128 is below `2^24`; F32 multiplication
+and the final BF16 cast cannot overflow. The arithmetic expressions, initial
+scale checks, score/output checks and shared-reader retirement remain intact.
+
+HC upmix now loads single-row operands directly into the same MMA registers,
+with the existing four-group lookahead. It preserves the original group32
+order, paired k16 MMAs, scale/bias FMAs, per-stream BF16 boundaries, sigmoid and
+ordered stream accumulation. The `(1,80,1)` grid and 128-thread blocks remain.
+The final mixed tensor/group-sum exchange still has its CTA barrier; multiple
+rows retain shared staging. No ABI, State/KV format, reactive owner, worker,
+precision or model formula changes. Provenance remains the frozen original
+`qmm.py::_qmm_upmix` at `17c73e189f5e6a5304cda7ea37f086f9c49b4788`;
+operand transport and the redundant-check proof are native implementation work.
+
+All complete requests still match the retained original's 2048 generated IDs.
+Uninstrumented observations use the same physical 8192-token prompt, logical
+262144 window, chunk 2048, int8 KV, C1, AR/depth 0 and seed/sampling:
+
+| Native observation | Prefill tok/s | Decode tok/s |
+| --- | ---: | ---: |
+| Previous corrected engine, r12 | 2391.6 | 28.58 |
+| KV8 check cleanup, r14 | 2435.4 | 28.37 |
+| KV8 cleanup and HC transport, r15 | 2289.6 | 29.20 |
+| Retained original r3 | 2208.4 | 33.03 |
+
+The newest decode observation is 2.2% above native r12 and 11.6% below the
+original; these single observations do not establish a sustained gain.
+The original is not rerun. A separate native-only r16 observation compares
+all 248320 BF16 logits at positions 8192, 8193 and 8194 with retained original
+r5: every bit matches. It also preserves the complete 2048-ID sequence.
+
+The bounded r16 trace reuses the original r13 trace. For 31 complete decode
+intervals, HC upmix GPU cost falls from 2.892 to 2.666 ms/token and attention
+chunks from 1.232 to 1.141 ms/token. Original values remain 1.944 and 0.526 ms.
+QMM/expert totals stay close across traces. Total native kernel activity falls
+from 27.985 to 27.625 ms/token, while the observed wall interval increases from
+32.620 to 32.838 ms because uncovered intervals are longer. This distinguishes
+the kernel improvement from unproven overall or reactive performance claims.
+
+Incremental builds take 13.1 and 8.3 seconds; current production binary SHA256
+is `b79ba9a404f671f70c1f1dac9b89bd16b2ac7dff5dcde14b1e91ccd2c7a67c9b`.
+The changes touch only attention and HC CUDA sources. The focused GPU requests,
+observer link and trace collection finish successfully; independent closure
+finds no owned jobs or GPU clients, the original lease free, and model/reference
+state preserved. Remaining work is the measured HC/attention and launch cost,
+followed by wider context/concurrency qualification.
+[Receipts, exact-logit hashes and trace costs](benchmarks/2026-10-08/native-original-8k/decode-corrections.json)
+retain every observation, including the KV8-only run with no throughput gain.
+
 ## Decode gap localized by paired whole-engine tracing — 2026-10-08
 
 The corrected `724e85c6` engine and unchanged original both complete the same

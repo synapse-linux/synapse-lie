@@ -11,7 +11,11 @@ The native/original AR comparison now runs the actual model. Two concrete KV8
 attention corrections restore all 248320 BF16 logits exactly after the retained
 8192-token prompt and at its first two decode steps; the uninstrumented engine
 also matches all 2048 generated IDs. In this one retained case, native/original
-prefill is 2392/2208 tok/s and decode 28.6/33.0 tok/s. Decode performance and
+prefill was 2392/2208 tok/s and decode 28.6/33.0 tok/s. The latest focused KV8/HC
+implementation changes retain all three full logit vectors and all 2048 IDs;
+their uninstrumented observation is 2290/2208 prefill and 29.2/33.0 decode tok/s.
+These are single observations. [Correction evidence](docs/benchmarks/2026-10-08/native-original-8k/decode-corrections.json).
+Decode performance and
 extended-context acceptance remain open. See [progress](docs/PROGRESS.md) and the
 [numerical receipt](docs/benchmarks/2026-10-08/native-original-8k/forward-diagnosis.json).
 A bounded paired CUDA trace now localizes much of the decode gap to HC

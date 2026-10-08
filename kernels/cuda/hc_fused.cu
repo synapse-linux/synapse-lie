@@ -316,8 +316,10 @@ lie_status down_launch(const lie_cuda_hc_args &a,unsigned parts,const unsigned *
 template<bool GUARDED>
 lie_status up_launch(const lie_cuda_hc_args &a,const unsigned *guard,lie_error *e) {
     cudaStream_t stream=(cudaStream_t)a.stream;
-    if(a.weight_layout==LIE_HC_WEIGHT_TILED)
-        lie_hc_tiled::upmix<GUARDED><<<dim3(1,a.dims/32),THREADS,0,stream>>>(a,guard);
+    if(a.weight_layout==LIE_HC_WEIGHT_TILED) {
+        if(a.rows==1)lie_hc_tiled::upmix<GUARDED,true><<<dim3(1,a.dims/32),THREADS,0,stream>>>(a,guard);
+        else lie_hc_tiled::upmix<GUARDED><<<dim3(1,a.dims/32),THREADS,0,stream>>>(a,guard);
+    }
     else if(a.dims==2560 && a.streams==4 && a.low==320)
         fused_upmix<GUARDED,false,4,2560,320><<<a.dims/32,THREADS,0,stream>>>(a,guard);
     else fused_upmix<GUARDED><<<a.dims/32,THREADS,0,stream>>>(a,guard);
