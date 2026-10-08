@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The first ModelOpt BF16 matmul primitive now has C17 planning and a CUDA
+tensor-core source port with the original split-K and reduction order. It is
+not yet wired into model loading or serving, and its generated numerical and
+performance correspondence remain open. [Scope](docs/ALGORITHM-PARITY.md#modelopt-bf16-matmul-source-port--2026-10-09).
+
 PLE affine4/BF16 table scales now include the original GPU F8_E4M3-to-F32
 scalar conversion and host read. This closes that source-dispatch gap, pending
 CUDA build and numerical acceptance; it does not complete ModelOpt or EXL3.

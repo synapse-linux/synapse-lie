@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt BF16 matrix primitive source — 2026-10-09
+
+The first non-affine ModelOpt numerical primitive now has a C17 metadata/
+resource contract and a CUDA BF16 tensor-core implementation. It follows the
+pinned `bf16.py` shape-only split-K selection (BN64/BK64, target160, up to32
+automatic slices), BM16 for at most128 rows and BM128 otherwise, ordered K
+accumulation in F32, and a separate slice-order F32 reduction before final
+BF16 or F32 output. Explicit split-K is retained when requested. The kernel
+uses four warps and the original grid axes; its current WMMA/shared staging is
+not yet the original three-stage Triton lowering. It is a source-only primitive,
+not wired into the model binder or executor. ModelOpt checkpoint admission,
+BF16 embedding/head, MXFP8/block-FP8 and NVFP4 experts still remain. No CUDA
+build, numerical comparison, model load or benchmark was performed.
+[Parity scope](ALGORITHM-PARITY.md#modelopt-bf16-matmul-source-port--2026-10-09).
+
 ## E4M3 PLE scalar GPU cast — 2026-10-09
 
 The original `weights.py::table_scale` performs `.float()` on the GPU, then
