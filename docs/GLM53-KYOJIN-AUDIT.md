@@ -1,6 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Kyojin review for original-weight GLM5.3-Flash
 
+## Current transfer decisions at the original 16K point
+
+The retained paired-Q8 and output-split trials close two more Kyojin-style
+ideas without replacing the current positive sparse-query candidate. The
+following numbers are kernel sums from the saved active
+[query-pack r2 trace](../config/glm53-latent-query-pack-model16k-r2-attribution.json),
+not promises of recoverable wall time.
+
+| Area | Current kernel time | Kyojin mechanism and LIE decision |
+|---|---:|---|
+| Sparse QK + PV | 8.322 + 8.094 s | Two-pass WMMA connected; query reuse improves whole PP twice. Output-column split reduces registers but makes PV slower and is retained only as a patch. Next: QK load/tile or PV memory work with exact selected-key arithmetic. |
+| Original IQ2/Q2 routed experts | 10.493 + 6.771 s | EXL3 kernels cannot read antirez blocks. Existing owned Qwen/Gufo-derived compact kernels remain; a wider Q2 down tile improves that kernel but worsens both whole prefills. |
+| KDA | 6.615 s | Native chunk recurrence is connected, but complete-model quality remains open. Intra and triangular inverse alone cost about 2.9 s; optimize those before a new micro-fusion with a 0.17 s gate-prefix upper bound. |
+| DSA index score | 5.029 s | Four-row grouping passes exact synthetic checks but has no completed model rate; its register footprint rises sharply. Redesign resource use before another original-model trial. |
+| KDA small input consumers | Q8 input pack 0.657 s across all stages | Pairing F_A/G_A removes272 pack calls and about0.049 s, but two full prefills regress; it remains a patch. |
+| Wide BF16/F32 projections | 1.644 + 0.738 s | Original-format WMMA ports are connected for PREFILL and improve its time; independent full-model quality still gates promotion. |
+| MTP decode | separate | Kyojin's published speculative rates require GLM draft state and acceptance logic, not a numerical kernel transplant. |
+
+This keeps Kyojin first for GLM-specific algorithms, while preserving the
+original antirez format and measured LIE phase policy. The next substantial
+numerical transfer is KDA intra/inverse preparation or a lower-register DSA
+score tile. Neither inherits Kyojin's EXL3 quality or speed from source alone.
+
 The small KDA input-consumer idea now has a bounded original-Q8 test:
 pairing `F_A`/`G_A` removes272 quantizer launches per16K run, but both
 complete prefills are slower than the saved parent. The active graph and
