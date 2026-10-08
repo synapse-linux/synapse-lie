@@ -11,12 +11,42 @@ and dispatch are completed before the postponed test campaign and frontend work.
 
 ## Conversion checklist, 2026-10-08
 
+### Conversion closure priority
+
+The owner identified excessive delay in the Python-to-C inference conversion.
+Recent source-only audit checkpoints are not newly converted code blocks.
+The implementation bodies and actual engine/benchmark source bindings listed
+below are present; current compilation and execution are still unproven.
+
+1. Freeze the original TensorFold/recipe baseline and implemented numerical
+   bodies. Preserve operation order, precision, layouts, dispatch and the
+   existing shared C17 reactive core. Correct only concrete missing operations
+   or integration defects; defer additional refactoring and optimization.
+2. The next actionable integration check is one coherent engine/benchmark
+   build/link, resolving concrete errors through completion. Do not substitute
+   repeated open-ended source audits for this integration closure. Frontend,
+   Jinja and separately owned MTP/vision work do not block prepared-ID inference.
+3. Keep tests postponed until functional integration is complete, then perform
+   one grouped original/native correctness and matched PP/TG campaign under
+   the existing ownership protocol. Do not resume per-block microbenchmarks
+   or repeated baseline runs during source conversion.
+4. Inspect generated PTX/SASS/resources during that validation when needed to
+   explain numerical or performance differences. Exact binary instruction
+   identity is not a prerequisite for finishing source conversion; original
+   arithmetic/dispatch and real numerical/performance acceptance remain required.
+
+Python already launches CUDA/Triton arithmetic. Changing the HOST language alone
+does not establish equivalent or higher PP/TG. The full parity/performance goal
+remains open; this priority correction makes no new qualification claim.
+
 The first checklist records earlier selected C17 implementations and their
 focused HOST controls at the recorded checkpoints. The new native cold-loader
 selection below is source-only and does not inherit those test results.
 Open qualification entries in that first list can have completed source bodies;
-use the source conversion list below for the implementation status. Configuration,
-builds and all tests remain postponed by the owner's repeated instruction.
+use the source conversion list below for the implementation status. The source
+checkpoints remain uncompiled/unrun. Tests are postponed until functional
+integration is complete; the next coherent integration build follows the
+closure order above.
 These records do not establish current installed
 CUDA SDK, original-weight numerical identity or matched performance. Numerical
 CUDA/C++ ports remain isolated from C17 control; full CUDA removal is not claimed.
@@ -306,13 +336,14 @@ the actual-client checklist above; they do not replace its acceptance gates.
   approximate-root FTZ binding and original reciprocal/BF16 positions remain
   explicit. Extraction adds no new operation/launch policy; generated-math
   correspondence and current model acceptance remain postponed.
-- [ ] Complete original/native HC decode asynchronous staging and implicit
+- [ ] Deferred validation: original/native HC decode asynchronous staging and implicit
   register-layout acceptance against the actual installed specialization:
   eligible loads/first-use distances, optimized commits/waits, copy widths,
   shared conversions and generated resources are not proven by source policy.
-- [ ] Finish operation/launch correspondence throughout the selected original
-  inference path and resolve remaining native mapping differences. Current
-  source checks do not certify every operation, shape or generated instruction.
+- [ ] Close the complete engine/benchmark integration build, then validate
+  original/native operation/dispatch correspondence. Fix concrete missing bodies
+  or bindings when found rather than repeat audits of already compared regions.
+  Current checks do not certify every shape or generated instruction.
 
 ### Separate native text frontend work
 

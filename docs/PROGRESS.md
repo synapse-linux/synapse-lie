@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Conversion closure priority corrected — 2026-10-08
+
+The owner identified excessive delay: source audits, refactoring and generated
+instruction acceptance had become interleaved with functional conversion.
+Recent audit checkpoints are not newly converted code blocks. Freeze the
+implemented numerical source and original recipe; close one coherent actual
+engine/benchmark build and fix concrete integration defects. Keep frontend/Jinja,
+further optimization and universal PTX/SASS identity out of source-closure work.
+Tests remain postponed until functional integration is complete, followed by
+one grouped original/native correctness/performance campaign. No build or test
+ran in this priority correction; current binary/parity/performance remain
+unproven. [Closure order](ALGORITHM-PARITY.md#conversion-closure-priority).
+
 ## Selected QMM/expert and forward source review — 2026-10-08
 
 At `0fbe2ed3`, direct source diffs show original QMM decode/prefill and expert

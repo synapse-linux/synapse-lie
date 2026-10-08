@@ -1,13 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The [conversion closure order](docs/ALGORITHM-PARITY.md#conversion-closure-priority)
+now prioritizes one complete engine/benchmark integration build over repeated
+source audits or frontend work. Numerical and performance acceptance stays open.
+
 Inference conversion now shares Triton-derived FP32 exp/division/sigmoid/SiLU
 across HC, attention, PLE and routing, preserving the original BF16 boundaries
 and original CUDA GDN/expert operations. Jinja/templates and text frontends are
 separate client work; engine comparison uses identical prepared token IDs.
 Normalization also shares root and inverse-norm helpers, retaining the existing
 fused HC/RMS/PLE and separate preparation/pooling rounding sequences.
-Source remains uncompiled/unrun, with builds and tests postponed.
+Source remains uncompiled/unrun; tests are postponed until functional integration.
 [Numerical scope](docs/CUDA-TRITON-F32-SOURCE.md).
 [Current source review](docs/CUDA-QMM-EXPERT-SOURCE-AUDIT.md) records matching
 selected QMM/expert numerical bodies, explicit native guards and actual serial
