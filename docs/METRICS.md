@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+An optional PLE table scale contributes its actual checkpoint scalar bytes to
+catalogue/group payload accounting. Its F32 value resides in model metadata;
+native conversion uses the existing accounted temporary/source owners. Mapping
+before scale loading does not increment table startup `started` or imply that
+page reads have run. No timing or reactive gain follows from this source
+conversion. Build, lifetime and numerical acceptance remain deferred.
+[Source mapping](ALGORITHM-PARITY.md#ple-table-scale-source-conversion).
+
 KV4 source accounting now uses `positions*832 + ceil(positions/4)*256` bytes
 per attention cache, including K/V, both F16 scale planes, raw index keys and
 pooled keys. Cache count still includes the existing auxiliary head when loaded.

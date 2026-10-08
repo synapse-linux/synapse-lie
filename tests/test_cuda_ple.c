@@ -36,6 +36,9 @@ static void projection(lie_cuda_qmm_args q,lie_cuda_span raw) {
     CHECK(amplitude>0);free(v);free(o);free(b);
 }
 static void reference(lie_cuda_ple_args a,const char *directory) {
+    /* Retained original cubin is specifically SCALE=1; never use it as an
+     * oracle for another checkpoint scale. A matching capture is required. */
+    CHECK(a.embedding_scale==1.f);
     const char *hash[]={"J4Q6RONPHO34VHV6VZ2GV5EIRTAJB5XCG2OGGPJ7MDPZ6YQO6L7Q","MEEKMVZSZLX7TYPDCDHOATQ3575S43FGSIKFLP3V6EJS4SNGH4BQ","42QFTDUMNVGGN3KXHB7T3N7RNJK5EHFTL7SFDXGTBOHTAL4VTDZQ"};
     const char *name[]={"_ple_embed","_ple_gate","_ple_conv"};CUmodule modules[3];CUfunction funcs[3];
     for(unsigned i=0;i<3;++i) { char path[1024];int n=snprintf(path,sizeof(path),"%s/%s/%s.cubin",directory,hash[i],name[i]);CHECK(n>0 && (size_t)n<sizeof(path));DRIVER(cuModuleLoad(&modules[i],path));DRIVER(cuModuleGetFunction(&funcs[i],modules[i],name[i])); }
@@ -75,6 +78,7 @@ int main(int argc,char **argv) {
     if(original) { ok(lie_weight_index_open(argv[1],&idx,&error));ok(lie_qwen_mlx_config_load(idx,&c,&error));ok(lie_qwen_ple_weights_open(idx,&c,0,&weights,&error));ok(lie_qwen_ple_weights_layout(weights,&wl,&error));ok(lie_qwen_ple_weights_check(weights,&error));ok(lie_qwen_norm_detect(idx,&c,&norm,&error)); }
     CHECK(c.hidden==2560 && c.hc_streams==4 && c.ple_dim==2560 && c.ngram_size==3 && c.ngram_heads==8 && c.ple_kernel==4);
     CUDA(cudaStreamCreateWithFlags(&stream,cudaStreamNonBlocking));lie_cuda_ple_args a=lie_test_ple_make(rows,2560,4,16,160,4,3,mode,stream,device);a.epsilon=(float)c.rms_epsilon;lie_cuda_span *b=a.buffers;
+    if(weights)ok(lie_qwen_ple_weights_scale(weights,&a.embedding_scale,&error));
     lie_affine4_layout gl;ok(lie_affine4_plan(rows*16,160,0,&gl,&error));unsigned char *gather=malloc(gl.bytes);CHECK(gather);
     if(weights) {
         size_t need;ok(lie_qwen_ple_weights_gather_layout(weights,rows*16,&gl,&need,&error));void *scratch=malloc(need);uint64_t *ids=malloc((size_t)rows*16*8);CHECK(scratch&&ids);int32_t tokens[33],history[]={248044,248044};

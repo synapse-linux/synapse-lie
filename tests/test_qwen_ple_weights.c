@@ -2,6 +2,7 @@
 /* Synthetic checkpoint I/O only. No CPU model forward. */
 #include "lie/qwen_ple_weights.h"
 #include "lie/qwen_ple_host.h"
+#include "lie/qwen_weight_sources.h"
 #include <assert.h>
 #include <errno.h>
 #include <fcntl.h>
@@ -48,9 +49,12 @@ int main(void) {
     for(unsigned j=0;j<3;++j) { snprintf(name,sizeof(name),"%s.ple_embedding.%s",stem,cn[j]);constant[j]=tensor(name,"I64",j?"2":"3",j?16:24); }
     const char *pn[]={"norm_key.weight","norm_query.weight","norm_conv.weight","conv1d.weight"};
     for(unsigned j=0;j<4;++j) { snprintf(name,sizeof(name),"%s.%s",stem,pn[j]);params[j]=tensor(name,"BF16",j==3?"1024,4,1":"1024",j==3?8192:2048); }
-    for(unsigned j=0;j<2;++j) { snprintf(name,sizeof(name),"%s.ple_embedding.ngram_embedding.shard_%u",stem,j);table[j]=matrix(name,j?29:7,32); }
+    for(unsigned j=0;j<2;++j) { snprintf(name,sizeof(name),j?"%s.ple_embedding.ngram_embedding.shards.%u":"%s.ple_embedding.ngram_embedding.shard_%u",stem,j);table[j]=matrix(name,j?29:7,32); }
+    snprintf(name,sizeof(name),"%s.ple_embedding.ngram_embedding.weight_scale",stem);size_t scale_at=tensor(name,"F32","1,1",4);
     size_t big=matrix("big",65538,32);append(header,&hlen,"}");append(index_json,&ilen,"}}");
     for(size_t j=0;j<total;++j)payload[j]=(unsigned char)(j*73+j/11);
+    /* Original scalar.numel()==1 also admits a 1x1 tensor. */
+    payload[scale_at]=0;payload[scale_at+1]=0;payload[scale_at+2]=0x20;payload[scale_at+3]=0xbf;
     u64(constant[0],ni.multipliers,3);u64(constant[1],ni.offsets,2);u64(constant[2],ni.sizes,2);
     for(unsigned j=0;j<4;++j)for(unsigned k=0;k<(j==3?4096:1024);++k) { payload[params[j]+k*2]=0x80;payload[params[j]+k*2+1]=0x3f; }
     char dir[]="ple-weights-XXXXXX";assert(mkdtemp(dir));int fd=open(dir,O_RDONLY|O_DIRECTORY);assert(fd>=0);
@@ -58,6 +62,9 @@ int main(void) {
     int map=openat(fd,"model.safetensors.index.json",O_WRONLY|O_CREAT|O_EXCL,0600);assert(map>=0);write_all(map,index_json,ilen);assert(!close(map));
     lie_weight_index *idx=NULL;assert(lie_weight_index_open(dir,&idx,&e)==LIE_OK);lie_qwen_ple_weights *w=NULL;size_t before=reads;
     assert(lie_qwen_ple_weights_open(idx,&c,0,&w,&e)==LIE_OK && reads==before);
+    lie_qwen_ple_sources sources;assert(lie_qwen_ple_weights_sources(w,&sources,&e)==LIE_OK && reads==before && sources.table_scale.info && sources.table_scale.info->dtype==LIE_WEIGHT_F32);
+    float table_scale=7.f;assert(lie_qwen_ple_weights_scale(w,&table_scale,&e)==LIE_OK && table_scale==-.625f);
+    table_scale=7.f;fail_at=reads+1;assert(lie_qwen_ple_weights_scale(w,&table_scale,&e)==LIE_BACKEND_FAILED && table_scale==7.f);fail_at=0;
     lie_qwen_ple_weight_layout l;assert(lie_qwen_ple_weights_layout(w,&l,&e)==LIE_OK && l.metadata_bytes==56 && l.table_rows==36 && l.table_bytes==720);
     const uint64_t ids[]={7,6,8,7,35,0,1,1};lie_affine4_layout gl;size_t need;
     assert(lie_qwen_ple_weights_gather_layout(w,8,&gl,&need,&e)==LIE_OK);unsigned char out[161];void *scratch=malloc(need);assert(scratch);

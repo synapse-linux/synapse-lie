@@ -1,9 +1,18 @@
 {
   "cast_domain": [
+    "BOOL",
+    "U8",
+    "I8",
+    "U16",
+    "I16",
+    "F16",
     "BF16",
+    "U32",
+    "I32",
     "F32",
-    "F64",
-    "I64"
+    "U64",
+    "I64",
+    "F64"
   ],
   "cuda_compiled": false,
   "definitions": [
@@ -576,7 +585,7 @@
   ],
   "gpu_arithmetic_tested": false,
   "guarded_execution_kernels": 3,
-  "header_sha256": "f661c7e9db91e156ccbd78f74a56e940bee31476ac78ecdd1f450163a9db0491",
+  "header_sha256": "0bd85d1edb7e820e49461c70c485c70f561c0a9484fbaaa3bde72633fffd5b13",
   "main_sampler_selected": false,
   "schema": 1,
   "upstream_commit": "9186a08b2c12b534aa935ca92e3f94834939c06a",

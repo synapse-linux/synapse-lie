@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Native GPU cold-loading coordinator
 
+Current source additionally restores the optional table-scale operation between
+mapping and prefetch. `PLE_MAP` opens the table without starting reads;
+`lie_cuda_qwen_ple_scale` performs the original device `.float()` and retired
+HOST scalar read; `PLE` starts page I/O. Missing scale is 1 without device work.
+The scalar copy destination remains owned on failure, and mapped-but-unstarted
+tables close through the existing failure path. This increment is unbuilt and
+its focused checks are deferred. The following source-stage history remains
+separate from subsequent integration results.
+[Implementation mapping](ALGORITHM-PARITY.md#ple-table-scale-source-conversion).
+
 The coordinator source increment follows `82badd35`; the separate table mapping
 and forward-lock extension follows `93e40168`. The SDK-built serial
 `synapse-lie-bench` source selects the C17 coordinator through
@@ -38,8 +48,9 @@ performs this sequence:
    physical run domains and touched-shard membership.
 5. Plan catalogue views and acquire independent resident arrays at the original
    typed HC/branch/MoE preparation operations. For
-   attached PLE, retire/check its three GPU constant copies before mapping and
-   starting table page reads; then prepare conv/projections/norms. Record the
+   attached PLE, retire/check its three GPU constant copies, map the table,
+   prepare its optional scale and then start page reads; next prepare
+   conv/projections/norms. Record the
    layer event after all its work, drop unused current keys, collect completed
    uploads, release touched whole-file pages and empty the native cache every
    eighth decoder.

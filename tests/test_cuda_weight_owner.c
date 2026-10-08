@@ -98,7 +98,7 @@ static void saved_collect(saved_weights *saved,lie_cuda_qwen_weights *w,const li
     const lie_cuda_qwen_global_weights *g=lie_cuda_qwen_weights_global(w);assert(g);
     saved_matrix(saved,&g->embedding);saved_matrix(saved,&g->head);saved_hc(saved,&g->mixer);
     for(uint32_t i=0;i<c->layers;++i)saved_layer(saved,lie_cuda_qwen_weights_layer(w,i));
-    for(uint32_t i=0;i<c->ple_count;++i) {const lie_cuda_qwen_ple_weights *p=lie_cuda_qwen_weights_ple(w,i);assert(p);
+    for(uint32_t i=0;i<c->ple_count;++i) {const lie_cuda_qwen_ple_weights *p=lie_cuda_qwen_weights_ple(w,i);assert(p && p->embedding_scale==1.f);
         saved_matrix(saved,&p->key);saved_matrix(saved,&p->value);saved_add(saved,p->parameters);}
     if(c->mtp_layers) {
         const lie_cuda_qwen_mtp_weights *m=lie_cuda_qwen_weights_mtp(w);assert(m);

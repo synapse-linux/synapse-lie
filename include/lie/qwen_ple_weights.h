@@ -37,6 +37,10 @@ lie_status lie_qwen_ple_weights_matrix(const lie_qwen_ple_weights *,unsigned val
  * Explicit SCALE/DELTA conversion; little endian, unaligned host destination.
  * Destination invalid on any read/conversion failure. */
 lie_status lie_qwen_ple_weights_parameters(const lie_qwen_ple_weights *,lie_qwen_norm_mode,void *,size_t,lie_error *);
+/* Legacy staging-loader scalar metadata read; converts the one checkpoint
+ * element to F32 before publication. Missing scale is exactly 1. Native cold
+ * loading uses the source view and original GPU cast -> HOST scalar sequence. */
+lie_status lie_qwen_ple_weights_scale(const lie_qwen_ple_weights *,float *,lie_error *);
 /* Count is the number of selected head rows (tokens * ngram heads), not tokens.
  * Output raw triplet [count,head_dim]; workspace includes mapping/sort/read
  * staging. Read-only sparse I/O, deterministic duplicate scatter/coalescing,

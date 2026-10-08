@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+PLE primitive ABI2 adds explicit finite `embedding_scale` beside epsilon.
+Absence must be represented as 1; zero and negative values are valid scales.
+ABI1 callers are rejected even where the new field occupies former alignment
+padding. Resident PLE weight metadata and every consuming object rebuild
+together. Additive `PLE_MAP` loading notice precedes scale preparation; the
+existing `PLE` notice still starts table prefetch. Existing notice IDs remain.
+`lie_qwen_ple_sources` exposes an optional scalar component (`info==NULL` when
+absent). The original pointwise ABI1 adds typed scalar-to-F32 operations without
+changing existing op values or descriptors. These source changes are unbuilt;
+focused lifetime and numerical checks remain deferred.
+[Source mapping](ALGORITHM-PARITY.md#ple-table-scale-source-conversion).
+
 The existing CUDA preparation/attention/State fields now admit `bits=4` in
 source, alongside core `0`/BF16 and `8`/int8. Four-bit K/V loans are packed U8
 `[capacity,2,128]`, even channel in the low nibble; both scale loans remain F16

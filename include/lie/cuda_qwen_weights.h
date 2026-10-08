@@ -30,7 +30,7 @@ typedef struct {
 typedef struct { lie_cuda_qwen_matrix embedding,head;lie_cuda_qwen_hc_weights mixer;lie_cuda_span inv_freq; } lie_cuda_qwen_global_weights;
 typedef struct {
     lie_cuda_qwen_matrix key,value;lie_cuda_span parameters;
-    uint32_t separate_parameters;lie_cuda_span parameter_arrays[4];
+    uint32_t separate_parameters;float embedding_scale;lie_cuda_span parameter_arrays[4];
 } lie_cuda_qwen_ple_weights;
 /* Metadata-only consumer projection. Native returns the actual independent
  * array; legacy returns its checked composite slice. No copy or allocation. */
@@ -86,7 +86,8 @@ lie_status lie_cuda_qwen_weights_load(lie_cuda_qwen_weights *,uint32_t group,lie
 typedef enum {
     LIE_QW_LOAD_EMBEDDING,LIE_QW_LOAD_DECODER,LIE_QW_LOAD_PLE,
     LIE_QW_LOAD_MIXER,LIE_QW_LOAD_HEAD,LIE_QW_LOAD_MTP,
-    LIE_QW_LOAD_CALIBRATION,LIE_QW_LOAD_DRAFT,LIE_QW_LOAD_ROPE,LIE_QW_LOAD_RETIRE
+    LIE_QW_LOAD_CALIBRATION,LIE_QW_LOAD_DRAFT,LIE_QW_LOAD_ROPE,LIE_QW_LOAD_RETIRE,
+    LIE_QW_LOAD_PLE_MAP /* Native: maps precede table scale; PLE starts page I/O after it. */
 } lie_cuda_qwen_weight_load_phase;
 typedef struct {
     uint32_t abi_version,struct_bytes;

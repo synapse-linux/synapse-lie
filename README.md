@@ -11,7 +11,16 @@ KV4 tests remain deferred. The retained int8 benchmark results below do not
 qualify KV4 or prove complete algorithmic correspondence. Numerical and
 performance acceptance stay open.
 
-The complete current native `synapse-lie-bench` now compiles and links on the
+Direct source comparison also identified an omitted optional PLE table scale.
+The latest source binds `ngram_embedding.weight_scale`, preserves original
+map -> GPU F32 scalar -> HOST read -> table prefetch order, and applies the
+scale between two distinct BF16 rounding boundaries. Actual serial/collective
+and graph descriptors carry it; missing scale selects the original unit path.
+Original flat/nested table shard selection is included. These changes are
+unbuilt and untested; validation remains deferred until source integration.
+[Implementation mapping](docs/ALGORITHM-PARITY.md#ple-table-scale-source-conversion).
+
+The native `synapse-lie-bench` at checkpoint `bbd09ed5` compiles and links on the
 dedicated Spark (GCC 13.3 / CUDA 13.3, SM121, Release, two build jobs).
 The native/original AR comparison now runs the actual model. Two concrete KV8
 attention corrections restore all 248320 BF16 logits exactly after the retained

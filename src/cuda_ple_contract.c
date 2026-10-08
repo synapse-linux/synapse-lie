@@ -4,9 +4,9 @@
 #include <stdio.h>
 static lie_status bad(lie_error *e,const char *m) { if(e)snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID; }
 lie_status lie_cuda_ple_layout(const lie_cuda_ple_args *a,lie_cuda_ple_sizes *z,lie_error *e) {
-    if(!a || !z || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) || !a->rows || a->rows>65535 || !a->dims || a->dims>65536 || a->dims%512 ||
+    if(!a || !z || a->abi_version!=LIE_CUDA_PLE_ABI || a->struct_bytes!=sizeof(*a) || !a->rows || a->rows>65535 || !a->dims || a->dims>65536 || a->dims%512 ||
        !a->streams || a->streams>8 || (a->streams&(a->streams-1)) || !a->heads || a->heads>448 || !a->head_dim || a->head_dim>256 || a->head_dim%32 ||
-       a->heads*a->head_dim>65536 || !a->taps || a->taps>32 || a->dilation<2 || a->dilation>8 || a->mode>1 || !isfinite(a->epsilon) || a->epsilon<=0)
+       a->heads*a->head_dim>65536 || !a->taps || a->taps>32 || a->dilation<2 || a->dilation>8 || a->mode>1 || !isfinite(a->epsilon) || a->epsilon<=0 || !isfinite(a->embedding_scale))
         return bad(e,"Invalid PLE ABI or geometry");
     uint64_t x=(uint64_t)a->rows*a->heads*a->head_dim,h=(uint64_t)a->rows*a->streams*a->dims,wide=(uint64_t)a->streams*a->dims;
     *z=(lie_cuda_ple_sizes){.tail_rows=(a->taps-1)*a->dilation};

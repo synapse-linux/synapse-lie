@@ -62,7 +62,7 @@ static void weights(const lie_qwen_model_weights *host) {
         w->branch=(lie_cuda_qwen_branch_weights){matrix(i?h->attention_layout.input_frag:h->gdn_layout.input_frag),matrix(i?h->attention_layout.output_frag:h->gdn_layout.output_frag),fake(i?h->attention_layout.parameter_bytes:h->gdn_layout.parameter_bytes)};
         w->router=fake(h->moe_layout.router_bytes);w->gate_up=fake(h->moe_layout.gate_up_expert_bytes*h->moe_layout.experts);w->down=fake(h->moe_layout.down_expert_bytes*h->moe_layout.experts);
     }
-    lie_qwen_ple_weight_layout p;assert(lie_qwen_ple_weights_layout(lie_qwen_model_weights_ple(host,0),&p,NULL)==LIE_OK);ple=(lie_cuda_qwen_ple_weights){matrix(p.key_frag),matrix(p.value_frag),fake(p.parameter_bytes)};
+    lie_qwen_ple_weight_layout p;assert(lie_qwen_ple_weights_layout(lie_qwen_model_weights_ple(host,0),&p,NULL)==LIE_OK);ple=(lie_cuda_qwen_ple_weights){.key=matrix(p.key_frag),.value=matrix(p.value_frag),.parameters=fake(p.parameter_bytes),.embedding_scale=1.f};
 }
 cudaError_t cudaGetDevice(int *p) { if(fault())return cudaErrorUnknown;*p=device;return cudaSuccess; }
 const char *cudaGetErrorString(cudaError_t e) { (void)e;return "Injected graph runtime failure"; }

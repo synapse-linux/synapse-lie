@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Provenance and dependency boundaries
 
+PLE optional table-scale loading, flat/nested shard selection and ordered
+affine4/BF16 scaling derive from independently retained TensorFold v0.6.1
+`weights.py`, `host_table.py`, `forward.py` and `glue.py` at
+`17c73e189f5e6a5304cda7ea37f086f9c49b4788`. Derived C/CUDA files retain MIT AND
+Apache-2.0 and the original LICENSE/NOTICE. Scalar `.float()` uses retained
+PyTorch `9186a08b2c12b534aa935ca92e3f94834939c06a` Copy/CUDALoops/DynamicCast
+definitions under BSD-3-Clause. The generator expands private dtype facades
+(including CUDA F16 storage/conversions), leaving extracted numeric bodies
+unchanged; no Torch runtime or original type crosses the C ABI. Contracts,
+ownership and fixtures remain first-party MIT. No upstream source is modified.
+[Source mapping](../docs/ALGORITHM-PARITY.md#ple-table-scale-source-conversion).
+
 The native four-bit KV numerical source derives from independently retained
 TensorFold v0.6.1 `kvquant.py`, `glue.py` and `attention.py` at
 `17c73e189f5e6a5304cda7ea37f086f9c49b4788`. `kernels/cuda/kv_math.cuh`,

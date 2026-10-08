@@ -27,7 +27,7 @@ struct lie_cuda_qwen_weight_prepare {
     lie_cuda_weight_tensor *loans[MAX_LOANS];
     lie_cuda_span temporary[MAX_TEMPORARIES];
     unsigned char constant_bytes[3][LIE_QWEN_NGRAM_HEADS*8];
-    float calibration_value,rope_host[32];
+    float calibration_value,table_scale_value,rope_host[32];
     lie_cuda_span rope;
     uint32_t rope_ready;
     lie_cuda_qwen_weight_resident resident;
@@ -512,6 +512,38 @@ lie_status lie_cuda_qwen_ple_check(lie_cuda_qwen_weight_prepare *p,const lie_qwe
     s=retire_all(p,e);if(s==LIE_OK)return s;
 failed:
     p->failed=1;return s;
+}
+lie_status lie_cuda_qwen_ple_scale(lie_cuda_qwen_weight_prepare *p,const lie_qwen_ple_weights *host,float *out,lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    if(!host || !out || !lie_qwen_ple_weights_checked(host))return fail(e,LIE_INVALID,"Original PLE scale requires verified constants and a destination");
+    lie_qwen_ple_sources sources;s=lie_qwen_ple_weights_sources(host,&sources,e);if(s!=LIE_OK)return s;
+    if(!sources.table_scale.info) {*out=1.f;return LIE_OK;}
+    const uint32_t casts[]={0,LIE_LPOINT_BOOL_F32,LIE_LPOINT_U8_F32,LIE_LPOINT_I8_F32,
+        LIE_LPOINT_U16_F32,LIE_LPOINT_I16_F32,LIE_LPOINT_F16_F32,LIE_LPOINT_BF16_F32,
+        LIE_LPOINT_U32_F32,LIE_LPOINT_I32_F32,0,LIE_LPOINT_U64_F32,LIE_LPOINT_I64_F32,LIE_LPOINT_F64_F32};
+    lie_weight_dtype dtype=sources.table_scale.info->dtype;
+    if(dtype<LIE_WEIGHT_BOOL || dtype>LIE_WEIGHT_F64)return fail(e,LIE_INVALID,"Unsupported PLE table scale dtype");
+    lie_cuda_span input;s=take_component(p,&sources.table_scale,&input,e);if(s!=LIE_OK)goto failed;
+    lie_cuda_span value=input;
+    if(dtype!=LIE_WEIGHT_F32) {
+        lie_cuda_span guard;s=allocate(p,4,&guard,e);if(s!=LIE_OK)goto failed;
+        s=allocate(p,4,&value,e);if(s!=LIE_OK)goto failed;
+        cudaError_t code=cudaMemsetAsync(guard.data,0,4,(cudaStream_t)p->stream);
+        if(code!=cudaSuccess) {s=fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));goto failed;}
+        lie_cuda_logprob_pointwise_args cast={.abi_version=1,.struct_bytes=sizeof(cast),.op=casts[dtype],
+            .rows=1,.columns=1,.stream=p->stream,.inputs={input},.output=value,.guard=guard};
+        s=lie_cuda_logprob_pointwise_enqueue(&cast,e);if(s!=LIE_OK)goto failed;
+    }
+    p->host_pending=1;
+    cudaError_t code=cudaMemcpyAsync(&p->table_scale_value,value.data,4,cudaMemcpyDeviceToHost,(cudaStream_t)p->stream);
+    if(code!=cudaSuccess) {s=fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));goto failed;}
+    code=cudaStreamSynchronize((cudaStream_t)p->stream);
+    if(code!=cudaSuccess) {s=fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));goto failed;}
+    p->host_pending=0;
+    if(!isfinite(p->table_scale_value)) {s=fail(e,LIE_INVALID,"Nonfinite PLE table scale");goto failed;}
+    s=retire_all(p,e);if(s!=LIE_OK)goto failed;
+    *out=p->table_scale_value;return LIE_OK;
+failed:p->failed=1;return s;
 }
 lie_status lie_cuda_qwen_moe_prepare(lie_cuda_qwen_weight_prepare *p,const lie_qwen_moe_weights *host,
     lie_cuda_span router,lie_cuda_span gate_up,lie_cuda_span down,lie_error *e) {

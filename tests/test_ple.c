@@ -38,6 +38,11 @@ int main(void) {
         lie_cuda_ple_args b=a;b.key.x=alloc(b.key.x.bytes);assert(lie_cuda_ple_validate(&b,&e)==LIE_INVALID);
         b=a;b.value.output_f32=1;assert(lie_cuda_ple_validate(&b,&e)==LIE_INVALID);
         b=a;b.epsilon=NAN;assert(lie_cuda_ple_validate(&b,&e)==LIE_INVALID);
+        b=a;b.abi_version=1;assert(lie_cuda_ple_validate(&b,&e)==LIE_INVALID);
+        b=a;b.embedding_scale=NAN;assert(lie_cuda_ple_validate(&b,&e)==LIE_INVALID);
+        b=a;b.embedding_scale=INFINITY;assert(lie_cuda_ple_validate(&b,&e)==LIE_INVALID);
+        b=a;b.embedding_scale=0;assert(lie_cuda_ple_validate(&b,&e)==LIE_OK);
+        b=a;b.embedding_scale=-.625f;calls=0;assert(lie_cuda_ple_enqueue(&b,&e)==LIE_OK && calls==5);
         b=a;b.rows=65536;assert(lie_cuda_ple_validate(&b,&e)==LIE_INVALID);
         b=a;b.streams=3;assert(lie_cuda_ple_validate(&b,&e)==LIE_INVALID);
         b=a;b.value.stream=(void*)2;assert(lie_cuda_ple_validate(&b,&e)==LIE_INVALID);

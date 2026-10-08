@@ -12,7 +12,7 @@ typedef struct {
     uint32_t heads;size_t raw_bytes,scratch_bytes;rows buffers[256];
     size_t host_bytes;
     struct lie_qwen_ple_pipeline *owner;
-    lie_table_pages_io *pages;lie_table_page_range *page_ranges;uint32_t page_count,page_started,page_complete;
+    lie_table_pages_io *pages;lie_table_page_range *page_ranges;uint32_t page_count,page_mapped,page_started,page_complete;
     lie_status page_status;lie_error page_error;lie_table_page_locks page_locks;
 } table;
 struct lie_qwen_ple_pipeline {
@@ -199,11 +199,12 @@ lie_status lie_qwen_ple_pipeline_startup_bind_deferred(lie_qwen_ple_pipeline *p,
     if(!p->deferred)return fail(e,LIE_INVALID,"Native CUDA loading requires deferred PLE maps");
     return lie_qwen_ple_pipeline_startup_bind(p,m,e);
 }
-lie_status lie_qwen_ple_pipeline_startup_start(lie_qwen_ple_pipeline *p,uint32_t i,lie_error *e) {
+lie_status lie_qwen_ple_pipeline_startup_map(lie_qwen_ple_pipeline *p,uint32_t i,lie_error *e) {
     lie_status r=owner(p,e);if(r!=LIE_OK)return r;
     if(!p->startup.enabled || p->startup.sealed || p->stopping || i>=p->count || i!=p->startup.started)
         return fail(e,LIE_INVALID,"Invalid original table startup loading point");
     table *t=p->tables+i;
+    if(t->page_mapped)return fail(e,LIE_INVALID,"Original PLE table is already mapped");
     if(p->deferred) {
         if(!lie_qwen_ple_weights_checked(t->weights))return fail(e,LIE_INVALID,"Original PLE mapping requires retired GPU constant checks");
         if(t->host || t->pages || !t->page_ranges)return fail(e,LIE_INVALID,"Original PLE deferred mapping is incomplete or already started");
@@ -213,6 +214,15 @@ lie_status lie_qwen_ple_pipeline_startup_start(lie_qwen_ple_pipeline *p,uint32_t
         r=lie_table_pages_io_create(t->page_ranges,t->page_count,LIE_TABLE_PREFETCH_READERS,t->future,UINT64_MAX,&t->pages,e);
         if(r!=LIE_OK)goto failed_start;
     }
+    t->page_mapped=1;return LIE_OK;
+failed_start:p->stopping=1;return r;
+}
+lie_status lie_qwen_ple_pipeline_startup_start(lie_qwen_ple_pipeline *p,uint32_t i,lie_error *e) {
+    lie_status r=owner(p,e);if(r!=LIE_OK)return r;
+    if(!p->startup.enabled || p->startup.sealed || p->stopping || i>=p->count || i!=p->startup.started)
+        return fail(e,LIE_INVALID,"Invalid original table startup loading point");
+    table *t=p->tables+i;
+    if(!t->page_mapped) {r=lie_qwen_ple_pipeline_startup_map(p,i,e);if(r!=LIE_OK)return r;}
     r=lie_table_pages_io_start(t->pages,e);if(r!=LIE_OK)goto failed_start;
     t->page_started=1;++p->startup.started;return LIE_OK;
 failed_start:p->stopping=1;return r;

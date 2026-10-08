@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+The optional PLE embedding scale is immutable model metadata, passed into
+inference/capture descriptors. Its cold-loading HOST copy uses retained owner
+storage, never a stack destination; failed synchronization keeps that storage
+and source/temporary loans alive. Deferred table maps remain owned before
+prefetch starts and survive scale failure until checked close. Prefix/KV
+state, completion guards and reactive serving ownership retain their existing
+contracts. This increment is unbuilt; lifetime checks remain deferred.
+[Source mapping](ALGORITHM-PARITY.md#ple-table-scale-source-conversion).
+
 The native KV4 source stores two unsigned codes per byte, with each even channel
 in the low nibble. State/cohort loans use 256-byte K and V rows, two 32-byte F16
 scale rows, 256-byte index rows and 256-byte pooled rows per four positions.

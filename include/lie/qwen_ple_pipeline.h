@@ -47,6 +47,11 @@ lie_status lie_qwen_ple_pipeline_startup_enable(lie_qwen_ple_pipeline *,uint64_t
 lie_status lie_qwen_ple_pipeline_startup_bind(lie_qwen_ple_pipeline *,const lie_qwen_model_weights *,lie_error *);
 /* Same exclusive bind, additionally requiring deferred original map timing. */
 lie_status lie_qwen_ple_pipeline_startup_bind_deferred(lie_qwen_ple_pipeline *,const lie_qwen_model_weights *,lie_error *);
+/* Open the next table's mappings without starting reads, so the original
+ * optional weight_scale GPU -> HOST read occurs before table prefetch. The
+ * split keeps mappings owned on failure; startup_start also maps when needed
+ * for legacy callers that do not have an intervening scalar-loading step. */
+lie_status lie_qwen_ple_pipeline_startup_map(lie_qwen_ple_pipeline *,uint32_t ordinal,lie_error *);
 lie_status lie_qwen_ple_pipeline_startup_start(lie_qwen_ple_pipeline *,uint32_t ordinal,lie_error *);
 lie_status lie_qwen_ple_pipeline_startup_seal(lie_qwen_ple_pipeline *,uint32_t loaded,lie_error *);
 lie_status lie_qwen_ple_pipeline_startup_poll(lie_qwen_ple_pipeline *,uint32_t *ready,lie_error *);
@@ -73,10 +78,10 @@ lie_status lie_qwen_ple_pipeline_plan_deferred(const lie_qwen_model_weights *,co
  * retain a handle with live producers; close preserves it until they retire. */
 lie_status lie_qwen_ple_pipeline_create(const lie_qwen_model_weights *,lie_io *direct,lie_wake *,const lie_qwen_ple_pipeline_options *,lie_qwen_ple_pipeline **,lie_error *);
 /* Native cold loader: admits buffers/queues and mapping metadata but creates
- * no table mmap here. startup_enable admits page-reader metadata; startup_start
+ * no table mmap here. startup_enable admits page-reader metadata; startup_map
  * first requires that table's actual GPU constant check, then creates its
- * original separate component/whole-file mappings in shard order and starts
- * its page reads at the original PLE loading point. Started reads and partial
+ * original separate component/whole-file mappings in shard order. After the
+ * optional scale is loaded, startup_start submits its page reads. Started reads and partial
  * mapping failures retain their owners for checked close. Serving requires the
  * sealed, successful startup retirement. Legacy create keeps eager mappings. */
 lie_status lie_qwen_ple_pipeline_create_deferred(const lie_qwen_model_weights *,lie_io *direct,lie_wake *,

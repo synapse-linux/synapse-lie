@@ -30,6 +30,42 @@ timing-led tuning, repeated model runs or an instruction-identity requirement.
 The unbuilt attention barrier-folding experiment was withdrawn under this
 priority; its barrier changes are absent from the KV4 conversion below.
 
+### PLE table scale source conversion
+
+Source comparison after `bbd09ed5` identifies and converts the optional scale
+in the same affine4/group32 table path. The original implementation is
+TensorFold `17c73e189f5e6a5304cda7ea37f086f9c49b4788`:
+
+| Original operation | Native implementation |
+| --- | --- |
+| `weights.py::table_scale`, scalar `numel()==1`, missing -> 1 | `qwen_ple_weights.c` binds optional typed source metadata; accepts scalar or all-one shape. |
+| `host_table.py::shard_keys` | Flat `shard_N.weight` preference, then nested `shards.N.weight`, independently for each shard. |
+| `ple_layer/open_table`: check constants, map table, obtain scale, start prefetch | `cuda_qwen_weight_loading.c` orders `ple_check`, `PLE_MAP`, `ple_scale`, `PLE`; the pipeline keeps maps owned between the two notices. |
+| `raw(name).float()` then HOST scalar | `cuda_qwen_weight_prepare.c` takes the original device source, selects unchanged pinned Copy/CUDALoops128x4 casting, and retires one F32 device-to-HOST read; F32 already aliases, missing field submits no work. |
+| `forward.py::ple_block` passes `table.weight_scale` | Immutable PLE weight metadata feeds serial/collective and graph arguments. |
+| `glue.py::_ple_embed` affine -> BF16 -> optional F32 multiply -> BF16 -> group sum | `ple.cu::embed` uses the same ordered operations for both stored vectors and the group-sum face; unit/nonunit template selection preserves the omitted unit operation. |
+
+`lie_cuda_ple_args` is ABI2: callers explicitly supply the finite scale, with
+1 for absence; zero is a valid value. LIE's finite checks, immutable guards,
+borrow retention and checked close remain intentional execution safeguards.
+The scalar HOST wait belongs to original cold loading, not token inference.
+No new serving thread or scheduling layer is introduced. Legacy staging reads
+the scalar directly; the actual native cold path performs the original GPU
+conversion/read sequence. Other table encodings (BF16, FP8, NVFP4, EXL3) do not
+become supported by this affine4 scale conversion.
+
+- [x] Optional scalar source, exact operation order and actual caller wiring.
+- [x] Original flat/nested shard selection and explicit unit specialization.
+- [ ] Coherent build of this increment; prior KV4 build does not qualify it.
+- [ ] Deferred CTest/ASan/UBSan for binding and mapped/copy failure lifetimes.
+- [ ] Deferred original/native nonunit-scale rounding and typed scalar checks.
+- [ ] Remaining whole-engine source comparison and later performance acceptance.
+
+Existing fixtures are extended but unrun. The retained original PLE cubin is
+SCALE=1 and now explicitly refuses use as a nonunit oracle. A matching original
+capture is required for later nonunit numerical validation. Source regeneration
+and `git diff --check` are source maintenance, not executed model validation.
+
 ### Four-bit KV source conversion
 
 Checkpoint `c34f8abf` identified four-bit KV as an unconverted execution branch.

@@ -63,6 +63,7 @@ static void verify(const lie_qwen_model_weights *host,lie_cuda_qwen_weights *w,u
         ok(l->gdn?lie_qwen_gdn_weights_parameters(l->gdn,p,n,&error):lie_qwen_attn_weights_parameters(l->attention,mode,p,n,&error));equal(gpu->branch.parameters,p,n);free(p);moe(l,gpu);
     } else {
         unsigned ordinal=group-c->layers-1;const lie_qwen_ple_weights *l=lie_qwen_model_weights_ple(host,ordinal);const lie_cuda_qwen_ple_weights *gpu=lie_cuda_qwen_weights_ple(w,ordinal);CHECK(l&&gpu);
+        float scale;ok(lie_qwen_ple_weights_scale(l,&scale,&error));CHECK(gpu->embedding_scale==scale);
         lie_qwen_ple_weight_layout p;ok(lie_qwen_ple_weights_layout(l,&p,&error));
         for(unsigned i=0;i<2;++i) { lie_affine4_layout r=i?p.value_raw:p.key_raw;unsigned char *raw=malloc(r.bytes);CHECK(raw);ok(lie_qwen_ple_weights_matrix(l,i,raw,r.bytes,&error));matrix(i?&gpu->value:&gpu->key,r,raw,1);free(raw); }
         void *raw=malloc(p.parameter_bytes);CHECK(raw);ok(lie_qwen_ple_weights_parameters(l,mode,raw,p.parameter_bytes,&error));equal(gpu->parameters,raw,p.parameter_bytes);free(raw);

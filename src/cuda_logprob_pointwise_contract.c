@@ -6,12 +6,16 @@
 #include <stdio.h>
 static lie_status fail(lie_error *e,const char *m) {if(e)snprintf(e->message,sizeof(e->message),"%s",m);return LIE_INVALID;}
 lie_status lie_cuda_logprob_pointwise_plan(const lie_cuda_logprob_pointwise_args *a,lie_cuda_logprob_pointwise_sizes *out,lie_error *e) {
-    if(!a || !out || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) || a->op>LIE_LPOINT_ARANGE_I64 || !a->rows || a->rows>65535 || !a->columns)
+    if(!a || !out || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) || a->op>LIE_LPOINT_BOOL_F32 || !a->rows || a->rows>65535 || !a->columns)
         return fail(e,"Invalid original raw-logprob pointwise ABI or shape");
     lie_cuda_logprob_pointwise_sizes z={.op=a->op,.rows=a->rows,.columns=a->columns,.arity=1,
         .scalar_bytes={8,8,0,0},.kind=LIE_LPOINT_VECTOR,.block_threads=128,.thread_work=8,.vector_size=2,
         .dimensions=2,.elements=(uint64_t)a->rows*a->columns,.shape={a->columns,a->rows}};
     if(z.elements>INT32_MAX)return fail(e,"Original raw-logprob iterator requires split64-bit indexing");
+    if(a->op>=LIE_LPOINT_F16_F32) {
+        const uint32_t widths[]={2,8,1,1,2,2,4,4,8,8,1};
+        z.scalar_bytes[0]=4;z.scalar_bytes[1]=widths[a->op-LIE_LPOINT_F16_F32];z.needs_cast=1;
+    }
     switch(a->op) {
     case LIE_LPOINT_BF16_F32:z.scalar_bytes[0]=4;z.scalar_bytes[1]=2;z.needs_cast=1;break;
     case LIE_LPOINT_I32_I64:z.scalar_bytes[1]=4;z.needs_cast=1;break;

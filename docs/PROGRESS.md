@@ -1,6 +1,34 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original PLE scale and loading sequence — 2026-10-08
+
+Implementation comparison found that native affine4 PLE silently assumed a
+unit table scale. Pinned v0.6.1 reads optional `ngram_embedding.weight_scale`
+and applies it after the first BF16 rounding. Native source now binds its
+single-element metadata, preserves the original GPU `.float()` then HOST
+scalar read, and passes the value through resident weights to the actual
+serial/collective and graph PLE descriptors. The kernel retains both BF16
+boundaries and computes projection sums from the final rounded values.
+The unit specialization omits the second multiply/rounding, as the original
+constexpr branch does. Finite zero/negative scales are admitted explicitly.
+
+The cold table pipeline now exposes mapping separately from prefetch: verified
+constants -> original maps -> scale -> prefetch -> conv/key/value/norms.
+Failed scalar copies retain their HOST destination, device loans and maps
+until actual retirement/close. Shared C17 reactive serving ownership remains.
+Original flat `shard_N` preference and nested `shards.N` fallback are also
+implemented. Legacy staging consumers receive the same scalar metadata.
+
+Existing fixtures are prepared for scalar binding/read failure, absent-scale
+default, ABI rejection, finite scales, and mapped startup failure before any
+read starts. Original pointwise source is regenerated with the admitted scalar
+dtype domain; its 63 extracted numerical definitions remain unchanged. No
+build, CTest, sanitizer, SDK, GPU/model run or benchmark is performed in this
+increment. These acceptance checks remain deferred. Earlier KV4 build and KV8
+runtime evidence do not qualify this new source.
+[Source correspondence and outstanding gates](ALGORITHM-PARITY.md#ple-table-scale-source-conversion).
+
 ## Original KV4 numerical path and client source wiring — 2026-10-08
 
 The four-bit execution branch identified in `c34f8abf` now has native source

@@ -352,7 +352,7 @@ static void model(void) {
         .norms={fake_span((uint64_t)cfg.hidden*4),fake_span((uint64_t)cfg.hidden*cfg.hc_streams*4)},.layer=device_layers[ai],.mixer=hc_weights(0)};
     draft_weights=(lie_cuda_qwen_draft_weights){.head=matrix(79591,cfg.hidden),.ids=fake_span(79591u*8u)};
     uint64_t wide=(uint64_t)cfg.hidden*cfg.hc_streams;ple_layout=(lie_qwen_ple_weight_layout){.query_norm_offset=wide*4,.conv_norm_offset=wide*8,.conv_offset=wide*12,.parameter_bytes=wide*(12+cfg.ple_kernel*2)};
-    ple_weights=(lie_cuda_qwen_ple_weights){matrix(wide,cfg.ple_dim),matrix(cfg.hidden,cfg.ple_dim),fake_span(ple_layout.parameter_bytes)};
+    ple_weights=(lie_cuda_qwen_ple_weights){.key=matrix(wide,cfg.ple_dim),.value=matrix(cfg.hidden,cfg.ple_dim),.parameters=fake_span(ple_layout.parameter_bytes),.embedding_scale=1.f};
     require(lie_qwen_ngram_create(&cfg,0,&ngram,NULL),NULL);
 }
 static void advance(lie_cuda_qwen_collective *p,lie_cuda_qwen_collective_phase phase) {

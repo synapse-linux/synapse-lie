@@ -27,6 +27,7 @@ typedef struct {
 typedef struct {
     const lie_affine4 *key,*value;
     lie_weight_component parameter[4],constant[3]; /* key/query/conv norms,conv; hash constants. */
+    lie_weight_component table_scale; /* Optional scalar; info==NULL means 1.0. */
 } lie_qwen_ple_sources;
 typedef struct {
     const lie_affine4 *fc[2];

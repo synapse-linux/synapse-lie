@@ -307,6 +307,8 @@ lie_status lie_cuda_qwen_weights_load_native(lie_cuda_qwen_weights *w,lie_wake *
         LOAD(lie_cuda_qwen_layer_prepare(p->prepare,layer,w->norm.mode,w->layer+i,e));
         if(ordinal<w->config->ple_count && w->config->ple_layers[ordinal]==i) {
             LOAD(lie_cuda_qwen_ple_check(p->prepare,w->host,ordinal,e));
+            LOAD(notice(&control,LIE_QW_LOAD_PLE_MAP,ordinal,e));
+            LOAD(lie_cuda_qwen_ple_scale(p->prepare,lie_qwen_model_weights_ple(w->host,ordinal),&w->ple[ordinal].embedding_scale,e));
             LOAD(notice(&control,LIE_QW_LOAD_PLE,ordinal,e));
             LOAD(begin(w,1+w->config->layers+ordinal,&group,e));LOAD(ple_view(w,ordinal,e));LOAD(group_exact(w,&group,e));
             LOAD(lie_cuda_qwen_ple_prepare(p->prepare,lie_qwen_model_weights_ple(w->host,ordinal),w->norm.mode,w->ple+ordinal,e));++ordinal;
@@ -370,6 +372,7 @@ typedef struct {lie_qwen_ple_pipeline *pipeline;lie_cuda_qwen_weight_load_contro
 static lie_status before_table(void *context,lie_cuda_qwen_weight_load_phase phase,uint32_t ordinal,lie_error *e) {
     tables *t=context;lie_status s=notice(&t->client,phase,ordinal,e);if(s!=LIE_OK)return s;
     uint32_t ready;s=lie_qwen_ple_pipeline_startup_poll(t->pipeline,&ready,e);if(s!=LIE_OK)return s;
+    if(phase==LIE_QW_LOAD_PLE_MAP)return lie_qwen_ple_pipeline_startup_map(t->pipeline,ordinal,e);
     return phase==LIE_QW_LOAD_PLE?lie_qwen_ple_pipeline_startup_start(t->pipeline,ordinal,e):LIE_OK;
 }
 lie_status lie_cuda_qwen_weights_load_native_tables(lie_cuda_qwen_weights *w,lie_qwen_ple_pipeline *pipeline,

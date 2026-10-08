@@ -28,7 +28,7 @@ __device__ float block_sum(float v,float *scratch) {
     v=scratch[t%4];v=__fadd_rn(v,__shfl_xor_sync(0xffffffffu,v,2));v=__fadd_rn(v,__shfl_xor_sync(0xffffffffu,v,1));__syncthreads();return v;
 }
 __device__ float square4(const float *v) { return __fmaf_rn(v[3],v[3],__fmaf_rn(v[2],v[2],__fmaf_rn(v[0],v[0],__fmul_rn(v[1],v[1])))); }
-template<unsigned HEADS,unsigned DH> __global__ void embed(lie_cuda_ple_args a) {
+template<unsigned HEADS,unsigned DH,bool SCALED> __global__ void embed(lie_cuda_ple_args a) {
     if(flag(a,LIE_PLE_UPSTREAM_STATUS)) { fault(a,LIE_PLE_EMBED_STATUS,LIE_PLE_UPSTREAM);return; }
     const unsigned heads=HEADS?HEADS:a.heads,dh=DH?DH:a.head_dim;
     size_t row=(size_t)blockIdx.x*heads+blockIdx.y;unsigned lane=threadIdx.x,groups=dh/32,g0=lane/4;
@@ -43,6 +43,7 @@ template<unsigned HEADS,unsigned DH> __global__ void embed(lie_cuda_ple_args a) 
 #pragma unroll
     for(unsigned j=0;j<8;++j) {
         vector[j]=bf(__fmaf_rn((float)((word>>(j*4))&15),scale,bias));
+        if constexpr(SCALED)vector[j]=bf(__fmul_rn(vector[j],a.embedding_scale));
         bad|=!isfinite(vector[j]);
     }
     if(__any_sync(0xffffffffu,bad)) { fault(a,LIE_PLE_EMBED_STATUS,LIE_PLE_EMBED);return; }
@@ -51,6 +52,7 @@ template<unsigned HEADS,unsigned DH> __global__ void embed(lie_cuda_ple_args a) 
     for(unsigned g=0;g<groups;++g) {
         unsigned q=(words[g*4+lane/8]>>((lane%8)*4))&15;
         float s=load_bf(a,LIE_PLE_SCALES,row*groups+g),b=load_bf(a,LIE_PLE_BIASES,row*groups+g),v=bf(__fmaf_rn((float)q,s,b));
+        if constexpr(SCALED)v=bf(__fmul_rn(v,a.embedding_scale));
         float sum=warp_sum(v);
         if(!lane)((float*)a.buffers[LIE_PLE_XS].data)[row*groups+g]=sum;
         if(!isfinite(sum))fault(a,LIE_PLE_EMBED_STATUS,LIE_PLE_EMBED);
@@ -150,8 +152,13 @@ lie_status result(cudaError_t c,lie_error *e) { if(c==cudaSuccess)return LIE_OK;
 extern "C" lie_status lie_cuda_ple_embed(const lie_cuda_ple_args *a,lie_error *e) {
     cudaStream_t s=(cudaStream_t)a->stream;cudaError_t c=cudaMemsetAsync(a->buffers[LIE_PLE_EMBED_STATUS].data,0,4,s);
     if(c==cudaSuccess) {
-        if(a->heads==16 && a->head_dim==160)embed<16,160><<<dim3(a->rows,16),32,0,s>>>(*a);
-        else embed<0,0><<<dim3(a->rows,a->heads),32,0,s>>>(*a);
+        if(a->embedding_scale==1.f) {
+            if(a->heads==16 && a->head_dim==160)embed<16,160,false><<<dim3(a->rows,16),32,0,s>>>(*a);
+            else embed<0,0,false><<<dim3(a->rows,a->heads),32,0,s>>>(*a);
+        } else {
+            if(a->heads==16 && a->head_dim==160)embed<16,160,true><<<dim3(a->rows,16),32,0,s>>>(*a);
+            else embed<0,0,true><<<dim3(a->rows,a->heads),32,0,s>>>(*a);
+        }
         c=cudaGetLastError();
     }return result(c,e);
 }

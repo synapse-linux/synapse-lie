@@ -113,13 +113,27 @@ static void pipeline_startup(void) {
     qwen_model_fixture f;qwen_model_fixture_create(&f);lie_weight_index *index=NULL;lie_qwen_model_weights *model=NULL;
     ok(lie_weight_index_open(f.directory,&index,&error));ok(lie_qwen_model_weights_bind(index,&f.config,&model,&error));ok(lie_qwen_model_weights_verify(model,&error));
     lie_qwen_ple_startup_sizes sizes;ok(lie_qwen_ple_pipeline_startup_plan(model,&sizes,&error));assert(sizes.tables==1 && sizes.readers==6 && sizes.source_bytes==720);
-    for(unsigned mode=0;mode<6;++mode) {
+    for(unsigned mode=0;mode<7;++mode) {
         lie_wake *wake=NULL;lie_wake_options wo={8,lie_wake_storage()};ok(lie_wake_create(&wo,&wake,&error));
         lie_io *direct=NULL;lie_io_options qo={2,128,SIZE_MAX,1};assert(lie_io_create_notified(&qo,wake,&direct)==LIE_IO_OK);
-        lie_qwen_ple_pipeline *p=NULL;lie_qwen_ple_pipeline_options o={8,4,4,UINT64_MAX};ok(lie_qwen_ple_pipeline_create(model,direct,wake,&o,&p,&error));
+        lie_qwen_ple_pipeline *p=NULL;lie_qwen_ple_pipeline_options o={8,4,4,UINT64_MAX};
+        uint32_t deferred=(mode&1) || mode==6;
+        ok(deferred?lie_qwen_ple_pipeline_create_deferred(model,direct,wake,&o,&p,&error):lie_qwen_ple_pipeline_create(model,direct,wake,&o,&p,&error));
         assert(lie_qwen_ple_pipeline_startup_enable(p,sizes.total_bytes-1,&error)==LIE_RESOURCE_LIMIT);
-        ok(lie_qwen_ple_pipeline_startup_enable(p,sizes.total_bytes,&error));ok(lie_qwen_ple_pipeline_startup_bind(p,model,&error));
+        ok(lie_qwen_ple_pipeline_startup_enable(p,sizes.total_bytes,&error));
+        ok(deferred?lie_qwen_ple_pipeline_startup_bind_deferred(p,model,&error):lie_qwen_ple_pipeline_startup_bind(p,model,&error));
         assert(lie_qwen_ple_pipeline_startup_start(p,1,&error)==LIE_INVALID);
+        unsigned before=atomic_load(&preads);ok(lie_qwen_ple_pipeline_startup_map(p,0,&error));
+        lie_qwen_ple_startup_state mapped;ok(lie_qwen_ple_pipeline_startup_snapshot(p,&mapped,&error));
+        assert(!mapped.started && !mapped.pending && atomic_load(&preads)==before);
+        assert(lie_qwen_ple_pipeline_startup_map(p,0,&error)==LIE_INVALID);
+        if(mode==6) {
+            /* A scale read/conversion can fail with maps live and no prefetch.
+             * Sealing failure must retain and then close those exact owners. */
+            ok(lie_qwen_ple_pipeline_startup_seal(p,0,&error));
+            for(;;) {drain(wake);lie_status r=lie_qwen_ple_pipeline_close(&p,&error);if(r==LIE_OK)break;assert(r==LIE_INVALID);wait_notice(wake);}
+            assert(atomic_load(&preads)==before);close_queue(&direct,wake);ok(lie_wake_close(&wake,&error));continue;
+        }
         atomic_store(&preads,0);atomic_store(&bytes_read,0);if(mode==1)atomic_store(&fail_once,1);
         gate_begin();ok(lie_qwen_ple_pipeline_startup_start(p,0,&error));gate_wait(6);
         assert(lie_qwen_ple_pipeline_pin(p,model,direct,8,&error)==LIE_INVALID);

@@ -86,7 +86,12 @@ lie_status lie_cuda_qwen_moe_prepare_resident(lie_cuda_qwen_weight_prepare *,con
  * existing C17 token/hash metadata check. This HOST synchronization belongs
  * specifically to original cold validation, never serving/inference. */
 lie_status lie_cuda_qwen_ple_check(lie_cuda_qwen_weight_prepare *,const lie_qwen_model_weights *,uint32_t ordinal,lie_error *);
-/* Invoke after ple_check and original table mapping/startup dispatch. Conv is
+/* After original table maps and before table prefetch: Reader.get, original
+ * .float() device conversion, then one retired HOST scalar read. Missing
+ * weight_scale publishes exactly 1 without device work. Failure retains any
+ * pending copy destination and source/temporary loans in the loading scope. */
+lie_status lie_cuda_qwen_ple_scale(lie_cuda_qwen_weight_prepare *,const lie_qwen_ple_weights *,float *,lie_error *);
+/* Invoke after ple_check, table mapping/scale and prefetch dispatch. Conv is
  * fetched before key/value projections and the three norm conversions. */
 lie_status lie_cuda_qwen_ple_prepare(lie_cuda_qwen_weight_prepare *,const lie_qwen_ple_weights *,
     lie_qwen_norm_mode,lie_cuda_qwen_ple_weights *,lie_error *);

@@ -219,6 +219,7 @@ static lie_status mtp(lie_cuda_qwen_weights *w,lie_error *e) {
 static lie_status ple(lie_cuda_qwen_weights *w,unsigned ordinal,lie_error *e) {
     const lie_qwen_ple_weights *host=lie_qwen_model_weights_ple(w->host,ordinal);lie_qwen_ple_weight_layout l;
     lie_status s=lie_qwen_ple_weights_layout(host,&l,e);if(s!=LIE_OK)return s;lie_cuda_qwen_ple_weights *out=&w->ple[ordinal];
+    s=lie_qwen_ple_weights_scale(host,&out->embedding_scale,e);if(s!=LIE_OK)return s;
     s=matrix(w,READ_PLE,host,0,l.key_raw,l.key_frag,1,&out->key,e);if(s!=LIE_OK)return s;s=matrix(w,READ_PLE,host,1,l.value_raw,l.value_frag,1,&out->value,e);if(s!=LIE_OK)return s;
     s=lie_qwen_ple_weights_parameters(host,w->norm.mode,w->staging,w->staging_bytes,e);if(s!=LIE_OK)return s;
     s=reserve(w,l.parameter_bytes,&out->parameters,e);return s==LIE_OK?upload(w,out->parameters,w->staging,l.parameter_bytes,e):s;

@@ -8,7 +8,7 @@ static void lie_test_ple_connect(lie_cuda_ple_args *a) {
     a->key.output=a->buffers[LIE_PLE_KEYS];a->value.output=a->buffers[LIE_PLE_VALUES];
 }
 static lie_cuda_ple_args lie_test_ple_make(unsigned rows,unsigned dims,unsigned streams,unsigned heads,unsigned dh,unsigned taps,unsigned dil,unsigned mode,void *stream,lie_cuda_span (*alloc)(size_t)) {
-    lie_cuda_ple_args a={.abi_version=1,.struct_bytes=sizeof(a),.rows=rows,.dims=dims,.streams=streams,.heads=heads,.head_dim=dh,.taps=taps,.dilation=dil,.mode=mode,.epsilon=1e-6f,.stream=stream};
+    lie_cuda_ple_args a={.abi_version=LIE_CUDA_PLE_ABI,.struct_bytes=sizeof(a),.rows=rows,.dims=dims,.streams=streams,.heads=heads,.head_dim=dh,.taps=taps,.dilation=dil,.mode=mode,.epsilon=1e-6f,.embedding_scale=1.f,.stream=stream};
     lie_cuda_ple_sizes z;assert(lie_cuda_ple_layout(&a,&z,NULL)==LIE_OK);
     for(unsigned i=0;i<LIE_PLE_BUFFER_COUNT;++i)a.buffers[i]=alloc(z.bytes[i]);
     lie_cuda_qmm_args *q[]={&a.key,&a.value};

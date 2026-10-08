@@ -3,7 +3,7 @@
 """Preserve original sampling-path CUDALoops, casts, policies and worklets.
 
 Only three execution kernels gain uniform immutable guards. C17 owns checked
-metadata/dispatch/loans. Private type facades admit only the sampling dtypes;
+metadata/dispatch/loans. Private type facades admit sampling/checkpoint dtypes;
 all numeric method bodies are copied from the recorded official source pin.
 --check is source regeneration, not CUDA compilation or numerical acceptance.
 """
@@ -55,11 +55,12 @@ def generate(root):
 /* Generated from PyTorch9186a08b2c. Original BSD3 notice:
  * third_party/pytorch-9186a08b2c-candidates/LICENSE.
  * Sampling-path numerical bodies unchanged; uniform execution guards only.
- * NO Torch/ATen runtime. Supported cast domain BOOL/BF16/I32/F32/F64/I64. */
+ * NO Torch/ATen runtime. Cast domain also includes checkpoint scalar dtypes. */
 #ifndef LIE_CUDA_POINTWISE_PINNED_CUH
 #define LIE_CUDA_POINTWISE_PINNED_CUH
 #include <cuda_runtime.h>
 #include <cuda_bf16.h>
+#include <cuda_fp16.h>
 #include <algorithm>
 #include <array>
 #include <cassert>
@@ -125,13 +126,24 @@ namespace lie_pointwise_pinned {
                    'inline C10_HOST_DEVICE BFloat16::operator __nv_bfloat16() const'):
         header += take(bf16, needle)
     header += '#endif\n'
-    header += '''// Private recorded ScalarType values; no upstream type crosses C ABI.
-enum class ScalarType:uint8_t {Int=3,Long=4,Float=6,Double=7,Bool=11,BFloat16=15,UInt16=27,UInt32=28,UInt64=29};
+    header += '''// Private CUDA F16 storage facade for original DynamicCast. Same float
+// intermediate and round-to-nearest CUDA conversions; no upstream Half ABI.
+struct alignas(2) Half {
+    uint16_t x;
+    C10_HOST_DEVICE Half(float value) {
+        __half h=__float2half_rn(value);x=*reinterpret_cast<const uint16_t*>(&h);
+    }
+    C10_HOST_DEVICE operator float() const {
+        return __half2float(*reinterpret_cast<const __half*>(&x));
+    }
+};
+// Private recorded ScalarType values; no upstream type crosses C ABI.
+enum class ScalarType:uint8_t {Byte=0,Char=1,Short=2,Int=3,Long=4,Half=5,Float=6,Double=7,Bool=11,BFloat16=15,UInt16=27,UInt32=28,UInt64=29};
 inline uint32_t elementSize(ScalarType t) {
     switch(t) {
-    case ScalarType::BFloat16:case ScalarType::UInt16:return 2;
+    case ScalarType::Half:case ScalarType::BFloat16:case ScalarType::Short:case ScalarType::UInt16:return 2;
     case ScalarType::Int:case ScalarType::Float:case ScalarType::UInt32:return 4;
-    case ScalarType::Bool:return 1;
+    case ScalarType::Bool:case ScalarType::Byte:case ScalarType::Char:return 1;
     default:return 8;
     }
 }
@@ -149,9 +161,10 @@ namespace detail {
                    'template <typename dest_t, typename src_t>\nstruct static_cast_with_inter_type',
                    'template <typename To, typename From>\nC10_HOST_DEVICE To convert('):
         header += take('c10/util/TypeCast.h', needle)
-    header += '''// Original DynamicCast methods over the admitted sampling dtype domain.
+    header += '''// Original DynamicCast methods over the admitted sampling/checkpoint domain.
 #define AT_FORALL_SCALAR_TYPES_WITH_COMPLEX(_) \\
- _(bool,Bool) _(int32_t,Int) _(int64_t,Long) _(float,Float) _(double,Double) _(c10::BFloat16,BFloat16)
+ _(bool,Bool) _(uint8_t,Byte) _(int8_t,Char) _(int16_t,Short) _(c10::Half,Half) \\
+ _(int32_t,Int) _(int64_t,Long) _(float,Float) _(double,Double) _(c10::BFloat16,BFloat16)
 #define ERROR_UNSUPPORTED_CAST CUDA_KERNEL_ASSERT(false);
 #define FETCH_AND_CAST_CASE(type,scalartype) \\
  case ScalarType::scalartype:return c10::convert<dest_t>(c10::load<type>(ptr));
@@ -283,7 +296,7 @@ cudaError_t floor_original(const lie_cuda_pointwise_args *args,const lie_cuda_po
     return header, worklets, {'schema': 1, 'upstream_commit': original.PIN, 'definitions': records,
                     'header_sha256': hashlib.sha256(header.encode()).hexdigest(),
                     'worklets_sha256': hashlib.sha256(worklets.encode()).hexdigest(),
-                    'cast_domain': ['BF16', 'F32', 'F64', 'I64'],
+                    'cast_domain': ['BOOL', 'U8', 'I8', 'U16', 'I16', 'F16', 'BF16', 'U32', 'I32', 'F32', 'U64', 'I64', 'F64'],
                     'guarded_execution_kernels': 3, 'cuda_compiled': False,
                     'gpu_arithmetic_tested': False, 'main_sampler_selected': False,
                     'whole_algorithm_parity': False}

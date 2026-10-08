@@ -2,11 +2,12 @@
 /* Generated from PyTorch9186a08b2c. Original BSD3 notice:
  * third_party/pytorch-9186a08b2c-candidates/LICENSE.
  * Sampling-path numerical bodies unchanged; uniform execution guards only.
- * NO Torch/ATen runtime. Supported cast domain BOOL/BF16/I32/F32/F64/I64. */
+ * NO Torch/ATen runtime. Cast domain also includes checkpoint scalar dtypes. */
 #ifndef LIE_CUDA_POINTWISE_PINNED_CUH
 #define LIE_CUDA_POINTWISE_PINNED_CUH
 #include <cuda_runtime.h>
 #include <cuda_bf16.h>
+#include <cuda_fp16.h>
 #include <algorithm>
 #include <array>
 #include <cassert>
@@ -191,13 +192,24 @@ inline C10_HOST_DEVICE BFloat16::operator __nv_bfloat16() const {
   return *reinterpret_cast<const __nv_bfloat16*>(&x);
 }
 #endif
+// Private CUDA F16 storage facade for original DynamicCast. Same float
+// intermediate and round-to-nearest CUDA conversions; no upstream Half ABI.
+struct alignas(2) Half {
+    uint16_t x;
+    C10_HOST_DEVICE Half(float value) {
+        __half h=__float2half_rn(value);x=*reinterpret_cast<const uint16_t*>(&h);
+    }
+    C10_HOST_DEVICE operator float() const {
+        return __half2float(*reinterpret_cast<const __half*>(&x));
+    }
+};
 // Private recorded ScalarType values; no upstream type crosses C ABI.
-enum class ScalarType:uint8_t {Int=3,Long=4,Float=6,Double=7,Bool=11,BFloat16=15,UInt16=27,UInt32=28,UInt64=29};
+enum class ScalarType:uint8_t {Byte=0,Char=1,Short=2,Int=3,Long=4,Half=5,Float=6,Double=7,Bool=11,BFloat16=15,UInt16=27,UInt32=28,UInt64=29};
 inline uint32_t elementSize(ScalarType t) {
     switch(t) {
-    case ScalarType::BFloat16:case ScalarType::UInt16:return 2;
+    case ScalarType::Half:case ScalarType::BFloat16:case ScalarType::Short:case ScalarType::UInt16:return 2;
     case ScalarType::Int:case ScalarType::Float:case ScalarType::UInt32:return 4;
-    case ScalarType::Bool:return 1;
+    case ScalarType::Bool:case ScalarType::Byte:case ScalarType::Char:return 1;
     default:return 8;
     }
 }
@@ -251,9 +263,10 @@ template <typename To, typename From>
 C10_HOST_DEVICE To convert(From f) {
   return static_cast_with_inter_type<To, From>::apply(f);
 }
-// Original DynamicCast methods over the admitted sampling dtype domain.
+// Original DynamicCast methods over the admitted sampling/checkpoint domain.
 #define AT_FORALL_SCALAR_TYPES_WITH_COMPLEX(_) \
- _(bool,Bool) _(int32_t,Int) _(int64_t,Long) _(float,Float) _(double,Double) _(c10::BFloat16,BFloat16)
+ _(bool,Bool) _(uint8_t,Byte) _(int8_t,Char) _(int16_t,Short) _(c10::Half,Half) \
+ _(int32_t,Int) _(int64_t,Long) _(float,Float) _(double,Double) _(c10::BFloat16,BFloat16)
 #define ERROR_UNSUPPORTED_CAST CUDA_KERNEL_ASSERT(false);
 #define FETCH_AND_CAST_CASE(type,scalartype) \
  case ScalarType::scalartype:return c10::convert<dest_t>(c10::load<type>(ptr));

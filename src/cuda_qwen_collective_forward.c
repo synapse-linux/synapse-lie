@@ -325,8 +325,8 @@ static lie_status ple(lie_cuda_qwen_collective *p,lie_qcol_batch *b,lie_error *e
     if(b->pending_active) {lie_cuda_hc_writeback_args prev=b->pending;if(prev.mode==4)prev.mode=3;TRY(lie_cuda_hc_writeback_guard_enqueue(&prev,guard(b),e));b->pending_active=0;}
     const lie_cuda_qwen_ple_weights *w=lie_cuda_qwen_weights_ple(p->weights,0);const lie_qwen_ple_weights *host=lie_qwen_model_weights_ple(p->host,0);
     lie_qwen_ple_weight_layout l;TRY(lie_qwen_ple_weights_layout(host,&l,e));lie_qwen_ngram_info ni;TRY(lie_qwen_ngram_get_info(lie_qwen_ple_weights_ngram(host),&ni,e));
-    lie_cuda_ple_args a={.abi_version=1,.struct_bytes=sizeof(a),.rows=b->rows,.dims=p->c->hidden,.streams=p->c->hc_streams,.heads=ni.heads,.head_dim=ni.head_dim,.taps=p->c->ple_kernel,.dilation=p->c->ngram_size,
-        .mode=b->b.layout->options.prefill,.epsilon=(float)p->c->rms_epsilon,.stream=p->stream};
+    lie_cuda_ple_args a={.abi_version=LIE_CUDA_PLE_ABI,.struct_bytes=sizeof(a),.rows=b->rows,.dims=p->c->hidden,.streams=p->c->hc_streams,.heads=ni.heads,.head_dim=ni.head_dim,.taps=p->c->ple_kernel,.dilation=p->c->ngram_size,
+        .mode=b->b.layout->options.prefill,.epsilon=(float)p->c->rms_epsilon,.embedding_scale=w->embedding_scale,.stream=p->stream};
     unsigned bf[]={LIE_QWB_PLE_W,LIE_QWB_PLE_S,LIE_QWB_PLE_B,LIE_QWB_PLE_EMB,LIE_QWB_XS_PLE,LIE_QWB_PLE_KEYS,LIE_QWB_PLE_VALS,LIE_QWB_H};
     for(unsigned j=0;j<8;++j)a.buffers[j]=tensor(b,bf[j]);
     const uint32_t wide=p->c->hidden*p->c->hc_streams;

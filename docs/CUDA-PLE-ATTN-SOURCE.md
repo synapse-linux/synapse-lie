@@ -18,6 +18,11 @@ adds complete register fragments, BF16 matrix shared operations and the original
 V-before-QK preparation sequence. This does not change the historical source
 identity below or establish generated/numerical/performance acceptance.
 
+The later [PLE table-scale conversion](ALGORITHM-PARITY.md#ple-table-scale-source-conversion)
+now supplies the optional nonunit affine4 branch omitted from this historical
+slice. It preserves both BF16 rounding points and actual source/caller wiring;
+its build and numerical checks remain deferred.
+
 ## Source changes
 
 | Operator | Selected source change | Preserved scope |
