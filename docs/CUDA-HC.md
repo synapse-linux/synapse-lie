@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # CUDA hyper-connections
 
+The [current decode-producer increment](CUDA-HC-DECODE-PRODUCERS-SOURCE.md)
+restores complete normalized/UP/NORMED producers, selected GPI2 loops, zero
+padded XS and raw BF16 group conversion. C17 owners stay; current generated
+and whole-model acceptance remains deferred along with all builds/tests.
+
 The [current producer-phase increment](CUDA-HC-PHASES-SOURCE.md) restores
 whole-tensor fused write/norm phases and retains rounded BF16 values through
 HC output and reduction consumers. Original archived compiler text guides

@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # HC producer phases and rounded BF16 retention
 
+The subsequent [decode-producer increment](CUDA-HC-DECODE-PRODUCERS-SOURCE.md)
+completes selected normalized/UP/NORMED source phases and GPI2 loops; native
+packing/staging/register and installed acceptance remains open.
+
 Following `e148180a`, this source increment continues the single-GPU affine4
 Qwen text path at TensorFold v0.6.1 pin
 `17c73e189f5e6a5304cda7ea37f086f9c49b4788`. Configuration, builds,

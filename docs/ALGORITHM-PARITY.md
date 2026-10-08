@@ -249,6 +249,11 @@ the actual-client checklist above; they do not replace its acceptance gates.
   already rounded BF16 bits for raw stores and the same F32 reduction inputs.
   Retained original five-mode layouts and selected compiler-text passages guide
   this source; their slots9/parts3 fixture does not qualify current slots11/SK32.
+- [x] Complete selected HC decode normalized vector4 and UP/NORMED producers,
+  GPI2 group loops and retained raw BF16 mix-to-group transport. Original
+  padded inverse/zero-XS semantics restored; C17 reactive ownership stays.
+  Source is uncompiled/unrun; native packed/staged register mappings and
+  generated/resource/math acceptance remain open.
 - [ ] Finish the selected-path numerical-operation and launch/source audit;
   QMM body review and constructor/storage/request review do not establish
   whole-engine parity. Standalone unsummed/unknown-shape paths remain separate.
@@ -256,12 +261,13 @@ the actual-client checklist above; they do not replace its acceptance gates.
 - [ ] Grouped HOST/sanitizer/CUDA/model correctness and matched performance
   acceptance, explicitly deferred until functional integration is complete.
 
-### Remaining source work before the grouped test campaign
+### Source completion before the grouped test campaign
 
-- [ ] Complete selected HC decode normalized-input producers and original
-  register/staging conversions. Selected constants are present; scalar
-  normalized producers and native MMA-register mixing are still explicit
-  mappings requiring the remaining source correspondence work.
+- [x] Selected HC decode complete normalized-input producers, rounded UP/
+  NORMED producer phases, GPI2 loops and raw BF16 group conversion in source.
+- [ ] Complete original/native HC decode packed-weight, asynchronous staging
+  and implicit register-layout correspondence. Native MMA-register gate
+  ownership remains an explicit mapping, not generated acceptance.
 - [ ] Finish the operation/launch audit throughout the selected original text
   path and resolve identified native mapping differences. The present source
   checklist does not certify every operation, shape or generated instruction.
@@ -284,6 +290,7 @@ integration belongs to the separate forks and does not close these text gates.
 [Complete HC/RMS/add producers and deferred acceptance](CUDA-HC-RMS-PRODUCERS-SOURCE.md).
 [Complete fused HC source and remaining generated gates](CUDA-HC-FUSED-SOURCE.md).
 [Complete HC producer phases and BF16 retention](CUDA-HC-PHASES-SOURCE.md).
+[Complete HC decode producers and remaining mappings](CUDA-HC-DECODE-PRODUCERS-SOURCE.md).
 [Current selected MoE source](CUDA-MOE.md).
 [Current router source mapping and remaining generated-code gates](CUDA-ROUTER-PIPELINE.md).
 [Current PLE and attention source constants and remaining gates](CUDA-PLE-ATTN-SOURCE.md).

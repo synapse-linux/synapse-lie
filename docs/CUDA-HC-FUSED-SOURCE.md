@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Complete fused HC source conversion
 
+The subsequent [decode-producer increment](CUDA-HC-DECODE-PRODUCERS-SOURCE.md)
+replaces scalar normalized producers and final F32 mix transport, and restores
+selected GPI2 loops/padded XS. Native packing/staging/gate mappings still need
+original correspondence; decode statements below retain this earlier scope.
+
 The subsequent [producer-phase increment](CUDA-HC-PHASES-SOURCE.md) completes
 whole-tensor sequencing and raw rounded-BF16 output retention. Compiler-artifact
 discovery statements below describe this earlier increment only.

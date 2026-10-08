@@ -432,7 +432,8 @@
       "notice": "third_party/TensorFold-LICENSE",
       "initial_basis_scope": "Historical MIT fused arithmetic/qualification; selected v0.6.1 constants and explicit F32 boundaries are a subsequent source increment",
       "current_extension_provenance": "third_party/tensorfold-hc-fused-source-audit.json",
-      "current_extension_spdx": "MIT AND Apache-2.0"
+      "current_extension_spdx": "MIT AND Apache-2.0",
+      "current_decode_producer_provenance": "third_party/tensorfold-hc-decode-producers-source-audit.json"
     },
     {
       "target": "src/cuda_hc.c; src/cuda_hc_contract.c",

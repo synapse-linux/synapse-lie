@@ -7,6 +7,7 @@
 // C17 spans, preserved intermediate buffers and launch wrappers: Synapse.
 #include "cuda_hc_internal.h"
 #include "hc_reduce.cuh"
+#include "bf16_vector.cuh"
 #include "qmm_frag.cuh"
 #include <cstdio>
 namespace {
@@ -18,7 +19,6 @@ template<int BN> struct Stage {
     static constexpr int BYTES=X+W+2*S+XS;
 };
 __device__ __forceinline__ float bf(float x) { return __bfloat162float(__float2bfloat16_rn(x)); }
-using lie_hc_reduction::sum32_leader;
 template<typename T> __device__ T *buffer(const lie_cuda_hc_args &a,unsigned i) { return (T*)a.buffers[i].data; }
 
 // The weights stay in the already owned 64-column B-fragment layout. Down
@@ -35,33 +35,43 @@ fused_down(lie_cuda_hc_args a,unsigned parts,float reciprocal_dims,const unsigne
     const unsigned inject=INJECT<0?a.has_inject:(unsigned)INJECT,slices=PARTS?PARTS:parts;
     const int M=a.rows,N=low+inject*streams,K=dims*streams,KG=K/32;
     const int n0=blockIdx.x*64,slice=blockIdx.z,per=KG/slices,g0=slice*per;
+    // Original selected SHAPES16 uses GPI2: five iterations of two groups.
+    // Generic shapes retain their preceding single-group dispatch.
+    constexpr int GPI=DIMS==2560 && STREAMS==4 && LOW==320 && PARTS==32?2:1;
     const int st=g0*32/dims,npad=(N+127)/128*128;
     if (tid<BM) {
         float total=0;
         if (tid<M) for (unsigned c=0;c<dims/256;++c)
             total=__fadd_rn(total,buffer<float>(a,LIE_HC_PSS)[((size_t)tid*(dims/256)+c)*streams+st]);
-        inv[tid]=tid<M?lie_hc_reduction::inverse_rms(total,reciprocal_dims,a.epsilon):0.f;
+        // Original masked PSS contributes zero for padded rows, while their
+        // inverse is still computed from epsilon before masked tensor work.
+        inv[tid]=lie_hc_reduction::inverse_rms(total,reciprocal_dims,a.epsilon);
     }
     __syncthreads();
     auto load=[&](int stage,int g) {
         unsigned char *p=stages+stage*T::BYTES;
         B *px=(B*)p;float *sums=(float*)(p+T::X+T::W+2*T::S);
-        // A complete warp handles each group32, including padded rows. Match
-        // the existing butterfly exactly and write each normalized group once.
-        for (int at=tid;at<BM*32;at+=THREADS) {
-            int row=at/32,ch=lane/8;float v=0;
-            if (row<M) {
-                size_t pos=(size_t)row*K+g*32+lane;
-                v=bf(__fmul_rn(__fmul_rn(__bfloat162float(buffer<B>(a,LIE_HC_H)[pos]),inv[row]),
-                    buffer<float>(a,LIE_HC_SCALE)[g*32+lane]));
-                if (!n0) buffer<B>(a,LIE_HC_NORMED)[pos]=__float2bfloat16_rn(v);
-            }
-            px[row*32+swz<4>(row,ch)*8+lane%8]=__float2bfloat16_rn(v);
-            float sum=sum32_leader(v);
-            if (!lane) {
-                sums[row]=sum;
-                if (!n0 && row<M) buffer<float>(a,LIE_HC_NORM_SUMS)[(size_t)row*KG+g]=sum;
-            }
+        // Complete BMx32 producer: four adjacent values per lane, eight
+        // lanes per row. The same rounded BF16 supplies NORMED, MMA and XS.
+        const int row=warp*4+(lane>>3),first=(lane&7)*4;
+        uint2 hidden=make_uint2(0,0);
+        if(row<M)hidden=lie_bf16_vector::load4(buffer<B>(a,LIE_HC_H)+(size_t)row*K+g*32+first);
+        const float4 scale=lie_bf16_vector::load_float4(buffer<float>(a,LIE_HC_SCALE)+g*32+first);
+        B normalized[4];float values[4];
+        #pragma unroll
+        for(int c=0;c<4;++c) {
+            normalized[c]=__ushort_as_bfloat16(0);
+            if(row<M)normalized[c]=__float2bfloat16_rn(__fmul_rn(__fmul_rn(lie_bf16_vector::component(hidden,c),inv[row]),
+                lie_bf16_vector::component(scale,c)));
+            values[c]=__bfloat162float(normalized[c]);
+        }
+        const uint2 packed=lie_bf16_vector::pack4(normalized);
+        if(!n0 && row<M)lie_bf16_vector::store4(buffer<B>(a,LIE_HC_NORMED)+(size_t)row*K+g*32+first,packed);
+        lie_bf16_vector::store_shared4(px+row*32+swz<4>(row,first/8)*8+first%8,packed);
+        const float sum=lie_hc_reduction::sum32_four(values);
+        if(!(lane&7)) {
+            sums[row]=sum;
+            if(!n0 && row<M)buffer<float>(a,LIE_HC_NORM_SUMS)[(size_t)row*KG+g]=sum;
         }
         for (int c=tid;c<T::W/16;c+=THREADS) {
             size_t tile=(size_t)(n0/64)*KG+g;
@@ -75,7 +85,10 @@ fused_down(lie_cuda_hc_args a,unsigned parts,float reciprocal_dims,const unsigne
     };
     float acc[2][4]={};
     for (int s=0;s<STAGES-1;++s) { if (s<per) load(s,g0+s);commit(); }
-    for (int it=0;it<per;++it) {
+    for(int i=0;i<per/GPI;++i) {
+      #pragma unroll
+      for(int jg=0;jg<GPI;++jg) {
+        const int it=i*GPI+jg;
         wait<STAGES-2>();__syncthreads();
         int next=it+STAGES-1;if (next<per) load(next%STAGES,g0+next);commit();
         const unsigned char *p=stages+(it%STAGES)*T::BYTES;
@@ -98,6 +111,7 @@ fused_down(lie_cuda_hc_args a,unsigned parts,float reciprocal_dims,const unsigne
             for (int e=0;e<4;++e)
                 acc[j][e]=__fmaf_rn(xs[(lane>>2)+(e>>1)*8],bv[e&1],__fmaf_rn(dot[j][e],sv[e&1],acc[j][e]));
         }
+      }
     }
     wait<0>();__syncthreads();
     for (int j=0;j<2;++j) for (int h=0;h<2;++h) {
@@ -109,6 +123,7 @@ fused_down(lie_cuda_hc_args a,unsigned parts,float reciprocal_dims,const unsigne
 
 // One block covers the same 32 dimensions of every stream. Up projection and
 // ordered BF16 stream mixing share registers; UP remains a valid scratch output.
+// Full rounded UP and NORMED producers precede gate/product/stream consumers.
 template<bool GUARDED,unsigned STREAMS=0,unsigned DIMS=0,unsigned LOW=0>
 __global__ void __launch_bounds__(THREADS)
 fused_upmix(lie_cuda_hc_args a,const unsigned *guard) {
@@ -117,6 +132,7 @@ fused_upmix(lie_cuda_hc_args a,const unsigned *guard) {
     __shared__ __align__(128) unsigned char stages[STAGES*T::BYTES];
     const unsigned streams=STREAMS?STREAMS:a.streams,dims=DIMS?DIMS:a.dims;
     const int tid=threadIdx.x,lane=tid&31,warp=tid>>5,M=a.rows,N=dims*streams,K=LOW?LOW:a.low,KG=K/32;
+    constexpr int GPI=LOW==320?2:1;
     const int dim0=blockIdx.x*32;float total[4]={};
     #pragma unroll
     for (unsigned st=0;st<streams;++st) {
@@ -137,12 +153,17 @@ fused_upmix(lie_cuda_hc_args a,const unsigned *guard) {
                 cp16(p+T::X+T::W+which*T::S+off*16,src);
             }
             float *xs=(float*)(p+T::X+T::W+2*T::S);
-            for (int row=tid;row<BM;row+=THREADS)
-                cp4(xs+row,buffer<float>(a,LIE_HC_ACT_SUMS)+(size_t)min(row,M-1)*KG+g);
+            for(int row=tid;row<BM;row+=THREADS) {
+                if(row<M)cp4(xs+row,buffer<float>(a,LIE_HC_ACT_SUMS)+(size_t)row*KG+g);
+                else xs[row]=0.f; // Original masked XS load uses other=0.
+            }
         };
         float acc[4]={};
         for (int s=0;s<STAGES-1;++s) { if (s<KG) load(s,s);commit(); }
-        for (int it=0;it<KG;++it) {
+        for(int i=0;i<KG/GPI;++i) {
+          #pragma unroll
+          for(int jg=0;jg<GPI;++jg) {
+            const int it=i*GPI+jg;
             wait<STAGES-2>();__syncthreads();
             int next=it+STAGES-1;if (next<KG) load(next%STAGES,next);commit();
             const unsigned char *p=stages+(it%STAGES)*T::BYTES;
@@ -158,31 +179,55 @@ fused_upmix(lie_cuda_hc_args a,const unsigned *guard) {
             const float *xs=(const float*)(p+T::X+T::W+2*T::S);
             for (int e=0;e<4;++e)
                 acc[e]=__fmaf_rn(xs[(lane>>2)+(e>>1)*8],__bfloat162float(bp[e&1]),__fmaf_rn(dot[e],__bfloat162float(sp[e&1]),acc[e]));
+          }
         }
         wait<0>();__syncthreads();
-        for (int h=0;h<2;++h) for (int c=0;c<2;++c) {
-            int row=(lane>>2)+h*8,col=n0+warp*8+(lane&3)*2+c,e=h*2+c;
-            if (row<M) {
-                size_t pos=(size_t)row*N+col;float up=bf(acc[e]);
-                buffer<B>(a,LIE_HC_UP)[pos]=__float2bfloat16_rn(up);
-                float gate=bf(1.f/(1.f+__expf(-up)));
-                total[e]=__fadd_rn(total[e],bf(__fmul_rn(gate,__bfloat162float(buffer<B>(a,LIE_HC_NORMED)[pos]))));
-            }
+        B projected[4],product[4];float normed[4],gate[4];
+        #pragma unroll
+        for(int e=0;e<4;++e)projected[e]=__float2bfloat16_rn(acc[e]);
+        #pragma unroll
+        for(int h=0;h<2;++h) {
+            const int row=(lane>>2)+h*8,col=n0+warp*8+(lane&3)*2;
+            unsigned bits=0;
+            if(row<M)bits=lie_bf16_vector::load2(buffer<B>(a,LIE_HC_NORMED)+(size_t)row*N+col);
+            #pragma unroll
+            for(int c=0;c<2;++c)normed[h*2+c]=__bfloat162float(lie_bf16_vector::element(bits,c));
         }
+        #pragma unroll
+        for(int h=0;h<2;++h) {
+            const int row=(lane>>2)+h*8,col=n0+warp*8+(lane&3)*2;
+            if(row<M)lie_bf16_vector::store2(buffer<B>(a,LIE_HC_UP)+(size_t)row*N+col,
+                lie_bf16_vector::pack2(projected[h*2],projected[h*2+1]));
+        }
+        #pragma unroll
+        for(int e=0;e<4;++e)gate[e]=bf(1.f/(1.f+__expf(-__bfloat162float(projected[e]))));
+        #pragma unroll
+        for(int e=0;e<4;++e)product[e]=__float2bfloat16_rn(__fmul_rn(gate[e],normed[e]));
+        #pragma unroll
+        for(int e=0;e<4;++e)
+            if((lane>>2)+(e>>1)*8<M)total[e]=__fadd_rn(total[e],__bfloat162float(product[e]));
         // No stage is reused for the next stream until all readers finish.
         __syncthreads();
     }
-    float *mixed=(float*)stages;
-    for (int h=0;h<2;++h) for (int c=0;c<2;++c) {
-        int row=(lane>>2)+h*8,col=warp*8+(lane&3)*2+c;float value=bf(total[h*2+c]/streams);
-        mixed[row*32+col]=value;
-        if (row<M) buffer<B>(a,LIE_HC_MIXED)[(size_t)row*dims+dim0+col]=__float2bfloat16_rn(value);
+    // Final BF16 tensor is retained through shared layout conversion. Reuse
+    // the retired arena and the existing publication barrier; no new owner.
+    B *mixed=(B*)stages;B rounded[4];
+    #pragma unroll
+    for(int e=0;e<4;++e)rounded[e]=__float2bfloat16_rn(total[e]/streams);
+    #pragma unroll
+    for(int h=0;h<2;++h) {
+        const int row=(lane>>2)+h*8,col=warp*8+(lane&3)*2;
+        const unsigned bits=lie_bf16_vector::pack2(rounded[h*2],rounded[h*2+1]);
+        lie_bf16_vector::store_shared2(mixed+row*32+col,bits);
+        if(row<M)lie_bf16_vector::store2(buffer<B>(a,LIE_HC_MIXED)+(size_t)row*dims+dim0+col,bits);
     }
     __syncthreads();
-    for (int row=warp;row<BM;row+=4) {
-        float sum=sum32_leader(mixed[row*32+lane]);
-        if (!lane && row<M) buffer<float>(a,LIE_HC_MIX_SUMS)[(size_t)row*(dims/32)+dim0/32]=sum;
-    }
+    const int row=warp*4+(lane>>3),first=(lane&7)*4;float values[4];
+    const uint2 bits=lie_bf16_vector::load_shared4(mixed+row*32+first);
+    #pragma unroll
+    for(int c=0;c<4;++c)values[c]=lie_bf16_vector::component(bits,c);
+    const float sum=lie_hc_reduction::sum32_four(values);
+    if(!(lane&7) && row<M)buffer<float>(a,LIE_HC_MIX_SUMS)[(size_t)row*(dims/32)+dim0/32]=sum;
 }
 lie_status result(cudaError_t r,lie_error *e) {
     if (r==cudaSuccess) return LIE_OK;

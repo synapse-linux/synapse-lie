@@ -110,6 +110,9 @@ Source is uncompiled/unrun; [scope](docs/CUDA-HC-FUSED-SOURCE.md).
 Fused write/norm now restores whole-tensor producer phases before blend,
 normalization and reductions. HC retains rounded BF16 values for output and
 group sums; [source scope](docs/CUDA-HC-PHASES-SOURCE.md). Tests remain postponed.
+Decode HC now has complete normalized producers, selected GPI2 loops and
+retained BF16 mix/group-sum transport. Padded activation sums use original
+zeros; [uncompiled source scope](docs/CUDA-HC-DECODE-PRODUCERS-SOURCE.md).
 Embedding now uses the original one-group/one-warp grid, and shared HC residual,
 RMS and stream-add source retain selected original constants. These changes
 are uncompiled/unrun; [scope and deferred gates](docs/CUDA-EMBEDDING-HC-SOURCE.md).

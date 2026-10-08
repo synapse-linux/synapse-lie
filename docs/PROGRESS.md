@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Complete HC decode producers — 2026-10-08
+
+Following `657606b1`, fused decode down now has complete vector4 normalized
+producers shared by NORMED/MMA/group sums. Selected down/up retain original
+GPI2/ten-group loops. Complete rounded UP/NORMED producers precede gate and
+ordered stream arithmetic; final raw BF16 replaces the preceding F32 scratch
+conversion before vector group sums. Padded inverse computes from epsilon;
+masked activation-group sums now use zero instead of copying the last row.
+
+Grids/shared declarations/barriers, eligibility/fallback, ABI/State and C17
+reactive/resource ownership stay. No configuration/build/preparation/test/
+sanitizer/SDK/GPU/model/remote execution ran. Tests remain postponed. Source
+producer conversion advances; actual original/native packing/staging/register
+and generated/resource/math correspondence, whole-model integration/parity
+and matched performance remain open.
+[Scope](CUDA-HC-DECODE-PRODUCERS-SOURCE.md).
+
 ## Complete HC producer phases and BF16 retention — 2026-10-08
 
 Following `e148180a`, fused write/norm now completes each original PAD-wide

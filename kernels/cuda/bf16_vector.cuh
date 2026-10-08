@@ -9,6 +9,15 @@
 #include <stdint.h>
 namespace lie_bf16_vector {
 using B=__nv_bfloat16;
+__device__ __forceinline__ unsigned load2(const B *p) {
+    if(!((uintptr_t)p&3u)) {
+        unsigned v;asm volatile("ld.global.b32 %0,[%1];":"=r"(v):"l"(p):"memory");return v;
+    }
+    return (unsigned)__bfloat16_as_ushort(p[0])|((unsigned)__bfloat16_as_ushort(p[1])<<16);
+}
+__device__ __forceinline__ B element(unsigned v,unsigned i) {
+    return __ushort_as_bfloat16((unsigned short)(v>>((i&1u)*16)));
+}
 __device__ __forceinline__ uint2 load4(const B *p) {
     if(!((uintptr_t)p&7u)) {
         uint2 v;asm volatile("ld.global.v2.b32 {%0,%1},[%2];"
@@ -62,6 +71,23 @@ __device__ __forceinline__ uint2 pack4(const float (&v)[4]) {
 __device__ __forceinline__ uint2 pack4(const B (&v)[4]) {
     return make_uint2((unsigned)__bfloat16_as_ushort(v[0])|((unsigned)__bfloat16_as_ushort(v[1])<<16),
         (unsigned)__bfloat16_as_ushort(v[2])|((unsigned)__bfloat16_as_ushort(v[3])<<16));
+}
+__device__ __forceinline__ unsigned pack2(B a,B b) {
+    return (unsigned)__bfloat16_as_ushort(a)|((unsigned)__bfloat16_as_ushort(b)<<16);
+}
+__device__ __forceinline__ void store2(B *p,unsigned v) {
+    if(!((uintptr_t)p&3u))asm volatile("st.global.b32 [%0],%1;"::"l"(p),"r"(v):"memory");
+    else {p[0]=element(v,0);p[1]=element(v,1);}
+}
+// Shared destinations are caller-aligned complete pairs/vectors; caller
+// publishes and retires the complete extent with its existing CTA barriers.
+__device__ __forceinline__ void store_shared2(B *p,unsigned v) {
+    unsigned at=(unsigned)__cvta_generic_to_shared(p);
+    asm volatile("st.shared.b32 [%0],%1;"::"r"(at),"r"(v):"memory");
+}
+__device__ __forceinline__ void store_shared4(B *p,uint2 v) {
+    unsigned at=(unsigned)__cvta_generic_to_shared(p);
+    asm volatile("st.shared.v2.b32 [%0],{%1,%2};"::"r"(at),"r"(v.x),"r"(v.y):"memory");
 }
 __device__ __forceinline__ void store4(B *p,uint2 v) {
     if(!((uintptr_t)p&7u)) {
